@@ -564,7 +564,7 @@ And a mate in one, I found that one myself. #sprecher:juno #stimmung:laechelt
 // durch die Tür hinaus (#gehe:…>schule, oberwelt/auftrittsbild.ts).
 A black car pulls up in front of the school. A man gets out, a phone at his ear, a second one in his hand. #sprecher:erzaehler #pause #musik:aus #klang:wagen
 Then he's standing in the doorway and comes in, {rivalin:a girl|a boy} behind him. #sprecher:erzaehler #gehe:haleClub>18,5;victorClub>9,3
-Coach Delgado has zipped her tracksuit jacket all the way up. #sprecher:erzaehler
+Coach Delgado has zipped her tracksuit jacket all the way up. #sprecher:erzaehler #schwenk:coachDelgado
 The man shakes everyone's hand, yours too. He has a friendly, tired face. #sprecher:erzaehler #gehe:haleClub>held
 // Plausibilität Akt 1 (11.12.2026): Kim nennt ihn im Diner „Graham Hale“; hier hört {held} den Namen.
 Graham Hale. Pleased to meet you. #sprecher:grahamHale #stimmung:laechelt

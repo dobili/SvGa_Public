@@ -194,7 +194,7 @@ Den Brief habe ich ausgestellt, als Leihgabe. Die Leute sollen ihn lesen können
 ~ kisteBegonnen = true
 {rivale} steht vor dem Tresen, den Rucksack noch auf dem Rücken, und sieht sich nach dir um. #sprecher:erzaehler
 Du bist gekommen. Gut. Allein redet er nicht mit mir. #sprecher:victor #stimmung:froh
-Mr. Okoro sieht von seinem Buchrücken auf, erst zu {rivale}, dann zu dir. #sprecher:erzaehler
+Mr. Okoro sieht von seinem Buchrücken auf, erst zu {rivale}, dann zu dir. #sprecher:erzaehler #schwenk:okoro
 Silicon Bay. Die Stimme am Telefon. Ich dachte, es ist die Firma. #sprecher:okoro #stimmung:nachdenklich
 Die rufen jedes Jahr an und wollen den Keller kaufen. Mit allem drin. #sprecher:okoro #stimmung:nachdenklich
 Ich will nichts kaufen. Ich will nur sehen, was der alte Hale hinterlassen hat. #sprecher:victor #stimmung:ernst
@@ -263,7 +263,7 @@ Noch mal. Mit Lineal, wie er. #sprecher:victor #stimmung:ernst
 ~ kisteSiebenFertig = true
 Gelöst. Der König geht vor, nicht der Bauer. Daneben hat der alte Hale an den Rand geschrieben: Opposition. #sprecher:erzaehler #brett:opposition
 {rivale} blättert bis zur letzten Seite und liest sie. Dann sagt {rivale} lange nichts. #sprecher:erzaehler #pause:3
-Mr. Okoro hat das Heft die ganze Zeit nicht aus den Augen gelassen. #sprecher:erzaehler
+Mr. Okoro hat das Heft die ganze Zeit nicht aus den Augen gelassen. #sprecher:erzaehler #schwenk:okoro
 Nimm es mit. Ein Nachlass gehört dem, der weiterspielt. #sprecher:okoro #stimmung:laechelt
 {rivale} drückt das Heft an sich. „Danke.“ Mehr kommt nicht, aber es reicht. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Der Nachlass gehört {rivale}; {rv_er} gibt den Rechenschieber selbst weiter, mit Grund.

@@ -568,7 +568,7 @@ Und ein Matt in eins, das hab ich selbst gefunden. #sprecher:juno #stimmung:laec
 // durch die Tür hinaus (#gehe:…>schule, oberwelt/auftrittsbild.ts).
 Ein schwarzer Wagen hält vor der Schule. Ein Mann steigt aus, ein Telefon am Ohr, ein zweites in der Hand. #sprecher:erzaehler #pause #musik:aus #klang:wagen
 Dann steht er in der Tür und kommt herein, hinter ihm {rivalin:ein Mädchen|ein Junge}. #sprecher:erzaehler #gehe:haleClub>18,5;victorClub>9,3
-Coach Delgado hat die Trainingsjacke bis oben zugezogen. #sprecher:erzaehler
+Coach Delgado hat die Trainingsjacke bis oben zugezogen. #sprecher:erzaehler #schwenk:coachDelgado
 Der Mann gibt jedem die Hand, auch dir. Er hat ein freundliches, müdes Gesicht. #sprecher:erzaehler #gehe:haleClub>held
 // Plausibilität Akt 1 (11.12.2026): Kim nennt ihn im Diner „Graham Hale“; hier hört {held} den Namen.
 Graham Hale. Freut mich. #sprecher:grahamHale #stimmung:laechelt

@@ -504,7 +504,7 @@ And look him in the face while you do. That's half of it. #sprecher:ambrose #sti
 === heft_satz ===
 Mama opens the blue notebook, gets up and takes the ballpoint pen out of Big Joe's breast pocket without asking. #sprecher:erzaehler #gehe:mama>bigJoe
 Under “Final. May 12, 2001” she writes a single sentence: “It happens to everyone. Me too.” #sprecher:erzaehler #bild:heft_neuer_satz
-She turns the page. On the next page there are three sentences in your handwriting. #sprecher:erzaehler #bild:aus
+She turns the page. On the next page there are three sentences in your handwriting. #sprecher:erzaehler #bild:aus #schwenk:mama
 You've been writing in my notebook. #sprecher:mutter #stimmung:ueberrascht
 * [“Grandma said …”]
 - I know what Grandma said. Keep writing. #sprecher:mutter #stimmung:laechelt

@@ -13,6 +13,20 @@ technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 - Umsetzung (App-Nebenchat, Zweig neuigkeiten): einmal nach dem Update, danach nachlesbar; Text je Fassung.
   Der Haupt-Chat schreibt den Text zu jedem Update und zeigt ihn dem Autor vorher.
 
+## Szenenbilder als Held und als Heldin (23.12.2026)
+
+Zusage des Autors (23.12.2026): Szenenbilder, auf denen das Kind zu sehen ist, zeigen die gewählte
+Figur (rotbraunes Haar, grüne Jacke, die Heldin mit Pferdeschwanz) statt eines Jungen im blauen
+Kapuzenpulli. Dabei sind auch andere Figuren berichtigt, die nicht zu Porträt und Spielfigur passten.
+
+- Neben `bilder/<name>.webp` liegen `<name>.held.webp` und `<name>.heldin.webp`, mit Schrift dazu
+  `<name>.held.en.webp`. Die App nimmt die genaueste Fassung und fällt auf das Grundbild zurück
+  (dialog/bildsprache.ts).
+- Im Hintergrund lädt nur die Fassung der gewählten Figur; das Grundbild lädt dann nicht mit
+  (Feld `ersetzt` im Verzeichnis). Ein Leser lädt also nicht mehr Bilder als vorher.
+- Die Bildprüfung verlangt zu jeder Fassung das Grundbild und das Gegenstück
+  (pipeline/abenteuer/bildpruefung.py, Dauertest mit SVGA_PRIVAT).
+
 ## Beta immer frei, Heldenbilder erst als Probe (23.12.2026)
 
 - Der Autor gibt die Beta dauerhaft frei: Der Haupt-Chat lädt geprüfte Stände ohne Rückfrage hoch, auch während

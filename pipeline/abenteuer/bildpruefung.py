@@ -10,8 +10,11 @@ Gemeldet wird:
 - fehlend: benutzt (Ink oder Daten), aber nicht im Paket; mit Fundstelle. Ein Fund ohne Feld
   ``bild`` in funde.json zählt mit seinem Namen nach der Regel ``fund-<kennung>``;
 - ungenutzt: im Paket, aber nirgends benutzt. Eine Sprachfassung (``<name>.en``, Wunsch des
-  Autors 19.12.2026, ``app/src/abenteuer/dialog/bildsprache.ts``) zählt als benutzt, wenn ihr
-  Grundbild benutzt ist;
+  Autors 19.12.2026, ``app/src/abenteuer/dialog/bildsprache.ts``) und eine Heldenfassung
+  (``<name>.held``, ``<name>.heldin``, 23.12.2026) zählen als benutzt, wenn ihr Grundbild benutzt ist;
+- Fassungen: Jede hat ihr Grundbild (die App fällt darauf zurück), Held und Heldin gibt es nur
+  zusammen, und ein Bild mit Schrift braucht die Heldenfassung auch in der Sprache, sonst sähe ein
+  englischer Spieler die deutsche Schrift;
 - Größe und Format: Szenen 1024 × 768 (Raster 256 × 192, vierfach), Fundbilder (``fund-…``)
   512 × 512, verlustfreies WebP. Ein hochgeladenes PNG oder JPG mit dem richtigen Namen ist kein
   Fehler: Der Paketbau wandelt es um (``app/skripte/grossbilder.mjs``); es wird als „wird beim
@@ -48,15 +51,37 @@ AUS = "aus"
 SZENE = (1024, 768)
 FUND = (512, 512)
 HOCHGELADEN = (".png", ".jpg", ".jpeg")
-# Sprachfassung eines Bildes: ``sammlung-wanderer.en`` gehört zu ``sammlung-wanderer``.
-SPRACHFASSUNG = re.compile(r"^(?P<grund>.+)\.(?P<sprache>[a-z]{2})$")
+# Fassung eines Bildes: ``sammlung-wanderer.en``, ``….held``, ``….heldin.en`` gehören zu
+# ``sammlung-wanderer`` (dieselbe Reihenfolge wie ``bildfassungen`` in der App).
+FASSUNG = re.compile(r"^(?P<grund>[^.]+)(?:\.(?P<held>held|heldin))?(?:\.(?P<sprache>[a-z]{2}))?$")
+HELDEN = ("held", "heldin")
 
 
 def grundname(name: str) -> str:
-    """Name des Grundbilds zu einer Sprachfassung, sonst der Name selbst.
-    Beispiel: ``sammlung-wanderer.en`` → ``sammlung-wanderer``."""
-    treffer = SPRACHFASSUNG.match(name)
+    """Name des Grundbilds zu einer Sprach- oder Heldenfassung, sonst der Name selbst.
+    Beispiel: ``sammlung-wanderer.heldin.en`` → ``sammlung-wanderer``."""
+    treffer = FASSUNG.match(name)
     return treffer["grund"] if treffer else name
+
+
+def fassungsfehler(namen: set[str]) -> list[str]:
+    """Was an Fassungen fehlt: Grundbild, Gegenstück (Held oder Heldin), Heldenfassung je Sprache.
+    Beispiel: nur ``bus.held`` und ``bus`` → „bus: Fassung heldin fehlt“."""
+    fehler = set()
+    for name in namen:
+        treffer = FASSUNG.match(name)
+        if not treffer or not (treffer["held"] or treffer["sprache"]):
+            continue
+        grund, sprache = treffer["grund"], treffer["sprache"]
+        ende = f".{sprache}" if sprache else ""
+        if grund not in namen:
+            fehler.add(f"{grund}: Grundbild fehlt")
+        if not any(f"{grund}.{held}" in namen or f"{grund}.{held}{ende}" in namen for held in HELDEN):
+            continue
+        fehler |= {
+            f"{grund}: Fassung {held}{ende} fehlt" for held in HELDEN if f"{grund}.{held}{ende}" not in namen
+        }
+    return sorted(fehler)
 
 
 def sollmass(name: str) -> tuple[int, int]:
@@ -159,6 +184,8 @@ def bericht(lage: Bildlage) -> str:
     zeilen += ["", "## Größe und Format", ""]
     falsch = [(n, befund(p)) for n, p in sorted(lage.vorhanden.items())]
     zeilen += [f"- `{n}`: {b}" for n, b in falsch if b] or ["alle in Ordnung"]
+    zeilen += ["", "## Fassungen für Held, Heldin und Sprache", ""]
+    zeilen += [f"- {f}" for f in fassungsfehler(set(lage.vorhanden))] or ["vollständig"]
     return "\n".join(zeilen) + "\n"
 
 

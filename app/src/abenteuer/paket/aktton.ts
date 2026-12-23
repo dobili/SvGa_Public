@@ -17,11 +17,15 @@
  * Seit dem 20.11.2026 lädt hier auch Maia (anbindung/maiapflicht.ts), nach den Geräuschen: Der
  * erste Start wartete vorher auf alle 92 MB Maia. „Vollständig“ heißt jetzt: Grundpaket,
  * Geräusche des Akts und Maia liegen auf dem Gerät.
- * Abhängigkeiten: paket/paketlader.ts, anbindung/maiapflicht.ts.
+ * Szenenbilder mit dem Kind gibt es als Held und Heldin; hier lädt nur die Fassung der gewählten
+ * Figur (regeln/heldfigur.ts, gehoertZurFigur, 23.12.2026).
+ * Abhängigkeiten: paket/paketlader.ts, anbindung/maiapflicht.ts, regeln/heldfigur.ts.
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { beiPaketAenderung, fehlendeDateien, ladeNach, paketDa } from "./paketlader";
+import { gehoertZurFigur, heldfigurJetzt } from "../regeln/heldfigur";
 import type { Ladefortschritt, Paketverzeichnis } from "../schnittstelle/paket";
+import type { Heldfigur } from "../schnittstelle/spielstand";
 import {
   ladeMaiaImHintergrund,
   MAIA_DER_APP,
@@ -72,12 +76,14 @@ export function istMusik(datei: { readonly pfad: string }): boolean {
   return datei.pfad.startsWith("musik/");
 }
 
+type Paketdatei = Paketverzeichnis["dateien"][number];
+
 /**
  * Was im Hintergrund zu einem Akt gehört: Grundpaket, Großbilder (ohne Akt, Feld hintergrund) und
- * Geräusche des Akts, keine Musik.
+ * Geräusche des Akts, keine Musik und keine Szenenbilder der anderen Figur.
  */
-function zumAkt(akt: number): (datei: Paketverzeichnis["dateien"][number]) => boolean {
-  return (d) => (d.akt === undefined || d.akt === akt) && !istMusik(d);
+function zumAkt(akt: number, figur: Heldfigur | null): (datei: Paketdatei) => boolean {
+  return (d) => (d.akt === undefined || d.akt === akt) && !istMusik(d) && gehoertZurFigur(d, figur);
 }
 
 /** Laufende Ladevorgänge je Akt, damit ein Akt nicht doppelt lädt. */
@@ -91,12 +97,16 @@ const STILL: Ladefortschritt = () => undefined;
  * Ausgabe: true, wenn alles da ist; ohne geladenes Paket oder bei Netzfehlern false (dann gilt
  * der Vorgang nicht als erledigt, der nächste Aufruf versucht es neu).
  */
-export function ladeAktton(akt: number, fortschritt: Ladefortschritt = STILL): Promise<boolean> {
+export function ladeAktton(
+  akt: number,
+  fortschritt: Ladefortschritt = STILL,
+  figur: Heldfigur | null = heldfigurJetzt(),
+): Promise<boolean> {
   if (akt < ERSTER_NACHLADEAKT) return Promise.resolve(true);
   let vorgang = laufend.get(akt);
   if (!vorgang) {
     vorgang = ladeNach(
-      (d) => (d.akt === akt || d.hintergrund === true) && !istMusik(d),
+      (d) => (d.akt === akt || d.hintergrund === true) && !istMusik(d) && gehoertZurFigur(d, figur),
       fortschritt,
     ).catch((fehler: unknown) => {
       // Ohne Netz bleibt der Ton aus; beim nächsten Betreten des Akts ein neuer Versuch.
@@ -120,6 +130,7 @@ export function ladeAktton(akt: number, fortschritt: Ladefortschritt = STILL): P
  */
 export async function ladeTonImHintergrund(
   akt: number,
+  figur: Heldfigur | null = heldfigurJetzt(),
   maia: Maiazugriff = MAIA_DER_APP,
 ): Promise<void> {
   // Nur der jüngste Lauf schreibt den Stand (ein neues Paket startet einen neuen Lauf).
@@ -127,7 +138,7 @@ export async function ladeTonImHintergrund(
   const setze = (neu: Tonladestand) => {
     if (dieser === laeufe) setzeStand(neu);
   };
-  const fehlend = await fehlendeDateien(zumAkt(akt));
+  const fehlend = await fehlendeDateien(zumAkt(akt, figur));
   // Ohne Paket (Startkarte vor dem ersten Laden) lädt auch Maia nicht.
   if (!(await paketDa())) return;
   // Oberflächentests schalten Maia hier ab (maiaImHintergrundAus); das Spiel lädt es immer.
@@ -144,43 +155,51 @@ export async function ladeTonImHintergrund(
     }
   };
   melde(0);
-  const ok = await ladeAktton(akt, (geladen) => {
+  const merke: Ladefortschritt = (geladen) => {
     tonGeladen = Math.min(geladen, tonBytes);
     melde(0);
-  });
+  };
+  const ok = await ladeAktton(akt, merke, figur);
   const maiaOk = mitMaia ? await ladeMaiaImHintergrund(melde, maia) : true;
   if (!ok) {
     setze(frisch ? { art: "unvollstaendig" } : { art: "ruht" });
     return;
   }
-  const rest = await fehlendeDateien(zumAkt(akt));
+  const rest = await fehlendeDateien(zumAkt(akt, figur));
   const voll = rest.length === 0 && (maiaOk || !maia.online());
   setze(voll ? { art: "vollstaendig", frisch } : { art: "unvollstaendig" });
 }
 
+/** Alles außerhalb des Grundpakets, ohne die Szenenbilder der anderen Figur. */
+function zumNachladen(): (datei: Paketdatei) => boolean {
+  const figur = heldfigurJetzt();
+  return (d) => (d.akt !== undefined || d.hintergrund === true) && gehoertZurFigur(d, figur);
+}
+
 /** Lädt den Ton aller Akte samt aller Musik (Wunsch im Spielmenü). */
 export async function ladeAlleAkte(fortschritt: Ladefortschritt): Promise<boolean> {
-  const ok = await ladeNach((d) => d.akt !== undefined || d.hintergrund === true, fortschritt);
+  const ok = await ladeNach(zumNachladen(), fortschritt);
   return ok;
 }
 
 /** Bytes des Tons aller Akte, der noch nicht auf dem Gerät liegt. */
 export async function fehlendeAktbytes(): Promise<number> {
-  const fehlend = await fehlendeDateien((d) => d.akt !== undefined || d.hintergrund === true);
+  const fehlend = await fehlendeDateien(zumNachladen());
   return fehlend.reduce((summe, d) => summe + d.bytes, 0);
 }
 
 /**
  * Lädt den Ton des Akts im Hintergrund, sobald ein Paket da ist, und nach jeder Änderung am Paket
- * neu (frisch geladen, neue Version, gelöscht). Eingabe: Akt des Spielstands (ohne Spielstand 1).
+ * neu (frisch geladen, neue Version, gelöscht). Eingabe: Akt des Spielstands (ohne Spielstand 1)
+ * und die gewählte Figur (ohne Spielstand null).
  */
-export function useAktton(akt: number): void {
+export function useAktton(akt: number, figur: Heldfigur | null): void {
   useEffect(() => {
     let aktiv = true;
     const starte = () => {
       laufend.clear();
       setzeStand({ art: "ruht" });
-      ladeTonImHintergrund(akt).catch((fehler: unknown) => {
+      ladeTonImHintergrund(akt, figur).catch((fehler: unknown) => {
         if (aktiv) console.warn("Ton nicht nachgeladen", fehler);
       });
     };
@@ -190,7 +209,7 @@ export function useAktton(akt: number): void {
       aktiv = false;
       abmelden();
     };
-  }, [akt]);
+  }, [akt, figur]);
 }
 
 /** Der Stand des Nachladens als Hook. */

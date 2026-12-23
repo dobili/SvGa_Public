@@ -47,6 +47,12 @@ export interface Paketdatei {
    * (Auftrag „Größe und Startzeit“); bis sie da sind, holt der Paketlader ein Bild aus dem Netz.
    */
   readonly hintergrund?: boolean;
+  /**
+   * Szenenbild, das es auch als Held und Heldin gibt (`<name>.held.webp`, `<name>.heldin.webp`, seit
+   * 23.12.2026): Im Hintergrund lädt nur die Fassung der gewählten Figur, das Grundbild erst, wenn
+   * sie fehlt. So lädt ein Leser nicht mehr als vorher (regeln/heldfigur.ts, gehoertZurFigur).
+   */
+  readonly ersetzt?: boolean;
 }
 
 /** Die Verzeichnisdatei des Pakets, beim Build erzeugt (skripte/baue-abenteuerpaket.mjs, später). */

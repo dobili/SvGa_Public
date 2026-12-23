@@ -9,10 +9,6 @@ Abhängigkeiten: keine.
 """
 
 GEPRUEFT: dict[str, str] = {
-    "fehlt_auf_karte:bus:ghost-town-aussen.grab_erstes@ghostTown.aussen": (
-        "Befund B3 des Autors (18.12.2026): Der stehende große Bus ist gelöscht; der Überlandbus fährt "
-        "in derselben Zeile als Verkehr herein (#fahrzeug:ueberlandbus>ankunft), ist also zu sehen"
-    ),
     "menge:Plakat an Laterne:riverton-aussen.ankunft@riverton.aussen": (
         "Akt 2 (S1, 11.12.2026): In allen Fassungen bis zum Ende tragen alle 12 Laternen ein Plakat "
         "(rv12LaternePlakat). Nur die Nachspiel-Fassung (nach dem Finale) hat schlichte Laternen, weil "
@@ -34,25 +30,9 @@ GEPRUEFT: dict[str, str] = {
         "Abes Figurenbild hält das Fernrohr vor das Auge (Spieltest 9.12.2026, streng-0175-akt4 Nr. 12: "
         "der Text folgt jetzt dem Bild statt „flickt ein Netz“); kein eigenes Kartenteil nötig"
     ),
-    "fehlt_im_bild:bus:cedar-creek-aussen.ende_akt1_bus@cedarCreek.aussen": (
-        "Story-Fahrt (12.12.2026): #fahrzeug:bus>ankunft in derselben Zeile fährt den Bus der Route "
-        "„bus“ bis an den Halt ins Bild; die Prüfung kennt nur feste Kartenbilder"
-    ),
-    "fehlt_im_bild:bus:cedar-creek-aussen.zedernwald@cedarCreek.aussen": (
-        "Akt 1 (Logik Akt 1/2, 8.12.2026): Rat („nimm lieber den Bus“), seit dem Umbau kein "
-        "wartender Bus mehr behauptet"
-    ),
     "fehlt_auf_karte:bus:maple-falls-aussen.juno_frueh@mapleFalls.aussen": (
         "Akt 1 (Logik Akt 1/2, 8.12.2026): Juno läuft zum Bus („sie muss los, zum Bus“), der Bus "
         "selbst steht nicht im Text"
-    ),
-    "fehlt_im_bild:bus:cedar-creek-aussen.zedernpfad_zu@cedarCreek.aussen": (
-        "Akt 1 (Logik Akt 1/2, 8.12.2026): Rat („Mit dem Bus geht es schneller“), behauptet "
-        "keinen Bus im Bild"
-    ),
-    "fehlt_im_bild:bus:maple-falls-park.bushaltestelle@mapleFalls.park": (
-        "Akt 1 (Logik Akt 1/2, 8.12.2026): „Hier hält der Bus“ beschreibt die Haltestelle "
-        "allgemein, kein Bus im Bild behauptet"
     ),
     "fehlt_auf_karte:auto:maple-falls-aussen.einleitung@mapleFalls.aussen": (
         "Akt 1 (Logik Akt 1/2, 8.12.2026): Rückblick auf die Anreise („ein langer Tag im Auto“), "
@@ -106,9 +86,6 @@ GEPRUEFT: dict[str, str] = {
         "Mr. Okoro holt die Kiste aus dem Keller (Handlung im Text); sie ist kein Kartenobjekt."
     ),
     # ---- Akt 4 (Spieltest-Helfer, 8.12.2026 abends; jeder Fall am Ink gelesen)
-    "handlung_ort:turnierleiterin:buehne:capital-arena-halle.turnierleiterin@capitalArena.halle": (
-        "Ankündigung („Das Finale spielst du auf der Bühne“), keine Lage der Turnierleiterin"
-    ),
     "fehlt_im_bild:kiste:crossroads-raststaette.darlene_lieferung@crossroads.raststaette": (
         "Darlene bringt die Kiste in diesem Satz, sie liegt vorher nirgends"
     ),
@@ -161,11 +138,6 @@ GEPRUEFT: dict[str, str] = {
         "Das Blechschild mit dem Finken steht am Pfosten neben der Bank (mf8Finkenzeichen, 55,20); "
         "der Name enthält kein „Schild“"
     ),
-    "fehlt_im_bild:schild:ghost-town-aussen.grab@ghostTown.aussen": (
-        "Der Zweig steinSchildGesehen setzt grabGesehen voraus und läuft darum nie über "
-        "ghostTown.victorBus (nur vor grabGesehen); vom Auslöser grab (50,34) ist gtSteinSchild "
-        "(50,31) im Bild"
-    ),
     "fehlt_im_bild:tafel:weg-desert-summit.testteam_gitter_fehlversuch@wegDesertSummit.diner": (
         "Rat nach der Niederlage: weist auf die Tafel im Diner hin, die Szene spielt draußen beim Testteam"
     ),
@@ -196,10 +168,6 @@ GEPRUEFT: dict[str, str] = {
         "„Die Pokale sind in Big Joes Lieferwagen“: der Wagen steht draußen, die Zeile erklärt das "
         "leere Regal"
     ),
-    "fehlt_im_bild:bus:weg-ironwood-silicon.zurueck_ironwood@wegIronwoodSilicon.raststaette": (
-        "Aufbruchzeile vor dem Kartenwechsel (schwenkstellen_geprueft: aufbruch); der Bus steht an "
-        "der Einfahrt der Raststätte (fz11BusAuf)"
-    ),
     "fehlt_im_bild:auto:ironwood-aussen.kauf@ironwood.aussen": (
         "Mama und Big Joe handeln in der Zeile und bleiben im Bild; der Lieferwagen steht links am "
         "Platz (56,16) zwei Felder außerhalb, ein Schwenk nähme die beiden heraus (9.12.2026)"
@@ -208,9 +176,5 @@ GEPRUEFT: dict[str, str] = {
         "Big Joe, Hank und Priya tragen die Kisten (sie handeln in der Zeile und bleiben im Bild); der "
         "Lieferwagen steht links am Platz (56,16) zwei Felder außerhalb, ein Schwenk nähme die Träger "
         "heraus"
-    ),
-    "fehlt_im_bild:fass:desert-springs-garage.mira_nach_erinnerung@desertSprings.garage": (
-        "Die Ölfässer stehen in der kleinen Garage (ds27Oelfaesser, 4,7), ein Feld neben dem Rand des "
-        "Ausschnitts; Ambrose setzt sich als Geist dazu"
     ),
 }

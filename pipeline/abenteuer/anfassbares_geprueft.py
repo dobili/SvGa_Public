@@ -59,10 +59,6 @@ GEPRUEFT: dict[str, str] = {
     "cedarCreek.aussen ccSchachbrettKlein 44,5": (
         "Maries Brett auf der Kiste (herausforderer-1 bot_marie): gespielt wird über die Figur daneben"
     ),
-    "wegCedarRiverton.bahndamm ccSchachbrettKlein 54,10": (
-        "Quinns Brett auf der Kiste neben seinem Stuhl (weg-cedar-riverton quinn): gespielt wird über "
-        "die Figur"
-    ),
     # Dinge ohne freies Feld davor (ansehdinge.py, 12.12.2026): man spricht die Person daneben an.
     "desertSprings.antiquariat cc4Kasse 14,6": (
         "Kasse auf Okoros Tresen, er steht dahinter; angesprochen wird Okoro über den Tresen "

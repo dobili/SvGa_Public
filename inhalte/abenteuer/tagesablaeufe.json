@@ -6220,7 +6220,7 @@
           "von": 21,
           "bis": 23,
           "karte": "ironwood.kantine",
-          "feld": [10, 9],
+          "feld": [16, 10],
           "tut": "steht",
           "blick": "unten"
         },

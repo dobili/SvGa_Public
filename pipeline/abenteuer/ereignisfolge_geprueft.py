@@ -128,8 +128,8 @@ GEPRUEFT: dict[str, str] = {
         "Steg frei, du gehst gleich hinüber)"
     ),
     "unter_den_fuessen:lockportSteg:lockport-aussen.steg_s3@lockport.aussen": (
-        "Unmittelbare, sichtbare Folge der Handlung des Helden in dieser Szene (Imogen nimmt "
-        "dich am Arm über den Steg)"
+        "Der Knoten meldet nur, dass der Steg wieder offen ist, und endet dort; die Karte baut sich "
+        "erst nach dem Gespräch um (useDialogende.ts)"
     ),
     "unter_den_fuessen_figur:heimwegNadelGesehen:maple-falls-clubraum.pratt_und_heimweg@mapleFalls.clubraum": (  # noqa: E501
         "Figur kommt oder geht sichtbar: Die App lässt Figuren, deren Bedingung nach dem "

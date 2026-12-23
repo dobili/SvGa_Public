@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { aufstellungsstunde } from "./auftritt";
 import { nachtsheim } from "./nachtsheim";
+import { ZIELE } from "./spieluhr";
 import {
   blockZur,
   nachTagesablauf,
@@ -96,6 +97,17 @@ describe("nachtsheim", () => {
   it("lässt in Riverton nachts niemanden stehen, auch kein Ziel (Akt 2, 23.12.2026)", () => {
     const heim = weg("riverton", { gefundenSchluessel: true }, ["tamsin", "albescu"], 23);
     expect(heim).toEqual(expect.arrayContaining(["tamsin", "albescu", "slick", "harlan"]));
+  });
+
+  it("lässt {rivale} an der Stahlbrücke bis 23 Uhr warten, solange die Verabredung offen ist", () => {
+    // „bis Abend“ (19 Uhr) und „bis Nacht“ (22 Uhr) führen beide in dieses Fenster.
+    const offen = (stunde: number) => ({ einladungVerabredet: true, stunde });
+    for (const h of [ZIELE.abend ?? 0, ZIELE.nacht ?? 0, 7]) {
+      expect(weg("ironwood", offen(h), [], h)).not.toContain("victorBruecke");
+    }
+    for (const h of [23, 0, 6]) expect(weg("ironwood", offen(h), [], h)).toContain("victorBruecke");
+    // Erwachsene ruhen wie sonst.
+    expect(weg("ironwood", offen(23), ["gus"], 23)).toContain("gus");
   });
 
   it("lässt niemanden vor den Augen des Spielers verschwinden", () => {

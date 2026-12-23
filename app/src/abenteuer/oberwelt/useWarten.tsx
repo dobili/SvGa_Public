@@ -19,9 +19,11 @@ import { naechsterAufbauOhneAuftritt } from "./auftrittsgedaechtnis";
 import { szeneAus, type Oberweltkern } from "./kern";
 import { ruheplatz, type Ruhe } from "./ruheplatz";
 import { KACHEL } from "./szene";
+import { geladeneAblaeufe } from "./tagesaufstellung";
 import { Warteauswahl } from "./Warteauswahl";
 import { Zeitraffer } from "./Zeitraffer";
 import { meldeWartelage, type Warteziel } from "./wartewunsch";
+import { zielruhe } from "./zielruhe";
 
 /** So oft fragt der Ruheplatz nach der Lage des Helden. */
 const RUHE_TAKT_MS = 400;
@@ -88,11 +90,15 @@ export function useWarten(
   };
   const stand = k.stand;
   const moeglich = frei && !abblende && !auswahl;
+  const daten = k.welt?.daten;
+  const ruht = stand && daten ? zielruhe(stand, daten, geladeneAblaeufe()) : null;
   useEffect(() => {
-    const lage = stand ? { moeglich, stunde: stundeJetzt(stand), tag: spieltag(stand) } : null;
+    const lage = stand
+      ? { moeglich, stunde: stundeJetzt(stand), tag: spieltag(stand), ruht }
+      : null;
     // warteBis liest den Kern über die Ref.
     meldeWartelage(lage, warteBis);
-  }, [moeglich, stand]);
+  }, [moeglich, stand, ruht]);
   useEffect(() => {
     // Beim Verlassen der Oberwelt kann das Menü nicht mehr warten.
     return () => meldeWartelage(null, null);
@@ -117,7 +123,9 @@ export function useWarten(
       : null;
   const element = (
     <>
-      {auswahl && <Warteauswahl beiZiel={warteBis} beiAbbruch={() => setzeAuswahl(false)} />}
+      {auswahl && (
+        <Warteauswahl ruht={ruht} beiZiel={warteBis} beiAbbruch={() => setzeAuswahl(false)} />
+      )}
       {raffer && (
         <Zeitraffer
           von={raffer.von}

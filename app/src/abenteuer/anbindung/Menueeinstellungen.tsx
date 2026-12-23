@@ -26,6 +26,11 @@ export function Menueeinstellungen({ beiSchliessen }: { readonly beiSchliessen: 
             <Tageszeit stunde={lage.stunde} tag={lage.tag} />
           </p>
           <h3>{tSpiel("warten.titel")}</h3>
+          {lage.ruht && (
+            <p className="abenteuer-hinweistext" data-testid="abenteuer-warten-ruht">
+              {tSpiel(lage.ruht)}
+            </p>
+          )}
           <div className="abenteuer-wartezeile">
             {WARTEZIELE.map((z) => (
               <button

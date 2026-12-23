@@ -176,6 +176,10 @@
           "description": "Von 21 bis 7 Uhr ist die Person nicht an ihrem Szenenplatz, auch wenn `wenn` gilt (Befund N6, 22.12.2026): true oder eine Bedingung, ab wann das gilt; ausgenommen, wer Ziel einer Quest ist (app/src/abenteuer/regeln/nachtsheim.ts). Kann die Person selbst eine Quest beginnen, schließt die Bedingung diesen Stand aus.",
           "type": ["boolean", "string"]
         },
+        "ruht_text": {
+          "description": "Textschlüssel: wann diese Person wieder da ist, wenn sie nachts fehlt und als Nächstes gebraucht wird (Stahlbrücke in Ironwood, 23.12.2026). Ohne ihn sagen Tagebuch und „Warten …“ allgemein „bis zum Morgen“ (app/src/abenteuer/oberwelt/zielruhe.ts).",
+          "$ref": "#/$defs/textschluessel"
+        },
         "geist": {
           "description": "Die Figur ist ein Geist (Wunsch des Autors, 13.11.2026; bisher Ambrose): auf allen Karten leicht durchsichtig mit kühlem Schimmer und sanftem Schweben, das Porträt im Dialog leicht durchsichtig; in Erinnerungen nicht (app/src/abenteuer/regeln/geist.ts).",
           "type": "boolean"

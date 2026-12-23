@@ -18,6 +18,8 @@ export interface Wartelage {
   readonly moeglich: boolean;
   readonly stunde: number;
   readonly tag: number;
+  /** Textschlüssel, wann das nächste Ziel wieder da ist, wenn es gerade schläft (zielruhe.ts). */
+  readonly ruht: string | null;
 }
 
 let lage: Wartelage | null = null;
@@ -30,7 +32,12 @@ export function meldeWartelage(
   wie: ((ziel: Warteziel) => void) | null,
 ): void {
   ausfuehren = wie;
-  if (neu?.moeglich === lage?.moeglich && neu?.stunde === lage?.stunde && neu?.tag === lage?.tag) {
+  if (
+    neu?.moeglich === lage?.moeglich &&
+    neu?.stunde === lage?.stunde &&
+    neu?.tag === lage?.tag &&
+    neu?.ruht === lage?.ruht
+  ) {
     return;
   }
   lage = neu;

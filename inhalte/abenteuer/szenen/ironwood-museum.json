@@ -141,7 +141,13 @@
     },
     {
       "moebel": "iw9VitrineGlasfunke",
-      "feld": [17, 9]
+      "feld": [17, 9],
+      "wenn": "nicht glasfunkeGefunden"
+    },
+    {
+      "moebel": "iw23VitrineOhneFunke",
+      "feld": [17, 9],
+      "wenn": "glasfunkeGefunden"
     },
     {
       "moebel": "iw8Schaukasten3",

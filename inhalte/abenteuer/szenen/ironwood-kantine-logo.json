@@ -331,11 +331,6 @@
       "id": "pokalkarton"
     },
     {
-      "moebel": "mf3Pokal",
-      "feld": [0, 0],
-      "auf": "pokalkarton"
-    },
-    {
       "moebel": "rv5TuerSuedGlas",
       "feld": [17, 19],
       "an_wand": true,

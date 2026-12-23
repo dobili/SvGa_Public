@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schach-von-grund-auf.com/schemas/abenteuer-aussehen.schema.json",
+  "title": "Schach-Abenteuer: Aussehen der Personen (Vorlage für Texte, Prüfung aussehen.py)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "erklaerung", "personen"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "erklaerung": { "type": "string" },
+    "personen": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["beschreibung"],
+        "properties": {
+          "beschreibung": { "type": "string", "minLength": 1 },
+          "passt": {
+            "type": "array",
+            "items": { "type": "string" },
+            "uniqueItems": true
+          },
+          "traegt": {
+            "type": "array",
+            "items": { "type": "string" },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

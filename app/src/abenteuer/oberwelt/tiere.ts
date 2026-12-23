@@ -8,6 +8,7 @@
  * („Bis dahin steht ein naher Ersatz“) und Auftrag Runde 7 („Eine Schar wird als drei bis fünf
  * Tiere gezeichnet“).
  */
+import { BILDRATE, RENN_BILDRATE } from "./weltmassstab";
 import { streuwert, type Belebung, type Feld } from "./belebung";
 import tierarten from "./tierarten.json";
 
@@ -77,14 +78,24 @@ const FUSSWEGE_JE_ZYKLUS = 2;
  * soll etwa so weit tragen, wie die Füße gehen (Hauptchat, 23.11.2026). Ohne gemessenen Fußweg 1.
  * Beispiel: Pferd, Fußweg 6,8 px, 0,8 Kacheln/s bei Kachel 16 → 7,7 px je Zyklus, die Beine
  * schaffen 13,6 → 0,6 (ruhiger Schritt); im Galopp mit 2,5 Kacheln/s → 1,3.
+ * `rennt`: Die Animation der Rennbilder läuft von sich aus 1,6-mal so schnell; ohne das Abziehen
+ * liefen Wildpferde mit 40 Bildern je Sekunde (Kürbishof, 23.12.2026).
  */
-export function gangfaktor(bild: Tierbild, kachelnJeSekunde: number, kachel: number): number {
+export function gangfaktor(
+  bild: Tierbild,
+  kachelnJeSekunde: number,
+  kachel: number,
+  rennt = false,
+): number {
   if (!bild.schritt || kachelnJeSekunde <= 0) return 1;
   const weg = kachelnJeSekunde * kachel * GEHZYKLUS_S;
   const gross = kachelnJeSekunde > SCHRITTTEMPO ? GANG_GROSS_RENNT : GANG_GROSS_GEHT;
   const spanne = bild.laenge >= GROSS_AB ? gross : GANG_KLEIN;
   const faktor = weg / (bild.schritt * FUSSWEGE_JE_ZYKLUS);
-  return Math.min(spanne.hoechstens, Math.max(spanne.mindestens, faktor));
+  return (
+    Math.min(spanne.hoechstens, Math.max(spanne.mindestens, faktor)) /
+    (rennt ? RENN_BILDRATE / BILDRATE : 1)
+  );
 }
 
 /** Spalten eines Tierbogens, Bilder je Zustand (vier Richtungen) und erste Bilder der Reihen. */

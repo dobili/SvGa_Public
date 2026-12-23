@@ -398,7 +398,7 @@ Heute Abend, habe ich gesagt. #sprecher:victor #stimmung:nachdenklich
 // Hank, Priya und Mama sichtbar aus der Tür kommen (ironwood.bigJoeKauf usw., auftritt.wartet).
 // Zeitbrücke B1: Die neun Tage sind schon vergangen (Studientage, Joes Anruf); Mama hat {held}
 // hergefahren. Ohne mamaSpielt bleibt sie im Wagen (ironwood.mamaKauf erscheint nicht).
-Mama hat dich bis ans Werkstor gefahren. Hinter dir läuft noch der Motor. #sprecher:erzaehler #musik:aus #stelle:held>65,22 #klang:wagen
+Mama hat dich hergefahren. {mamaSpielt:Sie ist gleich hineingegangen, zu Big Joe.|Sie wartet draußen vor dem Tor.} #sprecher:erzaehler #musik:aus #stelle:held>65,22
 Hinter dem Tor stehen mehr Leute als an einem Schichtwechsel. #sprecher:erzaehler #stelle:victor>66,23
 Niemand redet laut. #sprecher:erzaehler #stelle:grahamHale>66,21
 Am Werkstor hängt ein neues Schild, weiß und glänzend: „Perfect Move Trainingszentrum Ironwood. Eröffnung im Januar.“ #sprecher:erzaehler #musik:aus #bild:schild_werkstor

@@ -387,7 +387,7 @@ Tonight, I said. #sprecher:victor #stimmung:nachdenklich
 // Konzernton. Big Joe kommt heraus: Stille, nur das Klirren der Pokale.
 // Anwesenheit (28.11.2026): Die Szene spielt vor der Kantine hinter dem Werkstor, damit Big Joe,
 // Hank, Priya und Mama sichtbar aus der Tür kommen (ironwood.bigJoeKauf usw., auftritt.wartet).
-Mom has driven you right up to the works gate. Behind you the engine is still running. #sprecher:erzaehler #musik:aus #stelle:held>65,22 #klang:wagen
+Mom has driven you here. {mamaSpielt:She went straight inside, to Big Joe.|She is waiting outside the gate.} #sprecher:erzaehler #musik:aus #stelle:held>65,22
 There are more people behind the gate than at a shift change. #sprecher:erzaehler #stelle:victor>66,23
 Nobody talks loudly. #sprecher:erzaehler #stelle:grahamHale>66,21
 A new sign hangs on the factory gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:schild_werkstor

@@ -13,6 +13,7 @@
 import type Phaser from "phaser";
 import { geschwindigkeit, istSchraege, type Achtrichtung } from "./achtrichtung";
 import { tiefeReicht } from "./koerpertiefe";
+import { KOERPER_MITTE } from "./heldkoerper";
 import { koerperFrei, querziel } from "./laufhilfe";
 import { schraegschritt } from "./schraeglauf";
 import type { Punktabfrage } from "./standlage";
@@ -115,11 +116,47 @@ export function bewegeHeld(
   halteVorEngstelle(held, koerper, delta, zellfrei);
 }
 
+/** Letzte Lage mit Körpertiefe, je Held. */
+const letzteGuteLage = new WeakMap<object, { readonly x: number; readonly y: number }>();
+/** Weiter trägt ihn auch das längste Bild (200 ms, auf dem Rad) nicht (Pixel): sonst versetzt. */
+const SCHRITT_HOECHSTENS = 32;
+
+/**
+ * Holt den Helden an den Rand einer Engstelle zurück, in die ihn ein zu großer Schritt trug.
+ *
+ * Warum: halteVorEngstelle rechnet mit der Dauer des letzten Bildes, die Physik bewegt ihn aber mit
+ * der des nächsten. Auf einem langsamen Gerät war der Schritt größer, und danach durfte er im Spalt
+ * überallhin (Befund von S3, 23.12.2026: Angelladen hinter dem Kühlschrank, Plattenladen hinter den
+ * Regalen). Ausgabe: nichts; der Held steht auf der letzten Lage mit Körpertiefe zwischen seiner
+ * letzten guten Lage und der jetzigen.
+ * Sonderfall: Liegt die gute Lage weiter weg als ein Schritt (Versetzen, neue Karte), bleibt er.
+ */
+function holeAusEngstelle(
+  held: Phaser.Physics.Arcade.Sprite,
+  frei: (x: number, y: number) => boolean,
+): void {
+  const gut = letzteGuteLage.get(held);
+  if (!gut || tiefeReicht(frei, held.x, held.y)) return;
+  const [dx, dy] = [held.x - gut.x, held.y - gut.y];
+  const weite = Math.hypot(dx, dy);
+  if (weite > SCHRITT_HOECHSTENS) return;
+  let rand = gut;
+  for (let weg = 1; weg < weite; weg++) {
+    const lage = { x: gut.x + (dx * weg) / weite, y: gut.y + (dy * weg) / weite };
+    const mitte = { x: lage.x, y: lage.y + KOERPER_MITTE };
+    if (!koerperFrei(mitte, frei) || !tiefeReicht(frei, lage.x, lage.y)) break;
+    rand = lage;
+  }
+  held.x = rand.x;
+  held.y = rand.y;
+}
+
 /**
  * Hält den Helden an, bevor er eine Lage ohne Körpertiefe betritt (koerpertiefe.ts): Die Physik
  * kennt nur den flachen Fußstreifen, der durch Ritzen zwischen zwei Bildern passte. Geht es schräg
  * nicht weiter, bleibt die Achse, auf der die Tiefe reicht (Rutschen an der Engstelle).
- * Sonderfall: Steht er schon ohne Tiefe (Ankunft, Versetzen), darf er überallhin hinaus.
+ * Trug ihn ein langes Bild trotzdem hinein, kommt er zuerst an den Rand zurück (holeAusEngstelle).
+ * Sonderfall: Steht er sonst ohne Tiefe (Ankunft, Versetzen), darf er überallhin hinaus.
  * Beispiel: Ritze zwischen Seilrad und Gondel (Bergstation) → Geschwindigkeit nach rechts 0.
  */
 function halteVorEngstelle(
@@ -128,8 +165,10 @@ function halteVorEngstelle(
   delta: number,
   frei: (x: number, y: number) => boolean,
 ): void {
+  holeAusEngstelle(held, frei);
   const { x, y } = held;
   if (!tiefeReicht(frei, x, y)) return;
+  letzteGuteLage.set(held, { x, y });
   const dt = delta / MS_JE_SEKUNDE;
   const { x: vx, y: vy } = koerper.velocity;
   if (tiefeReicht(frei, x + vx * dt, y + vy * dt)) return;

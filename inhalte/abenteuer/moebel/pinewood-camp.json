@@ -58,7 +58,7 @@
       "quelle": "spiel/eigene/campingstuhl.png",
       "quelle_fein": "spiel/eigene/f15/campingstuhl.png",
       "fein": 1.5,
-      "sitzkante": 0.45,
+      "sitzkante": 0.55,
       "breite": 16,
       "hoehe": 32,
       "art": "stuhl",

@@ -26,6 +26,8 @@ import {
   pruefeMaia,
   type Ladefortschritt,
 } from "../../app/maiapaket";
+import { mitZeitlimit } from "../paket/ladehilfen";
+import { SERVER_ZEITLIMIT_MS } from "../paket/paketserver";
 import type { Paketzustand } from "../schnittstelle/paket";
 
 /** Hilfsfunktionen, die Tests ersetzen können (Standard: das echte Maia-Paket der App). */
@@ -63,7 +65,9 @@ export async function mitMaiaPflicht(
   if (spiel.art === "veraltet") return maia.online() ? { art: "fehlt", neuerStand: true } : spiel;
   if (spiel.art !== "fehlt") return spiel;
   if (await maia.geladen()) return spiel;
-  const maiaBytes = await maia.groesse();
+  // Die Größe ist nur Anzeige: Antwortet der Server nicht, kommt die Startkarte ohne sie
+  // (23.12.2026; vorher stand sie dann für immer bei „Spiel wird gesucht …“).
+  const maiaBytes = await mitZeitlimit(maia.groesse(), SERVER_ZEITLIMIT_MS).catch(() => undefined);
   if (maiaBytes === undefined || spiel.bytes === undefined) return { art: "fehlt" };
   return { art: "fehlt", bytes: spiel.bytes + maiaBytes };
 }

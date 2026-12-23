@@ -1,10 +1,14 @@
 """Dauertest der Jahreszeiten (pipeline/abenteuer/jahreszeit.py, RO53.5 vom 24.11.2026).
 
 Warum: Winter ohne Schnee im Süden, Schnee nur im Norden und in den Bergen, kein Sprung vom Schnee in
-den Sommer an einer Kartengrenze. Ohne privates Paket.
+den Sommer an einer Kartengrenze. Ohne privates Paket, außer dem Test auf fehlende Bilder.
 """
 
 import json
+import os
+from pathlib import Path
+
+import pytest
 
 from pipeline.abenteuer import jahreszeit as J
 
@@ -125,3 +129,14 @@ def test_schnee_wo_nie_schnee_liegt(tmp_path):
     befunde = W._schneezeilen(pfad, wetter.get)
     assert len(befunde) == 1 and "(sueden)" in befunde[0]
     assert W.SOMMERWORT.search("Die grünen Kronen der Ahorne")
+
+
+@pytest.mark.skipif(not os.environ.get("SVGA_PRIVAT"), reason="braucht das private Paket (SVGA_PRIVAT)")
+def test_jede_fassung_hat_in_ihrer_jahreszeit_ein_bild():
+    assert J.fehlende_bilder(Path(os.environ["SVGA_PRIVAT"])) == []
+
+
+def test_fehlendes_jahreszeitbild_wird_gemeldet(tmp_path):
+    # Leeres Paket: Der Winterhintergrund von Riverton fehlt, mit dem Stand, der ihn braucht.
+    befunde = J.fehlende_bilder(tmp_path)
+    assert "riverton.aussen-tische-kaputt.winter.png fehlt: Wintereinbruch und Akt 3" in befunde

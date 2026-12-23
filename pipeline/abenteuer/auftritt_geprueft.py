@@ -42,4 +42,12 @@ GEPRUEFT: dict[str, str] = {
         "Gewollt: Der Junge bleibt nach dem Simultan stehen, während Miss Odile dankt und jedes Kind "
         "seinen Dollar in die Dose legt; beim nächsten Betreten ist er fort (Befund 15, 10.12.2026)"
     ),
+    "vor_der_tuer:mama:ironwood-kantine.mama_ankunft@ironwood.kantine": (
+        "Gewollt (Probelauf Akt 2, 23.12.2026): Mama kommt herein und bleibt auf der Fußmatte in der "
+        "Tür stehen, bis alle sie gesehen haben; erst zwei Zeilen später geht sie durch den Raum"
+    ),
+    "erzaehlt:bigJoe:ironwood-kantine.mama_ankunft@ironwood.kantine": (
+        "Kein Auftritt: Big Joe steht schon am Clubtisch und geht Mama drei Schritte entgegen "
+        "(#gehe:bigJoe>31,8)"
+    ),
 }

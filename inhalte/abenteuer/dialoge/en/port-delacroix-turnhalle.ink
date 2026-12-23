@@ -225,8 +225,8 @@ That's Remy. He helps in the tent every evening. During the day he stands at his
 // Kapitel 37: Das Brett liegt im Geigenkasten; der Held sammelt Bretter mit dem Handkarren.
 ~ brettersammelnBegonnen = true
 // Spieltest Akt 3 (Bündel A): Das Bretter-Sammeln beginnt am Tag nach dem Turnier.
-You spend the night on a camp bed in the relief tent, next to Mom. Outside, the water is draining away. #sprecher:erzaehler #licht:nacht #uhr:nacht
-The next morning the gym is empty except for the folding tables. #sprecher:erzaehler #uhr:morgen
+You spend the night on a camp bed in the relief tent, next to Mom. Outside, the water is draining away. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:brueckeNotzeltNacht
+The next morning the gym is empty except for the folding tables. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 The woman with the white hair is called Miss Odile. She's a music teacher and has run the club for thirty years. #sprecher:erzaehler
 She lays your board in an empty violin case and closes the lid. #sprecher:erzaehler
 It's dry in there. Fetch it when you need it, not before. #sprecher:odile #stimmung:nachdenklich
@@ -405,7 +405,8 @@ Will you play a simul against the town's children? Every child puts a dollar in 
 Three tables, three children. Lou sits down at the table on the left and sets up the pieces as if she's in a hurry. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten #schwenk:3,10
 At the second table stands a boy from the emergency tent. He doesn't want to sit; standing, he can see over the board better. #sprecher:erzaehler #schwenk:notzeltjunge
 At the third, Remy sits down, arms crossed. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
-Miss Odile has set up a position on every board where you stand a little better. You just have to hold it. #sprecher:odile #stimmung:laechelt #schwenk:held
+Miss Odile has set up a position on every board where you stand a little better. #sprecher:erzaehler #schwenk:held
+You just have to hold it. #sprecher:odile #stimmung:laechelt
 -> simultan_runde
 
 === simultan_runde ===
@@ -451,7 +452,7 @@ But you play alone. #sprecher:remy #stimmung:nachdenklich
 I'm sorry. The glass people brought us screens when we needed blankets. #sprecher:remy #stimmung:nachdenklich
 * [“You weren't entirely wrong. I didn't find that move.”]
 - Remy looks at you for a long time. Then he takes the trumpet out of its case and plays the fast part. #sprecher:erzaehler #musik:odile.tanz
-The whole gym claps along. Lou pulls a man from the relief tent into the middle to dance. #sprecher:erzaehler
+The whole gym claps along. Lou pulls a man from the relief tent into the middle to dance. #sprecher:erzaehler #gehe:lou>9,9>nebenbei
 Miss Odile presses a card into your hand: a little angel with a shield. #sprecher:erzaehler #gehe:odile>held
 So you don't lose something important to you again. #sprecher:odile #stimmung:laechelt
 ~ gibKarte("schutzengel")

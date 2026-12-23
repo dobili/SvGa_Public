@@ -44,7 +44,7 @@ const STELLEN: readonly Stelle[] = [
     ding: "bahnhof",
     route: "morgenzug",
     leute: ["mamaZug"],
-    zeile: "Morgenzug pfeift",
+    zeile: "Mama kommt aus Port Delacroix",
     vars: { abendMotelGesehen: true, brueckeCanyonGesehen: true, endeAkt3Gesehen: false },
   },
   {

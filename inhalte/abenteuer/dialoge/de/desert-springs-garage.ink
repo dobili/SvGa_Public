@@ -254,7 +254,7 @@ Jetzt! #sprecher:mira #stimmung:bitter
 Mira. #sprecher:tomas #stimmung:nachdenklich
 Sie verschränkt die Arme. Dann drückt sie dir widerwillig den Kupferkaktus in die Hand. #sprecher:erzaehler
 {atmeGesagt and not warumAtmeGefragt: -> warum_atme ->}
-{not abendMotelGesehen: Draußen ist es längst dunkel. Im Motel „Zur Quelle“ wartet euer Zimmer. #sprecher:erzaehler #uhr:nacht}
+{not abendMotelGesehen: Draußen ist es längst dunkel. Im Motel „Zur Quelle“ wartet dein Zimmer. #sprecher:erzaehler #uhr:nacht}
 -> END
 
 = warum_atme

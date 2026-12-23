@@ -7,7 +7,14 @@ und Dialoge schreiben verschiedene Hände (S1, S2), die App liest sie in regeln/
 Aufruf: ``python -m pytest pipeline/tests/test_abenteuer_zeitbruecken.py``
 """
 
-from pipeline.abenteuer.zeitbruecken import beendende, fehlende_eintraege, lade, pruefe
+from pipeline.abenteuer.zeitbruecken import (
+    beendende,
+    fehlende_eintraege,
+    lade,
+    ohne_schauplatz,
+    pruefe,
+    zeilen_ab,
+)
 
 # Ein echter Knoten des Repositorys: ironwood-aussen.ankunft_zu_fuss setzt ankunftIronwoodGesehen.
 PROBE = {
@@ -63,3 +70,16 @@ def test_fehlende_bruecken_werden_gemeldet():
     ohne = [e for e in lade() if e.get("bruecke") not in ("B5", "B6")]
     befunde = fehlende_eintraege(ohne)
     assert [b.split(":")[0] for b in befunde] == ["B5", "B6"]
+
+
+def test_wer_kommt_findet_den_helden_am_schauplatz():
+    """Probelauf Akt 3 (23.12.2026): Mama lief vom Morgenzug quer durch die Stadt."""
+    zug = "Mama kommt. #fahrzeug:morgenzug>ankunft>aus:mamaZug"
+    assert ohne_schauplatz([zug]) == ["mamaZug"]
+    assert ohne_schauplatz([zug + " #stelle:held>30,9"]) == []
+    assert ohne_schauplatz(["Mira kommt. #gehe:mira>held"]) == ["mira"]
+    assert ohne_schauplatz(["Juno kommt. #gehe:juno>held"]) == []
+
+
+def test_zeilen_folgen_dem_tunnel():
+    assert zeilen_ab("=== a ===\n-> b ->\nEnde\n=== b ===\nText\n", "a") == ["-> b ->", "Text", "Ende"]

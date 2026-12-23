@@ -152,18 +152,19 @@ Before you play me, Theo and Nova will test you. That's the custom here. #sprech
 
 === lin_schweigen ===
 ~ schweigenErklaert = true
-You've passed the series. {tageszeit == "abend" or tageszeit == "nacht":Tomorrow evening|Tonight} we play. #sprecher:lin #stimmung:laechelt
+You've passed the series. Tomorrow evening we play. #sprecher:lin #stimmung:laechelt
 // Spieltest Akt 3 (8.12.2026, Bündel A): „Heute Abend“ und gleich danach die Partie um 9 Uhr.
 // Befund 9 des Autors (10.12.2026): Auch der Zweig mit Dashs Karte springt sonst ohne Bild in den Abend.
-// Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
-{tageszeit == "abend" or tageszeit == "nacht": -> lin_nacht ->}
-Rosie waves you over to her food truck: the awning is stuck, and the rush comes at noon. You carry crates until it opens. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAufbau #uhr:11
+// Rückfrage Hauptchat (23.12.2026): Mittags bestanden hieß „Heute Abend“, und danach begann der Vormittag
+// am Food-Truck. Jetzt spielt Dr. Lin immer am nächsten Abend: Nacht im Hotel, Food-Truck um sieben.
+-> lin_nacht ->
+Early in the morning Rosie waves you over to her food truck, the sun still low over the water. The awning is stuck, and the rush comes at noon. You carry crates until it opens. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAufbau #uhr:7
 At noon half the campus stands in line, laptops under their arms. Rosie hands out bags, you take the money. #sprecher:erzaehler #szenenbild:brueckeFoodtruckAndrang #uhr:13
 {dashKarteGegeben: -> lin_schweigen_hm}
 In the evening the academy is almost empty. Dr. Lin is waiting at her desk. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 -> lin_clubkampf
 === lin_nacht ===
-It's too late for today. You spend the night at the hotel by the harbor. #sprecher:erzaehler #licht:nacht #uhr:nacht
+That's enough for today. You sleep at the academy's hotel, on the twelfth floor. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:hotelzimmerAbend
 ->->
 
 === lin_schweigen_hm ===

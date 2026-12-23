@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { begleiterfeld } from "./begleiter";
-import { freiesFeldBei, seitlichZuerst, senkrechtBesetzt } from "./feldbelegung";
+import { freiesFeldBei, seitlichZuerst, senkrechtBesetzt, stufenNeben } from "./feldbelegung";
 import { folgeziel } from "./gefolgeplatz";
 
 /** Besetzt sind genau die genannten Felder. */
@@ -31,6 +31,20 @@ describe("senkrechtBesetzt und seitlichZuerst", () => {
       { x: 32, y: 6 },
       { x: 33, y: 7 },
     ]);
+  });
+});
+
+describe("stufenNeben", () => {
+  it("seitlich vor darüber vor darunter: niemand deckt den Helden zu", () => {
+    const rechts = { x: 6, y: 4 };
+    const oben = { x: 5, y: 3 };
+    const unten = { x: 5, y: 5 };
+    const held = auf([5, 4]);
+    expect(stufenNeben([unten, oben, rechts], held)).toEqual([[rechts], [oben], [unten]]);
+  });
+  it("steht jemand über und unter dem Feld, zählt es als darunter", () => {
+    const zwischen = { x: 5, y: 5 };
+    expect(stufenNeben([zwischen], auf([5, 4], [5, 6]))).toEqual([[], [], [zwischen]]);
   });
 });
 

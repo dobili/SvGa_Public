@@ -59,6 +59,7 @@ VAR clubkampfPortDelacroixGewertet = false
 VAR amplatz = true
 VAR tageszeit = "tag"
 VAR stunde = 12
+VAR mamaVorausDelacroix = false
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -69,6 +70,7 @@ VAR stunde = 12
     -> END
 }
 ~ ankunftPortDelacroixGesehen = true
+{mamaVorausDelacroix: At the end of the levee Mama is waiting, rubber boots on her feet. #sprecher:erzaehler}
 This air. Salt and wood. #sprecher:ambrose #stimmung:fern
 And tar. And something sweet that's rotting: the magnolias. #sprecher:ambrose #stimmung:fern
 I know this air. #sprecher:ambrose #stimmung:fern
@@ -108,7 +110,7 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
     On the timetable: desert train west, stop at the canyon. The train is already waiting. Beyond the mountains lies Desert Springs. #sprecher:erzaehler
     The train travels through the night. #sprecher:erzaehler #uhr:nacht
-    Then it rattles for hours through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1
+    Then it rattles for hours through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
 - else:
     The timetable lists the desert train west, stop at the canyon. First you want to finish something here. #sprecher:erzaehler
 }
@@ -133,7 +135,7 @@ You get on. #sprecher:erzaehler #fahrzeug:wuestenzugFahrt>abfahrt:held
     On the train the violin case lies on the seat beside you. The lid is open. #sprecher:erzaehler #szenenbild:wuestenzug
     Ambrose and you talk little. It's the silence of two who have quarreled and want to start over. #sprecher:erzaehler
 - else:
-    On the train the violin case lies on the seat beside you. The lid is closed. #sprecher:erzaehler #szenenbild:wuestenzug
+    On the train the violin case lies on the seat beside you. The lid is closed. #sprecher:erzaehler #szenenbild:zugWueste
     Not a sound comes from the case. Outside, the land turns flat and then red. #sprecher:erzaehler
 }
 Around noon the train stops at a lonely platform by the canyon. You get off. #sprecher:erzaehler #uhr:tag

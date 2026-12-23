@@ -373,12 +373,13 @@ I'll name one name, because it's on the contracts: Mr. Dorrance, Sales. He no lo
 * [Look at the walls]
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38): Die Bildschirme hängen nur an der Nordwand über den Tribünen; Kamera dorthin. Fassung „aus“ (ca12WandbildschirmAus) mit bildschirmeAus.
 - ~ bildschirmeAus = true
-Above the stands the screens go dark. One after another. #sprecher:erzaehler #klang:abschaltton #pause:2 #schwenk:ca7Banner
+// Browserprobe (23.12.2026): Möbel mit Bedingung schalten erst nach dem Gespräch um; das Bild zeigt es sofort.
+Above the stands the screens go dark. One after another. #sprecher:erzaehler #klang:abschaltton #pause:2 #szenenbild:arenaBildschirmeAus
 -> aussage_victor
 
 === aussage_victor ===
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 39): Graham steht allein am Fanshop, ein Telefon am Ohr, keine Sponsoren.
-Graham Hale stands by the fan shop, the phone at his ear, and has forgotten it. His face is gray. #sprecher:erzaehler #schwenk:grahamHale
+Graham Hale stands by the fan shop, the phone at his ear, and has forgotten it. His face is gray. #sprecher:erzaehler #schwenk:grahamHale #szenenbild:aus
 I didn't know that. I built the engine. #sprecher:grahamHale #stimmung:ueberrascht
 For training. I never … #sprecher:grahamHale #stimmung:ueberrascht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40): {rivale} geht nur von der Bühne herunter zu Nova, nicht quer durch die Halle.
@@ -394,9 +395,10 @@ Then Big Joe, down by the stands, with hands like shovels. #sprecher:erzaehler #
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Auf der Tribüne sitzen alle (Bild ohne Stehende, Bildwunsch); die Clubs stehen in der Halle.
 // Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026; seit 18.12.2026 ca28TribueneJubel im Figurenmaß (B13).
 ~ publikumSteht = true
-In the stands, eight clubs are on their feet. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2 #schwenk:ca28TribueneJubel
+// Browserprobe (23.12.2026): Möbel mit Bedingung schalten erst nach dem Gespräch um; das Bild zeigt es sofort.
+In the stands, eight clubs are on their feet. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2 #szenenbild:arenaAchtClubsStehen
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
-The tournament director clears her throat. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,16>nebenbei;victor>16,7>nebenbei;nova>10,13>nebenbei
+The tournament director clears her throat. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,16>nebenbei;victor>16,7>nebenbei;nova>10,13>nebenbei #szenenbild:aus
 The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #stimmung:neutral
 // Spieltest Akt 4 (242): Lin, {rivale} und Nova standen danach vor der Turnierleiterin und
 // fingen das Ansprechen ab; der Fortgang klemmte. Sie gehen zurück, das Halbfinale schließt an.
@@ -608,7 +610,7 @@ A gong sounds from the hall. Your hands aren't shaking anymore. #sprecher:erzaeh
 - else:
     ~ finaleTischGesehen = true
     Until evening Nova shows you the city. In the lobby of the players' hotel hang chandeliers and chess pictures without writing. #sprecher:erzaehler #szenenbild:brueckeNovaHotel #uhr:11
-    By the river you lean on the parapet of a stone bridge. Nova tells you how her father brought the device home for the first time. #sprecher:erzaehler #szenenbild:brueckeNovaFluss #uhr:16
+    By the river you lean on the railing, an old stone bridge before you in the low sun. Nova tells you how her father brought the device home for the first time. #sprecher:erzaehler #szenenbild:brueckeNovaFluss #uhr:18
     In the evening a single table with a wooden board stands on the stage, under a spotlight. #sprecher:erzaehler #musik:aus #uhr:abend #gehe:held>13,7 #szenenbild:aus
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 54): Die Turnierleiterin stand unten vor der Bühne; sie kommt jetzt mit {rivale} herauf.
     {rivale} comes in, in the white jacket, and turns out both pockets in front of the arbiter, though nobody asked. #sprecher:erzaehler #gehe:victor>16,7;turnierleiterin>held

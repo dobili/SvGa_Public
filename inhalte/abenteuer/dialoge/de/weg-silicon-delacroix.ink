@@ -63,6 +63,8 @@ VAR versoehnungGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+// Mama ist am Deich an Land gegangen, {held} fuhr zurück (Entscheidung des Autors, 22.12.2026).
+VAR mamaVorausDelacroix = false
 // Spieltest Akt 3 (Bündel C): Mama ist vor dir an Bord gegangen; ohne diesen Eingang stand sie
 // plötzlich neben dir, ohne dass jemand sie erwähnt. Eingang der Karte, wenn noch nicht gesehen.
 === an_bord ===
@@ -89,8 +91,8 @@ In der Kombüse rührt ein Mann mit Kochmütze in einem Topf. Auf der Arbeitspla
 Ruiz, Schiffskoch. Zwei Tage bis Port Delacroix, und keiner an Bord spielt mit mir. #sprecher:schiffskoch #stimmung:laechelt
 // Lektorat 20.11.2026: Nach der Ankunft bleibt Mama im Notzelt; auf späteren Fahrten ist sie nicht an Bord.
 // Spieltest Akt 3 (Fund 158): Mama setzt sich dazu und bleibt sichtbar, statt zum Kaffee zu gehen.
-{not ankunftPortDelacroixGesehen: Mama lehnt sich neben dich an die Arbeitsplatte. #sprecher:erzaehler}
-{not ankunftPortDelacroixGesehen: Spiel ruhig. Ich schau zu. #sprecher:mutter #stimmung:laechelt}
+{mamaAnBord(): Mama lehnt sich neben dich an die Arbeitsplatte. #sprecher:erzaehler}
+{mamaAnBord(): Spiel ruhig. Ich schau zu. #sprecher:mutter #stimmung:laechelt}
 -> ruiz_angebot
 
 === ruiz_angebot ===
@@ -236,14 +238,14 @@ Wenn du so weit bist. Ich fahre ein, sobald die Küste da ist. #sprecher:kapitae
 
 === reling_bug ===
 {not bugGesehen: -> bug_fahrt ->}
-Vorn liegt die Küste, flach und grün. Der Deich kommt näher. #sprecher:erzaehler
+Vorn liegt die Küste, flach und grün. Der Deich kommt näher. #sprecher:erzaehler #szenenbild:aus
 + [An Land gehen]
     -> anlegen
 + [Noch an Bord bleiben]
     -> END
 
 === anlegen ===
-Die Gulf Star legt am Deich an. Die Rampe schlägt auf den Beton. #sprecher:erzaehler
+Die Gulf Star legt am Deich an. Die Rampe schlägt auf den Beton. #sprecher:erzaehler #szenenbild:aus
 ~ reise("wegSiliconDelacroix.deich", "zurueckFaehre")
 -> END
 
@@ -274,10 +276,15 @@ Erst legen wir am Deich an. Wer an Bord bleibt, fährt mit mir zurück, sobald e
 {not bugGesehen: -> bug_fahrt ->}
 {
 - kuesteInSicht:
-    Am Deich werden die Container entladen. Helfer in Gummistiefeln tragen Sandsäcke den Damm hinauf; du bleibst an Bord. #sprecher:erzaehler #uhr:abend
+    Am Deich werden die Container entladen. Helfer in Gummistiefeln tragen Sandsäcke den Damm hinauf; du bleibst an Bord. #sprecher:erzaehler #uhr:abend #szenenbild:aus
+    {mamaAnBord():
+        ~ mamaVorausDelacroix = true
+        Mama nimmt ihre Tasche und geht mit an Land. „Drüben am Deich brauchen sie mich. Komm nach, wenn du so weit bist.“ #sprecher:erzaehler
+    }
 }
-In der Nacht legt die Gulf Star wieder ab. #sprecher:erzaehler #uhr:nacht
-Zwei Tage später tauchen die Glastürme von Silicon Bay aus dem Dunst auf. #sprecher:erzaehler #uhr:morgen+2
+In der Nacht legt die Gulf Star wieder ab. #sprecher:erzaehler #uhr:nacht #licht:nacht #figur:mutter:aus
+Zwei Tage lang nur Wasser und flache Küste. #sprecher:erzaehler #uhr:morgen+2 #szenenbild:brueckeFaehreMorgen
+Dann tauchen die Glastürme von Silicon Bay aus dem Dunst auf. #sprecher:erzaehler #szenenbild:aus
 ~ reise("siliconBay.hafen", "faehre")
 -> END
 
@@ -310,7 +317,7 @@ Auf dem Achterdeck stehen Container mit der Aufschrift „Hochwasserhilfe“. Ei
 }
 ~ angesehenDelfin = true
 Neben dem Schiff springt ein Delfin, grau und glänzend, und ist wieder weg. #sprecher:erzaehler #klang:delfin
-{not ankunftPortDelacroixGesehen: Mama schreit auf wie ein Kind. #sprecher:erzaehler}
+{mamaAnBord(): Mama schreit auf wie ein Kind. #sprecher:erzaehler}
 {bugGesehen and (not abschiedGesehen and not ambroseSchweigt()):
     Du drehst dich nach Ambrose um. Er hat es nicht gesehen. #sprecher:erzaehler #geist:ambrose
     Er sieht nach vorn, auf die Küste. #sprecher:erzaehler
@@ -337,7 +344,7 @@ Er spricht von ZERO, als säße es mit am Brett. #sprecher:erzaehler #pause
 // Spieltest Akt 3 (Bündel A): Die Fahrt dauert zwei Tage (Ruiz); die Uhr springt auf den dritten Morgen.
 // Die Küste erscheint am Südrand der Karte (wf18KuesteFaehre, wenn kuesteInSicht), 9.12.2026.
 ~ kuesteInSicht = true
-Am dritten Morgen kommt vorn die Küste als brauner Strich aus dem Dunst. #sprecher:erzaehler #uhr:morgen+2
+Am dritten Morgen kommt vorn die Küste als brauner Strich aus dem Dunst. #sprecher:erzaehler #uhr:morgen+2 #szenenbild:brueckeFaehreMorgen
 ->->
 
 === pumpenhaus ===
@@ -429,3 +436,7 @@ Schau dir die drei Zettel noch einmal an. Das Brett hängt fest, es wartet. #spr
     Die Kombüse ist zu. Die Suppe zieht über Nacht. #sprecher:schiffskoch #stimmung:laechelt
 }
 -> END
+
+// Fährt Mama auf der Gulf Star mit (orte.json wegSiliconDelacroix.begleiter)?
+=== function mamaAnBord() ===
+~ return not ankunftPortDelacroixGesehen and not mamaVorausDelacroix

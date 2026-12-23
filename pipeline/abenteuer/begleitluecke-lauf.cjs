@@ -16,6 +16,7 @@
 //   wartet  eine Zeile sagt, die Figur warte anderswo, während sie mitgeht
 //   einsteigen  der Held steigt ein (#fahrzeug:ROUTE>abfahrt:held,…), die Begleitung fehlt in der Liste
 //           und bliebe an der Haltestelle stehen (Foto des Autors, Cedar Creek, 22.12.2026)
+//   reise   Text gegen Begleitung vor und nach einer Fahrt (begleitluecke-reise.cjs)
 //
 // Aufruf aus dem Hauptordner:
 //   node pipeline/abenteuer/begleitluecke-lauf.cjs [--startwerte 1] [--sekunden 900] [--alle]
@@ -30,6 +31,7 @@ const { erkunde, nachholen, rueckkehr, SCHRITTE } = require("./gesamtsimulation.
 const { dialog } = require("./gesamtsimulation-dialoge.cjs");
 const { begleiter, sprecherDer } = require("./anwesenheit-lauf.cjs");
 const { GEPRUEFT, EINMAL, OFFEN } = require("./begleitluecke-geprueft.cjs");
+const { reisefunde } = require("./begleitluecke-reise.cjs");
 
 const MILLISEKUNDEN = 1000;
 /** Wie der Text die Begleiter nennt. */
@@ -176,6 +178,19 @@ function offeneUebergaenge(welt, st) {
   return liste;
 }
 
+/**
+ * Derselbe Stand mit der Laterne aus Ednas Laden. Sie ist freiwillig, und die Simulation kauft sie nie;
+ * ohne sie blieb der Steinbruch hinter Ironwood ungeprüft (23.12.2026).
+ */
+const mitLaterne = (st) => ({ ...st, besitz: new Set([...st.besitz, "laterne"]) });
+
+/**
+ * Woher eine Reise kommt, für den Schlüssel: der Knoten; aus einer Erinnerung nur die Datei, denn sie
+ * endet je nach Antworten in verschiedenen Knoten mit derselben Rückkehr (23.12.2026: London endete mit
+ * Startwert 1 in „schlussbild“, mit Startwert 2 in „rueckkehr“).
+ */
+const herkunft = (knoten) => (knoten.startsWith("erinnerung-") ? knoten.split(".")[0] : knoten);
+
 /** Trägt einen Fund ein (je Schlüssel einmal, mit den Ständen, in denen er auftrat). */
 function merke(funde, fund, bild) {
   const alt = funde.get(fund.schluessel) || { ...fund, staende: [] };
@@ -203,6 +218,12 @@ function zielkarten(welt) {
   return ziele;
 }
 
+/** Wer von Juno und Mama steht auf irgendeiner Karte dieses Orts an ihrem Platz? */
+function imOrt(welt, st, karte) {
+  const karten = (welt.karteZuOrt[karte]?.karten || []).map((k) => k.kennung);
+  return new Set(Object.keys(NAMEN).filter((wer) => karten.some((k) => stehtHier(welt, st, k, wer))));
+}
+
 /** Der Mitleser des Spielverlaufs: Wechsel im Gespräch und „wartet“ während des Mitgehens. */
 function mitleser(welt, st, namen, funde) {
   const ziele = zielkarten(welt);
@@ -217,6 +238,7 @@ function mitleser(welt, st, namen, funde) {
       const sauber = text.trim();
       offen.zeilen.push(mitSprecher(text, tags));
       const drin = einsteigende(tags);
+      if (drin) offen.drin = drin;
       if (drin?.includes("held"))
         for (const wer of offen.mit)
           if (!drin.includes(wer) && !bleibtHier(offen.zeilen, wer))
@@ -235,6 +257,22 @@ function mitleser(welt, st, namen, funde) {
       if (!offen) return;
       const bild = kurzbild(st, namen);
       const nach = begleiter(welt, st, folgen?.reise ? folgen.reise.karte : offen.karte);
+      if (folgen?.reise)
+        for (const f of reisefunde({
+          vor: offen.mit,
+          nach,
+          dort: imOrt(welt, st, folgen.reise.karte),
+          zeilen: offen.zeilen,
+          drin: offen.drin || null,
+        }))
+          merke(
+            funde,
+            {
+              schluessel: ["reise", `${herkunft(knoten)}>${folgen.reise.karte}`, f.wer, f.art].join("|"),
+              text: offen.zeilen.join(" / ").slice(-220),
+            },
+            bild,
+          );
       if (!folgen?.reise)
         for (const w of wechsel(offen.mit, nach))
           if (
@@ -257,8 +295,11 @@ function mitleser(welt, st, namen, funde) {
   };
 }
 
-/** Ein Lauf: spielt das Spiel und geht bei jedem neuen Stand der Begleitung alle Wege ab. */
-function lauf(startwert, sekunden, funde) {
+/**
+ * Ein Lauf: spielt das Spiel und geht bei jedem neuen Stand der Begleitung alle Wege ab.
+ * In `abgelaufen` landet der Startwert, wenn das Zeitbudget vor dem Ende aufgebraucht war.
+ */
+function lauf(startwert, sekunden, funde, abgelaufen = []) {
   const welt = ladeWelt();
   const st = neuerStand(startwert);
   const namen = merker(welt);
@@ -269,8 +310,14 @@ function lauf(startwert, sekunden, funde) {
     const bild = kurzbild(st, namen);
     if (staende.has(bild)) return false;
     staende.add(bild);
-    for (const [karte, a] of offeneUebergaenge(welt, st))
+    const offen = offeneUebergaenge(welt, st);
+    const bekannt = new Set(offen.map(([, a]) => a));
+    const licht = mitLaterne(st);
+    const dunkel = offeneUebergaenge(welt, licht).filter(([, a]) => !bekannt.has(a));
+    for (const [karte, a] of offen)
       for (const f of pruefeUebergang(buehne, st, karte, a)) merke(funde, f, bild);
+    for (const [karte, a] of dunkel)
+      for (const f of pruefeUebergang(buehne, licht, karte, a)) merke(funde, f, bild);
     return false; // weiterspielen
   };
   const frist = Date.now() + sekunden * MILLISEKUNDEN;
@@ -278,6 +325,7 @@ function lauf(startwert, sekunden, funde) {
   nachholen(welt, st, frist, SCHRITTE);
   rueckkehr(welt, st, frist, SCHRITTE);
   pruefe();
+  if (Date.now() >= frist) abgelaufen.push(startwert);
   return staende;
 }
 
@@ -288,18 +336,23 @@ function hauptprogramm(liste) {
   };
   const funde = new Map();
   const staende = new Set();
+  const abgelaufen = [];
   for (const s of wert("--startwerte", "1").split(",").map(Number))
-    for (const b of lauf(s, Number(wert("--sekunden", "900")), funde)) staende.add(b);
+    for (const b of lauf(s, Number(wert("--sekunden", "900")), funde, abgelaufen)) staende.add(b);
   console.log(`${staende.size} Stände der Begleitung`);
   const neu = [...funde.values()].filter((f) => !GEPRUEFT[f.schluessel] && !OFFEN[f.schluessel]);
   for (const f of liste.includes("--alle") ? funde.values() : neu)
     console.log(`${f.schluessel} – „${f.text}“\n    Stand: ${f.staende.join("\n           ")}`);
   const veraltet = [...Object.keys(GEPRUEFT), ...Object.keys(OFFEN)].filter((k) => !funde.has(k));
   for (const k of veraltet) console.log(`veraltete Ausnahme: ${k}`);
+  // Ein abgebrochener Lauf kennt den Rest der Geschichte nicht (23.12.2026: 0 Funde, aber vier
+  // „veraltete“ Ausnahmen aus Akt 4, weil er ihn nie erreichte): Er zählt nicht als bestanden.
+  for (const s of abgelaufen)
+    console.log(`Zeitbudget erreicht (Startwert ${s}): Lauf zählt nicht, --sekunden erhöhen`);
   console.log(`${neu.length} Funde`);
-  return neu.length > 0 || veraltet.length > 0 ? 1 : 0;
+  return neu.length + veraltet.length + abgelaufen.length > 0 ? 1 : 0;
 }
 
 if (require.main === module) process.exitCode = hauptprogramm(process.argv.slice(2));
 
-module.exports = { wechsel, nennt, einsteigende, bleibtHier, merker, offeneUebergaenge, probebuehne, pruefeUebergang, schonErzaehlt, lauf, WARTET };
+module.exports = { wechsel, nennt, einsteigende, bleibtHier, merker, mitLaterne, herkunft, offeneUebergaenge, probebuehne, pruefeUebergang, schonErzaehlt, lauf, WARTET };

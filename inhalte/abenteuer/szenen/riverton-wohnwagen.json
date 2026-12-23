@@ -27,17 +27,24 @@
     {
       "moebel": "rv30PokalDoseRot",
       "auf": "bord",
-      "versatz": [-15, -3]
+      "versatz": [-15, -3],
+      "wenn": "nicht dosenEingepackt"
     },
     {
       "moebel": "rv30PokalDoseBlau",
       "auf": "bord",
-      "versatz": [0, -3]
+      "versatz": [0, -3],
+      "wenn": "nicht dosenEingepackt"
     },
     {
       "moebel": "rv30PokalDoseGruen",
       "auf": "bord",
-      "versatz": [15, 2]
+      "versatz": [15, 2],
+      "wenn": "nicht dosenEingepackt"
+    },
+    {
+      "moebel": "mf2KartonOffen",
+      "feld": [4, 5]
     },
     {
       "moebel": "rv8Querbett",
@@ -140,7 +147,7 @@
   "figuren": [
     {
       "name": "slickWohnwagen",
-      "feld": [5, 5],
+      "feld": [6, 5],
       "blick": "links"
     }
   ],

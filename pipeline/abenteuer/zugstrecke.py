@@ -6,7 +6,7 @@ ein, und Juno nahm mit den Rädern den Zug. Die Strecke endet in Cedar Creek am 
 Regel: Zu jedem ``reise("KARTE", …)`` gehören die Zeilen davor bis zur Wahl oder zum Kopf des Knotens. Es
 ist eine Zugreise, wenn eine von ihnen ein Zugbild (``ZUGBILDER``) oder eine Zugroute (``#fahrzeug``) hat
 oder vom fahrenden Zug erzählt.
-Befunde: **ende**, wenn die Zielkarte kein Gleis hat und keine Zeile ein anderes Verkehrsmittel fürs letzte
+Befunde: **ende**, wenn der Zielort kein Gleis hat und keine Zeile ein anderes Verkehrsmittel fürs letzte
 Stück nennt; **anfang**, wenn die Karte des Dialogs kein Gleis hat und keine Zeile den Ort mit Gleis nennt,
 in dem der Zug steht.
 Grenze: Die Karte des Dialogs folgt aus dem Dateinamen (``riverton-aussen.ink`` → riverton.aussen).
@@ -77,10 +77,12 @@ def befunde(reise: Zugreise, mit_gleis: dict[str, str]) -> list[str]:
     text = " ".join(reise.text)
     wo = f"{reise.datei}.{reise.knoten} (Zeile {reise.zeile})"
     gefunden = []
-    if reise.nach not in mit_gleis and not WEITER.search(text):
+    # In einem Ort mit Bahnhof geht es das letzte Stück zu Fuß (Riverton: Bahnhof → Pavillon).
+    orte_mit_gleis = {k.split(".")[0] for k in mit_gleis}
+    if reise.nach.split(".")[0] not in orte_mit_gleis and not WEITER.search(text):
         gefunden.append(f"ende: {wo}: Der Zug fährt nach {reise.nach}, dort liegt kein Gleis")
     ort = reise.von.split(".")[0]
-    am_gleis = any(k.split(".")[0] == ort for k in mit_gleis)
+    am_gleis = ort in orte_mit_gleis
     # Der Zielort allein („die Stationen bis Riverton“) sagt nicht, wo man einsteigt.
     bahnhoefe = set(mit_gleis.values()) - {mit_gleis.get(reise.nach)}
     if not am_gleis and not any(name in text for name in bahnhoefe):

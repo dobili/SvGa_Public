@@ -221,8 +221,8 @@ What do you want? #sprecher:ward #stimmung:nachdenklich
 // Kapitel 52, vor der Partie: Mama kommt zum ersten Mal den Pfad herauf.
 === ward_laurie ===
 ~ wardLaurieGesagt = true
-In the morning Mom comes up the path. It's the first time she's been up here. #sprecher:erzaehler #uhr:morgen #gehe:mutterHuette>held
-{rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler #gehe:victorHuette>10,4
+In the morning Mom comes up the path. It's the first time she's been up here. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen
+{rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held;victorHuette>10,4
 She and Ward look at each other across the hut. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
@@ -440,9 +440,9 @@ Ward bought the notebook years ago at the antique bookshop in Desert Springs. Th
 === ward_woche ===
 ~ brueckeWardGesehen = true
 Before you play on: one week up here. Wood, endgames, air. #sprecher:ward #stimmung:neutral
-On the first morning you chop wood in the snow. Ward stacks the logs without counting and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+On the first morning Ward chops wood in the snow, and you stack the logs. She doesn't count and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Evenings by the fire: king and pawn against king, again and again, until you see the squares before you count them. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
-On the fourth day you climb on snowshoes up to the mountain station. At the top the cable car disappears into the white. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+On the fourth day you climb on snowshoes up to the mountain station. High up on the rock hangs the cable car, tiny. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
 In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorrow, she says. Nothing more. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 
@@ -450,8 +450,8 @@ In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorro
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
-On the fifth day it's {rivale}'s turn. The man in the gray suit waits outside. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>6,7 #uhr:tag+1
-Ward won't let him into the hut. #sprecher:erzaehler
+On the fifth day it's {rivale}'s turn. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
+Outside, the man in the gray suit is waiting. Ward won't let him into the hut. #sprecher:erzaehler #szenenbild:aus #gehe:victorHuette>6,7
 In here there are players and a fire. You are neither. #sprecher:ward #stimmung:bitter
 // Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
 {rivalin:

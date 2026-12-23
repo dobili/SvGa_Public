@@ -132,9 +132,12 @@ She pushes the hawk and the bison over to you. Yours come onto the board when yo
         You learn them, I said. You've learned it. #sprecher:ambrose #stimmung:froh
     }
 - "remis":
-    A draw. Kira nods. For the second time, that's really good. #sprecher:kira #stimmung:laechelt
+    A draw. #sprecher:kira #stimmung:laechelt
+    Kira nods. #sprecher:erzaehler
+    For the second time, that's really good. #sprecher:kira #stimmung:laechelt
 - else:
-    Kira gathers up the pieces. The hawk came from behind again, didn't it? It always does. #sprecher:kira #stimmung:laechelt
+    Kira gathers up the pieces. #sprecher:erzaehler
+    The hawk came from behind again, didn't it? It always does. #sprecher:kira #stimmung:laechelt
     Next time bring it in earlier. Then you'll have it when you need it. #sprecher:kira #stimmung:neutral
 }
 {not familieAbendErwaehnt:
@@ -395,8 +398,8 @@ The yellow school bus. A forgotten pocket chess set lies on the back seat. #spre
 // gilt erst beim nächsten Betreten (orte.json `fassung_beim_betreten`); dieser Eingang erzählt es.
 === diplomtag_aufgebaut ===
 ~ diplomtagAufgebaut = true
-Overnight they have rebuilt the schoolyard: a grandstand of planks, stone tables with boards, pennants between the lamps. #sprecher:erzaehler #uhr:morgen
-Kira comes running across the yard, a stack of painted diplomas in her hands. #sprecher:erzaehler
+Overnight they have rebuilt the schoolyard: a grandstand of planks, stone tables with boards, pennants between the lamps. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeSchulhofNacht
+Kira comes running across the yard, a stack of painted diplomas in her hands. #sprecher:erzaehler #szenenbild:aus
 -> END
 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf

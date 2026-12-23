@@ -104,6 +104,7 @@ VAR joeAngerufen = false
 VAR angelnOffen = false
 VAR angelnGesehen = false
 VAR weihnachtenGesehen = false
+VAR dezemberGesehen = false
 VAR dinerLilyOffen = false
 VAR lilyKreideGesehen = false
 VAR dinerLos = false
@@ -375,7 +376,7 @@ Mamas Telefon klingelt. Sie hört nur zu und nimmt den Mantel. #sprecher:erzaehl
 Joe. Sie verkaufen das Werk. #sprecher:mutter #stimmung:verschlossen
 Ich fahr hin. Jetzt. #sprecher:mutter #stimmung:verschlossen
 * [„Ich komm mit.“]
-- Die ganze Fahrt sagt sie nichts. Nur an der Eisenbrücke atmet sie einmal tief. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+- Juno quetscht sich auf die Rückbank, neben Mamas Tasche. Die ganze Fahrt sagt Mama nichts. Nur an der Eisenbrücke atmet sie einmal tief. #sprecher:erzaehler #szenenbild:autofahrtIronwood
 ~ reise("ironwood.aussen", "pfoertnerTuer")
 -> END
 
@@ -385,12 +386,28 @@ Ich fahr hin. Jetzt. #sprecher:mutter #stimmung:verschlossen
 Oma Ruth fragt, ob wir Weihnachten kommen. Joe auch. Er sagt, das Stahlbrett steht schon in der Garage. #sprecher:mutter #stimmung:laechelt
 * [„Wir kommen.“]
 - ~ weihnachtenGesehen = true
+-> dezember_treppe ->
 Am Heiligabend zeigt Oma Ruth Mama, wie man Zimtsterne aussticht. Mama kann es noch. Juno hat Mehl auf der Nase. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 Am zweiten Feiertag spielen Mama und Joe in der Garage am Stahlbrett, bis nach Mitternacht. Die halbe Straße sieht zu. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
 An Silvester steigt das Feuerwerk über den Schloten auf. Juno schreibt mit der Wunderkerze ein J in die Luft. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
 Ein paar Tage nach Neujahr packst du den Rucksack für Silicon Bay. Mama bringt dich zum Bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
 ~ reise("ironwood.aussen", "bushaltestelle")
 -> END
+
+=== dezember_treppe ===
+// Dieselbe Szene wie ironwood-aussen.dezember_treppe (eigene Ink-Datei, deshalb hier noch einmal).
+~ dezemberGesehen = true
+Im Dezember, auf der Treppe vor der Schule, fragt Juno zum dritten Mal, was auf der Brücke noch war. #sprecher:erzaehler #musik:mama.schnee #szenenbild:brueckeDezemberTreppe
+Und warum du danach so lange auf ein Geländer gestarrt hast. #sprecher:erzaehler
+* [„In dem Brett wohnt jemand.“]
+- Sie lacht nicht. Sie blättert im Tagebuch weit zurück, bis in den September, und dreht es zu dir um. #sprecher:erzaehler
+In rosa Tinte, zwischen einer verlorenen Partie und einem Sticker: „{held} redet mit dem Brett. Nicht fragen. Noch nicht.“ #sprecher:erzaehler #bild:tagebuch_september
+Ich hab gewartet. Wie heißt er? #sprecher:juno #stimmung:froh #bild:aus
+Ist er nett? Kann er mich sehen? #sprecher:juno #stimmung:froh
+Findet er meine Züge schlimm? #sprecher:juno #stimmung:froh
+Sag ihr, dass ihr Turm in Cedar Creek einen ehrenvollen Tod gestorben ist. #sprecher:ambrose #stimmung:lachtOhneSpott
+Sie strahlt eine Woche lang. #sprecher:erzaehler
+->->
 
 === diner_warten ===
 Um sieben. Lily wartet draußen an ihrem Kreidebrett. #sprecher:mutter #stimmung:laechelt

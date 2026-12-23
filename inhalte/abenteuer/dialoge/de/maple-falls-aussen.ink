@@ -111,7 +111,7 @@ Morgen! Ich erklär dir morgen alles! #sprecher:juno #stimmung:froh
 ~ junoGetroffen = true
 {angesprochen:Ein Mädchen mit zwei Zöpfen kommt von der Bushaltestelle auf dich zu, unter dem Arm ein Heft, das ein Gummiband zusammenhält. Ihr ganzes Gesicht geht auf.|An der Bushaltestelle steht ein Mädchen mit zwei Zöpfen und einem Heft, das ein Gummiband zusammenhält. Ihr ganzes Gesicht geht auf.} #sprecher:erzaehler
 Du bist das Kind aus dem Whitlock-Haus! #sprecher:juno #stimmung:froh #schwenk:juno
-Juno Martínez. Zwei Häuser weiter, das gelbe. #sprecher:juno #stimmung:laechelt
+Juno Martínez. Zwei Häuser weiter, das mit dem roten Dach. #sprecher:juno #stimmung:laechelt
 Alle reden über euch. #sprecher:juno #stimmung:laechelt
 Mrs. Whitlock hatte siebzehn Katzen, sagt man. Es waren drei. #sprecher:juno #stimmung:lacht
 Sie sieht die Ecke des Bretts aus deinem Rucksack ragen. #sprecher:erzaehler
@@ -192,7 +192,7 @@ Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf d
 * [Mit Juno nach Riverton fahren]
     // Das Szenenbild zeigt Junos grünes Rad an der Tür; mit dem eigenen Rad von {held} nennt der Text beide.
     {fahrradErhalten:
-        In Cedar Creek steht der Zug schon am Prellbock. Drinnen lehnen eure Räder an der Tür, dein rotes neben Junos grünem. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+        In Cedar Creek steht der Zug schon am Prellbock. Drinnen lehnt Junos grünes Rad an der Tür, dein rotes eine Tür weiter. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     - else:
         In Cedar Creek steht der Zug schon am Prellbock. Drinnen lehnt Junos grünes Rad an der Tür. Juno zählt die Stationen bis Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     }
@@ -467,7 +467,7 @@ Das weiß kaum einer. #sprecher:calloway #stimmung:laechelt
     -> END
 }
 ~ carlaAGesehen = true
-Vor dem gelben Haus kniet ein Mädchen, {junoGetroffen:älter als Juno|ein paar Jahre älter als du}, und schraubt an einem Fahrrad. #sprecher:erzaehler #schwenk:carla
+Vor dem Haus mit dem roten Dach kniet ein Mädchen, {junoGetroffen:älter als Juno|ein paar Jahre älter als du}, und schraubt an einem Fahrrad. #sprecher:erzaehler #schwenk:carla
 {junoGetroffen:
     Du bist Junos neues viertes Brett? Viel Glück. #sprecher:carla #stimmung:laechelt
     Sie redet, bis du umfällst. #sprecher:carla #stimmung:laechelt
@@ -707,9 +707,10 @@ Lily sagt es vor sich hin wie einen Abzählreim. #sprecher:erzaehler
     Caleb steht wieder neben Lilys Kreidebrett und kickt gegen den Bordstein. #sprecher:erzaehler
 - else:
     ~ samstagLilyGesehen = true
-    Am Samstag steht ein Junge mit Kappe neben Lilys Kreidebrett und kickt gegen den Bordstein. Caleb. #sprecher:erzaehler #uhr:10+1
+    Am Samstag scheint die Sonne auf Lilys Kreidebrett. #sprecher:erzaehler #uhr:10+1 #szenenbild:brueckeKreideSamstag
+    Daneben steht ein Junge mit Kappe und kickt gegen den Bordstein. Caleb. #sprecher:erzaehler #szenenbild:aus
 }
-Er sieht dich an. „Du bist doch die Person aus der Zeitung. Wenn du so gut bist, spiel erst mal gegen mich.“ #sprecher:erzaehler
+Er sieht dich an. „Du bist doch die Person aus der Zeitung. Wenn du so gut bist, spiel erst mal gegen mich.“ #sprecher:erzaehler #szenenbild:aus
 Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du bist am Zug. Acht Züge. #sprecher:erzaehler
 * [„Abgemacht.“]
     ~ beginnePartie("mapleFalls.caleb")

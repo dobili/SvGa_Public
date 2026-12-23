@@ -7,6 +7,7 @@
  * Abhängigkeiten: Phaser.
  */
 import Phaser from "phaser";
+import { AUSGEBLENDET } from "./auftrittsbild";
 
 /** Dauer des Blendens (ms). */
 const BLENDEN_MS = 1000;
@@ -21,6 +22,7 @@ export function blendeFigur(szene: Phaser.Scene, name: string, ziel: number): bo
   const figur = szene.children.getByName(name) ?? szene.children.getByName(`gefolge:${name}`);
   if (!(figur instanceof Phaser.GameObjects.Sprite)) return false;
   szene.tweens.killTweensOf(figur);
+  figur.setData(AUSGEBLENDET, ziel === 0);
   szene.tweens.add({ targets: figur, alpha: ziel, duration: BLENDEN_MS });
   // Unsichtbare Figuren stehen nicht im Weg; sichtbare sperren wieder (szene.ts, Kollision).
   if (figur instanceof Phaser.Physics.Arcade.Sprite && figur.body) figur.body.enable = ziel > 0;

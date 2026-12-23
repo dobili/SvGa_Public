@@ -40,6 +40,12 @@ VAR gatterschluessel = false
 VAR abschiedGesehen = false
 // Kapitel 53 (Roman): Delgado und der Bildschirm; noch ohne Figur in Crossroads.
 VAR coachCrossroadsGetroffen = false
+// Mama und Juno sind mit {held} unterwegs (Fernbus ab Crossroads, Entscheidung des Autors 22.12.2026):
+// Sie gehen dann auch in den alten Orten mit (orte.json `begleiter`); in Maple Falls endet es.
+VAR reisenZuDritt = false
+// Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
+VAR mamaHeimgefahren = false
+VAR junoInDelacroixGewesen = false
 
 // ---------------------------------------------------------------- Ankunft (Szene 93)
 
@@ -218,8 +224,8 @@ Am Gatter hängt ein Schild: „Privatweg. Schlüssel bei Darlene.“ #sprecher:
 Darlenes Schlüssel passt. Hinter dem Gatter führt die Alte Minenstraße über die Hügel nach Ghost Town. #sprecher:erzaehler
 Die Rinder machen widerwillig Platz. #sprecher:erzaehler
 + [Die Minenstraße nach Ghost Town nehmen]
-    Am Gatter schlagt ihr für die Nacht das Lager auf. #sprecher:erzaehler #uhr:nacht
-    Am Morgen geht es los. #sprecher:erzaehler #uhr:morgen+1
+    Am Gatter schlagt ihr für die Nacht das Lager auf. #sprecher:erzaehler #uhr:nacht #szenenbild:brueckeLagerGatter
+    Am Morgen geht es los. #sprecher:erzaehler #uhr:morgen+1 #szenenbild:aus
     Die Minenstraße zieht sich den ganzen Tag über die Hügel. Als ihr in Ghost Town ankommt, ist es Abend. #sprecher:erzaehler #uhr:abend
     ~ reise("ghostTown.aussen", "wegPinewood")
     -> END
@@ -239,41 +245,56 @@ An der Haltestelle hängt ein Fahrplan mit allen Städten. Der Fernbus biegt ger
 // Wunsch des Autors (11.12.2026): Kein Fahrzeug fährt auf Zuruf; der Fernbus fährt seine Runde nach Fahrplan.
 Die Fahrerin lehnt sich aus dem Fenster: „Ich fahre die große Runde, einmal durch alle Städte auf dem Fahrplan. Steig aus, wo du willst.“ #sprecher:erzaehler
 + [Maple Falls]
+    ~ reisenZuDritt = false
+    ~ mamaHeimgefahren = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:Du steigst ein.|Ihr steigt ein.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     Der Fernbus fährt los. Stunden später rauscht hinter den Ahornbäumen der Wasserfall von Maple Falls. #sprecher:erzaehler #szenenbild:fernbusSommer
+    {not arenaGesehen and not abschiedGesehen:In Maple Falls rennt Juno los, hinüber zum Haus mit dem roten Dach. Mama geht schon mal aufschließen.} #sprecher:erzaehler
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Cedar Creek]
+    ~ reisenZuDritt = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:Du steigst ein.|Ihr steigt ein.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     Der Fernbus fährt los, über Landstraßen, bis die Zedern von Cedar Creek am Fenster vorbeiziehen. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("cedarCreek.aussen", "bushaltestelle")
     -> END
 + [Riverton]
+    ~ reisenZuDritt = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:Du steigst ein.|Ihr steigt ein.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     Der Fernbus fährt los und hält erst am Bahnhof von Riverton, gleich beim Fluss. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("riverton.aussen", "bahnhof")
     -> END
 + [Ironwood]
+    ~ reisenZuDritt = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:Du steigst ein.|Ihr steigt ein.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     Der Fernbus fährt los. Irgendwann tauchen die Schlote von Ironwood über den Feldern auf. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("ironwood.aussen", "bushaltestelle")
     -> END
 + [Silicon Bay, Raststätte an der Küste]
+    ~ reisenZuDritt = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:Du steigst ein.|Ihr steigt ein.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     Der Fernbus fährt los, die Schnellstraße entlang, bis zu einer Raststätte an der Küste. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("wegIronwoodSilicon.raststaette", "zurueckIronwood")
     -> END
 + [Port Delacroix]
+    ~ reisenZuDritt = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:Du steigst ein.|Ihr steigt ein.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     Der Fernbus fährt los, bis hinter dem Deich die Boote von Port Delacroix auftauchen. #sprecher:erzaehler #szenenbild:fernbusSommer
+    {reisenZuDritt and not junoInDelacroixGewesen:
+        ~ junoInDelacroixGewesen = true
+        Juno drückt die Nase an die Scheibe. #sprecher:erzaehler
+        Da hast du ohne mich gespielt? Du musst mir alles zeigen. Zuerst die Turnhalle. #sprecher:juno #stimmung:froh
+    }
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [Desert Springs]
+    ~ reisenZuDritt = false
     {arenaGesehen or abschiedGesehen:Du steigst ein.|Ihr steigt ein.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     Der Fernbus fährt los, hinein in die Wüste, bis zum alten Bahnhof von Desert Springs. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("desertSprings.aussen", "bahnhof")
     -> END
 + [Summit City]
+    ~ reisenZuDritt = false
     {arenaGesehen or abschiedGesehen:Du steigst ein.|Ihr steigt ein.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     Der Fernbus fährt los. Die Straße steigt, bis die Berge um Summit City nah sind. #sprecher:erzaehler #szenenbild:fernbusSommer
     ~ reise("summitCity.aussen", "wegCrossroads")

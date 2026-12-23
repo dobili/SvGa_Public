@@ -116,7 +116,8 @@ Seit dem dritten Zug. Du siehst gut, für den ersten Tag. #sprecher:greta #stimm
 - spieleabend:
     Spieleabend. Die anderen sitzen schon am Feuer. Such dir einen aus, oder spiel gegen mich. #sprecher:greta #stimmung:laechelt
 - abschiedGesehen:
-    Greta schenkt Kaffee ein. Jeden zweiten Abend sitzen wir hier am Feuer und spielen blind. Komm dazu. #sprecher:greta #stimmung:laechelt
+    Greta schenkt Kaffee ein. #sprecher:erzaehler
+    Jeden zweiten Abend sitzen wir hier am Feuer und spielen blind. Komm dazu. #sprecher:greta #stimmung:laechelt
 - else:
     Dein Freund spielt doch, oder? Setzt euch auf die Bank. Ihr sagt die Züge, ich schreib mit. #sprecher:greta #stimmung:laechelt
 }
@@ -137,13 +138,13 @@ Seit dem dritten Zug. Du siehst gut, für den ersten Tag. #sprecher:greta #stimm
 === greta_warten ===
 {
 - spieleabendTag and stunde < 18:
-    Du hilfst Greta beim Holzstapeln, bis die Sonne hinter den Bäumen verschwindet. #sprecher:erzaehler #uhr:19
+    Du hilfst Greta beim Holzstapeln, bis die Sonne hinter den Bäumen verschwindet. #sprecher:erzaehler #uhr:19 #szenenbild:brueckeGretaHolz
 - spieleabendTag:
-    Du schläfst in der Hütte, wanderst am nächsten Tag ein Stück und bist am Abend darauf zurück. #sprecher:erzaehler #uhr:19+2
+    Du schläfst in der Hütte, wanderst am nächsten Tag ein Stück und bist am Abend darauf zurück. #sprecher:erzaehler #uhr:19+2 #szenenbild:brueckeGretaHolz
 - else:
-    Du schläfst in der Hütte. Den nächsten Tag hilfst du Greta beim Holzstapeln, bis es Abend wird. #sprecher:erzaehler #uhr:19+1
+    Du schläfst in der Hütte. Den nächsten Tag hilfst du Greta beim Holzstapeln, bis es Abend wird. #sprecher:erzaehler #uhr:19+1 #szenenbild:brueckeGretaHolz
 }
-Am Feuer sitzen Gretas Freunde. Spieleabend. #sprecher:erzaehler
+Am Feuer sitzen Gretas Freunde. Spieleabend. #sprecher:erzaehler #szenenbild:aus
 -> END
 
 === greta_nach_partie ===

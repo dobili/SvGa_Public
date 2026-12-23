@@ -115,7 +115,8 @@ Since move three. You see well, for a first day. #sprecher:greta #stimmung:laech
 - spieleabend:
     Games evening. The others are already at the fire. Pick one, or play me. #sprecher:greta #stimmung:laechelt
 - abschiedGesehen:
-    Greta pours coffee. Every second evening we sit here at the fire and play blindfold. Join us. #sprecher:greta #stimmung:laechelt
+    Greta pours coffee. #sprecher:erzaehler
+    Every second evening we sit here at the fire and play blindfold. Join us. #sprecher:greta #stimmung:laechelt
 - else:
     Your friend plays, doesn't he? Sit down on the bench, the two of you. You call the moves, I'll write them down. #sprecher:greta #stimmung:laechelt
 }
@@ -136,13 +137,13 @@ Since move three. You see well, for a first day. #sprecher:greta #stimmung:laech
 === greta_warten ===
 {
 - spieleabendTag and stunde < 18:
-    You help Greta stack wood until the sun disappears behind the trees. #sprecher:erzaehler #uhr:19
+    You help Greta stack wood until the sun disappears behind the trees. #sprecher:erzaehler #uhr:19 #szenenbild:brueckeGretaHolz
 - spieleabendTag:
-    You sleep in the hut, hike a stretch the next day and are back the evening after. #sprecher:erzaehler #uhr:19+2
+    You sleep in the hut, hike a stretch the next day and are back the evening after. #sprecher:erzaehler #uhr:19+2 #szenenbild:brueckeGretaHolz
 - else:
-    You sleep in the hut. The next day you help Greta stack wood until evening comes. #sprecher:erzaehler #uhr:19+1
+    You sleep in the hut. The next day you help Greta stack wood until evening comes. #sprecher:erzaehler #uhr:19+1 #szenenbild:brueckeGretaHolz
 }
-Greta's friends are sitting at the fire. Games evening. #sprecher:erzaehler
+Greta's friends are sitting at the fire. Games evening. #sprecher:erzaehler #szenenbild:aus
 -> END
 
 === greta_nach_partie ===

@@ -53,6 +53,7 @@ VAR muenzen = 0
 VAR nadelIronwood = 0
 VAR kaufGesehen = false
 VAR einladungGesehen = false
+VAR dezemberGesehen = false
 VAR kreidebrettGesehen = false
 // Roman, Kapitel 23: Das Verbot kommt zu Hause (maple-falls-wohnzimmer.nicht_ironwood) oder hier.
 VAR verbotGesehen = false
@@ -145,13 +146,25 @@ Back to the iron bridge and the canal path to Riverton. #sprecher:erzaehler
 === function junoDabei() ===
 ~ return endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen)
 
+// Zwei Halte nebeneinander (Probelauf Akt 2, 23.12.2026): Nach der Einladung zeigt der Pfeil auf den Bus nach
+// Silicon Bay, von der Brücke kommend steht man aber zuerst hier. Beide Stellen führen deshalb weiter.
 === bus_riverton ===
+{not einladungGesehen or abfahrtSiliconGesehen: -> bus_riverton_fahrt}
+The sign lists two lines: Silicon Bay and Riverton. #sprecher:erzaehler
+* [Silicon Bay]
+    -> bus_silicon_bay
+* [Riverton]
+    -> bus_riverton_fahrt
+* [Stay here]
+    -> END
+
+=== bus_riverton_fahrt ===
 The bus to Riverton is just coming up the highway to the stop. It takes twenty minutes. #sprecher:erzaehler #fahrzeug:riverton>ankunft>abbrechbar
 On foot, along the canal, it takes longer. #sprecher:erzaehler
 * [Get on]
     {
     - junoDabei():
-        You both get on. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held,juno
+        You both get on. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held,juno,mutter
     - else:
         You get on. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held
     }
@@ -169,7 +182,7 @@ On foot, along the canal, it takes longer. #sprecher:erzaehler
 - not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
     The long-distance bus to Silicon Bay is just coming up the highway. It goes as far as the rest stop outside the city. #sprecher:erzaehler #fahrzeug:fernbus>ankunft
-    -> bus_silicon_bay_einsteigen
+    -> bus_silicon_bay_wieder
 }
 -> bus_silicon_bay_abfahrt
 
@@ -180,17 +193,8 @@ On foot, along the canal, it takes longer. #sprecher:erzaehler
 // danach (Schnellstraße, Raststätte, Glasbrücke) steht in weg-ironwood-silicon.ink.
 // Klang: Mamas Thema warm mit Schnee (mama.schnee).
 ~ abfahrtSiliconGesehen = true
-In December, on the steps outside school, Juno asks for the third time what else happened on the bridge. #sprecher:erzaehler #musik:mama.schnee
-And why you stared at a railing for so long afterward. #sprecher:erzaehler
-* [“Somebody lives in the board.”]
-- She doesn't laugh. She leafs far back in the journal, all the way to September, and turns it around to face you. #sprecher:erzaehler
-In pink ink, between a lost game and a sticker: “{held} talks to the board. Don't ask. Not yet.” #sprecher:erzaehler #bild:tagebuch_september
-I waited. What's his name? #sprecher:juno #stimmung:froh #bild:aus
-Is he nice? Can he see me? #sprecher:juno #stimmung:froh
-Does he think my moves are terrible? #sprecher:juno #stimmung:froh
-Tell her that her rook died an honorable death in Cedar Creek. #sprecher:ambrose #stimmung:lachtOhneSpott
-She beams for a week. #sprecher:erzaehler
-Now you're standing at the stop by the highway. The snow is packed hard. #sprecher:erzaehler #geraeusch:schnee_schritte
+{not dezemberGesehen: -> dezember_treppe ->}
+You're standing at the stop by the highway. The snow is packed hard. #sprecher:erzaehler #musik:mama.schnee #szenenbild:aus #geraeusch:schnee_schritte
 You can already hear the bus to Silicon Bay coming along the highway. #sprecher:erzaehler #gehe:mamaBus>held #fahrzeug:fernbus>ankunft
 I'm on night shift. All week. #sprecher:mutter #stimmung:nachdenklich
 Otherwise I'd come along. Juno, you keep an eye out. #sprecher:mutter #stimmung:nachdenklich
@@ -208,6 +212,21 @@ Or with me, when I call. #sprecher:juno #stimmung:froh
 A board for your pocket. Mine is heavier, and more talkative. #sprecher:ambrose #stimmung:laechelt
 A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #stimmung:froh
 -> bus_silicon_bay_einsteigen
+
+// Spätere Fahrten (22.12.2026): Schnee und Mamas Winken gehören zur ersten Abfahrt im Januar.
+=== bus_silicon_bay_wieder ===
+* [Get on]
+    {
+    - junoDabei():
+        You all get on. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno,mutter
+    - else:
+        You get on. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held
+    }
+    At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
+    ~ reise("wegIronwoodSilicon.raststaette", "start")
+    -> END
+* [Not yet]
+    -> END
 
 === bus_silicon_bay_einsteigen ===
 * [Get on]
@@ -333,15 +352,19 @@ One of the early shift left something made of wood in his locker in the changing
 - not kaufGesehen:
     {rivale} stands at the works gate looking at the tablet. {rv_Er} doesn't look up. #sprecher:erzaehler
     -> END
-- kaufGesehen and not einladungGesehen and (gusAbendGesehen or tageszeit == "abend" or tageszeit == "nacht"): -> einladung
-- kaufGesehen and not einladungGesehen: -> einladung_verabreden
-- einladungGesehen:
-    At the bus stop, a few snowflakes lie on the bench where {rivale} sat. #sprecher:erzaehler
-    -> END
+- not einladungVerabredet: -> einladung_verabreden
 - else:
     // Steht erst nach der Nadel am Werkstor (orte.json, wenn; Gutachten L1.3).
     -> END
 }
+
+=== victor_bruecke ===
+// Probelauf act 2 (23.12.2026): after the sale {rivale} still stood at the works gate; talking there
+// in the evening sent the hero on a 20-second run to the bridge. Now {rivale} waits at the bridge
+// (ironwood.victorBruecke) once the meeting is set, and the hero walks there.
+{gusAbendGesehen or tageszeit == "abend" or tageszeit == "nacht": -> einladung}
+Tonight, I said. #sprecher:victor #stimmung:nachdenklich
+-> END
 
 === graham_hale ===
 {not amplatz: -> graham_hale_unterwegs}
@@ -401,7 +424,7 @@ Anyone who wants can sleep in the reading room. Between the endgame books. #spre
 In the evening you take the bus to Cedar Creek. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:abend #licht:abend
 For three days you read endgames until you could set them up in your sleep. Mrs. Okafor keeps handing down one more book from the ladder. #sprecher:erzaehler #szenenbild:brueckeStudientageLesesaal #uhr:tag+1 #licht:tag
 On the library steps you play blitz against Ivy and Jonah. Ivy wins twice; Jonah says she cheated. #sprecher:erzaehler #szenenbild:brueckeStudientageZwillinge #uhr:abend+3 #licht:abend
-Nine days after Ironwood you ride home. Juno sleeps against the window, the diary on her lap. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:15+5 #licht:tag
+Nine days after Ironwood you ride home. Juno sleeps against the window, the diary on her lap. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:17+5 #licht:tag
 ~ reise("mapleFalls.aussen", "start")
 -> END
 
@@ -411,7 +434,7 @@ Your phone buzzes. Mom. #sprecher:erzaehler
 Joe called. They're selling the works. #sprecher:mutter #stimmung:verschlossen
 I'm driving over. Now. If you want to come, I'll pick you up. #sprecher:mutter #stimmung:verschlossen
 * [“I'm coming.”]
-- She says nothing the whole drive. Only at the iron bridge does she take one deep breath. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+- Juno squeezes onto the back seat, next to Mom's bag. Mom says nothing the whole drive. Only at the iron bridge does she take one deep breath. #sprecher:erzaehler #szenenbild:autofahrtIronwood
 ~ reise("ironwood.aussen", "pfoertnerTuer")
 -> END
 
@@ -422,11 +445,29 @@ Grandma Ruth is asking if we'll come for Christmas. Joe too. He says the steel b
 * [“We're coming.”]
 - -> weihnachten_folge
 
+=== dezember_treppe ===
+// Probelauf act 2 (23.12.2026): this scene used to play at the bus stop in January ("In December …"
+// after New Year). It now comes before Christmas Eve, in the order of the days; saves that already
+// have Christmas behind them hear it at the bus stop (dezemberGesehen).
+~ dezemberGesehen = true
+In December, on the steps outside school, Juno asks for the third time what else happened on the bridge. #sprecher:erzaehler #musik:mama.schnee #szenenbild:brueckeDezemberTreppe
+And why you stared at a railing for so long afterward. #sprecher:erzaehler
+* [“Somebody lives in the board.”]
+- She doesn't laugh. She leafs far back in the journal, all the way to September, and turns it around to face you. #sprecher:erzaehler
+In pink ink, between a lost game and a sticker: “{held} talks to the board. Don't ask. Not yet.” #sprecher:erzaehler #bild:tagebuch_september
+I waited. What's his name? #sprecher:juno #stimmung:froh #bild:aus
+Is he nice? Can he see me? #sprecher:juno #stimmung:froh
+Does he think my moves are terrible? #sprecher:juno #stimmung:froh
+Tell her that her rook died an honorable death in Cedar Creek. #sprecher:ambrose #stimmung:lachtOhneSpott
+She beams for a week. #sprecher:erzaehler
+->->
+
 === weihnachten_folge ===
 ~ weihnachtenGesehen = true
+-> dezember_treppe ->
 On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 On the second day of Christmas Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
-On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
+On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5 #stelle:mamaBus>18,28
 A few days after New Year you pack your backpack for Silicon Bay. Mom takes you to the bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
 ~ reise("ironwood.aussen", "bushaltestelle")
 -> END
@@ -448,15 +489,18 @@ They carry the boxes to the van. #sprecher:erzaehler
 
 === einladung_verabreden ===
 {rivale} stands at the works gate, hands in {rv_sein} jacket pockets. #sprecher:erzaehler
-Tonight. At the old steel bridge over the canal, at the edge of town. Come alone. #sprecher:victor #stimmung:nachdenklich
-~ einladungVerabredet = true
+{tageszeit == "abend" or tageszeit == "nacht":Not here.|Tonight.} At the old steel bridge over the canal, at the edge of town. Come alone. #sprecher:victor #stimmung:nachdenklich
 // Plausibility act 2 (11.12.2026): whoever has already played Gus doesn't hear "when you'll finally play".
 {
+- tageszeit == "abend" or tageszeit == "nacht":
+    ~ gusAbendGesehen = true
+    The steel bridge is over there, past the bus stop. I'll come along as far as the end of the bridge. #sprecher:juno #stimmung:nachdenklich
 - partienIronwoodGus > 0:
     That's hours away. Gus at the freight yard is bound to want another game, rematch or not. #sprecher:juno #stimmung:laechelt
 - else:
     {gusGetroffen:That's hours away. Gus at the freight yard keeps asking when you'll finally play him.|That's hours away. At the freight yard there's someone sitting on a cable drum playing against himself. We could go there.} #sprecher:juno #stimmung:laechelt
 }
+~ einladungVerabredet = true
 -> END
 
 === gus_abend ===
@@ -478,8 +522,7 @@ Go. A while ago someone all in white came by here, heading for the steel bridge,
 // Kapitel 29, Ende von Akt 2: Victors Thema zum ersten Mal unsicher; bei „J. H.“ Ambroses und
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
-~ einladungVerabredet = true
-At the old steel bridge over the canal, at the edge of town. Juno stays back at the end of the bridge. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>6,29;juno>10,28
+At the old steel bridge over the canal, at the edge of town. Juno stays back at the end of the bridge. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victorBruecke>6,29;juno>10,28
 {rivale} doesn't seem to know what to do with those hands. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 You've got four. #sprecher:victor #stimmung:nachdenklich
@@ -492,7 +535,7 @@ Come. Then you'll see what you're playing against. #sprecher:victor #stimmung:na
 {rivale} doesn't leave, but looks at the railing between you. #sprecher:erzaehler #bild:aus
 More than three seconds. #sprecher:erzaehler #pause:3
 And maybe then you'll tell me whether I'm on the right side. #sprecher:victor #stimmung:muede
-{rivale} walks off toward the highway without looking back and is soon out of sight. #sprecher:erzaehler #figur:victor:aus
+{rivale} walks off toward the highway without looking back and is soon out of sight. #sprecher:erzaehler #figur:victorBruecke:aus
 {rivalin:A Hale daughter|A Hale son} who asks. That's new. #sprecher:ambrose #stimmung:ueberrascht
 On the first post of the railing, small and neat: J. H. #sprecher:erzaehler
 Ambrose lays his hand on it. This time he leaves it there. #sprecher:erzaehler #musik:ambrose.victor
@@ -552,8 +595,8 @@ The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmu
         -> END
 - else:
     An empty landing on the black canal. No barge has tied up here in a long time. #sprecher:erzaehler
+    -> END
 }
--> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt grahamHale zu manchen Stunden
 // woanders hin (Bank am Bahnsteig, nachts Kantine);

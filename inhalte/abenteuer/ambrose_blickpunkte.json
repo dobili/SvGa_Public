@@ -241,13 +241,12 @@
   },
   {
     "karte": "siliconBay.altstadt",
-    "feld": [39, 20],
-    "radius": 3,
+    "feld": [42, 20],
+    "radius": 2,
     "knoten": "blick_siliconBay_altstadt_laeden",
     "ziele": [
-      [39, 19],
-      [46, 19],
-      [52, 19]
+      [41, 19],
+      [44, 19]
     ]
   },
   {

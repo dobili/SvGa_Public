@@ -111,7 +111,7 @@ Morning! I'll explain everything tomorrow! #sprecher:juno #stimmung:froh
 ~ junoGetroffen = true
 {angesprochen:A girl with two braids comes over to you from the bus stop, a notebook held shut with a rubber band under her arm. Her whole face lights up.|At the bus stop stands a girl with two braids and a notebook held shut with a rubber band. Her whole face lights up.} #sprecher:erzaehler
 You're the kid from the Whitlock house! #sprecher:juno #stimmung:froh #schwenk:juno
-Juno Martínez. Two houses down, the yellow one. #sprecher:juno #stimmung:laechelt
+Juno Martínez. Two houses down, the one with the red roof. #sprecher:juno #stimmung:laechelt
 Everyone's talking about you. #sprecher:juno #stimmung:laechelt
 Mrs. Whitlock had seventeen cats, people say. It was three. #sprecher:juno #stimmung:lacht
 She sees the corner of the board sticking out of your backpack. #sprecher:erzaehler
@@ -182,7 +182,7 @@ Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprec
 * [Ride to Riverton with Juno]
     // Das Szenenbild zeigt Junos grünes Rad an der Tür; mit dem eigenen Rad von {held} nennt der Text beide.
     {fahrradErhalten:
-        In Cedar Creek the train is already waiting at the end of the line. Inside, your bikes lean against the door, your red one next to Juno's green one. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+        In Cedar Creek the train is already waiting at the end of the line. Inside, Juno's green bike leans against the door, your red one a door further on. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     - else:
         In Cedar Creek the train is already waiting at the end of the line. Inside, Juno's green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     }
@@ -455,7 +455,7 @@ Hardly anyone knows that. #sprecher:calloway #stimmung:laechelt
     -> END
 }
 ~ carlaAGesehen = true
-In front of the yellow house a girl, {junoGetroffen:older than Juno|a few years older than you}, kneels, tinkering with a bike. #sprecher:erzaehler #schwenk:carla
+In front of the house with the red roof a girl, {junoGetroffen:older than Juno|a few years older than you}, kneels, tinkering with a bike. #sprecher:erzaehler #schwenk:carla
 {junoGetroffen:
     You're Juno's new fourth board? Good luck. #sprecher:carla #stimmung:laechelt
     She'll talk until you drop. #sprecher:carla #stimmung:laechelt
@@ -695,9 +695,10 @@ Lily says it to herself like a counting rhyme. #sprecher:erzaehler
     Caleb is standing by Lily's chalk board again, kicking the curb. #sprecher:erzaehler
 - else:
     ~ samstagLilyGesehen = true
-    On Saturday a boy in a cap stands next to Lily's chalk board, kicking the curb. Caleb. #sprecher:erzaehler #uhr:10+1
+    On Saturday the sun shines on Lily's chalk board. #sprecher:erzaehler #uhr:10+1 #szenenbild:brueckeKreideSamstag
+    A boy in a cap stands next to it, kicking the curb. Caleb. #sprecher:erzaehler #szenenbild:aus
 }
-He looks at you. “You're the person from the newspaper. If you're so good, play me first.” #sprecher:erzaehler
+He looks at you. “You're the person from the newspaper. If you're so good, play me first.” #sprecher:erzaehler #szenenbild:aus
 Caleb sets up a position he copied out of a book. Your move. Eight moves. #sprecher:erzaehler
 * [“Deal.”]
     ~ beginnePartie("mapleFalls.caleb")

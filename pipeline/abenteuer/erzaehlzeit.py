@@ -52,6 +52,8 @@ GEPRUEFT: dict[str, str] = {
     "cedar-creek-aussen:bus_zurueck:Ihr steigt ein": EINSTIEG,
     "desert-springs-aussen:bahnhof_fahrten:Du steigst ein": EINSTIEG,
     "ironwood-aussen:bus_silicon_bay_einsteigen:Juno und du steigt ein": EINSTIEG,
+    "ironwood-aussen:bus_silicon_bay_wieder:Ihr steigt ein": EINSTIEG,
+    "ironwood-aussen:bus_silicon_bay_wieder:Du steigst ein": EINSTIEG,
     "port-delacroix-aussen:abschied_mama:Du steigst ein": EINSTIEG,
     # Anwesenheit (25.11.2026, pipeline/abenteuer/anwesenheit.py): Wege, die der Dialog selbst geht.
     "cedar-creek-archiv:ordnen:Mrs. Okafor kommt von der Treppe herüber": "Sie kommt im Gespräch (#gehe).",
@@ -73,8 +75,6 @@ GEPRUEFT: dict[str, str] = {
     "wechselt die Karte (reise, Eingang der Außenkarte mit vorwurf_stufen).",
     "capital-arena-aussen:treppe_gaeste:{~Sie winken dir zu": "Gäste vor der Treppe, die Halle liegt "
     "vor dir; kein Weg im Gespräch.",
-    "ironwood-aussen:bus_silicon_bay_abfahrt:Im Dezember, auf der Treppe vor der Schule": "Erzählter "
-    "Rückblick (Dezember), danach Januar an der Haltestelle; kein Weg im Gespräch.",
     "riverton-schuppen:fahrrad:Drinnen riecht es nach Gummi und Staub": "Erster Satz am Rad im "
     "Schuppen; Mrs. Albescu wartet dort (albescuSchuppen), der Held ist schon drinnen.",
     "riverton-wohnwagen:slick_abschied:Drinnen ist es eng und warm": "Erster Satz im Wohnwagen bei "

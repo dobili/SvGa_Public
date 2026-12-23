@@ -227,8 +227,8 @@ Das ist Remy. Er hilft jeden Abend im Zelt. Tagsüber steht er in der Turnhalle 
 ~ brettersammelnBegonnen = true
 // Spieltest Akt 3 (Bündel A): Das Bretter-Sammeln beginnt am Tag nach dem Turnier.
 // Zeitbrücken (9.12.2026): Die Nacht wird erzählt, bevor der Morgen kommt.
-Die Nacht schläfst du im Notzelt auf einem Feldbett neben Mama. Draußen läuft das Wasser ab. #sprecher:erzaehler #licht:nacht #uhr:nacht
-Am nächsten Morgen ist die Halle leer bis auf die Klapptische. #sprecher:erzaehler #uhr:morgen
+Die Nacht schläfst du im Notzelt auf einem Feldbett neben Mama. Draußen läuft das Wasser ab. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:brueckeNotzeltNacht
+Am nächsten Morgen ist die Halle leer bis auf die Klapptische. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 Die Frau mit dem weißen Haar heißt Miss Odile. Sie ist Musiklehrerin und leitet den Club seit dreißig Jahren. #sprecher:erzaehler
 Sie legt dein Brett in einen leeren Geigenkasten und schließt den Deckel. #sprecher:erzaehler
 Da liegt es trocken. Hol es, wenn du es brauchst, nicht vorher. #sprecher:odile #stimmung:nachdenklich
@@ -407,7 +407,8 @@ Spielst du ein Simultan gegen die Kinder der Stadt? Jedes Kind gibt einen Dollar
 Drei Tische, drei Kinder. Lou setzt sich an den Tisch links und stellt die Figuren auf, als hätte sie es eilig. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten #schwenk:3,10
 Am zweiten Tisch steht ein Junge aus dem Notzelt. Er will nicht sitzen, im Stehen sieht er besser über das Brett. #sprecher:erzaehler #schwenk:notzeltjunge
 Am dritten setzt sich Remy hin, die Arme verschränkt. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
-Miss Odile hat auf jedem Brett eine Stellung aufgebaut, in der du etwas besser stehst. Du musst es nur halten. #sprecher:odile #stimmung:laechelt #schwenk:held
+Miss Odile hat auf jedem Brett eine Stellung aufgebaut, in der du etwas besser stehst. #sprecher:erzaehler #schwenk:held
+Du musst es nur halten. #sprecher:odile #stimmung:laechelt
 -> simultan_runde
 
 === simultan_runde ===
@@ -453,7 +454,7 @@ Aber du spielst allein. #sprecher:remy #stimmung:nachdenklich
 Tut mir leid. Die mit dem Glas haben uns Bildschirme gebracht, als wir Decken gebraucht haben. #sprecher:remy #stimmung:nachdenklich
 * [„Du hattest nicht ganz unrecht. Den Zug fand ich nicht.“]
 - Remy sieht dich lange an. Dann nimmt er die Trompete aus dem Kasten und spielt das Schnelle. #sprecher:erzaehler #musik:odile.tanz
-Die ganze Halle klatscht im Takt. Lou zieht einen Mann aus dem Notzelt zum Tanzen auf die Mitte. #sprecher:erzaehler
+Die ganze Halle klatscht im Takt. Lou zieht einen Mann aus dem Notzelt zum Tanzen auf die Mitte. #sprecher:erzaehler #gehe:lou>9,9>nebenbei
 Miss Odile drückt dir eine Karte in die Hand: ein kleiner Engel mit einem Schild. #sprecher:erzaehler #gehe:odile>held
 Damit du nicht wieder etwas verlierst, was dir wichtig ist. #sprecher:odile #stimmung:laechelt
 ~ gibKarte("schutzengel")

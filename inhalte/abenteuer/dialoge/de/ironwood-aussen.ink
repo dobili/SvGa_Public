@@ -53,6 +53,7 @@ VAR muenzen = 0
 VAR nadelIronwood = 0
 VAR kaufGesehen = false
 VAR einladungGesehen = false
+VAR dezemberGesehen = false
 VAR kreidebrettGesehen = false
 // Roman, Kapitel 23: Das Verbot kommt zu Hause (maple-falls-wohnzimmer.nicht_ironwood) oder hier.
 VAR verbotGesehen = false
@@ -149,13 +150,25 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
 === function junoDabei() ===
 ~ return endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen)
 
+// Zwei Halte nebeneinander (Probelauf Akt 2, 23.12.2026): Nach der Einladung zeigt der Pfeil auf den Bus nach
+// Silicon Bay, von der Brücke kommend steht man aber zuerst hier. Beide Stellen führen deshalb weiter.
 === bus_riverton ===
+{not einladungGesehen or abfahrtSiliconGesehen: -> bus_riverton_fahrt}
+Auf dem Schild stehen zwei Linien: Silicon Bay und Riverton. #sprecher:erzaehler
+* [Silicon Bay]
+    -> bus_silicon_bay
+* [Riverton]
+    -> bus_riverton_fahrt
+* [Hierbleiben]
+    -> END
+
+=== bus_riverton_fahrt ===
 Der Bus nach Riverton kommt gerade die Schnellstraße herauf zur Haltestelle. Er braucht zwanzig Minuten. #sprecher:erzaehler #fahrzeug:riverton>ankunft>abbrechbar
 Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 * [Einsteigen]
     {
     - junoDabei():
-        Ihr steigt ein. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held,juno
+        Ihr steigt ein. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held,juno,mutter
     - else:
         Du steigst ein. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held
     }
@@ -174,7 +187,7 @@ Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 - not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
     Der Fernbus nach Silicon Bay kommt gerade die Schnellstraße herauf. Er fährt bis zur Raststätte vor der Stadt. #sprecher:erzaehler #fahrzeug:fernbus>ankunft
-    -> bus_silicon_bay_einsteigen
+    -> bus_silicon_bay_wieder
 }
 -> bus_silicon_bay_abfahrt
 
@@ -185,17 +198,8 @@ Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 // danach (Schnellstraße, Raststätte, Glasbrücke) steht in weg-ironwood-silicon.ink.
 // Klang: Mamas Thema warm mit Schnee (mama.schnee).
 ~ abfahrtSiliconGesehen = true
-Im Dezember, auf der Treppe vor der Schule, fragt Juno zum dritten Mal, was auf der Brücke noch war. #sprecher:erzaehler #musik:mama.schnee
-Und warum du danach so lange auf ein Geländer gestarrt hast. #sprecher:erzaehler
-* [„In dem Brett wohnt jemand.“]
-- Sie lacht nicht. Sie blättert im Tagebuch weit zurück, bis in den September, und dreht es zu dir um. #sprecher:erzaehler
-In rosa Tinte, zwischen einer verlorenen Partie und einem Sticker: „{held} redet mit dem Brett. Nicht fragen. Noch nicht.“ #sprecher:erzaehler #bild:tagebuch_september
-Ich hab gewartet. Wie heißt er? #sprecher:juno #stimmung:froh #bild:aus
-Ist er nett? Kann er mich sehen? #sprecher:juno #stimmung:froh
-Findet er meine Züge schlimm? #sprecher:juno #stimmung:froh
-Sag ihr, dass ihr Turm in Cedar Creek einen ehrenvollen Tod gestorben ist. #sprecher:ambrose #stimmung:lachtOhneSpott
-Sie strahlt eine Woche lang. #sprecher:erzaehler
-Jetzt stehst du an der Haltestelle an der Schnellstraße. Der Schnee liegt fest. #sprecher:erzaehler #geraeusch:schnee_schritte
+{not dezemberGesehen: -> dezember_treppe ->}
+Du stehst an der Haltestelle an der Schnellstraße. Der Schnee liegt fest. #sprecher:erzaehler #musik:mama.schnee #szenenbild:aus #geraeusch:schnee_schritte
 Den Bus nach Silicon Bay hört man schon auf der Schnellstraße. #sprecher:erzaehler #gehe:mamaBus>held #fahrzeug:fernbus>ankunft
 Ich hab Nachtschicht. Die ganze Woche. #sprecher:mutter #stimmung:nachdenklich
 Sonst käme ich mit. Juno, du passt auf. #sprecher:mutter #stimmung:nachdenklich
@@ -213,6 +217,21 @@ Oder mit mir, wenn ich anrufe. #sprecher:juno #stimmung:froh
 Ein Brett für die Tasche. Meines ist schwerer, und gesprächiger. #sprecher:ambrose #stimmung:laechelt
 Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmung:froh
 -> bus_silicon_bay_einsteigen
+
+// Spätere Fahrten (22.12.2026): Schnee und Mamas Winken gehören zur ersten Abfahrt im Januar.
+=== bus_silicon_bay_wieder ===
+* [Einsteigen]
+    {
+    - junoDabei():
+        Ihr steigt ein. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno,mutter
+    - else:
+        Du steigst ein. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held
+    }
+    An der Küste stehen nur noch Sand und Palmen am Straßenrand, vor einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusKueste
+    ~ reise("wegIronwoodSilicon.raststaette", "start")
+    -> END
+* [Noch nicht]
+    -> END
 
 === bus_silicon_bay_einsteigen ===
 * [Einsteigen]
@@ -341,15 +360,19 @@ Einer von der Frühschicht hat was aus Holz in seinem Spind in der Umkleide lieg
 - not kaufGesehen:
     {rivale} steht am Werkstor und sieht auf das Tablet. {rv_Er} sieht nicht auf. #sprecher:erzaehler
     -> END
-- kaufGesehen and not einladungGesehen and (gusAbendGesehen or tageszeit == "abend" or tageszeit == "nacht"): -> einladung
-- kaufGesehen and not einladungGesehen: -> einladung_verabreden
-- einladungGesehen:
-    An der Bushaltestelle liegen ein paar Schneeflocken auf der Bank, wo {rivale} saß. #sprecher:erzaehler
-    -> END
+- not einladungVerabredet: -> einladung_verabreden
 - else:
     // Steht erst nach der Nadel am Werkstor (orte.json, wenn; Gutachten L1.3).
     -> END
 }
+
+=== victor_bruecke ===
+// Probelauf Akt 2 (23.12.2026): {rivale} stand nach dem Kauf noch am Werkstor; wer dort am Abend
+// weitersprach, lief mitten im Gespräch 20 Sekunden bis zur Brücke. Jetzt wartet {rivale} ab der
+// Verabredung an der Brücke (ironwood.victorBruecke), und der Held kommt selbst dorthin.
+{gusAbendGesehen or tageszeit == "abend" or tageszeit == "nacht": -> einladung}
+Heute Abend, habe ich gesagt. #sprecher:victor #stimmung:nachdenklich
+-> END
 
 === graham_hale ===
 {not amplatz: -> graham_hale_unterwegs}
@@ -418,7 +441,7 @@ Wer will, darf im Lesesaal schlafen. Zwischen den Endspielbüchern. #sprecher:ju
 Am Abend nehmt ihr den Bus nach Cedar Creek. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:abend #licht:abend
 Drei Tage lang liest du Endspiele, bis du sie im Schlaf aufstellen kannst. Mrs. Okafor reicht von der Leiter immer noch ein Buch herunter. #sprecher:erzaehler #szenenbild:brueckeStudientageLesesaal #uhr:tag+1 #licht:tag
 Auf der Bibliothekstreppe spielt ihr Blitz gegen Ivy und Jonah. Ivy gewinnt zweimal, Jonah sagt, sie hat geschummelt. #sprecher:erzaehler #szenenbild:brueckeStudientageZwillinge #uhr:abend+3 #licht:abend
-Neun Tage nach Ironwood fahrt ihr nach Hause. Juno schläft am Fenster, das Tagebuch auf dem Schoß. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:15+5 #licht:tag
+Neun Tage nach Ironwood fahrt ihr nach Hause. Juno schläft am Fenster, das Tagebuch auf dem Schoß. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:17+5 #licht:tag
 ~ reise("mapleFalls.aussen", "start")
 -> END
 
@@ -430,7 +453,7 @@ Dein Telefon summt. Mama. #sprecher:erzaehler
 Joe hat angerufen. Sie verkaufen das Werk. #sprecher:mutter #stimmung:verschlossen
 Ich fahr hin. Jetzt. Wenn du mitwillst, ich hol dich ab. #sprecher:mutter #stimmung:verschlossen
 * [„Ich komm mit.“]
-- Die ganze Fahrt sagt sie nichts. Nur an der Eisenbrücke atmet sie einmal tief. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+- Juno quetscht sich auf die Rückbank, neben Mamas Tasche. Die ganze Fahrt sagt Mama nichts. Nur an der Eisenbrücke atmet sie einmal tief. #sprecher:erzaehler #szenenbild:autofahrtIronwood
 ~ reise("ironwood.aussen", "pfoertnerTuer")
 -> END
 
@@ -446,11 +469,29 @@ Oma Ruth fragt, ob wir Weihnachten kommen. Joe auch. Er sagt, das Stahlbrett ste
 * [„Wir kommen.“]
 - -> weihnachten_folge
 
+=== dezember_treppe ===
+// Probelauf Akt 2 (23.12.2026): Die Szene stand erst an der Haltestelle im Januar („Im Dezember …“
+// nach Neujahr). Jetzt kommt sie vor Heiligabend, in der Reihenfolge der Tage; wer Weihnachten in
+// einer früheren Fassung schon erlebt hat, hört sie an der Haltestelle (dezemberGesehen).
+~ dezemberGesehen = true
+Im Dezember, auf der Treppe vor der Schule, fragt Juno zum dritten Mal, was auf der Brücke noch war. #sprecher:erzaehler #musik:mama.schnee #szenenbild:brueckeDezemberTreppe
+Und warum du danach so lange auf ein Geländer gestarrt hast. #sprecher:erzaehler
+* [„In dem Brett wohnt jemand.“]
+- Sie lacht nicht. Sie blättert im Tagebuch weit zurück, bis in den September, und dreht es zu dir um. #sprecher:erzaehler
+In rosa Tinte, zwischen einer verlorenen Partie und einem Sticker: „{held} redet mit dem Brett. Nicht fragen. Noch nicht.“ #sprecher:erzaehler #bild:tagebuch_september
+Ich hab gewartet. Wie heißt er? #sprecher:juno #stimmung:froh #bild:aus
+Ist er nett? Kann er mich sehen? #sprecher:juno #stimmung:froh
+Findet er meine Züge schlimm? #sprecher:juno #stimmung:froh
+Sag ihr, dass ihr Turm in Cedar Creek einen ehrenvollen Tod gestorben ist. #sprecher:ambrose #stimmung:lachtOhneSpott
+Sie strahlt eine Woche lang. #sprecher:erzaehler
+->->
+
 === weihnachten_folge ===
 ~ weihnachtenGesehen = true
+-> dezember_treppe ->
 Am Heiligabend zeigt Oma Ruth Mama, wie man Zimtsterne aussticht. Mama kann es noch. Juno hat Mehl auf der Nase. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 Am zweiten Feiertag spielen Mama und Joe in der Garage am Stahlbrett, bis nach Mitternacht. Die halbe Straße sieht zu. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
-An Silvester steigt das Feuerwerk über den Schloten auf. Juno schreibt mit der Wunderkerze ein J in die Luft. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
+An Silvester steigt das Feuerwerk über den Schloten auf. Juno schreibt mit der Wunderkerze ein J in die Luft. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5 #stelle:mamaBus>18,28
 Ein paar Tage nach Neujahr packst du den Rucksack für Silicon Bay. Mama bringt dich zum Bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
 ~ reise("ironwood.aussen", "bushaltestelle")
 -> END
@@ -478,15 +519,18 @@ Sie tragen die Kisten zum Lieferwagen. #sprecher:erzaehler
 // vor; dort vergeht der Nachmittag (gus_abend, #uhr:abend), danach führt {rivale} zur Brücke.
 === einladung_verabreden ===
 {rivale} steht am Werkstor, die Hände in den Jackentaschen. #sprecher:erzaehler
-Heute Abend. An der alten Stahlbrücke über den Kanal, am Ortsrand. Komm allein. #sprecher:victor #stimmung:nachdenklich
-~ einladungVerabredet = true
+{tageszeit == "abend" or tageszeit == "nacht":Nicht hier.|Heute Abend.} An der alten Stahlbrücke über den Kanal, am Ortsrand. Komm allein. #sprecher:victor #stimmung:nachdenklich
 // Plausibilität Akt 2 (11.12.2026): Wer schon gegen Gus gespielt hat, hört nicht „wann du endlich spielst“.
 {
+- tageszeit == "abend" or tageszeit == "nacht":
+    ~ gusAbendGesehen = true
+    Die Stahlbrücke ist drüben hinter der Bushaltestelle. Ich komme mit, bis zum Brückenkopf. #sprecher:juno #stimmung:nachdenklich
 - partienIronwoodGus > 0:
     Bis dahin sind es Stunden. Gus am Güterbahnhof will bestimmt noch eine Partie, Revanche hin oder her. #sprecher:juno #stimmung:laechelt
 - else:
     {gusGetroffen:Bis dahin sind es Stunden. Gus am Güterbahnhof fragt dauernd, wann du endlich gegen ihn spielst.|Bis dahin sind es Stunden. Am Güterbahnhof sitzt einer auf einer Kabeltrommel und spielt gegen sich selbst. Da könnten wir hin.} #sprecher:juno #stimmung:laechelt
 }
+~ einladungVerabredet = true
 -> END
 
 === gus_abend ===
@@ -508,10 +552,9 @@ Geh. Vorhin ist jemand ganz in Weiß hier vorbei, Richtung Stahlbrücke, und hat
 // Kapitel 29, Ende von Akt 2: Victors Thema zum ersten Mal unsicher; bei „J. H.“ Ambroses und
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
-~ einladungVerabredet = true
 // Akt-2-Lauf S4 (11.12.2026): Juno folgte als Begleiterin und stand zwischen Held und {rivale}. Sie bleibt
 // jetzt am Brückenkopf zurück (passt zu „Juno hat ein paar Schritte weiter gewartet“), {rivale} steht direkt daneben.
-An der alten Stahlbrücke über den Kanal, am Ortsrand. Juno bleibt am Brückenkopf zurück. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victor>6,29;juno>10,28
+An der alten Stahlbrücke über den Kanal, am Ortsrand. Juno bleibt am Brückenkopf zurück. {rivale} kommt allein, ohne Tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victorBruecke>6,29;juno>10,28
 {rv_Er} weiß nicht, wohin mit den Händen. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 Du hast vier. #sprecher:victor #stimmung:nachdenklich
@@ -524,7 +567,7 @@ Komm. Dann siehst du, wogegen du spielst. #sprecher:victor #stimmung:nachdenklic
 {rv_Er} geht nicht. {rv_Er} sieht auf das Geländer zwischen euch. #sprecher:erzaehler #bild:aus
 Mehr als drei Sekunden. #sprecher:erzaehler #pause:3
 Und vielleicht sagst du mir dann, ob ich auf der richtigen Seite stehe. #sprecher:victor #stimmung:muede
-{rv_Er} geht zur Schnellstraße, ohne sich umzusehen, und ist bald nicht mehr zu sehen. #sprecher:erzaehler #figur:victor:aus
+{rv_Er} geht zur Schnellstraße, ohne sich umzusehen, und ist bald nicht mehr zu sehen. #sprecher:erzaehler #figur:victorBruecke:aus
 {rivalin:Eine Hale, die|Ein Hale, der} fragt. Das ist neu. #sprecher:ambrose #stimmung:ueberrascht
 Auf dem ersten Pfosten des Geländers, klein und sauber: J. H. #sprecher:erzaehler
 Ambrose legt die Hand darauf. Diesmal lässt er sie dort. #sprecher:erzaehler #musik:ambrose.victor
@@ -584,8 +627,8 @@ Die h-Linie ist breiter als die a-Linie. Aber es sind acht. #sprecher:juno #stim
         -> END
 - else:
     Ein leerer Anleger am schwarzen Kanal. Hier hat lange kein Kahn mehr festgemacht. #sprecher:erzaehler
+    -> END
 }
--> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt grahamHale zu manchen Stunden
 // woanders hin (Bank am Bahnsteig, nachts Kantine);

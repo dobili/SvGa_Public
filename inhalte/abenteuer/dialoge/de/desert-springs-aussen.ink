@@ -59,13 +59,22 @@ VAR abschiedGesehen = false
 VAR spruchkarteErklaert = false
 VAR tageszeit = "tag"
 VAR amplatz = true
+VAR reisenZuDritt = false
+// Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
+VAR mamaHeimgefahren = false
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
 === ankunft_zu_fuss ===
 {ankunftDesertSpringsGesehen:
     Der Pfad aus dem Canyon endet an der Hauptstraße von Desert Springs. #sprecher:erzaehler
-    {mamaHier() and not wuesteWiedersehenErzaehlt:
+    // Rückkehr nach der Heimfahrt (23.12.2026): Mama stand wieder hier, ohne dass jemand sagte, wie sie herkam.
+    {
+    - mamaHier() and not reisenZuDritt and mamaHeimgefahren:
+        ~ mamaHeimgefahren = false
+        ~ wuesteWiedersehenErzaehlt = true
+        Mama ist schon da{junoHier(): und Juno auch}. „Der Fernbus war schneller als du.“ #sprecher:erzaehler
+    - mamaHier() and not reisenZuDritt and not wuesteWiedersehenErzaehlt:
         ~ wuesteWiedersehenErzaehlt = true
         {junoHier():Juno und Mama kommen|Mama kommt} dir schon entgegen. #sprecher:erzaehler
     }
@@ -86,7 +95,7 @@ Ambrose schweigt. Das Schild sagt alles. #sprecher:erzaehler #schwenk:held #geis
 // Spieltest Akt 3 (280–293, Bündel A): Nach der Versöhnung am Felsbogen kommst du nachts an;
 // Mira hat „morgen“ gesagt, also erst schlafen, dann ist der nächste Tag.
 {versoehnungGesehen:
-    Im Motel ist noch ein Zimmer frei. Du schläfst, bis die Sonne durch den Vorhang scheint. #sprecher:erzaehler #uhr:morgen #schwenk:motel
+    Im Motel ist noch ein Zimmer frei. Du schläfst, bis die Sonne durch den Vorhang scheint. #sprecher:erzaehler #uhr:morgen #schwenk:motel #szenenbild:brueckeMotelMorgen
 }
 -> END
 
@@ -100,7 +109,7 @@ Ambrose schweigt. Das Schild sagt alles. #sprecher:erzaehler #schwenk:held #geis
 
 === canyon ===
 Der Pfad führt zurück in den Canyon, zum Felsbogen. #sprecher:erzaehler
-{mamaHier() and not wuesteBleibenErzaehlt:
+{mamaHier() and not reisenZuDritt and not wuesteBleibenErzaehlt:
     ~ wuesteBleibenErzaehlt = true
     {junoHier():Juno und Mama bleiben|Mama bleibt} in Desert Springs und {junoHier():winken|winkt} dir nach. #sprecher:erzaehler
 }
@@ -218,7 +227,7 @@ Unentschieden! Volltanken reicht nicht, du musst auch losfahren – noch mal? #s
 // Victors Nachricht mit victor.maschine.
 ~ abendMotelGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): Der Held stand mitten im Becken und kann nicht sitzen; jetzt steht er am Rand.
-In der Nacht stehst du am Rand des Schwimmbeckens, unter dir die Kakteen. Die Sterne gehen bis auf den Boden hinunter. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,32 #szenenbild:motelPoolNacht
+In der Nacht sitzt du am Rand des Schwimmbeckens, unter dir die Kakteen. Die Sterne gehen bis auf den Boden hinunter. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,32 #szenenbild:motelPoolNacht
 Das Telefon summt. Juno. #sprecher:erzaehler #klang:handy
 Sieben! Ich hab's nachgezählt. #sprecher:juno #stimmung:froh
 Blatt, Buch, Achteck, Zahnrad, Glas, Lyra, Kaktus. Der Kaktus kriegt Glitzer. #sprecher:juno #stimmung:froh
@@ -272,7 +281,10 @@ Am zweiten Morgen stehst du wieder am Bahnhof. Bald kommt der Morgenzug. #sprech
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
-Der Morgenzug pfeift. Mama kommt aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #fahrzeug:morgenzug>ankunft>aus:mamaZug
+// Befund Probelauf Akt 3 (23.12.2026): Das Ereignis beginnt, wo {held} gerade steht (Zeitbrücke); der Zug
+// hielt außer Sicht, und Mama lief durch die Stadt. Jetzt steht {held} beim Einfahren am Bahnsteig.
+Der Morgenzug pfeift. Du läufst zum Bahnsteig. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #szenenbild:zugWueste
+Mama kommt aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #szenenbild:aus #stelle:held>30,9 #fahrzeug:morgenzug>ankunft>aus:mamaZug
 Es ist dicker geworden. #sprecher:erzaehler #gehe:mamaZug>held
 Port Delacroix lässt grüßen. Am Musikhaus decken sie das Dach, und Miss Odile sagt, das Schild hängst du auf. #sprecher:mutter #stimmung:froh
 Und danach: Summit City. Großmeisterin Ward. #sprecher:mutter #stimmung:laechelt
@@ -296,7 +308,7 @@ Schwarz am Zug. #sprecher:erzaehler #pause:3
 Am Fahrplan: Morgenzug nach Port Delacroix und Cedar Creek. Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
-    {brueckeFruehlingGesehen:Mama schüttelt lächelnd den Kopf. „Dot wartet am Ende der Hauptstraße. Zum Highway, nicht zum Zug.“|Mama schüttelt den Kopf. „Nach Hause nehmen wir den Fernbus, am Ende der Hauptstraße. Der Zug hier fährt nur nach Port Delacroix und Maple Falls.“} #sprecher:erzaehler
+    {brueckeFruehlingGesehen:Mama schüttelt lächelnd den Kopf. „Dot wartet am Ende der Hauptstraße. Zum Highway, nicht zum Zug.“|Mama schüttelt den Kopf. „Nach Hause nehmen wir den Fernbus, am Ende der Hauptstraße. Der Zug hier fährt nur nach Port Delacroix und Cedar Creek.“} #sprecher:erzaehler
 }
 + [„Nach Port Delacroix.“]
     // Hauptchat 11.12.2026: Mama ist erst ab endeAkt3 in Desert Springs (Begleiterin hier, nicht in Port Delacroix
@@ -317,22 +329,30 @@ Am Fahrplan: Morgenzug nach Port Delacroix und Cedar Creek. Der Zug fährt gleic
     - else:
         Am Abend fährt der Zug in Port Delacroix ein. #sprecher:erzaehler #uhr:abend
     }
+    ~ reisenZuDritt = false
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [„Nach Hause, nach Maple Falls.“]
+    // Entscheidung des Autors (22.12.2026): Wer in Desert Springs mitgeht, fährt mit nach Hause und geht dort
+    // an seinen Platz; vorher blieb Mama laut Text hier und stand bei der Ankunft im Wohnzimmer.
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
-        {brueckeFruehlingGesehen:Mama bleibt bei Dot. „Ruf an, wenn du angekommen bist. Wir warten hier auf dich.“|Mama bleibt hier. „Ich komme mit dem Fernbus nach, das Zimmer ist bezahlt. Ruf an, wenn du angekommen bist.“} #sprecher:erzaehler
+        {brueckeFruehlingGesehen:Mama sieht noch einmal zum Highway hinüber. „Na gut. Erst nach Hause. Dot kann ein paar Tage warten.“|Mama überlegt kurz. „Na gut, dann eben der Zug. Das Zimmer sage ich ab.“} #sprecher:erzaehler
     }
-    // Nach dem Aufbruch fahren beide mit und gehen zu Hause an ihren Platz (22.12.2026): „Wir warten hier“
-    // stimmte nicht, Mama stand bei der Ankunft im Wohnzimmer (begleitluecke-reise.cjs).
     {
-    - highwayAufbruchGesehen and mamaHier():
+    - mamaHier() and junoHier():
         Ihr steigt ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held,mutter,juno
+    - mamaHier():
+        Ihr steigt ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held,mutter
     - else:
         Du steigst ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     }
     Der Zug rollt aus dem kleinen Bahnhof. Die Wüste wird hinter dir kleiner, bis wieder Wälder kommen. #sprecher:erzaehler #szenenbild:zugWueste
-    Erst am nächsten Morgen hält er in Cedar Creek, am Ende der Strecke. Von dort fährt der Bus nach Maple Falls. #sprecher:erzaehler #uhr:morgen
+    Erst am nächsten Morgen hält er in Cedar Creek, am Ende der Strecke. #sprecher:erzaehler #uhr:morgen
+    Von dort fährt der Bus nach Maple Falls. #sprecher:erzaehler #szenenbild:busfahrtZedern
+    {mamaHier():
+        ~ mamaHeimgefahren = true
+        In Maple Falls geht Mama schon mal aufschließen.{highwayAufbruchGesehen: Juno rennt hinüber zum Haus mit dem roten Dach.} #sprecher:erzaehler
+    }
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [„Noch nicht.“]
@@ -350,7 +370,7 @@ Im März malt ihr ein Brett aus Kreide auf den Parkweg, Lily und du. Die Laterne
 Zu Ostern versteckt Big Joe Eier in Oma Ruths Garten, eins in einem leeren Schachkasten. Oma Ruth lacht, bis sie sich setzen muss. #sprecher:erzaehler #szenenbild:brueckeOsternJoe #uhr:11+30
 Am letzten Schultag hält Juno ihre Busfahrkarte hoch: Sommerferien, Desert Springs. Du hältst dein Zeugnis daneben. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:12+29
 Im Juni bringt dich der Fernbus zurück nach Desert Springs. Mama ist schon da. #sprecher:erzaehler #szenenbild:aus #uhr:abend+1
-Dot tankt noch ihr Auto voll. Sie hupt, wenn es losgeht. #sprecher:mutter #stimmung:laechelt
+Dot tankt noch das Auto voll und bringt es her. Sie hupt, wenn sie da ist. #sprecher:mutter #stimmung:laechelt
 -> END
 
 === highway ===
@@ -386,7 +406,7 @@ Dots Auto steht am Highway: ein kleiner türkisfarbener Wagen, die Farbe von der
 Juno ist am Morgen mit dem Bus aus Maple Falls gekommen. Sommerferien. Sie sitzt schon hinten in Dots Auto, das Tagebuch auf den Knien. #sprecher:erzaehler
 Sie hat dir eine Seite darin geschenkt, leer, mit einem Rahmen aus Glitzer: Für das, was noch kommt. #sprecher:erzaehler
 Am Ende der Hauptstraße beginnt der Highway. Mama klimpert mit dem Autoschlüssel. #sprecher:erzaehler
-Dot leiht uns ihr Auto. Drei Wochen Urlaub, wir drei, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt #schwenk:held
+Dot hat uns ihr Auto gebracht und bleibt hier. Drei Wochen Urlaub, wir drei, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt #schwenk:held
 Eine Kutsche ohne Pferde. Zu meiner Zeit nahm man die Postkutsche, und die nahm einen nicht immer mit. #sprecher:ambrose #stimmung:lacht
 Mama setzt sich ans Steuer, Juno nach hinten, du daneben. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
 * [Weiterfahren]

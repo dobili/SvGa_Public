@@ -37,14 +37,16 @@ Rafe. I'm the cousin who needed a year. She tells everyone. #sprecher:rafeVell #
 {ausgangHochebeneFalkeRafe:
 - "sieg":
     {siegeHochebeneFalkeRafe == 1:
-        Rafe pulls his hood over his head. Don't tell Kira. #sprecher:rafeVell #stimmung:ueberrascht
+        Rafe pulls his hood over his head. #sprecher:erzaehler
+        Don't tell Kira. #sprecher:rafeVell #stimmung:ueberrascht
     - else:
         Again. I'll pack up, I know. #sprecher:rafeVell #stimmung:neutral
     }
 - "remis":
     A draw. That counts as a win for me. #sprecher:rafeVell #stimmung:lacht
 - else:
-    Rafe grins. See? A year, but then properly. #sprecher:rafeVell #stimmung:lacht
+    Rafe grins. #sprecher:erzaehler
+    See? A year, but then properly. #sprecher:rafeVell #stimmung:lacht
 }
 + [“One more.”]
     ~ beginnePartie("hochebene.falkeRafe")
@@ -59,14 +61,16 @@ Rafe. I'm the cousin who needed a year. She tells everyone. #sprecher:rafeVell #
 {ausgangHochebeneFalkeJoss:
 - "sieg":
     {siegeHochebeneFalkeJoss == 1:
-        Joss scratches his chin and sets up the position again. I need to look at that. Not now. Tonight. #sprecher:joss #stimmung:ueberrascht
+        Joss scratches his chin and sets up the position again. #sprecher:erzaehler
+        I need to look at that. Not now. Tonight. #sprecher:joss #stimmung:ueberrascht
     - else:
         You again. I should fix less and play more. #sprecher:joss #stimmung:lacht
     }
 - "remis":
     A draw. Both engines still running. #sprecher:joss #stimmung:laechelt
 - else:
-    Joss pats your shoulder. You were too fast. That's the trouble with engines too. #sprecher:joss #stimmung:laechelt
+    Joss pats your shoulder. #sprecher:erzaehler
+    You were too fast. That's the trouble with engines too. #sprecher:joss #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("hochebene.falkeJoss")
@@ -105,9 +109,12 @@ Nobody traps mine. At most you lose it. #sprecher:nitaVell #stimmung:laechelt
         You again. Either I'm getting old or you're getting good. I'd bet on the second. #sprecher:nitaVell #stimmung:laechelt
     }
 - "remis":
-    A draw. Nita gives a short nod. That's more than Joss managed this year. #sprecher:nitaVell #stimmung:laechelt
+    A draw. #sprecher:nitaVell #stimmung:laechelt
+    Nita gives a short nod. #sprecher:erzaehler
+    That's more than Joss managed this year. #sprecher:nitaVell #stimmung:laechelt
 - else:
-    Nita puts the pieces back, one by one. You're thinking about your king. Think about mine. #sprecher:nitaVell #stimmung:neutral
+    Nita puts the pieces back, one by one. #sprecher:erzaehler
+    You're thinking about your king. Think about mine. #sprecher:nitaVell #stimmung:neutral
 }
 + [“One more.”]
     ~ beginnePartie("hochebene.falkeNita")

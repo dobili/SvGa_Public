@@ -286,8 +286,8 @@ A thick tuft of brown fur hangs on the fence. #sprecher:erzaehler
         -> END
 - else:
     A cellar hatch in the middle of the prairie. Painted on it: “In a storm, in here. Ray.” #sprecher:erzaehler
+    -> END
 }
--> END
 
 === zurueck_summit ===
 The boardwalk leads back, uphill to Summit City. #sprecher:erzaehler

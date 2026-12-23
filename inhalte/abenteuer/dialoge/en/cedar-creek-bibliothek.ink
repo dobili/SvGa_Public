@@ -269,9 +269,9 @@ She hands you the pin across the board. #sprecher:erzaehler #klang:fanfare
 {sternennachtGesehen:Rematch, once I've had some sleep.|Again, if you like.} #sprecher:okafor #stimmung:laechelt
 // Ergebnis des Auswärtsspiels: Sam gewinnt, Juno spielt remis; mit einem Remis des Helden 2:1, sonst 2½:½.
 {bretterVerteilt:
-    The others are finished and stand around your board. #sprecher:erzaehler
-    Won. Dex miscounted. Once. #sprecher:sam #stimmung:laechelt #schwenk:samBibliothek
-    Draw. And my queen's still alive! #sprecher:juno #stimmung:froh #schwenk:held
+    The others are finished and come over to your board. #sprecher:erzaehler #gehe:coachBibliothek>11,5;samBibliothek>10,5;dex>9,6;juno>13,9;mae>10,10
+    Won. Dex miscounted. Once. #sprecher:sam #stimmung:laechelt
+    Draw. And my queen's still alive! #sprecher:juno #stimmung:froh
     {ausgangCedarCreekClubkampf == "remis":One win, two draws. Two to one for Maple Falls.|Two wins, one draw. Two and a half to a half for Maple Falls.} #sprecher:coachDelgado #stimmung:froh
 }
 {teamAngekommen:
@@ -646,7 +646,7 @@ Mae's waiting with her mating patterns. The ones with names. #sprecher:dex #stim
 
 === sam_clubkampf ===
 {nadelCedarCreek > 0:
-    {~Dex is showing me his robot. By the time the bus leaves, maybe it can castle.|I won sitting down. I'm looking at the robot standing up.} #sprecher:sam #stimmung:lacht
+    {~Dex is about to show me his robot. First I'm enjoying having won for a bit longer.|By the time the bus leaves, maybe the robot can castle. Says Dex.} #sprecher:sam #stimmung:lacht
     -> END
 }
 {~Dex checks everything three times. It takes a while, but that's no reason to yawn.|I asked Mae if she's scared. She asked: of what?} #sprecher:sam #stimmung:laechelt

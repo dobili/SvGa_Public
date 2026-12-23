@@ -280,9 +280,9 @@ Sie reicht dir die Nadel über das Brett. #sprecher:erzaehler #klang:fanfare
 {sternennachtGesehen:Revanche, wenn ich ausgeschlafen bin.|Noch einmal, wenn du magst.} #sprecher:okafor #stimmung:laechelt
 // Ergebnis des Auswärtsspiels: Sam gewinnt, Juno spielt remis; mit einem Remis des Helden 2:1, sonst 2½:½.
 {bretterVerteilt:
-    Die anderen sind fertig und stehen um dein Brett. #sprecher:erzaehler
-    Gewonnen. Dex hat sich verrechnet. Einmal. #sprecher:sam #stimmung:laechelt #schwenk:samBibliothek
-    Remis. Und meine Dame lebt noch! #sprecher:juno #stimmung:froh #schwenk:held
+    Die anderen sind fertig und kommen an dein Brett. #sprecher:erzaehler #gehe:coachBibliothek>11,5;samBibliothek>10,5;dex>9,6;juno>13,9;mae>10,10
+    Gewonnen. Dex hat sich verrechnet. Einmal. #sprecher:sam #stimmung:laechelt
+    Remis. Und meine Dame lebt noch! #sprecher:juno #stimmung:froh
     {ausgangCedarCreekClubkampf == "remis":Ein Sieg, zwei Remis. Zwei zu eins für Maple Falls.|Zwei Siege, ein Remis. Zweieinhalb zu einhalb für Maple Falls.} #sprecher:coachDelgado #stimmung:froh
 }
 {teamAngekommen:
@@ -657,7 +657,7 @@ Mae wartet mit ihren Mattbildern. Die mit den Namen. #sprecher:dex #stimmung:neu
 
 === sam_clubkampf ===
 {nadelCedarCreek > 0:
-    {~Dex zeigt mir seinen Roboter. Bis der Bus fährt, kann der vielleicht rochieren.|Gewonnen hab ich im Sitzen. Den Roboter seh ich mir im Stehen an.} #sprecher:sam #stimmung:lacht
+    {~Dex zeigt mir gleich seinen Roboter. Erst genieße ich noch ein bisschen, dass ich gewonnen habe.|Bis der Bus fährt, kann der Roboter vielleicht rochieren. Sagt Dex.} #sprecher:sam #stimmung:lacht
     -> END
 }
 {~Dex rechnet alles dreimal nach. Das dauert, ist aber kein Grund zum Gähnen.|Ich hab Mae gefragt, ob sie Angst hat. Sie hat gefragt, wovor.} #sprecher:sam #stimmung:laechelt

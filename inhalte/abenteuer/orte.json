@@ -762,7 +762,8 @@
           },
           "zustaende": {
             "nachtImLesesaal und nicht teamAngekommen": "karten/cedar-creek-bibliothek-lesesaal.json",
-            "teamAngekommen und nadelCedarCreek == 0": "karten/cedar-creek-bibliothek-clubkampf.json"
+            "teamAngekommen und (nadelCedarCreek == 0 oder clubkampfCedarCreekBesprochen == 0)": "karten/cedar-creek-bibliothek-clubkampf.json",
+            "teamAngekommen und nicht endeAkt1Gesehen und nadelCedarCreek > 0 und clubkampfCedarCreekBesprochen > 0": "karten/cedar-creek-bibliothek-nachspiel.json"
           }
         },
         {

@@ -1,0 +1,391 @@
+{
+  "karte": "cedarCreek.bibliothek",
+  "datei": "karten/cedar-creek-bibliothek-nachspiel.json",
+  "art": "innen",
+  "beschreibung": "Zustand: Nachmittag nach dem Auswärtsspiel (Nadel gewonnen, Ergebnis genannt, der Bus fährt erst um sieben). Dieselben Möbel wie beim Clubkampf; alle stehen dort, wohin sie nach der letzten Partie gegangen sind (S2, 23.12.2026).\n\nDer Lesesaal der Stadtbibliothek von Cedar Creek, ein Backsteinbau von 1890, an einem stillen Nachmittag: ein hoher, ruhiger Raum mit dunklen Dielen und hellgrauen Wänden. Durch ein Fenster in der Nordwand fällt schräges Licht. Es riecht nach Papier, Bohnerwachs und ein wenig nach Kaffee.\n\nMan kommt links durch den Vorraum herein, der unter dem Balkon des Eingangsbaus liegt: unten die Haustür, in seiner Rückwand die verschlossene Tür zum Treppenhaus in die oberen Stockwerke, rechts der Durchgang in den Saal.\n\nAn der Nordwand stehen hohe Bücherregale einer Serie, dazwischen ein Fenster, die Pinnwand mit dem Schild „Bitte flüstern“ und das niedrige Zeitungsregal mit den Zeitungen über Stangen. Oben rechts ist ein kleiner Bereich abgetrennt; man betritt ihn durch eine wandhohe Holztür in seiner Südwand, vom unteren Teil des Saals aus (R066); in der Mitte liegt ein Loch im Boden, durch das man auf die Kellertreppe ins Archiv sieht, mit einem Holzgeländer an der West-, Ost- und Südseite, an der Nordseite betritt man die Treppe (KARTENREGELN 10.89).\n\nIn der Mitte links der lange Tisch des Schachclubs aus zwei grünen Lesetischen, auf jedem zwei Bretter mit aufgebauten Figuren, oben und unten je vier gleiche Stühle mit Blick zum Tisch. Hier trifft sich der Club von Mrs. Okafor; Dex steht am linken Ende, Mae wartet unten, Mrs. Okafor am rechten Ende. Rechts daneben eine Reihe freistehender Bücherregale, darunter zwei Lesetische mit Leselampen und Stühlen. Der Saal ist nur so tief, wie das Haus außen erlaubt (R065); die Haustür liegt deshalb eine Reihe höher als die Südwand des Saals.\n\nGleich rechts neben dem Durchgang der Ausleihtresen mit der alten Kasse, im Treppenraum neben dem Loch der alte Globus auf einer Kommode und an seiner Nordwand ein hohes Regal, am Ende des Flurs in der Südostecke eine Leseecke mit rotem Ohrensessel unter der Stehlampe, eine Pflanze im Vorraum. Eine Leserin trägt Bücher durch den Saal, ein Student sucht zwischen den Regalreihen, ein Rentner liest an den Lesetischen Zeitung. An der Westwand steht ein schmales Regal quer zum Raum.\n\nLaufwege: von der Haustür durch den Vorraum nach rechts in den Saal, links um den Schachtisch, rechts an den Lesetischen vorbei, an der Nordwand entlang zum Zeitungsregal; durch die Holztür rechts unten in den Bereich mit der Kellertreppe.",
+  "wand": "hellgrau",
+  "boden": "dielen",
+  "raster": [
+    "##########################",
+    "##########################",
+    "##########################",
+    "#####.............#......#",
+    "#####.............#..  ..#",
+    "#####...tttttt....#..  ..#",
+    "#####...tttttt....#..  ..#",
+    "#####...tttttt....#......#",
+    "#####...tttttt....#.######",
+    "#...#...tttttt....#.######",
+    "#.................#.######",
+    "##..#....................#",
+    "##########################"
+  ],
+  "objekte": [
+    {
+      "moebel": "cc4RegalB",
+      "feld": [5, 1],
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "cc4RegalD",
+      "feld": [7, 1],
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "cc4Fenster",
+      "feld": [9, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "cc12SchildFluestern",
+      "feld": [6, 10],
+      "vorn": true,
+      "versatz": [9, 5],
+      "ebene": 4
+    },
+    {
+      "moebel": "cc4RegalB",
+      "feld": [11, 1],
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "cc4PinnwandK",
+      "feld": [13, 1],
+      "an_wand": true,
+      "versatz": [0, 6]
+    },
+    {
+      "moebel": "cc12Zeitungsregal",
+      "feld": [15, 1]
+    },
+    {
+      "moebel": "cc24Clubtisch",
+      "feld": [9, 7],
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "###############.",
+        "###############.",
+        "###############.",
+        "###############."
+      ],
+      "id": "schach1"
+    },
+    {
+      "moebel": "cc4Brett",
+      "auf": "schach1",
+      "versatz": [-2, 3]
+    },
+    {
+      "moebel": "cc12NadelBuch",
+      "auf": "schach1",
+      "versatz": [10, 2]
+    },
+    {
+      "moebel": "cc4StuhlVorn",
+      "feld": [10, 6],
+      "versatz": [8, 0],
+      "zu": "schach1"
+    },
+    {
+      "moebel": "cc4StuhlRuecken",
+      "feld": [10, 8],
+      "versatz": [8, 0],
+      "zu": "schach1"
+    },
+    {
+      "moebel": "cc12RoboterHalb",
+      "feld": [7, 7],
+      "versatz": [0, -2]
+    },
+    {
+      "moebel": "cc4Tresen",
+      "feld": [6, 8]
+    },
+    {
+      "moebel": "cc4RegalD",
+      "feld": [14, 5],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "cc4RegalB",
+      "feld": [16, 5],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "cc4StuhlVorn",
+      "feld": [14, 8],
+      "versatz": [8, 0],
+      "zu": "lese1"
+    },
+    {
+      "moebel": "cc5Tisch",
+      "feld": [14, 9],
+      "id": "lese1"
+    },
+    {
+      "moebel": "cc4StuhlVorn",
+      "feld": [16, 8],
+      "versatz": [8, 0],
+      "zu": "lese2"
+    },
+    {
+      "moebel": "cc5Tisch",
+      "feld": [16, 9],
+      "id": "lese2"
+    },
+    {
+      "moebel": "cc4Brett",
+      "auf": "lese1",
+      "versatz": [0, -1]
+    },
+    {
+      "moebel": "cc4Brett",
+      "auf": "lese2",
+      "versatz": [0, -1]
+    },
+    {
+      "moebel": "cc4StuhlRuecken",
+      "feld": [14, 10],
+      "versatz": [8, -7],
+      "zu": "lese1"
+    },
+    {
+      "moebel": "ccBankerlampeSteh",
+      "feld": [24, 10]
+    },
+    {
+      "moebel": "cc5Anrichte",
+      "feld": [23, 4],
+      "id": "anrichte"
+    },
+    {
+      "moebel": "cc4Globus",
+      "auf": "anrichte"
+    },
+    {
+      "moebel": "ccDoppeltuerSuedHolz",
+      "feld": [2, 12],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "cc5Fussmatte",
+      "feld": [2, 10],
+      "versatz": [1, 23],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc6RegalSeiteHell",
+      "feld": [5, 4]
+    },
+    {
+      "moebel": "cc4Treppe",
+      "feld": [21, 4],
+      "zuschnitt": [10, 7, 9, 13],
+      "massstab": 1.1,
+      "deckkraft": 25
+    },
+    {
+      "moebel": "cc15GelaenderPfostenLinks",
+      "feld": [21, 4],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc15GelaenderSeiteLinks",
+      "feld": [21, 5],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc15GelaenderUntenLinks",
+      "feld": [21, 6],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc15GelaenderPfostenRechts",
+      "feld": [22, 4],
+      "versatz": [11, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc15GelaenderSeiteRechts",
+      "feld": [22, 5],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "cc15GelaenderUntenRechts",
+      "feld": [22, 6],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "mf12InnentuerHolzDurchgang",
+      "feld": [19, 8],
+      "an_wand": true
+    },
+    {
+      "moebel": "cc4Kellertuer",
+      "feld": [2, 7],
+      "an_wand": true
+    },
+    {
+      "moebel": "cc4PflanzeK",
+      "feld": [1, 9]
+    },
+    {
+      "moebel": "ccBankerlampe",
+      "auf": "schach1",
+      "versatz": [20, 0]
+    },
+    {
+      "moebel": "cc4StuhlRuecken",
+      "feld": [11, 9]
+    },
+    {
+      "moebel": "cc4StuhlRuecken",
+      "feld": [12, 9]
+    },
+    {
+      "moebel": "cc5Fussmatte",
+      "feld": [3, 11],
+      "versatz": [-1, 7],
+      "ebene": -2
+    },
+    {
+      "moebel": "cc27OhrensesselLinks",
+      "feld": [22, 10]
+    },
+    {
+      "moebel": "cc6RegalSeiteDunkel",
+      "feld": [24, 1],
+      "spiegeln": true,
+      "versatz": [0, 3]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [2, 10],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "bibliothekAusgang",
+      "feld": [2, 11]
+    },
+    {
+      "name": "bibliothekAusgang",
+      "feld": [3, 11]
+    },
+    {
+      "name": "kellertreppe",
+      "feld": [21, 4],
+      "eigenschaften": {
+        "ankunft": "21,3",
+        "blick": "links"
+      }
+    },
+    {
+      "name": "schildFluestern",
+      "feld": [6, 10],
+      "auf_moebel": true
+    },
+    {
+      "name": "schildFluestern",
+      "feld": [7, 10],
+      "auf_moebel": true
+    },
+    {
+      "name": "zeitungsregal",
+      "feld": [16, 4]
+    },
+    {
+      "name": "globus",
+      "feld": [23, 6],
+      "auf_moebel": false
+    },
+    {
+      "name": "kellertreppe",
+      "feld": [22, 4],
+      "eigenschaften": {
+        "ankunft": "21,3",
+        "blick": "links"
+      }
+    },
+    {
+      "name": "treppenhaus",
+      "feld": [2, 9]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "coachBibliothek",
+      "feld": [11, 5],
+      "blick": "unten"
+    },
+    {
+      "name": "samBibliothek",
+      "feld": [10, 5],
+      "blick": "unten"
+    },
+    {
+      "name": "okafor",
+      "feld": [13, 7],
+      "blick": "links"
+    },
+    {
+      "name": "dex",
+      "feld": [9, 6],
+      "blick": "rechts"
+    },
+    {
+      "name": "mae",
+      "feld": [10, 10],
+      "blick": "oben"
+    },
+    {
+      "name": "juno",
+      "feld": [13, 9],
+      "blick": "oben"
+    }
+  ],
+  "belebung": [
+    {
+      "name": "zuschauerin",
+      "typ": "statist",
+      "feld": [12, 9],
+      "eigenschaften": {
+        "tun": "wartet auf den Clubkampf",
+        "wann": "tag",
+        "sagt": "statist.cedarCreek.bibliothek.leserin",
+        "blick": "oben",
+        "sitzt": "oben"
+      }
+    },
+    {
+      "name": "zuschauer",
+      "typ": "statist",
+      "feld": [12, 4],
+      "eigenschaften": {
+        "tun": "wartet auf den Clubkampf",
+        "wann": "tag",
+        "sagt": "statist.cedarCreek.bibliothek.rentnerZeitung",
+        "blick": "unten"
+      }
+    }
+  ],
+  "zustand": ["gebraucht", "alt"],
+  "stil": ["klassisch"],
+  "boeden": {
+    "t": "teppichRot"
+  },
+  "zustand_der_karte": "teamAngekommen und nicht endeAkt1Gesehen und nadelCedarCreek > 0 und clubkampfCedarCreekBesprochen > 0",
+  "freigeben_fein": [
+    [21, 4, ".###.###.###.###"],
+    [22, 4, "###.###.###.###."]
+  ],
+  "freigeben_grund": "Regel 10.89 (Autor, 16.11.2026): Einstieg ins Treppenloch zur Kellertreppe; der Held betritt die erste Reihe der Öffnung im Boden, die Pfosten am Rand bleiben gesperrt.",
+  "sperren": [[12, 3]]
+}

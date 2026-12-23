@@ -391,7 +391,7 @@
   "boeden": {
     "t": "teppichRot"
   },
-  "zustand_der_karte": "teamAngekommen und nadelCedarCreek == 0",
+  "zustand_der_karte": "teamAngekommen und (nadelCedarCreek == 0 oder clubkampfCedarCreekBesprochen == 0)",
   "freigeben_fein": [
     [21, 4, ".###.###.###.###"],
     [22, 4, "###.###.###.###."]

@@ -354,21 +354,6 @@
       "name": "jonahDrinnen",
       "feld": [9, 9],
       "sitzt": "oben"
-    },
-    {
-      "name": "coachBibliothek",
-      "feld": [12, 6],
-      "blick": "unten"
-    },
-    {
-      "name": "samBibliothek",
-      "feld": [7, 6],
-      "blick": "unten"
-    },
-    {
-      "name": "juno",
-      "feld": [12, 9],
-      "blick": "oben"
     }
   ],
   "belebung": [

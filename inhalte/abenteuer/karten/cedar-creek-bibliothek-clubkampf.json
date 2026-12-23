@@ -2611,7 +2611,7 @@
   {
    "name": "zustand_der_karte",
    "type": "string",
-   "value": "teamAngekommen und nadelCedarCreek == 0"
+   "value": "teamAngekommen und (nadelCedarCreek == 0 oder clubkampfCedarCreekBesprochen == 0)"
   },
   {
    "name": "sperren",

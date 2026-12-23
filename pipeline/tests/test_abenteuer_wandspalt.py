@@ -8,7 +8,7 @@ from pipeline.abenteuer import wandspalt as W
 from pipeline.abenteuer.moebelliste import lade_moebel
 
 MOEBEL = lade_moebel()
-OBERGRENZE = 18  # Stand 18.12.2026, nur senken
+OBERGRENZE = 0  # Stand 23.12.2026 (vorher 18), nur senken
 
 
 def _raum(regal_reihe: int) -> dict:
@@ -36,7 +36,7 @@ def test_aussenszene_zaehlt_nicht():
 
 
 def test_alle_innenszenen_ohne_neuen_spalt():
-    neu = [b for b in W.pruefe() if (b.szene, b.moebel, b.feld) not in W.OFFEN]
+    neu = [b for b in W.pruefe() if not W.eng_gemessen(b) and (b.szene, b.moebel, b.feld) not in W.OFFEN]
     assert neu == []
 
 
@@ -44,3 +44,15 @@ def test_offene_liste_wird_nur_kuerzer():
     befunde = {(b.szene, b.moebel, b.feld) for b in W.pruefe()}
     assert len(W.OFFEN) <= OBERGRENZE
     assert W.OFFEN <= befunde, f"erledigt, bitte aus OFFEN streichen: {sorted(W.OFFEN - befunde)}"
+
+
+def test_gemessene_spalte_gibt_es_noch():
+    befunde = {(b.szene, b.moebel, b.feld) for b in W.pruefe()}
+    assert W.GEMESSEN <= befunde, f"Spalt weg, Eintrag streichen: {sorted(W.GEMESSEN - befunde)}"
+
+
+def test_gemessener_spalt_wird_befund_wenn_er_waechst():
+    schluessel = min(W.GEMESSEN)
+    eng = W.Befund(*schluessel, punkte=3, beispiel=(0, 0), hoehe=W.ENG - 4)
+    weit = W.Befund(*schluessel, punkte=3, beispiel=(0, 0), hoehe=W.ENG)
+    assert W.eng_gemessen(eng) and not W.eng_gemessen(weit)

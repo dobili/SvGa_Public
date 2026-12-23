@@ -41,7 +41,6 @@ const BILDMITTE: Readonly<Record<string, number>> = {
   "bruecke-notzelt-decken": 65,
   "bruecke-notzelt-mama": 74,
   "bruecke-nova-fluss": 80,
-  "bruecke-nova-hotel": 25,
   "bruecke-nova-hotel-pullover": 25,
   "bruecke-ostern-joe": 80,
   "bruecke-plakate-maple": 87,

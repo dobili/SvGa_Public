@@ -4,6 +4,7 @@ Dauertest `abenteuer-musikdauer`), 18 Schachbilder mit richtigen Stellungen, Ivy
 Pullover (portraetsaetze.json), Slicks Wohnwagen mit Karton und Dosenpokalen, Marktstände Entwurf A (S3),
 Schulbeginn an der Schultür, Zurufe erst in der Nähe (Prüfung „Zuruf“), Beschreibungen nach den Bildern (S2),
 Geprüft: pytest 3362, vitest 6087, fünf Durchläufe (zwei nachts), Urteile „besser“ (Teile 104 bis 119).
+Der erste Lauf auf beta war in der Pipeline rot (Ausnahme unter Novas altem Bildnamen), behoben.
 Bekannt: Nach „neuer Tonerzeuger“ legt der Wächter einmal zu viel neu an, 1,4 s Stille (S4, 0.4.25).
 Wartende treten nicht mehr auf der Stelle. Gewollte Kartenänderungen: privat arbeit/version-0424/gewollt.json.
 Folgt in 0.4.25: Rad des Helden im Figurstil (S3, freigegeben), Güterzug am Bahndamm und Lagerfeuer (S4), falsch

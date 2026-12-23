@@ -73,18 +73,19 @@ GEPRUEFT: dict[str, str] = {
         "(figurensperre um 23 bis 5 Uhr), deshalb ohne Auslöser"
     ),
     "ironwood.museum iw18SchalterWand 1,1": (
-        "Lichtschalter in der Ecke hinter den Vitrinen, kein freies Feld davor; Kulisse"
+        "Alter Fahrkartenschalter, vier Reihen hoch; der Boden davor (ab Reihe 5) liegt außerhalb des "
+        "Suchfensters. Ein Satz zum Ansehen fehlt, gemeldet am 23.12.2026"
     ),
     "mapleFalls.aussen mf4Briefkasten 25,22": (
         "Briefkasten am Laufweg der Briefträgerin und der Schülerin: das Feld davor ist ihr Weg, "
         "ein Auslöser dort würde sie versperren"
     ),
     "portDelacroix.musikhaus pd6KlavierPlane 1,3": (
-        "Klavier unter der Plane an der Wand, davor stehen Regal und Tisch der Spieler; Kulisse des"
-        " Musikhauses"
+        "Klavier unter der Plane in der Ruine; das Feld davor ist frei, ein Satz zum Ansehen fehlt, "
+        "gemeldet am 23.12.2026"
     ),
     "portDelacroix.musikhaus pd9KlavierBeige 17,9": (
-        "Klavier an der Wand neben dem Eingang, das Feld davor ist der Weg der Statisten; Kulisse "
-        "des Musikhauses"
+        "Helles Klavier in der Ruine; das Feld davor ist frei, ein Satz zum Ansehen fehlt, gemeldet am "
+        "23.12.2026"
     ),
 }

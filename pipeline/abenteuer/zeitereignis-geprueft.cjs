@@ -19,6 +19,10 @@ const GEPRUEFT = {
   "sprecher|summit-city-aussen.drachenfest|summitCity.aussen|sol":
     "Nach dem Fest stellt der Tagesablauf Sol von 18 bis 21 Uhr als solFest an den Festtisch; die Simulation kennt nur ihren Tagesplatz.",
   "sprecher|jahrmarkt.schachautomat_geloest|jahrmarkt.festplatz|ike": "Ike sitzt im Schachautomaten und steigt heraus.",
+  "sprecher|capital-arena-ubahnhof.mo_victor|capitalArena.ubahnhof|victor":
+    "Der Kapuzenspieler am Klapptisch (Statist zuschauer) ist der Rivale; er zieht hier die Kapuze vom Kopf.",
+  "sprecher|lockport-aussen.tafel_schleuse|lockport.aussen|imogen":
+    "Nach der gelösten Tafel: In der App bleibt sie stehen, solange der Held auf der Karte ist (aufstellungsstunde).",
   "sprecher|weg-pinewood-ghost.greifarm_ende|wegPinewoodGhost.tankstelle|greifarm": "Der Greifarm ist das Ding selbst.",
 };
 

@@ -8,6 +8,8 @@
  * liegt, zählt nicht; wer nachts nur „zu Hause“ ist, ohne auf einer Karte zu stehen (Kinder,
  * regeln/nachtsheim.ts), auch nicht; Statisten auch nicht. Juno und andere ohne Tagesablauf zählen nicht: Sie
  * stehen zu jeder Stunde an ihrem Platz, das Schulhaus leuchtete sonst die ganze Nacht.
+ * Wohnhäuser ohne Innenraum (Auftrag 23.12.2026): Dort kennt das Spiel niemanden; ein bis zwei
+ * Fenster brennen nach festen Zeiten je Haus (wohnhauslicht.json), leere Häuser bleiben dunkel.
  * Welche Räume und Personen zu einem Haus gehören, steht in fensterglas.json (`aussen`).
  * Rolle im Gesamtbild: ergänzt das Licht (toenung.ts, `wach`) für glasschicht.ts, gerufen von
  * kern.ts und useWeltladen.ts, also bei jedem Lichtschritt der Uhr und nach Dialogen.
@@ -16,10 +18,17 @@
  */
 import type { Ortdaten, Spieldaten } from "../daten/laden";
 import { erfuellt } from "../regeln/bedingung";
-import { stundeJetzt } from "../regeln/spieluhr";
+import {
+  MINUTEN_JE_STUNDE,
+  MINUTEN_JE_TAG,
+  spielminuteJetzt,
+  stundeJetzt,
+} from "../regeln/spieluhr";
 import { blockZur, type Ortsfigur, type Tagesablaeufe } from "../regeln/tagesablauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import glasdaten from "./fensterglas.json" with { type: "json" };
+import { hausraum } from "./hausraum";
+import wohnhauslicht from "./wohnhauslicht.json" with { type: "json" };
 import { geladeneAblaeufe, geschichtslage, type Geschichtslage } from "./tagesaufstellung";
 import type { Licht } from "./toenung";
 
@@ -29,8 +38,16 @@ export interface Fensterraum {
   readonly personen: readonly string[];
 }
 
+/** Wann in einem Wohnhaus morgens das Licht angeht und abends aus („22:30“, Spieluhr). */
+export interface Hauszeit {
+  readonly an: string;
+  readonly aus: string;
+}
+
 /** Die Räume hinter leuchtenden Fenstern. */
 const RAEUME: readonly Fensterraum[] = Object.values(glasdaten.aussen);
+/** Feste Zeiten der Wohnhäuser ohne Innenraum, je Ort und Möbelname. */
+const ZEITEN: Readonly<Record<string, Readonly<Record<string, Hauszeit>>>> = wohnhauslicht.zeiten;
 /** Arten und Haltungen, in denen niemand wach ist. */
 const SCHLAF = "schlaf";
 const LIEGT = "liegt";
@@ -80,6 +97,22 @@ function schlaeft(person: string, l: Wachlage): boolean {
   return blockZur(ablauf, l.stunde, l.variablen)?.art === SCHLAF;
 }
 
+/** „22:30“ → 1350 Minuten seit Mitternacht. */
+function minuteAus(uhrzeit: string): number {
+  const [stunde = 0, minute = 0] = uhrzeit.split(":").map(Number);
+  return stunde * MINUTEN_JE_STUNDE + minute;
+}
+
+/**
+ * Brennt in einem Wohnhaus ohne Innenraum Licht? Von `an` am Morgen bis `aus` am Abend; dass es
+ * tagsüber nicht zu sehen ist, macht die Stärke des Lichts (lampenscheinstaerke.ts).
+ * Beispiel: { an: "06:15", aus: "22:30" } → 22:15 ja, 22:30 nein, 3 Uhr nein, 6:15 ja.
+ */
+export function hausBrennt(zeit: Hauszeit, spielminute: number): boolean {
+  const imTag = spielminute % MINUTEN_JE_TAG;
+  return imTag >= minuteAus(zeit.an) && imTag < minuteAus(zeit.aus);
+}
+
 /** Was von der Welt gebraucht wird (Weltdaten). */
 interface Wachwelt {
   readonly ort: Pick<Ortdaten, "kennung" | "figuren">;
@@ -94,12 +127,15 @@ interface Wachwelt {
 export function mitWache(licht: Licht, w: Wachwelt, stand: Abenteuerstand): Licht {
   const ablaeufe = geladeneAblaeufe();
   const raeume = RAEUME.filter((r) => r.raum.startsWith(`${w.ort.kennung}.`));
-  if (w.innen || !ablaeufe || raeume.length === 0) return licht;
+  const haeuser = Object.entries(ZEITEN[w.ort.kennung] ?? {});
+  if (w.innen || !ablaeufe || raeume.length + haeuser.length === 0) return licht;
   const variablen = stand.dialogvariablen;
   const stunde = stundeJetzt(stand);
   const wach = raeume.filter((r) => {
     const lage = geschichtslage(r.raum, w.ort, stand, w.daten, variablen, ablaeufe, stunde);
     return istWach(r, { ...lage, figuren: w.ort.figuren, ablaeufe, variablen, stunde });
   });
-  return { ...licht, wach: wach.map((r) => r.raum) };
+  const minute = spielminuteJetzt(stand);
+  const hell = haeuser.filter(([, zeit]) => hausBrennt(zeit, minute)).map(([n]) => hausraum(n));
+  return { ...licht, wach: [...wach.map((r) => r.raum), ...hell] };
 }

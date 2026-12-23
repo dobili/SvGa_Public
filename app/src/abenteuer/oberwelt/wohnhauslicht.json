@@ -1,0 +1,31 @@
+{
+  "erklaerung": "Wohnhäuser ohne Innenraum (Auftrag 23.12.2026): Feste Zeiten je Haus, damit abends nicht alle zugleich ausgehen; spätestens um 23 Uhr wie bei Mama (Nachtzeiten, 23.12.2026). an und aus als Stunde:Minute der Spieluhr; das Licht brennt nur, solange es dunkel ist. dunkel: bewohnbare Häuser, die dunkel bleiben, mit Grund.",
+  "zeiten": {
+    "mapleFalls": {
+      "mf4VillaLila": { "aus": "21:45", "an": "06:15" },
+      "mf4VillaRot": { "aus": "22:45", "an": "06:30" },
+      "pd6HausGruen2": { "aus": "22:30", "an": "06:00" },
+      "pd6HausGruen": { "aus": "22:00", "an": "06:45" },
+      "mf11HausHintenBRot": { "aus": "23:00", "an": "07:00" },
+      "mf11HausHintenBBraun": { "aus": "21:30", "an": "06:15" }
+    },
+    "cedarCreek": {
+      "cc8KulisseBauernhaus": { "aus": "21:30", "an": "06:00" },
+      "cc8KulisseBauernhausBreit": { "aus": "22:45", "an": "06:15" },
+      "cc01WohnhausGiebel": { "aus": "22:30", "an": "06:45" },
+      "pd10WerkGruen": { "aus": "22:15", "an": "06:00" },
+      "pd10WerkGrau": { "aus": "21:45", "an": "06:30" },
+      "pd10HausGruen": { "aus": "23:00", "an": "07:00" }
+    },
+    "riverton": {
+      "rv5Reihenhaus": { "aus": "22:30", "an": "06:15" },
+      "rv01ReihenhausZiegel": { "aus": "23:00", "an": "06:45" }
+    }
+  },
+  "dunkel": {
+    "mapleFalls": {
+      "mf01HausHintenBGelb": "Haus der Hayes: steht leer, Schild „Zu verkaufen“ an der Einfahrt",
+      "mf11HausHintenBBlau": "Haus von Mrs. Calloway: abends im Park, nachts im Diner (tagesablaeufe.json)"
+    }
+  }
+}

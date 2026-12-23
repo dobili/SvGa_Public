@@ -23,7 +23,9 @@
 import Phaser from "phaser";
 import { durchblickDer, type Gemerkt } from "./durchblickschicht";
 import glasdaten from "./fensterglas.json" with { type: "json" };
+import { feinheit } from "./feinbild";
 import { glaszeilen, type Glaszeile } from "./glasflaeche";
+import { hausraum } from "./hausraum";
 import { Lampenschein, UMBLENDEN_MS } from "./lampenschein";
 
 /** Schein eines Fensters: Mitte und Halbmesser in Bildpixeln. */
@@ -42,7 +44,15 @@ interface Fensterhaus {
 const SCHEIBEN = glasdaten.scheiben as unknown as Readonly<Record<string, readonly Glaszeile[]>>;
 /** Fenster von innen: Möbel → Scheibe; mehrere Namen teilen sich ein Bild (wzFenster, mf2Fenster). */
 const INNEN: Readonly<Record<string, string>> = glasdaten.innen;
-const AUSSEN = glasdaten.aussen as unknown as Readonly<Record<string, Fensterhaus>>;
+const WOHNHAEUSER = glasdaten.wohnhaeuser as unknown as Readonly<
+  Record<string, Omit<Fensterhaus, "raum">>
+>;
+const AUSSEN: Readonly<Record<string, Fensterhaus>> = {
+  ...(glasdaten.aussen as unknown as Readonly<Record<string, Fensterhaus>>),
+  ...Object.fromEntries(
+    Object.entries(WOHNHAEUSER).map(([name, haus]) => [name, { ...haus, raum: hausraum(name) }]),
+  ),
+};
 /** Farbe zum Malnehmen: Himmelblau (0x96c4e8) wird Nachtblau wie im Bild „Fenster bei Nacht“. */
 const NACHTGLAS = 0x35_38_58;
 /** Farbe leuchtender Scheiben: warmes Zimmerlicht. */
@@ -173,36 +183,44 @@ export class Glasschicht {
   private scheinVon({ moebel, bild }: Gemerkt, punkte: readonly Scheinpunkt[]): Lampenschein {
     const [links = 0, oben = 0] = moebel.form?.zuschnitt ?? [];
     const ecke = bild.getTopLeft();
+    const fein = feinheit(moebel.angabe);
     const schein = new Lampenschein(this.szene, this.scheintiefe);
     const lichter = punkte.map(([x, y, halbmesser]) => ({
-      x: ecke.x + (x - links) * bild.scaleX,
-      y: ecke.y + (y - oben) * bild.scaleY,
+      x: ecke.x + (x - links) * bild.scaleX * fein,
+      y: ecke.y + (y - oben) * bild.scaleY * fein,
       halbmesser,
     }));
     schein.setzeLampen(lichter, this.karte.breite, this.karte.hoehe);
     return schein;
   }
 
-  /** Das Bild einer Scheibe: Lage, Form, Zuschnitt und Tiefe wie das Möbelbild, direkt darüber. */
+  /**
+   * Das Bild einer Scheibe: Lage, Form, Zuschnitt und Tiefe wie das Möbelbild, direkt darüber. Die
+   * Glasflächen sind in Spielpixeln gemessen; ein feines Möbelbild (feinbild.ts) wird umgerechnet.
+   */
   private scheibe(
     { moebel, bild, zuschnitt }: Gemerkt,
     name: string,
     zeilen: readonly Glaszeile[],
   ) {
+    const fein = feinheit(moebel.angabe);
     const glas = this.szene.add
       .image(bild.x, bild.y, this.textur(moebel, name, bild, zeilen))
       .setOrigin(bild.originX, bild.originY)
-      .setScale(bild.scaleX, bild.scaleY)
+      .setScale(bild.scaleX * fein, bild.scaleY * fein)
       .setAngle(bild.angle)
       .setFlip(bild.flipX, bild.flipY)
       .setDepth(bild.depth)
       .setAlpha(0);
-    if (zuschnitt) glas.setCrop(zuschnitt.x, zuschnitt.y, zuschnitt.breite, zuschnitt.hoehe);
+    if (zuschnitt) {
+      const { x, y, breite, hoehe } = zuschnitt;
+      glas.setCrop(x / fein, y / fein, breite / fein, hoehe / fein);
+    }
     this.szene.children.moveAbove(glas, bild);
     return glas;
   }
 
-  /** Weiße Glaspixel so groß wie der Rahmen des Möbelbildes (mit Zuschnitt aus dem Editor). */
+  /** Weiße Glaspixel so groß wie das Möbel in Spielpixeln (mit Zuschnitt aus dem Editor). */
   private textur(
     m: Gemerkt["moebel"],
     name: string,
@@ -212,7 +230,9 @@ export class Glasschicht {
     const [links = 0, oben = 0] = m.form?.zuschnitt ?? [];
     const schluessel = `${TEXTUR}:${name}:${links},${oben}`;
     if (this.szene.textures.exists(schluessel)) return schluessel;
-    const { cutWidth: breite, cutHeight: hoehe } = bild.frame;
+    const fein = feinheit(m.angabe);
+    const breite = Math.round(bild.frame.cutWidth / fein);
+    const hoehe = Math.round(bild.frame.cutHeight / fein);
     const textur = this.szene.textures.createCanvas(schluessel, breite, hoehe);
     const ctx = textur?.getContext();
     if (!textur || !ctx) return schluessel;

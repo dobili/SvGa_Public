@@ -55,7 +55,9 @@ function szeneMit(moebel: object = { name: "mf4Diner" }, rahmen = "") {
     scaleY: 1,
     getTopLeft: () => ({ x: 0, y: 0 }),
   };
-  gemerkte.liste = [{ moebel, bild: haus, zuschnitt: undefined, grund: 1 }];
+  gemerkte.liste = [
+    { moebel: { angabe: {}, ...moebel }, bild: haus, zuschnitt: undefined, grund: 1 },
+  ];
   const schicht = new Glasschicht(szene, 1, { breite: 500, hoehe: 500 });
   return { schicht, tweens, haus, bilder, scheibe: () => bilder[0]?.alpha };
 }

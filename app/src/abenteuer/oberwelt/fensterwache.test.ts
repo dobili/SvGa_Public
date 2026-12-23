@@ -14,7 +14,8 @@ import {
 } from "../regeln/tagesablauf";
 import { nachtsheim } from "../regeln/nachtsheim";
 import glasdaten from "./fensterglas.json" with { type: "json" };
-import { istWach } from "./fensterwache";
+import { hausBrennt, istWach } from "./fensterwache";
+import wohnhauslicht from "./wohnhauslicht.json" with { type: "json" };
 
 const INHALTE = "../inhalte/abenteuer";
 const lies = <T>(pfad: string): T => JSON.parse(readFileSync(`${INHALTE}/${pfad}`, "utf8")) as T;
@@ -148,6 +149,60 @@ describe("Kinder nachts zu Hause (regeln/nachtsheim.ts)", () => {
     const lage = { ...grund, fest: new Set(["kind"]), ablaeufe: mit([]) };
     expect(istWach(RAUM, { ...lage, fehlt: leer })).toBe(true);
     expect(istWach(RAUM, { ...lage, fehlt: new Set(["kind"]) })).toBe(false);
+  });
+});
+
+describe("Wohnhäuser ohne Innenraum (wohnhauslicht.json)", () => {
+  const minute = (uhr: string) => Number(uhr.slice(0, 2)) * 60 + Number(uhr.slice(3));
+
+  it("brennt vom Morgen bis zum Abend, auch am dritten Spieltag, nachts nicht", () => {
+    const zeit = { an: "06:15", aus: "22:30" };
+    const am = (uhr: string) => hausBrennt(zeit, 2 * 24 * 60 + minute(uhr));
+    expect(["06:00", "06:15", "19:00", "22:15", "22:30", "03:00"].map(am)).toEqual([
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+    ]);
+  });
+
+  it("geht zwischen 21:30 und 23 Uhr aus und ab 6 Uhr an, je Ort zu verschiedenen Zeiten", () => {
+    for (const haeuser of Object.values(wohnhauslicht.zeiten)) {
+      const zeiten = Object.values(haeuser);
+      for (const z of zeiten) {
+        expect(minute(z.aus)).toBeGreaterThanOrEqual(minute("21:30"));
+        expect(minute(z.aus)).toBeLessThanOrEqual(minute("23:00"));
+        expect(minute(z.an)).toBeGreaterThanOrEqual(minute("06:00"));
+        expect(minute(z.an)).toBeLessThanOrEqual(minute("07:00"));
+      }
+      expect(new Set(zeiten.map((z) => z.aus)).size).toBe(zeiten.length);
+    }
+  });
+
+  it("jedes Haus steht im Ort und hat Glasflächen; leere Häuser haben keine Zeiten", () => {
+    const inSzene = (ort: string): Set<string> => {
+      const datei = ortVon(`${ort}.aussen`).karten.find(
+        (k) => k.kennung === `${ort}.aussen`,
+      )?.datei;
+      const szene = lies<{ objekte: { moebel?: string }[] }>(
+        (datei ?? "").replace("karten/", "szenen/"),
+      );
+      return new Set(szene.objekte.map((o) => o.moebel ?? ""));
+    };
+    for (const [ort, haeuser] of Object.entries(wohnhauslicht.zeiten)) {
+      const da = inSzene(ort);
+      for (const name of Object.keys(haeuser)) {
+        expect(da.has(name), `${ort}: ${name}`).toBe(true);
+        expect(Object.keys(glasdaten.wohnhaeuser)).toContain(name);
+      }
+    }
+    for (const [ort, haeuser] of Object.entries(wohnhauslicht.dunkel))
+      for (const name of Object.keys(haeuser)) {
+        expect(inSzene(ort).has(name), `${ort}: ${name}`).toBe(true);
+        expect(Object.keys(glasdaten.wohnhaeuser)).not.toContain(name);
+      }
   });
 });
 

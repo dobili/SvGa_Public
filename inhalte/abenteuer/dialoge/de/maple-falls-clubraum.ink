@@ -32,6 +32,8 @@ VAR ausgangMapleFallsErsteLektion = ""
 VAR held = "Du"
 VAR ambroseVertrauen = 0
 VAR clubBeigetreten = false
+VAR schulVormittagGesehen = false
+VAR raumZwoelfGesehen = false
 VAR samGetroffen = false
 VAR samKlagt = false
 VAR samVersoehnt = false
@@ -98,19 +100,27 @@ VAR ablauf = "szene"
 - else: -> coach_alltag
 }
 
+// Eingang des Clubraums (orte.json) beim ersten Betreten nach dem Schulvormittag: Der Held sieht den Raum
+// zum ersten Mal, Juno kommt zu ihm, danach spricht der Coach ihn an (Befund des Autors, 23.12.2026).
+=== raum_zwoelf ===
+Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #gehe:junoClub>held>nebenbei
+Pokale von 1994, ein Plakat: ERST ZÄHLEN. #sprecher:erzaehler #schwenk:plakatZaehlen
+~ raumZwoelfGesehen = true
+-> END
+
 === coach_erstes_treffen ===
 // Szene 5, zweiter Teil, nach dem Roman, Kapitel 5, und der Dialogprüfung (VM30 bis VM33).
 ~ clubBeigetreten = true
-// Spieltest Akt 1 (7.12.2026, Bündel 3): Der Club nach der Schule stand bis zum Heimweg auf 7 Uhr morgens.
-// Stundenbrücke H1 (Zeitbrücken, 9.12.2026): Vom Morgen bis nach der letzten Stunde vergeht der
-// Schulvormittag. Juno bittet {held} per Zettel in Raum 12 (der Club), erzählt als kurze Szene.
-// Juno geht unter dem Bild von der Tür zu {held} (dort wartet sie, orte.json auftritt.wartet) und steht
-// da, wenn der Clubraum erscheint, statt erst beim Aufruf des Coachs (Verifizierer, 22.12.2026).
-In Mathe schiebt dir Juno einen Zettel zu: ein Schachbrett aus Kästchen, darunter „Raum 12! Nach der letzten Stunde!!“. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag #gehe:junoClub>held>nebenbei
-In der großen Pause zeigt sie dir den Weg. Zweimal, falls du ihn vergisst. #sprecher:erzaehler
-Nach der letzten Stunde: Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #klang:schulglocke #musik:mapleFalls.club #uhr:14 #szenenbild:aus
-Pokale von 1994, ein Plakat: ERST ZÄHLEN. #sprecher:erzaehler #schwenk:plakatZaehlen
-Aufstellung! Juno, wen bringst du mir da? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen
+// Der Schulvormittag (Stundenbrücke H1) läuft seit dem 23.12.2026 vor dem Betreten (maple-falls-aussen.
+// schulvormittag), die Beschreibung des Raums beim Betreten (raum_zwoelf). Nur alte Spielstände, die
+// schon vorher im Clubraum standen, bekommen beides hier.
+{not schulVormittagGesehen:
+    ~ schulVormittagGesehen = true
+    In Mathe schiebt dir Juno einen Zettel zu: ein Schachbrett aus Kästchen, darunter „Raum 12! Nach der letzten Stunde!!“. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
+    In der großen Pause zeigt sie dir den Weg. Zweimal, falls du ihn vergisst. #sprecher:erzaehler
+    Nach der letzten Stunde: Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #klang:schulglocke #uhr:14 #szenenbild:aus
+}
+Aufstellung! Juno, wen bringst du mir da? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen #gehe:junoClub>held>nebenbei
 Ein viertes Brett, Coach. #sprecher:juno #stimmung:froh
 Na, das wollen wir sehen. Delgado. #sprecher:coachDelgado #stimmung:laechelt
 Mathe in der Sechsten und Achten, Schach immer. #sprecher:coachDelgado #stimmung:laechelt
@@ -520,10 +530,16 @@ Noch eine? Gern. Ich bin warm. #sprecher:sam #stimmung:laechelt
 
 === juno ===
 {
+- not clubBeigetreten: -> juno_vor_dem_coach
 - not reiheSamBestanden: -> juno_erst_sam
 - not reiheJunoBestanden: -> juno_reihe
 - else: -> juno_club_alltag
 }
+
+// Seit dem 23.12.2026 steht Juno schon beim ersten Betreten im Raum (raum_zwoelf).
+=== juno_vor_dem_coach ===
+Der da vorn ist Coach Delgado. Na los, sag Hallo. #sprecher:juno #stimmung:froh
+-> END
 
 === juno_erst_sam ===
 Erst Sam, dann ich. Der Coach will das so. #sprecher:juno #stimmung:laechelt

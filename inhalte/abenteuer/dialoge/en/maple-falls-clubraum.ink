@@ -32,6 +32,8 @@ VAR ausgangMapleFallsErsteLektion = ""
 VAR held = "Du"
 VAR ambroseVertrauen = 0
 VAR clubBeigetreten = false
+VAR schulVormittagGesehen = false
+VAR raumZwoelfGesehen = false
 VAR samGetroffen = false
 VAR samKlagt = false
 VAR samVersoehnt = false
@@ -97,16 +99,27 @@ VAR ablauf = "szene"
 - else: -> coach_alltag
 }
 
+// Eingang des Clubraums (orte.json) beim ersten Betreten nach dem Schulvormittag: Der Held sieht den Raum
+// zum ersten Mal, Juno kommt zu ihm, danach spricht der Coach ihn an (Befund des Autors, 23.12.2026).
+=== raum_zwoelf ===
+Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #gehe:junoClub>held>nebenbei
+Trophies from 1994, a poster: COUNT FIRST. #sprecher:erzaehler #schwenk:plakatZaehlen
+~ raumZwoelfGesehen = true
+-> END
+
 === coach_erstes_treffen ===
 // Szene 5, zweiter Teil, nach dem Roman, Kapitel 5, und der Dialogprüfung (VM30 bis VM33).
 ~ clubBeigetreten = true
-// Juno geht unter dem Bild von der Tür zu {held} (dort wartet sie, orte.json auftritt.wartet) und steht
-// da, wenn der Clubraum erscheint, statt erst beim Aufruf des Coachs (Verifizierer, 22.12.2026).
-In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!”. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag #gehe:junoClub>held>nebenbei
-At recess she shows you the way. Twice, in case you forget. #sprecher:erzaehler
-After the last period: Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #klang:schulglocke #musik:mapleFalls.club #uhr:14 #szenenbild:aus
-Trophies from 1994, a poster: COUNT FIRST. #sprecher:erzaehler #schwenk:plakatZaehlen
-Line up! Juno, who have you brought me? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen
+// Der Schulvormittag (Stundenbrücke H1) läuft seit dem 23.12.2026 vor dem Betreten (maple-falls-aussen.
+// schulvormittag), die Beschreibung des Raums beim Betreten (raum_zwoelf). Nur alte Spielstände, die
+// schon vorher im Clubraum standen, bekommen beides hier.
+{not schulVormittagGesehen:
+    ~ schulVormittagGesehen = true
+    In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!”. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
+    At recess she shows you the way. Twice, in case you forget. #sprecher:erzaehler
+    After the last period: Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #klang:schulglocke #uhr:14 #szenenbild:aus
+}
+Line up! Juno, who have you brought me? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen #gehe:junoClub>held>nebenbei
 A fourth board, Coach. #sprecher:juno #stimmung:froh
 Well, we'll see about that. Delgado. #sprecher:coachDelgado #stimmung:laechelt
 Math for sixth and eighth grade, chess always. #sprecher:coachDelgado #stimmung:laechelt
@@ -516,10 +529,16 @@ Another one? Sure. I'm warmed up. #sprecher:sam #stimmung:laechelt
 
 === juno ===
 {
+- not clubBeigetreten: -> juno_vor_dem_coach
 - not reiheSamBestanden: -> juno_erst_sam
 - not reiheJunoBestanden: -> juno_reihe
 - else: -> juno_club_alltag
 }
+
+// Seit dem 23.12.2026 steht Juno schon beim ersten Betreten im Raum (raum_zwoelf).
+=== juno_vor_dem_coach ===
+That's Coach Delgado up front. Go on, say hi. #sprecher:juno #stimmung:froh
+-> END
 
 === juno_erst_sam ===
 Sam first, then me. The coach wants it that way. #sprecher:juno #stimmung:laechelt

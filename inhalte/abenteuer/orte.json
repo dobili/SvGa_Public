@@ -80,6 +80,10 @@
           "kennung": "mapleFalls.clubraum",
           "datei": "karten/maple-falls-clubraum.json",
           "name": "ort.mapleFalls.clubraum",
+          "eingang": {
+            "dialog": "maple-falls-clubraum.raum_zwoelf",
+            "wenn": "schulVormittagGesehen und nicht raumZwoelfGesehen und nicht clubBeigetreten"
+          },
           "innen": true,
           "musik": "musik/maple-falls.club.m4a",
           "zustaende": {
@@ -307,10 +311,7 @@
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
           "dialog": "maple-falls-clubraum.juno",
-          "wenn": "(clubBeigetreten oder junoGetroffen) und (nicht aufbruchGesehen oder endeAkt1Gesehen)",
-          "auftritt": {
-            "wartet": "nicht clubBeigetreten"
-          }
+          "wenn": "(clubBeigetreten oder junoGetroffen) und (nicht aufbruchGesehen oder endeAkt1Gesehen)"
         },
         {
           "kennung": "mapleFalls.botTom",

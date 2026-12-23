@@ -35,7 +35,7 @@ vi.mock("./fuehrungsschicht", () => ({ fuehre: vi.fn() }));
 
 import type { Fahrbahn } from "./fahrbahn";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
-import { haltewegVon, raeumeHalteweg, seitenfeld, tretenZurSeite } from "./haltweg";
+import { haltewegVon, lassVorbei, raeumeHalteweg, seitenfeld, tretenZurSeite } from "./haltweg";
 import { stehtAmHalt } from "./haltwarten";
 import type { Fahrzeug } from "./verkehr";
 import type { Route } from "./verkehrsroute";
@@ -210,6 +210,41 @@ describe("Halteweg eines Story-Fahrzeugs", () => {
     const oben = { ...z, held: person("held", 13, 27), szene: { children: { list: [] } } };
     await tretenZurSeite(oben as unknown as Fuehrungszugang, weg, ["held"]);
     expect(fuehre).not.toHaveBeenCalled();
+  });
+
+  it("abgebrochen: Mama geht aus der Spur, der Bus fährt vorbei, danach folgt sie wieder", async () => {
+    // Fernbus Crossroads, 23.12.2026: Mama stand nach dem Abbrechen vor dem Bus, er wartete ewig.
+    const f = { ...bus(54), haltBei: null } as Fahrzeug;
+    const mama = person("gefolge:mama", 20, 29);
+    const gehalten = vi.fn();
+    Object.assign(mama, { setData: (_n: string, wert: unknown) => gehalten(wert) });
+    const held = person("held", 20, 28);
+    const z = { held, kachel: K, frei, szene: { children: { list: [held, mama] } } };
+    vi.mocked(fuehre).mockClear();
+    vi.mocked(fuehre).mockImplementation((_z, a) => {
+      const ziel = "feld" in a.ziel ? a.ziel.feld : { x: 0, y: 0 };
+      if (a.wer === "mama") Object.assign(mama, { x: (ziel.x + 0.5) * K, y: (ziel.y + 0.5) * K });
+      return Promise.resolve();
+    });
+    const bilder = new Set<() => void>();
+    const events = {
+      on: (_e: string, fn: () => void) => bilder.add(fn),
+      off: (_e: string, fn: () => void) => bilder.delete(fn),
+    } as never;
+    const weg = () => halteweg(f);
+    const raeumung = { events, fahrzeug: f, halteweg: weg, mitfahrende: [] };
+    lassVorbei(z as unknown as Fuehrungszugang, raeumung, () => f.strecke < 88);
+    for (let i = 0; i < 200 && bilder.size > 0; i++) {
+      await vi.advanceTimersByTimeAsync(100);
+      const feld = { x: Math.floor(mama.x / K), y: Math.floor(mama.y / K) };
+      if (!weg().spur(feld)) f.strecke += 0.4; // wie im Verkehr: Er wartet, solange sie im Weg steht
+      [...bilder].forEach((b) => b());
+    }
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(f.strecke).toBeGreaterThan(70); // an beiden vorbei
+    expect(bilder.size).toBe(0);
+    expect(gehalten).toHaveBeenLastCalledWith(false);
+    expect(vi.mocked(fuehre).mock.calls.every(([, a]) => a.wer === "mama")).toBe(true);
   });
 
   it("lieber der Gehweg als die andere Spur, ohne Gehweg die andere Spur, sonst nichts", () => {

@@ -26,8 +26,9 @@ import {
 } from "./fahrzeugauftrag";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
 import { fusskachel } from "./heldkoerper";
+import type { Fahrzeugkamera } from "./fahrzeugkamera";
 import { EINGESTIEGEN } from "./fahrzeugkoerper";
-import { raeumeHalteweg, tretenZurSeite } from "./haltweg";
+import { lassVorbei, raeumeHalteweg, tretenZurSeite } from "./haltweg";
 import { stehtAmHalt, warte, type Fahrzeugbuehne } from "./haltwarten";
 import { stelle } from "./stellschicht";
 import { lageVon, type Fahrzeug } from "./verkehr";
@@ -84,16 +85,37 @@ async function bisZumHalt(
  * Ankunft: Fahrzeug bis zum Halt, dann steigen die Genannten an der Tür aus (blenden ein) und gehen
  * zum Helden (oder auf das Feld aus `>zu:x,y`); steigt der Held selbst aus (Ankunft auf der Karte), geht er von dort selbst weiter.
  */
-async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag): Promise<void> {
+async function ankunft(
+  b: Fahrzeugbuehne,
+  z: Fuehrungszugang,
+  a: Fahrzeugauftrag,
+  kamera?: Fahrzeugkamera,
+): Promise<void> {
+  await steigeAus(b, z, a, kamera);
+  kamera?.gibFrei();
+}
+
+/** Der Ablauf einer Ankunft; `kamera` begleitet das Fahrzeug und dann den ersten Aussteigenden. */
+async function steigeAus(
+  b: Fahrzeugbuehne,
+  z: Fuehrungszugang,
+  a: Fahrzeugauftrag,
+  kamera?: Fahrzeugkamera,
+): Promise<void> {
   const verkehr = b.verkehr;
   if (!verkehr || !(await warte(b, () => verkehr.bereit))) return;
   const f = verkehr.ankunft(a.route);
   if (!f) return console.warn(`Story-Fahrt: Route ${a.route} fehlt oder ist zugestellt`);
+  kamera?.begleite(f);
   // Abgebrochen (brichAnkunftAb): Das Fahrzeug fährt durch, niemand steigt aus.
   const abgebrochen = () => f.haltBei === null;
   if (!(await bisZumHalt(b, z, f, a.personen)))
     return console.warn(`Story-Fahrt: ${a.route} kam nicht an`);
-  if (abgebrochen()) return;
+  if (abgebrochen()) {
+    const halteweg = () => verkehr.halteweg?.(f) ?? null;
+    const raeumung = { events: b.events, fahrzeug: f, halteweg, mitfahrende: [] };
+    return lassVorbei(z, raeumung, () => verkehr.fahrzeuge().includes(f));
+  }
   // Mit dem Held steigen seine Begleiter aus (Juno stand sonst im Bus, Raststätte 22.12.2026).
   const mitHeld = a.personen.includes("held") ? gefolge(z).map(begleitername) : [];
   const personen = [...new Set([...a.personen, ...mitHeld])];
@@ -129,6 +151,7 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
     return;
   }
   const ziel = a.zu ? { feld: a.zu } : { name: "held" };
+  if (a.personen[0]) kamera?.folge(a.personen[0]);
   await Promise.all(a.personen.map((wer) => fuehre(z, { wer, ziel })));
 }
 
@@ -175,6 +198,7 @@ async function abfahrt(
   z: Fuehrungszugang,
   a: Fahrzeugauftrag,
   zeige?: Zeige,
+  kamera?: Fahrzeugkamera,
 ): Promise<void> {
   const verkehr = b.verkehr;
   if (!verkehr || !(await warte(b, () => verkehr.bereit))) return;
@@ -183,6 +207,7 @@ async function abfahrt(
   if (!f) return console.warn(`Story-Fahrt: kein Fahrzeug steht auf ${a.route}`);
   // Fährt es noch ein, erst warten, bis es steht: Die Türfelder rechnen von seiner Lage
   // (Vorbehalt des Verifizierers teil22, Crossroads).
+  if (gehalten && gehalten.strecke < (gehalten.haltBei ?? 0)) kamera?.begleite(f);
   await bisZumHalt(b, z, f, a.personen);
   const drin = drinnen(verkehr, f);
   const gruppe = a.personen.flatMap((wer) => {
@@ -252,16 +277,20 @@ export function brichAnkunftAb(buehne: Fahrzeugbuehne, route: string): void {
   buehne.verkehr?.abfahrt(route);
 }
 
-/** Führt eine Story-Fahrt aus; der Dialog wartet auf das Versprechen. */
+/**
+ * Führt eine Story-Fahrt aus; der Dialog wartet auf das Versprechen. `kamera` (fahrzeugkamera.ts)
+ * begleitet das Fahrzeug, solange er wartet; ohne sie bleibt der Ausschnitt.
+ */
 export function fahrzeugfahrt(
   buehne: Fahrzeugbuehne,
   zugang: Fuehrungszugang,
   auftrag: Fahrzeugauftrag,
   zeige?: Zeige,
+  kamera?: Fahrzeugkamera,
 ): Promise<void> {
   return auftrag.art === "ankunft"
-    ? ankunft(buehne, zugang, auftrag)
-    : abfahrt(buehne, zugang, auftrag, zeige);
+    ? ankunft(buehne, zugang, auftrag, kamera)
+    : abfahrt(buehne, zugang, auftrag, zeige, kamera);
 }
 
 /** Eine anstehende Ankunft im Fahrzeug (Kartenwechsel an einen Auslöser mit `fahrzeug: ROUTE`). */
@@ -284,6 +313,7 @@ export function starteFahrzeugankunft(
   buehne: Fahrzeugbuehne,
   z: Fuehrungszugang,
   karte: string,
+  kamera?: Fahrzeugkamera,
 ): void {
   const offen = ankunftImFahrzeug;
   if (!offen || offen.karte !== karte) return;
@@ -296,7 +326,7 @@ export function starteFahrzeugankunft(
   };
   buehne.events.on("update", versteckeGefolge);
   const auftrag: Fahrzeugauftrag = { route: offen.route, art: "ankunft", personen: ["held"] };
-  void ankunft(buehne, z, auftrag).finally(() => {
+  void ankunft(buehne, z, auftrag, kamera).finally(() => {
     buehne.events.off("update", versteckeGefolge);
     zeigeHeldWieder(z);
     gefolge(z).forEach((g) => g.setData(GEHALTEN, false)); // sie folgen dem Helden wieder

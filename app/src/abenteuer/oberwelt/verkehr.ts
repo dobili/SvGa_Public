@@ -7,11 +7,12 @@
  * zeichnet und ruft `schrittVerkehr` je Bild. Sparsam (Auftrag): Eine Route rechnet nur, solange
  * ein Teil von ihr in Sichtnähe des Helden liegt (`inSicht`); sonst verschwinden ihre Fahrzeuge,
  * neue entstehen später wieder am Anfang. Andere Karten rechnen nichts.
- * Abhängigkeiten: verkehrsroute.ts, verkehrssicht.ts. Beispiel: Auto auf der Hauptstraße, Held 2
+ * Abhängigkeiten: verkehrsroute.ts, verkehrssicht.ts, einfahrt.ts. Beispiel: Auto auf der Hauptstraße, Held 2
  * Felder davor auf der Fahrbahn → es bremst und steht; der Held geht weiter → es fährt an.
  */
 import type { Feld } from "./belebung";
 import { laenge, lageBei, type Lage, type Route } from "./verkehrsroute";
+import { einfahrtbeginn, einfahrttempo, tempogrenze } from "./einfahrt";
 import { ausserSicht, fahrzeugAusserSicht, hinterDemRand } from "./verkehrssicht";
 
 /** So viele Felder vor seiner Front prüft ein Fahrzeug auf Hindernisse (hält etwa 1 bis 2 davor). */
@@ -30,14 +31,6 @@ export const FAHRZEUGLAENGE = 2;
 export const SICHTRAND = 6;
 /** Anfahren und Bremsen: Felder je Sekunde, um die sich das Tempo je Sekunde ändert. */
 const BESCHLEUNIGUNG = 6;
-/**
- * Story-Ankunft: So viele Felder vor dem Halt (dazu die Wagenlänge) setzt sie ein, statt am Anfang
- * der Route. Warum (Befund 8 des Autors, 14.12.2026, Fernbus Crossroads): Von dort waren es gut
- * 100 Felder, bei 4 Feldern je Sekunde wartete der Dialog über 20 Sekunden, man hielt das Spiel für
- * hängend. 12 Felder liegen außerhalb des Ausschnitts (hoch 8, quer 17 Felder breit) und dauern
- * etwa 3 bis 4 Sekunden.
- */
-export const ANFAHRT_FELDER = 12;
 
 /** Ein Fahrzeug auf seiner Route. */
 export interface Fahrzeug {
@@ -52,6 +45,8 @@ export interface Fahrzeug {
   tempo: number;
   /** Story-Fahrt: hält an dieser Strecke und bleibt stehen, bis `fahreAb`. */
   haltBei: number | null;
+  /** Story-Ankunft: Tempo der Einfahrt, wenn es höher ist als das der Route (einfahrt.ts). */
+  einfahrt?: number;
   /** Am Endpunkt auf der Karte angekommen: steht, bis es außer Sicht ist (endeInnen). */
   angekommen?: boolean;
 }
@@ -179,9 +174,8 @@ function vordermann(f: Fahrzeug, v: Verkehr): Fahrzeug | null {
 
 /** Tempo nach Bremsen oder Anfahren (sanft, BESCHLEUNIGUNG je Sekunde). */
 function neuesTempo(f: Fahrzeug, frei: boolean, dt: number): number {
-  const ziel = frei ? f.route.tempo : 0;
   if (!frei) return Math.max(0, f.tempo - BESCHLEUNIGUNG * 2 * dt);
-  return Math.min(ziel, f.tempo + BESCHLEUNIGUNG * dt);
+  return Math.min(tempogrenze(f, BESCHLEUNIGUNG), f.tempo + BESCHLEUNIGUNG * dt);
 }
 
 /** Bewegt ein Fahrzeug; hält an `haltBei` (Story-Fahrt). Ausgabe: true, wenn es ganz am Ende ist. */
@@ -304,14 +298,16 @@ export function stelleAnDenHalt(v: Verkehr, r: Route, haltBei: number): Fahrzeug
 
 /**
  * Story-Ankunft (fahrzeugregie.ts): ein Fahrzeug, das kurz vor dem Halt außer Sicht einsetzt
- * (ANFAHRT_FELDER) und dort stehen bleibt. Ohne Halt fährt es vom Anfang bis zum Ende.
+ * (einfahrt.ts) und dort stehen bleibt. Ohne Halt fährt es vom Anfang bis zum Ende.
  * Beispiel: Fernbus Crossroads, Halt nach 105 Feldern → Beginn bei etwa 89, Ankunft nach 4 s.
  */
 export function setzeZumHalt(v: Verkehr, r: Route, haltBei: number | null): Fahrzeug | null {
   if (haltBei === null) return setzeEin(v, r, () => false);
   const bild = r.bilder[0] ?? r.art;
-  const beginn = Math.max(0, haltBei - ANFAHRT_FELDER - v.laengeVon(bild, r));
-  return setzeEin(v, r, () => false, haltBei, beginn);
+  const beginn = einfahrtbeginn(haltBei, v.laengeVon(bild, r));
+  const f = setzeEin(v, r, () => false, haltBei, beginn);
+  if (f) f.tempo = f.einfahrt = einfahrttempo(r.tempo, haltBei - beginn);
+  return f;
 }
 
 /** Nächster Takt der Route: zufällig zwischen takt[0] und takt[1] Sekunden. */

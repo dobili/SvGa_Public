@@ -14,6 +14,8 @@
 import { liesPaketJson } from "../paket/paketlader";
 import { geraeuschquellenAus } from "../ton/geraeuschraum";
 import { klangorte } from "../ton/klangquelle";
+import { dialoglage, ruhig } from "./dialoglage";
+import { fahrzeugkamera } from "./fahrzeugkamera";
 import { mitWache } from "./fensterwache";
 import type { Sperrangabe, Tiledkarte } from "./begehbar";
 import { ausEinschluss } from "./einschluss";
@@ -239,7 +241,14 @@ function starteSpiel(
     const szene = szeneVon(spiel);
     const z = szene?.fuehrungszugang();
     if (z) stelleGemerkte(z, w.kennung);
-    if (szene && z) starteFahrzeugankunft(szene, z, w.kennung); // fahrzeugregie.ts
+    // Kommt der Held im Fahrzeug an, begleitet die Kamera es bis zum Halt (fahrzeugkamera.ts).
+    if (szene && z)
+      starteFahrzeugankunft(
+        szene,
+        z,
+        w.kennung,
+        fahrzeugkamera(z, dialoglage, ruhig(), { hoeflich: true }),
+      );
   });
   return () => spiel.events.off(BELEBUNG_EREIGNIS, statisten);
 }

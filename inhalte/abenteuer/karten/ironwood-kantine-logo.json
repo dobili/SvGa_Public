@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 99,
+ "nextobjectid": 98,
  "layers": [
   {
    "id": 1,
@@ -3834,29 +3834,6 @@
     },
     {
      "id": 73,
-     "name": "mf3Pokal",
-     "type": "moebel",
-     "x": 264,
-     "y": 259,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "float",
-       "value": 280.001
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 74,
      "name": "rv5TuerSuedGlas",
      "type": "moebel",
      "x": 272,
@@ -3884,7 +3861,7 @@
      ]
     },
     {
-     "id": 75,
+     "id": 74,
      "name": "rv5TuerSuedGlas",
      "type": "moebel",
      "x": 288,
@@ -3912,7 +3889,7 @@
      ]
     },
     {
-     "id": 76,
+     "id": 75,
      "name": "cc5Fussmatte",
      "type": "moebel",
      "x": 272,
@@ -3935,7 +3912,7 @@
      ]
     },
     {
-     "id": 77,
+     "id": 76,
      "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 320,
@@ -3958,7 +3935,7 @@
      ]
     },
     {
-     "id": 78,
+     "id": 77,
      "name": "cc4Karton",
      "type": "moebel",
      "x": 352,
@@ -3981,7 +3958,7 @@
      ]
     },
     {
-     "id": 79,
+     "id": 78,
      "name": "caKisten",
      "type": "moebel",
      "x": 352,
@@ -4004,7 +3981,7 @@
      ]
     },
     {
-     "id": 80,
+     "id": 79,
      "name": "caKisten",
      "type": "moebel",
      "x": 352,
@@ -4027,7 +4004,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 80,
      "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 320,
@@ -4050,7 +4027,7 @@
      ]
     },
     {
-     "id": 82,
+     "id": 81,
      "name": "cc4KisteLeer",
      "type": "moebel",
      "x": 480,
@@ -4073,7 +4050,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 82,
      "name": "caKisten",
      "type": "moebel",
      "x": 448,
@@ -4096,7 +4073,7 @@
      ]
     },
     {
-     "id": 84,
+     "id": 83,
      "name": "cc4KartonOffen",
      "type": "moebel",
      "x": 416,
@@ -4119,7 +4096,7 @@
      ]
     },
     {
-     "id": 85,
+     "id": 84,
      "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 432,
@@ -4142,7 +4119,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 85,
      "name": "caKisten",
      "type": "moebel",
      "x": 480,
@@ -4165,7 +4142,7 @@
      ]
     },
     {
-     "id": 87,
+     "id": 86,
      "name": "cc4Karton",
      "type": "moebel",
      "x": 464,
@@ -4188,7 +4165,7 @@
      ]
     },
     {
-     "id": 88,
+     "id": 87,
      "name": "cc4KartonHoch",
      "type": "moebel",
      "x": 496,
@@ -4211,7 +4188,7 @@
      ]
     },
     {
-     "id": 89,
+     "id": 88,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 528,
@@ -4234,7 +4211,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 89,
      "name": "iw18StuehleHochgestellt",
      "type": "moebel",
      "x": 98,
@@ -4257,7 +4234,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 90,
      "name": "iw18StuehleHochgestellt",
      "type": "moebel",
      "x": 162,
@@ -4280,7 +4257,7 @@
      ]
     },
     {
-     "id": 92,
+     "id": 91,
      "name": "iw18StuehleHochgestellt",
      "type": "moebel",
      "x": 194,
@@ -4303,7 +4280,7 @@
      ]
     },
     {
-     "id": 93,
+     "id": 92,
      "name": "iw18StuehleHochgestellt",
      "type": "moebel",
      "x": 226,
@@ -4326,7 +4303,7 @@
      ]
     },
     {
-     "id": 94,
+     "id": 93,
      "name": "iw18StuehleHochgestellt",
      "type": "moebel",
      "x": 66,
@@ -4349,7 +4326,7 @@
      ]
     },
     {
-     "id": 95,
+     "id": 94,
      "name": "iw18StuehleHochgestellt",
      "type": "moebel",
      "x": 98,
@@ -4372,7 +4349,7 @@
      ]
     },
     {
-     "id": 96,
+     "id": 95,
      "name": "iw18StuehleHochgestellt",
      "type": "moebel",
      "x": 130,
@@ -4395,7 +4372,7 @@
      ]
     },
     {
-     "id": 97,
+     "id": 96,
      "name": "iw18StuehleHochgestellt",
      "type": "moebel",
      "x": 194,
@@ -4418,7 +4395,7 @@
      ]
     },
     {
-     "id": 98,
+     "id": 97,
      "name": "iw18StuehleHochgestellt",
      "type": "moebel",
      "x": 226,

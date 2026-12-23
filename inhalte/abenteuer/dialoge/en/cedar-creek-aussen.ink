@@ -25,6 +25,7 @@ EXTERNAL oeffneLaden(laden)
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
 VAR ketteringAGesehen = false
 VAR ketteringBGesehen = false
+VAR zwillingeStreitOffen = false
 VAR zwillingeAGesehen = false
 VAR zwillingeBGesehen = false
 VAR arenaGesehen = false
@@ -100,19 +101,12 @@ VAR mamaHeimgefahren = false
 ~ ankunftCedarCreekGesehen = true
 {not schildCedarGesehen: Somewhere between the trees a clock strikes, slowly, stroke after stroke. #sprecher:erzaehler #klang:turmuhr #musik:aus #pause:3}
 Cedar Creek is smaller than Maple Falls and looks older. In the middle, where other towns have a church, stands the library. #sprecher:erzaehler #musik:karte #schwenk:mf2Bibliothek
-// Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 20): Die Zwillinge stehen auf dem Gehweg gegenüber,
-// nicht auf der Treppe; der Text folgt dem Bild.
-// Nachts schlafen die Zwillinge (Verifizierer, 23.12.2026: Kinder um drei Uhr auf dem Gehweg).
+// Befund des Autors (23.12.2026): Der Held stand bei der Ankunft weit weg und außerhalb des Bildes und rief
+// den Zwillingen zu. Ihr Streit wartet jetzt gegenüber der Bibliothek, bis man in ihre Nähe kommt
+// (zwillinge_streit, orte.json Auslöser zwillingeStreit mit `vorbei`, nur am Tag).
+~ zwillingeStreitOffen = true
 {stunde >= 21 or stunde < 7: -> ankunft_nacht}
-Across the street, on the sidewalk, stand two children who look exactly alike, chess pieces in their hands and no board. #sprecher:erzaehler #schwenk:zwillinge
-I won! #sprecher:ivy #stimmung:laechelt
-You moved the rook when I wasn't looking! #sprecher:jonah #stimmung:bitter
-You never look! #sprecher:ivy #stimmung:lacht
-* [“So who won?”]
-    Both point at themselves. Then at each other. #sprecher:erzaehler
-* [Walk past quietly]
-    They fall silent and watch you go. #sprecher:erzaehler
-- Even the street whispers here. #sprecher:juno #stimmung:laechelt #schwenk:held
+Even the street whispers here. #sprecher:juno #stimmung:laechelt #schwenk:held
 Mrs. Okafor is expecting us. The coach only comes tomorrow, with the bus. #sprecher:juno #stimmung:neutral
 -> END
 
@@ -201,7 +195,7 @@ Ambrose stops at the railing and looks at the water, as if he were waiting for s
 // Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 25, 26): Die drei stehen am Fernrohr beim roten
 // Schuppen, oberhalb des Stegs, die Decke (rv8Plane) liegt darunter; Juno geht mit {held}. Niemand hat ein
 // Bild für das Sitzen am Boden, also erzählt der Text kein Hinsetzen.
-It is getting dark. Above the jetty, by the big telescope, Mae and Dex have spread out a blanket. #sprecher:erzaehler #uhr:abend #schwenk:maeSteg
+It is getting dark. Above the jetty, by the big telescope, Mae and Dex have spread out a blanket. #sprecher:erzaehler #uhr:abend #schwenk:46,15
 Mrs. Okafor has brought a thermos. #sprecher:erzaehler
 There you are! It's about to start! #sprecher:mae #stimmung:froh
 * [Go over to them]
@@ -799,6 +793,7 @@ Thirty-one years. And a few months, but who's counting? #sprecher:kettering #sti
 
 === zwillinge ===
 {not amplatz: -> zwillinge_unterwegs}
+{zwillingeStreitOffen and nadelCedarCreek == 0: -> zwillinge_streit}
 {
 - nadelRiverton > 0:
     The twins whisper to each other and wave you on. Today it's a secret, not chess. #sprecher:erzaehler
@@ -807,6 +802,19 @@ Thirty-one years. And a few months, but who's counting? #sprecher:kettering #sti
 - else: -> zwillinge_a
 }
 
+// Erste Begegnung, im Vorbeigehen gegenüber der Bibliothek (bis zum 23.12.2026 Teil der Ankunft).
+=== zwillinge_streit ===
+~ zwillingeStreitOffen = false
+Across from the library, on the sidewalk, stand two children who look exactly alike, chess pieces in their hands and no board. #sprecher:erzaehler
+I won! #sprecher:ivy #stimmung:laechelt
+You moved the rook when I wasn't looking! #sprecher:jonah #stimmung:bitter
+You never look! #sprecher:ivy #stimmung:lacht
+* [“So who won?”]
+    Both point at themselves. Then at each other. #sprecher:erzaehler
+* [Walk past quietly]
+    They fall silent and watch you go. #sprecher:erzaehler
+- -> END
+
 === zwillinge_a ===
 {zwillingeAGesehen:
     The twins are holding their rooks out at each other again. Nobody has moved. #sprecher:erzaehler
@@ -814,7 +822,7 @@ Thirty-one years. And a few months, but who's counting? #sprecher:kettering #sti
     -> END
 }
 ~ zwillingeAGesehen = true
-// Gutachten K1 (Nachtrag): Der Streit steht schon in „ankunft“; hier eine neue Runde.
+// Gutachten K1 (Nachtrag): Der Streit steht schon in zwillinge_streit; hier eine neue Runde.
 The twins are still standing on the sidewalk. Now each of them has a rook in their fist. #sprecher:erzaehler
 This time I'm watching the whole time. #sprecher:jonah #stimmung:nachdenklich
 Then you'll never move! #sprecher:ivy #stimmung:lacht

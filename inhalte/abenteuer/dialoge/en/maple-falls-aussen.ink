@@ -366,7 +366,8 @@ Tell Mr. Teague thank you. And tell him I lose too. But not so quickly anymore. 
 {angesprochen:You've barely stepped out the door when someone calls from across the street. An old woman is sitting on her porch. She has two chairs.|Across the street an old woman sits on her porch. She has two chairs.} #sprecher:erzaehler #musik:aus #schwenk:calloway
 No one is sitting in the second one. #sprecher:erzaehler
 {angesprochen:Child! Yes, you. You're {held}. I'm Eunice Calloway.|You're {held}. I'm Eunice Calloway.} #sprecher:calloway #stimmung:laechelt
-I've lived here since sixty-four. #sprecher:calloway #stimmung:laechelt
+// Zuruf aus der Ferne (23.12.2026): Der Held antwortete ihr von der eigenen Haustür, 12 Felder weit; er geht hinüber.
+I've lived here since sixty-four. #sprecher:calloway #stimmung:laechelt #gehe:held>4,31>nebenbei #schwenk:calloway
 I watched you all carry the boxes. All at once. #sprecher:calloway #stimmung:nachdenklich
 That's bad for the back. #sprecher:calloway #stimmung:nachdenklich
 * [{tageszeit == "morgen": “Good morning, Mrs. Calloway.”|“Good afternoon, Mrs. Calloway.”}]
@@ -509,7 +510,7 @@ One does not forget what one has loved. #sprecher:ambrose #stimmung:nachdenklich
 // Stufe C (nach Akt 1): Sie steht von außen am Fenster des Clubraums und schaut zu. Sie geht,
 // wenn man sie anspricht.
 === carla_c ===
-Carla is standing at the clubroom window, looking in. Inside, two sixth-graders are playing. #sprecher:erzaehler #schwenk:carla
+Carla is standing at the clubroom window, looking in. Inside, two sixth-graders are playing. #sprecher:erzaehler #schwenk:carlaSchule
 * [“Don't you want to come in?”]
     Just looking. I gotta go. #sprecher:carla #stimmung:nachdenklich
 * [Stand next to her and watch]

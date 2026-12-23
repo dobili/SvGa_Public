@@ -1004,6 +1004,18 @@
           "art": "start"
         },
         {
+          "name": "zwillingeStreit",
+          "karte": "cedarCreek.aussen",
+          "art": "dialog",
+          "dialog": "cedar-creek-aussen.zwillinge",
+          "braucht": "zwillinge",
+          "wenn": "zwillingeStreitOffen und nicht teamAngekommen",
+          "vorbei": {
+            "radius": 4,
+            "wenn": "zwillingeStreitOffen und nicht teamAngekommen und stunde >= 7 und stunde < 21"
+          }
+        },
+        {
           "name": "busZurueck",
           "art": "dialog",
           "dialog": "cedar-creek-aussen.bus_zurueck"

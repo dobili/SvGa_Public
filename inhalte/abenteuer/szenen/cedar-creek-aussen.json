@@ -1182,6 +1182,7 @@
       "name": "basar",
       "feld": [39, 32]
     },
+    { "name": "zwillingeStreit", "feld": [22, 23] },
     {
       "name": "steg",
       "feld": [49, 14]

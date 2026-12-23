@@ -420,6 +420,7 @@
   "hinweis.tagebuch": "Your tasks are in the Journal 📖. Tap the arrow there and it'll show you the way.",
   "hinweis.menue": "In the menu ☰ you can set sound and joystick. Saving happens on its own.",
   "hinweis.rennen": "Push the joystick all the way to the edge to run.",
+  "hinweis.warten": "Most people sleep at night. In the menu ☰, “Wait …” skips ahead to the morning.",
   "wiedereinstieg.meldung": "Welcome back! {titel}: {schritt}",
   "ort.wegMapleCedar.name": "Country road to Cedar Creek",
   "ort.wegMapleCedar.landstrasse": "Country road",

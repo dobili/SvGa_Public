@@ -75,7 +75,7 @@ GEPRUEFT: dict[str, str] = {
     ),
     "weg-pinewood-ghost-canyonrand|93,29|_": "Sandkante leicht wellig gezeichnet",
 }
-_DAMMENDE = "einreihige Dammfläche ohne obere Kante am Ende des Damms"
+_DAMMENDE = "Ecke am Dammende, Busch würde den Durchgang verengen"
 _UFERECKE = "Klippenecke steht links im Wasser, ihr Grasfuß endet unten ohne Uferlinie (weichrand)"
 # Echte Fehler, die noch offen sind: Schlüssel → Ursache. Die Liste darf nur kürzer werden; der Dauertest
 # schlägt bei jedem neuen Befund an und bei jedem Eintrag, der nicht mehr vorkommt.

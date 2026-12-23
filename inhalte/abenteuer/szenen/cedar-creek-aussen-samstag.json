@@ -89,7 +89,8 @@
     },
     {
       "moebel": "ri8Klapphocker",
-      "feld": [53, 14]
+      "feld": [53, 14],
+      "ebene": 1
     },
     {
       "moebel": "rq12AngelHalter",

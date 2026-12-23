@@ -426,7 +426,7 @@ Ein Zug an jedem Brett, dann der nächste Tisch. So geht ein Simultan: Du gehst,
 
 // Nach einem Simultan unter zwei Punkten (portDelacroixSimultanVersucht ohne Bestanden).
 === odile_simultan_nochmal ===
-{portDelacroixSimultanPunkte >= 1: Knapp. In der Dose klingeln ein paar Dollar, aber für das Dach reicht es noch nicht.|Die Kinder haben gewonnen und freuen sich. Die Dose ist fast leer.} #sprecher:odile #stimmung:nachdenklich
+{portDelacroixSimultanPunkte >= 1: Knapp. Im Korb liegen ein paar Dollar, aber für das Dach reicht es noch nicht.|Die Kinder haben gewonnen und freuen sich. Der Korb ist fast leer.} #sprecher:odile #stimmung:nachdenklich
 Noch einmal? Die Kinder bleiben gern sitzen. #sprecher:odile #stimmung:laechelt
 + [Noch eine Runde]
     -> simultan_runde
@@ -448,7 +448,7 @@ Noch einmal? Die Kinder bleiben gern sitzen. #sprecher:odile #stimmung:laechelt
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-Nach dem letzten Zug legt jedes Kind einen Dollar in die Blechdose. Remy hat am dritten Brett knapp verloren, legt seinen Dollar hinein und bleibt sitzen. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
+Nach dem letzten Zug legt jedes Kind einen Dollar in den Korb. Remy hat am dritten Brett knapp verloren, legt seinen Dollar hinein und bleibt sitzen. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
 {batisteGetroffen:Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren, bei Batiste.|Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren.} #sprecher:remy #stimmung:still
 Du redest mit dem Brett. Ich weiß nicht, warum. #sprecher:remy #stimmung:nachdenklich
 Aber du spielst allein. #sprecher:remy #stimmung:nachdenklich
@@ -573,11 +573,11 @@ Läufer sind wichtig für Pläne. #sprecher:lou #stimmung:laechelt
 
 === spendenkasse ===
 {angesehenSpendenkasse:
-    In der Kasse klimpert es. Jemand hat einen Zettel dazugelegt: „Für neue Bretter.“ #sprecher:erzaehler
+    Im Korb liegt mehr als vorher. Jemand hat einen Zettel dazugelegt: „Für neue Bretter.“ #sprecher:erzaehler
     -> END
 }
 ~ angesehenSpendenkasse = true
-Eine Blechdose mit Schlitz: „Für das Musikhaus.“ Darin Münzen, ein Knopf und eine Busfahrkarte. #sprecher:erzaehler
+Ein Korb, daran ein Zettel: „Für das Musikhaus.“ Darin Münzen, ein Knopf und eine Busfahrkarte. #sprecher:erzaehler
 -> END
 
 === notenheft ===

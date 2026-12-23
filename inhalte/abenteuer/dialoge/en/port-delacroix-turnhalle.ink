@@ -424,7 +424,7 @@ One move at each board, then the next table. That's how a simul works: you walk,
 
 // Nach einem Simultan unter zwei Punkten (portDelacroixSimultanVersucht ohne Bestanden).
 === odile_simultan_nochmal ===
-{portDelacroixSimultanPunkte >= 1: Close. A few dollars clink in the tin, but it's not enough for the roof yet.|The children won and they're thrilled. The tin is almost empty.} #sprecher:odile #stimmung:nachdenklich
+{portDelacroixSimultanPunkte >= 1: Close. There are a few dollars in the basket, but it's not enough for the roof yet.|The children won and they're thrilled. The basket is almost empty.} #sprecher:odile #stimmung:nachdenklich
 Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laechelt
 + [Another round]
     -> simultan_runde
@@ -446,7 +446,7 @@ Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laec
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-After the last move, each child puts a dollar in the tin. Remy lost narrowly at the third board, drops his dollar in and stays seated. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
+After the last move, each child puts a dollar in the basket. Remy lost narrowly at the third board, drops his dollar in and stays seated. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
 {batisteGetroffen:I've been watching you, all these days. With the cart, at Batiste's.|I've been watching you, all these days. With the cart.} #sprecher:remy #stimmung:still
 You talk to the board. I don't know why. #sprecher:remy #stimmung:nachdenklich
 But you play alone. #sprecher:remy #stimmung:nachdenklich
@@ -571,11 +571,11 @@ Bishops are important for plans. #sprecher:lou #stimmung:laechelt
 
 === spendenkasse ===
 {angesehenSpendenkasse:
-    The cash box jingles. Someone has added a note: “For new boards.” #sprecher:erzaehler
+    There is more in the basket than before. Someone has added a note: “For new boards.” #sprecher:erzaehler
     -> END
 }
 ~ angesehenSpendenkasse = true
-A tin with a slot: “For the music house.” Inside: coins, a button and a bus ticket. #sprecher:erzaehler
+A basket with a note on it: “For the music house.” Inside: coins, a button and a bus ticket. #sprecher:erzaehler
 -> END
 
 === notenheft ===

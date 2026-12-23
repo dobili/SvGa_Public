@@ -330,7 +330,7 @@ Für dich. Dreizehn Blätter haben gefehlt, und jedes hast du einmal in der Hand
     -> END
 }
 ~ testteamArenaGesehen = true
-Am Limonadenwagen stehen drei, die du kennst. Ohne Westen, ohne Tablets. #sprecher:erzaehler
+Am Pommeswagen stehen drei, die du kennst. Ohne Westen, ohne Tablets. #sprecher:erzaehler
 Dr. Lin hat unsere Protokolle. Zwanzigtausend Partien, alle von uns, keine von ZERO. #sprecher:zoe #stimmung:laechelt
 Sie sagt, das wiegt. #sprecher:imani #stimmung:nachdenklich
 -> END

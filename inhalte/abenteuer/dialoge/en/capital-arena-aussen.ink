@@ -329,7 +329,7 @@ For you. Thirteen sheets were missing, and you've held every one of them in your
     -> END
 }
 ~ testteamArenaGesehen = true
-At the lemonade stand are three people you know. No vests, no tablets. #sprecher:erzaehler
+At the fries cart are three people you know. No vests, no tablets. #sprecher:erzaehler
 Dr. Lin has our logs. Twenty thousand games, all ours, none by ZERO. #sprecher:zoe #stimmung:laechelt
 She says that carries weight. #sprecher:imani #stimmung:nachdenklich
 -> END

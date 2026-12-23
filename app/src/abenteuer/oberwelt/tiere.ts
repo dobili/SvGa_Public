@@ -31,6 +31,8 @@ export interface Tierbild {
   readonly schwimmMitte: number | null;
   /** Weg der Füße in einem Gehzyklus in Spielpixeln (pixellab_messung.py, fussweg); sonst null. */
   readonly schritt: number | null;
+  /** Sichtbare Länge auf der Karte in Pixeln (gemessen mal Maßstab); ohne Messung 0. */
+  readonly laenge: number;
   /** Reihe der Flugbilder, wenn Reihe 1 Gehen ist (S3, Gans: 3); sonst null (Flug in Reihe 1). */
   readonly flugreihe: number | null;
 }
@@ -47,6 +49,7 @@ export const TIERBILDER: Readonly<Record<string, Tierbild>> = Object.fromEntries
       zustaende: "zustaende" in a ? a.zustaende : [],
       schwimmMitte: "schwimmen" in a ? a.schwimmen.mitte : null,
       schritt: "schritt" in a ? a.schritt : null,
+      laenge: "gemessen_laenge" in a ? a.gemessen_laenge * ("massstab" in a ? a.massstab : 1) : 0,
       flugreihe: "flugreihe" in a && typeof a.flugreihe === "number" ? a.flugreihe : null,
     },
   ]),
@@ -54,18 +57,34 @@ export const TIERBILDER: Readonly<Record<string, Tierbild>> = Object.fromEntries
 
 /** Dauer eines Gehzyklus bei normaler Bildrate (6 Bilder bei 10 je Sekunde, figurbilder.ts). */
 const GEHZYKLUS_S = 0.6;
-/** Schneller als 2,5-mal so schnell (25 Bilder je Sekunde) laufen die Gehbilder nie, sonst wirkt das Tier hektisch. */
-const HOECHSTER_GANGFAKTOR = 2.5;
+/** Ab dieser Länge (Pixel) gilt ein Tier als groß (Reh 18, Hirsch 23, Kuh und Pferd 31, Hund 15). */
+const GROSS_AB = 17;
+/**
+ * Spanne des Gangfaktors. Große Tiere heben die Beine im Gehen höchstens mit 10, im Rennen mit 13
+ * Bildern je Sekunde; kleine trippeln schneller. Lieber rutscht ein rennendes Tier ein wenig, als dass es
+ * zappelt (Befund des Autors, 23.12.2026: Pferde mit 25 Bildern je Sekunde).
+ */
+const GANG_GROSS_GEHT = { mindestens: 0.6, hoechstens: 1 };
+const GANG_GROSS_RENNT = { mindestens: 0.6, hoechstens: 1.3 };
+const GANG_KLEIN = { mindestens: 1, hoechstens: 1.5 };
+/** Bis zu diesem Tempo (Kacheln je Sekunde) geht ein großes Tier, darüber rennt es. */
+const SCHRITTTEMPO = 1;
+/** Jeder Fuß steht nur im halben Zyklus: Der Körper kommt je Zyklus zwei Fußwege weit. */
+const FUSSWEGE_JE_ZYKLUS = 2;
 
 /**
- * Wie viel schneller die Gehbilder laufen, damit das Tier nicht rutscht: Ein Zyklus soll etwa so
- * weit tragen, wie die Füße gehen (Hauptchat, 23.11.2026). Zwischen 1 und 2,5; ohne gemessenen
- * Fußweg 1. Beispiel: Kuh, Fußweg 3,1 px, 0,8 Kacheln/s bei Kachel 16 → 7,7 px je Zyklus → 2,5.
+ * Wie viel schneller oder langsamer die Gehbilder laufen, damit das Tier nicht rutscht: Ein Zyklus
+ * soll etwa so weit tragen, wie die Füße gehen (Hauptchat, 23.11.2026). Ohne gemessenen Fußweg 1.
+ * Beispiel: Pferd, Fußweg 6,8 px, 0,8 Kacheln/s bei Kachel 16 → 7,7 px je Zyklus, die Beine
+ * schaffen 13,6 → 0,6 (ruhiger Schritt); im Galopp mit 2,5 Kacheln/s → 1,3.
  */
 export function gangfaktor(bild: Tierbild, kachelnJeSekunde: number, kachel: number): number {
   if (!bild.schritt || kachelnJeSekunde <= 0) return 1;
   const weg = kachelnJeSekunde * kachel * GEHZYKLUS_S;
-  return Math.min(HOECHSTER_GANGFAKTOR, Math.max(1, weg / bild.schritt));
+  const gross = kachelnJeSekunde > SCHRITTTEMPO ? GANG_GROSS_RENNT : GANG_GROSS_GEHT;
+  const spanne = bild.laenge >= GROSS_AB ? gross : GANG_KLEIN;
+  const faktor = weg / (bild.schritt * FUSSWEGE_JE_ZYKLUS);
+  return Math.min(spanne.hoechstens, Math.max(spanne.mindestens, faktor));
 }
 
 /** Spalten eines Tierbogens, Bilder je Zustand (vier Richtungen) und erste Bilder der Reihen. */

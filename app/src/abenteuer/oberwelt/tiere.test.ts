@@ -144,13 +144,22 @@ describe("PixelLab-Tierbögen (23.11.2026)", () => {
 });
 
 describe("gangfaktor (Rutschen beim Gehen, 23.11.2026)", () => {
-  const kuh = TIERBILDER["kuh"];
-  it("lässt die Gehbilder schneller laufen, höchstens 2,5-mal so schnell", () => {
-    expect(kuh?.schritt).toBeGreaterThan(0);
-    if (!kuh) return;
-    expect(gangfaktor(kuh, 0.8, 16)).toBeLessThanOrEqual(2.5);
-    expect(gangfaktor(kuh, 0.8, 16)).toBeGreaterThan(1);
-    expect(gangfaktor(kuh, 0, 16)).toBe(1);
+  const faktor = (art: string, tempo: number) => {
+    const bild = TIERBILDER[art];
+    if (!bild) throw new Error(`Tierart fehlt: ${art}`);
+    return gangfaktor(bild, tempo, 16);
+  };
+  it("große Tiere gehen ruhig und zappeln auch im Galopp nicht (Befund des Autors, 23.12.2026)", () => {
+    for (const art of ["pferd", "pony", "kuh", "bison", "hirsch", "reh"]) {
+      expect(faktor(art, 0.8), art).toBeLessThanOrEqual(1);
+      expect(faktor(art, 2.5), art).toBeLessThanOrEqual(1.3);
+      expect(faktor(art, 2.5), art).toBeGreaterThan(faktor(art, 0.8));
+    }
+    expect(faktor("pferd", 0)).toBe(1);
+  });
+  it("kleine Tiere trippeln schneller, höchstens anderthalbmal", () => {
+    expect(faktor("katze", 2.5)).toBe(1.5);
+    expect(faktor("hund", 0.8)).toBe(1);
   });
   it("ohne gemessenen Fußweg (Flieger) bleibt es bei 1", () => {
     const taube = TIERBILDER["taube"];

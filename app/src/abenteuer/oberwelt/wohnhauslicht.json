@@ -24,7 +24,7 @@
   },
   "dunkel": {
     "mapleFalls": {
-      "mf01HausHintenBGelb": "Haus der Hayes: steht leer, Schild „Zu verkaufen“ an der Einfahrt",
+      "mf01HausHintenBGelb": "Haus der Hayes (41, 32): steht leer, das Schild „For Sale“ steht daneben (37, 30)",
       "mf11HausHintenBBlau": "Haus von Mrs. Calloway: abends im Park, nachts im Diner (tagesablaeufe.json)"
     }
   }

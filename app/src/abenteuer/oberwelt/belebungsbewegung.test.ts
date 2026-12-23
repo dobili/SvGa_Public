@@ -249,6 +249,19 @@ describe("Tiere", () => {
   });
 });
 
+describe("steht (Standbild, Befund vom Pony am Jahrmarkt, 23.12.2026)", () => {
+  const unterwegs = { ...neueBewegung({ x: 5, y: 5 }), ziel: { x: 8, y: 5 } };
+  it("wer geht, steht nicht; ohne Ziel, wartend oder zuhörend steht er", () => {
+    expect(steht(unterwegs)).toBe(false);
+    expect(steht({ ...unterwegs, ziel: null })).toBe(true);
+    expect(steht({ ...unterwegs, wartet: 0.3 })).toBe(true);
+    expect(steht({ ...unterwegs, hoertZu: 0.3 })).toBe(true);
+  });
+  it("hört er zu lange zu, geht er weiter und zeigt auch wieder die Gehbilder", () => {
+    expect(steht({ ...unterwegs, hoertZu: 999 })).toBe(false);
+  });
+});
+
 describe("Blickrichtung im Stand (R008)", () => {
   it("beginnt in der Richtung von blick, sonst nach unten", () => {
     expect(neueBewegung({ x: 2, y: 3 }, "links").richtung).toBe("links");

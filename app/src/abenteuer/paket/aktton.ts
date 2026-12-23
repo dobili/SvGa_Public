@@ -21,12 +21,14 @@
  * Figur (regeln/heldfigur.ts, gehoertZurFigur, 23.12.2026).
  * Fehlt danach etwas, versucht nachversuch.ts es von selbst wieder (23.12.2026); vorher brach die
  * erste fehlende Datei das Nachladen ab, bis man die Seite neu lud.
- * Abhängigkeiten: paket/paketlader.ts, paket/nachversuch.ts, anbindung/maiapflicht.ts,
+ * „Vollständig“ verlangt seit dem 23.12.2026 auch den Code des Spiels (spielcode.ts).
+ * Abhängigkeiten: paket/paketlader.ts, paket/spielcode.ts, paket/nachversuch.ts, anbindung/maiapflicht.ts,
  * regeln/heldfigur.ts.
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { beiPaketAenderung, fehlendeDateien, ladeNach, paketDa } from "./paketlader";
 import { speicherVoll } from "../../app/datenfluss";
+import { sichereSpielcode } from "./spielcode";
 import { versucheSpaeter } from "./nachversuch";
 import { gehoertZurFigur, heldfigurJetzt } from "../regeln/heldfigur";
 import type { Ladefortschritt, Paketverzeichnis } from "../schnittstelle/paket";
@@ -171,6 +173,11 @@ export async function ladeTonImHintergrund(
     tonGeladen = Math.min(geladen, tonBytes);
     melde(0);
   };
+  // Wartet beim ersten Besuch auf den Service Worker, deshalb nebenher (spielcode.ts).
+  const code = sichereSpielcode().catch((fehler: unknown) => {
+    console.warn("Programm des Abenteuers nicht gesichert", fehler);
+    return false;
+  });
   const ok = await ladeAktton(akt, merke, figur);
   const maiaOk = mitMaia ? await ladeMaiaImHintergrund(melde, maia) : true;
   if (!ok) {
@@ -178,7 +185,7 @@ export async function ladeTonImHintergrund(
     return;
   }
   const rest = await fehlendeDateien(zumAkt(akt, figur));
-  const voll = rest.length === 0 && (maiaOk || !maia.online());
+  const voll = (await code) && rest.length === 0 && (maiaOk || !maia.online());
   setze(voll ? { art: "vollstaendig", frisch } : { art: "unvollstaendig" });
 }
 

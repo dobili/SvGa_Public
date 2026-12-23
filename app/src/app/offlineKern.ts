@@ -146,6 +146,20 @@ function beiNeuerVersionAktiv(): void {
 }
 
 /**
+ * Beim allerersten Besuch übernimmt der Service Worker die Seite, sobald er bereit ist (sw.ts,
+ * clients.claim, 23.12.2026). Erst ein weiterer Wechsel ist eine neue Version. vite-plugin-pwa
+ * meldet ihn hier nicht, weil die Seite ohne Service Worker begann; deshalb diese eigene Wache.
+ */
+function beobachteErstbesuch(): void {
+  if (navigator.serviceWorker.controller !== null) return;
+  let uebernommen = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (uebernommen) beiNeuerVersionAktiv();
+    uebernommen = true;
+  });
+}
+
+/**
  * Meldet den Service Worker an. Einmal beim Start der App aufrufen.
  *
  * Warum: Erst damit lädt das Gerät alle Dateien für die Offline-Nutzung und erfährt von neuen
@@ -157,6 +171,7 @@ export function starteOffline(): void {
   }
   setze({ verfuegbar: true });
   beobachteSeitenende();
+  beobachteErstbesuch();
   aktualisiere = registerSW({
     immediate: true,
     onNeedRefresh: () => setze({ updateVerfuegbar: true }),

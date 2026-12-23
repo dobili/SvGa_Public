@@ -57,6 +57,25 @@ describe("Tonregie", () => {
     expect(protokoll.at(-2)).toBe("musik maple-falls");
   });
 
+  it("Partie ohne Kampfthema: der Ton der verlassenen Karte läuft weiter, nicht der des Menüs", () => {
+    const { protokoll, werk } = mitschreiber();
+    const regie = new Tonregie(() => werk);
+    regie.stelleEin(STANDARD_ABENTEUERTON, true);
+    regie.partieMitKartenton();
+    expect(regie.soll.musik).toBeNull();
+    regie.karteBetreten("musik/dachboden.ogg", "wind");
+    regie.dialogzeile(tagsAus(["musik:aus"]));
+    regie.verlassen();
+    regie.titelAn();
+    regie.verlassen();
+    regie.partieMitKartenton();
+    expect(protokoll.slice(-2)).toEqual(["musik musik/dachboden.ogg", "geraeusch wind"]);
+    // Kein zweiter Anlauf über ein Kampfthema hinweg.
+    regie.partieBeginnt("mapleFalls.clubkampf");
+    regie.partieMitKartenton();
+    expect(regie.soll.musik).toBe("mapleFalls.clubkampf");
+  });
+
   it("Klangquelle: lauter in der Nähe, still außer Reichweite (T28)", () => {
     const { quelle, werk } = mitschreiber();
     const regie = new Tonregie(() => werk);

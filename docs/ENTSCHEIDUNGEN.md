@@ -4,6 +4,12 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Das Abenteuer meldet sich am iPhone als Musik an (23.12.2026)
+
+- Befund des Autors (iPhone 17 Pro): Mit Bluetooth-Kopfhörern kein Ton im Spiel, bis Spotify spielt. Web Audio gilt
+  in Safari ohne Angabe als Beiwerk. Lösung: Tonsitzung „playback“, solange das Abenteuer offen und nicht
+  stumm ist. Folge: Andere Musik hält an, „lautlos“ gilt nicht; Widerspruch genügt. Vom Autor am Gerät bestätigt (0.4.23).
+
 ## Kamera begleitet ankommende Fahrzeuge (23.12.2026)
 
 - Wunsch des Autors: Wartet der Dialog auf Bus oder Zug, schwenkt die Kamera zum Fahrzeug und begleitet es bis

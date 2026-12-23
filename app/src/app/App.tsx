@@ -55,7 +55,7 @@ import { NavigationsRahmen } from "./navigation";
 import { useNavigation } from "./navigationsKontext";
 import { neuerStapel, type Ansicht, type Bereich, type Stapel } from "./stapel";
 import { gesicherterStapel } from "./stapelMerker";
-import { entsperreTon } from "./ton";
+import { halteTonWach } from "./ton";
 import { useSprache } from "./sprachwahl";
 import { Neuigkeitenfenster } from "../ui/komponenten/neuigkeiten/Neuigkeitenfenster";
 import { TourAngebot } from "../tour/TourAngebot";
@@ -266,26 +266,12 @@ function anfangsstapel(): Stapel {
   return anfangsstapelDerFassung(fassung(), ohneFassung) ?? neuerStapel("buch");
 }
 
-/**
- * Ereignisse, bei denen eine Berührung den Tonerzeuger weckt. Safari am iPhone gibt Web Audio nur
- * bei einer echten Nutzergeste frei, und dazu zählt das Ende der Berührung (touchend, click), nicht
- * immer ihr Beginn (pointerdown). Das Steuerkreuz des Spiels unterdrückt mit preventDefault den
- * Klick; war es die erste Berührung, blieb der Ton sonst stumm (iOS-Durchsicht, 20.11.2026).
- */
-const ENTSPERR_EREIGNISSE = ["pointerdown", "pointerup", "touchend", "click", "keydown"] as const;
-
 /** Bei eingeschaltetem Ton weckt jede Berührung den Tonerzeuger (iPhone spielt sonst nichts). */
 function useTonEntsperren() {
   const an = useEinstellungen().ton === "an";
   useEffect(() => {
     if (!an) return;
-    const optionen = { capture: true, passive: true } as const;
-    for (const art of ENTSPERR_EREIGNISSE) document.addEventListener(art, entsperreTon, optionen);
-    return () => {
-      for (const art of ENTSPERR_EREIGNISSE) {
-        document.removeEventListener(art, entsperreTon, optionen);
-      }
-    };
+    return halteTonWach();
   }, [an]);
 }
 

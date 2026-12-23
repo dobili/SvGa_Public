@@ -16,6 +16,7 @@ import { paketzustand } from "../paket/paketlader";
 import type { Paketzustand } from "../schnittstelle/paket";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { aktualisierePaketzustand } from "./dienste";
+import { ladeModul } from "./modulvorrat";
 
 /** Was die Hülle vom Paket braucht. */
 export interface Paketlage {
@@ -57,6 +58,9 @@ export function usePaketzustand(dienste: Appdienste, stand: Abenteuerstand | nul
     setzeZustand({ art: "laedt", geladen: 0, gesamt: 1 });
     dienste
       .ladePaket((geladen, gesamt) => setzeZustand({ art: "laedt", geladen, gesamt }))
+      // Den Baustein gleich dazu: „Spielen“ geht dann auch, wenn das Netz jetzt wegbricht, bevor
+      // der Service Worker beim ersten Besuch bereit ist (23.12.2026).
+      .then(() => ladeModul())
       .then(() => aktualisierePaketzustand().then(setzeZustand))
       .catch(async () => {
         const online = typeof navigator === "undefined" || navigator.onLine;

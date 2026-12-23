@@ -66,6 +66,22 @@ describe("entsperreTon", () => {
   });
 });
 
+describe("halteTonWach", () => {
+  it("jede Berührung weckt den Ton; das Abmelden des einen lässt den anderen wach", async () => {
+    const { resume } = stelleTonerzeugerBereit("interrupted");
+    vi.stubGlobal("document", new EventTarget());
+    const { halteTonWach } = await import("./ton");
+    const app = halteTonWach();
+    const spiel = halteTonWach();
+    app();
+    document.dispatchEvent(new Event("touchend"));
+    expect(resume).toHaveBeenCalledTimes(1);
+    spiel();
+    document.dispatchEvent(new Event("click"));
+    expect(resume).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("istGestoppterTon", () => {
   it("erkennt gestoppte und geschlossene Erzeuger, nicht andere Fehler", async () => {
     stelleTonerzeugerBereit("running");

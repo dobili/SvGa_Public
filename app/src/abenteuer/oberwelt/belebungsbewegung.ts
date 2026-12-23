@@ -317,9 +317,10 @@ export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void
   b.pause = pauseNachAnkunft(b, weg, zufallspause(g, u.zufall), u.zufall);
 }
 
-/** Steht der Statist oder das Tier gerade (für Standbild und Sperre)? */
+/** Steht er gerade (Standbild)? Auch wer wartet oder zuhört, sonst tritt er auf der Stelle (Pony). */
 export function steht(b: Bewegung): boolean {
-  return b.ziel === null;
+  const lauscht = b.hoertZu > 0 && b.hoertZu < ZUHOEREN_HOECHSTENS;
+  return b.ziel === null || b.wartet > 0 || lauscht;
 }
 
 /**

@@ -21,6 +21,14 @@ export function hausraeume(m: {
   readonly x: number;
   readonly y: number;
 }): readonly string[] {
-  const feld = `${Math.floor(m.x / KACHEL)},${Math.floor(m.y / KACHEL)}`;
-  return [hausraum(m.name), hausraum(`${m.name}@${feld}`)];
+  return [hausraum(m.name), hausraum(mitFeld(m))];
+}
+
+/** Bild und linke obere Kachel eines Möbels. Beispiel: „iw5StadthausGrau@21,35“. */
+export function mitFeld(m: {
+  readonly name: string;
+  readonly x: number;
+  readonly y: number;
+}): string {
+  return `${m.name}@${Math.floor(m.x / KACHEL)},${Math.floor(m.y / KACHEL)}`;
 }

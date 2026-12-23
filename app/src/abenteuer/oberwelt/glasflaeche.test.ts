@@ -15,7 +15,7 @@ describe("glaszeilen", () => {
 
   it("die Glasflächen innen liegen im Bild, jedes Fenster hat eine", () => {
     for (const [name, zeilen] of Object.entries(glasdaten.scheiben)) {
-      const breite = name === "berge" ? 48 : 32; // Fensterband der Bergstation
+      const breite = ["berge", "glastuerDreifach"].includes(name) ? 48 : 32;
 
       for (const [y = -1, von = -1, bis = 99] of zeilen) {
         expect(y).toBeGreaterThanOrEqual(0);

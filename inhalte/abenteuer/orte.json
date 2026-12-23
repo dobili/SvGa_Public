@@ -998,6 +998,13 @@
           "art": "start"
         },
         {
+          "name": "zugRiverton",
+          "karte": "cedarCreek.aussen",
+          "art": "dialog",
+          "dialog": "cedar-creek-aussen.zug_riverton",
+          "wenn": "ankunftRivertonGesehen"
+        },
+        {
           "name": "bibliothekTuer",
           "art": "uebergang",
           "ziel": {

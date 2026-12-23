@@ -12616,7 +12616,7 @@
       {
        "name": "weg",
        "type": "string",
-       "value": "19,22 42,22 42,47 19,47"
+       "value": "19,22 41,22 41,47 19,47"
       },
       {
        "name": "wegart",
@@ -12626,7 +12626,7 @@
       {
        "name": "halt",
        "type": "string",
-       "value": "42,22:4 19,47:4"
+       "value": "41,22:4 19,47:4"
       },
       {
        "name": "sagt",
@@ -12914,7 +12914,7 @@
      "name": "kind2",
      "type": "statist",
      "x": 672,
-     "y": 832,
+     "y": 848,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -12933,12 +12933,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "41,53"
+       "value": "41,54"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "44,53"
+       "value": "44,54"
       }
      ]
     },

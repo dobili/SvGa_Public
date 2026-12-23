@@ -129,7 +129,8 @@ Back onto the dirt road along the railway embankment. The train would be faster,
 === kanalweg_heim ===
 // Szenenbild (30.11.2026): dieselbe Zugfahrt im Regen wie aus der Bahnhofshalle (zugRegen).
 * [To the station, and home by train]
-    The train rolls along the embankment toward Maple Falls, past fields and cedars. #sprecher:erzaehler #szenenbild:zugRegen
+    The train rolls along the embankment toward Cedar Creek, past fields and cedars. #sprecher:erzaehler #szenenbild:zugRegen
+    That is the end of the line. The bus takes care of the last stretch to Maple Falls. #sprecher:erzaehler
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 * [Stay a while]

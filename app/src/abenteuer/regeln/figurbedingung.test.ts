@@ -1,7 +1,9 @@
 /** Tests für regeln/figurbedingung.ts: Figuren mit `wenn` stehen nur, wenn die Bedingung gilt. */
 import { describe, expect, it } from "vitest";
+import orte from "../../../../inhalte/abenteuer/orte.json";
 import {
   bedingteFigurUmgeschlagen,
+  dingbedingungen,
   moebelbedingungen,
   ohneFigurenNachBedingung,
 } from "./figurbedingung";
@@ -20,7 +22,8 @@ const karte = {
   ],
 };
 const bedingungen: Record<string, string> = { tessa: "tessaStufe >= 2" };
-const bedingungZu = (name: string) => bedingungen[name];
+const bedingungZu = (name: string, typ: string) =>
+  typ === "figur" ? bedingungen[name] : undefined;
 
 function namen(k: typeof karte): string[] {
   return (k.layers[1]?.objects ?? []).map((o) => `${o.type}:${o.name}`);
@@ -110,5 +113,50 @@ describe("moebelbedingungen", () => {
       ],
     };
     expect(moebelbedingungen(karte)).toEqual(["nicht abzeichenGefunden"]);
+  });
+});
+
+interface Ausloeserangabe {
+  readonly name: string;
+  readonly art: string;
+  readonly karte?: string;
+  readonly wenn?: string;
+}
+const alleAusloeser = (orte.orte as { ausloeser: readonly Ausloeserangabe[] }[]).flatMap(
+  (o) => o.ausloeser,
+);
+
+describe("Dinge mit Bedingung", () => {
+  const aus = (zu: ReadonlyMap<string, string>) => (name: string, typ: string) =>
+    typ === "ausloeser" ? zu.get(name) : undefined;
+  const ort = (ausloeser: readonly Ausloeserangabe[]) =>
+    dingbedingungen(ausloeser, "cedarCreek.aussen");
+
+  it("liest das wenn eines Dings, nicht das eines Übergangs oder einer anderen Karte", () => {
+    const bedingungen = ort([
+      { name: "zugRiverton", art: "dialog", karte: "cedarCreek.aussen", wenn: "gesehen" },
+      { name: "flussweg", art: "uebergang", karte: "cedarCreek.aussen", wenn: "offen" },
+      { name: "zettel", art: "gegenstand", karte: "cedarCreek.bibliothek", wenn: "gesehen" },
+    ]);
+    expect([...bedingungen]).toEqual([["zugRiverton", "gesehen"]]);
+  });
+
+  // Fund 23.12.2026: Der Zug fuhr schon im neuen Spiel, weil die App `wenn` an Dingen nie las.
+  it("nimmt jedes Ding der Spieldaten von der Karte, solange seine Bedingung nicht gilt", () => {
+    const bedingte = alleAusloeser.filter((a) => a.art !== "uebergang" && a.wenn !== undefined);
+    expect(bedingte.map((a) => a.name)).toContain("zugRiverton");
+    for (const a of bedingte) {
+      const zu = dingbedingungen(bedingte, a.karte ?? "");
+      const karte = { layers: [{ objects: [{ type: "ausloeser", name: a.name }] }] };
+      const leer = ohneFigurenNachBedingung(karte, aus(zu), {});
+      expect(leer.layers[0]?.objects, a.name).toEqual([]);
+    }
+  });
+
+  it("stellt den Zug nach Riverton nach dem ersten Besuch auf die Karte", () => {
+    const zu = dingbedingungen(alleAusloeser, "cedarCreek.aussen");
+    const karte = { layers: [{ objects: [{ type: "ausloeser", name: "zugRiverton" }] }] };
+    const danach = { ankunftRivertonGesehen: true };
+    expect(ohneFigurenNachBedingung(karte, aus(zu), danach)).toBe(karte);
   });
 });

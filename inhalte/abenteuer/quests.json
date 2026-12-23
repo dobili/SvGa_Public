@@ -1136,7 +1136,16 @@
           "ereignis": {
             "art": "ort",
             "karte": "ironwood.aussen"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "verbotGesehen und nicht junoFahrradGesehen und nicht ankunftIronwoodGesehen",
+              "ziel": {
+                "karte": "mapleFalls.aussen",
+                "objekt": "juno"
+              }
+            }
+          ]
         },
         {
           "text": "quest.turnier.schritt3",

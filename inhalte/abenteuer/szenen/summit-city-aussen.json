@@ -1541,10 +1541,10 @@
     {
       "name": "radfahrer",
       "typ": "statist",
-      "feld": [60, 22],
+      "feld": [60, 23],
       "eigenschaften": {
-        "von": "60,22",
-        "bis": "74,22",
+        "von": "60,23",
+        "bis": "74,23",
         "tun": "schiebt sein Rad den Berg hinauf",
         "wann": "tag"
       }

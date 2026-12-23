@@ -547,6 +547,17 @@ Erst als {rv_er} wieder auf das Tablet sieht, hörst du Ambrose wieder. #spreche
 === function junoDabei() ===
 ~ return begleiter == "juno" or (endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen))
 
+// Bahnsteig (Hauptchat, 22.12.2026): Von Riverton fährt der Zug hierher, jetzt auch zurück, sobald
+// man einmal dort war (orte.json zugRiverton); der erste Weg bleibt zu Fuß. Der Text behauptet keinen Zug im Bild.
+=== zug_riverton ===
+Am Fahrplan: Cedar Creek bis Riverton. Der nächste Zug kommt gleich. #sprecher:erzaehler
+* [Nach Riverton fahren]
+    {junoDabei():Ihr steigt|Du steigst} ein, und der Zug ruckelt los. Draußen ziehen Zedern, der Bahndamm und Felder vorbei. #sprecher:erzaehler #szenenbild:zugRegen
+    ~ reise("riverton.aussen", "bahnhof")
+    -> END
+* [Noch bleiben]
+    -> END
+
 === bus_zurueck ===
 {
 - not ankunftCedarCreekGesehen: -> ankunft

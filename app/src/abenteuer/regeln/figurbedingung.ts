@@ -8,6 +8,11 @@
  * die Bedingung als Eigenschaft `wenn` in der Tiled-Karte (pipeline/abenteuer/kartenbau.py) und
  * steht nur, wenn sie gilt; so braucht ein Zustand wie Calloways Tisch mit Brett keine Kartenkopie.
  *
+ * Ebenso Dinge zum Ansehen (Auslöser in orte.json, Befund 23.12.2026): Der Zug von Cedar Creek nach
+ * Riverton trug `wenn: ankunftRivertonGesehen`, fuhr aber schon am ersten Tag, weil nur Figuren,
+ * Möbel und Übergänge ihre Bedingung lasen. Übergänge bleiben auf der Karte: Ihr Dialog kann die
+ * Bedingung erst setzen oder erklären, warum es nicht weitergeht (oberwelt/useAusloeser.ts).
+ *
  * Rolle im Gesamtbild: reine Regel für oberwelt/weltdaten.ts, wie regeln/abwesenheit.ts (Ambrose
  * im Tiefpunkt). Die Karte im Paket bleibt gleich; nur die geladene Fassung verliert das Objekt,
  * damit verschwinden Bild, Hindernis und Ansprechen zugleich.
@@ -22,28 +27,59 @@ interface Kartenobjekt {
   readonly properties?: readonly { readonly name?: unknown; readonly value?: unknown }[];
 }
 
-/** Die Bedingung eines Objekts: Figuren aus orte.json, Möbel aus ihrer Eigenschaft `wenn`. */
-function bedingungVon(
-  objekt: Kartenobjekt,
-  bedingungZu: (name: string) => string | undefined,
-): string | undefined {
+/**
+ * Liefert das `wenn` aus orte.json zu Name und Art des Objekts. Die Art zählt, weil ein Ding so
+ * heißen darf wie eine Figur (Tessa und ihr Auslöser): Jedes hat seine eigene Bedingung.
+ */
+type Bedingungsquelle = (name: string, typ: "figur" | "ausloeser") => string | undefined;
+
+/** Die Bedingung eines Objekts: Figuren und Dinge aus orte.json, Möbel aus ihrer Eigenschaft `wenn`. */
+function bedingungVon(objekt: Kartenobjekt, bedingungZu: Bedingungsquelle): string | undefined {
   // Verkehrsrouten (oberwelt/verkehrsroute.ts) tragen `wenn` wie Möbel: Umzugs-LKW, Story-Strecken.
   if (objekt.type === "moebel" || objekt.type === "verkehr") {
     const wert = objekt.properties?.find((e) => e.name === "wenn")?.value;
     return typeof wert === "string" ? wert : undefined;
   }
-  if (objekt.type === "figur" && typeof objekt.name === "string") return bedingungZu(objekt.name);
+  const typ = objekt.type === "figur" || objekt.type === "ausloeser" ? objekt.type : null;
+  if (typ && typeof objekt.name === "string") return bedingungZu(objekt.name, typ);
   return undefined;
 }
 
+/** Ein Auslöser aus orte.json, soweit diese Regel ihn liest. */
+interface Dingangabe {
+  readonly name: string;
+  readonly art: string;
+  readonly karte?: string;
+  readonly wenn?: string;
+}
+
 /**
- * Steht das Objekt (Figur oder Möbel) auf der Karte? Ohne Bedingung immer.
- * `bedingungZu` liefert das `wenn` der Figur (oder undefined, auch für unbekannte Namen).
+ * Die Bedingungen der Dinge einer Karte (Auslöser außer Übergängen), je Name.
+ * Beispiel: cedarCreek.aussen → { zugRiverton: "ankunftRivertonGesehen" }.
+ * Sonderfall: Ein Auslöser ohne `karte` gilt auf jeder Karte des Orts, der genauere geht vor.
+ */
+export function dingbedingungen(
+  ausloeser: readonly Dingangabe[],
+  karte: string,
+): ReadonlyMap<string, string> {
+  const hier = (a: Dingangabe) => a.karte === karte;
+  const geordnet = [...ausloeser.filter((a) => a.karte === undefined), ...ausloeser.filter(hier)];
+  const nachName = new Map(geordnet.map((a) => [a.name, a]));
+  return new Map(
+    [...nachName.values()].flatMap((a) =>
+      a.art !== "uebergang" && a.wenn !== undefined ? [[a.name, a.wenn] as const] : [],
+    ),
+  );
+}
+
+/**
+ * Steht das Objekt (Figur, Ding oder Möbel) auf der Karte? Ohne Bedingung immer.
+ * `bedingungZu` liefert das `wenn` der Figur oder des Dings (oder undefined, auch für unbekannte Namen).
  * Wirft bei einer fehlerhaften Bedingung (Fehler in den Spieldaten, wie kartenfassung.ts).
  */
 function steht(
   objekt: Kartenobjekt,
-  bedingungZu: (name: string) => string | undefined,
+  bedingungZu: Bedingungsquelle,
   variablen: Readonly<Record<string, unknown>>,
 ): boolean {
   const wenn = bedingungVon(objekt, bedingungZu);
@@ -84,13 +120,13 @@ function mitStehendenFahrzeugen<T extends object>(
 }
 
 /**
- * Die Tiled-Karte ohne die Figuren und Möbel, deren Bedingung nicht gilt; sonst unverändert.
+ * Die Tiled-Karte ohne die Figuren, Dinge und Möbel, deren Bedingung nicht gilt; sonst unverändert.
  * Beispiel: Tessa mit `wenn: "tessaStufe >= 2"` und tessaStufe = 1 → Objekt „tessa“ fehlt;
  * Möbel mit Eigenschaft wenn = "lilyGeholfen" fehlt, solange lilyGeholfen nicht gesetzt ist.
  */
 export function ohneFigurenNachBedingung<T extends object>(
   roh: T,
-  bedingungZu: (name: string) => string | undefined,
+  bedingungZu: Bedingungsquelle,
   variablen: Readonly<Record<string, unknown>>,
 ): T {
   const karte = mitStehendenFahrzeugen(roh, variablen);

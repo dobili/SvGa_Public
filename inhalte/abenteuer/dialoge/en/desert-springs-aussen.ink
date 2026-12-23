@@ -289,7 +289,7 @@ Black to move. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-On the timetable: morning train to Port Delacroix and Maple Falls. The train's about to leave. Where to? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
+On the timetable: morning train to Port Delacroix and Cedar Creek. The train's about to leave. Where to? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
     {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the coach home, from the end of Main Street. The train here only goes to Port Delacroix and Maple Falls.”} #sprecher:erzaehler
@@ -328,7 +328,7 @@ On the timetable: morning train to Port Delacroix and Maple Falls. The train's a
         You get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     }
     The train rolls out of the little station. The desert shrinks behind you until forests come again. #sprecher:erzaehler #szenenbild:zugWueste
-    It isn't until the next morning that it stops in Maple Falls. #sprecher:erzaehler #uhr:morgen
+    It isn't until the next morning that it stops in Cedar Creek, at the end of the line. From there the bus goes to Maple Falls. #sprecher:erzaehler #uhr:morgen
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [“Not yet.”]

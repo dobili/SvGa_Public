@@ -803,7 +803,7 @@ Mika lässt das Handy sinken. Okay. Das schneiden wir raus. #sprecher:erzaehler
 -> END
 
 === mika_still ===
-Mika filmt den Hafen und nicht dich. #sprecher:erzaehler
+{amplatz:Mika filmt den Hafen und nicht dich.|Mika filmt die Marktstände und nicht dich.} #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Brick (Raes Clique)

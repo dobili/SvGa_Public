@@ -113,6 +113,22 @@ describe("Tonspieler", () => {
     vi.restoreAllMocks();
   });
 
+  it("misst den Ausgang der Musik bezogen auf die Lautstärke des Reglers (Wächter)", () => {
+    const { ctx } = nachbau();
+    const regler: Regler[] = [];
+    const messer = Object.assign(new Knoten("messer"), {
+      fftSize: 2,
+      getFloatTimeDomainData: (werte: Float32Array) => werte.set([0.01, -0.02]),
+    });
+    Object.assign(ctx, {
+      createGain: () => regler[regler.push(new Regler()) - 1],
+      createAnalyser: () => messer,
+    });
+    const spieler = new Tonspieler(ctx, lade);
+    for (const r of regler) if (r.gain.value === 1) r.gain.value = 0.05;
+    expect(spieler.musikzustand("riverton").spitze).toBeCloseTo(0.4);
+  });
+
   it("hebt leise Geräusche über die Anhebung an, andere direkt", async () => {
     const { ctx, quellen } = nachbau();
     const spieler = new Tonspieler(ctx, lade);

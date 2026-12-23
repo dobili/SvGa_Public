@@ -156,4 +156,28 @@ describe("Tonspieler mit Spuren", () => {
     spieler.setzeDialog(false);
     expect(dialog?.gain.ziel).toBe(1);
   });
+
+  it("scheitert eine Spur und fehlt die volle Mischung, lohnt ein neuer Versuch (Wächter)", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { ctx, quellen } = nachbau();
+    let netz = false;
+    const lade: Laden = async (pfad) => {
+      if (pfad === "musik/spuren.json")
+        return new TextEncoder().encode(
+          JSON.stringify({ a: { form: 1000, rate: RATE, spuren: ["grund", "melodie"] } }),
+        ).buffer;
+      if (!/^musik\/a\.(grund|melodie)\./.test(pfad)) return null;
+      if (!netz) throw new Error("abgebrochen");
+      return new TextEncoder().encode(pfad).buffer;
+    };
+    const spieler = new Tonspieler(ctx as unknown as AudioContext, lade);
+    await spieler.spieleSchleife("musik", "a");
+    expect(spieler.musikzustand("a")).toMatchObject({ spielt: null, laedt: false, fehlt: false });
+    expect(quellen).toHaveLength(0);
+    netz = true;
+    spieler.vergissMusik();
+    await spieler.spieleSchleife("musik", "a");
+    expect(spieler.musikzustand("a").spielt).toBe("a");
+    expect(quellen).toHaveLength(2);
+  });
 });

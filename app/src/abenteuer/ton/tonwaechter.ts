@@ -22,7 +22,7 @@ export interface Musikzustand {
   readonly einmalig: boolean;
   /** Das verlangte Stück gibt es im Paket nicht. */
   readonly fehlt: boolean;
-  /** Spitze am Ausgang der Musik gerade jetzt (0 bis 1); null, wenn nicht messbar. */
+  /** Spitze am Ausgang der Musik jetzt, bezogen auf volle Lautstärke; null, wenn nicht messbar. */
   readonly spitze: number | null;
 }
 

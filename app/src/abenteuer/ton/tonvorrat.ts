@@ -66,6 +66,11 @@ export class Tonvorrat {
     return this.fehlend.has(schluessel);
   }
 
+  /** Ist eine Datei gescheitert, deren Schlüssel so beginnt (eine Spur des Stücks)? */
+  scheiterte(anfang: string): boolean {
+    return [...this.gescheitert.keys()].some((schluessel) => schluessel.startsWith(anfang));
+  }
+
   /** Vergisst einen Puffer (Spuren eines verklungenen Stücks). */
   vergiss(schluessel: string): void {
     this.puffer.vergiss(schluessel);

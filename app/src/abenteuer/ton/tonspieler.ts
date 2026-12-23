@@ -360,15 +360,18 @@ export class Tonspieler {
       spielt,
       laedt: this.musikLaedt !== 0,
       einmalig: laufend !== null && !laufend.quelle.loop,
-      fehlt: soll !== null && this.vorrat.fehlt(`musik:${soll}`),
+      fehlt: soll !== null && this.fehltGanz(soll),
       spitze: this.spitze(),
     };
   }
 
-  /**
-   * Nimmt die Musik ganz weg, auch wenn sie zu laufen scheint, und vergisst Fehlschläge: Der
-   * nächste Wunsch lädt und startet sie neu (Wächter).
-   */
+  /** Gibt es das Stück im Paket nicht? Scheiterte nur eine Spur, lohnt ein neuer Versuch. */
+  private fehltGanz(angabe: string): boolean {
+    const stamm = stammVon(dateienFuer("musik", angabe)[0] ?? angabe);
+    return this.vorrat.fehlt(`musik:${angabe}`) && !this.vorrat.scheiterte(`musik:${stamm}.`);
+  }
+
+  /** Nimmt die Musik ganz weg und vergisst Fehlschläge: Der nächste Wunsch startet sie neu (Wächter). */
   vergissMusik(): void {
     this.wunsch.musik++;
     this.inVorbereitung = null;
@@ -382,11 +385,12 @@ export class Tonspieler {
     if (this.musikLaedt === nummer) this.musikLaedt = 0;
   }
 
-  /** Lauteste Stelle am Ausgang der Musik in den letzten Millisekunden; null, wenn nicht messbar. */
+  /** Spitze am Ausgang der Musik, bezogen auf vollen Regler (leise gestellt ist nicht still), oder null. */
   private spitze(): number | null {
-    if (!this.messer) return null;
+    const regler = this.gesamt.musik.gain.value;
+    if (!this.messer || regler < STILLE) return null;
     const werte = new Float32Array(this.messer.fftSize);
     this.messer.getFloatTimeDomainData(werte);
-    return werte.reduce((hoechste, w) => Math.max(hoechste, Math.abs(w)), 0);
+    return werte.reduce((hoechste, w) => Math.max(hoechste, Math.abs(w)), 0) / regler;
   }
 }

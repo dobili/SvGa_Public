@@ -1,0 +1,242 @@
+{
+  "daten": {
+    "schemaVersion": 12,
+    "angelegt": "2026-12-23T10:33:24.998Z",
+    "einstellungen": {
+      "brettfarben": "buch",
+      "strenge": "locker",
+      "figurensatz": "buch",
+      "ton": "aus",
+      "vorWerkzeugen": "aus",
+      "maia": "an",
+      "abenteuerton": {
+        "musik": 60,
+        "geraeusche": 80,
+        "stumm": false,
+        "untertitel": false
+      },
+      "abenteuersteuerkreuz": "rechts",
+      "sicherungserinnerung": "vierWochen"
+    },
+    "lernstand": {
+      "1": [0, 2],
+      "7": [1]
+    },
+    "fortschritt": {
+      "gesehen": {
+        "1.26": "2026-12-20T09:00:00.000Z",
+        "7.1": "2026-12-20T09:00:00.000Z"
+      },
+      "uebungen": {
+        "ueb:droh-ignorieren": {
+          "kapitel": 1,
+          "versuche": 2,
+          "geloest": true,
+          "zuletzt": "2026-12-20T09:00:00.000Z"
+        }
+      },
+      "trainer": {
+        "roentgen": {
+          "durchgaenge": 1,
+          "aufgaben": 10,
+          "richtig": 8,
+          "zuletzt": "2026-12-20T09:00:00.000Z"
+        }
+      },
+      "warum": {
+        "1.26": [0]
+      },
+      "eingeschaetzt": {
+        "7.1": "2026-12-20T09:00:00.000Z"
+      },
+      "kapiteltests": {}
+    },
+    "letzteSicherung": null,
+    "spiel": {
+      "laufend": {
+        "id": "p-mxzzvzhe-ybj2hv",
+        "begonnen": "2026-12-23T10:33:42.242Z",
+        "einstellung": {
+          "botName": "Frau Schulz",
+          "stil": 0,
+          "blindeFlecken": ["rueckzug", "springer"],
+          "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "eigeneFarbe": "white",
+          "stufe": 1,
+          "stufenJePhase": {
+            "eroeffnung": 1,
+            "mittelspiel": 1,
+            "endspiel": 1
+          },
+          "uhr": {
+            "grundzeitMs": 600000,
+            "zuschlagMs": 0
+          },
+          "ruecknahmeErlaubt": false,
+          "abbildung": null,
+          "eroeffnung": "praxis",
+          "gegner": "engine",
+          "bot": "frau-schulz",
+          "hilfen": {
+            "symbole": false,
+            "werkzeuge": false
+          },
+          "gewertet": true
+        },
+        "zuege": [],
+        "ruecknahmen": 0,
+        "uhr": {
+          "restMs": {
+            "white": 600000,
+            "black": 600000
+          },
+          "laeuft": null,
+          "seitMs": 0
+        },
+        "ende": null
+      },
+      "probe": null,
+      "partien": [],
+      "vorlieben": {
+        "gegner": "engine",
+        "bot": "frau-schulz",
+        "hilfen": {
+          "symbole": true,
+          "werkzeuge": true
+        },
+        "gewertet": true,
+        "stufe": 1,
+        "stufenJePhase": {
+          "eroeffnung": 1,
+          "mittelspiel": 1,
+          "endspiel": 1
+        },
+        "uhr": null,
+        "ruecknahmeErlaubt": true,
+        "ruhigeAnsicht": false,
+        "erlaubteFehlerarten": [
+          "figurHaengen",
+          "schlagreflex",
+          "verfruehteDame",
+          "koenigMitte",
+          "taktikUebersehen",
+          "drohungIgnoriert",
+          "tempoverlust",
+          "bauernraub",
+          "koenigsschild",
+          "falscherAbtausch",
+          "koenigPassiv",
+          "bauernvorstoss",
+          "pattGesetzt",
+          "bauerEingestellt",
+          "schlagVerpasst",
+          "bauernzugOhneNot",
+          "koenigszugOhneNot",
+          "ungenau"
+        ],
+        "blindeFlecken": []
+      },
+      "wertung": [],
+      "eigeneGegner": [],
+      "besiegt": {
+        "blitz": [],
+        "rapid": [],
+        "classical": []
+      },
+      "ersterSieg": {}
+    },
+    "karten": {
+      "uebung:ueb:droh-ignorieren": {
+        "kasten": 2,
+        "faellig": "2027-01-20T09:00:00.000Z",
+        "verlauf": [
+          {
+            "datum": "2026-12-20T09:00:00.000Z",
+            "ergebnis": "richtig"
+          }
+        ]
+      }
+    },
+    "fehler": [],
+    "sammlung": [],
+    "zugErraten": {},
+    "planstand": null,
+    "profil": {
+      "name": "Kim",
+      "bild": null
+    },
+    "variationen": [],
+    "abenteuer": {
+      "version": 1,
+      "begonnen": "2026-11-08T05:00:00.000Z",
+      "eingangswertung": 600,
+      "eingangPartien": 0,
+      "wertung": 600,
+      "appWertungZuletzt": null,
+      "wertungPartien": 0,
+      "held": {
+        "name": "Kim",
+        "figur": "held-0"
+      },
+      "handlung": {
+        "akt": 1,
+        "szene": "akt1.start",
+        "liga": null,
+        "durchlauf": 1
+      },
+      "position": {
+        "karte": "mapleFalls.park",
+        "x": 25,
+        "y": 14,
+        "richtung": "oben"
+      },
+      "besuchteOrte": ["mapleFalls", "cedarCreek"],
+      "gegenstaende": ["reisebrett", "monatskarte", "lupe"],
+      "muenzen": 80,
+      "dialogvariablen": {
+        "einleitungGesehen": true,
+        "ankunftGesehen": true
+      }
+    },
+    "abenteuerplaetze": [],
+    "abenteuersicherungen": [],
+    "abenteuererfolge": {
+      "erreicht": [],
+      "kartenGesehen": []
+    },
+    "eigeneAbweichungen": {
+      "regeln": 1,
+      "geprueft": [],
+      "eintraege": {}
+    },
+    "turnier": {
+      "aktuell": null,
+      "historie": []
+    },
+    "spielvarianten": [],
+    "themen": {},
+    "aktivitaet": {},
+    "verdient": {},
+    "rekorde": {},
+    "duelle": {},
+    "rivale": null,
+    "wochen": {
+      "ziel": null,
+      "auftraege": null
+    },
+    "fundstuecke": [],
+    "uebungsplan": null,
+    "ziele": {
+      "angeheftet": [],
+      "erreicht": []
+    }
+  },
+  "merker": {
+    "svga.lernpfadFreigeschaltet": "[\"stueck:0:abzeichen:ersteUebung\"]",
+    "svga.stufeGefeiert": "1",
+    "svga.uhrNotsicherung": "{\"id\":\"p-mxzzvzhe-ybj2hv\",\"zuege\":0,\"uhr\":{\"restMs\":{\"white\":600000,\"black\":600000},\"laeuft\":null,\"seitMs\":0}}",
+    "svga.ordenBekannt": "",
+    "svga.tour.angeboten": "ja",
+    "svga.zuletzt": "7.1"
+  }
+}

@@ -38,7 +38,7 @@ Empfang gibt es keinen, das Internet kommt nicht über das Wasser. Uns fehlt nic
 === old_pete ===
 {not amplatz: -> old_pete_unterwegs}
 {netzeBestanden:
-    Das Netz hält wieder. Den Turm aus Treibholz hab ich dir ans Gestell gelegt. #sprecher:oldPete #stimmung:laechelt
+    Das Netz hält wieder. Den Turm aus Treibholz hab ich dir in die Maschen gesteckt. #sprecher:oldPete #stimmung:laechelt
     -> END
 }
 {peteGetroffen: -> old_pete_netze}
@@ -59,7 +59,7 @@ Hilf mir suchen: Wo ist das Loch? Welche Figur hängt? #sprecher:oldPete #stimmu
 
 === netze ===
 {netzeBestanden:
-    Das Netz ist geflickt. Old Pete hat einen kleinen Turm aus Treibholz danebengelegt. #sprecher:erzaehler
+    Das Netz ist geflickt. Zwischen den Maschen steckt ein kleiner Turm aus Treibholz, für dich. #sprecher:erzaehler
     ~ gibFund("treibholzTurm")
     -> END
 }

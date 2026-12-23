@@ -215,8 +215,8 @@ Mrs. Albescu geht voraus in den Schuppen. #sprecher:erzaehler #gehe:albescu>schu
 // Räder vor der Tür, D ein handgemaltes Schild.
 {
 - endeAkt3Gesehen:
-    Über der Werkstatt hängt ein neues Schild, mit der Hand gemalt: „Reparatur am selben Tag“. #sprecher:erzaehler
     Mrs. Albescu winkt mit einem Schraubenschlüssel. #sprecher:erzaehler
+    Ich habe ein Schild gemalt: „Reparatur am selben Tag“. Es trocknet noch. #sprecher:albescu #stimmung:froh
     Die Kette springt? Komm her. #sprecher:albescu #stimmung:froh
 - nadelIronwood > 0:
     Vor der Werkstatt steht ein Rad auf dem Kopf. Mrs. Albescu sitzt auf einem Hocker davor und dreht an der Kette. #sprecher:erzaehler

@@ -73,7 +73,7 @@ Nobody's guessed that all week. Here, your coin. #sprecher:ike #stimmung:froh
 === dolores_lieferung ===
 ~ lieferungAbgegeben = true
 Darlene's crate! Light bulbs at last. #sprecher:dolores #stimmung:froh
-Half the string lights were dark. #sprecher:dolores #stimmung:froh
+My last spare one has been in the Ferris wheel since yesterday. #sprecher:dolores #stimmung:froh
 Tell Darlene the cotton candy's on the house. And there's something in it for you too. #sprecher:dolores #stimmung:laechelt
 -> END
 

@@ -84,8 +84,8 @@ Jetzt stimmt sie. Und eine Minute schenke ich dir dazu, für den Tag, an dem du 
 // Kleine Geschichte Mr. Harlan, Stufen C und D (Ortsblatt Riverton).
 === harlan_spaeter ===
 {endeAkt3Gesehen:
-    Neben der großen Uhr hängt jetzt eine zweite, kleine. Darunter ein Pappschild: „Für Leute mit Zeit.“ #sprecher:erzaehler
-    Mr. Harlan sieht von seinem Brett auf. #sprecher:erzaehler
+    Mr. Harlan dreht eine zweite, kleine Uhr in der Hand. Daran baumelt ein Pappschild: „Für Leute mit Zeit.“ #sprecher:erzaehler
+    Er zieht sie nicht auf. #sprecher:erzaehler
     Setz dich. Hier tickt nichts. #sprecher:harlan #stimmung:laechelt
 - else:
     Auf der Bank unter der Uhr steht ein zweites Brett, die Figuren mitten in einer Partie. #sprecher:erzaehler

@@ -137,13 +137,13 @@ Since move three. You see well, for a first day. #sprecher:greta #stimmung:laech
 === greta_warten ===
 {
 - spieleabendTag and stunde < 18:
-    You help Greta stack wood until the sun disappears behind the trees. #sprecher:erzaehler #uhr:19
+    You help Greta stack wood until the sun disappears behind the trees. #sprecher:erzaehler #uhr:19 #szenenbild:brueckeGretaHolz
 - spieleabendTag:
-    You sleep in the hut, hike a stretch the next day and are back the evening after. #sprecher:erzaehler #uhr:19+2
+    You sleep in the hut, hike a stretch the next day and are back the evening after. #sprecher:erzaehler #uhr:19+2 #szenenbild:brueckeGretaHolz
 - else:
-    You sleep in the hut. The next day you help Greta stack wood until evening comes. #sprecher:erzaehler #uhr:19+1
+    You sleep in the hut. The next day you help Greta stack wood until evening comes. #sprecher:erzaehler #uhr:19+1 #szenenbild:brueckeGretaHolz
 }
-Greta's friends are sitting at the fire. Games evening. #sprecher:erzaehler
+Greta's friends are sitting at the fire. Games evening. #sprecher:erzaehler #szenenbild:aus
 -> END
 
 === greta_nach_partie ===

@@ -238,14 +238,14 @@ Whenever you're ready. I'll bring her in as soon as the coast is there. #spreche
 
 === reling_bug ===
 {not bugGesehen: -> bug_fahrt ->}
-Up ahead lies the coast, flat and green. The dike comes closer. #sprecher:erzaehler
+Up ahead lies the coast, flat and green. The dike comes closer. #sprecher:erzaehler #szenenbild:aus
 + [Go ashore]
     -> anlegen
 + [Stay on board a little longer]
     -> END
 
 === anlegen ===
-The Gulf Star docks at the dike. The ramp slams down on the concrete. #sprecher:erzaehler
+The Gulf Star docks at the dike. The ramp slams down on the concrete. #sprecher:erzaehler #szenenbild:aus
 ~ reise("wegSiliconDelacroix.deich", "zurueckFaehre")
 -> END
 
@@ -276,14 +276,14 @@ First we dock at the levee. Whoever stays aboard rides back with me as soon as w
 {not bugGesehen: -> bug_fahrt ->}
 {
 - kuesteInSicht:
-    At the levee the containers are unloaded. Helpers in rubber boots carry sandbags up the embankment; you stay on board. #sprecher:erzaehler #uhr:abend
+    At the levee the containers are unloaded. Helpers in rubber boots carry sandbags up the embankment; you stay on board. #sprecher:erzaehler #uhr:abend #szenenbild:aus
     {mamaAnBord():
         ~ mamaVorausDelacroix = true
         Mama picks up her bag and goes ashore with them. “They need me over at the levee. Come after me when you're ready.” #sprecher:erzaehler
     }
 }
-At night the Gulf Star casts off again. #sprecher:erzaehler #uhr:nacht
-Two days later the glass towers of Silicon Bay rise out of the haze. #sprecher:erzaehler #uhr:morgen+2
+At night the Gulf Star casts off again. #sprecher:erzaehler #uhr:nacht #licht:nacht #figur:mutter:aus
+Two days later the glass towers of Silicon Bay rise out of the haze. #sprecher:erzaehler #uhr:morgen+2 #szenenbild:brueckeFaehreMorgen
 ~ reise("siliconBay.hafen", "faehre")
 -> END
 
@@ -343,7 +343,7 @@ He talks about ZERO as if it sat at the board with you. #sprecher:erzaehler #pau
 // Spieltest Akt 3 (Bündel A): Die Fahrt dauert zwei Tage (Ruiz); die Uhr springt auf den dritten Morgen.
 // Die Küste erscheint am Südrand der Karte (wf18KuesteFaehre, wenn kuesteInSicht), 9.12.2026.
 ~ kuesteInSicht = true
-On the third morning, the coast emerges up ahead from the haze as a brown line. #sprecher:erzaehler #uhr:morgen+2
+On the third morning, the coast emerges up ahead from the haze as a brown line. #sprecher:erzaehler #uhr:morgen+2 #szenenbild:brueckeFaehreMorgen
 ->->
 
 === pumpenhaus ===

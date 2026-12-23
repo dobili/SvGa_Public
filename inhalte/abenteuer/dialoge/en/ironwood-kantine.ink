@@ -342,7 +342,7 @@ You've never seen Mama like this: red cheeks, sleeves pushed up, between Big Joe
 At one o'clock Big Joe sings. At half past one Juno's eyes close. #sprecher:erzaehler #uhr:1
 // Spieltest Akt 2 (8.12.2026, Bündel A): Die Feier endet in der Nacht; Big Joes Morgen danach
 // (big_joe_clubkampf.morgen) beginnt am Morgen, nicht um halb zwei in freier Oberwelt.
-In the morning the canteen smells of cold coffee. #sprecher:erzaehler #uhr:morgen
+In the morning the canteen smells of cold coffee. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeKantineMorgen
 ~ setzeZustand("ironwood.bigJoe", 1.4, "zustand.schlechtGeschlafen")
 -> END
 

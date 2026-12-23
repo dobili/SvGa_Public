@@ -224,8 +224,8 @@ Was willst du? #sprecher:ward #stimmung:nachdenklich
 ~ wardLaurieGesagt = true
 // Spieltest S5 (9.12.2026): Mama kam am Vorabend schon mit herein. Jetzt kommt sie am Morgen den
 // Pfad herauf und durch die Tür (orte.json summitCity.mutterHuette, auftritt.wartet).
-Am Morgen kommt Mama den Pfad herauf. Zum ersten Mal ist sie hier oben. #sprecher:erzaehler #uhr:morgen #gehe:mutterHuette>held
-{rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler #gehe:victorHuette>10,4
+Am Morgen kommt Mama den Pfad herauf. Zum ersten Mal ist sie hier oben. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen
+{rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held;victorHuette>10,4
 Sie und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
@@ -458,8 +458,8 @@ Am Abend stellt Ward die Schneeschuhe an den Ofen. Morgen kommt jemand, sagt sie
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
-Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>6,7 #uhr:tag+1
-In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
+Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
+In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler #szenenbild:aus #gehe:victorHuette>6,7
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
 // Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
 {rivalin:

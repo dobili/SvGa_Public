@@ -2,8 +2,8 @@
 
 from pipeline.abenteuer.tagessprung import GEPRUEFT, WARTET, alle, befunde, spruenge
 
-# So viele Stellen warten noch auf ein bestelltes Bild; die Zahl darf nur sinken (Ziel 0).
-WARTET_HOECHSTENS = 12
+# So viele Stellen warten noch auf ein bestelltes Bild; die Zahl darf nur sinken.
+WARTET_HOECHSTENS = 0
 MONTAG = "=== montag ===\nAm Montag fahrt ihr noch einmal hin. #sprecher:erzaehler #uhr:15+1"
 
 

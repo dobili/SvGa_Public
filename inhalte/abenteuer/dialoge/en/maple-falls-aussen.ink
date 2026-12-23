@@ -695,9 +695,9 @@ Lily says it to herself like a counting rhyme. #sprecher:erzaehler
     Caleb is standing by Lily's chalk board again, kicking the curb. #sprecher:erzaehler
 - else:
     ~ samstagLilyGesehen = true
-    On Saturday a boy in a cap stands next to Lily's chalk board, kicking the curb. Caleb. #sprecher:erzaehler #uhr:10+1
+    On Saturday a boy in a cap stands next to Lily's chalk board, kicking the curb. Caleb. #sprecher:erzaehler #uhr:10+1 #szenenbild:brueckeKreideSamstag
 }
-He looks at you. “You're the person from the newspaper. If you're so good, play me first.” #sprecher:erzaehler
+He looks at you. “You're the person from the newspaper. If you're so good, play me first.” #sprecher:erzaehler #szenenbild:aus
 Caleb sets up a position he copied out of a book. Your move. Eight moves. #sprecher:erzaehler
 * [“Deal.”]
     ~ beginnePartie("mapleFalls.caleb")

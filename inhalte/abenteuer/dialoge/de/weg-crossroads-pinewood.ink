@@ -138,13 +138,13 @@ Seit dem dritten Zug. Du siehst gut, für den ersten Tag. #sprecher:greta #stimm
 === greta_warten ===
 {
 - spieleabendTag and stunde < 18:
-    Du hilfst Greta beim Holzstapeln, bis die Sonne hinter den Bäumen verschwindet. #sprecher:erzaehler #uhr:19
+    Du hilfst Greta beim Holzstapeln, bis die Sonne hinter den Bäumen verschwindet. #sprecher:erzaehler #uhr:19 #szenenbild:brueckeGretaHolz
 - spieleabendTag:
-    Du schläfst in der Hütte, wanderst am nächsten Tag ein Stück und bist am Abend darauf zurück. #sprecher:erzaehler #uhr:19+2
+    Du schläfst in der Hütte, wanderst am nächsten Tag ein Stück und bist am Abend darauf zurück. #sprecher:erzaehler #uhr:19+2 #szenenbild:brueckeGretaHolz
 - else:
-    Du schläfst in der Hütte. Den nächsten Tag hilfst du Greta beim Holzstapeln, bis es Abend wird. #sprecher:erzaehler #uhr:19+1
+    Du schläfst in der Hütte. Den nächsten Tag hilfst du Greta beim Holzstapeln, bis es Abend wird. #sprecher:erzaehler #uhr:19+1 #szenenbild:brueckeGretaHolz
 }
-Am Feuer sitzen Gretas Freunde. Spieleabend. #sprecher:erzaehler
+Am Feuer sitzen Gretas Freunde. Spieleabend. #sprecher:erzaehler #szenenbild:aus
 -> END
 
 === greta_nach_partie ===

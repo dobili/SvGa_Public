@@ -144,7 +144,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-garage:Dot ist siebzig und trägt Lockenwickler",
         "desert-springs-garage:Dot sieht dich an.",
         "desert-springs-garage:Dot zieht ein kleines", "desert-springs-garage:Dot nimmt die Lesebrille ab.",
-        "ghost-town-saloon:Am Morgen hat Mr. Pruitt den", "ghost-town-saloon:In der Tür nimmt Mr. Pruitt",
+        "ghost-town-saloon:In der Tür nimmt Mr. Pruitt",
         "ironwood-aussen:Du stehst an der Haltestelle", "ironwood-aussen:Graham Hale telefoniert am",
         "ironwood-aussen:Graham Hale dreht sich zu", "ironwood-kantine:{~Der Ofen in der Ecke",
         "ironwood-kantine:Er stellt sich als Big Joe", "ironwood-kantine:Big Joe hat Ringe unter den",
@@ -215,7 +215,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "silicon-bay-aussen:{rivale} sieht zurück zur", "summit-city-aussen:Ein Brunnen mit einem",
         "summit-city-aussen:Sol drückt dir eine Schuppe", "summit-city-aussen:{~Am Drachenbrunnen liegt",
         "summit-city-aussen:Ein Plakat am Platz:",        "summit-city-huette:Sie und Ward sehen einander",
-        "summit-city-huette:In die Hütte lässt Ward ihn",
     ),
     "gespraech": (
         # Spieltest 8.12.2026 abends: Text an das Bild angepasst, Gesprächspartner im Bild.

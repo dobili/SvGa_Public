@@ -707,9 +707,9 @@ Lily sagt es vor sich hin wie einen Abzählreim. #sprecher:erzaehler
     Caleb steht wieder neben Lilys Kreidebrett und kickt gegen den Bordstein. #sprecher:erzaehler
 - else:
     ~ samstagLilyGesehen = true
-    Am Samstag steht ein Junge mit Kappe neben Lilys Kreidebrett und kickt gegen den Bordstein. Caleb. #sprecher:erzaehler #uhr:10+1
+    Am Samstag steht ein Junge mit Kappe neben Lilys Kreidebrett und kickt gegen den Bordstein. Caleb. #sprecher:erzaehler #uhr:10+1 #szenenbild:brueckeKreideSamstag
 }
-Er sieht dich an. „Du bist doch die Person aus der Zeitung. Wenn du so gut bist, spiel erst mal gegen mich.“ #sprecher:erzaehler
+Er sieht dich an. „Du bist doch die Person aus der Zeitung. Wenn du so gut bist, spiel erst mal gegen mich.“ #sprecher:erzaehler #szenenbild:aus
 Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du bist am Zug. Acht Züge. #sprecher:erzaehler
 * [„Abgemacht.“]
     ~ beginnePartie("mapleFalls.caleb")

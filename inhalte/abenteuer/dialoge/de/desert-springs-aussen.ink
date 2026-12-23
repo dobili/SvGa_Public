@@ -95,7 +95,7 @@ Ambrose schweigt. Das Schild sagt alles. #sprecher:erzaehler #schwenk:held #geis
 // Spieltest Akt 3 (280–293, Bündel A): Nach der Versöhnung am Felsbogen kommst du nachts an;
 // Mira hat „morgen“ gesagt, also erst schlafen, dann ist der nächste Tag.
 {versoehnungGesehen:
-    Im Motel ist noch ein Zimmer frei. Du schläfst, bis die Sonne durch den Vorhang scheint. #sprecher:erzaehler #uhr:morgen #schwenk:motel
+    Im Motel ist noch ein Zimmer frei. Du schläfst, bis die Sonne durch den Vorhang scheint. #sprecher:erzaehler #uhr:morgen #schwenk:motel #szenenbild:brueckeMotelMorgen
 }
 -> END
 

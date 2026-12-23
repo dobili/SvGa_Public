@@ -72,7 +72,8 @@ Hinter dem Tresen. Gideon hat mir gesagt, der Postreiter wartet hier unten im Sa
 {fernpartieAufgebaut: -> fernpartie_bereit}
 ~ victorSaloonGetroffen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 5): Kein Besen, kein Rücken: Der Tisch steht im Bild schon unter dem Lichtschein; Pruitt hat schon gefegt.
-Am Morgen hat Mr. Pruitt den Saloon gefegt, bis in die Ecken, als käme Besuch. Auf den Spieltisch fällt die Sonne in einer schrägen Säule durch das Loch im Dach. #sprecher:erzaehler #uhr:morgen
+Am Morgen hat Mr. Pruitt den Saloon gefegt, bis in die Ecken, als käme Besuch. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeGhostMorgen
+Auf den Spieltisch fällt die Sonne in einer schrägen Säule durch das Loch im Dach. #sprecher:erzaehler #szenenbild:aus
 Ich hab hier dreißig Jahre nach Gold gesucht. Ich glaub, ich hab die ganze Zeit auf was anderes gewartet. #sprecher:pruitt #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 6 und 7): Auf dem Tisch liegt schon das alte Saloonbrett; {held} und {rivale} gehen an den Tisch (vorher standen sie drei Felder daneben).
 Du schiebst das alte Brett des Saloons beiseite und legst deins auf den Tisch. Altes Holz, dunkle Ecken. #sprecher:erzaehler #bild:tagebuch_zettel #gehe:held>6,8;victor>11,8 #schwenk:gt10TischDunkel

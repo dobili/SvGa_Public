@@ -95,7 +95,7 @@ Ambrose says nothing. The sign says it all. #sprecher:erzaehler #schwenk:held #g
 // Spieltest Akt 3 (280–293, Bündel A): Nach der Versöhnung am Felsbogen kommst du nachts an;
 // Mira hat „morgen“ gesagt, also erst schlafen, dann ist der nächste Tag.
 {versoehnungGesehen:
-    The motel still has a room free. You sleep until the sun shines through the curtain. #sprecher:erzaehler #uhr:morgen #schwenk:motel
+    The motel still has a room free. You sleep until the sun shines through the curtain. #sprecher:erzaehler #uhr:morgen #schwenk:motel #szenenbild:brueckeMotelMorgen
 }
 -> END
 

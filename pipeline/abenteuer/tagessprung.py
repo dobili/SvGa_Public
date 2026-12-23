@@ -34,21 +34,8 @@ GEPRUEFT: dict[str, str] = {
     "maple-falls-dachboden.erste_nacht": "Die Nacht spielt der Held selbst im Haus.",
     "maple-falls-wohnzimmer.morgen_mama": "Das Zubettgehen spielt der Held selbst.",
 }
-# Datei.Knoten → bestelltes Bild (S3, 23.12.2026).
-WARTET: dict[str, str] = {
-    "crossroads-aussen.viehgatter_offen": "brueckeLagerGatter",
-    "desert-springs-aussen.ankunft_zu_fuss": "brueckeMotelMorgen",
-    "ghost-town-saloon.victor_aufstellen": "brueckeGhostMorgen",
-    "hochebene.diplomtag_aufgebaut": "brueckeSchulhofNacht",
-    "ironwood-kantine.feier": "brueckeKantineMorgen",
-    "maple-falls-aussen.lily_samstag": "brueckeKreideSamstag",
-    "port-delacroix-turnhalle.odile_bretter": "brueckeNotzeltNacht",
-    "summit-city-huette.victor_krise": "brueckeHuetteMorgen",
-    "summit-city-huette.ward_laurie": "brueckeHuetteMorgen",
-    "weg-crossroads-pinewood.greta_warten": "brueckeGretaHolz",
-    "weg-silicon-delacroix.bug_fahrt": "brueckeFaehreMorgen",
-    "weg-silicon-delacroix.rueckfahrt": "brueckeFaehreMorgen",
-}
+# Datei.Knoten → bestelltes Bild, das noch fehlt (S3).
+WARTET: dict[str, str] = {}
 
 
 class Sprung(NamedTuple):

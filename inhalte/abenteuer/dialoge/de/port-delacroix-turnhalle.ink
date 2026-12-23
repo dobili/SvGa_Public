@@ -227,8 +227,8 @@ Das ist Remy. Er hilft jeden Abend im Zelt. Tagsüber steht er in der Turnhalle 
 ~ brettersammelnBegonnen = true
 // Spieltest Akt 3 (Bündel A): Das Bretter-Sammeln beginnt am Tag nach dem Turnier.
 // Zeitbrücken (9.12.2026): Die Nacht wird erzählt, bevor der Morgen kommt.
-Die Nacht schläfst du im Notzelt auf einem Feldbett neben Mama. Draußen läuft das Wasser ab. #sprecher:erzaehler #licht:nacht #uhr:nacht
-Am nächsten Morgen ist die Halle leer bis auf die Klapptische. #sprecher:erzaehler #uhr:morgen
+Die Nacht schläfst du im Notzelt auf einem Feldbett neben Mama. Draußen läuft das Wasser ab. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:brueckeNotzeltNacht
+Am nächsten Morgen ist die Halle leer bis auf die Klapptische. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 Die Frau mit dem weißen Haar heißt Miss Odile. Sie ist Musiklehrerin und leitet den Club seit dreißig Jahren. #sprecher:erzaehler
 Sie legt dein Brett in einen leeren Geigenkasten und schließt den Deckel. #sprecher:erzaehler
 Da liegt es trocken. Hol es, wenn du es brauchst, nicht vorher. #sprecher:odile #stimmung:nachdenklich

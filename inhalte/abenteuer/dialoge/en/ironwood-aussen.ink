@@ -424,7 +424,7 @@ Anyone who wants can sleep in the reading room. Between the endgame books. #spre
 In the evening you take the bus to Cedar Creek. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:abend #licht:abend
 For three days you read endgames until you could set them up in your sleep. Mrs. Okafor keeps handing down one more book from the ladder. #sprecher:erzaehler #szenenbild:brueckeStudientageLesesaal #uhr:tag+1 #licht:tag
 On the library steps you play blitz against Ivy and Jonah. Ivy wins twice; Jonah says she cheated. #sprecher:erzaehler #szenenbild:brueckeStudientageZwillinge #uhr:abend+3 #licht:abend
-Nine days after Ironwood you ride home. Juno sleeps against the window, the diary on her lap. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:17+5 #licht:tag
+Nine days after Ironwood you ride home. Juno sleeps against your shoulder, the diary on her lap. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:17+5 #licht:tag
 ~ reise("mapleFalls.aussen", "start")
 -> END
 

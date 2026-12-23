@@ -358,7 +358,7 @@ Dann summt das Telefon. Mama: „Port Delacroix steht unter Wasser, im Notzelt b
 === faehre ===
 {nadelSiliconBay > 0:
     Am Kai liegt die Küstenfähre nach Süden. Zwei Tage bis nach Port Delacroix. #sprecher:erzaehler
-    {not bugGesehen: Mama ist mit dem Frühbus gekommen und wartet schon am Kai, die Tasche über der Schulter. Das Notzelt in Port Delacroix braucht Hände, und sie hat zwei. #sprecher:erzaehler}
+    {not bugGesehen: Mama ist mit dem Frühbus gekommen und wartet schon an Bord, die Tasche über der Schulter. Das Notzelt in Port Delacroix braucht Hände, und sie hat zwei. #sprecher:erzaehler}
     {not bugGesehen and not abschiedGesehen and not ambroseSchweigt():
         Port Delacroix. Ich kenne diesen Namen. #sprecher:ambrose #stimmung:traurig
         Ich kenne ihn sehr gut. #sprecher:ambrose #stimmung:traurig

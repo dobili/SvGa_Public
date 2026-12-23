@@ -1,3 +1,13 @@
+Stand: 23.12.2026 abends (Haupt-Chat): **0.4.23 in der Schlussprüfung, noch nicht auf beta** (beta 0.4.22, main 0.4.8).
+Darin: Nachtruhe Akt 2, Dinge, die eine abwesende Person brauchen (Feld `braucht`, Prüfung `anwesenheit_dinge`),
+Rivale wartet an der Stahlbrücke bis 23 Uhr (S2); Paketladen mit Zeitgrenze, „Erneut versuchen“, „Mit der vorhandenen
+Fassung weiterspielen“, erster Besuch danach offline, Wolkenmeer nachts dunkel (S4); Zettel auf der Fähre,
+Funkgerät am Diner, Klapphocker 0,40, Campingstuhl 0,55, Prüfungen `unsichtbar` und Jahreszeitbilder (S3).
+Offen vor dem Hochladen: WebKit-Befund in abenteuer-paketsperre (S4), Urteil zu aa472a9dc.
+Folgt in 0.4.24: aussehen-0424 (S2), ausnahmen-2-0424, Auslöser Musikhaus/Raststätte/Kantine (S3), Nova im Pullover
+(Bilder S3, portraetsatz S4; der Autor hat die zweite Fassung zugesagt, die Probe liegt ihm vor), Nachtleben Akte 3
+und 4. Beim Autor offen: Imogen, Ada, Marian Shaw umfärben, neues Porträt für Onkel Otto.
+
 Stand: 23.12.2026 nachmittags (Haupt-Chat): **0.4.22 für beta** (main bleibt 0.4.8). Darin: Kamera begleitet
 ankommende Fahrzeuge und kürzere Ankünfte (S4: fahrzeugkamera mit ankunft-dauer, „Abbrechen“ in Crossroads
 repariert), Fensterlicht in Ironwood und Lockport, dunkle Scheiben innen bei Nacht (fenster-haeuser-2,

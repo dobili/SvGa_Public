@@ -123,7 +123,9 @@ export function Startkarte({
           onClick={beiLaden}
           disabled={laedt}
         >
-          {laedt ? t("abenteuer.laedt", { mb: mbText(zustand.gesamt) }) : t("abenteuer.laden")}
+          {laedt
+            ? t("abenteuer.laedt", { mb: mbText(zustand.gesamt) })
+            : t(zustand.art === "fehler" ? "abenteuer.erneut" : "abenteuer.laden")}
         </button>
       )}
       {beiZurueck && (

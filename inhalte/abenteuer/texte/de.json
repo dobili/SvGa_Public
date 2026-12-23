@@ -1686,6 +1686,7 @@
   "statist.capitalArena.aussen.schachlehrer": "Anderssen gegen Dufresne, Berlin 1852. Die Immergrüne Partie heißt so, weil sie nie alt wird.",
   "fehler.paket.verzeichnis": "Das Verzeichnis des Spielpakets ist nicht erreichbar ({status}).",
   "fehler.paket.laden": "Die Spieldatei {pfad} konnte nicht geladen werden ({status}).",
+  "fehler.paket.stillstand": "Die Spieldatei {pfad} kam nicht an: Der Server antwortet nicht.",
   "fehler.paket.pruefsumme": "Die Spieldatei {pfad} ist beschädigt. Bitte das Spiel neu laden.",
   "fehler.paket.ohneSpeicher": "Dieser Browser hat keinen Speicher für das Spielpaket.",
   "fehler.paket.datei": "Die Spieldatei {pfad} fehlt ({status}).",

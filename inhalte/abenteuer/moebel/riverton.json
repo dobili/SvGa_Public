@@ -1881,21 +1881,21 @@
       ]
     },
     "rv5Marktstand": {
-      "quelle": "spiel/eigene/n1812/rv5Marktstand/marktstand_riverton.png",
+      "quelle": "spiel/eigene/n2312/marktstand_riverton.png",
       "breite": 80,
-      "hoehe": 48,
+      "hoehe": 64,
       "kollision": true,
       "art": "stand",
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "unten",
-      "maske_fein": ["....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", ".##################.", ".##################.", ".##################.", ".##################."],
-      "maske_fein_von_hand": "Claude 18.12.2026 (Neuzeichnung, Wahl des Autors): die unteren vier Feinreihen (Theke bzw. Karren am Boden) sperren, der Raum hinter der Theke bleibt frei für den Verkäufer",
-      "maske": [".....", ".....", "#####"],
-      "sortierlinie": 46,
-      "quelle_fein": "spiel/eigene/f25/n1812/rv5Marktstand/marktstand_riverton.png",
+      "maske_fein": ["....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", ".##################.", ".##################.", ".##################.", ".##################."],
+      "maske_fein_von_hand": "Claude 18.12.2026, übernommen 23.12.2026: die unteren vier Feinreihen (Theke am Boden) sperren, der Raum unter dem Dach dahinter bleibt frei für den Verkäufer",
+      "maske": [".....", ".....", ".....", "#####"],
+      "sortierlinie": 62,
+      "quelle_fein": "spiel/eigene/f25/n2312/marktstand_riverton.png",
       "fein": 2.5,
-      "beschreibung": "Marktstand mit dunkelblauer Markise und weißem Wellenrand, leere Theke für die Körbe (Gemini, Wahl B des Autors 18.12.2026)"
+      "beschreibung": "Marktstand mit dunkelblauem Tuch von schräg oben und weißem Wellenrand, tiefe leere Theke für die Körbe (Gemini, Entwurf A des Autors 23.12.2026; vorher fast von vorn gezeichnet)"
     },
     "rv5Obstkarren": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Fruit_Flowers_Cart_1.png",

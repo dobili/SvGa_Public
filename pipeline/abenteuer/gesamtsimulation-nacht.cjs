@@ -65,4 +65,11 @@ function ankunftszeit(st) {
   st.stunde = Number(wert) % STUNDEN;
 }
 
-module.exports = { imBlock, geschichteRuht, nachtsHeim, ankunftszeit };
+/** Dinge, die eine Person brauchen, wie mitBraucht in regeln/brauchtfigur.ts: ohne sie „niemand_da“. */
+function mitBraucht(st, a, objekte, gilt) {
+  if (!a?.braucht || objekte.some((o) => o.name === a.braucht)) return a;
+  if (a.braucht_wenn && !gilt(st, a.braucht_wenn)) return a;
+  return { ...a, dialog: "ansehen-dinge.niemand_da" };
+}
+
+module.exports = { mitBraucht, imBlock, geschichteRuht, nachtsHeim, ankunftszeit };

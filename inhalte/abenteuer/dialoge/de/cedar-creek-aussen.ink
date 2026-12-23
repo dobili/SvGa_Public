@@ -171,7 +171,7 @@ Zwischen den Büchern liegen eine alte Schachuhr, ein abgegriffenes Schachbuch u
 - nadelCedarCreek > 0 and not endeAkt1Gesehen and angesprochen: -> steg_abend
 - nadelCedarCreek > 0 and not endeAkt1Gesehen: -> ende_akt1
 - maeEingeladen and not sternennachtGesehen and not nachtImLesesaal and nadelCedarCreek == 0: -> sterne_angebot
-- not gefundenSchluessel: -> fund_schluessel
+- not gefundenSchluessel and rosaAmBach(): -> fund_schluessel
 - else: -> steg_alltag
 }
 
@@ -870,3 +870,7 @@ Für mich! #sprecher:ivy #stimmung:bitter
 {hierKarte == "cedarCreek.waschsalon":Rosa sitzt im Waschsalon auf der Wartebank und sieht der Trommel beim Drehen zu.|Rosa sitzt auf der Bank am Bach und sieht aufs dunkle Wasser.} #sprecher:erzaehler
 Die Fische haben jetzt Pause. Ich auch. #sprecher:rosa #stimmung:laechelt
 -> END
+
+// Rosa sagt beim Schlüssel, wem er gehörte; nachts und im Waschsalon ist sie nicht am Bach (Tagesablauf).
+=== function rosaAmBach() ===
+~ return (stunde >= 5 and stunde < 10) or (stunde >= 12 and stunde < 23)

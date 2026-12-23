@@ -21,6 +21,7 @@ import { liesBelebung, statistenbild, statistenportraet, statistensatz } from ".
 import type { SprechblasenInhalt } from "./Sprechblase";
 import { ohneAbwesende } from "../regeln/abwesenheit";
 import { dingbedingungen, ohneFigurenNachBedingung } from "../regeln/figurbedingung";
+import { mitBraucht } from "../regeln/brauchtfigur";
 import { wennMitVorbei } from "../regeln/vorbeilauf";
 import {
   aufstellungsstunde,
@@ -249,6 +250,7 @@ export async function ladeWelt(
     begleitendeObjekte(fund.ort, begleiter, vorher),
   );
   const karte = gesperrt.karte;
+  const da = [...figurennamen(karte), ...begleiter];
   const spriteVon = (name: string) => spriteZu(daten.orte, fund.ort, name);
   const standbildindex = await ladeStandbildindex();
   const gefolgebilder = await begleiterbilderFuer(daten.orte, begleiter);
@@ -267,7 +269,7 @@ export async function ladeWelt(
   return {
     kennung: kartenkennung,
     daten,
-    ort: fund.ort,
+    ort: mitBraucht(fund.ort, kartenkennung, da, variablen),
     innen: fund.karte.innen,
     erinnerung,
     karte,

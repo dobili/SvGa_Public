@@ -251,6 +251,16 @@
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_]*$"
         },
+        "braucht": {
+          "description": "Objektname der Person, ohne die dieser Dialog nicht spielen kann. Steht sie gerade nicht auf der Karte, sagt das Ding nur „Um diese Zeit ist hier niemand“ (ansehen-dinge.niemand_da; app/src/abenteuer/regeln/brauchtfigur.ts, 23.12.2026). Beispiel: Fahrrad im Schuppen braucht albescuSchuppen.",
+          "type": "string",
+          "minLength": 1
+        },
+        "braucht_wenn": {
+          "description": "`braucht` gilt nur, solange diese Bedingung gilt (Sprache wie `wenn`). Beispiel: „nicht fahrradErhalten“.",
+          "type": "string",
+          "minLength": 1
+        },
         "aktion": {
           "description": "dialog: Text des Aktionsknopfs. Ohne Angabe „Ansehen“ (Dinge: Fahrplan, Schild, Fernrohr); „sprechen“ für Personen, die als Auslöser stehen (Henrik im Gasthaus). Befund des Autors 29.11.2026: Am Zettel der Haltestelle stand „Sprechen“.",
           "enum": ["sprechen", "ansehen"]

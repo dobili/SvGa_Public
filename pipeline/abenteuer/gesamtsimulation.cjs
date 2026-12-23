@@ -20,12 +20,10 @@
 // besuchte Orte. Rückgabewert 1, wenn eine Hauptquest nicht fertig wird, eine begonnene Quest
 // hängt, der Abspann fehlt oder Daten fehlen (Dialog, Knoten, Karte, Begegnung); sonst 0.
 //
-// Regeln wie in der App (app/src/abenteuer/oberwelt/Oberwelt.tsx, regeln/quests.ts,
-// regeln/dialogvariablen.ts): Ein Knoten wird gemeldet, sobald eine Zeile in ihm steht; Quests
-// laufen streng der Reihe nach; Übergänge mit Dialog prüfen `wenn` nach dem Dialog, ohne Dialog
-// gelten sie sofort; was die Hülle während eines Dialogs setzt, gewinnt gegen Ink. Jede Begegnung
-// läuft abgebrochen, niederlage, remis, sieg und danach immer sieg; jede Runde ist erst nicht
-// bestanden, dann bestanden; Läden geben ihre Gegenstände her.
+// Regeln wie in der App (oberwelt/Oberwelt.tsx, regeln/): Ein Knoten wird gemeldet, sobald eine Zeile
+// in ihm steht; Quests laufen der Reihe nach; Übergänge mit Dialog prüfen `wenn` nach dem Dialog, sonst
+// sofort; was die Hülle während eines Dialogs setzt, gewinnt gegen Ink. Jede Begegnung
+// läuft abgebrochen, niederlage, remis, dann immer sieg; Runden erst nicht bestanden, dann bestanden.
 // Der Spieler geht die Gebiete in der Reihenfolge der Story-Bibel ab, fasst in jedem Gebiet alles
 // an, bis sich nichts mehr ändert, und reist am Ende mit der Monatskarte zu offenen Quests zurück.
 "use strict";
@@ -52,6 +50,7 @@ const {
 } = require("./gesamtsimulation-regeln.cjs");
 const { dialog, wendeFolgenAn } = require("./gesamtsimulation-dialoge.cjs");
 const { angesprochen, schonHerausgefordert } = require("./gesamtsimulation-uhr.cjs");
+const { mitBraucht } = require("./gesamtsimulation-nacht.cjs");
 const { berichtWirtschaft } = require("./gesamtsimulation-wirtschaft.cjs");
 const { berichtSammlung } = require("./gesamtsimulation-sammlung.cjs");
 const { bericht, sackgasse } = require("./gesamtsimulation-bericht.cjs");
@@ -145,9 +144,10 @@ function besucheKarte(welt, st) {
     hier = st.karte,
     wege = [];
   let jetzt = zustand(st);
-  for (const o of objekteJetzt(welt, st, hier)) {
+  const objekte = objekteJetzt(welt, st, hier);
+  for (const o of objekte) {
     if (st.karte !== hier) return [];
-    const a = ausloeserFuer(ort, hier, o.name);
+    const a = mitBraucht(st, ausloeserFuer(ort, hier, o.name), objekte, gilt);
     if (a && a.art === "uebergang") {
       wege.push(a);
       continue;

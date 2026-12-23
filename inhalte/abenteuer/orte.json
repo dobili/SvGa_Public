@@ -2155,12 +2155,16 @@
         {
           "name": "dosentrophaeen",
           "art": "gegenstand",
-          "dialog": "riverton-wohnwagen.dosentrophaeen"
+          "dialog": "riverton-wohnwagen.dosentrophaeen",
+          "braucht": "slickWohnwagen",
+          "braucht_wenn": "nicht slickAbschiedGesehen"
         },
         {
           "name": "fahrrad",
           "art": "gegenstand",
-          "dialog": "riverton-schuppen.fahrrad"
+          "dialog": "riverton-schuppen.fahrrad",
+          "braucht": "albescuSchuppen",
+          "braucht_wenn": "nicht fahrradErhalten"
         },
         {
           "name": "anlegerSchild",
@@ -2612,7 +2616,8 @@
           "name": "tafelSchleuse",
           "karte": "lockport.aussen",
           "art": "gegenstand",
-          "dialog": "lockport-aussen.tafel_schleuse"
+          "dialog": "lockport-aussen.tafel_schleuse",
+          "braucht": "imogen"
         },
         {
           "name": "steg",
@@ -2638,7 +2643,8 @@
           "name": "kai",
           "karte": "lockport.aussen",
           "art": "dialog",
-          "dialog": "lockport-aussen.kai"
+          "dialog": "lockport-aussen.kai",
+          "braucht": "ruben"
         },
         {
           "name": "henriksBoot",
@@ -2693,7 +2699,9 @@
           "name": "lastkahn",
           "karte": "lockport.aussen",
           "art": "dialog",
-          "dialog": "lockport-aussen.lastkahn"
+          "dialog": "lockport-aussen.lastkahn",
+          "braucht": "ruben",
+          "braucht_wenn": "lastkahnFrei"
         },
         {
           "name": "bauernhausTuer",
@@ -3205,7 +3213,9 @@
         {
           "name": "postsack",
           "art": "gegenstand",
-          "dialog": "ironwood-museum.postsack"
+          "dialog": "ironwood-museum.postsack",
+          "braucht": "teague",
+          "braucht_wenn": "nicht saeckeFertig und nicht umschlagGeoeffnet"
         },
         {
           "name": "vitrine1858",
@@ -3220,7 +3230,9 @@
         {
           "name": "anleger",
           "art": "gegenstand",
-          "dialog": "ironwood-aussen.anleger"
+          "dialog": "ironwood-aussen.anleger",
+          "braucht": "ruben",
+          "braucht_wenn": "lastkahnFrei"
         },
         {
           "name": "pfoertnerTuer",
@@ -3807,14 +3819,16 @@
           "name": "figur.zoe.name",
           "sprite": "figuren/zoe.png",
           "dialog": "weg-ironwood-silicon.testteam_bruecke",
-          "wenn": "einladungGesehen und nicht ankunftSiliconBayGesehen"
+          "wenn": "einladungGesehen und nicht ankunftSiliconBayGesehen",
+          "nachtszene": true
         },
         {
           "kennung": "wegIronwoodSilicon.testteamBenji",
           "name": "figur.benji.name",
           "sprite": "figuren/benji.png",
           "dialog": "weg-ironwood-silicon.testteam_bruecke",
-          "wenn": "einladungGesehen und nicht ankunftSiliconBayGesehen"
+          "wenn": "einladungGesehen und nicht ankunftSiliconBayGesehen",
+          "nachtszene": true
         },
         {
           "kennung": "wegIronwoodSilicon.testteamImani",
@@ -3822,7 +3836,8 @@
           "sprite": "figuren/imani.png",
           "dialog": "weg-ironwood-silicon.testteam_bruecke",
           "wenn": "einladungGesehen und nicht ankunftSiliconBayGesehen",
-          "gegner": "wegIronwoodSilicon.testteam"
+          "gegner": "wegIronwoodSilicon.testteam",
+          "nachtszene": true
         },
         {
           "kennung": "wegIronwoodSilicon.botFrauWagner",
@@ -3902,7 +3917,8 @@
           "name": "ereignisStream",
           "karte": "wegIronwoodSilicon.glasbruecke",
           "art": "dialog",
-          "dialog": "weg-ironwood-silicon.ereignis_stream"
+          "dialog": "weg-ironwood-silicon.ereignis_stream",
+          "braucht": "kiki"
         },
         {
           "name": "kreide2",
@@ -4360,7 +4376,9 @@
           "name": "schummelgeraete",
           "karte": "siliconBay.serverraum",
           "art": "gegenstand",
-          "dialog": "silicon-bay-serverraum.schummelgeraete"
+          "dialog": "silicon-bay-serverraum.schummelgeraete",
+          "braucht": "novaServer",
+          "braucht_wenn": "nicht ohrempfaengerGefunden"
         },
         {
           "name": "hintertuer",
@@ -4689,7 +4707,9 @@
           "name": "leuchtfeuer",
           "karte": "pelikaninsel.dorf",
           "art": "dialog",
-          "dialog": "pelikaninsel.leuchtfeuer"
+          "dialog": "pelikaninsel.leuchtfeuer",
+          "braucht": "delphine",
+          "braucht_wenn": "nicht leuchtfeuerAuftrag"
         },
         {
           "name": "netze",
@@ -5514,7 +5534,9 @@
           "name": "stein",
           "karte": "wegDelacroixDesert.canyonpfad",
           "art": "gegenstand",
-          "dialog": "weg-delacroix-desert.mira_stein"
+          "dialog": "weg-delacroix-desert.mira_stein",
+          "braucht": "miraStein",
+          "braucht_wenn": "nicht miraSteinGesehen"
         },
         {
           "name": "weiterFelsbogen",
@@ -5992,21 +6014,24 @@
           "sprite": "figuren/zoe.png",
           "dialog": "weg-desert-summit.testteam_gitter",
           "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen",
-          "gegner": "wegDesertSummit.testteam"
+          "gegner": "wegDesertSummit.testteam",
+          "nachtszene": true
         },
         {
           "kennung": "wegDesertSummit.testteamBenji",
           "name": "figur.benji.name",
           "sprite": "figuren/benji.png",
           "dialog": "weg-desert-summit.testteam_gitter",
-          "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen"
+          "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen",
+          "nachtszene": true
         },
         {
           "kennung": "wegDesertSummit.testteamImani",
           "name": "figur.imani.name",
           "sprite": "figuren/imani.png",
           "dialog": "weg-desert-summit.testteam_gitter",
-          "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen"
+          "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen",
+          "nachtszene": true
         }
       ],
       "ausloeser": [
@@ -6034,7 +6059,9 @@
           "name": "fundNeonK",
           "karte": "wegDesertSummit.diner",
           "art": "gegenstand",
-          "dialog": "weg-desert-summit.fund_neon"
+          "dialog": "weg-desert-summit.fund_neon",
+          "braucht": "earl",
+          "braucht_wenn": "nicht neonGefunden"
         },
         {
           "name": "weiterBergstrasse",
@@ -6071,7 +6098,9 @@
           "name": "ereignisFunkschach",
           "karte": "wegDesertSummit.diner",
           "art": "dialog",
-          "dialog": "weg-desert-summit.ereignis_funkschach"
+          "dialog": "weg-desert-summit.ereignis_funkschach",
+          "braucht": "earl",
+          "braucht_wenn": "nicht funkschachBegonnen"
         },
         {
           "name": "kreide3",
@@ -6368,7 +6397,9 @@
           "name": "ereignisDiplom",
           "karte": "hochebene.schule",
           "art": "dialog",
-          "dialog": "hochebene.ereignis_diplom"
+          "dialog": "hochebene.ereignis_diplom",
+          "braucht": "annek",
+          "braucht_wenn": "diplomtagAufgebaut und nicht diplomFertig"
         },
         {
           "name": "seite03",
@@ -7100,13 +7131,16 @@
           "name": "ereignisGeysirblitz",
           "karte": "wegSummitCrossroads.geysirbecken",
           "art": "dialog",
-          "dialog": "weg-summit-crossroads.ereignis_geysirblitz"
+          "dialog": "weg-summit-crossroads.ereignis_geysirblitz",
+          "braucht": "bell"
         },
         {
           "name": "spurPM5",
           "karte": "wegSummitCrossroads.geysirbecken",
           "art": "gegenstand",
-          "dialog": "weg-summit-crossroads.spur_pm5"
+          "dialog": "weg-summit-crossroads.spur_pm5",
+          "braucht": "bell",
+          "braucht_wenn": "nicht spurPM5Gefunden"
         },
         {
           "name": "finchBauerD",
@@ -9499,7 +9533,9 @@
           "name": "kuerbiswaage",
           "karte": "kuerbishof.hof",
           "art": "dialog",
-          "dialog": "kuerbishof.kuerbiswaage"
+          "dialog": "kuerbishof.kuerbiswaage",
+          "braucht": "omaMiller",
+          "braucht_wenn": "nicht waageGeraten"
         }
       ]
     }

@@ -170,7 +170,7 @@ Among the books lie an old chess clock, a well-thumbed chess book and a small wo
 - nadelCedarCreek > 0 and not endeAkt1Gesehen and angesprochen: -> steg_abend
 - nadelCedarCreek > 0 and not endeAkt1Gesehen: -> ende_akt1
 - maeEingeladen and not sternennachtGesehen and not nachtImLesesaal and nadelCedarCreek == 0: -> sterne_angebot
-- not gefundenSchluessel: -> fund_schluessel
+- not gefundenSchluessel and rosaAmBach(): -> fund_schluessel
 - else: -> steg_alltag
 }
 
@@ -855,3 +855,7 @@ For me! #sprecher:ivy #stimmung:bitter
 {hierKarte == "cedarCreek.waschsalon":Rosa sits on the waiting bench in the laundromat, watching the drum turn.|Rosa is sitting on the bench by the creek, looking at the dark water.} #sprecher:erzaehler
 The fish are on a break now. So am I. #sprecher:rosa #stimmung:laechelt
 -> END
+
+// Rosa sagt beim Schlüssel, wem er gehörte; nachts und im Waschsalon ist sie nicht am Bach (Tagesablauf).
+=== function rosaAmBach() ===
+~ return (stunde >= 5 and stunde < 10) or (stunde >= 12 and stunde < 23)

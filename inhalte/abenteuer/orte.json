@@ -3245,7 +3245,9 @@
         {
           "name": "fundGlasfunke",
           "art": "gegenstand",
-          "dialog": "ironwood-museum.fund_glasfunke"
+          "dialog": "ironwood-museum.fund_glasfunke",
+          "braucht": "teague",
+          "braucht_wenn": "nicht glasfunkeGefunden"
         },
         {
           "name": "anleger",
@@ -4163,6 +4165,7 @@
           "sprite": "figuren/nova.png",
           "dialog": "silicon-bay-serverraum.schummelgeraete_nova",
           "wenn": "nicht novaVersprechen",
+          "nachtszene": true,
           "auftritt": {
             "wartet": "nicht ohrempfaengerGefunden",
             "von": "serverraumAusgang"
@@ -4399,9 +4402,7 @@
           "name": "schummelgeraete",
           "karte": "siliconBay.serverraum",
           "art": "gegenstand",
-          "dialog": "silicon-bay-serverraum.schummelgeraete",
-          "braucht": "novaServer",
-          "braucht_wenn": "nicht ohrempfaengerGefunden"
+          "dialog": "silicon-bay-serverraum.schummelgeraete"
         },
         {
           "name": "hintertuer",
@@ -7872,7 +7873,9 @@
           "name": "kanus",
           "karte": "pinewoodCamp.aussen",
           "art": "dialog",
-          "dialog": "pinewood-camp-aussen.kanus"
+          "dialog": "pinewood-camp-aussen.kanus",
+          "braucht": "dex",
+          "braucht_wenn": "ankunftCampGesehen und nicht brueckeKanuGesehen und nicht lagerfeuerGesehen"
         }
       ]
     },
@@ -8744,7 +8747,7 @@
           "name": "figur.turnierleiterin.name",
           "sprite": "figuren/turnierleiterin.png",
           "dialog": "capital-arena-halle.turnierleiterin",
-          "nachtszene": "finaleTischGesehen und nicht finaleBesprochen"
+          "nachtszene": "nicht arenaGesehen oder (finaleTischGesehen und nicht finaleBesprochen)"
         },
         {
           "kennung": "capitalArena.linTreppe",
@@ -8758,6 +8761,7 @@
         },
         {
           "kennung": "capitalArena.lin",
+          "nachtszene": "nicht arenaGesehen",
           "name": "figur.lin.name",
           "sprite": "figuren/lin.png",
           "dialog": "capital-arena-halle.lin"
@@ -8801,6 +8805,7 @@
         },
         {
           "kennung": "capitalArena.nova",
+          "nachtszene": "nicht arenaGesehen",
           "name": "figur.nova.name",
           "sprite": "figuren/nova.png",
           "dialog": "capital-arena-halle.nova",
@@ -9209,8 +9214,7 @@
           "karte": "capitalArena.ubahnhof",
           "art": "dialog",
           "dialog": "capital-arena-ubahnhof.ereignis_kreidenacht",
-          "braucht": "mo",
-          "braucht_wenn": "nicht kreidenachtErledigt"
+          "braucht": "mo"
         },
         {
           "name": "fahnen",

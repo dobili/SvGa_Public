@@ -25,6 +25,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+VAR stunde = 12
 VAR begleiter = ""
 VAR endeAkt1Gesehen = false
 VAR ankunftRivertonGesehen = false
@@ -595,7 +596,7 @@ The ferrymen played on the stone while they waited. With pebbles – light ones 
 
 === faehrstein_spaeter ===
 The stone with the carved board. You feel the lines more than you see them. #sprecher:erzaehler
-{nadelCedarCreek == 0: Nothing again. The fish know when I'm coming. #sprecher:silas #stimmung:laechelt}
+{nadelCedarCreek == 0 and stunde >= 6 and stunde < 22: Nothing again. The fish know when I'm coming. #sprecher:silas #stimmung:laechelt}
 -> END
 
 // ---------------------------------------------------------------- Tessa, die Joggerin

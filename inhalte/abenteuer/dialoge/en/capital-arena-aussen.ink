@@ -17,6 +17,7 @@ EXTERNAL reise(karte, ausloeser)
 
 // Nur beim ersten Mal erzählt, danach bleiben Juno und Mama ohne Zeile, die den Spieler anhält
 // (Hauptchat, 22.12.2026).
+VAR stunde = 12
 VAR halleBleibenErzaehlt = false
 VAR abeGetroffen = false
 VAR ausgangGhostTownFernpartie = ""
@@ -118,6 +119,9 @@ The path leads back to the lighthouse and on to Ghost Town. #sprecher:erzaehler
 
 === arena_ankunft ===
 ~ arenaGesehen = true
+// Wer nachts zur Halle geht, wartet bis zum Morgen; Dr. Lin, Nova und die Turnierleiterin sind dann
+// schon da (nachtszene in orte.json, S2, 23.12.2026).
+{stunde >= 21 or stunde < 7: The doors are still locked. You sit down on the steps and wait until someone unlocks them from inside. #sprecher:erzaehler #uhr:morgen #licht:tag}
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 21): Keine Tribünen im Kreis und keine Wandbildschirme am Eingang; Kamera zur Bühne mit Tribünen, Scheinwerfern und Bildschirmen, dann zurück.
 Inside the tournament hall it is cool and echoing. The stage up front, stands on both sides, spotlights, tables in long rows. #sprecher:erzaehler #musik:aus #schwenk:ca12BuehneTief
 Above the stands, screens show games nobody is playing. #sprecher:erzaehler

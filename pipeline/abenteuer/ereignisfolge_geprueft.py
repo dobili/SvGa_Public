@@ -12,6 +12,12 @@ _AUFTRITT = (
     " (regeln/auftritt.ts)."
 )
 
+# Odette (23.12.2026): Ihre Bedingungen am Flohmarkt und am See schließen sich aus (odette.test.ts).
+ODETTE = (
+    "Odette bleibt stehen: odetteGetroffen und odetteAmSee ändern zusammen nichts daran, wo sie steht "
+    "(orte.json, app/src/abenteuer/regeln/odette.test.ts)."
+)
+
 GEPRUEFT: dict[str, str] = {
     # 13.12.2026 (S1, Befund des Autors Erinnerung London): Kieseritzky läuft mit #gehe zur Südtür.
     "vor_dem_sprung_figur:londonTelegrafGesehen:erinnerung-london.rueckkehr_telegraf@erinnerungLondon.kaffeehaus": (  # noqa: E501
@@ -220,5 +226,14 @@ GEPRUEFT: dict[str, str] = {
         "Die App baut Karte und Figuren erst am Ende des Gesprächs um (useDialogende.ts); dieses "
         "endet mit Szenenbild oder reise, der Wechsel ist auf dieser Karte nie zu sehen "
         "(Nachtzug)"
+    ),
+    "unter_den_fuessen_figur:odetteGetroffen:weg-ghost-capital.odette_erstes@wegGhostCapital.leuchtturm": ODETTE,
+    "unter_den_fuessen_figur:odetteAmSee:weg-ghost-capital.odette_erstes@wegGhostCapital.leuchtturm": ODETTE,
+    "unter_den_fuessen_figur:odetteGetroffen:weg-maple-cedar.ereignis_flohmarkt@wegMapleCedar.landstrasse": (
+        ODETTE
+    ),
+    "unter_den_fuessen_figur:flohmarktKarteErhalten:weg-maple-cedar.flohmarkt_karte@wegMapleCedar.landstrasse": (
+        "In Akt 1 bleibt sie; danach geht sie nach der Übergabe sichtbar durch den nächsten Übergang "
+        "hinaus (regeln/auftritt.ts), weiter zum Seeufer"
     ),
 }

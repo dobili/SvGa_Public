@@ -25,6 +25,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+VAR stunde = 12
 VAR begleiter = ""
 VAR endeAkt1Gesehen = false
 VAR ankunftRivertonGesehen = false
@@ -598,7 +599,7 @@ Die Fährleute haben auf dem Stein gespielt, während sie warteten. Mit Kieseln 
 
 === faehrstein_spaeter ===
 Der Stein mit dem eingeritzten Brett. Man fühlt die Linien eher, als man sie sieht. #sprecher:erzaehler
-{nadelCedarCreek == 0: Wieder nichts. Die Fische wissen, wann ich komme. #sprecher:silas #stimmung:laechelt}
+{nadelCedarCreek == 0 and stunde >= 6 and stunde < 22: Wieder nichts. Die Fische wissen, wann ich komme. #sprecher:silas #stimmung:laechelt}
 -> END
 
 // ---------------------------------------------------------------- Tessa, die Joggerin

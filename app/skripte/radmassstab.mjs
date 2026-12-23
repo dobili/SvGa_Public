@@ -4,8 +4,10 @@
  *
  * Warum: PixelLab hat Fahren, Stehen auf dem Rad und Aufsteigen einzeln gezeichnet; beim Helden
  * sind Fahren und Stehen in längeren Proportionen geraten (Scheitel 43 statt 35 Pixel über dem
- * Boden, Rad 39 statt 28 Pixel breit). pipeline/abenteuer/radhoehen.py misst das und schreibt je
- * Figur, Zustand und Richtung einen Faktor nach figurhoehen.json (Feld `rad`, nur verkleinern).
+ * Boden, Rad 39 statt 28 Pixel breit). Seit 23.12.2026 sind sie im Maßstab des Stehenden neu gezeichnet,
+ * und kein Faktor ist gesetzt. Das Werkzeug bleibt für neue Lieferungen: pipeline/abenteuer/
+ * radhoehen.py misst die Kopfbreite und schreibt je Figur, Zustand und Richtung einen Faktor nach
+ * figurhoehen.json (Feld `rad`, nur verkleinern).
  * Hier verkleinert der Paketbau (figurrad.mjs) die Rohbilder damit, bevor er sie auf die Fußlinie
  * setzt; die App bleibt unverändert.
  * Verfahren: Flächenmittel (jedes Zielpixel mittelt die Quellpixel, die es überdeckt, Farben mit

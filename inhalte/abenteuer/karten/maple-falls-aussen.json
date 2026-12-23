@@ -14213,7 +14213,7 @@
     },
     {
      "id": 248,
-     "name": "mf12FahrradKopfueber",
+     "name": "mf23RadKleinKopfueber",
      "type": "moebel",
      "x": 470,
      "y": 384,
@@ -14241,7 +14241,7 @@
     },
     {
      "id": 249,
-     "name": "mf12FahrradSteht",
+     "name": "mf23RadKleinSteht",
      "type": "moebel",
      "x": 418,
      "y": 384,

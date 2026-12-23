@@ -106,7 +106,7 @@ VAR remisHerausfordererWgmTanaka = 0
 
 === bot_gm_novak_erst ===
 ~ getroffenBotGmNovak = true
-Ein alter Herr in Strickjacke hält die Hände auf dem Rücken und denkt in ganzen Feldzügen. #sprecher:erzaehler
+Ein alter Herr im dunklen Sakko hält die Hände auf dem Rücken und denkt in ganzen Feldzügen. #sprecher:erzaehler
 Novak. Turnierspieler, vor langer Zeit. Jetzt Turnierspieler im Ruhestand, was immer das heißt. #sprecher:botGmNovak #stimmung:laechelt
 Ich spiele keine Züge, ich spiele Pläne. Jede Figur bekommt ihr bestes Feld, eine nach der anderen. Wer mich schlagen will, muss den Plan früh stören. #sprecher:botGmNovak #stimmung:laechelt
 Gelernt habe ich das gegen Berglund. Als Jungen haben wir jede Woche gespielt, und meistens habe ich gewonnen. Dann ist er mir davongezogen, bis zum Großmeister. Jetzt wohnt er irgendwo im Sumpf und schreibt mir keine Karten. #sprecher:botGmNovak #stimmung:laechelt
@@ -792,9 +792,9 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_wgm_tanaka_erst ===
 ~ getroffenBotWgmTanaka = true
-Eine Frau mit Kreide an den Händen schaut an einer Hauswand hinauf, als suchte sie eine Linie. #sprecher:erzaehler
+Eine Frau mit Kreide an den Händen schaut nach oben, als suchte sie eine Linie zum Klettern. #sprecher:erzaehler
 Tanaka. Ich klettere, und ich opfere. Beides fühlt sich gleich an: ein Griff ins Leere, und dann hält es doch. #sprecher:botWgmTanaka #stimmung:laechelt
-Ich bin zum Klettern an der Küste. Heute ist Ruhetag, da schaue ich mir die Altstadt an. #sprecher:botWgmTanaka #stimmung:laechelt
+Ich bin zum Klettern an der Küste. Heute ist Ruhetag, da schaue ich mir die Stadt an. #sprecher:botWgmTanaka #stimmung:laechelt
 Am Brett gebe ich Figuren her, damit die Stellung aufreißt. Meistens ist es korrekt. #sprecher:botWgmTanaka #stimmung:laechelt
 Und wenn nicht, habe ich es schon berechnet, bevor du es ausnutzen kannst. #sprecher:botWgmTanaka #stimmung:laechelt
 -> bot_wgm_tanaka_rat ->

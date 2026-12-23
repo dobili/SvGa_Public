@@ -229,7 +229,7 @@ VAR nadelSummitCity = 0
     -> runde3_spielen
 }
 ~ novaHandGesehen = true
-She's already sitting there, her hair tied back so you can see both ears. You're meant to notice. #sprecher:erzaehler #gehe:held>7,13;turnierleiterin>8,14
+She's already sitting there, tucking her hair behind her ears with both hands. There's nothing in either ear, and you're meant to notice. #sprecher:erzaehler #gehe:held>7,13;turnierleiterin>8,14
 Next to the clock lies something small and skin-colored, out in the open where everyone can see it. The tournament director is holding a detector. #sprecher:erzaehler #stelle:held>7,13>sitzt:rechts
 Nova shakes your hand. Hers is trembling so hard you feel it up to your elbow. #sprecher:erzaehler
 I haven't played a tournament game on my own in two years. I don't know how to start. #sprecher:nova #stimmung:nachdenklich
@@ -318,7 +318,6 @@ Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachde
 White jacket, the logo on the sleeve. He's one of them. He won all four, none of them longer than an hour. #sprecher:juno #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Kade war nicht im Bild.
 At table two a boy in white is putting away his pieces. He holds his head perfectly straight. #sprecher:erzaehler #schwenk:kade
-His hair falls over his ears. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Die Aussage (Szene 105)
@@ -401,7 +400,7 @@ Then Big Joe, down by the stands, with hands like shovels. #sprecher:erzaehler #
 // Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026; seit 18.12.2026 ca28TribueneJubel im Figurenmaß (B13).
 ~ publikumSteht = true
 // Browserprobe (23.12.2026): Möbel mit Bedingung schalten erst nach dem Gespräch um; das Bild zeigt es sofort.
-In the stands, eight clubs are on their feet. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2 #szenenbild:arenaAchtClubsStehen
+In the stands, eight clubs are on their feet. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2 #szenenbild:arenaAchtClubsStehenPullover
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
 The tournament director clears her throat. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,16>nebenbei;victor>16,7>nebenbei;nova>10,13>nebenbei #szenenbild:aus
 The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #stimmung:neutral
@@ -615,7 +614,7 @@ A gong sounds from the hall. Your hands aren't shaking anymore. #sprecher:erzaeh
 - else:
     ~ finaleTischGesehen = true
     The final isn't until tonight. Come on, I'll show you the city until then. #sprecher:nova #stimmung:laechelt #gehe:nova>held
-    Until evening Nova shows you the city. In the lobby of the players' hotel hang chandeliers and chess pictures without writing. #sprecher:erzaehler #szenenbild:brueckeNovaHotel #uhr:11
+    Until evening Nova shows you the city. In the lobby of the players' hotel hang chandeliers and chess pictures without writing. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover #uhr:11
     By the river you lean on the railing, an old stone bridge before you in the low sun. Nova tells you how her father brought the device home for the first time. #sprecher:erzaehler #szenenbild:brueckeNovaFluss #uhr:18
     In the evening a single table with a wooden board stands on the stage, under a spotlight. #sprecher:erzaehler #musik:aus #uhr:abend #gehe:held>13,7 #szenenbild:aus
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 54): Die Turnierleiterin stand unten vor der Bühne; sie kommt jetzt mit {rivale} herauf.

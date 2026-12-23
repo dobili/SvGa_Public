@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "erklaerung": "Was Porträt und Spielfigur einer Person zeigen (Dateiname des Bildes als Kennung). beschreibung: Vorlage für neue Texte. passt: Merkmale, die der Text nennen darf, weil das Bild sie zeigt. traegt: Dinge, die im Bild fehlen dürfen. Nur eintragen, wer beide Bilder angesehen hat. Prüfung: pipeline/abenteuer/aussehen.py.",
+  "personen": {
+    "abe": {
+      "beschreibung": "dunkle Wollmütze, weißer Vollbart, dunkelblaue Jacke, gelbe Hose, Fernrohr gesenkt in der Hand",
+      "passt": ["bart", "fernrohr", "hose", "jacke", "muetze"]
+    },
+    "ada": {
+      "beschreibung": "rotbraunes Haar, hochgesteckt, grüne Weste, rotes Karohemd, Korb mit Äpfeln",
+      "passt": ["haar", "hemd", "weste"],
+      "traegt": ["stiefel"]
+    },
+    "albescu": {
+      "beschreibung": "kurzes schwarzes Haar mit grauen Strähnen, blaues Arbeitshemd mit Farbflecken",
+      "passt": ["haar", "hemd"]
+    },
+    "ambrose": {
+      "beschreibung": "dunkles lockiges Haar, langer schwarzer Rock mit hohem Kragen, weinrote Weste",
+      "passt": ["haar", "rock", "weste"]
+    },
+    "annek": {
+      "beschreibung": "schwarzer Pferdeschwanz, dunkelblaue Trainingsjacke",
+      "passt": ["jacke"]
+    },
+    "arceneaux": {
+      "beschreibung": "buntes Kopftuch, bunte Schürze, Tablett mit Gebäck",
+      "passt": ["kopftuch", "schuerze"]
+    },
+    "bell": {
+      "beschreibung": "breiter brauner Rangerhut, graue Locken, helle Uniform",
+      "passt": ["hut", "locken", "uniform"]
+    },
+    "benji": {
+      "beschreibung": "rotes Haar, helle Kapuzenjacke",
+      "passt": ["haar", "jacke"]
+    },
+    "big-joe": {
+      "beschreibung": "Glatze, grauer Vollbart, orange Warnweste über brauner Jacke",
+      "passt": ["bart", "glatze", "jacke", "weste"],
+      "traegt": ["stiefel"]
+    },
+    "boateng": {
+      "beschreibung": "graue Schiebermütze, grauer Bart, weißes Hemd; die Figur trägt einen Wäschekorb",
+      "passt": ["bart", "hemd", "muetze"],
+      "traegt": ["brille"]
+    },
+    "bot-amaya": {
+      "beschreibung": "langes offenes rotes Haar, lila Oberteil",
+      "passt": ["haar", "straehne"]
+    },
+    "bot-arjun": {
+      "beschreibung": "brauner Dutt, große Brille, grünes Karohemd",
+      "passt": ["brille", "dutt", "hemd"]
+    },
+    "bot-bodo": {
+      "beschreibung": "kurzes schwarzes Haar, gelbes T-Shirt, Jeans",
+      "passt": ["haar", "hemd"]
+    },
+    "bot-clara": {
+      "beschreibung": "ältere Frau, langes weißes Haar, rosa Bluse, lila Rock",
+      "passt": ["bluse", "haar", "rock"]
+    },
+    "bot-david": {
+      "beschreibung": "blondes Haar, lila Pullover, hellblaue Hose; nur die Figur trägt einen Hut",
+      "passt": ["haar", "hose", "pullover"]
+    },
+    "bot-derya": {
+      "beschreibung": "braunes Haar mit Pony, lila Kapuzenpulli",
+      "passt": ["haar", "kapuze", "pullover"]
+    },
+    "bot-doktor-falk": {
+      "beschreibung": "weißes Haar, weißer Bart, graue Jacke, rosa Hemd",
+      "passt": ["bart", "haar", "hemd", "jacke"]
+    },
+    "bot-erik": {
+      "beschreibung": "oranger Dutt, Brille, grünes T-Shirt, Jeans",
+      "passt": ["brille", "dutt", "hemd"]
+    },
+    "bot-fiona": {
+      "beschreibung": "zwei rote Zöpfe, grünes Karohemd, Jeans mit Trägern",
+      "passt": ["hemd", "rock", "zoepfe"]
+    },
+    "bot-fm-duarte": {
+      "beschreibung": "kurzes schwarzes Haar, kurzer Bart, lila Pullover, dunkle Hose",
+      "passt": ["bart", "haar", "hose", "pullover"]
+    },
+    "bot-frau-albrecht": {
+      "beschreibung": "offenes weißes Haar, dunkelrote Bluse, dunkler Rock",
+      "passt": ["bluse", "haar", "rock"]
+    },
+    "bot-frau-hoffmann": {
+      "beschreibung": "langes offenes braunes Haar, lila Bluse, dunkle Hose",
+      "passt": ["bluse", "haar", "hose"]
+    },
+    "bot-frau-prof-reich": {
+      "beschreibung": "grauer Dutt, Brille, grüne Jacke",
+      "passt": ["brille", "dutt", "jacke"]
+    },
+    "bot-frau-romero": {
+      "beschreibung": "heller Dutt mit rosa Haarband, rosa Oberteil, grauer Rock",
+      "passt": ["dutt", "rock"]
+    },
+    "bot-frau-sommer": {
+      "beschreibung": "graues Haar, Brille, blaue Bluse, dunkle Hose",
+      "passt": ["bluse", "brille", "haar", "hose"]
+    },
+    "bot-gm-berglund": {
+      "beschreibung": "weißes Haar, dunkle Brille, dunkles Sakko, rosa Hemd",
+      "passt": ["brille", "haar", "hemd"]
+    },
+    "bot-gm-ivanova": {
+      "beschreibung": "langes offenes blondes Haar, dunkler Blazer, gelbe Bluse; nur die Figur trägt einen Hut",
+      "passt": ["bluse", "haar"]
+    },
+    "bot-gm-novak": {
+      "beschreibung": "Halbglatze, weißer Schnurrbart, dunkles Sakko, rosa Hemd",
+      "passt": ["bart", "hemd"]
+    },
+    "bot-gm-okoro": {
+      "beschreibung": "braune Halbglatze, Brille, Schnurrbart, braunes Sakko, gelbes Hemd",
+      "passt": ["bart", "brille", "hemd"]
+    },
+    "bot-herr-hartmann": {
+      "beschreibung": "Glatze, Brille, weißer Bart, grüner Pullover",
+      "passt": ["bart", "brille", "glatze", "pullover"]
+    },
+    "bot-herr-lorenz": {
+      "beschreibung": "Glatze, weißer Vollbart, grünes Karohemd, braune Hose",
+      "passt": ["bart", "glatze", "hemd", "hose"],
+      "traegt": ["stiefel"]
+    },
+    "bot-herr-vogel": {
+      "beschreibung": "weißes Haar, weißer Schnurrbart, blaugrünes Hemd, helle Hose",
+      "passt": ["bart", "haar", "hemd", "hose"],
+      "traegt": ["fernglas"]
+    },
+    "bot-herr-wolff": {
+      "beschreibung": "Glatze, weißer Vollbart, Brille, grüner Pullover",
+      "passt": ["bart", "brille", "glatze", "pullover"]
+    },
+    "bot-herr-yilmaz": {
+      "beschreibung": "schwarzes Haar, Schnurrbart, grünes Karohemd",
+      "passt": ["bart", "haar", "hemd"]
+    },
+    "bot-holger": {
+      "beschreibung": "schwarzes Haar, schwarzer Vollbart, gelbes Hemd, Jeans",
+      "passt": ["bart", "haar", "hemd", "hose"]
+    },
+    "bot-igor": {
+      "beschreibung": "blondes Haar, türkises Hemd; nur die Figur trägt einen Hut",
+      "passt": ["haar", "hemd"]
+    },
+    "bot-im-kraft": {
+      "beschreibung": "rotes Haar, Brille, rotes Karohemd",
+      "passt": ["brille", "haar", "hemd"]
+    },
+    "bot-katrin": {
+      "beschreibung": "schulterlanges braunes Haar, grünes Karohemd, Jeans",
+      "passt": ["haar", "hemd"]
+    },
+    "bot-kiki": {
+      "beschreibung": "blonder Pagenkopf, rosa Oberteil, bunter Rock",
+      "passt": ["haar", "rock"]
+    },
+    "bot-lars": {
+      "beschreibung": "braunes Haar im Nacken gebunden, blaue Arbeitsjacke",
+      "passt": ["haar", "jacke"]
+    },
+    "bot-mats": {
+      "beschreibung": "orange Kappe, gelbes T-Shirt",
+      "passt": ["hemd", "muetze"]
+    },
+    "bot-melek": {
+      "beschreibung": "lange schwarze Locken, rotes Haarband, Brille, rotes Oberteil",
+      "passt": ["brille", "locken"],
+      "traegt": ["helm"]
+    },
+    "bot-nele": {
+      "beschreibung": "langes lockiges blondes Haar, rosa Oberteil, dunkle Hose",
+      "passt": ["haar", "hose", "locken"]
+    },
+    "bot-oma-ilse": {
+      "beschreibung": "weißer Dutt mit rosa Haarband, Brille, rosa Strickjacke",
+      "passt": ["brille", "dutt", "strickjacke"],
+      "traegt": ["kette"]
+    },
+    "bot-onkel-bernd": {
+      "beschreibung": "Glatze, grauer Bart, einfarbig gelbes Hemd, dunkle Hose",
+      "passt": ["bart", "glatze", "hemd", "hose"]
+    },
+    "bot-onkel-otto": {
+      "beschreibung": "goldbrauner Strohhut mit rotem Band, weißer Bart, graues Haar an den Schläfen, hellgrünes Hemd",
+      "passt": ["bart", "haar", "hemd", "hut"]
+    },
+    "bot-opa-heinz": {
+      "beschreibung": "Halbglatze, weißer Bart, grüne Jacke, helles Hemd",
+      "passt": ["bart", "hemd", "jacke"],
+      "traegt": ["brille"]
+    },
+    "bot-opa-walter": {
+      "beschreibung": "Glatze, weißer Vollbart, Brille, gelbes Hemd",
+      "passt": ["bart", "brille", "glatze", "hemd"]
+    },
+    "bot-philipp": {
+      "beschreibung": "rotblondes Haar mit kleinem Pferdeschwanz, grünes Hemd, helle Hose",
+      "passt": ["haar", "hemd", "hose"]
+    },
+    "bot-tante-hilde": {
+      "beschreibung": "offenes weißes Haar, gelb-weiß kariertes Kleid mit weißem Kragen",
+      "passt": ["haar", "kleid"]
+    },
+    "bot-trainer-maier": {
+      "beschreibung": "kurzes rotbraunes Haar, rote Trainingsjacke; die Figur trägt etwas Gelbes um den Hals",
+      "passt": ["haar", "jacke", "pfeife"]
+    },
+    "bot-wim-okafor": {
+      "beschreibung": "kurzes schwarzes Haar, rotes Karohemd, dunkle Hose",
+      "passt": ["haar", "hemd", "hose"]
+    },
+    "calloway": {
+      "beschreibung": "graue Locken, Brille, lila Strickjacke",
+      "passt": ["brille", "locken", "strickjacke"]
+    },
+    "coach-delgado": {
+      "beschreibung": "langer schwarzer Pferdeschwanz, rot-weiße Trainingsjacke",
+      "passt": ["jacke"],
+      "traegt": ["pfeife"]
+    },
+    "delphine": {
+      "beschreibung": "graue Locken, orange Latzhose aus Ölzeug, grüne Stiefel, Korb",
+      "passt": ["latzhose", "locken", "oelzeug", "stiefel"]
+    },
+    "dex": {
+      "beschreibung": "schwarzes Haar, Schutzbrille auf der Stirn, olivgrüne Weste",
+      "passt": ["haar", "schutzbrille", "weste"]
+    },
+    "dime": {
+      "beschreibung": "graue Schiebermütze, kurzer Bart, olivgrüne Jacke",
+      "passt": ["bart", "jacke", "muetze"]
+    },
+    "dolores": {
+      "beschreibung": "schwarzes Haar, lila Weste, weiße Bluse, goldene Ohrringe",
+      "passt": ["bluse", "haar", "weste"]
+    },
+    "dot": {
+      "beschreibung": "graues Haar mit rosa Lockenwicklern, Brille, türkiser Morgenmantel; die Figur trägt eine helle Schürze",
+      "passt": ["brille", "haar", "lockenwickler", "schuerze"]
+    },
+    "dunmore": {
+      "beschreibung": "graue Locken, grauer Bart, grünes Karohemd, braune Schürze",
+      "passt": ["bart", "hemd", "locken", "schuerze"]
+    },
+    "earl": {
+      "beschreibung": "rote Kappe, grauer Bart, braune Jacke",
+      "passt": ["bart", "jacke", "muetze"]
+    },
+    "edna": {
+      "beschreibung": "graue Locken, Brille, braune Jacke",
+      "passt": ["brille", "jacke", "locken"]
+    },
+    "elias": {
+      "beschreibung": "graues Haar, grauer Bart, grüne Uniformjacke",
+      "passt": ["bart", "haar", "uniform"]
+    },
+    "emmett-bramwell": {
+      "beschreibung": "graue Schiebermütze, weißer Schnurrbart, braune Weste",
+      "passt": ["bart", "muetze", "weste"]
+    },
+    "ezra": {
+      "beschreibung": "braune Locken, oranges Shirt, blaues Band um den Hals, Gitarre",
+      "passt": ["locken"],
+      "traegt": ["pfeife"]
+    },
+    "fenwick": {
+      "beschreibung": "langes graues Haar, rote Jacke, großer Rucksack, Stock",
+      "passt": ["haar", "jacke", "rucksack"]
+    },
+    "graham-hale": {
+      "beschreibung": "graues Haar, Brille, dunkler Anzug, Telefon am Ohr",
+      "passt": ["brille", "haar"],
+      "traegt": ["krawatte"]
+    },
+    "guidry": {
+      "beschreibung": "braunes Haar, helles Hemd, grüne Latzhose, Schaufel",
+      "passt": ["haar", "hemd", "latzhose"],
+      "traegt": ["stiefel"]
+    },
+    "haraldsen": {
+      "beschreibung": "Wollmütze mit Bommel, weißer Vollbart, Norwegerpullover",
+      "passt": ["bart", "muetze", "pullover"],
+      "traegt": ["hose"]
+    },
+    "harlan": {
+      "beschreibung": "Glatze mit weißem Haarkranz, dicke runde Brille, grüne Weste",
+      "passt": ["brille", "glatze", "weste"]
+    },
+    "hector": {
+      "beschreibung": "schwarzes Haar, Schnurrbart, hellblaues Hemd, weiße Schürze",
+      "passt": ["bart", "haar", "hemd", "schuerze"]
+    },
+    "henri": {
+      "beschreibung": "kurzes graues Haar, Schnurrbart, helles Hemd, braune Lederschürze",
+      "passt": ["bart", "haar", "hemd", "schuerze"]
+    },
+    "hollis": {
+      "beschreibung": "breiter grüner Rangerhut, rotes Haar, grüne Uniform",
+      "passt": ["haar", "hut", "uniform"],
+      "traegt": ["stiefel"]
+    },
+    "holloway": {
+      "beschreibung": "graues Haar, violette Sonnenschild-Mütze, violette Jacke",
+      "passt": ["haar", "jacke", "muetze"]
+    },
+    "ines-harrow": {
+      "beschreibung": "brauner Dutt, dunkelblaue Uniform; nur die Figur trägt eine Schaffnermütze",
+      "passt": ["dutt", "jacke", "muetze", "uniform"]
+    },
+    "imogen": {
+      "beschreibung": "kurzes rotes Haar, dunkelblaue Arbeitsjacke; nur das Porträt zeigt die Schlüssel, nur die Figur eine Brille",
+      "passt": ["haar", "jacke"],
+      "traegt": ["stiefel"]
+    },
+    "joss": {
+      "beschreibung": "schwarzes Haar, kurzer Bart, blaues Arbeitshemd",
+      "passt": ["bart", "haar", "hemd"],
+      "traegt": ["stiefel"]
+    },
+    "juno": {
+      "beschreibung": "dunkles Haar mit einem Zopf an der Seite, gelbe Jacke, gestreiftes Shirt, Sommersprossen",
+      "passt": ["haar", "jacke", "zopf"],
+      "traegt": ["rucksack"]
+    },
+    "kapitaen": {
+      "beschreibung": "weiße Kapitänsmütze, weißer Vollbart, dunkelblaue Jacke",
+      "passt": ["bart", "jacke", "muetze"]
+    },
+    "kellner-london": {
+      "beschreibung": "dunkles Haar, schwarze Weste, Fliege, weiße Schürze, Tablett",
+      "passt": ["haar", "schuerze", "weste"]
+    },
+    "kettering": {
+      "beschreibung": "graues Haar ohne Mütze, grauer Schnurrbart, hellblaues Hemd, dunkle Krawatte",
+      "passt": ["bart", "haar", "hemd", "krawatte"]
+    },
+    "kip": {
+      "beschreibung": "kurzes blondes Haar, Sonnenbrille auf der Stirn, weiß-rote Trainingsjacke",
+      "passt": ["haar", "jacke", "sonnenbrille"]
+    },
+    "kira": {
+      "beschreibung": "langes schwarzes Haar, Jeansjacke, rotes Shirt",
+      "passt": ["haar", "jacke"]
+    },
+    "kit": {
+      "beschreibung": "rote Wollmütze, kurzes schwarzes Haar, orange Jacke",
+      "passt": ["haar", "jacke", "muetze"]
+    },
+    "lily": {
+      "beschreibung": "zwei rote Zöpfe, gelbe Latzhose",
+      "passt": ["latzhose", "zoepfe"]
+    },
+    "lin": {
+      "beschreibung": "kurzes graues Haar, Brille auf der Stirn, weißer Kittel",
+      "passt": ["brille", "haar", "mantel"]
+    },
+    "lou": {
+      "beschreibung": "wildes braunes Haar mit Muscheln, türkises Shirt",
+      "passt": ["haar"]
+    },
+    "mae": {
+      "beschreibung": "weißes glattes Haar mit Sternspange, runde Brille, dunkelblauer Pullover",
+      "passt": ["brille", "haar", "pullover"],
+      "traegt": ["fernrohr"]
+    },
+    "marisol": {
+      "beschreibung": "rotes Kopftuch, dunkler Zopf, türkises Shirt, Rucksack",
+      "passt": ["kopftuch", "rucksack", "zopf"],
+      "traegt": ["stiefel"]
+    },
+    "mira": {
+      "beschreibung": "dunkles Haar mit einem geflochtenen Zopf, rotes Halstuch, grünes Shirt",
+      "passt": ["haar", "zopf"]
+    },
+    "mutter": {
+      "beschreibung": "braunes schulterlanges Haar, hellbraune Strickjacke oder Mantel, grünes Shirt",
+      "passt": ["haar", "jacke", "mantel", "strickjacke"],
+      "traegt": ["rucksack", "stiefel"]
+    },
+    "nita-vell": {
+      "beschreibung": "graues Haar, grüne Fleecejacke; nur die Figur trägt eine Brille",
+      "passt": ["brille", "haar", "jacke"]
+    },
+    "nova": {
+      "beschreibung": "glattes schwarzes Haar, weiße Jacke",
+      "passt": ["haar", "jacke"]
+    },
+    "odile": {
+      "beschreibung": "weißer Dutt, weiße Jacke, dunkelblaues Kleid",
+      "passt": ["dutt", "haar", "jacke", "kleid"]
+    },
+    "okafor": {
+      "beschreibung": "graues krauses Haar, Brille, blaugraue Strickjacke, blaues Kleid",
+      "passt": ["brille", "haar", "kleid", "strickjacke"]
+    },
+    "okoro": {
+      "beschreibung": "weißes Haar, Brille auf der Nase, weißer Bart, braunes Sakko, Fliege",
+      "passt": ["bart", "brille", "haar"]
+    },
+    "old-pete": {
+      "beschreibung": "graue Wollmütze, weißer Bart, heller Rollkragenpullover",
+      "passt": ["bart", "muetze", "pullover"]
+    },
+    "owen": {
+      "beschreibung": "braunes Haar, rotes T-Shirt mit Stern",
+      "passt": ["haar", "helm", "hemd"]
+    },
+    "pip": {
+      "beschreibung": "braunes Haar, grüne Rangermütze (Porträt: Kappe, Figur: breiter Hut), Latzhose",
+      "passt": ["haar", "latzhose", "muetze"]
+    },
+    "priya": {
+      "beschreibung": "weißer Bauhelm, dunkler Zopf, grüne Jacke, Papier in der Hand",
+      "passt": ["helm", "jacke", "zopf"]
+    },
+    "pruitt": {
+      "beschreibung": "brauner Hut mit breiter Krempe (kein Stroh), weißer Bart, braune Lederweste, blaues Hemd",
+      "passt": ["bart", "hemd", "hut", "weste"]
+    },
+    "rae": {
+      "beschreibung": "schwarzes Haar mit pinkem Pferdeschwanz, olivgrüne Bomberjacke, Kaugummiblase",
+      "passt": ["haar", "jacke"]
+    },
+    "rafe-vell": {
+      "beschreibung": "kurzes schwarzes Haar, grauer Kapuzenpulli, Kopfhörer um den Hals",
+      "passt": ["haar", "kapuze"]
+    },
+    "ray": {
+      "beschreibung": "brauner Filzhut, weißer Schnurrbart, heller Mantel",
+      "passt": ["bart", "hut", "mantel"]
+    },
+    "ray-castillo": {
+      "beschreibung": "rote Kappe, kurzer Bart, dunkle Weste mit orangem Kragen, Becher",
+      "passt": ["bart", "muetze", "weste"],
+      "traegt": ["fernglas"]
+    },
+    "rosa": {
+      "beschreibung": "Strohhut, grauer Zopf, Anglerweste, blaues Karohemd",
+      "passt": ["hemd", "strohhut", "weste", "zopf"]
+    },
+    "rosie": {
+      "beschreibung": "schwarze Locken mit rotem Tuch, goldene Ohrringe, rote Schürze",
+      "passt": ["locken", "schuerze"]
+    },
+    "rosalind": {
+      "beschreibung": "graues Haar, Brille, dunkle Strickjacke; nur das Porträt zeigt Dutt und Fernglas",
+      "passt": ["brille", "haar", "jacke"],
+      "traegt": ["fernglas"]
+    },
+    "ruben": {
+      "beschreibung": "blaue Schiffermütze, grauer Bart, dunkelblauer Pullover",
+      "passt": ["bart", "muetze", "pullover"]
+    },
+    "schaffner": {
+      "beschreibung": "graues Haar, dunkelblaue Schaffnermütze, dunkelblaue Uniform",
+      "passt": ["haar", "muetze", "uniform"]
+    },
+    "schiffskoch": {
+      "beschreibung": "hohe weiße Kochmütze, schwarzer Schnurrbart, weiße Kochjacke",
+      "passt": ["bart", "jacke", "muetze"],
+      "traegt": ["schuerze"]
+    },
+    "slick": {
+      "beschreibung": "rote Kappe verkehrt herum, gelb-schwarze Jacke",
+      "passt": ["jacke", "muetze"],
+      "traegt": ["rucksack"]
+    },
+    "teague": {
+      "beschreibung": "Glatze mit weißem Haarkranz, Brille, Schnurrbart, graue Weste",
+      "passt": ["bart", "brille", "glatze", "weste"]
+    },
+    "theron": {
+      "beschreibung": "Fliegerbrille auf der Stirn, Kopfhörer, blondes Haar, grüne Weste",
+      "passt": ["haar", "weste"]
+    },
+    "tilly": {
+      "beschreibung": "rote Mütze, zwei braune Zöpfe, gelbe Regenjacke, grüne Gummistiefel",
+      "passt": ["jacke", "muetze", "stiefel", "zoepfe"]
+    },
+    "trey": {
+      "beschreibung": "rote Kappe, Sonnenbrille, weiß-rote Trainingsjacke",
+      "passt": ["jacke", "muetze", "sonnenbrille"]
+    },
+    "victor": {
+      "beschreibung": "blondes Haar, weiße Jacke",
+      "passt": ["haar", "jacke"],
+      "traegt": ["rucksack"]
+    },
+    "walt": {
+      "beschreibung": "orange Kappe, grauer Bart, braune Weste oder Jacke, Karohemd",
+      "passt": ["bart", "hemd", "jacke", "muetze", "weste"]
+    },
+    "wanderer": {
+      "beschreibung": "grauer Bart, gelber Hut, großer gelber Rucksack, blaue Jacke, Wanderstock",
+      "passt": ["bart", "hut", "jacke", "rucksack"]
+    },
+    "wendell": {
+      "beschreibung": "weißes Haar, weißer Schnurrbart, dunkelblaue Jacke; die Figur hält die Mütze in der Hand",
+      "passt": ["bart", "haar", "jacke", "muetze"]
+    },
+    "zane": {
+      "beschreibung": "schwarze Kappe verkehrt herum, schwarze Kapuzenjacke mit neongrünen Streifen, Kopfhörer um den Hals",
+      "passt": ["jacke", "kapuze", "muetze"]
+    },
+    "zeitungsjunge": {
+      "beschreibung": "graue Schirmmütze, rotes Haar, braune Weste, Umhängetasche",
+      "passt": ["haar", "muetze", "weste"]
+    }
+  }
+}

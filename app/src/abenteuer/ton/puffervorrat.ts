@@ -70,6 +70,12 @@ export class Puffervorrat<T> {
     this.bytes.delete(schluessel);
   }
 
+  /** Gibt alles frei (das Dekodieren scheiterte, vielleicht am Speicher); was spielt, spielt weiter. */
+  leere(): void {
+    this.eintraege.clear();
+    this.bytes.clear();
+  }
+
   /** Summe der dekodierten Puffer im Vorrat (Bytes). */
   belegt(): number {
     let summe = 0;

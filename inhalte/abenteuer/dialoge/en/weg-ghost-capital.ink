@@ -115,7 +115,7 @@ VAR tageszeit = "tag"
 ~ varianteKoenigDerHuegelGelernt = true
 // Roman Kapitel 60: König der Hügel; Ambrose: „Wie wir alle.“ Es klingt nicht traurig.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 12): Abe hält im Bild ein Fernrohr, das Netz hängt am Gestell, der Turm ist rot mit weißem Band.
-In front of the lighthouse, red with a white band, {abeVorgestellt:Abe|a man} stands beside a net hung out to dry and looks through a spyglass at the water. #sprecher:erzaehler #musik:leuchtturm
+In front of the lighthouse, red with a white band, {abeVorgestellt:Abe|a man} stands beside a net hung out to dry, a spyglass in his hand, and looks at the water. #sprecher:erzaehler #musik:leuchtturm
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Abe Lindgren. I look after the tower, and the tower looks after the ships. #sprecher:abe #stimmung:laechelt

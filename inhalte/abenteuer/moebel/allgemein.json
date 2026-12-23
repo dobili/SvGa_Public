@@ -1588,13 +1588,15 @@
     },
     "kt10KlapptischTablet": {
       "quelle": "spiel/eigene/klapptisch_tablet.png",
+      "quelle_fein": "spiel/eigene/f2/klapptisch_tablet.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
       "art": "tisch",
       "zustand": "gebraucht",
       "stil": "modern",
-      "hinweis": "Klapptisch des Testteams von Perfect Move (Zoe, Benji, Imani) an den Wegsperren Zedernwald, Raststätte und Diner: Schachbrett, Tablet mit Hülle und Wasserflasche (Gemini B32/G10, 25.11.2026, RO39)",
+      "hinweis": "Klapptisch des Testteams von Perfect Move (Zoe, Benji, Imani) an den Wegsperren Zedernwald, Raststätte und Diner: Anzeige mit drei Textzeilen, Tablet mit Hülle und Wasserflasche (Gemini B32/G10, 25.11.2026, RO39)",
       "sortierlinie": 16,
       "maske_fein": [
         "........",

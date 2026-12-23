@@ -1,3 +1,15 @@
+Stand: 23.12.2026 nachts (Haupt-Chat): **0.4.24 für beta** (main bleibt 0.4.8). Darin: Musik (S4, ton-kopfhoerer:
+durchlaufend im Rätsel, Neuversuch nach gescheitertem Laden, Wächter, Tonprotokoll auf der Aufgabenseite,
+Dauertest `abenteuer-musikdauer`), 18 Schachbilder mit richtigen Stellungen, Ivys Oberteil, Klapptisch fein, Nova im
+Pullover (portraetsaetze.json), Slicks Wohnwagen mit Karton und Dosenpokalen, Marktstände Entwurf A (S3),
+Schulbeginn an der Schultür, Zurufe erst in der Nähe (Prüfung „Zuruf“), Beschreibungen nach den Bildern (S2),
+Geprüft: pytest 3362, vitest 6087, fünf Durchläufe (zwei nachts), Urteile „besser“ (Teile 104 bis 119).
+Bekannt: Nach „neuer Tonerzeuger“ legt der Wächter einmal zu viel neu an, 1,4 s Stille (S4, 0.4.25).
+Wartende treten nicht mehr auf der Stelle. Gewollte Kartenänderungen: privat arbeit/version-0424/gewollt.json.
+Folgt in 0.4.25: Rad des Helden im Figurstil (S3, freigegeben), Güterzug am Bahndamm und Lagerfeuer (S4), falsch
+benannte Katalogbilder und ihre Einsätze (S3), Nachtleben Akte 3 und 4, Auswärtsspiel Cedar Creek an drei
+Brettern (S2). Danach A5 Paket 3 bis A10, Prüfer zusammenlegen.
+
 Stand: 23.12.2026 abends (Haupt-Chat): **0.4.23 auf beta** (main 0.4.8), geprüft: pytest 3348, vitest 6051, fünf Durchläufe (zwei nachts).
 Darin: Nachtruhe Akt 2, Dinge, die eine abwesende Person brauchen (Feld `braucht`, Prüfung `anwesenheit_dinge`),
 Rivale wartet an der Stahlbrücke bis 23 Uhr (S2); Paketladen mit Zeitgrenze, „Erneut versuchen“, „Mit der vorhandenen

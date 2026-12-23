@@ -546,5 +546,6 @@
   "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png": "werkzeuge/gemini_neu_runde2_1412.py",
   "spiel/eigene/n1812/n6Marktstand/marktstand_jahrmarkt.png": "werkzeuge/markt_1812_gemini.py",
   "spiel/eigene/n1812/rv5Marktstand/marktstand_riverton.png": "werkzeuge/markt_1812_gemini.py",
+  "spiel/eigene/n2312/marktstand_riverton.png": "werkzeuge/markt_2312_gemini.py",
   "spiel/eigene/n1812/rv8Obstkarren/obstkarren.png": "werkzeuge/markt_1812_gemini.py"
 }

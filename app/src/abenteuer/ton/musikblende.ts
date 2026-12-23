@@ -16,6 +16,12 @@
 export const MUSIK_AUS_S = 1.2;
 /** Einblenden des neuen Stücks danach (Sekunden). */
 export const MUSIK_EIN_S = 1.5;
+/**
+ * Vom Kampfthema zurück zur Karte geht es schneller, weiter ohne Überlagerung (Befund des Autors,
+ * 23.12.2026: Nach einer Partie kam die Musik nicht gleich wieder). Sekunden aus und ein.
+ */
+export const RUECKKEHR_AUS_S = 0.5;
+export const RUECKKEHR_EIN_S = 0.7;
 /** Unter diesem Pegel gilt ein Stück als still (exponentielle Rampen dürfen nicht bis 0). */
 export const MUSIK_STILL = 0.0001;
 
@@ -46,11 +52,12 @@ export class Musikblende {
 
   /**
    * Wann das neue Stück einblendet: sobald alles Alte still ist, nie vor jetzt.
+   * Eingabe `dauer`: Sekunden bis voll.
    * Beispiel: Wechsel bei 10 s mit vollem alten Stück → ab 11,2 s, voll bei 12,7 s.
    */
-  einblenden(jetzt: number): Blendepunkte {
+  einblenden(jetzt: number, dauer = MUSIK_EIN_S): Blendepunkte {
     const ab = Math.max(jetzt, this.stillAb);
-    return { ab, voll: ab + MUSIK_EIN_S };
+    return { ab, voll: ab + dauer };
   }
 }
 

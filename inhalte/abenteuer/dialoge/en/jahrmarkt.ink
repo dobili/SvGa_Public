@@ -38,7 +38,7 @@ VAR amplatz = true
 
 === dolores_erstes_treffen ===
 ~ doloresGetroffen = true
-Behind a wooden cabinet with a board on top waits a puppet in a top hat and a red coat. Beside it stands a woman in a coat covered in stars. #sprecher:erzaehler
+Behind a wooden cabinet with a board on top waits a puppet in a top hat and a red coat. Beside it stands a woman in a purple vest with big gold earrings. #sprecher:erzaehler
 Dolores, showwoman. This here is the Chess Turk. #sprecher:dolores #stimmung:froh
 He has never lost. #sprecher:dolores #stimmung:froh
 The first one was built by Wolfgang von Kempelen, in 1770. It played against Napoleon and against Benjamin Franklin. #sprecher:dolores #stimmung:laechelt
@@ -99,13 +99,13 @@ The automaton's puppet holds its hands still above the board. It only plays agai
 {lieferungFuerDolores and not lieferungAbgegeben: -> dolores_lieferung}
 {
 - tageszeit == "morgen":
-    Dolores is standing at the market stall picking out apples, her coat full of stars over her arm. #sprecher:erzaehler
+    Dolores is standing at the market stall picking out apples. #sprecher:erzaehler
     The doll's still asleep. Guessing starts at nine. #sprecher:dolores #stimmung:laechelt
 - tageszeit == "tag":
-    Dolores is standing at a beer bench eating a pretzel, her coat full of stars over her arm. #sprecher:erzaehler
+    Dolores is standing at a beer bench eating a pretzel. #sprecher:erzaehler
     Lunch. The doll waits; she's patient. #sprecher:dolores #stimmung:laechelt
 - else:
-    Dolores leans against the end of the spectator benches, her star-covered coat around her shoulders, watching the string lights. #sprecher:erzaehler
+    Dolores leans against the end of the spectator benches, watching the string lights. #sprecher:erzaehler
     The puppet is off duty. Tomorrow you can guess again. #sprecher:dolores #stimmung:laechelt
 }
 -> END

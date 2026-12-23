@@ -288,13 +288,13 @@ Ich nehme den Bus zurück nach Silicon Bay. Ich schreib dir wieder eine Karte. #
 === okoro_unterwegs ===
 {
 - tageszeit == "morgen":
-    {okoroGetroffen:Mr. Okoro|Ein Mann mit einer Lesebrille auf der Stirn} steht vor dem Gemischtwarenladen und zählt Wechselgeld in der Hand. #sprecher:erzaehler
+    {okoroGetroffen:Mr. Okoro|Ein Mann mit Brille und Fliege} steht vor dem Gemischtwarenladen und zählt Wechselgeld in der Hand. #sprecher:erzaehler
     Um neun schließe ich das Antiquariat auf. Bücher sind Frühaufsteher, ich nicht. #sprecher:okoro #stimmung:laechelt
 - tageszeit == "tag":
-    {okoroGetroffen:Mr. Okoro|Ein Mann mit einer Lesebrille auf der Stirn} steht am alten Bahnhof und sieht die Gleise entlang. #sprecher:erzaehler
+    {okoroGetroffen:Mr. Okoro|Ein Mann mit Brille und Fliege} steht am alten Bahnhof und sieht die Gleise entlang. #sprecher:erzaehler
     Mittag. Um eins bin ich wieder im Antiquariat. #sprecher:okoro #stimmung:laechelt
 - else:
-    {okoroGetroffen:Mr. Okoro|Ein Mann mit einer Lesebrille auf der Stirn} steht vor dem Diner und liest im letzten Licht in einem Buch. #sprecher:erzaehler
+    {okoroGetroffen:Mr. Okoro|Ein Mann mit Brille und Fliege} steht vor dem Diner und liest im letzten Licht in einem Buch. #sprecher:erzaehler
     Abends lese ich, was ich tagsüber verkaufe. Morgen um neun im Antiquariat. #sprecher:okoro #stimmung:laechelt
 }
 -> END

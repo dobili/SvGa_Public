@@ -4,7 +4,8 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { tagsAus } from "../dialog/geschichte";
-import { Tonregie, type Spielwerk } from "./tonregie";
+import { Tonregie } from "./tonregie";
+import type { Spielwerk } from "./spielwerk";
 import { STANDARD_ABENTEUERTON } from "./tonplan";
 import {
   aktuelleUntertitel,

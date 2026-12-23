@@ -414,7 +414,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_herr_yilmaz_erst ===
 ~ getroffenBotHerrYilmaz = true
-A man in a tie straightens his collar and smiles mischievously. #sprecher:erzaehler
+A man with a mustache straightens his collar and smiles mischievously. #sprecher:erzaehler
 Yılmaz, night porter. I keep watch while the guests sleep. That's when I have time for beautiful moves. #sprecher:botHerrYilmaz #stimmung:laechelt
 I play everything, but best of all the move the machine only finds on second look. #sprecher:botHerrYilmaz #stimmung:laechelt
 My mistakes are a dreamer's mistakes. I forgive myself for them; you may exploit them. #sprecher:botHerrYilmaz #stimmung:laechelt
@@ -512,7 +512,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_melek_erst ===
 ~ getroffenBotMelek = true
-A woman in a leather jacket knocks the dust off her helmet. #sprecher:erzaehler
+A woman with glasses and a red hairband knocks the dust off her helmet. #sprecher:erzaehler
 Melek. I ride, and I attack. Both best on an open road. #sprecher:botMelek #stimmung:laechelt
 I'm on a long tour across the country. I'm resting here until the engine has cooled down. #sprecher:botMelek #stimmung:laechelt
 As soon as a file is open, I'm through. Rook, queen, doesn't matter, as long as it's forward. #sprecher:botMelek #stimmung:laechelt

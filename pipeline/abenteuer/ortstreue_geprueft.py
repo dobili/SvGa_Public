@@ -42,7 +42,6 @@ GEPRUEFT: dict[str, str] = {
     "einstieg:botOnkelOtto:herausforderer-spass.bot_onkel_otto_erst": _ORTSNEUTRAL,
     "einstieg:botTanteHilde:herausforderer-spass.bot_tante_hilde_erst": _ORTSNEUTRAL,
     "einstieg:botFmDuarte:herausforderer-10.bot_fm_duarte_erst": _ORTSNEUTRAL,
-    "einstieg:botFrauHoffmann:herausforderer-10.bot_frau_hoffmann_erst": _ORTSNEUTRAL,
     "einstieg:botGmBerglund:herausforderer-10.bot_gm_berglund_erst": _ORTSNEUTRAL,
     "einstieg:botGmIvanova:herausforderer-10.bot_gm_ivanova_erst": _ORTSNEUTRAL,
     "einstieg:botImKraft:herausforderer-10.bot_im_kraft_erst": _ORTSNEUTRAL,
@@ -93,15 +92,17 @@ GEPRUEFT: dict[str, str] = {
         "Tagesablauf), nicht Harlan in der Bahnhofshalle."
     ),
     "schwenk:hector:maple-falls-diner.hector_sets_danach": (
-        "Nach Hectors Tischset-Runde (Auftrag F, 5.12.2026): Der Knoten läuft direkt nach der Runde,"
-        " die Hector im Diner stellt; sein Tagesablauf hält ihn ganztags im Diner (ein Block, Dienst)."
+        "Nach Hectors Tischset-Runde (Auftrag F, 5.12.2026): Der Knoten läuft direkt nach "
+        "der Runde, die Hector im Diner stellt, die Uhr steht so lange, seine Pause "
+        "(14 bis 16 Uhr) beginnt also nicht mitten darin."
     ),
     "schwenk:hector:maple-falls-diner.pacht_sets_danach": (
-        "Nach der Runde „Die Pacht“ (Tischsets fürs Plakat, 5.12.2026): Der Knoten läuft direkt nach"
-        " der Runde, die Hector im Diner stellt; sein Tagesablauf hält ihn ganztags im Diner."
+        "Nach der Runde „Die Pacht“ (5.12.2026): Der Knoten läuft direkt nach "
+        "der Runde, die Hector im Diner stellt, die Uhr steht so lange, seine Pause "
+        "(14 bis 16 Uhr) beginnt also nicht mitten darin."
     ),
     "schwenk:hector:maple-falls-diner.pacht_sets_geloest": (
-        "Folgt auf pacht_sets_danach (Die Pacht, 5.12.2026), gleiche Lage: Hector im Diner, ein Block Dienst."
+        "Folgt auf pacht_sets_danach (Die Pacht, 5.12.2026), gleiche Lage: Hector im Diner, ohne Zeitsprung."
     ),
     # Ortstreue der Tätigkeit (13.12.2026, S1): carla_a (Fahrrad vor Junos Haus) erreicht nur die
     # Figur mapleFalls.carla (vor endeAkt1Gesehen), die am Haus neben dem Fahrrad steht. carlaSchule

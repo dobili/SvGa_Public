@@ -204,7 +204,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_fiona_erst ===
 ~ getroffenBotFiona = true
-A girl with red braids and a denim skirt pulls a homemade hat from her bag and smiles mischievously. #sprecher:erzaehler
+A girl with red pigtails and a green plaid shirt pulls a homemade hat from her bag and smiles mischievously. #sprecher:erzaehler
 Fiona! Coffee or hat? I sew the hats myself. #sprecher:botFiona #stimmung:laechelt
 At the board I look for the elegant move. A move can look like a hat with a feather. #sprecher:botFiona #stimmung:laechelt
 My father plans twenty moves, I plan just one, but it has to be beautiful. When a plain one would do, I sometimes miss it. #sprecher:botFiona #stimmung:laechelt
@@ -695,7 +695,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_frau_sommer_erst ===
 ~ getroffenBotFrauSommer = true
-A woman in running clothes is stretching and knocking the dust off her shoes. #sprecher:erzaehler
+A woman in a blue blouse is stretching and knocking the dust off her shoes. #sprecher:erzaehler
 Sommer. I run to the canyon and back every day. #sprecher:botFrauSommer #stimmung:laechelt
 At the board I save time too. Castling? Costs a move. Most of the time my king stays in the center and runs along. #sprecher:botFrauSommer #stimmung:laechelt
 Mostly I'm faster. Sometimes not. Defne from the gas station works out for me afterward where. #sprecher:botFrauSommer #stimmung:laechelt

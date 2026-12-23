@@ -58,14 +58,8 @@ GEPRUEFT = {
         "diner_abend folgt direkt auf diner_einladung, deren Weg ins Diner („Am Abend …“) die Uhr "
         "mit #uhr:abend stellt"
     ),
-    ("maple-falls-dachboden.ink", "Eine Figur steht anders als am Abend."): (
-        "Epilog: „als am Abend“ blickt zurück; die Zeit setzt die Szene davor"
-    ),
     ("jahrmarkt.ink", "{~Das Riesenrad dreht sich langsam."): (
         "zufällige Ansichten des Riesenrads bei jedem Ansehen, eine davon „am Abend“"
-    ),
-    ("port-delacroix-musikhaus.ink", "Sie gibt dir ein zerknittertes Blatt"): (
-        "„die Startstellung des Abends“ meint das Programm, nicht die Uhrzeit"
     ),
 }
 

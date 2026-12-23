@@ -414,7 +414,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_herr_yilmaz_erst ===
 ~ getroffenBotHerrYilmaz = true
-Ein Mann mit Krawatte rückt seinen Kragen zurecht und lächelt verschmitzt. #sprecher:erzaehler
+Ein Mann mit Schnurrbart rückt seinen Kragen zurecht und lächelt verschmitzt. #sprecher:erzaehler
 Yılmaz, Portier. Ich wache, wenn die Gäste schlafen. Dann habe ich Zeit für schöne Züge. #sprecher:botHerrYilmaz #stimmung:laechelt
 Ich spiele alles, aber am liebsten den Zug, den die Maschine erst beim zweiten Blick findet. #sprecher:botHerrYilmaz #stimmung:laechelt
 Meine Fehler sind die eines Träumers. Ich verzeihe sie mir, du darfst sie ausnutzen. #sprecher:botHerrYilmaz #stimmung:laechelt
@@ -512,7 +512,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_melek_erst ===
 ~ getroffenBotMelek = true
-Eine Frau in Lederjacke klopft den Staub von ihrem Helm. #sprecher:erzaehler
+Eine Frau mit Brille und rotem Haarband klopft den Staub von ihrem Helm. #sprecher:erzaehler
 Melek. Ich fahre, und ich greife an. Beides am liebsten auf freier Strecke. #sprecher:botMelek #stimmung:laechelt
 Ich bin auf großer Tour durchs Land. Hier mache ich Rast, bis der Motor abgekühlt ist. #sprecher:botMelek #stimmung:laechelt
 Sobald eine Linie offen ist, bin ich durch. Turm, Dame, egal, Hauptsache vorwärts. #sprecher:botMelek #stimmung:laechelt

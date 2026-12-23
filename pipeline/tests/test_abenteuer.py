@@ -34,6 +34,7 @@ DATEIEN = {
     "stellungsvorrat.json": "abenteuer-stellungsvorrat.schema.json",
     "texte/de.json": "abenteuer-texte.schema.json",
     "portraetblatt.json": "abenteuer-portraetblatt.schema.json",
+    "aussehen.json": "abenteuer-aussehen.schema.json",
 }
 
 

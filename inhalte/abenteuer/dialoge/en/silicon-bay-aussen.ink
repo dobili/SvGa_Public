@@ -356,7 +356,7 @@ Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands i
 === faehre ===
 {nadelSiliconBay > 0:
     The coastal ferry heading south lies at the quay. Two days to Port Delacroix. #sprecher:erzaehler
-    {not bugGesehen: Mama has come on the early bus and is already waiting on the quay, her bag over her shoulder. The emergency tent in Port Delacroix needs hands, and she has two. #sprecher:erzaehler}
+    {not bugGesehen: Mama has come on the early bus and is already waiting on board, her bag over her shoulder. The emergency tent in Port Delacroix needs hands, and she has two. #sprecher:erzaehler}
     {not bugGesehen and not abschiedGesehen and not ambroseSchweigt():
         Port Delacroix. I know that name. #sprecher:ambrose #stimmung:traurig
         I know it very well. #sprecher:ambrose #stimmung:traurig

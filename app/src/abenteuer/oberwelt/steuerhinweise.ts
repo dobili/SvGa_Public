@@ -18,10 +18,10 @@ export type Steuerhinweis = "steuerkreuz" | "aktion" | "tagebuch" | "menue" | "r
 
 /** Ab diesem Akt kommt der Hinweis zum Rennen (nach Akt 1, Wunsch des Autors, 21.11.2026). */
 const RENNEN_AB_AKT = 2;
-/** In diesen Stunden schlafen die meisten Figuren (pipeline/abenteuer/tagesablauf_nacht.py). */
-const NACHTRUHE = { von: 23, bis: 5 } as const;
+/** In diesen Stunden ruht die Geschichte (RUHE in regeln/nachtsheim.ts). */
+const NACHTRUHE = { von: 23, bis: 7 } as const;
 
-/** Schlafen gerade die meisten? Beispiel: 23 Uhr und 3 Uhr ja, 5 Uhr und 22 Uhr nein. */
+/** Schlafen gerade die meisten? Beispiel: 23 Uhr und 3 Uhr ja, 7 Uhr und 22 Uhr nein. */
 function nachtruhe(stand: Abenteuerstand): boolean {
   const stunde = stundeJetzt(stand);
   return stunde >= NACHTRUHE.von || stunde < NACHTRUHE.bis;
@@ -63,7 +63,9 @@ function gesehen(stand: Abenteuerstand, hinweis: Steuerhinweis): boolean {
  * - Rennen: danach, ab Akt 2, beim ersten Mal draußen (gangart.ts);
  * - Warten: in der ersten Nachtruhe nach dem Beitritt zum Club. Seit dem Nachtleben (23.12.2026)
  *   sind nachts die meisten nicht anzutreffen, und nichts sagte, dass man vorspulen kann. In freier
- *   Welt geht das immer (useWarten.tsx); Erinnerungen haben kein Spielmenü.
+ *   Welt geht das immer (useWarten.tsx); Erinnerungen haben kein Spielmenü. Er kommt vor Tagebuch und
+ *   Menü: Bei einem Start um drei Uhr stand er sonst hinter beiden an, und wer gleich das Menü
+ *   öffnete, sah ihn nicht (Verifizierer, 23.12.2026).
  * Beispiel: neuer Spielstand, Einleitung vorbei → „steuerkreuz“; danach am Karton → „aktion“.
  * Sonderfall: Ein alter Spielstand mit Quests bekommt die Hinweise der Reihe nach einmal.
  */
@@ -72,12 +74,12 @@ export function faelligerHinweis(stand: Abenteuerstand, lage: Hinweislage): Steu
   if (!gesehen(stand, "steuerkreuz")) return "steuerkreuz";
   if (lage.aktionSichtbar && !gesehen(stand, "aktion")) return "aktion";
   if (lage.erinnerung || stand.quests.length === 0) return null;
+  const imClub = stand.dialogvariablen["clubBeigetreten"] === true;
+  if (imClub && nachtruhe(stand) && !gesehen(stand, "warten")) return "warten";
   if (lage.pfeilImTagebuch === true && !gesehen(stand, "tagebuch")) return "tagebuch";
   if (!gesehen(stand, "menue")) return "menue";
   const rennen = lage.draussen === true && stand.handlung.akt >= RENNEN_AB_AKT;
   if (rennen && !gesehen(stand, "rennen")) return "rennen";
-  const imClub = stand.dialogvariablen["clubBeigetreten"] === true;
-  if (imClub && nachtruhe(stand) && !gesehen(stand, "warten")) return "warten";
   return null;
 }
 

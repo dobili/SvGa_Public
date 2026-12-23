@@ -81,14 +81,19 @@ describe("faelligerHinweis", () => {
       dialogvariablen: { ...LEER.dialogvariablen, ...variablen },
     });
 
-    it("kommt zwischen 23 und 5 Uhr, einmal, nach den übrigen", () => {
-      for (const stunde of [23, 0, 4]) {
-        expect(folge(um(stunde), MIT_PFEIL)).toEqual([...VORHER, "warten"]);
+    it("kommt zwischen 23 und 7 Uhr, einmal, gleich nach dem Steuerkreuz", () => {
+      for (const stunde of [23, 0, 3, 6]) {
+        expect(folge(um(stunde), MIT_PFEIL)).toEqual([
+          "steuerkreuz",
+          "warten",
+          "tagebuch",
+          "menue",
+        ]);
       }
     });
 
     it("schweigt am Tag, abends, vor dem Beitritt, in Erinnerungen und solange die Welt nicht frei ist", () => {
-      for (const stunde of [5, 12, 22]) expect(folge(um(stunde), MIT_PFEIL)).toEqual(VORHER);
+      for (const stunde of [7, 12, 22]) expect(folge(um(stunde), MIT_PFEIL)).toEqual(VORHER);
       expect(folge(um(3, {}), MIT_PFEIL)).toEqual(VORHER);
       expect(folge(um(3), { ...MIT_PFEIL, erinnerung: true })).toEqual(["steuerkreuz"]);
       expect(folge(um(3), { ...MIT_PFEIL, frei: false })).toEqual([]);

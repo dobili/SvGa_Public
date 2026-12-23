@@ -68,7 +68,8 @@ def test_simulation_laesst_kinder_nachts_fehlen():
     tag, nacht, einladung = json.loads(lauf.stdout)
     assert {"dex", "mae"} <= set(tag)
     assert not {"dex", "mae"} & set(nacht)
-    assert "mae" in einladung and "dex" not in einladung
+    # Auch Mae mit ihrer Einladung: In Cedar Creek ruht nachts die Geschichte (23.12.2026).
+    assert not {"dex", "mae"} & set(einladung)
 
 
 def test_coach_und_sam_folgen_zu_hause_weiter_der_uhr() -> None:

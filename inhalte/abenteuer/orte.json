@@ -3,6 +3,7 @@
   "orte": [
     {
       "kennung": "mapleFalls",
+      "nachtszenen": "nicht ersteNachtGesehen oder (dinerLos und nicht dinerAbendErlebt) oder (epilogHinauf und nicht epilogGesehen)",
       "begleiter": [
         {
           "name": "juno",
@@ -701,6 +702,7 @@
     },
     {
       "kennung": "cedarCreek",
+      "nachtszenen": "(maeEingeladen und nicht sternennachtGesehen und nicht nachtImLesesaal und nadelCedarCreek == 0) oder (nachtImLesesaal und nicht lesesaalMorgen)",
       "begleiter": [
         {
           "name": "juno",
@@ -1253,6 +1255,7 @@
     },
     {
       "kennung": "wegMapleCedar",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -1532,6 +1535,7 @@
     },
     {
       "kennung": "wegCedarRiverton",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",

@@ -77,6 +77,8 @@ VAR angesprochen = false
 VAR amplatz = true
 VAR ablauf = "szene"
 VAR tageszeit = "tag"
+// Uhr des Spiels (0 bis 23): Nachts ruht die Geschichte (regeln/nachtsheim.ts, 23.12.2026).
+VAR stunde = 12
 VAR angelnOffen = false
 VAR angelnGesehen = false
 VAR dinerLilyOffen = false
@@ -537,6 +539,7 @@ Does it hop straight now or crooked? Show me again, okay? #sprecher:lily #stimmu
 === eingang ===
 {
 - not einleitungGesehen and not brettBeruehrt: -> einleitung
+- stunde >= 23 or stunde < 7: -> END // Mrs. Calloway schläft; die Szene kommt am Morgen.
 - not callowayGetroffen and not junoGetroffen and not clubBeigetreten: -> calloway_ruft
 - else: -> END
 }

@@ -38,6 +38,8 @@ VAR dinerAbendGesehen = false
 // und der Eingang des Diners spielt die Szene nicht noch einmal (orte.json, mapleFalls.diner).
 VAR dinerAbendErlebt = false
 VAR tageszeit = "tag"
+// Uhr des Spiels (0 bis 23): Nachts ruht die Geschichte (regeln/nachtsheim.ts, 23.12.2026).
+VAR stunde = 12
 VAR hectorGetroffen = false
 // Eingang des Wohnzimmers (19.11.2026, Wunsch des Autors): Das Knarren der Treppe gehört zum
 // Herunterkommen, nicht ins Gespräch mit Mama. treppeAbendGesehen setzt treppe_abend.
@@ -140,6 +142,7 @@ VAR lilyGetroffen = false
 === eingang ===
 {
 - not ankunftGesehen: -> ankunft
+- ersteNachtGesehen and (stunde >= 23 or stunde < 5): -> END // Mama schläft; die Szene kommt am Morgen.
 - ersteNachtGesehen and not morgenMamaGesehen: -> morgen_mama
 - else: -> treppe_abend
 }

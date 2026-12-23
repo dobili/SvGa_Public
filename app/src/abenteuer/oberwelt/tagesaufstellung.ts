@@ -20,7 +20,7 @@ import {
   type Tagesablaeufe,
 } from "../regeln/tagesablauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
-import { nachtsheim } from "../regeln/nachtsheim";
+import { geschichteRuht, nachtsheim } from "../regeln/nachtsheim";
 import { zielangabe, zielangaben } from "./zielsuche";
 
 let vorrat: Promise<Tagesablaeufe> | null = null;
@@ -54,7 +54,7 @@ export type Geschichtslage = Required<
  */
 export function geschichtslage(
   kennung: string,
-  ort: Pick<Ortdaten, "kennung" | "figuren">,
+  ort: Pick<Ortdaten, "kennung" | "figuren" | "nachtszenen">,
   stand: Abenteuerstand,
   daten: Spieldaten,
   variablen: Readonly<Record<string, unknown>>,
@@ -86,7 +86,7 @@ export function geschichtslage(
   for (const p of heim.frei) fest.delete(p);
   // Ortsgebunden festgehalten (fest_auf): hier fest, anderswo nicht da (12.12.2026, Musikhaus-Saal).
   const gebunden = festAuf(ablaeufe, kennung, variablen);
-  for (const p of gebunden.hier) fest.add(p);
+  for (const p of gebunden.hier) if (!heim.ruht || !heim.frei.has(p)) fest.add(p);
   for (const p of gebunden.anderswo) fest.delete(p);
   const fort = fortgeschickte(ort.figuren, zuordnung, variablen);
   return { zuordnung, fest, anderswo: gebunden.anderswo, fehlt: heim.fehlt, fort };
@@ -118,6 +118,21 @@ export function nachUhr<T extends object>(
     innen: ort.karten.find((k) => k.kennung === kennung)?.innen === true,
     variablen,
   });
+}
+
+/**
+ * Schläft gerade, wer als Nächstes gebraucht wird? Dann sagt das Tagebuch, dass man warten kann
+ * (Hauptchat, 23.12.2026: Der Pfeil zeigt weiter auf den Ort, dort steht nachts aber niemand).
+ * Beispiel: Schritt „Partie gegen Sam“, 3 Uhr → true; Ziel ist das Brett im Zimmer → false.
+ */
+export function zielRuht(stand: Abenteuerstand, daten: Spieldaten): boolean {
+  const ziel = zielangaben(stand, daten)[0];
+  const kennung = ziel?.ort ?? ziel?.karte?.split(".")[0];
+  const ort = daten.orte.find((o) => o.kennung === kennung);
+  if (!ort || !ziel?.objekt) return false;
+  const figur = ort.figuren.some((f) => f.kennung === `${ort.kennung}.${ziel.objekt}`);
+  const variablen = { ...stand.dialogvariablen, stunde: stundeJetzt(stand) };
+  return figur && geschichteRuht(ort, variablen, stundeJetzt(stand));
 }
 
 /**

@@ -92,9 +92,9 @@ describe("Mama in der Nacht (Nachtleben, 23.12.2026)", () => {
     expect(mamaBleibt({ joGetroffen: true })).toBe(false);
   });
 
-  it("bleibt, solange ein laufender Schritt sie braucht", () => {
+  it("schläft auch, wenn ein laufender Schritt sie braucht (die Geschichte ruht)", () => {
     const turnier = { kennung: "ironwood.turnier", schritt: 0, angenommen: "", erledigt: null };
-    expect(mamaBleibt({}, [turnier])).toBe(true);
+    expect(mamaBleibt({}, [turnier])).toBe(false);
   });
 
   it("bleibt in der ersten Nacht", () => {

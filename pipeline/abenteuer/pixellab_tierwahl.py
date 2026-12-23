@@ -32,6 +32,11 @@ die alten).
 
 from dataclasses import dataclass, field
 
+# Bögen feiner nachgezeichnet (Ja des Autors 23.12.2026: zu pixelig): Sie kommen nicht mehr aus dem
+# Export, sondern aus privat werkzeuge/tierbogen_2312.py und tiersatz_2312.py (Leinwand 64, Pony 54);
+# pixellab_tiere.py lässt sie stehen. ``massstab`` unten gilt für den alten Bogen; der neue steht in
+# tierarten.json und hält die Größe auf der Karte.
+FEIN_NACHGEZEICHNET = {"pferd", "pony", "kuh", "hirsch"}
 
 @dataclass(frozen=True)
 class Wahl:

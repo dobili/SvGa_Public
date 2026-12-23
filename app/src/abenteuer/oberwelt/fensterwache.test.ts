@@ -56,9 +56,9 @@ function wach(
 }
 
 describe("istWach", () => {
-  it("im Alltag: Diner die ganze Nacht, Mama schläft um 3 Uhr, die Schule ist abends leer", () => {
+  it("im Alltag: Diner die ganze Nacht, Mama ist ab 23 Uhr fort, die Schule ist abends leer", () => {
     expect([17, 20, 23, 3].map((h) => wach(DINER, h))).toEqual([true, true, true, true]);
-    expect([17, 20, 23, 3].map((h) => wach(HAUS, h))).toEqual([true, true, true, false]);
+    expect([17, 20, 22, 23, 3].map((h) => wach(HAUS, h))).toEqual([true, true, true, false, false]);
     expect([17, 20, 23, 3].map((h) => wach(SCHULE, h))).toEqual([true, false, false, false]);
   });
 

@@ -54,6 +54,22 @@ def test_juno_ohne_gehe_waere_ein_fund(monkeypatch):
     assert ("ausser_sicht", "juno", "coach_nach_sieg") in stellen
 
 
+def test_mama_im_sessel_ohne_schwenk_waere_ein_fund(monkeypatch):
+    """Probelauf Akt 4 (23.12.2026): Mama setzt sich links außerhalb des Bildes in den Sessel."""
+    from pipeline.abenteuer.inkfluss import lies
+
+    echt = sichtbarkeit._fluss
+
+    def ohne_schwenk(daten, datei):
+        if datei != "summit-city-huette":
+            return echt(daten, datei)
+        return lies((INK / f"{datei}.ink").read_text(encoding="utf-8").replace(" #schwenk:8,6", ""))
+
+    monkeypatch.setattr(sichtbarkeit, "_fluss", ohne_schwenk)
+    stellen = {(f.pruefung, f.wer, f.knoten) for f, _ in funde()}
+    assert ("teils_ausser_sicht", "mutter", "ward_laurie") in stellen
+
+
 def test_ausschnitt_wie_die_app():
     """Hochformat 390 × 844 bei ZOOM 3: 130 × 281⅓ Kartenpixel, unten 80 (Knöpfe), mit Dialog 108."""
     hoch = sichtbarkeit_kamera.ansicht("hoch")

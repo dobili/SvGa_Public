@@ -370,7 +370,7 @@ A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport �
 
 === anleger_fahrt ===
 {lastkahnFrei:
-    The Belle lies at the landing. Captain Ruben sits on the quay wall next to the barge and raises a hand. #sprecher:erzaehler
+    The Belle lies at the landing. Captain Ruben stands on the quay next to the barge and raises a hand. #sprecher:erzaehler
     The trip costs 5 coins. #sprecher:ruben #stimmung:laechelt
     * {muenzen >= 5} [Take the Ashford Belle to Lockport (5 coins)]
         ~ zahle(5)
@@ -378,7 +378,7 @@ A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport �
         The Belle casts off. Poplars drift past until the Lockport lock comes into view. #sprecher:erzaehler #szenenbild:kahnPappeln
         ~ reise("lockport.aussen", "kai")
         -> END
-    * {muenzen < 5} [Come aboard (5 coins)]
+    * {muenzen < 5} [Ride along (5 coins)]
         You don't have enough coins. Ruben grumbles. #sprecher:erzaehler
         Come back when your purse is right. #sprecher:ruben #stimmung:laechelt
         -> END

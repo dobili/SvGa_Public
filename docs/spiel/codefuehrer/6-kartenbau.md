@@ -43,7 +43,7 @@ Kartenbauer macht daraus die Tiled-Karte. Die Regeln dafür stehen in `docs/spie
 - **Gebaute Bilder**: `schildbild.py`, `vitrinenbild.py`, `schraegzaun.py`, `seitentreppe.py`,
   `treppenloch.py`, `belebungsbilder.py`.
 - **Zustände und Jahreszeiten**: `zustaende.py` (Liste je Karte), `winter.py` (Umfärben),
-  `kahlbaum.py` (kahle Laubbäume im milden Winter), `schneeflaechen.py` mit `schneeflaechen_bau.py`
+  `baumkrone.py` (Krone eines Laubbaums für Herbst und Schneekappe), `schneeflaechen.py` mit `schneeflaechen_bau.py`
   (Schnee nur auf Flächen, die nach oben zeigen: Dach, Simse, Heckenoberseite), `herbst.py` (Herbst
   im Epilog in Maple Falls, `epilogHerbst`), `toenung.py` (Schleier über der Vorschau wie in der
   App). Dieselben Farbregeln stehen in der App (`oberwelt/jahreszeitfarben.ts`, `winter.ts`);

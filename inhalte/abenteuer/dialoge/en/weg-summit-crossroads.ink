@@ -275,11 +275,11 @@ A thick tuft of brown fur hangs on the fence. #sprecher:erzaehler
 
 === sturmkeller ===
 {varianteEntenschachGelernt:
-    The storm cellar hatch is open. Downstairs: a table, a board and a wooden duck. #sprecher:erzaehler
     {tageszeit == "abend" or tageszeit == "nacht":
-        It's dark downstairs, the cellar is empty. In the evenings people play over by the geyser. #sprecher:erzaehler
+        The storm cellar hatch is open. It's dark downstairs, the cellar is empty. In the evenings people play over by the geyser. #sprecher:erzaehler
         -> END
     }
+    The storm cellar hatch is open. Downstairs: a table, a board and a wooden duck. #sprecher:erzaehler
     + [Climb down and play with Ray]
         -> ray_angebot
     + [Walk on]

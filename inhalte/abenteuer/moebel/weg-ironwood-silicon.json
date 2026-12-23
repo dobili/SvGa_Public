@@ -2100,7 +2100,6 @@
       "hoehe": 64,
       "kollision": true,
       "art": "baum",
-      "boden_hell": true,
       "zustand": "neu",
       "stil": "modern",
       "blick": "unten",

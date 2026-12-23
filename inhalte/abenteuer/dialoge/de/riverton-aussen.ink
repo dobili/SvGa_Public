@@ -370,7 +370,7 @@ Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockp
 
 === anleger_fahrt ===
 {lastkahnFrei:
-    Die Belle liegt am Anleger. Kapitän Ruben sitzt auf der Kaimauer neben dem Kahn und hebt die Hand. #sprecher:erzaehler
+    Die Belle liegt am Anleger. Kapitän Ruben steht am Kai neben dem Kahn und hebt die Hand. #sprecher:erzaehler
     Die Fahrt kostet 5 Münzen. #sprecher:ruben #stimmung:laechelt
     * {muenzen >= 5} [Mit der Ashford Belle nach Lockport (5 Münzen)]
         ~ zahle(5)

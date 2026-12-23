@@ -40,7 +40,7 @@ from pipeline.abenteuer import (
     klippenfels,
     klippenrolle,
 )
-from pipeline.abenteuer.bodenraster import randnachbar
+from pipeline.abenteuer.bodenraster import randergaenzt, randnachbar
 from pipeline.abenteuer.felsbahn import WEICH_REIHEN
 from pipeline.abenteuer.kartenbau import GESPERRT, K, raster
 from pipeline.abenteuer.klippe import (
@@ -371,8 +371,11 @@ def veredle(szene: dict, grund: Image.Image, privat: Path) -> Image.Image:
         felsdecke.glaette(grund, zeilen, grasboden(szene), hoehe, szene["karte"])
     felder = wandfelder(szene, zeilen, satz)
     schicht, maske = _wandschicht(grund.size, felder, satz)
-    _fuss_nach_boden(schicht, maske, grund, zeilen, szene, felder)
-    _flaeche_nach_boden(schicht, maske, grund, zeilen, felder)
+    # Randwände zeigen den Boden ihres Nachbarn: Ohne ihn behielt die Kante am Kartenrand ein Klötzchen
+    # fremde Erde und einen grünen Fuß (Zedernpfad, Durchsicht Akt 1, 22.12.2026).
+    sicht = randergaenzt(zeilen, aussen=bool(szene.get("wandart")))
+    _fuss_nach_boden(schicht, maske, grund, sicht, szene, felder)
+    _flaeche_nach_boden(schicht, maske, grund, sicht, felder)
     rollen = {ort: ROLLEN[feld[1]] for ort, feld in felder.items()}
     if satz.art != "fels":  # Deich und Stützmauer sind gebaut: gerade, kachelgenau
         klippenfels.variiere(schicht, maske, rollen, szene["karte"], satz.art, satz.umriss)

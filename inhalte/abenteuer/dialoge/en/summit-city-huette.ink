@@ -227,7 +227,7 @@ She and Ward look at each other across the hut. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
 You were the best that year. I should have told you. #sprecher:ward #stimmung:nachdenklich #pause:2 #gehe:mutterHuette>6,7
-Mom says nothing. She sits down in the other wing chair and tucks her hands into her sleeves, and her eyes are shining. #sprecher:erzaehler #stelle:mutterHuette>6,6>sitzt:rechts
+Mom says nothing. She sits down in the other wing chair and tucks her hands into her sleeves, and her eyes are shining. #sprecher:erzaehler #stelle:mutterHuette>6,6>sitzt:rechts #schwenk:8,6
 * [Go to the board]
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 19): Ward sitzt im Sessel, der Kamin ist weit weg: die Nadel liegt auf dem Tisch.
 - The pin lies next to the board. A small mountain peak in metal, plain, nothing more. #sprecher:erzaehler
@@ -300,13 +300,13 @@ There you see how old one can get without being finished. #sprecher:ward #stimmu
 
 === ward_nadel ===
 She pins it on you. The eighth. #sprecher:erzaehler #klang:fanfare
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 20): Kit und Haraldsen sitzen an den Clubtischen außerhalb des Ausschnitts: hörbar statt sichtbar.
-{rivale} claps, alone, three times, awkwardly. Then Mom. From the club tables Kit and Mr. Haraldsen join in. #sprecher:erzaehler
-Juno bounces up and down next to you, her diary already open. #sprecher:erzaehler
+// Probelauf Akt 4 (23.12.2026): Die Kamera zeigt {rivale} und Mama; Kit und Haraldsen werden nicht genannt.
+{rivale} claps, alone, three times, awkwardly. Then Mom, from her armchair, and she doesn't stop for a long time. #sprecher:erzaehler #schwenk:8,6
+Juno bounces up and down next to you, her diary already open. #sprecher:erzaehler #schwenk:held
 Eight! Eight! #sprecher:juno #stimmung:froh
 I left a page free! #sprecher:juno #stimmung:froh
 // Hauptweg (11.12.2026): Juno plant die Reise zur Meisterschaft im Tagebuch, die Strecke hat Mama ihr gesagt.
-The next one is for the championship! Mama says tomorrow we go down to the geyser basin and then to Crossroads. #sprecher:juno #stimmung:froh
+The next one is for the championship! Mama says from here we go down to the geyser basin and then to Crossroads. #sprecher:juno #stimmung:froh
 // Nach dem Abschied (abschiedGesehen) antwortet Ambrose nicht mehr; die Szene endet bei Juno.
 {abschiedGesehen: -> ward_nadel_ende}
 * [“It wasn't a beautiful game.”]

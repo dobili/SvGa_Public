@@ -5,6 +5,7 @@
   "beschreibung": "Variante C (reicher): Der Weg kommt im Westen auf den Reihen 8–9 herein, fällt gleich auf die Reihen 13–14, steigt zur Kreuzung wieder auf die Reihen 9–10 und windet sich dann tief auf den Reihen 14–15 nach Osten. Der Waldbach kommt im Westen vom Nordrand, begleitet den Weg nördlich und mäandert in zwei Bögen nach Süden; bei Spalte 86–89 quert der Weg ihn auf einer Fußgängerbrücke. An der Kreuzung bei Spalte 55–57 stehen Wegweiser und Rätseltafel, ein kurzer Abzweig führt nach Norden an den Bach mit Trittsteinen. Hinter der Brücke steigt der Weg zur Lichtung, ein zweiter Abzweig führt nach Süden zum hohlen Stamm, dann Birkenwald mit zwei Zelten des Pfadfinderlagers. Dichter Zedernwald mit vielen Farnen, Pilzen, angenagten Stämmen, Felsen und Baumstümpfen.",
   "boden": "gras",
   "wandart": "nadelstreu",
+  "ufer_rund": [[74, 3, 17, 10]],
   "boeden": {
     "e": "erde",
     "n": "nadelstreu",
@@ -3403,8 +3404,20 @@
     [138, 24]
   ],
   "sperren_fein": [
+    [18, 6, "........########"],
+    [19, 6, "........########"],
     [38, 10, ".............###"],
     [39, 10, "............#..."],
-    [39, 11, "#...#..........."]
+    [39, 11, "#...#..........."],
+    [80, 5, "#######........."],
+    [81, 5, "####............"],
+    [82, 5, "####...#........"],
+    [83, 5, "########..##..##"],
+    [83, 6, "...#...#........"],
+    [87, 6, "#...#...##..##.."],
+    [85, 9, "...#............"],
+    [86, 9, "########..##..##"],
+    [86, 10, "...#...#...#...#"],
+    [86, 11, "...#...#........"]
   ]
 }

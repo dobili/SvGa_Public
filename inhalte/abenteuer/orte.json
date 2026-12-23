@@ -1755,6 +1755,9 @@
           "zustaende": {
             "rivertonMontagGesehen": "karten/riverton-pavillon-montag.json",
             "slickAbschiedGesehen": "karten/riverton-pavillon-perfect-move.json"
+          },
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter"
           }
         },
         {
@@ -1971,7 +1974,7 @@
         {
           "kennung": "riverton.zane",
           "name": "figur.zane.name",
-          "sprite": "figuren/skater-jo.png",
+          "sprite": "figuren/zane.png",
           "dialog": "bullies.zane",
           "gegner": "riverton.bullyZane",
           "uhr": true,
@@ -2001,7 +2004,7 @@
         {
           "kennung": "riverton.ruben",
           "name": "figur.ruben.name",
-          "sprite": "figuren/kapitaen.png",
+          "sprite": "figuren/ruben.png",
           "dialog": "riverton-aussen.ruben_anleger",
           "wenn": "lastkahnFrei"
         }
@@ -2553,7 +2556,7 @@
         {
           "kennung": "lockport.ruben",
           "name": "figur.ruben.name",
-          "sprite": "figuren/kapitaen.png",
+          "sprite": "figuren/ruben.png",
           "dialog": "lockport-aussen.kai"
         },
         {
@@ -3052,7 +3055,7 @@
         {
           "kennung": "ironwood.ruben",
           "name": "figur.ruben.name",
-          "sprite": "figuren/kapitaen.png",
+          "sprite": "figuren/ruben.png",
           "dialog": "ironwood-aussen.anleger",
           "wenn": "lastkahnFrei"
         }
@@ -3673,7 +3676,7 @@
         {
           "kennung": "erinnerungLondon.kieseritzky",
           "name": "figur.kieseritzky.name",
-          "sprite": "figuren/statist.london-herr.png",
+          "sprite": "figuren/kieseritzky.png",
           "dialog": "erinnerung-london.kieseritzky",
           "wenn": "nicht londonTelegrafGesehen"
         }
@@ -4227,7 +4230,7 @@
         {
           "kennung": "siliconBay.rae",
           "name": "figur.rae.name",
-          "sprite": "figuren/bot-nele.png",
+          "sprite": "figuren/rae.png",
           "dialog": "bullies.rae",
           "gegner": "siliconBay.bullyRae",
           "uhr": true,
@@ -5031,7 +5034,7 @@
         {
           "kennung": "portDelacroix.notzeltjunge",
           "name": "figur.notzeltjunge.name",
-          "sprite": "figuren/zeitungsjunge.png",
+          "sprite": "figuren/notzeltjunge.png",
           "dialog": "port-delacroix-turnhalle.notzeltjunge",
           "gegner": "portDelacroix.notzeltjunge",
           "wenn": "bretterGesammelt >= 4 und nicht portDelacroixSimultanBestanden"
@@ -8934,7 +8937,7 @@
         {
           "kennung": "capitalArena.kip",
           "name": "figur.kip.name",
-          "sprite": "figuren/bot-luis.png",
+          "sprite": "figuren/kip.png",
           "dialog": "bullies.kip",
           "gegner": "capitalArena.bullyKip",
           "wenn": "arenaGesehen und nicht finaleBesprochen",

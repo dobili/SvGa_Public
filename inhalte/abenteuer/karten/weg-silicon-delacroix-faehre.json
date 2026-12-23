@@ -13415,8 +13415,8 @@
      "id": 268,
      "name": "sd12BrettGerahmt",
      "type": "moebel",
-     "x": 196,
-     "y": 1042,
+     "x": 199,
+     "y": 1040,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -13425,12 +13425,17 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1062
+       "value": 1069
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht kapitaensproblemGeloest"
       }
      ]
     },

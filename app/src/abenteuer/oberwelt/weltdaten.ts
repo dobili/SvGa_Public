@@ -33,7 +33,7 @@ import {
 } from "../regeln/auftritt";
 import type { Abenteuerstand, Heldfigur } from "../schnittstelle/spielstand";
 import { ERSATZFIGUR, heldbogenpfad } from "../regeln/heldfigur";
-import { andererBogenFuer, type AndererBogen } from "./andererbogen";
+import { andererBogenFuer, figurenbilderFuer } from "./andererbogen";
 import { ladeTagesablaeufe, nachUhr } from "./tagesaufstellung";
 import { stundeJetzt } from "../regeln/spieluhr";
 import { mitSichtsperre } from "../regeln/sichtsperre";
@@ -129,28 +129,6 @@ export function figurennamen(karte: object): string[] {
       return objekt.type === "figur" && objekt.name ? [objekt.name] : [];
     }),
   );
-}
-
-/**
- * Die Bögen der Figuren einer Karte (Pfad aus `sprite` in orte.json), nur wo das Paket ein Bild hat.
- * Beispiel: Objekt „juno“, Sprite „figuren/juno.png“ → { juno: "blob:…" }.
- */
-async function figurenbilderFuer(
-  spriteVon: (name: string) => string | undefined,
-  karte: object,
-  andererBogen: AndererBogen,
-): Promise<Record<string, string>> {
-  const paare = await Promise.all(
-    figurennamen(karte).map(async (name) => {
-      const sprite = spriteVon(name);
-      // Rivalin oder andere Kleidung; solange der Bogen fehlt, der aus orte.json.
-      const anderer = sprite ? andererBogen(name, sprite) : null;
-      const eigene = anderer ? await figurenbildAdresse(anderer) : null;
-      const adresse = eigene ?? (sprite ? await figurenbildAdresse(sprite) : null);
-      return adresse ? ([name, adresse] as const) : null;
-    }),
-  );
-  return Object.fromEntries(paare.filter((p) => p !== null));
 }
 
 /**
@@ -261,7 +239,7 @@ export async function ladeWelt(
         `grafik/stil-${kachelstil(fund.ort, fund.karte.innen, karte)}.png`,
       ),
       heldfigurbogen(erinnerung, gewaehlteFigur),
-      figurenbilderFuer(spriteVon, karte, andererBogen),
+      figurenbilderFuer(spriteVon, figurennamen(karte), andererBogen),
       ladeMoebel(karte, fund.ort.kennung),
       paketdateiAlsAdresseOderNull(jz.hintergrund),
       belebungsbilderFuer(karte),

@@ -140,7 +140,6 @@ function naechsterRand(
 export interface Winterangaben {
   readonly dach?: Dachangabe;
   readonly umriss?: boolean;
-  readonly hell?: boolean;
   readonly fein?: number;
 }
 
@@ -153,7 +152,6 @@ export function winterangaben(angabe: Moebelangabe): Winterangaben {
   return {
     ...(angabe.dach === undefined ? {} : { dach: dachfein(angabe.dach, fein) }),
     ...(angabe.dach_umriss === true ? { umriss: true } : {}),
-    ...(angabe.boden_hell === true ? { hell: true } : {}),
     ...(fein === 1 ? {} : { fein }),
   };
 }

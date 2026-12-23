@@ -3,8 +3,8 @@
  *
  * Warum: Die gekauften Bilder zeigen Sommer. Karten mit der Eigenschaft `jahreszeit` zeigen Winter:
  * - `winter` (Norden und Berge): Schneekappen auf Bäumen und Büschen, Schnee auf Dächern (winter.ts).
- * - `winter_mild` (Süden): Laubbäume kahl (kahlbaum.ts), Büsche und Hecken gedämpft, Schilf und
- *   Strandgras fahl; Nadelbäume und Häuser bleiben.
+ * - `winter_mild` (Süden): Laubbäume sind kahl gezeichnet (Katalogfeld `kahl`), Büsche und Hecken
+ *   gedämpft, Schilf und Strandgras fahl; Nadelbäume und Häuser bleiben.
  * - `herbst` (Epilog in Maple Falls ab `epilogHerbst`, 8.12.2026): grünes Laub der Laubbäume nach
  *   seiner Helligkeit dunkelrot, orange oder gelb, Büsche halb so stark, Schilf und Gras gilben leicht;
  *   Nadelbäume, Häuser und Blumen bleiben, kein Schnee.
@@ -15,7 +15,7 @@
  * Möbel; die Jahreszeit kommt aus der Karteneigenschaft `jahreszeit` (kartenbau schreibt sie).
  */
 import type Phaser from "phaser";
-import { kahl, kronenmaske } from "./kahlbaum";
+import { kronenmaske } from "./baumkrone";
 import type { Teilchenart } from "./teilchen";
 import { toeneWasserDaten, wassertonDer } from "./wasserpalette";
 import {
@@ -48,7 +48,7 @@ const FAHL_STROH = [
 const HECKE = /hecke|busch/i;
 /** Gezeichnete Grashänge (Art „boden“) färben sich wie das Gras um sie (winter.py, HANG). */
 const HANG = /boeschung/i;
-const NADEL = /nadel|kiefer|tanne|zeder|zypresse|pinie|kegelbaum|mammut/i;
+const NADEL = /nadel|kiefer|tanne|zeder|fichte|zypresse|pinie|kegelbaum|mammut/i;
 
 /**
  * Winter ohne Schnee: Grün wird fahl (zum Grau mit einem Stich Stroh), alles andere bleibt.
@@ -168,9 +168,8 @@ function jedesPixel(
 
 /**
  * Ein Möbelbild (RGBA, an Ort und Stelle) für die Jahreszeit nach seiner Sorte; wie `faerbe` in
- * winter.py. Beispiel: Laubbaum im Winter ohne Schnee → kahl, sein Schatten am Boden fahl; `hell`
- * (Katalogfeld `boden_hell`) gibt ihm den halben Schleier. `fein`: Bild in feiner Auflösung
- * (Katalogfeld `quelle_fein`); Kappen, Umrisse und Äste wirken im Spiel gleich dick wie bei 1.
+ * winter.py. Beispiel: Schilf im Winter ohne Schnee → fahl. `fein`: Bild in feiner Auflösung
+ * (Katalogfeld `quelle_fein`); Kappen und Umrisse wirken im Spiel gleich dick wie bei 1.
  */
 export function faerbeDaten(
   sorte_: Sorte,
@@ -180,7 +179,7 @@ export function faerbeDaten(
   hoehe: number,
   zusatz: Winterangaben = {},
 ): void {
-  const { dach, umriss = false, hell = false, fein = 1 } = zusatz;
+  const { dach, umriss = false, fein = 1 } = zusatz;
   if (zeit === "winter") {
     if (sorte_ === "haus") {
       const alt = umriss ? Uint8ClampedArray.from(d) : null;
@@ -198,10 +197,8 @@ export function faerbeDaten(
     else if (sorte_ === "pflanze") jedesPixel(d, herbstgras);
     return;
   }
-  if (sorte_ === "laubbaum") {
-    kahl(d, breite, hoehe, hell, fein);
-    jedesPixel(d, fahlfarbe);
-  } else if (sorte_ === "pflanze") {
+  // Das Laub fällt nicht durch Rechnen: Hier stehen gezeichnete kahle Bäume (Katalogfeld `kahl`).
+  if (sorte_ === "laubbaum" || sorte_ === "pflanze") {
     jedesPixel(d, fahlfarbe);
   } else if (sorte_ === "busch") {
     jedesPixel(d, (r, g, b) => (laub(r, g, b).laub ? winterlaub(r, g, b) : null));
@@ -245,8 +242,6 @@ export interface Texturteil {
   readonly umriss?: boolean;
   /** Geländer oder Durchgang: In einer offenen Halle verschneit nur der Rasen im Bild. */
   readonly rand?: boolean;
-  /** Katalogfeld `boden_hell`: kahler Baum auf hellem Belag, halber Schleier (kahlbaum.ts). */
-  readonly hell?: boolean;
   /** Feine Auflösung des Bildes (Katalogfeld `fein`, feinbild.ts); fehlt bei 1. */
   readonly fein?: number;
 }
@@ -261,8 +256,8 @@ export function mitSchnee(
 
 /**
  * Ersetzt geladene Texturen durch umgefärbte Leinwände (gleicher Schlüssel). Jedes Möbel auf einem
- * Bogen wird für sich gefärbt (eigene Schneekappe, eigener kahler Baum), danach sein Paketwasser im
- * Wasserton der Karte (Eigenschaft `wasserton` der Tiled-Karte `karte`, wasserpalette.ts; wie der
+ * Bogen wird für sich gefärbt (eigene Schneekappe), danach sein Paketwasser im Wasserton
+ * der Karte (Eigenschaft `wasserton` der Tiled-Karte `karte`, wasserpalette.ts; wie der
  * Hintergrund: erst Jahreszeit, dann Wasserton). Die Rahmen der Textur gehen dabei verloren; die
  * Szene legt sie danach neu an (moebel.ts, richteMoebelrahmenEin).
  */

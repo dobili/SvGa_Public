@@ -1,5 +1,5 @@
 /**
- * Tests für jahreszeitfarben.ts, kahlbaum.ts und dachschnee (winter.ts): Winter ohne Schnee im Süden
+ * Tests für jahreszeitfarben.ts und dachschnee (winter.ts): Winter ohne Schnee im Süden
  * und Schnee auf Dächern (RO53.5). Die Prüfsummen stehen gleich in
  * pipeline/tests/test_abenteuer_winter.py: App und Pipeline färben Pixel für Pixel gleich.
  */
@@ -13,7 +13,6 @@ import {
   jahreszeitDer,
   sorte,
 } from "./jahreszeitfarben";
-import { kahl } from "./kahlbaum";
 import { dachende, dachschnee } from "./winter";
 
 const BREITE = 24;
@@ -82,33 +81,19 @@ describe("Winter ohne Schnee", () => {
     expect(fahlfarbe(150, 110, 70)).toEqual([150, 110, 70]);
   });
 
-  it("kahler Baum Pixel für Pixel wie die Pipeline", () => {
-    const baum = probebaum();
-    kahl(baum, BREITE, HOEHE);
-    expect(pruefsumme(baum)).toBe(225325905);
-    const herbst = probebaum([200, 90, 40]);
-    kahl(herbst, BREITE, HOEHE);
-    expect(pruefsumme(herbst)).toBe(227397915);
-  });
-
-  it("auf hellem Belag halber Schleier, Pixel für Pixel wie die Pipeline", () => {
-    const baum = probebaum();
-    kahl(baum, BREITE, HOEHE, true);
-    expect(pruefsumme(baum)).toBe(223189155);
-    const ueberFaerben = probebaum();
-    faerbeDaten("laubbaum", "winter_mild", ueberFaerben, BREITE, HOEHE, { hell: true });
-    const ohne = probebaum();
-    faerbeDaten("laubbaum", "winter_mild", ohne, BREITE, HOEHE);
-    expect(pruefsumme(ueberFaerben)).not.toBe(pruefsumme(ohne));
-  });
-
-  it("Laubbäume werden kahl, Nadelbäume bleiben", () => {
+  it("entlaubt keinen Baum durch Rechnen: der Umriss bleibt, Nadelbäume bleiben ganz", () => {
+    // Der Autor möchte den gerechneten kahlen Baum nicht mehr sehen (22.12.2026); kahle Bäume sind
+    // gezeichnet (test_abenteuer_kahle_baeume.py prüft die Karten).
+    const deckung = (d: Uint8ClampedArray) => d.filter((_, i) => i % 4 === 3);
     const nadel = probebaum();
     faerbeDaten("nadelbaum", "winter_mild", nadel, BREITE, HOEHE);
     expect([...nadel]).toEqual([...probebaum()]);
     const laub = probebaum();
     faerbeDaten("laubbaum", "winter_mild", laub, BREITE, HOEHE);
-    expect([...laub]).not.toEqual([...probebaum()]);
+    expect([...deckung(laub)]).toEqual([...deckung(probebaum())]);
+    const pflanze = probebaum();
+    faerbeDaten("pflanze", "winter_mild", pflanze, BREITE, HOEHE);
+    expect([...laub]).toEqual([...pflanze]);
   });
 });
 
@@ -141,6 +126,8 @@ describe("Schnee auf Dächern", () => {
 describe("Sorte und Jahreszeit", () => {
   it("ordnet Möbel nach Art und Name", () => {
     expect(sorte("pw7Tanne", "baum")).toBe("nadelbaum");
+    // Fichten galten als Laubbaum und verloren am Geysirbecken ihre Nadeln (22.12.2026)
+    expect(sorte("ntFichteGross", "baum")).toBe("nadelbaum");
     expect(sorte("wg4Laubbaum", "baum")).toBe("laubbaum");
     expect(sorte("cc4Hecke", undefined)).toBe("busch");
     expect(sorte("ws5Schilf", "pflanze")).toBe("pflanze");

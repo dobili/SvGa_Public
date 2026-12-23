@@ -69,7 +69,7 @@ Statisten und Tieren, eingebettet in einen React-Rahmen. Der Code liegt in
 - `durchblick.ts`, `durchblickschicht.ts`: Kronen und hohe Vordergrundbilder, die den Helden oder
   eine sprechende Figur verdecken, werden weich halb durchsichtig; Tiefe und Kollision bleiben.
 - `toenung.ts` und `toenungsschicht.ts`, `teilchen.ts` und `teilchenbahn.ts`, `schneefall.ts`,
-  `winter.ts`, `jahreszeitfarben.ts`, `kahlbaum.ts`: Licht, Teilchen und Winter ohne eigene
+  `winter.ts`, `jahreszeitfarben.ts`, `baumkrone.ts`: Licht, Teilchen und Winter ohne eigene
   Schneebilder. `uhrtoenung.ts`, `tageslicht.ts`, `lichtquellen.ts`, `lampenschein.ts`: Licht nach
   der Spieluhr, abends mit Lampenschein.
 

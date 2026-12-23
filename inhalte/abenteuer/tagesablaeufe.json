@@ -10152,7 +10152,7 @@
       ]
     },
     "zane": {
-      "fest_wenn": "nicht bullyZaneBesiegt",
+      "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
       "kind": false,
       "bloecke": [
@@ -10198,7 +10198,7 @@
       ]
     },
     "dante": {
-      "fest_wenn": "nicht bullyZaneBesiegt",
+      "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
       "kind": false,
       "bloecke": [
@@ -10244,7 +10244,7 @@
       ]
     },
     "jojo": {
-      "fest_wenn": "nicht bullyZaneBesiegt",
+      "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
       "kind": false,
       "bloecke": [
@@ -10290,7 +10290,7 @@
       ]
     },
     "rae": {
-      "fest_wenn": "nicht bullyRaeBesiegt",
+      "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
       "kind": false,
       "bloecke": [
@@ -10627,7 +10627,7 @@
       "vielfalt_ausnahme": "gast_ihrer_stunde"
     },
     "mika": {
-      "fest_wenn": "nicht bullyRaeBesiegt",
+      "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
       "kind": false,
       "bloecke": [
@@ -10683,7 +10683,7 @@
       ]
     },
     "brick": {
-      "fest_wenn": "nicht bullyRaeBesiegt",
+      "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
       "kind": false,
       "bloecke": [

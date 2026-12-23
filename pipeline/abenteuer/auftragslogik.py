@@ -58,6 +58,11 @@ BRINGWORTE = re.compile(r"\b(bring|übergeb|geben\b)", re.IGNORECASE)
 GEPRUEFT: dict[str, str] = {
     "summitCity.studie#0": "Haraldsen sitzt in Wards Hütte, traut sich aber seit dreißig Jahren nicht "
     "(„nie übers Herz gebracht“, „sag nicht, von wem“); Ward: „Und jetzt schickt er ein Kind.“",
+    **dict.fromkeys(
+        ("riverton.bullyClique#0", "riverton.bullyClique#1"),
+        "Kein Botengang: Zane, Dante und Jojo sind eine Gruppe; der Pfeil zeigt auf die Mitläufer, "
+        "die für die Clique noch zu schlagen sind (23.12.2026).",
+    ),
 }
 
 

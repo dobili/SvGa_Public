@@ -16,7 +16,7 @@ import pytest
 HAUPTORDNER = Path(__file__).resolve().parents[2]
 INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
 STAND = Path(__file__).resolve().parent / "altstaende" / "vor-reisen-nach-highway-aufbruch.json"
-MERKER = ("reisenZuDritt", "mamaVorausDelacroix", "junoInDelacroixGewesen")
+MERKER = ("reisenZuDritt", "mamaVorausDelacroix", "junoInDelacroixGewesen", "mamaHeimgefahren")
 ALTE_ORTE = (
     "cedarCreek.aussen",
     "riverton.aussen",
@@ -69,3 +69,39 @@ def test_im_alten_stand_geht_mama_erst_nach_einer_neuen_fahrt_mit():
 def test_nach_der_arena_reist_niemand_mehr_mit():
     danach = {"reisenZuDritt": True, "arenaGesehen": True, "abschiedGesehen": True}
     assert all("mutter" not in wer for wer in _begleiter(danach).values())
+
+
+ANKUNFT = """
+const fs = require("fs");
+const { Compiler } = require("./app/node_modules/inkjs/compiler/Compiler");
+const quelle = fs.readFileSync("inhalte/abenteuer/dialoge/de/desert-springs-aussen.ink", "utf8");
+const g = new Compiler(quelle).Compile();
+for (const name of ["beginnePartie", "gibKarte", "reise"]) g.BindExternalFunction(name, () => null);
+const werte = JSON.parse(process.argv[1]);
+for (const [name, wert] of Object.entries(werte)) g.variablesState[name] = wert;
+const zeilen = [];
+for (let i = 0; i < 2; i++) {
+  g.ChoosePathString("ankunft_zu_fuss");
+  zeilen.push(g.ContinueMaximally());
+}
+console.log(JSON.stringify(zeilen));
+"""
+
+
+def test_nach_der_heimfahrt_sagt_mama_wie_sie_zurueckkam():
+    """Fund 23.12.2026: Mama fuhr mit nach Hause und stand danach wortlos wieder in Desert Springs."""
+    if shutil.which("node") is None or not INKJS.exists():
+        pytest.skip("Node oder app/node_modules/inkjs fehlt (vorher im Ordner app/ npm ci)")
+    werte = {"ankunftDesertSpringsGesehen": True, "endeAkt1Gesehen": True, "endeAkt3Gesehen": True}
+    werte |= {"mamaHeimgefahren": True, "wuesteWiedersehenErzaehlt": True}
+    lauf = subprocess.run(
+        ["node", "-e", ANKUNFT, json.dumps(werte)],
+        cwd=HAUPTORDNER,
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=True,
+    )
+    erste, zweite = json.loads(lauf.stdout)
+    assert "Der Fernbus war schneller" in erste
+    assert "Fernbus" not in zweite

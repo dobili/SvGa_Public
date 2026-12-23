@@ -73,6 +73,8 @@ VAR amplatz = true
 VAR ablauf = "szene"
 VAR hierKarte = ""
 VAR reisenZuDritt = false
+// Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
+VAR mamaHeimgefahren = false
 
 // ---------------------------------------------------------------- Rätseltafel
 
@@ -415,6 +417,7 @@ A white boxwood pawn. A square is burned into the underside of its base. #sprech
 === zurueck_park ===
 {reisenZuDritt:
     ~ reisenZuDritt = false
+    ~ mamaHeimgefahren = true
     Mama takes your backpack. “I'll go put the kettle on.” #sprecher:erzaehler
 }
 {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:
@@ -431,6 +434,7 @@ I'm heading home. See you later! #sprecher:juno #stimmung:froh
 === stamm_s2 ===
 {reisenZuDritt:
     ~ reisenZuDritt = false
+    ~ mamaHeimgefahren = true
     Mama takes your backpack. “I'll go put the kettle on.” #sprecher:erzaehler
 }
 {nadelCedarCreek >= 1:

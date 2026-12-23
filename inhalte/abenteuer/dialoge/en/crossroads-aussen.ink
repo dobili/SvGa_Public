@@ -43,6 +43,8 @@ VAR coachCrossroadsGetroffen = false
 // Mama und Juno sind mit {held} unterwegs (Fernbus ab Crossroads, Entscheidung des Autors 22.12.2026):
 // Sie gehen dann auch in den alten Orten mit (orte.json `begleiter`); in Maple Falls endet es.
 VAR reisenZuDritt = false
+// Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
+VAR mamaHeimgefahren = false
 VAR junoInDelacroixGewesen = false
 
 // ---------------------------------------------------------------- Ankunft (Szene 93)
@@ -244,6 +246,7 @@ At the bus stop hangs a timetable with every town. The long-distance bus is just
 The driver leans out of the window: “I drive the big loop, once through every town on the timetable. Get off wherever you like.” #sprecher:erzaehler
 + [Maple Falls]
     ~ reisenZuDritt = false
+    ~ mamaHeimgefahren = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:You get on.|You all get on.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away. Hours later, beyond the maple trees, the waterfall of Maple Falls roars. #sprecher:erzaehler #szenenbild:fernbusSommer
     {not arenaGesehen and not abschiedGesehen:In Maple Falls Juno takes off, over to the yellow house. Mama goes ahead to unlock the door.} #sprecher:erzaehler

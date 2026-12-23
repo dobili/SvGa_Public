@@ -43,6 +43,8 @@ VAR coachCrossroadsGetroffen = false
 // Mama und Juno sind mit {held} unterwegs (Fernbus ab Crossroads, Entscheidung des Autors 22.12.2026):
 // Sie gehen dann auch in den alten Orten mit (orte.json `begleiter`); in Maple Falls endet es.
 VAR reisenZuDritt = false
+// Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
+VAR mamaHeimgefahren = false
 VAR junoInDelacroixGewesen = false
 
 // ---------------------------------------------------------------- Ankunft (Szene 93)
@@ -244,6 +246,7 @@ An der Haltestelle hängt ein Fahrplan mit allen Städten. Der Fernbus biegt ger
 Die Fahrerin lehnt sich aus dem Fenster: „Ich fahre die große Runde, einmal durch alle Städte auf dem Fahrplan. Steig aus, wo du willst.“ #sprecher:erzaehler
 + [Maple Falls]
     ~ reisenZuDritt = false
+    ~ mamaHeimgefahren = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:Du steigst ein.|Ihr steigt ein.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     Der Fernbus fährt los. Stunden später rauscht hinter den Ahornbäumen der Wasserfall von Maple Falls. #sprecher:erzaehler #szenenbild:fernbusSommer
     {not arenaGesehen and not abschiedGesehen:In Maple Falls rennt Juno los, hinüber zum gelben Haus. Mama geht schon mal aufschließen.} #sprecher:erzaehler

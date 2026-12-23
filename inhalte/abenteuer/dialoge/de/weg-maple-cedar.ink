@@ -73,6 +73,8 @@ VAR amplatz = true
 VAR ablauf = "szene"
 VAR hierKarte = ""
 VAR reisenZuDritt = false
+// Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
+VAR mamaHeimgefahren = false
 
 // ---------------------------------------------------------------- Rätseltafel
 
@@ -418,6 +420,7 @@ Ein weißer Bauer aus Buchsbaum. Unter dem Fuß ist ein Feld eingebrannt. #sprec
 === zurueck_park ===
 {reisenZuDritt:
     ~ reisenZuDritt = false
+    ~ mamaHeimgefahren = true
     Mama nimmt dir den Rucksack ab. „Ich setz schon mal Wasser auf.“ #sprecher:erzaehler
 }
 {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:
@@ -434,6 +437,7 @@ Ich geh nach Hause. Bis nachher! #sprecher:juno #stimmung:froh
 === stamm_s2 ===
 {reisenZuDritt:
     ~ reisenZuDritt = false
+    ~ mamaHeimgefahren = true
     Mama nimmt dir den Rucksack ab. „Ich setz schon mal Wasser auf.“ #sprecher:erzaehler
 }
 {nadelCedarCreek >= 1:

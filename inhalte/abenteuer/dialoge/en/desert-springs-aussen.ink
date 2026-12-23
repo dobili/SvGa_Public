@@ -60,13 +60,21 @@ VAR spruchkarteErklaert = false
 VAR tageszeit = "tag"
 VAR amplatz = true
 VAR reisenZuDritt = false
+// Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
+VAR mamaHeimgefahren = false
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
 === ankunft_zu_fuss ===
 {ankunftDesertSpringsGesehen:
     The path out of the canyon ends at the main street of Desert Springs. #sprecher:erzaehler
-    {mamaHier() and not reisenZuDritt and not wuesteWiedersehenErzaehlt:
+    // Rückkehr nach der Heimfahrt (23.12.2026): Mama stand wieder hier, ohne dass jemand sagte, wie sie herkam.
+    {
+    - mamaHier() and not reisenZuDritt and mamaHeimgefahren:
+        ~ mamaHeimgefahren = false
+        ~ wuesteWiedersehenErzaehlt = true
+        Mom is already here{junoHier():, and so is Juno}. “The coach was faster than you.” #sprecher:erzaehler
+    - mamaHier() and not reisenZuDritt and not wuesteWiedersehenErzaehlt:
         ~ wuesteWiedersehenErzaehlt = true
         {junoHier():Juno and Mama are|Mama is} already coming to meet you. #sprecher:erzaehler
     }
@@ -293,7 +301,7 @@ Black to move. #sprecher:erzaehler #pause:3
 On the timetable: morning train to Port Delacroix and Cedar Creek. The train's about to leave. Where to? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
-    {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the coach home, from the end of Main Street. The train here only goes to Port Delacroix and Maple Falls.”} #sprecher:erzaehler
+    {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the coach home, from the end of Main Street. The train here only goes to Port Delacroix and Cedar Creek.”} #sprecher:erzaehler
 }
 + [“To Port Delacroix.”]
     // Hauptchat 11.12.2026: Mama ist erst ab endeAkt3 in Desert Springs (Begleiterin hier, nicht in Port Delacroix
@@ -334,6 +342,7 @@ On the timetable: morning train to Port Delacroix and Cedar Creek. The train's a
     The train rolls out of the little station. The desert shrinks behind you until forests come again. #sprecher:erzaehler #szenenbild:zugWueste
     It isn't until the next morning that it stops in Cedar Creek, at the end of the line. From there the bus goes to Maple Falls. #sprecher:erzaehler #uhr:morgen
     {mamaHier():
+        ~ mamaHeimgefahren = true
         In Maple Falls Mama goes ahead to unlock the door.{highwayAufbruchGesehen: Juno runs over to the yellow house.} #sprecher:erzaehler
     }
     ~ reise("mapleFalls.park", "bushaltestelle")

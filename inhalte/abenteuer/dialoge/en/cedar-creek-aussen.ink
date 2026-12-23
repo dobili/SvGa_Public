@@ -85,6 +85,8 @@ VAR briefKetteringZugestellt = false
 // Aus maple-falls-park.ink (Abschrift des Briefs von A. W.); hier nur gelesen (ende_akt1, Wahl „Die Fernpartie“).
 VAR abernathyBrief = false
 VAR reisenZuDritt = false
+// Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
+VAR mamaHeimgefahren = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -595,6 +597,7 @@ On the timetable: Cedar Creek to Riverton. The next train will be here in a mome
     The bus rolls along the country road. Behind you the cedars grow smaller. #sprecher:erzaehler #szenenbild:busfahrtZedern
     {reisenZuDritt:
         ~ reisenZuDritt = false
+        ~ mamaHeimgefahren = true
         In Maple Falls Mama goes ahead to unlock the door, and Juno runs over to the yellow house. #sprecher:erzaehler
     }
     ~ reise("mapleFalls.park", "bushaltestelle")

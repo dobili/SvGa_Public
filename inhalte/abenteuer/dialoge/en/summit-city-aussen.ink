@@ -93,7 +93,7 @@ That's from my photo! You've got ketchup on your chin! #sprecher:juno #stimmung:
 {rivale} nods, puts the phone away and walks to the gondola. #sprecher:erzaehler #gehe:victorAnkunft>seilbahnTal
 * [“The coach who isn't a person.”]
 - The one on the other end was a person. But I think he's only the messenger. #sprecher:ambrose #stimmung:nachdenklich #schwenk:held
-The grandmaster's hut is an hour above the town. Mom stays down here. #sprecher:erzaehler
+The grandmaster's hut is up on the slope above the town. Mom stays down here. #sprecher:erzaehler
 She beat me in nineteen moves. I don't want to run into her on the very first day. #sprecher:mutter #stimmung:nachdenklich
 -> END
 

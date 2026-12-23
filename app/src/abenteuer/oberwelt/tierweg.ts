@@ -18,6 +18,7 @@
  */
 import type { Belebung, Feld } from "./belebung";
 import type { Bewegung, Umgebung } from "./belebungsbewegung";
+import { ANSTOSS_S, brauchtAbstand, grossesTierVor, istGross, mitAbstand } from "./grosstiere";
 import type { Richtung } from "./szene";
 
 /** Tempo eines verscheuchten Tiers in Kacheln je Sekunde (auch Tiere, die sonst nur sitzen). */
@@ -141,12 +142,15 @@ export function versperrt(
  * Die erste Weite kommt aus dem Zufall, dann wird kürzer gesucht; zuletzt ein Feld zur Seite oder
  * weg (eng zwischen Laterne, Zaun und Stühlen: der Hund vor der Veranda in Maple Falls). Kein Ziel
  * → null (dann lässt das Tier den Helden durch, `scheuche`).
+ * `seitlich`: zuerst ein oder zwei Felder zur Seite (große Tiere). Geradeaus weg liefen die Pferde an
+ * der Landstraße immer wieder vor ihm her, er kam erst nach fünf Sekunden an ihnen vorbei.
  */
 export function verscheuchziel(
   b: Pick<Bewegung, "x" | "y">,
   held: Feld,
   frei: (x: number, y: number) => boolean,
   zufall: () => number,
+  seitlich = false,
 ): Feld | null {
   const start = { x: Math.round(b.x), y: Math.round(b.y) };
   const dx = start.x - Math.round(held.x);
@@ -156,6 +160,15 @@ export function verscheuchziel(
       ? { x: Math.sign(dx) || 1, y: 0 }
       : { x: 0, y: Math.sign(dy) || 1 };
   const richtungen = [weg, { x: weg.y, y: weg.x }, { x: -weg.y, y: -weg.x }];
+  const bei = (r: Feld, n: number) => ({ x: start.x + r.x * n, y: start.y + r.y * n });
+  const begehbar = (f: Feld) => frei(f.x, f.y);
+  // Zuerst zu der Seite, zu der es schon versetzt steht: Der lange Körper ist dort schneller fort.
+  const versatz = (r: Feld) => (b.x - held.x) * r.x + (b.y - held.y) * r.y;
+  const seiten = richtungen.slice(1).sort((p, q) => versatz(q) - versatz(p));
+  for (const r of seitlich ? seiten : []) {
+    if (!begehbar(bei(r, WEITE_ENG))) continue;
+    return begehbar(bei(r, WEITE_MINDESTENS)) ? bei(r, WEITE_MINDESTENS) : bei(r, WEITE_ENG);
+  }
   const spanne = WEITE_HOECHSTENS - WEITE_MINDESTENS + 1;
   const erste = WEITE_MINDESTENS + Math.floor(zufall() * spanne);
   for (let i = 0; i < spanne; i++) {
@@ -177,6 +190,12 @@ function richtungZu(b: Pick<Bewegung, "x" | "y">, ziel: Feld): Richtung {
   return ziel.y > Math.round(b.y) ? "unten" : "oben";
 }
 
+/** Liegt das Ziel in der Richtung, in der der Held vor dem Tier steht (nicht zur Seite)? */
+function laeuftVorher(b: Pick<Bewegung, "x" | "y">, held: Feld, ziel: Feld): boolean {
+  const waagerecht = Math.abs(b.x - held.x) >= Math.abs(b.y - held.y);
+  return waagerecht ? ziel.x !== Math.round(b.x) : ziel.y !== Math.round(b.y);
+}
+
 /**
  * Schickt das Tier zum Ziel weg vom Helden. Es dreht sich sofort zum Ziel: Mit dem alten Blick
  * prüfte `versperrt` das Feld des Helden oder den Stein dahinter, das Tier wartete und kehrte auf
@@ -188,12 +207,18 @@ export function scheuche(
   held: Feld,
   frei: (x: number, y: number) => boolean,
   zufall: () => number,
+  seitlich = false,
 ) {
-  const ziel = verscheuchziel(b, held, frei, zufall);
-  if (!ziel) {
+  const ziel = verscheuchziel(b, held, frei, zufall, seitlich);
+  // Ein großes Tier läuft nur einmal geradeaus vor ihm her, dann lässt es ihn durch: In der engen
+  // Weide an der Landstraße dauerte es sonst fünf Sekunden (Herdenprobe 22.12.2026).
+  const geradeaus = seitlich && ziel !== null && laeuftVorher(b, held, ziel);
+  if (!ziel || (geradeaus && b.liefVorher)) {
     b.durchlass = DURCHLASS_S;
+    b.liefVorher = false;
     return false;
   }
+  b.liefVorher = geradeaus;
   b.ziel = ziel;
   b.richtung = richtungZu(b, ziel);
   b.flieht = true;
@@ -292,7 +317,7 @@ export class Tierweg<T extends { readonly v: Belebung; readonly b: Bewegung }> {
 
   /**
    * Nach jedem Bild: merkt den Helden; drängt er länger als DRAENGEN_S gegen ein Tier (er geht und
-   * blickt auf dessen Feld), weicht es aus.
+   * blickt auf dessen Feld), weicht es aus; ein großes schon nach der Berührung (ANSTOSS_S).
    */
   nachBild(u: Umgebung, dt: number): void {
     this.letzte = u;
@@ -303,21 +328,38 @@ export class Tierweg<T extends { readonly v: Belebung; readonly b: Bewegung }> {
       return;
     }
     this.draengen += dt;
-    if (this.draengen < DRAENGEN_S) return;
+    if (this.draengen < (istGross(tier.v) ? ANSTOSS_S : DRAENGEN_S)) return;
     this.draengen = 0;
-    scheuche(tier.b, u.held, u.frei, u.zufall);
+    scheuche(tier.b, u.held, this.umgebungFuer(tier, u).frei, u.zufall, brauchtAbstand(tier.v));
+  }
+
+  /** Die Umgebung dieses Tiers: große halten Abstand voneinander (grosstiere.ts), sonst `u`. */
+  umgebungFuer(d: T, u: Umgebung): Umgebung {
+    if (!brauchtAbstand(d.v)) return u;
+    const andere = this.darsteller().filter((a) => a !== d && brauchtAbstand(a.v));
+    return mitAbstand(
+      u,
+      d.b,
+      andere.map((a) => a.b),
+    );
   }
 
   /** Das Tier am Boden direkt vor dem Helden, nach dem letzten Bild; sonst null. */
   tierVorHeld(): T | null {
     const u = this.letzte;
-    return u?.heldBlick ? tierVor(u.held, u.heldBlick, this.darsteller()) : null;
+    if (!u?.heldBlick) return null;
+    const tiere = this.darsteller();
+    // Zuerst das große Tier, an dem er wirklich hängt: Hinter einer Kuh, die ihn durchließ, stand
+    // sonst die zweite, und ausweichen sollte immer wieder die erste (grosstiere.test.ts, Zaun).
+    return grossesTierVor(u.held, u.heldBlick, tiere) ?? tierVor(u.held, u.heldBlick, tiere);
   }
 
   /** Verscheucht das Tier vor dem Helden (Aktionsknopf); false, wenn keins da ist oder kein Platz. */
   verscheuche(): boolean {
     const tier = this.tierVorHeld();
     const u = this.letzte;
-    return tier !== null && u !== null && scheuche(tier.b, u.held, u.frei, u.zufall);
+    if (tier === null || u === null) return false;
+    const { frei } = this.umgebungFuer(tier, u);
+    return scheuche(tier.b, u.held, frei, u.zufall, brauchtAbstand(tier.v));
   }
 }

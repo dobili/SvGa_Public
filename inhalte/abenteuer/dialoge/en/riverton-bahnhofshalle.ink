@@ -262,12 +262,8 @@ The train to Cedar Creek stands ready to leave at the platform. Through the wind
 }
 // Lektorat 20.11.2026: Nach „Nicht jetzt“ nicht noch einmal Zug, Juno, Klavierbauer und neun Schläge.
 {uhrAngebotGesehen: -> uhr_wieder}
-// Plausibility act 2 (11.12.2026): Pops runs a newsstand, not a snack bar; only those who know him hear this.
-{popsGetroffen:
-    You spent a long time at Pops'. At his newsstand he has set up a blitz corner, two clocks on the stack of papers, and his regulars are lining up. #sprecher:erzaehler #szenenbild:brueckeImbissBlitz
-- else:
-    You spent the whole day out in Riverton, from one board to the next. #sprecher:erzaehler
-}
+// Bild und Satz (23.12.2026): Das Bild zeigt einen Tresen am Fluss, keinen Zeitungsstand (siehe de).
+You spent a long time at the café on the promenade. Chess clocks stand on the counter, and the regulars line up to play blitz against you. #sprecher:erzaehler #szenenbild:brueckeImbissBlitz
 In the evening you take one more walk along the promenade and then head back to the station. #sprecher:erzaehler #szenenbild:brueckeRivertonAbend #uhr:abend #licht:abend
 Your train is gone. The next one leaves in fifty minutes. #sprecher:erzaehler #szenenbild:aus
 Juno falls asleep on the bench, her head on the journal. #sprecher:erzaehler

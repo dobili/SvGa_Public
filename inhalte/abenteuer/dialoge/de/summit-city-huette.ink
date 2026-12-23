@@ -221,6 +221,7 @@ Was willst du? #sprecher:ward #stimmung:nachdenklich
 // Kapitel 52, vor der Partie: Mama kommt zum ersten Mal den Pfad herauf, am Morgen nach Victors
 // Seite (orte.json summitCity.mutterHuette); als Begleiterin geht sie nie mit in die Hütte.
 === ward_laurie ===
+// Probelauf Akt 4 (23.12.2026): Mama setzte sich außerhalb des Bildes; #schwenk:8,6 zeigt beide Sessel und das Brett.
 ~ wardLaurieGesagt = true
 // Spieltest S5 (9.12.2026): Mama kam am Vorabend schon mit herein. Jetzt kommt sie am Morgen den
 // Pfad herauf und durch die Tür (orte.json summitCity.mutterHuette, auftritt.wartet).
@@ -230,7 +231,7 @@ Sie und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
 Du warst die Beste in dem Jahr. Ich hätte es dir sagen sollen. #sprecher:ward #stimmung:nachdenklich #pause:2 #gehe:mutterHuette>6,7
-Mama sagt nichts. Sie setzt sich in den zweiten Ohrensessel und steckt die Hände in die Ärmel, und ihre Augen glänzen. #sprecher:erzaehler #stelle:mutterHuette>6,6>sitzt:rechts
+Mama sagt nichts. Sie setzt sich in den zweiten Ohrensessel und steckt die Hände in die Ärmel, und ihre Augen glänzen. #sprecher:erzaehler #stelle:mutterHuette>6,6>sitzt:rechts #schwenk:8,6
 * [Zum Brett gehen]
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 19): Ward sitzt im Sessel, der Kamin ist weit weg: die Nadel liegt auf dem Tisch.
 - Die Nadel liegt neben dem Brett. Ein kleiner Berggipfel aus Metall, schlicht, ohne alles. #sprecher:erzaehler
@@ -303,13 +304,14 @@ Da siehst du, wie alt man werden kann, ohne fertig zu sein. #sprecher:ward #stim
 
 === ward_nadel ===
 Sie steckt dir die Nadel an. Die achte. #sprecher:erzaehler #klang:fanfare
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 20): Kit und Haraldsen sitzen an den Clubtischen außerhalb des Ausschnitts: hörbar statt sichtbar.
-{rivale} klatscht, allein, dreimal, ungeschickt. Dann Mama. Von den Clubtischen klatschen Kit und Mr. Haraldsen mit. #sprecher:erzaehler
-Juno hüpft neben dir auf und ab, das Tagebuch schon offen. #sprecher:erzaehler
+// Probelauf Akt 4 (23.12.2026): Beim Klatschen war niemand im Bild. Die Kamera zeigt {rivale} und Mama; Kit und Haraldsen
+// sind je nach Uhrzeit nicht in der Hütte und werden nicht genannt.
+{rivale} klatscht, allein, dreimal, ungeschickt. Dann Mama, aus ihrem Sessel, und sie hört lange nicht auf. #sprecher:erzaehler #schwenk:8,6
+Juno hüpft neben dir auf und ab, das Tagebuch schon offen. #sprecher:erzaehler #schwenk:held
 Acht! Acht! #sprecher:juno #stimmung:froh
 Ich hab eine Seite frei gelassen! #sprecher:juno #stimmung:froh
 // Hauptweg (11.12.2026): Juno plant die Reise zur Meisterschaft im Tagebuch, die Strecke hat Mama ihr gesagt.
-Die nächste ist für die Meisterschaft! Mama sagt, morgen geht es hinunter zum Geysirbecken und dann nach Crossroads. #sprecher:juno #stimmung:froh
+Die nächste ist für die Meisterschaft! Mama sagt, von hier geht es hinunter zum Geysirbecken und dann nach Crossroads. #sprecher:juno #stimmung:froh
 // Nach dem Abschied (abschiedGesehen) antwortet Ambrose nicht mehr; die Szene endet bei Juno.
 {abschiedGesehen: -> ward_nadel_ende}
 * [„Es war keine schöne Partie.“]
@@ -448,9 +450,9 @@ Ward hat das Heft vor Jahren im Antiquariat in Desert Springs gekauft. Der Zette
 === ward_woche ===
 ~ brueckeWardGesehen = true
 Bevor du weiterspielst: eine Woche hier oben. Holz, Endspiele, Luft. #sprecher:ward #stimmung:neutral
-Am ersten Morgen hackst du Holz im Schnee. Ward stapelt die Scheite, ohne zu zählen, und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+Am ersten Morgen hackt Ward Holz im Schnee, und du stapelst die Scheite. Sie zählt nicht mit und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Abends am Kamin: König und Bauer gegen König, immer wieder, bis du die Felder siehst, bevor du sie zählst. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
-Am vierten Tag steigt ihr auf Schneeschuhen bis zur Bergstation. Oben verschwindet die Seilbahn im Weiß. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+Am vierten Tag steigt ihr auf Schneeschuhen bis zur Bergstation. Hoch oben am Fels hängt die Seilbahn, winzig klein. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
 Am Abend stellt Ward die Schneeschuhe an den Ofen. Morgen kommt jemand, sagt sie. Mehr nicht. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 

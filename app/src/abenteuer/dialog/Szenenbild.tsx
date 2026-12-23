@@ -7,11 +7,11 @@
  * Kartenwechsel einer Reise hat seine eigene Blende). Quer steht das Bild in der freien Fläche
  * neben der Textspalte (szenenbild.css). Der dunkle Grund deckt die Karte auch dann, wenn das Bild
  * noch lädt oder im Paket fehlt: Eine stehende Karte unter einer erzählten Fahrt war der Befund.
- * Hochkant sagt dialog/szenenbild.ts (bildmitte), welcher Teil des Bilds zu sehen ist.
+ * Hochkant sagt dialog/bildmitte.ts, welcher Teil des Bilds zu sehen ist.
  * Abhängigkeiten: dialog/usePaketbild.ts (Laden aus dem Paket), szenenbild.css.
  */
 import { type CSSProperties, useEffect, useState } from "react";
-import { bildmitte } from "./szenenbild";
+import { bildmitte } from "./bildmitte";
 import { usePaketbild } from "./usePaketbild";
 import "./szenenbild.css";
 

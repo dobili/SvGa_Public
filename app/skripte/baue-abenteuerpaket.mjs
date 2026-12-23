@@ -27,7 +27,7 @@ import { brettbilderDateien } from "./brettbilder-paket.mjs";
 import { alsWebp, webpPfad, wirdWebp } from "./paketbilder.mjs";
 import { ersatzportraets } from "./ersatzportraets.mjs";
 import { botplatzhalter } from "./botfiguren.mjs";
-import { alsGrossbild, HOCHGELADEN } from "./grossbilder.mjs";
+import { alsGrossbild, HOCHGELADEN, mitHeldenfassung } from "./grossbilder.mjs";
 import { liesOpusvermerk } from "./opusfassungen.mjs";
 import { kopiereTon } from "./abenteuerpaket-ton.mjs";
 import { HAUBEN, haubenbogenPng } from "./lebendschachhaube.mjs";
@@ -148,6 +148,7 @@ async function kopiereBilder() {
       1,
       undefined,
       true,
+      mitHeldenfassung(name, namen),
     );
   }
   // Vom Autor hochgeladen (PNG, JPG mit dem Namen aus dem Auftrag): ins Format des Spiels,
@@ -211,6 +212,7 @@ async function schreibe(
   staffel = 1,
   akt = undefined,
   hintergrund = false,
+  ersetzt = false,
 ) {
   const bild = typeof inhalt !== "string" && wirdWebp(quellpfad);
   const pfad = bild ? webpPfad(quellpfad) : quellpfad;
@@ -234,6 +236,7 @@ async function schreibe(
     ...(akt !== undefined ? { akt } : {}),
     // Großbilder laden nach dem Start mit (paket/aktton.ts, Feld hintergrund in schnittstelle/paket.ts).
     ...(hintergrund ? { hintergrund } : {}),
+    ...(ersetzt ? { ersetzt } : {}), // Szenenbild mit Fassung für Held und Heldin
   });
 }
 

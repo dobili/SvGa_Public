@@ -181,6 +181,7 @@
         "von": "4,8",
         "bis": "4,8",
         "rolle": "london",
+        "bild": "anderssen",
         "tun": "sitzt am mittleren Tisch und spielt Schach",
         "wann": "tag",
         "blick": "rechts",
@@ -195,6 +196,7 @@
         "von": "5,10",
         "bis": "5,10",
         "rolle": "london",
+        "bild": "statist.london-kutscher",
         "tun": "schauen zu",
         "wann": "tag",
         "blick": "oben"
@@ -208,6 +210,7 @@
         "von": "4,7",
         "bis": "4,7",
         "rolle": "london",
+        "bild": "statist.hist",
         "tun": "beugt sich über das Brett",
         "wann": "tag"
       }
@@ -248,6 +251,7 @@
         "von": "8,10",
         "bis": "8,10",
         "rolle": "london",
+        "bild": "statist.london-dame",
         "tun": "sitzt am Ecktisch und grübelt über einer Stellung",
         "wann": "tag",
         "blick": "rechts",

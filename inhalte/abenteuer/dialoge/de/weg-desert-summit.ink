@@ -456,7 +456,7 @@ Zeig, dass er reicht. #sprecher:zoe #stimmung:laechelt
     -> END
 
 === testteam_gitter_genug ===
-Zoe stellt die Figuren zurück in die Schachtel. #sprecher:erzaehler
+Zoe stellt die Figuren zurück in die Schachtel. #sprecher:erzaehler #schwenk:testteamZoe
 Dreimal ehrlich versucht. Das reicht uns. #sprecher:zoe #stimmung:laechelt
 Geh durch. #sprecher:zoe #stimmung:laechelt
 -> testteam_gitter_offen

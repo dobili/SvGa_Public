@@ -41,7 +41,22 @@
     },
     {
       "moebel": "gt7Klavier",
-      "feld": [12, 1]
+      "feld": [12, 1],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "........",
+        "........"
+      ],
+      "maske_fein_grund": "Vor dem Klavier ist der Boden frei, das Bild hat unten leeren Rand (Durchsicht der Kartenausnahmen 23.12.2026)"
     },
     {
       "moebel": "gt27SaloonTreppe",

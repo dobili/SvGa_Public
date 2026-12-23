@@ -276,7 +276,7 @@ She sends the violin case along with you. #sprecher:erzaehler
 It's evening. A few people have come into {musikhausOffen:the music house|the gym} to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus #uhr:abend
 You set the violin case on the arbiter's table, closed. Your cards lie next to it, face down. #sprecher:erzaehler #gehe:odile>15,6
 // Spieltest 9.12.2026 (Nr. 48): Miss Odile und der Held sitzen am Tisch bei der Spendenkasse (#stelle … >sitzt).
-Miss Odile sits down across the table from you, in a dress with little treble clefs. #sprecher:erzaehler #stelle:odile>14,6>sitzt:unten
+Miss Odile sits down across the table from you, in a dress with little treble clefs. #sprecher:erzaehler #stelle:odile>14,6>sitzt:unten #schwenk:odile
 A plan is not a sprint. I mean to play slowly. #sprecher:odile #stimmung:laechelt #stelle:held>14,8>sitzt:oben
 You'll think nothing is happening. #sprecher:odile #stimmung:laechelt
 Something is happening the whole time. Listen to the pawns. #sprecher:odile #stimmung:laechelt
@@ -376,7 +376,7 @@ Nobody claps. But faces that wouldn't look at you after the tournament are looki
 Remy stands between the tables, the trumpet under his arm. He says nothing. #sprecher:erzaehler #schwenk:remy
 He nods. Once. #sprecher:erzaehler #pause
 {nadelPortDelacroix > 0:
-    The pin is a little brass lyre, tarnished green where the salt water was. Miss Odile pins it on you, next to the glass one. #sprecher:erzaehler #schwenk:held
+    The pin is a little brass lyre, tarnished green where the salt water was. Miss Odile pins it on you, next to the glass one. #sprecher:erzaehler #schwenk:odile
 }
 // Hauptweg (11.12.2026): Miss Odile kennt die Strecke; der Wüstenzug fährt am Bahnhof ab, hält am Canyon, dort beginnt der Canyonpfad.
 Tomorrow morning the desert train leaves westward from the station. It stops at the canyon, and from there the old canyon trail leads to Desert Springs. Mira Castillo plays there, in a garage by the motel. #sprecher:odile #stimmung:laechelt #schwenk:odile

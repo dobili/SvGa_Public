@@ -12,7 +12,10 @@ Wasser und Wegen als geglätteten Umriss. Diese Prüfung hält fest, was davon a
    auffallen; die Prüfung stellt das sicher (jede Bodenart mit ``rand`` bekommt einen Auftrag).
 2. **Belag an Belag:** zwei verschiedene Böden stoßen aneinander, und keiner zeichnet einen
    Übergang (Saum aus saum.py, Bruchkante aus strassenart.py, Randkacheln oder weicher Rand).
-3. **Stichweg** (nur als Hinweis, ``--hinweise``): ein Wegende von höchstens ``STICHBREITE``
+3. **Erdzacke** (uferweg.py, seit 23.12.2026): ein Weg stößt höchstens drei Felder lang zwischen zwei
+   Wiesen ans Wasser. Das weiche Ufer rückt vom Weg ab, die Lücke wurde als Pfeilspitze aus Erde gemalt.
+   Punkt 1 sah sie nicht: Er prüft nur Kanten, die aus Kacheln gezeichnet werden.
+4. **Stichweg** (nur als Hinweis, ``--hinweise``): ein Wegende von höchstens ``STICHBREITE``
    Kacheln ohne Tür, Tor, Haus oder Steg davor. Das ist ein Fehler der Szene, nicht des Zeichners.
    Wegenden mit einem Ziel, das die Prüfung nicht kennt (Zaunlücke, Denkmal, Tunnel), stehen mit
    Grund in ``treppenrand_stichwege.py``; die übrigen meldet ``--hinweise`` als offen.
@@ -35,6 +38,7 @@ from pipeline.abenteuer.saum import GLEICHER_BELAG, GRUEN, saumart, uebergangsar
 from pipeline.abenteuer.strassenart import RANG
 from pipeline.abenteuer.treppenrand_stichwege import alle_stellen, geprueft
 from pipeline.abenteuer.uferart import bodenart, gezeichnetes_raster, uferbogen, weich
+from pipeline.abenteuer.uferweg import erdzacken
 
 # Ab so vielen Stufen von einer Kachel Höhe hintereinander ist eine Kachelkante eine Treppe.
 STUFEN = 3
@@ -219,7 +223,7 @@ HINWEIS = re.compile(r"^(?P<szene>\S+): Weg „.“ endet bei \((?P<x>\d+), (?P<
 
 
 def stichwege(name: str, szene: dict, moebel: dict, boeden: dict) -> list[str]:
-    """Hinweise zu Punkt 3: Wegenden ohne Ziel (Kappe im Rasen); nur Böden mit Randkacheln."""
+    """Hinweise zu Punkt 4: Wegenden ohne Ziel (Kappe im Rasen); nur Böden mit Randkacheln."""
     zeilen = gezeichnetes_raster(szene)
     stirn, frei, hinweise = stirnkanten(szene, moebel), _freie_kanten(szene, zeilen), []
     wege = sorted(z for z, art in szene.get("boeden", {}).items() if "rand" in boeden.get(art, {}))
@@ -264,13 +268,14 @@ def stichwegbilanz(hinweise: list[str]) -> tuple[list[str], list[tuple[str, Feld
 
 
 def befunde(name: str, szene: dict, boeden: dict) -> list[str]:
-    """Alle Befunde einer Szene (Kacheltreppen, Belag an Belag); nur Außenkarten.
+    """Alle Befunde einer Szene (Kacheltreppen, Belag an Belag, Erdzacken); nur Außenkarten.
 
     Beispiel: Hütten am Long Ridge Trail → []: Weg und Bach sind weich, Erde hat Randkacheln.
     """
     if szene.get("art") != "aussen":
         return []
-    return kacheltreppen(name, szene, boeden) + belagkanten(name, szene, boeden)
+    treppen_und_belag = kacheltreppen(name, szene, boeden) + belagkanten(name, szene, boeden)
+    return treppen_und_belag + erdzacken(name, szene, boeden)
 
 
 def alle_befunde(muster: str = "*.json", hinweise: bool = False) -> list[str]:

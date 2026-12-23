@@ -9835,6 +9835,11 @@
        "value": "baut unter der Zeder eine Hütte aus Ästen"
       },
       {
+       "name": "blick",
+       "type": "string",
+       "value": "rechts"
+      },
+      {
        "name": "wann",
        "type": "string",
        "value": "kinder"

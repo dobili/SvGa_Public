@@ -227,7 +227,7 @@ A draw! Filling up isn't enough, you've got to drive off too – again? #spreche
 // Victors Nachricht mit victor.maschine.
 ~ abendMotelGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): Der Held stand mitten im Becken und kann nicht sitzen; jetzt steht er am Rand.
-At night you stand at the edge of the pool, the cacti below you. The stars reach all the way down to the ground. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,32 #szenenbild:motelPoolNacht
+At night you sit at the edge of the pool, the cacti below you. The stars reach all the way down to the ground. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,32 #szenenbild:motelPoolNacht
 Your phone buzzes. Juno. #sprecher:erzaehler #klang:handy
 Seven! I counted again. #sprecher:juno #stimmung:froh
 Leaf, book, octagon, gear, glass, lyre, cactus. The cactus gets glitter. #sprecher:juno #stimmung:froh
@@ -358,10 +358,10 @@ On the timetable: morning train to Port Delacroix and Cedar Creek. The train's a
 
 === fruehling ===
 ~ brueckeFruehlingGesehen = true
-First you go home. Mom has to get back to the hospital, and you to school. The long-distance bus takes you to Maple Falls. #sprecher:erzaehler #szenenbild:fernbusSommer
+First you go home. Mom has to get back to the hospital, and you to school. The long-distance bus takes you to Maple Falls. #sprecher:erzaehler #szenenbild:fernbusWinter
 In March, you and Lily draw a chalk board on the park path. The lanterns come on, and you play until the pieces disappear in the dark. #sprecher:erzaehler #szenenbild:brueckeKreidenacht #uhr:abend+30
 At Easter, Big Joe hides eggs in Grandma Ruth's garden, one in an empty chess box. Grandma Ruth laughs until she has to sit down. #sprecher:erzaehler #szenenbild:brueckeOsternJoe #uhr:11+30
-On the last day of school, Juno holds up her bus ticket: summer vacation, Desert Springs. You hold your report card next to it. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:12+29
+On the last day of school, Juno holds up her bus ticket: summer vacation, Desert Springs. You hold your report card next to it. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:17+29
 In June the long-distance bus brings you back to Desert Springs. Mom is already there. #sprecher:erzaehler #szenenbild:aus #uhr:abend+1
 Dot's still filling up the car, then she'll bring it over. She'll honk when she's here. #sprecher:mutter #stimmung:laechelt
 -> END

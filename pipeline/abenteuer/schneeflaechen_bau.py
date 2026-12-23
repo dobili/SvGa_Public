@@ -23,66 +23,44 @@ WURZEL = Path(__file__).resolve().parents[2]
 INHALTE = WURZEL / "inhalte" / "abenteuer"
 SCHNEE_TYPEN = ("dach",)
 AUSSPAREN = ("schild", "fenster", "tuer", "sonstiges", "schornstein")
-# Winterkarten nach orte.json (jahreszeit_zustaende „winter“) und Szenen mit eigener Jahreszeit
-WINTERKARTEN = (
-    "riverton-aussen",
-    "weg-riverton-ironwood-1",
-    "weg-riverton-ironwood-2",
-    "lockport-aussen",
-    "ironwood-aussen",
-    "steinbruch-grube",
-)
+# Dächer, deren Schnee je Pixel am Bild bestimmt ist (Warum: Rechtecke um Aufbauten blieben frei, unter
+# Traufen fehlte Schnee; Deckungsprüfung 22.12.2026). Gilt vor HAND, GIEBEL und den Bauteilen.
+PIXELDATEI = INHALTE / "katalog_korrekturen" / "schneeflaechen_pixel.json"
+PIXELGENAU: dict[str, list] = {
+    name: gruppe["dach"]
+    for gruppe in json.loads(PIXELDATEI.read_text(encoding="utf-8"))["daecher"]
+    for name in gruppe["namen"]
+}
 # Von Claude am vergrößerten Bild bestimmt, wo die Bauteile nicht reichen
 HAND: dict[str, list[list[int]]] = {
-    # Kirche Ironwood: braune Dachflächen links und rechts des Giebels bis zur Giebelkante (gestuft je
-    # 4 Pixel), ohne Turmspitze mit Kreuz (x 36 bis 44) und ohne die senkrechte Giebelfront mit Rosette
-    # Wärterhaus am Kanal: Dachfirst, links und rechts die Dachschrägen, nicht die Giebelfront mit Fenster
-    "wr12WaerterhausVernagelt": [[16, 1, 32, 14], [6, 8, 16, 22], [32, 8, 42, 22]],
     # Fabrikruine: kein Dach mehr, also kein Dachschnee (Leerliste: keine Fläche)
     "wr12Fabrikruine": [],
-    "iw5Kirche": [
-        [8, 4, 36, 56],
-        [44, 4, 72, 56],
-        [8, 56, 34, 60],
-        [46, 56, 72, 60],
-        [8, 60, 31, 64],
-        [49, 60, 72, 64],
-        [8, 64, 27, 68],
-        [53, 64, 72, 68],
-        [8, 68, 24, 72],
-        [56, 68, 72, 72],
-        [8, 72, 21, 76],
-        [59, 72, 72, 76],
-        [8, 76, 17, 80],
-        [63, 76, 72, 80],
-        [8, 80, 14, 84],
-        [66, 80, 72, 84],
-    ],
+    # Summit City und Hochebene (Fund D11, 22.12.2026: Schnee über Fenstern und Wänden). Die Giebelfront
+    # schneidet GIEBEL aus; Schornsteine, Maschinenraum der Talstation und Balkon bleiben frei.
+    "pw7Campbude": [[0, 4, 80, 47]],
+    "sc7FerienhuetteB": [[0, 8, 58, 44], [58, 24, 63, 44], [63, 8, 80, 44]],
+    "pw21BlockhuetteRot": [[0, 8, 67, 46], [0, 46, 72, 60]],
+    "sc01Stadel": [[3, 0, 77, 71]],
+    "gcFaehrhausHolz": [[0, 3, 80, 76]],
+    "sc7Talstation": [[0, 4, 40, 57], [88, 4, 128, 57], [40, 5, 88, 8]],
+    "sc8Stall": [[0, 0, 160, 93]],
 }
 
 # Giebel zur Kamera (Spitze x, Spitze y, links, rechts, unten): die senkrechte Giebelfront im Dachrechteck
 # bekommt keinen Schnee. Von Claude am vergrößerten Bild bestimmt; Häuser mit gleichem Bild teilen ihn.
-SCHUPPENGIEBEL = (24, 26, 0, 48, 36)
-FARMHAUS2 = (52, 74, 10, 96, 112)
-SCHEUNE = (64, 92, 0, 128, 112)
 # Schuppen in Lockport (rot, blau, Bootsschuppen): gleiche Vorlage, Spitze der Giebelleiste bei y 28, unten
 # bei y 44 über die ganze Breite (Befund des Autors 10.12.2026, Nr. 42: Schnee auf der Giebelfront)
 LOCKPORTSCHUPPEN = (24, 28, 0, 48, 44)
 GIEBEL: dict[str, tuple[int, int, int, int, int]] = {
     "ld14BlockhuetteGruen": (40, 28, 4, 76, 56),
     "ld14BlockhuetteKamin": (34, 26, 4, 64, 54),
-    "ld20Dorfbaeckerei": (56, 36, 8, 104, 88),
-    "iw5Kesselhaus": (40, 104, -4, 84, 124),
-    "iw8SchuppenRot": SCHUPPENGIEBEL,
-    "iw5Schuppen": SCHUPPENGIEBEL,
-    "wc5Gartenhaus": SCHUPPENGIEBEL,
-    "wc5GartenhausB": SCHUPPENGIEBEL,
-    "ld14HausGruen": FARMHAUS2,
-    "mf4BauernhausBreit": FARMHAUS2,
-    "mf8FlohmarktHof": FARMHAUS2,
-    "pd10WerkGruen": FARMHAUS2,
-    "wr5Scheune": SCHEUNE,
-    "rv5Gueterschuppen": SCHEUNE,
+    # Summit City (Fund D11, 22.12.2026), gleiche Bilder wie die Häuser oben
+    # Summit City und Hochebene, Dachkante je Bild am vergrößerten Bild bestimmt
+    "pw7Campbude": (40, 27, 0, 80, 47),
+    "pw21BlockhuetteRot": (37, 33, 0, 74, 60),
+    "sc01Stadel": (39, 43, 4, 74, 71),
+    "gcFaehrhausHolz": (40, 45, 3, 77, 76),
+    "sc7Talstation": (64, 20, 0, 128, 57),
     "ld14SchuppenRot": LOCKPORTSCHUPPEN,
     "ld14SchuppenBlau": LOCKPORTSCHUPPEN,
     "ld14Bootsschuppen": LOCKPORTSCHUPPEN,
@@ -94,7 +72,7 @@ GIEBEL_STUFE = 2  # Höhe der Stufen, mit denen das Dreieck aus den Rechtecken g
 # Vorderwand (die Traufe fällt schräg von x 56, y 110 nach x 4, y 129), links blieb ein Streifen Dach frei;
 # unter dem Hauptdach lag Schnee auf dem kleinen Holzgiebel über dem Fenster. Von Claude am vergrößerten
 # Bild bestimmt: Traufe des Flügels als Gerade, Giebel als Dreieck.
-FARMHAUS1 = ("mf4Bauernhaus", "ld14HausBlau", "pd10HausGruen")
+FARMHAUS1 = ("mf4Bauernhaus", "ld14HausBlau", "pd10HausGruen", "sc8Hof")
 FARMHAUS1_HAUPTDACH = [52, 12, 126, 93]
 FARMHAUS1_GIEBEL = (88, 82, 60, 116, 93)
 FARMHAUS1_FLUEGEL = (2, 58, 56)  # links, rechts, oben
@@ -210,13 +188,41 @@ def farmhaus1() -> list[Rechteck]:
     return flaechen
 
 
+# Chalets in Summit City: Hauptdach mit Giebelfront, darunter das Vordach mit der kleinen Gaube; Balkon
+# und Fenster bleiben frei. Von Claude am vergrößerten Bild bestimmt (Fund D11, 22.12.2026).
+CHALET = ("sc8ChaletBlau", "sc8ChaletBraun")
+CHALET_HAUPTDACH = [0, 0, 128, 102]
+CHALET_GIEBEL = (64, 68, 0, 128, 102)
+CHALET_VORDACH = [1, 120, 127, 148]
+CHALET_BALKON = [87, 108, 121, 142]
+CHALET_GAUBE = (40, 112, 120)  # Mitte, Spitze und Beginn des Vordachs: darüber ragt das Gaubendach heraus
+CHALET_GAUBENGIEBEL = (40, 128, 20, 60, 147)
+
+
+def chalet() -> list[Rechteck]:
+    """Hauptdach ohne Giebelfront, Vordach ohne Balkon, Gaube ohne ihre Giebelfront."""
+    mitte, spitze, vordach = CHALET_GAUBE
+    unten = ohne(list(CHALET_VORDACH), CHALET_BALKON)
+    for y in range(spitze, vordach, GIEBEL_STUFE):
+        halb = y + GIEBEL_STUFE - spitze  # das Gaubendach fällt mit 45 Grad
+        unten.append([mitte - halb, y, mitte + halb, y + GIEBEL_STUFE])
+    return ohne_giebel([list(CHALET_HAUPTDACH)], CHALET_GIEBEL) + ohne_giebel(unten, CHALET_GAUBENGIEBEL)
+
+
 def schneeflaechen(name: str, bauteile: dict) -> list[Rechteck]:
-    """Von Hand (HAND, FARMHAUS1) oder aus den Bauteilen, ohne Giebelfront (GIEBEL)."""
+    """Je Pixel (PIXELGENAU), von Hand (HAND, FARMHAUS1, CHALET) oder aus den Bauteilen, ohne GIEBEL."""
+    if name in PIXELGENAU:
+        return list(PIXELGENAU[name])
     if name in FARMHAUS1:
         return farmhaus1()
-    if name in HAND:
-        return HAND[name]
-    flaechen = flaechen_aus_bauteilen(bauteile.get(name, {}).get("bauteile", []))
+    if name in CHALET:
+        return chalet()
+    hand = HAND.get(name)
+    flaechen = (
+        flaechen_aus_bauteilen(bauteile.get(name, {}).get("bauteile", []))
+        if hand is None
+        else [list(f) for f in hand]
+    )
     return ohne_giebel(flaechen, GIEBEL[name]) if name in GIEBEL else flaechen
 
 
@@ -227,10 +233,26 @@ def katalog() -> dict:
     return eintraege
 
 
+def winterkarten() -> list[str]:
+    """Szenen, auf denen im Spiel Schnee liegt: jede Fassung einer Karte mit ``winter`` in den
+    ``jahreszeit_zustaende`` (orte.json) und Szenen, die selbst ``winter`` tragen.
+    Warum (Fund D11, 22.12.2026): Eine feste Liste kannte Summit City und die Hochebene nicht, dort lag
+    der Schnee über Fenstern und Wänden. Beispiel: ``summit-city-aussen``, ``riverton-aussen-nachspiel``."""
+    orte = json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))["orte"]
+    namen = set()
+    for karte in (k for ort in orte for k in ort["karten"]):
+        verschneit = "winter" in karte.get("jahreszeit_zustaende", {}).values()
+        for datei in (karte["datei"], *karte.get("zustaende", {}).values()):
+            szene = INHALTE / "szenen" / Path(datei).name
+            if verschneit or json.loads(szene.read_text(encoding="utf-8")).get("jahreszeit") == "winter":
+                namen.add(szene.stem)
+    return sorted(namen)
+
+
 def gebaeude_ohne_dach() -> list[str]:
-    """Gebäude auf Winterkarten ohne Katalogangabe ``dach`` (Dauertest: Obergrenze, die nur sinkt)."""
+    """Gebäude auf Winterkarten ohne Katalogangabe ``dach`` (Dauertest „0 Befunde“)."""
     kat, namen = katalog(), set()
-    for szene in WINTERKARTEN:
+    for szene in winterkarten():
         daten = json.loads((INHALTE / "szenen" / f"{szene}.json").read_text(encoding="utf-8"))
         for o in daten["objekte"]:
             angabe = kat.get(o.get("moebel"), {})

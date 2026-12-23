@@ -4,6 +4,39 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## „Was ist neu“ bei jedem Update auf main (23.12.2026)
+
+- Wunsch des Autors: Bei jedem Update von der Beta auf `main` zeigt die App eine stark zusammengefasste
+  Übersicht, woran gearbeitet wurde, höchstens 8 Sätze, keine Einzelheiten.
+- Hintergrund: Es sind Bücher verkauft, also gibt es echte Leser. Die Ausnahme aus Regel 9 (Speicherformat
+  frei änderbar) ist damit erloschen; Lern- und Spielstände überstehen jede Version.
+- Umsetzung (App-Nebenchat, Zweig neuigkeiten): einmal nach dem Update, danach nachlesbar; Text je Fassung.
+  Der Haupt-Chat schreibt den Text zu jedem Update und zeigt ihn dem Autor vorher.
+
+## Szenenbilder als Held und als Heldin (23.12.2026)
+
+Zusage des Autors (23.12.2026): Szenenbilder, auf denen das Kind zu sehen ist, zeigen die gewählte
+Figur (rotbraunes Haar, grüne Jacke, die Heldin mit Pferdeschwanz) statt eines Jungen im blauen
+Kapuzenpulli. Dabei sind auch andere Figuren berichtigt, die nicht zu Porträt und Spielfigur passten.
+
+- Neben `bilder/<name>.webp` liegen `<name>.held.webp` und `<name>.heldin.webp`, mit Schrift dazu
+  `<name>.held.en.webp`. Die App nimmt die genaueste Fassung und fällt auf das Grundbild zurück
+  (dialog/bildsprache.ts).
+- Im Hintergrund lädt nur die Fassung der gewählten Figur; das Grundbild lädt dann nicht mit
+  (Feld `ersetzt` im Verzeichnis). Ein Leser lädt also nicht mehr Bilder als vorher.
+- Die Bildprüfung verlangt zu jeder Fassung das Grundbild und das Gegenstück
+  (pipeline/abenteuer/bildpruefung.py, Dauertest mit SVGA_PRIVAT).
+
+## Beta immer frei, Heldenbilder erst als Probe (23.12.2026)
+
+- Der Autor gibt die Beta dauerhaft frei: Der Haupt-Chat lädt geprüfte Stände ohne Rückfrage hoch, auch während
+  der Autor testet. `main` bleibt an seine Freigabe gebunden.
+- 55 Szenenbilder zeigen die Spielfigur mit braunem Haar und blauem Pulli statt mit dem Aussehen von der Karte.
+  Zuerst entstehen fünf Bilder je als Held und als Heldin (Gemini ändert nur das Kind, eine Maske setzt nur die
+  Figur ins Original). Nach der Probe hat der Autor zugestimmt: Auch die übrigen 50 kommen, und andere
+  Figuren, die nicht wie ihr Porträt aussehen, werden dabei berichtigt (dazu zehn Bilder ohne Spielfigur).
+  Es soll wenig kosten; der Haupt-Chat begrenzt es auf 8 Dollar.
+
 ## Zeitklasse der Wertung nach genutzter Bedenkzeit (8.12.2026)
 
 Wunsch des Autors (8.12.2026): Wer Klassisch einstellt und nach drei Minuten fertig ist, hat
@@ -10337,3 +10370,14 @@ Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urte
   mit dem Zug nach Riverton und dann am Kanal entlang; der Heimweg entsprechend. Nach Mamas Nein zeigt der
   Pfeil zuerst auf Juno, ein Satz weist auf sie hin. Zu Fuß bleibt möglich.
 - **Pfeil zwischen zwei Hauptaufgaben:** bleibt aus, der Weg steht unter „Was jetzt?“.
+
+## Fensterlicht ohne Innenraum und Mitläufer der Cliquen (23.12.2026, Widerspruch genügt)
+
+- **Fensterlicht:** Wohnhäuser ohne Innenraum haben abends ein bis zwei helle Fenster, je Haus fest; sie gehen
+  zwischen 21:30 und 23:30 Uhr aus und ab 6 Uhr wieder an, solange es dunkel ist. Läden, Werkhallen und Schuppen
+  ohne Innenraum bleiben dunkel, außer sie haben laut Geschichte abends offen; leer stehende Häuser immer.
+  Grund: Sonst lägen neben Diner und Heldenhaus ganze Straßenzüge im Dunkeln.
+- **Cliquen:** Zanes und Raes Clique bleiben an ihrem Stammplatz, bis alle drei besiegt sind (der Questschritt
+  braucht alle drei), danach folgen sie der Uhr. Der Pfeil zeigt erst auf die fehlenden Mitläufer.
+- **Silicon Bay:** alle Laubbäume kahl, passend zum milden Winter der Stadt. Eine eigene Fassung für den
+  Epilog mit grünen Bäumen ist ein Vorschlag für später.

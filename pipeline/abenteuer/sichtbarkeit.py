@@ -16,16 +16,19 @@ Sprecher (``#sprecher``), in Erzählzeilen die Figur, deren Name am Satzanfang s
 „Er“, „Sie“, „Der Mann“ … die zuletzt genannte. Begleiter (sie folgen dem Helden), Ambrose, Held
 und Erzähler sind ausgenommen, Erinnerungen ebenso. Seit 23.12.2026 zählt in Erzählzeilen auch, wer
 in einem späteren Satz oder in einer Aufzählung am Satzanfang steht (sichtbarkeit_namen.py: „… alle
-gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer“, Pavillon Riverton). Zwei Befunde:
+gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer“, Pavillon Riverton). Drei Befunde:
 
 - **ausser_sicht** (Hochformat 390 × 844, maßgeblich) und **ausser_sicht_quer** (844 × 390, seit
   4.12.2026 ebenfalls im Dauertest): Die Figur spricht oder handelt, steht aber in keiner möglichen
   Lage im Ausschnitt.
+- **teils_ausser_sicht** (Erzählzeilen, hoch): nicht aus jeder Lage des Helden zu sehen
+  (sichtbarkeit_anteil.py, Hütte in Summit City).
 - **naehe**: Eine Erzählzeile beschreibt Körperkontakt oder Nähe (umarmt, gibt die Hand, klopft auf
   die Schulter, flüstert, steckt dir … an, reicht dir, zeigt dir …), und die Figur steht mehr als
   NAEHE_FELDER Felder vom Helden entfernt.
 
-Ein Fund wird nur gemeldet, wenn er in jeder möglichen Lage gilt (Fassungen, Felder des Helden). Die
+Die übrigen Funde werden nur gemeldet, wenn sie in jeder möglichen Lage gelten (Fassungen,
+Felder des Helden). Die
 Prüfung kennt keine Tagesabläufe (die Geschichte geht vor, regeln/tagesablauf.ts) und keine
 Variablenwerte. Jeder Fund ist behoben oder steht mit Grund in ``sichtbarkeit_geprueft`` (GEPRUEFT
 passt, GEMELDET wartet). Dauertest: pipeline/tests/test_abenteuer_sichtbarkeit.py („0 offen“).
@@ -44,6 +47,7 @@ from pipeline.abenteuer import sichtbarkeit_kamera as kamera
 from pipeline.abenteuer.anwesenheit import BEGLEITUNG, OHNE_PLATZ, SPRECHER_ALS_FIGUR, lade_welt
 from pipeline.abenteuer.begleitende import nach_akt1
 from pipeline.abenteuer.figurenort import DATEN, _fluss
+from pipeline.abenteuer.sichtbarkeit_anteil import sichtanteil
 from pipeline.abenteuer.sichtbarkeit_geprueft import GEMELDET, GEPRUEFT
 from pipeline.abenteuer.sichtbarkeit_karte import Einstieg, Feld, Karte, heldfelder, lade_karten
 from pipeline.abenteuer.sichtbarkeit_namen import lesetext, satzanfaenge
@@ -245,8 +249,11 @@ def _pruefe_figur(lauf: Lauf, stand: Stand, zeile, datei: str, text: str, sprech
 
     abstand = min(max(abs(h[0] - f[0]), abs(h[1] - f[1])) for h in stand.held for f in felder)
     for format_, pruefung in (("hoch", "ausser_sicht"), ("quer", "ausser_sicht_quer")):
-        if not _sichtbar(lauf, stand, felder, format_):
+        gut, alle = _anteil(lauf, stand, felder, format_)
+        if gut == 0:
             lauf.funde.append((fund(pruefung), objekt))
+        elif gut < alle and sprecher == "erzaehler" and format_ == "hoch":
+            lauf.funde.append((fund("teils_ausser_sicht"), objekt))
     if sprecher == "erzaehler" and _naehe(text) and abstand > NAEHE_FELDER:
         lauf.funde.append((fund("naehe"), objekt))
 
@@ -265,17 +272,11 @@ def _naehe(text: str) -> bool:
     return False
 
 
-def _sichtbar(lauf: Lauf, stand: Stand, felder: set[Feld], format_: str) -> bool:
-    """Steht die Figur in irgendeiner Lage (Held, Figur) im Ausschnitt dieses Formats?"""
-    ansicht = lauf.ansichten[format_]
+def _anteil(lauf: Lauf, stand: Stand, felder: set[Feld], format_: str) -> tuple[int, int]:
+    """In wie vielen Lagen des Helden steht die Figur im Ausschnitt? (sichtbarkeit_anteil.py)"""
     # Mit begleitender Kamera ist die Zeile auch bei der Figur an ihrem Ziel zu sehen.
     schwenks = [stand.schwenk] + ([stand.begleitet] if stand.begleitet else [])
-    for held in stand.held:
-        for schwenk in schwenks:
-            ecke = kamera.ausschnitt(ansicht, lauf.karte.groesse, kamera.kachelmitte(held), schwenk)
-            if any(kamera.im_bild(ansicht, ecke, f) for f in felder):
-                return True
-    return False
+    return sichtanteil(lauf.ansichten[format_], lauf.karte.groesse, stand.held, schwenks, felder)
 
 
 def _zeile_lesen(zeile) -> tuple[str, str] | None:
@@ -348,7 +349,7 @@ def funde(daten: Path = DATEN) -> list[tuple[Fund, str]]:
             continue
         mit = {n for n, orte in BEGLEITUNG.items() if karte.ort in orte}
         mit |= welt.begleitung.get(karte.ort, set())
-        lauf = Lauf(karte, namen, mit, ansichten)
+        lauf = Lauf(karte, namen, mit - karte.ohne_begleiter, ansichten)
         durchlaufe(lauf, einstieg, daten)
         for fund, objekt in lauf.funde:
             fund.einstieg = f"{einstieg.dialog} ({einstieg.art} {einstieg.name})".replace(" )", ")")

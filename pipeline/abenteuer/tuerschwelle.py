@@ -49,8 +49,6 @@ STREIFEN_HOEHE = ZP
 WASSER = "~"
 # Katalogname → Grund, warum der Held hier in die Tür treten darf
 AUSNAHMEN: dict[str, str] = {
-    "pd7Villa2": "Tür auf der Veranda: Der Türrahmen der Bauteile schließt die Schwelle mit der Matte ein "
-    "(bis Pixel 172), die Wand endet bei 168; die Füße stehen auf der Matte vor der Tür (Ansicht 6.12.2026)",
     "ld14BlockhuetteGruen": "Bild 80 × 93, Katalog 80 × 80 (bauteile.json, geprüft 28.11.2026): Die Tür "
     "reicht bis Pixel 84 unter die Maske; die Füße enden an der Maskenunterkante 80, also schon 4 px "
     "unter der Wand der Hütte, die strenge Regel (13.12.2026) kann dort keine Zelle mehr sperren",

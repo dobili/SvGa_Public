@@ -21,6 +21,7 @@ import { begehbar, sperrkacheln, type Sperrangabe, type Tiledkarte } from "./beg
 import { liesBelebung, type Belebung } from "./belebung";
 import { betreteneFelder, scharplaetze, type Freiabfrage } from "./scharwahl";
 import { scharGroesse, tierartVon, TIERBILDER } from "./tiere";
+import { sperrtInSchar } from "./grosstiere";
 import { amBoden } from "./tierweg";
 
 const KACHEL = 16;
@@ -102,4 +103,56 @@ describe("Weidetiere bleiben im Gatter (29.11.2026: Kühe auf dem Zaun)", () => 
       WEGE_MIT_HINDERNIS_HOECHSTENS,
     );
   });
+});
+
+/** Felder, die von `start` aus zu Fuß erreichbar sind. */
+function erreichbar(start: string, frei: ReadonlySet<string>): Set<string> {
+  const gesehen = new Set([start]);
+  for (const feld of gesehen) {
+    const [x = 0, y = 0] = feld.split(",").map(Number);
+    for (const n of [`${x + 1},${y}`, `${x - 1},${y}`, `${x},${y + 1}`, `${x},${y - 1}`])
+      if (frei.has(n)) gesehen.add(n);
+  }
+  return gesehen;
+}
+
+// Seit dem 22.12.2026 sperrt jedes große Tier einer Herde (grosstiere.ts), nicht nur das erste.
+it("große Herden schneiden kein Feld ab, wo immer sie auf ihrem Weg stehen", () => {
+  const befunde: string[] = [];
+  let herden = 0;
+  for (const { datei, frei, tiere } of karten()) {
+    const gross = tiere.filter((v) => scharGroesse(v.name) > 1 && sperrtInSchar(v, 1));
+    if (gross.length === 0) continue;
+    herden += gross.length;
+    const karte = JSON.parse(readFileSync(new URL(`karten/${datei}`, INHALTE), "utf8")) as {
+      width: number;
+      height: number;
+    };
+    const alle = new Set<string>();
+    for (let y = 0; y < karte.height; y++)
+      for (let x = 0; x < karte.width; x++) if (frei(x, y)) alle.add(`${x},${y}`);
+    for (const v of gross) {
+      const { plaetze } = plaetzeVon(v, frei);
+      const wege = plaetze.map((p) => betreteneFelder(p));
+      const schritte = Math.max(...wege.map((w) => w.length));
+      for (let i = 0; i < schritte; i++) {
+        const herde = new Set(
+          wege
+            .map((w) => w[Math.min(i, w.length - 1)] ?? { x: 0, y: 0 })
+            .map((f) => `${f.x},${f.y}`),
+        );
+        const erstes = [...herde][0] ?? "";
+        // Das Gebiet, in dem die Herde steht (Weide oder offene Karte), ohne ihre Felder.
+        const gebiet = [...erreichbar(erstes, alle)].filter((f) => !herde.has(f));
+        const rest = new Set(gebiet);
+        const start = gebiet[0];
+        if (!start) continue;
+        const nochDa = erreichbar(start, rest);
+        const ab = Math.min(nochDa.size, rest.size - nochDa.size);
+        if (ab > 0) befunde.push(`${datei}: ${v.name} (Schritt ${i}) schneidet ${ab} Felder ab`);
+      }
+    }
+  }
+  expect(herden).toBeGreaterThan(0);
+  expect([...new Set(befunde)]).toEqual([]);
 });

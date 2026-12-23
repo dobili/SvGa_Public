@@ -1,6 +1,6 @@
 /** Tests zu regeln/heldfigur.ts: Lesen der gewählten Figur, Ersatz für alte Stände. */
 import { describe, expect, it } from "vitest";
-import { ERSATZFIGUR, heldbogenpfad, heldfigurAus } from "./heldfigur";
+import { ERSATZFIGUR, gehoertZurFigur, heldbogenpfad, heldfigurAus } from "./heldfigur";
 import { abenteuerstandAus, leererAbenteuerstand } from "./spielstand";
 
 describe("heldfigur", () => {
@@ -20,6 +20,19 @@ describe("heldfigur", () => {
     expect(abenteuerstandAus(neu)?.held.figur).toBe("heldin-0");
     const alt = { ...neu, held: { name: "Kim", variante: 0 } };
     expect(abenteuerstandAus(alt)?.held).toEqual({ name: "Kim", figur: "held-0" });
+  });
+
+  it("lädt von den Szenenbildern nur die Fassung der gewählten Figur", () => {
+    const held = { pfad: "bilder/bruecke-zeugnis.held.webp" };
+    const heldin = { pfad: "bilder/sammlung-wanderer.heldin.en.webp" };
+    expect(gehoertZurFigur(held, "held-0")).toBe(true);
+    expect(gehoertZurFigur(held, "heldin-0")).toBe(false);
+    expect(gehoertZurFigur(heldin, "heldin-0")).toBe(true);
+    expect(gehoertZurFigur(heldin, null)).toBe(false);
+    expect(gehoertZurFigur({ pfad: "bilder/busfahrt.webp" }, null)).toBe(true);
+    const grund = { pfad: "bilder/bruecke-zeugnis.webp", ersetzt: true };
+    expect(gehoertZurFigur(grund, "held-0")).toBe(false);
+    expect(gehoertZurFigur({ pfad: "figuren32/heldin-0.webp" }, "held-0")).toBe(true);
   });
 
   it("behält die Spieluhr beim Lesen (Befund 23.11.2026)", () => {

@@ -278,7 +278,7 @@ Den Geigenkasten gibt sie dir mit. #sprecher:erzaehler
 Es ist Abend. Ein paar Leute sind {musikhausOffen:ins Musikhaus|in die Turnhalle} gekommen, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus #uhr:abend
 Du stellst den Geigenkasten auf den Schiedsrichtertisch, geschlossen. Deine Karten liegen daneben, mit dem Bild nach unten. #sprecher:erzaehler #gehe:odile>15,6
 // Spieltest 9.12.2026 (Nr. 48): Miss Odile und der Held sitzen am Tisch bei der Spendenkasse (#stelle … >sitzt).
-Miss Odile setzt sich dir gegenüber an den Tisch, in einem Kleid mit kleinen Notenschlüsseln. #sprecher:erzaehler #stelle:odile>14,6>sitzt:unten
+Miss Odile setzt sich dir gegenüber an den Tisch, in einem Kleid mit kleinen Notenschlüsseln. #sprecher:erzaehler #stelle:odile>14,6>sitzt:unten #schwenk:odile
 Ein Plan ist kein Sprint. Ich will langsam spielen. #sprecher:odile #stimmung:laechelt #stelle:held>14,8>sitzt:oben
 Du wirst denken, es passiert nichts. #sprecher:odile #stimmung:laechelt
 Es passiert die ganze Zeit etwas. Hör auf die Bauern. #sprecher:odile #stimmung:laechelt
@@ -378,7 +378,7 @@ Niemand klatscht. Aber Gesichter, die dich nach dem Turnier nicht angesehen habe
 Remy steht zwischen den Tischen, die Trompete unter dem Arm. Er sagt nichts. #sprecher:erzaehler #schwenk:remy
 Er nickt. Einmal. #sprecher:erzaehler #pause
 {nadelPortDelacroix > 0:
-    Die Nadel ist eine kleine Lyra aus Messing, grün angelaufen, wo das Salzwasser war. Miss Odile steckt sie dir an, neben das Glas. #sprecher:erzaehler #schwenk:held
+    Die Nadel ist eine kleine Lyra aus Messing, grün angelaufen, wo das Salzwasser war. Miss Odile steckt sie dir an, neben das Glas. #sprecher:erzaehler #schwenk:odile
 }
 // Hauptweg (11.12.2026): Miss Odile kennt die Strecke; der Wüstenzug fährt am Bahnhof ab, hält am Canyon, dort beginnt der Canyonpfad.
 Morgen früh fährt am Bahnhof der Wüstenzug nach Westen. Er hält am Canyon, von dort führt der alte Canyonpfad nach Desert Springs. Dort spielt Mira Castillo, in einer Garage am Motel. #sprecher:odile #stimmung:laechelt #schwenk:odile

@@ -192,7 +192,7 @@ I've put the letter on display, on loan. People should be able to read it, not j
 ~ kisteBegonnen = true
 {rivale} stands in front of the counter, backpack still on, and looks around for you. #sprecher:erzaehler
 You came. Good. He won't talk to me alone. #sprecher:victor #stimmung:froh
-Mr. Okoro looks up from his book spine, first at {rivale}, then at you. #sprecher:erzaehler
+Mr. Okoro looks up from his book spine, first at {rivale}, then at you. #sprecher:erzaehler #schwenk:okoro
 Silicon Bay. The voice on the phone. I thought it was the company. #sprecher:okoro #stimmung:nachdenklich
 They call every year wanting to buy the cellar. With everything in it. #sprecher:okoro #stimmung:nachdenklich
 I don't want to buy anything. I just want to see what old Hale left behind. #sprecher:victor #stimmung:ernst
@@ -261,7 +261,7 @@ Again. With a ruler, like him. #sprecher:victor #stimmung:ernst
 ~ kisteSiebenFertig = true
 Solved. The king goes first, not the pawn. In the margin old Hale has written: Opposition. #sprecher:erzaehler #brett:opposition
 {rivale} leafs through to the last page and reads it. Then {rivale} says nothing for a long time. #sprecher:erzaehler #pause:3
-Mr. Okoro hasn't taken his eyes off the notebook the whole time. #sprecher:erzaehler
+Mr. Okoro hasn't taken his eyes off the notebook the whole time. #sprecher:erzaehler #schwenk:okoro
 Take it with you. A legacy belongs to whoever plays on. #sprecher:okoro #stimmung:laechelt
 {rivale} hugs the notebook close. “Thank you.” Nothing more comes, but it's enough. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Der Nachlass gehört {rivale}; {rv_er} gibt den Rechenschieber selbst weiter, mit Grund.

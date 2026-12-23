@@ -586,7 +586,13 @@
     },
     {
       "moebel": "rvLaubbaumDunkel",
-      "feld": [67, 16]
+      "feld": [67, 16],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [67, 16],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "rv5Reihenhaus",
@@ -1238,11 +1244,23 @@
     },
     {
       "moebel": "rvLaubbaumDunkel",
-      "feld": [48, 50]
+      "feld": [48, 50],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [48, 50],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "rvLaubbaum",
-      "feld": [52, 51]
+      "feld": [52, 51],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp1",
+      "feld": [52, 51],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Busch",

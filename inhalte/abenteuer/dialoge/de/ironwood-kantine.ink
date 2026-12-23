@@ -511,7 +511,7 @@ Und sieh ihm dabei ins Gesicht. Das ist die Hälfte. #sprecher:ambrose #stimmung
 === heft_satz ===
 Mama schlägt das blaue Heft auf, steht auf und nimmt Big Joe den Kugelschreiber aus der Brusttasche, ohne zu fragen. #sprecher:erzaehler #gehe:mama>bigJoe
 Unter „Finale. 12. Mai 2001“ schreibt sie einen einzigen Satz: „Es passiert jedem. Auch mir.“ #sprecher:erzaehler #bild:heft_neuer_satz
-Sie blättert um. Auf der nächsten Seite stehen drei Sätze in deiner Schrift. #sprecher:erzaehler #bild:aus
+Sie blättert um. Auf der nächsten Seite stehen drei Sätze in deiner Schrift. #sprecher:erzaehler #bild:aus #schwenk:mama
 Du schreibst ja in mein Heft. #sprecher:mutter #stimmung:ueberrascht
 * [„Oma hat gesagt …“]
 - Ich weiß, was Oma gesagt hat. Schreib weiter. #sprecher:mutter #stimmung:laechelt

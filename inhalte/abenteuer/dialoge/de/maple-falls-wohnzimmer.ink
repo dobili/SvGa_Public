@@ -519,7 +519,7 @@ Setz dich, Spatz. Die Pommes kommen gleich. #sprecher:mutter #stimmung:laechelt
 Das Diner an der Hauptstraße ist lang und schmal wie ein Eisenbahnwagen. Rote Bänke, eine Theke aus Blech. #sprecher:erzaehler #musik:diner #geraeusch:diner_kueche #klang:tuerglocke #schwenk:hector
 Es riecht nach Zwiebeln und Kaffee. Aus der Musikbox kommt leise ein altes Lied. #sprecher:erzaehler #gehe:held>mutterDiner
 Bestellung läuft! #sprecher:hector #stimmung:froh
-{hectorGetroffen:Hector ruft es in die Küche, obwohl außer ihm niemand in der Küche ist.|Er ruft es in die Küche, obwohl außer ihm niemand in der Küche ist. Auf seiner Schürze steht „Hector“.} #sprecher:erzaehler
+{hectorGetroffen:Hector ruft es in die Küche, obwohl außer ihm niemand in der Küche ist.|Er ruft es in die Küche, obwohl außer ihm niemand in der Küche ist. Auf seiner Schürze steht „Hector“.} #sprecher:erzaehler #schwenk:hector
 Er legt euch Papiersets hin. Darauf ein Schachbrett: „Rätsel der Woche: Weiß zieht und setzt in einem Zug matt.“ #sprecher:erzaehler #gehe:hector>held #schwenk:held
 Nimm zwei. Ist schwer diese Woche. #sprecher:hector #stimmung:nachdenklich
 Ich krieg's nicht raus. #sprecher:hector #stimmung:nachdenklich

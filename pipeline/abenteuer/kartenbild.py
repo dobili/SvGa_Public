@@ -43,6 +43,7 @@ from pipeline.abenteuer.moebelbefunde import bildbefunde, mattenbefunde, moebelb
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.naturkante import naturkanten, paare
 from pipeline.abenteuer.objektform import formbild, mit_deckkraft
+from pipeline.abenteuer.offenehalle import unter_dach_wie_sommer
 from pipeline.abenteuer.randspur import randhang, randluecken
 from pipeline.abenteuer.saum import belaguebergaenge
 from pipeline.abenteuer.sitzplatz import sitzmoebel
@@ -331,11 +332,10 @@ def jahreszeitlich(grund: Image.Image, szene: dict, gezeichnet: dict) -> Image.I
     """Erst die Jahreszeit (winter.py), dann der Ton je Gewässerart (wasserton.py, RO53.4).
 
     Warum die Reihenfolge: Der Kanalton ist grünlich (Farbton 0,40 bis 0,50); umgekehrt hielt der
-    Winterfilter das Wasser für Gras und machte in Riverton alles Wasser zu Schnee, mit Boot und Enten
-    darauf (Sichtprüfung 30.11.2026). So kühlt der Winter das Paketwasser (dunkles Winterwasser), und
-    der Wasserton färbt es danach wie im Sommer ein."""
+    Winterfilter das Wasser für Gras und machte es in Riverton zu Schnee (Sichtprüfung 30.11.2026).
+    So kühlt der Winter das Paketwasser, und der Wasserton färbt es danach wie im Sommer ein."""
     if jahreszeit(szene):
-        grund = winterlich(grund, szene)
+        grund = unter_dach_wie_sommer(grund, winterlich(grund, szene), szene)
     return toene_wasser(grund, szene, gezeichnet)
 
 

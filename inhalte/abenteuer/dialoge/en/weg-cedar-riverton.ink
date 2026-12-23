@@ -403,7 +403,7 @@ Data point 4113. Thank you. #sprecher:zoe #stimmung:laechelt
 
 // Notausgang: Niemand bleibt an der Hauptgeschichte hängen (13_Wegenetz.md, Grundsatz 1).
 === testteam_wald_genug ===
-Imani closes the tablet. #sprecher:erzaehler
+Imani closes the tablet. #sprecher:erzaehler #schwenk:testteamImani
 Three data points from the same person. The program doesn't want more than that – go on through. #sprecher:imani #stimmung:nachdenklich
 -> testteam_wald_offen
 

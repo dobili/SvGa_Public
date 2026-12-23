@@ -227,7 +227,7 @@ Unentschieden! Volltanken reicht nicht, du musst auch losfahren – noch mal? #s
 // Victors Nachricht mit victor.maschine.
 ~ abendMotelGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 34): Der Held stand mitten im Becken und kann nicht sitzen; jetzt steht er am Rand.
-In der Nacht stehst du am Rand des Schwimmbeckens, unter dir die Kakteen. Die Sterne gehen bis auf den Boden hinunter. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,32 #szenenbild:motelPoolNacht
+In der Nacht sitzt du am Rand des Schwimmbeckens, unter dir die Kakteen. Die Sterne gehen bis auf den Boden hinunter. #sprecher:erzaehler #licht:nacht #teilchen:sternschnuppen #musik:motel.nacht #uhr:nacht #stelle:held>9,32 #szenenbild:motelPoolNacht
 Das Telefon summt. Juno. #sprecher:erzaehler #klang:handy
 Sieben! Ich hab's nachgezählt. #sprecher:juno #stimmung:froh
 Blatt, Buch, Achteck, Zahnrad, Glas, Lyra, Kaktus. Der Kaktus kriegt Glitzer. #sprecher:juno #stimmung:froh
@@ -365,10 +365,10 @@ Am Fahrplan: Morgenzug nach Port Delacroix und Cedar Creek. Der Zug fährt gleic
 // sonst führt der Highway weiter zum Aufbruch.
 === fruehling ===
 ~ brueckeFruehlingGesehen = true
-Erst geht es nach Hause. Mama muss in die Klinik, du in die Schule. Der Fernbus bringt euch nach Maple Falls. #sprecher:erzaehler #szenenbild:fernbusSommer
+Erst geht es nach Hause. Mama muss in die Klinik, du in die Schule. Der Fernbus bringt euch nach Maple Falls. #sprecher:erzaehler #szenenbild:fernbusWinter
 Im März malt ihr ein Brett aus Kreide auf den Parkweg, Lily und du. Die Laternen gehen an, und ihr spielt, bis die Figuren im Dunkeln verschwinden. #sprecher:erzaehler #szenenbild:brueckeKreidenacht #uhr:abend+30
 Zu Ostern versteckt Big Joe Eier in Oma Ruths Garten, eins in einem leeren Schachkasten. Oma Ruth lacht, bis sie sich setzen muss. #sprecher:erzaehler #szenenbild:brueckeOsternJoe #uhr:11+30
-Am letzten Schultag hält Juno ihre Busfahrkarte hoch: Sommerferien, Desert Springs. Du hältst dein Zeugnis daneben. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:12+29
+Am letzten Schultag hält Juno ihre Busfahrkarte hoch: Sommerferien, Desert Springs. Du hältst dein Zeugnis daneben. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:17+29
 Im Juni bringt dich der Fernbus zurück nach Desert Springs. Mama ist schon da. #sprecher:erzaehler #szenenbild:aus #uhr:abend+1
 Dot tankt noch das Auto voll und bringt es her. Sie hupt, wenn sie da ist. #sprecher:mutter #stimmung:laechelt
 -> END

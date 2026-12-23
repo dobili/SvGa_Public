@@ -75,7 +75,6 @@
       "moebel": "mf5ThekeRechts",
       "feld": [10, 4],
       "bauteil_ok": true,
-      "maske": [".", "#", "."],
       "versatz": [-28, 0]
     },
     {

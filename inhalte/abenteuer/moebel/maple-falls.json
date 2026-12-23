@@ -6532,6 +6532,8 @@
     },
     "mf12InnentuerHolzOffen": {
       "quelle": "spiel/eigene/innentuer_holz_offen.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/innentuer_holz_offen.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 48,
       "kollision": false,

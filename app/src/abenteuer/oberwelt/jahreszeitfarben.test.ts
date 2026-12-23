@@ -97,6 +97,15 @@ describe("Winter ohne Schnee", () => {
   });
 });
 
+describe("Kahl gezeichneter Baum im Schnee", () => {
+  it("Rasenfleck am Stamm wird Schnee, wie die Pipeline (kahlschnee)", () => {
+    const baum = probebaum([56, 140, 80]);
+    for (let x = 6; x <= 18; x++) baum.set([63, 63, 75, 255], (31 * BREITE + x) * 4);
+    faerbeDaten("kahl", "winter", baum, BREITE, HOEHE);
+    expect(pruefsumme(baum)).toBe(736464467);
+  });
+});
+
 describe("Schnee auf Dächern", () => {
   it("rechnet wie die Pipeline", () => {
     const haus = probebaum([180, 60, 50]);

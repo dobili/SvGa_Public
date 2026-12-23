@@ -81,7 +81,7 @@ def herbstlich(wie: str, pixel: list, breite: int = 0, hoehe: int = 0) -> list:
     """Ein Möbelbild im Herbst nach seiner ``sorte`` (Laubbaum, Busch, Pflanze; der Rest bleibt)."""
     if wie == "laubbaum" and breite and hoehe:
         return herbstbaum(breite, hoehe, pixel)
-    regel = {"laubbaum": herbstlaub, "busch": herbstbusch, "pflanze": herbstgras}.get(wie)
+    regel = {"laubbaum": herbstlaub, "busch": herbstbusch, "pflanze": herbstgras, "kahl": herbstgras}.get(wie)
     if regel is None:
         return list(pixel)
     return [(*regel(*p[:3]), p[3]) if p[3] else p for p in pixel]

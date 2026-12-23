@@ -25,6 +25,7 @@ import {
   HECKE_STRECKUNG,
   hls,
   laub,
+  schneeton,
   winterfarbe,
   winterlaub,
 } from "./winter";
@@ -34,7 +35,7 @@ import { umrissBewahrt, type Winterangaben } from "./winterumriss";
 export type Jahreszeit = "winter" | "winter_mild" | "herbst";
 
 /** Wie ein Möbel umgefärbt wird. */
-export type Sorte = "laubbaum" | "nadelbaum" | "busch" | "pflanze" | "haus" | "sonst";
+export type Sorte = "laubbaum" | "nadelbaum" | "busch" | "pflanze" | "kahl" | "haus" | "sonst";
 
 const KANAELE = 4;
 const GRUEN = [0.17, 0.45] as const;
@@ -166,6 +167,48 @@ function jedesPixel(
   }
 }
 
+/** Farbton bis zum blaugrünen Schatten im Rasenfleck kahler Bäume; Rinde liegt außerhalb. */
+const RASENFLECK = [0.17, 0.55] as const;
+const RASENFLECK_SAETTIGUNG = 0.15;
+/** Helligkeit, unter der ein Pixel zwischen Fleck und Luft zum Umriss zählt (63, 63, 75). */
+const FLECKRAND_DUNKEL = 0.35;
+
+/**
+ * Ein kahl gezeichneter Laubbaum im Schnee: Der Rasenfleck am Stamm wird Schnee, das Holz winterlich.
+ * Warum (23.12.2026, Riverton): Der grüne Fleck unter dem Stamm blieb im Schnee als Wintergrün stehen.
+ * Auch sein dunkler Umriss wird Schnee, sonst bliebe ein Ring. Wie `kahlschnee` in pipeline/abenteuer/schneeflaechen.py.
+ * Beispiel: Fleck (56, 140, 80) → Schnee; Rinde (130, 105, 90) bleibt braungrau.
+ */
+function kahlschnee(d: Uint8ClampedArray, breite: number, hoehe: number): void {
+  const deckt = (n: number) => (d[n * KANAELE + 3] ?? 0) > 0;
+  const farbe = (n: number) =>
+    [d[n * KANAELE] ?? 0, d[n * KANAELE + 1] ?? 0, d[n * KANAELE + 2] ?? 0] as const;
+  const anzahl = breite * hoehe;
+  const fleck = Array.from({ length: anzahl }, (_, n) => {
+    const [h, , s] = hls(...farbe(n));
+    return deckt(n) && h > RASENFLECK[0] && h < RASENFLECK[1] && s > RASENFLECK_SAETTIGUNG;
+  });
+  /** Dunkler Umriss des Flecks: grenzt an den Fleck und an Luft. */
+  const fleckrand = (n: number): boolean => {
+    if (hls(...farbe(n))[1] >= FLECKRAND_DUNKEL) return false;
+    const [x, y] = [n % breite, Math.floor(n / breite)];
+    let [amFleck, anLuft] = [false, false];
+    for (let v = Math.max(0, y - 1); v < Math.min(hoehe, y + 2); v++) {
+      for (let u = Math.max(0, x - 1); u < Math.min(breite, x + 2); u++) {
+        amFleck ||= fleck[v * breite + u] === true;
+        anLuft ||= !deckt(v * breite + u);
+      }
+    }
+    return amFleck && anLuft;
+  };
+  const schnee = fleck.map((f, n) => f || (deckt(n) && fleckrand(n)));
+  for (let n = 0; n < anzahl; n++) {
+    if (!deckt(n)) continue;
+    const rgb = farbe(n);
+    d.set(schnee[n] ? schneeton(...rgb) : winterfarbe(...rgb, false), n * KANAELE);
+  }
+}
+
 /**
  * Ein Möbelbild (RGBA, an Ort und Stelle) für die Jahreszeit nach seiner Sorte; wie `faerbe` in
  * winter.py. Beispiel: Schilf im Winter ohne Schnee → fahl. `fein`: Bild in feiner Auflösung
@@ -185,6 +228,8 @@ export function faerbeDaten(
       const alt = umriss ? Uint8ClampedArray.from(d) : null;
       dachschnee(d, breite, hoehe, dach, fein);
       if (alt) umrissBewahrt(d, alt, { breite, hoehe, dach, fein });
+    } else if (sorte_ === "kahl") {
+      kahlschnee(d, breite, hoehe);
     } else {
       const lang = Math.max(hoehe, breite) >= HECKE_STRECKUNG * Math.min(hoehe, breite);
       faerbeMoebelDaten(d, breite, hoehe, sorte_ === "busch" && lang, fein);
@@ -194,11 +239,11 @@ export function faerbeDaten(
   if (zeit === "herbst") {
     if (sorte_ === "laubbaum") herbstbaum(d, breite, hoehe, fein);
     else if (sorte_ === "busch") jedesPixel(d, herbstbusch);
-    else if (sorte_ === "pflanze") jedesPixel(d, herbstgras);
+    else if (sorte_ === "pflanze" || sorte_ === "kahl") jedesPixel(d, herbstgras);
     return;
   }
   // Das Laub fällt nicht durch Rechnen: Hier stehen gezeichnete kahle Bäume (Katalogfeld `kahl`).
-  if (sorte_ === "laubbaum" || sorte_ === "pflanze") {
+  if (sorte_ === "laubbaum" || sorte_ === "pflanze" || sorte_ === "kahl") {
     jedesPixel(d, fahlfarbe);
   } else if (sorte_ === "busch") {
     jedesPixel(d, (r, g, b) => (laub(r, g, b).laub ? winterlaub(r, g, b) : null));

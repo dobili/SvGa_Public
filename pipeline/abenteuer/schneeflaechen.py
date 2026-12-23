@@ -8,15 +8,19 @@ winter.py ruft diese Funktionen auf, dieselben Regeln stehen in app/src/abenteue
 
 from __future__ import annotations
 
+import colorsys
+
 from pipeline.abenteuer.winter import (
     HECKE_FRONT_WAAGRECHT,
     HECKE_FUSS,
+    VOLL,
     Dach,
     _hausfarbe,
     _hell,
     _runde,
     _schneeton,
     dachende,
+    winterfarbe,
     winterlaub,
 )
 
@@ -150,3 +154,43 @@ def heckenschnee(breite: int, hoehe: int, pixel: list) -> list:
             schnee = y < unten - fuss and not rand
             neu[y * breite + x] = (*(_schneeton(r, g, b) if schnee else winterlaub(r, g, b)), a)
     return neu
+
+
+# Farbton (colorsys) bis zum blaugrünen Schatten im Rasenfleck kahler Bäume; Rinde liegt außerhalb.
+RASENFLECK, RASENFLECK_SAETTIGUNG = (0.17, 0.55), 0.15
+# Helligkeit, unter der ein Pixel zwischen Fleck und Luft zum Umriss des Flecks zählt (63, 63, 75).
+FLECKRAND_DUNKEL = 0.35
+
+
+def kahlschnee(breite: int, hoehe: int, pixel: list) -> list:
+    """Ein kahl gezeichneter Laubbaum im Schnee: Der Rasenfleck am Stamm wird Schnee, das Holz winterlich.
+
+    Warum (Hauptchat 23.12.2026, Riverton): Die kahlen Bilder tragen unter dem Stamm denselben grünen Fleck
+    wie die belaubten; im Schnee blieb er als Wintergrün stehen. Zweige haben kein Laub für eine Kappe.
+    Der dunkle Umriss des Flecks (zwischen Fleck und Luft) wird ebenfalls Schnee, sonst bliebe ein Ring.
+    Eingabe und Ausgabe: RGBA je Pixel, zeilenweise. Gleiche Regel in jahreszeitfarben.ts (App).
+    Beispiel: Fleck (56, 140, 80) → Schnee; Rinde (130, 105, 90) bleibt braungrau.
+    """
+    (ab, bis), hls = RASENFLECK, [colorsys.rgb_to_hls(*(c / VOLL for c in p[:3])) for p in pixel]
+    fleck = [
+        bool(p[3]) and ab < h < bis and s > RASENFLECK_SAETTIGUNG
+        for p, (h, _, s) in zip(pixel, hls, strict=True)
+    ]
+
+    def fleckrand(i: int) -> bool:
+        if hls[i][1] >= FLECKRAND_DUNKEL:
+            return False
+        x, y = i % breite, i // breite
+        nachbarn = [
+            v * breite + u
+            for v in range(max(0, y - 1), min(hoehe, y + 2))
+            for u in range(max(0, x - 1), min(breite, x + 2))
+        ]
+        return any(fleck[n] for n in nachbarn) and any(not pixel[n][3] for n in nachbarn)
+
+    return [
+        (*(_schneeton(*p[:3]) if fleck[i] or fleckrand(i) else winterfarbe(*p[:3], wasser=False)), p[3])
+        if p[3]
+        else p
+        for i, p in enumerate(pixel)
+    ]

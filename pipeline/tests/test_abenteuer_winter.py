@@ -347,3 +347,19 @@ def test_schneeflaechen_nur_im_dach():
     assert dachschnee(4, 4, ein, [[0, 0, 4, 2]]) == aus
     assert aus[0] != ein[0] and aus[1] == (8, 8, 8, 255)  # Dach weiß, dunkle Fuge bleibt
     assert aus[12][:3] != (255, 255, 255)
+
+
+def test_kahler_baum_im_schnee_wie_in_der_app():
+    """Rasenfleck am Stamm wird Schnee, Holz bleibt Holz; gleiche Prüfsumme in jahreszeitfarben.test.ts."""
+    from pipeline.abenteuer.winter import faerbe
+
+    breite, hoehe, pixel = _probebaum((56, 140, 80))
+    for x in range(6, 19):  # dunkler Umriss unter dem Fleck
+        pixel[31 * breite + x] = (63, 63, 75, 255)
+    neu = faerbe("kahl", "winter", breite, hoehe, pixel)
+    assert _pruefsumme(neu) == 736464467
+    assert min(neu[30 * breite + 12][:3]) > 180  # Fleck am Fuß
+    assert min(neu[31 * breite + 6][:3]) > 180  # sein Umriss an der Luft
+    assert faerbe("kahl", "winter_mild", breite, hoehe, pixel) == faerbe(
+        "pflanze", "winter_mild", breite, hoehe, pixel
+    )

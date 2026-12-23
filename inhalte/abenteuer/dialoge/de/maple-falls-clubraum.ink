@@ -103,9 +103,10 @@ VAR ablauf = "szene"
 // Eingang des Clubraums (orte.json) beim ersten Betreten nach dem Schulvormittag: Der Held sieht den Raum
 // zum ersten Mal, Juno kommt zu ihm, danach der Coach (Befund des Autors, 23.12.2026).
 === raum_zwoelf ===
-Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #gehe:junoClub>held>nebenbei
+Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #gehe:held>15,11>nebenbei;junoClub>held>nebenbei
 Pokale von 1994, ein Plakat: ERST ZÄHLEN. #sprecher:erzaehler #schwenk:plakatZaehlen
 ~ raumZwoelfGesehen = true
+// Verifizierer, Teil 115: An der Tür standen alle drei hochkant unter dem Dialogfeld; der Held geht in den Gang.
 // Verifizierer, Teil 108: Der Coach stand 9 Felder weg und wartete; er kommt jetzt selbst und spricht an.
 -> coach_erstes_treffen
 

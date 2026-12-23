@@ -648,6 +648,11 @@
        "value": "london"
       },
       {
+       "name": "bild",
+       "type": "string",
+       "value": "anderssen"
+      },
+      {
        "name": "tun",
        "type": "string",
        "value": "sitzt am mittleren Tisch und spielt Schach"
@@ -696,6 +701,11 @@
        "value": "london"
       },
       {
+       "name": "bild",
+       "type": "string",
+       "value": "statist.london-kutscher"
+      },
+      {
        "name": "tun",
        "type": "string",
        "value": "schauen zu"
@@ -737,6 +747,11 @@
        "name": "rolle",
        "type": "string",
        "value": "london"
+      },
+      {
+       "name": "bild",
+       "type": "string",
+       "value": "statist.hist"
       },
       {
        "name": "tun",
@@ -871,6 +886,11 @@
        "name": "rolle",
        "type": "string",
        "value": "london"
+      },
+      {
+       "name": "bild",
+       "type": "string",
+       "value": "statist.london-dame"
       },
       {
        "name": "tun",

@@ -31,6 +31,8 @@ AUSSCHLAG = 8.0
 # entsprechen einem Weichzeichner von etwa zwei Kacheln Breite: Stufen bis etwa fünf Kacheln Länge
 # verschwinden in einer Schrägen, längere werden zu flachen S-Bögen.
 DURCHGAENGE = 120
+# Nachrunden (Szenenfeld ``ufer_rund``): so viele Durchgänge ohne Schranke, höchstens so weit (Pixel).
+RUND_DURCHGAENGE, RUND_AUSSCHLAG = 40, 13.0
 # Teiche (Kartenblick 2.12.2026: Teich im Stadtpark wirkte achteckig): Ein geschlossener, freier
 # Umriss bis ``TEICH_FELDER`` Felder, der sein umschließendes Rechteck zu ``TEICH_FUELLE`` füllt,
 # rückt zu ``TEICH_ANTEIL`` auf eine Ellipse gleicher Fläche, höchstens ``TEICH_AUSSCHLAG`` Pixel.
@@ -125,13 +127,13 @@ def stuetzpunkte(umriss: list[tuple[Ecke, bool]]) -> Zug:
     return punkte, haelt
 
 
-def _begrenzt(punkt: Punkt, heimat: Punkt) -> Punkt:
-    """Der Punkt, höchstens ``AUSSCHLAG`` Pixel von seiner Heimat auf der Kachelkante entfernt."""
+def _begrenzt(punkt: Punkt, heimat: Punkt, grenze: float = AUSSCHLAG) -> Punkt:
+    """Der Punkt, höchstens ``grenze`` Pixel von seiner Heimat auf der Kachelkante entfernt."""
     dx, dy = punkt[0] - heimat[0], punkt[1] - heimat[1]
     weite = (dx * dx + dy * dy) ** 0.5
-    if weite <= AUSSCHLAG:
+    if weite <= grenze:
         return punkt
-    return (heimat[0] + dx * AUSSCHLAG / weite, heimat[1] + dy * AUSSCHLAG / weite)
+    return (heimat[0] + dx * grenze / weite, heimat[1] + dy * grenze / weite)
 
 
 def glaette(zug: Zug, durchgaenge: int = DURCHGAENGE) -> list[Punkt]:
@@ -160,6 +162,40 @@ def glaette(zug: Zug, durchgaenge: int = DURCHGAENGE) -> list[Punkt]:
             neu.append(_begrenzt(mitte, heimat[i]))
         punkte = neu
     return punkte
+
+
+def nachgerundet(punkte: list[Punkt], zug: Zug, rund: Callable[[Punkt], bool]) -> list[Punkt]:
+    """Der Zug, an den Stellen aus ``rund`` noch einmal gerundet.
+
+    Warum: Die Schranke ``AUSSCHLAG`` hält große Stufen an der Kachelkante fest; wo sie greift, bleibt im
+    glatten Ufer eine Ecke stehen (Bucht am Bootsschuppen in Cedar Creek, Ufer im Zedernwald).
+    Eingaben: geglätteter Zug, sein Ausgangszug, ``rund(heimat)``: ob der Punkt nachgerundet wird.
+    Ausgabe: neue Punkte; alle anderen und die festen bleiben genau, wo sie waren.
+    """
+    heimat, haelt = zug
+    for _ in range(RUND_DURCHGAENGE):
+        punkte = [
+            p
+            if haelt[i] or not rund(heimat[i])
+            else _begrenzt(_mitte(punkte[i - 1], p, punkte[(i + 1) % len(punkte)]), heimat[i], RUND_AUSSCHLAG)
+            for i, p in enumerate(punkte)
+        ]
+    return punkte
+
+
+def in_rechtecken(stellen: list[list[int]] | None) -> Callable[[Punkt], bool] | None:
+    """Prüfung „liegt der Punkt (Pixel) in einem der Rechtecke [x, y, Breite, Höhe] (Felder)?“.
+
+    Beispiel: ``[[49, 28, 6, 8]]`` (Szenenfeld ``ufer_rund``, Cedar Creek). Sonderfall: ohne Rechtecke None.
+    """
+    if not stellen:
+        return None
+    return lambda p: any(x <= p[0] / K <= x + b and y <= p[1] / K <= y + h for x, y, b, h in stellen)
+
+
+def _mitte(a: Punkt, punkt: Punkt, b: Punkt) -> Punkt:
+    """Gewichtete Mitte aus einem Punkt und seinen beiden Nachbarn."""
+    return ((a[0] + 2 * punkt[0] + b[0]) / 4, (a[1] + 2 * punkt[1] + b[1]) / 4)
 
 
 def flaeche(punkte: list[Punkt]) -> float:
@@ -222,7 +258,9 @@ def teichrund(punkte: list[Punkt], heimat: list[Punkt]) -> list[Punkt]:
     return rund
 
 
-def randzuege(felder: set[Feld], fest: Callable[[Feld, Feld], bool]) -> list[list[Punkt]]:
+def randzuege(
+    felder: set[Feld], fest: Callable[[Feld, Feld], bool], rund: Callable[[Punkt], bool] | None = None
+) -> list[list[Punkt]]:
     """Die geglätteten Umrisse einer Fläche, größter zuerst (so füllt ``weichrand`` sie: erst die
     Außenumrisse, dann die Inseln darin).
 
@@ -232,5 +270,8 @@ def randzuege(felder: set[Feld], fest: Callable[[Feld, Feld], bool]) -> list[lis
     for umriss in umrisse(felder, fest):
         heimat, haelt = stuetzpunkte(umriss)
         glatt = glaette((heimat, haelt))
-        zuege.append(glatt if any(haelt) else teichrund(flaechentreu(glatt, heimat), heimat))
+        if not any(haelt):
+            glatt = teichrund(flaechentreu(glatt, heimat), heimat)
+        # Zuletzt, sonst zöge flaechentreu die Punkte wieder auf AUSSCHLAG zurück.
+        zuege.append(nachgerundet(glatt, (heimat, haelt), rund) if rund else glatt)
     return sorted(zuege, key=lambda z: -abs(flaeche(z)))

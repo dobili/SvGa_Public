@@ -7,7 +7,12 @@ Regel: Ein Statist, dessen Name ein eigenes Porträt hat (``spiel/portraets/blat
 eine eigene Figur (``spiel/figuren-neu/<name>``) oder ein ausdrücklich gesetztes Bild (Eigenschaft
 ``bild``, von Claude am Porträt ausgesucht). Bekannte offene Fälle stehen mit Grund in ``OFFEN``; die
 Liste wird nur kürzer.
-Eingaben: Szenen (``inhalte/abenteuer/szenen``), privates Paket (Porträts und Figuren). Ausgabe: Befunde.
+Zweite Regel (22.12.2026, S2 und S3): Eine benannte Figur aus orte.json mit eigenem Porträt trägt nicht
+das Kartenbild (``sprite``) einer anderen benannten Figur. Zane, Rae und Kip liefen als Skaterin Jo, Nele
+und Luis herum, während im Gespräch ihr eigenes Gesicht zu sehen war (seither eigene Figuren).
+Ausnahmen mit Grund: ``GETEILT``.
+Eingaben: Szenen (``inhalte/abenteuer/szenen``), orte.json, privates Paket (Porträts und Figuren).
+Ausgabe: Befunde.
 Aufruf: ``python -m pipeline.abenteuer.portraetfigur [--privat PRIVAT]``
 """
 
@@ -24,6 +29,8 @@ SZENEN = INHALTE / "szenen"
 PORTRAETORDNER = ("blatt", "gross")
 # Offen, bis PixelLab eine eigene Figur liefert (Wortlaut für die Mappe an den Hauptchat, 10.12.2026).
 OFFEN: dict[str, str] = {}
+# Benannte Figur mit eigenem Porträt und fremdem Kartenbild (Kennung ohne Ort → Grund); wird nur kürzer.
+GETEILT: dict[str, str] = {}
 
 
 def kennung(name: str) -> str:
@@ -56,8 +63,35 @@ def befunde(privat: Path) -> list[tuple[str, str]]:
     return ergebnis
 
 
+def figuren_mit_bild(orte: dict) -> list[tuple[str, str, str]]:
+    """(Kennung ohne Ort, Namensschlüssel, Kartenbild) je Figur in orte.json, etwa
+    (``zane``, ``figur.zane.name``, ``skater-jo``)."""
+    return [
+        (f["kennung"].split(".")[-1], f["name"], Path(f["sprite"]).stem)
+        for ort in orte["orte"]
+        for f in ort.get("figuren", [])
+        if "sprite" in f and "name" in f
+    ]
+
+
+def geteilte_bilder(figuren: list[tuple[str, str, str]], portraets: set[str]) -> list[tuple[str, str]]:
+    """(Figur, fremdes Kartenbild) je benannter Figur mit eigenem Porträt, deren Bild auch eine Figur mit
+    anderem Namen trägt. Wem das Bild gehört (Bild heißt wie die Figur), der ist kein Befund.
+    Sonderfall: Dieselbe Person an mehreren Orten hat denselben Namen und zählt nicht als geteilt."""
+    namen: dict[str, set[str]] = {}
+    for _, name, bild in figuren:
+        namen.setdefault(bild, set()).add(name)
+    return sorted(
+        {
+            (figur, bild)
+            for figur, _, bild in figuren
+            if len(namen[bild]) > 1 and kennung(figur) != bild and {figur, kennung(figur)} & portraets
+        }
+    )
+
+
 def main(argumente: list[str] | None = None) -> int:
-    """Befunde ausgeben; Rückgabe 1 bei neuen Befunden (nicht in OFFEN)."""
+    """Befunde ausgeben; Rückgabe 1 bei neuen Befunden (nicht in OFFEN oder GETEILT)."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--privat", type=Path, default=Path(os.environ.get("SVGA_PRIVAT", "")))
     privat = parser.parse_args(argumente).privat
@@ -69,6 +103,10 @@ def main(argumente: list[str] | None = None) -> int:
             f"{szene}: {name} hat ein eigenes Porträt, aber keine Figur und kein bild"
             + (" (offen)" if offen else "")
         )
+    orte = json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))
+    for figur, bild in geteilte_bilder(figuren_mit_bild(orte), portraetnamen(privat)):
+        neu += figur not in GETEILT
+        print(f"{figur}: eigenes Porträt, Kartenbild von {bild}" + (" (offen)" if figur in GETEILT else ""))
     return 1 if neu else 0
 
 

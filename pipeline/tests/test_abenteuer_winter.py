@@ -51,8 +51,8 @@ def test_baeume_bekommen_schneekappen_statt_schneebaellen():
     assert schneekappen(1, 10, [hell] * 10) == [schnee] * 4 + [gruen] * 6
 
 
-# Winter ohne Schnee, kahle Bäume, Dachschnee (RO53.5, 24.11.2026). Die Prüfsummen stehen gleich in
-# app/src/abenteuer/oberwelt/kahlbaum.test.ts: App und Pipeline färben Pixel für Pixel gleich.
+# Winter ohne Schnee, Herbst, Dachschnee (RO53.5, 24.11.2026). Die Prüfsummen stehen gleich in
+# app/src/abenteuer/oberwelt/jahreszeitfarben.test.ts: App und Pipeline färben Pixel für Pixel gleich.
 def _probebaum(farbe=(70, 150, 60)):
     """Runde Krone (Radius 10) über einem braunen Stamm, darunter ein halbdurchsichtiger Schatten."""
     breite, hoehe, pixel = 24, 32, []
@@ -102,30 +102,6 @@ def test_herbst_wie_in_der_app():
     assert faerbe("nadelbaum", "herbst", breite, hoehe, pixel) == pixel
 
 
-def test_kahler_baum_wie_in_der_app():
-    from pipeline.abenteuer.kahlbaum import kahl
-
-    breite, hoehe, pixel = _probebaum()
-    neu = kahl(breite, hoehe, pixel)
-    assert _pruefsumme(neu) == 225325905
-    assert sum(1 for p in neu if p[3] == 255) < sum(1 for p in pixel if p[3] == 255) / 3  # Krone weg
-    assert neu[31 * breite + 11] == pixel[31 * breite + 11]  # der Stammfuß bleibt
-    assert _pruefsumme(kahl(*_probebaum((200, 90, 40)))) == 227397915  # Herbstbaum
-
-
-def test_kahler_baum_auf_hellem_belag_mit_halbem_schleier():
-    """Durchsicht Glasbrücke 6.12.2026: Auf hellen Platten las sich der Schleier als grauer Fleck;
-    mit ``boden_hell`` ist er halb so stark, sonst gleich (Prüfsumme wie in jahreszeitfarben.test.ts)."""
-    from pipeline.abenteuer.kahlbaum import SCHLEIER_ALPHA, SCHLEIER_ALPHA_HELL, kahl
-
-    breite, hoehe, pixel = _probebaum()
-    normal, hell = kahl(breite, hoehe, pixel), kahl(breite, hoehe, pixel, hell=True)
-    assert _pruefsumme(hell) == 223189155
-    schleier = [i for i, p in enumerate(normal) if p[3] == SCHLEIER_ALPHA]
-    assert schleier and all(hell[i][3] == SCHLEIER_ALPHA_HELL == SCHLEIER_ALPHA // 2 for i in schleier)
-    assert all(a == b for i, (a, b) in enumerate(zip(normal, hell, strict=True)) if i not in set(schleier))
-
-
 def test_dachschnee_wie_in_der_app():
     from pipeline.abenteuer.winter import dachschnee
 
@@ -153,6 +129,9 @@ def test_sorte_und_jahreszeit():
     assert sorte("cc4Hecke", None) == "busch"
     assert sorte("ws5Schilf", "pflanze") == "pflanze"
     assert sorte("sa8Baeckerei", "gebaeude") == "haus"
+    # Gezeichneter Grashang am Bahndamm: fahl wie das Gras (22.12.2026), der Feuerlöscher bleibt rot
+    assert sorte("wc9BoeschungNord", "boden") == "pflanze"
+    assert sorte("fzFeuerloescher", "deko") == "sonst"
     assert jahreszeit({"jahreszeit": "winter_mild"}) == "winter_mild"
     assert jahreszeit({"jahreszeit": "sommer"}) is None
     befunde = winterbefunde({"jahreszeit": "winter_mild", "objekte": [{"moebel": "wg4BlumeBlau"}]})
@@ -210,40 +189,6 @@ def test_dach_begrenzt_die_schneehaube():
     assert ohne[5 * breite] != ohne[9 * breite]  # bis 60 % der Höhe Schnee
     assert mit[2 * breite] == ohne[2 * breite]  # das Dach bleibt verschneit
     assert mit[5 * breite] == mit[9 * breite]  # darunter keine Haube mehr
-
-
-# Helle Beläge, auf denen dunkle Zweigpunkte als Fleck auffallen (Durchsicht 6.12.2026).
-HELLE_BELAEGE = {"platten", "stein", "pflaster", "pflasterWeich", "pflasterNass", "sand", "sandSee", "strand"}
-
-
-def test_laubbaeume_auf_hellem_belag_tragen_boden_hell():
-    """Jeder Laubbaum, der in einer Karte mit Winter ohne Schnee meist auf hellem Belag steht (Fuß
-    in der untersten Bildreihe), hat im Katalog ``boden_hell``: sonst zeigt die App den vollen
-    Schleier als grauen Fleck (wsgBeetBaum in den Beeten der Glasbrücke, sb5Baum in Silicon Bay)."""
-    import json
-    from collections import Counter
-
-    from pipeline.abenteuer.moebelliste import lade_moebel
-    from pipeline.abenteuer.winter import jahreszeit, sorte
-
-    katalog, standorte = lade_moebel(), {}
-    from pipeline.abenteuer.kartenbau import INHALTE
-
-    for pfad in sorted((INHALTE / "szenen").glob("*.json")):
-        szene = json.loads(pfad.read_text(encoding="utf-8"))
-        if jahreszeit(szene) != "winter_mild":
-            continue
-        arten, raster = {".": szene.get("boden", "gras"), **szene.get("boeden", {})}, szene["raster"]
-        for o in szene.get("objekte", []):
-            angabe = katalog.get(o.get("moebel"))
-            if not angabe or "feld" not in o or sorte(o["moebel"], angabe.get("art")) != "laubbaum":
-                continue
-            x, y = o["feld"]
-            fuss = min(len(raster) - 1, y + angabe["hoehe"] // 16 - 1)
-            boden = arten.get(raster[fuss][x], "") if 0 <= x < len(raster[fuss]) else ""
-            standorte.setdefault(o["moebel"], Counter())[boden in HELLE_BELAEGE] += 1
-    fehlt = [n for n, z in standorte.items() if z[True] > z[False] and not katalog[n].get("boden_hell")]
-    assert not fehlt
 
 
 def test_keine_pfuetzen_und_blumen_in_winterszenen():

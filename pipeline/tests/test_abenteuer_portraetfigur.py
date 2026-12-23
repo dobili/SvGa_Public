@@ -4,6 +4,7 @@ Warum: Ein Statist mit eigenem Porträt bekam ein Bild nach seiner Rolle, das ni
 (Henrik Dahl in der Kegelbahn). Der Dauertest braucht das private Paket (SVGA_PRIVAT).
 """
 
+import json
 import os
 from pathlib import Path
 
@@ -27,3 +28,23 @@ def test_jeder_statist_mit_portraet_hat_figur_oder_bild():
     assert neu == [], "Statist mit eigenem Porträt ohne Figur: Eigenschaft bild setzen oder PixelLab-Figur"
     veraltet = sorted(P.OFFEN.keys() - {name for _, name in funde})
     assert veraltet == [], "veralteter Eintrag in OFFEN"
+
+
+def test_geteiltes_bild_wird_gemeldet():
+    figuren = [
+        ("skaterJo", "figur.skaterJo.name", "skater-jo"),
+        ("zane", "figur.zane.name", "skater-jo"),
+        ("ruben", "figur.ruben.name", "ruben"),
+        ("ruben", "figur.ruben.name", "ruben"),
+        ("notzeltjunge", "figur.notzeltjunge.name", "skater-jo"),
+    ]
+    # Jo gehört das Bild, Ruben steht nur an zwei Orten, der Junge hat kein eigenes Porträt.
+    assert P.geteilte_bilder(figuren, {"zane", "skater-jo", "ruben"}) == [("zane", "skater-jo")]
+
+
+@MIT_PAKET
+def test_benannte_figur_traegt_kein_fremdes_kartenbild():
+    orte = json.loads((P.INHALTE / "orte.json").read_text(encoding="utf-8"))
+    funde = {f for f, _ in P.geteilte_bilder(P.figuren_mit_bild(orte), P.portraetnamen(PRIVAT))}
+    assert sorted(funde - P.GETEILT.keys()) == [], "eigenes Porträt, aber Kartenbild einer anderen Figur"
+    assert sorted(P.GETEILT.keys() - funde) == [], "veralteter Eintrag in GETEILT"

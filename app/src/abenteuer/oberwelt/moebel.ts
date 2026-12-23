@@ -25,7 +25,8 @@ import { feinsperrenAus, feinsperrRechtecke, moebelRechtecke, type Rechteck } fr
 import { moebellage } from "./moebellage";
 import type { Moebelform } from "./moebelform";
 import type { Dachangabe } from "./winter";
-import { dachfein, feinheit, zugeschnitten } from "./feinbild";
+import { winterangaben } from "./winterumriss";
+import { feinheit, zugeschnitten } from "./feinbild";
 import { starteDampfloop, type Dampfangabe } from "./dampfloop";
 import { richteTuerrahmenEin, tuerbilderAus, type Tuerangabe, type Tuerbilder } from "./tuerbilder";
 
@@ -60,11 +61,11 @@ export interface Moebelangabe extends Tuerangabe {
   readonly art?: string;
   /** Schnee im Winter höchstens bis zu dieser Bildzeile in Spielpixeln (winter.ts, dachschnee). */
   readonly dach?: Dachangabe;
-  /** Laubbaum auf hellem Belag (Beet in Platten): im Winter ohne Schnee halber Schleier (kahlbaum.ts). */
-  readonly boden_hell?: boolean;
+  /** Dunkler Rand der Form bleibt im Schnee stehen (winterumriss.ts). */
+  readonly dach_umriss?: boolean;
   /**
-   * Schon kahl gezeichneter Laubbaum (Gemini, Befund des Autors 7.12.2026): im Winter ohne Schnee nicht
-   * noch einmal kahl rechnen, nur fahl färben wie eine Pflanze (jahreszeitfarben.ts, Sorte „pflanze“).
+   * Schon kahl gezeichneter Laubbaum (Gemini, Befund des Autors 7.12.2026): nur er steht im
+   * Winter ohne Schnee, fahl gefärbt wie eine Pflanze (jahreszeitfarben.ts, Sorte „pflanze“).
    */
   readonly kahl?: boolean;
   /** Lichtquelle im Dunkeln (lichtquellen.ts): true markiert, false nimmt aus (ausgeschaltete Lampe). */
@@ -244,7 +245,7 @@ export function richteMoebelrahmenEin(szene: Phaser.Scene, moebel: readonly Moeb
 
 /**
  * Die Sorte eines Möbels für die Jahreszeit (jahreszeitfarben.ts); ein schon kahl gezeichneter
- * Laubbaum (Katalogfeld `kahl`) zählt als Pflanze: fahl, aber nicht noch einmal kahl gerechnet.
+ * Laubbaum (Katalogfeld `kahl`) zählt als Pflanze: im Winter ohne Schnee fahl, im Herbst nicht bunt.
  * Beispiel: `ntKahlCity14` (art baum, kahl) → pflanze; `sb5Baum` (art baum) → laubbaum.
  */
 function sorteDes(m: Moebel): Sorte {
@@ -262,13 +263,9 @@ export function teileJeTextur(
   for (const m of moebel) {
     const liste = karte.get(m.schluessel) ?? [];
     const rahmen = m.rahmen ?? null;
-    const dach =
-      m.angabe.dach === undefined ? {} : { dach: dachfein(m.angabe.dach, feinheit(m.angabe)) };
-    const hell = m.angabe.boden_hell === true ? { hell: true } : {};
-    const fein = feinheit(m.angabe) === 1 ? {} : { fein: feinheit(m.angabe) };
     const rand = m.angabe.art === "zaun" || m.angabe.art === "tuer" ? { rand: true } : {};
     if (!liste.some((t) => t.rahmen === rahmen))
-      liste.push({ rahmen, sorte: sorteDes(m), ...dach, ...hell, ...fein, ...rand });
+      liste.push({ rahmen, sorte: sorteDes(m), ...winterangaben(m.angabe), ...rand });
     karte.set(m.schluessel, liste);
   }
   return karte;

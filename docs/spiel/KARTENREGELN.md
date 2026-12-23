@@ -593,6 +593,12 @@ Werkzeug erledigt, steht dabei; daran arbeiten die Helfer nicht vorbei.
 
 1. **Ränder durchgehend.** Wege, Ufer und Beläge haben überall ihre Randkacheln, auch an inneren
    Ecken und schrägen Anschlüssen; kein blaues oder erdiges Feld stößt ohne Rand an Gras.
+   Bleibt in einem natürlichen Ufer trotz Glättung eine Ecke stehen (Bucht, Stufe über drei Felder),
+   rundet das Szenenfeld `"ufer_rund": [[x, y, Breite, Höhe]]` nur diese Stelle nach; `"boden_glatt"`
+   (gleiches Format) nimmt Tonflecken und Krume aus einem schmalen Weg, wo sie als eckige Flicken
+   auffallen. Raster und Kollision bleiben gleich (Cedar Creek, Zedernwald, 23.12.2026).
+   Berührt ein Weg zwischen zwei Wiesen nur kurz das Wasser, liegt an einer solchen Stelle ein
+   Grasstreifen dazwischen, keine Erdzacke (`uferweg.py`; `treppenrand` meldet Stellen ohne `ufer_rund`).
 2. **Bis an den Kartenrand.** Wege, Flüsse, Zäune und Gleise, die die Karte verlassen, sind bis in
    die letzte Spalte oder Reihe gezeichnet.
 3. **Übergänge zwischen Belägen ohne Grasnaht.** Trampelpfad an Pflaster, Erde an Asphalt: Der
@@ -998,7 +1004,7 @@ auf jeder soll etwas passieren, das man entdecken kann. Die Geschichten dazu ste
     tragen Schnee auf dem Dach bis zur Traufe (RO53.5).
     **Winter ohne Schnee** (`"jahreszeit": "winter_mild"`, RO53.5 vom 24.11.2026): im Süden von
     Akt 3 (Silicon Bay, Pelikaninsel, Weg nach Port Delacroix, Weg von Ironwood, Port Delacroix,
-    Bayou). Gras fahl, Laubbäume kahl (gezeichnete Äste in Stammfarbe), Büsche und Hecken gedämpft,
+    Bayou). Gras fahl, Laubbäume kahl (eigene Bilder `ntKahl*`, nie gerechnet), Büsche und Hecken gedämpft,
     Schilf fahl; Nadelbäume und Häuser bleiben. Schnee (`winter`) nur im Norden und in den Bergen.
     Zwei Karten, die zu Fuß aneinanderstoßen, springen nicht vom Schnee in den Sommer; Winter ohne
     Schnee darf an beide grenzen. Prüfung: `python -m pipeline.abenteuer.jahreszeit`.

@@ -20,6 +20,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "albescu": (0, 13, 30, "erwachsen"),
     "ambrose": (0, 9, 30, "erwachsen"),
     "ambrose-jung": (1, 11, 30, "erwachsen"),
+    "anderssen": (1, 13, 30, "erwachsen"),  # 22.12.2026 (London 1851, neu gebaut)
     "annek": (1, 14, 30, "erwachsen"),
     "arceneaux": (2, 16, 30, "erwachsen"),
     "batiste": (5, 17, 30, "erwachsen"),
@@ -167,7 +168,9 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "kellner": (1, 15, 30, "erwachsen"),
     "kellner-london": (1, 14, 30, "erwachsen"),
     "kettering": (1, 15, 30, "erwachsen"),
+    "kieseritzky": (1, 15, 30, "erwachsen"),  # 22.12.2026 (London 1851, neu gebaut)
     "kiki": (1, 16, 30, "erwachsen"),
+    "kip": (1, 13, 30, "jugend"),  # Bully 22.12.2026 (neu gebaut, Kopf 44 %)
     "kira": (1, 14, 30, "jugend"),
     "kit": (1, 15, 30, "jugend"),
     "kowalczyk": (2, 15, 30, "erwachsen"),
@@ -201,6 +204,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "ngata": (1, 16, 30, "erwachsen"),
     "nia": (1, 15, 30, "kind"),
     "nita-vell": (1, 14, 30, "alt"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
+    "notzeltjunge": (1, 14, 29, "kind"),  # 22.12.2026 (neu gebaut)
     "nova": (1, 16, 30, "jugend"),
     "odette": (2, 16, 29, "alt"),
     "odile": (1, 16, 30, "erwachsen"),
@@ -219,12 +223,14 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "pratt": (1, 16, 30, "alt"),
     "priya": (4, 16, 30, "erwachsen"),
     "pruitt": (1, 14, 30, "alt"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "rae": (4, 16, 30, "jugend"),  # Bully 22.12.2026 (neu gebaut, Kopf 44 %)
     "rafe-vell": (1, 12, 30, "jugend"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ray": (5, 17, 30, "alt"),
     "ray-castillo": (3, 17, 30, "erwachsen"),
     "remy": (1, 17, 30, "jugend"),
     "rosa": (2, 16, 30, "erwachsen"),
     "rosie": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "ruben": (3, 12, 30, "erwachsen"),  # 22.12.2026 (neu gebaut, Kinn ohne Bart geschätzt)
     "ruth-keene": (2, 16, 30, "erwachsen"),
     "sam": (1, 15, 30, "jugend"),
     "schaffner": (5, 16, 30, "erwachsen"),
@@ -299,6 +305,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "ward": (1, 15, 29, "alt"),
     "wendell": (3, 14, 30, "alt"),  # Blindschach 14.12.2026
     "wren": (3, 12, 30, "erwachsen"),  # S3 12.12.2026, Scheitel unter dem Kletterhelm
+    "zane": (2, 14, 30, "jugend"),  # Bully 22.12.2026 (neu gebaut, Kopf 44 %)
     "zeitungsjunge": (5, 16, 26, "kind"),
     "zeitungsleser": (4, 16, 30, "erwachsen"),
     "zoe": (2, 15, 31, "jugend"),

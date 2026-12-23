@@ -215,8 +215,7 @@ def _ohne_figur(karte, a, feld, text, szene, figuren) -> list[str]:
     for name, orte in _felder(szene.get("figuren", [])).items():
         fx, fy = orte[0]
         if max(abs(fx - feld[0]), abs(fy - feld[1])) <= HOECHSTENS_FELDER:
-            # Sprecher heißen wie die Figur (ruben) oder wie ihr Bild (pops); Ruben trägt das
-            # Bild des Kapitäns (figuren/kapitaen.png), spricht aber als ruben.
+            # Sprecher heißen wie die Figur (ruben) oder wie ihr Bild (pops).
             figur = figuren.get(name, {})
             nah.update({name, Path(figur.get("sprite", "")).stem or name})
     sprecher = set(re.findall(r"#sprecher:([A-Za-z0-9_]+)", text))

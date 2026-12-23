@@ -269,3 +269,15 @@ def test_flaeche_oben_auf_der_kante_zeigt_den_boden_darueber(privat: Path):
     wiese = _szene(["......"] + raster[1:])
     gruen = veredle(wiese, _grund(wiese, {".": WIESE}), privat).getpixel((3 * K + 5, 1 * K + 2))
     assert gruen[1] > gruen[0] and gruen[1] > gruen[2]
+
+
+def test_kante_in_der_randspalte_findet_den_boden_darueber():
+    """Zedernpfad (22.12.2026): Im Raster steht am Kartenrand „#“, gezeichnet wird dort der Boden. Ohne
+    ``randergaenzt`` fand die Kante keinen Boden und behielt ein Klötzchen fremde Erde."""
+    from pipeline.abenteuer.bodenraster import randergaenzt
+    from pipeline.abenteuer.klippenbild import REIHE_KANTE, _quelle
+
+    zeilen = ["#nn#", "#nn#", "####", "####", "####", "#nn#"]
+    assert _quelle(zeilen, 0, 2, REIHE_KANTE) is None
+    for x in (0, 3):
+        assert _quelle(randergaenzt(zeilen), x, 2, REIHE_KANTE) == (0, -1)

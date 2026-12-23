@@ -111,6 +111,8 @@ ALTER_VON_HAND: dict[str, str] = {
     # Mitläufer der Bully-Cliquen (Auftrag des Autors 14.12.2026): alle sechs als Jugendliche (Zielhöhe 27,5),
     # Trey ist mit 18 der Älteste und läge sonst bei den Erwachsenen.
     "trey": "jugend",
+    # Kip (19) führt diese Clique an und steht neben Trey und Sloane (22.12.2026).
+    "kip": "jugend",
 }
 
 # Figuren ohne Höhenfaktor, mit Grund (pixellabhoehen.py gibt ihnen Faktor 1).

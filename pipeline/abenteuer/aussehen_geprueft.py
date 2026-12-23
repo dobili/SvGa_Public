@@ -6,7 +6,14 @@ Schlüssel „Person:Merkmal:Datei.Knoten“. In OFFEN widerspricht der Text dem
 Abhängigkeiten: keine.
 """
 
+_NOVA = (
+    "Ab dem Serverraum trägt sie den Pullover auch im Bild (nova-pullover, portraetsaetze.json); "
+    "das Werkzeug kennt je Person nur ein Bild"
+)
+
 GEPRUEFT: dict[str, str] = {
+    "nova:pullover:crossroads-raststaette.nova_bitte": _NOVA,
+    "nova:pullover:silicon-bay-serverraum.schummelgeraete": _NOVA,
     "okafor:hut:capital-arena-aussen.ankunft_zu_fuss": (
         "Der Hut gehört Mr. Boateng, er steht im selben Satz"
     ),
@@ -36,9 +43,4 @@ GEPRUEFT: dict[str, str] = {
     ),
 }
 
-_NOVA = "Der Pullover steht gegen die weiße Konzernjacke; das zweite Bild ist zugesagt und in Arbeit"
-
-OFFEN: dict[str, str] = {
-    "nova:pullover:crossroads-raststaette.nova_bitte": _NOVA,
-    "nova:pullover:silicon-bay-serverraum.schummelgeraete": _NOVA,
-}
+OFFEN: dict[str, str] = {}  # gemeldete Abweichungen mit Grund; seit 23.12.2026 alle behoben

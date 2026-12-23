@@ -139,9 +139,43 @@ export function fassung(): Fassung {
   return erkannt;
 }
 
+/** Die Seite einer App im Play Store. */
+export function storeseite(f: Appfassung): string {
+  return `https://play.google.com/store/apps/details?id=${PAKETNAMEN[f]}`;
+}
+
+/** Schlüssel im Sitzungsspeicher: Dieser Tab läuft in einer App aus dem Store. */
+const STORESCHLUESSEL = "svga.storeapp";
+let ausStore: boolean | null = null;
+
+/**
+ * Läuft die Seite in einer App aus dem Play Store?
+ *
+ * Warum: In den Apps aus dem Store steht nirgends, dass es App oder Spiel auf der Webseite
+ * kostenlos gibt (Vorgabe des Autors, 22.12.2026); sie geben deshalb ihre Store-Seite weiter. Die
+ * Fassung allein genügt nicht: „spiel“ gilt auch für die Webseite chessfare.com.
+ * Erkennung: Fassung „buch“ (gibt es nur im Store) oder der Verweis, den Android beim Start setzt;
+ * er wird für den Tab gemerkt, weil ein Neuladen ihn verliert.
+ */
+export function istStoreApp(): boolean {
+  if (ausStore !== null) return ausStore;
+  if (typeof document === "undefined") return false;
+  const verweis = fassungAusVerweis(document.referrer) !== null;
+  try {
+    if (verweis) window.sessionStorage.setItem(STORESCHLUESSEL, "ja");
+    ausStore = verweis || window.sessionStorage.getItem(STORESCHLUESSEL) === "ja";
+  } catch (fehler) {
+    console.warn("Store-App: Sitzungsspeicher nicht nutzbar", fehler);
+    ausStore = verweis;
+  }
+  ausStore ||= fassung() === "buch";
+  return ausStore;
+}
+
 /** Nur für Tests: vergisst die erkannte Fassung. */
 export function vergissFassung(): void {
   erkannt = null;
+  ausStore = null;
 }
 
 /** Zeigt diese Fassung das Schach-Abenteuer? Nein nur in der Buch-App. */

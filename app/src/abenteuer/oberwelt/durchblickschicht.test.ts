@@ -22,7 +22,7 @@ vi.mock("phaser", () => {
 
 import type Phaser from "phaser";
 import { DURCHSICHT } from "./durchblick";
-import { Durchblick, richteDurchblickEin } from "./durchblickschicht";
+import { darfBlenden, Durchblick, richteDurchblickEin } from "./durchblickschicht";
 import type { Moebel } from "./moebel";
 import Phaser_ from "phaser";
 
@@ -121,5 +121,13 @@ describe("Haus mit Guckloch (guckloch.ts, 22.12.2026)", () => {
     durchblick.schritt(1000, held);
     expect(loecher.letzte).toHaveLength(0);
     verdeckt.mockRestore();
+  });
+});
+
+describe("darfBlenden", () => {
+  it("lässt Lichtkegel in Ruhe: ihre Deckkraft führt das Tageslicht (Dachboden um 23 Uhr)", () => {
+    const moebel = (name: string, art: string) => ({ name, angabe: { art } }) as unknown as Moebel;
+    expect(darfBlenden(moebel("mf12Lichtkegel", "licht"))).toBe(false);
+    expect(darfBlenden(moebel("rvLaterne", "laterne"))).toBe(true);
   });
 });

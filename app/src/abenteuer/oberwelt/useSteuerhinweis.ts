@@ -6,7 +6,7 @@
  * wenn er zu Ende stand (Tippen, Gebrauch des Elements, nach einigen Sekunden), damit ein Fenster,
  * das ihn verdeckt, ihn nicht verschluckt.
  * Rolle im Gesamtbild: Teil von oberwelt/Oberwelt.tsx (ausgelagert, Größengrenze).
- * Abhängigkeiten: kern.ts, steuerhinweise.ts.
+ * Abhängigkeiten: kern.ts, steuerhinweise.ts, zielsuche.ts.
  */
 import { useEffect } from "react";
 import type { Oberweltkern } from "./kern";
@@ -18,6 +18,7 @@ import {
   type Hinweislage,
   type Steuerhinweis,
 } from "./steuerhinweise";
+import { hatPfeil } from "./zielsuche";
 
 /** So lange bleibt eine Zeile stehen, wenn niemand sie wegtippt. */
 const DAUER_MS = 9000;
@@ -49,8 +50,12 @@ export interface Hinweissteuerung {
  * Sonderfall: Geht ein Fenster auf oder der Aktionsknopf weg, bevor der Hinweis endet, kommt er
  * beim nächsten passenden Moment wieder, außer er stand schon GELESEN_MS lang (steuerhinweise.ts).
  */
-export function useSteuerhinweis(k: Oberweltkern, lage: Hinweislage): Hinweissteuerung {
-  const { stand } = k;
+export function useSteuerhinweis(k: Oberweltkern, weltlage: Hinweislage): Hinweissteuerung {
+  const { stand, welt } = k;
+  const daten = welt?.daten;
+  const pfeilImTagebuch =
+    daten !== undefined && stand !== null && stand.quests.some((q) => hatPfeil(q, daten));
+  const lage: Hinweislage = { ...weltlage, pfeilImTagebuch };
   const aktiv = stand ? faelligerHinweis(stand, lage) : null;
   const beende = (h: Steuerhinweis) => {
     const aktuell = k.standRef.current;

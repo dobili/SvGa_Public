@@ -13,6 +13,8 @@ import {
 
 const LEER = leererAbenteuerstand(new Date("2026-11-20T05:00:00Z"), "Mia", 600, false);
 const FREI: Hinweislage = { frei: true, erinnerung: false, aktionSichtbar: false };
+/** Freie Welt, im Tagebuch eine Aufgabe mit Pfeil. */
+const MIT_PFEIL: Hinweislage = { ...FREI, pfeilImTagebuch: true };
 const QUEST = {
   kennung: "mapleFalls.ankunft",
   schritt: 0,
@@ -47,17 +49,24 @@ describe("faelligerHinweis", () => {
 
   it("zeigt Tagebuch und Menü erst mit der ersten Quest, nie in einer Erinnerung", () => {
     const mitQuest = { ...LEER, quests: [QUEST] };
-    expect(folge(mitQuest, FREI)).toEqual(["steuerkreuz", "tagebuch", "menue"]);
-    expect(folge(mitQuest, { ...FREI, erinnerung: true })).toEqual(["steuerkreuz"]);
+    expect(folge(mitQuest, MIT_PFEIL)).toEqual(["steuerkreuz", "tagebuch", "menue"]);
+    expect(folge(mitQuest, { ...MIT_PFEIL, erinnerung: true })).toEqual(["steuerkreuz"]);
+  });
+
+  it("schweigt zum Pfeil, solange im Tagebuch keiner steht, und holt es nach (22.12.2026)", () => {
+    const luecke = { ...LEER, quests: [{ ...QUEST, erledigt: true }] };
+    expect(folge(luecke, FREI)).toEqual(["steuerkreuz", "menue"]);
+    const spaeter = hakeAb(hakeAb(luecke, "steuerkreuz"), "menue");
+    expect(faelligerHinweis(spaeter, MIT_PFEIL)).toBe("tagebuch");
   });
 
   it("erklärt das Rennen zuletzt, erst ab Akt 2 und nur draußen (21.11.2026)", () => {
     const mitQuest = { ...LEER, quests: [QUEST] };
     const akt2 = { ...mitQuest, handlung: { ...mitQuest.handlung, akt: 2 } };
-    const draussen = { ...FREI, draussen: true };
+    const draussen = { ...MIT_PFEIL, draussen: true };
     expect(folge(akt2, draussen)).toEqual(["steuerkreuz", "tagebuch", "menue", "rennen"]);
     expect(folge(mitQuest, draussen)).toEqual(["steuerkreuz", "tagebuch", "menue"]);
-    expect(folge(akt2, FREI)).toEqual(["steuerkreuz", "tagebuch", "menue"]);
+    expect(folge(akt2, MIT_PFEIL)).toEqual(["steuerkreuz", "tagebuch", "menue"]);
   });
 
   it("merkt sich jeden Hinweis in einer Dialogvariablen", () => {

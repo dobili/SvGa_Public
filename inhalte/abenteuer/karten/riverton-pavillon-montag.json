@@ -3726,6 +3726,11 @@
    "name": "zustand_der_karte",
    "type": "string",
    "value": "rivertonMontagGesehen"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

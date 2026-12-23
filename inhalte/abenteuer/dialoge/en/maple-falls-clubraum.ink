@@ -100,13 +100,13 @@ VAR ablauf = "szene"
 === coach_erstes_treffen ===
 // Szene 5, zweiter Teil, nach dem Roman, Kapitel 5, und der Dialogprüfung (VM30 bis VM33).
 ~ clubBeigetreten = true
-In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!”. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
+// Juno geht unter dem Bild von der Tür zu {held} (dort wartet sie, orte.json auftritt.wartet) und steht
+// da, wenn der Clubraum erscheint, statt erst beim Aufruf des Coachs (Verifizierer, 22.12.2026).
+In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!”. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag #gehe:junoClub>held>nebenbei
 At recess she shows you the way. Twice, in case you forget. #sprecher:erzaehler
 After the last period: Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #klang:schulglocke #musik:mapleFalls.club #uhr:14 #szenenbild:aus
 Trophies from 1994, a poster: COUNT FIRST. #sprecher:erzaehler #schwenk:plakatZaehlen
-// Auftritt (26.11.2026): Juno kommt mit {held} herein; bis hierher wartet sie unsichtbar in der Tür
-// (orte.json, junoClub auftritt.wartet „nicht clubBeigetreten“), sonst käme sie erst nach dem Gespräch.
-Line up! Juno, who have you brought me? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen #gehe:junoClub>held
+Line up! Juno, who have you brought me? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen
 A fourth board, Coach. #sprecher:juno #stimmung:froh
 Well, we'll see about that. Delgado. #sprecher:coachDelgado #stimmung:laechelt
 Math for sixth and eighth grade, chess always. #sprecher:coachDelgado #stimmung:laechelt

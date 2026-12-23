@@ -11,6 +11,7 @@
 import { HERAUSFORDERUNGSSPRUNG } from "../ui/komponenten/teilen/herausforderungen";
 import { ANSICHT_ABENTEUER } from "../abenteuer/schnittstelle/modul";
 import { mitSpiel } from "../pwa/fassung";
+import { NAECHSTER_ANSICHT } from "../training/vorschlagsarten";
 import type { Ansicht, Bereich } from "./stapel";
 
 /** Schach-Abenteuer (Schritt 5): „#abenteuer“ öffnet die Startkarte des Spiels im Bereich Spielen. */
@@ -19,6 +20,18 @@ const ABENTEUERSPRUNG: Sprung = {
   bereich: "spielen",
   // Die Buch-App ohne Spiel (Android, pwa/fassung.ts) öffnet nichts; die App startet normal.
   ansicht: () => (mitSpiel() ? { bildschirm: "zusatz", kennung: ANSICHT_ABENTEUER } : null),
+};
+
+/** Kurzwege der installierten App und Ziel der Kalendererinnerung (pwa/manifest.ts, 22.12.2026). */
+const TAGESSPRUNG: Sprung = {
+  muster: /^#tagesaufgabe$/,
+  bereich: "training",
+  ansicht: () => ({ bildschirm: "zusatz", kennung: NAECHSTER_ANSICHT, wert: "tagesaufgabe" }),
+};
+const SPIELSPRUNG: Sprung = {
+  muster: /^#spielen$/,
+  bereich: "spielen",
+  ansicht: () => ({ bildschirm: "spielen" }),
 };
 
 /** Ein Sprungziel: Muster der Adresse und die Ansicht aus dem Treffer. */
@@ -33,6 +46,8 @@ export const SPRUENGE: readonly Sprung[] = [
   // P9: geteilte Aufgabe „#aufgabe-taktik-l-1Vybh“ (ui/komponenten/teilen/herausforderungen.ts).
   HERAUSFORDERUNGSSPRUNG,
   ABENTEUERSPRUNG,
+  TAGESSPRUNG,
+  SPIELSPRUNG,
 ];
 
 /** Ansicht und Bereich zu einem Sprungziel aus der Liste, oder null. */

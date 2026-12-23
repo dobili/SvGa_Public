@@ -61,6 +61,8 @@ export interface Schleier {
 export interface Licht {
   readonly toenung: Toenung | null;
   readonly schleier: Schleier | null;
+  /** Räume hinter leuchtenden Fenstern, in denen jemand wach ist (fensterwache.ts); ohne: wie zuvor. */
+  readonly wach?: readonly string[];
 }
 
 /** Schleier je Tönung; Sepia und Dunkel haben eigene Wege (CSS-Filter, Lichtkreis). */

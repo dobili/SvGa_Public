@@ -14,6 +14,7 @@ import { ladeIndex, ladeKapitel } from "../../../daten/laden";
 import { t } from "../../../i18n/sprache";
 import { useSpeicher } from "../../../speicher/speicher";
 import { serieAus } from "../../../training/kurzplaene";
+import { geschaffteLektionen } from "../../../training/ersteschritte/kursstand";
 import {
   kapitelFuerUebungen,
   tagesaufgabeHeuteErledigt,
@@ -24,7 +25,7 @@ import {
 import { useDaten } from "../bausteine/useDaten";
 
 const MERKER_ZULETZT = "zuletzt";
-const MERKER_SERIE = "tagesserie";
+export const MERKER_SERIE = "tagesserie";
 const KEINE_KAPITEL: readonly Kapitelangabe[] = [];
 
 /** Lädt die Übungskennungen der genannten Kapitel (aus dem Zwischenspeicher, wenn geladen). */
@@ -67,5 +68,6 @@ export function useLage(): Lage | null {
     ),
     jetzt,
     faelligAnzahl: gesamt,
+    lektionen: geschaffteLektionen(),
   };
 }

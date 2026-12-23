@@ -1,12 +1,14 @@
 /**
- * Startwahl beim ersten Start: „Wie möchtest du starten?“ mit drei Wegen und „Später“.
+ * Startwahl beim ersten Start: „Wie möchtest du starten?“ mit vier Wegen und „Später“.
  *
  * Rolle im Gesamtbild: Wunsch des Autors R52 (23.10.2026): Beim ersten Start fragt die App einmal
  * nach einem Rundgang. Seit 0.3.43 (Wunsch des Autors, 31.10.2026) fragt sie nach dem Weg:
  * „Ich lese das Buch“ (Tour start.buch auf der Buchseite), „Ich will spielen und auswerten“
  * (Tour start.spielen auf der Spielen-Seite) oder „Erst umsehen“ (kurze Haupttour), siehe
- * starttouren.ts. Mit `?start=buch` in der Adresse (etwa aus dem QR-Code im Buch) beginnt der
- * Buch-Weg ohne Frage. Die Frage liegt unter der Startanimation. Sie kommt nicht, wenn das Symbol
+ * starttouren.ts. Seit dem 22.12.2026 steht „Ich lerne Schach gerade erst“ vorn (Wunsch des Autors:
+ * Einstieg ohne Buch): Er öffnet gleich den Kurs „Erste Schritte“ statt einer Tour. Mit `?start=buch` (QR-Code
+ * im Buch), `?start=lernen` oder `?start=spielen` (Webseite) beginnt der Weg ohne Frage; der Kurs
+ * öffnet sich so auch, wenn die Frage längst beantwortet ist. Die Frage liegt unter der Startanimation. Sie kommt nicht, wenn das Symbol
  * in den Einstellungen aus ist oder die App über einen Sprung geöffnet wurde (etwa „#abb-6.20“ von
  * den Trainingsseiten der Website): Dann erst beim nächsten normalen Start. Einstellungen › Hilfe
  * öffnet sie jederzeit wieder (tourStand.ts). Gleich, wie die Antwort ausfällt, merkt sich das
@@ -14,10 +16,11 @@
  * Abhängigkeiten: tourMerker.ts, tourStand.ts, app/sprachangebot.ts, Navigation, i18n, lucide-react.
  */
 import { merkeStartweg, type Startweg } from "../training/startweg";
-import { BookOpen, Compass, Swords, type LucideIcon } from "lucide-react";
+import { BookOpen, Compass, GraduationCap, Swords, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState, type RefObject } from "react";
 import { useZurueckSchliesst } from "../app/blattstapel";
-import type { Bereich } from "../app/stapel";
+import type { Ansicht, Bereich } from "../app/stapel";
+import { ERSTESCHRITTE } from "../training/ersteschritte/kursvorschlag";
 import { useNavigation } from "../app/navigationsKontext";
 import { useSprachangebotFaellig } from "../app/sprachangebot";
 import { t, type Textschluessel } from "../i18n/sprache";
@@ -29,23 +32,33 @@ import type { TourKennung } from "./touren";
 const SYMBOLGROESSE = 28;
 const WEGSYMBOLGROESSE = 24;
 
-/** Ein Weg der Startwahl: Zeichen, Beschriftung, Bereich (dessen Startseite) und Tour. */
+/** Ein Weg der Startwahl: Zeichen, Beschriftung, Bereich (dessen Startseite), dazu Tour oder Ansicht. */
 interface Startwegwahl {
   /** Der gemerkte Weg (training/startweg.ts): steuert die Vorschläge der Karte „Heute“. */
   readonly weg: Startweg;
   readonly zeichen: LucideIcon;
   readonly text: Textschluessel;
   readonly bereich: Bereich;
-  readonly tour: TourKennung;
+  readonly tour?: TourKennung;
+  /** Öffnet gleich diesen Bildschirm; sein „Zurück“ führt auf die Startseite des Bereichs. */
+  readonly ansicht?: Ansicht;
 }
+
+const BUCHWEG: Startwegwahl = {
+  zeichen: BookOpen,
+  weg: "buch",
+  text: "starttour.wahl.buch",
+  bereich: "buch",
+  tour: "start.buch",
+};
 
 const WEGE: readonly Startwegwahl[] = [
   {
-    zeichen: BookOpen,
-    weg: "buch",
-    text: "starttour.wahl.buch",
+    zeichen: GraduationCap,
+    weg: "lernen",
+    text: "starttour.wahl.lernen",
     bereich: "buch",
-    tour: "start.buch",
+    ansicht: { bildschirm: "zusatz", kennung: ERSTESCHRITTE },
   },
   {
     zeichen: Swords,
@@ -54,6 +67,7 @@ const WEGE: readonly Startwegwahl[] = [
     bereich: "spielen",
     tour: "start.spielen",
   },
+  BUCHWEG,
   {
     zeichen: Compass,
     weg: "umsehen",
@@ -63,9 +77,17 @@ const WEGE: readonly Startwegwahl[] = [
   },
 ];
 
-/** Ob die Adresse den Buch-Weg verlangt (`?start=buch`, QR-Code im Buch). */
-function startMitBuch(): boolean {
-  return new URLSearchParams(window.location.search).get("start") === "buch";
+/** Der Weg, den die Adresse verlangt (`?start=buch`), oder null. */
+function wegAusAdresse(): Startwegwahl | null {
+  const wunsch = new URLSearchParams(window.location.search).get("start");
+  return WEGE.find((weg) => weg.weg === wunsch) ?? null;
+}
+
+/** Nimmt „?start=…“ aus der Adresse, damit ein Neuladen den Weg nicht noch einmal beginnt. */
+function raeumeAdresse(): void {
+  const adresse = new URL(window.location.href);
+  adresse.searchParams.delete("start");
+  window.history.replaceState(window.history.state, "", adresse);
 }
 
 /** „Später“: Die Frage gilt als gestellt, die Wahl schließt (auch Esc und die Zurück-Taste). */
@@ -74,20 +96,21 @@ function spaeter(): void {
   schliesseStartwahl();
 }
 
-/** Merkt die Frage, schließt die Wahl, geht zum Bildschirm des Weges und startet seine Tour. */
+/** Merkt die Frage, schließt die Wahl, geht zum Bildschirm des Weges und startet seine Tour, wenn er eine hat. */
 function useWegWahl() {
-  const { wechsleBereich } = useNavigation();
+  const { wechsleBereich, navigiere } = useNavigation();
   return (weg: Startwegwahl) => {
     merkeAngeboten();
     merkeStartweg(weg.weg);
     schliesseStartwahl();
     // Der Bereich des Weges von vorn, auch aus den Einstellungen: Leiste und „Zurück“ passen so.
     wechsleBereich(weg.bereich);
-    starteTour(weg.tour);
+    if (weg.ansicht) navigiere(weg.ansicht);
+    if (weg.tour) starteTour(weg.tour);
   };
 }
 
-/** Die Karte mit Frage, drei Wegen und „Später“. */
+/** Die Karte mit Frage, vier Wegen und „Später“. */
 function Startwahlkarte({
   erster,
   waehle,
@@ -120,7 +143,7 @@ function Startwahlkarte({
         <div className="startwahl">
           {WEGE.map((weg, i) => (
             <button
-              key={weg.tour}
+              key={weg.weg}
               ref={i === 0 ? erster : undefined}
               type="button"
               className="startwahl-weg"
@@ -147,7 +170,8 @@ export function TourAngebot() {
   const waehle = useWegWahl();
   // Schon beim ersten Zeichnen lesen: Die Hülle entfernt einen Sprung gleich danach aus der Adresse.
   const [ohneSprung] = useState(() => window.location.hash === "");
-  const [mitBuch] = useState(startMitBuch);
+  const [ausAdresse] = useState(wegAusAdresse);
+  const begonnen = useRef(false);
   const erster = useRef<HTMLButtonElement>(null);
   const erststart =
     ohneSprung && !merker.angeboten && merker.symbolAn && ansicht.bildschirm === "buch";
@@ -155,10 +179,14 @@ export function TourAngebot() {
   // der Buch-Weg aus dem QR-Code beginnt erst, wenn sie beantwortet ist.
   const sprachfrage = useSprachangebotFaellig();
   useEffect(() => {
-    // QR-Code im Buch: gleich der Buch-Weg, ohne Frage.
-    if (erststart && mitBuch && !sprachfrage && WEGE[0]) waehle(WEGE[0]);
-  }, [erststart, mitBuch, sprachfrage, waehle]);
-  const offen = aufWunsch || (erststart && !mitBuch);
+    // QR-Code im Buch oder Link der Webseite: gleich der Weg, ohne Frage.
+    if (!ausAdresse || sprachfrage || begonnen.current) return;
+    if (!erststart && !ausAdresse.ansicht) return;
+    begonnen.current = true;
+    raeumeAdresse();
+    waehle(ausAdresse);
+  }, [erststart, ausAdresse, sprachfrage, waehle]);
+  const offen = aufWunsch || (erststart && !ausAdresse);
   useEffect(() => {
     if (offen) erster.current?.focus();
   }, [offen]);

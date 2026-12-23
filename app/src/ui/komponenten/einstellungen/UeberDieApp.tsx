@@ -26,7 +26,7 @@ import { AppWeitergebenKnopf } from "../teilen/AppWeitergeben";
 import { Leistungsprobe } from "./Leistungsprobe";
 import { Meldeformular } from "./Meldeformular";
 import { useVerborgeneProbe } from "./verborgeneProbe";
-import { nurSpiel } from "../../../pwa/fassung";
+import { istStoreApp, nurSpiel } from "../../../pwa/fassung";
 
 /** Der Installationsteil der Startseite (Entscheidung 15.10.2026). */
 const INSTALLATIONSSEITE = "/installieren/";
@@ -147,7 +147,7 @@ function Knoepfe({ angaben }: { angaben: string }) {
         )}
         <FehlerMelden angaben={angaben} />
         <AppWeitergebenKnopf />
-        {!istInstalliert() && !nurSpiel() && (
+        {!istInstalliert() && !nurSpiel() && !istStoreApp() && (
           <a className="knopf-zweit" href={INSTALLATIONSSEITE}>
             {t("ich.installationsseite")}
           </a>

@@ -8,7 +8,8 @@
  * Seite die Texte ihrer Sprache und setzt an „<!-- bilder: BEREICH -->“ die Bildschirmfotos ein.
  * Die Fotos zeigen die gekaufte Spielgrafik; sie liegen deshalb im privaten Repository
  * (werbung/) und kommen erst beim Bau nach public/werbung/ (skripte/kopiere-werbebilder.mjs).
- * Fehlen sie (Bau ohne Privatgrafik), entfällt die Bilderreihe ohne Lücke.
+ * Fotos ohne gekaufte Grafik (der Einsteigerkurs) liegen offen in app/werbebilder/. Fehlende Fotos
+ * (Bau ohne Privatgrafik) entfallen ohne Lücke.
  * Abhängigkeiten: keine (reine Funktionen, auch im Bau unter Node).
  */
 
@@ -20,7 +21,8 @@ export type Werbebereich = "app" | "spiel";
 
 /** Die Fotos je Bereich in der Reihenfolge auf der Seite (Dateien NAME.webp, 390 × 844). */
 export const WERBEBILDER: Readonly<Record<Werbebereich, readonly string[]>> = {
-  app: ["abbildung", "training", "partie", "fortschritt"],
+  // Der Einsteigerkurs zuerst (Wunsch des Autors, 22.12.2026): Die Seite spricht nicht nur Buchleser an.
+  app: ["kurs", "abbildung", "training", "partie", "fortschritt"],
   // Karten seit 8.12.2026 (Wunsch des Autors: „das ist ja das Besondere“): Deckwahl, Ambroses Flüstern.
   spiel: ["titel", "welt", "gespraech", "karten", "fluestern", "partie", "karte"],
 };

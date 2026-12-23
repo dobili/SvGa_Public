@@ -104,13 +104,13 @@ VAR ablauf = "szene"
 // Spieltest Akt 1 (7.12.2026, Bündel 3): Der Club nach der Schule stand bis zum Heimweg auf 7 Uhr morgens.
 // Stundenbrücke H1 (Zeitbrücken, 9.12.2026): Vom Morgen bis nach der letzten Stunde vergeht der
 // Schulvormittag. Juno bittet {held} per Zettel in Raum 12 (der Club), erzählt als kurze Szene.
-In Mathe schiebt dir Juno einen Zettel zu: ein Schachbrett aus Kästchen, darunter „Raum 12! Nach der letzten Stunde!!“. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
+// Juno geht unter dem Bild von der Tür zu {held} (dort wartet sie, orte.json auftritt.wartet) und steht
+// da, wenn der Clubraum erscheint, statt erst beim Aufruf des Coachs (Verifizierer, 22.12.2026).
+In Mathe schiebt dir Juno einen Zettel zu: ein Schachbrett aus Kästchen, darunter „Raum 12! Nach der letzten Stunde!!“. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag #gehe:junoClub>held>nebenbei
 In der großen Pause zeigt sie dir den Weg. Zweimal, falls du ihn vergisst. #sprecher:erzaehler
 Nach der letzten Stunde: Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #klang:schulglocke #musik:mapleFalls.club #uhr:14 #szenenbild:aus
 Pokale von 1994, ein Plakat: ERST ZÄHLEN. #sprecher:erzaehler #schwenk:plakatZaehlen
-// Auftritt (26.11.2026): Juno kommt mit {held} herein; bis hierher wartet sie unsichtbar in der Tür
-// (orte.json, junoClub auftritt.wartet „nicht clubBeigetreten“), sonst käme sie erst nach dem Gespräch.
-Aufstellung! Juno, wen bringst du mir da? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen #gehe:junoClub>held
+Aufstellung! Juno, wen bringst du mir da? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen
 Ein viertes Brett, Coach. #sprecher:juno #stimmung:froh
 Na, das wollen wir sehen. Delgado. #sprecher:coachDelgado #stimmung:laechelt
 Mathe in der Sechsten und Achten, Schach immer. #sprecher:coachDelgado #stimmung:laechelt

@@ -4661,6 +4661,11 @@
    "name": "kennung",
    "type": "string",
    "value": "riverton.pavillon"
+  },
+  {
+   "name": "wasserton",
+   "type": "string",
+   "value": "kanal"
   }
  ]
 }

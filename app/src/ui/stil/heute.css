@@ -376,3 +376,32 @@
     transition: none;
   }
 }
+
+/* ---------- Tagesaufgabe, wenn sie nicht unter den Kacheln steht (22.12.2026) ---------- */
+
+.tageszeile {
+  display: flex;
+  align-items: center;
+  gap: var(--raster);
+  width: 100%;
+  min-height: var(--tippflaeche);
+  padding: 0 var(--raster);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  color: var(--text);
+  text-align: left;
+}
+
+.tageszeile-text {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0 var(--raster);
+  align-items: baseline;
+}
+
+.tageszeile-text span {
+  font-size: var(--groesse-klein);
+  color: var(--text-leise);
+}

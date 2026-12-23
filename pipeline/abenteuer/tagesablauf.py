@@ -6,7 +6,7 @@ keine Geisterstadt in der Nacht, keine Questfigur, die schläft, wenn man sie br
 
 Geprüft je Figur und Stunde (die App stellt die Figuren beim Kartenwechsel nach der Uhr auf):
 
-1. Form: Die Blöcke decken jede Stunde genau einmal; Schlaf genau drei Stunden (ohne Schlaf und
+1. Form: Die Blöcke decken jede Stunde genau einmal; Schlaf nach tagesablauf_nacht.py (ohne Schlaf und
    Kinder: keiner).
 2. Platz: Karte bekannt; stehend (oder am Boden sitzend) auf einem begehbaren, vom Start
    erreichbaren Feld, hinter einer Theke nur auf dem eigenen Platz der Szene; sitzend auf einem
@@ -48,13 +48,13 @@ from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.sitzplatz import K, ist_sitzmoebel
 from pipeline.abenteuer.stehplatz import verdeckt
 from pipeline.abenteuer.tagesablauf_entwurf import (
-    SCHLAFDAUER,
     STUNDEN,
     grenze,
     personennamen,
     rollen,
     stunden,
 )
+from pipeline.abenteuer.tagesablauf_nacht import NEUE_NACHT, NIE_NACH_UHR, pruefe_nacht, schlafsoll
 from pipeline.abenteuer.uebergaenge import szenen
 
 DATEI = INHALTE / "tagesablaeufe.json"
@@ -88,7 +88,7 @@ def pruefe_form(name: str, eintrag: dict) -> list[str]:
     befunde += [f"{name}: Stunde {h} fehlt" for h in range(STUNDEN) if h not in zaehler]
     feste = [b for b in eintrag["bloecke"] if "wenn" not in b]
     schlaf = sum(len(stunden(b["von"], b["bis"])) for b in feste if b["art"] == "schlaf")
-    soll = 0 if eintrag.get("ohne_schlaf") or eintrag.get("kind") else SCHLAFDAUER
+    soll = schlafsoll(eintrag)
     if schlaf != soll:
         befunde.append(f"{name}: {schlaf} Stunden Schlaf statt {soll}")
     return befunde
@@ -161,6 +161,8 @@ def pruefe_platz(name: str, b: dict, karten: Karten) -> list[str]:
         return [f"{name}: Karte {b['karte']} unbekannt"]
     befunde = []
     for info in karten.alle(b["karte"]):
+        if (name, Path(info["datei"]).stem) in NIE_NACH_UHR:
+            continue
         befunde += [f"{z} (Fassung {Path(info['datei']).stem})" for z in _platz_in(name, b, karten, info)]
     return befunde
 
@@ -303,8 +305,8 @@ def pruefe_drittel(daten: dict) -> list[str]:
     zahl = figuren_je_ort(daten)
     befunde = []
     for ort, last in sorted(schlafende(daten).items()):
-        if ort.startswith(WEGE):
-            continue  # Wege sind keine Städte: Dort droht keine Geisterstadt (Regel des Hauptchats)
+        if ort.startswith(WEGE) or ort in NEUE_NACHT:
+            continue  # neue Nacht: tagesablauf_nacht.py; Wege sind keine Städte
         for h, n in enumerate(last):
             if n > grenze(h, zahl[ort]):
                 befunde.append(
@@ -382,7 +384,7 @@ def pruefe() -> list[str]:
             if b.get("karte"):
                 befunde += pruefe_platz(n, b, karten)
     befunde += pruefe_aufstellungen(daten, karten) + pruefe_drittel(daten) + pruefe_quest(daten)
-    return befunde + pruefe_zuordnung(daten) + pruefe_kinder(daten)
+    return befunde + pruefe_nacht(daten) + pruefe_zuordnung(daten) + pruefe_kinder(daten)
 
 
 def main() -> int:

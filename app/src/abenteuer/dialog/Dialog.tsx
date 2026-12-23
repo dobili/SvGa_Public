@@ -268,6 +268,7 @@ export function Dialog({
               sprecher={sprecher}
               stimmung={zeile?.tags.stimmung ?? null}
               zeile={zeile?.text}
+              variablen={geschichte.variablen()}
             />
             <p className="abenteuer-dialog-sprecher">
               {tSpiel(`figur.${sprecher}.name`)}

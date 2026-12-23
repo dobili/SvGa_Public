@@ -54,14 +54,17 @@ Ich bin Tilly. Ich hab dir den Drachen erklärt, also musst du jetzt gegen mich 
 {ausgangSummitCityDracheTilly:
 - "sieg":
     {siegeSummitCityDracheTilly == 1:
-        Tilly verschränkt die Arme. Das war nur die Probe. Jetzt die richtige. #sprecher:tilly #stimmung:ueberrascht
+        Tilly verschränkt die Arme. #sprecher:erzaehler
+        Das war nur die Probe. Jetzt die richtige. #sprecher:tilly #stimmung:ueberrascht
     - else:
-        Tilly seufzt laut. Der Drache mag dich lieber als mich. #sprecher:tilly #stimmung:neutral
+        Tilly seufzt laut. #sprecher:erzaehler
+        Der Drache mag dich lieber als mich. #sprecher:tilly #stimmung:neutral
     }
 - "remis":
     Remis! Das bringt Glück für das ganze Jahr. Für uns beide. #sprecher:tilly #stimmung:froh
 - else:
-    Tilly hüpft von der Bank. Gewonnen! Ich sag es allen. #sprecher:tilly #stimmung:lacht
+    Tilly hüpft von der Bank. #sprecher:erzaehler
+    Gewonnen! Ich sag es allen. #sprecher:tilly #stimmung:lacht
 }
 + [„Noch eine.“]
     ~ beginnePartie("summitCity.dracheTilly")
@@ -94,14 +97,16 @@ Aber die Geschichte erzählen wir trotzdem. Er hat die Leute aus dem Berg gefüh
 {ausgangSummitCityDracheEmmett:
 - "sieg":
     {siegeSummitCityDracheEmmett == 1:
-        Emmett nimmt die Mütze ab und legt sie aufs Brett. So macht man das hier, wenn einer gut war. #sprecher:emmettBramwell #stimmung:froh
+        Emmett nimmt die Mütze ab und legt sie aufs Brett. #sprecher:erzaehler
+        So macht man das hier, wenn einer gut war. #sprecher:emmettBramwell #stimmung:froh
     - else:
         Wieder du. Ich bleibe trotzdem sitzen. Die Bank ist bequem. #sprecher:emmettBramwell #stimmung:lacht
     }
 - "remis":
     Remis. Zwei Bergleute, die beide wieder rausgekommen sind. #sprecher:emmettBramwell #stimmung:laechelt
 - else:
-    Emmett streicht über den Schnurrbart. Du hast den Drachen geholt, bevor du wusstest, wohin mit ihm. #sprecher:emmettBramwell #stimmung:laechelt
+    Emmett streicht über den Schnurrbart. #sprecher:erzaehler
+    Du hast den Drachen geholt, bevor du wusstest, wohin mit ihm. #sprecher:emmettBramwell #stimmung:laechelt
 }
 + [„Noch eine.“]
     ~ beginnePartie("summitCity.dracheEmmett")
@@ -130,14 +135,16 @@ Ines. Ich fahre den ganzen Tag Leute rauf und runter. Abends will ich, dass sich
 {ausgangSummitCityDracheInes:
 - "sieg":
     {siegeSummitCityDracheInes == 1:
-        Ines starrt aufs Brett und lacht dann kurz. Gut. Das erzähle ich Sol, und sie wird es nicht glauben. #sprecher:inesHarrow #stimmung:ueberrascht
+        Ines starrt aufs Brett und lacht dann kurz. #sprecher:erzaehler
+        Gut. Das erzähle ich Sol, und sie wird es nicht glauben. #sprecher:inesHarrow #stimmung:ueberrascht
     - else:
         Schon wieder. Ich sollte mehr spielen und weniger Gondel fahren. #sprecher:inesHarrow #stimmung:lacht
     }
 - "remis":
     Remis. Wir sind gleichzeitig oben angekommen. #sprecher:inesHarrow #stimmung:laechelt
 - else:
-    Ines steht auf und knöpft die Jacke zu. Du warst einen Zug zu spät. In der Gondel ist das eine ganze Fahrt. #sprecher:inesHarrow #stimmung:laechelt
+    Ines steht auf und knöpft die Jacke zu. #sprecher:erzaehler
+    Du warst einen Zug zu spät. In der Gondel ist das eine ganze Fahrt. #sprecher:inesHarrow #stimmung:laechelt
 }
 + [„Noch eine.“]
     ~ beginnePartie("summitCity.dracheInes")
@@ -153,14 +160,16 @@ Ines. Ich fahre den ganzen Tag Leute rauf und runter. Abends will ich, dass sich
 {ausgangSummitCityDracheSol:
 - "sieg":
     {siegeSummitCityDracheSol == 1:
-        Sol pfeift durch die Zähne. Am Fest hätten sie dir jetzt die Laterne geschenkt. #sprecher:sol #stimmung:lacht
+        Sol pfeift durch die Zähne. #sprecher:erzaehler
+        Am Fest hätten sie dir jetzt die Laterne geschenkt. #sprecher:sol #stimmung:lacht
     - else:
         Schon wieder. Der Drache fliegt bei dir einfach besser. #sprecher:sol #stimmung:laechelt
     }
 - "remis":
     Remis mit dem Drachen. Das bringt Glück für die nächste Tour. #sprecher:sol #stimmung:laechelt
 - else:
-    Sol steckt den Drachen wieder ein. Zu früh geholt. Wie am Fest. #sprecher:sol #stimmung:laechelt
+    Sol steckt den Drachen wieder ein. #sprecher:erzaehler
+    Zu früh geholt. Wie am Fest. #sprecher:sol #stimmung:laechelt
 }
 + [„Noch eine mit dem Drachen.“]
     ~ beginnePartie("summitCity.dracheSol")

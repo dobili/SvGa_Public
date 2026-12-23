@@ -52,7 +52,8 @@ A girl in a ranger cap covers her eyes and quietly counts moves. #sprecher:erzae
 {ausgangWegCrossroadsPinewoodBlindPip:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindPip == 1:
-        Pip takes her hands off her eyes. My rook was on h1. The whole time. #sprecher:pip #stimmung:ueberrascht
+        Pip takes her hands off her eyes. #sprecher:erzaehler
+        My rook was on h1. The whole time. #sprecher:pip #stimmung:ueberrascht
     - else:
         Again. Next time I'll write the rook on my hand. #sprecher:pip #stimmung:lacht
     }
@@ -88,7 +89,9 @@ An old man sits on the bench by the fire, a mail carrier's cap in his lap. #spre
 {ausgangWegCrossroadsPinewoodBlindWendell:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindWendell == 1:
-        Mate. Mate. Wendell laughs quietly. In the old days I'd only have noticed after three letters. #sprecher:wendell #stimmung:lacht
+        Mate. Mate. #sprecher:wendell #stimmung:lacht
+        Wendell laughs quietly. #sprecher:erzaehler
+        In the old days I'd only have noticed after three letters. #sprecher:wendell #stimmung:lacht
     - else:
         You're faster than the mail. That's no great feat, but still. #sprecher:wendell #stimmung:laechelt
     }
@@ -124,7 +127,8 @@ A woman in dusty hiking boots walks around the fire, lap after lap. #sprecher:er
 {ausgangWegCrossroadsPinewoodBlindMarisol:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindMarisol == 1:
-        Marisol stops walking for the first time. Okay. That was good. #sprecher:marisol #stimmung:ueberrascht
+        Marisol stops walking for the first time. #sprecher:erzaehler
+        Okay. That was good. #sprecher:marisol #stimmung:ueberrascht
     - else:
         I'll walk another lap and think about it. #sprecher:marisol #stimmung:lacht
     }
@@ -160,7 +164,8 @@ A man in a green uniform jacket stands by the fire, hands in his pockets. #sprec
 {ausgangWegCrossroadsPinewoodBlindElias:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindElias == 1:
-        Elias takes his hands out of his pockets. Copy that. Well played. Over. #sprecher:elias #stimmung:ueberrascht
+        Elias takes his hands out of his pockets. #sprecher:erzaehler
+        Copy that. Well played. Over. #sprecher:elias #stimmung:ueberrascht
     - else:
         Lost again. I'll report it. Over. #sprecher:elias #stimmung:laechelt
     }
@@ -183,7 +188,8 @@ A man in a green uniform jacket stands by the fire, hands in his pockets. #sprec
 {ausgangWegCrossroadsPinewoodBlindGreta:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindGreta == 1:
-        Greta puts down her pencil. Nobody's done that here in a long time. The others have to pay for the coffee. #sprecher:greta #stimmung:froh
+        Greta puts down her pencil. #sprecher:erzaehler
+        Nobody's done that here in a long time. The others have to pay for the coffee. #sprecher:greta #stimmung:froh
     - else:
         Again. I'm writing this game in the hut book. #sprecher:greta #stimmung:lacht
     }

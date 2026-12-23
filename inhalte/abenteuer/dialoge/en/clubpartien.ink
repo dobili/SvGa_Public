@@ -23,7 +23,8 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     A draw. Statistically correct, but I want a winner. #sprecher:theo #stimmung:nachdenklich
 - else:
-    Theo types something in. Sixty-eight percent. You rushed the middlegame. #sprecher:theo #stimmung:nachdenklich
+    Theo types something in. #sprecher:erzaehler
+    Sixty-eight percent. You rushed the middlegame. #sprecher:theo #stimmung:nachdenklich
 }
 + [“One more.”]
     ~ beginnePartie("siliconBay.theoPartie")

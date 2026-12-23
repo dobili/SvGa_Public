@@ -115,7 +115,8 @@ Since move three. You see well, for a first day. #sprecher:greta #stimmung:laech
 - spieleabend:
     Games evening. The others are already at the fire. Pick one, or play me. #sprecher:greta #stimmung:laechelt
 - abschiedGesehen:
-    Greta pours coffee. Every second evening we sit here at the fire and play blindfold. Join us. #sprecher:greta #stimmung:laechelt
+    Greta pours coffee. #sprecher:erzaehler
+    Every second evening we sit here at the fire and play blindfold. Join us. #sprecher:greta #stimmung:laechelt
 - else:
     Your friend plays, doesn't he? Sit down on the bench, the two of you. You call the moves, I'll write them down. #sprecher:greta #stimmung:laechelt
 }

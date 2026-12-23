@@ -142,7 +142,8 @@ Before the clouds come in? #sprecher:sol #stimmung:laechelt
     ~ beginnePartie("summitCity.sol")
     -> END
 + {drachenfestVorbei} [“One with the dragon.”]
-    Sol pulls the dragon out of her jacket pocket. I've carried it since the festival. #sprecher:sol #stimmung:lacht
+    Sol pulls the dragon out of her jacket pocket. #sprecher:erzaehler
+    I've carried it since the festival. #sprecher:sol #stimmung:lacht
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [“Not now.”]
@@ -167,7 +168,8 @@ Before the clouds come in? #sprecher:sol #stimmung:laechelt
     ~ beginnePartie("summitCity.sol")
     -> END
 + {drachenfestVorbei} [“One with the dragon.”]
-    Sol pulls the dragon out of her jacket pocket. I've carried it since the festival. #sprecher:sol #stimmung:lacht
+    Sol pulls the dragon out of her jacket pocket. #sprecher:erzaehler
+    I've carried it since the festival. #sprecher:sol #stimmung:lacht
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [“I'm heading down.”]
@@ -181,7 +183,8 @@ Thunderstorm. I warned you. #sprecher:sol #stimmung:lacht
     ~ beginnePartie("summitCity.sol")
     -> END
 + {drachenfestVorbei} [“One with the dragon.”]
-    Sol pulls the dragon out of her jacket pocket. I've carried it since the festival. #sprecher:sol #stimmung:lacht
+    Sol pulls the dragon out of her jacket pocket. #sprecher:erzaehler
+    I've carried it since the festival. #sprecher:sol #stimmung:lacht
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [“Not now.”]
@@ -197,7 +200,8 @@ A draw. The pawn didn't make it to the top. #sprecher:sol #stimmung:laechelt
     ~ beginnePartie("summitCity.sol")
     -> END
 + {drachenfestVorbei} [“One with the dragon.”]
-    Sol pulls the dragon out of her jacket pocket. I've carried it since the festival. #sprecher:sol #stimmung:lacht
+    Sol pulls the dragon out of her jacket pocket. #sprecher:erzaehler
+    I've carried it since the festival. #sprecher:sol #stimmung:lacht
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [“Not now.”]

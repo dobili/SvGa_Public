@@ -132,9 +132,12 @@ Sie schiebt dir den Falken und den Bison hin. Deine kommen aufs Brett, wenn du s
         Man lernt sie, habe ich gesagt. Du hast sie gelernt. #sprecher:ambrose #stimmung:froh
     }
 - "remis":
-    Remis. Kira nickt. Für das zweite Mal ist das richtig gut. #sprecher:kira #stimmung:laechelt
+    Remis. #sprecher:kira #stimmung:laechelt
+    Kira nickt. #sprecher:erzaehler
+    Für das zweite Mal ist das richtig gut. #sprecher:kira #stimmung:laechelt
 - else:
-    Kira räumt die Figuren zusammen. Der Falke kam wieder von hinten, oder? Das macht er immer. #sprecher:kira #stimmung:laechelt
+    Kira räumt die Figuren zusammen. #sprecher:erzaehler
+    Der Falke kam wieder von hinten, oder? Das macht er immer. #sprecher:kira #stimmung:laechelt
     Nächstes Mal setzt du ihn früher ein. Dann hast du ihn, wenn du ihn brauchst. #sprecher:kira #stimmung:neutral
 }
 {not familieAbendErwaehnt:

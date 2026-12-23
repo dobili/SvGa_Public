@@ -407,7 +407,8 @@ Spielst du ein Simultan gegen die Kinder der Stadt? Jedes Kind gibt einen Dollar
 Drei Tische, drei Kinder. Lou setzt sich an den Tisch links und stellt die Figuren auf, als hätte sie es eilig. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten #schwenk:3,10
 Am zweiten Tisch steht ein Junge aus dem Notzelt. Er will nicht sitzen, im Stehen sieht er besser über das Brett. #sprecher:erzaehler #schwenk:notzeltjunge
 Am dritten setzt sich Remy hin, die Arme verschränkt. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
-Miss Odile hat auf jedem Brett eine Stellung aufgebaut, in der du etwas besser stehst. Du musst es nur halten. #sprecher:odile #stimmung:laechelt #schwenk:held
+Miss Odile hat auf jedem Brett eine Stellung aufgebaut, in der du etwas besser stehst. #sprecher:erzaehler #schwenk:held
+Du musst es nur halten. #sprecher:odile #stimmung:laechelt
 -> simultan_runde
 
 === simultan_runde ===

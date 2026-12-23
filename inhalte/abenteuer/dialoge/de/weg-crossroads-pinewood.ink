@@ -116,7 +116,8 @@ Seit dem dritten Zug. Du siehst gut, für den ersten Tag. #sprecher:greta #stimm
 - spieleabend:
     Spieleabend. Die anderen sitzen schon am Feuer. Such dir einen aus, oder spiel gegen mich. #sprecher:greta #stimmung:laechelt
 - abschiedGesehen:
-    Greta schenkt Kaffee ein. Jeden zweiten Abend sitzen wir hier am Feuer und spielen blind. Komm dazu. #sprecher:greta #stimmung:laechelt
+    Greta schenkt Kaffee ein. #sprecher:erzaehler
+    Jeden zweiten Abend sitzen wir hier am Feuer und spielen blind. Komm dazu. #sprecher:greta #stimmung:laechelt
 - else:
     Dein Freund spielt doch, oder? Setzt euch auf die Bank. Ihr sagt die Züge, ich schreib mit. #sprecher:greta #stimmung:laechelt
 }

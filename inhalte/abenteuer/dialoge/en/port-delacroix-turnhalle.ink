@@ -405,7 +405,8 @@ Will you play a simul against the town's children? Every child puts a dollar in 
 Three tables, three children. Lou sits down at the table on the left and sets up the pieces as if she's in a hurry. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten #schwenk:3,10
 At the second table stands a boy from the emergency tent. He doesn't want to sit; standing, he can see over the board better. #sprecher:erzaehler #schwenk:notzeltjunge
 At the third, Remy sits down, arms crossed. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
-Miss Odile has set up a position on every board where you stand a little better. You just have to hold it. #sprecher:odile #stimmung:laechelt #schwenk:held
+Miss Odile has set up a position on every board where you stand a little better. #sprecher:erzaehler #schwenk:held
+You just have to hold it. #sprecher:odile #stimmung:laechelt
 -> simultan_runde
 
 === simultan_runde ===

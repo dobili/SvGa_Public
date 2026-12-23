@@ -44,6 +44,8 @@ EINZELN: dict[str, str] = {
     "maple-falls-wohnzimmer:Hector hält das Set ins Licht": "Die Kamera steht bei Hector.",
     "maple-falls-wohnzimmer:Die Pommes kommen. Hector bleibt bei euch stehen": "Hector steht am "
     "Tisch des Helden; die Kamera ist dort.",
+    "summit-city-aussen:Sol zieht den Drachen aus der Jackentasche": "Sol ist der Angesprochene und "
+    "steht vor dem Helden; seit 23.12.2026 eine eigene Erzählzeile (eigenrede.py).",
 }
 
 # Gründe der Gruppen der Inventur vom 3.12.2026.

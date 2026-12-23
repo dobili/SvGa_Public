@@ -376,12 +376,13 @@ Ich nenne einen Namen, weil er auf den Verträgen steht: Mr. Dorrance, Vertrieb.
 * [Zu den Wänden sehen]
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 38): Die Bildschirme hängen nur an der Nordwand über den Tribünen; Kamera dorthin. Fassung „aus“ (ca12WandbildschirmAus) mit bildschirmeAus.
 - ~ bildschirmeAus = true
-Über den Tribünen gehen die Bildschirme aus. Einer nach dem anderen. #sprecher:erzaehler #klang:abschaltton #pause:2 #schwenk:ca7Banner
+// Browserprobe (23.12.2026): Möbel mit Bedingung schalten erst nach dem Gespräch um; das Bild zeigt es sofort.
+Über den Tribünen gehen die Bildschirme aus. Einer nach dem anderen. #sprecher:erzaehler #klang:abschaltton #pause:2 #szenenbild:arenaBildschirmeAus
 -> aussage_victor
 
 === aussage_victor ===
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 39): Graham steht allein am Fanshop, ein Telefon am Ohr, keine Sponsoren.
-Graham Hale steht beim Fanshop, das Telefon am Ohr, und hat es vergessen. Sein Gesicht ist grau. #sprecher:erzaehler #schwenk:grahamHale
+Graham Hale steht beim Fanshop, das Telefon am Ohr, und hat es vergessen. Sein Gesicht ist grau. #sprecher:erzaehler #schwenk:grahamHale #szenenbild:aus
 Das wusste ich nicht. Ich habe die Engine gebaut. #sprecher:grahamHale #stimmung:ueberrascht
 Für das Training. Ich habe nie … #sprecher:grahamHale #stimmung:ueberrascht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40): {rivale} geht nur von der Bühne herunter zu Nova, nicht quer durch die Halle.
@@ -397,9 +398,10 @@ Dann Big Joe, vorn an der Tribüne, mit Händen wie Schaufeln. #sprecher:erzaehl
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Seit dem Bild ca27TribuenePublikumSteht (S3) steht das Publikum auf der Tribüne.
 // Das Publikum steht auf (ca27TribuenePublikumSteht, wenn publikumSteht), 9.12.2026; seit 18.12.2026 ca28TribueneJubel im Figurenmaß (B13).
 ~ publikumSteht = true
-Auf den Tribünen stehen acht Clubs. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2 #schwenk:ca28TribueneJubel
+// Browserprobe (23.12.2026): Möbel mit Bedingung schalten erst nach dem Gespräch um; das Bild zeigt es sofort.
+Auf den Tribünen stehen acht Clubs. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2 #szenenbild:arenaAchtClubsStehen
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
-Die Turnierleiterin räuspert sich. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,16>nebenbei;victor>16,7>nebenbei;nova>10,13>nebenbei
+Die Turnierleiterin räuspert sich. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,16>nebenbei;victor>16,7>nebenbei;nova>10,13>nebenbei #szenenbild:aus
 Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral
 // Spieltest Akt 4 (242): Lin, {rivale} und Nova standen danach vor der Turnierleiterin und
 // fingen das Ansprechen ab; der Fortgang klemmte. Sie gehen zurück, das Halbfinale schließt an.

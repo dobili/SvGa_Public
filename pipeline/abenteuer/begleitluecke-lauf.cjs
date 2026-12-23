@@ -184,6 +184,13 @@ function offeneUebergaenge(welt, st) {
  */
 const mitLaterne = (st) => ({ ...st, besitz: new Set([...st.besitz, "laterne"]) });
 
+/**
+ * Woher eine Reise kommt, für den Schlüssel: der Knoten; aus einer Erinnerung nur die Datei, denn sie
+ * endet je nach Antworten in verschiedenen Knoten mit derselben Rückkehr (23.12.2026: London endete mit
+ * Startwert 1 in „schlussbild“, mit Startwert 2 in „rueckkehr“).
+ */
+const herkunft = (knoten) => (knoten.startsWith("erinnerung-") ? knoten.split(".")[0] : knoten);
+
 /** Trägt einen Fund ein (je Schlüssel einmal, mit den Ständen, in denen er auftrat). */
 function merke(funde, fund, bild) {
   const alt = funde.get(fund.schluessel) || { ...fund, staende: [] };
@@ -261,7 +268,7 @@ function mitleser(welt, st, namen, funde) {
           merke(
             funde,
             {
-              schluessel: ["reise", `${knoten}>${folgen.reise.karte}`, f.wer, f.art].join("|"),
+              schluessel: ["reise", `${herkunft(knoten)}>${folgen.reise.karte}`, f.wer, f.art].join("|"),
               text: offen.zeilen.join(" / ").slice(-220),
             },
             bild,
@@ -348,4 +355,4 @@ function hauptprogramm(liste) {
 
 if (require.main === module) process.exitCode = hauptprogramm(process.argv.slice(2));
 
-module.exports = { wechsel, nennt, einsteigende, bleibtHier, merker, mitLaterne, offeneUebergaenge, probebuehne, pruefeUebergang, schonErzaehlt, lauf, WARTET };
+module.exports = { wechsel, nennt, einsteigende, bleibtHier, merker, mitLaterne, herkunft, offeneUebergaenge, probebuehne, pruefeUebergang, schonErzaehlt, lauf, WARTET };

@@ -77,12 +77,6 @@ GEPRUEFT: dict[str, str] = {
     "ausser_sicht_quer:ezra:pinewood-camp-aussen.kiosk@pinewoodCamp.aussen": (
         "Der Zettel sagt, dass Ezra am See ist."
     ),
-    "ausser_sicht:nova:capital-arena-halle.aussage_victor@capitalArena.halle": (
-        "Die Kamera zeigt, wohin Nova sieht: die Eltern auf der Tribüne (ca28TribueneJubel)."
-    ),
-    "ausser_sicht_quer:nova:capital-arena-halle.aussage_victor@capitalArena.halle": (
-        "Die Kamera zeigt, wohin Nova sieht: die Eltern auf der Tribüne (ca28TribueneJubel)."
-    ),
     # Tagesabläufe (16.12.2026): kettering_unterwegs läuft nur, wenn Mr. Kettering nicht an der
     # Haltestelle steht (amplatz falsch). Über den Bus (Wahl „Mit dem Busfahrer reden“) ist amplatz
     # wahr (Auslöser ohne Figur, regeln/ortstreue.ts ortsvariablen), die Fassung wird dort nie gesagt;

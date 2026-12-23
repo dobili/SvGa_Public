@@ -20,6 +20,13 @@ export { istAusgang, rueckeAusloeser, uebergangsfelder } from "./auftrittsziele"
 
 /** Datenschlüssel am Sprite: „wartet“ (unsichtbar am Übergang) oder „kommt“ (geht herein). */
 export const AUFTRITT = "auftritt";
+/**
+ * Datenschlüssel am Sprite: Das Gespräch hat die Figur ausgeblendet. Baut sich die Karte danach neu
+ * auf, zählt sie als fort (auftrittsschicht.ts): {rivale} stand an der Stahlbrücke sonst wieder da
+ * und ging noch einmal sichtbar weg (Prüfung Akt 2, 23.12.2026).
+ */
+export const AUSGEBLENDET = "ausgeblendet";
+
 /** Datenschlüssel am Sprite: Die Figur ist durch einen Übergang hinausgegangen. */
 export const GEGANGEN = "gegangen";
 /** Dauer des Ein- und Ausblendens am Übergang (ms): kurz, wie ein Schritt durch die Tür. */

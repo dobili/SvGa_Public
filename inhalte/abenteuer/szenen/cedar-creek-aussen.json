@@ -1410,7 +1410,7 @@
     {
       "name": "kindMitHuette",
       "typ": "statist",
-      "feld": [31, 28],
+      "feld": [35, 33],
       "eigenschaften": {
         "tun": "baut unter der Zeder eine Hütte aus Ästen",
         "wann": "kinder",

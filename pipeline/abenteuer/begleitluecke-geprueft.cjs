@@ -8,7 +8,7 @@
 const GEPRUEFT = {
   "reise|maple-falls-wohnzimmer.mutter>ironwood.kantine|juno|dazu":
     "Die Ankunft erzählt es: „mit dem Wagen, Juno auf der Rückbank“ (ironwood-kantine.mama_ankunft).",
-  "reise|erinnerung-london.schlussbild>riverton.bahnhofshalle|juno|dazu":
+  "reise|erinnerung-london>riverton.bahnhofshalle|juno|dazu":
     "Sie schlief während der Erinnerung daneben auf der Bank; das Nachgespräch sagt es.",
   "weg|summitCity.aussen>summitCity.huette|mutter|fort":
     "Die Ankunft erzählt: „Mama bleibt unten“ (summit-city-aussen, weg zur Hütte); wenn_karte ist so gewollt.",

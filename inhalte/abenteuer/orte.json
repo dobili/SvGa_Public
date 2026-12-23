@@ -3590,7 +3590,7 @@
         {
           "kennung": "erinnerungLondon.kieseritzky",
           "name": "figur.kieseritzky.name",
-          "sprite": "figuren/statist.london-herr.png",
+          "sprite": "figuren/kieseritzky.png",
           "dialog": "erinnerung-london.kieseritzky",
           "wenn": "nicht londonTelegrafGesehen"
         }

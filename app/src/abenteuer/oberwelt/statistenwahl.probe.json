@@ -174,27 +174,27 @@
           "x": 4,
           "y": 8,
           "tun": "sitzt am mittleren Tisch und spielt Schach",
-          "bild": null,
+          "bild": "anderssen",
           "rolle": "london",
           "sitzt": true,
-          "erwartet": "statist.london-dame"
+          "erwartet": "anderssen"
         },
         {
           "name": "gaeste",
           "x": 5,
           "y": 10,
           "tun": "schauen zu",
-          "bild": null,
+          "bild": "statist.london-kutscher",
           "rolle": "london",
           "sitzt": false,
-          "erwartet": "statist.hist"
+          "erwartet": "statist.london-kutscher"
         },
         {
           "name": "zuschauer",
           "x": 4,
           "y": 7,
           "tun": "beugt sich über das Brett",
-          "bild": null,
+          "bild": "statist.hist",
           "rolle": "london",
           "sitzt": false,
           "erwartet": "statist.hist"
@@ -224,10 +224,10 @@
           "x": 8,
           "y": 10,
           "tun": "sitzt am Ecktisch und grübelt über einer Stellung",
-          "bild": null,
+          "bild": "statist.london-dame",
           "rolle": "london",
           "sitzt": true,
-          "erwartet": "statist.london-herr"
+          "erwartet": "statist.london-dame"
         }
       ]
     },

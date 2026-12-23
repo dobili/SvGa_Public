@@ -20,6 +20,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "albescu": (0, 13, 30, "erwachsen"),
     "ambrose": (0, 9, 30, "erwachsen"),
     "ambrose-jung": (1, 11, 30, "erwachsen"),
+    "anderssen": (1, 13, 30, "erwachsen"),  # 22.12.2026 (London 1851, neu gebaut)
     "annek": (1, 14, 30, "erwachsen"),
     "arceneaux": (2, 16, 30, "erwachsen"),
     "batiste": (5, 17, 30, "erwachsen"),
@@ -167,6 +168,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "kellner": (1, 15, 30, "erwachsen"),
     "kellner-london": (1, 14, 30, "erwachsen"),
     "kettering": (1, 15, 30, "erwachsen"),
+    "kieseritzky": (1, 15, 30, "erwachsen"),  # 22.12.2026 (London 1851, neu gebaut)
     "kiki": (1, 16, 30, "erwachsen"),
     "kip": (1, 13, 30, "jugend"),  # Bully 22.12.2026 (neu gebaut, Kopf 44 %)
     "kira": (1, 14, 30, "jugend"),

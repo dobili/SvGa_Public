@@ -10,6 +10,8 @@ import {
   MUSIK_STILL,
   Musikblende,
   pegelZur,
+  RUECKKEHR_AUS_S,
+  RUECKKEHR_EIN_S,
   type Kurvenpunkt,
 } from "./musikblende";
 import { Tonspieler, type Laden } from "./tonspieler";
@@ -131,5 +133,48 @@ describe("Tonspieler mit Musikblende", () => {
     expect(pegelZur(a.kurve, 5 + MUSIK_AUS_S)).toBeLessThanOrEqual(MUSIK_STILL);
     expect(pegelZur(c.kurve, 5 + MUSIK_AUS_S + MUSIK_EIN_S)).toBeCloseTo(1);
     for (let t = 5; t <= 10; t += SCHRITT_S) expect(pegel(b, t)).toBeLessThan(LAUT);
+  });
+
+  it("Rückkehr aus der Partie: kürzer aus und ein, auch hier nie zwei Stücke zugleich laut", async () => {
+    const { ctx, uhr, regler } = nachbau();
+    const spieler = new Tonspieler(ctx, lade);
+    const vorher = regler.length;
+    await spieler.spieleSchleife("musik", "a");
+    uhr.currentTime = 5;
+    await spieler.spieleSchleife("musik", "b", undefined, true);
+    const [a, b] = regler.slice(vorher);
+    if (!a || !b) throw new Error("Regler fehlen");
+    expect(pegelZur(a.kurve, 5 + RUECKKEHR_AUS_S)).toBeLessThanOrEqual(MUSIK_STILL);
+    expect(pegel(b, 5 + RUECKKEHR_AUS_S)).toBeLessThanOrEqual(MUSIK_STILL);
+    expect(pegelZur(b.kurve, 5 + RUECKKEHR_AUS_S + RUECKKEHR_EIN_S)).toBeCloseTo(1);
+  });
+
+  it("Rückkehr: Das Kampfthema klingt, bis die Kartenmusik geladen ist; Stille geht vor", async () => {
+    const { ctx, uhr, regler } = nachbau();
+    let fertig: () => void = () => undefined;
+    const wartet = new Promise<void>((f) => (fertig = f));
+    const langsam: Laden = async (pfad) => {
+      if (pfad === "musik/b.m4a") await wartet;
+      return lade(pfad);
+    };
+    const spieler = new Tonspieler(ctx, langsam);
+    const vorher = regler.length;
+    await spieler.spieleSchleife("musik", "a");
+    uhr.currentTime = 5;
+    const wechsel = spieler.spieleSchleife("musik", "b", undefined, true);
+    await spieler.spieleSchleife("musik", "b"); // die Welt betritt ihre Karte
+    uhr.currentTime = 7;
+    const a = regler[vorher];
+    if (!a) throw new Error("Regler fehlt");
+    expect(a.gain.value).toBeCloseTo(1);
+    fertig();
+    await wechsel;
+    expect(pegel(a, 7 + RUECKKEHR_AUS_S)).toBeLessThanOrEqual(MUSIK_STILL);
+    expect(regler.length).toBe(vorher + 2);
+    // Verlässt der Spieler das Spiel, während die Kartenmusik lädt, bleibt es still.
+    const spaet = spieler.spieleSchleife("musik", "c", undefined, true);
+    spieler.stoppeAlles();
+    await spaet;
+    expect(regler.length).toBe(vorher + 2);
   });
 });

@@ -18,7 +18,14 @@
  */
 import { raumpegel } from "./geraeuschraum";
 import { motivFuer } from "./motive";
-import { halteJetzt, MUSIK_AUS_S, Musikblende } from "./musikblende";
+import {
+  halteJetzt,
+  MUSIK_AUS_S,
+  MUSIK_EIN_S,
+  Musikblende,
+  RUECKKEHR_AUS_S,
+  RUECKKEHR_EIN_S,
+} from "./musikblende";
 import { Musikspuren, type Musikmessung } from "./musikspuren";
 import type { Mischlage } from "./spurenmischung";
 import { Puffervorrat } from "./puffervorrat";
@@ -75,6 +82,8 @@ export class Tonspieler {
   };
   /** Zähler je Spur: Ein späterer Wunsch macht einen früheren, noch ladenden ungültig. */
   private readonly wunsch: Record<Spur, number> = { musik: 0, geraeusch: 0, quelle: 0 };
+  /** Musik, die gerade lädt, während das Kampfthema noch klingt (`rueckkehr`). */
+  private inVorbereitung: string | null = null;
   private readonly gesamt: Record<"musik" | "geraeusche", GainNode>;
   /** Anteil der Kartenmusik und der Klangquelle (T28), zusammen 1. */
   private readonly anteil: Record<"karte" | "quelle", GainNode>;
@@ -157,22 +166,34 @@ export class Tonspieler {
    * Stücken. Ist sie schon die laufende (auch ein verklungenes einmaliges Stück), ändert sich
    * nichts; sonst blendet die alte aus und die neue ein. `ausblenden` (Sekunden) gilt nur für
    * null: Die Titelmusik geht beim Spielbeginn in 1 s (ton/tonregie.ts `titelAus`), sonst 2 s.
+   * `rueckkehr`: Musik mit der kürzeren Blende vom Kampfthema zurück zur Karte;
+   * das Kampfthema klingt, bis sie geladen ist, damit zwischen beiden nur die Blende liegt.
    */
   async spieleSchleife(
     spur: Spur,
     angabe: string | null,
     ausblenden: number = AUSBLENDEN_S,
+    rueckkehr = false,
   ): Promise<void> {
     if (this.laufend[spur]?.angabe === angabe) return;
     if (spur === "musik" && angabe !== null && this.spuren.spielt(angabe)) return;
+    // Dieselbe Musik lädt schon (die Karte wird gleich nach der Rückkehr betreten).
+    if (spur === "musik" && angabe !== null && angabe === this.inVorbereitung) return;
     const nummer = ++this.wunsch[spur];
+    if (spur === "musik") {
+      this.inVorbereitung = rueckkehr ? angabe : null;
+      if (rueckkehr && angabe !== null) await this.bereiteVor(angabe);
+      if (nummer !== this.wunsch.musik) return;
+      this.inVorbereitung = null;
+    }
     // Musik: erst bis null aus, dann das neue Stück ein (ton/musikblende.ts, 10.12.2026).
-    const musikAus = angabe === null ? ausblenden : MUSIK_AUS_S;
+    const musikAus = angabe === null ? ausblenden : rueckkehr ? RUECKKEHR_AUS_S : MUSIK_AUS_S;
+    const musikEin = rueckkehr ? RUECKKEHR_EIN_S : MUSIK_EIN_S;
     const blende = spur === "musik" ? musikAus : angabe === null ? ausblenden : UEBERBLENDEN_S;
     this.blendeAus(spur, blende);
     if (spur === "musik") this.spuren.stoppe(blende);
     if (angabe === null) return;
-    if (spur === "musik" && (await this.spieleSpuren(angabe, nummer))) return;
+    if (spur === "musik" && (await this.spieleSpuren(angabe, nummer, musikEin))) return;
     const ordner: Ordner = spur === "geraeusch" ? "klang" : "musik";
     const [geladen, angaben] = await Promise.all([
       this.holePuffer(ordner, angabe),
@@ -184,7 +205,7 @@ export class Tonspieler {
     // Geräusche überblenden wie bisher; Musik setzt erst ein, wenn das alte Stück still ist.
     const ein =
       spur === "musik"
-        ? this.blende.einblenden(jetzt)
+        ? this.blende.einblenden(jetzt, musikEin)
         : { ab: jetzt, voll: jetzt + UEBERBLENDEN_S };
     regler.gain.setValueAtTime(STILLE, jetzt);
     regler.gain.setValueAtTime(STILLE, ein.ab);
@@ -227,6 +248,7 @@ export class Tonspieler {
 
   /** Blendet alles aus (Abenteuer verlassen). */
   stoppeAlles(): void {
+    this.inVorbereitung = null;
     for (const spur of ["musik", "geraeusch", "quelle"] as const) {
       this.wunsch[spur]++;
       this.blendeAus(spur, AUSBLENDEN_S);
@@ -238,12 +260,21 @@ export class Tonspieler {
    * Ein Stück in Spuren (spuren.json nennt es, der Grund ist da): true, wenn es so spielt oder der
    * Wunsch inzwischen überholt ist; false, dann spielt die volle Mischung als eine Datei.
    */
-  private async spieleSpuren(angabe: string, nummer: number): Promise<boolean> {
+  private async spieleSpuren(angabe: string, nummer: number, einDauer: number): Promise<boolean> {
     const angaben = await this.tabellen();
     const stamm = stammVon(dateienFuer("musik", angabe)[0] ?? angabe);
     const a = angaben.spuren.get(stamm);
     if (!a) return false;
-    return this.spuren.starte(angabe, stamm, a, () => nummer === this.wunsch.musik);
+    return this.spuren.starte(angabe, stamm, a, () => nummer === this.wunsch.musik, einDauer);
+  }
+
+  /** Lädt ein Musikstück in den Vorrat (Spuren oder volle Mischung), ohne es zu spielen. */
+  private async bereiteVor(angabe: string): Promise<void> {
+    const { spuren } = await this.tabellen();
+    const stamm = stammVon(dateienFuer("musik", angabe)[0] ?? angabe);
+    const a = spuren.get(stamm);
+    if (a) await this.spuren.ladeSpuren(stamm, a);
+    else await this.holePuffer("musik", angabe);
   }
 
   /** Die Tabellen des Pakets, einmal geladen (ton/tonangaben.ts). */

@@ -20,6 +20,8 @@ export interface Spielwerk {
     spur: "musik" | "geraeusch" | "quelle",
     angabe: string | null,
     ausblenden?: number,
+    /** Musik mit der kürzeren Blende vom Kampfthema zur Karte (ton/musikblende.ts). */
+    rueckkehr?: boolean,
   ): Promise<void>;
   setzeNaehe(anteil: number): void;
   spieleEinmal(angabe: string): Promise<void>;

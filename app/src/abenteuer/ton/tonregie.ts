@@ -68,6 +68,9 @@ const fehlerVon = (werk: Spielwerk) => (fehler: unknown) => tonfehler(fehler, we
 export class Tonregie {
   private lage: Tonlage = STILLE_LAGE;
   private letzteKarte: Tonlage | null = null; // für partieMitKartenton
+  /** Das Kampfthema der laufenden Partie; `rueckkehr`: Die nächste Musik folgt darauf (kurze Blende). */
+  private kampfthema: string | null = null;
+  private rueckkehr = false;
   private laut = false;
   /** Klangquellen der aktuellen Karte (T28) und was davon gerade beim Helden klingt. */
   private orte: readonly Klangort[] = [];
@@ -141,7 +144,11 @@ export class Tonregie {
    */
   partieBeginnt(kampfthema: string | null): void {
     if (kampfthema === null || this.lage.bleibt) return;
-    this.lage = { ...this.lage, szeneMusik: kampfthema };
+    this.kampfthema = kampfthema;
+    // Dauergeräusch und Klangquellen der Karte schweigen in der Partie.
+    this.lage = { ...this.lage, szeneMusik: kampfthema, szeneGeraeusch: null };
+    this.orte = [];
+    this.nah = KEINE_NAEHE;
     this.spiele();
   }
 
@@ -262,12 +269,30 @@ export class Tonregie {
     this.spiele();
   }
 
+  /**
+   * Eine Ansicht des Abenteuers geht, die nächste kommt (ton/tonuebergabe.ts): Was klingt, klingt
+   * weiter; es gilt wieder der Ton der Karte, den die nächste Ansicht mit `stelleEin` beginnt.
+   * Sonderfall: Ohne bekannte Karte (App in der Partie neu geöffnet) bleibt das Kampfthema, bis die
+   * Welt ihre Karte betritt.
+   */
+  uebergib(): void {
+    this.setzeDialog(false);
+    leereUntertitel();
+    const { karteMusik, karteGeraeusch, szeneMusik } = this.lage;
+    // Nur das Kampfthema weicht schnell; Musik eines Moments (Sieg, Finale) klingt gewöhnlich aus.
+    this.rueckkehr = this.kampfthema !== null && szeneMusik === this.kampfthema;
+    this.kampfthema = null;
+    if (karteMusik === null && karteGeraeusch === null) return;
+    this.lage = betritt(STILLE_LAGE, karteMusik, karteGeraeusch);
+  }
+
   /** Das Abenteuer wird verlassen: alles blendet aus, die Lage beginnt neu. */
   verlassen(): void {
     const { karteMusik } = this.lage;
     if (karteMusik !== null && karteMusik !== TITELMUSIK)
       this.letzteKarte = betritt(STILLE_LAGE, karteMusik, this.lage.karteGeraeusch);
     this.lage = STILLE_LAGE;
+    this.rueckkehr = false;
     this.orte = [];
     this.nah = KEINE_NAEHE;
     this.gemeldet = {};
@@ -303,9 +328,12 @@ export class Tonregie {
     this.raum.geraeusch(artVon(soll(this.lage).geraeusch));
     this.mischung.musikJetzt(soll(this.lage).musik, this.lage.szeneMusik);
     const s = this.laut ? soll(this.lage) : { musik: null, geraeusch: null };
+    // Die kurze Blende gilt einmal: für die Musik, die das Kampfthema ablöst.
+    const rueckkehr = this.rueckkehr && s.musik !== null && this.lage.szeneMusik === undefined;
+    this.rueckkehr &&= this.lage.szeneMusik !== undefined;
     this.mitWerk((werk) => {
       const fehler = fehlerVon(werk);
-      void werk.spieleSchleife("musik", s.musik, ausblenden).catch(fehler);
+      void werk.spieleSchleife("musik", s.musik, ausblenden, rueckkehr).catch(fehler);
       void werk.spieleSchleife("geraeusch", s.geraeusch).catch(fehler);
       // Die Quelle schweigt im Dialog mit eigener Musik nicht: Sie gehört zum Ort, nicht zur Szene.
       void werk.spieleSchleife("quelle", this.laut ? this.nah.musik : null).catch(fehler);

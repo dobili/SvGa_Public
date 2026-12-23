@@ -2565,7 +2565,7 @@
         {
           "kennung": "lockport.imogen",
           "name": "figur.imogen.name",
-          "sprite": "figuren/statist-18.png",
+          "sprite": "figuren/imogen.png",
           "dialog": "lockport-aussen.tafel_schleuse"
         },
         {

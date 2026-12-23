@@ -7,8 +7,8 @@
       "passt": ["bart", "fernrohr", "hose", "jacke", "muetze"]
     },
     "ada": {
-      "beschreibung": "Das Porträt zeigt rotbraunes Haar, die Figur graues mit Dutt; beide grüne Weste und Karohemd, Korb mit Äpfeln",
-      "passt": ["hemd", "weste"],
+      "beschreibung": "rotbraunes Haar, hochgesteckt, grüne Weste, rotes Karohemd, Korb mit Äpfeln",
+      "passt": ["haar", "hemd", "weste"],
       "traegt": ["stiefel"]
     },
     "albescu": {
@@ -190,8 +190,8 @@
       "passt": ["bart", "glatze", "hemd", "hose"]
     },
     "bot-onkel-otto": {
-      "beschreibung": "graues Haar, hellgrünes Hemd; nur die Figur trägt Hut und Bart",
-      "passt": ["haar", "hemd"]
+      "beschreibung": "goldbrauner Strohhut mit rotem Band, weißer Bart, graues Haar an den Schläfen, hellgrünes Hemd",
+      "passt": ["bart", "haar", "hemd", "hut"]
     },
     "bot-opa-heinz": {
       "beschreibung": "Halbglatze, weißer Bart, grüne Jacke, helles Hemd",
@@ -315,6 +315,11 @@
     "ines-harrow": {
       "beschreibung": "brauner Dutt, dunkelblaue Uniform; nur die Figur trägt eine Schaffnermütze",
       "passt": ["dutt", "jacke", "muetze", "uniform"]
+    },
+    "imogen": {
+      "beschreibung": "kurzes rotes Haar, dunkelblaue Arbeitsjacke; nur das Porträt zeigt die Schlüssel, nur die Figur eine Brille",
+      "passt": ["haar", "jacke"],
+      "traegt": ["stiefel"]
     },
     "joss": {
       "beschreibung": "schwarzes Haar, kurzer Bart, blaues Arbeitshemd",
@@ -446,6 +451,11 @@
       "beschreibung": "schwarze Locken mit rotem Tuch, goldene Ohrringe, rote Schürze",
       "passt": ["locken", "schuerze"]
     },
+    "rosalind": {
+      "beschreibung": "graues Haar, Brille, dunkle Strickjacke; nur das Porträt zeigt Dutt und Fernglas",
+      "passt": ["brille", "haar", "jacke"],
+      "traegt": ["fernglas"]
+    },
     "ruben": {
       "beschreibung": "blaue Schiffermütze, grauer Bart, dunkelblauer Pullover",
       "passt": ["bart", "muetze", "pullover"]
@@ -463,10 +473,6 @@
       "beschreibung": "rote Kappe verkehrt herum, gelb-schwarze Jacke",
       "passt": ["jacke", "muetze"],
       "traegt": ["rucksack"]
-    },
-    "statist-18": {
-      "beschreibung": "Imogen: Das Porträt zeigt kurzes rotes Haar und eine dunkelblaue Arbeitsjacke mit Schlüsseln, die Figur schwarzes Haar und eine orange Jacke",
-      "traegt": ["stiefel"]
     },
     "teague": {
       "beschreibung": "Glatze mit weißem Haarkranz, Brille, Schnurrbart, graue Weste",

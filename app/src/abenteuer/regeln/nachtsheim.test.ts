@@ -23,6 +23,10 @@ const { orte } = lies<{
   orte: { kennung: string; figuren: Ortsfigur[]; nachtszenen?: boolean | string }[];
 }>("orte.json");
 
+/** Anhang am Ort: `nachtszenen` weglassen, damit nur `nachts_heim` und die Ziele zählen. */
+const OHNE_RUHE = " ohne Ruhe";
+const RIVERTON_WACH = `riverton${OHNE_RUHE}`;
+
 /** Wer nachts nicht am Szenenplatz steht: freie Personen und fehlende Objekte zusammen. */
 function weg(
   ort: string,
@@ -30,7 +34,9 @@ function weg(
   ziele: string[] = [],
   stunde = 23,
 ): string[] {
-  const o = orte.find((x) => x.kennung === ort);
+  const [kennung, ohneRuhe] = ort.split(OHNE_RUHE);
+  const gefunden = orte.find((x) => x.kennung === kennung);
+  const o = gefunden && ohneRuhe !== undefined ? { ...gefunden, nachtszenen: undefined } : gefunden;
   if (!o) throw new Error(`Ort ${ort} fehlt`);
   const zuordnung = personenDerFiguren(o.figuren, ablaeufe);
   const r = nachtsheim(o, zuordnung, new Set(ziele), variablen, ablaeufe, stunde);
@@ -70,22 +76,26 @@ describe("nachtsheim", () => {
     expect(weg("cedarCreek", { ...sterne, sternennachtGesehen: true })).toContain("okafor");
   });
 
-  it("hält anderswo weiter, wer Ziel eines Schritts ist", () => {
+  it("hält ohne `nachtszenen` weiter, wer Ziel eines Schritts ist", () => {
     const bereit = { slickGetroffen: true, zuschauenAngeboten: true };
-    expect(weg("riverton", bereit)).toContain("tamsin");
-    expect(weg("riverton", bereit, ["tamsin"])).not.toContain("tamsin");
+    expect(weg(RIVERTON_WACH, bereit)).toContain("tamsin");
+    expect(weg(RIVERTON_WACH, bereit, ["tamsin"])).not.toContain("tamsin");
   });
 
   it("hält Tamsin bis zu Slicks erstem Auftritt und solange sie „Zuschauen“ anbieten kann", () => {
-    expect(weg("riverton")).not.toContain("tamsin");
+    expect(weg(RIVERTON_WACH)).not.toContain("tamsin");
     const bereit = { slickGetroffen: true, reiheTamsinBestanden: true };
-    expect(weg("riverton", bereit)).not.toContain("tamsin");
-    expect(weg("riverton", { ...bereit, zuschauenAngeboten: true })).toContain("tamsin");
+    expect(weg(RIVERTON_WACH, bereit)).not.toContain("tamsin");
+    expect(weg(RIVERTON_WACH, { ...bereit, zuschauenAngeboten: true })).toContain("tamsin");
   });
 
   it("hält Mrs. Albescu, wenn der Held den Schlüssel bringt", () => {
-    expect(weg("riverton")).toContain("albescu");
-    expect(weg("riverton", { gefundenSchluessel: true })).not.toContain("albescu");
+    expect(weg(RIVERTON_WACH)).toContain("albescu");
+    expect(weg(RIVERTON_WACH, { gefundenSchluessel: true })).not.toContain("albescu");
+  });
+  it("lässt in Riverton nachts niemanden stehen, auch kein Ziel (Akt 2, 23.12.2026)", () => {
+    const heim = weg("riverton", { gefundenSchluessel: true }, ["tamsin", "albescu"], 23);
+    expect(heim).toEqual(expect.arrayContaining(["tamsin", "albescu", "slick", "harlan"]));
   });
 
   it("lässt niemanden vor den Augen des Spielers verschwinden", () => {

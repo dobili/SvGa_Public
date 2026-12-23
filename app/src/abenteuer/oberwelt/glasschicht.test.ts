@@ -101,6 +101,17 @@ describe("Glasschicht", () => {
     expect(sichtbar()).toEqual([0, 0, 0]);
   });
 
+  it("zwei gleiche Häuser: Nur das auf dem genannten Feld leuchtet", () => {
+    const an = (x: number, y: number) => {
+      const { schicht, scheibe } = szeneMit({ name: "iw5StadthausGrau", x: x * 16, y: y * 16 });
+      schicht.setzeWache(["haus:iw5StadthausGrau@21,35"]);
+      schicht.zeige(1, true);
+      return scheibe();
+    };
+    expect(an(21, 35)).toBe(1);
+    expect(an(28, 17)).toBe(0);
+  });
+
   it("hellt ein Schaufenster mit Waren nur auf, die Tür daneben leuchtet voll", () => {
     const { schicht, bilder } = szeneMit({ name: "sa8LadenC" });
     schicht.setzeWache(["riverton.spielwarenladen"]);

@@ -152,8 +152,31 @@ describe("Kinder nachts zu Hause (regeln/nachtsheim.ts)", () => {
   });
 });
 
+/** Ironwood nach den Gesprächen, die Ruth und Mr. Teague an ihrem Platz festhalten. */
+const IRONWOOD_ALLTAG = {
+  ...ALLTAG,
+  glasfunkeGefunden: true,
+  medailleGesehen: true,
+  partieformular2001Gesehen: true,
+  fotoGefunden: true,
+  turnierheftBekommen: true,
+  mamaFotoGesehen: true,
+};
+
 describe("Wohnhäuser ohne Innenraum (wohnhauslicht.json)", () => {
   const minute = (uhr: string) => Number(uhr.slice(0, 2)) * 60 + Number(uhr.slice(3));
+
+  /** Jedes Möbel der Außenkarte: [Name, „Name@x,y“] mit der linken oberen Kachel im Spiel. */
+  const haeuserIn = (ort: string): string[][] => {
+    const karte = ortVon(`${ort}.aussen`).karten.find((k) => k.kennung === `${ort}.aussen`);
+    const szene = lies<{
+      objekte: { moebel?: string; feld?: [number, number]; versatz?: [number, number] }[];
+    }>((karte?.datei ?? "").replace("karten/", "szenen/"));
+    return szene.objekte.map(({ moebel = "", feld = [0, 0], versatz = [0, 0] }) => {
+      const [x, y] = [0, 1].map((i) => Math.floor((feld[i] ?? 0) + (versatz[i] ?? 0) / 16));
+      return [moebel, `${moebel}@${x},${y}`];
+    });
+  };
 
   it("brennt vom Morgen bis zum Abend, auch am dritten Spieltag, nachts nicht", () => {
     const zeit = { an: "06:15", aus: "22:30" };
@@ -181,21 +204,57 @@ describe("Wohnhäuser ohne Innenraum (wohnhauslicht.json)", () => {
     }
   });
 
+  it("gleiche Bilder: Ein Schlüssel ohne Feld meint nie zwei Häuser, keins hat zwei Angaben", () => {
+    for (const ort of Object.keys(wohnhauslicht.zeiten)) {
+      const namen = haeuserIn(ort).map(([name]) => name ?? "");
+      const bewohnt: Record<string, object> = wohnhauslicht.bewohnt;
+      const schluessel = [
+        ...Object.keys((wohnhauslicht.zeiten as Record<string, object>)[ort] ?? {}),
+        ...Object.keys(bewohnt[ort] ?? {}),
+      ];
+      expect(new Set(schluessel).size).toBe(schluessel.length);
+      for (const s of schluessel.filter((k) => !k.includes("@"))) {
+        expect(
+          schluessel.some((k) => k.startsWith(`${s}@`)),
+          `${ort}: ${s}`,
+        ).toBe(false);
+        expect(
+          namen.filter((n) => n === s),
+          `${ort}: ${s}`,
+        ).toHaveLength(1);
+      }
+    }
+  });
+
+  it("Häuser mit Innenraum stehen auf dem genannten Feld und haben Glasflächen", () => {
+    for (const [ort, haeuser] of Object.entries(wohnhauslicht.bewohnt)) {
+      const da = haeuserIn(ort).flat();
+      for (const [name, { raum }] of Object.entries(haeuser)) {
+        expect(da, `${ort}: ${name}`).toContain(name);
+        expect(Object.keys(glasdaten.wohnhaeuser)).toContain(name.split("@")[0]);
+        expect(ortVon(raum).kennung).toBe(ort);
+      }
+    }
+  });
+
+  it("Ironwood: Kantine die ganze Nacht, Museum und Frau Demirs Wohnung nach ihrer Uhr", () => {
+    const { ironwood, lockport } = wohnhauslicht.bewohnt;
+    const um = (r: { raum: string; personen: string[] }) =>
+      [0, 3, 12, 22].map((stunde) => wach(r, stunde, IRONWOOD_ALLTAG));
+    expect(um(ironwood["iw18KantineBreit@56,0"])).toEqual([true, true, true, true]);
+    expect(um(ironwood["iw18BahnhofMuseum@10,38"])).toEqual([false, false, true, true]);
+    expect(um(ironwood["iw5StadthausGrau@21,35"])).toEqual([false, false, false, true]);
+    expect(um(ironwood["iw5ReihenhausHoch@40,0"])).toEqual([false, false, true, true]);
+    expect(um(lockport["mf4Bauernhaus@4,0"])).toEqual([false, false, false, true]);
+  });
+
   it("jedes Haus steht im Ort und hat Glasflächen; leere Häuser haben keine Zeiten", () => {
-    const inSzene = (ort: string): Set<string> => {
-      const datei = ortVon(`${ort}.aussen`).karten.find(
-        (k) => k.kennung === `${ort}.aussen`,
-      )?.datei;
-      const szene = lies<{ objekte: { moebel?: string }[] }>(
-        (datei ?? "").replace("karten/", "szenen/"),
-      );
-      return new Set(szene.objekte.map((o) => o.moebel ?? ""));
-    };
+    const inSzene = (ort: string) => new Set(haeuserIn(ort).flat());
     for (const [ort, haeuser] of Object.entries(wohnhauslicht.zeiten)) {
       const da = inSzene(ort);
       for (const name of Object.keys(haeuser)) {
         expect(da.has(name), `${ort}: ${name}`).toBe(true);
-        expect(Object.keys(glasdaten.wohnhaeuser)).toContain(name);
+        expect(Object.keys(glasdaten.wohnhaeuser)).toContain(name.split("@")[0]);
       }
     }
     for (const [ort, haeuser] of Object.entries(wohnhauslicht.dunkel))
@@ -208,7 +267,10 @@ describe("Wohnhäuser ohne Innenraum (wohnhauslicht.json)", () => {
 
 describe("fensterglas.json", () => {
   it("die Personen stehen in einer Fassung ihres Raums und haben einen Tagesablauf", () => {
-    for (const { raum, personen } of Object.values(glasdaten.aussen)) {
+    const bewohnt = Object.values(wohnhauslicht.bewohnt).flatMap((h) =>
+      Object.values<{ raum: string; personen: string[] }>(h),
+    );
+    for (const { raum, personen } of [...Object.values(glasdaten.aussen), ...bewohnt]) {
       const ort = ortVon(raum);
       const karte = ort.karten.find((k) => k.kennung === raum);
       const dateien = karte ? [karte.datei, ...Object.values(karte.zustaende ?? {})] : [];

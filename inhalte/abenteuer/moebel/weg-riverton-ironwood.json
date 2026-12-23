@@ -1016,7 +1016,7 @@
       "quelle": "spiel/eigene/n1412/ri8Klapphocker/klapphocker.png",
       "quelle_fein": "spiel/eigene/f2/n1412/ri8Klapphocker/klapphocker.png",
       "fein": 2,
-      "sitzkante": 0.5,
+      "sitzkante": 0.4,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

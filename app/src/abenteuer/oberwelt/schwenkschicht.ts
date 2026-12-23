@@ -96,6 +96,12 @@ export function schwenkeZuPunkt(
   fuehrung.schwenke(punkt, raender, sofort);
 }
 
+/** Wohin `#schwenk:ZIEL` auf dieser Karte zeigt (Kartenpixel); null: zum Helden oder unbekannt. */
+export function schwenkpunkt(z: Fuehrungszugang, angabe: string): { x: number; y: number } | null {
+  const ziel = schwenkziel(angabe, karteVon(z));
+  return ziel === HELD ? null : ziel;
+}
+
 /** Lage einer sichtbaren Figur der Szene in Kartenpixeln, oder null. */
 export function figurlage(z: Fuehrungszugang, name: string): { x: number; y: number } | null {
   return karteVon(z).figur(name);

@@ -44,7 +44,7 @@ from pipeline.abenteuer.pixellab_messung import (
     fussweg,
     massstab,
 )
-from pipeline.abenteuer.pixellab_tierwahl import WAHL, Wahl
+from pipeline.abenteuer.pixellab_tierwahl import FEIN_NACHGEZEICHNET, WAHL, Wahl
 from pipeline.abenteuer.pixellabimport import zuordnungsdateien
 
 ZUORDNUNG = "ki-roh/zuordnung_23-11.json"
@@ -355,7 +355,7 @@ def baue(privat: Path, nur: set[str] | None = None) -> dict[str, dict]:
     ziel.mkdir(parents=True, exist_ok=True)
     eintraege = {}
     for art, w in WAHL.items():
-        if nur and art not in nur:
+        if art in FEIN_NACHGEZEICHNET or (nur and art not in nur):
             continue
         e, leinwand = exporte[art]
         t = teile_von(e, w, leinwand)

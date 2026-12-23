@@ -545,11 +545,13 @@ Ich wohne in einem Brett. Ich sollte der Letzte sein, der sich über ihre Wohnun
 
 === blick_siliconBay_altstadt_laeden ===
 {ambroseFehlt(): -> END}
-Ah. Ein Postamt, ein Feinkostladen, ein Plattenladen. Hier hat die Stadt ihr altes Gesicht aufgehoben. #sprecher:ambrose #stimmung:froh #schwenk:49,19
+// Rückmeldung Hauptchat (23.12.2026): Der Schwenk zeigte Feinkost und Plattenladen, aber weder das Postamt
+// noch {held}. Jetzt liegt der Punkt zwischen Postamt und Feinkost, ohne Schwenk.
+Ah. Ein Postamt, ein Feinkostladen. Hier hat die Stadt ihr altes Gesicht aufgehoben. #sprecher:ambrose #stimmung:froh
 Zum ersten Mal seit der gläsernen Brücke weiß ich, wo ich bin. #sprecher:ambrose #stimmung:laechelt
 * [Hier ist es gemütlicher. #gedanke]
     Gemütlich heißt: Jemand hat Fehler gemacht und sie stehen lassen. Schiefe Türen, krumme Gassen. #sprecher:ambrose #stimmung:laechelt
-* [Schauen wir in den Plattenladen? #gedanke]
+* [Schauen wir nebenan in den Plattenladen? #gedanke]
     Gern. Musik auf schwarzen Scheiben, die man in der Hand halten kann. Das gefällt mir mehr als Kästen, die summen. #sprecher:ambrose #stimmung:froh
 * [Sogar hier putzt ein Roboter. #gedanke]
     Er kehrt sehr gründlich und grüßt niemanden. Unser Straßenfeger konnte beides. #sprecher:ambrose #stimmung:lacht

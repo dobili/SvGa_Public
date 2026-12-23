@@ -543,11 +543,13 @@ I live in a board. I should be the last to marvel at its lodgings. #sprecher:amb
 
 === blick_siliconBay_altstadt_laeden ===
 {ambroseFehlt(): -> END}
-Ah. A post office, a delicatessen, a record shop. Here the town has kept its old face. #sprecher:ambrose #stimmung:froh #schwenk:49,19
+// Rückmeldung Hauptchat (23.12.2026): Der Schwenk zeigte Feinkost und Plattenladen, aber weder das Postamt
+// noch {held}. Jetzt liegt der Punkt zwischen Postamt und Feinkost, ohne Schwenk.
+Ah. A post office, a delicatessen. Here the town has kept its old face. #sprecher:ambrose #stimmung:froh
 For the first time since the glass bridge, I know where I am. #sprecher:ambrose #stimmung:laechelt
 * [It's cozier here. #gedanke]
     Cozy means: someone made mistakes and left them standing. Crooked doors, winding alleys. #sprecher:ambrose #stimmung:laechelt
-* [Shall we look in at the record shop? #gedanke]
+* [Shall we look in at the record shop next door? #gedanke]
     Gladly. Music on black discs you can hold in your hand. I like that better than boxes that hum. #sprecher:ambrose #stimmung:froh
 * [Even here a robot is cleaning. #gedanke]
     It sweeps very thoroughly and greets nobody. Our street sweeper could do both. #sprecher:ambrose #stimmung:lacht

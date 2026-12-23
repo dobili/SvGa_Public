@@ -690,7 +690,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_gm_berglund_erst ===
 ~ getroffenBotGmBerglund = true
-A gaunt old man with a white beard raises his head, as if he had been expecting a visitor for a long time. #sprecher:erzaehler
+A gaunt old man with white hair and dark-rimmed glasses raises his head, as if he had been expecting a visitor for a long time. #sprecher:erzaehler
 Berglund. Once a grandmaster, now someone who listens to frogs. #sprecher:botGmBerglund #stimmung:laechelt
 I play everything: attack, defense, endgame. I had forty years to get to know every corner of the board. #sprecher:botGmBerglund #stimmung:laechelt
 Novak lives in Summit City and is still building his big plans. As boys we played every week, and he beat me almost every time. Later I pulled away from him, but he still leads our head-to-head. That annoys me more than any lost tournament game. #sprecher:botGmBerglund #stimmung:laechelt

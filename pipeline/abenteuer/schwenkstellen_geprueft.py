@@ -362,7 +362,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "capital-arena-halle:Als die Halle leer wird,",
         "maple-falls-park:Heute ist Freitag. Zurück", "ghost-town-saloon:Die Nacht verbringt ihr im",
         "maple-falls-park:Ihr geht ein Stück am Teich",
-        "silicon-bay-akademie:Für heute ist es zu spät.",
     ),
     "wort": (
         "ironwood-kantine:Kranführer, dreißig Jahre,", "ironwood-kantine:Eine junge Frau mit Bauhelm",

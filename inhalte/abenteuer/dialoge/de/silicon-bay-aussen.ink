@@ -269,7 +269,7 @@ Karten verkauf ich auch. Auf Papier, nicht auf dem Bildschirm. #sprecher:rosie #
 {
 - nadelSiliconBay == 0:
     Das Hotel der Akademie. Dein Zimmer ist im zwölften Stock. #sprecher:erzaehler
-    Schlafen kannst du nach der Partie gegen Dr. Lin. #sprecher:erzaehler
+    Aber erst wartet die Akademie. #sprecher:erzaehler
     -> END
 - tabletNachtGesehen:
     Das Hotelzimmer ist aufgeräumt. Das Tablet trägst du im Rucksack; der Bildschirm bleibt dunkel. #sprecher:erzaehler
@@ -346,11 +346,11 @@ Sie schlägt das Tagebuch auf, hält den Stift darüber und klappt es wieder zu.
 Du klingst komisch, wenn du nichts erzählst. #sprecher:juno #stimmung:bitter
 * [Ihr nachsehen]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 24): Seit 0.3.178 gehen Begleiter geführt (begleiterweg.ts): Juno geht in den Übergang zur Glasbrücke und blendet dort aus.
-- Sie geht los, klein und rot in dem ganzen Weiß, hinüber zur Brücke. Du siehst ihr nach, bis sie weg ist. #sprecher:erzaehler #gehe:juno>glasbruecke #schwenk:held
+- Sie geht los, klein und gelb in dem ganzen Weiß, hinüber zur Brücke. Du siehst ihr nach, bis sie weg ist. #sprecher:erzaehler #gehe:juno>glasbruecke #schwenk:held
 Du stehst da mit einem Brett im Rucksack, einem Reisebrett in der Jackentasche und einem Tablet unter dem Arm. #sprecher:erzaehler
 Zum ersten Mal, seit du die Decke weggezogen hast, fühlst du dich allein. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 // Hauptweg (S1, 11.12.2026): Der nächste Ort kommt mit Mamas Nachricht; sie fährt selbst hin (Notzelt).
-Dann summt das Telefon. Mama: „Port Delacroix steht unter Wasser, im Notzelt brauchen sie Hände. Ich nehme den Nachtbus. Treffen wir uns morgen früh unten im Hafen, an der Gulf Star? Das ist die große Fähre nach Port Delacroix. Das Turnier spielen sie trotzdem, in der Turnhalle.“ #sprecher:erzaehler #klang:handy
+Dann summt das Telefon. Mama: „Port Delacroix steht unter Wasser, im Notzelt brauchen sie Hände. Ich sitze schon im Frühbus. Treffen wir uns nachher unten im Hafen, an der Gulf Star? Das ist die große Fähre nach Port Delacroix. Das Turnier spielen sie trotzdem, in der Turnhalle.“ #sprecher:erzaehler #klang:handy
 -> END
 
 // ---------------------------------------------------------------- Fähre
@@ -358,7 +358,7 @@ Dann summt das Telefon. Mama: „Port Delacroix steht unter Wasser, im Notzelt b
 === faehre ===
 {nadelSiliconBay > 0:
     Am Kai liegt die Küstenfähre nach Süden. Zwei Tage bis nach Port Delacroix. #sprecher:erzaehler
-    {not bugGesehen: Mama ist mit dem Nachtbus gekommen und wartet schon an Bord, die Tasche über der Schulter. Das Notzelt in Port Delacroix braucht Hände, und sie hat zwei. #sprecher:erzaehler}
+    {not bugGesehen: Mama ist mit dem Frühbus gekommen und wartet schon am Kai, die Tasche über der Schulter. Das Notzelt in Port Delacroix braucht Hände, und sie hat zwei. #sprecher:erzaehler}
     {not bugGesehen and not abschiedGesehen and not ambroseSchweigt():
         Port Delacroix. Ich kenne diesen Namen. #sprecher:ambrose #stimmung:traurig
         Ich kenne ihn sehr gut. #sprecher:ambrose #stimmung:traurig

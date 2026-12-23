@@ -30,7 +30,6 @@ KNOTEN = re.compile(r"^\s*={2,}\s*(\w+)")
 GEPRUEFT: dict[str, str] = {
     "cedar-creek-aussen.team_kommt": "Die Nacht im Lesesaal ist erzählt; die Marke gilt nur alten Ständen.",
     "port-delacroix-aussen.abschied_mama": "Der Zug fährt sichtbar ein (#fahrzeug).",
-    "desert-springs-aussen.bahnhof_ende": "Der zweite Morgen hatte sein Bild schon (canyon_tage).",
     "maple-falls-dachboden.erste_nacht": "Die Nacht spielt der Held selbst im Haus.",
     "maple-falls-wohnzimmer.morgen_mama": "Das Zubettgehen spielt der Held selbst.",
 }

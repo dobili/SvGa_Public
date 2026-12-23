@@ -606,7 +606,7 @@
           "name": "dingSchachbrett1",
           "karte": "mapleFalls.aussen",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schachbrett"
+          "dialog": "ansehen-dinge.schachbrett_leer"
         },
         {
           "name": "dingGlobus1",
@@ -1692,7 +1692,7 @@
           "name": "dingSchachbrett1",
           "karte": "wegCedarRiverton.bahndamm",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schachbrett"
+          "dialog": "ansehen-dinge.schachbrett_partie"
         }
       ]
     },
@@ -2738,7 +2738,7 @@
           "name": "dingSchachbrett1",
           "karte": "lockport.huette",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schachbrett"
+          "dialog": "ansehen-dinge.schachbrett_grundstellung"
         }
       ],
       "begleiter": [
@@ -3318,6 +3318,16 @@
       "nummer": 0,
       "staffel": 1,
       "art": "weg",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        }
+      ],
       "karten": [
         {
           "kennung": "steinbruch.grube",
@@ -4582,6 +4592,16 @@
       "nummer": 0,
       "staffel": 2,
       "art": "weg",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        }
+      ],
       "karten": [
         {
           "kennung": "pelikaninsel.dorf",
@@ -4685,7 +4705,7 @@
           "name": "dingSchachbrett1",
           "karte": "pelikaninsel.pfahlhaus",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schachbrett"
+          "dialog": "ansehen-dinge.schachbrett_grundstellung"
         }
       ]
     },
@@ -4890,7 +4910,7 @@
           "name": "dingSchachbrett1",
           "karte": "wegSiliconDelacroix.faehre",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schachbrett"
+          "dialog": "ansehen-dinge.schachbrett_grundstellung"
         }
       ]
     },
@@ -5815,7 +5835,7 @@
           "name": "dingSchachbrett1",
           "karte": "desertSprings.aussen",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schachbrett"
+          "dialog": "ansehen-dinge.schachbrett_partie"
         },
         {
           "name": "dingAutomat1",
@@ -6876,19 +6896,19 @@
           "name": "dingSchachbrett1",
           "karte": "summitCity.huette",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schachbrett"
+          "dialog": "ansehen-dinge.schachbrett_partie"
         },
         {
           "name": "dingSchachbrett2",
           "karte": "summitCity.huette",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schachbrett"
+          "dialog": "ansehen-dinge.schachbrett_partie"
         },
         {
           "name": "dingSchachbrett3",
           "karte": "summitCity.stadel",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schachbrett"
+          "dialog": "ansehen-dinge.schachbrett_grundstellung"
         },
         {
           "name": "dingTruhe1",
@@ -9208,7 +9228,7 @@
           "name": "dingSchachbrett1",
           "karte": "capitalArena.stadthaus",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schachbrett"
+          "dialog": "ansehen-dinge.schachbrett_grundstellung"
         }
       ]
     },
@@ -9219,6 +9239,16 @@
       "nummer": 0,
       "staffel": 2,
       "art": "weg",
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        }
+      ],
       "karten": [
         {
           "kennung": "bayou.steg",

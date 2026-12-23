@@ -102,3 +102,16 @@ def test_figur_steht_noch_wo_ein_gespraech_sie_liess(monkeypatch):
 
     monkeypatch.setattr(gehdauer, "_fluss", wie_vorher)
     assert ("einladung", "held") in {(f.knoten, f.wer) for f in befunde()}
+
+
+def test_aussteigen_zaehlt_vom_halt_bis_zum_helden():
+    """Probelauf Akt 3 (23.12.2026): Mama lief vom Morgenzug durch die Stadt, und nichts meldete es."""
+    kennung, route = "desertSprings.aussen", "morgenzug"
+    halt = gehdauer.haltepunkte()[(kennung, route)]
+    karte = Karte(kennung=kennung, ort="desertSprings", groesse=(60, 40))
+    lauf = gehdauer.sicht.Lauf(karte, [], set(), {})
+    nah = gehdauer.sicht.Stand(frozenset({(halt[0] + 3, halt[1] + 5)}), {})
+    fern = gehdauer.sicht.Stand(frozenset({(halt[0] + 3, halt[1] + 33)}), {})
+    tags = [("fahrzeug", f"{route}>ankunft>aus:mamaZug")]
+    assert gehdauer.wege_der_zeile(lauf, nah, tags)[0][3] < GRENZE_MS
+    assert gehdauer.wege_der_zeile(lauf, fern, tags)[0][3] >= GRENZE_MS

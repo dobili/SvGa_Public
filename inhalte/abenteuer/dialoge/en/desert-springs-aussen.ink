@@ -278,7 +278,10 @@ On the second morning you're back at the station. The morning train will be here
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
-The morning train whistles. Mom arrives from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #fahrzeug:morgenzug>ankunft>aus:mamaZug
+// Befund Probelauf Akt 3 (23.12.2026): Das Ereignis beginnt, wo {held} gerade steht (Zeitbrücke); der Zug
+// hielt außer Sicht, und Mama lief durch die Stadt. Jetzt steht {held} beim Einfahren am Bahnsteig.
+The morning train whistles. You run to the platform. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #szenenbild:zugWueste
+Mom arrives from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #szenenbild:aus #stelle:held>30,9 #fahrzeug:morgenzug>ankunft>aus:mamaZug
 It's gotten thicker. #sprecher:erzaehler #gehe:mamaZug>held
 Port Delacroix says hello. They're roofing the music house, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
 And after that: Summit City. Grandmaster Ward. #sprecher:mutter #stimmung:laechelt
@@ -360,7 +363,7 @@ In March, you and Lily draw a chalk board on the park path. The lanterns come on
 At Easter, Big Joe hides eggs in Grandma Ruth's garden, one in an empty chess box. Grandma Ruth laughs until she has to sit down. #sprecher:erzaehler #szenenbild:brueckeOsternJoe #uhr:11+30
 On the last day of school, Juno holds up her bus ticket: summer vacation, Desert Springs. You hold your report card next to it. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:12+29
 In June the long-distance bus brings you back to Desert Springs. Mom is already there. #sprecher:erzaehler #szenenbild:aus #uhr:abend+1
-Dot's still filling up her car. She'll honk when it's time to go. #sprecher:mutter #stimmung:laechelt
+Dot's still filling up the car, then she'll bring it over. She'll honk when she's here. #sprecher:mutter #stimmung:laechelt
 -> END
 
 === highway ===
@@ -396,7 +399,7 @@ Dot's car waits by the highway: a little turquoise hatchback, its paint bleached
 Juno came in on the morning bus from Maple Falls. Summer break. She's already sitting in the back of Dot's car, the journal on her knees. #sprecher:erzaehler
 She gave you a page in it, empty, with a glitter frame: For what's still to come. #sprecher:erzaehler
 At the end of the main street the highway begins. Mom jingles the car key. #sprecher:erzaehler
-Dot's lending us her car. Three weeks of vacation, the three of us, and we'll see more than from the train. #sprecher:mutter #stimmung:laechelt #schwenk:held
+Dot brought us her car, and she's staying here. Three weeks of vacation, the three of us, and we'll see more than from the train. #sprecher:mutter #stimmung:laechelt #schwenk:held
 A carriage without horses. In my day you took the stagecoach, and it didn't always take you. #sprecher:ambrose #stimmung:lacht
 Mama takes the wheel, Juno the back seat, you beside her. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
 * [Drive on]

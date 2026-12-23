@@ -5,6 +5,8 @@
  * Formen:
  * - `#fahrzeug:ROUTE>ankunft`: Ein Fahrzeug fährt bis zum Halt der Route und bleibt dort stehen.
  * - `#fahrzeug:ROUTE>ankunft>aus:mutter,juno`: Danach steigen die Genannten an der Tür aus.
+ * - `#fahrzeug:ROUTE>ankunft>aus:victorBus>zu:50,24`: Sie gehen danach auf dieses Feld statt zum
+ *   Helden (Ghost Town, 23.12.2026: vom Bus zum Grab und gleich zurück, 25 Felder hin).
  * - `#fahrzeug:ROUTE>ankunft>abbrechbar`: Die Fahrt hat der Spieler selbst gewählt (Fernbus,
  *   Fahrplan); solange das Fahrzeug kommt, bietet der Dialog „Abbrechen“ (Befund S2, 15.12.2026:
  *   bei Story-Ankünften brach gewohntes Tippen das Gespräch ab).
@@ -25,12 +27,15 @@ export interface Fahrzeugauftrag {
   readonly art: "ankunft" | "abfahrt";
   /** Ankunft: wer aussteigt; Abfahrt: wer einsteigt (in dieser Reihenfolge). */
   readonly personen: readonly string[];
+  /** Ankunft: Feld, auf das die Ausgestiegenen gehen (`>zu:x,y`); ohne Angabe zum Helden. */
+  readonly zu?: Feld;
   /** Nur selbst gewählte Ankünfte (`>abbrechbar`) dürfen abgebrochen werden. */
   readonly abbrechbar?: boolean;
 }
 
 const PFEIL = ">";
 const AUS = "aus:";
+const ZU = /^zu:(\d+),\s*(\d+)$/;
 const ABBRECHBAR = "abbrechbar";
 
 /** Namen aus „a,b,c“ (Leerzeichen und leere Teile fallen weg). */
@@ -51,9 +56,14 @@ export function fahrzeugauftrag(wert: string | undefined): Fahrzeugauftrag | nul
   if (art === "ankunft") {
     const aus = rest.find((t) => t.startsWith(AUS));
     const personen = aus ? namen(aus.slice(AUS.length)) : [];
-    return rest.includes(ABBRECHBAR)
-      ? { route, art, personen, abbrechbar: true }
-      : { route, art, personen };
+    const zu = rest.map((t) => ZU.exec(t)).find(Boolean);
+    return {
+      route,
+      art,
+      personen,
+      ...(zu ? { zu: { x: Number(zu[1]), y: Number(zu[2]) } } : {}),
+      ...(rest.includes(ABBRECHBAR) ? { abbrechbar: true } : {}),
+    };
   }
   const [name, liste] = art.split(":");
   if (name !== "abfahrt") return null;

@@ -281,7 +281,10 @@ Am zweiten Morgen stehst du wieder am Bahnhof. Bald kommt der Morgenzug. #sprech
 // Kapitel 46, Schluss: Mama holt {held} ab; Mamas Thema, Schluss auf dem Endspielmotiv.
 // Spieltest Akt 3 (Bündel A): Mama kommt nach der Nacht am Becken mit dem Morgenzug.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 35): Bild noch nachtdunkel, kein Zug am Bahnsteig.
-Der Morgenzug pfeift. Mama kommt aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #fahrzeug:morgenzug>ankunft>aus:mamaZug
+// Befund Probelauf Akt 3 (23.12.2026): Das Ereignis beginnt, wo {held} gerade steht (Zeitbrücke); der Zug
+// hielt außer Sicht, und Mama lief durch die Stadt. Jetzt steht {held} beim Einfahren am Bahnsteig.
+Der Morgenzug pfeift. Du läufst zum Bahnsteig. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #szenenbild:zugWueste
+Mama kommt aus Port Delacroix. Sonnenbrand auf der Nase, das blaue Heft unter dem Arm. #sprecher:erzaehler #szenenbild:aus #stelle:held>30,9 #fahrzeug:morgenzug>ankunft>aus:mamaZug
 Es ist dicker geworden. #sprecher:erzaehler #gehe:mamaZug>held
 Port Delacroix lässt grüßen. Am Musikhaus decken sie das Dach, und Miss Odile sagt, das Schild hängst du auf. #sprecher:mutter #stimmung:froh
 Und danach: Summit City. Großmeisterin Ward. #sprecher:mutter #stimmung:laechelt
@@ -367,7 +370,7 @@ Im März malt ihr ein Brett aus Kreide auf den Parkweg, Lily und du. Die Laterne
 Zu Ostern versteckt Big Joe Eier in Oma Ruths Garten, eins in einem leeren Schachkasten. Oma Ruth lacht, bis sie sich setzen muss. #sprecher:erzaehler #szenenbild:brueckeOsternJoe #uhr:11+30
 Am letzten Schultag hält Juno ihre Busfahrkarte hoch: Sommerferien, Desert Springs. Du hältst dein Zeugnis daneben. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:12+29
 Im Juni bringt dich der Fernbus zurück nach Desert Springs. Mama ist schon da. #sprecher:erzaehler #szenenbild:aus #uhr:abend+1
-Dot tankt noch ihr Auto voll. Sie hupt, wenn es losgeht. #sprecher:mutter #stimmung:laechelt
+Dot tankt noch das Auto voll und bringt es her. Sie hupt, wenn sie da ist. #sprecher:mutter #stimmung:laechelt
 -> END
 
 === highway ===
@@ -403,7 +406,7 @@ Dots Auto steht am Highway: ein kleiner türkisfarbener Wagen, die Farbe von der
 Juno ist am Morgen mit dem Bus aus Maple Falls gekommen. Sommerferien. Sie sitzt schon hinten in Dots Auto, das Tagebuch auf den Knien. #sprecher:erzaehler
 Sie hat dir eine Seite darin geschenkt, leer, mit einem Rahmen aus Glitzer: Für das, was noch kommt. #sprecher:erzaehler
 Am Ende der Hauptstraße beginnt der Highway. Mama klimpert mit dem Autoschlüssel. #sprecher:erzaehler
-Dot leiht uns ihr Auto. Drei Wochen Urlaub, wir drei, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt #schwenk:held
+Dot hat uns ihr Auto gebracht und bleibt hier. Drei Wochen Urlaub, wir drei, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt #schwenk:held
 Eine Kutsche ohne Pferde. Zu meiner Zeit nahm man die Postkutsche, und die nahm einen nicht immer mit. #sprecher:ambrose #stimmung:lacht
 Mama setzt sich ans Steuer, Juno nach hinten, du daneben. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
 * [Weiterfahren]

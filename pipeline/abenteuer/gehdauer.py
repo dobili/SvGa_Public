@@ -30,6 +30,9 @@ Nachwirkung (seit 23.12.2026, Probelauf Akt 2): Eine Figur bleibt nach einem Ges
 es sie hingestellt hat. Ein dritter Durchgang geht ihren Dialog auch von diesen Feldern aus ab
 (_nachwirkung).
 
+Aussteigen (seit 23.12.2026, Probelauf Akt 3): ``#fahrzeug:ROUTE>ankunft>aus:X`` führt X danach vom Halt
+der Route (Szenenfeld ``verkehr``) zum Helden; auch dieser Weg zählt, dazu EINFAHRT_MS für die Anfahrt.
+
 Seit dem Vorschlag des Autors (3.12.2026) begleitet die Kamera eine Figur, auf die „Weiter“ wartet
 (begleitkamera.ts); man sieht, dass noch etwas läuft. Deshalb ist Warten bis zwölf Sekunden
 erträglich: Die Zeile sperrt so lange wie ihr längster Weg, Befund ab GRENZE_MS (12 s), Hinweis ab
@@ -49,6 +52,7 @@ import re
 import sys
 from collections import deque
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 from pipeline.abenteuer import sichtbarkeit as sicht
@@ -71,6 +75,9 @@ GRENZE_MS = 12000
 HINWEIS_MS = 8000
 # Mit --alle zeigt die Liste auch Wege ab dieser Dauer (zur Übersicht).
 UEBERSICHT_MS = 5000
+# Einfahrt eines Fahrzeugs der Geschichte bis zum Halt (fahrzeugregie.ts, gemessen am Morgenzug: 4 s).
+EINFAHRT_MS = 4000
+AUSSTEIGEN = re.compile(r"(\w+)>ankunft>aus:([\w,]+)(?:>zu:(\d+),(\d+))?")
 
 # Start einer Partie, Runde oder eines Simultans in einer Ink-Zeile.
 START = re.compile(r'beginne(?:Partie|Aufgaben|Simultan)\("([^"]+)"\)')
@@ -144,10 +151,43 @@ def _ms_je_feld(wer: str, zusatz: list[str]) -> float:
     return RENN_MS_JE_FELD if "rennt" in zusatz else FIGUR_MS_JE_FELD
 
 
+@lru_cache(maxsize=1)
+def haltepunkte(daten: Path = DATEN) -> dict[tuple[str, str], Feld]:
+    """(Karte, Route) → Halt aus dem Szenenfeld ``verkehr``, erste Fassung mit dieser Route zuerst."""
+    punkte: dict[tuple[str, str], Feld] = {}
+    for ort in lade_orte(daten):
+        for karte in ort["karten"]:
+            for datei in [karte.get("datei"), *(karte.get("zustaende") or {}).values()]:
+                pfad = daten / "szenen" / Path(datei or "").name
+                if not datei or not pfad.exists():
+                    continue
+                for r in json.loads(pfad.read_text(encoding="utf-8")).get("verkehr") or []:
+                    if r.get("halt"):
+                        x, y = r["halt"][:2]
+                        punkte.setdefault((karte["kennung"], r["name"]), (round(x), round(y)))
+    return punkte
+
+
+def aussteigewege(lauf: sicht.Lauf, stand: sicht.Stand, wert: str):
+    """Wie wege_der_zeile für ``#fahrzeug:ROUTE>ankunft>aus:…``: vom Halt zum Helden (oder ``>zu:x,y``)."""
+    treffer = AUSSTEIGEN.fullmatch(wert)
+    halt = haltepunkte().get((lauf.karte.kennung, treffer[1])) if treffer else None
+    if halt is None or "held" in treffer[2].split(","):
+        return []
+    ziel = frozenset({(int(treffer[3]), int(treffer[4]))} if treffer[3] else stand.held)
+    felder = weglaenge(lauf.karte, frozenset({halt}), ziel)
+    ms = EINFAHRT_MS + round(felder * FIGUR_MS_JE_FELD * UMWEGFAKTOR)
+    return [(wer, "held", felder, ms) for wer in treffer[2].split(",")]
+
+
 def wege_der_zeile(lauf: sicht.Lauf, stand: sicht.Stand, tags: list[tuple[str, str]]):
     """(wer, Ziel, Felder, ms) für jeden wartenden Weg einer Zeile (``#gehe`` ohne ``nebenbei``)."""
     ergebnis = []
+    # Der Held steht nach ``#stelle`` derselben Zeile schon dort, bevor das Fahrzeug einfährt.
+    danach = sicht._bewege(lauf, stand, [t for t in tags if t[0] == "stelle"])
     for name, wert in tags:
+        if name == "fahrzeug":
+            ergebnis += aussteigewege(lauf, danach, wert)
         if name != "gehe":
             continue
         for teil in wert.split(";"):

@@ -62,6 +62,11 @@ Hier ist die Tafel. #sprecher:imogen #stimmung:nachdenklich
     -> END
 
 === tafel_geloest ===
+// Probelauf Akt 3 (23.12.2026): Danach sagte sie noch immer, sie schraube das Geländer gleich an.
+{lockportSteg:
+    Das Geländer sitzt, der Steg ist offen. Geh ruhig hinüber. #sprecher:imogen #stimmung:laechelt
+    -> END
+}
 ~ lockportSteg = true
 Zwei Ziele mit einem Zug. Das Geländer schraube ich gleich wieder an, dann ist der Steg offen. #sprecher:imogen #stimmung:nachdenklich
 -> END

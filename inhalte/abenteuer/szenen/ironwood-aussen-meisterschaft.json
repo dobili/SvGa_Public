@@ -526,7 +526,18 @@
       "moebel": "mf9Absperrbock",
       "feld": [76, 56],
       "id": "torSteinbruch",
-      "massstab": 0.75
+      "massstab": 0.75,
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "######..",
+        "######..",
+        "######..",
+        "........",
+        "........"
+      ],
+      "maske_fein_grund": "Beide Beine und der Balken sperren, der Held lief durch das rechte Bein (Durchsicht der Kartenausnahmen 23.12.2026)"
     },
     {
       "moebel": "iw8Werkstatt",

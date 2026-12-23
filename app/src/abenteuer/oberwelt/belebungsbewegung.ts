@@ -14,6 +14,7 @@ import { RUHENDE_SCHEU, fliehtInRuhe, type Tierangabe } from "./scheutiere";
 import { auffliegen, fliegtAuf, type Flug } from "./auffliegen";
 import { versperrt, VERSCHEUCH_TEMPO } from "./tierweg";
 import { fortGeht, pauseNachAnkunft, umkehrziel, wegziel, type Wegstand } from "./laufweg";
+import { GEGEN } from "./gegenrichtung";
 import { FUSSFLAECHE, KOERPER_BREITE, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
 
 /** Zustand eines bewegten Statisten oder Tiers; Kachelkoordinaten, die Mitte ist ganzzahlig. */
@@ -41,6 +42,8 @@ export interface Bewegung extends Flug, Wegstand {
   verscheucht?: boolean;
   /** Sekunden, die ein eingeklemmtes Tier den Helden noch durchlässt (Sperre aus, tierweg.ts). */
   durchlass?: number;
+  /** Ein großes Tier wich zuletzt geradeaus aus und lief vor dem Helden her (tierweg.ts, scheuche). */
+  liefVorher?: boolean;
 }
 
 /** Was ein Schritt von der Welt wissen muss. */
@@ -192,14 +195,6 @@ export function heldImWeg(b: Bewegung, u: Pick<Umgebung, "held">): boolean {
   return !sperreAn(u.held, b.x, b.y, gestreckt);
 }
 
-/** Die Gegenrichtung: Wer den Helden anschaut, blickt ihm entgegen. */
-const GEGEN: Readonly<Record<Richtung, Richtung>> = {
-  oben: "unten",
-  unten: "oben",
-  links: "rechts",
-  rechts: "links",
-};
-
 /** So lange bleibt ein angesprochener Statist höchstens stehen (s); danach geht er doch weiter. */
 const ZUHOEREN_HOECHSTENS = 60;
 
@@ -234,13 +229,17 @@ function hoertZu(b: Bewegung, v: Belebung, dt: number, u: Umgebung): boolean {
   return b.hoertZu < ZUHOEREN_HOECHSTENS;
 }
 
+// Ein so kleiner Rest dreht niemanden um: Ein Pferd auf 23,98 glich erst nach rechts aus, blickte so
+// zum Helden, hielt das Feld für besetzt und stand 2,5 Sekunden im Weg (Herdenprobe 22.12.2026).
+const KORREKTUR = 0.1;
+
 /** Rückt auf das Ziel zu, erst waagerecht, dann senkrecht; true, wenn es angekommen ist. */
 function geheZu(b: Bewegung, ziel: Feld, weite: number): boolean {
   const achse = Math.abs(ziel.x - b.x) > ANGEKOMMEN ? "x" : "y";
   const rest = ziel[achse] - b[achse];
   const schritt = Math.sign(rest) * Math.min(Math.abs(rest), weite);
   b[achse] += schritt;
-  if (schritt !== 0) {
+  if (Math.abs(rest) > KORREKTUR) {
     if (achse === "x") b.richtung = schritt > 0 ? "rechts" : "links";
     else b.richtung = schritt > 0 ? "unten" : "oben";
   }

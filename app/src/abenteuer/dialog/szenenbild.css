@@ -26,7 +26,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Hochkant ist nur ein Drittel der Breite zu sehen; --bildmitte setzt BILDMITTE (szenenbild.ts). */
+  /* Hochkant ist nur ein Drittel der Breite zu sehen; --bildmitte setzt bildmitte.ts. */
   object-position: var(--bildmitte, 50%) 40%;
   image-rendering: pixelated;
   animation: abenteuer-szenenbild-ein 0.8s ease-out both;

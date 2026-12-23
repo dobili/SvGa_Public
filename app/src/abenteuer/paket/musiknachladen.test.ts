@@ -113,7 +113,30 @@ describe("Abenteuerpaket: Musik beim Abspielen laden", () => {
     expect(await ladeAktton(1)).toBe(true);
     expect(abrufe).toEqual([`${BASIS}klang/fluss.m4a`]);
   });
+
+  it("lädt im Hintergrund nur die Fassung der gewählten Figur", async () => {
+    nachbau.speicher
+      .get("abenteuer-1")
+      ?.set(`${BASIS}paket.json`, JSON.stringify(MIT_HELDENBILDERN));
+    const { ladeAktton } = await import("./aktton");
+    expect(await ladeAktton(1, undefined, "heldin-0")).toBe(true);
+    expect(abrufe).toEqual([`${BASIS}bilder/zeugnis.heldin.webp`]);
+  });
 });
+
+/** Ein Szenenbild als Grundbild, Held und Heldin (23.12.2026). */
+const MIT_HELDENBILDERN: Paketverzeichnis = {
+  ...VERZEICHNIS,
+  dateien: ["", ".held", ".heldin"].map((fassung) => ({
+    pfad: `bilder/zeugnis${fassung}.webp`,
+    bytes: INHALT.length,
+    sha256: sha(INHALT),
+    gruppe: "grafik",
+    staffel: 1,
+    hintergrund: true,
+    ...(fassung === "" ? { ersetzt: true } : {}),
+  })),
+};
 
 /** Dasselbe Verzeichnis mit Opus-Fassungen neben den AAC-Dateien (RO41, 26.11.2026). */
 const MIT_OPUS: Paketverzeichnis = {

@@ -11,6 +11,7 @@
 import { Oberwelt } from "../oberwelt/Oberwelt";
 import { abenteuerErweiterung } from "../anbindung/Kartenleiste";
 import type { Abenteuermodul, Appdienste } from "../schnittstelle/modul";
+import { verbindeHeldwahl } from "../regeln/heldfigur";
 import { rivalformen, rivalinGewaehlt, rivalinJetzt, verbindeRivalwahl } from "../regeln/rivalform";
 import { spielsprache, verbindeTextformen } from "../texte/texte";
 
@@ -27,6 +28,8 @@ export const modul: Abenteuermodul = {
     dienste = neue;
     // Spieltexte mit {rivale}, {rv_er} … folgen der Wahl im Spielstand (regeln/rivalform.ts).
     verbindeRivalwahl(() => rivalinGewaehlt(neue.liesStand()?.dialogvariablen ?? {}));
+    // Szenenbilder zeigen die gewählte Figur (dialog/bildsprache.ts).
+    verbindeHeldwahl(() => neue.liesStand()?.held.figur ?? null);
     verbindeTextformen(() => rivalformen(rivalinJetzt(), spielsprache()));
   },
   Oberwelt,

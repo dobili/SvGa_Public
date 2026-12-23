@@ -66,14 +66,7 @@ _ZWEI_WESTEN = (
     "aber nie zwei gleiche nebeneinander. Mehr Bilder braucht es nicht (Auftrag Mappe 20)."
 )
 GEPRUEFT: dict[tuple[str, str], str] = {
-    ("erinnerung-london-kaffeehaus", "gastAmFenstertisch"): _NUR_DREI_HISTORISCHE,
-    ("erinnerung-london-kaffeehaus", "kieseritzky"): _NUR_DREI_HISTORISCHE,
     ("erinnerung-london-kaffeehaus", "zeitungsleserBank"): _NUR_DREI_HISTORISCHE,
-    ("erinnerung-london-kaffeehaus", "zuschauer"): (
-        "Seit Befund B10 (18.12.2026) ist das Bild „zeitungsleser“ kein Statistenbild mehr: Der "
-        "Zeitungsleser sitzt als eigene Figur in genau diesem Raum. Für London 1851 bleiben drei "
-        "Bilder für sechs Statisten; zwei stehende Zuschauer teilen sich statist.hist."
-    ),
     ("weg-crossroads-pinewood-riesenbaeume", "weissesKind3"): _ZWEI_WESTEN,
     ("weg-crossroads-pinewood-riesenbaeume", "weissesKind4"): _ZWEI_WESTEN,
     ("weg-crossroads-pinewood-riesenbaeume", "schwarzesKind3"): _ZWEI_WESTEN,

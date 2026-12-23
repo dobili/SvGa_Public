@@ -48,15 +48,11 @@ BLICKFAENGER = {
 }
 # (Szenen- oder Ortsanfang, Möbel) → Grund.
 AUSNAHMEN: dict[tuple[str, str], str] = {
-    ("weg-silicon-delacroix-faehre", "mf9Rundtisch"): "Bordrestaurant der Fähre: gleiche Tische gehören dazu",
     ("cedar-creek-waschsalon", "cc4Waschmaschine"): "Waschsalon: eine Reihe gleicher Maschinen ist der Ort",
     ("ironwood-", "mf2Spind"): "Spindreihe in Umkleide und Kantine: gleiche Spinde wie im echten Werk",
     ("lockport-gasthaus", "ld8Kegelbande"): "Bande der Kegelbahn aus gleichen Stücken (Reihenteil)",
     ("silicon-bay-akademie", "sb8Glaswand"): "Glaswand aus gleichen Stücken (Reihenteil)",
-    ("capital-arena-halle", "ca7Brett"): "Turniersaal: gleiche Bretter auf den Tischen sind gewollt",
-    ("weg-riverton-ironwood-1", "iw5Schornstein"): "zwei gleiche Schlote einer Fabrik nebeneinander",
     ("weg-silicon-delacroix-deich", "sd6Sandsack"): "Sandsackwall am Deich aus gleichen Säcken (Reihenteil)",
-    ("riverton-aussen", "rv5Reihenhaus"): "Reihenhaus: zwei gleiche Häuser Wand an Wand sind die Bauform",
     ("riverton-aussen-nachspiel", "rv5Brett"): "Nachspiel: fünf Tische mit Brett erzählen die Geschichte",
     ("summit-city-aussen", "sc7Seil"): "Seil der Seilbahn aus gleichen Stücken bis zum Bildrand (Reihenteil)",
     ("ironwood-kantine-logo", "iw18StuehleHochgestellt"): (

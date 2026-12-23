@@ -210,7 +210,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
   const [listeZuerst, setzeListeZuerst] = useState(false);
   // Musik und Geräusche des Abenteuers (ton/): Einstellungen anwenden, beim Verlassen ausblenden.
   useAbenteuerton();
-  useAktton(stand?.handlung.akt ?? 1); // Ton des Akts im Hintergrund (paket/aktton.ts)
+  useAktton(stand?.handlung.akt ?? 1, stand?.held.figur ?? null); // Ton des Akts im Hintergrund (paket/aktton.ts)
   useEffect(() => {
     if (startbild) startbildGelaufen = true;
   }, [startbild]);

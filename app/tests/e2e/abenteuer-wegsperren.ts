@@ -156,7 +156,8 @@ export const SPERREN = {
     schritt: -1,
     unten: "testteamImani",
     anlauf: 5,
-    voraussetzung: { einladungGesehen: true },
+    // Mamas Weihnachtsanruf schon gehört: Er klingelt sonst nach einer Minute freiem Spiel.
+    voraussetzung: { einladungGesehen: true, weihnachtenGesehen: true },
     stamm: "testteamBruecke",
     erste: "Am Brückenkopf",
     angebot: "Zwölf Züge gegen Imani",

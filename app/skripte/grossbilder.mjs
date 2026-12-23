@@ -42,3 +42,14 @@ export async function alsGrossbild(bytes, name) {
     .webp({ lossless: true })
     .toBuffer();
 }
+
+/**
+ * Ob es zu einem Bild beide Heldenfassungen gibt (Feld `ersetzt` im Verzeichnis: Dann lädt vorab nur
+ * die Fassung der gewählten Figur). Eingabe: Dateiname und alle WebP des Ordners. Beispiel:
+ * „bus.webp“ mit „bus.held.webp“ und „bus.heldin.webp“ → true; „bus.en.webp“ braucht
+ * „bus.held.en.webp“ und „bus.heldin.en.webp“; eine Heldenfassung selbst → false.
+ */
+export function mitHeldenfassung(name, namen) {
+  const [grund, ...rest] = name.split(".");
+  return ["held", "heldin"].every((held) => namen.includes([grund, held, ...rest].join(".")));
+}

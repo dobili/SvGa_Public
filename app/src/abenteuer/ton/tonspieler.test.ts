@@ -3,8 +3,9 @@
  * Anhebung leiser Geräusche (musik/einmal.json, klang/pegel.json), Ausblenden der Titelmusik in
  * 1 s statt 2 s (28.11.2026).
  */
-import { describe, expect, it } from "vitest";
-import { Tonspieler, type Laden } from "./tonspieler";
+import { describe, expect, it, vi } from "vitest";
+import { Tonspieler } from "./tonspieler";
+import type { Laden } from "./tonvorrat";
 
 /** Ein Knoten, der nur mitschreibt, womit er verbunden wird. */
 class Knoten {
@@ -90,6 +91,42 @@ describe("Tonspieler", () => {
     await spieler.spieleSchleife("musik", "ambrose.walzer");
     await spieler.spieleSchleife("musik", "ambrose.walzer");
     expect(quellen.map((q) => q.loop)).toEqual([true, false]);
+  });
+
+  it("scheitert das Laden einmal, spielt derselbe Wunsch später doch (Befund 23.12.2026)", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { ctx, quellen } = nachbau();
+    let netz = false;
+    const wackelig: Laden = async (pfad) => {
+      if (!netz) throw new Error("abgebrochen");
+      return pfad.endsWith(".m4a") ? new ArrayBuffer(1) : null;
+    };
+    const spieler = new Tonspieler(ctx, wackelig);
+    await spieler.spieleSchleife("musik", "riverton").catch(() => undefined);
+    expect(quellen).toHaveLength(0);
+    netz = true;
+    vi.advanceTimersByTime(3000);
+    await spieler.spieleSchleife("musik", "riverton").catch(() => undefined);
+    expect(quellen.filter((q) => q.gestartet)).toHaveLength(1);
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it("misst den Ausgang der Musik bezogen auf die Lautstärke des Reglers (Wächter)", () => {
+    const { ctx } = nachbau();
+    const regler: Regler[] = [];
+    const messer = Object.assign(new Knoten("messer"), {
+      fftSize: 2,
+      getFloatTimeDomainData: (werte: Float32Array) => werte.set([0.01, -0.02]),
+    });
+    Object.assign(ctx, {
+      createGain: () => regler[regler.push(new Regler()) - 1],
+      createAnalyser: () => messer,
+    });
+    const spieler = new Tonspieler(ctx, lade);
+    for (const r of regler) if (r.gain.value === 1) r.gain.value = 0.05;
+    expect(spieler.musikzustand("riverton").spitze).toBeCloseTo(0.4);
   });
 
   it("hebt leise Geräusche über die Anhebung an, andere direkt", async () => {

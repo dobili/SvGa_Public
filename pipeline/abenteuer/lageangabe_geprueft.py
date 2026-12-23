@@ -51,14 +51,14 @@ GEPRUEFT: dict[str, str] = {
     "haltestelle:kettering:cedar-creek-aussen.kettering_c": (
         "An der Haltestelle hängt der neue Fahrplan, nicht Mr. Kettering; er steht am Ufer und erzählt davon."
     ),
-    "haltestelle:victor:ironwood-aussen.victor": (
-        "Rückblick: {rivale} ist schon fort, an der Bushaltestelle liegen nur Schneeflocken auf der Bank."
-    ),
     "treppe:gideon:erinnerung-siedlung.letzter_brief": (
         "Erinnerung an Geräusche: Stiefel auf der Treppe draußen, Gideon sitzt in der Hütte."
     ),
-    "treppe:mamaBus:ironwood-aussen.bus_silicon_bay_abfahrt": (
-        "Ausblick auf den Dezember: Die Treppe vor der Schule liegt in Maple Falls, nicht an der Haltestelle."
+    "treppe:mamaBus:ironwood-aussen.dezember_treppe": (
+        "Unter dem Szenenbild (brueckeDezemberTreppe): Die Treppe vor der Schule liegt in Maple Falls."
+    ),
+    "treppe:mutter:maple-falls-wohnzimmer.dezember_treppe": (
+        "Unter dem Szenenbild (brueckeDezemberTreppe): Die Treppe vor der Schule, nicht das Wohnzimmer."
     ),
     "treppe:slick:riverton-pavillon.slick_alltag": (
         "Erzählt, wo Slick gerade ist (unten an der Steinbrücke), während man im Pavillon steht."
@@ -84,9 +84,6 @@ GEPRUEFT: dict[str, str] = {
     "bild:dash:silicon-bay-aussen.dash_erstes_treffen": KLEIN + " (Burrito)",
     "bild:earl:weg-desert-summit.earl_k": KLEIN + " (Glasrohr, das er gerade dreht)",
     "bild:remy:port-delacroix-turnhalle.odile_hand": "Das Bild zeigt Remy mit dem Instrument in der Hand.",
-    "bank:victor:ironwood-aussen.victor": (
-        "Rückblick: „wo {rivale} saß“; die Bank ist leer, {rivale} ist fort."
-    ),
     "bild:haraldsen:summit-city-huette.haraldsen_reihe": KLEIN + " (Turmfigur, Fassung „angesprochen“)",
     "sitzt:turnierleiterin:capital-arena-halle.runde3_vorher": (
         "„Sie sitzt schon da“ meint Nova (eigener Eintrag), nicht die Turnierleiterin."

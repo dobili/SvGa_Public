@@ -82,3 +82,23 @@ def test_rueckweg_nach_partie_zaehlt(monkeypatch):
     wege = [f for f in alle_wege() if f.knoten == "runde3_vorher" and f.wer == "held"]
     assert wege and max(f.ms for f in wege) >= gehdauer.UEBERSICHT_MS
     assert any("nach capitalArena.runde" in f.einstieg for f in wege)
+
+
+def test_figur_steht_noch_wo_ein_gespraech_sie_liess(monkeypatch):
+    """Stahlbrücke Ironwood (Probelauf Akt 2, 23.12.2026): Nach dem Kauf stand {rivale} am Werkstor;
+    führte der Dialog dort wieder zur Brücke, rannte der Held gut 60 Felder."""
+    from pipeline.abenteuer.inkfluss import lies
+
+    echt = gehdauer._fluss
+
+    def wie_vorher(daten, datei):
+        if datei != "ironwood-aussen":
+            return echt(daten, datei)
+        text = (INK / f"{datei}.ink").read_text(encoding="utf-8")
+        text = text.replace(
+            "- not einladungVerabredet: -> einladung_verabreden", "- nadelIronwood > 0: -> einladung"
+        )
+        return lies(text)
+
+    monkeypatch.setattr(gehdauer, "_fluss", wie_vorher)
+    assert ("einladung", "held") in {(f.knoten, f.wer) for f in befunde()}

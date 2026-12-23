@@ -454,7 +454,7 @@ Aber du spielst allein. #sprecher:remy #stimmung:nachdenklich
 Tut mir leid. Die mit dem Glas haben uns Bildschirme gebracht, als wir Decken gebraucht haben. #sprecher:remy #stimmung:nachdenklich
 * [„Du hattest nicht ganz unrecht. Den Zug fand ich nicht.“]
 - Remy sieht dich lange an. Dann nimmt er die Trompete aus dem Kasten und spielt das Schnelle. #sprecher:erzaehler #musik:odile.tanz
-Die ganze Halle klatscht im Takt. Lou zieht einen Mann aus dem Notzelt zum Tanzen auf die Mitte. #sprecher:erzaehler
+Die ganze Halle klatscht im Takt. Lou zieht einen Mann aus dem Notzelt zum Tanzen auf die Mitte. #sprecher:erzaehler #gehe:lou>9,9>nebenbei
 Miss Odile drückt dir eine Karte in die Hand: ein kleiner Engel mit einem Schild. #sprecher:erzaehler #gehe:odile>held
 Damit du nicht wieder etwas verlierst, was dir wichtig ist. #sprecher:odile #stimmung:laechelt
 ~ gibKarte("schutzengel")

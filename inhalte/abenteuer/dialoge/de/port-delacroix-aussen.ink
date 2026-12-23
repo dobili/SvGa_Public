@@ -111,7 +111,7 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
     Am Fahrplan: Wüstenzug nach Westen, Halt am Canyon. Der Zug wartet schon. Hinter den Bergen liegt Desert Springs. #sprecher:erzaehler
     Der Zug fährt durch die Nacht. #sprecher:erzaehler #uhr:nacht
-    Dann rattert er stundenlang durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag+1
+    Dann rattert er stundenlang durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
 - else:
     Am Fahrplan steht der Wüstenzug nach Westen, Halt am Canyon. Erst willst du hier noch etwas zu Ende bringen. #sprecher:erzaehler
 }

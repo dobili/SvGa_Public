@@ -452,7 +452,7 @@ But you play alone. #sprecher:remy #stimmung:nachdenklich
 I'm sorry. The glass people brought us screens when we needed blankets. #sprecher:remy #stimmung:nachdenklich
 * [“You weren't entirely wrong. I didn't find that move.”]
 - Remy looks at you for a long time. Then he takes the trumpet out of its case and plays the fast part. #sprecher:erzaehler #musik:odile.tanz
-The whole gym claps along. Lou pulls a man from the relief tent into the middle to dance. #sprecher:erzaehler
+The whole gym claps along. Lou pulls a man from the relief tent into the middle to dance. #sprecher:erzaehler #gehe:lou>9,9>nebenbei
 Miss Odile presses a card into your hand: a little angel with a shield. #sprecher:erzaehler #gehe:odile>held
 So you don't lose something important to you again. #sprecher:odile #stimmung:laechelt
 ~ gibKarte("schutzengel")

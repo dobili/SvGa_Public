@@ -74,8 +74,8 @@ VAR arenaGesehen = false
 {not esIstStillGesagt: -> es_ist_still ->}
 ~ ankunftCampGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 31): Zelte stehen in einer Reihe; See, Steg und Boot im zweiten Satz mit eigenem Schwenk, keine Kanus kieloben.
-You sleep one night under the giant trees. #sprecher:erzaehler #uhr:nacht
-The camp lies among the trees. Tents in a row, log cabins, the fire pit in the middle. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag+1
+You sleep one night under the giant trees. #sprecher:erzaehler #uhr:nacht #szenenbild:sternenhimmel
+The camp lies among the trees. Tents in a row, log cabins, the fire pit in the middle. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag+1 #szenenbild:aus
 Down below lies the lake, with docks and a boat. #sprecher:erzaehler #schwenk:pw7Bootssteg3
 A sign made from half a tree trunk: “Pinewood Camp. Chess, Swimming, Sleeping. In that order.” #sprecher:erzaehler #bild:schild_camp
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 32): im Bild sind nur wenige Kinder.

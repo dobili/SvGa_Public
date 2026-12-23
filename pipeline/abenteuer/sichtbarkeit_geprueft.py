@@ -25,6 +25,64 @@ NACH_PARTIE_MONTAG = (
     "steht dann bei Slick in der Mitte des Pavillons"
 )
 GEPRUEFT: dict[str, str] = {
+    # Seit 23.12.2026 liest die Prüfung auch spätere Sätze und Aufzählungen (sichtbarkeit_namen.py).
+    "ausser_sicht:dex:pinewood-camp-aussen.tandem_angebot@pinewoodCamp.aussen": (
+        "Nur nachts: Dex und Mae schlafen im Zelt und sind nicht am Feuer (Tagesablauf)."
+    ),
+    "ausser_sicht_quer:dex:pinewood-camp-aussen.tandem_angebot@pinewoodCamp.aussen": (
+        "Nur nachts: Dex und Mae schlafen im Zelt und sind nicht am Feuer (Tagesablauf)."
+    ),
+    "ausser_sicht:lou:port-delacroix-turnhalle.simultan_runde@portDelacroix.turnhalle": (
+        "Lou sitzt seit simultan_aufbau am linken Tisch (#stelle:lou>3,10); die Kamera zeigt diesen Tisch."
+    ),
+    "ausser_sicht_quer:lou:port-delacroix-turnhalle.simultan_runde@portDelacroix.turnhalle": (
+        "Lou sitzt seit simultan_aufbau am linken Tisch (#stelle:lou>3,10); die Kamera zeigt diesen Tisch."
+    ),
+    "ausser_sicht_quer:lou:port-delacroix-turnhalle.simultan_runde@portDelacroix.musikhaus": (
+        "Lou sitzt seit simultan_aufbau am linken Tisch; das Simultan läuft nur in der Turnhalle."
+    ),
+    "ausser_sicht:bigJoe:ironwood-kantine.mama@ironwood.kantine": (
+        "Eine Gewohnheit von Big Joe, keine Handlung im Bild."
+    ),
+    "ausser_sicht_quer:bigJoe:ironwood-kantine.mama@ironwood.kantine": (
+        "Eine Gewohnheit von Big Joe, keine Handlung im Bild."
+    ),
+    "ausser_sicht:hank:ironwood-kantine.stahlbrett@ironwood.kantine": (
+        "Rückblick: Hank und Priya haben das Brett schon hinausgetragen."
+    ),
+    "ausser_sicht_quer:hank:ironwood-kantine.stahlbrett@ironwood.kantine": (
+        "Rückblick: Hank und Priya haben das Brett schon hinausgetragen."
+    ),
+    "ausser_sicht:priya:ironwood-kantine.stahlbrett@ironwood.kantine": (
+        "Rückblick: Hank und Priya haben das Brett schon hinausgetragen."
+    ),
+    "ausser_sicht_quer:priya:ironwood-kantine.stahlbrett@ironwood.kantine": (
+        "Rückblick: Hank und Priya haben das Brett schon hinausgetragen."
+    ),
+    "ausser_sicht_quer:priya:ironwood-kantine.mama_ankunft@ironwood.kantine": (
+        "Die Kamera steht bei Hank; hoch ist Priya mit im Bild, quer steht sie knapp darüber."
+    ),
+    "ausser_sicht:abernathy:maple-falls-park.parkbank@mapleFalls.park": (
+        "Sagt, warum die Bank leer ist; Mr. Abernathy sitzt woanders."
+    ),
+    "ausser_sicht_quer:abernathy:maple-falls-park.parkbank@mapleFalls.park": (
+        "Sagt, warum die Bank leer ist; Mr. Abernathy sitzt woanders."
+    ),
+    "ausser_sicht_quer:lou:pinewood-camp-aussen.ankunft_camp@pinewoodCamp.aussen": (
+        "Die Kamera steht bei Mae; hoch ist Lou mit im Bild, quer steht Lou daneben außerhalb."
+    ),
+    "ausser_sicht:ezra:pinewood-camp-aussen.kiosk@pinewoodCamp.aussen": (
+        "Der Zettel sagt, dass Ezra am See ist."
+    ),
+    "ausser_sicht_quer:ezra:pinewood-camp-aussen.kiosk@pinewoodCamp.aussen": (
+        "Der Zettel sagt, dass Ezra am See ist."
+    ),
+    "ausser_sicht:nova:capital-arena-halle.aussage_victor@capitalArena.halle": (
+        "Die Kamera zeigt, wohin Nova sieht: die Eltern auf der Tribüne (ca28TribueneJubel)."
+    ),
+    "ausser_sicht_quer:nova:capital-arena-halle.aussage_victor@capitalArena.halle": (
+        "Die Kamera zeigt, wohin Nova sieht: die Eltern auf der Tribüne (ca28TribueneJubel)."
+    ),
     # Tagesabläufe (16.12.2026): kettering_unterwegs läuft nur, wenn Mr. Kettering nicht an der
     # Haltestelle steht (amplatz falsch). Über den Bus (Wahl „Mit dem Busfahrer reden“) ist amplatz
     # wahr (Auslöser ohne Figur, regeln/ortstreue.ts ortsvariablen), die Fassung wird dort nie gesagt;

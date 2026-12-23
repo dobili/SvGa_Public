@@ -103,3 +103,18 @@ def test_wetterwoerter():
 
     assert W.pruefe() == []
     assert W.wetter_je_ort()["riverton"] == {"regen", "schnee"}
+
+
+def test_schnee_wo_nie_schnee_liegt(tmp_path):
+    """Raststätte vor Silicon Bay (Probelauf Akt 2, 23.12.2026): „Schnee auf der Düne“ über Sand."""
+    from pipeline.abenteuer import jahreszeit_wetter as W
+
+    pfad = tmp_path / "ambrose-blick.ink"
+    pfad.write_text(
+        "=== sueden ===\nSchnee auf der Düne. #sprecher:ambrose\n=== norden ===\nSchnee auf dem Dach.\n",
+        encoding="utf-8",
+    )
+    wetter = {"sueden": {"trocken"}, "norden": {"schnee", "trocken"}}
+    befunde = W._schneezeilen(pfad, wetter.get)
+    assert len(befunde) == 1 and "(sueden)" in befunde[0]
+    assert W.SOMMERWORT.search("Die grünen Kronen der Ahorne")

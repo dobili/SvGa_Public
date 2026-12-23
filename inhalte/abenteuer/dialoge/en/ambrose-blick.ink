@@ -270,8 +270,8 @@ The railroad was the newest of the new in my day. We stood at the embankment and
 
 === blick_riverton_aussen_wasserturm ===
 {ambroseFehlt(): -> END}
-A brick station with a clock tower. This town knows what's proper. #sprecher:ambrose #stimmung:stolz
-And that water tower once gave locomotives their drink. I recognize an old colleague. #sprecher:ambrose #stimmung:laechelt
+That water tower once gave locomotives their drink. I recognize an old colleague. #sprecher:ambrose #stimmung:laechelt
+And their station wears a clock tower. This town knows what's proper. #sprecher:ambrose #stimmung:stolz
 * [You like train stations. #gedanke]
     I like places where everyone is waiting for something. There I don't stand out. #sprecher:ambrose #stimmung:nachdenklich
 * [The town is bigger than Cedar Creek. #gedanke]
@@ -470,14 +470,14 @@ Dark, narrow and quiet. I feel almost at home here, and that worries me. #sprech
 
 === blick_wegIronwoodSilicon_raststaette_schnee ===
 {ambroseFehlt(): -> END}
-Snow on the dune and the sea beyond. As a child I knew snow only from books. #sprecher:ambrose #stimmung:ueberrascht
-Down south it fell once in ten years, and then the whole town stayed home. #sprecher:ambrose #stimmung:laechelt
+Sand. In Ironwood there was still snow, and here lies sand. This country fits into no season. #sprecher:ambrose #stimmung:ueberrascht
+Down south, where I grew up, it snowed once in ten years, and then the whole town stayed home. #sprecher:ambrose #stimmung:laechelt
 * [You never built a snowman? #gedanke]
     Never. I wouldn't even know where to start. With the king, I suppose. #sprecher:ambrose #stimmung:lacht
 * [Are you cold? #gedanke]
     No. But out of habit I hunch my shoulders. #sprecher:ambrose #stimmung:laechelt
 * [The cars up there are racing past. #gedanke]
-    And nobody looks at the sea. Whoever travels that fast arrives and was nowhere. #sprecher:ambrose #stimmung:nachdenklich
+    And nobody looks to the side. Whoever travels that fast arrives and was nowhere. #sprecher:ambrose #stimmung:nachdenklich
 - -> END
 
 === blick_wegIronwoodSilicon_glasbruecke_glas ===

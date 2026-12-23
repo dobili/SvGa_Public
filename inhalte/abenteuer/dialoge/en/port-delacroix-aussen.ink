@@ -110,7 +110,7 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
     On the timetable: desert train west, stop at the canyon. The train is already waiting. Beyond the mountains lies Desert Springs. #sprecher:erzaehler
     The train travels through the night. #sprecher:erzaehler #uhr:nacht
-    Then it rattles for hours through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1
+    Then it rattles for hours through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
 - else:
     The timetable lists the desert train west, stop at the canyon. First you want to finish something here. #sprecher:erzaehler
 }

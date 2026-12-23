@@ -2979,7 +2979,17 @@
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "ironwood-aussen.victor",
-          "wenn": "nadelIronwood > 0 und nicht einladungGesehen"
+          "wenn": "nadelIronwood > 0 und nicht einladungVerabredet",
+          "auftritt": {
+            "von": "pfoertnerTuer"
+          }
+        },
+        {
+          "kennung": "ironwood.victorBruecke",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "ironwood-aussen.victor_bruecke",
+          "wenn": "einladungVerabredet und nicht einladungGesehen"
         },
         {
           "kennung": "ironwood.grahamHale",

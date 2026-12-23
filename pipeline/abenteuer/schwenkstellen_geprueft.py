@@ -44,8 +44,7 @@ EINZELN: dict[str, str] = {
     "maple-falls-wohnzimmer:Hector hält das Set ins Licht": "Die Kamera steht bei Hector.",
     "maple-falls-wohnzimmer:Die Pommes kommen. Hector bleibt bei euch stehen": "Hector steht am "
     "Tisch des Helden; die Kamera ist dort.",
-    "summit-city-aussen:Sol zieht den Drachen aus der Jackentasche": "Sol ist der Angesprochene und "
-    "steht vor dem Helden; seit 23.12.2026 eine eigene Erzählzeile (eigenrede.py).",
+    "summit-city-aussen:Sol zieht den Drachen aus der Jackentasche": "Sol steht vor dem Helden.",
 }
 
 # Gründe der Gruppen der Inventur vom 3.12.2026.
@@ -146,7 +145,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-garage:Dot sieht dich an.",
         "desert-springs-garage:Dot zieht ein kleines", "desert-springs-garage:Dot nimmt die Lesebrille ab.",
         "ghost-town-saloon:Am Morgen hat Mr. Pruitt den", "ghost-town-saloon:In der Tür nimmt Mr. Pruitt",
-        "ironwood-aussen:Jetzt stehst du an der", "ironwood-aussen:Graham Hale telefoniert am",
+        "ironwood-aussen:Du stehst an der Haltestelle", "ironwood-aussen:Graham Hale telefoniert am",
         "ironwood-aussen:Graham Hale dreht sich zu", "ironwood-kantine:{~Der Ofen in der Ecke",
         "ironwood-kantine:Er stellt sich als Big Joe", "ironwood-kantine:Big Joe hat Ringe unter den",
         "ironwood-kantine:Big Joe steckt dir die", "ironwood-kantine:Big Joe sitzt auf einem Stuhl",
@@ -183,7 +182,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "port-delacroix-turnhalle:Miss Odile hat gewonnen. Sie",
         "port-delacroix-turnhalle:Aber als sie aufsteht,",
         "port-delacroix-turnhalle:Remy sieht dich lange an.",
-        "port-delacroix-turnhalle:Die ganze Halle klatscht im",
         "port-delacroix-turnhalle:Remy poliert seine Trompete",
         "port-delacroix-turnhalle:Remy zeigt mit dem Kinn zum",
         "port-delacroix-turnhalle:Ein handgemaltes Plakat an",
@@ -338,7 +336,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "ironwood-aussen:Der Fernbus nach Silicon Bay",
         "maple-falls-wohnzimmer:Du sagst alles in einem",
         "port-delacroix-werkstatt:Claire hat aufgepasst. Das",
-        "riverton-bahnhofshalle:Mit jedem Schlag wird die", "riverton-pavillon:Am Montag, nach der Schule,",
+        "riverton-bahnhofshalle:Mit jedem Schlag wird die",
         "summit-city-bergladen:Auf der Theke steht ein", "summit-city-aussen:Die Hütte der Großmeisterin",
     ),
     "raum": (
@@ -364,7 +362,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-wohnzimmer:Unten klappert Mama noch mit",
         "capital-arena-halle:Als die Halle leer wird,",
         "maple-falls-park:Heute ist Freitag. Zurück", "ghost-town-saloon:Die Nacht verbringt ihr im",
-        "ironwood-aussen:Im Dezember, auf der Treppe", "maple-falls-park:Ihr geht ein Stück am Teich",
+        "maple-falls-park:Ihr geht ein Stück am Teich",
         "silicon-bay-akademie:Für heute ist es zu spät.",
     ),
     "wort": (

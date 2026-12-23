@@ -11,6 +11,7 @@ from pathlib import Path
 from pipeline.abenteuer import sichtbarkeit, sichtbarkeit_kamera
 from pipeline.abenteuer.sichtbarkeit import NAEHE, funde, lesetext, offene
 from pipeline.abenteuer.sichtbarkeit_geprueft import GEMELDET, GEPRUEFT
+from pipeline.abenteuer.sichtbarkeit_namen import satzanfaenge
 
 INK = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "dialoge" / "de"
 
@@ -72,3 +73,12 @@ def test_muster():
     assert not NAEHE.search("Juno winkt dir vom Nebentisch zu")
     assert lesetext("{not x:Juno umarmt dich") == "Juno umarmt dich"
     assert lesetext("{rv_Er} sieht auf deine Nadel.").startswith("Er sieht")
+
+
+def test_aufzaehlung_und_spaetere_saetze_nennen_handelnde():
+    """Pavillon Riverton (Probelauf Akt 2, 23.12.2026): Die drei stehen im zweiten Satz."""
+    namen = [("Mrs. Albescu", "albescu"), ("Mr. Harlan", "harlan"), ("Pops", "pops")]
+    text = "Trotzdem sind alle gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer."
+    assert satzanfaenge(text, namen) == ["pops", "harlan", "albescu"]
+    assert satzanfaenge("Es klopft. „Pops wartet“, sagt sie.", namen) == []
+    assert satzanfaenge("Hinten hängt ein Zettel. Pops: drei Dollar.", namen) == []

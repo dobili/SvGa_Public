@@ -80,7 +80,7 @@ function useBlickdaten(bereit: boolean): Blickdaten {
 /**
  * Löst den Blickpunkt aus, in dessen Nähe der Held gerade ist.
  * Eingaben: Kern der Oberwelt; `frei` (kein Fenster, keine Meldung, kein Warten); `haelt` (ein
- * Aktionsknopf ist da: kein Blickpunkt, aber die Ruhe beginnt nicht neu); `oeffneDialog` aus
+ * Aktionsknopf ist da: ein Blickpunkt erst, wenn der Held stillsteht); `oeffneDialog` aus
  * useDialogende.ts.
  * Beispiel: Der Held geht im Park von Maple Falls am Kiosk vorbei → „ambrose-blick.
  * blick_mapleFalls_park_kiosk“ öffnet sich, einmal.
@@ -100,6 +100,7 @@ export function useBlickpunkte(
   const haeltRef = useRef(haelt);
   const oeffne = useRef(oeffneDialog);
   const uhr = useRef(BLICKUHR_START);
+  const letzte = useRef<{ readonly x: number; readonly y: number } | null>(null);
   useEffect(() => {
     freiRef.current = frei;
     haeltRef.current = haelt;
@@ -117,9 +118,12 @@ export function useBlickpunkte(
       const variablen = stand.dialogvariablen;
       const wartet =
         Boolean(stand.rueckmeldungOffen) || eingangsdialog(welt.ort, karte, variablen) !== null;
-      uhr.current = blicktakt(uhr.current, TAKT_MS, freiRef.current && !wartet, haeltRef.current);
-      if (haeltRef.current || !blickBereit(uhr.current)) return;
       const { x, y } = szene.position();
+      const steht = letzte.current?.x === x && letzte.current.y === y;
+      letzte.current = { x, y };
+      const haelt = haeltRef.current;
+      uhr.current = blicktakt(uhr.current, TAKT_MS, freiRef.current && !wartet, haelt, steht);
+      if (!blickBereit(uhr.current, haelt)) return;
       const punkt = blickpunktHier(daten.punkte, { karte, x, y, variablen, knoten: daten.knoten });
       if (!punkt) return;
       uhr.current = nachBlickpunkt();

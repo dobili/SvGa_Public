@@ -9,6 +9,7 @@ import {
   ANKUNFTSRUHE_MS,
   BLICKPAUSE_MS,
   BLICKUHR_START,
+  STILLSTAND_MS,
   blickBereit,
   blickpunktHier,
   blicktakt,
@@ -127,6 +128,16 @@ describe("Blickpunkte: Ankunftsruhe und Pause", () => {
     for (let i = 0; i < 4; i++) u = blicktakt(u, TAKT, true, true);
     expect(u).toEqual(halb);
     expect(blickBereit(laufe(u, 1))).toBe(true);
+  });
+
+  it("steht der Held neben einem Ding still, spricht Ambrose nach zweieinhalb Sekunden", () => {
+    // Laptop auf der Glasbrücke (Probelauf Akt 2): vorher hielt der Aktionsknopf die Uhr für immer an.
+    let u = blicktakt(laufe(BLICKUHR_START, TAKTE_RUHE), TAKT, false);
+    for (let i = 0; i < STILLSTAND_MS / TAKT - 1; i++) u = blicktakt(u, TAKT, true, true, true);
+    expect(blickBereit(u, true)).toBe(false);
+    u = blicktakt(u, TAKT, true, true, true);
+    expect(blickBereit(u, true)).toBe(true);
+    expect(blickBereit(blicktakt(u, TAKT, true, true, false), true)).toBe(false);
   });
 
   it("nicht während ein Fenster offen ist; danach beginnt die Ruhe neu", () => {

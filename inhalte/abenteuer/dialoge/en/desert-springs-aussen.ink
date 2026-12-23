@@ -59,13 +59,22 @@ VAR abschiedGesehen = false
 VAR spruchkarteErklaert = false
 VAR tageszeit = "tag"
 VAR amplatz = true
+VAR reisenZuDritt = false
+// Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
+VAR mamaHeimgefahren = false
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
 === ankunft_zu_fuss ===
 {ankunftDesertSpringsGesehen:
     The path out of the canyon ends at the main street of Desert Springs. #sprecher:erzaehler
-    {mamaHier() and not wuesteWiedersehenErzaehlt:
+    // Rückkehr nach der Heimfahrt (23.12.2026): Mama stand wieder hier, ohne dass jemand sagte, wie sie herkam.
+    {
+    - mamaHier() and not reisenZuDritt and mamaHeimgefahren:
+        ~ mamaHeimgefahren = false
+        ~ wuesteWiedersehenErzaehlt = true
+        Mom is already here{junoHier():, and so is Juno}. “The coach was faster than you.” #sprecher:erzaehler
+    - mamaHier() and not reisenZuDritt and not wuesteWiedersehenErzaehlt:
         ~ wuesteWiedersehenErzaehlt = true
         {junoHier():Juno and Mama are|Mama is} already coming to meet you. #sprecher:erzaehler
     }
@@ -100,7 +109,7 @@ Ambrose says nothing. The sign says it all. #sprecher:erzaehler #schwenk:held #g
 
 === canyon ===
 The path leads back into the canyon, to the rock arch. #sprecher:erzaehler
-{mamaHier() and not wuesteBleibenErzaehlt:
+{mamaHier() and not reisenZuDritt and not wuesteBleibenErzaehlt:
     ~ wuesteBleibenErzaehlt = true
     {junoHier():Juno and Mama stay|Mama stays} in Desert Springs and {junoHier():wave|waves} after you. #sprecher:erzaehler
 }
@@ -292,7 +301,7 @@ Black to move. #sprecher:erzaehler #pause:3
 On the timetable: morning train to Port Delacroix and Cedar Creek. The train's about to leave. Where to? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
-    {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the coach home, from the end of Main Street. The train here only goes to Port Delacroix and Maple Falls.”} #sprecher:erzaehler
+    {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the coach home, from the end of Main Street. The train here only goes to Port Delacroix and Cedar Creek.”} #sprecher:erzaehler
 }
 + [“To Port Delacroix.”]
     // Hauptchat 11.12.2026: Mama ist erst ab endeAkt3 in Desert Springs (Begleiterin hier, nicht in Port Delacroix
@@ -313,22 +322,30 @@ On the timetable: morning train to Port Delacroix and Cedar Creek. The train's a
     - else:
         In the evening the train pulls into Port Delacroix. #sprecher:erzaehler #uhr:abend
     }
+    ~ reisenZuDritt = false
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [“Home, to Maple Falls.”]
+    // Entscheidung des Autors (22.12.2026): Wer in Desert Springs mitgeht, fährt mit nach Hause und geht dort
+    // an seinen Platz; vorher blieb Mama laut Text hier und stand bei der Ankunft im Wohnzimmer.
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
-        {brueckeFruehlingGesehen:Mama stays with Dot. “Call me when you get there. We’ll wait here for you.”|Mama stays here. “I’ll follow on the coach, the room is paid. Call me when you get there.”} #sprecher:erzaehler
+        {brueckeFruehlingGesehen:Mama glances over at the highway once more. “All right. Home first. Dot can wait a few days.”|Mama thinks for a moment. “All right, the train it is. I’ll cancel the room.”} #sprecher:erzaehler
     }
-    // Nach dem Aufbruch fahren beide mit und gehen zu Hause an ihren Platz (22.12.2026): „Wir warten hier“
-    // stimmte nicht, Mama stand bei der Ankunft im Wohnzimmer (begleitluecke-reise.cjs).
     {
-    - highwayAufbruchGesehen and mamaHier():
+    - mamaHier() and junoHier():
         You all get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held,mutter,juno
+    - mamaHier():
+        You both get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held,mutter
     - else:
         You get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     }
     The train rolls out of the little station. The desert shrinks behind you until forests come again. #sprecher:erzaehler #szenenbild:zugWueste
-    It isn't until the next morning that it stops in Cedar Creek, at the end of the line. From there the bus goes to Maple Falls. #sprecher:erzaehler #uhr:morgen
+    It isn't until the next morning that it stops in Cedar Creek, at the end of the line. #sprecher:erzaehler #uhr:morgen
+    From there the bus goes to Maple Falls. #sprecher:erzaehler #szenenbild:busfahrtZedern
+    {mamaHier():
+        ~ mamaHeimgefahren = true
+        In Maple Falls Mama goes ahead to unlock the door.{highwayAufbruchGesehen: Juno runs over to the house with the red roof.} #sprecher:erzaehler
+    }
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [“Not yet.”]

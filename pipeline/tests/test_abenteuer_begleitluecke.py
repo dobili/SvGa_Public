@@ -69,6 +69,30 @@ def test_beim_zweiten_mal_ohne_zeile():
     assert node(f"b.schonErzaehlt({{vars: {{junoEinholenErzaehlt: true}}}}, {fort})") is False
 
 
+def reise(vor="[]", nach="[]", dort="[]", zeilen="[]", drin="null") -> list[str]:
+    """Funde der Reiseregel als „figur art“."""
+    modul = 'require("./pipeline/abenteuer/begleitluecke-reise.cjs")'
+    lage = (
+        f"vor: new Set({vor}), nach: new Set({nach}), dort: new Set({dort}), zeilen: {zeilen}, drin: {drin}"
+    )
+    return node(f"{modul}.reisefunde({{ {lage} }}).map((f) => f.wer + ' ' + f.art)")
+
+
+def test_reise_text_gegen_begleitung():
+    """Der Befund am Morgenzug und je Regel eine Gegenprobe."""
+    bleibt = '["erzaehler: Mama bleibt hier. „Ich komme mit dem Fernbus nach.“"]'
+    assert reise(vor='["mutter"]', dort='["mutter"]', zeilen=bleibt) == ["mutter doppelt"]
+    assert reise(vor='["mutter"]', zeilen=bleibt) == []
+    zettel = '["juno: Der Zettel vom Coach wartet auf deine Mama."]'
+    assert reise(vor='["juno"]', dort='["juno", "mutter"]', zeilen=zettel) == []
+    # Fährt mit und ist da: kein Fund; fährt mit und ist nirgends: verloren.
+    assert reise(vor='["juno"]', nach='["juno"]', drin='["held", "juno"]') == []
+    assert reise(vor='["juno"]', drin='["held", "juno"]') == ["juno verloren"]
+    # Am Ziel geht jemand mit, der vorher nicht da war und den keiner nennt.
+    assert reise(nach='["juno"]') == ["juno dazu"]
+    assert reise(nach='["juno"]', zeilen='["juno: Da bist du ja!"]') == []
+
+
 def test_offene_funde_nur_weniger():
     ausnahmen = 'require("./pipeline/abenteuer/begleitluecke-geprueft.cjs")'
     offen = node(f"Object.values({ausnahmen}.OFFEN)")

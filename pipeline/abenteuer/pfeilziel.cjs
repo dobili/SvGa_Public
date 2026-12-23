@@ -16,6 +16,9 @@
 // Geprüft werden Schritte mit Partie, Runde oder Dialog; Schritte mit Ort-Ereignis sind ein Weg
 // dorthin und haben kein Gespräch.
 //
+// Dazu die Lücken zwischen zwei Hauptquests („Was jetzt?“, pfeilluecke.cjs, 23.12.2026): Die Haltestelle
+// des Pfeils und jede, die man damit verwechseln kann, fahren zum Ziel.
+//
 // Aufruf aus dem Hauptordner: node pipeline/abenteuer/pfeilziel.cjs [--startwert 1] [--sekunden 600]
 // [--zeige] (--zeige: je Fund die ersten Zeilen des Gesprächs).
 // Ausgabe: je Fund Quest, Schritt, Ziel und Dialogknoten; zuletzt „N Funde“. Rückgabewert 1 bei
@@ -27,6 +30,7 @@ const { ladeWelt, neuerStand } = require("./gesamtsimulation-regeln.cjs");
 const { erkunde } = require("./gesamtsimulation.cjs");
 const { dialog } = require("./gesamtsimulation-dialoge.cjs");
 const { erfuellt } = require("./bedingung.cjs");
+const { inLuecke, liesLuecken, pruefeLuecken } = require("./pfeilluecke.cjs");
 
 const DATEN = path.join(__dirname, "..", "..", "inhalte", "abenteuer");
 /** So oft spricht das Werkzeug ein Ziel an (andere Zufallswerte für die Wahlen im Gespräch). */
@@ -157,6 +161,19 @@ function mitleser(versuch) {
  * weiterbringt, sonst die Zeilen des ersten Versuchs (für den Bericht).
  */
 function versuche(welt, stand, knoten, e, startwert, umweg) {
+  // Ein Umweg bringt weiter, wenn er seine Bedingung aufhebt oder etwas dafür startet (Okoro:
+  // die Siegelrunde für den Brief) oder den Spieler mitnimmt (Mama fährt mit in die Kantine,
+  // mama_fahrt; die Bedingung hebt dort erst die Ankunft auf).
+  return sprichAn(welt, stand, knoten, startwert, (folgen, vars) =>
+    umweg
+      ? !erfuellt(umweg, vars) ||
+        Boolean(folgen.partie || folgen.runde || folgen.reise)
+      : loestAus(folgen, e),
+  );
+}
+
+/** Mehrere Versuche mit je mehreren Gesprächen, bis `fertig(folgen, vars)`; Ausgabe wie versuche. */
+function sprichAn(welt, stand, knoten, startwert, fertig) {
   let erste = [];
   for (let v = 1; v <= VERSUCHE; v++) {
     const st = neuerStand(startwert * SAATABSTAND + v);
@@ -173,45 +190,44 @@ function versuche(welt, stand, knoten, e, startwert, umweg) {
     // Clubkampf); ein Spieler spricht sie dann wieder an. Die Variablen gehen von Gespräch zu Gespräch.
     for (let g = 0; g < GESPRAECHE; g++) {
       const folgen = dialog(welt, st, knoten);
-      // Ein Umweg bringt weiter, wenn er seine Bedingung aufhebt oder etwas dafür startet (Okoro:
-      // die Siegelrunde für den Brief) oder den Spieler mitnimmt (Mama fährt mit in die Kantine,
-      // mama_fahrt; die Bedingung hebt dort erst die Ankunft auf).
-      const weiter = umweg
-        ? !erfuellt(umweg, st.vars) ||
-          Boolean(folgen.partie || folgen.runde || folgen.reise)
-        : loestAus(folgen, e);
-      if (weiter) return null;
+      if (fertig(folgen, st.vars)) return null;
     }
     if (v === 1) erste = st.leser.zeilen;
   }
   return erste;
 }
 
-/** Spielt und merkt sich je neu anstehendem Hauptquestschritt den Stand. */
+/** Was ein Prüfstand vom Spielstand braucht (Kopie). */
+function abzug(s) {
+  return {
+    vars: { ...s.vars },
+    besitz: [...s.besitz],
+    karten: { ...s.karten },
+    muenzen: s.muenzen,
+    staende: s.staende.map((x) => ({ ...x })),
+  };
+}
+
+/** Spielt und merkt sich je neu anstehendem Hauptquestschritt und je Lücke („Was jetzt?“) den Stand. */
 function sammle(welt, startwert, sekunden) {
   const haupt = new Set(
     welt.quests.filter((q) => q.haupt).map((q) => q.kennung),
   );
   const staende = new Map();
+  const luecken = new Map();
   const st = neuerStand(startwert);
   const merke = (s) => {
     for (const q of s.staende) {
       const schluessel = `${q.k}#${q.i}`;
       if (q.fertig || !haupt.has(q.k) || staende.has(schluessel)) continue;
-      staende.set(schluessel, {
-        k: q.k,
-        i: q.i,
-        vars: { ...s.vars },
-        besitz: [...s.besitz],
-        karten: { ...s.karten },
-        muenzen: s.muenzen,
-        staende: s.staende.map((x) => ({ ...x })),
-      });
+      staende.set(schluessel, { k: q.k, i: q.i, ...abzug(s) });
     }
+    for (const l of liesLuecken())
+      if (!luecken.has(l.text) && inLuecke(s, l)) luecken.set(l.text, abzug(s));
     return false;
   };
   erkunde(welt, st, Date.now() + sekunden * 1000, 0, merke);
-  return [...staende.values()];
+  return { staende: [...staende.values()], luecken };
 }
 
 function hauptprogramm(liste) {
@@ -223,11 +239,12 @@ function hauptprogramm(liste) {
     runden: lies("runden.json").runden,
   };
   const funde = [];
-  for (const stand of sammle(
+  const { staende, luecken } = sammle(
     welt,
     startwert,
     Number(wert(liste, "--sekunden", "600")),
-  )) {
+  );
+  for (const stand of staende) {
     const q = welt.quests.find((x) => x.kennung === stand.k);
     const schritt = q.schritte[stand.i];
     if (!["partie", "aufgaben", "dialog"].includes(schritt.ereignis.art))
@@ -253,6 +270,18 @@ function hauptprogramm(liste) {
           : ""),
     );
   }
+  const quelle = (datei) =>
+    fs.readFileSync(path.join(DATEN, "dialoge", "de", `${datei}.ink`), "utf8");
+  funde.push(
+    ...pruefeLuecken(
+      welt,
+      luecken,
+      quelle,
+      (stand, dialogverweis, fertig) =>
+        sprichAn(welt, stand, dialogverweis, startwert, fertig) === null,
+    ),
+  );
+  console.log(`Lücken geprüft: ${[...luecken.keys()].join(", ") || "keine"}`);
   for (const f of funde) console.log(f);
   console.log(`${funde.length} Funde`);
   if (funde.length > 0) process.exitCode = 1;
@@ -260,4 +289,4 @@ function hauptprogramm(liste) {
 
 if (require.main === module) hauptprogramm(process.argv.slice(2));
 
-module.exports = { pfeilziel, knotenZu, loestAus, versuche };
+module.exports = { pfeilziel, knotenZu, loestAus, versuche, sprichAn, abzug };

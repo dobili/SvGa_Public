@@ -703,6 +703,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "brett": "ahorn",
@@ -1249,6 +1253,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegMapleCedar.name",
@@ -1523,6 +1531,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegCedarRiverton.name",
@@ -1690,6 +1702,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "brett": "steintisch",
@@ -2243,6 +2259,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegRivertonIronwood.name",
@@ -2723,6 +2743,16 @@
           "art": "gegenstand",
           "dialog": "ansehen-dinge.schachbrett"
         }
+      ],
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        }
       ]
     },
     {
@@ -2731,6 +2761,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "brett": "stahl",
@@ -3489,6 +3523,16 @@
           "art": "dialog",
           "dialog": "sternwarte.antennenmast"
         }
+      ],
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        }
       ]
     },
     {
@@ -3657,6 +3701,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegIronwoodSilicon.name",
@@ -3927,6 +3975,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "brett": "glas",
@@ -4634,8 +4686,12 @@
       "kennung": "wegSiliconDelacroix",
       "begleiter": [
         {
+          "name": "juno",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
           "name": "mutter",
-          "wenn": "nicht ankunftPortDelacroixGesehen"
+          "wenn": "(nicht ankunftPortDelacroixGesehen und nicht mamaVorausDelacroix) oder (reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen)"
         }
       ],
       "name": "ort.wegSiliconDelacroix.name",
@@ -4835,8 +4891,12 @@
       "kennung": "portDelacroix",
       "begleiter": [
         {
+          "name": "juno",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
           "name": "mutter",
-          "wenn": "nicht ankunftPortDelacroixGesehen"
+          "wenn": "nicht ankunftPortDelacroixGesehen oder (reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen)"
         }
       ],
       "brett": "treibholz",
@@ -5497,6 +5557,16 @@
           "karte": "wegDelacroixDesert.wartesaal",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.schalter"
+        }
+      ],
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ]
     },
@@ -9256,6 +9326,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "brett": "scheune",

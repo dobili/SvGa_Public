@@ -56,6 +56,8 @@ from pipeline.abenteuer.szenenbild import unter_szenenbild
 # Begleitung, die nur vom Ende von Akt 1 bis Riverton gilt (Juno in Maple Falls, orte.json): zählt hier nicht
 # als ständige Anwesenheit, sonst übersähe die Prüfung Szenen mit Juno an ihrem Platz (22.12.2026).
 NUR_BIS_RIVERTON = "nicht ankunftRivertonGesehen"
+# Ebenso die Reisen zu dritt mit dem Fernbus (Mama und Juno in den alten Orten, 22.12.2026).
+NUR_AUF_REISEN = "reisenZuDritt"
 # Sprecher ohne Platz auf der Karte: Erzähler, Held, Ambrose als Geist neben dem Helden.
 OHNE_PLATZ = frozenset({"erzaehler", "held", "ambrose"})
 SPRECHER = re.compile(r"#sprecher:(\w+)")
@@ -222,13 +224,18 @@ def _namen(orte: list[dict], daten: Path) -> dict[str, set[str]]:
     return namen
 
 
+def _staendig(wenn: str) -> bool:
+    """Geht jemand im ganzen Ort mit? „reisenZuDritt und …“ gilt nur nach einer Fahrt, also nein."""
+    return NUR_BIS_RIVERTON not in wenn and not wenn.startswith(NUR_AUF_REISEN)
+
+
 def lade_welt(daten: Path = DATEN) -> Welt:
     """Liest Orte, Karten, Texte und Quests."""
     orte = lade_orte(daten)
     welt = Welt(namen=_namen(orte, daten), akt=_akte(orte, daten), hauptknoten=_hauptknoten(daten))
     for ort in orte:
         welt.begleitung[ort["kennung"]] = {
-            b["name"] for b in ort.get("begleiter", []) if NUR_BIS_RIVERTON not in b.get("wenn", "")
+            b["name"] for b in ort.get("begleiter", []) if _staendig(b.get("wenn", ""))
         }
         if ort.get("art") == "erinnerung" or ort["kennung"].startswith("erinnerung"):
             welt.erinnerungsorte.add(ort["kennung"])

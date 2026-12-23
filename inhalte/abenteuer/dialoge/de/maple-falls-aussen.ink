@@ -111,7 +111,7 @@ Morgen! Ich erklär dir morgen alles! #sprecher:juno #stimmung:froh
 ~ junoGetroffen = true
 {angesprochen:Ein Mädchen mit zwei Zöpfen kommt von der Bushaltestelle auf dich zu, unter dem Arm ein Heft, das ein Gummiband zusammenhält. Ihr ganzes Gesicht geht auf.|An der Bushaltestelle steht ein Mädchen mit zwei Zöpfen und einem Heft, das ein Gummiband zusammenhält. Ihr ganzes Gesicht geht auf.} #sprecher:erzaehler
 Du bist das Kind aus dem Whitlock-Haus! #sprecher:juno #stimmung:froh #schwenk:juno
-Juno Martínez. Zwei Häuser weiter, das gelbe. #sprecher:juno #stimmung:laechelt
+Juno Martínez. Zwei Häuser weiter, das mit dem roten Dach. #sprecher:juno #stimmung:laechelt
 Alle reden über euch. #sprecher:juno #stimmung:laechelt
 Mrs. Whitlock hatte siebzehn Katzen, sagt man. Es waren drei. #sprecher:juno #stimmung:lacht
 Sie sieht die Ecke des Bretts aus deinem Rucksack ragen. #sprecher:erzaehler
@@ -467,7 +467,7 @@ Das weiß kaum einer. #sprecher:calloway #stimmung:laechelt
     -> END
 }
 ~ carlaAGesehen = true
-Vor dem gelben Haus kniet ein Mädchen, {junoGetroffen:älter als Juno|ein paar Jahre älter als du}, und schraubt an einem Fahrrad. #sprecher:erzaehler #schwenk:carla
+Vor dem Haus mit dem roten Dach kniet ein Mädchen, {junoGetroffen:älter als Juno|ein paar Jahre älter als du}, und schraubt an einem Fahrrad. #sprecher:erzaehler #schwenk:carla
 {junoGetroffen:
     Du bist Junos neues viertes Brett? Viel Glück. #sprecher:carla #stimmung:laechelt
     Sie redet, bis du umfällst. #sprecher:carla #stimmung:laechelt

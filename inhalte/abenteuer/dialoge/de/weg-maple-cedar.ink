@@ -72,6 +72,9 @@ VAR abschiedGesehen = false
 VAR amplatz = true
 VAR ablauf = "szene"
 VAR hierKarte = ""
+VAR reisenZuDritt = false
+// Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
+VAR mamaHeimgefahren = false
 
 // ---------------------------------------------------------------- Rätseltafel
 
@@ -415,6 +418,12 @@ Ein weißer Bauer aus Buchsbaum. Unter dem Fuß ist ein Feld eingebrannt. #sprec
 
 // Übergang „zurueckPark“ (orte.json) von der Landstraße nach Maple Falls.
 === zurueck_park ===
+{reisenZuDritt:
+    ~ reisenZuDritt = false
+    ~ mamaHeimgefahren = true
+    Mama nimmt dir den Rucksack ab. „Ich setz schon mal Wasser auf.“ #sprecher:erzaehler
+    {not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno rennt voraus, zum Haus mit dem roten Dach. #sprecher:erzaehler}
+}
 {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:
     Am Ortsschild bleibt Juno stehen. #sprecher:erzaehler
     -> juno_geht_heim
@@ -427,6 +436,12 @@ Ich geh nach Hause. Bis nachher! #sprecher:juno #stimmung:froh
 -> END
 
 === stamm_s2 ===
+{reisenZuDritt:
+    ~ reisenZuDritt = false
+    ~ mamaHeimgefahren = true
+    Mama nimmt dir den Rucksack ab. „Ich setz schon mal Wasser auf.“ #sprecher:erzaehler
+    {not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno rennt voraus, zum Haus mit dem roten Dach. #sprecher:erzaehler}
+}
 {nadelCedarCreek >= 1:
     {not junoSchonDa() and junoDabei() and not junoHeimgehenErzaehlt:
         Am Ende des Pfads bleibt Juno stehen. #sprecher:erzaehler

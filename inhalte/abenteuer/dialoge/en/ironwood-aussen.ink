@@ -145,13 +145,25 @@ Back to the iron bridge and the canal path to Riverton. #sprecher:erzaehler
 === function junoDabei() ===
 ~ return endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen)
 
+// Zwei Halte nebeneinander (Probelauf Akt 2, 23.12.2026): Nach der Einladung zeigt der Pfeil auf den Bus nach
+// Silicon Bay, von der Brücke kommend steht man aber zuerst hier. Beide Stellen führen deshalb weiter.
 === bus_riverton ===
+{not einladungGesehen or abfahrtSiliconGesehen: -> bus_riverton_fahrt}
+The sign lists two lines: Silicon Bay and Riverton. #sprecher:erzaehler
+* [Silicon Bay]
+    -> bus_silicon_bay
+* [Riverton]
+    -> bus_riverton_fahrt
+* [Stay here]
+    -> END
+
+=== bus_riverton_fahrt ===
 The bus to Riverton is just coming up the highway to the stop. It takes twenty minutes. #sprecher:erzaehler #fahrzeug:riverton>ankunft>abbrechbar
 On foot, along the canal, it takes longer. #sprecher:erzaehler
 * [Get on]
     {
     - junoDabei():
-        You both get on. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held,juno
+        You both get on. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held,juno,mutter
     - else:
         You get on. #sprecher:erzaehler #fahrzeug:riverton>abfahrt:held
     }
@@ -169,7 +181,7 @@ On foot, along the canal, it takes longer. #sprecher:erzaehler
 - not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
     The long-distance bus to Silicon Bay is just coming up the highway. It goes as far as the rest stop outside the city. #sprecher:erzaehler #fahrzeug:fernbus>ankunft
-    -> bus_silicon_bay_einsteigen
+    -> bus_silicon_bay_wieder
 }
 -> bus_silicon_bay_abfahrt
 
@@ -208,6 +220,21 @@ Or with me, when I call. #sprecher:juno #stimmung:froh
 A board for your pocket. Mine is heavier, and more talkative. #sprecher:ambrose #stimmung:laechelt
 A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #stimmung:froh
 -> bus_silicon_bay_einsteigen
+
+// Spätere Fahrten (22.12.2026): Schnee und Mamas Winken gehören zur ersten Abfahrt im Januar.
+=== bus_silicon_bay_wieder ===
+* [Get on]
+    {
+    - junoDabei():
+        You all get on. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno,mutter
+    - else:
+        You get on. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held
+    }
+    At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
+    ~ reise("wegIronwoodSilicon.raststaette", "start")
+    -> END
+* [Not yet]
+    -> END
 
 === bus_silicon_bay_einsteigen ===
 * [Get on]
@@ -411,7 +438,7 @@ Your phone buzzes. Mom. #sprecher:erzaehler
 Joe called. They're selling the works. #sprecher:mutter #stimmung:verschlossen
 I'm driving over. Now. If you want to come, I'll pick you up. #sprecher:mutter #stimmung:verschlossen
 * [“I'm coming.”]
-- She says nothing the whole drive. Only at the iron bridge does she take one deep breath. #sprecher:erzaehler #szenenbild:autofahrtIronwood
+- Juno squeezes onto the back seat, next to Mom's bag. Mom says nothing the whole drive. Only at the iron bridge does she take one deep breath. #sprecher:erzaehler #szenenbild:autofahrtIronwood
 ~ reise("ironwood.aussen", "pfoertnerTuer")
 -> END
 

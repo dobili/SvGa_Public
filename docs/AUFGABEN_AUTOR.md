@@ -175,7 +175,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Dunmore, Mr. Kettering, Carla oder Mrs. Calloway noch einmal an, kommt eine kurze Zeile statt der ganzen
       Szene. (4) Spricht Ambrose über etwas, ist es im Bild. (5) Kinder sind abends ab 21 Uhr zu Hause.
       Nach dem Zeitsprung in den Oktober steht der Weg im Tagebuch unter „Was jetzt?“, dort gibt es keinen
-      Pfeil. Bekannt und noch offen: Mama ist auch tief in der Nacht oft wach.
+      Pfeil. Bekannt und noch offen: Mama ist auch tief in der Nacht oft wach,
+      Juno steht um 23 Uhr allein im Clubraum, und manche Passanten laufen noch durch andere Figuren.
 - [ ] N3541. **Licht am Abend (0.4.19, nur Beta, dein Wunsch):** In Maple Falls leuchten Diner, dein Haus und
       die Schule nur, wenn drinnen jemand wach ist. Zedernpfad und Riesenbäume sind nachts dunkel, der Dachboden
       auch, und der Pavillon in Riverton folgt der Uhr. Weitere Häuser und Fenster von innen kommen später.

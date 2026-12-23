@@ -228,14 +228,13 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "cedar-creek-waschsalon:Maschinen brummen, warme", "maple-falls-aussen:Die Kette ist wieder",
         # Nach dem Abspann (5.12.2026): Okoro, Lily und Mama sprechen mit dem Helden.
         "desert-springs-antiquariat:Mr. Okoro sieht von", "maple-falls-diner:Hector rückt den Rahmen",
-        "cedar-creek-aussen:Ivy malt einen Strich",
         # Abenteuer 4 und 5 (5.12.2026): Teague, Mrs. Calloway und Hector sprechen mit dem Helden.
         "ironwood-museum:Mr. Teague zieht gerade", "ironwood-museum:Das Wachs hält noch.",
         "ironwood-museum:Mr. Teague löst das Wachs", "ironwood-museum:Mr. Teague hört zu, als",
         "maple-falls-aussen:Du gibst Mrs. Calloway", "maple-falls-aussen:{amplatz:Mrs. Calloway sieht",
         "maple-falls-diner:Hector wischt die Theke. Neben", "maple-falls-diner:Hector nimmt das Bild mit",
         "desert-springs-antiquariat:Mr. Okoro legt den", "desert-springs-antiquariat:Mr. Okoro hat die ganze",
-        "desert-springs-antiquariat:Mr. Okoro hat das Heft",
+        "desert-springs-antiquariat:Mr. Okoro hat das Heft", "cedar-creek-aussen:Ivy malt einen Strich",
         "maple-falls-aussen:Lily steht vor ihrem", "maple-falls-aussen:Lily hat das Kreidebrett",
         "maple-falls-aussen:Lily kaut auf ihrer", "maple-falls-aussen:Lily sagt es vor sich",
         "maple-falls-aussen:Lily zieht Caleb am", "maple-falls-aussen:Caleb starrt auf das",

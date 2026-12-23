@@ -2,11 +2,15 @@ Stand: 22.12.2026 nachts (Haupt-Chat): **0.4.19 für beta** (main bleibt 0.4.8):
 schluss/akt1-fertig, schluss/akt1-nachtrag: niemand doppelt, Kinder nachts zu Hause, drei Zeitsprungbilder,
 Blickpunkte, kurze Fassungen beim zweiten Ansprechen), Licht nach der Uhr und leuchtende Fenster als Probe
 (S4: dunst-nur-tag, pavillon-licht, dachboden-nacht, fenster-maple), braune Kiefern und Pavillonwasser (S3),
-neue Webseite und Kurs (App-Nebenchat: app-store, webseite-kursbild).
+neue Webseite und Kurs (App-Nebenchat: app-store, webseite-kursbild). Dazu schluss/eilig-0419 (Mama an der
+Haustür, Juno im Clubraum, Zwillinge und Kettering kurz, Sam und Carla nachts zu Hause) und
+fenster-hinweis-0419 (S4). Zwei Hänger des Simulationsspielers behoben (Port Delacroix, Gulf Star), kein
+Spielfehler; Startwerte 1 bis 3 ohne Uhr bis zum Abspann ohne offene Quest.
 Folgt: Winter (S3: dachrand-weich, laubbaum-kahl, riverton-winter), eigene Figuren für Zane, Rae, Kip und
 Ruben (S3), Herden (S4: tiere-sperre), Züge nur an Gleisen und Hinweis auf Juno nach „Nicht Ironwood“ (S2),
-Nachtleben der Figuren (S2), übrige Reisen (S2: schluss/reisen-zu-dritt), Hänger an der Kantine Ironwood
-klären (S4).
+Nachtleben der Figuren (S2), übrige Reisen (S2: schluss/reisen-zu-dritt), Pendelschutz im
+Spieler-Durchlauf (S4: durchlauf-pendel; der Hänger an der Kantine war der Testspieler), Ufer, Felsrand und
+London (S3), Passantenwege (S2: schluss/laufplatz).
 
 Stand: 22.12.2026 abends (Haupt-Chat): **0.4.18 für beta** (main bleibt 0.4.8): Einsteigen mit
 Zählsperre für „Weiter“ (S4, buehnensperre.ts), Juno bis Riverton und die vier Begleitlücken (S2),

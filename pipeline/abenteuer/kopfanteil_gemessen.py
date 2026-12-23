@@ -155,6 +155,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "hollis": (5, 16, 29, "erwachsen"),
     "holloway": (2, 16, 29, "erwachsen"),
     "imani": (1, 16, 30, "jugend"),
+    "imogen": (1, 15, 30, "erwachsen"),  # 23.12.2026 (statist.studentin, umgefärbt)
     "ines-harrow": (2, 13, 29, "erwachsen"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ivy": (6, 16, 26, "kind"),
     "joggerin": (3, 15, 29, "erwachsen"),
@@ -229,6 +230,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "ray-castillo": (3, 17, 30, "erwachsen"),
     "remy": (1, 17, 30, "jugend"),
     "rosa": (2, 16, 30, "erwachsen"),
+    "rosalind": (1, 15, 30, "alt"),  # 23.12.2026 (statist.rentnerin, umgefärbt)
     "rosie": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "ruben": (3, 12, 30, "erwachsen"),  # 22.12.2026 (neu gebaut, Kinn ohne Bart geschätzt)
     "ruth-keene": (2, 16, 30, "erwachsen"),

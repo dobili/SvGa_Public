@@ -10337,3 +10337,14 @@ Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urte
   mit dem Zug nach Riverton und dann am Kanal entlang; der Heimweg entsprechend. Nach Mamas Nein zeigt der
   Pfeil zuerst auf Juno, ein Satz weist auf sie hin. Zu Fuß bleibt möglich.
 - **Pfeil zwischen zwei Hauptaufgaben:** bleibt aus, der Weg steht unter „Was jetzt?“.
+
+## Fensterlicht ohne Innenraum und Mitläufer der Cliquen (23.12.2026, Widerspruch genügt)
+
+- **Fensterlicht:** Wohnhäuser ohne Innenraum haben abends ein bis zwei helle Fenster, je Haus fest; sie gehen
+  zwischen 21:30 und 23:30 Uhr aus und ab 6 Uhr wieder an, solange es dunkel ist. Läden, Werkhallen und Schuppen
+  ohne Innenraum bleiben dunkel, außer sie haben laut Geschichte abends offen; leer stehende Häuser immer.
+  Grund: Sonst lägen neben Diner und Heldenhaus ganze Straßenzüge im Dunkeln.
+- **Cliquen:** Zanes und Raes Clique bleiben an ihrem Stammplatz, bis alle drei besiegt sind (der Questschritt
+  braucht alle drei), danach folgen sie der Uhr. Der Pfeil zeigt erst auf die fehlenden Mitläufer.
+- **Silicon Bay:** alle Laubbäume kahl, passend zum milden Winter der Stadt. Eine eigene Fassung für den
+  Epilog mit grünen Bäumen ist ein Vorschlag für später.

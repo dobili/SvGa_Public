@@ -145,7 +145,19 @@ Back to the iron bridge and the canal path to Riverton. #sprecher:erzaehler
 === function junoDabei() ===
 ~ return endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen)
 
+// Zwei Halte nebeneinander (Probelauf Akt 2, 23.12.2026): Nach der Einladung zeigt der Pfeil auf den Bus nach
+// Silicon Bay, von der Brücke kommend steht man aber zuerst hier. Beide Stellen führen deshalb weiter.
 === bus_riverton ===
+{not einladungGesehen or abfahrtSiliconGesehen: -> bus_riverton_fahrt}
+The sign lists two lines: Silicon Bay and Riverton. #sprecher:erzaehler
+* [Silicon Bay]
+    -> bus_silicon_bay
+* [Riverton]
+    -> bus_riverton_fahrt
+* [Stay here]
+    -> END
+
+=== bus_riverton_fahrt ===
 The bus to Riverton is just coming up the highway to the stop. It takes twenty minutes. #sprecher:erzaehler #fahrzeug:riverton>ankunft>abbrechbar
 On foot, along the canal, it takes longer. #sprecher:erzaehler
 * [Get on]

@@ -4,6 +4,14 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Beta immer frei, Heldenbilder erst als Probe (23.12.2026)
+
+- Der Autor gibt die Beta dauerhaft frei: Der Haupt-Chat lädt geprüfte Stände ohne Rückfrage hoch, auch während
+  der Autor testet. `main` bleibt an seine Freigabe gebunden.
+- 55 Szenenbilder zeigen die Spielfigur mit braunem Haar und blauem Pulli statt mit dem Aussehen von der Karte.
+  Zuerst entstehen fünf Bilder je als Held und als Heldin (Gemini ändert nur das Kind, eine Maske setzt nur die
+  Figur ins Original). Über die übrigen 50 entscheidet der Autor nach dieser Probe.
+
 ## Zeitklasse der Wertung nach genutzter Bedenkzeit (8.12.2026)
 
 Wunsch des Autors (8.12.2026): Wer Klassisch einstellt und nach drei Minuten fertig ist, hat

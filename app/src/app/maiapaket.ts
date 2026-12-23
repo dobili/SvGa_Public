@@ -15,10 +15,13 @@
  * Wechselt die Version, fehlt die passende Laufzeit im Speicher; `pruefeMaia` holt sie dann mit
  * Netz nach und räumt die alte weg. Ohne Netz zählt Maia bis dahin als nicht geladen, statt mit
  * unpassender WebAssembly abzustürzen.
- * Abhängigkeiten: engine/maia.ts (Typ des Modells), public/maia/maia.json,
+ * Antwortet der Server nicht mehr, endet das Laden nach 20 s ohne Daten mit einem Fehler
+ * (datenfluss.ts, 23.12.2026); vorher blieb es für immer stehen.
+ * Abhängigkeiten: app/datenfluss.ts, engine/maia.ts (Typ des Modells), public/maia/maia.json,
  * daten/generiert/maialaufzeit.ts.
  */
 import { MAIA_LAUFZEIT } from "../daten/generiert/maialaufzeit";
+import { ladeInhalt, type Abruffehler } from "./datenfluss";
 import type { Maiamodell } from "../engine/maia";
 
 const SPEICHER = "maia-1";
@@ -46,13 +49,26 @@ function adresse(datei: string): string {
   return new URL(`${basis()}${datei}`, window.location.href).href;
 }
 
+/** Fehler eines Abrufs: „datei: 503“, ohne Antwort „datei: Der Server antwortet nicht“. */
+function fehlerZu(datei: string): Abruffehler {
+  return (status) => new Error(`${datei}: ${status ?? "Der Server antwortet nicht"}`);
+}
+
+/** Das Verzeichnis frisch vom Server. */
+async function verzeichnisVomServer(): Promise<Maiaverzeichnis> {
+  const { blob } = await ladeInhalt(
+    adresse("maia.json"),
+    () => undefined,
+    fehlerZu("Maia-Verzeichnis"),
+  );
+  return JSON.parse(await blob.text()) as Maiaverzeichnis;
+}
+
 /** Das Verzeichnis des Pakets: aus dem Speicher (offline) oder vom Server. */
 export async function maiaverzeichnis(): Promise<Maiaverzeichnis> {
   const speicher = await caches.open(SPEICHER);
   const gespeichert = await speicher.match(adresse("maia.json"));
-  const antwort = gespeichert ?? (await fetch(adresse("maia.json"), { cache: "no-cache" }));
-  if (!antwort.ok) throw new Error(`Maia-Verzeichnis nicht erreichbar (${antwort.status})`);
-  return (await antwort.json()) as Maiaverzeichnis;
+  return gespeichert ? ((await gespeichert.json()) as Maiaverzeichnis) : verzeichnisVomServer();
 }
 
 /** Alle Dateien des Pakets (Teile beider Netze und die Laufzeit). */
@@ -100,18 +116,7 @@ async function ladeDatei(
     weiter(Number(vorhanden.headers.get(GROESSE_KOPF) ?? 0));
     return;
   }
-  const antwort = await fetch(adresse(datei), { cache: "no-cache" });
-  if (!antwort.ok || !antwort.body) throw new Error(`${datei}: ${antwort.status}`);
-  const teile: Uint8Array<ArrayBuffer>[] = [];
-  const leser = antwort.body.getReader();
-  for (;;) {
-    const { done, value } = await leser.read();
-    if (done) break;
-    teile.push(value);
-    weiter(value.byteLength);
-  }
-  const typ = antwort.headers.get("content-type") ?? "application/octet-stream";
-  const inhalt = new Blob(teile);
+  const { blob: inhalt, typ } = await ladeInhalt(adresse(datei), weiter, fehlerZu(datei));
   await speicher.put(
     adresse(datei),
     new Response(inhalt, { headers: { "content-type": typ, [GROESSE_KOPF]: String(inhalt.size) } }),
@@ -172,9 +177,7 @@ async function pruefeModell(
  * „geladen“ bedeutet. Wirft bei Netzfehlern; der Teil, der schon da ist, bleibt erhalten.
  */
 export async function ladeMaia(fortschritt: Ladefortschritt): Promise<void> {
-  const verzeichnis = (await (
-    await fetch(adresse("maia.json"), { cache: "no-cache" })
-  ).json()) as Maiaverzeichnis;
+  const verzeichnis = await verzeichnisVomServer();
   const speicher = await caches.open(SPEICHER);
   const gesamt = paketBytes(verzeichnis);
   let geladen = 0;

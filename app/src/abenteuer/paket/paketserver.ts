@@ -10,17 +10,16 @@ import {
   type Paketverzeichnis,
   type Paketzustand,
 } from "../schnittstelle/paket";
-import { ladeInhalt } from "./datenfluss";
+import { ladePaketinhalt } from "./datenfluss";
 import { mitZeitlimit } from "./ladehilfen";
 import { adresse } from "./paketadresse";
 
 /** Das Verzeichnis vom Server (immer frisch, damit eine neue Version erkannt wird). */
 export async function verzeichnisVomServer(): Promise<Paketverzeichnis> {
-  const { blob } = await ladeInhalt(
+  const { blob } = await ladePaketinhalt(
     adresse(VERZEICHNIS_DATEI),
     VERZEICHNIS_DATEI,
     "fehler.paket.verzeichnis",
-    () => undefined,
   );
   return JSON.parse(await blob.text()) as Paketverzeichnis;
 }

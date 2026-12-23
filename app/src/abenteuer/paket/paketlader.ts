@@ -22,6 +22,7 @@
  * Aufrufer nennen den m4a-Namen, `geraetepfad` setzt ihn um, das Nachladen lässt die andere aus.
  * Abhängigkeiten: schnittstelle/paket.ts, app/sprachpaket.ts (Code-Baustein nachladen).
  */
+import { netzAus, speicherVoll } from "../../app/datenfluss";
 import { ladeSprachpaket } from "../../app/sprachpaket";
 import { PAKET_ABENTEUER } from "../../sw/dateiliste";
 import {
@@ -31,7 +32,7 @@ import {
   type Paketzustand,
 } from "../schnittstelle/paket";
 import { Spielfehler } from "../schnittstelle/spielfehler";
-import { mitVersuchen, netzAus, speicherVoll } from "./datenfluss";
+import { mitVersuchen } from "./datenfluss";
 import { ladeDatei } from "./dateiladen";
 import {
   bisZumFehler,

@@ -6,7 +6,7 @@
  */
 import type { Paketverzeichnis } from "../schnittstelle/paket";
 import { Spielfehler } from "../schnittstelle/spielfehler";
-import { ladeInhalt } from "./datenfluss";
+import { ladePaketinhalt } from "./datenfluss";
 import { pruefsumme } from "./ladehilfen";
 import { adresse } from "./paketadresse";
 
@@ -50,7 +50,7 @@ export async function ladeDatei(
     weiter(datei.bytes);
     return;
   }
-  const { blob, typ } = await ladeInhalt(
+  const { blob, typ } = await ladePaketinhalt(
     adresse(datei.pfad),
     datei.pfad,
     "fehler.paket.laden",

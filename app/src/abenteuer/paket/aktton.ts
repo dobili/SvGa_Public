@@ -26,7 +26,7 @@
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { beiPaketAenderung, fehlendeDateien, ladeNach, paketDa } from "./paketlader";
-import { speicherVoll } from "./datenfluss";
+import { speicherVoll } from "../../app/datenfluss";
 import { versucheSpaeter } from "./nachversuch";
 import { gehoertZurFigur, heldfigurJetzt } from "../regeln/heldfigur";
 import type { Ladefortschritt, Paketverzeichnis } from "../schnittstelle/paket";

@@ -3,11 +3,12 @@
  * steigenden Pausen, spätere Versuche im Hintergrund.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ladeInhalt, mitVersuchen, STILLSTAND_MS } from "./datenfluss";
+import { STILLSTAND_MS } from "../../app/datenfluss";
+import { ladePaketinhalt, mitVersuchen } from "./datenfluss";
 import { versucheSpaeter } from "./nachversuch";
 
 const NIE = () => new Promise<Response>(() => undefined);
-const hole = (pfad: string) => ladeInhalt(pfad, pfad, "fehler.paket.laden", () => undefined);
+const hole = (pfad: string) => ladePaketinhalt(pfad, pfad, "fehler.paket.laden");
 const status = (code: number) => () => Promise.resolve(new Response("x", { status: code }));
 
 /** Eine Antwort, die alle `ms` ein Byte schickt, insgesamt `anzahl`. */
@@ -80,7 +81,7 @@ describe("Versuche einer nötigen Datei", () => {
     vi.stubGlobal("fetch", spion);
     let summe = 0;
     const lauf = mitVersuchen(
-      async (weiter) => void (await ladeInhalt("a", "a", "fehler.paket.laden", weiter)),
+      async (weiter) => void (await ladePaketinhalt("a", "a", "fehler.paket.laden", weiter)),
       (bytes) => (summe += bytes),
     );
     return { spion, lauf, summe: () => summe };

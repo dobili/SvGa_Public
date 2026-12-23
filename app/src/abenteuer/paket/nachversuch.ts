@@ -5,9 +5,9 @@
  * erst nach dem Neuladen der Seite oder im nächsten Akt. Jetzt folgen Versuche nach 30 s, 2 min
  * und dann alle 5 min, und gleich, sobald das Netz wieder da ist; bei ausgeschaltetem Netz keiner.
  * Rolle im Gesamtbild: aktton.ts startet die Folge, wenn das Nachladen „unvollständig“ endet.
- * Abhängigkeiten: datenfluss.ts (netzAus).
+ * Abhängigkeiten: app/datenfluss.ts (netzAus).
  */
-import { netzAus } from "./datenfluss";
+import { netzAus } from "../../app/datenfluss";
 
 /** Wartezeiten bis zum nächsten Versuch; die letzte gilt für alle weiteren. */
 export const WARTEZEITEN_MS: readonly number[] = [30_000, 120_000, 300_000];

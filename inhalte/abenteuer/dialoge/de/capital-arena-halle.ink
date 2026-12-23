@@ -231,7 +231,7 @@ VAR nadelSummitCity = 0
     -> runde3_spielen
 }
 ~ novaHandGesehen = true
-Sie sitzt schon da, die Haare nach hinten gestrichen, sodass man beide Ohren sieht. Das soll man bemerken. #sprecher:erzaehler #gehe:held>7,13;turnierleiterin>8,14
+Sie sitzt schon da und streicht sich mit beiden Händen die Haare hinter die Ohren. Beide Ohren sind frei, und das soll man bemerken. #sprecher:erzaehler #gehe:held>7,13;turnierleiterin>8,14
 Neben der Uhr liegt etwas Kleines, Hautfarbenes, offen, wo jeder es sehen kann. Die Turnierleiterin hält ein Prüfgerät in der Hand. #sprecher:erzaehler #stelle:held>7,13>sitzt:rechts
 Nova gibt dir die Hand. Ihre zittert so, dass du es bis in den Ellbogen spürst. #sprecher:erzaehler
 Ich hab seit zwei Jahren keine Turnierpartie allein gespielt. Ich weiß nicht, wie ich anfange. #sprecher:nova #stimmung:nachdenklich

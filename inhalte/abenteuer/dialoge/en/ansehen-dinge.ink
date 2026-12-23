@@ -52,7 +52,7 @@
 -> END
 
 === fahrkartenschalter ===
-{~An old ticket counter. It's dark behind the glass. Tickets used to pass through the gap in the counter.|The sign above the glass says “Ticket.” You rattle the little door beside it. It's locked.} #sprecher:erzaehler
+{~An old ticket counter. No one sits behind the glass anymore. Tickets used to pass through the gap in the counter.|The sign above the glass says “Ticket.” You rattle the little door beside it. It's locked.} #sprecher:erzaehler
 -> END
 
 === automat ===

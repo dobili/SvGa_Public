@@ -13,11 +13,13 @@ from pathlib import Path
 
 import pytest
 
+from pipeline.abenteuer.tagesablauf_nacht import NEUE_NACHT
+
 HAUPTORDNER = Path(__file__).resolve().parents[2]
 STAENDE = sorted((HAUPTORDNER / "pipeline" / "tests" / "altstaende").glob("*.json"))
 INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
 # Funde in Orten der Akte 2 bis 4 (folgen nach dem Urteil zu Akt 1): Die Zahl sinkt nur.
-OFFEN_HOECHSTENS = 12
+OFFEN_HOECHSTENS = 11
 SKRIPT = """
 const b = "./pipeline/abenteuer/";
 const R = require(b + "gesamtsimulation-regeln.cjs");
@@ -62,9 +64,9 @@ def ergebnis() -> dict:
     return json.loads(lauf.stdout)
 
 
-def test_akt_1_ist_nachts_ohne_kinder(ergebnis):
+def test_umgestellte_orte_sind_nachts_ohne_kinder(ergebnis):
     assert len(STAENDE) >= 4
-    assert {"mapleFalls", "cedarCreek", "wegMapleCedar", "wegCedarRiverton"} <= set(ergebnis["orte"])
+    assert NEUE_NACHT <= set(ergebnis["orte"])
     assert [f for f in ergebnis["funde"] if f.split(":")[0] in ergebnis["orte"]] == []
 
 

@@ -1707,6 +1707,7 @@
     },
     {
       "kennung": "riverton",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -2264,6 +2265,7 @@
     },
     {
       "kennung": "wegRivertonIronwood",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -2480,6 +2482,7 @@
     },
     {
       "kennung": "lockport",
+      "nachtszenen": false,
       "brett": "kreidetafel",
       "name": "ort.lockport.name",
       "nummer": 0,
@@ -2766,6 +2769,7 @@
     },
     {
       "kennung": "ironwood",
+      "nachtszenen": "einladungVerabredet und nicht einladungGesehen",
       "begleiter": [
         {
           "name": "juno",

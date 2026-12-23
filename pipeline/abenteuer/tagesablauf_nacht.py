@@ -19,7 +19,12 @@ Abhängigkeiten: tagesablauf_entwurf.py (Stunden).
 from pipeline.abenteuer.tagesablauf_entwurf import SCHLAFDAUER, STUNDEN, stunden
 
 # Orte mit den neuen Regeln; die übrigen folgen je Akt nach dem Urteil des Verifizierers.
-NEUE_NACHT = frozenset({"mapleFalls", "cedarCreek", "wegMapleCedar", "wegCedarRiverton"})
+NEUE_NACHT = frozenset(
+    {
+        *("mapleFalls", "cedarCreek", "wegMapleCedar", "wegCedarRiverton"),
+        *("riverton", "wegRivertonIronwood", "ironwood", "lockport"),
+    }
+)
 SCHLAF_NEU = 6
 WEGE = "weg"
 # Warum ein Nachtmensch nachts da ist (Feld ``nachtmensch``).
@@ -27,7 +32,9 @@ GRUENDE = {
     "diner": "Das Diner hat die ganze Nacht offen (Hector).",
     "bus": "Der Bus fährt zu jeder Stunde (Mr. Kettering).",
     "nachtzug": "Wartet am Bahndamm auf den Nachtzug (Schaffner).",
-    "nachtschwaermer": "Bleibt gern lange wach, damit der Ort nachts nicht leer ist (Skater-Jo, Erik).",
+    "nachtschwaermer": "Bleibt gern lange wach, damit der Ort nicht leer ist (Skater-Jo, Erik, Heinz).",
+    "bahnhof": "Der Zeitungsstand in der Bahnhofshalle hat die ganze Nacht offen (Pops).",
+    "nachtschicht": "Das Werk läuft weiter: Pforte, Küche, Hanks Schicht (Nele, Frau Romero, Hank).",
 }
 # Fassungen, in denen die Geschichte die Person immer festhält; ihr Ablauf gilt dort nie.
 NIE_NACH_UHR = {

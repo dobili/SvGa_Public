@@ -282,6 +282,7 @@ Die Fahrerin lehnt sich aus dem Fenster: „Ich fahre die große Runde, einmal d
     Der Fernbus fährt los, bis hinter dem Deich die Boote von Port Delacroix auftauchen. #sprecher:erzaehler #szenenbild:fernbusSommer
     {reisenZuDritt and not junoInDelacroixGewesen:
         ~ junoInDelacroixGewesen = true
+        Juno drückt die Nase an die Scheibe. #sprecher:erzaehler
         Da hast du ohne mich gespielt? Du musst mir alles zeigen. Zuerst die Turnhalle. #sprecher:juno #stimmung:froh
     }
     ~ reise("portDelacroix.aussen", "wuestenzug")

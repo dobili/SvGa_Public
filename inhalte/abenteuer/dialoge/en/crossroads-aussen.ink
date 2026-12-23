@@ -282,6 +282,7 @@ The driver leans out of the window: “I drive the big loop, once through every 
     The bus pulls away, until the boats of Port Delacroix appear behind the levee. #sprecher:erzaehler #szenenbild:fernbusSommer
     {reisenZuDritt and not junoInDelacroixGewesen:
         ~ junoInDelacroixGewesen = true
+        Juno presses her nose against the window. #sprecher:erzaehler
         You played here without me? You have to show me everything. The gym first. #sprecher:juno #stimmung:froh
     }
     ~ reise("portDelacroix.aussen", "wuestenzug")

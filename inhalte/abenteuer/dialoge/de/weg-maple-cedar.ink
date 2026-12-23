@@ -53,6 +53,7 @@ VAR nadelMapleFalls = 0
 VAR nadelCedarCreek = 0
 VAR wegMapleCedarFinchFallenBestanden = false
 VAR odetteGetroffen = false
+VAR odetteAmSee = false
 VAR flohmarktKarteErhalten = false
 VAR seite00Gefunden = false
 VAR finchBauerAGefunden = false
@@ -331,9 +332,10 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
     Am Aufsteller steht: „Flohmarkt am Wochenende.“ #sprecher:erzaehler
     -> END
 }
-// Nach Akt 1 ist Odette unterwegs, sobald die Karte vergeben ist; vorher bleibt sie für die Fallen (S2, 23.12.2026).
-{endeAkt1Gesehen and flohmarktKarteErhalten:
-    Auf den Tischen stehen noch Lampen und Kisten. Odette ist gerade nicht da. #sprecher:erzaehler
+// Nach Akt 1 bleibt Odette nur für begonnene Fallen, bis die Karte vergeben ist; sonst ist sie unterwegs zum
+// Seeufer (orte.json, beide Bedingungen schließen sich aus; S2, 23.12.2026).
+{endeAkt1Gesehen and (flohmarktKarteErhalten or odetteAmSee or not odetteGetroffen):
+    Auf den Tischen stehen noch Lampen und Kisten. {odetteGetroffen:Odette ist gerade nicht da.|Es ist niemand da.} #sprecher:erzaehler
     -> END
 }
 {flohmarktKarteErhalten: -> flohmarkt_spaeter}

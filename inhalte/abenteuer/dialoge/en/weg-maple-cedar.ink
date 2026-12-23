@@ -53,6 +53,7 @@ VAR nadelMapleFalls = 0
 VAR nadelCedarCreek = 0
 VAR wegMapleCedarFinchFallenBestanden = false
 VAR odetteGetroffen = false
+VAR odetteAmSee = false
 VAR flohmarktKarteErhalten = false
 VAR seite00Gefunden = false
 VAR finchBauerAGefunden = false
@@ -328,9 +329,10 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
     The sign says: “Flea market on the weekend.” #sprecher:erzaehler
     -> END
 }
-// Nach Akt 1 ist Odette unterwegs, sobald die Karte vergeben ist; vorher bleibt sie für die Fallen (S2, 23.12.2026).
-{endeAkt1Gesehen and flohmarktKarteErhalten:
-    Lamps and boxes still stand on the tables. Odette isn't here right now. #sprecher:erzaehler
+// Nach Akt 1 bleibt Odette nur für begonnene Fallen, bis die Karte vergeben ist; sonst ist sie unterwegs zum
+// Seeufer (orte.json, beide Bedingungen schließen sich aus; S2, 23.12.2026).
+{endeAkt1Gesehen and (flohmarktKarteErhalten or odetteAmSee or not odetteGetroffen):
+    Lamps and boxes still stand on the tables. {odetteGetroffen:Odette isn't here right now.|No one is here.} #sprecher:erzaehler
     -> END
 }
 {flohmarktKarteErhalten: -> flohmarkt_spaeter}

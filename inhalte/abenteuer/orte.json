@@ -3148,6 +3148,12 @@
           }
         },
         {
+          "name": "dingSchalter1",
+          "karte": "ironwood.museum",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.fahrkartenschalter"
+        },
+        {
           "name": "museumAusgang",
           "art": "uebergang",
           "ziel": {
@@ -5384,6 +5390,12 @@
           "karte": "portDelacroix.musikhaus",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.klavier"
+        },
+        {
+          "name": "dingKlavier9",
+          "karte": "portDelacroix.musikhaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier_plane"
         }
       ],
       "club": {

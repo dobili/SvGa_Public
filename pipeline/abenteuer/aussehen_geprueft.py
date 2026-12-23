@@ -41,7 +41,4 @@ _NOVA = "Der Pullover steht gegen die weiße Konzernjacke; das zweite Bild ist z
 OFFEN: dict[str, str] = {
     "nova:pullover:crossroads-raststaette.nova_bitte": _NOVA,
     "nova:pullover:silicon-bay-serverraum.schummelgeraete": _NOVA,
-    "benji:weste:weg-ironwood-silicon.testteam_bruecke_offen": (
-        "Er trägt eine Jacke; kleine Abweichung, mit der nächsten Änderung des Satzes"
-    ),
 }

@@ -26,10 +26,15 @@ from pipeline.abenteuer.moebelliste import lade_moebel
 OFFEN: dict[str, str] = {}  # gemeldete Stellen mit Grund; seit 23.12.2026 alle behoben
 
 
+def art_des_knotens(knoten: str) -> str:
+    """Art des Dings aus dem Knotennamen, wie beim Möbel. Beispiel: „fahrkartenschalter“ → „schalter“."""
+    return art_von(knoten) or knoten.split("_")[0]
+
+
 def dingausloeser(orte: list[dict]) -> dict[tuple[str, str], str]:
     """(Karte, Auslöser) → Art des Dings aus dem Dialog. Beispiel: „schachbrett_partie“ → „schachbrett“."""
     return {
-        (a["karte"], a["name"]): a["dialog"].split(".")[1].split("_")[0]
+        (a["karte"], a["name"]): art_des_knotens(a["dialog"].split(".")[1])
         for ort in orte
         for a in ort.get("ausloeser", [])
         if str(a.get("dialog", "")).startswith(f"{DIALOG}.")

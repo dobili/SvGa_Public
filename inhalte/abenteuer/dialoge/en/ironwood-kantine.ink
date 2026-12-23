@@ -272,7 +272,7 @@ Big Joe laughs so loudly the windows rattle. #sprecher:erzaehler
 // fort (orte.json, wenn); Big Joe holt die letzten Kisten, bis er in Akt 4 nach Crossroads fährt.
 // Das Stahlbrett steht seit dem Kauf in seiner Garage (ironwood-aussen.kauf).
 === big_joe_nach_kauf ===
-Big Joe sits on a chair between the boxes, tearing off packing tape. The sound echoes through the empty room. #sprecher:erzaehler
+Big Joe stands between the boxes, tearing off packing tape. The sound echoes through the empty room. #sprecher:erzaehler
 {~The garage is cramped, pal, but it's ours. I'm only here to fetch what belongs to us.|Thirty years, pal. And the boxes got packed in two hours.|Laurie said she'll help paint. The garage is getting green, like the flower boxes at Ruth's.} #sprecher:bigJoe #stimmung:nachdenklich
 + {mamaSpielt and not feierGesehen} [“Is there still going to be a party?”]
     // Wer die Feier abgelehnt hat, kann sie nachholen (Nebenquest ironwood.feier), jetzt in der Garage.

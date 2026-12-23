@@ -1447,11 +1447,15 @@
     },
     {
       "moebel": "baumstumpf",
-      "feld": [15, 158]
+      "feld": [15, 158],
+      "maske_fein": ["..####..", "..####..", "..####..", "..####.."],
+      "maske_fein_grund": "Der Stumpf ist nur 16 px breit, die Ränder des Bilds sind leer (Durchsicht der Kartenausnahmen 23.12.2026)"
     },
     {
       "moebel": "baumstumpf",
-      "feld": [17, 160]
+      "feld": [17, 160],
+      "maske_fein": ["..####..", "..####..", "..####..", "..####.."],
+      "maske_fein_grund": "Der Stumpf ist nur 16 px breit, die Ränder des Bilds sind leer (Durchsicht der Kartenausnahmen 23.12.2026)"
     }
   ],
   "ausloeser": [

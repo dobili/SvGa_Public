@@ -47,7 +47,7 @@
     "#ffffffffffffff~~~~~~~~~~~~~~~~~fffffffffffffffffffffffffffff~~~~~~~~~~~~~~~~~fffffffffffffffffffffffffffff~~~~~~~~~~~~~~~~~fffffff~~~ffffffff#ssssss#",
     "#ffffffffffffffffff~~~~~~~~~fffffffffffffffffffffffffffffffffffff~~~~~~~~~fffffffffffffffffffffffffffffffffffff~~~~~~~~~ffffffffffff~~~fffffff#ssssss#",
     "#fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff~~~~ffffff#ssssss#",
-    "#####################################################################################################################################~~~##############"
+    "#####################################################################################################################################~~~#####f########"
   ],
   "objekte": [
     {
@@ -1139,5 +1139,6 @@
   "fels": "canyon",
   "klippenhoehe": 5,
   "abkuerzung_ok": "offenesGelaende",
-  "wasserton": "canyon"
+  "wasserton": "canyon",
+  "sperren": [[141, 33]]
 }

@@ -36,11 +36,41 @@
     },
     {
       "moebel": "pd7Angel",
-      "feld": [4, 1]
+      "feld": [4, 1],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "........",
+        "........"
+      ],
+      "maske_fein_grund": "Vor der Rute an der Wand ist der Boden frei (Durchsicht der Kartenausnahmen 23.12.2026)"
     },
     {
       "moebel": "pd7Angel",
-      "feld": [6, 1]
+      "feld": [6, 1],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "........",
+        "........"
+      ],
+      "maske_fein_grund": "Vor der Rute an der Wand ist der Boden frei (Durchsicht der Kartenausnahmen 23.12.2026)"
     },
     {
       "moebel": "sc27RegalSeile",

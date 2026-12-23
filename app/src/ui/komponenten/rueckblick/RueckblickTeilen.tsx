@@ -12,7 +12,7 @@ import { useState } from "react";
 import { t, tZahl } from "../../../i18n/sprache";
 import { lerntageIm } from "../../../training/rueckblick";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
-import { TEILADRESSE, teilbildSvg } from "../teilen/teilbild";
+import { herkunftszeile, teilbildSvg } from "../teilen/teilbild";
 import { teileBild } from "../teilen/teileBild";
 import { monatMitJahr } from "./monatstext";
 import { kalenderSvg, rueckblickdateiname } from "./rueckblickbild";
@@ -29,7 +29,7 @@ function bildDesMonats(angabe: Rueckblickangabe): string {
     zeile: tZahl("rueckblick.teilen.zeile", tage.size, { anzahl: tage.size }),
     bild: kalenderSvg(angabe.monat, tage),
     fuss: t("app.titel"),
-    adresse: TEILADRESSE,
+    adresse: herkunftszeile(),
   });
 }
 

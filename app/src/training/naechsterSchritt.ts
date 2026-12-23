@@ -46,6 +46,8 @@ export interface Lage {
   readonly faelligAnzahl?: number;
   /** Startweg des Lesers (training/startweg.ts); ohne Angabe die Grundreihenfolge. */
   readonly weg?: Startweg;
+  /** Geschaffte Lektionen aus „Erste Schritte“ (training/ersteschritte/kursstand.ts). */
+  readonly lektionen?: readonly string[];
 }
 
 /** Ein Vorschlag: Satz, Knopf und Ziel. */

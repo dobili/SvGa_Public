@@ -582,9 +582,11 @@ Nimm einen Karton, irgendeinen. Wir gehen zusammen rein. #sprecher:mutter #stimm
 === einleitung_hinein ===
 // Geführte Wege (Wunsch des Autors, 20.11.2026): Beide gehen sichtbar zur Haustür, statt ins Haus
 // gebeamt zu werden; Mama zuerst, {held} folgt ihr (#gehe, oberwelt/gefuehrterweg.ts).
+// Mama bleibt neben der Tür stehen (4,21), statt durch sie zu verschwinden: Sonst folgte {held}
+// niemandem und stand allein davor (Verifizierer, 22.12.2026).
 * [Einen Karton nehmen und mit Mama hineingehen]
-    Mama geht voraus und hält die Haustür auf. #sprecher:erzaehler #gehe:mutterAussen>haustuer
-    Du nimmst den obersten Karton und folgst ihr. #sprecher:erzaehler #gehe:held>mutterAussen
+    Mama geht voraus und hält die Haustür auf. #sprecher:erzaehler #gehe:mutterAussen>4,21
+    Du nimmst den obersten Karton und folgst ihr. #sprecher:erzaehler #gehe:held>3,21
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 

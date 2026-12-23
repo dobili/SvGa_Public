@@ -24,6 +24,7 @@ import { themennameSchluessel, trainerZumThema } from "./themennamen";
 import { phasenschwaeche, UEBEN_JE_PHASE } from "./phasenschwaeche";
 import { musterFuer } from "./musterausPartien";
 import { BUCHBEZUG } from "../spiel/buchbezug";
+import { ERSTESCHRITTE, kursFertig, kursvorschlag } from "./ersteschritte/kursvorschlag";
 import { faellige } from "./wiederholung";
 
 /** Erst ab so vielen fälligen Karten lohnt der Vorschlag (P1, Fall 1). */
@@ -117,11 +118,14 @@ function faelligeKarten({ daten, jetzt, faelligAnzahl }: Lage): Vorschlag | null
 
 /**
  * Ob Aufgaben am Brett schon passen: wer die Grundlagen aus Kapitel 0 (Regeln, Notation) zu 80 %
- * gesehen oder schon einen Trainer abgeschlossen hat. Warum: Ein Neuling, der noch keine Figur
+ * gesehen, „Erste Schritte“ geschafft, den Weg „Spielen“ gewählt (dort kann man Schach) oder schon einen
+ * Trainer abgeschlossen hat. Warum: Ein Neuling, der noch keine Figur
  * ziehen kann, bekam sonst als Erstes eine Taktikaufgabe (Wunsch des Autors, 31.10.2026: Vorschläge
  * am Niveau des Nutzers ausrichten). Beispiel: frisch installiert → nein; Kapitel 0 gelesen → ja.
  */
-function bereitFuerAufgaben({ daten, kapitel }: Lage): boolean {
+export function bereitFuerAufgaben(lage: Lage): boolean {
+  const { daten, kapitel } = lage;
+  if (kursFertig(lage) || lage.weg === "spielen") return true;
   if (Object.values(daten.fortschritt.trainer).some((s) => s.durchgaenge > 0)) return true;
   const grundlagen = kapitel.find((k) => k.kapitel === GRUNDLAGENKAPITEL);
   if (!grundlagen || grundlagen.abbildungen.length === 0) return true;
@@ -342,6 +346,7 @@ export const VORSCHLAGSARTEN: readonly Vorschlagsart[] = [
   { kennung: "faellig", rang: 10, ermittle: faelligeKarten },
   { kennung: "tagesaufgabe", rang: 20, ermittle: tagesaufgabe },
   { kennung: "weiterlesen", rang: 30, ermittle: weiterlesen },
+  { kennung: ERSTESCHRITTE, rang: 35, ermittle: kursvorschlag },
   { kennung: "uebungen", rang: 40, ermittle: offeneUebungen },
   { kennung: "thema", rang: 50, ermittle: schwachesThema },
   { kennung: "muster", rang: 52, ermittle: muster },

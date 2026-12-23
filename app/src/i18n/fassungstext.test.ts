@@ -60,7 +60,14 @@ describe("Texte der Spielfassung", () => {
   it("ohne Buch: Meldeart, Adresse zum Weitergeben, Name der Sicherung", () => {
     expect(meldearten("spiel")).not.toContain("buch");
     expect(meldearten("voll")).toContain("buch");
-    expect(weitergabeadresse("spiel")).toBe("https://chessfare.com/");
+    expect(weitergabeadresse("spiel", false)).toBe("https://chessfare.com/");
+    for (const teil of ["weitergeben.text", "weitergeben.betreff"] as const) {
+      expect(tFassung(teil, {}, "spiel")).not.toContain("kostenlos");
+      expect(tFassung(teil, {}, "buch")).not.toMatch(/Abenteuer|Chessfare/);
+    }
+    // Die Apps aus dem Store nennen nie die kostenlose Webseite (Vorgabe des Autors, 22.12.2026).
+    expect(weitergabeadresse("spiel", true)).toContain("id=com.schachvongrundauf.chessfare");
+    expect(weitergabeadresse("buch", true)).toContain("id=com.schachvongrundauf.app");
     expect(weitergabeadresse("voll")).toMatch(/schach-von-grund-auf\.com\/installieren\/$/);
     const tag = new Date(2026, 11, 14);
     expect(dateiname(tag, "spiel")).toBe("chessfare-sicherung-2026-12-14.json");

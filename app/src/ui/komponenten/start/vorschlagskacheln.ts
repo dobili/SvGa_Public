@@ -11,6 +11,7 @@
 import {
   BookOpen,
   Dumbbell,
+  GraduationCap,
   LineChart,
   ListChecks,
   Puzzle,
@@ -51,6 +52,11 @@ export const KACHELARTEN: Readonly<Record<string, Kachelart>> = {
     Symbol: BookOpen,
     kurz: "buchlook.kurz.weiterlesen",
     kurzKlein: "buchlook.kurz.weiterlesenKlein",
+  },
+  ersteschritte: {
+    Symbol: GraduationCap,
+    titelAusNamen: "lektion",
+    kurz: "buchlook.kurz.ersteschritte",
   },
   uebungen: { Symbol: Dumbbell, titel: "buchlook.kachel.uebungen", kurz: "buchlook.kurz.uebungen" },
   thema: { Symbol: Target, titelAusNamen: "thema", kurz: "buchlook.kurz.thema" },

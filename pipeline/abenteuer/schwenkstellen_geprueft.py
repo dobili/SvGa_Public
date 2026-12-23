@@ -234,7 +234,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-aussen:Du gibst Mrs. Calloway", "maple-falls-aussen:{amplatz:Mrs. Calloway sieht",
         "maple-falls-diner:Hector wischt die Theke. Neben", "maple-falls-diner:Hector nimmt das Bild mit",
         "desert-springs-antiquariat:Mr. Okoro legt den", "desert-springs-antiquariat:Mr. Okoro hat die ganze",
-        "desert-springs-antiquariat:Mr. Okoro hat das Heft",
+        "desert-springs-antiquariat:Mr. Okoro hat das Heft", "cedar-creek-aussen:Ivy malt einen Strich",
         "maple-falls-aussen:Lily steht vor ihrem", "maple-falls-aussen:Lily hat das Kreidebrett",
         "maple-falls-aussen:Lily kaut auf ihrer", "maple-falls-aussen:Lily sagt es vor sich",
         "maple-falls-aussen:Lily zieht Caleb am", "maple-falls-aussen:Caleb starrt auf das",

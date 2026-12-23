@@ -29,6 +29,7 @@ describe("bilderreiheHtml", () => {
     const html = bilderreiheHtml("app", "en", (p) => !p.includes("fortschritt"), text);
     const bilder = [...html.matchAll(/src="([^"]+)"/g)].map((m) => m[1]);
     expect(bilder).toEqual([
+      "/werbung/app/en/kurs.webp",
       "/werbung/app/en/abbildung.webp",
       "/werbung/app/en/training.webp",
       "/werbung/app/en/partie.webp",

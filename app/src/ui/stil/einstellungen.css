@@ -233,3 +233,28 @@
 .einstellungszeile .einstellungen dt {
   display: none;
 }
+
+/* ---------- Erinnerung im Kalender (22.12.2026) ---------- */
+
+.erinnerung {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raster);
+}
+
+.erinnerung-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--raster);
+}
+
+.erinnerung-zeile input {
+  min-height: var(--tippflaeche);
+  padding: 0 var(--raster);
+  border: 1px solid var(--linie-stark);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+}

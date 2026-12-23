@@ -51,3 +51,17 @@ def test_erkennt_die_zwillinge_ohne_merker():
     console.log([...pruefe(stand, new Map(), ["zwillingeAGesehen"]).keys()].join("\\n"));
     """
     assert "cedarCreek.zwillinge cedar-creek-aussen.zwillinge" in _node("-e", skript).stdout
+
+
+@ohne_node
+def test_erkennt_zwillinge_und_busfahrer_nach_dem_sieg_ohne_merker():
+    """Verifizierer, 22.12.2026: Vier Zeilen und ein Einstieg vor der Buswahl blieben unter der Schwelle."""
+    skript = """
+    const { pruefe } = require("./pipeline/abenteuer/wiederholszene.cjs");
+    const stand = "pipeline/tests/altstaende/akt1-endeAkt1Gesehen.json";
+    const merker = ["zwillingeBGesehen", "ketteringBGesehen"];
+    console.log([...pruefe(stand, new Map(), merker).keys()].join("\\n"));
+    """
+    funde = _node("-e", skript).stdout
+    assert "cedarCreek.zwillinge cedar-creek-aussen.zwillinge" in funde
+    assert "cedarCreek.kettering cedar-creek-aussen.kettering (Einstieg)" in funde

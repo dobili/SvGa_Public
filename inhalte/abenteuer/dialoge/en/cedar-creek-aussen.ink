@@ -24,7 +24,9 @@ EXTERNAL oeffneLaden(laden)
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
 VAR ketteringAGesehen = false
+VAR ketteringBGesehen = false
 VAR zwillingeAGesehen = false
+VAR zwillingeBGesehen = false
 VAR arenaGesehen = false
 VAR begleiter = ""
 VAR rivalin = false
@@ -745,6 +747,11 @@ Tell the man at the museum the line is still running. #sprecher:kettering #stimm
 - -> bus_zurueck.wahl
 
 === kettering_b ===
+{ketteringBGesehen:
+    Still under review. Still running, too. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
+    -> bus_zurueck.wahl
+}
+~ ketteringBGesehen = true
 The line's under review, they told me. What there is to review, I couldn't say. #sprecher:kettering #stimmung:nachdenklich #gehe:held>kettering
 He looks down the street. #sprecher:erzaehler
 I'll keep driving it, anyway, as long as they let me. #sprecher:kettering #stimmung:nachdenklich
@@ -799,6 +806,12 @@ Then you'll never move! #sprecher:ivy #stimmung:lacht
 -> END
 
 === zwillinge_b ===
+{zwillingeBGesehen:
+    Ivy draws a tally mark on the slip of paper. Jonah draws one next to it. #sprecher:erzaehler
+    Thirteen all, says Miss Ashby. She can count. #sprecher:ivy #stimmung:lacht
+    -> END
+}
+~ zwillingeBGesehen = true
 The twins are standing on the sidewalk again. Ivy now has a slip of paper with tally marks. #sprecher:erzaehler
 Miss Ashby from the library keeps the list. She's the referee; the list hangs on the counter. #sprecher:ivy #stimmung:laechelt
 Thirteen to twelve. For me. #sprecher:jonah #stimmung:laechelt

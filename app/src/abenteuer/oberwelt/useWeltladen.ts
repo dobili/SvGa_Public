@@ -14,6 +14,7 @@
 import { liesPaketJson } from "../paket/paketlader";
 import { geraeuschquellenAus } from "../ton/geraeuschraum";
 import { klangorte } from "../ton/klangquelle";
+import { mitWache } from "./fensterwache";
 import type { Sperrangabe, Tiledkarte } from "./begehbar";
 import { ausEinschluss } from "./einschluss";
 import { istTeilchenart } from "./teilchen";
@@ -156,7 +157,7 @@ function starteSpiel(
   const start = frei ? { ...stand.position, ...frei } : stand.position;
   const eintrag = w.ort.karten.find((x) => x.kennung === w.kennung);
   // Licht aus orte.json (T6) vor der Tönung der Szene, beide vor der Spieluhr (uhrtoenung.ts).
-  const licht = lichtJetzt(w, stand);
+  const licht = mitWache(lichtJetzt(w, stand), w, stand);
   k.zeigeToenung(licht);
   // Musik und Dauergeräusch der Karte aus orte.json (T1, T2); fehlt die Datei, bleibt es still.
   // Klangquellen mit Reichweite (T28): Ort aus dem benannten Objekt der Tiled-Karte. Woher das

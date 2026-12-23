@@ -595,8 +595,8 @@ The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmu
         -> END
 - else:
     An empty landing on the black canal. No barge has tied up here in a long time. #sprecher:erzaehler
+    -> END
 }
--> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt grahamHale zu manchen Stunden
 // woanders hin (Bank am Bahnsteig, nachts Kantine);

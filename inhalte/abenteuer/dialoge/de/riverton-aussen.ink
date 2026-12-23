@@ -386,8 +386,8 @@ Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockp
         -> END
 - else:
     Am Anleger liegt ein Boot, aber niemand ist an Bord. Niemand hat eine Ansage gemacht. #sprecher:erzaehler
+    -> END
 }
--> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt albescu zu manchen Stunden
 // woanders hin (Bank an der Kaimauer, nachts Bahnhofshalle);

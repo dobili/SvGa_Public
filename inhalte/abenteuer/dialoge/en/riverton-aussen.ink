@@ -386,8 +386,8 @@ A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport �
         -> END
 - else:
     A boat is tied up at the landing, but nobody is on board. Nobody has announced anything. #sprecher:erzaehler
+    -> END
 }
--> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt albescu zu manchen Stunden
 // woanders hin (Bank an der Kaimauer, nachts Bahnhofshalle);

@@ -22,7 +22,7 @@ VAR amplatz = true
     -> END
 }
 ~ waltGetroffen = true
-{amplatz:Ein Mann mit Strohhut wischt sich die Hände an der Latzhose ab.|Ein Mann mit Strohhut und Latzhose sieht dir entgegen.} #sprecher:erzaehler
+{amplatz:Ein Mann mit oranger Kappe wischt sich die Hände an der Weste ab.|Ein Mann mit oranger Kappe sieht dir entgegen.} #sprecher:erzaehler
 Walt Miller. Das Tor ist meistens zu, wegen der Kühe. #sprecher:walt #stimmung:laechelt
 Wer es aufbekommt, ist hier willkommen. #sprecher:walt #stimmung:laechelt
 -> END

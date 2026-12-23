@@ -737,13 +737,13 @@ The coach and Sam walk ahead to the library. #sprecher:erzaehler #gehe:coachCeda
 // Stammbank am Platz und liest nachmittags eine Viertelstunde Zeitung in der Bibliothek. Seine
 // Story-Momente (Team kommt, Brief) halten ihn mit fest_wenn an der Haltestelle.
 === kettering_unterwegs ===
-{hierKarte == "cedarCreek.bibliothek":Mr. Kettering stands in the reading room, reading the newspaper back to front, his cap pushed back.|Mr. Kettering stands beside the bench on the square, eating a sandwich out of wax paper.} #sprecher:erzaehler
+{hierKarte == "cedarCreek.bibliothek":Mr. Kettering stands in the reading room, reading the newspaper back to front.|Mr. Kettering stands beside the bench on the square, eating a sandwich out of wax paper.} #sprecher:erzaehler
 {hierKarte == "cedarCreek.bibliothek":Ten minutes of newspaper. I know the route by heart, the news I don't.|Lunch break. The bus can wait, it's good at that.} #sprecher:kettering #stimmung:laechelt
 -> END
 
 === kettering_brief ===
 ~ briefKetteringZugestellt = true
-You hold the letter out to Mr. Kettering. He pushes his cap back and reads the address twice. #sprecher:erzaehler #gehe:held>kettering
+You hold the letter out to Mr. Kettering. He reads the address twice. #sprecher:erzaehler #gehe:held>kettering
 “To Mr. Amos Kettering, Surveyor, Cedar Creek.” That's my great-grandfather. He staked out the route, peg by peg. #sprecher:kettering #stimmung:ueberrascht
 Back then the bends didn't have names yet. #sprecher:kettering #stimmung:laechelt
 He reads, and at the last sentence he laughs, loud and long. #sprecher:erzaehler
@@ -757,7 +757,7 @@ Tell the man at the museum the line is still running. #sprecher:kettering #stimm
     Well, fourth board? The bus is waiting, and so am I. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
 - else:
     ~ ketteringAGesehen = true
-    The bus driver has pushed his cap back. #sprecher:erzaehler #gehe:held>kettering
+    The bus driver strokes his gray mustache. #sprecher:erzaehler #gehe:held>kettering
     Thirty-one years I've been driving this route. Every bend has a name. #sprecher:kettering #stimmung:laechelt
     Most of them I gave out myself. #sprecher:kettering #stimmung:laechelt
 }

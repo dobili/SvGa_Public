@@ -438,7 +438,7 @@ Ohne ihren Namen. #sprecher:erzaehler
 }
 Zwanzigtausend sind voll. Hier steht: Datensatz vollständig. #sprecher:zoe #stimmung:nachdenklich
 Danke für Ihre Teilnahme. #sprecher:zoe #stimmung:nachdenklich
-Mehr steht da nicht. Benji zieht den Reißverschluss seiner Weste auf. #sprecher:erzaehler
+Mehr steht da nicht. Benji zieht den Reißverschluss seiner Jacke auf. #sprecher:erzaehler
 -> END
 
 === testteam_bruecke_danach ===

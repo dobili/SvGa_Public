@@ -51,7 +51,6 @@ GEPRUEFT: dict[str, str] = {
     ),
     # Befund-Abbau 12.12.2026 (Auftrag „alles Offene beheben“): „Notzelt“ ist der Ort, nicht der Junge
     # aus dem Notzelt (Figurname „Junge aus dem Notzelt“).
-    "aufzaehlung:notzeltjunge:port-delacroix-aussen.abschied_mama@portDelacroix.aussen": "„das Notzelt“: Ort",
     "aufzaehlung:notzeltjunge:port-delacroix-turnhalle.vorwurf_stufen@portDelacroix.aussen": (
         "„vom Notzelt herüber“: Ort, aus dem Mama kommt"
     ),
@@ -82,7 +81,6 @@ GEPRUEFT: dict[str, str] = {
     "aufzaehlung:ray:crossroads-raststaette.varianten_tisch@crossroads.raststaette": (
         "„von Ray“: Herkunft des Bretts"
     ),
-    "aufzaehlung:pruitt:goldmine.lore@goldmine.stollen": "„sagt Mr. Pruitt immer“: Erinnerung",
     "aufzaehlung:pruitt:herausforderer-9.nora_gaestebuch_ende@ghostTown.hotel": (
         "Pruitt kommt erst zum Stein nach"
     ),
@@ -94,9 +92,6 @@ GEPRUEFT: dict[str, str] = {
         "Hectors Tischset in der Post"
     ),
     "aufzaehlung:tamsin:riverton-aussen.eli@riverton.aussen": "„kleiner als Tamsin“: Vergleich",
-    "aufzaehlung:botHerrVogel:weg-delacroix-desert.holloway@wegDelacroixDesert.canyonpfad": (
-        "der Vogel ist ein Tier"
-    ),
     "aufzaehlung:bigJoe:weg-ironwood-silicon.kowalczyk@wegIronwoodSilicon.raststaette": (
         "„wie Big Joe“: Vergleich"
     ),

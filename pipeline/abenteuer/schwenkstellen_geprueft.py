@@ -243,7 +243,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-aussen:Das Fahrrad steht fertig am", "maple-falls-aussen:Mrs. Calloway hebt eine",
         "maple-falls-aussen:Lily schiebt das Plastikpferd", "pinewood-camp-aussen:Er drückt dir einen",
         "pinewood-camp-aussen:Sam springt auf und reißt die",
-        "pinewood-camp-aussen:Dex und Mae klatschen sich", "pinewood-camp-aussen:Ezra reißt ein Blatt von",
+        "pinewood-camp-aussen:Dex und Mae klatschen sich", "pinewood-camp-aussen:Ezra reißt ein Blatt aus",
         "port-delacroix-aussen:Am Kai liegt ein Boot",
         "port-delacroix-turnhalle:Remy klemmt die Trompete unter",
         "port-delacroix-werkstatt:Céleste sieht auf den Hocker.", "riverton-aussen:{rivale} steht unter dem",

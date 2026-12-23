@@ -594,7 +594,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_philipp_erst ===
 ~ getroffenBotPhilipp = true
-{amplatz:Ein junger Mann in Weste zählt Münzen von einer Hand in die andere.|Ein junger Mann in Weste sitzt da und zählt Münzen von einer Hand in die andere.} #sprecher:erzaehler
+{amplatz:Ein junger Mann im grünen Hemd zählt Münzen von einer Hand in die andere.|Ein junger Mann im grünen Hemd sitzt da und zählt Münzen von einer Hand in die andere.} #sprecher:erzaehler
 Philipp, angenehm. Ich verwalte das Schleusengeld. Jede Münze zählt. #sprecher:botPhilipp #stimmung:laechelt
 Beim Schach ist es genauso. Ein Bauer ist eine Münze. Wer mehr hat, ist reicher. #sprecher:botPhilipp #stimmung:laechelt
 Meine Schwester Svenja verschenkt Figuren, ich nie. Einen geschenkten Bauern lehne ich nie ab. #sprecher:botPhilipp #stimmung:laechelt

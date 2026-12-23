@@ -228,7 +228,7 @@ VAR nadelSummitCity = 0
     -> runde3_spielen
 }
 ~ novaHandGesehen = true
-She's already sitting there, her hair tied back so you can see both ears. You're meant to notice. #sprecher:erzaehler #gehe:held>7,13;turnierleiterin>8,14
+She's already sitting there, tucking her hair behind her ears with both hands. There's nothing in either ear, and you're meant to notice. #sprecher:erzaehler #gehe:held>7,13;turnierleiterin>8,14
 Next to the clock lies something small and skin-colored, out in the open where everyone can see it. The tournament director is holding a detector. #sprecher:erzaehler #stelle:held>7,13>sitzt:rechts
 Nova shakes your hand. Hers is trembling so hard you feel it up to your elbow. #sprecher:erzaehler
 I haven't played a tournament game on my own in two years. I don't know how to start. #sprecher:nova #stimmung:nachdenklich
@@ -317,7 +317,6 @@ Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachde
 White jacket, the logo on the sleeve. He's one of them. He won all four, none of them longer than an hour. #sprecher:juno #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Kade war nicht im Bild.
 At table two a boy in white is putting away his pieces. He holds his head perfectly straight. #sprecher:erzaehler #schwenk:kade
-His hair falls over his ears. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Die Aussage (Szene 105)

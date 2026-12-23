@@ -88,7 +88,7 @@ GEPRUEFT: dict[tuple[str, str], str] = {
     ("herausforderer-10.ink", "Duarte. Bei Alarm sitze ich"): (
         "Stufe 9, Charakter „angreifer“ (engine/gegnerliste); Vergleich, keine zählbare Zusage"
     ),
-    ("herausforderer-10.ink", "Hoffmann, mir gehört der Laden"): BEGRUESSUNG,
+    ("herausforderer-10.ink", "{amplatz:Hoffmann, mir gehört der Laden"): BEGRUESSUNG,
     ("herausforderer-10.ink", "Ich spiele alles: Angriff, Verteidigung, Endspiel"): (
         "Stufe 9, Charakter „solide“, Stil universell: keine Vorliebe, die man zählen könnte"
     ),

@@ -205,7 +205,7 @@ Nimm dir Zeit, mein Kind. Das Siegel hat so lange gewartet, es wartet auch noch 
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === teague_unterwegs ===
-{ablauf == "nacht": In der Kantine steht Mr. Teague an der Theke, einen Becher Tee in der Hand, und erzählt von früher.|Mr. Teague sitzt draußen auf einer Bank, den Museumsschlüssel an einer Schnur um den Hals.} #sprecher:erzaehler
+{ablauf == "nacht": In der Kantine steht Mr. Teague am Ende der Tischreihe, einen Becher Tee in der Hand, und erzählt von früher.|Mr. Teague sitzt draußen auf einer Bank, den Museumsschlüssel an einer Schnur um den Hals.} #sprecher:erzaehler
 Das Museum ist zu. Es hat ja nur geöffnet, wenn ich da bin. #sprecher:teague #stimmung:laechelt
 -> END
 

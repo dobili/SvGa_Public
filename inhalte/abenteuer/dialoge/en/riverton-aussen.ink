@@ -203,7 +203,7 @@ She doesn't take it right away. #sprecher:erzaehler #pause:2
 That's his. The round handle. #sprecher:albescu #stimmung:froh
 I'd know it anywhere. #sprecher:albescu #stimmung:froh
 She laughs, and at the same time wipes her eyes with the back of her hand. #sprecher:erzaehler
-The lock sticks. It takes both of you and a drop of oil from a little can in her apron. #sprecher:erzaehler #klang:schloss
+The lock sticks. It takes both of you and a drop of oil from a little can in her shirt pocket. #sprecher:erzaehler #klang:schloss
 Then the door opens. #sprecher:erzaehler
 // Anwesenheit (28.11.2026): Sie wartet im Schuppen am Rad (riverton.albescuSchuppen), bis du es
 // genommen hast; draußen steht sie erst danach wieder (orte.json, wenn).

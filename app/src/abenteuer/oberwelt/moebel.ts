@@ -65,7 +65,7 @@ export interface Moebelangabe extends Tuerangabe {
   readonly dach_umriss?: boolean;
   /**
    * Schon kahl gezeichneter Laubbaum (Gemini, Befund des Autors 7.12.2026): nur er steht im
-   * Winter ohne Schnee, fahl gefärbt wie eine Pflanze (jahreszeitfarben.ts, Sorte „pflanze“).
+   * Winter ohne Schnee, fahl gefärbt wie eine Pflanze (jahreszeitfarben.ts, Sorte „kahl“).
    */
   readonly kahl?: boolean;
   /** Lichtquelle im Dunkeln (lichtquellen.ts): true markiert, false nimmt aus (ausgeschaltete Lampe). */
@@ -245,11 +245,11 @@ export function richteMoebelrahmenEin(szene: Phaser.Scene, moebel: readonly Moeb
 
 /**
  * Die Sorte eines Möbels für die Jahreszeit (jahreszeitfarben.ts); ein schon kahl gezeichneter
- * Laubbaum (Katalogfeld `kahl`) zählt als Pflanze: im Winter ohne Schnee fahl, im Herbst nicht bunt.
- * Beispiel: `ntKahlCity14` (art baum, kahl) → pflanze; `sb5Baum` (art baum) → laubbaum.
+ * Laubbaum (Katalogfeld `kahl`) ist seine eigene Sorte: Nur der Rasenfleck am Stamm färbt sich mit.
+ * Beispiel: `ntKahlCity14` (art baum, kahl) → kahl; `sb5Baum` (art baum) → laubbaum.
  */
 function sorteDes(m: Moebel): Sorte {
-  return m.angabe.kahl === true ? "pflanze" : sorte(m.name, m.angabe.art);
+  return m.angabe.kahl === true ? "kahl" : sorte(m.name, m.angabe.art);
 }
 
 /**

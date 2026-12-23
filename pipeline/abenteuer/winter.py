@@ -266,14 +266,16 @@ def faerbe(wie: str, zeit: str, breite: int, hoehe: int, pixel: list, dach: Dach
     if zeit == "winter_mild":
         # Schilf, Strandgras und der Boden unter Bäumen: fahl wie das Gras. Das Laub fällt nicht durch
         # Rechnen; in diesen Szenen stehen gezeichnete kahle Bäume (test_abenteuer_kahle_baeume.py).
-        if wie in ("laubbaum", "pflanze"):
+        if wie in ("laubbaum", "pflanze", "kahl"):
             return [(*fahlfarbe(*p[:3]), p[3]) if p[3] else p for p in pixel]
         return gedaempft(breite, hoehe, pixel) if wie == "busch" else list(pixel)
     if wie == "haus":
         return dachschnee(breite, hoehe, pixel, dach)
-    if wie == "busch" and max(hoehe, breite) >= HECKE_STRECKUNG * min(hoehe, breite):
-        from pipeline.abenteuer.schneeflaechen import heckenschnee  # nutzt diese Datei
+    from pipeline.abenteuer.schneeflaechen import heckenschnee, kahlschnee  # nutzt diese Datei
 
+    if wie == "kahl":
+        return kahlschnee(breite, hoehe, pixel)
+    if wie == "busch" and max(hoehe, breite) >= HECKE_STRECKUNG * min(hoehe, breite):
         return heckenschnee(breite, hoehe, pixel)
     return schneekappen(breite, hoehe, pixel)
 
@@ -297,8 +299,8 @@ def winterliche_moebel(
 
     neu = Image.new("RGBA", rgba.size)
     pixel = list(rgba.getdata())
-    # Schon kahl gezeichnete Laubbäume (Katalogfeld ``kahl``, Gemini 7.12.2026) nur fahl wie eine Pflanze
-    wie = "pflanze" if (angabe or {}).get("kahl") else sorte(name, art)
+    # Schon kahl gezeichnete Laubbäume (Katalogfeld ``kahl``): nur ihr Rasenfleck am Stamm wird fahl oder weiß
+    wie = "kahl" if (angabe or {}).get("kahl") else sorte(name, art)
     farben = faerbe(wie, zeit or "winter", rgba.width, rgba.height, pixel, zeilen)
     if wie == "haus" and (angabe or {}).get("dach_umriss") and (zeit or "winter") == "winter":
         from pipeline.abenteuer.schneeflaechen import umriss_bewahrt  # nutzt diese Datei

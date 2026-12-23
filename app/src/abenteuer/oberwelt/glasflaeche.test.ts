@@ -13,16 +13,19 @@ describe("glaszeilen", () => {
     expect(glaszeilen([[2, 4, 9]], 9, 0)).toEqual([]);
   });
 
-  it("die Daten des runden Fensters liegen im Bild (32 × 32) und lassen das Fensterkreuz frei", () => {
-    const zeilen = glasdaten.innen.mf12FensterRund;
-    for (const [y = -1, von = -1, bis = 99] of zeilen) {
-      expect(y).toBeGreaterThanOrEqual(0);
-      expect(y).toBeLessThan(32);
-      expect(von).toBeGreaterThanOrEqual(0);
-      expect(bis).toBeGreaterThan(von);
-      expect(bis).toBeLessThanOrEqual(32);
+  it("die Glasflächen innen liegen im Bild (32 × 32), jedes Fenster hat eine", () => {
+    for (const zeilen of Object.values(glasdaten.scheiben)) {
+      for (const [y = -1, von = -1, bis = 99] of zeilen) {
+        expect(y).toBeGreaterThanOrEqual(0);
+        expect(y).toBeLessThan(32);
+        expect(von).toBeGreaterThanOrEqual(0);
+        expect(bis).toBeGreaterThan(von);
+        expect(bis).toBeLessThanOrEqual(32);
+      }
     }
-    // Querholz in den Zeilen 15 und 16.
-    expect(zeilen.some(([y]) => y === 15 || y === 16)).toBe(false);
+    for (const scheibe of Object.values(glasdaten.innen))
+      expect(Object.keys(glasdaten.scheiben)).toContain(scheibe);
+    // Querholz des runden Fensters in den Zeilen 15 und 16.
+    expect(glasdaten.scheiben.rund.some(([y]) => y === 15 || y === 16)).toBe(false);
   });
 });

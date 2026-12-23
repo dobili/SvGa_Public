@@ -36,8 +36,10 @@ interface Fensterhaus {
   readonly zeilen: readonly Glaszeile[];
 }
 
-/** Glasflächen je Möbel: Zeile, erste Spalte, Spalte nach der letzten (Bildpixel). */
-const INNEN = glasdaten.innen as unknown as Readonly<Record<string, readonly Glaszeile[]>>;
+/** Glasflächen: Zeile, erste Spalte, Spalte nach der letzten (Bildpixel). */
+const SCHEIBEN = glasdaten.scheiben as unknown as Readonly<Record<string, readonly Glaszeile[]>>;
+/** Fenster von innen: Möbel → Scheibe; mehrere Namen teilen sich ein Bild (wzFenster, mf2Fenster). */
+const INNEN: Readonly<Record<string, string>> = glasdaten.innen;
 const AUSSEN = glasdaten.aussen as unknown as Readonly<Record<string, Fensterhaus>>;
 /** Farbe zum Malnehmen: Himmelblau (0x96c4e8) wird Nachtblau wie im Bild „Fenster bei Nacht“. */
 const NACHTGLAS = 0x35_38_58;
@@ -124,7 +126,7 @@ export class Glasschicht {
 
   /** Legt die Scheibe zu einem Möbelbild an, wenn seine Glasflächen bekannt sind. */
   private nimm(eintrag: Gemerkt): void {
-    const innen = INNEN[eintrag.moebel.name];
+    const innen = SCHEIBEN[INNEN[eintrag.moebel.name] ?? ""];
     if (innen) {
       const glas = this.scheibe(eintrag, innen);
       glas.setTint(NACHTGLAS).setBlendMode(Phaser.BlendModes.MULTIPLY);

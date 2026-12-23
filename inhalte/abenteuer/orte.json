@@ -752,8 +752,8 @@
           "name": "ort.cedarCreek.bibliothek",
           "innen": true,
           "eingang": {
-            "dialog": "cedar-creek-bibliothek.lesesaal_morgen",
-            "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht lesesaalMorgen"
+            "dialog": "cedar-creek-bibliothek.bibliothek_eingang",
+            "wenn": "(nachtImLesesaal und nicht teamAngekommen und nicht lesesaalMorgen) oder (teamAngekommen und nicht bretterVerteilt und nadelCedarCreek == 0 und (siegeCedarCreekDexPartie > 0 oder remisCedarCreekDexPartie > 0))"
           },
           "musik": "musik/cedar-creek.bibliothek.m4a",
           "geraeusch": "klang/uhr_ticken.m4a",
@@ -937,18 +937,25 @@
           "nachtszene": "nachtImLesesaal und nicht teamAngekommen"
         },
         {
+          "kennung": "cedarCreek.juno",
+          "name": "figur.juno.name",
+          "sprite": "figuren/juno.png",
+          "dialog": "cedar-creek-bibliothek.juno_clubkampf",
+          "wenn": "teamAngekommen und nicht endeAkt1Gesehen"
+        },
+        {
           "kennung": "cedarCreek.coachBibliothek",
           "name": "figur.coachDelgado.name",
           "sprite": "figuren/coach-delgado.png",
           "dialog": "cedar-creek-bibliothek.coach_clubkampf",
-          "wenn": "teamAngekommen und nadelCedarCreek == 0"
+          "wenn": "teamAngekommen und nicht endeAkt1Gesehen"
         },
         {
           "kennung": "cedarCreek.samBibliothek",
           "name": "figur.sam.name",
           "sprite": "figuren/sam.png",
           "dialog": "cedar-creek-bibliothek.sam_clubkampf",
-          "wenn": "teamAngekommen und nadelCedarCreek == 0"
+          "wenn": "teamAngekommen und nicht endeAkt1Gesehen"
         },
         {
           "kennung": "cedarCreek.okaforArchiv",

@@ -42,6 +42,10 @@ VAR remisCedarCreekDexPartie = 0
 VAR nadelCedarCreek = 0
 VAR clubkampfCedarCreekBesprochen = 0
 VAR teamAngekommen = false
+// Auswärtsspiel an drei Brettern (Auftrag 23.12.2026): der Coach hat die Bretter verteilt; Juno sitzt an
+// ihrem Brett (orte.json cedarCreek.juno) und geht erst nach dem Ergebnis wieder mit (begleiter).
+VAR bretterVerteilt = false
+VAR begleiter = ""
 VAR nadelRiverton = 0
 VAR nadelIronwood = 0
 // Alltag nach Akt 1 (Querschnitt 17.11.2026): tiefpunktGesehen setzt port-delacroix-turnhalle.ink.
@@ -200,7 +204,25 @@ Am Morgen fällt Licht durch die hohen Fenster. Draußen hupt ein Bus. #sprecher
 Das Team! #sprecher:juno #stimmung:froh
 -> END
 
+=== bibliothek_eingang ===
+// Zwei Szenen beim Betreten: der Morgen nach der Nacht im Lesesaal, danach die Aufstellung mit dem Team.
+{teamAngekommen: -> bretter_verteilen}
+-> lesesaal_morgen
+
+=== bretter_verteilen ===
+{bretterVerteilt: -> END}
+An den Lesetischen stehen zwei Bretter. Sam sitzt schon, Dex ihm gegenüber. #sprecher:erzaehler #schwenk:samBibliothek
+Cedar Creek bringt drei Bretter zusammen, also spielen wir an dreien. #sprecher:coachDelgado #stimmung:laechelt #schwenk:coachBibliothek
+Sam spielt am ersten Brett, Juno am zweiten. {held}, du nimmst das letzte. #sprecher:coachDelgado #stimmung:froh
+Das letzte Brett ist meins. Vorn sollen die Jungen spielen. #sprecher:okafor #stimmung:laechelt #schwenk:okafor
+Wieder Mae. Diesmal zähle ich ihre Springer. #sprecher:juno #stimmung:laechelt #schwenk:held
+~ bretterVerteilt = true
+~ begleiter = ""
+-> END
+
 === okafor_clubkampf ===
+// Alte Stände und wer den Coach vorher nicht gehört hat (Partie gegen Dex erst nach dem Betreten).
+{teamAngekommen and not bretterVerteilt: -> bretter_verteilen}
 // Runde 11 (VC86 bis VC88, Roman Kapitel 15): still gespannt, die Uhr zählt mit. Keine Ansage der
 // Falle vor der Partie. Mrs. Okafor nach der Sternennacht in der Fassung „müde“ (gibt es noch
 // nicht). Die Partie spielt cedarCreek.clubkampf; die Momente darin stehen in begegnungen.json.
@@ -208,7 +230,7 @@ In der Bibliothek flüstert man auch beim Schach. Der lange Tisch ist geräumt b
 // Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 29, 30): keine Nadel auf dem Tisch; der Coach
 // pfeift außer Bild (nur Ton), Miss Ashby steht auf keiner Karte.
 Mrs. Okafor zeigt dir die Nadel und steckt sie wieder ein: ein kleines Buch aus Metall, aufgeschlagen, mit einem Springer. #sprecher:erzaehler
-{teamAngekommen: Außerhalb des Lichtkreises hält das ganze Team den Atem an. #sprecher:erzaehler}
+{teamAngekommen: An den Lesetischen wird schon gespielt. #sprecher:erzaehler}
 {sternennachtGesehen:
     Ich bin gestern zu lange aufgeblieben. Das ist deine Schuld und die der Sterne. #sprecher:okafor #stimmung:laechelt
     Ich beschwere mich nicht. #sprecher:okafor #stimmung:laechelt
@@ -256,6 +278,13 @@ Sie faltet die Hände und sieht dich über die Brille an. #sprecher:erzaehler
 // Lektorat der Lesefassung, 17.11.2026: Der Erzählsatz stand in Mrs. Okafors Sprechzeile.
 Sie reicht dir die Nadel über das Brett. #sprecher:erzaehler #klang:fanfare
 {sternennachtGesehen:Revanche, wenn ich ausgeschlafen bin.|Noch einmal, wenn du magst.} #sprecher:okafor #stimmung:laechelt
+// Ergebnis des Auswärtsspiels: Sam gewinnt, Juno spielt remis; mit einem Remis des Helden 2:1, sonst 2½:½.
+{bretterVerteilt:
+    Die anderen sind fertig und stehen um dein Brett. #sprecher:erzaehler
+    Gewonnen. Dex hat sich verrechnet. Einmal. #sprecher:sam #stimmung:laechelt #schwenk:samBibliothek
+    Remis. Und meine Dame lebt noch! #sprecher:juno #stimmung:froh #schwenk:held
+    {ausgangCedarCreekClubkampf == "remis":Ein Sieg, zwei Remis. Zwei zu eins für Maple Falls.|Zwei Siege, ein Remis. Zweieinhalb zu einhalb für Maple Falls.} #sprecher:coachDelgado #stimmung:froh
+}
 {teamAngekommen:
     Coach Delgado pfeift. In der Bibliothek. #sprecher:erzaehler #klang:pfiff
     Irgendwo fällt ein Stempel herunter. #sprecher:erzaehler
@@ -273,6 +302,7 @@ Sie reicht dir die Nadel über das Brett. #sprecher:erzaehler #klang:fanfare
 // sieben; bis dahin wartet ihr am Steg, wo es still ist.
 Der Bus fährt erst um sieben. Bis dahin warten wir am Steg, da ist es still. #sprecher:juno #stimmung:laechelt
 Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #sprecher:juno #stimmung:laechelt
+~ begleiter = "juno"
 -> END
 
 === okafor_nach_niederlage ===
@@ -281,6 +311,7 @@ Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #spreche
 {zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:Diesmal nicht. Das ging schnell. Noch einmal, und diesmal langsam?|Diesmal nicht. Aber du hast lange gehalten – noch einmal?} #sprecher:okafor #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
+{bretterVerteilt and nadelCedarCreek == 0: An den anderen Brettern wird noch gespielt. #sprecher:erzaehler}
 {not abschiedGesehen:
     Sie wartet, bis du ungeduldig wirst. Werde es nicht, dann wartet sie umsonst. #sprecher:ambrose #stimmung:nachdenklich
 }
@@ -314,6 +345,7 @@ Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #spreche
 - not dexGetroffen: -> dex_erstes_treffen
 - not reiheDexBestanden: -> dex_reihe
 - reiheMaeBestanden and nadelCedarCreek == 0 and not dexPartieGeschafft(): -> dex_partie
+- bretterVerteilt and teamAngekommen and nadelCedarCreek == 0: -> dex_am_brett
 - else: -> dex_alltag
 }
 
@@ -415,6 +447,7 @@ Danach erzähl ich dir was. Über heute Nacht. #sprecher:mae #stimmung:froh
 - not reiheMaeBestanden: -> mae_reihe
 - nadelCedarCreek == 0 and not dexPartieGeschafft(): -> mae_erst_dex_partie
 - not maeEingeladen and not nachtImLesesaal: -> mae_einladung
+- bretterVerteilt and teamAngekommen and nadelCedarCreek == 0: -> mae_am_brett
 - else: -> mae_alltag
 }
 
@@ -596,10 +629,37 @@ Mae wartet mit ihren Mattbildern. Die mit den Namen. #sprecher:dex #stimmung:neu
 // (cedarCreek.coachBibliothek, samBibliothek); vorher redeten sie nur im Text.
 
 === coach_clubkampf ===
+{nadelCedarCreek > 0:
+    {~Der Bus fährt um sieben. Bis dahin trinke ich Kaffee mit Mrs. Okafor.|Unser erstes Auswärtsspiel. Ich pfeife heute noch dreimal, nur dass du es weißt.} #sprecher:coachDelgado #stimmung:laechelt
+    -> END
+}
+{not bretterVerteilt and dexPartieGeschafft(): -> bretter_verteilen}
 {~Erst zählen, dann ziehen. Und flüstern, wir sind in einer Bibliothek.|Mrs. Okafor spielt seit sechzig Jahren. Lass dich nicht von der Strickjacke täuschen.} #sprecher:coachDelgado #stimmung:laechelt
 -> END
 
+=== juno_clubkampf ===
+// Nur wenn das Gespräch nach dem Sieg abgebrochen wurde: Sie geht dann hier wieder mit.
+{nadelCedarCreek > 0:
+    Der Bus fährt erst um sieben. Komm, wir warten am Steg. #sprecher:juno #stimmung:laechelt
+    ~ begleiter = "juno"
+    -> END
+}
+{~Psst. Ich zähle gerade ihre Springer.|Mae guckt mich an, als wüsste sie schon, wie das Matt heißt.} #sprecher:juno #stimmung:laechelt
+-> END
+
+=== dex_am_brett ===
+{~Sam zieht, ohne vorher zu rechnen. Ich suche noch den Fehler im Schaltplan.|Psst. Ich rechne.} #sprecher:dex #stimmung:nachdenklich
+-> END
+
+=== mae_am_brett ===
+{~Juno zählt meine Springer! Auf die Läufer achtet sie nicht.|Das hier hat noch keinen Namen. Noch nicht!} #sprecher:mae #stimmung:froh
+-> END
+
 === sam_clubkampf ===
+{nadelCedarCreek > 0:
+    {~Dex zeigt mir seinen Roboter. Bis der Bus fährt, kann der vielleicht rochieren.|Gewonnen hab ich im Sitzen. Den Roboter seh ich mir im Stehen an.} #sprecher:sam #stimmung:lacht
+    -> END
+}
 {~Dex rechnet alles dreimal nach. Das dauert, ist aber kein Grund zum Gähnen.|Ich hab Mae gefragt, ob sie Angst hat. Sie hat gefragt, wovor.} #sprecher:sam #stimmung:laechelt
 -> END
 

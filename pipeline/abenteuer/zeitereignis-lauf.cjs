@@ -17,7 +17,10 @@
 //
 // Aufruf aus dem Hauptordner:
 //   node pipeline/abenteuer/zeitereignis-lauf.cjs [--startwerte 1,2,3] [--spieler gruendlich,eilig,launisch]
-//     [--sekunden 300] [--bestand]
+//     [--sekunden 300] [--bestand] [--dinge]
+// `--dinge` prüft auch die Dialoge an Dingen (Auslöser „dialog“ und „gegenstand“) und wer dort geht
+// (#gehe). Warum (23.12.2026): Seit nachts alle zu Hause sind, konnte Mr. Pruitt am Tresen sprechen,
+// ohne da zu sein. Mit SIM_STUNDE=23 oder 3 beginnt der Lauf in der Nacht.
 // Ausgabe: je Fund Art, Stelle, Karte, Sprecher und Zeile; mit --bestand dazu je Ereignis, wie oft es
 // lief, auf welchen Karten und mit welchen Begleitern. Rückgabewert 1, wenn es Funde gibt.
 // Dauertest: pipeline/tests/test_abenteuer_zeitereignis.py (mit ABENTEUER_SIMULATION=1).
@@ -42,8 +45,8 @@ const ZUHAUSE = /\b(zu Hause|daheim|im Wohnzimmer|in der Küche|in deinem Zimmer
 const ANRUF = /\bDein (Telefon|Handy)\b/;
 const ZUHAUSE_KARTEN = new Set(["mapleFalls.wohnzimmer", "mapleFalls.zimmer", "mapleFalls.kueche"]);
 
-/** Ereignisdialoge: Knoten → Art (zeitbruecke, eingang, uebergang). */
-function ereignisse() {
+/** Ereignisdialoge: Knoten → Art (zeitbruecke, eingang, uebergang, mit `dinge` auch ding). */
+function ereignisse(dinge) {
   const arten = new Map();
   NACHHER.clear();
   const zb = JSON.parse(fs.readFileSync(path.join(DATEN, "zeitbruecken.json"), "utf8")).eintraege;
@@ -55,6 +58,7 @@ function ereignisse() {
       for (const e of liste) if (e.dialog && !arten.has(e.dialog)) arten.set(e.dialog, "eingang");
     }
     for (const a of ort.ausloeser || []) {
+      if (dinge && a.art !== "uebergang" && a.dialog && !arten.has(a.dialog)) arten.set(a.dialog, "ding");
       if (a.art !== "uebergang" || !a.dialog) continue;
       if (!arten.has(a.dialog)) arten.set(a.dialog, "uebergang");
       // `nachher` (oberwelt/eingang.ts): Die App spielt den Dialog erst auf der Zielkarte; die
@@ -67,7 +71,7 @@ function ereignisse() {
 /** Dialoge der Übergänge mit `nachher` → Zielkarte und Bedingung des Übergangs. Gilt sie nicht
  * (Wegsperre: das Testteam lässt nicht durch), läuft der Dialog vor dem Wechsel (oberwelt/eingang.ts). */
 const NACHHER = new Map();
-const EREIGNISSE = ereignisse();
+const EREIGNISSE = ereignisse(process.argv.includes("--dinge"));
 
 /** Sprecher einer Objektliste wie sprecherDer, dazu die Statisten (Fährmann pike am Steg). */
 function anwesende(welt, st, karte, mitBedingung) {
@@ -98,6 +102,19 @@ function istDa(welt, st, offen, wer) {
   const jetzt = anwesende(welt, jetztStand, offen.karte, true);
   const mit = begleiter(welt, jetztStand, offen.karte);
   return [wer, figur].some((n) => jetzt.has(n) || mit.has(n));
+}
+
+/** Wer an einem Ding losgeht (#gehe:FIGUR>ZIEL), muss auf der Karte stehen. */
+function pruefeGehende(welt, st, offen, tags, text, lauf, funde) {
+  const gehe = (tags || []).map((t) => t.trim()).filter((t) => t.startsWith("gehe:"));
+  for (const weg of gehe.flatMap((t) => t.slice("gehe:".length).split(";"))) {
+    const wer = weg.split(">")[0].trim();
+    if (OHNE_PLATZ.has(wer) || istDa(welt, st, offen, wer)) continue;
+    const stelle = `${offen.knoten} (${st.stunde} Uhr)`;
+    const schluessel = ["gehe", offen.knoten, offen.karte, wer].join("|");
+    if (GEPRUEFT[schluessel]) continue;
+    merke(funde, { art: offen.art, stelle, karte: offen.karte, wer, text, pruefung: "gehe", schluessel }, lauf);
+  }
 }
 
 /** Der Mitleser: nur Ereignisdialoge, streng gegen den Moment. */
@@ -134,6 +151,7 @@ function neuerPruefer(welt, st, lauf, funde, bestand) {
       if (bild !== undefined) offen.bild = bild !== "aus";
       if (offen.bild || tagWert(tags, "erinnerung") !== undefined) return;
       const wer = (tagWert(tags, "sprecher") || "erzaehler").trim();
+      if (offen.art === "ding") pruefeGehende(welt, st, offen, tags, sauber, lauf, funde);
       bestand.get(offen.knoten).sprecher.add(wer);
       const stelle = offen.knoten.split(".")[0] + "." + ((offen.geschichte.state.currentPathString || "").split(".")[0] || offen.knoten.split(".")[1]);
       const kopf = { art: offen.art, stelle, karte: offen.karte, wer, text: sauber };
@@ -146,7 +164,7 @@ function neuerPruefer(welt, st, lauf, funde, bestand) {
       if (offen.erste !== undefined && ANRUF.test(offen.erste)) return;
       if (OHNE_PLATZ.has(wer) || istDa(welt, st, offen, wer)) return;
       const schluessel = ["sprecher", stelle, offen.karte, wer].join("|");
-      if (!GEPRUEFT[schluessel]) merke(funde, { ...kopf, pruefung: "sprecher", schluessel }, lauf);
+      if (!GEPRUEFT[schluessel]) merke(funde, { ...kopf, pruefung: "sprecher", schluessel, stunde: st.stunde }, lauf);
     },
     waehle(antworten) {
       return Math.floor(zufall(st) * antworten.length);
@@ -199,7 +217,7 @@ function hauptprogramm(liste) {
     console.log(`Nie gelaufen (${nie.length}): ${nie.join(", ")}`);
   }
   for (const f of funde.values())
-    console.log(`${f.pruefung} ${f.art} ${f.stelle} auf ${f.karte}: ${f.wer} – „${f.text}“ (${f.laeufe.join(", ")})`);
+    console.log(`${f.pruefung} ${f.art} ${f.stelle} auf ${f.karte}: ${f.wer}${f.stunde === undefined || f.stunde === null ? "" : `, ${f.stunde} Uhr`} – „${f.text}“ (${f.laeufe.join(", ")})`);
   console.log(`${funde.size} Funde`);
   return funde.size > 0 ? 1 : 0;
 }

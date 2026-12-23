@@ -18,7 +18,7 @@ export interface Wartelage {
   readonly moeglich: boolean;
   readonly stunde: number;
   readonly tag: number;
-  /** Textschlüssel, wann das nächste Ziel wieder da ist, wenn es gerade schläft (zielruhe.ts). */
+  /** Satz, wann das nächste Ziel wieder da ist, wenn es gerade schläft (zielruhe.ts). */
   readonly ruht: string | null;
 }
 

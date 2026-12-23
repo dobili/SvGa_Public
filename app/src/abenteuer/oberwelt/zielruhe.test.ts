@@ -10,6 +10,7 @@ import texte from "../../../../inhalte/abenteuer/texte/de.json";
 import type { Spieldaten } from "../daten/laden";
 import type { Tagesablaeufe } from "../regeln/tagesablauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { tSpiel } from "../texte/texte";
 import { zielruhe } from "./zielruhe";
 
 const daten = { ...quests, ...orte, runden: [], begegnungen: [] } as unknown as Spieldaten;
@@ -35,17 +36,39 @@ describe("zielruhe", () => {
 
   it("nennt nach 23 Uhr den Abend an der Stahlbrücke, vorher nichts", () => {
     for (const h of [7, 19, 22]) expect(hinweis(h, offen)).toBeNull();
-    for (const h of [23, 3, 6]) expect(hinweis(h, offen)).toBe("ruht.victorBruecke");
+    for (const h of [23, 3, 6]) expect(hinweis(h, offen)).toBe(tSpiel("ruht.victorBruecke"));
     expect(texte).toHaveProperty("ruht.victorBruecke");
   });
 
   it("sagt für Erwachsene „bis zum Morgen“ (Gus, vor dem Abend)", () => {
-    expect(hinweis(3, { einladungVerabredet: true })).toBe("ruht.morgen");
+    expect(hinweis(3, { einladungVerabredet: true })).toBe(tSpiel("ruht.morgen"));
     expect(hinweis(22, { einladungVerabredet: true })).toBeNull();
   });
 
   it("weiß, dass Kinder schon um 21 Uhr heimgehen ({rivale} am Werkstor)", () => {
-    expect(hinweis(21, {})).toBe("ruht.morgen");
+    expect(hinweis(21, {})).toBe(tSpiel("ruht.morgen"));
     expect(hinweis(20, {})).toBeNull();
+  });
+
+  it("sagt bei Slicks Dosen dasselbe wie das Ding: wer fehlt und ab wann (Hauptschritt)", () => {
+    const quest = quests.quests.find((q) => q.kennung === "riverton.parkclub");
+    const schritt = quest?.schritte.findIndex(
+      (x) => "ziel" in x && x.ziel?.objekt === "dosentrophaeen",
+    );
+    const stand = (stunde: number) =>
+      ({
+        dialogvariablen: { rivertonMontagGesehen: true, slickGetroffen: true },
+        quests: [{ kennung: "riverton.parkclub", schritt, angenommen: "", erledigt: null }],
+        spieluhr: stunde * MINUTEN,
+        position: { karte: "riverton.aussen" },
+        protokoll: [],
+        gegenstaende: [],
+        karten: [],
+        kosmetik: [],
+        funde: [],
+      }) as unknown as Abenteuerstand;
+    const name = tSpiel("figur.slick.name");
+    expect(zielruhe(stand(3), daten, ablaeufe)).toBe(tSpiel("ruht.person", { name, um: 7 }));
+    expect(zielruhe(stand(12), daten, ablaeufe)).toBeNull();
   });
 });

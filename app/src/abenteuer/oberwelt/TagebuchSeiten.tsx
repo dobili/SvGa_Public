@@ -69,9 +69,7 @@ export function AufgabenSeite({
         />
       )}
       {ruht && (
-        <p data-testid="abenteuer-ziel-ruht">
-          {tSpiel("tagebuch.zielRuht", { wann: tSpiel(ruht) })}
-        </p>
+        <p data-testid="abenteuer-ziel-ruht">{tSpiel("tagebuch.zielRuht", { wann: ruht })}</p>
       )}
       <ul>
         <Tagesraetselzeile stand={stand} beiLoesen={beiTagesraetsel} />

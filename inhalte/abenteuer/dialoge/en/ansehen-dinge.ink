@@ -4,6 +4,15 @@
 // mit zufälligen Sätzen ohne Person, Tageszeit und Wetter, damit er an jedem Ort passt. Die Auslöser
 // „ding…“ setzt pipeline/abenteuer/ansehdinge.py (orte.json, Art gegenstand).
 
+// Wer fehlt und ab wann die Person wieder da ist, setzt die App (oberwelt/wiederda.ts); leer: unbekannt.
+VAR werFehlt = ""
+VAR wiederUm = ""
+
+// Dinge, deren Szene eine Person braucht, die gerade nicht da ist (`braucht` in orte.json, S2 23.12.2026).
+=== niemand_da ===
+{werFehlt != "":{werFehlt} isn't here right now|There's no one here right now}{wiederUm != "":, not until {wiederUm}:00}. In the menu ☰, “Wait …” skips ahead. #sprecher:erzaehler
+-> END
+
 === schachuhr ===
 {~A chess clock. Both sides show five minutes.|You press the button. The other clock starts ticking, so you press it again.|A chess clock. The buttons are worn shiny; people play fast here.} #sprecher:erzaehler
 -> END

@@ -4,6 +4,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
+const { statistenzeiten } = require("./gesamtsimulation-nacht.cjs");
 
 const HAUPT = path.resolve(__dirname, "..", "..");
 const APP = path.join(HAUPT, "app", "node_modules", "inkjs");
@@ -104,6 +105,7 @@ function ladeWelt() {
     objekte: {},
     fassungen: {},
     grundobjekte: {},
+    statisten: {},
     karteZuOrt: {},
   };
   uebersetzeInk(welt);
@@ -156,6 +158,7 @@ function sammleObjekte(welt, orte) {
             })),
           )
           .filter((o) => o.typ !== "statist" && o.typ !== "tier");
+      welt.statisten[k.kennung] = statistenzeiten(path.join(DATEN, k.datei));
       const grund = objekteVon(k.datei);
       const namen = new Set(grund.map((o) => o.name));
       const dazu = Object.values(k.zustaende || {})

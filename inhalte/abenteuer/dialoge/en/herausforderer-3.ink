@@ -594,7 +594,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_philipp_erst ===
 ~ getroffenBotPhilipp = true
-{amplatz:A young man in a vest is counting coins from one hand into the other.|A young man in a vest sits there counting coins from one hand into the other.} #sprecher:erzaehler
+{amplatz:A young man in a green shirt is counting coins from one hand into the other.|A young man in a green shirt sits there counting coins from one hand into the other.} #sprecher:erzaehler
 Philipp, pleased to meet you. I manage the lock fees. Every coin counts. #sprecher:botPhilipp #stimmung:laechelt
 Chess is just the same. A pawn is a coin. Whoever has more is richer. #sprecher:botPhilipp #stimmung:laechelt
 My sister Svenja gives pieces away; I never do. I never turn down a pawn that's offered to me. #sprecher:botPhilipp #stimmung:laechelt

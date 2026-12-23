@@ -80,6 +80,10 @@
           "kennung": "mapleFalls.clubraum",
           "datei": "karten/maple-falls-clubraum.json",
           "name": "ort.mapleFalls.clubraum",
+          "eingang": {
+            "dialog": "maple-falls-clubraum.raum_zwoelf",
+            "wenn": "schulVormittagGesehen und nicht raumZwoelfGesehen und nicht clubBeigetreten"
+          },
           "innen": true,
           "musik": "musik/maple-falls.club.m4a",
           "zustaende": {
@@ -211,6 +215,7 @@
         },
         {
           "kennung": "mapleFalls.juno",
+          "nachtszene": "nicht junoGetroffen und nicht clubBeigetreten",
           "uhr": true,
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
@@ -307,10 +312,7 @@
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
           "dialog": "maple-falls-clubraum.juno",
-          "wenn": "(clubBeigetreten oder junoGetroffen) und (nicht aufbruchGesehen oder endeAkt1Gesehen)",
-          "auftritt": {
-            "wartet": "nicht clubBeigetreten"
-          }
+          "wenn": "(clubBeigetreten oder junoGetroffen) und (nicht aufbruchGesehen oder endeAkt1Gesehen)"
         },
         {
           "kennung": "mapleFalls.botTom",
@@ -1000,6 +1002,18 @@
         {
           "name": "bushaltestelle",
           "art": "start"
+        },
+        {
+          "name": "zwillingeStreit",
+          "karte": "cedarCreek.aussen",
+          "art": "dialog",
+          "dialog": "cedar-creek-aussen.zwillinge",
+          "braucht": "zwillinge",
+          "wenn": "zwillingeStreitOffen und nicht teamAngekommen",
+          "vorbei": {
+            "radius": 4,
+            "wenn": "zwillingeStreitOffen und nicht teamAngekommen und stunde >= 7 und stunde < 21"
+          }
         },
         {
           "name": "busZurueck",
@@ -2585,7 +2599,7 @@
         {
           "kennung": "lockport.imogen",
           "name": "figur.imogen.name",
-          "sprite": "figuren/statist-18.png",
+          "sprite": "figuren/imogen.png",
           "dialog": "lockport-aussen.tafel_schleuse"
         },
         {
@@ -3175,6 +3189,12 @@
             "karte": "ironwood.museum",
             "ausloeser": "museumAusgang"
           }
+        },
+        {
+          "name": "dingSchalter1",
+          "karte": "ironwood.museum",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.fahrkartenschalter"
         },
         {
           "name": "museumAusgang",
@@ -5418,6 +5438,12 @@
           "karte": "portDelacroix.musikhaus",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.klavier"
+        },
+        {
+          "name": "dingKlavier9",
+          "karte": "portDelacroix.musikhaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier_plane"
         }
       ],
       "club": {

@@ -498,7 +498,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_clara_erst ===
 ~ getroffenBotClara = true
-{amplatz:Am Straßenrand steht eine junge Frau mit Rucksack. Darauf klebt das Bild einer Schachdame.|Eine junge Frau mit Rucksack sitzt auf einer Bank. Auf dem Rucksack klebt das Bild einer Schachdame.} #sprecher:erzaehler
+{amplatz:Am Straßenrand steht eine Frau mit langem weißem Haar und sieht den Weg entlang.|Eine Frau mit langem weißem Haar sitzt auf einer Bank und sieht den Weg entlang.} #sprecher:erzaehler
 Hallo! Ich bin Clara. Ich wandere, und meine Dame wandert mit. #sprecher:botClara #stimmung:laechelt
 Meistens geht sie schon im zweiten Zug los, raus ins Gelände. #sprecher:botClara #stimmung:laechelt
 Unterwegs geht meistens was verloren. Meine Freundin Ronja am Fluss findet das leichtsinnig. #sprecher:botClara #stimmung:laechelt
@@ -596,7 +596,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_onkel_bernd_erst ===
 ~ getroffenBotOnkelBernd = true
-{amplatz:Ein Mann im karierten Hemd wischt sich die Hände an der Hose ab, als er dich sieht.|Ein Mann im karierten Hemd hebt die Hand zum Gruß, als er dich sieht.} #sprecher:erzaehler
+{amplatz:Ein Mann im gelben Hemd wischt sich die Hände an der Hose ab, als er dich sieht.|Ein Mann im gelben Hemd hebt die Hand zum Gruß, als er dich sieht.} #sprecher:erzaehler
 Na, Besuch! Ich bin Bernd. Die Kinder vom Hof sagen Onkel Bernd, dabei bin ich nur der Nachbar. #sprecher:botOnkelBernd #stimmung:laechelt
 Ich spiele gern Endspiele. König und Bauern, ganz in Ruhe. Darum will ich abtauschen, was geht. Meist verliere ich vorher was. #sprecher:botOnkelBernd #stimmung:laechelt
 Auf dem Weg verschenke ich gern mal einen Bauern. Mein Nachbar Krause sagt, ich soll lieber Zäune bauen. #sprecher:botOnkelBernd #stimmung:laechelt

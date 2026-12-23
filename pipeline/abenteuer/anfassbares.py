@@ -19,6 +19,8 @@ import re
 import sys
 
 from pipeline.abenteuer.anfassbares_geprueft import GEPRUEFT
+from pipeline.abenteuer.kartenbau import K, platziere
+from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.spieltest_daten import (
     Fund,
     Welt,
@@ -40,18 +42,39 @@ LESBAR = re.compile(r"schild|tafel|plakat|weltkarte|sternkarte|wanderkarte|vitri
 KEIN_ZIEL = re.compile(r"stapel|leer|kaputt|kisten|haltestellenschild|ortsschild|stationsschild")
 
 
+def auflagenfelder(szene: dict, katalog: dict) -> dict[int, tuple[int, int]]:
+    """Nummer des Objekts → Feld seiner linken oberen Ecke, nur für Dinge ``auf`` einem anderen.
+
+    Warum (Befund 23.12.2026): ``objektfeld`` gibt für eine Auflage das Feld der Unterlage. Die Kasse am
+    rechten Ende einer acht Felder langen Theke galt so als ganz links, und dort lag auch ihr Auslöser.
+    Beispiel: Raststätte, Kasse auf der Theke → (8, 4), nicht (2, 5).
+    """
+    if not any(o.get("auf") for o in szene["objekte"]):
+        return {}
+    stuecke = platziere(szene, katalog)[0]
+    if len(stuecke) != len(szene["objekte"]):  # ein Möbel fehlt im Katalog: Nummern passen nicht
+        return {}
+    return {
+        i: (int(s["x"] // K), int(s["y"] // K))
+        for i, (o, s) in enumerate(zip(szene["objekte"], stuecke, strict=True))
+        if o.get("auf")
+    }
+
+
 def pruefe(welt: Welt, lesbar: bool = False, kulisse: bool = False) -> list[Fund]:
     """Alle STARK- (mit ``lesbar`` auch LESBAR-, mit ``kulisse`` auch KULISSE-)Möbel ohne Auslöser."""
     funde: dict[str, Fund] = {}
+    katalog = lade_moebel()
     for karte, fassungen in sorted(welt.szenen.items()):
         for szene in fassungen:
-            for objekt in szene["objekte"]:
+            auflagen = auflagenfelder(szene, katalog)
+            for nummer, objekt in enumerate(szene["objekte"]):
                 name = objekt.get("moebel", "")
                 klein = name.lower()
                 stark = bool(STARK.search(klein)) and not KEIN_ZIEL.search(klein)
                 nur_kulisse = kulisse and not stark and bool(KULISSE.search(klein))
                 nur_lesbar = not stark and bool(LESBAR.search(klein)) and not KEIN_ZIEL.search(klein)
-                feld = objektfeld(szene, objekt)
+                feld = auflagen.get(nummer) or objektfeld(szene, objekt)
                 if not feld or not (stark or nur_kulisse or (lesbar and nur_lesbar)):
                     continue
                 if ausloeser_nahe(welt, szene, feld, links=1, rechts=2):

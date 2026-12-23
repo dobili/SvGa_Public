@@ -50,6 +50,7 @@ import { useRunde, type Runde } from "../../ui/trainer/useRunde";
 import type { Aufgabenergebnis } from "../schnittstelle/aufgaben";
 import type { Massstab } from "../../training/endspieltrainer";
 import { rundenBrettquelle, useAbenteuerBrettstil } from "../brett/useAbenteuerBrettstil";
+import { useAbenteuerton } from "../ton/useAbenteuerton";
 import { useZurWelt } from "./zurWelt";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
 import { tSpiel } from "../texte/texte";
@@ -242,6 +243,7 @@ function ZurueckKnopf() {
 
 /** Die Zusatzansicht; `wert` ist die Kennung des Auftrags im Spielstand. */
 export function AufgabenAnsicht({ wert }: { readonly wert: string | null }) {
+  useAbenteuerton(); // die Musik der Karte klingt weiter (23.12.2026)
   const stand = useAbenteuerstand();
   const [auftrag] = useState(() =>
     stand?.laufendeAufgaben?.kennung === wert ? stand.laufendeAufgaben : null,

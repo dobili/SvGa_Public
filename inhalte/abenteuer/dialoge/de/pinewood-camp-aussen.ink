@@ -114,7 +114,7 @@ Es ist sehr gut. Ich wollte es dir nur sagen. #sprecher:ambrose #stimmung:friedl
 {not amplatz: -> ezra_unterwegs}
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
-Ein junger Mann mit Pfeife um den Hals und Klemmbrett unter dem Arm kommt angelaufen. #sprecher:erzaehler
+Ein junger Mann mit einer Gitarre auf dem Rücken und einer Pfeife um den Hals kommt angelaufen. #sprecher:erzaehler
 {lebendschachBelohnt:Da bist du ja! Unser Feldherr aus dem Wald.|Ezra, ich bin hier der Betreuer. Du bist das Schachkind, von dem alle reden?} Heute Abend ist {lagerfeuerGesehen:wieder }Lagerfeuer. #sprecher:ezra #stimmung:froh
 -> ezra_regeln
 
@@ -149,7 +149,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
     }
     -> END
 - "remis":
-    Unentschieden im Räuberschach. Das gibt's selten. Ich schreib's ans Klemmbrett. #sprecher:ezra #stimmung:laechelt
+    Unentschieden im Räuberschach. Das gibt's selten. Das schreib ich mir auf. #sprecher:ezra #stimmung:laechelt
     -> ezra_angebot
 - else:
     Du hast zu gut aufgepasst. Im Räuberschach ist das ein Fehler. #sprecher:ezra #stimmung:lacht
@@ -349,7 +349,7 @@ Noch eine Runde Tandem? Ich nehm das Brett neben dir. #sprecher:sam #stimmung:fr
 = tandemliste
 {tandemlisteGeschenkt: -> END}
 ~ tandemlisteGeschenkt = true
-Ezra reißt ein Blatt von seinem Klemmbrett und drückt es dir in die Hand: Striche für Siege, Kringel fürs Kitzeln. #sprecher:erzaehler
+Ezra reißt ein Blatt aus seinem Notizblock und drückt es dir in die Hand: Striche für Siege, Kringel fürs Kitzeln. #sprecher:erzaehler
 Die Kringel gewinnen. Immer. #sprecher:ezra #stimmung:lacht
 ~ gibFund("tandemliste")
 -> END
@@ -368,7 +368,7 @@ Die Kringel gewinnen. Immer. #sprecher:ezra #stimmung:lacht
 
 === hollis_erstes_treffen ===
 ~ hollisGetroffen = true
-Unter einem der Riesenbäume steht eine Rangerin, ein Fernglas um den Hals. Das Brett steht auf einer Wurzel. #sprecher:erzaehler
+Unter einem der Riesenbäume steht eine Rangerin mit breitem grünem Hut. Das Brett steht auf einer Wurzel. #sprecher:erzaehler
 Über euch arbeitet ein Specht. #sprecher:erzaehler
 Hollis. Ich spiele nur draußen. #sprecher:hollis #stimmung:laechelt
 Drinnen kann ich nicht denken. #sprecher:hollis #stimmung:laechelt
@@ -508,13 +508,13 @@ Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbre
 === hollis_unterwegs ===
 {
 - tageszeit == "morgen":
-    {hollisGetroffen:Hollis|Eine Rangerin mit Fernglas um den Hals} steht vor der grünen Blockhütte und schnürt ihre Stiefel. #sprecher:erzaehler
+    {hollisGetroffen:Hollis|Eine Rangerin mit breitem Hut} steht vor der grünen Blockhütte und schnürt ihre Stiefel. #sprecher:erzaehler
     Ab acht bin ich unter den Riesenbäumen. Das Brett wartet auf seiner Wurzel. #sprecher:hollis #stimmung:laechelt
 - tageszeit == "tag":
-    {hollisGetroffen:Hollis|Eine Rangerin mit Fernglas um den Hals} steht bei einem Campingstuhl und isst einen Apfel, das Fernglas auf der Brust. #sprecher:erzaehler
+    {hollisGetroffen:Hollis|Eine Rangerin mit breitem Hut} steht bei einem Campingstuhl und isst einen Apfel. #sprecher:erzaehler
     Mittag. Danach wieder draußen am Brett. Ich spiele nur draußen. #sprecher:hollis #stimmung:laechelt
 - else:
-    {hollisGetroffen:Hollis|Eine Rangerin mit Fernglas um den Hals} steht an der Feuerstelle und sieht in die Flammen. #sprecher:erzaehler
+    {hollisGetroffen:Hollis|Eine Rangerin mit breitem Hut} steht an der Feuerstelle und sieht in die Flammen. #sprecher:erzaehler
     Abends spiele ich nicht. Abends höre ich dem Wald zu. Morgen unter den Bäumen. #sprecher:hollis #stimmung:nachdenklich
 }
 -> END

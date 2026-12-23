@@ -170,7 +170,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_onkel_otto_erst ===
 ~ getroffenBotOnkelOtto = true
-Ein dicker Mann mit rosa Fingern lacht laut über einen Witz, den nur er gehört hat. #sprecher:erzaehler
+Ein Mann im hellgrünen Hemd, die Finger rosa von Zuckerwatte, lacht laut über einen Witz, den nur er gehört hat. #sprecher:erzaehler
 Onkel Otto, so nennen mich hier alle, nicht nur Kiki und Bodo. Zuckerwatte gefällig? #sprecher:botOnkelOtto #stimmung:laechelt
 Beim Schach nehme ich, was ich kriegen kann. Und wenn nichts zu nehmen ist, zieh ich irgendwas. Hauptsache, es dreht sich. #sprecher:botOnkelOtto #stimmung:laechelt
 Meine Hilde sagt, ich spiele, wie ich Zuckerwatte mache: viel Luft, wenig drin. #sprecher:botOnkelOtto #stimmung:laechelt
@@ -268,7 +268,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_tante_hilde_erst ===
 ~ getroffenBotTanteHilde = true
-Eine ältere Frau mit Kittelschürze und einem Kopftuch voller Blumen lächelt freundlich. #sprecher:erzaehler
+Eine ältere Frau im gelb-weiß karierten Kleid lächelt freundlich. #sprecher:erzaehler
 Tante Hilde. Mein Otto macht die Zuckerwatte, ich passe auf, dass keiner zu viele Dosen umwirft. #sprecher:botTanteHilde #stimmung:laechelt
 Beim Schach bin ich vorsichtig. Erst gut aufpassen, dann noch mal aufpassen, und dann zieh ich doch irgendwas Verrücktes. Weiß selbst nicht, warum. #sprecher:botTanteHilde #stimmung:laechelt
 Kiki und Bodo, unsere Nichte und unser Neffe, spielen noch wilder als ich. #sprecher:botTanteHilde #stimmung:laechelt
@@ -286,7 +286,7 @@ Na, noch einmal? Ich pass diesmal auch gut auf. #sprecher:botTanteHilde #stimmun
 - einschaetzungGrob == "leichter":
     Sie passt auf und vergisst dann, worauf. Warte geduldig, ihre Fehler kommen von allein. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
-    Eine vorsichtige Dame mit einem Würfel in der Schürze. Spiel solide; irgendwann rollt der Würfel gegen sie. #sprecher:ambrose #stimmung:nachdenklich
+    Eine vorsichtige Dame mit einem Würfel in der Tasche. Spiel solide; irgendwann rollt der Würfel gegen sie. #sprecher:ambrose #stimmung:nachdenklich
 - else:
     Heute rollt ihr Würfel öfter richtig, als dir lieb ist. Pass gut auf. #sprecher:ambrose #stimmung:nachdenklich
 }
@@ -366,7 +366,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_bodo_erst ===
 ~ getroffenBotBodo = true
-Ein großer Kerl in Lederweste pfeift die Musik von der Bühne mit. #sprecher:erzaehler
+Ein großer Kerl im gelben T-Shirt pfeift die Musik von der Bühne mit. #sprecher:erzaehler
 Bodo! Ich wär lieber beim Autoscooter, aber den gibt's hier nicht. Also das Karussell. Viel zu langsam. #sprecher:botBodo #stimmung:laechelt
 Beim Schach heißt es: Vollgas auf den König! Und wenn mir nichts einfällt, rumms, irgendein Zug. #sprecher:botBodo #stimmung:laechelt
 Tante Hilde sagt, ich hab das Tempo von Onkel Otto geerbt. Und Kiki das Glück. #sprecher:botBodo #stimmung:laechelt

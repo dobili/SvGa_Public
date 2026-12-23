@@ -106,7 +106,7 @@ VAR remisHerausfordererWgmTanaka = 0
 
 === bot_gm_novak_erst ===
 ~ getroffenBotGmNovak = true
-An old gentleman in a cardigan keeps his hands behind his back and thinks in whole campaigns. #sprecher:erzaehler
+An old gentleman in a dark suit jacket keeps his hands behind his back and thinks in whole campaigns. #sprecher:erzaehler
 Novak. Tournament player, a long time ago. Now a retired tournament player, whatever that means. #sprecher:botGmNovak #stimmung:laechelt
 I don't play moves, I play plans. Every piece gets its best square, one after another. If you want to beat me, you have to disrupt the plan early. #sprecher:botGmNovak #stimmung:laechelt
 I learned that against Berglund. As boys we played every week, and I usually won. Then he pulled away from me, all the way to grandmaster. He lives somewhere in the swamp now and doesn't send me postcards. #sprecher:botGmNovak #stimmung:laechelt
@@ -792,9 +792,9 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_wgm_tanaka_erst ===
 ~ getroffenBotWgmTanaka = true
-A woman with chalk on her hands looks up a house wall as if searching for a line. #sprecher:erzaehler
+A woman with chalk on her hands looks upward as if searching for a line to climb. #sprecher:erzaehler
 Tanaka. I climb, and I sacrifice. Both feel the same: a grab at nothing, and then it holds after all. #sprecher:botWgmTanaka #stimmung:laechelt
-I'm here to climb on the coast. Today is a rest day, so I'm looking around the old town. #sprecher:botWgmTanaka #stimmung:laechelt
+I'm here to climb on the coast. Today is a rest day, so I'm looking around the city. #sprecher:botWgmTanaka #stimmung:laechelt
 At the board I give up pieces so the position cracks open. Usually it's sound. #sprecher:botWgmTanaka #stimmung:laechelt
 And when it isn't, I've already calculated it before you can exploit it. #sprecher:botWgmTanaka #stimmung:laechelt
 -> bot_wgm_tanaka_rat ->

@@ -70,18 +70,8 @@ GEPRUEFT: dict[str, str] = {
     "die Zeile stimmt also auch, wenn er den Helden anspricht.",
     "ironwood-aussen:gus_abend:Am Güterbahnhof sitzt ein Rangierer": "Wie gus_erstes_treffen "
     "(Stundenbrücke H10, 9.12.2026): Gus sitzt auf seiner Kabeltrommel.",
-    "maple-falls-clubraum:sam_vor_dem_coach:Am Fenster sitzt ein Junge": "Sam sitzt in jeder Fassung des "
-    "Clubraums (sitzt: rechts); Sitzende stehen zum Ansprechen nicht auf (ansprechschicht.ts), die "
-    "Zeile stimmt also auch, wenn er den Helden anspricht.",
     "riverton-pavillon:slick_nach_sieg:Eine bessere Nadel": "„Die Treppe zählt genauso“ heißt: Sie "
     "gilt so viel wie der Pavillon; keine Tätigkeit an einem Platz.",
-    "capital-arena-halle:finale_angebot:Am Abend steht auf der Bühne ein einziger Tisch": (
-        "Auf der Bühne steht ein Tisch, keine Figur; {rivale} kommt erst in der nächsten Zeile dazu"
-        " (gefunden, seit der Ink-Leser die Zweige trennt, 3.12.2026)."
-    ),
-    "cedar-creek-aussen:team_kommt:Auf der Straße steht der Bus": "Es steht der Bus, keine Figur; "
-    "die Szene beginnt am Plakat oder an der Haltestelle, Coach und Sam kommen erst in der nächsten "
-    "Zeile heran (Spieltest Akt 1, 7.12.2026).",
 }
 
 

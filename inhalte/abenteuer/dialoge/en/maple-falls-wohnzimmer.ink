@@ -174,7 +174,8 @@ Down in the living room Mom stands between the boxes, looking for the screws for
 By evening the moving truck is gone. Boxes everywhere, the light falling in long, dusty stripes. #sprecher:erzaehler #musik:aus #bild:einzug_wohnzimmer #uhr:abend #schwenk:mf4KartonStapel
 Most of the boxes have just one name on them, yours or hers. #sprecher:erzaehler #bild:aus #schwenk:mutter
 Anything with just one name on it goes in the living room. #sprecher:mutter #stimmung:muede #schwenk:mutter
-Hear that? The waterfall. That's where the name comes from. #sprecher:mutter #stimmung:laechelt
+// Der Held geht zu ihr, bevor er antwortet (Zuruf aus der Ferne, 23.12.2026: Er stand noch an der Tür).
+Hear that? The waterfall. That's where the name comes from. #sprecher:mutter #stimmung:laechelt #gehe:held>mutter>nebenbei #schwenk:mutter
 You get used to it, the realtor says. After a week you don't hear it anymore. #sprecher:mutter #stimmung:nachdenklich
 * [“It's pretty big.”]
     Big. And old. #sprecher:mutter #stimmung:nachdenklich

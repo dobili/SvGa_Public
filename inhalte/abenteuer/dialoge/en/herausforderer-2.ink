@@ -596,7 +596,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_herr_wolff_erst ===
 ~ getroffenBotHerrWolff = true
-{amplatz:An elderly gentleman with garden shears nods to you over the hedge.|An elderly gentleman in a straw hat gives you a friendly nod.} #sprecher:erzaehler
+{amplatz:An elderly gentleman with garden shears nods to you over the hedge.|An elderly gentleman with a white beard gives you a friendly nod.} #sprecher:erzaehler
 {tageszeit == "morgen":Wolff, good morning.|{tageszeit == "abend" or tageszeit == "nacht":Wolff, good evening.|Wolff, good day.}} My great-grandfather came here from Germany a hundred years ago. #sprecher:botHerrWolff #stimmung:laechelt
 In his suitcase he had three shirts and a chessboard. I still have the board. #sprecher:botHerrWolff #stimmung:laechelt
 I play without tricks, I just go for it. My grandson Tom charges ahead; I don't. #sprecher:botHerrWolff #stimmung:laechelt

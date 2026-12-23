@@ -596,7 +596,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_herr_wolff_erst ===
 ~ getroffenBotHerrWolff = true
-{amplatz:Ein älterer Herr mit Gartenschere nickt dir über die Hecke zu.|Ein älterer Herr mit Strohhut nickt dir freundlich zu.} #sprecher:erzaehler
+{amplatz:Ein älterer Herr mit Gartenschere nickt dir über die Hecke zu.|Ein älterer Herr mit weißem Bart nickt dir freundlich zu.} #sprecher:erzaehler
 {tageszeit == "morgen":Wolff, guten Morgen.|{tageszeit == "abend" or tageszeit == "nacht":Wolff, guten Abend.|Wolff, guten Tag.}} Mein Urgroßvater kam vor hundert Jahren aus Deutschland hierher. #sprecher:botHerrWolff #stimmung:laechelt
 Im Koffer hatte er drei Hemden und ein Schachbrett. Das Brett hab ich noch. #sprecher:botHerrWolff #stimmung:laechelt
 Ich spiele ohne Kniffe, einfach drauflos. Mein Enkel Tom stürmt los, ich nicht. #sprecher:botHerrWolff #stimmung:laechelt

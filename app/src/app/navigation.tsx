@@ -22,7 +22,7 @@
  * Neuladen im Augenblick eines Gratulationsfensters führte „Weiter“ sonst aus der App. Dafür
  * verschluckt er auf der Startebene höchstens einmal die Zurück-Taste.
  * Abhängigkeiten: stapel.ts, stapelMerker.ts, navigationsKontext.ts, blattstapel.ts, verlassenswaechter.ts,
- * seitenhoehe.ts (wo eine Seite beim Öffnen steht), React.
+ * sichtbareAnsicht.ts, seitenhoehe.ts (wo eine Seite beim Öffnen steht), React.
  */
 import {
   useCallback,
@@ -36,6 +36,7 @@ import {
 import { abonniereBlaetter, anzahlOffenerBlaetter, schliesseOberstesBlatt } from "./blattstapel";
 import { bewacheWechsel } from "./verlassenswaechter";
 import { NavigationsKontext, type Navigation } from "./navigationsKontext";
+import { merkeSichtbareAnsicht } from "./sichtbareAnsicht";
 import { oben, schritt, type Stapel } from "./stapel";
 import { useSeitenhoehe } from "./seitenhoehe";
 import { sichereStapel } from "./stapelMerker";
@@ -104,6 +105,7 @@ export function NavigationsRahmen({
   // Jeden Stand sichern (V2).
   useEffect(() => {
     sichereStapel(stapel);
+    merkeSichtbareAnsicht(oben(stapel));
     tiefe.current = stapel.ansichten.length;
   }, [stapel]);
 

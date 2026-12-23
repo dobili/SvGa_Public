@@ -46,6 +46,9 @@ export interface Hauszeit {
 
 /** Die Räume hinter leuchtenden Fenstern. */
 const RAEUME: readonly Fensterraum[] = Object.values(glasdaten.aussen);
+/** Häuser mit Innenraum, deren Bild mehrmals vorkommt: je Ort und „Möbel@x,y“ der Raum dahinter. */
+const BEWOHNT: Readonly<Record<string, Readonly<Record<string, Fensterraum>>>> =
+  wohnhauslicht.bewohnt;
 /** Feste Zeiten der Wohnhäuser ohne Innenraum, je Ort und Möbelname. */
 const ZEITEN: Readonly<Record<string, Readonly<Record<string, Hauszeit>>>> = wohnhauslicht.zeiten;
 /** Arten und Haltungen, in denen niemand wach ist. */
@@ -128,14 +131,17 @@ export function mitWache(licht: Licht, w: Wachwelt, stand: Abenteuerstand): Lich
   const ablaeufe = geladeneAblaeufe();
   const raeume = RAEUME.filter((r) => r.raum.startsWith(`${w.ort.kennung}.`));
   const haeuser = Object.entries(ZEITEN[w.ort.kennung] ?? {});
-  if (w.innen || !ablaeufe || raeume.length + haeuser.length === 0) return licht;
+  const bewohnt = Object.entries(BEWOHNT[w.ort.kennung] ?? {});
+  if (w.innen || !ablaeufe || raeume.length + haeuser.length + bewohnt.length === 0) return licht;
   const variablen = stand.dialogvariablen;
   const stunde = stundeJetzt(stand);
-  const wach = raeume.filter((r) => {
+  const brennt = (r: Fensterraum) => {
     const lage = geschichtslage(r.raum, w.ort, stand, w.daten, variablen, ablaeufe, stunde);
     return istWach(r, { ...lage, figuren: w.ort.figuren, ablaeufe, variablen, stunde });
-  });
+  };
   const minute = spielminuteJetzt(stand);
   const hell = haeuser.filter(([, zeit]) => hausBrennt(zeit, minute)).map(([n]) => hausraum(n));
-  return { ...licht, wach: [...wach.map((r) => r.raum), ...hell] };
+  const wach = raeume.filter(brennt).map((r) => r.raum);
+  const daheim = bewohnt.filter(([, r]) => brennt(r)).map(([n]) => hausraum(n));
+  return { ...licht, wach: [...wach, ...daheim, ...hell] };
 }

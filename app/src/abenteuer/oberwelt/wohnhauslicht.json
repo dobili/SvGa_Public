@@ -1,31 +1,175 @@
 {
-  "erklaerung": "Wohnhäuser ohne Innenraum (Auftrag 23.12.2026): Feste Zeiten je Haus, damit abends nicht alle zugleich ausgehen; spätestens um 23 Uhr wie bei Mama (Nachtzeiten, 23.12.2026). an und aus als Stunde:Minute der Spieluhr; das Licht brennt nur, solange es dunkel ist. dunkel: bewohnbare Häuser, die dunkel bleiben, mit Grund.",
+  "erklaerung": "Wohnhäuser ohne Innenraum (Auftrag 23.12.2026): Feste Zeiten je Haus, damit abends nicht alle zugleich ausgehen; spätestens um 23 Uhr wie bei Mama (Nachtzeiten, 23.12.2026). an und aus als Stunde:Minute der Spieluhr; das Licht brennt nur, solange es dunkel ist. dunkel: bewohnbare Häuser, die dunkel bleiben, mit Grund. Ein Schlüssel mit Feld („Möbel@x,y“, linke obere Kachel) meint genau dieses Haus: Gleiche Bilder haben verschiedene Bewohner. bewohnt: Häuser mit Innenraum, sie leuchten, solange drinnen jemand wach ist.",
   "zeiten": {
     "mapleFalls": {
-      "mf4VillaLila": { "aus": "21:45", "an": "06:15" },
-      "mf4VillaRot": { "aus": "22:45", "an": "06:30" },
-      "pd6HausGruen2": { "aus": "22:30", "an": "06:00" },
-      "pd6HausGruen": { "aus": "22:00", "an": "06:45" },
-      "mf11HausHintenBRot": { "aus": "23:00", "an": "07:00" },
-      "mf11HausHintenBBraun": { "aus": "21:30", "an": "06:15" }
+      "mf4VillaLila": {
+        "aus": "21:45",
+        "an": "06:15"
+      },
+      "mf4VillaRot": {
+        "aus": "22:45",
+        "an": "06:30"
+      },
+      "pd6HausGruen2": {
+        "aus": "22:30",
+        "an": "06:00"
+      },
+      "pd6HausGruen": {
+        "aus": "22:00",
+        "an": "06:45"
+      },
+      "mf11HausHintenBRot": {
+        "aus": "23:00",
+        "an": "07:00"
+      },
+      "mf11HausHintenBBraun": {
+        "aus": "21:30",
+        "an": "06:15"
+      }
     },
     "cedarCreek": {
-      "cc8KulisseBauernhaus": { "aus": "21:30", "an": "06:00" },
-      "cc8KulisseBauernhausBreit": { "aus": "22:45", "an": "06:15" },
-      "cc01WohnhausGiebel": { "aus": "22:30", "an": "06:45" },
-      "pd10WerkGruen": { "aus": "22:15", "an": "06:00" },
-      "pd10WerkGrau": { "aus": "21:45", "an": "06:30" },
-      "pd10HausGruen": { "aus": "23:00", "an": "07:00" }
+      "cc8KulisseBauernhaus": {
+        "aus": "21:30",
+        "an": "06:00"
+      },
+      "cc8KulisseBauernhausBreit": {
+        "aus": "22:45",
+        "an": "06:15"
+      },
+      "cc01WohnhausGiebel": {
+        "aus": "22:30",
+        "an": "06:45"
+      },
+      "pd10WerkGruen": {
+        "aus": "22:15",
+        "an": "06:00"
+      },
+      "pd10WerkGrau": {
+        "aus": "21:45",
+        "an": "06:30"
+      },
+      "pd10HausGruen": {
+        "aus": "23:00",
+        "an": "07:00"
+      }
     },
     "riverton": {
-      "rv5Reihenhaus": { "aus": "22:30", "an": "06:15" },
-      "rv01ReihenhausZiegel": { "aus": "23:00", "an": "06:45" }
+      "rv5Reihenhaus": {
+        "aus": "22:30",
+        "an": "06:15"
+      },
+      "rv01ReihenhausZiegel": {
+        "aus": "23:00",
+        "an": "06:45"
+      }
+    },
+    "ironwood": {
+      "iw5StadthausGelb": {
+        "aus": "22:30",
+        "an": "06:00"
+      },
+      "iw5ReihenhausHoch@26,1": {
+        "aus": "21:45",
+        "an": "06:15"
+      },
+      "iw5Reihenhaus": {
+        "aus": "22:15",
+        "an": "06:30"
+      },
+      "iw5StadthausGrau@28,17": {
+        "aus": "23:00",
+        "an": "06:45"
+      }
+    },
+    "lockport": {
+      "ld14BlockhuetteGruen@12,3": {
+        "aus": "21:30",
+        "an": "06:00"
+      },
+      "ld14BlockhuetteKamin@29,4": {
+        "aus": "22:00",
+        "an": "06:15"
+      },
+      "ld14HausBlau": {
+        "aus": "22:45",
+        "an": "06:30"
+      },
+      "sc7Ferienhuette": {
+        "aus": "22:30",
+        "an": "06:00"
+      },
+      "ld14BlockhuetteKamin@3,26": {
+        "aus": "22:15",
+        "an": "06:45"
+      },
+      "ld14BlockhuetteGruen@58,26": {
+        "aus": "21:45",
+        "an": "06:30"
+      },
+      "ld14HausGruen": {
+        "aus": "23:00",
+        "an": "07:00"
+      },
+      "pd10HausGruen": {
+        "aus": "21:40",
+        "an": "06:20"
+      },
+      "pd10WerkGruen": {
+        "aus": "22:20",
+        "an": "06:40"
+      }
     }
   },
   "dunkel": {
     "mapleFalls": {
       "mf01HausHintenBGelb": "Haus der Hayes (41, 32): steht leer, das Schild „For Sale“ steht daneben (37, 30)",
       "mf11HausHintenBBlau": "Haus von Mrs. Calloway: abends im Park, nachts im Diner (tagesablaeufe.json)"
+    }
+  },
+  "bewohnt": {
+    "lockport": {
+      "mf4BauernhausBreit@14,23": {
+        "raum": "lockport.gasthaus",
+        "personen": []
+      },
+      "mf4Bauernhaus@4,0": {
+        "raum": "lockport.bauernhaus",
+        "personen": ["botDennis"]
+      },
+      "cr8Holzfaellerhuette@51,25": {
+        "raum": "lockport.huette",
+        "personen": ["botOpaHeinz"]
+      }
+    },
+    "ironwood": {
+      "iw18KantineBreit@56,0": {
+        "raum": "ironwood.kantine",
+        "personen": ["bigJoe", "botFrauRomero", "hank", "priya"]
+      },
+      "iw5ReihenhausHoch@40,0": {
+        "raum": "ironwood.mamasZimmer",
+        "personen": ["omaRuth"]
+      },
+      "iw18BahnhofMuseum@10,38": {
+        "raum": "ironwood.museum",
+        "personen": ["botMarco", "teague"]
+      },
+      "iw5Pfoertner@61,21": {
+        "raum": "ironwood.pfoertnerhaus",
+        "personen": ["botNele"]
+      },
+      "iw5StadthausBlau@12,0": {
+        "raum": "ironwood.wohnungBlau",
+        "personen": ["botJana"]
+      },
+      "iw5StadthausGrau@21,35": {
+        "raum": "ironwood.wohnungGrau",
+        "personen": ["botFrauDemir"]
+      },
+      "iw8Werkstatt@31,38": {
+        "raum": "ironwood.werkstatt",
+        "personen": ["botKatrin"]
+      }
     }
   }
 }

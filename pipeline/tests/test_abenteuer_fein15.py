@@ -139,8 +139,10 @@ def ohne_feine_fassung() -> list[str]:
 # Dazu mit fein 2 Bühne im Finale, Gedenktafel Odum, Festbühne im Aufbau und Kiste mit Märchenfiguren: Die
 # feine Fassung derselben Bilder hat der Autor auf den Blättern grobe Bilder freigegeben (23.12.2026).
 # Dazu mit fein 2,5 die neu gezeichneten Kakteen (drei Bilder, acht Einträge) und die Innentür aus Holz
-# (zu, Durchgang, offen): Paket B der groben Bilder, Freigabe des Autors 23.12.2026.
-AUSNAHMEN_FEINER = {2.0: 109, 2.5: 141}
+# (zu, Durchgang, offen), dazu die Holztür in der Südwand (acht Einträge) und die gläserne Schiebetür (zu,
+# zwei Zwischenbilder, offen): Paket B der groben Bilder, Freigabe des Autors 23.12.2026. Der blühende
+# Kaktus in Ghost Town (bisher fein 2) zeigt seither dasselbe Bild (Hauptchat, 23.12.2026).
+AUSNAHMEN_FEINER = {2.0: 108, 2.5: 154}
 # Einträge mit fein 1.5 (Gebäude, Teile der Wahl „heute“ mit 1,5-Fassung; dazu die vier Hütten Summit
 # City, 12.12.2026 abends; dazu die zwei kahlen Birken am Bahndamm, 22.12.2026, und vier kahle
 # Bäume für die Schneekarten, 23.12.2026); steht fest wie oben.

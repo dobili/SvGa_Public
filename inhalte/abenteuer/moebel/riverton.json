@@ -639,6 +639,8 @@
     },
     "rv5TuerSuedHolz": {
       "quelle": "spiel/eigene/tuer_sued_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_holz.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -3593,6 +3595,8 @@
     },
     "rv8GlastuerNord": {
       "quelle": "spiel/eigene/glastuer_nord_doppel.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_nord_doppel.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3606,6 +3610,8 @@
     },
     "rv8GlastuerNordZwischen1": {
       "quelle": "spiel/eigene/glastuer_nord_doppel_zwischen_1.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_nord_doppel_zwischen_1.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3617,6 +3623,8 @@
     },
     "rv8GlastuerNordZwischen2": {
       "quelle": "spiel/eigene/glastuer_nord_doppel_zwischen_2.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_nord_doppel_zwischen_2.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3628,6 +3636,8 @@
     },
     "rv8GlastuerNordOffen": {
       "quelle": "spiel/eigene/glastuer_nord_doppel_offen.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_nord_doppel_offen.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

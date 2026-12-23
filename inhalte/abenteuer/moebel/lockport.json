@@ -155,6 +155,8 @@
     },
     "ld5TuerSued": {
       "quelle": "spiel/eigene/tuer_sued_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_holz.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

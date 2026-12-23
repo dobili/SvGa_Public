@@ -297,9 +297,9 @@
       "maske_fein": ["....", "....", "....", "....", "....", "####", ".##.", ".#.."]
     },
     "gt7KaktusBluete": {
-      "quelle": "spiel/eigene/n1412/gt7KaktusBluete/kaktus_bluehend.png",
-      "quelle_fein": "spiel/eigene/f2/n1412/gt7KaktusBluete/kaktus_bluehend.png",
-      "fein": 2,
+      "quelle": "spiel/eigene/kaktus_bluehend.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/kaktus_bluehend.png",
+      "fein": 2.5,
       "sortierlinie": 24,
       "breite": 32,
       "hoehe": 32,
@@ -823,6 +823,8 @@
     },
     "gt7TuerHolz": {
       "quelle": "spiel/eigene/tuer_sued_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_holz.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,

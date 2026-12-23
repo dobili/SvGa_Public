@@ -14,8 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "Speicher und Fassungswechsel", ref: s4-webkit-probe, tests: "zz-speicherprobe fassungswechsel paketsperre erstbesuch", mal: 3 }
-          - { name: "Maia-Neuladen neu", ref: s4-webkit-probe, tests: "abenteuer-hintergrund -g mitten", mal: 14 }
+          - { name: "Maia vor 0.4.23 Teil 1", ref: 46b679b3e9e72268007c7fc38de3c195b06e0ed9, tests: "abenteuer-hintergrund -g mitten", mal: 45 }
+          - { name: "Maia vor 0.4.23 Teil 2", ref: 46b679b3e9e72268007c7fc38de3c195b06e0ed9, tests: "abenteuer-hintergrund -g mitten", mal: 45 }
+          - { name: "Maia be0e0dfde Teil 1", ref: be0e0dfded0e73f55ab165c480403135a2ea9f5d, tests: "abenteuer-hintergrund -g mitten", mal: 45 }
+          - { name: "Maia be0e0dfde Teil 2", ref: be0e0dfded0e73f55ab165c480403135a2ea9f5d, tests: "abenteuer-hintergrund -g mitten", mal: 45 }
+          - { name: "Maia mit Fix Teil 1", ref: s4-webkit-probe, tests: "abenteuer-hintergrund -g mitten", mal: 45 }
+          - { name: "Maia mit Fix Teil 2", ref: s4-webkit-probe, tests: "abenteuer-hintergrund -g mitten", mal: 45 }
     defaults:
       run:
         working-directory: app

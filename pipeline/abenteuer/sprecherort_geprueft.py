@@ -20,6 +20,7 @@ BRUECKE = (
 
 GEPRUEFT: dict[str, str] = {
     "sitzt:mutterDiner:maple-falls-wohnzimmer.mama_fahrt": BRUECKE,
+    "sitzt:mae:pinewood-camp-aussen.lagerfeuer_abend": BRUECKE,
     "kommt:turnierleiterin:capital-arena-halle.vorrunde_geschafft": (
         "Fassung {angesprochen}: Die Figur ist schon von selbst auf den Helden zugegangen "
         "(regeln/ansprechen.ts); ein #gehe wäre doppelt."

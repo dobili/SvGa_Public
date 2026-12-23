@@ -60,7 +60,7 @@ GEPRUEFT = {
         "summit-city-aussen.ink",
         "Es ist Juli, und auf den Gipfeln",
     ): "Ankunft in Akt 4 im Juli, vor dem Abschied",
-    ("summit-city-huette.ink", "Am ersten Morgen hackst du Holz"): "Woche bei Ward (Akt 4), erzählte Zeit",
+    ("summit-city-huette.ink", "Am ersten Morgen hackt Ward Holz"): "Woche bei Ward (Akt 4), erzählte Zeit",
     ("summit-city-huette.ink", "Am vierten Tag steigt ihr"): "Woche bei Ward (Akt 4), erzählte Zeit",
     (
         "summit-city-huette.ink",

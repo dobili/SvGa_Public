@@ -2,8 +2,8 @@
  * Kameraschwenk bei der Ankunft in Cedar Creek (Wunsch des Autors, 26.11.2026; oberwelt/schwenk.ts):
  * Zu Fuß vom Flussweg kommend läuft die Ankunft auf der Karte von Cedar Creek (Eingang der Karte
  * nach dem Aufbruch, orte.json). „In der Mitte … steht die Bibliothek“ fährt die Kamera nach rechts oben zur
- * Bibliothek, „Gegenüber, auf dem Gehweg, stehen zwei Kinder“ zu den Zwillingen, Junos Satz zurück zum
- * Helden; der Held bleibt die ganze Zeit auf seinem Feld. Gemessen wird der Kamerastand
+ * Bibliothek, Junos Satz zurück zum Helden (der Streit der Zwillinge beginnt seit 23.12.2026 erst in
+ * ihrer Nähe und gehört nicht mehr zur Ankunft); der Held bleibt die ganze Zeit auf seinem Feld. Gemessen wird der Kamerastand
  * (`__kameraprotokoll`, kamerafuehrung.ts). Mit SCHWENK_FOTOS=ORDNER legt der Test eine
  * Fotoreihe ab (nur lokal).
  */
@@ -143,9 +143,7 @@ for (const format of [
 ]) {
   test.describe(format.name, () => {
     test.use({ viewport: format.viewport });
-    test("Ankunft in Cedar Creek: die Kamera fährt zur Bibliothek, zu den Zwillingen und zurück", async ({
-      page,
-    }) => {
+    test("Ankunft in Cedar Creek: die Kamera fährt zur Bibliothek und zurück", async ({ page }) => {
       test.slow();
       await page.addInitScript(() => {
         (window as unknown as { __kameraprotokoll: unknown[] }).__kameraprotokoll = [];
@@ -166,24 +164,16 @@ for (const format of [
       const bibliothek = await kamera(page);
       await foto(page, "1-bibliothek");
       await expect.poll(() => zeigt(page, kartenobjekt("mf2Bibliothek"))).toBe(true);
-      await weiterBis(page, "Gegenüber, auf dem Gehweg, stehen zwei Kinder");
-      // Tippen während der Fahrt: Sie springt ans Ziel, die Zeile steht gleich da.
+      await weiterBis(page, "Hier flüstert sogar die Straße");
+      // Tippen während der Fahrt zurück: Sie springt ans Ziel, die Zeile steht gleich da.
       await expect(page.locator(".abenteuer-dialog-text")).toHaveAttribute("data-schwenk", "ja");
       await page.locator(".abenteuer-dialog-weiter").click();
       await amZiel(page, SPRUNG_MS);
-      const zwillinge = await kamera(page);
-      await foto(page, "2-zwillinge");
-      expect(Math.hypot(zwillinge.x - bibliothek.x, zwillinge.y - bibliothek.y)).toBeGreaterThan(0);
-      await weiterBis(page, "Hier flüstert sogar die Straße");
-      await amZiel(page);
       const zurueck = await kamera(page);
-      await foto(page, "3-zurueck");
+      await foto(page, "2-zurueck");
       // Der Held hat sich nicht bewegt, die Kamera ist ein Stück gefahren und wieder bei ihm.
       expect(await kachel(page)).toBe(feld);
-      const weg = Math.max(
-        Math.hypot(bibliothek.x - zurueck.x, bibliothek.y - zurueck.y),
-        Math.hypot(zwillinge.x - zurueck.x, zwillinge.y - zurueck.y),
-      );
+      const weg = Math.hypot(bibliothek.x - zurueck.x, bibliothek.y - zurueck.y);
       expect(weg).toBeGreaterThan(MINDESTWEG);
     });
   });

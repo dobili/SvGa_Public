@@ -57,6 +57,7 @@ import { neuerStapel, type Ansicht, type Bereich, type Stapel } from "./stapel";
 import { gesicherterStapel } from "./stapelMerker";
 import { entsperreTon } from "./ton";
 import { useSprache } from "./sprachwahl";
+import { Neuigkeitenfenster } from "../ui/komponenten/neuigkeiten/Neuigkeitenfenster";
 import { TourAngebot } from "../tour/TourAngebot";
 import { Sprachangebot } from "./Sprachangebot";
 import { TourEbene } from "../tour/TourEbene";
@@ -332,6 +333,7 @@ function Hauptrahmen() {
   const vollbild = useVollbild();
   useOhneBrowserzoom(vollbild);
   const blind = useBlindschach();
+  const { ansicht } = useNavigation();
   // Spiel allein: auch über den Bildschirmen der Buch-App, die „Daten und Rechtliches“ öffnet
   // (abenteuer/anbindung/DatenUndRechtliches.tsx), keine Leiste; ihr Zurück führt ins Spiel.
   const ohneLeiste = vollbild || nurSpiel();
@@ -370,6 +372,8 @@ function Hauptrahmen() {
       {/* Freischaltungen auf dem Lernpfad (Wunsch des Autors, 18.12.2026): öffnet kurz die Karte,
           nicht im Schach-Abenteuer und nicht in einer laufenden Partie. */}
       {!vollbild && !nurSpiel() && <Freischaltwaechter />}
+      {/* Einmal nach einem Update, nur auf der Startseite (Wunsch des Autors, 23.12.2026). */}
+      <Neuigkeitenfenster erlaubt={!ohneLeiste && ansicht.bildschirm === "buch"} />
       <TourAngebot />
       {/* Über der Frage nach dem Rundgang: erst die Sprache (Wunsch des Autors, 31.10.2026). */}
       <Sprachangebot />

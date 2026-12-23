@@ -1,3 +1,24 @@
+Stand: 23.12.2026 (App-Nebenchat, Zweig `neuigkeiten`): **„Was ist neu“ nach jedem Update auf main** (Wunsch
+des Autors, 23.12.2026). Texte in `app/src/neuigkeiten.json` (Schema `schemas/neuigkeiten.schema.json`): je
+Version Datum und höchstens acht Sätze auf Deutsch und Englisch, getrennt für App und Spiel. Wer die App schon
+benutzt hat, sieht den neuesten Text einmal, auf der Startseite oder im Titelbereich des Spiels; neue Geräte
+sehen nichts. Zum Nachlesen: „Über die App“, Knopf „Was ist neu“. Gemerkt wird im Merker
+`svga.neuigkeiten.gesehen`, Lernstand und Spielstand bleiben unberührt.
+Vor jeder Veröffentlichung auf main: den Block `entwurf` mit `version` und `datum` an den Anfang von
+`versionen` schieben und `entwurf` auf `null` setzen; sonst bricht `npm run build` auf main ab
+(`app/skripte/pruefe-neuigkeiten.mjs`, Probe mit `--main`). Danach auf der Beta einen neuen Entwurf beginnen.
+Entwurf für die nächste Version auf main (alles seit 0.4.8), zum Lesen für den Autor:
+
+1. Wer Schach noch gar nicht kann, lernt es jetzt im neuen Kurs „Erste Schritte“ direkt am Brett.
+2. Jede Abbildung des Buches findest du jetzt über ein Wort aus ihrer Bildunterschrift.
+3. Die Aufgabe des Tages lässt sich mit Freunden teilen, und auf Wunsch erinnert dich dein Kalender
+   daran.
+4. Profil, Training und Spielen haben wir aufgeräumt, damit du schneller findest, was du suchst.
+5. Im Schach-Abenteuer reisen deine Begleiter jetzt sichtbar mit dir.
+6. Winter, Nacht und Licht sehen an vielen Orten schöner aus.
+7. Viele Figuren haben ein eigenes Aussehen bekommen und verhalten sich natürlicher.
+8. Außerdem haben wir viele kleine Fehler behoben, an denen man im Spiel hängen bleiben konnte.
+
 Stand: 23.12.2026 morgens (Haupt-Chat): **0.4.20 für beta** (main bleibt 0.4.8; der Autor hat die Beta
 dauerhaft freigegeben). Volle Prüfung grün, Simulation Startwerte 1 bis 3 bis zum Abspann, 34 von 34 Orten,
 nachdem die Reisemerker nicht mehr als Fortschritt zählen (Kreislauf in Desert Springs, kein Spielfehler). Darin: s3/paket-0420 (Figuren, Winter, Ufer, Felskanten), s3/winterbaeume-0421,

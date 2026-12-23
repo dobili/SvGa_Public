@@ -231,7 +231,7 @@ VAR nadelSummitCity = 0
     -> runde3_spielen
 }
 ~ novaHandGesehen = true
-Sie sitzt schon da, die Haare zurückgebunden, sodass man beide Ohren sieht. Das soll man bemerken. #sprecher:erzaehler #gehe:held>7,13;turnierleiterin>8,14
+Sie sitzt schon da und streicht sich mit beiden Händen die Haare hinter die Ohren. Beide Ohren sind frei, und das soll man bemerken. #sprecher:erzaehler #gehe:held>7,13;turnierleiterin>8,14
 Neben der Uhr liegt etwas Kleines, Hautfarbenes, offen, wo jeder es sehen kann. Die Turnierleiterin hält ein Prüfgerät in der Hand. #sprecher:erzaehler #stelle:held>7,13>sitzt:rechts
 Nova gibt dir die Hand. Ihre zittert so, dass du es bis in den Ellbogen spürst. #sprecher:erzaehler
 Ich hab seit zwei Jahren keine Turnierpartie allein gespielt. Ich weiß nicht, wie ich anfange. #sprecher:nova #stimmung:nachdenklich
@@ -320,7 +320,6 @@ Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nach
 Weiße Jacke, das Zeichen auf dem Ärmel. Der ist von denen. Er hat alle vier gewonnen, keine länger als eine Stunde. #sprecher:juno #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Kade war nicht im Bild.
 An Tisch zwei räumt ein Junge in Weiß seine Figuren ein. Er hält den Kopf ganz gerade. #sprecher:erzaehler #schwenk:kade
-Seine Haare fallen ihm über die Ohren. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Die Aussage (Szene 105)

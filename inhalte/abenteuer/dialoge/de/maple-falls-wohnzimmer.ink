@@ -177,7 +177,8 @@ Unten im Wohnzimmer steht Mama zwischen den Kartons und sucht die Schrauben für
 Am Abend ist der Umzugswagen weg. Kartons überall, das Licht fällt in langen staubigen Streifen. #sprecher:erzaehler #musik:aus #bild:einzug_wohnzimmer #uhr:abend #schwenk:mf4KartonStapel
 Auf den meisten Kartons steht nur ein Name, deiner oder ihrer. #sprecher:erzaehler #bild:aus #schwenk:mutter
 Alles, wo nur ein Name draufsteht, ins Wohnzimmer. #sprecher:mutter #stimmung:muede #schwenk:mutter
-Hörst du das? Der Wasserfall. Daher der Name. #sprecher:mutter #stimmung:laechelt
+// Der Held geht zu ihr, bevor er antwortet (Zuruf aus der Ferne, 23.12.2026: Er stand noch an der Tür).
+Hörst du das? Der Wasserfall. Daher der Name. #sprecher:mutter #stimmung:laechelt #gehe:held>mutter>nebenbei #schwenk:mutter
 Man gewöhnt sich dran, sagt die Maklerin. Nach einer Woche hört man ihn nicht mehr. #sprecher:mutter #stimmung:nachdenklich
 * [„Es ist ziemlich groß.“]
     Groß. Und alt. #sprecher:mutter #stimmung:nachdenklich

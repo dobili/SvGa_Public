@@ -33,6 +33,7 @@ import { Zugmarke } from "../../ui/komponenten/rueckblick/Zugmarke";
 import { partieBrettquelle, useAbenteuerBrettstil } from "../brett/useAbenteuerBrettstil";
 import { naechsteMomentstelle } from "../regeln/besprechungsmomente";
 import { tSpiel } from "../texte/texte";
+import { useAbenteuerton } from "../ton/useAbenteuerton";
 import { Besprechungsblase } from "./Besprechungsblase";
 import { useAbenteuerstand } from "./dienste";
 import { Huelle } from "./Huelle";
@@ -282,6 +283,7 @@ function Inhalt({ eintrag }: { readonly eintrag: Partieeintrag }) {
 
 /** Die Zusatzansicht; `wert` ist die Id der Partie in der App. */
 export function Besprechung({ wert }: { readonly wert: string | null }) {
+  useAbenteuerton(true); // aus dem Tagebuch klingt die Musik der Karte weiter
   const eintrag = useSpeicher(
     (z) => z.daten.spiel.partien.find((e) => e.partie.id === wert) ?? null,
   );

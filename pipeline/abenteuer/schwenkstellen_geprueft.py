@@ -39,6 +39,8 @@ EINZELN: dict[str, str] = {
     "maple-falls-wohnzimmer:Mama fragt nicht, wie es dir geht": "Die Kamera steht seit zwei Zeilen bei Mama.",
     "cedar-creek-aussen:Der Flussweg endet an der Bushaltestelle von Cedar Creek": "Kurze Zeile vor "
     "dem Wechsel; die Ankunft selbst läuft als Eingang von Cedar Creek (mittel-4, 25.11.2026).",
+    "cedar-creek-aussen:Gegenüber der Bibliothek, auf dem Gehweg, stehen zwei Kinder": "Gemeint sind die "
+    "Zwillinge, nicht die Bibliothek; der Held steht höchstens 4 Felder neben ihnen (23.12.2026).",
     "maple-falls-wohnzimmer:Hector hält das Set ins Licht": "Die Kamera steht bei Hector.",
     "maple-falls-wohnzimmer:Die Pommes kommen. Hector bleibt bei euch stehen": "Hector steht am "
     "Tisch des Helden; die Kamera ist dort.",
@@ -243,7 +245,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-aussen:Das Fahrrad steht fertig am", "maple-falls-aussen:Mrs. Calloway hebt eine",
         "maple-falls-aussen:Lily schiebt das Plastikpferd", "pinewood-camp-aussen:Er drückt dir einen",
         "pinewood-camp-aussen:Sam springt auf und reißt die",
-        "pinewood-camp-aussen:Dex und Mae klatschen sich", "pinewood-camp-aussen:Ezra reißt ein Blatt von",
+        "pinewood-camp-aussen:Dex und Mae klatschen sich", "pinewood-camp-aussen:Ezra reißt ein Blatt aus",
         "port-delacroix-aussen:Am Kai liegt ein Boot",
         "port-delacroix-turnhalle:Remy klemmt die Trompete unter",
         "port-delacroix-werkstatt:Céleste sieht auf den Hocker.", "riverton-aussen:{rivale} steht unter dem",

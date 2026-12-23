@@ -203,7 +203,7 @@ Sie nimmt ihn nicht gleich. #sprecher:erzaehler #pause:2
 Das ist seiner. Der runde Griff. #sprecher:albescu #stimmung:froh
 Ich erkenn ihn sofort. #sprecher:albescu #stimmung:froh
 Sie lacht, und gleichzeitig wischt sie sich mit dem Handrücken über die Augen. #sprecher:erzaehler
-Das Schloss klemmt. Es braucht euch beide und einen Tropfen Öl aus einem Kännchen in ihrer Schürze. #sprecher:erzaehler #klang:schloss
+Das Schloss klemmt. Es braucht euch beide und einen Tropfen Öl aus einem Kännchen in ihrer Hemdtasche. #sprecher:erzaehler #klang:schloss
 Dann geht die Tür auf. #sprecher:erzaehler
 // Anwesenheit (28.11.2026): Sie wartet im Schuppen am Rad (riverton.albescuSchuppen), bis du es
 // genommen hast; draußen steht sie erst danach wieder (orte.json, wenn).

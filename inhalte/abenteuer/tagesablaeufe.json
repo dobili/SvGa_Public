@@ -666,7 +666,7 @@
     },
     "botClara": {
       "ort": "wegMapleCedar",
-      "kind": true,
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
@@ -703,6 +703,16 @@
         {
           "art": "zuhause",
           "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 7
         }
       ]
@@ -759,7 +769,7 @@
     },
     "botElla": {
       "ort": "riverton",
-      "kind": true,
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
@@ -796,6 +806,16 @@
         {
           "art": "zuhause",
           "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 7
         }
       ]
@@ -1096,7 +1116,7 @@
     },
     "botJakob": {
       "ort": "riverton",
-      "kind": true,
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
@@ -1133,6 +1153,16 @@
         {
           "art": "zuhause",
           "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 7
         }
       ]
@@ -1497,7 +1527,7 @@
     },
     "botPia": {
       "ort": "riverton",
-      "kind": true,
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
@@ -1534,6 +1564,16 @@
         {
           "art": "zuhause",
           "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 7
         }
       ]
@@ -1590,7 +1630,7 @@
     },
     "botRonja": {
       "ort": "wegMapleCedar",
-      "kind": true,
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
@@ -1627,6 +1667,16 @@
         {
           "art": "zuhause",
           "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 7
         }
       ]
@@ -3550,7 +3600,7 @@
           "bis": 7
         }
       ],
-      "fest_wenn": "nicht ankunftCedarCreekGesehen"
+      "fest_wenn": "nicht ankunftCedarCreekGesehen oder (zwillingeStreitOffen und nicht teamAngekommen)"
     },
     "zwillinge": {
       "ort": "cedarCreek",
@@ -3594,7 +3644,7 @@
           "bis": 7
         }
       ],
-      "fest_wenn": "nicht ankunftCedarCreekGesehen"
+      "fest_wenn": "nicht ankunftCedarCreekGesehen oder (zwillingeStreitOffen und nicht teamAngekommen)"
     },
     "joss": {
       "ort": "hochebene",
@@ -3727,11 +3777,15 @@
       "kind": true,
       "vielfalt_ausnahme": "zwei_plaetze_vorgabe_d8",
       "questorte": ["mapleFalls.clubraum"],
-      "fest_wenn": "junoGetroffen und nicht clubBeigetreten",
+      "fest_wenn": "junoGetroffen und nicht clubBeigetreten und nicht schulVormittagGesehen",
       "fest_auf": [
         {
           "wenn": "nicht junoGetroffen und nicht clubBeigetreten",
           "karte": "mapleFalls.aussen"
+        },
+        {
+          "wenn": "schulVormittagGesehen und nicht clubBeigetreten",
+          "karte": "mapleFalls.clubraum"
         },
         {
           "wenn": "clubBeigetreten und nicht aufbruchGesehen und nicht aufbruchBesprochen und (nicht reiheJunoBestanden oder (stunde >= 7 und stunde < 21))",
@@ -6170,7 +6224,7 @@
           "von": 21,
           "bis": 23,
           "karte": "ironwood.kantine",
-          "feld": [10, 9],
+          "feld": [16, 10],
           "tut": "steht",
           "blick": "unten"
         },
@@ -9829,11 +9883,11 @@
     "zane": {
       "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 13,
           "karte": "riverton.bahnhofshalle",
           "feld": [22, 5],
@@ -9850,36 +9904,26 @@
         {
           "art": "freizeit",
           "von": 16,
-          "bis": 20,
+          "bis": 21,
           "karte": "riverton.aussen",
           "feld": [25, 20],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 20,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "dante": {
       "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 13,
           "karte": "riverton.bahnhofshalle",
           "feld": [23, 5],
@@ -9896,36 +9940,26 @@
         {
           "art": "freizeit",
           "von": 16,
-          "bis": 20,
+          "bis": 21,
           "karte": "riverton.aussen",
           "feld": [26, 20],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 20,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "jojo": {
       "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 13,
           "karte": "riverton.bahnhofshalle",
           "feld": [24, 5],
@@ -9942,25 +9976,15 @@
         {
           "art": "freizeit",
           "von": 16,
-          "bis": 20,
+          "bis": 21,
           "karte": "riverton.aussen",
           "feld": [27, 20],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 20,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },

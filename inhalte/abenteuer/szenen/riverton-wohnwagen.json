@@ -39,12 +39,18 @@
     {
       "moebel": "rv30PokalDoseGruen",
       "auf": "bord",
-      "versatz": [15, 2],
+      "versatz": [10, -3],
       "wenn": "nicht dosenEingepackt"
     },
     {
-      "moebel": "mf2KartonOffen",
-      "feld": [4, 5]
+      "moebel": "rv37KartonOffen",
+      "feld": [4, 5],
+      "wenn": "nicht dosenEingepackt"
+    },
+    {
+      "moebel": "rv37KartonZerbrechlich",
+      "feld": [4, 5],
+      "wenn": "dosenEingepackt"
     },
     {
       "moebel": "rv8Querbett",

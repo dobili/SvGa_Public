@@ -57,9 +57,6 @@ GEPRUEFT: dict[tuple[str, str, str], str] = {
     ("pelikaninsel.dorf", "leuchtfeuer", "delphine"): (
         "Das Leuchtfeuer ist ein Ding mit eigenem Auftrag; Delphine wird nur zitiert."
     ),
-    ("pelikaninsel.dorf", "netze", "oldPete"): (
-        "Die Netze sind ein Ding; Old Pete wird nur erwähnt, er hat seinen eigenen Dialog."
-    ),
     ("pinewoodCamp.aussen", "lagerfeuer", "dex"): (
         "Das Lagerfeuer ist der Treffpunkt der Szene; Dex wird erwähnt und hat seinen eigenen Dialog."
     ),

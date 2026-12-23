@@ -86,6 +86,7 @@ def test_muster():
     assert NAEHE.search("Juno umarmt dich so heftig")
     assert NAEHE.search("Der Mann gibt jedem die Hand, auch dir.")
     assert NAEHE.search("Bell steckt dir ein Abzeichen an")
+    assert NAEHE.search("Miss Odile steckt sie dir an, neben das Glas.")
     assert not NAEHE.search("Juno winkt dir vom Nebentisch zu")
     assert lesetext("{not x:Juno umarmt dich") == "Juno umarmt dich"
     assert lesetext("{rv_Er} sieht auf deine Nadel.").startswith("Er sieht")

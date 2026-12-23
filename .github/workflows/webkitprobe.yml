@@ -15,8 +15,6 @@ jobs:
       matrix:
         include:
           - { name: "Speicher und Fassungswechsel", ref: s4-webkit-probe, tests: "zz-speicherprobe fassungswechsel paketsperre erstbesuch", mal: 3 }
-          - { name: "Maia-Neuladen vor 0.4.23 (46b679b3e)", ref: 46b679b3e9e72268007c7fc38de3c195b06e0ed9, tests: "abenteuer-hintergrund -g mitten", mal: 14 }
-          - { name: "Maia-Neuladen be0e0dfde", ref: be0e0dfded0e73f55ab165c480403135a2ea9f5d, tests: "abenteuer-hintergrund -g mitten", mal: 14 }
           - { name: "Maia-Neuladen neu", ref: s4-webkit-probe, tests: "abenteuer-hintergrund -g mitten", mal: 14 }
     defaults:
       run:

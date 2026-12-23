@@ -10,7 +10,7 @@
  * regeln/feldbelegung.ts.
  */
 import Phaser from "phaser";
-import { freiesFeldBei, seitlichZuerst, senkrechtBesetzt } from "../regeln/feldbelegung";
+import { freiesFeldBei, stufenNeben } from "../regeln/feldbelegung";
 import { fusskachel } from "./heldkoerper";
 import type { Feld } from "./gefuehrterweg";
 
@@ -36,10 +36,10 @@ export function besetzteKacheln(
 }
 
 /**
- * Zielfelder neben einer Figur in zwei Stufen: zuerst die, über und unter denen niemand steht,
- * dann die übrigen (für sichtbarZuerst in fuehrungsschicht.ts). So stellt sich Priya links neben
- * Big Joe statt direkt unter ihn, solange links frei und erreichbar ist.
- * Beispiel: Felder [(33, 7), (32, 6)] bei Big Joe auf (33, 6) → [[(32, 6)], [(33, 7)]].
+ * Zielfelder neben einer Figur in drei Stufen (regeln/feldbelegung.ts, stufenNeben): seitlich, dann
+ * darüber, dann darunter (für sichtbarZuerst in fuehrungsschicht.ts). So stellt sich Priya links
+ * neben Big Joe statt direkt unter ihn, solange links frei und erreichbar ist.
+ * Beispiel: Felder [(33, 7), (32, 6)] bei Big Joe auf (33, 6) → [[(32, 6)], [], [(33, 7)]].
  */
 export function seitlichGestuft(
   szene: Phaser.Scene,
@@ -47,12 +47,9 @@ export function seitlichGestuft(
   kachel: number,
   wer: Phaser.GameObjects.GameObject,
   felder: readonly Feld[],
-): [Feld[], Feld[]] {
+): [Feld[], Feld[], Feld[]] {
   const besetzt = besetzteKacheln(szene, held, kachel, wer);
-  const frage = (x: number, y: number) => besetzt.has(`${x},${y}`);
-  const geordnet = seitlichZuerst(felder, frage);
-  const grenze = geordnet.findIndex((f) => senkrechtBesetzt(f, frage));
-  return grenze < 0 ? [geordnet, []] : [geordnet.slice(0, grenze), geordnet.slice(grenze)];
+  return stufenNeben(felder, (x, y) => besetzt.has(`${x},${y}`));
 }
 
 /**

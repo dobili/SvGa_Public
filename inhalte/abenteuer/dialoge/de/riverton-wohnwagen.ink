@@ -16,9 +16,14 @@ EXTERNAL reise(karte, ausloeser)
 
 VAR held = "Du"
 VAR slickAbschiedGesehen = false
+VAR dosenEingepackt = false
 
 === dosentrophaeen ===
 {slickAbschiedGesehen:
+    {dosenEingepackt:
+        Der Karton mit den Dosen steht noch da, „Zerbrechlich“ darauf, zweimal. Die Steinplatte mit der Mulde liegt daneben, in ein Handtuch gewickelt. #sprecher:erzaehler
+        -> END
+    }
     {~Auf dem Brett über dem Bett: „Parkmeister 2019“, „Parkmeister 2020“, „Bester Verlierer 2017“. Alles Limonadendosen.|Die Steinplatte mit der Mulde liegt auf dem Bett, in ein Handtuch gewickelt.} #sprecher:erzaehler
     -> END
 }
@@ -52,7 +57,10 @@ Vor dem Pavillon steht schon ein Absperrbock. Daneben stapeln sie Kisten. #sprec
 // Stundenbrücke H7 (Zeitbrücken, 9.12.2026): Zwischen dem Abschied im Wohnwagen (nachmittags) und
 // dem Fluss am Abend liegen Stunden. Slick bittet {held}, beim Einpacken der Dosenpokale zu helfen.
 - Warte. Hilf mir, die Dosen einzupacken. Die kommen mit, wohin ich auch geh. #sprecher:slick #stimmung:nachdenklich
-Ihr wickelt jeden Pokal in Zeitungspapier. Slick erzählt zu jedem die Partie, für die er ihn bekommen hat, mit allen Zügen. Juno schreibt mit, bis ihr der Stift ausgeht. #sprecher:erzaehler
+// Probelauf Akt 2 (23.12.2026): Der Karton steht im Raum (rechts und links davon Slick und der Held);
+// die Dosen verschwinden vom Brett, sobald das Gespräch endet (Möbel wechseln nicht mittendrin).
+~ dosenEingepackt = true
+Ihr wickelt jeden Pokal in Zeitungspapier. Slick erzählt zu jedem die Partie, für die er ihn bekommen hat, mit allen Zügen. Juno schreibt mit, bis ihr der Stift ausgeht. #sprecher:erzaehler #gehe:held>3,6;slickWohnwagen>6,6
 Als die letzte Dose im Karton liegt, ist es draußen dunkel. Slick klebt den Karton zu und schreibt „Zerbrechlich“ darauf, zweimal. #sprecher:erzaehler
 -> slick_fluss
 

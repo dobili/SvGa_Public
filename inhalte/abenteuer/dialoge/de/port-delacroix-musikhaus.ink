@@ -73,7 +73,8 @@ Remy hält die Leiter. Du steigst hinauf und hängst das Schild an die Wand: „
 Remy spielt drei Töne auf der Trompete. Alle klatschen. #sprecher:erzaehler
 Seit 1889. Und wieder. #sprecher:odile #stimmung:froh
 // Plausibilität Nebenquests (11.12.2026): Das erste Brett hat einen Geber und einen Grund (der Held hat die Bretter gesammelt).
-Miss Odile nimmt das Brett vom ersten Tisch und gibt es dir. Du hast die Bretter gesammelt. Das erste gehört dir. #sprecher:odile #stimmung:laechelt
+Miss Odile nimmt das Brett vom ersten Tisch und gibt es dir. #sprecher:erzaehler
+Du hast die Bretter gesammelt. Das erste gehört dir. #sprecher:odile #stimmung:laechelt
 ~ gibFund("erstesBrettMusikhaus")
 {not abschiedGesehen:
     Mein Vater hat für dieses Haus Klaviere gestimmt. Jetzt spielt hier wieder jemand. #sprecher:ambrose #stimmung:froh

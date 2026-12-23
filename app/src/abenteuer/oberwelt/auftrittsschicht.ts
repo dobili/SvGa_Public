@@ -22,6 +22,7 @@ import { eingangsfeld, type Auftrittsfeld, type Auftrittsplan } from "../regeln/
 import type { Sichtfeld } from "../regeln/sichtsperre";
 import {
   AUFTRITT,
+  AUSGEBLENDET,
   BLENDE_MS,
   GEGANGEN,
   gehtHinaus,
@@ -208,7 +209,7 @@ export interface Szenenaufstellung {
 /**
  * Wer auf der Karte sichtbar steht und wo (für das Gedächtnis der Auftritte, beim Abbau der Szene):
  * das Feld des Auslösers, der nach einem `#gehe` mitrückt (fuehrungsschicht.ts). Wartende und
- * Hinausgegangene zählen nicht. Dazu der Bildausschnitt für die Sichtsperre.
+ * Hinausgegangene und vom Gespräch Ausgeblendete (`#figur:X:aus`) zählen nicht. Dazu der Bildausschnitt für die Sichtsperre.
  * Beispiel: Hale nach seinem `#gehe` auf 18,5.
  */
 export function aufgestellteFiguren(z: Fuehrungszugang | null): Szenenaufstellung | null {
@@ -218,7 +219,7 @@ export function aufgestellteFiguren(z: Fuehrungszugang | null): Szenenaufstellun
     if (a.typ !== "figur") continue;
     const figur = figurNamens(z, a.name);
     if (!figur?.visible || figur.getData(GEGANGEN) === true) continue;
-    if (figur.getData(AUFTRITT) === "wartet") continue;
+    if (figur.getData(AUFTRITT) === "wartet" || figur.getData(AUSGEBLENDET) === true) continue;
     figuren.set(a.name, { x: a.x, y: a.y });
   }
   const blick = z.szene.cameras.main.worldView;

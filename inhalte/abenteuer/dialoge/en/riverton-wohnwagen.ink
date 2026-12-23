@@ -16,9 +16,14 @@ EXTERNAL reise(karte, ausloeser)
 
 VAR held = "Du"
 VAR slickAbschiedGesehen = false
+VAR dosenEingepackt = false
 
 === dosentrophaeen ===
 {slickAbschiedGesehen:
+    {dosenEingepackt:
+        The box of cans is still here, with “Fragile” on it, twice. The stone slab with the hollow lies beside it, wrapped in a towel. #sprecher:erzaehler
+        -> END
+    }
     {~On the shelf above the bed: “Park Champion 2019”, “Park Champion 2020”, “Best Loser 2017”. All soda cans.|The stone slab with the hollow lies on the bed, wrapped in a towel.} #sprecher:erzaehler
     -> END
 }
@@ -50,7 +55,10 @@ It's cold and heavy. #sprecher:erzaehler #pause:2
 There's already a barrier in front of the pavilion. They're stacking crates beside it. #sprecher:slick #stimmung:bitter
 * [Go outside]
 - Wait. Help me pack the cans. They're coming with me, wherever I go. #sprecher:slick #stimmung:nachdenklich
-You wrap every trophy in newspaper. For each one Slick tells you the game he won it for, every move of it. Juno writes it down until her pen runs dry. #sprecher:erzaehler
+// Probelauf act 2 (23.12.2026): the box stands in the room, Slick and the hero on either side of it;
+// the cans leave the shelf when the talk ends (furniture does not change mid-talk).
+~ dosenEingepackt = true
+You wrap every trophy in newspaper. For each one Slick tells you the game he won it for, every move of it. Juno writes it down until her pen runs dry. #sprecher:erzaehler #gehe:held>3,6;slickWohnwagen>6,6
 By the time the last can is in the box, it's dark outside. Slick tapes the box shut and writes “Fragile” on it, twice. #sprecher:erzaehler
 -> slick_fluss
 

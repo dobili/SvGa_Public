@@ -62,6 +62,11 @@ Here's the board. #sprecher:imogen #stimmung:nachdenklich
     -> END
 
 === tafel_geloest ===
+// Probelauf act 3 (23.12.2026): afterwards she still said she was about to screw the railing back on.
+{lockportSteg:
+    The railing is back on, the footbridge is open. Go ahead, walk across. #sprecher:imogen #stimmung:laechelt
+    -> END
+}
 ~ lockportSteg = true
 Two targets with one move. I'll screw the railing back on, then the footbridge is open. #sprecher:imogen #stimmung:nachdenklich
 -> END

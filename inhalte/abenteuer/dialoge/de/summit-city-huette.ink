@@ -224,8 +224,8 @@ Was willst du? #sprecher:ward #stimmung:nachdenklich
 ~ wardLaurieGesagt = true
 // Spieltest S5 (9.12.2026): Mama kam am Vorabend schon mit herein. Jetzt kommt sie am Morgen den
 // Pfad herauf und durch die Tür (orte.json summitCity.mutterHuette, auftritt.wartet).
-Am Morgen kommt Mama den Pfad herauf. Zum ersten Mal ist sie hier oben. #sprecher:erzaehler #uhr:morgen #gehe:mutterHuette>held
-{rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler #gehe:victorHuette>10,4
+Am Morgen kommt Mama den Pfad herauf. Zum ersten Mal ist sie hier oben. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen
+{rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held;victorHuette>10,4
 Sie und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
@@ -448,9 +448,9 @@ Ward hat das Heft vor Jahren im Antiquariat in Desert Springs gekauft. Der Zette
 === ward_woche ===
 ~ brueckeWardGesehen = true
 Bevor du weiterspielst: eine Woche hier oben. Holz, Endspiele, Luft. #sprecher:ward #stimmung:neutral
-Am ersten Morgen hackst du Holz im Schnee. Ward stapelt die Scheite, ohne zu zählen, und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+Am ersten Morgen hackt Ward Holz im Schnee, und du stapelst die Scheite. Sie zählt nicht mit und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Abends am Kamin: König und Bauer gegen König, immer wieder, bis du die Felder siehst, bevor du sie zählst. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
-Am vierten Tag steigt ihr auf Schneeschuhen bis zur Bergstation. Oben verschwindet die Seilbahn im Weiß. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+Am vierten Tag steigt ihr auf Schneeschuhen bis zur Bergstation. Hoch oben am Fels hängt die Seilbahn, winzig klein. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
 Am Abend stellt Ward die Schneeschuhe an den Ofen. Morgen kommt jemand, sagt sie. Mehr nicht. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 
@@ -458,8 +458,8 @@ Am Abend stellt Ward die Schneeschuhe an den Ofen. Morgen kommt jemand, sagt sie
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
-Am fünften Tag ist {rivale} an der Reihe. Der Mann im grauen Anzug wartet draußen. #sprecher:erzaehler #musik:geraet #gehe:victorHuette>6,7 #uhr:tag+1
-In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler
+Am fünften Tag ist {rivale} an der Reihe. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
+Draußen wartet der Mann im grauen Anzug. In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler #szenenbild:aus #gehe:victorHuette>6,7
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
 // Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
 {rivalin:

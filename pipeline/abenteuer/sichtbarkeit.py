@@ -14,7 +14,9 @@ wo die Figuren stehen (Felder aller Kartenfassungen; ``#gehe:FIGUR>held`` stellt
 ``#schwenk:held``). Den Ausschnitt rechnet sichtbarkeit_kamera.py wie die App. Wer handelt: der
 Sprecher (``#sprecher``), in Erzählzeilen die Figur, deren Name am Satzanfang steht, oder bei
 „Er“, „Sie“, „Der Mann“ … die zuletzt genannte. Begleiter (sie folgen dem Helden), Ambrose, Held
-und Erzähler sind ausgenommen, Erinnerungen ebenso. Zwei Befunde:
+und Erzähler sind ausgenommen, Erinnerungen ebenso. Seit 23.12.2026 zählt in Erzählzeilen auch, wer
+in einem späteren Satz oder in einer Aufzählung am Satzanfang steht (sichtbarkeit_namen.py: „… alle
+gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer“, Pavillon Riverton). Zwei Befunde:
 
 - **ausser_sicht** (Hochformat 390 × 844, maßgeblich) und **ausser_sicht_quer** (844 × 390, seit
   4.12.2026 ebenfalls im Dauertest): Die Figur spricht oder handelt, steht aber in keiner möglichen
@@ -44,6 +46,7 @@ from pipeline.abenteuer.begleitende import nach_akt1
 from pipeline.abenteuer.figurenort import DATEN, _fluss
 from pipeline.abenteuer.sichtbarkeit_geprueft import GEMELDET, GEPRUEFT
 from pipeline.abenteuer.sichtbarkeit_karte import Einstieg, Feld, Karte, heldfelder, lade_karten
+from pipeline.abenteuer.sichtbarkeit_namen import lesetext, satzanfaenge
 from pipeline.abenteuer.szenenbild import unter_szenenbild
 
 # Mehr Felder Abstand (waagrecht oder senkrecht) verträgt eine Berührung nicht.
@@ -60,10 +63,7 @@ NAEHE = re.compile(
 # Am Satzanfang: verweist auf die zuletzt genannte Figur.
 VERWEIS = re.compile(r"^(?:Er|Sie|Der Mann|Die Frau|Der Junge|Das Mädchen|Die Alte|Der Alte)\b")
 # Ink-Text lesbar machen: Platzhalter des Rivalen, Pronomen, Bedingungsköpfe am Anfang.
-RIVALE = re.compile(r"^\{rivale\}")
-PRONOMEN = re.compile(r"\{rv_(\w+)\}")
 RIVALENPRONOMEN = re.compile(r"^\{rv_[A-Z]\w*\}")
-BEDINGUNGSKOPF = re.compile(r"^\{[^{}|:]*:\s*")
 SAMMLERKOPF = re.compile(r"^(?:-\s*)+(?:\(\w+\)\s*)?(?:[^:{}\"]*:\s*)?")
 
 
@@ -125,19 +125,6 @@ def _tags(marken: str) -> list[tuple[str, str]]:
     return [(t.group(1), (t.group(2) or "").strip()) for t in TAG.finditer(marken)]
 
 
-def lesetext(text: str) -> str:
-    """Der Anfang einer Ink-Zeile, wie ihn der Leser sieht (für Satzanfänge).
-
-    Beispiel: „{not x:Juno umarmt dich|…}“ → „Juno umarmt dich|…}“; „{rv_Er} sieht …“ → „Er sieht …“;
-    „{rivale} Hale. Zeig mal“ → „§rivale Hale. Zeig mal“.
-    """
-    text = RIVALE.sub("§rivale", text.strip())
-    text = PRONOMEN.sub(lambda m: m.group(1), text)
-    while BEDINGUNGSKOPF.match(text):
-        text = BEDINGUNGSKOPF.sub("", text, count=1)
-    return text
-
-
 def _ziel(lauf: Lauf, stand: Stand, wer: str, ziel: str) -> frozenset[Feld] | None:
     """Felder eines ``#gehe``-Ziels: held (daneben), Feld, Figur (daneben), Auslöser; None: hinaus.
 
@@ -186,6 +173,7 @@ def _bewege(lauf: Lauf, stand: Stand, tags: list[tuple[str, str]]) -> Stand:
     if namen & {"gehe", "stelle"} and "schwenk" not in namen:
         stand = replace(stand, schwenk=None)
     begleiter = kamera.begleitfigur(tags, lambda w: _lage(lauf.karte, stand, w), stand.held)
+    vorher = _lage(lauf.karte, stand, begleiter) if begleiter else frozenset()
     for name, wert in tags:
         if name not in ("gehe", "stelle"):
             continue
@@ -200,7 +188,9 @@ def _bewege(lauf: Lauf, stand: Stand, tags: list[tuple[str, str]]) -> Stand:
     for name, wert in tags:
         if name == "schwenk":
             stand = replace(stand, schwenk=_schwenkpunkt(lauf, stand, wert))
-    if begleiter and (ziel := _lage(lauf.karte, stand, begleiter)):
+    # Wer schon am Ziel steht, geht nicht; dann begleitet die Kamera auch niemanden (Pavillon Riverton).
+    ziel = _lage(lauf.karte, stand, begleiter) if begleiter else frozenset()
+    if ziel and ziel != vorher:
         stand = replace(stand, begleitet=kamera.kachelmitte(kamera.mitte(ziel)))
     return stand
 
@@ -233,8 +223,15 @@ def _handelnde(lauf: Lauf, stand: Stand, text: str, sprecher: str) -> str | None
 
 
 def _pruefe(lauf: Lauf, stand: Stand, zeile, datei: str, text: str, sprecher: str) -> None:
-    """Befunde einer Zeile (außer Sicht hoch und quer, Nähe) für die handelnde Figur."""
+    """Befunde einer Zeile (außer Sicht hoch und quer, Nähe) für jede sprechende oder handelnde Figur."""
     wer = _handelnde(lauf, stand, text, sprecher)
+    weitere = satzanfaenge(lesetext(text), lauf.namen) if sprecher == "erzaehler" else []
+    for einer in dict.fromkeys([wer, *weitere]):
+        _pruefe_figur(lauf, stand, zeile, datei, text, sprecher, einer)
+
+
+def _pruefe_figur(lauf: Lauf, stand: Stand, zeile, datei: str, text: str, sprecher: str, wer) -> None:
+    """Die Befunde einer Zeile für eine Figur (Sprecher ``wer``; None: niemand)."""
     if wer is None or wer in OHNE_PLATZ or (wer in lauf.begleiter and not _fort(wer, datei, zeile.nummer)):
         return
     objekte = [o for o in lauf.karte.objekte_von(wer) if _lage(lauf.karte, stand, o)]
@@ -368,7 +365,7 @@ def offene(alle: list[tuple[Fund, str]], quer: bool = False) -> list[tuple[Fund,
 
 
 def zeile_fuer(fund: Fund, objekt: str) -> str:
-    """Eine Zeile der Liste: Datei:Zeile, Prüfung, Figur, Abstand, Text, Vorschlag."""
+    """Eine Zeile der Liste."""
     return (
         f"{fund.datei}.ink:{fund.zeile} {fund.pruefung} {fund.wer} ({objekt}) auf {fund.karte}, "
         f"{fund.abstand} Felder: „{fund.text[:70]}“ → {fund.vorschlag(objekt)} [Einstieg {fund.einstieg}]"

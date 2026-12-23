@@ -270,8 +270,8 @@ Die Eisenbahn war zu meiner Zeit das Neueste vom Neuen. Wir standen am Damm und 
 
 === blick_riverton_aussen_wasserturm ===
 {ambroseFehlt(): -> END}
-Ein Bahnhof aus Backstein mit einem Uhrturm. Diese Stadt weiß, was sich gehört. #sprecher:ambrose #stimmung:stolz
-Und der Wasserturm dort hat einmal Lokomotiven getränkt. Ich erkenne einen alten Kollegen. #sprecher:ambrose #stimmung:laechelt
+Der Wasserturm dort hat einmal Lokomotiven getränkt. Ich erkenne einen alten Kollegen. #sprecher:ambrose #stimmung:laechelt
+Und ihr Bahnhof trägt einen Uhrturm. Diese Stadt weiß, was sich gehört. #sprecher:ambrose #stimmung:stolz
 * [Du magst Bahnhöfe. #gedanke]
     Ich mag Orte, an denen alle auf etwas warten. Da falle ich nicht auf. #sprecher:ambrose #stimmung:nachdenklich
 * [Die Stadt ist größer als Cedar Creek. #gedanke]
@@ -472,14 +472,14 @@ Dunkel, eng und still. Hier fühle ich mich beinahe zu Hause, und das beunruhigt
 
 === blick_wegIronwoodSilicon_raststaette_schnee ===
 {ambroseFehlt(): -> END}
-Schnee auf der Düne und dahinter das Meer. Als Kind kannte ich Schnee nur aus Büchern. #sprecher:ambrose #stimmung:ueberrascht
-Bei uns im Süden fiel er einmal in zehn Jahren, und dann blieb die ganze Stadt zu Hause. #sprecher:ambrose #stimmung:laechelt
+Sand. In Ironwood lag noch Schnee, und hier liegt Sand. Dieses Land passt in keine Jahreszeit. #sprecher:ambrose #stimmung:ueberrascht
+Bei uns im Süden fiel einmal in zehn Jahren Schnee, und dann blieb die ganze Stadt zu Hause. #sprecher:ambrose #stimmung:laechelt
 * [Hast du nie einen Schneemann gebaut? #gedanke]
     Nie. Ich wüsste nicht einmal, womit man anfängt. Mit dem König, vermutlich. #sprecher:ambrose #stimmung:lacht
 * [Frierst du? #gedanke]
     Nein. Aber ich ziehe aus Gewohnheit die Schultern hoch. #sprecher:ambrose #stimmung:laechelt
 * [Die Autos da oben rasen vorbei. #gedanke]
-    Und keiner sieht das Meer an. Wer so schnell reist, kommt an und war nirgends. #sprecher:ambrose #stimmung:nachdenklich
+    Und keiner sieht zur Seite. Wer so schnell reist, kommt an und war nirgends. #sprecher:ambrose #stimmung:nachdenklich
 - -> END
 
 === blick_wegIronwoodSilicon_glasbruecke_glas ===
@@ -545,11 +545,13 @@ Ich wohne in einem Brett. Ich sollte der Letzte sein, der sich über ihre Wohnun
 
 === blick_siliconBay_altstadt_laeden ===
 {ambroseFehlt(): -> END}
-Ah. Ein Postamt, ein Feinkostladen, ein Plattenladen. Hier hat die Stadt ihr altes Gesicht aufgehoben. #sprecher:ambrose #stimmung:froh #schwenk:49,19
+// Rückmeldung Hauptchat (23.12.2026): Der Schwenk zeigte Feinkost und Plattenladen, aber weder das Postamt
+// noch {held}. Jetzt liegt der Punkt zwischen Postamt und Feinkost, ohne Schwenk.
+Ah. Ein Postamt, ein Feinkostladen. Hier hat die Stadt ihr altes Gesicht aufgehoben. #sprecher:ambrose #stimmung:froh
 Zum ersten Mal seit der gläsernen Brücke weiß ich, wo ich bin. #sprecher:ambrose #stimmung:laechelt
 * [Hier ist es gemütlicher. #gedanke]
     Gemütlich heißt: Jemand hat Fehler gemacht und sie stehen lassen. Schiefe Türen, krumme Gassen. #sprecher:ambrose #stimmung:laechelt
-* [Schauen wir in den Plattenladen? #gedanke]
+* [Schauen wir nebenan in den Plattenladen? #gedanke]
     Gern. Musik auf schwarzen Scheiben, die man in der Hand halten kann. Das gefällt mir mehr als Kästen, die summen. #sprecher:ambrose #stimmung:froh
 * [Sogar hier putzt ein Roboter. #gedanke]
     Er kehrt sehr gründlich und grüßt niemanden. Unser Straßenfeger konnte beides. #sprecher:ambrose #stimmung:lacht

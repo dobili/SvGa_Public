@@ -39,14 +39,17 @@ I'm Tilly. I explained the dragon to you, so now you have to play me. #sprecher:
 {ausgangSummitCityDracheTilly:
 - "sieg":
     {siegeSummitCityDracheTilly == 1:
-        Tilly folds her arms. That was just practice. Now the real one. #sprecher:tilly #stimmung:ueberrascht
+        Tilly folds her arms. #sprecher:erzaehler
+        That was just practice. Now the real one. #sprecher:tilly #stimmung:ueberrascht
     - else:
-        Tilly sighs loudly. The dragon likes you better than me. #sprecher:tilly #stimmung:neutral
+        Tilly sighs loudly. #sprecher:erzaehler
+        The dragon likes you better than me. #sprecher:tilly #stimmung:neutral
     }
 - "remis":
     A draw! That brings luck for the whole year. For both of us. #sprecher:tilly #stimmung:froh
 - else:
-    Tilly hops off the bench. I won! I'm telling everyone. #sprecher:tilly #stimmung:lacht
+    Tilly hops off the bench. #sprecher:erzaehler
+    I won! I'm telling everyone. #sprecher:tilly #stimmung:lacht
 }
 + [“One more.”]
     ~ beginnePartie("summitCity.dracheTilly")
@@ -79,14 +82,16 @@ But we tell the story anyway. It led the people out of the mountain when the lig
 {ausgangSummitCityDracheEmmett:
 - "sieg":
     {siegeSummitCityDracheEmmett == 1:
-        Emmett takes off his cap and lays it on the board. That's what we do here when someone played well. #sprecher:emmettBramwell #stimmung:froh
+        Emmett takes off his cap and lays it on the board. #sprecher:erzaehler
+        That's what we do here when someone played well. #sprecher:emmettBramwell #stimmung:froh
     - else:
         You again. I'm staying put anyway. The bench is comfortable. #sprecher:emmettBramwell #stimmung:lacht
     }
 - "remis":
     A draw. Two miners who both made it out again. #sprecher:emmettBramwell #stimmung:laechelt
 - else:
-    Emmett strokes his moustache. You brought the dragon in before you knew where to put it. #sprecher:emmettBramwell #stimmung:laechelt
+    Emmett strokes his moustache. #sprecher:erzaehler
+    You brought the dragon in before you knew where to put it. #sprecher:emmettBramwell #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("summitCity.dracheEmmett")
@@ -115,14 +120,16 @@ Ines. All day I take people up and down. In the evening I want someone else to d
 {ausgangSummitCityDracheInes:
 - "sieg":
     {siegeSummitCityDracheInes == 1:
-        Ines stares at the board, then gives a short laugh. Fine. I'm telling Sol, and she won't believe it. #sprecher:inesHarrow #stimmung:ueberrascht
+        Ines stares at the board, then gives a short laugh. #sprecher:erzaehler
+        Fine. I'm telling Sol, and she won't believe it. #sprecher:inesHarrow #stimmung:ueberrascht
     - else:
         Again. I should play more and ride the gondola less. #sprecher:inesHarrow #stimmung:lacht
     }
 - "remis":
     A draw. We reached the top at the same time. #sprecher:inesHarrow #stimmung:laechelt
 - else:
-    Ines stands and buttons her jacket. You were one move late. In a gondola that's a whole ride. #sprecher:inesHarrow #stimmung:laechelt
+    Ines stands and buttons her jacket. #sprecher:erzaehler
+    You were one move late. In a gondola that's a whole ride. #sprecher:inesHarrow #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("summitCity.dracheInes")
@@ -136,14 +143,16 @@ Ines. All day I take people up and down. In the evening I want someone else to d
 {ausgangSummitCityDracheSol:
 - "sieg":
     {siegeSummitCityDracheSol == 1:
-        Sol whistles through her teeth. At the festival they'd have given you the lantern for that. #sprecher:sol #stimmung:lacht
+        Sol whistles through her teeth. #sprecher:erzaehler
+        At the festival they'd have given you the lantern for that. #sprecher:sol #stimmung:lacht
     - else:
         Again. The dragon just flies better for you. #sprecher:sol #stimmung:laechelt
     }
 - "remis":
     A draw with the dragon. That brings luck for the next climb. #sprecher:sol #stimmung:laechelt
 - else:
-    Sol pockets the dragon again. Brought in too early. Like at the festival. #sprecher:sol #stimmung:laechelt
+    Sol pockets the dragon again. #sprecher:erzaehler
+    Brought in too early. Like at the festival. #sprecher:sol #stimmung:laechelt
 }
 + [“One more with the dragon.”]
     ~ beginnePartie("summitCity.dracheSol")

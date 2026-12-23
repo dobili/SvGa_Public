@@ -267,7 +267,7 @@ I sell cards too. On paper, not on a screen. #sprecher:rosie #stimmung:laechelt
 {
 - nadelSiliconBay == 0:
     The academy's hotel. Your room is on the twelfth floor. #sprecher:erzaehler
-    You can sleep after the game against Dr. Lin. #sprecher:erzaehler
+    But first, the academy is waiting. #sprecher:erzaehler
     -> END
 - tabletNachtGesehen:
     The hotel room has been tidied. You carry the tablet in your backpack; its screen stays dark. #sprecher:erzaehler
@@ -344,11 +344,11 @@ She opens the journal, holds the pen above it, and closes it again. #sprecher:er
 You sound weird when you don't tell me anything. #sprecher:juno #stimmung:bitter
 * [Watch her go]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 24): Juno ist Begleiterin und kann nicht geführt gehen; sie blendet am Platz aus, die Brücke ist auf der Nachbarkarte.
-- She sets off, small and red in all that white, over toward the bridge. You watch her until she is gone. #sprecher:erzaehler #gehe:juno>glasbruecke #schwenk:held
+- She sets off, small and yellow in all that white, over toward the bridge. You watch her until she is gone. #sprecher:erzaehler #gehe:juno>glasbruecke #schwenk:held
 You stand there with a board in your backpack, a travel set in your jacket pocket and a tablet under your arm. #sprecher:erzaehler
 For the first time since you pulled off the blanket, you feel alone. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 // Hauptweg (S1, 11.12.2026): Der nächste Ort kommt mit Mamas Nachricht; sie fährt selbst hin (Notzelt).
-Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands in the emergency tent. I'm taking the night bus. Meet me down at the harbor tomorrow morning, at the Gulf Star? That's the big ferry to Port Delacroix. They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
+Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands in the emergency tent. I'm already on the early bus. Meet me down at the harbor later, at the Gulf Star? That's the big ferry to Port Delacroix. They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
 -> END
 
 // ---------------------------------------------------------------- Fähre
@@ -356,7 +356,7 @@ Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands i
 === faehre ===
 {nadelSiliconBay > 0:
     The coastal ferry heading south lies at the quay. Two days to Port Delacroix. #sprecher:erzaehler
-    {not bugGesehen: Mama has come on the night bus and is already waiting on board, her bag over her shoulder. The emergency tent in Port Delacroix needs hands, and she has two. #sprecher:erzaehler}
+    {not bugGesehen: Mama has come on the early bus and is already waiting on the quay, her bag over her shoulder. The emergency tent in Port Delacroix needs hands, and she has two. #sprecher:erzaehler}
     {not bugGesehen and not abschiedGesehen and not ambroseSchweigt():
         Port Delacroix. I know that name. #sprecher:ambrose #stimmung:traurig
         I know it very well. #sprecher:ambrose #stimmung:traurig

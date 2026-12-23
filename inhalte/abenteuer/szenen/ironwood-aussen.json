@@ -1960,8 +1960,12 @@
     },
     {
       "name": "victor",
-      "feld": [8, 31],
+      "feld": [66, 23],
       "standbild": "tablet"
+    },
+    {
+      "name": "victorBruecke",
+      "feld": [8, 31]
     },
     {
       "name": "grahamHale",

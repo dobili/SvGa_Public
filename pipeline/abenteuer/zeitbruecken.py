@@ -22,6 +22,10 @@ Befunde:
    und B6 standen nur im Kommentar, Morgenzug und Hupe kamen nie). Ein Kommentarblock in Ink, der
    ``zeitbruecken.json`` nennt, kündigt die Brücken an, deren Kürzel er trägt (B5, B6 …); jedes
    Kürzel braucht einen Eintrag mit diesem Feld ``bruecke``.
+7. Der Held steht am Schauplatz (Probelauf Akt 3, 23.12.2026): Das Ereignis beginnt, wo er gerade ist.
+   Steigt jemand aus einem Fahrzeug (``#fahrzeug:R>ankunft>aus:X``) oder kommt eine Figur zu ihm
+   (``#gehe:X>held``, außer Begleitern), stellt der Dialog ihn vorher oder in derselben Zeile hin
+   (``#stelle:held>…`` oder ``reise(…)``). Mama lief sonst vom Morgenzug quer durch Desert Springs.
 
 Aufruf: ``python -m pipeline.abenteuer.zeitbruecken`` (druckt die Befunde, letzte Zeile „N
 Befunde“; Rückgabe 1 bei Befunden). Dauertest: pipeline/tests/test_abenteuer_zeitbruecken.py.
@@ -41,6 +45,11 @@ WURZEL = Path(__file__).resolve().parents[2]
 INHALTE = WURZEL / "inhalte" / "abenteuer"
 DATEI = INHALTE / "zeitbruecken.json"
 DIALOGE = INHALTE / "dialoge" / "de"
+
+# Wer dem Helden folgt, ist ohnehin neben ihm (gefolge.ts).
+BEGLEITER = {"juno"}
+KOMMT = re.compile(r"#gehe:(\w+)>held|#fahrzeug:\w+>ankunft>aus:([\w,]+)(?![\w,]|>zu:)")
+AM_SCHAUPLATZ = re.compile(r"#stelle:held>|\breise\(")
 
 
 def lade(pfad: Path = DATEI) -> list[dict]:
@@ -89,7 +98,7 @@ def _klang_da(klang: str, privat: str | None) -> bool:
 
 
 def _dialog(e: dict) -> list[str]:
-    """Befunde zu Dialog und Ende (Punkte 2 und 3)."""
+    """Befunde zu Dialog und Ende (Punkte 2, 3 und 7)."""
     datei, _, knoten = e["dialog"].partition(".")
     ink = DIALOGE / f"{datei}.ink"
     if not ink.exists():
@@ -98,7 +107,41 @@ def _dialog(e: dict) -> list[str]:
     if not re.search(rf"^==+\s*{re.escape(knoten)}\s*(=+)?\s*$", text, re.M):
         return [f"Knoten {knoten} fehlt in {datei}.ink"]
     gesetzt = [v for v in beendende(e["wenn"]) if re.search(rf"~\s*{v}\s*=\s*(true|\d)", text)]
-    return [] if gesetzt else [f"{datei}.ink setzt keine Variable, die „{e['wenn']}“ beendet"]
+    befunde = [] if gesetzt else [f"{datei}.ink setzt keine Variable, die „{e['wenn']}“ beendet"]
+    kommt = ohne_schauplatz(zeilen_ab(text, knoten))
+    if kommt:
+        befunde.append(f"{', '.join(kommt)} kommt zum Helden, der irgendwo steht (#stelle:held fehlt)")
+    return befunde
+
+
+def zeilen_ab(text: str, knoten: str, gesehen: set[str] | None = None) -> list[str]:
+    """Die Zeilen eines Knotens, an ``-> ziel`` (auch als Tunnel) mit den Zeilen des Ziels.
+    Beispiel: „=== a ===\\n-> b ->\\nEnde“ mit „=== b ===\\nText“ → ["-> b ->", "Text", "Ende"]."""
+    gesehen = set() if gesehen is None else gesehen
+    if knoten in gesehen:
+        return []
+    gesehen.add(knoten)
+    treffer = re.search(rf"^==+\s*{re.escape(knoten)}\b.*\n((?:(?!==).*\n?)*)", text, re.M)
+    zeilen = []
+    for zeile in treffer[1].splitlines() if treffer else []:
+        if not zeile.strip() or zeile.strip().startswith("//"):
+            continue
+        zeilen.append(zeile)
+        for ziel in re.findall(r"->\s*(\w+)", zeile):
+            zeilen += zeilen_ab(text, ziel, gesehen)
+    return zeilen
+
+
+def ohne_schauplatz(zeilen: list[str]) -> list[str]:
+    """Wer zum Helden kommt, bevor der Dialog ihn hingestellt hat (Punkt 7)."""
+    for zeile in zeilen:
+        if AM_SCHAUPLATZ.search(zeile):
+            return []
+        for wer, aus in KOMMT.findall(zeile):
+            personen = {wer} if wer else set(aus.split(","))
+            if "held" not in personen and personen - BEGLEITER:
+                return sorted(personen - BEGLEITER)
+    return []
 
 
 def pruefe(eintraege: list[dict] | None = None, privat: str | None = None) -> list[str]:

@@ -5,11 +5,21 @@
 // „ding…“ setzt pipeline/abenteuer/ansehdinge.py (orte.json, Art gegenstand).
 
 === schachuhr ===
-{~A chess clock. Both sides show five minutes.|You press the button. The other clock starts ticking, so you press it again.|The flags are almost falling. People play fast here.} #sprecher:erzaehler
+{~A chess clock. Both sides show five minutes.|You press the button. The other clock starts ticking, so you press it again.|A chess clock. The buttons are worn shiny; people play fast here.} #sprecher:erzaehler
 -> END
 
-=== schachbrett ===
-{~The pieces are in the starting position. A board waiting for a game.|A board with pieces. The white queen has a small scratch.|A game in progress stands on the board. It's Black to move.} #sprecher:erzaehler
+// Probelauf Akt 3 (23.12.2026): Dasselbe Brett stand einmal in der Grundstellung und einmal mitten in
+// der Partie. Jedes Bild hat jetzt seinen Knoten (ansehdinge.py, BRETTKNOTEN), die Sätze passen zusammen.
+=== schachbrett_grundstellung ===
+{~The pieces are in the starting position. A board waiting for a game.|All the pieces stand on their starting squares. The white queen has a small scratch.} #sprecher:erzaehler
+-> END
+
+=== schachbrett_partie ===
+{~A game in progress stands on the board. It's Black to move.|A game in progress. Whoever is playing will surely be back soon.} #sprecher:erzaehler
+-> END
+
+=== schachbrett_leer ===
+{~An empty board. Someone has taken the pieces along.|A board without pieces. One square is a little paler than the others.} #sprecher:erzaehler
 -> END
 
 === kasse ===
@@ -17,7 +27,7 @@
 -> END
 
 === radio ===
-{~An old radio. Music plays quietly, somewhere between two stations.|You turn the dial. Static, then a sports report.|The radio is off. A little dust lies on the case.} #sprecher:erzaehler
+{~An old radio. Music plays quietly, somewhere between two stations.|You turn the dial. Static, then a sports report.|An old radio, turned down low. A little dust lies on the case.} #sprecher:erzaehler
 -> END
 
 === jukebox ===
@@ -25,7 +35,7 @@
 -> END
 
 === truhe ===
-{~A heavy chest. The lid is shut, and it stays shut.|The chest is locked. The lock is older than you are.|You lift the lid a little. It smells of old wood.} #sprecher:erzaehler
+{~A heavy chest. The lid is shut, and it stays shut.|The chest is locked. The lock is older than you are.|You put your hand on the lid. Old wood, very smooth.} #sprecher:erzaehler
 -> END
 
 === briefkasten ===
@@ -33,7 +43,7 @@
 -> END
 
 === klavier ===
-{~You press a key. A low note, a little out of tune.|Sheet music with pencil notes lies on the stand.|The piano is closed. You leave the lid as it is.} #sprecher:erzaehler
+{~You press a key. A low note, a little out of tune.|Sheet music with pencil notes lies on the stand.|A piano. The keys in the middle are lighter than the others.} #sprecher:erzaehler
 -> END
 
 === automat ===
@@ -41,7 +51,7 @@
 -> END
 
 === laptop ===
-{~A laptop. The screen shows a login.|A chess program is open on the screen, the game paused.|The laptop is closed.} #sprecher:erzaehler
+{~A laptop. The screen shows a login.|The laptop wants a password. You don't know it.} #sprecher:erzaehler
 -> END
 
 === fernglas ===

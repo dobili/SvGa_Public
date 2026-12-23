@@ -74,8 +74,8 @@ VAR arenaGesehen = false
 {not esIstStillGesagt: -> es_ist_still ->}
 ~ ankunftCampGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 31): Zelte stehen in einer Reihe; See, Steg und Boot im zweiten Satz mit eigenem Schwenk, keine Kanus kieloben.
-You sleep one night under the giant trees. #sprecher:erzaehler #uhr:nacht
-The camp lies among the trees. Tents in a row, log cabins, the fire pit in the middle. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag+1
+You sleep one night under the giant trees. #sprecher:erzaehler #uhr:nacht #szenenbild:sternenhimmel
+The camp lies among the trees. Tents in a row, log cabins, the fire pit in the middle. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag+1 #szenenbild:aus
 Down below lies the lake, with docks and a boat. #sprecher:erzaehler #schwenk:pw7Bootssteg3
 A sign made from half a tree trunk: “Pinewood Camp. Chess, Swimming, Sleeping. In that order.” #sprecher:erzaehler #bild:schild_camp
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 32): im Bild sind nur wenige Kinder.
@@ -255,7 +255,7 @@ Lou wins. She had a plan. #sprecher:erzaehler
 // Am Steg: derselbe Himmelsausschnitt wie in Cedar Creek (Kapitel 14), Nachtstück zum zweiten Mal.
 = steg_nacht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 37): niemand geht zum Steg (weit weg); der Sternenhimmel über dem Feuerplatz.
-When the little ones are in their tents, you all stay by the fire. Mae points upward. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22 #szenenbild:brueckeLagerfeuerSterne
+The little ones may stay up late tonight. You all sit by the fire, and Mae points upward. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22 #szenenbild:brueckeLagerfeuerSterne
 Cassiopeia. Looks like a W. #sprecher:mae #stimmung:laechelt
 You don't have to name everything. #sprecher:dex #stimmung:laechelt
 Yes, I do. #sprecher:mae #stimmung:laechelt

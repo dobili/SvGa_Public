@@ -142,7 +142,8 @@ Bevor die Wolken kommen? #sprecher:sol #stimmung:laechelt
     ~ beginnePartie("summitCity.sol")
     -> END
 + {drachenfestVorbei} [„Eine mit dem Drachen.“]
-    Sol zieht den Drachen aus der Jackentasche. Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
+    Sol zieht den Drachen aus der Jackentasche. #sprecher:erzaehler
+    Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [„Nicht jetzt.“]
@@ -167,7 +168,8 @@ Bevor die Wolken kommen? #sprecher:sol #stimmung:laechelt
     ~ beginnePartie("summitCity.sol")
     -> END
 + {drachenfestVorbei} [„Eine mit dem Drachen.“]
-    Sol zieht den Drachen aus der Jackentasche. Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
+    Sol zieht den Drachen aus der Jackentasche. #sprecher:erzaehler
+    Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [„Ich steige ab.“]
@@ -181,7 +183,8 @@ Gewitter. Ich hab dich gewarnt. #sprecher:sol #stimmung:lacht
     ~ beginnePartie("summitCity.sol")
     -> END
 + {drachenfestVorbei} [„Eine mit dem Drachen.“]
-    Sol zieht den Drachen aus der Jackentasche. Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
+    Sol zieht den Drachen aus der Jackentasche. #sprecher:erzaehler
+    Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [„Nicht jetzt.“]
@@ -197,7 +200,8 @@ Remis. Der Bauer ist nicht oben angekommen. #sprecher:sol #stimmung:laechelt
     ~ beginnePartie("summitCity.sol")
     -> END
 + {drachenfestVorbei} [„Eine mit dem Drachen.“]
-    Sol zieht den Drachen aus der Jackentasche. Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
+    Sol zieht den Drachen aus der Jackentasche. #sprecher:erzaehler
+    Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [„Nicht jetzt.“]

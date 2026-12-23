@@ -53,7 +53,8 @@ Komm. Ich zeig dir was. #sprecher:omaRuth #stimmung:laechelt
 Sie wird mir böse sein. Soll sie. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,10>nebenbei #schwenk:omaRuth
 Mamas altes Zimmer, gleich neben der Küche. Von damals weißt du nur noch den Kakao, nicht diese Tür. #sprecher:erzaehler #gehe:held>10,10 #schwenk:held
 Ein schmales Bett mit lila Decke, ein Schreibtisch, ein Kleiderschrank. Alles noch da. #sprecher:erzaehler
-Oma Ruth holt ein Foto aus der Schreibtischschublade: ein Mädchen, die Hände in den Ärmeln, über einem Brett. #sprecher:erzaehler #bild:foto2001
+// Bild und Satz (Hauptchat, 23.12.2026): Das Bild zeigt das Foto gerahmt an der Wand, nicht in der Schublade.
+Oma Ruth zeigt auf ein gerahmtes Foto an der Wand, dann nimmt sie es ab und gibt es dir: ein Mädchen, die Hände in den Ärmeln, über einem Brett. #sprecher:erzaehler #bild:foto2001
 „Jugendmeisterschaft des Bundesstaats 2001. Finale. Laura M., Stahlwerker-Club Ironwood.“ #sprecher:erzaehler
 ~ gibFund("foto2001")
 Sie sieht so sicher aus. #sprecher:erzaehler #bild:aus #pause
@@ -88,7 +89,8 @@ Und darunter nichts. Danach nur leere Seiten. #sprecher:erzaehler #musik:aus
 Mehr als die Hälfte des Hefts. #sprecher:erzaehler #pause:2
 Sie hat es mir dagelassen. Ich glaube, sie wollte, dass jemand weiterschreibt. #sprecher:omaRuth #stimmung:nachdenklich
 // Plausibilität Akt 2 (11.12.2026): Das Heft wurde nie übergeben, das Tagebuch führt es danach.
-Sie legt es dir in die Hände. Nimm es mit. Vielleicht schreibst du weiter. Oder sie. #sprecher:omaRuth #stimmung:laechelt
+Sie legt es dir in die Hände. #sprecher:erzaehler
+Nimm es mit. Vielleicht schreibst du weiter. Oder sie. #sprecher:omaRuth #stimmung:laechelt
 Draußen leuchtet der Himmel über dem Werk orange auf. Das Fauchen kommt einen Atemzug später. #sprecher:erzaehler #licht:ironwood #klang:hochofen
 {abschiedGesehen: -> heimfahrt}
 Drei Sätze nach jeder Partie. Deine Mutter war eine ordentliche Spielerin, {held}. #sprecher:ambrose #stimmung:still

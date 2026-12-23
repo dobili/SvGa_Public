@@ -71,7 +71,8 @@ Remy holds the ladder. You climb up and hang the sign on the wall: “Maison de 
 Remy plays three notes on the trumpet. Everyone claps. #sprecher:erzaehler
 Since 1889. And once again. #sprecher:odile #stimmung:froh
 // Plausibilität Nebenquests (11.12.2026): Das erste Brett hat einen Geber und einen Grund (der Held hat die Bretter gesammelt).
-Miss Odile takes the board from the first table and gives it to you. You gathered the boards. The first one is yours. #sprecher:odile #stimmung:laechelt
+Miss Odile takes the board from the first table and gives it to you. #sprecher:erzaehler
+You gathered the boards. The first one is yours. #sprecher:odile #stimmung:laechelt
 ~ gibFund("erstesBrettMusikhaus")
 {not abschiedGesehen:
     My father tuned pianos for this house. Now someone plays here again. #sprecher:ambrose #stimmung:froh

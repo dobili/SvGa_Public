@@ -52,14 +52,16 @@ Rafe. Ich bin der Cousin, der ein Jahr gebraucht hat. Das erzählt sie jedem. #s
 {ausgangHochebeneFalkeRafe:
 - "sieg":
     {siegeHochebeneFalkeRafe == 1:
-        Rafe zieht die Kapuze über den Kopf. Sag es nicht Kira. #sprecher:rafeVell #stimmung:ueberrascht
+        Rafe zieht die Kapuze über den Kopf. #sprecher:erzaehler
+        Sag es nicht Kira. #sprecher:rafeVell #stimmung:ueberrascht
     - else:
         Schon wieder. Ich räum weg, ich weiß. #sprecher:rafeVell #stimmung:neutral
     }
 - "remis":
     Remis. Das zählt für mich als Sieg. #sprecher:rafeVell #stimmung:lacht
 - else:
-    Rafe grinst. Siehst du? Ein Jahr, aber dann richtig. #sprecher:rafeVell #stimmung:lacht
+    Rafe grinst. #sprecher:erzaehler
+    Siehst du? Ein Jahr, aber dann richtig. #sprecher:rafeVell #stimmung:lacht
 }
 + [„Noch eine.“]
     ~ beginnePartie("hochebene.falkeRafe")
@@ -74,14 +76,16 @@ Rafe. Ich bin der Cousin, der ein Jahr gebraucht hat. Das erzählt sie jedem. #s
 {ausgangHochebeneFalkeJoss:
 - "sieg":
     {siegeHochebeneFalkeJoss == 1:
-        Joss kratzt sich am Kinn und baut die Stellung noch einmal auf. Das muss ich mir ansehen. Nicht jetzt. Heute Nacht. #sprecher:joss #stimmung:ueberrascht
+        Joss kratzt sich am Kinn und baut die Stellung noch einmal auf. #sprecher:erzaehler
+        Das muss ich mir ansehen. Nicht jetzt. Heute Nacht. #sprecher:joss #stimmung:ueberrascht
     - else:
         Wieder du. Ich sollte weniger schrauben und mehr spielen. #sprecher:joss #stimmung:lacht
     }
 - "remis":
     Remis. Beide Motoren laufen noch. #sprecher:joss #stimmung:laechelt
 - else:
-    Joss klopft dir auf die Schulter. Du warst zu schnell. Das ist bei Motoren auch das Problem. #sprecher:joss #stimmung:laechelt
+    Joss klopft dir auf die Schulter. #sprecher:erzaehler
+    Du warst zu schnell. Das ist bei Motoren auch das Problem. #sprecher:joss #stimmung:laechelt
 }
 + [„Noch eine.“]
     ~ beginnePartie("hochebene.falkeJoss")
@@ -120,9 +124,12 @@ Bei mir fängt man ihn nicht. Bei mir verliert man ihn höchstens. #sprecher:nit
         Noch einmal du. Ich werde alt, oder du wirst gut. Ich tippe auf das Zweite. #sprecher:nitaVell #stimmung:laechelt
     }
 - "remis":
-    Remis. Nita nickt knapp. Das ist mehr, als Joss in diesem Jahr geschafft hat. #sprecher:nitaVell #stimmung:laechelt
+    Remis. #sprecher:nitaVell #stimmung:laechelt
+    Nita nickt knapp. #sprecher:erzaehler
+    Das ist mehr, als Joss in diesem Jahr geschafft hat. #sprecher:nitaVell #stimmung:laechelt
 - else:
-    Nita stellt die Figuren zurück, eine nach der anderen. Du denkst an deinen König. Denk an meinen. #sprecher:nitaVell #stimmung:neutral
+    Nita stellt die Figuren zurück, eine nach der anderen. #sprecher:erzaehler
+    Du denkst an deinen König. Denk an meinen. #sprecher:nitaVell #stimmung:neutral
 }
 + [„Noch eine.“]
     ~ beginnePartie("hochebene.falkeNita")

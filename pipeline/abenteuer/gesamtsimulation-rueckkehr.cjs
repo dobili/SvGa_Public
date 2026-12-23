@@ -8,6 +8,7 @@
 // Die Schritte (besucheKarte, waehleWeg, imZiel) kommen aus gesamtsimulation.cjs.
 "use strict";
 const { warte } = require("./gesamtsimulation-uhr.cjs");
+const { arbeitszeitenNachholen } = require("./gesamtsimulation-arbeitszeit.cjs");
 
 /** Läuft die Simulation mit Uhr (SIM_STUNDE)? */
 const mitUhr = (st) => st.stunde !== null && st.stunde !== undefined;
@@ -251,6 +252,7 @@ function nachholen(welt, st, frist, h) {
       () => false,
     );
   }
+  geholt.push(...arbeitszeitenNachholen(welt, st, frist, { hin, h }));
   st.zielOrte = null;
   st.zuFuss = false;
   return geholt;

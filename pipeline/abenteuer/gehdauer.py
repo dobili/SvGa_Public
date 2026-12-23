@@ -26,6 +26,13 @@ Runde oder einem Simultan den Dialog ``danach`` (begegnungen.json, runden.json, 
 Simultans) dort, wo der Held beim Start saß. Ein zweiter Durchgang geht diese Dialoge von jeder
 solchen Lage aus ab (Finale Capital Arena: von Tisch vier oder sechs zu Tisch eins).
 
+Nachwirkung (seit 23.12.2026, Probelauf Akt 2): Eine Figur bleibt nach einem Gespräch dort stehen, wo
+es sie hingestellt hat. Ein dritter Durchgang geht ihren Dialog auch von diesen Feldern aus ab
+(_nachwirkung).
+
+Aussteigen (seit 23.12.2026, Probelauf Akt 3): ``#fahrzeug:ROUTE>ankunft>aus:X`` führt X danach vom Halt
+der Route (Szenenfeld ``verkehr``) zum Helden; auch dieser Weg zählt, dazu EINFAHRT_MS für die Anfahrt.
+
 Seit dem Vorschlag des Autors (3.12.2026) begleitet die Kamera eine Figur, auf die „Weiter“ wartet
 (begleitkamera.ts); man sieht, dass noch etwas läuft. Deshalb ist Warten bis zwölf Sekunden
 erträglich: Die Zeile sperrt so lange wie ihr längster Weg, Befund ab GRENZE_MS (12 s), Hinweis ab
@@ -45,6 +52,7 @@ import re
 import sys
 from collections import deque
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 from pipeline.abenteuer import sichtbarkeit as sicht
@@ -67,9 +75,15 @@ GRENZE_MS = 12000
 HINWEIS_MS = 8000
 # Mit --alle zeigt die Liste auch Wege ab dieser Dauer (zur Übersicht).
 UEBERSICHT_MS = 5000
+# Einfahrt eines Fahrzeugs der Geschichte bis zum Halt (fahrzeugregie.ts, gemessen am Morgenzug: 4 s).
+EINFAHRT_MS = 4000
+AUSSTEIGEN = re.compile(r"(\w+)>ankunft>aus:([\w,]+)(?:>zu:(\d+),(\d+))?")
 
 # Start einer Partie, Runde oder eines Simultans in einer Ink-Zeile.
 START = re.compile(r'beginne(?:Partie|Aufgaben|Simultan)\("([^"]+)"\)')
+
+# Figur → Felder, auf denen ein Gespräch sie stehen lässt.
+Endlagen = dict[str, set[Feld]]
 
 # Schlüssel „Datei.Knoten:wer>ziel@Karte“ → Grund.
 # Der frühere Eintrag zu Pruitt am Grab (ghost-town-aussen.grab_erstes) entfiel am 3.12.2026: Der
@@ -137,10 +151,43 @@ def _ms_je_feld(wer: str, zusatz: list[str]) -> float:
     return RENN_MS_JE_FELD if "rennt" in zusatz else FIGUR_MS_JE_FELD
 
 
+@lru_cache(maxsize=1)
+def haltepunkte(daten: Path = DATEN) -> dict[tuple[str, str], Feld]:
+    """(Karte, Route) → Halt aus dem Szenenfeld ``verkehr``, erste Fassung mit dieser Route zuerst."""
+    punkte: dict[tuple[str, str], Feld] = {}
+    for ort in lade_orte(daten):
+        for karte in ort["karten"]:
+            for datei in [karte.get("datei"), *(karte.get("zustaende") or {}).values()]:
+                pfad = daten / "szenen" / Path(datei or "").name
+                if not datei or not pfad.exists():
+                    continue
+                for r in json.loads(pfad.read_text(encoding="utf-8")).get("verkehr") or []:
+                    if r.get("halt"):
+                        x, y = r["halt"][:2]
+                        punkte.setdefault((karte["kennung"], r["name"]), (round(x), round(y)))
+    return punkte
+
+
+def aussteigewege(lauf: sicht.Lauf, stand: sicht.Stand, wert: str):
+    """Wie wege_der_zeile für ``#fahrzeug:ROUTE>ankunft>aus:…``: vom Halt zum Helden (oder ``>zu:x,y``)."""
+    treffer = AUSSTEIGEN.fullmatch(wert)
+    halt = haltepunkte().get((lauf.karte.kennung, treffer[1])) if treffer else None
+    if halt is None or "held" in treffer[2].split(","):
+        return []
+    ziel = frozenset({(int(treffer[3]), int(treffer[4]))} if treffer[3] else stand.held)
+    felder = weglaenge(lauf.karte, frozenset({halt}), ziel)
+    ms = EINFAHRT_MS + round(felder * FIGUR_MS_JE_FELD * UMWEGFAKTOR)
+    return [(wer, "held", felder, ms) for wer in treffer[2].split(",")]
+
+
 def wege_der_zeile(lauf: sicht.Lauf, stand: sicht.Stand, tags: list[tuple[str, str]]):
     """(wer, Ziel, Felder, ms) für jeden wartenden Weg einer Zeile (``#gehe`` ohne ``nebenbei``)."""
     ergebnis = []
+    # Der Held steht nach ``#stelle`` derselben Zeile schon dort, bevor das Fahrzeug einfährt.
+    danach = sicht._bewege(lauf, stand, [t for t in tags if t[0] == "stelle"])
     for name, wert in tags:
+        if name == "fahrzeug":
+            ergebnis += aussteigewege(lauf, danach, wert)
         if name != "gehe":
             continue
         for teil in wert.split(";"):
@@ -183,11 +230,13 @@ def _durchlaufe(
     warten: dict[str, str],
     anfang: sicht.Stand | None = None,
     partien: dict[str, set[frozenset[Feld]]] | None = None,
+    enden: Endlagen | None = None,
 ) -> None:
     """Geht die Zeilen eines Einstiegs ab (Breitensuche wie sichtbarkeit.py) und misst die Wege.
 
     ``anfang`` ersetzt die Lage zu Beginn (Rückweg nach einer Partie, siehe _nach_partien); in
-    ``partien`` landen je gestarteter Partie, Runde oder Simultan die Felder des Helden beim Start.
+    ``partien`` landen je gestarteter Partie, Runde oder Simultan die Felder des Helden beim Start,
+    in ``enden`` die Felder, auf denen Figuren am Ende des Gesprächs stehen (siehe _nachwirkung).
     """
     datei, _, knoten = einstieg.dialog.partition(".")
     fluss = _fluss(DATEN, datei)
@@ -211,7 +260,12 @@ def _durchlaufe(
         if partien is not None:
             for kennung in START.findall(zeile.text):
                 partien.setdefault(kennung, set()).add(stand.held)
-        for weiter in sorted(fluss.nachfolger.get(index, ())):
+        folger = sorted(fluss.nachfolger.get(index, ()))
+        if enden is not None and not folger:
+            for wer, lage in stand.lagen.items():
+                if len(lage) == 1:
+                    enden.setdefault(wer, set()).update(lage)
+        for weiter in folger:
             if weiter not in besucht:
                 besucht.add(weiter)
                 schlange.append((weiter, stand))
@@ -230,12 +284,17 @@ def alle_wege(daten: Path = DATEN) -> list[Fund]:
         if karten[e.karte].ort not in welt.erinnerungsorte
     ]
     gestartet: dict[str, dict[str, set[frozenset[Feld]]]] = {}
+    enden: dict[str, Endlagen] = {}
     for einstieg in reihe:
         lauf = sicht.Lauf(karten[einstieg.karte], [], set(), {})
         gefunden: list[Fund] = []
-        _durchlaufe(lauf, einstieg, gefunden, warten, partien=gestartet.setdefault(einstieg.karte, {}))
+        partien = gestartet.setdefault(einstieg.karte, {})
+        _durchlaufe(
+            lauf, einstieg, gefunden, warten, partien=partien, enden=enden.setdefault(einstieg.karte, {})
+        )
         _merke(einmal, gefunden, f"{einstieg.dialog} ({einstieg.art} {einstieg.name})".replace(" )", ")"))
     _nach_partien(daten, karten, warten, gestartet, einmal)
+    _nachwirkung(karten, reihe, warten, enden, einmal)
     return sorted(einmal.values(), key=lambda f: (f.datei, f.zeile, f.wer))
 
 
@@ -279,6 +338,24 @@ def _nach_partien(daten, karten, warten, gestartet, einmal) -> None:
                 gefunden: list[Fund] = []
                 _durchlaufe(lauf, einstieg, gefunden, warten, anfang=anfang)
                 _merke(einmal, gefunden, f"{dialog} (nach {kennung})")
+
+
+def _nachwirkung(karten, reihe, warten, enden, einmal) -> None:
+    """Dritter Durchgang (Probelauf Akt 2, 23.12.2026): Wo ein Gespräch eine Figur stehen lässt
+    (``#gehe``, ``#stelle``), bleibt sie, bis die Karte neu lädt. {rivale} stand nach dem Kauf am
+    Werkstor statt an der Stahlbrücke; die Einladung ließ den Helden von dort 20 Sekunden rennen.
+    Jeder Dialog einer Figur wird deshalb auch von diesen Feldern aus abgegangen."""
+    for einstieg in reihe:
+        if einstieg.art != "figur":
+            continue
+        karte = karten[einstieg.karte]
+        for feld in sorted(enden.get(einstieg.karte, {}).get(einstieg.name, ())):
+            held = frozenset(karte.nachbarn({feld}) - karte.gesperrt) or frozenset({feld})
+            lagen = {**_anfang(karte, einstieg, warten).lagen, einstieg.name: frozenset({feld})}
+            gefunden: list[Fund] = []
+            lauf = sicht.Lauf(karte, [], set(), {})
+            _durchlaufe(lauf, einstieg, gefunden, warten, anfang=sicht.Stand(held, lagen))
+            _merke(einmal, gefunden, f"{einstieg.dialog} ({einstieg.name} steht noch auf {feld})")
 
 
 def befunde(wege: list[Fund] | None = None) -> list[Fund]:

@@ -51,7 +51,8 @@ Come. I'll show you something. #sprecher:omaRuth #stimmung:laechelt
 She'll be cross with me. Let her. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,10>nebenbei #schwenk:omaRuth
 Mom's old room, right next to the kitchen. From back then you only remember the hot chocolate, not this door. #sprecher:erzaehler #gehe:held>10,10 #schwenk:held
 A narrow bed with a purple blanket, a desk, a wardrobe. All still there. #sprecher:erzaehler
-Grandma Ruth takes a photo out of the desk drawer: a girl, hands tucked into her sleeves, bent over a board. #sprecher:erzaehler #bild:foto2001
+// Bild und Satz (Hauptchat, 23.12.2026): Das Bild zeigt das Foto gerahmt an der Wand, nicht in der Schublade.
+Grandma Ruth points at a framed photo on the wall, then takes it down and hands it to you: a girl, hands tucked into her sleeves, bent over a board. #sprecher:erzaehler #bild:foto2001
 “State Youth Championship 2001. Final. Laura M., Steelworkers' Club Ironwood.” #sprecher:erzaehler
 ~ gibFund("foto2001")
 She looks so sure of herself. #sprecher:erzaehler #bild:aus #pause
@@ -86,7 +87,8 @@ And below that, nothing. After it only empty pages. #sprecher:erzaehler #musik:a
 More than half the notebook. #sprecher:erzaehler #pause:2
 She left it here with me. I think she wanted someone to keep writing. #sprecher:omaRuth #stimmung:nachdenklich
 // Plausibility act 2 (11.12.2026): the notebook was never handed over, yet the journal carries it afterwards.
-She puts it in your hands. Take it with you. Maybe you'll keep writing. Or she will. #sprecher:omaRuth #stimmung:laechelt
+She puts it in your hands. #sprecher:erzaehler
+Take it with you. Maybe you'll keep writing. Or she will. #sprecher:omaRuth #stimmung:laechelt
 Outside, the sky over the steelworks flares orange. The roar arrives a breath later. #sprecher:erzaehler #licht:ironwood #klang:hochofen
 {abschiedGesehen: -> heimfahrt}
 Three sentences after every game. Your mother was a tidy player, {held}. #sprecher:ambrose #stimmung:still

@@ -19,7 +19,8 @@ SKRIPT = HAUPTORDNER / "pipeline" / "abenteuer" / "begleitluecke-lauf.cjs"
 INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
 # Obergrenze der offenen, gemeldeten Funde: darf nur sinken (Ziel 0).
 OFFEN_HOECHSTENS = 0
-SEKUNDEN = 1200
+# Startwert 2 brauchte neben anderen Läufen 3192 Sekunden (23.12.2026); an der Zeitgrenze zählt er nicht.
+SEKUNDEN = 6000
 # Startwert 2 kommt bis nach dem Epilog; Startwert 1 bleibt in der Simulation nach der Arena hängen.
 STARTWERT = "2"
 
@@ -114,3 +115,21 @@ def test_lauf_ohne_neue_funde():
         timeout=SEKUNDEN + 600,
     )
     assert ergebnis.returncode == 0, ergebnis.stdout[-4000:] + ergebnis.stderr[-1000:]
+
+
+def test_mit_laterne_gehoert_der_steinbruch_dazu():
+    """Die Laterne ist freiwillig; die Prüfung geht die dunklen Wege trotzdem ab (23.12.2026)."""
+    stand = "{ vars: { ankunftIronwoodGesehen: true }, besitz: new Set(), karte: 'ironwood.aussen' }"
+    welt = "require('./pipeline/abenteuer/gesamtsimulation-welt.cjs').ladeWelt()"
+    ziele = "b.offeneUebergaenge(w, st).map(([, a]) => a.ziel.karte)"
+    ohne, mit = node(
+        f"((w, s) => [s, b.mitLaterne(s)].map((st) => {ziele}))({welt}, "
+        f"Object.assign(require('./pipeline/abenteuer/gesamtsimulation-regeln.cjs').neuerStand(1), {stand}))"
+    )
+    assert "steinbruch.stollen" not in ohne
+    assert "steinbruch.stollen" in mit
+
+
+def test_eine_erinnerung_hat_einen_schluessel_fuer_jedes_ende():
+    assert node('b.herkunft("erinnerung-london.rueckkehr")') == "erinnerung-london"
+    assert node('b.herkunft("ironwood-aussen.anleger")') == "ironwood-aussen.anleger"

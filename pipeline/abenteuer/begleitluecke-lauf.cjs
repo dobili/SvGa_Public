@@ -178,6 +178,19 @@ function offeneUebergaenge(welt, st) {
   return liste;
 }
 
+/**
+ * Derselbe Stand mit der Laterne aus Ednas Laden. Sie ist freiwillig, und die Simulation kauft sie nie;
+ * ohne sie blieb der Steinbruch hinter Ironwood ungeprüft (23.12.2026).
+ */
+const mitLaterne = (st) => ({ ...st, besitz: new Set([...st.besitz, "laterne"]) });
+
+/**
+ * Woher eine Reise kommt, für den Schlüssel: der Knoten; aus einer Erinnerung nur die Datei, denn sie
+ * endet je nach Antworten in verschiedenen Knoten mit derselben Rückkehr (23.12.2026: London endete mit
+ * Startwert 1 in „schlussbild“, mit Startwert 2 in „rueckkehr“).
+ */
+const herkunft = (knoten) => (knoten.startsWith("erinnerung-") ? knoten.split(".")[0] : knoten);
+
 /** Trägt einen Fund ein (je Schlüssel einmal, mit den Ständen, in denen er auftrat). */
 function merke(funde, fund, bild) {
   const alt = funde.get(fund.schluessel) || { ...fund, staende: [] };
@@ -255,7 +268,7 @@ function mitleser(welt, st, namen, funde) {
           merke(
             funde,
             {
-              schluessel: ["reise", `${knoten}>${folgen.reise.karte}`, f.wer, f.art].join("|"),
+              schluessel: ["reise", `${herkunft(knoten)}>${folgen.reise.karte}`, f.wer, f.art].join("|"),
               text: offen.zeilen.join(" / ").slice(-220),
             },
             bild,
@@ -282,8 +295,11 @@ function mitleser(welt, st, namen, funde) {
   };
 }
 
-/** Ein Lauf: spielt das Spiel und geht bei jedem neuen Stand der Begleitung alle Wege ab. */
-function lauf(startwert, sekunden, funde) {
+/**
+ * Ein Lauf: spielt das Spiel und geht bei jedem neuen Stand der Begleitung alle Wege ab.
+ * In `abgelaufen` landet der Startwert, wenn das Zeitbudget vor dem Ende aufgebraucht war.
+ */
+function lauf(startwert, sekunden, funde, abgelaufen = []) {
   const welt = ladeWelt();
   const st = neuerStand(startwert);
   const namen = merker(welt);
@@ -294,8 +310,14 @@ function lauf(startwert, sekunden, funde) {
     const bild = kurzbild(st, namen);
     if (staende.has(bild)) return false;
     staende.add(bild);
-    for (const [karte, a] of offeneUebergaenge(welt, st))
+    const offen = offeneUebergaenge(welt, st);
+    const bekannt = new Set(offen.map(([, a]) => a));
+    const licht = mitLaterne(st);
+    const dunkel = offeneUebergaenge(welt, licht).filter(([, a]) => !bekannt.has(a));
+    for (const [karte, a] of offen)
       for (const f of pruefeUebergang(buehne, st, karte, a)) merke(funde, f, bild);
+    for (const [karte, a] of dunkel)
+      for (const f of pruefeUebergang(buehne, licht, karte, a)) merke(funde, f, bild);
     return false; // weiterspielen
   };
   const frist = Date.now() + sekunden * MILLISEKUNDEN;
@@ -303,6 +325,7 @@ function lauf(startwert, sekunden, funde) {
   nachholen(welt, st, frist, SCHRITTE);
   rueckkehr(welt, st, frist, SCHRITTE);
   pruefe();
+  if (Date.now() >= frist) abgelaufen.push(startwert);
   return staende;
 }
 
@@ -313,18 +336,23 @@ function hauptprogramm(liste) {
   };
   const funde = new Map();
   const staende = new Set();
+  const abgelaufen = [];
   for (const s of wert("--startwerte", "1").split(",").map(Number))
-    for (const b of lauf(s, Number(wert("--sekunden", "900")), funde)) staende.add(b);
+    for (const b of lauf(s, Number(wert("--sekunden", "900")), funde, abgelaufen)) staende.add(b);
   console.log(`${staende.size} Stände der Begleitung`);
   const neu = [...funde.values()].filter((f) => !GEPRUEFT[f.schluessel] && !OFFEN[f.schluessel]);
   for (const f of liste.includes("--alle") ? funde.values() : neu)
     console.log(`${f.schluessel} – „${f.text}“\n    Stand: ${f.staende.join("\n           ")}`);
   const veraltet = [...Object.keys(GEPRUEFT), ...Object.keys(OFFEN)].filter((k) => !funde.has(k));
   for (const k of veraltet) console.log(`veraltete Ausnahme: ${k}`);
+  // Ein abgebrochener Lauf kennt den Rest der Geschichte nicht (23.12.2026: 0 Funde, aber vier
+  // „veraltete“ Ausnahmen aus Akt 4, weil er ihn nie erreichte): Er zählt nicht als bestanden.
+  for (const s of abgelaufen)
+    console.log(`Zeitbudget erreicht (Startwert ${s}): Lauf zählt nicht, --sekunden erhöhen`);
   console.log(`${neu.length} Funde`);
-  return neu.length > 0 || veraltet.length > 0 ? 1 : 0;
+  return neu.length + veraltet.length + abgelaufen.length > 0 ? 1 : 0;
 }
 
 if (require.main === module) process.exitCode = hauptprogramm(process.argv.slice(2));
 
-module.exports = { wechsel, nennt, einsteigende, bleibtHier, merker, offeneUebergaenge, probebuehne, pruefeUebergang, schonErzaehlt, lauf, WARTET };
+module.exports = { wechsel, nennt, einsteigende, bleibtHier, merker, mitLaterne, herkunft, offeneUebergaenge, probebuehne, pruefeUebergang, schonErzaehlt, lauf, WARTET };

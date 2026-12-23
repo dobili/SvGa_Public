@@ -101,6 +101,7 @@ VAR joeAngerufen = false
 VAR angelnOffen = false
 VAR angelnGesehen = false
 VAR weihnachtenGesehen = false
+VAR dezemberGesehen = false
 VAR dinerLilyOffen = false
 VAR lilyKreideGesehen = false
 VAR dinerLos = false
@@ -371,12 +372,28 @@ I'm driving over. Now. #sprecher:mutter #stimmung:verschlossen
 Grandma Ruth is asking if we'll come for Christmas. Joe too. He says the steel board is already in the garage. #sprecher:mutter #stimmung:laechelt
 * [“We're coming.”]
 - ~ weihnachtenGesehen = true
+-> dezember_treppe ->
 On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 On the second day of Christmas Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
 On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
 A few days after New Year you pack your backpack for Silicon Bay. Mom takes you to the bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
 ~ reise("ironwood.aussen", "bushaltestelle")
 -> END
+
+=== dezember_treppe ===
+// The same scene as ironwood-aussen.dezember_treppe (separate Ink file, hence repeated here).
+~ dezemberGesehen = true
+In December, on the steps outside school, Juno asks for the third time what else happened on the bridge. #sprecher:erzaehler #musik:mama.schnee #szenenbild:brueckeDezemberTreppe
+And why you stared at a railing for so long afterward. #sprecher:erzaehler
+* [“Somebody lives in the board.”]
+- She doesn't laugh. She leafs far back in the journal, all the way to September, and turns it around to face you. #sprecher:erzaehler
+In pink ink, between a lost game and a sticker: “{held} talks to the board. Don't ask. Not yet.” #sprecher:erzaehler #bild:tagebuch_september
+I waited. What's his name? #sprecher:juno #stimmung:froh #bild:aus
+Is he nice? Can he see me? #sprecher:juno #stimmung:froh
+Does he think my moves are terrible? #sprecher:juno #stimmung:froh
+Tell her that her rook died an honorable death in Cedar Creek. #sprecher:ambrose #stimmung:lachtOhneSpott
+She beams for a week. #sprecher:erzaehler
+->->
 
 === diner_warten ===
 At seven. Lily is waiting outside by her chalk board. #sprecher:mutter #stimmung:laechelt

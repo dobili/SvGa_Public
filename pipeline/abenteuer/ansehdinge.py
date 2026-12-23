@@ -54,6 +54,21 @@ ARTEN = [
 ]
 
 
+# Schachbretter: Der Knoten richtet sich nach dem Bild (Probelauf Akt 3, 23.12.2026), sonst stand
+# dasselbe Brett einmal in der Grundstellung und einmal mitten in der Partie.
+BRETTKNOTEN = {
+    "mf2SchachbrettFiguren": "schachbrett_grundstellung",
+    "ccSchachbrettKlein": "schachbrett_partie",
+    "cc4Brett": "schachbrett_partie",
+    "mf3BrettKlein": "schachbrett_leer",
+}
+
+
+def knoten_von(moebel: str, art: str) -> str:
+    """Knoten in ansehen-dinge.ink; bei Brettern nach dem Bild, ein Tisch ohne Figuren ist leer."""
+    return BRETTKNOTEN.get(moebel, "schachbrett_leer") if art == "schachbrett" else art
+
+
 def art_von(moebel: str) -> str | None:
     """Art eines Möbels nach ``ARTEN``. Beispiel: „mf5Kassentheke“ → „kasse“."""
     klein = moebel.lower()
@@ -178,7 +193,8 @@ def schreibe(plan: list[dict]) -> int:
         if not p["art"] or not p["feld"]:
             continue
         name = _name(p["art"], p["ort"], belegt.setdefault(p["ort"], set()))
-        regel = {"name": name, "karte": p["karte"], "art": "gegenstand", "dialog": f"{DIALOG}.{p['art']}"}
+        dialog = f"{DIALOG}.{knoten_von(p['moebel'], p['art'])}"
+        regel = {"name": name, "karte": p["karte"], "art": "gegenstand", "dialog": dialog}
         nach_ort[p["ort"]].setdefault("ausloeser", []).append(regel)
         for datei in p["dateien"]:
             szene = json.loads(datei.read_text(encoding="utf-8"))

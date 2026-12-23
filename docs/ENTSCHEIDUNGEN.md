@@ -4,6 +4,13 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## „Was ist neu“ bei jedem Update auf main (23.12.2026)
+
+- Wunsch des Autors: Bei jedem Update von der Beta auf `main` zeigt die App eine stark zusammengefasste
+  Übersicht, woran gearbeitet wurde, höchstens 8 Sätze, keine Einzelheiten.
+- Umsetzung (App-Nebenchat, Zweig neuigkeiten): einmal nach dem Update, danach nachlesbar; Text je Fassung.
+  Der Haupt-Chat schreibt den Text zu jedem Update und zeigt ihn dem Autor vorher.
+
 ## Beta immer frei, Heldenbilder erst als Probe (23.12.2026)
 
 - Der Autor gibt die Beta dauerhaft frei: Der Haupt-Chat lädt geprüfte Stände ohne Rückfrage hoch, auch während

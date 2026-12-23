@@ -60,7 +60,8 @@ Ein Mädchen mit Ranger-Mütze hält sich die Augen zu und zählt leise Züge. #
 {ausgangWegCrossroadsPinewoodBlindPip:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindPip == 1:
-        Pip nimmt die Hände von den Augen. Mein Turm stand auf h1. Die ganze Zeit. #sprecher:pip #stimmung:ueberrascht
+        Pip nimmt die Hände von den Augen. #sprecher:erzaehler
+        Mein Turm stand auf h1. Die ganze Zeit. #sprecher:pip #stimmung:ueberrascht
     - else:
         Schon wieder. Nächstes Mal schreib ich mir den Turm auf die Hand. #sprecher:pip #stimmung:lacht
     }
@@ -96,7 +97,9 @@ Ein alter Mann sitzt auf der Bank am Feuer, eine Postmütze im Schoß. #sprecher
 {ausgangWegCrossroadsPinewoodBlindWendell:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindWendell == 1:
-        Matt. Matt. Wendell lacht leise. Das hätte ich früher erst nach drei Briefen gemerkt. #sprecher:wendell #stimmung:lacht
+        Matt. Matt. #sprecher:wendell #stimmung:lacht
+        Wendell lacht leise. #sprecher:erzaehler
+        Das hätte ich früher erst nach drei Briefen gemerkt. #sprecher:wendell #stimmung:lacht
     - else:
         Du bist schneller als die Post. Das ist kein Kunststück, aber trotzdem. #sprecher:wendell #stimmung:laechelt
     }
@@ -132,7 +135,8 @@ Eine Frau mit staubigen Wanderstiefeln geht um das Feuer, Runde um Runde. #sprec
 {ausgangWegCrossroadsPinewoodBlindMarisol:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindMarisol == 1:
-        Marisol bleibt zum ersten Mal stehen. Okay. Das war gut. #sprecher:marisol #stimmung:ueberrascht
+        Marisol bleibt zum ersten Mal stehen. #sprecher:erzaehler
+        Okay. Das war gut. #sprecher:marisol #stimmung:ueberrascht
     - else:
         Ich lauf noch eine Runde und denk darüber nach. #sprecher:marisol #stimmung:lacht
     }
@@ -168,7 +172,8 @@ Ein Mann in grüner Uniformjacke steht am Feuer, die Hände in den Taschen. #spr
 {ausgangWegCrossroadsPinewoodBlindElias:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindElias == 1:
-        Elias nimmt die Hände aus den Taschen. Verstanden. Gut gespielt. Ende. #sprecher:elias #stimmung:ueberrascht
+        Elias nimmt die Hände aus den Taschen. #sprecher:erzaehler
+        Verstanden. Gut gespielt. Ende. #sprecher:elias #stimmung:ueberrascht
     - else:
         Noch einmal verloren. Ich melde es weiter. Ende. #sprecher:elias #stimmung:laechelt
     }
@@ -191,7 +196,8 @@ Ein Mann in grüner Uniformjacke steht am Feuer, die Hände in den Taschen. #spr
 {ausgangWegCrossroadsPinewoodBlindGreta:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindGreta == 1:
-        Greta legt den Stift hin. Das hat hier lange keiner geschafft. Die anderen müssen den Kaffee bezahlen. #sprecher:greta #stimmung:froh
+        Greta legt den Stift hin. #sprecher:erzaehler
+        Das hat hier lange keiner geschafft. Die anderen müssen den Kaffee bezahlen. #sprecher:greta #stimmung:froh
     - else:
         Schon wieder. Ich schreib die Partie ins Hüttenbuch. #sprecher:greta #stimmung:lacht
     }

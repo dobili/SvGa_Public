@@ -5,6 +5,10 @@ GEPRUEFT: Die Stelle passt, mit Grund. Bericht: docs/spiel/auftraege/auftritt_26
 """
 
 GEPRUEFT: dict[str, str] = {
+    "beamt:mamaBus:ironwood-aussen.weihnachten_folge@ironwood.aussen": (
+        "Unter dem Szenenbild (Silvester am Werk) stellt die Zeile Mama zurück neben den Halt; die Karte "
+        "ist verdeckt, und seit ihrem Weg zum Helden sind Wochen vergangen (23.12.2026)"
+    ),
     "abgang:greta:weg-crossroads-pinewood.greta_warten@wegCrossroadsPinewood.huetten": (
         "Zeitsprung bis zum Spieleabend (#uhr:19, +1, +2; Wunsch des Autors 14.12.2026): Greta "
         "wechselt nach ihrem Tagesablauf vom Hüttentresen an die Bank am Feuer derselben Karte; ein "
@@ -41,5 +45,13 @@ GEPRUEFT: dict[str, str] = {
     "ohne_neuaufbau:notzeltjunge:port-delacroix-turnhalle.simultan_runde@portDelacroix.turnhalle": (
         "Gewollt: Der Junge bleibt nach dem Simultan stehen, während Miss Odile dankt und jedes Kind "
         "seinen Dollar in die Dose legt; beim nächsten Betreten ist er fort (Befund 15, 10.12.2026)"
+    ),
+    "vor_der_tuer:mama:ironwood-kantine.mama_ankunft@ironwood.kantine": (
+        "Gewollt (Probelauf Akt 2, 23.12.2026): Mama kommt herein und bleibt auf der Fußmatte in der "
+        "Tür stehen, bis alle sie gesehen haben; erst zwei Zeilen später geht sie durch den Raum"
+    ),
+    "erzaehlt:bigJoe:ironwood-kantine.mama_ankunft@ironwood.kantine": (
+        "Kein Auftritt: Big Joe steht schon am Clubtisch und geht Mama drei Schritte entgegen "
+        "(#gehe:bigJoe>31,8)"
     ),
 }

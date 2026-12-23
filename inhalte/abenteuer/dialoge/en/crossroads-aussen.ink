@@ -224,8 +224,8 @@ A sign hangs on the gate: “Private road. Key at Darlene's.” #sprecher:erzaeh
 Darlene's key fits. Beyond the gate, the Old Mine Road leads over the hills to Ghost Town. #sprecher:erzaehler
 The cattle reluctantly make way. #sprecher:erzaehler
 + [Take the mine road to Ghost Town]
-    You make camp at the gate for the night. #sprecher:erzaehler #uhr:nacht
-    In the morning you set off. #sprecher:erzaehler #uhr:morgen+1
+    You make camp at the gate for the night. #sprecher:erzaehler #uhr:nacht #szenenbild:brueckeLagerGatter
+    In the morning you set off. #sprecher:erzaehler #uhr:morgen+1 #szenenbild:aus
     The mine road winds over the hills all day. By the time you reach Ghost Town, it is evening. #sprecher:erzaehler #uhr:abend
     ~ reise("ghostTown.aussen", "wegPinewood")
     -> END
@@ -282,6 +282,7 @@ The driver leans out of the window: “I drive the big loop, once through every 
     The bus pulls away, until the boats of Port Delacroix appear behind the levee. #sprecher:erzaehler #szenenbild:fernbusSommer
     {reisenZuDritt and not junoInDelacroixGewesen:
         ~ junoInDelacroixGewesen = true
+        Juno presses her nose against the window. #sprecher:erzaehler
         You played here without me? You have to show me everything. The gym first. #sprecher:juno #stimmung:froh
     }
     ~ reise("portDelacroix.aussen", "wuestenzug")

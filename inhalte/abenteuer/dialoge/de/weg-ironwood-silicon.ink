@@ -247,7 +247,7 @@ Am anderen Ende stehen die Glastürme von Silicon Bay. Juno zeigt hinüber. „D
 {wegIronwoodSiliconStreamBestanden: -> stream_partie}
 {streamGesehen: -> stream_angebot}
 ~ streamGesehen = true
-Auf der Aussichtsplattform steht ein Ringlicht, daneben ein Klapptisch mit Laptop. Eine junge Frau mit grüner Mütze spricht in eine Kamera. #sprecher:erzaehler
+Auf der Aussichtsplattform steht ein Ringlicht, daneben ein Klapptisch mit Laptop. Eine junge Frau mit rosa Haaren und Kopfhörern spricht in eine Kamera. #sprecher:erzaehler
 Achtzigtausend Leute schauen zu, und da kommt jemand über die Brücke! #sprecher:kiki #stimmung:froh
 Kiki Blitz. Ich spiele live, und heute wählt der Chat meine Züge. #sprecher:kiki #stimmung:laechelt
 Drei Vorschläge, einer davon ist Unsinn. #sprecher:kiki #stimmung:laechelt
@@ -462,7 +462,7 @@ Wärm dich noch mal auf, dann gehen wir live. Ich bin hier, bis der Akku leer is
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === kiki_unterwegs ===
-{ablauf == "nacht": Kiki sitzt vor der Raststätte auf einer Bank, die grüne Mütze tief im Gesicht, und scrollt durch die Kommentare.|Kiki sitzt auf einer Bank an der Glasbrücke, das Ringlicht zusammengeklappt neben sich, und trinkt eine Limo.} #sprecher:erzaehler
+{ablauf == "nacht": Kiki sitzt vor der Raststätte auf einer Bank, die Kopfhörer auf den Ohren, und scrollt durch die Kommentare.|Kiki sitzt auf einer Bank an der Glasbrücke, das Ringlicht zusammengeklappt neben sich, und trinkt eine Limo.} #sprecher:erzaehler
 Stream ist aus. Der Chat schläft. Fast. #sprecher:kiki #stimmung:lacht
 -> END
 

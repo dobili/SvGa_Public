@@ -263,13 +263,9 @@ Der Zug nach Cedar Creek steht abfahrbereit am Bahnsteig. Durch die Fenster sieh
 // Lektorat 20.11.2026: Nach „Nicht jetzt“ nicht noch einmal Zug, Juno, Klavierbauer und neun Schläge.
 {uhrAngebotGesehen: -> uhr_wieder}
 // Zeitbrücke (docs/spiel/auftraege/zeitbruecken_09-12.md, 9.12.2026): Die Stunden vergehen als Bildfolge.
-// Plausibilität Akt 2 (11.12.2026): Pops hat einen Zeitungsstand, keinen Imbiss; den Satz über ihn
-// hört nur, wer ihn schon kennt.
-{popsGetroffen:
-    Ihr wart lange bei Pops. An seinem Zeitungsstand hat er eine Blitzecke eingerichtet, zwei Uhren auf dem Zeitungsstapel, und seine Stammgäste stehen Schlange. #sprecher:erzaehler #szenenbild:brueckeImbissBlitz
-- else:
-    Ihr wart den ganzen Tag in Riverton unterwegs, von einem Brett zum nächsten. #sprecher:erzaehler
-}
+// Bild und Satz (23.12.2026): Das Bild zeigt einen Tresen am Fluss, keinen Zeitungsstand. In Riverton steht
+// an der Promenade ein Café (rv5Cafe); Pops kommt hier nicht mehr vor, sein Stand bleibt im Bahnhof.
+Ihr wart lange im Café an der Promenade. Auf dem Tresen stehen Schachuhren, und die Stammgäste stehen Schlange, um gegen dich zu blitzen. #sprecher:erzaehler #szenenbild:brueckeImbissBlitz
 Am Abend lauft ihr noch an der Promenade entlang und dann zurück zum Bahnhof. #sprecher:erzaehler #szenenbild:brueckeRivertonAbend #uhr:abend #licht:abend
 Euer Zug ist weg. Der nächste fährt in fünfzig Minuten. #sprecher:erzaehler #szenenbild:aus
 Juno schläft auf der Bank ein, den Kopf auf dem Tagebuch. #sprecher:erzaehler

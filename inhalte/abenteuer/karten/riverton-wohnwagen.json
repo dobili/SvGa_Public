@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 26,
+ "nextobjectid": 27,
  "layers": [
   {
    "id": 1,
@@ -506,7 +506,7 @@
      "id": 6,
      "name": "slickWohnwagen",
      "type": "figur",
-     "x": 80,
+     "x": 96,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -563,6 +563,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht dosenEingepackt"
       }
      ]
     },
@@ -586,6 +591,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht dosenEingepackt"
       }
      ]
     },
@@ -609,11 +619,39 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht dosenEingepackt"
       }
      ]
     },
     {
      "id": 11,
+     "name": "mf2KartonOffen",
+     "type": "moebel",
+     "x": 64,
+     "y": 80,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 104
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 12,
      "name": "rv8Querbett",
      "type": "moebel",
      "x": 16,
@@ -636,7 +674,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "mf3BrettKleinFiguren",
      "type": "moebel",
      "x": 20,
@@ -659,7 +697,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "mf8KuehlschrankWeiss",
      "type": "moebel",
      "x": 96,
@@ -682,7 +720,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "rv8Arbeitsplatte",
      "type": "moebel",
      "x": 112,
@@ -705,7 +743,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "mf5Spuele",
      "type": "moebel",
      "x": 112,
@@ -728,7 +766,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "rv17Herd",
      "type": "moebel",
      "x": 144,
@@ -751,7 +789,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "wzFenster",
      "type": "moebel",
      "x": 168,
@@ -774,7 +812,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "rv5TuerSuedHell",
      "type": "moebel",
      "x": 112,
@@ -802,7 +840,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "rv5Kuriertasche",
      "type": "moebel",
      "x": 192,
@@ -825,7 +863,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "mf12NischenbankRechts",
      "type": "moebel",
      "x": 160,
@@ -848,7 +886,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "mf5Nischentisch",
      "type": "moebel",
      "x": 176,
@@ -871,7 +909,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "mf12NischenbankLinks",
      "type": "moebel",
      "x": 192,
@@ -894,7 +932,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "mf12InnentuerHolz",
      "type": "moebel",
      "x": 64,
@@ -917,7 +955,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 112,
@@ -940,7 +978,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "rv27Laeufer",
      "type": "moebel",
      "x": 48,

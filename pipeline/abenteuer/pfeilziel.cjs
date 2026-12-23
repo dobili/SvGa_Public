@@ -227,7 +227,10 @@ function sammle(welt, startwert, sekunden) {
     return false;
   };
   erkunde(welt, st, Date.now() + sekunden * 1000, 0, merke);
-  return { staende: [...staende.values()], luecken };
+  const alle = welt.quests.filter((q) => q.haupt).flatMap((q) => q.schritte.map((_, i) => `${q.kennung}#${i}`));
+  const nie = alle.filter((s) => !staende.has(s));
+  const abgebrochen = [...st.meldungen].some((m) => m.startsWith("Zeitbudget"));
+  return { staende: [...staende.values()], luecken, alle, nie, abgebrochen };
 }
 
 function hauptprogramm(liste) {
@@ -239,7 +242,7 @@ function hauptprogramm(liste) {
     runden: lies("runden.json").runden,
   };
   const funde = [];
-  const { staende, luecken } = sammle(
+  const { staende, luecken, alle, nie, abgebrochen } = sammle(
     welt,
     startwert,
     Number(wert(liste, "--sekunden", "600")),
@@ -281,6 +284,10 @@ function hauptprogramm(liste) {
         sprichAn(welt, stand, dialogverweis, startwert, fertig) === null,
     ),
   );
+  // 23.12.2026: Ein Lauf bis zur Zeitgrenze sah wie „0 Funde“ aus; jetzt steht da, was er sah.
+  console.log(`Hauptquestschritte gesehen: ${alle.length - nie.length} von ${alle.length}`);
+  if (nie.length) console.log(`Nie angestanden: ${nie.join(", ")}`);
+  if (abgebrochen) console.log("Zeitbudget erreicht (der Lauf ist nicht zu Ende gekommen)");
   console.log(`Lücken geprüft: ${[...luecken.keys()].join(", ") || "keine"}`);
   for (const f of funde) console.log(f);
   console.log(`${funde.length} Funde`);

@@ -9912,8 +9912,8 @@
      "id": 53,
      "name": "kindMitHuette",
      "type": "statist",
-     "x": 496,
-     "y": 448,
+     "x": 560,
+     "y": 528,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -9923,6 +9923,11 @@
        "name": "tun",
        "type": "string",
        "value": "baut unter der Zeder eine Hütte aus Ästen"
+      },
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "rechts"
       },
       {
        "name": "wann",

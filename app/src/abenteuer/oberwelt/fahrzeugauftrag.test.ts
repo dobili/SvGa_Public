@@ -20,6 +20,11 @@ describe("Story-Fahrten: Tag lesen", () => {
       personen: ["mutter", "victorBus"],
     });
   });
+  it("Ziel nach dem Aussteigen (Ghost Town: am Bus bleiben statt zum Grab laufen)", () => {
+    const wert = "ueberlandbus>ankunft>aus:victorBus>zu:50,24";
+    expect(fahrzeugauftrag(wert)?.zu).toEqual({ x: 50, y: 24 });
+    expect(fahrzeugauftrag("bus>ankunft>aus:juno")?.zu).toBeUndefined();
+  });
   it("Abbrechen nur mit der Marke abbrechbar (selbst gewählte Fahrt)", () => {
     expect(fahrzeugauftrag("fernbusFahrt>ankunft>abbrechbar")).toEqual({
       route: "fernbusFahrt",

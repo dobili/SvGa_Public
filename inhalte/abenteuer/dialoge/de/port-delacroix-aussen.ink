@@ -111,7 +111,7 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
     Am Fahrplan: Wüstenzug nach Westen, Halt am Canyon. Der Zug wartet schon. Hinter den Bergen liegt Desert Springs. #sprecher:erzaehler
     Der Zug fährt durch die Nacht. #sprecher:erzaehler #uhr:nacht
-    Dann rattert er stundenlang durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag+1
+    Dann rattert er stundenlang durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
 - else:
     Am Fahrplan steht der Wüstenzug nach Westen, Halt am Canyon. Erst willst du hier noch etwas zu Ende bringen. #sprecher:erzaehler
 }
@@ -136,7 +136,7 @@ Du steigst ein. #sprecher:erzaehler #fahrzeug:wuestenzugFahrt>abfahrt:held
     Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist offen. #sprecher:erzaehler #szenenbild:wuestenzug
     Ambrose und du redet wenig. Es ist das Schweigen von zwei, die sich gestritten haben und wieder anfangen wollen. #sprecher:erzaehler
 - else:
-    Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist zu. #sprecher:erzaehler #szenenbild:wuestenzug
+    Im Zug liegt der Geigenkasten neben dir auf dem Sitz. Der Deckel ist zu. #sprecher:erzaehler #szenenbild:zugWueste
     Aus dem Kasten kommt kein Laut. Draußen wird das Land flach und dann rot. #sprecher:erzaehler
 }
 Gegen Mittag hält der Zug an einem einsamen Bahnsteig am Canyon. Du steigst aus. #sprecher:erzaehler #uhr:tag

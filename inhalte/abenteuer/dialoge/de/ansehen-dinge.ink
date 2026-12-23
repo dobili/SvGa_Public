@@ -5,11 +5,21 @@
 // „ding…“ setzt pipeline/abenteuer/ansehdinge.py (orte.json, Art gegenstand).
 
 === schachuhr ===
-{~Eine Schachuhr. Beide Seiten zeigen fünf Minuten.|Du drückst den Knopf. Die andere Uhr tickt los, dann drückst du ihn noch einmal.|Die Fallblättchen hängen schon fast. Hier wird schnell gespielt.} #sprecher:erzaehler
+{~Eine Schachuhr. Beide Seiten zeigen fünf Minuten.|Du drückst den Knopf. Die andere Uhr tickt los, dann drückst du ihn noch einmal.|Eine Schachuhr. Die Knöpfe sind blank gedrückt, hier wird schnell gespielt.} #sprecher:erzaehler
 -> END
 
-=== schachbrett ===
-{~Die Figuren stehen in der Grundstellung. Ein Brett, das auf eine Partie wartet.|Ein Brett mit Figuren. Die weiße Dame hat einen kleinen Kratzer.|Auf dem Brett steht eine angefangene Partie. Schwarz ist am Zug.} #sprecher:erzaehler
+// Probelauf Akt 3 (23.12.2026): Dasselbe Brett stand einmal in der Grundstellung und einmal mitten in
+// der Partie. Jedes Bild hat jetzt seinen Knoten (ansehdinge.py, BRETTKNOTEN), die Sätze passen zusammen.
+=== schachbrett_grundstellung ===
+{~Die Figuren stehen in der Grundstellung. Ein Brett, das auf eine Partie wartet.|Alle Figuren stehen auf ihren Anfangsfeldern. Die weiße Dame hat einen kleinen Kratzer.} #sprecher:erzaehler
+-> END
+
+=== schachbrett_partie ===
+{~Auf dem Brett steht eine angefangene Partie. Schwarz ist am Zug.|Eine angefangene Partie. Wer hier spielt, kommt bestimmt gleich wieder.} #sprecher:erzaehler
+-> END
+
+=== schachbrett_leer ===
+{~Ein leeres Brett. Die Figuren hat jemand mitgenommen.|Ein Brett ohne Figuren. Ein Feld ist ein bisschen blasser als die anderen.} #sprecher:erzaehler
 -> END
 
 === kasse ===
@@ -17,7 +27,7 @@
 -> END
 
 === radio ===
-{~Ein altes Radio. Leise läuft Musik, irgendwo zwischen zwei Sendern.|Du drehst am Knopf. Rauschen, dann ein Sportbericht.|Das Radio ist aus. Auf dem Gehäuse liegt ein bisschen Staub.} #sprecher:erzaehler
+{~Ein altes Radio. Leise läuft Musik, irgendwo zwischen zwei Sendern.|Du drehst am Knopf. Rauschen, dann ein Sportbericht.|Ein altes Radio, leise gestellt. Auf dem Gehäuse liegt ein bisschen Staub.} #sprecher:erzaehler
 -> END
 
 === jukebox ===
@@ -25,7 +35,7 @@
 -> END
 
 === truhe ===
-{~Eine schwere Truhe. Der Deckel ist zu, und er bleibt zu.|Die Truhe ist abgeschlossen. Das Schloss ist älter als du.|Du hebst den Deckel ein Stück an. Es riecht nach altem Holz.} #sprecher:erzaehler
+{~Eine schwere Truhe. Der Deckel ist zu, und er bleibt zu.|Die Truhe ist abgeschlossen. Das Schloss ist älter als du.|Du legst die Hand auf den Deckel. Altes Holz, ganz glatt.} #sprecher:erzaehler
 -> END
 
 === briefkasten ===
@@ -33,7 +43,7 @@
 -> END
 
 === klavier ===
-{~Du drückst eine Taste. Ein tiefer Ton, ein bisschen verstimmt.|Auf dem Notenpult liegen Noten mit Bleistiftnotizen.|Das Klavier ist zu. Du lässt den Deckel, wie er ist.} #sprecher:erzaehler
+{~Du drückst eine Taste. Ein tiefer Ton, ein bisschen verstimmt.|Auf dem Notenpult liegen Noten mit Bleistiftnotizen.|Ein Klavier. Die Tasten in der Mitte sind heller als die anderen.} #sprecher:erzaehler
 -> END
 
 === automat ===
@@ -41,7 +51,7 @@
 -> END
 
 === laptop ===
-{~Ein Laptop. Der Bildschirm zeigt eine Anmeldung.|Auf dem Bildschirm ist ein Schachprogramm geöffnet, die Partie steht auf Pause.|Der Laptop ist zugeklappt.} #sprecher:erzaehler
+{~Ein Laptop. Der Bildschirm zeigt eine Anmeldung.|Der Laptop will ein Passwort. Du kennst es nicht.} #sprecher:erzaehler
 -> END
 
 === fernglas ===

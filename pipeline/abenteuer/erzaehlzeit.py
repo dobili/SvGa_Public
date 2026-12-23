@@ -75,8 +75,6 @@ GEPRUEFT: dict[str, str] = {
     "wechselt die Karte (reise, Eingang der Außenkarte mit vorwurf_stufen).",
     "capital-arena-aussen:treppe_gaeste:{~Sie winken dir zu": "Gäste vor der Treppe, die Halle liegt "
     "vor dir; kein Weg im Gespräch.",
-    "ironwood-aussen:bus_silicon_bay_abfahrt:Im Dezember, auf der Treppe vor der Schule": "Erzählter "
-    "Rückblick (Dezember), danach Januar an der Haltestelle; kein Weg im Gespräch.",
     "riverton-schuppen:fahrrad:Drinnen riecht es nach Gummi und Staub": "Erster Satz am Rad im "
     "Schuppen; Mrs. Albescu wartet dort (albescuSchuppen), der Held ist schon drinnen.",
     "riverton-wohnwagen:slick_abschied:Drinnen ist es eng und warm": "Erster Satz im Wohnwagen bei "

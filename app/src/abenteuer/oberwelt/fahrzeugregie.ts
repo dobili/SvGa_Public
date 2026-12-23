@@ -82,7 +82,7 @@ async function bisZumHalt(
 
 /**
  * Ankunft: Fahrzeug bis zum Halt, dann steigen die Genannten an der Tür aus (blenden ein) und gehen
- * zum Helden; steigt der Held selbst aus (Ankunft auf der Karte), geht er von dort selbst weiter.
+ * zum Helden (oder auf das Feld aus `>zu:x,y`); steigt der Held selbst aus (Ankunft auf der Karte), geht er von dort selbst weiter.
  */
 async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag): Promise<void> {
   const verkehr = b.verkehr;
@@ -128,7 +128,8 @@ async function ankunft(b: Fahrzeugbuehne, z: Fuehrungszugang, a: Fahrzeugauftrag
     if (weg) await tretenZurSeite(z, weg, personen);
     return;
   }
-  await Promise.all(a.personen.map((wer) => fuehre(z, { wer, ziel: { name: "held" } })));
+  const ziel = a.zu ? { feld: a.zu } : { name: "held" };
+  await Promise.all(a.personen.map((wer) => fuehre(z, { wer, ziel })));
 }
 
 /** Kamera für `>abfahrt` (useBuehne.ts): fährt zum Punkt, wenn die Zeile selbst keinen Schwenk hat. */

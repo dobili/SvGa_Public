@@ -342,7 +342,7 @@ You've never seen Mama like this: red cheeks, sleeves pushed up, between Big Joe
 At one o'clock Big Joe sings. At half past one Juno's eyes close. #sprecher:erzaehler #uhr:1
 // Spieltest Akt 2 (8.12.2026, Bündel A): Die Feier endet in der Nacht; Big Joes Morgen danach
 // (big_joe_clubkampf.morgen) beginnt am Morgen, nicht um halb zwei in freier Oberwelt.
-In the morning the canteen smells of cold coffee. #sprecher:erzaehler #uhr:morgen
+In the morning the canteen smells of cold coffee. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeKantineMorgen
 ~ setzeZustand("ironwood.bigJoe", 1.4, "zustand.schlechtGeschlafen")
 -> END
 
@@ -379,23 +379,24 @@ At the iron bridge she goes quiet. #sprecher:erzaehler
 In front of the house with the window boxes she sits for a minute, hands on the steering wheel. #sprecher:erzaehler #pause:2
 What she and Grandma Ruth say at the door, you don't know. You stay in the car. #sprecher:erzaehler
 Some things don't belong to you. #sprecher:erzaehler
-In the canteen the stove is rumbling. Hank and Priya are already there, in their work jackets. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus
+In the canteen the stove is rumbling. Hank and Priya are already there, in their work jackets. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus #gehe:held>19,15>nebenbei
 // Auftritt (Befund des Autors, 26.11.2026): Mama wartet unsichtbar in der Tür (orte.json,
 // auftritt.wartet „nicht mamaInKantine“) und kommt mit dieser Zeile herein, zu Big Joe.
-When Mama appears in the doorway, it goes as quiet as a church. #sprecher:erzaehler #schwenk:held #gehe:mama>33,7>nebenbei
+When Mama appears in the doorway, it goes as quiet as a church. #sprecher:erzaehler #schwenk:kantineAusgang #gehe:mama>18,17>nebenbei
 // Mama geht nebenbei durch den Raum (gehdauer.py, 3.12.2026: 26 Felder, sonst 8 s gesperrt); sie
 // spricht erst vier Zeilen später, die Zeilen dazwischen erzählen ihren Weg.
 // Der Held geht nebenbei mit nach vorn (Spieler-Durchlauf 29.11.2026: Vom Eingang bis zum
 // Stahlbrett war „Weiter“ bei „Am Stahlbrett“ über 8 Sekunden gesperrt).
-Big Joe straightens up. He says nothing, she says nothing. #sprecher:erzaehler #schwenk:bigJoe #gehe:held>34,7>nebenbei
+Big Joe straightens up. He says nothing, she says nothing. #sprecher:erzaehler #schwenk:bigJoe
 // Spieltest P6 Akt 2 (8.12.2026): Die Umarmung kam, bevor Mama nach 26 Feldern da war.
-Her footsteps on the floorboards are the only sound. #sprecher:erzaehler #pause:2
-She walks the whole length of the long room. He comes three steps toward her and holds her as if she might break. #sprecher:erzaehler #pause:2
+Her footsteps on the floorboards are the only sound. #sprecher:erzaehler #gehe:mama>25,9
+She walks the whole length of the long room. #sprecher:erzaehler #gehe:mama>30,8;held>34,7>nebenbei
+He comes three steps toward her and holds her as if she might break. #sprecher:erzaehler #gehe:bigJoe>31,8 #schwenk:bigJoe #pause:2
 Laurie. #sprecher:bigJoe #stimmung:ueberrascht
 You could have rung the bell again. #sprecher:mutter #stimmung:bitter
 I know. #sprecher:bigJoe #stimmung:bitter
 I would have opened the door. #sprecher:mutter #stimmung:nachdenklich
-I know. Now. #sprecher:bigJoe #stimmung:nachdenklich #musik:karte
+I know. Now. #sprecher:bigJoe #stimmung:nachdenklich #musik:karte #gehe:bigJoe>33,6>nebenbei;mama>33,7>nebenbei
 -> mama_partie_angebot
 
 // Gehdauer (gehdauer.py, 3.12.2026): Kommt {held} nach einer abgebrochenen Partie wieder herein,

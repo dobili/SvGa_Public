@@ -44,6 +44,22 @@ export function seitlichZuerst<F extends Belegfeld>(
   return [...frei, ...felder.filter((f) => senkrechtBesetzt(f, besetzt))];
 }
 
+/**
+ * Zielfelder neben einer Figur in drei Stufen: seitlich (niemand darüber oder darunter), dann
+ * darüber, zuletzt darunter. Warum: Unter dem Helden deckt eine Figur ihn halb zu (Slick im
+ * Wohnwagen, Probelauf Akt 2, 23.12.2026); darüber bleibt der Held ganz zu sehen.
+ * Beispiel: Held auf (5, 4), Felder darunter, darüber, rechts → [[rechts], [darüber], [darunter]].
+ */
+export function stufenNeben<F extends Belegfeld>(
+  felder: readonly F[],
+  besetzt: Besetztfrage,
+): [F[], F[], F[]] {
+  const darunter = felder.filter((f) => besetzt(f.x, f.y - 1));
+  const uebrig = felder.filter((f) => !darunter.includes(f));
+  const darueber = uebrig.filter((f) => besetzt(f.x, f.y + 1));
+  return [uebrig.filter((f) => !darueber.includes(f)), darueber, darunter];
+}
+
 /** Gerade Nachbarn und der zweite Ring, in dieser Reihenfolge (seitlich vor oben und unten). */
 const UMGEBUNG: readonly Belegfeld[] = [
   { x: 1, y: 0 },

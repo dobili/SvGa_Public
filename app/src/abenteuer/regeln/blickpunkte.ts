@@ -12,7 +12,7 @@
  *
  * Wann: Der Held steht im Radius (Abstand der Felder, Luftlinie), Ambrose ist da und wach
  * (regeln/abwesenheit.ts), die Welt ist frei (kein Fenster, keine Meldung, kein Eingangsdialog,
- * keine offene Rückmeldung, kein Aktionsknopf), die Ankunftsruhe nach Kartenwechsel oder Fenster
+ * keine offene Rückmeldung; mit Aktionsknopf erst, wenn der Held stillsteht), die Ankunftsruhe nach Kartenwechsel oder Fenster
  * ist vorbei, und der letzte Blickpunkt liegt mindestens 30 Sekunden freie Spielzeit zurück.
  *
  * Rolle im Gesamtbild: reine Regeln für oberwelt/useBlickpunkte.ts; die Gesamtsimulation hält
@@ -30,6 +30,14 @@ export const BLICKPUNKTE_PFAD = "daten/ambrose_blickpunkte.json";
 export const ANKUNFTSRUHE_MS = 1500;
 /** Freie Spielzeit zwischen zwei Blickpunkten (ms), damit Ambrose nicht nervt. */
 export const BLICKPAUSE_MS = 30_000;
+
+/**
+ * So lange steht der Held neben einem Ding oder einer Figur (Aktionsknopf), bis Ambrose trotzdem
+ * spricht. Probelauf Akt 2 (23.12.2026): Wer direkt zum Laptop auf der Glasbrücke oder zum Kai in
+ * Lockport ging, hörte ihn nie, weil der Knopf die Uhr anhielt; an 21 Stellen war kaum Platz ohne
+ * Knopf. Lang genug, dass niemand beim Tippen auf den Knopf überrascht wird.
+ */
+export const STILLSTAND_MS = 2500;
 
 type Variablen = Readonly<Record<string, number | string | boolean>>;
 
@@ -118,23 +126,40 @@ export function blickpunktHier(punkte: readonly Blickpunkt[], lage: Blicklage): 
 export interface Blickuhr {
   readonly ruheMs: number;
   readonly seitLetztemMs: number;
+  /** So lange steht der Held schon still (ms). */
+  readonly stillMs: number;
 }
 
 /** Die Uhr zu Beginn: Noch kein Blickpunkt, also keine Pause; die Ankunftsruhe beginnt. */
-export const BLICKUHR_START: Blickuhr = { ruheMs: 0, seitLetztemMs: BLICKPAUSE_MS };
+export const BLICKUHR_START: Blickuhr = {
+  ruheMs: 0,
+  seitLetztemMs: BLICKPAUSE_MS,
+  stillMs: 0,
+};
 
 /**
  * Ein Takt der Uhr. Ist die Welt nicht frei (Fenster, Meldung, Warten), beginnt die Ruhe neu, und
  * die Pause steht: Sie zählt nur freie Spielzeit. Ein Aktionsknopf (`haelt`) hält beide nur an:
  * Wer in einem möblierten Raum an Dingen mit „Ansehen“ vorbeigeht, soll die Ruhe nicht jedes Mal
- * neu abwarten (Blickprobe 24.11.2026: Fenster im Kinderzimmer kam von Westen nie). Sonst laufen
- * beide weiter.
+ * neu abwarten (Blickprobe 24.11.2026: Fenster im Kinderzimmer kam von Westen nie). Steht der Held
+ * dabei still (`steht`), laufen beide weiter, sonst auch.
  * Beispiel: 1500 ms frei nach der Ankunft → die Ruhe ist vorbei (blickBereit).
  */
-export function blicktakt(uhr: Blickuhr, deltaMs: number, frei: boolean, haelt = false): Blickuhr {
-  if (!frei) return { ...uhr, ruheMs: 0 };
-  if (haelt) return uhr;
-  return { ruheMs: uhr.ruheMs + deltaMs, seitLetztemMs: uhr.seitLetztemMs + deltaMs };
+export function blicktakt(
+  uhr: Blickuhr,
+  deltaMs: number,
+  frei: boolean,
+  haelt = false,
+  steht = false,
+): Blickuhr {
+  if (!frei) return { ...uhr, ruheMs: 0, stillMs: 0 };
+  const stillMs = steht ? uhr.stillMs + deltaMs : 0;
+  if (haelt && !steht) return { ...uhr, stillMs };
+  return {
+    ruheMs: uhr.ruheMs + deltaMs,
+    seitLetztemMs: uhr.seitLetztemMs + deltaMs,
+    stillMs,
+  };
 }
 
 /** Die Uhr nach einem Kartenwechsel: Die Ankunftsruhe beginnt neu, die Pause läuft weiter. */
@@ -144,10 +169,14 @@ export function nachAnkunft(uhr: Blickuhr): Blickuhr {
 
 /** Die Uhr, nachdem ein Blickpunkt ausgelöst hat: Die Pause von 30 Sekunden beginnt. */
 export function nachBlickpunkt(): Blickuhr {
-  return { ruheMs: 0, seitLetztemMs: 0 };
+  return { ruheMs: 0, seitLetztemMs: 0, stillMs: 0 };
 }
 
-/** Darf jetzt ein Blickpunkt auslösen: Ankunftsruhe vorbei und Pause seit dem letzten um? */
-export function blickBereit(uhr: Blickuhr): boolean {
+/**
+ * Darf jetzt ein Blickpunkt auslösen: Ankunftsruhe vorbei, Pause seit dem letzten um, und mit
+ * Aktionsknopf (`haelt`) steht der Held lange genug still?
+ */
+export function blickBereit(uhr: Blickuhr, haelt = false): boolean {
+  if (haelt && uhr.stillMs < STILLSTAND_MS) return false;
   return uhr.ruheMs >= ANKUNFTSRUHE_MS && uhr.seitLetztemMs >= BLICKPAUSE_MS;
 }

@@ -148,12 +148,12 @@ Sonntag ist das letzte Spiel. Bist du so weit? #sprecher:slick #stimmung:nachden
 // Spieltest Akt 2 (8.12.2026, Bündel A): Der Sonntag stellt die Uhr einmal auf den nächsten Tag,
 // nach einer abgebrochenen Partie läuft der Knoten wieder, ohne noch einen Tag zu springen.
 - {sonntagRivertonGesehen:
-    Der Regen trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf
+    Der Regen trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf #gehe:popsPavillon>14,20>nebenbei;harlanPavillon>11,20>nebenbei;albescuPavillon>15,20>nebenbei
 - else:
     ~ sonntagRivertonGesehen = true
-    Am Sonntag regnet es richtig. Es trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf #uhr:14+1
+    Am Sonntag regnet es richtig. Es trommelt so laut aufs Blechdach, dass man schreien muss. #sprecher:erzaehler #musik:riverton.clubkampf #gehe:popsPavillon>14,20>nebenbei;harlanPavillon>11,20>nebenbei;albescuPavillon>15,20>nebenbei #uhr:14+1 #szenenbild:brueckeSonntagRegen
 }
-Trotzdem sind alle gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer, die Mäntel nass, und sehen zu. #sprecher:erzaehler #gehe:popsPavillon>14,20;harlanPavillon>11,20;albescuPavillon>15,20
+Trotzdem sind alle gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer, die Mäntel nass, und sehen zu. #sprecher:erzaehler #schwenk:13,20 #szenenbild:aus
 Slick wartet in der Mitte des Pavillons, am großen Bodenbrett. Die Kuriertasche hängt ihm noch über der Schulter, aber er rührt sie nicht an. #sprecher:erzaehler #schwenk:slick
 Er redet kaum. #sprecher:erzaehler
 Blitz? Drei Minuten. #sprecher:slick #stimmung:laechelt
@@ -255,7 +255,7 @@ Komm am Montag wieder. Dann siehst du, was sie aus meinem Pavillon machen. #spre
 // Eingang nach dem Clubkampf, solange der Montag nicht erlebt ist (orte.json). Erstes Betreten: Schnitt
 // zum Montag, Reise lädt die Fassung „montag“; danach läuft hier `montag`.
 {rivertonMontagGesehen: -> montag}
-Am Montag, nach der Schule, fahrt ihr noch einmal hin. Juno hat gesagt, man müsse es sehen. #sprecher:erzaehler #musik:aus #uhr:15+1
+Am Montag, nach der Schule, fahrt ihr noch einmal hin. Juno hat gesagt, man müsse es sehen. #sprecher:erzaehler #musik:aus #szenenbild:zugRegen #uhr:15+1
 ~ rivertonMontagGesehen = true
 ~ reise("riverton.pavillon", "start")
 -> END
@@ -266,7 +266,7 @@ Am Montag, nach der Schule, fahrt ihr noch einmal hin. Juno hat gesagt, man müs
 // öffnet die App den Dialog wieder: dann gleich zu Slick.
 {rivertonMontagErlebt: -> slick}
 ~ rivertonMontagErlebt = true
-Im Pavillon stehen Bildschirmtische. Sechs Stück, links und rechts je drei, weiß. #sprecher:erzaehler #musik:konzern.flaeche #gehe:held>slick
+Im Pavillon stehen Bildschirmtische. Sechs Stück, links und rechts je drei, weiß. #sprecher:erzaehler #szenenbild:aus #musik:konzern.flaeche #gehe:held>slick
 Die Steintische sind weg. Am Rand stehen Kisten mit dem Logo von Perfect Move. #sprecher:erzaehler
 Von den Steintischen ist nichts geblieben. #sprecher:erzaehler #pause:2
 Slick steht in der Mitte, die Kuriertasche über der Schulter. Darin steckt die Steinplatte mit der Mulde. Ohne das Reden sieht er jünger aus. #sprecher:erzaehler #schwenk:slick

@@ -183,6 +183,10 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       dunkel, auch die Glastür der Bahnhofshalle in Riverton. Die Ufer in Cedar Creek und im Zedernwald sind
       rund, und an Felskanten am Kartenrand gibt es keine hellen Blöcke mehr. Junos Haus heißt im Text jetzt
       „das Haus mit dem roten Dach“, passend zum Bild.
+- [ ] N3548. **Abendlicht und Antippen (0.4.20, nur Beta):** (1) Auch die übrigen Häuser in Maple Falls und
+      weitere Orte haben abends Licht. Wohnhäuser schalten es nach und nach ein und bis spätestens 23 Uhr aus,
+      Läden und Häuser mit Innenraum leuchten nur, wenn drinnen jemand wach ist. (2) Auf langsamen Handys ist
+      eine angetippte Figur nicht mehr gleich wieder abgewählt, im Spiel und in der Schach-App.
 - [ ] N3540. **Akt 1 mit frischem Spielstand (0.4.19, nur Beta):** Fang ein neues Spiel an und spiel bis zur
       Ankunft in Riverton. Achte besonders auf: (1) Drei neue Bilder, wenn Zeit vergeht: Schulvormittag, Abend
       mit Rucksack und Freitagmorgen vor der Fahrt nach Cedar Creek. (2) Niemand steht an zwei Orten zugleich

@@ -81,6 +81,8 @@ export type Paketzustand =
   | {
       readonly art: "fehler";
       readonly grund: "ohneNetz" | "pruefsumme" | "speicher" | "unbekannt";
+      /** Ein vollständiges älteres Paket ist noch da: Damit geht es weiter wie ohne Netz. */
+      readonly bisher?: Paketzustand;
     };
 
 /** Fortschrittsmeldung beim Laden, byteweise wie beim Maia-Paket. */

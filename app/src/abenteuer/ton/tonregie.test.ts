@@ -1,7 +1,8 @@
 /** Tests für tonregie.ts: Regie mit einem Mitschreiber statt Web Audio (Atmosphäre T1, T2). */
 import { describe, expect, it, vi } from "vitest";
 import { tagsAus } from "../dialog/geschichte";
-import { Tonregie, type Spielwerk } from "./tonregie";
+import { Tonregie } from "./tonregie";
+import type { Spielwerk } from "./spielwerk";
 import { STANDARD_ABENTEUERTON } from "./tonplan";
 
 /** Schreibt mit, was gespielt würde. */
@@ -174,16 +175,49 @@ describe("Tonregie und räumliche Geräusche", () => {
   });
 });
 
+describe("Neuer Tonspieler (23.12.2026)", () => {
+  it("ersetzt (Erzeuger gestoppt) bekommt er Lautstärke, Raum, Mischlage und Dialogabsenkung", () => {
+    const erster = mitschreiber();
+    const zweiter = mitschreiber();
+    const mehr: string[] = [];
+    let jetzt = erster.werk;
+    const regie = new Tonregie(() => jetzt);
+    regie.stelleEin(STANDARD_ABENTEUERTON, true);
+    regie.karteBetreten("maple-falls", "wind");
+    regie.dialogzeile(tagsAus(["sprecher:coach"]));
+    jetzt = {
+      ...zweiter.werk,
+      setzeRaum: (f) => mehr.push(`raum ${f}`),
+      setzeMischlage: () => mehr.push("mischlage"),
+      setzeDialog: (a) => mehr.push(`dialog ${a}`),
+    };
+    regie.dialogzeile(tagsAus(["sprecher:juno"]));
+    expect(zweiter.protokoll).toEqual(["pegel 0.6 0.8", "musik maple-falls", "geraeusch wind"]);
+    expect(mehr).toEqual([expect.stringMatching(/^raum /), "mischlage", "dialog true"]);
+    // Danach ist er eingerichtet: kein zweites Mal.
+    regie.dialogzeile(tagsAus(["sprecher:juno"]));
+    expect(mehr).toHaveLength(3);
+  });
+
+  it("der erste Spieler bekommt die Lautstärke nur einmal", () => {
+    const { protokoll, werk } = mitschreiber();
+    new Tonregie(() => werk).stelleEin(STANDARD_ABENTEUERTON, true);
+    expect(protokoll.filter((z) => z.startsWith("pegel"))).toHaveLength(1);
+  });
+});
+
 describe("Tonregie und Musik in Spuren", () => {
   it("Dialog senkt die Musik, Siege und Innenraum gehen an die Mischung, der Messer meldet", () => {
     const { werk } = mitschreiber();
     const dialog: boolean[] = [];
     const lagen: unknown[] = [];
-    const regie = new Tonregie(() => ({
+    // Ein Spieler für alle Aufrufe, wie im Spiel (ein anderer würde neu eingerichtet).
+    const einer: Spielwerk = {
       ...werk,
       setzeDialog: (a) => dialog.push(a),
       setzeMischlage: (l) => lagen.push(l),
-    }));
+    };
+    const regie = new Tonregie(() => einer);
     regie.stelleEin(STANDARD_ABENTEUERTON, true);
     regie.karteBetreten("musik/a.ogg", null, [], [], {
       kennung: "mapleFalls.clubraum",

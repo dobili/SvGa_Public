@@ -100,12 +100,13 @@ VAR ablauf = "szene"
 }
 
 // Eingang des Clubraums (orte.json) beim ersten Betreten nach dem Schulvormittag: Der Held sieht den Raum
-// zum ersten Mal, Juno kommt zu ihm, danach spricht der Coach ihn an (Befund des Autors, 23.12.2026).
+// zum ersten Mal, Juno kommt zu ihm, danach der Coach (Befund des Autors, 23.12.2026).
 === raum_zwoelf ===
 Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #gehe:junoClub>held>nebenbei
 Trophies from 1994, a poster: COUNT FIRST. #sprecher:erzaehler #schwenk:plakatZaehlen
 ~ raumZwoelfGesehen = true
--> END
+// Verifizierer, Teil 108: Der Coach stand 9 Felder weg und wartete; er kommt jetzt selbst und spricht an.
+-> coach_erstes_treffen
 
 === coach_erstes_treffen ===
 // Szene 5, zweiter Teil, nach dem Roman, Kapitel 5, und der Dialogprüfung (VM30 bis VM33).
@@ -119,8 +120,8 @@ Trophies from 1994, a poster: COUNT FIRST. #sprecher:erzaehler #schwenk:plakatZa
     At recess she shows you the way. Twice, in case you forget. #sprecher:erzaehler
     After the last period: Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #klang:schulglocke #uhr:14 #szenenbild:aus
 }
-Line up! Juno, who have you brought me? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen #gehe:junoClub>held>nebenbei
-A fourth board, Coach. #sprecher:juno #stimmung:froh
+Line up! Juno, who have you brought me? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen #gehe:coachDelgado>held
+A fourth board, Coach. #sprecher:juno #stimmung:froh #gehe:junoClub>held>nebenbei
 Well, we'll see about that. Delgado. #sprecher:coachDelgado #stimmung:laechelt
 Math for sixth and eighth grade, chess always. #sprecher:coachDelgado #stimmung:laechelt
 Welcome to the team that isn't one yet. We're working on it. #sprecher:coachDelgado #stimmung:froh

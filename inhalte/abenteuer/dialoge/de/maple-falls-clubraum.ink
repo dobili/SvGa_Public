@@ -101,12 +101,13 @@ VAR ablauf = "szene"
 }
 
 // Eingang des Clubraums (orte.json) beim ersten Betreten nach dem Schulvormittag: Der Held sieht den Raum
-// zum ersten Mal, Juno kommt zu ihm, danach spricht der Coach ihn an (Befund des Autors, 23.12.2026).
+// zum ersten Mal, Juno kommt zu ihm, danach der Coach (Befund des Autors, 23.12.2026).
 === raum_zwoelf ===
 Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #gehe:junoClub>held>nebenbei
 Pokale von 1994, ein Plakat: ERST ZÄHLEN. #sprecher:erzaehler #schwenk:plakatZaehlen
 ~ raumZwoelfGesehen = true
--> END
+// Verifizierer, Teil 108: Der Coach stand 9 Felder weg und wartete; er kommt jetzt selbst und spricht an.
+-> coach_erstes_treffen
 
 === coach_erstes_treffen ===
 // Szene 5, zweiter Teil, nach dem Roman, Kapitel 5, und der Dialogprüfung (VM30 bis VM33).
@@ -120,8 +121,8 @@ Pokale von 1994, ein Plakat: ERST ZÄHLEN. #sprecher:erzaehler #schwenk:plakatZa
     In der großen Pause zeigt sie dir den Weg. Zweimal, falls du ihn vergisst. #sprecher:erzaehler
     Nach der letzten Stunde: Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #klang:schulglocke #uhr:14 #szenenbild:aus
 }
-Aufstellung! Juno, wen bringst du mir da? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen #gehe:junoClub>held>nebenbei
-Ein viertes Brett, Coach. #sprecher:juno #stimmung:froh
+Aufstellung! Juno, wen bringst du mir da? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen #gehe:coachDelgado>held
+Ein viertes Brett, Coach. #sprecher:juno #stimmung:froh #gehe:junoClub>held>nebenbei
 Na, das wollen wir sehen. Delgado. #sprecher:coachDelgado #stimmung:laechelt
 Mathe in der Sechsten und Achten, Schach immer. #sprecher:coachDelgado #stimmung:laechelt
 Willkommen im Team, das noch keins ist. Wir arbeiten dran. #sprecher:coachDelgado #stimmung:froh

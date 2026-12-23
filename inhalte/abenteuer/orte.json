@@ -215,6 +215,7 @@
         },
         {
           "kennung": "mapleFalls.juno",
+          "nachtszene": "nicht junoGetroffen und nicht clubBeigetreten",
           "uhr": true,
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",

@@ -7,14 +7,21 @@
 import { describe, expect, it } from "vitest";
 import type { Belebung, Feld, Tierverhalten } from "./belebung";
 import {
-  FUSSSTREIFEN,
   neueBewegung,
   schritt,
   sperreAn,
   type Bewegung,
+  type Sperrflaeche,
   type Umgebung,
 } from "./belebungsbewegung";
-import { brauchtAbstand, grossesTierVor, mitAbstand, sperrtInSchar } from "./grosstiere";
+import {
+  brauchtAbstand,
+  grossesTierVor,
+  koerperflaeche,
+  mitAbstand,
+  sperrtInSchar,
+} from "./grosstiere";
+import { FUSSFLAECHE } from "./heldkoerper";
 import type { Richtung } from "./szene";
 import { sperreAus, Tierweg } from "./tierweg";
 
@@ -53,6 +60,12 @@ interface Darsteller {
   readonly b: Bewegung;
 }
 
+/** Die Sperrfläche des Tiers in Kacheln, wie belebungsschicht.ts sie setzt. */
+function koerper(d: Darsteller): Sperrflaeche {
+  const f = koerperflaeche(d.v, d.b, FUSSFLAECHE);
+  return { x: f.x / 16, y: f.y / 16, breite: f.breite / 16, hoehe: f.hoehe / 16 };
+}
+
 /** Stößt der Held an (x, y) an eine eingeschaltete Sperre oder eine gesperrte Kachel? */
 function frei(
   p: Feld,
@@ -60,8 +73,8 @@ function frei(
   herde: readonly Darsteller[],
   karte: (x: number, y: number) => boolean,
 ): boolean {
-  const an = (d: Darsteller) => sperreAn(jetzt, d.b.x, d.b.y, FUSSSTREIFEN) && !sperreAus(d.v, d.b);
-  if (herde.some((d) => an(d) && !sperreAn(p, d.b.x, d.b.y, FUSSSTREIFEN))) return false;
+  const an = (d: Darsteller) => sperreAn(jetzt, d.b.x, d.b.y, koerper(d)) && !sperreAus(d.v, d.b);
+  if (herde.some((d) => an(d) && !sperreAn(p, d.b.x, d.b.y, koerper(d)))) return false;
   const ecken = [-0.375, 0.37].map((dx) => ({
     x: Math.round(p.x + dx),
     y: Math.round(p.y + 0.35),
@@ -203,6 +216,29 @@ describe("Der Held wird nie eingesperrt", () => {
   });
 });
 
+describe("Der Held steckt nie im Körper eines großen Tiers (23.12.2026)", () => {
+  it("von der Seite sperrt es seine ganze Länge, von vorn und bei kleinen Tieren die Füße", () => {
+    const breite = (name: string, richtung: Richtung) =>
+      koerperflaeche(tier(name, 0, 0), { richtung }, FUSSFLAECHE).breite;
+    expect(breite("kuehe", "links")).toBeCloseTo(28.7, 1);
+    expect(breite("wildpferde", "rechts")).toBe(29);
+    expect(breite("kuehe", "unten")).toBe(FUSSFLAECHE.breite);
+    expect(breite("katze", "links")).toBe(FUSSFLAECHE.breite);
+  });
+
+  it("drängt er von der Seite gegen eine stehende Kuh, ist er nach einer Sekunde vorbei", () => {
+    for (const blick of ["links", "rechts"] as const)
+      for (const versatz of [0, 0.2, -0.2]) {
+        const herde = herdeAuf([[10, 10]]);
+        for (const d of herde) d.b.richtung = "links";
+        const start = { x: blick === "links" ? 11.4 : 8.6, y: 10 + versatz };
+        const zeit = draenge(herde, start, blick, () => true);
+        // Drei Kacheln geht er ohne Kuh in 0,86 Sekunden.
+        expect(zeit ?? Infinity, `${blick} ${versatz}`).toBeLessThanOrEqual(1.3);
+      }
+  });
+});
+
 describe("Große Tiere laufen nicht ineinander", () => {
   const u: Umgebung = {
     held: { x: 0, y: 0 },
@@ -220,7 +256,13 @@ describe("Große Tiere laufen nicht ineinander", () => {
     const zuNah = mitAbstand(u, { x: 26, y: 23 }, [bei(27, 23)]);
     expect(zuNah.frei(25, 23)).toBe(true);
     expect(zuNah.frei(27, 22)).toBe(false);
-    expect(mitAbstand(u, { x: 1, y: 1 }, [])).toBe(u);
+  });
+
+  it("neben dem Helden rückt es nicht näher an ihn heran, weg von ihm darf es", () => {
+    // Held auf (0, 0): Von (2, 0) aus reichte der lange Körper auf (1, 0) in ihn hinein.
+    expect(mitAbstand(u, { x: 2, y: 0 }, []).frei(1, 0)).toBe(false);
+    expect(mitAbstand(u, { x: 1, y: 0 }, []).frei(1, 1)).toBe(true);
+    expect(mitAbstand(u, { x: 5, y: 5 }, []).frei(5, 4)).toBe(true);
   });
 
   it("wer Abstand braucht: Kuh, Pferd, Pelikan; nicht Ente, Hund, schwimmender Pelikan", () => {

@@ -17,7 +17,7 @@ import { erzeugeTieranimationen, gangname } from "./schwimmbilder";
 import { sitzlageAuf, sitzsperre, type Sitzlage } from "./sitzplatz";
 import { legeSitzausschnitt } from "./vordergrund";
 import { sperreAus, Tierweg } from "./tierweg";
-import { sperrtInSchar } from "./grosstiere";
+import { koerperflaeche, sperrtInSchar } from "./grosstiere";
 import { inDerEnge } from "./heldkoerper";
 import { scharplaetze, type Freiabfrage } from "./scharwahl";
 import Phaser from "phaser";
@@ -384,7 +384,7 @@ export class Belebungsschicht {
     const k = this.kachel;
     // In einer Enge (heldkoerper.ts, inDerEnge) sperrt sie ihre ganze Kachel, sonst den Fußstreifen.
     const eng = this.frei ? inDerEnge(this.frei, Math.round(d.b.x), Math.round(d.b.y)) : false;
-    const f = sitzsperre(d.versatz?.dx ?? 0, d.versatz?.dy ?? 0, !eng);
+    const f = koerperflaeche(d.v, d.b, sitzsperre(d.versatz?.dx ?? 0, d.versatz?.dy ?? 0, !eng));
     const inKacheln = { x: f.x / k, y: f.y / k, breite: f.breite / k, hoehe: f.hoehe / k };
     const an = sperreAn(held, d.b.x, d.b.y, inKacheln) && !sperreAus(d.v, d.b); // eingeklemmt, im Flug
     const { x: mx, y: my } = statistenpunkt(d, this.lagen.punkt, k); // wie das Bild (zeige)

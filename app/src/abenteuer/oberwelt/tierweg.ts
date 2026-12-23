@@ -18,7 +18,7 @@
  */
 import type { Belebung, Feld } from "./belebung";
 import type { Bewegung, Umgebung } from "./belebungsbewegung";
-import { brauchtAbstand, grossesTierVor, mitAbstand } from "./grosstiere";
+import { ANSTOSS_S, brauchtAbstand, grossesTierVor, istGross, mitAbstand } from "./grosstiere";
 import type { Richtung } from "./szene";
 
 /** Tempo eines verscheuchten Tiers in Kacheln je Sekunde (auch Tiere, die sonst nur sitzen). */
@@ -162,7 +162,10 @@ export function verscheuchziel(
   const richtungen = [weg, { x: weg.y, y: weg.x }, { x: -weg.y, y: -weg.x }];
   const bei = (r: Feld, n: number) => ({ x: start.x + r.x * n, y: start.y + r.y * n });
   const begehbar = (f: Feld) => frei(f.x, f.y);
-  for (const r of seitlich ? richtungen.slice(1) : []) {
+  // Zuerst zu der Seite, zu der es schon versetzt steht: Der lange Körper ist dort schneller fort.
+  const versatz = (r: Feld) => (b.x - held.x) * r.x + (b.y - held.y) * r.y;
+  const seiten = richtungen.slice(1).sort((p, q) => versatz(q) - versatz(p));
+  for (const r of seitlich ? seiten : []) {
     if (!begehbar(bei(r, WEITE_ENG))) continue;
     return begehbar(bei(r, WEITE_MINDESTENS)) ? bei(r, WEITE_MINDESTENS) : bei(r, WEITE_ENG);
   }
@@ -314,7 +317,7 @@ export class Tierweg<T extends { readonly v: Belebung; readonly b: Bewegung }> {
 
   /**
    * Nach jedem Bild: merkt den Helden; drängt er länger als DRAENGEN_S gegen ein Tier (er geht und
-   * blickt auf dessen Feld), weicht es aus.
+   * blickt auf dessen Feld), weicht es aus; ein großes schon nach der Berührung (ANSTOSS_S).
    */
   nachBild(u: Umgebung, dt: number): void {
     this.letzte = u;
@@ -325,7 +328,7 @@ export class Tierweg<T extends { readonly v: Belebung; readonly b: Bewegung }> {
       return;
     }
     this.draengen += dt;
-    if (this.draengen < DRAENGEN_S) return;
+    if (this.draengen < (istGross(tier.v) ? ANSTOSS_S : DRAENGEN_S)) return;
     this.draengen = 0;
     scheuche(tier.b, u.held, this.umgebungFuer(tier, u).frei, u.zufall, brauchtAbstand(tier.v));
   }

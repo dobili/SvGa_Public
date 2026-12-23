@@ -204,7 +204,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_fiona_erst ===
 ~ getroffenBotFiona = true
-Ein Mädchen mit roten Zöpfen und Jeansrock zieht einen selbst genähten Hut aus der Tasche und lächelt verschmitzt. #sprecher:erzaehler
+Ein Mädchen mit roten Zöpfen und grünem Karohemd zieht einen selbst genähten Hut aus der Tasche und lächelt verschmitzt. #sprecher:erzaehler
 Fiona! Kaffee oder Hut? Die Hüte nähe ich selbst. #sprecher:botFiona #stimmung:laechelt
 Am Brett suche ich den eleganten Zug. Ein Zug kann aussehen wie ein Hut mit Feder. #sprecher:botFiona #stimmung:laechelt
 Mein Vater plant zwanzig Züge, ich nur einen, aber der muss schön sein. Wenn ein einfacher reicht, übersehe ich ihn manchmal. #sprecher:botFiona #stimmung:laechelt

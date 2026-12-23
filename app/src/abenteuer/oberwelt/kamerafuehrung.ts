@@ -113,6 +113,11 @@ export class Kamerafuehrung {
     return this.schwenkstand !== null;
   }
 
+  /** Wohin der laufende Schwenk geht (null: zurück zum Helden oder keiner). */
+  get ziel(): Kameraziel {
+    return this.schwenkstand?.ziel ?? null;
+  }
+
   /** Folgeversatz für das Ziel (eine Abfrage jetzt gefragt); zurück zum Helden der Grundversatz. */
   private schwenkziel(ziel: Kameraziel, raender: Raender): Versatz {
     const punkt = typeof ziel === "function" ? ziel() : ziel;

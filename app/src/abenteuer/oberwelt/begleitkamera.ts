@@ -14,6 +14,11 @@
  *   Dann bleibt die Kamera bei ihm, bis die nächste Zeile kommt (useBuehne.ts).
  * - Von mehreren wartenden Figuren die, die am weitesten vom Helden entfernt steht (ihr Weg ist
  *   vermutlich der längste, auf sie wartet die Zeile).
+ * - Kommt mit der Zeile ein Fahrzeug an, führt fahrzeugkamera.ts die Kamera, nicht diese Datei. Dort
+ *   weicht auch ein `#schwenk` der Zeile, dessen Ziel höchstens sechs Felder vom Halt liegt (Bus in
+ *   Maple Falls, Cedar Creek und Ghost Town): Er soll die Ankunft zeigen, stand aber Sekunden vor der
+ *   leeren Haltestelle. Die Kamera fährt dem Fahrzeug entgegen und endet am Ziel des Schwenks
+ *   (Entscheidung des Hauptchats, 23.12.2026). Jeder andere `#schwenk` hat Vorrang.
  * Rolle im Gesamtbild: useBuehne.ts fragt hier, schwenkschicht.ts fährt (kamerafuehrung.ts).
  * Das Prüfwerkzeug pipeline/abenteuer/sichtbarkeit.py rechnet denselben Ausschnitt nach.
  * Abhängigkeiten: gefuehrterweg.ts (Typ der Wege), kameravoraus.ts (Typ Versatz).

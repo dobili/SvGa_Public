@@ -23,7 +23,6 @@ GEPRUEFT: dict[tuple[str, str], str] = {
 
 OFFEN: dict[tuple[str, str], str] = {
     ("cc4Fahrplan", "schwebt"): "3 px über den Pfosten; Katalogsperre endet an der Tafel, viele Karten",
-    ("mf9Absperrbock", "schwebt"): "3 px, Lücke zwischen den Beinen",
     ("st8LoreLaengs", "schwebt"): "3 px, Bild 24 px hoch, Sperre nur bis 16",
     ("cr10SattelzugVorn", "schwebt"): "4 px auf der Stoßstange, Sperre endet an der letzten ganzen Kachel",
     ("fz12SattelzugVorn", "schwebt"): "4 px auf der Stoßstange, Sperre endet an der letzten ganzen Kachel",
@@ -32,7 +31,6 @@ OFFEN: dict[tuple[str, str], str] = {
         "mf12JukeboxAn",
         "schwebt",
     ): "6 px; tiefere Sperre stört im Diner die Zeichentiefe in der Lücke zur Theke (heldtiefe.karten)",
-    ("sa8Gitarrenkoffer", "schwebt"): "12 px im Koffer, der Katalog nennt 16 statt 32 px Höhe",
     ("sc16GelaenderEcke", "schwebt"): "das seitliche Geländer ist in der Mitte nicht gesperrt",
     ("fz11TraktorRechts", "luft"): "leere Ecke über der Motorhaube gesperrt",
     ("pwZelt", "luft"): "leere Ecken neben der Zeltspitze gesperrt",

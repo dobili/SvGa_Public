@@ -3805,9 +3805,10 @@
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
-      "art": "kiste",
-      "zustand": "alt",
+      "art": "kommode",
+      "zustand": "kaputt",
       "stil": "rustikal",
+      "beschreibung": "Zertrümmerte helle Kommode, Platte schief, Türen eingedrückt (bis 23.12.2026 fälschlich als Truhe geführt)",
       "blick": "unten",
       "maske_fein": [
         "........",

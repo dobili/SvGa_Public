@@ -90,18 +90,22 @@ GEPRUEFT: dict[str, str] = {
         "Tagesablauf), nicht Harlan in der Bahnhofshalle."
     ),
     "schwenk:darlene:crossroads-raststaette.eingang": (
-        "Darlene steht rund um die Uhr am Platz hinter der Theke (Tagesablauf 0 bis 0, Dienst ohne Schlaf)."
+        "Echter Fehler, gemeldet am 23.12.2026: Seit Darlene einen Tagesablauf hat, fehlt sie von 12 bis 13 "
+        "und ab 20 Uhr hinter der Theke; wer dann zum ersten Mal kommt, sieht niemanden Kaffee einschenken. "
+        "Eintrag löschen, sobald sie bis zum ersten Betreten dort bleibt."
     ),
     "schwenk:hector:maple-falls-diner.hector_sets_danach": (
-        "Nach Hectors Tischset-Runde (Auftrag F, 5.12.2026): Der Knoten läuft direkt nach der Runde,"
-        " die Hector im Diner stellt; sein Tagesablauf hält ihn ganztags im Diner (ein Block, Dienst)."
+        "Nach Hectors Tischset-Runde (Auftrag F, 5.12.2026): Der Knoten läuft direkt nach "
+        "der Runde, die Hector im Diner stellt, die Uhr steht so lange, seine Pause "
+        "(14 bis 16 Uhr) beginnt also nicht mitten darin."
     ),
     "schwenk:hector:maple-falls-diner.pacht_sets_danach": (
-        "Nach der Runde „Die Pacht“ (Tischsets fürs Plakat, 5.12.2026): Der Knoten läuft direkt nach"
-        " der Runde, die Hector im Diner stellt; sein Tagesablauf hält ihn ganztags im Diner."
+        "Nach der Runde „Die Pacht“ (5.12.2026): Der Knoten läuft direkt nach "
+        "der Runde, die Hector im Diner stellt, die Uhr steht so lange, seine Pause "
+        "(14 bis 16 Uhr) beginnt also nicht mitten darin."
     ),
     "schwenk:hector:maple-falls-diner.pacht_sets_geloest": (
-        "Folgt auf pacht_sets_danach (Die Pacht, 5.12.2026), gleiche Lage: Hector im Diner, ein Block Dienst."
+        "Folgt auf pacht_sets_danach (Die Pacht, 5.12.2026), gleiche Lage: Hector im Diner, ohne Zeitsprung."
     ),
     # Ortstreue der Tätigkeit (13.12.2026, S1): carla_a (Fahrrad vor Junos Haus) erreicht nur die
     # Figur mapleFalls.carla (vor endeAkt1Gesehen), die am Haus neben dem Fahrrad steht. carlaSchule

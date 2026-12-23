@@ -8,6 +8,7 @@
  * Leserfassung zeigt die Aufgabenseite gar nicht (__VEROEFFENTLICHUNG__ in app/App.tsx).
  * Dazu der Schalter „Testknöpfe im Spiel“ (Befund B1 des Autors, 18.12.2026): Gewinnen, Remis,
  * Verlieren und Bestehen, Verfehlen erscheinen im Spiel erst, wenn er hier eingeschaltet ist.
+ * Darunter das Tonprotokoll für die Fehlersuche am iPhone (Tonprotokoll.tsx, 23.12.2026).
  * Rolle im Gesamtbild: Gehört zum Kern der App (klein), nutzt nur die Adresse der Zusatzansicht.
  * Abhängigkeiten: app/navigationsKontext.ts, schnittstelle/modul.ts, autor/autorgeraet.ts, i18n.
  */
@@ -16,6 +17,7 @@ import { setzeTestknoepfe, testknoepfeGewuenscht } from "../../autor/autorgeraet
 import { t } from "../../i18n/sprache";
 import { useNavigation } from "../../app/navigationsKontext";
 import { ANSICHT_ABENTEUER } from "../schnittstelle/modul";
+import { Tonprotokoll } from "./Tonprotokoll";
 
 /** Die Karte; „Spiel öffnen“ führt in die Ansicht des Spiels (Startkarte mit Laden und Spielen). */
 export function AbenteuerAdmin() {
@@ -33,6 +35,7 @@ export function AbenteuerAdmin() {
         {t("abenteuer.admin.knopf")}
       </button>
       <TestknoepfeSchalter />
+      <Tonprotokoll />
     </section>
   );
 }

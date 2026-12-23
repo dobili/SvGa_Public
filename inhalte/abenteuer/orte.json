@@ -1965,6 +1965,7 @@
           "sprite": "figuren/skater-jo.png",
           "dialog": "bullies.zane",
           "gegner": "riverton.bullyZane",
+          "uhr": true,
           "wenn": "ankunftRivertonGesehen",
           "anspricht": "bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt"
         },
@@ -1974,6 +1975,7 @@
           "sprite": "figuren/dante.png",
           "dialog": "bullies.dante",
           "gegner": "riverton.bullyDante",
+          "uhr": true,
           "wenn": "ankunftRivertonGesehen",
           "anspricht": "nicht bullyDanteBesiegt und bullyDanteAngesprochen < 3 und nadelRiverton >= 0"
         },
@@ -1983,6 +1985,7 @@
           "sprite": "figuren/jojo.png",
           "dialog": "bullies.jojo",
           "gegner": "riverton.bullyJojo",
+          "uhr": true,
           "wenn": "ankunftRivertonGesehen",
           "anspricht": "nicht bullyJojoBesiegt und bullyJojoAngesprochen < 3 und nadelRiverton >= 0"
         },
@@ -4198,6 +4201,7 @@
           "sprite": "figuren/bot-nele.png",
           "dialog": "bullies.rae",
           "gegner": "siliconBay.bullyRae",
+          "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
           "anspricht": "bullyRaeAngesprochen < 2 und nicht bullyRaeGespielt"
         },
@@ -4207,6 +4211,7 @@
           "sprite": "figuren/mika.png",
           "dialog": "bullies.mika",
           "gegner": "siliconBay.bullyMika",
+          "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
           "anspricht": "nicht bullyMikaBesiegt und bullyMikaAngesprochen < 3 und nadelSiliconBay >= 0"
         },
@@ -4216,6 +4221,7 @@
           "sprite": "figuren/brick.png",
           "dialog": "bullies.brick",
           "gegner": "siliconBay.bullyBrick",
+          "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
           "anspricht": "nicht bullyBrickBesiegt und bullyBrickAngesprochen < 3 und nadelSiliconBay >= 0"
         }

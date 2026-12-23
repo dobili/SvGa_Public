@@ -7,14 +7,14 @@ werden Hintergrund und Möbel umgefärbt; dieselben Regeln stehen in der App
 
 Regeln: Gras gilbt leicht (``herbstgras``, 30 % zum Stroh wie ``fahlfarbe``); grünes Laub wird nach seiner
 Helligkeit dunkelrot, orange oder gelb, der dunkle Rand tiefes Rotbraun (``herbstlaub``); bei Laubbäumen
-nur die Krone (Kronenmaske wie ``kahlbaum``), in der Krone zählt auch Blaugrün, der Schatten am Boden gilbt
+nur die Krone (Kronenmaske aus ``baumkrone``), in der Krone zählt auch Blaugrün, der Schatten am Boden gilbt
 wie das Gras (``herbstbaum``); Büsche halb so stark (``herbstbusch``). Nadelbäume, Häuser, Blumen, Wasser
 bleiben. Aufruf über ``winter.faerbe`` und ``winter.winterlich`` mit der Jahreszeit ``herbst``.
 """
 
 import colorsys
 
-from pipeline.abenteuer.kahlbaum import _krone
+from pipeline.abenteuer.baumkrone import _krone
 from pipeline.abenteuer.winter import FAHL_STROH, GRUEN, GRUEN_SAETTIGUNG, RAND_HELLIGKEIT, VOLL, _runde
 
 # Herbst (Epilog in Maple Falls): Gras mit einem Stich Stroh, Laub nach Helligkeit rot, orange, gelb.
@@ -68,9 +68,9 @@ def herbstbusch(r: int, g: int, b: int) -> tuple[int, int, int]:
 
 
 def herbstbaum(breite: int, hoehe: int, pixel: list) -> list:
-    """Laubbaum im Herbst: die Krone (Kronenmaske wie ``kahlbaum``) wird bunt, der Schatten am Boden
+    """Laubbaum im Herbst: die Krone (Kronenmaske aus ``baumkrone``) wird bunt, der Schatten am Boden
     darunter gilbt nur wie das Gras. Ohne erkennbare Krone wird alles Grün bunt."""
-    maske = _krone(breite, hoehe, pixel)[0] or [True] * len(pixel)
+    maske = _krone(breite, hoehe, pixel) or [True] * len(pixel)
     return [
         p if not p[3] else (*(herbstlaub(*p[:3], HERBST_KRONE_BIS) if krone else herbstgras(*p[:3])), p[3])
         for p, krone in zip(pixel, maske, strict=True)
@@ -81,7 +81,7 @@ def herbstlich(wie: str, pixel: list, breite: int = 0, hoehe: int = 0) -> list:
     """Ein Möbelbild im Herbst nach seiner ``sorte`` (Laubbaum, Busch, Pflanze; der Rest bleibt)."""
     if wie == "laubbaum" and breite and hoehe:
         return herbstbaum(breite, hoehe, pixel)
-    regel = {"laubbaum": herbstlaub, "busch": herbstbusch, "pflanze": herbstgras}.get(wie)
+    regel = {"laubbaum": herbstlaub, "busch": herbstbusch, "pflanze": herbstgras, "kahl": herbstgras}.get(wie)
     if regel is None:
         return list(pixel)
     return [(*regel(*p[:3]), p[3]) if p[3] else p for p in pixel]

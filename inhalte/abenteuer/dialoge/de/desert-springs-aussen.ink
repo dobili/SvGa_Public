@@ -59,13 +59,22 @@ VAR abschiedGesehen = false
 VAR spruchkarteErklaert = false
 VAR tageszeit = "tag"
 VAR amplatz = true
+VAR reisenZuDritt = false
+// Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
+VAR mamaHeimgefahren = false
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
 === ankunft_zu_fuss ===
 {ankunftDesertSpringsGesehen:
     Der Pfad aus dem Canyon endet an der Hauptstraße von Desert Springs. #sprecher:erzaehler
-    {mamaHier() and not wuesteWiedersehenErzaehlt:
+    // Rückkehr nach der Heimfahrt (23.12.2026): Mama stand wieder hier, ohne dass jemand sagte, wie sie herkam.
+    {
+    - mamaHier() and not reisenZuDritt and mamaHeimgefahren:
+        ~ mamaHeimgefahren = false
+        ~ wuesteWiedersehenErzaehlt = true
+        Mama ist schon da{junoHier(): und Juno auch}. „Der Fernbus war schneller als du.“ #sprecher:erzaehler
+    - mamaHier() and not reisenZuDritt and not wuesteWiedersehenErzaehlt:
         ~ wuesteWiedersehenErzaehlt = true
         {junoHier():Juno und Mama kommen|Mama kommt} dir schon entgegen. #sprecher:erzaehler
     }
@@ -100,7 +109,7 @@ Ambrose schweigt. Das Schild sagt alles. #sprecher:erzaehler #schwenk:held #geis
 
 === canyon ===
 Der Pfad führt zurück in den Canyon, zum Felsbogen. #sprecher:erzaehler
-{mamaHier() and not wuesteBleibenErzaehlt:
+{mamaHier() and not reisenZuDritt and not wuesteBleibenErzaehlt:
     ~ wuesteBleibenErzaehlt = true
     {junoHier():Juno und Mama bleiben|Mama bleibt} in Desert Springs und {junoHier():winken|winkt} dir nach. #sprecher:erzaehler
 }
@@ -293,10 +302,10 @@ Schwarz am Zug. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-Am Fahrplan: Morgenzug nach Port Delacroix und Maple Falls. Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
+Am Fahrplan: Morgenzug nach Port Delacroix und Cedar Creek. Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
-    {brueckeFruehlingGesehen:Mama schüttelt lächelnd den Kopf. „Dot wartet am Ende der Hauptstraße. Zum Highway, nicht zum Zug.“|Mama schüttelt den Kopf. „Nach Hause nehmen wir den Fernbus, am Ende der Hauptstraße. Der Zug hier fährt nur nach Port Delacroix und Maple Falls.“} #sprecher:erzaehler
+    {brueckeFruehlingGesehen:Mama schüttelt lächelnd den Kopf. „Dot wartet am Ende der Hauptstraße. Zum Highway, nicht zum Zug.“|Mama schüttelt den Kopf. „Nach Hause nehmen wir den Fernbus, am Ende der Hauptstraße. Der Zug hier fährt nur nach Port Delacroix und Cedar Creek.“} #sprecher:erzaehler
 }
 + [„Nach Port Delacroix.“]
     // Hauptchat 11.12.2026: Mama ist erst ab endeAkt3 in Desert Springs (Begleiterin hier, nicht in Port Delacroix
@@ -317,22 +326,30 @@ Am Fahrplan: Morgenzug nach Port Delacroix und Maple Falls. Der Zug fährt gleic
     - else:
         Am Abend fährt der Zug in Port Delacroix ein. #sprecher:erzaehler #uhr:abend
     }
+    ~ reisenZuDritt = false
     ~ reise("portDelacroix.aussen", "wuestenzug")
     -> END
 + [„Nach Hause, nach Maple Falls.“]
+    // Entscheidung des Autors (22.12.2026): Wer in Desert Springs mitgeht, fährt mit nach Hause und geht dort
+    // an seinen Platz; vorher blieb Mama laut Text hier und stand bei der Ankunft im Wohnzimmer.
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
-        {brueckeFruehlingGesehen:Mama bleibt bei Dot. „Ruf an, wenn du angekommen bist. Wir warten hier auf dich.“|Mama bleibt hier. „Ich komme mit dem Fernbus nach, das Zimmer ist bezahlt. Ruf an, wenn du angekommen bist.“} #sprecher:erzaehler
+        {brueckeFruehlingGesehen:Mama sieht noch einmal zum Highway hinüber. „Na gut. Erst nach Hause. Dot kann ein paar Tage warten.“|Mama überlegt kurz. „Na gut, dann eben der Zug. Das Zimmer sage ich ab.“} #sprecher:erzaehler
     }
-    // Nach dem Aufbruch fahren beide mit und gehen zu Hause an ihren Platz (22.12.2026): „Wir warten hier“
-    // stimmte nicht, Mama stand bei der Ankunft im Wohnzimmer (begleitluecke-reise.cjs).
     {
-    - highwayAufbruchGesehen and mamaHier():
+    - mamaHier() and junoHier():
         Ihr steigt ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held,mutter,juno
+    - mamaHier():
+        Ihr steigt ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held,mutter
     - else:
         Du steigst ein. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
     }
     Der Zug rollt aus dem kleinen Bahnhof. Die Wüste wird hinter dir kleiner, bis wieder Wälder kommen. #sprecher:erzaehler #szenenbild:zugWueste
-    Erst am nächsten Morgen hält er in Maple Falls. #sprecher:erzaehler #uhr:morgen
+    Erst am nächsten Morgen hält er in Cedar Creek, am Ende der Strecke. #sprecher:erzaehler #uhr:morgen
+    Von dort fährt der Bus nach Maple Falls. #sprecher:erzaehler #szenenbild:busfahrtZedern
+    {mamaHier():
+        ~ mamaHeimgefahren = true
+        In Maple Falls geht Mama schon mal aufschließen.{highwayAufbruchGesehen: Juno rennt hinüber zum Haus mit dem roten Dach.} #sprecher:erzaehler
+    }
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [„Noch nicht.“]

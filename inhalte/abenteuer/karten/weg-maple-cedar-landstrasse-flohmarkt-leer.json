@@ -11440,7 +11440,7 @@
      "name": "hundefuehrer",
      "type": "statist",
      "x": 1152,
-     "y": 288,
+     "y": 304,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11449,12 +11449,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "68,18"
+       "value": "68,19"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "76,18"
+       "value": "76,19"
       },
       {
        "name": "tun",

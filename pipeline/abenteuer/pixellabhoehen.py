@@ -146,6 +146,14 @@ def messe(privat: Path) -> list[dict]:
     return zeilen
 
 
+def neue_tabelle(alt: dict, faktoren: dict[str, float]) -> dict:
+    """Die Tabelle mit neuen Höhenfaktoren; alle Felder anderer Werkzeuge bleiben.
+
+    Warum: ``zustaende`` (zustandshoehen.py) und ``rad`` (radhoehen.py) stehen in derselben Datei; ``rad``
+    ging beim Schreiben verloren, der Held wäre auf dem Rad wieder gewachsen (gefunden 22.12.2026)."""
+    return {**alt, "ziele": ZIELHOEHE, "hoechstens": HOECHSTENS, "faktoren": faktoren}
+
+
 def main() -> None:
     """Misst alle Figuren, druckt die Tabelle und schreibt figurhoehen.json."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -155,11 +163,8 @@ def main() -> None:
     for z in zeilen:
         print(f"{z['name']:22} {z['gruppe']:9} {z['hoehe']:3}  {z['faktor'] or ''}")
     faktoren = {z["name"]: z["faktor"] for z in zeilen if z["faktor"]}
-    daten = {"ziele": ZIELHOEHE, "hoechstens": HOECHSTENS, "faktoren": faktoren}
-    # Die Faktoren der Zustandsbilder (zustandshoehen.py, Befund B14) bleiben erhalten.
     alt = json.loads(TABELLE.read_text(encoding="utf-8")) if TABELLE.exists() else {}
-    if "zustaende" in alt:
-        daten["zustaende"] = alt["zustaende"]
+    daten = neue_tabelle(alt, faktoren)
     TABELLE.write_text(json.dumps(daten, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(zeilen)} Figuren gemessen, {len(faktoren)} mit Faktor → {TABELLE}")
 

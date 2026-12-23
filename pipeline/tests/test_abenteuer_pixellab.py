@@ -177,3 +177,13 @@ def test_sichtbare_hoehe_hohe_leinwand_und_koch_ohne_faktor(tmp_path):
     assert "schiffskoch" in T.OHNE_FAKTOR
     zeile = H.messe(tmp_path)[0]
     assert (zeile["hoehe"], zeile["faktor"]) == (38, None)
+
+
+def test_hoehentabelle_behaelt_felder_anderer_werkzeuge():
+    """Neue Höhenfaktoren löschen weder die Radmaßstäbe noch die Zustandshöhen (22.12.2026)."""
+    from pipeline.abenteuer.pixellabhoehen import neue_tabelle
+
+    alt = {"faktoren": {"abe": 0.9}, "zustaende": {"abe": 1}, "rad": {"held-0": {}}}
+    neu = neue_tabelle(alt, {"zane": 0.917})
+    assert neu["faktoren"] == {"zane": 0.917}
+    assert neu["rad"] == {"held-0": {}} and neu["zustaende"] == {"abe": 1}

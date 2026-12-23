@@ -306,6 +306,22 @@ function spieleAb(welt, st, s, datei, knoten) {
 
 // ---------------------------------------------------------------- Folgen eines Dialogs
 
+/**
+ * Fahrten, die es erst nach dem ersten Besuch gibt (Fund 23.12.2026): Der Zug von Cedar Creek nach
+ * Riverton übersprang im neuen Spiel den Fußweg, weil niemand seine Bedingung las.
+ */
+const ERST_NACH_BESUCH = [
+  { von: "cedarCreek.aussen", nach: "riverton.aussen", erst: "ankunftRivertonGesehen" },
+];
+
+/** Meldet eine Fahrt, die der Stand noch nicht erlauben darf; jede Meldung macht den Lauf rot. */
+function pruefeFahrt(st, reise) {
+  const zuFrueh = ERST_NACH_BESUCH.some(
+    (f) => f.von === st.karte && f.nach === reise.karte && !st.vars[f.erst],
+  );
+  if (zuFrueh) st.meldungen.add(`Fahrt zu früh: ${st.karte} → ${reise.karte}`);
+}
+
 /** Folgen nach dem Dialog wie beiDialogende: Laden, Reise, Übergang, Runde, Partie, Abspann. */
 function wendeFolgenAn(welt, st, f, uebergang, reiseErlaubt, tiefe = 0) {
   // Nach dem Neuladen ist der Dialog weg: kein Übergang, keine Partie, kein Laden.
@@ -320,6 +336,7 @@ function wendeFolgenAn(welt, st, f, uebergang, reiseErlaubt, tiefe = 0) {
       if (w.art === "gegenstand") st.besitz.add(w.kennung);
   let ziel = f.reise && reiseErlaubt(f.reise.karte) ? f.reise : null;
   if (f.reise && !ziel) storniere(st, f.fahrten);
+  if (ziel) pruefeFahrt(st, ziel);
   if (uebergang && gilt(st, uebergang.wenn)) ziel = uebergang.ziel;
   const ergebnis = spieleFolge(welt, st, f);
   if (ziel) betrete(welt, st, ziel.karte);

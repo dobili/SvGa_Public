@@ -703,6 +703,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "brett": "ahorn",
@@ -998,6 +1002,13 @@
           "art": "start"
         },
         {
+          "name": "zugRiverton",
+          "karte": "cedarCreek.aussen",
+          "art": "dialog",
+          "dialog": "cedar-creek-aussen.zug_riverton",
+          "wenn": "ankunftRivertonGesehen"
+        },
+        {
           "name": "bibliothekTuer",
           "art": "uebergang",
           "ziel": {
@@ -1242,6 +1253,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegMapleCedar.name",
@@ -1516,6 +1531,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegCedarRiverton.name",
@@ -1683,6 +1702,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "brett": "steintisch",
@@ -1723,6 +1746,9 @@
           "zustaende": {
             "rivertonMontagGesehen": "karten/riverton-pavillon-montag.json",
             "slickAbschiedGesehen": "karten/riverton-pavillon-perfect-move.json"
+          },
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter"
           }
         },
         {
@@ -1939,9 +1965,10 @@
         {
           "kennung": "riverton.zane",
           "name": "figur.zane.name",
-          "sprite": "figuren/skater-jo.png",
+          "sprite": "figuren/zane.png",
           "dialog": "bullies.zane",
           "gegner": "riverton.bullyZane",
+          "uhr": true,
           "wenn": "ankunftRivertonGesehen",
           "anspricht": "bullyZaneAngesprochen < 2 und nicht bullyZaneGespielt"
         },
@@ -1951,6 +1978,7 @@
           "sprite": "figuren/dante.png",
           "dialog": "bullies.dante",
           "gegner": "riverton.bullyDante",
+          "uhr": true,
           "wenn": "ankunftRivertonGesehen",
           "anspricht": "nicht bullyDanteBesiegt und bullyDanteAngesprochen < 3 und nadelRiverton >= 0"
         },
@@ -1960,13 +1988,14 @@
           "sprite": "figuren/jojo.png",
           "dialog": "bullies.jojo",
           "gegner": "riverton.bullyJojo",
+          "uhr": true,
           "wenn": "ankunftRivertonGesehen",
           "anspricht": "nicht bullyJojoBesiegt und bullyJojoAngesprochen < 3 und nadelRiverton >= 0"
         },
         {
           "kennung": "riverton.ruben",
           "name": "figur.ruben.name",
-          "sprite": "figuren/kapitaen.png",
+          "sprite": "figuren/ruben.png",
           "dialog": "riverton-aussen.ruben_anleger",
           "wenn": "lastkahnFrei"
         }
@@ -2230,6 +2259,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegRivertonIronwood.name",
@@ -2514,7 +2547,7 @@
         {
           "kennung": "lockport.ruben",
           "name": "figur.ruben.name",
-          "sprite": "figuren/kapitaen.png",
+          "sprite": "figuren/ruben.png",
           "dialog": "lockport-aussen.kai"
         },
         {
@@ -2710,6 +2743,16 @@
           "art": "gegenstand",
           "dialog": "ansehen-dinge.schachbrett"
         }
+      ],
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        }
       ]
     },
     {
@@ -2718,6 +2761,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "brett": "stahl",
@@ -2989,7 +3036,7 @@
         {
           "kennung": "ironwood.ruben",
           "name": "figur.ruben.name",
-          "sprite": "figuren/kapitaen.png",
+          "sprite": "figuren/ruben.png",
           "dialog": "ironwood-aussen.anleger",
           "wenn": "lastkahnFrei"
         }
@@ -3476,6 +3523,16 @@
           "art": "dialog",
           "dialog": "sternwarte.antennenmast"
         }
+      ],
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        }
       ]
     },
     {
@@ -3590,7 +3647,7 @@
         {
           "kennung": "erinnerungLondon.kieseritzky",
           "name": "figur.kieseritzky.name",
-          "sprite": "figuren/statist.london-herr.png",
+          "sprite": "figuren/kieseritzky.png",
           "dialog": "erinnerung-london.kieseritzky",
           "wenn": "nicht londonTelegrafGesehen"
         }
@@ -3644,6 +3701,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "name": "ort.wegIronwoodSilicon.name",
@@ -3914,6 +3975,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "brett": "glas",
@@ -4136,9 +4201,10 @@
         {
           "kennung": "siliconBay.rae",
           "name": "figur.rae.name",
-          "sprite": "figuren/bot-nele.png",
+          "sprite": "figuren/rae.png",
           "dialog": "bullies.rae",
           "gegner": "siliconBay.bullyRae",
+          "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
           "anspricht": "bullyRaeAngesprochen < 2 und nicht bullyRaeGespielt"
         },
@@ -4148,6 +4214,7 @@
           "sprite": "figuren/mika.png",
           "dialog": "bullies.mika",
           "gegner": "siliconBay.bullyMika",
+          "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
           "anspricht": "nicht bullyMikaBesiegt und bullyMikaAngesprochen < 3 und nadelSiliconBay >= 0"
         },
@@ -4157,6 +4224,7 @@
           "sprite": "figuren/brick.png",
           "dialog": "bullies.brick",
           "gegner": "siliconBay.bullyBrick",
+          "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
           "anspricht": "nicht bullyBrickBesiegt und bullyBrickAngesprochen < 3 und nadelSiliconBay >= 0"
         }
@@ -4618,8 +4686,12 @@
       "kennung": "wegSiliconDelacroix",
       "begleiter": [
         {
+          "name": "juno",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
           "name": "mutter",
-          "wenn": "nicht ankunftPortDelacroixGesehen"
+          "wenn": "(nicht ankunftPortDelacroixGesehen und nicht mamaVorausDelacroix) oder (reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen)"
         }
       ],
       "name": "ort.wegSiliconDelacroix.name",
@@ -4819,8 +4891,12 @@
       "kennung": "portDelacroix",
       "begleiter": [
         {
+          "name": "juno",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
           "name": "mutter",
-          "wenn": "nicht ankunftPortDelacroixGesehen"
+          "wenn": "nicht ankunftPortDelacroixGesehen oder (reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen)"
         }
       ],
       "brett": "treibholz",
@@ -4919,7 +4995,7 @@
         {
           "kennung": "portDelacroix.notzeltjunge",
           "name": "figur.notzeltjunge.name",
-          "sprite": "figuren/zeitungsjunge.png",
+          "sprite": "figuren/notzeltjunge.png",
           "dialog": "port-delacroix-turnhalle.notzeltjunge",
           "gegner": "portDelacroix.notzeltjunge",
           "wenn": "bretterGesammelt >= 4 und nicht portDelacroixSimultanBestanden"
@@ -5481,6 +5557,16 @@
           "karte": "wegDelacroixDesert.wartesaal",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.schalter"
+        }
+      ],
+      "begleiter": [
+        {
+          "name": "juno",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ]
     },
@@ -8812,7 +8898,7 @@
         {
           "kennung": "capitalArena.kip",
           "name": "figur.kip.name",
-          "sprite": "figuren/bot-luis.png",
+          "sprite": "figuren/kip.png",
           "dialog": "bullies.kip",
           "gegner": "capitalArena.bullyKip",
           "wenn": "arenaGesehen und nicht finaleBesprochen",
@@ -9240,6 +9326,10 @@
         {
           "name": "juno",
           "wenn": "endeAkt1Gesehen und nicht arenaGesehen und nicht abschiedGesehen und (nicht junoHeimGesehen oder highwayAufbruchGesehen oder ankunftSummitGesehen)"
+        },
+        {
+          "name": "mutter",
+          "wenn": "reisenZuDritt und nicht arenaGesehen und nicht abschiedGesehen"
         }
       ],
       "brett": "scheune",

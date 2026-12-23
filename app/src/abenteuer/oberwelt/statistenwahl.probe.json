@@ -6,7 +6,7 @@
       "statisten": [
         {
           "name": "kindA",
-          "x": 32,
+          "x": 37,
           "y": 40,
           "tun": "rennt zwischen den Fahnenmasten herum",
           "bild": "statist-02",
@@ -16,7 +16,7 @@
         },
         {
           "name": "kindB",
-          "x": 44,
+          "x": 35,
           "y": 41,
           "tun": "rennt hinter kindA her, zwischen den Fahnenmasten",
           "bild": "statist-05",
@@ -26,7 +26,7 @@
         },
         {
           "name": "fans",
-          "x": 20,
+          "x": 12,
           "y": 45,
           "tun": "laufen mit Schals zur Halle",
           "bild": null,
@@ -174,27 +174,27 @@
           "x": 4,
           "y": 8,
           "tun": "sitzt am mittleren Tisch und spielt Schach",
-          "bild": null,
+          "bild": "anderssen",
           "rolle": "london",
           "sitzt": true,
-          "erwartet": "statist.london-dame"
+          "erwartet": "anderssen"
         },
         {
           "name": "gaeste",
           "x": 5,
           "y": 10,
           "tun": "schauen zu",
-          "bild": null,
+          "bild": "statist.london-kutscher",
           "rolle": "london",
           "sitzt": false,
-          "erwartet": "statist.hist"
+          "erwartet": "statist.london-kutscher"
         },
         {
           "name": "zuschauer",
           "x": 4,
           "y": 7,
           "tun": "beugt sich über das Brett",
-          "bild": null,
+          "bild": "statist.hist",
           "rolle": "london",
           "sitzt": false,
           "erwartet": "statist.hist"
@@ -224,10 +224,10 @@
           "x": 8,
           "y": 10,
           "tun": "sitzt am Ecktisch und grübelt über einer Stellung",
-          "bild": null,
+          "bild": "statist.london-dame",
           "rolle": "london",
           "sitzt": true,
-          "erwartet": "statist.london-herr"
+          "erwartet": "statist.london-dame"
         }
       ]
     },
@@ -676,8 +676,8 @@
         },
         {
           "name": "postbotin",
-          "x": 45,
-          "y": 8,
+          "x": 40,
+          "y": 10,
           "tun": "fährt mit dem Rad die Post aus",
           "bild": null,
           "rolle": null,
@@ -917,7 +917,7 @@
         {
           "name": "betreuerin",
           "x": 20,
-          "y": 90,
+          "y": 89,
           "tun": "zählt Westen in einem Wäschekorb",
           "bild": null,
           "rolle": null,

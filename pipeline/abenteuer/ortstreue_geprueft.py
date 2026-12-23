@@ -59,7 +59,6 @@ GEPRUEFT: dict[str, str] = {
         "Die Zeile beschreibt nur Kip und die beiden anderen, keinen Ort."
     ),
     "einstieg:brick:bullies.brick_wieder": _ORTSNEUTRAL,
-    "einstieg:mika:bullies.mika_wieder": _ORTSNEUTRAL,
     "einstieg:rae:bullies.rae_nach_sieg_bully": _ORTSNEUTRAL,
     "schwenk:sam:maple-falls-clubraum.sam_partie_danach": (
         "Rückmeldung direkt nach der Partie gegen Sam (14.12.2026): Die Partie beginnt nur am Platz "
@@ -108,7 +107,7 @@ GEPRUEFT: dict[str, str] = {
     "schwenk:hector:maple-falls-diner.pacht_sets_geloest": (
         "Folgt auf pacht_sets_danach (Die Pacht, 5.12.2026), gleiche Lage: Hector im Diner, ein Block Dienst."
     ),
-    # Ortstreue der Tätigkeit (13.12.2026, S1): carla_a (Fahrrad vor dem gelben Haus) erreicht nur die
+    # Ortstreue der Tätigkeit (13.12.2026, S1): carla_a (Fahrrad vor Junos Haus) erreicht nur die
     # Figur mapleFalls.carla (vor endeAkt1Gesehen), die am Haus neben dem Fahrrad steht. carlaSchule
     # (endeAkt1Gesehen) und carlaClub (nadelIronwood > 0) führt der Einstieg carla zu carla_c/carla_d.
     "taetigkeit:carlaSchule:maple-falls-aussen.carla_a": (

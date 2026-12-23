@@ -84,6 +84,9 @@ VAR saeckeBriefe = false
 VAR briefKetteringZugestellt = false
 // Aus maple-falls-park.ink (Abschrift des Briefs von A. W.); hier nur gelesen (ende_akt1, Wahl „Die Fernpartie“).
 VAR abernathyBrief = false
+VAR reisenZuDritt = false
+// Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
+VAR mamaHeimgefahren = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -543,6 +546,17 @@ Only when {rv_er} looks back at the tablet do you hear Ambrose again. #sprecher:
 === function junoDabei() ===
 ~ return begleiter == "juno" or (endeAkt1Gesehen and not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen))
 
+// Bahnsteig (Hauptchat, 22.12.2026): Von Riverton fährt der Zug hierher, jetzt auch zurück, sobald
+// man einmal dort war (orte.json zugRiverton); der erste Weg bleibt zu Fuß. Der Text behauptet keinen Zug im Bild.
+=== zug_riverton ===
+On the timetable: Cedar Creek to Riverton. The next train will be here in a moment. #sprecher:erzaehler
+* [Take the train to Riverton]
+    {junoDabei():The two of you get|You get} on, and the train jolts into motion. Outside, cedars, the embankment and fields go by. #sprecher:erzaehler #szenenbild:zugRegen
+    ~ reise("riverton.aussen", "bahnhof")
+    -> END
+* [Stay a while]
+    -> END
+
 === bus_zurueck ===
 {
 - not ankunftCedarCreekGesehen: -> ankunft
@@ -576,11 +590,16 @@ Only when {rv_er} looks back at the tablet do you hear Ambrose again. #sprecher:
     }
     {
     - junoDabei():
-        You both get on. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,juno,kettering
+        You both get on. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,juno,mutter,kettering
     - else:
         You get on. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,kettering
     }
     The bus rolls along the country road. Behind you the cedars grow smaller. #sprecher:erzaehler #szenenbild:busfahrtZedern
+    {reisenZuDritt:
+        ~ reisenZuDritt = false
+        ~ mamaHeimgefahren = true
+        In Maple Falls Mama goes ahead to unlock the door, and Juno runs over to the house with the red roof. #sprecher:erzaehler
+    }
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Talk to the bus driver]

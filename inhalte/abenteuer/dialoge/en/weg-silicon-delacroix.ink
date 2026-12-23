@@ -63,6 +63,8 @@ VAR versoehnungGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+// Mama ist am Deich an Land gegangen, {held} fuhr zurück (Entscheidung des Autors, 22.12.2026).
+VAR mamaVorausDelacroix = false
 // Spieltest Akt 3 (Bündel C): Mama ist vor dir an Bord gegangen; ohne diesen Eingang stand sie
 // plötzlich neben dir, ohne dass jemand sie erwähnt. Eingang der Karte, wenn noch nicht gesehen.
 === an_bord ===
@@ -89,8 +91,8 @@ In the galley a man in a chef's hat is stirring a pot. A board sits on the count
 Ruiz, ship's cook. Two days to Port Delacroix, and nobody on board will play with me. #sprecher:schiffskoch #stimmung:laechelt
 // Lektorat 20.11.2026: Nach der Ankunft bleibt Mama im Notzelt; auf späteren Fahrten ist sie nicht an Bord.
 // Spieltest Akt 3 (Fund 158): Mama setzt sich dazu und bleibt sichtbar, statt zum Kaffee zu gehen.
-{not ankunftPortDelacroixGesehen: Mom leans against the counter next to you. #sprecher:erzaehler}
-{not ankunftPortDelacroixGesehen: Go ahead and play. I'll watch. #sprecher:mutter #stimmung:laechelt}
+{mamaAnBord(): Mom leans against the counter next to you. #sprecher:erzaehler}
+{mamaAnBord(): Go ahead and play. I'll watch. #sprecher:mutter #stimmung:laechelt}
 -> ruiz_angebot
 
 === ruiz_angebot ===
@@ -275,6 +277,10 @@ First we dock at the levee. Whoever stays aboard rides back with me as soon as w
 {
 - kuesteInSicht:
     At the levee the containers are unloaded. Helpers in rubber boots carry sandbags up the embankment; you stay on board. #sprecher:erzaehler #uhr:abend
+    {mamaAnBord():
+        ~ mamaVorausDelacroix = true
+        Mama picks up her bag and goes ashore with them. “They need me over at the levee. Come after me when you're ready.” #sprecher:erzaehler
+    }
 }
 At night the Gulf Star casts off again. #sprecher:erzaehler #uhr:nacht
 Two days later the glass towers of Silicon Bay rise out of the haze. #sprecher:erzaehler #uhr:morgen+2
@@ -310,7 +316,7 @@ On the aft deck stand containers marked “Flood Relief”. One is open: sandbag
 }
 ~ angesehenDelfin = true
 Beside the ship a dolphin leaps, gray and gleaming, and is gone again. #sprecher:erzaehler #klang:delfin
-{not ankunftPortDelacroixGesehen: Mama cries out like a child. #sprecher:erzaehler}
+{mamaAnBord(): Mama cries out like a child. #sprecher:erzaehler}
 {bugGesehen and (not abschiedGesehen and not ambroseSchweigt()):
     You turn around to Ambrose. He didn't see it. #sprecher:erzaehler #geist:ambrose
     He is looking ahead, at the coast. #sprecher:erzaehler
@@ -429,3 +435,7 @@ Have another look at the three slips. The board's nailed down; it'll wait. #spre
     The galley's closed. The soup simmers overnight. #sprecher:schiffskoch #stimmung:laechelt
 }
 -> END
+
+// Fährt Mama auf der Gulf Star mit (orte.json wegSiliconDelacroix.begleiter)?
+=== function mamaAnBord() ===
+~ return not ankunftPortDelacroixGesehen and not mamaVorausDelacroix

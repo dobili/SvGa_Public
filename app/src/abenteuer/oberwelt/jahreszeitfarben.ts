@@ -3,8 +3,8 @@
  *
  * Warum: Die gekauften Bilder zeigen Sommer. Karten mit der Eigenschaft `jahreszeit` zeigen Winter:
  * - `winter` (Norden und Berge): Schneekappen auf Bäumen und Büschen, Schnee auf Dächern (winter.ts).
- * - `winter_mild` (Süden): Laubbäume kahl (kahlbaum.ts), Büsche und Hecken gedämpft, Schilf und
- *   Strandgras fahl; Nadelbäume und Häuser bleiben.
+ * - `winter_mild` (Süden): Laubbäume sind kahl gezeichnet (Katalogfeld `kahl`), Büsche und Hecken
+ *   gedämpft, Schilf und Strandgras fahl; Nadelbäume und Häuser bleiben.
  * - `herbst` (Epilog in Maple Falls ab `epilogHerbst`, 8.12.2026): grünes Laub der Laubbäume nach
  *   seiner Helligkeit dunkelrot, orange oder gelb, Büsche halb so stark, Schilf und Gras gilben leicht;
  *   Nadelbäume, Häuser und Blumen bleiben, kein Schnee.
@@ -15,7 +15,7 @@
  * Möbel; die Jahreszeit kommt aus der Karteneigenschaft `jahreszeit` (kartenbau schreibt sie).
  */
 import type Phaser from "phaser";
-import { kahl, kronenmaske } from "./kahlbaum";
+import { kronenmaske } from "./baumkrone";
 import type { Teilchenart } from "./teilchen";
 import { toeneWasserDaten, wassertonDer } from "./wasserpalette";
 import {
@@ -25,15 +25,17 @@ import {
   HECKE_STRECKUNG,
   hls,
   laub,
+  schneeton,
   winterfarbe,
   winterlaub,
 } from "./winter";
+import { umrissBewahrt, type Winterangaben } from "./winterumriss";
 
 /** Die Jahreszeiten einer Karte (ohne Eigenschaft: wie die Bilder der Pakete). */
 export type Jahreszeit = "winter" | "winter_mild" | "herbst";
 
 /** Wie ein Möbel umgefärbt wird. */
-export type Sorte = "laubbaum" | "nadelbaum" | "busch" | "pflanze" | "haus" | "sonst";
+export type Sorte = "laubbaum" | "nadelbaum" | "busch" | "pflanze" | "kahl" | "haus" | "sonst";
 
 const KANAELE = 4;
 const GRUEN = [0.17, 0.45] as const;
@@ -45,7 +47,9 @@ const FAHL_STROH = [
   [0.72, 0],
 ] as const;
 const HECKE = /hecke|busch/i;
-const NADEL = /nadel|kiefer|tanne|zeder|zypresse|pinie|kegelbaum|mammut/i;
+/** Gezeichnete Grashänge (Art „boden“) färben sich wie das Gras um sie (winter.py, HANG). */
+const HANG = /boeschung/i;
+const NADEL = /nadel|kiefer|tanne|zeder|fichte|zypresse|pinie|kegelbaum|mammut/i;
 
 /**
  * Winter ohne Schnee: Grün wird fahl (zum Grau mit einem Stich Stroh), alles andere bleibt.
@@ -140,11 +144,14 @@ function herbstbaum(d: Uint8ClampedArray, breite: number, hoehe: number, fein: n
   }
 }
 
-/** Die Sorte nach Katalogart und Name. Beispiel: („pw7Tanne“, baum) → nadelbaum. */
+/**
+ * Die Sorte nach Katalogart und Name. Beispiel: („pw7Tanne“, baum) → nadelbaum;
+ * („wc9BoeschungNord“, boden) → pflanze (der Grashang wird fahl wie das Gras um ihn).
+ */
 export function sorte(name: string, art: string | undefined): Sorte {
   if (art === "baum") return NADEL.test(name) ? "nadelbaum" : "laubbaum";
   if (art === "busch" || art === "hecke" || HECKE.test(name)) return "busch";
-  if (art === "pflanze") return "pflanze";
+  if (art === "pflanze" || HANG.test(name)) return "pflanze";
   return art === "gebaeude" || art === "haus" ? "haus" : "sonst";
 }
 
@@ -160,11 +167,52 @@ function jedesPixel(
   }
 }
 
+/** Farbton bis zum blaugrünen Schatten im Rasenfleck kahler Bäume; Rinde liegt außerhalb. */
+const RASENFLECK = [0.17, 0.55] as const;
+const RASENFLECK_SAETTIGUNG = 0.15;
+/** Helligkeit, unter der ein Pixel zwischen Fleck und Luft zum Umriss zählt (63, 63, 75). */
+const FLECKRAND_DUNKEL = 0.35;
+
+/**
+ * Ein kahl gezeichneter Laubbaum im Schnee: Der Rasenfleck am Stamm wird Schnee, das Holz winterlich.
+ * Warum (23.12.2026, Riverton): Der grüne Fleck unter dem Stamm blieb im Schnee als Wintergrün stehen.
+ * Auch sein dunkler Umriss wird Schnee, sonst bliebe ein Ring. Wie `kahlschnee` in pipeline/abenteuer/schneeflaechen.py.
+ * Beispiel: Fleck (56, 140, 80) → Schnee; Rinde (130, 105, 90) bleibt braungrau.
+ */
+function kahlschnee(d: Uint8ClampedArray, breite: number, hoehe: number): void {
+  const deckt = (n: number) => (d[n * KANAELE + 3] ?? 0) > 0;
+  const farbe = (n: number) =>
+    [d[n * KANAELE] ?? 0, d[n * KANAELE + 1] ?? 0, d[n * KANAELE + 2] ?? 0] as const;
+  const anzahl = breite * hoehe;
+  const fleck = Array.from({ length: anzahl }, (_, n) => {
+    const [h, , s] = hls(...farbe(n));
+    return deckt(n) && h > RASENFLECK[0] && h < RASENFLECK[1] && s > RASENFLECK_SAETTIGUNG;
+  });
+  /** Dunkler Umriss des Flecks: grenzt an den Fleck und an Luft. */
+  const fleckrand = (n: number): boolean => {
+    if (hls(...farbe(n))[1] >= FLECKRAND_DUNKEL) return false;
+    const [x, y] = [n % breite, Math.floor(n / breite)];
+    let [amFleck, anLuft] = [false, false];
+    for (let v = Math.max(0, y - 1); v < Math.min(hoehe, y + 2); v++) {
+      for (let u = Math.max(0, x - 1); u < Math.min(breite, x + 2); u++) {
+        amFleck ||= fleck[v * breite + u] === true;
+        anLuft ||= !deckt(v * breite + u);
+      }
+    }
+    return amFleck && anLuft;
+  };
+  const schnee = fleck.map((f, n) => f || (deckt(n) && fleckrand(n)));
+  for (let n = 0; n < anzahl; n++) {
+    if (!deckt(n)) continue;
+    const rgb = farbe(n);
+    d.set(schnee[n] ? schneeton(...rgb) : winterfarbe(...rgb, false), n * KANAELE);
+  }
+}
+
 /**
  * Ein Möbelbild (RGBA, an Ort und Stelle) für die Jahreszeit nach seiner Sorte; wie `faerbe` in
- * winter.py. Beispiel: Laubbaum im Winter ohne Schnee → kahl, sein Schatten am Boden fahl; `hell`
- * (Katalogfeld `boden_hell`) gibt ihm den halben Schleier. `fein`: Bild in feiner Auflösung
- * (Katalogfeld `quelle_fein`); Kappen, Umrisse und Äste wirken im Spiel gleich dick wie bei 1.
+ * winter.py. Beispiel: Schilf im Winter ohne Schnee → fahl. `fein`: Bild in feiner Auflösung
+ * (Katalogfeld `quelle_fein`); Kappen und Umrisse wirken im Spiel gleich dick wie bei 1.
  */
 export function faerbeDaten(
   sorte_: Sorte,
@@ -172,12 +220,17 @@ export function faerbeDaten(
   d: Uint8ClampedArray,
   breite: number,
   hoehe: number,
-  zusatz: { readonly dach?: Dachangabe; readonly hell?: boolean; readonly fein?: number } = {},
+  zusatz: Winterangaben = {},
 ): void {
-  const { dach, hell = false, fein = 1 } = zusatz;
+  const { dach, umriss = false, fein = 1 } = zusatz;
   if (zeit === "winter") {
-    if (sorte_ === "haus") dachschnee(d, breite, hoehe, dach, fein);
-    else {
+    if (sorte_ === "haus") {
+      const alt = umriss ? Uint8ClampedArray.from(d) : null;
+      dachschnee(d, breite, hoehe, dach, fein);
+      if (alt) umrissBewahrt(d, alt, { breite, hoehe, dach, fein });
+    } else if (sorte_ === "kahl") {
+      kahlschnee(d, breite, hoehe);
+    } else {
       const lang = Math.max(hoehe, breite) >= HECKE_STRECKUNG * Math.min(hoehe, breite);
       faerbeMoebelDaten(d, breite, hoehe, sorte_ === "busch" && lang, fein);
     }
@@ -186,13 +239,11 @@ export function faerbeDaten(
   if (zeit === "herbst") {
     if (sorte_ === "laubbaum") herbstbaum(d, breite, hoehe, fein);
     else if (sorte_ === "busch") jedesPixel(d, herbstbusch);
-    else if (sorte_ === "pflanze") jedesPixel(d, herbstgras);
+    else if (sorte_ === "pflanze" || sorte_ === "kahl") jedesPixel(d, herbstgras);
     return;
   }
-  if (sorte_ === "laubbaum") {
-    kahl(d, breite, hoehe, hell, fein);
-    jedesPixel(d, fahlfarbe);
-  } else if (sorte_ === "pflanze") {
+  // Das Laub fällt nicht durch Rechnen: Hier stehen gezeichnete kahle Bäume (Katalogfeld `kahl`).
+  if (sorte_ === "laubbaum" || sorte_ === "pflanze" || sorte_ === "kahl") {
     jedesPixel(d, fahlfarbe);
   } else if (sorte_ === "busch") {
     jedesPixel(d, (r, g, b) => (laub(r, g, b).laub ? winterlaub(r, g, b) : null));
@@ -232,10 +283,10 @@ export interface Texturteil {
   readonly sorte: Sorte;
   /** Katalogfeld `dach` in Zeilen der Textur (winter.ts, dachschnee); fehlt meist. */
   readonly dach?: Dachangabe;
+  /** Katalogfeld `dach_umriss`: dunkler Rand der Form bleibt im Schnee (winterumriss.ts). */
+  readonly umriss?: boolean;
   /** Geländer oder Durchgang: In einer offenen Halle verschneit nur der Rasen im Bild. */
   readonly rand?: boolean;
-  /** Katalogfeld `boden_hell`: kahler Baum auf hellem Belag, halber Schleier (kahlbaum.ts). */
-  readonly hell?: boolean;
   /** Feine Auflösung des Bildes (Katalogfeld `fein`, feinbild.ts); fehlt bei 1. */
   readonly fein?: number;
 }
@@ -250,8 +301,8 @@ export function mitSchnee(
 
 /**
  * Ersetzt geladene Texturen durch umgefärbte Leinwände (gleicher Schlüssel). Jedes Möbel auf einem
- * Bogen wird für sich gefärbt (eigene Schneekappe, eigener kahler Baum), danach sein Paketwasser im
- * Wasserton der Karte (Eigenschaft `wasserton` der Tiled-Karte `karte`, wasserpalette.ts; wie der
+ * Bogen wird für sich gefärbt (eigene Schneekappe), danach sein Paketwasser im Wasserton
+ * der Karte (Eigenschaft `wasserton` der Tiled-Karte `karte`, wasserpalette.ts; wie der
  * Hintergrund: erst Jahreszeit, dann Wasserton). Die Rahmen der Textur gehen dabei verloren; die
  * Szene legt sie danach neu an (moebel.ts, richteMoebelrahmenEin).
  */

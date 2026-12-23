@@ -10,6 +10,11 @@
  */
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { Chess } from "chessops/chess";
+import { defaultSetup } from "chessops/setup";
+import { SquareSet } from "chessops/squareSet";
+import type { Role } from "chessops/types";
+import { makeSquare, parseSquare, squareRank } from "chessops/util";
 import { GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 
 /** Das Deck der Partie (fünf Karten, R24). */
@@ -27,6 +32,9 @@ const STAND = {
 const STELLUNG = "r1bqk2r/pppp1ppp/2n2n2/8/1b1PP3/1PN5/P4PPP/R1BQKBNR w KQkq - 0 6";
 /** Züge des Spielers, der erste, der geht, wird gespielt (die Antworten des Bots sind offen). */
 const ZUEGE: readonly (readonly [string, string])[] = [
+  // Erst entwickeln: Nur mit Randbauern war der Held nach vier Zügen matt (Dxf2, 23.12.2026).
+  ["g1", "f3"],
+  ["f1", "e2"],
   ["a2", "a3"],
   ["h2", "h3"],
   ["g2", "g3"],
@@ -39,7 +47,18 @@ const ZUEGE: readonly (readonly [string, string])[] = [
   ["e1", "e2"],
   ["e1", "f2"],
 ];
+/** Die Figurennamen der Feldknöpfe (i18n, „figur.p“ bis „figur.k“). */
+const ROLLEN: Readonly<Record<string, Role>> = {
+  Bauer: "pawn",
+  Springer: "knight",
+  Läufer: "bishop",
+  Turm: "rook",
+  Dame: "queen",
+  König: "king",
+};
 const FOTOS = process.env.KARTENDAUER_FOTOS;
+/** Der Notstand der App im Gerätespeicher (Vorsilbe aus app/merker.ts, Name aus notstand.ts). */
+const NOTSTAND = "svga.notstand";
 /** Die Engine des Gegners rechnet; so lange darf sie für einen Zug brauchen. */
 const ENGINE_FRIST = 30000;
 const TESTFRIST_MS = 300_000;
@@ -110,6 +129,9 @@ async function partieMitDeck(seite: Page): Promise<void> {
   // Die Lizenzdatei liegt auf derselben Herkunft, also mit derselben IndexedDB.
   await seite.goto("/lizenzen/gpl-3.0.txt");
   await expect.poll(() => seite.evaluate(setzePartieImBrowser, angaben)).toBe(true);
+  // Zieht der Gegner genau beim Verlassen, rettet die App seinen Zug als Notstand
+  // (speicher/notstand.ts) und holt beim Laden die ausgeloste Partie zurück (23.12.2026).
+  await seite.evaluate((merker) => localStorage.removeItem(merker), NOTSTAND);
   await seite.goto("/app/#abenteuer");
   await seite.reload();
   const weiter = seite.getByRole("button", { name: "Weiterspielen" });
@@ -117,6 +139,11 @@ async function partieMitDeck(seite: Page): Promise<void> {
   await expect(weiter.or(leiste)).toBeVisible({ timeout: 30000 });
   if (await weiter.isVisible()) await weiter.click();
   await expect(seite.locator(".abenteuer-faecher li")).toHaveCount(DECK.length, { timeout: 30000 });
+  // Es ist wirklich die feste Stellung, nicht die ausgeloste Partie.
+  await expect(seite.locator('.brett [data-feld="c3"]')).toHaveAttribute(
+    "aria-label",
+    "c3, Springer (Weiß)",
+  );
 }
 
 /** Ein Foto (nur mit KARTENDAUER_FOTOS). */
@@ -151,51 +178,74 @@ async function schalte(seite: Page, kennung: string): Promise<void> {
   await expect(seite.getByTestId("abenteuer-karte-gross")).toHaveCount(0);
 }
 
-/** Wartet, bis der Spieler am Zug ist, und spielt den ersten Zug der Liste, der geht. */
+/** Die Figuren auf dem Brett aus den Namen der Feldknöpfe („e2, Bauer (Weiß)“), Feld → Name. */
+async function brettbild(seite: Page): Promise<string[]> {
+  return seite
+    .locator(".brett [data-feld]")
+    .evaluateAll((k) => k.map((e) => e.getAttribute("aria-label") ?? ""));
+}
+
+/** Baut aus den Namen der Feldknöpfe die Stellung, Weiß am Zug (ohne Rochade und en passant). */
+function stellungAus(bild: readonly string[]): Chess {
+  const aufbau = defaultSetup();
+  aufbau.board.clear();
+  aufbau.castlingRights = SquareSet.empty();
+  for (const name of bild) {
+    const [, feld, figur, farbe] = /^([a-h][1-8]), (.+) \((Weiß|Schwarz)\)$/.exec(name) ?? [];
+    const ort = parseSquare(feld ?? "");
+    const rolle = ROLLEN[figur ?? ""];
+    if (ort === undefined || !rolle) continue;
+    aufbau.board.set(ort, { role: rolle, color: farbe === "Weiß" ? "white" : "black" });
+  }
+  return Chess.fromSetup(aufbau).unwrap();
+}
+
+/** Kann Schwarz nach diesem weißen Zug sofort mattsetzen? */
+function erlaubtMatt(stellung: Chess, von: string, nach: string): boolean {
+  const danach = stellung.clone();
+  danach.play({ from: parseSquare(von) ?? 0, to: parseSquare(nach) ?? 0 });
+  for (const [from, ziele] of danach.allDests())
+    for (const to of ziele) {
+      const antwort = danach.clone();
+      antwort.play({ from, to });
+      if (antwort.isCheckmate()) return true;
+    }
+  return false;
+}
+
+/**
+ * Ein regelgerechter Zug der gezeigten Stellung: der erste aus ZUEGE, der geht, sonst irgendeiner
+ * ohne Umwandlung; Züge, nach denen der Held matt wäre, nur im Notfall. Gerechnet statt geraten (23.12.2026): Die Antworten des Bots sind offen, und
+ * Probetipps auf gut Glück fanden im Schach manchmal keinen Zug.
+ */
+function waehleZug(bild: readonly string[]): readonly [string, string] {
+  const stellung = stellungAus(bild);
+  const erlaubt: [string, string][] = [];
+  for (const [von, ziele] of stellung.allDests())
+    for (const nach of ziele) {
+      const umwandlung = stellung.board.getRole(von) === "pawn" && squareRank(nach) === 7;
+      if (!umwandlung) erlaubt.push([makeSquare(von), makeSquare(nach)]);
+    }
+  const sicher = erlaubt.filter(([von, nach]) => !erlaubtMatt(stellung, von, nach));
+  const auswahl = sicher.length > 0 ? sicher : erlaubt;
+  const geht = (zug: readonly [string, string]) =>
+    auswahl.some(([von, nach]) => von === zug[0] && nach === zug[1]);
+  const zug = ZUEGE.find(geht) ?? auswahl[0];
+  if (!zug) throw new Error(`Kein regelgerechter Zug: ${bild.join("|")}`);
+  return zug;
+}
+
+/** Wartet, bis der Spieler am Zug ist, zieht und wartet auf die Antwort des Gegners. */
 async function ziehe(seite: Page): Promise<void> {
   const status = seite.getByTestId("partiestatus");
   await expect(status).toHaveText("Du bist am Zug.", { timeout: ENGINE_FRIST });
-  const bild = () =>
-    seite.locator(".brett [aria-label]").evaluateAll((k) => k.map((e) => e.ariaLabel).join("|"));
-  const vorher = await bild();
-  for (const [von, nach] of ZUEGE) {
-    const figur = seite.getByRole("button", { name: new RegExp(`^${von}, `) });
-    if (!(await figur.isVisible().catch(() => false))) continue;
-    await figur.click();
-    const ziel = seite.getByRole("button", { name: nach, exact: true });
-    if (await ziel.isVisible().catch(() => false)) await ziel.click();
-    await seite.waitForTimeout(300);
-    if ((await bild()) !== vorher) {
-      await expect(status).toHaveText("Du bist am Zug.", { timeout: ENGINE_FRIST });
-      return;
-    }
-  }
-  // Keiner der festen Züge geht (die Antworten des Bots sind offen, Lauf in Actions 19.12.2026):
-  // irgendeine eigene Figur mit einem Zielfeld ziehen.
-  if (await zieheIrgendwie(seite, vorher, bild)) {
-    await expect(status).toHaveText("Du bist am Zug.", { timeout: ENGINE_FRIST });
-    return;
-  }
-  throw new Error("Kein Zug ging");
-}
-
-/** Probiert jede weiße Figur und ihr erstes Zielfeld; true, sobald sich das Brett ändert. */
-async function zieheIrgendwie(
-  seite: Page,
-  vorher: string,
-  bild: () => Promise<string>,
-): Promise<boolean> {
-  const figuren = seite.getByRole("button", { name: /^[a-h][1-8], .+ \(Weiß\)$/ });
-  const anzahl = await figuren.count();
-  for (let i = 0; i < anzahl; i += 1) {
-    await figuren.nth(i).click();
-    const ziele = seite.getByRole("button", { name: /^[a-h][1-8]$/ });
-    if ((await ziele.count()) === 0) continue;
-    await ziele.first().click();
-    await seite.waitForTimeout(300);
-    if ((await bild()) !== vorher) return true;
-  }
-  return false;
+  const [von, nach] = waehleZug(await brettbild(seite));
+  const figur = seite.locator(`.brett [data-feld="${von}"]`);
+  await figur.click();
+  await expect(figur).toHaveAttribute("aria-pressed", "true");
+  await seite.locator(`.brett [data-feld="${nach}"]`).click();
+  await expect(figur, `Zug ${von} nach ${nach}`).toHaveAttribute("aria-label", von);
+  await expect(status).toHaveText("Du bist am Zug.", { timeout: ENGINE_FRIST });
 }
 
 test("Karten wirken über mehrere Züge, mit Einsätzen und Wahl", async ({ page }) => {

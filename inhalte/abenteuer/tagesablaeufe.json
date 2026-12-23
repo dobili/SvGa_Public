@@ -10152,6 +10152,7 @@
       ]
     },
     "zane": {
+      "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
       "kind": false,
       "bloecke": [
@@ -10197,6 +10198,7 @@
       ]
     },
     "dante": {
+      "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
       "kind": false,
       "bloecke": [
@@ -10242,6 +10244,7 @@
       ]
     },
     "jojo": {
+      "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
       "kind": false,
       "bloecke": [
@@ -10287,6 +10290,7 @@
       ]
     },
     "rae": {
+      "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
       "kind": false,
       "bloecke": [
@@ -10304,7 +10308,7 @@
           "von": 12,
           "bis": 14,
           "karte": "siliconBay.altstadt",
-          "feld": [14, 42],
+          "feld": [17, 51],
           "tut": "steht"
         },
         {
@@ -10321,7 +10325,7 @@
           "von": 20,
           "bis": 22,
           "karte": "siliconBay.aussen",
-          "feld": [29, 53],
+          "feld": [24, 53],
           "tut": "steht"
         },
         {
@@ -10623,6 +10627,7 @@
       "vielfalt_ausnahme": "gast_ihrer_stunde"
     },
     "mika": {
+      "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
       "kind": false,
       "bloecke": [
@@ -10678,6 +10683,7 @@
       ]
     },
     "brick": {
+      "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
       "kind": false,
       "bloecke": [
@@ -10695,7 +10701,7 @@
           "von": 12,
           "bis": 14,
           "karte": "siliconBay.altstadt",
-          "feld": [34, 51],
+          "feld": [18, 51],
           "tut": "steht"
         },
         {
@@ -10712,7 +10718,7 @@
           "von": 20,
           "bis": 22,
           "karte": "siliconBay.aussen",
-          "feld": [19, 53],
+          "feld": [22, 53],
           "tut": "steht"
         },
         {
@@ -11005,6 +11011,13 @@
       "kind": false,
       "folgt_geschichte": true,
       "vielfalt_ausnahme": "nur_waehrend_der_taue"
+    },
+    "notzeltjunge": {
+      "ort": "portDelacroix",
+      "kind": true,
+      "folgt_geschichte": true,
+      "vielfalt_ausnahme": "nur_bis_zum_simultan",
+      "beschreibung": "Einzelne Szene, kein Alltag: steht nur, solange bretterGesammelt >= 4 und nicht portDelacroixSimultanBestanden"
     },
     "wren": {
       "ort": "wegDelacroixDesert",

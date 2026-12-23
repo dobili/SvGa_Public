@@ -287,8 +287,8 @@ Am Zaun hängt ein dickes Büschel braunes Fell. #sprecher:erzaehler
         -> END
 - else:
     Eine Kellerklappe mitten in der Prärie. Darauf mit Farbe: „Bei Sturm hier rein. Ray.“ #sprecher:erzaehler
+    -> END
 }
--> END
 
 === zurueck_summit ===
 Der Steg führt zurück, bergauf nach Summit City. #sprecher:erzaehler

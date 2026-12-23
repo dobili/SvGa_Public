@@ -10,12 +10,12 @@
  *
  * Bäume und Büsche bekommen Schneekappen statt ganz weißer Kronen (faerbeMoebelDaten, Regel 10.67),
  * Herbstbäume auf ihr rotes und gelbes Laub; Häuser Schnee auf dem Dach (dachschnee, RO53.5).
- * Winter ohne Schnee (kahle Bäume, fahles Gras) steht in jahreszeitfarben.ts und kahlbaum.ts.
+ * Winter ohne Schnee (fahles Gras) steht in jahreszeitfarben.ts.
  *
  * Rolle im Gesamtbild: reine Logik auf RGBA-Bilddaten; jahreszeitfarben.ts wählt je Möbel die Regel
  * und färbt die Phaser-Texturen um.
  */
-import { istHerbstbaum, istWarm } from "./kahlbaum";
+import { istHerbstbaum, istWarm } from "./baumkrone";
 
 type Farbe = readonly [number, number, number];
 
@@ -62,7 +62,7 @@ export function hls(r: number, g: number, b: number): readonly [number, number, 
 }
 
 /** Schnee mit der Helligkeit der Farbe (Schatten im Schnee bleiben sichtbar). */
-function schneeton(r: number, g: number, b: number): Farbe {
+export function schneeton(r: number, g: number, b: number): Farbe {
   const v = SCHNEE_GRUND + SCHNEE_ANTEIL * hls(r, g, b)[1];
   const [fr, fg, fb] = SCHNEE_FARBE.map(([f, d]) => Math.min(VOLL, Math.round(f * v + d)));
   return [fr ?? r, fg ?? g, fb ?? b];

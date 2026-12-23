@@ -129,7 +129,8 @@ Zurück auf den Feldweg am Bahndamm. Der Zug wäre schneller, aber der Weg ist s
 === kanalweg_heim ===
 // Szenenbild (30.11.2026): dieselbe Zugfahrt im Regen wie aus der Bahnhofshalle (zugRegen).
 * [Zum Bahnhof und mit dem Zug nach Hause]
-    Der Zug rollt am Bahndamm entlang nach Maple Falls, an Feldern und Zedern vorbei. #sprecher:erzaehler #szenenbild:zugRegen
+    Der Zug rollt am Bahndamm entlang nach Cedar Creek, an Feldern und Zedern vorbei. #sprecher:erzaehler #szenenbild:zugRegen
+    Dort ist die Strecke zu Ende. Das letzte Stück nach Maple Falls fährt der Bus. #sprecher:erzaehler
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END
 * [Noch bleiben]
@@ -385,8 +386,8 @@ Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockp
         -> END
 - else:
     Am Anleger liegt ein Boot, aber niemand ist an Bord. Niemand hat eine Ansage gemacht. #sprecher:erzaehler
+    -> END
 }
--> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt albescu zu manchen Stunden
 // woanders hin (Bank an der Kaimauer, nachts Bahnhofshalle);

@@ -1,6 +1,6 @@
 /**
  * Winterfärbung auf feinen Bildern (Auftrag 10.12.2026: Bäume und Natur kommen mit fein 1,5):
- * Schneekappen, Heckenschnee, Dachhauben und kahle Stämme wirken im Spiel gleich dick wie auf einem
+ * Schneekappen, Heckenschnee und Dachhauben wirken im Spiel gleich dick wie auf einem
  * normalen Bild. Jedes Probebild wird mit nächstem Nachbarn auf 1,5 vergrößert (wie ein fein
  * gezeichnetes Pixelbild) und beide Fassungen gefärbt. Die Schneefläche in Spielpixeln (Texturpixel
  * durch 1,5²) muss gleich sein (± 20 %, Rundung auf ganze Texturpixel); vor der Anpassung war die
@@ -8,7 +8,6 @@
  */
 import { describe, expect, it } from "vitest";
 import { faerbeDaten } from "./jahreszeitfarben";
-import { kahl } from "./kahlbaum";
 
 const FEIN = 1.5;
 const FLAECHE = FEIN * FEIN;
@@ -89,25 +88,5 @@ describe("Winterfärbung auf feinen Bildern (fein 1,5)", () => {
   it("Haus mit 2 Pixeln Umriss über dem Dach: Schnee auch auf dem feinen Dach", () => {
     const haus = bild(10, 16, (_, y) => (y < 2 || y === 7 ? DUNKEL : y < 7 ? ROT : WAND));
     expect(Math.abs(verhaeltnis(haus, "haus") - 1)).toBeLessThanOrEqual(SPIELRAUM);
-  });
-
-  it("kahler Baum: der Stamm ist fein mindestens 1 Spielpixel breit", () => {
-    const baum = bild(12, 24, (x, y) =>
-      y < 14 && x >= 1 && x <= 10 ? GRUEN : y >= 14 && (x === 5 || x === 6) ? HOLZ : null,
-    );
-    /** Breite des Stamms (deckende Pixel) in der untersten Kronenzeile, in Spielpixeln. */
-    const stammbreite = (b: Bild, faktor: number): number => {
-      const y = Math.round(13 * faktor);
-      let zahl = 0;
-      for (let x = 0; x < b.breite; x++)
-        if (b.daten[(y * b.breite + x) * KANAELE + 3] === 255) zahl++;
-      return zahl / faktor;
-    };
-    const grob = { ...baum, daten: Uint8ClampedArray.from(baum.daten) };
-    const f = fein(baum);
-    kahl(grob.daten, grob.breite, grob.hoehe);
-    kahl(f.daten, f.breite, f.hoehe, false, FEIN);
-    expect(stammbreite(grob, 1)).toBeGreaterThanOrEqual(1);
-    expect(stammbreite(f, FEIN)).toBeGreaterThanOrEqual(stammbreite(grob, 1));
   });
 });

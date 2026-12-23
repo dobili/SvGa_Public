@@ -1128,7 +1128,7 @@
     },
     {
       "moebel": "pw7Tanne",
-      "feld": [4, 97]
+      "feld": [4, 96]
     },
     {
       "moebel": "pw7Tanne",
@@ -1699,12 +1699,12 @@
     {
       "name": "betreuerin",
       "typ": "statist",
-      "feld": [20, 90],
+      "feld": [20, 89],
       "eigenschaften": {
         "tun": "zählt Westen in einem Wäschekorb",
         "wann": "tag",
-        "von": "19,90",
-        "bis": "21,90",
+        "von": "19,89",
+        "bis": "21,89",
         "sagt": "statist.wegCrossroadsPinewood.riesenbaeume.betreuerin"
       }
     },
@@ -1916,5 +1916,11 @@
     [38, 108],
     [38, 110],
     [38, 124]
+  ],
+  "sperren_fein": [
+    [4, 100, "........########"],
+    [5, 100, "........########"],
+    [15, 99, "########........"],
+    [36, 99, "########........"]
   ]
 }

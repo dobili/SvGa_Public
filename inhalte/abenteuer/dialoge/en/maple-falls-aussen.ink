@@ -111,7 +111,7 @@ Morning! I'll explain everything tomorrow! #sprecher:juno #stimmung:froh
 ~ junoGetroffen = true
 {angesprochen:A girl with two braids comes over to you from the bus stop, a notebook held shut with a rubber band under her arm. Her whole face lights up.|At the bus stop stands a girl with two braids and a notebook held shut with a rubber band. Her whole face lights up.} #sprecher:erzaehler
 You're the kid from the Whitlock house! #sprecher:juno #stimmung:froh #schwenk:juno
-Juno Martínez. Two houses down, the yellow one. #sprecher:juno #stimmung:laechelt
+Juno Martínez. Two houses down, the one with the red roof. #sprecher:juno #stimmung:laechelt
 Everyone's talking about you. #sprecher:juno #stimmung:laechelt
 Mrs. Whitlock had seventeen cats, people say. It was three. #sprecher:juno #stimmung:lacht
 She sees the corner of the board sticking out of your backpack. #sprecher:erzaehler
@@ -166,6 +166,8 @@ Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprec
 // Aufbruch nach Ironwood (vorher im Wohnzimmer, Anwesenheit 25.11.2026): Juno wartet mit dem Rad
 // vor der Haustür. Spieltest 2 (17.11.2026): Die Reise bringt {held} an den Anfang des Kanalwegs.
 === juno_fahrrad ===
+// Züge fahren nur, wo Gleise liegen (Befund des Autors, 22.12.2026, zugstrecke.py): Die Strecke endet in
+// Cedar Creek am Prellbock, das letzte Stück nach Maple Falls fährt der Bus.
 // Szenenbild (30.11.2026): Junos grünes Rad im Zug nach Riverton; die Karte beginnt dort am Kanalweg.
 {junoFahrradGesehen:
     The bike's ready. The train won't wait. #sprecher:juno #stimmung:laechelt
@@ -175,14 +177,14 @@ Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprec
     // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes.
     Juno is already waiting next to a green bike she borrowed from the neighbor, one hand on the bell{fahrradErhalten:. Your red bike leans beside it}. #sprecher:erzaehler #klang:fahrradklingel
     I'm not even asking. I'm just coming along. #sprecher:juno #stimmung:froh
-    The train takes us as far as Riverton, bikes are allowed. From there it's along the canal all the way to Ironwood. #sprecher:juno #stimmung:froh
+    {fahrradErhalten:First we ride our bikes to Cedar Creek, that's where the railroad starts.|The bus takes us to Cedar Creek, that's where the railroad starts.} Then the train to Riverton, bikes are allowed. From there it's along the canal all the way to Ironwood. #sprecher:juno #stimmung:froh
 }
 * [Ride to Riverton with Juno]
     // Das Szenenbild zeigt Junos grünes Rad an der Tür; mit dem eigenen Rad von {held} nennt der Text beide.
     {fahrradErhalten:
-        On the train your bikes lean against the door, your red one next to Juno's green one. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+        In Cedar Creek the train is already waiting at the end of the line. Inside, your bikes lean against the door, your red one next to Juno's green one. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     - else:
-        On the train Juno's green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
+        In Cedar Creek the train is already waiting at the end of the line. Inside, Juno's green bike leans against the door. Juno counts the stops to Riverton. #sprecher:erzaehler #szenenbild:zugFahrrad
     }
     ~ reise("riverton.aussen", "bahnhof")
     -> END
@@ -203,7 +205,7 @@ Room 12, ground floor! Coach Delgado doesn't bite – mostly. #sprecher:juno #st
     ~ return "Four pins in the journal. And a photo of your mom. With glitter, this time yes."
 // Lektorat 20.11.2026: Junos „Ich warte. Das Rad auch.“ (juno_fahrrad) greift sie hier auf.
 - verbotGesehen and not ankunftIronwoodGesehen:
-    ~ return "The bike's still outside your door. Train to Riverton, then along the canal."
+    ~ return "The bike's still outside your door. To Cedar Creek, train to Riverton, then along the canal."
 - nadelRiverton > 0:
     ~ return "Riverton has seven pages in the journal. One of them is just rain."
 - endeAkt1Gesehen:
@@ -453,7 +455,7 @@ Hardly anyone knows that. #sprecher:calloway #stimmung:laechelt
     -> END
 }
 ~ carlaAGesehen = true
-In front of the yellow house a girl, {junoGetroffen:older than Juno|a few years older than you}, kneels, tinkering with a bike. #sprecher:erzaehler #schwenk:carla
+In front of the house with the red roof a girl, {junoGetroffen:older than Juno|a few years older than you}, kneels, tinkering with a bike. #sprecher:erzaehler #schwenk:carla
 {junoGetroffen:
     You're Juno's new fourth board? Good luck. #sprecher:carla #stimmung:laechelt
     She'll talk until you drop. #sprecher:carla #stimmung:laechelt

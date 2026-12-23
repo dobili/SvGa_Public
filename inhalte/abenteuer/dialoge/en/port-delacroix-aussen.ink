@@ -59,6 +59,7 @@ VAR clubkampfPortDelacroixGewertet = false
 VAR amplatz = true
 VAR tageszeit = "tag"
 VAR stunde = 12
+VAR mamaVorausDelacroix = false
 
 // ---------------------------------------------------------------- Ankunft und Wege
 
@@ -69,6 +70,7 @@ VAR stunde = 12
     -> END
 }
 ~ ankunftPortDelacroixGesehen = true
+{mamaVorausDelacroix: At the end of the levee Mama is waiting, rubber boots on her feet. #sprecher:erzaehler}
 This air. Salt and wood. #sprecher:ambrose #stimmung:fern
 And tar. And something sweet that's rotting: the magnolias. #sprecher:ambrose #stimmung:fern
 I know this air. #sprecher:ambrose #stimmung:fern

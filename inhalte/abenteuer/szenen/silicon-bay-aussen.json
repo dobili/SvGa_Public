@@ -838,7 +838,7 @@
       "versatz": [-8, 0]
     },
     {
-      "moebel": "rvLaubbaumDunkel",
+      "moebel": "ntKahlCamp1",
       "feld": [19, 2],
       "versatz": [-8, 0]
     },
@@ -853,7 +853,7 @@
       "versatz": [-8, 0]
     },
     {
-      "moebel": "rvLaubbaumDunkel",
+      "moebel": "ntKahlCamp1",
       "feld": [53, 3],
       "versatz": [-8, 0]
     },
@@ -914,7 +914,7 @@
       "versatz": [-8, 0]
     },
     {
-      "moebel": "rvLaubbaumDunkel",
+      "moebel": "ntKahlCamp1",
       "feld": [17, 14],
       "versatz": [-8, 0]
     },
@@ -990,7 +990,7 @@
       ]
     },
     {
-      "moebel": "rvLaubbaumDunkel",
+      "moebel": "ntKahlCamp1",
       "feld": [68, 2],
       "versatz": [-8, 0]
     },
@@ -1470,12 +1470,12 @@
     {
       "name": "schulklasse",
       "typ": "statist",
-      "feld": [26, 54],
+      "feld": [26, 55],
       "eigenschaften": {
         "tun": "Schulklasse mit Tablets auf Besichtigung",
         "wann": "arbeit",
-        "von": "22,54",
-        "bis": "30,55"
+        "von": "22,55",
+        "bis": "28,56"
       }
     },
     {

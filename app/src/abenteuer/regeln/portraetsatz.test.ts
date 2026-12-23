@@ -1,8 +1,9 @@
 /** Porträtsatz je Sprecher nach Spielvariable (portraetsatz.ts, Nova im Pullover). */
 import { readdirSync, readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { andererBogenFuer } from "../oberwelt/andererbogen";
 import saetze from "../../../../inhalte/abenteuer/portraetsaetze.json";
-import { portraetsatz, portraetsatzJetzt, verbindePortraetsaetze } from "./portraetsatz";
+import { portraetsatz, portraetsatzJetzt, satzbogen, verbindePortraetsaetze } from "./portraetsatz";
 
 const DIALOGE = new URL("../../../../inhalte/abenteuer/dialoge/de/", import.meta.url);
 
@@ -30,6 +31,28 @@ describe("portraetsatz", () => {
     expect(portraetsatz("coachDelgado", { akt: 4 }, regeln)).toBe("delgadoMantel");
   });
 
+  it("Figur auf der Karte: Nova wechselt mit, novaServer trägt ihn schon beim Aufbau", () => {
+    const danach = { ohrempfaengerGefunden: true };
+    expect(satzbogen("nova", "figuren/nova.png", {})).toBeNull();
+    expect(satzbogen("nova", "figuren/nova.png", danach)).toBe("figuren/nova-pullover.png");
+    expect(satzbogen("novaServer", "figuren/nova.png", {})).toBe("figuren/nova-pullover.png");
+    expect(satzbogen("novaKeller", "figuren/nova.png", {})).toBeNull();
+    expect(satzbogen("juno", "figuren/juno.png", danach)).toBeNull();
+  });
+
+  it("jede Figur unter `immer` steht mit dem Bild der Person in orte.json", () => {
+    const orte = readFileSync(new URL("../../orte.json", DIALOGE), "utf8");
+    const { orte: liste } = JSON.parse(orte) as {
+      orte: { figuren: { kennung: string; sprite?: string }[] }[];
+    };
+    const figuren = liste.flatMap((o) => o.figuren);
+    for (const [person, regeln] of Object.entries(saetze))
+      for (const name of regeln.flatMap((r) => r.immer))
+        expect(figuren.find((f) => f.kennung.endsWith(`.${name}`))?.sprite).toBe(
+          `figuren/${person}.png`,
+        );
+  });
+
   it("das offene Gespräch gilt vor dem Spielstand", () => {
     verbindePortraetsaetze(() => ({ ohrempfaengerGefunden: false }));
     expect(portraetsatzJetzt("nova")).toBeNull();
@@ -47,6 +70,19 @@ describe("portraetsatz", () => {
           if (!["und", "oder", "nicht", "true", "false"].includes(name))
             expect(ink).toMatch(new RegExp(`^VAR ${name} =`, "m"));
     }
+  });
+});
+
+describe("andererBogenFuer", () => {
+  it("Kleidung und Rivalin auf der Karte, in Erinnerungen keine andere Kleidung", () => {
+    const vars = { endeAkt3Gesehen: true, rivalin: true };
+    const heute = andererBogenFuer(vars, false);
+    expect(heute("nova", "figuren/nova.png")).toBe("figuren/nova-pullover.png");
+    expect(heute("victor", "figuren/victor.png")).toBe("figuren/victoria.png");
+    expect(heute("juno", "figuren/juno.png")).toBeNull();
+    const damals = andererBogenFuer(vars, true);
+    expect(damals("nova", "figuren/nova.png")).toBeNull();
+    expect(damals("victor", "figuren/victor.png")).toBe("figuren/victoria.png");
   });
 });
 

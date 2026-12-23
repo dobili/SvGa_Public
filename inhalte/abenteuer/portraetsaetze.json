@@ -2,7 +2,8 @@
   "nova": [
     {
       "wenn": "ohrempfaengerGefunden oder endeAkt3Gesehen",
-      "satz": "novaPullover"
+      "satz": "novaPullover",
+      "immer": ["novaServer"]
     }
   ]
 }

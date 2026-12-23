@@ -64,10 +64,6 @@ GEPRUEFT = {
     ("jahrmarkt.ink", "{~Das Riesenrad dreht sich langsam."): (
         "zufällige Ansichten des Riesenrads bei jedem Ansehen, eine davon „am Abend“"
     ),
-    ("maple-falls-aussen.ink", "Am Samstag steht ein Junge mit Kappe"): (
-        "Nebenquest Lily (Akt 1) zu beliebiger Zeit; ein Tagessprung verschöbe die Hauptgeschichte, "
-        "der Samstag ist Lilys Kreidetag, nicht der Tag der Uhr"
-    ),
     ("port-delacroix-musikhaus.ink", "Sie gibt dir ein zerknittertes Blatt"): (
         "„die Startstellung des Abends“ meint das Programm, nicht die Uhrzeit"
     ),

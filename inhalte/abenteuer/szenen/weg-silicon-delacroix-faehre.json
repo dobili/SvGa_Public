@@ -1229,9 +1229,10 @@
     {
       "moebel": "sd12BrettGerahmt",
       "feld": [12, 65],
-      "versatz": [4, 2],
+      "versatz": [7, 0],
       "vorn": true,
-      "ebene": 12
+      "ebene": 21,
+      "wenn": "nicht kapitaensproblemGeloest"
     },
     {
       "moebel": "wf18KuesteFaehre",

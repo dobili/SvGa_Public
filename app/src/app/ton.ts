@@ -8,7 +8,7 @@
  * keine Tondateien und keine Lizenzfragen; sie klingen offline wie online. Standard ist „aus“
  * (Einstellungen).
  * iPhone und iPad spielen Töne erst nach einer Berührung: Deshalb weckt der erste Tipp auf der
- * Seite den Tonerzeuger (entsperreTon, in App.tsx angemeldet).
+ * Seite den Tonerzeuger (halteTonWach, angemeldet in App.tsx und im Abenteuer).
  * Abhängigkeiten: keine (Browser-Schnittstelle AudioContext).
  */
 
@@ -74,6 +74,29 @@ export function verwirfTonerzeuger(): void {
   erzeuger = null;
 }
 
+/**
+ * Ersetzt den Tonerzeuger durch einen neuen und weckt ihn; aufzurufen in einer Berührung.
+ * Warum (Befund des Autors, 23.12.2026): Am iPhone kann er „running“ melden und doch stumm bleiben
+ * oder sich nach einer Unterbrechung nicht mehr wecken lassen; dann hilft nur ein neuer.
+ */
+export function erneuereTonerzeuger(): void {
+  const alt = erzeuger;
+  erzeuger = null;
+  if (alt && alt.state !== "closed")
+    alt.close().catch((fehler: unknown) => console.warn("Tonerzeuger nicht geschlossen:", fehler));
+  entsperreTon();
+}
+
+/** Hält den Tonerzeuger kurz an und weckt ihn wieder; aufzurufen in einer Berührung. */
+export function weckeTonNeu(): void {
+  mitTon((ctx) => {
+    ctx
+      .suspend()
+      .then(() => ctx.resume())
+      .catch((fehler: unknown) => console.warn("Ton nicht neu geweckt:", fehler));
+  });
+}
+
 function holeErzeuger(): AudioContext | null {
   if (seiteGeht) return null;
   if (erzeuger && erzeuger.state !== "closed") return erzeuger;
@@ -123,6 +146,11 @@ export function tonErzeuger(): AudioContext | null {
   return holeErzeuger();
 }
 
+/** Der Tonerzeuger, wenn es schon einen gibt; legt keinen an (Beobachter, abenteuer/ton/tonwache.ts). */
+export function vorhandenerTonErzeuger(): AudioContext | null {
+  return erzeuger;
+}
+
 /**
  * Weckt den Tonerzeuger; aufzurufen bei einer Berührung des Lesers (Vorgabe von Safari). Schon
  * laufender Ton bleibt unberührt, deshalb darf jede Berührung rufen.
@@ -140,6 +168,49 @@ export function entsperreTon(): void {
       console.warn("Ton nicht verfügbar:", fehler);
     });
   });
+}
+
+/**
+ * Ereignisse, bei denen eine Berührung den Tonerzeuger weckt. Safari am iPhone gibt Web Audio nur
+ * bei einer echten Nutzergeste frei, und dazu zählt das Ende der Berührung (touchend, click), nicht
+ * immer ihr Beginn (pointerdown). Das Steuerkreuz des Spiels unterdrückt mit preventDefault den
+ * Klick; war es die erste Berührung, blieb der Ton sonst stumm (iOS-Durchsicht, 20.11.2026).
+ */
+const ENTSPERR_EREIGNISSE = ["pointerdown", "pointerup", "touchend", "click", "keydown"] as const;
+
+/**
+ * Hält den Ton wach, solange ihn jemand braucht: Jede Berührung weckt den Tonerzeuger.
+ * Warum hier: Die Lern-App braucht das bei eingeschaltetem Ton (App.tsx), das Abenteuer immer, weil
+ * seine Musik nicht am Ton der App hängt (abenteuer/ton/useAbenteuerton.ts).
+ * Ausgabe: Abmelden. Zweimal angemeldet schadet nicht: Laufender Ton bleibt unberührt.
+ */
+export function halteTonWach(): () => void {
+  const optionen = { capture: true, passive: true } as const;
+  // Eigene Funktion je Anmeldung: Sonst nähme das Abmelden des einen dem anderen den Hörer weg.
+  const wecke = () => entsperreTon();
+  for (const art of ENTSPERR_EREIGNISSE) document.addEventListener(art, wecke, optionen);
+  return () => {
+    for (const art of ENTSPERR_EREIGNISSE) document.removeEventListener(art, wecke, optionen);
+  };
+}
+
+/** Tonsitzung des Browsers (Safari ab 16.4; in den TypeScript-Typen noch nicht enthalten). */
+interface Tonsitzung {
+  type: "auto" | "playback";
+}
+
+/**
+ * Meldet dem iPhone, ob hier Musik läuft wie in einer Musik-App („playback“) oder nur Beiwerk
+ * („auto“).
+ * Warum: Ohne Angabe gilt Web Audio in Safari als Beiwerk. Mit Bluetooth-Kopfhörern blieb das
+ * Abenteuer dann ganz stumm, bis eine andere App Musik spielte (Befund des Autors, iPhone 17 Pro,
+ * 23.12.2026). Als Musik hält es dafür andere Musik an und klingt auch bei „lautlos“.
+ * Sonderfall: Browser ohne Tonsitzung (Chrome, Firefox) bleiben, wie sie sind.
+ */
+export function setzeTonsitzung(art: Tonsitzung["type"]): void {
+  if (typeof navigator === "undefined") return;
+  const sitzung = (navigator as Navigator & { audioSession?: Tonsitzung }).audioSession;
+  if (sitzung) sitzung.type = art;
 }
 
 /** Ein Rauschpuffer der gegebenen Länge (weißes Rauschen, ein Kanal). */

@@ -419,10 +419,13 @@ Laut antworten kannst du ihm nicht, nicht vor den anderen. In Gedanken schon. #s
 {nachtImLesesaal and tageszeit == "morgen": Am Morgen liegt Nebel auf dem Bach. Irgendwo surrt eine Angelschnur. #sprecher:erzaehler #klang:angelschnur}
 // Plausibilität Akt 1 (11.12.2026): erst der Anlass (etwas blitzt), dann das Bücken; Rosa sagt, warum er niemandem fehlt.
 Im Schilf neben dem Steg blitzt etwas, wo das Wasser die Halme bewegt. Du bückst dich: ein großer Schlüssel mit einem runden Griff, rostig bis auf eine blanke Stelle. #sprecher:erzaehler
-// Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
-{not rosaGetroffen: Am Ende des Stegs steht eine Frau mit Strohhut, die Angel im Halter neben sich, und sieht aufs Wasser. Sie dreht sich nicht um. #sprecher:erzaehler}
-Den hat ein Angler verloren. Vor zwei Jahren schon. Er ist nie wiedergekommen. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
-Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laechelt
+// Ohne Rosa (nachts, im Waschsalon) hebt {held} den Schlüssel allein auf (S2, 23.12.2026).
+{rosaAmBach():
+    // Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
+    {not rosaGetroffen: Am Ende des Stegs steht eine Frau mit Strohhut, die Angel im Halter neben sich, und sieht aufs Wasser. Sie dreht sich nicht um. #sprecher:erzaehler}
+    Den hat ein Angler verloren. Vor zwei Jahren schon. Er ist nie wiedergekommen. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
+    Nimm ihn mit. Vielleicht findest du das Schloss. #sprecher:rosa #stimmung:laechelt
+}
 ~ gibFund("schluessel")
 -> END
 
@@ -870,3 +873,7 @@ Für mich! #sprecher:ivy #stimmung:bitter
 {hierKarte == "cedarCreek.waschsalon":Rosa sitzt im Waschsalon auf der Wartebank und sieht der Trommel beim Drehen zu.|Rosa sitzt auf der Bank am Bach und sieht aufs dunkle Wasser.} #sprecher:erzaehler
 Die Fische haben jetzt Pause. Ich auch. #sprecher:rosa #stimmung:laechelt
 -> END
+
+// Rosa sagt beim Schlüssel, wem er gehörte; nachts und im Waschsalon ist sie nicht am Bach (Tagesablauf).
+=== function rosaAmBach() ===
+~ return (stunde >= 5 and stunde < 10) or (stunde >= 12 and stunde < 23)

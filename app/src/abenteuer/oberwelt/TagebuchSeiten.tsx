@@ -28,7 +28,8 @@ import { Tagesgegnerzeile } from "./Tagesgegnerzeile";
 import { TAGESGEGNER } from "../regeln/tagesgegner";
 import { EigeneSeiten } from "./Tagebuchseite";
 import { WasBisherGeschah } from "./WasBisherGeschah";
-import { zielRuht } from "./tagesaufstellung";
+import { geladeneAblaeufe } from "./tagesaufstellung";
+import { zielruhe } from "./zielruhe";
 import { wasJetzt } from "./wasjetzt";
 import { hatPfeil } from "./zielsuche";
 
@@ -56,6 +57,7 @@ export function AufgabenSeite({
   const erledigt = stand.quests.filter((q) => q.erledigt);
   const questdaten = (kennung: string) => daten.quests.find((q) => q.kennung === kennung);
   const verfolgt = verfolgteLaufendeQuest(stand);
+  const ruht = zielruhe(stand, daten, geladeneAblaeufe());
   return (
     <>
       <h3>{tSpiel("tagebuch.laufend")}</h3>
@@ -66,8 +68,8 @@ export function AufgabenSeite({
           leer={laufend.length === 0}
         />
       )}
-      {zielRuht(stand, daten) && (
-        <p data-testid="abenteuer-ziel-ruht">{tSpiel("tagebuch.zielRuht")}</p>
+      {ruht && (
+        <p data-testid="abenteuer-ziel-ruht">{tSpiel("tagebuch.zielRuht", { wann: ruht })}</p>
       )}
       <ul>
         <Tagesraetselzeile stand={stand} beiLoesen={beiTagesraetsel} />

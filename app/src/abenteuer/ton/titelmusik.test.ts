@@ -4,7 +4,8 @@
  * Spielbeginn, Vorrang der Kartenmusik, stumm und ohne Ton der App, ohne Paket still.
  */
 import { describe, expect, it } from "vitest";
-import { TITEL_AUSBLENDEN_S, TITELMUSIK, Tonregie, type Spielwerk } from "./tonregie";
+import { TITEL_AUSBLENDEN_S, TITELMUSIK, Tonregie } from "./tonregie";
+import type { Spielwerk } from "./spielwerk";
 import { STANDARD_ABENTEUERTON } from "./tonplan";
 
 /** Schreibt die Musikwünsche mit (mit Ausblendzeit, wenn eine genannt ist). */

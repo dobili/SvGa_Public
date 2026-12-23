@@ -10,6 +10,8 @@
  * direkt darüber, in derselben Tiefe: Figuren davor bleiben davor, das Möbelbild bleibt
  * unverändert. Blendet der Durchblick das Möbel, blendet die Scheibe mit. Tagsüber hat die Scheibe
  * Deckkraft 0 und wird nicht gezeichnet.
+ * Dasselbe gilt für freien Himmel auf einer Innenkarte: Wolkenmeer und Gipfel vor der Plattform der
+ * Bergstation blieben nachts taghell neben dunklen Fenstern (23.12.2026); die Halle bleibt hell.
  * Dunkel wird durch Malnehmen: Aus dem hellen Himmel wird Nachtblau, das Laub davor wird dunkel,
  * die Lichtstreifen im Glas bleiben ganz schwach zu sehen. Leuchtende Scheiben sind warm gelb und
  * liegen unter dem Nachtschleier; heller macht sie ein weicher Schein darüber (lampenschein.ts),

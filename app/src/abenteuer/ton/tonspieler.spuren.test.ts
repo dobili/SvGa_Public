@@ -4,7 +4,8 @@
  * Freigabe der Puffer nach dem Überblenden (Speicher), Ausdünnen an der Schleifengrenze, Dialog.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Tonspieler, type Laden } from "./tonspieler";
+import { Tonspieler } from "./tonspieler";
+import type { Laden } from "./tonvorrat";
 
 /** Ein Regler, der seinen letzten Zielwert behält. */
 class Regler {

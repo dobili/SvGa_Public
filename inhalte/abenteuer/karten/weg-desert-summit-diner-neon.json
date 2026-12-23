@@ -17036,7 +17036,7 @@
      "name": "sc8Funkgeraet",
      "type": "moebel",
      "x": 1216,
-     "y": 112,
+     "y": 122,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -17045,7 +17045,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 143
       },
       {
        "name": "kollision",

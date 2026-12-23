@@ -16,6 +16,7 @@ const OHNE_NACHTGLAS: Readonly<Record<string, string>> = {
   gt21FensterVernagelt: "vernagelt, kein Himmel zu sehen",
   mf12Durchreiche: "Durchreiche zur Küche, kein Fenster nach draußen",
   n9Kuppelspalt: "zeigt immer den Sternenhimmel",
+  sc16GipfelWolken: "liegt unter der Scheibe des Wolkenmeers; eine eigene dunkelte doppelt",
   "siliconBay.serverraum:sb8GlastuerSued": "führt in den hellen Flur, nicht ins Freie",
 };
 
@@ -34,8 +35,12 @@ interface Objekt {
 
 const lies = <T>(pfad: string): T => JSON.parse(readFileSync(new URL(pfad, INHALTE), "utf8")) as T;
 
-/** Zeigt dieses Möbel nach draußen: Art „fenster“ oder eine Tür mit Glas im Namen? */
+/** Himmel im Freien auf einer Innenkarte: Wolken und Gipfel an der Bergstation (23.12.2026). */
+const FREIER_HIMMEL = /Wolkenmeer|GipfelWolken/;
+
+/** Zeigt dieses Möbel nach draußen: Art „fenster“, eine Tür mit Glas im Namen oder freier Himmel? */
 function istGlas(name: string, art: string | undefined): boolean {
+  if (FREIER_HIMMEL.test(name)) return true;
   return art === "fenster" || (art === "tuer" && /glas/i.test(name));
 }
 

@@ -15,6 +15,8 @@
  * Uhr, Kinder ab 21 Uhr. Der Clubkampf lief sonst um vier Uhr früh. Nur solange die Bedingung in
  * `nachtszenen` gilt, spielt dort eine Szene in der Nacht (erster Abend mit Mama, Sternennacht), und es
  * bleibt bei der Regel oben. „Warten …“ führt immer zum Morgen (useWarten.tsx).
+ * Einzelne Figuren bleiben für ihre Szene (`nachtszene` der Figur, 23.12.2026): {rivale} an der
+ * Stahlbrücke bis 23 Uhr, Mama am Bahnhof. Mit `nachtszenen` am Ort blieben dort alle Kinder wach.
  * Niemand verschwindet vor den Augen des Spielers: Solange der Held auf der Karte bleibt (auch über
  * Gespräch und Partie), gilt die Stunde des letzten Aufbaus (aufstellungsstunde, regeln/auftritt.ts).
  * Rolle im Gesamtbild: reine Regel; dieselbe rechnet die Gesamtsimulation
@@ -64,6 +66,15 @@ export function geschichteRuht(
   return szene === false || !erfuellt(szene, variablen);
 }
 
+/** Hat die Figur gerade eine Szene in der Nacht? Beispiel: victorBruecke, 22 Uhr → true. */
+export function hatNachtszene(
+  figur: Pick<Ortsfigur, "nachtszene">,
+  variablen: Readonly<Record<string, unknown>>,
+): boolean {
+  const szene = figur.nachtszene;
+  return typeof szene === "string" ? erfuellt(szene, variablen) : szene === true;
+}
+
 /**
  * Wer zur Stunde nachts zu Hause ist. Eingaben: Kennung und Figuren des Orts, Zuordnung zu Personen,
  * Objektnamen der Ziele, Dialogvariablen, Abläufe, Stunde.
@@ -85,10 +96,16 @@ export function nachtsheim(
   if (!imBlock(NACHT, stunde)) return { frei, fehlt, ruht };
   const nameVon = (f: Ortsfigur): string => f.kennung.slice(f.kennung.indexOf(".") + 1);
   const gebraucht = new Set([...ziele].map((z) => zuordnung.get(z) ?? z));
-  for (const f of ort.figuren) {
-    if (f.wenn !== undefined && !erfuellt(f.wenn, variablen)) continue;
+  const da = ort.figuren.filter((f) => f.wenn === undefined || erfuellt(f.wenn, variablen));
+  const wach = new Set(
+    da
+      .filter((f) => hatNachtszene(f, variablen))
+      .map((f) => zuordnung.get(nameVon(f)) ?? nameVon(f)),
+  );
+  for (const f of da) {
     const name = nameVon(f);
     const person = zuordnung.get(name);
+    if (wach.has(person ?? name)) continue;
     const ablauf = person === undefined ? undefined : ablaeufe.figuren[person];
     const ruhtSie = name !== GEIST && geschichteRuht(ort, variablen, stunde, ablauf?.kind === true);
     if (!ruhtSie) {

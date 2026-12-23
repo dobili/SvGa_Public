@@ -1,8 +1,22 @@
+Stand: 23.12.2026 abends (Haupt-Chat): **0.4.23 auf beta** (main 0.4.8), geprüft: pytest 3348, vitest 6051, fünf Durchläufe (zwei nachts).
+Darin: Nachtruhe Akt 2, Dinge, die eine abwesende Person brauchen (Feld `braucht`, Prüfung `anwesenheit_dinge`),
+Rivale wartet an der Stahlbrücke bis 23 Uhr (S2); Paketladen mit Zeitgrenze, „Erneut versuchen“, „Mit der vorhandenen
+Fassung weiterspielen“, erster Besuch danach offline, Wolkenmeer nachts dunkel (S4); Zettel auf der Fähre,
+Funkgerät am Diner, Klapphocker 0,40, Campingstuhl 0,55, Prüfungen `unsichtbar` und Jahreszeitbilder (S3).
+WebKit-Befund geklärt (Testwerkzeug, kein App-Fehler). Ton (Befund des Autors 23.12.): `halteTonWach` weckt den
+angehaltenen Tonerzeuger auch im Abenteuer (bisher nur bei eingeschaltetem Ton der App), Reisebrett und Finale
+behalten den Ton der Karte. Offen: Musik weg mit Bluetooth-Kopfhörern am iPhone (S4, Zweig ton-kopfhoerer),
+Schulvormittagsbild an die Schultür statt ins Gespräch mit dem Coach (S2, schluss/schulbeginn-0424).
+Folgt in 0.4.24: aussehen-0424 (S2), ausnahmen-2-0424, Auslöser Musikhaus/Raststätte/Kantine (S3), Nova im Pullover
+(Bilder S3, portraetsatz S4; Probe vom Autor freigegeben), Nachtleben Akte 3
+und 4. Vom Autor freigegeben: Imogen, Ada, Marian Shaw umfärben, neues Porträt für Onkel Otto (S3).
+
 Stand: 23.12.2026 nachmittags (Haupt-Chat): **0.4.22 für beta** (main bleibt 0.4.8). Darin: Kamera begleitet
 ankommende Fahrzeuge und kürzere Ankünfte (S4: fahrzeugkamera mit ankunft-dauer, „Abbrechen“ in Crossroads
 repariert), Fensterlicht in Ironwood und Lockport, dunkle Scheiben innen bei Nacht (fenster-haeuser-2,
 fenster-innen-2), Nachtleben Akt 1 (S2: nachtleben-probe mit textreste-0422 und naehe-0422), Wärterhaus im Epilog
 und mitgenommene Dinge verschwinden (S3: veraenderungen-0422). Privat: entwurf-0422, auf main.
+Volle Prüfung grün, Simulation Startwerte 1 bis 3 ohne Meldung, alle Urteile „besser“ (Teile 74 und 78 bis 84).
 Folgt in 0.4.23: nachtleben-akt2, textreste-0423 (S2), Paketladen mit Zeitgrenze und „Erneut versuchen“ (S4), Fähre
 sd12BrettGerahmt (S3). Danach Nachtleben Akte 3 und 4, A5 Paket 3 bis A10, Prüfer zusammenlegen.
 

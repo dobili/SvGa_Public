@@ -162,7 +162,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 9,
           "karte": "riverton.aussen",
           "feld": [12, 53],
@@ -187,23 +187,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "riverton.bahnhofshalle",
           "feld": [13, 12],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
-          "karte": "riverton.bahnhofshalle",
-          "feld": [13, 12],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 5
         }
       ],
       "fest_auf": [
@@ -512,7 +504,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 9,
           "karte": "ironwood.kantine",
           "feld": [33, 6],
@@ -537,7 +529,7 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "ironwood.kantine",
           "feld": [29, 10],
           "tut": "steht",
@@ -545,17 +537,8 @@
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
-          "karte": "ironwood.kantine",
-          "feld": [29, 10],
-          "tut": "steht",
-          "blick": "unten"
+          "von": 23,
+          "bis": 5
         }
       ],
       "questorte": ["ironwood.kantine"],
@@ -728,16 +711,8 @@
       "ort": "riverton",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "riverton.aussen",
-          "feld": [50, 10],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "riverton.aussen",
           "feld": [50, 10],
@@ -778,7 +753,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         }
       ]
     },
@@ -872,16 +847,8 @@
       "ort": "riverton",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "riverton.aussen",
-          "feld": [47, 43],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 11,
           "karte": "riverton.aussen",
           "feld": [47, 43],
@@ -922,7 +889,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         }
       ]
     },
@@ -1482,16 +1449,8 @@
       "ort": "lockport",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "lockport.aussen",
-          "feld": [37, 11],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 11,
           "karte": "lockport.aussen",
           "feld": [37, 11],
@@ -1524,15 +1483,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 22,
+          "bis": 23,
           "karte": "lockport.aussen",
           "feld": [37, 11],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -1676,21 +1635,8 @@
       "ort": "lockport",
       "bloecke": [
         {
-          "art": "schlaf",
-          "von": 2,
-          "bis": 5
-        },
-        {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
-          "karte": "lockport.aussen",
-          "feld": [22, 11],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 11,
           "karte": "lockport.aussen",
           "feld": [22, 11],
@@ -1721,12 +1667,9 @@
           "tut": "sitzt"
         },
         {
-          "art": "nacht",
+          "art": "schlaf",
           "von": 23,
-          "bis": 2,
-          "karte": "lockport.aussen",
-          "feld": [22, 11],
-          "tut": "steht"
+          "bis": 5
         }
       ]
     },
@@ -1777,16 +1720,8 @@
       "ort": "wegRivertonIronwood",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "wegRivertonIronwood.kanalweg",
-          "feld": [16, 55],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 11,
           "karte": "wegRivertonIronwood.kanalweg",
           "feld": [16, 55],
@@ -1827,7 +1762,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         }
       ]
     },
@@ -2166,7 +2101,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "wegRivertonIronwood.kanalweg",
           "feld": [8, 152],
@@ -2215,15 +2150,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "wegRivertonIronwood.kanalweg",
-          "feld": [12, 38],
-          "tut": "sitzt"
+          "bis": 5
         }
       ]
     },
@@ -2466,7 +2393,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "wegRivertonIronwood.bruecke",
           "feld": [22, 66],
@@ -2491,23 +2418,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 2,
+          "bis": 23,
           "karte": "wegRivertonIronwood.kanalweg",
           "feld": [13, 37],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 2,
+          "von": 23,
           "bis": 5
-        },
-        {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
-          "karte": "wegRivertonIronwood.kanalweg",
-          "feld": [13, 37],
-          "tut": "sitzt"
         }
       ]
     },
@@ -2766,7 +2685,7 @@
       "bloecke": [
         {
           "art": "arbeit",
-          "von": 6,
+          "von": 5,
           "bis": 12,
           "karte": "ironwood.aussen",
           "feld": [24, 28],
@@ -2800,15 +2719,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 3,
+          "bis": 23,
           "karte": "ironwood.aussen",
           "feld": [24, 28],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 3,
-          "bis": 6
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -3006,7 +2925,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 9,
           "karte": "ironwood.aussen",
           "feld": [32, 47],
@@ -3040,16 +2959,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "ironwood.kantine",
-          "feld": [27, 15],
-          "tut": "steht",
-          "blick": "unten"
+          "bis": 5
         }
       ],
       "questorte": ["ironwood.aussen"]
@@ -3169,7 +3079,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "ironwood.aussen",
           "feld": [58, 55],
@@ -3194,7 +3104,7 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 2,
+          "bis": 23,
           "karte": "ironwood.kantine",
           "feld": [30, 13],
           "tut": "steht",
@@ -3202,17 +3112,8 @@
         },
         {
           "art": "schlaf",
-          "von": 2,
+          "von": 23,
           "bis": 5
-        },
-        {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
-          "karte": "ironwood.kantine",
-          "feld": [30, 13],
-          "tut": "steht",
-          "blick": "unten"
         }
       ]
     },
@@ -3268,7 +3169,8 @@
           "blick": "unten"
         }
       ],
-      "fest_wenn": "nicht mamaInKantine oder nicht feierGesehen"
+      "fest_wenn": "nicht mamaInKantine oder nicht feierGesehen",
+      "nachtmensch": "nachtschicht"
     },
     "haraldsen": {
       "ort": "summitCity",
@@ -3321,7 +3223,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "riverton.bahnhofshalle",
           "feld": [12, 7],
@@ -3354,15 +3256,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "riverton.bahnhofshalle",
-          "feld": [10, 11],
-          "tut": "sitzt"
+          "bis": 5
         }
       ],
       "questorte": ["riverton.bahnhofshalle"],
@@ -5190,7 +5084,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 8,
           "karte": "ironwood.mamasZimmer",
           "feld": [5, 7],
@@ -5223,26 +5117,18 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 2,
+          "bis": 23,
           "karte": "ironwood.mamasZimmer",
           "feld": [3, 6],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 2,
+          "von": 23,
           "bis": 5,
           "karte": "ironwood.mamasZimmer",
           "feld": [9, 5],
           "tut": "liegt"
-        },
-        {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
-          "karte": "ironwood.mamasZimmer",
-          "feld": [3, 6],
-          "tut": "sitzt"
         }
       ],
       "questorte": ["ironwood.mamasZimmer"],
@@ -5397,7 +5283,8 @@
           "wenn": "sonntagRivertonGesehen und nicht clubkampfRivertonBesprochen und ausgangRivertonClubkampf != \"niederlage\"",
           "karte": "riverton.pavillon"
         }
-      ]
+      ],
+      "nachtmensch": "bahnhof"
     },
     "pratt": {
       "ort": "wegMapleCedar",
@@ -5465,7 +5352,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 9,
           "karte": "ironwood.kantine",
           "feld": [17, 8],
@@ -5499,16 +5386,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "ironwood.kantine",
-          "feld": [16, 12],
-          "tut": "steht",
-          "blick": "unten"
+          "bis": 5
         }
       ]
     },
@@ -6090,7 +5968,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 9,
           "karte": "riverton.aussen",
           "feld": [17, 18],
@@ -6123,23 +6001,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 2,
+          "bis": 23,
           "karte": "riverton.bahnhofshalle",
           "feld": [5, 11],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 2,
+          "von": 23,
           "bis": 5
-        },
-        {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
-          "karte": "riverton.bahnhofshalle",
-          "feld": [5, 11],
-          "tut": "sitzt"
         }
       ],
       "questorte": ["riverton.pavillon"],
@@ -6273,7 +6143,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "ironwood.museum",
           "feld": [12, 6],
@@ -6298,7 +6168,7 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 2,
+          "bis": 23,
           "karte": "ironwood.kantine",
           "feld": [10, 9],
           "tut": "steht",
@@ -6306,17 +6176,8 @@
         },
         {
           "art": "schlaf",
-          "von": 2,
+          "von": 23,
           "bis": 5
-        },
-        {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
-          "karte": "ironwood.kantine",
-          "feld": [10, 9],
-          "tut": "steht",
-          "blick": "unten"
         }
       ],
       "fest_wenn": "nicht glasfunkeGefunden"
@@ -7031,25 +6892,12 @@
       "ort": "lockport",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 0,
-          "bis": 6,
-          "karte": "lockport.aussen",
-          "feld": [48, 8],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
-          "bis": 8,
+          "von": 5,
+          "bis": 11,
           "karte": "lockport.aussen",
           "feld": [48, 8],
           "tut": "steht"
-        },
-        {
-          "art": "schlaf",
-          "von": 8,
-          "bis": 11
         },
         {
           "art": "freizeit",
@@ -7078,10 +6926,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "lockport.gasthaus",
           "feld": [3, 10],
           "tut": "sitzt"
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -7435,16 +7288,8 @@
       "ort": "ironwood",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
-          "karte": "ironwood.aussen",
-          "feld": [50, 25],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 11,
           "karte": "ironwood.aussen",
           "feld": [50, 25],
@@ -7469,15 +7314,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "ironwood.kantine",
           "feld": [24, 11],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -9228,16 +9073,8 @@
       "ort": "lockport",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
-          "karte": "lockport.bauernhaus",
-          "feld": [6, 7],
-          "tut": "steht"
-        },
-        {
           "art": "arbeit",
-          "von": 6,
+          "von": 5,
           "bis": 12,
           "karte": "lockport.bauernhaus",
           "feld": [6, 7],
@@ -9270,15 +9107,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 23,
           "karte": "lockport.bauernhaus",
           "feld": [6, 7],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -9322,22 +9159,15 @@
           "von": 5,
           "bis": 8
         }
-      ]
+      ],
+      "nachtmensch": "nachtschwaermer"
     },
     "botMara": {
       "ort": "riverton",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "riverton.pegelhaus",
-          "feld": [3, 4],
-          "tut": "steht"
-        },
-        {
           "art": "arbeit",
-          "von": 6,
+          "von": 5,
           "bis": 12,
           "karte": "riverton.pegelhaus",
           "feld": [3, 4],
@@ -9362,15 +9192,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 22,
+          "bis": 23,
           "karte": "riverton.bahnhofshalle",
           "feld": [14, 12],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -9378,16 +9208,8 @@
       "ort": "riverton",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
-          "karte": "riverton.spielwarenladen",
-          "feld": [6, 4],
-          "tut": "steht"
-        },
-        {
           "art": "arbeit",
-          "von": 6,
+          "von": 5,
           "bis": 12,
           "karte": "riverton.spielwarenladen",
           "feld": [6, 4],
@@ -9412,15 +9234,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "riverton.bahnhofshalle",
           "feld": [2, 11],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -9428,16 +9250,8 @@
       "ort": "riverton",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
-          "karte": "riverton.pavillon",
-          "feld": [16, 14],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 11,
           "karte": "riverton.bahnhofshalle",
           "feld": [13, 8],
@@ -9462,15 +9276,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 23,
           "karte": "riverton.pavillon",
           "feld": [16, 14],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -9571,16 +9385,8 @@
       "ort": "wegRivertonIronwood",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "wegRivertonIronwood.scheune",
-          "feld": [5, 6],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 12,
           "karte": "wegRivertonIronwood.scheune",
           "feld": [5, 6],
@@ -9613,15 +9419,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 22,
+          "bis": 23,
           "karte": "wegRivertonIronwood.scheune",
           "feld": [5, 6],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -9673,7 +9479,8 @@
           "von": 13,
           "bis": 16
         }
-      ]
+      ],
+      "nachtmensch": "nachtschicht"
     },
     "botLars": {
       "ort": "steinbruch",
@@ -9737,16 +9544,8 @@
       "ort": "ironwood",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
-          "karte": "ironwood.wohnungBlau",
-          "feld": [5, 7],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "ironwood.wohnungBlau",
           "feld": [5, 7],
@@ -9779,15 +9578,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "ironwood.wohnungBlau",
           "feld": [8, 7],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -9795,16 +9594,8 @@
       "ort": "riverton",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
-          "karte": "riverton.aussen",
-          "feld": [52, 33],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 11,
           "karte": "riverton.aussen",
           "feld": [52, 33],
@@ -9829,14 +9620,14 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 2,
+          "bis": 23,
           "karte": "riverton.bahnhofshalle",
           "feld": [4, 11],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 2,
+          "von": 23,
           "bis": 5
         }
       ]
@@ -9845,16 +9636,8 @@
       "ort": "ironwood",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "ironwood.wohnungGrau",
-          "feld": [3, 3],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 11,
           "karte": "ironwood.wohnungGrau",
           "feld": [3, 3],
@@ -9895,7 +9678,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         }
       ]
     },
@@ -9904,7 +9687,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 12,
           "karte": "ironwood.werkstatt",
           "feld": [5, 4],
@@ -9937,15 +9720,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 3,
+          "bis": 23,
           "karte": "ironwood.werkstatt",
           "feld": [5, 4],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 3,
-          "bis": 6
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -9953,16 +9736,8 @@
       "ort": "ironwood",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "ironwood.museum",
-          "feld": [21, 7],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 11,
           "karte": "ironwood.museum",
           "feld": [21, 7],
@@ -9987,7 +9762,7 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 22,
+          "bis": 23,
           "karte": "ironwood.museum",
           "feld": [15, 8],
           "tut": "steht",
@@ -9995,8 +9770,8 @@
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -10048,7 +9823,8 @@
           "von": 17,
           "bis": 20
         }
-      ]
+      ],
+      "nachtmensch": "nachtschicht"
     },
     "zane": {
       "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
@@ -10087,11 +9863,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 9
         }
       ]
@@ -10128,16 +9904,16 @@
         {
           "art": "zuhause",
           "von": 20,
-          "bis": 1
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 4,
+          "von": 5,
           "bis": 9
         }
       ]
@@ -10174,16 +9950,16 @@
         {
           "art": "zuhause",
           "von": 20,
-          "bis": 1
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 4,
+          "von": 5,
           "bis": 9
         }
       ]
@@ -10338,11 +10114,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 4
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 4,
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 7
         }
       ]
@@ -10384,13 +10165,18 @@
           "tut": "sitzt"
         },
         {
-          "art": "schlaf",
+          "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 0,
+          "von": 5,
           "bis": 7
         }
       ]

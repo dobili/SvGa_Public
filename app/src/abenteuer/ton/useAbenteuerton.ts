@@ -4,21 +4,43 @@
  * Musik von Anfang an (Wunsch des Autors, 28.11.2026): Das Abenteuer klingt unabhängig vom
  * allgemeinen Ton der App (dessen Vorgabe „aus“ gilt für die Lern-App); still wird es nur über
  * seinen eigenen Stummschalter oder die Lautstärkeregler.
+ * Zurück aus dem Hintergrund (Befund des Autors, 23.12.2026: nach einer Nachricht keine Musik mehr):
+ * Das iPhone hält den Tonerzeuger an, wenn man die App wechselt. Wecken durfte ihn bis dahin nur der
+ * eingeschaltete Ton der Lern-App, dessen Vorgabe „aus“ ist; das Abenteuer blieb stumm. Jetzt weckt
+ * es ihn selbst, beim Zurückkommen und bei jeder Berührung, und holt Stücke nach, deren Laden der
+ * Wechsel abgebrochen hat.
  *
- * Rolle im Gesamtbild: einmal in anbindung/AbenteuerAnsicht.tsx aufgerufen.
- * Abhängigkeiten: app/einstellungen.ts, ton/tonregie.ts.
+ * Rolle im Gesamtbild: aufgerufen in anbindung/AbenteuerAnsicht.tsx, AufgabenAnsicht.tsx und
+ * Besprechung.tsx, für die Partie in ton/usePartiemusik.ts.
+ * Zwischen den Ansichten des Spiels reißt der Ton nicht ab (23.12.2026, ton/tonuebergabe.ts).
+ * Abhängigkeiten: app/einstellungen.ts, ton/tonregie.ts, ton/tonuebergabe.ts.
  */
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useEinstellungen } from "../../app/einstellungen";
 import { tonregie } from "./tonregie";
+import { gibTonAb, haltTonWach, lassTonSchlafen, tonLaeuft, uebernimmTon } from "./tonuebergabe";
 
-/** Stellt Lautstärken ein und blendet beim Verlassen aus. Eingaben: keine; Ausgabe: keine. */
-export function useAbenteuerton(): void {
+/**
+ * Führt den Ton des Abenteuers, solange die Ansicht zu sehen ist: Lautstärken, Stummschalter,
+ * Übergabe an die nächste Ansicht des Spiels, Ausblenden beim Verlassen.
+ * Eingabe `nurWeiter`: Die Ansicht führt nur Ton weiter, der schon läuft. Beispiel: Die Besprechung
+ * aus dem Tagebuch behält die Musik der Karte; aus „Meine Partien“ geöffnet bleibt sie still.
+ */
+export function useAbenteuerton(nurWeiter = false): void {
   const { abenteuerton } = useEinstellungen();
+  const { stumm } = abenteuerton;
+  const [fuehrt] = useState(() => !nurWeiter || tonLaeuft());
+  // Vor dem ersten Ton, damit der Tonerzeuger gleich in der richtigen Tonsitzung entsteht.
   useEffect(() => {
-    tonregie.stelleEin(abenteuerton, true);
-  }, [abenteuerton]);
+    if (!fuehrt) return;
+    uebernimmTon();
+    if (stumm) lassTonSchlafen();
+    else haltTonWach();
+  }, [fuehrt, stumm]);
   useEffect(() => {
-    return () => tonregie.verlassen();
-  }, []);
+    if (fuehrt) tonregie.stelleEin(abenteuerton, true);
+  }, [fuehrt, abenteuerton]);
+  useEffect(() => {
+    if (fuehrt) return gibTonAb;
+  }, [fuehrt]);
 }

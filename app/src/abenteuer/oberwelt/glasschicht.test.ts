@@ -27,8 +27,8 @@ interface Tween {
   staerke?: number;
 }
 
-/** Eine Szene, die Tweens nur aufschreibt, mit dem Diner als einzigem Haus. */
-function diner() {
+/** Eine Szene, die Tweens nur aufschreibt, mit einem Möbel (Vorgabe: der Diner). */
+function szeneMit(moebel: object = { name: "mf4Diner" }, rahmen = "") {
   const tweens: Tween[] = [];
   const bilder: { alpha: number }[] = [];
   const bild = () => {
@@ -46,15 +46,23 @@ function diner() {
     textures: { exists: () => true },
     tweens: { killTweensOf: () => undefined, add: (t: Tween) => tweens.push(t) },
   } as unknown as Phaser.Scene;
-  const haus = { x: 0, y: 0, alpha: 1, scaleX: 1, scaleY: 1, getTopLeft: () => ({ x: 0, y: 0 }) };
-  gemerkte.liste = [{ moebel: { name: "mf4Diner" }, bild: haus, zuschnitt: undefined, grund: 1 }];
+  const haus = {
+    frame: { name: rahmen },
+    x: 0,
+    y: 0,
+    alpha: 1,
+    scaleX: 1,
+    scaleY: 1,
+    getTopLeft: () => ({ x: 0, y: 0 }),
+  };
+  gemerkte.liste = [{ moebel, bild: haus, zuschnitt: undefined, grund: 1 }];
   const schicht = new Glasschicht(szene, 1, { breite: 500, hoehe: 500 });
-  return { schicht, tweens, scheibe: () => bilder[0]?.alpha };
+  return { schicht, tweens, haus, bilder, scheibe: () => bilder[0]?.alpha };
 }
 
 describe("Glasschicht", () => {
   it("schaltet Scheibe und Schein zusammen aus, wenn drinnen alle schlafen", () => {
-    const { schicht, tweens, scheibe } = diner();
+    const { schicht, tweens, scheibe } = szeneMit();
     schicht.setzeWache(["mapleFalls.diner"]);
     schicht.zeige(1, true);
     expect(scheibe()).toBe(1);
@@ -68,11 +76,26 @@ describe("Glasschicht", () => {
   });
 
   it("beginnt das Blenden nicht neu, wenn sich nichts ändert", () => {
-    const { schicht, tweens } = diner();
+    const { schicht, tweens } = szeneMit();
     schicht.setzeWache(["mapleFalls.diner"]);
     schicht.zeige(1, false);
     const anzahl = tweens.length;
     schicht.zeige(1, false);
     expect(tweens).toHaveLength(anzahl);
+  });
+
+  it("zeigt bei einer Schiebetür nur die Scheibe der Stufe, die gerade offen steht", () => {
+    const name = "rv8GlastuerNord";
+    const folge = [name, `${name}Zwischen1`, `${name}Zwischen2`, `${name}Offen`];
+    const { schicht, haus, bilder } = szeneMit({ name, tuerbilder: { folge } }, name);
+    const sichtbar = () => {
+      schicht.zeige(1, true);
+      return bilder.map((b) => b.alpha);
+    };
+    expect(sichtbar()).toEqual([1, 0, 0]);
+    haus.frame.name = `${name}Zwischen2`;
+    expect(sichtbar()).toEqual([0, 0, 1]);
+    haus.frame.name = `${name}Offen`;
+    expect(sichtbar()).toEqual([0, 0, 0]);
   });
 });

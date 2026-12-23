@@ -42,3 +42,25 @@ describe("geschichtslage", () => {
     expect(festgehalten({ bullyJojoBesiegt: true })).toEqual([]);
   });
 });
+
+describe("Noch nicht begonnene Hauptaufgaben (23.12.2026)", () => {
+  /** Hält eine Hauptaufgabe, die so beginnt, ihre Figur fest, bevor sie läuft? */
+  const haelt = (start: object): boolean => {
+    const schritt = { ereignis: { art: "ort", karte: "x.y" }, ziel: { objekt: "abe" } };
+    const quest = { kennung: "x.probe", haupt: true, start, schritte: [schritt] };
+    const daten = { quests: [quest], runden: [], begegnungen: [] } as unknown as Spieldaten;
+    const stand = { dialogvariablen: {}, quests: [] } as unknown as Abenteuerstand;
+    const figuren = [{ kennung: "x.abe", sprite: "figuren/abe.png" }];
+    const ort = { kennung: "x", figuren } as unknown as Ortdaten;
+    const plan = { figuren: { abe: { ort: "x", bloecke: [] } } } as unknown as Tagesablaeufe;
+    return geschichtslage("x.y", ort, stand, daten, {}, plan, NACHMITTAG).fest.has("abe");
+  };
+
+  it("halten ihre Figur, wenn sie beim Betreten eines Orts beginnen", () => {
+    expect(haelt({ art: "ort", karte: "x.y" })).toBe(true);
+  });
+
+  it("halten sie nicht, wenn sie mit einem Gespräch beginnen: Dann laufen sie schon vorher", () => {
+    expect(haelt({ art: "dialog", knoten: "x.start" })).toBe(false);
+  });
+});

@@ -65,7 +65,9 @@ def test_nachrunden_wirkt_nur_im_rechteck_und_hoechstens_bis_zur_schranke():
 def test_ufer_der_szenen_ohne_ecken():
     """Jede Stelle aus ``ufer_rund``: vorher eine Ecke, nachher keine über ``KNICK_HOECHSTENS``."""
     szenen = _mit("ufer_rund")
-    assert {"cedar-creek-aussen", "cedar-creek-aussen-samstag", "weg-cedar-riverton-zedernwald"} <= set(szenen)
+    assert {"cedar-creek-aussen", "cedar-creek-aussen-samstag", "weg-cedar-riverton-zedernwald"} <= set(
+        szenen
+    )
     for name, szene in szenen.items():
         wasser, stellen = _wasser(szene), szene["ufer_rund"]
         vorher = _groesster_knick(wasser, stellen, None)

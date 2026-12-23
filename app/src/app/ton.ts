@@ -74,6 +74,29 @@ export function verwirfTonerzeuger(): void {
   erzeuger = null;
 }
 
+/**
+ * Ersetzt den Tonerzeuger durch einen neuen und weckt ihn; aufzurufen in einer Berührung.
+ * Warum (Befund des Autors, 23.12.2026): Am iPhone kann er „running“ melden und doch stumm bleiben
+ * oder sich nach einer Unterbrechung nicht mehr wecken lassen; dann hilft nur ein neuer.
+ */
+export function erneuereTonerzeuger(): void {
+  const alt = erzeuger;
+  erzeuger = null;
+  if (alt && alt.state !== "closed")
+    alt.close().catch((fehler: unknown) => console.warn("Tonerzeuger nicht geschlossen:", fehler));
+  entsperreTon();
+}
+
+/** Hält den Tonerzeuger kurz an und weckt ihn wieder; aufzurufen in einer Berührung. */
+export function weckeTonNeu(): void {
+  mitTon((ctx) => {
+    ctx
+      .suspend()
+      .then(() => ctx.resume())
+      .catch((fehler: unknown) => console.warn("Ton nicht neu geweckt:", fehler));
+  });
+}
+
 function holeErzeuger(): AudioContext | null {
   if (seiteGeht) return null;
   if (erzeuger && erzeuger.state !== "closed") return erzeuger;
@@ -121,6 +144,11 @@ if (typeof window !== "undefined") {
  */
 export function tonErzeuger(): AudioContext | null {
   return holeErzeuger();
+}
+
+/** Der Tonerzeuger, wenn es schon einen gibt; legt keinen an (Beobachter, abenteuer/ton/tonwache.ts). */
+export function vorhandenerTonErzeuger(): AudioContext | null {
+  return erzeuger;
 }
 
 /**

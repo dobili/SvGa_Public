@@ -2607,7 +2607,7 @@
         {
           "kennung": "lockport.imogen",
           "name": "figur.imogen.name",
-          "sprite": "figuren/statist-18.png",
+          "sprite": "figuren/imogen.png",
           "dialog": "lockport-aussen.tafel_schleuse"
         },
         {
@@ -3197,6 +3197,12 @@
             "karte": "ironwood.museum",
             "ausloeser": "museumAusgang"
           }
+        },
+        {
+          "name": "dingSchalter1",
+          "karte": "ironwood.museum",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.fahrkartenschalter"
         },
         {
           "name": "museumAusgang",
@@ -5440,6 +5446,12 @@
           "karte": "portDelacroix.musikhaus",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.klavier"
+        },
+        {
+          "name": "dingKlavier9",
+          "karte": "portDelacroix.musikhaus",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.klavier_plane"
         }
       ],
       "club": {

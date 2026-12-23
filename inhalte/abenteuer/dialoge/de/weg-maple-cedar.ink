@@ -312,7 +312,7 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
     // Plausibilität Akt 1 (11.12.2026): Walt wusste von der Tafel, ohne dass es ihm jemand sagte.
     // Jetzt hängt sein Zettel auch hier, und er fragt.
     Das Gatter steht einen Spalt offen. Am Pfosten ein Zettel: „Wer die Tafel am Ortsausgang gelöst hat, darf helfen.“ #sprecher:erzaehler
-    Dahinter winkt ein Mann mit Strohhut. „Wegen dem Zettel? Die Tafel gelöst?“ Du nickst. „Dann komm rein, Gatter zu.“ #sprecher:erzaehler
+    Dahinter winkt ein Mann mit grüner Kappe. „Wegen dem Zettel? Die Tafel gelöst?“ Du nickst. „Dann komm rein, Gatter zu.“ #sprecher:erzaehler
     -> END
 - else:
     Das Gatter ist zu. Am Pfosten ein Zettel: „Kühe ausgebüxt. Bin suchen. W. Miller.“ #sprecher:erzaehler

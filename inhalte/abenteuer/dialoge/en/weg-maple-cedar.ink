@@ -309,7 +309,7 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
     // Plausibilität Akt 1 (11.12.2026): Walt wusste von der Tafel, ohne dass es ihm jemand sagte.
     // Jetzt hängt sein Zettel auch hier, und er fragt.
     The gate stands ajar. A note on the post: “Whoever solved the board at the edge of town may help.” #sprecher:erzaehler
-    Behind it a man in a straw hat waves. “About the note? Solved the board?” You nod. “Then come on in, gate shut.” #sprecher:erzaehler
+    Behind it a man in a green cap waves. “About the note? Solved the board?” You nod. “Then come on in, gate shut.” #sprecher:erzaehler
     -> END
 - else:
     The gate is shut. A note on the post: “Cows got loose. Out looking. W. Miller.” #sprecher:erzaehler

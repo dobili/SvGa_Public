@@ -111,7 +111,7 @@ It's very good. I just wanted to tell you. #sprecher:ambrose #stimmung:friedlich
 {not amplatz: -> ezra_unterwegs}
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
-A young man with a whistle around his neck and a clipboard under his arm comes running up. #sprecher:erzaehler
+A young man with a guitar on his back and a whistle around his neck comes running up. #sprecher:erzaehler
 {lebendschachBelohnt:There you are! Our general from the woods.|Ezra, I'm the counselor here. You're the chess kid everyone's talking about?} Tonight there's {lagerfeuerGesehen:another }campfire. #sprecher:ezra #stimmung:froh
 -> ezra_regeln
 
@@ -146,7 +146,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
     }
     -> END
 - "remis":
-    A draw in Losing Chess. That's rare. I'll put it on the clipboard. #sprecher:ezra #stimmung:laechelt
+    A draw in Losing Chess. That's rare. I'll write that down. #sprecher:ezra #stimmung:laechelt
     -> ezra_angebot
 - else:
     You paid too much attention. In Losing Chess, that's a mistake. #sprecher:ezra #stimmung:lacht
@@ -344,7 +344,7 @@ Another round of Bughouse? I'll take the board next to you. #sprecher:sam #stimm
 = tandemliste
 {tandemlisteGeschenkt: -> END}
 ~ tandemlisteGeschenkt = true
-Ezra tears a sheet off his clipboard and presses it into your hand: lines for wins, circles for tickles. #sprecher:erzaehler
+Ezra tears a sheet from his notepad and presses it into your hand: lines for wins, circles for tickles. #sprecher:erzaehler
 The circles win. Always. #sprecher:ezra #stimmung:lacht
 ~ gibFund("tandemliste")
 -> END
@@ -363,7 +363,7 @@ The circles win. Always. #sprecher:ezra #stimmung:lacht
 
 === hollis_erstes_treffen ===
 ~ hollisGetroffen = true
-Under one of the giant trees stands a ranger, binoculars around her neck. The board sits on a root. #sprecher:erzaehler
+Under one of the giant trees stands a ranger in a broad green hat. The board sits on a root. #sprecher:erzaehler
 Above you a woodpecker is at work. #sprecher:erzaehler
 Hollis. I only play outdoors. #sprecher:hollis #stimmung:laechelt
 I can't think indoors. #sprecher:hollis #stimmung:laechelt
@@ -503,13 +503,13 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
 === hollis_unterwegs ===
 {
 - tageszeit == "morgen":
-    {hollisGetroffen:Hollis|A ranger with binoculars round her neck} is standing outside the green cabin, lacing up her boots. #sprecher:erzaehler
+    {hollisGetroffen:Hollis|A ranger in a broad hat} is standing outside the green cabin, lacing up her boots. #sprecher:erzaehler
     From eight I'm under the giant trees. The board waits on its root. #sprecher:hollis #stimmung:laechelt
 - tageszeit == "tag":
-    {hollisGetroffen:Hollis|A ranger with binoculars round her neck} is standing by a camping chair eating an apple, binoculars on her chest. #sprecher:erzaehler
+    {hollisGetroffen:Hollis|A ranger in a broad hat} is standing by a camping chair eating an apple. #sprecher:erzaehler
     Lunch. Then back outside to the board. I only play outdoors. #sprecher:hollis #stimmung:laechelt
 - else:
-    {hollisGetroffen:Hollis|A ranger with binoculars round her neck} is standing at the fire pit, looking into the flames. #sprecher:erzaehler
+    {hollisGetroffen:Hollis|A ranger in a broad hat} is standing at the fire pit, looking into the flames. #sprecher:erzaehler
     Evenings I don't play. Evenings I listen to the forest. Tomorrow under the trees. #sprecher:hollis #stimmung:nachdenklich
 }
 -> END

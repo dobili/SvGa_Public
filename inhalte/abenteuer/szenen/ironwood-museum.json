@@ -199,6 +199,11 @@
       "feld": [1, 12]
     },
     {
+      "name": "dingSchalter1",
+      "feld": [3, 4],
+      "auf_moebel": true
+    },
+    {
       "name": "fundGlasfunke",
       "feld": [18, 12]
     },

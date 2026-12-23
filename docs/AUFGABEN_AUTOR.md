@@ -168,6 +168,16 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
       neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
       dir stehen und versperrt den Weg. Passt das so?
+- [ ] N3560. **Musik nach Partien und Rätseln (0.4.24, nur Beta, dein Befund):** Spiele mehrere Partien und Rätsel
+      hintereinander, ohne die Karte zu wechseln, am besten mit deinen Kopfhörern. Die Musik läuft im Rätsel
+      weiter und kommt nach einer Partie in etwa zwei Sekunden zurück. Bleibt sie doch einmal weg: Wechsle
+      nicht die Karte, sondern halte „Profil“ drei Sekunden gedrückt, tippe auf dieser Seite beim
+      Schach-Abenteuer auf „Tonprotokoll kopieren“ und schick mir den Text.
+- [ ] N3561. **Riverton (0.4.24, nur Beta, deine Befunde):** Die Marktstände sind neu gezeichnet. In Slicks
+      Wohnwagen stehen drei verschiedene Dosenpokale und ein Umzugskarton, nach dem Packen ist er zugeklebt.
+- [ ] N3562. **Schulbeginn und Zurufe (0.4.24, nur Beta, deine Befunde; am Anfang eines neuen Spiels):** Der
+      Schulvormittag vergeht jetzt, wenn du nach Juno die Schule betrittst, danach kommt der Coach zu dir.
+      Ivy und Jonah in Cedar Creek reden erst mit dir, wenn du in ihrer Nähe bist.
 - [ ] N3556. **Erster Besuch, danach ohne Netz (0.4.23, nur Beta, am besten auf einem iPhone):** Öffne die
       Beta-Seite in einem Browser, in dem du sie noch nie geöffnet hattest, tippe auf „Spielen“, lade das
       Schach-Abenteuer herunter und warte, bis es bereit ist. Schalte dann den Flugmodus ein und öffne „Spielen“,

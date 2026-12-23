@@ -205,7 +205,7 @@ Take your time, my child. The seal has waited this long, it can wait for one mor
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === teague_unterwegs ===
-{ablauf == "nacht": In the cafeteria Mr. Teague stands at the counter, a mug of tea in his hand, telling stories from the old days.|Mr. Teague is sitting outside on a bench, the museum key on a string around his neck.} #sprecher:erzaehler
+{ablauf == "nacht": In the cafeteria Mr. Teague stands at the end of the row of tables, a mug of tea in his hand, telling stories from the old days.|Mr. Teague is sitting outside on a bench, the museum key on a string around his neck.} #sprecher:erzaehler
 The museum is closed. It's only open when I'm there, after all. #sprecher:teague #stimmung:laechelt
 -> END
 

@@ -38,7 +38,7 @@ VAR amplatz = true
 
 === dolores_erstes_treffen ===
 ~ doloresGetroffen = true
-Hinter einem Holzkasten mit einem Brett darauf wartet eine Puppe mit Zylinder und rotem Mantel. Daneben steht eine Frau in einem Mantel voller Sterne. #sprecher:erzaehler
+Hinter einem Holzkasten mit einem Brett darauf wartet eine Puppe mit Zylinder und rotem Mantel. Daneben steht eine Frau in lila Weste, mit großen goldenen Ohrringen. #sprecher:erzaehler
 Dolores, Schaustellerin. Das hier ist der Schachtürke. #sprecher:dolores #stimmung:froh
 Er hat noch nie verloren. #sprecher:dolores #stimmung:froh
 Den ersten hat Wolfgang von Kempelen gebaut, 1770. Er hat gegen Napoleon gespielt und gegen Benjamin Franklin. #sprecher:dolores #stimmung:laechelt
@@ -99,13 +99,13 @@ Die Puppe des Schachautomaten hält die Hände still über dem Brett. Gespielt w
 {lieferungFuerDolores and not lieferungAbgegeben: -> dolores_lieferung}
 {
 - tageszeit == "morgen":
-    Dolores steht am Marktstand und sucht sich Äpfel aus, den Mantel voller Sterne über dem Arm. #sprecher:erzaehler
+    Dolores steht am Marktstand und sucht sich Äpfel aus. #sprecher:erzaehler
     Die Puppe schläft noch. Um neun darf man raten. #sprecher:dolores #stimmung:laechelt
 - tageszeit == "tag":
-    Dolores steht an einer Bierbank und isst eine Brezel, den Mantel voller Sterne über dem Arm. #sprecher:erzaehler
+    Dolores steht an einer Bierbank und isst eine Brezel. #sprecher:erzaehler
     Mittag. Die Puppe wartet, sie ist geduldig. #sprecher:dolores #stimmung:laechelt
 - else:
-    Dolores lehnt am Rand der Zuschauerbänke, den Mantel voller Sterne um die Schultern, und sieht den Lichterketten zu. #sprecher:erzaehler
+    Dolores lehnt am Rand der Zuschauerbänke und sieht den Lichterketten zu. #sprecher:erzaehler
     Die Puppe hat Feierabend. Morgen darf man wieder raten. #sprecher:dolores #stimmung:laechelt
 }
 -> END

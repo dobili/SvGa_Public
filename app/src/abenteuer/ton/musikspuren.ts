@@ -20,7 +20,7 @@ import {
   type Spurangabe,
   type Spurname,
 } from "./spurenmischung";
-import { MUSIK_AUS_S, Musikblende } from "./musikblende";
+import { MUSIK_AUS_S, MUSIK_EIN_S, Musikblende } from "./musikblende";
 import { Spurenstueck } from "./spurenspieler";
 
 /** Kürzeste Blende (Sekunden), damit eine Rampe nie auf ihren eigenen Startpunkt fällt. */
@@ -64,32 +64,40 @@ export class Musikspuren {
   }
 
   /**
-   * Lädt und startet die Spuren. Ausgabe false, wenn es keinen Grund gibt (dann spielt der
-   * Tonspieler die volle Mischung). `gilt` sagt nach dem Laden, ob der Wunsch noch aktuell ist.
+   * Lädt und startet die Spuren. Ausgabe false, wenn eine Spur fehlt (dann spielt der
+   * Tonspieler die volle Mischung). `gilt` sagt nach dem Laden, ob der Wunsch noch aktuell ist;
+   * `einDauer` ist das Einblenden in Sekunden.
    */
   async starte(
     angabe: string,
     stamm: string,
     a: Spurangabe,
     gilt: () => boolean,
+    einDauer = MUSIK_EIN_S,
   ): Promise<boolean> {
-    const geladen = await Promise.all(
-      a.spuren.map(
-        async (s) => [s, await this.hole(spurschluessel(stamm, s), [spurpfad(stamm, s)])] as const,
-      ),
-    );
+    const geladen = await this.ladeSpuren(stamm, a);
     const puffer = new Map<Spurname, AudioBuffer>();
     for (const [s, p] of geladen) if (p) puffer.set(s, p);
-    if (!puffer.has("grund")) return false;
+    // Fehlt oder scheitert eine Spur, klingt die volle Mischung statt eines Lochs im Stück.
+    if (puffer.size < a.spuren.length) return false;
     if (!gilt()) return true;
     // Kam inzwischen ein anderes Stück in Spuren dazwischen, blendet es jetzt aus.
     this.stoppe(MUSIK_AUS_S);
-    const ein = this.blende.einblenden(this.ctx.currentTime);
+    const ein = this.blende.einblenden(this.ctx.currentTime, einDauer);
     const stueck = new Spurenstueck(this.ctx, this.ziel, angabe, a, puffer, ein);
     stueck.setzeLage(this.lage);
     this.stueck = stueck;
     this.stamm = stamm;
     return true;
+  }
+
+  /** Lädt die Spuren eines Stücks in den Vorrat, ohne sie zu spielen, und gibt sie zurück. */
+  ladeSpuren(stamm: string, a: Spurangabe): Promise<(readonly [Spurname, AudioBuffer | null])[]> {
+    return Promise.all(
+      a.spuren.map(
+        async (s) => [s, await this.hole(spurschluessel(stamm, s), [spurpfad(stamm, s)])] as const,
+      ),
+    );
   }
 
   /** Blendet das laufende Stück aus; danach vergisst der Vorrat seine Spuren (Speicher). */

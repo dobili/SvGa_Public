@@ -124,7 +124,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
     -> END
 }
 ~ pruittGetroffen = true
-Something beeps. From behind the saloon comes an old man in a straw hat, sweeping a device on a pole over the ground. #sprecher:erzaehler #klang:metalldetektor
+Something beeps. From behind the saloon comes an old man in a wide-brimmed hat, sweeping a device on a pole over the ground. #sprecher:erzaehler #klang:metalldetektor
 Horseshoe nail. The forty-third this week. #sprecher:pruitt #stimmung:laechelt
 Visitors! Haven't had any since April. #sprecher:pruitt #stimmung:froh
 Pruitt. I'm the population. #sprecher:pruitt #stimmung:froh
@@ -158,7 +158,7 @@ Most folks ask about the gold. #sprecher:pruitt #stimmung:laechelt
 // mit ambrose.angekommen; Junos gelbe Blume auf e4, das einzige Farbige im Bild.
 {not pruittGetroffen:
     ~ pruittGetroffen = true
-    An old man with a straw hat and a metal detector hurries over between the crosses, as fast as his knees allow. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
+    An old man with a wide-brimmed hat and a metal detector hurries over between the crosses, as fast as his knees allow. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
     Pruitt. I'm the population. #sprecher:pruitt #stimmung:laechelt
 - else:
     // Gehdauer (gehdauer.py, 3.12.2026): Wer Pruitt schon kennt, wartete sonst 12 s, bis er gehend
@@ -370,10 +370,10 @@ Now I've got a neighbor with a name. #sprecher:pruitt #stimmung:laechelt
 === pruitt_unterwegs ===
 {
 - tageszeit == "morgen":
-    {pruittGetroffen:Pruitt|A man in a leather apron} is standing at the scales in the store, weighing out a handful of horseshoe nails. #sprecher:erzaehler
+    {pruittGetroffen:Pruitt|A man in a leather vest} is standing at the scales in the store, weighing out a handful of horseshoe nails. #sprecher:erzaehler
     Nails by weight, like the old days. From nine I'm over in the saloon. #sprecher:pruitt #stimmung:neutral
 - else:
-    {pruittGetroffen:Pruitt|A man in a leather apron} is standing in the post office in front of the pigeonholes, looking into an empty one. #sprecher:erzaehler
+    {pruittGetroffen:Pruitt|A man in a leather vest} is standing in the post office in front of the pigeonholes, looking into an empty one. #sprecher:erzaehler
     No mail. Same as every day. At one I'm back in the saloon. #sprecher:pruitt #stimmung:neutral
 }
 -> END

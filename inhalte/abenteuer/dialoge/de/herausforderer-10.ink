@@ -198,7 +198,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_opa_walter_erst ===
 ~ getroffenBotOpaWalter = true
-Ein alter Mann mit Schiebermütze tritt ungeduldig von einem Fuß auf den anderen. #sprecher:erzaehler
+Ein alter Mann mit weißem Bart und Brille tritt ungeduldig von einem Fuß auf den anderen. #sprecher:erzaehler
 Walter! Opa Walter für alle, die schnell genug fragen. Ich ziehe, bevor du ausgeatmet hast. #sprecher:botOpaWalter #stimmung:laechelt
 Ich bin zur Luftkur hier oben in den Bergen. Meine Ilse hütet derweil unser Stadthaus in Capital Arena. #sprecher:botOpaWalter #stimmung:laechelt
 Sie sucht seit sechzig Jahren den schönen Zug. Ich finde den schnellen. #sprecher:botOpaWalter #stimmung:laechelt
@@ -298,7 +298,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_fm_duarte_erst ===
 ~ getroffenBotFmDuarte = true
-Ein Mann in Feuerwehrhose mit roten Hosenträgern streckt sich und lässt die Schultern kreisen. #sprecher:erzaehler
+Ein Mann im lila Pullover streckt sich und lässt die Schultern kreisen. #sprecher:erzaehler
 Duarte. Bei Alarm sitze ich in vierzig Sekunden im Wagen. Am Brett bin ich genauso schnell beim König. #sprecher:botFmDuarte #stimmung:laechelt
 Ich greife ihn an, wo immer ich ihn finde. Aufräumen kann man hinterher. #sprecher:botFmDuarte #stimmung:laechelt
 Den Meistertitel hab ich mir zwischen zwei Einsätzen erspielt. Die Kollegen haben vom Wagen aus zugeschaut. #sprecher:botFmDuarte #stimmung:laechelt
@@ -396,7 +396,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_gm_ivanova_erst ===
 ~ getroffenBotGmIvanova = true
-Eine Frau mit strengem Haarknoten schließt ein Buch und behält den Finger als Lesezeichen darin. #sprecher:erzaehler
+Eine blonde Frau im dunklen Blazer schließt ein Buch und behält den Finger als Lesezeichen darin. #sprecher:erzaehler
 Ivanova. Ich tausche ab, bis nur noch das Wesentliche übrig ist. #sprecher:botGmIvanova #stimmung:laechelt
 Im Endspiel gibt es keine Ausreden mehr. Jeder Zug ist richtig oder falsch. #sprecher:botGmIvanova #stimmung:laechelt
 Meine Lehrerin ließ mich ein Jahr lang nur Endspiele spielen. Ich war zwölf und habe sie dafür gehasst. Heute danke ich ihr. #sprecher:botGmIvanova #stimmung:laechelt
@@ -592,8 +592,8 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_frau_hoffmann_erst ===
 ~ getroffenBotFrauHoffmann = true
-Eine Frau mit Schürze und hochgesteckten Locken stemmt die Hände in die Hüften. #sprecher:erzaehler
-Hoffmann, mir gehört der Laden. Kaffee gibt's gleich, Schach sofort. #sprecher:botFrauHoffmann #stimmung:laechelt
+Eine Frau in lila Bluse stemmt die Hände in die Hüften. #sprecher:erzaehler
+{amplatz:Hoffmann, mir gehört der Laden. Kaffee gibt's gleich, Schach sofort.|Hoffmann, mir gehört das Café in der Stadt. Kaffee gibt's dort, Schach sofort.} #sprecher:botFrauHoffmann #stimmung:laechelt
 Mein König bleibt, wo er ist. Alles andere geht nach vorn, die Dame vorneweg, sobald der Weg frei ist. #sprecher:botFrauHoffmann #stimmung:laechelt
 Als junges Ding hab ich in einem Kaffeehaus bedient. Die Herren dort spielten den ganzen Tag. Irgendwann hab ich mitgespielt und sie alle abgeräumt. #sprecher:botFrauHoffmann #stimmung:laechelt
 -> bot_frau_hoffmann_rat ->
@@ -789,7 +789,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_wim_okafor_erst ===
 ~ getroffenBotWimOkafor = true
-Eine Frau in dunkelblauer Uniform steht kerzengerade da und nickt knapp. #sprecher:erzaehler
+Eine Frau im roten Karohemd steht kerzengerade da und nickt knapp. #sprecher:erzaehler
 Okafor, Polizeimeisterin. Am Brett trage ich den Titel WIM, Internationale Meisterin der Frauen. #sprecher:botWimOkafor #stimmung:laechelt
 Meine Tante führt die Bibliothek in Cedar Creek. Mit acht Jahren kam ich in ihren Schachclub und habe jede Partie verloren. #sprecher:botWimOkafor #stimmung:laechelt
 Da hab ich verteidigen gelernt. Erst wenn alles sicher ist, greife ich an. Dienst ist Dienst. #sprecher:botWimOkafor #stimmung:laechelt

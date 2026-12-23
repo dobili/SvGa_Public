@@ -746,13 +746,13 @@ Der Coach und Sam gehen voraus zur Bibliothek. #sprecher:erzaehler #gehe:coachCe
 // Stammbank am Platz und liest nachmittags eine Viertelstunde Zeitung in der Bibliothek. Seine
 // Story-Momente (Team kommt, Brief) halten ihn mit fest_wenn an der Haltestelle.
 === kettering_unterwegs ===
-{hierKarte == "cedarCreek.bibliothek":Mr. Kettering steht im Lesesaal und liest die Zeitung von hinten nach vorn, die Mütze in den Nacken geschoben.|Mr. Kettering steht neben der Bank am Platz und isst ein Brot aus Butterbrotpapier.} #sprecher:erzaehler
+{hierKarte == "cedarCreek.bibliothek":Mr. Kettering steht im Lesesaal und liest die Zeitung von hinten nach vorn.|Mr. Kettering steht neben der Bank am Platz und isst ein Brot aus Butterbrotpapier.} #sprecher:erzaehler
 {hierKarte == "cedarCreek.bibliothek":Zehn Minuten Zeitung. Die Strecke kenne ich auswendig, die Nachrichten nicht.|Mittagspause. Der Bus wartet, der kann das.} #sprecher:kettering #stimmung:laechelt
 -> END
 
 === kettering_brief ===
 ~ briefKetteringZugestellt = true
-Du hältst Mr. Kettering den Brief hin. Er schiebt die Mütze zurück und liest die Adresse zweimal. #sprecher:erzaehler #gehe:held>kettering
+Du hältst Mr. Kettering den Brief hin. Er liest die Adresse zweimal. #sprecher:erzaehler #gehe:held>kettering
 „An Mr. Amos Kettering, Landvermesser, Cedar Creek.“ Das ist mein Urgroßvater. Der hat die Strecke abgesteckt, Pflock für Pflock. #sprecher:kettering #stimmung:ueberrascht
 Da hatten die Kurven noch keine Namen. #sprecher:kettering #stimmung:laechelt
 Er liest, und beim letzten Satz lacht er, laut und lange. #sprecher:erzaehler
@@ -766,7 +766,7 @@ Sag dem Mann im Museum, die Linie fährt noch. #sprecher:kettering #stimmung:lae
     Na, viertes Brett? Der Bus wartet, ich auch. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
 - else:
     ~ ketteringAGesehen = true
-    Der Busfahrer hat die Mütze in den Nacken geschoben. #sprecher:erzaehler #gehe:held>kettering
+    Der Busfahrer streicht sich über den grauen Schnurrbart. #sprecher:erzaehler #gehe:held>kettering
     Einunddreißig Jahre fahr ich diese Strecke. Jede Kurve hat einen Namen. #sprecher:kettering #stimmung:laechelt
     Die meisten hab ich vergeben. #sprecher:kettering #stimmung:laechelt
 }

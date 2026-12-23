@@ -1,7 +1,7 @@
 /**
  * Oberflächentests für das Ziehen per Wischen (seit 0.2.92): Figur mit der Maus von e2 nach e4
  * ziehen, das Scrollen bleibt auf Feldern ohne ziehbare Figur frei, und in den Einstellungen
- * abgeschaltet zieht nur noch das Antippen.
+ * abgeschaltet zieht nur noch das Antippen. Auf einem langsamen Gerät zählt ein Tipp nur einmal.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { oeffneEinstellungen, starteImBrowser } from "./hilfen";
@@ -9,6 +9,8 @@ import { oeffneSpielen, spieleVorschlag } from "./spielenhilfen";
 
 /** Schritte der Mausbewegung, damit die Schwelle zum Wischen sicher überschritten wird. */
 const SCHRITTE = 8;
+/** So lange ist die Seite nach jedem Loslassen beschäftigt (ms): länger als die Klicksperre. */
+const STOCKEN_MS = 600;
 
 /** Mitte eines Feldknopfes auf dem Bildschirm. */
 async function mitte(seite: Page, name: RegExp | string): Promise<{ x: number; y: number }> {
@@ -113,4 +115,23 @@ test("Antippen mit großzügiger Trefferfläche (R35): knapp neben f3 zieht der 
   if (!g3) throw new Error("g3 nicht sichtbar");
   await page.mouse.click(g3.x + g3.width * 0.1, g3.y + g3.height / 2);
   await expect(page.getByTestId("partiezuege")).toContainText("1. Sf3");
+});
+
+test("Antippen auf einem langsamen Gerät: Der späte Klick wählt die Figur nicht wieder ab", async ({
+  page,
+}) => {
+  await starteImBrowser(page);
+  await beginnePartie(page);
+  // Rechnet das Gerät nach dem Loslassen, kommt der Klick desselben Tipps erst danach an.
+  await page.evaluate((dauer) => {
+    window.addEventListener("pointerup", () => {
+      const ende = performance.now() + dauer;
+      while (performance.now() < ende);
+    });
+  }, STOCKEN_MS);
+  const e2 = page.getByRole("button", { name: /^e2, Bauer/ });
+  await e2.click();
+  await expect(e2).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "e4", exact: true }).click();
+  await expect(page.getByTestId("partiezuege")).toContainText("1. e4");
 });

@@ -82,8 +82,8 @@ export function Knopfschicht({
             aria-pressed={feld === ausgewaehlt}
             className={greifbar.includes(feld) ? "greifbar" : undefined}
             onFocus={() => setzeBesucht(feld)}
-            onClick={() => {
-              if (klickGilt()) beiFeld(feld);
+            onClick={(e) => {
+              if (klickGilt(e.timeStamp)) beiFeld(feld);
             }}
           />
         );

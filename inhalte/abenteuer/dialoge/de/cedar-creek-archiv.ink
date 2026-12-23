@@ -175,7 +175,7 @@ Ich habe es gespielt, weil die Leute auf der Treppe standen. Sie sollten in hund
 === erzaehlung_1858_nein ===
 Nein. #sprecher:ambrose #stimmung:bitter #pause:3
 Das Wort bleibt im Raum. #sprecher:erzaehler
-Es gab eine Verteidigung. Einen einzigen stillen Zug. #sprecher:ambrose #stimmung:nachdenklich
+Es gab eine Verteidigung. Einen stillen Zug, mit dem ich nicht gerechnet hatte. #sprecher:ambrose #stimmung:nachdenklich
 Er brauchte vierzig Minuten. #sprecher:ambrose #stimmung:nachdenklich
 Er sah mich nicht an dabei. Dann stellte er einen Läufer ein Feld zurück, und alles fiel zusammen. #sprecher:ambrose #stimmung:bitter #bild:stellung1858
 Bemerkenswert unnötig. Er hatte recht. #sprecher:ambrose #stimmung:bitter

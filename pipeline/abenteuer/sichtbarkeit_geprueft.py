@@ -24,7 +24,35 @@ NACH_PARTIE_MONTAG = (
     "Läuft über den Eingang nur nach einer Revanche ({rivertonMontagErlebt: -> slick}); der Held "
     "steht dann bei Slick in der Mitte des Pavillons"
 )
+JUNO_TUER = "Juno kommt an der Schultür mit #gehe:juno>held herüber (im Spiel gesehen, 23.12.2026)."
+SLICK_EINGANG = (
+    "Über den Eingang führt der Dialog nur am Montag zu Slick, und dann steht der Held schon bei ihm; "
+    "sonst beginnt das Gespräch neben ihm."
+)
+
 GEPRUEFT: dict[str, str] = {
+    "zuruf:mutter:ironwood-aussen.ankunft_zu_fuss@ironwood.aussen": (
+        "Mama ist am Telefon („Dein Handy klingelt“)."
+    ),
+    "zuruf:juno:maple-falls-aussen.juno_trifft@mapleFalls.aussen": JUNO_TUER,
+    "zuruf_held_unsichtbar:juno:maple-falls-aussen.juno_trifft@mapleFalls.aussen": JUNO_TUER,
+    "zuruf_held_unsichtbar:carla:maple-falls-aussen.carla_c@mapleFalls.aussen": (
+        "Dieser Knoten läuft nur bei carlaSchule am Fenster (nach Akt 1), dort steht der Held neben ihr."
+    ),
+    "zuruf_held_unsichtbar:carla:maple-falls-aussen.carla_a@mapleFalls.aussen": (
+        "Dieser Knoten läuft nur bei carla am Haus (vor endeAkt1Gesehen), dort steht der Held neben ihr."
+    ),
+    "zuruf:odile:port-delacroix-turnhalle.simultan_runde@portDelacroix.turnhalle": (
+        "„Gleich.“ gilt den Kindern an den Brettern, vor denen der Held steht."
+    ),
+    "zuruf_held_unsichtbar:ferris:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": (
+        "Zuruf die Wand hinauf: Ferris hängt oben am Seil, das ist die Szene."
+    ),
+    "zuruf:slick:riverton-pavillon.slick_erstes_treffen@riverton.pavillon": SLICK_EINGANG,
+    "zuruf:slick:riverton-pavillon.slick_clubkampf@riverton.pavillon": SLICK_EINGANG,
+    "zuruf:slick:riverton-pavillon.slick_nach_niederlage@riverton.pavillon": SLICK_EINGANG,
+    "zuruf:slick:riverton-pavillon.slick_nach_revanche@riverton.pavillon": SLICK_EINGANG,
+    "zuruf_held_unsichtbar:slick:riverton-pavillon.slick_erstes_treffen@riverton.pavillon": SLICK_EINGANG,
     # Aus jeder Lage des Helden im Bild (23.12.2026, sichtbarkeit_anteil.py).
     "teils_ausser_sicht:bigJoe:ironwood-kantine.mama@ironwood.kantine": (
         "Beschreibt den freien Platz und eine Gewohnheit von Big Joe; er tut gerade nichts."

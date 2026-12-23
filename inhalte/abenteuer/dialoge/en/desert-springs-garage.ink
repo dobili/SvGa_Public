@@ -331,7 +331,7 @@ You look at the position after the bishop move. Before he got flustered – you 
 The sacrifice was right! #sprecher:mira #stimmung:ueberrascht #musik:mira
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 31): Mira hockt unverändert am selben Platz.
 Mira has stopped chewing, her mouth full of cookie. She can't see the board of light, but you've set up the position next to it. #sprecher:erzaehler
-The rook is right there! The bishop goes back, so what? #sprecher:mira #stimmung:laechelt
+The rook belongs there! The bishop goes back, so what? #sprecher:mira #stimmung:laechelt
 Then the queen comes over, and the pawn runs, and he can't cover everything anymore. #sprecher:mira #stimmung:laechelt
 That wins. Not right away, but that wins. #sprecher:mira #stimmung:laechelt
 Who played this? #sprecher:mira #stimmung:ueberrascht

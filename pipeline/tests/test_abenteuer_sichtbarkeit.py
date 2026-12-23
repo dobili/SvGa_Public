@@ -12,6 +12,7 @@ from pipeline.abenteuer import sichtbarkeit, sichtbarkeit_kamera
 from pipeline.abenteuer.sichtbarkeit import NAEHE, funde, lesetext, offene
 from pipeline.abenteuer.sichtbarkeit_geprueft import GEMELDET, GEPRUEFT
 from pipeline.abenteuer.sichtbarkeit_namen import satzanfaenge
+from pipeline.abenteuer.sichtbarkeit_zuruf import REDE
 
 INK = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "dialoge" / "de"
 
@@ -99,3 +100,18 @@ def test_aufzaehlung_und_spaetere_saetze_nennen_handelnde():
     assert satzanfaenge(text, namen) == ["pops", "harlan", "albescu"]
     assert satzanfaenge("Es klopft. „Pops wartet“, sagt sie.", namen) == []
     assert satzanfaenge("Hinten hängt ein Zettel. Pops: drei Dollar.", namen) == []
+
+
+def test_zuruf_erkennt_woertliche_rede():
+    """Nur eine Wahl in Anführungszeichen ist gesprochen (Ankunft Cedar Creek, 23.12.2026)."""
+    assert REDE.match("* [„Wer hat denn gewonnen?“]").group(1) == "Wer hat denn gewonnen?"
+    assert REDE.match("+ {nadelRiverton < 3} [„Noch einmal.“]").group(1) == "Noch einmal."
+    assert REDE.match("* [Leise vorbeigehen]") is None
+
+
+def test_ankunft_cedar_creek_ruft_den_zwillingen_nichts_zu():
+    """Der Streit der Zwillinge beginnt erst in ihrer Nähe, nicht in der Ankunft."""
+    text = (INK / "cedar-creek-aussen.ink").read_text(encoding="utf-8")
+    ankunft = text.split("=== ankunft ===")[1].split("=== ankunft_nacht ===")[0]
+    assert "#sprecher:ivy" not in ankunft
+    assert "zwillingeStreitOffen = true" in ankunft

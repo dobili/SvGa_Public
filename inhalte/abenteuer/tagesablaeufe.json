@@ -5195,22 +5195,6 @@
         {
           "art": "arbeit",
           "von": 7,
-          "bis": 12,
-          "karte": "mapleFalls.aussen",
-          "feld": [5, 32],
-          "tut": "sitzt"
-        },
-        {
-          "art": "freizeit",
-          "von": 12,
-          "bis": 14,
-          "karte": "mapleFalls.park",
-          "feld": [17, 11],
-          "tut": "sitzt"
-        },
-        {
-          "art": "arbeit",
-          "von": 14,
           "bis": 17,
           "karte": "mapleFalls.aussen",
           "feld": [5, 32],
@@ -5219,6 +5203,14 @@
         {
           "art": "freizeit",
           "von": 17,
+          "bis": 18,
+          "karte": "mapleFalls.park",
+          "feld": [17, 11],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "mapleFalls.park",
           "feld": [15, 28],

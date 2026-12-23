@@ -1,5 +1,6 @@
 """Tests für pipeline/abenteuer/figurenzustaende.py: Zustände je Figur aus Szenen und Ink."""
 
+import os
 from pathlib import Path
 
 import pytest
@@ -31,7 +32,12 @@ def test_rennen_aus_ink_statisten_und_held():
     assert "rennen" in bedarf["kindA (statist-02)"].stellen
 
 
-PRIVAT_SPIEL = Path(__file__).resolve().parents[2].parent / "schach-abenteuer-inhalte" / "spiel"
+# Wie die übrigen Bildtests: SVGA_PRIVAT, sonst der Ordner neben dem Repository. Ohne die Variable lief
+# der Test in Arbeitsordnern nie und übersah Mama am Umzugstag (23.12.2026).
+PRIVAT = (
+    os.environ.get("SVGA_PRIVAT") or Path(__file__).resolve().parents[2].parent / "schach-abenteuer-inhalte"
+)
+PRIVAT_SPIEL = Path(PRIVAT) / "spiel"
 
 
 @pytest.mark.skipif(not (PRIVAT_SPIEL / "figuren-neu").exists(), reason="privates Repository fehlt")
@@ -48,3 +54,8 @@ def test_tagesablaeufe_zaehlen_mit():
     bedarf = ermittle()
     stellen = [s for b in bedarf.values() for z in b.stellen.values() for s in z]
     assert any(s.startswith("Tagesablauf") for s in stellen)
+
+
+def test_mama_sitzt_erst_wenn_der_esstisch_steht():
+    """Am Umzugstag stellt die Szene sie hin; ihr Ablauf gilt ab der Fassung mit Tisch und Stuhl."""
+    assert "boden" not in ermittle()["mutter"].stellen

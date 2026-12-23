@@ -1684,6 +1684,7 @@
   "statist.capitalArena.aussen.schachlehrer": "Anderssen versus Dufresne, Berlin 1852. The Evergreen Game is called that because it never gets old.",
   "fehler.paket.verzeichnis": "The game package directory can't be reached ({status}).",
   "fehler.paket.laden": "The game file {pfad} couldn't be loaded ({status}).",
+  "fehler.paket.stillstand": "The game file {pfad} didn't arrive: the server isn't responding.",
   "fehler.paket.pruefsumme": "The game file {pfad} is damaged. Please reload the game.",
   "fehler.paket.ohneSpeicher": "This browser has no storage for the game package.",
   "fehler.paket.datei": "The game file {pfad} is missing ({status}).",

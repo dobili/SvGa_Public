@@ -2,10 +2,11 @@
  * Eine Datei des Abenteuerpakets geprüft in den Cache laden (paket/paketlader.ts: Grundpaket,
  * Nachladen, Musik beim Abspielen). Ausgelagert aus dem Paketlader (Codepflege 20.11.2026, Regel 4:
  * Dateien unter 400 Zeilen).
- * Abhängigkeiten: paket/paketadresse.ts, paket/ladehilfen.ts (Prüfsumme), schnittstelle/paket.ts.
+ * Abhängigkeiten: paket/paketadresse.ts, paket/datenfluss.ts, paket/ladehilfen.ts (Prüfsumme), schnittstelle/paket.ts.
  */
 import type { Paketverzeichnis } from "../schnittstelle/paket";
 import { Spielfehler } from "../schnittstelle/spielfehler";
+import { ladeInhalt } from "./datenfluss";
 import { pruefsumme } from "./ladehilfen";
 import { adresse } from "./paketadresse";
 
@@ -35,7 +36,7 @@ export async function uebernimmAusAlterFassung(
 
 /**
  * Lädt eine Datei mit Fortschritt, prüft sie und legt sie in den Cache. Liegt sie schon dort oder
- * gleich in einer älteren Fassung, kommt sie ohne Netz. Wirft bei Netzfehler oder falscher Prüfsumme.
+ * gleich in einer älteren Fassung, kommt sie ohne Netz. Wirft bei Netzfehler, Stillstand oder falscher Prüfsumme.
  */
 export async function ladeDatei(
   speicher: Cache,
@@ -49,21 +50,14 @@ export async function ladeDatei(
     weiter(datei.bytes);
     return;
   }
-  const antwort = await fetch(adresse(datei.pfad), { cache: "no-cache" });
-  if (!antwort.ok || !antwort.body)
-    throw new Spielfehler("fehler.paket.laden", { pfad: datei.pfad, status: antwort.status });
-  const teile: Uint8Array<ArrayBuffer>[] = [];
-  const leser = antwort.body.getReader();
-  for (;;) {
-    const { done, value } = await leser.read();
-    if (done) break;
-    teile.push(value);
-    weiter(value.byteLength);
-  }
-  const blob = new Blob(teile);
+  const { blob, typ } = await ladeInhalt(
+    adresse(datei.pfad),
+    datei.pfad,
+    "fehler.paket.laden",
+    weiter,
+  );
   if ((await pruefsumme(await blob.arrayBuffer())) !== datei.sha256) {
     throw new Spielfehler("fehler.paket.pruefsumme", { pfad: datei.pfad });
   }
-  const typ = antwort.headers.get("content-type") ?? "application/octet-stream";
   await speicher.put(adresse(datei.pfad), new Response(blob, { headers: { "content-type": typ } }));
 }

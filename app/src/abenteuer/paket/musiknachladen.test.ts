@@ -114,6 +114,34 @@ describe("Abenteuerpaket: Musik beim Abspielen laden", () => {
     expect(abrufe).toEqual([`${BASIS}klang/fluss.m4a`]);
   });
 
+  it("eine fehlende Datei hält die übrigen nicht auf; der nächste Lauf holt nur sie", async () => {
+    nachbau.speicher.get("abenteuer-1")?.set(`${BASIS}paket.json`, JSON.stringify(ZWEI_GERAEUSCHE));
+    let gesperrt = true;
+    vi.stubGlobal("fetch", (adresse: string) => {
+      abrufe.push(adresse);
+      const weg = gesperrt && adresse.endsWith("fluss.m4a");
+      return weg ? Promise.reject(new TypeError("weg")) : Promise.resolve(new Response(INHALT));
+    });
+    const { ladeAktton } = await import("./aktton");
+    expect(await ladeAktton(1)).toBe(false);
+    expect(nachbau.speicher.get("abenteuer-1")?.has(`${BASIS}klang/wind.m4a`)).toBe(true);
+    gesperrt = false;
+    abrufe.length = 0;
+    expect(await ladeAktton(1)).toBe(true);
+    expect(abrufe).toEqual([`${BASIS}klang/fluss.m4a`]);
+  });
+
+  it("vollständig auf dem Gerät: ohne Netz kein einziger Abruf", async () => {
+    const { ladeAktton } = await import("./aktton");
+    expect(await ladeAktton(1)).toBe(true);
+    abrufe.length = 0;
+    vi.resetModules();
+    vi.stubGlobal("navigator", { onLine: false });
+    const neu = await import("./aktton");
+    expect(await neu.ladeAktton(1)).toBe(true);
+    expect(abrufe).toEqual([]);
+  });
+
   it("lädt im Hintergrund nur die Fassung der gewählten Figur", async () => {
     nachbau.speicher
       .get("abenteuer-1")
@@ -123,6 +151,14 @@ describe("Abenteuerpaket: Musik beim Abspielen laden", () => {
     expect(abrufe).toEqual([`${BASIS}bilder/zeugnis.heldin.webp`]);
   });
 });
+
+/** Zwei Geräusche von Akt 1: „fluss“ zuerst, dann „wind“. */
+const ZWEI_GERAEUSCHE: Paketverzeichnis = {
+  ...VERZEICHNIS,
+  dateien: VERZEICHNIS.dateien
+    .filter((d) => d.gruppe === "klang")
+    .flatMap((d) => [d, { ...d, pfad: "klang/wind.m4a" }]),
+};
 
 /** Ein Szenenbild als Grundbild, Held und Heldin (23.12.2026). */
 const MIT_HELDENBILDERN: Paketverzeichnis = {

@@ -19,10 +19,15 @@
  * Geräusche des Akts und Maia liegen auf dem Gerät.
  * Szenenbilder mit dem Kind gibt es als Held und Heldin; hier lädt nur die Fassung der gewählten
  * Figur (regeln/heldfigur.ts, gehoertZurFigur, 23.12.2026).
- * Abhängigkeiten: paket/paketlader.ts, anbindung/maiapflicht.ts, regeln/heldfigur.ts.
+ * Fehlt danach etwas, versucht nachversuch.ts es von selbst wieder (23.12.2026); vorher brach die
+ * erste fehlende Datei das Nachladen ab, bis man die Seite neu lud.
+ * Abhängigkeiten: paket/paketlader.ts, paket/nachversuch.ts, anbindung/maiapflicht.ts,
+ * regeln/heldfigur.ts.
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { beiPaketAenderung, fehlendeDateien, ladeNach, paketDa } from "./paketlader";
+import { speicherVoll } from "./datenfluss";
+import { versucheSpaeter } from "./nachversuch";
 import { gehoertZurFigur, heldfigurJetzt } from "../regeln/heldfigur";
 import type { Ladefortschritt, Paketverzeichnis } from "../schnittstelle/paket";
 import type { Heldfigur } from "../schnittstelle/spielstand";
@@ -89,6 +94,9 @@ function zumAkt(akt: number, figur: Heldfigur | null): (datei: Paketdatei) => bo
 /** Laufende Ladevorgänge je Akt, damit ein Akt nicht doppelt lädt. */
 const laufend = new Map<number, Promise<boolean>>();
 
+/** War beim letzten Nachladen der Speicher voll? Dann kein neuer Versuch, er kostete nur Daten. */
+let ohnePlatz = false;
+
 /** Ohne Anzeige: Fortschritt wird nicht gezeigt. */
 const STILL: Ladefortschritt = () => undefined;
 
@@ -108,7 +116,9 @@ export function ladeAktton(
     vorgang = ladeNach(
       (d) => (d.akt === akt || d.hintergrund === true) && !istMusik(d) && gehoertZurFigur(d, figur),
       fortschritt,
+      true,
     ).catch((fehler: unknown) => {
+      ohnePlatz = speicherVoll(fehler);
       // Ohne Netz bleibt der Ton aus; beim nächsten Betreten des Akts ein neuer Versuch.
       console.warn(`Ton von Akt ${akt} nicht geladen`, fehler);
       return false;
@@ -126,12 +136,14 @@ export function ladeAktton(
  * Lädt den Ton des Akts und danach Maia im Hintergrund, mit Stand für die Anzeige, und prüft
  * danach, ob das Spiel vollständig auf dem Gerät liegt. Ohne geladenes Paket bleibt der Stand
  * „ruht“. Beispiel: erstes Spielen, Akt 1 → „lädt 0 … 100 %“ (Geräusche und Maia zusammen),
- * dann „vollständig“ (frisch).
+ * dann „vollständig“ (frisch). `leise` (spätere Versuche, nachversuch.ts): „lädt“ erst, wenn
+ * wirklich Daten kommen, damit die Zeile nicht alle fünf Minuten umsonst über dem Spiel steht.
  */
 export async function ladeTonImHintergrund(
   akt: number,
   figur: Heldfigur | null = heldfigurJetzt(),
   maia: Maiazugriff = MAIA_DER_APP,
+  leise = false,
 ): Promise<void> {
   // Nur der jüngste Lauf schreibt den Stand (ein neues Paket startet einen neuen Lauf).
   const dieser = ++laeufe;
@@ -149,7 +161,7 @@ export async function ladeTonImHintergrund(
   const frisch = fehlend.length > 0 || fehltMaia;
   let tonGeladen = 0;
   const melde = (maiaGeladen: number) => {
-    if (frisch) {
+    if (frisch && (!leise || tonGeladen + maiaGeladen > 0)) {
       const gesamt = Math.max(1, tonBytes + maiaBytes);
       setze({ art: "laedt", geladen: tonGeladen + maiaGeladen, gesamt });
     }
@@ -188,6 +200,20 @@ export async function fehlendeAktbytes(): Promise<number> {
   return fehlend.reduce((summe, d) => summe + d.bytes, 0);
 }
 
+/** Ist nichts mehr nachzuholen (alles da) oder hilft kein neuer Versuch (Speicher voll)? */
+function erledigt(): boolean {
+  return stand.art !== "unvollstaendig" || ohnePlatz;
+}
+
+/** Holt Fehlendes später nach, bis alles da ist oder `ende` abbricht (nachversuch.ts). */
+async function nachbessern(akt: number, figur: Heldfigur | null, ende: AbortSignal): Promise<void> {
+  if (ende.aborted || erledigt()) return;
+  await versucheSpaeter(async () => {
+    await ladeTonImHintergrund(akt, figur, MAIA_DER_APP, true);
+    return erledigt();
+  }, ende);
+}
+
 /**
  * Lädt den Ton des Akts im Hintergrund, sobald ein Paket da ist, und nach jeder Änderung am Paket
  * neu (frisch geladen, neue Version, gelöscht). Eingabe: Akt des Spielstands (ohne Spielstand 1)
@@ -196,17 +222,25 @@ export async function fehlendeAktbytes(): Promise<number> {
 export function useAktton(akt: number, figur: Heldfigur | null): void {
   useEffect(() => {
     let aktiv = true;
+    let ende = new AbortController();
     const starte = () => {
+      ende.abort();
+      ende = new AbortController();
+      const { signal } = ende;
       laufend.clear();
+      ohnePlatz = false;
       setzeStand({ art: "ruht" });
-      ladeTonImHintergrund(akt, figur).catch((fehler: unknown) => {
-        if (aktiv) console.warn("Ton nicht nachgeladen", fehler);
-      });
+      ladeTonImHintergrund(akt, figur)
+        .then(() => nachbessern(akt, figur, signal))
+        .catch((fehler: unknown) => {
+          if (aktiv) console.warn("Ton nicht nachgeladen", fehler);
+        });
     };
     starte();
     const abmelden = beiPaketAenderung(starte);
     return () => {
       aktiv = false;
+      ende.abort();
       abmelden();
     };
   }, [akt, figur]);

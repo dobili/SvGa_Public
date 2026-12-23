@@ -17,7 +17,7 @@
  * Musik lädt erst beim Abspielen (Auftrag „Leistung“, 16.11.2026): `liesPaketdatei` holt eine
  * fehlende Datei des Verzeichnisses geprüft in den Cache, `haltePaketdateiVor` tut es ohne Lesen.
  * Adressen stehen in paketadresse.ts, das geprüfte Laden einer Datei in dateiladen.ts (aufgeteilt am
- * 20.11.2026, Regel 4).
+ * 20.11.2026, Regel 4), Verzeichnis und Größe vom Server in paketserver.ts.
  * Ton in zwei Fassungen (RO41, 26.11.2026): Das Gerät lädt nur Opus oder nur AAC (tonfassung.ts);
  * Aufrufer nennen den m4a-Namen, `geraetepfad` setzt ihn um, das Nachladen lässt die andere aus.
  * Abhängigkeiten: schnittstelle/paket.ts, app/sprachpaket.ts (Code-Baustein nachladen).
@@ -31,6 +31,7 @@ import {
   type Paketzustand,
 } from "../schnittstelle/paket";
 import { Spielfehler } from "../schnittstelle/spielfehler";
+import { mitVersuchen, netzAus, speicherVoll } from "./datenfluss";
 import { ladeDatei } from "./dateiladen";
 import {
   bisZumFehler,
@@ -42,14 +43,8 @@ import {
 import { ladeFairyVorab } from "../../engine/fairyEngine";
 import { ladeMaerchenregelnVorab } from "../../spiel/varianten/maerchenregeln";
 import { adresse, cachename, CACHE_PRAEFIX, mitCache } from "./paketadresse";
+import { fehltMitGroesse, SERVER_ZEITLIMIT_MS, verzeichnisVomServer } from "./paketserver";
 import { passtZurFassung, tonfassung, tonpfad } from "./tonfassung";
-
-/** Das Verzeichnis vom Server (immer frisch, damit eine neue Version erkannt wird). */
-async function verzeichnisVomServer(): Promise<Paketverzeichnis> {
-  const antwort = await fetch(adresse(VERZEICHNIS_DATEI), { cache: "no-cache" });
-  if (!antwort.ok) throw new Spielfehler("fehler.paket.verzeichnis", { status: antwort.status });
-  return (await antwort.json()) as Paketverzeichnis;
-}
 
 type Paketdatei = Paketverzeichnis["dateien"][number];
 
@@ -117,26 +112,6 @@ async function geraetepfad(name: string, pfade: ReadonlySet<string> | undefined)
   return tonpfad(paketpfad(name, pfade ?? null), await tonfassung(), pfade);
 }
 
-/** So lange wartet die Startkarte höchstens auf den Server; danach gilt das vorhandene Paket. */
-const SERVER_ZEITLIMIT_MS = 3000;
-
-/**
- * „Fehlt“ mit der Größe des Grundpakets vom Server, damit die Startkarte sie vor dem Laden nennt
- * (Spieltest „einstieg“, 15.11.2026, R9: die 45 MB standen erst nach dem Tippen da). Ohne Netz
- * oder bei hängendem Server ohne Größe.
- */
-async function fehltMitGroesse(): Promise<Paketzustand> {
-  try {
-    const verzeichnis = await mitZeitlimit(verzeichnisVomServer(), SERVER_ZEITLIMIT_MS);
-    return typeof verzeichnis.bytes === "number"
-      ? { art: "fehlt", bytes: verzeichnis.bytes }
-      : { art: "fehlt" };
-  } catch {
-    // Ohne Netz bleibt nur „fehlt“; das Laden meldet seinen Fehler dann selbst.
-    return { art: "fehlt" };
-  }
-}
-
 /**
  * Zustand des Pakets für die Startkarte: vorhanden, veraltet (neue Version auf dem Server) oder
  * fehlt mit Größe. Ohne Netz gilt ein vorhandenes Paket als aktuell.
@@ -162,7 +137,8 @@ function gleichzeitig(): number {
 /**
  * Lädt das Paket der aktuellen Version (nur Fehlendes), legt zuletzt das Verzeichnis ab (das
  * heißt „vollständig“), löscht ältere Versionen und bittet den Service Worker um den Code.
- * Wirft bei Netzfehlern; Geladenes bleibt für den nächsten Versuch erhalten.
+ * Jede Datei bekommt bis zu drei Versuche (datenfluss.ts); danach wirft es, Geladenes bleibt für
+ * den nächsten Versuch erhalten.
  */
 export async function ladePaket(fortschritt: Ladefortschritt): Promise<void> {
   if (!mitCache()) throw new Spielfehler("fehler.paket.ohneSpeicher");
@@ -175,10 +151,13 @@ export async function ladePaket(fortschritt: Ladefortschritt): Promise<void> {
   // Nach einem Fehler meldet kein Abruf mehr Fortschritt (ladehilfen.ts, bisZumFehler).
   const melder = bisZumFehler(fortschritt);
   await jeGleichzeitig(grundpaket, gleichzeitig(), (datei) =>
-    ladeDatei(speicher, datei, (bytes) => {
-      geladen += bytes;
-      melder.melde(Math.min(geladen, verzeichnis.bytes), verzeichnis.bytes);
-    }),
+    mitVersuchen(
+      (weiter) => ladeDatei(speicher, datei, weiter),
+      (bytes) => {
+        geladen += bytes;
+        melder.melde(Math.min(geladen, verzeichnis.bytes), verzeichnis.bytes);
+      },
+    ),
   ).catch((fehler: unknown) => {
     melder.stoppe();
     throw fehler;
@@ -203,10 +182,13 @@ export async function ladePaket(fortschritt: Ladefortschritt): Promise<void> {
 /**
  * Lädt Dateien eines geladenen Pakets in dessen Cache nach (Ton eines Akts). Ohne
  * geladenes Paket nichts. Ausgabe: true, wenn alle Dateien da sind. Wirft bei Netzfehlern.
+ * Mit `trotzFehlern` (Hintergrund, 23.12.2026) hält eine fehlende Datei die übrigen nicht auf:
+ * dann false; nur ohne Netz und bei vollem Speicher wirft es weiter.
  */
 export async function ladeNach(
   waehle: (datei: Paketdatei) => boolean,
   fortschritt: Ladefortschritt,
+  trotzFehlern = false,
 ): Promise<boolean> {
   const geladen = await geladenesVerzeichnis();
   if (!geladen) return false;
@@ -215,16 +197,24 @@ export async function ladeNach(
   const gesamt = auswahl.reduce((summe, d) => summe + d.bytes, 0);
   const speicher = await caches.open(geladen.name);
   let bisher = 0;
+  let gescheitert = 0;
   const melder = bisZumFehler(fortschritt);
   await jeGleichzeitig(auswahl, gleichzeitig(), (datei) =>
     ladeDatei(speicher, datei, (bytes) => {
       bisher += bytes;
       melder.melde(Math.min(bisher, gesamt), gesamt);
+    }).catch((fehler: unknown) => {
+      if (!trotzFehlern || netzAus() || speicherVoll(fehler)) throw fehler;
+      gescheitert += 1;
     }),
   ).catch((fehler: unknown) => {
     melder.stoppe();
     throw fehler;
   });
+  if (gescheitert > 0) {
+    console.warn(`Paket: ${gescheitert} Dateien im Hintergrund nicht geladen`);
+    return false;
+  }
   fortschritt(gesamt, gesamt);
   return true;
 }

@@ -28,6 +28,7 @@ import type { Dachangabe } from "./winter";
 import { winterangaben } from "./winterumriss";
 import { feinheit, zugeschnitten } from "./feinbild";
 import { starteDampfloop, type Dampfangabe } from "./dampfloop";
+import { starteFeuerloop } from "./feuerloop";
 import { richteTuerrahmenEin, tuerbilderAus, type Tuerangabe, type Tuerbilder } from "./tuerbilder";
 
 /** Eine Angabe aus daten/moebel.json im Paket; Türen, die sich öffnen: tuerschicht.ts. */
@@ -289,8 +290,8 @@ export function stelleMoebelAuf(
   const gruppe = szene.physics.add.staticGroup();
   for (const m of moebel) {
     const [erstes, ...weitere] = bildteile(m, kachel);
-    const bild = szene.add.image(m.x, m.y, m.schluessel, rahmenname(m));
-    bild.setOrigin(0, 0);
+    const bild = szene.add.image(m.x, m.y, m.schluessel, rahmenname(m)).setOrigin(0, 0);
+    const alle = [bild];
     const fein = feinheit(m.angabe);
     if (fein !== 1) bild.setScale(1 / fein);
     if (erstes && !erstes.ganz) {
@@ -308,6 +309,7 @@ export function stelleMoebelAuf(
           .setCrop(s.x, s.y, s.breite, s.hoehe)
           .setAlpha(m.deckkraft ?? 1)
           .setDepth(t.tiefe);
+        alle.push(teil);
         jedes?.(m, teil, s);
       }
     } else {
@@ -326,6 +328,7 @@ export function stelleMoebelAuf(
     if (erstes?.ganz) bild.setDepth(erstes.tiefe);
     merke?.(m, bild);
     if (m.angabe.dampf) starteDampfloop(szene, bild, m.angabe.dampf, m.deckkraft ?? 1);
+    starteFeuerloop(szene, m, alle); // nur Lagerfeuer, Kamine … (feuerloop.ts)
     if (!(m.kollision ?? m.angabe.kollision)) continue;
     if (m.angabe.maske_fein) {
       // Feine Maske (Karteneditor 1.6): zusammengefasste Zellen, der Held stößt an der Kante an.

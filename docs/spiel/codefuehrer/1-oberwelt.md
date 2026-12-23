@@ -171,6 +171,14 @@ Außenkarte.
 Fahrende Autos, Busse und Züge (`verkehr*.ts`, `fahrzeug*.ts`, `fahrbahn.ts`, `bruecke.ts`,
 `standbild.ts`) beschreibt der Codeführer „Verkehr und Fahrzeuge“.
 
+## Feuer
+
+Lagerfeuer, Kamine und Öfen flackern (`feuerloop.ts`, Wunsch des Autors 23.12.2026): Zu jedem Möbel
+aus der Liste `FEUER` liegt im Paket ein Streifen `feuer/<Name>.png` mit sechs Bildern in der Größe
+des Möbelbilds; das Möbel tauscht sie reihum, Lage, Tiefe und Kollision bleiben. Ohne Streifen und
+bei „Bewegung reduzieren“ bleibt das Standbild. Der Lichtschein offener Feuer schwankt abends leicht
+(`lampenschein.ts`).
+
 ## Fenster über der Welt
 
 `Tagebuch.tsx` mit `TagebuchSeiten.tsx` und `Tagebuchreiter.tsx` (Quests, Karten, Nadeln,

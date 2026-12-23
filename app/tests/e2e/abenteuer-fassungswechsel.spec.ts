@@ -1,12 +1,50 @@
 /**
  * Neue Fassung des Spiels lädt nicht: Mit der vorhandenen geht es weiter, später lädt die neue
- * (23.12.2026). Eigene Datei, weil der Service Worker hier an bleibt: Ohne ihn verliert WebKit in
- * Playwrights flüchtigem Profil den Cache-Speicher beim Neuladen, das Paket wäre dann weg.
+ * (23.12.2026). Der Service Worker ist aus, damit die Sperre jeden Abruf trifft, und das Profil
+ * liegt auf der Platte wie auf einem echten Gerät: In Playwrights flüchtigem Profil verliert WebKit
+ * ohne Service Worker den Cache-Speicher beim Neuladen (gemessen in CI, Lauf 51398761122: mit
+ * dauerhaftem Profil oder mit Service Worker bleibt er), das Paket wäre dann weg.
  */
 import { createHash } from "node:crypto";
-import { expect, test } from "@playwright/test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { expect, test as grundtest } from "@playwright/test";
 import { GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 import { PAKET_FRIST_MS } from "./abenteuer-paket";
+
+/** Wie der gewöhnliche Test, aber mit einem Profil auf der Platte. */
+const test = grundtest.extend({
+  context: async (
+    {
+      playwright,
+      browserName,
+      launchOptions,
+      baseURL,
+      deviceScaleFactor,
+      hasTouch,
+      isMobile,
+      userAgent,
+      viewport,
+    },
+    nutze,
+  ) => {
+    const profil = mkdtempSync(join(tmpdir(), "svga-profil-"));
+    const kontext = await playwright[browserName].launchPersistentContext(profil, {
+      ...launchOptions,
+      baseURL,
+      deviceScaleFactor,
+      hasTouch,
+      isMobile,
+      userAgent,
+      viewport,
+      serviceWorkers: "block",
+    });
+    await nutze(kontext);
+    await kontext.close();
+    rmSync(profil, { recursive: true, force: true });
+  },
+});
 
 interface Verzeichnis {
   readonly dateien: readonly { readonly pfad: string }[];

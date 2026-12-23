@@ -121,6 +121,11 @@ test("Maia im Hintergrund: Neuladen mitten im Laden, keine losen Fehler, danach 
   test.slow();
   test.info().setTimeout(test.info().timeout + PAKET_FRIST_MS);
   const funde = beobachte(page);
+  await page.addInitScript(() => {
+    window.addEventListener("unhandledrejection", (e) =>
+      localStorage.setItem("probe.unbehandelt", `${localStorage.getItem("probe.unbehandelt") ?? ""}|${String(e.reason)}`),
+    );
+  });
   await starteImBrowser(page, { weitermachen: true });
   await expect.poll(() => page.evaluate(schreibeStandImBrowser, GRUNDSTAND)).toBe(true);
   await page.reload();
@@ -139,9 +144,13 @@ test("Maia im Hintergrund: Neuladen mitten im Laden, keine losen Fehler, danach 
     })
     .toBe("laedt");
   await page.reload();
+  const beimNeuladen = funde.length;
   await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 40000 });
   await warteAufHintergrund(page);
   expect(await maiaImSpeicher(page)).toBe(true);
+  const unbehandelt = await page.evaluate(() => localStorage.getItem("probe.unbehandelt"));
+  if (funde.length > 0 || unbehandelt)
+    console.log(`PROBE gesamt=${funde.length} beimNeuladen=${beimNeuladen} unbehandelt=${String(unbehandelt)}`);
   const lose = browserName === "webkit" ? funde.filter((f) => !WEBKIT_ABBRUCH.test(f)) : funde;
   expect(lose).toEqual([]);
 });

@@ -61,12 +61,13 @@ const GEHZYKLUS_S = 0.6;
 /** Ab dieser Länge (Pixel) gilt ein Tier als groß (Reh 18, Hirsch 23, Kuh und Pferd 31, Hund 15). */
 const GROSS_AB = 17;
 /**
- * Spanne des Gangfaktors. Große Tiere heben die Beine im Gehen höchstens mit 10, im Rennen mit 13
- * Bildern je Sekunde; kleine trippeln schneller. Lieber rutscht ein rennendes Tier ein wenig, als dass es
+ * Spanne des Gangfaktors. Große Tiere heben die Beine im Gehen höchstens mit 10, auf der Flucht mit
+ * 13, im Galopp mit 16 Bildern je Sekunde (bei 13 rutschten die Hufe sichtbar, 23.12.2026); kleine trippeln schneller. Lieber rutscht ein rennendes Tier ein wenig, als dass es
  * zappelt (Befund des Autors, 23.12.2026: Pferde mit 25 Bildern je Sekunde).
  */
 const GANG_GROSS_GEHT = { mindestens: 0.6, hoechstens: 1 };
 const GANG_GROSS_RENNT = { mindestens: 0.6, hoechstens: 1.3 };
+const GANG_GROSS_GALOPP = { mindestens: 0.6, hoechstens: RENN_BILDRATE / BILDRATE };
 const GANG_KLEIN = { mindestens: 1, hoechstens: 1.5 };
 /** Bis zu diesem Tempo (Kacheln je Sekunde) geht ein großes Tier, darüber rennt es. */
 const SCHRITTTEMPO = 1;
@@ -89,7 +90,8 @@ export function gangfaktor(
 ): number {
   if (!bild.schritt || kachelnJeSekunde <= 0) return 1;
   const weg = kachelnJeSekunde * kachel * GEHZYKLUS_S;
-  const gross = kachelnJeSekunde > SCHRITTTEMPO ? GANG_GROSS_RENNT : GANG_GROSS_GEHT;
+  const schnell = rennt ? GANG_GROSS_GALOPP : GANG_GROSS_RENNT;
+  const gross = kachelnJeSekunde > SCHRITTTEMPO ? schnell : GANG_GROSS_GEHT;
   const spanne = bild.laenge >= GROSS_AB ? gross : GANG_KLEIN;
   const faktor = weg / (bild.schritt * FUSSWEGE_JE_ZYKLUS);
   return (

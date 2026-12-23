@@ -156,9 +156,9 @@ describe("gangfaktor (Rutschen beim Gehen, 23.11.2026)", () => {
       expect(faktor(art, 2.5), art).toBeGreaterThan(faktor(art, 0.8));
     }
     expect(faktor("pferd", 0)).toBe(1);
-    // Mit Rennbildern (16 statt 10 je Sekunde) bleibt es bei 13 Bildern je Sekunde.
+    // Mit Rennbildern (16 statt 10 je Sekunde) nie schneller als deren eigene Bildrate.
     const pferd = TIERBILDER["pferd"];
-    if (pferd) expect(gangfaktor(pferd, 2.5, 16, true) * 16).toBeCloseTo(13);
+    if (pferd) expect(gangfaktor(pferd, 2.5, 16, true) * 16).toBeCloseTo(16);
   });
   it("kleine Tiere trippeln schneller, höchstens anderthalbmal", () => {
     expect(faktor("katze", 2.5)).toBe(1.5);

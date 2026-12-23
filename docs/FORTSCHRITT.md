@@ -3,6 +3,7 @@ Szenenbilder je als Held und als Heldin, 11 mit berichtigten Nebenfiguren) und e
 für 59 Bilder (S3), schluss/bildsaetze und schluss/akt4-funde (S2: Akte 2 bis 4, zwölf Zeitsprungbilder,
 Sichtprüfung `teils_ausser_sicht`), Lücken und Sperren hinter Möbeln (s3/mauerluecken), Tiere sperren
 (tiere-sperre), „Was ist neu“ (App-Nebenchat, neuigkeiten). Privat: entwurf-0421, auf main.
+Volle Prüfung grün, Simulation Startwerte 1 bis 3 ohne Meldung, alle Urteile „besser“ (Teile 70 bis 77).
 Folgt in 0.4.22: ankunft-dauer, Kamera begleitet ankommende Fahrzeuge (Wunsch des Autors 23.12.),
 fenster-haeuser-2, fenster-innen-2 (S4), Nachtleben Akt 1 (S2). Danach Nachtleben Akte 2 bis 4 und A5 bis A10.
 

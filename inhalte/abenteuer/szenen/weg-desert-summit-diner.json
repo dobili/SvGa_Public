@@ -314,6 +314,8 @@
     {
       "moebel": "sc8Funkgeraet",
       "feld": [76, 7],
+      "versatz": [0, 10],
+      "ebene": 13,
       "vorn": true,
       "id": "ereignis78"
     },

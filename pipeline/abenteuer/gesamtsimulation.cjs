@@ -121,9 +121,8 @@ function questWartetIn(welt, st, ort) {
 }
 
 /**
- * Eine Reise aus einem Dialog nur in erlaubte Orte, und nur in Ruhe oder ins neue Gebiet. Zurück in
- * einen früheren Ort nur, wenn dort der nächste Schritt einer offenen Quest wartet: Die Geschichte
- * schickt {held} manchmal nach Hause (Kapitel 27: Mamas Foto in der Küche, die Fahrt ist eine Wahl).
+ * Reise aus einem Dialog: in Ruhe oder ins neue Gebiet, zurück nur zum nächsten Schritt einer Quest. Bei
+ * der Rückkehr von einer Karte ohne Übergang (Gulf Star) immer: Startwert 3 saß dort fest (23.12.2026).
  */
 function reiseErlaubtFuer(welt, st) {
   return (karte) => {
@@ -133,6 +132,7 @@ function reiseErlaubtFuer(welt, st) {
       return questWartetIn(welt, st, ort.kennung);
     return (
       st.ruhe > RUHE_NEUER_VERSUCH ||
+      (st.zielOrte?.has(ort.kennung) && wegeVon(welt, st.karte).length === 0) ||
       FOLGE.indexOf(ort.kennung) === st.phase ||
       ort.art === "erinnerung"
     );

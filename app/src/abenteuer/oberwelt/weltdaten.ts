@@ -33,7 +33,7 @@ import {
 } from "../regeln/auftritt";
 import type { Abenteuerstand, Heldfigur } from "../schnittstelle/spielstand";
 import { ERSATZFIGUR, heldbogenpfad } from "../regeln/heldfigur";
-import { rivalinbogen, rivalinGewaehlt } from "../regeln/rivalform";
+import { andererBogenFuer, type AndererBogen } from "./andererbogen";
 import { ladeTagesablaeufe, nachUhr } from "./tagesaufstellung";
 import { stundeJetzt } from "../regeln/spieluhr";
 import { mitSichtsperre } from "../regeln/sichtsperre";
@@ -138,14 +138,14 @@ export function figurennamen(karte: object): string[] {
 async function figurenbilderFuer(
   spriteVon: (name: string) => string | undefined,
   karte: object,
-  rivalin: boolean,
+  andererBogen: AndererBogen,
 ): Promise<Record<string, string>> {
   const paare = await Promise.all(
     figurennamen(karte).map(async (name) => {
       const sprite = spriteVon(name);
-      // Rivalin Victoria: ihr Bogen, solange er fehlt Victors (regeln/rivalform.ts).
-      const ihrer = sprite ? rivalinbogen(sprite, rivalin) : null;
-      const eigene = ihrer ? await figurenbildAdresse(ihrer) : null;
+      // Rivalin oder andere Kleidung; solange der Bogen fehlt, der aus orte.json.
+      const anderer = sprite ? andererBogen(name, sprite) : null;
+      const eigene = anderer ? await figurenbildAdresse(anderer) : null;
       const adresse = eigene ?? (sprite ? await figurenbildAdresse(sprite) : null);
       return adresse ? ([name, adresse] as const) : null;
     }),
@@ -252,6 +252,7 @@ export async function ladeWelt(
   );
   const karte = gesperrt.karte;
   const spriteVon = (name: string) => spriteZu(daten.orte, fund.ort, name);
+  const andererBogen = andererBogenFuer(variablen, erinnerung);
   const standbildindex = await ladeStandbildindex();
   const gefolgebilder = await begleiterbilderFuer(daten.orte, begleiter);
   const [stilbild, heldfigur, figurenbilder, moebel, hintergrund, belebungsbilder, geisterbilder] =
@@ -260,7 +261,7 @@ export async function ladeWelt(
         `grafik/stil-${kachelstil(fund.ort, fund.karte.innen, karte)}.png`,
       ),
       heldfigurbogen(erinnerung, gewaehlteFigur),
-      figurenbilderFuer(spriteVon, karte, rivalinGewaehlt(variablen)),
+      figurenbilderFuer(spriteVon, karte, andererBogen),
       ladeMoebel(karte, fund.ort.kennung),
       paketdateiAlsAdresseOderNull(jz.hintergrund),
       belebungsbilderFuer(karte),
@@ -284,7 +285,7 @@ export async function ladeWelt(
       figurennamen(karte),
       spriteVon,
       standbildindex,
-      rivalinGewaehlt(variablen),
+      andererBogen,
     ),
     geister: geisterDerKarte(
       figurennamen(karte),

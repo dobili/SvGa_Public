@@ -12,7 +12,7 @@ def test_keine_neuen_funde_und_kein_veralteter_eintrag():
 
 
 def test_offen_wird_nur_kuerzer():
-    assert len(d.OFFEN) <= 7
+    assert d.OFFEN == {}
 
 
 def test_ding_in_der_naehe():

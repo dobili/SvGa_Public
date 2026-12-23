@@ -9,6 +9,7 @@ im Knotennamen, etwa ``kasse``), braucht ein Möbel dieser Art (``ansehdinge.art
 höchstens ein Feld neben dem Auslöserfeld liegt. So weit reicht das Ansehen in der App
 (oberwelt/ausloeserebene.ts, dingInDerNaehe).
 
+Ursache war ``anfassbares``, das bei Dingen auf einer Theke mit dem Feld der Theke rechnete (behoben).
 Bekannte Fehler stehen in ``OFFEN`` (gemeldet, nur kürzer). Dauertest:
 pipeline/tests/test_abenteuer_dingstelle.py. Regel: MENSCHLICHES_AUGE G1, B6.
 Aufruf: ``python -m pipeline.abenteuer.dingstelle``.
@@ -22,16 +23,7 @@ from pipeline.abenteuer.ansehdinge import DIALOG, ORTE, SZENEN, art_von
 from pipeline.abenteuer.kartenbau import K, platziere
 from pipeline.abenteuer.moebelliste import lade_moebel
 
-_GRUND = "Gemeldet am 23.12.2026: Der Auslöser liegt nicht am Ding, S2 verlegt oder löscht ihn"
-OFFEN: dict[str, str] = {
-    "port-delacroix-musikhaus-neu dingKlavier2 3,9": _GRUND,
-    "port-delacroix-musikhaus-neu dingKlavier3 3,10": _GRUND,
-    "port-delacroix-musikhaus dingKlavier1 6,4": _GRUND,
-    "port-delacroix-musikhaus dingKlavier8 6,3": _GRUND,
-    "crossroads-raststaette dingKasse3 4,5": _GRUND,
-    "ironwood-kantine dingKasse1 2,7": _GRUND,
-    "ironwood-kantine-logo dingKasse1 2,7": _GRUND,
-}
+OFFEN: dict[str, str] = {}  # gemeldete Stellen mit Grund; seit 23.12.2026 alle behoben
 
 
 def dingausloeser(orte: list[dict]) -> dict[tuple[str, str], str]:

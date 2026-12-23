@@ -282,8 +282,11 @@ function mitleser(welt, st, namen, funde) {
   };
 }
 
-/** Ein Lauf: spielt das Spiel und geht bei jedem neuen Stand der Begleitung alle Wege ab. */
-function lauf(startwert, sekunden, funde) {
+/**
+ * Ein Lauf: spielt das Spiel und geht bei jedem neuen Stand der Begleitung alle Wege ab.
+ * In `abgelaufen` landet der Startwert, wenn das Zeitbudget vor dem Ende aufgebraucht war.
+ */
+function lauf(startwert, sekunden, funde, abgelaufen = []) {
   const welt = ladeWelt();
   const st = neuerStand(startwert);
   const namen = merker(welt);
@@ -303,6 +306,7 @@ function lauf(startwert, sekunden, funde) {
   nachholen(welt, st, frist, SCHRITTE);
   rueckkehr(welt, st, frist, SCHRITTE);
   pruefe();
+  if (Date.now() >= frist) abgelaufen.push(startwert);
   return staende;
 }
 
@@ -313,16 +317,21 @@ function hauptprogramm(liste) {
   };
   const funde = new Map();
   const staende = new Set();
+  const abgelaufen = [];
   for (const s of wert("--startwerte", "1").split(",").map(Number))
-    for (const b of lauf(s, Number(wert("--sekunden", "900")), funde)) staende.add(b);
+    for (const b of lauf(s, Number(wert("--sekunden", "900")), funde, abgelaufen)) staende.add(b);
   console.log(`${staende.size} Stände der Begleitung`);
   const neu = [...funde.values()].filter((f) => !GEPRUEFT[f.schluessel] && !OFFEN[f.schluessel]);
   for (const f of liste.includes("--alle") ? funde.values() : neu)
     console.log(`${f.schluessel} – „${f.text}“\n    Stand: ${f.staende.join("\n           ")}`);
   const veraltet = [...Object.keys(GEPRUEFT), ...Object.keys(OFFEN)].filter((k) => !funde.has(k));
   for (const k of veraltet) console.log(`veraltete Ausnahme: ${k}`);
+  // Ein abgebrochener Lauf kennt den Rest der Geschichte nicht (23.12.2026: 0 Funde, aber vier
+  // „veraltete“ Ausnahmen aus Akt 4, weil er ihn nie erreichte): Er zählt nicht als bestanden.
+  for (const s of abgelaufen)
+    console.log(`Zeitbudget erreicht (Startwert ${s}): Lauf zählt nicht, --sekunden erhöhen`);
   console.log(`${neu.length} Funde`);
-  return neu.length > 0 || veraltet.length > 0 ? 1 : 0;
+  return neu.length + veraltet.length + abgelaufen.length > 0 ? 1 : 0;
 }
 
 if (require.main === module) process.exitCode = hauptprogramm(process.argv.slice(2));

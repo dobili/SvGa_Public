@@ -41,19 +41,12 @@ const NAH_AM_PLATZ = 2;
 const ABLAUF_SZENE = "szene";
 
 /**
- * Ortsvariablen des letzten Ansprechens (angesprochen) und Merker der Reisen: kein Fortschritt.
+ * Ortsvariablen des letzten Ansprechens (angesprochen): kein Fortschritt.
  * Warum: Mit Uhr wechselten sie bei jeder Figur, der Stand galt nie als ruhig, und der Spieler blieb
- * bis zum Zeitbudget in Maple Falls (Lauf mit SIM_STUNDE=22, 22.12.2026). Reisen zu dritt (Befund
- * 23.12.2026): Der Zug nach Hause setzt mamaHeimgefahren, die nächste Ankunft löscht es wieder; das
- * Hin und Her in Desert Springs galt jedes Mal als Fortschritt, der Lauf endete ohne Abspann.
+ * bis zum Zeitbudget in Maple Falls (Lauf mit SIM_STUNDE=22, 22.12.2026). Ebenso die Reisemerker: Die
+ * Zugfahrt nach Hause setzt sie, die Rückkehr löscht sie (Desert Springs, Startwerte 1 und 3, 23.12.2026).
  */
-const KEIN_FORTSCHRITT = new Set([
-  "amplatz",
-  "ablauf",
-  "tageszeit",
-  "reisenZuDritt",
-  "mamaHeimgefahren",
-]);
+const KEIN_FORTSCHRITT = new Set(["amplatz", "ablauf", "tageszeit", "reisenZuDritt", "mamaHeimgefahren"]);
 
 const lies = (name) =>
   JSON.parse(fs.readFileSync(path.join(DATEN, name), "utf8"));

@@ -33,6 +33,11 @@ const SCHWELLE_PX = 10;
 const TIPP_SPIEL = 0.4;
 /** So lange nach einem erkannten Tipp oder Ablegen gilt ein Klick als Teil davon (ms). */
 const KLICKSPERRE_MS = 400;
+/** Noch kein Tipp behandelt: Jeder Klick gilt. */
+const NIE_BEHANDELT = {
+  losgelassen: Number.NEGATIVE_INFINITY,
+  angekommen: Number.NEGATIVE_INFINITY,
+};
 
 /** Was das Brett zum Ziehen per Wischen von der Bedienung braucht. */
 export interface Ziehbedienung {
@@ -104,7 +109,8 @@ interface Beruehrung {
  *
  * Eingaben: Zeigerbedienung, ob das Brett gedreht ist. Ausgabe: gezogene Figur zum Zeichnen,
  * Ereignisse für die Knopfschicht und klickGilt (false direkt nach einem erkannten Tipp oder
- * Wischen, damit der Klick des Knopfes nicht ein zweites Mal wirkt).
+ * Wischen, damit der Klick des Knopfes nicht ein zweites Mal wirkt; Eingabe ist der Zeitstempel
+ * des Klicks).
  * Beispiel: Grundstellung, Bauer e2 nach e4 wischen → beginne("e2"), lege("e2", "e4");
  * e2 antippen → tippe("e2").
  * Sonderfälle: Ablegen auf dem Startfeld oder neben dem Brett ist kein Zug, die Figur bleibt
@@ -113,7 +119,8 @@ interface Beruehrung {
 export function useZiehen({ ziehen, treffe, tippe }: Zeigerbedienung, gedreht: boolean) {
   const start = useRef<Beruehrung | null>(null);
   const laeuft = useRef(false);
-  const behandelt = useRef(Number.NEGATIVE_INFINITY);
+  /** Letzter erkannter Tipp oder Wischer: wann der Finger losließ und wann das hier ankam (ms). */
+  const behandelt = useRef(NIE_BEHANDELT);
   const [gezogen, setzeGezogen] = useState<Ziehstand | null>(null);
 
   const vergiss = () => {
@@ -122,7 +129,7 @@ export function useZiehen({ ziehen, treffe, tippe }: Zeigerbedienung, gedreht: b
     setzeGezogen(null);
   };
   const setzeAuf = (e: ZeigerEreignis<HTMLDivElement>) => {
-    behandelt.current = Number.NEGATIVE_INFINITY;
+    behandelt.current = NIE_BEHANDELT;
     if (!e.isPrimary || e.button !== 0) return;
     const punkt = punktIm(e.currentTarget, e.clientX, e.clientY);
     const feld = punkt ? feldAnPunkt(punkt, gedreht) : null;
@@ -154,7 +161,7 @@ export function useZiehen({ ziehen, treffe, tippe }: Zeigerbedienung, gedreht: b
     const warWischen = laeuft.current;
     vergiss();
     if (!s || e.pointerId !== s.zeiger) return;
-    behandelt.current = performance.now();
+    behandelt.current = { losgelassen: e.timeStamp, angekommen: performance.now() };
     if (!warWischen) {
       const feld = treffe(s.punkt);
       if (feld) tippe(feld);
@@ -170,6 +177,10 @@ export function useZiehen({ ziehen, treffe, tippe }: Zeigerbedienung, gedreht: b
     onPointerUp: hebeAb,
     onPointerCancel: vergiss,
   };
-  const klickGilt = () => performance.now() - behandelt.current > KLICKSPERRE_MS;
+  // Auf einem langsamen Gerät kommt der Klick erst Sekunden nach dem Loslassen an; sein Zeitstempel
+  // nennt trotzdem den Moment des Tipps. Die Ankunft allein wählte die Figur wieder ab (23.12.2026).
+  const klickGilt = (geklicktMs: number) =>
+    geklicktMs - behandelt.current.losgelassen > KLICKSPERRE_MS &&
+    performance.now() - behandelt.current.angekommen > KLICKSPERRE_MS;
   return { gezogen: ziehen ? gezogen : null, ereignisse, klickGilt };
 }

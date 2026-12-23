@@ -276,11 +276,11 @@ Am Zaun hängt ein dickes Büschel braunes Fell. #sprecher:erzaehler
 
 === sturmkeller ===
 {varianteEntenschachGelernt:
-    Die Klappe zum Sturmkeller steht offen. Unten ein Tisch, ein Brett und eine Holzente. #sprecher:erzaehler
     {tageszeit == "abend" or tageszeit == "nacht":
-        Unten ist es dunkel, der Keller ist leer. Abends spielt man drüben am Geysir. #sprecher:erzaehler
+        Die Klappe zum Sturmkeller steht offen. Unten ist es dunkel, der Keller ist leer. Abends spielt man drüben am Geysir. #sprecher:erzaehler
         -> END
     }
+    Die Klappe zum Sturmkeller steht offen. Unten ein Tisch, ein Brett und eine Holzente. #sprecher:erzaehler
     + [Hinuntersteigen und mit Ray spielen]
         -> ray_angebot
     + [Weitergehen]

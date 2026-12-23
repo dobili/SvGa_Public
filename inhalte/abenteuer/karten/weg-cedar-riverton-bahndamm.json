@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 636,
+ "nextobjectid": 662,
  "layers": [
   {
    "id": 1,
@@ -23868,6 +23868,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -23891,6 +23896,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -23914,6 +23924,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -23937,6 +23952,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -23960,6 +23980,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -23983,6 +24008,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -24006,6 +24036,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -27686,6 +27721,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -27709,6 +27749,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -27732,6 +27777,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -27755,6 +27805,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -27778,6 +27833,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -27801,6 +27861,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -27824,6 +27889,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -27847,6 +27917,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -27870,6 +27945,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -27893,6 +27973,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -27916,6 +28001,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -28008,6 +28098,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -28031,6 +28126,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -28054,6 +28154,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -29671,6 +29776,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -29694,6 +29804,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -29717,6 +29832,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -29901,6 +30021,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -29924,6 +30049,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
@@ -30384,6 +30514,734 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    },
+    {
+     "id": 636,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 176,
+     "y": 426,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 498
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 637,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 189,
+     "y": 333,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 405
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 638,
+     "name": "ntKahlBirkeKlein",
+     "type": "moebel",
+     "x": 78,
+     "y": 398,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 454
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 639,
+     "name": "ntKahlBirkeKlein",
+     "type": "moebel",
+     "x": 13,
+     "y": 402,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 458
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 640,
+     "name": "ntKahlCamp37",
+     "type": "moebel",
+     "x": 672,
+     "y": 352,
+     "width": 64,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 408
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 641,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 1056,
+     "y": 352,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 424
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 642,
+     "name": "ntKahlCamp1",
+     "type": "moebel",
+     "x": 1760,
+     "y": 352,
+     "width": 64,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 408
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 643,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 99,
+     "y": 334,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 406
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 644,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 301,
+     "y": 353,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 425
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 645,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 368,
+     "y": 369,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 441
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 646,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 431,
+     "y": 319,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 391
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 647,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 221,
+     "y": 411,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 483
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 648,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 306,
+     "y": 448,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 520
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 649,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 345,
+     "y": 429,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 501
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 650,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 425,
+     "y": 453,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 525
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 651,
+     "name": "ntKahlBirkeKlein",
+     "type": "moebel",
+     "x": 2016,
+     "y": 400,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 456
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 652,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 2160,
+     "y": 384,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 456
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 653,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 2096,
+     "y": 432,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 504
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 654,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 256,
+     "y": 357,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 429
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 655,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 127,
+     "y": 418,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 490
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 656,
+     "name": "ntKahlBirkeKlein",
+     "type": "moebel",
+     "x": 35,
+     "y": 486,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 542
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 657,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 2192,
+     "y": 448,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 520
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 658,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 2224,
+     "y": 384,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 456
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 659,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 2304,
+     "y": 400,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 472
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 660,
+     "name": "ntKahlBirke",
+     "type": "moebel",
+     "x": 121,
+     "y": 16,
+     "width": 48,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 88
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 661,
+     "name": "ntKahlBirkeKlein",
+     "type": "moebel",
+     "x": 37,
+     "y": 223,
+     "width": 48,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 279
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     }

@@ -195,7 +195,7 @@ def _pruefe_dinge(lauf: Lauf, stand: sv.Stand, zeile, datei: str, text: str) -> 
         passende = _passende(lauf, GEGENSTAENDE[ding][1])
         if not passende:
             fund("fehlt_auf_karte", ding)
-        elif not sv._sichtbar(lauf.sv, stand, {f for m in passende for f in m.felder}, "hoch"):
+        elif sv._anteil(lauf.sv, stand, {f for m in passende for f in m.felder}, "hoch")[0] == 0:
             fund("fehlt_im_bild", ding)
     if treffer := JEDE.search(text):
         traeger, ding = treffer.group(1), treffer.group(2)

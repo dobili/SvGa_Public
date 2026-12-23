@@ -4,6 +4,16 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Beta immer frei, Heldenbilder erst als Probe (23.12.2026)
+
+- Der Autor gibt die Beta dauerhaft frei: Der Haupt-Chat lädt geprüfte Stände ohne Rückfrage hoch, auch während
+  der Autor testet. `main` bleibt an seine Freigabe gebunden.
+- 55 Szenenbilder zeigen die Spielfigur mit braunem Haar und blauem Pulli statt mit dem Aussehen von der Karte.
+  Zuerst entstehen fünf Bilder je als Held und als Heldin (Gemini ändert nur das Kind, eine Maske setzt nur die
+  Figur ins Original). Nach der Probe hat der Autor zugestimmt: Auch die übrigen 50 kommen, und andere
+  Figuren, die nicht wie ihr Porträt aussehen, werden dabei berichtigt (dazu zehn Bilder ohne Spielfigur).
+  Es soll wenig kosten; der Haupt-Chat begrenzt es auf 8 Dollar.
+
 ## Zeitklasse der Wertung nach genutzter Bedenkzeit (8.12.2026)
 
 Wunsch des Autors (8.12.2026): Wer Klassisch einstellt und nach drei Minuten fertig ist, hat
@@ -10337,3 +10347,14 @@ Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urte
   mit dem Zug nach Riverton und dann am Kanal entlang; der Heimweg entsprechend. Nach Mamas Nein zeigt der
   Pfeil zuerst auf Juno, ein Satz weist auf sie hin. Zu Fuß bleibt möglich.
 - **Pfeil zwischen zwei Hauptaufgaben:** bleibt aus, der Weg steht unter „Was jetzt?“.
+
+## Fensterlicht ohne Innenraum und Mitläufer der Cliquen (23.12.2026, Widerspruch genügt)
+
+- **Fensterlicht:** Wohnhäuser ohne Innenraum haben abends ein bis zwei helle Fenster, je Haus fest; sie gehen
+  zwischen 21:30 und 23:30 Uhr aus und ab 6 Uhr wieder an, solange es dunkel ist. Läden, Werkhallen und Schuppen
+  ohne Innenraum bleiben dunkel, außer sie haben laut Geschichte abends offen; leer stehende Häuser immer.
+  Grund: Sonst lägen neben Diner und Heldenhaus ganze Straßenzüge im Dunkeln.
+- **Cliquen:** Zanes und Raes Clique bleiben an ihrem Stammplatz, bis alle drei besiegt sind (der Questschritt
+  braucht alle drei), danach folgen sie der Uhr. Der Pfeil zeigt erst auf die fehlenden Mitläufer.
+- **Silicon Bay:** alle Laubbäume kahl, passend zum milden Winter der Stadt. Eine eigene Fassung für den
+  Epilog mit grünen Bäumen ist ein Vorschlag für später.

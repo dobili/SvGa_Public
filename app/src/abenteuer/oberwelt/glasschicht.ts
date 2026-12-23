@@ -2,8 +2,8 @@
  * Fensterscheiben nach der Tageszeit: eine zweite Lage genau auf den Glasflächen eines
  * Möbelbildes. Innen wird der Himmel hinter dem Fenster nachts dunkelblau (Befund 22.12.2026: auf
  * dem Dachboden der Whitlocks stand um 23 Uhr blauer Himmel im runden Fenster). Außen leuchten
- * abends die Fenster, hinter denen jemand wach ist (Probe an drei Häusern in Maple Falls,
- * 22.12.2026, fensterwache.ts).
+ * abends die Fenster, hinter denen jemand wach ist (22.12.2026, fensterwache.ts; die Häuser
+ * stehen in fensterglas.json).
  *
  * Wie: Zu jedem Möbel, dessen Glas in fensterglas.json steht (Zeilen aus Spalten, gemessen am
  * Bild), ein Bild mit nur diesen Pixeln, deckungsgleich mit dem Möbel und in der Zeichenfolge
@@ -23,7 +23,9 @@
 import Phaser from "phaser";
 import { durchblickDer, type Gemerkt } from "./durchblickschicht";
 import glasdaten from "./fensterglas.json" with { type: "json" };
+import { feinheit } from "./feinbild";
 import { glaszeilen, type Glaszeile } from "./glasflaeche";
+import { hausraum } from "./hausraum";
 import { Lampenschein, UMBLENDEN_MS } from "./lampenschein";
 
 /** Schein eines Fensters: Mitte und Halbmesser in Bildpixeln. */
@@ -34,15 +36,29 @@ interface Fensterhaus {
   readonly raum: string;
   readonly schein: readonly Scheinpunkt[];
   readonly zeilen: readonly Glaszeile[];
+  /** Schaufenster mit Waren im Bild: nur aufgehellt, damit man sie noch sieht. */
+  readonly auslage?: readonly Glaszeile[];
 }
 
-/** Glasflächen je Möbel: Zeile, erste Spalte, Spalte nach der letzten (Bildpixel). */
-const INNEN = glasdaten.innen as unknown as Readonly<Record<string, readonly Glaszeile[]>>;
-const AUSSEN = glasdaten.aussen as unknown as Readonly<Record<string, Fensterhaus>>;
+/** Glasflächen: Zeile, erste Spalte, Spalte nach der letzten (Bildpixel). */
+const SCHEIBEN = glasdaten.scheiben as unknown as Readonly<Record<string, readonly Glaszeile[]>>;
+/** Fenster von innen: Möbel → Scheibe; mehrere Namen teilen sich ein Bild (wzFenster, mf2Fenster). */
+const INNEN: Readonly<Record<string, string>> = glasdaten.innen;
+const WOHNHAEUSER = glasdaten.wohnhaeuser as unknown as Readonly<
+  Record<string, Omit<Fensterhaus, "raum">>
+>;
+const AUSSEN: Readonly<Record<string, Fensterhaus>> = {
+  ...(glasdaten.aussen as unknown as Readonly<Record<string, Fensterhaus>>),
+  ...Object.fromEntries(
+    Object.entries(WOHNHAEUSER).map(([name, haus]) => [name, { ...haus, raum: hausraum(name) }]),
+  ),
+};
 /** Farbe zum Malnehmen: Himmelblau (0x96c4e8) wird Nachtblau wie im Bild „Fenster bei Nacht“. */
 const NACHTGLAS = 0x35_38_58;
 /** Farbe leuchtender Scheiben: warmes Zimmerlicht. */
 const FENSTERLICHT = 0xff_c8_59;
+/** Deckkraft des Lichts über den Waren eines Schaufensters. */
+const AUSLAGE_DECKKRAFT = 0.35;
 /** Schlüssel der Texturen, je Möbel und Zuschnitt eine. */
 const TEXTUR = "glas";
 
@@ -53,6 +69,10 @@ interface Scheibe {
   /** Raum hinter dem Fenster; null innen (der Himmel richtet sich nur nach der Zeit). */
   readonly raum: string | null;
   readonly schein: Lampenschein | null;
+  /** Nur bei diesem Rahmen des Möbelbildes zu sehen (Stufe einer Tür, tuerschicht.ts); null: immer. */
+  readonly rahmen: string | null;
+  /** Deckkraft bei voller Stärke. */
+  readonly voll: number;
   staerke: number;
   /** Wohin sie zuletzt blendete. */
   ziel: number;
@@ -117,67 +137,102 @@ export class Glasschicht {
    */
   private schritt(): void {
     for (const s of this.scheiben) {
-      const alpha = s.staerke * (s.moebel.bild.alpha / (s.moebel.grund || 1));
+      const { bild, grund } = s.moebel;
+      const passt = s.rahmen === null || s.rahmen === bild.frame.name;
+      const alpha = passt ? s.voll * s.staerke * (bild.alpha / (grund || 1)) : 0;
       if (s.glas.alpha !== alpha) s.glas.setAlpha(alpha);
     }
   }
 
   /** Legt die Scheibe zu einem Möbelbild an, wenn seine Glasflächen bekannt sind. */
   private nimm(eintrag: Gemerkt): void {
-    const innen = INNEN[eintrag.moebel.name];
-    if (innen) {
-      const glas = this.scheibe(eintrag, innen);
-      glas.setTint(NACHTGLAS).setBlendMode(Phaser.BlendModes.MULTIPLY);
-      this.scheiben.push({ glas, moebel: eintrag, raum: null, schein: null, staerke: 0, ziel: 0 });
+    if (INNEN[eintrag.moebel.name]) {
+      this.nimmInnen(eintrag);
       return;
     }
     const haus = AUSSEN[eintrag.moebel.name];
     if (!haus) return;
-    const glas = this.scheibe(eintrag, haus.zeilen).setTint(FENSTERLICHT);
+    const { name } = eintrag.moebel;
+    const glas = this.scheibe(eintrag, name, haus.zeilen).setTint(FENSTERLICHT);
     const erstes = !this.scheiben.some((s) => s.moebel.moebel === eintrag.moebel);
     const schein = erstes ? this.scheinVon(eintrag, haus.schein) : null;
-    this.scheiben.push({ glas, moebel: eintrag, raum: haus.raum, schein, staerke: 0, ziel: 0 });
+    const lage = { moebel: eintrag, raum: haus.raum, rahmen: null, staerke: 0, ziel: 0 };
+    this.scheiben.push({ glas, ...lage, schein, voll: 1 });
+    if (!haus.auslage) return;
+    const waren = this.scheibe(eintrag, `${name}:auslage`, haus.auslage).setTint(FENSTERLICHT);
+    this.scheiben.push({ glas: waren, ...lage, schein: null, voll: AUSLAGE_DECKKRAFT });
+  }
+
+  /**
+   * Ein Fenster von innen. Eine Tür, die sich öffnet (tuerbilder.ts), bekommt je Stufe eine Scheibe,
+   * zu sehen nur bei deren Bild: Sonst bliebe das Dunkel in der offenen Tür stehen.
+   */
+  private nimmInnen(eintrag: Gemerkt): void {
+    const { name, tuerbilder } = eintrag.moebel;
+    for (const stufe of tuerbilder?.folge ?? [name]) {
+      const zeilen = SCHEIBEN[INNEN[stufe] ?? ""];
+      if (!zeilen) continue; // ganz offen: kein Glas
+      const glas = this.scheibe(eintrag, stufe, zeilen);
+      glas.setTint(NACHTGLAS).setBlendMode(Phaser.BlendModes.MULTIPLY);
+      const lage = { moebel: eintrag, raum: null, rahmen: tuerbilder ? stufe : null, voll: 1 };
+      this.scheiben.push({ glas, ...lage, schein: null, staerke: 0, ziel: 0 });
+    }
   }
 
   /** Der Schein vor den Fenstern eines Hauses, je Haus einmal (nicht je Bildteil). */
   private scheinVon({ moebel, bild }: Gemerkt, punkte: readonly Scheinpunkt[]): Lampenschein {
     const [links = 0, oben = 0] = moebel.form?.zuschnitt ?? [];
     const ecke = bild.getTopLeft();
+    const fein = feinheit(moebel.angabe);
     const schein = new Lampenschein(this.szene, this.scheintiefe);
     const lichter = punkte.map(([x, y, halbmesser]) => ({
-      x: ecke.x + (x - links) * bild.scaleX,
-      y: ecke.y + (y - oben) * bild.scaleY,
+      x: ecke.x + (x - links) * bild.scaleX * fein,
+      y: ecke.y + (y - oben) * bild.scaleY * fein,
       halbmesser,
     }));
     schein.setzeLampen(lichter, this.karte.breite, this.karte.hoehe);
     return schein;
   }
 
-  /** Das Bild einer Scheibe: Lage, Form, Zuschnitt und Tiefe wie das Möbelbild, direkt darüber. */
-  private scheibe({ moebel, bild, zuschnitt }: Gemerkt, zeilen: readonly Glaszeile[]) {
+  /**
+   * Das Bild einer Scheibe: Lage, Form, Zuschnitt und Tiefe wie das Möbelbild, direkt darüber. Die
+   * Glasflächen sind in Spielpixeln gemessen; ein feines Möbelbild (feinbild.ts) wird umgerechnet.
+   */
+  private scheibe(
+    { moebel, bild, zuschnitt }: Gemerkt,
+    name: string,
+    zeilen: readonly Glaszeile[],
+  ) {
+    const fein = feinheit(moebel.angabe);
     const glas = this.szene.add
-      .image(bild.x, bild.y, this.textur(moebel, bild, zeilen))
+      .image(bild.x, bild.y, this.textur(moebel, name, bild, zeilen))
       .setOrigin(bild.originX, bild.originY)
-      .setScale(bild.scaleX, bild.scaleY)
+      .setScale(bild.scaleX * fein, bild.scaleY * fein)
       .setAngle(bild.angle)
       .setFlip(bild.flipX, bild.flipY)
       .setDepth(bild.depth)
       .setAlpha(0);
-    if (zuschnitt) glas.setCrop(zuschnitt.x, zuschnitt.y, zuschnitt.breite, zuschnitt.hoehe);
+    if (zuschnitt) {
+      const { x, y, breite, hoehe } = zuschnitt;
+      glas.setCrop(x / fein, y / fein, breite / fein, hoehe / fein);
+    }
     this.szene.children.moveAbove(glas, bild);
     return glas;
   }
 
-  /** Weiße Glaspixel so groß wie der Rahmen des Möbelbildes (mit Zuschnitt aus dem Editor). */
+  /** Weiße Glaspixel so groß wie das Möbel in Spielpixeln (mit Zuschnitt aus dem Editor). */
   private textur(
     m: Gemerkt["moebel"],
+    name: string,
     bild: Phaser.GameObjects.Image,
     zeilen: readonly Glaszeile[],
   ): string {
     const [links = 0, oben = 0] = m.form?.zuschnitt ?? [];
-    const schluessel = `${TEXTUR}:${m.name}:${links},${oben}`;
+    const schluessel = `${TEXTUR}:${name}:${links},${oben}`;
     if (this.szene.textures.exists(schluessel)) return schluessel;
-    const { cutWidth: breite, cutHeight: hoehe } = bild.frame;
+    const fein = feinheit(m.angabe);
+    const breite = Math.round(bild.frame.cutWidth / fein);
+    const hoehe = Math.round(bild.frame.cutHeight / fein);
     const textur = this.szene.textures.createCanvas(schluessel, breite, hoehe);
     const ctx = textur?.getContext();
     if (!textur || !ctx) return schluessel;

@@ -46,6 +46,15 @@
 {~Du drückst eine Taste. Ein tiefer Ton, ein bisschen verstimmt.|Auf dem Notenpult liegen Noten mit Bleistiftnotizen.|Ein Klavier. Die Tasten in der Mitte sind heller als die anderen.} #sprecher:erzaehler
 -> END
 
+// Port Delacroix, Musikhaus als Ruine, und Museum Ironwood (S3, 23.12.2026): Die Sätze folgen dem Bild.
+=== klavier_plane ===
+{~Unter der Plane steht ein Klavier. Das Seil ist fest verknotet, nur die Pedale schauen heraus.|Du klopfst auf die Plane. Darunter summt leise eine Saite.} #sprecher:erzaehler
+-> END
+
+=== fahrkartenschalter ===
+{~Ein alter Fahrkartenschalter. Hinter der Scheibe ist es dunkel, durch die Lücke im Tresen gingen früher die Fahrkarten.|„Ticket“ steht über der Scheibe. Du rüttelst an der kleinen Tür daneben. Sie ist abgeschlossen.} #sprecher:erzaehler
+-> END
+
 === automat ===
 {~Ein Automat. Die Knöpfe leuchten, aber du brauchst gerade nichts.|Hinter der Scheibe stehen Dosen und Flaschen in Reihen.|Der Automat brummt leise vor sich hin.} #sprecher:erzaehler
 -> END

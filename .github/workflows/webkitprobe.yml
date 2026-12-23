@@ -1,0 +1,84 @@
+name: WebKit-Probe S4
+on:
+  push:
+    branches: [s4-webkit-probe]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  probe:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "Speicher und Fassungswechsel", ref: s4-webkit-probe, tests: "zz-speicherprobe fassungswechsel paketsperre erstbesuch", mal: 3 }
+          - { name: "Maia-Neuladen vor 0.4.23 (46b679b3e)", ref: 46b679b3e9e72268007c7fc38de3c195b06e0ed9, tests: "abenteuer-hintergrund -g mitten", mal: 14 }
+          - { name: "Maia-Neuladen be0e0dfde", ref: be0e0dfded0e73f55ab165c480403135a2ea9f5d, tests: "abenteuer-hintergrund -g mitten", mal: 14 }
+          - { name: "Maia-Neuladen neu", ref: s4-webkit-probe, tests: "abenteuer-hintergrund -g mitten", mal: 14 }
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Abhängigkeiten
+        run: npm ci
+      # Browser und Systempakete kommen aus dem Actions-Cache: „install --with-deps“ lud sie jedes
+      # Mal über den langsamen Ubuntu-Spiegel (bis 6 Minuten, einmal Abbruch nach 12, Lauf
+      # 44382063747, 18.11.2026). Schlüssel: Playwright-Version, Browser und für die Pakete das
+      # Runner-Abbild (wechselt etwa wöchentlich, dann wird einmal neu geladen).
+      - name: Schlüssel für die Caches
+        id: schluessel
+        run: |
+          echo "playwright=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+          echo "system=${ImageOS:-unbekannt}" >> "$GITHUB_OUTPUT"
+          echo "abbild=${ImageVersion:-unbekannt}" >> "$GITHUB_OUTPUT"
+      - name: Browser aus dem Cache
+        id: browsercache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-webkit-${{ steps.schluessel.outputs.playwright }}
+      - name: Systempakete aus dem Cache
+        id: paketcache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/systempakete
+          key: systempakete-${{ steps.schluessel.outputs.system }}-webkit-${{ steps.schluessel.outputs.playwright }}-${{ steps.schluessel.outputs.abbild }}
+          # Neues Abbild: zuerst die Pakete des vorigen versuchen (meist dieselben Fassungen).
+          restore-keys: systempakete-${{ steps.schluessel.outputs.system }}-webkit-${{ steps.schluessel.outputs.playwright }}-
+      - name: Browser
+        # Zeitgrenze: In der Nacht zum 26.10.2026 hing dieser Schritt 21 Minuten; so bricht er ab.
+        # Das Skript versucht die Systempakete übers Netz bis zu dreimal mit je 5 Minuten.
+        timeout-minutes: 16
+        run: |
+          if [ "${{ steps.browsercache.outputs.cache-hit }}" != "true" ]; then
+            npx playwright install webkit
+          fi
+          bash skripte/ci-systempakete.sh webkit "${{ runner.temp }}/systempakete"
+      # Gleich speichern, nicht erst am Jobende: dort speichert actions/cache nur bei Erfolg.
+      - name: Browser in den Cache
+        if: steps.browsercache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.browsercache.outputs.cache-primary-key }}
+      - name: Systempakete in den Cache
+        if: steps.paketcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/systempakete
+          key: ${{ steps.paketcache.outputs.cache-primary-key }}
+      - name: Build
+        run: npm run build
+      - name: Tests
+        run: npx playwright test --project=iphone-webkit --retries 0 --trace off --repeat-each ${{ matrix.mal }} ${{ matrix.tests }}

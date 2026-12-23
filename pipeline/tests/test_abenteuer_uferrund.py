@@ -9,6 +9,7 @@ import json
 import math
 
 from pipeline.abenteuer import randzug as rz
+from pipeline.abenteuer import uferweg as uw
 from pipeline.abenteuer.kartenbau import INHALTE, WAND, WASSER, raster
 
 SZENEN = INHALTE / "szenen"
@@ -85,3 +86,20 @@ def test_rechtecke_liegen_auf_der_karte():
                 if feld == "boden_glatt":
                     zeichen = {zeilen[j][i] for i in range(x, x + b) for j in range(y, y + h)}
                     assert zeichen <= {".", WAND} | set(szene["boeden"]), (name, zeichen)
+
+
+def test_erdzacke_wird_gemeldet_und_mit_rundem_ufer_zum_grasstreifen():
+    """Cedar Creek, Bucht am Bootsschuppen: ohne ``ufer_rund`` ein Befund, mit ``ufer_rund`` Wiese am Weg."""
+    boeden = json.loads((INHALTE / "materialien.json").read_text(encoding="utf-8"))["boeden"]
+    szene = _mit("ufer_rund")["cedar-creek-aussen"]
+    ohne = {k: v for k, v in szene.items() if k != "ufer_rund"}
+    assert any("(50, 31), 2 Felder" in b for b in uw.erdzacken("cedar-creek-aussen", ohne, boeden))
+    assert uw.erdzacken("cedar-creek-aussen", szene, boeden) == []
+    assert uw.gruenes_ufer(szene, boeden) == {(50, 31), (50, 32)}
+
+
+def test_geprueft_ausnahmen_der_erdzacken_gelten_noch():
+    boeden = json.loads((INHALTE / "materialien.json").read_text(encoding="utf-8"))["boeden"]
+    for name, feld in uw.GEPRUEFT:
+        szene = json.loads((SZENEN / f"{name}.json").read_text(encoding="utf-8"))
+        assert feld in [s[0] for s in uw.zackenstuecke(szene, boeden)], (name, feld)

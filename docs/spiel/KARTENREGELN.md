@@ -597,6 +597,8 @@ Werkzeug erledigt, steht dabei; daran arbeiten die Helfer nicht vorbei.
    rundet das Szenenfeld `"ufer_rund": [[x, y, Breite, Höhe]]` nur diese Stelle nach; `"boden_glatt"`
    (gleiches Format) nimmt Tonflecken und Krume aus einem schmalen Weg, wo sie als eckige Flicken
    auffallen. Raster und Kollision bleiben gleich (Cedar Creek, Zedernwald, 23.12.2026).
+   Berührt ein Weg zwischen zwei Wiesen nur kurz das Wasser, liegt an einer solchen Stelle ein
+   Grasstreifen dazwischen, keine Erdzacke (`uferweg.py`; `treppenrand` meldet Stellen ohne `ufer_rund`).
 2. **Bis an den Kartenrand.** Wege, Flüsse, Zäune und Gleise, die die Karte verlassen, sind bis in
    die letzte Spalte oder Reihe gezeichnet.
 3. **Übergänge zwischen Belägen ohne Grasnaht.** Trampelpfad an Pflaster, Erde an Asphalt: Der

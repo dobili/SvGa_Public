@@ -37,6 +37,7 @@ from pipeline.abenteuer.randmaler import Ringe, landfarbe, maske, ringe, wasserf
 from pipeline.abenteuer.randzug import flaeche, in_rechtecken, randzuege
 from pipeline.abenteuer.saum import BUESCHEL_TIEFE, GRUEN
 from pipeline.abenteuer.uferart import gezeichnetes_raster, uferart, weich
+from pipeline.abenteuer.uferweg import als_wiese, gruenes_ufer
 
 Feld = tuple[int, int]
 ACHT = ((0, -1), (1, 0), (0, 1), (-1, 0), (1, 1), (-1, 1), (1, -1), (-1, -1))
@@ -64,6 +65,7 @@ class Auftrag:
     nur_umriss: set[Feld] = field(default_factory=set)  # Land für den Umriss, wird nicht bemalt
     treppen: set[Feld] = field(default_factory=set)  # Treppenfelder im Fels (``_schlicht``)
     furt: set[Feld] = field(default_factory=set)  # Trittsteine im Bach (furt.py)
+    gruen: set[Feld] = field(default_factory=set)  # Wasserfelder am Weg mit Grasstreifen (uferweg.py)
     vorher: object = None  # Pixel des Bodens vor den Säumen (``_schlicht``, ``_lose_franse``), sonst None
 
     def fest(self, feld: Feld, richtung: Feld) -> bool:
@@ -190,7 +192,7 @@ def wegauftraege(
     """
     grund = szene.get("boden", "gras")
     treppen, kronen = felstreppen(szene), grasige_kanten(szene)
-    auftraege = []
+    auftraege, ufergras = [], gruenes_ufer(szene, boeden)
     for art in sorted({a for a, _ in gezeichnet.values()}):
         angabe = boeden.get(art, {})
         if "rand" not in angabe or art == grund or (art.startswith("wasser") and art != WATT):
@@ -209,6 +211,7 @@ def wegauftraege(
             auftrag, gezeichnet, lambda land, gegen=gegen, watt=watt: land in gegen or _watt_land(watt, land)
         )
         _grasige_kronen(auftrag, kronen)  # nach den Nachbarn: Kronen sind dort erst offen
+        als_wiese(auftrag, ufergras)  # Grasstreifen zwischen Weg und rundem Ufer
         auftraege.append(auftrag)
     return auftraege
 
@@ -320,7 +323,7 @@ def _male_feld(px, r: Ringe, auftrag: Auftrag, feld: Feld, kacheln: Callable) ->
                 px[x, y] = vorher[x, y]
             if eigen and not drin and not r.ferne(x, y):
                 continue
-            art = einheitlich or _naechste_art(nachbarn, u, v)
+            art = "gras" if feld in auftrag.gruen else einheitlich or _naechste_art(nachbarn, u, v)
             # An einer Furt gilt der Erdweg als loser Boden: Schaumkante statt Grasbüschel.
             stil = "boden" if furt and art == "erde" else auftrag.stil(art)
             land = px[x, y] if eigen else kacheln(art)[u, v]
@@ -393,5 +396,5 @@ def weiche_raender(
         auftrag.vorher = vorher.load() if vorher else None
         gemalt += male(bild, auftrag, kachel_aus)
     wasser = wasserauftrag(szene, gezeichnet, kachel_aus)
-    wasser.rund = in_rechtecken(szene.get("ufer_rund"))
+    wasser.rund, wasser.gruen = in_rechtecken(szene.get("ufer_rund")), gruenes_ufer(szene, boeden)
     return gemalt + male(bild, wasser, kachel_aus)

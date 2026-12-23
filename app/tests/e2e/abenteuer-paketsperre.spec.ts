@@ -2,11 +2,9 @@
  * Dateien des Spielpakets kommen nicht an (Befund 23.12.2026): Fehlt eine nötige, bietet die
  * Startkarte „Erneut versuchen“ und lädt damit fertig; fehlt ein entbehrliches Bild, ist das
  * Spiel bereit, und das Bild kommt von selbst nach. Der Service Worker ist aus, damit die Sperre
- * jeden Abruf trifft. Scheitert eine neue Fassung, geht es mit der vorhandenen weiter.
+ * jeden Abruf trifft. Den Wechsel der Fassung prüft abenteuer-fassungswechsel.spec.ts.
  */
-import { createHash } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
-import { GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 import { starteImBrowser } from "./hilfen";
 import { ohneMaiaImHintergrund, PAKET_FRIST_MS, startbildWeg } from "./abenteuer-paket";
 
@@ -70,39 +68,4 @@ test("Entbehrliches Bild fehlt: Das Spiel ist bereit, das Fehlende kommt von sel
   // Das Netz ist „wieder da“: Der nächste Versuch wartet dann keine 30 s.
   await page.evaluate(() => window.dispatchEvent(new Event("online")));
   await expect.poll(stand, { timeout: PAKET_FRIST_MS }).toBe("vollstaendig");
-});
-
-test("Neue Fassung lädt nicht: mit der vorhandenen weiterspielen, später lädt die neue", async ({
-  page,
-}) => {
-  await starteMitStand(page, GRUNDSTAND);
-  const antwort = await page.request.get("/abenteuer/paket.json");
-  const verzeichnis = (await antwort.json()) as Verzeichnis;
-  // Die neue Fassung hat eine Datei mehr; sie kommt zuerst nicht an.
-  const inhalt = "neu";
-  const sha256 = createHash("sha256").update(inhalt).digest("hex");
-  const neu = { pfad: "texte/probe.txt", bytes: 3, sha256, gruppe: "texte", staffel: 1 };
-  const dateien = [...verzeichnis.dateien, neu];
-  await page.route("**/abenteuer/paket.json", (weg) =>
-    weg.fulfill({ json: { ...verzeichnis, version: "neue-fassung", dateien } }),
-  );
-  let gesperrt = true;
-  await page.route("**/abenteuer/texte/probe.txt", (weg) =>
-    gesperrt ? weg.abort("connectionfailed") : weg.fulfill({ body: inhalt }),
-  );
-  const fassungen = () =>
-    page.evaluate(async () => (await caches.keys()).filter((n) => n.startsWith("abenteuer-")));
-  const welt = page.locator(".abenteuer-welt canvas");
-
-  await page.reload();
-  await expect(page.getByTestId("abenteuer-laden")).toHaveText("Erneut versuchen", {
-    timeout: PAKET_FRIST_MS,
-  });
-  await page.getByTestId("abenteuer-bisherige").click();
-  await expect(welt).toBeVisible({ timeout: 40_000 });
-
-  gesperrt = false;
-  await page.reload();
-  await expect(welt).toBeVisible({ timeout: PAKET_FRIST_MS });
-  expect(await fassungen()).toEqual(["abenteuer-neue-fassung"]);
 });

@@ -18,6 +18,23 @@ export type Abruffehler = (status: number | null) => Error;
 /** Wann zuletzt irgendein Abruf Daten bekam. */
 let letzterFluss = 0;
 
+/** Offene Abrufe dieser Seite; beim Verlassen bricht die Seite sie selbst ab. */
+const offen = new Set<AbortController>();
+let achtetAufsEnde = false;
+
+/**
+ * Bricht offene Abrufe ab, wenn die Seite geht (Neuladen mitten im Laden). Warum (CI 23.12.2026):
+ * Überließ die Seite das dem Browser, meldete WebKit den Abruf von maia.json als Fehler („due to
+ * access control checks“). Fertiges bleibt im Speicher, die nächste Seite lädt weiter.
+ */
+function achteAufsEnde(): void {
+  if (achtetAufsEnde || typeof document === "undefined") return;
+  achtetAufsEnde = true;
+  window.addEventListener("pagehide", () => {
+    for (const abruf of offen) abruf.abort();
+  });
+}
+
 /** Meldet das Gerät, dass das Netz aus ist? (Unbekannt gilt als an.) */
 export function netzAus(): boolean {
   return typeof navigator !== "undefined" && navigator.onLine === false;
@@ -54,6 +71,8 @@ export async function ladeInhalt(
   fehler: Abruffehler,
 ): Promise<{ readonly blob: Blob; readonly typ: string }> {
   const abbruch = new AbortController();
+  achteAufsEnde();
+  offen.add(abbruch);
   try {
     const antwort = await ohneStillstand(
       fetch(adresse, { cache: "no-cache", signal: abbruch.signal }),
@@ -76,5 +95,7 @@ export async function ladeInhalt(
     // Der hängende Abruf belegt sonst weiter eine Verbindung.
     abbruch.abort();
     throw grund;
+  } finally {
+    offen.delete(abbruch);
   }
 }

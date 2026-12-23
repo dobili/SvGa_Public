@@ -498,7 +498,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_clara_erst ===
 ~ getroffenBotClara = true
-{amplatz:Am Straßenrand steht eine ältere Frau mit langem weißem Haar und sieht den Weg entlang.|Eine ältere Frau mit langem weißem Haar sitzt auf einer Bank und sieht den Weg entlang.} #sprecher:erzaehler
+{amplatz:Am Straßenrand steht eine Frau mit langem weißem Haar und sieht den Weg entlang.|Eine Frau mit langem weißem Haar sitzt auf einer Bank und sieht den Weg entlang.} #sprecher:erzaehler
 Hallo! Ich bin Clara. Ich wandere, und meine Dame wandert mit. #sprecher:botClara #stimmung:laechelt
 Meistens geht sie schon im zweiten Zug los, raus ins Gelände. #sprecher:botClara #stimmung:laechelt
 Unterwegs geht meistens was verloren. Meine Freundin Ronja am Fluss findet das leichtsinnig. #sprecher:botClara #stimmung:laechelt

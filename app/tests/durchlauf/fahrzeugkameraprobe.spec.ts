@@ -5,10 +5,12 @@
  * Aufruf (nach npm run build mit ABENTEUER_PRIVAT; Stand aus aktstand.cjs):
  *   PROBE_STAND=DATEI.json PROBE_KARTE=ironwood.aussen PROBE_DING=busRiverton \
  *   FAHRT_AB="Der Bus nach Riverton" FAHRT_ORDNER=ORDNER FAHRT_NAME=ironwood [PROBE_FORMAT=quer] \
- *   [FAHRT_ABBRECHEN_MS=1500] CHROMIUM_PFAD=… npx playwright test \
+ *   [FAHRT_ABBRECHEN_MS=1500] [FAHRT_REISE_MS=20000] CHROMIUM_PFAD=… npx playwright test \
  *   --config playwright.durchlauf.config.ts fahrzeugkameraprobe
  * Ergebnis: ORDNER/NAME.mp4 (braucht ffmpeg) und eine Zeile mit den Zeiten: Front zuerst im freien
  * Bild, „Weiter“ frei, größter Sprung der Kamera je Bild, Bilder ohne Fahrzeug danach.
+ * FAHRT_REISE_MS: ab der Zeile so lange weitertippen und filmen (Einsteigen, Reise, Ankunft im
+ * Fahrzeug auf der nächsten Karte, etwa Raststätte).
  * Nicht in CI (Paketbilder; Filme nur lokal oder im privaten Repository).
  * Abhängigkeiten: probe.ts, laufen.ts, lage.ts, welt.ts, eingabe.ts.
  */
@@ -27,6 +29,8 @@ const AB = process.env.FAHRT_AB ?? "";
 const ORDNER = process.env.FAHRT_ORDNER ?? "/tmp/fahrzeugkamera";
 const NAME = process.env.FAHRT_NAME ?? "fahrt";
 const ABBRECHEN_MS = Number(process.env.FAHRT_ABBRECHEN_MS ?? "0");
+const REISE_MS = Number(process.env.FAHRT_REISE_MS ?? "0");
+const REISE_TAKT_MS = 700;
 const SCHRITTE = 400;
 const TIPP_MS = 100;
 /** So lange läuft der Film nach dem „Weiter“ (Rückkehr zum Helden). */
@@ -172,6 +176,13 @@ test("Kameraprobe: die Kamera begleitet das erwartete Fahrzeug", async () => {
   if (ABBRECHEN_MS) {
     await seite.waitForTimeout(ABBRECHEN_MS);
     await seite.getByTestId("abenteuer-dialog-abbrechen").click();
+  }
+  for (let t = 0; t < REISE_MS; t += REISE_TAKT_MS) {
+    const knopf = seite
+      .locator(".abenteuer-dialog-wahlen button:enabled, .abenteuer-dialog-weiter:enabled")
+      .first();
+    await knopf.click({ timeout: TIPP_MS }).catch(() => undefined);
+    await seite.waitForTimeout(REISE_TAKT_MS);
   }
   const bereit = seite
     .locator(".abenteuer-dialog-weiter:enabled, .abenteuer-dialog-wahlen button:enabled")

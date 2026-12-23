@@ -28,7 +28,7 @@ import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
 import { fusskachel } from "./heldkoerper";
 import type { Fahrzeugkamera } from "./fahrzeugkamera";
 import { EINGESTIEGEN } from "./fahrzeugkoerper";
-import { raeumeHalteweg, tretenZurSeite } from "./haltweg";
+import { lassVorbei, raeumeHalteweg, tretenZurSeite } from "./haltweg";
 import { stehtAmHalt, warte, type Fahrzeugbuehne } from "./haltwarten";
 import { stelle } from "./stellschicht";
 import { lageVon, type Fahrzeug } from "./verkehr";
@@ -111,7 +111,11 @@ async function steigeAus(
   const abgebrochen = () => f.haltBei === null;
   if (!(await bisZumHalt(b, z, f, a.personen)))
     return console.warn(`Story-Fahrt: ${a.route} kam nicht an`);
-  if (abgebrochen()) return;
+  if (abgebrochen()) {
+    const halteweg = () => verkehr.halteweg?.(f) ?? null;
+    const raeumung = { events: b.events, fahrzeug: f, halteweg, mitfahrende: [] };
+    return lassVorbei(z, raeumung, () => verkehr.fahrzeuge().includes(f));
+  }
   // Mit dem Held steigen seine Begleiter aus (Juno stand sonst im Bus, Raststätte 22.12.2026).
   const mitHeld = a.personen.includes("held") ? gefolge(z).map(begleitername) : [];
   const personen = [...new Set([...a.personen, ...mitHeld])];

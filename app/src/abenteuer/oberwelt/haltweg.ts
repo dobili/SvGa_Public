@@ -17,6 +17,7 @@
  */
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
+import { GEHALTEN } from "./begleiterweg";
 import type { Fahrbahn } from "./fahrbahn";
 import {
   eindringtiefe,
@@ -60,7 +61,8 @@ export interface Halteweg {
 }
 
 /**
- * Der Halteweg eines Fahrzeugs von seiner Lage bis zum Halt; ohne Halt leer.
+ * Der Halteweg eines Fahrzeugs von seiner Lage bis zum Halt; ohne Halt (abgebrochen, es fährt
+ * vorbei) das Stück gleich vor ihm.
  * Eingaben: Fahrzeug, seine Grundrisse je Strecke (verkehrsschicht.ts), Fahrbahnen, Kachelgröße.
  * Beispiel: Fernbus Ironwood nach links auf Reihe 29, Halt (13,29) → Spur von der Front bis Spalte 7.
  */
@@ -70,10 +72,10 @@ export function haltewegVon(
   fahrbahnen: readonly Fahrbahn[],
   k: number,
 ): Halteweg {
-  const halt = f.haltBei ?? f.strecke;
   const spur = new Set<string>();
   const flaechen: Rechteck[] = [];
   const front = f.laenge / 2 + VORSCHAU + ANFAHRFREI + 1;
+  const halt = f.haltBei ?? f.strecke + front;
   for (let s = f.strecke; s <= halt + front; s += STICHPROBE) {
     const feld = feldVon(lageBei(f.route, s));
     spur.add(`${feld.x},${feld.y}`);
@@ -178,6 +180,8 @@ export interface Raeumung {
   /** Der Halteweg jetzt (verkehrsschicht.ts); er wird kürzer, während das Fahrzeug kommt. */
   readonly halteweg: () => Halteweg | null;
   readonly mitfahrende: readonly string[];
+  /** Das Fahrzeug hält nicht mehr (abgebrochen): nur Begleiter räumen, den Helden steuert der Spieler. */
+  readonly vorbei?: boolean;
 }
 
 /**
@@ -193,12 +197,14 @@ export function raeumeHalteweg(z: Fuehrungszugang, r: Raeumung): () => Promise<v
   let naechstes = 0;
   const pruefe = () => {
     const f = r.fahrzeug;
-    if (Date.now() < naechstes || f.haltBei === null || f.strecke >= f.haltBei) return;
+    const kommt = r.vorbei === true || (f.haltBei !== null && f.strecke < f.haltBei);
+    if (Date.now() < naechstes || !kommt) return;
     naechstes = Date.now() + NACHSEHEN_MS;
     const weg = r.halteweg();
     if (!weg) return;
     const vergeben = new Set([...besetzteFelder(z), ...unerreichbar]);
     for (const p of personen(z, r.mitfahrende)) {
+      if (r.vorbei === true && !p.sprite.name.startsWith(GEFOLGE)) continue;
       const ort = `${p.sprite.x},${p.sprite.y}`;
       const steht = zuletzt.get(p.wer) === ort;
       zuletzt.set(p.wer, ort);
@@ -222,6 +228,37 @@ export function raeumeHalteweg(z: Fuehrungszugang, r: Raeumung): () => Promise<v
     r.events.off("update", pruefe);
     if (unterwegs.size > 0) await mitFrist(unterwegs.values());
   };
+}
+
+/** So weit (Felder) am Helden vorbei muss das Fahrzeug sein, bis die Begleiter ihm wieder folgen. */
+const VORBEI_FELDER = 6;
+/** Länger (ms) halten die Begleiter den Weg nicht frei. */
+const VORBEI_FRIST_MS = 15_000;
+
+/**
+ * Nach „Abbrechen“: Das Fahrzeug hält nicht mehr, es fährt vorbei, und die Begleiter bleiben so lange
+ * neben der Fahrbahn. Warum (Kameraprobe 23.12.2026, Fernbus Crossroads): Mit dem Dialog endete das
+ * Räumen, Mama ging an ihren Platz beim Helden zurück, mitten auf die Spur, und der Bus stand über 20
+ * Sekunden vor ihr. `faehrt` sagt, ob es das Fahrzeug noch gibt; läuft der Held fort, folgen sie ihm.
+ */
+export function lassVorbei(z: Fuehrungszugang, r: Raeumung, faehrt: () => boolean): void {
+  const beende = raeumeHalteweg(z, { ...r, vorbei: true });
+  const beginn = Date.now();
+  const hier = { x: z.held.x, y: z.held.y };
+  const pruefe = () => {
+    const l = lageBei(r.fahrzeug.route, r.fahrzeug.strecke - r.fahrzeug.laenge / 2);
+    const vor = { x: Math.cos(l.winkel), y: Math.sin(l.winkel) };
+    const [dx, dy] = [l.x - z.held.x / z.kachel, l.y - z.held.y / z.kachel];
+    const vorbei = dx * vor.x + dy * vor.y > VORBEI_FELDER;
+    const gelaufen = Math.hypot(z.held.x - hier.x, z.held.y - hier.y) > VORBEI_FELDER * z.kachel;
+    if (!vorbei && !gelaufen && faehrt() && Date.now() - beginn < VORBEI_FRIST_MS) return;
+    r.events.off("update", pruefe);
+    void beende().then(() => {
+      for (const kind of z.szene.children.list)
+        if (kind.name.startsWith(GEFOLGE)) kind.setData(GEHALTEN, false);
+    });
+  };
+  r.events.on("update", pruefe);
 }
 
 /**

@@ -168,6 +168,16 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
       neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
       dir stehen und versperrt den Weg. Passt das so?
+- [ ] N3550. **Deine Figur auf den Bildern (0.4.21, nur Beta):** Auf den Szenenbildern siehst du jetzt deine
+      gewählte Figur, als Held oder als Heldin, statt eines Jungen im blauen Pulli. Halte das Handy hoch: Auch
+      dann sollte die Person zu sehen sein, um die es im Satz geht.
+- [ ] N3551. **Akt 2 und Akt 3 (0.4.21, nur Beta):** Spiel nach Akt 1 einfach weiter. Achte darauf, ob Bild,
+      Text und Karte zusammenpassen, ob Figuren dort stehen, wo der Text sie nennt, und ob neue Bilder kommen,
+      wenn Zeit vergeht. Victor (oder Victoria) wartet abends an der Stahlbrücke und ist nach dem Gespräch wirklich weg.
+- [ ] N3552. **Akt 4 (0.4.21, nur Beta):** In der Hütte über Summit City siehst du Mama jetzt im Sessel sitzen.
+      In der Arena stehen die Clubs nach der Szene auf der Tribüne.
+- [ ] N3553. **„Was ist neu“ (0.4.21, nur Beta):** Unter „Über die App“ gibt es den Knopf „Was ist neu“ mit dem
+      Entwurf für das nächste Update auf main, höchstens acht Sätze. Das Fenster selbst kommt erst beim Update.
 - [ ] N3544. **Reisen zu dritt und Zug (0.4.20, nur Beta):** (1) Fahren Mama und Juno mit, steigen beide ein,
       kommen neben dir an oder verabschieden sich mit einem Satz. (2) In Cedar Creek fährt ein Zug nach
       Riverton, aber erst, wenn du einmal dort warst; Züge gibt es nur noch an Orten mit Gleisen, das letzte

@@ -4,6 +4,12 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Kamera begleitet ankommende Fahrzeuge (23.12.2026)
+
+- Wunsch des Autors: Wartet der Dialog auf Bus oder Zug, schwenkt die Kamera zum Fahrzeug und begleitet es bis
+  zum Halt; bisher wirkte das gesperrte „Weiter“ wie ein Hänger. Umsetzung durch S4 für 0.4.22, für alle
+  Fahrzeuge; ein `#schwenk` der Zeile behält Vorrang.
+
 ## „Was ist neu“ bei jedem Update auf main (23.12.2026)
 
 - Wunsch des Autors: Bei jedem Update von der Beta auf `main` zeigt die App eine stark zusammengefasste

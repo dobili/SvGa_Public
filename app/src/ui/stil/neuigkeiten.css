@@ -1,0 +1,26 @@
+/* „Was ist neu“: Fenster nach einem Update und Übersicht unter „Über die App“ (23.12.2026).
+   Farben kommen aus der Umgebung (App hell und dunkel, Spielmenü). */
+
+.neuigkeiten {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.neuigkeiten-teil {
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 600;
+}
+
+.neuigkeiten-saetze {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.neuigkeiten-saetze li {
+  margin: 0.4rem 0;
+  line-height: 1.45;
+}
+
+.neuigkeiten-version {
+  margin: 1rem 0 0.25rem;
+}

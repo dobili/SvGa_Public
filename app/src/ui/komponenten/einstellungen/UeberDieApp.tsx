@@ -22,6 +22,7 @@ import { t } from "../../../i18n/sprache";
 import { Blase, Infoknopf } from "../bausteine/Infoblase";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
 import { useDaten } from "../bausteine/useDaten";
+import { NeuigkeitenKnopf } from "../neuigkeiten/Neuigkeitenliste";
 import { AppWeitergebenKnopf } from "../teilen/AppWeitergeben";
 import { Leistungsprobe } from "./Leistungsprobe";
 import { Meldeformular } from "./Meldeformular";
@@ -145,6 +146,7 @@ function Knoepfe({ angaben }: { angaben: string }) {
             {t("ich.updateSuchen")}
           </button>
         )}
+        <NeuigkeitenKnopf />
         <FehlerMelden angaben={angaben} />
         <AppWeitergebenKnopf />
         {!istInstalliert() && !nurSpiel() && !istStoreApp() && (

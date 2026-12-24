@@ -418,6 +418,8 @@
     },
     "n6Schachautomat": {
       "quelle": "spiel/eigene/schachautomat.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/schachautomat.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -731,6 +733,8 @@
     },
     "n15ZuschauerbankNord": {
       "quelle": "spiel/eigene/zuschauerbank_nord.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/zuschauerbank_nord.png",
+      "fein": 2.5,
       "breite": 64,
       "hoehe": 32,
       "kollision": true,

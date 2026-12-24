@@ -114,7 +114,7 @@ Es ist sehr gut. Ich wollte es dir nur sagen. #sprecher:ambrose #stimmung:friedl
 {not amplatz: -> ezra_unterwegs}
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
-Ein junger Mann mit einer Gitarre auf dem Rücken und einer Pfeife um den Hals kommt angelaufen. #sprecher:erzaehler
+Vor dir steht ein junger Mann mit einer Gitarre auf dem Rücken und einer Pfeife um den Hals. #sprecher:erzaehler
 {lebendschachBelohnt:Da bist du ja! Unser Feldherr aus dem Wald.|Ezra, ich bin hier der Betreuer. Du bist das Schachkind, von dem alle reden?} Heute Abend ist {lagerfeuerGesehen:wieder }Lagerfeuer. #sprecher:ezra #stimmung:froh
 -> ezra_regeln
 

@@ -67,7 +67,7 @@ VAR tageszeit = "tag"
     -> END
 }
 ~ henriGetroffen = true
-A man with sawdust in his eyebrows comes toward you. He laughs a lot and keeps working while he does. #sprecher:erzaehler
+A man with sawdust in his eyebrows nods to you. He laughs a lot and keeps working while he does. #sprecher:erzaehler
 Henri Whitlock-Duval. {leimAuftrag:Glue for the club? Of course, for the club. Free of charge.|Piano maker, six generations running.} #sprecher:henri #stimmung:laechelt
 My grandmother used to play piano in the music house while the gentlemen had their games. The only audience that never claps and never leaves. #sprecher:henri #stimmung:laechelt
 A piano has two hundred and thirty strings, and your game only has sixty-four squares? Sounds restful. #sprecher:henri #stimmung:lacht

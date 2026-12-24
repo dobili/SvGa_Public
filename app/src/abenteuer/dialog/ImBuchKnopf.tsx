@@ -11,7 +11,8 @@
  * Abhängigkeiten: dialog/brettbeispieldaten.ts, dialog/buchstelle.ts, daten/laden.ts, i18n.
  */
 import { BookOpen } from "lucide-react";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { nachgeladen } from "../../app/nachladen";
 import { ladeGlossar } from "../../daten/laden";
 import { t } from "../../i18n/sprache";
 import { useBrettbeispiel } from "./brettbeispieldaten";
@@ -20,7 +21,7 @@ import { buchstelle, buchVorhanden, type Buchstelle } from "./buchstelle";
 import { istFundmarke } from "./fundbeispiel";
 import "./buchblatt.css";
 
-const Buchblatt = lazy(() => import("./Buchblatt"));
+const Buchblatt = nachgeladen(() => import("./Buchblatt").then((m) => m.default));
 const SYMBOLGROESSE = 16;
 
 /** Die Begriffe des Glossars, sobald geladen; null bis dahin (dann kein Knopf, kein Flackern). */
@@ -84,11 +85,7 @@ export function Buchknopf({
         <BookOpen size={SYMBOLGROESSE} aria-hidden="true" />
         {t("abenteuer.buch.nachlesen")}
       </button>
-      {offen && (
-        <Suspense fallback={null}>
-          <Buchblatt stelle={stelle} beiSchliessen={beiSchliessen} />
-        </Suspense>
-      )}
+      {offen && <Buchblatt stelle={stelle} beiSchliessen={beiSchliessen} />}
     </>
   );
 }

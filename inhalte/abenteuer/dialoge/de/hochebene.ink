@@ -399,9 +399,9 @@ Der gelbe Schulbus. Auf der Rückbank liegt ein vergessenes Taschenschach. #spre
 // Ereignisfolge (Wunsch des Autors, 8.12.2026): Der Schulhof wird über Nacht umgebaut. Die Fassung
 // gilt erst beim nächsten Betreten (orte.json `fassung_beim_betreten`); dieser Eingang erzählt es.
 === diplomtag_aufgebaut ===
-~ diplomtagAufgebaut = true
 Über Nacht haben sie den Schulhof umgebaut: eine Tribüne aus Brettern, Steintische mit Brettern, Wimpel zwischen den Laternen. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeSchulhofNacht
-Kira kommt über den Hof gerannt, einen Stapel gemalter Diplome in den Händen. #sprecher:erzaehler #szenenbild:aus
+Kira kommt über den Hof gerannt, einen Stapel gemalter Diplome in den Händen. #sprecher:erzaehler #szenenbild:aus #schwenk:30,28 #gehe:kiraSchule>30,28>rennt
+~ diplomtagAufgebaut = true
 -> END
 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf

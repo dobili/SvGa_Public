@@ -481,6 +481,36 @@
       "name": "juno",
       "feld": [19, 21],
       "sitzt": "links"
+    },
+    {
+      "name": "spielerA",
+      "feld": [12, 13],
+      "sitzt": "rechts"
+    },
+    {
+      "name": "spielerB",
+      "feld": [15, 13],
+      "sitzt": "links"
+    },
+    {
+      "name": "spielerC",
+      "feld": [17, 13],
+      "sitzt": "rechts"
+    },
+    {
+      "name": "spielerD",
+      "feld": [20, 13],
+      "sitzt": "links"
+    },
+    {
+      "name": "spielerE",
+      "feld": [7, 19],
+      "sitzt": "rechts"
+    },
+    {
+      "name": "spielerF",
+      "feld": [10, 19],
+      "sitzt": "links"
     }
   ],
   "belebung": [

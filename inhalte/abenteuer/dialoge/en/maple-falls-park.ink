@@ -126,7 +126,7 @@ You don't just throw something like that away. I copied it out – keep the copy
     You recognize the moves. This is how his game against Hale begins. #sprecher:erzaehler
     -> END
 }
-You walk a little way along the pond. Ambrose is quiet for a long time. #sprecher:erzaehler #pause
+You tuck the note away and walk on a few steps. Ambrose is quiet for a long time. #sprecher:erzaehler #pause #gehe:held>8,14
 He copied it out. In pencil – on a scrap of paper. #sprecher:ambrose #stimmung:still #pause
 * [“Do you know the position?”]
     Do I know it. It's mine. #sprecher:ambrose #stimmung:still

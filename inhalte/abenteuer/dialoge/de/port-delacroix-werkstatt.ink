@@ -67,7 +67,7 @@ VAR tageszeit = "tag"
     -> END
 }
 ~ henriGetroffen = true
-Ein Mann mit Sägemehl in den Augenbrauen kommt dir entgegen. Er lacht viel und arbeitet dabei weiter. #sprecher:erzaehler
+Ein Mann mit Sägemehl in den Augenbrauen nickt dir zu. Er lacht viel und arbeitet dabei weiter. #sprecher:erzaehler
 Henri Whitlock-Duval. {leimAuftrag:Leim für den Club? Natürlich für den Club. Umsonst.|Klavierbauer, seit sechs Generationen.} #sprecher:henri #stimmung:laechelt
 Meine Großmutter hat im Musikhaus Klavier gespielt, wenn die Herren ihre Partien hatten. Das einzige Publikum, das nie klatscht und nie geht. #sprecher:henri #stimmung:laechelt
 Ein Klavier hat zweihundertdreißig Saiten, dein Spiel nur vierundsechzig Felder? Klingt erholsam. #sprecher:henri #stimmung:lacht

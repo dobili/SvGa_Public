@@ -59,8 +59,8 @@ GEPRUEFT: dict[str, str] = {
     "cedar-creek-archiv:ordnen:Mrs. Okafor kommt von der Treppe herüber": "Sie kommt im Gespräch (#gehe).",
     "cedar-creek-archiv:ordnen_fertig:Ihre Schritte auf der Holztreppe": "Sie geht im Gespräch (#gehe).",
     "cedar-creek-aussen:ende_akt1:Du gehst bis ans Ende der Bretter": "Bewegung (#gehe:held>52,15).",
-    "capital-arena-halle:finale_lauf:Als die Halle leer wird, gehst du hinaus auf die Treppe": (
-        "Erzählter Szenenwechsel nach dem Finale (Rückmeldung, mittel-3)."
+    "capital-arena-halle:finale_lauf:Langsam wird die Halle leer. Draußen wartet": (
+        "Der Held bleibt in der Halle, die Zeile nennt nur das nächste Ziel."
     ),
     "capital-arena-halle:halbfinale_danach:Du gehst um den Tisch": "Bewegung im Gespräch.",
     "crossroads-aussen:slick:Auf den Stufen vor dem Speisewagen sitzt jemand": "Er sitzt dort (sitzboden).",
@@ -79,6 +79,10 @@ GEPRUEFT: dict[str, str] = {
     "Schuppen; Mrs. Albescu wartet dort (albescuSchuppen), der Held ist schon drinnen.",
     "riverton-wohnwagen:slick_abschied:Drinnen ist es eng und warm": "Erster Satz im Wohnwagen bei "
     "Slick (slickWohnwagen); der Held ist schon drinnen.",
+    "capital-arena-halle:mitspieler:{~Hier läuft eine Partie": "Am Tisch, vor dem man steht; „gehst leise "
+    "weiter“ beendet das Ansprechen.",
+    "port-delacroix-turnhalle:mitspieler:{~Beide sehen auf das Brett": "Am Tisch, vor dem man steht; „gehst "
+    "leise weiter“ beendet das Ansprechen.",
     "port-delacroix-turnhalle:odile_hand:- Du legst die Hand auf den Geigenkasten": "Im Gespräch.",
     "port-delacroix-turnhalle:simultan_runde:Du gehst zu Lou": SIMULTAN,
     "port-delacroix-turnhalle:simultan_runde:Dann zum Jungen": SIMULTAN,
@@ -94,8 +98,9 @@ GEPRUEFT: dict[str, str] = {
     "steht (Zeile geteilt, Story-Bibel 5.1).",
     "cedar-creek-aussen:sterne_ende:Du gehst mit Juno hinterher": "Bewegung im Gespräch (#gehe bis "
     "vor die Bibliothek, Befund des Autors 30.11.2026: kein Teleport), danach reise in den Lesesaal.",
-    "maple-falls-park:bibliothekar_brief:Ihr geht ein Stück am Teich entlang": "Bewegung im Gespräch, "
-    "im Park (Lektorat 19.11.2026: vorher „Auf dem Heimweg“, aber {held} blieb im Park).",
+    "maple-falls-park:bibliothekar_brief:Du steckst den Zettel ein und gehst ein paar": (
+        "Bewegung im Gespräch (#gehe:held>8,14)."
+    ),
 }
 
 

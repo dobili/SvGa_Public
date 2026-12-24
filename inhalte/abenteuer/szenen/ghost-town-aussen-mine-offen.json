@@ -745,6 +745,7 @@
   ],
   "zustand_der_karte": "goldmineOffen",
   "sperren": [
+    [0, 4],
     [0, 5],
     [55, 5],
     [0, 6],

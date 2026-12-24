@@ -5420,7 +5420,7 @@
           "bis": 7
         }
       ],
-      "fest_wenn": "grabGesehen und nicht abzeichenGefunden"
+      "fest_wenn": "(grabGesehen und nicht abzeichenGefunden) oder (kerzeGesehen und nicht fernpartieGespielt)"
     },
     "ray": {
       "ort": "wegSummitCrossroads",

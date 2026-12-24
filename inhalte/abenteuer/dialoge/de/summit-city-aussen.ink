@@ -26,6 +26,7 @@ EXTERNAL gibKarte(kennung)
 EXTERNAL gibFund(kennung)
 
 // Stunde der Spieluhr (App, 0 bis 23): wer nachts da ist (S2, 23.12.2026).
+VAR finaleBesprochen = false
 VAR saison = ""
 VAR stunde = 12
 VAR tageszeit = "tag"
@@ -377,7 +378,7 @@ VAR amplatz = true
 VAR wetter = ""
 
 === plakat ===
-Ein Plakat am Platz: „Landesmeisterschaft – Finale in der Capital Arena“. Darunter hat jemand mit Bleistift geschrieben: „Wir fahren hin!“ #sprecher:erzaehler
+{finaleBesprochen:Auf dem Platz hängt noch das Plakat vom Finale. Unter „Wir fahren hin!“ steht jetzt, auch mit Bleistift: „Wir waren da.“|Ein Plakat am Platz: „Landesmeisterschaft – Finale in der Capital Arena“. Darunter hat jemand mit Bleistift geschrieben: „Wir fahren hin!“} #sprecher:erzaehler
 -> END
 
 === fernrohr ===

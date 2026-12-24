@@ -115,8 +115,7 @@ My board! And you solved the puzzles? #sprecher:abernathy #stimmung:froh
 Wonderful. #sprecher:abernathy #stimmung:froh
 He thanks you three times, each time for something different. #sprecher:erzaehler
 The position on the board comes from a letter. It was lying open on Margaret's kitchen table when we cleared out the house. #sprecher:abernathy #stimmung:nachdenklich
-Nothing but chess moves, line after line. Signed: A. #sprecher:abernathy #stimmung:nachdenklich
-W. #sprecher:abernathy #stimmung:nachdenklich
+Nothing but chess moves, line after line. Signed: A. W. #sprecher:abernathy #stimmung:nachdenklich
 // Plausibilität Akt 1 (11.12.2026): warum er die Abschrift einem fremden Kind schenkt.
 You live in Margaret's house now, don't you? Then this belongs with you more than with me. #sprecher:abernathy #stimmung:nachdenklich
 You don't just throw something like that away. I copied it out – keep the copy. #sprecher:abernathy #stimmung:laechelt
@@ -154,7 +153,7 @@ There's a pawn missing. #sprecher:ambrose #stimmung:lacht
     The bench is empty. You have the green board in your backpack, for Mr. Abernathy. #sprecher:erzaehler
     -> END
 - else:
-    Nothing lies on the bench any more. Mr. Abernathy has his board back. #sprecher:erzaehler
+    Nothing lies on the bench anymore. Mr. Abernathy has his board back. #sprecher:erzaehler
     -> END
 }
 
@@ -276,8 +275,8 @@ A draw! That doesn't count – another one? #sprecher:skaterJo #stimmung:laechel
 
 === jo_koenigsrennen_regel ===
 ~ varianteKoenigsrennenGelernt = true
-Racing Kings. All the pieces start at the bottom on the first two ranks, the kings right in the middle. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
-Whoever gets their king to the last rank first wins. Giving check isn't allowed. #sprecher:skaterJo #stimmung:laechelt
+Racing Kings. All the pieces start at the bottom on the first two ranks, the kings on the outside edges. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
+Whoever gets their king to the last rank first wins. If White gets there first, Black has one more move, and if he makes it too, it's a draw. Giving check isn't allowed. #sprecher:skaterJo #stimmung:laechelt
 ->->
 
 === jo_koenigsrennen_erstmals ===
@@ -295,7 +294,7 @@ Shall we race? #sprecher:skaterJo #stimmung:laechelt
 
 === jo_rennen ===
 ~ beginnePartie("mapleFalls.koenigsrennen")
-Jo sets up the pieces in two rows, both kings at the very bottom. #sprecher:erzaehler
+Jo sets up the pieces in two rows, black on the left, white on the right. #sprecher:erzaehler
 -> END
 
 === jo_koenigsrennen_danach ===
@@ -331,7 +330,7 @@ Another race? #sprecher:skaterJo #stimmung:laechelt
     The lemonade's actually on me. But I'm broke. #sprecher:skaterJo #stimmung:laechelt
     Will you get one? Then I'll tell you something. #sprecher:skaterJo #stimmung:laechelt
 }
-Lemon. Mr. Patel knows; the kiosk is up by the path. #sprecher:skaterJo #stimmung:laechelt
+Ice-cold. Mr. Patel knows; the kiosk is up by the path. #sprecher:skaterJo #stimmung:laechelt
 + [“I'll get one.”]
     I'll wait. #sprecher:skaterJo #stimmung:neutral
     -> END
@@ -343,9 +342,9 @@ Lemon. Mr. Patel knows; the kiosk is up by the path. #sprecher:skaterJo #stimmun
 You hand Jo the cold lemon soda. She drinks half the bottle in one go and leans against the edge of the half-pipe. #sprecher:erzaehler
 {ausgangMapleFallsSkaterJo == "niederlage":
     I always attack. I don't like moving backward – that's just how it is. #sprecher:skaterJo #stimmung:laechelt #pause
-    Not on the board either. #sprecher:skaterJo #stimmung:laechelt
+    Not on my skateboard either. #sprecher:skaterJo #stimmung:laechelt
 - else:
-    Thanks. You already beat me, so I won't give away much more. #sprecher:skaterJo #stimmung:laechelt
+    Thanks. {siegeMapleFallsSkaterJo >= 1:You already beat me|You already held me to a draw}, so I won't give away much more. #sprecher:skaterJo #stimmung:laechelt
     Just this much: I don't like moving backward. Rematch when the lemonade's gone. #sprecher:skaterJo #stimmung:laechelt
 }
 {not abschiedGesehen:
@@ -417,7 +416,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 }
 {limoGefragt and not limoGebracht and not hatLimo:
     Did Jo send you? The one with the scratched-up board? #sprecher:patel #stimmung:laechelt
-    She only drinks lemon. #sprecher:patel #stimmung:laechelt
+    She never drinks anything else. #sprecher:patel #stimmung:laechelt
     Jo has sent lots of people to fetch lemonade. But most of them never come back. #sprecher:patel #stimmung:laechelt
 }
 ~ oeffneLaden("mapleFalls.kiosk")
@@ -483,7 +482,7 @@ From the end of the boardwalk you can see the little waterfall behind the maples
     -> END
 }
 ~ initialenGefunden = true
-Someone has carved letters into the railing: “M. W. + E. C. 1952”. #sprecher:erzaehler
+Someone has carved letters into the railing: “M. W. + E. C. 1952.” #sprecher:erzaehler
 ~ gibFund("initialen1952")
 -> END
 

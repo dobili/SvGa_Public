@@ -77,10 +77,10 @@ test("Brettbeispiel: der Zug gleitet, Fotos davor, mitten im Zug und danach", as
   await expect(gleiten).toHaveCount(0);
   await expect(pfeile.first()).toBeVisible();
   await foto(page, "brettzug-danach", "hochkant");
-  // Der nächste Zug (Sg4) gleitet ebenso, ein Springer von e5 nach g4.
+  // Der nächste Zug (Sd7) gleitet ebenso, ein Springer von e5 nach d7.
   await page.locator(".abenteuer-dialog-weiter").click();
   await expect(brett).toHaveAttribute("data-beispiel", "mamaspiess.2");
-  await expect(gleiten.first()).toHaveAttribute("data-zug", "e5g4", { timeout: 2000 });
+  await expect(gleiten.first()).toHaveAttribute("data-zug", "e5d7", { timeout: 2000 });
 });
 
 test("Brettbeispiel: mit „Bewegung reduzieren“ springt die Figur", async ({ page }) => {

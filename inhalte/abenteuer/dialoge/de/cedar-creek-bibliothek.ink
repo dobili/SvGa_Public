@@ -15,6 +15,8 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR serieCedarCreekClubkampf = 0
+VAR hatKarteFingerzeig = false
 VAR zwillingeCGesehen = false
 VAR held = "Du"
 VAR zuegeCedarCreekClubkampf = 0
@@ -179,7 +181,7 @@ Die Aufgaben sind gelöst. Gespielt wird morgen. Dein Team kommt mit dem ersten 
     Geh nur. Am Wasser wird es abends kalt. #sprecher:okafor #stimmung:laechelt
     -> END
 * {maeEingeladen} [„Ich geh schlafen.“]
-    Erst die Sterne. Mae redet seit Tagen von nichts anderem, und ich habe Tee gekocht. #sprecher:okafor #stimmung:laechelt
+    Erst die Sterne. Mae redet seit Tagen von nichts anderem, und ich habe Kakao gekocht. #sprecher:okafor #stimmung:laechelt
     Die Schlafsäcke laufen nicht weg. #sprecher:okafor #stimmung:laechelt
     -> END
 
@@ -315,14 +317,36 @@ Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #spreche
 -> END
 
 === okafor_nach_niederlage ===
+// Trost je Versuch (24.12.2026): serieCedarCreekClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
 // Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
 // Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
-{zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:Diesmal nicht. Das ging schnell. Noch einmal, und diesmal langsam?|Diesmal nicht. Aber du hast lange gehalten – noch einmal?} #sprecher:okafor #stimmung:laechelt
+{
+- serieCedarCreekClubkampf >= 3:
+    Ich stelle die Figuren wieder auf. Es eilt nicht – noch einmal? #sprecher:okafor #stimmung:laechelt
+- zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:
+    Diesmal nicht. Das ging schnell. Noch einmal, und diesmal langsam? #sprecher:okafor #stimmung:laechelt
+- serieCedarCreekClubkampf == 2:
+    Wieder nicht. Manche Bücher muss man zweimal lesen – noch einmal? #sprecher:okafor #stimmung:laechelt
+- else:
+    Diesmal nicht. Aber du hast lange gehalten – noch einmal? #sprecher:okafor #stimmung:laechelt
+}
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {bretterVerteilt and nadelCedarCreek == 0: An den anderen Brettern wird noch gespielt. #sprecher:erzaehler}
 {not abschiedGesehen:
-    Sie wartet, bis du ungeduldig wirst. Werde es nicht, dann wartet sie umsonst. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieCedarCreekClubkampf >= 3:
+        {hatKarteFingerzeig:Spiel den Fingerzeig, wenn du nicht weiterweißt. Er zeigt dir die Figur, die arbeiten will.|Frag dich, welche Figur am schlechtesten steht. Die ziehst du.} #sprecher:ambrose #stimmung:nachdenklich
+        Geduld heißt nicht, dass man alles allein finden muss. #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:
+        Ein Buch liest man auch nicht nur bis zum Vorwort. Bleib länger sitzen als sie. #sprecher:ambrose #stimmung:nachdenklich
+    - serieCedarCreekClubkampf == 2:
+        Sie hat dich wieder warten lassen, und du bist wieder losgelaufen. #sprecher:ambrose #stimmung:nachdenklich
+        Beim nächsten Mal wartet ihr beide. Dann sehen wir, wer zuerst unruhig wird. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        Sie wartet, bis du ungeduldig wirst. Werde es nicht, dann wartet sie umsonst. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 * [„Noch einmal.“]
     -> okafor_partie
@@ -414,7 +438,7 @@ Noch ein Versuch? Ich habe den Fehler gefunden. Bei dir, nicht bei mir. #spreche
 * [„Noch einmal.“]
     ~ beginnePartie("cedarCreek.dexPartie")
     -> END
-* [„Später.“]
+* [„Nicht jetzt.“]
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`).
@@ -436,7 +460,7 @@ Noch ein Versuch? Ich habe den Fehler gefunden. Bei dir, nicht bei mir. #spreche
     * [„Noch einmal.“]
         ~ beginnePartie("cedarCreek.dexPartie")
         -> END
-    * [„Später.“]
+    * [„Nicht jetzt.“]
         -> END
 - else:
     -> dex
@@ -561,14 +585,14 @@ Wir streiten nicht mehr. Es ist furchtbar. #sprecher:ivy #stimmung:bitter
 === clubkampf_bauer ===
 {clubkampfBauerGesehen: -> END}
 ~ clubkampfBauerGesehen = true
-Ein Bauer steht vor ihrem König. Niemand passt auf ihn auf. #sprecher:erzaehler #musik:aus
-Du zählst zweimal: kein Verteidiger. #sprecher:erzaehler
+Da steht ein Bauer, den du nehmen könntest. Er sieht aus wie geschenkt. #sprecher:erzaehler #musik:aus
+Deine Hand ist schon unterwegs. #sprecher:erzaehler
 Was glaubst du denn, warum er dort steht? #sprecher:okafor #stimmung:nachdenklich #pause:2
 * [Die Hand zurückziehen]
     ~ clubkampfBauerAbgelehnt = true
     Du siehst noch einmal hin. Nicht auf den Bauern. #sprecher:erzaehler
-    Auf deinen König, hinter seinen drei Bauern. #sprecher:erzaehler
-    Grundreihe. Der König, der keine Luft kriegt. #sprecher:erzaehler
+    Auf deinen König. Was passiert mit ihm, wenn du den Bauern nimmst? #sprecher:erzaehler
+    Matt. Du siehst es gerade noch rechtzeitig. #sprecher:erzaehler
     Geduld. Wo hast du die her? #sprecher:okafor #stimmung:froh #musik:karte
 * [Den Bauern trotzdem nehmen wollen]
     Nun denn. #sprecher:okafor #stimmung:nachdenklich #musik:karte

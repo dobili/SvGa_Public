@@ -315,7 +315,7 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
     // Plausibilität Akt 1 (11.12.2026): Walt wusste von der Tafel, ohne dass es ihm jemand sagte.
     // Jetzt hängt sein Zettel auch hier, und er fragt.
     Das Gatter steht einen Spalt offen. Am Pfosten ein Zettel: „Wer die Tafel am Ortsausgang gelöst hat, darf helfen.“ #sprecher:erzaehler
-    Dahinter winkt ein Mann mit grüner Kappe. „Wegen dem Zettel? Die Tafel gelöst?“ Du nickst. „Dann komm rein, Gatter zu.“ #sprecher:erzaehler
+    Dahinter winkt ein Mann mit oranger Kappe. „Wegen dem Zettel? Die Tafel gelöst?“ Du nickst. „Dann komm rein, Gatter zu.“ #sprecher:erzaehler
     -> END
 - else:
     Das Gatter ist zu. Am Pfosten ein Zettel: „Kühe ausgebüxt. Bin suchen. W. Miller.“ #sprecher:erzaehler
@@ -396,7 +396,7 @@ Am Rand ein kleiner Stempel: „Sammlung W. Finder bitte zum Leuchtturm an den G
 ~ seite00Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite00")
-{faehrsteinGesehen and not abschiedGesehen: Eine Stellung, die der Wind gebracht hat. Heb sie auf, man weiß nie. #sprecher:ambrose #stimmung:nachdenklich|Im Rucksack bleibt es still. #sprecher:erzaehler #pause:2}
+{faehrsteinGesehen and not abschiedGesehen: Eine Stellung, die der Wind gebracht hat. Bewahr sie auf, man weiß nie. #sprecher:ambrose #stimmung:nachdenklich|Im Rucksack bleibt es still. #sprecher:erzaehler #pause:2}
 -> END
 
 === finch_bauer_a ===
@@ -577,7 +577,7 @@ Die Fährleute haben auf dem Stein gespielt, während sie warteten. Mit Kieseln 
 * [„Beißen die Fische heute?“]
     Er zieht die Angel heraus. Der Haken ist leer. #sprecher:erzaehler
     Die wissen, wann ich komme. #sprecher:silas #stimmung:laechelt
-- Auf Straßen wie der dort oben bin ich wochenlang gefahren. In einer Kutsche, die jede Furche mitnahm. #sprecher:ambrose #stimmung:nachdenklich
+- Auf Straßen wie der dort oben bin ich tagelang gefahren. In einer Kutsche, die jede Furche mitnahm. #sprecher:ambrose #stimmung:nachdenklich
 Am Fluss kann man wenigstens denken. #sprecher:ambrose #stimmung:nachdenklich
 * [„Wohin bist du gefahren?“]
     Er antwortet nicht gleich. #sprecher:erzaehler #pause:2

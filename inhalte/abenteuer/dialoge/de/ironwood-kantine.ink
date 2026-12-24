@@ -19,6 +19,8 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 EXTERNAL gibKarte(kennung)
 
+VAR serieIronwoodClubkampf = 0
+VAR zuegeIronwoodClubkampf = 0
 VAR clubkampfIronwoodAngesagt = false
 VAR mamaMomentGesehen = false
 VAR schraubstockGesehen = false
@@ -86,7 +88,7 @@ VAR amplatz = true
 // Kauf klappern keine Figuren mehr an den langen Tischen. Das Bild vom Glas bleibt dem ersten Treffen.
 {
 - kaufGesehen:
-    Über der Schachecke, wo die Pokale standen, hängt das weiße Logo. An der Tür steht noch ein offener Karton. Er ist leer. #sprecher:erzaehler
+    Über der Schachecke, wo die Pokale standen, hängt das weiße Logo. An der Tür stapeln sich Kartons. #sprecher:erzaehler
 // Lektorat 19.11.2026: Vor dem ersten Treffen fällt sein Name nicht, und am Morgen nach der Feier
 // baut er nicht behutsam auf, er hält sich am Kaffee fest.
 - not bigJoeGetroffen or (feierGesehen and not morgenNachFeier):
@@ -180,7 +182,7 @@ Aber wer schon mal hier ist, spielt. Das ist dann unser Turnier. #sprecher:bigJo
 
 // Gutachten L1.3: Der Clubkampf kommt erst nach Mamas Partie (Roman, Kapitel 27 vor 28).
 === big_joe_wartet ===
-{~Hank und Priya hast du geschafft, mich noch nicht. Aber nicht heute, Kumpel.|Das Stahlbrett wartet. Ich weiß nur noch nicht, worauf.|Am Tisch am Fenster ist ein Platz frei. Den stell ich keinem hin.} #sprecher:bigJoe #stimmung:laechelt
+{~Hank und Priya hast du geschafft, mich noch nicht. Aber nicht heute, Kumpel.|Das Stahlbrett wartet. Ich weiß nur noch nicht, worauf.|Am Tisch am Fenster ist ein Platz frei. Da setz ich keinen hin.} #sprecher:bigJoe #stimmung:laechelt
 -> END
 
 === big_joe_clubkampf ===
@@ -218,11 +220,33 @@ Um die Nadel, Kumpel? Auf meinem Stahlbrett. #sprecher:bigJoe #stimmung:laechelt
     -> END
 
 === big_joe_nach_niederlage ===
-Festgehalten, Kumpel. Noch eine? #sprecher:bigJoe #stimmung:laechelt
+// Trost je Versuch (24.12.2026): serieIronwoodClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieIronwoodClubkampf >= 3:
+    Du gibst nicht nach. Das kenn ich von deiner Mama. Noch eine? #sprecher:bigJoe #stimmung:laechelt
+- zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+    Das war keine Schicht, Kumpel, das war eine Kaffeepause. Noch eine? #sprecher:bigJoe #stimmung:laechelt
+- serieIronwoodClubkampf == 2:
+    Hält immer noch, Kumpel. Noch eine? #sprecher:bigJoe #stimmung:laechelt
+- else:
+    Festgehalten, Kumpel. Noch eine? #sprecher:bigJoe #stimmung:laechelt
+}
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    Er hält fest, was er hat. Gib ihm etwas, das er nicht halten kann. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieIronwoodClubkampf >= 3:
+        {hatKarteFaktorenwaage:Nimm die Faktorenwaage mit. Sie zeigt dir, was du gibst und was du dafür bekommst.|Frag dich vor jedem Tausch: Was gebe ich, was bekomme ich dafür?} #sprecher:ambrose #stimmung:nachdenklich
+        Festhalten kann er. Rechnen musst du. #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+        Stahl gibt nicht in zehn Minuten nach. Lass dir Zeit mit ihm. #sprecher:ambrose #stimmung:nachdenklich
+    - serieIronwoodClubkampf == 2:
+        Du drückst an einer Stelle, und genau dort steht er. #sprecher:ambrose #stimmung:nachdenklich
+        Drück an zwei Stellen. Er hat nur zwei Hände. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        Er hält fest, was er hat. Gib ihm etwas, das er nicht halten kann. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [„Noch eine.“]
     ~ beginnePartie("ironwood.clubkampf")
@@ -300,7 +324,7 @@ Der Mann hat seit dem Sommer keine Fracht. #sprecher:bigJoe #stimmung:nachdenkli
 -> END
 
 === big_joe_alltag ===
-{~Kumpel, die Kantine war dreißig Jahre unser Wohnzimmer.|Laurie spielt wieder. Ich hätte nicht gedacht, dass ich das noch erlebe.|Eine Fesselung ist wie ein Kranhaken: Was dranhängt, kann nicht weg.} #sprecher:bigJoe #stimmung:laechelt
+{~Kumpel, die Kantine ist seit dreißig Jahren unser Wohnzimmer.|Laurie spielt wieder. Ich hätte nicht gedacht, dass ich das noch erlebe.|Eine Fesselung ist wie ein Kranhaken: Was dranhängt, kann nicht weg.} #sprecher:bigJoe #stimmung:laechelt
 + {mamaSpielt and not feierGesehen} [„Wird heute noch gefeiert?“]
     // Wer die Feier einmal abgelehnt hat, kann sie nachholen; sonst bliebe die Nebenquest
     // ironwood.feier für immer offen.
@@ -331,8 +355,8 @@ Bleibst du? Wird spät. #sprecher:bigJoe #stimmung:laechelt
 // Zeitbrücke (9.12.2026): Der Tag bis zur Feier (Einkauf, Girlanden) als Bildfolge; nach dem Kauf
 // feiert ihr in Big Joes Garage, dann ohne die Kantinenbilder.
 {not kaufGesehen:
-    Am Vormittag schickt Big Joe dich mit Priya einkaufen: Brot, Saft, Luftschlangen. Priya rechnet an der Kasse schneller als die Kasse. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
-    Am Nachmittag hängt Hank auf der Leiter Girlanden auf und brummt bei jeder einzelnen. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
+    Erst schickt Big Joe dich mit Priya einkaufen: Brot, Saft, Luftschlangen. Priya rechnet an der Kasse schneller als die Kasse. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
+    Dann hängt Hank auf der Leiter Girlanden auf und brummt bei jeder einzelnen. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
 }
 {kaufGesehen:Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage.|Big Joe holt einen Schinken aus dem Kühlraum.} Priya hält eine Rede über Tragwerke. Ihr klatscht. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:aus
 Hank, der sonst drei Wörter am Tag sagt, erzählt Mama, was aus jedem geworden ist. Der Reihe nach, mit Jahreszahlen. #sprecher:erzaehler #schwenk:hank
@@ -362,7 +386,7 @@ Am Morgen riecht die Kantine nach kaltem Kaffee. #sprecher:erzaehler #uhr:morgen
     Oma Ruth in der Elm Street weiß, wann der nächste Bus nach Hause fährt. #sprecher:erzaehler
     -> END
 - not mamaFotoGesehen:
-    Am Tisch am Fenster ist ein Platz frei. Big Joe stellt dort nie jemanden hin. #sprecher:erzaehler
+    Am Tisch am Fenster ist ein Platz frei. Big Joe setzt dort nie jemanden hin. #sprecher:erzaehler
     -> END
 - not mamaInKantine: -> mama_ankunft
 - ausgangIronwoodMama == "" or ausgangIronwoodMama == "abgebrochen": -> mama_partie_angebot
@@ -464,7 +488,7 @@ Schmieröl ist im Schrank. #sprecher:bigJoe #stimmung:lacht
 // schon keine Dame mehr). Deshalb erzählt er das Bild von 2001, nicht das Brett.
 Mama spielt jetzt schneller, schön und entschlossen, wie früher. #sprecher:erzaehler
 Dann schiebt sich ein Bild vor das Brett, das Finale von 2001. Ihre Dame, weit vorn. #sprecher:erzaehler #musik:aus #bild:schraege
-Dahinter, auf derselben Schräge, das Feld, auf das ihr Turm wollte. Und Joes Läufer, in der Ecke. #sprecher:erzaehler
+Dahinter, auf derselben Schräge, das Feld, auf das ihr Turm wollte. Und der Läufer ihres Gegners, in der Ecke. #sprecher:erzaehler
 Dir wird kalt. Es ist nicht diese Partie. Aber Mama sieht aufs Brett, als wäre sie es. #sprecher:erzaehler #pause:2
 * [„Ambrose.“]
 - Ich sehe es. #sprecher:ambrose #stimmung:ueberrascht
@@ -580,7 +604,7 @@ Wer gegen Hank eine Partie durchhält, hält auch meine aus. Er steht zwischen d
 // Pflichtpartie gegen Hank (Auftrag des Autors, 14.12.2026), nach beiden Aufgabenreihen.
 === hank_partie ===
 {ausgangIronwoodHankPartie == "niederlage": -> hank_partie_wieder}
-Hank zieht einen Stuhl heran und setzt sich, ohne etwas zu sagen. #sprecher:erzaehler #schwenk:hank
+Hank zeigt auf einen freien Stuhl, ohne etwas zu sagen. #sprecher:erzaehler #schwenk:hank
 Aufgaben sind eine Schicht. Eine Partie ist die ganze Woche. #sprecher:hank #stimmung:neutral
 Spielst du? #sprecher:hank #stimmung:neutral
 * [„Ich spiele.“]
@@ -673,7 +697,7 @@ Der König ist eine ganz normale Figur. Schach gibt es nicht, und er darf auch g
 
 === priya_raeuberschach_erstmals ===
 -> priya_raeuberschach_regel ->
-Im Ferienlager in Pinewood hat Ezra, der Betreuer, damit jeden Abend gewonnen. Er hat seine Dame im ersten Zug verschenkt, mit Absicht. #sprecher:priya #stimmung:lacht
+Im Ferienlager in Pinewood hat Ezra, der Betreuer, damit jeden Abend gewonnen. Er hat seine Dame schon im zweiten Zug verschenkt, mit Absicht. #sprecher:priya #stimmung:lacht
 {not abschiedGesehen:
     Verlieren, um zu gewinnen. Eine seltsame Statik. #sprecher:ambrose #stimmung:nachdenklich
 }

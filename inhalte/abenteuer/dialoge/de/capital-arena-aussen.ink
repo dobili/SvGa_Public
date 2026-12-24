@@ -134,7 +134,7 @@ Sechzehn Punkte für Silber, zweiundzwanzig für Gold. Du hast … {ligapunkte()
 - ligapunkte() >= 22:
     Gold-Liga. Und es ist mir vollkommen egal. #sprecher:juno #stimmung:froh
 - ligapunkte() >= 16:
-    Du spielst in der Silberliga. Und es ist mir vollkommen egal. #sprecher:juno #stimmung:froh
+    Du spielst in der Silber-Liga. Und es ist mir vollkommen egal. #sprecher:juno #stimmung:froh
 - else:
     Bronze-Liga. Du bist dabei, und alles andere ist mir vollkommen egal. #sprecher:juno #stimmung:froh
 }
@@ -191,7 +191,7 @@ Das hier sind dreitausend. Und kein Einziger raucht. #sprecher:ambrose #stimmung
     Drinnen ruft jemand deinen Namen. {rivale}. #sprecher:erzaehler
     -> END
 - abschiedGesehen:
-    Auf der Treppe vor der Arena ist es still geworden. Die Fahnen werfen lange Schatten. #sprecher:erzaehler
+    Auf der Treppe vor der Arena ist es still geworden. Nur die Fahnen bewegen sich noch. #sprecher:erzaehler
     -> END
 }
 -> abschied
@@ -211,12 +211,12 @@ Er steht neben dir, die Hände auf dem Rücken. Durch ihn hindurch siehst du die
 * [„Hast du es gesehen?“]
 - Jeden Zug. Ich habe an der Wand gestanden und mir auf die Zunge gebissen. #sprecher:ambrose #stimmung:laechelt
 Die Großmeisterin hat mich angesehen, als wüsste sie es. #sprecher:ambrose #stimmung:laechelt
-Ich habe mir gewünscht, dass du im Halbfinale den stillen Zug siehst. Dass du danach so spielst, habe ich nicht zu wünschen gewagt. #sprecher:ambrose #stimmung:laechelt
+Du weißt, was ich mir in Ghost Town gewünscht habe. Eine so schöne Partie habe ich nicht zu wünschen gewagt. #sprecher:ambrose #stimmung:laechelt
 * [„War es richtig?“]
 - Ich weiß es nicht. Ich habe es nicht nachgerechnet. #sprecher:ambrose #stimmung:lacht
 Ich wollte nicht. #sprecher:ambrose #stimmung:lacht
 // Fall 7 der strengen Prüfung Akt 4 (9.12.2026): erst ein kurzes Stück im Bild, außer Sicht weiter zum Ausgang.
-Unten machen sich {rivale} und {rv_sein} Vater auf den Weg, das Formular zwischen sich, jeder hält eine Ecke. Graham Hale hat keinen Stift in der Hand. #sprecher:erzaehler #gehe:victorAbschied>30,40;grahamAbschied>30,41 #schwenk:victorAbschied
+Unten machen sich {rivale} und {rv_sein} Vater auf den Weg, das Formular zwischen sich, jeder hält eine Ecke. Graham Hale hat keinen Stift in der Hand. #sprecher:erzaehler #gehe:victorAbschied>36,40;grahamAbschied>36,41 #schwenk:39,40
 -> abschied_rede
 
 === abschied_rede ===
@@ -313,7 +313,7 @@ Zwei Fahnen vor der Freitreppe, darauf ein König und die Jahreszahl der ersten 
 // einem Bild auf dem Deckel, die einzige bewusste Referenz aufs Buch; der Text nennt keinen Titel.
 Der Mann mit dem gelben Rucksack hält ein frisch gebundenes Buch in den Händen. Auf dem Deckel ein Bild, bunt und neu, ganz anders als die alten Blätter darin. #sprecher:erzaehler #szenenbild:sammlungWanderer
 // Plausibilität Nebenquests (11.12.2026): Er verschenkt nicht seine Sammlung, sondern das zweite Exemplar.
-Ich hab sie zweimal binden lassen, beim Buchbinder hier in der Stadt. Eins für mich, eins für den, der sie gefunden hat. #sprecher:wanderer #stimmung:laechelt
+Ich hab sie zweimal binden lassen, beim Buchbinder hier in der Stadt. Eins für mich, eins für dich. Du hast sie gefunden. #sprecher:wanderer #stimmung:laechelt
 Graues Leinen wollte ich nicht. Die Blätter waren lange genug unterwegs, die sollen jetzt etwas Schönes anhaben. #sprecher:wanderer #stimmung:laechelt
 Für dich. Dreizehn Blätter haben gefehlt, und jedes hast du einmal in der Hand gehabt. #sprecher:wanderer #stimmung:laechelt
 ~ gibFund("buchVonGrundAuf")

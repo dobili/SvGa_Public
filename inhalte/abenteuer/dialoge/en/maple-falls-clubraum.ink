@@ -17,6 +17,8 @@ EXTERNAL setzeSzene(kennung)
 EXTERNAL schreibeTagebuch(name)
 EXTERNAL gibKarte(kennung)
 
+VAR serieMapleFallsClubkampf = 0
+VAR hatKarteGefahrenradar = false
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -118,7 +120,7 @@ Trophies from 1994, a poster: COUNT FIRST. #sprecher:erzaehler #schwenk:plakatZa
 // schon vorher im Clubraum standen, bekommen beides hier.
 {not schulVormittagGesehen:
     ~ schulVormittagGesehen = true
-    In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!”. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
+    In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!” #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
     At recess she shows you the way. Twice, in case you forget. #sprecher:erzaehler
     After the last period: Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #klang:schulglocke #uhr:14 #szenenbild:aus
 }
@@ -161,7 +163,7 @@ She wrote the puzzles down herself. #sprecher:coachDelgado #stimmung:laechelt
 {gespieltSamRevanche() and ausgangMapleFallsClubkampf == "" and not pauseVorClubkampfGesehen: -> pause_vor_clubkampf}
 // Szene 11 nach dem Roman, Kapitel 8, und der Dialogprüfung (VM57 bis VM60). Stimmung:
 // Herzklopfen, das erste echte. Klang: Clubkampf-Thema mit Schlagwerk; die Pfeife liegt auf dem Pult.
-Today one desk is cleared for the match. The others crowd around. #sprecher:erzaehler #musik:mapleFalls.clubkampf
+Today one desk is cleared for the match. The room goes quiet. #sprecher:erzaehler #musik:mapleFalls.clubkampf
 The whistle lies on the teacher's desk. #sprecher:erzaehler
 The puzzles are done, and you held your own at Sam's board. Then it's time: you against me, for the club pin. #sprecher:coachDelgado #stimmung:nachdenklich
 One game. I play the way I play; I won't give you anything. #sprecher:coachDelgado #stimmung:nachdenklich
@@ -241,15 +243,37 @@ She pins it on you herself, a little crooked. #sprecher:erzaehler #klang:fanfare
 -> END
 
 === coach_nach_niederlage ===
+// Trost je Versuch (24.12.2026): serieMapleFallsClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
 // Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
 // Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
-{zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:That was quick. Too quick, for you and for me.|That wasn't it for today. But you fought well in the opening.} #sprecher:coachDelgado #stimmung:laechelt
+{
+- serieMapleFallsClubkampf >= 3:
+    You're sitting here again. I can't teach anybody that, you bring it with you. #sprecher:coachDelgado #stimmung:laechelt
+- zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+    {serieMapleFallsClubkampf >= 2:That was quick. Too quick, for you and for me.|That was quick. Never mind, almost everybody here rushes the first time.} #sprecher:coachDelgado #stimmung:laechelt
+- serieMapleFallsClubkampf == 2:
+    Not this time either. But you're back, and that counts for more with me. #sprecher:coachDelgado #stimmung:laechelt
+- else:
+    Today wasn't your day. But you fought well in the opening. #sprecher:coachDelgado #stimmung:laechelt
+}
 Again? I've got time, and cookies. #sprecher:coachDelgado #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    {zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:You didn't count. Not once.|The coach is right about the opening. After that you stopped counting.} #sprecher:ambrose #stimmung:nachdenklich
-    Count first, then count again. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieMapleFallsClubkampf >= 3:
+        {hatKarteGefahrenradar:Take the Danger Radar to the board. It shows you what's hanging. You find the move yourself.|Ask yourself before every move: what's hanging on my side? Nothing else, for one whole game.} #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+        {serieMapleFallsClubkampf >= 2:You didn't count. Not once.|My first game was even shorter. I just don't talk about it.} #sprecher:ambrose #stimmung:nachdenklich
+        Count first, then try again. #sprecher:ambrose #stimmung:nachdenklich
+    - serieMapleFallsClubkampf == 2:
+        Two losses. I used to have whole winters of them. #sprecher:ambrose #stimmung:nachdenklich
+        Pick one single mistake, and just don't make that one again. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        The coach is right about the opening. After that you stopped counting. #sprecher:ambrose #stimmung:nachdenklich
+        Count first, then try again. #sprecher:ambrose #stimmung:nachdenklich
+    }
     -> besprechung_ankuendigen ->
 }
 * [“Again.”]
@@ -330,7 +354,7 @@ No. That's the strange thing. #sprecher:ambrose #stimmung:still #musik:karte
 {besprechungAngekuendigt: ->->}
 ~ besprechungAngekuendigt = true
 One more thing. {heimwegNadelGesehen:It gets written down anyway, in your journal.|This game is in your journal too.} #sprecher:ambrose #stimmung:nachdenklich
-Next to your games it now says “Review”. Then we go through them together, move by move, you and I. #sprecher:ambrose #stimmung:laechelt
+Next to your games it now says “Review.” Then we go through them together, move by move, you and I. #sprecher:ambrose #stimmung:laechelt
 I'll tell you where it was good and where it wasn't. Nothing more, for now. #sprecher:ambrose #stimmung:nachdenklich
 ->->
 
@@ -503,7 +527,7 @@ Another one? Sure. I'm warmed up. #sprecher:sam #stimmung:laechelt
 * [“One more.”]
     ~ beginnePartie("mapleFalls.samPartie")
     -> END
-* [“Later.”]
+* [“Not now.”]
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`).
@@ -512,11 +536,11 @@ Another one? Sure. I'm warmed up. #sprecher:sam #stimmung:laechelt
 - "sieg":
     Okay. Okay. That counts. #sprecher:sam #stimmung:ueberrascht
     Juno draws a star in her notebook, a big one. #sprecher:erzaehler #gehe:junoClub>held
-    Go to the coach before I change my mind. She's at the desk. #sprecher:sam #stimmung:laechelt
+    Go to the coach before I change my mind. She's waiting. #sprecher:sam #stimmung:laechelt
     -> END
 - "remis":
     A draw. Against me. #sprecher:sam #stimmung:nachdenklich
-    That counts. Just don't tell anyone. The coach is at the desk, go on. #sprecher:sam #stimmung:laechelt
+    That counts. Just don't tell anyone. The coach is waiting, go on. #sprecher:sam #stimmung:laechelt
     -> END
 - "niederlage":
     Sam leans back and folds his arms behind his head. #sprecher:erzaehler #schwenk:sam
@@ -526,7 +550,7 @@ Another one? Sure. I'm warmed up. #sprecher:sam #stimmung:laechelt
     * [“One more.”]
         ~ beginnePartie("mapleFalls.samPartie")
         -> END
-    * [“Later.”]
+    * [“Not now.”]
         -> END
 - else:
     -> sam
@@ -590,7 +614,7 @@ And a mate in one, I found that one myself. #sprecher:juno #stimmung:laechelt
 // durch die Tür hinaus (#gehe:…>schule, oberwelt/auftrittsbild.ts).
 A black car pulls up in front of the school. A man gets out, a phone at his ear, a second one in his hand. #sprecher:erzaehler #pause #musik:aus #klang:wagen
 Then he's standing in the doorway and comes in, {rivalin:a girl|a boy} behind him. #sprecher:erzaehler #gehe:haleClub>18,5;victorClub>9,3
-Coach Delgado has zipped her tracksuit jacket all the way up. #sprecher:erzaehler #schwenk:coachDelgado
+Coach Delgado has zipped her track jacket all the way up. #sprecher:erzaehler #schwenk:coachDelgado
 The man shakes everyone's hand, yours too. He has a friendly, tired face. #sprecher:erzaehler #gehe:haleClub>held
 // Plausibilität Akt 1 (11.12.2026): Kim nennt ihn im Diner „Graham Hale“; hier hört {held} den Namen.
 Graham Hale. Pleased to meet you. #sprecher:grahamHale #stimmung:laechelt
@@ -598,7 +622,7 @@ A program that never gets sick and never loses patience. Perfect Move. #sprecher
 Chess for the future. #sprecher:grahamHale #stimmung:laechelt
 What does it cost? #sprecher:coachDelgado #stimmung:nachdenklich
 For pilot schools, nothing at first. #sprecher:grahamHale #stimmung:laechelt
-By the window stands {rivalin:a girl|a boy} with arms folded, not sitting down. #sprecher:erzaehler #schwenk:9,3
+By the window stands {rivalin:the girl|the boy} with arms folded, not sitting down. #sprecher:erzaehler #schwenk:9,3
 The kid comes over and looks at your pin. #sprecher:erzaehler #gehe:victorClub>13,6 #schwenk:held
 {rivale} Hale. Show me what a pin is worth around here. #sprecher:victor #stimmung:kalt #musik:victor
 In your bag, Ambrose breaks off in the middle of a sentence. #sprecher:erzaehler #klang:hale #pause:3 #schwenk:held
@@ -608,7 +632,7 @@ In your bag, Ambrose breaks off in the middle of a sentence. #sprecher:erzaehler
 I don't play beginners from the start. My trainer gives me positions. #sprecher:victor #stimmung:bitter #gehe:victorClub>held
 Ruy Lopez, move twelve. You have Black, a knight down and two pawns up. #sprecher:victor #stimmung:kalt
 I'm telling you beforehand so you don't complain afterwards. #sprecher:victor #stimmung:bitter
-A knight … against two pawns. Play, child. #sprecher:ambrose #stimmung:still
+A knight … against two pawns. Nobody has to win that. Play, child. #sprecher:ambrose #stimmung:still
 Don't ask me anything now. #sprecher:ambrose #stimmung:still
 * [“I'll play.”]
     -> victor_partie
@@ -681,7 +705,7 @@ While the others pack up, you take the board out of your bag and lay it on a des
     Was I. #sprecher:ambrose #stimmung:bitter
     * * [Hale. #gedanke]
         He has his back to you. The old position lies between you. #sprecher:erzaehler
-        Black to move, ever since back then. #sprecher:erzaehler #pause
+        Black to move. It has been, all these years. #sprecher:erzaehler #pause
         A name. There are many Hales. #sprecher:ambrose #stimmung:traurig
         You know he's lying. He lies no better than Mom does. #sprecher:erzaehler
 * [Don't ask anything]
@@ -715,7 +739,7 @@ That gets a star with glitter. #sprecher:juno #stimmung:froh
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Sam, sonst wie bisher.
 === sam_reihe_danach ===
 {not reiheSamBestanden: -> sam}
-{reiheSamFehlerfrei:You counted every single time. And never once took what I put out for you.|You counted before you took. Nobody else here does that.} #sprecher:sam #stimmung:ueberrascht
+{reiheSamFehlerfrei:You counted every single time. And never once grabbed the wrong thing.|You counted before you took. Nobody else here does that.} #sprecher:sam #stimmung:ueberrascht
 Fine. Juno's got puzzles too, with glitter, probably. #sprecher:sam #stimmung:laechelt
 -> END
 

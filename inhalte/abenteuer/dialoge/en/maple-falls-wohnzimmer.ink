@@ -195,7 +195,7 @@ Everything up there belongs to us now. #sprecher:mutter #stimmung:nachdenklich
     In a minute. #sprecher:mutter #stimmung:nachdenklich
 - Take this one up to the others, okay? I can't look at another staircase today. #sprecher:mutter #stimmung:muede
 Up these stairs, and at the top keep going up the steep ones to the attic. I'll warm up the pizza meanwhile. #sprecher:mutter #stimmung:laechelt
-Something inside slides as you lift it. A soft wooden clack, like skittles knocking together. #sprecher:erzaehler #klang:holzklacken #musik:karte
+Something inside slides as you lift it. A soft wooden clack, like bowling pins knocking together. #sprecher:erzaehler #klang:holzklacken #musik:karte
 -> END
 
 === ankunft_kurz ===
@@ -378,7 +378,7 @@ Grandma Ruth is asking if we'll come for Christmas. Joe too. He says the steel b
 - ~ weihnachtenGesehen = true
 -> dezember_treppe ->
 On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
-On the second day of Christmas Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
+The day after Christmas, Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
 On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
 A few days after New Year you pack your backpack for Silicon Bay. Mom takes you to the bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
 ~ reise("ironwood.aussen", "bushaltestelle")
@@ -450,7 +450,7 @@ At seven. Lily is waiting outside by her chalk board. #sprecher:mutter #stimmung
     It's dark outside. Upstairs in your room the board is waiting. #sprecher:erzaehler
     -> END
 - ersteLektionBesprochen:
-    Downstairs Mom is waiting with the pizza. The town isn't going anywhere. #sprecher:erzaehler
+    It's almost time for pizza. The town isn't going anywhere. #sprecher:erzaehler
     -> END
 }
 {brettBeruehrt:
@@ -504,8 +504,8 @@ Sit down, sweetheart. The fries are coming. #sprecher:mutter #stimmung:laechelt
 === diner_abend ===
 The diner on Main Street is long and narrow like a railroad car. Red booths, a tin counter. #sprecher:erzaehler #musik:diner #geraeusch:diner_kueche #klang:tuerglocke #schwenk:hector
 It smells of onions and coffee. An old song plays softly from the jukebox. #sprecher:erzaehler #gehe:held>mutterDiner
-Order up! #sprecher:hector #stimmung:froh
-{hectorGetroffen:Hector calls it into the kitchen, even though there's nobody in the kitchen but him.|He calls it into the kitchen, even though there's nobody in the kitchen but him. His apron says “Hector”.} #sprecher:erzaehler #schwenk:hector
+Order in! #sprecher:hector #stimmung:froh
+{hectorGetroffen:Hector calls it into the kitchen, even though there's nobody in the kitchen but him.|He calls it into the kitchen, even though there's nobody in the kitchen but him. His apron says “Hector.”} #sprecher:erzaehler #schwenk:hector
 He sets paper placemats in front of you. On them, a chessboard: “Puzzle of the Week: White to move and mate in one.” #sprecher:erzaehler #gehe:hector>held #schwenk:held
 Take two. It's a hard one this week. #sprecher:hector #stimmung:nachdenklich
 I can't figure it out. #sprecher:hector #stimmung:nachdenklich
@@ -577,8 +577,8 @@ People are afraid of other people, of debts, of the dentist. But of a town. #spr
 // des Advokaten ist deshalb: Nein zur Stadt, nicht Nein zum Turnier.
 * [“She said no to Ironwood. Not to the tournament.”]
 * [Turn the flyer over]
-    You turn it over. No to Ironwood, you think. #sprecher:erzaehler
-    Not no to the tournament. #sprecher:erzaehler
+    You turn it over. “No to Ironwood,” you murmur. #sprecher:erzaehler
+    “Not no to the tournament.” #sprecher:erzaehler
 - Not to the tournament, you say. That is a distinction lawyers make. #sprecher:ambrose #stimmung:laechelt
 He doesn't sound reproachful. He sounds curious. #sprecher:erzaehler
 For the first time since Riverton, something interests him more than the tables. #sprecher:erzaehler

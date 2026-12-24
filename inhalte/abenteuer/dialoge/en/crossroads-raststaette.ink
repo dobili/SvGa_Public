@@ -30,6 +30,7 @@ VAR tageszeit = "tag"
 VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
 VAR postkarteGefunden = false
+VAR lagerfeuerGesehen = false
 VAR lieferungFuerDolores = false
 VAR gatterschluessel = false
 VAR varianteDreischachGelernt = false
@@ -55,6 +56,7 @@ VAR theoTabletZurueck = false
 // Aus weg-ironwood-silicon (Glasbrücke): der Ohrstöpsel ist ein Fund, kein Muss.
 VAR ohrstoepselGefunden = false
 // Gutachten M3.9: Der Abend im Kaffeehaus erst, wenn draußen alle gesprochen sind.
+VAR arenaGesehen = false
 VAR slickCrossroadsGetroffen = false
 VAR miraCrossroadsGetroffen = false
 VAR bigJoeCrossroadsGetroffen = false
@@ -167,7 +169,7 @@ Of what I am when it's not in my ear anymore. Maybe I'm bad. #sprecher:nova #sti
 She stares at you. Then something crosses her face. #sprecher:erzaehler #bild:nova_laechelt
 Not a smile for the camera. It takes longer, and it doesn't switch off again. #sprecher:erzaehler
 // Hauptweg (11.12.2026): Mae wartet im Camp und schreibt, wie man hinfindet.
-Your phone buzzes. Mae: “Up the long-distance trail to the shelter hut, from there you can see the camp. We’re waiting!” #sprecher:erzaehler #klang:handy
+Your phone buzzes. Mae: “Up the long-distance trail to the shelter hut, from there you can see the camp. We're waiting!” #sprecher:erzaehler #klang:handy
 -> kaffeehaus_pruefen
 
 === kaffeehaus_pruefen ===
@@ -180,6 +182,7 @@ Your phone buzzes. Mae: “Up the long-distance trail to the shelter hut, from t
 It turns into a long evening, at a table made of four tables, among people from eight towns. You know every one of them. #sprecher:erzaehler #musik:crossroads #geraeusch:kaffeehaus
 You know how each of them plays. What each one overlooks. #sprecher:erzaehler
 What each one can do that you never will. #sprecher:erzaehler
+{not lagerfeuerGesehen: In between, your phone buzzes. Mae: “The firewood is ready. When are you coming to camp?” #sprecher:erzaehler #klang:handy}
 {not abschiedGesehen:
     Do you know what this is? A coffeehouse. #sprecher:ambrose #stimmung:still
     It doesn't look like one. But it is. #sprecher:ambrose #stimmung:still
@@ -371,7 +374,7 @@ What you already know: #sprecher:erzaehler
 }
 {ausgang:
 - "sieg": {blind:Beaten, and neither of us saw the board. You carried it in your head.|The pieces stood in strange places, and you still found a plan.} #sprecher:ambrose #stimmung:froh
-- "remis": {blind:A draw in the dark. That's more than most manage in the light.|A draw. An old man relearns, and so does a young one.} #sprecher:ambrose #stimmung:laechelt
+- "remis": {blind:A draw in the dark. That's more than most manage in the light.|A draw. An old man relearns, and you learn along with him.} #sprecher:ambrose #stimmung:laechelt
 - else: {blind:In your head a piece slips easily. Quietly recite the position to yourself after every move.|Strange back rank, strange plans. First see where your king will be safe.} #sprecher:ambrose #stimmung:nachdenklich
 }
 The table will still be here when you feel like another. #sprecher:ambrose #stimmung:laechelt
@@ -386,8 +389,10 @@ The table will still be here when you feel like another. #sprecher:ambrose #stim
 }
 ~ postkarteGefunden = true
 Next to the shelves stands a spinning rack of postcards. One shows all the towns at once: Maple Falls, the Cedar Creek library, the pavilion, the factory halls, the glass bridge, the music house, the canyon, the cable car. #sprecher:erzaehler
-We've been everywhere! This one's going in the journal. #sprecher:juno #stimmung:froh
-Right at the back, on the last page. #sprecher:juno #stimmung:froh
+{not arenaGesehen and not abschiedGesehen:
+    Every town is on it! This one's going in the journal. #sprecher:juno #stimmung:froh
+    Right at the back, on the last page. #sprecher:juno #stimmung:froh
+}
 ~ gibFund("postkarteStaedte")
 -> END
 

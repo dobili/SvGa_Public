@@ -224,7 +224,7 @@ Dann geht er zur Kajüte, nimmt die drei Zettel vom Rahmen und steckt sie in die
 -> END
 
 === kapitaen_danach ===
-{~Das Horn hört man bis Port Delacroix. Jetzt wissen alle, dass jemand das Brett gelöst hat.|Mein Vorgänger hätte gelacht. Er hat immer gesagt, die Lösung sitzt irgendwann an Bord.|Neue Zettel gibt es nicht. Ich hänge nur noch das Brett auf und deinen Namen daneben.} #sprecher:kapitaen #stimmung:laechelt
+{~Das Horn hört man bis Port Delacroix. Jetzt wissen alle, dass jemand das Brett gelöst hat.|Mein Vorgänger hätte gelacht. Er hat immer gesagt, die Lösung sitzt irgendwann an Bord.|Neue Zettel gibt es nicht. Neben dem Brett hängt jetzt nur noch dein Name.} #sprecher:kapitaen #stimmung:laechelt
 + [„Wann legen wir an?“]
     -> kapitaen_anlegen
 + [„Zurück nach Silicon Bay, bitte.“]
@@ -268,7 +268,7 @@ Zurück fährt die Gulf Star erst, wenn die Container mit der Hochwasserhilfe in
 // Die Gulf Star bringt erst die Hochwasserhilfe (Container auf dem Achterdeck) nach Port Delacroix;
 // wer an Bord bleibt, fährt mit der nächsten Fahrt zurück (Zeitsprung, dann reise).
 === zurueck_fahrt ===
-Umdrehen? Ich habe Hochwasserhilfe an Bord. Die Container auf dem Achterdeck warten in Port Delacroix auf jeden Sandsack. #sprecher:kapitaen #stimmung:nachdenklich
+Umdrehen? Ich habe Hochwasserhilfe auf dem Achterdeck. In Port Delacroix warten sie auf jeden Sandsack. #sprecher:kapitaen #stimmung:nachdenklich
 Erst legen wir am Deich an. Wer an Bord bleibt, fährt mit mir zurück, sobald entladen ist. #sprecher:kapitaen #stimmung:laechelt
 + [An Bord bleiben und mit zurückfahren]
     -> rueckfahrt

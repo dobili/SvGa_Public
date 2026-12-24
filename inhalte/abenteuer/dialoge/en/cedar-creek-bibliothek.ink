@@ -15,6 +15,8 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR serieCedarCreekClubkampf = 0
+VAR hatKarteFingerzeig = false
 VAR zwillingeCGesehen = false
 VAR held = "Du"
 VAR zuegeCedarCreekClubkampf = 0
@@ -174,7 +176,7 @@ The puzzles are solved. The match is tomorrow. Your team is coming on the first 
     Go on. It gets cold by the water in the evening. #sprecher:okafor #stimmung:laechelt
     -> END
 * {maeEingeladen} [“I'm going to bed.”]
-    Stars first. Mae has talked about nothing else for days, and I've made tea. #sprecher:okafor #stimmung:laechelt
+    Stars first. Mae has talked about nothing else for days, and I've made cocoa. #sprecher:okafor #stimmung:laechelt
     The sleeping bags aren't going anywhere. #sprecher:okafor #stimmung:laechelt
     -> END
 
@@ -186,7 +188,7 @@ I won't start without your team. The bus from Maple Falls stops outside at the b
 ~ lesesaalMorgen = true
 // Spieltest 8.12.2026 abends: Im Lesesaal liegen zwei Schlafsäcke (Fassung lesesaal), keine Matten;
 // Szenenbild lesesaalNacht (S3, 8.12.2026): Juno schläft im grünen Schlafsack, der graue ist leer.
-Two sleeping bags lie in front of the chess table, a green one and a grey one. #sprecher:erzaehler #musik:aus #schwenk:11,11
+Two sleeping bags lie in front of the chess table, a green one and a gray one. #sprecher:erzaehler #musik:aus #schwenk:11,11
 Juno is yawning before you've got your shoes off. #sprecher:erzaehler #schwenk:held
 Moonlight falls through the tall windows. Juno is already asleep in the green sleeping bag, one hand on the pillow. #sprecher:erzaehler #szenenbild:lesesaalNacht
 Above you the clock in the little tower ticks. Then you hear nothing more. #sprecher:erzaehler #pause:2
@@ -304,14 +306,36 @@ You've been looking all day like you need to talk to someone. #sprecher:juno #st
 -> END
 
 === okafor_nach_niederlage ===
+// Trost je Versuch (24.12.2026): serieCedarCreekClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
 // Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
 // Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
-{zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:Not this time. That was quick. Once more, and slowly this time?|Not this time. But you held on a long time – once more?} #sprecher:okafor #stimmung:laechelt
+{
+- serieCedarCreekClubkampf >= 3:
+    I'm setting up the pieces again. There's no hurry – once more? #sprecher:okafor #stimmung:laechelt
+- zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:
+    Not this time. That was quick. Once more, and slowly this time? #sprecher:okafor #stimmung:laechelt
+- serieCedarCreekClubkampf == 2:
+    Not this time either. Some books you have to read twice – once more? #sprecher:okafor #stimmung:laechelt
+- else:
+    Not this time. But you held on a long time – once more? #sprecher:okafor #stimmung:laechelt
+}
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {bretterVerteilt and nadelCedarCreek == 0: At the other boards they are still playing. #sprecher:erzaehler}
 {not abschiedGesehen:
-    She waits until you get impatient. Don't, and she'll be waiting for nothing. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieCedarCreekClubkampf >= 3:
+        {hatKarteFingerzeig:Play the Pointer when you're stuck. It shows you the piece that wants to work.|Ask yourself which piece is standing worst. That's the one you move.} #sprecher:ambrose #stimmung:nachdenklich
+        Being patient doesn't mean you have to find everything alone. #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:
+        You don't stop reading a book after the preface either. Stay seated longer than she does. #sprecher:ambrose #stimmung:nachdenklich
+    - serieCedarCreekClubkampf == 2:
+        She made you wait again, and you ran ahead again. #sprecher:ambrose #stimmung:nachdenklich
+        Next time you both wait. Then we'll see who gets restless first. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        She waits until you get impatient. Don't, and she'll be waiting for nothing. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 * [“Once more.”]
     -> okafor_partie
@@ -353,7 +377,7 @@ You've been looking all day like you need to talk to someone. #sprecher:juno #st
 ~ dexGetroffen = true
 // S3 (8.12.2026): Der Roboter steht jetzt im Bild neben Dex (Klappe offen, ein Auge fehlt).
 A boy with goggles pushed up on his forehead, a board in front of him. #sprecher:erzaehler
-Next to him stands a tin robot. The hatch on its belly is open, colourful wires spill out, one eye is missing, and the right arm is just a bundle of wires. #sprecher:erzaehler
+Next to him stands a tin robot. The hatch on its belly is open, colorful wires spill out, one eye is missing, and the right arm is just a bundle of wires. #sprecher:erzaehler
 Dex. Hold this. #sprecher:dex #stimmung:neutral
 He presses a pair of pliers into your hand. #sprecher:erzaehler
 My robot. Almost done. It's always almost done. #sprecher:dex #stimmung:nachdenklich
@@ -399,11 +423,11 @@ Will you play me? Grandma only plays once I say yes. #sprecher:dex #stimmung:neu
     -> END
 
 === dex_partie_wieder ===
-Another try? I found the fault. In you, not in me. #sprecher:dex #stimmung:laechelt
+Another try? I found the fault. On your side, not mine. #sprecher:dex #stimmung:laechelt
 * [“One more.”]
     ~ beginnePartie("cedarCreek.dexPartie")
     -> END
-* [“Later.”]
+* [“Not now.”]
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`).
@@ -425,7 +449,7 @@ Another try? I found the fault. In you, not in me. #sprecher:dex #stimmung:laech
     * [“One more.”]
         ~ beginnePartie("cedarCreek.dexPartie")
         -> END
-    * [“Later.”]
+    * [“Not now.”]
         -> END
 - else:
     -> dex
@@ -550,14 +574,14 @@ We don't fight anymore. It's terrible. #sprecher:ivy #stimmung:bitter
 === clubkampf_bauer ===
 {clubkampfBauerGesehen: -> END}
 ~ clubkampfBauerGesehen = true
-A pawn stands in front of her king. Nobody is guarding it. #sprecher:erzaehler #musik:aus
-You count twice: no defender. #sprecher:erzaehler
+There's a pawn you could take. It looks like a gift. #sprecher:erzaehler #musik:aus
+Your hand is already on its way. #sprecher:erzaehler
 And why do you suppose it's standing there? #sprecher:okafor #stimmung:nachdenklich #pause:2
 * [Pull your hand back]
     ~ clubkampfBauerAbgelehnt = true
     You look again. Not at the pawn. #sprecher:erzaehler
-    At your king, behind his three pawns. #sprecher:erzaehler
-    Back rank. The king who can't breathe. #sprecher:erzaehler
+    At your king. What happens to him if you take the pawn? #sprecher:erzaehler
+    Mate. You see it just in time. #sprecher:erzaehler
     Patience. Where did you get that from? #sprecher:okafor #stimmung:froh #musik:karte
 * [Want to take the pawn anyway]
     Well then. #sprecher:okafor #stimmung:nachdenklich #musik:karte
@@ -567,7 +591,7 @@ And why do you suppose it's standing there? #sprecher:okafor #stimmung:nachdenkl
 // Partie frei gespielt ist; erzählt nur Okafors Haltung, keine Lage. Setzt clubkampfBauerGesehen nicht.
 === clubkampf_bauer_rueckfall ===
 {clubkampfBauerGesehen: -> END}
-Okafor leans back and looks at you, not at the board. #sprecher:erzaehler #musik:aus
+Mrs. Okafor leans back and looks at you, not at the board. #sprecher:erzaehler #musik:aus
 Before you take something, ask yourself why it's being offered. #sprecher:okafor #stimmung:nachdenklich #pause:2
 You count before you move. Once, twice. #sprecher:erzaehler #musik:karte
 -> END

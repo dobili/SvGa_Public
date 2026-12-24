@@ -191,7 +191,7 @@ This is three thousand. And not a single one is smoking. #sprecher:ambrose #stim
     Inside, someone calls your name. {rivale}. #sprecher:erzaehler
     -> END
 - abschiedGesehen:
-    It has grown quiet on the steps in front of the arena. The flags cast long shadows. #sprecher:erzaehler
+    It has grown quiet on the steps in front of the arena. Only the flags are still moving. #sprecher:erzaehler
     -> END
 }
 -> abschied
@@ -211,11 +211,11 @@ He stands beside you, hands behind his back. You can see the flags through him. 
 * [“Did you see it?”]
 - Every move. I stood by the wall and bit my tongue. #sprecher:ambrose #stimmung:laechelt
 The grandmaster looked at me as if she knew. #sprecher:ambrose #stimmung:laechelt
-I wished you would see the quiet move in the semifinal. That you would play like that afterwards, I didn't dare to wish. #sprecher:ambrose #stimmung:laechelt
+You know what I wished for in Ghost Town. A game this beautiful, I didn't dare to wish for. #sprecher:ambrose #stimmung:laechelt
 * [“Was it right?”]
 - I don't know. I didn't calculate it. #sprecher:ambrose #stimmung:lacht
 I didn't want to. #sprecher:ambrose #stimmung:lacht
-Down below, {rivale} and Graham Hale set off side by side, the score sheet between them, each holding one corner. There is no pen in the father's hand. #sprecher:erzaehler #gehe:victorAbschied>30,40;grahamAbschied>30,41 #schwenk:victorAbschied
+Down below, {rivale} and Graham Hale set off side by side, the score sheet between them, each holding one corner. There is no pen in the father's hand. #sprecher:erzaehler #gehe:victorAbschied>36,40;grahamAbschied>36,41 #schwenk:39,40
 -> abschied_rede
 
 === abschied_rede ===
@@ -256,7 +256,7 @@ He steps back and makes a small, stiff bow. Like on the first day. #sprecher:erz
 Ambrose Whitlock, at your service. It has been an honor, {held}. #sprecher:ambrose #stimmung:laechelt
 * [“Later?”]
 - He looks at you. #sprecher:erzaehler #musik:aus #pause:2
-Then he laughs, loudly, from deep down. The laugh from the jetty and from the garage. #sprecher:erzaehler
+Then he laughs, loudly, from deep down. The laugh from the dock and from the garage. #sprecher:erzaehler
 No. Not later, not this one time. #sprecher:ambrose #stimmung:lacht #musik:ambrose.nichtSpaeter
 -> abschied_ende
 
@@ -283,7 +283,7 @@ Then you write, in your own handwriting: He has arrived. #sprecher:erzaehler #pa
     -> END
 }
 ~ angesehenFahnen = true
-Two flags in front of the grand staircase, each with a king and the year of the first national championship. The pole is freshly painted. #sprecher:erzaehler
+Two flags in front of the grand staircase, each with a king and the year of the first state championship. The pole is freshly painted. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Der Wanderer (Buchseiten, 15, 1.2)
@@ -313,7 +313,7 @@ Two flags in front of the grand staircase, each with a king and the year of the 
 The man with the yellow backpack is holding a freshly bound book. On the cover is a picture, bright and new, quite unlike the old sheets inside. #sprecher:erzaehler #szenenbild:sammlungWanderer
 // Plausibilität Nebenquests (11.12.2026): Er verschenkt nicht seine Sammlung, sondern das zweite Exemplar.
 I had it bound twice, at the bookbinder's here in the city. One for me, one for whoever found them. #sprecher:wanderer #stimmung:laechelt
-I didn't want grey linen. Those sheets were on the road long enough; now they deserve something nice to wear. #sprecher:wanderer #stimmung:laechelt
+I didn't want gray linen. Those sheets were on the road long enough; now they deserve something nice to wear. #sprecher:wanderer #stimmung:laechelt
 For you. Thirteen sheets were missing, and you've held every one of them in your hands. #sprecher:wanderer #stimmung:laechelt
 ~ gibFund("buchVonGrundAuf")
 {not abschiedGesehen:

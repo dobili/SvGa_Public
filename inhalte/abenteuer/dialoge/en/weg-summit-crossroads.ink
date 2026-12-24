@@ -19,6 +19,7 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 
 // Plausibilität Nebenquests (11.12.2026): Ray sitzt abends und nachts am Geysir (Tagesablauf); der Sturm kommt einmal.
+VAR arenaGesehen = false
 VAR sturmErlebt = false
 VAR tageszeit = "tag"
 VAR held = "Du"
@@ -127,10 +128,10 @@ Another one? #sprecher:bell #stimmung:froh
 
 === bell_alltag ===
 {~The geyser keeps to the clock. I set mine by it.|Stay on the boardwalks. The ground here is thin as a promise.|The bison belong here. We're just visiting.} #sprecher:bell #stimmung:laechelt
-+ [“A game of atomic chess?”]
++ [“A game of Atomic Chess?”]
     ~ beginnePartie("wegSummitCrossroads.atomschach")
     -> END
-+ [“Explain atomic chess to me again.”]
++ [“Explain Atomic Chess to me again.”]
     -> bell_regel ->
     -> END
 + [“See you, Bell.”]
@@ -248,7 +249,7 @@ They don't move. #sprecher:erzaehler
 + [Wait]
     ~ bisonsGewartet = true
     You wait. Nobody honks. #sprecher:erzaehler #geraeusch:praerie
-    Juno draws a bison in the journal, with glitter. #sprecher:erzaehler
+    {not arenaGesehen and not abschiedGesehen:Juno draws a bison in the journal, with glitter. #sprecher:erzaehler}
     After forty minutes the bison trot aside. #sprecher:erzaehler
     {not abschiedGesehen:
         Patience. The heaviest piece on any board. #sprecher:ambrose #stimmung:nachdenklich
@@ -355,7 +356,7 @@ Bell pins a brass badge on your jacket. #sprecher:erzaehler
 On the info board of the ranger hut hangs an application with the Perfect Move logo: “Cooling for Summit data center. Withdrawal of geyser water.” Across it, in red letters: “Denied.” #sprecher:erzaehler
 {not bellVorgestellt:
     ~ bellVorgestellt = true
-    A ranger in a wide-brimmed hat stops next to you. Her name tag says “Bell”. #sprecher:erzaehler
+    A ranger in a wide-brimmed hat stops next to you. Her name tag says “Bell.” #sprecher:erzaehler
 }
 Over my dead body. And over the bisons'. #sprecher:bell #stimmung:bitter
 {not abschiedGesehen:
@@ -390,7 +391,7 @@ A loose sheet has caught on the storm cellar hatch. A position is drawn on it. #
     The storm carries everything somewhere. Even positions. #sprecher:ambrose #stimmung:nachdenklich
 }
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
-Underneath, in pencil: “Rook endings are always drawn.” Someone else has added “almost”. #sprecher:erzaehler #brett:fund.seite09
+Underneath, in pencil: “Rook endings are always drawn.” Someone else has added “almost.” #sprecher:erzaehler #brett:fund.seite09
 ~ seite09Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite09")
@@ -430,7 +431,7 @@ The next eruption's sure to come. Then we'll try again. #sprecher:bell #stimmung
     {bellVorgestellt:Bell|A ranger in a wide-brimmed hat} is standing in the grass at the edge of the prairie, eating a sandwich, a watch in her other hand. #sprecher:erzaehler
     Lunch. It's quiet out here, no geyser hissing. At one I'm back at the pools. #sprecher:bell #stimmung:froh
 - else:
-    {bellVorgestellt:Bell|A ranger in a wide-brimmed hat} is standing at the wooden ferry house, writing something in a notebook. #sprecher:erzaehler
+    {bellVorgestellt:Bell|A ranger in a wide-brimmed hat} is standing at the ranger hut, writing something in a notebook. #sprecher:erzaehler
     Logging eruptions, every day. In the daytime I'm by the big pools. #sprecher:bell #stimmung:froh
 }
 -> END

@@ -8,8 +8,9 @@ Spiegelbar ist eine Begegnung, wenn
 - sie keine Kandidatenzüge, keine Buchlinie und keine Momente hat (die nennen Züge und Felder),
 - ein Ink-Knoten sie mit ``beginnePartie("<kennung>")`` startet (Simultan und Schachabende
   laufen anders und bleiben, wie sie sind),
-- weder dieser Knoten noch ihr ``danach``-Knoten (Rückmeldung) in einer Sprache ein Farbwort
-  (Weiß, Schwarz, white, black) oder einen Feldnamen (e4, Sf3) nennt.
+- weder dieser Knoten noch ihr ``danach``-Knoten (Rückmeldung) noch ihre Texte vor und nach der Partie
+  (``erzaehlung``, seit 24.12.2026: das Testteam im Wald sprach gespiegelt weiter vom „Bauern auf e4“)
+  in einer Sprache ein Farbwort (Weiß, Schwarz, white, black) oder einen Feldnamen (e4, Sf3) nennt.
 
 Alle anderen Duelle bleiben unverändert; die Liste der ausgenommenen mit Grund geht an S1 und S2,
 die die Texte farbneutral machen können.
@@ -67,6 +68,20 @@ def _danach(b: dict, sprache: str) -> str:
     return _knoten(pfad.read_text(encoding="utf-8"), knoten) if datei and pfad.exists() else ""
 
 
+def _textschluessel(wert: object) -> list[str]:
+    """Alle Textschlüssel unter ``erzaehlung`` (vorher, verlauf je Ausgang), beliebig tief."""
+    if isinstance(wert, str):
+        return [wert]
+    kinder = wert.values() if isinstance(wert, dict) else wert if isinstance(wert, list) else []
+    return [s for kind in kinder for s in _textschluessel(kind)]
+
+
+def _erzaehlung(b: dict, sprache: str) -> str:
+    """Die Texte vor und nach der Partie, eine Zeile je Schlüssel; leer ohne ``erzaehlung``."""
+    texte = json.loads((INHALTE / "texte" / f"{sprache}.json").read_text(encoding="utf-8"))
+    return "\n".join(texte.get(s, "") for s in _textschluessel(b.get("erzaehlung")))
+
+
 def _ohne_kommentare(text: str) -> str:
     return "\n".join(z.split("//")[0] for z in text.splitlines())
 
@@ -85,6 +100,7 @@ def pruefe(b: dict) -> str | None:
         if not knoten:
             return "kein beginnePartie im Ink"
         text = _ohne_kommentare("\n".join(knoten) + "\n" + _danach(b, sprache))
+        text += "\n" + _erzaehlung(b, sprache) + "\n"
         farbe = FARBWORT.search(text) or ENGLISCH.search(text)
         if farbe:
             zeile = text[text.rfind("\n", 0, farbe.start()) + 1 : text.find("\n", farbe.end())]

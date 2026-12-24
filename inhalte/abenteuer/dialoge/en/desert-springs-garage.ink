@@ -24,6 +24,8 @@ EXTERNAL gibKarte(kennung)
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 // Partie gegen Tomás nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Dot nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR serieDesertSpringsClubkampf = 0
+VAR zuegeDesertSpringsClubkampf = 0
 VAR ausgangDesertSpringsDotPartie = ""
 VAR siegeDesertSpringsDotPartie = 0
 VAR ausgangDesertSpringsTomasPartie = ""
@@ -216,12 +218,33 @@ The hand of someone who has felt the ground give way. #sprecher:erzaehler
 - -> END
 
 === mira_nach_niederlage ===
-I won. Again. #sprecher:mira #stimmung:laechelt
+// Trost je Versuch (24.12.2026): serieDesertSpringsClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieDesertSpringsClubkampf >= 3:
+    You're not stopping. Neither am I. #sprecher:mira #stimmung:laechelt
+- zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 15:
+    Over already? Again. #sprecher:mira #stimmung:laechelt
+- serieDesertSpringsClubkampf == 2:
+    Me again. Another one. #sprecher:mira #stimmung:laechelt
+- else:
+    I won. Again. #sprecher:mira #stimmung:laechelt
+}
 Now. #sprecher:mira #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    She sacrifices early, and you take too late. Take what she gives and don't give it back. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieDesertSpringsClubkampf >= 3:
+        {hatKarteTaktikspuernase:Take the Tactics Nose along. It shows you every check, every capture and every threat.|Every check, every capture, every threat. Go through them before you look at anything else.} #sprecher:ambrose #stimmung:nachdenklich
+        Hers too. Hers above all. #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 15:
+        That wasn't a firework, that was a match. First look at what she's sacrificing. #sprecher:ambrose #stimmung:nachdenklich
+    - serieDesertSpringsClubkampf == 2:
+        She strikes before she calculates. So you calculate. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        She sacrifices early, and you take too late. Take what she gives and don't give it back. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [“Again.”]
     ~ atmeInDieserPartie = false
@@ -254,7 +277,7 @@ Now! #sprecher:mira #stimmung:bitter
 Mira. #sprecher:tomas #stimmung:nachdenklich
 She crosses her arms. Then, reluctantly, she presses the copper cactus into your hand. #sprecher:erzaehler
 {atmeGesagt and not warumAtmeGefragt: -> warum_atme ->}
-{not abendMotelGesehen: Outside it's long since dark. Your room at the motel “The Spring” is waiting. #sprecher:erzaehler #uhr:nacht}
+{not abendMotelGesehen: Outside it's long since dark. Your room at the Spring Motel is waiting. #sprecher:erzaehler #uhr:nacht}
 -> END
 
 = warum_atme
@@ -346,14 +369,14 @@ It was right. It was right the whole time. #sprecher:ambrose #stimmung:still
 I would have won the match. If after his bishop move I had taken one breath and counted. #sprecher:ambrose #stimmung:bitter
 I believed my mistake was the courage. My mistake came afterwards. #sprecher:ambrose #stimmung:nachdenklich
 When I stopped believing in it. #sprecher:ambrose #stimmung:nachdenklich
-He starts to laugh. The laugh from the jetty, only louder. #sprecher:erzaehler #stimmung:lachtOhneSpott
+He starts to laugh. The laugh from the dock, only louder. #sprecher:erzaehler #stimmung:lachtOhneSpott
 He laughs until he's holding the sides he doesn't have. #sprecher:erzaehler #stimmung:lachtOhneSpott #pause:6
 A hundred and sixty years, and a child with cookies tells me. In passing – in a garage. #sprecher:ambrose #stimmung:lachtOhneSpott
 * [“She didn't even see you.”]
 - That makes it worse! #sprecher:ambrose #stimmung:lacht
 Mira looks over to see whether you've both gone mad, and decides it's none of her business. #sprecher:erzaehler #musik:ambrose.rein
 When it's quiet, he says one more thing. #sprecher:erzaehler
-Hale knew. That's why he said “unnecessary”, not “wrong”. #sprecher:ambrose #stimmung:nachdenklich
+Hale knew. That's why he said “unnecessary”, not “wrong.” #sprecher:ambrose #stimmung:nachdenklich
 He was always precise with words. #sprecher:ambrose #stimmung:nachdenklich
 He knew he had won a lost game because the other man lost his nerve. That wouldn't have let me sleep either. #sprecher:ambrose #stimmung:still
 -> END
@@ -402,7 +425,7 @@ An old car, a workbench, oil drums and a round club table with four chairs. Behi
 Mira only talks once it's dark. Before that, only to the board. #sprecher:tomas #stimmung:neutral #schwenk:held
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18): Tomás liegt nicht unter dem Auto.
 He stuffs the rag into his pocket. #sprecher:erzaehler
-I'm Tomás. The brother, the club and the supervision. #sprecher:tomas #stimmung:laechelt
+I'm Tomás. The brother, the club and the babysitter. #sprecher:tomas #stimmung:laechelt
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 20): Der Pokal steht auf dem Werkzeugschrank an der Wand.
 On the tool cabinet by the wall gleams a trophy. Made from a soda can, cut open, bent, held together with wire. #sprecher:erzaehler #bild:dosenpokal
 She made it herself. At six. #sprecher:tomas #stimmung:laechelt
@@ -489,7 +512,7 @@ My puzzles attack the king. Slowly, honey, like a letter. #sprecher:dot #stimmun
 === dot_okoro ===
 ~ dotOkoroErzaehlt = true
 You like old things, don't you? Your board looks like it has stories. #sprecher:dot #stimmung:laechelt
-Mr. Okoro at the antiquarian bookshop has an old bridge builder's stuff in his basement. #sprecher:dot #stimmung:nachdenklich
+Mr. Okoro at the used bookstore has an old bridge builder's stuff in his basement. #sprecher:dot #stimmung:nachdenklich
 // Plausibilität Nebenquests (11.12.2026): Dot weiß nur, was Okoro erzählt hat; die Briefe sind erst bei ihm eine Überraschung.
 Crates from the railroad, he says, never opened. Ask him. #sprecher:dot #stimmung:laechelt
 {not abschiedGesehen:
@@ -663,12 +686,12 @@ Mira's waiting for her club match. But first something else. #sprecher:dot #stim
 {
 - tageszeit == "morgen":
     {dotGetroffen:Dot|An old lady in hair curlers} is standing at the bus stop with a bundle of letters, looking down the road. #sprecher:erzaehler
-    The bus takes the post, dear. From eight I'm in the garage. #sprecher:dot #stimmung:laechelt
+    The bus takes the mail, honey. From eight I'm in the garage. #sprecher:dot #stimmung:laechelt
 - tageszeit == "tag":
     {dotGetroffen:Dot|An old lady in hair curlers} is standing at the newspaper rack in the gas station, reading the chess column without buying the paper. #sprecher:erzaehler
-    Lunch. I'll be back in the garage in a minute, dear. #sprecher:dot #stimmung:laechelt
+    Lunch. I'll be back in the garage in a minute, honey. #sprecher:dot #stimmung:laechelt
 - else:
     {dotGetroffen:Dot|An old lady in hair curlers} is standing by the motel, looking up at the evening sky. #sprecher:erzaehler
-    I don't write moves in the evening, dear. In the evening I think them. Tomorrow morning in the garage. #sprecher:dot #stimmung:laechelt
+    I don't write moves in the evening, honey. In the evening I think them. Tomorrow morning in the garage. #sprecher:dot #stimmung:laechelt
 }
 -> END

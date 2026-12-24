@@ -124,13 +124,13 @@ You read aloud, by a single light bulb, for someone who has waited a very long t
 “It took me seven years and this game to understand that it was courage. And that I have too little of it.” #sprecher:erzaehler
 “One does not play an endgame by mail. Come north.” #sprecher:erzaehler
 “We shall play the last moves at one board, face to face. I am having a room prepared.” #sprecher:erzaehler
-“I am waiting. J.” #sprecher:erzaehler
-“Hale” #sprecher:erzaehler #pause:5
+“I am waiting.” #sprecher:erzaehler
+“J. Hale” #sprecher:erzaehler #pause:5
 Ambrose has put his hand over his mouth. His shoulders shake, and you hear nothing, which is worse. #sprecher:erzaehler #bild:aus #pause:3 #geist:ambrose
 He waited. #sprecher:ambrose #stimmung:riss #musik:ambrose.hale
 He really waited. He had a room prepared. #sprecher:ambrose #stimmung:ueberrascht
 Courage. He writes that it was courage. #sprecher:ambrose #stimmung:ueberrascht
-The man who called it “remarkably unnecessary”. #sprecher:ambrose #stimmung:ueberrascht
+The man who called it “remarkably unnecessary.” #sprecher:ambrose #stimmung:ueberrascht
 * [“He was ashamed.”]
 - For seven years. And I hated him for seven years, for a single word. #sprecher:ambrose #stimmung:bitter
 We were two stubborn mules, {held}. Two stubborn mules, and between us a whole country and {umschlagGeoeffnet:a postmaster with a fever|a letter that was never sent}. #sprecher:ambrose #stimmung:lachtOhneSpott
@@ -156,7 +156,7 @@ He found the letter on his desk when it was too late, and never opened it. #spre
 ~ gibFund("halesBrief")
 Mr. Okoro sees your face and asks nothing. #sprecher:erzaehler
 Some books sit on the shelf for fifty years until someone needs them. That's no misfortune. #sprecher:okoro #stimmung:laechelt
-That's what a secondhand bookshop is. #sprecher:okoro #stimmung:laechelt
+That's what a used bookstore is. #sprecher:okoro #stimmung:laechelt
 -> END
 
 === okoro_alltag ===
@@ -208,7 +208,7 @@ Play a game. The two of you. Then I'll see who you are. #sprecher:okoro #stimmun
 -> kiste_revanche_angebot
 
 === kiste_revanche_angebot ===
-{ausgangCapitalArenaFinale == "sieg":A rematch. I've owed you one since the final.|Another one. Since the final I've wanted to know if it was luck.} #sprecher:victor #stimmung:laechelt
+{ausgangCapitalArenaFinale == "sieg":A rematch. You've owed me one since the final.|Another one. Since the final I've wanted to know if it was luck.} #sprecher:victor #stimmung:laechelt
 * [“Set them up.”]
     ~ beginnePartie("desertSprings.revanche")
     {rivale} sits down opposite you, as straight as the handwriting on the card. #sprecher:erzaehler
@@ -226,7 +226,7 @@ Play a game. The two of you. Then I'll see who you are. #sprecher:okoro #stimmun
 - ausgangDesertSpringsRevanche == "remis":
     A draw. I'm writing that down. Against you, that's a result. #sprecher:victor #stimmung:laechelt
 - else:
-    Rematch won. But you made me work for it. #sprecher:victor #stimmung:laechelt
+    {ausgangCapitalArenaFinale == "sieg":Rematch won.|It wasn't luck.} But you made me work for it. #sprecher:victor #stimmung:laechelt
 }
 Mr. Okoro has been watching from behind his counter the whole time. Now he takes off his glasses. #sprecher:erzaehler
 You play like people, not like companies. #sprecher:okoro #stimmung:laechelt
@@ -234,14 +234,18 @@ Wait here. I'll bring crate seven up. #sprecher:okoro #stimmung:laechelt
 -> kiste_keller
 
 === kiste_keller_angebot ===
-Crate seven. Mr. Okoro is bringing it up. #sprecher:victor #stimmung:ernst
--> kiste_keller
+Crate seven. The notebook is still there. #sprecher:victor #stimmung:ernst
+-> kiste_keller_wahl
 
 === kiste_keller ===
 Mr. Okoro sets the seventh crate on the counter. It is the heaviest of them all. #sprecher:erzaehler #schwenk:okoro
 On top lies a cloth-bound notebook: bridge calculations, load cases, rivets. In between, endgame studies, neat as if drawn with a ruler. #sprecher:erzaehler
 On one page there is a study with no solution. Just one sentence beneath it: “Whoever is to move, wins. For whoever comes after me.” #sprecher:erzaehler
-{rivale} slides the notebook over to you. Together? #sprecher:erzaehler
+{rivale} slides the notebook over to you. #sprecher:erzaehler
+Together? #sprecher:victor #stimmung:laechelt
+-> kiste_keller_wahl
+
+=== kiste_keller_wahl ===
 + [Solve the study]
     ~ beginneAufgaben("desertSprings.kisteSieben")
     -> END
@@ -253,7 +257,8 @@ On one page there is a study with no solution. Just one sentence beneath it: “
 // gelöst das Ende.
 === kiste_keller_danach ===
 {desertSpringsKisteSiebenBestanden: -> kiste_ende}
-{rivale} taps the board. Something's still missing. Old Hale would have seen it. #sprecher:erzaehler
+{rivale} taps the board. #sprecher:erzaehler
+Something's still missing. The old man would have seen it. #sprecher:victor #stimmung:nachdenklich
 Again. With a ruler, like him. #sprecher:victor #stimmung:ernst
 + [“One more time.”]
     ~ beginneAufgaben("desertSprings.kisteSieben")
@@ -273,7 +278,7 @@ Take it with you. A legacy belongs to whoever plays on. #sprecher:okoro #stimmun
 // Plausibilität (11.12.2026): Der Nachlass gehört {rivale}; {rv_er} gibt den Rechenschieber selbst weiter, mit Grund.
 There's something else under the notebook. {rivale} takes it out and holds it out to you. #sprecher:erzaehler
 A wooden slide rule, with a notch on the edge where a thumb held it for a hundred years. #sprecher:erzaehler
-You take it. You worked out the study with me, I only watched. #sprecher:victor #stimmung:laechelt
+You take it. You solved the study, I only watched. #sprecher:victor #stimmung:laechelt
 ~ gibFund("rechenschieber")
 I'm taking the bus back to Silicon Bay. I'll write you another card. #sprecher:victor #stimmung:laechelt
 {rivale} walks out with the notebook. #sprecher:erzaehler #gehe:victor>antiquariatAusgang>nebenbei
@@ -293,7 +298,7 @@ I'm taking the bus back to Silicon Bay. I'll write you another card. #sprecher:v
 {
 - tageszeit == "morgen":
     {okoroGetroffen:Mr. Okoro|A man with glasses and a bow tie} is standing outside the general store, counting change in his hand. #sprecher:erzaehler
-    I open the bookshop at nine. Books are early risers. I'm not. #sprecher:okoro #stimmung:laechelt
+    I open the store at nine. Books are early risers. I'm not. #sprecher:okoro #stimmung:laechelt
 - tageszeit == "tag":
     {okoroGetroffen:Mr. Okoro|A man with glasses and a bow tie} is standing at the old station, looking along the tracks. #sprecher:erzaehler
     Lunch. At one I'm back in the shop. #sprecher:okoro #stimmung:laechelt

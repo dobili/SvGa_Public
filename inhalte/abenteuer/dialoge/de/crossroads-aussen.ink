@@ -89,7 +89,7 @@ Hast du den Springer? #sprecher:tamsin #stimmung:neutral
 Du hast mir ein Foto geschickt. Von einem Pokal aus einer Dose. #sprecher:slick #stimmung:laechelt
 In einer Garage in der Wüste. #sprecher:slick #stimmung:laechelt
 Ich hab es an die Brücke gehängt. Unter den Bogen, wo der Stein liegt. #sprecher:slick #stimmung:laechelt
-Ich hab seit März wieder angefangen. Mit den Dosen. #sprecher:slick #stimmung:laechelt
+Ich hab im März wieder angefangen. Mit den Dosen. #sprecher:slick #stimmung:laechelt
 Meine sind schief. Tamsin hat einen gekriegt – Bester Verlierer. #sprecher:slick #stimmung:laechelt
 Ich hab nur einmal verloren! #sprecher:tamsin #stimmung:bitter
 Deshalb ja. Den Springer nehm ich wieder mit, wenn's recht ist. #sprecher:slick #stimmung:lacht
@@ -116,7 +116,7 @@ Du. Noch mal. #sprecher:mira #stimmung:ernst
 Jetzt. #sprecher:mira #stimmung:ernst
 * [„Nach dem Essen.“]
 - {atmeGesagt:Ich hab geübt. Atmen. Es ist langweilig. Aber es hilft.|Ich hab geübt. Jeden Tag im Canyon. Ich bin schneller geworden.} #sprecher:mira #stimmung:laechelt
-Sie zieht an vier Brettern hintereinander, ohne hinzusehen. #sprecher:erzaehler #musik:crossroads
+Sie zieht an allen drei Brettern hintereinander, ohne hinzusehen. #sprecher:erzaehler #musik:crossroads
 -> END
 
 // ---------------------------------------------------------------- Big Joe

@@ -116,14 +116,14 @@ You. Again. #sprecher:mira #stimmung:ernst
 Now. #sprecher:mira #stimmung:ernst
 * [“After we eat.”]
 - {atmeGesagt:I practiced. Breathing. It's boring. But it helps.|I practiced. Every day in the canyon. I got faster.} #sprecher:mira #stimmung:laechelt
-She moves on four boards in a row without looking. #sprecher:erzaehler #musik:crossroads
+She moves on all three boards in a row without looking. #sprecher:erzaehler #musik:crossroads
 -> END
 
 // ---------------------------------------------------------------- Big Joe
 
 === big_joe ===
 {bigJoeCrossroadsGetroffen:
-    {~Borrowed is a big word, buddy.|Twelve guys, one space heater. A club doesn't need more.|The trophy's on the workbench now. Laurie said it should stand where people can see it.} #sprecher:bigJoe #stimmung:lacht
+    {~Borrowed is a big word, pal.|Twelve guys, one space heater. A club doesn't need more.|The trophy's on the workbench now. Laurie said it should stand where people can see it.} #sprecher:bigJoe #stimmung:lacht
     -> END
 }
 // Kapitel 53 (Roman): Big Joe hebt {held} hoch; der Club spielt jetzt in seiner Garage.
@@ -138,7 +138,7 @@ I borrowed the bus. Borrowed is a big word. #sprecher:bigJoe #stimmung:lacht
 * [“Where do you play now?”]
 - For a moment his face turns serious. #sprecher:erzaehler
 In my garage. Twelve guys, one space heater. #sprecher:bigJoe #stimmung:nachdenklich
-The tables in the canteen light up, I heard. Nobody goes. #sprecher:bigJoe #stimmung:nachdenklich
+The tables in the cafeteria light up, I heard. Nobody goes. #sprecher:bigJoe #stimmung:nachdenklich
 The steel board's on the workbench. And next to it, the trophy from two thousand one. #sprecher:bigJoe #stimmung:laechelt
 Your mother said it should stand where people can see it. #sprecher:bigJoe #stimmung:laechelt
 In the bus, Hank and Priya are still asleep, heads against the window. Hank snores, which for him is a speech. #sprecher:erzaehler
@@ -190,7 +190,7 @@ He's frighteningly good at it. #sprecher:coachDelgado #stimmung:lacht
 
 === wegweiser ===
 A signpost with signs in every direction: Maple Falls, Cedar Creek, Riverton, Ironwood, Silicon Bay, Port Delacroix, Desert Springs, Summit City. #sprecher:erzaehler
-At the very top, freshly screwed on: “Capital Arena – State Championship”. #sprecher:erzaehler
+At the very top, freshly screwed on: “Capital Arena – State Championship.” #sprecher:erzaehler
 {novaBitteGehoert:
     {not abschiedGesehen:
         Eight towns. And in each one I learned something, or unlearned it. #sprecher:ambrose #stimmung:friedlich
@@ -203,7 +203,7 @@ The road leads back across the prairie, toward the geysers and the mountains. #s
 -> END
 
 === weg_pinewood ===
-A hiking trail leads west into the woods. A sign: “Long-Distance Trail – Pinewood Camp”. #sprecher:erzaehler
+A hiking trail leads west into the woods. A sign: “Long-Distance Trail – Pinewood Camp.” #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Viehgatter (Sperre S13, Q4)

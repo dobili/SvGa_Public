@@ -1,9 +1,8 @@
 """Sichtbarkeit im Gespräch: Wer spricht oder handelt, steht im Bild; wer dich berührt, steht bei dir.
 
 Warum: Befunde des Autors (28.11.2026): „Nach dem Sieg gegen den Coach kommt der Dialog, dass Juno
-einen umarmt, sie ist aber nicht einmal im Bild.“ und „Victoria etc. sind nicht im Bild, wenn gesagt
-wird, dass sie hereinkommen und jedem die Hand geben.“ Die Prüfung anwesenheit.py fragt nur, ob eine
-Figur auf der Karte steht, nicht, ob sie im Ausschnitt der Kamera steht oder dem Helden nahe ist.
+einen umarmt, sie ist aber nicht einmal im Bild.“ Die Prüfung anwesenheit.py fragt nur, ob eine
+Figur auf der Karte steht, nicht, ob sie im Bild oder dem Helden nahe ist.
 
 Was sie tut: Jeder Dialog wird von seinem Einstieg aus durchlaufen (Figur, Auslöser, Eingang einer
 Karte; sichtbarkeit_karte.py), Zeile für Zeile entlang des Ink-Flusses (inkfluss.py, Breitensuche:
@@ -14,23 +13,19 @@ wo die Figuren stehen (Felder aller Kartenfassungen; ``#gehe:FIGUR>held`` stellt
 ``#schwenk:held``). Den Ausschnitt rechnet sichtbarkeit_kamera.py wie die App. Wer handelt: der
 Sprecher (``#sprecher``), in Erzählzeilen die Figur, deren Name am Satzanfang steht, oder bei
 „Er“, „Sie“, „Der Mann“ … die zuletzt genannte. Begleiter (sie folgen dem Helden), Ambrose, Held
-und Erzähler sind ausgenommen, Erinnerungen ebenso. Seit 23.12.2026 zählt in Erzählzeilen auch, wer
-in einem späteren Satz oder in einer Aufzählung am Satzanfang steht (sichtbarkeit_namen.py: „… alle
-gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer“, Pavillon Riverton). Befunde:
+und Erzähler sind ausgenommen, Erinnerungen ebenso. In Erzählzeilen
+zählt auch, wer in einem späteren Satz am Anfang steht (sichtbarkeit_namen.py). Befunde:
 
-- **ausser_sicht** (Hochformat 390 × 844, maßgeblich) und **ausser_sicht_quer** (844 × 390, seit
-  4.12.2026 ebenfalls im Dauertest): Die Figur spricht oder handelt, steht aber in keiner möglichen
-  Lage im Ausschnitt.
-- **teils_ausser_sicht** (Erzählzeilen, hoch): nicht aus jeder Lage des Helden zu sehen
-  (sichtbarkeit_anteil.py, Hütte in Summit City).
+- **ausser_sicht** (hoch, 390 × 844) und **ausser_sicht_quer** (844 × 390): Die Figur spricht oder
+  handelt, steht aber in keiner möglichen Lage im Ausschnitt.
+- **teils_ausser_sicht** (Erzählzeilen, hoch): nicht aus jeder Lage zu sehen (sichtbarkeit_anteil.py).
 - **naehe**: Eine Erzählzeile beschreibt Körperkontakt oder Nähe (umarmt, gibt die Hand, klopft auf
   die Schulter, flüstert, steckt dir … an, reicht dir, zeigt dir …), und die Figur steht mehr als
   NAEHE_FELDER Felder vom Helden entfernt.
 - **zuruf**: Der Held spricht jemanden aus der Ferne an (sichtbarkeit_zuruf.py, 23.12.2026).
-Die übrigen Funde gelten in jeder möglichen Lage (Fassungen, Felder des Helden). Die Prüfung kennt keine
-Tagesabläufe (die Geschichte geht vor) und keine Variablenwerte. Jeder Fund ist behoben oder steht mit
-Grund in ``sichtbarkeit_geprueft`` (GEPRUEFT passt, GEMELDET wartet). Dauertest:
-pipeline/tests/test_abenteuer_sichtbarkeit.py („0 offen“).
+- **fahrzeug**: Ein haltender Bus steht davor (sichtbarkeit_fahrzeug.py, 24.12.2026).
+Die übrigen Funde gelten in jeder Lage. Tagesabläufe (die Geschichte geht vor) und Variablenwerte kennt
+die Prüfung nicht. Ausnahmen mit Grund in ``sichtbarkeit_geprueft``; Dauertest „0 offen“.
 
 Aufruf: ``python -m pipeline.abenteuer.sichtbarkeit [--alle] [--bericht DATEI]``.
 Abhängigkeiten: sichtbarkeit_karte.py, sichtbarkeit_kamera.py, anwesenheit.py, inkfluss.py.
@@ -42,6 +37,7 @@ from collections import deque
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
+from pipeline.abenteuer import sichtbarkeit_fahrzeug as fahrzeug
 from pipeline.abenteuer import sichtbarkeit_kamera as kamera
 from pipeline.abenteuer.anwesenheit import BEGLEITUNG, OHNE_PLATZ, SPRECHER_ALS_FIGUR, lade_welt
 from pipeline.abenteuer.begleitende import nach_akt1
@@ -82,6 +78,7 @@ class Stand:
     letzte: str | None = None
     # Nur für die Zeile selbst: Punkt, bei dem die begleitende Kamera ankommt (begleitkamera.ts).
     begleitet: tuple[float, float] | None = None
+    hinter: frozenset[Feld] = frozenset()  # Felder hinter einem haltenden Fahrzeug
 
 
 @dataclass
@@ -112,6 +109,8 @@ class Fund:
         """Abhilfe für den Bericht."""
         if self.pruefung == "naehe":
             return f"#gehe:{objekt}>held in dieser Zeile (die Figur kommt her)"
+        if self.pruefung == "fahrzeug":
+            return "#fahrzeug:…>ankunft erst nach dieser Zeile, oder die Figur steht neben dem Halt"
         return f"#schwenk:{objekt} in dieser Zeile (bis #schwenk:held), #gehe:{objekt}>held, näher stellen"
 
 
@@ -228,7 +227,7 @@ def _handelnde(lauf: Lauf, stand: Stand, text: str, sprecher: str) -> str | None
 
 
 def _pruefe(lauf: Lauf, stand: Stand, zeile, datei: str, text: str, sprecher: str) -> None:
-    """Befunde einer Zeile (außer Sicht hoch und quer, Nähe) für jede sprechende oder handelnde Figur."""
+    """Befunde einer Zeile (außer Sicht, Fahrzeug, Nähe) für jede sprechende oder handelnde Figur."""
     wer = _handelnde(lauf, stand, text, sprecher)
     weitere = satzanfaenge(lesetext(text), lauf.namen) if sprecher == "erzaehler" else []
     for einer in dict.fromkeys([wer, *weitere]):
@@ -255,6 +254,8 @@ def _pruefe_figur(lauf: Lauf, stand: Stand, zeile, datei: str, text: str, sprech
             lauf.funde.append((fund(pruefung), objekt))
         elif gut < alle and sprecher == "erzaehler" and format_ == "hoch":
             lauf.funde.append((fund("teils_ausser_sicht"), objekt))
+    if fahrzeug.verdeckt(felder, stand.hinter) and not set(objekte) & fahrzeug.einsteigende(zeile.text):
+        lauf.funde.append((fund("fahrzeug"), objekt))
     # Berührung (23.12.2026, Miss Odiles Nadel): aus jeder Lage des Helden, nicht nur aus der nächsten.
     kommt_her = any(f"{o}>held" in zeile.text for o in objekte)
     weit = 0 if kommt_her else weitester_abstand(stand.held, felder)
@@ -338,7 +339,7 @@ def _schritt(lauf: Lauf, stand: Stand, zeile, datei: str) -> Stand:
     wer = _handelnde(lauf, stand, text, sprecher)
     if wer and wer not in ("held", "erzaehler"):
         stand = replace(stand, letzte=wer)
-    return stand
+    return replace(stand, hinter=fahrzeug.nach_zeile(lauf.karte.kennung, marken, stand.hinter))
 
 
 def funde(daten: Path = DATEN) -> list[tuple[Fund, str]]:

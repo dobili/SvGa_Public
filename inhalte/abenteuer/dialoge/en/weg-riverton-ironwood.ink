@@ -98,7 +98,7 @@ Nobody asked him. He's probably talking about himself too. #sprecher:erzaehler
     -> END
 }
 ~ noorGetroffen = true
-A young woman stands on a ladder against a long wall. Her bucket says “Noor”. #sprecher:erzaehler #geraeusch:spruehdose
+A young woman stands on a ladder against a long wall. Her bucket says “Noor.” #sprecher:erzaehler #geraeusch:spruehdose
 Black outlines are growing on the wall. A rook, half a knight. #sprecher:erzaehler
 Don't stand around. It's nothing yet. #sprecher:noor #stimmung:nachdenklich
 * [“What's it going to be?”]
@@ -228,7 +228,7 @@ I learned that late. Then I was dead. #sprecher:ambrose #stimmung:alt
 // ---------------------------------------------------------------- Kanalweg: Ansehen (Runde 6)
 
 === meilenstein ===
-A milestone of red sandstone, half sunk in the {wetter == "schnee":snow|grass}: “Mile 0”. From here on, the canal counts. #sprecher:erzaehler #schwenk:wr12Meilenstein
+A milestone of red sandstone, half sunk in the {wetter == "schnee":snow|grass}: “Mile 0.” From here on, the canal counts. #sprecher:erzaehler #schwenk:wr12Meilenstein
 -> END
 
 === rast_kanal ===
@@ -314,11 +314,11 @@ He taps the glass with his chalk: “Barge?” #sprecher:erzaehler
 {ausgangWegRivertonIronwoodFensterpartie == "" or ausgangWegRivertonIronwoodFensterpartie == "abgebrochen": -> waerterhaus_fenster}
 {
 - ausgangWegRivertonIronwoodFensterpartie == "sieg":
-    After twelve moves, the pawn on c5 falls. Eli stares at the gap for a while. Then he writes: “Grandpa never managed that.” #sprecher:erzaehler
+    After twelve moves, White is better. Eli stares at the glass for a while. Then he writes: “No skipper ever managed that.” #sprecher:erzaehler
 - ausgangWegRivertonIronwoodFensterpartie == "remis":
-    After twelve moves, both pawns are still standing, but nobody gets any further. Eli writes: “Draw. As always.” #sprecher:erzaehler
+    After twelve moves, neither side is better. Eli writes: “Draw. As always.” #sprecher:erzaehler
 - else:
-    After twelve moves, the two pawns stand firmer than before. Eli writes: “Grandpa says they hold.” He draws a check mark after it. #sprecher:erzaehler
+    After twelve moves, Black is better. Eli writes: “Grandpa says the position holds.” He draws a check mark after it. #sprecher:erzaehler
 }
 -> waerterhaus_tuer
 
@@ -396,7 +396,7 @@ On the far side of the canal, opposite the bridge, a knight is drawn in chalk on
 }
 Rd8. The king is stuck behind his own pawns: back-rank mate. #sprecher:erzaehler
 The password is “Rd8”. #sprecher:erzaehler
-At the very bottom a small arrow, and next to it: “Rest stop”. #sprecher:erzaehler
+At the very bottom a small arrow, and next to it: “Rest stop.” #sprecher:erzaehler
 ~ gibFund("kreide1")
 ~ kreideTreffpunkte = kreideTreffpunkte + 1
 -> END
@@ -511,7 +511,7 @@ A little tin finch hangs at the foot of the bridge. Beneath it, in the gap betwe
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dale_unterwegs ===
-{hierKarte == "wegRivertonIronwood.scheune": Mr. Dale stands in the barn by the hay bales, chewing a blade of grass.|{ablauf == "nacht": Mr. Dale sits under the streetlamp at the bus stop, chewing a blade of grass, as if waiting for a bus that no longer comes.|Mr. Dale sits on a bench under a poplar by the canal, chewing a blade of grass.}} #sprecher:erzaehler
+{hierKarte == "wegRivertonIronwood.scheune": Mr. Dale stands in the barn by the straw bales, chewing a blade of grass.|{ablauf == "nacht": Mr. Dale sits under the streetlamp at the bus stop, chewing a blade of grass, as if waiting for a bus that no longer comes.|Mr. Dale sits on a bench under a poplar by the canal, chewing a blade of grass.}} #sprecher:erzaehler
 {wetter == "schnee":The patch is sleeping under the snow. In spring it grows again, even when I'm not looking.|The patch grows even when I'm not looking. So they say.} #sprecher:dale #stimmung:nachdenklich
 -> END
 

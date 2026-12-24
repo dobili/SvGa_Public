@@ -19,6 +19,7 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 
 // Plausibilität Nebenquests (11.12.2026): Ray sitzt abends und nachts am Geysir (Tagesablauf); der Sturm kommt einmal.
+VAR arenaGesehen = false
 VAR sturmErlebt = false
 VAR tageszeit = "tag"
 VAR held = "Du"
@@ -249,7 +250,7 @@ Sie gehen nicht weg. #sprecher:erzaehler
 + [Warten]
     ~ bisonsGewartet = true
     Du wartest. Niemand hupt. #sprecher:erzaehler #geraeusch:praerie
-    Juno malt einen Bison ins Tagebuch, mit Glitzer. #sprecher:erzaehler
+    {not arenaGesehen and not abschiedGesehen:Juno malt einen Bison ins Tagebuch, mit Glitzer. #sprecher:erzaehler}
     Nach vierzig Minuten trotten die Bisons zur Seite. #sprecher:erzaehler
     {not abschiedGesehen:
         Geduld. Die schwerste Figur auf jedem Brett. #sprecher:ambrose #stimmung:nachdenklich
@@ -431,7 +432,7 @@ Der nächste Ausbruch kommt bestimmt. Dann versuchen wir es noch einmal. #sprech
     {bellVorgestellt:Bell|Eine Rangerin mit breitem Hut} steht am Rand der Prärie im Gras und isst ein Brot, die Uhr in der anderen Hand. #sprecher:erzaehler
     Mittag. Hier draußen ist es still, kein Geysir zischt. Um eins wieder bei den Becken. #sprecher:bell #stimmung:froh
 - else:
-    {bellVorgestellt:Bell|Eine Rangerin mit breitem Hut} steht am Fährhaus aus Holz und trägt etwas in ein Heft ein. #sprecher:erzaehler
+    {bellVorgestellt:Bell|Eine Rangerin mit breitem Hut} steht am Rangerhäuschen und trägt etwas in ein Heft ein. #sprecher:erzaehler
     Ausbrüche aufschreiben, jeden Tag. Tagsüber bin ich bei den großen Becken. #sprecher:bell #stimmung:froh
 }
 -> END

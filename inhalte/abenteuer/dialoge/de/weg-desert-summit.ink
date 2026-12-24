@@ -278,7 +278,7 @@ Ganz unten ein kleiner Pfeil, daneben: „Holzfäller“. #sprecher:erzaehler
 ~ gibFund("kreide3")
 {ambroseSprichtWieder:
     {not abschiedGesehen:
-        Kein Dach, kein Tresen, und doch ein Club. Das gefällt mir. #sprecher:ambrose #stimmung:laechelt
+        Ein Zeichen an der Wand, dreimal klopfen, und schon ist es ein Club. Das gefällt mir. #sprecher:ambrose #stimmung:laechelt
         Früher haben wir in Kaffeehäusern gespielt. #sprecher:ambrose #stimmung:laechelt
     }
 }
@@ -494,7 +494,7 @@ Der bringen wir unsere Protokolle. #sprecher:imani #stimmung:nachdenklich
     Um acht geht die Tür auf. Vorher gehört der Kaffee mir. #sprecher:earl #stimmung:laechelt
 - tageszeit == "tag":
     Earl steht im Gastraum bei den Hockern und isst im Stehen ein Sandwich. #sprecher:erzaehler
-    Mittag. Die Könige draußen warten. #sprecher:earl #stimmung:laechelt
+    Mittag. Die Könige können warten. #sprecher:earl #stimmung:laechelt
 - else:
     Earl sitzt auf der Gartenbank vor dem Diner, die Kappe tief im Gesicht, den Kaffeebecher zwischen den Händen. #sprecher:erzaehler
     Pause. Die Könige da drinnen schieben sich auch ohne mich. #sprecher:earl #stimmung:laechelt
@@ -519,10 +519,10 @@ Der bringen wir unsere Protokolle. #sprecher:imani #stimmung:nachdenklich
 === ruth_keene_unterwegs ===
 {
 - tageszeit == "morgen" or tageszeit == "tag":
-    {ruthGetroffen:Ruth Keene|Eine Fernfahrerin mit Funkgerät am Gürtel} steht im Gastraum an der Theke und trinkt Earls Kaffee. #sprecher:erzaehler
+    {ruthGetroffen:Mama Bear|Eine Fernfahrerin mit Funkgerät am Gürtel} steht im Gastraum an der Theke und trinkt Earls Kaffee. #sprecher:erzaehler
     Mama Bear macht Pause. Danach wieder hinten am Funk. #sprecher:ruthKeene #stimmung:lacht
 - else:
-    {ruthGetroffen:Ruth Keene|Eine Fernfahrerin mit Funkgerät am Gürtel} sitzt auf der Gartenbank vor dem Diner und hört dem Rauschen im Funkgerät zu. #sprecher:erzaehler
+    {ruthGetroffen:Mama Bear|Eine Fernfahrerin mit Funkgerät am Gürtel} sitzt auf der Gartenbank vor dem Diner und hört dem Rauschen im Funkgerät zu. #sprecher:erzaehler
     Feierabend am Funk. Mama Bear, Ende. #sprecher:ruthKeene #stimmung:lacht
 }
 -> END

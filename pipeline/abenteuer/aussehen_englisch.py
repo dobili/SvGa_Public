@@ -43,7 +43,7 @@ MERKMALE_ENGLISCH = {
     "kleid": r"(?:a|the|her|his) (?:\w+ )?dress",
     "rock": r"(?:[Ss]kirt|[Ff]rock coat)",
     "latzhose": r"(?:[Oo]veralls|[Dd]ungarees)",
-    "hose": r"(?:[Pp]ants|[Tt]rousers|[Jj]eans)",
+    "hose": r"(?:[Pp]ants|[Tt]rousers|[Jj]eans)(?! pockets?)",
     "laufkleidung": r"[Rr]unning (?:gear|clothes)",
     "oelzeug": r"(?:[Oo]ilskins?|[Rr]ain gear)",
     "krawatte": r"(?:[Nn]ecktie|(?<!be )(?:his|her) (?:\w+ )?(?<!bow )tie)",

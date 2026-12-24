@@ -61,7 +61,7 @@ All nine! … Well, eight. #sprecher:henrik #stimmung:laechelt
 ~ kegelKerbeGefunden = true
 At the end of the lane stands a pin with a deep notch. #sprecher:erzaehler
 Henrik calls over from the bar. #sprecher:erzaehler #schwenk:henrik
-Back in 1979 I knocked down all nine with that one. The notch is from the celebrating. #sprecher:henrik #stimmung:laechelt
+Back in 1979 I knocked down all nine, and that one fell last. The notch is from the celebrating. #sprecher:henrik #stimmung:laechelt
 ~ gibFund("kegelKerbe")
 -> END
 
@@ -74,7 +74,7 @@ A photo of the lock during a flood: only the cranks still poke out of the water,
 -> END
 
 === kegelkoenig ===
-The board reads “Bowling King of the Month”. Beneath it, not wiped off in over thirty years: Henrik. #sprecher:erzaehler
+The board reads “Bowling King of the Month.” Beneath it, not wiped off in over thirty years: Henrik. #sprecher:erzaehler
 {not abschiedGesehen:
     Some thrones simply stay occupied. #sprecher:ambrose #stimmung:laechelt
 }

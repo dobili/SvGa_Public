@@ -252,8 +252,8 @@
       "partie": "Mamas Finale der Jugendmeisterschaft 2001, Zug 33 (Turm nach c3, Springer weg, Spieß)",
       "konzept": "Spieß",
       "konzeptEn": "Skewer",
-      "fen": "4r1kb/1pq2p1p/p5p1/4n3/3Q4/3B4/PP3PPP/2R2RK1 w - - 0 33",
-      "zuege": ["Rc3", "Ng4"],
+      "fen": "3qr1kb/5p2/p5p1/3Pn2p/3Q4/P6P/4BPP1/2R2R1K w - - 0 33",
+      "zuege": ["Rc3", "Nd7"],
       "bilder": [
         {
           "nach": 0,
@@ -271,7 +271,7 @@
           "pfeile": [
             {
               "von": "e5",
-              "nach": "g4",
+              "nach": "d7",
               "farbe": "gold"
             }
           ],

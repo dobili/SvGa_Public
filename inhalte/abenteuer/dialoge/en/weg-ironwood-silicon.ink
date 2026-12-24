@@ -300,7 +300,7 @@ White already has the queen out, and the chat is voting on my move. #sprecher:ki
     I switched sponsors, too. It's cookies now. #sprecher:kiki #stimmung:lacht
 - else:
     The chat cheers. Then the picture on the laptop freezes. #sprecher:erzaehler
-    On the radio mast next to the bridge a red light blinks: “Test Field Signal”. #sprecher:erzaehler
+    On the radio mast next to the bridge a red light blinks: “Test Field Signal.” #sprecher:erzaehler
     It's like this every time they run tests. Perfect Move sponsors me. #sprecher:kiki #stimmung:still
     I'd rather not ask what they're testing. #sprecher:kiki #stimmung:still
     {(not abschiedGesehen and not ambroseSchweigt()):
@@ -312,7 +312,7 @@ Here, a photo of the ring light, signed. The chat liked you. #sprecher:kiki #sti
 -> END
 
 === stream_danach ===
-{~The chat keeps asking about you. I tell them you're traveling.|The signal still keeps dropping. I've almost gotten used to it.|{abschiedGesehen:I streamed your final. The chat has never gone that long without typing.|Will you play at a big tournament someday? Then maybe I'll be in the audience.}} #sprecher:kiki #stimmung:laechelt
+{~The chat keeps asking about you. I tell them you're traveling.|{aussageGesehen:The signal is holding. I hardly dare say it out loud.|The signal still keeps dropping. I've almost gotten used to it.}|{abschiedGesehen:I streamed your final. The chat has never gone that long without typing.|Will you play at a big tournament someday? Then maybe I'll be in the audience.}} #sprecher:kiki #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Sammelstellen an der Raststätte
@@ -324,7 +324,7 @@ Here, a photo of the ring light, signed. The chat liked you. #sprecher:kiki #sti
 }
 On the wall of the container behind the rest stop, a knight is drawn in chalk. #sprecher:erzaehler
 Underneath, very small: “K2. If you know the word, you're in.” #sprecher:erzaehler
-At the very bottom a small arrow, and next to it: “Diner”. #sprecher:erzaehler
+At the very bottom a small arrow, and next to it: “Diner.” #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):
     A club without a house. The best clubs I knew had nothing but a table and a stove. #sprecher:ambrose #stimmung:laechelt
 }
@@ -440,7 +440,7 @@ Three data points from the same person. The program doesn't want more than that 
 
 === testteam_bruecke_durch ===
 From move five on, that was my line. I came up with it myself, in the fall. It doesn't hold up to much, but it's mine. #sprecher:imani #stimmung:nachdenklich
-She turns the tablet around. There's her sequence of moves under “ZERO, Variation 31”. #sprecher:erzaehler
+She turns the tablet around. There's her sequence of moves under “ZERO, Variation 31.” #sprecher:erzaehler
 Without her name. #sprecher:erzaehler
 -> testteam_bruecke_offen
 
@@ -461,7 +461,7 @@ That's all it says. Benji unzips his jacket. #sprecher:erzaehler
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).
 === stream_rueckmeldung ===
 {wegIronwoodSiliconStreamBestanden: -> ereignis_stream}
-And … the chat is typing “F”. A trap got you. #sprecher:kiki #stimmung:lacht
+And … the chat is typing “F.” A trap got you. #sprecher:kiki #stimmung:lacht
 Warm up again, then we'll go live. I'm here till my battery dies. #sprecher:kiki #stimmung:laechelt
 -> END
 
@@ -490,7 +490,7 @@ Stream's off. The chat's asleep. Almost. #sprecher:kiki #stimmung:lacht
     {kowalczykGetroffen:Kowalczyk|A trucker with arms like Big Joe} is standing at a table in the service building, eating a sausage out of her hand. #sprecher:erzaehler
     Lunch. Then I drive on. Or not. #sprecher:kowalczyk #stimmung:laechelt
 - else:
-    {kowalczykGetroffen:Kowalczyk|A trucker with arms like Big Joe} is standing by the tyres in the wash bay, giving one a testing kick. #sprecher:erzaehler
-    Evenings I check the tyres. Nine hours to the coast, I don't want surprises. #sprecher:kowalczyk #stimmung:neutral
+    {kowalczykGetroffen:Kowalczyk|A trucker with arms like Big Joe} is standing by the tires in the wash bay, giving one a testing kick. #sprecher:erzaehler
+    Evenings I check the tires. Nine hours to the coast, I don't want surprises. #sprecher:kowalczyk #stimmung:neutral
 }
 -> END

@@ -415,6 +415,11 @@
     {
       "name": "mo",
       "feld": [18, 10]
+    },
+    {
+      "name": "victorKreide",
+      "feld": [19, 12],
+      "sitzt": "links"
     }
   ],
   "belebung": [
@@ -426,7 +431,7 @@
         "von": "16,12",
         "bis": "16,12",
         "tun": "sitzt mit Kapuze am Klapptisch und spielt Blitz",
-        "wann": "abend",
+        "wann": "abendnacht",
         "sagt": "statist.capitalArena.ubahnhof.zuschauer",
         "sitzt": "rechts"
       }
@@ -439,7 +444,7 @@
         "von": "25,14",
         "bis": "25,14",
         "tun": "stellt die Schachuhren auf drei Minuten",
-        "wann": "abend",
+        "wann": "abendnacht",
         "sagt": "statist.capitalArena.ubahnhof.uhrwart"
       }
     },
@@ -461,7 +466,7 @@
         "von": "9,12",
         "bis": "9,12",
         "tun": "sitzt am Klapptisch und spielt Blitz",
-        "wann": "abend",
+        "wann": "abendnacht",
         "bild": "statist-09",
         "blick": "rechts",
         "sitzt": "rechts"
@@ -475,7 +480,7 @@
         "von": "23,12",
         "bis": "23,12",
         "tun": "sitzt am Klapptisch und spielt Blitz",
-        "wann": "abend",
+        "wann": "abendnacht",
         "bild": "statist-12",
         "blick": "rechts",
         "sitzt": "rechts"

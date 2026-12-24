@@ -178,7 +178,7 @@ On foot, along the canal, it takes longer. #sprecher:erzaehler
 === bus_silicon_bay ===
 {
 - not einladungGesehen:
-    A long-distance bus stops at the highway: “Silicon Bay”. What would you want there? #sprecher:erzaehler
+    A long-distance bus stops at the highway: “Silicon Bay.” What would you want there? #sprecher:erzaehler
     -> END
 - not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
@@ -203,7 +203,7 @@ Otherwise I'd come along. Juno, you keep an eye out. #sprecher:mutter #stimmung:
 I always keep an eye out. #sprecher:juno #stimmung:laechelt
 You lose your hat when you're wearing it. #sprecher:mutter #stimmung:lacht
 But I notice. #sprecher:juno #stimmung:laechelt
-Mom pulls you close, short and tight. Since her game at the steel board she does that more often. #sprecher:erzaehler
+Mom pulls you close, quick and tight. Since her game at the steel board she does that more often. #sprecher:erzaehler
 Take a good look at everything. And don't believe everything that glitters. #sprecher:mutter #stimmung:nachdenklich
 I once played a tournament in one of those glass boxes. You freeze in there, and you don't know why. #sprecher:mutter #stimmung:denktNach
 Juno presses a small wooden box with stickers into your hand. On the lid, in pink letters: “Club Journal, Field Office.” #sprecher:erzaehler #bild:reisebrett
@@ -225,7 +225,7 @@ The bus is here. Mom makes room for you. #sprecher:erzaehler #fahrzeug:fernbus>a
     - else:
         You get on. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held
     }
-    At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
+    On the coast there's nothing but sand and palm trees. The bus stops at a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
     ~ reise("wegIronwoodSilicon.raststaette", "start")
     -> END
 * [Not yet]
@@ -234,8 +234,8 @@ The bus is here. Mom makes room for you. #sprecher:erzaehler #fahrzeug:fernbus>a
 === bus_silicon_bay_einsteigen ===
 * [Get on]
     Juno and you get on; Mom waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno #schwenk:mamaBus
-    The bus pulls away, south along the highway. The snow falls behind you. #sprecher:erzaehler #szenenbild:fernbusWinter
-    At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
+    The bus pulls away, south along the highway. You leave the snow behind. #sprecher:erzaehler #szenenbild:fernbusWinter
+    On the coast there's nothing but sand and palm trees. The bus stops at a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
     // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.
     “Last stop,” the driver calls. “Into the city you go on foot, west along the road to the glass bridge.” #sprecher:erzaehler
     ~ reise("wegIronwoodSilicon.raststaette", "start")
@@ -340,7 +340,7 @@ What you buy here holds. #sprecher:edna #stimmung:stolz
     In the window there's a bike for anyone who doesn't have one. And lanterns for dark corners. #sprecher:edna #stimmung:neutral
 }
 // Plausibility act 2 (11.12.2026): reason for the wooden rook in the locker (ironwood-umkleide.schliessfach).
-One of the early shift left something made of wood in his locker in the changing room. Wanted to come back with a lantern. Never did. #sprecher:edna #stimmung:nachdenklich
+One of the early shift left something made of wood in his locker in the locker room. Wanted to come back with a lantern. Never did. #sprecher:edna #stimmung:nachdenklich
 -> edna_laden
 
 === edna_laden ===
@@ -398,14 +398,14 @@ Mom has driven you here. {mamaSpielt:She went straight inside, to Big Joe.|She i
 There are more people behind the gate than at a shift change. #sprecher:erzaehler #stelle:victor>66,23
 Nobody talks loudly. #sprecher:erzaehler #stelle:grahamHale>66,21
 A new sign hangs on the factory gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:schild_werkstor
-Underneath, smaller: “In the premises of the former works canteen.” #sprecher:erzaehler #bild:aus
+Underneath, smaller: “In the premises of the former works cafeteria.” #sprecher:erzaehler #bild:aus
 The club stays, of course. At the new tables, at the same times, free of charge. #sprecher:grahamHale #stimmung:laechelt #klang:konzern
 With a coach who never gets tired. #sprecher:grahamHale #stimmung:laechelt
 He believes it. That's the terrible part. #sprecher:erzaehler
 He really thinks it's a gift. #sprecher:erzaehler
 Big Joe comes out. He's carrying a cardboard box in front of his belly, the trophies sticking out the top and clinking with every step. #sprecher:erzaehler #geraeusch:pokale #gehe:bigJoeKauf>65,21
 He doesn't look at Graham Hale. Behind him, Hank and Priya carry the steel board, the two of them together. #sprecher:erzaehler #gehe:hankKauf>64,20;priyaKauf>66,20
-{rivale} stands beside Graham Hale, all in white, hands in jacket pockets, and watches Big Joe go: the big hands holding the box as if it were made of glass. #sprecher:erzaehler
+{rivale} stands beside Graham Hale, all in white, {rv_sein} hands in {rv_sein} jacket pockets, and watches Big Joe go: the big hands holding the box as if it were made of glass. #sprecher:erzaehler
 Father. Maybe … #sprecher:victor #stimmung:nachdenklich #pause
 Graham Hale turns around. Friendly – questioning. #sprecher:erzaehler
 Nothing. #sprecher:victor #stimmung:bitter
@@ -418,7 +418,7 @@ It starts to snow. The first flakes of the year settle on the sign and on the ro
 
 === studientage_einladung ===
 Before anyone says anything, Juno's phone buzzes. #sprecher:erzaehler
-Mrs. Okafor! Study days at the library, the whole autumn break. Ivy and Jonah are coming too. #sprecher:juno #stimmung:froh
+Mrs. Okafor! Study days at the library, the whole fall break. Ivy and Jonah are coming too. #sprecher:juno #stimmung:froh
 Anyone who wants can sleep in the reading room. Between the endgame books. #sprecher:juno #stimmung:froh
 * [“Let's go.”]
     -> studientage
@@ -473,7 +473,7 @@ She beams for a week. #sprecher:erzaehler
 ~ weihnachtenGesehen = true
 -> dezember_treppe ->
 On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
-On the second day of Christmas Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
+The day after Christmas Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
 On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5 #stelle:mamaBus>18,28
 A few days after New Year you pack your backpack for Silicon Bay. Mom takes you to the bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
 ~ reise("ironwood.aussen", "bushaltestelle")
@@ -514,7 +514,7 @@ They carry the boxes to the van. #sprecher:erzaehler
 ~ gusAbendGesehen = true
 {not gusGetroffen:
     ~ gusGetroffen = true
-    At the freight yard a shunter sits on an upturned cable drum, a board and a clock in front of him. Gus. #sprecher:erzaehler
+    At the freight yard a switchman sits on an upturned cable drum, a board and a clock in front of him. Gus. #sprecher:erzaehler
 }
 Sit down. I've got time until the evening shift comes. #sprecher:gus #stimmung:laechelt
 * [Play]
@@ -530,7 +530,7 @@ Go. A while ago someone all in white came by here, heading for the steel bridge,
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
 At the old steel bridge over the canal, at the edge of town. Juno stays back at the end of the bridge. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victorBruecke>6,29;juno>10,28
-{rivale} doesn't seem to know what to do with those hands. #sprecher:erzaehler
+{rivale} doesn't seem to know what to do with {rv_sein} hands. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 You've got four. #sprecher:victor #stimmung:nachdenklich
 * [“Yes.”]
@@ -559,14 +559,14 @@ What did {rivale} want? #sprecher:juno #stimmung:nachdenklich
 - She reads. She turns the card over and reads the back out loud. #sprecher:erzaehler
 // Hauptweg (11.12.2026): Die Einladung nennt die Anreise wie jede Turniereinladung; Juno kennt den Fernbus von der Haltestelle.
 “Getting here: long-distance bus to the rest stop on the highway, then on foot across the glass bridge.” The bus stops here on the highway. The sign is at the bus stop. #sprecher:juno #stimmung:froh
-She opens the journal and writes across the page: “Silicon Bay”. #sprecher:erzaehler
+She opens the journal and writes across the page: “Silicon Bay.” #sprecher:erzaehler
 After a moment's thought, a question mark after it. In glitter. #sprecher:erzaehler #bild:tagebuch_silicon_bay
 -> END
 
 // ---------------------------------------------------------------- Gegenstände
 
 === eisenwarenfenster ===
-In the hardware store window: screws in jars, three lanterns, a bike chain and a handwritten sign: “It holds”. #sprecher:erzaehler
+In the hardware store window: screws in jars, three lanterns, a bike chain and a handwritten sign: “It holds.” #sprecher:erzaehler
 -> END
 
 === kreidebrett ===
@@ -596,7 +596,7 @@ The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmu
         -> END
     * {muenzen < 5} [Ride along (5 coins)]
         You don't have enough coins. Ruben grumbles. #sprecher:erzaehler
-        Come back when the cash box adds up. #sprecher:ruben #stimmung:laechelt
+        Come back when you've got the fare. #sprecher:ruben #stimmung:laechelt
         -> END
     * [Stay here]
         -> END
@@ -611,11 +611,11 @@ The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmu
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === graham_hale_unterwegs ===
 {abschiedGesehen:
-    {ablauf == "nacht": In the canteen Graham Hale stands at a table, phone at his ear. He listens more than he talks.|Graham Hale sits on a bench on the platform, on the phone. He listens more than he talks.} #sprecher:erzaehler
+    {ablauf == "nacht": In the cafeteria Graham Hale stands at a table, phone at his ear. He listens more than he talks.|Graham Hale sits on a bench on the platform, on the phone. He listens more than he talks.} #sprecher:erzaehler
     I have fewer appointments than I used to. That will take some getting used to. #sprecher:grahamHale #stimmung:laechelt
     -> END
 }
-{ablauf == "nacht": In the canteen Graham Hale stands at a table, phone at his ear, looking at the clock above the counter.|Graham Hale sits on a bench on the platform, on the phone. He has loosened his tie, nothing more.} #sprecher:erzaehler
+{ablauf == "nacht": In the cafeteria Graham Hale stands at a table, phone at his ear, looking at the clock above the counter.|Graham Hale sits on a bench on the platform, on the phone. He has loosened his tie, nothing more.} #sprecher:erzaehler
 I don't have time. I only have appointments. #sprecher:grahamHale #stimmung:laechelt
 -> END
 
@@ -624,7 +624,7 @@ I don't have time. I only have appointments. #sprecher:grahamHale #stimmung:laec
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === gus_unterwegs ===
-{ablauf == "nacht": In the canteen Gus stands at a table, a mug in his hand, counting the trains going by outside.|Gus sits on a long bench by the fence, the chess clock on his knee, not letting it run.} #sprecher:erzaehler
+{ablauf == "nacht": In the cafeteria Gus stands at a table, a mug in his hand, counting the trains going by outside.|Gus sits on a long bench by the fence, the chess clock on his knee, not letting it run.} #sprecher:erzaehler
 On break. So is the clock. #sprecher:gus #stimmung:laechelt
 -> END
 

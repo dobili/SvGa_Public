@@ -6741,6 +6741,7 @@
           "sprite": "figuren/victor.png",
           "dialog": "summit-city-huette.victor_huette",
           "wenn": "ankunftSummitGesehen und (nicht victorKriseGesehen oder (victorSeiteGegeben und clubkampfSummitCityNadel == 0))",
+          "nachtszene": "victorSeiteGegeben und clubkampfSummitCityNadel == 0",
           "auftritt": {
             "wartet": "nicht victorKriseGesehen",
             "von": "huetteAusgang"
@@ -9016,6 +9017,14 @@
           "wenn": "ankunftCapitalArenaGesehen und (nicht finaleBesprochen oder abschiedGesehen)",
           "gegner": "capitalArena.victor",
           "nachtszene": "(finaleTischGesehen und nicht finaleBesprochen) oder (ausgangCapitalArenaKreidenacht2 != \"\" und ausgangCapitalArenaKreidenacht2 != \"abgebrochen\" und nicht kreidenachtErledigt)"
+        },
+        {
+          "kennung": "capitalArena.victorKreide",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "capital-arena-ubahnhof.mo",
+          "wenn": "ausgangCapitalArenaKreidenacht3 != \"\" und ausgangCapitalArenaKreidenacht3 != \"abgebrochen\" und nicht kreidenachtErledigt",
+          "nachtszene": true
         },
         {
           "kennung": "capitalArena.mo",

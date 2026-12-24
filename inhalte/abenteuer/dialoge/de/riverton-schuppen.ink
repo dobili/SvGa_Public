@@ -32,12 +32,13 @@ Nimm es. #sprecher:albescu #stimmung:laechelt
     Siehst du. Es soll fahren, nicht stehen. #sprecher:albescu #stimmung:froh
 - Fahr damit weit. Und wenn die Kette springt, kommst du her, und ich zeige dir, wie man das macht. #sprecher:albescu #stimmung:laechelt
 Dafür brauche ich keine Knie. #sprecher:albescu #stimmung:lacht
-Du schiebst es hinaus {wetter == "schnee":in den Schnee|in den Regen}. Die Klingel funktioniert noch. #sprecher:erzaehler #klang:fahrradklingel
+Du drückst auf die Klingel. Sie funktioniert noch. #sprecher:erzaehler #klang:fahrradklingel
 {not abschiedGesehen:
     Ein Gefährt mit Klingel und Schmetterling. Dafür brauchte man einst einen Kutscher. #sprecher:ambrose #stimmung:lacht
     Und ein zweites Pferd für den Kutscher. #sprecher:ambrose #stimmung:lacht
 }
 Juno schreibt ins Tagebuch: „Fahrrad. Rot. Mit Schmetterling.“ #sprecher:erzaehler
 Darunter, kleiner: „Mrs. A. hat geweint, aber gut.“ #sprecher:erzaehler
+Dann schiebst du das Rad hinaus {wetter == "schnee":in den Schnee|in den Regen}. #sprecher:erzaehler
 -> END
 

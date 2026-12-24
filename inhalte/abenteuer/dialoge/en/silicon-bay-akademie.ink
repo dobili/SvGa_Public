@@ -25,6 +25,11 @@ EXTERNAL gibKarte(kennung)
 
 // Partie gegen Theo nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Nova nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR serieSiliconBayClubkampf = 0
+VAR zuegeSiliconBayClubkampf = 0
+VAR versoehnungGesehen = false
+VAR ambroseSprichtWieder = false
+VAR tiefpunktGesehen = false
 VAR ausgangSiliconBayNovaPartie = ""
 VAR siegeSiliconBayNovaPartie = 0
 VAR ausgangSiliconBayTheoPartie = ""
@@ -117,7 +122,7 @@ Behind the glass wall, a bright hall. White tables in two rows, screens with che
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 13): nach dem Blick in den Saal zurück zum Helden.
 It smells of nothing. #sprecher:erzaehler #schwenk:held
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 14): Dr. Lin steht jetzt an ihrem Schreibtisch (Szene und Tagesablauf) und wendet sich dem Helden zu, statt auf ihn zuzukommen.
-The woman at the desk turns to you. She is the first person in this city to look you in the eye. On her lab coat: “Dr. E. Lin”. #sprecher:erzaehler #gehe:lin>held
+The woman at the desk turns to you. She is the first person in this city to look you in the eye. On her lab coat: “Dr. E. Lin.” #sprecher:erzaehler #gehe:lin>held
 You're the kid with the four pins. {rivale} told me about you. #sprecher:lin #stimmung:froh
 Usually {rivale} never talks about anyone. #sprecher:lin #stimmung:froh
 * [“Four. Five soon.”]
@@ -170,7 +175,7 @@ That's enough for today. You sleep at the academy's hotel, on the twelfth floor.
 ->->
 
 === lin_schweigen_hm ===
-In the evening the academy is almost empty. In the dark window pane you try something out. A face, a “Hm”. #sprecher:erzaehler #uhr:abend #szenenbild:aus
+In the evening the academy is almost empty. In the dark window pane you try something out. A face, a “Hm.” #sprecher:erzaehler #uhr:abend #szenenbild:aus
 No. #sprecher:ambrose #stimmung:streng
 * [“With Dash it …”]
 // Lektorat 19.11.2026: Die Zeit-Hinweise laufen auch im Clubkampf; Ambrose flüstert nur über die Uhr.
@@ -192,10 +197,30 @@ Let's see what you have against it. #sprecher:lin #stimmung:laechelt
     -> END
 
 === lin_nach_niederlage ===
-Well played up to the middlegame. After that I knew the position from theory, and you didn't. #sprecher:lin #stimmung:laechelt
+// Trost je Versuch (24.12.2026): serieSiliconBayClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieSiliconBayClubkampf >= 3:
+    You keep coming back. I can't teach that to any program. #sprecher:lin #stimmung:laechelt
+- zuegeSiliconBayClubkampf > 0 and zuegeSiliconBayClubkampf < 15:
+    A short game. Those are the ones I used to learn the most from. #sprecher:lin #stimmung:laechelt
+- serieSiliconBayClubkampf == 2:
+    Another one for my notebook. I write down the ones I win, too. #sprecher:lin #stimmung:laechelt
+- else:
+    Well played. But I knew the position from theory until deep into the middlegame, and you didn't. #sprecher:lin #stimmung:laechelt
+}
 // Nach dem Abschied schweigt Ambrose (Entscheidung Q21-5); vorher fehlte die Bedingung.
 {not abschiedGesehen:
-    She plays like a very good page in a very good book. Make her close the book, {held}. #sprecher:ambrose #stimmung:laechelt
+    {
+    - serieSiliconBayClubkampf >= 3:
+        {hatKarteZielkompass:Take the Goal Compass along. When the book ends, it tells you whether you've arrived.|Center, development, king. Check all three when the book ends.} #sprecher:ambrose #stimmung:laechelt
+    - zuegeSiliconBayClubkampf > 0 and zuegeSiliconBayClubkampf < 15:
+        She only looked it up, {held}. Play something that isn't on the page. #sprecher:ambrose #stimmung:laechelt
+    - serieSiliconBayClubkampf == 2:
+        The same quiet page again. Fold down a corner, {held}. #sprecher:ambrose #stimmung:laechelt
+    - else:
+        She plays like a very good page in a very good book. Make her close the book, {held}. #sprecher:ambrose #stimmung:laechelt
+    }
 }
 + [“Once more.”]
     ~ beginnePartie("siliconBay.clubkampf")
@@ -226,7 +251,7 @@ Just this once. #sprecher:erzaehler
 // Kapitel 33: Die Tische zeigen den Fehler, nicht die Angst. Danach wirkliche Stille (S48).
 === lin_tisch_aus ===
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 20): Lins Schreibtisch hat ein Holzbrett, die Bildschirmtische stehen im Saal.
-Do you know what the screens don't show? Where the mistake was, yes. #sprecher:lin #stimmung:nachdenklich
+Do you know what the screens don't show? They show where the mistake was. #sprecher:lin #stimmung:nachdenklich
 Not why someone was afraid. #sprecher:lin #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 20): an Lins Schreibtisch gibt es keinen Bildschirmtisch; sie schaltet den Saal ab, das hört man.
 She reaches under the desk and presses a switch. The hum in the whole building stops. #sprecher:erzaehler #klang:abschaltton #musik:aus #geraeusch:aus #pause:4
@@ -339,7 +364,7 @@ Opening principles. I want to see whether you know them or just use them. #sprec
 === theo_serverraum ===
 ~ serverraumOffen = true
 // Plausibilität Nebenquests (11.12.2026): Theo weiß nur von den Berichten, wenn der Held sagt, dass {rivale} ihn schickt (victorFalschGesagt, silicon-bay-lobby).
-* [“{rivale} sent me. Where’s the raw data?”]
+* [“{rivale} sent me. Where's the raw data?”]
 - Theo glances around. Then he lowers his voice. #sprecher:erzaehler
 The raw data is downstairs in the server room. Nobody locks it, everything here is on camera anyway. #sprecher:theo #stimmung:nachdenklich
 -> END
@@ -355,7 +380,7 @@ Theo turns around on his chair. On the screen a chessboard explodes into little 
 This is Atomic Chess. I learned it on the class trip, up at the geyser, from a ranger called Bell. #sprecher:theo #stimmung:froh
 Whoever captures sets off an explosion: the capturing piece and every piece around the square fly off the board, your own too, only pawns stay. #sprecher:theo #stimmung:laechelt
 I worked out every explosion in a spreadsheet. I still lose to Bell. #sprecher:theo #stimmung:nachdenklich
-{not abschiedGesehen:
+{not abschiedGesehen and not (tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen):
     A game in which capturing is dangerous. Like a powder keg with rules. #sprecher:ambrose #stimmung:lacht
 }
 -> theo_atomschach_angebot
@@ -442,7 +467,7 @@ Not yet. Please. #sprecher:nova #stimmung:ernst
 {serverraumOffen:
     The door to the server room is open a crack. Cold air drifts out. #sprecher:erzaehler
 - else:
-    The door says “Server Room – Staff Only”. It isn't locked. #sprecher:erzaehler
+    The door says “Server Room – Staff Only.” It isn't locked. #sprecher:erzaehler
     You have no business down there. Not yet. #sprecher:erzaehler
 }
 -> END
@@ -496,7 +521,7 @@ Not yet. Please. #sprecher:nova #stimmung:ernst
 === theo_unterwegs ===
 {
 - tageszeit == "morgen":
-    Theo stands outside on the campus, counting the pigeons. Twice. #sprecher:erzaehler
+    Theo stands outside on the campus, counting the delivery robots. Twice. #sprecher:erzaehler
     Twelve. Both times. Now the day can start. #sprecher:theo #stimmung:nachdenklich
 - tageszeit == "tag":
     Theo stands outside the bakery in the old town, a pretzel in his hand, counting the salt grains. #sprecher:erzaehler

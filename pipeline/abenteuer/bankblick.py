@@ -20,7 +20,9 @@ from pipeline.abenteuer.sitzplatz import blick_in_lage, ist_sitzmoebel
 from pipeline.abenteuer.verdeckung import KACHEL, WURZEL, katalog, stellen
 
 # Sitzrichtungen, die nicht zum Möbel passen müssen, mit Grund („quelle@szene“ → Grund).
-GEPRUEFT: dict[str, str] = {}
+GEPRUEFT: dict[str, str] = {
+    "szene victorKreide@capital-arena-ubahnhof": "Bierkasten als Hocker, ohne Lehne: Blick zum Brett.",
+}
 RICHTUNGEN = ("links", "rechts", "oben", "unten")
 
 

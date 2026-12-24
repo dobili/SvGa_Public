@@ -24,6 +24,8 @@ EXTERNAL gibKarte(kennung)
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 // Partie gegen Tomás nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Dot nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR serieDesertSpringsClubkampf = 0
+VAR zuegeDesertSpringsClubkampf = 0
 VAR ausgangDesertSpringsDotPartie = ""
 VAR siegeDesertSpringsDotPartie = 0
 VAR ausgangDesertSpringsTomasPartie = ""
@@ -217,12 +219,33 @@ Die Hand von jemandem, unter dem der Boden weggebrochen ist. #sprecher:erzaehler
 - -> END
 
 === mira_nach_niederlage ===
-Ich hab gewonnen. Noch mal. #sprecher:mira #stimmung:laechelt
+// Trost je Versuch (24.12.2026): serieDesertSpringsClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieDesertSpringsClubkampf >= 3:
+    Du hörst ja nicht auf. Ich auch nicht. #sprecher:mira #stimmung:laechelt
+- zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 15:
+    Schon vorbei? Noch mal. #sprecher:mira #stimmung:laechelt
+- serieDesertSpringsClubkampf == 2:
+    Wieder ich. Noch mal. #sprecher:mira #stimmung:laechelt
+- else:
+    Ich hab gewonnen. Noch mal. #sprecher:mira #stimmung:laechelt
+}
 Jetzt. #sprecher:mira #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    Sie opfert früh, und du nimmst zu spät. Nimm, was sie gibt, und gib es nicht zurück. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieDesertSpringsClubkampf >= 3:
+        {hatKarteTaktikspuernase:Nimm die Taktikspürnase mit. Sie zeigt dir jedes Schach, jeden Schlag und jede Drohung.|Jedes Schach, jeder Schlag, jede Drohung. Prüf sie, bevor du etwas anderes ansiehst.} #sprecher:ambrose #stimmung:nachdenklich
+        Auch ihre. Vor allem ihre. #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 15:
+        Das war kein Feuerwerk, das war ein Streichholz. Sieh erst nach, was sie opfert. #sprecher:ambrose #stimmung:nachdenklich
+    - serieDesertSpringsClubkampf == 2:
+        Sie schlägt zu, bevor sie rechnet. Also rechne du. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        Sie opfert früh, und du nimmst zu spät. Nimm, was sie gibt, und gib es nicht zurück. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [„Noch mal.“]
     ~ atmeInDieserPartie = false

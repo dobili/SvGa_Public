@@ -23,6 +23,7 @@ EXTERNAL setzeZustand(gegner, faktor, grund)
 
 // Partie gegen Kit nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Haraldsen nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR serieSummitCityClubkampf = 0
 VAR ausgangSummitCityHaraldsenPartie = ""
 VAR siegeSummitCityHaraldsenPartie = 0
 VAR ausgangSummitCityKitPartie = ""
@@ -184,7 +185,7 @@ Dann sehen wir weiter. #sprecher:ward #stimmung:neutral
 === abend_fernpartie ===
 ~ fernpartieEndspielGesagt = true
 Genug für heute. Morgen wieder, gleich nach dem Frühstück. #sprecher:ward #stimmung:neutral
-Am dritten Abend gehen unten in der Stadt die Lichter an. #sprecher:erzaehler #uhr:abend
+Am Abend gehen unten in der Stadt die Lichter an. #sprecher:erzaehler #uhr:abend
 * [„Die Fernpartie. Das ist auch ein Endspiel.“]
 - Ein Turm gegen zwei Springer. Und Bauern. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe hundertsechzig Jahre lang darauf gestarrt. #sprecher:ambrose #stimmung:nachdenklich
@@ -228,9 +229,9 @@ Was willst du? #sprecher:ward #stimmung:nachdenklich
 // Spieltest S5 (9.12.2026): Mama kam am Vorabend schon mit herein. Jetzt kommt sie am Morgen den
 // Pfad herauf und durch die Tür (orte.json summitCity.mutterHuette, auftritt.wartet).
 Heute nicht. Schlaf dich aus. Um eine Nadel spielt man nicht müde. #sprecher:ward #stimmung:neutral
-Am nächsten Morgen kommt Mama den Pfad herauf. Zum ersten Mal ist sie hier oben. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen
-{rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held;victorHuette>10,4
-Sie und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
+Am nächsten Morgen kommt Mama den Pfad herauf. Zum ersten Mal ist sie hier oben. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen #stelle:victorHuette>9,4
+{rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held
+Mama und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
 Du warst die Beste in dem Jahr. Ich hätte es dir sagen sollen. #sprecher:ward #stimmung:nachdenklich #pause:2 #gehe:mutterHuette>6,7
@@ -253,15 +254,39 @@ Dann sage ich nichts mehr. #sprecher:ambrose #stimmung:lacht
 -> END
 
 === ward_nach_niederlage ===
-Verloren. Und? #sprecher:ward #stimmung:nachdenklich
-Hast du gesehen, wo? #sprecher:ward #stimmung:nachdenklich
+// Trost je Versuch (24.12.2026): serieSummitCityClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieSummitCityClubkampf >= 3:
+    Verloren. Und du sitzt noch da. #sprecher:ward #stimmung:nachdenklich
+    Gut. Das ist der Teil, den ich niemandem beibringen kann. #sprecher:ward #stimmung:nachdenklich
+- zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+    Verloren, und das Endspiel haben wir kaum gesehen. #sprecher:ward #stimmung:nachdenklich
+    Hast du gesehen, wo es gekippt ist? #sprecher:ward #stimmung:nachdenklich
+- serieSummitCityClubkampf == 2:
+    Wieder verloren. An derselben Stelle? #sprecher:ward #stimmung:nachdenklich
+    Eine neue wäre schon etwas. #sprecher:ward #stimmung:nachdenklich
+- else:
+    Verloren. Und? #sprecher:ward #stimmung:nachdenklich
+    Hast du gesehen, wo? #sprecher:ward #stimmung:nachdenklich
+}
 Noch einmal, wenn du es weißt. Nicht vorher. #sprecher:ward #stimmung:nachdenklich
 {wardMuede: Aber warte nicht zu lange. Haraldsens Studie hat mich die Nacht gekostet, das hält nicht ewig. #sprecher:ward #stimmung:neutral}
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    Er hat recht. Such die Stelle. #sprecher:ambrose #stimmung:nachdenklich
-    Sie liegt meistens früher, als man denkt. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieSummitCityClubkampf >= 3:
+        {hatKarteEndspielkompass:Nimm den Endspielkompass mit. Auf einem Berg schämt sich niemand für einen Kompass.|König nach vorn, Freibauer zählen, Opposition. Sag dir das vor, wenn die Damen weg sind.} #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+        Sie wollte mit dir ins Endspiel. Beim nächsten Mal kommst du mit. #sprecher:ambrose #stimmung:nachdenklich
+    - serieSummitCityClubkampf == 2:
+        Zwei Partien, zwei Stellen. Leg sie nebeneinander. #sprecher:ambrose #stimmung:nachdenklich
+        Wenn es dieselbe ist, weißt du, was du üben musst. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        Sie hat recht. Such die Stelle. #sprecher:ambrose #stimmung:nachdenklich
+        Der Fehler liegt meistens früher, als man denkt. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [„Ich weiß es.“]
     ~ wardMuede = false
@@ -299,9 +324,9 @@ Der Gedanke. #sprecher:ward #stimmung:nachdenklich
 Dass du gezählt hast, so gut du konntest, und dann gegangen bist. #sprecher:erzaehler
 Du hast gehofft. #sprecher:ward #stimmung:ueberrascht
 * [„Ja.“]
-- {endeSummitCityClubkampf == "matt":Gegen mich. Ich habe vierzig Jahre geglaubt, gegen mich gebe es nichts zu hoffen. Du hast es nicht einmal bis ins Endspiel kommen lassen.|In einem Endspiel. Ich habe vierzig Jahre geglaubt, im Endspiel gebe es nichts zu hoffen.} #sprecher:ward #stimmung:nachdenklich
+- {endeSummitCityClubkampf == "matt":Gegen mich. Ich habe vierzig Jahre geglaubt, gegen mich gebe es nichts zu hoffen.{zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 40: Du hast es nicht einmal bis ins Endspiel kommen lassen.}|In einem Endspiel. Ich habe vierzig Jahre geglaubt, im Endspiel gebe es nichts zu hoffen.} #sprecher:ward #stimmung:nachdenklich
 Nur zu wissen. #sprecher:ward #stimmung:nachdenklich
-{erinnerungHastingsBesprochen:Sie lächelt, zum zweiten Mal in sechs Tagen.|Dann lächelt sie. Es macht sie zwanzig Jahre jünger.} #sprecher:erzaehler
+{erinnerungHastingsBesprochen:Sie lächelt, zum zweiten Mal, seit du hier oben bist.|Dann lächelt sie. Es macht sie zwanzig Jahre jünger.} #sprecher:erzaehler
 Da siehst du, wie alt man werden kann, ohne fertig zu sein. #sprecher:ward #stimmung:laechelt
 -> ward_nadel
 
@@ -419,7 +444,7 @@ Ward hat das Heft vor Jahren im Antiquariat in Desert Springs gekauft. Der Zette
 // Lektorat 19.11.2026: Wer das Heft erst später spielt („Ein andermal.“), kennt b5 schon, und das
 // Drachenfest ist vorbei.
 - victorSeiteGegeben:
-    Die vier Züge vor b5. Meine Partie gegen Hale. #sprecher:ambrose #stimmung:nachdenklich #pause
+    Mein Angriff, kurz vor b5. Das ist meine Partie gegen Hale. #sprecher:ambrose #stimmung:nachdenklich #pause
 - else:
     Das ist meine Partie gegen Hale. #sprecher:ambrose #stimmung:ueberrascht #pause
 }
@@ -453,9 +478,9 @@ Ward hat das Heft vor Jahren im Antiquariat in Desert Springs gekauft. Der Zette
 === ward_woche ===
 ~ brueckeWardGesehen = true
 Bevor du weiterspielst: eine Woche hier oben. Holz, Endspiele, Luft. #sprecher:ward #stimmung:neutral
-Am ersten Morgen hackt Ward Holz im Schnee, und du stapelst die Scheite. Sie zählt nicht mit und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+Am nächsten Morgen hackt Ward Holz im Schnee, und du stapelst die Scheite. Sie zählt nicht mit und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Abends am Kamin: König und Bauer gegen König, immer wieder, bis du die Felder siehst, bevor du sie zählst. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
-Am vierten Tag steigt ihr auf Schneeschuhen bis zur Bergstation. Hoch oben am Fels hängt die Seilbahn, winzig klein. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+Ein paar Tage später steigt ihr auf Schneeschuhen Richtung Bergstation. Hoch oben am Fels hängt die Seilbahn, winzig klein. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
 Am Abend stellt Ward die Schneeschuhe an den Ofen. Morgen kommt jemand, sagt sie. Mehr nicht. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 
@@ -463,7 +488,7 @@ Am Abend stellt Ward die Schneeschuhe an den Ofen. Morgen kommt jemand, sagt sie
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
-Am fünften Tag ist {rivale} an der Reihe. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
+Am nächsten Tag ist {rivale} an der Reihe. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
 Draußen wartet der Mann im grauen Anzug. In die Hütte lässt Ward ihn nicht. #sprecher:erzaehler #szenenbild:aus #gehe:victorHuette>6,7
 Hier drin sind Spieler und ein Feuer. Sie sind keines von beiden. #sprecher:ward #stimmung:bitter
 // Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
@@ -775,13 +800,13 @@ Die Hütte ist zum Lernen. Die Bank ist zum Nachdenken. Morgen wieder. #sprecher
 === kit_unterwegs ===
 {
 - tageszeit == "morgen":
-    {kitGetroffen:Kit|Eine junge Frau mit Pudelmütze} steht am Marktstand und wartet auf einen heißen Kakao. #sprecher:erzaehler
+    {kitGetroffen:Kit|Ein Mädchen mit Pudelmütze} steht am Marktstand und wartet auf einen heißen Kakao. #sprecher:erzaehler
     Ohne Kakao kein Endspiel. Um neun bin ich in der Hütte. #sprecher:kit #stimmung:laechelt
 - tageszeit == "tag":
-    {kitGetroffen:Kit|Eine junge Frau mit Pudelmütze} steht im Bergladen bei den Rucksäcken und probiert einen auf. #sprecher:erzaehler
+    {kitGetroffen:Kit|Ein Mädchen mit Pudelmütze} steht im Bergladen bei den Rucksäcken und probiert einen auf. #sprecher:erzaehler
     Mittag. Ich kaufe nichts, ich träume nur. Um eins in der Hütte. #sprecher:kit #stimmung:laechelt
 - else:
-    {kitGetroffen:Kit|Eine junge Frau mit Pudelmütze} sitzt auf einer Parkbank und zählt mit dem Finger Felder auf ihrem Knie ab. #sprecher:erzaehler
+    {kitGetroffen:Kit|Ein Mädchen mit Pudelmütze} sitzt auf einer Parkbank und zählt mit dem Finger Felder auf ihrem Knie ab. #sprecher:erzaehler
     Ich zähle Felder sogar im Schlaf. Morgen um neun in der Hütte. #sprecher:kit #stimmung:nachdenklich
 }
 -> END

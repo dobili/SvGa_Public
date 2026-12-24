@@ -40,6 +40,9 @@ EXTERNAL reise(karte, ausloeser)
 // Mama auf den Stufen nach dem Vorwurf (Eingang der Außenkarte, orte.json).
 // Partie gegen Remy nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Lou nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR seriePortDelacroixClubkampf = 0
+VAR zuegePortDelacroixClubkampf = 0
+VAR nadelDesertSprings = 0
 VAR ausgangPortDelacroixLouPartie = ""
 VAR siegePortDelacroixLouPartie = 0
 VAR ausgangPortDelacroixRemyPartie = ""
@@ -185,7 +188,7 @@ Du gehst hinaus in den Regen. #sprecher:erzaehler
 // Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Mama kommt jetzt wirklich vom Zelt (mamaStufen startet neben pd6Zelt); kein Kittel im Bild.
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
-Miss Odile drückt dir eine Liste in die Hand: Im Notzelt fehlen Decken für die Älteren. Du verteilst sie, Feldbett für Feldbett. #sprecher:erzaehler #szenenbild:brueckeNotzeltDecken #uhr:11
+Die Frau mit dem weißen Haar gibt dir eine Liste: Im Notzelt fehlen Decken für die Älteren. Du verteilst sie, Feldbett für Feldbett. #sprecher:erzaehler #szenenbild:brueckeNotzeltDecken #uhr:11
 Am Nachmittag misst Mama einem Kind Fieber, und du hältst die Wasserflasche. #sprecher:erzaehler #szenenbild:brueckeNotzeltMama #uhr:15
 Es ist Abend geworden. Mama kommt vom Notzelt herüber und bleibt dicht neben dir stehen. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend #szenenbild:aus
 Sie riecht nach Desinfektionsmittel und Meer. #sprecher:erzaehler
@@ -338,9 +341,14 @@ Dann ist er fort, und du bist allein mit vierundsechzig Feldern. #sprecher:erzae
 // Niederlage ohne Nadel nach der ersten (die erste beantwortet odile_hand): ein Satz zum Ausgang
 // und die nächste Partie, vor dem Notausgang.
 === odile_nach_niederlage ===
-{odileNiederlagen == 2:
+{
+- odileNiederlagen == 2:
     Miss Odile stellt die Figuren zurück, langsam, eine nach der anderen. #sprecher:erzaehler #schwenk:odile
     Du hast schneller gespielt als beim ersten Mal. Das war nicht besser. #sprecher:odile #stimmung:nachdenklich
+- zuegePortDelacroixClubkampf > 0 and zuegePortDelacroixClubkampf < 15:
+    So kurz? Das war ein Auftakt, keine Partie. Hör auf die Bauern, nicht auf die Uhr. #sprecher:odile #stimmung:nachdenklich
+- seriePortDelacroixClubkampf >= 3:
+    Du kennst mein Lied jetzt. Sing es beim nächsten Mal langsamer, dann hörst du die falsche Note. #sprecher:odile #stimmung:nachdenklich
 - else:
     Wieder meine Partie. Hör auf die Bauern, nicht auf die Uhr. #sprecher:odile #stimmung:nachdenklich
 }
@@ -449,12 +457,12 @@ Noch einmal? Die Kinder bleiben gern sitzen. #sprecher:odile #stimmung:laechelt
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-Nach dem letzten Zug legt jedes Kind einen Dollar in den Korb. Remy hat am dritten Brett knapp verloren, legt seinen Dollar hinein und bleibt sitzen. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
+Nach dem letzten Zug legt jedes Kind einen Dollar in den Korb. Remy legt seinen als Letzter hinein und bleibt am dritten Brett sitzen. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
 {batisteGetroffen:Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren, bei Batiste.|Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren.} #sprecher:remy #stimmung:still
 Du redest mit dem Brett. Ich weiß nicht, warum. #sprecher:remy #stimmung:nachdenklich
 Aber du spielst allein. #sprecher:remy #stimmung:nachdenklich
 Tut mir leid. Die mit dem Glas haben uns Bildschirme gebracht, als wir Decken gebraucht haben. #sprecher:remy #stimmung:nachdenklich
-* [„Du hattest nicht ganz unrecht. Den Zug fand ich nicht.“]
+* [„Du hattest nicht ganz unrecht. Der Zug war nicht von mir.“]
 - Remy sieht dich lange an. Dann nimmt er die Trompete aus dem Kasten und spielt das Schnelle. #sprecher:erzaehler #musik:odile.tanz
 Die ganze Halle klatscht im Takt. Lou zieht einen Mann aus dem Notzelt zum Tanzen auf die Mitte. #sprecher:erzaehler #gehe:lou>9,9>nebenbei
 Miss Odile drückt dir eine Karte in die Hand: ein kleiner Engel mit einem Schild. #sprecher:erzaehler #gehe:odile>held
@@ -462,7 +470,7 @@ Damit du nicht wieder etwas verlierst, was dir wichtig ist. #sprecher:odile #sti
 ~ gibKarte("schutzengel")
 Sie legt die Hand auf den Geigenkasten an deiner Seite. #sprecher:erzaehler
 Behalt ihn. Er hat lange keine Geige getragen, jetzt hat er wieder eine Aufgabe. #sprecher:odile #stimmung:laechelt
-Und wenn du aus der Wüste zurückkommst, hängen wir zusammen das Schild am Musikhaus auf. #sprecher:odile #stimmung:laechelt
+{nadelDesertSprings > 0:Und jetzt hängen wir zusammen das Schild am Musikhaus auf.|Und wenn du aus der Wüste zurückkommst, hängen wir zusammen das Schild am Musikhaus auf.} #sprecher:odile #stimmung:laechelt
 Du siehst ihn an. Der Deckel steht offen. #sprecher:erzaehler
 -> END
 
@@ -502,7 +510,7 @@ Erst zu Miss Odile. Sie hat dein Brett. #sprecher:remy #stimmung:bitter
 === remy_versoehnt ===
 // Nach der Eröffnung (musikhausOffen) redet Remy nicht mehr von ihr (Ansprechprobe, 19.11.2026).
 {musikhausOffen:
-    {~Das Stück zur Eröffnung ist fast fertig. Ich spiele es jeden Dienstag ein bisschen anders.|Du hast das Schild gerade aufgehängt, ich habe nachgemessen. Gerade genug.|Drinnen klingt die Trompete besser als in der Turnhalle. Das Holz singt mit.} #sprecher:remy #stimmung:laechelt
+    {~Mein Stück von der Eröffnung wird nie ganz fertig. Ich spiele es jeden Dienstag ein bisschen anders.|Du hast das Schild gerade aufgehängt, ich habe nachgemessen. Gerade genug.|Drinnen klingt die Trompete besser als in der Turnhalle. Das Holz singt mit.} #sprecher:remy #stimmung:laechelt
     -> END
 }
 {~Willst du hören, was ich zur Eröffnung des Musikhauses spiele? Es ist noch nicht fertig.|Du spielst wie jemand, der was verloren hat. Ich weiß, wie das ist: Der Sturm hat meine Trompete auch fast genommen.|Komm zur Eröffnung. Ich spiele, du hängst das Schild auf.} #sprecher:remy #stimmung:laechelt
@@ -658,11 +666,11 @@ Hör ihr zu, sie redet schnell. #sprecher:remy #stimmung:neutral
     Remy steht draußen vor der Turnhalle, die Trompete im Kasten zu seinen Füßen, und wartet. #sprecher:erzaehler
     Zu früh. Die Halle ist noch zu. #sprecher:remy #stimmung:bitter
 - tageszeit == "tag":
-    Remy steht im Kaffeeladen und isst ein Sandwich, ohne dich anzusehen. #sprecher:erzaehler
+    {simultanGedankt:Remy steht im Kaffeeladen, isst ein Sandwich und hebt kurz die Hand.|Remy steht im Kaffeeladen und isst ein Sandwich, ohne dich anzusehen.} #sprecher:erzaehler
     Mittag. Danach bin ich wieder in der Halle. #sprecher:remy #stimmung:bitter
 - else:
-    Remy sitzt draußen auf der Bank an den Gleisen, die Trompete im Kasten auf dem Schoß, und sieht nicht auf. #sprecher:erzaehler
-    Feierabend. Auch für dich. #sprecher:remy #stimmung:bitter
+    Remy sitzt draußen auf der Bank an den Gleisen, die Trompete im Kasten auf dem Schoß, und {simultanGedankt:rückt ein Stück|sieht nicht auf}. #sprecher:erzaehler
+    {simultanGedankt:Feierabend. Setz dich, wenn du willst. #sprecher:remy #stimmung:laechelt|Feierabend. Auch für dich. #sprecher:remy #stimmung:bitter}
 }
 -> END
 

@@ -19,6 +19,8 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 EXTERNAL gibKarte(kennung)
 
+VAR serieIronwoodClubkampf = 0
+VAR zuegeIronwoodClubkampf = 0
 VAR clubkampfIronwoodAngesagt = false
 VAR mamaMomentGesehen = false
 VAR schraubstockGesehen = false
@@ -85,7 +87,7 @@ VAR amplatz = true
 // Kauf klappern keine Figuren mehr an den langen Tischen. Das Bild vom Glas bleibt dem ersten Treffen.
 {
 - kaufGesehen:
-    Above the chess corner, where the trophies used to stand, hangs the white logo. One last open box still stands by the door. It's empty. #sprecher:erzaehler
+    Above the chess corner, where the trophies used to stand, hangs the white logo. Boxes are stacked by the door. #sprecher:erzaehler
 // Lektorat 19.11.2026: Vor dem ersten Treffen fällt sein Name nicht, und am Morgen nach der Feier
 // baut er nicht behutsam auf, er hält sich am Kaffee fest.
 - not bigJoeGetroffen or (feierGesehen and not morgenNachFeier):
@@ -205,7 +207,7 @@ Pal, I slept three hours. If I lose today, blame your mother and the ham. #sprec
     ~ clubkampfIronwoodAngesagt = true
     The pin lies on the steel board. A small gear of dark metal, with a rook in the middle. #sprecher:erzaehler
     Mom is sitting at the club table, right by the steel board. For the first time, she's watching you play. #sprecher:erzaehler
-    She leans forward and says two words, so quietly only you can hear them. #sprecher:erzaehler
+    She leans forward and says three words, so quietly only you can hear them. #sprecher:erzaehler
     Back rank. Always. #sprecher:mutter #stimmung:nachdenklich
 }
 For the pin, pal? On my steel board. #sprecher:bigJoe #stimmung:laechelt
@@ -217,11 +219,33 @@ For the pin, pal? On my steel board. #sprecher:bigJoe #stimmung:laechelt
     -> END
 
 === big_joe_nach_niederlage ===
-Held tight, pal. Another one? #sprecher:bigJoe #stimmung:laechelt
+// Trost je Versuch (24.12.2026): serieIronwoodClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieIronwoodClubkampf >= 3:
+    You don't give in. I know that from your mom. Another one? #sprecher:bigJoe #stimmung:laechelt
+- zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+    That wasn't a shift, pal, that was a coffee break. Another one? #sprecher:bigJoe #stimmung:laechelt
+- serieIronwoodClubkampf == 2:
+    Still holding, pal. Another one? #sprecher:bigJoe #stimmung:laechelt
+- else:
+    Held tight, pal. Another one? #sprecher:bigJoe #stimmung:laechelt
+}
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    He holds on to what he has. Give him something he can't hold. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieIronwoodClubkampf >= 3:
+        {hatKarteFaktorenwaage:Take the Factor Scales along. They show you what you give and what you get for it.|Ask yourself before every trade: what do I give, what do I get for it?} #sprecher:ambrose #stimmung:nachdenklich
+        He can hold on. You have to do the arithmetic. #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+        Steel doesn't give way in ten minutes. Take your time with him. #sprecher:ambrose #stimmung:nachdenklich
+    - serieIronwoodClubkampf == 2:
+        You push in one place, and that's exactly where he's standing. #sprecher:ambrose #stimmung:nachdenklich
+        Push in two places. He only has two hands. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        He holds on to what he has. Give him something he can't hold. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [“Another one.”]
     ~ beginnePartie("ironwood.clubkampf")
@@ -288,7 +312,7 @@ Big Joe stands between the boxes, tearing off packing tape. The sound echoes thr
 
 === big_joe_brief ===
 Big Joe pulls a crumpled envelope out of his breast pocket and presses it into your hand. #sprecher:erzaehler
-Pal, you'll be passing along the canal. Lockport, the lock village. Give this to Captain Ruben, on the pier. #sprecher:bigJoe #stimmung:nachdenklich
+Pal, you'll be passing along the canal. Lockport, the lock village. Give this to Captain Ruben, on the quay. #sprecher:bigJoe #stimmung:nachdenklich
 The man hasn't had any cargo since summer. #sprecher:bigJoe #stimmung:nachdenklich
 {not abschiedGesehen:
     Lockport. Along the canal, {held}. Boatmen don't like to wait. #sprecher:ambrose #stimmung:laechelt
@@ -297,7 +321,7 @@ The man hasn't had any cargo since summer. #sprecher:bigJoe #stimmung:nachdenkli
 -> END
 
 === big_joe_alltag ===
-{~Pal, for thirty years the canteen was our living room.|Laurie's playing again. I never thought I'd live to see it.|A pin is like a crane hook: whatever hangs on it can't get away.} #sprecher:bigJoe #stimmung:laechelt
+{~Pal, the cafeteria's been our living room for thirty years.|Laurie's playing again. I never thought I'd live to see it.|A pin is like a crane hook: whatever hangs on it can't get away.} #sprecher:bigJoe #stimmung:laechelt
 + {mamaSpielt and not feierGesehen} [“Is there going to be a party tonight?”]
     // Wer die Feier einmal abgelehnt hat, kann sie nachholen; sonst bliebe die Nebenquest
     // ironwood.feier für immer offen.
@@ -326,8 +350,8 @@ Are you staying? It'll get late. #sprecher:bigJoe #stimmung:laechelt
 // Kapitel 28 (Roman): das Fest; bei Big Joes Pokal wird es kurz leise.
 ~ feierGesehen = true
 {not kaufGesehen:
-    In the morning Big Joe sends you shopping with Priya: bread, juice, streamers. At the register Priya adds faster than the register. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
-    In the afternoon Hank stands on the ladder hanging garlands and grumbles at every single one. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
+    First Big Joe sends you shopping with Priya: bread, juice, streamers. At the register Priya adds faster than the register. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
+    Then Hank stands on the ladder hanging garlands and grumbles at every single one. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
 }
 {kaufGesehen:Big Joe gets a ham out of the chest freezer in his garage.|Big Joe fetches a ham from the cold room.} Priya gives a speech about load-bearing structures. You all applaud. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:aus
 Hank, who usually says three words a day, tells Mom what became of everyone. In order, with years. #sprecher:erzaehler #schwenk:hank
@@ -342,7 +366,7 @@ You've never seen Mom like this: red cheeks, sleeves pushed up, between Big Joe,
 At one o'clock Big Joe sings. At half past one Juno's eyes close. #sprecher:erzaehler #uhr:1
 // Spieltest Akt 2 (8.12.2026, Bündel A): Die Feier endet in der Nacht; Big Joes Morgen danach
 // (big_joe_clubkampf.morgen) beginnt am Morgen, nicht um halb zwei in freier Oberwelt.
-In the morning the canteen smells of cold coffee. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeKantineMorgen
+In the morning the cafeteria smells of cold coffee. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeKantineMorgen
 ~ setzeZustand("ironwood.bigJoe", 1.4, "zustand.schlechtGeschlafen")
 -> END
 
@@ -379,7 +403,7 @@ At the iron bridge she goes quiet. #sprecher:erzaehler
 In front of the house with the window boxes she sits for a minute, hands on the steering wheel. #sprecher:erzaehler #pause:2
 What she and Grandma Ruth say at the door, you don't know. You stay in the car. #sprecher:erzaehler
 Some things don't belong to you. #sprecher:erzaehler
-In the canteen the stove is rumbling. Hank and Priya are already there, in their work jackets. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus #gehe:held>19,15>nebenbei
+In the cafeteria the stove is rumbling. Hank and Priya are already there, in their work jackets. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus #gehe:held>19,15>nebenbei
 // Auftritt (Befund des Autors, 26.11.2026): Mama wartet unsichtbar in der Tür (orte.json,
 // auftritt.wartet „nicht mamaInKantine“) und kommt mit dieser Zeile herein, zu Big Joe.
 When Mom appears in the doorway, it goes as quiet as a church. #sprecher:erzaehler #schwenk:kantineAusgang #gehe:mama>18,17>nebenbei
@@ -457,7 +481,7 @@ There's oil in the cupboard. #sprecher:bigJoe #stimmung:lacht
 // schon keine Dame mehr). Deshalb erzählt er das Bild von 2001, nicht das Brett.
 Mom plays faster now, beautiful and determined, the way she used to. #sprecher:erzaehler
 Then a picture slides in front of the board, the final of 2001. Her queen, far forward. #sprecher:erzaehler #musik:aus #bild:schraege
-Behind it, on the same diagonal, the square her rook wanted. And Joe's bishop, in the corner. #sprecher:erzaehler
+Behind it, on the same diagonal, the square her rook wanted. And her opponent's bishop, in the corner. #sprecher:erzaehler
 You go cold. It isn't this game. But Mom looks at the board as if it were. #sprecher:erzaehler #pause:2
 * [“Ambrose.”]
 - I see it. #sprecher:ambrose #stimmung:ueberrascht
@@ -566,14 +590,14 @@ Pins. Want some? #sprecher:hank #stimmung:laechelt
 ~ return siegeIronwoodHankPartie + remisIronwoodHankPartie > 0
 
 === big_joe_hank_partie_offen ===
-The puzzles are done, buddy. But a game against Hank comes with it. #sprecher:bigJoe #stimmung:laechelt
+The puzzles are done, pal. But a game against Hank comes with it. #sprecher:bigJoe #stimmung:laechelt
 If you can last a game against Hank, you can last mine. He's standing between the tables. #sprecher:bigJoe #stimmung:laechelt
 -> END
 
 // Pflichtpartie gegen Hank (Auftrag des Autors, 14.12.2026), nach beiden Aufgabenreihen.
 === hank_partie ===
 {ausgangIronwoodHankPartie == "niederlage": -> hank_partie_wieder}
-Hank pulls up a chair and sits down without a word. #sprecher:erzaehler #schwenk:hank
+Hank points at an empty chair without a word. #sprecher:erzaehler #schwenk:hank
 Puzzles are one shift. A game is the whole week. #sprecher:hank #stimmung:neutral
 You playing? #sprecher:hank #stimmung:neutral
 * [“I'm playing.”]
@@ -666,7 +690,7 @@ The king is just an ordinary piece. There's no check, and it can be captured too
 
 === priya_raeuberschach_erstmals ===
 -> priya_raeuberschach_regel ->
-At summer camp in Pinewood, Ezra, the counselor, won with it every evening. He gave away his queen on the first move, on purpose. #sprecher:priya #stimmung:lacht
+At summer camp in Pinewood, Ezra, the counselor, won with it every evening. He gave away his queen on the second move, on purpose. #sprecher:priya #stimmung:lacht
 {not abschiedGesehen:
     Losing in order to win. A strange kind of statics. #sprecher:ambrose #stimmung:nachdenklich
 }
@@ -776,7 +800,7 @@ And after that I'll show you Losing Chess. I brought it back from summer camp in
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === big_joe_unterwegs ===
 Big Joe sits outside on a bench in front of the flowerbed, jacket open, a thermos between his boots. #sprecher:erzaehler
-Shift's over. The canteen gets me back later. #sprecher:bigJoe #stimmung:laechelt
+Shift's over. The cafeteria gets me back later. #sprecher:bigJoe #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt hank zu manchen Stunden

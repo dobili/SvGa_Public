@@ -38,13 +38,16 @@ GEPRUEFT: dict[tuple[str, str], str] = {
     ("herausforderer-3.ink", "Ich bin Pia. Das ist meine Dame"): (
         "Liebe zur Dame, kein Spielversprechen; die Folgezeilen sind gemessen (Schachs, Damentausch)"
     ),
-    ("herausforderer-3.ink", "Meine Dame hat sich erholt"): "Spaß vor der Revanche",
+    (
+        "herausforderer-3.ink",
+        "{partienHerausfordererPia > 0:Meine Dame hat sich erholt",
+    ): "Spaß vor der Revanche",
     ("herausforderer-3.ink", "Turm weg, Dame weg, und am Ende Matt"): WUNSCH + " („Das ist mein Traum“)",
     ("herausforderer-3.ink", "Beim Schach ist es genauso. Ein Bauer ist eine Münze"): (
         "Grundsatz über Material, keine Zusage über das eigene Spiel"
     ),
     ("herausforderer-4.ink", "Am Brett genauso: ziehen, angreifen"): SCHWAECHE,
-    ("herausforderer-4.ink", "Willkommen im „Bim Bum“"): BEGRUESSUNG,
+    ("herausforderer-4.ink", "{amplatz:Willkommen im „Bim Bum“"): BEGRUESSUNG,
     ("herausforderer-4.ink", "Ich suche die schöne Kombination"): (
         "nennt die Schwäche gleich mit („spiele ich sie trotzdem“); Charakter „traeumer“"
     ),

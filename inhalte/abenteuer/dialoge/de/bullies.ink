@@ -234,7 +234,7 @@ Rae und Kip spielen wie ich. Wenn du mich schlägst, hören sie vielleicht mal z
 
 === zane_wieder ===
 {
-- bullyZaneBesiegt and ausgangBullyZane == "sieg" or ausgangBullyZaneVorgabe == "sieg" or ausgangBullyZaneLangsam == "sieg": Ah, du schon wieder. Das letzte Mal war Glück, das weißt du, oder? #sprecher:zane #stimmung:bitter
+- bullyZaneBesiegt: Ah, du schon wieder. Das letzte Mal war Glück, das weißt du, oder? #sprecher:zane #stimmung:bitter
 - bullyZaneNiederlagen > 0: Revanche? Klar. Ich brauch eh noch einen Clip. #sprecher:zane #stimmung:lacht
 - else: Na? Doch Lust auf ein bisschen Tempo? #sprecher:zane #stimmung:lacht
 }
@@ -249,7 +249,7 @@ Rae und Kip spielen wie ich. Wenn du mich schlägst, hören sie vielleicht mal z
     ~ bullyZaneFassung = "Vorgabe"
     -> zane_vor_partie
 + {bullyZaneNiederlagen >= 2} [„Drei Minuten und zwei Sekunden je Zug?“]
-    {not ambroseFehlt(): Frag ihn nach zwei Sekunden je Zug. Zwei Sekunden reichen für einen Gedanken. #sprecher:ambrose #stimmung:nachdenklich}
+    {not ambroseFehlt(): Klug gefragt. Zwei Sekunden reichen für einen Gedanken. #sprecher:ambrose #stimmung:nachdenklich}
     Drei plus zwei? Okay, Oma-Modus. Ändert nichts. #sprecher:zane #stimmung:lacht
     ~ bullyZaneFassung = "Langsam"
     -> zane_vor_partie
@@ -346,10 +346,10 @@ Lag nur am Handy. Das hat vibriert. #sprecher:zane #stimmung:bitter
 // Remis nach Zeit ohne Mattmaterial (Regel: Kapitel 0): Ambrose erklärt es als Lehre.
 === zeitremis_lehre ===
 {ambroseFehlt():
-    Die Uhr war unten, aber mit dem, was noch auf dem Brett stand, konnte niemand mattsetzen. Dann ist es Remis. #sprecher:erzaehler
+    Deine Uhr war unten, aber die andere Seite hatte zu wenig zum Mattsetzen. Dann ist es Remis. #sprecher:erzaehler
 - else:
-    Die Uhr fiel, ja. Aber mit dem, was er noch hatte, kann man nicht mattsetzen. Dann ist es Remis, so will es die Regel. #sprecher:ambrose #stimmung:laechelt
-    Merk es dir: Wer flaggen will, braucht noch Figuren, die mattsetzen könnten. #sprecher:ambrose #stimmung:laechelt
+    Die Uhr fiel, ja. Aber mit so wenigen Figuren kann die andere Seite nicht mattsetzen. Dann ist es Remis, so will es die Regel. #sprecher:ambrose #stimmung:laechelt
+    Merk es dir: Wer auf Zeit gewinnen will, braucht noch Figuren, die mattsetzen könnten. #sprecher:ambrose #stimmung:laechelt
 }
 ->->
 
@@ -376,7 +376,7 @@ Mika und Brick lachen hinter ihr. Mika hält das Handy auf dich. #sprecher:erzae
 
 === rae_wieder ===
 {
-- bullyRaeBesiegt and ausgangBullyRae == "sieg" or ausgangBullyRaeVorgabe == "sieg" or ausgangBullyRaeLangsam == "sieg": Das war gestern. Heute renn ich schneller. #sprecher:rae #stimmung:bitter
+- bullyRaeBesiegt: Das war letztes Mal. Heute renn ich schneller. #sprecher:rae #stimmung:bitter
 - bullyRaeNiederlagen > 0: Noch mal? Gern. Meine Bauern haben Hunger. #sprecher:rae #stimmung:lacht
 - else: Na, traust du dich jetzt? #sprecher:rae #stimmung:lacht
 }
@@ -391,7 +391,7 @@ Mika und Brick lachen hinter ihr. Mika hält das Handy auf dich. #sprecher:erzae
     ~ bullyRaeFassung = "Vorgabe"
     -> rae_vor_partie
 + {bullyRaeNiederlagen >= 2} [„Drei Minuten und zwei Sekunden je Zug?“]
-    {not ambroseFehlt(): Bitte um zwei Sekunden je Zug. Gegen einen Sturm hilft, wer einmal Luft holt. #sprecher:ambrose #stimmung:nachdenklich}
+    {not ambroseFehlt(): Gut so. Gegen einen Sturm hilft, wer einmal Luft holt. #sprecher:ambrose #stimmung:nachdenklich}
     Drei plus zwei. Weil du's bist. Langweilig, aber okay. #sprecher:rae #stimmung:lacht
     ~ bullyRaeFassung = "Langsam"
     -> rae_vor_partie
@@ -507,7 +507,7 @@ Ihr da drin spielt eine Partie pro Nachmittag. Ich spiel sechzig, bevor ihr die 
 
 === kip_wieder ===
 {
-- bullyKipBesiegt and ausgangBullyKip == "sieg" or ausgangBullyKipVorgabe == "sieg" or ausgangBullyKipLangsam == "sieg": Einmal ist keinmal. Setz dich. #sprecher:kip #stimmung:bitter
+- bullyKipBesiegt: Einmal ist keinmal. Setz dich. #sprecher:kip #stimmung:bitter
 - bullyKipNiederlagen > 0: Revanche? Gern. Ich brauch eh noch Punkte. #sprecher:kip #stimmung:lacht
 - else: Noch da? Eine Minute hast du sicher übrig. #sprecher:kip #stimmung:lacht
 }
@@ -522,7 +522,7 @@ Ihr da drin spielt eine Partie pro Nachmittag. Ich spiel sechzig, bevor ihr die 
     ~ bullyKipFassung = "Vorgabe"
     -> kip_vor_partie
 + {bullyKipNiederlagen >= 2} [„Drei Minuten und zwei Sekunden je Zug?“]
-    {not ambroseFehlt(): Bitte ihn um drei Minuten und zwei Sekunden je Zug. Dann zählt das Brett, nicht die Hand. #sprecher:ambrose #stimmung:nachdenklich}
+    {not ambroseFehlt(): Klug gefragt. Dann zählt das Brett, nicht die Hand. #sprecher:ambrose #stimmung:nachdenklich}
     Drei plus zwei? Das ist ja fast Fernschach. Na gut. #sprecher:kip #stimmung:lacht
     ~ bullyKipFassung = "Langsam"
     -> kip_vor_partie
@@ -532,7 +532,7 @@ Ihr da drin spielt eine Partie pro Nachmittag. Ich spiel sechzig, bevor ihr die 
 
 === kip_vor_partie ===
 // Ansage (ansagen.json, Merkmal abtausch): Stil „vereinfacher“, er tauscht, bis nur die Uhr zählt.
-Eine Minute. Du brauchst länger zum Nachdenken. Ich tausch alles ab, dann zählt nur die Uhr. #sprecher:kip #stimmung:lacht
+{bullyKipFassung == "":Eine Minute. Du brauchst länger zum Nachdenken.|Mehr Zeit hilft dir auch nicht.} Ich tausch alles ab, dann zählt nur die Uhr. #sprecher:kip #stimmung:lacht
 ~ spieltBullyKip = true
 ~ bullyKipGespielt = true
 ~ ausgangBullyKip = ""
@@ -570,7 +570,7 @@ Eine Minute. Du brauchst länger zum Nachdenken. Ich tausch alles ab, dann zähl
 }
 
 === kip_nach_sieg_bully ===
-{endeBullyKip == "zeit" or endeBullyKipVorgabe == "zeit" or endeBullyKipLangsam == "zeit":Geflaggt. Das ist auch ein Skill.|Sechzig Sekunden. Mehr brauch ich nicht.} #sprecher:kip #stimmung:lacht
+{endeBullyKip == "zeit" or endeBullyKipVorgabe == "zeit" or endeBullyKipLangsam == "zeit":Geflaggt. Das ist auch ein Skill.|{bullyKipFassung == "Langsam":Siehst du? Mit mehr Zeit geht's genauso.|Sechzig Sekunden. Mehr brauch ich nicht.}} #sprecher:kip #stimmung:lacht
 Er trinkt einen Schluck aus der Dose und sieht schon zum Nächsten. #sprecher:erzaehler
 -> kip_gegen ->
 -> kip_ende
@@ -634,7 +634,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 ~ bullyDanteAngesprochen = bullyDanteAngesprochen + 1
 {
 - nadelRiverton > 0 and bullyDanteAngesprochen <= 3: Club-Schach, gähn. Eine Nadel fürs Langsamspielen. #sprecher:dante #stimmung:spoettisch
-- else: {~Premoves, Bruder. Ich denk nicht nach, ich zieh.|Du rechnest noch? Ich bin schon drei Züge weiter.|Bullet ist Schach für Leute mit Reflexen. Dein Club spielt Schach für Rentner.} #sprecher:dante #stimmung:spoettisch
+- else: {~Premoves, sag ich nur. Ich denk nicht nach, ich zieh.|Du rechnest noch? Ich bin schon drei Züge weiter.|Bullet ist Schach für Leute mit Reflexen. Dein Club spielt Schach für Rentner.} #sprecher:dante #stimmung:spoettisch
 }
 {amplatz:Du denkst an die langen Partien im Club. Langweilig war keine davon.|Du denkst an die langen Partien im Club. Keine davon war langweilig.} #sprecher:erzaehler
 -> dante_angebot
@@ -653,7 +653,8 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 {
 - ausgangBullyDante == "sieg": -> dante_nach_sieg_held
 - ausgangBullyDante == "niederlage":
-    Dante lacht, ohne vom Handy aufzusehen. Zu langsam, Bruder. #sprecher:erzaehler
+    Dante lacht, ohne vom Handy aufzusehen. #sprecher:erzaehler
+    Viel zu langsam. #sprecher:dante #stimmung:spoettisch
     Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 - ausgangBullyDante == "remis":
     Remis. Gähn. #sprecher:dante #stimmung:gelangweilt
@@ -719,7 +720,8 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 {
 - ausgangBullyJojo == "sieg": -> jojo_nach_sieg_held
 - ausgangBullyJojo == "niederlage":
-    Jojo lacht laut und tippt auf ihre Uhr. Zeit ist um! #sprecher:erzaehler
+    Jojo lacht laut und tippt auf ihre Uhr. #sprecher:erzaehler
+    Zeit ist um! #sprecher:jojo #stimmung:spoettisch
     Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 - ausgangBullyJojo == "remis":
     Remis. Gähn. #sprecher:jojo #stimmung:gelangweilt
@@ -785,7 +787,8 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 {
 - ausgangBullyMika == "sieg": -> mika_nach_sieg_held
 - ausgangBullyMika == "niederlage":
-    Mika filmt dein Gesicht. Das wird ein Clip, Chat. #sprecher:erzaehler
+    Mika filmt dein Gesicht. #sprecher:erzaehler
+    Das wird ein Clip, Chat. #sprecher:mika #stimmung:spoettisch
     Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 - ausgangBullyMika == "remis":
     Remis. Gähn. #sprecher:mika #stimmung:gelangweilt
@@ -852,7 +855,8 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 {
 - ausgangBullyBrick == "sieg": -> brick_nach_sieg_held
 - ausgangBullyBrick == "niederlage":
-    Brick gähnt demonstrativ. War klar. #sprecher:erzaehler
+    Brick gähnt demonstrativ. #sprecher:erzaehler
+    War klar. #sprecher:brick #stimmung:spoettisch
     Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 - ausgangBullyBrick == "remis":
     Remis. Gähn. #sprecher:brick #stimmung:gelangweilt
@@ -984,7 +988,8 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 {
 - ausgangBullySloane == "sieg": -> sloane_nach_sieg_held
 - ausgangBullySloane == "niederlage":
-    Sloane hält das Handy hoch und lacht. Reingefallen! #sprecher:erzaehler
+    Sloane hält das Handy hoch und lacht. #sprecher:erzaehler
+    Reingefallen! #sprecher:sloane #stimmung:spoettisch
     Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 - ausgangBullySloane == "remis":
     Remis. Gähn. #sprecher:sloane #stimmung:gelangweilt

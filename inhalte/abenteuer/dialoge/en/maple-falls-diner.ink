@@ -19,6 +19,7 @@
 //    Pacht; danach hängt das zweite gerahmte Tischset, und der Kakao geht aufs Haus.
 
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR pachtAbendErzaehlt = false
 VAR hectorCGesehen = false
 VAR hectorBGesehen = false
 VAR held = "Du"
@@ -82,7 +83,7 @@ EXTERNAL gibFund(kennung)
     -> hector_sets
 }
 ~ hectorGetroffen = true
-Order up! #sprecher:hector #stimmung:froh
+Order in! #sprecher:hector #stimmung:froh
 {dinerAbendErlebt:Hector is standing behind the counter.|Behind the counter stands a man in an apron.} Next to the register lies a stack of paper placemats, each with a chess puzzle on it. #sprecher:erzaehler
 Those are lying there because I never solve one. I buy them every week anyway. #sprecher:hector #stimmung:laechelt
 {dinerAbendErlebt:Since your arrow the other day, I know: it can be done. If I ever get one myself, fries are on the house.|Someday somebody's gonna walk in who can do it. Then fries are on the house.} #sprecher:hector #stimmung:laechelt
@@ -121,7 +122,7 @@ Most people just nod. But I know what it means. #sprecher:hector #stimmung:laech
 ~ hectorCGesehen = true
 Did you hear? I solved one. #sprecher:hector #stimmung:froh
 Myself! Mate in two! #sprecher:hector #stimmung:froh
-First I moved the queen, then I noticed that's wrong, then the rook. And then there it was. #sprecher:hector #stimmung:laechelt
+First I thought, I'm never giving up the queen. Then I gave her up, then the rook. And then there it was. #sprecher:hector #stimmung:laechelt
 Mate. #sprecher:hector #stimmung:laechelt
 * [“Congratulations, Hector.”]
 * (dauer) [“How long did it take?”]
@@ -146,7 +147,7 @@ He wanted to know what I pay for the lease. And how long the contract still runs
 * [“He can't do anything to you.”]
     Maybe not. But he wrote everything down. #sprecher:hector #stimmung:bitter
 - He hangs the dish towel over his shoulder. {dinerAbendErlebt and nadelMapleFalls > 0:The framed placemat on the wall hangs a little crooked.|The stack of placemats next to the register is a little crooked.} #sprecher:erzaehler
-Order up. #sprecher:hector #stimmung:nachdenklich
+Order in. #sprecher:hector #stimmung:nachdenklich
 -> hector_sets
 
 // ---------------------------------------------------------------- Tischsets (Buchrätsel)
@@ -241,11 +242,17 @@ Come back to me at the counter when you're ready. #sprecher:hector #stimmung:fro
 -> END
 
 === pacht_abend_angebot ===
+{pachtAbendErzaehlt:
+    The boards are set up, people are waiting. Shall we start? #sprecher:hector #stimmung:froh
+    -> wahl
+}
+~ pachtAbendErzaehlt = true
 Hector has made posters, a big chessboard and a coffee cup on them. You spend the afternoon taking them all over Maple Falls and sticking them on the lampposts. #sprecher:erzaehler #szenenbild:brueckePlakateMaple
 When you get back, Hector is already setting boards out on the tables. #sprecher:erzaehler #szenenbild:brueckeDinerAufbau
 In the evening the diner is full. There are boards on five tables, and next to the register an empty coffee can with a slot in the lid. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 Five boards, five opponents. You go from table to table, and at each one there's already a position where you're better. #sprecher:hector #stimmung:froh
 Three wins, and people stay till the end. Whoever stays, orders. I did the math. Roughly. #sprecher:hector #stimmung:lacht
+- (wahl)
 + [Start the chess night]
     ~ beginneSimultan("mapleFalls.schachabend")
     -> END
@@ -269,16 +276,16 @@ One more round? The boards are still set up, and the coffee's fresh. #sprecher:h
 {pachtFertig: -> END}
 ~ pachtFertig = true
 After the last board the whole diner applauds. Hector empties the can onto the counter and counts, twice. #sprecher:erzaehler #schwenk:hector
-{schachabendPunkte >= 4:You beat almost everybody, and nobody left. Most of them ordered something else.|Three wins. Just like I figured.} #sprecher:hector #stimmung:froh
+{schachabendPunkte >= 5:You beat all five, and nobody left. Most of them ordered something else.|{schachabendPunkte >= 4:Hardly anybody stood a chance against you, and nobody left. Most of them ordered something else.|It was enough. Just like I figured.}} #sprecher:hector #stimmung:froh
 With what people ordered tonight, I can pay the lease a year in advance. Barely. But it's enough. #sprecher:hector #stimmung:froh
 And the owner called. He heard about tonight. He won't sell as long as somebody's playing chess in here. #sprecher:hector #stimmung:laechelt
 Hector takes the picture of the plant off the wall and hangs up a second frame. Inside it, a placemat with an arrow drawn on it. #sprecher:erzaehler
 This one I solved myself. First the queen, then the rook. And then there it was. #sprecher:hector #stimmung:froh #brett:anastasia
-He presses a fresh placemat into your hand. At the top it says: “Maple Falls Chess Night, No. 1”. #sprecher:erzaehler
+He presses a fresh placemat into your hand. At the top it says: “Maple Falls Chess Night, No. 1.” #sprecher:erzaehler
 ~ gibFund("tischsetNr1")
 And from now on your cocoa is on the house. Forever. Or until the next lease. #sprecher:hector #stimmung:lacht
 -> END
 
 === hector_e ===
-{~Cocoa? It's on the house, I promised.|Chess night again next month. People are already asking.|The second placemat hangs straight. I used a spirit level.} #sprecher:hector #stimmung:froh
+{~Cocoa? It's on the house, I promised.|Chess night again next month. People are already asking.|The second placemat hangs straight. I used a level.} #sprecher:hector #stimmung:froh
 -> hector_sets

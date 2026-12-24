@@ -61,7 +61,7 @@ Ein Mädchen mit Ranger-Mütze hält sich die Augen zu und zählt leise Züge. #
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindPip == 1:
         Pip nimmt die Hände von den Augen. #sprecher:erzaehler
-        Mein Turm stand auf h1. Die ganze Zeit. #sprecher:pip #stimmung:ueberrascht
+        Ich hab gewusst, wo mein Turm steht. Die ganze Zeit. #sprecher:pip #stimmung:ueberrascht
     - else:
         Schon wieder. Nächstes Mal schreib ich mir den Turm auf die Hand. #sprecher:pip #stimmung:lacht
     }
@@ -196,7 +196,7 @@ Ein Mann in grüner Uniformjacke steht am Feuer, die Hände in den Taschen. #spr
 {ausgangWegCrossroadsPinewoodBlindGreta:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindGreta == 1:
-        Greta legt den Stift hin. #sprecher:erzaehler
+        Greta macht die Augen auf. #sprecher:erzaehler
         Das hat hier lange keiner geschafft. Die anderen müssen den Kaffee bezahlen. #sprecher:greta #stimmung:froh
     - else:
         Schon wieder. Ich schreib die Partie ins Hüttenbuch. #sprecher:greta #stimmung:lacht
@@ -204,7 +204,7 @@ Ein Mann in grüner Uniformjacke steht am Feuer, die Hände in den Taschen. #spr
 - "remis":
     Remis gegen mich, blind. Das steht morgen im Hüttenbuch. #sprecher:greta #stimmung:laechelt
 - "niederlage":
-    Du hast gut gesehen, bis zum zwanzigsten Zug. Dann wurde es dunkel. Das kommt mit der Zeit. #sprecher:greta #stimmung:laechelt
+    Du hast lange gut gesehen. Dann wurde es dunkel. Das kommt mit der Zeit. #sprecher:greta #stimmung:laechelt
 - else:
     Aufgehört. Der Kaffee ist trotzdem gut. #sprecher:greta #stimmung:laechelt
 }

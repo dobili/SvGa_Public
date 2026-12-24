@@ -85,7 +85,7 @@ Auf den Spieltisch fällt die Sonne in einer schrägen Säule durch das Loch im 
 Ich hab hier dreißig Jahre nach Gold gesucht. Ich glaub, ich hab die ganze Zeit auf was anderes gewartet. #sprecher:pruitt #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 6 und 7): Auf dem Tisch liegt schon das alte Saloonbrett; {held} und {rivale} gehen an den Tisch (vorher standen sie drei Felder daneben).
 Du schiebst das alte Brett des Saloons beiseite und legst deins auf den Tisch. Altes Holz, dunkle Ecken. #sprecher:erzaehler #bild:tagebuch_zettel #gehe:held>6,8;victor>11,8 #schwenk:gt10TischDunkel
-A. W. 1857. Daneben Junos Tagebuch mit acht eingeklebten Zetteln aus acht Städten. #sprecher:erzaehler
+A. W. 1857. Daneben Junos Tagebuch mit acht eingeklebten Zetteln, von Maple Falls bis Summit City. #sprecher:erzaehler
 {briefGelesen:
     Und Hales Brief mit dem gebrochenen Siegel, auf der Rückseite vier Züge in senkrechter Schrift. #sprecher:erzaehler
 }
@@ -130,13 +130,13 @@ So. So. #sprecher:ambrose #stimmung:friedlich
 Da ist er. #sprecher:ambrose #stimmung:friedlich
 ~ fernpartieAufgebaut = true
 Diese Partie gehört euch. Keine Karten. #sprecher:ambrose #stimmung:laechelt
-Kein Wort von mir. Die nächsten Züge sind deine. #sprecher:ambrose #stimmung:laechelt
+Kein Wort von mir. Die ersten Züge liegen auf der Hand. Danach gehört sie dir. #sprecher:ambrose #stimmung:laechelt
 + [„Ich spiele für dich.“]
 - Nein. Du spielst für dich, mit meinen Figuren. #sprecher:ambrose #stimmung:nachdenklich
 Das ist ein Unterschied, und er ist mir wichtig. #sprecher:ambrose #stimmung:nachdenklich
 Ein Turm gegen zwei Springer. Du stehst besser. #sprecher:erzaehler #musik:aus
 Aber zwei Springer sind wie zwei Hunde, die ein Schaf nicht aus den Augen lassen. #sprecher:erzaehler
-+ [Den ersten Zug machen]
++ [Anfangen]
     ~ beginnePartie("ghostTown.fernpartie")
     -> END
 + [„Gleich.“]
@@ -146,7 +146,7 @@ Aber zwei Springer sind wie zwei Hunde, die ein Schaf nicht aus den Augen lassen
 === fernpartie_bereit ===
 Die Stellung steht noch unter dem Loch im Dach. {rivale}s Bauer steht auf b5. #sprecher:erzaehler
 Diese Partie gehört euch. Kein Wort von mir. #sprecher:ambrose #stimmung:laechelt
-+ [Den ersten Zug machen]
++ [Anfangen]
     ~ beginnePartie("ghostTown.fernpartie")
     -> END
 + [„Gleich.“]
@@ -184,7 +184,7 @@ Du weißt es nicht. #sprecher:erzaehler #pause:2
 {ausgangGhostTownFernpartie == "sieg":
     {rivale} sieht lange auf das Brett. Dann gibt {rv_er} dir die Hand. #sprecher:erzaehler
 - else:
-    Mehr ist nicht mehr zu wollen. Remis? #sprecher:victor #stimmung:laechelt
+    Mehr ist hier nicht zu holen. Remis? #sprecher:victor #stimmung:laechelt
     -> verzaehlt ->
 }
 Ambrose steht neben dem Tisch und sieht auf das ganze Brett. Er weint. #sprecher:erzaehler #stimmung:weintUndLaechelt #musik:aus #geist:ambrose
@@ -248,7 +248,7 @@ Bleibt über Nacht. Wenn es dunkel ist, stehen über Ghost Town mehr Sterne als 
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
 Mr. Pruitt kommt von der Schwingtür herüber. #sprecher:erzaehler #gehe:pruitt>held
 Hinter dem Tresen ist nur Staub. Kommt mit, ich zeig euch was Besseres: die alte Mine. #sprecher:pruitt #stimmung:laechelt
-{tageszeit == "abend" or tageszeit == "nacht":Am nächsten Nachmittag|Am Nachmittag} steht ihr vor der Mine. Mit dem Metalldetektor deutet er auf den vernagelten Eingang: Da drin liegt noch Silber, aber hinein geht keiner. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
+{tageszeit == "abend" or tageszeit == "nacht":Am nächsten Nachmittag|Am Nachmittag} steht ihr vor der Mine. Mit dem Metalldetektor deutet er auf den vernagelten Eingang: Da drin liegt noch Gold, aber hinein geht keiner. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
 Den Sonnenuntergang seht ihr von einer alten Lore aus, vor euch das Fördergerüst. #sprecher:erzaehler #szenenbild:brueckeMineAbend #uhr:abend
 Die Nacht verbringt ihr im Saloon. Mr. Pruitt lässt eine Laterne brennen. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 Du kannst nicht schlafen. #sprecher:erzaehler

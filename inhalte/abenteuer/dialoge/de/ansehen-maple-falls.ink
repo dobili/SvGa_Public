@@ -74,7 +74,7 @@ VAR abschiedGesehen = false
     ~ angesehenTischPizzakarton = true
     Unter einem Tischbein steckt ein gefalteter Pizzakarton. Der Tisch wackelt nicht mehr, fast nicht. #sprecher:erzaehler
     {not abschiedGesehen:
-        Bei uns legte man ein Spielkartenblatt unter. Herz Sieben, meistens. #sprecher:ambrose #stimmung:lacht
+        Bei uns legte man eine Spielkarte unter. Herz Sieben, meistens. #sprecher:ambrose #stimmung:lacht
     }
 }
 -> END
@@ -184,7 +184,7 @@ VAR abschiedGesehen = false
     ~ angesehenBrettOhneDame = true
     Auf einem Brett fehlt die schwarze Dame. An ihrer Stelle steht ein Radiergummi. #sprecher:erzaehler
     {not abschiedGesehen:
-        Wenigstens zieht diese Dame nicht zu früh heraus. #sprecher:ambrose #stimmung:lacht
+        Wenigstens kommt diese Dame nicht zu früh heraus. #sprecher:ambrose #stimmung:lacht
     }
 }
 -> END

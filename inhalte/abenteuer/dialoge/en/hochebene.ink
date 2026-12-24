@@ -134,7 +134,7 @@ She pushes the falcon and the bison over to you. Yours come onto the board when 
 - "remis":
     A draw. #sprecher:kira #stimmung:laechelt
     Kira nods. #sprecher:erzaehler
-    For the second time, that's really good. #sprecher:kira #stimmung:laechelt
+    Against me, that's really good. #sprecher:kira #stimmung:laechelt
 - else:
     Kira gathers up the pieces. #sprecher:erzaehler
     The falcon came from behind again, didn't it? It always does. #sprecher:kira #stimmung:laechelt
@@ -193,7 +193,7 @@ Poor knight. All alone, no falcon coming in behind it. #sprecher:annek #stimmung
 And the rook has to do the work the bison is usually there for. Poor thing. #sprecher:annek #stimmung:lacht
 You explain why every piece is worth more without reinforcements in hand, and why the game starts more slowly. #sprecher:erzaehler
 After a quarter of an hour she plays her first game with nothing in hand. She loses, laughs and sets up again right away. #sprecher:erzaehler
-Tomorrow is Diploma Day. Come by again, you won't recognise the schoolyard. #sprecher:annek #stimmung:froh
+Tomorrow is Diploma Day. Come by again, you won't recognize the schoolyard. #sprecher:annek #stimmung:froh
 {not abschiedGesehen:
     Two games on the same board. I always thought there was only one. #sprecher:ambrose #stimmung:friedlich
 }
@@ -261,7 +261,7 @@ Up here everything's dust. #sprecher:joss #stimmung:lacht
 
 === steintisch ===
 {kiraGetroffen:
-    The squares are carved into the stone table, half weathered away. Next to them someone has written in chalk: “Kira 14, Cousin 3”. #sprecher:erzaehler
+    The squares are carved into the stone table, half weathered away. Next to them someone has written in chalk: “Kira 14, Cousin 3.” #sprecher:erzaehler
 - else:
     A flat stone like a table, with carved squares. Eight by eight. #sprecher:erzaehler
 }
@@ -273,7 +273,7 @@ Up here everything's dust. #sprecher:joss #stimmung:lacht
 -> END
 
 === aushang ===
-Notes hang on the school bulletin board: “Basketball Tuesdays”, “Summer bus schedule” and “School Falcon and Bison tournament, sign up with Ms. Vell”. #sprecher:erzaehler
+Notes hang on the school bulletin board: “Basketball Tuesdays”, “Summer bus schedule” and “School Falcon and Bison tournament, sign up with Ms. Vell.” #sprecher:erzaehler
 {annekSchachGelernt:
     Below them, brand new and in marker: “Chess club, Fridays. Beginners welcome. The teacher too.” #sprecher:erzaehler
 }
@@ -306,10 +306,10 @@ VAR ambroseSprichtWieder = false
 === ereignis_diplom ===
 {
 - not annekSchachGelernt:
-    The poster says “Diploma Day – coming soon!”. Nothing is set up yet. #sprecher:erzaehler
+    The poster says “Diploma Day – coming soon!” Nothing is set up yet. #sprecher:erzaehler
     -> END
 - not diplomtagAufgebaut:
-    The poster now says “Diploma Day – tomorrow!”. #sprecher:erzaehler
+    The poster now says “Diploma Day – tomorrow!” #sprecher:erzaehler
     -> END
 - diplomFertig:
     Kira has taped her diploma to the bleachers. With a falcon and a bison. #sprecher:erzaehler
@@ -387,7 +387,7 @@ But it doesn't. #sprecher:erzaehler
 -> END
 
 === schild_schule ===
-A signpost: “School 400 m”. Someone has drawn a little bison underneath. #sprecher:erzaehler
+A signpost: “School 400 m.” Someone has drawn a little bison underneath. #sprecher:erzaehler
 -> END
 
 === bus ===
@@ -408,10 +408,10 @@ Kira comes running across the yard, a stack of painted diplomas in her hands. #s
 === annek_unterwegs ===
 {
 - tageszeit == "abend":
-    {annekGetroffen:Annek|A woman in a tracksuit jacket} is standing by the rock towers, watching the light on the stone. #sprecher:erzaehler
+    {annekGetroffen:Annek|A woman in a track jacket} is standing by the rock towers, watching the light on the stone. #sprecher:erzaehler
     In the evening I don't calculate. I look. Tomorrow morning at the school. #sprecher:annek #stimmung:laechelt
 - else:
-    {annekGetroffen:Annek|A woman in a tracksuit jacket} is standing in the gym, picking the balls up off the floor. #sprecher:erzaehler
+    {annekGetroffen:Annek|A woman in a track jacket} is standing in the gym, picking the balls up off the floor. #sprecher:erzaehler
     The board won't run away. Balls first, then fractions. #sprecher:annek #stimmung:laechelt
 }
 -> END
@@ -421,7 +421,7 @@ Kira comes running across the yard, a stack of painted diplomas in her hands. #s
 === kira_unterwegs ===
 {
 - tageszeit == "tag":
-    {kiraGetroffen:Kira|A girl in a denim jacket} is standing in the schoolyard, eating an apple down to the stalk. #sprecher:erzaehler
+    {kiraGetroffen:Kira|A girl in a denim jacket} is standing in the schoolyard, eating an apple down to the stem. #sprecher:erzaehler
     Lunch. At one I'm back at the rock towers. #sprecher:kira #stimmung:froh
 - else:
     {kiraGetroffen:Kira|A girl in a denim jacket} is standing in the gym, throwing a ball against the wall, always at the same spot. #sprecher:erzaehler

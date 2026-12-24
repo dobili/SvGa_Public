@@ -295,7 +295,7 @@ Das Tablet steht aufgeklappt in seiner Tastaturhülle auf dem Schreibtisch. ZERO
 In der Ecke: „Partie 1847“. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 22): im Szenenbild Hotelzimmer ist der Stuhl leer (Bildwunsch: Ambrose durchscheinend auf dem Stuhl).
 Du hast es nicht eingeschaltet. Auf dem Stuhl davor sitzt Ambrose, so blass im Flackern, dass du den Stuhl durch ihn hindurch siehst. #sprecher:erzaehler #geist:ambrose
-Das Licht geht durch ihn hindurch. #sprecher:erzaehler
+Er wirft keinen Schatten. #sprecher:erzaehler
 * [„Wie hast du das angemacht?“]
 - Ich weiß es nicht. Ich habe es mir gewünscht. #sprecher:ambrose #stimmung:gebannt
 Sehr. #sprecher:ambrose #stimmung:gebannt
@@ -335,7 +335,7 @@ Was ist mit dir? #sprecher:ambrose #stimmung:nachdenklich
 * [Warten]
 - Auf dem Tablet beginnt Partie 1853, und sein Blick geht hin. Nur einen Augenblick. #sprecher:erzaehler
 Aber er geht hin. Er antwortet nicht. #sprecher:erzaehler
-Du drehst dich zur Wand. Das Licht flackert weiter über die Decke. #sprecher:erzaehler
+Du legst dich wieder hin und drehst dich zur Wand. Das Licht flackert weiter über die Decke. #sprecher:erzaehler
 Du machst die Augen zu und siehst es trotzdem. #sprecher:erzaehler
 ~ setzeToenung("keine")
 -> hotel_morgen

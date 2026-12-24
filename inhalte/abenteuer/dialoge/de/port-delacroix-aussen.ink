@@ -111,8 +111,13 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 {(nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet) and not abschiedPortDelacroixGesehen: -> abschied_mama}
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
     Am Fahrplan: Wüstenzug nach Westen, Halt am Canyon. Der Zug wartet schon. Hinter den Bergen liegt Desert Springs. #sprecher:erzaehler
-    Der Zug fährt durch die Nacht. #sprecher:erzaehler #uhr:nacht
-    Dann rattert er stundenlang durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
+    // Dieselbe Strecke dauert beim Abschied von Mama einen Vormittag (Lektorat 24.12.2026).
+    {tageszeit == "morgen":
+        Er rattert stundenlang durch flaches, rotes Land, bis er mittags am Canyon hält. #sprecher:erzaehler #uhr:tag #szenenbild:zugWueste
+    - else:
+        Um diese Zeit fährt nur der Bummelzug. Er hält überall und braucht die ganze Nacht. #sprecher:erzaehler #uhr:nacht
+        Dann rattert er durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
+    }
 - else:
     Am Fahrplan steht der Wüstenzug nach Westen, Halt am Canyon. Erst willst du hier noch etwas zu Ende bringen. #sprecher:erzaehler
 }
@@ -126,6 +131,7 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
 Am Morgen rollt der Wüstenzug nach Westen in den Bahnhof ein. Mama bleibt hier; das Notzelt braucht sie noch ein paar Tage. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen #fahrzeug:wuestenzugFahrt>ankunft
 Fahr, {held}. In sechs Monaten bist du weitergekommen als ich in fünfundzwanzig Jahren. #sprecher:mutter #stimmung:laechelt
+Hinter dem Canyon liegt Desert Springs. Miss Odile sagt, da spielt ein Mädchen, das schneller opfert, als andere denken. #sprecher:mutter #stimmung:laechelt
 Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 * [Mama umarmen]
 - Sie riecht nach Desinfektionsmittel und Meer. #sprecher:erzaehler
@@ -353,7 +359,7 @@ Gleich. Das Wasser steht still – noch einmal? #sprecher:batiste #stimmung:laec
 === arceneaux ===
 {not amplatz: -> arceneaux_unterwegs}
 {arceneauxGetroffen:
-    {~Beignets, frisch aus dem Fett! Für Helfer die Hälfte.|Remy ist mein Enkel. Er ist hitzig, aber ein guter Junge.|Das Musikhaus kommt wieder. Die Kuchen für die Eröffnung hab ich schon bei mir selbst bestellt.} #sprecher:arceneaux #stimmung:laechelt
+    {~Beignets, frisch aus dem Fett! Für Helfer die Hälfte.|Remy ist mein Enkel. Er ist hitzig, aber ein guter Junge.|{musikhausOffen:Das Musikhaus ist wieder da. Zur Eröffnung hab ich die Kuchen bei mir selbst bestellt.|Das Musikhaus kommt wieder. Die Kuchen für die Eröffnung hab ich schon bei mir selbst bestellt.}} #sprecher:arceneaux #stimmung:laechelt
     -> arceneaux_laden
 }
 ~ arceneauxGetroffen = true

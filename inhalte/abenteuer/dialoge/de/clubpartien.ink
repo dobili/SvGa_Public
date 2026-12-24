@@ -83,12 +83,12 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 {ausgangPortDelacroixLouPartie:
 - "sieg":
     Lou nickt langsam und schiebt dir ihren guten Läufer hin. #sprecher:erzaehler
-    Der war besser als meiner. Dann spielt Miss Odile mit dir um die Nadel, hier in der Turnhalle. #sprecher:lou #stimmung:laechelt
+    Deiner war besser als meiner. Dann spielt Miss Odile mit dir um die Nadel, hier in der Turnhalle. #sprecher:lou #stimmung:laechelt
     -> END
 - "remis":
     Remis. Zwei gute Läufer, keiner gibt nach. #sprecher:lou #stimmung:laechelt
 - else:
-    Dein Läufer stand hinter den eigenen Bauern. Das kennst du doch. #sprecher:lou #stimmung:nachdenklich
+    Diesmal ich. Sieh dir an, wo dein Läufer stand. Und ob ihm deine Bauern im Weg waren. #sprecher:lou #stimmung:nachdenklich
 }
 + [„Noch eine.“]
     ~ beginnePartie("portDelacroix.louPartie")
@@ -102,12 +102,12 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 {ausgangDesertSpringsTomasPartie:
 - "sieg":
     Tomás lehnt sich zurück und pfeift leise. #sprecher:erzaehler
-    Das Opfer hab ich nicht kommen sehen. Jetzt Dot, sie sitzt hinten in der Garage. #sprecher:tomas #stimmung:ueberrascht
+    Das hab ich nicht kommen sehen. Jetzt Dot, sie sitzt hinten in der Garage. #sprecher:tomas #stimmung:ueberrascht
     -> END
 - "remis":
     Remis. Meine Verteidigung hält, dein Angriff auch. #sprecher:tomas #stimmung:laechelt
 - else:
-    Du hast geopfert, aber nicht nachgerechnet. Mira sagt das auch immer zu mir. #sprecher:tomas #stimmung:laechelt
+    Wer opfert, muss nachrechnen. Mira sagt das auch immer zu mir. #sprecher:tomas #stimmung:laechelt
 }
 + [„Noch eine.“]
     ~ beginnePartie("desertSprings.tomasPartie")
@@ -141,12 +141,12 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 {ausgangSummitCityKitPartie:
 - "sieg":
     Kit schiebt ihren letzten Bauern zurück in die Schachtel und grinst. #sprecher:erzaehler
-    Du hast das Endspiel gewonnen, bevor ich es gemerkt hab. Jetzt Haraldsen, hier in der Hütte. #sprecher:kit #stimmung:froh
+    Du hast gewonnen, bevor ich es gemerkt hab. Jetzt Haraldsen, hier in der Hütte. #sprecher:kit #stimmung:froh
     -> END
 - "remis":
-    Remis. Die Könige stehen sich gegenüber, keiner kommt vorbei. #sprecher:kit #stimmung:nachdenklich
+    Remis. Keiner kommt vorbei. #sprecher:kit #stimmung:nachdenklich
 - else:
-    Mein Bauer war schneller. Zähl die Felder, bevor du läufst. #sprecher:kit #stimmung:laechelt
+    Diesmal ich. Und im Endspiel: Zähl die Felder, bevor du läufst. #sprecher:kit #stimmung:laechelt
 }
 + [„Noch eine.“]
     ~ beginnePartie("summitCity.kitPartie")
@@ -160,12 +160,12 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 {ausgangSummitCityHaraldsenPartie:
 - "sieg":
     Haraldsen lacht laut und klopft auf den Tisch. #sprecher:erzaehler
-    Der Turm gehört hinter den Freibauern, und du hast ihn hingestellt. Ward wartet am Kamin. #sprecher:haraldsen #stimmung:lacht
+    Gut gespielt. Und merk dir: Der Turm gehört hinter den Freibauern. Ward wartet am Kamin. #sprecher:haraldsen #stimmung:lacht
     -> END
 - "remis":
     Remis. Turmendspiele sind immer remis, sagt man hier. Fast immer. #sprecher:haraldsen #stimmung:laechelt
 - else:
-    Dein Turm stand vor dem Bauern statt dahinter. Noch mal? #sprecher:haraldsen #stimmung:laechelt
+    Diesmal ich. Der Turm gehört hinter den Freibauern, nicht davor. Noch mal? #sprecher:haraldsen #stimmung:laechelt
 }
 + [„Noch eine.“]
     ~ beginnePartie("summitCity.haraldsenPartie")

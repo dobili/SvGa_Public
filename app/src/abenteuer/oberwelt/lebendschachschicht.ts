@@ -202,7 +202,8 @@ export class Lebendschachschicht {
    */
   ueberlagere(held: Phaser.GameObjects.Sprite, schluessel: string): void {
     const sprite = this.szene.add.sprite(held.x, held.y, schluessel, held.frame.name);
-    sprite.setName(`${LEBENDSCHACH_PRAEFIX}held`);
+    // Ohne Namen: Benannte Sprites zählen als Figur auf ihrem Feld (feldfrei.ts). Nach dem Neuladen wich
+    // der Held deshalb vor der eigenen Krone auf das Nachbarfeld aus (24.12.2026).
     this.ueber = { sprite, held };
     this.folge();
     this.szene.events.on("postupdate", this.folge);

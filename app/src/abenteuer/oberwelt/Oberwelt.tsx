@@ -230,7 +230,7 @@ export function Oberwelt() {
         <Deckwahl
           besitz={stand.karten}
           sorten={welt.daten.karten}
-          {...deckwahlregel(stand, deckwahl.kartenErlaubt)}
+          {...deckwahlregel(stand, deckwahl.kartenErlaubt, deckwahl.profil.rolle)}
           sprueche={spruecheErlaubt(deckwahl.profil.rolle)}
           zeitwahl={deckwahl.zeitwahl === true}
           steckbrief={deckwahlsteckbrief(

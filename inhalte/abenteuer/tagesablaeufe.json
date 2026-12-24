@@ -2897,7 +2897,7 @@
           "von": 7,
           "bis": 12,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [84, 14],
+          "feld": [84, 13],
           "tut": "steht"
         },
         {
@@ -2913,7 +2913,7 @@
           "von": 14,
           "bis": 18,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [84, 14],
+          "feld": [84, 13],
           "tut": "steht"
         },
         {

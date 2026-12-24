@@ -42,6 +42,7 @@
   "abenteuer.unterEinemMb": "under 1",
   "abenteuer.spielen": "Play",
   "abenteuer.fehler": "The game could not be loaded. Please try again.",
+  "abenteuer.fehlerUpdate": "The game could not be loaded. A new version of the app is available: update it first, then load the game.",
   "abenteuer.ohneNetz": "The game cannot be loaded without an internet connection.",
   "abenteuer.heldname": "You",
   "abenteuer.karteEinladung": "Travel from town to town, learn with Ambrose and challenge the chess clubs.",

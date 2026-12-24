@@ -5,6 +5,7 @@
  * Warum: Nach einer Veröffentlichung läuft die alte App weiter, bis der Leser das Update annimmt. Ein
  * Paket für die neue passt nicht zu ihrem Code (paket/paketserver.ts, fuerNeuereApp). Wer das Spiel
  * schon hat, spielt mit seinem Paket weiter und sieht das hier nie.
+ * Ebenso, wenn das Laden scheitert und schon ein Update bereitliegt (Startkarte.tsx).
  * Abhängigkeiten: app/offline.ts, i18n. Beispiel: App 0.4.27 ohne Spiel, Server 0.4.28 → „Nach Update
  * suchen“, danach „Jetzt aktualisieren“.
  */

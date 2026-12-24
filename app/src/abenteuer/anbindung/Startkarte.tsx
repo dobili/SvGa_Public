@@ -10,6 +10,7 @@
  * (rivalzufall.ts, Wunsch des Autors, 28.11.2026).
  * Abhängigkeiten: i18n, groesse.ts, Heldwahl.tsx, schnittstelle/paket.ts.
  */
+import { useOfflineStand } from "../../app/offline";
 import { t } from "../../i18n/sprache";
 import type { Paketzustand } from "../schnittstelle/paket";
 import type { Heldfigur } from "../schnittstelle/spielstand";
@@ -79,6 +80,13 @@ export function Startkarte({
   beiZurueck?: () => void;
 }) {
   const laedt = zustand.art === "laedt";
+  const { updateVerfuegbar } = useOfflineStand();
+  // Scheitert das Laden, während ein Update bereitliegt, passt meist nur die App nicht mehr zum
+  // Server: Dann führt der Knopf zum Update statt zum nächsten vergeblichen Versuch (24.12.2026).
+  const updateStattVersuch =
+    zustand.art === "fehler" &&
+    (zustand.grund === "unbekannt" || zustand.grund === "pruefsumme") &&
+    updateVerfuegbar;
   return (
     <section className="karte abenteuer-start" data-testid="abenteuer-start">
       <h1 className="abenteuer-start-titel">
@@ -93,7 +101,9 @@ export function Startkarte({
       )}
       {zustand.art === "fehler" && (
         <p className="fehlertext">
-          {zustand.grund === "ohneNetz" ? t("abenteuer.ohneNetz") : t("abenteuer.fehler")}
+          {zustand.grund === "ohneNetz"
+            ? t("abenteuer.ohneNetz")
+            : t(updateStattVersuch ? "abenteuer.fehlerUpdate" : "abenteuer.fehler")}
         </p>
       )}
       {laedt && (
@@ -110,7 +120,7 @@ export function Startkarte({
       )}
       {!geprueft ? (
         <p className="lade">{t("abenteuer.pruefe")}</p>
-      ) : zustand.art === "fehlt" && zustand.appZuAlt ? (
+      ) : (zustand.art === "fehlt" && zustand.appZuAlt) || updateStattVersuch ? (
         <Appupdate />
       ) : zustand.art === "vorhanden" || zustand.art === "veraltet" ? (
         <button

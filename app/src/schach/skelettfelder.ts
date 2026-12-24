@@ -270,7 +270,11 @@ function koenigsfluegelVon(
     luftloecher: luftloecherVon(vorgerueckt, umgebung, farbe),
     loecher,
     ohneLuftloch,
-    grundreihenschwaeche: ohneLuftloch && !schwerfigurHinten,
+    // Grundreihenmatt gibt nur eine Dame oder ein Turm (Abb. 5.31: Schwarz hat bloß einen Springer).
+    grundreihenschwaeche:
+      ohneLuftloch &&
+      !schwerfigurHinten &&
+      brett.rook.union(brett.queen).intersects(brett[gegner(farbe)]),
   };
 }
 

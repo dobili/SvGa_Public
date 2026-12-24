@@ -41,6 +41,13 @@ describe("vorbelegteVorlieben", () => {
     expect(neu.hilfen).toBe(alt.hilfen);
   });
 
+  it("die erste Partie nach dem Kurs läuft ohne Uhr und Wertung", () => {
+    const alt = { ...STANDARD_VORLIEBEN, uhr: BLITZ_3_2, gewertet: true };
+    const neu = vorbelegteVorlieben(alt, { bot: "lotte", tempo: null, inRuhe: true }, []);
+    expect(neu.gewertet).toBe(false);
+    expect(neu.uhr).toBeNull();
+  });
+
   it("findet eigene Bots des Lesers", () => {
     const stufen = { eroeffnung: 4, mittelspiel: 5, endspiel: 6 } as const;
     const eigener = {

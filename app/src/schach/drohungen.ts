@@ -351,6 +351,23 @@ export function drohendeZuege(regeln: Chess): DrohenderZug[] {
 }
 
 /**
+ * Droht der Zug nur mit einer Figur, die der Gegner vorher mit Gewinn schlägt?
+ *
+ * Warum: Abb. 9.3: „Tb6 droht Txh6“ ist keine Drohung, denn Schwarz schlägt den Turm auf b6
+ * einfach (Durchspielen 24.12.2026). Matt, Drohungen einer anderen Figur (Abzug) und Bauernzüge
+ * (Abb. 7.8: 1. g5! als Angebot) bleiben stehen.
+ * Regel: Kapitel 1, Zählen von Angreifern und Verteidigern (Abtausch auf dem Zielfeld).
+ */
+export function drohtNurVergeblich(regeln: Chess, zug: DrohenderZug): boolean {
+  const figur = regeln.board.get(zug.von);
+  if (!figur || figur.role === "pawn") return false;
+  if (zug.drohungen.some((d) => d.art === "matt" || d.zug.von !== zug.nach)) return false;
+  const danach = nachZug(regeln, { from: zug.von, to: zug.nach });
+  const { gesperrt, fessler } = schlagsperre(danach, zug.nach);
+  return (abtausch(danach.board, zug.nach, gesperrt, fessler)?.bilanz ?? 0) > 0;
+}
+
+/**
  * Die erzwingenden Züge der Seite am Zug in der Reihenfolge des Buches: Schachs, Schläge,
  * Drohungen (Kapitel 7, Schritt 2; Kapitel 1, Schach-Röntgen-Regel).
  *

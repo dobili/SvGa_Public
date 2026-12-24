@@ -17,6 +17,9 @@ export interface Balkenzeile {
   readonly b: Seitenbilanz;
 }
 
+/** Beschriftete Stellen der Skala in Prozent. */
+const SKALENWERTE = [50, 75, 100] as const;
+
 /** Untere Grenze der Skala; darunter ist der Balken leer (alles unter 50 % ist „schwach“). */
 const SKALA_UNTEN = 50;
 const SKALA_BREITE = 50;
@@ -82,9 +85,9 @@ export function Genauigkeitsbalken({ zeilen }: { zeilen: readonly Balkenzeile[] 
         })}
       </ul>
       <div className="balken-skala" aria-hidden="true">
-        <span>50 %</span>
-        <span>75 %</span>
-        <span>100 %</span>
+        {SKALENWERTE.map((wert) => (
+          <span key={wert}>{t("auswertung.prozent", { prozent: wert })}</span>
+        ))}
       </div>
     </div>
   );

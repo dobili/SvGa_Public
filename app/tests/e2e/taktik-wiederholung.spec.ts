@@ -31,7 +31,6 @@ async function wiederhole(seite: Page, aufgaben: readonly string[]): Promise<voi
     .getByRole("button", { name: "Training" })
     .click();
   await seite.getByTestId("faellig").getByRole("button", { name: "Durchgehen" }).click();
-  await seite.getByRole("button", { name: /^Wiederholen/ }).click();
 }
 
 test("Mehrere Motive, gleich schnelles Matt, langsameres Matt (N2594, N2595)", async ({ page }) => {

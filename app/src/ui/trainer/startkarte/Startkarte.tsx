@@ -24,6 +24,7 @@ import type { ReactNode } from "react";
 import { t } from "../../../i18n/sprache";
 import type { TrainerKennung } from "../../../training/trainer";
 import { Brett } from "../../brett/Brett";
+import { useWiederholstart } from "../trainerthema";
 import type { Einstellung, Modussymbol, Startknopf, Startmodus } from "./einstellung";
 import { Einstellzeile } from "./Einstellzeile";
 import { TRAINERSTARTS } from "./trainerstarts";
@@ -153,6 +154,7 @@ export function Startkarte({
   hilfen?: readonly string[];
   testkennung: string;
 }) {
+  useWiederholstart(modi.find((m) => m.symbol === "wiederholen")?.starte);
   return (
     <div className="trainerrunde trainerwahl startkarte" data-testid={testkennung}>
       <Startkopf kennung={kennung} />

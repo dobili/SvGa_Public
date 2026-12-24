@@ -10,7 +10,7 @@
  * je nach Übungsart 5 bis 16 Aufgaben und zählt am Ende als Durchgang im Fortschritt.
  * Abhängigkeiten: training/*, ui/trainer/*, Navigation, i18n.
  */
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { t } from "../../i18n/sprache";
 import { ladeBuchstellungen, type Buchstellung } from "../../training/buchstellungen";
 import { denkrunde } from "../../training/denkroutinetrainer";
@@ -40,7 +40,11 @@ import { Startkarte } from "../trainer/startkarte/Startkarte";
 import { TRAINERSTARTS } from "../trainer/startkarte/trainerstarts";
 import { useGemerkt, useGemerkteWortstufe } from "../trainer/startkarte/useGemerkt";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
-import { TrainerthemaKontext } from "../trainer/trainerthema";
+import {
+  GLEICH_WIEDERHOLEN,
+  TrainerthemaKontext,
+  WiederholstartKontext,
+} from "../trainer/trainerthema";
 import { useDaten } from "../komponenten/bausteine/useDaten";
 import {
   Ausfuehraufgabe,
@@ -291,17 +295,25 @@ export function Trainer({
   thema?: string | null;
 }) {
   const eigener = EIGENE_BEREICHE[kennung];
+  const offen = useRef(thema === GLEICH_WIEDERHOLEN);
+  const istDran = useCallback(() => {
+    const dran = offen.current;
+    offen.current = false;
+    return dran;
+  }, []);
   return (
     <TrainerthemaKontext value={thema}>
-      <div className="bildschirm bildschirm-trainer" data-testid="trainer">
-        <Kopfzeile titel={t(`trainer.${kennung}.name`)} zurueckText={t("trainer.zurueck")} />
-        {!TRAINERSTARTS[kennung] && (
-          <p className="hinweis trainer-ablauf" data-tour="trainer-ablauf">
-            {t(`trainer.${kennung}.ablauf`)}
-          </p>
-        )}
-        {eigener ? eigener() : <MitBuchstellungen kennung={kennung} />}
-      </div>
+      <WiederholstartKontext value={istDran}>
+        <div className="bildschirm bildschirm-trainer" data-testid="trainer">
+          <Kopfzeile titel={t(`trainer.${kennung}.name`)} zurueckText={t("trainer.zurueck")} />
+          {!TRAINERSTARTS[kennung] && (
+            <p className="hinweis trainer-ablauf" data-tour="trainer-ablauf">
+              {t(`trainer.${kennung}.ablauf`)}
+            </p>
+          )}
+          {eigener ? eigener() : <MitBuchstellungen kennung={kennung} />}
+        </div>
+      </WiederholstartKontext>
     </TrainerthemaKontext>
   );
 }

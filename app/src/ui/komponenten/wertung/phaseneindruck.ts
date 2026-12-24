@@ -24,7 +24,7 @@ import { ANFANGSPARTIEN, kennzahlenJePartie, type Wertungspunkt } from "../../..
 /** Eine Phase: Schätzung (Mitte, Maßstab von Lichess) und ob sie schon als genau gilt. */
 export interface Phaseneindruck {
   readonly phase: Phase;
-  /** null: noch keine ausgewertete Partie in dieser Zeitklasse. */
+  /** null: noch keine ausgewertete Partie in dieser Zeitklasse, oder die Phase kam nicht vor. */
   readonly mitte: number | null;
   /** Ab zehn Partien und schmaler Spanne genau; vorher nur ein Eindruck. */
   readonly genau: boolean;
@@ -35,7 +35,9 @@ export interface Phaseneindruck {
  * Warum zehn Partien: Erst über zehn Partien wird die Spanne einer Phase schmal genug
  * (spiel/elomodell.ts, SCHMAL); vorher ist die Zahl ein Eindruck und wird blass gezeigt.
  * Beispiel: drei ausgewertete Schnellschach-Partien → drei Eindrücke mit Mitte, genau = false.
- * Sonderfall: keine ausgewertete Partie → alle mit Mitte null.
+ * Sonderfälle: keine ausgewertete Partie → alle mit Mitte null. Eine Phase ohne einen einzigen Zug
+ * (nur kurze Partien, nie ein Endspiel) → Mitte null; das Modell gäbe sonst einen Mittelwert aus,
+ * der nichts mit dem Leser zu tun hat (Durchsicht 24.12.2026).
  */
 export function phaseneindruecke(
   kette: readonly Wertungspunkt[],
@@ -49,9 +51,10 @@ export function phaseneindruecke(
       return k ? [k] : [];
     })
     .slice(-HOECHSTENS_PARTIEN);
+  const mittel = kennzahlenMittel(fenster);
   return PHASEN.map((phase) => {
-    if (fenster.length === 0) return { phase, mitte: null, genau: false };
-    const s = schaetzung(tempo, kennzahlenMittel(fenster), fenster.length, phase);
+    if (!mittel[`ph_${phase}_n`]) return { phase, mitte: null, genau: false };
+    const s = schaetzung(tempo, mittel, fenster.length, phase);
     return { phase, mitte: s.mitte, genau: kette.length >= ANFANGSPARTIEN && istSchmal(s) };
   });
 }

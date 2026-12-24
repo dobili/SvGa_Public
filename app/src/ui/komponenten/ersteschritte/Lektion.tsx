@@ -6,29 +6,45 @@
  * offenen Lektion oder, wenn alle geschafft sind, zur ersten Partie gegen den leichtesten Bot.
  * Abhängigkeiten: training/ersteschritte, spielstart/vorbelegung.ts, engine/gegner.ts, Navigation.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigation } from "../../../app/navigationsKontext";
-import { spassbots } from "../../../engine/gegner";
+import { staerkeDesBots } from "../../../engine/botstaerke";
+import { gegnerDerStufe } from "../../../engine/gegner";
 import { t, type Textschluessel } from "../../../i18n/sprache";
 import { zaehleAktivitaet } from "../../../speicher/aktivitaet";
 import { aendere } from "../../../speicher/speicher";
-import { merkeLektion, naechsteLektion } from "../../../training/ersteschritte/kursstand";
+import {
+  merkeAufgabe,
+  merkeLektion,
+  naechsteLektion,
+  offeneAufgabe,
+  vergissAufgabe,
+} from "../../../training/ersteschritte/kursstand";
 import type { Lektion as Lektionsdaten } from "../../../training/ersteschritte/lektionen";
 import { ERSTESCHRITTE } from "../../../training/ersteschritte/kursvorschlag";
 import { Kopfzeile } from "../rahmen/Kopfzeile";
 import { useSpielvorbelegung } from "../spielstart/vorbelegung";
 import { Lektionsaufgabe } from "./Lektionsaufgabe";
 
+/**
+ * Der Bot mit der kleinsten gemessenen Zahl. Warum gemessen: Die Spaß-Bots klingen leichter, spielen
+ * aber stärker als Stufe 1 (Kiki 409, Frau Schulz 226; engine/botstaerke-daten.ts).
+ */
+function leichtesterBot() {
+  const zahl = (kennung: string) => staerkeDesBots(kennung) ?? Infinity;
+  return gegnerDerStufe(1).sort((a, b) => zahl(a.kennung) - zahl(b.kennung))[0];
+}
+
 /** Knopf „Erste Partie“: Startseite „Spielen“ mit dem leichtesten Bot als Vorschlag. */
 export function ErstePartieKnopf() {
   const spiele = useSpielvorbelegung();
-  const bot = spassbots()[0];
+  const bot = leichtesterBot();
   if (!bot) return null;
   return (
     <button
       type="button"
       className="knopf-haupt"
-      onClick={() => spiele({ bot: bot.kennung, tempo: null })}
+      onClick={() => spiele({ bot: bot.kennung, tempo: null, inRuhe: true })}
     >
       {t("ersteschritte.erstePartie")}
     </button>
@@ -60,8 +76,13 @@ function Abschluss() {
 
 /** Die Lektion. Beispiel: „Der Turm“ mit zwei Aufgaben, dann „Weiter: Der Läufer“. */
 export function Lektion({ lektion }: { lektion: Lektionsdaten }) {
-  const [index, setzeIndex] = useState(0);
   const { kennung, aufgaben } = lektion;
+  const [index, setzeIndex] = useState(() => offeneAufgabe(kennung, aufgaben.length));
+  // Neu laden setzt die Lektion fort (auch ihren Abschluss), Verlassen beginnt sie wieder vorn.
+  useEffect(() => {
+    merkeAufgabe(kennung, index);
+    return vergissAufgabe;
+  }, [kennung, index]);
   const aufgabe = aufgaben[index];
   const weiter = () => {
     if (index + 1 >= aufgaben.length) {

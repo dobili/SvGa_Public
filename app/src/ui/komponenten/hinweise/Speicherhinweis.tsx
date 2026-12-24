@@ -21,7 +21,10 @@ export function Speicherhinweis() {
     <div className="speicher-hinweis" role="alert">
       <p>
         {t(`speicher.fehler.${fehler.art}`)}
-        {fehler.meldung && <span className="speicher-meldung"> ({fehler.meldung})</span>}
+        {/* „voll“ sagt schon alles; der technische Name dahinter verwirrt nur. */}
+        {fehler.meldung && fehler.art !== "voll" && (
+          <span className="speicher-meldung"> ({fehler.meldung})</span>
+        )}
       </p>
       <button type="button" onClick={() => setzeGeschlossen(fehler)}>
         {t("speicher.verstanden")}

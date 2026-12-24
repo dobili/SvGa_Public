@@ -93,6 +93,7 @@
 
 .einstellungszeile-oben {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   min-height: var(--tippflaeche);
@@ -105,9 +106,8 @@
 
 .einstellungszeile-name {
   flex: 1;
-  min-width: 0;
-  hyphens: auto;
-  overflow-wrap: break-word;
+  /* Kein Wort zerlegen: Passt es bei großer Schrift nicht, rutschen die Knöpfe darunter. */
+  min-width: min-content;
   font-size: var(--groesse-grund);
   text-align: left;
 }
@@ -118,7 +118,8 @@
   gap: 6px;
   color: var(--text-leise);
   font-size: var(--groesse-mittel);
-  white-space: nowrap;
+  min-width: 0;
+  text-align: end;
 }
 
 .einstellungszeile-erklaerung {

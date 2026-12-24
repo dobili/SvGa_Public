@@ -31,11 +31,13 @@ function markierungen(brett: Lektionsbrett, tipp: readonly string[]): Markierung
 /** Rückmeldung nach dem Zug und die Knöpfe dazu. */
 function Rueckmeldung({
   brett,
+  text,
   mitTipp,
   beiTipp,
   weiter,
 }: {
   brett: Lektionsbrett;
+  text: Textschluessel;
   mitTipp: boolean;
   beiTipp: () => void;
   weiter: () => void;
@@ -57,18 +59,24 @@ function Rueckmeldung({
       {stand.fehler && (
         <p className="meldung schlecht" role="status">
           {t(`ersteschritte.fehler.${stand.fehler}`)}
+          {stand.fehler === "falsch" && ` ${t(`${text}.falsch` as Textschluessel)}`}
+        </p>
+      )}
+      {brett.verboten && (
+        <p className="meldung schlecht" role="status">
+          {t("ersteschritte.fehler.verboten")}
         </p>
       )}
       <div className="knopfzeile">
         {letzterZug && (
           <button type="button" className="knopf-zweit" onClick={vonVorn}>
-            <RotateCcw size={SYMBOLGROESSE} aria-hidden="true" />
+            <RotateCcw className="knopfzeichen" size={SYMBOLGROESSE} aria-hidden="true" />
             {t("ersteschritte.nochmal")}
           </button>
         )}
         {mitTipp && !stand.fehler && (
           <button type="button" className="knopf-zweit" onClick={beiTipp}>
-            <Lightbulb size={SYMBOLGROESSE} aria-hidden="true" />
+            <Lightbulb className="knopfzeichen" size={SYMBOLGROESSE} aria-hidden="true" />
             {t("ersteschritte.tipp")}
           </button>
         )}
@@ -110,12 +118,15 @@ export function Lektionsaufgabe({
           beschriftung={t("ersteschritte.brett")}
         />
       </div>
-      <Rueckmeldung
-        brett={brett}
-        mitTipp={aufgabe.art === "zug" && !tipp}
-        beiTipp={() => setzeTipp(true)}
-        weiter={weiter}
-      />
+      <div className="erstschritt-rueckmeldung">
+        <Rueckmeldung
+          brett={brett}
+          text={text}
+          mitTipp={aufgabe.art === "zug" && !tipp}
+          beiTipp={() => setzeTipp(true)}
+          weiter={weiter}
+        />
+      </div>
     </>
   );
 }

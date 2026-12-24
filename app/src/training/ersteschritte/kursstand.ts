@@ -6,7 +6,7 @@
  * bleibt das Speicherformat der Leser unverändert (feste Regel seit dem Erscheinen des Buchs).
  * Abhängigkeiten: app/merker.ts, lektionen.ts.
  */
-import { liesMerker, schreibeMerker } from "../../app/merker";
+import { entferneMerker, liesMerker, schreibeMerker } from "../../app/merker";
 import { LEKTIONSKENNUNGEN, type Lektionskennung } from "./lektionen";
 
 /** Merker der geschafften Lektionen, Kennungen mit Komma. */
@@ -24,6 +24,28 @@ export function merkeLektion(kennung: Lektionskennung): void {
     (k) => k === kennung || geschaffteLektionen().includes(k),
   );
   schreibeMerker(MERKER_KURS, neu.join(","));
+}
+
+/** Merker der offenen Lektion mit ihrer Aufgabe, etwa „matt:2“; nur solange sie offen ist. */
+const MERKER_AUFGABE = "ersteSchritteAufgabe";
+
+/** Bei welcher Aufgabe (ab 0) die Lektion stand, als die Seite neu lud; sonst 0. */
+export function offeneAufgabe(kennung: Lektionskennung, anzahl: number): number {
+  const [lektion, nummer] = (liesMerker(MERKER_AUFGABE) ?? "").split(":");
+  const index = Number(nummer);
+  return lektion === kennung && Number.isInteger(index) && index >= 0 && index <= anzahl
+    ? index
+    : 0;
+}
+
+/** Merkt die offene Aufgabe. Beispiel: „matt“, 2 → „matt:2“ (die dritte Aufgabe). */
+export function merkeAufgabe(kennung: Lektionskennung, index: number): void {
+  schreibeMerker(MERKER_AUFGABE, `${kennung}:${index}`);
+}
+
+/** Beim Verlassen der Lektion: Das nächste Öffnen beginnt wieder vorn. */
+export function vergissAufgabe(): void {
+  entferneMerker(MERKER_AUFGABE);
 }
 
 /** Die erste offene Lektion; null, wenn alle geschafft sind. */

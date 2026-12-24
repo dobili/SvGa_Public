@@ -67,8 +67,10 @@ Ein Ink-Tag lässt ein Fahrzeug einer Route im Gespräch ankommen oder abfahren
   Genannten vorher zur Tür gehen und einsteigen. Ohne `held` heißt das etwa „Mama fährt weg“.
 - `#fahrzeug:ROUTE>vorbei` (23.12.2026, `vorbeifahrt.ts`) lässt ein Fahrzeug am Helden vorbeifahren;
   seine Front ist nach 5 Sekunden bei ihm. Der Dialog wartet nicht, „Weiter“ überspringt es.
-  `#fahrzeug:ROUTE>fort` wartet, bis der letzte Wagen außer Sicht ist („Der letzte Wagen ist längst
-  vorbei“), höchstens 8 Sekunden. Kommt auf demselben Gleis schon ein Zug im Takt, ist er es.
+  `#fahrzeug:ROUTE>da` wartet, bis seine Front beim Helden ist (höchstens 6 Sekunden, „Dann rattert
+  ein Güterzug vorbei“). `#fahrzeug:ROUTE>fort` wartet, bis der letzte Wagen außer Sicht ist („Der
+  letzte Wagen ist längst vorbei“), höchstens 8 Sekunden. Kommt auf demselben Gleis schon ein Zug im
+  Takt, ist er es.
 - Trägt die Route `klang` (Bahndamm: `gueterzug`), klingt jedes ihrer Fahrzeuge einmal im Vorbeifahren,
   passend zur Lage und leiser mit dem Abstand zum Gleis. So gibt es das Geräusch nie ohne Zug; ein
   eigenes `#klang` braucht die Zeile dann nicht. `nur_bei: [von, bis]` (Spalten): Im Takt kommt nur

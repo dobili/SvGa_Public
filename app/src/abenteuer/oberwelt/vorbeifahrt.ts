@@ -6,6 +6,8 @@
  * Regeln:
  * - `#fahrzeug:ROUTE>vorbei` setzt das Fahrzeug so weit vor dem Helden ein, dass seine Front nach
  *   VORLAUF_S bei ihm ist. Der Dialog wartet nicht: Wer weitertippt, überspringt den Zug.
+ * - `#fahrzeug:ROUTE>da` wartet, bis die Front beim Helden ist, höchstens DA_FRIST_MS: Wer zügig
+ *   tippt, las sonst „rattert vorbei“ vor leerem Gleis (Verifizierer, 24.12.2026).
  * - `#fahrzeug:ROUTE>fort` wartet, bis das Fahrzeug außer Sicht ist („Der letzte Wagen ist längst
  *   vorbei“), höchstens FORT_FRIST_MS.
  * - Eine Route mit `klang` klingt nur, wenn auf ihr wirklich etwas fährt: Der Klang setzt so ein, dass
@@ -29,6 +31,8 @@ export const KLANG_SPITZE_S = 10;
 const KLANG_NAH = 5;
 const KLANG_WEITE = 20;
 const KLANG_FERN = 0.2;
+/** Länger wartet keine Zeile auf die Front des Zugs (ms); er steht dann wohl vor jemandem. */
+export const DA_FRIST_MS = 6000;
 /** Länger wartet keine Zeile darauf, dass der letzte Wagen fort ist (ms). */
 export const FORT_FRIST_MS = 8000;
 
@@ -55,6 +59,15 @@ export function fahreVorbei(v: Verkehr, routenname: string, held: Feld): Fahrzeu
 /** Führen beide Routen über dieselben Eckpunkte (Story-Zug und Zug im Takt)? */
 const gleicherWeg = (a: Route, b: Route): boolean =>
   JSON.stringify(a.punkte) === JSON.stringify(b.punkte);
+
+/** Ist die Front eines Zugs auf diesem Gleis beim Helden (oder fährt dort keiner mehr)? */
+export function istDa(v: Verkehr, routenname: string, held: Feld): boolean {
+  const r = v.routen.find((x) => x.name === routenname);
+  if (!r) return true;
+  const zuege = v.fahrzeuge.filter((f) => gleicherWeg(f.route, r));
+  const bei = streckeZu(r, held);
+  return zuege.length === 0 || zuege.some((f) => f.strecke + f.laenge / 2 >= bei);
+}
 
 /** Ist von der Route (und vom Zug im Takt auf demselben Gleis) nichts mehr zu sehen? */
 export function istFort(v: Verkehr, routenname: string, sicht: Sicht): boolean {

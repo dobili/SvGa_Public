@@ -136,7 +136,7 @@ I won on time. My bishop's still offended, though. #sprecher:juno #stimmung:froh
 === gueterzug ===
 ~ gueterzugGesehen = true
 First the rail sings. Then the ground trembles. #sprecher:erzaehler #fahrzeug:gueterzug>vorbei
-Then a long freight train rattles past. You count the cars. #sprecher:erzaehler
+Then a long freight train rattles past. You count the cars. #sprecher:erzaehler #fahrzeug:gueterzug>da
 {abschiedGesehen: ->->}
 So fast. #sprecher:ambrose #stimmung:ueberrascht #pause:2
 He doesn't sound impressed. He sounds tired. #sprecher:erzaehler
@@ -296,7 +296,7 @@ My first idea is the bishop forward. Will you take a look before we hang it up? 
 Marian looks at the board. #sprecher:erzaehler #gehe:held>38,9 #schwenk:38,7
 The bishop would have been hanging. And Clyde sees that kind of thing right away. #sprecher:rosalind #stimmung:nachdenklich
 You hang the better move on the signal. #sprecher:erzaehler #fahrzeug:gueterzug>vorbei
-The freight train rattles past; from the cab a hand waves a board. #sprecher:erzaehler
+The freight train rattles past; from the cab a hand waves a board. #sprecher:erzaehler #fahrzeug:gueterzug>da
 Here, the old signal paddle from the signal box. I haven't needed it since we got electricity. #sprecher:rosalind #stimmung:nachdenklich
 ~ gibFund("signalkelle")
 {not abschiedGesehen:

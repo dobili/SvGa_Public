@@ -4232,7 +4232,16 @@
           "ziel": {
             "karte": "capitalArena.aussen",
             "objekt": "wanderer"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "wandererSeitenZurueck < 13",
+              "ziel": {
+                "karte": "wegGhostCapital.seeufer",
+                "objekt": "wanderer"
+              }
+            }
+          ]
         }
       ]
     },

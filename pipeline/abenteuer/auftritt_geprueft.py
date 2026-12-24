@@ -54,6 +54,10 @@ GEPRUEFT: dict[str, str] = {
         "Kein Auftritt: Big Joe steht schon am Clubtisch und geht Mama drei Schritte entgegen "
         "(#gehe:bigJoe>31,8)"
     ),
+    "spricht_vor_auftritt:wanderer:weg-ghost-capital.wanderer_seiten@wegGhostCapital.seeufer": (
+        "Er sitzt schon da; mit dem dreizehnten Blatt verabschiedet er sich und geht danach hinaus "
+        "(orte.json: ab da steht er vor der Arena)"
+    ),
     "spricht_vor_auftritt:odette:weg-ghost-capital.odette_erstes@wegGhostCapital.leuchtturm": (
         "Odette steht schon da: Ihr wenn gilt vor und nach odetteGetroffen (orte.json, "
         "app/src/abenteuer/regeln/odette.test.ts)"

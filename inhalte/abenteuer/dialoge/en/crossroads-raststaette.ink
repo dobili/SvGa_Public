@@ -85,7 +85,7 @@ VAR raststaetteBetreten = false
 === eingang ===
 ~ raststaetteBetreten = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 25): am Abend kaum Gäste im Bild.
-Inside it's warm and smells of coffee. On the wall hangs a big corkboard with little signs on nails: Racing Kings, Atomic Chess, Hawk and Bison, The Dragon. #sprecher:erzaehler #bild:korkwand
+Inside it's warm and smells of coffee. On the wall hangs a big corkboard with little signs on nails: Racing Kings, Atomic Chess, Falcon and Bison, The Dragon. #sprecher:erzaehler #bild:korkwand
 Behind the counter a woman pours coffee without looking. #sprecher:erzaehler #bild:aus #schwenk:darlene
 -> END
 
@@ -245,7 +245,7 @@ What you already know: #sprecher:erzaehler
     Bughouse, from the campfire at the camp. Two boards lie side by side, a small heap of captured pieces between them. #sprecher:erzaehler
 }
 {varianteFalkeUndBisonGelernt:
-    Hawk and Bison, from Kira on the high plateau. The two pieces lie on top in the box. #sprecher:erzaehler
+    Falcon and Bison, from Kira on the high plateau. The two pieces lie on top in the box. #sprecher:erzaehler
 }
 {varianteNebelschachGelernt:
     Fog Chess, from Theron in the bayou. A gray veil lies over one board. Anything could be under it. #sprecher:erzaehler
@@ -308,8 +308,8 @@ What you already know: #sprecher:erzaehler
     ~ tischPartie = "entenschach"
     ~ beginnePartie("crossroads.entenschach")
     -> END
-+ {varianteFalkeUndBisonGelernt and not abschiedGesehen} [Hawk and Bison against Ambrose]
-    Kira's game. The hawk leaps, the bison moves like a rook. Let's see who brings theirs in first. #sprecher:ambrose #stimmung:laechelt
++ {varianteFalkeUndBisonGelernt and not abschiedGesehen} [Falcon and Bison against Ambrose]
+    Kira's game. The falcon leaps, the bison moves like a rook. Let's see who brings theirs in first. #sprecher:ambrose #stimmung:laechelt
     ~ tischPartie = "falkeUndBison"
     ~ beginnePartie("crossroads.falkeUndBison")
     -> END

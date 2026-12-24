@@ -16,7 +16,7 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { t } from "../i18n/sprache";
 import { Absturzbericht } from "./Absturzbericht";
-import { istLadefehler } from "./teilladen";
+import { istLadefehler, ladeNeuNachLadefehler } from "./teilladen";
 
 interface Eigenschaften {
   readonly children: ReactNode;
@@ -57,7 +57,7 @@ export function Absturzseite({
     <button
       type="button"
       className={ladefehler ? "knopf-haupt" : "knopf-zweit"}
-      onClick={() => window.location.reload()}
+      onClick={() => (ladefehler ? void ladeNeuNachLadefehler() : window.location.reload())}
     >
       {t("fehler.neuLaden")}
     </button>

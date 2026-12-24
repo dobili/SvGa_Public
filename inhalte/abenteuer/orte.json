@@ -9018,6 +9018,14 @@
           "nachtszene": "(finaleTischGesehen und nicht finaleBesprochen) oder (ausgangCapitalArenaKreidenacht2 != \"\" und ausgangCapitalArenaKreidenacht2 != \"abgebrochen\" und nicht kreidenachtErledigt)"
         },
         {
+          "kennung": "capitalArena.victorKreide",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "capital-arena-ubahnhof.mo",
+          "wenn": "ausgangCapitalArenaKreidenacht3 != \"\" und ausgangCapitalArenaKreidenacht3 != \"abgebrochen\" und nicht kreidenachtErledigt",
+          "nachtszene": true
+        },
+        {
           "kennung": "capitalArena.mo",
           "name": "figur.mo.name",
           "sprite": "figuren/mo.png",

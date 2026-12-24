@@ -311,6 +311,7 @@ export function auftragFuerRunde(
       buchuebungen: r.buchuebungen,
       themen: r.themen,
       anzahl: r.anzahl ?? null,
+      hoechstens: r.hoechstens ?? null,
       minuten: club?.aufgaben.minuten ?? 0,
       buchuebungenDesClubs: club?.aufgaben.buchuebungen.length ?? 0,
       bloecke: daten.runden.filter((x) => x.ort === r.ort && x.reihe).length,

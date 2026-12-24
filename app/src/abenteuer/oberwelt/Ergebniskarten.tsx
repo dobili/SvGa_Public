@@ -96,6 +96,33 @@ export function Partieergebniskarte(props: {
   );
 }
 
+/** Eine Runde aus genau einer Aufgabe (Probe auf dem Dachboden, Trockner-Stellung). */
+const EINZELAUFGABE = 1;
+
+/**
+ * Der Satz der Ergebniskarte einer gewöhnlichen Runde. Eine Runde aus einer einzigen Aufgabe
+ * bekommt keinen Punktesatz (Prüfrunde 24.12.2026, schwacher Neuling: „0 von 1 Punkten. Zum
+ * Bestehen brauchst du 1.“ nach der ersten verfehlten Aufgabe klang nach Prüfung), sondern
+ * „Gelöst!“ oder „Das war es noch nicht.“; mehrere Aufgaben nennen Punkte und Grenze wie bisher.
+ * Beispiel: Ambroses Matt-Probe, verfehlt → „Das war es noch nicht.“; Sams Reihe, 1 von 3 →
+ * „1 von 3 Punkten. Zum Bestehen brauchst du 2,5. …“.
+ */
+function rundensatz(e: {
+  readonly punkte: number;
+  readonly moeglich: number;
+  readonly bestanden: boolean;
+  readonly auftrag: Aufgabenauftrag;
+}): string {
+  if (e.moeglich === EINZELAUFGABE)
+    return tSpiel(e.bestanden ? "aufgaben.einzelnGeloest" : "aufgaben.einzelnVerfehlt");
+  return tSpiel(e.bestanden ? "aufgaben.bestanden" : "aufgaben.nichtBestanden", {
+    punkte: punktetext(e.punkte),
+    moeglich: e.moeglich,
+    // R31, Notausgang: ab dem vierten Versuch die Hälfte der Punkte.
+    noetig: punktetext(noetigePunkte(e.moeglich, wertungsversuch(e.auftrag))),
+  });
+}
+
 /** Ergebnis einer Aufgabenrunde, mit „Noch einmal“, wenn sie nicht bestanden ist. */
 export function Rundenergebniskarte(props: {
   readonly ergebnis: Omit<Rundenrueckweg, "stand"> & { auftrag: Aufgabenauftrag };
@@ -120,12 +147,7 @@ export function Rundenergebniskarte(props: {
                 moeglich: e.moeglich,
                 muenzen: e.punkte * MUENZEN_JE_BUCHRAETSEL,
               })
-            : tSpiel(e.bestanden ? "aufgaben.bestanden" : "aufgaben.nichtBestanden", {
-                punkte: punktetext(e.punkte),
-                moeglich: e.moeglich,
-                // R31, Notausgang: ab dem vierten Versuch die Hälfte der Punkte.
-                noetig: punktetext(noetigePunkte(e.moeglich, wertungsversuch(e.auftrag))),
-              })}
+            : rundensatz(e)}
         </strong>
       </p>
       {e.reiheGeschafft && <p>{tSpiel("aufgaben.reiheBestanden", { club: props.club })}</p>}

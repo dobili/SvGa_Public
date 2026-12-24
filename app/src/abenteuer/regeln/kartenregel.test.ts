@@ -9,6 +9,7 @@ import type { Kartenregel } from "../schnittstelle/spielstand";
 import {
   DECKGROESSE_KNAPP,
   KARTENREGELN,
+  clubkampfBekannt,
   deckNachKartenregel,
   deckgrenzeDes,
   deckwahlregel,
@@ -45,7 +46,35 @@ describe("deckNachKartenregel und Deckwahl", () => {
   it("sperrt Karten nur, wo die Begegnung sie erlaubt und die Regel welche zulässt", () => {
     expect(kartenErlaubtIm(mit("ohneKarten"), true)).toBe(false);
     expect(kartenErlaubtIm(mit("hoechstensDrei"), false)).toBe(false);
-    expect(deckwahlregel(mit("hoechstensDrei"), true)).toEqual({ mitKarten: true, groesse: 3 });
-    expect(deckwahlregel(mit(), true)).toEqual({ mitKarten: true, groesse: DECKGROESSE });
+    expect(deckwahlregel(mit("hoechstensDrei"), true)).toEqual({
+      mitKarten: true,
+      groesse: 3,
+      clubkampfBekannt: true,
+    });
+    expect(deckwahlregel(mit(), true)).toEqual({
+      mitKarten: true,
+      groesse: DECKGROESSE,
+      clubkampfBekannt: true,
+    });
+  });
+});
+
+describe("clubkampfBekannt (Prüfrunde 24.12.2026: kein Satz zu Gold vor der allerersten Partie)", () => {
+  const erster = { handlung: { akt: 1, szene: "akt1.start", liga: null, durchlauf: 1 } };
+  const club = (versuche: number) => ({
+    ...erster,
+    clubs: [{ kennung: "mapleFalls", nadel: null, aufgabenreihe: true, versuche }],
+  });
+
+  it("ist am Anfang unbekannt, auch mit bestandener Aufgabenreihe", () => {
+    expect(clubkampfBekannt({ ...erster, clubs: [] })).toBe(false);
+    expect(clubkampfBekannt(club(0), "clubmitglied")).toBe(false);
+    expect(deckwahlregel(club(0), true, "strasse").clubkampfBekannt).toBe(false);
+  });
+
+  it("gilt vor dem ersten Clubkampf selbst, danach immer und im zweiten Durchlauf", () => {
+    expect(clubkampfBekannt(club(0), "clubchef")).toBe(true);
+    expect(clubkampfBekannt(club(1), "strasse")).toBe(true);
+    expect(clubkampfBekannt(mit())).toBe(true);
   });
 });

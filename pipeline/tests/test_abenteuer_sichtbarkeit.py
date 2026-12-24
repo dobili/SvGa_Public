@@ -8,7 +8,7 @@ bei dir. Jeder Fund ist behoben oder steht mit Grund in sichtbarkeit_geprueft.py
 
 from pathlib import Path
 
-from pipeline.abenteuer import sichtbarkeit, sichtbarkeit_kamera
+from pipeline.abenteuer import sichtbarkeit, sichtbarkeit_fahrzeug, sichtbarkeit_kamera
 from pipeline.abenteuer.sichtbarkeit import NAEHE, funde, lesetext, offene
 from pipeline.abenteuer.sichtbarkeit_geprueft import GEMELDET, GEPRUEFT
 from pipeline.abenteuer.sichtbarkeit_namen import satzanfaenge
@@ -115,3 +115,22 @@ def test_ankunft_cedar_creek_ruft_den_zwillingen_nichts_zu():
     ankunft = text.split("=== ankunft ===")[1].split("=== ankunft_nacht ===")[0]
     assert "#sprecher:ivy" not in ankunft
     assert "zwillingeStreitOffen = true" in ankunft
+
+
+def test_haltender_bus_verdeckt_die_reihe_dahinter():
+    """Ironwood (24.12.2026): Der Fernbus hielt vor dem Gehsteig, der Abschied war nicht zu sehen."""
+    f = sichtbarkeit_fahrzeug
+    bus = {"art": "fernbus", "route": [[84, 29], [-4, 29]], "halt": [13, 29]}
+    hinter = f.verdeckte_felder(bus)
+    assert {(13, 28), (9, 28), (17, 28)} <= hinter
+    assert not hinter & {(18, 28), (13, 27), (13, 29)}
+    # Senkrecht haltender Zug (Port Delacroix) und Durchfahrt ohne Halt: nichts dahinter.
+    assert f.verdeckte_felder({"art": "zug", "route": [[1, 13], [1, 62]], "halt": [1, 14]}) == frozenset()
+    assert f.verdeckte_felder({"art": "zug", "route": [[-4, 8], [50, 8]]}) == frozenset()
+    # Er steht nach der Zeile der Ankunft und bis zum Ende der Zeile der Abfahrt.
+    da = f.nach_zeile("ironwood.aussen", "#fahrzeug:fernbus>ankunft", frozenset())
+    assert (13, 28) in da and f.nach_zeile("ironwood.aussen", "#sprecher:juno", da) == da
+    assert f.nach_zeile("ironwood.aussen", "#fahrzeug:fernbus>abfahrt:held,juno", da) == frozenset()
+    assert f.einsteigende("#fahrzeug:fernbus>abfahrt:held,juno #schwenk:mamaBus") == {"held", "juno"}
+    assert f.verdeckt({(14, 28), (16, 28), (15, 27)}, da)
+    assert not f.verdeckt({(18, 28)}, da)

@@ -10,7 +10,24 @@
       "stil": "klassisch",
       "blick": "unten",
       "beschreibung": "Straßenlaterne mit kleinem Plakat „Perfect Move Park“ am Mast (flach gezeichnet, werkzeuge/riverton_schilder_0812.py, 8.12.2026; Text: An jeder Laterne ein Plakat)",
-      "maske_fein": ["....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "....", "####", "####"],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "####"
+      ],
       "maske_fein_von_hand": "wie mf4Laterne: nur der Sockel sperrt; Claude 8.12.2026",
       "sortierlinie": 63
     },
@@ -24,7 +41,16 @@
       "zustand": "alt",
       "stil": "klassisch",
       "beschreibung": "Blechschild am Holzpfahl, Lastkahn Ashford Belle (flach gezeichnet, werkzeuge/riverton_schilder_0812.py, 8.12.2026; Text am Anleger)",
-      "maske_fein": ["....", "....", "....", "....", "....", "....", ".##.", ".##."],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##."
+      ],
       "maske_fein_von_hand": "Kontur: nur der Pfahl am Fuß sperrt; Claude 8.12.2026",
       "sortierlinie": 31
     },
@@ -85,7 +111,12 @@
       "kollision": true,
       "blick": "unten",
       "art": "bank",
-      "maske_fein": ["............", "############", "############", ".#...#....#."]
+      "maske_fein": [
+        "............",
+        "############",
+        "############",
+        ".#...#....#."
+      ]
     },
     "rvGetraenkeautomat": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Drink_Machine_Front.png",
@@ -125,7 +156,16 @@
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
-      "maske_fein": ["....", "....", "....", "....", "....", ".###", ".###", ".##."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        ".###",
+        ".###",
+        ".##."
+      ]
     },
     "rvKoffer": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Travel_Case_1.png",
@@ -170,6 +210,8 @@
       "breite": 32,
       "hoehe": 32,
       "platte": [2, 4, 30, 18],
+      "sitzbank": [0, 21, 32, 8],
+      "vordergrund": { "ab": 0.839 },
       "kollision": true,
       "art": "tisch",
       "sortierlinie": 16,
@@ -456,7 +498,16 @@
       "art": "strassenmoebel",
       "zustand": "gebraucht",
       "stil": "rustikal",
-      "maske_fein": ["....", "....", "....", "....", "####", ".###", "####", "###."],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        ".###",
+        "####",
+        "###."
+      ],
       "untergrund": "gras"
     },
     "rvGleis": {
@@ -469,7 +520,16 @@
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
-      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein": [
+        "....",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####"
+      ],
       "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "rvHeuhaufen": {
@@ -589,7 +649,16 @@
       "art": "kiste",
       "zustand": "gebraucht",
       "stil": "industrie",
-      "maske_fein": ["....", "....", "####", "####", "####", "####", "####", ".##."],
+      "maske_fein": [
+        "....",
+        "....",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        ".##."
+      ],
       "maske_fein_von_hand": "Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer, Teil 6): oben: Innenmöbel oder Tisch, deckende Zellen über der bisherigen Sperre gesperrt (Held weder dahinter noch darauf), Zugang von vorn unverändert"
     },
     "rv5Leiter": {
@@ -814,7 +883,16 @@
       "zustand": "gebraucht",
       "stil": "modern",
       "blick": "unten",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "####", "...."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        "####",
+        "...."
+      ]
     },
     "rv5TuerSuedHell": {
       "quelle": "spiel/eigene/tuer_sued_hell.png",
@@ -900,7 +978,16 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "maske_fein_von_hand": "Sperre ab der Sitzfläche (Zeile 12), so wie es aussieht: Held und Juno liefen bis in die Sitzfläche (Entscheidung des Hauptchats 9.12.2026, S4 schluss/release Punkt 3)",
-      "maske_fein": ["....", "....", "....", "####", "####", "####", "....", "...."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        "####",
+        "....",
+        "...."
+      ]
     },
     "rv5StuhlRuecken": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_2.png",
@@ -911,7 +998,16 @@
       "blick": "oben",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "....", "...."],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        "....",
+        "...."
+      ],
       "vordergrund": { "ab": 0.31, "luecken": [[4, 17, 8, 1]] }
     },
     "rv5Brett": {
@@ -1056,7 +1152,12 @@
       "stil": "klassisch",
       "blick": "unten",
       "sortierlinie": 10,
-      "maske_fein": ["............", "############", "############", "############"],
+      "maske_fein": [
+        "............",
+        "############",
+        "############",
+        "############"
+      ],
       "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
     },
     "rv5Schalter": {
@@ -1109,7 +1210,12 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["............", "############", "############", ".#...#....#."]
+      "maske_fein": [
+        "............",
+        "############",
+        "############",
+        ".#...#....#."
+      ]
     },
     "rv5Getraenkeautomat": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Drink_Machine_Front.png",
@@ -1179,7 +1285,16 @@
       "art": "pflanze",
       "zustand": "gebraucht",
       "stil": "modern",
-      "maske_fein": ["....", "....", "....", "....", "....", ".###", ".###", ".##."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        ".###",
+        ".###",
+        ".##."
+      ]
     },
     "rv5Koffer": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Travel_Case_1.png",
@@ -1351,7 +1466,16 @@
       "art": "mulleimer",
       "zustand": "gebraucht",
       "stil": "modern",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", ".##.", ".##."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        ".##.",
+        ".##."
+      ]
     },
     "rv5Bahnhof": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/13_School_Singles_16x16/ME_Singles_School_16x16_Clock_Tower_1.png",
@@ -1377,7 +1501,16 @@
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Barn_Small_16x16.png",
       "breite": 128,
       "hoehe": 160,
-      "dach": [0, 0, 0, 0, 120, 120, 120, 120, 120, 117, 116, 115, 114, 114, 113, 112, 110, 109, 108, 108, 107, 105, 104, 104, 103, 103, 102, 102, 102, 102, 101, 101, 101, 101, 100, 100, 100, 99, 99, 99, 99, 98, 98, 98, 98, 97, 97, 97, 97, 97, 96, 96, 96, 96, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 96, 96, 97, 97, 97, 97, 97, 97, 98, 98, 99, 99, 99, 99, 99, 100, 100, 100, 100, 100, 101, 101, 101, 101, 102, 102, 102, 103, 103, 103, 105, 106, 106, 107, 108, 110, 111, 112, 113, 114, 114, 115, 116, 117, 121, 120, 120, 120, 120, 0, 0, 0, 0],
+      "dach": [
+        0, 0, 0, 0, 120, 120, 120, 120, 120, 117, 116, 115, 114, 114, 113, 112,
+        110, 109, 108, 108, 107, 105, 104, 104, 103, 103, 102, 102, 102, 102,
+        101, 101, 101, 101, 100, 100, 100, 99, 99, 99, 99, 98, 98, 98, 98, 97,
+        97, 97, 97, 97, 96, 96, 96, 96, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95,
+        95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 96, 96, 97, 97, 97, 97, 97,
+        97, 98, 98, 99, 99, 99, 99, 99, 100, 100, 100, 100, 100, 101, 101, 101,
+        101, 102, 102, 102, 103, 103, 103, 105, 106, 106, 107, 108, 110, 111,
+        112, 113, 114, 114, 115, 116, 117, 121, 120, 120, 120, 120, 0, 0, 0, 0
+      ],
       "dach_umriss": true,
       "kollision": true,
       "art": "gebaeude",
@@ -1484,7 +1617,7 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)",
       "maske": ["...", "...", "...", "...", "...", "...", "..."],
       "sortierlinie": 96,
-      "teilbereiche": [{"rechteck": [8, 30, 42, 80], "sortierlinie": 89}]
+      "teilbereiche": [{ "rechteck": [8, 30, 42, 80], "sortierlinie": 89 }]
     },
     "rv5Reihenhaus": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/4_Generic_Building_Singles_16x16/ME_Singles_Generic_Building_16x16_Condo_7_Example_1.png",
@@ -1546,7 +1679,16 @@
       "zustand": "neu",
       "stil": "modern",
       "blick": "unten",
-      "maske": [".....", "#####", "#####", "#####", "#####", "#####", "#####", "#####"],
+      "maske": [
+        ".....",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####"
+      ],
       "sortierlinie": 120,
       "maske_fein": [
         "....................",
@@ -1598,7 +1740,11 @@
       "quelle": "spiel/eigene/fassade_cafe.png",
       "breite": 128,
       "hoehe": 144,
-      "dach": [[0, 0, 128, 76], [0, 76, 45, 90], [83, 76, 128, 90]],
+      "dach": [
+        [0, 0, 128, 76],
+        [0, 76, 45, 90],
+        [83, 76, 128, 90]
+      ],
       "dach_umriss": true,
       "kollision": true,
       "art": "gebaeude",
@@ -1702,7 +1848,29 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Mobile_House_Small_1.png",
       "breite": 96,
       "hoehe": 96,
-      "dach": [[0, 10, 80, 52], [1, 86, 2, 87], [1, 87, 3, 93], [3, 89, 4, 93], [4, 91, 5, 93], [5, 92, 7, 93], [14, 92, 16, 93], [15, 91, 16, 92], [16, 87, 29, 93], [18, 93, 21, 94], [51, 87, 61, 93], [61, 91, 62, 93], [62, 92, 64, 93], [73, 92, 74, 93], [74, 90, 75, 93], [75, 87, 80, 93], [78, 86, 79, 87], [79, 78, 80, 87], [80, 79, 87, 80], [87, 78, 88, 79], [89, 76, 90, 78]],
+      "dach": [
+        [0, 10, 80, 52],
+        [1, 86, 2, 87],
+        [1, 87, 3, 93],
+        [3, 89, 4, 93],
+        [4, 91, 5, 93],
+        [5, 92, 7, 93],
+        [14, 92, 16, 93],
+        [15, 91, 16, 92],
+        [16, 87, 29, 93],
+        [18, 93, 21, 94],
+        [51, 87, 61, 93],
+        [61, 91, 62, 93],
+        [62, 92, 64, 93],
+        [73, 92, 74, 93],
+        [74, 90, 75, 93],
+        [75, 87, 80, 93],
+        [78, 86, 79, 87],
+        [79, 78, 80, 87],
+        [80, 79, 87, 80],
+        [87, 78, 88, 79],
+        [89, 76, 90, 78]
+      ],
       "dach_umriss": true,
       "kollision": true,
       "art": "gebaeude",
@@ -1713,7 +1881,7 @@
       "maske": ["......", "#####.", "#####.", "#####.", "######", "##.##."],
       "sortierlinie": 76,
       "boden_bereiche": [[30, 78, 50, 84]],
-      "teilbereiche": [{"rechteck": [0, 80, 80, 92], "sortierlinie": 84}],
+      "teilbereiche": [{ "rechteck": [0, 80, 80, 92], "sortierlinie": 84 }],
       "maske_fein": [
         "........................",
         "........................",
@@ -1783,7 +1951,11 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Brown_Wood_Storage.png",
       "breite": 48,
       "hoehe": 64,
-      "dach": [39, 38, 38, 37, 37, 36, 36, 35, 35, 34, 34, 33, 33, 32, 32, 31, 31, 30, 30, 29, 29, 26, 26, 26, 26, 26, 26, 29, 29, 30, 30, 31, 31, 32, 32, 33, 33, 34, 34, 35, 35, 36, 36, 37, 37, 38, 38, 39],
+      "dach": [
+        39, 38, 38, 37, 37, 36, 36, 35, 35, 34, 34, 33, 33, 32, 32, 31, 31, 30,
+        30, 29, 29, 26, 26, 26, 26, 26, 26, 29, 29, 30, 30, 31, 31, 32, 32, 33,
+        33, 34, 34, 35, 35, 36, 36, 37, 37, 38, 38, 39
+      ],
       "dach_umriss": true,
       "kollision": true,
       "art": "gebaeude",
@@ -1853,7 +2025,7 @@
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 28.11.2026",
       "maske": ["....", "....", "....", "...."],
       "sortierlinie": 60,
-      "teilbereiche": [{"rechteck": [0, 0, 64, 42], "sortierlinie": 54}]
+      "teilbereiche": [{ "rechteck": [0, 0, 64, 42], "sortierlinie": 54 }]
     },
     "rv5Brunnen": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Fountain_3_1.png",
@@ -1895,7 +2067,24 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "unten",
-      "maske_fein": ["....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", ".##################.", ".##################.", ".##################.", ".##################."],
+      "maske_fein": [
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+        ".##################.",
+        ".##################.",
+        ".##################.",
+        ".##################."
+      ],
       "maske_fein_von_hand": "Claude 18.12.2026, übernommen 23.12.2026: die unteren vier Feinreihen (Theke am Boden) sperren, der Raum unter dem Dach dahinter bleibt frei für den Verkäufer",
       "maske": [".....", ".....", ".....", "#####"],
       "sortierlinie": 62,
@@ -2078,7 +2267,16 @@
       "stil": "klassisch",
       "blick": "rechts",
       "sortierlinie": 18,
-      "maske_fein": ["....", "....", "....", "####", "####", ".#..", "....", "...."],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        ".#..",
+        "....",
+        "...."
+      ],
       "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
     },
     "rv5StuhlLinks": {
@@ -2091,7 +2289,16 @@
       "stil": "klassisch",
       "blick": "links",
       "sortierlinie": 18,
-      "maske_fein": ["....", "....", "....", "####", "####", "..#.", "....", "...."],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        "..#.",
+        "....",
+        "...."
+      ],
       "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
     },
     "rv5SesselGelb": {
@@ -2124,7 +2331,16 @@
       "stil": "klassisch",
       "blick": "unten",
       "sortierlinie": 20,
-      "maske_fein": ["....", "....", "....", "####", "####", "####", "####", "...."],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        "####",
+        "####",
+        "...."
+      ],
       "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
     },
     "rv5PokalKlein": {
@@ -2150,7 +2366,16 @@
       "stil": "modern",
       "blick": "unten",
       "sortierlinie": 31,
-      "maske_fein": ["........", "........", "........", "........", ".######.", ".######.", ".######.", ".######."],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######."
+      ],
       "hinweis": "Offener Umzugskarton mit Zeitungspapier für die Dosenpokale (Slicks Wohnwagen, solange nicht dosenEingepackt); Befund des Autors 23.12.2026: Dort stand eine zertrümmerte Kommode, die im Katalog Karton hieß (Gemini, privat werkzeuge/wohnwagen_2312_einbau.py)"
     },
     "rv37KartonZerbrechlich": {
@@ -2165,7 +2390,16 @@
       "stil": "modern",
       "blick": "unten",
       "sortierlinie": 31,
-      "maske_fein": ["........", "........", "........", "........", ".######.", ".######.", ".######.", ".######."],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        ".######.",
+        ".######.",
+        ".######.",
+        ".######."
+      ],
       "hinweis": "Zugeklebter Umzugskarton, zweimal „Zerbrechlich“ darauf (Slicks Wohnwagen, ab dosenEingepackt); Befund des Autors 23.12.2026: Dort stand eine zertrümmerte Kommode, die im Katalog Karton hieß (Gemini, privat werkzeuge/wohnwagen_2312_einbau.py)"
     },
     "rv30PokalDoseRot": {
@@ -2222,7 +2456,16 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "unten",
-      "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "....", "...."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##.",
+        "....",
+        "...."
+      ]
     },
     "rv5TeppichRund": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/4_Bedroom_Black_Shadow_SIngles_16x16/Bedroom_Black_Shadow_Singles_255.png",
@@ -2323,7 +2566,16 @@
       "ebene": "boden",
       "zustand": "gebraucht",
       "stil": "industrie",
-      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "####"],
+      "maske_fein": [
+        "....",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####"
+      ],
       "maske_fein_von_hand": "Gleis waagrecht (16 × 32): sperrt ab der oberen Schiene (Zeile 4; darüber nur Schwellenenden), das Bild reicht eine Kachel höher als die alte Kachelsperre (Befund S4 und Hauptchat 9.12.2026: man lief auf die obere Schiene)"
     },
     "rv5LaterneBogen": {
@@ -2639,7 +2891,20 @@
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske": ["...", "###", "###", "###", "###", "###", "###", "###", "###", "###", "###", "#.#"],
+      "maske": [
+        "...",
+        "###",
+        "###",
+        "###",
+        "###",
+        "###",
+        "###",
+        "###",
+        "###",
+        "###",
+        "###",
+        "#.#"
+      ],
       "sortierlinie": 168,
       "maske_fein": [
         "............",
@@ -2717,7 +2982,34 @@
       "quelle": "spiel/eigene/baeckerei_haus.png",
       "breite": 112,
       "hoehe": 144,
-      "dach": [[0, 0, 112, 72], [0, 72, 47, 83], [96, 72, 112, 95], [0, 83, 20, 95], [86, 72, 96, 83], [75, 72, 86, 75], [92, 83, 96, 90], [47, 72, 52, 77], [52, 72, 58, 74], [80, 75, 86, 77], [65, 72, 75, 73], [83, 77, 86, 79], [47, 77, 49, 80], [58, 72, 62, 73], [71, 73, 75, 74], [52, 74, 55, 75], [78, 75, 80, 76], [84, 79, 86, 80], [47, 80, 48, 82], [48, 87, 49, 89], [94, 90, 96, 91], [52, 75, 53, 76], [49, 77, 50, 78], [82, 77, 83, 78], [85, 80, 86, 81], [88, 88, 89, 89]],
+      "dach": [
+        [0, 0, 112, 72],
+        [0, 72, 47, 83],
+        [96, 72, 112, 95],
+        [0, 83, 20, 95],
+        [86, 72, 96, 83],
+        [75, 72, 86, 75],
+        [92, 83, 96, 90],
+        [47, 72, 52, 77],
+        [52, 72, 58, 74],
+        [80, 75, 86, 77],
+        [65, 72, 75, 73],
+        [83, 77, 86, 79],
+        [47, 77, 49, 80],
+        [58, 72, 62, 73],
+        [71, 73, 75, 74],
+        [52, 74, 55, 75],
+        [78, 75, 80, 76],
+        [84, 79, 86, 80],
+        [47, 80, 48, 82],
+        [48, 87, 49, 89],
+        [94, 90, 96, 91],
+        [52, 75, 53, 76],
+        [49, 77, 50, 78],
+        [82, 77, 83, 78],
+        [85, 80, 86, 81],
+        [88, 88, 89, 89]
+      ],
       "dach_umriss": true,
       "kollision": true,
       "art": "gebaeude",
@@ -2786,7 +3078,20 @@
       "stil": "klassisch",
       "blick": "unten",
       "maske_fein_von_hand": "Claude 18.12.2026 (Neuzeichnung, Wahl des Autors): die unteren vier Feinreihen (Theke bzw. Karren am Boden) sperren, der Raum hinter der Theke bleibt frei für den Verkäufer",
-      "maske_fein": ["............", "............", "............", "............", "............", "............", "............", "............", ".##########.", ".##########.", ".##########.", ".##########."],
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########."
+      ],
       "quelle_fein": "spiel/eigene/f25/n1812/rv8Obstkarren/obstkarren.png",
       "fein": 2.5,
       "maske": ["...", "...", "###"],
@@ -3059,7 +3364,16 @@
       "zustand": "gebraucht",
       "stil": "rustikal",
       "blick": "keine",
-      "maske_fein": ["....", "....", "....", "....", "####", "####", "....", "...."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "####",
+        "####",
+        "....",
+        "...."
+      ]
     },
     "rv8Farbdose": {
       "quelle": "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Color_Can_Empty_DIY_Crafting_Table_16x16.png",
@@ -3114,7 +3428,16 @@
       "stil": "klassisch",
       "blick": "unten",
       "befestigung": "wand",
-      "maske_fein": ["....", "....", "....", "....", "....", "##..", "####", "####"]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "##..",
+        "####",
+        "####"
+      ]
     },
     "rv8SchalterTheke": {
       "quelle": "spiel/eigene/fahrkartenschalter_theke.png",
@@ -3232,7 +3555,16 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "keine",
-      "maske_fein": ["....", "....", "....", "....", "....", ".###", ".###", ".##."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        ".###",
+        ".###",
+        ".##."
+      ]
     },
     "rv8Wartebank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Orange_Triple_Wait_Seat_1.png",
@@ -3321,7 +3653,11 @@
       "quelle": "spiel/eigene/riverton_bahnhof.png",
       "breite": 352,
       "hoehe": 240,
-      "dach": [[0, 0, 117, 178], [237, 0, 352, 178], [129, 0, 221, 73]],
+      "dach": [
+        [0, 0, 117, 178],
+        [237, 0, 352, 178],
+        [129, 0, 221, 73]
+      ],
       "dach_umriss": true,
       "kollision": true,
       "art": "gebaeude",
@@ -3351,8 +3687,8 @@
       ],
       "sortierlinie": 232,
       "teilbereiche": [
-        {"rechteck": [116, 222, 248, 234], "sortierlinie": 226},
-        {"rechteck": [116, 80, 248, 222], "sortierlinie": 224}
+        { "rechteck": [116, 222, 248, 234], "sortierlinie": 226 },
+        { "rechteck": [116, 80, 248, 222], "sortierlinie": 224 }
       ],
       "maske_fein": [
         "........................................................................................",
@@ -3459,7 +3795,13 @@
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Kiosk_Infopoint_1.png",
       "breite": 80,
       "hoehe": 96,
-      "dach": [0, 0, 0, 0, 0, 0, 0, 0, 36, 37, 38, 39, 40, 41, 42, 43, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 43, 42, 41, 40, 39, 38, 37, 36, 0, 0, 0, 0, 0, 0, 0, 0],
+      "dach": [
+        0, 0, 0, 0, 0, 0, 0, 0, 36, 37, 38, 39, 40, 41, 42, 43, 44, 44, 44, 44,
+        44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 41, 41, 41, 41, 41, 41, 41,
+        41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 44, 44, 44, 44, 44, 44, 44,
+        44, 44, 44, 44, 44, 44, 44, 44, 43, 42, 41, 40, 39, 38, 37, 36, 0, 0, 0,
+        0, 0, 0, 0, 0
+      ],
       "dach_umriss": true,
       "kollision": true,
       "art": "gebaeude",
@@ -4233,7 +4575,16 @@
       "art": "deko",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "####", "####"]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##.",
+        "####",
+        "####"
+      ]
     },
     "rv14FigurWeissKoenig": {
       "quelle": "spiel/eigene/figur_gross_weiss_koenig.png",
@@ -4243,7 +4594,16 @@
       "art": "deko",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "####", "####"]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##.",
+        "####",
+        "####"
+      ]
     },
     "rv14FigurWeissBauer": {
       "quelle": "spiel/eigene/n1412/rv14FigurWeissBauer/figur_gross_weiss_bauer.png",
@@ -4256,7 +4616,16 @@
       "art": "deko",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "###.", "###."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##.",
+        "###.",
+        "###."
+      ]
     },
     "rv14FigurWeissSpringer": {
       "quelle": "spiel/eigene/n1412/rv14FigurWeissSpringer/figur_gross_weiss_springer.png",
@@ -4269,7 +4638,16 @@
       "art": "deko",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", "###.", "###.", "####", "####"]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "###.",
+        "###.",
+        "####",
+        "####"
+      ]
     },
     "rv14FigurWeissLaeufer": {
       "quelle": "spiel/eigene/n1412/rv14FigurWeissLaeufer/figur_gross_weiss_laeufer.png",
@@ -4282,7 +4660,16 @@
       "art": "deko",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "####", "####"]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##.",
+        "####",
+        "####"
+      ]
     },
     "rv14FigurWeissDame": {
       "quelle": "spiel/eigene/figur_gross_weiss_dame.png",
@@ -4301,7 +4688,16 @@
       "art": "deko",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "####", "####"]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##.",
+        "####",
+        "####"
+      ]
     },
     "rv14FigurSchwarzKoenig": {
       "quelle": "spiel/eigene/figur_gross_schwarz_koenig.png",
@@ -4311,7 +4707,16 @@
       "art": "deko",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "####", "####"]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##.",
+        "####",
+        "####"
+      ]
     },
     "rv14FigurSchwarzBauer": {
       "quelle": "spiel/eigene/n1412/rv14FigurSchwarzBauer/figur_gross_schwarz_bauer.png",
@@ -4324,7 +4729,16 @@
       "art": "deko",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "###.", "###."]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##.",
+        "###.",
+        "###."
+      ]
     },
     "rv14FigurSchwarzSpringer": {
       "quelle": "spiel/eigene/figur_gross_schwarz_springer.png",
@@ -4334,7 +4748,16 @@
       "art": "deko",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", "###.", "###.", "####", "####"]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "###.",
+        "###.",
+        "####",
+        "####"
+      ]
     },
     "rv14FigurSchwarzLaeufer": {
       "quelle": "spiel/eigene/figur_gross_schwarz_laeufer.png",
@@ -4344,7 +4767,16 @@
       "art": "deko",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "####", "####"]
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        ".##.",
+        ".##.",
+        "####",
+        "####"
+      ]
     },
     "rv14FigurSchwarzDame": {
       "quelle": "spiel/eigene/figur_gross_schwarz_dame.png",
@@ -4471,11 +4903,14 @@
         "..#..#.."
       ],
       "sortierlinie": 144,
-      "boden_bereiche": [[8, 76, 120, 136], [48, 130, 80, 144]],
+      "boden_bereiche": [
+        [8, 76, 120, 136],
+        [48, 130, 80, 144]
+      ],
       "teilbereiche": [
-        {"rechteck": [0, 2, 128, 92], "sortierlinie": 131},
-        {"rechteck": [34, 92, 40, 138], "sortierlinie": 130},
-        {"rechteck": [88, 92, 94, 138], "sortierlinie": 130}
+        { "rechteck": [0, 2, 128, 92], "sortierlinie": 131 },
+        { "rechteck": [34, 92, 40, 138], "sortierlinie": 130 },
+        { "rechteck": [88, 92, 94, 138], "sortierlinie": 130 }
       ]
     },
     "rv17Herd": {
@@ -4489,7 +4924,16 @@
       "blick": "unten",
       "beschreibung": "Freistehender Herd mit vier Kochplatten und Ofen, von vorn (Wohnwagen Riverton, RO34)",
       "sortierlinie": 16,
-      "maske_fein": ["....", "####", "####", "####", "####", "####", "####", "...."],
+      "maske_fein": [
+        "....",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "####",
+        "...."
+      ],
       "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
     },
     "rv18PavillonEingang": {
@@ -4541,7 +4985,11 @@
       "maske_fein_von_hand": "Schräges Geländer: gesperrt nur das Band über den Dielen (schraegzaun.feinmaske), die Wiese sperrt das Raster",
       "beschreibung": "Weißes Metallgeländer unter 45° an der Schräge oben links des achteckigen Pavillons, mit Eckpfosten an der Seite und Wiese außen (eigenes Bild aus LimeZus Fence_2, schraegzaun.py)",
       "sortierlinie": 80,
-      "teilbereiche": [{"rechteck": [64, 0, 80, 96], "sortierlinie": 32}, {"rechteck": [48, 0, 64, 96], "sortierlinie": 48}, {"rechteck": [32, 0, 48, 96], "sortierlinie": 64}]
+      "teilbereiche": [
+        { "rechteck": [64, 0, 80, 96], "sortierlinie": 32 },
+        { "rechteck": [48, 0, 64, 96], "sortierlinie": 48 },
+        { "rechteck": [32, 0, 48, 96], "sortierlinie": 64 }
+      ]
     },
     "rv18SchraegzaunObenRechts": {
       "quelle": "spiel/eigene/schraegzaun_oben_rechts.png",
@@ -4580,7 +5028,11 @@
       "maske_fein_von_hand": "Schräges Geländer: gesperrt nur das Band über den Dielen (schraegzaun.feinmaske), die Wiese sperrt das Raster",
       "beschreibung": "Weißes Metallgeländer unter 45° an der Schräge oben rechts des achteckigen Pavillons, mit Eckpfosten an der Seite und Wiese außen (eigenes Bild aus LimeZus Fence_2, schraegzaun.py)",
       "sortierlinie": 80,
-      "teilbereiche": [{"rechteck": [0, 0, 16, 96], "sortierlinie": 32}, {"rechteck": [16, 0, 32, 96], "sortierlinie": 48}, {"rechteck": [32, 0, 48, 96], "sortierlinie": 64}]
+      "teilbereiche": [
+        { "rechteck": [0, 0, 16, 96], "sortierlinie": 32 },
+        { "rechteck": [16, 0, 32, 96], "sortierlinie": 48 },
+        { "rechteck": [32, 0, 48, 96], "sortierlinie": 64 }
+      ]
     },
     "rv18SchraegzaunUntenLinks": {
       "quelle": "spiel/eigene/schraegzaun_unten_links.png",
@@ -4688,6 +5140,8 @@
       "hoehe": 48,
       "platte": [3, 12, 58, 26],
       "plaetze": [16, 48],
+      "sitzbank": [11, 38, 29, 8],
+      "vordergrund": { "ab": 0.917 },
       "kollision": true,
       "art": "tisch",
       "zustand": "neu",

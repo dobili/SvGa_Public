@@ -34,6 +34,7 @@ import type { Moebelform } from "./moebelform";
 import { fusslinieVorn } from "./sitzkante";
 import { blickrichtung } from "./sitzrichtung";
 import type { Richtung } from "./szene";
+import { tischbaenke } from "./tischbank";
 import { moebelschluessel } from "./vordergrund";
 import { BODENTIEFE, moebeltiefe } from "./zeichentiefe";
 
@@ -162,7 +163,7 @@ export function sitzmoebelAus(
   kachel: number,
   sichtbarVon: (m: Moebel) => Umriss | null = () => null,
 ): Sitzmoebel[] {
-  return moebel
+  const sitze = moebel
     .filter((m) => istSitzmoebel(m.name, m.angabe.art))
     .map((m) => {
       const sichtbar = sichtbarVon(m);
@@ -182,6 +183,7 @@ export function sitzmoebelAus(
         ...(m.angabe.sitzkante !== undefined ? { sitzkante: m.angabe.sitzkante } : {}),
       };
     });
+  return [...sitze, ...tischbaenke(moebel, kachel)];
 }
 
 /** Arten für genau eine Person (wie EINZELSITZE in pipeline/abenteuer/sitzplatz.py). */

@@ -405,7 +405,7 @@ He believes it. That's the terrible part. #sprecher:erzaehler
 He really thinks it's a gift. #sprecher:erzaehler
 Big Joe comes out. He's carrying a cardboard box in front of his belly, the trophies sticking out the top and clinking with every step. #sprecher:erzaehler #geraeusch:pokale #gehe:bigJoeKauf>65,21
 He doesn't look at Graham Hale. Behind him, Hank and Priya carry the steel board, the two of them together. #sprecher:erzaehler #gehe:hankKauf>64,20;priyaKauf>66,20
-{rivale} stands beside Graham Hale, all in white, hands in jacket pockets, and watches Big Joe go: the big hands holding the box as if it were made of glass. #sprecher:erzaehler
+{rivale} stands beside Graham Hale, all in white, {rv_sein} hands in {rv_sein} jacket pockets, and watches Big Joe go: the big hands holding the box as if it were made of glass. #sprecher:erzaehler
 Father. Maybe … #sprecher:victor #stimmung:nachdenklich #pause
 Graham Hale turns around. Friendly – questioning. #sprecher:erzaehler
 Nothing. #sprecher:victor #stimmung:bitter
@@ -530,7 +530,7 @@ Go. A while ago someone all in white came by here, heading for the steel bridge,
 // Victors Thema gleichzeitig. Ambrose legt diesmal die Hand auf die Niete (Kapitel 24 nur darüber).
 ~ einladungGesehen = true
 At the old steel bridge over the canal, at the edge of town. Juno stays back at the end of the bridge. {rivale} comes alone, without the tablet. #sprecher:erzaehler #musik:victor.unsicher #uhr:abend #gehe:held>5,29;victorBruecke>6,29;juno>10,28
-{rivale} doesn't seem to know what to do with those hands. #sprecher:erzaehler
+{rivale} doesn't seem to know what to do with {rv_sein} hands. #sprecher:erzaehler
 {held}. #sprecher:victor #stimmung:nachdenklich
 You've got four. #sprecher:victor #stimmung:nachdenklich
 * [“Yes.”]

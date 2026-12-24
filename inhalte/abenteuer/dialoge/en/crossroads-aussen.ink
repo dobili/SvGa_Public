@@ -123,7 +123,7 @@ She moves on all three boards in a row without looking. #sprecher:erzaehler #mus
 
 === big_joe ===
 {bigJoeCrossroadsGetroffen:
-    {~Borrowed is a big word, buddy.|Twelve guys, one space heater. A club doesn't need more.|The trophy's on the workbench now. Laurie said it should stand where people can see it.} #sprecher:bigJoe #stimmung:lacht
+    {~Borrowed is a big word, pal.|Twelve guys, one space heater. A club doesn't need more.|The trophy's on the workbench now. Laurie said it should stand where people can see it.} #sprecher:bigJoe #stimmung:lacht
     -> END
 }
 // Kapitel 53 (Roman): Big Joe hebt {held} hoch; der Club spielt jetzt in seiner Garage.

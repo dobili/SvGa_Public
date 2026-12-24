@@ -694,7 +694,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_felix_erst ===
 ~ getroffenBotFelix = true
-{amplatz:A boy mutters moves to himself: knight f3, bishop c4, short castling.|A boy counts moves off on his fingers: knight f3, bishop c4, short castling.} #sprecher:erzaehler
+{amplatz:A boy mutters moves to himself: knight f3, bishop c4, kingside castling.|A boy counts moves off on his fingers: knight f3, bishop c4, kingside castling.} #sprecher:erzaehler
 Oh, hi. Felix. I'm memorizing openings. Ten moves deep. #sprecher:botFelix #stimmung:laechelt
 The first ten moves I play like a grandmaster. At least that's what Moritz says. #sprecher:botFelix #stimmung:laechelt
 After that I'm not so sure. Then I'd rather play something quiet. #sprecher:botFelix #stimmung:laechelt

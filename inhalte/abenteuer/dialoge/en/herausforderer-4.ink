@@ -713,7 +713,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_luca_erst ===
 ~ getroffenBotLuca = true
 {amplatz:A young man is muttering moves to himself and counting them off on his fingers.|A young man leafs through a notebook full of openings, muttering moves to himself.} #sprecher:erzaehler
-Luca. I study in the city and I'm spending the holidays with my aunt. Out here it's quiet enough to study. #sprecher:botLuca #stimmung:laechelt
+Luca. I study in the city and I'm spending the break with my aunt. Out here it's quiet enough to study. #sprecher:botLuca #stimmung:laechelt
 I've studied lots of openings and know early on what I want. #sprecher:botLuca #stimmung:laechelt
 It's just that the longer the game goes, the less of it is in my notebooks. Then I sometimes lose the thread. #sprecher:botLuca #stimmung:nachdenklich
 -> bot_luca_rat ->

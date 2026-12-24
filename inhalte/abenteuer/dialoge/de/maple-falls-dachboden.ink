@@ -759,7 +759,7 @@ Der weiße König ist schwer, unten mit Blei ausgegossen, und das Kreuz auf sein
 * [„Setz dich. Du hast Weiß.“]
 // Spieltest 9.12.2026 (Nr. 65): Lily geht an den Stuhl am Tisch und setzt sich (#stelle … >sitzt, stellschicht.ts).
 - Lily geht um den Tisch herum zum Stuhl dir gegenüber. #sprecher:erzaehler #gehe:lilyDachboden>10,6
-Sie setzt sich ganz vorn auf die Kante und sieht auf zweiunddreißig Dinge, von denen ihr keines etwas sagt. #sprecher:erzaehler #stelle:lilyDachboden>9,7>sitzt:links
+Sie setzt sich ganz vorn auf die Kante und sieht auf zweiunddreißig Dinge, von denen ihr keines etwas sagt. #sprecher:erzaehler #stelle:lilyDachboden>9,6>sitzt:links
 Und jetzt? #sprecher:lily #stimmung:nachdenklich
 Durch das runde Fenster fällt das Licht. Der Staub hängt in der Luft wie etwas, das sich entschieden hat, nicht zu fallen. #sprecher:erzaehler
 * [„Schau nicht auf alles. Stell eine Frage.“]

@@ -196,7 +196,8 @@ On foot, along the canal, it takes longer. #sprecher:erzaehler
 ~ abfahrtSiliconGesehen = true
 {not dezemberGesehen: -> dezember_treppe ->}
 You're standing at the stop by the highway. The snow is packed hard. #sprecher:erzaehler #musik:mama.schnee #szenenbild:aus #geraeusch:schnee_schritte
-You can already hear the bus to Silicon Bay coming along the highway. #sprecher:erzaehler #gehe:mamaBus>held #fahrzeug:fernbus>ankunft
+// Prüfrunde 24.12.2026: Der Bus kommt erst zum Einsteigen; vorher verdeckte er den ganzen Abschied.
+You can already hear the bus to Silicon Bay coming along the highway. #sprecher:erzaehler #gehe:mamaBus>held
 I'm on night shift. All week. #sprecher:mutter #stimmung:nachdenklich
 Otherwise I'd come along. Juno, you keep an eye out. #sprecher:mutter #stimmung:nachdenklich
 I always keep an eye out. #sprecher:juno #stimmung:laechelt
@@ -212,6 +213,7 @@ So you don't forget how to lose. Play with Ambrose. #sprecher:juno #stimmung:fro
 Or with me, when I call. #sprecher:juno #stimmung:froh
 A board for your pocket. Mine is heavier, and more talkative. #sprecher:ambrose #stimmung:laechelt
 A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #stimmung:froh
+The bus stops in front of you and the door opens. Mom steps aside. #sprecher:erzaehler #fahrzeug:fernbus>ankunft #gehe:mamaBus>18,28
 -> bus_silicon_bay_einsteigen
 
 // Spätere Fahrten (22.12.2026): Schnee und Mamas Winken gehören zur ersten Abfahrt im Januar.
@@ -231,7 +233,7 @@ A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #sti
 
 === bus_silicon_bay_einsteigen ===
 * [Get on]
-    Juno and you get on; Mom waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
+    Juno and you get on; Mom waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno #schwenk:mamaBus
     The bus pulls away, south along the highway. The snow falls behind you. #sprecher:erzaehler #szenenbild:fernbusWinter
     At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
     // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.

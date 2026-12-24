@@ -18,6 +18,7 @@ Rechnung wie die App (sitzplatz.py wie sitzplatz.ts, heldtiefe.py wie heldtiefe.
    die Figur steht auf ihrem eigenen Platz der Szene (hinter der Theke).
 4. Zwei zugleich (``doppelt``, stationslage_paare.py): zwei Sitzblöcke mit gemeinsamer Stunde auf
    demselben Platz (ein Stuhl, eine kleine Bank, eine kurze Seitenbank).
+5. Verborgen (``verborgen``, stationslage_verborgen.py): Bilder davor verdecken die Figur fast ganz.
 Sitzende einer Szene ohne Sitzmöbel sitzen am Boden (BODENSITZ) und gelten wie Stehende; Liegende
 prüft verdeckung.py.
 
@@ -40,10 +41,12 @@ from pipeline.abenteuer.kollisionfein import ZP, sperrzellen
 from pipeline.abenteuer.sitzplatz import FUSS_UNTER_MOEBEL, LEHNENANTEIL, K, finde_sitz, sitzlage
 from pipeline.abenteuer.stationslage_geprueft import GEPRUEFT
 from pipeline.abenteuer.stationslage_sitze import sitzmoebel_der_karte
+from pipeline.abenteuer.stationslage_verborgen import verborgen
 
 # Bild einer Sitzenden (PixelLab-Sitzbilder, Median 19 × 30 Figurenpixel, Maßstab 2/3): halbe
 # Breite und Höhe in Kartenpixeln.
 SITZ_HALB, SITZ_HOEHE = 6, 20
+STEH_HOEHE = 29  # Stehende: sichtbare Höhe eines Erwachsenen in Kartenpixeln
 # So viele Pixel darf das Bild seitlich überstehen (Arme, Rundung des Bildes).
 UEBERSTAND_ERLAUBT = 1
 # So viele Pixel dürfen die Füße unter der sichtbaren Unterkante des Möbels hängen; so weit unter
@@ -222,7 +225,11 @@ class Karte:
         tiefe, widerspruch = heldtiefe(x, y, heldbild(x, y), self.tiefen)
         if widerspruch:
             return befunde + [("widerspruch", "vor einem Bild und hinter einem anderen mit kleinerer Tiefe")]
-        return befunde + zeichentiefe(x, y, tiefe, heldbild(x, y), self.tiefen)
+        befunde += zeichentiefe(x, y, tiefe, heldbild(x, y), self.tiefen)
+        # Am Boden Sitzende sind niedriger als Stehende (Lily hinter der Truhe, 24.12.2026).
+        hoehe = STEH_HOEHE if st.haltung == "steht" else SITZ_HOEHE
+        fuss = y + KOERPER_UNTEN
+        return befunde + verborgen((x - SITZ_HALB, fuss - hoehe, x + SITZ_HALB, fuss), tiefe, self.tiefen)
 
     def _fuss_gesperrt(self, x: float, y: float) -> bool:
         """Liegt eine Zelle des Fußstreifens (12 × 4 px) in einer Sperre?"""
@@ -245,7 +252,8 @@ class Karte:
         punkt = (mitte, fuss - KOERPER_UNTEN)
         bild = (mitte - SITZ_HALB, fuss - SITZ_HOEHE, mitte + SITZ_HALB, fuss)
         andere = [m for m in self.tiefen if not _teil_von(m.bild, sitz)]
-        return ueberstand((mitte, fuss), sitz) + zeichentiefe(*punkt, tiefe, bild, andere, sitz["tiefe"])
+        lage = ueberstand((mitte, fuss), sitz) + zeichentiefe(*punkt, tiefe, bild, andere, sitz["tiefe"])
+        return lage + verborgen(bild, tiefe, andere)
 
     def sitzpunkt(self, st: Station, sitz: dict | None = None) -> tuple[float, float, float]:
         """Mitte des Bildes, Fußlinie und Tiefe einer Sitzenden auf ihrem Möbel (wie die App)."""

@@ -397,7 +397,7 @@ If you put your ear to a crate, it hums. A waybill is tucked under the windshiel
 
 // ---------------------------------------------------------------- Wegsperre S17: das Testteam
 
-// 32_Wegsperren.md: Die drei haben die Seite gewechselt, ohne Westen und Tablets. Am Weidetor
+// 32_Wegsperren.md: Die drei haben die Seite gewechselt, ohne Westen, die Tablets liegen auf dem Tisch. An der Straße
 // hinter der Tankstelle spielt Zoe ein Endspiel mit {held}. Anders als bei S15 und S16 öffnet nur
 // der Sieg (18.11.2026): Ein Remis ist ein Fehlversuch wie die Niederlage, je Ausgang mit eigenem
 // Satz. Der dritte Fehlversuch öffnet auch; testteamGitterNiederlagen zählt beide. Einstiege:
@@ -421,7 +421,7 @@ If you put your ear to a crate, it hums. A waybill is tucked under the windshiel
 }
 {not testteamGitterGesehen:
     ~ testteamGitterGesehen = true
-    Behind the gas station an open cattle gate stands across the road. Three people stand next to it, stopping everyone who wants to go up to the championship. {testteamStand >= 1:You know them. The white vests are gone, and so are the tablets.|They wear no vests and carry no tablets.} #sprecher:erzaehler
+    Behind the gas station three people stand at the road, stopping everyone who wants to go up to the championship. {testteamStand >= 1:You know them. The white vests are gone.|They wave you over.} The tablets lie on a folding table, and nobody looks at them. #sprecher:erzaehler
     No more test team. We do the testing ourselves now: anyone who wants to go up to the championship plays one position without earpieces. #sprecher:zoe #stimmung:laechelt
 }
 An endgame, fifteen moves. You're a pawn up. #sprecher:zoe #stimmung:laechelt
@@ -429,7 +429,7 @@ Show that it's enough. #sprecher:zoe #stimmung:laechelt
 + [“One position.”]
     -> testteam_gitter_partie
 + [“Later.”]
-    The gate will still be here tomorrow. #sprecher:zoe #stimmung:laechelt
+    We'll still be here tomorrow. #sprecher:zoe #stimmung:laechelt
     -> END
 
 === testteam_gitter_partie ===
@@ -456,7 +456,7 @@ Show that it's enough. #sprecher:zoe #stimmung:laechelt
 === testteam_gitter_genug ===
 Zoe puts the pieces back in the box. #sprecher:erzaehler #schwenk:testteamZoe
 Three honest tries. That's enough for us. #sprecher:zoe #stimmung:laechelt
-Go on through. #sprecher:zoe #stimmung:laechelt
+Go ahead. #sprecher:zoe #stimmung:laechelt
 -> testteam_gitter_offen
 
 === testteam_gitter_durch ===

@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kapitel": 1,
- "titel": "Basic principles of chess",
+ "titel": "Basic Principles of Chess",
  "abschnitte": [
   {
    "nummer": "1.1",
@@ -83,7 +83,7 @@
     },
     {
      "art": "text",
-     "text": ": the gold arrow shows White's first center move; the gold square e4 is one of the four central squares, and the gray squares d4, e5 and d5 are the other three.",
+     "text": ": The gold arrow shows White's first center move; the gold square e4 is one of the four central squares, and the gray squares d4, e5 and d5 are the other three.",
      "stil": "normal"
     }
    ],
@@ -151,7 +151,7 @@
     },
     {
      "art": "text",
-     "text": ": the pawn occupies d4 (gold), and the bishop controls e5 from a distance (gold arrow, gray square). The order is what matters: the bishop leaves the back rank ",
+     "text": ": The pawn occupies d4 (gold), and the bishop controls e5 from a distance (gold arrow, gray square). The order is what matters: The bishop leaves the back rank ",
      "stil": "normal"
     },
     {
@@ -224,7 +224,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. The knight stands on its best square and also controls e5 (gold arrow, gray square). The pawn on e3 has opened the way to d3 for the bishop on f1 (gray arrow): that is the next step.",
+     "text": ", Black to move. The knight stands on its best square and also controls e5 (gold arrow, gray square). The pawn on e3 has opened the way to d3 for the bishop on f1 (gray arrow): That is the next step.",
      "stil": "normal"
     }
    ],
@@ -296,7 +296,7 @@
     },
     {
      "art": "text",
-     "text": ": both minor pieces stand on active squares, the bishop on the b1–h7 diagonal, and the knight also defends e5 (gold arrows).",
+     "text": ": Both minor pieces stand on active squares, the bishop on the b1–h7 diagonal, and the knight also controls e5 (gold arrows).",
      "stil": "normal"
     }
    ],
@@ -364,7 +364,7 @@
     },
     {
      "art": "text",
-     "text": ": the king is safe (gold square g1), and all that in only six moves.",
+     "text": ": The king is safe (gold square g1), and all that in only six moves.",
      "stil": "normal"
     }
    ],
@@ -533,7 +533,7 @@
     },
     {
      "art": "text",
-     "text": " – the opening is complete. The gold arrow shows the back rank, now clear between the two rooks: they are “connected” and protect each other. The gray squares e5 and e4 show which center squares White controls from a distance without occupying them.",
+     "text": " – the opening is complete. The gold arrow shows the back rank, now clear between the two rooks: They are “connected” and protect each other. The gray squares e5 and e4 show which center squares White controls from a distance without occupying them.",
      "stil": "normal"
     }
    ],
@@ -578,7 +578,7 @@
     "label": "sec:k1-todsuenden",
     "titel": "The four deadly sins of the opening phase"
    },
-   "unterabschnitt": "The premature queen in the Italian Game",
+   "unterabschnitt": "The early queen in the Italian Game",
    "fen": "r1b1kbnr/pppp1ppp/2n2q2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
    "pfeile": [
     {
@@ -605,7 +605,7 @@
     },
     {
      "art": "text",
-     "text": " – the queen actually attacks nothing: the f-file is blocked by the white knight on f3 (gray arrow), so f2 is not threatened at all. Worse still: it takes the square f6 away from its own knight on g8 (gray).",
+     "text": " – The queen actually attacks nothing: The f-file is blocked by the white knight on f3 (gray arrow), so f2 is not threatened at all. Worse still: It takes the square f6 away from its own knight on g8 (gray).",
      "stil": "normal"
     }
    ],
@@ -655,7 +655,7 @@
     "label": "sec:k1-todsuenden",
     "titel": "The four deadly sins of the opening phase"
    },
-   "unterabschnitt": "The premature queen in the Italian Game",
+   "unterabschnitt": "The early queen in the Italian Game",
    "fen": "r1b1k1nr/pppp1ppp/2n2q2/2bNp3/2B1P3/5N2/PPPP1PPP/R1BQK2R b KQkq - 7 5",
    "pfeile": [
     {
@@ -746,7 +746,7 @@
        "It escapes the attack and defends c7; so the two queen moves were for nothing."
       ],
       "richtig": 2,
-      "erklaerung": "d8 is the only square where the queen is safe and at the same time prevents the fork on c7. Meanwhile White has developed two pieces, and Black has only lost moves."
+      "erklaerung": "d8 is the best square: The queen is safe there and at the same time prevents the fork on c7. Meanwhile White has developed two pieces, and Black has only lost moves."
      }
     ]
    }
@@ -760,7 +760,7 @@
     "label": "sec:k1-todsuenden",
     "titel": "The four deadly sins of the opening phase"
    },
-   "unterabschnitt": "The premature queen in the Italian Game",
+   "unterabschnitt": "The early queen in the Italian Game",
    "fen": "r1bqk1nr/pppp1ppp/2n5/2bNp3/2B1P3/5N2/PPPP1PPP/R1BQK2R w KQkq - 8 6",
    "pfeile": [],
    "felder": [],
@@ -814,7 +814,7 @@
     "label": "sec:k1-todsuenden",
     "titel": "The four deadly sins of the opening phase"
    },
-   "unterabschnitt": "The premature queen in the Italian Game",
+   "unterabschnitt": "The early queen in the Italian Game",
    "fen": "r1bqk1nr/pppp1ppp/2n5/2bNp3/2BPP3/5N2/PPP2PPP/R1BQK2R b KQkq d3 0 6",
    "pfeile": [
     {
@@ -850,7 +850,7 @@
     },
     {
      "art": "text",
-     "text": " – White has a broad center (gold), three developed pieces and castling within reach. Black has two pieces and a queen that has achieved nothing. That Black can capture on d4 doesn't bother White: White's lead in development is worth more than the pawn.",
+     "text": " – White has a broad center (gold), three developed pieces and castling within reach. Black has two pieces and a queen that has achieved nothing. That Black can capture on d4 does not bother White: His lead in development is worth more than the pawn.",
      "stil": "normal"
     }
    ],
@@ -904,7 +904,7 @@
     "label": "sec:k1-todsuenden",
     "titel": "The four deadly sins of the opening phase"
    },
-   "unterabschnitt": "Delayed castling – a typical danger position",
+   "unterabschnitt": "Delayed castling – a typical dangerous position",
    "fen": "r3kb1r/ppqb1ppp/2np4/8/2BNn3/2N5/PPP2PPP/R1BQR1K1 w kq - 6 11",
    "pfeile": [
     {
@@ -927,7 +927,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "White has already castled, has brought the rook to the open e-file and is to move. The gray arrow shows the line of the pin: the black knight on e4 must not move, or its own king would be in check. The gold arrow shows the additional attack of the knight on c3 on exactly this square – the red square e4 shows that White wins the piece at once.",
+     "text": "White has already castled, has brought the rook to the open e-file and is to move. The gray arrow shows the line of the pin: The black knight on e4 must not move, or its own king would be in check. The gold arrow shows the extra attack of the knight on c3 on exactly this square – the red square e4 shows that White wins the piece at once.",
      "stil": "normal"
     }
    ],
@@ -1171,7 +1171,7 @@
        "It opens the h-file for the rook on h8."
       ],
       "richtig": 0,
-      "erklaerung": "After g6 the queen has to move. Black parries the mate threat and gains time for Black's own development in the process."
+      "erklaerung": "After g6 the queen has to move. Black parries the mate threat and gains time for his own development in the process."
      }
     ]
    }
@@ -1290,7 +1290,7 @@
     },
     {
      "art": "text",
-     "text": " – the red arrow shows: the queen retreats but keeps aiming at f7.",
+     "text": " – the red arrow shows: The queen retreats but keeps aiming at f7.",
      "stil": "normal"
     }
    ],
@@ -1347,7 +1347,7 @@
     },
     {
      "art": "text",
-     "text": " – Black is safe and even slightly better: the knight on f6, the square marked in gray, blocks the f-file for the queen.",
+     "text": " – Black is safe and even slightly better: The knight on f6, the square marked in gray, blocks the f-file for the queen.",
      "stil": "normal"
     }
    ],
@@ -1447,7 +1447,7 @@
       "frage": "Why does White capture on f7 with the knight?",
       "antworten": [
        "f7 is undefended; White simply wins a pawn.",
-       "Afterwards the queen on d8 is trapped.",
+       "Afterward the queen on d8 is trapped.",
        "The king has to recapture, loses the right to castle and is lured into the center."
       ],
       "richtig": 2,
@@ -1547,7 +1547,7 @@
     },
     {
      "art": "text",
-     "text": " – the king has to win back the knight and loses the right to castle in doing so.",
+     "text": " – the king has to capture the knight and loses the right to castle in doing so.",
      "stil": "normal"
     }
    ],
@@ -1926,7 +1926,7 @@
        "With it, White loses the right to castle."
       ],
       "richtig": 1,
-      "erklaerung": "Three against three becomes three against two. A single natural-looking developing move tips the count."
+      "erklaerung": "Three against three becomes three against two. A single natural-looking developing move tips the balance."
      }
     ]
    }
@@ -1967,7 +1967,7 @@
     },
     {
      "art": "text",
-     "text": " – Black to move. The red square d3 shows the problem: there, White's own bishop has cut off the white queen's defense of d4. 3:3 has become 3:2.",
+     "text": " – Black to move. The red square d3 shows the problem: There, White's own bishop has cut off the white queen's defense of d4. 3 against 3 has become 3 against 2.",
      "stil": "normal"
     }
    ],
@@ -2148,7 +2148,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. The bishop gives check (red arrow) and has cleared the d-file in doing so: on the next move the white queen captures the black one on d4 (gold arrow, red square).",
+     "text": ", Black to move. The bishop gives check (red arrow) and has cleared the d-file in doing so: On the next move, the white queen captures the black one on d4 (gold arrow, red square).",
      "stil": "normal"
     }
    ],
@@ -2224,7 +2224,7 @@
     },
     {
      "art": "text",
-     "text": ", White to move. The bishop now stands between b5 (gray) and its king: even if the knight on c6 captures on d4, Bb5 is no longer check, and the bishop on d7 could capture on b5 (gold arrow). So the threat against d4 (red) is real.",
+     "text": ", White to move. The bishop now stands between b5 (gray) and its king: Even if the knight on c6 captures on d4, Bb5 is no longer check, and the bishop on d7 could capture on b5 (gold arrow). So the threat against d4 (red) is real.",
      "stil": "normal"
     }
    ],
@@ -2268,7 +2268,7 @@
        "It stops White from castling."
       ],
       "richtig": 1,
-      "erklaerung": "After Nxd4 Nxd4 Qxd4, Black has a sound extra pawn. The trap with Bb5+ no longer works, because Bd7 blocks the line to the king."
+      "erklaerung": "After Nxd4 Nxd4 Qxd4, Black has a healthy extra pawn. The trap with Bb5+ no longer works, because Bd7 blocks the line to the king."
      }
     ]
    }
@@ -2298,7 +2298,7 @@
     },
     {
      "art": "text",
-     "text": " – Black has won a sound pawn. The try ",
+     "text": " – Black has won a healthy pawn. The try ",
      "stil": "normal"
     },
     {
@@ -2307,7 +2307,7 @@
     },
     {
      "art": "text",
-     "text": " now comes to nothing: it is not check, and ",
+     "text": " now comes to nothing: It is not check, and ",
      "stil": "normal"
     },
     {
@@ -2425,7 +2425,7 @@
     "fragen": [
      {
       "zug": "7... Bxf3",
-      "frage": "What speaks against 7... Bxf3?",
+      "frage": "What is the drawback of 7... Bxf3?",
       "antworten": [
        "The bishop is trapped on f3.",
        "Bxf3 loses a piece.",
@@ -2473,7 +2473,7 @@
     },
     {
      "art": "text",
-     "text": " – Black has traded the bishop for a knight and in doing so developed the white queen for free. From f3 it aims at the knight on f6 and, behind it, at the pawn on f7 (gold arrow).",
+     "text": " – Black has traded his bishop for a knight and in doing so developed the white queen for free. From f3 it aims at the knight on f6 and, behind it, at the pawn on f7 (gold arrow).",
      "stil": "normal"
     }
    ],
@@ -2755,7 +2755,7 @@
       "antworten": [
        "The bishop can't be captured on h7.",
        "Black has already castled and can no longer move the king.",
-       "Three attackers reach h7, and only the king defends: the superior force carries the sacrifice."
+       "Three attackers reach h7, and only the king defends: the superior force justifies the sacrifice."
       ],
       "richtig": 2,
       "erklaerung": "After Kxh7, Ng5+ and Qh5 bring the knight and queen in with tempo. Against three attackers, a single defender is not enough."
@@ -2844,7 +2844,7 @@
     },
     {
      "art": "text",
-     "text": " lead the king into the middle of the open board. Red: the knight gives check and attacks f7 at the same time. Gold: the queen's path to h5.",
+     "text": " lead the king into the middle of the open board. Red: The knight gives check and attacks f7 at the same time. Gold: the queen's path to h5.",
      "stil": "normal"
     }
    ],
@@ -2915,7 +2915,7 @@
     },
     {
      "art": "text",
-     "text": " is threatened (gold arrow, red square), protected by the knight on g5 (gray). Black has no defense left: every move loses by force.",
+     "text": " is threatened (gold arrow, red square), protected by the knight on g5 (gray). Black has no defense left: Every move loses by force.",
      "stil": "normal"
     }
    ],
@@ -3106,7 +3106,7 @@
     },
     {
      "art": "text",
-     "text": " it would be lost for nothing. So the reflex says: get the knight to safety. What do you play?",
+     "text": " it would be lost for nothing. So the reflex says: Get the knight to safety. What do you play?",
      "stil": "normal"
     }
    ],
@@ -3176,7 +3176,7 @@
     },
     {
      "art": "text",
-     "text": " does save the piece, but it gives away exactly this gain. Remember: a threat against you only counts if your opponent ever gets to carry it out.",
+     "text": " saves the piece, but throws away exactly this gain. Remember: A threat against you only counts if your opponent even gets to carry it out.",
      "stil": "normal"
     }
    ],
@@ -3209,7 +3209,7 @@
    "loesung": [
     {
      "art": "text",
-     "text": "Count the square d5: White attacks it three times (pawn c4, pawn e4, knight c3), whereas Black only defends it twice (pawn c6, pawn e6). The black queen on d8 does ",
+     "text": "Count the square d5: White attacks it three times (pawn c4, pawn e4, knight c3), whereas Black defends it only twice (pawn c6, pawn e6). The black queen on d8 does ",
      "stil": "normal"
     },
     {
@@ -3219,7 +3219,7 @@
     },
     {
      "art": "text",
-     "text": " count: Black's own knight on d7 blocks the d-file for it. Three against two means: the exchange on d5 wins a pawn. Play goes ",
+     "text": " count: Black's own knight on d7 blocks the d-file for it. Three against two means: The exchange on d5 wins a pawn. Play goes ",
      "stil": "normal"
     },
     {
@@ -3237,7 +3237,7 @@
     },
     {
      "art": "text",
-     "text": " leads to the same result with the moves in a different order. Nor can the knight on d5 be trapped there, because after ",
+     "text": " leads to the same result with the moves in a different order. Nor can the knight on d5 be trapped there, since after ",
      "stil": "normal"
     },
     {
@@ -3255,7 +3255,7 @@
     },
     {
      "art": "text",
-     "text": ", and White keeps the extra pawn. Remember: before a pawn exchange in the center, only count the pieces that really reach the square.",
+     "text": " and White keeps the extra pawn. Remember: Before a pawn trade in the center, only count the pieces that really reach the square.",
      "stil": "normal"
     }
    ],
@@ -3326,7 +3326,7 @@
     },
     {
      "art": "text",
-     "text": ", because the knight on c6, which could have done it at once, has been traded. Compare the premature queen from ",
+     "text": ", since the knight on c6, which could have done it at once, has been traded. Compare this with the early queen from ",
      "stil": "normal"
     },
     {
@@ -3336,7 +3336,7 @@
     },
     {
      "art": "text",
-     "text": ": there the queen was chased, here it stands safely for the time being. With the capture, Black has developed the opponent's queen. Better is a developing move that attacks something itself: ",
+     "text": ": There, the queen was hunted; here it stands safely for now. With his capture, Black has developed the enemy queen. A developing move that attacks something itself is better: ",
      "stil": "normal"
     },
     {
@@ -3354,7 +3354,7 @@
     },
     {
      "art": "text",
-     "text": " at the knight on d4. Remember: before every exchange, ask which enemy piece recaptures and how well it stands afterwards.",
+     "text": " at the knight on d4. Remember: Before every exchange, ask which enemy piece recaptures and how well it stands afterward.",
      "stil": "normal"
     }
    ],
@@ -3444,7 +3444,7 @@
     },
     {
      "art": "text",
-     "text": "), the queen can't get to h5, because the knight on f6 guards the square. The difference from ",
+     "text": "), the queen cannot get to h5, since the knight on f6 guards that square. The difference from ",
      "stil": "normal"
     },
     {
@@ -3454,7 +3454,7 @@
     },
     {
      "art": "text",
-     "text": ": there the pawn on e5 had driven the knight away from f6, whereas here the pawn stands on e3 and the knight on f6. So White first brings up more pieces instead of sacrificing. Remember: before every sacrifice on the kingside, count what really arrives on the target square and what defends it.",
+     "text": ": There, the pawn on e5 had driven the knight away from f6, whereas here the pawn stands on e3 and the knight on f6. So White first brings up more pieces instead of sacrificing. Remember: Before every sacrifice on the kingside, count what really arrives at the target square and what defends it.",
      "stil": "normal"
     }
    ],
@@ -3465,7 +3465,7 @@
    "erklaerung": {
     "loesung": null,
     "akzeptiert": [],
-    "motiv": "Recounting the bishop sacrifice on h7",
+    "motiv": "Checking the count for the bishop sacrifice on h7",
     "text": "1. Bxh7+?? doesn't work here: only the bishop gets to h7, while the king and the knight on f6 defend it. As long as the knight stands on f6, the queen can't get to h5, and White simply loses a piece."
    }
   }
@@ -3517,7 +3517,7 @@
    "id": "k01-a12",
    "kapitel": 1,
    "abschnitt": "1.2",
-   "titel": "Delayed castling – a typical danger position",
+   "titel": "Delayed castling – a typical dangerous position",
    "startFen": "r3kb1r/ppqb1ppp/2np4/8/2BNn3/2N5/PPP2PPP/R1BQR1K1 w kq - 6 11",
    "zuege": [
     {
@@ -4897,7 +4897,7 @@
    "id": "k01-a40",
    "kapitel": 1,
    "abschnitt": "Übung 4",
-   "titel": "Exercise: Ignoring the threat",
+   "titel": "Exercise: ignoring the threat",
    "startFen": "rn2kb1r/1p3ppp/p3pn2/1Npq4/3P4/5N2/PPP2PPP/R1BQ1RK1 w kq - 0 1",
    "zuege": [
     {
@@ -4965,7 +4965,7 @@
    "id": "k01-a41",
    "kapitel": 1,
    "abschnitt": "Übung 5",
-   "titel": "Exercise: Counting before the pawn exchange",
+   "titel": "Exercise: counting before the pawn exchange",
    "startFen": "r1bq1rk1/pp1nbppp/2p1p3/3p4/2PPP3/2N5/PP2BPPP/R1BQ1RK1 w - - 0 1",
    "zuege": [
     {
@@ -5035,7 +5035,7 @@
    "id": "k01-a42",
    "kapitel": 1,
    "abschnitt": "Übung 6",
-   "titel": "Exercise: Keeping the tension",
+   "titel": "Exercise: keeping the tension",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {
@@ -5135,7 +5135,7 @@
    "id": "k01-a43",
    "kapitel": 1,
    "abschnitt": "Übung 7",
-   "titel": "Exercise: Counting the attack",
+   "titel": "Exercise: counting the attack",
    "startFen": "r1b2rk1/ppq2ppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 1",
    "zuege": [
     {
@@ -5198,7 +5198,7 @@
    "id": "k01-a8",
    "kapitel": 1,
    "abschnitt": "1.2",
-   "titel": "The premature queen in the Italian Game",
+   "titel": "The early queen in the Italian Game",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {

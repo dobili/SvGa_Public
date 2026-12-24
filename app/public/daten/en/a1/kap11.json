@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kapitel": 11,
- "titel": "Model games: how the concepts work together",
+ "titel": "Model Games: How the Concepts Work Together",
  "abschnitte": [
   {
    "nummer": "11.1",
@@ -667,7 +667,7 @@
       "zug": "15. Bxd7+",
       "frage": "Why is 15. Bxd7+ the start of the mate?",
       "antworten": [
-       "The bishop on d7 then defends the square c8 for the queen.",
+       "The bishop on d7 then covers the square c8 for the queen.",
        "After the recapture Nxd7, the diagonal of the bishop on g5 is open as far as d8; Qb8+ and Rd8# follow.",
        "Black has to recapture with the king and walks into a check from the rook on d1."
       ],
@@ -1039,7 +1039,7 @@
       "zug": "12. Bxh7+",
       "frage": "Why does the bishop sacrifice 12. Bxh7+ pay off here?",
       "antworten": [
-       "Black must not take the bishop, or else it is mate.",
+       "Black must not take the bishop, because otherwise he is mated.",
        "With the sacrifice, White heads into a better endgame.",
        "Only the king defends h7, and knight and queen can follow up at once."
       ],
@@ -2177,7 +2177,7 @@
     },
     {
      "art": "text",
-     "text": ", White to move. Gray: the pawn on c3 takes away the knight on b1's square. Gold: ",
+     "text": ", White to move. Gray: the pawn on c3 takes away the square of the knight on b1. Gold: ",
      "stil": "normal"
     },
     {
@@ -2849,7 +2849,7 @@
       "zug": "21. Qxd7+",
       "frage": "Why may White sacrifice the queen with 21. Qxd7+ despite the mate threat on g2?",
       "antworten": [
-       "From d7, the queen defends the square g2.",
+       "From d7, the queen covers the square g2.",
        "Every further white move is check; Black never gets around to capturing on g2.",
        "After Qxd7+, the rook on g8 is pinned and can no longer help."
       ],
@@ -10982,7 +10982,7 @@
     },
     {
      "art": "text",
-     "text": " White has given a knight for two pawns, so one point less. ",
+     "text": " White has given a knight for two pawns, so he is one point down. ",
      "stil": "normal"
     },
     {
@@ -11022,7 +11022,7 @@
     },
     {
      "art": "text",
-     "text": " Black would need three quiet moves to bring the king to safety; Black does not get that much time. ",
+     "text": " Black would need three quiet moves to bring his king to safety, and he does not get that much time. ",
      "stil": "normal"
     },
     {
@@ -11041,7 +11041,7 @@
     },
     {
      "art": "text",
-     "text": " and a queen trade. Even then, Black is at least a pawn down. Remember: one point of material weighs little if time, king safety and activity are on your side.",
+     "text": " and a queen trade. Then, however, he is at least a pawn down. Remember: one point of material weighs little if time, king safety and activity are on your side.",
      "stil": "normal"
     }
    ],
@@ -11097,7 +11097,7 @@
     },
     {
      "art": "text",
-     "text": ". The queen defends f7 and g7 and secures the king's way via f8 to e7. White no longer has an attack, and the position is equal. In the position from Chapter 1, neither works, because there the pawn on e5 controls the square f6, and Black's own rook stands on f8. The other replies lose: after ",
+     "text": ". The queen defends f7 and g7 and secures the king's way via f8 to e7. White no longer has an attack, and the position is equal. In the position from Chapter 1 neither works, because there the pawn on e5 controls the square f6, and Black's own rook stands on f8. The other replies lose: after ",
      "stil": "normal"
     },
     {
@@ -11106,7 +11106,7 @@
     },
     {
      "art": "text",
-     "text": ", Black is mated in a few moves, after ",
+     "text": " Black is mated in a few moves, after ",
      "stil": "normal"
     },
     {
@@ -11211,7 +11211,7 @@
     },
     {
      "art": "text",
-     "text": ", the rook invades the seventh rank and attacks the bishop and the pawn on f7 at the same time. If Black does not recapture on c5, White stays a pawn up. After ",
+     "text": " the rook invades the seventh rank and attacks the bishop and the pawn on f7 at the same time. If Black does not recapture on c5, White stays a pawn up. After ",
      "stil": "normal"
     },
     {
@@ -11229,7 +11229,7 @@
     },
     {
      "art": "text",
-     "text": " and brings the king to f7, and White no longer has an advantage. Remember: the better piece alone does not win; it needs an open file through which a rook can invade.",
+     "text": " and brings his king to f7, and White no longer has an advantage. Remember: the better piece alone does not win. It needs an open file through which a rook can invade.",
      "stil": "normal"
     }
    ],
@@ -11264,7 +11264,7 @@
     },
     {
      "art": "text",
-     "text": ". Answer the exchange question from Chapter 8 (Rule 4): which endgame arises, and what changes for rook, king and pawns? For comparison, check ",
+     "text": ". Answer the exchange question from Chapter 8 (rule 4): which endgame arises, and what changes for rook, king and pawns? For comparison, check ",
      "stil": "normal"
     },
     {
@@ -11303,7 +11303,7 @@
     },
     {
      "art": "text",
-     "text": ", on the other hand, the knight retreats to e7 and stays on the board. Little is then left of White's advantage. Remember: before every trade, ask which endgame will arise afterwards, not which piece is the prettier one.",
+     "text": ", on the other hand, the knight retreats to e7 and stays on the board. Little is then left of White's advantage. Remember: before every trade, ask which endgame will arise afterward, and not which piece is the prettier one.",
      "stil": "normal"
     }
    ],
@@ -11464,7 +11464,7 @@
    "urteil": [
     {
      "art": "text",
-     "text": "For two pawns, White is ahead in only one factor, king safety. White will soon win back the pawn on d3; the second stays sacrificed. If Black castles now, this factor is level too, and White has too little for the material.",
+     "text": "For two pawns, White is ahead in only one factor: king safety. He will soon win back the pawn on d3; the second one stays sacrificed. If Black castles now, this factor is level too, and White has too little for his material.",
      "stil": "normal"
     }
    ],
@@ -11603,14 +11603,14 @@
    "haltbarkeit": [
     {
      "art": "text",
-     "text": "not applicable – White has nothing invested anymore, so there is nothing left to make up for.",
+     "text": "does not apply – White has nothing invested anymore, so there is nothing left to make up for.",
      "stil": "normal"
     }
    ],
    "urteil": [
     {
      "art": "text",
-     "text": "The compensation has turned into an advantage: material and time are level, but only one king is safe. Black has moved the queen and the bishop from f8 four times each and the king not once.",
+     "text": "The compensation has turned into an advantage: material and time are level, but only one king is safe. Black has moved the queen and the bishop from f8 four times each and the king not a single time.",
      "stil": "normal"
     }
    ],
@@ -11756,7 +11756,7 @@
    "titel": [
     {
      "art": "text",
-     "text": "Fischer–Petrosian after ",
+     "text": "After ",
      "stil": "normal"
     },
     {
@@ -11920,7 +11920,7 @@
    "titel": [
     {
      "art": "text",
-     "text": "Karpov–Lautier before ",
+     "text": "Before ",
      "stil": "normal"
     },
     {
@@ -12079,7 +12079,7 @@
     },
     {
      "art": "text",
-     "text": ". Of Black's majority, only a single pawn remains, which no neighbor can defend anymore. White saves the kingside majority for the endgame.",
+     "text": ". All that is left of Black's majority is a single pawn that no neighbor can defend anymore. White saves his own majority on the kingside for the endgame.",
      "stil": "normal"
     }
    ],
@@ -12093,7 +12093,7 @@
    "titel": [
     {
      "art": "text",
-     "text": "Carlsen–Tomashevsky after ",
+     "text": "After ",
      "stil": "normal"
     },
     {
@@ -12143,7 +12143,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The knight on d2 and the queen guard e4. There is no hole in White's camp.",
+          "text": "e4 is guarded by the knight on d2. There is no hole in White's camp.",
           "stil": "normal"
          }
         ]
@@ -12252,7 +12252,7 @@
    "urteil": [
     {
      "art": "text",
-     "text": "White puts a knight on e5 and keeps the center closed so that the bishop on b7 stays bad. Then the f-pawn advances.",
+     "text": "White puts a knight on e5 and keeps the center closed, so that the bishop on b7 stays bad. After that, the f-pawn advances.",
      "stil": "normal"
     }
    ],

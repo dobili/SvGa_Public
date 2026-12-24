@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kapitel": 3,
- "titel": "Gambits: time and activity versus material",
+ "titel": "Gambits: Time and Activity versus Material",
  "abschnitte": [
   {
    "nummer": "3.1",
@@ -46,12 +46,12 @@
   {
    "nummer": "3.9",
    "label": "",
-   "titel": "Gambits for Black against 1. d4"
+   "titel": "Gambits for Black against 1. d4"
   },
   {
    "nummer": "3.10",
    "label": "",
-   "titel": "Gambits for Black against 1. e4"
+   "titel": "Gambits for Black against 1. e4"
   },
   {
    "nummer": "3.11",
@@ -510,7 +510,7 @@
     "label": "",
     "titel": "The King's Gambit"
    },
-   "unterabschnitt": "Further lines: holding on to the extra pawn with 3... g5",
+   "unterabschnitt": "Other lines: holding on to the extra pawn with 3... g5",
    "fen": "rnbqkbnr/pppp1p1p/8/6p1/4Pp2/5N2/PPPP2PP/RNBQKB1R w KQkq g6 0 4",
    "pfeile": [],
    "felder": [],
@@ -576,7 +576,7 @@
     "label": "",
     "titel": "The King's Gambit"
    },
-   "unterabschnitt": "Further lines: holding on to the extra pawn with 3... g5",
+   "unterabschnitt": "Other lines: holding on to the extra pawn with 3... g5",
    "fen": "rnbqkbnr/pppp1p1p/8/4N3/4PppP/8/PPPP2P1/RNBQKB1R b KQkq - 1 5",
    "pfeile": [
     {
@@ -674,7 +674,7 @@
     "label": "",
     "titel": "The King's Gambit"
    },
-   "unterabschnitt": "Further lines: holding on to the extra pawn with 3... g5",
+   "unterabschnitt": "Other lines: holding on to the extra pawn with 3... g5",
    "fen": "rnbqkbnr/pppp1p1p/8/8/2B1Ppp1/5N2/PPPP2PP/RNBQ1RK1 b kq - 1 5",
    "pfeile": [
     {
@@ -740,7 +740,7 @@
        "It develops a piece."
       ],
       "richtig": 1,
-      "erklaerung": "Material versus time in its purest form: afterwards Black is a piece up, and White has a big lead in development."
+      "erklaerung": "Material versus time in its purest form: afterward Black is a piece up, and White has a big lead in development."
      }
     ]
    }
@@ -754,7 +754,7 @@
     "label": "",
     "titel": "The King's Gambit"
    },
-   "unterabschnitt": "Further lines: holding on to the extra pawn with 3... g5",
+   "unterabschnitt": "Other lines: holding on to the extra pawn with 3... g5",
    "fen": "rnbqkbnr/pppp1p1p/8/8/2B1Pp2/5Q2/PPPP2PP/RNB2RK1 b kq - 0 6",
    "pfeile": [
     {
@@ -1317,12 +1317,12 @@
      {
       "frage": "What has become of the Evans Gambit in this line?",
       "antworten": [
-       "White is clearly better because White is further developed.",
+       "White is clearly better because he has developed more pieces.",
        "Black keeps the extra pawn into the endgame.",
        "White has won back the pawn; the position is equal."
       ],
       "richtig": 2,
-      "erklaerung": "White has the material back, and Black has caught up in development. No factor is ahead anymore."
+      "erklaerung": "White has the material back, and Black has caught up in development. Neither side is ahead in any factor anymore."
      }
     ]
    }
@@ -1742,7 +1742,7 @@
     "fragen": [
      {
       "zug": "9. Qd2",
-      "frage": "Why does White block with the queen with 9. Qd2?",
+      "frage": "Why does White block the check with 9. Qd2?",
       "antworten": [
        "It prepares queenside castling.",
        "It attacks the bishop on b4 and wins it.",
@@ -2307,7 +2307,7 @@
        "It defends the pawn on d5."
       ],
       "richtig": 0,
-      "erklaerung": "Nb5 would have attacked the queen and prepared Nc7+ or Nd6+. With a6, the b5 square is shut."
+      "erklaerung": "Nb5 would have attacked the queen and prepared Nc7+ or Nd6+. With a6, the b5 square is off limits."
      }
     ]
    }
@@ -2560,7 +2560,7 @@
       "antworten": [
        "Black cannot recapture on d4.",
        "After 8... Qxd4 comes 9. Bb5+, and the queen on d1 captures the queen on d4.",
-       "White is then a piece up."
+       "Black is then mated at once."
       ],
       "richtig": 1,
       "erklaerung": "The bishop on d3 masks the d-file. If it moves to b5 with check, the queen on d1 attacks the queen on d4, and Black has to deal with the check first."
@@ -2654,7 +2654,7 @@
     "label": "",
     "titel": "The Milner-Barry Gambit"
    },
-   "unterabschnitt": "Further lines: the second pawn with 10... Qxe5?!",
+   "unterabschnitt": "Other lines: the second pawn with 10... Qxe5?!",
    "fen": "rq2kbnr/pp1b1ppp/4p3/3N4/8/3B4/PP3PPP/R1BQR1K1 b kq - 0 12",
    "pfeile": [
     {
@@ -3415,7 +3415,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "The Budapest Gambit",
    "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/2PP4/8/PP2PPPP/RNBQKBNR w KQkq e6 0 3",
@@ -3475,7 +3475,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "The Budapest Gambit",
    "fen": "rnbqkb1r/pppp1ppp/8/4P3/2P3n1/8/PP2PPPP/RNBQKBNR w KQkq - 1 4",
@@ -3548,7 +3548,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "The Budapest Gambit",
    "fen": "r1bqkb1r/pppp1ppp/2n5/4P3/2P2Bn1/5N2/PP2PPPP/RN1QKB1R b KQkq - 4 5",
@@ -3630,7 +3630,7 @@
      {
       "frage": "Why is ...Qe7 a natural next step for Black?",
       "antworten": [
-       "The queen attacks e5 as the third piece.",
+       "The queen becomes the third piece to attack e5.",
        "The queen prepares kingside castling.",
        "The queen defends the pawn on c7."
       ],
@@ -3647,7 +3647,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "A strategic counterexample: the Benko Gambit",
    "fen": "rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/8/PP2PPPP/RNBQKBNR w KQkq c6 0 3",
@@ -3702,7 +3702,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "A strategic counterexample: the Benko Gambit",
    "fen": "rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq b6 0 4",
@@ -3759,7 +3759,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "A strategic counterexample: the Benko Gambit",
    "fen": "rn1qkb1r/3ppppp/b4n2/2pP4/8/8/PP2PPPP/RNBQKBNR w KQkq - 0 6",
@@ -3838,7 +3838,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "A strategic counterexample: the Benko Gambit",
    "fen": "rn1qkb1r/4pppp/3p1n2/2pP4/4P3/2N5/PP3PPP/R1BQKbNR w KQkq - 0 8",
@@ -3924,7 +3924,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "A strategic counterexample: the Benko Gambit",
    "fen": "rn1qk2r/4ppbp/3p1np1/2pP4/4P3/2N3P1/PP3P1P/R1BQ1KNR w kq - 1 10",
@@ -3998,7 +3998,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "A strategic counterexample: the Benko Gambit",
    "fen": "rn1q1rk1/4ppbp/3p1np1/2pP4/4P3/2N3P1/PP3PKP/R1BQ2NR w - - 3 11",
@@ -4096,7 +4096,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "The Englund Gambit",
    "fen": "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq e6 0 2",
@@ -4154,7 +4154,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "The Englund Gambit",
    "fen": "r1b1kbnr/ppppqppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 3 4",
@@ -4221,7 +4221,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "The Englund Gambit",
    "fen": "r1b1kbnr/pppp1ppp/2n5/4P3/1q3B2/5N2/PPP1PPPP/RN1QKB1R w KQkq - 5 5",
@@ -4285,7 +4285,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "The Englund Gambit",
    "fen": "r1b1kbnr/pppp1ppp/2n5/4P3/8/2N2N2/PqPBPPPP/R2QKB1R b KQkq - 1 6",
@@ -4372,7 +4372,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "The Englund Gambit",
    "fen": "r1b1k1nr/pppp1ppp/2n5/3NP3/1b6/q4N2/P1PBPPPP/1R1QKB1R b Kkq - 5 8",
@@ -4452,7 +4452,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "The Englund Gambit",
    "fen": "r1b1k1nr/pppp1ppp/2n5/4P3/1b6/2B2N2/PqP1PPPP/RN1QKB1R w KQkq - 2 7",
@@ -4524,7 +4524,7 @@
    "abschnitt": {
     "nummer": "3.9",
     "label": "",
-    "titel": "Gambits for Black against 1. d4"
+    "titel": "Gambits for Black against 1. d4"
    },
    "unterabschnitt": "The Englund Gambit",
    "fen": "r1b1k1nr/pppp1ppp/2n5/4P3/8/2Q2N2/P1P1PPPP/RNq1KB1R w KQkq - 1 9",
@@ -4595,7 +4595,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Stafford Gambit",
    "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
@@ -4655,7 +4655,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Stafford Gambit",
    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 1 4",
@@ -4706,7 +4706,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Stafford Gambit",
    "fen": "r1bqkb1r/ppp2ppp/2p2n2/8/4P3/3P4/PPP2PPP/RNBQKB1R b KQkq - 0 5",
@@ -4760,7 +4760,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Stafford Gambit",
    "fen": "r1bqk2r/ppp2ppp/2p2n2/2b5/4P3/3P4/PPP2PPP/RNBQKB1R w KQkq - 1 6",
@@ -4820,7 +4820,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Stafford Gambit",
    "fen": "r1bqk2r/ppp2ppp/2p2n2/2b5/4P3/3P4/PPP1BPPP/RNBQK2R b KQkq - 2 6",
@@ -4895,7 +4895,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Stafford Gambit",
    "fen": "r1b1k2r/ppp2ppp/2p5/2b5/4P1Bq/3P4/PPP2PPP/RNBQK2R w KQkq - 1 8",
@@ -4983,7 +4983,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Stafford Gambit",
    "fen": "r1bqk2r/ppp2ppp/2p2n2/2b3B1/4P3/3P4/PPP2PPP/RN1QKB1R b KQkq - 2 6",
@@ -5049,7 +5049,7 @@
        "The bishop on g5 is itself pinned and may not capture."
       ],
       "richtig": 1,
-      "erklaerung": "Behind the knight stood the queen, not the king. If Black gives it up, the white king is mated after Bxf2+ Ke2 with Bg4."
+      "erklaerung": "Behind the knight stood the queen, not the king. If Black gives it up, then after Bxf2+ Ke2, Bg4 mates the white king."
      }
     ]
    }
@@ -5061,7 +5061,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Stafford Gambit",
    "fen": "r1bBk2r/ppp2ppp/2p5/8/4n3/3P4/PPP2bPP/RN1QKB1R w KQkq - 0 8",
@@ -5142,7 +5142,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Stafford Gambit",
    "fen": "r2Bk2r/ppp2ppp/2p5/8/4n1b1/3P4/PPP1KbPP/RN1Q1B1R w kq - 2 9",
@@ -5209,7 +5209,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Latvian Gambit",
    "fen": "rnbqkbnr/pppp2pp/8/4pp2/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq f6 0 3",
@@ -5269,7 +5269,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Latvian Gambit",
    "fen": "rnb1kbnr/pppp2pp/5q2/4Np2/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 1 4",
@@ -5352,7 +5352,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Latvian Gambit",
    "fen": "rnb1kbnr/ppp3pp/3p1q2/5p2/2NPP3/8/PPP2PPP/RNBQKB1R b KQkq - 1 5",
@@ -5421,7 +5421,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Latvian Gambit",
    "fen": "rnb1kbnr/ppp3pp/3p2q1/8/2NPp3/2N2P2/PPP3PP/R1BQKB1R b KQkq - 0 7",
@@ -5494,7 +5494,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Latvian Gambit",
    "fen": "rnb1kb1r/ppp3pp/3p1nq1/8/2NP4/2NB1Q2/PPP3PP/R1B1K2R b KQkq - 2 9",
@@ -5566,7 +5566,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Latvian Gambit",
    "fen": "rnb1kb1r/ppp3pp/3pqn2/8/2NP4/2NBQ3/PPP3PP/R1B1K2R w KQkq - 5 11",
@@ -5642,7 +5642,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Latvian Gambit",
    "fen": "rnb1kb1r/ppp3pp/3p1n2/8/2NP4/2NBB3/PPP3PP/R4RK1 b kq - 0 12",
@@ -5721,7 +5721,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Latvian Gambit",
    "fen": "rnb2rk1/ppp1b1pp/3p1n2/8/2NP4/2NBB3/PPP3PP/4RRK1 w - - 3 14",
@@ -5826,7 +5826,7 @@
        "Only until Black has developed the last pieces, if White does not use it."
       ],
       "richtig": 2,
-      "erklaerung": "Time is an advantage on call. White has to use the open files while Black still has two pieces at home."
+      "erklaerung": "Time is a temporary advantage. White has to use the open files while Black still has two pieces at home."
      }
     ]
    }
@@ -5838,7 +5838,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Latvian Gambit",
    "fen": "rnbqkbnr/pppp2pp/8/4pp2/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
@@ -5898,7 +5898,7 @@
    "abschnitt": {
     "nummer": "3.10",
     "label": "",
-    "titel": "Gambits for Black against 1. e4"
+    "titel": "Gambits for Black against 1. e4"
    },
    "unterabschnitt": "The Latvian Gambit",
    "fen": "rnbqkbnr/ppp3pp/8/3pN3/2B1p3/8/PPPP1PPP/RNBQK2R w KQkq d6 0 5",
@@ -5983,7 +5983,7 @@
     "label": "",
     "titel": "When should you give back a gambit pawn?"
    },
-   "unterabschnitt": "Overview: sound or dubious?",
+   "unterabschnitt": "Overview: solid or dubious?",
    "fen": "rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 4",
    "pfeile": [],
    "felder": [],
@@ -6042,7 +6042,7 @@
     "label": "",
     "titel": "When should you give back a gambit pawn?"
    },
-   "unterabschnitt": "Overview: sound or dubious?",
+   "unterabschnitt": "Overview: solid or dubious?",
    "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/2P2N2/PP3PPP/RNBQKB1R b KQkq - 0 4",
    "pfeile": [],
    "felder": [],
@@ -6091,7 +6091,7 @@
     "label": "",
     "titel": "When should you give back a gambit pawn?"
    },
-   "unterabschnitt": "Overview: sound or dubious?",
+   "unterabschnitt": "Overview: solid or dubious?",
    "fen": "rn1qkb1r/3ppppp/b4n2/2pP4/8/8/PP2PPPP/RNBQKBNR w KQkq - 0 6",
    "pfeile": [],
    "felder": [],
@@ -6153,7 +6153,7 @@
     "label": "",
     "titel": "When should you give back a gambit pawn?"
    },
-   "unterabschnitt": "Overview: sound or dubious?",
+   "unterabschnitt": "Overview: solid or dubious?",
    "fen": "rnbqkbnr/ppp2ppp/8/3pp3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq d6 0 3",
    "pfeile": [],
    "felder": [],
@@ -6249,7 +6249,7 @@
     },
     {
      "art": "text",
-     "text": " for White): the pawn on e4 stands in the center, and Black has no pawn there. The c-file is open, the queen on d1 already eyes d7 along the d-file, which is half-open for White, and every white piece that now comes into play immediately finds a free path, for example the bishop on f1 via c4 with f7 as its target. So the compensation lies in activity. White only gets a lead in time if Black does not put the moves into piece moves. Your most important task is therefore not to take more material, but to develop your pieces and bring your king to safety. If you keep the pawn along the way, that is a bonus, and it is no disaster if you have to give it back for healthy development. Remember: against a gambit, you develop first, because the extra pawn will not run away.",
+     "text": " for White): the pawn on e4 stands in the center, and Black has no pawn there. The c-file is open, the queen on d1 already eyes d7 along the d-file, which is half-open for White, and every white piece that now comes into play immediately finds a free path, for example the bishop on f1 via c4 with f7 as its target. So the compensation lies in activity. White only gets a lead in time if Black does not use the moves to bring out pieces. Your most important task is therefore not to take more material, but to develop your pieces and bring your king to safety. If you keep the pawn along the way, that is a bonus, and it is no disaster if you have to give it back for healthy development. Remember: against a gambit, you develop first, because the extra pawn will not run away.",
      "stil": "normal"
     }
    ],
@@ -6355,7 +6355,7 @@
     },
     {
      "art": "text",
-     "text": " Black continues developing and attacks the knight on f3, which defends d4. As in the King's Gambit with ",
+     "text": ", Black continues developing and attacks the knight on f3, which defends d4. As in the King's Gambit with ",
      "stil": "normal"
     },
     {
@@ -6502,7 +6502,7 @@
     },
     {
      "art": "text",
-     "text": ". What has stayed the same is the pressure on a2 and b2 and the lead in time: two pieces against none have become three against one. Castling has added the rook on f8, while White has brought only the knight on c3 into play. This is exactly the difference from the King's Gambit: there, the compensation lives on time, which is used up after a few moves, whereas in the Benko Gambit it lives on open files and fixed targets that remain. Remember: compensation from the pawn structure lasts longer than compensation from time.",
+     "text": ". What has stayed the same is the pressure on a2 and b2 and the lead in time: two pieces against none have become three against one: castling has added the rook on f8, while White has brought only the knight on c3 into play. This is exactly the difference from the King's Gambit: there, the compensation lives on time, which is used up after a few moves, whereas in the Benko Gambit it lives on open files and fixed targets that remain. Remember: compensation from the pawn structure lasts longer than compensation from time.",
      "stil": "normal"
     }
    ],
@@ -6601,7 +6601,7 @@
     },
     {
      "art": "text",
-     "text": " not an “premature queen” in the sense of Chapter 1?",
+     "text": " not a “premature queen” in the sense of Chapter 1?",
      "stil": "normal"
     }
    ],
@@ -6710,7 +6710,7 @@
     },
     {
      "art": "text",
-     "text": ", castles queenside and is better. The early queen here is not an “premature queen” in the sense of Chapter 1: that deadly sin means a queen that is chased by the opponent's minor pieces and gives away tempi in the process. Black cannot attack the queen on e2 with tempo right away, and it fulfills a concrete task, the pin. Remember: an early queen is only premature if the opponent can chase it with tempo.",
+     "text": ", castles queenside and is better. The early queen here is not a “premature queen” in the sense of Chapter 1: that deadly sin means a queen that is chased by the opponent's minor pieces and gives away tempi in the process. Black cannot attack the queen on e2 with tempo right away, and it fulfills a concrete task, the pin. Remember: an early queen is only premature if the opponent can chase it with tempo.",
      "stil": "normal"
     }
    ],
@@ -6838,7 +6838,7 @@
     },
     {
      "art": "text",
-     "text": " is real: two pawns stay gone unless Black gives them back voluntarily. The ",
+     "text": " is real: two pawns are gone for good unless Black gives them back voluntarily. The ",
      "stil": "normal"
     },
     {
@@ -6848,7 +6848,7 @@
     },
     {
      "art": "text",
-     "text": " is real: one pawn stays gone, and White plays for development and open files. The ",
+     "text": " is real: one pawn is gone for good, and White plays for development and open files. The ",
      "stil": "normal"
     },
     {
@@ -7296,7 +7296,7 @@
    "urteil": [
     {
      "art": "text",
-     "text": "very risky. White is better in all three other factors: queen and rook are already in play, White's king is safe, and the f-file aims at f7. White needs all that, too, being a whole piece down. An extreme example of “material versus time, king safety and activity”.",
+     "text": "very risky. White is better in all three other factors: the queen and rook are already in play, White's king is safe, and the f-file aims at f7. White needs all that, too, being a whole piece down. An extreme example of “material versus time, king safety and activity.”",
      "stil": "normal"
     }
    ],
@@ -7433,7 +7433,7 @@
    "urteil": [
     {
      "art": "text",
-     "text": "The compensation is real. In time, Black is even ahead, being the side to move, but Black needs this move for e5. White has put the tempi that the wandering black bishop gave away into center pawns instead of pieces. The compensation therefore lies in activity and king safety.",
+     "text": "The compensation is real. On the time factor, Black is even ahead, being the side to move, but Black needs this move for e5. White has put the tempi that the wandering black bishop gave away into center pawns instead of pieces. The compensation therefore lies in activity and king safety.",
      "stil": "normal"
     }
    ],
@@ -7579,7 +7579,7 @@
     },
     {
      "art": "text",
-     "text": " Black can give back material in time and equalize.",
+     "text": ", Black can give back material in time and equalize.",
      "stil": "normal"
     }
    ],
@@ -8724,7 +8724,7 @@
    "urteil": [
     {
      "art": "text",
-     "text": "White is clearly better. Black has won the pawn back and paid for it with time: in time, it is level only because of the right to move, and Black needs this move to save the bishop. The queen has moved four times and still counts as just one piece. The Englund Gambit is weak, because it lives on a single trap.",
+     "text": "White is clearly better. Black has won the pawn back and paid for it with time: on this factor, it is level only because of the right to move, and Black needs this move to save the bishop. The queen has moved four times and still counts as just one piece. The Englund Gambit is weak, because it lives on a single trap.",
      "stil": "normal"
     }
    ],
@@ -12682,7 +12682,7 @@
    "id": "k03-a81",
    "kapitel": 3,
    "abschnitt": "Übung 15",
-   "titel": "Overview: sound or dubious?",
+   "titel": "Overview: solid or dubious?",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {
@@ -12810,7 +12810,7 @@
    "id": "k03-a83",
    "kapitel": 3,
    "abschnitt": "Übung 17",
-   "titel": "Overview: sound or dubious?",
+   "titel": "Overview: solid or dubious?",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {

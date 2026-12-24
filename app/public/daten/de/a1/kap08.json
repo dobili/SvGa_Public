@@ -2566,7 +2566,7 @@
        "Nach 2. e7+ Ke8 3. Ke6 hat Schwarz keinen Zug mehr, steht aber nicht im Schach."
       ],
       "richtig": 2,
-      "erklaerung": "Weil der Bauer mit Schach auf die 7. Reihe kommt, muss der König in die Ecke vor dem Bauern. Am Ende hat Schwarz keinen Zug mehr."
+      "erklaerung": "Weil der Bauer mit Schach auf die 7. Reihe kommt, geht der König zurück nach e8, direkt vor den Bauern. Am Ende hat Schwarz keinen Zug mehr."
      }
     ]
    }

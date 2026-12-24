@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kapitel": 2,
- "titel": "Classical opening systems",
+ "titel": "Classical Opening Systems",
  "abschnitte": [
   {
    "nummer": "2.1",
@@ -46,7 +46,7 @@
   {
    "nummer": "2.9",
    "label": "",
-   "titel": "The Trompowsky Attack: the bishop asks the question at once"
+   "titel": "The Trompowsky Attack: the bishop asks at once"
   },
   {
    "nummer": "2.10",
@@ -56,7 +56,7 @@
   {
    "nummer": "2.11",
    "label": "",
-   "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
+   "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
   },
   {
    "nummer": "2.12",
@@ -664,7 +664,7 @@
        "It puts a second pawn in the center and attacks e5 and c5."
       ],
       "richtig": 2,
-      "erklaerung": "c3 prepared this advance. Afterwards the knight can also be developed via d2."
+      "erklaerung": "c3 prepared this advance. Afterward, the knight can also be developed via d2."
      }
     ]
    }
@@ -1198,7 +1198,7 @@
     },
     {
      "art": "text",
-     "text": ", often called the “Berlin Wall”. The queens have been traded, and the black king has lost the right to castle. Black does have doubled pawns (two pawns on the same file) on c7 and c6 (gray squares), but in return has the bishop pair and no weakness through which White's pieces could quickly break in. That is why the position is considered extremely solid.",
+     "text": ", often called the “Berlin Wall.” The queens have been traded, and the black king has lost the right to castle. Black does have doubled pawns (two pawns on the same file) on c7 and c6 (gray squares), but in return has the bishop pair and no weakness through which White's pieces could quickly break in. That is why the position is considered extremely solid.",
      "stil": "normal"
     }
    ],
@@ -1278,7 +1278,7 @@
     },
     {
      "art": "text",
-     "text": ". Black advances in the center (gold square d5) and gives up the pawn on e5 for it.",
+     "text": ". Black advances in the center (gold square d5) and gives up the pawn on e5 in return.",
      "stil": "normal"
     }
    ],
@@ -1745,7 +1745,7 @@
     "label": "",
     "titel": "The Italian Game (Giuoco Piano)"
    },
-   "unterabschnitt": "Other lines: the Greco Variation with the central thrust 5. d4",
+   "unterabschnitt": "Further lines: the Greco Variation with the central thrust 5. d4",
    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
    "pfeile": [
     {
@@ -1831,7 +1831,7 @@
     "label": "",
     "titel": "The Italian Game (Giuoco Piano)"
    },
-   "unterabschnitt": "Other lines: the Greco Variation with the central thrust 5. d4",
+   "unterabschnitt": "Further lines: the Greco Variation with the central thrust 5. d4",
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/2N2N2/PP3PPP/R1BQK2R b KQkq - 1 7",
    "pfeile": [
     {
@@ -1853,7 +1853,7 @@
     },
     {
      "art": "text",
-     "text": " – the black bishop has pinned the knight to the king with tempo (gray arrow).",
+     "text": " – The black bishop has pinned the knight to the king with tempo (gray arrow).",
      "stil": "normal"
     }
    ],
@@ -1894,7 +1894,7 @@
     "label": "",
     "titel": "The Italian Game (Giuoco Piano)"
    },
-   "unterabschnitt": "Other lines: the Greco Variation with the central thrust 5. d4",
+   "unterabschnitt": "Further lines: the Greco Variation with the central thrust 5. d4",
    "fen": "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP3PPP/R1BQ1RK1 b kq - 1 8",
    "pfeile": [
     {
@@ -1984,7 +1984,7 @@
     "label": "",
     "titel": "The Italian Game (Giuoco Piano)"
    },
-   "unterabschnitt": "Other lines: the Greco Variation with the central thrust 5. d4",
+   "unterabschnitt": "Further lines: the Greco Variation with the central thrust 5. d4",
    "fen": "r1bqk2r/pppp1ppp/2n5/8/2BP4/2b2N2/P4PPP/R1BQ1RK1 w kq - 0 10",
    "pfeile": [
     {
@@ -2052,7 +2052,7 @@
     "label": "",
     "titel": "The Italian Game (Giuoco Piano)"
    },
-   "unterabschnitt": "Other lines: the Greco Variation with the central thrust 5. d4",
+   "unterabschnitt": "Further lines: the Greco Variation with the central thrust 5. d4",
    "fen": "r1bqk2r/pppp1ppp/2n5/8/2BP4/1Qb2N2/P4PPP/R1B2RK1 b kq - 1 10",
    "pfeile": [
     {
@@ -2131,7 +2131,7 @@
     "label": "",
     "titel": "The Italian Game (Giuoco Piano)"
    },
-   "unterabschnitt": "Other lines: the Greco Variation with the central thrust 5. d4",
+   "unterabschnitt": "Further lines: the Greco Variation with the central thrust 5. d4",
    "fen": "r1bqk2r/ppp2ppp/2n5/3p4/2BP4/1Qb2N2/P4PPP/R1B2RK1 w kq - 0 11",
    "pfeile": [
     {
@@ -2241,7 +2241,7 @@
     "label": "",
     "titel": "The Italian Game (Giuoco Piano)"
    },
-   "unterabschnitt": "Other lines: the Greco Variation with the central thrust 5. d4",
+   "unterabschnitt": "Further lines: the Greco Variation with the central thrust 5. d4",
    "fen": "r1bq1k1r/pppp1Bpp/2n5/6B1/3P4/1Q3N2/P4PPP/b4RK1 b - - 2 12",
    "pfeile": [],
    "felder": [],
@@ -2532,7 +2532,7 @@
     "label": "",
     "titel": "The Scotch Game"
    },
-   "unterabschnitt": "The main line: the Scotch Four Knights",
+   "unterabschnitt": "The main line: the Scotch Four Knights Game",
    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1b1NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 6",
    "pfeile": [
     {
@@ -2613,7 +2613,7 @@
     "label": "",
     "titel": "The Scotch Game"
    },
-   "unterabschnitt": "The main line: the Scotch Four Knights",
+   "unterabschnitt": "The main line: the Scotch Four Knights Game",
    "fen": "r1bqk2r/p1p2ppp/2p2n2/3p4/1b2P3/2NB4/PPP2PPP/R1BQK2R w KQkq - 0 8",
    "pfeile": [
     {
@@ -2683,7 +2683,7 @@
     "label": "",
     "titel": "The Scotch Game"
    },
-   "unterabschnitt": "The main line: the Scotch Four Knights",
+   "unterabschnitt": "The main line: the Scotch Four Knights Game",
    "fen": "r1bq1rk1/p1p2ppp/5n2/3p4/1b6/2NB4/PPP2PPP/R1BQ1RK1 w - - 2 10",
    "pfeile": [
     {
@@ -2787,7 +2787,7 @@
     "label": "",
     "titel": "The Scotch Game"
    },
-   "unterabschnitt": "The main line: the Scotch Four Knights",
+   "unterabschnitt": "The main line: the Scotch Four Knights Game",
    "fen": "r1bq1rk1/p3bppp/2p2n2/3p2B1/8/2NB1Q2/PPP2PPP/R4RK1 w - - 2 12",
    "pfeile": [
     {
@@ -2869,7 +2869,7 @@
     "label": "",
     "titel": "The Scotch Game"
    },
-   "unterabschnitt": "The main line: the Scotch Four Knights",
+   "unterabschnitt": "The main line: the Scotch Four Knights Game",
    "fen": "r2q1rk1/p3bppp/2p1bn2/3p2B1/8/2NB1Q2/PPP2PPP/4RRK1 w - - 4 13",
    "pfeile": [],
    "felder": [],
@@ -3070,7 +3070,7 @@
     "label": "",
     "titel": "The Petrov Defense (Russian Game)"
    },
-   "unterabschnitt": "The main line: how Black plays correctly",
+   "unterabschnitt": "The main line: how Black plays it correctly",
    "fen": "rnbqkb1r/ppp2ppp/3p1n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
    "pfeile": [
     {
@@ -3126,7 +3126,7 @@
     "label": "",
     "titel": "The Petrov Defense (Russian Game)"
    },
-   "unterabschnitt": "The main line: how Black plays correctly",
+   "unterabschnitt": "The main line: how Black plays it correctly",
    "fen": "rnbqkb1r/ppp2ppp/3p4/8/4n3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 5",
    "pfeile": [],
    "felder": [
@@ -3147,7 +3147,7 @@
     },
     {
      "art": "text",
-     "text": ", White to move – this time capturing on e4 (gold) was safe, because no white knight stands on the e-file any more.",
+     "text": ", White to move – this time capturing on e4 (gold) was safe, because no white knight stands on the e-file anymore.",
      "stil": "normal"
     }
    ],
@@ -3183,7 +3183,7 @@
     "label": "",
     "titel": "The Petrov Defense (Russian Game)"
    },
-   "unterabschnitt": "The main line: how Black plays correctly",
+   "unterabschnitt": "The main line: how Black plays it correctly",
    "fen": "rnbqkb1r/ppp2ppp/8/3p4/3Pn3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 6",
    "pfeile": [
     {
@@ -3252,7 +3252,7 @@
     "label": "",
     "titel": "The Petrov Defense (Russian Game)"
    },
-   "unterabschnitt": "The main line: how Black plays correctly",
+   "unterabschnitt": "The main line: how Black plays it correctly",
    "fen": "r1bqk2r/ppp1bppp/2n5/3p4/3Pn3/3B1N2/PPP2PPP/RNBQ1RK1 w kq - 4 8",
    "pfeile": [
     {
@@ -3343,7 +3343,7 @@
     "label": "",
     "titel": "The Petrov Defense (Russian Game)"
    },
-   "unterabschnitt": "The main line: how Black plays correctly",
+   "unterabschnitt": "The main line: how Black plays it correctly",
    "fen": "r1bq1rk1/ppp1bppp/8/3p4/1nPPn3/5N2/PP2BPPP/RNBQ1RK1 w - - 3 10",
    "pfeile": [
     {
@@ -3421,7 +3421,7 @@
     "label": "",
     "titel": "The Petrov Defense (Russian Game)"
    },
-   "unterabschnitt": "The main line: how Black plays correctly",
+   "unterabschnitt": "The main line: how Black plays it correctly",
    "fen": "r2q1rk1/ppp1bppp/8/3p1b2/1nPP4/P1n2N2/1P2BPPP/R1BQ1RK1 w - - 0 12",
    "pfeile": [
     {
@@ -3499,7 +3499,7 @@
     "label": "",
     "titel": "The Petrov Defense (Russian Game)"
    },
-   "unterabschnitt": "The main line: how Black plays correctly",
+   "unterabschnitt": "The main line: how Black plays it correctly",
    "fen": "r2q1rk1/ppp1bppp/2n5/3p1b2/2PP4/P1P2N2/4BPPP/R1BQ1RK1 w - - 1 13",
    "pfeile": [
     {
@@ -3584,7 +3584,7 @@
     "label": "",
     "titel": "The Petrov Defense (Russian Game)"
    },
-   "unterabschnitt": "The main line: how Black plays correctly",
+   "unterabschnitt": "The main line: how Black plays it correctly",
    "fen": "r2qr1k1/ppp1bppp/2n5/3p1b2/2PP1B2/P1P2N2/4BPPP/R2QR1K1 b - - 4 14",
    "pfeile": [],
    "felder": [],
@@ -3653,7 +3653,7 @@
     "label": "",
     "titel": "The Petrov Defense (Russian Game)"
    },
-   "unterabschnitt": "Other lines: the most famous trap",
+   "unterabschnitt": "Further lines: the most famous trap",
    "fen": "rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
    "pfeile": [],
    "felder": [
@@ -3725,7 +3725,7 @@
     "label": "",
     "titel": "The Petrov Defense (Russian Game)"
    },
-   "unterabschnitt": "Other lines: the most famous trap",
+   "unterabschnitt": "Further lines: the most famous trap",
    "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",
    "pfeile": [],
    "felder": [
@@ -3799,7 +3799,7 @@
     "label": "",
     "titel": "The Petrov Defense (Russian Game)"
    },
-   "unterabschnitt": "Other lines: the most famous trap",
+   "unterabschnitt": "Further lines: the most famous trap",
    "fen": "rnbqkb1r/pppp1ppp/2N2n2/8/8/8/PPPPQPPP/RNB1KB1R b KQkq - 3 5",
    "pfeile": [
     {
@@ -3917,7 +3917,7 @@
       "antworten": [
        "It attacks the pawn on e4.",
        "It prepares kingside castling.",
-       "It seeks an unsymmetrical position and fights for d4 from the side."
+       "It seeks an asymmetrical position and fights for d4 from the side."
       ],
       "richtig": 2,
       "erklaerung": "The pawns no longer mirror each other. The two sides get different plans."
@@ -4026,7 +4026,7 @@
     },
     {
      "art": "text",
-     "text": " – White recaptures at once with the knight. The gray squares show the c-file, which is now half-open for Black.",
+     "text": " – White is about to recapture with the knight. The gray squares show the c-file, which is now half-open for Black.",
      "stil": "normal"
     }
    ],
@@ -4259,11 +4259,11 @@
       "frage": "Why is d5 a hole for Black after ...e5?",
       "antworten": [
        "White already has a pawn there.",
-       "No black pawn can attack the square d5 any more.",
+       "No black pawn can attack the square d5 anymore.",
        "The white knight is already on d5."
       ],
       "richtig": 1,
-      "erklaerung": "The c-pawn has been traded, and the e-pawn already stands on e5. No pawn can drive away a white piece on d5 any more."
+      "erklaerung": "The c-pawn has been traded, and the e-pawn already stands on e5. No pawn can drive away a white piece on d5 anymore."
      }
     ]
    }
@@ -4438,7 +4438,7 @@
     "label": "",
     "titel": "The Sicilian Defense"
    },
-   "unterabschnitt": "Other lines: Anti-Sicilian systems",
+   "unterabschnitt": "Further lines: Anti-Sicilian systems",
    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
    "pfeile": [],
    "felder": [
@@ -4490,7 +4490,7 @@
     "label": "",
     "titel": "The Sicilian Defense"
    },
-   "unterabschnitt": "Other lines: Anti-Sicilian systems",
+   "unterabschnitt": "Further lines: Anti-Sicilian systems",
    "fen": "r1bqkbnr/pp1ppppp/2n5/1Bp5/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
    "pfeile": [
     {
@@ -4911,7 +4911,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Balance of the Orthodox Defense after ",
+     "text": "Goal balance of the Orthodox Defense after ",
      "stil": "normal"
     },
     {
@@ -5081,7 +5081,7 @@
       "antworten": [
        "The pawn on c4 is pinned.",
        "After e3 the bishop on f1 attacks the pawn; White usually wins it back.",
-       "Black must give the pawn back at once, or Black gets mated."
+       "Black must give the pawn back at once, or he gets mated."
       ],
       "richtig": 1,
       "erklaerung": "White simply keeps developing and picks up the pawn along the way. Black uses the time to develop too."
@@ -5205,7 +5205,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Balance of the Queen's Gambit Accepted after ",
+     "text": "Goal balance of the Queen's Gambit Accepted after ",
      "stil": "normal"
     },
     {
@@ -5730,7 +5730,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move – now e3 (gray) is no problem: the bishop on f4 (gold) already stands in front of its own pawns.",
+     "text": ", Black to move – now e3 (gray) is no problem: The bishop on f4 (gold) already stands in front of its own pawns.",
      "stil": "normal"
     }
    ],
@@ -6126,7 +6126,7 @@
    "abschnitt": {
     "nummer": "2.9",
     "label": "",
-    "titel": "The Trompowsky Attack: the bishop asks the question at once"
+    "titel": "The Trompowsky Attack: the bishop asks at once"
    },
    "unterabschnitt": null,
    "fen": "rnbqkb1r/pppppppp/5n2/6B1/3P4/8/PPP1PPPP/RN1QKBNR b KQkq - 2 2",
@@ -6197,7 +6197,7 @@
    "abschnitt": {
     "nummer": "2.9",
     "label": "",
-    "titel": "The Trompowsky Attack: the bishop asks the question at once"
+    "titel": "The Trompowsky Attack: the bishop asks at once"
    },
    "unterabschnitt": "The main line: 2... d5 – White trades on f6",
    "fen": "rnbqkb1r/ppp2ppp/5p2/3p4/3P4/8/PPP1PPPP/RN1QKBNR w KQkq - 0 4",
@@ -6256,7 +6256,7 @@
    "abschnitt": {
     "nummer": "2.9",
     "label": "",
-    "titel": "The Trompowsky Attack: the bishop asks the question at once"
+    "titel": "The Trompowsky Attack: the bishop asks at once"
    },
    "unterabschnitt": "The main line: 2... d5 – White trades on f6",
    "fen": "rnbqkb1r/ppp1pp1p/5p2/3p4/3P4/8/PPP1PPPP/RN1QKBNR w KQkq - 0 4",
@@ -6319,7 +6319,7 @@
    "abschnitt": {
     "nummer": "2.9",
     "label": "",
-    "titel": "The Trompowsky Attack: the bishop asks the question at once"
+    "titel": "The Trompowsky Attack: the bishop asks at once"
    },
    "unterabschnitt": "The main line: 2... d5 – White trades on f6",
    "fen": "rnbqk2r/pp3ppp/2pb1p2/3p4/2PP4/4P3/PP3PPP/RN1QKBNR w KQkq - 0 6",
@@ -6389,7 +6389,7 @@
    "abschnitt": {
     "nummer": "2.9",
     "label": "",
-    "titel": "The Trompowsky Attack: the bishop asks the question at once"
+    "titel": "The Trompowsky Attack: the bishop asks at once"
    },
    "unterabschnitt": "The main line: 2... d5 – White trades on f6",
    "fen": "rnbqk2r/pp3ppp/3b1p2/3p4/3P4/2N1P3/PP3PPP/R2QKBNR b KQkq - 1 7",
@@ -6479,7 +6479,7 @@
    "abschnitt": {
     "nummer": "2.9",
     "label": "",
-    "titel": "The Trompowsky Attack: the bishop asks the question at once"
+    "titel": "The Trompowsky Attack: the bishop asks at once"
    },
    "unterabschnitt": "The main line: 2... d5 – White trades on f6",
    "fen": "r2qk2r/pp3ppp/2nbbp2/3p4/3P4/2NBP3/PP3PPP/R2QK1NR w KQkq - 4 9",
@@ -6573,7 +6573,7 @@
    "abschnitt": {
     "nummer": "2.9",
     "label": "",
-    "titel": "The Trompowsky Attack: the bishop asks the question at once"
+    "titel": "The Trompowsky Attack: the bishop asks at once"
    },
    "unterabschnitt": "The main line: 2... d5 – White trades on f6",
    "fen": "r2q1rk1/pp3ppp/2nbbp2/3p4/3P4/2NBP3/PP2NPPP/R2Q1RK1 b - - 7 10",
@@ -6634,7 +6634,7 @@
    "abschnitt": {
     "nummer": "2.9",
     "label": "",
-    "titel": "The Trompowsky Attack: the bishop asks the question at once"
+    "titel": "The Trompowsky Attack: the bishop asks at once"
    },
    "unterabschnitt": "Further lines",
    "fen": "rnbqkb1r/pppppppp/8/6B1/3Pn3/8/PPP1PPPP/RN1QKBNR w KQkq - 3 3",
@@ -6689,7 +6689,7 @@
    "abschnitt": {
     "nummer": "2.9",
     "label": "",
-    "titel": "The Trompowsky Attack: the bishop asks the question at once"
+    "titel": "The Trompowsky Attack: the bishop asks at once"
    },
    "unterabschnitt": "Further lines",
    "fen": "rnbqkb1r/pppppppp/8/8/3PnB2/8/PPP1PPPP/RN1QKBNR b KQkq - 4 3",
@@ -6750,7 +6750,7 @@
    "abschnitt": {
     "nummer": "2.9",
     "label": "",
-    "titel": "The Trompowsky Attack: the bishop asks the question at once"
+    "titel": "The Trompowsky Attack: the bishop asks at once"
    },
    "unterabschnitt": "Further lines",
    "fen": "rnbqkb1r/ppp1pppp/8/3p4/3PnB2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 4",
@@ -6815,7 +6815,7 @@
    "abschnitt": {
     "nummer": "2.9",
     "label": "",
-    "titel": "The Trompowsky Attack: the bishop asks the question at once"
+    "titel": "The Trompowsky Attack: the bishop asks at once"
    },
    "unterabschnitt": "Further lines",
    "fen": "rnbqkb1r/pppp1pp1/4pn1p/6B1/3PP3/8/PPP2PPP/RN1QKBNR w KQkq - 0 4",
@@ -6876,7 +6876,7 @@
    "abschnitt": {
     "nummer": "2.9",
     "label": "",
-    "titel": "The Trompowsky Attack: the bishop asks the question at once"
+    "titel": "The Trompowsky Attack: the bishop asks at once"
    },
    "unterabschnitt": "Further lines",
    "fen": "rnb1kb1r/pppp1pp1/4pq1p/8/3PP3/8/PPP2PPP/RN1QKBNR w KQkq - 0 5",
@@ -7555,7 +7555,7 @@
     },
     {
      "art": "text",
-     "text": " – Black develops the light-squared bishop before Black's own pawn chain can shut it in. The gray square e6 is where the pawn will later stand that would otherwise shut the bishop in.",
+     "text": " – Black develops the light-squared bishop before its own pawn chain can lock it in. The gray square e6 is where the pawn will later stand; if it stood there now, it would lock in the bishop.",
      "stil": "normal"
     }
    ],
@@ -7586,7 +7586,7 @@
       "frage": "Why does Black play ...Bf5 before playing ...e6?",
       "antworten": [
        "It defends the pawn on d5.",
-       "The bishop is meant to get in front of the pawn chain before e6 shuts it in.",
+       "The bishop should get outside the pawn chain before e6 shuts it in.",
        "It attacks the pawn on e5."
       ],
       "richtig": 1,
@@ -9108,7 +9108,7 @@
     },
     {
      "art": "text",
-     "text": " – queen and bishop aim at h2 (red arrow). The bishop on b2 and the black king (gold) have newly joined the game. Gray arrow: ...Bf5 as the next step.",
+     "text": " – queen and bishop aim at h2 (red arrow). New in this position (gold): the bishop on b2 and the castled black king. Gray arrow: ...Bf5 as the next step.",
      "stil": "normal"
     }
    ],
@@ -9200,7 +9200,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. Gold: the pawn on h3 takes the target h2 away from queen and bishop. Red: the knight on b1, the last undeveloped piece. Gray arrows: ...Rfe8 and Nd2 as the next steps.",
+     "text": ", Black to move. Gold: The pawn on h3 takes the target h2 away from queen and bishop. Red: the knight on b1, the last undeveloped piece. Gray arrows: ...Rfe8 and Nd2 as the next steps.",
      "stil": "normal"
     }
    ],
@@ -9753,7 +9753,7 @@
    "abschnitt": {
     "nummer": "2.11",
     "label": "",
-    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
+    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
    },
    "unterabschnitt": null,
    "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
@@ -9808,7 +9808,7 @@
    "abschnitt": {
     "nummer": "2.11",
     "label": "",
-    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
+    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
    },
    "unterabschnitt": null,
    "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
@@ -9885,7 +9885,7 @@
    "abschnitt": {
     "nummer": "2.11",
     "label": "",
-    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
+    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
    },
    "unterabschnitt": null,
    "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
@@ -9947,7 +9947,7 @@
    "abschnitt": {
     "nummer": "2.11",
     "label": "",
-    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
+    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
    },
    "unterabschnitt": "The main line: the Rubinstein Variation",
    "fen": "rnbq1rk1/ppp2ppp/4pn2/3p4/1bPP4/2NBP3/PP3PPP/R1BQK1NR w KQ - 0 6",
@@ -10010,7 +10010,7 @@
    "abschnitt": {
     "nummer": "2.11",
     "label": "",
-    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
+    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
    },
    "unterabschnitt": "The main line: the Rubinstein Variation",
    "fen": "rnbq1rk1/pp3ppp/4pn2/2pp4/1bPP4/2NBPN2/PP3PPP/R1BQ1RK1 b - - 1 7",
@@ -10096,7 +10096,7 @@
    "abschnitt": {
     "nummer": "2.11",
     "label": "",
-    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
+    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
    },
    "unterabschnitt": "The main line: the Rubinstein Variation",
    "fen": "r1bq1rk1/pp1n1ppp/4pn2/2p5/1bBP4/2N1PN2/PP2QPPP/R1B2RK1 b - - 2 9",
@@ -10173,7 +10173,7 @@
    "abschnitt": {
     "nummer": "2.11",
     "label": "",
-    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
+    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
    },
    "unterabschnitt": "The main line: the Rubinstein Variation",
    "fen": "r1bq1rk1/p2n1ppp/1p2pn2/8/1bBP4/2N2N2/PP2QPPP/R1BR2K1 b - - 0 11",
@@ -10206,7 +10206,7 @@
     },
     {
      "art": "text",
-     "text": " – the isolated pawn on d4 (red). The bishop on c8 is about to go to b7 (gray arrow); White is only missing the bishop on c1 (red).",
+     "text": " – the isolated pawn on d4 (red). The bishop on c8 is about to go to b7 (gray arrow); White only has the bishop on c1 left to develop (red).",
      "stil": "normal"
     }
    ],
@@ -10256,7 +10256,7 @@
        "It is a doubled pawn."
       ],
       "richtig": 1,
-      "erklaerung": "An isolated pawn can only be defended by pieces. That is why Black aims the pieces at d4."
+      "erklaerung": "An isolated pawn can only be defended by pieces. That is why the black pieces aim at d4."
      }
     ]
    }
@@ -10268,7 +10268,7 @@
    "abschnitt": {
     "nummer": "2.11",
     "label": "",
-    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
+    "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense"
    },
    "unterabschnitt": "The main line: the Rubinstein Variation",
    "fen": "r2q1rk1/pb1n1ppp/1p2pn2/6B1/1bBP4/2N2N2/PP2QPPP/R2R2K1 b - - 2 12",
@@ -11003,7 +11003,7 @@
     },
     {
      "art": "text",
-     "text": "). In the Two Knights Defense, the same move is a dangerous attack on f7. Is it one here too? Compare the two positions and find the best move for Black.",
+     "text": "). In the Two Knights Defense the same move is a dangerous attack on f7. Is it one here too? Compare the two positions and find the best move for Black.",
      "stil": "normal"
     }
    ],
@@ -11019,7 +11019,7 @@
     },
     {
      "art": "text",
-     "text": " is a serious mistake: Black simply captures the knight with ",
+     "text": " is a serious mistake: Black simply takes the knight with ",
      "stil": "normal"
     },
     {
@@ -11038,7 +11038,7 @@
     },
     {
      "art": "text",
-     "text": "), the black knight stands on f6 and blocks the queen's diagonal from d8 to g5. Here the diagonal is open, and the knight on g5 is undefended, since the bishop on c1 is still behind the pawn on d2. If White attacks the queen and the bishop on c5 at the same time with ",
+     "text": ") the black knight stands on f6 and blocks the queen's diagonal from d8 to g5. Here the diagonal is open, and the knight on g5 is undefended, since the bishop on c1 is still behind the pawn on d2. If White attacks the queen and the bishop on c5 at the same time with ",
      "stil": "normal"
     },
     {
@@ -11056,7 +11056,7 @@
     },
     {
      "art": "text",
-     "text": " and threatens the rook on h1, which White must rescue with ",
+     "text": " and threatens the rook on h1, which White has to save with ",
      "stil": "normal"
     },
     {
@@ -11074,7 +11074,7 @@
     },
     {
      "art": "text",
-     "text": ". Remember: a move that is strong in one opening can be a mistake in a similar position. Before every advance of a piece, check whether it is defended on its new square and who can capture it there.",
+     "text": ". Remember: A move that is strong in one opening can be a mistake in a similar position. Before every advance of a piece, check whether it is defended on its new square and who can capture it there.",
      "stil": "normal"
     }
    ],
@@ -11109,7 +11109,7 @@
     },
     {
      "art": "text",
-     "text": ", the position in ",
+     "text": " the position in ",
      "stil": "normal"
     },
     {
@@ -11119,14 +11119,14 @@
     },
     {
      "art": "text",
-     "text": " has arisen. Draw up a goal balance for both sides. Which check does Black do worst on, and with which move does Black fix it at once?",
+     "text": " has arisen. Draw up a goal balance for both sides. Which test does Black do worst on, and with which move does Black fix it at once?",
      "stil": "normal"
     }
    ],
    "loesung": [
     {
      "art": "text",
-     "text": "Center: White has the pawns on d4 and e4 side by side, Black has no center pawn. Development: White has three minor pieces developed and one traded; Black is still missing the bishop on c8. King safety: neither side has castled yet, but both can do so at once. So Black does worst on the center check, which Black fixes with ",
+     "text": "Center: White has the pawns on d4 and e4 side by side, Black has no center pawn. Development: White has three minor pieces developed and one traded; Black still has to develop the bishop on c8. King safety: Neither side has castled yet, but both can do so at once. So Black does worst on the center test, which Black fixes with ",
      "stil": "normal"
     },
     {
@@ -11135,7 +11135,7 @@
     },
     {
      "art": "text",
-     "text": ": the pawn attacks the pawn on e4 and the bishop on c4 at the same time. After ",
+     "text": ": The pawn attacks the pawn on e4 and the bishop on c4 at the same time. After ",
      "stil": "normal"
     },
     {
@@ -11153,7 +11153,7 @@
     },
     {
      "art": "text",
-     "text": ", Black captures the bishop with ",
+     "text": ", Black takes the bishop with ",
      "stil": "normal"
     },
     {
@@ -11226,7 +11226,7 @@
     },
     {
      "art": "text",
-     "text": "). Remember: if your opponent has two center pawns side by side and you have none, attack them with a pawn of your own before they advance.",
+     "text": "). Remember: If your opponent has two center pawns side by side and you have none, attack them with a pawn of your own before they advance.",
      "stil": "normal"
     }
    ],
@@ -11240,7 +11240,7 @@
      "8... Nxe4"
     ],
     "motiv": "Counterthrust in the center",
-    "text": "Black does worst on the center check: White has d4 and e4, Black has no center pawn. 8... d5! attacks e4 and the bishop on c4 at the same time and breaks up White's pawn pair; almost as good is 8... Nxe4 9. Nxe4 d5."
+    "text": "Black does worst on the center test: White has d4 and e4, Black has no center pawn. 8... d5! attacks e4 and the bishop on c4 at the same time and breaks up White's pawn pair; almost as good is 8... Nxe4 9. Nxe4 d5."
    }
   },
   {
@@ -11263,7 +11263,7 @@
     },
     {
      "art": "text",
-     "text": ", White has moved the bishop not to e2 but to the edge with ",
+     "text": " White has moved the bishop not to e2 but to the edge with ",
      "stil": "normal"
     },
     {
@@ -11281,7 +11281,7 @@
     },
     {
      "art": "text",
-     "text": ", the position in ",
+     "text": " the position in ",
      "stil": "normal"
     },
     {
@@ -11301,7 +11301,7 @@
     },
     {
      "art": "text",
-     "text": "): how does Black exploit the difference?",
+     "text": "): How does Black exploit the difference?",
      "stil": "normal"
     }
    ],
@@ -11317,7 +11317,7 @@
     },
     {
      "art": "text",
-     "text": ": the queen attacks the knight on e5 and the undefended bishop on a4 at the same time, and White loses a piece: after ",
+     "text": ": The queen attacks the knight on e5 and the undefended bishop on a4 at the same time, and White loses a piece: After ",
      "stil": "normal"
     },
     {
@@ -11326,7 +11326,7 @@
     },
     {
      "art": "text",
-     "text": ", the queen captures the bishop with ",
+     "text": " the queen takes the bishop with ",
      "stil": "normal"
     },
     {
@@ -11344,7 +11344,7 @@
     },
     {
      "art": "text",
-     "text": ", the knight on c6 is trapped; after ",
+     "text": " the knight on c6 is trapped; after ",
      "stil": "normal"
     },
     {
@@ -11353,7 +11353,7 @@
     },
     {
      "art": "text",
-     "text": ", the queen captures the knight with ",
+     "text": " the queen takes the knight with ",
      "stil": "normal"
     },
     {
@@ -11371,7 +11371,7 @@
     },
     {
      "art": "text",
-     "text": ", which defends the knight, it captures the bishop with ",
+     "text": ", which defends the knight, it takes the bishop with ",
      "stil": "normal"
     },
     {
@@ -11380,7 +11380,7 @@
     },
     {
      "art": "text",
-     "text": ". In the main line, the bishop goes to e2 on move eight, where queen and king defend it. Remember: before every retreat, check whether the piece is defended on its new square: an undefended piece on the edge is the second target for a double attack.",
+     "text": ". In the main line the bishop goes to e2 on move eight, where queen and king defend it. Remember: Before every retreat, check whether the piece is defended on its new square: An undefended piece on the edge is the second target for a double attack.",
      "stil": "normal"
     }
    ],
@@ -11443,7 +11443,7 @@
     },
     {
      "art": "text",
-     "text": ", White has played ",
+     "text": " White has played ",
      "stil": "normal"
     },
     {
@@ -11468,7 +11468,7 @@
    "loesung": [
     {
      "art": "text",
-     "text": "No, because the pawn on e6 cuts off the bishop on f5's way back to d7 and c8, and after ",
+     "text": "No, because the pawn on e6 cuts off the retreat of the bishop on f5 to d7 and c8, and after ",
      "stil": "normal"
     },
     {
@@ -11504,7 +11504,7 @@
     },
     {
      "art": "text",
-     "text": " is met by ",
+     "text": " by ",
      "stil": "normal"
     },
     {
@@ -11513,7 +11513,7 @@
     },
     {
      "art": "text",
-     "text": ", and White wins the bishop for at most a pawn. Correct is ",
+     "text": ", and White wins the bishop for at most a pawn. The right move is ",
      "stil": "normal"
     },
     {
@@ -11531,7 +11531,7 @@
     },
     {
      "art": "text",
-     "text": ": the h-pawn stops ",
+     "text": ": The h-pawn stops ",
      "stil": "normal"
     },
     {
@@ -11549,7 +11549,7 @@
     },
     {
      "art": "text",
-     "text": " follow. Remember: before you close the diagonal behind your bishop, check whether it still has a retreat square in front of your own pawns.",
+     "text": " follow. Remember: Before you close the diagonal behind your bishop, check whether it still has a retreat square in front of your own pawns.",
      "stil": "normal"
     }
    ],
@@ -11640,7 +11640,7 @@
     },
     {
      "art": "text",
-     "text": ", Black wins a pawn. The knight on f6 attacks e4, and nobody defends the pawn: the knight on c3 is absolutely pinned and may not recapture. To the counterattack ",
+     "text": " Black wins a pawn. The knight on f6 attacks e4, and nobody defends the pawn: The knight on c3 is absolutely pinned and may not recapture. To the counterattack ",
      "stil": "normal"
     },
     {
@@ -11658,7 +11658,7 @@
     },
     {
      "art": "text",
-     "text": ": if White captures with ",
+     "text": ": If White takes with ",
      "stil": "normal"
     },
     {
@@ -11667,7 +11667,7 @@
     },
     {
      "art": "text",
-     "text": ", the knight frees the diagonal for the bishop on b4 with ",
+     "text": ", the knight clears the diagonal for the bishop on b4 with ",
      "stil": "normal"
     },
     {
@@ -11721,7 +11721,7 @@
     },
     {
      "art": "text",
-     "text": " doesn't win the pawn back either. Remember: a pinned defender does not count. So check for every center pawn whether it is really defended.",
+     "text": " does not win the pawn back either. Remember: A pinned defender does not count. So check for every center pawn whether it is really defended.",
      "stil": "normal"
     }
    ],
@@ -11802,7 +11802,7 @@
     },
     {
      "art": "text",
-     "text": ". In the main line, ",
+     "text": ". In the main line ",
      "stil": "normal"
     },
     {
@@ -11848,7 +11848,7 @@
     },
     {
      "art": "text",
-     "text": " steered the game into the Italian Game. Remember: after an unfamiliar start, first ask yourself which known position you reach with your normal developing moves.",
+     "text": " steered the game into the Italian Game. Remember: After an unfamiliar start, first ask yourself which known position you reach with your normal developing moves.",
      "stil": "normal"
     }
    ],
@@ -11860,7 +11860,7 @@
     "loesung": "7. Bg5",
     "akzeptiert": [],
     "motiv": "Transposition",
-    "text": "The position is the Giuoco Pianissimo of the Italian Game, only reached via the Bishop's Opening. In the main line, 7. Bg5 h6 8. Bh4 Be6 9. Nbd2 follows; after an unfamiliar start, check which known position you reach."
+    "text": "The position is the Giuoco Pianissimo of the Italian Game, just reached via the Bishop's Opening. In the main line, 7. Bg5 h6 8. Bh4 Be6 9. Nbd2 follows; after an unfamiliar start, check which known position you reach."
    }
   }
  ],
@@ -12076,7 +12076,7 @@
      "antwort": [
       {
        "art": "text",
-       "text": "you like open positions but not long theory study.",
+       "text": "you like open positions, but not long theory study.",
        "stil": "normal"
       }
      ]
@@ -12134,7 +12134,7 @@
      "antwort": [
       {
        "art": "text",
-       "text": "Medium; one trap you absolutely must know.",
+       "text": "Medium; there is one trap you absolutely must know.",
        "stil": "normal"
       }
      ]
@@ -12153,7 +12153,7 @@
       },
       {
        "art": "text",
-       "text": " you mainly want to stand safely and would like to spare yourself the Ruy Lopez and the Italian Game.",
+       "text": " you mainly want a safe position and would like to spare yourself the Ruy Lopez and the Italian Game.",
        "stil": "normal"
       }
      ]
@@ -12337,7 +12337,7 @@
      "antwort": [
       {
        "art": "text",
-       "text": "Calm and low-risk; almost the same setup against any black setup.",
+       "text": "Calm and low-risk; almost the same setup against anything Black plays.",
        "stil": "normal"
       }
      ]
@@ -12493,7 +12493,7 @@
      "antwort": [
       {
        "art": "text",
-       "text": "you like closed, purposeful positions and have patience.",
+       "text": "you like closed, strategic positions and have patience.",
        "stil": "normal"
       }
      ]
@@ -12936,7 +12936,7 @@
       },
       {
        "art": "text",
-       "text": " In the main line, both sides have reached all three goals after 16 moves (",
+       "text": " In the main line both sides have reached all three goals after 16 moves (",
        "stil": "normal"
       },
       {
@@ -12974,7 +12974,7 @@
    "titel": [
     {
      "art": "text",
-     "text": "Ruy Lopez: other lines",
+     "text": "Ruy Lopez: further lines",
      "stil": "normal"
     }
    ],
@@ -13006,7 +13006,7 @@
       },
       {
        "art": "text",
-       "text": "), the goals are met in an unusual way: White has castled and has the pawn on e5, but still has to develop the knight on b1 and the bishop on c1. Black has no center pawn, and the king stands on d8 without having castled. Without queens, however, the king is safe there, and the bishop pair is just waiting to go into action. In the ",
+       "text": ") the goals are met in an unusual way: White has castled and has the pawn on e5, but still has to develop the knight on b1 and the bishop on c1. Black has no center pawn, and the king stands on d8 without having castled. Without queens, however, the king is safe there, and the bishop pair is just waiting to go into action. In the ",
        "stil": "normal"
       },
       {
@@ -13026,7 +13026,7 @@
       },
       {
        "art": "text",
-       "text": "), Black has developed all pieces except the bishop on c8 and has castled, but pays for it with a center pawn. White wins the pawn on e5, but the knight on b1 and the bishop on c1 are still at home, and it is exactly this lag that Black exploits.",
+       "text": ") Black has developed all pieces except the bishop on c8 and has castled, but pays for it with a center pawn. White wins the pawn on e5, but the knight on b1 and the bishop on c1 are still at home, and it is exactly this lag that Black exploits.",
        "stil": "normal"
       }
      ]
@@ -13125,7 +13125,7 @@
         "text": [
          {
           "art": "text",
-          "text": "Castled, the pawn shield is intact (h6 has advanced only one square).",
+          "text": "Castled, the pawn shield is intact (the h-pawn has advanced only one square).",
           "stil": "normal"
          }
         ]
@@ -13143,7 +13143,7 @@
       },
       {
        "art": "text",
-       "text": " In the quiet Giuoco Pianissimo, both sides reach all three goals after only nine moves (",
+       "text": " In the quiet Giuoco Pianissimo both sides reach all three goals after only nine moves (",
        "stil": "normal"
       },
       {
@@ -13153,7 +13153,7 @@
       },
       {
        "art": "text",
-       "text": "), a good example of how quickly development succeeds in the Italian Game. The position is balanced and rich in plans. White usually plans, after ",
+       "text": "), which is a good example of how quickly development succeeds in the Italian Game. The position is balanced and rich in plans. White usually plans, after ",
        "stil": "normal"
       },
       {
@@ -13247,7 +13247,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The knight on c6 and the bishop on c3 are active; the bishop on c8 is still missing.",
+          "text": "The knight on c6 and the bishop on c3 are active; the bishop on c8 is still undeveloped.",
           "stil": "normal"
          }
         ]
@@ -13316,7 +13316,7 @@
       },
       {
        "art": "text",
-       "text": "), Black does have an extra rook and pawn, but has missed the goal “king safety” for good, since Black can never castle again. After ",
+       "text": ") Black does have an extra rook and pawn, but has missed the goal “king safety” for good, since Black can never castle again. After ",
        "stil": "normal"
       },
       {
@@ -13334,7 +13334,7 @@
       },
       {
        "art": "text",
-       "text": " and reaches the third goal. Remember: a material advantage is of little help if one of the three goals is permanently missed in return.",
+       "text": " and reaches the third goal. Remember: A material advantage is of little help if one of the three goals is permanently missed in return.",
        "stil": "normal"
       }
      ]
@@ -13451,7 +13451,7 @@
       },
       {
        "art": "text",
-       "text": " After twelve moves, both sides have reached all three goals (",
+       "text": " After twelve moves both sides have reached all three goals (",
        "stil": "normal"
       },
       {
@@ -13461,7 +13461,7 @@
       },
       {
        "art": "text",
-       "text": "). What is special about the Scotch Game is the center question: White passes it with pieces, Black with a pawn. In the middlegame White attacks the pawn on d5, while Black uses the half-open b-file and the active bishops.",
+       "text": "). What is special about the Scotch Game is the center test: White passes it with pieces, Black with a pawn. In the middlegame White attacks the pawn on d5, while Black uses the half-open b-file and the active bishops.",
        "stil": "normal"
       }
      ]
@@ -13578,7 +13578,7 @@
       },
       {
        "art": "text",
-       "text": " After 14 moves, both sides have reached all three goals (",
+       "text": " After 14 moves both sides have reached all three goals (",
        "stil": "normal"
       },
       {
@@ -13588,7 +13588,7 @@
       },
       {
        "art": "text",
-       "text": "), and the position is almost balanced. With c3, c4 and d4, White has a little more space in the center; Black stands firm and without weaknesses.",
+       "text": "), and the position is almost balanced. With c3, c4 and d4 White has a little more space in the center; Black stands firm and without weaknesses.",
        "stil": "normal"
       }
      ]
@@ -13606,7 +13606,7 @@
    "titel": [
     {
      "art": "text",
-     "text": "Sicilian Defense: main line (Najdorf) after ",
+     "text": "Sicilian Defense: main line after ",
      "stil": "normal"
     },
     {
@@ -13705,7 +13705,7 @@
       },
       {
        "art": "text",
-       "text": " After ten moves, both sides have reached all three goals (",
+       "text": " After ten moves both sides have reached all three goals (",
        "stil": "normal"
       },
       {
@@ -13725,7 +13725,7 @@
       },
       {
        "art": "text",
-       "text": ") shows the price of the Najdorf Variation: with ",
+       "text": ") shows the price of the Najdorf Variation: With ",
        "stil": "normal"
       },
       {
@@ -13743,7 +13743,7 @@
       },
       {
        "art": "text",
-       "text": ", Black invested two pawn moves and therefore had one minor piece fewer developed than White after eight moves, but in return has one more center pawn.",
+       "text": " Black invested two pawn moves and therefore had one minor piece fewer developed than White after eight moves, but in return has one more center pawn.",
        "stil": "normal"
       }
      ]
@@ -13842,7 +13842,7 @@
         "text": [
          {
           "art": "text",
-          "text": "Castled, the pawn shield is intact (h6 has advanced only one square).",
+          "text": "Castled, the pawn shield is intact (the h-pawn has advanced only one square).",
           "stil": "normal"
          }
         ]
@@ -13860,7 +13860,7 @@
       },
       {
        "art": "text",
-       "text": " In the main line, both sides have reached all three goals after nine moves (",
+       "text": " In the main line both sides have reached all three goals after nine moves (",
        "stil": "normal"
       },
       {
@@ -13906,7 +13906,7 @@
    "titel": [
     {
      "art": "text",
-     "text": "Queen's Gambit: other lines",
+     "text": "Queen's Gambit: further lines",
      "stil": "normal"
     }
    ],
@@ -13952,7 +13952,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The pawn on d4 stands, supported by e3; later e4 is possible too.",
+          "text": "The pawn on d4 is firmly in place, supported by e3; later e4 is possible too.",
           "stil": "normal"
          }
         ]
@@ -13984,7 +13984,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The knight on b1 and the bishop on c1 are still missing.",
+          "text": "The knight on b1 and the bishop on c1 are still undeveloped.",
           "stil": "normal"
          }
         ]
@@ -14064,7 +14064,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The pawn on d4 stands, c4 puts pressure on d5.",
+          "text": "The pawn on d4 is firmly in place; c4 puts pressure on d5.",
           "stil": "normal"
          }
         ]
@@ -14142,7 +14142,7 @@
      "text": [
       {
        "art": "text",
-       "text": "In the Queen's Gambit Accepted, Black pays for the pawn's excursion to c4 with time: Black is behind in development and therefore has to play accurately (",
+       "text": "In the Queen's Gambit Accepted Black pays for the pawn's excursion to c4 with time: Black is behind in development and therefore has to play accurately (",
        "stil": "normal"
       },
       {
@@ -14178,7 +14178,7 @@
       },
       {
        "art": "text",
-       "text": "). In the Queen's Gambit Declined with the Orthodox Defense, it is the other way round: Black stands firm and is quicker with the king, but has the permanent problem of the bishop on c8. In the ",
+       "text": "). In the Queen's Gambit Declined with the Orthodox Defense it is the other way around: Black stands firm and is quicker with the king, but has the permanent problem of the bishop on c8. In the ",
        "stil": "normal"
       },
       {
@@ -14261,7 +14261,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The pawn on d5, plus pressure from c5 and the knight on c6.",
+          "text": "The pawn on d5, plus pressure with c5 and the knight on c6.",
           "stil": "normal"
          }
         ]
@@ -14325,7 +14325,7 @@
       },
       {
        "art": "text",
-       "text": " The London System meets the three goals reliably and without risk, which is why it is so popular with beginners. The downside shows as well: White hardly exerts any pressure, and Black has also reached the goals without effort. If you want to win with the London System, you have to do it in the middlegame. The typical plan is the central advance ",
+       "text": " The London System meets the three goals reliably and without risk, which is why it is so popular with beginners. The downside shows as well: White exerts hardly any pressure, and Black has also reached the goals without effort. If you want to win with the London System, you have to do it in the middlegame. The typical plan is the central advance ",
        "stil": "normal"
       },
       {
@@ -14334,7 +14334,7 @@
       },
       {
        "art": "text",
-       "text": ", which Chapter 5 (Section 5.6) shows in this position.",
+       "text": ", which Chapter 5 (Section 5.6) shows in this very position.",
        "stil": "normal"
       }
      ]
@@ -14387,7 +14387,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The pawn on d5, defended by the bishop on e6; no pawn can support it any more.",
+          "text": "The pawn on d5, defended by the bishop on e6; no pawn can support it anymore.",
           "stil": "normal"
          }
         ]
@@ -14451,7 +14451,7 @@
       },
       {
        "art": "text",
-       "text": " After ten moves, both sides have reached all three goals (",
+       "text": " After ten moves both sides have reached all three goals (",
        "stil": "normal"
       },
       {
@@ -14461,7 +14461,7 @@
       },
       {
        "art": "text",
-       "text": "). The trade on move three shapes the whole position: White plays against the doubled pawns and the pawn on d5, Black wants to open the position for the bishop pair.",
+       "text": "). The trade from move three shapes the whole position: White plays against the doubled pawns and the pawn on d5, Black wants to open the position for the bishop pair.",
        "stil": "normal"
       }
      ]
@@ -14578,7 +14578,7 @@
       },
       {
        "art": "text",
-       "text": " After 13 moves, both sides have reached all three goals (",
+       "text": " After 13 moves both sides have reached all three goals (",
        "stil": "normal"
       },
       {
@@ -14598,7 +14598,7 @@
       },
       {
        "art": "text",
-       "text": ") shows why it took so long: in the closed center there is no threat of a quick attack, and Black needs several moves until the problem child on c8 has also found a square. The bishop on d7, however, remains the most passive piece on the board. Bringing it into play sensibly is the task for the middlegame.",
+       "text": ") shows why it took so long: In the closed center there is no threat of a quick attack, and Black needs several moves until the problem child on c8 has also found a square. The bishop on d7, however, remains the most passive piece on the board. Bringing it into play sensibly is the task for the middlegame.",
        "stil": "normal"
       }
      ]
@@ -14715,7 +14715,7 @@
       },
       {
        "art": "text",
-       "text": " After eleven moves, both sides have reached all three goals (",
+       "text": " After eleven moves both sides have reached all three goals (",
        "stil": "normal"
       },
       {
@@ -14824,7 +14824,7 @@
         "text": [
          {
           "art": "text",
-          "text": "Castled; the pawn shield is loosened but still passes the check.",
+          "text": "Castled; the pawn shield is loosened, but still passes the test.",
           "stil": "normal"
          }
         ]
@@ -14842,7 +14842,7 @@
       },
       {
        "art": "text",
-       "text": " After 15 moves, both sides have reached all three goals (",
+       "text": " After 15 moves both sides have reached all three goals (",
        "stil": "normal"
       },
       {
@@ -14852,7 +14852,7 @@
       },
       {
        "art": "text",
-       "text": "). As in the Ruy Lopez, it took longer than ten moves because the center was closed. The fight is now in full swing: White presses with the pawn on e6 and on the queenside, Black seeks play on the kingside.",
+       "text": "). As in the Ruy Lopez, it took longer than ten moves, since the center was closed. The fight is now in full swing: White presses with the pawn on e6 and on the queenside, Black looks for play on the kingside.",
        "stil": "normal"
       }
      ]
@@ -14895,7 +14895,7 @@
         "text": [
          {
           "art": "text",
-          "text": "No center pawn, but the knight on d3 and the bishop on b2 dominate e5 and d4.",
+          "text": "No center pawn, but the knight on d3 and the bishop on b2 control e5 and d4.",
           "stil": "normal"
          }
         ]
@@ -14905,7 +14905,7 @@
         "text": [
          {
           "art": "text",
-          "text": "No center pawn, but the bishop on d6, the knight on f6 and the bishop on f5 dominate e5, d5 and e4.",
+          "text": "No center pawn, but the bishop on d6, the knight on f6 and the bishop on f5 control e5, d5 and e4.",
           "stil": "normal"
          }
         ]
@@ -14941,7 +14941,7 @@
         "text": [
          {
           "art": "text",
-          "text": "Castled, the pawn shield is intact (h3 has advanced only one square).",
+          "text": "Castled, the pawn shield is intact (the h-pawn has advanced only one square).",
           "stil": "normal"
          }
         ]
@@ -14951,7 +14951,7 @@
         "text": [
          {
           "art": "text",
-          "text": "Castled, the pawn shield is intact (h6 has advanced only one square).",
+          "text": "Castled, the pawn shield is intact (the h-pawn has advanced only one square).",
           "stil": "normal"
          }
         ]
@@ -14969,7 +14969,7 @@
       },
       {
        "art": "text",
-       "text": " After 17 moves, both sides have reached all three goals (",
+       "text": " After 17 moves both sides have reached all three goals (",
        "stil": "normal"
       },
       {
@@ -14979,7 +14979,7 @@
       },
       {
        "art": "text",
-       "text": "), much later than in the quiet openings. The interim position after ten moves (",
+       "text": "), that is, much later than in the quiet openings. The interim position after ten moves (",
        "stil": "normal"
       },
       {
@@ -14989,7 +14989,7 @@
       },
       {
        "art": "text",
-       "text": ") shows why: in the Two Knights Defense the fight is first about material and tempo, and only afterwards about development. White keeps the extra pawn, while Black has the more active pieces in return.",
+       "text": ") shows why: In the Two Knights Defense it is first about material and tempo, and only afterward about development. White keeps the extra pawn, Black in return has the more active pieces.",
        "stil": "normal"
       }
      ]
@@ -15106,7 +15106,7 @@
       },
       {
        "art": "text",
-       "text": " The Bishop's Opening leads to quiet positions in which both sides reach their goals without effort. Black even has a bit more of the center. This fits the description “flexible and solid”: White risks little, but also exerts little pressure.",
+       "text": " The Bishop's Opening leads to quiet positions in which both sides reach their goals without effort. Black even has a little more of the center. This fits the description in the profile, “calm and flexible”: White risks little, but also exerts little pressure.",
        "stil": "normal"
       }
      ]
@@ -15159,7 +15159,7 @@
         "text": [
          {
           "art": "text",
-          "text": "No center pawn, but the bishop on b7 and the knights dominate d5, e4 and e5.",
+          "text": "No center pawn, but the bishop on b7 and the knights control d5, e4 and e5.",
           "stil": "normal"
          }
         ]
@@ -15223,7 +15223,7 @@
       },
       {
        "art": "text",
-       "text": " After twelve moves, both sides have reached all three goals (",
+       "text": " After twelve moves both sides have reached all three goals (",
        "stil": "normal"
       },
       {
@@ -15233,7 +15233,7 @@
       },
       {
        "art": "text",
-       "text": "). The fight for the center has turned into a fight over the isolated pawn on d4: White has active pieces and open lines in return, Black blockades the square d5 and waits for the endgame, in which the pawn becomes weak.",
+       "text": "). The fight for the center has turned into a fight for the isolated pawn on d4: In return, White has active pieces and open lines, while Black blockades the square d5 and waits for the endgame, in which the pawn becomes weak.",
        "stil": "normal"
       }
      ]
@@ -17551,7 +17551,7 @@
    "id": "k02-a135",
    "kapitel": 2,
    "abschnitt": "2.11",
-   "titel": "A repertoire of principles against 1. d4: the Nimzo-Indian Defense",
+   "titel": "A principled repertoire against 1. d4: the Nimzo-Indian Defense",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {

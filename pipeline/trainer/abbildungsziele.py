@@ -32,6 +32,7 @@ import chess
 from pipeline.pruefen.tablebase import ADRESSE, FRIST_SEKUNDEN, Tablebase
 from pipeline.trainer.daten import DATENORDNER, TRAINERORDNER, lies_json, schreibe_daten
 from pipeline.trainer.engine import Engine, Zugwert, engine_vorhanden
+from pipeline.trainer.mattsuche import kuerzestes_matt
 
 SCHEMA = "trainer-abbildungsziele.schema.json"
 ZIELDATEI = TRAINERORDNER / "abbildungsziele.json"
@@ -131,6 +132,8 @@ def ziel_mit_tablebase(kategorie: str, bester: Zugwert, brett: chess.Board) -> Z
     """
     if kategorie == "win":
         matt = bester.matt if bester.matt is not None and 0 < bester.matt <= MATT_BIS else None
+        # Die Engine nennt nicht immer das kürzeste Matt (Abb. 8.57: 4 statt 3): nachprüfen.
+        matt = kuerzestes_matt(brett, matt) if matt else None
         return Ziel("matt" if matt else "gewinn", matt, "tablebase", bester.wert)
     if kategorie == "draw" and remis_lohnt(brett):
         return Ziel("remis", None, "tablebase", bester.wert)
@@ -158,7 +161,7 @@ def bestimme(engine: Engine, tablebase: Tablebase, fen: str, kapitel: int) -> Zi
     tief = ziel_aus_wert(brett, pruefung, kapitel, 0.0)
     if tief is None or flach is None or (tief == "remis") != (flach == "remis"):
         return None
-    matt = pruefung.matt if tief == "matt" else None
+    matt = kuerzestes_matt(brett, pruefung.matt) if tief == "matt" and pruefung.matt else None
     return Ziel(tief, matt, "engine", pruefung.wert)
 
 

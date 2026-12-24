@@ -624,7 +624,7 @@ Deine Hände zittern nicht mehr. #sprecher:erzaehler #pause:2
     ~ finaleTischGesehen = true
     // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
     Das Finale ist erst heute Abend. Komm, bis dahin zeig ich dir die Stadt. #sprecher:nova #stimmung:laechelt #gehe:nova>held
-    Bis zum Abend zeigt dir Nova die Stadt. In der Lobby des Spielerhotels hängen Kronleuchter und alte Schachbilder. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover #uhr:11
+    Bis zum Abend zeigt dir Nova die Stadt. In der Lobby des Spielerhotels hängen Kronleuchter und alte Schachbilder. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover
     Am Fluss lehnt ihr am Geländer, vor euch eine alte Steinbrücke in der tiefen Sonne. Nova erzählt, wie ihr Vater das Gerät zum ersten Mal mitgebracht hat. #sprecher:erzaehler #szenenbild:brueckeNovaFlussPullover #uhr:18
     Am Abend ruft ein Gong in die Halle. #sprecher:erzaehler #musik:aus #klang:gong #uhr:abend #gehe:held>13,7 #szenenbild:aus
     Auf der Bühne steht ein einziger Tisch mit einem Brett aus Holz, unter einem Scheinwerfer. #sprecher:erzaehler

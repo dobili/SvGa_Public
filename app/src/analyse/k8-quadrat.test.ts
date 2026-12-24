@@ -4,7 +4,15 @@
  */
 import { describe, expect, it } from "vitest";
 import { naechsterBuchzug, stellungVon } from "../schach/buchabbildungen.testhilfe";
+import { quadrat } from "../schach/quadrat";
+import { feldAusName, stellungAusFen, type Stellung } from "../schach/stellung";
 import { quadratregel } from "./k8-quadrat";
+
+function ausFen(fen: string): Stellung {
+  const s = stellungAusFen(fen);
+  if (!s.ok) throw new Error(s.fehler);
+  return s.wert;
+}
 
 function zeilen(nummer: string, feld?: string): readonly string[] {
   const s = stellungVon(nummer);
@@ -113,5 +121,39 @@ describe("k8-quadrat", () => {
     expect(quadratregel(s, "black").befunde[0]?.zeilen).toContain(
       "Vorbehalt: Der eigene König steht in der Nähe und kann helfen; die Regel gilt für den Bauern allein.",
     );
+  });
+
+  it("König am Zug neben dem ungedeckten Bauern auf dem Ausgangsfeld: Er schlägt, holt also ein", () => {
+    // Fund der Prüfrunde vom 24.12.2026: Das Quadrat beginnt wegen des Doppelschritts auf f3,
+    // der König g1 liegt außerhalb, schlägt aber einfach auf f2.
+    for (const fen of [
+      "8/8/8/8/1K6/8/5P2/6k1 b - - 0 1",
+      "8/8/7K/8/8/8/1P6/k7 b - - 0 1",
+      "8/8/8/8/8/8/1K3P2/6k1 b - - 0 1",
+    ]) {
+      const s = ausFen(fen);
+      const bauer = [...s.brett.pawn][0] ?? 0;
+      const q = quadrat(s, bauer);
+      expect(q.haeltAuf, fen).toBe(true);
+      expect(q.schlaegtSofort, fen).toBe(true);
+    }
+    const e = quadratregel(ausFen("8/8/8/8/1K6/8/5P2/6k1 b - - 0 1"), "white");
+    expect(e.fazit).toBe("Schwarz holt den Bauern f2 ein.");
+    expect(e.befunde[0]?.zeilen).toContain(
+      "Der König g1 steht neben dem ungedeckten Bauern f2 und schlägt ihn sofort: Schwarz holt den Bauern ein.",
+    );
+    expect(e.befunde[0]?.farbe).toBe("gold");
+  });
+
+  it("Kein Schlagen: Bauernseite am Zug oder Bauer vom eigenen König gedeckt", () => {
+    const f2 = feldAusName("f2") ?? 0;
+    // Weiß am Zug: Der Bauer zieht zuerst (1. f4), der König g1 kommt nicht mehr heran.
+    const weissAmZug = quadrat(ausFen("8/8/8/8/1K6/8/5P2/6k1 w - - 0 1"), f2);
+    expect(weissAmZug.schlaegtSofort).toBe(false);
+    expect(weissAmZug.haeltAuf).toBe(false);
+    // Der König e2 deckt f2: kein Schlag, die Regel gibt kein Urteil (begleitet, C1.23).
+    const gedeckt = quadrat(ausFen("8/8/8/8/8/8/4KP2/6k1 b - - 0 1"), f2);
+    expect(gedeckt.schlaegtSofort).toBe(false);
+    expect(gedeckt.ausnahme).toBe("begleitet");
   });
 });

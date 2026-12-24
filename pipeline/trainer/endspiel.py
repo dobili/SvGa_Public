@@ -32,6 +32,7 @@ import chess
 
 from pipeline.trainer.daten import DATENORDNER, TRAINERORDNER, lies_json, schreibe_daten
 from pipeline.trainer.engine import Engine, Zugwert, engine_vorhanden
+from pipeline.trainer.mattsuche import kuerzestes_matt
 
 SCHEMA = "trainer-endspiel.schema.json"
 ZIELDATEI = TRAINERORDNER / "endspiel.json"
@@ -42,6 +43,12 @@ GEWINN_AB = 2.0
 REMIS_BIS = 0.8
 FIGURENWERT = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9}
 HOECHSTSTUFE = 5
+# Abbildungen, in denen die flache Suche (TIEFE_EINZIG) einen zweiten Zug übersieht, der das Ziel
+# auch erreicht: Dort gilt „einziger Zug“ nicht (nachgerechnet mit der Tablebase, Prüfrunde vom
+# 24.12.2026).
+NICHT_EINZIG: dict[str, str] = {
+    "9.26": "Neben Txb8+ gewinnt auch Tb5 (Tablebase, sieben Steine).",
+}
 
 # Grundschwierigkeit je Thema; ein einziger Zug macht die Aufgabe eine Stufe schwerer.
 GRUNDSTUFE = {
@@ -245,7 +252,14 @@ def pruefe(engine: Engine, kandidat: Kandidat) -> dict | None:
     leser_am_zug = leser == brett.turn
     wert_leser = bester.wert if leser_am_zug else -bester.wert
     matt_in = bester.matt if leser_am_zug else (-bester.matt if bester.matt is not None else None)
-    einziger = leser_am_zug and einziger_zug(engine.alle_zuege(brett, TIEFE_EINZIG), bester, ziel)
+    if leser_am_zug and matt_in is not None and matt_in > 0:
+        # Die Engine nennt nicht immer das kürzeste Matt (Abb. 8.57: 4 statt 3): nachprüfen.
+        matt_in = kuerzestes_matt(brett, matt_in)
+    einziger = (
+        leser_am_zug
+        and kandidat.abbildung not in NICHT_EINZIG
+        and einziger_zug(engine.alle_zuege(brett, TIEFE_EINZIG), bester, ziel)
+    )
     stufe = min(HOECHSTSTUFE, GRUNDSTUFE[kandidat.thema] + (1 if einziger else 0))
     return {
         "id": f"endspiel-b-{kandidat.abbildung}",

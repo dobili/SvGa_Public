@@ -104,6 +104,33 @@ def test_ziel_an_seinem_platz_und_echte_funde_bleiben():
     assert weiter_bei(tomas, reihe, "{ miraGarageGesehen: true }") is False
 
 
+def schlaeft(stand: str, ohne_nachtszene: bool = False) -> bool:
+    """Schläft {rivale} in Ghost Town bei diesem Stand (pfeilnacht.cjs)?"""
+    skript = f"""
+        const n = require({json.dumps(str(SKRIPT.with_name("pfeilnacht.cjs")))});
+        const welt = require({json.dumps(str(SKRIPT.with_name("gesamtsimulation-regeln.cjs")))}).ladeWelt();
+        const vars = {{ grabGesehen: true, kerzeGesehen: true, abzeichenGefunden: true }};
+        if ({json.dumps(ohne_nachtszene)})
+          for (const f of welt.orte.find((o) => o.kennung === "ghostTown").figuren) delete f.nachtszene;
+        console.log(n.schlaeft(welt, {{ vars, ...{stand} }}, {{ figur: "ghostTown.victor" }}));
+    """
+    lauf = subprocess.run(["node", "-e", skript], cwd=HAUPTORDNER, capture_output=True, text=True, check=True)
+    return json.loads(lauf.stdout)
+
+
+@ohne_node
+def test_zielfigur_ist_in_der_erzaehlten_nacht_wach():
+    """Ghost Town (24.12.2026): Nach der Erinnerung ist es Nacht, {rivale} wartet im Saloon.
+
+    Gegenprobe ohne `nachtszene`: Fund. Nächte, in die der Spieler selbst wartet, zählen nicht.
+    """
+    nacht = '{ stunde: 22, uhrVon: "text" }'
+    assert schlaeft(nacht) is False
+    assert schlaeft(nacht, ohne_nachtszene=True) is True
+    assert schlaeft('{ stunde: 22, uhrVon: "warten" }', ohne_nachtszene=True) is False
+    assert schlaeft('{ stunde: 12, uhrVon: "text" }', ohne_nachtszene=True) is False
+
+
 @ohne_node
 def test_vorrunden_der_arena_sind_pflicht():
     """Alle Vorrunden stehen bei den Pflichtpartien, die der Spieler nicht endlos aufschiebt."""

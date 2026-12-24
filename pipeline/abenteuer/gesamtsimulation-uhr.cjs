@@ -310,6 +310,7 @@ function stelleUhr(st, tags) {
     const plus = m[2] ? Number(m[2].slice(1)) : 0;
     st.tag = (st.tag ?? 1) + (plus || (ziel % STUNDEN < st.stunde ? 1 : 0));
     st.stunde = ziel % STUNDEN;
+    st.uhrVon = "text"; // Mitleser: Der Dialog brachte die Stunde (pfeilnacht.cjs)
   }
 }
 
@@ -328,6 +329,7 @@ function warte(st) {
   const naechste = WARTEZIELE.find((h) => h > st.stunde);
   if (naechste === undefined) st.tag = (st.tag ?? 1) + 1; // über Mitternacht
   st.stunde = naechste ?? WARTEZIELE[0];
+  st.uhrVon = "warten";
 }
 
 /**
@@ -354,6 +356,7 @@ function schonHerausgefordert(st, name, welt) {
 }
 
 module.exports = {
+  uhrdaten,
   KEIN_FORTSCHRITT,
   schonHerausgefordert,
   uhrvariablen,

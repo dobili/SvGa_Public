@@ -92,7 +92,7 @@ The eighth is you. #sprecher:erzaehler
 That's from my photo! You've got ketchup on your chin! #sprecher:juno #stimmung:froh
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 45): Kein Hotel und kein Bote auf der Karte; Victor (victorAnkunft) steht jetzt an der Talstation und fährt hinauf.
 * [Look over at the cable car]
-- At the valley station stands {rivale}, all in white, phone to the ear. {rivale} listens and says nothing. #sprecher:erzaehler #schwenk:victorAnkunft
+- At the valley station stands {rivale}, all in white, the phone to {rv_sein} ear. {rv_Er} listens and says nothing. #sprecher:erzaehler #schwenk:victorAnkunft
 {rivale} nods, puts the phone away and walks to the gondola. #sprecher:erzaehler #gehe:victorAnkunft>seilbahnTal
 * [“The trainer who isn't a person.”]
 - The one on the other end was a person. But I think he's only the messenger. #sprecher:ambrose #stimmung:nachdenklich #schwenk:held

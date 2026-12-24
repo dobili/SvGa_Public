@@ -223,7 +223,7 @@ What do you want? #sprecher:ward #stimmung:nachdenklich
 === ward_laurie ===
 ~ wardLaurieGesagt = true
 Not today. Get some sleep. You don't play for a pin when you're tired. #sprecher:ward #stimmung:neutral
-In the morning Mom comes up the path. It's the first time she's been up here. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen
+The next morning Mom comes up the path. It's the first time she's been up here. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen
 {rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held;victorHuette>10,4
 Mom and Ward look at each other across the hut. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
@@ -428,7 +428,7 @@ That's unusual. I won't ask. #sprecher:ward #stimmung:nachdenklich
 = zettel
 Between the pages is a slip of paper in an unfamiliar hand. Moves from an old correspondence game, four pairs. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Herkunft des Hefts; im Antiquariat in Desert Springs lag auch der Nachlass der Hales.
-Ward bought the notebook years ago at the antique bookshop in Desert Springs. The slip was already inside; she doesn't know who put it there. #sprecher:erzaehler
+Ward bought the notebook years ago at the used bookstore in Desert Springs. The slip was already inside; she doesn't know who put it there. #sprecher:erzaehler
 {
 - abschiedGesehen:
     You know these moves. It's Ambrose's game against Hale. #sprecher:erzaehler #pause
@@ -492,10 +492,10 @@ After thirty moves {rivale} is a pawn up in a rook endgame you know. Haraldsen s
 Something buzzes. One short, then two long. #sprecher:erzaehler
 {rivale} moves the rook. Not to the fourth rank. #sprecher:erzaehler
 Ward moves her king one square. The bridge can no longer be built. #sprecher:erzaehler
-Move by move it slips through {rivale}'s fingers. Ward just keeps stepping into the square {rivale} needs to pass – opposition. #sprecher:erzaehler
+Move by move it slips through {rivale}'s fingers. Ward just keeps stepping into the square {rv_er} needs to pass – opposition. #sprecher:erzaehler
 After seventy moves {rivale} has lost. A won endgame, a pawn up. #sprecher:erzaehler
 A phone rings. The screen says “Dad.” #sprecher:erzaehler #klang:telefon
-{rivale} looks at it, three seconds, four. Then declines the call. #sprecher:erzaehler
+{rivale} looks at it, three seconds, four. Then {rv_er} declines the call. #sprecher:erzaehler
 * [Look at {rivale}]
 - {rivale} throws something gray and flat onto the table. It skids across the board and knocks over the kings. #sprecher:erzaehler #klang:figuren_kippen #musik:aus
 It said plus two point one. The whole time. #sprecher:victor #stimmung:muede
@@ -504,10 +504,10 @@ I did what it told me. #sprecher:victor #stimmung:muede
 {rivale} is too well brought up to knock a chair over. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
 Outside, the man in the gray suit calls out, then running footsteps on the path. Uphill, not down. #sprecher:erzaehler #pause:2
 Ward picks up the black king and sets it back in place. #sprecher:erzaehler #pause
-{rivale} plays as if not even there. #sprecher:ward #stimmung:nachdenklich
-* [“{rivale} saw the bridge. {rivale} knew.”]
-- Of course {rivale} knew. {rivale} is {rivalin:the most gifted girl|the most gifted boy} I've had up here in thirty years. #sprecher:ward #stimmung:nachdenklich
-But didn't believe it. Someone taught {rivale} very thoroughly not to trust their own judgment. #sprecher:ward #stimmung:bitter
+{rv_Er} plays as if {rv_er} weren't even there. #sprecher:ward #stimmung:nachdenklich
+* [“{rivale} saw the bridge. {rv_Er} knew.”]
+- Of course {rv_er} knew. {rv_Er} is {rivalin:the most gifted girl|the most gifted boy} I've had up here in thirty years. #sprecher:ward #stimmung:nachdenklich
+But {rv_er} didn't believe it. Someone taught {rv_ihn} very thoroughly not to trust {rv_sein} own judgment. #sprecher:ward #stimmung:bitter
 // Hauptweg (11.12.2026): Ward kennt den Berg seit dreißig Jahren; der Pfad aufwärts endet an der Bergstation.
 The path upward only goes to the cable car's top station. What are you waiting for? I'm sixty-four. #sprecher:ward #stimmung:nachdenklich
 I don't run after anyone anymore. #sprecher:ward #stimmung:nachdenklich

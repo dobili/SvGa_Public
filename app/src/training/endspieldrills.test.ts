@@ -5,6 +5,7 @@
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { kpkErgebnis } from "../schach/kpk";
 import { hatOpposition, oppositionszuege } from "../schach/opposition";
 import { quadrat } from "../schach/quadrat";
 import { feldAusName, stellungAusFen } from "../schach/stellung";
@@ -16,6 +17,7 @@ import {
   fenAus,
   oppositionsdrill,
   quadratdrill,
+  regelStimmt,
   schluesseldrill,
   type Drill,
   type Drillart,
@@ -41,6 +43,7 @@ const ENDSPIEL = JSON.parse(
 const FENS = ENDSPIEL.aufgaben.map((a) => a.fen);
 const VIELE = 40;
 const ANTWORTEN = 3;
+const VIELE_GEGEN_DATENBANK = 300;
 
 /** Das Feld des weißen Bauern in einer FEN mit genau einem Bauern. */
 function bauernfeld(fen: string): number {
@@ -200,6 +203,32 @@ describe("Quadratfragen ohne sofortigen Bauernschlag (Prüfrunde 24.12.2026)", (
             if (san.includes("x")) schlaege.push(san);
           }
         expect(schlaege, drill.fen).toEqual([]);
+      }
+    }
+  });
+
+  it("Quadratübungen: Die Endspieldatenbank gibt der Regel recht (kein helfender weißer König)", () => {
+    // Fund der Prüfrunde vom 24.12.2026 (S2): In 51 von 1500 Fragen gewann Weiß trotz „holt ein“,
+    // in 72 von 1500 Zugfragen verlor der als richtig gewertete Zug.
+    const hilft = stellungAusFen("7K/8/k7/8/3P4/8/8/8 w - - 0 1");
+    if (!hilft.ok) throw new Error(hilft.fehler);
+    expect(regelStimmt(hilft.wert, true)).toBe(false);
+    const zufall = saat(29);
+    const urteil = (fen: string) => {
+      const s = stellungAusFen(fen);
+      return s.ok ? kpkErgebnis(s.wert.brett, s.wert.amZug) : null;
+    };
+    for (let i = 0; i < VIELE_GEGEN_DATENBANK; i++) {
+      const frage = quadratdrill(zufall);
+      const zugfrage = quadratzugdrill(zufall);
+      expect(frage && zugfrage).not.toBeNull();
+      if (!frage || !zugfrage) continue;
+      expect(urteil(frage.fen), frage.fen).toBe(frage.richtig === "ja" ? "remis" : "gewinn");
+      for (const option of zugfrage.optionen) {
+        const danach = fenNachZuegen(zugfrage.fen, [option]);
+        expect(danach && urteil(danach), `${zugfrage.fen} ${option}`).toBe(
+          option === zugfrage.richtig ? "remis" : "gewinn",
+        );
       }
     }
   });

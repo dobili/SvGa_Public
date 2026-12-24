@@ -75,6 +75,29 @@ function distanzZeilen(lage: Turmlage): string[] {
   ];
 }
 
+/** Die Linien g und h (der Ecke gegenüber dem a-Bauern) und a und b (gegenüber dem h-Bauern). */
+const WARTELINIEN_A_BAUER = "g/h";
+const WARTELINIEN_H_BAUER = "a/b";
+/** Die vorletzte Reihe vor der Umwandlung: die 7. für einen weißen, die 2. für einen schwarzen Bauern. */
+const WARTEREIHE: Readonly<Record<Color, string>> = { white: "7", black: "2" };
+
+/**
+ * Die Felder, auf denen der verteidigende König gegen einen Randbauern wartet.
+ *
+ * Regel: Kapitel 9, Vancura-Stellung (Abb. 9.15): Gegen den a-Bauern steht der König auf g7 oder
+ * h7, der fernen Ecke vor der Umwandlungsreihe. Gegen einen schwarzen Bauern ist das gespiegelt:
+ * g2 oder h2 (beim h-Bauern a2 oder b2); bis zur Prüfrunde vom 24.12.2026 nannte der Text immer
+ * die 7. Reihe. Beispiel: 8/8/8/8/p7/r7/2k3K1/5R2 b (schwarzer Bauer a4) → „g2/h2“.
+ */
+function wartefelder(lage: Turmlage): string {
+  const linien = squareFile(lage.bauer) === 0 ? WARTELINIEN_A_BAUER : WARTELINIEN_H_BAUER;
+  const reihe = WARTEREIHE[lage.angreifer];
+  return linien
+    .split("/")
+    .map((linie) => linie + reihe)
+    .join("/");
+}
+
 /** Zeilen zu kurzer und langer Seite. */
 function seitenZeilen(lage: Turmlage): string[] {
   const { seiten } = lage;
@@ -82,7 +105,9 @@ function seitenZeilen(lage: Turmlage): string[] {
     return [t("turmbegriffe.seiten.nurEinTurm")];
   }
   if (seiten.links === 0 || seiten.rechts === 0) {
-    return [t("turmbegriffe.seiten.rand", { bauer: feldname(lage.bauer) })];
+    return [
+      t("turmbegriffe.seiten.rand", { bauer: feldname(lage.bauer), felder: wartefelder(lage) }),
+    ];
   }
   const linie = squareFile(lage.bauer);
   const kurz =

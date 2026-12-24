@@ -23,6 +23,7 @@ EXTERNAL schreibeTagebuch(name)
 
 VAR held = "Du"
 VAR epilogGesehen = false
+VAR stunde = 12
 VAR kellerclubBetreten = false
 VAR kellerclubBegonnen = false
 VAR kellerclubFertig = false
@@ -57,6 +58,8 @@ Von unten kommt warme Luft und das Klacken von Figuren. #sprecher:erzaehler
 }
 
 === lin_beginn ===
+// Prüfrunde 24.12.2026: Die Kinder sind von 8 bis 21 Uhr da; nachts beginnt hier noch nichts.
+{stunde >= 21 or stunde < 8: -> lin_nachts}
 ~ kellerclubBegonnen = true
 Ein niedriger Keller mit gekalkten Wänden. In der Ecke brummt ein Heizlüfter und riecht nach warmem Staub. #sprecher:erzaehler
 An vier runden Tischen sitzen Kinder vor ihren Brettern. Keine Uhr, kein Bildschirm, nur das Klacken der Figuren. #sprecher:erzaehler
@@ -64,6 +67,12 @@ Du bist gekommen. Theo hat behauptet, du kommst. Er hat es ausgerechnet. #sprech
 Eigentlich sind es acht. Zwei haben heute Schnupfen. #sprecher:lin #stimmung:laechelt
 Hier gibt es nur eine Regel für Gäste: Erst wirst du hereingelegt. Die Kinder lieben Fallen. #sprecher:lin #stimmung:laechelt
 Theo hat drei vorbereitet. Er sitzt vorn links. #sprecher:lin #stimmung:neutral
+-> END
+
+=== lin_nachts ===
+Ein niedriger Keller mit gekalkten Wänden. An den runden Tischen stehen die Stühle leer, in der Ecke brummt ein Heizlüfter. #sprecher:erzaehler
+Du bist gekommen. Theo hat behauptet, du kommst. Die Uhrzeit hat er nicht ausgerechnet. #sprecher:lin #stimmung:laechelt
+Die Kinder schlafen längst. Komm am Tag wieder, dann sind alle Tische besetzt. #sprecher:lin #stimmung:laechelt
 -> END
 
 === lin_fallen_wieder ===

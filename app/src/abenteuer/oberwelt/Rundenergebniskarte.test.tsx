@@ -58,7 +58,7 @@ describe("Ergebniskarte der Aufgabenrunde", () => {
     const html = zeichne({ versuch: 3 });
     expect(html).toContain("Zum Bestehen brauchst du 2,5.");
     expect(html).toContain("abenteuer-runde-notausgang");
-    expect(html).toContain("In der nächsten Runde genügt die Hälfte der Punkte.");
+    expect(html).toContain("Ab jetzt genügt die Hälfte der Punkte.");
     expect(html).toContain(">Noch eine Runde<");
   });
 

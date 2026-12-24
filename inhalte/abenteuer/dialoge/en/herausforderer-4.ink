@@ -78,6 +78,7 @@ VAR remisHerausfordererSimon = 0
 VAR getroffenBotLuca = false
 VAR spieltBotLuca = false
 VAR ausgangHerausfordererLuca = ""
+VAR zuegeHerausfordererLuca = 0
 VAR siegeHerausfordererLuca = 0
 VAR partienHerausfordererLuca = 0
 VAR remisHerausfordererLuca = 0
@@ -778,7 +779,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - siegeHerausfordererLuca == 2:
         Lost after the theory again. I'm studying the wrong end. #sprecher:botLuca #stimmung:ueberrascht
     - else:
-        After move fifteen my theory ran out. And then my plan. #sprecher:botLuca #stimmung:ueberrascht
+        {zuegeHerausfordererLuca > 0 and zuegeHerausfordererLuca < 16:My theory went up to move fifteen. We didn't even get that far.|After move fifteen my theory ran out. And then my plan.} #sprecher:botLuca #stimmung:ueberrascht
     }
 - ausgangHerausfordererLuca == "niederlage":
     {

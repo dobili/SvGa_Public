@@ -42,6 +42,7 @@ from pipeline.trainer.schwierigkeit import (
     stufe_von_messung,
     stufe_von_wertung,
 )
+from pipeline.trainer.taktik_linien import weitere_linien
 from pipeline.trainer.uebungen import GLEICHWERTIG_BIS, lies_uebungen, zuege_genau
 
 SCHEMA = "trainer-taktik.schema.json"
@@ -179,11 +180,14 @@ def _pruefe_buchaufgabe(
 def _aufgabe(
     brett: chess.Board, loesung: list[str], akzeptiert: list[str], motiv, bild, ziel, herkunft, messung
 ) -> dict:
+    # Gleich gute spätere Züge (taktik_linien.py); das Feld steht nur da, wenn es Linien gibt.
+    weitere = weitere_linien(herkunft.get("abbildung"), brett, loesung)
     return {
         "fen": brett.fen(),
         "amZug": "w" if brett.turn else "b",
         "loesung": loesung,
         "akzeptiert": akzeptiert,
+        **({"weitereLinien": weitere} if weitere else {}),
         "motiv": motiv,
         "mattbild": bild,
         "schluesselfeld": chess.square_name(brett.parse_san(loesung[0]).from_square),

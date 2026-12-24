@@ -25,6 +25,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
 VAR tabletNachtGesehen = false
+VAR aussageGesehen = false
 VAR held = "Du"
 VAR glasbrueckeGesehen = false
 VAR buchseiten = 0
@@ -195,7 +196,10 @@ A button glints on the floor: “ZERO – Play like the future.” #sprecher:erz
 }
 In the middle of the bridge something lies on the glass. Small, skin-colored, like a pebble: an earbud. #sprecher:erzaehler
 It's heavier than it should be. On one side there's a tiny hole, and something metallic gleams inside. #sprecher:erzaehler
-{tabletNachtGesehen:
+{
+- aussageGesehen:
+    Since Nova's testimony you know what this is. This one isn't talking to anyone anymore. #sprecher:erzaehler
+- tabletNachtGesehen:
     Somebody lost it, you think. #sprecher:erzaehler
 - else:
     Somebody lost it. #sprecher:juno #stimmung:nachdenklich
@@ -287,12 +291,19 @@ White already has the queen out, and the chat is voting on my move. #sprecher:ki
 - else:
     Well played! The chat was on my side today. #sprecher:kiki #stimmung:froh
 }
-The chat cheers. Then the picture on the laptop freezes. #sprecher:erzaehler
-On the radio mast next to the bridge a red light blinks: “Test Field Signal.” #sprecher:erzaehler
-It's like this every time they run tests. Perfect Move sponsors me. #sprecher:kiki #stimmung:still
-I'd rather not ask what they're testing. #sprecher:kiki #stimmung:still
-{(not abschiedGesehen and not ambroseSchweigt()):
-    A mast that blinks when pictures drop out. Remember it. #sprecher:ambrose #stimmung:nachdenklich
+// Nach Novas Aussage (Prüfrunde 24.12.2026): keine Tests mehr, kein Geld von Perfect Move.
+{aussageGesehen:
+    The chat cheers, and the picture on the laptop just keeps running. #sprecher:erzaehler
+    It used to freeze right here. Not once since Nova talked. #sprecher:kiki #stimmung:froh
+    I switched sponsors, too. It's cookies now. #sprecher:kiki #stimmung:lacht
+- else:
+    The chat cheers. Then the picture on the laptop freezes. #sprecher:erzaehler
+    On the radio mast next to the bridge a red light blinks: “Test Field Signal.” #sprecher:erzaehler
+    It's like this every time they run tests. Perfect Move sponsors me. #sprecher:kiki #stimmung:still
+    I'd rather not ask what they're testing. #sprecher:kiki #stimmung:still
+    {(not abschiedGesehen and not ambroseSchweigt()):
+        A mast that blinks when pictures drop out. Remember it. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 Here, a photo of the ring light, signed. The chat liked you. #sprecher:kiki #stimmung:froh
 ~ gibFund("fotoLive")

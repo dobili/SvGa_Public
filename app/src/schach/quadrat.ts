@@ -21,6 +21,7 @@ import { makeFen } from "chessops/fen";
 import { parseSan } from "chessops/san";
 import type { Color, Square } from "chessops/types";
 import { squareFile, squareRank } from "chessops/util";
+import { angreifer } from "./angreifer";
 import { eigeneReihe, feldAusEigener } from "./bauernprofil";
 import { bauernschwaechen } from "./bauernschwaechen";
 import { koenigsabstand } from "./koenigsweg";
@@ -60,6 +61,8 @@ export interface Quadrat extends Quadratrahmen {
   readonly koenigGegner: Square | null;
   /** Holt der gegnerische König den Bauern ein? null ohne gegnerischen König. */
   readonly haeltAuf: boolean | null;
+  /** Kann der gegnerische König den ungedeckten Bauern mit seinem Zug sofort schlagen? */
+  readonly schlaegtSofort: boolean;
   readonly doppelschritt: boolean;
   readonly bauerAmZug: boolean;
   readonly vorbehalte: readonly Vorbehalt[];
@@ -167,6 +170,36 @@ function rahmen(
 }
 
 /**
+ * Kann der gegnerische König den Bauern mit seinem nächsten Zug schlagen?
+ *
+ * Warum: Regel: Kapitel 8, Regel des Quadrats: „Kann der gegnerische König es betreten, wenn er
+ * am Zug ist, holt er den Bauern ein.“ Steht der Bauer noch auf dem Ausgangsfeld, beginnt das
+ * gezeichnete Quadrat eine Reihe weiter; ein König direkt neben oder hinter dem Bauern liegt dann
+ * außerhalb, schlägt den Bauern aber einfach (Fund der Prüfrunde vom 24.12.2026).
+ * Eingaben: Stellung, Feld und Farbe des Bauern. Ausgabe: true, wenn der gegnerische König am
+ * Zug ist, neben dem Bauern steht und keine eigene Figur den Bauern deckt.
+ * Beispiel: 8/8/8/8/1K6/8/5P2/6k1 b: Kxf2, der König b4 deckt den Bauern nicht.
+ * Sonderfälle: Ist die Bauernseite am Zug, zieht der Bauer zuerst weg: false.
+ */
+function koenigSchlaegtSofort(stellung: Stellung, bauer: Square, farbe: Color): boolean {
+  const koenig = stellung.brett.kingOf(gegner(farbe));
+  if (koenig === undefined || stellung.amZug === farbe) return false;
+  if (koenigsabstand(koenig, bauer) > BETRETEN) return false;
+  return angreifer(stellung.brett, bauer, farbe, false).length === 0;
+}
+
+/** Urteil der Regel: Der König schlägt sofort oder kann das gemessene Quadrat betreten. */
+function koenigHolt(
+  gemessen: Quadratrahmen,
+  koenigGegner: Square | null,
+  schlaegtSofort: boolean,
+): boolean | null {
+  if (koenigGegner === null) return null;
+  if (schlaegtSofort) return true;
+  return gemessen.felder.some((feld) => koenigsabstand(feld, koenigGegner) <= BETRETEN);
+}
+
+/**
  * Zeichnet das Quadrat eines Bauern und prüft, ob der gegnerische König es betreten kann.
  *
  * Warum: Regel 6, „Rechne bis zur Umwandlung“, in der schnellen Form des Buches. Gezeichnet wird
@@ -179,7 +212,9 @@ function rahmen(
  * Abb. 8.63 (Bauer a2, Weiß am Zug): Doppelschritt, Quadrat a3–f8, nach 1. a4 nur a4–e8.
  * Sonderfälle: Zur Seite des Königs hin; steht er auf der Bauernlinie, nach der Seite mit Platz.
  * Begleitet der eigene König den Bauern oder schützt ihn ein verbundener Freibauer, steht die
- * Ausnahme in `ausnahme` (Abb. 8.19: begleitet; Abb. 8.50: verbunden).
+ * Ausnahme in `ausnahme` (Abb. 8.19: begleitet; Abb. 8.50: verbunden). Kann der gegnerische König
+ * am Zug den ungedeckten Bauern schlagen, holt er ihn ein, auch wenn er wegen des Doppelschritts
+ * außerhalb des gezeichneten Quadrats steht (8/8/8/8/1K6/8/5P2/6k1 b: Kxf2).
  */
 export function quadrat(stellung: Stellung, bauer: Square): Quadrat {
   const farbe = stellung.brett.get(bauer)?.color ?? "white";
@@ -189,11 +224,8 @@ export function quadrat(stellung: Stellung, bauer: Square): Quadrat {
   const startreihe = eigeneReihe(bauer, farbe) + (doppelschritt ? 1 : 0);
   const gezeichnet = rahmen(bauer, farbe, startreihe, koenigGegner);
   const nachZug = bauerAmZug ? rahmen(bauer, farbe, startreihe + 1, koenigGegner) : null;
-  const gemessen = nachZug ?? gezeichnet;
-  const haeltAuf =
-    koenigGegner === null
-      ? null
-      : gemessen.felder.some((feld) => koenigsabstand(feld, koenigGegner) <= BETRETEN);
+  const schlaegtSofort = koenigSchlaegtSofort(stellung, bauer, farbe);
+  const haeltAuf = koenigHolt(nachZug ?? gezeichnet, koenigGegner, schlaegtSofort);
   const partner = verbundenerFreibauer(stellung, bauer, farbe);
   const ausnahme = koenigBegleitet(stellung, bauer, farbe)
     ? "begleitet"
@@ -208,6 +240,7 @@ export function quadrat(stellung: Stellung, bauer: Square): Quadrat {
     nachZug,
     koenigGegner,
     haeltAuf,
+    schlaegtSofort,
     doppelschritt,
     bauerAmZug,
     vorbehalte: vorbehalte(stellung, bauer, farbe, gezeichnet.felder),

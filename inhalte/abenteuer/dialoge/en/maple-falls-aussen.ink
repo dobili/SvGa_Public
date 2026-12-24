@@ -62,6 +62,7 @@ VAR springerLilyBestanden = false
 VAR nadelMapleFalls = 0
 VAR held = "Du"
 VAR callowayGetroffen = false
+VAR callowayLernt = false
 VAR endeAkt1Gesehen = false
 VAR nadelIronwood = 0
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
@@ -344,6 +345,7 @@ Over at the bus stop, someone waves to you. #sprecher:erzaehler #schwenk:mfBusha
 {saeckeBriefe and not briefCallowayZugestellt: -> calloway_brief}
 {not amplatz: -> calloway_unterwegs}
 {
+- callowayLernt: -> calloway_lernt
 - nadelIronwood > 0: -> calloway_d
 - endeAkt1Gesehen: -> calloway_c
 - nadelMapleFalls > 0: -> calloway_b
@@ -437,7 +439,13 @@ She says “played.” Not “plays” anymore. #sprecher:erzaehler #pause
 
 // Stufe D (nach Akt 2): ein kleiner Tisch zwischen den Stühlen, darauf ein Schachbrett. Sie lernt
 // es von Owen. Endet warm.
+=== calloway_lernt ===
+// Danach wechselnde Sätze statt derselben Szene (Prüfrunde 24.12.2026).
+{~Owen says the queen stays home at first. If you ask me, she's been sitting indoors long enough.|Yesterday I sacrificed a rook. By accident, but the boy was amazed.|I lose every afternoon. I haven't had this much fun in a long time.} #sprecher:calloway #stimmung:laechelt
+-> END
+
 === calloway_d ===
+~ callowayLernt = true
 Between the two chairs stands a small table with a chessboard on it. Owen, the boy from across the street, is explaining. #sprecher:erzaehler
 Mrs. Calloway frowns. #sprecher:erzaehler #schwenk:calloway
 The knight, the boy says, always jumps onto the other color. Is that true? #sprecher:calloway #stimmung:nachdenklich #brett:springerfarbe

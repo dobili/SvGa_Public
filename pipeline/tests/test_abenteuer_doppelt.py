@@ -21,7 +21,7 @@ GEPRUEFT = HAUPTORDNER / "pipeline" / "abenteuer" / "doppelt-geprueft.cjs"
 INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
 # Obergrenzen der gemeldeten Funde: dürfen nur sinken (Ziel 0).
 OFFEN_HOECHSTENS = 1
-FERN_HOECHSTENS = 26
+FERN_HOECHSTENS = 20
 SEKUNDEN = 1200
 # Startwert 2 kommt bis nach dem Epilog.
 STARTWERT = "2"

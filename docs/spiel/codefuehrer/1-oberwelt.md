@@ -177,7 +177,9 @@ Lagerfeuer, Kamine und Öfen flackern (`feuerloop.ts`, Wunsch des Autors 23.12.2
 aus der Liste `FEUER` liegt im Paket ein Streifen `feuer/<Name>.png` mit sechs Bildern in der Größe
 des Möbelbilds; das Möbel tauscht sie reihum, Lage, Tiefe und Kollision bleiben. Ohne Streifen und
 bei „Bewegung reduzieren“ bleibt das Standbild. Der Lichtschein offener Feuer schwankt abends leicht
-(`lampenschein.ts`).
+(`lampenschein.ts`). Nachts liegen die Flammenpixel in voller Helligkeit über dem Schleier; was vor dem
+Feuer steht, wird ausgeschnitten und verdeckt es weiter (`feuerglut.ts`, dort steht je Möbel der
+Bereich der Flamme).
 
 ## Fenster über der Welt
 

@@ -34,6 +34,34 @@
       } catch (fehler) {
         console.warn("Schriftgröße nicht lesbar:", fehler);
       }
+      // Startet die App nicht, weil eine ihrer Dateien nicht ankam, einmal selbst neu laden. Warum
+      // (24.12.2026): Unter Last bricht Chromium beim Neuladen selten eine Datei ab, die der Service
+      // Worker schon hat; dann blieb die Seite 25 Sekunden leer, ein zweites Laden half immer.
+      // Scheitert es gleich wieder (etwa ohne Netz), steht sofort der Hinweis unten: keine Schleife.
+      // Den Merker löscht main.tsx, sobald die App steht.
+      var startGescheitert = false;
+      window.addEventListener(
+        "error",
+        function (ereignis) {
+          var element = ereignis.target;
+          if (!element || element.tagName !== "SCRIPT" || element.type !== "module") return;
+          var SPERRE_MS = 30000;
+          try {
+            var zuletzt = Number(sessionStorage.getItem("svga.startversuch"));
+            if (!(Date.now() - zuletzt < SPERRE_MS)) {
+              sessionStorage.setItem("svga.startversuch", String(Date.now()));
+              console.warn("Startskript nicht geladen, die App lädt sich einmal neu");
+              location.reload();
+              return;
+            }
+          } catch (fehler) {
+            console.warn("Startversuch nicht merkbar:", fehler);
+          }
+          startGescheitert = true;
+          if (window.zeigeStartproblem) window.zeigeStartproblem("haengt");
+        },
+        true,
+      );
     </script>
     <style>
       .startproblem {
@@ -92,6 +120,7 @@
         location.reload();
       });
       if (geraetZuAlt()) zeigeStartproblem("zu-alt");
+      else if (startGescheitert) zeigeStartproblem("haengt");
       else
         setTimeout(function () {
           var wurzel = document.getElementById("wurzel");

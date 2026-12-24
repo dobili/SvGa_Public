@@ -76,6 +76,19 @@ export function hatNachtszene(
 }
 
 /**
+ * Wartet die Figur noch unsichtbar auf ihren Auftritt? Dann hält ihre Nachtszene nur sie selbst, nicht
+ * die Person an ihren anderen Plätzen: Nova stand um drei Uhr in der Akademie, weil novaServer in der
+ * Tür des Serverraums wartete (S2, 23.12.2026).
+ */
+function wartetNoch(
+  figur: Pick<Ortsfigur, "auftritt">,
+  variablen: Readonly<Record<string, unknown>>,
+): boolean {
+  const wartet = figur.auftritt?.wartet;
+  return wartet !== undefined && erfuellt(wartet, variablen);
+}
+
+/**
  * Wer zur Stunde nachts zu Hause ist. Eingaben: Kennung und Figuren des Orts, Zuordnung zu Personen,
  * Objektnamen der Ziele, Dialogvariablen, Abläufe, Stunde.
  * Beispiel: Cedar Creek, 23 Uhr, kein Schritt zeigt auf Dex → `fehlt` enthält „dex“ (sein Heimatort
@@ -99,13 +112,13 @@ export function nachtsheim(
   const da = ort.figuren.filter((f) => f.wenn === undefined || erfuellt(f.wenn, variablen));
   const wach = new Set(
     da
-      .filter((f) => hatNachtszene(f, variablen))
+      .filter((f) => hatNachtszene(f, variablen) && !wartetNoch(f, variablen))
       .map((f) => zuordnung.get(nameVon(f)) ?? nameVon(f)),
   );
   for (const f of da) {
     const name = nameVon(f);
     const person = zuordnung.get(name);
-    if (wach.has(person ?? name)) continue;
+    if (wach.has(person ?? name) || hatNachtszene(f, variablen)) continue;
     const ablauf = person === undefined ? undefined : ablaeufe.figuren[person];
     const ruhtSie = name !== GEIST && geschichteRuht(ort, variablen, stunde, ablauf?.kind === true);
     if (!ruhtSie) {

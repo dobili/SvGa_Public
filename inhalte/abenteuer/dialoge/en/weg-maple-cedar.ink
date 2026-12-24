@@ -25,6 +25,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+VAR stunde = 12
 VAR begleiter = ""
 VAR endeAkt1Gesehen = false
 VAR ankunftRivertonGesehen = false
@@ -53,6 +54,8 @@ VAR nadelMapleFalls = 0
 VAR nadelCedarCreek = 0
 VAR wegMapleCedarFinchFallenBestanden = false
 VAR odetteGetroffen = false
+VAR endeAkt3Gesehen = false
+VAR odetteAmSee = false
 VAR flohmarktKarteErhalten = false
 VAR seite00Gefunden = false
 VAR finchBauerAGefunden = false
@@ -328,6 +331,12 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
     A note is wedged behind the windshield: “Flea market on the weekend.” #sprecher:erzaehler
     -> END
 }
+// Nach Akt 1 bleibt Odette, bis die Karte vergeben ist. Wer sie nie getroffen hat, trifft sie ab Akt 4 am
+// Seeufer (orte.json, beide Bedingungen schließen sich aus; S2, 23.12.2026).
+{endeAkt1Gesehen and (flohmarktKarteErhalten or odetteAmSee or (endeAkt3Gesehen and not odetteGetroffen)):
+    Lamps and boxes still stand on the tables. {odetteGetroffen:Odette isn't here right now.|No one is here.} #sprecher:erzaehler
+    -> END
+}
 {flohmarktKarteErhalten: -> flohmarkt_spaeter}
 {wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
 {odetteGetroffen: -> flohmarkt_angebot}
@@ -346,7 +355,7 @@ I've got three of them, each one meaner than the last. #sprecher:odette #stimmun
     ~ beginneAufgaben("wegMapleCedar.finchFallen")
     -> END
 * [Not now]
-    I'm here all weekend. The traps aren't going anywhere. #sprecher:odette #stimmung:laechelt
+    I'll be here for a while. The traps aren't going anywhere. #sprecher:odette #stimmung:laechelt
     -> END
 
 === flohmarkt_karte ===
@@ -587,7 +596,7 @@ The ferrymen played on the stone while they waited. With pebbles – light ones 
 
 === faehrstein_spaeter ===
 The stone with the carved board. You feel the lines more than you see them. #sprecher:erzaehler
-{nadelCedarCreek == 0: Nothing again. The fish know when I'm coming. #sprecher:silas #stimmung:laechelt}
+{nadelCedarCreek == 0 and stunde >= 6 and stunde < 22: Nothing again. The fish know when I'm coming. #sprecher:silas #stimmung:laechelt}
 -> END
 
 // ---------------------------------------------------------------- Tessa, die Joggerin
@@ -636,7 +645,7 @@ A newspaper clipping hangs at the apple stand. Maybe Ada knows more. #sprecher:e
 === flohmarkt_rueckmeldung ===
 {wegMapleCedarFinchFallenBestanden: -> ereignis_flohmarkt}
 One of them got you. It just looks like stalemate. #sprecher:odette #stimmung:lacht
-Come back if you want to see them again. I'm here all weekend. #sprecher:odette #stimmung:laechelt
+Come back if you want to see them again. I'll be here for a while. #sprecher:odette #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt ada zu manchen Stunden

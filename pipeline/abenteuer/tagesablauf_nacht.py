@@ -10,7 +10,8 @@ Regeln (Hauptchat, 23.12.2026), eingeführt Ort für Ort (``NEUE_NACHT``):
   Spielmenü, auf einer Bank oder im Bett geht sofort).
 - Nachtmenschen tragen ``nachtmensch`` mit Grund; sie schlafen drei Stunden, auch morgens, oder mit
   ``ohne_schlaf`` gar nicht.
-- In jeder Stadt ist zu jeder Stunde mindestens eine benannte Figur zu treffen (Wege ausgenommen).
+- In jeder Stadt ist zu jeder Stunde mindestens eine benannte Figur zu treffen (Wege und
+  ``NACHTS_LEER`` ausgenommen).
 
 Wer Ziel eines offenen Schritts ist, bleibt da (Regel 1, regeln/tagesablauf.ts); das prüft pfeilziel.cjs.
 Abhängigkeiten: tagesablauf_entwurf.py (Stunden).
@@ -23,6 +24,18 @@ NEUE_NACHT = frozenset(
     {
         *("mapleFalls", "cedarCreek", "wegMapleCedar", "wegCedarRiverton"),
         *("riverton", "wegRivertonIronwood", "ironwood", "lockport"),
+        *("wegIronwoodSilicon", "siliconBay", "pelikaninsel", "wegSiliconDelacroix", "portDelacroix"),
+        *("wegDelacroixDesert", "desertSprings", "wegDesertSummit", "hochebene", "summitCity"),
+        *("wegSummitCrossroads", "crossroads", "jahrmarkt", "wegCrossroadsPinewood", "pinewoodCamp"),
+        *("wegPinewoodGhost", "ghostTown", "goldmine", "wegGhostCapital", "capitalArena"),
+        *("steinbruch", "sternwarte", "bayou", "kuerbishof"),
+    }
+)
+# Kein Stadtort: Hier darf nachts niemand sein (Lager, Festplatz, Geisterstadt, einzelne Höfe).
+NACHTS_LEER = frozenset(
+    {
+        *("steinbruch", "goldmine", "pelikaninsel", "hochebene", "jahrmarkt", "pinewoodCamp"),
+        *("ghostTown", "bayou", "kuerbishof"),
     }
 )
 SCHLAF_NEU = 6
@@ -32,9 +45,14 @@ GRUENDE = {
     "diner": "Das Diner hat die ganze Nacht offen (Hector).",
     "bus": "Der Bus fährt zu jeder Stunde (Mr. Kettering).",
     "nachtzug": "Wartet am Bahndamm auf den Nachtzug (Schaffner).",
-    "nachtschwaermer": "Bleibt gern lange wach, damit der Ort nicht leer ist (Skater-Jo, Erik, Heinz).",
+    "nachtschwaermer": "Bleibt gern lange wach, damit der Ort nicht leer ist (Skater-Jo, Buck, Mo …).",
     "bahnhof": "Der Zeitungsstand in der Bahnhofshalle hat die ganze Nacht offen (Pops).",
     "nachtschicht": "Das Werk läuft weiter: Pforte, Küche, Hanks Schicht (Nele, Frau Romero, Hank).",
+    "sternwarte": "Beobachtet nachts die Sterne (Lucia, Ngata).",
+    "roboter": "Der Empfangsroboter in der Lobby schläft nie.",
+    "faehre": "Die Fähre fährt auch nachts (Kapitän).",
+    "musiker": "Probt nachts in der Turnhalle (Batiste, der Bläser).",
+    "schlaflos": "Sitzt nachts am Feuer und spielt nach („nicht geschlafen“, Eleanor Ward).",
 }
 # Fassungen, in denen die Geschichte die Person immer festhält; ihr Ablauf gilt dort nie.
 NIE_NACH_UHR = {
@@ -60,7 +78,7 @@ def pruefe_nacht(daten: dict) -> list[str]:
     Blöcke mit ``wenn`` zählen nicht, denn sie gelten nur zeitweise.
     """
     befunde = []
-    da: dict[str, set[int]] = {ort: set() for ort in NEUE_NACHT if not ort.startswith(WEGE)}
+    da: dict[str, set[int]] = {ort: set() for ort in NEUE_NACHT - NACHTS_LEER if not ort.startswith(WEGE)}
     for name, e in sorted(daten.items()):
         if not neu(e) or e.get("kind"):
             continue

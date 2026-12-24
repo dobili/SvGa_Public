@@ -101,6 +101,8 @@ Schau sie dir an. #sprecher:victor #stimmung:nachdenklich
 // falsch“ aus der Story-Bibel (Abschnitt 18.1) steht am Schluss.
 ~ victorFalschGesagt = true
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+// Erst ein Satz, dann das Bild (S2, 23.12.2026): Wer jemanden anspricht, soll nicht ohne Antwort einen Tag verlieren.
+Novas Partien lassen mir keine Ruhe. Sieh sie dir noch mal an. Morgen früh am Brunnen, ja? #sprecher:victor #stimmung:nachdenklich
 Am Morgen holt dich Dash ab: Die Glasbrücke bei Nebel muss man gesehen haben. Unter euch nur Weiß, die Pfeiler ragen heraus. #sprecher:erzaehler #szenenbild:brueckeGlasbrueckeNebel #uhr:10
 Am späten Nachmittag lichtet sich der Nebel. Dash zeigt auf die Akademie und erzählt, wer dort wie lange trainiert. #sprecher:erzaehler #szenenbild:brueckeGlasbrueckeAbend #uhr:17
 {tabletNachtGesehen:Am Abend, im Hotelzimmer. Du sitzt bis Mitternacht auf dem Teppich, Juno am Telefon.|Am Abend, im Hotelzimmer. Juno und du sitzt bis Mitternacht auf dem Teppich.} #sprecher:erzaehler #uhr:abend #szenenbild:hotelzimmerAbend

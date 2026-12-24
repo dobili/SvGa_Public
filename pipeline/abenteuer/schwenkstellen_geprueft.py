@@ -43,6 +43,8 @@ EINZELN: dict[str, str] = {
     "dem Wechsel; die Ankunft selbst läuft als Eingang von Cedar Creek (mittel-4, 25.11.2026).",
     "cedar-creek-aussen:Gegenüber der Bibliothek, auf dem Gehweg, stehen zwei Kinder": "Gemeint sind die "
     "Zwillinge, nicht die Bibliothek; der Held steht höchstens 4 Felder neben ihnen (23.12.2026).",
+    "port-delacroix-turnhalle:Miss Odile legt dein Brett in einen leeren": "Der Held hat sie angesprochen "
+    "und steht vor ihr.",
     "maple-falls-wohnzimmer:Hector hält das Set ins Licht": "Die Kamera steht bei Hector.",
     "maple-falls-wohnzimmer:Die Pommes kommen. Hector bleibt bei euch stehen": "Hector steht am "
     "Tisch des Helden; die Kamera ist dort.",

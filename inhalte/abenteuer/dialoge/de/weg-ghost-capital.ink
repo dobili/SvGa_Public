@@ -26,6 +26,7 @@ VAR weltschachtagBegonnen = false
 VAR weltschachtagErledigt = false
 VAR abeFunkpartie = false
 VAR odetteGetroffen = false
+VAR odetteAmSee = false
 VAR finchKoenigErhalten = false
 VAR finchErledigt = false
 VAR wandererGetroffen = false
@@ -306,6 +307,7 @@ Am Fuß des Leuchtturms steht ein Aufsteller: „20. Juli. Weltschachtag am Seeu
 
 === odette_erstes ===
 ~ odetteGetroffen = true
+~ odetteAmSee = true
 Vor dem Wohnmobil sitzt eine alte Dame in einem Klappstuhl und lacht, als sie dich sieht. #sprecher:erzaehler
 Odette Finch. Mein Wohnmobil heißt Gambit, und ich warte hier auf jemanden, der meine Figuren findet. #sprecher:odette #stimmung:laechelt
 -> odette_hinweis

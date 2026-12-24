@@ -17,6 +17,7 @@ EXTERNAL reise(karte, ausloeser)
 
 // Nur beim ersten Mal erzählt, danach bleiben Juno und Mama ohne Zeile, die den Spieler anhält
 // (Hauptchat, 22.12.2026).
+VAR stunde = 12
 VAR halleBleibenErzaehlt = false
 VAR abeGetroffen = false
 VAR ausgangGhostTownFernpartie = ""
@@ -112,6 +113,13 @@ Der Weg führt zurück zum Leuchtturm und weiter nach Ghost Town. #sprecher:erza
 === halle_betreten ===
 {arenaGesehen:
     Du gehst durch die Glastür in die Halle. #sprecher:erzaehler
+    -> END
+}
+// Nachts vor dem Wechsel, draußen auf der Treppe (orte.json halleTuer, `wenn`): Danach ist es Morgen, der
+// Held geht hinein, und die Halle steht nach der neuen Uhrzeit da (Verifizierer, 24.12.2026: Sie blieb
+// leer, weil sie noch um drei Uhr aufgestellt war). Die Ankunft drinnen ist dann der Eingang der Halle.
+{stunde >= 21 or stunde < 7:
+    Die Türen sind noch zu. Du setzt dich auf die Stufen und wartest, bis jemand von innen aufschließt. #sprecher:erzaehler #uhr:morgen #licht:tag
     -> END
 }
 -> arena_ankunft
@@ -326,7 +334,7 @@ Für dich. Dreizehn Blätter haben gefehlt, und jedes hast du einmal in der Hand
     -> END
 }
 ~ testteamArenaGesehen = true
-Am Limonadenwagen stehen drei, die du kennst. Ohne Westen, ohne Tablets. #sprecher:erzaehler
+Am Pommeswagen stehen drei, die du kennst. Ohne Westen, ohne Tablets. #sprecher:erzaehler
 Dr. Lin hat unsere Protokolle. Zwanzigtausend Partien, alle von uns, keine von ZERO. #sprecher:zoe #stimmung:laechelt
 Sie sagt, das wiegt. #sprecher:imani #stimmung:nachdenklich
 -> END

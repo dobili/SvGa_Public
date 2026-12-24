@@ -1,6 +1,7 @@
 /** Tests für regeln/auftritt.ts: wer beim Neuaufbau einer Karte hereinkommt, hinausgeht oder wartet. */
 import { describe, expect, it } from "vitest";
 import {
+  ankunftsstunde,
   aufstellungsstunde,
   auftrittsplan,
   eingangsfeld,
@@ -168,5 +169,19 @@ describe("aufstellungsstunde (Befund des Autors, 28.11.2026: Coach nach der Part
     expect(aufstellungsstunde(um15, "mapleFalls.park", 19)).toBe(19);
     expect(aufstellungsstunde(null, CLUBRAUM, 19)).toBe(19);
     expect(aufstellungsstunde(vorDemClubkampf, CLUBRAUM, 19)).toBe(19);
+  });
+});
+
+describe("ankunftsstunde", () => {
+  const vorplatz = [{ wenn: "abeGetroffen und nicht ankunftCapitalArenaGesehen", stunde: 7 }];
+
+  it("stellt den Vorplatz der Arena bei der ersten Ankunft nachts nach dem Morgen auf", () => {
+    expect(ankunftsstunde(vorplatz, { abeGetroffen: true }, 3)).toBe(7);
+  });
+
+  it("später und ohne Angabe gilt die Uhr", () => {
+    const gesehen = { abeGetroffen: true, ankunftCapitalArenaGesehen: true };
+    expect(ankunftsstunde(vorplatz, gesehen, 3)).toBe(3);
+    expect(ankunftsstunde(undefined, {}, 22)).toBe(22);
   });
 });

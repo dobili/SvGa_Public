@@ -225,10 +225,11 @@ That's Remy. He helps in the tent every evening. During the day he stands at his
 // Kapitel 37: Das Brett liegt im Geigenkasten; der Held sammelt Bretter mit dem Handkarren.
 ~ brettersammelnBegonnen = true
 // Spieltest Akt 3 (Bündel A): Das Bretter-Sammeln beginnt am Tag nach dem Turnier.
+The woman with the white hair is called Miss Odile. She's a music teacher and has run the club for thirty years. #sprecher:erzaehler
+That's enough for today. There's a camp bed free in the relief tent, next to your mom. Come and see me in the morning. #sprecher:odile #stimmung:nachdenklich
 You spend the night on a camp bed in the relief tent, next to Mom. Outside, the water is draining away. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:brueckeNotzeltNacht
 The next morning the gym is empty except for the folding tables. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
-The woman with the white hair is called Miss Odile. She's a music teacher and has run the club for thirty years. #sprecher:erzaehler
-She lays your board in an empty violin case and closes the lid. #sprecher:erzaehler
+Miss Odile lays your board in an empty violin case and closes the lid. #sprecher:erzaehler
 It's dry in there. Fetch it when you need it, not before. #sprecher:odile #stimmung:nachdenklich
 * [Nod]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 44): kein Handkarren im Bild; er steht draußen.
@@ -423,7 +424,7 @@ One move at each board, then the next table. That's how a simul works: you walk,
 
 // Nach einem Simultan unter zwei Punkten (portDelacroixSimultanVersucht ohne Bestanden).
 === odile_simultan_nochmal ===
-{portDelacroixSimultanPunkte >= 1: Close. A few dollars clink in the tin, but it's not enough for the roof yet.|The children won and they're thrilled. The tin is almost empty.} #sprecher:odile #stimmung:nachdenklich
+{portDelacroixSimultanPunkte >= 1: Close. There are a few dollars in the basket, but it's not enough for the roof yet.|The children won and they're thrilled. The basket is almost empty.} #sprecher:odile #stimmung:nachdenklich
 Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laechelt
 + [Another round]
     -> simultan_runde
@@ -445,7 +446,7 @@ Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laec
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-After the last move, each child puts a dollar in the tin. Remy lost narrowly at the third board, drops his dollar in and stays seated. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
+After the last move, each child puts a dollar in the basket. Remy lost narrowly at the third board, drops his dollar in and stays seated. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
 {batisteGetroffen:I've been watching you, all these days. With the cart, at Batiste's.|I've been watching you, all these days. With the cart.} #sprecher:remy #stimmung:still
 You talk to the board. I don't know why. #sprecher:remy #stimmung:nachdenklich
 But you play alone. #sprecher:remy #stimmung:nachdenklich
@@ -570,11 +571,11 @@ Bishops are important for plans. #sprecher:lou #stimmung:laechelt
 
 === spendenkasse ===
 {angesehenSpendenkasse:
-    The cash box jingles. Someone has added a note: “For new boards.” #sprecher:erzaehler
+    There is more in the basket than before. Someone has added a note: “For new boards.” #sprecher:erzaehler
     -> END
 }
 ~ angesehenSpendenkasse = true
-A tin with a slot: “For the music house.” Inside: coins, a button and a bus ticket. #sprecher:erzaehler
+A basket with a note on it: “For the music house.” Inside: coins, a button and a bus ticket. #sprecher:erzaehler
 -> END
 
 === notenheft ===

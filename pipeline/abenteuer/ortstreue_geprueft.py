@@ -63,6 +63,9 @@ GEPRUEFT: dict[str, str] = {
         "Rückmeldung direkt nach der Partie gegen Sam (14.12.2026): Die Partie beginnt nur am Platz "
         "(sam_partie über den Einstieg sam, amplatz), die Rückmeldung folgt ohne Zeitsprung am selben Brett."
     ),
+    "schwenk:tomas:desert-springs-garage.mira_weil_ich_kann": (
+        "Die Szene gibt es erst nach der Versöhnung; ab da hält ihn fest_wenn bis zur Nadel in der Garage."
+    ),
     "schwenk:hank:ironwood-kantine.hank_partie_danach": (
         "Rückmeldung direkt nach der Partie gegen Hank (14.12.2026): Die Partie beginnt nur am Platz "
         "(hank_partie über den Einstieg hank, amplatz), die Rückmeldung folgt ohne Zeitsprung "
@@ -87,11 +90,6 @@ GEPRUEFT: dict[str, str] = {
     "schwenk:harlan:riverton-pavillon.slick_clubkampf": (
         "Der Schwenk gilt harlanPavillon, dem Zuschauer am Geländer (eigene Figur mit Bedingung, ohne "
         "Tagesablauf), nicht Harlan in der Bahnhofshalle."
-    ),
-    "schwenk:darlene:crossroads-raststaette.eingang": (
-        "Echter Fehler, gemeldet am 23.12.2026: Seit Darlene einen Tagesablauf hat, fehlt sie von 12 bis 13 "
-        "und ab 20 Uhr hinter der Theke; wer dann zum ersten Mal kommt, sieht niemanden Kaffee einschenken. "
-        "Eintrag löschen, sobald sie bis zum ersten Betreten dort bleibt."
     ),
     "schwenk:hector:maple-falls-diner.hector_sets_danach": (
         "Nach Hectors Tischset-Runde (Auftrag F, 5.12.2026): Der Knoten läuft direkt nach "

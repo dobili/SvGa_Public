@@ -26,6 +26,7 @@ EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(laden)
 
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
+VAR stunde = 12
 VAR angesprochen = false
 VAR finaleTischGesehen = false
 VAR novaHandGesehen = false
@@ -326,6 +327,10 @@ An Tisch zwei räumt ein Junge in Weiß seine Figuren ein. Er hält den Kopf gan
 
 === pressetisch ===
 {
+// Nachts sind Dr. Lin und die Reporter weg; Novas Aussage wartet auf sie (`braucht` in orte.json, S2, 23.12.2026).
+- stunde >= 23 or stunde < 7:
+    Auf dem Pressetisch liegen Notizblöcke und Stifte. Um diese Zeit schreibt hier keiner. #sprecher:erzaehler
+    -> END
 - aussageGesehen:
     Am Pressetisch schreiben Reporter. Einer fotografiert die Turniertafel. #sprecher:erzaehler
     -> END
@@ -612,6 +617,7 @@ Aus der Halle kommt ein Gong. Deine Hände zittern nicht mehr. #sprecher:erzaehl
 - else:
     ~ finaleTischGesehen = true
     // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
+    Das Finale ist erst heute Abend. Komm, bis dahin zeig ich dir die Stadt. #sprecher:nova #stimmung:laechelt #gehe:nova>held
     Bis zum Abend zeigt dir Nova die Stadt. In der Lobby des Spielerhotels hängen Kronleuchter und Schachbilder ohne Schrift. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover #uhr:11
     Am Fluss lehnt ihr am Geländer, vor euch eine alte Steinbrücke in der tiefen Sonne. Nova erzählt, wie ihr Vater das Gerät zum ersten Mal mitgebracht hat. #sprecher:erzaehler #szenenbild:brueckeNovaFlussPullover #uhr:18
     Am Abend steht auf der Bühne ein einziger Tisch mit einem Brett aus Holz, unter einem Scheinwerfer. #sprecher:erzaehler #musik:aus #uhr:abend #gehe:held>13,7 #szenenbild:aus

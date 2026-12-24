@@ -12,6 +12,11 @@ _AUFTRITT = (
     " (regeln/auftritt.ts)."
 )
 
+# Odette (23.12.2026): Ihre Bedingungen am Flohmarkt und am See schließen sich aus (odette.test.ts).
+ODETTE = (
+    "Odette bleibt stehen: odetteGetroffen und odetteAmSee ändern zusammen nichts daran, wo sie steht "
+    "(orte.json, app/src/abenteuer/regeln/odette.test.ts)."
+)
 # Zeitsprung am Beginn eines Gesprächs (bild_nach_ansprechen, 23.12.2026).
 KEIN_SPRUNG = "Das Bild zeigt, was der Held gerade sieht; es vergeht keine Zeit."
 EINGANG = (
@@ -25,10 +30,6 @@ GEWOLLT = (
 ALTER_STAND = (
     "Nur für alte Spielstände, die an dieser Stelle vorbei sind (schon im Clubraum, Weihnachten schon "
     "erlebt); sonst läuft das Bild vorher, an der Schultür oder vor Heiligabend."
-)
-GEMELDET = (
-    "Dem Hauptchat gemeldet (23.12.2026): Wer die Figur anspricht, erlebt erst einen Zeitsprung. Der Held "
-    "kennt den Ort schon, die Szene ist verständlich; Vorschlag: erst ein Satz der Figur, dann das Bild."
 )
 
 GEPRUEFT: dict[str, str] = {
@@ -192,16 +193,24 @@ GEPRUEFT: dict[str, str] = {
         "endet mit Szenenbild oder reise, der Wechsel ist auf dieser Karte nie zu sehen "
         "(Nachtzug)"
     ),
+    "unter_den_fuessen_figur:odetteGetroffen:weg-ghost-capital.odette_erstes"
+    "@wegGhostCapital.leuchtturm": ODETTE,
+    "unter_den_fuessen_figur:odetteAmSee:weg-ghost-capital.odette_erstes@wegGhostCapital.leuchtturm": ODETTE,
+    "unter_den_fuessen_figur:odetteGetroffen:weg-maple-cedar.ereignis_flohmarkt@wegMapleCedar.landstrasse": (
+        ODETTE
+    ),
+    "unter_den_fuessen_figur:flohmarktKarteErhalten:weg-maple-cedar.flohmarkt_karte"
+    "@wegMapleCedar.landstrasse": (
+        "In Akt 1 bleibt sie; danach geht sie nach der Übergabe sichtbar durch den nächsten Übergang "
+        "hinaus (regeln/auftritt.ts), weiter zum Seeufer"
+    ),
 }
 
 # Szenenbild und Knoten → Grund (Schlüssel ohne „bild_nach_ansprechen:“).
 BILDER: dict[str, str] = {
     "sammlungWanderer:capital-arena-aussen.wanderer_buch@capitalArena.aussen": KEIN_SPRUNG,
-    "brueckeNovaHotelPullover:capital-arena-halle.finale_angebot@capitalArena.halle": GEMELDET,
     "brueckeBachSteine:cedar-creek-aussen.ende_akt1@cedarCreek.aussen": GEWOLLT,
     "zugWueste:desert-springs-aussen.bahnhof_ende@desertSprings.aussen": EINGANG,
-    "brueckeGarageReifen:desert-springs-garage.mira_weil_ich_kann@desertSprings.garage": GEMELDET,
-    "brueckeGhostMorgen:ghost-town-saloon.victor_aufstellen@ghostTown.saloon": GEMELDET,
     "brueckeDezemberTreppe:ironwood-aussen.dezember_treppe@ironwood.aussen": ALTER_STAND,
     "autofahrtIronwood:ironwood-kantine.mama_ankunft@ironwood.kantine": EINGANG,
     "brueckeKreideSamstag:maple-falls-aussen.lily_samstag@mapleFalls.aussen": GEWOLLT,
@@ -210,11 +219,7 @@ BILDER: dict[str, str] = {
     "brueckePlakateMaple:maple-falls-diner.pacht_abend_angebot@mapleFalls.diner": GEWOLLT,
     "dinerWeg:maple-falls-wohnzimmer.diner_los@mapleFalls.wohnzimmer": GEWOLLT,
     "brueckeNotzeltDecken:port-delacroix-turnhalle.vorwurf_stufen@portDelacroix.aussen": EINGANG,
-    "brueckeNotzeltNacht:port-delacroix-turnhalle.odile_bretter@portDelacroix.musikhaus": GEMELDET,
-    "brueckeNotzeltNacht:port-delacroix-turnhalle.odile_bretter@portDelacroix.turnhalle": GEMELDET,
-    "brueckeGlasbrueckeNebel:silicon-bay-lobby.victor_falsch@siliconBay.aussen": GEMELDET,
     "wolkenmeer:summit-city-bergstation.victor_bergstation@summitCity.bergstation": KEIN_SPRUNG,
-    "brueckeHuetteMorgen:summit-city-huette.ward_laurie@summitCity.huette": GEMELDET,
     "brueckeHuetteMorgen:summit-city-huette.victor_krise@summitCity.huette": GEWOLLT,
 }
 GEPRUEFT |= {f"bild_nach_ansprechen:{stelle}": grund for stelle, grund in BILDER.items()}

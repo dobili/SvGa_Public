@@ -26,6 +26,7 @@ EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(laden)
 
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
+VAR stunde = 12
 VAR angesprochen = false
 VAR finaleTischGesehen = false
 VAR novaHandGesehen = false
@@ -323,6 +324,10 @@ At table two a boy in white is putting away his pieces. He holds his head perfec
 
 === pressetisch ===
 {
+// Nachts sind Dr. Lin und die Reporter weg; Novas Aussage wartet auf sie (`braucht` in orte.json, S2, 23.12.2026).
+- stunde >= 23 or stunde < 7:
+    Notepads and pens lie on the press table. No one is writing here at this hour. #sprecher:erzaehler
+    -> END
 - aussageGesehen:
     Reporters are writing at the press table. One is photographing the tournament board. #sprecher:erzaehler
     -> END
@@ -608,6 +613,7 @@ A gong sounds from the hall. Your hands aren't shaking anymore. #sprecher:erzaeh
     {rivale} is {rivalin:standing|sitting} in the circle of light, waiting. The pockets are still turned out. #sprecher:erzaehler #musik:aus #gehe:held>13,7;victor>16,7
 - else:
     ~ finaleTischGesehen = true
+    The final isn't until tonight. Come on, I'll show you the city until then. #sprecher:nova #stimmung:laechelt #gehe:nova>held
     Until evening Nova shows you the city. In the lobby of the players' hotel hang chandeliers and chess pictures without writing. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover #uhr:11
     By the river you lean on the railing, an old stone bridge before you in the low sun. Nova tells you how her father brought the device home for the first time. #sprecher:erzaehler #szenenbild:brueckeNovaFlussPullover #uhr:18
     In the evening a single table with a wooden board stands on the stage, under a spotlight. #sprecher:erzaehler #musik:aus #uhr:abend #gehe:held>13,7 #szenenbild:aus

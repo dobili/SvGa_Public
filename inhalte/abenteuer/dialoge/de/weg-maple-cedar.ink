@@ -25,6 +25,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+VAR stunde = 12
 VAR begleiter = ""
 VAR endeAkt1Gesehen = false
 VAR ankunftRivertonGesehen = false
@@ -53,6 +54,8 @@ VAR nadelMapleFalls = 0
 VAR nadelCedarCreek = 0
 VAR wegMapleCedarFinchFallenBestanden = false
 VAR odetteGetroffen = false
+VAR endeAkt3Gesehen = false
+VAR odetteAmSee = false
 VAR flohmarktKarteErhalten = false
 VAR seite00Gefunden = false
 VAR finchBauerAGefunden = false
@@ -331,6 +334,12 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
     Hinter der Windschutzscheibe klemmt ein Zettel: „Flohmarkt am Wochenende.“ #sprecher:erzaehler
     -> END
 }
+// Nach Akt 1 bleibt Odette, bis die Karte vergeben ist. Wer sie nie getroffen hat, trifft sie ab Akt 4 am
+// Seeufer (orte.json, beide Bedingungen schließen sich aus; S2, 23.12.2026).
+{endeAkt1Gesehen and (flohmarktKarteErhalten or odetteAmSee or (endeAkt3Gesehen and not odetteGetroffen)):
+    Auf den Tischen stehen noch Lampen und Kisten. {odetteGetroffen:Odette ist gerade nicht da.|Es ist niemand da.} #sprecher:erzaehler
+    -> END
+}
 {flohmarktKarteErhalten: -> flohmarkt_spaeter}
 {wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
 {odetteGetroffen: -> flohmarkt_angebot}
@@ -349,7 +358,7 @@ Drei Stück hab ich, eine gemeiner als die andere. #sprecher:odette #stimmung:la
     ~ beginneAufgaben("wegMapleCedar.finchFallen")
     -> END
 * [Nicht jetzt]
-    Ich bin das ganze Wochenende hier. Die Fallen laufen nicht weg. #sprecher:odette #stimmung:laechelt
+    Ich bin noch eine Weile hier. Die Fallen laufen nicht weg. #sprecher:odette #stimmung:laechelt
     -> END
 
 === flohmarkt_karte ===
@@ -590,7 +599,7 @@ Die Fährleute haben auf dem Stein gespielt, während sie warteten. Mit Kieseln 
 
 === faehrstein_spaeter ===
 Der Stein mit dem eingeritzten Brett. Man fühlt die Linien eher, als man sie sieht. #sprecher:erzaehler
-{nadelCedarCreek == 0: Wieder nichts. Die Fische wissen, wann ich komme. #sprecher:silas #stimmung:laechelt}
+{nadelCedarCreek == 0 and stunde >= 6 and stunde < 22: Wieder nichts. Die Fische wissen, wann ich komme. #sprecher:silas #stimmung:laechelt}
 -> END
 
 // ---------------------------------------------------------------- Tessa, die Joggerin
@@ -639,7 +648,7 @@ Am Apfelstand hängt ein Zeitungsausschnitt. Vielleicht weiß Ada mehr. #spreche
 === flohmarkt_rueckmeldung ===
 {wegMapleCedarFinchFallenBestanden: -> ereignis_flohmarkt}
 Eine hat dich erwischt. Sieht eben aus wie Patt. #sprecher:odette #stimmung:lacht
-Komm wieder, wenn du sie noch einmal sehen willst. Ich bin das ganze Wochenende hier. #sprecher:odette #stimmung:laechelt
+Komm wieder, wenn du sie noch einmal sehen willst. Ich bin noch eine Weile hier. #sprecher:odette #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt ada zu manchen Stunden

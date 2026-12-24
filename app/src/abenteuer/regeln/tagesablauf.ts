@@ -80,6 +80,8 @@ export interface Ortsfigur {
   readonly nachts_heim?: boolean | string;
   /** Solange das gilt, bleibt die Figur auch nachts für ihre Szene da (regeln/nachtsheim.ts). */
   readonly nachtszene?: boolean | string;
+  /** Auftritt (regeln/auftritt.ts); hier zählt nur, ob die Figur noch unsichtbar wartet. */
+  readonly auftritt?: { readonly wartet?: string };
 }
 
 const STUNDEN_JE_TAG = 24;

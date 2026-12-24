@@ -117,7 +117,7 @@ Kann man da die Fenster aufmachen? #sprecher:juno #stimmung:nachdenklich
 - {rivale} überlegt. Ernsthaft. #sprecher:erzaehler
 Ich habe es nie versucht. #sprecher:victor #stimmung:nachdenklich
 // Eindeutigkeit (11.12.2026): {rivale} hat eingeladen und kennt die Anmeldung; nennt Dr. Lin und zeigt die Akademie.
-Wer beim Turnier mitspielt, meldet sich bei Dr. Lin, in der Akademie. Das Haus mit der Glasfassade, hinter dem Platz. #sprecher:victor #stimmung:neutral
+Wer hier um die Nadel spielt, meldet sich bei Dr. Lin, in der Akademie. Das Haus mit der Glasfassade, hinter dem Platz. #sprecher:victor #stimmung:neutral
 -> END
 
 === glasbruecke ===

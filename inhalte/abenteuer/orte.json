@@ -215,7 +215,7 @@
         },
         {
           "kennung": "mapleFalls.juno",
-          "nachtszene": "nicht junoGetroffen und nicht clubBeigetreten",
+          "nachtszene": "(nicht junoGetroffen und nicht clubBeigetreten) oder (angelnOffen und nicht angelnGesehen)",
           "uhr": true,
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
@@ -1381,7 +1381,7 @@
           "name": "figur.odette.name",
           "sprite": "figuren/odette.png",
           "dialog": "weg-maple-cedar.ereignis_flohmarkt",
-          "wenn": "nadelMapleFalls >= 1 und nicht endeAkt1Gesehen"
+          "wenn": "nadelMapleFalls >= 1 und (nicht endeAkt1Gesehen oder (nicht flohmarktKarteErhalten und nicht odetteAmSee und (odetteGetroffen oder nicht endeAkt3Gesehen)))"
         },
         {
           "kennung": "wegMapleCedar.tessaFluss",
@@ -1524,7 +1524,7 @@
           "art": "dialog",
           "dialog": "weg-maple-cedar.ereignis_flohmarkt",
           "braucht": "odette",
-          "braucht_wenn": "nadelMapleFalls >= 1 und nicht endeAkt1Gesehen"
+          "braucht_wenn": "nadelMapleFalls >= 1 und (nicht endeAkt1Gesehen oder (nicht flohmarktKarteErhalten und nicht odetteAmSee und (odetteGetroffen oder nicht endeAkt3Gesehen)))"
         },
         {
           "name": "seite00",
@@ -3273,7 +3273,9 @@
         {
           "name": "fundGlasfunke",
           "art": "gegenstand",
-          "dialog": "ironwood-museum.fund_glasfunke"
+          "dialog": "ironwood-museum.fund_glasfunke",
+          "braucht": "teague",
+          "braucht_wenn": "nicht glasfunkeGefunden"
         },
         {
           "name": "anleger",
@@ -3392,6 +3394,7 @@
     },
     {
       "kennung": "steinbruch",
+      "nachtszenen": false,
       "name": "ort.steinbruch.name",
       "nummer": 0,
       "staffel": 1,
@@ -3514,6 +3517,7 @@
     },
     {
       "kennung": "sternwarte",
+      "nachtszenen": false,
       "brett": "sternenhimmel",
       "name": "ort.sternwarte.name",
       "nummer": 0,
@@ -3632,6 +3636,7 @@
     },
     {
       "kennung": "goldmine",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -3792,6 +3797,7 @@
     },
     {
       "kennung": "wegIronwoodSilicon",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -3863,14 +3869,16 @@
           "name": "figur.zoe.name",
           "sprite": "figuren/zoe.png",
           "dialog": "weg-ironwood-silicon.testteam_bruecke",
-          "wenn": "einladungGesehen und nicht ankunftSiliconBayGesehen"
+          "wenn": "einladungGesehen und nicht ankunftSiliconBayGesehen",
+          "nachtszene": true
         },
         {
           "kennung": "wegIronwoodSilicon.testteamBenji",
           "name": "figur.benji.name",
           "sprite": "figuren/benji.png",
           "dialog": "weg-ironwood-silicon.testteam_bruecke",
-          "wenn": "einladungGesehen und nicht ankunftSiliconBayGesehen"
+          "wenn": "einladungGesehen und nicht ankunftSiliconBayGesehen",
+          "nachtszene": true
         },
         {
           "kennung": "wegIronwoodSilicon.testteamImani",
@@ -3878,7 +3886,8 @@
           "sprite": "figuren/imani.png",
           "dialog": "weg-ironwood-silicon.testteam_bruecke",
           "wenn": "einladungGesehen und nicht ankunftSiliconBayGesehen",
-          "gegner": "wegIronwoodSilicon.testteam"
+          "gegner": "wegIronwoodSilicon.testteam",
+          "nachtszene": true
         },
         {
           "kennung": "wegIronwoodSilicon.botFrauWagner",
@@ -4067,6 +4076,7 @@
     },
     {
       "kennung": "siliconBay",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -4182,7 +4192,8 @@
           "name": "figur.nova.name",
           "sprite": "figuren/nova.png",
           "dialog": "silicon-bay-serverraum.schummelgeraete_nova",
-          "wenn": "nicht novaVersprechen",
+          "wenn": "nicht novaVersprechen und nicht aussageGesehen",
+          "nachtszene": true,
           "auftritt": {
             "wartet": "nicht ohrempfaengerGefunden",
             "von": "serverraumAusgang"
@@ -4243,14 +4254,16 @@
           "auftritt": {
             "wartet": "nicht notizbuchseiteFotografiert",
             "von": "lobbyAusgang"
-          }
+          },
+          "nachtszene": true
         },
         {
           "kennung": "siliconBay.victor",
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "silicon-bay-lobby.victor",
-          "wenn": "einladungGesehen und nicht endeAkt3Gesehen"
+          "wenn": "einladungGesehen und nicht endeAkt3Gesehen",
+          "nachtszene": "nicht ankunftSiliconBayGesehen"
         },
         {
           "kennung": "siliconBay.empfangsroboter",
@@ -4302,6 +4315,7 @@
           "gegner": "siliconBay.bullyRae",
           "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
+          "nachtszene": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
           "anspricht": "bullyRaeAngesprochen < 2 und nicht bullyRaeGespielt"
         },
         {
@@ -4312,6 +4326,7 @@
           "gegner": "siliconBay.bullyMika",
           "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
+          "nachtszene": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
           "anspricht": "nicht bullyMikaBesiegt und bullyMikaAngesprochen < 3 und nadelSiliconBay >= 0"
         },
         {
@@ -4322,6 +4337,7 @@
           "gegner": "siliconBay.bullyBrick",
           "uhr": true,
           "wenn": "ankunftSiliconBayGesehen",
+          "nachtszene": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
           "anspricht": "nicht bullyBrickBesiegt und bullyBrickAngesprochen < 3 und nadelSiliconBay >= 0"
         }
       ],
@@ -4666,6 +4682,7 @@
     },
     {
       "kennung": "pelikaninsel",
+      "nachtszenen": false,
       "brett": "treibholz",
       "name": "ort.pelikaninsel.name",
       "nummer": 0,
@@ -4742,7 +4759,9 @@
           "name": "leuchtfeuer",
           "karte": "pelikaninsel.dorf",
           "art": "dialog",
-          "dialog": "pelikaninsel.leuchtfeuer"
+          "dialog": "pelikaninsel.leuchtfeuer",
+          "braucht": "delphine",
+          "braucht_wenn": "nicht leuchtfeuerAuftrag"
         },
         {
           "name": "netze",
@@ -4790,6 +4809,7 @@
     },
     {
       "kennung": "wegSiliconDelacroix",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -4995,6 +5015,7 @@
     },
     {
       "kennung": "portDelacroix",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -5013,6 +5034,12 @@
       "karten": [
         {
           "kennung": "portDelacroix.aussen",
+          "aufstellung": [
+            {
+              "wenn": "tiefpunktGesehen und nicht vorwurfStufenGesehen",
+              "stunde": 19
+            }
+          ],
           "datei": "karten/port-delacroix-aussen.json",
           "name": "ort.portDelacroix.aussen",
           "innen": false,
@@ -5143,14 +5170,16 @@
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
           "dialog": "port-delacroix-turnhalle.vorwurf_stufen",
-          "wenn": "tiefpunktGesehen und nicht vorwurfStufenGesehen"
+          "wenn": "tiefpunktGesehen und nicht vorwurfStufenGesehen",
+          "nachtszene": true
         },
         {
           "kennung": "portDelacroix.mamaBahnhof",
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
           "dialog": "port-delacroix-aussen.wuestenzug",
-          "wenn": "(nadelPortDelacroix > 0 oder clubkampfPortDelacroixGewertet) und nicht abschiedPortDelacroixGesehen"
+          "wenn": "(nadelPortDelacroix > 0 oder clubkampfPortDelacroixGewertet) und nicht abschiedPortDelacroixGesehen",
+          "nachtszene": true
         },
         {
           "kennung": "portDelacroix.botHerrKuehn",
@@ -5276,7 +5305,9 @@
           "name": "schild",
           "karte": "portDelacroix.musikhaus",
           "art": "gegenstand",
-          "dialog": "port-delacroix-musikhaus.schild"
+          "dialog": "port-delacroix-musikhaus.schild",
+          "braucht": "remy",
+          "braucht_wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen"
         },
         {
           "name": "zettelMusikhaus",
@@ -5473,6 +5504,7 @@
     },
     {
       "kennung": "wegDelacroixDesert",
+      "nachtszenen": false,
       "name": "ort.wegDelacroixDesert.name",
       "nummer": 0,
       "staffel": 2,
@@ -5568,7 +5600,9 @@
           "name": "stein",
           "karte": "wegDelacroixDesert.canyonpfad",
           "art": "gegenstand",
-          "dialog": "weg-delacroix-desert.mira_stein"
+          "dialog": "weg-delacroix-desert.mira_stein",
+          "braucht": "miraStein",
+          "braucht_wenn": "nicht miraSteinGesehen"
         },
         {
           "name": "weiterFelsbogen",
@@ -5615,7 +5649,9 @@
           "name": "ereignisSeilschaft",
           "karte": "wegDelacroixDesert.felsbogen",
           "art": "dialog",
-          "dialog": "weg-delacroix-desert.ereignis_seilschaft"
+          "dialog": "weg-delacroix-desert.ereignis_seilschaft",
+          "braucht": "wren",
+          "braucht_wenn": "versoehnungGesehen"
         },
         {
           "name": "seite06",
@@ -5684,6 +5720,7 @@
     },
     {
       "kennung": "desertSprings",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -5702,6 +5739,12 @@
       "karten": [
         {
           "kennung": "desertSprings.aussen",
+          "aufstellung": [
+            {
+              "wenn": "versoehnungGesehen und nicht ankunftDesertSpringsGesehen",
+              "stunde": 7
+            }
+          ],
           "datei": "karten/desert-springs-aussen.json",
           "zustaende": {
             "highwayAufbruchGesehen": "karten/desert-springs-aussen-meisterschaft.json"
@@ -5754,7 +5797,8 @@
           "auftritt": {
             "wartet": "nicht endeAkt3Gesehen",
             "von": "antiquariatTuer"
-          }
+          },
+          "nachtszene": true
         },
         {
           "kennung": "desertSprings.tomas",
@@ -5966,6 +6010,7 @@
     },
     {
       "kennung": "wegDesertSummit",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -6043,21 +6088,24 @@
           "sprite": "figuren/zoe.png",
           "dialog": "weg-desert-summit.testteam_gitter",
           "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen",
-          "gegner": "wegDesertSummit.testteam"
+          "gegner": "wegDesertSummit.testteam",
+          "nachtszene": true
         },
         {
           "kennung": "wegDesertSummit.testteamBenji",
           "name": "figur.benji.name",
           "sprite": "figuren/benji.png",
           "dialog": "weg-desert-summit.testteam_gitter",
-          "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen"
+          "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen",
+          "nachtszene": true
         },
         {
           "kennung": "wegDesertSummit.testteamImani",
           "name": "figur.imani.name",
           "sprite": "figuren/imani.png",
           "dialog": "weg-desert-summit.testteam_gitter",
-          "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen"
+          "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen",
+          "nachtszene": true
         }
       ],
       "ausloeser": [
@@ -6085,7 +6133,9 @@
           "name": "fundNeonK",
           "karte": "wegDesertSummit.diner",
           "art": "gegenstand",
-          "dialog": "weg-desert-summit.fund_neon"
+          "dialog": "weg-desert-summit.fund_neon",
+          "braucht": "earl",
+          "braucht_wenn": "nicht neonGefunden"
         },
         {
           "name": "weiterBergstrasse",
@@ -6122,7 +6172,9 @@
           "name": "ereignisFunkschach",
           "karte": "wegDesertSummit.diner",
           "art": "dialog",
-          "dialog": "weg-desert-summit.ereignis_funkschach"
+          "dialog": "weg-desert-summit.ereignis_funkschach",
+          "braucht": "earl",
+          "braucht_wenn": "nicht funkschachBegonnen"
         },
         {
           "name": "kreide3",
@@ -6244,6 +6296,7 @@
     },
     {
       "kennung": "hochebene",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -6274,6 +6327,12 @@
         },
         {
           "kennung": "hochebene.schule",
+          "aufstellung": [
+            {
+              "wenn": "annekSchachGelernt und nicht diplomtagAufgebaut",
+              "stunde": 7
+            }
+          ],
           "datei": "karten/hochebene-schule.json",
           "name": "ort.hochebene.schule",
           "innen": false,
@@ -6418,7 +6477,9 @@
           "name": "ereignisDiplom",
           "karte": "hochebene.schule",
           "art": "dialog",
-          "dialog": "hochebene.ereignis_diplom"
+          "dialog": "hochebene.ereignis_diplom",
+          "braucht": "kiraSchule",
+          "braucht_wenn": "diplomtagAufgebaut und nicht diplomFertig"
         },
         {
           "name": "seite03",
@@ -6466,6 +6527,7 @@
     },
     {
       "kennung": "summitCity",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -6615,7 +6677,7 @@
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "summit-city-huette.victor_huette",
-          "wenn": "endeAkt3Gesehen und (nicht victorKriseGesehen oder (victorSeiteGegeben und clubkampfSummitCityNadel == 0))",
+          "wenn": "ankunftSummitGesehen und (nicht victorKriseGesehen oder (victorSeiteGegeben und clubkampfSummitCityNadel == 0))",
           "auftritt": {
             "wartet": "nicht victorKriseGesehen",
             "von": "huetteAusgang"
@@ -6626,7 +6688,7 @@
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "summit-city-bergstation.victor",
-          "wenn": "endeAkt3Gesehen und nicht grabGesehen",
+          "wenn": "ankunftSummitGesehen und nicht grabGesehen",
           "gegner": "summitCity.victor"
         },
         {
@@ -6634,7 +6696,8 @@
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "summit-city-aussen.victor_ankunft",
-          "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen"
+          "wenn": "endeAkt3Gesehen und nicht ankunftSummitGesehen",
+          "nachtszene": true
         },
         {
           "kennung": "summitCity.botDoktorFalk",
@@ -6801,7 +6864,9 @@
           "name": "drachenbrunnen",
           "karte": "summitCity.aussen",
           "art": "gegenstand",
-          "dialog": "summit-city-aussen.drachenfest"
+          "dialog": "summit-city-aussen.drachenfest",
+          "braucht": "solFest",
+          "braucht_wenn": "wardBleibGesehen und nicht drachenfestVorbei"
         },
         {
           "name": "pokal",
@@ -6879,7 +6944,9 @@
           "name": "aussicht",
           "karte": "summitCity.bergstation",
           "art": "dialog",
-          "dialog": "summit-city-bergstation.aussicht"
+          "dialog": "summit-city-bergstation.aussicht",
+          "braucht": "victor",
+          "braucht_wenn": "brueckeBergGebeten und nicht brueckeBergGesehen"
         },
         {
           "name": "stadelTuer",
@@ -7029,6 +7096,7 @@
     },
     {
       "kennung": "wegSummitCrossroads",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -7148,13 +7216,16 @@
           "name": "ereignisGeysirblitz",
           "karte": "wegSummitCrossroads.geysirbecken",
           "art": "dialog",
-          "dialog": "weg-summit-crossroads.ereignis_geysirblitz"
+          "dialog": "weg-summit-crossroads.ereignis_geysirblitz",
+          "braucht": "bell"
         },
         {
           "name": "spurPM5",
           "karte": "wegSummitCrossroads.geysirbecken",
           "art": "gegenstand",
-          "dialog": "weg-summit-crossroads.spur_pm5"
+          "dialog": "weg-summit-crossroads.spur_pm5",
+          "braucht": "bell",
+          "braucht_wenn": "nicht spurPM5Gefunden"
         },
         {
           "name": "finchBauerD",
@@ -7184,6 +7255,7 @@
     },
     {
       "kennung": "crossroads",
+      "nachtszenen": false,
       "brett": "resopal",
       "begleiter": [
         {
@@ -7202,6 +7274,9 @@
       "karten": [
         {
           "kennung": "crossroads.aussen",
+          "aufstellung": [
+            { "wenn": "nicht ankunftCrossroadsGesehen", "stunde": 19 }
+          ],
           "datei": "karten/crossroads-aussen.json",
           "name": "ort.crossroads.aussen",
           "innen": false,
@@ -7241,7 +7316,8 @@
           "kennung": "crossroads.darlene",
           "name": "figur.darlene.name",
           "sprite": "figuren/darlene.png",
-          "dialog": "crossroads-raststaette.darlene"
+          "dialog": "crossroads-raststaette.darlene",
+          "nachtszene": "nicht raststaetteBetreten"
         },
         {
           "kennung": "crossroads.nova",
@@ -7473,6 +7549,7 @@
     },
     {
       "kennung": "jahrmarkt",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -7546,7 +7623,9 @@
           "name": "schachautomat",
           "karte": "jahrmarkt.festplatz",
           "art": "dialog",
-          "dialog": "jahrmarkt.schachautomat"
+          "dialog": "jahrmarkt.schachautomat",
+          "braucht": "dolores",
+          "braucht_wenn": "nicht tuerkeGeheimnisGeloest"
         },
         {
           "name": "riesenrad",
@@ -7564,6 +7643,7 @@
     },
     {
       "kennung": "wegCrossroadsPinewood",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -7698,7 +7778,9 @@
           "name": "ereignisLebendschach",
           "karte": "wegCrossroadsPinewood.riesenbaeume",
           "art": "dialog",
-          "dialog": "weg-crossroads-pinewood.ereignis_lebendschach"
+          "dialog": "weg-crossroads-pinewood.ereignis_lebendschach",
+          "braucht": "ezraWeg",
+          "braucht_wenn": "nicht lebendschachBelohnt"
         },
         {
           "name": "seite10",
@@ -7722,6 +7804,7 @@
     },
     {
       "kennung": "pinewoodCamp",
+      "nachtszenen": "ankunftCampGesehen und nicht lagerfeuerGesehen und stunde >= 7 und stunde < 23",
       "brett": "rotholz",
       "begleiter": [
         {
@@ -7740,6 +7823,7 @@
       "karten": [
         {
           "kennung": "pinewoodCamp.aussen",
+          "aufstellung": [{ "wenn": "nicht ankunftCampGesehen", "stunde": 12 }],
           "geraeusch": "klang/camp.m4a",
           "datei": "karten/pinewood-camp-aussen.json",
           "name": "ort.pinewoodCamp.aussen",
@@ -7815,7 +7899,9 @@
           "name": "lagerfeuer",
           "karte": "pinewoodCamp.aussen",
           "art": "gegenstand",
-          "dialog": "pinewood-camp-aussen.lagerfeuer"
+          "dialog": "pinewood-camp-aussen.lagerfeuer",
+          "braucht": "dex",
+          "braucht_wenn": "ankunftCampGesehen und nicht lagerfeuerGesehen"
         },
         {
           "name": "kiosk",
@@ -7844,12 +7930,15 @@
           "name": "kanus",
           "karte": "pinewoodCamp.aussen",
           "art": "dialog",
-          "dialog": "pinewood-camp-aussen.kanus"
+          "dialog": "pinewood-camp-aussen.kanus",
+          "braucht": "dex",
+          "braucht_wenn": "ankunftCampGesehen und nicht brueckeKanuGesehen und nicht lagerfeuerGesehen"
         }
       ]
     },
     {
       "kennung": "wegPinewoodGhost",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -8016,6 +8105,7 @@
     },
     {
       "kennung": "ghostTown",
+      "nachtszenen": false,
       "brett": "sepia",
       "begleiter": [
         {
@@ -8034,6 +8124,9 @@
       "karten": [
         {
           "kennung": "ghostTown.aussen",
+          "aufstellung": [
+            { "wenn": "nicht ankunftGhostTownGesehen", "stunde": 12 }
+          ],
           "datei": "karten/ghost-town-aussen.json",
           "name": "ort.ghostTown.aussen",
           "innen": false,
@@ -8095,7 +8188,8 @@
           "name": "figur.pruitt.name",
           "sprite": "figuren/pruitt.png",
           "dialog": "ghost-town-aussen.pruitt",
-          "wenn": "(grabGesehen und nicht gaestebuchGesehen) oder steinSchildGesehen"
+          "wenn": "(grabGesehen und nicht gaestebuchGesehen) oder steinSchildGesehen",
+          "nachtszene": "grabGesehen und nicht abzeichenGefunden"
         },
         {
           "kennung": "ghostTown.victorBus",
@@ -8103,6 +8197,7 @@
           "sprite": "figuren/victor.png",
           "dialog": "ghost-town-aussen.grab_abschluss",
           "wenn": "nicht grabGesehen",
+          "nachtszene": true,
           "auftritt": {
             "wartet": "nicht grabGesehen",
             "von": "wegCapital"
@@ -8168,7 +8263,9 @@
           "name": "grab",
           "karte": "ghostTown.aussen",
           "art": "gegenstand",
-          "dialog": "ghost-town-aussen.grab"
+          "dialog": "ghost-town-aussen.grab",
+          "braucht": "pruittAussen",
+          "braucht_wenn": "nicht grabGesehen und nicht grabBusGekommen"
         },
         {
           "name": "sternenhimmel",
@@ -8391,6 +8488,7 @@
     },
     {
       "kennung": "wegGhostCapital",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -8459,7 +8557,9 @@
           "kennung": "wegGhostCapital.odette",
           "name": "figur.odette.name",
           "sprite": "figuren/odette.png",
-          "dialog": "weg-ghost-capital.odette"
+          "dialog": "weg-ghost-capital.odette",
+          "uhr": true,
+          "wenn": "flohmarktKarteErhalten oder odetteAmSee oder (endeAkt3Gesehen und nicht odetteGetroffen)"
         },
         {
           "kennung": "wegGhostCapital.wanderer",
@@ -8519,7 +8619,9 @@
           "name": "fundLinse",
           "karte": "wegGhostCapital.waerterhaus",
           "art": "gegenstand",
-          "dialog": "weg-ghost-capital.fund_linse"
+          "dialog": "weg-ghost-capital.fund_linse",
+          "braucht": "abeWaerterhaus",
+          "braucht_wenn": "nicht linseGefunden"
         },
         {
           "name": "weiterCapital",
@@ -8537,7 +8639,9 @@
           "name": "ereignisWeltschachtag",
           "karte": "wegGhostCapital.seeufer",
           "art": "dialog",
-          "dialog": "weg-ghost-capital.ereignis_weltschachtag"
+          "dialog": "weg-ghost-capital.ereignis_weltschachtag",
+          "braucht": "abeUfer",
+          "braucht_wenn": "nicht weltschachtagErledigt"
         },
         {
           "name": "seite12",
@@ -8585,6 +8689,7 @@
     },
     {
       "kennung": "capitalArena",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -8603,6 +8708,12 @@
       "karten": [
         {
           "kennung": "capitalArena.aussen",
+          "aufstellung": [
+            {
+              "wenn": "abeGetroffen und nicht ankunftCapitalArenaGesehen",
+              "stunde": 7
+            }
+          ],
           "datei": "karten/capital-arena-aussen.json",
           "name": "ort.capitalArena.aussen",
           "innen": false,
@@ -8627,6 +8738,10 @@
           "datei": "karten/capital-arena-halle.json",
           "name": "ort.capitalArena.halle",
           "innen": true,
+          "eingang": {
+            "dialog": "capital-arena-aussen.halle_betreten",
+            "wenn": "nicht arenaGesehen"
+          },
           "musik": "musik/arena.m4a"
         },
         {
@@ -8695,13 +8810,15 @@
           "auftritt": {
             "wartet": "nicht abschiedGesehen",
             "von": "halleTuer"
-          }
+          },
+          "nachtszene": true
         },
         {
           "kennung": "capitalArena.turnierleiterin",
           "name": "figur.turnierleiterin.name",
           "sprite": "figuren/turnierleiterin.png",
-          "dialog": "capital-arena-halle.turnierleiterin"
+          "dialog": "capital-arena-halle.turnierleiterin",
+          "nachtszene": "finaleTischGesehen und nicht finaleBesprochen"
         },
         {
           "kennung": "capitalArena.linTreppe",
@@ -8731,14 +8848,16 @@
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "capital-arena-aussen.victor_abschied",
-          "wenn": "finaleBesprochen und nicht abschiedGesehen"
+          "wenn": "finaleBesprochen und nicht abschiedGesehen",
+          "nachtszene": true
         },
         {
           "kennung": "capitalArena.grahamAbschied",
           "name": "figur.grahamHale.name",
           "sprite": "figuren/graham-hale.png",
           "dialog": "capital-arena-aussen.graham_abschied",
-          "wenn": "finaleBesprochen und nicht abschiedGesehen"
+          "wenn": "finaleBesprochen und nicht abschiedGesehen",
+          "nachtszene": true
         },
         {
           "kennung": "capitalArena.bea",
@@ -8781,7 +8900,8 @@
           "sprite": "figuren/victor.png",
           "dialog": "capital-arena-halle.victor",
           "wenn": "ankunftCapitalArenaGesehen und (nicht finaleBesprochen oder abschiedGesehen)",
-          "gegner": "capitalArena.victor"
+          "gegner": "capitalArena.victor",
+          "nachtszene": "(finaleTischGesehen und nicht finaleBesprochen) oder (ausgangCapitalArenaKreidenacht2 != \"\" und ausgangCapitalArenaKreidenacht2 != \"abgebrochen\" und nicht kreidenachtErledigt)"
         },
         {
           "kennung": "capitalArena.mo",
@@ -9014,6 +9134,7 @@
           "dialog": "bullies.kip",
           "gegner": "capitalArena.bullyKip",
           "wenn": "arenaGesehen und nicht finaleBesprochen",
+          "nachtszene": "nicht (bullyKipBesiegt und bullyTreyBesiegt und bullySloaneBesiegt)",
           "anspricht": "bullyKipAngesprochen < 2 und nicht bullyKipGespielt"
         },
         {
@@ -9023,6 +9144,7 @@
           "dialog": "bullies.trey",
           "gegner": "capitalArena.bullyTrey",
           "wenn": "arenaGesehen und nicht finaleBesprochen",
+          "nachtszene": "nicht (bullyKipBesiegt und bullyTreyBesiegt und bullySloaneBesiegt)",
           "anspricht": "nicht bullyTreyBesiegt und bullyTreyAngesprochen < 3 und vorrundeGeschafft >= 0"
         },
         {
@@ -9032,6 +9154,7 @@
           "dialog": "bullies.sloane",
           "gegner": "capitalArena.bullySloane",
           "wenn": "arenaGesehen und nicht finaleBesprochen",
+          "nachtszene": "nicht (bullyKipBesiegt und bullyTreyBesiegt und bullySloaneBesiegt)",
           "anspricht": "nicht bullySloaneBesiegt und bullySloaneAngesprochen < 3 und vorrundeGeschafft >= 0"
         }
       ],
@@ -9091,7 +9214,8 @@
             "karte": "capitalArena.halle",
             "ausloeser": "halleAusgang"
           },
-          "nachher": true
+          "nachher": true,
+          "wenn": "arenaGesehen oder (stunde >= 7 und stunde < 21)"
         },
         {
           "name": "halleAusgang",
@@ -9112,7 +9236,9 @@
           "name": "pressetisch",
           "karte": "capitalArena.halle",
           "art": "gegenstand",
-          "dialog": "capital-arena-halle.pressetisch"
+          "dialog": "capital-arena-halle.pressetisch",
+          "braucht": "nova",
+          "braucht_wenn": "vorrundeGeschafft und nicht aussageGesehen"
         },
         {
           "name": "fanshop",
@@ -9157,7 +9283,8 @@
           "name": "ereignisKreidenacht",
           "karte": "capitalArena.ubahnhof",
           "art": "dialog",
-          "dialog": "capital-arena-ubahnhof.ereignis_kreidenacht"
+          "dialog": "capital-arena-ubahnhof.ereignis_kreidenacht",
+          "braucht": "mo"
         },
         {
           "name": "fahnen",
@@ -9319,6 +9446,7 @@
     },
     {
       "kennung": "bayou",
+      "nachtszenen": false,
       "brett": "zypresse",
       "name": "ort.bayou.name",
       "nummer": 0,
@@ -9396,7 +9524,9 @@
           "name": "ereignisHausboot",
           "karte": "bayou.steg",
           "art": "dialog",
-          "dialog": "bayou.ereignis_hausboot"
+          "dialog": "bayou.ereignis_hausboot",
+          "braucht": "pepe",
+          "braucht_wenn": "nicht hausbootErledigt"
         },
         {
           "name": "luftboot",
@@ -9444,6 +9574,7 @@
     },
     {
       "kennung": "kuerbishof",
+      "nachtszenen": false,
       "begleiter": [
         {
           "name": "juno",
@@ -9531,7 +9662,9 @@
           "name": "kuerbiswaage",
           "karte": "kuerbishof.hof",
           "art": "dialog",
-          "dialog": "kuerbishof.kuerbiswaage"
+          "dialog": "kuerbishof.kuerbiswaage",
+          "braucht": "omaMiller",
+          "braucht_wenn": "nicht waageGeraten"
         }
       ]
     }

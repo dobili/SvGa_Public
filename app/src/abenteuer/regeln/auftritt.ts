@@ -62,6 +62,27 @@ export function aufstellungsstunde(
   return vorher?.karte === karte && vorher.stunde !== undefined ? vorher.stunde : jetzt;
 }
 
+/** Eine Aufstellung nach der Stunde, zu der das Ankunftsgespräch endet (orte.json, `aufstellung`). */
+export interface Ankunftsaufstellung {
+  readonly wenn: string;
+  readonly stunde: number;
+}
+
+/**
+ * Nach welcher Stunde eine frisch betretene Karte steht, wenn ihr Ankunftsgespräch die Uhr weiterstellt.
+ * Warum (24.12.2026, nach dem Fund des Verifizierers in der Arena): „Am Morgen steht ihr davor. Sie sind alle
+ * gekommen“, aber wer nachts ankam, sah einen leeren Vorplatz, denn die Karte stand nach der Ankunft um
+ * drei Uhr. Eingaben: Angaben der Karte, Dialogvariablen beim Betreten, Stunde der Uhr jetzt.
+ * Beispiel: capitalArena.aussen beim ersten Mal, 3 Uhr → 7. Sonderfall: keine Angabe gilt → die Uhr.
+ */
+export function ankunftsstunde(
+  angaben: readonly Ankunftsaufstellung[] | undefined,
+  variablen: Readonly<Record<string, unknown>>,
+  jetzt: number,
+): number {
+  return angaben?.find((a) => erfuellt(a.wenn, variablen))?.stunde ?? jetzt;
+}
+
 /** Was die Szene beim Aufbau mit den Figuren tun soll. */
 export interface Auftrittsplan {
   /** Neu auf der Karte: erscheinen am Übergang und gehen zu ihrem Feld. */

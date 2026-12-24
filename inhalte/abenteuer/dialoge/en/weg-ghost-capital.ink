@@ -26,6 +26,7 @@ VAR weltschachtagBegonnen = false
 VAR weltschachtagErledigt = false
 VAR abeFunkpartie = false
 VAR odetteGetroffen = false
+VAR odetteAmSee = false
 VAR finchKoenigErhalten = false
 VAR finchErledigt = false
 VAR wandererGetroffen = false
@@ -305,6 +306,7 @@ At the foot of the lighthouse stands a sign: “July 20. World Chess Day at the 
 
 === odette_erstes ===
 ~ odetteGetroffen = true
+~ odetteAmSee = true
 In front of the RV an old lady sits in a folding chair and laughs when she sees you. #sprecher:erzaehler
 Odette Finch. My RV is called Gambit, and I'm waiting here for someone to find my pieces. #sprecher:odette #stimmung:laechelt
 -> odette_hinweis

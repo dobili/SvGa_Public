@@ -100,6 +100,8 @@ Take a look at them. #sprecher:victor #stimmung:nachdenklich
 // Kapitel 33: die Auswertung mit Juno; Ambrose sieht auf das dunkle Tablet. Victors „Das ist
 // falsch“ aus der Story-Bibel (Abschnitt 18.1) steht am Schluss.
 ~ victorFalschGesagt = true
+// Erst ein Satz, dann das Bild (S2, 23.12.2026): Wer jemanden anspricht, soll nicht ohne Antwort einen Tag verlieren.
+I can't stop thinking about Nova's games. Take another look at them. Tomorrow morning at the fountain, okay? #sprecher:victor #stimmung:nachdenklich
 In the morning Dash picks you up: you have to see the glass bridge in fog. Below you only white, the piers sticking out. #sprecher:erzaehler #szenenbild:brueckeGlasbrueckeNebel #uhr:10
 In the late afternoon the fog lifts. Dash points at the academy and tells you who trains there and for how long. #sprecher:erzaehler #szenenbild:brueckeGlasbrueckeAbend #uhr:17
 {tabletNachtGesehen:That evening, in the hotel room. You sit on the carpet until midnight, Juno on the phone.|That evening, in the hotel room. Juno and you sit on the carpet until midnight.} #sprecher:erzaehler #uhr:abend #szenenbild:hotelzimmerAbend

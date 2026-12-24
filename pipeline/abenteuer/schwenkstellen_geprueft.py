@@ -393,7 +393,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-park:Hinter der Brücke liegt eine",
         "riverton-aussen:Ein Wohnwagen am Fluss. Die", "riverton-aussen:Slick ist noch drüben im",
         "riverton-aussen:Ein Holzschuppen hinter der", "silicon-bay-aussen:Am Kai liegt eine Fähre nach",
-        "weg-desert-summit:Hinter der Tankstelle steht",
+        "weg-desert-summit:Hinter der Tankstelle stehen",
     ),
 }
 # fmt: on

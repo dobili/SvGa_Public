@@ -29,16 +29,9 @@ from pipeline.abenteuer.sichtbarkeit_karte import KACHEL, Feld, lade_karten
 # Namen der Dinge, an denen man abfährt (orte.json, Auslöser ohne Übergang).
 HALT = re.compile(r"^bus|haltestelle|fernbus|^zug|bahnsteig|fahrplan|anleger|^faehre|faehre$", re.I)
 
-EINGESTIEGEN = (
-    "Nach „Noch nicht“ (bus_silicon_bay_einsteigen) gilt abfahrtSiliconGesehen; mamaBus steht nur vorher auf "
-    "der Karte (orte.json), sie baut sich nach dem Gespräch ohne Mama neu auf."
-)
 
 # Schlüssel „art:Karte@Auslöser:wer“ → Grund.
-GEPRUEFT: dict[str, str] = {
-    "ende:ironwood.aussen@busRiverton:mamaBus": EINGESTIEGEN,
-    "ende:ironwood.aussen@busSiliconBay:mamaBus": EINGESTIEGEN,
-}
+GEPRUEFT: dict[str, str] = {}
 
 
 def ausloeserfelder(objekte: list[dict], uebergaenge: set[str]) -> dict[Feld, str]:

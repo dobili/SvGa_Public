@@ -113,7 +113,10 @@ function baueSitzung(element: HTMLElement): Sitzung {
   const neu: Sitzung = {
     spiel,
     speicher: legeSpeicherAn(spiel),
-    element,
+    // Noch nirgends angehängt: haengeAn setzt den Rahmen gleich danach und beobachtet seine Größe. Stand
+    // er hier schon, fehlte der Beobachter bis zum ersten Verlassen der Oberwelt, und die Leinwand
+    // behielt beim Drehen des Handys ihre alte Größe (Befund 24.12.2026).
+    element: null,
     beobachter: null,
     ruhe: null,
     wartet: null,

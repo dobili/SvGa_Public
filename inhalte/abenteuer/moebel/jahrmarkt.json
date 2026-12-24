@@ -418,8 +418,8 @@
     },
     "n6Schachautomat": {
       "quelle": "spiel/eigene/schachautomat.png",
-      "quelle_fein": "spiel/eigene/f25/n2312/schachautomat.png",
-      "fein": 2.5,
+      "quelle_fein": "spiel/eigene/f2/n2312/schachautomat.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

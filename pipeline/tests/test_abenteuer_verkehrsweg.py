@@ -6,7 +6,8 @@ knickt je Ecke höchstens 45°; die Gegenspur liegt ebenfalls frei auf der Fahrb
 """
 
 from pipeline.abenteuer.verkehrsnetz import _nie_zugleich
-from pipeline.abenteuer.verkehrsweg import alle_befunde, gegenspur, routenfelder, sackgassenenden
+from pipeline.abenteuer.verkehrsstau import laengster_abschnitt, staubefunde
+from pipeline.abenteuer.verkehrsweg import alle_befunde, fahrspuren, gegenspur, routenfelder, sackgassenenden
 
 
 def test_keine_befunde():
@@ -112,3 +113,26 @@ def test_halt_nur_auf_geradem_stueck():
     # Am Kartenrand zählt die Ecke nicht, Züge prüft die Regel nicht.
     assert haltbefunde({"art": "fernbus", "route": [[-4, 22], [60, 22]], "halt": [-2, 22]}) == []
     assert haltbefunde({"art": "zug", "route": [[1, 13], [1, 62]], "halt": [1, 14]}) == []
+
+
+def test_stau_laengs_und_stehend_aber_nicht_querend():
+    """Campus Silicon Bay (24.12.2026): Ellis ging auf der Spur; wer nur quert, ist kein Befund."""
+    strasse = {"verkehr": [{"name": "ufer", "route": [[0, 5], [30, 5]], "gegen": 2}]}
+    assert set(fahrspuren(strasse)) == {"ufer", "ufer:gegen"}
+
+    def statist(name: str, von: str, bis: str) -> dict:
+        x, y = von.split(",")
+        weg = {"von": von, "bis": bis}
+        return {"name": name, "typ": "statist", "feld": [int(x), int(y)], "eigenschaften": weg}
+
+    szene = strasse | {
+        "figuren": [{"name": "trey", "feld": [7, 5]}, {"name": "kip", "feld": [7, 6]}],
+        "belebung": [statist("ellis", "3,5", "20,5"), statist("querend", "9,1", "9,9")],
+    }
+    befunde = staubefunde("probe", szene, fahrspuren(szene), [("luis", (12, 3))])
+    assert befunde == [
+        "probe ufer: trey steht auf der Fahrspur bei (7, 5)",
+        "probe ufer: ellis geht 18 Felder auf der Fahrspur entlang",
+        "probe ufer:gegen: luis steht auf der Fahrspur bei (12, 3)",
+    ]
+    assert laengster_abschnitt([(0, 0), (0, 1), (0, 2)], {(0, 1)}) == 1

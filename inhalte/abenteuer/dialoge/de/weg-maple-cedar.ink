@@ -238,10 +238,10 @@ Unentschieden! Keiner trägt das Board – noch eine Runde? #sprecher:nia #stimm
 
 // Figuren vom Fahrweg (Ergänzung des Autors, 21.12.2026): Nia versperrt laut Geschichte halb die
 // Landstraße, die Autos warten vor ihr. Nach dem Gespräch rollt sie sichtbar an den Straßenrand; ab
-// dann hält ihr Tagesablauf sie dort (tagesablaeufe.json fest_auf „nicht niaAmRand“ zu ihrer Zeit auf der Straße, 7 bis 18 Uhr; Rand 82,17).
+// dann hält ihr Tagesablauf sie dort (tagesablaeufe.json fest_auf „nicht niaAmRand“ zu ihrer Zeit auf der Straße, 7 bis 18 Uhr; Rand 84,14).
 === nia_an_den_rand ===
 {niaAmRand: ->->}
-Nia stößt sich ab und rollt mit dem Board an den Straßenrand. #sprecher:erzaehler #gehe:gegnerin>82,17
+Nia stößt sich ab und rollt mit dem Board an den Straßenrand. #sprecher:erzaehler #gehe:gegnerin>84,14
 Sonst halte ich hier noch alle Autos auf. #sprecher:nia #stimmung:lacht
 ~ niaAmRand = true
 ->->

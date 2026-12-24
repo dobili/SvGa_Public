@@ -15,7 +15,8 @@ Je Route:
   Summe beider Normalen (Regel von S4), liegt ebenfalls auf der Fahrbahn und frei;
 - ``halt`` liegt auf der Route, die ``bilder`` stehen im Katalog, ``dichte`` ist bekannt;
 - ``"story": true`` (Story-Fahrt auf Ansage, S4 12.12.2026) prüft dasselbe; ``"piste": true``
-  erlaubt unbefestigte Böden (verkehrsnetz.PISTENBOEDEN), etwa die Lehmstraße in Ghost Town.
+  erlaubt unbefestigte Böden (verkehrsnetz.PISTENBOEDEN), etwa die Lehmstraße in Ghost Town;
+- niemand steht auf einer Fahrspur oder geht auf ihr entlang (verkehrsstau.py, 24.12.2026).
 
 Aufruf: ``python -m pipeline.abenteuer.verkehrsweg`` (Rückgabe 1 bei Befunden).
 Dauertest: ``pipeline/tests/test_abenteuer_verkehrsweg.py`` („0 Befunde“).
@@ -38,6 +39,7 @@ from pipeline.abenteuer.verkehrsnetz import (
     pruefe_route,
     sperren,
 )
+from pipeline.abenteuer.verkehrsstau import stationen_je_szene, staubefunde
 from pipeline.abenteuer.weltpuzzle import groesse
 
 SZENEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "szenen"
@@ -301,10 +303,31 @@ def befunde_der_szene(datei: Path, katalog: dict) -> list[str]:
     ]
 
 
+def fahrspuren(szene: dict) -> dict[str, set[Feld]]:
+    """Spurname → Felder der Autos und Busse, mit Gegenspuren, ohne Story-Fahrten und Züge.
+
+    Beispiel: „arenastrasse“ (Reihe 38, ``gegen`` 2) → arenastrasse und arenastrasse:gegen (Reihe 36).
+    """
+    spuren = {}
+    for e in szene.get("verkehr") or []:
+        if e.get("story") or e.get("art") == "zug":
+            continue
+        spuren[e["name"]] = set(routenfelder(e["route"])[0])
+        if e.get("gegen"):
+            spuren[f"{e['name']}:gegen"] = set(routenfelder(gegenspur(e["route"], int(e["gegen"])))[0])
+    return spuren
+
+
 def alle_befunde(ordner: Path = SZENEN) -> list[str]:
-    """Befunde aller Szenen mit ``verkehr``."""
+    """Befunde aller Szenen mit ``verkehr``: Routen und wer auf ihnen steht."""
     katalog = lade_moebel()
-    return [b for datei in sorted(ordner.glob("*.json")) for b in befunde_der_szene(datei, katalog)]
+    stationen = stationen_je_szene()
+    aus = []
+    for datei in sorted(ordner.glob("*.json")):
+        aus += befunde_der_szene(datei, katalog)
+        szene = json.loads(datei.read_text(encoding="utf-8"))
+        aus += staubefunde(datei.stem, szene, fahrspuren(szene), stationen.get(datei.stem, []))
+    return aus
 
 
 def main(argumente: list[str]) -> int:

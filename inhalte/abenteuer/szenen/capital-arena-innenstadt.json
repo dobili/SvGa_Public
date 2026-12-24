@@ -809,10 +809,10 @@
     {
       "name": "geschaeftsfrau",
       "typ": "statist",
-      "feld": [60, 35],
+      "feld": [60, 36],
       "eigenschaften": {
-        "von": "56,35",
-        "bis": "70,35",
+        "von": "56,36",
+        "bis": "70,36",
         "tun": "telefoniert im Gehen",
         "wann": "tag",
         "sagt": "statist.capitalArena.innenstadt.geschaeftsfrau"

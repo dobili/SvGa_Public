@@ -168,7 +168,7 @@
   "variante.nebel.regel": "You only see the squares your pieces can reach. There is no check; whoever captures the king wins.",
   "variante.blind.regel": "You play without a board, with the moves only in your head.",
   "variante.tandem.regel": "Two against two on two boards. Whatever your partner captures goes into your hand, and you may drop it.",
-  "variante.falkeUndBison.regel": "The hawk moves like a bishop or a knight, the bison like a rook or a knight. They enter when a piece on the back rank moves for the first time.",
+  "variante.falkeUndBison.regel": "The falcon moves like a bishop or a knight, the bison like a rook or a knight. They enter when a piece on the back rank moves for the first time.",
   "variante.drache.regel": "The dragon moves like a queen and jumps like a knight.",
   "variante.gelernt": "New variant learned: {name}",
   "tagebuch.varianten.titel": "Chess variants",

@@ -63,7 +63,7 @@ A sign at the cornfield: “Clover's Maze – Entrance. Exit at your own risk.�
 -> END
 
 === vogelscheuche ===
-The scarecrow wears a sign around its neck: “Morphy”. The crows sit on its hat anyway. #sprecher:erzaehler
+The scarecrow wears a sign around its neck: “Morphy.” The crows sit on its hat anyway. #sprecher:erzaehler
 -> END
 
 === kuerbiswaage ===

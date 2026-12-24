@@ -259,7 +259,7 @@ You can't measure that. #sprecher:victor #stimmung:nachdenklich
 }
 ~ rosieGetroffen = true
 An old truck, turquoise, dented. Steam and the smell of fried onions drift out of the hatch. #sprecher:erzaehler #musik:rosie
-On the roof a tin sign turns, painted by hand: “Rosie's”. The woman by the truck has flour on her arms. #sprecher:erzaehler
+On the roof a tin sign turns, painted by hand: “Rosie's.” The woman by the truck has flour on her arms. #sprecher:erzaehler
 I'm the only thing in this town that doesn't glow. What'll it be? #sprecher:rosie #stimmung:lacht
 Don't say salad. #sprecher:rosie #stimmung:lacht
 I sell cards too. On paper, not on a screen. #sprecher:rosie #stimmung:laechelt
@@ -290,7 +290,7 @@ I sell cards too. On paper, not on a screen. #sprecher:rosie #stimmung:laechelt
 You wake up because it's bright. Ten past three. #sprecher:erzaehler #musik:zero #geraeusch:aus #szenenbild:hotelzimmerNachtAmbrose #uhr:3
 A white, flickering light runs across the ceiling. #sprecher:erzaehler
 The tablet stands open in its keyboard case on the desk. On it ZERO is playing against itself, twelve seconds, then the next game. #sprecher:erzaehler
-In the corner: “Game 1847”. #sprecher:erzaehler
+In the corner: “Game 1847.” #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 22): im Szenenbild Hotelzimmer ist der Stuhl leer (Bildwunsch: Ambrose durchscheinend auf dem Stuhl).
 You didn't switch it on. Ambrose sits on the chair in front of it, so pale in the flicker that you can see the chair through him. #sprecher:erzaehler #geist:ambrose
 The light passes right through him. #sprecher:erzaehler
@@ -401,7 +401,7 @@ On the billboard ZERO glows in white letters on blue: “No more mistakes.” #s
 -> END
 
 === netze ===
-Nets hang drying on the front of the old fish hall, stiff with salt. Above the gate, faded: “Fresh Fish Daily”. #sprecher:erzaehler
+Nets hang drying on the front of the old fish hall, stiff with salt. Above the gate, faded: “Fresh Fish Daily.” #sprecher:erzaehler
 // Lektorat 20.11.2026: „Zum ersten Mal“ nur beim ersten Besuch.
 {not angesehenNetze and not abschiedGesehen and not ambroseSchweigt():
     Something smells here. Salt, fish. #sprecher:ambrose #stimmung:laechelt

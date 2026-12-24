@@ -24,7 +24,7 @@ VAR dosenEingepackt = false
         The box of cans is still here, with “Fragile” on it, twice. The stone slab with the hollow lies beside it, wrapped in a towel. #sprecher:erzaehler
         -> END
     }
-    {~On the shelf above the bed: “Park Champion 2019”, “Park Champion 2020”, “Best Loser 2017”. All soda cans.|The stone slab with the hollow lies on the bed, wrapped in a towel.} #sprecher:erzaehler
+    {~On the shelf above the bed: “Park Champion 2019”, “Park Champion 2020”, “Best Loser 2017.” All soda cans.|The stone slab with the hollow lies on the bed, wrapped in a towel.} #sprecher:erzaehler
     -> END
 }
 -> slick_abschied

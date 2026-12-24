@@ -220,7 +220,7 @@ There you are! It's about to start! #sprecher:mae #stimmung:froh
 Will you help me set it up? The moon first, then we wait until it's properly dark. #sprecher:mae #stimmung:froh
 You find the moon, then the evening star, then Saturn, which in this telescope looks like a button with a hat. Mrs. Okafor pours cocoa from the thermos, twice. #sprecher:erzaehler
 Mae has aimed the telescope, which is taller than she is. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>maeSteg #schwenk:held
-Dex has rigged up a red lamp, “so your eyes don't get a fright”. Every few minutes it goes out. #sprecher:erzaehler
+Dex has rigged up a red lamp, “so your eyes don't get a fright.” Every few minutes it goes out. #sprecher:erzaehler
 That one's Cassiopeia. It looks like a W. #sprecher:mae #stimmung:laechelt
 And that's the Big Dipper, and that … #sprecher:mae #stimmung:laechelt
 Mae. You don't have to name everything. #sprecher:dex #stimmung:laechelt
@@ -530,7 +530,7 @@ Slowly, move by move, against something that never hesitates. #sprecher:erzaehle
     My father says a draw against weaker players is a loss. Against this, it's a success. #sprecher:victor #stimmung:bitter
 * [Leave]
     -> END
-- {rv_Er} taps “New Game”. #sprecher:erzaehler
+- {rv_Er} taps “New Game.” #sprecher:erzaehler
 * [“Do you actually enjoy it?”]
     ~ victorCedarCreekGesehen = true
     {rv_Sein} hand stops above the screen. #sprecher:erzaehler #geraeusch:aus #pause:3

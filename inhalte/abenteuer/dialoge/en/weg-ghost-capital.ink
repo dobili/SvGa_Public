@@ -163,7 +163,7 @@ The captains played it here while they waited for better weather. The king has t
 
 === tafel ===
 {wegGhostCapitalTafelBestanden:
-    Someone has drawn a lighthouse in chalk on the board at the pier. Below it: “Solved”. #sprecher:erzaehler
+    Someone has drawn a lighthouse in chalk on the board at the pier. Below it: “Solved.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
@@ -619,7 +619,7 @@ A small ferry terminal with a timetable under glass. The ferry crosses the lake 
 === odette_unterwegs ===
 {
 - tageszeit == "morgen":
-    Odette Finch is standing on the lakeshore, trouser legs rolled up, coaxing a finch with breadcrumbs. #sprecher:erzaehler
+    Odette Finch is standing on the lakeshore, pant legs rolled up, coaxing a finch with breadcrumbs. #sprecher:erzaehler
     Mornings the finches come first. At nine I'm at the lighthouse. #sprecher:odette #stimmung:laechelt
 - tageszeit == "tag":
     Odette Finch is standing by a flat rock eating a sandwich. A finch pecks at the crumbs. #sprecher:erzaehler

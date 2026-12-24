@@ -508,7 +508,7 @@ By the railing above the river stands a small plaque under a wooden roof, with a
     -> END
 }
 ~ limonadenglasGesehen = true
-A glass of lemonade stands on a little table by the railing, with three notes stuck to it: “Slick vs. Ray”, “Tamsin vs. Slick”, “Slick vs. everybody”. #sprecher:erzaehler
+A glass of lemonade stands on a little table by the railing, with three notes stuck to it: “Slick vs. Ray”, “Tamsin vs. Slick”, “Slick vs. everybody.” #sprecher:erzaehler
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Ray, sonst wie bisher.

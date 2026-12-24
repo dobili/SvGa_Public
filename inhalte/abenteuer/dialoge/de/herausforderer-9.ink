@@ -123,7 +123,8 @@ VAR ghostTownGaestebuchBestanden = false
 Eine alte Dame mit Perlenkette lächelt dich an, als hätte sie dich erwartet. #sprecher:erzaehler
 Ich bin Ilse. Ich spiele seit sechzig Jahren und suche immer noch den schönen Zug. #sprecher:botOmaIlse #stimmung:laechelt
 Meistens finde ich ihn. Und wenn nicht, dann träume ich mir einen, der fast so schön ist. #sprecher:botOmaIlse #stimmung:laechelt
-Mein Walter zieht schnell wie der Wind, ich nehme mir Zeit. Darum spielen wir seit sechzig Jahren gegeneinander und reden immer noch miteinander. Gerade ist er zur Luftkur oben in Summit City, und wir ziehen per Brief. #sprecher:botOmaIlse #stimmung:laechelt
+Mein Walter zieht schnell wie der Wind, ich nehme mir Zeit. Darum spielen wir seit sechzig Jahren gegeneinander und reden immer noch miteinander. #sprecher:botOmaIlse #stimmung:laechelt
+Gerade ist er zur Luftkur oben in Summit City, und wir ziehen per Brief. #sprecher:botOmaIlse #stimmung:laechelt
 -> bot_oma_ilse_rat ->
 -> bot_oma_ilse_angebot
 
@@ -192,9 +193,9 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererOmaIlse == "niederlage":
     {
     - partienHerausfordererOmaIlse >= siegeHerausfordererOmaIlse + remisHerausfordererOmaIlse + 2:
-        Schon wieder der Läufer. Sechzig Jahre gesucht, zweimal an einem Tag gefunden. #sprecher:botOmaIlse #stimmung:lacht
+        Schon wieder so ein Zug. Sechzig Jahre gesucht, und jetzt finde ich sie bei dir. #sprecher:botOmaIlse #stimmung:lacht
     - else:
-        Hast du den Läuferzug gesehen? Den habe ich sechzig Jahre gesucht. #sprecher:botOmaIlse #stimmung:lacht
+        Hast du den Zug gesehen? Den habe ich sechzig Jahre gesucht. #sprecher:botOmaIlse #stimmung:lacht
     }
 - ausgangHerausfordererOmaIlse == "remis":
     {remisHerausfordererOmaIlse >= 2:Schon wieder remis. Walter würde sagen: weiterspielen. Ich sage: schön so.|Remis. Walter würde sagen: weiterspielen. Ich sage: schön so.} #sprecher:botOmaIlse #stimmung:laechelt
@@ -220,7 +221,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 ~ getroffenBotTarik = true
 Ein Mann mit einer Schere in der Brusttasche wischt sorgfältig den Staub von seinen Schuhen. #sprecher:erzaehler
 Tarik. Ich bin Barbier. Hier kommt selten jemand vorbei, deshalb habe ich viel Zeit für Endspiele. #sprecher:botTarik #stimmung:laechelt
-Ich tausche gern ab. Was du mir in der Eröffnung nicht nimmst, hole ich mir im Endspiel zurück. #sprecher:botTarik #stimmung:laechelt
+Ich tausche gern ab. Was du mir in der Eröffnung nimmst, hole ich mir im Endspiel zurück. #sprecher:botTarik #stimmung:laechelt
 Ein Endspiel ist wie eine Rasur: ruhig, Zug um Zug, und am Ende bleibt nichts übrig. #sprecher:botTarik #stimmung:laechelt
 -> bot_tarik_rat ->
 -> bot_tarik_angebot
@@ -292,7 +293,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - partienHerausfordererTarik >= siegeHerausfordererTarik + remisHerausfordererTarik + 2:
         Wieder sauber ausrasiert. Bis nichts mehr übrig war. #sprecher:botTarik #stimmung:lacht
     - else:
-        König und Turm. Sauber ausrasiert. #sprecher:botTarik #stimmung:lacht
+        Zug um Zug, bis zum letzten Stoppel. Sauber ausrasiert. #sprecher:botTarik #stimmung:lacht
     }
 - ausgangHerausfordererTarik == "remis":
     {remisHerausfordererTarik >= 2:Schon wieder remis. Ein halber Schnitt.|Remis. Ein halber Schnitt.} #sprecher:botTarik #stimmung:laechelt
@@ -488,7 +489,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - partienHerausfordererHerrYilmaz >= siegeHerausfordererHerrYilmaz + remisHerausfordererHerrYilmaz + 2:
         Wieder der zweite Blick. Er lohnt sich. #sprecher:botHerrYilmaz #stimmung:lacht
     - else:
-        Hast du den Springer gesehen? Der zweite Blick lohnt sich. #sprecher:botHerrYilmaz #stimmung:lacht
+        Hast du den Zug gesehen? Der zweite Blick lohnt sich. #sprecher:botHerrYilmaz #stimmung:lacht
     }
 - ausgangHerausfordererHerrYilmaz == "remis":
     {remisHerausfordererHerrYilmaz >= 2:Schon wieder remis. Ein Gleichgewicht wie eine gute Rechnung.|Remis. Ein Gleichgewicht wie eine gute Rechnung.} #sprecher:botHerrYilmaz #stimmung:laechelt
@@ -829,7 +830,7 @@ Die Tinte ist so blass, dass sie im Licht fast verschwindet. Ich halte die Seite
 
 // Rückmeldung nach einem Fehlversuch (rueckmeldung.cjs): Ergebnis aufgreifen, neu nur mit Wahl.
 === nora_gaestebuch_nochmal ===
-Nora sieht auf deine Stellung und dann auf die Seite. Ein Springer steht woanders. #sprecher:erzaehler
+Nora sieht auf deine Stellung und dann auf die Seite. Etwas steht noch woanders. #sprecher:erzaehler
 Die Tinte trickst. Noch einmal? Ich halte die Seite ruhiger. #sprecher:botNora #stimmung:nachdenklich
 + [Noch einmal hinsehen]
     ~ beginneGedaechtnis("ghostTown.gaestebuch")

@@ -355,7 +355,7 @@ Bell pins a brass badge on your jacket. #sprecher:erzaehler
 On the info board of the ranger hut hangs an application with the Perfect Move logo: “Cooling for Summit data center. Withdrawal of geyser water.” Across it, in red letters: “Denied.” #sprecher:erzaehler
 {not bellVorgestellt:
     ~ bellVorgestellt = true
-    A ranger in a wide-brimmed hat stops next to you. Her name tag says “Bell”. #sprecher:erzaehler
+    A ranger in a wide-brimmed hat stops next to you. Her name tag says “Bell.” #sprecher:erzaehler
 }
 Over my dead body. And over the bisons'. #sprecher:bell #stimmung:bitter
 {not abschiedGesehen:
@@ -390,7 +390,7 @@ A loose sheet has caught on the storm cellar hatch. A position is drawn on it. #
     The storm carries everything somewhere. Even positions. #sprecher:ambrose #stimmung:nachdenklich
 }
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
-Underneath, in pencil: “Rook endings are always drawn.” Someone else has added “almost”. #sprecher:erzaehler #brett:fund.seite09
+Underneath, in pencil: “Rook endings are always drawn.” Someone else has added “almost.” #sprecher:erzaehler #brett:fund.seite09
 ~ seite09Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite09")

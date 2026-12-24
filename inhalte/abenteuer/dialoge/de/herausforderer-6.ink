@@ -275,7 +275,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererDavid == "niederlage":
     {
     - partienHerausfordererDavid >= siegeHerausfordererDavid + remisHerausfordererDavid + 2:
-        Schon wieder der Schlussakkord. Zwei Lieder, ein Abend. #sprecher:botDavid #stimmung:lacht
+        Schon wieder der Schlussakkord. Noch ein schönes Lied. #sprecher:botDavid #stimmung:lacht
     - else:
         Hörst du das? Das war der Schlussakkord. #sprecher:botDavid #stimmung:lacht
     }
@@ -309,7 +309,7 @@ Meine Frau Miriam sagt, ich soll erst schauen, ob der Bauer vergiftet ist. Manch
 -> bot_igor_angebot
 
 === bot_igor_wieder ===
-Neue Lieferung. Hast du wieder etwas ungedeckt? #sprecher:botIgor #stimmung:laechelt
+Neue Lieferung. Hast du {partienHerausfordererIgor > 0:wieder }etwas ungedeckt gelassen? #sprecher:botIgor #stimmung:laechelt
 {siegeHerausfordererIgor == 0: -> bot_igor_rat ->}
 -> bot_igor_angebot
 
@@ -366,9 +366,9 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - siegeHerausfordererIgor >= 3:
         Ich höre jetzt auf Miriam. Wegen dir. #sprecher:botIgor #stimmung:laechelt
     - siegeHerausfordererIgor == 2:
-        Schon wieder ein vergifteter Bauer. Miriam wird lachen. #sprecher:botIgor #stimmung:ueberrascht
+        Schon wieder verzählt. Miriam wird lachen. #sprecher:botIgor #stimmung:ueberrascht
     - else:
-        Der Bauer war vergiftet. Steht jetzt auf der Liste. #sprecher:botIgor #stimmung:ueberrascht
+        Da war etwas vergiftet. Steht jetzt auf der Liste. #sprecher:botIgor #stimmung:ueberrascht
     }
 - ausgangHerausfordererIgor == "niederlage":
     {
@@ -407,7 +407,7 @@ In der Eröffnung bin ich zu schlagen, das gebe ich zu. Mein alter Freund Günte
 -> bot_herr_vogel_angebot
 
 === bot_herr_vogel_wieder ===
-Drei Pelikane mehr als beim letzten Mal. Und du? Wieder ein Endspiel? #sprecher:botHerrVogel #stimmung:laechelt
+Drei Pelikane mehr als beim letzten Mal. Und du? {partienHerausfordererHerrVogel > 0:Wieder ein|Lust auf ein} Endspiel? #sprecher:botHerrVogel #stimmung:laechelt
 {siegeHerausfordererHerrVogel == 0: -> bot_herr_vogel_rat ->}
 -> bot_herr_vogel_angebot
 
@@ -464,16 +464,16 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - siegeHerausfordererHerrVogel >= 3:
         Günter würde sagen: Angriff ist die beste Verteidigung. Das sage ich ihm nicht. #sprecher:botHerrVogel #stimmung:laechelt
     - siegeHerausfordererHerrVogel == 2:
-        Schon wieder früh erwischt. Ich komme gar nicht ins Endspiel. #sprecher:botHerrVogel #stimmung:ueberrascht
+        Schon wieder erwischt. Ich hätte die Pelikane zählen sollen. #sprecher:botHerrVogel #stimmung:ueberrascht
     - else:
-        Du hast mich früh erwischt. So weit bin ich gar nicht gekommen. #sprecher:botHerrVogel #stimmung:ueberrascht
+        Du hast mich erwischt. Ich habe wohl zu lange gewartet. #sprecher:botHerrVogel #stimmung:ueberrascht
     }
 - ausgangHerausfordererHerrVogel == "niederlage":
     {
     - partienHerausfordererHerrVogel >= siegeHerausfordererHerrVogel + remisHerausfordererHerrVogel + 2:
-        Wieder das Endspiel. Ruhig wie die Insel. #sprecher:botHerrVogel #stimmung:lacht
+        Wieder Geduld. Ruhig wie die Insel. #sprecher:botHerrVogel #stimmung:lacht
     - else:
-        Endspiel. Da fühle ich mich wohl. #sprecher:botHerrVogel #stimmung:lacht
+        Geduld. Damit fühle ich mich wohl. #sprecher:botHerrVogel #stimmung:lacht
     }
 - ausgangHerausfordererHerrVogel == "remis":
     {remisHerausfordererHerrVogel >= 2:Schon wieder remis. Zwei Könige und ein bisschen Wind.|Remis. Zwei Könige und ein bisschen Wind.} #sprecher:botHerrVogel #stimmung:laechelt
@@ -598,7 +598,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 {amplatz:Eine junge Frau mit Farbe an den Händen tritt einen Schritt zurück und betrachtet etwas, das nur sie sieht.|Eine junge Frau mit Farbe an den Händen sitzt da und betrachtet etwas, das nur sie sieht.} #sprecher:erzaehler
 Samira. Ich male, und ich opfere. Beides macht Flecken. #sprecher:botSamira #stimmung:laechelt
 Ein Opfer reißt die Stellung auf wie ein Pinselstrich das Weiß. Ob es stimmt, sehe ich hinterher. #sprecher:botSamira #stimmung:laechelt
-Ich komme aus Silicon Bay und male diese Woche die Schleuse. Mein Bruder David verkauft dort Platten. Er träumt leiser als ich. #sprecher:botSamira #stimmung:laechelt
+Ich male diese Woche die Schleuse. Zu Hause in Silicon Bay verkauft mein Bruder David Platten. Er träumt leiser als ich. #sprecher:botSamira #stimmung:laechelt
 -> bot_samira_rat ->
 -> bot_samira_angebot
 
@@ -765,9 +765,9 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererFrauWagner == "niederlage":
     {
     - partienHerausfordererFrauWagner >= siegeHerausfordererFrauWagner + remisHerausfordererFrauWagner + 2:
-        Wieder Endstation Endspiel. Da kenne ich jeden Meter. #sprecher:botFrauWagner #stimmung:lacht
+        Wieder Endstation. Die Strecke kenne ich, jeden Meter. #sprecher:botFrauWagner #stimmung:lacht
     - else:
-        Endstation Endspiel. #sprecher:botFrauWagner #stimmung:lacht
+        Endstation. Alle aussteigen. #sprecher:botFrauWagner #stimmung:lacht
     }
 - ausgangHerausfordererFrauWagner == "remis":
     {remisHerausfordererFrauWagner >= 2:Schon wieder remis. Halber Tank.|Remis. Halber Tank.} #sprecher:botFrauWagner #stimmung:laechelt
@@ -799,7 +799,7 @@ Mein alter Freund Vogel sitzt drüben auf der Pelikaninsel und wartet auf das En
 -> bot_guenter_angebot
 
 === bot_guenter_wieder ===
-Noch eine Runde? Ich bin warm! #sprecher:botGuenter #stimmung:laechelt
+{partienHerausfordererGuenter > 0:Noch eine|Jetzt eine} Runde? Ich bin warm! #sprecher:botGuenter #stimmung:laechelt
 {siegeHerausfordererGuenter == 0: -> bot_guenter_rat ->}
 -> bot_guenter_angebot
 
@@ -868,7 +868,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Schneller als du! Ha! #sprecher:botGuenter #stimmung:lacht
     }
 - ausgangHerausfordererGuenter == "remis":
-    {remisHerausfordererGuenter >= 2:Noch mal unentschieden! Remis? Dafür bin ich doch nicht gelaufen.|Remis? Dafür bin ich doch nicht gelaufen.} #sprecher:botGuenter #stimmung:laechelt
+    {remisHerausfordererGuenter >= 2:Schon wieder remis? Dafür bin ich doch nicht gelaufen.|Remis? Dafür bin ich doch nicht gelaufen.} #sprecher:botGuenter #stimmung:laechelt
 - else:
     Dann laufe ich weiter! #sprecher:botGuenter #stimmung:neutral
     -> END

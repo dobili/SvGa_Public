@@ -469,7 +469,7 @@ Something buzzes. One short, then two long. #sprecher:erzaehler
 Ward moves her king one square. The bridge can no longer be built. #sprecher:erzaehler
 Move by move it slips through {rivale}'s fingers. Ward just keeps stepping into the square {rivale} needs to pass – opposition. #sprecher:erzaehler
 After seventy moves {rivale} has lost. A won endgame, a pawn up. #sprecher:erzaehler
-A phone rings. The screen says “Dad”. #sprecher:erzaehler #klang:telefon
+A phone rings. The screen says “Dad.” #sprecher:erzaehler #klang:telefon
 {rivale} looks at it, three seconds, four. Then declines the call. #sprecher:erzaehler
 * [Look at {rivale}]
 - {rivale} throws something gray and flat onto the table. It skids across the board and knocks over the kings. #sprecher:erzaehler #klang:figuren_kippen #musik:aus
@@ -576,10 +576,10 @@ You built the bridge. And you got across. #sprecher:haraldsen #stimmung:laechelt
 // Ward nicht kennt, hält sie eine Nacht wach. Haraldsen bietet sie an; der Held entscheidet.
 === haraldsen_studie ===
 {studieAngeboten:
-    The study is still in my trouser pocket. It isn't getting any younger, and neither am I. #sprecher:haraldsen #stimmung:laechelt
+    The study is still in my pants pocket. It isn't getting any younger, and neither am I. #sprecher:haraldsen #stimmung:laechelt
 - else:
     ~ studieAngeboten = true
-    Haraldsen pats the pocket of his trousers. It crinkles. #sprecher:erzaehler
+    Haraldsen pats the pocket of his pants. It crinkles. #sprecher:erzaehler
     There's a study in there. A rook endgame, White to move and hold. #sprecher:haraldsen #stimmung:nachdenklich
     I've been carrying it around for thirty years. #sprecher:haraldsen #stimmung:nachdenklich
     Eleanor doesn't know it. If she sees it in the evening, she won't sleep all night. #sprecher:haraldsen #stimmung:lacht

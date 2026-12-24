@@ -372,7 +372,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererJana == "niederlage":
     {
     - partienHerausfordererJana >= siegeHerausfordererJana + remisHerausfordererJana + 2:
-        Schon wieder elegant! Zwei Gedichte an einem Tag. #sprecher:botJana #stimmung:lacht
+        Schon wieder elegant! Noch ein Gedicht. #sprecher:botJana #stimmung:lacht
     - else:
         Die elegante Lösung! Hast du sie gesehen? #sprecher:botJana #stimmung:lacht
     }
@@ -472,10 +472,10 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - partienHerausfordererFrauDemir >= siegeHerausfordererFrauDemir + remisHerausfordererFrauDemir + 2:
         Wieder wie geplant. Die Rechnung stimmt. #sprecher:botFrauDemir #stimmung:laechelt
     - else:
-        Endspiel, wie geplant. Danke. #sprecher:botFrauDemir #stimmung:laechelt
+        Wie geplant. Danke. #sprecher:botFrauDemir #stimmung:laechelt
     }
 - ausgangHerausfordererFrauDemir == "remis":
-    {remisHerausfordererFrauDemir >= 2:Schon wieder remis. Die Rechnung geht auf null auf.|Remis. Die Rechnung geht auf null auf.} #sprecher:botFrauDemir #stimmung:laechelt
+    {remisHerausfordererFrauDemir >= 2:Schon wieder remis. Die Rechnung geht genau auf.|Remis. Die Rechnung geht genau auf.} #sprecher:botFrauDemir #stimmung:laechelt
 - else:
     In Ordnung. Ich zeichne weiter. #sprecher:botFrauDemir #stimmung:neutral
     -> END
@@ -504,7 +504,7 @@ Meine Schwester Jana wohnt in Ironwood im blauen Stadthaus und träumt von schö
 -> bot_johanna_angebot
 
 === bot_johanna_wieder ===
-Noch ein Ritt übers Brett? #sprecher:botJohanna #stimmung:laechelt
+{partienHerausfordererJohanna > 0:Noch ein|Jetzt ein} Ritt übers Brett? #sprecher:botJohanna #stimmung:laechelt
 {siegeHerausfordererJohanna == 0: -> bot_johanna_rat ->}
 -> bot_johanna_angebot
 
@@ -708,7 +708,7 @@ Die Dame ist geölt. Los? #sprecher:botKatrin #stimmung:laechelt
 {ambroseFehlt(): ->->}
 {
 - einschaetzungGrob == "leichter":
-    Sie stürmt mit der Dame wie ein Dampfkessel ohne Ventil. Überstehe den Druck, dann zerplatzt er. #sprecher:ambrose #stimmung:nachdenklich
+    Sie stürmt mit der Dame wie ein Dampfkessel ohne Ventil. Überstehe den Druck, dann platzt der Kessel. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
     Ihre Dame kommt früh. Jage sie mit kleinen Figuren und entwickle dabei. #sprecher:ambrose #stimmung:nachdenklich
 - else:
@@ -798,7 +798,7 @@ Mein Sohn Marco macht die Führungen im Museum. Er kennt die Theorie. Ich kenne 
 -> bot_frau_romero_angebot
 
 === bot_frau_romero_wieder ===
-Eintopf ist fertig. Eine Partie noch dazu? #sprecher:botFrauRomero #stimmung:laechelt
+{amplatz:Eintopf ist fertig. Eine Partie noch dazu?|Die Küche hat Pause. Zeit für eine Partie?} #sprecher:botFrauRomero #stimmung:laechelt
 {siegeHerausfordererFrauRomero == 0: -> bot_frau_romero_rat ->}
 -> bot_frau_romero_angebot
 
@@ -855,9 +855,9 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - siegeHerausfordererFrauRomero >= 3:
         Du würdest in meiner Küche nichts anbrennen lassen. Das ist ein Kompliment. #sprecher:botFrauRomero #stimmung:laechelt
     - siegeHerausfordererFrauRomero == 2:
-        Schon wieder den falschen Bauern genommen. Ich koche zu gierig. #sprecher:botFrauRomero #stimmung:ueberrascht
+        Schon wieder zu gierig. Das Rezept muss ich ändern. #sprecher:botFrauRomero #stimmung:ueberrascht
     - else:
-        Den Bauern hätte ich nicht nehmen sollen. Merk ich mir. #sprecher:botFrauRomero #stimmung:ueberrascht
+        Ich war wohl zu gierig. Merk ich mir. #sprecher:botFrauRomero #stimmung:ueberrascht
     }
 - ausgangHerausfordererFrauRomero == "niederlage":
     {

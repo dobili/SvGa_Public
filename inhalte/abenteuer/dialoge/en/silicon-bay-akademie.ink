@@ -116,7 +116,7 @@ Behind the glass wall, a bright hall. White tables in two rows, screens with che
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 13): nach dem Blick in den Saal zurück zum Helden.
 It smells of nothing. #sprecher:erzaehler #schwenk:held
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 14): Dr. Lin steht jetzt an ihrem Schreibtisch (Szene und Tagesablauf) und wendet sich dem Helden zu, statt auf ihn zuzukommen.
-The woman at the desk turns to you. She is the first person in this city to look you in the eye. On her lab coat: “Dr. E. Lin”. #sprecher:erzaehler #gehe:lin>held
+The woman at the desk turns to you. She is the first person in this city to look you in the eye. On her lab coat: “Dr. E. Lin.” #sprecher:erzaehler #gehe:lin>held
 You're the kid with the four pins. {rivale} told me about you. #sprecher:lin #stimmung:froh
 Usually {rivale} never talks about anyone. #sprecher:lin #stimmung:froh
 * [“Four. Five soon.”]
@@ -169,7 +169,7 @@ That's enough for today. You sleep at the academy's hotel, on the twelfth floor.
 ->->
 
 === lin_schweigen_hm ===
-In the evening the academy is almost empty. In the dark window pane you try something out. A face, a “Hm”. #sprecher:erzaehler #uhr:abend #szenenbild:aus
+In the evening the academy is almost empty. In the dark window pane you try something out. A face, a “Hm.” #sprecher:erzaehler #uhr:abend #szenenbild:aus
 No. #sprecher:ambrose #stimmung:streng
 * [“With Dash it …”]
 // Lektorat 19.11.2026: Die Zeit-Hinweise laufen auch im Clubkampf; Ambrose flüstert nur über die Uhr.
@@ -338,7 +338,7 @@ Opening principles. I want to see whether you know them or just use them. #sprec
 === theo_serverraum ===
 ~ serverraumOffen = true
 // Plausibilität Nebenquests (11.12.2026): Theo weiß nur von den Berichten, wenn der Held sagt, dass {rivale} ihn schickt (victorFalschGesagt, silicon-bay-lobby).
-* [“{rivale} sent me. Where’s the raw data?”]
+* [“{rivale} sent me. Where's the raw data?”]
 - Theo glances around. Then he lowers his voice. #sprecher:erzaehler
 The raw data is downstairs in the server room. Nobody locks it, everything here is on camera anyway. #sprecher:theo #stimmung:nachdenklich
 -> END
@@ -441,7 +441,7 @@ Not yet. Please. #sprecher:nova #stimmung:ernst
 {serverraumOffen:
     The door to the server room is open a crack. Cold air drifts out. #sprecher:erzaehler
 - else:
-    The door says “Server Room – Staff Only”. It isn't locked. #sprecher:erzaehler
+    The door says “Server Room – Staff Only.” It isn't locked. #sprecher:erzaehler
     You have no business down there. Not yet. #sprecher:erzaehler
 }
 -> END

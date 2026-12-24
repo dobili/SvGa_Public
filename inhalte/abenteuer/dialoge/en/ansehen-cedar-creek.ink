@@ -52,7 +52,7 @@ VAR abschiedGesehen = false
     The “Please whisper” sign hangs crooked. Maybe someone laughed too loud. #sprecher:erzaehler
 - else:
     ~ angesehenSchildFluestern = true
-    A small sign hangs next to the window: “Please whisper”. #sprecher:erzaehler
+    A small sign hangs next to the window: “Please whisper.” #sprecher:erzaehler
     {not abschiedGesehen:
         Whispering. That I can do. #sprecher:ambrose #stimmung:laechelt
         You're the only one who can hear me anyway. #sprecher:ambrose #stimmung:laechelt
@@ -89,7 +89,7 @@ VAR abschiedGesehen = false
     On the back it says: “Lost the fight. Then won every chess game in town.” #sprecher:erzaehler
 - else:
     ~ angesehenBoxerfoto = true
-    A yellowed photo: a boxer with raised fists, and below it “Cedar Creek, 1923”. #sprecher:erzaehler
+    A yellowed photo: a boxer with raised fists, and below it “Cedar Creek, 1923.” #sprecher:erzaehler
     {not abschiedGesehen:
         A man with two talents. The second was the better one. #sprecher:ambrose #stimmung:laechelt
     }
@@ -130,7 +130,7 @@ VAR abschiedGesehen = false
 
 === automat ===
 {angesehenAutomat:
-    A gumball has been stuck in the machine for weeks. Mr. Boateng calls it “the monument”. #sprecher:erzaehler
+    A gumball has been stuck in the machine for weeks. Mr. Boateng calls it “the monument.” #sprecher:erzaehler
 - else:
     ~ angesehenAutomat = true
     A machine for detergent and gum. One gumball costs one coin. #sprecher:erzaehler

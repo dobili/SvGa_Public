@@ -58,7 +58,7 @@ Workers are putting on a new roof. The sign still leans against the wall, waitin
 On the construction fence next to the entrance, a note in Miss Odile's handwriting is taped up. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Der Zettel kann schon vor Odiles Hinweis auf die Wüste hängen; er nennt nur das Dach.
 // Plausibilität Nebenquests (11.12.2026): Odile hat die Wüste beim Simultan genannt, der Zettel hängt erst danach (simultanGedankt).
-“Come back when you’re home from the desert. The roof will be done by then.” #sprecher:erzaehler
+“Come back when you're home from the desert. The roof will be done by then.” #sprecher:erzaehler
 Inside, the workers are hammering on the roof. #sprecher:erzaehler
 -> END
 

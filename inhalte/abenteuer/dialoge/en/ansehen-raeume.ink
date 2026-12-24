@@ -55,7 +55,7 @@ VAR abschiedGesehen = false
     A list of results is tucked under the laptop. Almost every game ended in a draw. #sprecher:erzaehler
 - else:
     ~ angesehenPolizeiLaptopSchreibtisch = true
-    A closed laptop with a sticker on it. It says: “Police Chess Club, since 1962”. #sprecher:erzaehler
+    A closed laptop with a sticker on it. It says: “Police Chess Club, since 1962.” #sprecher:erzaehler
 }
 -> END
 
@@ -79,7 +79,7 @@ VAR abschiedGesehen = false
     At the very bottom of the chest lies a wooden chess piece. The king has lost the cross on his crown. #sprecher:erzaehler
 - else:
     ~ angesehenTurnhalleTruhe = true
-    An old wooden chest full of jump ropes and cones. A single gym shoe lies on top. #sprecher:erzaehler
+    An old wooden chest full of jump ropes and cones. A single sneaker lies on top. #sprecher:erzaehler
 }
 -> END
 

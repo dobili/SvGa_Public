@@ -638,7 +638,7 @@ Listen to her, she talks fast. #sprecher:remy #stimmung:neutral
 === lou_unterwegs ===
 {
 - tageszeit == "tag":
-    Lou is standing in the coffee shop, sorting sugar packets by colour. #sprecher:erzaehler
+    Lou is standing in the coffee shop, sorting sugar packets by color. #sprecher:erzaehler
     White, brown, white. That's not a plan. That's a pattern. #sprecher:lou #stimmung:laechelt
 - else:
     Lou is sitting outside on the bench by the tracks, sorting shells by the number of their ridges. #sprecher:erzaehler

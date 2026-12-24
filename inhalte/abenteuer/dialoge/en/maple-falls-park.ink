@@ -482,7 +482,7 @@ From the end of the boardwalk you can see the little waterfall behind the maples
     -> END
 }
 ~ initialenGefunden = true
-Someone has carved letters into the railing: “M. W. + E. C. 1952”. #sprecher:erzaehler
+Someone has carved letters into the railing: “M. W. + E. C. 1952.” #sprecher:erzaehler
 ~ gibFund("initialen1952")
 -> END
 

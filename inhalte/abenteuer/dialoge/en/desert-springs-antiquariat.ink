@@ -129,7 +129,7 @@ Ambrose has put his hand over his mouth. His shoulders shake, and you hear nothi
 He waited. #sprecher:ambrose #stimmung:riss #musik:ambrose.hale
 He really waited. He had a room prepared. #sprecher:ambrose #stimmung:ueberrascht
 Courage. He writes that it was courage. #sprecher:ambrose #stimmung:ueberrascht
-The man who called it “remarkably unnecessary”. #sprecher:ambrose #stimmung:ueberrascht
+The man who called it “remarkably unnecessary.” #sprecher:ambrose #stimmung:ueberrascht
 * [“He was ashamed.”]
 - For seven years. And I hated him for seven years, for a single word. #sprecher:ambrose #stimmung:bitter
 We were two stubborn mules, {held}. Two stubborn mules, and between us a whole country and {umschlagGeoeffnet:a postmaster with a fever|a letter that was never sent}. #sprecher:ambrose #stimmung:lachtOhneSpott

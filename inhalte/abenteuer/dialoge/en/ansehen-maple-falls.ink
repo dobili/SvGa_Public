@@ -47,7 +47,7 @@ VAR abschiedGesehen = false
     Plates rattle in the box. Among them lies a single white plastic pawn; nobody knows where it came from. #sprecher:erzaehler
 - else:
     ~ angesehenKartonKueche = true
-    A box labeled “Kitchen?”. The question mark is underlined three times. #sprecher:erzaehler
+    A box labeled “Kitchen?” The question mark is underlined three times. #sprecher:erzaehler
 }
 -> END
 
@@ -137,7 +137,7 @@ VAR abschiedGesehen = false
     {ersteLektionBesprochen:
         ~ angesehenZeitungen1961 = true
     }
-    A stack of newspapers from 1961, yellow and brittle. On top: “Miss Whitlock Wins County Chess Championship”. #sprecher:erzaehler
+    A stack of newspapers from 1961, yellow and brittle. On top: “Miss Whitlock Wins County Chess Championship.” #sprecher:erzaehler
     {ersteLektionBesprochen and not abschiedGesehen:
         A Whitlock who wins. At last. #sprecher:ambrose #stimmung:stolz
     }
@@ -153,13 +153,13 @@ VAR abschiedGesehen = false
     {ersteLektionBesprochen:
         The same steep handwriting as on the back of the Pointer card, letter for letter. #sprecher:erzaehler
     - else:
-        The crate stands with the others. “Bed linen”, “Letters 1970–1989”, “Christmas”. #sprecher:erzaehler
+        The crate stands with the others. “Bed linen”, “Letters 1970–1989”, “Christmas.” #sprecher:erzaehler
         All in the same steep handwriting. #sprecher:erzaehler
     }
 - else:
     ~ angesehenKisteWhitlock = true
-    A crate made of wood, not cardboard. On the lid, in steep, old-fashioned handwriting: “Whitlock – do not throw away”. #sprecher:erzaehler
-    On top lies a framed photo: a woman with a white bun, a chessboard in front of her. On the back: “Margaret, Sunday”. #sprecher:erzaehler #klang:holzklacken
+    A crate made of wood, not cardboard. On the lid, in steep, old-fashioned handwriting: “Whitlock – do not throw away.” #sprecher:erzaehler
+    On top lies a framed photo: a woman with a white bun, a chessboard in front of her. On the back: “Margaret, Sunday.” #sprecher:erzaehler #klang:holzklacken
     {ersteLektionBesprochen and not abschiedGesehen:
         She holds the king correctly. You can see that even in a picture. #sprecher:ambrose #stimmung:still
     }
@@ -170,10 +170,10 @@ VAR abschiedGesehen = false
 
 === pokalvitrine ===
 {angesehenPokalvitrine:
-    One spot in the trophy case is empty. Next to it, a note in Coach Delgado's handwriting: “Reserved”. #sprecher:erzaehler
+    One spot in the trophy case is empty. Next to it, a note in Coach Delgado's handwriting: “Reserved.” #sprecher:erzaehler
 - else:
     ~ angesehenPokalvitrine = true
-    The trophy case holds two trophies, both from 1994, engraved “County Chess Champions, Maple Falls School”. #sprecher:erzaehler
+    The trophy case holds two trophies, both from 1994, engraved “County Chess Champions, Maple Falls School.” #sprecher:erzaehler
 }
 -> END
 
@@ -212,7 +212,7 @@ VAR abschiedGesehen = false
     The screen is still off. Coach Delgado walks around it in a little curve every time. #sprecher:erzaehler
 - else:
     ~ angesehenBildschirmPult = true
-    A screen on a stand next to the teacher's desk, switched off. A sticker on the frame: “Perfect Move – Pilot School”. #sprecher:erzaehler
+    A screen on a stand next to the teacher's desk, switched off. A sticker on the frame: “Perfect Move – Pilot School.” #sprecher:erzaehler
     {not abschiedGesehen:
         A board that plays by itself. Against whom, exactly? #sprecher:ambrose #stimmung:still
     }

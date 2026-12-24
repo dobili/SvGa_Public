@@ -377,7 +377,7 @@ VAR amplatz = true
 VAR wetter = ""
 
 === plakat ===
-A poster on the square: “State Championship – Final at the Capital Arena”. Underneath, someone has written in pencil: “We're going!” #sprecher:erzaehler
+A poster on the square: “State Championship – Final at the Capital Arena.” Underneath, someone has written in pencil: “We're going!” #sprecher:erzaehler
 -> END
 
 === fernrohr ===

@@ -94,7 +94,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
 // Through the gold mine you can reach Ghost Town without the camp (clock run S4, 18.12.2026); like the
 // camp exit, the road to the lake only opens after the campfire (orte.json, transition wegCapital).
 - fernpartieGespielt and not lagerfeuerGesehen and not arenaGesehen:
-    The road runs east towards the lake. #sprecher:erzaehler
+    The road runs east toward the lake. #sprecher:erzaehler
     Camp first! Mae wrote that they're saving the campfire for us. #sprecher:juno #stimmung:froh
     Pinewood is beyond the dust road, twenty miles west. The championship doesn't start for a few days. #sprecher:mutter #stimmung:laechelt
 - fernpartieGespielt and not ambroseSagtEsGesehen:
@@ -103,13 +103,13 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
     -> nacht_ambrose
 - fernpartieGespielt:
     The night is short and cool. You hardly sleep, and you don't mind. #sprecher:erzaehler
-    The next morning a bus stops at the edge of town: “Great Lakes, Capital Arena”. {rivale} gets on. You take the path along the lake. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
+    The next morning a bus stops at the edge of town: “Great Lakes, Capital Arena.” {rivale} gets on. You take the path along the lake. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
     {not seeErreichtGesehen:
         ~ seeErreichtGesehen = true
         Beyond the hills the colors come back. Then a lake lies before you, so big you can't see the far shore. #sprecher:erzaehler
     }
 - else:
-    The road runs east towards the lake. First you want to finish something here. #sprecher:erzaehler
+    The road runs east toward the lake. First you want to finish something here. #sprecher:erzaehler
 }
 -> END
 
@@ -186,7 +186,7 @@ Good move. #sprecher:ambrose #stimmung:laechelt
 You tell her. She blushes. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
 // Plausibilität (11.12.2026): {rivale} wusste von Juno, wohin ihr fahrt (Bitte an der Bergstation).
-Since Crossroads, Juno has written to {rivale} every evening about where you’re going. Last night’s message said: Ghost Town. #sprecher:erzaehler
+Since Crossroads, Juno has written to {rivale} every evening about where you're going. Last night's message said: Ghost Town. #sprecher:erzaehler
 ~ grabBusGekommen = true
 A long-distance bus stops at the stop at the end of main street, where hardly anything ever stops. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle #fahrzeug:ueberlandbus>ankunft>aus:victorBus>zu:50,24
 {rivalin:A girl|A boy} gets off with a backpack and a small old book. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
@@ -318,7 +318,7 @@ A rusty anvil in the sand. A horseshoe still lies on it, as if the blacksmith ha
     Visitors! Twice in one year. That's a record for Ghost Town. #sprecher:pruitt #stimmung:froh
 }
 I want to give the stone without a name a sign. A grave without a name is like a house without a door. #sprecher:pruitt #stimmung:nachdenklich
-But the parish register says “Name illegible”. And I don't write anything I can't prove. #sprecher:pruitt #stimmung:nachdenklich
+But the parish register says “Name illegible.” And I don't write anything I can't prove. #sprecher:pruitt #stimmung:nachdenklich
 * {gefundenUmschlag} [Show the empty envelope from Ironwood]
     ~ umschlagGezeigt = true
     You lay the envelope in front of him: “To Mr. A. Whitlock, Esq., New Orleans.” #sprecher:erzaehler

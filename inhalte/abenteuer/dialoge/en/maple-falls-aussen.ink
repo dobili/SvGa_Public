@@ -161,7 +161,7 @@ You turn around. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 // Gespräch mit Juno, noch vor dem Clubraum; die Uhr steht auf 14, bevor die Karte sich aufstellt. Der
 // Merker folgt erst am Ende: Wer mitten im Bild neu lädt, sieht es beim nächsten Durchgehen noch einmal.
 === schulvormittag ===
-In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!”. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
+In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!” #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
 At recess she shows you the way. Twice, in case you forget. #sprecher:erzaehler
 After the last period the school bell rings. #sprecher:erzaehler #klang:schulglocke #uhr:14
 ~ schulVormittagGesehen = true
@@ -382,7 +382,7 @@ That's bad for the back. #sprecher:calloway #stimmung:nachdenklich
 - Margaret never carries more than one. She says there's time. #sprecher:calloway #stimmung:laechelt
 Every Sunday she plays chess. Against people she has never seen. #sprecher:calloway #stimmung:laechelt
 By mail. One move, one stamp. #sprecher:calloway #stimmung:laechelt
-She says “plays”. Not “played”. #sprecher:erzaehler #pause
+She says “plays.” Not “played.” #sprecher:erzaehler #pause
 Nobody ever opened the boxes in the attic. Not even her. #sprecher:calloway #stimmung:nachdenklich
 Then she blinks, as if coming back from far away, and smiles. #sprecher:erzaehler
 You'll be late for school, child. #sprecher:calloway #stimmung:froh
@@ -428,7 +428,7 @@ People who know how to lose. Then she would not have liked me. #sprecher:ambrose
 On the second chair sits a boy in a bike helmet, holding five cards like a fan. Owen Fisk from across the street. #sprecher:erzaehler
 I'm teaching him rummy. He's teaching me how to turn up the volume on a phone. #sprecher:calloway #stimmung:froh
 Margaret never played cards. She thought cards were luck, and luck was too loud for her. #sprecher:calloway #stimmung:nachdenklich
-She says “played”. Not “plays” anymore. #sprecher:erzaehler #pause
+She says “played.” Not “plays” anymore. #sprecher:erzaehler #pause
 * [“You miss her.”]
     Every Sunday. But at least the chair isn't empty anymore. #sprecher:calloway #stimmung:laechelt
 * [“Owen, you're holding the cards backwards.”]

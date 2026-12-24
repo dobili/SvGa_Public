@@ -381,7 +381,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Schneller gewesen! Ha! #sprecher:botErik #stimmung:lacht
     }
 - ausgangHerausfordererErik == "remis":
-    {remisHerausfordererErik >= 2:Noch mal unentschieden! Remis? Das ist mir zu langsam.|Remis? Das ist mir zu langsam.} #sprecher:botErik #stimmung:laechelt
+    {remisHerausfordererErik >= 2:Schon wieder remis? Das ist mir zu langsam.|Remis? Das ist mir zu langsam.} #sprecher:botErik #stimmung:laechelt
 - else:
     Schade. Ich drehe noch eine Runde. #sprecher:botErik #stimmung:neutral
     -> END
@@ -518,7 +518,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 {amplatz:Hinter dem Spieltisch des Ladens stellt eine Frau Figuren auf, als würde sie einem Kind eine Gabel zeigen.|Eine Frau stellt auf einem Taschenbrett Figuren auf, als würde sie einem Kind eine Gabel zeigen.} #sprecher:erzaehler
 {amplatz:Willkommen im „Bim Bum“. Ich bin Leyla.|Ich bin Leyla, vom Spielwarenladen „Bim Bum“.} Kostüme, Spiele und Schach, alles, was Spaß macht. #sprecher:botLeyla #stimmung:lacht
 Taktik sehe ich schnell, so wie andere Farben sehen. Gabel, Spieß, Fesselung, zack, wenn eine da ist. #sprecher:botLeyla #stimmung:laechelt
-Nur wenn es ruhig wird, verliere ich den Faden. Mein Mann Simon spielt abends im Pavillon, der sucht die schönen Züge. Ich finde die schnellen. #sprecher:botLeyla #stimmung:laechelt
+Nur wenn es ruhig wird, verliere ich den Faden. Mein Mann Simon spielt nachmittags im Pavillon, der sucht die schönen Züge. Ich finde die schnellen. #sprecher:botLeyla #stimmung:laechelt
 -> bot_leyla_rat ->
 -> bot_leyla_angebot
 

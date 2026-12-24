@@ -190,7 +190,7 @@ He's frighteningly good at it. #sprecher:coachDelgado #stimmung:lacht
 
 === wegweiser ===
 A signpost with signs in every direction: Maple Falls, Cedar Creek, Riverton, Ironwood, Silicon Bay, Port Delacroix, Desert Springs, Summit City. #sprecher:erzaehler
-At the very top, freshly screwed on: “Capital Arena – State Championship”. #sprecher:erzaehler
+At the very top, freshly screwed on: “Capital Arena – State Championship.” #sprecher:erzaehler
 {novaBitteGehoert:
     {not abschiedGesehen:
         Eight towns. And in each one I learned something, or unlearned it. #sprecher:ambrose #stimmung:friedlich
@@ -203,7 +203,7 @@ The road leads back across the prairie, toward the geysers and the mountains. #s
 -> END
 
 === weg_pinewood ===
-A hiking trail leads west into the woods. A sign: “Long-Distance Trail – Pinewood Camp”. #sprecher:erzaehler
+A hiking trail leads west into the woods. A sign: “Long-Distance Trail – Pinewood Camp.” #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Viehgatter (Sperre S13, Q4)

@@ -197,7 +197,7 @@ From a kitchen nearby comes the smell of sugared dough. #sprecher:erzaehler
 // Gutachten L3.10: der Rahmen beim ersten Brett, gleich an welchem Haus.
 === brett_erstes ===
 Knocking on strangers' doors, in a town where yesterday they said you cheat. Nobody slams the door. #sprecher:erzaehler
-Nobody is talking beside you. Nobody says “move fourteen”. #sprecher:erzaehler
+Nobody is talking beside you. Nobody says “move fourteen.” #sprecher:erzaehler
 It's quiet in your head, for the first time since summer. It's good. #sprecher:erzaehler #pause
 And it's like a missing tooth. #sprecher:erzaehler
 -> END
@@ -220,7 +220,7 @@ She sings softly while she works, something in French that sounds very old. #spr
 At the other end Remy is tuning his trumpet. He looks at the cart. #sprecher:erzaehler #schwenk:remy
 Then he looks away. #sprecher:erzaehler
 * [Go to the tent]
-- Remy packs away his trumpet. He and Lou head out, down to the harbour. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
+- Remy packs away his trumpet. He and Lou head out, down to the harbor. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
 // Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
 {tageszeit == "abend" or tageszeit == "nacht": -> bretter_nacht ->}
 At the quay Remy rehearses with the brass band. You listen from a bollard. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13

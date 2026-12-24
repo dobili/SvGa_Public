@@ -15,6 +15,7 @@
 
 EXTERNAL beginnePartie(begegnung)
 
+VAR zuegeHerausfordererGmBerglund = 0
 VAR held = "Du"
 // Aus maple-falls-dachboden.ink, port-delacroix-turnhalle.ink, weg-delacroix-desert.ink und
 // capital-arena-aussen.ink: Wann Ambrose da ist. Hier nur gelesen.
@@ -202,7 +203,7 @@ Ein alter Mann mit weißem Bart und Brille tritt ungeduldig von einem Fuß auf d
 Walter! Opa Walter für alle, die schnell genug fragen. Ich ziehe, bevor du ausgeatmet hast. #sprecher:botOpaWalter #stimmung:laechelt
 Ich bin zur Luftkur hier oben in den Bergen. Meine Ilse hütet derweil unser Stadthaus in Capital Arena. #sprecher:botOpaWalter #stimmung:laechelt
 Sie sucht seit sechzig Jahren den schönen Zug. Ich finde den schnellen. #sprecher:botOpaWalter #stimmung:laechelt
-Jeden Tag spielen wir eine Partie, jetzt eben per Brief, meistens gewinne ich. Sie sagt, ihre Züge seien schöner. Stimmt sogar. #sprecher:botOpaWalter #stimmung:laechelt
+Zu Hause spielen wir jeden Tag eine Partie, jetzt ziehen wir per Brief. Meistens gewinne ich. Sie sagt, ihre Züge seien schöner. Stimmt sogar. #sprecher:botOpaWalter #stimmung:laechelt
 Fehler mache ich kaum. Nur wenn ich zu sehr hetze, dann wackelt es. #sprecher:botOpaWalter #stimmung:laechelt
 -> bot_opa_walter_rat ->
 -> bot_opa_walter_angebot
@@ -470,7 +471,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - partienHerausfordererGmIvanova >= siegeHerausfordererGmIvanova + remisHerausfordererGmIvanova + 2:
         Wieder das Endspiel. Lerne es, dann sehen wir weiter. #sprecher:botGmIvanova #stimmung:lacht
     - else:
-        Turm und Bauer gegen Turm. Wie in meinen Büchern. #sprecher:botGmIvanova #stimmung:lacht
+        Vereinfacht, dann entschieden. Wie in meinen Büchern. #sprecher:botGmIvanova #stimmung:lacht
     }
 - ausgangHerausfordererGmIvanova == "remis":
     {remisHerausfordererGmIvanova >= 2:Schon wieder remis. Das Endspiel war ausgeglichen. Korrekt.|Remis. Das Endspiel war ausgeglichen. Korrekt.} #sprecher:botGmIvanova #stimmung:laechelt
@@ -693,7 +694,10 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 Ein hagerer alter Mann mit weißem Haar und dunkler Brille hebt den Kopf, als hätte er schon lange Besuch erwartet. #sprecher:erzaehler
 Berglund. Früher Großmeister, heute einer, der den Fröschen zuhört. #sprecher:botGmBerglund #stimmung:laechelt
 Ich spiele alles: Angriff, Verteidigung, Endspiel. Ich hatte vierzig Jahre Zeit, jede Ecke des Bretts kennenzulernen. #sprecher:botGmBerglund #stimmung:laechelt
-In Summit City wohnt Novak und baut immer noch seine großen Pläne. Als Jungen haben wir jede Woche gespielt, und er hat mich fast immer geschlagen. Später bin ich ihm davongezogen, aber im direkten Vergleich führt er bis heute. Das ärgert mich mehr als jede verlorene Turnierpartie. #sprecher:botGmBerglund #stimmung:laechelt
+In Summit City wohnt Novak und baut immer noch seine großen Pläne. #sprecher:botGmBerglund #stimmung:laechelt
+Als Jungen haben wir jede Woche gespielt, und er hat mich fast immer geschlagen. #sprecher:botGmBerglund #stimmung:laechelt
+Später bin ich ihm davongezogen, aber im direkten Vergleich führt er bis heute. #sprecher:botGmBerglund #stimmung:laechelt
+Das ärgert mich mehr als jede verlorene Turnierpartie. #sprecher:botGmBerglund #stimmung:laechelt
 Hierher kommt fast niemand. Wer kommt, will meistens spielen. #sprecher:botGmBerglund #stimmung:laechelt
 -> bot_gm_berglund_rat ->
 -> bot_gm_berglund_angebot
@@ -763,12 +767,12 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererGmBerglund == "niederlage":
     {
     - partienHerausfordererGmBerglund >= siegeHerausfordererGmBerglund + remisHerausfordererGmBerglund + 2:
-        Wieder bis zum dreißigsten Zug gut. Beim nächsten Mal weiter. #sprecher:botGmBerglund #stimmung:lacht
+        {zuegeHerausfordererGmBerglund >= 30:Wieder bis zum dreißigsten Zug gut. Beim nächsten Mal weiter.|Wieder gut angefangen. Beim nächsten Mal weiter.} #sprecher:botGmBerglund #stimmung:lacht
     - else:
-        Gut gespielt bis zum dreißigsten Zug. Dann nicht mehr. #sprecher:botGmBerglund #stimmung:lacht
+        {zuegeHerausfordererGmBerglund >= 30:Gut gespielt bis zum dreißigsten Zug. Dann nicht mehr.|Gut angefangen. Dann nicht mehr.} #sprecher:botGmBerglund #stimmung:lacht
     }
 - ausgangHerausfordererGmBerglund == "remis":
-    {remisHerausfordererGmBerglund >= 2:Noch mal unentschieden! Remis gegen mich. Das schaffen nicht viele.|Remis gegen mich. Das schaffen nicht viele.} #sprecher:botGmBerglund #stimmung:laechelt
+    {remisHerausfordererGmBerglund >= 2:Wieder remis gegen mich. Das schaffen nicht viele.|Remis gegen mich. Das schaffen nicht viele.} #sprecher:botGmBerglund #stimmung:laechelt
 - else:
     Ich warte. Darin bin ich gut. #sprecher:botGmBerglund #stimmung:neutral
     -> END

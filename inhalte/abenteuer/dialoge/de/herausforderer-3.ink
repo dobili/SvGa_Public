@@ -446,7 +446,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 + [„Spielen wir.“]
     -> bot_yusuf_partie
 + [„Nicht jetzt.“]
-    Dann werf ich weiter Kiesel. #sprecher:botYusuf #stimmung:neutral
+    {amplatz:Dann werf ich weiter Kiesel.|Dann werf ich nachher wieder Kiesel.} #sprecher:botYusuf #stimmung:neutral
     -> END
 
 === bot_yusuf_partie ===
@@ -475,9 +475,9 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Zack! Siehst du, manchmal knallt es doch. #sprecher:botYusuf #stimmung:lacht
     }
 - ausgangHerausfordererYusuf == "remis":
-    {remisHerausfordererYusuf >= 2:Noch mal unentschieden! Remis? Ohne Knall? Schade.|Remis? Ohne Knall? Schade.} #sprecher:botYusuf #stimmung:laechelt
+    {remisHerausfordererYusuf >= 2:Noch mal unentschieden! Wieder ohne Knall? Schade.|Remis? Ohne Knall? Schade.} #sprecher:botYusuf #stimmung:laechelt
 - else:
-    Dann werf ich weiter Kiesel. #sprecher:botYusuf #stimmung:neutral
+    {amplatz:Dann werf ich weiter Kiesel.|Dann werf ich nachher wieder Kiesel.} #sprecher:botYusuf #stimmung:neutral
     -> END
 }
 + [„Noch eine.“]
@@ -570,7 +570,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - partienHerausfordererSvenja >= siegeHerausfordererSvenja + remisHerausfordererSvenja + 2:
         Schon wieder geklappt! Noch ein Traum, der wahr geworden ist! #sprecher:botSvenja #stimmung:lacht
     - else:
-        Es hat geklappt! Das große Opfer! Ich glaub's nicht. #sprecher:botSvenja #stimmung:lacht
+        Gewonnen! Fast wie in meinem Traum. Ich glaub's nicht. #sprecher:botSvenja #stimmung:lacht
     }
 - ausgangHerausfordererSvenja == "remis":
     {remisHerausfordererSvenja >= 2:Schon wieder remis. Ein halber Traum.|Remis. Ein halber Traum.} #sprecher:botSvenja #stimmung:laechelt
@@ -742,7 +742,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 + [„Spielen wir.“]
     -> bot_frau_albrecht_partie
 + [„Nicht jetzt.“]
-    Dann betrachte ich weiter den Pavillon. #sprecher:botFrauAlbrecht #stimmung:neutral
+    {amplatz:Dann betrachte ich weiter den Pavillon.|Dann gehe ich nachher wieder zum Pavillon.} #sprecher:botFrauAlbrecht #stimmung:neutral
     -> END
 
 === bot_frau_albrecht_partie ===
@@ -773,7 +773,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererFrauAlbrecht == "remis":
     {remisHerausfordererFrauAlbrecht >= 2:Schon wieder remis. Ein hübsches Gleichgewicht.|Remis. Ein hübsches Gleichgewicht.} #sprecher:botFrauAlbrecht #stimmung:laechelt
 - else:
-    Dann betrachte ich weiter den Pavillon. #sprecher:botFrauAlbrecht #stimmung:neutral
+    {amplatz:Dann betrachte ich weiter den Pavillon.|Dann gehe ich nachher wieder zum Pavillon.} #sprecher:botFrauAlbrecht #stimmung:neutral
     -> END
 }
 + [„Noch eine.“]
@@ -864,12 +864,12 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererElla == "niederlage":
     {
     - partienHerausfordererElla >= siegeHerausfordererElla + remisHerausfordererElla + 2:
-        Aufgeschrieben: wieder verloren. Aber du hältst länger durch als beim ersten Mal. #sprecher:botElla #stimmung:lacht
+        Aufgeschrieben: wieder verloren. Aber du kommst wieder, das schreibe ich auch auf. #sprecher:botElla #stimmung:lacht
     - else:
         Aufgeschrieben: verloren. Nächstes Mal vielleicht. #sprecher:botElla #stimmung:lacht
     }
 - ausgangHerausfordererElla == "remis":
-    {remisHerausfordererElla >= 2:Noch mal unentschieden! Aufgeschrieben: remis. Genau gleich gut.|Aufgeschrieben: remis. Genau gleich gut.} #sprecher:botElla #stimmung:laechelt
+    {remisHerausfordererElla >= 2:Aufgeschrieben: noch mal remis. Genau gleich gut.|Aufgeschrieben: remis. Genau gleich gut.} #sprecher:botElla #stimmung:laechelt
 - else:
     Dann schreibe ich nichts auf. #sprecher:botElla #stimmung:neutral
     -> END

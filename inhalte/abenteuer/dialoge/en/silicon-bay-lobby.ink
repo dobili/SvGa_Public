@@ -155,17 +155,17 @@ Please smile for the camera. #sprecher:empfangsroboter #stimmung:laechelt
 // erst nach der Bergstation kommt, erkennt die Schrift und braucht die Quest nicht mehr.
 {
 - notizbuchseiteFotografiert and victorSeiteGegeben:
-    The display case “Hale – Engineers since 1850”. The page missing here, you know it now. #sprecher:erzaehler
+    The display case “Hale – Engineers since 1850.” The page missing here, you know it now. #sprecher:erzaehler
     -> END
 - notizbuchseiteFotografiert:
-    The display case “Hale – Engineers since 1850”. The notebook lies open; the page is still missing. #sprecher:erzaehler
+    The display case “Hale – Engineers since 1850.” The notebook lies open; the page is still missing. #sprecher:erzaehler
     -> END
 - victorSeiteGegeben: -> vitrine_spaet
 }
 -> vitrine_erstmals
 
 === vitrine_spaet ===
-The display case “Hale – Engineers since 1850”. On a stand lies a notebook, chess moves in two columns. #sprecher:erzaehler
+The display case “Hale – Engineers since 1850.” On a stand lies a notebook, chess moves in two columns. #sprecher:erzaehler
 The right-hand page has been torn out. You know the handwriting: the page was in {rivale}'s book at the mountain station. #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):
     My moves on the left, his reply is missing. We both know where it is. #sprecher:ambrose #stimmung:still

@@ -133,7 +133,7 @@ Another race? #sprecher:earl #stimmung:laechelt
 ~ neonRepariert = true
 Earl turns the bent glass tube in his hand. Then he gets a ladder out of the truck. #sprecher:erzaehler
 I said take it with you. And you bring it back to me. #sprecher:earl #stimmung:froh
-A click, a hum. Above the door it glows pink: “KING'S DINER”. #sprecher:erzaehler
+A click, a hum. Above the door it glows pink: “KING'S DINER.” #sprecher:erzaehler
 {not abschiedGesehen:
     Since eighty-nine. And nobody missed it. #sprecher:ambrose #stimmung:nachdenklich
     I know the feeling. #sprecher:ambrose #stimmung:nachdenklich
@@ -169,7 +169,7 @@ A board hangs next to the register: “Three endgames. Solve them all and the co
     -> END
 }
 ~ neonGefunden = true
-Behind the diner, among empty crates, lies a bent glass tube in the shape of a “K”. #sprecher:erzaehler
+Behind the diner, among empty crates, lies a bent glass tube in the shape of a “K.” #sprecher:erzaehler
 // Earl lehnt vorn an der Wand des Diners (Szene); er kommt um die Ecke nach hinten (Sichtprüfung
 // 28.11.2026: Vorher sah er „aus der Hintertür“, stand aber 21 Felder weit auf dem Fernfahrerplatz).
 {earlGetroffen:Earl|A man in a cap} comes around the corner of the diner with his coffee mug. #sprecher:erzaehler #gehe:earl>held
@@ -270,7 +270,7 @@ My rig's up at the pull-out on the mountain road. Have a look at it when you pas
 }
 A chalk knight is drawn on the outside wall of the diner, next to the entrance. #sprecher:erzaehler
 Below it, very small: “Inside, at the narrow door: knock three times.” #sprecher:erzaehler
-At the very bottom a small arrow, and next to it: “Lumberjacks”. #sprecher:erzaehler
+At the very bottom a small arrow, and next to it: “Lumberjacks.” #sprecher:erzaehler
 ~ kreide3Gezaehlt = true
 ~ kreideTreffpunkte = kreideTreffpunkte + 1
 ~ gibFund("kreide3")
@@ -359,7 +359,7 @@ Nobody back here knows my real name. I don't need it, either. #sprecher:ruthKeen
 // ---------------------------------------------------------------- Ansehen
 
 === reklame ===
-A big billboard: “King's Diner – 2 miles”. The diner is barely two hundred steps away. #sprecher:erzaehler
+A big billboard: “King's Diner – 2 miles.” The diner is barely two hundred steps away. #sprecher:erzaehler
 -> END
 
 === motelschild ===
@@ -387,7 +387,7 @@ Cold water trickles from the rock into a stone trough. You take a few sips. #spr
     The semi is still in the pull-out. The crates hum. #sprecher:erzaehler
     -> END
 }
-A blue semi stands in the pull-out. The crates carry the Perfect Move logo, sealed, destination “Mountains”. #sprecher:erzaehler
+A blue semi stands in the pull-out. The crates carry the Perfect Move logo, sealed, destination “Mountains.” #sprecher:erzaehler
 If you put your ear to a crate, it hums. A waybill is tucked under the windshield wiper. #sprecher:erzaehler
 ~ spurPM4Gezaehlt = true
 ~ spurenPM = spurenPM + 1

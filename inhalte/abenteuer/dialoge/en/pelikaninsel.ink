@@ -154,17 +154,17 @@ A little tin finch hangs from a post. Below it, stuck in the sand, is a white bo
 === old_pete_unterwegs ===
 {
 - tageszeit == "morgen":
-    {peteGetroffen:Old Pete|An old man in a woolly hat} is standing by the bollard, looking across at the ferry. #sprecher:erzaehler
+    {peteGetroffen:Old Pete|An old man in a knit cap} is standing by the bollard, looking across at the ferry. #sprecher:erzaehler
     First see who's coming. Then the nets. #sprecher:oldPete #stimmung:laechelt
 - tageszeit == "tag":
-    {peteGetroffen:Old Pete|An old man in a woolly hat} is standing by the barrels, peeling an apple with his pocketknife. #sprecher:erzaehler
+    {peteGetroffen:Old Pete|An old man in a knit cap} is standing by the barrels, peeling an apple with his pocketknife. #sprecher:erzaehler
     Lunch. At one I'm back at the nets.{not netzeBestanden: Come by, four eyes find the hole faster.} #sprecher:oldPete #stimmung:laechelt
 - tageszeit == "abend":
-    {peteGetroffen:Old Pete|An old man in a woolly hat} is standing at the beacon, looking out over the water. #sprecher:erzaehler
+    {peteGetroffen:Old Pete|An old man in a knit cap} is standing at the beacon, looking out over the water. #sprecher:erzaehler
     In the evening I count the boats coming home. All of them today. #sprecher:oldPete #stimmung:laechelt
     {not netzeBestanden: From nine tomorrow I'll be looking for the hole in the big net. Four eyes find it faster. #sprecher:oldPete #stimmung:nachdenklich}
 - else:
-    {peteGetroffen:Old Pete|An old man in a woolly hat} is standing at the round table in the stilt house, shuffling a deck of cards. #sprecher:erzaehler
+    {peteGetroffen:Old Pete|An old man in a knit cap} is standing at the round table in the stilt house, shuffling a deck of cards. #sprecher:erzaehler
     At night I play cards against myself. I always lose by a hair. #sprecher:oldPete #stimmung:lacht
     {not netzeBestanden: From nine tomorrow I'll be looking for the hole in the big net. Four eyes find it faster. #sprecher:oldPete #stimmung:nachdenklich}
 }

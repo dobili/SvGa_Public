@@ -426,7 +426,7 @@ I'll stay by the door, if you allow. In other people's childhood rooms a gentlem
 A museum. They put things behind glass here that I still used. #sprecher:ambrose #stimmung:ueberrascht
 Dear me, this ticket window is younger than I am and already counts as an antiquity. #sprecher:ambrose #stimmung:lacht
 * [Then you belong behind glass too. #gedanke]
-    By all means. But with good light and a sign that says “Master”. #sprecher:ambrose #stimmung:stolz
+    By all means. But with good light and a sign that says “Master.” #sprecher:ambrose #stimmung:stolz
 * [Do you recognize anything? #gedanke]
     The little locomotive there. A big one like it once blew the hat right off my head. #sprecher:ambrose #stimmung:lacht
 * [The clock is running slow. #gedanke]

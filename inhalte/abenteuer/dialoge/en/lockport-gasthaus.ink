@@ -74,7 +74,7 @@ A photo of the lock during a flood: only the cranks still poke out of the water,
 -> END
 
 === kegelkoenig ===
-The board reads “Bowling King of the Month”. Beneath it, not wiped off in over thirty years: Henrik. #sprecher:erzaehler
+The board reads “Bowling King of the Month.” Beneath it, not wiped off in over thirty years: Henrik. #sprecher:erzaehler
 {not abschiedGesehen:
     Some thrones simply stay occupied. #sprecher:ambrose #stimmung:laechelt
 }

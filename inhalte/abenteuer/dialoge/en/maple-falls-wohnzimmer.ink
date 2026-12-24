@@ -505,7 +505,7 @@ Sit down, sweetheart. The fries are coming. #sprecher:mutter #stimmung:laechelt
 The diner on Main Street is long and narrow like a railroad car. Red booths, a tin counter. #sprecher:erzaehler #musik:diner #geraeusch:diner_kueche #klang:tuerglocke #schwenk:hector
 It smells of onions and coffee. An old song plays softly from the jukebox. #sprecher:erzaehler #gehe:held>mutterDiner
 Order up! #sprecher:hector #stimmung:froh
-{hectorGetroffen:Hector calls it into the kitchen, even though there's nobody in the kitchen but him.|He calls it into the kitchen, even though there's nobody in the kitchen but him. His apron says “Hector”.} #sprecher:erzaehler #schwenk:hector
+{hectorGetroffen:Hector calls it into the kitchen, even though there's nobody in the kitchen but him.|He calls it into the kitchen, even though there's nobody in the kitchen but him. His apron says “Hector.”} #sprecher:erzaehler #schwenk:hector
 He sets paper placemats in front of you. On them, a chessboard: “Puzzle of the Week: White to move and mate in one.” #sprecher:erzaehler #gehe:hector>held #schwenk:held
 Take two. It's a hard one this week. #sprecher:hector #stimmung:nachdenklich
 I can't figure it out. #sprecher:hector #stimmung:nachdenklich

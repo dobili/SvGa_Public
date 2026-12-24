@@ -177,7 +177,7 @@ On foot, along the canal, it takes longer. #sprecher:erzaehler
 === bus_silicon_bay ===
 {
 - not einladungGesehen:
-    A long-distance bus stops at the highway: “Silicon Bay”. What would you want there? #sprecher:erzaehler
+    A long-distance bus stops at the highway: “Silicon Bay.” What would you want there? #sprecher:erzaehler
     -> END
 - not weihnachtenGesehen: -> weihnachten_bushalt
 - abfahrtSiliconGesehen:
@@ -415,7 +415,7 @@ It starts to snow. The first flakes of the year settle on the sign and on the ro
 
 === studientage_einladung ===
 Before anyone says anything, Juno's phone buzzes. #sprecher:erzaehler
-Mrs. Okafor! Study days at the library, the whole autumn break. Ivy and Jonah are coming too. #sprecher:juno #stimmung:froh
+Mrs. Okafor! Study days at the library, the whole fall break. Ivy and Jonah are coming too. #sprecher:juno #stimmung:froh
 Anyone who wants can sleep in the reading room. Between the endgame books. #sprecher:juno #stimmung:froh
 * [“Let's go.”]
     -> studientage
@@ -556,14 +556,14 @@ What did {rivale} want? #sprecher:juno #stimmung:nachdenklich
 - She reads. She turns the card over and reads the back out loud. #sprecher:erzaehler
 // Hauptweg (11.12.2026): Die Einladung nennt die Anreise wie jede Turniereinladung; Juno kennt den Fernbus von der Haltestelle.
 “Getting here: long-distance bus to the rest stop on the highway, then on foot across the glass bridge.” The bus stops here on the highway. The sign is at the bus stop. #sprecher:juno #stimmung:froh
-She opens the journal and writes across the page: “Silicon Bay”. #sprecher:erzaehler
+She opens the journal and writes across the page: “Silicon Bay.” #sprecher:erzaehler
 After a moment's thought, a question mark after it. In glitter. #sprecher:erzaehler #bild:tagebuch_silicon_bay
 -> END
 
 // ---------------------------------------------------------------- Gegenstände
 
 === eisenwarenfenster ===
-In the hardware store window: screws in jars, three lanterns, a bike chain and a handwritten sign: “It holds”. #sprecher:erzaehler
+In the hardware store window: screws in jars, three lanterns, a bike chain and a handwritten sign: “It holds.” #sprecher:erzaehler
 -> END
 
 === kreidebrett ===

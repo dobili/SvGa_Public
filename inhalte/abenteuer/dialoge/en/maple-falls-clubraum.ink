@@ -118,7 +118,7 @@ Trophies from 1994, a poster: COUNT FIRST. #sprecher:erzaehler #schwenk:plakatZa
 // schon vorher im Clubraum standen, bekommen beides hier.
 {not schulVormittagGesehen:
     ~ schulVormittagGesehen = true
-    In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!”. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
+    In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!” #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
     At recess she shows you the way. Twice, in case you forget. #sprecher:erzaehler
     After the last period: Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #klang:schulglocke #uhr:14 #szenenbild:aus
 }
@@ -330,7 +330,7 @@ No. That's the strange thing. #sprecher:ambrose #stimmung:still #musik:karte
 {besprechungAngekuendigt: ->->}
 ~ besprechungAngekuendigt = true
 One more thing. {heimwegNadelGesehen:It gets written down anyway, in your journal.|This game is in your journal too.} #sprecher:ambrose #stimmung:nachdenklich
-Next to your games it now says “Review”. Then we go through them together, move by move, you and I. #sprecher:ambrose #stimmung:laechelt
+Next to your games it now says “Review.” Then we go through them together, move by move, you and I. #sprecher:ambrose #stimmung:laechelt
 I'll tell you where it was good and where it wasn't. Nothing more, for now. #sprecher:ambrose #stimmung:nachdenklich
 ->->
 
@@ -590,7 +590,7 @@ And a mate in one, I found that one myself. #sprecher:juno #stimmung:laechelt
 // durch die Tür hinaus (#gehe:…>schule, oberwelt/auftrittsbild.ts).
 A black car pulls up in front of the school. A man gets out, a phone at his ear, a second one in his hand. #sprecher:erzaehler #pause #musik:aus #klang:wagen
 Then he's standing in the doorway and comes in, {rivalin:a girl|a boy} behind him. #sprecher:erzaehler #gehe:haleClub>18,5;victorClub>9,3
-Coach Delgado has zipped her tracksuit jacket all the way up. #sprecher:erzaehler #schwenk:coachDelgado
+Coach Delgado has zipped her track jacket all the way up. #sprecher:erzaehler #schwenk:coachDelgado
 The man shakes everyone's hand, yours too. He has a friendly, tired face. #sprecher:erzaehler #gehe:haleClub>held
 // Plausibilität Akt 1 (11.12.2026): Kim nennt ihn im Diner „Graham Hale“; hier hört {held} den Namen.
 Graham Hale. Pleased to meet you. #sprecher:grahamHale #stimmung:laechelt

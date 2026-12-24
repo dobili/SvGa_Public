@@ -201,7 +201,7 @@ Otherwise you carry my board all the way to Cedar Creek. #sprecher:nia #stimmung
 
 === nia_duell ===
 // Ambrose schweigt auf dem ersten Weg bis zum Fluss (Roman, Kapitel 10).
-{faehrsteinGesehen and not abschiedGesehen: She had the pieces set up before I could say “Good day”. #sprecher:ambrose #stimmung:ueberrascht}
+{faehrsteinGesehen and not abschiedGesehen: She had the pieces set up before I could say “Good day.” #sprecher:ambrose #stimmung:ueberrascht}
 ~ beginnePartie("wegMapleCedar.nia")
 Nia's pieces are on her board so fast you can barely watch. #sprecher:erzaehler
 -> END

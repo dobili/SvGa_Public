@@ -182,7 +182,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         {endeHerausfordererTom == "matt":Matt! Hast du das gesehen? Es hat geklappt!|Gewonnen! Hast du das gesehen? Es hat geklappt!} #sprecher:botTom #stimmung:lacht
     }
 - ausgangHerausfordererTom == "remis":
-    {remisHerausfordererTom >= 2:Noch mal unentschieden! Unentschieden? Das gibt's? Das muss ich meiner Schwester erzählen.|Unentschieden? Das gibt's? Das muss ich meiner Schwester erzählen.} #sprecher:botTom #stimmung:laechelt
+    {remisHerausfordererTom >= 2:Noch mal unentschieden! Das glaubt mir meine Schwester nie.|Unentschieden? Das gibt's? Das muss ich meiner Schwester erzählen.} #sprecher:botTom #stimmung:laechelt
 - else:
     Schon vorbei? Na gut. Ich bleib hier. #sprecher:botTom #stimmung:neutral
     -> END
@@ -280,7 +280,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Gewonnen! Und alles steht noch ordentlich. #sprecher:botMarie #stimmung:lacht
     }
 - ausgangHerausfordererMarie == "remis":
-    {remisHerausfordererMarie >= 2:Noch mal unentschieden! Unentschieden. Das ist auch ordentlich, oder?|Unentschieden. Das ist auch ordentlich, oder?} #sprecher:botMarie #stimmung:laechelt
+    {remisHerausfordererMarie >= 2:Noch mal unentschieden. Das ist auch ordentlich, oder?|Unentschieden. Das ist auch ordentlich, oder?} #sprecher:botMarie #stimmung:laechelt
 - else:
     Wir räumen ein andermal zu Ende. #sprecher:botMarie #stimmung:neutral
     -> END
@@ -350,7 +350,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 + [„Spielen wir.“]
     -> bot_oma_erna_partie
 + [„Nicht jetzt.“]
-    Dann füttern wir eben weiter die Enten. #sprecher:botOmaErna #stimmung:neutral
+    {amplatz:Dann füttern wir eben weiter die Enten.|Dann gehe ich nachher wieder zu den Enten.} #sprecher:botOmaErna #stimmung:neutral
     -> END
 
 === bot_oma_erna_partie ===
@@ -498,7 +498,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_clara_erst ===
 ~ getroffenBotClara = true
-{amplatz:Am Straßenrand steht eine Frau mit langem weißem Haar und sieht den Weg entlang.|Eine Frau mit langem weißem Haar sitzt auf einer Bank und sieht den Weg entlang.} #sprecher:erzaehler
+{amplatz:Am Straßenrand steht eine Frau mit langem weißem Haar und sieht den Weg entlang.|Eine Frau mit langem weißem Haar sieht den Weg entlang.} #sprecher:erzaehler
 Hallo! Ich bin Clara. Ich wandere, und meine Dame wandert mit. #sprecher:botClara #stimmung:laechelt
 Meistens geht sie schon im zweiten Zug los, raus ins Gelände. #sprecher:botClara #stimmung:laechelt
 Unterwegs geht meistens was verloren. Meine Freundin Ronja am Fluss findet das leichtsinnig. #sprecher:botClara #stimmung:laechelt
@@ -575,7 +575,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Gewonnen! Meine Dame ist bis in deine letzte Reihe gekommen. Das war die schönste Reise. #sprecher:botClara #stimmung:lacht
     }
 - ausgangHerausfordererClara == "remis":
-    {remisHerausfordererClara >= 2:Noch mal unentschieden! Remis? Dann ist die Dame müde und ruht sich aus.|Remis? Dann ist die Dame müde und ruht sich aus.} #sprecher:botClara #stimmung:laechelt
+    {remisHerausfordererClara >= 2:Noch mal unentschieden! Dann ist die Dame müde und ruht sich aus.|Remis? Dann ist die Dame müde und ruht sich aus.} #sprecher:botClara #stimmung:laechelt
 - else:
     Na gut. Dann wandern wir allein weiter. #sprecher:botClara #stimmung:neutral
     -> END
@@ -771,7 +771,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Gewonnen! Und ich hab noch vier Minuten Pause. #sprecher:botFrauSchulz #stimmung:lacht
     }
 - ausgangHerausfordererFrauSchulz == "remis":
-    {remisHerausfordererFrauSchulz >= 2:Noch mal unentschieden! Remis? Gut, dann bleibt noch Zeit für einen Kaffee.|Remis? Gut, dann bleibt noch Zeit für einen Kaffee.} #sprecher:botFrauSchulz #stimmung:laechelt
+    {remisHerausfordererFrauSchulz >= 2:Noch mal unentschieden! Gut, dann bleibt noch Zeit für einen Kaffee.|Remis? Gut, dann bleibt noch Zeit für einen Kaffee.} #sprecher:botFrauSchulz #stimmung:laechelt
 - else:
     Auch gut. Die Wäsche ist sowieso gleich fertig. #sprecher:botFrauSchulz #stimmung:neutral
     -> END

@@ -78,7 +78,7 @@ It's pleasant. #sprecher:ambrose #stimmung:still
 
 === tafel ===
 {wegDelacroixDesertTafelBestanden:
-    Someone has drawn a little cactus in chalk on the trail sign. Below it: “Solved”. #sprecher:erzaehler
+    Someone has drawn a little cactus in chalk on the trail sign. Below it: “Solved.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel

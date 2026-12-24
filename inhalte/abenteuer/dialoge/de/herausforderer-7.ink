@@ -857,7 +857,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererHerrLorenz == "sieg":
     {
     - siegeHerausfordererHerrLorenz >= 3:
-        Du hast mich aus der Ruhe gebracht. Das hat lange keiner geschafft. Jetzt dreimal. #sprecher:botHerrLorenz #stimmung:laechelt
+        Du bringst mich immer wieder aus der Ruhe. Das hat lange keiner geschafft. #sprecher:botHerrLorenz #stimmung:laechelt
     - siegeHerausfordererHerrLorenz == 2:
         Schon wieder ein Loch. Ich gehe den Deich noch mal ab. #sprecher:botHerrLorenz #stimmung:ueberrascht
     - else:

@@ -183,7 +183,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         {endeHerausfordererHenry == "matt":Matt! Hab ich doch gesagt. Sofort!|Gewonnen! Hab ich doch gesagt. Sofort!} #sprecher:botHenry #stimmung:lacht
     }
 - ausgangHerausfordererHenry == "remis":
-    {remisHerausfordererHenry >= 2:Noch mal unentschieden! Remis? Mann. Ich hab zu schnell gemacht.|Remis? Mann. Ich hab zu schnell gemacht.} #sprecher:botHenry #stimmung:laechelt
+    {remisHerausfordererHenry >= 2:Noch mal unentschieden! Mann. Ich hab zu schnell gemacht.|Remis? Mann. Ich hab zu schnell gemacht.} #sprecher:botHenry #stimmung:laechelt
 - else:
     Dann werf ich eben Körbe. #sprecher:botHenry #stimmung:neutral
     -> END
@@ -400,10 +400,10 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_jakob_erst ===
 ~ getroffenBotJakob = true
-{amplatz:Ein junger Mann kommt vom Obststand herüber und zählt halblaut Äpfel auf. Dann holt er ein kleines Brett hervor.|Ein junger Mann zählt halblaut etwas an den Fingern ab. Dann holt er ein kleines Brett hervor.} #sprecher:erzaehler
+{amplatz:Ein junger Mann kommt vom Obststand herüber und zählt halblaut Äpfel. Dann holt er ein kleines Brett hervor.|Ein junger Mann zählt halblaut etwas an den Fingern ab. Dann holt er ein kleines Brett hervor.} #sprecher:erzaehler
 Ich bin Jakob und wohne mit Pia und Ella am Markt. Ich mag es, wenn das Brett leer wird. #sprecher:botJakob #stimmung:laechelt
 Am liebsten tauschen, tauschen, tauschen, bis nur noch Könige und Bauern übrig sind. Dann wär ich gut. #sprecher:botJakob #stimmung:laechelt
-Nur geht mir vorher meistens was verloren, bevor ich zum Tauschen komme. Stört mich aber nicht. #sprecher:botJakob #stimmung:laechelt
+Nur geht mir meistens was verloren, bevor ich zum Tauschen komme. Stört mich aber nicht. #sprecher:botJakob #stimmung:laechelt
 -> bot_jakob_rat ->
 -> bot_jakob_angebot
 
@@ -448,7 +448,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 + [„Spielen wir.“]
     -> bot_jakob_partie
 + [„Nicht jetzt.“]
-    Okay. Ich zähle weiter Äpfel. #sprecher:botJakob #stimmung:neutral
+    Okay. Ich zähle weiter. #sprecher:botJakob #stimmung:neutral
     -> END
 
 === bot_jakob_partie ===
@@ -479,7 +479,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererJakob == "remis":
     {remisHerausfordererJakob >= 2:Schon wieder remis. Dann teilen wir eben gerecht.|Remis. Gerecht geteilt, das ist auch ein schönes Ende.} #sprecher:botJakob #stimmung:laechelt
 - else:
-    Okay. Ich zähle weiter Äpfel. #sprecher:botJakob #stimmung:neutral
+    Okay. Ich zähle weiter. #sprecher:botJakob #stimmung:neutral
     -> END
 }
 + [„Noch eine.“]
@@ -599,7 +599,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 {amplatz:Ein älterer Herr mit Gartenschere nickt dir über die Hecke zu.|Ein älterer Herr mit weißem Bart nickt dir freundlich zu.} #sprecher:erzaehler
 {tageszeit == "morgen":Wolff, guten Morgen.|{tageszeit == "abend" or tageszeit == "nacht":Wolff, guten Abend.|Wolff, guten Tag.}} Mein Urgroßvater kam vor hundert Jahren aus Deutschland hierher. #sprecher:botHerrWolff #stimmung:laechelt
 Im Koffer hatte er drei Hemden und ein Schachbrett. Das Brett hab ich noch. #sprecher:botHerrWolff #stimmung:laechelt
-Ich spiele ohne Kniffe, einfach drauflos. Mein Enkel Tom stürmt los, ich nicht. #sprecher:botHerrWolff #stimmung:laechelt
+Ich spiele ohne Kniffe, einen Zug nach dem anderen. Mein Enkel Tom stürmt los, ich nicht. #sprecher:botHerrWolff #stimmung:laechelt
 -> bot_herr_wolff_rat ->
 -> bot_herr_wolff_angebot
 
@@ -659,7 +659,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererHerrWolff == "sieg":
     {
     - siegeHerausfordererHerrWolff >= 3:
-        Drei Siege. Nächstes Mal hole ich die gute Teekanne, die nimmt meine Frau nur für Gäste. #sprecher:botHerrWolff #stimmung:laechelt
+        So viele Siege! Nächstes Mal hole ich die gute Teekanne, die nimmt meine Frau nur für Gäste. #sprecher:botHerrWolff #stimmung:laechelt
     - siegeHerausfordererHerrWolff == 2:
         Wieder gut gespielt. Mein Urgroßvater hätte zweimal genickt. #sprecher:botHerrWolff #stimmung:ueberrascht
     - else:

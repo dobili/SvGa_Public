@@ -313,7 +313,7 @@ On the timetable: train to Port Delacroix and Cedar Creek. It's about to leave. 
     // Hauptchat 11.12.2026: Mama ist erst ab endeAkt3 in Desert Springs (Begleiterin hier, nicht in Port Delacroix
     // oder Maple Falls). Vor dem Frühling wartet sie auf den gemeinsamen Fernbus, danach mit Dot auf die Highwayfahrt.
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
-        {brueckeFruehlingGesehen:Mom stays with Dot. “Say hello to Miss Odile. We’ll wait here for you, then it’s up the highway.”|Mom stays here; the room is paid until the bus leaves. “Say hello to Miss Odile for me. And come back, we’re going home together.”} #sprecher:erzaehler
+        {brueckeFruehlingGesehen:Mom stays with Dot. “Say hello to Miss Odile. We'll wait here for you, then it's up the highway.”|Mom stays here; the room is paid until the bus leaves. “Say hello to Miss Odile for me. And come back, we're going home together.”} #sprecher:erzaehler
     }
     {highwayAufbruchGesehen and mamaHier():
         Juno and Mom stay here. #sprecher:erzaehler
@@ -335,7 +335,7 @@ On the timetable: train to Port Delacroix and Cedar Creek. It's about to leave. 
     // Entscheidung des Autors (22.12.2026): Wer in Desert Springs mitgeht, fährt mit nach Hause und geht dort
     // an seinen Platz; vorher blieb Mama laut Text hier und stand bei der Ankunft im Wohnzimmer.
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
-        {brueckeFruehlingGesehen:Mom glances over at the highway once more. “All right. Home first. Dot can wait a few days.”|Mom thinks for a moment. “All right, the train it is. I’ll cancel the room.”} #sprecher:erzaehler
+        {brueckeFruehlingGesehen:Mom glances over at the highway once more. “All right. Home first. Dot can wait a few days.”|Mom thinks for a moment. “All right, the train it is. I'll cancel the room.”} #sprecher:erzaehler
     }
     {
     - mamaHier() and junoHier():

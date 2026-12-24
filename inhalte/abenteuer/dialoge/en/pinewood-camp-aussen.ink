@@ -465,13 +465,13 @@ The long-distance trail leads back under the giant trees, toward Crossroads. #sp
 // (orte.json, Übergang wegGhost: „lagerfeuerGesehen oder arenaGesehen“); vorher bleibt der Held.
 === weg_ghost ===
 {not lagerfeuerGesehen and not arenaGesehen:
-    Behind the camp a dust road leads east. A weathered sign: “Ghost Town, 20 miles”. #sprecher:erzaehler
+    Behind the camp a dust road leads east. A weathered sign: “Ghost Town, 20 miles.” #sprecher:erzaehler
     You want to leave now? There's a campfire tonight! #sprecher:juno #stimmung:ueberrascht
     The championship doesn't start for a few more days. One night by the fire is fine. #sprecher:mutter #stimmung:laechelt
     At the fire pit by the lake, the wood is already stacked. #sprecher:erzaehler
     -> END
 }
-Behind the camp a dust road leads east, to the rim of a canyon. A weathered sign: “Ghost Town, 20 miles”. #sprecher:erzaehler
+Behind the camp a dust road leads east, to the rim of a canyon. A weathered sign: “Ghost Town, 20 miles.” #sprecher:erzaehler
 -> END
 
 // >>> Runde 6 (mittel-4)

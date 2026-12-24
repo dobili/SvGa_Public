@@ -149,7 +149,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Hauptgewinn! Ich hab gewonnen! #sprecher:botKiki #stimmung:lacht
     }
 - ausgangHerausfordererKiki == "remis":
-    {remisHerausfordererKiki >= 2:Noch mal unentschieden! Remis! Ist das ein Trostpreis?|Remis! Ist das ein Trostpreis?} #sprecher:botKiki #stimmung:laechelt
+    {remisHerausfordererKiki >= 2:Schon wieder remis! Gibt's dafür einen Trostpreis?|Remis! Ist das ein Trostpreis?} #sprecher:botKiki #stimmung:laechelt
 - else:
     Dann zieh ich eben ein Los! #sprecher:botKiki #stimmung:neutral
     -> END
@@ -433,7 +433,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - siegeHerausfordererBodo == 2:
         Schon wieder Totalschaden! Noch mal! #sprecher:botBodo #stimmung:ueberrascht
     - else:
-        Rumms, Totalschaden! Nochmal? #sprecher:botBodo #stimmung:ueberrascht
+        Rumms, Totalschaden! Noch mal? #sprecher:botBodo #stimmung:ueberrascht
     }
 - ausgangHerausfordererBodo == "niederlage":
     {
@@ -443,7 +443,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         {endeHerausfordererBodo == "matt":Vollgas und Matt! So geht das!|Vollgas und gewonnen! So geht das!} #sprecher:botBodo #stimmung:lacht
     }
 - ausgangHerausfordererBodo == "remis":
-    {remisHerausfordererBodo >= 2:Noch mal unentschieden! Remis? Langweilig. Wie das Karussell.|Remis? Langweilig. Wie das Karussell.} #sprecher:botBodo #stimmung:laechelt
+    {remisHerausfordererBodo >= 2:Schon wieder remis? Langweilig. Wie das Karussell.|Remis? Langweilig. Wie das Karussell.} #sprecher:botBodo #stimmung:laechelt
 - else:
     Dann eben nicht. Brumm, brumm. #sprecher:botBodo #stimmung:neutral
     -> END

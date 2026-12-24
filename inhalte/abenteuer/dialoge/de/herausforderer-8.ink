@@ -109,7 +109,9 @@ VAR remisHerausfordererWgmTanaka = 0
 Ein alter Herr im dunklen Sakko hält die Hände auf dem Rücken und denkt in ganzen Feldzügen. #sprecher:erzaehler
 Novak. Turnierspieler, vor langer Zeit. Jetzt Turnierspieler im Ruhestand, was immer das heißt. #sprecher:botGmNovak #stimmung:laechelt
 Ich spiele keine Züge, ich spiele Pläne. Jede Figur bekommt ihr bestes Feld, eine nach der anderen. Wer mich schlagen will, muss den Plan früh stören. #sprecher:botGmNovak #stimmung:laechelt
-Gelernt habe ich das gegen Berglund. Als Jungen haben wir jede Woche gespielt, und meistens habe ich gewonnen. Dann ist er mir davongezogen, bis zum Großmeister. Jetzt wohnt er irgendwo im Sumpf und schreibt mir keine Karten. #sprecher:botGmNovak #stimmung:laechelt
+Gelernt habe ich das gegen Berglund. Als Jungen haben wir jede Woche gespielt, und meistens habe ich gewonnen. #sprecher:botGmNovak #stimmung:laechelt
+Dann ist er mir davongezogen, bis zum Großmeister. #sprecher:botGmNovak #stimmung:laechelt
+Jetzt wohnt er irgendwo im Sumpf und schreibt mir keine Karten. #sprecher:botGmNovak #stimmung:laechelt
 -> bot_gm_novak_rat ->
 -> bot_gm_novak_angebot
 
@@ -501,7 +503,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 Ein Mann mit ruhigen Händen schält einen Apfel in einer einzigen langen Spirale. #sprecher:erzaehler
 Becker. Sonst Chirurg, jetzt im Urlaub. Ich nenne es Erholung mit Brett. #sprecher:botImBecker #stimmung:laechelt
 Ich verteidige ohne Vorlieben. Ruhig, genau, ohne zu zittern. Ich warte auf den einen Fehler, und ich warte gern. #sprecher:botImBecker #stimmung:laechelt
-Frau Lindgren von nebenan sagt, ich sei langweilig. Dann gewinnt sie selten. #sprecher:botImBecker #stimmung:laechelt
+Frau Lindgren von nebenan sagt, ich sei langweilig. Gewinnen tut sie trotzdem selten. #sprecher:botImBecker #stimmung:laechelt
 -> bot_im_becker_rat ->
 -> bot_im_becker_angebot
 
@@ -668,9 +670,9 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererFrauProfReich == "niederlage":
     {
     - partienHerausfordererFrauProfReich >= siegeHerausfordererFrauProfReich + remisHerausfordererFrauProfReich + 2:
-        Wieder berechenbar. Die Umlaufbahn hält. #sprecher:botFrauProfReich #stimmung:lacht
+        Wieder berechenbar. Ich lag richtig. #sprecher:botFrauProfReich #stimmung:lacht
     - else:
-        König und Bauer gegen König. Berechenbar. #sprecher:botFrauProfReich #stimmung:lacht
+        Wie eine Umlaufbahn. Berechenbar. #sprecher:botFrauProfReich #stimmung:lacht
     }
 - ausgangHerausfordererFrauProfReich == "remis":
     {remisHerausfordererFrauProfReich >= 2:Schon wieder remis. Ein stabiles Gleichgewicht.|Remis. Ein stabiles Gleichgewicht.} #sprecher:botFrauProfReich #stimmung:laechelt

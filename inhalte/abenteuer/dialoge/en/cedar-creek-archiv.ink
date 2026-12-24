@@ -110,7 +110,7 @@ She reads out the years. “1972.” #sprecher:erzaehler
 * [Leave them lying]
 - Those are lost. You can't save everything. #sprecher:okafor #stimmung:bitter
 She says it calmly. But she picks up every single one anyway. #sprecher:erzaehler #pause:2
-The last box sits all the way at the back on a shelf. It says “1850 to 1859”. #sprecher:erzaehler
+The last box sits all the way at the back on a shelf. It says “1850 to 1859.” #sprecher:erzaehler
 It stayed dry. #sprecher:erzaehler
 * [Set it carefully on the table]
 * [Carry it under the lamp]
@@ -136,7 +136,7 @@ Her steps on the wooden stairs. Then nothing. #sprecher:erzaehler #pause:2 #gehe
 // Plausibilität Akt 1 (11.12.2026): woher eine Zeitung aus New Orleans in einen Keller in Cedar Creek kommt.
 Below the years on the lid, smaller: “Estate of a collector. Chess papers from the South.” #sprecher:erzaehler
 In the box lies a newspaper. Four pages, thin, the print so small it swims before your eyes. #sprecher:erzaehler
-“Crescent City Herald”. A date in October 1858. At the very bottom of the box lies a booklet. #sprecher:erzaehler
+“Crescent City Herald.” A date in October 1858. At the very bottom of the box lies a booklet. #sprecher:erzaehler
 -> erzaehlung_1858
 
 === erzaehlung_1858 ===
@@ -287,8 +287,8 @@ Above you the clock strikes. You don't count. #sprecher:erzaehler #klang:turmuhr
 You put the program back, the newspaper on top. #sprecher:erzaehler
 As you go to close the lid, he says: #sprecher:erzaehler
 {held}. #sprecher:ambrose #stimmung:nachdenklich #pause:2
-He has never called you by name before. Always just “child”. #sprecher:erzaehler
-Or “apprentice”. #sprecher:erzaehler
+He has never called you by name before. Always just “child.” #sprecher:erzaehler
+Or “apprentice.” #sprecher:erzaehler
 * [“Yes?”]
 * [Leave the lid open]
 - I've never told anyone that. #sprecher:ambrose #stimmung:nachdenklich

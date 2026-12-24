@@ -85,7 +85,7 @@ A full game from the starting position, cards allowed. The first win of the day 
 - tagesgegnerMuenzen > 0:
     Your prize: {tagesgegnerMuenzen} coins. #sprecher:erzaehler
 - tagesgegnerKarte != "":
-    Your prize: the card “{kartenname(tagesgegnerKarte)}”. #sprecher:erzaehler
+    Your prize: the card “{kartenname(tagesgegnerKarte)}.” #sprecher:erzaehler
 - else:
     There's only a prize for the first win of the day. #sprecher:erzaehler
 }

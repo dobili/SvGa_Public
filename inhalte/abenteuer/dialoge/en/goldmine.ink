@@ -38,7 +38,7 @@ VAR lorenVersucht = false
 The boards in front of the mine entrance are only leaning there now. You push them aside. The lantern throws a circle of light onto the rock. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Pruitt hat die Bretter für euch gelockert, weil ihr am Grab nach dem Fremden gefragt habt;
 // der Zettel sagt, warum im Grubenlogbuch etwas über ihn steht.
-{not logbuchGefunden: A note in Pruitt's handwriting is tucked into the first beam: “For the ones with the lantern. Gideon is in the mine's logbook, and so is your stranger. It's in the chamber at the back. No farther than the chamber! You can keep the old miner’s lamp. Pruitt.” #sprecher:erzaehler}
+{not logbuchGefunden: A note in Pruitt's handwriting is tucked into the first beam: “For the ones with the lantern. Gideon is in the mine's logbook, and so is your stranger. It's in the chamber at the back. No farther than the chamber! You can keep the old miner's lamp. Pruitt.” #sprecher:erzaehler}
 -> END
 
 === logbuch ===

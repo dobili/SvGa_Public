@@ -545,7 +545,7 @@ I learned it from a lost rook, in front of a full coffeehouse. You'll learn it c
     A lost rook is boring. Asking takes one breath. #sprecher:ambrose #stimmung:streng
 // Roman, Kapitel 3 (neu): dieselbe Schrift auf Karte und Kisten; Mrs. Whitlock hat das Brett
 // sechzig Jahre abgestaubt und Ambrose nie gehört. Gibt ihm von Anfang an Schuld und Dank.
-- You turn the card over. On the back, in steep handwriting: “Pointer”. #sprecher:erzaehler
+- You turn the card over. On the back, in steep handwriting: “Pointer.” #sprecher:erzaehler
 The same handwriting as on the boxes. #sprecher:erzaehler #pause
 * [“Who lived here? Before us?”]
 * [“Who wrote that?”]

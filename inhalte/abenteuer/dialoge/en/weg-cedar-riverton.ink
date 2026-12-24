@@ -255,7 +255,7 @@ A square is burned into the base, and next to it a tiny finch. #sprecher:erzaehl
     -> END
 }
 ~ fahrkarte1958Gefunden = true
-A yellowed cardboard ticket is stuck in the gravel: “Riverton, one way, 1958”. #sprecher:erzaehler
+A yellowed cardboard ticket is stuck in the gravel: “Riverton, one way, 1958.” #sprecher:erzaehler
 ~ gibFund("fahrkarte1958")
 {not abschiedGesehen:
     One way. Who traveled back then, and did they arrive? #sprecher:ambrose #stimmung:nachdenklich
@@ -338,7 +338,7 @@ A loose page with a hand-drawn position. Beneath it, in pencil: “The black kin
 }
 ~ thermoskanneGefunden = true
 The lantern shines into the culvert. A toad hops away; that must have been what lives here. #sprecher:erzaehler
-On a ledge in the wall stands a dented thermos with a name on it: “G. Tolliver”. #sprecher:erzaehler
+On a ledge in the wall stands a dented thermos with a name on it: “G. Tolliver.” #sprecher:erzaehler
 ~ gibFund("thermoskanneGwen")
 -> END
 

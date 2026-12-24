@@ -274,7 +274,7 @@ With what people ordered tonight, I can pay the lease a year in advance. Barely.
 And the owner called. He heard about tonight. He won't sell as long as somebody's playing chess in here. #sprecher:hector #stimmung:laechelt
 Hector takes the picture of the plant off the wall and hangs up a second frame. Inside it, a placemat with an arrow drawn on it. #sprecher:erzaehler
 This one I solved myself. First the queen, then the rook. And then there it was. #sprecher:hector #stimmung:froh #brett:anastasia
-He presses a fresh placemat into your hand. At the top it says: “Maple Falls Chess Night, No. 1”. #sprecher:erzaehler
+He presses a fresh placemat into your hand. At the top it says: “Maple Falls Chess Night, No. 1.” #sprecher:erzaehler
 ~ gibFund("tischsetNr1")
 And from now on your cocoa is on the house. Forever. Or until the next lease. #sprecher:hector #stimmung:lacht
 -> END

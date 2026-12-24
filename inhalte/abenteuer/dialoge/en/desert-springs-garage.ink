@@ -353,7 +353,7 @@ A hundred and sixty years, and a child with cookies tells me. In passing – in 
 - That makes it worse! #sprecher:ambrose #stimmung:lacht
 Mira looks over to see whether you've both gone mad, and decides it's none of her business. #sprecher:erzaehler #musik:ambrose.rein
 When it's quiet, he says one more thing. #sprecher:erzaehler
-Hale knew. That's why he said “unnecessary”, not “wrong”. #sprecher:ambrose #stimmung:nachdenklich
+Hale knew. That's why he said “unnecessary”, not “wrong.” #sprecher:ambrose #stimmung:nachdenklich
 He was always precise with words. #sprecher:ambrose #stimmung:nachdenklich
 He knew he had won a lost game because the other man lost his nerve. That wouldn't have let me sleep either. #sprecher:ambrose #stimmung:still
 -> END

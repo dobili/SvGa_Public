@@ -22,6 +22,8 @@ EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(kennung)
 
 VAR tageszeit = "tag"
+// Von der App gesetzt; die Morgenblöcke der Tagesabläufe beginnen um 5, „tageszeit“ heißt bis 6 noch „nacht“.
+VAR stunde = 12
 // Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
 VAR amplatz = true
 VAR held = "Du"
@@ -300,7 +302,7 @@ Juno wrote that you’re heading to Ghost Town tomorrow. The dirt road behind th
 -> END
 
 === lagerfeuer_alltag ===
-{~The fire has burned down. A charred marshmallow lies in the embers.|Two boards are still set up by the fire. On one lies a pile of captured pieces for Bughouse.|The North Star stands above the lake. It always stays put.} #sprecher:erzaehler
+{~The fire has burned down. A charred marshmallow lies in the embers.|Two boards are still set up by the fire. On one lies a pile of captured pieces for Bughouse.|{tageszeit == "nacht":The North Star stands above the lake. It always stays put.|Down by the lake, a paddle knocks against a canoe.}} #sprecher:erzaehler
 -> tandem_angebot
 
 === tandem_angebot ===
@@ -489,7 +491,7 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === ezra_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {ezraGetroffen:Ezra|A young man with a whistle round his neck} is standing outside the cabin with the chimney, drinking cocoa from a tin mug. #sprecher:erzaehler
     Cocoa first, then whistle. Things start at eight. #sprecher:ezra #stimmung:froh
 - else:
@@ -502,7 +504,7 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === hollis_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {hollisGetroffen:Hollis|A ranger in a broad hat} is standing outside the green cabin, lacing up her boots. #sprecher:erzaehler
     From eight I'm under the giant trees. The board waits on its root. #sprecher:hollis #stimmung:laechelt
 - tageszeit == "tag":

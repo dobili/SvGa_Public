@@ -211,7 +211,7 @@ I'll be in the saloon. #sprecher:victor #stimmung:nachdenklich
 === nacht ===
 {
 - not fernpartieGespielt:
-    The sun stands over Ghost Town. The stars won't come out until tonight. #sprecher:erzaehler
+    {tageszeit == "nacht":The stars stand close together over Ghost Town.|{tageszeit == "abend":The sky over Ghost Town is growing darker. The stars will be out soon.|The sun stands over Ghost Town. The stars won't come out until tonight.}} #sprecher:erzaehler
     -> END
 - ambroseSagtEsGesehen:
     There are more stars over Ghost Town than houses. #sprecher:erzaehler
@@ -267,7 +267,7 @@ A ghost who stays becomes a piece of furniture, {held}. Something people walk ar
 I was a board long enough. #sprecher:ambrose #stimmung:nachdenklich
 In Maple Falls an old woman sits on a porch with two chairs. I don't want to be the reason you set out an empty chair. #sprecher:ambrose #stimmung:nachdenklich
 * [“Mrs. Calloway is learning chess now. From Owen.”]
-- Owen wrote to you: they've put a table between the chairs. #sprecher:erzaehler
+- Owen, the boy from across the street, wrote to you: they've put a table between the chairs. #sprecher:erzaehler
 Then it's even better than I thought. #sprecher:ambrose #stimmung:lachtOhneSpott
 {bleib:I'm glad you said it. In my whole life nobody ever asked me to stay.|You didn't ask me to stay. That is the kindest thing you could have done.} #sprecher:ambrose #stimmung:laechelt
 {bleib:I was very good at leaving. It's a strange gift, to be asked at the end.|I was very good at leaving. You make it easy for me.} #sprecher:ambrose #stimmung:friedlich

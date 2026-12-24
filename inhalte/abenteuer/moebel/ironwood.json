@@ -804,6 +804,8 @@
     },
     "iw8Theke4": {
       "quelle": "spiel/eigene/theke_holz_laengs_4.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/theke_holz_laengs_4.png",
+      "fein": 2.5,
       "lauf": "waagrecht",
       "breite": 64,
       "hoehe": 32,
@@ -815,6 +817,8 @@
     },
     "iw8Theke8": {
       "quelle": "spiel/eigene/theke_holz_laengs_8.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/theke_holz_laengs_8.png",
+      "fein": 2.5,
       "lauf": "waagrecht",
       "breite": 128,
       "hoehe": 32,

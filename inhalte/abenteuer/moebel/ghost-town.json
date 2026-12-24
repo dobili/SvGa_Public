@@ -813,6 +813,8 @@
     },
     "gt7Theke8": {
       "quelle": "spiel/eigene/theke_holz_laengs_8.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/theke_holz_laengs_8.png",
+      "fein": 2.5,
       "lauf": "waagrecht",
       "breite": 128,
       "hoehe": 32,
@@ -1771,6 +1773,8 @@
     },
     "gt14Theke5": {
       "quelle": "spiel/eigene/theke_holz_laengs_5.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/theke_holz_laengs_5.png",
+      "fein": 2.5,
       "lauf": "waagrecht",
       "breite": 80,
       "hoehe": 32,

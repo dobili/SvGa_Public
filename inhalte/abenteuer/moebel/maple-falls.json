@@ -6273,6 +6273,8 @@
     },
     "mf12Durchreiche": {
       "quelle": "spiel/eigene/durchreiche_offen.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/durchreiche_offen.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -6284,6 +6286,8 @@
     },
     "mf12NischenbankRechts": {
       "quelle": "spiel/eigene/nischenbank_rechts.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/nischenbank_rechts.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -6298,6 +6302,8 @@
     },
     "mf12NischenbankLinks": {
       "quelle": "spiel/eigene/nischenbank_links.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/nischenbank_links.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

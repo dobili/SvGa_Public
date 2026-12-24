@@ -534,6 +534,8 @@
     },
     "ld5Theke7": {
       "quelle": "spiel/eigene/theke_holz_laengs_7.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/theke_holz_laengs_7.png",
+      "fein": 2.5,
       "lauf": "waagrecht",
       "breite": 112,
       "hoehe": 32,

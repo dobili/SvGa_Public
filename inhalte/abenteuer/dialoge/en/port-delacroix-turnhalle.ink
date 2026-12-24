@@ -132,6 +132,7 @@ Six moves later your king is no longer on the line everything is aiming at. Your
 He loses in twelve moves. He understands it in three. #sprecher:erzaehler
 // Spieltest 9.12.2026 (Nr. 39): Remy springt auf (#gehe hebt das Sitzen auf); ein Geräusch für den Stuhl fehlt noch.
 Remy jumps up and turns red. His voice is too loud for the gym. #sprecher:erzaehler #gehe:remy>8,6 #musik:aus #geraeusch:aus #pause:3
+The other games stand still. #sprecher:erzaehler
 That's impossible. Nobody finds that move. #sprecher:remy #stimmung:wuetend
 King to the corner, for no reason. #sprecher:remy #stimmung:wuetend
 You bent down. You whispered into your backpack. #sprecher:remy #stimmung:bitter
@@ -694,4 +695,10 @@ Listen to her, she talks fast. #sprecher:remy #stimmung:neutral
     Miss Odile is standing outside the gym by the pastry stand, eating a beignet out of a paper bag. #sprecher:erzaehler
     Ten minutes for lunch. Afterwards in the gym, then we'll talk. #sprecher:odile #stimmung:laechelt
 }
+-> END
+
+// Mitspieler am Turniertag (Auftrag 23.12.2026): Zwei Paare sitzen an den Klapptischen, bis Remys Vorwurf
+// das Turnier beendet (orte.json, wenn: nicht tiefpunktGesehen).
+=== mitspieler ===
+{~Both are looking at the board. Neither looks up.|A hand hovers over a pawn and pulls back again.|A game is being played here. You move on quietly.} #sprecher:erzaehler
 -> END

@@ -79,6 +79,10 @@ GEPRUEFT: dict[str, str] = {
     "Schuppen; Mrs. Albescu wartet dort (albescuSchuppen), der Held ist schon drinnen.",
     "riverton-wohnwagen:slick_abschied:Drinnen ist es eng und warm": "Erster Satz im Wohnwagen bei "
     "Slick (slickWohnwagen); der Held ist schon drinnen.",
+    "capital-arena-halle:mitspieler:{~Hier läuft eine Partie": "Am Tisch, vor dem man steht; „gehst leise "
+    "weiter“ beendet das Ansprechen.",
+    "port-delacroix-turnhalle:mitspieler:{~Beide sehen auf das Brett": "Am Tisch, vor dem man steht; „gehst "
+    "leise weiter“ beendet das Ansprechen.",
     "port-delacroix-turnhalle:odile_hand:- Du legst die Hand auf den Geigenkasten": "Im Gespräch.",
     "port-delacroix-turnhalle:simultan_runde:Du gehst zu Lou": SIMULTAN,
     "port-delacroix-turnhalle:simultan_runde:Dann zum Jungen": SIMULTAN,

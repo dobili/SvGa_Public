@@ -177,11 +177,13 @@ VAR nadelSummitCity = 0
 {
 - not gespielt(ausgangCapitalArenaRunde1) or (alleGespielt() and ausgangCapitalArenaRunde1 != "sieg"):
     Round one against Bea Lindqvist, table two. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
+    {not alleGespielt(): They're playing at three more tables too. Quiet, please. #sprecher:turnierleiterin #stimmung:neutral}
     Bea is Mae's big sister. She learned from Mrs. Okafor. #sprecher:erzaehler #gehe:held>12,16;bea>15,17
     She waits, and wants a draw from anyone who gets impatient. #sprecher:erzaehler #stelle:held>12,16>sitzt:rechts
     -> runde1_spielen
 - not gespielt(ausgangCapitalArenaRunde2) or (alleGespielt() and ausgangCapitalArenaRunde2 != "sieg"):
     Round two against Marcus Oyelaran, table four. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
+    {not alleGespielt(): Three tables are still playing. Please walk over quietly. #sprecher:turnierleiterin #stimmung:neutral}
     He sees every fork before it's there. He's fast and loud with his moves. #sprecher:erzaehler #gehe:held>10,16;marcus>7,17
     You sit down across from him. #sprecher:erzaehler #stelle:held>10,16>sitzt:links
     -> runde2_spielen
@@ -192,6 +194,7 @@ VAR nadelSummitCity = 0
     -> runde3_vorher
 - else:
     Round four against Tobias Wren, table six, with a fixed clock: five minutes for the whole game, plus three seconds for every move. #sprecher:turnierleiterin #stimmung:neutral
+    {not alleGespielt(): The other three tables are playing their last round too. #sprecher:turnierleiterin #stimmung:neutral}
     He plays as if the house were on fire. You treat the clock like a piece you mustn't forget. #sprecher:erzaehler #gehe:held>17,19;tobias>20,20
     But it isn't the king. You don't have to save it at any cost. #sprecher:erzaehler #stelle:held>17,19>sitzt:rechts
     -> runde4_spielen
@@ -313,6 +316,7 @@ That's the hardest thing in a tournament. Remembering, when everyone is loud. #s
 {angesprochen:The tournament director comes over to you and points to the big board. Your name is up there, right at the top.|The tournament director points to the big board. Your name is up there, right at the top.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
 {punktetext()} out of 4 points. You're in the semifinal. Congratulations. #sprecher:turnierleiterin #stimmung:laechelt #schwenk:held
 Your legs are made of cotton wool. #sprecher:erzaehler
+At the other tables the clocks stop. The players shake hands and walk out. #sprecher:erzaehler #gehe:spielerA>halleAusgang;spielerB>halleAusgang;spielerC>halleAusgang;spielerD>halleAusgang;spielerE>halleAusgang;spielerF>halleAusgang
 Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
 // Plausibilität (11.12.2026): Juno nennt, woran sie Kade als Perfect-Move-Spieler erkennt (weiße Jacke mit Zeichen).
 White jacket, the logo on the sleeve. He's one of them. He won all four, none of them longer than an hour. #sprecher:juno #stimmung:nachdenklich
@@ -915,4 +919,10 @@ You can register again tomorrow. Today I'm off. #sprecher:turnierleiterin #stimm
 // stands and at the back wall (capitalArena.*Halle, wenn arenaGesehen).
 === tribuene_gaeste ===
 {~A finger to the lips: here we only watch.|A thumbs-up, then someone points at your board: Keep going!|Behind the rope everyone shuffles together so you can get past.} #sprecher:erzaehler
+-> END
+
+// Mitspieler der Vorrunde (Auftrag 23.12.2026): Drei Paare an den freien Tischen, bis die Vorrunde
+// geschafft ist (orte.json); die Turnierleiterin nennt dieselbe Zahl.
+=== mitspieler ===
+{~A game is being played here. Nobody looks up.|One writes down a move, the other is already calculating.|You move on quietly. They're playing here.} #sprecher:erzaehler
 -> END

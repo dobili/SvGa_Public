@@ -53,14 +53,11 @@ GEPRUEFT: dict[str, str] = {
     "einstieg:brick:bullies.brick_ansprechen": _ORTSNEUTRAL,
     "einstieg:sloane:bullies.sloane_ansprechen": _ORTSNEUTRAL,
     "einstieg:trey:bullies.trey_ansprechen": _ORTSNEUTRAL,
-    "einstieg:trey:bullies.trey_wieder": _ORTSNEUTRAL,
-    "einstieg:sloane:bullies.sloane_wieder": _ORTSNEUTRAL,
     "einstieg:kip:bullies.kip_ansprechen": (
         "Tagesablauf mit Leben (16.12.2026): Kip, Trey und Sloane ziehen zusammen; mittags stehen "
         "alle drei am Café in der Innenstadt, abends am Brunnen vor der Arena, je auf Nachbarfeldern. "
         "Die Zeile beschreibt nur Kip und die beiden anderen, keinen Ort."
     ),
-    "einstieg:brick:bullies.brick_wieder": _ORTSNEUTRAL,
     "einstieg:rae:bullies.rae_nach_sieg_bully": _ORTSNEUTRAL,
     "schwenk:sam:maple-falls-clubraum.sam_partie_danach": (
         "Rückmeldung direkt nach der Partie gegen Sam (14.12.2026): Die Partie beginnt nur am Platz "

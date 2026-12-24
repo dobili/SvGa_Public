@@ -21,6 +21,9 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL reise(karte, ausloeser)
 
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
+VAR serieRivertonClubkampf = 0
+VAR zuegeRivertonClubkampf = 0
+VAR hatKarteFingerzeig = false
 VAR angesprochen = false
 VAR slickNiederlageGesehen = false
 VAR odumMomentGesehen = false
@@ -184,15 +187,36 @@ Every time. Fourteen years. #sprecher:slick #stimmung:nachdenklich
 -> END
 
 === slick_nach_niederlage ===
+// Trost je Versuch (24.12.2026): serieRivertonClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
 // Lektorat 19.11.2026: Der Applaus gehört zum Sonntag, nicht zu jedem späteren Ansprechen.
 {not slickNiederlageGesehen: At the railing they applaud. He was their man. #sprecher:erzaehler}
 ~ slickNiederlageGesehen = true
-Well fought. But Riverton stays with me. #sprecher:slick #stimmung:laechelt
+{
+- serieRivertonClubkampf >= 3:
+    You don't give up. I like that, even when I win. #sprecher:slick #stimmung:laechelt
+- zuegeRivertonClubkampf > 0 and zuegeRivertonClubkampf < 15:
+    I usually only win that fast at blitz. #sprecher:slick #stimmung:laechelt
+- serieRivertonClubkampf == 2:
+    Me again. I don't write it down, I just tell everybody. #sprecher:slick #stimmung:laechelt
+- else:
+    Well fought. But Riverton stays with me. #sprecher:slick #stimmung:laechelt
+}
 Once more, while the pavilion's still here? #sprecher:slick #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    He plays fast so that you'll play fast. Play slowly, and he's left alone with his hurry. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieRivertonClubkampf >= 3:
+        {hatKarteFingerzeig:A card helps against hurry. Play the Pointer, and look at the piece before you move.|A rule helps against hurry. Keep your hand in your lap until you know the move.} #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeRivertonClubkampf > 0 and zuegeRivertonClubkampf < 15:
+        That was his rhythm. Next time you set it. #sprecher:ambrose #stimmung:nachdenklich
+    - serieRivertonClubkampf == 2:
+        Did you hear how much he talks? Someone who talks that much doesn't want you to think. #sprecher:ambrose #stimmung:nachdenklich
+        Let him talk, and think. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        He plays fast so that you'll play fast. Play slowly, and he's left alone with his hurry. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [“Once more.”]
     ~ beginnePartie("riverton.clubkampf")

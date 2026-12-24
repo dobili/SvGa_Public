@@ -10,6 +10,7 @@
  * Reine Funktionen; die Oberwelt mischt das Ergebnis in `Abenteuerstand.dialogvariablen`.
  */
 import { bullyvariablen } from "./bullies";
+import { serienvariablen } from "./niederlagenserie";
 import type { Ausgang, Nadelstufe } from "../schnittstelle/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { saisonvariablen } from "./saison";
@@ -128,7 +129,8 @@ export function variablenNachRunde(
  * und die erste Erzählzeile soll zum Ort passen (schwacher Durchlauf Akt 4, 24.11.2026).
  * Dazu `saison` und `saisonJahr` aus dem Gerätekalender (regeln/saison.ts, Saisonturniere
  * 6.12.2026): Die Turnierleiterin steht nur in der Saison auf der Karte. Dazu die Variablen der
- * Bullies aus dem Protokoll (regeln/bullies.ts). Dazu `stunde` (0 bis 23) und `spieleabendTag`
+ * Bullies und die Niederlagen in Folge gegen die Clubchefs aus dem Protokoll (regeln/bullies.ts,
+ * regeln/niederlagenserie.ts). Dazu `stunde` (0 bis 23) und `spieleabendTag`
  * (gerader Spieltag) der Spieluhr (regeln/spieluhr.ts): Gretas Blindschach-Abend ist an jedem
  * zweiten Abend (S2, 14.12.2026), auch in den Bedingungen der Tagesabläufe. `jetzt` nur für Tests.
  */
@@ -138,6 +140,7 @@ export function variablenAusBesitz(stand: Abenteuerstand, jetzt: Date = new Date
     hierKarte: stand.position.karte,
     ...saisonvariablen(jetzt),
     ...bullyvariablen(stand.protokoll),
+    ...serienvariablen(stand.protokoll),
     stunde: stundeJetzt(stand),
     spieleabendTag: spieltag(stand) % 2 === 0,
   };

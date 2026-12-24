@@ -24,6 +24,8 @@ EXTERNAL gibKarte(kennung)
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 // Partie gegen Tomás nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Dot nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR serieDesertSpringsClubkampf = 0
+VAR zuegeDesertSpringsClubkampf = 0
 VAR ausgangDesertSpringsDotPartie = ""
 VAR siegeDesertSpringsDotPartie = 0
 VAR ausgangDesertSpringsTomasPartie = ""
@@ -216,12 +218,33 @@ The hand of someone who has felt the ground give way. #sprecher:erzaehler
 - -> END
 
 === mira_nach_niederlage ===
-I won. Again. #sprecher:mira #stimmung:laechelt
+// Trost je Versuch (24.12.2026): serieDesertSpringsClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieDesertSpringsClubkampf >= 3:
+    You're not stopping. Neither am I. #sprecher:mira #stimmung:laechelt
+- zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 15:
+    Over already? Again. #sprecher:mira #stimmung:laechelt
+- serieDesertSpringsClubkampf == 2:
+    Me again. Another one. #sprecher:mira #stimmung:laechelt
+- else:
+    I won. Again. #sprecher:mira #stimmung:laechelt
+}
 Now. #sprecher:mira #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    She sacrifices early, and you take too late. Take what she gives and don't give it back. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieDesertSpringsClubkampf >= 3:
+        {hatKarteTaktikspuernase:Take the Tactics Nose along. It shows you every check, every capture and every threat.|Every check, every capture, every threat. Go through them before you look at anything else.} #sprecher:ambrose #stimmung:nachdenklich
+        Hers too. Hers above all. #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 15:
+        That wasn't a firework, that was a match. First look at what she's sacrificing. #sprecher:ambrose #stimmung:nachdenklich
+    - serieDesertSpringsClubkampf == 2:
+        She strikes before she calculates. So you calculate. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        She sacrifices early, and you take too late. Take what she gives and don't give it back. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [“Again.”]
     ~ atmeInDieserPartie = false

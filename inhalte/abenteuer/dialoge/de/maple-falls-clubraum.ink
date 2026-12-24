@@ -17,6 +17,8 @@ EXTERNAL setzeSzene(kennung)
 EXTERNAL schreibeTagebuch(name)
 EXTERNAL gibKarte(kennung)
 
+VAR serieMapleFallsClubkampf = 0
+VAR hatKarteGefahrenradar = false
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -242,15 +244,37 @@ Sie steckt dir die Nadel an. Selbst, etwas schief. #sprecher:erzaehler #klang:fa
 -> END
 
 === coach_nach_niederlage ===
+// Trost je Versuch (24.12.2026): serieMapleFallsClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
 // Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
 // Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
-{zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:Das ging schnell. Zu schnell, für dich und für mich.|Das war nichts für heute. Aber du hast in der Eröffnung gut gekämpft.} #sprecher:coachDelgado #stimmung:laechelt
+{
+- serieMapleFallsClubkampf >= 3:
+    Du sitzt wieder hier. Das kann ich keinem beibringen, das bringt man mit. #sprecher:coachDelgado #stimmung:laechelt
+- zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+    Das ging schnell. Zu schnell, für dich und für mich. #sprecher:coachDelgado #stimmung:laechelt
+- serieMapleFallsClubkampf == 2:
+    Wieder nichts. Aber du bist wieder da, das zählt bei mir mehr. #sprecher:coachDelgado #stimmung:laechelt
+- else:
+    Das war nichts für heute. Aber du hast in der Eröffnung gut gekämpft. #sprecher:coachDelgado #stimmung:laechelt
+}
 Noch einmal? Ich habe Zeit, und Kekse. #sprecher:coachDelgado #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    {zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:Du hast nicht gezählt. Kein einziges Mal.|Der Coach hat recht mit der Eröffnung. Danach hast du aufgehört zu zählen.} #sprecher:ambrose #stimmung:nachdenklich
-    Erst zählen, dann noch einmal. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieMapleFallsClubkampf >= 3:
+        {hatKarteGefahrenradar:Nimm das Gefahrenradar mit ans Brett. Es zeigt dir, was hängt. Den Zug findest du selbst.|Frag dich vor jedem Zug: Was hängt bei mir? Mehr nicht, eine ganze Partie lang.} #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+        Du hast nicht gezählt. Kein einziges Mal. #sprecher:ambrose #stimmung:nachdenklich
+        Erst zählen, dann noch einmal. #sprecher:ambrose #stimmung:nachdenklich
+    - serieMapleFallsClubkampf == 2:
+        Zweimal verloren. Ich hatte früher ganze Winter davon. #sprecher:ambrose #stimmung:nachdenklich
+        Such dir einen einzigen Fehler aus, und mach nur den nicht noch einmal. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        Der Coach hat recht mit der Eröffnung. Danach hast du aufgehört zu zählen. #sprecher:ambrose #stimmung:nachdenklich
+        Erst zählen, dann noch einmal. #sprecher:ambrose #stimmung:nachdenklich
+    }
     -> besprechung_ankuendigen ->
 }
 * [„Noch einmal.“]

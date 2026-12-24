@@ -25,6 +25,8 @@ EXTERNAL gibKarte(kennung)
 
 // Partie gegen Theo nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Nova nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR serieSiliconBayClubkampf = 0
+VAR zuegeSiliconBayClubkampf = 0
 VAR versoehnungGesehen = false
 VAR ambroseSprichtWieder = false
 VAR tiefpunktGesehen = false
@@ -195,10 +197,30 @@ Let's see what you have against it. #sprecher:lin #stimmung:laechelt
     -> END
 
 === lin_nach_niederlage ===
-Well played. But I knew the position from theory until deep into the middlegame, and you didn't. #sprecher:lin #stimmung:laechelt
+// Trost je Versuch (24.12.2026): serieSiliconBayClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieSiliconBayClubkampf >= 3:
+    You keep coming back. I can't teach that to any program. #sprecher:lin #stimmung:laechelt
+- zuegeSiliconBayClubkampf > 0 and zuegeSiliconBayClubkampf < 15:
+    A short game. Those are the ones I used to learn the most from. #sprecher:lin #stimmung:laechelt
+- serieSiliconBayClubkampf == 2:
+    Another one for my notebook. I write down the ones I win, too. #sprecher:lin #stimmung:laechelt
+- else:
+    Well played. But I knew the position from theory until deep into the middlegame, and you didn't. #sprecher:lin #stimmung:laechelt
+}
 // Nach dem Abschied schweigt Ambrose (Entscheidung Q21-5); vorher fehlte die Bedingung.
 {not abschiedGesehen:
-    She plays like a very good page in a very good book. Make her close the book, {held}. #sprecher:ambrose #stimmung:laechelt
+    {
+    - serieSiliconBayClubkampf >= 3:
+        {hatKarteZielkompass:Take the Goal Compass along. When the book ends, it tells you whether you've arrived.|Center, development, king. Check all three when the book ends.} #sprecher:ambrose #stimmung:laechelt
+    - zuegeSiliconBayClubkampf > 0 and zuegeSiliconBayClubkampf < 15:
+        She only looked it up, {held}. Play something that isn't on the page. #sprecher:ambrose #stimmung:laechelt
+    - serieSiliconBayClubkampf == 2:
+        The same quiet page again. Fold down a corner, {held}. #sprecher:ambrose #stimmung:laechelt
+    - else:
+        She plays like a very good page in a very good book. Make her close the book, {held}. #sprecher:ambrose #stimmung:laechelt
+    }
 }
 + [“Once more.”]
     ~ beginnePartie("siliconBay.clubkampf")

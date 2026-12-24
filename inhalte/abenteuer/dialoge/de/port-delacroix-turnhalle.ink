@@ -40,6 +40,8 @@ EXTERNAL reise(karte, ausloeser)
 // Mama auf den Stufen nach dem Vorwurf (Eingang der Außenkarte, orte.json).
 // Partie gegen Remy nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Lou nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR seriePortDelacroixClubkampf = 0
+VAR zuegePortDelacroixClubkampf = 0
 VAR nadelDesertSprings = 0
 VAR ausgangPortDelacroixLouPartie = ""
 VAR siegePortDelacroixLouPartie = 0
@@ -339,9 +341,14 @@ Dann ist er fort, und du bist allein mit vierundsechzig Feldern. #sprecher:erzae
 // Niederlage ohne Nadel nach der ersten (die erste beantwortet odile_hand): ein Satz zum Ausgang
 // und die nächste Partie, vor dem Notausgang.
 === odile_nach_niederlage ===
-{odileNiederlagen == 2:
+{
+- odileNiederlagen == 2:
     Miss Odile stellt die Figuren zurück, langsam, eine nach der anderen. #sprecher:erzaehler #schwenk:odile
     Du hast schneller gespielt als beim ersten Mal. Das war nicht besser. #sprecher:odile #stimmung:nachdenklich
+- zuegePortDelacroixClubkampf > 0 and zuegePortDelacroixClubkampf < 15:
+    So kurz? Das war ein Auftakt, keine Partie. Hör auf die Bauern, nicht auf die Uhr. #sprecher:odile #stimmung:nachdenklich
+- seriePortDelacroixClubkampf >= 3:
+    Du kennst mein Lied jetzt. Sing es beim nächsten Mal langsamer, dann hörst du die falsche Note. #sprecher:odile #stimmung:nachdenklich
 - else:
     Wieder meine Partie. Hör auf die Bauern, nicht auf die Uhr. #sprecher:odile #stimmung:nachdenklich
 }

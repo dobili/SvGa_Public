@@ -23,6 +23,7 @@ EXTERNAL setzeZustand(gegner, faktor, grund)
 
 // Partie gegen Kit nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Haraldsen nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR serieSummitCityClubkampf = 0
 VAR ausgangSummitCityHaraldsenPartie = ""
 VAR siegeSummitCityHaraldsenPartie = 0
 VAR ausgangSummitCityKitPartie = ""
@@ -251,15 +252,39 @@ Dann sage ich nichts mehr. #sprecher:ambrose #stimmung:lacht
 -> END
 
 === ward_nach_niederlage ===
-Verloren. Und? #sprecher:ward #stimmung:nachdenklich
-Hast du gesehen, wo? #sprecher:ward #stimmung:nachdenklich
+// Trost je Versuch (24.12.2026): serieSummitCityClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieSummitCityClubkampf >= 3:
+    Verloren. Und du sitzt noch da. #sprecher:ward #stimmung:nachdenklich
+    Gut. Das ist der Teil, den ich niemandem beibringen kann. #sprecher:ward #stimmung:nachdenklich
+- zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+    Verloren, und das Endspiel haben wir kaum gesehen. #sprecher:ward #stimmung:nachdenklich
+    Hast du gesehen, wo es gekippt ist? #sprecher:ward #stimmung:nachdenklich
+- serieSummitCityClubkampf == 2:
+    Wieder verloren. An derselben Stelle? #sprecher:ward #stimmung:nachdenklich
+    Eine neue wäre schon etwas. #sprecher:ward #stimmung:nachdenklich
+- else:
+    Verloren. Und? #sprecher:ward #stimmung:nachdenklich
+    Hast du gesehen, wo? #sprecher:ward #stimmung:nachdenklich
+}
 Noch einmal, wenn du es weißt. Nicht vorher. #sprecher:ward #stimmung:nachdenklich
 {wardMuede: Aber warte nicht zu lange. Haraldsens Studie hat mich die Nacht gekostet, das hält nicht ewig. #sprecher:ward #stimmung:neutral}
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    Sie hat recht. Such die Stelle. #sprecher:ambrose #stimmung:nachdenklich
-    Der Fehler liegt meistens früher, als man denkt. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieSummitCityClubkampf >= 3:
+        {hatKarteEndspielkompass:Nimm den Endspielkompass mit. Auf einem Berg schämt sich niemand für einen Kompass.|König nach vorn, Freibauer zählen, Opposition. Sag dir das vor, wenn die Damen weg sind.} #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+        Sie wollte mit dir ins Endspiel. Beim nächsten Mal kommst du mit. #sprecher:ambrose #stimmung:nachdenklich
+    - serieSummitCityClubkampf == 2:
+        Zwei Partien, zwei Stellen. Leg sie nebeneinander. #sprecher:ambrose #stimmung:nachdenklich
+        Wenn es dieselbe ist, weißt du, was du üben musst. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        Sie hat recht. Such die Stelle. #sprecher:ambrose #stimmung:nachdenklich
+        Der Fehler liegt meistens früher, als man denkt. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [„Ich weiß es.“]
     ~ wardMuede = false

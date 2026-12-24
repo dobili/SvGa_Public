@@ -15,6 +15,8 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR serieCedarCreekClubkampf = 0
+VAR hatKarteFingerzeig = false
 VAR zwillingeCGesehen = false
 VAR held = "Du"
 VAR zuegeCedarCreekClubkampf = 0
@@ -304,14 +306,36 @@ You've been looking all day like you need to talk to someone. #sprecher:juno #st
 -> END
 
 === okafor_nach_niederlage ===
+// Trost je Versuch (24.12.2026): serieCedarCreekClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
 // Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
 // Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
-{zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:Not this time. That was quick. Once more, and slowly this time?|Not this time. But you held on a long time – once more?} #sprecher:okafor #stimmung:laechelt
+{
+- serieCedarCreekClubkampf >= 3:
+    I'm setting up the pieces again. There's no hurry – once more? #sprecher:okafor #stimmung:laechelt
+- zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:
+    Not this time. That was quick. Once more, and slowly this time? #sprecher:okafor #stimmung:laechelt
+- serieCedarCreekClubkampf == 2:
+    Not this time either. Some books you have to read twice – once more? #sprecher:okafor #stimmung:laechelt
+- else:
+    Not this time. But you held on a long time – once more? #sprecher:okafor #stimmung:laechelt
+}
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {bretterVerteilt and nadelCedarCreek == 0: At the other boards they are still playing. #sprecher:erzaehler}
 {not abschiedGesehen:
-    She waits until you get impatient. Don't, and she'll be waiting for nothing. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieCedarCreekClubkampf >= 3:
+        {hatKarteFingerzeig:Play the Pointer when you're stuck. It shows you the piece that wants to work.|Ask yourself which piece is standing worst. That's the one you move.} #sprecher:ambrose #stimmung:nachdenklich
+        Being patient doesn't mean you have to find everything alone. #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:
+        You don't stop reading a book after the preface either. Stay seated longer than she does. #sprecher:ambrose #stimmung:nachdenklich
+    - serieCedarCreekClubkampf == 2:
+        She made you wait again, and you ran ahead again. #sprecher:ambrose #stimmung:nachdenklich
+        Next time you both wait. Then we'll see who gets restless first. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        She waits until you get impatient. Don't, and she'll be waiting for nothing. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 * [“Once more.”]
     -> okafor_partie

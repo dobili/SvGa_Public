@@ -40,6 +40,8 @@ EXTERNAL reise(karte, ausloeser)
 // Mama auf den Stufen nach dem Vorwurf (Eingang der Außenkarte, orte.json).
 // Partie gegen Remy nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Lou nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR seriePortDelacroixClubkampf = 0
+VAR zuegePortDelacroixClubkampf = 0
 VAR nadelDesertSprings = 0
 VAR ausgangPortDelacroixLouPartie = ""
 VAR siegePortDelacroixLouPartie = 0
@@ -337,9 +339,14 @@ Then he's gone, and you're alone with sixty-four squares. #sprecher:erzaehler
 // Niederlage ohne Nadel nach der ersten (die erste beantwortet odile_hand): ein Satz zum Ausgang
 // und die nächste Partie, vor dem Notausgang.
 === odile_nach_niederlage ===
-{odileNiederlagen == 2:
+{
+- odileNiederlagen == 2:
     Miss Odile puts the pieces back, slowly, one after another. #sprecher:erzaehler #schwenk:odile
     You played faster than the first time. That wasn't better. #sprecher:odile #stimmung:nachdenklich
+- zuegePortDelacroixClubkampf > 0 and zuegePortDelacroixClubkampf < 15:
+    That short? That was an upbeat, not a game. Listen to the pawns, not to the clock. #sprecher:odile #stimmung:nachdenklich
+- seriePortDelacroixClubkampf >= 3:
+    You know my song by now. Sing it slower next time, and you'll hear the wrong note. #sprecher:odile #stimmung:nachdenklich
 - else:
     My game again. Listen to the pawns, not to the clock. #sprecher:odile #stimmung:nachdenklich
 }

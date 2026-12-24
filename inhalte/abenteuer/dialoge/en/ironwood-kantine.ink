@@ -19,6 +19,8 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 EXTERNAL gibKarte(kennung)
 
+VAR serieIronwoodClubkampf = 0
+VAR zuegeIronwoodClubkampf = 0
 VAR clubkampfIronwoodAngesagt = false
 VAR mamaMomentGesehen = false
 VAR schraubstockGesehen = false
@@ -217,11 +219,33 @@ For the pin, pal? On my steel board. #sprecher:bigJoe #stimmung:laechelt
     -> END
 
 === big_joe_nach_niederlage ===
-Held tight, pal. Another one? #sprecher:bigJoe #stimmung:laechelt
+// Trost je Versuch (24.12.2026): serieIronwoodClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieIronwoodClubkampf >= 3:
+    You don't give in. I know that from your mom. Another one? #sprecher:bigJoe #stimmung:laechelt
+- zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+    That wasn't a shift, pal, that was a coffee break. Another one? #sprecher:bigJoe #stimmung:laechelt
+- serieIronwoodClubkampf == 2:
+    Still holding, pal. Another one? #sprecher:bigJoe #stimmung:laechelt
+- else:
+    Held tight, pal. Another one? #sprecher:bigJoe #stimmung:laechelt
+}
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    He holds on to what he has. Give him something he can't hold. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieIronwoodClubkampf >= 3:
+        {hatKarteFaktorenwaage:Take the Factor Scales along. They show you what you give and what you get for it.|Ask yourself before every trade: what do I give, what do I get for it?} #sprecher:ambrose #stimmung:nachdenklich
+        He can hold on. You have to do the arithmetic. #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+        Steel doesn't give way in ten minutes. Take your time with him. #sprecher:ambrose #stimmung:nachdenklich
+    - serieIronwoodClubkampf == 2:
+        You push in one place, and that's exactly where he's standing. #sprecher:ambrose #stimmung:nachdenklich
+        Push in two places. He only has two hands. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        He holds on to what he has. Give him something he can't hold. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [“Another one.”]
     ~ beginnePartie("ironwood.clubkampf")

@@ -25,6 +25,8 @@ EXTERNAL gibKarte(kennung)
 
 // Partie gegen Theo nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Nova nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR serieSiliconBayClubkampf = 0
+VAR zuegeSiliconBayClubkampf = 0
 VAR versoehnungGesehen = false
 VAR ambroseSprichtWieder = false
 VAR tiefpunktGesehen = false
@@ -196,10 +198,30 @@ Mal sehen, was du dagegen hast. #sprecher:lin #stimmung:laechelt
     -> END
 
 === lin_nach_niederlage ===
-Gut gespielt. Aber ich kannte die Stellung bis weit ins Mittelspiel aus der Theorie, und du nicht. #sprecher:lin #stimmung:laechelt
+// Trost je Versuch (24.12.2026): serieSiliconBayClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieSiliconBayClubkampf >= 3:
+    Du kommst immer wieder. Das kann ich keinem Programm beibringen. #sprecher:lin #stimmung:laechelt
+- zuegeSiliconBayClubkampf > 0 and zuegeSiliconBayClubkampf < 15:
+    Eine kurze Partie. Aus denen habe ich früher am meisten gelernt. #sprecher:lin #stimmung:laechelt
+- serieSiliconBayClubkampf == 2:
+    Noch eine für mein Heft. Ich schreibe auch die auf, die ich gewinne. #sprecher:lin #stimmung:laechelt
+- else:
+    Gut gespielt. Aber ich kannte die Stellung bis weit ins Mittelspiel aus der Theorie, und du nicht. #sprecher:lin #stimmung:laechelt
+}
 // Nach dem Abschied schweigt Ambrose (Entscheidung Q21-5); vorher fehlte die Bedingung.
 {not abschiedGesehen:
-    Sie spielt wie eine sehr gute Seite in einem sehr guten Buch. Lass sie das Buch zuklappen, {held}. #sprecher:ambrose #stimmung:laechelt
+    {
+    - serieSiliconBayClubkampf >= 3:
+        {hatKarteZielkompass:Nimm den Zielkompass mit. Wenn das Buch aufhört, sagt er dir, ob du angekommen bist.|Zentrum, Entwicklung, König. Prüf die drei, wenn das Buch aufhört.} #sprecher:ambrose #stimmung:laechelt
+    - zuegeSiliconBayClubkampf > 0 and zuegeSiliconBayClubkampf < 15:
+        Sie hat nur nachgeschlagen, {held}. Zieh etwas, das nicht auf der Seite steht. #sprecher:ambrose #stimmung:laechelt
+    - serieSiliconBayClubkampf == 2:
+        Wieder dieselbe ruhige Seite. Mach ein Eselsohr hinein, {held}. #sprecher:ambrose #stimmung:laechelt
+    - else:
+        Sie spielt wie eine sehr gute Seite in einem sehr guten Buch. Lass sie das Buch zuklappen, {held}. #sprecher:ambrose #stimmung:laechelt
+    }
 }
 + [„Noch einmal.“]
     ~ beginnePartie("siliconBay.clubkampf")

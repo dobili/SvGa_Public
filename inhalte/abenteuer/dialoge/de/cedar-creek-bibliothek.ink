@@ -15,6 +15,8 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR serieCedarCreekClubkampf = 0
+VAR hatKarteFingerzeig = false
 VAR zwillingeCGesehen = false
 VAR held = "Du"
 VAR zuegeCedarCreekClubkampf = 0
@@ -315,14 +317,36 @@ Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #spreche
 -> END
 
 === okafor_nach_niederlage ===
+// Trost je Versuch (24.12.2026): serieCedarCreekClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
 // Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
 // Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
-{zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:Diesmal nicht. Das ging schnell. Noch einmal, und diesmal langsam?|Diesmal nicht. Aber du hast lange gehalten – noch einmal?} #sprecher:okafor #stimmung:laechelt
+{
+- serieCedarCreekClubkampf >= 3:
+    Ich stelle die Figuren wieder auf. Es eilt nicht – noch einmal? #sprecher:okafor #stimmung:laechelt
+- zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:
+    Diesmal nicht. Das ging schnell. Noch einmal, und diesmal langsam? #sprecher:okafor #stimmung:laechelt
+- serieCedarCreekClubkampf == 2:
+    Wieder nicht. Manche Bücher muss man zweimal lesen – noch einmal? #sprecher:okafor #stimmung:laechelt
+- else:
+    Diesmal nicht. Aber du hast lange gehalten – noch einmal? #sprecher:okafor #stimmung:laechelt
+}
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {bretterVerteilt and nadelCedarCreek == 0: An den anderen Brettern wird noch gespielt. #sprecher:erzaehler}
 {not abschiedGesehen:
-    Sie wartet, bis du ungeduldig wirst. Werde es nicht, dann wartet sie umsonst. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieCedarCreekClubkampf >= 3:
+        {hatKarteFingerzeig:Spiel den Fingerzeig, wenn du nicht weiterweißt. Er zeigt dir die Figur, die arbeiten will.|Frag dich, welche Figur am schlechtesten steht. Die ziehst du.} #sprecher:ambrose #stimmung:nachdenklich
+        Geduld heißt nicht, dass man alles allein finden muss. #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:
+        Ein Buch liest man auch nicht nur bis zum Vorwort. Bleib länger sitzen als sie. #sprecher:ambrose #stimmung:nachdenklich
+    - serieCedarCreekClubkampf == 2:
+        Sie hat dich wieder warten lassen, und du bist wieder losgelaufen. #sprecher:ambrose #stimmung:nachdenklich
+        Beim nächsten Mal wartet ihr beide. Dann sehen wir, wer zuerst unruhig wird. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        Sie wartet, bis du ungeduldig wirst. Werde es nicht, dann wartet sie umsonst. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 * [„Noch einmal.“]
     -> okafor_partie

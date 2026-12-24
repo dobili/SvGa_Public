@@ -3701,7 +3701,7 @@
   "steckbrief.benji.schnell": "Moves before he looks, and takes whatever can be taken.",
   "steckbrief.imani.still": "Quiet and precise. Plays openings hardly anyone knows.",
   "steckbrief.zoe.zahlen": "Double-checks everything. In the endgame she keeps the queens on too long.",
-  "erzaehlung.testteamWald.vorher": "Benji moves before you've let go of your piece. He takes your pawn in the center, you take his knight, and already his queen's pawn is standing between your bishop and your knight. A fork. It's your move, and you have ten moves.",
+  "erzaehlung.testteamWald.vorher": "Benji moves before you've let go of your piece. He takes your center pawn, you take his knight, and already his queen's pawn is standing between your bishop and your knight. A fork. It's your move, and you have ten moves.",
   "erzaehlung.testteamWald.sieg": "Benji counts the pieces and laughs. “The fork was good. The rest was yours.”",
   "erzaehlung.testteamWald.remis": "After ten moves it's even. “A draw is a data point too,” says Zoe.",
   "erzaehlung.testteamWald.niederlage": "Benji collected more than you could win back. He bites into his apple.",

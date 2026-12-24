@@ -23,6 +23,7 @@ EXTERNAL setzeZustand(gegner, faktor, grund)
 
 // Partie gegen Kit nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Haraldsen nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR serieSummitCityClubkampf = 0
 VAR ausgangSummitCityHaraldsenPartie = ""
 VAR siegeSummitCityHaraldsenPartie = 0
 VAR ausgangSummitCityKitPartie = ""
@@ -247,15 +248,39 @@ Then I'll say no more. #sprecher:ambrose #stimmung:lacht
 -> END
 
 === ward_nach_niederlage ===
-Lost. And? #sprecher:ward #stimmung:nachdenklich
-Did you see where? #sprecher:ward #stimmung:nachdenklich
+// Trost je Versuch (24.12.2026): serieSummitCityClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieSummitCityClubkampf >= 3:
+    Lost. And you're still sitting there. #sprecher:ward #stimmung:nachdenklich
+    Good. That's the part I can't teach anyone. #sprecher:ward #stimmung:nachdenklich
+- zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+    Lost, and we hardly saw the endgame. #sprecher:ward #stimmung:nachdenklich
+    Did you see where it tipped? #sprecher:ward #stimmung:nachdenklich
+- serieSummitCityClubkampf == 2:
+    Lost again. In the same spot? #sprecher:ward #stimmung:nachdenklich
+    A new one would be something. #sprecher:ward #stimmung:nachdenklich
+- else:
+    Lost. And? #sprecher:ward #stimmung:nachdenklich
+    Did you see where? #sprecher:ward #stimmung:nachdenklich
+}
 Again, once you know. Not before. #sprecher:ward #stimmung:nachdenklich
 {wardMuede: But don't wait too long. Haraldsen's study cost me the night; that won't last forever. #sprecher:ward #stimmung:neutral}
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    She's right. Find the spot. #sprecher:ambrose #stimmung:nachdenklich
-    It's usually earlier than you think. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieSummitCityClubkampf >= 3:
+        {hatKarteEndspielkompass:Take the Endgame Compass along. Nobody on a mountain is ashamed of a compass.|King forward, count the passed pawns, opposition. Tell yourself that when the queens are gone.} #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+        She wanted to go into the endgame with you. Next time, come along. #sprecher:ambrose #stimmung:nachdenklich
+    - serieSummitCityClubkampf == 2:
+        Two games, two spots. Put them side by side. #sprecher:ambrose #stimmung:nachdenklich
+        If it's the same one, you know what to practice. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        She's right. Find the spot. #sprecher:ambrose #stimmung:nachdenklich
+        It's usually earlier than you think. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [“I know where.”]
     ~ wardMuede = false

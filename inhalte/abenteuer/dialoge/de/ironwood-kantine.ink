@@ -19,6 +19,8 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 EXTERNAL gibKarte(kennung)
 
+VAR serieIronwoodClubkampf = 0
+VAR zuegeIronwoodClubkampf = 0
 VAR clubkampfIronwoodAngesagt = false
 VAR mamaMomentGesehen = false
 VAR schraubstockGesehen = false
@@ -218,11 +220,33 @@ Um die Nadel, Kumpel? Auf meinem Stahlbrett. #sprecher:bigJoe #stimmung:laechelt
     -> END
 
 === big_joe_nach_niederlage ===
-Festgehalten, Kumpel. Noch eine? #sprecher:bigJoe #stimmung:laechelt
+// Trost je Versuch (24.12.2026): serieIronwoodClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieIronwoodClubkampf >= 3:
+    Du gibst nicht nach. Das kenn ich von deiner Mama. Noch eine? #sprecher:bigJoe #stimmung:laechelt
+- zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+    Das war keine Schicht, Kumpel, das war eine Kaffeepause. Noch eine? #sprecher:bigJoe #stimmung:laechelt
+- serieIronwoodClubkampf == 2:
+    Hält immer noch, Kumpel. Noch eine? #sprecher:bigJoe #stimmung:laechelt
+- else:
+    Festgehalten, Kumpel. Noch eine? #sprecher:bigJoe #stimmung:laechelt
+}
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    Er hält fest, was er hat. Gib ihm etwas, das er nicht halten kann. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieIronwoodClubkampf >= 3:
+        {hatKarteFaktorenwaage:Nimm die Faktorenwaage mit. Sie zeigt dir, was du gibst und was du dafür bekommst.|Frag dich vor jedem Tausch: Was gebe ich, was bekomme ich dafür?} #sprecher:ambrose #stimmung:nachdenklich
+        Festhalten kann er. Rechnen musst du. #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+        Stahl gibt nicht in zehn Minuten nach. Lass dir Zeit mit ihm. #sprecher:ambrose #stimmung:nachdenklich
+    - serieIronwoodClubkampf == 2:
+        Du drückst an einer Stelle, und genau dort steht er. #sprecher:ambrose #stimmung:nachdenklich
+        Drück an zwei Stellen. Er hat nur zwei Hände. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        Er hält fest, was er hat. Gib ihm etwas, das er nicht halten kann. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [„Noch eine.“]
     ~ beginnePartie("ironwood.clubkampf")

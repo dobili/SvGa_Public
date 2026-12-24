@@ -17,6 +17,8 @@ EXTERNAL setzeSzene(kennung)
 EXTERNAL schreibeTagebuch(name)
 EXTERNAL gibKarte(kennung)
 
+VAR serieMapleFallsClubkampf = 0
+VAR hatKarteGefahrenradar = false
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -241,15 +243,37 @@ She pins it on you herself, a little crooked. #sprecher:erzaehler #klang:fanfare
 -> END
 
 === coach_nach_niederlage ===
+// Trost je Versuch (24.12.2026): serieMapleFallsClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
 // Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
 // Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
-{zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:That was quick. Too quick, for you and for me.|Today wasn't your day. But you fought well in the opening.} #sprecher:coachDelgado #stimmung:laechelt
+{
+- serieMapleFallsClubkampf >= 3:
+    You're sitting here again. I can't teach anybody that, you bring it with you. #sprecher:coachDelgado #stimmung:laechelt
+- zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+    That was quick. Too quick, for you and for me. #sprecher:coachDelgado #stimmung:laechelt
+- serieMapleFallsClubkampf == 2:
+    Not this time either. But you're back, and that counts for more with me. #sprecher:coachDelgado #stimmung:laechelt
+- else:
+    Today wasn't your day. But you fought well in the opening. #sprecher:coachDelgado #stimmung:laechelt
+}
 Again? I've got time, and cookies. #sprecher:coachDelgado #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    {zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:You didn't count. Not once.|The coach is right about the opening. After that you stopped counting.} #sprecher:ambrose #stimmung:nachdenklich
-    Count first, then try again. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieMapleFallsClubkampf >= 3:
+        {hatKarteGefahrenradar:Take the Danger Radar to the board. It shows you what's hanging. You find the move yourself.|Ask yourself before every move: what's hanging on my side? Nothing else, for one whole game.} #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+        You didn't count. Not once. #sprecher:ambrose #stimmung:nachdenklich
+        Count first, then try again. #sprecher:ambrose #stimmung:nachdenklich
+    - serieMapleFallsClubkampf == 2:
+        Two losses. I used to have whole winters of them. #sprecher:ambrose #stimmung:nachdenklich
+        Pick one single mistake, and just don't make that one again. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        The coach is right about the opening. After that you stopped counting. #sprecher:ambrose #stimmung:nachdenklich
+        Count first, then try again. #sprecher:ambrose #stimmung:nachdenklich
+    }
     -> besprechung_ankuendigen ->
 }
 * [“Again.”]

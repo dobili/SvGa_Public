@@ -38,6 +38,7 @@ from dataclasses import dataclass, field
 # tierarten.json und hält die Größe auf der Karte.
 FEIN_NACHGEZEICHNET = {"pferd", "pony", "kuh", "hirsch"}
 
+
 @dataclass(frozen=True)
 class Wahl:
     """Wahl der Zustände einer Art (siehe Dateikopf)."""

@@ -18,6 +18,7 @@ import { quadratregel } from "../analyse/k8-quadrat";
 import type { Markierung } from "../analyse/werkzeug";
 import { erkennungsbild, type Bildname } from "../schach/erkennungsbilder";
 import { koenigsabstand } from "../schach/koenigsweg";
+import { kpkErgebnis } from "../schach/kpk";
 import { hatOpposition } from "../schach/opposition";
 import { quadrat } from "../schach/quadrat";
 import { schluesselfelder } from "../schach/schluesselfelder";
@@ -118,9 +119,24 @@ export function legal(steine: ReadonlyMap<Square, string>, amZug: Color): Stellu
 }
 
 /**
+ * Stimmt das Urteil der Quadratregel mit der Endspieldatenbank überein?
+ *
+ * Warum: Regel: Kapitel 8, Schachtipp zum Quadrat: Die Regel gilt nur für einen Bauern, dem kein
+ * eigener König hilft. Der Abstand allein (FERN) fängt das nicht ab: In 51 von 1500 Fragen gewann
+ * Weiß, obwohl „holt ihn ein“ als richtig galt (Prüfrunde vom 24.12.2026). Solche Stellungen
+ * würfeln die Übungen neu.
+ * Eingaben: Stellung König und Bauer gegen König, Urteil der Regel. Ausgabe: true, wenn „holt
+ * ein“ wirklich remis ist und „läuft durch“ wirklich gewinnt.
+ * Beispiel: 7K/8/k7/8/3P4/8/8/8 w, „holt ein“ → false (1. Kg7 gewinnt).
+ */
+export function regelStimmt(s: Stellung, haeltAuf: boolean): boolean {
+  return kpkErgebnis(s.brett, s.amZug) === (haeltAuf ? "remis" : "gewinn");
+}
+
+/**
  * Quadrat: Weißer Bauer (2. bis 6. Reihe), schwarzer König, weißer König weit weg. Frage: Holt
- * der König den Bauern ein? Nur Stellungen ohne Vorbehalt und ohne Ausnahme des Buches. Die
- * Lösung zeichnet das Werkzeug k8-quadrat (Pfeile wie im Buch, Abb. 8.35).
+ * der König den Bauern ein? Nur Stellungen ohne Vorbehalt und ohne Ausnahme des Buches, in denen
+ * die Endspieldatenbank der Regel recht gibt (regelStimmt). Die Lösung zeichnet das Werkzeug k8-quadrat (Pfeile wie im Buch, Abb. 8.35).
  * Regel: Kapitel 8, die Quadratregel (am Zug ins Quadrat treten heißt einholen).
  */
 export function quadratdrill(zufall: Zufall): Drill | null {
@@ -144,6 +160,8 @@ export function quadratdrill(zufall: Zufall): Drill | null {
     if (!s) continue;
     const q = quadrat(s, bauer);
     if (q.vorbehalte.length > 0 || q.ausnahme !== null || q.haeltAuf === null) continue;
+    // Hilft der weiße König doch (7K/8/k7/8/3P4/8/8/8 w: 1. Kg7 gewinnt), gilt die Regel nicht.
+    if (!regelStimmt(s, q.haeltAuf)) continue;
     return {
       art: "quadrat",
       fen: s.fen,

@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { stellungVon } from "../schach/buchabbildungen.testhilfe";
+import { stellungAusFen } from "../schach/stellung";
 import { turmbegriffe } from "./k9-turmbegriffe";
 
 function zeilen(nummer: string, kennung: string): readonly string[] {
@@ -122,7 +123,28 @@ describe("k9-turmbegriffe", () => {
 
   it("Übung 9.50: noch nicht abgeschnitten; Randbauer hat keine Seiten (Abb. 9.15)", () => {
     expect(zeilen("9.50", "abschneiden")[0]).toMatch(/^Der König h8 ist nicht abgeschnitten/);
-    expect(zeilen("9.15", "seiten")[0]).toMatch(/^Randbauer a6: Neben ihm gibt es nur eine Seite/);
+    expect(zeilen("9.15", "seiten")[0]).toBe(
+      "Randbauer a6: Neben ihm gibt es nur eine Seite; der verteidigende König wartet auf g7/h7, siehe Vancura.",
+    );
+  });
+
+  it("Randbauer: Die Wartefelder des Königs richten sich nach Farbe und Linie des Bauern", () => {
+    // Fund der Prüfrunde vom 24.12.2026: Gegen einen schwarzen Bauern stand immer „g7/h7“ da.
+    const felder = (fen: string): string => {
+      const s = stellungAusFen(fen);
+      if (!s.ok) throw new Error(s.fehler);
+      const seiten = turmbegriffe(s.wert, "white").befunde.find((b) => b.kennung === "seiten");
+      return seiten?.zeilen[0] ?? "";
+    };
+    expect(felder("8/8/8/8/p7/r7/2k3K1/5R2 b - - 0 1")).toMatch(
+      /Randbauer a4: .* wartet auf g2\/h2,/,
+    );
+    expect(felder("8/8/8/8/7p/7r/1K3k2/2R5 b - - 0 1")).toMatch(
+      /Randbauer h4: .* wartet auf a2\/b2,/,
+    );
+    expect(felder("2r5/1k3K2/7R/7P/8/8/8/8 w - - 0 1")).toMatch(
+      /Randbauer h5: .* wartet auf a7\/b7,/,
+    );
   });
 
   it("Abb. 9.22 verweist auf „Turm gegen Bauer“, Abb. 10.22 (kein Endspiel) nur auf die Grenze", () => {

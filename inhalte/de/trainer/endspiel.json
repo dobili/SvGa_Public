@@ -161,7 +161,7 @@
    },
    "pruefung": {
     "wert": 96.0,
-    "mattIn": 4,
+    "mattIn": 3,
     "bester": "Rf7",
     "einzigerZug": false,
     "tiefe": 18
@@ -1134,7 +1134,7 @@
    "ziel": "gewinn",
    "thema": "turmendspiel",
    "stichwort": "entfernterFreibauer",
-   "schwierigkeit": 5,
+   "schwierigkeit": 4,
    "herkunft": {
     "quelle": "buch",
     "abbildung": "9.26"
@@ -1143,7 +1143,7 @@
     "wert": 6.0,
     "mattIn": null,
     "bester": "Rxb8+",
-    "einzigerZug": true,
+    "einzigerZug": false,
     "tiefe": 18
    }
   },

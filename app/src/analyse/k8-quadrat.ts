@@ -56,6 +56,8 @@ function koenigszeile(q: Quadrat): string {
   }
   if (q.koenigGegner === null) return t("quadrat.ohneKoenig");
   const werte = { koenig: feldname(q.koenigGegner), farbe: farbname(gegner(q.farbe)) };
+  // Der König neben dem ungedeckten Bauern schlägt ihn; er muss dazu nicht im Quadrat stehen.
+  if (q.schlaegtSofort) return t("quadrat.schlaegt", { ...werte, bauer: feldname(q.bauer) });
   return t(q.haeltAuf ? "quadrat.haelt" : "quadrat.haeltNicht", werte);
 }
 

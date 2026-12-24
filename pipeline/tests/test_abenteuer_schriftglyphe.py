@@ -1,8 +1,9 @@
-"""Tests für das Z der Pixelschrift (``pipeline/abenteuer/schriftglyphe.py``).
+"""Tests für Z und 5 der Pixelschrift (``pipeline/abenteuer/schriftglyphe.py``).
 
 Warum: Das Z von Pixelify Sans sah aus wie die 2 („2oe“ statt „Zoe“, 18.11.2026). Die Tests halten
 fest, dass die Schrift im Repository das ersetzte Z trägt, dass es sich deutlich von der 2
-unterscheidet und dass sonst nichts an der Glyphe (Breite, Ränder) anders ist.
+unterscheidet und dass sonst nichts an der Glyphe (Breite, Ränder) anders ist. Ebenso die 5, die auf der
+Schachuhr wie eine 8 aussah (24.12.2026).
 
 Aufruf: ``python -m pytest pipeline/tests/test_abenteuer_schriftglyphe.py``
 """
@@ -14,12 +15,15 @@ pytest.importorskip("brotli", reason="woff2 braucht brotli")
 from fontTools.ttLib import TTFont  # noqa: E402
 
 from pipeline.abenteuer.schriftglyphe import (  # noqa: E402
+    FUENF,
     REIHE_OBEN,
     REIHE_UNTEN,
     SCHRIFT,
     SPALTE_LINKS,
     SPALTE_RECHTS,
+    ersetze_fuenf,
     ersetze_z,
+    pixelumriss,
     umriss,
     z_umriss,
 )
@@ -62,3 +66,22 @@ def test_breite_und_raender_bleiben(schrift):
 
 def test_ersetzen_ist_wiederholbar(schrift):
     assert ersetze_z(schrift) is False
+
+
+def test_schrift_im_repository_traegt_die_neue_fuenf(schrift):
+    assert umriss(schrift, "five") == pixelumriss(FUENF)
+    assert ersetze_fuenf(schrift) is False
+    assert schrift["hmtx"]["five"] == schrift["hmtx"]["two"]
+
+
+@pytest.mark.parametrize("andere", ["eight", "six", "nine", "three", "two"])
+def test_fuenf_gleicht_keiner_anderen(schrift, andere):
+    eigene = set(umriss(schrift, "five")) - set(umriss(schrift, andere))
+    assert len(eigene) >= MINDESTENS_EIGENE_ECKEN
+
+
+def test_pixelumriss_kennt_das_z_und_lehnt_loecher_ab():
+    z = ("#####", "....#", "...#.", "..#..", ".#...", "#....", "#####")
+    assert set(pixelumriss(z)) >= {(SPALTE_LINKS[0], REIHE_UNTEN[0]), (SPALTE_RECHTS[-1], REIHE_OBEN[-1])}
+    with pytest.raises(ValueError):
+        pixelumriss(("#####", "#...#", "#...#", "#...#", "#...#", "#...#", "#####"))

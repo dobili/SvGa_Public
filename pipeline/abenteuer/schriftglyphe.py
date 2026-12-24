@@ -1,4 +1,4 @@
-"""Glyphe „Z“ der Pixelschrift Pixelify Sans durch ein eindeutiges Z ersetzen.
+"""Glyphen „Z“ und „5“ der Pixelschrift Pixelify Sans durch eindeutige ersetzen.
 
 Warum: In Pixelify Sans ist das große Z wie die Ziffer 2 gezeichnet (Haken oben links, Querstrich
 in der Mitte); der Umriss unterscheidet sich von der 2 nur in zwei Ecken. Im Namensschild des
@@ -11,10 +11,14 @@ Das neue Z folgt dem Raster der Schrift (fünf Spalten, sieben Reihen bis zur Ve
 kleinen z, das schon eine Schräge hat: oben und unten ein voller Balken, dazwischen eine Treppe von
 rechts oben nach links unten. Breite, Abstände und alle anderen Glyphen bleiben, wie sie sind.
 
+Die 5 (Fund der Prüfrunde, 24.12.2026): Sie war eine gespiegelte 2 mit fast geschlossenem Bauch und
+sah auf der Schachuhr aus wie eine 8 („8:03“ statt 5:03). Die neue hat den vollen Balken oben, den
+Strich links und unten den offenen Bogen (``FUENF``).
+
 Rolle im Gesamtbild: einmaliges Werkzeug für ``app/src/abenteuer/schrift/``; die geänderte Datei
 liegt im Repository. Nach einem Tausch der Schriftdatei (neue Fassung von Fontsource) erneut laufen
 lassen; der Dauertest ``pipeline/tests/test_abenteuer_schriftglyphe.py`` meldet ein Z, das wieder
-wie die 2 aussieht.
+wie die 2 aussieht, und eine 5, die der 8 gleicht.
 Abhängigkeiten: fonttools, brotli (woff2).
 Aufruf: ``python -m pipeline.abenteuer.schriftglyphe`` (ändert die Datei, wenn nötig).
 """
@@ -72,6 +76,71 @@ def z_umriss() -> list[Punkt]:
     return links + balken_oben + rechts + balken_unten
 
 
+# Die neue 5 im Raster der Schrift, oberste Reihe zuerst.
+FUENF = (
+    "#####",
+    "#....",
+    "####.",
+    "....#",
+    "....#",
+    "#...#",
+    ".###.",
+)
+
+
+def pixelumriss(bild: tuple[str, ...]) -> list[Punkt]:
+    """Der äußere Umriss eines Pixelbilds (``#`` gesetzt) im Raster der Schrift, im Uhrzeigersinn.
+
+    Zweck: Glyphen als Bild hinschreiben statt als Punktliste. Jedes Pixel ist ein Rechteck, Nachbarn
+    überlappen; der Umriss folgt der Vereinigung. Sonderfall: nur Bilder aus einem Stück ohne Loch
+    (sonst ``ValueError``). Beispiel: ``pixelumriss(FUENF)``.
+    """
+    kaesten = [
+        (SPALTE_LINKS[s], REIHE_UNTEN[REIHEN - 1 - r], SPALTE_RECHTS[s], REIHE_OBEN[REIHEN - 1 - r])
+        for r, zeile in enumerate(bild)
+        for s, zeichen in enumerate(zeile)
+        if zeichen == "#"
+    ]
+    xs = sorted({x for k in kaesten for x in (k[0], k[2])})
+    ys = sorted({y for k in kaesten for y in (k[1], k[3])})
+
+    def voll(i: int, j: int) -> bool:
+        if not (0 <= i < len(xs) - 1 and 0 <= j < len(ys) - 1):
+            return False
+        x, y = (xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2
+        return any(k[0] < x < k[2] and k[1] < y < k[3] for k in kaesten)
+
+    # Kanten zwischen voll und leer, so gerichtet, dass das Volle rechts liegt (Uhrzeigersinn).
+    kanten: dict[Punkt, Punkt] = {}
+    for i in range(len(xs) - 1):
+        for j in range(len(ys) - 1):
+            if not voll(i, j):
+                continue
+            lu, lo = (xs[i], ys[j]), (xs[i], ys[j + 1])
+            ro, ru = (xs[i + 1], ys[j + 1]), (xs[i + 1], ys[j])
+            for leer, von, nach in (
+                (not voll(i - 1, j), lu, lo),
+                (not voll(i, j + 1), lo, ro),
+                (not voll(i + 1, j), ro, ru),
+                (not voll(i, j - 1), ru, lu),
+            ):
+                if leer:
+                    kanten[von] = nach
+    start = min(kanten)
+    weg = [start]
+    while (naechster := kanten.pop(weg[-1])) != start:
+        weg.append(naechster)
+    if kanten:
+        raise ValueError("Das Bild hat ein Loch oder mehrere Teile.")
+    # Punkte mitten auf einer geraden Kante fallen weg.
+    return [
+        p
+        for i, p in enumerate(weg)
+        if not (weg[i - 1][0] == p[0] == weg[(i + 1) % len(weg)][0])
+        and not (weg[i - 1][1] == p[1] == weg[(i + 1) % len(weg)][1])
+    ]
+
+
 def umriss(schrift: TTFont, glyphe: str) -> list[Punkt]:
     """Die Eckpunkte des ersten Umrisses einer Glyphe (Beispiel: ``umriss(schrift, "Z")``)."""
     stift = RecordingPen()
@@ -79,28 +148,38 @@ def umriss(schrift: TTFont, glyphe: str) -> list[Punkt]:
     return [punkte[0] for befehl, punkte in stift.value if befehl in ("moveTo", "lineTo")]
 
 
-def ersetze_z(schrift: TTFont) -> bool:
-    """Setzt das neue Z ein. Ausgabe: wahr, wenn sich die Schrift geändert hat."""
-    neu = z_umriss()
-    if umriss(schrift, "Z") == neu:
+def ersetze(schrift: TTFont, glyphe: str, neu: list[Punkt]) -> bool:
+    """Setzt den Umriss einer Glyphe. Ausgabe: wahr, wenn sich die Schrift geändert hat."""
+    if umriss(schrift, glyphe) == neu:
         return False
     stift = TTGlyphPen(None)
     stift.moveTo(neu[0])
     for punkt in neu[1:]:
         stift.lineTo(punkt)
     stift.closePath()
-    schrift["glyf"]["Z"] = stift.glyph()
+    schrift["glyf"][glyphe] = stift.glyph()
     return True
 
 
+def ersetze_z(schrift: TTFont) -> bool:
+    """Setzt das neue Z ein. Ausgabe: wahr, wenn sich die Schrift geändert hat."""
+    return ersetze(schrift, "Z", z_umriss())
+
+
+def ersetze_fuenf(schrift: TTFont) -> bool:
+    """Setzt die neue 5 ein. Ausgabe: wahr, wenn sich die Schrift geändert hat."""
+    return ersetze(schrift, schrift.getBestCmap()[ord("5")], pixelumriss(FUENF))
+
+
 def haupt() -> int:
-    """Liest die Schrift des Spiels, ersetzt das Z und schreibt sie zurück."""
+    """Liest die Schrift des Spiels, ersetzt Z und 5 und schreibt sie zurück."""
     schrift = TTFont(SCHRIFT)
-    if not ersetze_z(schrift):
-        print("Das Z ist schon ersetzt.")
+    geaendert = [n for n, tue in (("Z", ersetze_z), ("5", ersetze_fuenf)) if tue(schrift)]
+    if not geaendert:
+        print("Z und 5 sind schon ersetzt.")
         return 0
     schrift.save(SCHRIFT)
-    print(f"Z ersetzt in {SCHRIFT}")
+    print(f"{' und '.join(geaendert)} ersetzt in {SCHRIFT}")
     return 0
 
 

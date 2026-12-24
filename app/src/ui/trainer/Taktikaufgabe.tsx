@@ -34,7 +34,7 @@ import { Antwortmeldung } from "./Rundenrahmen";
 import type { Runde } from "./useRunde";
 import { themaTaktik } from "../../speicher/themenprotokoll";
 import { notiereTaktikwertung } from "../../training/taktikwertung";
-import { antworteMitKarte } from "./kartenantwort";
+import { antworteMitKarte, mitRundenwertung, wertungAmBrett } from "./kartenantwort";
 import { Taktikwertungsaenderung } from "./Taktikwertungsaenderung";
 import { useSammelstellung } from "./sammelstellung";
 import { Knopfsymbol } from "../komponenten/bausteine/Knopfsymbol";
@@ -44,6 +44,7 @@ import { falschzugpfeile, useFalschzug } from "./useFalschzug";
 import { useVorzug } from "./useVorzug";
 import { Warnhinweis } from "./Warnhinweis";
 import {
+  useFehlversuchmeldung,
   useHinweismeldung,
   useHinweistext,
   useImSpiel,
@@ -222,6 +223,8 @@ export function Taktikaufgabe({
   // Im Spiel (R4): Lob nach einem richtigen Teilzug, bis der nächste Zug kommt.
   const [lob, setzeLob] = useState(false);
   const meldeLoesungGezeigt = useLoesungGezeigtmeldung();
+  // Im Spiel erfährt die Runde vom Fehlversuch (R31: danach gelöst zählt „mit Hilfe“).
+  const meldeFehlversuch = useFehlversuchmeldung();
   const falschzug = useFalschzug();
   const vorgespielt = useVorzug(zusatz !== null);
   const fen = stellungNach(aufgabe.fen, zuege);
@@ -230,15 +233,19 @@ export function Taktikaufgabe({
   const thema = aufgabe.motiv ? themaTaktik(aufgabe.motiv) : null;
   // Buchrätsel im Spiel (Auftrag F): Die Runde wertet die Karte selbst (imSpiel.ts).
   const kartenwertung = useKartenwertung();
-  const melde = (richtig: boolean) => {
+  // Im Spiel zählt die Runde jede gelöste Aufgabe (R31: nach Hinweis oder Fehlversuch „mit
+  // Hilfe“); Karte, Taktikwertung und Buchrätsel werten weiter nur „ohne Fehler und Hilfe“.
+  const melde = (geloest: boolean) => {
+    const w = wertungAmBrett(imSpiel, geloest, !fehler && stufe === 0);
     if (!kartenwertung) {
-      antworteMitKarte(runde, "taktik", aufgabe.id, richtig, thema, (daten, jetzt) =>
+      const zaehler = mitRundenwertung(runde, w.runde);
+      antworteMitKarte(zaehler, "taktik", aufgabe.id, w.karte, thema, (daten, jetzt) =>
         // Die Taktikwertung gehört zum Trainer der App; Rätsel im Schach-Abenteuer zählen nicht.
-        imSpiel ? daten : notiereTaktikwertung(daten, aufgabe, richtig, jetzt),
+        imSpiel ? daten : notiereTaktikwertung(daten, aufgabe, w.karte, jetzt),
       );
     } else if (runde.ergebnis === null) {
-      runde.beantworte(richtig);
-      kartenwertung(aufgabe.id, richtig);
+      runde.beantworte(w.karte);
+      kartenwertung(aufgabe.id, w.karte);
     }
   };
   const spiele = (von: string, nach: string, umwandlung?: Rolle) => {
@@ -249,12 +256,13 @@ export function Taktikaufgabe({
     setzeLob(imSpiel && pruefung.art === "weiter");
     if (pruefung.art === "falsch") {
       setzeFehler(true);
+      meldeFehlversuch?.();
       falschzug.merke(fen, versuch.san, loesungszug(zugaufgabe, zuege));
       return "gespielt" as const;
     }
     const neu = [...zuege, versuch.san, ...(pruefung.antwort ? [pruefung.antwort] : [])];
     setzeZuege(neu);
-    if (pruefung.art === "geloest") melde(!fehler && stufe === 0);
+    if (pruefung.art === "geloest") melde(true);
     return "gespielt" as const;
   };
   const zeigeLoesung = () => {

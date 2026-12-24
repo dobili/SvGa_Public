@@ -50,6 +50,14 @@ describe("werteEreignisAus mit „Das Brett auf dem Dachboden“", () => {
     const erster = betreten.stand.quests[0];
     if (!quest || !erster) throw new Error("keine Quests");
     expect(naechsterSchritt(quest, erster)).toBe("quest.dasBrett.schritt1");
+    // Umweg mit eigenem Text: Bis Mae einlädt, nennt das Tagebuch sie wie der Pfeil (24.12.2026).
+    const auswaerts = QUESTS.find((q) => q.kennung === "cedarCreek.clubkampf");
+    if (!auswaerts) throw new Error("Clubkampf fehlt");
+    const vierter = { ...erster, kennung: auswaerts.kennung, schritt: 4 };
+    const vor = naechsterSchritt(auswaerts, vierter, {});
+    expect(vor).toBe("quest.clubkampfCedarCreek.umwegMae");
+    const nach = naechsterSchritt(auswaerts, vierter, { maeEingeladen: true });
+    expect(nach).toBe("quest.clubkampfCedarCreek.schritt4");
 
     const beruehrt = werteEreignisAus(
       betreten.stand,

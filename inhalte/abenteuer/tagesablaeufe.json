@@ -985,7 +985,7 @@
           "von": 12,
           "bis": 15,
           "karte": "mapleFalls.aussen",
-          "feld": [46, 27],
+          "feld": [46, 24],
           "tut": "steht"
         },
         {
@@ -1268,7 +1268,7 @@
           "von": 11,
           "bis": 14,
           "karte": "mapleFalls.aussen",
-          "feld": [44, 27],
+          "feld": [44, 24],
           "tut": "steht"
         },
         {
@@ -1650,7 +1650,7 @@
           "von": 18,
           "bis": 21,
           "karte": "wegMapleCedar.flussweg",
-          "feld": [52, 19],
+          "feld": [50, 20],
           "tut": "steht"
         },
         {
@@ -2897,7 +2897,7 @@
           "von": 7,
           "bis": 12,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [82, 17],
+          "feld": [84, 14],
           "tut": "steht"
         },
         {
@@ -2913,7 +2913,7 @@
           "von": 14,
           "bis": 18,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [82, 17],
+          "feld": [84, 14],
           "tut": "steht"
         },
         {
@@ -7451,7 +7451,7 @@
           "von": 19,
           "bis": 21,
           "karte": "capitalArena.aussen",
-          "feld": [19, 38],
+          "feld": [19, 39],
           "tut": "steht"
         },
         {
@@ -7634,7 +7634,7 @@
           "von": 19,
           "bis": 21,
           "karte": "capitalArena.aussen",
-          "feld": [57, 38],
+          "feld": [57, 39],
           "tut": "steht"
         },
         {
@@ -9875,7 +9875,7 @@
           "von": 7,
           "bis": 12,
           "karte": "capitalArena.aussen",
-          "feld": [38, 35],
+          "feld": [48, 35],
           "tut": "steht"
         },
         {
@@ -9891,7 +9891,7 @@
           "von": 14,
           "bis": 17,
           "karte": "capitalArena.aussen",
-          "feld": [38, 35],
+          "feld": [48, 35],
           "tut": "steht"
         },
         {
@@ -10248,7 +10248,7 @@
           "von": 7,
           "bis": 12,
           "karte": "capitalArena.aussen",
-          "feld": [37, 38],
+          "feld": [49, 35],
           "tut": "steht"
         },
         {
@@ -10264,7 +10264,7 @@
           "von": 14,
           "bis": 17,
           "karte": "capitalArena.aussen",
-          "feld": [37, 38],
+          "feld": [49, 35],
           "tut": "steht"
         },
         {
@@ -10291,7 +10291,7 @@
           "von": 7,
           "bis": 12,
           "karte": "capitalArena.aussen",
-          "feld": [40, 38],
+          "feld": [50, 35],
           "tut": "steht"
         },
         {
@@ -10307,7 +10307,7 @@
           "von": 14,
           "bis": 17,
           "karte": "capitalArena.aussen",
-          "feld": [40, 38],
+          "feld": [50, 35],
           "tut": "steht"
         },
         {

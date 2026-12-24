@@ -87,7 +87,7 @@ export function AufgabenSeite({
         />
         {laufend.map((q) => {
           const quest = questdaten(q.kennung);
-          const schritt = quest ? naechsterSchritt(quest, q) : null;
+          const schritt = quest ? naechsterSchritt(quest, q, stand.dialogvariablen) : null;
           const titel = tSpiel(quest?.titel ?? q.kennung);
           return (
             <li key={q.kennung}>

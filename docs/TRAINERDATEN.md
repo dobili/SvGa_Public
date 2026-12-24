@@ -104,7 +104,8 @@ Buchdaten; die App schreibt sie deutsch.
   Längenklasse). Lesart: Die Länge der Lösung wiegt schwerer als die Tiefe, weil Stockfish
   erzwingende Opfer schon bei Tiefe 1 sieht. Buchaufgaben: 8 × Stufe 1, 15 × Stufe 3, 14 × Stufe 4.
 - Felder je Aufgabe: `loesung` (eigene und gegnerische Züge im Wechsel), `akzeptiert`
-  (gleich gute erste Züge, nur Buch), `motiv`, `mattbild`, `schluesselfeld` (Figur des
+  (gleich gute erste Züge, nur Buch), `weitereLinien` (nur wenn vorhanden: ganze Linien mit einem
+  gleich guten späteren Zug, Tabelle in `pipeline/trainer/taktik_linien.py`; Abb. 7.50 und 7.8), `motiv`, `mattbild`, `schluesselfeld` (Figur des
   Schlüsselzugs, Hilfe 3), `ziel` (matt, gewinn, rettung), `herkunft` (Abbildung, Übung,
   Zugfolge; oder Lichess-Kennung, Wertung, Partie, Themen), `messung`. Das Warnsignal (Hilfe 1)
   rechnet die App mit k7-warnsignale aus der Stellung.
@@ -159,6 +160,14 @@ Kandidaten wie gebraucht).
   Leser markiert sie) rechnet die App mit k4-warnsignale aus der Stellung.
 
 ### Strukturerkenner (`struktur.json`, Kapitel 5)
+
+**Seit der Prüfrunde vom 24.12.2026:** 92 Aufgaben. Zwölf Stellungen ohne Planfrage (erzwungenes
+Matt, ein Schlag entscheidet oder ist Pflicht) stehen mit Grund und Wert in
+`pipeline/trainer/struktur_ausschluss.py` (`OHNE_PLANFRAGE`, gilt für Abbildungen aller Kapitel
+und für Stellungen aus Zugfolgen). Der Minderheitsangriff gehört der Seite mit der Minderheit
+(`PLAN_BESITZER`) und zählt nur bei festem d-Bauernpaar mit dem gegnerischen c-Bauern dahinter
+(Carlsbad, Abb. 5.32); damit fielen 2.24, 2.26 und k11-a42-k-10b weg. Ein Dauertest prüft ohne
+Engine, dass in keiner Aufgabe die Seite am Zug in zwei Zügen matt setzt.
 
 **Seit P4 (R49, 23.10.2026, Fable):** 162 Aufgaben, davon 28 aus den Hauptvarianten der
 Zugfolgen der Kapitel 2, 3, 6, 11 und 12 (`aus_zugfolgen`, Kennung `struktur-b-<beispiel>-<zug>`,

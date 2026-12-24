@@ -19,6 +19,8 @@ Regeln (je Fund Ort und Ausschnitt):
   „Sie“ oder „Ihr…“ mitten im Satz (die Höflichkeitsform; „sie“ als dritte Person steht dort
   klein) und jedes „Ihnen“. Am Satzanfang
   ist „Sie“ meist die dritte Person („Sie hält den König richtig.“) und bleibt ungemeldet.
+- ``erzaehlrede``: Eine Zeile einer Figur beginnt mit ihrer eigenen Beschreibung („Ein Mädchen mit
+  pinker Strähne … Ich bin Mika“, 24.12.2026); die Beschreibung gehört in eine Erzählzeile davor.
 - ``name``: Figurennamen aus texte/de.json (figur.*.name) nur in einer Schreibweise, auch bei
   Akzenten (Tomás, nicht Tomas).
 
@@ -64,6 +66,13 @@ ANREDE = re.compile(r"(?<=[a-zäöüß,]) (Du|Dich|Dir|Dein|Deine|Deinen|Deinem|
 # Höflichkeitsform bei Ambrose: großes Sie/Ihr… mitten im Satz oder Ihnen (Regel ambrose_sie).
 AMBROSE_SIE = re.compile(r"(?<=[a-zäöüß,]) (Sie|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres)\b|\bIhnen\b")
 AMBROSE_SPRECHER = "#sprecher:ambrose"
+# Beschreibung und Rede in einer Zeile: „Ein <Person> … . Rede #sprecher:figur“ (nicht Erzähler, nicht
+# Ambrose, der über Leute so redet).
+ERZAEHLREDE = re.compile(
+    r"^\s*(?:\{[^}]*\}\s*)?Eine?\b[^.!?#]*\b(?:Junge|Mädchen|Mann|Frau|Dame|Herr|Kind)\b[^.!?#]*"
+    r"\b(?:hält|hebt|lässt|lehnt|schiebt|sieht|sitzt|steht|winkt|kommt|dreht|zieht|grinst)\b[^.!?#]*[.!?] "
+    r"[^#]+#sprecher:(?!erzaehler\b|ambrose\b)"
+)
 DOPPELWORT = re.compile(r"\b(\w+) \1\b", re.I)
 # Wiederholungen, die so gemeint sind (Satz im Ausschnitt): „stellt sie sie“, „der Turm Turm“.
 DOPPELWORT_ERLAUBT = ("sie sie", "turm turm")
@@ -133,6 +142,20 @@ def pruefe_ambrose_sie(ordner: Path = DIALOGE) -> list[Fund]:
                 if AMBROSE_SIE.search(teil):
                     funde.append(Fund("ambrose_sie", f"{datei.name}:{nummer}", teil))
     return funde
+
+
+def pruefe_erzaehlrede(ordner: Path = DIALOGE) -> list[Fund]:
+    """Beschreibung einer Figur in ihrer eigenen Sprechzeile (Regel erzaehlrede).
+
+    Warum: Sechs Bullies stellten sich so vor; im Spiel sprach Mika über sich in der dritten Person.
+    Beispiel: ``Ein Mädchen hält das Handy hoch. Sloane. #sprecher:sloane`` → Fund.
+    """
+    return [
+        Fund("erzaehlrede", f"{datei.name}:{nummer}", zeile.strip())
+        for datei in sorted(ordner.glob("*.ink"))
+        for nummer, zeile in enumerate(datei.read_text(encoding="utf-8").split("\n"), 1)
+        if ERZAEHLREDE.search(zeile)
+    ]
 
 
 def sammle_texte(datei: Path = TEXTE) -> list[tuple[str, str]]:
@@ -225,7 +248,7 @@ def pruefe_alles(
     funde = []
     for ort, text in alle:
         funde += pruefe_zeichen(ort, text) + pruefe_woerter(ort, text)
-    funde += pruefe_ambrose_sie() if ink is None else []
+    funde += pruefe_ambrose_sie() + pruefe_erzaehlrede() if ink is None else []
     funde += [
         Fund("ambrose_sie", ort, text)
         for ort, text in alle

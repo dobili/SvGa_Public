@@ -449,6 +449,13 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   clip-path: inset(calc(var(--spiel-pixel) * -1) -100vw calc(var(--raster) * -2) -100vw);
 }
 
+/* Zwei Knöpfe direkt untereinander statt in einer Zeile: Das Band des letzten Knopfs deckte den
+   Knopf davor zu („Noch eine Runde“ war unsichtbar, nur „Weiter“ zu sehen; Prüfrunde 24.12.2026,
+   gemessen bei 360 bis 430 px). */
+.abenteuer-ergebnis:not(.abenteuer-meldung) > button:has(+ button:last-child) {
+  display: block;
+}
+
 /* Vorführung: Lage in oberwelt/vorfuehrung.css (Befund des Autors 13.12.2026). */
 
 /* Die Kartenleiste in der Partie (Erweiterungspunkt, Entscheidung A4). */

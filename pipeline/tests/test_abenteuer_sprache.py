@@ -11,6 +11,7 @@ from pipeline.abenteuer.sprache import (
     ink_text,
     pruefe_alles,
     pruefe_ambrose_sie,
+    pruefe_erzaehlrede,
     pruefe_namen,
     pruefe_woerter,
     pruefe_zeichen,
@@ -74,3 +75,14 @@ def test_ambrose_duzt(tmp_path):
     )
     funde = pruefe_ambrose_sie(tmp_path)
     assert [(f.regel, f.ort) for f in funde] == [("ambrose_sie", "probe.ink:1")]
+
+
+def test_erzaehlrede(tmp_path):
+    """Beschreibung und Rede in einer Sprechzeile; Erzählzeilen und Rede über andere zählen nicht."""
+    (tmp_path / "probe.ink").write_text(
+        "Ein Mädchen in roter Jacke hält das Handy hoch. Sloane. #sprecher:sloane\n"
+        "Ein Mädchen in roter Jacke hält das Handy hoch. #sprecher:erzaehler\n"
+        "Ein Kind am Losstand. Bleib wach. #sprecher:ambrose\n",
+        encoding="utf-8",
+    )
+    assert [f.ort for f in pruefe_erzaehlrede(tmp_path)] == ["probe.ink:1"]

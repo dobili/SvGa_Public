@@ -563,6 +563,7 @@
           "umwege": [
             {
               "wenn": "nicht maeEingeladen und nicht nachtImLesesaal",
+              "text": "quest.clubkampfCedarCreek.umwegMae",
               "ziel": {
                 "karte": "cedarCreek.bibliothek",
                 "objekt": "mae"
@@ -2706,6 +2707,7 @@
           "umwege": [
             {
               "wenn": "nicht finaleBesprochen",
+              "text": "quest.meisterschaft.umwegVictor",
               "ziel": {
                 "karte": "capitalArena.halle",
                 "objekt": "victor"

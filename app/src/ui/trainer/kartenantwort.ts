@@ -31,6 +31,41 @@ export function useFaelligeAufgaben(trainer: WiederholterTrainer): readonly stri
   return useMemo(() => (schluessel === "" ? [] : schluessel.split("\n")), [schluessel]);
 }
 
+/** Wie eine Aufgabe für die Runde und für die Wiederholungskarte zählt. */
+export interface Antwortwertung {
+  /** Was die Runde als richtig zählt. */
+  readonly runde: boolean;
+  /** Was die Wiederholungskarte (und die Taktikwertung der App) als richtig zählt. */
+  readonly karte: boolean;
+}
+
+/**
+ * Wertung einer Aufgabe, die der Leser am Brett löst (Taktik, Endspiel). Im Trainer der App zählt
+ * sie nur ohne Fehlversuch und ohne Hinweis als richtig, für Runde und Karte gleich. In einer
+ * Runde des Schach-Abenteuers (Regelwerk R31, Prüfrunde 24.12.2026) gilt jede gelöste Aufgabe als
+ * gelöst, auch nach Hinweis oder Fehlversuch; die Runde des Spiels macht daraus „mit Hilfe“
+ * (halber Punkt). Die Karte bleibt streng wie in der App, damit die Wiederholung ehrlich bleibt.
+ * Beispiel: gelöst nach „Ambrose fragen“ → im Spiel {runde: true, karte: false}, in der App
+ * {runde: false, karte: false}. „Lösung zeigen“ ist nie gelöst: überall beides false.
+ */
+export function wertungAmBrett(
+  imSpiel: boolean,
+  geloest: boolean,
+  sauber: boolean,
+): Antwortwertung {
+  const karte = geloest && sauber;
+  return { runde: imSpiel ? geloest : karte, karte };
+}
+
+/**
+ * Die Runde, die eine Antwort mit fester Wertung zählt, gleich was die Karte bekommt. Damit kann
+ * antworteMitKarte Runde und Karte verschieden werten (wertungAmBrett).
+ * Beispiel: mitRundenwertung(runde, true).beantworte(false) zählt in der Runde als richtig.
+ */
+export function mitRundenwertung(runde: Runde, richtig: boolean): Runde {
+  return { ...runde, beantworte: () => runde.beantworte(richtig) };
+}
+
 /**
  * Meldet die Antwort an die Runde und an die Wiederholungskarte der Aufgabe.
  *

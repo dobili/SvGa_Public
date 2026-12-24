@@ -23,9 +23,9 @@
  * Buchrätsel (Auftrag F, `buchraetsel` im Auftrag): statt Buchübungen und Themen die fälligen
  * Wiederholungskarten des Lesers (anbindung/buchraetsel.ts); die Karte wertet nur „richtig auf
  * Anhieb“ (KartenwertungKontext), ein Fehlversuch wertet nichts.
- * Sonderfall: Taktikaufgaben melden nur richtig oder falsch; „mit Hilfe“ (halber Punkt) gibt es
- * hier nur in Proben (`einmal`, Ambroses Selbsteinschätzung): Wer dort einen Hinweis holt und
- * dann löst, bekommt den halben Punkt, die Probe gilt damit als nicht bestanden.
+ * Wertung (R31, Prüfrunde 24.12.2026): Eine gelöste Aufgabe zählt „mit Hilfe“ (halber Punkt),
+ * wenn der Leser einen Hinweis geholt oder einen Fehlversuch gemacht hat, in jeder Runde; „Ich
+ * komme nicht drauf“ zählt falsch. Buchrätsel werten weiter nur „richtig auf Anhieb“.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ladeZusatzaufgaben } from "../../daten/laden";
@@ -35,6 +35,7 @@ import { aendere } from "../../speicher/speicher";
 import type { Antwortergebnis } from "../../training/wiederholung";
 import { useDaten } from "../../ui/komponenten/bausteine/useDaten";
 import {
+  FehlversuchKontext,
   HinweisKontext,
   KartenwertungKontext,
   LoesungGezeigtKontext,
@@ -54,6 +55,7 @@ import { useAbenteuerton } from "../ton/useAbenteuerton";
 import { useZurWelt } from "./zurWelt";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
 import { tSpiel } from "../texte/texte";
+import { antwortergebnis } from "../regeln/aufgaben";
 import { mitGesehen } from "../regeln/aufgabengedaechtnis";
 import { useAbenteuerstand } from "./dienste";
 import { buchraetselaufgaben, useBuchraetsel, werteBuchraetsel } from "./buchraetsel";
@@ -86,11 +88,8 @@ function Runde({
   kennung,
   bisher,
   beiAntwort,
-  hilfeHalb,
 }: {
   aufgaben: readonly Rundenaufgabe[];
-  /** Probe (`einmal`): Eine Aufgabe mit geholtem Hinweis zählt nur halb („mitHilfe“). */
-  hilfeHalb: boolean;
   /** Antworten einer unterbrochenen Runde (R5); null: von vorn. */
   bisher: Aufgabenergebnis | null;
   /** Nach jeder Antwort: alle Antworten bis jetzt und die verbrauchten Sekunden (R5). */
@@ -124,7 +123,7 @@ function Runde({
   }, [index, anzahl]);
   // „Ich komme nicht drauf“ (R4): Die nächste falsche Antwort ist die gezeigte Lösung.
   const loesungGezeigt = useRef(false);
-  // Aufgaben, zu denen der Leser einen Hinweis geholt hat (nur für Proben von Belang).
+  // Aufgaben mit geholtem Hinweis oder Fehlversuch: gelöst zählen sie „mit Hilfe“ (R31).
   const hilfeBei = useRef(new Set<number>());
   const gemeldet = useRef(false);
   // Testhilfe des Autors: die ganze Runde sofort bestehen (true) oder verfehlen (false).
@@ -152,8 +151,8 @@ function Runde({
     ...runde,
     beantworte: (richtig) => {
       if (runde.ergebnis === null) {
-        const mitHilfe = hilfeHalb && hilfeBei.current.has(runde.index);
-        ergebnisse.current[runde.index] = richtig ? (mitHilfe ? "mitHilfe" : "richtig") : "falsch";
+        const mitHilfe = hilfeBei.current.has(runde.index);
+        ergebnisse.current[runde.index] = antwortergebnis(richtig, mitHilfe);
         setzeAntworten([...ergebnisse.current]);
         beiAntwort([...ergebnisse.current], Math.round((Date.now() - beginn) / MS_JE_SEKUNDE));
         if (loesungGezeigt.current) gespraech.beiLoesungGezeigt(runde.index);
@@ -171,56 +170,59 @@ function Runde({
           gespraech.beiHinweis(runde.index);
         }}
       >
-        <SpielanzeigeKontext value={anzeige}>
-          <LoesungGezeigtKontext
-            value={() => {
-              loesungGezeigt.current = true;
-            }}
-          >
-            <Rundenrahmen
-              kennung="taktik"
-              runde={mitProtokoll}
-              nochmal={() => {}}
-              zurAuswahl={null}
-              imSpiel
+        {/* Fehlversuch (R31): zählt wie ein Hinweis, aber ohne Tischgespräch. */}
+        <FehlversuchKontext value={() => void hilfeBei.current.add(runde.index)}>
+          <SpielanzeigeKontext value={anzeige}>
+            <LoesungGezeigtKontext
+              value={() => {
+                loesungGezeigt.current = true;
+              }}
             >
-              <div key={runde.index} className="trainer-aufgabe">
-                {aktuelle.art === "endspiel" ? (
-                  massstab ? (
-                    <Endspielaufgabe
-                      aufgabe={aktuelle.aufgabe}
-                      massstab={massstab}
+              <Rundenrahmen
+                kennung="taktik"
+                runde={mitProtokoll}
+                nochmal={() => {}}
+                zurAuswahl={null}
+                imSpiel
+              >
+                <div key={runde.index} className="trainer-aufgabe">
+                  {aktuelle.art === "endspiel" ? (
+                    massstab ? (
+                      <Endspielaufgabe
+                        aufgabe={aktuelle.aufgabe}
+                        massstab={massstab}
+                        runde={mitProtokoll}
+                      />
+                    ) : (
+                      <p className="lade">{t("abenteuer.aufgaben.laedt")}</p>
+                    )
+                  ) : aktuelle.art === "falle" ? (
+                    <Fallenaufgabe aufgabe={aktuelle.aufgabe} runde={mitProtokoll} />
+                  ) : aktuelle.art === "struktur" ? (
+                    <Strukturaufgabe aufgabe={aktuelle.aufgabe} runde={mitProtokoll} />
+                  ) : aktuelle.art === "zusatz" ? (
+                    <Taktikaufgabe
+                      aufgabe={aktuelle.aufgabe.aufgabe}
                       runde={mitProtokoll}
+                      motivAbfragen={false}
+                      zusatz={{
+                        themenname: t(`zusatzaufgaben.thema.${aktuelle.aufgabe.thema}`),
+                        vorher: aktuelle.aufgabe.vorher,
+                      }}
                     />
                   ) : (
-                    <p className="lade">{t("abenteuer.aufgaben.laedt")}</p>
-                  )
-                ) : aktuelle.art === "falle" ? (
-                  <Fallenaufgabe aufgabe={aktuelle.aufgabe} runde={mitProtokoll} />
-                ) : aktuelle.art === "struktur" ? (
-                  <Strukturaufgabe aufgabe={aktuelle.aufgabe} runde={mitProtokoll} />
-                ) : aktuelle.art === "zusatz" ? (
-                  <Taktikaufgabe
-                    aufgabe={aktuelle.aufgabe.aufgabe}
-                    runde={mitProtokoll}
-                    motivAbfragen={false}
-                    zusatz={{
-                      themenname: t(`zusatzaufgaben.thema.${aktuelle.aufgabe.thema}`),
-                      vorher: aktuelle.aufgabe.vorher,
-                    }}
-                  />
-                ) : (
-                  <Taktikaufgabe
-                    aufgabe={aktuelle.aufgabe}
-                    runde={mitProtokoll}
-                    motivAbfragen={aktuelle.motivAbfragen}
-                    frage={buchfrage(aktuelle.aufgabe)}
-                  />
-                )}
-              </div>
-            </Rundenrahmen>
-          </LoesungGezeigtKontext>
-        </SpielanzeigeKontext>
+                    <Taktikaufgabe
+                      aufgabe={aktuelle.aufgabe}
+                      runde={mitProtokoll}
+                      motivAbfragen={aktuelle.motivAbfragen}
+                      frage={buchfrage(aktuelle.aufgabe)}
+                    />
+                  )}
+                </div>
+              </Rundenrahmen>
+            </LoesungGezeigtKontext>
+          </SpielanzeigeKontext>
+        </FehlversuchKontext>
       </HinweisKontext>
       <Raetseltest beiWahl={setzeTest} />
     </>
@@ -376,7 +378,6 @@ export function AufgabenAnsicht({ wert }: { readonly wert: string | null }) {
                 kennung={auftrag.kennung}
                 bisher={bisher}
                 beiAntwort={sichereZwischenstand}
-                hilfeHalb={auftrag.einmal === true}
               />
             </KartenwertungKontext>
           )}

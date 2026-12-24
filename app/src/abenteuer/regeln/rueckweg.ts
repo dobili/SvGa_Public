@@ -18,7 +18,7 @@ import type {
 } from "../schnittstelle/aufgaben";
 import type { Nadelstufe, Partieergebnis } from "../schnittstelle/partie";
 import type { Abenteuerstand, Clubstand, Protokolleintrag } from "../schnittstelle/spielstand";
-import { mitRundenergebnis, reiheBestanden, wertung } from "./aufgaben";
+import { mitRundenergebnis, reiheBestanden, wertung, wertungsversuch } from "./aufgaben";
 import { variablenNachNadel, variablenNachPartie, variablenNachRunde } from "./dialogvariablen";
 import { BUCHRAETSEL_GELOEST, buchraetselMuenzen } from "./buchraetsel";
 import { besteNadel, clubnadel } from "./karten";
@@ -257,7 +257,8 @@ export function standNachRunde(
 ): Rundenrueckweg {
   const tag = tagDesAuftrags(auftrag.kennung);
   if (tag) return tagesraetselRueckweg(stand, ergebnis, tag);
-  const w = wertung(ergebnis);
+  // R31, Notausgang: Ab dem vierten Versuch genügt die Hälfte der Punkte (regeln/aufgaben.ts).
+  const w = wertung(ergebnis, wertungsversuch(auftrag));
   const runden = mitRundenergebnis(stand.runden, auftrag, ergebnis);
   const runde = daten.runden.find((r) => r.kennung === auftrag.runde);
   const bloecke = daten.runden.filter((r) => r.ort === runde?.ort && r.reihe).map((r) => r.kennung);

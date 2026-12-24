@@ -218,6 +218,10 @@
       "beschreibung": "kurzes schwarzes Haar, rotes Karohemd, dunkle Hose",
       "passt": ["haar", "hemd", "hose"]
     },
+    "brick": {
+      "beschreibung": "orange Strickmütze, olivgrüner Kapuzenpulli, Skateboard unter dem Arm",
+      "passt": ["kapuze", "muetze"]
+    },
     "calloway": {
       "beschreibung": "graue Locken, Brille, lila Strickjacke",
       "passt": ["brille", "locken", "strickjacke"]
@@ -226,6 +230,10 @@
       "beschreibung": "langer schwarzer Pferdeschwanz, rot-weiße Trainingsjacke",
       "passt": ["jacke"],
       "traegt": ["pfeife"]
+    },
+    "dante": {
+      "beschreibung": "lockiges dunkles Haar, schwarzer Kapuzenpulli mit neongrünen Streifen, weiße Ohrhörer, Handy in der Hand",
+      "passt": ["haar", "kapuze"]
     },
     "delphine": {
       "beschreibung": "graue Locken, orange Latzhose aus Ölzeug, grüne Stiefel, Korb",
@@ -328,6 +336,10 @@
       "beschreibung": "brauner Dutt, dunkelblaue Uniform; nur die Figur trägt eine Schaffnermütze",
       "passt": ["dutt", "jacke", "muetze", "uniform"]
     },
+    "jojo": {
+      "beschreibung": "neongrüne Kappe über zwei dunklen Haarpuscheln, Kopfhörer, dunkle Jacke mit neongrünen Stellen, Kaugummiblase",
+      "passt": ["haar", "jacke", "muetze"]
+    },
     "imogen": {
       "beschreibung": "kurzes rotes Haar, dunkelblaue Arbeitsjacke; nur das Porträt zeigt die Schlüssel, nur die Figur eine Brille",
       "passt": ["haar", "jacke"],
@@ -388,6 +400,10 @@
       "beschreibung": "rotes Kopftuch, dunkler Zopf, türkises Shirt, Rucksack",
       "passt": ["kopftuch", "rucksack", "zopf"],
       "traegt": ["stiefel"]
+    },
+    "mika": {
+      "beschreibung": "langes schwarzes Haar mit pinker Strähne, olivgrüne Jacke mit Kapuze, Handy in der Hand",
+      "passt": ["haar", "jacke", "straehne"]
     },
     "mira": {
       "beschreibung": "dunkles Haar mit einem geflochtenen Zopf, rotes Halstuch, grünes Shirt",
@@ -489,6 +505,10 @@
       "beschreibung": "rote Kappe verkehrt herum, gelb-schwarze Jacke",
       "passt": ["jacke", "muetze"],
       "traegt": ["rucksack"]
+    },
+    "sloane": {
+      "beschreibung": "langer blonder Pferdeschwanz, rote Jacke mit weißen Ärmeln, Handy in der Hand",
+      "passt": ["haar", "jacke", "zopf"]
     },
     "teague": {
       "beschreibung": "Glatze mit weißem Haarkranz, Brille, Schnurrbart, graue Weste",

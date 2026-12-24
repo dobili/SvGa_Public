@@ -10433,3 +10433,24 @@ Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urte
   braucht alle drei), danach folgen sie der Uhr. Der Pfeil zeigt erst auf die fehlenden Mitläufer.
 - **Silicon Bay:** alle Laubbäume kahl, passend zum milden Winter der Stadt. Eine eigene Fassung für den
   Epilog mit grünen Bäumen ist ein Vorschlag für später.
+
+## Weihnachten: Der Hauptchat entscheidet selbst (24.12.2026, Auftrag des Autors)
+
+Der Autor ist über die Feiertage kaum im Chat und hat dem Hauptchat alle Entscheidungen übertragen; er bekommt
+danach einen Zwischenbericht und kann widersprechen. Grenzen, die der Hauptchat sich dabei setzt: `main` bleibt
+unberührt (echte Leser), bestehende Bilder werden nicht getauscht, es wird kein Geld ausgegeben, am Buch
+ändert sich nichts. Entscheidungen dieser Zeit:
+
+- **„mating patterns“ bleibt** im englischen Spiel, weil Buch (Glossar, Kapitel 7) und App den Begriff so führen;
+  eine Änderung nur im Spiel hätte drei Fassungen desselben Begriffs ergeben (Hinweis von S3).
+- **Endspielübung Quadrat:** Stellungen, in denen der König den Bauern sofort schlägt, fallen weg (Fund der
+  Prüfrunde, 114 von 1500 Aufgaben werteten den Schlag als falsch).
+- **Schachfunde der Prüfrunde in der App** (Quadrat-Werkzeug, elf Strukturaufgaben mit Matt oder entscheidendem
+  Schlag, Turmendspiel-Text für schwarze Randbauern, Patt-Satz im Kurs, kleine Texte) behebt der Prüfchat
+  schach-app selbst auf einem eigenen Zweig; Ausnahme von der Regel, dass Suchchats nichts ändern. Fünf
+  Strukturaufgaben, deren Plan nur nach Urteil nicht passt (2.24, 2.26, k11-a42-k-10b, 11.27, k11-a57-14b),
+  bleiben für den Autor offen.
+- **Drehen des Handys:** Die Spielfläche folgt dem Drehen erst nach der ersten Partie (Fehler seit 27.11.2026,
+  Fund der Prüfrunde); die Behebung kommt noch in 0.4.26.
+- **Lektoratsfunde:** S2 übernimmt die gesichteten Pakete (112 inhaltlich oder schachlich falsche Stellen,
+  12 mit festem Geschlecht) für 0.4.27 und liest jeden Eintrag gegen.

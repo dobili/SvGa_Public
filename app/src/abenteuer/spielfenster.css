@@ -32,7 +32,10 @@
   );
 }
 
+/* Creme auch im Dunkelmodus des Geräts, also auch dort dunkles Leise: Die Ladezeile „wird geprüft“ stand
+   sonst kurz hellgrau auf Creme (axe, 24.12.2026). */
 .bildschirm-abenteuer > .abenteuer-start {
+  --text-leise: var(--spiel-text-leise);
   border: 0;
   border-radius: 0;
   background: var(--spiel-creme);

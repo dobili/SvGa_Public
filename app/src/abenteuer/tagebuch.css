@@ -257,6 +257,19 @@
 
 /* Quer auf dem Handy steht das Buch in voller Höhe (querformat.css setzt oben und unten); die feste
    Höhe gilt dort nicht. Lesezeichen etwas niedriger, damit das Blatt mehr Platz hat. */
+/* Sehr schmale Handys (320 px): Neun Lesezeichen mit 32 px passen nicht nebeneinander, das erste
+   ragte ganz aus dem Bild (Befund 24.12.2026). Hier rücken sie zusammen, mindestens 24 px breit. */
+@media (max-width: 359px) {
+  .abenteuer-buch-reiter {
+    gap: 1px;
+    padding: 0;
+  }
+
+  .abenteuer-buch-band {
+    min-width: 24px;
+  }
+}
+
 @media (orientation: landscape) and (max-height: 600px) {
   .bildschirm-abenteuer .abenteuer-buch {
     height: auto;

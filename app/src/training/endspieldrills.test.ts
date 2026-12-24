@@ -177,3 +177,30 @@ describe("Endspiel-Kurzübungen", () => {
     expect(runde.map((d) => d.art).slice(0, DRILLARTEN.length)).toEqual([...DRILLARTEN]);
   });
 });
+
+describe("Quadratfragen ohne sofortigen Bauernschlag (Prüfrunde 24.12.2026)", () => {
+  it("weder die Ja/Nein-Frage noch die Zugfrage zeigt einen König, der den Bauern schlagen kann", async () => {
+    const { quadratzugdrill } = await import("./endspielzugdrills");
+    const { Chess } = await import("chessops/chess");
+    const { parseFen } = await import("chessops/fen");
+    const { makeSan } = await import("chessops/san");
+    let zustand = 12345;
+    const zufall = () => {
+      zustand = (zustand * 1664525 + 1013904223) % 4294967296;
+      return zustand / 4294967296;
+    };
+    for (let i = 0; i < 400; i++) {
+      for (const drill of [quadratdrill(zufall), quadratzugdrill(zufall)]) {
+        if (!drill || !drill.fen.includes(" b ")) continue;
+        const stellung = Chess.fromSetup(parseFen(drill.fen).unwrap()).unwrap();
+        const schlaege: string[] = [];
+        for (const [von, ziele] of stellung.allDests())
+          for (const nach of ziele) {
+            const san = makeSan(stellung, { from: von, to: nach });
+            if (san.includes("x")) schlaege.push(san);
+          }
+        expect(schlaege, drill.fen).toEqual([]);
+      }
+    }
+  });
+});

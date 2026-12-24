@@ -58,6 +58,8 @@ const LINIEN = 8;
 const VERSUCHE = 400;
 /** Mindestabstand des eigenen Königs zum Bauern: Er soll nicht begleiten (Quadrat, Abb. 8.19). */
 const FERN = 4;
+/** Königsabstand 1: Der König steht neben dem Bauern und kann ihn schlagen. */
+const NACHBAR = 1;
 const ANTWORTEN_BILD = 4;
 const NEBENFELDER = 2;
 /** Felder a2 bis h6: dort steht der Bauer der Drills (erstes Feld a2, 40 Felder bis h6). */
@@ -129,6 +131,8 @@ export function quadratdrill(zufall: Zufall): Drill | null {
     if (new Set([bauer, schwarz, weiss]).size < STEINE_KPK || koenigsabstand(weiss, bauer) < FERN)
       continue;
     const amZug: Color = zufall() < HAELFTE ? "white" : "black";
+    // Schlägt der König am Zug den Bauern sofort, stellt sich die Quadratfrage nicht.
+    if (amZug === "black" && koenigsabstand(schwarz, bauer) <= NACHBAR) continue;
     const s = legal(
       new Map([
         [bauer, "P"],

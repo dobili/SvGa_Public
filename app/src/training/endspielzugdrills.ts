@@ -29,6 +29,8 @@ const ANTWORTEN = 3;
 const ANTWORTEN_BILD = 4;
 /** Mindestabstand des weißen Königs zum Bauern: Er soll nicht begleiten (Abb. 8.19). */
 const FERN = 4;
+/** Königsabstand 1: Der König steht neben dem Bauern und kann ihn schlagen. */
+const NACHBAR = 1;
 const STEINE_KPK = 3;
 const HAELFTE = 0.5;
 
@@ -91,6 +93,8 @@ export function quadratzugdrill(zufall: Zufall): Drill | null {
     const weiss = zufallsfeld(zufall);
     if (new Set([bauer, schwarz, weiss]).size < STEINE_KPK || koenigsabstand(weiss, bauer) < FERN)
       continue;
+    // Kann der König den Bauern sofort schlagen, ist das der beste Zug und keine Quadratfrage.
+    if (koenigsabstand(schwarz, bauer) <= NACHBAR) continue;
     const s = legal(
       new Map([
         [bauer, "P"],

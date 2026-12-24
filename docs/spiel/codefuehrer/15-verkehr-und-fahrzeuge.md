@@ -64,6 +64,21 @@ stehen auf der Seite „Werkzeuge: Verkehr, Straßen und Gleise“.
   erhöht seine Dichte, bis er mit 2 Pixeln Luft in die schmalste Spur der Karte passt (Befund des
   Autors 12.12.2026: Bus breiter als die Spur). Züge bleiben, ihre Lage gibt das Gleis vor.
 
+## Licht bei Nacht
+
+Fahrende und wartende Fahrzeuge haben ab der Dämmerung Scheinwerfer und Rücklichter
+(`scheinwerfer.ts`, Wunsch des Autors 24.12.2026), mit derselben Stärke wie die Laternen
+(`nachtstaerke.ts`). Jeder Scheinwerfer wirft einen eigenen Lichtkegel, beide überlappen sich davor
+(`lichtkegel.ts`); eine fertige Textur je Richtung und Lampenabstand hält beide. Sie liegen auf dem
+Boden unter Figuren und Häusern, unter einem Brückendeck bleibt nur ein Hauch. Jede Lampe ist ein
+kleiner Schein mit hellem Kern (`lichtbild.ts`), den Möbel, andere Wagen und Figuren verdecken. Wo die
+Lampen sitzen, steht je Fahrzeugbild in `fahrzeuglampen.ts`: Ein neues Bild braucht dort einen
+Eintrag, ein Test wacht. Geparkte Autos sind Möbel und bleiben dunkel.
+
+Auch das Fahrrad leuchtet (`radlicht.ts`): Wer bei Dunkelheit auf dem Rad sitzt, Held, Heldin oder
+Juno, hat einen kleinen Kegel, eine Lampe am Lenker und ein rotes Rücklicht. Ein neuer Radbogen
+braucht dort einen Eintrag.
+
 ## Story-Fahrten
 
 Ein Ink-Tag lässt ein Fahrzeug einer Route im Gespräch ankommen oder abfahren

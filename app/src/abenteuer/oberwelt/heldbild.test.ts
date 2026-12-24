@@ -8,12 +8,19 @@ import type Phaser from "phaser";
 vi.mock("phaser", () => ({
   default: { Physics: { Arcade: { Body: Map, StaticBody: Set } } },
 }));
+vi.mock("./radlicht", () => ({ richteRadlichtEin: () => undefined })); // Licht: radlicht.test.ts
 import { Heldbild } from "./heldbild";
 import { aufsteigedauer } from "./radbild";
 import type { Radbild } from "./radbogen";
 import { radlage, setzeRadVerfuegbar, vergissRad, wechsleRad } from "./radfahrt";
 
-const RAD: Radbild = { adresse: "blob:rad", spalten: 12, fahren: 11, aufsteigen: 9 };
+const RAD: Radbild = {
+  adresse: "blob:rad",
+  figur: "held-0",
+  spalten: 12,
+  fahren: 11,
+  aufsteigen: 9,
+};
 const ZUG = { richtung: "rechts", blick: "rechts" } as const;
 const GANG = { rennt: false, faktor: 1.3 };
 

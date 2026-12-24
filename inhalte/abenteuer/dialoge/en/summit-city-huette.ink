@@ -303,7 +303,7 @@ There you see how old one can get without being finished. #sprecher:ward #stimmu
 She pins it on you. The eighth. #sprecher:erzaehler #klang:fanfare
 // Probelauf Akt 4 (23.12.2026): Die Kamera zeigt {rivale} und Mama; Kit und Haraldsen werden nicht genannt.
 {rivale} claps, alone, three times, awkwardly. Then Mom, from her armchair, and she doesn't stop for a long time. #sprecher:erzaehler #schwenk:8,6
-Juno bounces up and down next to you, her diary already open. #sprecher:erzaehler #schwenk:held
+Juno bounces up and down next to you, her journal already open. #sprecher:erzaehler #schwenk:held
 Eight! Eight! #sprecher:juno #stimmung:froh
 I left a page free! #sprecher:juno #stimmung:froh
 // Hauptweg (11.12.2026): Juno plant die Reise zur Meisterschaft im Tagebuch, die Strecke hat Mama ihr gesagt.

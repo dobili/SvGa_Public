@@ -431,7 +431,7 @@ Herrje, dieser Fahrkartenschalter ist jünger als ich und gilt schon als Altertu
     Ich bitte darum. Aber mit gutem Licht und einem Schild, auf dem „Meister“ steht. #sprecher:ambrose #stimmung:stolz
 * [Erkennst du etwas wieder? #gedanke]
     Die kleine Lokomotive dort. So eine hat mir in groß einmal den Hut vom Kopf geblasen. #sprecher:ambrose #stimmung:lacht
-* [Die Uhr ist stehen geblieben. #gedanke]
+* [Die Uhr geht nach. #gedanke]
     Dann haben wir etwas gemeinsam, sie und ich. #sprecher:ambrose #stimmung:still
 - -> END
 

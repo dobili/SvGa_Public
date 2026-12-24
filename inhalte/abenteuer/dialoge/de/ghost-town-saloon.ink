@@ -72,7 +72,9 @@ Hinter dem Tresen. Gideon hat mir gesagt, der Postreiter wartet hier unten im Sa
 {fernpartieAufgebaut: -> fernpartie_bereit}
 ~ victorSaloonGetroffen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 5): Kein Besen, kein Rücken: Der Tisch steht im Bild schon unter dem Lichtschein; Pruitt hat schon gefegt.
-Nicht mehr heute. Morgen, bei Licht. #sprecher:victor #stimmung:nachdenklich
+// Browserdurchgang (24.12.2026): {rivale} steht in der Nacht nach der Erinnerung hier (orte.json, nachtszene). Wer
+// erst am Morgen kommt, hört keinen Satz über „heute“.
+{tageszeit == "morgen":Gut, dass du da bist. Gleich fällt die Sonne auf den Tisch.|Nicht mehr heute. Morgen, bei Licht.} #sprecher:victor #stimmung:nachdenklich
 Am Morgen hat Mr. Pruitt den Saloon gefegt, bis in die Ecken, als käme Besuch. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeGhostMorgen
 Auf den Spieltisch fällt die Sonne in einer schrägen Säule durch das Loch im Dach. #sprecher:erzaehler #szenenbild:aus
 Ich hab hier dreißig Jahre nach Gold gesucht. Ich glaub, ich hab die ganze Zeit auf was anderes gewartet. #sprecher:pruitt #stimmung:nachdenklich

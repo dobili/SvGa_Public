@@ -134,6 +134,7 @@ function dialog(welt, st, knoten) {
     st.meldungen.add(`Dialogdatei fehlt: ${knoten}`);
     return {};
   }
+  st.vorDialog?.(st); // Mitleser zwischen zwei Gesprächen (pfeilziel.cjs)
   const s = geschichte(welt, st, datei);
   s.ResetState();
   // Ink würfelt wechselnde Sätze ({~…}, RANDOM) mit der Uhrzeit; hier aus Stand und Dialogzähler,

@@ -63,6 +63,18 @@ def test_loest_aus():
     assert auswertung(f'p.loestAus({{ partie: "o.vorrunde" }}, {dialog})') is True
 
 
+@ohne_node
+def test_ausloeser_ohne_karte_gilt_im_ganzen_ort():
+    """Der Steg in Cedar Creek hat keine `karte`; ohne ihn blieb der fehlende Pfeil auf Mae ungemeldet."""
+    welt = (
+        '{ orte: [{ kennung: "a", figuren: [],'
+        ' ausloeser: [{ name: "steg", karte: "a.park", dialog: "a.x" }] },'
+        ' { kennung: "b", figuren: [], ausloeser: [{ name: "steg", dialog: "b.steg" }] }] }'
+    )
+    assert auswertung(f'p.knotenZu({welt}, {{ karte: "b.aussen", objekt: "steg" }})') == "b.steg"
+    assert auswertung(f'p.knotenZu({welt}, {{ karte: "a.aussen", objekt: "steg" }})') is None
+
+
 def weiter_bei(knoten: str, runde: str, merker: str) -> bool:
     """Bringt das Gespräch ``knoten`` die Runde weiter, wenn zuletzt jemand unterwegs angesprochen wurde?"""
     skript = f"""

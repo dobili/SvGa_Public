@@ -58,7 +58,7 @@
             console.warn("Startversuch nicht merkbar:", fehler);
           }
           startGescheitert = true;
-          if (window.zeigeStartproblem) window.zeigeStartproblem("haengt");
+          if (window.zeigeStartproblem) window.zeigeStartproblem("fehlt");
         },
         true,
       );
@@ -90,6 +90,8 @@
       <p data-zu-alt hidden>{{start.zuAlt.text}}</p>
       <h1 data-haengt hidden>{{start.haengt.titel}}</h1>
       <p data-haengt hidden>{{start.haengt.text}}</p>
+      <h1 data-fehlt hidden>{{start.haengt.titel}}</h1>
+      <p data-fehlt hidden>{{start.fehlt.text}}</p>
       <button type="button" id="startproblem-neu">{{start.neuLaden}}</button>
     </div>
     <script>
@@ -120,10 +122,11 @@
         location.reload();
       });
       if (geraetZuAlt()) zeigeStartproblem("zu-alt");
-      else if (startGescheitert) zeigeStartproblem("haengt");
+      else if (startGescheitert) zeigeStartproblem("fehlt");
       else
         setTimeout(function () {
           var wurzel = document.getElementById("wurzel");
+          if (startGescheitert) return; // der Hinweis dazu steht schon
           if (wurzel && wurzel.childElementCount === 0) zeigeStartproblem("haengt");
         }, 25000);
     </script>

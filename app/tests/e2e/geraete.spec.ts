@@ -61,9 +61,13 @@ test("Startskript kommt einmal nicht an: Die Seite lädt sich selbst neu und sta
 test("Startskript kommt nie an: nach einem Versuch der Hinweis, keine Schleife", async ({
   page,
 }) => {
+  await page.clock.install();
   const aufrufe = await brichStartskriptAb(page, Infinity);
   await page.goto("/app/");
-  await expect(page.locator("#startproblem h1[data-haengt]")).toBeVisible({ timeout: 10000 });
+  await expect(page.locator("#startproblem p[data-fehlt]")).toBeVisible({ timeout: 10000 });
+  // Auch nach der Wartefrist von 25 Sekunden kommt der zweite Hinweis nicht dazu.
+  await page.clock.fastForward(30_000);
+  await expect(page.locator("#startproblem p[data-haengt]")).toBeHidden();
   await page.waitForTimeout(1500);
   expect(aufrufe()).toBe(2);
 });

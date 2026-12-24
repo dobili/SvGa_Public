@@ -3908,6 +3908,7 @@
   "start.zuAlt.text": "On iPhone and iPad the app needs iOS 16.4 or later, on Android a current Chrome. Please update the system (iPhone: Settings › General › Software Update) or use another device. You can of course read and practice with the book without the app.",
   "start.haengt.titel": "The app does not start",
   "start.haengt.text": "This is taking unusually long. Check the internet connection and reload the page. If it still does not start, the device may be too old: on iPhone and iPad the app needs iOS 16.4 or later, on Android a current Chrome.",
+  "start.fehlt.text": "A file of the app did not arrive. Check your internet connection and reload the page.",
   "start.neuLaden": "Reload",
   "tour.symbol": "Tour of this screen",
   "tour.symbolNeu": "Tour of this screen, not seen yet",

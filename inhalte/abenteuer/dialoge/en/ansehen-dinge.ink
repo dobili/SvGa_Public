@@ -10,7 +10,7 @@ VAR wiederUm = ""
 
 // Dinge, deren Szene eine Person braucht, die gerade nicht da ist (`braucht` in orte.json, S2 23.12.2026).
 === niemand_da ===
-{werFehlt != "":{werFehlt} isn't here right now|There's no one here right now}{wiederUm != "":, not until {wiederUm}:00}. In the menu ☰, “Wait …” skips ahead. #sprecher:erzaehler
+{werFehlt != "":{werFehlt} isn't here right now|The person who can help you here is away right now}{wiederUm != "":, not until {wiederUm}:00}. In the menu ☰, “Wait …” skips ahead. #sprecher:erzaehler
 -> END
 
 === schachuhr ===

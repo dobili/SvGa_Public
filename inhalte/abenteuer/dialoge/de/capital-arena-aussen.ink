@@ -115,13 +115,17 @@ Der Weg führt zurück zum Leuchtturm und weiter nach Ghost Town. #sprecher:erza
     Du gehst durch die Glastür in die Halle. #sprecher:erzaehler
     -> END
 }
+// Nachts vor dem Wechsel, draußen auf der Treppe (orte.json halleTuer, `wenn`): Danach ist es Morgen, der
+// Held geht hinein, und die Halle steht nach der neuen Uhrzeit da (Verifizierer, 24.12.2026: Sie blieb
+// leer, weil sie noch um drei Uhr aufgestellt war). Die Ankunft drinnen ist dann der Eingang der Halle.
+{stunde >= 21 or stunde < 7:
+    Die Türen sind noch zu. Du setzt dich auf die Stufen und wartest, bis jemand von innen aufschließt. #sprecher:erzaehler #uhr:morgen #licht:tag
+    -> END
+}
 -> arena_ankunft
 
 === arena_ankunft ===
 ~ arenaGesehen = true
-// Wer nachts zur Halle geht, wartet bis zum Morgen; Dr. Lin, Nova und die Turnierleiterin sind dann
-// schon da (nachtszene in orte.json, S2, 23.12.2026).
-{stunde >= 21 or stunde < 7: Die Türen sind noch zu. Du setzt dich auf die Stufen und wartest, bis jemand von innen aufschließt. #sprecher:erzaehler #uhr:morgen #licht:tag}
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 21): Keine Tribünen im Kreis und keine Wandbildschirme am Eingang; Kamera zur Bühne mit Tribünen, Scheinwerfern und Bildschirmen, dann zurück.
 Drinnen in der Turnierhalle ist es kühl und hallt. Vorn die Bühne, Tribünen an beiden Seiten, Scheinwerfer, Tische in langen Reihen. #sprecher:erzaehler #musik:aus #schwenk:ca12BuehneTief
 Über den Tribünen laufen auf Bildschirmen Partien, die niemand spielt. #sprecher:erzaehler

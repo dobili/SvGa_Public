@@ -20,6 +20,13 @@ import { figurZu } from "./weltdaten";
 export const WER_FEHLT = "werFehlt";
 export const WIEDER_UM = "wiederUm";
 
+/**
+ * Personen ohne eigene Variable „…Getroffen“, die der Spieler sicher kennt, wenn ihr Ding sie braucht:
+ * Remy am Musikhaus-Schild (Verifizierer, 24.12.2026: „niemand hier“, obwohl Odile daneben stand),
+ * {rivale} an der Aussicht.
+ */
+const IMMER_BEKANNT: ReadonlySet<string> = new Set(["remy", "victor"]);
+
 /** Was die Rechnung vom Spiel braucht. */
 export interface Lage {
   readonly stand: Abenteuerstand;
@@ -64,7 +71,7 @@ export function fehlende(
   const da = (h: number) =>
     wann === undefined ? istDort(l, ort, karte, name, h) : passtZurStunde(wann, h);
   const person = figur?.name.split(".")[1] ?? name;
-  const kennt = l.variablen[`${person}Getroffen`] === true;
+  const kennt = IMMER_BEKANNT.has(person) || l.variablen[`${person}Getroffen`] === true;
   const stunden = Array.from(
     { length: STUNDEN_JE_TAG - 1 },
     (_, i) => (stunde + i + 1) % STUNDEN_JE_TAG,

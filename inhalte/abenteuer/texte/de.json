@@ -244,7 +244,7 @@
   "tagebuch.nichtsOffen": "Gerade nichts. Ich sehe mich um.",
   "tagebuch.zielRuht": "{wann} Im Menü ☰ kann ich mit „Warten …“ vorspulen.",
   "ruht.victorBruecke": "{rivale} ist nicht mehr an der Stahlbrücke. Ab dem Morgen wartet {rv_er} wieder dort, bis elf Uhr abends.",
-  "ruht.niemand": "Gerade ist niemand dort, erst wieder ab {um} Uhr.",
+  "ruht.niemand": "Wer dir dort weiterhelfen kann, ist gerade nicht da, erst wieder ab {um} Uhr.",
   "ruht.person": "{name} ist gerade nicht dort, erst wieder ab {um} Uhr.",
   "ruht.morgen": "Um diese Zeit schläft dort alles, bis zum Morgen.",
   "tagebuch.wasJetzt": "Was jetzt?",

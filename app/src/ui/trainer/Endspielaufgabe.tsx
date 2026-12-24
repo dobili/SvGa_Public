@@ -3,7 +3,8 @@
  * Hilfen (Merksatz, Figur, Zug) und Aufgeben.
  *
  * Rolle im Gesamtbild: Trainer „endspiel“ (Pflichtenheft 7: „Buchstellungen gegen die Engine
- * gewinnen oder Remis halten“). Richtig zählt eine Aufgabe, deren Ziel ohne Hilfe erreicht ist.
+ * gewinnen oder Remis halten“). Richtig zählt eine Aufgabe, deren Ziel ohne Hilfe erreicht ist;
+ * in einer Runde des Schach-Abenteuers zählt das Ziel nach einem Hinweis „mit Hilfe“ (R31).
  * Kippt die Stellung, nennt die Karte den Zug, der das Ziel gehalten hätte.
  * Abhängigkeiten: useEndspielpartie.ts, training/endspieltrainer.ts, Brettbereich, i18n.
  */
@@ -20,7 +21,7 @@ import { stellungNach } from "../../training/uebungsaufgabe";
 import { Brettbereich } from "../komponenten/brettbedienung/Brettbereich";
 import { useBrettbedienung } from "../komponenten/brettbedienung/useBrettbedienung";
 import { themaEndspiel } from "../../speicher/themenprotokoll";
-import { antworteMitKarte } from "./kartenantwort";
+import { antworteMitKarte, mitRundenwertung, wertungAmBrett } from "./kartenantwort";
 import { Antwortmeldung } from "./Rundenrahmen";
 import { useEndspielpartie } from "./useEndspielpartie";
 import type { Runde } from "./useRunde";
@@ -106,15 +107,18 @@ export function Endspielaufgabe({
   const imSpiel = useImSpiel();
   const [stufe, setzeStufe] = useState(0);
   useSammelstellung(aufgabe.fen);
-  const stand = useEndspielpartie(aufgabe, massstab, (ergebnis) =>
+  const stand = useEndspielpartie(aufgabe, massstab, (ergebnis) => {
+    // Im Spiel zählt die Runde das erreichte Ziel auch nach einem Hinweis (R31: „mit Hilfe“);
+    // die Wiederholungskarte bleibt streng wie im Trainer der App.
+    const w = wertungAmBrett(imSpiel, ergebnis.art === "erreicht", stufe === 0);
     antworteMitKarte(
-      runde,
+      mitRundenwertung(runde, w.runde),
       "endspiel",
       aufgabe.id,
-      ergebnis.art === "erreicht" && stufe === 0,
+      w.karte,
       themaEndspiel(aufgabe.thema),
-    ),
-  );
+    );
+  });
   const fertig = stand.ergebnis !== null;
   const bedienung = useBrettbedienung(
     { fen: stand.fen, spiele: stand.spiele },

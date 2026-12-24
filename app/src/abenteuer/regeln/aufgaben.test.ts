@@ -2,15 +2,21 @@
 import { describe, expect, it } from "vitest";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import {
+  antwortergebnis,
+  bestehensgrenze,
   BESTEHENSGRENZE,
   mitRundenergebnis,
   motivanzahl,
+  naechsteRunde,
   noetigePunkte,
+  NOTAUSGANG_AB_VERSUCH,
+  NOTAUSGANG_GRENZE,
   punktetext,
   reiheBestanden,
   schwierigkeitAus,
   schwierigkeitDesVersuchs,
   wertung,
+  wertungsversuch,
 } from "./aufgaben";
 
 const MAPLE_FALLS = { minuten: 12, buchuebungenDesClubs: 3, bloecke: 2 };
@@ -66,6 +72,65 @@ describe("Aufgabenrunden", () => {
     ).toEqual({ punkte: 6.5, moeglich: 7, bestanden: true });
     expect(wertung(e("richtig", "falsch", "falsch")).bestanden).toBe(false);
     expect(wertung(e()).bestanden).toBe(false);
+  });
+
+  it("lässt ab dem vierten Versuch die Hälfte der Punkte genügen (R31, Notausgang)", () => {
+    const e = (...ergebnisse: ("richtig" | "mitHilfe" | "falsch")[]) => ({
+      kennung: "k",
+      ergebnisse,
+      sekunden: 10,
+    });
+    const allesMitHilfe = e("mitHilfe", "mitHilfe", "mitHilfe");
+    expect(bestehensgrenze(NOTAUSGANG_AB_VERSUCH - 1)).toBe(BESTEHENSGRENZE);
+    expect(bestehensgrenze(NOTAUSGANG_AB_VERSUCH)).toBe(NOTAUSGANG_GRENZE);
+    expect(wertung(allesMitHilfe).bestanden).toBe(false);
+    expect(wertung(allesMitHilfe, 3).bestanden).toBe(false);
+    expect(wertung(allesMitHilfe, 4)).toEqual({ punkte: 1.5, moeglich: 3, bestanden: true });
+    expect(wertung(allesMitHilfe, 7).bestanden).toBe(true);
+    // Auch im Notausgang: Wer nur die Lösung zeigen lässt, besteht nicht.
+    expect(wertung(e("mitHilfe", "falsch", "falsch"), 4).bestanden).toBe(false);
+    expect(wertung(e("falsch", "falsch", "falsch"), 9).bestanden).toBe(false);
+    expect(noetigePunkte(3, 3)).toBe(2.5);
+    expect(noetigePunkte(3, 4)).toBe(1.5);
+    expect(noetigePunkte(10, 4)).toBe(5);
+    expect(noetigePunkte(7, 5)).toBe(3.5);
+  });
+
+  it("wertet Proben und Buchrätsel immer wie einen ersten Versuch", () => {
+    expect(wertungsversuch({ versuch: 4 })).toBe(4);
+    expect(wertungsversuch({ versuch: 4, einmal: true })).toBe(1);
+    expect(wertungsversuch({ versuch: 9, buchraetsel: true })).toBe(1);
+  });
+
+  it("besteht die Runde im vierten Versuch mit lauter Hilfen, vorher nicht", () => {
+    const allesMitHilfe = {
+      kennung: "k",
+      ergebnisse: ["mitHilfe", "mitHilfe", "mitHilfe"] as const,
+      sekunden: 10,
+    };
+    let runden: ReturnType<typeof mitRundenergebnis> = [];
+    for (const versuch of [1, 2, 3]) {
+      runden = mitRundenergebnis(runden, { ...AUFTRAG, versuch }, allesMitHilfe);
+      expect(runden[0]).toMatchObject({ bestanden: false, versuche: versuch });
+    }
+    runden = mitRundenergebnis(runden, { ...AUFTRAG, versuch: 4 }, allesMitHilfe);
+    expect(runden[0]).toMatchObject({ bestanden: true, versuche: 4, punkte: 1.5 });
+  });
+
+  it("wertet gelöst mit Hinweis oder Fehlversuch als „mitHilfe“, Lösung zeigen als falsch", () => {
+    expect(antwortergebnis(true, false)).toBe("richtig");
+    expect(antwortergebnis(true, true)).toBe("mitHilfe");
+    expect(antwortergebnis(false, false)).toBe("falsch");
+    expect(antwortergebnis(false, true)).toBe("falsch");
+  });
+
+  it("verspricht nur dann eine leichtere Runde, wenn sie leichter wird", () => {
+    expect(naechsteRunde({ versuch: 1, schwierigkeit: 2 })).toBe("leichter");
+    expect(naechsteRunde({ versuch: 1, schwierigkeit: 1 })).toBe("gleich");
+    expect(naechsteRunde({ versuch: 2, schwierigkeit: 1 })).toBe("gleich");
+    expect(naechsteRunde({ versuch: 3, schwierigkeit: 1 })).toBe("notausgang");
+    expect(naechsteRunde({ versuch: 3, schwierigkeit: 3 })).toBe("notausgang");
+    expect(naechsteRunde({ versuch: 6, schwierigkeit: 1 })).toBe("notausgang");
   });
 
   it("nennt die nötigen Punkte in halben Schritten, passend zur Wertung", () => {

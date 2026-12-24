@@ -168,6 +168,16 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
       neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
       dir stehen und versperrt den Weg. Passt das so?
+- [ ] N3567. **Straßenbahn in Silicon Bay (0.4.26, nur Beta, deine Idee):** Auf dem Campus liegen die Schienen jetzt
+      im Asphalt und verschwinden am linken Rand auf einer Rampe unter der Straße. Du kannst an beiden Seiten der Rampe
+      vorbeigehen, hinein kommst du nicht. Auch die Autos sollten dort nicht mehr stehen bleiben.
+- [ ] N3568. **Weg durch Cedar Creek (0.4.26, nur Beta):** Nach dem Sieg gegen Dex zeigt der Pfeil zu Mae in die
+      Bibliothek und erst nach ihrer Einladung auf den Steg.
+- [ ] N3569. **Figuren (0.4.26, nur Beta):** In Riverton hat Eli jetzt eine eigene Figur. In der Turnhalle von Port
+      Delacroix und in der Arena sitzen andere Spieler an den Brettern. Nach dem Abspann reden alle so, als wüssten sie
+      vom Finale.
+- [ ] N3570. **App öffnen und neu laden (0.4.26, nur Beta):** Die App sollte auch bei schlechtem Netz nie mehr leer
+      bleiben. Klappt das Laden nicht, erscheint ein Hinweis mit dem Knopf „Neu laden“.
 - [ ] N3563. **Räder, Zug und Feuer (0.4.25, nur Beta, deine Wünsche):** Beim Aufsteigen aufs Rad bleibt dein
       Kopf gleich groß, abgestellte Räder sind kleiner. Am Bahndamm hinter Cedar Creek fährt der Güterzug
       wirklich vorbei. Lagerfeuer flackern, nachts leuchten sie.
@@ -702,22 +712,18 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Regeln nicht kennt, soll trotzdem spielen können“):** Schon umgesetzt, Widerspruch genügt.
       Fang ein neues Spiel an (Hauptmenü › Neues Spiel) und geh auf den Dachboden. Wenn Ambrose
       erwacht ist, fragt er zuerst: „Kennst du die Regeln? Weißt du, wie die Figuren ziehen?“ mit den
-      Antworten „Ja.“, „Ein bisschen.“, „Nein.“.
-      1. Wähle **„Nein.“**: Neben dem alten Brett erscheint ein Brett aus Licht, und ein Menü: „Wie
-         ziehen die Figuren?“ (dann jede Figur einzeln oder „Alle der Reihe nach“), „Was ist das
-         Ziel?“ (Schach, Schachmatt, Patt), „Was ist die Rochade?“, „Was ist en passant?“ und „Das
-         reicht, lass uns weitermachen.“ Geh jede Erklärung durch: Zu jeder Zeile zeigt das Brett die
-         Stellung. Erst erscheinen Punkte auf den Feldern, auf die die Figur ziehen darf, mit der
-         nächsten Zeile gleitet sie sichtbar auf ihr Feld (beim Bauern auch Doppelschritt, Schlagen
-         und Umwandlung, bei der Rochade König und Turm, bei en passant verschwindet der geschlagene
-         Bauer). Beim Matt sieht man den König, der nicht mehr wegkann (rot markiert).
-      2. Nach „Das reicht“ fragt er: „Willst du es selbst versuchen?“ Mit „Lieber gleich spielen.“
-         geht es direkt zur ersten Partie; deine Startstärke ist dann 400 (bei „Ein bisschen.“ 500).
-      3. Neues Spiel mit **„Ja.“**: Ambrose fragt nach Rochade und en passant (bei „Nein“ erklärt er
-         sie am Brett), dann wie bisher nach deinen Gegnern und lässt dich zwei Matt-Aufgaben lösen.
-      4. Später kannst du ihn im Gespräch auf dem Dachboden oder am Brett im Zimmer jederzeit mit
-         „Erklär mir die Regeln noch mal.“ fragen; im Neuen Spiel+ gibt es beim Wiedersehen „Erklär
-         mir erst die Regeln.“.
+      Antworten „Ja.“, „Ein bisschen.“, „Nein.“. 1. Wähle **„Nein.“**: Neben dem alten Brett erscheint ein Brett aus Licht, und ein Menü: „Wie
+      ziehen die Figuren?“ (dann jede Figur einzeln oder „Alle der Reihe nach“), „Was ist das
+      Ziel?“ (Schach, Schachmatt, Patt), „Was ist die Rochade?“, „Was ist en passant?“ und „Das
+      reicht, lass uns weitermachen.“ Geh jede Erklärung durch: Zu jeder Zeile zeigt das Brett die
+      Stellung. Erst erscheinen Punkte auf den Feldern, auf die die Figur ziehen darf, mit der
+      nächsten Zeile gleitet sie sichtbar auf ihr Feld (beim Bauern auch Doppelschritt, Schlagen
+      und Umwandlung, bei der Rochade König und Turm, bei en passant verschwindet der geschlagene
+      Bauer). Beim Matt sieht man den König, der nicht mehr wegkann (rot markiert). 2. Nach „Das reicht“ fragt er: „Willst du es selbst versuchen?“ Mit „Lieber gleich spielen.“
+      geht es direkt zur ersten Partie; deine Startstärke ist dann 400 (bei „Ein bisschen.“ 500). 3. Neues Spiel mit **„Ja.“**: Ambrose fragt nach Rochade und en passant (bei „Nein“ erklärt er
+      sie am Brett), dann wie bisher nach deinen Gegnern und lässt dich zwei Matt-Aufgaben lösen. 4. Später kannst du ihn im Gespräch auf dem Dachboden oder am Brett im Zimmer jederzeit mit
+      „Erklär mir die Regeln noch mal.“ fragen; im Neuen Spiel+ gibt es beim Wiedersehen „Erklär
+      mir erst die Regeln.“.
       Prüfe: Sind die Erklärungen für ein Kind verständlich und kurz genug? Stimmt jede Bewegung
       auf dem Brett zum Satz? **Antwort:** „N3487 ok“ oder Unterpunkt mit Notiz, etwa „N3487.1:
       Springer zu schnell“.
@@ -1179,14 +1185,9 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
 - [ ] N3421. **Sechs Figurenbilder für PixelLab (Schach-Abenteuer, Akt 1, Spieltest 8.12.2026):**
       Bis die Bilder da sind, erzählen die Texte die Szenen ohne sie (Tom ohne Klappbrett, Silas
       steht, Mae setzt sich nicht, Juno schläft als Szenenbild). In PixelLab je Figur „Create
-      State“ mit diesem Wortlaut, ein Export je Zustand:
-      1. Victor und Victoria (beide Fassungen des Rivalen, auch die Pullover-Fassungen): „Standing,
-         holding a tablet computer with both hands in front of the chest, looking down at it“
-         (die Tablet-Szene in Cedar Creek).
-      2. Silas: „Sitting on an invisible chair, eyes open, hands on lap“ (Klappstuhl am Steg).
-      3. Mae: „sitting down cross-legged on the floor“ (auf der Decke am Fernrohr).
-      4. Heldin: „sitting down cross-legged on the floor“ (der Held hat das Bild schon).
-      5. Juno: „Sleeping, lying on the side in an invisible bed“ (Schlafsack im Lesesaal).
+      State“ mit diesem Wortlaut, ein Export je Zustand: 1. Victor und Victoria (beide Fassungen des Rivalen, auch die Pullover-Fassungen): „Standing,
+      holding a tablet computer with both hands in front of the chest, looking down at it“
+      (die Tablet-Szene in Cedar Creek). 2. Silas: „Sitting on an invisible chair, eyes open, hands on lap“ (Klappstuhl am Steg). 3. Mae: „sitting down cross-legged on the floor“ (auf der Decke am Fernrohr). 4. Heldin: „sitting down cross-legged on the floor“ (der Held hat das Bild schon). 5. Juno: „Sleeping, lying on the side in an invisible bed“ (Schlafsack im Lesesaal).
       Ablage wie bisher: die Exporte nach ki-roh im privaten Paket, dann ordnet sie Claude zu.
       **Antwort:** „N3421 geliefert“ (mit Dateinamen) oder „N3421: ohne Nr. X“.
       Vorgeprüft am 18.12.: Lieferung der PixelLab-Zustände durch den Autor; geprüft: Die Texte
@@ -1207,29 +1208,23 @@ Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige
       Sitzen auf Möbeln geht im Spiel inzwischen (`#stelle:wer>x,y>sitzt`), sobald die Figur ein
       Stuhlbild hat. Mira hat es schon, für Mira auf dem flachen Stein (Canyon) und auf dem
       Reifenstapel (Garage) braucht es also nichts Neues. In PixelLab je Figur „Create State“ mit
-      diesem Wortlaut, ein Export je Zustand:
-      1. Ambrose: „Sitting on an invisible chair, eyes open, hands on lap“ (Stein am Felsbogen,
-         Ölfass in der Garage). Am Fenster steht er mit dem Rücken zum Betrachter, dafür reicht
-         das vorhandene Bild nach Norden.
-      2. Ambrose: „Standing, crying, one hand covering the mouth“ (Antiquariat Desert Springs).
-      3. Tomás: „Lying on the back on the floor, arms raised as if working on something above“
-         (unter dem Auto in der Garage).
-      4. Graham Hale und Victor, je: „Standing, hugging someone in front, both arms wrapped
-         around“ (Umarmung nach dem Finale). Dazu für Graham Hale, dessen Bild das Telefon am
-         Ohr hat: „Standing, arms relaxed at the sides, hands empty, no phone“ (Finale).
-      5. Mama im Kittel, als neue Figur aus Mama („Create Character“ mit ihrem Bild als
-         Vorlage): „same woman, wearing a light blue work smock over her clothes“ (Notzelt Port
-         Delacroix).
-      6. Bote, neue Figur: „Man in his forties, plain grey suit, white shirt, no tie, short dark
-         hair, carrying a thin envelope“ (Summit City, Hütte).
+      diesem Wortlaut, ein Export je Zustand: 1. Ambrose: „Sitting on an invisible chair, eyes open, hands on lap“ (Stein am Felsbogen,
+      Ölfass in der Garage). Am Fenster steht er mit dem Rücken zum Betrachter, dafür reicht
+      das vorhandene Bild nach Norden. 2. Ambrose: „Standing, crying, one hand covering the mouth“ (Antiquariat Desert Springs). 3. Tomás: „Lying on the back on the floor, arms raised as if working on something above“
+      (unter dem Auto in der Garage). 4. Graham Hale und Victor, je: „Standing, hugging someone in front, both arms wrapped
+      around“ (Umarmung nach dem Finale). Dazu für Graham Hale, dessen Bild das Telefon am
+      Ohr hat: „Standing, arms relaxed at the sides, hands empty, no phone“ (Finale). 5. Mama im Kittel, als neue Figur aus Mama („Create Character“ mit ihrem Bild als
+      Vorlage): „same woman, wearing a light blue work smock over her clothes“ (Notzelt Port
+      Delacroix). 6. Bote, neue Figur: „Man in his forties, plain grey suit, white shirt, no tie, short dark
+      hair, carrying a thin envelope“ (Summit City, Hütte).
       Das stehende Publikum auf der Tribüne der Capital Arena ist kein PixelLab-Bild, sondern
       ein Kartenbild; das zeichnet Claude.
       Ablage wie bisher: die Exporte nach ki-roh im privaten Paket, dann ordnet sie Claude zu.
       **Antwort:** „N3423 geliefert“ (mit Dateinamen) oder „N3423: ohne Nr. X“.
       Nachtrag 9.12.2026: 7. Gideon: „Sitting on an invisible chair, eyes open, hands on lap“
-         (Erinnerung Siedlung, er setzt sich ans Bett). Bis dahin steht er neben dem Bett.
+      (Erinnerung Siedlung, er setzt sich ans Bett). Bis dahin steht er neben dem Bett.
       Nachtrag 9.12.2026: 8. Victoria (Rivalin, nicht die Pullover-Fassung): „Sitting on an invisible
-         chair, eyes open, hands on lap“ (Hütte, Saloon, Finale). Bis dahin steht die Rivalin dort.
+      chair, eyes open, hands on lap“ (Hütte, Saloon, Finale). Bis dahin steht die Rivalin dort.
       Vorgeprüft am 18.12.: Lieferung der PixelLab-Zustände durch den Autor; geprüft wie N3421.
 
 - [ ] N3445. **Vorführung: Weiter deckt die Pfeile nicht mehr zu (Schach-Abenteuer):** Öffne eine

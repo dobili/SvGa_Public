@@ -5414,6 +5414,48 @@
       "zustand": "neu",
       "stil": "klassisch"
     },
+    "sb24Rampe": {
+      "quelle": "spiel/eigene/strassenbahn_rampe.png",
+      "breite": 192,
+      "hoehe": 64,
+      "kollision": true,
+      "art": "gleis",
+      "ebene": "boden",
+      "zustand": "neu",
+      "stil": "modern",
+      "maske_fein": [
+        "................................................",
+        "................................................",
+        "................................................",
+        "################################################",
+        "################################################",
+        "################################################",
+        "################################################",
+        "################################################",
+        "################################################",
+        "################################################",
+        "################################################",
+        "################################################",
+        "################################################",
+        "................................................",
+        "................................................",
+        "................................................"
+      ],
+      "maske_fein_von_hand": "Trog der Straßenbahn: Mauern und Trog sperren (Zeilen 12 bis 51), die Fahrbahn darüber und darunter bleibt frei",
+      "beschreibung": "Rampe, auf der die Straßenbahn unter die Straße fährt (eigenes Bild, strassenbahn_rampe_2412.py; Wunsch des Autors, 24.12.2026). Schienen wie sb24Schiene, das Gleis schließt rechts an."
+    },
+    "sb24Schiene": {
+      "quelle": "spiel/eigene/schiene_asphalt.png",
+      "lauf": "waagrecht",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "gleis",
+      "ebene": "boden",
+      "zustand": "neu",
+      "stil": "modern",
+      "beschreibung": "Straßenbahnschienen im Asphalt, ohne Schwellen (eigenes Bild, strassenbahn_rampe_2412.py; Wunsch des Autors, 24.12.2026). Begehbar wie die Straße; Spur wie cc4Gleis."
+    },
     "sa9Zebrastreifen": {
       "quelle": "spiel/eigene/zebrastreifen_3.png",
       "breite": 32,

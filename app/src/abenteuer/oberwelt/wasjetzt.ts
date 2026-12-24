@@ -65,6 +65,18 @@ export const HAUPTLUECKEN: readonly Hauptluecke[] = [
   ziel: { karte: karte ?? "" },
 }));
 
+/** Vor der Capital Arena, solange der Weg am Leuchtturm noch zu ist (Hauptchat, 24.12.2026). */
+export const LUECKE_LEUCHTTURM = "tagebuch.wasJetzt.capitalArenaLeuchtturm";
+
+/**
+ * Der Textschlüssel einer Lücke. Sonderfall: Vor der Capital Arena nennt der Hinweis den Mann am
+ * Leuchtturm, bis der Held mit ihm gesprochen hat (abeGetroffen); erst dann öffnet sich der Weg.
+ */
+function lueckentext(luecke: Hauptluecke, variablen: Variablen): string {
+  const vorDemTurm = luecke.nach === "capitalArena.meisterschaft" && !variablen["abeGetroffen"];
+  return vorDemTurm ? LUECKE_LEUCHTTURM : luecke.text;
+}
+
 /**
  * Die Lücke zwischen zwei Hauptquests, in der der Spieler jetzt steht, oder undefined.
  * Beispiel: „Wieder zusammen“ erledigt, „Die Wahrheit des Endspiels“ nicht begonnen → die Lücke
@@ -88,6 +100,9 @@ export function hauptluecke(quests: readonly Queststand[]): Hauptluecke | undefi
 export function wasJetzt(variablen: Variablen, quests: readonly Queststand[] = []): string | null {
   if (!variablen["ersterAbendGesehen"]) return null;
   if (!variablen["ersteNachtGesehen"]) return "tagebuch.wasJetzt.ersteNacht";
-  if (variablen["clubBeigetreten"]) return hauptluecke(quests)?.text ?? null;
+  if (variablen["clubBeigetreten"]) {
+    const luecke = hauptluecke(quests);
+    return luecke ? lueckentext(luecke, variablen) : null;
+  }
   return variablen["junoGetroffen"] ? "tagebuch.wasJetzt.club" : "tagebuch.wasJetzt.juno";
 }

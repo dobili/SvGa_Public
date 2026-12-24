@@ -47,10 +47,6 @@ _WEICHE_OST = (
     "hinter dem Rand liegt gedacht eine Weiche, über die der Wüstenzug vom senkrechten Gleis "
     "(Bogen aus dem Bild auf Reihe 8) kommt. Auf der Karte keine Kurve mehr, der Zug fährt nur gerade."
 )
-_TUNNEL_ALTSTADT = (
-    "Gleisnaht 11.12.2026: Das Gleis verschwindet am Westrand von Silicon Bay in einem "
-    "Tunnelportal; unter der Altstadt fährt die Bahn im Tunnel, dort ist kein Gleis zu sehen."
-)
 GEPRUEFT: dict[str, str] = {
     "desertSprings.aussen:west:3": _NACH_WESTEN,
     "desertSprings.aussen:west:4": _NACH_WESTEN,
@@ -67,8 +63,6 @@ GEPRUEFT: dict[str, str] = {
     "portDelacroix.aussen:sued:2": _WELTRAND,
     "riverton.aussen:ost:1": _WELTRAND,
     "riverton.aussen:ost:2": _WELTRAND,
-    "siliconBay.aussen:west:34": _TUNNEL_ALTSTADT,
-    "siliconBay.aussen:west:35": _TUNNEL_ALTSTADT,
 }
 
 

@@ -1,3 +1,13 @@
+Stand: 24.12.2026 mittags (Haupt-Chat): **0.4.26 für beta** (main bleibt 0.4.8). Darin: Eli als Figur, Straßenbahn
+Silicon Bay mit Schienen im Asphalt und Rampe (Wunsch des Autors), sieben Faktenfehler, „Mom“ im Englischen, Sätze
+nach dem Finale, Hinweis am Leuchtturm, Pfeil zu Mae in Cedar Creek (S3); Mitspieler in Turnhalle und Arena, Kira kommt
+sichtbar, Finalgespräch übersteht das Neuladen (S2); Glasbrücke, Selbsthilfe beim Start, fehlende App-Teile werden frisch
+geholt, Verkehr wartet nicht mehr auf ferne Stehende (S4). Urteile „besser“: Teile 137 bis 149 und folgende. Gewollte
+Kartenänderungen: privat arbeit/version-0426/gewollt.json. Der Durchgang nur mit der Hauptquest (A10) läuft im Browser.
+Folgt in 0.4.27: Neuladen mitten im Gespräch ohne Verlust (S2, schluss/neuladen-0427, eine Stelle in der App),
+Scheinwerfer der Fahrzeuge bei Nacht (S4, Wunsch des Autors), Personen an zwei fernen Orten (S2, Vorschlag). Danach
+Prüfer zusammenlegen (S4, Messung zuerst).
+
 Stand: 24.12.2026 morgens (Haupt-Chat): **0.4.25 für beta** (main bleibt 0.4.8). Darin: Rad des Helden im
 Figurstil, stehende Räder kleiner; Güterzug am Bahndamm (Zeile wartet auf die Lok), Lagerfeuer mit Flammen und
 Nachtglut, Tonwächter ohne unnötigen Neuanlauf (S4); feinere Tiere (Pferd, Pony, Kuh, Hirsch), 86 grobe Bilder neu

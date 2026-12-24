@@ -2120,6 +2120,8 @@
   "sb17SesselWeissRechts": [2, 4, 21, 31],
   "sb18FaehreGemini": [0, 2, 224, 144],
   "sb18LeuchtturmRotWeiss": [20, 1, 76, 189],
+  "sb24Rampe": [0, 11, 192, 53],
+  "sb24Schiene": [0, 3, 16, 27],
   "sb27DachLueftung": [1, 1, 47, 32],
   "sb27DachPflanzkaesten": [0, 3, 48, 16],
   "sb27DachSolar": [2, 1, 46, 32],

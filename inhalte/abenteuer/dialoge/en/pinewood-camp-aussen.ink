@@ -171,7 +171,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 // Anwesenheit (28.11.2026): Sam ist mit im Camp und steht am Feuer (pinewoodCamp.sam).
 === sam ===
 {lagerfeuerGesehen:
-    {~The boss lady is back. Remember that.|Bughouse? I'll take the board next to you.|Eight notches. One still to go.} #sprecher:sam #stimmung:froh
+    {~The boss lady is back. Remember that.|Bughouse? I'll take the board next to you.|{abschiedGesehen:Nine notches. None missing now.|Eight notches. One still to go.}} #sprecher:sam #stimmung:froh
 - else:
     Campfire tonight. Bring your appetite. #sprecher:sam #stimmung:froh
 }
@@ -417,11 +417,11 @@ A draw. This time the forest let neither of us win – once more? #sprecher:holl
 // ---------------------------------------------------------------- Die Kinder
 
 === dex ===
-{~I beat Mae three times at Losing Chess. There, losing is winning, so she won, I think.|Bea is Mae's big sister. She's playing in the championship, maybe against you!|Did you know canoes tip over? I do now.} #sprecher:dex #stimmung:lacht
+{~I beat Mae three times at Losing Chess. There, losing is winning, so she won, I think.|Bea is Mae's big sister. {abschiedGesehen:She says you never give up!|She's playing in the championship, maybe against you!}|Did you know canoes tip over? I do now.} #sprecher:dex #stimmung:lacht
 -> END
 
 === mae ===
-{~Bea is my sister, and at the championship she always plays for a draw. You'll need patience.|Tonight you can see the Milky Way. In the city you never see it.|Stars are like pieces. You have to know where they stand.} #sprecher:mae #stimmung:laechelt
+{~{abschiedGesehen:Bea is my sister. She wrote down your game for me, every move.|Bea is my sister, and at the championship she always plays for a draw. You'll need patience.}|Tonight you can see the Milky Way. In the city you never see it.|Stars are like pieces. You have to know where they stand.} #sprecher:mae #stimmung:laechelt
 -> END
 
 === tamsin ===

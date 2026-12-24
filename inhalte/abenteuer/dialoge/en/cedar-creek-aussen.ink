@@ -427,7 +427,8 @@ Something glints in the reeds by the jetty, where the water moves the stalks. Yo
     The jetty lies quiet. From the stop, the buses run back to Maple Falls. #sprecher:erzaehler
 - (siegeCedarCreekDexPartie > 0 or remisCedarCreekDexPartie > 0) and not maeEingeladen and not nachtImLesesaal:
     // Pfeillücke (24.12.2026): Die Nacht am Steg beginnt erst nach Maes Einladung in der Bibliothek.
-    The creek glitters under the jetty. Dex said someone is looking for you: Mae, in the library. #sprecher:erzaehler
+    The creek glitters under the jetty. #sprecher:erzaehler
+    The girl with the mating patterns is looking for you, apprentice. Over there, with the books. #sprecher:ambrose #stimmung:laechelt
 - else:
     The creek glitters under the jetty. {sternennachtGesehen:This is where you counted eleven shooting stars.|You could probably see the stars well from here in the evening.} #sprecher:erzaehler
 }

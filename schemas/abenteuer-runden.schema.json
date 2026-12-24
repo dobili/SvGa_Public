@@ -68,6 +68,12 @@
           "minimum": 1,
           "maximum": 30
         },
+        "hoechstens": {
+          "description": "Obergrenze der Motivaufgaben, wenn das Zeitbudget rechnet (ohne anzahl): Bei Schwierigkeit 1 ergab das Budget in Cedar Creek 5 Motivaufgaben je Block, mit den Buchübungen 7 am Stück; zu viel für die erste Runde eines Neulings (Prüfrunde 24.12.2026). Rechnet das Budget weniger, bleibt es dabei",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
         "buchraetsel": {
           "description": "Fällige Wiederholungskarten des Taktiktrainers der Buch-App als Rätsel (Auftrag F, 5.12.2026): statt Buchübungen und Themen stellt die Runde bis zu `anzahl` fällige Buchrätsel des Lesers; richtig beim ersten Versuch ohne Hilfe zählt in der Wiederholung, ein Fehlversuch wertet nichts. Ohne Buch (Chessfare allein) bietet der Dialog die Runde nicht an (Dialogvariable buchraetsel = -1)",
           "type": "boolean"

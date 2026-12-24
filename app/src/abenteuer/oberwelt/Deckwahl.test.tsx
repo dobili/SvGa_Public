@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import kartendatei from "../../../../inhalte/abenteuer/karten.json";
 import type { Kartendaten } from "../daten/laden";
 import { Deckwahl } from "./Deckwahl";
+import { deckhinweis } from "./deckhinweis";
 
 const SORTEN = kartendatei.karten as unknown as Kartendaten[];
 const BESITZ = ["mentorzug", "abzaehlen"].map((kennung) => ({
@@ -66,5 +67,43 @@ describe("Deckwahl: kurze Sperre nach dem Öffnen (useKurzsperre.ts)", () => {
     const html = zeichne(false);
     expect(html).toMatch(/<button[^>]*data-testid="abenteuer-deck-los"[^>]*disabled/);
     expect(html).toMatch(/<button[^>]*data-testid="abenteuer-deck-zurueck"[^>]*disabled/);
+  });
+});
+
+describe("Deckwahl: Hinweis über den Karten (Prüfrunde 24.12.2026, schwacher Neuling)", () => {
+  const EINE = BESITZ.slice(0, 1);
+  const GOLD = "Im Clubkampf gibt es Gold nur ohne Karten.";
+
+  it("nennt mit einer einzigen Karte vor dem ersten Clubkampf nur den einfachen Satz", () => {
+    expect(deckhinweis(EINE, 5, false)).toBe("Du kannst deine Karte mitnehmen: Tippe sie an.");
+  });
+
+  it("nennt mit mehreren Karten die Deckregeln, Gold erst, wenn der Clubkampf bekannt ist", () => {
+    expect(deckhinweis(BESITZ, 5, false)).toBe("Bis zu 5 Karten, dieselbe bis zu 3-mal.");
+    expect(deckhinweis(BESITZ, 5, true)).toBe(`Bis zu 5 Karten, dieselbe bis zu 3-mal. ${GOLD}`);
+    // Eine Kartenart in zwei Stück: Die Kopienregel zählt schon.
+    const doppelt = EINE.map((k) => ({ ...k, anzahl: 2 }));
+    expect(deckhinweis(doppelt, 5, false)).toBe("Bis zu 5 Karten, dieselbe bis zu 3-mal.");
+    expect(deckhinweis(EINE, 5, true)).toContain(GOLD);
+  });
+
+  it("zeigt ohne Angabe (ältere Aufrufer) den ganzen Hinweis wie bisher", () => {
+    expect(zeichne(false)).toContain(`Bis zu 5 Karten, dieselbe bis zu 3-mal. ${GOLD}`);
+  });
+
+  it("lässt den Satz zu Gold weg, solange der Clubkampf unbekannt ist", () => {
+    const html = renderToStaticMarkup(
+      <Deckwahl
+        besitz={EINE}
+        sorten={SORTEN}
+        mitKarten
+        clubkampfBekannt={false}
+        zeitwahl={false}
+        beiWahl={() => undefined}
+        beiAbbruch={() => undefined}
+      />,
+    );
+    expect(html).toContain("Du kannst deine Karte mitnehmen: Tippe sie an.");
+    expect(html).not.toContain("Gold");
   });
 });

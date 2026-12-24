@@ -10445,11 +10445,29 @@ unberührt (echte Leser), bestehende Bilder werden nicht getauscht, es wird kein
   eine Änderung nur im Spiel hätte drei Fassungen desselben Begriffs ergeben (Hinweis von S3).
 - **Endspielübung Quadrat:** Stellungen, in denen der König den Bauern sofort schlägt, fallen weg (Fund der
   Prüfrunde, 114 von 1500 Aufgaben werteten den Schlag als falsch).
-- **Schachfunde der Prüfrunde in der App** (Quadrat-Werkzeug, elf Strukturaufgaben mit Matt oder entscheidendem
-  Schlag, Turmendspiel-Text für schwarze Randbauern, Patt-Satz im Kurs, kleine Texte) behebt der Prüfchat
-  schach-app selbst auf einem eigenen Zweig; Ausnahme von der Regel, dass Suchchats nichts ändern. Fünf
-  Strukturaufgaben, deren Plan nur nach Urteil nicht passt (2.24, 2.26, k11-a42-k-10b, 11.27, k11-a57-14b),
-  bleiben für den Autor offen.
+- **Schachfunde der Prüfrunde in der App** (Quadrat-Werkzeug, Turmendspiel-Text für schwarze Randbauern,
+  Patt-Satz im Kurs, Taktikaufgaben mit zweiter Lösung, 8.57 als Matt in 3, kleine Texte) hat ein Helfer des
+  Hauptchats behoben (5b4a357aa); der Prüfchat schach-app hat nur nachgeprüft. Zwölf Strukturaufgaben, deren
+  Plan nicht zur Stellung passt (Matt, entscheidender Schlag, Minderheitsangriff ohne festes d-Paar), sind aus
+  dem Trainer genommen (`pipeline/trainer/struktur_ausschluss.py`, 107 → 92 Aufgaben).
+- **Pflichtrunden:** Eine mit Hilfe gelöste Aufgabe zählt einen halben Punkt; ab dem vierten Versuch genügt
+  die Hälfte der Punkte (Fund „schwacher Spieler bleibt hängen“).
+- **Pflichtpartien:** Ab der vierten Niederlage in Folge spielt der Gegner je weiterer Niederlage 100 Elo
+  schwächer, höchstens bis 100 unter der Wertung des Lesers (R9a, Zweig s3/aufholen-0427, für 0.4.27). Die
+  ersten vier Partien bleiben für alle gleich. Messung (800 Elo, ohne Karten, je 20 Partien): Halbfinale
+  4 Siege ohne, 12 mit 200 Nachlass; Ward 2 ohne, 9 mit 400.
+- **Zugerraten im Halbfinale:** Ein Zug bis etwa 0,3 Bauern unter dem besten zählt, nach sechs Fehlversuchen
+  wird die Figur genannt, nach zehn gilt jeder Zug (s3/zugerraten-0427, für 0.4.27).
+- **Neuladen mitten im Gespräch** setzt das Gespräch fort statt es zu verlieren (in 0.4.26).
+- **Ghost Town bei Nacht** und **Crossroads bis zum Kaffeehaus:** Hauptweg bleibt auch dann sichtbar (0.4.26).
+- **Paketfassung:** Vor der nächsten Version auf `main` bekommt das Spielpaket einen Namen je Fassung, damit
+  0.4.8 bei Lesern nicht ein neueres Paket lädt (s4/paketfassung).
+- **Einstieg freundlicher** (Liste des schwachen Neulings): Einzelaufgabe ohne Punktesatz („Gelöst!“, „Das war
+  es noch nicht.“), Spielstärke wird erst nach einer nicht verlorenen Partie erklärt, der Hinweis der Deckwahl
+  nennt Gold erst, wenn der Clubkampf bekannt ist, Dex’ erste Reihe hat höchstens fünf Aufgaben. Die
+  Eröffnungsgeschichte wird nicht gekürzt (Urteil des Hauptchats nach dem Lesen: stimmungsvoll, das erste
+  Brett kommt mit Ambrose, freiwillige Partien liegen am Weg).
+- **Victorias Haarfarbe** (Figur silbergrau, Porträt blond) bleibt für den Autor: Bildtausch.
 - **Drehen des Handys:** Die Spielfläche folgt dem Drehen erst nach der ersten Partie (Fehler seit 27.11.2026,
   Fund der Prüfrunde); die Behebung kommt noch in 0.4.26.
 - **Lektoratsfunde:** S2 übernimmt die gesichteten Pakete (112 inhaltlich oder schachlich falsche Stellen,

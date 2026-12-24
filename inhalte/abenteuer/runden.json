@@ -99,7 +99,8 @@
       "steller": "cedarCreek.dex",
       "reihe": true,
       "buchuebungen": ["ueb:taktik-a02", "ueb:taktik-a08"],
-      "themen": ["matt1", "matt2"]
+      "themen": ["matt1", "matt2"],
+      "hoechstens": 3
     },
     {
       "kennung": "cedarCreek.reiheMae",

@@ -13,6 +13,7 @@
  * Abhängigkeiten: schnittstelle/karten.ts (DECKGROESSE), schnittstelle/spielstand.ts.
  */
 import { DECKGROESSE } from "../schnittstelle/karten";
+import type { Gegnerrolle } from "../schnittstelle/gegnerprofil";
 import type { Abenteuerstand, Kartenregel } from "../schnittstelle/spielstand";
 
 /** Die Regeln in der Reihenfolge der Knöpfe; die erste gilt ohne Wahl. */
@@ -68,14 +69,43 @@ export function kartenErlaubtIm(
   return begegnungErlaubt && deckgrenzeDes(stand) > 0;
 }
 
+/** Nummer des ersten Durchlaufs (`handlung.durchlauf`, regeln/durchlauf.ts zählt hoch). */
+const ERSTER_DURCHLAUF = 1;
+
 /**
- * Die Angaben der Deckwahl unter der Kartenregel (oberwelt/Deckwahl.tsx: `mitKarten`, `groesse`).
- * Beispiel: Regel „hoechstensDrei“, Begegnung mit Karten → { mitKarten: true, groesse: 3 };
- * „ohneKarten“ → { mitKarten: false, groesse: 0 }.
+ * Kennt der Leser den Clubkampf schon? Ja, sobald er einmal gegen einen Clubchef angetreten ist
+ * (`Clubstand.versuche`, zählt regeln/rueckweg.ts bei jeder Partie um die Nadel) oder gerade
+ * gegen einen antritt (`rolle` des Gegners); im zweiten Durchlauf immer (die Clubs beginnen dort
+ * neu, der Leser kennt sie aber).
+ * Warum: Prüfrunde 24.12.2026, schwacher Neuling: Vor der allerersten Partie stand in der Deckwahl
+ * „Im Clubkampf gibt es Gold nur ohne Karten“, obwohl das Kind weder Clubkampf noch Gold kannte.
+ * Der Satz kommt jetzt zum ersten Mal vor dem ersten Clubkampf, wo er zählt, und bleibt danach.
+ * Beispiel: frischer Stand, Partie gegen Juno (clubmitglied) → false; gegen Coach Delgado
+ * (clubchef) → true; nach dem ersten Clubkampf gegen jeden → true.
+ */
+export function clubkampfBekannt(
+  stand: Pick<Abenteuerstand, "handlung"> & Partial<Pick<Abenteuerstand, "clubs">>,
+  rolle?: Gegnerrolle,
+): boolean {
+  if (rolle === "clubchef" || stand.handlung.durchlauf > ERSTER_DURCHLAUF) return true;
+  return (stand.clubs ?? []).some((c) => c.versuche > 0);
+}
+
+/**
+ * Die Angaben der Deckwahl unter der Kartenregel (oberwelt/Deckwahl.tsx: `mitKarten`, `groesse`)
+ * und ob der Hinweis auf Gold im Clubkampf schon etwas sagt (`clubkampfBekannt`, mit der Rolle
+ * des Gegners dieser Partie).
+ * Beispiel: Regel „hoechstensDrei“, Begegnung mit Karten → { mitKarten: true, groesse: 3, … };
+ * „ohneKarten“ → { mitKarten: false, groesse: 0, … }.
  */
 export function deckwahlregel(
-  stand: Pick<Abenteuerstand, "handlung">,
+  stand: Pick<Abenteuerstand, "handlung"> & Partial<Pick<Abenteuerstand, "clubs">>,
   begegnungErlaubt: boolean,
-): { readonly mitKarten: boolean; readonly groesse: number } {
-  return { mitKarten: kartenErlaubtIm(stand, begegnungErlaubt), groesse: deckgrenzeDes(stand) };
+  rolle?: Gegnerrolle,
+): { readonly mitKarten: boolean; readonly groesse: number; readonly clubkampfBekannt: boolean } {
+  return {
+    mitKarten: kartenErlaubtIm(stand, begegnungErlaubt),
+    groesse: deckgrenzeDes(stand),
+    clubkampfBekannt: clubkampfBekannt(stand, rolle),
+  };
 }

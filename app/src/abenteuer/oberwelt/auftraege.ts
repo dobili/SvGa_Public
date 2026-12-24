@@ -20,7 +20,8 @@ import { motivanzahl, schwierigkeitAus, schwierigkeitDesVersuchs } from "../rege
 import { freieRevanche } from "../regeln/freiestart";
 import { staerkeDesHerausforderers } from "../regeln/herausforderer";
 import { gegnerVon } from "../../engine/gegner";
-import { gerechneteStaerke } from "../regeln/gegnerstaerke";
+import { gerechneteStaerke, WERTUNG_OHNE, zielElo } from "../regeln/gegnerstaerke";
+import { niederlagenserie, pflichtausgaenge, pflichtnachlass } from "../regeln/pflichtnachlass";
 import { aufschlagImDurchlauf } from "../regeln/durchlauf";
 import { eingewoehnungsabschlag } from "../regeln/varianteneingewoehnung";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
@@ -138,6 +139,19 @@ export function startstellungDer(b: Begegnungsdaten): Begegnungsdaten["startstel
   return b.startstellung;
 }
 
+/** Nachlass in Elo nach vielen Niederlagen in einer Pflichtpartie (R9a), sonst 0. */
+function nachlassFuer(
+  begegnung: string,
+  daten: Spieldaten,
+  stand: Abenteuerstand,
+  ziel: number,
+): number {
+  const geschafft = pflichtausgaenge(begegnung, daten.quests);
+  if (!geschafft) return 0;
+  const serie = niederlagenserie(begegnung, stand.protokoll, geschafft);
+  return pflichtnachlass(serie, ziel, stand.wertung ?? stand.eingangswertung ?? WERTUNG_OHNE);
+}
+
 /** Baut den Partieauftrag einer Begegnung; null, wenn die Spieldaten sie nicht kennen. */
 export function auftragFuer(
   begegnung: string,
@@ -159,14 +173,17 @@ export function auftragFuer(
     stand.protokoll,
     (k) => daten.begegnungen.find((x) => x.kennung === k)?.variante,
   );
+  const wertung = { aktuell: stand.wertung, eingang: stand.eingangswertung };
+  const aufschlag = postGameAufschlag(stand) + eingewoehnung;
+  const nachlass = nachlassFuer(
+    b.kennung,
+    daten,
+    stand,
+    zielElo(profil.staerke, wertung) + aufschlag,
+  );
   const staerke = bot
     ? staerkeDesHerausforderers(bot)
-    : gerechneteStaerke(
-        profil,
-        zustand,
-        { aktuell: stand.wertung, eingang: stand.eingangswertung },
-        postGameAufschlag(stand) + eingewoehnung,
-      );
+    : gerechneteStaerke(profil, zustand, wertung, aufschlag - nachlass);
   // Nach dem ersten Sieg gegen einen Straßengegner eine ganze Partie aus der Grundstellung
   // (regeln/freiestart.ts, Wunsch des Autors 25.11.2026).
   const frei = freieRevanche(b, profil.rolle, stand.dialogvariablen);

@@ -76,6 +76,7 @@ VAR novaNachPartieGesehen = false
 VAR pauseNachRunde2Gesehen = false
 VAR vorrundePartieLaeuft = false
 VAR vorrundeNiederlagen = 0
+VAR halbfinaleNiederlagen = 0
 VAR nachspielregelGesagt = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
@@ -426,6 +427,8 @@ Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleite
     Ihr spielt noch einmal. #sprecher:turnierleiterin #stimmung:neutral
 - ausgangCapitalArenaHalbfinale == "niederlage":
     Verloren. Aber das Turnier erlaubt eine Wiederholungspartie. #sprecher:turnierleiterin #stimmung:nachdenklich
+    // Nach der vierten Niederlage spielt Kade schwächer (R9a, regeln/pflichtnachlass.ts); ohne Gerät passt das zur Geschichte.
+    {halbfinaleNiederlagen >= 4:Kade setzt sich und sieht lange auf das Brett, als müsste er es erst wieder lernen. #sprecher:erzaehler}
     Noch einmal gegen Kade? #sprecher:turnierleiterin #stimmung:nachdenklich
 - not halbfinaleVorherGesehen:
     -> halbfinale_vorher
@@ -876,7 +879,9 @@ Am Fanshop gibt es Schals und Anstecker der Meisterschaft. #sprecher:erzaehler
 - "sieg": Halbfinale gewonnen. Das Finale spielst du auf der Bühne. #sprecher:turnierleiterin #stimmung:laechelt
 {rivale} wartet oben auf der Bühne. #sprecher:turnierleiterin #stimmung:laechelt
 - "remis": Halbfinale remis. Für das Finale reicht das nicht. #sprecher:turnierleiterin #stimmung:neutral
-- else: Das Halbfinale ist verloren. #sprecher:turnierleiterin #stimmung:neutral
+- else:
+    ~ halbfinaleNiederlagen = halbfinaleNiederlagen + 1
+    Das Halbfinale ist verloren. #sprecher:turnierleiterin #stimmung:neutral
 }
 -> turnierleiterin
 

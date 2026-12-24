@@ -511,7 +511,7 @@ Am Geländer zum Fluss steht eine kleine Tafel unter einem Holzdach, darauf eine
     -> END
 }
 ~ limonadenglasGesehen = true
-Auf dem Geländer stehen Limonadengläser in einer Reihe, jedes mit einem Zettel: „Slick gegen Ray“, „Tamsin gegen Slick“, „Slick gegen alle“. #sprecher:erzaehler
+Auf einem Tischchen am Geländer steht ein Glas Limonade, daran kleben drei Zettel: „Slick gegen Ray“, „Tamsin gegen Slick“, „Slick gegen alle“. #sprecher:erzaehler
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Ray, sonst wie bisher.

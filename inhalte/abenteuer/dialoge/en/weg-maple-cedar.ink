@@ -324,8 +324,8 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
 // der Finch-Jagd und ein Problemheft.
 === ereignis_flohmarkt ===
 {nadelMapleFalls < 1:
-    The RV “Gambit” is parked in the driveway, the door shut. Blankets lie over the crates on the tables. #sprecher:erzaehler
-    The sign says: “Flea market on the weekend.” #sprecher:erzaehler
+    The RV “Gambit” is parked in the driveway, the door shut. #sprecher:erzaehler
+    A note is wedged behind the windshield: “Flea market on the weekend.” #sprecher:erzaehler
     -> END
 }
 {flohmarktKarteErhalten: -> flohmarkt_spaeter}

@@ -270,7 +270,7 @@ Noch eine Runde? Die Bretter stehen noch, und der Kaffee ist frisch. #sprecher:h
 {pachtFertig: -> END}
 ~ pachtFertig = true
 Nach dem letzten Brett klatscht das ganze Diner. Hector schüttet die Dose auf die Theke und zählt, zweimal. #sprecher:erzaehler #schwenk:hector
-{schachabendPunkte >= 4:Du hast fast alle geschlagen, und keiner ist gegangen. Die meisten haben noch was bestellt.|Drei Siege. Genau wie ausgerechnet.} #sprecher:hector #stimmung:froh
+{schachabendPunkte >= 5:Alle fünf geschlagen, und keiner ist gegangen. Die meisten haben noch was bestellt.|{schachabendPunkte >= 4:Kaum einer kam gegen dich an, und keiner ist gegangen. Die meisten haben noch was bestellt.|Es hat gereicht. Genau wie ausgerechnet.}} #sprecher:hector #stimmung:froh
 Mit dem, was heute bestellt wurde, zahl ich die Pacht für ein Jahr im Voraus. Knapp. Aber es reicht. #sprecher:hector #stimmung:froh
 Und der Eigentümer hat angerufen. Er hat von dem Abend gehört. Er verkauft nicht, solange hier jemand Schach spielt. #sprecher:hector #stimmung:laechelt
 Hector nimmt das Bild mit der Pflanze von der Wand und hängt einen zweiten Rahmen hin. Darin ein Tischset, auf dem ein Pfeil eingezeichnet ist. #sprecher:erzaehler

@@ -450,7 +450,7 @@ At seven. Lily is waiting outside by her chalk board. #sprecher:mutter #stimmung
     It's dark outside. Upstairs in your room the board is waiting. #sprecher:erzaehler
     -> END
 - ersteLektionBesprochen:
-    Downstairs Mom is waiting with the pizza. The town isn't going anywhere. #sprecher:erzaehler
+    It's almost time for pizza. The town isn't going anywhere. #sprecher:erzaehler
     -> END
 }
 {brettBeruehrt:

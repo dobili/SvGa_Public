@@ -98,7 +98,8 @@ Ein Kellner mit weißer Schürze balanciert ein Tablett mit Tassen zwischen den 
 
 === zeitungsleser ===
 {londonSchlussGesehen:
-    Der Herr senkt die Zeitung zum ersten Mal. Verloren hat der andere, und der lacht. #sprecher:zeitungsleser #stimmung:bitter
+    Der Herr senkt die Zeitung zum ersten Mal. #sprecher:erzaehler
+    Verloren hat der andere, und der lacht. #sprecher:zeitungsleser #stimmung:bitter
     -> END
 }
 Ein älterer Herr hält eine Zeitung so groß wie ein Tischtuch und sieht nicht auf. #sprecher:erzaehler

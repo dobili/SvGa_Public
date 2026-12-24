@@ -268,7 +268,7 @@ The Gulf Star only sails back once the flood relief containers are ashore in Por
 // Die Gulf Star bringt erst die Hochwasserhilfe (Container auf dem Achterdeck) nach Port Delacroix;
 // wer an Bord bleibt, fährt mit der nächsten Fahrt zurück (Zeitsprung, dann reise).
 === zurueck_fahrt ===
-Turn around? I've got flood relief on board. The containers on the aft deck are waiting in Port Delacroix for every sandbag. #sprecher:kapitaen #stimmung:nachdenklich
+Turn around? I've got flood relief on the aft deck. In Port Delacroix they're waiting for every sandbag. #sprecher:kapitaen #stimmung:nachdenklich
 First we dock at the levee. Whoever stays aboard rides back with me as soon as we've unloaded. #sprecher:kapitaen #stimmung:laechelt
 + [Stay aboard and ride back]
     -> rueckfahrt

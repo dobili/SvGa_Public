@@ -561,14 +561,14 @@ Wir streiten nicht mehr. Es ist furchtbar. #sprecher:ivy #stimmung:bitter
 === clubkampf_bauer ===
 {clubkampfBauerGesehen: -> END}
 ~ clubkampfBauerGesehen = true
-Ein Bauer steht vor ihrem König. Niemand passt auf ihn auf. #sprecher:erzaehler #musik:aus
-Du zählst zweimal: kein Verteidiger. #sprecher:erzaehler
+Da steht ein Bauer, den du nehmen könntest. Er sieht aus wie geschenkt. #sprecher:erzaehler #musik:aus
+Deine Hand ist schon unterwegs. #sprecher:erzaehler
 Was glaubst du denn, warum er dort steht? #sprecher:okafor #stimmung:nachdenklich #pause:2
 * [Die Hand zurückziehen]
     ~ clubkampfBauerAbgelehnt = true
     Du siehst noch einmal hin. Nicht auf den Bauern. #sprecher:erzaehler
-    Auf deinen König, hinter seinen drei Bauern. #sprecher:erzaehler
-    Grundreihe. Der König, der keine Luft kriegt. #sprecher:erzaehler
+    Auf deinen König. Was passiert mit ihm, wenn du den Bauern nimmst? #sprecher:erzaehler
+    Matt. Du siehst es gerade noch rechtzeitig. #sprecher:erzaehler
     Geduld. Wo hast du die her? #sprecher:okafor #stimmung:froh #musik:karte
 * [Den Bauern trotzdem nehmen wollen]
     Nun denn. #sprecher:okafor #stimmung:nachdenklich #musik:karte

@@ -98,10 +98,10 @@ VAR tageszeit = "tag"
 // Kapitel 18: Slick redet schnell und verstummt bei Mr. Odum (Stille S29: die Trompete setzt aus).
 ~ slickGetroffen = true
 Stone tables with boards set into them, worn smooth by a great many hands. #sprecher:erzaehler
-{angesprochen:In the middle of the pavilion stands a guy with a courier bag, talking without taking a breath.|A guy with a courier bag comes over, already talking before he gets there:} #sprecher:erzaehler #schwenk:slick
+{angesprochen:A guy with a courier bag comes over, already talking before he gets there:|In the middle of the pavilion stands a guy with a courier bag, talking without taking a breath.} #sprecher:erzaehler #schwenk:slick
 Two attacks, one move. That's called a fork, and I eat with it. #sprecher:slick #stimmung:froh #brett:bauerngabel.1
 Shame about your rook. #sprecher:slick #stimmung:froh
-{angesprochen:Then he really looks at you.|He grins at you.} #sprecher:erzaehler
+{angesprochen:He grins at you.|Then he really looks at you.} #sprecher:erzaehler
 Customers! #sprecher:slick #stimmung:lacht
 Slick. Marcus, really, but nobody calls me that. #sprecher:slick #stimmung:laechelt
 Not even my mother. #sprecher:slick #stimmung:laechelt

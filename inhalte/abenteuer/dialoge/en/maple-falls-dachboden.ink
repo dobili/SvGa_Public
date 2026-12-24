@@ -334,7 +334,8 @@ Black is to move and can go nowhere. No check, no move: that is a draw. Annoying
 === regel_rochade ===
 Castling. Once in the game, king and rook may move together. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade
 The king steps two squares to the side, and the rook comes to stand right beside him on the other side. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade.1
-Only if neither has moved yet, nothing stands in between and the king does not pass through check. To the other side it is called long castling. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
+That only works if neither has moved yet and nothing stands in between. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
+And the king may not be in check, nor step onto an attacked square on his way. To the other side it is called long castling. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
 ->->
 
 === regel_en_passant ===
@@ -681,7 +682,7 @@ You explained it to him, not I. How did you put it? #sprecher:ambrose #stimmung:
 * [“The queen walks alone across an empty square.”]
     And everyone can point at her. While the others calmly set up their people. #sprecher:ambrose #stimmung:laechelt
 * [“I told him how it went for me.”]
-    Two weeks ago you didn't know it yourself. That's why he listened to you. #sprecher:ambrose #stimmung:laechelt
+    A few days ago you didn't know it yourself. That's why he listened to you. #sprecher:ambrose #stimmung:laechelt
 - He's silent for a moment. Then he sounds almost embarrassed. #sprecher:erzaehler
 That was good. Better than I would have explained it. #sprecher:ambrose #stimmung:lacht
 I'd have told him about Morphy, and he'd have fallen asleep. #sprecher:ambrose #stimmung:lacht

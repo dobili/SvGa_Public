@@ -495,7 +495,7 @@ Not yet. Please. #sprecher:nova #stimmung:ernst
 === theo_unterwegs ===
 {
 - tageszeit == "morgen":
-    Theo stands outside on the campus, counting the pigeons. Twice. #sprecher:erzaehler
+    Theo stands outside on the campus, counting the delivery robots. Twice. #sprecher:erzaehler
     Twelve. Both times. Now the day can start. #sprecher:theo #stimmung:nachdenklich
 - tageszeit == "tag":
     Theo stands outside the bakery in the old town, a pretzel in his hand, counting the salt grains. #sprecher:erzaehler

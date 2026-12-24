@@ -335,7 +335,8 @@ Schwarz ist am Zug und kann nirgendwohin. Kein Schach, kein Zug: Das ist ein Une
 === regel_rochade ===
 Die Rochade. Einmal in der Partie dürfen König und Turm zusammen ziehen. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade
 Der König geht zwei Felder zur Seite, und der Turm stellt sich auf der anderen Seite direkt neben ihn. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade.1
-Das geht nur, wenn beide noch nicht gezogen haben, nichts dazwischen steht und der König nicht durch ein Schach muss. Zur anderen Seite heißt sie lange Rochade. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
+Das geht nur, wenn beide noch nicht gezogen haben und nichts dazwischen steht. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
+Und der König darf nicht im Schach stehen und auf seinem Weg kein angegriffenes Feld betreten. Zur anderen Seite heißt sie lange Rochade. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
 ->->
 
 === regel_en_passant ===
@@ -684,7 +685,7 @@ Du hast es ihm erklärt, nicht ich. Wie hast du es gesagt? #sprecher:ambrose #st
 * [„Die Dame läuft allein über einen leeren Platz.“]
     Und jeder kann auf sie zeigen. Während die anderen in Ruhe ihre Leute aufstellen. #sprecher:ambrose #stimmung:laechelt
 * [„Ich hab erzählt, wie es mir ging.“]
-    Vor zwei Wochen wusstest du es selbst nicht. Deshalb hat er dir zugehört. #sprecher:ambrose #stimmung:laechelt
+    Vor ein paar Tagen wusstest du es selbst nicht. Deshalb hat er dir zugehört. #sprecher:ambrose #stimmung:laechelt
 - Er schweigt einen Moment. Dann klingt er beinahe verlegen. #sprecher:erzaehler
 Das war gut. Besser, als ich es erklärt hätte. #sprecher:ambrose #stimmung:lacht
 Ich hätte ihm von Morphy erzählt, und er wäre eingeschlafen. #sprecher:ambrose #stimmung:lacht

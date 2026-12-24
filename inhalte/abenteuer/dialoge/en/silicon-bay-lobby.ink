@@ -1,3 +1,4 @@
+VAR ausgangSiliconBayDash = ""
 // Ort: Lobby des Konzerns in Silicon Bay (Akt 3). Figuren: Victor, der Empfangsroboter.
 //
 // Szenen der Story-Bibel (Abschnitt 20): 56 Die Spielberichte (Quest siliconBay.spielberichte,
@@ -101,7 +102,7 @@ Take a look at them. #sprecher:victor #stimmung:nachdenklich
 // falsch“ aus der Story-Bibel (Abschnitt 18.1) steht am Schluss.
 ~ victorFalschGesagt = true
 // Erst ein Satz, dann das Bild (S2, 23.12.2026): Wer jemanden anspricht, soll nicht ohne Antwort einen Tag verlieren.
-I can't stop thinking about Nova's games. Take another look at them. Tomorrow morning at the fountain, okay? #sprecher:victor #stimmung:nachdenklich
+I can't stop thinking about Nova's games. Take another look at them. The morning after next, at the fountain, okay? #sprecher:victor #stimmung:nachdenklich
 In the morning Dash picks you up: you have to see the glass bridge in fog. Below you only white, the piers sticking out. #sprecher:erzaehler #szenenbild:brueckeGlasbrueckeNebel #uhr:10
 In the late afternoon the fog lifts. Dash points at the academy and tells you who trains there and for how long. #sprecher:erzaehler #szenenbild:brueckeGlasbrueckeAbend #uhr:17
 {tabletNachtGesehen:That evening, in the hotel room. You sit on the carpet until midnight, Juno on the phone.|That evening, in the hotel room. Juno and you sit on the carpet until midnight.} #sprecher:erzaehler #uhr:abend #szenenbild:hotelzimmerAbend
@@ -125,7 +126,7 @@ The raw data is in the server room. Theo knows the way, ask him. #sprecher:victo
 -> END
 
 === victor_alltag ===
-{~My father asked if you're any good, and I said “yes.” He didn't ask anything else.|I watched you play at Dash's: you laugh while you play. I never measured that.|Look out for Nova. I don't think she has a choice.} #sprecher:victor #stimmung:laechelt
+{~My father asked if you're any good, and I said “yes.” He didn't ask anything else.|{ausgangSiliconBayDash != "":I watched you play Dash|I've watched you play}: you laugh while you play. I never measured that.|Look out for Nova. I don't think she has a choice.} #sprecher:victor #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Empfangsroboter

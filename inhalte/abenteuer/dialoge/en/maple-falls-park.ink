@@ -115,8 +115,7 @@ My board! And you solved the puzzles? #sprecher:abernathy #stimmung:froh
 Wonderful. #sprecher:abernathy #stimmung:froh
 He thanks you three times, each time for something different. #sprecher:erzaehler
 The position on the board comes from a letter. It was lying open on Margaret's kitchen table when we cleared out the house. #sprecher:abernathy #stimmung:nachdenklich
-Nothing but chess moves, line after line. Signed: A. #sprecher:abernathy #stimmung:nachdenklich
-W. #sprecher:abernathy #stimmung:nachdenklich
+Nothing but chess moves, line after line. Signed: A. W. #sprecher:abernathy #stimmung:nachdenklich
 // Plausibilität Akt 1 (11.12.2026): warum er die Abschrift einem fremden Kind schenkt.
 You live in Margaret's house now, don't you? Then this belongs with you more than with me. #sprecher:abernathy #stimmung:nachdenklich
 You don't just throw something like that away. I copied it out – keep the copy. #sprecher:abernathy #stimmung:laechelt
@@ -276,7 +275,7 @@ A draw! That doesn't count – another one? #sprecher:skaterJo #stimmung:laechel
 
 === jo_koenigsrennen_regel ===
 ~ varianteKoenigsrennenGelernt = true
-Racing Kings. All the pieces start at the bottom on the first two ranks, the kings right in the middle. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
+Racing Kings. All the pieces start at the bottom on the first two ranks, the kings on the outside edges. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
 Whoever gets their king to the last rank first wins. Giving check isn't allowed. #sprecher:skaterJo #stimmung:laechelt
 ->->
 
@@ -345,7 +344,7 @@ You hand Jo the cold lemon soda. She drinks half the bottle in one go and leans 
     I always attack. I don't like moving backward – that's just how it is. #sprecher:skaterJo #stimmung:laechelt #pause
     Not on the board either. #sprecher:skaterJo #stimmung:laechelt
 - else:
-    Thanks. You already beat me, so I won't give away much more. #sprecher:skaterJo #stimmung:laechelt
+    Thanks. {siegeMapleFallsSkaterJo >= 1:You already beat me|You already held me to a draw}, so I won't give away much more. #sprecher:skaterJo #stimmung:laechelt
     Just this much: I don't like moving backward. Rematch when the lemonade's gone. #sprecher:skaterJo #stimmung:laechelt
 }
 {not abschiedGesehen:

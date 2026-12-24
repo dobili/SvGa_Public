@@ -464,7 +464,7 @@ Um sieben. Lily wartet draußen an ihrem Kreidebrett. #sprecher:mutter #stimmung
     Draußen ist es dunkel. Oben in deinem Zimmer wartet das Brett. #sprecher:erzaehler
     -> END
 - ersteLektionBesprochen:
-    Unten wartet Mama mit der Pizza. Die Stadt läuft nicht weg. #sprecher:erzaehler
+    Gleich gibt es Pizza. Die Stadt läuft nicht weg. #sprecher:erzaehler
     -> END
 }
 {brettBeruehrt:

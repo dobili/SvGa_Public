@@ -86,7 +86,7 @@ VAR amplatz = true
 // Kauf klappern keine Figuren mehr an den langen Tischen. Das Bild vom Glas bleibt dem ersten Treffen.
 {
 - kaufGesehen:
-    Über der Schachecke, wo die Pokale standen, hängt das weiße Logo. An der Tür steht noch ein offener Karton. Er ist leer. #sprecher:erzaehler
+    Über der Schachecke, wo die Pokale standen, hängt das weiße Logo. An der Tür stapeln sich Kartons. #sprecher:erzaehler
 // Lektorat 19.11.2026: Vor dem ersten Treffen fällt sein Name nicht, und am Morgen nach der Feier
 // baut er nicht behutsam auf, er hält sich am Kaffee fest.
 - not bigJoeGetroffen or (feierGesehen and not morgenNachFeier):
@@ -180,7 +180,7 @@ Aber wer schon mal hier ist, spielt. Das ist dann unser Turnier. #sprecher:bigJo
 
 // Gutachten L1.3: Der Clubkampf kommt erst nach Mamas Partie (Roman, Kapitel 27 vor 28).
 === big_joe_wartet ===
-{~Hank und Priya hast du geschafft, mich noch nicht. Aber nicht heute, Kumpel.|Das Stahlbrett wartet. Ich weiß nur noch nicht, worauf.|Am Tisch am Fenster ist ein Platz frei. Den stell ich keinem hin.} #sprecher:bigJoe #stimmung:laechelt
+{~Hank und Priya hast du geschafft, mich noch nicht. Aber nicht heute, Kumpel.|Das Stahlbrett wartet. Ich weiß nur noch nicht, worauf.|Am Tisch am Fenster ist ein Platz frei. Da setz ich keinen hin.} #sprecher:bigJoe #stimmung:laechelt
 -> END
 
 === big_joe_clubkampf ===
@@ -464,7 +464,7 @@ Schmieröl ist im Schrank. #sprecher:bigJoe #stimmung:lacht
 // schon keine Dame mehr). Deshalb erzählt er das Bild von 2001, nicht das Brett.
 Mama spielt jetzt schneller, schön und entschlossen, wie früher. #sprecher:erzaehler
 Dann schiebt sich ein Bild vor das Brett, das Finale von 2001. Ihre Dame, weit vorn. #sprecher:erzaehler #musik:aus #bild:schraege
-Dahinter, auf derselben Schräge, das Feld, auf das ihr Turm wollte. Und Joes Läufer, in der Ecke. #sprecher:erzaehler
+Dahinter, auf derselben Schräge, das Feld, auf das ihr Turm wollte. Und der Läufer ihres Gegners, in der Ecke. #sprecher:erzaehler
 Dir wird kalt. Es ist nicht diese Partie. Aber Mama sieht aufs Brett, als wäre sie es. #sprecher:erzaehler #pause:2
 * [„Ambrose.“]
 - Ich sehe es. #sprecher:ambrose #stimmung:ueberrascht
@@ -673,7 +673,7 @@ Der König ist eine ganz normale Figur. Schach gibt es nicht, und er darf auch g
 
 === priya_raeuberschach_erstmals ===
 -> priya_raeuberschach_regel ->
-Im Ferienlager in Pinewood hat Ezra, der Betreuer, damit jeden Abend gewonnen. Er hat seine Dame im ersten Zug verschenkt, mit Absicht. #sprecher:priya #stimmung:lacht
+Im Ferienlager in Pinewood hat Ezra, der Betreuer, damit jeden Abend gewonnen. Er hat seine Dame schon im zweiten Zug verschenkt, mit Absicht. #sprecher:priya #stimmung:lacht
 {not abschiedGesehen:
     Verlieren, um zu gewinnen. Eine seltsame Statik. #sprecher:ambrose #stimmung:nachdenklich
 }

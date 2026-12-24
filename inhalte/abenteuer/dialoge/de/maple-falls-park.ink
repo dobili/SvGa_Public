@@ -116,8 +116,7 @@ Mein Brett! Und du hast die Aufgaben gelöst? #sprecher:abernathy #stimmung:froh
 Wunderbar. #sprecher:abernathy #stimmung:froh
 Er bedankt sich dreimal, jedes Mal für etwas anderes. #sprecher:erzaehler
 Die Stellung auf dem Brett stammt aus einem Brief. Er lag offen auf Margarets Küchentisch, als wir ausgeräumt haben. #sprecher:abernathy #stimmung:nachdenklich
-Nichts als Schachzüge, Zeile um Zeile. Unterschrift: A. #sprecher:abernathy #stimmung:nachdenklich
-W. #sprecher:abernathy #stimmung:nachdenklich
+Nichts als Schachzüge, Zeile um Zeile. Unterschrift: A. W. #sprecher:abernathy #stimmung:nachdenklich
 // Plausibilität Akt 1 (11.12.2026): warum er die Abschrift einem fremden Kind schenkt.
 Du wohnst doch jetzt in Margarets Haus? Dann gehört das eher zu dir als zu mir. #sprecher:abernathy #stimmung:nachdenklich
 So etwas wirft man doch nicht einfach weg. Ich habe es abgeschrieben – behalt die Abschrift. #sprecher:abernathy #stimmung:laechelt
@@ -280,7 +279,7 @@ Unentschieden! Das zählt nicht – noch eine? #sprecher:skaterJo #stimmung:laec
 
 === jo_koenigsrennen_regel ===
 ~ varianteKoenigsrennenGelernt = true
-Königsrennen. Alle Figuren stehen unten auf den ersten zwei Reihen, die Könige mittendrin. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
+Königsrennen. Alle Figuren stehen unten auf den ersten zwei Reihen, die Könige ganz außen. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
 Wer seinen König zuerst auf die letzte Reihe bringt, gewinnt. Schach geben ist verboten. #sprecher:skaterJo #stimmung:laechelt
 ->->
 
@@ -349,7 +348,7 @@ Du reichst Jo die kalte Zitronenlimo. Sie trinkt die halbe Flasche in einem Zug 
     Ich greif immer an. Rückwärts zieh ich nicht gern – ist so. #sprecher:skaterJo #stimmung:laechelt #pause
     Auf dem Board auch nicht. #sprecher:skaterJo #stimmung:laechelt
 - else:
-    Danke. Du hast mich ja schon geschlagen, also verrat ich nicht mehr viel. #sprecher:skaterJo #stimmung:laechelt
+    Danke. {siegeMapleFallsSkaterJo >= 1:Du hast mich ja schon geschlagen|Du hast ja schon remis gehalten}, also verrat ich nicht mehr viel. #sprecher:skaterJo #stimmung:laechelt
     Nur so viel: Rückwärts zieh ich nicht gern. Revanche, wenn die Limo leer ist. #sprecher:skaterJo #stimmung:laechelt
 }
 {not abschiedGesehen:

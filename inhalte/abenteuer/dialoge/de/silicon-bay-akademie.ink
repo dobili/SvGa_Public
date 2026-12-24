@@ -500,7 +500,7 @@ Noch nicht. Bitte. #sprecher:nova #stimmung:ernst
 === theo_unterwegs ===
 {
 - tageszeit == "morgen":
-    Theo steht draußen auf dem Campus und zählt die Tauben. Zweimal. #sprecher:erzaehler
+    Theo steht draußen auf dem Campus und zählt die Lieferroboter. Zweimal. #sprecher:erzaehler
     Zwölf. Beide Male. Dann kann der Tag anfangen. #sprecher:theo #stimmung:nachdenklich
 - tageszeit == "tag":
     Theo steht vor der Bäckerei in der Altstadt, eine Brezel in der Hand, und zählt die Salzkörner. #sprecher:erzaehler

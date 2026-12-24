@@ -1150,7 +1150,7 @@ Der Kutscher sitzt vorn links hinter Glas. Dann friert er wenigstens nicht. #spr
 
 === blick_mapleFalls_aussen_lastwagen ===
 {ambroseFehlt(): -> END}
-Hier stand der Wagen, mit dem ihr gekommen seid. Zehn Räder habe ich gezählt, und dann aufgehört. Zu meiner Zeit hatte ein reicher Mann vier, und zwei davon quietschten. #sprecher:ambrose #stimmung:ueberrascht
+Hier stand also der Wagen, mit dem ihr gekommen seid. Zehn Räder soll er gehabt haben, sagst du? Zu meiner Zeit hatte ein reicher Mann vier, und zwei davon quietschten. #sprecher:ambrose #stimmung:ueberrascht
 * [Darin waren alle unsere Sachen. #gedanke]
     Ein ganzes Leben auf zehn Rädern. Und nichts ist zerbrochen? Dann achte ich den Kutscher. #sprecher:ambrose #stimmung:laechelt
 * [Das war noch ein kleiner. #gedanke]

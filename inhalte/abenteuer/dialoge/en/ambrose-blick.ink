@@ -1148,7 +1148,7 @@ The coachman sits up front on the left behind glass. At least he doesn't freeze.
 
 === blick_mapleFalls_aussen_lastwagen ===
 {ambroseFehlt(): -> END}
-This is where the wagon stood that you came with. I counted ten wheels and then stopped. In my day a rich man had four, and two of them squeaked. #sprecher:ambrose #stimmung:ueberrascht
+So this is where the wagon stood that brought you here. Ten wheels, you say? In my day a rich man had four, and two of them squeaked. #sprecher:ambrose #stimmung:ueberrascht
 * [All our things were in it. #gedanke]
     A whole life on ten wheels. And nothing broke? Then I respect the driver. #sprecher:ambrose #stimmung:laechelt
 * [That was a small one. #gedanke]

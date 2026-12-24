@@ -85,7 +85,7 @@ VAR amplatz = true
 // Kauf klappern keine Figuren mehr an den langen Tischen. Das Bild vom Glas bleibt dem ersten Treffen.
 {
 - kaufGesehen:
-    Above the chess corner, where the trophies used to stand, hangs the white logo. One last open box still stands by the door. It's empty. #sprecher:erzaehler
+    Above the chess corner, where the trophies used to stand, hangs the white logo. Boxes are stacked by the door. #sprecher:erzaehler
 // Lektorat 19.11.2026: Vor dem ersten Treffen fällt sein Name nicht, und am Morgen nach der Feier
 // baut er nicht behutsam auf, er hält sich am Kaffee fest.
 - not bigJoeGetroffen or (feierGesehen and not morgenNachFeier):
@@ -457,7 +457,7 @@ There's oil in the cupboard. #sprecher:bigJoe #stimmung:lacht
 // schon keine Dame mehr). Deshalb erzählt er das Bild von 2001, nicht das Brett.
 Mom plays faster now, beautiful and determined, the way she used to. #sprecher:erzaehler
 Then a picture slides in front of the board, the final of 2001. Her queen, far forward. #sprecher:erzaehler #musik:aus #bild:schraege
-Behind it, on the same diagonal, the square her rook wanted. And Joe's bishop, in the corner. #sprecher:erzaehler
+Behind it, on the same diagonal, the square her rook wanted. And her opponent's bishop, in the corner. #sprecher:erzaehler
 You go cold. It isn't this game. But Mom looks at the board as if it were. #sprecher:erzaehler #pause:2
 * [“Ambrose.”]
 - I see it. #sprecher:ambrose #stimmung:ueberrascht
@@ -666,7 +666,7 @@ The king is just an ordinary piece. There's no check, and it can be captured too
 
 === priya_raeuberschach_erstmals ===
 -> priya_raeuberschach_regel ->
-At summer camp in Pinewood, Ezra, the counselor, won with it every evening. He gave away his queen on the first move, on purpose. #sprecher:priya #stimmung:lacht
+At summer camp in Pinewood, Ezra, the counselor, won with it every evening. He gave away his queen on the second move, on purpose. #sprecher:priya #stimmung:lacht
 {not abschiedGesehen:
     Losing in order to win. A strange kind of statics. #sprecher:ambrose #stimmung:nachdenklich
 }

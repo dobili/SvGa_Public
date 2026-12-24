@@ -268,7 +268,7 @@ Zurück fährt die Gulf Star erst, wenn die Container mit der Hochwasserhilfe in
 // Die Gulf Star bringt erst die Hochwasserhilfe (Container auf dem Achterdeck) nach Port Delacroix;
 // wer an Bord bleibt, fährt mit der nächsten Fahrt zurück (Zeitsprung, dann reise).
 === zurueck_fahrt ===
-Umdrehen? Ich habe Hochwasserhilfe an Bord. Die Container auf dem Achterdeck warten in Port Delacroix auf jeden Sandsack. #sprecher:kapitaen #stimmung:nachdenklich
+Umdrehen? Ich habe Hochwasserhilfe auf dem Achterdeck. In Port Delacroix warten sie auf jeden Sandsack. #sprecher:kapitaen #stimmung:nachdenklich
 Erst legen wir am Deich an. Wer an Bord bleibt, fährt mit mir zurück, sobald entladen ist. #sprecher:kapitaen #stimmung:laechelt
 + [An Bord bleiben und mit zurückfahren]
     -> rueckfahrt

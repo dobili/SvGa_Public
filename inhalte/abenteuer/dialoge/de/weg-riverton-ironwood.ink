@@ -314,11 +314,11 @@ Er tippt mit der Kreide ans Glas: „Kahn?“ #sprecher:erzaehler
 {ausgangWegRivertonIronwoodFensterpartie == "" or ausgangWegRivertonIronwoodFensterpartie == "abgebrochen": -> waerterhaus_fenster}
 {
 - ausgangWegRivertonIronwoodFensterpartie == "sieg":
-    Nach zwölf Zügen fällt der Bauer auf c5. Eli starrt eine Weile auf die Lücke. Dann schreibt er: „Opa hat das nie geschafft.“ #sprecher:erzaehler
+    Nach zwölf Zügen steht Weiß besser. Eli starrt eine Weile auf die Scheibe. Dann schreibt er: „Das hat kein Schiffer je geschafft.“ #sprecher:erzaehler
 - ausgangWegRivertonIronwoodFensterpartie == "remis":
-    Nach zwölf Zügen stehen die beiden Bauern noch, aber keiner kommt mehr vorwärts. Eli schreibt: „Remis. Wie immer.“ #sprecher:erzaehler
+    Nach zwölf Zügen steht keiner besser. Eli schreibt: „Remis. Wie immer.“ #sprecher:erzaehler
 - else:
-    Nach zwölf Zügen stehen die beiden Bauern fester als vorher. Eli schreibt: „Opa sagt, die halten.“ Darunter malt er einen Haken. #sprecher:erzaehler
+    Nach zwölf Zügen steht Schwarz besser. Eli schreibt: „Opa sagt, die Stellung hält.“ Darunter malt er einen Haken. #sprecher:erzaehler
 }
 -> waerterhaus_tuer
 

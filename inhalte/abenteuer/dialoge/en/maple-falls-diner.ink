@@ -269,7 +269,7 @@ One more round? The boards are still set up, and the coffee's fresh. #sprecher:h
 {pachtFertig: -> END}
 ~ pachtFertig = true
 After the last board the whole diner applauds. Hector empties the can onto the counter and counts, twice. #sprecher:erzaehler #schwenk:hector
-{schachabendPunkte >= 4:You beat almost everybody, and nobody left. Most of them ordered something else.|Three wins. Just like I figured.} #sprecher:hector #stimmung:froh
+{schachabendPunkte >= 5:You beat all five, and nobody left. Most of them ordered something else.|{schachabendPunkte >= 4:Hardly anybody stood a chance against you, and nobody left. Most of them ordered something else.|It was enough. Just like I figured.}} #sprecher:hector #stimmung:froh
 With what people ordered tonight, I can pay the lease a year in advance. Barely. But it's enough. #sprecher:hector #stimmung:froh
 And the owner called. He heard about tonight. He won't sell as long as somebody's playing chess in here. #sprecher:hector #stimmung:laechelt
 Hector takes the picture of the plant off the wall and hangs up a second frame. Inside it, a placemat with an arrow drawn on it. #sprecher:erzaehler

@@ -314,11 +314,11 @@ He taps the glass with his chalk: “Barge?” #sprecher:erzaehler
 {ausgangWegRivertonIronwoodFensterpartie == "" or ausgangWegRivertonIronwoodFensterpartie == "abgebrochen": -> waerterhaus_fenster}
 {
 - ausgangWegRivertonIronwoodFensterpartie == "sieg":
-    After twelve moves, the pawn on c5 falls. Eli stares at the gap for a while. Then he writes: “Grandpa never managed that.” #sprecher:erzaehler
+    After twelve moves, White is better. Eli stares at the glass for a while. Then he writes: “No skipper ever managed that.” #sprecher:erzaehler
 - ausgangWegRivertonIronwoodFensterpartie == "remis":
-    After twelve moves, both pawns are still standing, but nobody gets any further. Eli writes: “Draw. As always.” #sprecher:erzaehler
+    After twelve moves, neither side is better. Eli writes: “Draw. As always.” #sprecher:erzaehler
 - else:
-    After twelve moves, the two pawns stand firmer than before. Eli writes: “Grandpa says they hold.” He draws a check mark after it. #sprecher:erzaehler
+    After twelve moves, Black is better. Eli writes: “Grandpa says the position holds.” He draws a check mark after it. #sprecher:erzaehler
 }
 -> waerterhaus_tuer
 

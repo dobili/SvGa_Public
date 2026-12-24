@@ -1,3 +1,4 @@
+VAR wetter = ""
 // Ort: Mamas altes Zimmer im Reihenhaus von Oma Ruth, Elm Street, Ironwood (Akt 2).
 // Figur: Oma Ruth. Gegenstände: Medaille, Partieformular von 2001 (Auslöser partieformular2001).
 //
@@ -146,6 +147,6 @@ Move thirty-three is circled. Pressed so hard the paper is almost worn through. 
 // Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Nachmittags sitzt Oma Ruth auf einer Bank am
 // Platz in der Sonne. Ihr erster Besuch mit dem Foto hält sie mit fest_wenn zu Hause.
 === oma_ruth_unterwegs ===
-Grandma Ruth sits on a bench in the sun, knitting something grey. #sprecher:erzaehler
-An hour here every afternoon. The flat is small, the sun isn't. Come up later, there'll be cocoa. #sprecher:omaRuth #stimmung:laechelt
+Grandma Ruth sits {wetter == "schnee":all bundled up on a bench|on a bench in the sun}, knitting something gray. #sprecher:erzaehler
+An hour here every afternoon. It's cramped inside, not out here. Come by later, there'll be hot chocolate. #sprecher:omaRuth #stimmung:laechelt
 -> END

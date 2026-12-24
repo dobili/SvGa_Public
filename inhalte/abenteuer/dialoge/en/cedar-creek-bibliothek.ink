@@ -550,14 +550,14 @@ We don't fight anymore. It's terrible. #sprecher:ivy #stimmung:bitter
 === clubkampf_bauer ===
 {clubkampfBauerGesehen: -> END}
 ~ clubkampfBauerGesehen = true
-A pawn stands in front of her king. Nobody is guarding it. #sprecher:erzaehler #musik:aus
-You count twice: no defender. #sprecher:erzaehler
+There's a pawn you could take. It looks like a gift. #sprecher:erzaehler #musik:aus
+Your hand is already on its way. #sprecher:erzaehler
 And why do you suppose it's standing there? #sprecher:okafor #stimmung:nachdenklich #pause:2
 * [Pull your hand back]
     ~ clubkampfBauerAbgelehnt = true
     You look again. Not at the pawn. #sprecher:erzaehler
-    At your king, behind his three pawns. #sprecher:erzaehler
-    Back rank. The king who can't breathe. #sprecher:erzaehler
+    At your king. What happens to him if you take the pawn? #sprecher:erzaehler
+    Mate. You see it just in time. #sprecher:erzaehler
     Patience. Where did you get that from? #sprecher:okafor #stimmung:froh #musik:karte
 * [Want to take the pawn anyway]
     Well then. #sprecher:okafor #stimmung:nachdenklich #musik:karte

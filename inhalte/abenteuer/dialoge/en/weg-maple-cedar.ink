@@ -312,7 +312,7 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
     // Plausibilität Akt 1 (11.12.2026): Walt wusste von der Tafel, ohne dass es ihm jemand sagte.
     // Jetzt hängt sein Zettel auch hier, und er fragt.
     The gate stands ajar. A note on the post: “Whoever solved the board at the edge of town may help.” #sprecher:erzaehler
-    Behind it a man in a green cap waves. “About the note? Solved the board?” You nod. “Then come on in, gate shut.” #sprecher:erzaehler
+    Behind it a man in an orange cap waves. “About the note? Solved the board?” You nod. “Then come on in, gate shut.” #sprecher:erzaehler
     -> END
 - else:
     The gate is shut. A note on the post: “Cows got loose. Out looking. W. Miller.” #sprecher:erzaehler
@@ -574,7 +574,7 @@ The ferrymen played on the stone while they waited. With pebbles – light ones 
 * [“Are the fish biting today?”]
     He pulls in the line. The hook is empty. #sprecher:erzaehler
     They know when I'm coming. #sprecher:silas #stimmung:laechelt
-- I traveled for weeks on roads like that one up there. In a carriage that felt every rut. #sprecher:ambrose #stimmung:nachdenklich
+- I traveled for days on roads like that one up there. In a carriage that felt every rut. #sprecher:ambrose #stimmung:nachdenklich
 By the river, at least, you can think. #sprecher:ambrose #stimmung:nachdenklich
 * [“Where did you travel to?”]
     He doesn't answer right away. #sprecher:erzaehler #pause:2

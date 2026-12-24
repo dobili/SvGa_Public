@@ -99,10 +99,10 @@ VAR tageszeit = "tag"
 // Kapitel 18: Slick redet schnell und verstummt bei Mr. Odum (Stille S29: die Trompete setzt aus).
 ~ slickGetroffen = true
 Steintische mit eingelassenen Brettern, glatt gespielt von sehr vielen Händen. #sprecher:erzaehler
-{angesprochen:Mitten im Pavillon steht einer mit Kuriertasche und redet, ohne Luft zu holen.|Einer mit Kuriertasche kommt herüber und redet schon, bevor er da ist:} #sprecher:erzaehler #schwenk:slick
+{angesprochen:Einer mit Kuriertasche kommt herüber und redet schon, bevor er da ist:|Mitten im Pavillon steht einer mit Kuriertasche und redet, ohne Luft zu holen.} #sprecher:erzaehler #schwenk:slick
 Zwei Angriffe, ein Zug. Das nennt man Gabel, und ich esse damit. #sprecher:slick #stimmung:froh #brett:bauerngabel.1
 Schade um deinen Turm. #sprecher:slick #stimmung:froh
-{angesprochen:Dann sieht er euch richtig an.|Er grinst euch an.} #sprecher:erzaehler
+{angesprochen:Er grinst euch an.|Dann sieht er euch richtig an.} #sprecher:erzaehler
 Kundschaft! #sprecher:slick #stimmung:lacht
 Slick. Eigentlich Marcus, aber so nennt mich keiner. #sprecher:slick #stimmung:laechelt
 Nicht mal meine Mutter. #sprecher:slick #stimmung:laechelt

@@ -3,7 +3,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { tonregie } from "../ton/tonregie";
 import { neuerVerkehr, schrittVerkehr, type Sicht } from "./verkehr";
 import type { Route } from "./verkehrsroute";
-import { fahreVorbei, istFort, Vorbeigeraeusch, vorbeiklang, VORLAUF_S } from "./vorbeifahrt";
+import {
+  fahreVorbei,
+  istDa,
+  istFort,
+  Vorbeigeraeusch,
+  vorbeiklang,
+  VORLAUF_S,
+} from "./vorbeifahrt";
 
 const LANG = 40;
 const HELD = { x: 60, y: 9 };
@@ -88,6 +95,18 @@ describe("Vorbeifahrt", () => {
     expect(v.fahrzeuge).toHaveLength(1);
     schrittVerkehr(v, DT, { ...daneben, links: 136, rechts: 144 }, () => false);
     expect(v.fahrzeuge).toHaveLength(0);
+  });
+
+  it("ist da, sobald die Front beim Helden ist, auch wenn der Zug schon durch ist", () => {
+    const v = verkehr();
+    expect(istDa(v, "gueterzug", HELD)).toBe(true);
+    const f = fahreVorbei(v, "gueterzug", HELD);
+    if (!f) throw new Error("kein Zug");
+    expect(istDa(v, "gueterzug", HELD)).toBe(false);
+    f.strecke += f.route.tempo * VORLAUF_S;
+    expect(istDa(v, "gueterzug", HELD)).toBe(true);
+    f.strecke += f.laenge * 2;
+    expect(istDa(v, "gueterzug", HELD)).toBe(true);
   });
 
   it("unbekannte Route: nichts", () => {

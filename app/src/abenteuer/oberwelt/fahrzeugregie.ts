@@ -32,7 +32,7 @@ import { lassVorbei, raeumeHalteweg, tretenZurSeite } from "./haltweg";
 import { stehtAmHalt, warte, type Fahrzeugbuehne } from "./haltwarten";
 import { stelle } from "./stellschicht";
 import { lageVon, type Fahrzeug } from "./verkehr";
-import { fahreVorbei, FORT_FRIST_MS, istFort } from "./vorbeifahrt";
+import { DA_FRIST_MS, fahreVorbei, FORT_FRIST_MS, istDa, istFort } from "./vorbeifahrt";
 import { zugschritt } from "./zugtuer";
 
 export type { Fahrzeugbuehne } from "./haltwarten";
@@ -278,7 +278,7 @@ export function brichAnkunftAb(buehne: Fahrzeugbuehne, route: string): void {
   buehne.verkehr?.abfahrt(route);
 }
 
-/** `>vorbei` setzt das Fahrzeug ein und wartet nicht darauf; `>fort` wartet, bis es außer Sicht ist. */
+/** `>vorbei` setzt das Fahrzeug ein, ohne zu warten; `>da` wartet auf seine Front, `>fort` auf sein Ende. */
 async function vorbeifahrt(
   b: Fahrzeugbuehne,
   z: Fuehrungszugang,
@@ -291,6 +291,10 @@ async function vorbeifahrt(
   if (a.art === "vorbei") {
     if (!fahreVorbei(verkehr, a.route, heldfeld(z)))
       console.warn(`Story-Fahrt: Route ${a.route} fehlt oder ist besetzt`);
+    return;
+  }
+  if (a.art === "da") {
+    await warte(b, () => istDa(verkehr, a.route, heldfeld(z)), DA_FRIST_MS);
     return;
   }
   await warte(b, () => !schicht.sicht || istFort(verkehr, a.route, schicht.sicht()), FORT_FRIST_MS);
@@ -307,7 +311,7 @@ export function fahrzeugfahrt(
   zeige?: Zeige,
   kamera?: Fahrzeugkamera,
 ): Promise<void> {
-  if (auftrag.art === "vorbei" || auftrag.art === "fort")
+  if (auftrag.art === "vorbei" || auftrag.art === "da" || auftrag.art === "fort")
     return vorbeifahrt(buehne, zugang, auftrag);
   return auftrag.art === "ankunft"
     ? ankunft(buehne, zugang, auftrag, kamera)

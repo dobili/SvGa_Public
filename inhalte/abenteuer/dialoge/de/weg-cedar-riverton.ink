@@ -136,7 +136,7 @@ Ich hab die Zeit gewonnen. Mein Läufer ist trotzdem beleidigt. #sprecher:juno #
 === gueterzug ===
 ~ gueterzugGesehen = true
 Erst singt die Schiene. Dann zittert der Boden. #sprecher:erzaehler #fahrzeug:gueterzug>vorbei
-Dann rattert ein langer Güterzug vorbei. Du zählst die Wagen. #sprecher:erzaehler
+Dann rattert ein langer Güterzug vorbei. Du zählst die Wagen. #sprecher:erzaehler #fahrzeug:gueterzug>da
 {abschiedGesehen: ->->}
 So schnell. #sprecher:ambrose #stimmung:ueberrascht #pause:2
 Er klingt nicht beeindruckt. Er klingt müde. #sprecher:erzaehler
@@ -296,7 +296,7 @@ Mein erster Einfall ist der Läufer nach vorn. Schaust du drauf, bevor wir ihn a
 Marian sieht auf das Brett. #sprecher:erzaehler #gehe:held>38,9 #schwenk:38,7
 Der Läufer hätte gehangen. Und Clyde sieht so etwas sofort. #sprecher:rosalind #stimmung:nachdenklich
 Du hängst den besseren Zug ans Signal. #sprecher:erzaehler #fahrzeug:gueterzug>vorbei
-Der Güterzug rattert vorbei, aus dem Führerhaus winkt eine Hand mit einer Tafel. #sprecher:erzaehler
+Der Güterzug rattert vorbei, aus dem Führerhaus winkt eine Hand mit einer Tafel. #sprecher:erzaehler #fahrzeug:gueterzug>da
 Hier, die alte Signalkelle aus dem Stellwerk. Die brauch ich nicht mehr, seit es Strom gibt. #sprecher:rosalind #stimmung:nachdenklich
 ~ gibFund("signalkelle")
 {not abschiedGesehen:

@@ -624,7 +624,8 @@ Lag nur am Handy. Hab eine Nachricht gekriegt. #sprecher:kip #stimmung:bitter
 === dante_ansprechen ===
 ~ bullyDanteGetroffen = true
 ~ bullyDanteAngesprochen = bullyDanteAngesprochen + 1
-Ein langer Junge im schwarzen Hoodie sieht nicht mal vom Handy auf. Ich bin Dante. Ich zieh, bevor du überhaupt weißt, wo dein Springer steht. #sprecher:dante #stimmung:grossspurig
+Ein langer Junge im schwarzen Hoodie sieht nicht mal vom Handy auf. #sprecher:erzaehler
+Ich bin Dante. Ich zieh, bevor du überhaupt weißt, wo dein Springer steht. #sprecher:dante #stimmung:grossspurig
 Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 -> clique ->
 -> dante_angebot
@@ -689,7 +690,8 @@ Dante tippt auf seinem Handy und tut, als hätte er dich nicht gesehen. #spreche
 === jojo_ansprechen ===
 ~ bullyJojoGetroffen = true
 ~ bullyJojoAngesprochen = bullyJojoAngesprochen + 1
-Ein Mädchen mit neongrüner Cap lässt eine Kaugummiblase platzen. Jojo. Ich gewinne auf Zeit. Immer. Das ist auch ein Sieg. #sprecher:jojo #stimmung:grossspurig
+Ein Mädchen mit neongrüner Cap lässt eine Kaugummiblase platzen. #sprecher:erzaehler
+Jojo. Ich gewinne auf Zeit. Immer. Das ist auch ein Sieg. #sprecher:jojo #stimmung:grossspurig
 Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 -> clique ->
 -> jojo_angebot
@@ -754,7 +756,8 @@ Jojo kaut und sieht weg. #sprecher:erzaehler
 === mika_ansprechen ===
 ~ bullyMikaGetroffen = true
 ~ bullyMikaAngesprochen = bullyMikaAngesprochen + 1
-Ein Mädchen mit pinker Strähne hält dir das Handy ins Gesicht. Hi, Chat! Ich bin Mika, und das hier ist ein Club-Kind. Mal sehen, wie lange es durchhält. #sprecher:mika #stimmung:grossspurig
+Ein Mädchen mit pinker Strähne hält dir das Handy ins Gesicht. #sprecher:erzaehler
+Hi, Chat! Ich bin Mika, und das hier ist ein Club-Kind. Mal sehen, wie lange es durchhält. #sprecher:mika #stimmung:grossspurig
 Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 -> clique ->
 -> mika_angebot
@@ -798,7 +801,8 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
     -> END
 }
 ~ bullyMikaSiegBesprochen = true
-Mika lässt das Handy sinken. Okay. Das schneiden wir raus. #sprecher:erzaehler
+Mika lässt das Handy sinken. #sprecher:erzaehler
+Okay. Das schneiden wir raus. #sprecher:mika #stimmung:nachdenklich
 -> clique_sieg ->
 -> END
 
@@ -819,7 +823,8 @@ Mika lässt das Handy sinken. Okay. Das schneiden wir raus. #sprecher:erzaehler
 === brick_ansprechen ===
 ~ bullyBrickGetroffen = true
 ~ bullyBrickAngesprochen = bullyBrickAngesprochen + 1
-Ein stämmiger Junge mit oranger Mütze lehnt auf seinem Skateboard. Brick. Ich schieb die Bauern vor, und dann ist bei dir Feierabend. #sprecher:brick #stimmung:grossspurig
+Ein stämmiger Junge mit oranger Mütze lehnt auf seinem Skateboard. #sprecher:erzaehler
+Brick. Ich schieb die Bauern vor, und dann ist bei dir Feierabend. #sprecher:brick #stimmung:grossspurig
 Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 -> clique ->
 -> brick_angebot
@@ -884,7 +889,8 @@ Brick rollt auf dem Skateboard ein Stück weg. #sprecher:erzaehler
 === trey_ansprechen ===
 ~ bullyTreyGetroffen = true
 ~ bullyTreyAngesprochen = bullyTreyAngesprochen + 1
-Ein Junge in derselben weiß-roten Trainingsjacke wie Kip schiebt die Sonnenbrille zurecht. Trey. Du willst ins Finale? Süß. Wir spielen hier das echte Schach, mit einer Minute. #sprecher:trey #stimmung:grossspurig
+Ein Junge in derselben weiß-roten Trainingsjacke wie Kip schiebt die Sonnenbrille zurecht. #sprecher:erzaehler
+Trey. Du willst ins Finale? Süß. Wir spielen hier das echte Schach, mit einer Minute. #sprecher:trey #stimmung:grossspurig
 Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 -> clique ->
 -> trey_angebot
@@ -949,7 +955,8 @@ Trey sieht durch dich hindurch, die Sonnenbrille auf der Nase. #sprecher:erzaehl
 === sloane_ansprechen ===
 ~ bullySloaneGetroffen = true
 ~ bullySloaneAngesprochen = bullySloaneAngesprochen + 1
-Ein Mädchen in roter Bomberjacke hält das Handy hoch. Sloane. Ich stell dir eine Falle, und du läufst rein. Das machen alle aus den Clubs. #sprecher:sloane #stimmung:grossspurig
+Ein Mädchen in roter Bomberjacke hält das Handy hoch. #sprecher:erzaehler
+Sloane. Ich stell dir eine Falle, und du läufst rein. Das machen alle aus den Clubs. #sprecher:sloane #stimmung:grossspurig
 Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 -> clique ->
 -> sloane_angebot

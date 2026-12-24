@@ -50,6 +50,9 @@ GEPRUEFT: dict[str, str] = {
     "einstieg:botOmaIlse:herausforderer-9.bot_oma_ilse_erst": _ORTSNEUTRAL,
     "einstieg:botTarik:herausforderer-9.bot_tarik_erst": _ORTSNEUTRAL,
     "einstieg:botWimOkafor:herausforderer-10.bot_wim_okafor_erst": _ORTSNEUTRAL,
+    "einstieg:brick:bullies.brick_ansprechen": _ORTSNEUTRAL,
+    "einstieg:sloane:bullies.sloane_ansprechen": _ORTSNEUTRAL,
+    "einstieg:trey:bullies.trey_ansprechen": _ORTSNEUTRAL,
     "einstieg:trey:bullies.trey_wieder": _ORTSNEUTRAL,
     "einstieg:sloane:bullies.sloane_wieder": _ORTSNEUTRAL,
     "einstieg:kip:bullies.kip_ansprechen": (

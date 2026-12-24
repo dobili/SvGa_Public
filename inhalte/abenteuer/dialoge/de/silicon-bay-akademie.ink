@@ -30,6 +30,7 @@ VAR siegeSiliconBayNovaPartie = 0
 VAR ausgangSiliconBayTheoPartie = ""
 VAR siegeSiliconBayTheoPartie = 0
 VAR rivalin = false
+VAR novaGesehen = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
 VAR rv_Er = "Er"
@@ -398,7 +399,7 @@ Ich hab jede Explosion in einer Tabelle nachgerechnet. Trotzdem verliere ich geg
 ~ novaGetroffen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18): wer Nova anspricht, steht neben ihr in der Stuhlreihe, nicht hinter ihr.
 {angesprochen:Vom Ringlicht her kommt Nova Sinclair auf dich zu. Hinter ihr eine Kamera auf dem Stativ, das rote Licht ist aus.|Ein paar Schritte vom Ringlicht entfernt sitzt Nova Sinclair, über ihren Bildschirm gebeugt. An der Wand das Ringlicht und eine Kamera auf dem Stativ, das rote Licht ist aus.} #sprecher:erzaehler
-{angesprochen:Sie bleibt vor dir stehen und lächelt.|Als sie merkt, dass du sie ansiehst, lächelt sie.} Das Lächeln vom Podium in Riverton. #sprecher:erzaehler
+{angesprochen:Sie bleibt vor dir stehen und lächelt.|Als sie merkt, dass du sie ansiehst, lächelt sie.} {novaGesehen:Das Lächeln vom Podium in Riverton.|Ein Lächeln für die Kamera.} #sprecher:erzaehler
 Es geht an und wieder aus. #sprecher:erzaehler #pause
 -> END
 

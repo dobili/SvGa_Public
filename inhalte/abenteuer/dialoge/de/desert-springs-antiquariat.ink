@@ -237,7 +237,7 @@ Wartet. Ich hole Kiste sieben herauf. #sprecher:okoro #stimmung:laechelt
 
 === kiste_keller_angebot ===
 Kiste sieben. Das Heft liegt noch da. #sprecher:victor #stimmung:ernst
--> kiste_keller.wahl
+-> kiste_keller_wahl
 
 === kiste_keller ===
 Mr. Okoro stellt die siebte Kiste auf den Tresen. Sie ist die schwerste von allen. #sprecher:erzaehler #schwenk:okoro
@@ -245,7 +245,9 @@ Obenauf liegt ein Heft mit Leineneinband: Brückenrechnungen, Lastfälle, Nieten
 Auf einer Seite steht eine Studie ohne Lösung. Nur ein Satz darunter: „Wer am Zug ist, gewinnt. Für den, der nach mir kommt.“ #sprecher:erzaehler
 {rivale} schiebt dir das Heft hin. #sprecher:erzaehler
 Zusammen? #sprecher:victor #stimmung:laechelt
-- (wahl)
+-> kiste_keller_wahl
+
+=== kiste_keller_wahl ===
 + [Die Studie lösen]
     ~ beginneAufgaben("desertSprings.kisteSieben")
     -> END

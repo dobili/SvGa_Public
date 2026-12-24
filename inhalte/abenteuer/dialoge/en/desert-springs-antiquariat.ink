@@ -235,7 +235,7 @@ Wait here. I'll bring crate seven up. #sprecher:okoro #stimmung:laechelt
 
 === kiste_keller_angebot ===
 Crate seven. The notebook is still there. #sprecher:victor #stimmung:ernst
--> kiste_keller.wahl
+-> kiste_keller_wahl
 
 === kiste_keller ===
 Mr. Okoro sets the seventh crate on the counter. It is the heaviest of them all. #sprecher:erzaehler #schwenk:okoro
@@ -243,7 +243,9 @@ On top lies a cloth-bound notebook: bridge calculations, load cases, rivets. In 
 On one page there is a study with no solution. Just one sentence beneath it: “Whoever is to move, wins. For whoever comes after me.” #sprecher:erzaehler
 {rivale} slides the notebook over to you. #sprecher:erzaehler
 Together? #sprecher:victor #stimmung:laechelt
-- (wahl)
+-> kiste_keller_wahl
+
+=== kiste_keller_wahl ===
 + [Solve the study]
     ~ beginneAufgaben("desertSprings.kisteSieben")
     -> END
@@ -256,7 +258,7 @@ Together? #sprecher:victor #stimmung:laechelt
 === kiste_keller_danach ===
 {desertSpringsKisteSiebenBestanden: -> kiste_ende}
 {rivale} taps the board. #sprecher:erzaehler
-Something's still missing. Old Hale would have seen it. #sprecher:victor #stimmung:nachdenklich
+Something's still missing. The old man would have seen it. #sprecher:victor #stimmung:nachdenklich
 Again. With a ruler, like him. #sprecher:victor #stimmung:ernst
 + [“One more time.”]
     ~ beginneAufgaben("desertSprings.kisteSieben")

@@ -58,6 +58,15 @@ GEPRUEFT = {
         )
         for name in ("dex", "jonahDrinnen", "mae", "zwillingeDrinnen")
     },
+    **{
+        (
+            "cedarCreek.bibliothek",
+            "teamAngekommen und nicht endeAkt1Gesehen und nadelCedarCreek > 0 und "
+            "clubkampfCedarCreekBesprochen > 0",
+            name,
+        ): "Nach dem Auswärtsspiel spielen die Zwillinge wieder draußen (wenn: nadelCedarCreek == 0)"
+        for name in ("jonahDrinnen", "zwillingeDrinnen")
+    },
     ("cedarCreek.archiv", "archivGeordnet", "okaforArchiv"): "Bedingung „nicht archivGeordnet“",
     (
         "riverton.pavillon",

@@ -8,6 +8,7 @@
  */
 import { istGestoppterTon, mitTon, verwirfTonerzeuger } from "../../app/ton";
 import { liesPaketdatei } from "../paket/paketlader";
+import type { Einmalklang } from "./einmalklang";
 import type { Musikmessung } from "./musikspuren";
 import type { Mischlage } from "./spurenmischung";
 import type { Musikzustand } from "./tonwaechter";
@@ -28,7 +29,8 @@ export interface Spielwerk {
     rueckkehr?: boolean,
   ): Promise<void>;
   setzeNaehe(anteil: number): void;
-  spieleEinmal(angabe: string): Promise<void>;
+  /** `wie`: später in der Datei beginnen, leiser spielen. */
+  spieleEinmal(angabe: string, wie?: Einmalklang): Promise<void>;
   stoppeAlles(): void;
   /** Fehlende Stücke vergessen (nach dem Nachladen des Tons); im Test entbehrlich. */
   vergissFehlende?(): void;

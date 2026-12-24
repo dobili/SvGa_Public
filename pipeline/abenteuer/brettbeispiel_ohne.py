@@ -30,6 +30,7 @@ OHNE: dict[tuple[str, str], str] = {
     ("capital-arena-halle.ink", "vorrunde_naechste"): NEBENBEI + " (Erzähler stellt Gegner vor)",
     ("cedar-creek-bibliothek.ink", "clubkampf_bauer"): PARTIE,
     ("cedar-creek-bibliothek.ink", "mae_alltag"): ZUFALL,
+    ("cedar-creek-bibliothek.ink", "sam_clubkampf"): NEBENBEI + " (Sam über den Roboter)",
     ("cedar-creek-waschsalon.ink", "boateng_alltag"): ZUFALL,
     ("crossroads-aussen.ink", "rosie"): VERGLEICH + " (scharf wie ein Doppelangriff)",
     ("crossroads-raststaette.ink", "tisch_nach_partie"): NEBENBEI + " (Rat nach der Partie)",

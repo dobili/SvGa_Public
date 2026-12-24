@@ -25,6 +25,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
+VAR stunde = 12
 VAR begleiter = ""
 VAR endeAkt1Gesehen = false
 VAR ankunftRivertonGesehen = false
@@ -53,6 +54,8 @@ VAR nadelMapleFalls = 0
 VAR nadelCedarCreek = 0
 VAR wegMapleCedarFinchFallenBestanden = false
 VAR odetteGetroffen = false
+VAR endeAkt3Gesehen = false
+VAR odetteAmSee = false
 VAR flohmarktKarteErhalten = false
 VAR seite00Gefunden = false
 VAR finchBauerAGefunden = false
@@ -312,7 +315,7 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
     // Plausibilität Akt 1 (11.12.2026): Walt wusste von der Tafel, ohne dass es ihm jemand sagte.
     // Jetzt hängt sein Zettel auch hier, und er fragt.
     Das Gatter steht einen Spalt offen. Am Pfosten ein Zettel: „Wer die Tafel am Ortsausgang gelöst hat, darf helfen.“ #sprecher:erzaehler
-    Dahinter winkt ein Mann mit Strohhut. „Wegen dem Zettel? Die Tafel gelöst?“ Du nickst. „Dann komm rein, Gatter zu.“ #sprecher:erzaehler
+    Dahinter winkt ein Mann mit grüner Kappe. „Wegen dem Zettel? Die Tafel gelöst?“ Du nickst. „Dann komm rein, Gatter zu.“ #sprecher:erzaehler
     -> END
 - else:
     Das Gatter ist zu. Am Pfosten ein Zettel: „Kühe ausgebüxt. Bin suchen. W. Miller.“ #sprecher:erzaehler
@@ -327,8 +330,14 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
 // der Finch-Jagd und ein Problemheft.
 === ereignis_flohmarkt ===
 {nadelMapleFalls < 1:
-    Das Wohnmobil „Gambit“ parkt in der Einfahrt, die Tür ist zu. Auf den Tischen liegen Decken über den Kisten. #sprecher:erzaehler
-    Am Aufsteller steht: „Flohmarkt am Wochenende.“ #sprecher:erzaehler
+    Das Wohnmobil „Gambit“ parkt in der Einfahrt, die Tür ist zu. #sprecher:erzaehler
+    Hinter der Windschutzscheibe klemmt ein Zettel: „Flohmarkt am Wochenende.“ #sprecher:erzaehler
+    -> END
+}
+// Nach Akt 1 bleibt Odette, bis die Karte vergeben ist. Wer sie nie getroffen hat, trifft sie ab Akt 4 am
+// Seeufer (orte.json, beide Bedingungen schließen sich aus; S2, 23.12.2026).
+{endeAkt1Gesehen and (flohmarktKarteErhalten or odetteAmSee or (endeAkt3Gesehen and not odetteGetroffen)):
+    Auf den Tischen stehen noch Lampen und Kisten. {odetteGetroffen:Odette ist gerade nicht da.|Es ist niemand da.} #sprecher:erzaehler
     -> END
 }
 {flohmarktKarteErhalten: -> flohmarkt_spaeter}
@@ -349,7 +358,7 @@ Drei Stück hab ich, eine gemeiner als die andere. #sprecher:odette #stimmung:la
     ~ beginneAufgaben("wegMapleCedar.finchFallen")
     -> END
 * [Nicht jetzt]
-    Ich bin das ganze Wochenende hier. Die Fallen laufen nicht weg. #sprecher:odette #stimmung:laechelt
+    Ich bin noch eine Weile hier. Die Fallen laufen nicht weg. #sprecher:odette #stimmung:laechelt
     -> END
 
 === flohmarkt_karte ===
@@ -590,7 +599,7 @@ Die Fährleute haben auf dem Stein gespielt, während sie warteten. Mit Kieseln 
 
 === faehrstein_spaeter ===
 Der Stein mit dem eingeritzten Brett. Man fühlt die Linien eher, als man sie sieht. #sprecher:erzaehler
-{nadelCedarCreek == 0: Wieder nichts. Die Fische wissen, wann ich komme. #sprecher:silas #stimmung:laechelt}
+{nadelCedarCreek == 0 and stunde >= 6 and stunde < 22: Wieder nichts. Die Fische wissen, wann ich komme. #sprecher:silas #stimmung:laechelt}
 -> END
 
 // ---------------------------------------------------------------- Tessa, die Joggerin
@@ -639,7 +648,7 @@ Am Apfelstand hängt ein Zeitungsausschnitt. Vielleicht weiß Ada mehr. #spreche
 === flohmarkt_rueckmeldung ===
 {wegMapleCedarFinchFallenBestanden: -> ereignis_flohmarkt}
 Eine hat dich erwischt. Sieht eben aus wie Patt. #sprecher:odette #stimmung:lacht
-Komm wieder, wenn du sie noch einmal sehen willst. Ich bin das ganze Wochenende hier. #sprecher:odette #stimmung:laechelt
+Komm wieder, wenn du sie noch einmal sehen willst. Ich bin noch eine Weile hier. #sprecher:odette #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt ada zu manchen Stunden

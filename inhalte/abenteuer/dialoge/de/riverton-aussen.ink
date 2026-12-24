@@ -67,6 +67,7 @@ VAR amplatz = true
 // Wetter der Karte (oberwelt/kartenjahreszeit.ts): „schnee“ nach dem Kauf des Werks, sonst „regen“.
 VAR wetter = ""
 VAR ablauf = "szene"
+VAR ausgangCapitalArenaFinale = ""
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -144,10 +145,10 @@ Zurück auf den Feldweg am Bahndamm. Der Zug wäre schneller, aber der Weg ist s
 - rivertonMontagGesehen:
     Die Tür des Wohnwagens steht einen Spalt offen. Drinnen brennt Licht. #sprecher:erzaehler
 - nadelRiverton > 0:
-    Ein Wohnwagen am Fluss, ein Kurierrad lehnt daneben. Die Tür ist zu, drinnen ist niemand. #sprecher:erzaehler
+    Ein Wohnwagen am Fluss. Die Tür ist zu, drinnen ist niemand. #sprecher:erzaehler
     Slick ist noch drüben im Pavillon. Dort triffst du ihn eher als hier. #sprecher:erzaehler
 - else:
-    Ein Wohnwagen am Fluss, ein Kurierrad lehnt daneben. Die Tür ist zu, drinnen ist niemand. #sprecher:erzaehler
+    Ein Wohnwagen am Fluss. Die Tür ist zu, drinnen ist niemand. #sprecher:erzaehler
 }
 -> END
 
@@ -203,7 +204,7 @@ Sie nimmt ihn nicht gleich. #sprecher:erzaehler #pause:2
 Das ist seiner. Der runde Griff. #sprecher:albescu #stimmung:froh
 Ich erkenn ihn sofort. #sprecher:albescu #stimmung:froh
 Sie lacht, und gleichzeitig wischt sie sich mit dem Handrücken über die Augen. #sprecher:erzaehler
-Das Schloss klemmt. Es braucht euch beide und einen Tropfen Öl aus einem Kännchen in ihrer Schürze. #sprecher:erzaehler #klang:schloss
+Das Schloss klemmt. Es braucht euch beide und einen Tropfen Öl aus einem Kännchen in ihrer Hemdtasche. #sprecher:erzaehler #klang:schloss
 Dann geht die Tür auf. #sprecher:erzaehler
 // Anwesenheit (28.11.2026): Sie wartet im Schuppen am Rad (riverton.albescuSchuppen), bis du es
 // genommen hast; draußen steht sie erst danach wieder (orte.json, wenn).
@@ -293,6 +294,10 @@ Sie machen keine Fehler. Das ist der Punkt. #sprecher:victor #stimmung:bitter
 // (Stimmung fern), nennt sie einen Rechenschieber mit Beleuchtung und sieht weiter hin.
 {
 - not ankunftRivertonGesehen: -> ankunft
+// Im Nachspiel (orte.json, Fassung riverton-aussen-nachspiel) sind die Bildschirme fort (24.12.2026).
+- ausgangCapitalArenaFinale != "":
+    Auf der Wiese stehen jetzt Holztische, auf jedem ein Brett mit Figuren. Kein Kabel, kein Bildschirm. #sprecher:erzaehler
+    -> END
 - bildschirmtischeGesehen: -> bildschirmtische_wieder
 }
 ~ bildschirmtischeGesehen = true

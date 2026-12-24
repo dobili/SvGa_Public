@@ -42,7 +42,6 @@ GEPRUEFT: dict[str, str] = {
     "einstieg:botOnkelOtto:herausforderer-spass.bot_onkel_otto_erst": _ORTSNEUTRAL,
     "einstieg:botTanteHilde:herausforderer-spass.bot_tante_hilde_erst": _ORTSNEUTRAL,
     "einstieg:botFmDuarte:herausforderer-10.bot_fm_duarte_erst": _ORTSNEUTRAL,
-    "einstieg:botFrauHoffmann:herausforderer-10.bot_frau_hoffmann_erst": _ORTSNEUTRAL,
     "einstieg:botGmBerglund:herausforderer-10.bot_gm_berglund_erst": _ORTSNEUTRAL,
     "einstieg:botGmIvanova:herausforderer-10.bot_gm_ivanova_erst": _ORTSNEUTRAL,
     "einstieg:botImKraft:herausforderer-10.bot_im_kraft_erst": _ORTSNEUTRAL,
@@ -63,6 +62,9 @@ GEPRUEFT: dict[str, str] = {
     "schwenk:sam:maple-falls-clubraum.sam_partie_danach": (
         "Rückmeldung direkt nach der Partie gegen Sam (14.12.2026): Die Partie beginnt nur am Platz "
         "(sam_partie über den Einstieg sam, amplatz), die Rückmeldung folgt ohne Zeitsprung am selben Brett."
+    ),
+    "schwenk:tomas:desert-springs-garage.mira_weil_ich_kann": (
+        "Die Szene gibt es erst nach der Versöhnung; ab da hält ihn fest_wenn bis zur Nadel in der Garage."
     ),
     "schwenk:hank:ironwood-kantine.hank_partie_danach": (
         "Rückmeldung direkt nach der Partie gegen Hank (14.12.2026): Die Partie beginnt nur am Platz "
@@ -89,19 +91,18 @@ GEPRUEFT: dict[str, str] = {
         "Der Schwenk gilt harlanPavillon, dem Zuschauer am Geländer (eigene Figur mit Bedingung, ohne "
         "Tagesablauf), nicht Harlan in der Bahnhofshalle."
     ),
-    "schwenk:darlene:crossroads-raststaette.eingang": (
-        "Darlene steht rund um die Uhr am Platz hinter der Theke (Tagesablauf 0 bis 0, Dienst ohne Schlaf)."
-    ),
     "schwenk:hector:maple-falls-diner.hector_sets_danach": (
-        "Nach Hectors Tischset-Runde (Auftrag F, 5.12.2026): Der Knoten läuft direkt nach der Runde,"
-        " die Hector im Diner stellt; sein Tagesablauf hält ihn ganztags im Diner (ein Block, Dienst)."
+        "Nach Hectors Tischset-Runde (Auftrag F, 5.12.2026): Der Knoten läuft direkt nach "
+        "der Runde, die Hector im Diner stellt, die Uhr steht so lange, seine Pause "
+        "(14 bis 16 Uhr) beginnt also nicht mitten darin."
     ),
     "schwenk:hector:maple-falls-diner.pacht_sets_danach": (
-        "Nach der Runde „Die Pacht“ (Tischsets fürs Plakat, 5.12.2026): Der Knoten läuft direkt nach"
-        " der Runde, die Hector im Diner stellt; sein Tagesablauf hält ihn ganztags im Diner."
+        "Nach der Runde „Die Pacht“ (5.12.2026): Der Knoten läuft direkt nach "
+        "der Runde, die Hector im Diner stellt, die Uhr steht so lange, seine Pause "
+        "(14 bis 16 Uhr) beginnt also nicht mitten darin."
     ),
     "schwenk:hector:maple-falls-diner.pacht_sets_geloest": (
-        "Folgt auf pacht_sets_danach (Die Pacht, 5.12.2026), gleiche Lage: Hector im Diner, ein Block Dienst."
+        "Folgt auf pacht_sets_danach (Die Pacht, 5.12.2026), gleiche Lage: Hector im Diner, ohne Zeitsprung."
     ),
     # Ortstreue der Tätigkeit (13.12.2026, S1): carla_a (Fahrrad vor Junos Haus) erreicht nur die
     # Figur mapleFalls.carla (vor endeAkt1Gesehen), die am Haus neben dem Fahrrad steht. carlaSchule

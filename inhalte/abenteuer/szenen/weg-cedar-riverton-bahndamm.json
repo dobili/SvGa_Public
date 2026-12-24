@@ -3023,13 +3023,55 @@
       "blick": "oben"
     }
   ],
+  "verkehr": [
+    {
+      "name": "gueterzug",
+      "art": "zug",
+      "route": [
+        [-36, 8],
+        [123, 8, 4],
+        [123, 15, 3],
+        [153, 15]
+      ],
+      "enden": ["rand", "rand"],
+      "story": true,
+      "nur_bei": [0, 75],
+      "tempo": 9,
+      "klang": "gueterzug",
+      "bilder": [
+        "lok+gueterwagen+gueterwagen+gueterwagen+gueterwagen+gueterwagen+gueterwagen"
+      ]
+    },
+    {
+      "name": "zugImTakt",
+      "art": "zug",
+      "route": [
+        [-36, 8],
+        [123, 8, 4],
+        [123, 15, 3],
+        [153, 15]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "land",
+      "takt": [150, 300],
+      "tempo": 9,
+      "wenn": "gueterzugGesehen",
+      "nur_bei": [0, 75],
+      "klang": "gueterzug",
+      "bilder": [
+        "lok+gueterwagen+gueterwagen+gueterwagen+gueterwagen+gueterwagen+gueterwagen",
+        "lok+gueterwagen+gueterwagen+gueterwagen+gueterwagen+gueterwagen+gueterwagen",
+        "lok+personenwagen+personenwagen+personenwagen"
+      ]
+    }
+  ],
   "belebung": [
     {
       "name": "rosalind",
       "typ": "statist",
       "feld": [38, 4],
       "eigenschaften": {
-        "bild": "statist.rentnerin",
+        "bild": "rosalind",
         "tun": "Marian Shaw sitzt vor dem Stellwerk auf der Bank, die rechte Hand im Verband, und wartet auf den Güterzug",
         "sitzt": "unten"
       }

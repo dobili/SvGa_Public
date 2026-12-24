@@ -32,8 +32,8 @@ setzeTonstand(() => {
   return { zustand: ctx.state, uhr: ctx.currentTime, soll, spielt };
 });
 
-function greifeEin(art: Eingriff): void {
-  vermerke(TEXT[art]);
+function greifeEin(art: Eingriff, anlass: string): void {
+  vermerke(`${TEXT[art]} (${anlass})`);
   if (art === "wecken") return weckeTonNeu();
   if (art === "erneuern") erneuereTonerzeuger();
   tonregie.starteMusikNeu();
@@ -53,12 +53,12 @@ export function bewacheTon(): () => void {
       zustand: ctx.state,
       uhr: ctx.currentTime,
     });
-    if (eingriff) greifeEin(eingriff);
+    if (eingriff) greifeEin(eingriff, waechter.anlass);
   };
   const beruehrt = () => {
     const ctx = vorhandenerTonErzeuger();
     const eingriff = ctx && waechter.beruehrung(performance.now(), ctx.state);
-    if (eingriff) greifeEin(eingriff);
+    if (eingriff) greifeEin(eingriff, waechter.anlass);
   };
   const uhr = setInterval(blicke, BLICK_MS);
   const optionen = { capture: true, passive: true } as const;

@@ -97,7 +97,7 @@ AUSNAHMEN: dict[str, str] = {
     "el7Lederbank3": "Teil einer längs gestellten Lederbank im Kaffeehaus; die Bildhöhe ist ihre Länge",
     "rv15BankLangSenkrecht": "senkrecht gestellte Gartenbank; die Bildhöhe ist ihre Länge",
     "ri8Klapptisch": "Klapptisch mit aufgestelltem Brett und Figuren; die Höhe enthält das Brett",
-    "wds6Spieltisch": "Tisch unter einem Sonnenschirm; die Höhe ist der Schirm",
+    "wds6Schirmgruppe": "Tisch unter einem Sonnenschirm; die Höhe ist der Schirm",
     "rv9BildschirmtischKaputt": "Perfect-Move-Tisch mit hohem Bildschirm, umgestürzt (Kiosk, kein Tisch)",
     "rv27Bildschirmtisch": "Tisch mit vier Bänken (Gemini D1); die Bildhöhe ist die ganze Sitzgruppe",
     "rv14BildschirmtischAus": "wie rv27Bildschirmtisch, Platte erloschen",

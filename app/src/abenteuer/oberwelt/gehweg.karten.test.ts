@@ -39,6 +39,10 @@ const GEPRUEFT: Readonly<Record<string, string>> = {
   // (22.12.2026): Zwei neue Zeilen darüber machten die Ausnahme sonst ungültig.
   "ueberlappt:cedar-creek-aussen:team_kommt:coachCedar+samCedar":
     "Lage unmöglich: team_kommt startet nie am Karteneingang",
+  // Auswärtsspiel (24.12.2026): Zwei Sätze vorher ist sie mit #gehe von ihrem Stuhl (16,8) auf 12,10
+  // gegangen; ohne verteilte Bretter geht sie als Begleiterin mit und sitzt dort nie.
+  "haengt:cedar-creek-bibliothek:310:juno>13,9":
+    "Lage unmöglich: Juno sitzt nach dem Ergebnis nicht mehr am Brett (16,8)",
 };
 /** Höchstens so viele offene Befunde (Verfahren „neu“); Stand 7.12.2026: 0 (alt: 84). */
 const OBERGRENZE = 0;

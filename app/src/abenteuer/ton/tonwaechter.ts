@@ -69,6 +69,8 @@ export class Tonwaechter {
   private uhrGut = false;
   /** Eingriff, der auf die nächste Berührung wartet. */
   private offen: Eingriff | null = null;
+  /** Warum er zuletzt eingriff, für das Tonprotokoll. */
+  anlass = "";
   /** Berührung, nach der der Tonerzeuger noch nicht lief. */
   private vergeblichSeit: number | null = null;
 
@@ -83,7 +85,10 @@ export class Tonwaechter {
       this.uhrAb = null;
       return null;
     }
-    if (this.uhrSteht(l)) return this.greifeEin(this.eingriffe === 0 ? "wecken" : "erneuern");
+    // Kleiner als zuletzt: ein anderer Tonerzeuger, seine Uhr beginnt bei 0.
+    if (this.uhrAb && l.uhr < this.uhrAb.uhr) this.vergissUhr();
+    if (this.uhrSteht(l))
+      return this.greifeEin(this.eingriffe === 0 ? "wecken" : "erneuern", "die Uhr steht");
     if (klingt(l)) {
       this.stillSeit = null;
       if (this.uhrGut) {
@@ -95,8 +100,9 @@ export class Tonwaechter {
     this.stillSeit ??= l.jetzt;
     if (l.jetzt - this.stillSeit < frist(l)) return null;
     this.stillSeit = l.jetzt;
-    if (this.eingriffe < NEUSTARTS) return this.greifeEin("neustart");
-    return this.greifeEin(this.eingriffe === NEUSTARTS ? "wecken" : "erneuern");
+    const grund = `${frist(l) / 1000} s ${stille(l)}`;
+    if (this.eingriffe < NEUSTARTS) return this.greifeEin("neustart", grund);
+    return this.greifeEin(this.eingriffe === NEUSTARTS ? "wecken" : "erneuern", grund);
   }
 
   /**
@@ -106,7 +112,10 @@ export class Tonwaechter {
   beruehrung(jetzt: number, zustand: string): Eingriff | null {
     const { offen } = this;
     this.offen = null;
-    if (offen) return offen;
+    if (offen) {
+      this.vergissUhr();
+      return offen;
+    }
     if (zustand === "running") {
       this.vergeblichSeit = null;
       return null;
@@ -114,7 +123,9 @@ export class Tonwaechter {
     this.vergeblichSeit ??= jetzt;
     if (jetzt - this.vergeblichSeit < FREIGABE_MS || this.eingriffe >= HOECHSTENS) return null;
     this.vergeblichSeit = null;
+    this.vergissUhr();
     this.eingriffe++;
+    this.anlass = `trotz Berührung ${zustand}`;
     return "erneuern";
   }
 
@@ -125,9 +136,20 @@ export class Tonwaechter {
     this.offen = null;
   }
 
+  /**
+   * Nach einem Eingriff am Tonerzeuger neu messen. Warum (Verifizierer, 23.12.2026): Gegen den alten
+   * Stand schien die Uhr des neuen zu stehen, und er legte 2 s später grundlos noch einen an.
+   */
+  private vergissUhr(): void {
+    this.uhrAb = null;
+    this.uhrGut = false;
+    this.stillSeit = null;
+  }
+
   /** Zählt den Eingriff; „neustart“ gilt gleich, die anderen warten auf die nächste Berührung. */
-  private greifeEin(art: Eingriff): Eingriff | null {
+  private greifeEin(art: Eingriff, anlass: string): Eingriff | null {
     if (this.eingriffe >= HOECHSTENS || this.offen) return null;
+    this.anlass = anlass;
     this.eingriffe++;
     if (art === "neustart") return art;
     this.offen = art;
@@ -155,6 +177,12 @@ function erwartet({ soll, musik }: Tonlage): boolean {
 /** Spielt das verlangte Stück, und kommt am Ausgang etwas an? */
 const klingt = ({ soll, musik }: Tonlage): boolean =>
   musik?.spielt === soll && (musik.spitze === null || musik.spitze > UNHOERBAR);
+
+/** Welche Art von Stille es ist (Tonprotokoll). */
+function stille({ soll, musik }: Tonlage): string {
+  if (musik?.spielt === soll) return "kein Pegel, obwohl das Stück läuft";
+  return musik?.laedt ? "lädt das Stück" : "läuft kein Stück";
+}
 
 /** Wie lange Stille jetzt noch in Ordnung ist. */
 function frist({ soll, musik }: Tonlage): number {

@@ -110,6 +110,25 @@ describe("nachtsheim", () => {
     expect(weg("ironwood", offen(23), ["gus"], 23)).toContain("gus");
   });
 
+  it("lässt in Akt 3 und 4 nur da, wer nachts eine Szene hat (`nachtszene`)", () => {
+    // Kreidenacht: {rivale} ist Kind, spielt aber nach Runde zwei nachts im U-Bahnhof.
+    const kreide = { ankunftCapitalArenaGesehen: true, ausgangCapitalArenaKreidenacht2: "sieg" };
+    expect(weg("capitalArena", kreide)).not.toContain("victor");
+    expect(weg("capitalArena", { ...kreide, kreidenachtErledigt: true })).toContain("victor");
+    // Nach dem Finale stehen alle drei für den Abschied auf der Treppe, die anderen Kinder nicht.
+    const abend = weg("capitalArena", { arenaGesehen: true, finaleBesprochen: true });
+    for (const n of ["junoAbschied", "victorAbschied", "grahamAbschied"]) {
+      expect(abend).not.toContain(n);
+    }
+    expect(abend).toContain("miraHalle");
+    // Lagerfeuer: Die Kinder bleiben bis 23 Uhr, danach nicht mehr.
+    const lager = (stunde: number) => ({ ankunftCampGesehen: true, stunde });
+    expect(weg("pinewoodCamp", lager(22), [], 22)).not.toContain("sam");
+    expect(weg("pinewoodCamp", lager(23), [], 23)).toContain("sam");
+    const danach = { ...lager(22), lagerfeuerGesehen: true };
+    expect(weg("pinewoodCamp", danach, [], 22)).toContain("sam");
+  });
+
   it("hält Zanes Clique auch nachts an ihrem Platz, bis alle drei besiegt sind (Zusage an den Autor)", () => {
     const clique = ["zane", "dante", "jojo"];
     const da = { ankunftRivertonGesehen: true, bullyZaneBesiegt: true, bullyDanteBesiegt: true };
@@ -119,6 +138,38 @@ describe("nachtsheim", () => {
     expect(weg("riverton", { ...da, bullyJojoBesiegt: true })).toEqual(
       expect.arrayContaining(clique),
     );
+  });
+
+  it("hält auch die Cliquen in Silicon Bay und Capital Arena, bis alle drei besiegt sind", () => {
+    const faelle: [string, string[], string[], Record<string, unknown>][] = [
+      [
+        "siliconBay",
+        ["rae", "mika", "brick"],
+        ["Rae", "Mika", "Brick"],
+        { ankunftSiliconBayGesehen: true },
+      ],
+      [
+        "capitalArena",
+        ["kip", "trey", "sloane"],
+        ["Kip", "Trey", "Sloane"],
+        { arenaGesehen: true },
+      ],
+    ];
+    for (const [ort, clique, namen, stand] of faelle) {
+      const besiegt = (n: number) =>
+        Object.fromEntries(namen.slice(0, n).map((name) => [`bully${name}Besiegt`, true]));
+      for (const h of [21, 23, 3, 6]) {
+        for (const n of clique)
+          expect(weg(ort, { ...stand, ...besiegt(2) }, [], h)).not.toContain(n);
+      }
+      expect(weg(ort, { ...stand, ...besiegt(3) })).toEqual(expect.arrayContaining(clique));
+    }
+  });
+
+  it("schickt Nova heim, während novaServer noch unsichtbar in der Tür wartet", () => {
+    const stand = { ankunftSiliconBayGesehen: true };
+    expect(weg("siliconBay", stand, [], 3)).toEqual(expect.arrayContaining(["nova", "novaKeller"]));
+    expect(weg("siliconBay", stand, [], 3)).not.toContain("novaServer");
   });
 
   it("lässt niemanden vor den Augen des Spielers verschwinden", () => {
@@ -136,7 +187,9 @@ describe("nachtsheim", () => {
       const block = blockZur(ablaeufe.figuren.calloway, stunde);
       const veranda = block?.karte === "mapleFalls.aussen";
       const owenWeg = weg("mapleFalls", { endeAkt1Gesehen: true }, [], stunde).includes("owen");
-      expect(veranda && owenWeg, `${stunde} Uhr`).toBe(false);
+      // Mittags saß Owen im Park, während sie von ihm auf dem zweiten Stuhl sprach (Teil 121).
+      const stuhl = blockZur(ablaeufe.figuren.owen, stunde)?.karte === "mapleFalls.aussen";
+      expect(veranda && (owenWeg || !stuhl), `${stunde} Uhr`).toBe(false);
     }
   });
 

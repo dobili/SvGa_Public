@@ -893,7 +893,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 ~ bullyTreyAngesprochen = bullyTreyAngesprochen + 1
 {
 - vorrundeGeschafft  and bullyTreyAngesprochen <= 3: Vorrunde geschafft? Mit Bedenkzeit kann das jeder. #sprecher:trey #stimmung:spoettisch
-- else: {~Da drin spielen sie mit zwei Stunden. Zwei Stunden! Für eine Partie!|Ein Turnier mit Bedenkzeit ist eine Lesestunde.|Die echten Spieler stehen draußen.} #sprecher:trey #stimmung:spoettisch
+- else: {~In der Halle spielen sie mit zwei Stunden. Zwei Stunden! Für eine Partie!|Ein Turnier mit Bedenkzeit ist eine Lesestunde.|Die echten Spieler stehen draußen.} #sprecher:trey #stimmung:spoettisch
 }
 Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 -> trey_angebot

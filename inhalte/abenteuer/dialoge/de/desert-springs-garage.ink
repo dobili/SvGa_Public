@@ -137,7 +137,8 @@ VAR reiheDotFehlerfrei = false
 ~ miraGarageGesehen = true
 // Spieltest Akt 3 (Bündel A): Mira kommt erst bei Dunkelheit (Tomás), die Uhr springt auf den Abend.
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
-Tomás winkt dich in die Garage: Ein Reifen ist platt, und allein hebt er das Rad nicht. #sprecher:erzaehler #szenenbild:brueckeGarageReifen #uhr:11
+Gespielt wird bei uns abends. Fass erst mal mit an, das Rad krieg ich allein nicht hoch. #sprecher:tomas #stimmung:laechelt #schwenk:tomas
+Der Reifen ist platt. Zu zweit hebt ihr das Rad von der Achse. #sprecher:erzaehler #szenenbild:brueckeGarageReifen #uhr:11
 Danach der Ölwechsel. Tomás liegt auf dem Rollbrett unter dem Pick-up, nur seine Beine schauen heraus, und du reichst die Schlüssel an. #sprecher:erzaehler #szenenbild:brueckeGarageOel #uhr:16
 Als es dunkel wird, kommt Mira. Staubig bis zu den Ohren. #sprecher:erzaehler #musik:mira #uhr:abend #szenenbild:aus
 Sie stützt sich auf einen Tisch und sieht dich an. #sprecher:erzaehler
@@ -295,12 +296,12 @@ Die Partie von 1858 habe ich niemandem gezeigt. Man hat nur das Ergebnis gedruck
 - Er war höflich. #sprecher:ambrose #stimmung:nachdenklich
 * [„Er war nie höflich. Er war unerträglich.“]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Der Held stand am Reifenstapel, vier Felder vom Clubtisch; er geht an den Tisch.
-- Das sitzt. Auf dem Clubtisch, zwischen einer Zündkerze und einer Keksdose, liegt die Stellung. #sprecher:erzaehler #gehe:held>8,5 #musik:ambrose.stolpert #erinnerung #bild:stellung1858
+- Das sitzt. Auf dem Clubtisch, zwischen einer Zündkerze und einer Keksdose, liegt die Stellung. #sprecher:erzaehler #gehe:held>8,5 #musik:ambrose.stolpert #erinnerung #bild:stellung1858_vorher
 Weiß steht gut. Der Bauer, den man nehmen und nach Hause gehen konnte. #sprecher:erzaehler
 Und daneben die offene Linie. #sprecher:erzaehler
 Da. Dorthin der Turm. #sprecher:ambrose #stimmung:nachdenklich
 Jetzt du, für Schwarz. Such, was er gesucht hat. #sprecher:ambrose #stimmung:nachdenklich
-Du weißt, dass es ihn gibt: den stillen Zug. Den Läufer, ein Feld zurück – er deckt alles. #sprecher:erzaehler
+Du weißt, dass es ihn gibt: den stillen Zug. Den Läufer, ein Feld zurück – er deckt alles. #sprecher:erzaehler #bild:stellung1858
 Bemerkenswert unnötig. #sprecher:ambrose #stimmung:still
 Er zeigt dir, was er danach spielte. Ein Schach, das nichts bringt. #sprecher:erzaehler #klang:figuren_kippen
 Ein Rückzug. Ein zweites Schach. #sprecher:erzaehler

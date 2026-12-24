@@ -492,6 +492,8 @@
     },
     "ca7Buehne": {
       "quelle": "spiel/eigene/buehne_finale.png",
+      "quelle_fein": "spiel/eigene/f2/buehne_finale.png",
+      "fein": 2,
       "blickziel": true,
       "breite": 96,
       "hoehe": 48,
@@ -588,6 +590,8 @@
     },
     "ca7Tuer": {
       "quelle": "spiel/eigene/tuer_sued_glas.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_glas.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -905,7 +909,7 @@
         "..###################..."
       ]
     },
-    "ca7Limonadenwagen": {
+    "ca7Pommeswagen": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Street_Food_Cart_2.png",
       "breite": 48,
       "hoehe": 48,

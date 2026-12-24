@@ -149,7 +149,11 @@ export function beobachte(seite: Page): string[] {
     // WebKit liefert für Ablehnungen des Browsers oft keinen Stapel; dann wenigstens der Name.
     console.log(`Ausnahme im Browser: ${e.name}: ${e.message} @ ${stelle || "ohne Stapel"}`);
   });
+  let selbsthilfen = 0;
   seite.on("console", (m) => {
+    // Kein Fund, aber im Protokoll, damit eine Häufung auffällt (app/index.html, 24.12.2026).
+    if (m.text().startsWith("Startskript nicht geladen"))
+      console.log(`Selbsthilfe ${++selbsthilfen}: Startskript fehlte, die App lud sich neu`);
     if (m.type() !== "error") return;
     const text = m.text();
     // Fehlende Tondateien und abgebrochene Abrufe beim Neuladen sind kein Fehler des Spiels.
@@ -295,6 +299,8 @@ export async function affenschritt(seite: Page, z: () => number, art: Affenart):
   return `Fenster ${g.width}×${g.height}`;
 }
 
+/** So lange darf die Seite leer sein, bis sie sich selbst geholfen hat (ms). */
+const LEER_HOECHSTENS_MS = 5000;
 /** Länger als so viele Millisekunden ohne jeden Knopf gilt als „kein Ausweg“. */
 const OHNE_AUSWEG_MS = 20_000;
 
@@ -324,7 +330,12 @@ export async function lasseAffenLos(
         })
         .toBe(true);
     }
-    const wo = await ort(seite);
+    let wo = await ort(seite);
+    // Startete die App nicht, lädt app/index.html einmal selbst neu (24.12.2026): kurz abwarten.
+    for (const bis = Date.now() + LEER_HOECHSTENS_MS; wo === "leer" && Date.now() < bis;) {
+      await seite.waitForTimeout(100);
+      wo = await ort(seite);
+    }
     if (wo === "leer") throw new Error(`Leere Seite nach ${protokoll.slice(-5).join(" | ")}`);
     if (wo === "app") {
       // Der Affe hat das Spiel über Zurück oder „Zurück zur App“ verlassen: wieder hinein.

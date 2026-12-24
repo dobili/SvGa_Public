@@ -192,7 +192,7 @@
     },
     {
       "name": "dingKlavier1",
-      "feld": [6, 4],
+      "feld": [18, 11],
       "auf_moebel": true
     },
     {
@@ -206,8 +206,8 @@
       "auf_moebel": true
     },
     {
-      "name": "dingKlavier8",
-      "feld": [6, 3],
+      "name": "dingKlavier9",
+      "feld": [2, 5],
       "auf_moebel": true
     }
   ],

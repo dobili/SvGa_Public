@@ -488,7 +488,7 @@
       "zustand": "gebraucht",
       "stil": "laendlich"
     },
-    "wr5Pappel": {
+    "wr5BirkeHoch": {
       "quelle": "modern-farm/Single_Files_16x16/Trees_16x16/Tree_Birch_Green_Big_16x16.png",
       "breite": 48,
       "hoehe": 80,
@@ -678,6 +678,8 @@
     },
     "wr5Leiterwagen": {
       "quelle": "spiel/eigene/leiterwagen.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/leiterwagen.png",
+      "fein": 2.5,
       "lauf": "waagrecht",
       "breite": 48,
       "hoehe": 32,

@@ -81,6 +81,7 @@
     "mo": 1.089,
     "notzeltjunge": 0.733,
     "nova": 0.917,
+    "nova-pullover": 0.917,
     "odette": 1.054,
     "old-pete": 0.952,
     "oma-ruth": 1.054,
@@ -244,63 +245,5 @@
       "sitzstuhl": 0.935
     }
   },
-  "rad": {
-    "held-0": {
-      "radstehen": {
-        "east": 0.773,
-        "north": 0.778,
-        "west": 0.773,
-        "south": 0.822,
-        "north-east": 0.791,
-        "north-west": 0.791,
-        "south-west": 0.756,
-        "south-east": 0.756
-      },
-      "radfahren": {
-        "east": 0.81,
-        "north": 0.795,
-        "west": 0.81,
-        "south": 0.822,
-        "north-east": 0.791,
-        "north-west": 0.791,
-        "south-west": 0.773,
-        "south-east": 0.773
-      }
-    },
-    "heldin-0": {
-      "radstehen": {
-        "north": 0.919,
-        "south": 0.897,
-        "north-east": 0.919,
-        "north-west": 0.919,
-        "south-west": 0.85,
-        "south-east": 0.85
-      },
-      "radfahren": {
-        "north": 0.919,
-        "south": 0.897,
-        "north-east": 0.919,
-        "north-west": 0.919,
-        "south-west": 0.85,
-        "south-east": 0.85
-      }
-    },
-    "juno": {
-      "radstehen": {
-        "east": 0.921,
-        "south": 0.9,
-        "north-east": 0.921,
-        "north-west": 0.921,
-        "south-west": 0.921,
-        "south-east": 0.897
-      },
-      "radfahren": {
-        "south": 0.9,
-        "north-east": 0.921,
-        "north-west": 0.921,
-        "south-west": 0.921,
-        "south-east": 0.897
-      }
-    }
-  }
+  "rad": {}
 }

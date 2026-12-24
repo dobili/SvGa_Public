@@ -50,11 +50,11 @@
       "feld": [1, 1]
     },
     {
-      "moebel": "tk9Kanister",
+      "moebel": "tk9TankstellenschrankRot",
       "feld": [3, 2]
     },
     {
-      "moebel": "tk9Kanister",
+      "moebel": "tk9TankstellenschrankRot",
       "feld": [4, 2]
     },
     {
@@ -84,7 +84,7 @@
       "feld": [1, 8]
     },
     {
-      "moebel": "mf2KartonOffen",
+      "moebel": "cc4KartonOffen",
       "feld": [1, 5]
     },
     {

@@ -174,7 +174,8 @@ Down in the living room Mom stands between the boxes, looking for the screws for
 By evening the moving truck is gone. Boxes everywhere, the light falling in long, dusty stripes. #sprecher:erzaehler #musik:aus #bild:einzug_wohnzimmer #uhr:abend #schwenk:mf4KartonStapel
 Most of the boxes have just one name on them, yours or hers. #sprecher:erzaehler #bild:aus #schwenk:mutter
 Anything with just one name on it goes in the living room. #sprecher:mutter #stimmung:muede #schwenk:mutter
-Hear that? The waterfall. That's where the name comes from. #sprecher:mutter #stimmung:laechelt
+// Der Held geht zu ihr, bevor er antwortet (Zuruf aus der Ferne, 23.12.2026: Er stand noch an der Tür).
+Hear that? The waterfall. That's where the name comes from. #sprecher:mutter #stimmung:laechelt #gehe:held>mutter>nebenbei #schwenk:mutter
 You get used to it, the realtor says. After a week you don't hear it anymore. #sprecher:mutter #stimmung:nachdenklich
 * [“It's pretty big.”]
     Big. And old. #sprecher:mutter #stimmung:nachdenklich
@@ -182,7 +183,7 @@ You get used to it, the realtor says. After a week you don't hear it anymore. #s
     Me too. #sprecher:mutter #stimmung:bitter #pause
 - Mom doesn't ask how you're doing. You're grateful to her for that. #sprecher:erzaehler
 One more thing. #sprecher:mutter #stimmung:nachdenklich
-She nudges a crate toward you with her foot. Wood, not cardboard. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held #gehe:mutter>held
+She nudges a crate toward you with her foot. Wood, not cardboard. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held
 On the lid, in steep, old-fashioned handwriting: “Whitlock – do not throw away.” #sprecher:erzaehler
 It was in the hall. The previous owner. #sprecher:mutter #stimmung:nachdenklich #bild:aus
 She lived here since … forever, I think. #sprecher:mutter #stimmung:nachdenklich

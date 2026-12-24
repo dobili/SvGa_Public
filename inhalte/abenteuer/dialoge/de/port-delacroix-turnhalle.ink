@@ -227,10 +227,11 @@ Das ist Remy. Er hilft jeden Abend im Zelt. Tagsüber steht er in der Turnhalle 
 ~ brettersammelnBegonnen = true
 // Spieltest Akt 3 (Bündel A): Das Bretter-Sammeln beginnt am Tag nach dem Turnier.
 // Zeitbrücken (9.12.2026): Die Nacht wird erzählt, bevor der Morgen kommt.
+Die Frau mit dem weißen Haar heißt Miss Odile. Sie ist Musiklehrerin und leitet den Club seit dreißig Jahren. #sprecher:erzaehler
+Für heute ist es genug. Im Notzelt ist ein Feldbett frei, neben deiner Mama. Morgen früh kommst du zu mir. #sprecher:odile #stimmung:nachdenklich
 Die Nacht schläfst du im Notzelt auf einem Feldbett neben Mama. Draußen läuft das Wasser ab. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:brueckeNotzeltNacht
 Am nächsten Morgen ist die Halle leer bis auf die Klapptische. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
-Die Frau mit dem weißen Haar heißt Miss Odile. Sie ist Musiklehrerin und leitet den Club seit dreißig Jahren. #sprecher:erzaehler
-Sie legt dein Brett in einen leeren Geigenkasten und schließt den Deckel. #sprecher:erzaehler
+Miss Odile legt dein Brett in einen leeren Geigenkasten und schließt den Deckel. #sprecher:erzaehler
 Da liegt es trocken. Hol es, wenn du es brauchst, nicht vorher. #sprecher:odile #stimmung:nachdenklich
 * [Nicken]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 44): kein Handkarren im Bild; er steht draußen.
@@ -425,7 +426,7 @@ Ein Zug an jedem Brett, dann der nächste Tisch. So geht ein Simultan: Du gehst,
 
 // Nach einem Simultan unter zwei Punkten (portDelacroixSimultanVersucht ohne Bestanden).
 === odile_simultan_nochmal ===
-{portDelacroixSimultanPunkte >= 1: Knapp. In der Dose klingeln ein paar Dollar, aber für das Dach reicht es noch nicht.|Die Kinder haben gewonnen und freuen sich. Die Dose ist fast leer.} #sprecher:odile #stimmung:nachdenklich
+{portDelacroixSimultanPunkte >= 1: Knapp. Im Korb liegen ein paar Dollar, aber für das Dach reicht es noch nicht.|Die Kinder haben gewonnen und freuen sich. Der Korb ist fast leer.} #sprecher:odile #stimmung:nachdenklich
 Noch einmal? Die Kinder bleiben gern sitzen. #sprecher:odile #stimmung:laechelt
 + [Noch eine Runde]
     -> simultan_runde
@@ -447,7 +448,7 @@ Noch einmal? Die Kinder bleiben gern sitzen. #sprecher:odile #stimmung:laechelt
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-Nach dem letzten Zug legt jedes Kind einen Dollar in die Blechdose. Remy hat am dritten Brett knapp verloren, legt seinen Dollar hinein und bleibt sitzen. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
+Nach dem letzten Zug legt jedes Kind einen Dollar in den Korb. Remy hat am dritten Brett knapp verloren, legt seinen Dollar hinein und bleibt sitzen. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
 {batisteGetroffen:Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren, bei Batiste.|Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren.} #sprecher:remy #stimmung:still
 Du redest mit dem Brett. Ich weiß nicht, warum. #sprecher:remy #stimmung:nachdenklich
 Aber du spielst allein. #sprecher:remy #stimmung:nachdenklich
@@ -572,11 +573,11 @@ Läufer sind wichtig für Pläne. #sprecher:lou #stimmung:laechelt
 
 === spendenkasse ===
 {angesehenSpendenkasse:
-    In der Kasse klimpert es. Jemand hat einen Zettel dazugelegt: „Für neue Bretter.“ #sprecher:erzaehler
+    Im Korb liegt mehr als vorher. Jemand hat einen Zettel dazugelegt: „Für neue Bretter.“ #sprecher:erzaehler
     -> END
 }
 ~ angesehenSpendenkasse = true
-Eine Blechdose mit Schlitz: „Für das Musikhaus.“ Darin Münzen, ein Knopf und eine Busfahrkarte. #sprecher:erzaehler
+Ein Korb, daran ein Zettel: „Für das Musikhaus.“ Darin Münzen, ein Knopf und eine Busfahrkarte. #sprecher:erzaehler
 -> END
 
 === notenheft ===

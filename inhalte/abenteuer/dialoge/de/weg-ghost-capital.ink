@@ -26,6 +26,7 @@ VAR weltschachtagBegonnen = false
 VAR weltschachtagErledigt = false
 VAR abeFunkpartie = false
 VAR odetteGetroffen = false
+VAR odetteAmSee = false
 VAR finchKoenigErhalten = false
 VAR finchErledigt = false
 VAR wandererGetroffen = false
@@ -114,7 +115,7 @@ VAR tageszeit = "tag"
 ~ varianteKoenigDerHuegelGelernt = true
 // Roman Kapitel 60: König der Hügel; Ambrose: „Wie wir alle.“ Es klingt nicht traurig.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 12): Abe hält im Bild ein Fernrohr, das Netz hängt am Gestell, der Turm ist rot mit weißem Band.
-Vor dem Leuchtturm, rot mit weißem Band, steht {abeVorgestellt:Abe|ein Mann} neben einem Netz zum Trocknen und sieht durch ein Fernrohr aufs Wasser. #sprecher:erzaehler #musik:leuchtturm
+Vor dem Leuchtturm, rot mit weißem Band, steht {abeVorgestellt:Abe|ein Mann} neben einem Netz zum Trocknen, ein Fernrohr in der Hand, und sieht aufs Wasser. #sprecher:erzaehler #musik:leuchtturm
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Abe Lindgren. Ich pass auf den Turm auf, und der Turm passt auf die Schiffe auf. #sprecher:abe #stimmung:laechelt
@@ -306,6 +307,7 @@ Am Fuß des Leuchtturms steht ein Aufsteller: „20. Juli. Weltschachtag am Seeu
 
 === odette_erstes ===
 ~ odetteGetroffen = true
+~ odetteAmSee = true
 Vor dem Wohnmobil sitzt eine alte Dame in einem Klappstuhl und lacht, als sie dich sieht. #sprecher:erzaehler
 Odette Finch. Mein Wohnmobil heißt Gambit, und ich warte hier auf jemanden, der meine Figuren findet. #sprecher:odette #stimmung:laechelt
 -> odette_hinweis

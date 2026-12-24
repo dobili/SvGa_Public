@@ -62,7 +62,7 @@ VAR finchTurmBGezaehlt = false
 === kira_regel ===
 ~ kiraGetroffen = true
 ~ varianteFalkeUndBisonGelernt = true
-At the foot of the rock towers stands a flat stone table. A girl with a school backpack and a basketball under her arm is setting up pieces on a worn board. #sprecher:erzaehler
+At the foot of the rock towers stands a flat stone table. A girl in a denim jacket with a basketball under her arm is setting up pieces on a worn board. #sprecher:erzaehler
 You don't know these. This is almost chess, only better. #sprecher:kira #stimmung:froh
 I'm Kira. The bus leaves in half an hour, that's enough for one explanation. #sprecher:kira #stimmung:laechelt
 * [“What kind of pieces are those?”]
@@ -163,8 +163,9 @@ She pushes the hawk and the bison over to you. Yours come onto the board when yo
 
 === annek_erstes_treffen ===
 ~ annekGetroffen = true
-// Befund des Autors 13.12.2026 (Foto 23): Annek steht zwischen den Steintischen, nicht am Basketballplatz.
-Between the stone tables in front of the school, a woman in a track jacket is spinning a basketball on one finger. It doesn't fall, and she acts like that's normal. #sprecher:erzaehler
+// Befund des Autors 13.12.2026 (Foto 23): Annek steht vor der Schule, nicht am Basketballplatz. Die Steintische
+// kommen erst mit dem Diplomtag (Fassung hochebene-schule-vor-diplom, 24.12.2026).
+In front of the school, a woman in a track jacket is spinning a basketball on one finger. It doesn't fall, and she acts like that's normal. #sprecher:erzaehler
 Annek Vell. Math and P.E., and bus duty on Tuesdays – looking for someone? #sprecher:annek #stimmung:laechelt
 {kiraGetroffen:
     // Plausibilität Nebenquests (11.12.2026): Annek weiß von Kira, weil der Held es sagt.
@@ -305,7 +306,7 @@ VAR ambroseSprichtWieder = false
 === ereignis_diplom ===
 {
 - not annekSchachGelernt:
-    The poster says “Diploma Day – coming soon!”. Three stone tables are already waiting with boards. #sprecher:erzaehler
+    The poster says “Diploma Day – coming soon!”. Nothing is set up yet. #sprecher:erzaehler
     -> END
 - not diplomtagAufgebaut:
     The poster now says “Diploma Day – tomorrow!”. #sprecher:erzaehler
@@ -411,7 +412,7 @@ Kira comes running across the yard, a stack of painted diplomas in her hands. #s
     In the evening I don't calculate. I look. Tomorrow morning at the school. #sprecher:annek #stimmung:laechelt
 - else:
     {annekGetroffen:Annek|A woman in a tracksuit jacket} is standing in the gym, picking the balls up off the floor. #sprecher:erzaehler
-    The stone tables won't run away. Balls first, then fractions. #sprecher:annek #stimmung:laechelt
+    The board won't run away. Balls first, then fractions. #sprecher:annek #stimmung:laechelt
 }
 -> END
 
@@ -420,10 +421,10 @@ Kira comes running across the yard, a stack of painted diplomas in her hands. #s
 === kira_unterwegs ===
 {
 - tageszeit == "tag":
-    {kiraGetroffen:Kira|A girl with a school backpack} is standing in the schoolyard, eating an apple down to the stalk. #sprecher:erzaehler
+    {kiraGetroffen:Kira|A girl in a denim jacket} is standing in the schoolyard, eating an apple down to the stalk. #sprecher:erzaehler
     Lunch. At one I'm back at the rock towers. #sprecher:kira #stimmung:froh
 - else:
-    {kiraGetroffen:Kira|A girl with a school backpack} is standing in the gym, throwing a ball against the wall, always at the same spot. #sprecher:erzaehler
+    {kiraGetroffen:Kira|A girl in a denim jacket} is standing in the gym, throwing a ball against the wall, always at the same spot. #sprecher:erzaehler
     Forty-eight. Forty-nine. Tomorrow at the rock towers, we'll play there. #sprecher:kira #stimmung:froh
 }
 -> END

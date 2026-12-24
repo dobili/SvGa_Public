@@ -10,7 +10,7 @@ import { useState } from "react";
 import { t } from "../../i18n/sprache";
 import { HOECHSTENS, tonprotokoll } from "../ton/tonprotokoll";
 
-/** Aufklappbares Protokoll mit „Kopieren“; liest beim Öffnen der Seite. */
+/** „Tonprotokoll kopieren“ mit einem Tipp, darunter das Protokoll zum Aufklappen. */
 export function Tonprotokoll() {
   const [text] = useState(tonprotokoll);
   const [kopiert, setzeKopiert] = useState<"ja" | "vonHand" | null>(null);
@@ -24,22 +24,28 @@ export function Tonprotokoll() {
     }
   };
   return (
-    <details data-testid="abenteuer-tonprotokoll">
-      <summary>{t("abenteuer.tonprotokoll.titel")}</summary>
-      <p className="hinweis">{t("abenteuer.tonprotokoll.erklaerung", { anzahl: HOECHSTENS })}</p>
-      {text && (
-        <button type="button" className="knopf-zweit" onClick={() => void kopiere()}>
-          {t("abenteuer.tonprotokoll.kopieren")}
-        </button>
-      )}
+    <div data-testid="abenteuer-tonprotokoll">
+      <button
+        type="button"
+        className="knopf-zweit"
+        disabled={!text}
+        data-testid="abenteuer-tonprotokoll-kopieren"
+        onClick={() => void kopiere()}
+      >
+        {t("abenteuer.tonprotokoll.kopieren")}
+      </button>
       {kopiert && (
         <p className="meldung" role="status">
           {t(kopiert === "ja" ? "autor.kopiert" : "autor.vonHand")}
         </p>
       )}
-      <pre className="autortext" data-testid="abenteuer-tonprotokoll-text">
-        {text || t("abenteuer.tonprotokoll.leer")}
-      </pre>
-    </details>
+      <details open={kopiert === "vonHand"}>
+        <summary>{t("abenteuer.tonprotokoll.titel")}</summary>
+        <p className="hinweis">{t("abenteuer.tonprotokoll.erklaerung", { anzahl: HOECHSTENS })}</p>
+        <pre className="autortext" data-testid="abenteuer-tonprotokoll-text">
+          {text || t("abenteuer.tonprotokoll.leer")}
+        </pre>
+      </details>
+    </div>
   );
 }

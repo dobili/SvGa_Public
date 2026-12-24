@@ -43,7 +43,10 @@ class Pufferquelle extends Knoten {
   constructor() {
     super("quelle");
   }
-  start(): void {
+  /** Ab welcher Sekunde der Datei sie spielt. */
+  versatz = 0;
+  start(...[, versatz = 0]: number[]): void {
+    this.versatz = versatz;
     this.gestartet = true;
   }
   stop(zeit = 0): void {
@@ -91,6 +94,17 @@ describe("Tonspieler", () => {
     await spieler.spieleSchleife("musik", "ambrose.walzer");
     await spieler.spieleSchleife("musik", "ambrose.walzer");
     expect(quellen.map((q) => q.loop)).toEqual([true, false]);
+  });
+
+  it("beginnt einen Klang auf Wunsch mitten in der Datei (Zug, der schon nah ist)", async () => {
+    const { ctx, quellen } = nachbau();
+    const spieler = new Tonspieler(ctx, lade);
+    await spieler.spieleEinmal("kerze", { versatz: 5, pegel: 0.5 });
+    await spieler.spieleEinmal("kerze");
+    expect(quellen.map((q) => [q.gestartet, q.versatz])).toEqual([
+      [true, 5],
+      [true, 0],
+    ]);
   });
 
   it("scheitert das Laden einmal, spielt derselbe Wunsch später doch (Befund 23.12.2026)", async () => {

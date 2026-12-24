@@ -2,7 +2,7 @@
  * Oberflächentests für Hinweise je Gerät (19.10.2026): zu alte Geräte bekommen eine Erklärung
  * statt einer leeren Seite, Safari im Browser den Hinweis auf die Sieben-Tage-Regel.
  */
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { oeffneEinstellungsseite, starteImBrowser } from "./hilfen";
 
 /** Tut so, als fehle die Rückschau in regulären Ausdrücken (Safari vor 16.4). */
@@ -31,6 +31,41 @@ test("modernes Gerät: kein Hinweis, Kasten nach dem Start entfernt", async ({ p
   await expect(page.locator("p[data-zu-alt]")).toBeHidden();
   await starteImBrowser(page);
   await expect(page.locator("#startproblem")).toHaveCount(0);
+});
+
+/** Zählt die Aufrufe von /app/ und bricht das Startskript so oft ab wie `abbrueche`. */
+async function brichStartskriptAb(page: Page, abbrueche: number): Promise<() => number> {
+  let aufrufe = 0;
+  let rest = abbrueche;
+  page.on("request", (r) => {
+    if (r.isNavigationRequest() && r.url().endsWith("/app/")) aufrufe++;
+  });
+  await page.route(/\/assets\/app-[^/]+\.js$/, (weg) =>
+    rest-- > 0 ? weg.abort() : weg.continue(),
+  );
+  return () => aufrufe;
+}
+
+test("Startskript kommt einmal nicht an: Die Seite lädt sich selbst neu und startet (24.12.2026)", async ({
+  page,
+}) => {
+  const aufrufe = await brichStartskriptAb(page, 1);
+  await page.goto("/app/");
+  await expect(page.getByRole("heading", { name: "Buch" })).toBeVisible({ timeout: 15000 });
+  await expect(page.locator("#startproblem")).toHaveCount(0);
+  expect(aufrufe()).toBe(2);
+  // Der Merker ist nach dem Start weg: Der nächste Fehler darf wieder einmal neu laden.
+  expect(await page.evaluate(() => sessionStorage.getItem("svga.startversuch"))).toBeNull();
+});
+
+test("Startskript kommt nie an: nach einem Versuch der Hinweis, keine Schleife", async ({
+  page,
+}) => {
+  const aufrufe = await brichStartskriptAb(page, Infinity);
+  await page.goto("/app/");
+  await expect(page.locator("#startproblem h1[data-haengt]")).toBeVisible({ timeout: 10000 });
+  await page.waitForTimeout(1500);
+  expect(aufrufe()).toBe(2);
 });
 
 test.describe("Safari auf dem iPhone, im Browser", () => {

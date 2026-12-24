@@ -10,7 +10,7 @@ VAR wiederUm = ""
 
 // Dinge, deren Szene eine Person braucht, die gerade nicht da ist (`braucht` in orte.json, S2 23.12.2026).
 === niemand_da ===
-{werFehlt != "":{werFehlt} isn't here right now|There's no one here right now}{wiederUm != "":, not until {wiederUm}:00}. In the menu ☰, “Wait …” skips ahead. #sprecher:erzaehler
+{werFehlt != "":{werFehlt} isn't here right now|The person who can help you here is away right now}{wiederUm != "":, not until {wiederUm}:00}. In the menu ☰, “Wait …” skips ahead. #sprecher:erzaehler
 -> END
 
 === schachuhr ===
@@ -53,6 +53,15 @@ VAR wiederUm = ""
 
 === klavier ===
 {~You press a key. A low note, a little out of tune.|Sheet music with pencil notes lies on the stand.|A piano. The keys in the middle are lighter than the others.} #sprecher:erzaehler
+-> END
+
+// Port Delacroix, Musikhaus als Ruine, und Museum Ironwood (S3, 23.12.2026): Die Sätze folgen dem Bild.
+=== klavier_plane ===
+{~There's a piano under the tarp. The rope is tied tight, and only the pedals peek out.|You knock on the tarp. Underneath, a string hums softly.} #sprecher:erzaehler
+-> END
+
+=== fahrkartenschalter ===
+{~An old ticket counter. No one sits behind the glass anymore. Tickets used to pass through the gap in the counter.|The sign above the glass says “Ticket.” You rattle the little door beside it. It's locked.} #sprecher:erzaehler
 -> END
 
 === automat ===

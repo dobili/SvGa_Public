@@ -438,7 +438,7 @@ Without her name. #sprecher:erzaehler
 }
 Twenty thousand reached. It says here: data set complete. #sprecher:zoe #stimmung:nachdenklich
 Thank you for your participation. #sprecher:zoe #stimmung:nachdenklich
-That's all it says. Benji unzips his vest. #sprecher:erzaehler
+That's all it says. Benji unzips his jacket. #sprecher:erzaehler
 -> END
 
 === testteam_bruecke_danach ===

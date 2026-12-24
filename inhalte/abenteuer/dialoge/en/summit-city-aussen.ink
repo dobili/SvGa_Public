@@ -25,6 +25,9 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL gibFund(kennung)
 
+// Stunde der Spieluhr (App, 0 bis 23): wer nachts da ist (S2, 23.12.2026).
+VAR saison = ""
+VAR stunde = 12
 VAR tageszeit = "tag"
 VAR rivalin = false
 VAR rivale = "Victor"
@@ -329,7 +332,7 @@ Another one with the dragon? The boards stay out until midnight. #sprecher:sol #
 
 === drachenfest_alltag ===
 {~A forgotten piece with wings lies by the dragon fountain.|A marmot sits on the rim of the fountain, whistling.|The lanterns from the festival are still up. At the fountain, a father is explaining the dragon to his son.} #sprecher:erzaehler
-+ [Play a game with the dragon at the festival table]
++ {stunde >= 10 and stunde < 21 and not (saison == "winter" and abschiedGesehen and solKarteGegeben)} [Play a game with the dragon at the festival table]
     -> drachenfest_angebot
 + [Move on]
     -> END

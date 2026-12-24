@@ -22,9 +22,9 @@
  *   eine Aufsteigerichtung (PixelLab liefert vier), die nächstliegende nach NAECHSTE (die Schräge
  *   nimmt ihre waagrechte Hauptrichtung, dort sieht man das Rad von der Seite), sonst das
  *   Standbild des Aufsteigens.
- * - Maßstab (Befund des Autors, 20.12.2026): Fahren und Stehen auf dem Rad werden je Richtung um den
- *   Faktor aus figurhoehen.json (Feld `rad`, pipeline/abenteuer/radhoehen.py) verkleinert, damit
- *   die Figur beim Aufsteigen nicht wächst (radmassstab.mjs).
+ * - Maßstab (Befunde des Autors, 20.12. und 23.12.2026): Der Kopf ist auf dem Rad so breit wie im
+ *   Stand. Wäre er breiter, verkleinerte ein Faktor aus figurhoehen.json (Feld `rad`,
+ *   pipeline/abenteuer/radhoehen.py) die Richtung (radmassstab.mjs); zurzeit gibt es keinen.
  * Abhängigkeiten: sharp, radmassstab.mjs.
  */
 import { existsSync } from "node:fs";

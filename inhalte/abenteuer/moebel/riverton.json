@@ -639,6 +639,8 @@
     },
     "rv5TuerSuedHolz": {
       "quelle": "spiel/eigene/tuer_sued_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_holz.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -816,6 +818,8 @@
     },
     "rv5TuerSuedHell": {
       "quelle": "spiel/eigene/tuer_sued_hell.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_hell.png",
+      "fein": 2.5,
       "kollision": false,
       "art": "tuer",
       "zustand": "gebraucht",
@@ -1186,7 +1190,7 @@
       "zustand": "gebraucht",
       "stil": "klassisch"
     },
-    "rv5Gepaeckwagen": {
+    "rv5RollkofferGelb": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Yellow_Trolley_1.png",
       "breite": 16,
       "hoehe": 32,
@@ -1278,6 +1282,8 @@
     },
     "rv5TuerSuedGlas": {
       "quelle": "spiel/eigene/tuer_sued_glas.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_glas.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -1881,21 +1887,21 @@
       ]
     },
     "rv5Marktstand": {
-      "quelle": "spiel/eigene/n1812/rv5Marktstand/marktstand_riverton.png",
+      "quelle": "spiel/eigene/n2312/marktstand_riverton.png",
       "breite": 80,
-      "hoehe": 48,
+      "hoehe": 64,
       "kollision": true,
       "art": "stand",
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "unten",
-      "maske_fein": ["....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", ".##################.", ".##################.", ".##################.", ".##################."],
-      "maske_fein_von_hand": "Claude 18.12.2026 (Neuzeichnung, Wahl des Autors): die unteren vier Feinreihen (Theke bzw. Karren am Boden) sperren, der Raum hinter der Theke bleibt frei für den Verkäufer",
-      "maske": [".....", ".....", "#####"],
-      "sortierlinie": 46,
-      "quelle_fein": "spiel/eigene/f25/n1812/rv5Marktstand/marktstand_riverton.png",
+      "maske_fein": ["....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", "....................", ".##################.", ".##################.", ".##################.", ".##################."],
+      "maske_fein_von_hand": "Claude 18.12.2026, übernommen 23.12.2026: die unteren vier Feinreihen (Theke am Boden) sperren, der Raum unter dem Dach dahinter bleibt frei für den Verkäufer",
+      "maske": [".....", ".....", ".....", "#####"],
+      "sortierlinie": 62,
+      "quelle_fein": "spiel/eigene/f25/n2312/marktstand_riverton.png",
       "fein": 2.5,
-      "beschreibung": "Marktstand mit dunkelblauer Markise und weißem Wellenrand, leere Theke für die Körbe (Gemini, Wahl B des Autors 18.12.2026)"
+      "beschreibung": "Marktstand mit dunkelblauem Tuch von schräg oben und weißem Wellenrand, tiefe leere Theke für die Körbe (Gemini, Entwurf A des Autors 23.12.2026; vorher fast von vorn gezeichnet)"
     },
     "rv5Obstkarren": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Fruit_Flowers_Cart_1.png",
@@ -2132,8 +2138,40 @@
       "blick": "unten",
       "maske_fein": [".##.", ".###", ".##.", ".##."]
     },
+    "rv37KartonOffen": {
+      "quelle": "spiel/eigene/wohnwagen/karton_offen.png",
+      "quelle_fein": "spiel/eigene/f25/wohnwagen/karton_offen.png",
+      "fein": 2.5,
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "karton",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "blick": "unten",
+      "sortierlinie": 31,
+      "maske_fein": ["........", "........", "........", "........", ".######.", ".######.", ".######.", ".######."],
+      "hinweis": "Offener Umzugskarton mit Zeitungspapier für die Dosenpokale (Slicks Wohnwagen, solange nicht dosenEingepackt); Befund des Autors 23.12.2026: Dort stand eine zertrümmerte Kommode, die im Katalog Karton hieß (Gemini, privat werkzeuge/wohnwagen_2312_einbau.py)"
+    },
+    "rv37KartonZerbrechlich": {
+      "quelle": "spiel/eigene/wohnwagen/karton_zu.png",
+      "quelle_fein": "spiel/eigene/f25/wohnwagen/karton_zu.png",
+      "fein": 2.5,
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "karton",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "blick": "unten",
+      "sortierlinie": 31,
+      "maske_fein": ["........", "........", "........", "........", ".######.", ".######.", ".######.", ".######."],
+      "hinweis": "Zugeklebter Umzugskarton, zweimal „Zerbrechlich“ darauf (Slicks Wohnwagen, ab dosenEingepackt); Befund des Autors 23.12.2026: Dort stand eine zertrümmerte Kommode, die im Katalog Karton hieß (Gemini, privat werkzeuge/wohnwagen_2312_einbau.py)"
+    },
     "rv30PokalDoseRot": {
-      "quelle": "spiel/eigene/pokal_dose_rot.png",
+      "quelle": "spiel/eigene/wohnwagen/pokal_dose_rot.png",
+      "quelle_fein": "spiel/eigene/f25/wohnwagen/pokal_dose_rot.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -2142,11 +2180,13 @@
       "stil": "klassisch",
       "blick": "unten",
       "maske_fein": [".##.", ".###", ".##.", ".##."],
-      "hinweis": "selbstgebastelter Pokal aus einer roten Limodose mit gebogenen Henkeln auf einem Kronkorken (Wohnwagen, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G7, werkzeuge/gemini_gegenstaende_0112.py)",
+      "hinweis": "Pokal aus einer roten Limodose, oben aufgeschnitten und aufgebogen, zwei Henkel aus Blechstreifen (Slicks Wohnwagen; Befund des Autors 23.12.2026: vorher drei gleiche, flach gefärbte Kelche; Gemini, privat werkzeuge/wohnwagen_2312_einbau.py)",
       "sortierlinie": 8
     },
     "rv30PokalDoseBlau": {
-      "quelle": "spiel/eigene/pokal_dose_blau.png",
+      "quelle": "spiel/eigene/wohnwagen/pokal_dose_blau.png",
+      "quelle_fein": "spiel/eigene/f25/wohnwagen/pokal_dose_blau.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -2155,11 +2195,13 @@
       "stil": "klassisch",
       "blick": "unten",
       "maske_fein": [".##.", ".###", ".##.", ".##."],
-      "hinweis": "selbstgebastelter Pokal aus einer blauen Limodose mit gebogenen Henkeln auf einem Kronkorken (Wohnwagen, Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G7, werkzeuge/gemini_gegenstaende_0112.py)",
+      "hinweis": "Pokal aus einer blauen Limodose, die Wand in Streifen geschnitten und wie eine Blüte aufgebogen, Stiel aus Draht (Slicks Wohnwagen; Befund des Autors 23.12.2026: vorher drei gleiche, flach gefärbte Kelche; Gemini, privat werkzeuge/wohnwagen_2312_einbau.py)",
       "sortierlinie": 8
     },
     "rv30PokalDoseGruen": {
-      "quelle": "spiel/eigene/pokal_dose_gruen.png",
+      "quelle": "spiel/eigene/wohnwagen/pokal_dose_gruen.png",
+      "quelle_fein": "spiel/eigene/f25/wohnwagen/pokal_dose_gruen.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,
@@ -2168,7 +2210,7 @@
       "stil": "klassisch",
       "blick": "unten",
       "maske_fein": [".##.", ".###", ".##.", ".##."],
-      "hinweis": "Pokal aus einer grünen Limonadendose, „Bester Verlierer 2017“ (flach gezeichnet, werkzeuge/riverton_schilder_0812.py, 8.12.2026; Wohnwagen, strenge Nachprüfung Akt 2)",
+      "hinweis": "Pokal aus einer verbeulten grünen Limodose, oben ein Blechstern an einem Draht (Slicks Wohnwagen; Befund des Autors 23.12.2026: vorher drei gleiche, flach gefärbte Kelche; Gemini, privat werkzeuge/wohnwagen_2312_einbau.py)",
       "sortierlinie": 8
     },
     "rv5PokalSilber": {
@@ -3557,6 +3599,8 @@
     },
     "rv8GlastuerNord": {
       "quelle": "spiel/eigene/glastuer_nord_doppel.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_nord_doppel.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3570,6 +3614,8 @@
     },
     "rv8GlastuerNordZwischen1": {
       "quelle": "spiel/eigene/glastuer_nord_doppel_zwischen_1.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_nord_doppel_zwischen_1.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3581,6 +3627,8 @@
     },
     "rv8GlastuerNordZwischen2": {
       "quelle": "spiel/eigene/glastuer_nord_doppel_zwischen_2.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_nord_doppel_zwischen_2.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3592,6 +3640,8 @@
     },
     "rv8GlastuerNordOffen": {
       "quelle": "spiel/eigene/glastuer_nord_doppel_offen.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_nord_doppel_offen.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3603,6 +3653,8 @@
     },
     "rv8GlastuerSued": {
       "quelle": "spiel/eigene/glastuer_sued_doppel.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_sued_doppel.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -4688,6 +4740,8 @@
     },
     "rv27Gedenktafel": {
       "quelle": "spiel/eigene/gedenktafel_odum.png",
+      "quelle_fein": "spiel/eigene/f2/gedenktafel_odum.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

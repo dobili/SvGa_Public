@@ -127,7 +127,7 @@ def test_sorte_und_jahreszeit():
     assert sorte("pw7Tanne", "baum") == "nadelbaum"
     assert sorte("wg4Laubbaum", "baum") == "laubbaum"
     assert sorte("cc4Hecke", None) == "busch"
-    assert sorte("ws5Schilf", "pflanze") == "pflanze"
+    assert sorte("ws5Jungtrieb", "pflanze") == "pflanze"
     assert sorte("sa8Baeckerei", "gebaeude") == "haus"
     # Gezeichneter Grashang am Bahndamm: fahl wie das Gras (22.12.2026), der Feuerlöscher bleibt rot
     assert sorte("wc9BoeschungNord", "boden") == "pflanze"

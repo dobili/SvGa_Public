@@ -226,7 +226,7 @@ What you already know: #sprecher:erzaehler
     King of the Hill, from Abe at the lighthouse. One king is already standing in the middle of the board, as if in harbor. #sprecher:erzaehler
 }
 {varianteKoenigsrennenGelernt:
-    Racing Kings, {earlGetroffen:from Earl at the diner|{dotKoenigsrennenErzaehlt:from Dot's garage in Desert Springs|from the park in Maple Falls}}. Two truckers are racing their kings to the top right now. #sprecher:erzaehler
+    Racing Kings, {earlGetroffen:from Earl at the diner|{dotKoenigsrennenErzaehlt:from Dot's garage in Desert Springs|from the park in Maple Falls}}. Both kings stand at the bottom of the board, and they want to get all the way up. #sprecher:erzaehler
 }
 {varianteDracheGelernt:
     Chess with the Dragon, from the festival in Summit City. The glass dragon waits beside the board for its moment. #sprecher:erzaehler
@@ -238,22 +238,22 @@ What you already know: #sprecher:erzaehler
     Duck Chess, from Ray on the prairie. The wooden duck sits right on e4 and won't budge. #sprecher:erzaehler
 }
 {varianteRaeuberschachGelernt:
-    Losing Chess, from the campfire at the camp. A boy is beaming as he gives away his queen. #sprecher:erzaehler
+    Losing Chess, from the campfire at the camp. On one board there isn't a single white piece left. White won. #sprecher:erzaehler
 }
 {varianteTandemGelernt:
-    Bughouse, from the campfire at the camp. Four people at two boards, and everyone talking at once. #sprecher:erzaehler
+    Bughouse, from the campfire at the camp. Two boards lie side by side, a small heap of captured pieces between them. #sprecher:erzaehler
 }
 {varianteFalkeUndBisonGelernt:
     Hawk and Bison, from Kira on the high plateau. The two pieces lie on top in the box. #sprecher:erzaehler
 }
 {varianteNebelschachGelernt:
-    Fog Chess, from Theron in the bayou. A gray veil lies over one board, and two players are guessing. #sprecher:erzaehler
+    Fog Chess, from Theron in the bayou. A gray veil lies over one board. Anything could be under it. #sprecher:erzaehler
 }
 {varianteBlindschachGelernt:
-    Blindfold chess, from Greta at the hut. A woman calls out her moves while staring at the ceiling. #sprecher:erzaehler
+    Blindfold chess, from Greta at the hut. Its board is empty; the pieces stand only in your head. #sprecher:erzaehler
 }
 {varianteSchach960Gelernt:
-    Chess960, from Mabel at the music house. Someone rolls the back rank and groans. #sprecher:erzaehler
+    Chess960, from Mabel at the music house. A die lies beside the board, and the back rank is all jumbled. #sprecher:erzaehler
 }
 // Der Tisch ist Kulisse: Die Sätze zeigen, was dort gespielt wird, ohne ein Versprechen an den
 // Spieler („Kommt bald“). Spielbar gegen Ambrose: Blindschach, Schach960 und seit 26.11.2026 die

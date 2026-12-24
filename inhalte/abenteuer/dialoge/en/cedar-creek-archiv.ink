@@ -175,7 +175,7 @@ I played it because people were standing on the stairs. I wanted them still talk
 === erzaehlung_1858_nein ===
 No. #sprecher:ambrose #stimmung:bitter #pause:3
 The word hangs in the room. #sprecher:erzaehler
-There was a defense. A single quiet move. #sprecher:ambrose #stimmung:nachdenklich
+There was a defense. A quiet move I hadn't reckoned with. #sprecher:ambrose #stimmung:nachdenklich
 It took him forty minutes. #sprecher:ambrose #stimmung:nachdenklich
 He didn't look at me while he did it. Then he moved a bishop back one square, and everything collapsed. #sprecher:ambrose #stimmung:bitter #bild:stellung1858
 Remarkably unnecessary. He was right. #sprecher:ambrose #stimmung:bitter

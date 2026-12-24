@@ -96,6 +96,7 @@ KEIN_TEXT = {
     "UUU": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
     "UUU.": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
     "UUUUU": "Pixelmuster eines Vitrinenstücks (vitrinen_0912.py)",
+    "FEN": "Platzhalter im Aufruf des Werkzeugs (stellungsbild_2312.py), nicht im Bild",
     "GET": "HTTP-Methode der PixelLab-Schnittstelle (kopfneubau.py, pixellab_konto_*.py)",
     "POST": "HTTP-Methode der PixelLab-Schnittstelle (kopfneubau.py)",
     "PATCH": "HTTP-Methode der PixelLab-Schnittstelle (pixellab_konto_umbenennen.py)",

@@ -27,6 +27,7 @@ import {
   RUECKKEHR_EIN_S,
 } from "./musikblende";
 import { Musikspuren, type Musikmessung } from "./musikspuren";
+import { klangziel, type Einmalklang } from "./einmalklang";
 import type { Mischlage } from "./spurenmischung";
 import { spieleMotiv } from "./motivspieler";
 import { ladeTonangaben, stammVon, weicheAnhebung, type Tonangaben } from "./tonangaben";
@@ -226,9 +227,9 @@ export class Tonspieler {
   /**
    * Spielt ein Geräusch einmal (`#klang`); fehlt die Datei, geschieht nichts. Ist die Kennung ein
    * erzeugtes Motiv (ton/motive.ts: aha, hale, blindschach.e4 …), erzeugt der Browser es selbst und
-   * spielt es mit der Musik (Regler „Musik“).
+   * spielt es mit der Musik (Regler „Musik“). Mit `wie` beginnt eine Datei später und spielt leiser (Zug, der schon nah ist).
    */
-  async spieleEinmal(angabe: string): Promise<void> {
+  async spieleEinmal(angabe: string, wie?: Einmalklang): Promise<void> {
     const motiv = motivFuer(angabe);
     if (motiv) {
       spieleMotiv(this.ctx, this.gesamt.musik, motiv);
@@ -241,8 +242,9 @@ export class Tonspieler {
     if (!geladen) return;
     const quelle = this.ctx.createBufferSource();
     quelle.buffer = geladen.puffer;
-    this.verbinde(quelle, this.gesamt.geraeusche, "klang", geladen.stamm, angaben);
-    quelle.start();
+    const ziel = klangziel(this.ctx, this.gesamt.geraeusche, wie);
+    this.verbinde(quelle, ziel, "klang", geladen.stamm, angaben);
+    quelle.start(this.ctx.currentTime, wie?.versatz ?? 0);
   }
 
   /** Belegter Speicher der dekodierten Puffer (Bytes), für Messungen. */

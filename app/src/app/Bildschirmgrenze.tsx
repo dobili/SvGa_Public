@@ -4,16 +4,19 @@
  * Rolle im Gesamtbild: App.tsx fängt jeden Bildschirm einzeln; stürzt einer ab, bleiben Leiste
  * und Navigation (mit nur der Grenze um die ganze App, app/Fehlergrenze.tsx, bliebe nur „Neu
  * laden“). Die Seite sagt freundlich, dass der Fortschritt gespeichert ist (er steht nach jeder
- * Antwort in IndexedDB, Konzept 9.4), und bietet „Zurück“ und „Fehler melden“. Die äußere Grenze
- * bleibt als letzte Rettung. Wechselt der Bildschirm (anderer `schluessel`), beginnt die Grenze
+ * Antwort in IndexedDB, Konzept 9.4), und bietet „Zurück“, „Neu laden“ und „Fehler melden“. Kam nur
+ * eine Datei nicht an (teilladen.ts), sagt sie das und nennt „Neu laden“ zuerst: Manche Browser
+ * holen die Datei erst dann wieder, und in der installierten App gibt es keinen eigenen Knopf dafür
+ * (24.12.2026). Die äußere Grenze bleibt als letzte Rettung. Wechselt der Bildschirm (anderer `schluessel`), beginnt die Grenze
  * ohne Fehler. Ein React-`key` täte das auch, würde aber jeden Bildschirm bei jedem Schritt neu
  * aufbauen (etwa beim Wischen von Abb. 1.26 zu 1.27 ginge die Werkzeugwahl verloren); deshalb
  * der Vergleich in getDerivedStateFromProps.
- * Abhängigkeiten: React, app/Absturzbericht.tsx, i18n.
+ * Abhängigkeiten: React, app/Absturzbericht.tsx, app/teilladen.ts, i18n.
  */
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { t } from "../i18n/sprache";
 import { Absturzbericht } from "./Absturzbericht";
+import { istLadefehler } from "./teilladen";
 
 interface Eigenschaften {
   readonly children: ReactNode;
@@ -40,14 +43,32 @@ export function Absturzseite({
   bericht: string;
   beiZurueck: () => void;
 }) {
+  const ladefehler = istLadefehler(fehler);
+  const zurueck = (
+    <button
+      type="button"
+      className={ladefehler ? "knopf-zweit" : "knopf-haupt"}
+      onClick={beiZurueck}
+    >
+      {t("absturz.zurueck")}
+    </button>
+  );
+  const neuLaden = (
+    <button
+      type="button"
+      className={ladefehler ? "knopf-haupt" : "knopf-zweit"}
+      onClick={() => window.location.reload()}
+    >
+      {t("fehler.neuLaden")}
+    </button>
+  );
   return (
     <div className="bildschirm" data-testid="absturzseite">
       <section className="karte absturzseite" role="alert">
-        <h1 className="karte-titel">{t("absturz.titel")}</h1>
+        <h1 className="karte-titel">{t(ladefehler ? "absturz.ladefehler" : "absturz.titel")}</h1>
         <p>{t("absturz.gespeichert")}</p>
-        <button type="button" className="knopf-haupt" onClick={beiZurueck}>
-          {t("absturz.zurueck")}
-        </button>
+        {ladefehler ? neuLaden : zurueck}
+        {ladefehler ? zurueck : neuLaden}
         <Absturzbericht text={bericht} knopfText={t("absturz.melden")} />
         <details className="absturz-technik">
           <summary>{t("absturz.technisch")}</summary>

@@ -42,7 +42,7 @@ import { figurobjekte } from "../regeln/sichtsperre";
 import { auftrittsplan, type Aufstellung } from "../regeln/auftritt";
 import { gemerkteAufstellung, merkeAufstellung } from "./auftrittsgedaechtnis";
 import { meldeFigurenblick } from "./figurenblick";
-import { begleiterStart } from "./gefolgedaten";
+import { begleiterStart, mitAbgestellten } from "./gefolgedaten";
 import { INNEN_FIGURFAKTOR } from "./weltmassstab";
 import { meldeStandquelle } from "./sicherungswunsch";
 import { anfangsausloeser, meldeKartenanfang } from "./kartenanfang";
@@ -107,7 +107,8 @@ function auftrittFuer(w: Weltdaten, vorher: Aufstellung | null) {
     wartend: w.auftritt.wartend,
     geister: w.geister,
   };
-  const plan = auftrittsplan(vorher, w.kennung, lage);
+  const bekannt = mitAbgestellten(vorher, w.ort, figurobjekte(w.karte));
+  const plan = auftrittsplan(bekannt, w.kennung, lage);
   return { plan, von: w.auftritt.von, start: w.auftritt.start };
 }
 

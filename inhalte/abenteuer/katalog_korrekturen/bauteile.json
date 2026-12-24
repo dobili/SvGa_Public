@@ -9354,7 +9354,7 @@
       }
     ],
     "geprueft": "Claude, Ansicht 28.11.2026",
-    "uebernommen_von": "sd6Steuerhaus"
+    "uebernommen_von": "sd6Kontrollkabine"
   },
   "iw8SchuppenRot": {
     "bauteile": [
@@ -17303,31 +17303,31 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [1, 0, 79, 9],
-        "hinweis": "Querbalken"
+        "rahmen": [0, 15, 80, 35],
+        "hinweis": "Tuch von oben, Firststange hinten"
       },
       {
         "typ": "markise",
-        "rahmen": [8, 9, 72, 31],
-        "hinweis": "gestreift"
+        "rahmen": [0, 35, 80, 42],
+        "hinweis": "Wellenrand vorn"
       },
       {
         "typ": "saeule",
-        "rahmen": [2, 0, 8, 62],
+        "rahmen": [1, 42, 5, 64],
         "hinweis": "Pfosten links"
       },
       {
         "typ": "saeule",
-        "rahmen": [72, 0, 78, 62],
+        "rahmen": [75, 42, 79, 64],
         "hinweis": "Pfosten rechts"
       },
       {
         "typ": "sonstiges",
-        "rahmen": [8, 40, 72, 62],
-        "hinweis": "Theke"
+        "rahmen": [4, 46, 76, 64],
+        "hinweis": "Theke, Platte Zeile 46 bis 54"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht 23.12.2026"
   },
   "rv5Pavillon": {
     "bauteile": [
@@ -21310,7 +21310,7 @@
         "hinweis": "drei Schaltkästen"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026 (gleiche Vorlage wie sd6Steuerhaus, von Hand geprüft)"
+    "geprueft": "Claude, Ansicht 28.11.2026 (gleiche Vorlage wie sd6Kontrollkabine, von Hand geprüft)"
   },
   "sb8LadenBimbum": {
     "bauteile": [
@@ -23104,7 +23104,7 @@
     ],
     "geprueft": "Claude, Ansicht 28.11.2026"
   },
-  "sd6Steuerhaus": {
+  "sd6Kontrollkabine": {
     "bauteile": [
       {
         "typ": "dach",

@@ -16,7 +16,7 @@ Sprecher (``#sprecher``), in Erzählzeilen die Figur, deren Name am Satzanfang s
 „Er“, „Sie“, „Der Mann“ … die zuletzt genannte. Begleiter (sie folgen dem Helden), Ambrose, Held
 und Erzähler sind ausgenommen, Erinnerungen ebenso. Seit 23.12.2026 zählt in Erzählzeilen auch, wer
 in einem späteren Satz oder in einer Aufzählung am Satzanfang steht (sichtbarkeit_namen.py: „… alle
-gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer“, Pavillon Riverton). Drei Befunde:
+gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer“, Pavillon Riverton). Befunde:
 
 - **ausser_sicht** (Hochformat 390 × 844, maßgeblich) und **ausser_sicht_quer** (844 × 390, seit
   4.12.2026 ebenfalls im Dauertest): Die Figur spricht oder handelt, steht aber in keiner möglichen
@@ -26,12 +26,11 @@ gekommen. Pops, Mr. Harlan und Mrs. Albescu stehen am Geländer“, Pavillon Riv
 - **naehe**: Eine Erzählzeile beschreibt Körperkontakt oder Nähe (umarmt, gibt die Hand, klopft auf
   die Schulter, flüstert, steckt dir … an, reicht dir, zeigt dir …), und die Figur steht mehr als
   NAEHE_FELDER Felder vom Helden entfernt.
-
-Die übrigen Funde werden nur gemeldet, wenn sie in jeder möglichen Lage gelten (Fassungen,
-Felder des Helden). Die
-Prüfung kennt keine Tagesabläufe (die Geschichte geht vor, regeln/tagesablauf.ts) und keine
-Variablenwerte. Jeder Fund ist behoben oder steht mit Grund in ``sichtbarkeit_geprueft`` (GEPRUEFT
-passt, GEMELDET wartet). Dauertest: pipeline/tests/test_abenteuer_sichtbarkeit.py („0 offen“).
+- **zuruf**: Der Held spricht jemanden aus der Ferne an (sichtbarkeit_zuruf.py, 23.12.2026).
+Die übrigen Funde gelten in jeder möglichen Lage (Fassungen, Felder des Helden). Die Prüfung kennt keine
+Tagesabläufe (die Geschichte geht vor) und keine Variablenwerte. Jeder Fund ist behoben oder steht mit
+Grund in ``sichtbarkeit_geprueft`` (GEPRUEFT passt, GEMELDET wartet). Dauertest:
+pipeline/tests/test_abenteuer_sichtbarkeit.py („0 offen“).
 
 Aufruf: ``python -m pipeline.abenteuer.sichtbarkeit [--alle] [--bericht DATEI]``.
 Abhängigkeiten: sichtbarkeit_karte.py, sichtbarkeit_kamera.py, anwesenheit.py, inkfluss.py.
@@ -51,6 +50,7 @@ from pipeline.abenteuer.sichtbarkeit_anteil import sichtanteil, weitester_abstan
 from pipeline.abenteuer.sichtbarkeit_geprueft import GEMELDET, GEPRUEFT
 from pipeline.abenteuer.sichtbarkeit_karte import Einstieg, Feld, Karte, heldfelder, lade_karten
 from pipeline.abenteuer.sichtbarkeit_namen import lesetext, satzanfaenge
+from pipeline.abenteuer.sichtbarkeit_zuruf import pruefe_zuruf
 from pipeline.abenteuer.szenenbild import unter_szenenbild
 
 # Mehr Felder Abstand (waagrecht oder senkrecht) verträgt eine Berührung nicht.
@@ -320,6 +320,7 @@ def _schritt(lauf: Lauf, stand: Stand, zeile, datei: str) -> Stand:
     """Eine Zeile: Wege und Schwenk anwenden, prüfen, den Stand für die Nachfolger zurückgeben."""
     gelesen = _zeile_lesen(zeile)
     if gelesen is None:
+        pruefe_zuruf(lauf, stand, zeile, datei)
         return stand
     text, marken = gelesen
     tags = _tags(marken)

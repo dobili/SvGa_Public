@@ -67,6 +67,7 @@ VAR amplatz = true
 // Wetter der Karte (oberwelt/kartenjahreszeit.ts): „schnee“ nach dem Kauf des Werks, sonst „regen“.
 VAR wetter = ""
 VAR ablauf = "szene"
+VAR ausgangCapitalArenaFinale = ""
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -144,10 +145,10 @@ Back onto the dirt road along the railway embankment. The train would be faster,
 - rivertonMontagGesehen:
     The trailer door stands ajar. There's a light on inside. #sprecher:erzaehler
 - nadelRiverton > 0:
-    A trailer by the river, a courier bike leaning beside it. The door is shut; nobody's inside. #sprecher:erzaehler
+    A trailer by the river. The door is shut; nobody's inside. #sprecher:erzaehler
     Slick is still over at the pavilion. You're more likely to find him there than here. #sprecher:erzaehler
 - else:
-    A trailer by the river, a courier bike leaning beside it. The door is shut; nobody's inside. #sprecher:erzaehler
+    A trailer by the river. The door is shut; nobody's inside. #sprecher:erzaehler
 }
 -> END
 
@@ -203,7 +204,7 @@ She doesn't take it right away. #sprecher:erzaehler #pause:2
 That's his. The round handle. #sprecher:albescu #stimmung:froh
 I'd know it anywhere. #sprecher:albescu #stimmung:froh
 She laughs, and at the same time wipes her eyes with the back of her hand. #sprecher:erzaehler
-The lock sticks. It takes both of you and a drop of oil from a little can in her apron. #sprecher:erzaehler #klang:schloss
+The lock sticks. It takes both of you and a drop of oil from a little can in her shirt pocket. #sprecher:erzaehler #klang:schloss
 Then the door opens. #sprecher:erzaehler
 // Anwesenheit (28.11.2026): Sie wartet im Schuppen am Rad (riverton.albescuSchuppen), bis du es
 // genommen hast; draußen steht sie erst danach wieder (orte.json, wenn).
@@ -293,6 +294,10 @@ They don't make mistakes. That's the point. #sprecher:victor #stimmung:bitter
 // (Stimmung fern), nennt sie einen Rechenschieber mit Beleuchtung und sieht weiter hin.
 {
 - not ankunftRivertonGesehen: -> ankunft
+// Im Nachspiel (orte.json, Fassung riverton-aussen-nachspiel) sind die Bildschirme fort (24.12.2026).
+- ausgangCapitalArenaFinale != "":
+    Wooden tables stand on the lawn now, a board with pieces on each. No cables, no screens. #sprecher:erzaehler
+    -> END
 - bildschirmtischeGesehen: -> bildschirmtische_wieder
 }
 ~ bildschirmtischeGesehen = true

@@ -28,6 +28,7 @@ KNOTEN = re.compile(r"^\s*={2,}\s*(\w+)")
 
 # Datei.Knoten → Grund, warum hier kein Bild nötig ist.
 GEPRUEFT: dict[str, str] = {
+    "capital-arena-aussen.halle_betreten": "Nur nachts: Er wartet auf den Stufen, bis es hell ist.",
     "cedar-creek-aussen.team_kommt": "Die Nacht im Lesesaal ist erzählt; die Marke gilt nur alten Ständen.",
     "port-delacroix-aussen.abschied_mama": "Der Zug fährt sichtbar ein (#fahrzeug).",
     "maple-falls-dachboden.erste_nacht": "Die Nacht spielt der Held selbst im Haus.",

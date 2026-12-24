@@ -62,7 +62,7 @@ VAR finchTurmBGezaehlt = false
 === kira_regel ===
 ~ kiraGetroffen = true
 ~ varianteFalkeUndBisonGelernt = true
-Am Fuß der Felstürme steht ein flacher Steintisch. Ein Mädchen mit Schulrucksack und Basketball unter dem Arm stellt Figuren auf ein abgegriffenes Brett. #sprecher:erzaehler
+Am Fuß der Felstürme steht ein flacher Steintisch. Ein Mädchen in Jeansjacke, einen Basketball unter dem Arm, stellt Figuren auf ein abgegriffenes Brett. #sprecher:erzaehler
 Die kennst du nicht. Das hier ist fast Schach, nur besser. #sprecher:kira #stimmung:froh
 Ich bin Kira. Der Bus fährt in einer halben Stunde, das reicht für eine Erklärung. #sprecher:kira #stimmung:laechelt
 * [„Was sind das für Figuren?“]
@@ -163,8 +163,9 @@ Sie schiebt dir den Falken und den Bison hin. Deine kommen aufs Brett, wenn du s
 
 === annek_erstes_treffen ===
 ~ annekGetroffen = true
-// Befund des Autors 13.12.2026 (Foto 23): Annek steht zwischen den Steintischen, nicht am Basketballplatz.
-Zwischen den Steintischen vor der Schule steht eine Frau in Trainingsjacke und lässt einen Basketball auf dem Zeigefinger kreiseln. Er fällt nicht, und sie tut so, als wäre das normal. #sprecher:erzaehler
+// Befund des Autors 13.12.2026 (Foto 23): Annek steht vor der Schule, nicht am Basketballplatz. Die Steintische
+// kommen erst mit dem Diplomtag (Fassung hochebene-schule-vor-diplom, 24.12.2026).
+Vor der Schule steht eine Frau in Trainingsjacke und lässt einen Basketball auf dem Zeigefinger kreiseln. Er fällt nicht, und sie tut so, als wäre das normal. #sprecher:erzaehler
 Annek Vell. Mathematik und Sport, und dienstags Busaufsicht – suchst du jemanden? #sprecher:annek #stimmung:laechelt
 {kiraGetroffen:
     // Plausibilität Nebenquests (11.12.2026): Annek weiß von Kira, weil der Held es sagt.
@@ -306,7 +307,7 @@ VAR ambroseSprichtWieder = false
 === ereignis_diplom ===
 {
 - not annekSchachGelernt:
-    Auf dem Plakat steht „Diplomtag – bald!“. Drei Steintische warten schon mit Brettern. #sprecher:erzaehler
+    Auf dem Plakat steht „Diplomtag – bald!“. Aufgebaut ist noch nichts. #sprecher:erzaehler
     -> END
 - not diplomtagAufgebaut:
     Auf dem Plakat steht jetzt „Diplomtag – morgen!“. #sprecher:erzaehler
@@ -412,7 +413,7 @@ Kira kommt über den Hof gerannt, einen Stapel gemalter Diplome in den Händen. 
     Abends rechne ich nicht. Abends schaue ich. Morgen früh an der Schule. #sprecher:annek #stimmung:laechelt
 - else:
     {annekGetroffen:Annek|Eine Frau in Trainingsjacke} steht in der Turnhalle und sammelt die Bälle vom Boden auf. #sprecher:erzaehler
-    Die Steintische laufen nicht weg. Erst die Bälle, dann die Brüche. #sprecher:annek #stimmung:laechelt
+    Das Brett läuft nicht weg. Erst die Bälle, dann die Brüche. #sprecher:annek #stimmung:laechelt
 }
 -> END
 
@@ -421,10 +422,10 @@ Kira kommt über den Hof gerannt, einen Stapel gemalter Diplome in den Händen. 
 === kira_unterwegs ===
 {
 - tageszeit == "tag":
-    {kiraGetroffen:Kira|Ein Mädchen mit Schulrucksack} steht auf dem Schulhof und isst einen Apfel bis auf den Stiel. #sprecher:erzaehler
+    {kiraGetroffen:Kira|Ein Mädchen in Jeansjacke} steht auf dem Schulhof und isst einen Apfel bis auf den Stiel. #sprecher:erzaehler
     Mittag. Um eins bin ich wieder an den Felstürmen. #sprecher:kira #stimmung:froh
 - else:
-    {kiraGetroffen:Kira|Ein Mädchen mit Schulrucksack} steht in der Turnhalle und wirft einen Ball gegen die Wand, immer auf dieselbe Stelle. #sprecher:erzaehler
+    {kiraGetroffen:Kira|Ein Mädchen in Jeansjacke} steht in der Turnhalle und wirft einen Ball gegen die Wand, immer auf dieselbe Stelle. #sprecher:erzaehler
     Achtundvierzig. Neunundvierzig. Morgen an den Felstürmen, da spielen wir. #sprecher:kira #stimmung:froh
 }
 -> END

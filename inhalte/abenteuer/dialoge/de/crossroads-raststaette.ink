@@ -226,7 +226,7 @@ Was du schon kennst: #sprecher:erzaehler
     König der Hügel, von Abe am Leuchtturm. Ein König steht schon mitten auf dem Brett, wie im Hafen. #sprecher:erzaehler
 }
 {varianteKoenigsrennenGelernt:
-    Königsrennen, {earlGetroffen:von Earl am Diner|{dotKoenigsrennenErzaehlt:aus Dots Garage in Desert Springs|aus dem Park in Maple Falls}}. Zwei Fernfahrer jagen ihre Könige gerade um die Wette nach oben. #sprecher:erzaehler
+    Königsrennen, {earlGetroffen:von Earl am Diner|{dotKoenigsrennenErzaehlt:aus Dots Garage in Desert Springs|aus dem Park in Maple Falls}}. Beide Könige stehen unten am Brett und wollen nach ganz oben. #sprecher:erzaehler
 }
 {varianteDracheGelernt:
     Schach mit dem Drachen, vom Fest in Summit City. Der Glasdrache wartet neben dem Brett auf seinen Einsatz. #sprecher:erzaehler
@@ -238,22 +238,22 @@ Was du schon kennst: #sprecher:erzaehler
     Entenschach, von Ray in der Prärie. Die Holzente steht mitten auf e4 und rührt sich nicht. #sprecher:erzaehler
 }
 {varianteRaeuberschachGelernt:
-    Räuberschach, vom Lagerfeuer im Camp. Ein Junge verschenkt strahlend seine Dame. #sprecher:erzaehler
+    Räuberschach, vom Lagerfeuer im Camp. Auf einem Brett steht keine einzige weiße Figur mehr. Weiß hat gewonnen. #sprecher:erzaehler
 }
 {varianteTandemGelernt:
-    Tandem, vom Lagerfeuer im Camp. Vier Leute an zwei Brettern, und alle reden durcheinander. #sprecher:erzaehler
+    Tandem, vom Lagerfeuer im Camp. Zwei Bretter liegen dicht nebeneinander, dazwischen ein Häufchen geschlagener Figuren. #sprecher:erzaehler
 }
 {varianteFalkeUndBisonGelernt:
     Falke und Bison, von Kira auf der Hochebene. Die zwei Figuren liegen obenauf in der Kiste. #sprecher:erzaehler
 }
 {varianteNebelschachGelernt:
-    Nebelschach, von Theron im Bayou. Über einem Brett liegt ein grauer Schleier, und zwei Spieler raten. #sprecher:erzaehler
+    Nebelschach, von Theron im Bayou. Über einem Brett liegt ein grauer Schleier. Darunter könnte alles stehen. #sprecher:erzaehler
 }
 {varianteBlindschachGelernt:
-    Blindschach, von Greta an der Hütte. Eine Frau sagt ihre Züge an und sieht dabei an die Decke. #sprecher:erzaehler
+    Blindschach, von Greta an der Hütte. Das Brett dafür ist leer, die Figuren stehen nur im Kopf. #sprecher:erzaehler
 }
 {varianteSchach960Gelernt:
-    Schach960, von Mabel am Musikhaus. Jemand würfelt die Grundreihe aus und stöhnt. #sprecher:erzaehler
+    Schach960, von Mabel am Musikhaus. Neben dem Brett liegt ein Würfel, und die Grundreihe steht kreuz und quer. #sprecher:erzaehler
 }
 // Der Tisch ist Kulisse: Die Sätze zeigen, was dort gespielt wird, ohne ein Versprechen an den
 // Spieler („Kommt bald“). Spielbar gegen Ambrose: Blindschach, Schach960 und seit 26.11.2026 die

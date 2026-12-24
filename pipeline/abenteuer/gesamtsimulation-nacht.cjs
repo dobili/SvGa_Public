@@ -37,11 +37,13 @@ function nachtsHeim(u, st, ort, ziele, gilt) {
   const da = ort.figuren.filter((f) => !f.wenn || gilt(st, f.wenn));
   const nameVon = (f) => f.kennung.slice(f.kennung.indexOf(".") + 1);
   const szene = (f) => f.nachtszene === true || (f.nachtszene && gilt(st, f.nachtszene));
-  const wach = new Set(da.filter(szene).map((f) => person(nameVon(f)) || nameVon(f)));
+  // Wer noch unsichtbar auf den Auftritt wartet (novaServer), hält nur sich selbst, nicht die Person.
+  const wartet = (f) => Boolean(f.auftritt?.wartet) && gilt(st, f.auftritt.wartet);
+  const wach = new Set(da.filter((f) => szene(f) && !wartet(f)).map((f) => person(nameVon(f)) || nameVon(f)));
   for (const f of da) {
     const name = nameVon(f);
     const p = person(name);
-    if (wach.has(p || name)) continue;
+    if (wach.has(p || name) || szene(f)) continue;
     const ablauf = p && u.ablaeufe[p];
     if (name === "ambrose" || !geschichteRuht(ort, st, gilt, ablauf?.kind === true)) {
       const regel = f.nachts_heim;
@@ -76,14 +78,19 @@ function statistenzeiten(datei) {
   return Object.fromEntries(objekte.filter((o) => o.type === "statist").map((o) => [o.name, wann(o) || "immer"]));
 }
 
+/** Steht ein Statist mit dieser Tageszeit gerade da? Beispiel: „tag“ (6 bis 22 Uhr), 3 Uhr → false. */
+function statistDa(wann, stunde) {
+  const zeit = STATISTENZEIT[wann];
+  return Boolean(wann) && (stunde == null || !zeit || imBlock({ von: zeit[0], bis: zeit[1] }, stunde));
+}
+
 /** Dinge, die eine Person brauchen, wie mitBraucht in regeln/brauchtfigur.ts: ohne sie „niemand_da“. */
 function mitBraucht(welt, st, a, objekte, gilt) {
-  if (!a?.braucht || objekte.some((o) => o.name === a.braucht)) return a;
-  const wann = welt.statisten[st.karte]?.[a.braucht];
-  const zeit = STATISTENZEIT[wann];
-  if (wann && (st.stunde == null || !zeit || imBlock({ von: zeit[0], bis: zeit[1] }, st.stunde))) return a;
+  // Der Auslöser kann heißen wie die Person (Henrik im Gasthaus): Er zählt nicht als sie.
+  if (!a?.braucht || objekte.some((o) => o.name === a.braucht && o.typ !== "ausloeser")) return a;
+  if (statistDa(welt.statisten[st.karte]?.[a.braucht], st.stunde)) return a;
   if (a.braucht_wenn && !gilt(st, a.braucht_wenn)) return a;
   return { ...a, dialog: "ansehen-dinge.niemand_da" };
 }
 
-module.exports = { statistenzeiten, mitBraucht, imBlock, geschichteRuht, nachtsHeim, ankunftszeit };
+module.exports = { statistenzeiten, statistDa, mitBraucht, imBlock, geschichteRuht, nachtsHeim, ankunftszeit };

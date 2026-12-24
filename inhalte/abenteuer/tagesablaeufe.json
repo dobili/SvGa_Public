@@ -41,13 +41,18 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 5,
+          "bis": 23,
           "karte": "wegGhostCapital.leuchtturm",
           "feld": [68, 15],
           "tut": "steht"
         },
         {
           "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
           "von": 5,
           "bis": 8
         }
@@ -210,6 +215,7 @@
       "folgt_geschichte": true
     },
     "annek": {
+      "fest_wenn": "diplomtagAufgebaut und nicht diplomFertig",
       "ort": "hochebene",
       "kind": false,
       "questorte": ["hochebene.schule"],
@@ -270,11 +276,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 7
         }
       ]
@@ -308,13 +314,18 @@
           "tut": "steht"
         },
         {
-          "art": "schlaf",
+          "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 0,
+          "von": 5,
           "bis": 6
         }
       ]
@@ -384,15 +395,16 @@
           "feld": [20, 13],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "nachtmensch": "musiker"
     },
     "bea": {
       "ort": "capitalArena",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 8,
           "karte": "capitalArena.halle",
           "feld": [16, 16],
@@ -409,31 +421,23 @@
         {
           "art": "freizeit",
           "von": 16,
-          "bis": 21,
+          "bis": 19,
           "karte": "capitalArena.aussen",
           "feld": [23, 45],
           "tut": "sitzt"
         },
         {
           "art": "nacht",
+          "von": 19,
+          "bis": 21,
+          "karte": "capitalArena.ubahnhof",
+          "feld": [19, 12],
+          "tut": "sitzt"
+        },
+        {
+          "art": "zuhause",
           "von": 21,
-          "bis": 22,
-          "karte": "capitalArena.ubahnhof",
-          "feld": [19, 12],
-          "tut": "sitzt"
-        },
-        {
-          "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        },
-        {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "capitalArena.ubahnhof",
-          "feld": [19, 12],
-          "tut": "sitzt"
+          "bis": 7
         }
       ]
     },
@@ -489,11 +493,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 7
         }
       ]
@@ -602,7 +606,8 @@
           "von": 3,
           "bis": 6
         }
-      ]
+      ],
+      "nachtmensch": "musiker"
     },
     "boateng": {
       "ort": "cedarCreek",
@@ -666,7 +671,7 @@
     },
     "botClara": {
       "ort": "wegMapleCedar",
-      "kind": true,
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
@@ -703,6 +708,16 @@
         {
           "art": "zuhause",
           "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 7
         }
       ]
@@ -759,7 +774,7 @@
     },
     "botElla": {
       "ort": "riverton",
-      "kind": true,
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
@@ -796,6 +811,16 @@
         {
           "art": "zuhause",
           "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 7
         }
       ]
@@ -990,21 +1015,8 @@
       "ort": "kuerbishof",
       "bloecke": [
         {
-          "art": "schlaf",
-          "von": 2,
-          "bis": 5
-        },
-        {
-          "art": "nacht",
-          "von": 5,
-          "bis": 6,
-          "karte": "kuerbishof.hof",
-          "feld": [42, 27],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 12,
           "karte": "kuerbishof.hof",
           "feld": [42, 27],
@@ -1029,10 +1041,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 2,
+          "bis": 23,
           "karte": "kuerbishof.hof",
           "feld": [39, 30],
           "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -1096,7 +1113,7 @@
     },
     "botJakob": {
       "ort": "riverton",
-      "kind": true,
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
@@ -1133,6 +1150,16 @@
         {
           "art": "zuhause",
           "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 7
         }
       ]
@@ -1399,21 +1426,8 @@
       "ort": "kuerbishof",
       "bloecke": [
         {
-          "art": "schlaf",
-          "von": 1,
-          "bis": 4
-        },
-        {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
-          "karte": "kuerbishof.hof",
-          "feld": [21, 23],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 11,
           "karte": "kuerbishof.hof",
           "feld": [21, 23],
@@ -1438,10 +1452,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 23,
           "karte": "kuerbishof.hof",
           "feld": [22, 28],
           "tut": "steht"
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -1497,7 +1516,7 @@
     },
     "botPia": {
       "ort": "riverton",
-      "kind": true,
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
@@ -1534,6 +1553,16 @@
         {
           "art": "zuhause",
           "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 7
         }
       ]
@@ -1590,7 +1619,7 @@
     },
     "botRonja": {
       "ort": "wegMapleCedar",
-      "kind": true,
+      "kind": false,
       "bloecke": [
         {
           "art": "freizeit",
@@ -1627,6 +1656,16 @@
         {
           "art": "zuhause",
           "von": 21,
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 7
         }
       ]
@@ -1805,22 +1844,18 @@
         {
           "art": "freizeit",
           "von": 20,
-          "bis": 23,
+          "bis": 5,
           "karte": "desertSprings.aussen",
           "feld": [14, 17],
           "tut": "steht"
-        },
-        {
-          "art": "zuhause",
-          "von": 23,
-          "bis": 5
         },
         {
           "art": "schlaf",
           "von": 5,
           "bis": 8
         }
-      ]
+      ],
+      "nachtmensch": "nachtschwaermer"
     },
     "calloway": {
       "ort": "mapleFalls",
@@ -1911,7 +1946,7 @@
     },
     "celeste": {
       "ort": "portDelacroix",
-      "kind": false,
+      "kind": true,
       "questorte": ["portDelacroix.werkstatt"],
       "fest_wenn": "nicht celesteNachPartieGesehen",
       "bloecke": [
@@ -1942,16 +1977,6 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 2
-        },
-        {
-          "art": "schlaf",
-          "von": 2,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
           "bis": 7
         }
       ]
@@ -2157,6 +2182,7 @@
     "darlene": {
       "ort": "crossroads",
       "kind": false,
+      "fest_wenn": "nicht raststaetteBetreten oder nicht darleneGetroffen",
       "bloecke": [
         {
           "art": "freizeit",
@@ -2201,16 +2227,16 @@
         {
           "art": "zuhause",
           "von": 22,
-          "bis": 0
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 3,
+          "von": 5,
           "bis": 6
         }
       ]
@@ -2219,11 +2245,6 @@
       "ort": "siliconBay",
       "kind": false,
       "bloecke": [
-        {
-          "art": "zuhause",
-          "von": 4,
-          "bis": 7
-        },
         {
           "art": "freizeit",
           "von": 7,
@@ -2267,20 +2288,20 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 22,
+          "bis": 23,
           "karte": "siliconBay.hafen",
           "feld": [29, 27],
           "tut": "steht"
         },
         {
-          "art": "zuhause",
-          "von": 22,
-          "bis": 1
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
         },
         {
-          "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "art": "zuhause",
+          "von": 5,
+          "bis": 7
         }
       ]
     },
@@ -2323,16 +2344,11 @@
         {
           "art": "zuhause",
           "von": 20,
-          "bis": 21
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 21,
-          "bis": 0
-        },
-        {
-          "art": "zuhause",
-          "von": 0,
+          "von": 23,
           "bis": 5
         }
       ]
@@ -2485,11 +2501,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -2550,11 +2566,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 7
         }
       ]
@@ -2665,16 +2681,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 3,
+          "von": 5,
           "bis": 6
         }
       ]
@@ -2745,7 +2761,8 @@
           "tut": "steht"
         }
       ],
-      "vielfalt_ausnahme": "roboter"
+      "vielfalt_ausnahme": "roboter",
+      "nachtmensch": "roboter"
     },
     "ezra": {
       "ort": "pinewoodCamp",
@@ -2753,7 +2770,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 8,
           "karte": "pinewoodCamp.aussen",
           "feld": [32, 4],
@@ -2794,20 +2811,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "pinewoodCamp.aussen",
           "feld": [24, 14],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "zuhause",
-          "von": 3,
-          "bis": 6
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -3003,11 +3015,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 7
         }
       ]
@@ -3064,11 +3076,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 6
         }
       ]
@@ -3178,7 +3190,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 7,
+          "von": 5,
           "bis": 9,
           "karte": "summitCity.bergladen",
           "feld": [9, 5],
@@ -3208,12 +3220,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "zuhause",
-          "von": 2,
-          "bis": 7
+          "bis": 5
         }
       ]
     },
@@ -3362,23 +3369,20 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 23,
           "karte": "portDelacroix.werkstatt",
           "feld": [4, 10],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         },
         {
-          "art": "nacht",
-          "von": 4,
-          "bis": 7,
-          "karte": "portDelacroix.werkstatt",
-          "feld": [4, 10],
-          "tut": "sitzt"
+          "art": "zuhause",
+          "von": 5,
+          "bis": 7
         }
       ]
     },
@@ -3388,7 +3392,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 8,
           "karte": "pinewoodCamp.aussen",
           "feld": [51, 9],
@@ -3434,12 +3438,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "zuhause",
-          "von": 2,
-          "bis": 6
+          "bis": 5
         }
       ]
     },
@@ -3495,11 +3494,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 6
         }
       ]
@@ -3550,7 +3549,7 @@
           "bis": 7
         }
       ],
-      "fest_wenn": "nicht ankunftCedarCreekGesehen"
+      "fest_wenn": "nicht ankunftCedarCreekGesehen oder (zwillingeStreitOffen und nicht teamAngekommen)"
     },
     "zwillinge": {
       "ort": "cedarCreek",
@@ -3594,7 +3593,7 @@
           "bis": 7
         }
       ],
-      "fest_wenn": "nicht ankunftCedarCreekGesehen"
+      "fest_wenn": "nicht ankunftCedarCreekGesehen oder (zwillingeStreitOffen und nicht teamAngekommen)"
     },
     "joss": {
       "ort": "hochebene",
@@ -3644,11 +3643,11 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 2
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 2,
+          "von": 23,
           "bis": 5
         },
         {
@@ -3713,11 +3712,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 7
         }
       ]
@@ -3727,11 +3726,15 @@
       "kind": true,
       "vielfalt_ausnahme": "zwei_plaetze_vorgabe_d8",
       "questorte": ["mapleFalls.clubraum"],
-      "fest_wenn": "junoGetroffen und nicht clubBeigetreten",
+      "fest_wenn": "junoGetroffen und nicht clubBeigetreten und nicht schulVormittagGesehen",
       "fest_auf": [
         {
           "wenn": "nicht junoGetroffen und nicht clubBeigetreten",
           "karte": "mapleFalls.aussen"
+        },
+        {
+          "wenn": "schulVormittagGesehen und nicht clubBeigetreten",
+          "karte": "mapleFalls.clubraum"
         },
         {
           "wenn": "clubBeigetreten und nicht aufbruchGesehen und nicht aufbruchBesprochen und (nicht reiheJunoBestanden oder (stunde >= 7 und stunde < 21))",
@@ -3777,11 +3780,11 @@
     },
     "kade": {
       "ort": "capitalArena",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 10,
           "karte": "capitalArena.halle",
           "feld": [12, 19],
@@ -3798,31 +3801,23 @@
         {
           "art": "freizeit",
           "von": 18,
-          "bis": 21,
+          "bis": 19,
           "karte": "capitalArena.innenstadt",
           "feld": [31, 50],
           "tut": "sitzt"
         },
         {
           "art": "nacht",
+          "von": 19,
+          "bis": 21,
+          "karte": "capitalArena.ubahnhof",
+          "feld": [12, 12],
+          "tut": "sitzt"
+        },
+        {
+          "art": "zuhause",
           "von": 21,
-          "bis": 22,
-          "karte": "capitalArena.ubahnhof",
-          "feld": [12, 12],
-          "tut": "sitzt"
-        },
-        {
-          "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        },
-        {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "capitalArena.ubahnhof",
-          "feld": [12, 12],
-          "tut": "sitzt"
+          "bis": 7
         }
       ]
     },
@@ -3841,7 +3836,8 @@
         }
       ],
       "questorte": ["wegSiliconDelacroix.faehre"],
-      "vielfalt_ausnahme": "dienst_am_steuer"
+      "vielfalt_ausnahme": "dienst_am_steuer",
+      "nachtmensch": "faehre"
     },
     "kettering": {
       "ort": "cedarCreek",
@@ -3899,7 +3895,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "wegIronwoodSilicon.glasbruecke",
           "feld": [69, 8],
@@ -3924,23 +3920,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "wegIronwoodSilicon.raststaette",
           "feld": [31, 14],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "nacht",
-          "von": 3,
-          "bis": 6,
-          "karte": "wegIronwoodSilicon.raststaette",
-          "feld": [31, 14],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -3990,7 +3978,7 @@
     },
     "kit": {
       "ort": "summitCity",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
@@ -4035,16 +4023,6 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 22
-        },
-        {
-          "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        },
-        {
-          "art": "zuhause",
-          "von": 1,
           "bis": 7
         }
       ]
@@ -4055,7 +4033,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 8,
           "karte": "wegIronwoodSilicon.rasthaus",
           "feld": [9, 4],
@@ -4101,12 +4079,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "zuhause",
-          "von": 2,
-          "bis": 6
+          "bis": 5
         }
       ]
     },
@@ -4185,11 +4158,6 @@
       ],
       "bloecke": [
         {
-          "art": "zuhause",
-          "von": 3,
-          "bis": 7
-        },
-        {
           "art": "freizeit",
           "von": 7,
           "bis": 9,
@@ -4232,12 +4200,17 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
+          "bis": 7
         }
       ]
     },
@@ -4342,7 +4315,8 @@
           "feld": [8, 9],
           "tut": "sitzt"
         }
-      ]
+      ],
+      "nachtmensch": "sternwarte"
     },
     "mae": {
       "ort": "pinewoodCamp",
@@ -4433,27 +4407,27 @@
         {
           "art": "zuhause",
           "von": 22,
-          "bis": 1
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 4,
+          "von": 5,
           "bis": 8
         }
       ]
     },
     "marcus": {
       "ort": "capitalArena",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 7,
           "bis": 8,
           "karte": "capitalArena.halle",
           "feld": [6, 15],
@@ -4470,31 +4444,23 @@
         {
           "art": "freizeit",
           "von": 16,
-          "bis": 21,
+          "bis": 19,
           "karte": "capitalArena.innenstadt",
           "feld": [30, 51],
           "tut": "sitzt"
         },
         {
           "art": "nacht",
+          "von": 19,
+          "bis": 21,
+          "karte": "capitalArena.ubahnhof",
+          "feld": [3, 9],
+          "tut": "sitzt"
+        },
+        {
+          "art": "zuhause",
           "von": 21,
-          "bis": 22,
-          "karte": "capitalArena.ubahnhof",
-          "feld": [3, 9],
-          "tut": "sitzt"
-        },
-        {
-          "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        },
-        {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "capitalArena.ubahnhof",
-          "feld": [3, 9],
-          "tut": "sitzt"
+          "bis": 7
         }
       ]
     },
@@ -4567,22 +4533,23 @@
         {
           "art": "arbeit",
           "von": 14,
-          "bis": 4,
+          "bis": 5,
           "karte": "capitalArena.ubahnhof",
           "feld": [18, 10],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 4,
-          "bis": 7
+          "von": 5,
+          "bis": 8
         },
         {
           "art": "zuhause",
-          "von": 7,
+          "von": 8,
           "bis": 10
         }
-      ]
+      ],
+      "nachtmensch": "nachtschwaermer"
     },
     "mutter": {
       "ort": "mapleFalls",
@@ -4692,7 +4659,8 @@
           "von": 5,
           "bis": 9
         }
-      ]
+      ],
+      "nachtmensch": "sternwarte"
     },
     "nova": {
       "kind": true,
@@ -4762,11 +4730,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 7
         }
       ]
@@ -4826,23 +4794,20 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "portDelacroix.turnhalle",
           "feld": [18, 5],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         },
         {
-          "art": "nacht",
-          "von": 3,
-          "bis": 7,
-          "karte": "portDelacroix.turnhalle",
-          "feld": [18, 5],
-          "tut": "sitzt"
+          "art": "zuhause",
+          "von": 5,
+          "bis": 7
         }
       ]
     },
@@ -4962,11 +4927,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 4
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 4,
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 7
         }
       ]
@@ -5018,19 +4988,19 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 23,
           "karte": "pelikaninsel.pfahlhaus",
           "feld": [6, 5],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 3,
+          "von": 5,
           "bis": 7
         }
       ]
@@ -5066,13 +5036,18 @@
         {
           "art": "nacht",
           "von": 20,
-          "bis": 5,
+          "bis": 23,
           "karte": "kuerbishof.hof",
           "feld": [9, 24],
           "tut": "steht"
         },
         {
           "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
           "von": 5,
           "bis": 8
         }
@@ -5141,22 +5116,6 @@
         {
           "art": "arbeit",
           "von": 7,
-          "bis": 12,
-          "karte": "mapleFalls.aussen",
-          "feld": [5, 32],
-          "tut": "sitzt"
-        },
-        {
-          "art": "freizeit",
-          "von": 12,
-          "bis": 14,
-          "karte": "mapleFalls.park",
-          "feld": [17, 11],
-          "tut": "sitzt"
-        },
-        {
-          "art": "arbeit",
-          "von": 14,
           "bis": 17,
           "karte": "mapleFalls.aussen",
           "feld": [5, 32],
@@ -5165,6 +5124,14 @@
         {
           "art": "freizeit",
           "von": 17,
+          "bis": 18,
+          "karte": "mapleFalls.park",
+          "feld": [17, 11],
+          "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 18,
           "bis": 21,
           "karte": "mapleFalls.park",
           "feld": [15, 28],
@@ -5217,16 +5184,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 3,
+          "von": 5,
           "bis": 7
         }
       ]
@@ -5445,11 +5412,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 7
         }
       ],
@@ -5461,7 +5428,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 9,
           "karte": "wegSummitCrossroads.praerie",
           "feld": [23, 95],
@@ -5510,18 +5477,13 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "zuhause",
-          "von": 2,
-          "bis": 6
+          "bis": 5
         }
       ]
     },
     "remy": {
       "ort": "portDelacroix",
-      "kind": false,
+      "kind": true,
       "fest_wenn": "nicht bretterTurnhalleGesehen oder nicht odileHandGegeben",
       "fest_auf": [
         {
@@ -5573,16 +5535,6 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 22
-        },
-        {
-          "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        },
-        {
-          "art": "zuhause",
-          "von": 1,
           "bis": 7
         }
       ]
@@ -5652,11 +5604,6 @@
       "kind": false,
       "bloecke": [
         {
-          "art": "zuhause",
-          "von": 2,
-          "bis": 7
-        },
-        {
           "art": "freizeit",
           "von": 7,
           "bis": 9,
@@ -5688,7 +5635,12 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
+          "bis": 7
         }
       ]
     },
@@ -5747,11 +5699,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 6
         }
       ]
@@ -5859,7 +5811,7 @@
       "bloecke": [
         {
           "art": "arbeit",
-          "von": 6,
+          "von": 5,
           "bis": 14,
           "karte": "wegSiliconDelacroix.faehre",
           "feld": [17, 25],
@@ -5892,12 +5844,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "zuhause",
-          "von": 2,
-          "bis": 6
+          "bis": 5
         }
       ]
     },
@@ -5981,6 +5928,15 @@
           "karte": "riverton.aussen",
           "feld": [17, 18],
           "tut": "sitzt"
+        },
+        {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "riverton.aussen",
+          "feld": [17, 18],
+          "tut": "sitzt",
+          "wenn": "slickAbschiedGesehen"
         },
         {
           "art": "arbeit",
@@ -6079,16 +6035,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 1
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 4,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -6170,7 +6126,7 @@
           "von": 21,
           "bis": 23,
           "karte": "ironwood.kantine",
-          "feld": [10, 9],
+          "feld": [16, 10],
           "tut": "steht",
           "blick": "unten"
         },
@@ -6219,13 +6175,8 @@
     },
     "theo": {
       "ort": "siliconBay",
-      "kind": false,
+      "kind": true,
       "bloecke": [
-        {
-          "art": "zuhause",
-          "von": 2,
-          "bis": 7
-        },
         {
           "art": "freizeit",
           "von": 7,
@@ -6269,12 +6220,7 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 2
+          "bis": 7
         }
       ],
       "fest_auf": [
@@ -6290,7 +6236,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 9,
           "karte": "bayou.steg",
           "feld": [17, 20],
@@ -6329,14 +6275,14 @@
           "tut": "steht"
         },
         {
-          "art": "schlaf",
+          "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
         },
         {
-          "art": "zuhause",
-          "von": 0,
-          "bis": 6
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -6346,7 +6292,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "capitalArena.halle",
           "feld": [21, 17],
@@ -6371,39 +6317,23 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 22,
+          "bis": 23,
           "karte": "capitalArena.ubahnhof",
           "feld": [26, 12],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        },
-        {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "capitalArena.ubahnhof",
-          "feld": [26, 12],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 5
         }
       ]
     },
     "tomas": {
       "ort": "desertSprings",
-      "kind": false,
-      "fest_wenn": "miraGarageGesehen und nadelDesertSprings < 1",
+      "kind": true,
+      "fest_wenn": "versoehnungGesehen und nadelDesertSprings < 1",
       "bloecke": [
-        {
-          "art": "freizeit",
-          "von": 6,
-          "bis": 7,
-          "karte": "desertSprings.tankstelle",
-          "feld": [3, 4],
-          "tut": "steht"
-        },
         {
           "art": "arbeit",
           "von": 7,
@@ -6433,25 +6363,15 @@
         {
           "art": "freizeit",
           "von": 18,
-          "bis": 22,
+          "bis": 21,
           "karte": "desertSprings.aussen",
           "feld": [21, 6],
           "tut": "sitzt"
         },
         {
           "art": "zuhause",
-          "von": 22,
-          "bis": 0
-        },
-        {
-          "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "zuhause",
-          "von": 3,
-          "bis": 6
+          "von": 21,
+          "bis": 7
         }
       ]
     },
@@ -6461,7 +6381,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 10,
           "karte": "capitalArena.halle",
           "feld": [11, 10],
@@ -6486,23 +6406,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 1,
+          "bis": 23,
           "karte": "capitalArena.ubahnhof",
           "feld": [2, 9],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
-        },
-        {
-          "art": "nacht",
-          "von": 4,
-          "bis": 6,
-          "karte": "capitalArena.ubahnhof",
-          "feld": [2, 9],
-          "tut": "sitzt"
+          "von": 23,
+          "bis": 5
         }
       ],
       "questorte": ["capitalArena.halle"],
@@ -6545,7 +6457,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 8,
           "karte": "kuerbishof.hof",
           "feld": [41, 23],
@@ -6594,15 +6506,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "nacht",
-          "von": 2,
-          "bis": 6,
-          "karte": "kuerbishof.hof",
-          "feld": [41, 23],
-          "tut": "steht"
+          "bis": 5
         }
       ]
     },
@@ -6618,7 +6522,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 7,
+          "von": 8,
           "bis": 9,
           "karte": "summitCity.bergladen",
           "feld": [2, 8],
@@ -6659,22 +6563,18 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 0,
+          "bis": 5,
           "karte": "summitCity.huette",
           "feld": [10, 6],
           "tut": "sitzt"
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "zuhause",
-          "von": 3,
-          "bis": 7
+          "von": 5,
+          "bis": 8
         }
-      ]
+      ],
+      "nachtmensch": "schlaflos"
     },
     "botGuenter": {
       "ort": "siliconBay",
@@ -6713,18 +6613,18 @@
           "tut": "steht"
         },
         {
-          "art": "schlaf",
-          "von": 22,
-          "bis": 1
-        },
-        {
           "art": "zuhause",
           "von": 21,
-          "bis": 22
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 1,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -6773,11 +6673,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -6819,18 +6719,18 @@
           "tut": "steht"
         },
         {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 2
-        },
-        {
           "art": "zuhause",
           "von": 21,
           "bis": 23
         },
         {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -6872,18 +6772,18 @@
           "tut": "steht"
         },
         {
-          "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
           "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 3,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -6974,16 +6874,16 @@
         {
           "art": "zuhause",
           "von": 22,
-          "bis": 1
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 4,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -7025,18 +6925,18 @@
           "tut": "steht"
         },
         {
-          "art": "schlaf",
-          "von": 1,
-          "bis": 4
-        },
-        {
           "art": "zuhause",
           "von": 21,
-          "bis": 1
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 4,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -7078,14 +6978,14 @@
           "tut": "steht"
         },
         {
-          "art": "schlaf",
-          "von": 2,
-          "bis": 5
-        },
-        {
           "art": "zuhause",
           "von": 21,
-          "bis": 2
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
@@ -7100,7 +7000,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 8,
+          "von": 5,
           "bis": 12,
           "karte": "desertSprings.aussen",
           "feld": [41, 31],
@@ -7130,17 +7030,12 @@
         {
           "art": "zuhause",
           "von": 22,
-          "bis": 2
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 2,
+          "von": 23,
           "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 8
         }
       ]
     },
@@ -7175,16 +7070,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 3,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -7225,16 +7120,16 @@
         {
           "art": "zuhause",
           "von": 22,
-          "bis": 1
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 4,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -7270,16 +7165,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 1
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 4,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -7362,22 +7257,22 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 8
         }
       ]
     },
     "botFiona": {
       "ort": "portDelacroix",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 8,
+          "von": 7,
           "bis": 10,
           "karte": "portDelacroix.aussen",
           "feld": [54, 44],
@@ -7410,27 +7305,17 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 4
-        },
-        {
-          "art": "schlaf",
-          "von": 4,
           "bis": 7
-        },
-        {
-          "art": "zuhause",
-          "von": 7,
-          "bis": 8
         }
       ]
     },
     "botJuna": {
       "ort": "desertSprings",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 8,
+          "von": 7,
           "bis": 12,
           "karte": "desertSprings.antiquariat",
           "feld": [6, 10],
@@ -7452,25 +7337,15 @@
         {
           "art": "freizeit",
           "von": 19,
-          "bis": 22,
+          "bis": 21,
           "karte": "desertSprings.aussen",
           "feld": [18, 17],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 22,
-          "bis": 3
-        },
-        {
-          "art": "schlaf",
-          "von": 3,
-          "bis": 6
-        },
-        {
-          "art": "zuhause",
-          "von": 6,
-          "bis": 8
+          "von": 21,
+          "bis": 7
         }
       ]
     },
@@ -7521,16 +7396,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 22
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 1,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -7582,16 +7457,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 3,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -7648,11 +7523,11 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -7704,16 +7579,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 1
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 4,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -7765,16 +7640,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 3
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 3,
-          "bis": 6
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 6,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -7826,11 +7701,11 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 2
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 2,
+          "von": 23,
           "bis": 5
         },
         {
@@ -7887,16 +7762,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 3
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 3,
-          "bis": 6
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 6,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -7940,16 +7815,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 3,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -7993,16 +7868,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 3
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 3,
-          "bis": 6
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 6,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -8046,11 +7921,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 6
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 6,
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 9
         }
       ]
@@ -8102,11 +7982,11 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 2
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 2,
+          "von": 23,
           "bis": 5
         },
         {
@@ -8206,16 +8086,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 22
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 1,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -8267,16 +8147,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 3,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -8320,16 +8200,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 3,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -8381,16 +8261,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 3
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 3,
-          "bis": 6
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 6,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -8432,18 +8312,18 @@
           "tut": "steht"
         },
         {
-          "art": "schlaf",
-          "von": 3,
-          "bis": 6
-        },
-        {
           "art": "zuhause",
           "von": 21,
-          "bis": 3
+          "bis": 23
+        },
+        {
+          "art": "schlaf",
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 6,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -8479,10 +8359,15 @@
         {
           "art": "zuhause",
           "von": 22,
-          "bis": 5
+          "bis": 23
         },
         {
           "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
           "von": 5,
           "bis": 8
         }
@@ -8535,11 +8420,11 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 2
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 2,
+          "von": 23,
           "bis": 5
         },
         {
@@ -8596,10 +8481,15 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 5
+          "bis": 23
         },
         {
           "art": "schlaf",
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
           "von": 5,
           "bis": 8
         }
@@ -8644,16 +8534,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 1
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 4,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -8705,16 +8595,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 0
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 3,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -8766,11 +8656,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 6
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 6,
+          "von": 23,
+          "bis": 5
+        },
+        {
+          "art": "zuhause",
+          "von": 5,
           "bis": 9
         }
       ]
@@ -8811,16 +8706,16 @@
         {
           "art": "zuhause",
           "von": 22,
-          "bis": 0
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 0,
-          "bis": 3
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 3,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -8872,16 +8767,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 3
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 3,
-          "bis": 6
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 6,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -8933,16 +8828,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 1
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 4,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -8994,16 +8889,16 @@
         {
           "art": "zuhause",
           "von": 21,
-          "bis": 22
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 23,
+          "bis": 5
         },
         {
           "art": "zuhause",
-          "von": 1,
+          "von": 5,
           "bis": 8
         }
       ]
@@ -9014,7 +8909,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 8,
+          "von": 9,
           "bis": 12,
           "karte": "crossroads.motel",
           "feld": [7, 3],
@@ -9053,21 +8948,20 @@
           "tut": "steht"
         },
         {
-          "art": "zuhause",
+          "art": "nacht",
           "von": 21,
-          "bis": 3
+          "bis": 6,
+          "karte": "crossroads.motel",
+          "feld": [7, 3],
+          "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 3,
-          "bis": 6
-        },
-        {
-          "art": "zuhause",
           "von": 6,
-          "bis": 8
+          "bis": 9
         }
-      ]
+      ],
+      "nachtmensch": "nachtschwaermer"
     },
     "botDennis": {
       "ort": "lockport",
@@ -9486,16 +9380,8 @@
       "ort": "steinbruch",
       "bloecke": [
         {
-          "art": "nacht",
-          "von": 1,
-          "bis": 6,
-          "karte": "steinbruch.bude",
-          "feld": [7, 5],
-          "tut": "steht"
-        },
-        {
           "art": "freizeit",
-          "von": 6,
+          "von": 5,
           "bis": 12,
           "karte": "steinbruch.bude",
           "feld": [7, 5],
@@ -9528,15 +9414,15 @@
         {
           "art": "nacht",
           "von": 21,
-          "bis": 22,
+          "bis": 23,
           "karte": "steinbruch.bude",
           "feld": [7, 5],
           "tut": "steht"
         },
         {
           "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "von": 23,
+          "bis": 5
         }
       ]
     },
@@ -9829,11 +9715,11 @@
     "zane": {
       "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 13,
           "karte": "riverton.bahnhofshalle",
           "feld": [22, 5],
@@ -9850,36 +9736,26 @@
         {
           "art": "freizeit",
           "von": 16,
-          "bis": 20,
+          "bis": 21,
           "karte": "riverton.aussen",
           "feld": [25, 20],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 20,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "dante": {
       "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 13,
           "karte": "riverton.bahnhofshalle",
           "feld": [23, 5],
@@ -9896,36 +9772,26 @@
         {
           "art": "freizeit",
           "von": 16,
-          "bis": 20,
+          "bis": 21,
           "karte": "riverton.aussen",
           "feld": [26, 20],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 20,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "jojo": {
       "fest_wenn": "nicht (bullyZaneBesiegt und bullyDanteBesiegt und bullyJojoBesiegt)",
       "ort": "riverton",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 13,
           "karte": "riverton.bahnhofshalle",
           "feld": [24, 5],
@@ -9942,36 +9808,26 @@
         {
           "art": "freizeit",
           "von": 16,
-          "bis": 20,
+          "bis": 21,
           "karte": "riverton.aussen",
           "feld": [27, 20],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 20,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 5
-        },
-        {
-          "art": "zuhause",
-          "von": 5,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "rae": {
       "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 12,
           "karte": "siliconBay.hafen",
           "feld": [6, 29],
@@ -9998,35 +9854,25 @@
         {
           "art": "freizeit",
           "von": 20,
-          "bis": 22,
+          "bis": 21,
           "karte": "siliconBay.aussen",
           "feld": [24, 53],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 22,
-          "bis": 0
-        },
-        {
-          "art": "schlaf",
-          "von": 0,
-          "bis": 3
-        },
-        {
-          "art": "zuhause",
-          "von": 3,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "kip": {
       "ort": "capitalArena",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 12,
           "karte": "capitalArena.aussen",
           "feld": [38, 35],
@@ -10051,25 +9897,15 @@
         {
           "art": "freizeit",
           "von": 17,
-          "bis": 20,
+          "bis": 21,
           "karte": "capitalArena.aussen",
           "feld": [36, 40],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 20,
-          "bis": 23
-        },
-        {
-          "art": "schlaf",
-          "von": 23,
-          "bis": 2
-        },
-        {
-          "art": "zuhause",
-          "von": 2,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
@@ -10183,7 +10019,7 @@
     },
     "tilly": {
       "ort": "summitCity",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
@@ -10196,13 +10032,13 @@
         },
         {
           "art": "zuhause",
-          "von": 1,
-          "bis": 22
+          "von": 7,
+          "bis": 21
         },
         {
-          "art": "schlaf",
-          "von": 22,
-          "bis": 1
+          "art": "zuhause",
+          "von": 21,
+          "bis": 7
         }
       ],
       "vielfalt_ausnahme": "gast_ihrer_stunde"
@@ -10222,13 +10058,13 @@
         },
         {
           "art": "zuhause",
-          "von": 2,
+          "von": 5,
           "bis": 23
         },
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 2
+          "bis": 5
         }
       ],
       "vielfalt_ausnahme": "gast_ihrer_stunde"
@@ -10248,13 +10084,13 @@
         },
         {
           "art": "zuhause",
-          "von": 8,
-          "bis": 5
+          "von": 5,
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 5,
-          "bis": 8
+          "von": 23,
+          "bis": 5
         }
       ],
       "vielfalt_ausnahme": "gast_ihrer_stunde"
@@ -10274,13 +10110,13 @@
         },
         {
           "art": "zuhause",
-          "von": 6,
-          "bis": 3
+          "von": 5,
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 3,
-          "bis": 6
+          "von": 23,
+          "bis": 5
         }
       ],
       "vielfalt_ausnahme": "gast_ihrer_stunde"
@@ -10300,13 +10136,13 @@
         },
         {
           "art": "zuhause",
-          "von": 8,
-          "bis": 5
+          "von": 5,
+          "bis": 23
         },
         {
           "art": "schlaf",
-          "von": 5,
-          "bis": 8
+          "von": 23,
+          "bis": 5
         }
       ],
       "vielfalt_ausnahme": "gast_ihrer_stunde"
@@ -10314,11 +10150,11 @@
     "mika": {
       "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 12,
           "karte": "siliconBay.hafen",
           "feld": [8, 28],
@@ -10345,36 +10181,26 @@
         {
           "art": "freizeit",
           "von": 20,
-          "bis": 22,
+          "bis": 21,
           "karte": "siliconBay.aussen",
           "feld": [23, 53],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 22,
-          "bis": 3
-        },
-        {
-          "art": "schlaf",
-          "von": 3,
-          "bis": 6
-        },
-        {
-          "art": "zuhause",
-          "von": 6,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "brick": {
       "fest_wenn": "nicht (bullyRaeBesiegt und bullyMikaBesiegt und bullyBrickBesiegt)",
       "ort": "siliconBay",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 12,
           "karte": "siliconBay.hafen",
           "feld": [8, 30],
@@ -10401,35 +10227,25 @@
         {
           "art": "freizeit",
           "von": 20,
-          "bis": 22,
+          "bis": 21,
           "karte": "siliconBay.aussen",
           "feld": [22, 53],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 22,
-          "bis": 3
-        },
-        {
-          "art": "schlaf",
-          "von": 3,
-          "bis": 6
-        },
-        {
-          "art": "zuhause",
-          "von": 6,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "trey": {
       "ort": "capitalArena",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 12,
           "karte": "capitalArena.aussen",
           "feld": [37, 38],
@@ -10454,35 +10270,25 @@
         {
           "art": "freizeit",
           "von": 17,
-          "bis": 20,
+          "bis": 21,
           "karte": "capitalArena.aussen",
           "feld": [34, 41],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 20,
-          "bis": 3
-        },
-        {
-          "art": "schlaf",
-          "von": 3,
-          "bis": 6
-        },
-        {
-          "art": "zuhause",
-          "von": 6,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
     "sloane": {
       "ort": "capitalArena",
-      "kind": false,
+      "kind": true,
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 9,
+          "von": 7,
           "bis": 12,
           "karte": "capitalArena.aussen",
           "feld": [40, 38],
@@ -10507,25 +10313,15 @@
         {
           "art": "freizeit",
           "von": 17,
-          "bis": 20,
+          "bis": 21,
           "karte": "capitalArena.aussen",
           "feld": [35, 40],
           "tut": "steht"
         },
         {
           "art": "zuhause",
-          "von": 20,
-          "bis": 3
-        },
-        {
-          "art": "schlaf",
-          "von": 3,
-          "bis": 6
-        },
-        {
-          "art": "zuhause",
-          "von": 6,
-          "bis": 9
+          "von": 21,
+          "bis": 7
         }
       ]
     },
@@ -10590,23 +10386,13 @@
         },
         {
           "art": "zuhause",
-          "von": 18,
+          "von": 5,
           "bis": 23
         },
         {
-          "art": "zuhause",
-          "von": 23,
-          "bis": 1
-        },
-        {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
-        },
-        {
-          "art": "zuhause",
-          "von": 4,
-          "bis": 18
+          "von": 23,
+          "bis": 5
         }
       ],
       "vielfalt_ausnahme": "gast_ihrer_stunde"
@@ -10627,23 +10413,13 @@
         },
         {
           "art": "zuhause",
-          "von": 18,
+          "von": 5,
           "bis": 23
         },
         {
-          "art": "zuhause",
-          "von": 23,
-          "bis": 1
-        },
-        {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
-        },
-        {
-          "art": "zuhause",
-          "von": 4,
-          "bis": 18
+          "von": 23,
+          "bis": 5
         }
       ],
       "vielfalt_ausnahme": "gast_ihrer_stunde"
@@ -10664,23 +10440,13 @@
         },
         {
           "art": "zuhause",
-          "von": 18,
+          "von": 5,
           "bis": 23
         },
         {
-          "art": "zuhause",
-          "von": 23,
-          "bis": 1
-        },
-        {
           "art": "schlaf",
-          "von": 1,
-          "bis": 4
-        },
-        {
-          "art": "zuhause",
-          "von": 4,
-          "bis": 18
+          "von": 23,
+          "bis": 5
         }
       ],
       "vielfalt_ausnahme": "gast_ihrer_stunde"

@@ -136,7 +136,8 @@ VAR reiheDotFehlerfrei = false
 === mira_weil_ich_kann ===
 ~ miraGarageGesehen = true
 // Spieltest Akt 3 (Bündel A): Mira kommt erst bei Dunkelheit (Tomás), die Uhr springt auf den Abend.
-Tomás waves you into the garage: a tire is flat, and he can't lift the wheel alone. #sprecher:erzaehler #szenenbild:brueckeGarageReifen #uhr:11
+We play in the evenings here. Give me a hand first, I can't lift that wheel on my own. #sprecher:tomas #stimmung:laechelt #schwenk:tomas
+The tire is flat. Together you lift the wheel off the axle. #sprecher:erzaehler #szenenbild:brueckeGarageReifen #uhr:11
 Then the oil change. Tomás lies on the creeper under the pickup, only his legs sticking out, and you hand him the wrenches. #sprecher:erzaehler #szenenbild:brueckeGarageOel #uhr:16
 When it gets dark, Mira comes. Dusty up to her ears. #sprecher:erzaehler #musik:mira #uhr:abend #szenenbild:aus
 She leans on a table and looks at you. #sprecher:erzaehler
@@ -294,12 +295,12 @@ I never showed anyone the 1858 game. They only printed the result. #sprecher:amb
 - He was being polite. #sprecher:ambrose #stimmung:nachdenklich
 * [“He was never polite. He was insufferable.”]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Der Held stand am Reifenstapel, vier Felder vom Clubtisch; er geht an den Tisch.
-- That hits home. On the club table, between a spark plug and a cookie tin, lies the position. #sprecher:erzaehler #gehe:held>8,5 #musik:ambrose.stolpert #erinnerung #bild:stellung1858
+- That hits home. On the club table, between a spark plug and a cookie tin, lies the position. #sprecher:erzaehler #gehe:held>8,5 #musik:ambrose.stolpert #erinnerung #bild:stellung1858_vorher
 White stands well. The pawn you could have taken and gone home. #sprecher:erzaehler
 And next to it, the open file. #sprecher:erzaehler
 There. The rook goes there. #sprecher:ambrose #stimmung:nachdenklich
 Now you, for Black. Look for what he looked for. #sprecher:ambrose #stimmung:nachdenklich
-You know it exists: the quiet move. The bishop, one square back – it covers everything. #sprecher:erzaehler
+You know it exists: the quiet move. The bishop, one square back – it covers everything. #sprecher:erzaehler #bild:stellung1858
 Remarkably unnecessary. #sprecher:ambrose #stimmung:still
 He shows you what he played afterwards. A check that achieves nothing. #sprecher:erzaehler #klang:figuren_kippen
 A retreat. A second check. #sprecher:erzaehler
@@ -331,7 +332,7 @@ You look at the position after the bishop move. Before he got flustered – you 
 The sacrifice was right! #sprecher:mira #stimmung:ueberrascht #musik:mira
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 31): Mira hockt unverändert am selben Platz.
 Mira has stopped chewing, her mouth full of cookie. She can't see the board of light, but you've set up the position next to it. #sprecher:erzaehler
-The rook is right there! The bishop goes back, so what? #sprecher:mira #stimmung:laechelt
+The rook belongs there! The bishop goes back, so what? #sprecher:mira #stimmung:laechelt
 Then the queen comes over, and the pawn runs, and he can't cover everything anymore. #sprecher:mira #stimmung:laechelt
 That wins. Not right away, but that wins. #sprecher:mira #stimmung:laechelt
 Who played this? #sprecher:mira #stimmung:ueberrascht

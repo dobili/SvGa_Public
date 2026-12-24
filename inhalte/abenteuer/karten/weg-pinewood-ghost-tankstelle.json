@@ -641,7 +641,7 @@
     },
     {
      "id": 12,
-     "name": "tk9Kanister",
+     "name": "tk9TankstellenschrankRot",
      "type": "moebel",
      "x": 48,
      "y": 32,
@@ -664,7 +664,7 @@
     },
     {
      "id": 13,
-     "name": "tk9Kanister",
+     "name": "tk9TankstellenschrankRot",
      "type": "moebel",
      "x": 64,
      "y": 32,
@@ -825,7 +825,7 @@
     },
     {
      "id": 20,
-     "name": "mf2KartonOffen",
+     "name": "cc4KartonOffen",
      "type": "moebel",
      "x": 16,
      "y": 80,

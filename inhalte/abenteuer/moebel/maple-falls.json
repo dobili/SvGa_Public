@@ -245,38 +245,42 @@
       "zustand": "neu",
       "stil": "modern"
     },
-    "wzKartonGross": {
+    "wzKommodeKaputtTuch": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_95.png",
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
-      "art": "kiste",
-      "zustand": "neu",
-      "stil": "modern"
+      "art": "kommode",
+      "zustand": "kaputt",
+      "stil": "rustikal",
+      "beschreibung": "Zertrümmerte Kommode, ein Tuch darüber (bis 23.12.2026 fälschlich als Karton geführt)",
+      "maske_fein": ["........", "........", "........", "........", ".#######", ".#######", ".######.", "........"]
     },
-    "wzKarton": {
+    "wzKommodeKaputtKlein": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_96.png",
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
-      "art": "kiste",
-      "zustand": "neu",
-      "stil": "modern"
+      "art": "kommode",
+      "zustand": "kaputt",
+      "stil": "rustikal",
+      "beschreibung": "Zertrümmertes Schränkchen mit Tuch (bis 23.12.2026 fälschlich als Karton geführt)"
     },
-    "wzKartonstapel": {
+    "wzKommodeKaputtBreit": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_99.png",
       "breite": 32,
       "hoehe": 32,
-      "kollision": true
+      "kollision": true,
+      "art": "kommode",
+      "zustand": "kaputt",
+      "stil": "rustikal",
+      "beschreibung": "Zertrümmerte breite Kommode mit Tuch, Fächer eingedrückt (bis 23.12.2026 fälschlich als Karton geführt)"
     },
-    "wzKartonstapelHoch": {
+    "wzKommodeKaputtHoch": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_100.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
-      "art": "kiste",
-      "zustand": "neu",
-      "stil": "modern",
       "maske_fein": [
         "........",
         "........",
@@ -290,7 +294,11 @@
         "........",
         "........",
         "........"
-      ]
+      ],
+      "art": "kommode",
+      "zustand": "kaputt",
+      "stil": "rustikal",
+      "beschreibung": "Zertrümmerte breite Kommode mit Tuch, eine Schublade liegt davor (bis 23.12.2026 fälschlich als Karton geführt)"
     },
     "wzPflanzeGross": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_13.png",
@@ -717,34 +725,6 @@
       "stil": "klassisch",
       "blick": "unten",
       "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "....", "...."]
-    },
-    "mf2Kartonstapel": {
-      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_100.png",
-      "breite": 32,
-      "hoehe": 48,
-      "kollision": true
-    },
-    "mf2KartonstapelBreit": {
-      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_99.png",
-      "breite": 32,
-      "hoehe": 32,
-      "kollision": true
-    },
-    "mf2KartonOffen": {
-      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_95.png",
-      "breite": 32,
-      "hoehe": 32,
-      "kollision": true,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        ".#######",
-        ".#######",
-        ".######.",
-        "........"
-      ]
     },
     "mf2Kiste": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_102.png",
@@ -1420,38 +1400,6 @@
         ".##..##."
       ],
       "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
-    },
-    "mf3Kartonstapel": {
-      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_100.png",
-      "breite": 32,
-      "hoehe": 48,
-      "kollision": true,
-      "art": "kiste",
-      "zustand": "gebraucht",
-      "stil": "rustikal",
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        ".######.",
-        ".#####..",
-        "####....",
-        "###.....",
-        "........",
-        "........",
-        "........"
-      ]
-    },
-    "mf3Kartons": {
-      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_99.png",
-      "breite": 32,
-      "hoehe": 32,
-      "kollision": true,
-      "art": "kiste",
-      "zustand": "gebraucht",
-      "stil": "rustikal"
     },
     "mf3StuhlDunkelRechts": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/12_Kitchen_Black_Shadow_Singles_16x16/Kitchen_Shadow_Singles_282.png",
@@ -3852,14 +3800,15 @@
       "zustand": "gebraucht",
       "stil": "klassisch"
     },
-    "mf7Truhe": {
+    "wzKommodeKaputtHell": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_95.png",
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
-      "art": "kiste",
-      "zustand": "alt",
+      "art": "kommode",
+      "zustand": "kaputt",
       "stil": "rustikal",
+      "beschreibung": "Zertrümmerte helle Kommode, Platte schief, Türen eingedrückt (bis 23.12.2026 fälschlich als Truhe geführt)",
       "blick": "unten",
       "maske_fein": [
         "........",
@@ -5081,6 +5030,8 @@
     },
     "mf5TuerSuedHolz": {
       "quelle": "spiel/eigene/tuer_sued_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_holz.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -5222,6 +5173,8 @@
     },
     "mf9TuerSuedGlas": {
       "quelle": "spiel/eigene/tuer_sued_glas.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_glas.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -5867,16 +5820,6 @@
       ],
       "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
     },
-    "mfc9Kartons": {
-      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/2_LivingRoom_Black_Shadow_Singles_16x16/Living_Room_Black_Shadow_Singles_100.png",
-      "breite": 32,
-      "hoehe": 48,
-      "kollision": true,
-      "art": "kiste",
-      "zustand": "gebraucht",
-      "stil": "schule",
-      "blick": "unten"
-    },
     "mf9StegNeu": {
       "quelle": "spiel/eigene/bruecke_fuss_laengs_3.png",
       "lauf": "senkrecht",
@@ -6331,6 +6274,8 @@
     },
     "mf12Durchreiche": {
       "quelle": "spiel/eigene/durchreiche_offen.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/durchreiche_offen.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -6342,6 +6287,8 @@
     },
     "mf12NischenbankRechts": {
       "quelle": "spiel/eigene/nischenbank_rechts.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/nischenbank_rechts.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -6356,6 +6303,8 @@
     },
     "mf12NischenbankLinks": {
       "quelle": "spiel/eigene/nischenbank_links.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/nischenbank_links.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -6564,6 +6513,8 @@
     },
     "mf12InnentuerHolz": {
       "quelle": "spiel/eigene/innentuer_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/innentuer_holz.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 48,
       "kollision": false,
@@ -6576,6 +6527,8 @@
     },
     "mf12InnentuerHolzDurchgang": {
       "quelle": "spiel/eigene/innentuer_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/innentuer_holz.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 48,
       "kollision": false,
@@ -6590,6 +6543,8 @@
     },
     "mf12InnentuerHolzOffen": {
       "quelle": "spiel/eigene/innentuer_holz_offen.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/innentuer_holz_offen.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 48,
       "kollision": false,
@@ -6908,19 +6863,19 @@
       "sortierlinie": 15
     },
     "mf12FahrradJuno": {
-      "quelle": "spiel/eigene/fahrrad_juno_klein.png",
-      "quelle_fein": "spiel/eigene/fahrrad_juno_fein.png",
-      "fein": 2,
+      "quelle": "spiel/eigene/n2312/fahrrad_juno.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/fahrrad_juno.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 16,
-      "sichtbar_breite": 23,
+      "sichtbar_breite": 19,
       "kollision": true,
       "art": "fahrrad",
       "zustand": "gebraucht",
       "stil": "klassisch",
-      "hinweis": "Junos geliehenes grünes Rad vor dem Haus des Helden (Spieltest 9.12.2026: der Text erzählt es, im Spiel stand keins): mf12FahrradSteht im Grün von Junos Radbildern, gefärbt mit werkzeuge/fahrrad_juno_gruen_0912.py im privaten Repository",
+      "hinweis": "Junos geliehenes grünes Rad vor dem Haus des Helden (Spieltest 9.12.2026: der Text erzählt es, im Spiel stand keins): mf12FahrradSteht im Grün von Junos Radbildern, gefärbt mit werkzeuge/fahrrad_juno_gruen_0912.py im privaten Repository; seit 23.12.2026 18,4 statt 23 Kartenpixel breit wie das gefahrene Rad, dasselbe feine Bild in 2,5-facher Dichte (Freigabe des Autors)",
       "blick": "rechts",
-      "maske_fein": ["........", "........", "######..", "######.."],
+      "maske_fein": ["........", "........", ".####...", ".####..."],
       "maske_fein_von_hand": "wie mf12FahrradSteht: Räder und Rahmen sperren ab der Nabenhöhe bis zum Boden",
       "sortierlinie": 15
     },
@@ -6937,6 +6892,39 @@
       "stil": "klassisch",
       "hinweis": "dasselbe Fahrrad wie mf12FahrradSteht, senkrecht gespiegelt ohne Korb, Sattelstütze verlängert, liegt auf Sattel und Lenker (doppelte Auflösung wie dort, Befund des Autors 4.12.2026)",
       "maske_fein": ["........", "........", "######..", "######.."],
+      "maske_fein_von_hand": "Fahrrad kopfüber: Rahmen, Sattel und Lenker am Boden sperren, die Räder darüber auch (man läuft nicht durch die Speichen)",
+      "sortierlinie": 15
+    },
+    "mf23RadKleinSteht": {
+      "quelle": "spiel/eigene/n2312/fahrrad_steht.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/fahrrad_steht.png",
+      "fein": 2.5,
+      "breite": 32,
+      "hoehe": 16,
+      "sichtbar_breite": 19,
+      "kollision": true,
+      "art": "fahrrad",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "hinweis": "Gemini-Probe R3 vom 4.12.2026 (ki-roh/gemini-api_04-12_fahrrad), 46 × 30 in doppelter Auflösung (quelle_fein, fein 2), im Spiel 23 × 15 links unten auf 32 × 16 im Maßstab der Figur außen (Regel 10.93); quelle ist die grob verkleinerte Fassung für Prüfungen und Editor (Befund des Autors 4.12.2026: das Skriptbild sah schrecklich aus); seit 23.12.2026 18,4 statt 23 Kartenpixel breit wie das gefahrene Rad, dasselbe feine Bild in 2,5-facher Dichte (Freigabe des Autors)",
+      "blick": "rechts",
+      "maske_fein": ["........", "........", ".####...", ".####..."],
+      "maske_fein_von_hand": "Fahrrad von der Seite: Räder und Rahmen sperren ab der Nabenhöhe bis zum Boden",
+      "sortierlinie": 15
+    },
+    "mf23RadKleinKopfueber": {
+      "quelle": "spiel/eigene/n2312/fahrrad_kopfueber.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/fahrrad_kopfueber.png",
+      "fein": 2.5,
+      "breite": 32,
+      "hoehe": 16,
+      "sichtbar_breite": 19,
+      "kollision": true,
+      "art": "fahrrad",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "hinweis": "dasselbe Fahrrad wie mf12FahrradSteht, senkrecht gespiegelt ohne Korb, Sattelstütze verlängert, liegt auf Sattel und Lenker (doppelte Auflösung wie dort, Befund des Autors 4.12.2026); seit 23.12.2026 18,4 statt 23 Kartenpixel breit wie das gefahrene Rad, dasselbe feine Bild in 2,5-facher Dichte (Freigabe des Autors)",
+      "maske_fein": ["........", "........", ".####...", ".####..."],
       "maske_fein_von_hand": "Fahrrad kopfüber: Rahmen, Sattel und Lenker am Boden sperren, die Räder darüber auch (man läuft nicht durch die Speichen)",
       "sortierlinie": 15
     },

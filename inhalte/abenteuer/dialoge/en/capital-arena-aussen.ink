@@ -17,6 +17,7 @@ EXTERNAL reise(karte, ausloeser)
 
 // Nur beim ersten Mal erzählt, danach bleiben Juno und Mama ohne Zeile, die den Spieler anhält
 // (Hauptchat, 22.12.2026).
+VAR stunde = 12
 VAR halleBleibenErzaehlt = false
 VAR abeGetroffen = false
 VAR ausgangGhostTownFernpartie = ""
@@ -112,6 +113,13 @@ The path leads back to the lighthouse and on to Ghost Town. #sprecher:erzaehler
 === halle_betreten ===
 {arenaGesehen:
     You go through the glass door into the hall. #sprecher:erzaehler
+    -> END
+}
+// Nachts vor dem Wechsel, draußen auf der Treppe (orte.json halleTuer, `wenn`): Danach ist es Morgen, der
+// Held geht hinein, und die Halle steht nach der neuen Uhrzeit da (Verifizierer, 24.12.2026: Sie blieb
+// leer, weil sie noch um drei Uhr aufgestellt war). Die Ankunft drinnen ist dann der Eingang der Halle.
+{stunde >= 21 or stunde < 7:
+    The doors are still locked. You sit down on the steps and wait until someone unlocks them from inside. #sprecher:erzaehler #uhr:morgen #licht:tag
     -> END
 }
 -> arena_ankunft
@@ -325,7 +333,7 @@ For you. Thirteen sheets were missing, and you've held every one of them in your
     -> END
 }
 ~ testteamArenaGesehen = true
-At the lemonade stand are three people you know. No vests, no tablets. #sprecher:erzaehler
+At the fries cart are three people you know. No vests, no tablets. #sprecher:erzaehler
 Dr. Lin has our logs. Twenty thousand games, all ours, none by ZERO. #sprecher:zoe #stimmung:laechelt
 She says that carries weight. #sprecher:imani #stimmung:nachdenklich
 -> END

@@ -21,6 +21,9 @@
 // `--dinge` prüft auch die Dialoge an Dingen (Auslöser „dialog“ und „gegenstand“) und wer dort geht
 // (#gehe). Warum (23.12.2026): Seit nachts alle zu Hause sind, konnte Mr. Pruitt am Tresen sprechen,
 // ohne da zu sein. Mit SIM_STUNDE=23 oder 3 beginnt der Lauf in der Nacht.
+// „schwenk“ (23.12.2026, Darlene in der Raststätte): Schwenkt eine Zeile auf eine Figur
+// (#schwenk:NAME), steht sie in diesem Moment auch da. Der Eingang erzählte „Hinter der Theke
+// schenkt eine Frau Kaffee ein“, abends war die Theke leer.
 // Ausgabe: je Fund Art, Stelle, Karte, Sprecher und Zeile; mit --bestand dazu je Ereignis, wie oft es
 // lief, auf welchen Karten und mit welchen Begleitern. Rückgabewert 1, wenn es Funde gibt.
 // Dauertest: pipeline/tests/test_abenteuer_zeitereignis.py (mit ABENTEUER_SIMULATION=1).
@@ -29,6 +32,7 @@ const fs = require("fs");
 const path = require("path");
 const { ladeWelt, neuerStand, objekteJetzt, zufall, gilt } = require("./gesamtsimulation-regeln.cjs");
 const { erkunde, nachholen, rueckkehr, SCHRITTE } = require("./gesamtsimulation.cjs");
+const { statistDa } = require("./gesamtsimulation-nacht.cjs");
 const { eiligerSpieler } = require("./ambrose-danach-eilig.cjs");
 const { launischerSpieler } = require("./ambrose-danach-launisch.cjs");
 const { sprecherDer, begleiter, inkVariablen } = require("./anwesenheit-lauf.cjs");
@@ -39,7 +43,7 @@ const DATEN = path.join(__dirname, "..", "..", "inhalte", "abenteuer");
 /** Sprecher ohne Platz auf der Karte (wie anwesenheit-lauf.cjs). */
 const OHNE_PLATZ = new Set(["erzaehler", "held", "ambrose"]);
 /** Sprecher, die eine Figur unter anderem Namen sind. */
-const SPRECHER_ALS_FIGUR = { joggerin: "tessa", faehrmann: "pike" };
+const SPRECHER_ALS_FIGUR = { joggerin: "tessa", faehrmann: "pike", silas: "angler" };
 /** Das Zuhause als Ort einer Erzählzeile; erlaubt nur auf diesen Karten. */
 const ZUHAUSE = /\b(zu Hause|daheim|im Wohnzimmer|in der Küche|in deinem Zimmer)\b/i;
 const ANRUF = /\bDein (Telefon|Handy)\b/;
@@ -71,13 +75,19 @@ function ereignisse(dinge) {
 /** Dialoge der Übergänge mit `nachher` → Zielkarte und Bedingung des Übergangs. Gilt sie nicht
  * (Wegsperre: das Testteam lässt nicht durch), läuft der Dialog vor dem Wechsel (oberwelt/eingang.ts). */
 const NACHHER = new Map();
+/** Alle Figuren als „ort.name“, auch die gerade abwesenden. */
+const FIGUREN = new Set(
+  JSON.parse(fs.readFileSync(path.join(DATEN, "orte.json"), "utf8")).orte.flatMap((o) =>
+    (o.figuren || []).map((f) => f.kennung),
+  ),
+);
 const EREIGNISSE = ereignisse(process.argv.includes("--dinge"));
 
 /** Sprecher einer Objektliste wie sprecherDer, dazu die Statisten (Fährmann pike am Steg). */
 function anwesende(welt, st, karte, mitBedingung) {
   const objekte = objekteJetzt(welt, st, karte);
   const namen = sprecherDer(welt, st, karte, objekte, mitBedingung);
-  for (const o of objekte) if (o.typ === "statist") namen.add(o.name);
+  for (const [name, wann] of Object.entries(welt.statisten[karte] || {})) if (statistDa(wann, st.stunde)) namen.add(name);
   return namen;
 }
 
@@ -117,6 +127,17 @@ function pruefeGehende(welt, st, offen, tags, text, lauf, funde) {
   }
 }
 
+/** Wohin die Kamera schwenkt (#schwenk:FIGUR), muss die Figur stehen; Orte und Dinge zählen nicht. */
+function pruefeSchwenk(welt, st, offen, tags, text, lauf, funde) {
+  const wer = tagWert(tags, "schwenk")?.trim();
+  if (!wer || OHNE_PLATZ.has(wer) || !FIGUREN.has(`${offen.karte.split(".")[0]}.${wer}`)) return;
+  if (istDa(welt, st, offen, wer)) return;
+  const schluessel = ["schwenk", offen.knoten, offen.karte, wer].join("|");
+  if (GEPRUEFT[schluessel]) return;
+  const kopf = { art: offen.art, stelle: offen.knoten, karte: offen.karte, wer, text };
+  merke(funde, { ...kopf, pruefung: "schwenk", schluessel, stunde: st.stunde }, lauf);
+}
+
 /** Der Mitleser: nur Ereignisdialoge, streng gegen den Moment. */
 function neuerPruefer(welt, st, lauf, funde, bestand) {
   let offen = null;
@@ -152,6 +173,7 @@ function neuerPruefer(welt, st, lauf, funde, bestand) {
       if (offen.bild || tagWert(tags, "erinnerung") !== undefined) return;
       const wer = (tagWert(tags, "sprecher") || "erzaehler").trim();
       if (offen.art === "ding") pruefeGehende(welt, st, offen, tags, sauber, lauf, funde);
+      pruefeSchwenk(welt, st, offen, tags, sauber, lauf, funde);
       bestand.get(offen.knoten).sprecher.add(wer);
       const stelle = offen.knoten.split(".")[0] + "." + ((offen.geschichte.state.currentPathString || "").split(".")[0] || offen.knoten.split(".")[1]);
       const kopf = { art: offen.art, stelle, karte: offen.karte, wer, text: sauber };

@@ -34,6 +34,8 @@ export interface Aufstellung {
   readonly figuren: ReadonlyMap<string, Auftrittsfeld>;
   /** Stunde der Spieluhr, nach der die Karte aufgestellt war (aufstellungsstunde). */
   readonly stunde?: number;
+  /** Begleiter neben dem Helden (Kurzname → Feld), für mitAbgestellten (oberwelt/gefolgedaten.ts). */
+  readonly gefolge?: ReadonlyMap<string, Auftrittsfeld>;
   /** Bildausschnitt beim Abbau in Kacheln (regeln/sichtsperre.ts). */
   readonly sicht?: Sichtfeld;
   /** Tiled-Objekte der Figuren beim Aufbau (Sitzen, Blick), für die Sichtsperre. */
@@ -58,6 +60,27 @@ export function aufstellungsstunde(
   jetzt: number,
 ): number {
   return vorher?.karte === karte && vorher.stunde !== undefined ? vorher.stunde : jetzt;
+}
+
+/** Eine Aufstellung nach der Stunde, zu der das Ankunftsgespräch endet (orte.json, `aufstellung`). */
+export interface Ankunftsaufstellung {
+  readonly wenn: string;
+  readonly stunde: number;
+}
+
+/**
+ * Nach welcher Stunde eine frisch betretene Karte steht, wenn ihr Ankunftsgespräch die Uhr weiterstellt.
+ * Warum (24.12.2026, nach dem Fund des Verifizierers in der Arena): „Am Morgen steht ihr davor. Sie sind alle
+ * gekommen“, aber wer nachts ankam, sah einen leeren Vorplatz, denn die Karte stand nach der Ankunft um
+ * drei Uhr. Eingaben: Angaben der Karte, Dialogvariablen beim Betreten, Stunde der Uhr jetzt.
+ * Beispiel: capitalArena.aussen beim ersten Mal, 3 Uhr → 7. Sonderfall: keine Angabe gilt → die Uhr.
+ */
+export function ankunftsstunde(
+  angaben: readonly Ankunftsaufstellung[] | undefined,
+  variablen: Readonly<Record<string, unknown>>,
+  jetzt: number,
+): number {
+  return angaben?.find((a) => erfuellt(a.wenn, variablen))?.stunde ?? jetzt;
 }
 
 /** Was die Szene beim Aufbau mit den Figuren tun soll. */

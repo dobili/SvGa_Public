@@ -3,7 +3,8 @@
 Warum: Jonah und die Zwillinge standen um drei Uhr nachts in Cedar Creek auf dem Gehweg, Lily in Maple
 Falls, weil ein Questschritt oder ein Ankunftsdialog sie festhielt. Die Simulation stellt die Figuren wie
 die App (gesamtsimulation-nacht.cjs, regeln/nachtsheim.ts); geprüft wird mit echten Spielständen.
-Ausgenommen sind Orte, in denen gerade eine Szene in der Nacht spielt (orte.json ``nachtszenen``).
+Ausgenommen sind Orte, in denen gerade eine Szene in der Nacht spielt (orte.json
+``nachtszenen``, je Figur ``nachtszene``).
 Wer jung ist, sagt Dokument 25 (Alter bis 17); {rivale} (15) stand um 22 Uhr in Cedar Creek, weil der
 Eintrag kein ``kind`` hatte. Deshalb prüft ein zweiter Test, dass niemand Junges ohne ``kind`` bleibt.
 """
@@ -21,13 +22,9 @@ from pipeline.abenteuer.tagesablauf_nacht import NEUE_NACHT
 HAUPTORDNER = Path(__file__).resolve().parents[2]
 STAENDE = sorted((HAUPTORDNER / "pipeline" / "tests" / "altstaende").glob("*.json"))
 INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
-# Funde in Orten der Akte 2 bis 4 (folgen nach dem Urteil zu Akt 1): Die Zahl sinkt nur.
-# Seit {rivale}, Nova und das Testteam mitzählen und 22 Uhr geprüft wird: 26 statt 12
-# (23.12.2026), mit den Orten der ersten Strecke von Akt 2 noch 23.
-OFFEN_HOECHSTENS = 23
+# Funde in Orten ohne die neuen Nächte (`nachtszenen` fehlt), seit 23.12.2026 keine mehr.
+OFFEN_HOECHSTENS = 0
 JUGEND_BIS = 17
-# Jugendliche, deren Ort noch die alten Nächte hat (Akte 3 und 4): schlafen dort nach der Uhr.
-NOCH_ALTE_NAECHTE = {"remy", "celeste", "tomas", "kit", "bea", "marcus", "kade"}
 OHNE_KIND = {
     "skaterJo": "Nachtschwärmer mit Grund (tagesablauf_nacht.py), damit Maple Falls nachts nicht leer ist",
     "mutter": "Dokument 25 beschreibt zuerst Mama mit 16 (Erinnerung); im Spiel ist sie erwachsen",
@@ -91,7 +88,7 @@ def test_andere_orte_werden_nicht_mehr(ergebnis):
 def test_alle_jungen_figuren_haben_kind():
     """Kinder und Jugendliche bis 17 mit Eintrag in tagesablaeufe.json tragen ``kind``."""
     alter = {n.lower(): r.get("alter") or JUGEND_BIS + 1 for n, r in rollen().items()}
-    erlaubt = {*OHNE_KIND, *NOCH_ALTE_NAECHTE}
+    erlaubt = set(OHNE_KIND)
     daten = lade()
     ohne = [
         n
@@ -100,7 +97,6 @@ def test_alle_jungen_figuren_haben_kind():
     ]
     assert sorted(set(ohne) - erlaubt) == []
     assert erlaubt <= set(ohne), "veraltete Ausnahme"
-    assert not {n for n in NOCH_ALTE_NAECHTE if daten[n]["ort"] in NEUE_NACHT}
 
 
 def test_rivale_nova_und_testteam_sind_kinder():

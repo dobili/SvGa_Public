@@ -117,7 +117,7 @@ Can you open the windows up there? #sprecher:juno #stimmung:nachdenklich
 - {rivale} thinks about it. Seriously. #sprecher:erzaehler
 I've never tried. #sprecher:victor #stimmung:nachdenklich
 // Eindeutigkeit (11.12.2026): {rivale} hat eingeladen und kennt die Anmeldung; nennt Dr. Lin und zeigt die Akademie.
-Anyone playing in the tournament signs in with Dr. Lin, at the academy. The building with the glass front, beyond the square. #sprecher:victor #stimmung:neutral
+Anyone playing for the pin here signs in with Dr. Lin, at the academy. The building with the glass front, beyond the square. #sprecher:victor #stimmung:neutral
 -> END
 
 === glasbruecke ===

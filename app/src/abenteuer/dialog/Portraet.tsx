@@ -14,99 +14,22 @@
  * 4. der Sprechbogen aus Modern UI (`portraets/<name>.png`, animiert);
  * 5. das Ersatzbild (`portraets/<name>.svg`), erst der Fassung, dann der Grundfassung.
  * Fehlt alles, bleibt nur der Name stehen.
+ * Hat die Person gerade einen eigenen Satz (regeln/portraetsatz.ts, Nova im Pullover), gelten 1 und
+ * 2 zuerst für ihn; fehlen seine Bilder, bleibt es beim Satz der Person.
  * Die Merklisten gelten bis zur nächsten Änderung am Paket (paket/paketmerker.ts): Danach sind die
  * alten Bildadressen freigegeben, und ein offenes Porträt sucht neu (Befund 25.11.2026).
- * Abhängigkeiten: paket/paketlader.ts, paket/paketmerker.ts, dialog/portraetpfad.ts,
- * dialog/portraetblatt.ts.
+ * Abhängigkeiten: dialog/portraetsuche.ts, dialog/portraetblatt.ts, regeln/portraetsatz.ts.
  */
 import { useEffect, useState } from "react";
-import {
-  liesPaketJson,
-  paketdateiAlsAdresse,
-  paketdateiAlsAdresseOderNull,
-} from "../paket/paketlader";
-import { paketmerkliste, usePaketstand } from "../paket/paketmerker";
-import { blattfeld, blattpfad, type Blattaufbau } from "./portraetblatt";
-import { ersatzpfad, grossePortraets, portraetpfad } from "./portraetpfad";
+import { usePaketstand } from "../paket/paketmerker";
+import { blattfeld } from "./portraetblatt";
+import { suchePortraet, type Bild } from "./portraetsuche";
+import { portraetsatzJetzt } from "../regeln/portraetsatz";
 import { rivalinJetzt, rivalinsprecher } from "../regeln/rivalform";
-
-/** Ein geladenes Porträt. */
-type Bild =
-  | { readonly art: "gross" | "bogen" | "svg"; readonly adresse: string }
-  | { readonly art: "blatt"; readonly adresse: string; readonly aufbau: Blattaufbau };
 
 /** Anzeigegröße in CSS-Pixeln: große Bilder und Blätter, Ersatzbilder. */
 const GROSS_PX = 96;
 const KLEIN_PX = 48;
-
-/** Einmal geladene Bilder je Schlüssel (null: fehlt), damit nicht jede Zeile neu lädt. */
-const geladen = paketmerkliste<Promise<Bild | null>>();
-/** Der Aufbau der Blätter, einmal je Paket (einziger Schlüssel AUFBAU). */
-const blattaufbau = paketmerkliste<Promise<Blattaufbau | null>>();
-const AUFBAU = "daten/portraetblatt.json";
-
-function einmal(schluessel: string, laden: () => Promise<Bild | null>): Promise<Bild | null> {
-  let bild = geladen.get(schluessel);
-  if (!bild) {
-    bild = laden();
-    geladen.set(schluessel, bild);
-  }
-  return bild;
-}
-
-/** Der Aufbau der Blätter aus dem Paket; ohne ihn gibt es keine Blätter (erwarteter Rückfall). */
-function aufbau(): Promise<Blattaufbau | null> {
-  let a = blattaufbau.get(AUFBAU);
-  if (!a) {
-    a = liesPaketJson<Blattaufbau>(AUFBAU).catch(() => null);
-    blattaufbau.set(AUFBAU, a);
-  }
-  return a;
-}
-
-/** 1. Großes Einzelbild der Fassung. */
-async function ladeGross(pfad: string): Promise<Bild | null> {
-  for (const datei of grossePortraets(pfad)) {
-    const adresse = await paketdateiAlsAdresseOderNull(datei);
-    if (adresse) return { art: "gross", adresse };
-  }
-  return null;
-}
-
-/** 2. Porträtblatt der Figur. */
-async function ladeBlatt(pfad: string): Promise<Bild | null> {
-  const [a, adresse] = await Promise.all([aufbau(), paketdateiAlsAdresseOderNull(pfad)]);
-  return a && adresse ? { art: "blatt", adresse, aufbau: a } : null;
-}
-
-/** 3. Ersatzporträt aus der eigenen Figur (Name ohne Fassung). */
-async function ladeErsatz(sprecher: string): Promise<Bild | null> {
-  const adresse = await paketdateiAlsAdresseOderNull(ersatzpfad(sprecher));
-  return adresse ? { art: "gross", adresse } : null;
-}
-
-/** 4. und 5. Sprechbogen, sonst Ersatzbild. */
-async function ladeBogenOderSvg(pfad: string): Promise<Bild | null> {
-  const bogen = await paketdateiAlsAdresseOderNull(pfad.replace(/\.svg$/, ".png"));
-  if (bogen) return { art: "bogen", adresse: bogen };
-  // Ohne SVG gibt es kein Porträt (gewollter Rückfall: nicht jede Figur hat eins, etwa der Held).
-  const svg = await paketdateiAlsAdresse(pfad).catch(() => null);
-  return svg ? { art: "svg", adresse: svg } : null;
-}
-
-/** Das Bild zu Sprecher und Stimmung in der Reihenfolge des Dateikopfs. */
-async function suche(sprecher: string, stimmung: string | null): Promise<Bild | null> {
-  const pfad = portraetpfad(sprecher, stimmung);
-  const grund = portraetpfad(sprecher, null);
-  const blatt = blattpfad(sprecher, stimmung);
-  return (
-    (await einmal(`gross:${pfad}`, () => ladeGross(pfad))) ??
-    (await einmal(`blatt:${blatt}`, () => ladeBlatt(blatt))) ??
-    (await einmal(`ersatz:${sprecher}`, () => ladeErsatz(sprecher))) ??
-    (await einmal(`bogen:${pfad}`, () => ladeBogenOderSvg(pfad))) ??
-    (pfad === grund ? null : await einmal(`bogen:${grund}`, () => ladeBogenOderSvg(grund)))
-  );
-}
 
 /** Das Feld eines Blatts als Hintergrund, auf 96 Pixel vergrößert. */
 function Blattbild({
@@ -137,32 +60,37 @@ export function Portraet({
   sprecher,
   stimmung,
   zeile,
+  variablen,
 }: {
   sprecher: string;
   stimmung: string | null;
   /** Text der Zeile: Bei jeder neuen Zeile bewegt das Porträt die Lippen (Bogen aus Modern UI). */
   zeile?: string;
+  /** Variablen des offenen Gesprächs (regeln/portraetsatz.ts); fehlt sonst. */
+  variablen?: Readonly<Record<string, unknown>>;
 }) {
   // Rivalin Victoria: nur ihr eigenes Porträt; fehlt es, bleibt nur ihr Name stehen
   // (regeln/rivalform.ts). Victors Gesicht neben „Victoria“ wäre falsch.
   const gesucht = rivalinsprecher(sprecher, rivalinJetzt()) ?? sprecher;
   const paketstand = usePaketstand();
-  const schluessel = `${gesucht}:${stimmung ?? ""}:${paketstand}`;
+  const satz = portraetsatzJetzt(gesucht, variablen);
+  const person = `${gesucht}/${satz ?? ""}:`;
+  const schluessel = `${person}${stimmung ?? ""}:${paketstand}`;
   const [bild, setzeBild] = useState<{ schluessel: string; bild: Bild | null } | null>(null);
   useEffect(() => {
     let aktiv = true;
-    void suche(gesucht, stimmung).then((gefunden) => {
+    void suchePortraet(gesucht, stimmung, satz).then((gefunden) => {
       if (aktiv) setzeBild({ schluessel, bild: gefunden });
     });
     return () => {
       aktiv = false;
     };
-  }, [gesucht, stimmung, schluessel]);
+  }, [gesucht, stimmung, satz, schluessel]);
   // Solange die neue Stimmung derselben Figur lädt, bleibt ihr bisheriges Bild stehen (sonst
   // blinkte der Kopf bei jedem Stimmungswechsel kurz leer).
   const passt =
     bild?.schluessel === schluessel ||
-    (bild?.schluessel.startsWith(`${gesucht}:`) && bild.schluessel.endsWith(`:${paketstand}`));
+    (bild?.schluessel.startsWith(person) && bild.schluessel.endsWith(`:${paketstand}`));
   if (!bild || !passt || !bild.bild) return null;
   const b = bild.bild;
   if (b.art === "blatt") return <Blattbild bild={b} stimmung={stimmung} sprecher={gesucht} />;

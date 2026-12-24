@@ -151,5 +151,16 @@ for (const wackelig of [false, true]) {
       await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 40_000 });
       await erwarteMusik(page, `Karte nach Partie ${i}`, frist);
     }
+    // Das Tonprotokoll überlebt das Neuladen und steht auf der Aufgabenseite des Autors.
+    await page.goto("/app/#aufgaben");
+    await page.reload();
+    const protokoll = page.getByTestId("abenteuer-tonprotokoll");
+    await expect(page.getByTestId("abenteuer-tonprotokoll-text")).toContainText("Musik beginnt");
+    if (wackelig)
+      await expect(page.getByTestId("abenteuer-tonprotokoll-text")).toContainText(
+        "Laden gescheitert",
+      );
+    await page.getByTestId("abenteuer-tonprotokoll-kopieren").click();
+    await expect(protokoll.getByRole("status")).toBeVisible();
   });
 }

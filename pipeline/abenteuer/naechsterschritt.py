@@ -41,10 +41,7 @@ DIALOGE = DATEN / "dialoge" / "de"
 AUSNAHMEN: dict[str, str] = {
     "siliconBay.fehlendeSeite:1": "Die Seite bringt Victor erst in Akt 4 selbst (Bergstation); "
     "der Questtext sagt es.",
-    "ghostTown.fernpartie:2": "Die Erinnerung endet mit der erloschenen Kerze; Victor sagte vorher im "
-    "Saloon, dass er auf Ambroses letzten Zug wartet (ghost-town-saloon.victor_wartet).",
     "wegCedarRiverton.testteam:1": "Die nächste Sperre steht auf dem Weg, den die Hauptquest ohnehin nimmt.",
-    "wegCedarRiverton.testteam:2": "Die nächste Sperre steht auf dem Weg, den die Hauptquest ohnehin nimmt.",
     "wegCedarRiverton.testteam:3": "Das Wiedersehen vor der Arena kommt mit der Hauptquest von selbst.",
     "mapleFalls.ersterAbend:2": "Mama nennt Coach Delgado am Morgen unten im Wohnzimmer"
     " (maple-falls-wohnzimmer.morgen_mama, Eingang der Karte); oben klappern nur die Schlüssel.",

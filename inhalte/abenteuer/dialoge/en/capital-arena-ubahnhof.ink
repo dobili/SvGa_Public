@@ -29,6 +29,8 @@ VAR ausgangCapitalArenaKreidenacht1 = ""
 VAR ausgangCapitalArenaKreidenacht2 = ""
 VAR ausgangCapitalArenaKreidenacht3 = ""
 VAR kreidenachtErledigt = false
+// Aus capital-arena-halle.ink, hier nur gelesen.
+VAR finaleBesprochen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -43,9 +45,16 @@ VAR testteamStand = 0
 - not moGetroffen: -> mo_erstes
 - ausgangCapitalArenaKreidenacht1 == "" or ausgangCapitalArenaKreidenacht1 == "abgebrochen": -> mo_runde1
 - ausgangCapitalArenaKreidenacht2 == "" or ausgangCapitalArenaKreidenacht2 == "abgebrochen": -> mo_runde2
+- finaleBesprochen and not abschiedGesehen: -> mo_spaeter
 - ausgangCapitalArenaKreidenacht3 == "" or ausgangCapitalArenaKreidenacht3 == "abgebrochen": -> mo_runde3
 - else: -> mo_victor
 }
+
+// Zwischen Finale und Abschied sitzt {rivale} oben auf den Stufen (capitalArena.victorAbschied) und kann
+// nicht zugleich hier unten die dritte Runde spielen (S2, 23.12.2026).
+=== mo_spaeter ===
+Somebody's waiting for you upstairs, in front of the arena. Go. The folding tables won't run away. #sprecher:mo #stimmung:nachdenklich
+-> END
 
 === mo_tags ===
 The Night of the Chalk Knights only starts in the evening. Come back when it's dark. #sprecher:mo #stimmung:laechelt

@@ -4,6 +4,34 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Version 0.4.25 (24.12.2026)
+
+- **Räder:** „Du kannst die Räder ruhig verkleinern.“ Abgestellte Räder von Held, Juno und Kindern 18,4
+  Kartenpixel breit, Räder Erwachsener bleiben 23.
+- **Grobe Bilder:** „Ich folge da eurer Empfehlung.“ Feine Fassungen, wo es sie gab, 86 Bilder neu gezeichnet,
+  der Rest bleibt.
+- **Uhrsprung nach einer Nachtankunft:** Karten, auf denen ein Gespräch die Uhr auf den Morgen stellt, werden mit
+  der Tagesbesetzung aufgestellt (Feld `aufstellung` in orte.json), sonst stünde der Held in einer leeren Halle.
+- **Eli in Riverton** bekommt eine Figur (0.4.26), weil der Text ihn an den Bildschirmtischen beschreibt.
+  Widerspruch genügt.
+
+## Befunde des Autors aus dem Test von Akt 1 und 2 (23.12.2026)
+
+- **Musik bleibt nach Partien weg:** Ein einmal gescheitertes Laden galt für immer, bis eine andere Musik
+  verlangt wurde. Jetzt gilt es zwei Sekunden, ein Wächter misst den Pegel und startet neu, das Tonprotokoll
+  steht auf der Aufgabenseite. Am iPhone noch zu bestätigen.
+- **Fahrrad des Helden:** „ja, das Fahrrad so fertig zeichnen und einbauen“. Hebt die Entscheidung „Fahrbilder
+  des Helden bleiben“ vom 21.12.2026 auf. Maßstab nach dem Kopf, etwas kleineres Rad (0.4.25).
+- **18 Schachbilder:** „ja, alle 18 Bilder so einbauen“. Die Stellungen stimmen jetzt mit Text und Spieldaten überein.
+- **Garage 1858:** Die gespielte Stellung bleibt. „Einen einzigen stillen Zug“ war schachlich falsch, jetzt
+  „Einen stillen Zug, mit dem ich nicht gerechnet hatte“ (Widerspruch genügt).
+- **Marktstände Riverton:** Entwurf A (Tuch mit Falten) gewählt; ersetzt „Riverton B“ vom 18.12.2026.
+- **Kaputte Kommode statt Karton:** Zehn Katalognamen auf vier Bildern waren falsch. Umbenannt; weitere falsche
+  Namen werden gesucht und jeder Einsatz auf den Karten einzeln beurteilt.
+- **Dosenpokale:** drei verschiedene statt einer umgefärbten Zeichnung.
+- **Bahndamm:** Zum Geräusch fährt ein Güterzug („Der Zug sieht gut aus“, 0.4.25).
+- **Auswärtsspiel Cedar Creek:** drei Bretter statt nur der Partie des Helden (0.4.25).
+
 ## Das Abenteuer meldet sich am iPhone als Musik an (23.12.2026)
 
 - Befund des Autors (iPhone 17 Pro): Mit Bluetooth-Kopfhörern kein Ton im Spiel, bis Spotify spielt. Web Audio gilt
@@ -10311,7 +10339,7 @@ oder Rand und kommt nach 20 bis 40 s am ersten Punkt wieder. Tiere bleiben vorer
 Cedar Creek und Ellis Silicon Bay bewusst weggelassen. Der Autor verzichtet auf Vorher-nachher-Fotos;
 der Hauptchat hat sie angesehen und gibt frei.
 
-## Fahrbilder des Helden bleiben (21.12.2026, Q-RAD1 erledigt)
+## Fahrbilder des Helden bleiben (21.12.2026, Q-RAD1 erledigt; am 23.12.2026 aufgehoben)
 
 Der Autor: Die Fahrbilder aus PixelLab sind abgesegnet und funktionieren, es wird nichts neu
 gezeichnet. Seit 0.4.9 skaliert der Paketbau sie nur auf die Höhe des stehenden Helden

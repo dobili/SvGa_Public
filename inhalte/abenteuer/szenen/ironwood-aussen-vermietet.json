@@ -1613,7 +1613,7 @@
       "feld": [36, 33]
     },
     {
-      "moebel": "sd6Steuerhaus",
+      "moebel": "sd6Kontrollkabine",
       "feld": [49, 18]
     },
     {
@@ -1756,7 +1756,7 @@
       "feld": [60, 43]
     },
     {
-      "moebel": "rv5Gepaeckwagen",
+      "moebel": "rv5RollkofferGelb",
       "feld": [19, 48]
     },
     {

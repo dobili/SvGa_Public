@@ -8,6 +8,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
+import { brettbild, heldfarbe, tippeFelder, waehleZug, type Feldzug } from "./abenteuer-brettzug";
 import { foto, geraet } from "./abenteuer-quer";
 
 /** Höchste erlaubte Verschiebung des Bretts in CSS-Pixeln (Rundung). */
@@ -54,25 +55,19 @@ async function lagen(s: Page): Promise<number[][]> {
   return roh.map((l) => l.split(",").map(Number));
 }
 
-/** Wartet, bis der Leser am Zug ist, und spielt den ersten der Züge, der gerade geht. */
-async function ziehe(s: Page, zuege: readonly (readonly [string, string])[]): Promise<void> {
-  const status = s.getByTestId("partiestatus");
-  await expect(status).toHaveText("Du bist am Zug.", { timeout: ENGINE_FRIST });
-  const bild = () =>
-    s.locator(".brett [aria-label]").evaluateAll((k) => k.map((e) => e.ariaLabel).join("|"));
-  const vorher = await bild();
-  for (const [von, nach] of zuege) {
-    const figur = s.getByRole("button", { name: new RegExp(`^${von}, `) });
-    if (!(await figur.isVisible().catch(() => false))) continue;
-    await figur.click();
-    const ziel = s.getByRole("button", { name: nach, exact: true });
-    if (await ziel.isVisible().catch(() => false)) await ziel.click();
-    await s.waitForTimeout(300);
-    if ((await bild()) !== vorher) return;
-    // Kein Zug (fremde Figur oder Feld besetzt): Auswahl wieder lösen.
-    await s.keyboard.press("Escape");
-  }
-  throw new Error("Kein Zug ging");
+/** Wartet, bis der Leser am Zug ist, und spielt den ersten der Züge, der geht, sonst einen anderen. */
+async function ziehe(s: Page, zuege: readonly Feldzug[]): Promise<void> {
+  await expect(s.getByTestId("partiestatus")).toHaveText("Du bist am Zug.", {
+    timeout: ENGINE_FRIST,
+  });
+  const [von, nach] = waehleZug(await brettbild(s), await heldfarbe(s), zuege);
+  await tippeFelder(s, [von, nach]);
+  // Gezogen: Das Startfeld ist leer (sein Name ist nur noch das Feld).
+  await expect(s.locator(`.brett [data-feld="${von}"]`), `Zug ${von} nach ${nach}`).toHaveAttribute(
+    "aria-label",
+    von,
+  );
+  await s.waitForTimeout(300);
 }
 
 /** Eine Karte aus dem Fächer spielen, falls eine da ist. */

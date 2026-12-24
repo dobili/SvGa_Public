@@ -10,12 +10,8 @@
  */
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { Chess } from "chessops/chess";
-import { defaultSetup } from "chessops/setup";
-import { SquareSet } from "chessops/squareSet";
-import type { Role } from "chessops/types";
-import { makeSquare, parseSquare, squareRank } from "chessops/util";
 import { GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
+import { brettbild, waehleZug } from "./abenteuer-brettzug";
 
 /** Das Deck der Partie (fünf Karten, R24). */
 const DECK = ["gefahrenradar", "waage", "endspielfibel", "abzaehlen", "roentgenblick"];
@@ -47,15 +43,6 @@ const ZUEGE: readonly (readonly [string, string])[] = [
   ["e1", "e2"],
   ["e1", "f2"],
 ];
-/** Die Figurennamen der Feldknöpfe (i18n, „figur.p“ bis „figur.k“). */
-const ROLLEN: Readonly<Record<string, Role>> = {
-  Bauer: "pawn",
-  Springer: "knight",
-  Läufer: "bishop",
-  Turm: "rook",
-  Dame: "queen",
-  König: "king",
-};
 const FOTOS = process.env.KARTENDAUER_FOTOS;
 /** Der Notstand der App im Gerätespeicher (Vorsilbe aus app/merker.ts, Name aus notstand.ts). */
 const NOTSTAND = "svga.notstand";
@@ -178,68 +165,11 @@ async function schalte(seite: Page, kennung: string): Promise<void> {
   await expect(seite.getByTestId("abenteuer-karte-gross")).toHaveCount(0);
 }
 
-/** Die Figuren auf dem Brett aus den Namen der Feldknöpfe („e2, Bauer (Weiß)“), Feld → Name. */
-async function brettbild(seite: Page): Promise<string[]> {
-  return seite
-    .locator(".brett [data-feld]")
-    .evaluateAll((k) => k.map((e) => e.getAttribute("aria-label") ?? ""));
-}
-
-/** Baut aus den Namen der Feldknöpfe die Stellung, Weiß am Zug (ohne Rochade und en passant). */
-function stellungAus(bild: readonly string[]): Chess {
-  const aufbau = defaultSetup();
-  aufbau.board.clear();
-  aufbau.castlingRights = SquareSet.empty();
-  for (const name of bild) {
-    const [, feld, figur, farbe] = /^([a-h][1-8]), (.+) \((Weiß|Schwarz)\)$/.exec(name) ?? [];
-    const ort = parseSquare(feld ?? "");
-    const rolle = ROLLEN[figur ?? ""];
-    if (ort === undefined || !rolle) continue;
-    aufbau.board.set(ort, { role: rolle, color: farbe === "Weiß" ? "white" : "black" });
-  }
-  return Chess.fromSetup(aufbau).unwrap();
-}
-
-/** Kann Schwarz nach diesem weißen Zug sofort mattsetzen? */
-function erlaubtMatt(stellung: Chess, von: string, nach: string): boolean {
-  const danach = stellung.clone();
-  danach.play({ from: parseSquare(von) ?? 0, to: parseSquare(nach) ?? 0 });
-  for (const [from, ziele] of danach.allDests())
-    for (const to of ziele) {
-      const antwort = danach.clone();
-      antwort.play({ from, to });
-      if (antwort.isCheckmate()) return true;
-    }
-  return false;
-}
-
-/**
- * Ein regelgerechter Zug der gezeigten Stellung: der erste aus ZUEGE, der geht, sonst irgendeiner
- * ohne Umwandlung; Züge, nach denen der Held matt wäre, nur im Notfall. Gerechnet statt geraten (23.12.2026): Die Antworten des Bots sind offen, und
- * Probetipps auf gut Glück fanden im Schach manchmal keinen Zug.
- */
-function waehleZug(bild: readonly string[]): readonly [string, string] {
-  const stellung = stellungAus(bild);
-  const erlaubt: [string, string][] = [];
-  for (const [von, ziele] of stellung.allDests())
-    for (const nach of ziele) {
-      const umwandlung = stellung.board.getRole(von) === "pawn" && squareRank(nach) === 7;
-      if (!umwandlung) erlaubt.push([makeSquare(von), makeSquare(nach)]);
-    }
-  const sicher = erlaubt.filter(([von, nach]) => !erlaubtMatt(stellung, von, nach));
-  const auswahl = sicher.length > 0 ? sicher : erlaubt;
-  const geht = (zug: readonly [string, string]) =>
-    auswahl.some(([von, nach]) => von === zug[0] && nach === zug[1]);
-  const zug = ZUEGE.find(geht) ?? auswahl[0];
-  if (!zug) throw new Error(`Kein regelgerechter Zug: ${bild.join("|")}`);
-  return zug;
-}
-
 /** Wartet, bis der Spieler am Zug ist, zieht und wartet auf die Antwort des Gegners. */
 async function ziehe(seite: Page): Promise<void> {
   const status = seite.getByTestId("partiestatus");
   await expect(status).toHaveText("Du bist am Zug.", { timeout: ENGINE_FRIST });
-  const [von, nach] = waehleZug(await brettbild(seite));
+  const [von, nach] = waehleZug(await brettbild(seite), "white", ZUEGE);
   const figur = seite.locator(`.brett [data-feld="${von}"]`);
   await figur.click();
   await expect(figur).toHaveAttribute("aria-pressed", "true");

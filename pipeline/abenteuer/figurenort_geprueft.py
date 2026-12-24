@@ -79,4 +79,8 @@ GEPRUEFT: dict[str, str] = {
         "Der Junge wartet in der Turnhalle auf das Simultan (wenn: nicht simultanGedankt); wer vor "
         "dem Simultan abreist und wiederkommt, findet ihn am zweiten Brett (Befund 15, 10.12.2026)"
     ),
+    "abschied:portDelacroix.odile:port-delacroix-aussen.abschied_mama": (
+        "Mama gibt nur weiter, was Miss Odile über Desert Springs erzählt hat; sie selbst bleibt in der "
+        "Turnhalle (Ausblick auf den nächsten Ort, 24.12.2026)."
+    ),
 }

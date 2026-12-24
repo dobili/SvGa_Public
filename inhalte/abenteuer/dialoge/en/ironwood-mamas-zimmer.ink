@@ -104,7 +104,7 @@ What else. #sprecher:ambrose #stimmung:laechelt
 = heimfahrt
 * [Take the evening bus home]
     Until the bus leaves, the old museum guide takes you into the hall. In a new display case stands a miner's lamp; the little card in front of it is still blank. #sprecher:erzaehler #szenenbild:brueckeMuseumVitrine
-    Juno stands in front of the steam engine for a long time and writes nothing in her diary. That is rare for her. #sprecher:erzaehler #szenenbild:brueckeMuseumHalle
+    Juno stands in front of the steam engine for a long time and writes nothing in her journal. That is rare for her. #sprecher:erzaehler #szenenbild:brueckeMuseumHalle
     The evening bus rumbles along the country road. The sky over the steelworks glows orange for a long time. #sprecher:erzaehler #szenenbild:abendbusIronwood #uhr:abend
     ~ reise("mapleFalls.wohnzimmer", "haustuer")
     -> END

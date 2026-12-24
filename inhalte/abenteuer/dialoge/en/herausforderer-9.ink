@@ -138,7 +138,7 @@ I've found a beautiful move. Would you like to see it? #sprecher:botOmaIlse #sti
 - einschaetzungGrob == "leichter":
     She looks for the beautiful move and overlooks the simple one. Keep it plain. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
-    Sixty years at the board, as long as my letters traveled across the land. She dreams, but her dreams are dangerous. #sprecher:ambrose #stimmung:nachdenklich
+    Sixty years at the board, five times as long as my letters traveled across the land. She dreams, but her dreams are dangerous. #sprecher:ambrose #stimmung:nachdenklich
 - else:
     She finds moves I did not find in a whole lifetime. Watch closely; it is worth it even if you lose. #sprecher:ambrose #stimmung:nachdenklich
 }

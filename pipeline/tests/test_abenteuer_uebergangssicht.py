@@ -5,7 +5,14 @@ ohne Weg ließen den Autor suchen (10.12.2026). Die Zahl der offenen Befunde dar
 die übrigen Tests prüfen die Regeln an kleinen Beispielen.
 """
 
-from pipeline.abenteuer.uebergangssicht import GEPRUEFT, alle_befunde, befunde, pruefe_feld
+from pipeline.abenteuer.uebergangssicht import (
+    GEPRUEFT,
+    alle_befunde,
+    befunde,
+    erzaehlzeilen,
+    falsche_richtung,
+    pruefe_feld,
+)
 
 # Stand 10.12.2026: 12 offen, alle in Akt 3 und 4; S2 hat sie behoben (Zurückweg Delacroix in
 # GEPRUEFT). Nur senken.
@@ -58,3 +65,14 @@ def test_bahnsteig_oder_boot_allein_reicht_nicht():
     fahrplan = zug + [("cc4Fahrplan", {"art": "schild"}, {(3, 1)})]
     assert pruefe_feld(szene, szene["raster"], (2, 2), zug, {}, {})[0] == "verkehrsmittel"
     assert pruefe_feld(szene, szene["raster"], (2, 2), fahrplan, {}, {}) is None
+
+
+def test_himmelsrichtung_im_text_passt_zum_rand():
+    """Warum: „Die Straße führt nach Norden zum See“ stand am rechten Rand von Ghost Town (24.12.2026)."""
+    norden, osten = ["Die Straße führt nach Norden zum See."], ["Die Straße führt nach Osten zum See."]
+    assert falsche_richtung(norden, (55, 21), 56, 40) == "Norden"
+    assert falsche_richtung(osten, (55, 21), 56, 40) is None
+    assert falsche_richtung(norden, (30, 20), 56, 40) is None
+    # In Ghost Town nennt Mama den Weg zurück („nach Westen“); nur die Zeile des Erzählers zählt.
+    assert all("Westen" not in z for z in erzaehlzeilen("ghost-town-aussen.weg_capital"))
+    assert len(erzaehlzeilen("crossroads-aussen.weg_pinewood")) == 1

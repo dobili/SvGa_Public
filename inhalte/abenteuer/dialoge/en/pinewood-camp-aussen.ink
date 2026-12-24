@@ -92,7 +92,7 @@ I need a second journal. #sprecher:juno #stimmung:froh
 ~ esIstStillGesagt = true
 Fog hangs between the trunks. In the soft ground there are tracks, broad, with five toes. #sprecher:erzaehler #bild:baerenspuren
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 30): Mama geht nicht (Begleiter gehen keine #gehe), sie bleibt dicht beim Helden.
-Mama stays close beside you. #sprecher:erzaehler
+Mom stays close beside you. #sprecher:erzaehler
 // Wer das Camp erst nach dem Abschied besucht, sieht nur die Spuren; Ambroses Satz entfällt.
 {abschiedGesehen: ->->}
 {held}, the position on the little board in your pocket. I can't see it in the dark anymore. #sprecher:ambrose #stimmung:nachdenklich #bild:aus

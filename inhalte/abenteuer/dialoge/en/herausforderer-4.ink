@@ -209,7 +209,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 {amplatz:In the gauge house a woman is entering numbers into a thick notebook without looking up.|A woman is entering numbers into a thick notebook without looking up.} #sprecher:erzaehler
 Mara. I measure the river here. Every day, mark by mark. #sprecher:botMara #stimmung:nachdenklich
 At the board I secure everything first. Then I think about what I actually want. #sprecher:botMara #stimmung:laechelt
-My little sister Erika is cycling up the river all the way to Cedar Creek, as if there were no brakes. One of us has to be careful. #sprecher:botMara #stimmung:laechelt
+My little sister Erika is running up the river all the way to Cedar Creek, as if there were no brakes. One of us has to be careful. #sprecher:botMara #stimmung:laechelt
 -> bot_mara_rat ->
 -> bot_mara_angebot
 
@@ -352,7 +352,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 + [“Let's play.”]
     -> bot_erik_partie
 + [“Not now.”]
-    Too bad. I'll ride another lap. #sprecher:botErik #stimmung:neutral
+    Too bad. I'll do another lap. #sprecher:botErik #stimmung:neutral
     -> END
 
 === bot_erik_partie ===
@@ -383,7 +383,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 - ausgangHerausfordererErik == "remis":
     {remisHerausfordererErik >= 2:A draw again! A draw? That's too slow for me.|A draw? That's too slow for me.} #sprecher:botErik #stimmung:laechelt
 - else:
-    Too bad. I'll ride another lap. #sprecher:botErik #stimmung:neutral
+    Too bad. I'll do another lap. #sprecher:botErik #stimmung:neutral
     -> END
 }
 + [“One more.”]

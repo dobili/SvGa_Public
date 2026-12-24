@@ -104,7 +104,7 @@ One for the pins, one for the faces. #sprecher:juno #stimmung:froh
 The path leads back to the lighthouse and on to Ghost Town. #sprecher:erzaehler
 {arenaGesehen and not abschiedGesehen and not halleBleibenErzaehlt:
     ~ halleBleibenErzaehlt = true
-    Juno and Mama stay in the hall with the others. #sprecher:erzaehler
+    Juno and Mom stay in the hall with the others. #sprecher:erzaehler
 }
 -> END
 

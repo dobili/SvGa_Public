@@ -240,7 +240,7 @@ A draw! Nobody carries the board – another round? #sprecher:nia #stimmung:laec
 // (tagesablaeufe.json fest_auf „nicht niaAmRand“).
 === nia_an_den_rand ===
 {niaAmRand: ->->}
-Nia pushes off and rolls her board to the side of the road. #sprecher:erzaehler #gehe:gegnerin>82,17
+Nia pushes off and rolls her board to the side of the road. #sprecher:erzaehler #gehe:gegnerin>84,14
 Otherwise I'll hold up every car around here. #sprecher:nia #stimmung:lacht
 ~ niaAmRand = true
 ->->

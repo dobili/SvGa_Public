@@ -37,6 +37,19 @@ export function useHinweismeldung(): (() => void) | null {
 }
 
 /**
+ * Meldung „Fehlversuch“ (Regelwerk R31, Prüfrunde 24.12.2026): Die Runde des Abenteuers erfährt,
+ * dass der Leser in dieser Aufgabe einen falschen Zug versucht hat. Löst er sie danach, zählt sie
+ * „mit Hilfe“ (halber Punkt) wie nach einem Hinweis. Anders als die Hinweismeldung löst diese kein
+ * Tischgespräch aus. In der Buch-App ist nichts gesetzt (null).
+ */
+export const FehlversuchKontext = createContext<(() => void) | null>(null);
+
+/** Der Rückruf für „Fehlversuch“ oder null außerhalb des Spiels. */
+export function useFehlversuchmeldung(): (() => void) | null {
+  return useContext(FehlversuchKontext);
+}
+
+/**
  * Hilft gerade niemand mit Namen? Im Schach-Abenteuer heißt der Hinweisknopf „Ambrose fragen“;
  * ist Ambrose nicht da (Tiefpunkt, nach dem Abschied; abenteuer/regeln/abwesenheit.ts), setzt die
  * Runde diesen Schalter, und der Knopf heißt schlicht „Hinweis“. Der Hinweis selbst (Warnsignal,

@@ -125,15 +125,19 @@ export type Taktikzugaufgabe = Extract<Uebungsaufgabe, { art: "zug" }> & {
 };
 
 /**
- * Die Aufgabe als Zugaufgabe: die Lösung und jeder gleich gute erste Zug als eigene Linie.
+ * Die Aufgabe als Zugaufgabe: die Lösung, jeder gleich gute erste Zug (`akzeptiert`) und jede
+ * Linie mit einem gleich guten späteren Zug (`weitereLinien`) als eigene Linie.
  *
- * Sonderfall: Ist die Lösung ab der Stellung nicht spielbar (Datenfehler), null.
+ * Beispiel: Abb. 7.50, Lösung 1. Lc4 Dxc4 2. Dxc4+; ebenso gilt 2. bxc4 (Prüfrunde vom
+ * 24.12.2026: Beide Züge gewinnen die Dame, der zweite zählte als Fehlversuch).
+ * Sonderfall: Ist die Lösung ab der Stellung nicht spielbar (Datenfehler), null; eine weitere
+ * Linie, die nicht spielbar ist, fällt weg.
  */
 export function alsZugaufgabe(aufgabe: Taktikaufgabe): Taktikzugaufgabe | null {
   const loesung = kanonischeLinie(aufgabe.fen, aufgabe.loesung);
   if (!loesung || loesung.length === 0) return null;
-  const weitere = aufgabe.akzeptiert
-    .map((zug) => kanonischeLinie(aufgabe.fen, [zug]))
+  const weitere = [...aufgabe.akzeptiert.map((zug) => [zug]), ...(aufgabe.weitereLinien ?? [])]
+    .map((linie) => kanonischeLinie(aufgabe.fen, linie))
     .filter((linie): linie is string[] => linie !== null);
   return {
     art: "zug",

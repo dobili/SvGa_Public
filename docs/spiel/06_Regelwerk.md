@@ -76,14 +76,14 @@ Ergebnis ist ein `Gerechnetestaerke` (zielElo = Z, stufenJePhase, haeufigkeit = 
 
 ### R4 Zielstärke je Rolle
 
-| Rolle (`Gegnerrolle`) | Bezugswert  | Versatz im Profil                   | Beispiel E = A = 800       |
-| --------------------- | ----------- | ----------------------------------- | -------------------------- |
-| `strasse`             | A           | −150 bis 0, üblich −100             | 700                        |
-| `clubmitglied`        | A           | −100 bis +50, üblich 0              | 800 (Sam: −50 → 750)       |
-| `clubmitglied` mit Clubpartie, Club n | E | genau 80 + 30 · n (halber Clubchef) | Club 1: 910 (Sam: +110)    |
-| `clubchef` Club n     | E           | genau 160 + 60 · n                  | Club 1: 1020, Club 8: 1440 |
-| `story`               | E oder fest | frei, Begründung in der Story-Bibel | Victor am Anfang: E + 500  |
-| `turnier`             | E           | nach Liga (R22)                     | Silber-Liga: 1450 bis 1600 |
+| Rolle (`Gegnerrolle`)                 | Bezugswert  | Versatz im Profil                   | Beispiel E = A = 800       |
+| ------------------------------------- | ----------- | ----------------------------------- | -------------------------- |
+| `strasse`                             | A           | −150 bis 0, üblich −100             | 700                        |
+| `clubmitglied`                        | A           | −100 bis +50, üblich 0              | 800 (Sam: −50 → 750)       |
+| `clubmitglied` mit Clubpartie, Club n | E           | genau 80 + 30 · n (halber Clubchef) | Club 1: 910 (Sam: +110)    |
+| `clubchef` Club n                     | E           | genau 160 + 60 · n                  | Club 1: 1020, Club 8: 1440 |
+| `story`                               | E oder fest | frei, Begründung in der Story-Bibel | Victor am Anfang: E + 500  |
+| `turnier`                             | E           | nach Liga (R22)                     | Silber-Liga: 1450 bis 1600 |
 
 Die Versatzbereiche sind Prüfregeln: Der Test `test_abenteuer.py` meldet Profile außerhalb (Schritt 8h, Vorschlag V9). Der Clubchef-Versatz folgt aus der Clubnummer in `orte.json` (Coach Delgado, Club 1: 220 ✓).
 
@@ -490,7 +490,7 @@ Daten aus `inhalte/abenteuer/karten.json`; Wirkung als Ablauf der Kartenleiste.
 
 - Zeitbudget je Block: Motivaufgaben des Clubs nach R30 (Zeitbudget minus höchstens drei Buchübungen à 120 Sekunden, geteilt durch die Sekunden je Aufgabe), gleichmäßig auf die Blöcke mit `reihe: true` verteilt, abgerundet, mindestens eine. Beispiel Cedar Creek, 15 Minuten, Schwierigkeit 2, zwei Blöcke: (900 − 360) / 60 = 9, also 4 Motivaufgaben je Block plus die Buchübungen des Blocks.
 - Schwierigkeit: aus der Wertung der App (Tabelle R30), bis die Abenteuerwertung A (R2) gebaut ist; ohne Wertung Schwierigkeit 1.
-- Grenzen des Prototyps: (1) Es gibt noch kein „mit Hilfe“ (R31), Aufgaben zählen richtig 1 oder falsch 0. (2) Nur Buchübungen mit Lösungszug laufen in der Runde (sie liegen im Taktiktrainer); Zählübungen (`ueb:zaehlen-vorstoss`, `ueb:angriff-zaehlen`) und Mattführungen (`ueb:damenmatt`, `ueb:turmmatt`) fallen heraus. (3) Das Thema `zaehlen` hat noch keinen Trainer in der Runde. (4) Erinnerungen (Zugerraten) laufen vorerst als Mattbilder-Runde mit fester Zahl.
+- Grenzen des Prototyps: (1) „Mit Hilfe“ (R31) gibt es seit dem 24.12.2026: gelöst nach Hinweis oder Fehlversuch zählt 0,5 (Taktik- und Endspielaufgaben). (2) Nur Buchübungen mit Lösungszug laufen in der Runde (sie liegen im Taktiktrainer); Zählübungen (`ueb:zaehlen-vorstoss`, `ueb:angriff-zaehlen`) und Mattführungen (`ueb:damenmatt`, `ueb:turmmatt`) fallen heraus. (3) Das Thema `zaehlen` hat noch keinen Trainer in der Runde. (4) Erinnerungen (Zugerraten) laufen vorerst als Mattbilder-Runde mit fester Zahl.
 
 ### R31 Verteilung, Bestehen, zweite Runde
 
@@ -499,6 +499,7 @@ Daten aus `inhalte/abenteuer/karten.json`; Wirkung als Ablauf der Kartenleiste.
 - Wertung je Aufgabe: richtig 1, mit Hilfe 0,5, falsch 0 (Stufen des Trainers der App).
 - Bestanden ab 70 Prozent der möglichen Punkte. Beispiel 9 Aufgaben: ab 6,3 Punkten, also etwa 6 richtige und eine mit Hilfe.
 - Nicht bestanden: Dasselbe Mitglied stellt eine zweite Runde mit neuen Aufgaben (keine aus der ersten), gleiche Zahl, Schwierigkeit eine Stufe niedriger (mindestens 1). Jeder weitere Versuch eine Stufe leichter als der vorige, mindestens 1, ohne Grenze („Noch eine Runde, eine Stufe leichter“).
+- Notausgang (Prüfrunde 24.12.2026: schwacher Spieler hing fest): Ab dem vierten Versuch derselben Runde genügt die Hälfte der möglichen Punkte; wer jede Aufgabe mit Hilfe löst, besteht dann. „Mit Hilfe“ heißt: gelöst nach einem Hinweis oder einem Fehlversuch; „Ich komme nicht drauf“ zählt 0. Proben (`einmal`) und Buchrätsel haben keinen Notausgang.
 - Die bestandene Aufgabenreihe ist Voraussetzung für den Clubkampf (`Clubstand.aufgabenreihe`).
 - Erinnerungen Ambroses (Zugerraten, Entscheidung C3) folgen derselben 70-Prozent-Grenze, gezählt über die Züge der Partie, die der Leser errät.
 

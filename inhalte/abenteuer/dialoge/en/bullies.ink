@@ -624,7 +624,8 @@ That was just the phone. Got a message. #sprecher:kip #stimmung:bitter
 === dante_ansprechen ===
 ~ bullyDanteGetroffen = true
 ~ bullyDanteAngesprochen = bullyDanteAngesprochen + 1
-A tall boy in a black hoodie doesn't even look up from his phone. I'm Dante. I move before you even know where your knight is. #sprecher:dante #stimmung:grossspurig
+A tall boy in a black hoodie doesn't even look up from his phone. #sprecher:erzaehler
+I'm Dante. I move before you even know where your knight is. #sprecher:dante #stimmung:grossspurig
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> clique ->
 -> dante_angebot
@@ -689,7 +690,8 @@ Dante taps at his phone and pretends he hasn't seen you. #sprecher:erzaehler
 === jojo_ansprechen ===
 ~ bullyJojoGetroffen = true
 ~ bullyJojoAngesprochen = bullyJojoAngesprochen + 1
-A girl in a neon-green cap pops a bubble. Jojo. I win on time. Always. That's a win too. #sprecher:jojo #stimmung:grossspurig
+A girl in a neon-green cap pops a bubble. #sprecher:erzaehler
+Jojo. I win on time. Always. That's a win too. #sprecher:jojo #stimmung:grossspurig
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> clique ->
 -> jojo_angebot
@@ -754,7 +756,8 @@ Jojo chews and looks away. #sprecher:erzaehler
 === mika_ansprechen ===
 ~ bullyMikaGetroffen = true
 ~ bullyMikaAngesprochen = bullyMikaAngesprochen + 1
-A girl with a pink streak holds her phone in your face. Hi, chat! I'm Mika, and this here is a club kid. Let's see how long it lasts. #sprecher:mika #stimmung:grossspurig
+A girl with a pink streak holds her phone in your face. #sprecher:erzaehler
+Hi, chat! I'm Mika, and this here is a club kid. Let's see how long it lasts. #sprecher:mika #stimmung:grossspurig
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> clique ->
 -> mika_angebot
@@ -798,7 +801,8 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
     -> END
 }
 ~ bullyMikaSiegBesprochen = true
-Mika lowers her phone. Okay. We'll cut that out. #sprecher:erzaehler
+Mika lowers her phone. #sprecher:erzaehler
+Okay. We'll cut that out. #sprecher:mika #stimmung:nachdenklich
 -> clique_sieg ->
 -> END
 
@@ -819,7 +823,8 @@ Mika lowers her phone. Okay. We'll cut that out. #sprecher:erzaehler
 === brick_ansprechen ===
 ~ bullyBrickGetroffen = true
 ~ bullyBrickAngesprochen = bullyBrickAngesprochen + 1
-A stocky boy in an orange beanie leans on his skateboard. Brick. I push the pawns, and then you're done for the day. #sprecher:brick #stimmung:grossspurig
+A stocky boy in an orange beanie leans on his skateboard. #sprecher:erzaehler
+Brick. I push the pawns, and then you're done for the day. #sprecher:brick #stimmung:grossspurig
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> clique ->
 -> brick_angebot
@@ -884,7 +889,8 @@ Brick rolls a little way off on his skateboard. #sprecher:erzaehler
 === trey_ansprechen ===
 ~ bullyTreyGetroffen = true
 ~ bullyTreyAngesprochen = bullyTreyAngesprochen + 1
-A boy in the same white-and-red tracksuit as Kip adjusts his sunglasses. Trey. You want the final? Cute. Out here we play real chess, one minute. #sprecher:trey #stimmung:grossspurig
+A boy in the same white-and-red tracksuit as Kip adjusts his sunglasses. #sprecher:erzaehler
+Trey. You want the final? Cute. Out here we play real chess, one minute. #sprecher:trey #stimmung:grossspurig
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> clique ->
 -> trey_angebot
@@ -949,7 +955,8 @@ Trey looks straight through you, sunglasses on. #sprecher:erzaehler
 === sloane_ansprechen ===
 ~ bullySloaneGetroffen = true
 ~ bullySloaneAngesprochen = bullySloaneAngesprochen + 1
-A girl in a red bomber jacket holds her phone up. Sloane. I'll set you a trap and you'll walk right in. All the club kids do. #sprecher:sloane #stimmung:grossspurig
+A girl in a red bomber jacket holds her phone up. #sprecher:erzaehler
+Sloane. I'll set you a trap and you'll walk right in. All the club kids do. #sprecher:sloane #stimmung:grossspurig
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> clique ->
 -> sloane_angebot

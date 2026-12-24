@@ -1263,10 +1263,10 @@
     {
       "name": "lieferroboter",
       "typ": "tier",
-      "feld": [16, 23],
+      "feld": [16, 26],
       "eigenschaften": {
-        "von": "2,23",
-        "bis": "68,23",
+        "von": "2,26",
+        "bis": "68,26",
         "verhalten": "ausweichen"
       }
     },

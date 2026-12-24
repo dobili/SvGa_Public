@@ -366,6 +366,8 @@
   "aufgaben.bestanden": "Aufgaben bestanden: {punkte} von {moeglich} Punkten.",
   "aufgaben.nichtBestanden": "{punkte} von {moeglich} Punkten. Zum Bestehen brauchst du {noetig}. Eine Hilfe zählt einen halben Punkt.",
   "aufgaben.nochEinmal": "Noch eine Runde, leichter",
+  "aufgaben.nochEinmalGleich": "Noch eine Runde",
+  "aufgaben.notausgang": "Ab jetzt genügt die Hälfte der Punkte. Hol dir ruhig bei jeder Aufgabe Hilfe: Auch eine Aufgabe, die du mit Hilfe löst, zählt einen halben Punkt. Nur „Ich komme nicht drauf“ zählt nicht.",
   "aufgaben.buchraetsel": "{richtig} von {moeglich} Rätseln auf Anhieb gelöst. {muenzen} Münzen.",
   "aufgaben.buchraetselKeine": "Gerade liegt kein Rätsel bereit. Schau ein andermal wieder vorbei.",
   "aufgaben.reiheBestanden": "Die Aufgabenreihe von {club} ist geschafft. Der Clubkampf wartet.",

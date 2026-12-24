@@ -907,27 +907,27 @@
     },
     {
       "name": "victorAbschied",
-      "feld": [43, 38],
+      "feld": [43, 39],
       "blick": "rechts"
     },
     {
       "name": "grahamAbschied",
-      "feld": [44, 38],
+      "feld": [44, 39],
       "blick": "links"
     },
     {
       "name": "kip",
-      "feld": [38, 35],
+      "feld": [48, 35],
       "blick": "rechts"
     },
     {
       "name": "trey",
-      "feld": [37, 38],
+      "feld": [49, 35],
       "blick": "rechts"
     },
     {
       "name": "sloane",
-      "feld": [40, 38],
+      "feld": [50, 35],
       "blick": "oben"
     }
   ],

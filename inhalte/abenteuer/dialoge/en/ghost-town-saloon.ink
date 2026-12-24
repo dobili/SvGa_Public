@@ -72,8 +72,12 @@ Behind the bar. Gideon told me the mail rider was waiting down here in the saloo
 {fernpartieAufgebaut: -> fernpartie_bereit}
 ~ victorSaloonGetroffen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 5): Kein Besen, kein Rücken: Der Tisch steht im Bild schon unter dem Lichtschein; Pruitt hat schon gefegt.
-{tageszeit == "morgen":Good, you're here. Now we have light.|Not today. Tomorrow, in daylight.} #sprecher:victor #stimmung:nachdenklich
-In the morning Mr. Pruitt has swept the saloon, right into the corners, as if company were coming. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeGhostMorgen
+{tageszeit == "morgen" or tageszeit == "tag":Good, you're here. Now we have light.|Not today. Tomorrow, in daylight.} #sprecher:victor #stimmung:nachdenklich
+{tageszeit == "tag":
+    Mr. Pruitt has swept the saloon, right into the corners, as if company were coming. #sprecher:erzaehler
+- else:
+    In the morning Mr. Pruitt has swept the saloon, right into the corners, as if company were coming. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeGhostMorgen
+}
 The sun falls through the hole in the roof in a slanting column onto the game table. #sprecher:erzaehler #szenenbild:aus
 I spent thirty years here looking for gold. I think the whole time I was waiting for something else. #sprecher:pruitt #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 6 und 7): Auf dem Tisch liegt schon das alte Saloonbrett; {held} und {rivale} gehen an den Tisch (vorher standen sie drei Felder daneben).

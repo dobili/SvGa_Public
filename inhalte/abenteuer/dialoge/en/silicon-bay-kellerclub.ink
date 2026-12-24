@@ -78,7 +78,7 @@ She's waiting for you, not for me. #sprecher:lin #stimmung:laechelt
 // Nachgespräch (Quest Schritt 3): Novas erstes freies Turnier, Fund und Tagebuch. Das Plakat an der
 // Wand ist ein Möbel mit wenn kellerclubFertig (szenen/silicon-bay-kellerclub.json).
 === lin_ende ===
-Dr. Lin stood at the board the whole game and didn't look over. Almost didn't. #sprecher:erzaehler
+Dr. Lin stood at the blackboard the whole game and didn't look over. Almost didn't. #sprecher:erzaehler
 {
 - ausgangSiliconBayKellerNova == "sieg":
     You won? Good. Now she knows how that feels when it doesn't mean anything. #sprecher:lin #stimmung:laechelt
@@ -98,7 +98,7 @@ Come back whenever you like. In the evenings I'm here, during the day back up at
 -> END
 
 === lin_alltag ===
-{~Theo wants a second space heater. He's calculated that we'd be ten kids then.|I used to write cards that told everyone what they did wrong. Here I say nothing at all. They find it themselves.|Nova's tournament is on Saturday. I'm not going. She shouldn't be looking for me.} #sprecher:lin #stimmung:laechelt
+{~Theo wants a second space heater. He's calculated that it would bring us up to ten kids.|I used to write cards that told everyone what they did wrong. Here I say nothing at all. They find it themselves.|Nova's tournament is on Saturday. I'm not going. She shouldn't be looking for me.} #sprecher:lin #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Theo und die Fallen
@@ -107,7 +107,7 @@ Come back whenever you like. In the evenings I'm here, during the day back up at
 {
 - kellerclubFertig: -> theo_alltag
 - not kellerclubBegonnen:
-    You're really here. Dr. Lin is up front at the board. Say hi to her, then we'll start. #sprecher:theo #stimmung:froh
+    You're really here. Dr. Lin is up front at the blackboard. Say hi to her, then we'll start. #sprecher:theo #stimmung:froh
     -> END
 - not siliconBayKellerFallenBestanden: -> fallen_angebot
 - else:
@@ -147,7 +147,7 @@ Now you get to stay. Nova's waiting, front right. #sprecher:theo #stimmung:laech
 -> END
 
 === theo_alltag ===
-{~We're eight now, when nobody has a cold. I keep the books.|With a tablet I'd have seen the traps in a second. Without one it takes longer. It's better like this, I think.|Nova's tournament: I looked up every opponent. She doesn't want the list. She doesn't want to know.} #sprecher:theo #stimmung:laechelt
+{~We're eight now, when nobody has a cold. I keep count.|With a tablet I'd have seen the traps in a second. Without one it takes longer. It's better like this, I think.|Nova's tournament: I looked up every opponent. She doesn't want the list. She doesn't want to know.} #sprecher:theo #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Nova
@@ -164,7 +164,7 @@ Now you get to stay. Nova's waiting, front right. #sprecher:theo #stimmung:laech
 {kellerclubBegonnen:
     Traps first. That's the law down here. It was for me too, on my first day. #sprecher:nova #stimmung:laechelt
 - else:
-    Hi. Dr. Lin is up front at the board. Down here, you start with her. #sprecher:nova #stimmung:laechelt
+    Hi. Dr. Lin is up front at the blackboard. Down here, you start with her. #sprecher:nova #stimmung:laechelt
 }
 -> END
 

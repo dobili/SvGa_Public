@@ -272,7 +272,7 @@ Raum 12, Erdgeschoss! Coach Delgado beißt nicht – meistens. #sprecher:juno #s
 Lily hat ein neues Kreidebrett auf den Gehweg gemalt, größer als das alte, mit acht Feldern in jeder Reihe. #sprecher:erzaehler
 Deine Mama hat gesagt, du hast Zeit bis sieben. Das reicht für drei Partien. #sprecher:lily #stimmung:froh
 * [„Dann los.“]
-- Ihr spielt mit dem Plastikpferd und Kieseln statt Bauern. Lily verliert die erste, gewinnt die zweite und will die dritte nicht, weil es dann unentschieden steht. #sprecher:erzaehler
+- Ihr spielt mit dem Plastikpferd und Kieseln statt Bauern. Lily verliert die erste, gewinnt die zweite und will die dritte nicht, weil es gerade so schön unentschieden steht. #sprecher:erzaehler
 Als die Laternen angehen, wischt sie sich die Kreide von den Händen. #sprecher:erzaehler #uhr:abend
 Geh heim. Deine Mama hat bestimmt schon die Jacke an. #sprecher:lily #stimmung:laechelt
 -> END

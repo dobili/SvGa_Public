@@ -383,7 +383,7 @@ Weiß zieht und gewinnt. Finchs letzte Falle, und die älteste. #sprecher:odette
 
 === odette_nochmal ===
 Noch einmal? Weiß zieht und gewinnt. #sprecher:odette #stimmung:laechelt
-Sieh dir den Springer an, und dann sieh dir meine Dame an. #sprecher:odette #stimmung:laechelt
+Sieh dir den Springer an, und dann sieh dir deine Dame an. #sprecher:odette #stimmung:laechelt
 + [Das Meisterproblem noch einmal versuchen]
     ~ beginnePartie("wegGhostCapital.meisterproblem")
     -> END

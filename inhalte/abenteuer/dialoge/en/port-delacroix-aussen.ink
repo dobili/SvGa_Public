@@ -109,8 +109,12 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 {(nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet) and not abschiedPortDelacroixGesehen: -> abschied_mama}
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
     On the timetable: desert train west, stop at the canyon. The train is already waiting. Beyond the mountains lies Desert Springs. #sprecher:erzaehler
-    The train travels through the night. #sprecher:erzaehler #uhr:nacht
-    Then it rattles for hours through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
+    {tageszeit == "morgen":
+        It rattles for hours through flat red country until it stops at the canyon at noon. #sprecher:erzaehler #uhr:tag #szenenbild:zugWueste
+    - else:
+        At this hour only the slow train runs. It stops everywhere and takes all night. #sprecher:erzaehler #uhr:nacht
+        Then it rattles through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
+    }
 - else:
     The timetable lists the desert train west, stop at the canyon. First you want to finish something here. #sprecher:erzaehler
 }
@@ -162,7 +166,7 @@ An old man looks out, nods and hands you a board through the gap. One half is li
 - brettHaus2Gesehen: -> haus_schon_besucht
 }
 ~ brettHaus2Gesehen = true
-A woman with a baby on her arm brings pieces in a jam jar. Two pawns are missing. #sprecher:erzaehler
+A woman with a baby on her hip brings pieces in a jam jar. Two pawns are missing. #sprecher:erzaehler
 She's put seashells in with them. #sprecher:erzaehler
 -> brett_gezaehlt
 
@@ -210,7 +214,7 @@ Four boards on the cart. You push it to the gym. #sprecher:erzaehler
 -> END
 
 === bretter_nacht ===
-It's too late for today. You sleep in the emergency tent next to Mom. #sprecher:erzaehler #licht:nacht #uhr:nacht
+It's too late for today. You sleep in the relief tent next to Mom. #sprecher:erzaehler #licht:nacht #uhr:nacht
 ->->
 
 === bretter_turnhalle ===
@@ -401,7 +405,7 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
     Mr. Batiste is standing in the coffee shop, eating a sandwich on his feet. #sprecher:erzaehler
     Lunch. The boat won't run off, it's lying keel up. #sprecher:batiste #stimmung:laechelt
 - tageszeit == "abend":
-    Mr. Batiste sits on the bench at the edge of the gym, watching the children chase each other round the boards. There's still pitch on his hands. #sprecher:erzaehler
+    Mr. Batiste sits on the bench at the edge of the gym, watching the children chase each other around the boards. There's still pitch on his hands. #sprecher:erzaehler
     The boat has to dry overnight. Till then, I'm watching. #sprecher:batiste #stimmung:laechelt
 - else:
     Mr. Batiste sits on the bench at the edge of the gym. The children are asleep already; he keeps his voice low. #sprecher:erzaehler

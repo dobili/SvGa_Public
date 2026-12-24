@@ -222,7 +222,7 @@ Applaus für Maple Falls! Na los! #sprecher:slick #stimmung:lacht #klang:applaus
 Der Eintritt war frei, also klatscht! #sprecher:slick #stimmung:lacht
 Sie klatschen. Es klingt wie noch mehr Regen. #sprecher:erzaehler #klang:fanfare.riverton
 Er steckt dir die Nadel an, ein kleines Achteck aus grünem Blech mit einer Uhr darauf, und hält dich einen Moment an der Schulter. #sprecher:erzaehler
-Lang spielen. Ich. #sprecher:slick #stimmung:laechelt
+Kaum geredet. Ich. #sprecher:slick #stimmung:laechelt
 Wer hätte das gedacht. #sprecher:slick #stimmung:laechelt
 -> END
 
@@ -263,8 +263,8 @@ Am Montag, nach der Schule, fahrt ihr noch einmal hin. Juno hat gesagt, man müs
 {rivertonMontagErlebt: -> slick}
 ~ rivertonMontagErlebt = true
 Im Pavillon stehen Bildschirmtische. Sechs Stück, links und rechts je drei, weiß. #sprecher:erzaehler #szenenbild:aus #musik:konzern.flaeche #gehe:held>slick
-Die Steintische sind weg. Am Rand stehen Kisten mit dem Logo von Perfect Move. #sprecher:erzaehler
-Von den Steintischen ist nichts geblieben. #sprecher:erzaehler #pause:2
+Am Rand stehen Kisten mit dem Logo von Perfect Move. #sprecher:erzaehler
+Die Steintische sind weg. #sprecher:erzaehler #pause:2
 Slick steht in der Mitte, die Kuriertasche über der Schulter. Darin steckt die Steinplatte mit der Mulde. Ohne das Reden sieht er jünger aus. #sprecher:erzaehler #schwenk:slick
 Die haben sie mir gelassen. Einer von den Arbeitern hat weggeguckt. #sprecher:slick #stimmung:laechelt
 * [Warten]

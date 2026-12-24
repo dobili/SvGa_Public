@@ -227,7 +227,7 @@ Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmu
     - else:
         Du steigst ein. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held
     }
-    An der Küste stehen nur noch Sand und Palmen am Straßenrand, vor einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusKueste
+    An der Küste gibt es nur noch Sand und Palmen. Der Bus hält an einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusKueste
     ~ reise("wegIronwoodSilicon.raststaette", "start")
     -> END
 * [Noch nicht]
@@ -237,7 +237,7 @@ Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmu
 * [Einsteigen]
     Juno und du steigt ein, Mama winkt. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
     Der Bus fährt los, die Schnellstraße entlang nach Süden. Der Schnee bleibt hinter euch zurück. #sprecher:erzaehler #szenenbild:fernbusWinter
-    An der Küste stehen nur noch Sand und Palmen am Straßenrand, vor einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusKueste
+    An der Küste gibt es nur noch Sand und Palmen. Der Bus hält an einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusKueste
     // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.
     „Endstation“, ruft der Fahrer. „In die Stadt geht es zu Fuß, die Straße nach Westen entlang bis zur Glasbrücke.“ #sprecher:erzaehler
     ~ reise("wegIronwoodSilicon.raststaette", "start")
@@ -403,7 +403,7 @@ Heute Abend, habe ich gesagt. #sprecher:victor #stimmung:nachdenklich
 // Zeitbrücke B1: Die neun Tage sind schon vergangen (Studientage, Joes Anruf); Mama hat {held}
 // hergefahren. Ohne mamaSpielt bleibt sie im Wagen (ironwood.mamaKauf erscheint nicht).
 Mama hat dich hergefahren. {mamaSpielt:Sie ist gleich hineingegangen, zu Big Joe.|Sie wartet draußen vor dem Tor.} #sprecher:erzaehler #musik:aus #stelle:held>65,22
-Hinter dem Tor stehen mehr Leute als an einem Schichtwechsel. #sprecher:erzaehler #stelle:victor>66,23
+Hinter dem Tor stehen mehr Leute als bei einem Schichtwechsel. #sprecher:erzaehler #stelle:victor>66,23
 Niemand redet laut. #sprecher:erzaehler #stelle:grahamHale>66,21
 Am Werkstor hängt ein neues Schild, weiß und glänzend: „Perfect Move Trainingszentrum Ironwood. Eröffnung im Januar.“ #sprecher:erzaehler #musik:aus #bild:schild_werkstor
 Darunter, kleiner: „In den Räumen der ehemaligen Werkskantine.“ #sprecher:erzaehler #bild:aus

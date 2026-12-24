@@ -247,6 +247,6 @@ Imogen sits in the inn over a bowl of soup, her key ring beside it. #sprecher:er
 -> END
 
 === ruben_unterwegs ===
-The skipper stands in the inn, a mug of coffee in his hand, looking over at the skittle alley. #sprecher:erzaehler
+The skipper stands in the inn, a mug of coffee in his hand, looking over at the bowling lane. #sprecher:erzaehler
 The barge won't run off. More's the pity. We'll talk more outside on the quay. #sprecher:ruben #stimmung:nachdenklich
 -> END

@@ -719,7 +719,7 @@ Ich hätte ihm von Morphy erzählt, und er wäre eingeschlafen. #sprecher:ambros
 ~ epilogHerbst = true
 Im Herbst werden die Ahornbäume an der Birch Lane wieder rot. Erst an den Rändern. #sprecher:erzaehler #musik:mapleFalls.herbst #szenenbild:epilogHerbst #uhr:15+1
 Du hörst den Wasserfall noch immer. #sprecher:erzaehler
-Auf Mrs. Calloways Veranda verliert sie jeden Nachmittag gegen einen Achtjährigen. In Raum zwölf bringt Carla den Neuen das Zählen bei. #sprecher:erzaehler #szenenbild:epilogVeranda
+Auf ihrer Veranda verliert Mrs. Calloway jeden Nachmittag gegen einen Achtjährigen. In Raum zwölf bringt Carla den Neuen das Zählen bei. #sprecher:erzaehler #szenenbild:epilogVeranda
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 66): Im Szenenbild sind vier Kinder zu sehen, nicht acht.
 In einem Keller in Silicon Bay unterrichtet eine Frau acht Kinder bei einem Heizlüfter. #sprecher:erzaehler #szenenbild:epilogKellerLehrerin
 Eines davon hatte früher zwei Titel und kommt jetzt jeden Tag. #sprecher:erzaehler
@@ -760,7 +760,7 @@ Der weiße König ist schwer, unten mit Blei ausgegossen, und das Kreuz auf sein
 * [„Setz dich. Du hast Weiß.“]
 // Spieltest 9.12.2026 (Nr. 65): Lily geht an den Stuhl am Tisch und setzt sich (#stelle … >sitzt, stellschicht.ts).
 - Lily geht um den Tisch herum zum Stuhl dir gegenüber. #sprecher:erzaehler #gehe:lilyDachboden>10,6
-Sie setzt sich ganz vorn auf die Kante und sieht auf zweiunddreißig Dinge, von denen ihr keines etwas sagt. #sprecher:erzaehler #stelle:lilyDachboden>9,7>sitzt:links
+Sie setzt sich ganz vorn auf die Kante und sieht auf zweiunddreißig Dinge. Nur die Springer sagen ihr etwas. #sprecher:erzaehler #stelle:lilyDachboden>9,7>sitzt:links
 Und jetzt? #sprecher:lily #stimmung:nachdenklich
 Durch das runde Fenster fällt das Licht. Der Staub hängt in der Luft wie etwas, das sich entschieden hat, nicht zu fallen. #sprecher:erzaehler
 * [„Schau nicht auf alles. Stell eine Frage.“]

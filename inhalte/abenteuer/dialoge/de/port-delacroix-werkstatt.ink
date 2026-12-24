@@ -281,7 +281,7 @@ Um dich liegen Späne, helle Locken, knöcheltief. #sprecher:erzaehler
 * [„Papa. Was machst du da?“]
 - „Ich suche den Ton. Er ist da drin.“ #sprecher:erzaehler
 „Man muss ihm nur helfen.“ #sprecher:erzaehler
-Du stellst Klötzchen aus Tastenholz auf die Werkbank. Er legt das Werkzeug hin und ritzt acht mal acht Linien in ein Abfallbrett. #sprecher:erzaehler
+Du stellst Klötzchen aus Tastenholz auf die Werkbank. Er legt das Werkzeug hin und ritzt acht mal acht Felder in ein Abfallbrett. #sprecher:erzaehler
 Das größte ist der König. Das gerade der Turm. #sprecher:erzaehler
 Das schiefe, beim Sägen verrutscht, ist das Pferd. #sprecher:erzaehler
 „Ein Klavier und ein Schachbrett haben eines gemeinsam, Ambrose. Jede Taste, jede Figur muss ihren Platz kennen.“ #sprecher:erzaehler

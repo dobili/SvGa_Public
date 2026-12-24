@@ -51,7 +51,7 @@ VAR briefHeinzZugestellt = false
 ~ teagueGetroffen = true
 // Kapitel 26 (Roman): Mr. Teague führt durch den Schalterraum, als wäre es ein Schloss.
 Above the door, a hand-painted sign: “Local History Museum. Open when Mr. Teague is here.” #sprecher:erzaehler #geraeusch:standuhr
-Mr. Teague is here. Eighty, so thin that his vest stands around him. #sprecher:erzaehler
+Mr. Teague is here. Eighty, so thin that his vest hangs off him. #sprecher:erzaehler
 Timetables from 1890. A lineman's lamp. And a grandfather clock that I set every day. #sprecher:teague #stimmung:laechelt
 It runs slow every day. #sprecher:teague #stimmung:laechelt
 And that, over there in the corner, is my sorrow. #sprecher:teague #stimmung:nachdenklich
@@ -60,7 +60,7 @@ And that, over there in the corner, is my sorrow. #sprecher:teague #stimmung:nac
 === postsack ===
 {
 - saeckeFertig:
-    Two sacks are open and neatly tied shut again. The third still bears its seal. #sprecher:erzaehler
+    Two sacks have been unsealed and neatly tied shut again. The third still bears its seal. #sprecher:erzaehler
     -> END
 - umschlagGeoeffnet:
     The mailbags lie in the corner. One is open; Mr. Teague has carefully tied it shut again. #sprecher:erzaehler
@@ -79,7 +79,7 @@ Little pieces in a grid are pressed into the wax. #sprecher:erzaehler #bild:sieg
 The old postmaster was mad about chess. Whoever solves the puzzle may open the sack. #sprecher:teague #stimmung:laechelt
 I'm too old for puzzles. #sprecher:teague #stimmung:laechelt
 {hankGetroffen:
-    A pin. Hank showed you one: “Pinned. Don't move. Like me after the night shift.” #sprecher:erzaehler
+    A pin. Hank showed you one: “Pinned. Can't move. Like me after the night shift.” #sprecher:erzaehler
 - else:
     A pin. A piece that can't get away because something more valuable stands behind it. #sprecher:erzaehler
 }

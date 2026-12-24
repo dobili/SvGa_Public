@@ -382,7 +382,7 @@ White to move and win. Finch's last trap, and the oldest. #sprecher:odette #stim
 
 === odette_nochmal ===
 Once more? White to move and win. #sprecher:odette #stimmung:laechelt
-Look at the knight, and then look at my queen. #sprecher:odette #stimmung:laechelt
+Look at the knight, and then look at your queen. #sprecher:odette #stimmung:laechelt
 + [Try the master problem again]
     ~ beginnePartie("wegGhostCapital.meisterproblem")
     -> END
@@ -544,7 +544,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     ~ wandererSeite10Gelesen = true
     {
     - kommentiert < WANDERER_KOMMENTARE:
-        Among the redwoods? Every position looks small there. Here it's big again. #sprecher:wanderer #stimmung:laechelt
+        Among the giant sequoias? Every position looks small there. Here it's big again. #sprecher:wanderer #stimmung:laechelt
         A king doing two things at once: chasing the other pawn and helping his own. And in the end it's enough. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite10
         ~ kommentiert = kommentiert + 1
     - else:

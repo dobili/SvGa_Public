@@ -71,7 +71,7 @@ VAR mamaVorausDelacroix = false
 ~ anBordGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25): Mama ist Begleiterin und steht schon neben dem Helden.
 The ferry casts off. Mom stands beside you at the railing. #sprecher:erzaehler
-Two days on the water. I haven't had a holiday in years, and now I'm sailing to work. #sprecher:mutter #stimmung:laechelt
+Two days on the water. I haven't had a vacation in years, and now I'm sailing to work. #sprecher:mutter #stimmung:laechelt
 -> END
 
 === schiffskoch ===
@@ -224,7 +224,7 @@ Then he walks to the cabin, takes the three slips from the frame and puts them i
 -> END
 
 === kapitaen_danach ===
-{~You can hear that horn all the way to Port Delacroix. Now everyone knows someone solved the board.|My predecessor would have laughed. He always said the solution would come aboard one day.|No more slips. I just hang up the board, with your name beside it.} #sprecher:kapitaen #stimmung:laechelt
+{~You can hear that horn all the way to Port Delacroix. Now everyone knows someone solved the board.|My predecessor would have laughed. He always said the solution would come aboard one day.|No more slips. The only thing next to the board now is your name.} #sprecher:kapitaen #stimmung:laechelt
 + [“When do we dock?”]
     -> kapitaen_anlegen
 + [“Back to Silicon Bay, please.”]
@@ -241,14 +241,14 @@ Whenever you're ready. I'll bring her in as soon as the coast is there. #spreche
 
 === reling_bug ===
 {not bugGesehen: -> bug_fahrt ->}
-Up ahead lies the coast, flat and green. The dike comes closer. #sprecher:erzaehler #szenenbild:aus
+Up ahead lies the coast, flat and green. The levee comes closer. #sprecher:erzaehler #szenenbild:aus
 + [Go ashore]
     -> anlegen
 + [Stay on board a little longer]
     -> END
 
 === anlegen ===
-The Gulf Star docks at the dike. The ramp slams down on the concrete. #sprecher:erzaehler #szenenbild:aus
+The Gulf Star docks at the levee. The ramp slams down on the concrete. #sprecher:erzaehler #szenenbild:aus
 ~ reise("wegSiliconDelacroix.deich", "zurueckFaehre")
 -> END
 
@@ -417,7 +417,7 @@ Have another look at the three slips. The board's nailed down; it'll wait. #spre
 === guidry_unterwegs ===
 {
 - tageszeit == "morgen" or tageszeit == "tag":
-    Mr. Guidry is standing at the table in the dike hut, drinking coffee from a tin mug. #sprecher:erzaehler
+    Mr. Guidry is standing at the table in the levee hut, drinking coffee from a tin mug. #sprecher:erzaehler
     Coffee first, then sandbags. The sandbags wait, the coffee doesn't. #sprecher:guidry #stimmung:nachdenklich
 - else:
     Mr. Guidry sits on a row of deck seats, his rubber boots beside him, rubbing his back. #sprecher:erzaehler
@@ -432,10 +432,10 @@ Have another look at the three slips. The board's nailed down; it'll wait. #spre
 === schiffskoch_unterwegs ===
 {
 - tageszeit == "tag":
-    Mr. Ruiz is standing on the dock by the dike, apron still on, looking at the water. #sprecher:erzaehler
+    Mr. Ruiz is standing on the dock by the levee, apron still on, looking at the water. #sprecher:erzaehler
     Break. Twenty minutes without onions. #sprecher:schiffskoch #stimmung:laechelt
 - else:
-    Mr. Ruiz sits outside on a row of seats in front of the saloon, his chef's hat beside him, eating his own soup. #sprecher:erzaehler
+    Mr. Ruiz sits outside on a row of seats in front of the lounge, his chef's hat beside him, eating his own soup. #sprecher:erzaehler
     The galley's closed. The soup simmers overnight. #sprecher:schiffskoch #stimmung:laechelt
 }
 -> END

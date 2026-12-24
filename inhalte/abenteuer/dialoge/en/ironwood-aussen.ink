@@ -222,7 +222,7 @@ A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #sti
     - else:
         You get on. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held
     }
-    At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
+    On the coast there's nothing but sand and palm trees. The bus stops at a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
     ~ reise("wegIronwoodSilicon.raststaette", "start")
     -> END
 * [Not yet]
@@ -232,7 +232,7 @@ A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #sti
 * [Get on]
     Juno and you get on; Mom waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
     The bus pulls away, south along the highway. You leave the snow behind. #sprecher:erzaehler #szenenbild:fernbusWinter
-    At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
+    On the coast there's nothing but sand and palm trees. The bus stops at a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
     // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.
     “Last stop,” the driver calls. “Into the city you go on foot, west along the road to the glass bridge.” #sprecher:erzaehler
     ~ reise("wegIronwoodSilicon.raststaette", "start")
@@ -337,7 +337,7 @@ What you buy here holds. #sprecher:edna #stimmung:stolz
     In the window there's a bike for anyone who doesn't have one. And lanterns for dark corners. #sprecher:edna #stimmung:neutral
 }
 // Plausibility act 2 (11.12.2026): reason for the wooden rook in the locker (ironwood-umkleide.schliessfach).
-One of the early shift left something made of wood in his locker in the changing room. Wanted to come back with a lantern. Never did. #sprecher:edna #stimmung:nachdenklich
+One of the early shift left something made of wood in his locker in the locker room. Wanted to come back with a lantern. Never did. #sprecher:edna #stimmung:nachdenklich
 -> edna_laden
 
 === edna_laden ===

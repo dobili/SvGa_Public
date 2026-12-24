@@ -265,7 +265,7 @@ Die Kleinen dürfen heute länger aufbleiben. Ihr sitzt am Feuer, und Mae zeigt 
 Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt
 Du musst nicht alles benennen. #sprecher:dex #stimmung:laechelt
 Doch. #sprecher:mae #stimmung:laechelt
-Dieselbe Stelle am Himmel. Monate später, fünfhundert Meilen weiter. #sprecher:erzaehler
+{sternennachtGesehen:Dieselbe Stelle am Himmel. Monate später, fünfhundert Meilen weiter. #sprecher:erzaehler}
 {not stockGefunden:
     ~ stockGefunden = true
     Sam reicht dir einen Stock, vom Feuer geschwärzt, mit Kerben in der Rinde. #sprecher:erzaehler #gehe:sam>held #szenenbild:aus
@@ -306,7 +306,7 @@ Du wünschst dir etwas und weißt, dass es nicht in Erfüllung geht. Das ist in 
 -> END
 
 === lagerfeuer_alltag ===
-{~Das Feuer ist heruntergebrannt. In der Glut liegt ein verkohlter Marshmallow.|Am Feuerplatz stehen noch zwei Bretter. Auf einem liegt ein Stapel geschlagener Figuren für das Tandem.|Über dem See steht der Polarstern. Er bleibt immer da.} #sprecher:erzaehler
+{~Das Feuer ist heruntergebrannt. In der Glut liegt ein verkohlter Marshmallow.|Am Feuerplatz stehen noch zwei Bretter. Auf einem liegt ein Stapel geschlagener Figuren für das Tandem.|Über dem See {tageszeit == "nacht" or tageszeit == "abend":steht|steht nachts} der Polarstern. Er bleibt immer da.} #sprecher:erzaehler
 -> tandem_angebot
 
 === tandem_angebot ===

@@ -25,6 +25,9 @@ EXTERNAL gibKarte(kennung)
 
 // Partie gegen Theo nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Nova nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR versoehnungGesehen = false
+VAR ambroseSprichtWieder = false
+VAR tiefpunktGesehen = false
 VAR ausgangSiliconBayNovaPartie = ""
 VAR siegeSiliconBayNovaPartie = 0
 VAR ausgangSiliconBayTheoPartie = ""
@@ -191,7 +194,7 @@ Let's see what you have against it. #sprecher:lin #stimmung:laechelt
     -> END
 
 === lin_nach_niederlage ===
-Well played up to the middlegame. After that I knew the position from theory, and you didn't. #sprecher:lin #stimmung:laechelt
+Well played. But I knew the position from theory until deep into the middlegame, and you didn't. #sprecher:lin #stimmung:laechelt
 // Nach dem Abschied schweigt Ambrose (Entscheidung Q21-5); vorher fehlte die Bedingung.
 {not abschiedGesehen:
     She plays like a very good page in a very good book. Make her close the book, {held}. #sprecher:ambrose #stimmung:laechelt
@@ -225,7 +228,7 @@ Just this once. #sprecher:erzaehler
 // Kapitel 33: Die Tische zeigen den Fehler, nicht die Angst. Danach wirkliche Stille (S48).
 === lin_tisch_aus ===
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 20): Lins Schreibtisch hat ein Holzbrett, die Bildschirmtische stehen im Saal.
-Do you know what the screens don't show? Where the mistake was, yes. #sprecher:lin #stimmung:nachdenklich
+Do you know what the screens don't show? They show where the mistake was. #sprecher:lin #stimmung:nachdenklich
 Not why someone was afraid. #sprecher:lin #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 20): an Lins Schreibtisch gibt es keinen Bildschirmtisch; sie schaltet den Saal ab, das hört man.
 She reaches under the desk and presses a switch. The hum in the whole building stops. #sprecher:erzaehler #klang:abschaltton #musik:aus #geraeusch:aus #pause:4
@@ -354,7 +357,7 @@ Theo turns around on his chair. On the screen a chessboard explodes into little 
 This is Atomic Chess. I learned it on the class trip, up at the geyser, from a ranger called Bell. #sprecher:theo #stimmung:froh
 Whoever captures sets off an explosion: the capturing piece and every piece around the square fly off the board, your own too, only pawns stay. #sprecher:theo #stimmung:laechelt
 I worked out every explosion in a spreadsheet. I still lose to Bell. #sprecher:theo #stimmung:nachdenklich
-{not abschiedGesehen:
+{not abschiedGesehen and not (tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen):
     A game in which capturing is dangerous. Like a powder keg with rules. #sprecher:ambrose #stimmung:lacht
 }
 -> theo_atomschach_angebot

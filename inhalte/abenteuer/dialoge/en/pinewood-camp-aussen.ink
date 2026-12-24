@@ -260,7 +260,7 @@ The little ones may stay up late tonight. You all sit by the fire, and Mae point
 Cassiopeia. Looks like a W. #sprecher:mae #stimmung:laechelt
 You don't have to name everything. #sprecher:dex #stimmung:laechelt
 Yes, I do. #sprecher:mae #stimmung:laechelt
-The same patch of sky. Months later, five hundred miles further on. #sprecher:erzaehler
+{sternennachtGesehen:The same patch of sky. Months later, five hundred miles further on. #sprecher:erzaehler}
 {not stockGefunden:
     ~ stockGefunden = true
     Sam hands you a stick, blackened by the fire, with notches in the bark. #sprecher:erzaehler #gehe:sam>held #szenenbild:aus
@@ -301,7 +301,7 @@ You make a wish and know it won't come true. That's all right. #sprecher:erzaehl
 -> END
 
 === lagerfeuer_alltag ===
-{~The fire has burned down. A charred marshmallow lies in the embers.|Two boards are still set up by the fire. On one lies a pile of captured pieces for Bughouse.|The North Star stands above the lake. It always stays put.} #sprecher:erzaehler
+{~The fire has burned down. A charred marshmallow lies in the embers.|Two boards are still set up by the fire. On one lies a pile of captured pieces for Bughouse.|{tageszeit == "nacht" or tageszeit == "abend":The North Star stands|At night the North Star stands} above the lake. It always stays put.} #sprecher:erzaehler
 -> tandem_angebot
 
 === tandem_angebot ===
@@ -491,10 +491,10 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
 === ezra_unterwegs ===
 {
 - tageszeit == "morgen":
-    {ezraGetroffen:Ezra|A young man with a whistle round his neck} is standing outside the cabin with the chimney, drinking cocoa from a tin mug. #sprecher:erzaehler
+    {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing outside the cabin with the chimney, drinking cocoa from a tin mug. #sprecher:erzaehler
     Cocoa first, then whistle. Things start at eight. #sprecher:ezra #stimmung:froh
 - else:
-    {ezraGetroffen:Ezra|A young man with a whistle round his neck} is standing at the picnic table, handing sandwiches to a line of hungry kids. #sprecher:erzaehler
+    {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing at the picnic table, handing sandwiches to a line of hungry kids. #sprecher:erzaehler
     Lunch! At one we carry on, canoes and Losing Chess. #sprecher:ezra #stimmung:froh
 }
 -> END

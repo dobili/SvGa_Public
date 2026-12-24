@@ -94,7 +94,7 @@ That's from my photo! You've got ketchup on your chin! #sprecher:juno #stimmung:
 * [Look over at the cable car]
 - At the valley station stands {rivale}, all in white, phone to the ear. {rivale} listens and says nothing. #sprecher:erzaehler #schwenk:victorAnkunft
 {rivale} nods, puts the phone away and walks to the gondola. #sprecher:erzaehler #gehe:victorAnkunft>seilbahnTal
-* [“The coach who isn't a person.”]
+* [“The trainer who isn't a person.”]
 - The one on the other end was a person. But I think he's only the messenger. #sprecher:ambrose #stimmung:nachdenklich #schwenk:held
 The grandmaster's hut is up on the slope above the town. Mom stays down here. #sprecher:erzaehler
 She beat me in nineteen moves. I don't want to run into her on the very first day. #sprecher:mutter #stimmung:nachdenklich
@@ -246,11 +246,11 @@ A draw. The pawn didn't make it to the top. #sprecher:sol #stimmung:laechelt
     -> END
 }
 ~ varianteDracheGelernt = true
-At the dragon fountain, men are stacking beer benches, two boys are hanging lanterns. The Dragon Festival is coming soon. #sprecher:erzaehler
+At the dragon fountain, men are stacking picnic tables, two boys are hanging lanterns. The Dragon Festival is coming soon. #sprecher:erzaehler
 -> drachenfest_regel
 
 === drachenfest_erstes_mal ===
-In the evening the lanterns glow over the market square. Around the dragon fountain, twenty boards stand on beer benches. #sprecher:erzaehler #uhr:abend
+In the evening the lanterns glow over the market square. Around the dragon fountain, twenty boards stand on picnic tables. #sprecher:erzaehler #uhr:abend
 {varianteDracheGelernt: -> drachenfest_schuppe}
 ~ varianteDracheGelernt = true
 -> drachenfest_regel
@@ -405,7 +405,7 @@ A poster on the square: “State Championship – Final at the Capital Arena.”
     Sol is standing in the mountain shop at the rack of ropes, checking a carabiner. #sprecher:erzaehler
     New rope? No. The old one still holds. At ten I'm on the rock. #sprecher:sol #stimmung:laechelt
 - tageszeit == "tag":
-    Sol is standing at a beer bench eating a sandwich, chalk on her fingers. #sprecher:erzaehler
+    Sol is standing at a picnic table eating a sandwich, chalk on her fingers. #sprecher:erzaehler
     Lunch. At one it's back to the rock. #sprecher:sol #stimmung:laechelt
 - else:
     Sol is sitting on a park bench in town, her climbing rope coiled beside her, cooling her fingers on a bottle. #sprecher:erzaehler

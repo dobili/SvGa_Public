@@ -85,7 +85,7 @@ The dirt road beside the tracks ends at a red-brick station. It starts to rain. 
 ~ ankunftRivertonGesehen = true
 // Ab hier regelt orte.json (riverton.begleiter), wo Juno mitgeht; in Maple Falls ist sie wieder zu Hause.
 ~ begleiter = ""
-Riverton smells of rain on stone. Beyond the park, terraced houses of brick, red and sooty. #sprecher:erzaehler #schwenk:rv01ReihenhausZiegel
+Riverton smells of rain on stone. Beyond the park, brick row houses, red and sooty. #sprecher:erzaehler #schwenk:rv01ReihenhausZiegel
 Somewhere a bus honks. Someone shouts across the street for an Earl. #sprecher:erzaehler
 Two kinds of music come out of two windows and argue. #sprecher:erzaehler
 I was born here. Well, almost. #sprecher:juno #stimmung:froh #schwenk:held
@@ -104,7 +104,7 @@ My cousin says the real club plays in the park pavilion by the river. The boss i
 // ---------------------------------------------------------------- Übergänge
 
 === bahndamm ===
-Back onto the dirt road along the railway embankment. The train would be faster, but the path is nicer. #sprecher:erzaehler
+Back onto the dirt road along the railroad embankment. The train would be faster, but the path is nicer. #sprecher:erzaehler
 -> END
 
 === kanalweg ===
@@ -225,7 +225,7 @@ Mrs. Albescu goes ahead into the shed. #sprecher:erzaehler #gehe:albescu>schuppe
     I don't need knees for this. Just time. #sprecher:albescu #stimmung:laechelt
 - else:
     {fahrradErhalten:
-        {~Does it ride well? I adjusted the brakes fresh, in my head.|Oil the chain after it rains. It always rains here.} #sprecher:albescu #stimmung:laechelt
+        {~Does it ride well? I just adjusted the brakes again, in my head.|Oil the chain after it rains. It always rains here.} #sprecher:albescu #stimmung:laechelt
     - else:
         The shed is open. Go on in; at the back, under the tarp, there's something for you. #sprecher:albescu #stimmung:laechelt
     }

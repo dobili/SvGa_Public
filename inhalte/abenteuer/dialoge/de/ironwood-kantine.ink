@@ -300,7 +300,7 @@ Der Mann hat seit dem Sommer keine Fracht. #sprecher:bigJoe #stimmung:nachdenkli
 -> END
 
 === big_joe_alltag ===
-{~Kumpel, die Kantine war dreißig Jahre unser Wohnzimmer.|Laurie spielt wieder. Ich hätte nicht gedacht, dass ich das noch erlebe.|Eine Fesselung ist wie ein Kranhaken: Was dranhängt, kann nicht weg.} #sprecher:bigJoe #stimmung:laechelt
+{~Kumpel, die Kantine ist seit dreißig Jahren unser Wohnzimmer.|Laurie spielt wieder. Ich hätte nicht gedacht, dass ich das noch erlebe.|Eine Fesselung ist wie ein Kranhaken: Was dranhängt, kann nicht weg.} #sprecher:bigJoe #stimmung:laechelt
 + {mamaSpielt and not feierGesehen} [„Wird heute noch gefeiert?“]
     // Wer die Feier einmal abgelehnt hat, kann sie nachholen; sonst bliebe die Nebenquest
     // ironwood.feier für immer offen.
@@ -331,8 +331,8 @@ Bleibst du? Wird spät. #sprecher:bigJoe #stimmung:laechelt
 // Zeitbrücke (9.12.2026): Der Tag bis zur Feier (Einkauf, Girlanden) als Bildfolge; nach dem Kauf
 // feiert ihr in Big Joes Garage, dann ohne die Kantinenbilder.
 {not kaufGesehen:
-    Am Vormittag schickt Big Joe dich mit Priya einkaufen: Brot, Saft, Luftschlangen. Priya rechnet an der Kasse schneller als die Kasse. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
-    Am Nachmittag hängt Hank auf der Leiter Girlanden auf und brummt bei jeder einzelnen. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
+    Erst schickt Big Joe dich mit Priya einkaufen: Brot, Saft, Luftschlangen. Priya rechnet an der Kasse schneller als die Kasse. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
+    Dann hängt Hank auf der Leiter Girlanden auf und brummt bei jeder einzelnen. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
 }
 {kaufGesehen:Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage.|Big Joe holt einen Schinken aus dem Kühlraum.} Priya hält eine Rede über Tragwerke. Ihr klatscht. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:aus
 Hank, der sonst drei Wörter am Tag sagt, erzählt Mama, was aus jedem geworden ist. Der Reihe nach, mit Jahreszahlen. #sprecher:erzaehler #schwenk:hank
@@ -362,7 +362,7 @@ Am Morgen riecht die Kantine nach kaltem Kaffee. #sprecher:erzaehler #uhr:morgen
     Oma Ruth in der Elm Street weiß, wann der nächste Bus nach Hause fährt. #sprecher:erzaehler
     -> END
 - not mamaFotoGesehen:
-    Am Tisch am Fenster ist ein Platz frei. Big Joe stellt dort nie jemanden hin. #sprecher:erzaehler
+    Am Tisch am Fenster ist ein Platz frei. Big Joe setzt dort nie jemanden hin. #sprecher:erzaehler
     -> END
 - not mamaInKantine: -> mama_ankunft
 - ausgangIronwoodMama == "" or ausgangIronwoodMama == "abgebrochen": -> mama_partie_angebot

@@ -134,7 +134,7 @@ She pushes the hawk and the bison over to you. Yours come onto the board when yo
 - "remis":
     A draw. #sprecher:kira #stimmung:laechelt
     Kira nods. #sprecher:erzaehler
-    For the second time, that's really good. #sprecher:kira #stimmung:laechelt
+    Against me, that's really good. #sprecher:kira #stimmung:laechelt
 - else:
     Kira gathers up the pieces. #sprecher:erzaehler
     The hawk came from behind again, didn't it? It always does. #sprecher:kira #stimmung:laechelt
@@ -421,7 +421,7 @@ Kira comes running across the yard, a stack of painted diplomas in her hands. #s
 === kira_unterwegs ===
 {
 - tageszeit == "tag":
-    {kiraGetroffen:Kira|A girl in a denim jacket} is standing in the schoolyard, eating an apple down to the stalk. #sprecher:erzaehler
+    {kiraGetroffen:Kira|A girl in a denim jacket} is standing in the schoolyard, eating an apple down to the stem. #sprecher:erzaehler
     Lunch. At one I'm back at the rock towers. #sprecher:kira #stimmung:froh
 - else:
     {kiraGetroffen:Kira|A girl in a denim jacket} is standing in the gym, throwing a ball against the wall, always at the same spot. #sprecher:erzaehler

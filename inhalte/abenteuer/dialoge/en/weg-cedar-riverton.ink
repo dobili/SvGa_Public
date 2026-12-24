@@ -25,6 +25,10 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
 
+VAR ankunftSummitGesehen = false
+VAR highwayAufbruchGesehen = false
+VAR junoHeimGesehen = false
+VAR arenaGesehen = false
 VAR buchseiten = 0
 VAR finchFiguren = 0
 VAR wegCedarRivertonTafelBestanden = false
@@ -85,7 +89,7 @@ Riverton? Just follow the tracks. #sprecher:fenwick #stimmung:laechelt
 And remember one thing if you want to play there. #sprecher:fenwick #stimmung:laechelt
 She points the apple at you. #sprecher:erzaehler
 Whoever attacks should first count who's defending. #sprecher:fenwick #stimmung:nachdenklich
-We know that. #sprecher:juno #stimmung:laechelt
+{junoDabei():We know that. #sprecher:juno #stimmung:laechelt|You know that already. #sprecher:erzaehler}
 Everybody knows that. Until they attack. #sprecher:fenwick #stimmung:laechelt
 -> END
 
@@ -126,9 +130,11 @@ On the signpost “Riverton, 3 miles” hangs a wooden board with three diagrams
 {not gueterzugGesehen: -> gueterzug ->}
 At a hut beside the tracks sits a man in uniform. On a crate, a board and a clock with two faces. #sprecher:erzaehler
 Break time. Twenty minutes, then the eleven-oh-seven comes through – who's up? #sprecher:schaffner #stimmung:laechelt
-Me! #sprecher:juno #stimmung:froh
-Juno plays as if the house were on fire. She loses a bishop, a rook, and knocks over her own king laughing. #sprecher:erzaehler
-I won on the clock, just not on the board. My bishop's still offended, though. #sprecher:juno #stimmung:froh
+{junoDabei():
+    Me! #sprecher:juno #stimmung:froh
+    Juno plays as if the house were on fire. She loses a bishop, a rook, and knocks over her own king laughing. #sprecher:erzaehler
+    I won on the clock, just not on the board. My bishop's still offended, though. #sprecher:juno #stimmung:froh
+}
 -> quinn_angebot
 
 // Kapitel 17: Der Güterzug, lange bevor man ihn sieht; Ambroses erste Andeutung von 1866.
@@ -226,7 +232,7 @@ On time, but not ahead. A draw – once more? #sprecher:schaffner #stimmung:laec
     -> END
 }
 ~ pfeilspitzeGefunden = true
-Something glints under a fern by the creek: a stone arrowhead, sharp as on the first day. #sprecher:erzaehler
+Something glints under a fern by the creek: a stone arrowhead, as sharp as the day it was made. #sprecher:erzaehler
 ~ gibFund("pfeilspitze")
 {not abschiedGesehen:
     Whoever hunted here knew the forest better than any map. #sprecher:ambrose #stimmung:nachdenklich
@@ -388,7 +394,7 @@ Ten moves against Benji. Whoever stands better afterward wins. #sprecher:zoe #st
 -> END
 
 === testteam_wald_niederlage ===
-Data point 4113. Thank you. #sprecher:zoe #stimmung:laechelt
+One more data point. Thank you. #sprecher:zoe #stimmung:laechelt
 {testteamWaldNiederlagen >= 3: -> testteam_wald_genug}
 {not abschiedGesehen:
     He captures without looking. Let him capture, and you look. #sprecher:ambrose #stimmung:nachdenklich
@@ -449,6 +455,10 @@ Have another look; the next freight train is coming soon. #sprecher:rosalind #st
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === schaffner_unterwegs ===
-{hierKarte == "wegCedarRiverton.zedernwald":Mr. Quinn sits on the log bench by the track|Mr. Quinn sits on the bench by the signal box}, his cap beside him, the two-faced clock silent on his knee. #sprecher:erzaehler
+{hierKarte == "wegCedarRiverton.zedernwald":Mr. Quinn sits on the log bench by the track|Mr. Quinn sits on the bench by the signal box}, his cap beside him, the clock with the two faces silent on his knee. #sprecher:erzaehler
 {hierKarte == "wegCedarRiverton.zedernwald":Lunch break.|Off duty.} The trains run anyway, just without my blessing. #sprecher:schaffner #stimmung:laechelt
 -> END
+
+// Juno geht hier mit (orte.json `begleiter`, wie junoDabei() in weg-maple-cedar.ink ohne den Anfang von Akt 1).
+=== function junoDabei() ===
+~ return not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen)

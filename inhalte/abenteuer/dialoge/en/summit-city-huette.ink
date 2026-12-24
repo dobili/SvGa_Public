@@ -293,9 +293,9 @@ The thought. #sprecher:ward #stimmung:nachdenklich
 That you counted as well as you could, and then went for it. #sprecher:erzaehler
 You hoped. #sprecher:ward #stimmung:ueberrascht
 * [“Yes.”]
-- {endeSummitCityClubkampf == "matt":Against me. For forty years I believed there was nothing to hope for against me. You didn't even let it reach the endgame.|In an endgame. For forty years I believed there was nothing to hope for in an endgame.} #sprecher:ward #stimmung:nachdenklich
+- {endeSummitCityClubkampf == "matt":Against me. For forty years I believed there was nothing to hope for against me.{zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 40: You didn't even let it reach the endgame.}|In an endgame. For forty years I believed there was nothing to hope for in an endgame.} #sprecher:ward #stimmung:nachdenklich
 Only things to know. #sprecher:ward #stimmung:nachdenklich
-{erinnerungHastingsBesprochen:She smiles, for the second time in six days.|Then she smiles. It makes her twenty years younger.} #sprecher:erzaehler
+{erinnerungHastingsBesprochen:She smiles, for the second time since you came up here.|Then she smiles. It makes her twenty years younger.} #sprecher:erzaehler
 There you see how old one can get without being finished. #sprecher:ward #stimmung:laechelt
 -> ward_nadel
 
@@ -443,7 +443,7 @@ Ward bought the notebook years ago at the antique bookshop in Desert Springs. Th
 Before you play on: one week up here. Wood, endgames, air. #sprecher:ward #stimmung:neutral
 On the first morning Ward chops wood in the snow, and you stack the logs. She doesn't count and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Evenings by the fire: king and pawn against king, again and again, until you see the squares before you count them. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
-On the fourth day you climb on snowshoes up to the mountain station. High up on the rock hangs the cable car, tiny. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+On the fourth day you climb on snowshoes toward the mountain station. High up on the rock hangs the cable car, tiny. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
 In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorrow, she says. Nothing more. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 
@@ -721,7 +721,7 @@ Steinitz wouldn't have found every move either. Not the first time. #sprecher:wa
     Lunch. At one I'm back in the hut. #sprecher:ward #stimmung:nachdenklich
 - else:
     Eleanor Ward sits on the park bench, a pocket chess set on her knees, playing a position out to the end. #sprecher:erzaehler
-    The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:ward #stimmung:nachdenklich
+    The hut is for learning. The bench is for thinking. Come back tomorrow. #sprecher:ward #stimmung:nachdenklich
 }
 -> END
 
@@ -729,7 +729,7 @@ Steinitz wouldn't have found every move either. Not the first time. #sprecher:wa
 // solFest vor den Augen des Spielers, während Sol schon am Gipfelfelsen stand.
 {not wardLektionGesehen: -> ward_lektion}
 Eleanor Ward sits on the park bench, a pocket chess set on her knees, playing a position out to the end. #sprecher:erzaehler
-The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:ward #stimmung:nachdenklich
+The hut is for learning. The bench is for thinking. Come back tomorrow. #sprecher:ward #stimmung:nachdenklich
 -> END
 
 === mutter_huette ===
@@ -761,13 +761,13 @@ The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:wa
 === kit_unterwegs ===
 {
 - tageszeit == "morgen":
-    {kitGetroffen:Kit|A young woman in a bobble hat} is standing at the market stall, waiting for a hot chocolate. #sprecher:erzaehler
+    {kitGetroffen:Kit|A girl in a bobble hat} is standing at the market stall, waiting for a hot chocolate. #sprecher:erzaehler
     No cocoa, no endgame. At nine I'm in the hut. #sprecher:kit #stimmung:laechelt
 - tageszeit == "tag":
-    {kitGetroffen:Kit|A young woman in a bobble hat} is standing by the backpacks in the mountain shop, trying one on. #sprecher:erzaehler
+    {kitGetroffen:Kit|A girl in a bobble hat} is standing by the backpacks in the mountain shop, trying one on. #sprecher:erzaehler
     Lunch. I'm not buying, just dreaming. At one in the hut. #sprecher:kit #stimmung:laechelt
 - else:
-    {kitGetroffen:Kit|A young woman in a bobble hat} is sitting on a park bench, counting squares on her knee with one finger. #sprecher:erzaehler
+    {kitGetroffen:Kit|A girl in a bobble hat} is sitting on a park bench, counting squares on her knee with one finger. #sprecher:erzaehler
     I count squares even in my sleep. Tomorrow at nine in the hut. #sprecher:kit #stimmung:nachdenklich
 }
 -> END

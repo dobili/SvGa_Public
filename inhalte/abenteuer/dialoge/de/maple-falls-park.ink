@@ -298,7 +298,7 @@ Rennen wir? #sprecher:skaterJo #stimmung:laechelt
 
 === jo_rennen ===
 ~ beginnePartie("mapleFalls.koenigsrennen")
-Jo stellt die Figuren in zwei Reihen auf, beide Könige ganz unten. #sprecher:erzaehler
+Jo stellt die Figuren in zwei Reihen auf, links die schwarzen, rechts die weißen. #sprecher:erzaehler
 -> END
 
 === jo_koenigsrennen_danach ===

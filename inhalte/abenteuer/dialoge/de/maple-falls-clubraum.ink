@@ -599,7 +599,7 @@ Ein Programm, das nie krank wird und nie die Geduld verliert. Perfect Move. #spr
 Schach für die Zukunft. #sprecher:grahamHale #stimmung:laechelt
 Was kostet das? #sprecher:coachDelgado #stimmung:nachdenklich
 Für Pilotschulen zunächst nichts. #sprecher:grahamHale #stimmung:laechelt
-Am Fenster steht {rivalin:ein Mädchen|ein Junge}, die Arme verschränkt. {rv_Er} hat sich nicht gesetzt. #sprecher:erzaehler #schwenk:9,3
+Am Fenster steht {rivalin:das Mädchen|der Junge}, die Arme verschränkt. {rv_Er} hat sich nicht gesetzt. #sprecher:erzaehler #schwenk:9,3
 {rv_Er} kommt herüber und sieht auf deine Nadel. #sprecher:erzaehler #gehe:victorClub>13,6 #schwenk:held
 {rivale} Hale. Zeig mal, was eine Nadel hier wert ist. #sprecher:victor #stimmung:kalt #musik:victor
 In deiner Tasche bricht Ambrose mitten im Satz ab. #sprecher:erzaehler #klang:hale #pause:3 #schwenk:held
@@ -716,7 +716,7 @@ Das bekommt einen Stern mit Glitzer. #sprecher:juno #stimmung:froh
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Sam, sonst wie bisher.
 === sam_reihe_danach ===
 {not reiheSamBestanden: -> sam}
-{reiheSamFehlerfrei:Du hast jedes Mal gezählt. Und nicht einmal genommen, was ich dir hingestellt hab.|Du hast gezählt, bevor du genommen hast. Das macht hier sonst keiner.} #sprecher:sam #stimmung:ueberrascht
+{reiheSamFehlerfrei:Du hast jedes Mal gezählt. Und kein einziges Mal danebengegriffen.|Du hast gezählt, bevor du genommen hast. Das macht hier sonst keiner.} #sprecher:sam #stimmung:ueberrascht
 Na gut. Juno hat auch noch Aufgaben, mit Glitzer, wahrscheinlich. #sprecher:sam #stimmung:laechelt
 -> END
 

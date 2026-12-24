@@ -756,7 +756,7 @@ You clear away the final position, piece by piece, carefully, and lay them in th
 The white king is heavy, weighted with lead underneath, and the cross on its crown is a little crooked. #sprecher:erzaehler
 * [“Sit down. You have White.”]
 - Lily walks around the table to the chair across from you. #sprecher:erzaehler #gehe:lilyDachboden>10,6
-She sits right on the edge of it and looks at thirty-two things, none of which mean anything to her. #sprecher:erzaehler #stelle:lilyDachboden>9,7>sitzt:links
+She sits right on the edge of it and looks at thirty-two things. Only the knights mean anything to her. #sprecher:erzaehler #stelle:lilyDachboden>9,7>sitzt:links
 And now? #sprecher:lily #stimmung:nachdenklich
 Light falls through the round window. The dust hangs in the air like something that has decided not to fall. #sprecher:erzaehler
 * [“Don't look at everything. Ask a question.”]

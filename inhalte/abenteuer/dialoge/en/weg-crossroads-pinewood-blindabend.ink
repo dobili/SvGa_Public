@@ -188,7 +188,7 @@ A man in a green uniform jacket stands by the fire, hands in his pockets. #sprec
 {ausgangWegCrossroadsPinewoodBlindGreta:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindGreta == 1:
-        Greta puts down her pencil. #sprecher:erzaehler
+        Greta opens her eyes. #sprecher:erzaehler
         Nobody's done that here in a long time. The others have to pay for the coffee. #sprecher:greta #stimmung:froh
     - else:
         Again. I'm writing this game in the hut book. #sprecher:greta #stimmung:lacht
@@ -196,7 +196,7 @@ A man in a green uniform jacket stands by the fire, hands in his pockets. #sprec
 - "remis":
     A draw against me, blindfold. That goes in the hut book tomorrow. #sprecher:greta #stimmung:laechelt
 - "niederlage":
-    You saw well up to the twentieth move. Then it got dark. That comes with time. #sprecher:greta #stimmung:laechelt
+    You saw well for a long time. Then it got dark. That comes with time. #sprecher:greta #stimmung:laechelt
 - else:
     Stopped. The coffee is good anyway. #sprecher:greta #stimmung:laechelt
 }

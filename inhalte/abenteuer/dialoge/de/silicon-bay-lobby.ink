@@ -114,10 +114,17 @@ Vielleicht ist sie im Turnier besser. Manche sind das. #sprecher:juno #stimmung:
 Der einzige Zug, der gewinnt. Das zeigt sich erst vierzehn Züge später. #sprecher:erzaehler
 * [„Der ist zu gut.“]
 - Kann ein Zug zu gut sein? #sprecher:juno #stimmung:ueberrascht
-* [„Okafor hätte ihn nicht gefunden. Big Joe nicht. Du?“]
-- Ambrose sieht nicht auf die Stellung. Er sieht auf das Tablet auf dem Nachttisch, dunkel. #sprecher:erzaehler
-Er antwortet nicht gleich. #sprecher:erzaehler #pause
-Nein. Ich nicht. #sprecher:ambrose #stimmung:fern
+// Schweigt Ambrose (nach dem Tiefpunkt), fragt Juno (Lektorat 24.12.2026).
+* {not ambroseSchweigt()} [„Okafor hätte ihn nicht gefunden. Big Joe nicht. Du?“]
+* {ambroseSchweigt()} [„Okafor hätte ihn nicht gefunden. Big Joe nicht.“]
+- {ambroseSchweigt():
+    Und du? #sprecher:juno #stimmung:nachdenklich
+    Du schüttelst den Kopf. #sprecher:erzaehler
+- else:
+    Ambrose sieht nicht auf die Stellung. Er sieht auf das Tablet auf dem Nachttisch, dunkel. #sprecher:erzaehler
+    Er antwortet nicht gleich. #sprecher:erzaehler #pause
+    Nein. Ich nicht. #sprecher:ambrose #stimmung:fern
+}
 * [Schlafen gehen]
 - Am nächsten Morgen wartet {rivale} draußen am Brunnen. {rv_Er} hat dieselben Stellen gefunden. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 Zum ersten Mal sagt {rv_er} es laut. #sprecher:erzaehler

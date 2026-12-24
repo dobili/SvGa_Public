@@ -334,7 +334,7 @@ Underneath, in pencil: “King first, then the pawn.” #sprecher:erzaehler #bre
 ~ magsGetroffen = true
 No screen, no clock on the wall. Just boards, chalk and coffee. #sprecher:erzaehler
 Mags. I drive a reefer truck and play blitz from the center. #sprecher:mags #stimmung:laechelt
-Three minutes, two seconds added. You have to play along. #sprecher:mags #stimmung:laechelt
+Three minutes, two seconds added. In here, you play. #sprecher:mags #stimmung:laechelt
 -> mags_angebot
 
 === mags_angebot ===
@@ -375,7 +375,7 @@ Below the bench the slope drops steeply. Far below lies the desert, flat as an e
 -> END
 
 === wegweiser_hochebene ===
-A signpost: “Summit City ↑ 2 miles. Plateau: turn left in Summit City.” #sprecher:erzaehler
+A signpost: “Summit City ↑ 2 miles. High Plateau: turn left in Summit City.” #sprecher:erzaehler
 -> END
 
 === quelle ===
@@ -492,7 +492,7 @@ We're taking our logs to her. #sprecher:imani #stimmung:nachdenklich
     The door opens at eight. Before that the coffee's mine. #sprecher:earl #stimmung:laechelt
 - tageszeit == "tag":
     Earl is standing by the stools in the dining room, eating a sandwich on his feet. #sprecher:erzaehler
-    Lunch. The kings outside can wait. #sprecher:earl #stimmung:laechelt
+    Lunch. The kings can wait. #sprecher:earl #stimmung:laechelt
 - else:
     Earl sits on the garden bench in front of the diner, cap pulled low over his face, coffee mug between his hands. #sprecher:erzaehler
     Break. The kings in there push themselves without me. #sprecher:earl #stimmung:laechelt
@@ -505,7 +505,7 @@ We're taking our logs to her. #sprecher:imani #stimmung:nachdenklich
 {
 - tageszeit == "morgen":
     {magsGetroffen:Mags|A woman with chalk on her fingers} is standing at the garden bench outside the diner, stretching her fingers. #sprecher:erzaehler
-    Chalk knights sleep late. From nine in the back room. #sprecher:mags #stimmung:laechelt
+    Chalk Knights sleep late. From nine in the back room. #sprecher:mags #stimmung:laechelt
 - else:
     {magsGetroffen:Mags|A woman with chalk on her fingers} is standing at the counter in the dining room, eating fries. #sprecher:erzaehler
     Lunch. Then it's back to the back room. #sprecher:mags #stimmung:laechelt

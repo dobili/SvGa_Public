@@ -221,7 +221,7 @@ A round of applause for Maple Falls! Come on! #sprecher:slick #stimmung:lacht #k
 Admission was free, so clap! #sprecher:slick #stimmung:lacht
 They clap. It sounds like more rain. #sprecher:erzaehler #klang:fanfare.riverton
 He fastens the pin to your jacket, a little octagon of green tin with a clock on it, and holds you by the shoulder for a moment. #sprecher:erzaehler
-Playing long. Me. #sprecher:slick #stimmung:laechelt
+Hardly talked. Me. #sprecher:slick #stimmung:laechelt
 Who'd have thought. #sprecher:slick #stimmung:laechelt
 -> END
 
@@ -262,8 +262,8 @@ On Monday, after school, you go there once more. Juno said you had to see it. #s
 {rivertonMontagErlebt: -> slick}
 ~ rivertonMontagErlebt = true
 There are screen tables in the pavilion. Six of them, three on each side, white. #sprecher:erzaehler #szenenbild:aus #musik:konzern.flaeche #gehe:held>slick
-The stone tables are gone. Crates with the Perfect Move logo stand along the edge. #sprecher:erzaehler
-Nothing is left of the stone tables. #sprecher:erzaehler #pause:2
+Crates with the Perfect Move logo stand along the edge. #sprecher:erzaehler
+The stone tables are gone. #sprecher:erzaehler #pause:2
 Slick stands in the middle, the courier bag over his shoulder. The stone slab with the hollow is inside it. Without the talking he looks younger. #sprecher:erzaehler #schwenk:slick
 They let me have that. One of the workers looked the other way. #sprecher:slick #stimmung:laechelt
 * [Wait]
@@ -296,7 +296,7 @@ My trailer's right next to it. #sprecher:slick #stimmung:laechelt
 ~ tamsinGetroffen = true
 {angesprochen:A girl gets up from the floor, takes her chess clock along and comes over to you, still counting backward out loud. Behind her, Slick makes a move.|On the floor, a chess clock beside her, a girl counts backward out loud while Slick makes a move.} #sprecher:erzaehler
 Five, four, three, two – fork! See? #sprecher:tamsin #stimmung:froh #brett:damengabel
-Don't think. Look – I'm Tamsin. #sprecher:tamsin #stimmung:laechelt
+Don't think. Just look. I'm Tamsin. #sprecher:tamsin #stimmung:laechelt
 -> tamsin_reihe
 
 === tamsin_reihe ===
@@ -450,7 +450,7 @@ Ray sets his hat down next to the board, brim up. #sprecher:erzaehler #schwenk:r
 Puzzles are stops. A game is the whole line. #sprecher:ray #stimmung:laechelt
 I drive slowly. But I always arrive. #sprecher:ray #stimmung:laechelt
 * [“All aboard.”]
-    Please. We don't need tickets. #sprecher:ray #stimmung:laechelt
+    Hop on. No tickets needed. #sprecher:ray #stimmung:laechelt
     ~ beginnePartie("riverton.rayPartie")
     -> END
 * [“In a minute.”]

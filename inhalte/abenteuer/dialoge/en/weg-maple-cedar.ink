@@ -393,7 +393,7 @@ In the margin, a small stamp: “Collection W. Finder, please bring to the light
 ~ seite00Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite00")
-{faehrsteinGesehen and not abschiedGesehen: A position the wind brought. Pick it up, you never know. #sprecher:ambrose #stimmung:nachdenklich|The backpack stays silent. #sprecher:erzaehler #pause:2}
+{faehrsteinGesehen and not abschiedGesehen: A position the wind brought. Keep it, you never know. #sprecher:ambrose #stimmung:nachdenklich|The backpack stays silent. #sprecher:erzaehler #pause:2}
 -> END
 
 === finch_bauer_a ===
@@ -616,7 +616,7 @@ The stone with the carved board. You feel the lines more than you see them. #spr
 // auf dieser Karte nicht mehr (Merker tessaLandstrasseGesehen, tessaFlussGesehen, tessaZedernGesehen).
 === tessa_a ===
 A woman comes running along the road, red in the face. She stops next to you, panting. #sprecher:erzaehler #gehe:tessa>held>rennt
-Three – more – kilometers! Half – way! #sprecher:joggerin #stimmung:laechelt
+Two – more – miles! Half – way! #sprecher:joggerin #stimmung:laechelt
 And off she runs again. #sprecher:erzaehler #gehe:tessa>zurueckPark>rennt>nebenbei
 -> END
 

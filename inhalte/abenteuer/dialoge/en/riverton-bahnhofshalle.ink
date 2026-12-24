@@ -103,7 +103,7 @@ Now it's right. And I'll give you an extra minute, for the day you need it. #spr
 === harlan_lupe ===
 // Kapitel 19: eine kleine Lupe aus Messing, kein Gerät; Ambrose lobt die Ehrlichkeit, nicht den Nutzen.
 ~ lupeGeschenkt = true
-He reaches into his waistcoat pocket and puts something in your hand. A small brass magnifying glass, the folding kind, rubbed shiny. #sprecher:erzaehler
+He reaches into his vest pocket and puts something in your hand. A small brass magnifying glass, the folding kind, rubbed shiny. #sprecher:erzaehler
 Fifty years of clockwork. You don't see the gears with it. #sprecher:harlan #stimmung:nachdenklich
 You see where it catches. #sprecher:harlan #stimmung:nachdenklich
 With me: I think too long. You're allowed to know that. #sprecher:harlan #stimmung:nachdenklich

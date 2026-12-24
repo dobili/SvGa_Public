@@ -19,6 +19,7 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 
 // Plausibilität Nebenquests (11.12.2026): Ray sitzt abends und nachts am Geysir (Tagesablauf); der Sturm kommt einmal.
+VAR arenaGesehen = false
 VAR sturmErlebt = false
 VAR tageszeit = "tag"
 VAR held = "Du"
@@ -127,10 +128,10 @@ Another one? #sprecher:bell #stimmung:froh
 
 === bell_alltag ===
 {~The geyser keeps to the clock. I set mine by it.|Stay on the boardwalks. The ground here is thin as a promise.|The bison belong here. We're just visiting.} #sprecher:bell #stimmung:laechelt
-+ [“A game of atomic chess?”]
++ [“A game of Atomic Chess?”]
     ~ beginnePartie("wegSummitCrossroads.atomschach")
     -> END
-+ [“Explain atomic chess to me again.”]
++ [“Explain Atomic Chess to me again.”]
     -> bell_regel ->
     -> END
 + [“See you, Bell.”]
@@ -248,7 +249,7 @@ They don't move. #sprecher:erzaehler
 + [Wait]
     ~ bisonsGewartet = true
     You wait. Nobody honks. #sprecher:erzaehler #geraeusch:praerie
-    Juno draws a bison in the journal, with glitter. #sprecher:erzaehler
+    {not arenaGesehen and not abschiedGesehen:Juno draws a bison in the journal, with glitter. #sprecher:erzaehler}
     After forty minutes the bison trot aside. #sprecher:erzaehler
     {not abschiedGesehen:
         Patience. The heaviest piece on any board. #sprecher:ambrose #stimmung:nachdenklich

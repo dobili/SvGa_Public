@@ -297,9 +297,9 @@ Der Gedanke. #sprecher:ward #stimmung:nachdenklich
 Dass du gezählt hast, so gut du konntest, und dann gegangen bist. #sprecher:erzaehler
 Du hast gehofft. #sprecher:ward #stimmung:ueberrascht
 * [„Ja.“]
-- {endeSummitCityClubkampf == "matt":Gegen mich. Ich habe vierzig Jahre geglaubt, gegen mich gebe es nichts zu hoffen. Du hast es nicht einmal bis ins Endspiel kommen lassen.|In einem Endspiel. Ich habe vierzig Jahre geglaubt, im Endspiel gebe es nichts zu hoffen.} #sprecher:ward #stimmung:nachdenklich
+- {endeSummitCityClubkampf == "matt":Gegen mich. Ich habe vierzig Jahre geglaubt, gegen mich gebe es nichts zu hoffen.{zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 40: Du hast es nicht einmal bis ins Endspiel kommen lassen.}|In einem Endspiel. Ich habe vierzig Jahre geglaubt, im Endspiel gebe es nichts zu hoffen.} #sprecher:ward #stimmung:nachdenklich
 Nur zu wissen. #sprecher:ward #stimmung:nachdenklich
-{erinnerungHastingsBesprochen:Sie lächelt, zum zweiten Mal in sechs Tagen.|Dann lächelt sie. Es macht sie zwanzig Jahre jünger.} #sprecher:erzaehler
+{erinnerungHastingsBesprochen:Sie lächelt, zum zweiten Mal, seit du hier oben bist.|Dann lächelt sie. Es macht sie zwanzig Jahre jünger.} #sprecher:erzaehler
 Da siehst du, wie alt man werden kann, ohne fertig zu sein. #sprecher:ward #stimmung:laechelt
 -> ward_nadel
 
@@ -453,7 +453,7 @@ Ward hat das Heft vor Jahren im Antiquariat in Desert Springs gekauft. Der Zette
 Bevor du weiterspielst: eine Woche hier oben. Holz, Endspiele, Luft. #sprecher:ward #stimmung:neutral
 Am ersten Morgen hackt Ward Holz im Schnee, und du stapelst die Scheite. Sie zählt nicht mit und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Abends am Kamin: König und Bauer gegen König, immer wieder, bis du die Felder siehst, bevor du sie zählst. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
-Am vierten Tag steigt ihr auf Schneeschuhen bis zur Bergstation. Hoch oben am Fels hängt die Seilbahn, winzig klein. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+Am vierten Tag steigt ihr auf Schneeschuhen Richtung Bergstation. Hoch oben am Fels hängt die Seilbahn, winzig klein. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
 Am Abend stellt Ward die Schneeschuhe an den Ofen. Morgen kommt jemand, sagt sie. Mehr nicht. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 
@@ -773,13 +773,13 @@ Die Hütte ist zum Lernen. Die Bank ist zum Nachdenken. Morgen wieder. #sprecher
 === kit_unterwegs ===
 {
 - tageszeit == "morgen":
-    {kitGetroffen:Kit|Eine junge Frau mit Pudelmütze} steht am Marktstand und wartet auf einen heißen Kakao. #sprecher:erzaehler
+    {kitGetroffen:Kit|Ein Mädchen mit Pudelmütze} steht am Marktstand und wartet auf einen heißen Kakao. #sprecher:erzaehler
     Ohne Kakao kein Endspiel. Um neun bin ich in der Hütte. #sprecher:kit #stimmung:laechelt
 - tageszeit == "tag":
-    {kitGetroffen:Kit|Eine junge Frau mit Pudelmütze} steht im Bergladen bei den Rucksäcken und probiert einen auf. #sprecher:erzaehler
+    {kitGetroffen:Kit|Ein Mädchen mit Pudelmütze} steht im Bergladen bei den Rucksäcken und probiert einen auf. #sprecher:erzaehler
     Mittag. Ich kaufe nichts, ich träume nur. Um eins in der Hütte. #sprecher:kit #stimmung:laechelt
 - else:
-    {kitGetroffen:Kit|Eine junge Frau mit Pudelmütze} sitzt auf einer Parkbank und zählt mit dem Finger Felder auf ihrem Knie ab. #sprecher:erzaehler
+    {kitGetroffen:Kit|Ein Mädchen mit Pudelmütze} sitzt auf einer Parkbank und zählt mit dem Finger Felder auf ihrem Knie ab. #sprecher:erzaehler
     Ich zähle Felder sogar im Schlaf. Morgen um neun in der Hütte. #sprecher:kit #stimmung:nachdenklich
 }
 -> END

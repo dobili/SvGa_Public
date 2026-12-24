@@ -217,10 +217,10 @@ Ich bin im Saloon. #sprecher:victor #stimmung:nachdenklich
 === nacht ===
 {
 - not fernpartieGespielt:
-    Über Ghost Town steht die Sonne. Die Sterne kommen erst heute Nacht. #sprecher:erzaehler
+    {tageszeit == "nacht" or tageszeit == "abend":Über Ghost Town ist es dunkel und still.|Über Ghost Town steht die Sonne. Die Sterne kommen erst heute Nacht.} #sprecher:erzaehler
     -> END
 - ambroseSagtEsGesehen:
-    Über Ghost Town stehen mehr Sterne als Häuser. #sprecher:erzaehler
+    {tageszeit == "nacht" or tageszeit == "abend":Über Ghost Town stehen|Nachts stehen über Ghost Town} mehr Sterne als Häuser. #sprecher:erzaehler
     -> END
 }
 -> nacht_ambrose

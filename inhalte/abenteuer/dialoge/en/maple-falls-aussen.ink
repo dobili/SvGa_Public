@@ -176,7 +176,7 @@ I can keep quiet. If I want to. #sprecher:juno #stimmung:lacht
 * [“We're coming.”]
 - ~ angelnGesehen = true
 In the morning mist you sit with Sam on the dock, a thermos between you. For four hours nobody catches anything. Sam says that's exactly how it should be. #sprecher:erzaehler #szenenbild:brueckeAngelnSteg #uhr:morgen+1 #licht:morgen
-On Thursday Coach Delgado writes the lineup for Ironwood on the board. Behind board three is your name, with a question mark. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
+On Thursday Coach Delgado writes the lineup for Ironwood on the board. Next to board three is your name, with a question mark. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
 Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
 -> juno_fahrrad
 
@@ -224,7 +224,7 @@ Room 12, ground floor! Coach Delgado doesn't bite – mostly. #sprecher:juno #st
 - einladungGesehen:
     ~ return "Silicon Bay! I already cleared a page in the journal. With a glitter border."
 - nadelIronwood > 0:
-    ~ return "Four pins in the journal. And a photo of your mom. With glitter, this time yes."
+    ~ return "Four pins in the journal. And a photo of your mom. And this time, yes, with glitter."
 // Lektorat 20.11.2026: Junos „Ich warte. Das Rad auch.“ (juno_fahrrad) greift sie hier auf.
 - verbotGesehen and not ankunftIronwoodGesehen:
     ~ return "The bike's still outside your door. To Cedar Creek, train to Riverton, then along the canal."
@@ -260,7 +260,7 @@ Room 12, ground floor! Coach Delgado doesn't bite – mostly. #sprecher:juno #st
 Lily has drawn a new chalk board on the sidewalk, bigger than the old one, with eight squares in every row. #sprecher:erzaehler
 Your mom said you have until seven. That's enough for three games. #sprecher:lily #stimmung:froh
 * [“Let's go.”]
-- You play with the plastic horse and pebbles instead of pawns. Lily loses the first, wins the second and doesn't want the third, because then it would be a tie. #sprecher:erzaehler
+- You play with the plastic horse and pebbles instead of pawns. Lily loses the first, wins the second and doesn't want the third, because right now it's such a nice tie. #sprecher:erzaehler
 When the streetlights come on, she wipes the chalk off her hands. #sprecher:erzaehler #uhr:abend
 Go home. Your mom's probably got her jacket on already. #sprecher:lily #stimmung:laechelt
 -> END

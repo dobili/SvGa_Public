@@ -40,6 +40,7 @@ EXTERNAL reise(karte, ausloeser)
 // Mama auf den Stufen nach dem Vorwurf (Eingang der Außenkarte, orte.json).
 // Partie gegen Remy nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Lou nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR nadelDesertSprings = 0
 VAR ausgangPortDelacroixLouPartie = ""
 VAR siegePortDelacroixLouPartie = 0
 VAR ausgangPortDelacroixRemyPartie = ""
@@ -185,7 +186,7 @@ Du gehst hinaus in den Regen. #sprecher:erzaehler
 // Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Mama kommt jetzt wirklich vom Zelt (mamaStufen startet neben pd6Zelt); kein Kittel im Bild.
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
-Miss Odile drückt dir eine Liste in die Hand: Im Notzelt fehlen Decken für die Älteren. Du verteilst sie, Feldbett für Feldbett. #sprecher:erzaehler #szenenbild:brueckeNotzeltDecken #uhr:11
+Die Frau mit dem weißen Haar gibt dir eine Liste: Im Notzelt fehlen Decken für die Älteren. Du verteilst sie, Feldbett für Feldbett. #sprecher:erzaehler #szenenbild:brueckeNotzeltDecken #uhr:11
 Am Nachmittag misst Mama einem Kind Fieber, und du hältst die Wasserflasche. #sprecher:erzaehler #szenenbild:brueckeNotzeltMama #uhr:15
 Es ist Abend geworden. Mama kommt vom Notzelt herüber und bleibt dicht neben dir stehen. Sie fragt nichts. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend #szenenbild:aus
 Sie riecht nach Desinfektionsmittel und Meer. #sprecher:erzaehler
@@ -454,7 +455,7 @@ Nach dem letzten Zug legt jedes Kind einen Dollar in den Korb. Remy legt seinen 
 Du redest mit dem Brett. Ich weiß nicht, warum. #sprecher:remy #stimmung:nachdenklich
 Aber du spielst allein. #sprecher:remy #stimmung:nachdenklich
 Tut mir leid. Die mit dem Glas haben uns Bildschirme gebracht, als wir Decken gebraucht haben. #sprecher:remy #stimmung:nachdenklich
-* [„Du hattest nicht ganz unrecht. Den Zug fand ich nicht.“]
+* [„Du hattest nicht ganz unrecht. Der Zug war nicht von mir.“]
 - Remy sieht dich lange an. Dann nimmt er die Trompete aus dem Kasten und spielt das Schnelle. #sprecher:erzaehler #musik:odile.tanz
 Die ganze Halle klatscht im Takt. Lou zieht einen Mann aus dem Notzelt zum Tanzen auf die Mitte. #sprecher:erzaehler #gehe:lou>9,9>nebenbei
 Miss Odile drückt dir eine Karte in die Hand: ein kleiner Engel mit einem Schild. #sprecher:erzaehler #gehe:odile>held
@@ -462,7 +463,7 @@ Damit du nicht wieder etwas verlierst, was dir wichtig ist. #sprecher:odile #sti
 ~ gibKarte("schutzengel")
 Sie legt die Hand auf den Geigenkasten an deiner Seite. #sprecher:erzaehler
 Behalt ihn. Er hat lange keine Geige getragen, jetzt hat er wieder eine Aufgabe. #sprecher:odile #stimmung:laechelt
-Und wenn du aus der Wüste zurückkommst, hängen wir zusammen das Schild am Musikhaus auf. #sprecher:odile #stimmung:laechelt
+{nadelDesertSprings > 0:Und jetzt hängen wir zusammen das Schild am Musikhaus auf.|Und wenn du aus der Wüste zurückkommst, hängen wir zusammen das Schild am Musikhaus auf.} #sprecher:odile #stimmung:laechelt
 Du siehst ihn an. Der Deckel steht offen. #sprecher:erzaehler
 -> END
 
@@ -658,11 +659,11 @@ Hör ihr zu, sie redet schnell. #sprecher:remy #stimmung:neutral
     Remy steht draußen vor der Turnhalle, die Trompete im Kasten zu seinen Füßen, und wartet. #sprecher:erzaehler
     Zu früh. Die Halle ist noch zu. #sprecher:remy #stimmung:bitter
 - tageszeit == "tag":
-    Remy steht im Kaffeeladen und isst ein Sandwich, ohne dich anzusehen. #sprecher:erzaehler
+    {simultanGedankt:Remy steht im Kaffeeladen, isst ein Sandwich und hebt kurz die Hand.|Remy steht im Kaffeeladen und isst ein Sandwich, ohne dich anzusehen.} #sprecher:erzaehler
     Mittag. Danach bin ich wieder in der Halle. #sprecher:remy #stimmung:bitter
 - else:
-    Remy sitzt draußen auf der Bank an den Gleisen, die Trompete im Kasten auf dem Schoß, und sieht nicht auf. #sprecher:erzaehler
-    Feierabend. Auch für dich. #sprecher:remy #stimmung:bitter
+    Remy sitzt draußen auf der Bank an den Gleisen, die Trompete im Kasten auf dem Schoß, und {simultanGedankt:rückt ein Stück|sieht nicht auf}. #sprecher:erzaehler
+    {simultanGedankt:Feierabend. Setz dich, wenn du willst. #sprecher:remy #stimmung:laechelt|Feierabend. Auch für dich. #sprecher:remy #stimmung:bitter}
 }
 -> END
 

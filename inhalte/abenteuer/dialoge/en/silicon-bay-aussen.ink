@@ -88,7 +88,7 @@ A delivery robot. It brings food. #sprecher:juno #stimmung:ueberrascht
 * [“To whom?”]
 - To someone who doesn't want to go outside. #sprecher:juno #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 9): am Ankunftsfeld keine Glasscheiben im Bild, aber die Infosäule mit glattem Bildschirm.
-Ambrose turns around once on the spot. The smooth screen of the info pillar reflects the square, but not him. #sprecher:erzaehler
+Ambrose turns around once on the spot. The smooth screen of the info kiosk reflects the square, but not him. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 10): unten rechts im Bild steht ein Rasenstück mit Baum.
 Hardly a tree. No pigeon. #sprecher:ambrose #stimmung:ueberrascht
 Not even a rat. #sprecher:ambrose #stimmung:ueberrascht
@@ -293,7 +293,7 @@ The tablet stands open in its keyboard case on the desk. On it ZERO is playing a
 In the corner: “Game 1847.” #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 22): im Szenenbild Hotelzimmer ist der Stuhl leer (Bildwunsch: Ambrose durchscheinend auf dem Stuhl).
 You didn't switch it on. Ambrose sits on the chair in front of it, so pale in the flicker that you can see the chair through him. #sprecher:erzaehler #geist:ambrose
-The light passes right through him. #sprecher:erzaehler
+He casts no shadow. #sprecher:erzaehler
 * [“How did you turn it on?”]
 - I don't know. I wished for it. #sprecher:ambrose #stimmung:gebannt
 Very much. #sprecher:ambrose #stimmung:gebannt
@@ -333,7 +333,7 @@ What about you? #sprecher:ambrose #stimmung:nachdenklich
 * [Wait]
 - On the tablet Game 1853 begins, and his eyes go to it. Only for a moment. #sprecher:erzaehler
 But they go. He doesn't answer. #sprecher:erzaehler
-You turn to the wall. The light keeps flickering across the ceiling. #sprecher:erzaehler
+You lie back down and turn to the wall. The light keeps flickering across the ceiling. #sprecher:erzaehler
 You close your eyes and see it anyway. #sprecher:erzaehler
 ~ setzeToenung("keine")
 -> hotel_morgen
@@ -356,7 +356,7 @@ You sound weird when you don't tell me anything. #sprecher:juno #stimmung:bitter
 You stand there with a board in your backpack, a travel set in your jacket pocket and a tablet under your arm. #sprecher:erzaehler
 For the first time since you pulled off the blanket, you feel alone. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 // Hauptweg (S1, 11.12.2026): Der nächste Ort kommt mit Mamas Nachricht; sie fährt selbst hin (Notzelt).
-Then the phone buzzes. Mom: “Port Delacroix is under water, they need hands in the emergency tent. I'm already on the early bus. Meet me down at the harbor later, at the Gulf Star? That's the big ferry to Port Delacroix. They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
+Then the phone buzzes. Mom: “Port Delacroix is under water, they need hands in the relief tent. I'm already on the early bus. Meet me down at the harbor later, at the Gulf Star? That's the big ferry to Port Delacroix. They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
 -> END
 
 // ---------------------------------------------------------------- Fähre
@@ -364,7 +364,7 @@ Then the phone buzzes. Mom: “Port Delacroix is under water, they need hands in
 === faehre ===
 {nadelSiliconBay > 0:
     The coastal ferry heading south lies at the quay. Two days to Port Delacroix. #sprecher:erzaehler
-    {not bugGesehen: Mom has come on the early bus and is already waiting on board, her bag over her shoulder. The emergency tent in Port Delacroix needs hands, and she has two. #sprecher:erzaehler}
+    {not bugGesehen: Mom has come on the early bus and is already waiting on board, her bag over her shoulder. The relief tent in Port Delacroix needs hands, and she has two. #sprecher:erzaehler}
     {not bugGesehen and not abschiedGesehen and not ambroseSchweigt():
         Port Delacroix. I know that name. #sprecher:ambrose #stimmung:traurig
         I know it very well. #sprecher:ambrose #stimmung:traurig
@@ -417,7 +417,7 @@ Nets hang drying on the front of the old fish hall, stiff with salt. Above the g
 
 === eisenwaren ===
 {batterieErhalten:
-    Walt keeps sorting screws into jars. Next to the till stands a sign: “We still do our own repairs.” #sprecher:erzaehler
+    Walt keeps sorting screws into jars. Next to the cash register stands a sign: “We still do our own repairs.” #sprecher:erzaehler
     -> END
 }
 The shop smells of oil and wood. Behind the counter an old man is sorting screws into jars. He looks up. #sprecher:erzaehler

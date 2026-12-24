@@ -598,8 +598,8 @@ Vor Menschen hat man Angst, vor Schulden, vor dem Zahnarzt. Aber vor einer Stadt
 // des Advokaten ist deshalb: Nein zur Stadt, nicht Nein zum Turnier.
 * [„Sie hat Nein zu Ironwood gesagt. Nicht zum Turnier.“]
 * [Den Zettel umdrehen]
-    Du drehst ihn um. Nein zu Ironwood, denkst du. #sprecher:erzaehler
-    Nicht Nein zum Turnier. #sprecher:erzaehler
+    Du drehst ihn um. „Nein zu Ironwood“, murmelst du. #sprecher:erzaehler
+    „Nicht Nein zum Turnier.“ #sprecher:erzaehler
 - Nicht zum Turnier, sagst du. Das ist eine Unterscheidung, die Advokaten machen. #sprecher:ambrose #stimmung:laechelt
 Er klingt nicht tadelnd. Er klingt neugierig. #sprecher:erzaehler
 Zum ersten Mal seit Riverton interessiert ihn etwas mehr als die Tische. #sprecher:erzaehler

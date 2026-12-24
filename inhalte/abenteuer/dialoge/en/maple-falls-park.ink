@@ -153,7 +153,7 @@ There's a pawn missing. #sprecher:ambrose #stimmung:lacht
     The bench is empty. You have the green board in your backpack, for Mr. Abernathy. #sprecher:erzaehler
     -> END
 - else:
-    Nothing lies on the bench any more. Mr. Abernathy has his board back. #sprecher:erzaehler
+    Nothing lies on the bench anymore. Mr. Abernathy has his board back. #sprecher:erzaehler
     -> END
 }
 
@@ -294,7 +294,7 @@ Shall we race? #sprecher:skaterJo #stimmung:laechelt
 
 === jo_rennen ===
 ~ beginnePartie("mapleFalls.koenigsrennen")
-Jo sets up the pieces in two rows, both kings at the very bottom. #sprecher:erzaehler
+Jo sets up the pieces in two rows, black on the left, white on the right. #sprecher:erzaehler
 -> END
 
 === jo_koenigsrennen_danach ===
@@ -330,7 +330,7 @@ Another race? #sprecher:skaterJo #stimmung:laechelt
     The lemonade's actually on me. But I'm broke. #sprecher:skaterJo #stimmung:laechelt
     Will you get one? Then I'll tell you something. #sprecher:skaterJo #stimmung:laechelt
 }
-Lemon. Mr. Patel knows; the kiosk is up by the path. #sprecher:skaterJo #stimmung:laechelt
+Ice-cold. Mr. Patel knows; the kiosk is up by the path. #sprecher:skaterJo #stimmung:laechelt
 + [“I'll get one.”]
     I'll wait. #sprecher:skaterJo #stimmung:neutral
     -> END
@@ -342,7 +342,7 @@ Lemon. Mr. Patel knows; the kiosk is up by the path. #sprecher:skaterJo #stimmun
 You hand Jo the cold lemon soda. She drinks half the bottle in one go and leans against the edge of the half-pipe. #sprecher:erzaehler
 {ausgangMapleFallsSkaterJo == "niederlage":
     I always attack. I don't like moving backward – that's just how it is. #sprecher:skaterJo #stimmung:laechelt #pause
-    Not on the board either. #sprecher:skaterJo #stimmung:laechelt
+    Not on my skateboard either. #sprecher:skaterJo #stimmung:laechelt
 - else:
     Thanks. {siegeMapleFallsSkaterJo >= 1:You already beat me|You already held me to a draw}, so I won't give away much more. #sprecher:skaterJo #stimmung:laechelt
     Just this much: I don't like moving backward. Rematch when the lemonade's gone. #sprecher:skaterJo #stimmung:laechelt
@@ -416,7 +416,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 }
 {limoGefragt and not limoGebracht and not hatLimo:
     Did Jo send you? The one with the scratched-up board? #sprecher:patel #stimmung:laechelt
-    She only drinks lemon. #sprecher:patel #stimmung:laechelt
+    She never drinks anything else. #sprecher:patel #stimmung:laechelt
     Jo has sent lots of people to fetch lemonade. But most of them never come back. #sprecher:patel #stimmung:laechelt
 }
 ~ oeffneLaden("mapleFalls.kiosk")

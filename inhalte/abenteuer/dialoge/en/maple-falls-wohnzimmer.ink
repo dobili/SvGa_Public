@@ -195,7 +195,7 @@ Everything up there belongs to us now. #sprecher:mutter #stimmung:nachdenklich
     In a minute. #sprecher:mutter #stimmung:nachdenklich
 - Take this one up to the others, okay? I can't look at another staircase today. #sprecher:mutter #stimmung:muede
 Up these stairs, and at the top keep going up the steep ones to the attic. I'll warm up the pizza meanwhile. #sprecher:mutter #stimmung:laechelt
-Something inside slides as you lift it. A soft wooden clack, like skittles knocking together. #sprecher:erzaehler #klang:holzklacken #musik:karte
+Something inside slides as you lift it. A soft wooden clack, like bowling pins knocking together. #sprecher:erzaehler #klang:holzklacken #musik:karte
 -> END
 
 === ankunft_kurz ===
@@ -504,7 +504,7 @@ Sit down, sweetheart. The fries are coming. #sprecher:mutter #stimmung:laechelt
 === diner_abend ===
 The diner on Main Street is long and narrow like a railroad car. Red booths, a tin counter. #sprecher:erzaehler #musik:diner #geraeusch:diner_kueche #klang:tuerglocke #schwenk:hector
 It smells of onions and coffee. An old song plays softly from the jukebox. #sprecher:erzaehler #gehe:held>mutterDiner
-Order up! #sprecher:hector #stimmung:froh
+Order in! #sprecher:hector #stimmung:froh
 {hectorGetroffen:Hector calls it into the kitchen, even though there's nobody in the kitchen but him.|He calls it into the kitchen, even though there's nobody in the kitchen but him. His apron says “Hector.”} #sprecher:erzaehler #schwenk:hector
 He sets paper placemats in front of you. On them, a chessboard: “Puzzle of the Week: White to move and mate in one.” #sprecher:erzaehler #gehe:hector>held #schwenk:held
 Take two. It's a hard one this week. #sprecher:hector #stimmung:nachdenklich
@@ -577,8 +577,8 @@ People are afraid of other people, of debts, of the dentist. But of a town. #spr
 // des Advokaten ist deshalb: Nein zur Stadt, nicht Nein zum Turnier.
 * [“She said no to Ironwood. Not to the tournament.”]
 * [Turn the flyer over]
-    You turn it over. No to Ironwood, you think. #sprecher:erzaehler
-    Not no to the tournament. #sprecher:erzaehler
+    You turn it over. “No to Ironwood,” you murmur. #sprecher:erzaehler
+    “Not no to the tournament.” #sprecher:erzaehler
 - Not to the tournament, you say. That is a distinction lawyers make. #sprecher:ambrose #stimmung:laechelt
 He doesn't sound reproachful. He sounds curious. #sprecher:erzaehler
 For the first time since Riverton, something interests him more than the tables. #sprecher:erzaehler

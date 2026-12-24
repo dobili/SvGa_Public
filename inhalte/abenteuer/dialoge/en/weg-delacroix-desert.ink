@@ -394,7 +394,7 @@ Look closely. Down below, Wren can't see the board. #sprecher:ferris #stimmung:n
 === seilschaft_ende ===
 {seilschaftFertig: -> END}
 ~ seilschaftFertig = true
-The echo carries your moves through the canyon. Below, Wren nods; above, Tess cheers. #sprecher:erzaehler
+The echo carries the position through the canyon, square by square. Below, Wren nods; above, Tess cheers. #sprecher:erzaehler
 You kept the position in your head. Here, the carabiner is yours. #sprecher:wren #stimmung:laechelt #schwenk:wren
 It holds more than it weighs. #sprecher:wren #stimmung:laechelt
 ~ gibFund("karabiner")
@@ -444,7 +444,7 @@ A square is burned into its base. #sprecher:erzaehler
 - not versoehnungGesehen:
     Scree lies across the path leading up. With the quarrel on your mind, you don't want to climb here. #sprecher:erzaehler
 - else:
-    The path to the outcrop climbs steeply through the scree, and it's already getting dark. Without a light it's too dangerous. #sprecher:erzaehler
+    The path to the outcrop climbs steeply through the scree, and it will be night up there. Without a light for the way back it's too dangerous. #sprecher:erzaehler
 }
 -> END
 // <<< Runde 6 (mittel-4)

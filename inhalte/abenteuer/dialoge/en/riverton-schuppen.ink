@@ -26,10 +26,10 @@ She lays her hand on the handlebars. Dust clings to her fingers. #sprecher:erzae
 My knees won't do it anymore. #sprecher:albescu #stimmung:bitter
 Take it. #sprecher:albescu #stimmung:laechelt
 * [“I can't accept this …”]
-    It's meant to ride. Not to stand. #sprecher:albescu #stimmung:laechelt
+    It's meant to roll. Not to stand still. #sprecher:albescu #stimmung:laechelt
     A bike that stands still is just a frame. #sprecher:albescu #stimmung:laechelt
 * [Touch the handlebars]
-    You see. It's meant to ride, not to stand. #sprecher:albescu #stimmung:froh
+    You see. It's meant to roll, not to stand still. #sprecher:albescu #stimmung:froh
 - Ride it far. And if the chain jumps, you come here and I'll show you how to fix it. #sprecher:albescu #stimmung:laechelt
 I don't need knees for that. #sprecher:albescu #stimmung:lacht
 You wheel it out {wetter == "schnee":into the snow|into the rain}. The bell still works. #sprecher:erzaehler #klang:fahrradklingel

@@ -395,7 +395,7 @@ On the far side of the canal, opposite the bridge, a knight is drawn in chalk on
     -> END
 }
 Rd8. The king is stuck behind his own pawns: back-rank mate. #sprecher:erzaehler
-The password is “Rd8.” #sprecher:erzaehler
+The password is “Rd8”. #sprecher:erzaehler
 At the very bottom a small arrow, and next to it: “Rest stop.” #sprecher:erzaehler
 ~ gibFund("kreide1")
 ~ kreideTreffpunkte = kreideTreffpunkte + 1

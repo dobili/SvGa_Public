@@ -113,10 +113,16 @@ Maybe she's better in tournaments. Some people are. #sprecher:juno #stimmung:nac
 The only move that wins. You only see it fourteen moves later. #sprecher:erzaehler
 * [“That one's too good.”]
 - Can a move be too good? #sprecher:juno #stimmung:ueberrascht
-* [“Okafor wouldn't have found it. Big Joe wouldn't. Would you?”]
-- Ambrose doesn't look at the position. He looks at the tablet on the nightstand, dark. #sprecher:erzaehler
-He doesn't answer right away. #sprecher:erzaehler #pause
-No. Not I. #sprecher:ambrose #stimmung:fern
+* {not ambroseSchweigt()} [“Okafor wouldn't have found it. Big Joe wouldn't. Would you?”]
+* {ambroseSchweigt()} [“Okafor wouldn't have found it. Big Joe wouldn't.”]
+- {ambroseSchweigt():
+    And you? #sprecher:juno #stimmung:nachdenklich
+    You shake your head. #sprecher:erzaehler
+- else:
+    Ambrose doesn't look at the position. He looks at the tablet on the nightstand, dark. #sprecher:erzaehler
+    He doesn't answer right away. #sprecher:erzaehler #pause
+    No. Not I. #sprecher:ambrose #stimmung:fern
+}
 * [Go to sleep]
 - The next morning {rivale} is waiting outside by the fountain, having found the same spots. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 For the first time, {rivale} says it out loud. #sprecher:erzaehler
@@ -192,7 +198,7 @@ And the page that's missing. That was his reply. #sprecher:ambrose #stimmung:tra
 
 = seite_fehlt
 My father says the page has always been missing. #sprecher:victor #stimmung:nachdenklich
-{(not abschiedGesehen and not ambroseSchweigt()):{rivale} didn't hear Ambrose. }{rivale} says it because {rivale} sees where you're looking. #sprecher:erzaehler
+{(not abschiedGesehen and not ambroseSchweigt()):{rivale} didn't hear Ambrose. }{rivale} says it because {rv_er} sees where you're looking. #sprecher:erzaehler
 * [“Who wrote this?”]
     -> vitrine_victor
 

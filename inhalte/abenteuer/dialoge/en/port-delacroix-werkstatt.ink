@@ -281,7 +281,7 @@ Around you lie shavings, pale curls, ankle-deep. #sprecher:erzaehler
 * [“Papa. What are you doing?”]
 - “I'm looking for the note. It's in there.” #sprecher:erzaehler
 “You just have to help it out.” #sprecher:erzaehler
-You set little blocks of key wood on the workbench. He puts down his tool and scratches eight by eight lines into a scrap board. #sprecher:erzaehler
+You set little blocks of key wood on the workbench. He puts down his tool and scratches eight by eight squares into a scrap board. #sprecher:erzaehler
 The biggest one is the king. The straight one is the rook. #sprecher:erzaehler
 The crooked one, the one that slipped under the saw, is the horse. #sprecher:erzaehler
 “A piano and a chessboard have one thing in common, Ambrose. Every key, every piece has to know its place.” #sprecher:erzaehler

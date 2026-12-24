@@ -126,7 +126,7 @@ Ernst wie ein Chirurg. #sprecher:erzaehler
 Sie hält die weiße Dame einen Atemzug lang in der Luft. Dann stellt sie sie mitten zwischen die schwarzen Figuren. #sprecher:erzaehler #bild:mira_damenopfer
 Oh. #sprecher:ambrose #stimmung:ueberrascht
 Sie dreht das Brett um und schlägt die Dame. Dreht es wieder. #sprecher:erzaehler #bild:aus
-Ein Springer, ein Läufer, und der schwarze König liegt um. #sprecher:erzaehler
+Ein Springer, ein Läufer, und der schwarze König fällt um. #sprecher:erzaehler
 -> mira_ambrose ->
 -> mira_spricht
 
@@ -397,7 +397,7 @@ Schau genau hin. Unten sieht Wren das Brett nicht. #sprecher:ferris #stimmung:na
 === seilschaft_ende ===
 {seilschaftFertig: -> END}
 ~ seilschaftFertig = true
-Das Echo trägt deine Züge durch den Canyon. Unten nickt Wren, oben jubelt Tess. #sprecher:erzaehler
+Das Echo trägt die Stellung durch den Canyon, Feld um Feld. Unten nickt Wren, oben jubelt Tess. #sprecher:erzaehler
 Du hast die Stellung im Kopf behalten. Hier, der Karabiner gehört dir. #sprecher:wren #stimmung:laechelt #schwenk:wren
 Er hält mehr, als er wiegt. #sprecher:wren #stimmung:laechelt
 ~ gibFund("karabiner")
@@ -447,7 +447,7 @@ Unter seinem Fuß ist ein Feld eingebrannt. #sprecher:erzaehler
 - not versoehnungGesehen:
     Geröll liegt quer über dem Pfad nach oben. Mit dem Streit im Kopf willst du hier nicht klettern. #sprecher:erzaehler
 - else:
-    Der Pfad zur Felsnase führt steil zwischen Geröll hinauf, und es wird schon dunkel. Ohne Licht ist das zu gefährlich. #sprecher:erzaehler
+    Der Pfad zur Felsnase führt steil zwischen Geröll hinauf, und oben wird es Nacht. Ohne Licht für den Rückweg ist das zu gefährlich. #sprecher:erzaehler
 }
 -> END
 // <<< Runde 6 (mittel-4)

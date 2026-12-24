@@ -49,7 +49,7 @@ BULLIES_OFFEN = (
 
 # (Datei, Anfang des Textes): Grund, warum die Stelle nicht den Helden meint oder neutral bleibt.
 GEPRUEFT: dict[tuple[str, str], str] = {
-    ("maple-falls-dachboden.ink", "Auf Mrs. Calloways Veranda verliert sie"): (
+    ("maple-falls-dachboden.ink", "Auf ihrer Veranda verliert Mrs. Calloway"): (
         "Epilog: „den Neuen“ sind neue Schüler von Carla (Mehrzahl), nicht der Held"
     ),
     ("bullies.ink", "else: {~Premoves, Bruder."): BULLIES_OFFEN,

@@ -297,7 +297,7 @@ The man hasn't had any cargo since summer. #sprecher:bigJoe #stimmung:nachdenkli
 -> END
 
 === big_joe_alltag ===
-{~Pal, for thirty years the cafeteria was our living room.|Laurie's playing again. I never thought I'd live to see it.|A pin is like a crane hook: whatever hangs on it can't get away.} #sprecher:bigJoe #stimmung:laechelt
+{~Pal, the cafeteria's been our living room for thirty years.|Laurie's playing again. I never thought I'd live to see it.|A pin is like a crane hook: whatever hangs on it can't get away.} #sprecher:bigJoe #stimmung:laechelt
 + {mamaSpielt and not feierGesehen} [“Is there going to be a party tonight?”]
     // Wer die Feier einmal abgelehnt hat, kann sie nachholen; sonst bliebe die Nebenquest
     // ironwood.feier für immer offen.
@@ -326,8 +326,8 @@ Are you staying? It'll get late. #sprecher:bigJoe #stimmung:laechelt
 // Kapitel 28 (Roman): das Fest; bei Big Joes Pokal wird es kurz leise.
 ~ feierGesehen = true
 {not kaufGesehen:
-    In the morning Big Joe sends you shopping with Priya: bread, juice, streamers. At the register Priya adds faster than the register. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
-    In the afternoon Hank stands on the ladder hanging garlands and grumbles at every single one. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
+    First Big Joe sends you shopping with Priya: bread, juice, streamers. At the register Priya adds faster than the register. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
+    Then Hank stands on the ladder hanging garlands and grumbles at every single one. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
 }
 {kaufGesehen:Big Joe gets a ham out of the chest freezer in his garage.|Big Joe fetches a ham from the cold room.} Priya gives a speech about load-bearing structures. You all applaud. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:aus
 Hank, who usually says three words a day, tells Mom what became of everyone. In order, with years. #sprecher:erzaehler #schwenk:hank

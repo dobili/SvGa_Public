@@ -211,10 +211,10 @@ I'll be in the saloon. #sprecher:victor #stimmung:nachdenklich
 === nacht ===
 {
 - not fernpartieGespielt:
-    The sun stands over Ghost Town. The stars won't come out until tonight. #sprecher:erzaehler
+    {tageszeit == "nacht" or tageszeit == "abend":It is dark and quiet over Ghost Town.|The sun stands over Ghost Town. The stars won't come out until tonight.} #sprecher:erzaehler
     -> END
 - ambroseSagtEsGesehen:
-    There are more stars over Ghost Town than houses. #sprecher:erzaehler
+    {tageszeit == "nacht" or tageszeit == "abend":There|At night there} are more stars over Ghost Town than houses. #sprecher:erzaehler
     -> END
 }
 -> nacht_ambrose

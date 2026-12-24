@@ -109,7 +109,7 @@ Die haben in der Pause gespielt, auf einer Werkbank. Ich mal die Bank – vielle
 -> END
 
 = noor_farbe
-Die Umrisse haben Farbe bekommen. Unter dem Turm steht jetzt eine Werkbank, zwei Männer in Blaumann beugen sich darüber. #sprecher:erzaehler
+Die Umrisse haben Farbe bekommen. Unter dem Turm steht jetzt eine Werkbank, zwei Männer im Blaumann beugen sich darüber. #sprecher:erzaehler
 Der Turm kriegt Ultramarin. Opa hätte gesagt: zu bunt. #sprecher:noor #stimmung:laechelt
 -> END
 

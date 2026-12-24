@@ -224,7 +224,7 @@ Dann geht er zur Kajüte, nimmt die drei Zettel vom Rahmen und steckt sie in die
 -> END
 
 === kapitaen_danach ===
-{~Das Horn hört man bis Port Delacroix. Jetzt wissen alle, dass jemand das Brett gelöst hat.|Mein Vorgänger hätte gelacht. Er hat immer gesagt, die Lösung sitzt irgendwann an Bord.|Neue Zettel gibt es nicht. Ich hänge nur noch das Brett auf und deinen Namen daneben.} #sprecher:kapitaen #stimmung:laechelt
+{~Das Horn hört man bis Port Delacroix. Jetzt wissen alle, dass jemand das Brett gelöst hat.|Mein Vorgänger hätte gelacht. Er hat immer gesagt, die Lösung sitzt irgendwann an Bord.|Neue Zettel gibt es nicht. Neben dem Brett hängt jetzt nur noch dein Name.} #sprecher:kapitaen #stimmung:laechelt
 + [„Wann legen wir an?“]
     -> kapitaen_anlegen
 + [„Zurück nach Silicon Bay, bitte.“]

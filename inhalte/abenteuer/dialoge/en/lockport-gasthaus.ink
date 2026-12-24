@@ -61,7 +61,7 @@ All nine! … Well, eight. #sprecher:henrik #stimmung:laechelt
 ~ kegelKerbeGefunden = true
 At the end of the lane stands a pin with a deep notch. #sprecher:erzaehler
 Henrik calls over from the bar. #sprecher:erzaehler #schwenk:henrik
-Back in 1979 I knocked down all nine with that one. The notch is from the celebrating. #sprecher:henrik #stimmung:laechelt
+Back in 1979 I knocked down all nine, and that one fell last. The notch is from the celebrating. #sprecher:henrik #stimmung:laechelt
 ~ gibFund("kegelKerbe")
 -> END
 

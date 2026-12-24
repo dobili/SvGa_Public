@@ -25,6 +25,9 @@ EXTERNAL gibKarte(kennung)
 
 // Partie gegen Theo nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Nova nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR versoehnungGesehen = false
+VAR ambroseSprichtWieder = false
+VAR tiefpunktGesehen = false
 VAR ausgangSiliconBayNovaPartie = ""
 VAR siegeSiliconBayNovaPartie = 0
 VAR ausgangSiliconBayTheoPartie = ""
@@ -192,7 +195,7 @@ Mal sehen, was du dagegen hast. #sprecher:lin #stimmung:laechelt
     -> END
 
 === lin_nach_niederlage ===
-Gut gespielt bis zum Mittelspiel. Danach kannte ich die Stellung aus der Theorie, und du nicht. #sprecher:lin #stimmung:laechelt
+Gut gespielt. Aber ich kannte die Stellung bis weit ins Mittelspiel aus der Theorie, und du nicht. #sprecher:lin #stimmung:laechelt
 // Nach dem Abschied schweigt Ambrose (Entscheidung Q21-5); vorher fehlte die Bedingung.
 {not abschiedGesehen:
     Sie spielt wie eine sehr gute Seite in einem sehr guten Buch. Lass sie das Buch zuklappen, {held}. #sprecher:ambrose #stimmung:laechelt
@@ -357,7 +360,7 @@ Theo dreht sich auf seinem Stuhl zu dir um. Auf dem Bildschirm explodiert ein Sc
 Das ist Atomschach. Hab ich auf der Klassenfahrt gelernt, oben am Geysir, von einer Rangerin namens Bell. #sprecher:theo #stimmung:froh
 Wer schlägt, löst eine Explosion aus: Die schlagende Figur und alle Figuren rund um das Feld fliegen vom Brett, eigene auch, nur Bauern nicht. #sprecher:theo #stimmung:laechelt
 Ich hab jede Explosion in einer Tabelle nachgerechnet. Trotzdem verliere ich gegen Bell. #sprecher:theo #stimmung:nachdenklich
-{not abschiedGesehen:
+{not abschiedGesehen and not (tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen):
     Eine Partie, in der Schlagen gefährlich ist. Wie ein Pulverfass mit Regeln. #sprecher:ambrose #stimmung:lacht
 }
 -> theo_atomschach_angebot

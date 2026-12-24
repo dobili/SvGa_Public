@@ -116,7 +116,7 @@ You already won this winter's snow tournament. Your name is at the top of the li
     -> END
 
 === schnee_vorbei ===
-The snow tournament is over. Next winter again. #sprecher:turnierleiterin #stimmung:laechelt
+The snow tournament is over. It'll be back next winter. #sprecher:turnierleiterin #stimmung:laechelt
 -> END
 
 // The three opponents at their boards (orte.json summitCity.kitTurnier, solTurnier, haraldsenTurnier;
@@ -131,7 +131,7 @@ The snow tournament is over. Next winter again. #sprecher:turnierleiterin #stimm
 - saisonJahr > schneeturnierJahr:
     Board one is mine. Get the tournament director to sign you up, then we play. #sprecher:kit #stimmung:laechelt
 - else:
-    Next winter I'm taking my revenge. #sprecher:kit #stimmung:lacht
+    Next winter I'm getting my rematch. #sprecher:kit #stimmung:lacht
 }
 -> END
 
@@ -227,5 +227,5 @@ You already won this summer's beach tournament. Your name is at the top of the l
     -> END
 
 === strand_vorbei ===
-The beach tournament is over. Next summer again. #sprecher:turnierleiterin #stimmung:laechelt
+The beach tournament is over. It'll be back next summer. #sprecher:turnierleiterin #stimmung:laechelt
 -> END

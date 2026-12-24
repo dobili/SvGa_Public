@@ -110,8 +110,13 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 {(nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet) and not abschiedPortDelacroixGesehen: -> abschied_mama}
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
     Am Fahrplan: Wüstenzug nach Westen, Halt am Canyon. Der Zug wartet schon. Hinter den Bergen liegt Desert Springs. #sprecher:erzaehler
-    Der Zug fährt durch die Nacht. #sprecher:erzaehler #uhr:nacht
-    Dann rattert er stundenlang durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
+    // Dieselbe Strecke dauert beim Abschied von Mama einen Vormittag (Lektorat 24.12.2026).
+    {tageszeit == "morgen":
+        Er rattert stundenlang durch flaches, rotes Land, bis er mittags am Canyon hält. #sprecher:erzaehler #uhr:tag #szenenbild:zugWueste
+    - else:
+        Um diese Zeit fährt nur der Bummelzug. Er hält überall und braucht die ganze Nacht. #sprecher:erzaehler #uhr:nacht
+        Dann rattert er durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
+    }
 - else:
     Am Fahrplan steht der Wüstenzug nach Westen, Halt am Canyon. Erst willst du hier noch etwas zu Ende bringen. #sprecher:erzaehler
 }

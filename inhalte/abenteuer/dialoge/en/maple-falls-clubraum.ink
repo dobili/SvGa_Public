@@ -598,7 +598,7 @@ A program that never gets sick and never loses patience. Perfect Move. #sprecher
 Chess for the future. #sprecher:grahamHale #stimmung:laechelt
 What does it cost? #sprecher:coachDelgado #stimmung:nachdenklich
 For pilot schools, nothing at first. #sprecher:grahamHale #stimmung:laechelt
-By the window stands {rivalin:a girl|a boy} with arms folded, not sitting down. #sprecher:erzaehler #schwenk:9,3
+By the window stands {rivalin:the girl|the boy} with arms folded, not sitting down. #sprecher:erzaehler #schwenk:9,3
 The kid comes over and looks at your pin. #sprecher:erzaehler #gehe:victorClub>13,6 #schwenk:held
 {rivale} Hale. Show me what a pin is worth around here. #sprecher:victor #stimmung:kalt #musik:victor
 In your bag, Ambrose breaks off in the middle of a sentence. #sprecher:erzaehler #klang:hale #pause:3 #schwenk:held
@@ -681,7 +681,7 @@ While the others pack up, you take the board out of your bag and lay it on a des
     Was I. #sprecher:ambrose #stimmung:bitter
     * * [Hale. #gedanke]
         He has his back to you. The old position lies between you. #sprecher:erzaehler
-        Black to move, ever since back then. #sprecher:erzaehler #pause
+        Black to move. It has been, all these years. #sprecher:erzaehler #pause
         A name. There are many Hales. #sprecher:ambrose #stimmung:traurig
         You know he's lying. He lies no better than Mom does. #sprecher:erzaehler
 * [Don't ask anything]
@@ -715,7 +715,7 @@ That gets a star with glitter. #sprecher:juno #stimmung:froh
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Sam, sonst wie bisher.
 === sam_reihe_danach ===
 {not reiheSamBestanden: -> sam}
-{reiheSamFehlerfrei:You counted every single time. And never once took what I put out for you.|You counted before you took. Nobody else here does that.} #sprecher:sam #stimmung:ueberrascht
+{reiheSamFehlerfrei:You counted every single time. And never once grabbed the wrong thing.|You counted before you took. Nobody else here does that.} #sprecher:sam #stimmung:ueberrascht
 Fine. Juno's got puzzles too, with glitter, probably. #sprecher:sam #stimmung:laechelt
 -> END
 

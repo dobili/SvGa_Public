@@ -494,7 +494,7 @@ Der bringen wir unsere Protokolle. #sprecher:imani #stimmung:nachdenklich
     Um acht geht die Tür auf. Vorher gehört der Kaffee mir. #sprecher:earl #stimmung:laechelt
 - tageszeit == "tag":
     Earl steht im Gastraum bei den Hockern und isst im Stehen ein Sandwich. #sprecher:erzaehler
-    Mittag. Die Könige draußen warten. #sprecher:earl #stimmung:laechelt
+    Mittag. Die Könige können warten. #sprecher:earl #stimmung:laechelt
 - else:
     Earl sitzt auf der Gartenbank vor dem Diner, die Kappe tief im Gesicht, den Kaffeebecher zwischen den Händen. #sprecher:erzaehler
     Pause. Die Könige da drinnen schieben sich auch ohne mich. #sprecher:earl #stimmung:laechelt

@@ -71,3 +71,48 @@ describe("Ergebniskarte der Aufgabenrunde", () => {
     expect(probe).not.toContain("abenteuer-runde-notausgang");
   });
 });
+
+/** Die Karte einer Runde aus genau einer Aufgabe (Ambroses Matt-Probe auf dem Dachboden). */
+function zeichneEinzeln(bestanden: boolean, einmal: boolean): string {
+  return renderToStaticMarkup(
+    <Rundenergebniskarte
+      ergebnis={{
+        punkte: bestanden ? 1 : 0,
+        moeglich: 1,
+        bestanden,
+        reiheGeschafft: false,
+        auftrag: { ...AUFTRAG, anzahl: 1, ...(einmal ? { einmal: true } : {}) },
+      }}
+      club="Maple Falls"
+      beiNochmal={() => undefined}
+      beiWeiter={() => undefined}
+    />,
+  );
+}
+
+describe("Ergebniskarte einer einzelnen Aufgabe (Prüfrunde 24.12.2026, schwacher Neuling)", () => {
+  it("nennt nach der verfehlten Probe keine Punkte, nur einen freundlichen Satz und „Weiter“", () => {
+    const html = zeichneEinzeln(false, true);
+    expect(html).toContain("Das war es noch nicht.");
+    expect(html).not.toContain("Punkten");
+    expect(html).not.toContain("Zum Bestehen");
+    expect(html).not.toContain("abenteuer-runde-nochmal");
+    expect(html).toMatch(/<button[^>]*class="knopf-haupt"[^>]*>Weiter<\/button>/);
+  });
+
+  it("sagt nach der gelösten Aufgabe „Gelöst!“ ohne Punktesatz", () => {
+    const html = zeichneEinzeln(true, true);
+    expect(html).toContain("Gelöst!");
+    expect(html).not.toContain("Punkten");
+  });
+
+  it("behält bei einer Übung aus einer Aufgabe den Knopf „Noch eine Runde“", () => {
+    const html = zeichneEinzeln(false, false);
+    expect(html).toContain("Das war es noch nicht.");
+    expect(html).toContain("abenteuer-runde-nochmal");
+  });
+
+  it("nennt bei mehreren Aufgaben weiter Punkte und Grenze", () => {
+    expect(zeichne({})).toContain("1 von 3 Punkten. Zum Bestehen brauchst du 2,5.");
+  });
+});

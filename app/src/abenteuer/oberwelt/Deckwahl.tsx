@@ -20,13 +20,9 @@ import { useZurueckSchliesst } from "../../app/blattstapel";
 import type { Kartendaten } from "../daten/laden";
 import { anzahlIn, deckErlaubt } from "../regeln/karten";
 import { ZEITKLASSEN, type Zeitklasse } from "../regeln/zeitkarten";
-import {
-  DECKGROESSE,
-  HOECHSTKOPIEN,
-  type Kartenbesitz,
-  type Kartensorte,
-} from "../schnittstelle/karten";
+import { DECKGROESSE, type Kartenbesitz, type Kartensorte } from "../schnittstelle/karten";
 import { tSpiel } from "../texte/texte";
+import { deckhinweis } from "./deckhinweis";
 import type { Deckwahlsteckbrief } from "./steckbrieftext";
 import { istAmbrosesKarte } from "../regeln/abwesenheit";
 import { Kartenfaecher } from "../anbindung/Kartenfaecher";
@@ -49,6 +45,7 @@ export function Deckwahl({
   sorten,
   mitKarten,
   groesse = DECKGROESSE,
+  clubkampfBekannt = true,
   sprueche = false,
   zeitwahl,
   farbeFrei = false,
@@ -67,6 +64,8 @@ export function Deckwahl({
   readonly mitKarten: boolean;
   /** Deckgröße: 5 (R24, seit 6.12.2026 ohne Kartentasche). */
   readonly groesse?: number;
+  /** Kennt der Leser den Clubkampf (regeln/kartenregel.ts)? Sonst fehlt der Satz zu Gold. */
+  readonly clubkampfBekannt?: boolean;
   /** Sind Sprüche erlaubt (nur gegen Straßengegner)? Sonst stehen sie nicht zur Wahl. */
   readonly sprueche?: boolean;
   /** Darf der Leser die Bedenkzeit wählen? */
@@ -209,7 +208,11 @@ export function Deckwahl({
             {ZEITKLASSEN[zeit] && <p>{tSpiel("deck.zeitHinweis")}</p>}
           </>
         )}
-        {mitKarten && <p>{tSpiel("deck.hinweis", { max: groesse, kopien: HOECHSTKOPIEN })}</p>}
+        {mitKarten && (
+          <p data-testid="abenteuer-deck-hinweis">
+            {deckhinweis(waehlbar.length > 0 ? besitz : [], groesse, clubkampfBekannt)}
+          </p>
+        )}
         {!mitKarten ? null : waehlbar.length === 0 ? (
           <p>{tSpiel("deck.keine")}</p>
         ) : (

@@ -17,6 +17,7 @@ import { brauchtRueckfrage, imRucksack, kaufhindernis, type Ware } from "../rege
 import type { Kartensorte } from "../schnittstelle/karten";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import { useFragesperre } from "../anbindung/useKurzsperre";
 
 /** Schlüssel einer Ware im Angebot. */
 const schluessel = (ware: Ware) => `${ware.art}-${ware.kennung}`;
@@ -37,6 +38,7 @@ export function Laden({
   useZurueckSchliesst(true, beiSchliessen);
   // Ware, die auf das zweite Tippen wartet, und der letzte Kauf (für die Bestätigung).
   const [rueckfrage, setzeRueckfrage] = useState<string | null>(null);
+  const bereit = useFragesperre(rueckfrage); // ein Doppeltipp kauft kein zweites Stück
   const [gekauft, setzeGekauft] = useState<{ ware: Ware; nummer: number } | null>(null);
   const alleSorten = sorten as unknown as readonly Kartensorte[];
   const name = (ware: Ware) =>
@@ -48,6 +50,7 @@ export function Laden({
       setzeRueckfrage(schluessel(ware));
       return;
     }
+    if (rueckfrage === schluessel(ware) && !bereit) return;
     setzeRueckfrage(null);
     beiKauf(ware);
     setzeGekauft((alt) => ({ ware, nummer: (alt?.nummer ?? 0) + 1 }));

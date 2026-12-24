@@ -60,6 +60,21 @@ const FENSTER: readonly Fenster[] = [
     knopf: "#pflicht",
   },
   {
+    // Offene Partie (Ergebniskarten.tsx, Fortsetzungskarte): Quer deckte das Band von „Aufgeben“
+    // den Knopf „Weiterspielen“ zu (Fund der Prüfrunde, 24.12.2026).
+    name: "fortsetzung",
+    html: `<section class="abenteuer-ergebnis" role="status"><p>Deine Partie läuft noch.</p><div class="knopfreihe"><button type="button" class="knopf-haupt" id="erster">Weiterspielen</button><button type="button" class="knopf-zweit" id="pflicht">Aufgeben</button></div></section>`,
+    knopf: "#pflicht",
+    auch: "#erster",
+  },
+  {
+    // Zwei Knöpfe unter langem Text: Beide bleiben ohne Rollen im Bild, keiner deckt den anderen.
+    name: "ergebnis-zwei-knoepfe",
+    html: `<section class="abenteuer-ergebnis" role="status"><p><strong>${LANG}</strong></p><p>${LANG}</p><div class="knopfreihe"><button type="button" class="knopf-haupt" id="erster">Noch einmal ab Zug 23</button><button type="button" class="knopf-zweit" id="pflicht">Weiter</button></div></section>`,
+    knopf: "#pflicht",
+    auch: "#erster",
+  },
+  {
     name: "tagebuchseite",
     html: `<section class="abenteuer-ergebnis abenteuer-tagebuchseite"><p class="abenteuer-handschrift">${LANG}</p><button type="button" class="knopf-zweit" id="pflicht">Weiter</button></section>`,
     knopf: "#pflicht",

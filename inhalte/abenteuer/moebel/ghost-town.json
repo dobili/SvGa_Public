@@ -1117,6 +1117,8 @@
     },
     "gt7Lore": {
       "quelle": "spiel/eigene/lore.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/lore.png",
+      "fein": 2.5,
       "lauf": "waagrecht",
       "verbund": "gleis",
       "varianten": {

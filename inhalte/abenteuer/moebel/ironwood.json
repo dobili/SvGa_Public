@@ -95,6 +95,8 @@
     },
     "iw12AbhangTreppe": {
       "quelle": "spiel/eigene/abhang_treppe.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/abhang_treppe.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,

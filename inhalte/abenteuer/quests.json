@@ -562,6 +562,13 @@
           ],
           "umwege": [
             {
+              "wenn": "nicht maeEingeladen und nicht nachtImLesesaal",
+              "ziel": {
+                "karte": "cedarCreek.bibliothek",
+                "objekt": "mae"
+              }
+            },
+            {
               "wenn": "nicht nachtImLesesaal",
               "ziel": {
                 "karte": "cedarCreek.aussen",
@@ -2694,6 +2701,15 @@
               "art": "szene",
               "akt": 4,
               "szene": "akt4.abschied"
+            }
+          ],
+          "umwege": [
+            {
+              "wenn": "nicht finaleBesprochen",
+              "ziel": {
+                "karte": "capitalArena.halle",
+                "objekt": "victor"
+              }
             }
           ],
           "ziel": {

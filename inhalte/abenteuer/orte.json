@@ -8813,42 +8813,42 @@
           "name": "figur.turnierspieler.name",
           "sprite": "figuren/statist.rentner.png",
           "dialog": "capital-arena-halle.mitspieler",
-          "wenn": "arenaGesehen und nicht vorrundeGeschafft"
+          "wenn": "ankunftCapitalArenaGesehen und nicht vorrundeGeschafft"
         },
         {
           "kennung": "capitalArena.spielerB",
           "name": "figur.turnierspieler.name",
           "sprite": "figuren/statist.studentin.png",
           "dialog": "capital-arena-halle.mitspieler",
-          "wenn": "arenaGesehen und nicht vorrundeGeschafft"
+          "wenn": "ankunftCapitalArenaGesehen und nicht vorrundeGeschafft"
         },
         {
           "kennung": "capitalArena.spielerC",
           "name": "figur.turnierspieler.name",
           "sprite": "figuren/statist.lehrer.png",
           "dialog": "capital-arena-halle.mitspieler",
-          "wenn": "arenaGesehen und nicht vorrundeGeschafft"
+          "wenn": "ankunftCapitalArenaGesehen und nicht vorrundeGeschafft"
         },
         {
           "kennung": "capitalArena.spielerD",
           "name": "figur.turnierspieler.name",
           "sprite": "figuren/statist.frau.png",
           "dialog": "capital-arena-halle.mitspieler",
-          "wenn": "arenaGesehen und nicht vorrundeGeschafft"
+          "wenn": "ankunftCapitalArenaGesehen und nicht vorrundeGeschafft"
         },
         {
           "kennung": "capitalArena.spielerE",
           "name": "figur.turnierspieler.name",
           "sprite": "figuren/statist.mann.png",
           "dialog": "capital-arena-halle.mitspieler",
-          "wenn": "arenaGesehen und nicht vorrundeGeschafft"
+          "wenn": "ankunftCapitalArenaGesehen und nicht vorrundeGeschafft"
         },
         {
           "kennung": "capitalArena.spielerF",
           "name": "figur.turnierspieler.name",
           "sprite": "figuren/statist.opa-windjacke.png",
           "dialog": "capital-arena-halle.mitspieler",
-          "wenn": "arenaGesehen und nicht vorrundeGeschafft"
+          "wenn": "ankunftCapitalArenaGesehen und nicht vorrundeGeschafft"
         },
         {
           "kennung": "capitalArena.mama",

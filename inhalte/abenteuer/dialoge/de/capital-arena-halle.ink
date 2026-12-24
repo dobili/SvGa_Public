@@ -319,6 +319,9 @@ Das ist im Turnier am schwersten. Sich erinnern, wenn alle laut sind. #sprecher:
 {angesprochen:Die Turnierleiterin kommt zu dir und zeigt zur großen Tafel. Dein Name steht dort ganz oben.|Die Turnierleiterin zeigt zur großen Tafel. Dein Name steht dort ganz oben.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
 {punktetext()} von 4 Punkten. Du stehst im Halbfinale. Gratuliere. #sprecher:turnierleiterin #stimmung:laechelt #schwenk:held
 Deine Beine sind aus Watte. #sprecher:erzaehler
+// Verifizierer Teil 137 (24.12.2026): Die sechs Mitspieler blendeten nach dem Gespräch auf ihren Stühlen aus;
+// jetzt stehen sie auf und gehen zur Tür, bevor ihre Bedingung umschlägt.
+An den anderen Tischen bleiben die Uhren stehen. Die Spieler geben sich die Hand und gehen hinaus. #sprecher:erzaehler #gehe:spielerA>halleAusgang;spielerB>halleAusgang;spielerC>halleAusgang;spielerD>halleAusgang;spielerE>halleAusgang;spielerF>halleAusgang
 Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
 // Plausibilität (11.12.2026): Juno nennt, woran sie Kade als Perfect-Move-Spieler erkennt (weiße Jacke mit Zeichen).
 Weiße Jacke, das Zeichen auf dem Ärmel. Der ist von denen. Er hat alle vier gewonnen, keine länger als eine Stunde. #sprecher:juno #stimmung:nachdenklich

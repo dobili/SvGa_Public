@@ -316,6 +316,7 @@ That's the hardest thing in a tournament. Remembering, when everyone is loud. #s
 {angesprochen:The tournament director comes over to you and points to the big board. Your name is up there, right at the top.|The tournament director points to the big board. Your name is up there, right at the top.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
 {punktetext()} out of 4 points. You're in the semifinal. Congratulations. #sprecher:turnierleiterin #stimmung:laechelt #schwenk:held
 Your legs are made of cotton wool. #sprecher:erzaehler
+At the other tables the clocks stop. The players shake hands and walk out. #sprecher:erzaehler #gehe:spielerA>halleAusgang;spielerB>halleAusgang;spielerC>halleAusgang;spielerD>halleAusgang;spielerE>halleAusgang;spielerF>halleAusgang
 Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
 // Plausibilität (11.12.2026): Juno nennt, woran sie Kade als Perfect-Move-Spieler erkennt (weiße Jacke mit Zeichen).
 White jacket, the logo on the sleeve. He's one of them. He won all four, none of them longer than an hour. #sprecher:juno #stimmung:nachdenklich

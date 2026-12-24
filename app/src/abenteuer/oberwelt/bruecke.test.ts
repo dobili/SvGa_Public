@@ -4,15 +4,19 @@
  */
 import { describe, expect, it } from "vitest";
 import {
+  brueckenVon,
   brueckenflaechen,
   decksUeber,
   decksVon,
   feldAufDeck,
+  legeUnterBruecken,
   ohneDecks,
   tiefeUnterBruecke,
   tiefeUnterBrueckeBild,
+  UNTER_DECK,
 } from "./bruecke";
 import type { Moebel } from "./moebel";
+import { BODENTIEFE } from "./zeichentiefe";
 
 const K = 16;
 const moebel = (name: string, x: number, y: number, art?: string): Moebel => ({
@@ -99,5 +103,43 @@ describe("Oben auf dem Deck und unten auf der Straße (24.12.2026)", () => {
   it("die Decks sind die Flächen ohne ihr Feld rundum", () => {
     const [d] = decksVon(brueckenflaechen([moebel("wsgDeck16", 160, 80, "bruecke")], K), K);
     expect(d).toEqual({ links: 160, oben: 80, rechts: 224, unten: 176 });
+  });
+});
+
+describe("Unter dem Glasboden (Fund der Prüfrunde, 25.12.2026)", () => {
+  // Glasdeck 256 × 94 auf (58, 10), wie auf weg-ironwood-silicon-glasbruecke.
+  const deck: Moebel = {
+    ...moebel("wsgDeck16", 58 * K, 10 * K, "bruecke"),
+    angabe: { quelle: "", breite: 256, hoehe: 94, art: "bruecke" },
+  };
+  const bruecken = brueckenVon([deck], K);
+  const SUED = Math.PI / 2;
+  const wagen = (oben: number, eigen: number) => ({
+    depth: eigen,
+    getBounds: () => ({ left: 61 * K, right: 64 * K, top: oben, bottom: oben + 60 }),
+    setDepth(tiefe: number) {
+      this.depth = tiefe;
+    },
+  });
+  const tiefeNach = (oben: number, eigen: number, winkel: number): number => {
+    const w = wagen(oben, eigen);
+    legeUnterBruecken([w], bruecken, K, winkel);
+    return w.depth;
+  };
+
+  it("quer unter dem Deck: unter dem flachen Glas, solange das Bild es berührt", () => {
+    expect(UNTER_DECK).toBeLessThan(BODENTIEFE);
+    expect(UNTER_DECK).toBeGreaterThan(0);
+    for (const oben of [6.5 * K, 10 * K, 12 * K, 15 * K])
+      expect(tiefeNach(oben, oben + 46, SUED), `Bild ab ${oben}`).toBe(UNTER_DECK);
+  });
+
+  it("neben der Brücke: eigene Tiefe", () => {
+    expect(tiefeNach(20 * K, 20 * K + 46, SUED)).toBe(20 * K + 46);
+    expect(tiefeNach(2 * K, 2 * K + 46, SUED)).toBe(2 * K + 46);
+  });
+
+  it("längs auf der Brücke: über dem Deck, wie bisher unter Held und Geländer", () => {
+    expect(tiefeNach(11 * K, 11 * K + 46, 0)).toBe(9 * K - 1);
   });
 });

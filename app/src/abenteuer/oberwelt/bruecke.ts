@@ -9,14 +9,18 @@
  * Bild), über dem Boden; höher als seine eigene Tiefe wird es dabei nie (tiefeUnterBrueckeBild).
  * Bis 22.12.2026 zählte nur sein Tiefenpunkt: Fuhr ein Wagen unten heraus, sprang er von 143 auf
  * 286 über Deck und Held (200), obwohl sein Bild noch auf dem Deck lag (Hinweis des Verifizierers, Glasbrücke).
+ * Seit 25.12.2026 liegt ein Wagen, der quer unter einem Deck durchfährt, auch unter dessen Boden
+ * (UNTER_DECK): Der Kartenbau legt flache Decks auf die Bodentiefe 1, die Autos fuhren mit 143 deckend
+ * über das Glas (Fund der Prüfrunde).
  * Seit 24.12.2026 trennt sie auch, wer oben und wer unten ist (`decksUeber`, `ohneDecks`): Ein Auto
  * unter der Glasbrücke wartete auf den Helden, der oben auf dem Deck stand, und sperrte ihn dort.
  * Rolle im Gesamtbild: reine Regel für verkehrsschicht.ts.
  * Abhängigkeiten: moebel.ts (Typ).
- * Beispiel: Deck wsgDeck16 auf Reihe 10 bis 15 → Fahrzeug auf Reihe 12 bekommt Tiefe 143 (Oberkante
- * 160 minus ein Feld minus 1), der Held auf dem Deck (Fuß etwa 200) liegt darüber.
+ * Beispiel: Deck wsgDeck16 auf Reihe 10 bis 15 → Fahrzeug nach Süden auf Reihe 12 bekommt Tiefe 0,5,
+ * das Glas (1), Geländer und Held auf dem Deck (Fuß etwa 200) liegen darüber.
  */
 import type { Moebel } from "./moebel";
+import { BODENTIEFE } from "./zeichentiefe";
 import type { Rechteck } from "./fahrzeuggrundriss";
 
 /** Rechteck in Kartenpixeln. */
@@ -158,17 +162,32 @@ interface Wagenbild {
   setDepth(tiefe: number): unknown;
 }
 
-/** Legt jedes Wagenbild, das unter einer Brücke durchfährt, unter Deck und Aufbauten. */
+/** Tiefe unter dem Boden eines Decks: über dem Hintergrund (Straße), unter flachen Bildern. */
+export const UNTER_DECK = BODENTIEFE / 2;
+
+/** Berührt das Bild diese Fläche? */
+const beruehrt = (b: Brueckenflaeche, f: Brueckenflaeche): boolean =>
+  b.links < f.rechts && b.rechts > f.links && b.oben < f.unten && b.unten > f.oben;
+
+/**
+ * Legt die Wagenbilder eines Fahrzeugs, das unter einer Brücke durchfährt, unter Deck und Aufbauten.
+ * Eingaben: Bilder, Brücken der Karte, Kachelgröße, Fahrtrichtung (Winkel). Fährt es quer unter einem
+ * Deck durch (`decksUeber`), kommt es ganz darunter (UNTER_DECK), solange sein Bild das Deck berührt;
+ * sonst gilt `tiefeUnterBrueckeBild` (der Bus, der auf der Stahlbrücke fährt, bleibt über ihrem Deck).
+ */
 export function legeUnterBruecken(
   bilder: readonly Wagenbild[],
-  flaechen: readonly Brueckenflaeche[],
+  { flaechen, decks }: Bruecken,
   kachel: number,
+  winkel: number,
 ): void {
   if (flaechen.length === 0) return;
+  const ueber = decksUeber(winkel, decks);
   for (const b of bilder) {
     const r = b.getBounds();
     const bild = { links: r.left, oben: r.top, rechts: r.right, unten: r.bottom };
     const tiefe = tiefeUnterBrueckeBild(flaechen, bild, b.depth, kachel);
-    if (tiefe !== null) b.setDepth(tiefe);
+    if (tiefe === null) continue;
+    b.setDepth(ueber.some((d) => beruehrt(bild, d)) ? UNTER_DECK : tiefe);
   }
 }

@@ -152,7 +152,7 @@ export class Verkehrsschicht {
     const drin = this.koerper.eingestiegen;
     const sicht = this.sicht();
     const { szene, kachel } = this;
-    const { decks, flaechen } = this.bruecken;
+    const { decks } = this.bruecken;
     this.belegt = verkehrsbelegung(szene, held, kachel, belebung ?? null, drin, sicht, decks);
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
     const geschuetzt = koerperFuer(this.szene, this.kachel, sicht);
@@ -173,7 +173,6 @@ export class Verkehrsschicht {
     const { fahrzeuge } = this.verkehr;
     this.durchfahrten.zuRaeumen(fahrzeuge, unter, this.belegt, sicht).forEach(this.entferneGanz);
     for (const f of this.verkehr.fahrzeuge) this.zeige(f);
-    for (const d of this.darstellungen.values()) legeUnterBruecken(d.bilder, flaechen, kachel);
     this.licht.zeige(this.verkehr.fahrzeuge, this.darstellungen);
     this.koerper.befreie();
     this.felder = new Set([...sperrfelder(this.verkehr.fahrzeuge, decks, kachel), ...unter()]);
@@ -333,6 +332,7 @@ export class Verkehrsschicht {
       const alpha = randblende(f.route, f.strecke);
       zeigeKatalogbild(d.bilder[0], m, l, this.kachel, alpha, f.laenge);
     }
+    legeUnterBruecken(d.bilder, this.bruecken, this.kachel, l.winkel);
     this.koerper.setze(f.id, this.grundrisse(f, f.strecke));
   }
 

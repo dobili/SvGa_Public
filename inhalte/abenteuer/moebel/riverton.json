@@ -818,6 +818,8 @@
     },
     "rv5TuerSuedHell": {
       "quelle": "spiel/eigene/tuer_sued_hell.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_hell.png",
+      "fein": 2.5,
       "kollision": false,
       "art": "tuer",
       "zustand": "gebraucht",
@@ -1280,6 +1282,8 @@
     },
     "rv5TuerSuedGlas": {
       "quelle": "spiel/eigene/tuer_sued_glas.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_glas.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -3649,6 +3653,8 @@
     },
     "rv8GlastuerSued": {
       "quelle": "spiel/eigene/glastuer_sued_doppel.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_sued_doppel.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,

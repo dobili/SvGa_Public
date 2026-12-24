@@ -57,6 +57,14 @@ describe("Erste Schritte: Aufgaben", () => {
 });
 
 describe("Erste Schritte: Züge", () => {
+  it("in der zweiten Rochadestellung ist die kurze Rochade verboten, wie es der Text sagt", () => {
+    const aufgabe = LEKTIONEN.find((l) => l.kennung === "rochade")?.aufgaben[1];
+    if (!aufgabe) throw new Error("Rochadestellung fehlt");
+    const ziele = lektionsziele(aufgabe.fen, "e1");
+    expect(ziele).not.toContain("g1");
+    expect(loesungen(aufgabe)).toEqual(["e1-c1"]);
+  });
+
   it("der König meidet angegriffene Felder (Abb. 0.4)", () => {
     const ziele = lektionsziele("4r3/8/8/8/3K4/8/8/8 w - - 0 1", "d4");
     expect([...ziele].sort()).toEqual(["c3", "c4", "c5", "d3", "d5"]);

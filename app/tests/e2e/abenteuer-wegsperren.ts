@@ -142,7 +142,7 @@ export const SPERREN = {
       niederlage: "Er beißt in seinen Apfel",
     },
     durch: "Das war ich. Nicht das Tablet.",
-    verloren: "Datenpunkt 4113",
+    verloren: "Noch ein Datenpunkt",
     genug: "Drei Datenpunkte von derselben Person",
     remiswert: 0.1,
     schwellen: { sieg: 1, remis: 0 },

@@ -6029,6 +6029,15 @@
           "tut": "sitzt"
         },
         {
+          "art": "freizeit",
+          "von": 14,
+          "bis": 18,
+          "karte": "riverton.aussen",
+          "feld": [17, 18],
+          "tut": "sitzt",
+          "wenn": "slickAbschiedGesehen"
+        },
+        {
           "art": "arbeit",
           "von": 14,
           "bis": 18,

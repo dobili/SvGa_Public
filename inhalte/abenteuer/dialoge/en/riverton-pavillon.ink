@@ -227,11 +227,7 @@ Who'd have thought. #sprecher:slick #stimmung:laechelt
 
 === slick_alltag ===
 // Kapitel 22: Montag im Pavillon (Stille S33: nur der Konzernton, wo vorher die Uhren klopften).
-{slickAbschiedGesehen:
-    Down on the stairs under the old stone bridge, Slick is playing blitz against Tamsin. #sprecher:erzaehler
-    The stairs belong to the city. Nobody can lease those out. #sprecher:slick #stimmung:laechelt
-    -> slick_alltag_wahl
-}
+// Nach dem Abschied sitzt Slick draußen am Brunnen (tagesablaeufe.json, 24.12.2026): dort gilt slick_unterwegs.
 // Den Montag gibt es einmal; danach sitzt Slick auf der Treppe (Lektorat mittel-1, 19.11.2026: nach
 // einer verlorenen Revanche spielte er den Montag noch einmal).
 {rivertonMontagGesehen:

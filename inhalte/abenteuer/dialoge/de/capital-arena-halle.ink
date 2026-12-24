@@ -441,8 +441,9 @@ Kade Sterling gibt dir die Hand, ohne dich anzusehen. Er ist nicht unfreundlich.
 Er ist nicht da. #sprecher:erzaehler #stelle:held>15,19>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 45): Kein Funkprüfer auf der Karte; die Turnierleiterin hat das Prüfgerät (runde3_vorher) und kommt an den Tisch.
 Am Rand schwenkt die Turnierleiterin ihr Prüfgerät, sieht auf die Anzeige und schüttelt den Kopf. #sprecher:erzaehler #gehe:turnierleiterin>16,20
-Er sucht an den Ohren. Seit das Mädchen ausgesagt hat, wissen die anderen, dass dort gesucht wird. #sprecher:ambrose #stimmung:nachdenklich
-Neben deinen Karten liegt eine vierte, die du nicht hingelegt hast. „Mentor-Zug“, mit einem goldenen Rand. #sprecher:erzaehler
+Sie sucht an den Ohren. Seit das Mädchen ausgesagt hat, wissen die anderen, dass dort gesucht wird. #sprecher:ambrose #stimmung:nachdenklich
+// Browserdurchgang (24.12.2026): nicht mehr „eine vierte“, das Deck fasst bis zu fünf Karten.
+Neben deinen Karten liegt noch eine, die du nicht hingelegt hast. „Mentor-Zug“, mit einem goldenen Rand. #sprecher:erzaehler
 Ein einziges Mal. Heute. #sprecher:ambrose #stimmung:laechelt
 Wenn du mich rufst, komme ich. Wenn nicht, schaue ich zu. #sprecher:ambrose #stimmung:laechelt
 Beides ist mir recht. #sprecher:ambrose #stimmung:laechelt
@@ -507,7 +508,8 @@ Ich nicht. Du nicht. #sprecher:ambrose #stimmung:nachdenklich
 - Was hast du in der Wüste gelernt? #sprecher:ambrose #stimmung:nachdenklich
 + [„Prüfen, so gut man kann. Dann hoffen.“]
 - Die Maschine hat kein Gesicht. Noch nicht. #sprecher:ambrose #stimmung:nachdenklich
-Sieh auf den Mann mit dem Gerät. #sprecher:ambrose #stimmung:nachdenklich
+// Browserdurchgang (24.12.2026): Den Mann mit dem Prüfgerät gibt es seit dem 9.12. nicht mehr; gemeint ist Kade.
+Der Junge da schon. Sieh ihm ins Gesicht. #sprecher:ambrose #stimmung:nachdenklich
 + [„Zusammen.“]
 - Zusammen. #sprecher:ambrose #stimmung:laechelt #musik:zusammen
 Du fühlst seine Hand auf deiner, kalt und leicht wie Atem. #sprecher:erzaehler

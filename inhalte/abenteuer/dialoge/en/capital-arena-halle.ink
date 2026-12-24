@@ -436,8 +436,8 @@ Kade Sterling shakes your hand without looking at you. He isn't unfriendly. #spr
 He just isn't there. #sprecher:erzaehler #stelle:held>15,19>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 45): Kein Funkprüfer auf der Karte; die Turnierleiterin hat das Prüfgerät (runde3_vorher) und kommt an den Tisch.
 At the edge the tournament director sweeps her detector, looks at the display and shakes her head. #sprecher:erzaehler #gehe:turnierleiterin>16,20
-He's searching at the ears. Since the girl testified, the others know that's where people look. #sprecher:ambrose #stimmung:nachdenklich
-Next to your cards lies a fourth one you didn't put there. “Mentor Move”, with a golden border. #sprecher:erzaehler
+She's searching at the ears. Since the girl testified, the others know that's where people look. #sprecher:ambrose #stimmung:nachdenklich
+Next to your cards lies one more that you didn't put there. “Mentor Move”, with a golden border. #sprecher:erzaehler
 Just once. Today. #sprecher:ambrose #stimmung:laechelt
 If you call me, I'll come. If not, I'll watch. #sprecher:ambrose #stimmung:laechelt
 Either is fine with me. #sprecher:ambrose #stimmung:laechelt
@@ -502,7 +502,7 @@ I don't. You don't. #sprecher:ambrose #stimmung:nachdenklich
 - What did you learn in the desert? #sprecher:ambrose #stimmung:nachdenklich
 + [“Check it as well as you can. Then hope.”]
 - The machine has no face. Not yet. #sprecher:ambrose #stimmung:nachdenklich
-Look at the man with the device. #sprecher:ambrose #stimmung:nachdenklich
+That boy does. Look at his face. #sprecher:ambrose #stimmung:nachdenklich
 + [“Together.”]
 - Together. #sprecher:ambrose #stimmung:laechelt #musik:zusammen
 You feel his hand on yours, cold and light as breath. #sprecher:erzaehler

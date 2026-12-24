@@ -907,6 +907,10 @@
     "rahmen": [31, 31, 49, 47],
     "herkunft": "von Hand"
   },
+  "spiel/eigene/wohnwagen_wueste.png": {
+    "rahmen": [25, 57, 54, 87],
+    "herkunft": "gemessen"
+  },
   "spiel/eigene/blockhuette_rot.png": {
     "rahmen": [16, 67, 37, 94],
     "herkunft": "von Hand"

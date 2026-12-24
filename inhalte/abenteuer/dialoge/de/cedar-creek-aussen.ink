@@ -47,6 +47,8 @@ VAR erzaehlung1858Gesehen = false
 VAR ambroseVertrauen = 0
 VAR ankunftCedarCreekGesehen = false
 VAR maeEingeladen = false
+VAR siegeCedarCreekDexPartie = 0
+VAR remisCedarCreekDexPartie = 0
 VAR sternennachtGesehen = false
 VAR rosaGetroffen = false
 VAR ausgangCedarCreekRosaDuell = ""
@@ -424,8 +426,13 @@ Im Schilf neben dem Steg blitzt etwas, wo das Wasser die Halme bewegt. Du bücks
 -> END
 
 === steg_alltag ===
-{nadelCedarCreek > 0:
+{
+- nadelCedarCreek > 0:
     Der Steg liegt still. Von der Haltestelle fahren die Busse zurück nach Maple Falls. #sprecher:erzaehler
+- (siegeCedarCreekDexPartie > 0 or remisCedarCreekDexPartie > 0) and not maeEingeladen and not nachtImLesesaal:
+    // Pfeillücke (24.12.2026): Die Nacht am Steg beginnt erst nach Maes Einladung in der Bibliothek.
+    Der Bach glitzert unter dem Steg. #sprecher:erzaehler
+    Das Mädchen mit den Mattbildern sucht dich, Lehrling. Drüben, bei den Büchern. #sprecher:ambrose #stimmung:laechelt
 - else:
     Der Bach glitzert unter dem Steg. {sternennachtGesehen:Hier habt ihr elf Sternschnuppen gezählt.|Hier sieht man abends bestimmt gut die Sterne.} #sprecher:erzaehler
 }

@@ -208,7 +208,11 @@
             "required": ["wenn", "ziel"],
             "properties": {
               "wenn": { "type": "string", "minLength": 1 },
-              "ziel": { "$ref": "#/$defs/zielort" }
+              "ziel": { "$ref": "#/$defs/zielort" },
+              "text": {
+                "description": "Satz im Tagebuch, solange der Umweg gilt (24.12.2026, Mae in Cedar Creek). Fehlt er, steht dort der Text des Schritts.",
+                "$ref": "#/$defs/textschluessel"
+              }
             }
           }
         }

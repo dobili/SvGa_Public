@@ -47,6 +47,8 @@ VAR erzaehlung1858Gesehen = false
 VAR ambroseVertrauen = 0
 VAR ankunftCedarCreekGesehen = false
 VAR maeEingeladen = false
+VAR siegeCedarCreekDexPartie = 0
+VAR remisCedarCreekDexPartie = 0
 VAR sternennachtGesehen = false
 VAR rosaGetroffen = false
 VAR ausgangCedarCreekRosaDuell = ""
@@ -420,8 +422,13 @@ Something glints in the reeds by the jetty, where the water moves the stalks. Yo
 -> END
 
 === steg_alltag ===
-{nadelCedarCreek > 0:
+{
+- nadelCedarCreek > 0:
     The jetty lies quiet. From the stop, the buses run back to Maple Falls. #sprecher:erzaehler
+- (siegeCedarCreekDexPartie > 0 or remisCedarCreekDexPartie > 0) and not maeEingeladen and not nachtImLesesaal:
+    // Pfeillücke (24.12.2026): Die Nacht am Steg beginnt erst nach Maes Einladung in der Bibliothek.
+    The creek glitters under the jetty. #sprecher:erzaehler
+    The girl with the mating patterns is looking for you, apprentice. Over there, with the books. #sprecher:ambrose #stimmung:laechelt
 - else:
     The creek glitters under the jetty. {sternennachtGesehen:This is where you counted eleven shooting stars.|You could probably see the stars well from here in the evening.} #sprecher:erzaehler
 }

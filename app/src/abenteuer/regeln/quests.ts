@@ -12,6 +12,7 @@
  * geht von Schritt 1 auf 2, Wirkungen: Szene „akt1.ambroseErwacht“, Karte „fingerzeig“.
  */
 import type { Questdaten } from "../daten/laden";
+import { erfuellt } from "./bedingung";
 import type { Abenteuerstand, Figurenstand, Queststand } from "../schnittstelle/spielstand";
 
 type Schritt = Questdaten["schritte"][number];
@@ -266,8 +267,18 @@ export function wendeWirkungenAn(
   return wirkungen.reduce((s, w) => wendeWirkungAn(s, w, jetzt), stand);
 }
 
-/** Der nächste Schritt einer laufenden Quest für das Tagebuch (Textschlüssel) oder null. */
-export function naechsterSchritt(quest: Questdaten, qs: Queststand): string | null {
+/**
+ * Der nächste Schritt einer laufenden Quest für das Tagebuch (Textschlüssel) oder null. Gilt ein
+ * Umweg mit eigenem `text`, steht dieser da, passend zum Pfeil (zielsuche.ts). Beispiel: Vor Maes
+ * Einladung in Cedar Creek steht dort Mae, nicht der Clubkampf (24.12.2026).
+ */
+export function naechsterSchritt(
+  quest: Questdaten,
+  qs: Queststand,
+  variablen: Readonly<Record<string, unknown>> = {},
+): string | null {
   if (qs.erledigt) return null;
-  return quest.schritte[qs.schritt]?.text ?? null;
+  const schritt = quest.schritte[qs.schritt];
+  const umweg = schritt?.umwege?.find((u) => erfuellt(u.wenn, variablen));
+  return umweg?.text ?? schritt?.text ?? null;
 }

@@ -17,10 +17,12 @@
  * (lampenschein.ts, Abendfotos 1.12.2026), stärker, je dunkler das Tageslicht; innen endet er an
  * den Wänden des Raums (scheinmaske.ts).
  * Mit derselben Stärke wird innen der Himmel im Fenster dunkel, und außen leuchten Fenster (glasschicht.ts).
- * Abhängigkeiten: Phaser, toenung.ts, glasschicht.ts, kameraregie.ts (sichtbare Fläche bei vergrößernder Kamera),
+ * Offene Flammen liegen über Schleier und Schein und bleiben hell (feuerglut.ts).
+ * Abhängigkeiten: Phaser, toenung.ts, glasschicht.ts, feuerglut.ts, kameraregie.ts (sichtbare Fläche bei vergrößernder Kamera),
  * lichtkarte.ts, lichtquellen.ts, lampenschein.ts, scheinmaske.ts (nur der Typ).
  */
 import Phaser from "phaser";
+import { Feuerglut } from "./feuerglut";
 import { Glasschicht } from "./glasschicht";
 import { festerPunkt, sichtflaeche } from "./kameraregie";
 import { Lampenschein } from "./lampenschein";
@@ -56,6 +58,8 @@ export class Toenungsschicht {
   private readonly schein: Lampenschein;
   /** Fensterscheiben nach der Tageszeit (glasschicht.ts), an den Möbelbildern der Karte. */
   private glas: Glasschicht | null = null;
+  /** Hell leuchtende Flammen der Feuer (feuerglut.ts), an den Möbelbildern der Karte. */
+  private glut: Feuerglut | null = null;
 
   constructor(
     private readonly szene: Phaser.Scene,
@@ -76,6 +80,7 @@ export class Toenungsschicht {
     const waende = this.innen ? wandkarteAus(karte, this.kachel) : null;
     this.schein.setzeLampen(liste, breite, hoehe, waende);
     this.glas = new Glasschicht(this.szene, TIEFE + 1, { breite, hoehe });
+    this.glut = new Feuerglut(this.szene, TIEFE + 2, TIEFE);
   }
 
   /**
@@ -88,6 +93,7 @@ export class Toenungsschicht {
     const staerke = lampenscheinStaerke(licht);
     if (licht.wach) this.glas?.setzeWache(licht.wach);
     this.glas?.zeige(staerke, sofortGewuenscht || !this.gesetzt);
+    this.glut?.zeige(staerke, sofortGewuenscht || !this.gesetzt);
     const vorher = this.zuletzt;
     if (vorher && gleich(vorher.licht, licht) && vorher.laterne === laterne) return;
     this.zuletzt = { licht, laterne };

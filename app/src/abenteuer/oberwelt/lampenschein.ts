@@ -21,6 +21,8 @@
  * beim Verlassen der Karte werden sie freigegeben.
  * Lichtkegel durchs Fenster (Art „licht“, Möbelbilder) verblassen im selben Maß, wie der Schein
  * zunimmt (Befund 1.12.2026: nachts lag auf dem Dachboden noch Sonnenlicht auf dem Boden).
+ * Der Schein offener Feuer schwankt leicht (23.12.2026, feuerloop.ts), über die Farbe, damit das
+ * weiche Ein- und Ausblenden der Deckkraft unberührt bleibt.
  * Rolle im Gesamtbild: Teil von toenungsschicht.ts; die Stärke steht als reine Logik in
  * lampenscheinstaerke.ts (getestet in lampenscheinstaerke.test.ts). Abhängigkeiten: Phaser,
  * lichtquellen.ts, lampenscheinstaerke.ts, scheinmaske.ts, vordergrund.ts (gemerkte Möbelbilder).
@@ -28,8 +30,10 @@
  * etwa drei Vierteln; um 23 Uhr (Nachtschleier) → voll.
  */
 import Phaser from "phaser";
+import { feuerversatz, glutstaerke } from "./feuerloop";
 import type { Lichtquelle } from "./lichtquellen";
 import { dunkleRechtecke, type Wandkarte } from "./scheinmaske";
+import { wenigerBewegung } from "./teilchen";
 import { moebelbilderDerArt } from "./vordergrund";
 
 /** Deckkraft des Scheins bei voller Stärke (warm addiert, sonst wird Weiß zu grell). */
@@ -55,13 +59,20 @@ export class Lampenschein {
   /** Texturen mit Maske dieser Karte (scheinmaske.ts), beim Ersetzen und Verlassen entfernt. */
   private maskiert: string[] = [];
   /** Lichtkegel durchs Fenster und ihre Deckkraft am Tag. */
+  /** Scheine offener Feuer mit ihrem Zeitversatz. */
+  private feuer: { bild: Phaser.GameObjects.Image; versatz: number }[] = [];
   private kegel: { bild: Phaser.GameObjects.Image; tag: number }[] = [];
 
   constructor(
     private readonly szene: Phaser.Scene,
     private readonly tiefe: number,
   ) {
-    szene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.entferneMasken());
+    const flackere = (zeit: number) => this.flackere(zeit);
+    if (!wenigerBewegung()) szene.events.on("update", flackere);
+    szene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      szene.events.off("update", flackere);
+      this.entferneMasken();
+    });
   }
 
   /**
@@ -77,14 +88,23 @@ export class Lampenschein {
   ): void {
     for (const bild of this.bilder) bild.destroy();
     this.entferneMasken();
-    this.bilder = liste
-      .filter((l) => !l.tageslicht)
-      .map((l) => this.schein(l, breite, hoehe, waende));
+    const lampen = liste.filter((l) => !l.tageslicht);
+    this.bilder = lampen.map((l) => this.schein(l, breite, hoehe, waende));
+    this.feuer = lampen.flatMap((l, i) => {
+      const bild = this.bilder[i];
+      return l.flackert && bild ? [{ bild, versatz: feuerversatz(l.x, l.y) }] : [];
+    });
     this.kegel = moebelbilderDerArt(this.szene, LICHTKEGEL).map((bild) => ({
       bild,
       tag: bild.alpha,
     }));
     this.zuletzt = -1;
+  }
+
+  /** Der Schein offener Feuer schwankt, solange er zu sehen ist. */
+  private flackere(zeit: number): void {
+    for (const { bild, versatz } of this.feuer)
+      if (bild.alpha > 0) bild.setTint(gedimmt(WARM, glutstaerke(zeit + versatz)));
   }
 
   /** Ein Schein: linke obere Ecke auf ganzen Pixeln, am Kartenrand abgeschnitten. */
@@ -172,6 +192,12 @@ export class Lampenschein {
     textur.setFilter(Phaser.Textures.FilterMode.NEAREST);
     return schluessel;
   }
+}
+
+/** Die Farbe mit einem Anteil ihrer Helligkeit. Beispiel: 0xffb468 mit 0,5 → 0x7f5a34. */
+function gedimmt(farbe: number, anteil: number): number {
+  const kanal = (stelle: number) => Math.floor(((farbe >> stelle) & 0xff) * anteil) << stelle;
+  return kanal(16) | kanal(8) | kanal(0);
 }
 
 /** Weißer Fleck 2r × 2r: zur Mitte voll, nach außen weich auslaufend. */

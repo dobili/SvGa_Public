@@ -28,6 +28,8 @@ export interface Lichtquelle {
    * Karten auf, gibt aber abends keinen Lampenschein (lampenschein.ts).
    */
   readonly tageslicht?: true;
+  /** Offenes Feuer: Der Schein schwankt leicht (feuerloop.ts, `glutstaerke`). */
+  readonly flackert?: true;
 }
 
 /** Was von einem Möbel gebraucht wird (Lage und Katalogangabe). */
@@ -51,6 +53,8 @@ const HALBMESSER_JE_ART: Readonly<Record<string, number>> = {
 };
 /** Art des einfallenden Tageslichts (Lichtkegel, Stolleneingang). */
 const TAGESLICHT_ART = "licht";
+/** Arten mit offener Flamme, deren Schein leicht schwankt. */
+const FLACKERNDE_ARTEN: ReadonlySet<string | undefined> = new Set(["feuer", "kamin"]);
 /** Halbmesser eines Möbels, das der Katalog mit `leuchtet: true` markiert, ohne bekannte Art. */
 const HALBMESSER_MARKIERT = 3;
 /** Höchstens so viele Lichtkreise je Karte (Leistung auf dem Handy). */
@@ -99,6 +103,7 @@ export function lichtquellenAus(
       y: m.y + py,
       halbmesser: weite * kachel,
       ...(m.angabe.art === TAGESLICHT_ART ? { tageslicht: true } : {}),
+      ...(FLACKERNDE_ARTEN.has(m.angabe.art) ? { flackert: true } : {}),
     };
     const nah = liste.findIndex(
       (l) => Math.hypot(l.x - licht.x, l.y - licht.y) < ZUSAMMEN_FELDER * kachel,

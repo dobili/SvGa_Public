@@ -415,6 +415,7 @@ Ugly. And perfectly right. #sprecher:ambrose #stimmung:lacht
 I'm beginning to enjoy ugly moves. Don't tell anyone. #sprecher:ambrose #stimmung:lacht
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild zeigt nur den Highway, und die Ankunft liegt weit vor Diner und Tankstelle.
 The road shimmers. After an hour a diner appears, a silver dining car by the roadside. There's cherry pie there, Mom says. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
+We'll leave Dot's car behind the diner, she'll pick it up there. We're walking up the mountain. #sprecher:mutter #stimmung:laechelt
 ->->
 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf

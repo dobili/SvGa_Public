@@ -191,7 +191,7 @@ Das hier sind dreitausend. Und kein Einziger raucht. #sprecher:ambrose #stimmung
     Drinnen ruft jemand deinen Namen. {rivale}. #sprecher:erzaehler
     -> END
 - abschiedGesehen:
-    Auf der Treppe vor der Arena ist es still geworden. Die Fahnen werfen lange Schatten. #sprecher:erzaehler
+    Auf der Treppe vor der Arena ist es still geworden. Nur die Fahnen bewegen sich noch. #sprecher:erzaehler
     -> END
 }
 -> abschied

@@ -422,6 +422,7 @@ Hässlich. Und vollkommen richtig. #sprecher:ambrose #stimmung:lacht
 Ich beginne, an hässlichen Zügen Gefallen zu finden. Sag es niemandem. #sprecher:ambrose #stimmung:lacht
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild wuestenhighwayDiner zeigt den silbernen Diner am Highway (das Neonschild ist darauf nicht zu lesen).
 Die Straße flimmert. Nach einer Stunde taucht ein Diner auf, ein silberner Wagen am Straßenrand. Dort gibt es Kirschkuchen, sagt Mama. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
+Dots Auto lassen wir hinter dem Diner stehen, da holt sie es wieder ab. Den Berg hinauf gehen wir zu Fuß. #sprecher:mutter #stimmung:laechelt
 ->->
 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf

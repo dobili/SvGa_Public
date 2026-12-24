@@ -191,7 +191,7 @@ This is three thousand. And not a single one is smoking. #sprecher:ambrose #stim
     Inside, someone calls your name. {rivale}. #sprecher:erzaehler
     -> END
 - abschiedGesehen:
-    It has grown quiet on the steps in front of the arena. The flags cast long shadows. #sprecher:erzaehler
+    It has grown quiet on the steps in front of the arena. Only the flags are still moving. #sprecher:erzaehler
     -> END
 }
 -> abschied

@@ -183,7 +183,7 @@ Then we'll see. #sprecher:ward #stimmung:neutral
 === abend_fernpartie ===
 ~ fernpartieEndspielGesagt = true
 Enough for today. Again tomorrow, right after breakfast. #sprecher:ward #stimmung:neutral
-On the third evening the lights come on down in the town. #sprecher:erzaehler #uhr:abend
+In the evening the lights come on down in the town. #sprecher:erzaehler #uhr:abend
 * [“The correspondence game. That's an endgame too.”]
 - A rook against two knights. And pawns. #sprecher:ambrose #stimmung:nachdenklich
 I've stared at it for a hundred and sixty years. #sprecher:ambrose #stimmung:nachdenklich
@@ -466,9 +466,9 @@ Ward bought the notebook years ago at the used bookstore in Desert Springs. The 
 === ward_woche ===
 ~ brueckeWardGesehen = true
 Before you play on: one week up here. Wood, endgames, air. #sprecher:ward #stimmung:neutral
-On the first morning Ward chops wood in the snow, and you stack the logs. She doesn't count and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+The next morning Ward chops wood in the snow, and you stack the logs. She doesn't count and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Evenings by the fire: king and pawn against king, again and again, until you see the squares before you count them. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
-On the fourth day you climb on snowshoes toward the mountain station. High up on the rock hangs the cable car, tiny. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+A few days later you climb on snowshoes toward the mountain station. High up on the rock hangs the cable car, tiny. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
 In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorrow, she says. Nothing more. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 
@@ -476,7 +476,7 @@ In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorro
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
-On the fifth day it's {rivale}'s turn. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
+The next day it's {rivale}'s turn. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
 Outside, the man in the gray suit is waiting. Ward won't let him into the hut. #sprecher:erzaehler #szenenbild:aus #gehe:victorHuette>6,7
 In here there are players and a fire. You are neither. #sprecher:ward #stimmung:bitter
 // Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.

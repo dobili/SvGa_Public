@@ -999,12 +999,6 @@ die App“. Bitte im dunklen und im hellen Modus ansehen.
 
 ## Teil 2: Entscheiden
 
-### Q34 Gleis in Silicon Bay (24.12.2026)
-
-- [ ] Q34-1. **Gleis in Silicon Bay:** Am linken Rand läuft das Gleis auf der Straße aus dem Bild, auf der nächsten
-      Karte fehlt es. Empfehlung: Es endet drei Felder vor dem Rand an einem Prellbock, wie am rechten Ende.
-      Noch nicht umgesetzt, weil das Tunnelportal dort auf deinen Wunsch entfernt wurde.
-
 Bei den Wünschen der Arbeitsliste nimmt Claude zunächst die eigene Empfehlung und setzt sie um
 („Schon umgesetzt, Widerspruch genügt“); was du nicht beantworten musst, steht nicht mehr hier.
 Das Buch ist erschienen; Buchbefunde stehen deshalb nicht mehr hier.

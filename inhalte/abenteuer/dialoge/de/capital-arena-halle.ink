@@ -177,6 +177,7 @@ VAR nadelSummitCity = 0
 {
 - not gespielt(ausgangCapitalArenaRunde1) or (alleGespielt() and ausgangCapitalArenaRunde1 != "sieg"):
     Runde eins gegen Bea Lindqvist, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
+    {not alleGespielt(): An drei weiteren Tischen wird auch gespielt. Bitte leise. #sprecher:turnierleiterin #stimmung:neutral}
     // Spieltest 0.3.181 (S5, Punkt 7): Bea, Marcus und Tobias haben noch kein Stuhlbild (PixelLab-Mappe);
     // bis dahin stehen sie vor ihrem Stuhl statt darauf (wie ohnesitzbild.json im Tagesablauf; daneben
     // wären sie 4 Felder vom Helden am Rand des Bildausschnitts, sichtbarkeit.py).
@@ -185,6 +186,7 @@ VAR nadelSummitCity = 0
     -> runde1_spielen
 - not gespielt(ausgangCapitalArenaRunde2) or (alleGespielt() and ausgangCapitalArenaRunde2 != "sieg"):
     Runde zwei gegen Marcus Oyelaran, Tisch vier. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
+    {not alleGespielt(): Drei Tische spielen noch. Bitte leise hinübergehen. #sprecher:turnierleiterin #stimmung:neutral}
     Er sieht jede Gabel, bevor sie da ist. Er ist schnell und laut in seinen Zügen. #sprecher:erzaehler #gehe:held>10,16;marcus>7,17
     Du setzt dich ihm gegenüber. #sprecher:erzaehler #stelle:held>10,16>sitzt:links
     -> runde2_spielen
@@ -195,6 +197,7 @@ VAR nadelSummitCity = 0
     -> runde3_vorher
 - else:
     Runde vier gegen Tobias Wren, Tisch sechs, mit fester Uhr: fünf Minuten für die ganze Partie, dazu drei Sekunden bei jedem Zug. #sprecher:turnierleiterin #stimmung:neutral
+    {not alleGespielt(): Die drei anderen Tische spielen auch ihre letzte Runde. #sprecher:turnierleiterin #stimmung:neutral}
     Er spielt, als würde das Haus brennen. Du behandelst die Uhr wie eine Figur, die du nicht vergisst. #sprecher:erzaehler #gehe:held>17,19;tobias>20,20
     Aber sie ist nicht der König. Du musst sie nicht um jeden Preis retten. #sprecher:erzaehler #stelle:held>17,19>sitzt:rechts
     -> runde4_spielen
@@ -316,6 +319,9 @@ Das ist im Turnier am schwersten. Sich erinnern, wenn alle laut sind. #sprecher:
 {angesprochen:Die Turnierleiterin kommt zu dir und zeigt zur großen Tafel. Dein Name steht dort ganz oben.|Die Turnierleiterin zeigt zur großen Tafel. Dein Name steht dort ganz oben.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
 {punktetext()} von 4 Punkten. Du stehst im Halbfinale. Gratuliere. #sprecher:turnierleiterin #stimmung:laechelt #schwenk:held
 Deine Beine sind aus Watte. #sprecher:erzaehler
+// Verifizierer Teil 137 (24.12.2026): Die sechs Mitspieler blendeten nach dem Gespräch auf ihren Stühlen aus;
+// jetzt stehen sie auf und gehen zur Tür, bevor ihre Bedingung umschlägt.
+An den anderen Tischen bleiben die Uhren stehen. Die Spieler geben sich die Hand und gehen hinaus. #sprecher:erzaehler #gehe:spielerA>halleAusgang;spielerB>halleAusgang;spielerC>halleAusgang;spielerD>halleAusgang;spielerE>halleAusgang;spielerF>halleAusgang
 Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
 // Plausibilität (11.12.2026): Juno nennt, woran sie Kade als Perfect-Move-Spieler erkennt (weiße Jacke mit Zeichen).
 Weiße Jacke, das Zeichen auf dem Ärmel. Der ist von denen. Er hat alle vier gewonnen, keine länger als eine Stunde. #sprecher:juno #stimmung:nachdenklich
@@ -922,4 +928,10 @@ Anmelden kann man sich morgen wieder. Heute habe ich frei. #sprecher:turnierleit
 // Tribünen und hinten an der Wand (capitalArena.*Halle, wenn arenaGesehen).
 === tribuene_gaeste ===
 {~Ein Finger an den Lippen: Hier wird nur zugeschaut.|Ein Daumen hoch, dann zeigt jemand auf dein Brett: Weiter!|Hinter der Kordel rückt man zusammen, damit du durchkommst.} #sprecher:erzaehler
+-> END
+
+// Mitspieler der Vorrunde (Auftrag 23.12.2026): Drei Paare an den freien Tischen, bis die Vorrunde
+// geschafft ist (orte.json); die Turnierleiterin nennt dieselbe Zahl.
+=== mitspieler ===
+{~Hier läuft eine Partie. Keiner sieht auf.|Einer schreibt seinen Zug auf, der andere rechnet schon.|Du gehst leise weiter. Hier wird gespielt.} #sprecher:erzaehler
 -> END

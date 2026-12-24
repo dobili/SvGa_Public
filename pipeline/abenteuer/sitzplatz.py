@@ -18,6 +18,8 @@ Abhängigkeiten: Pillow nur über die gemessenen Bilder (kartenbild.py).
 
 import math
 
+from pipeline.abenteuer.tischbank import tischbank
+
 K = 16
 # Arten im Möbelkatalog, auf denen man sitzt (wie SITZMOEBEL in kartenregeln.py).
 SITZARTEN = ("stuhl", "bank", "sessel", "sofa", "hocker", "couch")
@@ -89,6 +91,8 @@ def sitzmoebel(gesetzt: list[dict], katalog: dict, bilder: list) -> list[dict]:
     sitze = []
     for stueck, bild in zip(gesetzt, bilder, strict=True):
         angabe = katalog.get(stueck["name"], {})
+        if bank := tischbank(stueck, angabe, stueck.get("tiefe", 0)):
+            sitze.append(bank)
         if not ist_sitzmoebel(stueck["name"], angabe.get("art")):
             continue
         x, y = stueck["x"], stueck["y"]

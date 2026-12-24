@@ -94,7 +94,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
 // Through the gold mine you can reach Ghost Town without the camp (clock run S4, 18.12.2026); like the
 // camp exit, the road to the lake only opens after the campfire (orte.json, transition wegCapital).
 - fernpartieGespielt and not lagerfeuerGesehen and not arenaGesehen:
-    The road runs north towards the lake. #sprecher:erzaehler
+    The road runs east towards the lake. #sprecher:erzaehler
     Camp first! Mae wrote that they're saving the campfire for us. #sprecher:juno #stimmung:froh
     Pinewood is beyond the dust road, twenty miles west. The championship doesn't start for a few days. #sprecher:mutter #stimmung:laechelt
 - fernpartieGespielt and not ambroseSagtEsGesehen:
@@ -109,7 +109,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
         Beyond the hills the colors come back. Then a lake lies before you, so big you can't see the far shore. #sprecher:erzaehler
     }
 - else:
-    The road runs north towards the lake. First you want to finish something here. #sprecher:erzaehler
+    The road runs east towards the lake. First you want to finish something here. #sprecher:erzaehler
 }
 -> END
 

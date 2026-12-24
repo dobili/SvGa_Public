@@ -5,10 +5,12 @@ gezeichnet, feine Fassungen für Bühne und Gedenktafel, falsch benannte Bilder 
 Brunnen, sieben Texte ohne Gegenstück auf der Karte, Annek am richtigen Platz (S3); Auswärtsspiel Cedar Creek an
 drei Brettern, Nachtleben Akte 3 und 4, Karten nach einer Nachtankunft nicht mehr leer (Feld `aufstellung` in
 orte.json, Prüfung `uhrsprung-lauf.cjs`) (S2). Urteile „besser“: Teile 122 bis 136. Gewollte Kartenänderungen:
-privat arbeit/version-0425/gewollt.json. Bekannt in 0.4.24: Nach der Nacht im Lesesaal fehlt Mrs. Okafor bis zum
+privat arbeit/version-0425/gewollt.json. Geprüft: pytest 3383, vitest 6117, Abenteuer-e2e 264 (Chromium), fünf
+Durchläufe (zwei nachts) bis zum Abspann. Bekannt in 0.4.24: Nach der Nacht im Lesesaal fehlt Mrs. Okafor bis zum
 nächsten Kartenwechsel, harmlos.
-Folgt in 0.4.26: Eli als Figur (S3), Glasbrücke (S4), Mitspieler bei Turnieren (S2), „Mom“ im Englischen (S3), Affentest
-„leere Seite nach Neuladen“ klären (S4). Frage an den Autor: Prellbock am Westrand von Silicon Bay. Danach A6 bis A10,
+Folgt in 0.4.26: Eli als Figur (S3), Glasbrücke (S4), Mitspieler bei Turnieren (S2), „Mom“ im Englischen (S3), leere
+Seite nach Neuladen, Selbsthilfe beim Start (S4), sieben Faktenfehler (S3). Vorschau für den Autor: Gleis von Silicon
+Bay in der Altstadt weiterführen (S3). Danach A6 bis A10,
 Prüfer zusammenlegen.
 
 Stand: 23.12.2026 nachts (Haupt-Chat): **0.4.24 für beta** (main bleibt 0.4.8). Darin: Musik (S4, ton-kopfhoerer:

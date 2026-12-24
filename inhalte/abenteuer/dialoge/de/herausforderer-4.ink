@@ -209,7 +209,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 {amplatz:Im Pegelhaus trägt eine Frau Zahlen in ein dickes Heft ein, ohne aufzusehen.|Eine Frau trägt Zahlen in ein dickes Heft ein, ohne aufzusehen.} #sprecher:erzaehler
 Mara. Ich messe hier den Fluss. Jeden Tag, Strich für Strich. #sprecher:botMara #stimmung:nachdenklich
 Am Brett sichere ich erst alles ab. Danach überlege ich, was ich eigentlich will. #sprecher:botMara #stimmung:laechelt
-Meine kleine Schwester Erika radelt gerade den Fluss hinauf bis nach Cedar Creek, als gäbe es keine Bremsen. Einer von uns muss ja vorsichtig sein. #sprecher:botMara #stimmung:laechelt
+Meine kleine Schwester Erika rennt gerade den Fluss hinauf bis nach Cedar Creek, als gäbe es keine Bremsen. Einer von uns muss ja vorsichtig sein. #sprecher:botMara #stimmung:laechelt
 -> bot_mara_rat ->
 -> bot_mara_angebot
 
@@ -352,7 +352,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 + [„Spielen wir.“]
     -> bot_erik_partie
 + [„Nicht jetzt.“]
-    Schade. Ich fahre noch eine Runde. #sprecher:botErik #stimmung:neutral
+    Schade. Ich drehe noch eine Runde. #sprecher:botErik #stimmung:neutral
     -> END
 
 === bot_erik_partie ===
@@ -383,7 +383,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererErik == "remis":
     {remisHerausfordererErik >= 2:Noch mal unentschieden! Remis? Das ist mir zu langsam.|Remis? Das ist mir zu langsam.} #sprecher:botErik #stimmung:laechelt
 - else:
-    Schade. Ich fahre noch eine Runde. #sprecher:botErik #stimmung:neutral
+    Schade. Ich drehe noch eine Runde. #sprecher:botErik #stimmung:neutral
     -> END
 }
 + [„Noch eine.“]

@@ -56,6 +56,25 @@ describe("Bildschirmgrenze", () => {
     expect(seite).toContain('type="checkbox"');
   });
 
+  it("nennt bei einer nicht geladenen Datei „Neu laden“ zuerst, sonst „Zurück“", () => {
+    const knoepfe = (fehler: Error) => {
+      const { grenze } = grenzeMitFehler();
+      grenze.state = { ...grenze.state, fehler };
+      const seite = renderToStaticMarkup(<>{grenze.render()}</>);
+      return {
+        seite,
+        reihe: [...seite.matchAll(/>(Zurück|Neu laden)<\/button>/g)].map((m) => m[1]),
+      };
+    };
+    const laden = knoepfe(new TypeError("Failed to fetch dynamically imported module: /a.js"));
+    expect(laden.seite).toContain("Ein Teil der App ließ sich nicht laden.");
+    expect(laden.seite).toContain("Dein Fortschritt ist gespeichert.");
+    expect(laden.reihe).toEqual(["Neu laden", "Zurück"]);
+    const absturz = knoepfe(new TypeError("x is undefined"));
+    expect(absturz.seite).toContain("Hier ist etwas schiefgegangen.");
+    expect(absturz.reihe).toEqual(["Zurück", "Neu laden"]);
+  });
+
   it("gibt „Zurück“ an die Navigation weiter", () => {
     const { grenze, beiZurueck } = grenzeMitFehler();
     const seite = grenze.render() as { props: { beiZurueck: () => void } };

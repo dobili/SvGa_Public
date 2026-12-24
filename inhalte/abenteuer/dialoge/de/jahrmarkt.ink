@@ -45,7 +45,7 @@ Den ersten hat Wolfgang von Kempelen gebaut, 1770. Er hat gegen Napoleon gespiel
 -> schachautomat_raten
 
 === schachautomat_raten ===
-Wer errät, wie er funktioniert, bekommt eine Münze. Also? #sprecher:dolores #stimmung:laechelt
+Wer errät, wie er funktioniert, bekommt zehn Münzen. Also? #sprecher:dolores #stimmung:laechelt
 + [„Da drin sitzt jemand.“]
     -> schachautomat_geloest
 + [„Ein Uhrwerk mit sehr vielen Zahnrädern.“]
@@ -59,7 +59,7 @@ Wer errät, wie er funktioniert, bekommt eine Münze. Also? #sprecher:dolores #s
 ~ tuerkeGeheimnisGeloest = true
 Aus dem Kasten klopft es dreimal. Eine Klappe geht auf, und ein Junge mit Taschenlampe grinst heraus. #sprecher:erzaehler
 Erwischt! Ich bin Ike. #sprecher:ike #stimmung:froh
-Das hat diese Woche noch niemand erraten. Hier, deine Münze. #sprecher:ike #stimmung:froh
+Das hat diese Woche noch niemand erraten. Hier, deine zehn Münzen. #sprecher:ike #stimmung:froh
 {not abschiedGesehen:
     In Kempelens Kiste saß auch ein Mensch. Ein guter Spieler, der sich klein machen konnte. #sprecher:ambrose #stimmung:laechelt
 }

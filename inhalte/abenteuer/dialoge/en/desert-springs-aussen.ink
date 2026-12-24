@@ -76,7 +76,7 @@ VAR mamaHeimgefahren = false
         Mom is already here{junoHier():, and so is Juno}. “The coach was faster than you.” #sprecher:erzaehler
     - mamaHier() and not reisenZuDritt and not wuesteWiedersehenErzaehlt:
         ~ wuesteWiedersehenErzaehlt = true
-        {junoHier():Juno and Mama are|Mama is} already coming to meet you. #sprecher:erzaehler
+        {junoHier():Juno and Mom are|Mom is} already coming to meet you. #sprecher:erzaehler
     }
     -> END
 }
@@ -111,7 +111,7 @@ Ambrose says nothing. The sign says it all. #sprecher:erzaehler #schwenk:held #g
 The path leads back into the canyon, to the rock arch. #sprecher:erzaehler
 {mamaHier() and not reisenZuDritt and not wuesteBleibenErzaehlt:
     ~ wuesteBleibenErzaehlt = true
-    {junoHier():Juno and Mama stay|Mama stays} in Desert Springs and {junoHier():wave|waves} after you. #sprecher:erzaehler
+    {junoHier():Juno and Mom stay|Mom stays} in Desert Springs and {junoHier():wave|waves} after you. #sprecher:erzaehler
 }
 -> END
 
@@ -310,10 +310,10 @@ On the timetable: morning train to Port Delacroix and Cedar Creek. The train's a
     // Hauptchat 11.12.2026: Mama ist erst ab endeAkt3 in Desert Springs (Begleiterin hier, nicht in Port Delacroix
     // oder Maple Falls). Vor dem Frühling wartet sie auf den gemeinsamen Fernbus, danach mit Dot auf die Highwayfahrt.
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
-        {brueckeFruehlingGesehen:Mama stays with Dot. “Say hello to Miss Odile. We’ll wait here for you, then it’s up the highway.”|Mama stays here; the room is paid until the coach leaves. “Say hello to Miss Odile for me. And come back, we’re going home together.”} #sprecher:erzaehler
+        {brueckeFruehlingGesehen:Mom stays with Dot. “Say hello to Miss Odile. We’ll wait here for you, then it’s up the highway.”|Mom stays here; the room is paid until the coach leaves. “Say hello to Miss Odile for me. And come back, we’re going home together.”} #sprecher:erzaehler
     }
     {highwayAufbruchGesehen and mamaHier():
-        Juno and Mama stay here. #sprecher:erzaehler
+        Juno and Mom stay here. #sprecher:erzaehler
         Go ahead. We'll wait for you here. #sprecher:mutter #stimmung:laechelt
     }
     You get on. #sprecher:erzaehler #fahrzeug:morgenzug>abfahrt:held
@@ -332,7 +332,7 @@ On the timetable: morning train to Port Delacroix and Cedar Creek. The train's a
     // Entscheidung des Autors (22.12.2026): Wer in Desert Springs mitgeht, fährt mit nach Hause und geht dort
     // an seinen Platz; vorher blieb Mama laut Text hier und stand bei der Ankunft im Wohnzimmer.
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
-        {brueckeFruehlingGesehen:Mama glances over at the highway once more. “All right. Home first. Dot can wait a few days.”|Mama thinks for a moment. “All right, the train it is. I’ll cancel the room.”} #sprecher:erzaehler
+        {brueckeFruehlingGesehen:Mom glances over at the highway once more. “All right. Home first. Dot can wait a few days.”|Mom thinks for a moment. “All right, the train it is. I’ll cancel the room.”} #sprecher:erzaehler
     }
     {
     - mamaHier() and junoHier():
@@ -347,7 +347,7 @@ On the timetable: morning train to Port Delacroix and Cedar Creek. The train's a
     From there the bus goes to Maple Falls. #sprecher:erzaehler #szenenbild:busfahrtZedern
     {mamaHier():
         ~ mamaHeimgefahren = true
-        In Maple Falls Mama goes ahead to unlock the door.{highwayAufbruchGesehen: Juno runs over to the house with the red roof.} #sprecher:erzaehler
+        In Maple Falls Mom goes ahead to unlock the door.{highwayAufbruchGesehen: Juno runs over to the house with the red roof.} #sprecher:erzaehler
     }
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
@@ -401,7 +401,7 @@ She gave you a page in it, empty, with a glitter frame: For what's still to come
 At the end of the main street the highway begins. Mom jingles the car key. #sprecher:erzaehler
 Dot brought us her car, and she's staying here. Three weeks of vacation, the three of us, and we'll see more than from the train. #sprecher:mutter #stimmung:laechelt #schwenk:held
 A carriage without horses. In my day you took the stagecoach, and it didn't always take you. #sprecher:ambrose #stimmung:lacht
-Mama takes the wheel, Juno the back seat, you beside her. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
+Mom takes the wheel, Juno the back seat, you beside her. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
 * [Drive on]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.
 - Ambrose has been lighter since the canyon. He praises a pawn that simply moves forward one square. #sprecher:erzaehler #szenenbild:wuestenhighway

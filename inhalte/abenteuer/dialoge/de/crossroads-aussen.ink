@@ -203,7 +203,7 @@ Die Straße führt durch die Prärie zurück, Richtung Geysire und Berge. #sprec
 -> END
 
 === weg_pinewood ===
-Ein Wanderweg führt nach Norden in den Wald. Ein Schild: „Fernwanderweg – Pinewood Camp“. #sprecher:erzaehler
+Ein Wanderweg führt nach Westen in den Wald. Ein Schild: „Fernwanderweg – Pinewood Camp“. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Viehgatter (Sperre S13, Q4)

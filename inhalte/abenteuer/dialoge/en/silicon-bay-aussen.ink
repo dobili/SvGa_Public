@@ -348,7 +348,7 @@ You sound weird when you don't tell me anything. #sprecher:juno #stimmung:bitter
 You stand there with a board in your backpack, a travel set in your jacket pocket and a tablet under your arm. #sprecher:erzaehler
 For the first time since you pulled off the blanket, you feel alone. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 // Hauptweg (S1, 11.12.2026): Der nächste Ort kommt mit Mamas Nachricht; sie fährt selbst hin (Notzelt).
-Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands in the emergency tent. I'm already on the early bus. Meet me down at the harbor later, at the Gulf Star? That's the big ferry to Port Delacroix. They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
+Then the phone buzzes. Mom: “Port Delacroix is under water, they need hands in the emergency tent. I'm already on the early bus. Meet me down at the harbor later, at the Gulf Star? That's the big ferry to Port Delacroix. They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
 -> END
 
 // ---------------------------------------------------------------- Fähre
@@ -356,7 +356,7 @@ Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands i
 === faehre ===
 {nadelSiliconBay > 0:
     The coastal ferry heading south lies at the quay. Two days to Port Delacroix. #sprecher:erzaehler
-    {not bugGesehen: Mama has come on the early bus and is already waiting on board, her bag over her shoulder. The emergency tent in Port Delacroix needs hands, and she has two. #sprecher:erzaehler}
+    {not bugGesehen: Mom has come on the early bus and is already waiting on board, her bag over her shoulder. The emergency tent in Port Delacroix needs hands, and she has two. #sprecher:erzaehler}
     {not bugGesehen and not abschiedGesehen and not ambroseSchweigt():
         Port Delacroix. I know that name. #sprecher:ambrose #stimmung:traurig
         I know it very well. #sprecher:ambrose #stimmung:traurig

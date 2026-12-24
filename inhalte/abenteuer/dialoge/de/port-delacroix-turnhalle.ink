@@ -132,6 +132,7 @@ Sechs Züge später steht dein König nicht mehr auf der Linie, auf die alles zi
 Er verliert in zwölf Zügen. Er begreift es in dreien. #sprecher:erzaehler
 // Spieltest 9.12.2026 (Nr. 39): Remy springt auf (#gehe hebt das Sitzen auf); ein Geräusch für den Stuhl fehlt noch.
 Remy springt auf und wird rot. Seine Stimme ist zu laut für die Halle. #sprecher:erzaehler #gehe:remy>8,6 #musik:aus #geraeusch:aus #pause:3
+Die anderen Partien stehen still. #sprecher:erzaehler
 Das ist unmöglich. Den Zug findet keiner. #sprecher:remy #stimmung:wuetend
 König in die Ecke, ohne Grund. #sprecher:remy #stimmung:wuetend
 Du hast dich runtergebeugt. Du hast in deinen Rucksack geflüstert. #sprecher:remy #stimmung:bitter
@@ -696,4 +697,10 @@ Hör ihr zu, sie redet schnell. #sprecher:remy #stimmung:neutral
     Miss Odile steht vor der Turnhalle beim Gebäckstand und isst ein Beignet aus der Papiertüte. #sprecher:erzaehler
     Zehn Minuten Mittag. Danach in der Halle, dann reden wir. #sprecher:odile #stimmung:laechelt
 }
+-> END
+
+// Mitspieler am Turniertag (Auftrag 23.12.2026): Zwei Paare sitzen an den Klapptischen, bis Remys Vorwurf
+// das Turnier beendet (orte.json, wenn: nicht tiefpunktGesehen).
+=== mitspieler ===
+{~Beide sehen auf das Brett. Keiner sieht auf.|Eine Hand schwebt über einem Bauern und zieht sich wieder zurück.|Hier läuft eine Partie. Du gehst leise weiter.} #sprecher:erzaehler
 -> END

@@ -13,7 +13,9 @@ Geprüft je Person (Bild der Figur, wie tagesablauf_grundlagen.personennamen):
 Ausgenommen sind Personen, die der Geschichte folgen (``folgt_geschichte``), Geister, Personen nur
 aus Erinnerungen (eigene Zeit, kein Tag) und Einträge mit ``vielfalt_ausnahme`` (Grund als Text,
 etwa „Leuchtturmwärter, Turm ist die einzige Karte, auf der er gebraucht wird“). Ein Dienst allein ist
-kein Grund: Auch ein Wärter oder Wachposten hat Pausen (Hauptchat, 16.12.2026).
+kein Grund: Auch ein Wärter oder Wachposten hat Pausen (Hauptchat, 16.12.2026). Figuren mit einem
+Statistenbild (``figuren/statist.X.png``, seit 24.12.2026) sind namenlose Leute einer einzelnen Szene
+(die Mitspieler der Turniere) und haben keinen Tag.
 
 Aufruf: ``python -m pipeline.abenteuer.tagesvielfalt [--staffel N] [--alle]`` (Befunde je Ort,
 mit --alle auch die Personen ohne Befund). Dauertest: pipeline/tests/test_abenteuer_tagesvielfalt.py
@@ -30,6 +32,7 @@ from pipeline.abenteuer.kartenbau import INHALTE
 from pipeline.abenteuer.tagesablauf_grundlagen import EIGENE_ZEIT, personennamen
 
 MIN_STATIONEN = 3  # verschiedene Plätze je Tag (Hauptchat, 16.12.2026)
+STATISTENBILD = "statist."  # namenlose Leute einer Szene, keine benannte Person
 MIN_KARTEN = 2  # Karten je Tag, wo der Ort mehr als eine hat
 
 
@@ -62,6 +65,8 @@ def heimat(orte: list[dict], ablaeufe: dict[str, dict]) -> dict[str, tuple[str, 
     ergebnis: dict[str, tuple[str, bool]] = {}
     for ort in orte:
         for f in ort["figuren"]:
+            if Path(f["sprite"]).name.startswith(STATISTENBILD):
+                continue
             person = name_von[Path(f["sprite"]).stem]
             alt_ort, alt_geist = ergebnis.get(person, (ort["kennung"], False))
             ergebnis[person] = (alt_ort, alt_geist or bool(f.get("geist")))

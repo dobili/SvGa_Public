@@ -33,6 +33,13 @@ ALTER_STAND = (
 )
 
 GEPRUEFT: dict[str, str] = {
+    "unter_den_fuessen_figur:vorrundeGeschafft:capital-arena-halle.vorrunde_geschafft@capitalArena.halle": (
+        "Die Mitspieler der Vorrunde (spielerA bis spielerF) gehen im Gespräch mit #gehe hinaus."
+    ),
+    "vor_dem_sprung_figur:tiefpunktGesehen:port-delacroix-turnhalle.vorwurf@portDelacroix.turnhalle": (
+        "Die Mitspieler des Turniers sitzen während des Vorwurfs noch da („Die anderen Partien stehen "
+        "still“) und sind nach dem Sprung weg."
+    ),
     "unter_den_fuessen:clubkampfCedarCreekBesprochen:cedar-creek-bibliothek.okafor_nach_sieg"
     "@cedarCreek.bibliothek": (
         "Beide Fassungen (clubkampf, nachspiel) haben dieselben Möbel; die Personen stehen in der zweiten "

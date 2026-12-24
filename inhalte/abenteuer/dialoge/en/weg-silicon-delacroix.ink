@@ -70,7 +70,7 @@ VAR mamaVorausDelacroix = false
 === an_bord ===
 ~ anBordGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25): Mama ist Begleiterin und steht schon neben dem Helden.
-The ferry casts off. Mama stands beside you at the railing. #sprecher:erzaehler
+The ferry casts off. Mom stands beside you at the railing. #sprecher:erzaehler
 Two days on the water. I haven't had a holiday in years, and now I'm sailing to work. #sprecher:mutter #stimmung:laechelt
 -> END
 
@@ -282,7 +282,7 @@ First we dock at the levee. Whoever stays aboard rides back with me as soon as w
     At the levee the containers are unloaded. Helpers in rubber boots carry sandbags up the embankment; you stay on board. #sprecher:erzaehler #uhr:abend #szenenbild:aus
     {mamaAnBord():
         ~ mamaVorausDelacroix = true
-        Mama picks up her bag and goes ashore with them. “They need me over at the levee. Come after me when you're ready.” #sprecher:erzaehler
+        Mom picks up her bag and goes ashore with them. “They need me over at the levee. Come after me when you're ready.” #sprecher:erzaehler
     }
 }
 At night the Gulf Star casts off again. #sprecher:erzaehler #uhr:nacht #licht:nacht #figur:mutter:aus
@@ -320,7 +320,7 @@ On the aft deck stand containers marked “Flood Relief”. One is open: sandbag
 }
 ~ angesehenDelfin = true
 Beside the ship a dolphin leaps, gray and gleaming, and is gone again. #sprecher:erzaehler #klang:delfin
-{mamaAnBord(): Mama cries out like a child. #sprecher:erzaehler}
+{mamaAnBord(): Mom cries out like a child. #sprecher:erzaehler}
 {bugGesehen and (not abschiedGesehen and not ambroseSchweigt()):
     You turn around to Ambrose. He didn't see it. #sprecher:erzaehler #geist:ambrose
     He is looking ahead, at the coast. #sprecher:erzaehler
@@ -334,7 +334,7 @@ Beside the ship a dolphin leaps, gray and gleaming, and is gone again. #sprecher
 
 === bug_fahrt ===
 ~ bugGesehen = true
-Mama spends a lot of time at the railing. The two of you play on Juno's travel board, which slides around with every wave – she wins more often. #sprecher:erzaehler
+Mom spends a lot of time at the railing. The two of you play on Juno's travel board, which slides around with every wave – she wins more often. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 26): der Held steht am Bugauslöser, Ambrose erscheint als Geist neben ihm.
 Ambrose stands beside you at the bow. He used to greet your mistakes with a sigh. #sprecher:erzaehler #musik:ambrose.verzerrt #geist:ambrose
 Now he says the move number. #sprecher:erzaehler

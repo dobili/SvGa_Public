@@ -63,6 +63,10 @@ GEPRUEFT: dict[str, str] = {
         "Rückmeldung direkt nach der Partie gegen Sam (14.12.2026): Die Partie beginnt nur am Platz "
         "(sam_partie über den Einstieg sam, amplatz), die Rückmeldung folgt ohne Zeitsprung am selben Brett."
     ),
+    "schwenk:okoro:desert-springs-antiquariat.kiste_keller": (
+        "Mr. Okoro bleibt am Tresen, solange die Geschichte um Kiste sieben läuft (tagesablaeufe.json "
+        "fest_wenn: epilogGesehen und nicht kisteSiebenFertig)"
+    ),
     "schwenk:tomas:desert-springs-garage.mira_weil_ich_kann": (
         "Die Szene gibt es erst nach der Versöhnung; ab da hält ihn fest_wenn bis zur Nadel in der Garage."
     ),

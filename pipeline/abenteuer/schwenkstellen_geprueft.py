@@ -15,6 +15,8 @@ EINZELN: dict[str, str] = {
     "capital-arena-aussen:Juno und Mama bleiben in der Halle": "Sagt nur, wer nicht mitkommt; kein Bild.",
     "cedar-creek-bibliothek:Deine Nadel ist noch bei Mrs. Okafor": "Hinweis nach dem Neuladen, wohin es "
     "geht; sie kann gerade auch draußen auf ihrer Stammbank sitzen.",
+    "capital-arena-halle:Auf der Bühne steht ein einziger Tisch": "In der Zeile davor geht der Held auf "
+    "die Bühne (#gehe:held>13,7); die Kamera ist mit ihm schon dort.",
     "crossroads-raststaette:Am Variantentisch steht Wendell": "Wendell ist der Angesprochene; der "
     "Held steht vor ihm am Variantentisch, die Kamera ist schon dort (Spieleabend, 14.12.2026).",
     "summit-city-bergstation:Hinter dir in der Halle summt das Seil": "Nur zu hören: Seil und Gondel "
@@ -216,7 +218,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "silicon-bay-akademie:Nova sieht dich an und dann", "silicon-bay-aussen:Dash kauft dir den Burrito",
         "silicon-bay-aussen:{rivale} sieht zurück zur", "summit-city-aussen:Ein Brunnen mit einem",
         "summit-city-aussen:Sol drückt dir eine Schuppe", "summit-city-aussen:{~Am Drachenbrunnen liegt",
-        "summit-city-aussen:Ein Plakat am Platz:",        "summit-city-huette:Sie und Ward sehen einander",
+        "summit-city-aussen:Ein Plakat am Platz:",        "summit-city-huette:Mama und Ward sehen einander",
     ),
     "gespraech": (
         # Spieltest 8.12.2026 abends: Text an das Bild angepasst, Gesprächspartner im Bild.
@@ -306,7 +308,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "nur zu hoeren": (
         "cedar-creek-bibliothek:Coach Delgado pfeift. In der",
-        "capital-arena-halle:Aus der Halle kommt ein Gong.", "cedar-creek-archiv:Über dir schlägt die Uhr.",
+        "cedar-creek-archiv:Über dir schlägt die Uhr.",
         "cedar-creek-bibliothek:Die Uhr im Türmchen tickt.",
         "cedar-creek-bibliothek:Über euch schlägt die Uhr,",
         "cedar-creek-bibliothek:Über euch tickt die Uhr im",

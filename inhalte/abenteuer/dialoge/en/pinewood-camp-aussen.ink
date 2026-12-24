@@ -300,7 +300,7 @@ Juno wrote that you’re heading to Ghost Town tomorrow. The dirt road behind th
 -> END
 
 === lagerfeuer_alltag ===
-{~The fire has burned down. A charred marshmallow lies in the embers.|Two boards are still set up by the fire. On one lies a pile of captured pieces for Bughouse.|The North Star stands above the lake. It always stays put.} #sprecher:erzaehler
+{~The fire has burned down. A charred marshmallow lies in the embers.|Two boards are still set up by the fire. On one lies a pile of captured pieces for Bughouse.|{tageszeit == "nacht":The North Star stands above the lake. It always stays put.|Down by the lake, a paddle knocks against a canoe.}} #sprecher:erzaehler
 -> tandem_angebot
 
 === tandem_angebot ===

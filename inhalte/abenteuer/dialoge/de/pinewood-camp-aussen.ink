@@ -305,7 +305,7 @@ Morgen wollt ihr nach Ghost Town, hat Juno geschrieben. Hinter dem Camp führt d
 -> END
 
 === lagerfeuer_alltag ===
-{~Das Feuer ist heruntergebrannt. In der Glut liegt ein verkohlter Marshmallow.|Am Feuerplatz stehen noch zwei Bretter. Auf einem liegt ein Stapel geschlagener Figuren für das Tandem.|Über dem See steht der Polarstern. Er bleibt immer da.} #sprecher:erzaehler
+{~Das Feuer ist heruntergebrannt. In der Glut liegt ein verkohlter Marshmallow.|Am Feuerplatz stehen noch zwei Bretter. Auf einem liegt ein Stapel geschlagener Figuren für das Tandem.|{tageszeit == "nacht":Über dem See steht der Polarstern. Er bleibt immer da.|Vom See her klopft ein Paddel gegen ein Kanu.}} #sprecher:erzaehler
 -> tandem_angebot
 
 === tandem_angebot ===

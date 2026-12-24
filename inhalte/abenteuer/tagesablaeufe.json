@@ -2770,7 +2770,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 5,
+          "von": 6,
           "bis": 8,
           "karte": "pinewoodCamp.aussen",
           "feld": [32, 4],
@@ -2819,7 +2819,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 5
+          "bis": 6
         }
       ]
     },
@@ -3190,7 +3190,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 5,
+          "von": 6,
           "bis": 9,
           "karte": "summitCity.bergladen",
           "feld": [9, 5],
@@ -3220,7 +3220,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 5
+          "bis": 6
         }
       ]
     },
@@ -3392,7 +3392,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 5,
+          "von": 6,
           "bis": 8,
           "karte": "pinewoodCamp.aussen",
           "feld": [51, 9],
@@ -3438,7 +3438,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 5
+          "bis": 6
         }
       ]
     },
@@ -4033,7 +4033,7 @@
       "bloecke": [
         {
           "art": "freizeit",
-          "von": 5,
+          "von": 6,
           "bis": 8,
           "karte": "wegIronwoodSilicon.rasthaus",
           "feld": [9, 4],
@@ -4079,7 +4079,7 @@
         {
           "art": "schlaf",
           "von": 23,
-          "bis": 5
+          "bis": 6
         }
       ]
     },

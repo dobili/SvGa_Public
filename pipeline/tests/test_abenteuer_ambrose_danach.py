@@ -4,7 +4,8 @@ Warum: Entscheidung des Autors (Story-Bibel Abschnitt 33, Frage 5; ``ENTSCHEIDUN
 ``pipeline/abenteuer/ambrose-danach.cjs`` spielt das Schach-Abenteuer bis nach dem Abschied, geht
 die Welt danach noch einmal ab und meldet jede Zeile mit Sprecher Ambrose, jede Partie gegen ihn und
 jeden seiner Partiemomente. Dieser Test verlangt „0 Funde“ für alle drei
-Spieler (gründlich, eilig, nur Hauptweg); wer eine neue Ambrose-Zeile schreibt, hängt sie an ``{not abschiedGesehen: …}``.
+Spieler (gründlich, eilig, nur Hauptweg); wer eine neue Ambrose-Zeile schreibt, hängt sie an
+``{not abschiedGesehen: …}``.
 
 Der Lauf dauert etwa zehn Minuten; deshalb läuft er wie die Gesamtsimulation und die Lesefassung nur
 mit ``ABENTEUER_SIMULATION=1``. Die Bausteine ohne Durchlauf (Sprecher aus den Tags, was der
@@ -115,7 +116,7 @@ def test_launischer_spieler_laesst_nichts_liegen_was_die_hauptgeschichte_braucht
 
 @ohne_node
 def test_hauptweg_spieler_laesst_nebenfiguren_liegen():
-    """Dash braucht keine Hauptquest, Dr. Lin schon (Fund 24.12.2026: Dash erst nach dem Abspann getroffen)."""
+    """Dash braucht keine Hauptquest, Dr. Lin schon (Fund 24.12.2026: Dash erst nach dem Abspann)."""
     skript = (
         f"const {{ ladeWelt, neuerStand, FOLGE }} = require({str(REGELN)!r});"
         f"const {{ hauptwegSpieler }} = require({str(HAUPTWEG)!r});"

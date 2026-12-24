@@ -131,7 +131,9 @@ def test_gleis_endet_am_tiefen_ende_einer_rampe():
     ende = [{"moebel": "Prellbock", "feld": [14, 3]}]
     szene = {**_szene(["." * 20] * 10), "boden": "e"}
     ohne = pruefe_gleise({**szene, "objekte": schienen + ende}, katalog)
-    mit = pruefe_gleise({**szene, "objekte": [{"moebel": "sb24Rampe", "feld": [4, 3]}, *schienen, *ende]}, katalog)
+    mit = pruefe_gleise(
+        {**szene, "objekte": [{"moebel": "sb24Rampe", "feld": [4, 3]}, *schienen, *ende]}, katalog
+    )
     assert len(ohne) == 1 and mit == []
     # Am offenen Kopf im Osten muss weiter ein Gleis anschließen.
     allein = pruefe_gleise({**szene, "objekte": [{"moebel": "sb24Rampe", "feld": [4, 3]}]}, katalog)

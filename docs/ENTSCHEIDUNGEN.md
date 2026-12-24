@@ -4,6 +4,15 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Version 0.4.26 (24.12.2026)
+
+- **Straßenbahn Silicon Bay:** „Die Rampenvariante ist super“, „aber vielleicht kombinieren? Die Schienen im Asphalt
+  sind für so eine Bahn ja realistischer.“ Schienen im Asphalt auf dem Campus, Rampe am Westrand, Altstadt unverändert.
+- **Scheinwerfer:** Der Autor regt an, die Fahrzeuge nachts leuchten zu lassen. Umsetzung ab 0.4.27, dezent, ohne
+  neue Bilder, geparkte Fahrzeuge bleiben dunkel.
+- **Neuladen mitten im Gespräch:** Der Stand wird künftig erst am Gesprächsende fest geschrieben (0.4.27), Ergebnisse
+  von Partien sofort. Eine Stelle in der App statt vieler Dialoge. Widerspruch genügt.
+
 ## Version 0.4.25 (24.12.2026)
 
 - **Räder:** „Du kannst die Räder ruhig verkleinern.“ Abgestellte Räder von Held, Juno und Kindern 18,4
@@ -9972,6 +9981,7 @@ automatische Verlängerung). Umsetzung im Zweig `webseiten-domains`:
   chessfare.schach-von-grund-auf.com auf chessfare.com, die App dort bleibt (Spielstände hängen
   an der Adresse). `SPIELDOMAIN` der Android-Hülle ist jetzt chessfare.com
   (`android/twa-manifest-spiel.json` neu erzeugt).
+
 ## Schlussrunde Akt 3 und 4: Uhr, Licht, Geist, Partieende (8.12.2026, Helfer schluss/logik-akt34)
 
 Grundlage: alle Spieltestfunde P6 Akt 3 und 4, am heutigen Stand nachgesehen; Laufliste in
@@ -9993,6 +10003,7 @@ Grundlage: alle Spieltestfunde P6 Akt 3 und 4, am heutigen Stand nachgesehen; La
 - **Prüfung `sichtbarkeit`:** Dialoge an Übergängen mit `nachher` werden auf der Zielkarte geprüft.
 - **Meldungen:** doppelte Meldungen erledigt der Release-Helfer (schluss/release).
 - **Steckbrief:** Eröffnungsnamen mit deutscher Familie (wie theorienamen.ts, Entscheidung R12).
+
 ## Schlussrunde „Text gegen Bild“: Bilder statt gekürzter Texte (8.12.2026)
 
 Wunsch des Autors: in der Schlussrunde alle offenen Bildwünsche „Text gegen Bild“ der Akte 1 bis 4
@@ -10095,6 +10106,7 @@ erledigt/offen: docs/spiel/auftraege/schluss_logik_akt12.md.
   oder Bild 600 ms, die erste Zeile eines Gesprächs 300 ms (dialog/schrittschutz.ts). Jede
   Dialogzeile wartet mit allen Anweisungen auf die Szene der neuen Karte, höchstens 8 Sekunden
   (useBuehne.ts, szenebereit.ts).
+
 ## Spülen und Stuhlblick (9.12.2026, Spieltest-Sammlung Nr. 1 und 7)
 
 - **Spüle (Nr. 1):** Spülen und Auflagen über Tresen, Theke und Küchenzeile stehen mit `auf`; ein

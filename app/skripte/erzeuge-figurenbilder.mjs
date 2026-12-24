@@ -170,6 +170,7 @@ const FIGUREN = {
   // Erinnerung London 1851
   kellner: ["short03", "dunkelbraun", "h2", "variant20", "323232", "", "variant01", ""],
   zeitungsjunge: ["short24", "rot", "h1", "variant04", "83623b", "", "", "variant09"],
+  eli: ["short04", "schwarz", "h6", "variant04", "7a8796", "", "", ""], // 10, Riverton, still, graublauer Kapuzenpulli
   notzeltjunge: ["short04", "dunkelbraun", "h6", "variant03", "f2dc84", "", "", ""], // 8, Port Delacroix, zu großes gelbes T-Shirt
   zeitungsleser: [
     "short04",

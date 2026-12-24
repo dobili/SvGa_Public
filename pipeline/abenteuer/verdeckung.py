@@ -43,9 +43,19 @@ SITZFLAECHE_ZEILEN = 2  # so viele breite Zeilen bilden eine Sitzfläche (eine Q
 KOPFSEITE = re.compile(r"Kopf(Rechts|Links|Ost|West)", re.IGNORECASE)
 STELLE = re.compile(r"#stelle:([^>\s#]+)>(\d+),(\d+)>liegt")
 # Stellen, die so stimmen (Szene, Feld) → Grund.
+BANK_AM_TISCH = (
+    "Bank ohne Lehne am Tisch, Eli sitzt vorn darauf und bleibt ganz sichtbar (im Spiel, 24.12.2026)."
+)
+
 GEPRUEFT: dict[tuple[str, tuple[int, int]], str] = {
     ("crossroads-aussen", (34, 27)): "Mira sitzt auf dem Bordstein: niedrig wie der Boden, nichts verdeckt.",
     ("crossroads-aussen-gatter-offen", (34, 27)): "wie crossroads-aussen: Bordstein.",
+    # Eli auf der angebauten Bank eines Tisches, Rücken zum Betrachter: keine Lehne, die ihn verdeckt.
+    **{(szene, (24, 52)): BANK_AM_TISCH for szene in ("riverton-aussen", "riverton-aussen-trainingszentrum")},
+    **{
+        (f"riverton-aussen{fassung}", (51, 48)): BANK_AM_TISCH
+        for fassung in ("", "-trainingszentrum", "-tische-kaputt", "-unterschriften", "-nachspiel")
+    },
 }
 
 

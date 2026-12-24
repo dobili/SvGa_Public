@@ -2034,6 +2034,30 @@
           "sprite": "figuren/ruben.png",
           "dialog": "riverton-aussen.ruben_anleger",
           "wenn": "lastkahnFrei"
+        },
+        {
+          "kennung": "riverton.eli",
+          "nachts_heim": true,
+          "name": "figur.eli.name",
+          "sprite": "figuren/eli.png",
+          "dialog": "riverton-aussen.eli",
+          "wenn": "(bildschirmtischeGesehen oder tamsinEliErzaehlt) und nadelIronwood == 0"
+        },
+        {
+          "kennung": "riverton.eliBruecke",
+          "nachts_heim": true,
+          "name": "figur.eli.name",
+          "sprite": "figuren/eli.png",
+          "dialog": "riverton-aussen.eli",
+          "wenn": "nadelIronwood >= 1 und nicht endeAkt3Gesehen"
+        },
+        {
+          "kennung": "riverton.eliHolztisch",
+          "nachts_heim": true,
+          "name": "figur.eli.name",
+          "sprite": "figuren/eli.png",
+          "dialog": "riverton-aussen.eli",
+          "wenn": "endeAkt3Gesehen und nicht (bitteKlopfenBegonnen und nicht bitteKlopfenFertig)"
         }
       ],
       "ausloeser": [

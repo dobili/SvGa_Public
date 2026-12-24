@@ -19,8 +19,7 @@ gesperrter Kachel, wenn sie auf einer Nachbarkachel liegt. Gestartet wird auf de
 feinen Möbelmasken.
 """
 
-from collections import deque
-
+from pipeline.abenteuer import bitreihen as B
 from pipeline.abenteuer.kollisionfein import (
     FELDER,
     ZP,
@@ -65,23 +64,6 @@ def punkt_der_lage(x: int, y: int) -> tuple[int, int]:
     return x * ZP + KOERPER_HALB, y * ZP - KOERPER_OBEN
 
 
-def _rechtecke(gesperrt: set, breite: int, hoehe: int, kb: int, kh: int) -> bytearray:
-    """Je Zelle (linke obere Ecke), ob ein Rechteck von ``kb`` × ``kh`` Zellen dort frei ist."""
-    zeile_frei = bytearray(breite * hoehe)
-    for y in range(hoehe):
-        lauf = 0
-        for x in range(breite - 1, -1, -1):
-            lauf = 0 if (x, y) in gesperrt else lauf + 1
-            zeile_frei[y * breite + x] = 1 if lauf >= kb else 0
-    frei = bytearray(breite * hoehe)
-    for x in range(breite):
-        lauf = 0
-        for y in range(hoehe - 1, -1, -1):
-            lauf = lauf + 1 if zeile_frei[y * breite + x] else 0
-            frei[y * breite + x] = 1 if lauf >= kh else 0
-    return frei
-
-
 def stellplaetze(
     gesperrt: set, breite: int, hoehe: int, koerper: Koerper, tiefe: int = KOERPERTIEFE
 ) -> bytearray:
@@ -95,17 +77,21 @@ def stellplaetze(
     Beispiel: eine freie Fläche von 4 × 4 Zellen mit Körper 3 → die Ecken (0, 0) bis (1, 1); mit dem
     Fußkörper (3, 1) → (0, 0) bis (1, 3); eine Ritze von einer Zelle Höhe → keine Lage.
     """
+    return B.als_bytes(_stellreihen(B.aus_gesperrt(gesperrt, breite, hoehe), koerper, tiefe), breite)
+
+
+def _stellreihen(offen: B.Reihen, koerper: Koerper, tiefe: int = KOERPERTIEFE) -> B.Reihen:
+    """``stellplaetze`` als Bitreihen aus den freien Zellen (bitreihen.py)."""
     kb, kh = masse(koerper)
-    frei = _rechtecke(gesperrt, breite, hoehe, kb, kh)
+    frei = B.rechtecke(offen, kb, kh)
     if kh >= tiefe:
         return frei
-    tief = _rechtecke(gesperrt, breite, hoehe, kb, tiefe)
-    spiel = tiefe - kh
-    for y in range(hoehe):
-        for x in range(breite):
-            i = y * breite + x
-            if frei[i] and not any(y >= k and tief[(y - k) * breite + x] for k in range(spiel + 1)):
-                frei[i] = 0
+    tief = B.rechtecke(offen, kb, tiefe)
+    for y, reihe in enumerate(frei):
+        gedeckt = 0
+        for darueber in tief[max(0, y - (tiefe - kh)) : y + 1]:
+            gedeckt |= darueber
+        frei[y] = reihe & gedeckt
     return frei
 
 
@@ -124,9 +110,11 @@ class Laufgitter:
     def __init__(self, gesperrt: set, breite: int, hoehe: int, koerper: Koerper) -> None:
         kb, kh = masse(koerper)
         self.breite, self.hoehe = breite, hoehe
-        self.frei = stellplaetze(gesperrt, breite, hoehe, koerper)
-        self._waag = stellplaetze(gesperrt, breite, hoehe, (kb + 1, kh))
-        self._senk = stellplaetze(gesperrt, breite, hoehe, (kb, kh + 1))
+        offen = B.aus_gesperrt(gesperrt, breite, hoehe)
+        self.freireihen = _stellreihen(offen, koerper)
+        self._waag = _stellreihen(offen, (kb + 1, kh))
+        self._senk = _stellreihen(offen, (kb, kh + 1))
+        self.frei = B.als_bytes(self.freireihen, breite)
 
     def steht(self, x: int, y: int) -> bool:
         """Ob der Körper mit der linken oberen Zelle (x, y) frei steht."""
@@ -134,7 +122,6 @@ class Laufgitter:
 
     def nachbarn(self, x: int, y: int) -> list[Feld]:
         """Die Lagen, in die der Körper von (x, y) aus einen Schritt gehen kann."""
-        b = self.breite
         ziele = []
         for dx, dy in NACHBARN:
             n = (x + dx, y + dy)
@@ -142,9 +129,13 @@ class Laufgitter:
                 continue
             ecke = (min(x, n[0]), min(y, n[1]))
             schritt = self._waag if dy == 0 else self._senk
-            if schritt[ecke[1] * b + ecke[0]]:
+            if schritt[ecke[1]] >> ecke[0] & 1:
                 ziele.append(n)
         return ziele
+
+    def flute(self, start: B.Reihen) -> B.Reihen:
+        """Alle Lagen, die von den Startlagen aus erreichbar sind (Schritte wie ``nachbarn``)."""
+        return B.flute(start, self.freireihen, self._waag, self._senk, self.breite)
 
 
 def mittenkachel(x: int, y: int, koerper: Koerper) -> Feld:
@@ -157,20 +148,16 @@ def mittenkachel(x: int, y: int, koerper: Koerper) -> Feld:
 def erreichte_lagen(gitter: Laufgitter, koerper: Koerper, start: set[Feld]) -> set[Feld]:
     """Die Lagen des Körpers, die von einer Lage mit der Mitte auf einer Kachel aus ``start``
     erreichbar sind; ohne ``start`` alle freien Lagen."""
-    b = gitter.breite
-    offen = deque(
-        (x, y)
-        for y in range(gitter.hoehe)
-        for x in range(b)
-        if gitter.frei[y * b + x] and (not start or mittenkachel(x, y, koerper) in start)
-    )
-    gesehen = set(offen)
-    while offen:
-        for n in gitter.nachbarn(*offen.popleft()):
-            if n not in gesehen:
-                gesehen.add(n)
-                offen.append(n)
-    return gesehen
+    if not start:
+        reihen = gitter.freireihen
+    else:
+        reihen = gitter.flute(
+            [
+                sum(1 << x for x in B.spalten(reihe) if mittenkachel(x, y, koerper) in start)
+                for y, reihe in enumerate(gitter.freireihen)
+            ]
+        )
+    return {(x, y) for y, reihe in enumerate(reihen) for x in B.spalten(reihe)}
 
 
 def erreichte_kacheln(gesperrt: set, groesse: Feld, koerper: Koerper, start: set[Feld]) -> set[Feld]:

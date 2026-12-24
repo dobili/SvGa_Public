@@ -999,24 +999,6 @@ die App“. Bitte im dunklen und im hellen Modus ansehen.
 
 ## Teil 2: Entscheiden
 
-### Q34 Gleis in Silicon Bay (24.12.2026)
-
-- [ ] Q34-1. **Gleis in Silicon Bay:** Am linken Rand läuft das Gleis auf der Straße aus dem Bild, auf der nächsten
-      Karte fehlt es. Empfehlung: Es endet drei Felder vor dem Rand an einem Prellbock, wie am rechten Ende.
-      Noch nicht umgesetzt, weil das Tunnelportal dort auf deinen Wunsch entfernt wurde.
-
-Bei den Wünschen der Arbeitsliste nimmt Claude zunächst die eigene Empfehlung und setzt sie um
-(„Schon umgesetzt, Widerspruch genügt“); was du nicht beantworten musst, steht nicht mehr hier.
-Das Buch ist erschienen; Buchbefunde stehen deshalb nicht mehr hier.
-
-Offen aus deinen Antworten über die Entscheidungsseite (8.11.2026): deine Rückfragen zu Q10-2
-(„Betrifft das die Anzeige im Spiel oder unter Profil?“: gemeint ist die Karte „Deine
-Spielstärke“ unter Profil > Wertung in der App, nicht das Spiel).
-
-Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfehlung folgen“, „Nein“
-und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,
-nur für dich). Der Spiel-Chat liest die Antworten von dort und arbeitet sie hier ein.
-
 ### W2 Varianten in der App: Freischaltziele und Gegner (14.12.2026)
 
 Schon umgesetzt, Widerspruch genügt. Die sieben gesperrten Varianten werden frei durch das Spiel

@@ -455,7 +455,7 @@ Filmt jede Partie. Fragt keiner, wozu. #sprecher:dime #stimmung:nachdenklich
 - ausgangWegRivertonIronwoodDime == "sieg" and siegeWegRivertonIronwoodDime >= 3:
     Du schon wieder. „Ich verliere nie“, hab ich gesagt? Streich das. Bei dir verliere ich dauernd. #sprecher:dime #stimmung:lacht
 - ausgangWegRivertonIronwoodDime == "sieg" and siegeWegRivertonIronwoodDime == 2:
-    Schon wieder? Meine Münzen wandern heute nur in eine Richtung. #sprecher:dime #stimmung:lacht
+    Schon wieder? Gut, dass eine Revanche nichts kostet. Sonst wäre ich bald pleite. #sprecher:dime #stimmung:lacht
 - ausgangWegRivertonIronwoodDime == "sieg" and partienWegRivertonIronwoodDime == 1:
     Zehn Cent für den Sieg, zwanzig fürs Mitspielen. Dreißig! Und da sagen alle, ich übertreibe. #sprecher:dime #stimmung:lacht
 - ausgangWegRivertonIronwoodDime == "sieg":

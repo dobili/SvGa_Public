@@ -32,6 +32,7 @@ import { lichtAus, type Licht, type Toenung } from "./toenung";
 import { ankunftsort } from "./ankunft";
 import { kartenfassung } from "./kartenfassung";
 import { standFuerNeuaufbau } from "./neuaufbau";
+import { mitGespeicherterZeit } from "./offenesgespraech";
 import type { Sperrangabe, Tiledkarte } from "./begehbar";
 import { objektposition, type Weltdaten } from "./weltdaten";
 import { setzeRadImGespraech } from "./radfahrt";
@@ -240,7 +241,9 @@ export function useOberweltkern(): Oberweltkern {
   const schreibeFest = (stand: Abenteuerstand) => {
     // A folgt der App-Wertung auch mitten im Spiel: Eine Partie gegen einen Bot der App bucht die
     // App erst nach ihrer Auswertung im Hintergrund (A2 seit 8.12.2026, regeln/appwertung.ts).
-    const neu = mitAppWertung(stand, dienste.wertung());
+    // Die Spielzeit zählt auch im Gespräch weiter im Speicher (Handy weggelegt).
+    const mitZeit = mitGespeicherterZeit(stand, dienste.liesStand());
+    const neu = mitAppWertung(mitZeit, dienste.wertung());
     merke(neu);
     offeneSchreibvorgaenge.current += 1;
     void dienste.schreibeStand(neu).finally(() => {

@@ -94,7 +94,9 @@ export function useOffeneRueckmeldung(
   oeffneDialog: (verweis: string) => void,
   bereit: boolean,
 ): void {
-  const geprueft = useRef(false);
+  // Nur was schon beim Aufbau offen war: Nach einer Runde öffnet `reagiere` das Gespräch selbst;
+  // das zählte sonst als erster Versuch nach dem Laden (Prüfrunde 24.12.2026).
+  const geprueft = useRef(!k.standRef.current?.rueckmeldungOffen);
   useEffect(() => {
     if (!bereit || geprueft.current) return;
     geprueft.current = true;

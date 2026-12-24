@@ -23,10 +23,19 @@ const SCHRITTE_HOECHSTENS = 60;
 interface Stand {
   readonly dialogvariablen: Record<string, unknown>;
   readonly rueckmeldungOffen?: string | null;
+  readonly gespraechVersuche?: number;
+  readonly spielzeitSekunden: number;
   readonly position: { readonly karte: string };
 }
 
 const stand = async (seite: Page) => (await liesDaten(seite)).abenteuer as Stand;
+
+/** Das Handy legt die App weg (`hidden`) oder holt sie wieder (`visible`). */
+const setzeSicht = (seite: Page, sicht: "hidden" | "visible") =>
+  seite.evaluate((wert) => {
+    Object.defineProperty(document, "visibilityState", { value: wert, configurable: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, sicht);
 
 /** Ein Schritt weiter: erste Antwort oder „Weiter“. */
 async function weiter(seite: Page): Promise<void> {
@@ -80,6 +89,31 @@ test("Einleitung: neu geladen beginnt sie von vorn und endet im Wohnzimmer", asy
   expect(danach.dialogvariablen.einleitungGesehen).toBe(true);
 });
 
+test("Einleitung: im Gespräch weggelegt und weitergespielt, die Spielzeit bleibt", async ({
+  page,
+}) => {
+  await starteMitStand(page, {
+    ...GRUNDSTAND,
+    besuchteOrte: ["mapleFalls"],
+    dialogvariablen: {},
+    position: { karte: "mapleFalls.aussen", x: 6, y: 8, richtung: "oben" },
+  });
+  await expect(page.locator(".abenteuer-dialog-text")).not.toBeEmpty({ timeout: 20000 });
+  await page.waitForTimeout(3000);
+  await setzeSicht(page, "hidden");
+  await expect.poll(async () => (await stand(page)).spielzeitSekunden).toBeGreaterThan(1);
+  const gezaehlt = (await stand(page)).spielzeitSekunden;
+  await setzeSicht(page, "visible");
+  for (let i = 0; i < SCHRITTE_HOECHSTENS; i++) {
+    if ((await stand(page)).position.karte !== "mapleFalls.aussen") break;
+    await weiter(page);
+    await page.waitForTimeout(150);
+  }
+  const danach = await stand(page);
+  expect(danach.position.karte).toBe("mapleFalls.wohnzimmer");
+  expect(danach.spielzeitSekunden).toBeGreaterThanOrEqual(gezaehlt);
+});
+
 test("Ein gemerktes Gespräch, das es nicht gibt, hält beim Laden niemanden auf", async ({
   page,
 }) => {
@@ -124,6 +158,8 @@ test("Partie aus einem Gespräch: Das Ergebnis bleibt, die Rückmeldung beginnt 
   const mittendrin = await stand(page);
   expect(mittendrin.dialogvariablen.ausgangMapleFallsSkaterJo).toBe("niederlage");
   expect(mittendrin.dialogvariablen.limoGefragt).not.toBe(true);
+  // Noch hat niemand neu geladen: kein Versuch gezählt.
+  expect(mittendrin.gespraechVersuche ?? 0).toBe(0);
   await page.reload();
   await expect(text).toHaveText(erste, { timeout: 40000 });
   await findeAusweg(page);

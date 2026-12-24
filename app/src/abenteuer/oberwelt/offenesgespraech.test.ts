@@ -7,6 +7,7 @@ import { abenteuerstandAus } from "../../speicher/abenteuerstandLesen";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import {
   beimLaden,
+  mitGespeicherterZeit,
   mitOffenemGespraech,
   ohneOffenesGespraech,
   WIEDERVERSUCHE,
@@ -64,5 +65,22 @@ describe("offenes Gespräch", () => {
     });
     expect(stand.rueckmeldungOffen).toBeNull();
     expect(stand.gespraechVersuche).toBe(0);
+  });
+
+  it("behält die Spielzeit, die im Gespräch in den Speicher kam", () => {
+    const hier = alt({ spielzeitSekunden: 10, spielzeitJeOrt: { capitalArena: 10 } });
+    const weggelegt = {
+      ...hier,
+      spielzeitSekunden: 41,
+      spielzeitJeOrt: { capitalArena: 41 },
+      zuletztGespielt: "2026-12-24T16:00:00.000Z",
+      muenzen: hier.muenzen + 5,
+    };
+    const ende = mitGespeicherterZeit(hier, weggelegt);
+    expect(ende).toEqual({ ...weggelegt, muenzen: hier.muenzen });
+    // Älterer Speicher, kein Speicher und ein anderer Spielstand ändern nichts.
+    expect(mitGespeicherterZeit(weggelegt, hier)).toBe(weggelegt);
+    expect(mitGespeicherterZeit(hier, null)).toBe(hier);
+    expect(mitGespeicherterZeit(hier, { ...weggelegt, begonnen: "anders" })).toBe(hier);
   });
 });

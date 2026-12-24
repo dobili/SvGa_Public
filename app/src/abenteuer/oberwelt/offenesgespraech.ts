@@ -41,6 +41,23 @@ export function ohneOffenesGespraech(stand: Abenteuerstand): Abenteuerstand {
 }
 
 /**
+ * Der Stand mit der Spielzeit aus dem Speicher, wenn sie dort weiter ist. Warum: Geht die App im
+ * Gespräch in den Hintergrund, zählt useWeltladen.ts die Zeit im Speicher; der Kern hält seinen
+ * Stand an, und das Ende des Gesprächs schrieb die alte Zeit darüber (Prüfrunde 24.12.2026).
+ * Beispiel: hier 10 s, im Speicher 41 s → 41 s, dazu Zeit je Ort und Zeitpunkt von dort.
+ * Sonderfall: Ein anderer Spielstand im Speicher (anderer Beginn) zählt nicht.
+ */
+export function mitGespeicherterZeit(
+  stand: Abenteuerstand,
+  gespeichert: Abenteuerstand | null,
+): Abenteuerstand {
+  if (gespeichert?.begonnen !== stand.begonnen) return stand;
+  if (gespeichert.spielzeitSekunden <= stand.spielzeitSekunden) return stand;
+  const { spielzeitSekunden, spielzeitJeOrt, zuletztGespielt } = gespeichert;
+  return { ...stand, spielzeitSekunden, spielzeitJeOrt, zuletztGespielt };
+}
+
+/**
  * Beim Laden: Welches Gespräch öffnet sich wieder, und welcher Stand gilt dafür? Zählt den Versuch mit;
  * nach WIEDERVERSUCHE verfällt es, damit niemand beim Laden hängt (etwa an einem Fehler im Gespräch).
  * Beispiel: offen „a.b“, noch kein Versuch → { verweis: "a.b", stand mit gespraechVersuche 1 };

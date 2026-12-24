@@ -54,6 +54,10 @@ const ZEILEN_IM_BERICHT = 8;
  * passendes Ziel.
  */
 const AUSNAHMEN = {
+  "mapleFalls.dasBrett#2":
+    "Das Brett auf dem Dachboden setzt nach einem Abbruch die Übungen fort (Matt in zwei), danach " +
+    "beginnt dort die erste Partie. Das Werkzeug löst beim Ansprechen keine Aufgaben, deshalb sieht " +
+    "es die Partie nicht (geprüft 24.12.2026).",
   "desertSprings.versoehnung#6":
     "Mira zeigt vor dem Clubkampf die Erinnerung 1858 (eigene Partie, mira_erinnerung); danach " +
     "führt dasselbe Ziel über mira_nach_erinnerung in den Clubkampf. Das Werkzeug spielt beim " +
@@ -108,8 +112,12 @@ function knotenZu(welt, z) {
         z.karte.startsWith(o.kennung + "."),
     );
     if (f) return f.dialog || null;
+    // Auslöser ohne `karte` gelten im ganzen Ort (24.12.2026: Der Steg in Cedar Creek wurde deshalb
+    // nie angesprochen, und der fehlende Pfeil auf Mae fiel nicht auf).
     const a = (o.ausloeser || []).find(
-      (x) => x.name === z.objekt && x.karte === z.karte,
+      (x) =>
+        x.name === z.objekt &&
+        (x.karte ? x.karte === z.karte : z.karte.startsWith(o.kennung + ".")),
     );
     if (a) return a.dialog || null;
   }
@@ -226,6 +234,9 @@ function sammle(welt, startwert, sekunden) {
       if (!luecken.has(l.text) && inLuecke(s, l)) luecken.set(l.text, abzug(s));
     return false;
   };
+  // Auch vor jedem Gespräch merken (24.12.2026): `bis` kommt nur je Kartenrunde, und bis dahin hatte
+  // Mae in derselben Runde schon eingeladen. So fehlte der Pfeil auf sie (Cedar Creek), ohne Fund.
+  st.vorDialog = merke;
   erkunde(welt, st, Date.now() + sekunden * 1000, 0, merke);
   const alle = welt.quests.filter((q) => q.haupt).flatMap((q) => q.schritte.map((_, i) => `${q.kennung}#${i}`));
   const nie = alle.filter((s) => !staende.has(s));
@@ -242,6 +253,7 @@ function hauptprogramm(liste) {
     runden: lies("runden.json").runden,
   };
   const funde = [];
+  const ohneGespraech = [];
   const { staende, luecken, alle, nie, abgebrochen } = sammle(
     welt,
     startwert,
@@ -254,7 +266,10 @@ function hauptprogramm(liste) {
       continue;
     const z = pfeilziel(schritt, stand.vars, daten);
     const knoten = z ? knotenZu(welt, z) : null;
-    if (!knoten) continue;
+    if (!knoten) {
+      ohneGespraech.push(`${stand.k}#${stand.i} (${z ? z.figur || `${z.karte}.${z.objekt}` : "kein Ziel"})`);
+      continue;
+    }
     const zeilen = versuche(
       welt,
       stand,
@@ -288,6 +303,7 @@ function hauptprogramm(liste) {
   console.log(`Hauptquestschritte gesehen: ${alle.length - nie.length} von ${alle.length}`);
   if (nie.length) console.log(`Nie angestanden: ${nie.join(", ")}`);
   if (abgebrochen) console.log("Zeitbudget erreicht (der Lauf ist nicht zu Ende gekommen)");
+  if (ohneGespraech.length) console.log(`Ziel ohne Gespräch: ${ohneGespraech.join(", ")}`);
   console.log(`Lücken geprüft: ${[...luecken.keys()].join(", ") || "keine"}`);
   for (const f of funde) console.log(f);
   console.log(`${funde.length} Funde`);

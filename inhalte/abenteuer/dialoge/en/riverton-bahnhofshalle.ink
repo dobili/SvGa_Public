@@ -116,7 +116,7 @@ Most don't want to know; they just want to be faster. #sprecher:harlan #stimmung
 === harlan_erstes_treffen ===
 // Kapitel 19: Pops stellt ihn vor; die große Uhr tickt so laut, dass man es im Bauch spürt.
 ~ harlanGetroffen = true
-Under the big clock a man with magnifying spectacles sits on a bench, looking at a board. He doesn't move. #sprecher:erzaehler
+Under the big clock stands a man with magnifying spectacles, quietly counting the ticks. Nothing else about him moves. #sprecher:erzaehler
 The man at the newsstand calls over to you. #sprecher:erzaehler #schwenk:pops
 Mr. Harlan. Watchmaker. #sprecher:pops #stimmung:laechelt
 Winds that one up there every morning, forty-two years now. #sprecher:pops #stimmung:laechelt

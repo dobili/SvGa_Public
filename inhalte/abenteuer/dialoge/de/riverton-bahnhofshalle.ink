@@ -116,7 +116,7 @@ Die meisten wollen es nicht wissen, sie wollen nur schneller sein. #sprecher:har
 === harlan_erstes_treffen ===
 // Kapitel 19: Pops stellt ihn vor; die große Uhr tickt so laut, dass man es im Bauch spürt.
 ~ harlanGetroffen = true
-Unter der großen Uhr sitzt ein Mann mit Lupenbrille auf einer Bank und sieht auf ein Brett. Er bewegt sich nicht. #sprecher:erzaehler
+Unter der großen Uhr steht ein Mann mit Lupenbrille und zählt leise die Schläge mit. Sonst bewegt sich nichts an ihm. #sprecher:erzaehler
 Der Mann vom Zeitungsstand ruft zu euch herüber. #sprecher:erzaehler #schwenk:pops
 Mr. Harlan. Uhrmacher. #sprecher:pops #stimmung:laechelt
 Zieht die da oben jeden Morgen auf, seit zweiundvierzig Jahren. #sprecher:pops #stimmung:laechelt

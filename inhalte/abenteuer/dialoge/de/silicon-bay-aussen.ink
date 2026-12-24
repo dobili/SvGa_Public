@@ -224,6 +224,8 @@ Er hat gesagt, gib sie einem, der sie verdient. Ich hab beschlossen: Die kriegt,
     ~ spruchkarteErklaert = true
     Eine Spruchkarte aus derselben Serie wie dein Fingerzeig. Den Spruch sagst du selbst, das ist deine Sache, nicht meine. #sprecher:ambrose #stimmung:laechelt
 }
+// Prüfrunde 24.12.2026: Nach dem Abschied steht {rivale} nicht mehr am Campus.
+{abschiedGesehen: -> END}
 -> dash_victor
 
 // Gehdauer (gehdauer.py, 3.12.2026): {rivale} kommt schon in dash_hm nebenbei über den Platz (gut 30

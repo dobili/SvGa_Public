@@ -128,6 +128,8 @@ Sie zieht an allen drei Brettern hintereinander, ohne hinzusehen. #sprecher:erza
 }
 // Kapitel 53 (Roman): Big Joe hebt {held} hoch; der Club spielt jetzt in seiner Garage.
 ~ bigJoeCrossroadsGetroffen = true
+// Prüfrunde 24.12.2026: Nach dem Finale ist die Fahrt zur Meisterschaft vorbei.
+{abschiedGesehen: -> big_joe_danach}
 Kumpel! #sprecher:bigJoe #stimmung:froh
 Big Joe braucht eine Weile, bis er ausgestiegen ist. Dann hebt er dich hoch. #sprecher:erzaehler
 Einfach so, mit dem Rucksack. #sprecher:erzaehler
@@ -142,6 +144,15 @@ Die Tische in der Kantine leuchten, hab ich gehört. Es geht keiner hin. #sprech
 Das Stahlbrett steht auf der Werkbank. Und daneben der Pokal von zweitausendeins. #sprecher:bigJoe #stimmung:laechelt
 Deine Mutter hat gesagt, er soll stehen, wo man ihn sieht. #sprecher:bigJoe #stimmung:laechelt
 Im Bus schlafen Hank und Priya noch, die Köpfe an der Scheibe. Hank schnarcht, was bei ihm eine Rede ist. #sprecher:erzaehler
+-> END
+
+=== big_joe_danach ===
+Kumpel! #sprecher:bigJoe #stimmung:froh
+Er hebt dich hoch. Einfach so, mit dem Rucksack. #sprecher:erzaehler
+Die ganze Schicht saß auf der Tribüne. Hank hat geklatscht. Zweimal! #sprecher:bigJoe #stimmung:lacht
+Wir spielen jetzt in meiner Garage. Zwölf Mann, ein Heizstrahler. #sprecher:bigJoe #stimmung:laechelt
+Das Stahlbrett steht auf der Werkbank, und daneben der Pokal von zweitausendeins. #sprecher:bigJoe #stimmung:laechelt
+Deine Mutter hat gesagt, er soll stehen, wo man ihn sieht. #sprecher:bigJoe #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Rosie

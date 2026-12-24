@@ -65,11 +65,15 @@ VAR ablauf = "szene"
 // Züge sagen; Ambroses Thema ohne Begleitung.
 ~ gretaGetroffen = true
 ~ varianteBlindschachGelernt = true
-Hikers with dusty boots sit by a log cabin. They have no board, but they're playing. #sprecher:erzaehler #musik:aus
+A woman in an apron stands in front of a log cabin. Hikers are resting inside. They have no board, but they're playing. #sprecher:erzaehler #musik:aus
 Knight f3. #sprecher:greta #stimmung:nachdenklich
 d5. #sprecher:erzaehler
-A man says it without opening his eyes. #sprecher:erzaehler
-Where's the board? #sprecher:juno #stimmung:ueberrascht
+A man calls it out from inside the cabin. #sprecher:erzaehler
+{abschiedGesehen:
+    There's no board anywhere. #sprecher:erzaehler
+- else:
+    Where's the board? #sprecher:juno #stimmung:ueberrascht
+}
 When you walk for three weeks, you don't carry wood you don't need. The board is in here. #sprecher:greta #stimmung:laechelt
 She taps her forehead. #sprecher:erzaehler
 On the first day you see nothing. On the third, the center. #sprecher:greta #stimmung:laechelt

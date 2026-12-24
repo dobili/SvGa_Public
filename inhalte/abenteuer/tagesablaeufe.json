@@ -3737,7 +3737,7 @@
           "karte": "mapleFalls.clubraum"
         },
         {
-          "wenn": "clubBeigetreten und nicht aufbruchGesehen und nicht aufbruchBesprochen und (nicht reiheJunoBestanden oder (stunde >= 7 und stunde < 21))",
+          "wenn": "clubBeigetreten und nicht aufbruchGesehen und nicht aufbruchBesprochen und (nicht reiheJunoBestanden oder (nicht victorGesehen und nicht kenntHale) oder (stunde >= 7 und stunde < 21))",
           "karte": "mapleFalls.clubraum"
         },
         {
@@ -5743,7 +5743,13 @@
           "bis": 7
         }
       ],
-      "fest_wenn": "nicht clubBeigetreten"
+      "fest_wenn": "nicht clubBeigetreten",
+      "fest_auf": [
+        {
+          "wenn": "clubBeigetreten und nicht victorGesehen und nicht kenntHale",
+          "karte": "mapleFalls.clubraum"
+        }
+      ]
     },
     "schaffner": {
       "ort": "wegCedarRiverton",

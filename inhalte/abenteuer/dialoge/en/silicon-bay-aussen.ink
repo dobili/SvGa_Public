@@ -224,6 +224,8 @@ He said give it to someone who's earned it. I decided: it goes to whoever gets D
     ~ spruchkarteErklaert = true
     A saying card from the same series as your Pointer. You say the saying yourself; that's your business, not mine. #sprecher:ambrose #stimmung:laechelt
 }
+// Prüfrunde 24.12.2026: Nach dem Abschied steht {rivale} nicht mehr am Campus.
+{abschiedGesehen: -> END}
 -> dash_victor
 
 // Gehdauer (gehdauer.py, 3.12.2026): {rivale} kommt schon in dash_hm nebenbei über den Platz (gut 30

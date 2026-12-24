@@ -270,7 +270,7 @@ Ich bin zu alt für die Bahn. Aber nicht zu alt zum Warten. #sprecher:teague #st
 -> END
 
 === saecke_unterwegs ===
-Mr. Teague zählt an den Fingern ab, wer seinen Brief schon hat. #sprecher:erzaehler
+Mr. Teague zählt an den Fingern ab, wer noch auf seinen Brief wartet. #sprecher:erzaehler
 {not briefCallowayZugestellt: Miss Hattie Calloway, Maple Falls. Frag gegenüber dem alten Whitlock-Haus. #sprecher:teague #stimmung:nachdenklich}
 {not briefKetteringZugestellt: Der Landvermesser Kettering, Cedar Creek. Der Busfahrer dort heißt auch so. #sprecher:teague #stimmung:nachdenklich}
 {not briefHeinzZugestellt: Der Schiffer der Margarethe, Lockport. Frag am Südkai. #sprecher:teague #stimmung:nachdenklich}

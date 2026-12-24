@@ -270,7 +270,7 @@ I'm too old for the train. But not too old to wait. #sprecher:teague #stimmung:l
 -> END
 
 === saecke_unterwegs ===
-Mr. Teague counts off on his fingers who already has their letter. #sprecher:erzaehler
+Mr. Teague counts off on his fingers who is still waiting for a letter. #sprecher:erzaehler
 {not briefCallowayZugestellt: Miss Hattie Calloway, Maple Falls. Ask across from the old Whitlock house. #sprecher:teague #stimmung:nachdenklich}
 {not briefKetteringZugestellt: Kettering the surveyor, Cedar Creek. The bus driver there has the same name. #sprecher:teague #stimmung:nachdenklich}
 {not briefHeinzZugestellt: The skipper of the Margarethe, Lockport. Ask on the south quay. #sprecher:teague #stimmung:nachdenklich}

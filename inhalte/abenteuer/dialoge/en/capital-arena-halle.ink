@@ -538,7 +538,7 @@ And not even that one alone. #sprecher:ambrose #stimmung:lacht
 // Wohin danach (Wunsch des Autors, 19.11.2026): Victor wartet im Gang hinter der Halle
 // (vor_dem_finale); wer schon dort ist, hört den Satz nicht.
 === halbfinale_zum_gang ===
-{not vorDemFinaleGesehen: The tournament director announces the final. {rivale} is waiting up on the stage. #sprecher:erzaehler}
+{not vorDemFinaleGesehen: The tournament director announces the final for tonight. {rivale} is waiting up on the stage. #sprecher:erzaehler}
 -> END
 
 // ---------------------------------------------------------------- Victor: vor dem Finale und Finale

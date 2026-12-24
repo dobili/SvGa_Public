@@ -140,6 +140,14 @@ Mit Zustand „abgelenkt“ 1,4: Clubchef 1 bei E = 800 → h = 0,76 · 1,4 = 1,
 - Zustandsfaktor gesamt f = abgelenkt · ü, höchstens 2,0 (Startwert), dann R7.
 - Beispiel: Coach Delgado, E = 800, zwei Niederlagen → ü = 1,30; h = 0,76 · 1,30 = 0,99.
 
+### R9a Nachlass in Pflichtpartien (24.12.2026)
+
+- Gilt für jede Partie der Hauptquest, die eine Niederlage nicht weiterbringt (quests.json: Schritt mit `partie`, dessen `ausgang` „niederlage“ nicht nennt). Fernpartie und Finale zählen bei jedem Ausgang und bekommen keinen Nachlass; Miss Odile und die Wegsperren haben ihren eigenen Ausweg.
+- Ab der vierten Niederlage in Folge sinkt die Zielstärke Z je weiterer Niederlage um 100 (`NACHLASS_JE_NIEDERLAGE`), also ab der fünften Partie. Untergrenze: aktuelle Wertung A − 100 (`NACHLASS_GRENZE`). „Überheblich“ (R9) gilt daneben weiter.
+- Die Serie kommt aus dem Partieprotokoll, je Begegnung, bis zum letzten Ausgang, der weiterbringt. Ein Remis, das nicht weiterbringt (Halbfinale), unterbricht sie nicht. Ein verlorener Wiedereinstieg zählt nicht extra. Das Speicherformat bleibt gleich.
+- Grund: „Überheblich“ endet nach der vierten Niederlage bei etwa 210 Elo; das Halbfinale liegt bei E + 650 und verlangt einen Sieg. Umsetzung: `regeln/pflichtnachlass.ts`, eingebunden in `oberwelt/auftraege.ts`.
+- Beispiel: Kade, E = A = 800, Z = 1450: Partie 1 bis 4 gegen 1450, Partie 5 gegen 1350, Partie 8 gegen 1050, nie unter 700.
+
 ### R10 Post-Game
 
 - Im zweiten Durchlauf (`handlung.durchlauf` ≥ 2) bekommt jeder Gegner +300 auf Z, auch Straße und Clubmitglieder (`POST_GAME_AUFSCHLAG`, umgesetzt). Zustände und Grenzen gelten weiter.

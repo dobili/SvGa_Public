@@ -21,7 +21,14 @@ import { oppositionszuege } from "../schach/opposition";
 import { quadrat } from "../schach/quadrat";
 import { feldname, stellungAusFen, type Stellung } from "../schach/stellung";
 import { spieleZug } from "../schach/weiterspielen";
-import { legal, mische, zufallsbauer, zufallsfeld, type Drill } from "./endspieldrills";
+import {
+  legal,
+  mische,
+  regelStimmt,
+  zufallsbauer,
+  zufallsfeld,
+  type Drill,
+} from "./endspieldrills";
 import type { Zufall } from "./zufall";
 
 const VERSUCHE = 400;
@@ -84,7 +91,8 @@ function zugfrage(
  * Quadrat als Zug: weißer Bauer, schwarzer König am Zug nahe am Quadrat, weißer König fern.
  * Frage: Mit welchem Zug holt der König den Bauern ein? Richtig ist ein Zug ins Quadrat
  * (nach ihm ist Weiß am Zug, gemessen wird das Quadrat nach dem Bauernzug); falsch sind Züge,
- * nach denen der Bauer durchläuft. Regel: Kapitel 8, Abb. 8.36.
+ * nach denen der Bauer durchläuft. Regel: Kapitel 8, Abb. 8.36. Richtige wie falsche Züge sind
+ * mit der Endspieldatenbank geprüft (regelStimmt): Hilft der weiße König, fällt der Zug weg.
  */
 export function quadratzugdrill(zufall: Zufall): Drill | null {
   for (let i = 0; i < VERSUCHE; i++) {
@@ -109,8 +117,15 @@ export function quadratzugdrill(zufall: Zufall): Drill | null {
       continue;
     const zuege = koenigszuege(s);
     const urteil = (z: Koenigszug) => quadrat(z.danach, bauer);
-    const gute = zuege.filter((z) => urteil(z).haeltAuf === true && urteil(z).ausnahme === null);
-    const schlechte = zuege.filter((z) => urteil(z).haeltAuf === false);
+    // Nur Züge, bei denen die Endspieldatenbank der Regel recht gibt: Der richtige Zug hält
+    // wirklich remis (8/8/8/8/4P3/7k/K7/8 b: nach Kh4 gewinnt Kb3), die falschen verlieren.
+    const gute = zuege.filter(
+      (z) =>
+        urteil(z).haeltAuf === true && urteil(z).ausnahme === null && regelStimmt(z.danach, true),
+    );
+    const schlechte = zuege.filter(
+      (z) => urteil(z).haeltAuf === false && regelStimmt(z.danach, false),
+    );
     if (gute.length === 0 || schlechte.length < ANTWORTEN - 1) continue;
     const richtig = gute[Math.floor(zufall() * gute.length)];
     if (!richtig) continue;

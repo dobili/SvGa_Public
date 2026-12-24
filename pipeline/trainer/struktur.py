@@ -33,6 +33,7 @@ from pathlib import Path
 import chess
 
 from pipeline.trainer.daten import DATENORDNER, TRAINERORDNER, lies_json, schreibe_daten
+from pipeline.trainer.struktur_ausschluss import ohne_planfrage
 
 SCHEMA = "trainer-struktur.schema.json"
 ZIELDATEI = TRAINERORDNER / "struktur.json"
@@ -109,19 +110,22 @@ NICHT_ALS_AUFGABE: dict[str, str] = {
 }
 
 # Plan je Struktur für die Seite, der die Struktur gehört (Besitzer) oder die ihr gegenübersteht.
+# Der Minderheitsangriff gehört in ``strukturen`` der Seite mit der Minderheit (a, b, d gegen
+# a, b, c, d); sie führt ihn. Bis zum 24.12.2026 stand er beim Gegner: Dann sollte die Seite mit
+# der Mehrheit „Minderheitsangriff“ antworten (Prüfrunde, Abb. 2.24 und 2.26).
 PLAN_BESITZER = {
     "isolani": "isolaniVorstossen",
     "haengendeBauern": "haengendeVorstossen",
     "doppelbauer": "doppelbauerAufloesen",
     "kette": "fluegelDerKette",
     "mehrheit": "mehrheitVorstossen",
+    "minderheitsangriff": "minderheitsangriff",
 }
 PLAN_GEGNER = {
     "isolani": "isolaniBlockieren",
     "haengendeBauern": "haengendeAngreifen",
     "doppelbauer": "doppelbauerAngreifen",
     "kette": "kettenbasisAngreifen",
-    "minderheitsangriff": "minderheitsangriff",
 }
 
 
@@ -272,9 +276,27 @@ def _zentrum_und_damenfluegel(brett: chess.Board, w: Merkmale, b: Merkmale) -> l
             gefunden.append(("haengendeBauern", farbe))
         eigen_dame = sorted(x for x in linien if x < 4)
         gegner_dame = sorted(x for x in gegnerlinien if x < 4)
-        if eigen_dame == [0, 1, 3] and gegner_dame == [0, 1, 2, 3]:
+        if eigen_dame == [0, 1, 3] and gegner_dame == [0, 1, 2, 3] and _festes_d_paar(brett, farbe):
             gefunden.append(("minderheitsangriff", farbe))
     return gefunden
+
+
+def _festes_d_paar(brett: chess.Board, farbe: chess.Color) -> bool:
+    """Steht der eigene d-Bauer fest vor dem gegnerischen, und stützt dessen c-Bauer von hinten?
+
+    Regel: Kapitel 5, Minderheitsangriff (Abb. 5.32, Carlsbad-Struktur: d4 gegen d5, c6 dahinter):
+    Die Bauern a und b rücken gegen a, b, c vor und schaffen eine Schwäche auf c6. Steht der
+    gegnerische c-Bauer schon neben oder vor seinem d-Bauern (Abb. 5.21: c5 neben d5) oder fehlt
+    das feste Paar (Abb. 2.24: d4 gegen d7), gibt es dieses Ziel nicht (Prüfrunde, 24.12.2026).
+    """
+    eigener = next((f for f in bauernfelder(brett, farbe) if chess.square_file(f) == 3), None)
+    vor = None if eigener is None else _vorn(eigener, farbe)
+    if vor is None or brett.piece_at(vor) != chess.Piece(chess.PAWN, not farbe):
+        return False
+    hinter_d = (lambda r: r > chess.square_rank(vor)) if farbe else (lambda r: r < chess.square_rank(vor))
+    return any(
+        chess.square_file(f) == 2 and hinter_d(chess.square_rank(f)) for f in bauernfelder(brett, not farbe)
+    )
 
 
 def strukturen(brett: chess.Board) -> list[tuple[str, chess.Color]]:
@@ -282,8 +304,9 @@ def strukturen(brett: chess.Board) -> list[tuple[str, chess.Color]]:
 
     Reihenfolge: Isolani (ein isolierter Bauer auf d, der Gegner hat keinen d-Bauern), hängende
     Bauern (c und d nebeneinander, keine b- und e-Bauern), Minderheitsangriff (a, b gegen a, b, c
-    bei festem d-Bauernpaar), Doppelbauer (nur, wenn einer ungedeckt ist), Kette ab drei Bauern
-    (nur blockiert und ohne Spannung), Mehrheit (ein Flügel 3 gegen 2).
+    bei festem d-Bauernpaar, der gegnerische c-Bauer hinter seinem d-Bauern), Doppelbauer (nur,
+    wenn einer ungedeckt ist), Kette ab drei Bauern (nur blockiert und ohne Spannung), Mehrheit
+    (ein Flügel 3 gegen 2).
     Warum eine Liste: Passt eine zweite Struktur, darf ihr Plan nicht als falsche Antwort
     erscheinen (Nebenchat, 30.10.2026).
     """
@@ -520,7 +543,10 @@ def aus_zugfolgen(gesehen: set[str], datenordner: Path = DATENORDNER) -> list[di
 
 def baue(ziel: Path = ZIELDATEI) -> dict:
     gesehen: set[str] = set()
-    aufgaben = aus_kapitel_5() + aus_weiteren_kapiteln(gesehen=gesehen) + aus_zugfolgen(gesehen)
+    alle = aus_kapitel_5() + aus_weiteren_kapiteln(gesehen=gesehen) + aus_zugfolgen(gesehen)
+    # Erst am Ende aussortieren: So rückt für eine Stellung ohne Planfrage (Matt, erzwungener
+    # Schlag; struktur_ausschluss.py) keine Nachbarstellung derselben Partie nach.
+    aufgaben = [a for a in alle if not ohne_planfrage(a["id"])]
     daten = {
         "schemaVersion": 1,
         "trainer": "struktur",

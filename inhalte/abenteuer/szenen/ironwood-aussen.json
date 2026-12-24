@@ -89,7 +89,7 @@
     {
       "moebel": "wrLastkahnHeck",
       "feld": [4, 21],
-      "versatz": [11, 0],
+      "versatz": [11, -8],
       "wenn": "lastkahnFrei"
     },
     {

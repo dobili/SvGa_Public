@@ -1547,7 +1547,8 @@
       "moebel": "wr8StegPfaehleKanal",
       "feld": [20, 168],
       "bauteil_ok": true,
-      "versatz": [0, 1]
+      "versatz": [5, 1],
+      "zuschnitt": [5, 0, 0, 0]
     },
     {
       "moebel": "wr8StegPfaehleKanal",

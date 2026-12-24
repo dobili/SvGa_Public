@@ -28445,9 +28445,9 @@
      "id": 319,
      "name": "wr8StegPfaehleKanal",
      "type": "moebel",
-     "x": 320,
+     "x": 325,
      "y": 2689,
-     "width": 32,
+     "width": 27,
      "height": 16,
      "rotation": 0,
      "visible": true,
@@ -28461,6 +28461,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "5,0,0,0"
       }
      ]
     },

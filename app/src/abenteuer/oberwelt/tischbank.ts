@@ -16,19 +16,21 @@ import { moebelschluessel } from "./vordergrund";
 import { moebeltiefe } from "./zeichentiefe";
 
 /**
- * Bankfläche eines Tischs in Kartenpixeln: Rechteck aus dem Katalog, mit Maßstab und Spiegelung um die
- * Bildmitte. Beispiel: Picknicktisch 32 × 32 bei (800, 755), Maßstab 0,8, Bank [0, 21, 32, 8] → 803,2 |
- * 775 | 25,6 × 6,4. Sonderfall: ohne `sitzbank` oder gedreht → null.
+ * Bankfläche eines Tischs in Kartenpixeln: Rechteck aus dem Katalog, mit Maßstab und Spiegelung.
+ * `m.x`, `m.y` und die Größe in `m.angabe` gelten schon für das verkleinerte Bild (moebelform.ts, geformt),
+ * das Rechteck `sitzbank` für das Bild in voller Größe.
+ * Beispiel: Picknicktisch 26 × 26 bei (803, 758), Maßstab 0,8, Bank [0, 21, 32, 8] → 803 | 774,8 |
+ * 25,6 × 6,4. Sonderfall: ohne `sitzbank` oder gedreht → null.
  */
 export function bankflaeche(m: Moebel): Umriss | null {
   const bank = m.angabe.sitzbank;
   if (!bank || (m.form?.drehung ?? 0) !== 0) return null;
   const [x, y, breite, hoehe] = bank;
   const massstab = m.form?.massstab ?? 1;
-  const links = m.form?.spiegeln ? m.angabe.breite - x - breite : x;
+  const links = m.form?.spiegeln ? m.angabe.breite - (x + breite) * massstab : x * massstab;
   return {
-    x: m.x + m.angabe.breite / 2 + (links - m.angabe.breite / 2) * massstab,
-    y: m.y + m.angabe.hoehe / 2 + (y - m.angabe.hoehe / 2) * massstab,
+    x: m.x + links,
+    y: m.y + y * massstab,
     breite: breite * massstab,
     hoehe: hoehe * massstab,
   };

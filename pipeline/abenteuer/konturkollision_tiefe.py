@@ -60,6 +60,7 @@ from pipeline.abenteuer.engstelle import (
     stellplaetze,
 )
 from pipeline.abenteuer.flachtiefe import flach_falsch, ist_flach
+from pipeline.abenteuer.fusspunkte import Stellen
 from pipeline.abenteuer.gelaendertiefe import gelaender_befund
 from pipeline.abenteuer.heldtiefe import (
     BILD_HALB,
@@ -210,6 +211,8 @@ class Heldtiefen:
 
 def _innen(stellen: list, r: tuple) -> list:
     """Die Fußpunkte im Rechteck (x0, y0, x1, y1)."""
+    if isinstance(stellen, Stellen):
+        return stellen.innen(r)
     return [(x, y) for x, y in stellen if r[0] <= x < r[2] and r[1] <= y < r[3]]
 
 
@@ -302,7 +305,7 @@ def pruefe_stueck(
 def pruefe_szene(name: str, szene: dict, moebel: dict, rahmen: dict) -> list[Zbefund]:
     """Alle Befunde einer Szene (je Bild einer)."""
     gesetzt, _ = platziere(szene, moebel)
-    stellen = erreichbare_stellen(szene, moebel)
+    stellen = Stellen(erreichbare_stellen(szene, moebel))
     held = Heldtiefen(gesetzt, moebel)
     an_sperre = an_sperre_darueber(gesperrte_zellen(szene, moebel)[0], stellen)
     vorn = {e.get("id", f"{e['moebel']}@{n}") for n, e in enumerate(szene["objekte"]) if e.get("vorn")}

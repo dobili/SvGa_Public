@@ -6,6 +6,8 @@ Zweige zusammen (gehdauer.py: Pruitt am Grab, ghost-town-aussen.ink, 3.12.2026).
 einen Zweig; jeder Test hält eine Form an einem kleinen Beispiel fest.
 """
 
+import pytest
+
 from pipeline.abenteuer.inkfluss import Fluss, erreichbar, lies
 
 
@@ -137,3 +139,17 @@ def test_innerer_block_am_zweigende() -> None:
     quelle = "=== start ===\n{a:\n    {b:\n        B.\n    }\n- else:\n    Nicht A.\n}\nDanach.\n-> END\n"
     assert not _folgt(quelle, "B.", "Nicht A.")
     assert _folgt(quelle, "B.", "Danach.")
+
+
+def test_derselbe_text_wird_einmal_zerlegt_und_bleibt_fest():
+    """Alle Prüfer teilen sich das Ergebnis (24.12.2026): Keiner darf es für die anderen verändern."""
+    text = "== a ==\nHallo.\n-> b\n== b ==\nTschüss.\n-> END\n"
+    fluss = lies(text)
+    assert lies(text) is fluss
+    assert lies(text + "Mehr.\n") is not fluss
+    with pytest.raises(AttributeError):
+        fluss.zeilen.append(fluss.zeilen[0])
+    with pytest.raises(AttributeError):
+        fluss.nachfolger[0].add(5)
+    with pytest.raises(TypeError):
+        fluss.nachfolger[0] = set()

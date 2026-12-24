@@ -25,8 +25,8 @@ Aufruf: ``python -m pipeline.abenteuer.durchlass [--hinweise] [SZENE …]`` druc
 
 import json
 import sys
-from collections import deque
 
+from pipeline.abenteuer.bitreihen import spalten
 from pipeline.abenteuer.engstelle import (
     HELD,
     NACHBARN,
@@ -66,21 +66,15 @@ def bereiche(gitter: Laufgitter) -> list[set[Feld]]:
 
     Beispiel: zwei Räume, die nur eine Lücke von 12 px verbindet → mit Körper 4 zwei Bereiche.
     """
-    gesehen: set[Feld] = set()
+    offen = list(gitter.freireihen)
     alle = []
     for y in range(gitter.hoehe):
-        for x in range(gitter.breite):
-            if not gitter.frei[y * gitter.breite + x] or (x, y) in gesehen:
-                continue
-            bereich = {(x, y)}
-            offen = deque([(x, y)])
-            while offen:
-                for n in gitter.nachbarn(*offen.popleft()):
-                    if n not in bereich:
-                        bereich.add(n)
-                        offen.append(n)
-            gesehen |= bereich
-            alle.append(bereich)
+        while offen[y]:
+            start = [0] * gitter.hoehe
+            start[y] = offen[y] & -offen[y]  # die linke freie Lage, die noch zu keinem Bereich gehört
+            bereich = gitter.flute(start)
+            offen = [o & ~b for o, b in zip(offen, bereich, strict=True)]
+            alle.append({(x, j) for j, reihe in enumerate(bereich) for x in spalten(reihe)})
     return alle
 
 

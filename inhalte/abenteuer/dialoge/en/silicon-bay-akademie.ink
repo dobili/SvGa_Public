@@ -235,7 +235,7 @@ I've never looked at my class's game reports that closely. #sprecher:lin #stimmu
 -> END
 
 === lin_alltag ===
-{~I looked at my class's game reports again. I'm sleeping badly.|Come back when you want to try a new opening.|The screens help. I think.} #sprecher:lin #stimmung:nachdenklich
+{~{abschiedGesehen:My class plays in the basement by the harbor now. I'm only here for rematches.|I looked at my class's game reports again. I'm sleeping badly.}|Come back when you want to try a new opening.|{abschiedGesehen:A wooden board is enough. It took me a long time to notice.|The screens help. I think.}} #sprecher:lin #stimmung:nachdenklich
 + {nadelSiliconBay < 3} [“A rematch for a better pin?”]
     ~ revancheSiliconBay = true
     Gladly. No theory this time. #sprecher:lin #stimmung:laechelt

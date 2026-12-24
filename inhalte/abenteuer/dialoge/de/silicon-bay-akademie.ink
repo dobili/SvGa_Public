@@ -236,7 +236,7 @@ Ich habe die Spielberichte meiner Klasse nie so genau angesehen. #sprecher:lin #
 -> END
 
 === lin_alltag ===
-{~Ich habe die Spielberichte meiner Klasse noch einmal angesehen. Ich schlafe schlecht.|Komm wieder, wenn du eine neue Eröffnung probieren willst.|Die Bildschirme helfen. Glaube ich.} #sprecher:lin #stimmung:nachdenklich
+{~{abschiedGesehen:Meine Klasse spielt jetzt im Keller am Hafen. Hier bin ich nur noch für Revanchen.|Ich habe die Spielberichte meiner Klasse noch einmal angesehen. Ich schlafe schlecht.}|Komm wieder, wenn du eine neue Eröffnung probieren willst.|{abschiedGesehen:Ein Holzbrett reicht. Ich habe lange gebraucht, um das zu merken.|Die Bildschirme helfen. Glaube ich.}} #sprecher:lin #stimmung:nachdenklich
 + {nadelSiliconBay < 3} [„Revanche um eine bessere Nadel?“]
     ~ revancheSiliconBay = true
     Gern. Diesmal ohne Theorie. #sprecher:lin #stimmung:laechelt

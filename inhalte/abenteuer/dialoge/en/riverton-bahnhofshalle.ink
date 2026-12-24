@@ -338,7 +338,7 @@ You're so quiet. Something wrong? #sprecher:juno #stimmung:nachdenklich
 
 === zeitungsstand ===
 Newspapers from three states, a rack of lemonade, and right at the top a shelf of pocket chess sets. #sprecher:erzaehler
-The local paper's headline reads: “Perfect Move Takes Over Park Club”. The chess column has gotten smaller. #sprecher:erzaehler
+{abschiedGesehen:The local paper's headline reads: “Perfect Move Loses the Championship”. The chess column has gotten bigger again.|The local paper's headline reads: “Perfect Move Takes Over Park Club”. The chess column has gotten smaller.} #sprecher:erzaehler
 -> END
 
 === fund_zeitungsausschnitt ===

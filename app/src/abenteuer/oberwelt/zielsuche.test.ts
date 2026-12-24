@@ -216,9 +216,10 @@ describe("lueckenziel", () => {
       karte: "wegGhostCapital.leuchtturm",
       objekt: "abe",
     });
-    expect(lueckenziel({ ...variablen, abeGetroffen: true }, vor)?.angabe).toEqual({
-      karte: "capitalArena.aussen",
-    });
+    expect(lueckenziel(variablen, vor)?.luecke).toBe("tagebuch.wasJetzt.capitalArenaLeuchtturm");
+    const danach = lueckenziel({ ...variablen, abeGetroffen: true }, vor);
+    expect(danach?.angabe).toEqual({ karte: "capitalArena.aussen" });
+    expect(danach?.luecke).toBe("tagebuch.wasJetzt.capitalArena");
   });
 });
 

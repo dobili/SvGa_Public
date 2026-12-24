@@ -19,7 +19,7 @@ import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { erfuellt } from "../regeln/bedingung";
 import { verfolgteLaufendeQuest } from "../regeln/verfolgung";
 import { TAGESGEGNER, gegnerDesTages, tagDesGeraets } from "../regeln/tageskalender";
-import { HAUPTLUECKEN, wasJetzt } from "./wasjetzt";
+import { HAUPTLUECKEN, LUECKE_LEUCHTTURM, wasJetzt } from "./wasjetzt";
 
 /** Kantenlänge einer Kachel der Tiled-Karten in Pixeln. */
 const KACHEL = 16;
@@ -57,20 +57,9 @@ const LUECKENZIELE: Readonly<Record<string, Zielangabe>> = {
   "tagebuch.wasJetzt.juno": { karte: "mapleFalls.aussen", objekt: "juno" },
   "tagebuch.wasJetzt.club": { karte: "mapleFalls.clubraum", objekt: "coachDelgado" },
   ...Object.fromEntries(HAUPTLUECKEN.map((l) => [l.text, l.ziel])),
-};
-
-/**
- * Umwege in einer Lücke wie `umwege` im Questschritt: Der Weg vom Leuchtturm zur Capital Arena
- * öffnet erst nach dem Gespräch mit Abe (orte.json weiterCapital, `wenn: abeGetroffen`). Spieler-
- * Durchlauf Akt 4 (8.12.2026): Der Pfeil zeigte auf die Arena, der Läufer pendelte am gesperrten
- * Übergang; jetzt zeigt er zuerst auf Abe.
- */
-const LUECKENUMWEGE: Readonly<
-  Record<string, readonly { readonly wenn: string; readonly ziel: Zielangabe }[]>
-> = {
-  "tagebuch.wasJetzt.capitalArena": [
-    { wenn: "nicht abeGetroffen", ziel: { karte: "wegGhostCapital.leuchtturm", objekt: "abe" } },
-  ],
+  // Der Weg zur Arena öffnet erst nach dem Gespräch mit Abe (orte.json weiterCapital). Spieler-
+  // Durchlauf Akt 4 (8.12.2026): Der Pfeil zeigte auf die Arena, der Läufer pendelte am Übergang.
+  [LUECKE_LEUCHTTURM]: { karte: "wegGhostCapital.leuchtturm", objekt: "abe" },
 };
 
 /** Figur nach Kennung („mapleFalls.sam“) als Zielangabe: Objektname „sam“ im Ort. */
@@ -181,10 +170,7 @@ export function lueckenziel(
   quests: Parameters<typeof wasJetzt>[1] = [],
 ): { readonly luecke: string; readonly angabe: Zielangabe } | null {
   const luecke = wasJetzt(variablen, quests);
-  const umweg = luecke
-    ? (LUECKENUMWEGE[luecke] ?? []).find((u) => erfuellt(u.wenn, variablen))
-    : undefined;
-  const angabe = umweg?.ziel ?? (luecke ? LUECKENZIELE[luecke] : undefined);
+  const angabe = luecke ? LUECKENZIELE[luecke] : undefined;
   return luecke && angabe ? { luecke, angabe } : null;
 }
 

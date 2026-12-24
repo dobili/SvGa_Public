@@ -147,8 +147,11 @@ Drei Minuten, um einen Burrito. #sprecher:dash #stimmung:lacht
 Ich bin Dash. Ich rede dabei. #sprecher:dash #stimmung:lacht
 Stört dich das? Mich nicht. #sprecher:dash #stimmung:lacht
 * [„Mich auch nicht.“]
-- Im Park redet man. Und das hier ist ein Park. #sprecher:ambrose #stimmung:froh
-Wenn auch einer aus Glas, in dem keiner mit dem Nachbarn spricht. #sprecher:ambrose #stimmung:froh
+// Nach dem Abschied und im Tiefpunkt ist Ambrose nicht da (Fund 24.12.2026: Dash erst nach dem Abspann getroffen).
+- {(not abschiedGesehen and not ambroseSchweigt()):
+    Im Park redet man. Und das hier ist ein Park. #sprecher:ambrose #stimmung:froh
+    Wenn auch einer aus Glas, in dem keiner mit dem Nachbarn spricht. #sprecher:ambrose #stimmung:froh
+}
 -> dash_angebot
 
 === dash_angebot ===
@@ -202,9 +205,14 @@ Mitten in der Partie hast du gezogen und dann lange aufs Brett gesehen, als hät
 Da ist doch nichts. Oder? #sprecher:dash #stimmung:ueberrascht
 Seine Uhr lief. Er hat vierzig Sekunden lang etwas gesucht, das es nicht gab. #sprecher:erzaehler
 Nach der Partie lacht er, laut und ohne Groll. #sprecher:erzaehler #gehe:victor>held>nebenbei
+{abschiedGesehen or ambroseSchweigt(): -> dash_karte}
 Das war nicht fein. #sprecher:ambrose #stimmung:nachdenklich
 * [„Du hast gesagt, im Park redet man.“]
 - Ich habe nicht gesagt, dass es fein ist. #sprecher:ambrose #stimmung:laechelt
+-> dash_karte
+
+// Die Karte aus Rosies Kasse, mit oder ohne Ambroses Satz davor.
+=== dash_karte ===
 Dash kauft dir den Burrito selbst. Rosie kommt aus ihrem Wagen herüber und reicht dir eine Karte, ein Gesicht mit gerunzelter Stirn. #sprecher:erzaehler
 Die lag in der Kasse, seit ich den Wagen gekauft hab. Von einem alten Mann in Riverton. #sprecher:rosie #stimmung:laechelt
 Er hat gesagt, gib sie einem, der sie verdient. Ich hab beschlossen: Die kriegt, wer Dash zum Schweigen bringt. #sprecher:rosie #stimmung:lacht

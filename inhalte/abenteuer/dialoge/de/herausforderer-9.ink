@@ -138,7 +138,7 @@ Ich habe einen schönen Zug gefunden. Möchtest du ihn sehen? #sprecher:botOmaIl
 - einschaetzungGrob == "leichter":
     Sie sucht den schönen Zug und übersieht dabei den einfachen. Bleib schlicht. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
-    Sechzig Jahre am Brett, so lange wie meine Briefe übers Land. Sie träumt, aber ihre Träume sind gefährlich. #sprecher:ambrose #stimmung:nachdenklich
+    Sechzig Jahre am Brett, fünfmal so lange wie meine Briefe übers Land. Sie träumt, aber ihre Träume sind gefährlich. #sprecher:ambrose #stimmung:nachdenklich
 - else:
     Sie findet Züge, die ich in einem ganzen Leben nicht gefunden habe. Schau gut hin, das lohnt sich auch als Verlierer. #sprecher:ambrose #stimmung:nachdenklich
 }

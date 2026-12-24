@@ -199,7 +199,7 @@ Du bist unterwegs nach Hause, irgendwann. Nimm sie mit, dann leuchtet sie noch e
 -> END
 
 === zurueck_ghost ===
-Der Weg führt zurück nach Süden, nach Ghost Town. #sprecher:erzaehler
+Der Weg führt zurück nach Westen, nach Ghost Town. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Sperre S12 am Seeufer (Runde 6)

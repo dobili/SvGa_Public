@@ -198,7 +198,7 @@ You're on your way home, sooner or later. Take it along, then it lights one more
 -> END
 
 === zurueck_ghost ===
-The path leads back south, to Ghost Town. #sprecher:erzaehler
+The path leads back west, to Ghost Town. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Sperre S12 am Seeufer (Runde 6)

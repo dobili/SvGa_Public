@@ -203,7 +203,7 @@ The road leads back across the prairie, toward the geysers and the mountains. #s
 -> END
 
 === weg_pinewood ===
-A hiking trail leads north into the woods. A sign: “Long-Distance Trail – Pinewood Camp”. #sprecher:erzaehler
+A hiking trail leads west into the woods. A sign: “Long-Distance Trail – Pinewood Camp”. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Viehgatter (Sperre S13, Q4)

@@ -18,6 +18,9 @@ Regeln je Übergang (Art ``uebergang`` in ``orte.json``) jeder Karte in jeder Fa
   Auslöser ein Boot, Steg, eine Brücke oder Gangway stehen, nicht nur ein Gebäude.
 - ``fahrzeug``: Auf einem Fahrzeug (Szene mit ``ufer: rumpf``) gibt es keinen Übergang zum Betreten:
   Die Reise läuft über eine Figur (Kapitän) oder einen Auslöser zum Ansehen, dessen Dialog reist.
+- ``richtung``: Nennt die Erzählzeile eines Randübergangs eine Himmelsrichtung („Die Straße führt nach
+  Osten zum See“), liegt der Übergang auf dieser Seite der Außenkarte (Norden oben). Befund 24.12.2026: In
+  Crossroads und Ghost Town sagte der Text Norden, der Ausgang lag links oder rechts.
 Innenräume (Art ``innen``) gehen am unteren Rand durch die Tür in der Südwand hinaus; ihr Rand gilt
 als Tür, wenn das Feld unter dem Auslöser außerhalb der Karte liegt oder Wand ist.
 Ausnahmen stehen mit Grund in ``GEPRUEFT`` (Schlüssel „szene:auslöser“).
@@ -75,9 +78,17 @@ VERKEHRSNAME = re.compile(r"bahnsteig|stationsschild", re.I)
 # Was an einer Haltestelle, einem Bahnsteig oder Kai erkennbar sagt „hier fährt etwas ab“.
 REISEZEICHEN = re.compile(r"fahrplan|haltestell|wartehaus|gangway|fahrkart|abfahrt|anleger", re.I)
 
+# Himmelsrichtung im Text → Richtung vom Rand zur Kartenmitte (einwaerts) an diesem Rand.
+RANDSEITE = {"Norden": (0, 1), "Süden": (0, -1), "Westen": (1, 0), "Osten": (-1, 0)}
+RICHTUNG = re.compile(r"\bnach (Norden|Süden|Westen|Osten)\b")
+ERZAEHLT = "#sprecher:erzaehler"
+
 # „szene:auslöser“ → Grund.
 _SCHLEUSENSTEG = "Fußsteg über die Schleuse: man geht den sichtbaren Steg entlang, kein Verkehrsmittel"
+_HIGHWAY = "Der Highway biegt nach dem Diner nach Norden ab; gemeint ist die ganze Strecke zu den Bergen"
 GEPRUEFT: dict[str, str] = {
+    "desert-springs-aussen:highway": _HIGHWAY,
+    "desert-springs-aussen-meisterschaft:highway": _HIGHWAY,
     "lockport-aussen:steg": _SCHLEUSENSTEG,
     "lockport-aussen:stegSued": _SCHLEUSENSTEG,
     "silicon-bay-hafen:inselfaehre": (
@@ -243,6 +254,31 @@ def pruefe_feld(
     return "ohne_ziel", "kein sichtbares Ziel (Tür, Tor, Treppe, Gangway …) auf dem Feld oder daneben"
 
 
+def erzaehlzeilen(dialog: str | None) -> list[str]:
+    """Zeilen des Erzählers im Knoten „datei.knoten“. Beispiel: „crossroads-aussen.weg_pinewood“ → eine."""
+    datei, _, knoten = (dialog or "").partition(".")
+    pfad = INHALTE / "dialoge" / "de" / f"{datei}.ink"
+    if not knoten or not pfad.exists():
+        return []
+    teile = re.split(rf"^===\s*{re.escape(knoten)}\s*===\s*$", pfad.read_text(encoding="utf-8"), flags=re.M)
+    zeilen = re.split(r"^===", teile[1], flags=re.M)[0].splitlines() if len(teile) > 1 else []
+    return [z for z in zeilen if ERZAEHLT in z and not z.strip().startswith("//")]
+
+
+def falsche_richtung(zeilen: list[str], feld: Feld, breite: int, hoehe: int) -> str | None:
+    """Himmelsrichtung in den Erzählzeilen eines Randübergangs, die nicht zu seiner Seite passt, sonst None.
+
+    Beispiel: „Die Straße führt nach Norden zum See.“ am rechten Rand → "Norden". Sonderfall: Übergang im
+    Inneren der Karte → None. Reden der Figuren zählen nicht (sie können einen anderen Weg meinen).
+    """
+    x, y = feld
+    if min(x, y, breite - 1 - x, hoehe - 1 - y) > RANDABSTAND:
+        return None
+    seite = einwaerts(feld, breite, hoehe)
+    genannt = [r for z in zeilen for r in RICHTUNG.findall(z)]
+    return next((r for r in genannt if RANDSEITE[r] != seite), None)
+
+
 def pruefe_szene(name: str, szene: dict, katalog: dict, namen: dict[str, dict], szenen: dict) -> list[Befund]:
     """Befunde einer Szene; je Auslöser über mehrere Felder genügt ein erkennbares Feld."""
     zeilen = szene.get("raster", [])
@@ -255,6 +291,11 @@ def pruefe_szene(name: str, szene: dict, katalog: dict, namen: dict[str, dict], 
             gruppen.setdefault(a["name"], []).append((a["feld"][0], a["feld"][1]))
     befunde = []
     for ausloeser, felder in sorted(gruppen.items()):
+        innen = szene.get("art") == "innen"  # dort meint die Richtung den Blick aus dem Fenster
+        erzaehlt = [] if innen else erzaehlzeilen(namen[ausloeser].get("dialog"))
+        if richtung := falsche_richtung(erzaehlt, felder[0], max(map(len, zeilen)), len(zeilen)):
+            grund = f"der Text sagt „nach {richtung}“, der Übergang liegt an einem anderen Rand"
+            befunde.append(Befund(name, ausloeser, felder[0], "richtung", grund))
         ergebnisse = [pruefe_feld(szene, zeilen, f, bilder, namen[ausloeser], szenen) for f in felder]
         if any(e is None for e in ergebnisse):
             continue

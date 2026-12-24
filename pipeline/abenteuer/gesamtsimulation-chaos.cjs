@@ -10,12 +10,11 @@
 //
 // Der Chaos-Spieler: fasst zufällige Dinge an, geht zufällige Wege (auch zurück in frühere Akte),
 // reist mit der Monatskarte, bricht Dialoge nach einer zufälligen Zeile ab (Taste Zurück: Variablen
-// bleiben und die Folgen laufen, wie Dialog.tsx; oder Neuladen: die Folgen sind weg, was sofort
-// wirkt, bleibt, und die Ink-Variablen gelten so, wie sie beim zuletzt gemeldeten Knoten waren,
-// wie useDialogende.ts, sichereVariablen, und dialogwirkungen.ts), verliert oder bricht
+// bleiben und die Folgen laufen, wie Dialog.tsx; oder Neuladen: Es gilt der Stand vor dem Gespräch, und
+// es beginnt von vorn, wie kern.ts und nachergebnis.ts seit dem 24.12.2026), verliert oder bricht
 // Partien ab, fällt durch Runden und kauft je Art nichts, alles oder Zufälliges zu echten Preisen.
-// Der Spielstand der App (regeln/spielstand.ts, abenteuerstandAus) behält beim Laden alles außer dem
-// offenen Dialog, offenen Läden und den Merkern nach dem Dialog; mehr verwirft auch die Simulation
+// Der Spielstand der App (regeln/spielstand.ts, abenteuerstandAus) behält beim Laden alles außer
+// offenen Läden und den Merkern nach dem Dialog; mehr verwirft auch die Simulation
 // nicht. Ein Neuladen zwischen zwei Aktionen ändert deshalb nichts und wird nicht eigens gespielt.
 // Echte Preise (st.echt) gelten in allen Teilen; jeder weitere Straßensieg bringt 2 Münzen.
 //

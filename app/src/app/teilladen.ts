@@ -9,7 +9,7 @@
  * es und bietet „Neu laden“ (app/Bildschirmgrenze.tsx).
  * Von selbst lädt hier nichts die Seite neu: Es könnte eine Eingabe verloren gehen.
  * Rolle im Gesamtbild: jeder dynamische Import der App läuft hier durch (nachladen.tsx, i18n,
- * Varianten …; teilladen.quelltext.test.ts wacht darüber). Abhängigkeiten: keine.
+ * Varianten …; teilladen.test.ts wacht darüber). Abhängigkeiten: keine.
  * Beispiel: `ladeTeil(() => import("../ui/bildschirme/Druckansicht"))`.
  */
 

@@ -55,6 +55,18 @@ describe("Aufgabenrunden", () => {
     expect(motivanzahl({ ...block, themen: [] }, 2)).toBe(0);
   });
 
+  it("deckelt die Motive des Budgets mit `hoechstens` (Dex in Cedar Creek: fünf statt sieben)", () => {
+    const cedarCreek = { minuten: 15, buchuebungenDesClubs: 3, bloecke: 2 };
+    const dex = { buchuebungen: ["ueb:a", "ueb:b"], themen: ["matt1"], anzahl: null };
+    // 900 − 360 = 540 s; Schwierigkeit 1: 50 s → 10, je Block 5; gedeckelt 3.
+    expect(motivanzahl({ ...dex, ...cedarCreek }, 1)).toBe(5);
+    expect(motivanzahl({ ...dex, ...cedarCreek, hoechstens: 3 }, 1)).toBe(3);
+    // Starke Spieler bekommen nicht mehr als bisher: Schwierigkeit 4 → 4 Motive, je Block 2.
+    expect(motivanzahl({ ...dex, ...cedarCreek, hoechstens: 3 }, 4)).toBe(2);
+    // Eine feste Zahl geht vor der Obergrenze.
+    expect(motivanzahl({ ...dex, ...cedarCreek, anzahl: 6, hoechstens: 3 }, 1)).toBe(6);
+  });
+
   it("macht den zweiten Versuch eine Stufe leichter, nie unter 1", () => {
     expect(schwierigkeitDesVersuchs(3, 1)).toBe(3);
     expect(schwierigkeitDesVersuchs(3, 2)).toBe(2);

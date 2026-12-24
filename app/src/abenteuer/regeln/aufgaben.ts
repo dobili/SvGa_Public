@@ -53,6 +53,11 @@ export interface Rundenvorgabe {
   readonly themen: readonly string[];
   /** Feste Zahl der Motivaufgaben, sonst null (dann aus dem Zeitbudget). */
   readonly anzahl: number | null;
+  /**
+   * Obergrenze der Motivaufgaben, wenn das Zeitbudget rechnet; fehlt sie, gibt es keine
+   * (runden.json `hoechstens`, Dex in Cedar Creek: 3 statt 5 bei Schwierigkeit 1).
+   */
+  readonly hoechstens?: number | null;
   /** Zeitbudget des Clubs in Minuten, Zahl aller Buchübungen des Clubs, Zahl der Reihenblöcke. */
   readonly minuten: number;
   readonly buchuebungenDesClubs: number;
@@ -61,7 +66,9 @@ export interface Rundenvorgabe {
 
 /**
  * Zahl der Motivaufgaben einer Runde (R30): fest, wenn `anzahl` steht; sonst der Anteil dieses
- * Blocks am Zeitbudget nach Abzug der Buchübungen, abgerundet, wenigstens eine.
+ * Blocks am Zeitbudget nach Abzug der Buchübungen, abgerundet, wenigstens eine, und nie mehr als `hoechstens`.
+ * Beispiel: Cedar Creek, 15 Minuten, Schwierigkeit 1, zwei Blöcke → 5 Motive; mit `hoechstens: 3`
+ * sind es 3 (mit den zwei Buchübungen fünf Aufgaben statt sieben). Schwierigkeit 4 → 2, bleibt 2.
  */
 export function motivanzahl(vorgabe: Rundenvorgabe, schwierigkeit: number): number {
   if (vorgabe.anzahl !== null) return vorgabe.anzahl;
@@ -69,7 +76,8 @@ export function motivanzahl(vorgabe: Rundenvorgabe, schwierigkeit: number): numb
   const buch = Math.min(vorgabe.buchuebungenDesClubs, HOECHSTENS_BUCHUEBUNGEN);
   const rest = vorgabe.minuten * SEKUNDEN_JE_MINUTE - buch * SEKUNDEN_JE_BUCHUEBUNG;
   const gesamt = Math.floor(Math.max(0, rest) / sekundenJeAufgabe(schwierigkeit));
-  return Math.max(MINDESTENS_MOTIVE, Math.floor(gesamt / Math.max(1, vorgabe.bloecke)));
+  const jeBlock = Math.max(MINDESTENS_MOTIVE, Math.floor(gesamt / Math.max(1, vorgabe.bloecke)));
+  return Math.min(jeBlock, vorgabe.hoechstens ?? jeBlock);
 }
 
 /** Schwierigkeit des nächsten Versuchs (R31): ab dem zweiten eine Stufe leichter, mindestens 1. */

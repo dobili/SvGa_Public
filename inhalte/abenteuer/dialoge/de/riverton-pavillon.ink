@@ -228,11 +228,7 @@ Wer hätte das gedacht. #sprecher:slick #stimmung:laechelt
 
 === slick_alltag ===
 // Kapitel 22: Montag im Pavillon (Stille S33: nur der Konzernton, wo vorher die Uhren klopften).
-{slickAbschiedGesehen:
-    Slick spielt unten auf der Treppe unter der alten Steinbrücke Blitz gegen Tamsin. #sprecher:erzaehler
-    Die Treppe gehört der Stadt. Die kann keiner verpachten. #sprecher:slick #stimmung:laechelt
-    -> slick_alltag_wahl
-}
+// Nach dem Abschied sitzt Slick draußen am Brunnen (tagesablaeufe.json, 24.12.2026): dort gilt slick_unterwegs.
 // Den Montag gibt es einmal; danach sitzt Slick auf der Treppe (Lektorat mittel-1, 19.11.2026: nach
 // einer verlorenen Revanche spielte er den Montag noch einmal).
 {rivertonMontagGesehen:

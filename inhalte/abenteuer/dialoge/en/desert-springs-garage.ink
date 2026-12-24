@@ -512,7 +512,7 @@ My puzzles attack the king. Slowly, honey, like a letter. #sprecher:dot #stimmun
 === dot_okoro ===
 ~ dotOkoroErzaehlt = true
 You like old things, don't you? Your board looks like it has stories. #sprecher:dot #stimmung:laechelt
-Mr. Okoro at the antiquarian bookshop has an old bridge builder's stuff in his basement. #sprecher:dot #stimmung:nachdenklich
+Mr. Okoro at the used bookstore has an old bridge builder's stuff in his basement. #sprecher:dot #stimmung:nachdenklich
 // Plausibilität Nebenquests (11.12.2026): Dot weiß nur, was Okoro erzählt hat; die Briefe sind erst bei ihm eine Überraschung.
 Crates from the railroad, he says, never opened. Ask him. #sprecher:dot #stimmung:laechelt
 {not abschiedGesehen:

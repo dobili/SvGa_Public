@@ -177,7 +177,19 @@ export function Dialog({
     for (const knoten of neu) beiKnoten(knoten, variablen);
   };
 
-  const weiter = () => {
+  /** Ein Fehler in der Geschichte beendet das Gespräch; das Erreichte wird gesichert, nicht verworfen. */
+  const oderEnde = (schritt: () => void) => {
+    try {
+      schritt();
+    } catch (fehler) {
+      console.error("Gespräch abgebrochen:", knoten, fehler);
+      tonregie.dialogBeendet();
+      beiEnde(geschichte.variablen());
+    }
+  };
+
+  const weiter = () => oderEnde(naechste);
+  const naechste = () => {
     meldeKnoten();
     const naechster = geschichte.weiter();
     meldeKnoten();
@@ -195,10 +207,11 @@ export function Dialog({
     }
   };
 
-  const waehle = (index: number) => {
-    geschichte.waehle(index);
-    weiter();
-  };
+  const waehle = (index: number) =>
+    oderEnde(() => {
+      geschichte.waehle(index);
+      naechste();
+    });
 
   useZurueckSchliesst(true, () => {
     tonregie.dialogBeendet();

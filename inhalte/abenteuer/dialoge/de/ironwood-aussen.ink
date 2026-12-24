@@ -201,7 +201,8 @@ Zu Fuß, am Kanal entlang, dauert es länger. #sprecher:erzaehler
 ~ abfahrtSiliconGesehen = true
 {not dezemberGesehen: -> dezember_treppe ->}
 Du stehst an der Haltestelle an der Schnellstraße. Der Schnee liegt fest. #sprecher:erzaehler #musik:mama.schnee #szenenbild:aus #geraeusch:schnee_schritte
-Den Bus nach Silicon Bay hört man schon auf der Schnellstraße. #sprecher:erzaehler #gehe:mamaBus>held #fahrzeug:fernbus>ankunft
+// Prüfrunde 24.12.2026: Der Bus kommt erst zum Einsteigen; vorher verdeckte er den ganzen Abschied.
+Den Bus nach Silicon Bay hört man schon auf der Schnellstraße. #sprecher:erzaehler #gehe:mamaBus>held
 Ich hab Nachtschicht. Die ganze Woche. #sprecher:mutter #stimmung:nachdenklich
 Sonst käme ich mit. Juno, du passt auf. #sprecher:mutter #stimmung:nachdenklich
 Ich passe immer auf. #sprecher:juno #stimmung:laechelt
@@ -217,6 +218,7 @@ Damit du nicht vergisst, wie man verliert. Spiel mit Ambrose. #sprecher:juno #st
 Oder mit mir, wenn ich anrufe. #sprecher:juno #stimmung:froh
 Ein Brett für die Tasche. Meines ist schwerer, und gesprächiger. #sprecher:ambrose #stimmung:laechelt
 Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmung:froh
+Der Bus ist da. Mama macht euch Platz. #sprecher:erzaehler #fahrzeug:fernbus>ankunft #gehe:mamaBus>18,28
 -> bus_silicon_bay_einsteigen
 
 // Spätere Fahrten (22.12.2026): Schnee und Mamas Winken gehören zur ersten Abfahrt im Januar.
@@ -236,7 +238,7 @@ Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmu
 
 === bus_silicon_bay_einsteigen ===
 * [Einsteigen]
-    Juno und du steigt ein, Mama winkt. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
+    Juno und du steigt ein, Mama winkt. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno #schwenk:mamaBus
     Der Bus fährt los, die Schnellstraße entlang nach Süden. Der Schnee bleibt hinter euch zurück. #sprecher:erzaehler #szenenbild:fernbusWinter
     An der Küste gibt es nur noch Sand und Palmen. Der Bus hält an einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusKueste
     // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.

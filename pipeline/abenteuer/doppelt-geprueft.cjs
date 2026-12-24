@@ -33,31 +33,39 @@ const OFFEN = {
 };
 
 /**
- * Personen, die in zwei weit entfernten Orten zugleich stehen (nur wer dazwischen reist, trifft sie
- * doppelt): gemeldet am 22.12.2026, darf nur kürzer werden. Im selben Ort zählt jeder Fund neu.
+ * Personen, die mit Absicht an zwei fernen Orten stehen bleiben (Entscheidung 24.12.2026): An beiden
+ * Plätzen hängt etwas, das sonst wegfiele.
+ */
+const BEWUSST_FERN = {
+  dex: "Gehört im Camp zur Tandemrunde und spielt in der Bibliothek von Cedar Creek; beides bleibt offen.",
+  mae: "Gehört im Camp zur Tandemrunde und spielt in der Bibliothek von Cedar Creek; beides bleibt offen.",
+  sam: "Gehört im Camp zur Tandemrunde und stellt im Club von Maple Falls seine Aufgaben.",
+  ruben: "Fährt auf dem Wasser hin und her: An jedem Anleger braucht die Überfahrt ihren Fährmann.",
+  rosie: "Verkauft Karten aus ihrem Lastwagen, in Silicon Bay und in Crossroads; beide Läden bleiben offen.",
+};
+
+/**
+ * Personen, die für die Dauer ihres Gastauftritts an zwei fernen Orten stehen (nur wer dazwischen
+ * reist, trifft sie doppelt): gemeldet am 22.12.2026, darf nur kürzer werden. Seit 24.12.2026 enden die
+ * Gastplätze mit ihrer Geschichte (Crossroads nach dem Kaffeehaus, die Halle nach dem Abschied); der
+ * Heimatplatz mit Clubkampf und Revanche bleibt immer. Im selben Ort zählt jeder Fund neu.
  */
 const OFFEN_FERN = new Set([
   "big-joe",
   "boateng",
   "coach-delgado",
-  "dex",
   "dot",
   "graham-hale",
   "juno",
   "lin",
   "lou",
-  "mae",
   "mira",
   "mutter",
   "nova",
   "odile",
   "okafor",
   "remy",
-  "rosie",
-  "ruben",
-  "sam",
   "slick",
-  "tamsin",
   "theo",
   "tomas",
   "victor",
@@ -80,9 +88,9 @@ function bekannt(schluessel) {
   if (GEPRUEFT[schluessel] || OFFEN[schluessel])
     return GEPRUEFT[schluessel] || OFFEN[schluessel];
   const person = schluessel.split("|")[1];
-  return nurFern(schluessel) && OFFEN_FERN.has(person)
-    ? "in zwei Orten zugleich, gemeldet"
-    : undefined;
+  if (!nurFern(schluessel)) return undefined;
+  if (BEWUSST_FERN[person]) return BEWUSST_FERN[person];
+  return OFFEN_FERN.has(person) ? "in zwei Orten zugleich, gemeldet" : undefined;
 }
 
-module.exports = { GETRENNT, GEPRUEFT, OFFEN, OFFEN_FERN, nurFern, bekannt };
+module.exports = { GETRENNT, GEPRUEFT, OFFEN, BEWUSST_FERN, OFFEN_FERN, nurFern, bekannt };

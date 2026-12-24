@@ -214,6 +214,11 @@ GEPRUEFT: dict[str, str] = {
         "In Akt 1 bleibt sie; danach geht sie nach der Übergabe sichtbar durch den nächsten Übergang "
         "hinaus (regeln/auftritt.ts), weiter zum Seeufer"
     ),
+    "unter_den_fuessen_figur:wandererSeitenZurueck:weg-ghost-capital.wanderer_seiten"
+    "@wegGhostCapital.seeufer": (
+        "Erst mit dem dreizehnten Blatt geht er, und sein letzter Satz sagt wohin (Vorplatz der Arena); "
+        "die Karte stellt sich erst nach dem Gespräch neu auf, er geht sichtbar hinaus"
+    ),
 }
 
 # Szenenbild und Knoten → Grund (Schlüssel ohne „bild_nach_ansprechen:“).

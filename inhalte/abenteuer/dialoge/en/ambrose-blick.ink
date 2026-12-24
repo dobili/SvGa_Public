@@ -796,7 +796,7 @@ And over there, towers of red rock, and nobody has ever moved them. The biggest 
     Each one stands in the other's way. But they've stood for ages and don't complain. #sprecher:ambrose #stimmung:lacht
 * [Can you ride? #gedanke]
     Passably. The horse and I rarely agreed on which of us was leading. #sprecher:ambrose #stimmung:lacht
-* [Do you think hawks live here? #gedanke]
+* [Do you think falcons live here? #gedanke]
     Certainly. From up there they see the whole board at once. I envy them that more than their wings. #sprecher:ambrose #stimmung:nachdenklich
 - -> END
 

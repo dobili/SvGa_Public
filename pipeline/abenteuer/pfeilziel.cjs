@@ -19,6 +19,9 @@
 // Dazu die Lücken zwischen zwei Hauptquests („Was jetzt?“, pfeilluecke.cjs, 23.12.2026): Die Haltestelle
 // des Pfeils und jede, die man damit verwechseln kann, fahren zum Ziel.
 //
+// Und mit Uhr (SIM_STUNDE): Bringt ein Dialog die Nacht, ist die Zielfigur des Schritts wach
+// (pfeilnacht.cjs, 24.12.2026).
+//
 // Aufruf aus dem Hauptordner: node pipeline/abenteuer/pfeilziel.cjs [--startwert 1] [--sekunden 600]
 // [--zeige] (--zeige: je Fund die ersten Zeilen des Gesprächs).
 // Ausgabe: je Fund Quest, Schritt, Ziel und Dialogknoten; zuletzt „N Funde“. Rückgabewert 1 bei
@@ -30,6 +33,7 @@ const { ladeWelt, neuerStand } = require("./gesamtsimulation-regeln.cjs");
 const { erkunde } = require("./gesamtsimulation.cjs");
 const { dialog } = require("./gesamtsimulation-dialoge.cjs");
 const { erfuellt } = require("./bedingung.cjs");
+const { AUSNAHMEN: NACHTAUSNAHMEN, schlaeft } = require("./pfeilnacht.cjs");
 const { inLuecke, liesLuecken, pruefeLuecken } = require("./pfeilluecke.cjs");
 
 const DATEN = path.join(__dirname, "..", "..", "inhalte", "abenteuer");
@@ -217,16 +221,21 @@ function abzug(s) {
 }
 
 /** Spielt und merkt sich je neu anstehendem Hauptquestschritt und je Lücke („Was jetzt?“) den Stand. */
-function sammle(welt, startwert, sekunden) {
+function sammle(welt, startwert, sekunden, daten) {
   const haupt = new Set(
     welt.quests.filter((q) => q.haupt).map((q) => q.kennung),
   );
   const staende = new Map();
   const luecken = new Map();
+  const naechte = new Map();
   const st = neuerStand(startwert);
   const merke = (s) => {
     for (const q of s.staende) {
       const schluessel = `${q.k}#${q.i}`;
+      const schritt = !q.fertig && haupt.has(q.k) && welt.quests.find((x) => x.kennung === q.k).schritte[q.i];
+      const ziel = schritt && !naechte.has(schluessel) ? pfeilziel(schritt, s.vars, daten) : null;
+      if (ziel && !NACHTAUSNAHMEN[schluessel] && schlaeft(welt, s, ziel))
+        naechte.set(schluessel, ziel.figur || `${ziel.karte}.${ziel.objekt}`);
       if (q.fertig || !haupt.has(q.k) || staende.has(schluessel)) continue;
       staende.set(schluessel, { k: q.k, i: q.i, ...abzug(s) });
     }
@@ -241,7 +250,7 @@ function sammle(welt, startwert, sekunden) {
   const alle = welt.quests.filter((q) => q.haupt).flatMap((q) => q.schritte.map((_, i) => `${q.kennung}#${i}`));
   const nie = alle.filter((s) => !staende.has(s));
   const abgebrochen = [...st.meldungen].some((m) => m.startsWith("Zeitbudget"));
-  return { staende: [...staende.values()], luecken, alle, nie, abgebrochen };
+  return { staende: [...staende.values()], luecken, naechte, alle, nie, abgebrochen };
 }
 
 function hauptprogramm(liste) {
@@ -254,10 +263,11 @@ function hauptprogramm(liste) {
   };
   const funde = [];
   const ohneGespraech = [];
-  const { staende, luecken, alle, nie, abgebrochen } = sammle(
+  const { staende, luecken, naechte, alle, nie, abgebrochen } = sammle(
     welt,
     startwert,
     Number(wert(liste, "--sekunden", "600")),
+    daten,
   );
   for (const stand of staende) {
     const q = welt.quests.find((x) => x.kennung === stand.k);
@@ -288,6 +298,8 @@ function hauptprogramm(liste) {
           : ""),
     );
   }
+  for (const [schluessel, ziel] of naechte)
+    funde.push(`${schluessel}: Ein Dialog bringt die Nacht, aber ${ziel} schläft (nachtszene in orte.json)`);
   const quelle = (datei) =>
     fs.readFileSync(path.join(DATEN, "dialoge", "de", `${datei}.ink`), "utf8");
   funde.push(

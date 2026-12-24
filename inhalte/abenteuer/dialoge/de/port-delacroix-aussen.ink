@@ -50,6 +50,7 @@ VAR hatGummistiefel = false
 VAR nadelSummitCity = 0
 VAR angesehenBauzaun = false
 VAR abschiedPortDelacroixGesehen = false
+VAR abschiedGesehen = false
 VAR tiefpunktGesehen = false
 // Aus port-delacroix-turnhalle.ink: Clubkampf gewertet (Sieg, Remis oder Notausgang nach drei
 // Niederlagen). Der Wüstenzug fährt auch ohne Nadel. Hier nur gelesen.
@@ -203,7 +204,12 @@ Aus einer Küche in der Nachbarschaft duftet es nach Teig mit Zucker. #sprecher:
 
 // Gutachten L3.10: der Rahmen beim ersten Brett, gleich an welchem Haus.
 === brett_erstes ===
-An fremde Türen klopfen, in einer Stadt, in der es gestern hieß, du schummelst. Niemand schlägt die Tür zu. #sprecher:erzaehler
+An fremde Türen klopfen, in einer Stadt, in der es {abschiedPortDelacroixGesehen:einmal|gestern} hieß, du schummelst. Niemand schlägt die Tür zu. #sprecher:erzaehler
+{ambroseSprichtWieder:
+    // Erst später im Spiel gesammelt (Prüfrunde 24.12.2026): Ambrose spricht längst wieder.
+    {not abschiedGesehen: Sieh dir die Kanten an. An jedem hat jemand gelernt. #sprecher:ambrose #stimmung:laechelt}
+    -> END
+}
 Es redet niemand neben dir. Es sagt niemand „Zug vierzehn“. #sprecher:erzaehler
 Es ist still in deinem Kopf, zum ersten Mal seit dem Sommer. Es ist gut. #sprecher:erzaehler #pause
 Und es ist, wie wenn ein Zahn fehlt. #sprecher:erzaehler
@@ -217,7 +223,7 @@ Vier Bretter auf dem Karren. Du schiebst ihn zur Turnhalle. #sprecher:erzaehler
 -> END
 
 === bretter_nacht ===
-Für heute ist es zu spät. Die Nacht schläfst du im Notzelt neben Mama. #sprecher:erzaehler #licht:nacht #uhr:nacht
+Für heute ist es zu spät. {abschiedPortDelacroixGesehen:Miss Odile findet dir ein Bett für die Nacht.|Die Nacht schläfst du im Notzelt neben Mama.} #sprecher:erzaehler #licht:nacht #uhr:nacht
 ->->
 
 === bretter_turnhalle ===
@@ -226,13 +232,20 @@ In der Turnhalle sortiert Miss Odile, was du gebracht hast. Was nicht zusammenpa
 Sie singt dabei leise, etwas auf Französisch, das klingt, als wäre es sehr alt. #sprecher:erzaehler
 Remy stimmt am anderen Ende seine Trompete. Er sieht auf den Karren. #sprecher:erzaehler #schwenk:remy
 Dann sieht er weg. #sprecher:erzaehler
-* [Zum Zelt gehen]
+* {not abschiedPortDelacroixGesehen} [Zum Zelt gehen]
+* {abschiedPortDelacroixGesehen} [Hinausgehen]
 - Remy packt die Trompete ein. Lou und er gehen hinaus, zum Hafen. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
 // Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
 {tageszeit == "abend" or tageszeit == "nacht": -> bretter_nacht ->}
 Am Kai probt Remy mit der Blaskapelle. Du hörst vom Poller aus zu. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13
 Später spielt Remy allein weiter, die Trompete gegen das Wasser. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
+{abschiedPortDelacroixGesehen:
+    // Mama und das Feldbett im Notzelt gibt es nach der Abreise nicht mehr.
+    Am Abend ist es still in der Turnhalle. Miss Odile zählt die Bretter noch einmal. Es sind vier mehr. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
+    ~ reise("portDelacroix.aussen", "turnhalleTuer")
+    -> END
+}
 Am Abend liegt an deinem Platz im Zelt eine Postkarte, von Juno nachgeschickt. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend #szenenbild:aus
 „Maple Falls! Wir spielen jetzt unter der alten Steinbrücke.“ #sprecher:erzaehler
 „Dach haben wir, Wände nicht. Tamsin sagt, das zählt als Pavillon.“ #sprecher:erzaehler

@@ -268,11 +268,13 @@ export interface Abenteuerstand {
    */
   readonly nachErgebnis?: string | null;
   /**
-   * Die Rückmeldung, die gerade offen ist (geöffnet, aber nicht zu Ende gelesen). Lädt der Spieler
-   * mitten darin neu, öffnet die Oberwelt sie wieder (oberwelt/nachergebnis.ts); fehlt oder null:
-   * keine.
+   * Das Gespräch, das gerade offen ist (geöffnet, aber nicht zu Ende gelesen): bis 0.4.26 nur die
+   * Rückmeldung nach einem Ergebnis, seitdem jedes außer am Übergang. Lädt der Spieler mitten darin
+   * neu, öffnet die Oberwelt es wieder (oberwelt/nachergebnis.ts); fehlt oder null: keins.
    */
   readonly rueckmeldungOffen?: string | null;
+  /** Wie oft es sich nach dem Laden schon wieder öffnete (oberwelt/offenesgespraech.ts); fehlt: nie. */
+  readonly gespraechVersuche?: number;
   /** Ergebnis der zuletzt beendeten Runde, bis die Oberwelt es ausgewertet hat. */
   readonly aufgabenergebnis: Aufgabenergebnis | null;
   /** Antworten der laufenden Runde bis jetzt (R5, Weitermachen mit fester Saat); null: keine. */

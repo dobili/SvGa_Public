@@ -23,6 +23,7 @@ EXTERNAL schreibeTagebuch(name)
 
 VAR held = "Du"
 VAR epilogGesehen = false
+VAR stunde = 12
 VAR kellerclubBetreten = false
 VAR kellerclubBegonnen = false
 VAR kellerclubFertig = false
@@ -57,6 +58,8 @@ Warm air drifts up from below, and the clack of chess pieces. #sprecher:erzaehle
 }
 
 === lin_beginn ===
+// Prüfrunde 24.12.2026: Die Kinder sind von 8 bis 21 Uhr da; nachts beginnt hier noch nichts.
+{stunde >= 21 or stunde < 8: -> lin_nachts}
 ~ kellerclubBegonnen = true
 A low basement with whitewashed walls. In the corner a space heater hums and smells of warm dust. #sprecher:erzaehler
 At four round tables, kids sit in front of their boards. No clock, no screen, just the clack of the pieces. #sprecher:erzaehler
@@ -64,6 +67,12 @@ You came. Theo said you would. He calculated it. #sprecher:lin #stimmung:laechel
 There are eight of them, really. Two have a cold today. #sprecher:lin #stimmung:laechelt
 There's only one rule for guests here: first, you get tricked. The kids love traps. #sprecher:lin #stimmung:laechelt
 Theo has prepared three. He's sitting at the front on the left. #sprecher:lin #stimmung:neutral
+-> END
+
+=== lin_nachts ===
+A low basement with whitewashed walls. The chairs at the round tables are empty, and in the corner a space heater hums. #sprecher:erzaehler
+You came. Theo said you would. He didn't calculate what time. #sprecher:lin #stimmung:laechelt
+The kids have been asleep for hours. Come back during the day, then every table is taken. #sprecher:lin #stimmung:laechelt
 -> END
 
 === lin_fallen_wieder ===

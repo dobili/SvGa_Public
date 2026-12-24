@@ -262,7 +262,7 @@ And I've tested it as well as I can. #sprecher:ambrose #stimmung:lachtOhneSpott
 - abendMotelGesehen and not endeAkt3Gesehen: -> bahnhof_ende
 - endeAkt3Gesehen: -> bahnhof_fahrten
 - else:
-    The timetable on the platform lists a single train a day: the morning train to Port Delacroix. There's a secondhand bookshop in the hall. #sprecher:erzaehler #schwenk:ds6BahnhofAlt
+    The timetable on the platform lists a single train a day: the morning train to Port Delacroix. There's a used bookstore in the hall. #sprecher:erzaehler #schwenk:ds6BahnhofAlt
     -> END
 }
 

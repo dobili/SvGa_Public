@@ -67,16 +67,16 @@ You don't know these. This is almost chess, only better. #sprecher:kira #stimmun
 I'm Kira. The bus leaves in half an hour, that's enough for one explanation. #sprecher:kira #stimmung:laechelt
 * [“What kind of pieces are those?”]
 - She holds up two pieces that don't belong in your chess set: a bird with angular wings and a broad animal with its head lowered. #sprecher:erzaehler
-The hawk moves like a bishop or jumps like a knight. The bison moves like a rook or jumps like a knight. #sprecher:kira #stimmung:neutral
+The falcon moves like a bishop or jumps like a knight. The bison moves like a rook or jumps like a knight. #sprecher:kira #stimmung:neutral
 You bring them in when a piece on the back rank moves for the first time. Then they land on the square it leaves. #sprecher:kira #stimmung:neutral
-Here we just call the game Hawk and Bison. My great-grandmother carved those two one winter when the road was snowed in and everyone knew school chess by heart. #sprecher:kira #stimmung:laechelt
-The hawk, because there's always one circling over the rock towers. The bison, because her brother was so stubborn. #sprecher:kira #stimmung:lacht
+Here we just call the game Falcon and Bison. My great-grandmother carved those two one winter when the road was snowed in and everyone knew school chess by heart. #sprecher:kira #stimmung:laechelt
+The falcon, because there's always one circling over the rock towers. The bison, because her brother was so stubborn. #sprecher:kira #stimmung:lacht
 That's what my grandma says, anyway. #sprecher:kira #stimmung:lacht
 -> kira_vorfuehren
 
 === kira_vorfuehren ===
 Kira shows you in a short game. You move carefully, she moves fast. #sprecher:erzaehler
-She beats you in fourteen moves. The hawk comes from a direction you don't expect, and then from another. #sprecher:erzaehler
+She beats you in fourteen moves. The falcon comes from a direction you don't expect, and then from another. #sprecher:erzaehler
 That happens to everyone the first time. Took my cousin a year. #sprecher:kira #stimmung:laechelt
 {not abschiedGesehen:
     I'd like to explain how to play against it. But I don't know. #sprecher:ambrose #stimmung:froh
@@ -95,18 +95,18 @@ And ask my aunt at the school, she wants to learn chess. She's been saying so fo
 Kira spots you and beams all over her face. #sprecher:erzaehler
 // Plausibilität Nebenquests (11.12.2026): Das Abendessen gab es erst, wenn eine Nacht vergangen ist (diplomtagAufgebaut, #uhr:morgen).
 Aunt Annek said you taught her chess. {diplomtagAufgebaut:At dinner she talked about nothing but knights.|She just called me and talked about nothing but knights.} #sprecher:kira #stimmung:lacht
-She presses a hawk into your hand, made of light wood, smaller than the ones on the table. The wings aren't quite finished. #sprecher:erzaehler
+She presses a falcon into your hand, made of light wood, smaller than the ones on the table. The wings aren't quite finished. #sprecher:erzaehler
 Shop class. I messed up the cut. #sprecher:kira #stimmung:laechelt
 But it still moves. #sprecher:kira #stimmung:laechelt
 ~ gibFund("falkeAusHolz")
 -> END
 
 === kira_alltag ===
-{~My cousin says chess is Hawk and Bison for people with no imagination. I say it's Hawk and Bison with fewer pieces.|I want to be a basketball coach or an engineer. Or both.|When you come back, we'll play for real, with a clock. I've got one.} #sprecher:kira #stimmung:laechelt
+{~My cousin says chess is Falcon and Bison for people with no imagination. I say it's Falcon and Bison with fewer pieces.|I want to be a basketball coach or an engineer. Or both.|When you come back, we'll play for real, with a clock. I've got one.} #sprecher:kira #stimmung:laechelt
 + [“Let's play a real game.”]
     -> kira_angebot
 + [“Explain the rules again.”]
-    Hawk: bishop or knight. Bison: rook or knight. #sprecher:kira #stimmung:laechelt
+    Falcon: bishop or knight. Bison: rook or knight. #sprecher:kira #stimmung:laechelt
     Bring them in when a piece on the back rank moves for the first time. Done. #sprecher:kira #stimmung:laechelt
     -> END
 + [“See you soon, Kira.”]
@@ -117,7 +117,7 @@ But it still moves. #sprecher:kira #stimmung:laechelt
 // Extra die Partie am Varianten-Tisch in Crossroads).
 === kira_angebot ===
 With a clock? Not today. Clocks are for people in a hurry. #sprecher:kira #stimmung:froh
-She pushes the hawk and the bison over to you. Yours come onto the board when you bring them in. #sprecher:erzaehler
+She pushes the falcon and the bison over to you. Yours come onto the board when you bring them in. #sprecher:erzaehler
 ~ beginnePartie("hochebene.falkeUndBison")
 -> END
 
@@ -137,7 +137,7 @@ She pushes the hawk and the bison over to you. Yours come onto the board when yo
     Against me, that's really good. #sprecher:kira #stimmung:laechelt
 - else:
     Kira gathers up the pieces. #sprecher:erzaehler
-    The hawk came from behind again, didn't it? It always does. #sprecher:kira #stimmung:laechelt
+    The falcon came from behind again, didn't it? It always does. #sprecher:kira #stimmung:laechelt
     Next time bring it in earlier. Then you'll have it when you need it. #sprecher:kira #stimmung:neutral
 }
 {not familieAbendErwaehnt:
@@ -185,11 +185,11 @@ So Kira's already made you lose. Good. #sprecher:annek #stimmung:lacht
 Then it's your turn. #sprecher:annek #stimmung:lacht
 // Befund des Autors (13.12.2026): Falke und Bison ist Seirawan-Schach mit der gewöhnlichen
 // Grundstellung; Annek kennt Springer und Turm seit ihrer Kindheit. Neu ist für sie das Spiel ohne Tasche.
-I've played Hawk and Bison since I could walk. But chess with nothing in hand? Everyone who tried to explain it started talking about openings after five minutes. #sprecher:annek #stimmung:nachdenklich
-You sit down in front of the old barn with “Gym” over its door. You set up the pieces and leave out the hawk and the bison. #sprecher:erzaehler
+I've played Falcon and Bison since I could walk. But chess with nothing in hand? Everyone who tried to explain it started talking about openings after five minutes. #sprecher:annek #stimmung:nachdenklich
+You sit down in front of the old barn with “Gym” over its door. You set up the pieces and leave out the falcon and the bison. #sprecher:erzaehler
 * [Explain what changes without the extra pieces]
-- Annek picks up the knight and at once reaches beside the board, where the hawk usually lies. Nothing there. #sprecher:erzaehler
-Poor knight. All alone, no hawk coming in behind it. #sprecher:annek #stimmung:lacht
+- Annek picks up the knight and at once reaches beside the board, where the falcon usually lies. Nothing there. #sprecher:erzaehler
+Poor knight. All alone, no falcon coming in behind it. #sprecher:annek #stimmung:lacht
 And the rook has to do the work the bison is usually there for. Poor thing. #sprecher:annek #stimmung:lacht
 You explain why every piece is worth more without reinforcements in hand, and why the game starts more slowly. #sprecher:erzaehler
 After a quarter of an hour she plays her first game with nothing in hand. She loses, laughs and sets up again right away. #sprecher:erzaehler
@@ -240,7 +240,7 @@ Joss Vell. I keep the bus alive, the tractors and the school's heating. #spreche
 Everything that's older than me. #sprecher:joss #stimmung:laechelt
 * [Listen]
 - Last year a guy from Perfect Move came up here. Suit, new shoes. #sprecher:joss #stimmung:nachdenklich
-He wanted to turn Hawk and Bison into an app. With a rating after every move. #sprecher:joss #stimmung:nachdenklich
+He wanted to turn Falcon and Bison into an app. With a rating after every move. #sprecher:joss #stimmung:nachdenklich
 I told him: around here your great-aunt tells you after every move what you did wrong. That's enough. #sprecher:joss #stimmung:lacht
 He didn't laugh. His shoes weren't new anymore afterward, either. #sprecher:joss #stimmung:lacht
 Up here everything's dust. #sprecher:joss #stimmung:lacht
@@ -251,9 +251,9 @@ Up here everything's dust. #sprecher:joss #stimmung:lacht
 
 === joss_alltag ===
 {annekSchachGelernt:
-    {~Chess has too many rules for too few pieces. But Annek has a board in the teachers' lounge now, and I lose every lunch.|The bus needs a new starter. The starter needs a miracle.|Kira made the hawk in shop class, better than mine back then. Don't tell her.} #sprecher:joss #stimmung:lacht
+    {~Chess has too many rules for too few pieces. But Annek has a board in the teachers' lounge now, and I lose every lunch.|The bus needs a new starter. The starter needs a miracle.|Kira made the falcon in shop class, better than mine back then. Don't tell her.} #sprecher:joss #stimmung:lacht
 - else:
-    {~Chess has too many rules for too few pieces. At least Hawk and Bison has animals.|The bus needs a new starter. The starter needs a miracle.} #sprecher:joss #stimmung:lacht
+    {~Chess has too many rules for too few pieces. At least Falcon and Bison has animals.|The bus needs a new starter. The starter needs a miracle.} #sprecher:joss #stimmung:lacht
 }
 -> END
 
@@ -273,7 +273,7 @@ Up here everything's dust. #sprecher:joss #stimmung:lacht
 -> END
 
 === aushang ===
-Notes hang on the school bulletin board: “Basketball Tuesdays”, “Summer bus schedule” and “School Hawk and Bison tournament, sign up with Ms. Vell.” #sprecher:erzaehler
+Notes hang on the school bulletin board: “Basketball Tuesdays”, “Summer bus schedule” and “School Falcon and Bison tournament, sign up with Ms. Vell.” #sprecher:erzaehler
 {annekSchachGelernt:
     Below them, brand new and in marker: “Chess club, Fridays. Beginners welcome. The teacher too.” #sprecher:erzaehler
 }
@@ -282,7 +282,7 @@ Notes hang on the school bulletin board: “Basketball Tuesdays”, “Summer bu
 // ---------------------------------------------------------------- Rückweg
 
 === zurueck ===
-The gravel road leads back to Summit City. Behind you a hawk circles over the rock towers. #sprecher:erzaehler
+The gravel road leads back to Summit City. Behind you a falcon circles over the rock towers. #sprecher:erzaehler
 -> END
 
 // >>> Runde 6 (mittel-4)
@@ -312,7 +312,7 @@ VAR ambroseSprichtWieder = false
     The poster now says “Diploma Day – tomorrow!” #sprecher:erzaehler
     -> END
 - diplomFertig:
-    Kira has taped her diploma to the bleachers. With a hawk and a bison. #sprecher:erzaehler
+    Kira has taped her diploma to the bleachers. With a falcon and a bison. #sprecher:erzaehler
     -> END
 - diplomBestanden: -> diplom_ende
 - diplomBegonnen: -> diplom_nochmal
@@ -324,7 +324,7 @@ VAR ambroseSprichtWieder = false
 Today is Diploma Day. And I'm still a beginner myself. #sprecher:annek #stimmung:laechelt
 Do you want to be the examiner? #sprecher:annek #stimmung:laechelt
 Three kids, three puzzles. Pick one for each that they can manage, not the hardest one. #sprecher:annek #stimmung:nachdenklich
-I drew the diplomas! With a hawk and a bison. #sprecher:kira #stimmung:laechelt
+I drew the diplomas! With a falcon and a bison. #sprecher:kira #stimmung:laechelt
 -> diplom_runde
 
 // Wiederkehr nach der Runde (Rückmeldung, Wunsch des Autors, 19.11.2026): Vorher startete die Runde
@@ -335,7 +335,7 @@ Pick again. Not the hardest, remember? #sprecher:annek #stimmung:laechelt
 + [Examine again]
     -> diplom_runde
 + [“Later.”]
-    The kids are waiting. They'll play Hawk and Bison in the meantime. #sprecher:kira #stimmung:lacht
+    The kids are waiting. They'll play Falcon and Bison in the meantime. #sprecher:kira #stimmung:lacht
     -> END
 
 === diplom_runde ===

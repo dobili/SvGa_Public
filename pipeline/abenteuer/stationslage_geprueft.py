@@ -16,4 +16,16 @@ GEPRUEFT: dict[tuple[str, tuple[int, int], str], str] = {
         "Nur die Fassung vom Umzugstag hat noch keinen Esstisch; dort hält fest_wenn Mama bis zum Ende "
         "des ersten Abends, ihr Ablauf gilt nicht (NIE_NACH_UHR in tagesablauf_nacht.py)."
     ),
+    ("wegCrossroadsPinewood.huetten", (61, 25), "verborgen"): (
+        "Marisol steht hinter dem rechten Baumstamm der Feuerstelle; Kopf, Oberkörper und Arme sind zu "
+        "sehen, das Bild der Feuerstelle ist dort durchsichtig (im Spiel angesehen, 24.12.2026)."
+    ),
+    ("capitalArena.aussen", (30, 40), "verborgen"): (
+        "Neben dem Fahnenmast: Das Bild der Fahne ist links vom Mast durchsichtig, man sieht die ganze "
+        "Figur (im Spiel angesehen, 24.12.2026)."
+    ),
+    ("hochebene.felsentuerme", (41, 12), "verborgen"): (
+        "Joss sitzt oben auf dem roten Felsblock, Kopf und Schultern über der Kante (im Spiel angesehen, "
+        "24.12.2026)."
+    ),
 }

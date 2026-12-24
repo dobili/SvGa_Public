@@ -618,7 +618,7 @@ Your hands aren't shaking anymore. #sprecher:erzaehler #pause:2
 - else:
     ~ finaleTischGesehen = true
     The final isn't until tonight. Come on, I'll show you the city until then. #sprecher:nova #stimmung:laechelt #gehe:nova>held
-    Until evening Nova shows you the city. In the lobby of the players' hotel hang chandeliers and old chess pictures. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover #uhr:11
+    Until evening Nova shows you the city. In the lobby of the players' hotel hang chandeliers and old chess pictures. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover
     By the river you lean on the railing, an old stone bridge before you in the low sun. Nova tells you how her father brought the device home for the first time. #sprecher:erzaehler #szenenbild:brueckeNovaFlussPullover #uhr:18
     In the evening a gong calls everyone into the hall. #sprecher:erzaehler #musik:aus #klang:gong #uhr:abend #gehe:held>13,7 #szenenbild:aus
     On the stage stands a single table with a wooden board, under a spotlight. #sprecher:erzaehler

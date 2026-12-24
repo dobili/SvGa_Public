@@ -91,6 +91,16 @@
           "type": "array",
           "items": { "$ref": "trainer-gemeinsam.schema.json#/$defs/san" }
         },
+        "weitereLinien": {
+          "description": "Ganze Linien ab der Aufgabenstellung mit einem späteren Zug, der so gut ist wie der Zug der Lösung (nur wenn es welche gibt)",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "trainer-gemeinsam.schema.json#/$defs/san" }
+          }
+        },
         "motiv": { "oneOf": [{ "$ref": "#/$defs/motiv" }, { "type": "null" }] },
         "mattbild": {
           "oneOf": [{ "$ref": "#/$defs/mattbild" }, { "type": "null" }]

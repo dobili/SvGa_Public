@@ -46,6 +46,28 @@ describe("Taktiktrainer", () => {
     expect(pruefeTaktikzug(zugaufgabe, [], "Rh2").art).toBe("falsch");
   });
 
+  it("gleich gute spätere Züge gelten (Abb. 7.50: 2. bxc4, Abb. 7.8: 2. Sxe4)", () => {
+    // Prüfrunde vom 24.12.2026: Beide Züge gewinnen genauso, zählten aber als Fehlversuch.
+    const faelle = [
+      { id: "taktik-b-7.50", bisher: ["Bc4", "Qxc4"], buch: "Qxc4+", auch: "bxc4", falsch: "Bf3" },
+      { id: "taktik-b-7.8", bisher: ["g5", "Ne4"], buch: "Qxe4", auch: "Nxe4", falsch: "Bxe4" },
+    ];
+    for (const fall of faelle) {
+      const aufgabe = daten.aufgaben.find((a) => a.id === fall.id);
+      const zugaufgabe = aufgabe ? alsZugaufgabe(aufgabe) : null;
+      if (!zugaufgabe) throw new Error(`${fall.id} fehlt`);
+      expect(pruefeTaktikzug(zugaufgabe, [], fall.bisher[0] ?? "")).toEqual({
+        art: "weiter",
+        antwort: fall.bisher[1],
+      });
+      expect(pruefeTaktikzug(zugaufgabe, fall.bisher, fall.buch).art, fall.id).toBe("geloest");
+      expect(pruefeTaktikzug(zugaufgabe, fall.bisher, fall.auch).art, fall.id).toBe("geloest");
+      expect(pruefeTaktikzug(zugaufgabe, fall.bisher, fall.falsch).art, fall.id).toBe("falsch");
+      // Gezeigt wird weiter die Lösung des Buches (erste Linie).
+      expect(zugaufgabe.linien[0]?.[2]).toBe(fall.buch);
+    }
+  });
+
   it("ein Matt löst die Aufgabe immer", () => {
     const zugaufgabe = { art: "zug" as const, fen: "", linien: [["Qd8+", "Kxd8"]] };
     expect(pruefeTaktikzug(zugaufgabe, [], "Qh7#").art).toBe("geloest");

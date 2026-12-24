@@ -68,6 +68,13 @@
     "Qxe4"
    ],
    "akzeptiert": [],
+   "weitereLinien": [
+    [
+     "g5",
+     "Ne4",
+     "Nxe4"
+    ]
+   ],
    "motiv": "abzug",
    "mattbild": null,
    "schluesselfeld": "g4",
@@ -576,6 +583,13 @@
     "Qxc4+"
    ],
    "akzeptiert": [],
+   "weitereLinien": [
+    [
+     "Bc4",
+     "Qxc4",
+     "bxc4"
+    ]
+   ],
    "motiv": "fesselung",
    "mattbild": null,
    "schluesselfeld": "e2",

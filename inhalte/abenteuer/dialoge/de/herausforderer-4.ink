@@ -78,6 +78,7 @@ VAR remisHerausfordererSimon = 0
 VAR getroffenBotLuca = false
 VAR spieltBotLuca = false
 VAR ausgangHerausfordererLuca = ""
+VAR zuegeHerausfordererLuca = 0
 VAR siegeHerausfordererLuca = 0
 VAR partienHerausfordererLuca = 0
 VAR remisHerausfordererLuca = 0
@@ -778,7 +779,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - siegeHerausfordererLuca == 2:
         Schon wieder nach der Theorie verloren. Ich lerne zu weit vorne. #sprecher:botLuca #stimmung:ueberrascht
     - else:
-        Nach Zug fünfzehn war meine Theorie zu Ende. Und dann mein Plan. #sprecher:botLuca #stimmung:ueberrascht
+        {zuegeHerausfordererLuca > 0 and zuegeHerausfordererLuca < 16:Meine Theorie ging bis Zug fünfzehn. So weit sind wir gar nicht gekommen.|Nach Zug fünfzehn war meine Theorie zu Ende. Und dann mein Plan.} #sprecher:botLuca #stimmung:ueberrascht
     }
 - ausgangHerausfordererLuca == "niederlage":
     {

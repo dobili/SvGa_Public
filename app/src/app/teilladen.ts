@@ -3,7 +3,7 @@
  *
  * Warum: Scheitert ein `import()` (selten bricht der Browser eine Datei ab, die der Service Worker
  * schon hat; ohne Netz fehlt sie), blieb die Fehlerseite stehen, bis man die App ganz schloss. Ein
- * zweiter Versuch hilft meist sofort. Manche Browser merken sich den Fehlschlag derselben Adresse bis
+ * zweiter Versuch hilft in Chromium sofort. Safari merkt sich den Fehlschlag derselben Adresse bis
  * zum Neuladen; dann sagt die Fehlerseite das und bietet „Neu laden“ (app/Bildschirmgrenze.tsx).
  * Von selbst lädt hier nichts die Seite neu: Es könnte eine Eingabe verloren gehen.
  * Rolle im Gesamtbild: jeder dynamische Import der App läuft hier durch (nachladen.tsx, i18n,

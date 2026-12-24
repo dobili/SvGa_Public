@@ -2,8 +2,8 @@
  * Nachgeladene Teile der App (24.12.2026): Kommt eine Datei nicht an, holt die App sie einmal
  * erneut; danach steht eine Seite mit „Neu laden“, und „Zurück“ setzt den Fehler zurück. Vorher
  * blieb die Fehlerseite, bis man die App ganz schloss.
- * Safari merkt sich einen gescheiterten Import womöglich bis zum Neuladen; dort reicht es, dass
- * „Neu laden“ hinausführt. Der Service Worker ist gesperrt, damit Playwright die Datei abbricht.
+ * Safari merkt sich einen gescheiterten Import bis zum Neuladen (WebKit-Lauf 24.12.2026); dort muss
+ * „Neu laden“ hinausführen. Der Service Worker ist gesperrt, damit Playwright die Datei abbricht.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { starteImBrowser } from "./hilfen";
@@ -26,6 +26,15 @@ const oeffneSpiel = (page: Page) =>
     window.location.hash = "#abenteuer";
   });
 
+/** „Neu laden“ auf der Fehlerseite, den neuen Start abwarten und das Spiel öffnen. */
+async function ladeNeuUndOeffne(page: Page): Promise<void> {
+  const geladen = page.waitForEvent("load");
+  await page.getByTestId("absturzseite").getByRole("button", { name: "Neu laden" }).click();
+  await geladen;
+  await expect(page.locator("#startproblem")).toHaveCount(0);
+  await oeffneSpiel(page);
+}
+
 test("Teil fehlt kurz: Die App holt ihn von selbst erneut", async ({ page, browserName }) => {
   await starteImBrowser(page);
   const sperre = await sperreTeil(page);
@@ -38,8 +47,7 @@ test("Teil fehlt kurz: Die App holt ihn von selbst erneut", async ({ page, brows
     `${browserName}: ${(await spiel.isVisible()) ? "zweiter Versuch half" : "Fehlerseite"}`,
   );
   if (browserName === "chromium") await expect(spiel).toBeVisible();
-  if (await seite.isVisible()) await seite.getByRole("button", { name: "Neu laden" }).click();
-  await oeffneSpiel(page);
+  if (await seite.isVisible()) await ladeNeuUndOeffne(page);
   await expect(spiel).toBeVisible({ timeout: 15000 });
 });
 
@@ -63,8 +71,9 @@ test("Teil fehlt länger: Seite mit „Neu laden“, „Zurück“ gibt einen ne
     await expect(spiel).toBeVisible({ timeout: 15000 });
     return;
   }
-  // Safari: „Neu laden“ führt auf jeden Fall hinaus, falls die Seite noch steht.
-  await page.waitForTimeout(1500);
-  if (await seite.isVisible()) await seite.getByRole("button", { name: "Neu laden" }).click();
-  await expect(seite).toHaveCount(0, { timeout: 15000 });
+  // Safari merkt sich den Fehlschlag (WebKit-Lauf 24.12.2026): „Neu laden“ führt hinaus.
+  await oeffneSpiel(page);
+  await expect(seite).toBeVisible({ timeout: 15000 });
+  await ladeNeuUndOeffne(page);
+  await expect(spiel).toBeVisible({ timeout: 15000 });
 });

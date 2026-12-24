@@ -23,6 +23,7 @@
 import { useEffect, useRef } from "react";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import type { Oberweltkern } from "./kern";
+import { beimLaden } from "./offenesgespraech";
 
 /**
  * Der Dialog der Rückmeldung: `danach` der Daten, sonst der gemerkte Dialog; null ohne beides.
@@ -82,7 +83,8 @@ export function nachErgebnis(
 }
 
 /**
- * Nach dem Neuladen: Steht im Spielstand eine offene Rückmeldung, öffnet die Oberwelt sie einmal,
+ * Nach dem Neuladen: Steht im Spielstand ein offenes Gespräch (offenesgespraech.ts; bis 0.4.26 nur eine
+ * Rückmeldung), öffnet die Oberwelt es einmal,
  * sobald die Welt da ist und kein Fenster offen ist. `bereit` sagt das; geprüft wird nur beim
  * ersten Mal, damit eine im laufenden Spiel geöffnete Rückmeldung nicht zweimal kommt.
  * Beispiel: Neuladen in Victors „Das ist falsch.“ → nach dem Laden spricht Victor wieder.
@@ -96,8 +98,11 @@ export function useOffeneRueckmeldung(
   useEffect(() => {
     if (!bereit || geprueft.current) return;
     geprueft.current = true;
-    const verweis = k.standRef.current?.rueckmeldungOffen;
-    if (verweis) oeffneDialog(verweis);
+    const aktuell = k.standRef.current;
+    const offen = aktuell && beimLaden(aktuell);
+    if (!offen) return;
+    k.schreibe(offen.stand);
+    if (offen.verweis) oeffneDialog(offen.verweis);
     // Nur beim ersten Mal, wenn die Welt bereit ist; k und oeffneDialog sind je Zeichnen neu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bereit]);

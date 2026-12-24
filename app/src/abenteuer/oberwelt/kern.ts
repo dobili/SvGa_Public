@@ -8,6 +8,8 @@
  * Zeichnens; sie lesen Stand und Welt deshalb über Refs (`standRef`, `weltRef`), die `schreibe` und
  * das Laden der Welt sofort fortschreiben.
  * Meldungen warten, solange ein Dialog offen ist (meldungsstau.ts, `dialogOffen`).
+ * Ein Gespräch gilt ganz oder gar nicht (offenesgespraech.ts): Solange es offen ist, bleibt der Stand
+ * hier und geht erst am Ende in den Speicher.
  * Abhängigkeiten: regeln/quests.ts, regeln/wertung.ts, regeln/karten.ts, oberwelt/weltdaten.ts,
  * oberwelt/meldungsstau.ts.
  */
@@ -60,8 +62,12 @@ export interface Oberweltkern {
    * (Durchlauf 1.12.2026: „Erledigt: Die Landesmeisterschaft“ kam erst nach dem Abspann im Epilog).
    */
   readonly dialogOffen: (offen: boolean, verwerfen?: boolean) => void;
-  /** Schreibt den Spielstand in die App und merkt ihn hier. */
+  /** Schreibt den Spielstand in die App und merkt ihn hier; im offenen Gespräch nur hier. */
   readonly schreibe: (neu: Abenteuerstand) => void;
+  /** Schreibt auch im offenen Gespräch (Beginn und Zwischenpunkt, offenesgespraech.ts). */
+  readonly schreibeFest: (neu: Abenteuerstand) => void;
+  /** Ist ein Gespräch offen, dessen Stand noch nicht im Speicher steht? */
+  readonly haeltAn: () => boolean;
   /** Merkt einen Stand hier, ohne ihn zu schreiben (der Aufrufer schreibt und wartet darauf). */
   readonly merke: (neu: Abenteuerstand) => void;
   /** Ein Ereignis der Welt: Quests fortschreiben, Wirkungen anwenden, Meldung zeigen. */
@@ -228,10 +234,10 @@ export function useOberweltkern(): Oberweltkern {
   const aussen = dienste.liesStand();
   const offeneSchreibvorgaenge = useRef(0);
   useEffect(() => {
-    if (offeneSchreibvorgaenge.current > 0) return;
+    if (offeneSchreibvorgaenge.current > 0 || imDialog.current) return;
     if (aussen && aussen !== standRef.current) merke(aussen);
   }, [aussen]);
-  const schreibe = (stand: Abenteuerstand) => {
+  const schreibeFest = (stand: Abenteuerstand) => {
     // A folgt der App-Wertung auch mitten im Spiel: Eine Partie gegen einen Bot der App bucht die
     // App erst nach ihrer Auswertung im Hintergrund (A2 seit 8.12.2026, regeln/appwertung.ts).
     const neu = mitAppWertung(stand, dienste.wertung());
@@ -241,6 +247,9 @@ export function useOberweltkern(): Oberweltkern {
       offeneSchreibvorgaenge.current -= 1;
     });
   };
+  // Im offenen Gespräch nur hier: Sein Ende schreibt alles zusammen (offenesgespraech.ts).
+  const schreibe = (neu: Abenteuerstand) =>
+    imDialog.current ? merke(mitAppWertung(neu, dienste.wertung())) : schreibeFest(neu);
   const k: Oberweltkern = {
     dienste,
     stand,
@@ -257,6 +266,8 @@ export function useOberweltkern(): Oberweltkern {
     setzeMeldung,
     dialogOffen,
     schreibe,
+    schreibeFest,
+    haeltAn: () => imDialog.current,
     merke,
     melde: (ereignis, w = weltRef.current) => {
       if (w) meldeEreignis({ standRef, schreibe, setzeMeldung }, ereignis, w);

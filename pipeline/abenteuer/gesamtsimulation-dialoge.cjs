@@ -114,6 +114,19 @@ function geschichte(welt, st, datei) {
   return (welt.geschichten[datei] = s);
 }
 
+/** Was ein Gespräch am Stand ändern kann. */
+const IM_GESPRAECH = ["vars", "karten", "muenzen", "staende", "besitz", "stunde", "tag", "runden", "partien"];
+
+/** Merkt den Stand vor einem Gespräch; die Rückgabe stellt ihn wieder her (Neuladen mittendrin). */
+function standVorher(st) {
+  const kopie = structuredClone(Object.fromEntries(IM_GESPRAECH.map((f) => [f, st[f]])));
+  const laenge = st.zeitachse.length;
+  return () => {
+    Object.assign(st, kopie);
+    st.zeitachse.length = laenge;
+  };
+}
+
 /** Spielt einen Dialog ab Knoten (Datei.Knoten) mit zufälligen Wahlen; gibt seine Folgen zurück. */
 function dialog(welt, st, knoten) {
   const [datei, k] = knoten.split(".");
@@ -127,6 +140,7 @@ function dialog(welt, st, knoten) {
   // ohne Zufall der Wahlen zu verbrauchen: Gleiche Startwerte enden gleich (26.11.2026).
   st.inkDialoge = (st.inkDialoge || 0) + 1;
   s.state.storySeed = (st.saat + st.inkDialoge) % INK_SAAT_GRENZE;
+  const vorher = st.chaos ? standVorher(st) : null;
   st.folgen = { huelle: {}, knoten, zeilen: 0, wahlen: 0 };
   // Nur Variablen, die es in dieser Datei gibt: Ink wirft sonst bei jeder fremden Variable einen
   // Fehler, und das Fangen kostete die meiste Rechenzeit der Simulation (Profil, 14.11.2026).
@@ -154,12 +168,11 @@ function dialog(welt, st, knoten) {
       st.gesehen.add(datei + "." + kk);
       st.folgen.besucht.push(datei + "." + kk);
     }
-  // Neu geladen mitten im Dialog (Chaos-Spieler): Was nach dem Dialog geschehen sollte, ist weg;
-  // was sofort wirkt (Funde, Karten, Bezahlen, Quests), steht schon im Stand, und die Ink-Variablen
-  // so, wie sie beim zuletzt gemeldeten Knoten waren (useDialogende.ts, sichereVariablen).
+  // Neu geladen mitten im Dialog (Chaos-Spieler): Es gilt der Stand vor dem Gespräch (kern.ts schreibt
+  // erst am Ende, seit 24.12.2026), und es beginnt von vorn (nachergebnis.ts).
   if (abbruch === "neuladen") {
-    uebernimmVariablen(st, st.folgen.zwischenstand || {});
-    return { huelle: {}, neugeladen: true };
+    vorher();
+    return dialog(welt, st, knoten);
   }
   uebernimmVariablen(st, inkVariablen(s));
   st.leser?.ende(knoten, st.folgen);
@@ -266,8 +279,6 @@ function spieleAb(welt, st, s, datei, knoten) {
     for (const k of welt.knoten[datei]) {
       const n = s.state.VisitCountAtPathString(k);
       if (n > (besuche.get(k) || 0)) {
-        // Wie Oberwelt.tsx: erst die Variablen sichern (Zwischenstand), dann der Quest-Schritt.
-        st.folgen.zwischenstand = inkVariablen(s);
         melde(welt, st, { art: "dialog", knoten: datei + "." + k });
       }
       besuche.set(k, n);
@@ -324,8 +335,6 @@ function pruefeFahrt(st, reise) {
 
 /** Folgen nach dem Dialog wie beiDialogende: Laden, Reise, Übergang, Runde, Partie, Abspann. */
 function wendeFolgenAn(welt, st, f, uebergang, reiseErlaubt, tiefe = 0) {
-  // Nach dem Neuladen ist der Dialog weg: kein Übergang, keine Partie, kein Laden.
-  if (f.neugeladen) return;
   if (f.abspann && !st.abspann) st.zeitachse.push({ art: "abspann" });
   if (f.abspann) st.abspann = true;
   const laden = welt.laeden.find((l) => l.kennung === f.laden);

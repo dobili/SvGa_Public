@@ -86,6 +86,8 @@ export function betrittKarte(
   const schluessel = vorstellungsschluessel(w.kennung, w.zustand);
   const schonBetreten = stand !== null && vorgestellt(stand, schluessel);
   if (stand && !schonBetreten) k.schreibe(mitVorstellung(stand, schluessel));
+  // Neu geladen mitten in einem Gespräch: Das öffnet sich wieder (nachergebnis.ts), nicht beide.
+  if (stand?.rueckmeldungOffen) return;
   const dialog = dialogBeimBetreten(w.ort, w.kennung, stand?.dialogvariablen ?? {});
   if (dialog) oeffne(dialog, false, schonBetreten);
 }

@@ -1,0 +1,84 @@
+/**
+ * Neuladen mitten im Gespräch (Finale, 24.12.2026): Es beginnt von vorn, nichts fehlt danach.
+ * Warum: Der Merker „schon erzählt“ stand nach der ersten Zeile im Speicher, der Rest kam nie wieder:
+ * Nach dem Finale fehlte die Siegerehrung, vor dem Haus die Reise ins Wohnzimmer. Der Speicher
+ * bekommt den Stand deshalb erst am Ende des Gesprächs (oberwelt/kern.ts, schreibe).
+ */
+import { expect, test, type Page } from "@playwright/test";
+import { GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
+import { liesDaten } from "./zustand";
+
+/** So viele Zeilen liest der Spieler, bevor die Seite neu lädt. */
+const ZEILEN_VOR_DEM_NEULADEN = 3;
+/** Mehr Schritte hat die Einleitung nicht. */
+const SCHRITTE_HOECHSTENS = 60;
+
+interface Stand {
+  readonly dialogvariablen: Record<string, unknown>;
+  readonly rueckmeldungOffen?: string | null;
+  readonly position: { readonly karte: string };
+}
+
+const stand = async (seite: Page) => (await liesDaten(seite)).abenteuer as Stand;
+
+/** Ein Schritt weiter: erste Antwort oder „Weiter“. */
+async function weiter(seite: Page): Promise<void> {
+  const wahl = seite.locator(".abenteuer-dialog-wahlen button").first();
+  const knopf = (await wahl.isVisible()) ? wahl : seite.locator(".abenteuer-dialog-weiter");
+  await knopf.click({ timeout: 5000 }).catch(() => undefined);
+}
+
+test("Einleitung: neu geladen beginnt sie von vorn und endet im Wohnzimmer", async ({ page }) => {
+  await starteMitStand(page, {
+    ...GRUNDSTAND,
+    besuchteOrte: ["mapleFalls"],
+    dialogvariablen: {},
+    position: { karte: "mapleFalls.aussen", x: 6, y: 8, richtung: "oben" },
+  });
+  const text = page.locator(".abenteuer-dialog-text");
+  await expect(text).not.toBeEmpty({ timeout: 20000 });
+  const erste = (await text.textContent()) ?? "";
+  let gelesen = 1;
+  while (gelesen < ZEILEN_VOR_DEM_NEULADEN) {
+    const vorher = (await text.textContent()) ?? "";
+    await weiter(page);
+    if (((await text.textContent()) ?? "") !== vorher) gelesen += 1;
+  }
+  // Im Speicher steht noch der Stand vor dem Gespräch, dazu, welches offen ist.
+  const mittendrin = await stand(page);
+  expect(mittendrin.rueckmeldungOffen).toBe("maple-falls-aussen.eingang");
+  expect(mittendrin.dialogvariablen.einleitungGesehen).not.toBe(true);
+  // Das Handy geht in den Hintergrund: Position und Spielzeit kommen dazu, sonst nichts.
+  await page.evaluate(() => {
+    Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+    window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+  });
+  await page.waitForTimeout(500);
+  const imHintergrund = await stand(page);
+  expect(imHintergrund.position).toEqual(mittendrin.position);
+  expect(imHintergrund.dialogvariablen).toEqual(mittendrin.dialogvariablen);
+
+  await page.reload();
+  await expect(text).toHaveText(erste, { timeout: 40000 });
+  for (let i = 0; i < SCHRITTE_HOECHSTENS; i++) {
+    if ((await stand(page)).position.karte !== "mapleFalls.aussen") break;
+    await weiter(page);
+    await page.waitForTimeout(150);
+  }
+  const danach = await stand(page);
+  expect(danach.position.karte).toBe("mapleFalls.wohnzimmer");
+  expect(danach.dialogvariablen.einleitungGesehen).toBe(true);
+});
+
+test("Ein gemerktes Gespräch, das es nicht gibt, hält beim Laden niemanden auf", async ({
+  page,
+}) => {
+  await starteMitStand(page, {
+    ...GRUNDSTAND,
+    rueckmeldungOffen: "maple-falls-park.gibt_es_nicht",
+  });
+  await expect.poll(async () => (await stand(page)).rueckmeldungOffen ?? null).toBeNull();
+  await expect(page.getByTestId("abenteuer-dialog")).toHaveCount(0);
+  await expect(page.getByTestId("abenteuer-joystick").first()).toBeVisible();
+});

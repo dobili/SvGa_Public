@@ -15465,7 +15465,7 @@
      "name": "ellis",
      "type": "statist",
      "x": 416,
-     "y": 576,
+     "y": 592,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15474,12 +15474,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "16,36"
+       "value": "16,37"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "40,36"
+       "value": "36,37"
       },
       {
        "name": "tun",

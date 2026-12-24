@@ -638,7 +638,8 @@ Aus der Halle kommt ein Gong. Deine Hände zittern nicht mehr. #sprecher:erzaehl
     -> END
 
 === nach_dem_finale ===
-~ finaleBesprochen = true
+// finaleBesprochen setzt erst finale_lauf am Ende: Wer mitten im Gespräch neu lud, fand {rivale} nicht mehr
+// und verlor die Siegerehrung (24.12.2026, wie abschiedGesehen beim Abschied).
 {
 - ausgangCapitalArenaFinale == "sieg":
     {endeCapitalArenaFinale == "matt":Matt. {rivale} sieht lange auf {rv_sein}en König, der kein Feld mehr hat. Die Halle ist still.|{rivale} legt {rv_sein}en König mit einem Finger um. Die Halle ist still.} #sprecher:erzaehler
@@ -678,6 +679,7 @@ Mama kommt herüber und hält dich fest, lange. #sprecher:erzaehler #gehe:mama>h
 Ich hab jeden Zug gesehen. Die Grundreihe auch. #sprecher:mutter #stimmung:froh
 // Wohin danach (Wunsch des Autors, 19.11.2026): der Abschied auf der Treppe vor der Arena.
 Langsam wird die Halle leer. Draußen wartet die breite Treppe vor der Arena. #sprecher:erzaehler
+~ finaleBesprochen = true
 -> END
 
 // ---------------------------------------------------------------- Die Gegner der Vorrunde

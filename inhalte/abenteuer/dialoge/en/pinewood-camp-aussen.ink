@@ -111,7 +111,7 @@ It's very good. I just wanted to tell you. #sprecher:ambrose #stimmung:friedlich
 {not amplatz: -> ezra_unterwegs}
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
-A young man with a guitar on his back and a whistle around his neck comes running up. #sprecher:erzaehler
+In front of you stands a young man with a guitar on his back and a whistle around his neck. #sprecher:erzaehler
 {lebendschachBelohnt:There you are! Our general from the woods.|Ezra, I'm the counselor here. You're the chess kid everyone's talking about?} Tonight there's {lagerfeuerGesehen:another }campfire. #sprecher:ezra #stimmung:froh
 -> ezra_regeln
 

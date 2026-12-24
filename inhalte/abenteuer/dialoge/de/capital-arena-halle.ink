@@ -677,7 +677,7 @@ Gespielt in der {ligapunkte() >= 22:Gold-Liga|{ligapunkte() >= 16:Silberliga|Bro
 Mama kommt herüber und hält dich fest, lange. #sprecher:erzaehler #gehe:mama>held #szenenbild:aus
 Ich hab jeden Zug gesehen. Die Grundreihe auch. #sprecher:mutter #stimmung:froh
 // Wohin danach (Wunsch des Autors, 19.11.2026): der Abschied auf der Treppe vor der Arena.
-Als die Halle leer wird, gehst du hinaus auf die Treppe vor der Arena. #sprecher:erzaehler
+Langsam wird die Halle leer. Draußen wartet die breite Treppe vor der Arena. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Die Gegner der Vorrunde

@@ -37,7 +37,7 @@ import re
 # Wendungen, die einen Auftritt erzählen (Erzählzeilen). Seit dem 28.11.2026 auch das Kommen von
 # draußen: Wer vorbeiläuft oder entgegenkommt, stand vorher nicht da.
 AUFTRITT = re.compile(
-    r"kommt? herein|kommen herein|steh(?:t|en) in der Tür|hält vor|h[äa]lt .* vor der|tr(?:itt|eten) ein|"
+    r"kommt? herein|kommen herein|steh(?:t|en) in der Tür|hält vor|h[äa]lt .* vor der|tr(?:itt|eten) ein\b|"
     r"betr(?:itt|eten)|kommt durch die Tür|kommt zur Tür herein|erscheint in der Tür|kommt angelaufen|"
     r"hereingestürmt|platzt herein|stürmt herein|kommt dazu|kommen dazu|steigt aus|"
     r"läuft vorbei|lauf(?:en|t) .{0,40}entgegen|komm(?:t|en) .{0,40}entgegen|kommt .{0,30}gerannt|"
@@ -64,12 +64,77 @@ def wartet_oder_vorbei(figur: dict) -> bool:
     return bool(auftritt.get("wartet") or auftritt.get("vorbei"))
 
 
+# Teile eines Namens, die allein niemanden meinen („Mr.“, „Coach“, „Big“).
+KEIN_RUFNAME = frozenset("Mr. Mrs. Ms. Miss Dr. Coach Old Big Der Die Das Ein Eine".split())
+# Kürzere Namensteile zählen nicht (Anfangsbuchstaben).
+RUFNAME_MIN = 3
+
+
+def mit_rufnamen(namen: dict[str, set[str]]) -> dict[str, set[str]]:
+    """Dieselben Namen, dazu Vor- und Nachname für sich: „Kira Vell“ → auch „Kira“ und „Vell“.
+
+    Warum (24.12.2026): „Kira kommt über den Hof gerannt“ stand im Text, Kira kam aber erst nach dem
+    Gespräch. Die Prüfung schwieg, weil sie nur „Kira Vell“ kannte; der Text nennt fast nie beides.
+    """
+    alle = {name: set(figuren) for name, figuren in namen.items()}
+    for name, figuren in namen.items():
+        for teil in name.split():
+            if len(teil) >= RUFNAME_MIN and teil[0].isupper() and teil not in KEIN_RUFNAME:
+                alle.setdefault(teil, set()).update(figuren)
+    return alle
+
+
+def _nennt(satz: str, name: str) -> bool:
+    """Steht der Name als ganzes Wort im Satz („Mira“ nicht in „Samira“)?"""
+    return re.search(rf"(?<!\w){re.escape(name)}(?!\w)", satz) is not None
+
+
+def wer_kommt(e, zeile, satz: str, text: str, namen: dict[str, set[str]]) -> set[str]:
+    """Sprecherkennungen der Figuren, die der Satz kommen lässt: die genannten, sonst wer sich vorstellt.
+
+    Eingaben: Einstieg, Erzählzeile, der Satz mit der Wendung, der ganze Text der Zeile, Namen → Figuren.
+    Beispiel: „Ein junger Mann mit einer Gitarre … kommt angelaufen.“, danach spricht Ezra → {ezra}.
+    Sonderfall: Nennt ein anderer Satz der Zeile jemanden („Ein Gast kommt herein. Hector dreht sich
+    zu ihm um.“), ist der Unbekannte nicht der nächste Sprecher.
+    """
+    genannt = {f for name, figuren in namen.items() if _nennt(satz, name) for f in figuren}
+    if genannt or any(_nennt(text, name) for name in namen):
+        return genannt
+    naechste = [z for z in e.danach(zeile) if z.knoten == zeile.knoten and z.nummer > zeile.nummer]
+    wer = next((t.group(1) for z in naechste if (t := SPRECHER.search(z.text))), "erzaehler")
+    return set() if wer in ("erzaehler", "held", "ambrose", "juno") else {wer}
+
+
 def _geholte(text: str) -> set[str]:
     """Wer in dieser Zeile mit ``#gehe`` geht (ohne den Helden)."""
     namen = set()
     for wert in GEHE_WER.findall(text):
         namen |= {teil.partition(">")[0] for teil in wert.split(";")}
     return namen - {"held", ""}
+
+
+def erzaehlte(e, lage, angaben: dict, namen: dict[str, set[str]], fund) -> list:
+    """Prüfung 2: erzählte Auftritte einer Figur, die schon dasteht (Eingaben wie ``abgaenge``)."""
+    funde = []
+    for zeile in e.zeilen:
+        text = zeile.text.split(" #")[0]
+        if "#sprecher:erzaehler" not in zeile.text and "#sprecher" in zeile.text:
+            continue
+        # Nur wer im Satz mit der Wendung steht („Ein Gast kommt herein. Hector dreht sich um.“).
+        satz = next((s for s in re.split(r"(?<=[.!?])\s+", text) if AUFTRITT.search(s)), None)
+        if satz is None:
+            continue
+        geholt = _geholte(zeile.text)
+        genannt = wer_kommt(e, zeile, satz, text, namen)
+        for name in sorted(lage.figuren):
+            figur = angaben.get((e.ort, name), {})
+            if name not in geholt and figur.get("name", "..").split(".")[1] not in genannt:
+                continue
+            if wartet_oder_vorbei(figur) and name in geholt:
+                continue
+            stelle = f"{e.dialog.partition('.')[0]}.{zeile.knoten}"
+            funde.append(fund("erzaehlt", name, stelle, e.karte, text.strip()))
+    return funde
 
 
 def beamen(e, lage, angaben: dict, fund) -> list:
@@ -98,8 +163,8 @@ def _gehende(satz: str, text: str, namen: dict[str, set[str]], zuletzt: str | No
     Das Pronomen meint die zuletzt Sprechende nur, wenn die ganze Zeile niemanden nennt (auch nicht
     Ambrose): „Ambrose ist still geworden. Er sieht nach Osten, wo die Straße verschwindet.“
     """
-    genannt = {f for n, figuren in namen.items() if n in satz for f in figuren}
-    niemand = "Ambrose" not in text and not any(n in text for n in namen)
+    genannt = {f for n, figuren in namen.items() if _nennt(satz, n) for f in figuren}
+    niemand = "Ambrose" not in text and not any(_nennt(text, n) for n in namen)
     if not genannt and niemand and zuletzt and PRONOMEN.match(satz):
         genannt = {zuletzt}
     return genannt

@@ -123,3 +123,29 @@ def test_erzaehlter_abgang_ohne_gehe():
 
     assert pruefe(ohne) == ["okaforArchiv"]
     assert pruefe(mit) == [] and pruefe(strasse) == []
+
+
+def test_rufname_und_unbekannte():
+    """Kira (24.12.2026): Der Text nennt sie beim Rufnamen, die Figur heißt „Kira Vell“; ein Unbekannter,
+    der angelaufen kommt, ist, wer danach spricht. „Ein Gast“ neben Hector ist nicht Hector."""
+    from types import SimpleNamespace as N
+
+    from pipeline.abenteuer.auftritt import Fund
+    from pipeline.abenteuer.auftritt_vorbei import erzaehlte, mit_rufnamen
+
+    namen = mit_rufnamen({"Kira Vell": {"kira"}, "Ezra": {"ezra"}, "Hector": {"hector"}, "Mira": {"mira"}})
+    lage = Kartenlage({}, {"kiraSchule", "ezra", "hector", "mira"})
+    angaben = {("ort", n): {"name": f"figur.{n.removesuffix('Schule')}.name"} for n in lage.figuren}
+
+    def kommt(*texte):
+        zeilen = [N(text=t, knoten="k", nummer=i) for i, t in enumerate(texte)]
+        e = N(dialog="datei.k", karte="ort.karte", ort="ort", zeilen=zeilen, danach=lambda z: zeilen)
+        return [f.figur for f in erzaehlte(e, lage, angaben, namen, Fund)]
+
+    assert kommt("Kira kommt über den Hof gerannt. #sprecher:erzaehler") == ["kiraSchule"]
+    assert kommt("Samira kommt angelaufen. #sprecher:erzaehler") == []
+    assert kommt("Ein Mann kommt angelaufen. #sprecher:erzaehler", "Ezra, Betreuer. #sprecher:ezra") == [
+        "ezra"
+    ]
+    gast = "Ein Gast kommt herein. Hector dreht sich um. #sprecher:erzaehler"
+    assert kommt(gast, "Kaffee? #sprecher:hector") == []

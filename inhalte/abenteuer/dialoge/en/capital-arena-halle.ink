@@ -673,7 +673,7 @@ Played in the {ligapunkte() >= 22:gold league|{ligapunkte() >= 16:silver league|
 Mom comes over and holds you tight, for a long time. #sprecher:erzaehler #gehe:mama>held #szenenbild:aus
 I saw every move. The back rank too. #sprecher:mutter #stimmung:froh
 // Wohin danach (Wunsch des Autors, 19.11.2026): der Abschied auf der Treppe vor der Arena.
-When the hall empties, you go out onto the steps in front of the arena. #sprecher:erzaehler
+The hall slowly empties. Outside, the wide steps in front of the arena are waiting. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Die Gegner der Vorrunde

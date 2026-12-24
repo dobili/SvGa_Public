@@ -73,6 +73,7 @@ VAR tabletNachtGesehen = false
 VAR revancheSiliconBay = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied spricht Ambrose nicht mehr. Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR epilogGesehen = false
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 VAR angesprochen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
@@ -235,7 +236,7 @@ I've never looked at my class's game reports that closely. #sprecher:lin #stimmu
 -> END
 
 === lin_alltag ===
-{~{abschiedGesehen:My class plays in the basement by the harbor now. I'm only here for rematches.|I looked at my class's game reports again. I'm sleeping badly.}|Come back when you want to try a new opening.|{abschiedGesehen:A wooden board is enough. It took me a long time to notice.|The screens help. I think.}} #sprecher:lin #stimmung:nachdenklich
+{~{epilogGesehen:My class plays in the basement by the harbor now. I'm only here for rematches.|{abschiedGesehen:I looked at my class's game reports again. This time I slept afterwards.|I looked at my class's game reports again. I'm sleeping badly.}}|Come back when you want to try a new opening.|{abschiedGesehen:A wooden board is enough. It took me a long time to notice.|The screens help. I think.}} #sprecher:lin #stimmung:nachdenklich
 + {nadelSiliconBay < 3} [“A rematch for a better pin?”]
     ~ revancheSiliconBay = true
     Gladly. No theory this time. #sprecher:lin #stimmung:laechelt

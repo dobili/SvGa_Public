@@ -25,6 +25,7 @@ import { anwesende } from "./statistenzeiten";
 import { mitBraucht } from "../regeln/brauchtfigur";
 import { wennMitVorbei } from "../regeln/vorbeilauf";
 import {
+  ankunftsstunde,
   aufstellungsstunde,
   gehendeFiguren,
   weltauftritt,
@@ -208,7 +209,9 @@ export async function ladeWelt(
   const erinnerung = fund.ort.art === "erinnerung";
   const begleiter = erinnerung ? [] : begleiterFuer(fund.ort.begleiter, variablen, kartenkennung);
   // Tagesabläufe (regeln/tagesablauf.ts); auf derselben Karte bleibt die Stunde des letzten Aufbaus.
-  const stunde = aufstellungsstunde(vorher, kartenkennung, stundeJetzt(stand ?? {}));
+  // Stellt das Ankunftsgespräch die Uhr weiter, zählt schon die neue Stunde (ankunftsstunde).
+  const uhr = ankunftsstunde(fund.karte.aufstellung, variablen, stundeJetzt(stand ?? {}));
+  const stunde = aufstellungsstunde(vorher, kartenkennung, uhr);
   const aufgestellt = stand
     ? nachUhr(
         ohneVerborgene,

@@ -132,6 +132,19 @@
             "wenn": { "type": "string", "minLength": 1 }
           }
         },
+        "aufstellung": {
+          "description": "Stellt das Gespräch bei der Ankunft die Uhr weiter („Am Morgen steht ihr davor“), stehen die Figuren schon nach der neuen Stunde da, solange die Bedingung gilt (regeln/auftritt.ts, ankunftsstunde). Beispiel: capitalArena.aussen → 7 Uhr, solange „nicht ankunftCapitalArenaGesehen“.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["wenn", "stunde"],
+            "properties": {
+              "wenn": { "type": "string", "minLength": 1 },
+              "stunde": { "type": "integer", "minimum": 0, "maximum": 23 }
+            }
+          }
+        },
         "zustaende": {
           "description": "Zustände der Karte (Runde 6 und 8): Bedingung (Sprache wie bei wenn) → Tiled-JSON karten/<basis>-<zustand>.json. Der letzte Eintrag, dessen Bedingung gilt, wird geladen, mit dem Hintergrund grafik/karten/<kennung>-<zustand>.png; ohne passenden Eintrag die Grundkarte. Beispiel Musikhaus: musikhausOffen → karten/port-delacroix-musikhaus-neu.json (Zustand „neu“).",
           "type": "object",

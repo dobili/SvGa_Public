@@ -5026,6 +5026,12 @@
       "karten": [
         {
           "kennung": "portDelacroix.aussen",
+          "aufstellung": [
+            {
+              "wenn": "tiefpunktGesehen und nicht vorwurfStufenGesehen",
+              "stunde": 19
+            }
+          ],
           "datei": "karten/port-delacroix-aussen.json",
           "name": "ort.portDelacroix.aussen",
           "innen": false,
@@ -5725,6 +5731,12 @@
       "karten": [
         {
           "kennung": "desertSprings.aussen",
+          "aufstellung": [
+            {
+              "wenn": "versoehnungGesehen und nicht ankunftDesertSpringsGesehen",
+              "stunde": 7
+            }
+          ],
           "datei": "karten/desert-springs-aussen.json",
           "zustaende": {
             "highwayAufbruchGesehen": "karten/desert-springs-aussen-meisterschaft.json"
@@ -6307,6 +6319,12 @@
         },
         {
           "kennung": "hochebene.schule",
+          "aufstellung": [
+            {
+              "wenn": "annekSchachGelernt und nicht diplomtagAufgebaut",
+              "stunde": 7
+            }
+          ],
           "datei": "karten/hochebene-schule.json",
           "name": "ort.hochebene.schule",
           "innen": false,
@@ -7248,6 +7266,9 @@
       "karten": [
         {
           "kennung": "crossroads.aussen",
+          "aufstellung": [
+            { "wenn": "nicht ankunftCrossroadsGesehen", "stunde": 19 }
+          ],
           "datei": "karten/crossroads-aussen.json",
           "name": "ort.crossroads.aussen",
           "innen": false,
@@ -7794,6 +7815,7 @@
       "karten": [
         {
           "kennung": "pinewoodCamp.aussen",
+          "aufstellung": [{ "wenn": "nicht ankunftCampGesehen", "stunde": 12 }],
           "geraeusch": "klang/camp.m4a",
           "datei": "karten/pinewood-camp-aussen.json",
           "name": "ort.pinewoodCamp.aussen",
@@ -8094,6 +8116,9 @@
       "karten": [
         {
           "kennung": "ghostTown.aussen",
+          "aufstellung": [
+            { "wenn": "nicht ankunftGhostTownGesehen", "stunde": 12 }
+          ],
           "datei": "karten/ghost-town-aussen.json",
           "name": "ort.ghostTown.aussen",
           "innen": false,
@@ -8675,6 +8700,12 @@
       "karten": [
         {
           "kennung": "capitalArena.aussen",
+          "aufstellung": [
+            {
+              "wenn": "abeGetroffen und nicht ankunftCapitalArenaGesehen",
+              "stunde": 7
+            }
+          ],
           "datei": "karten/capital-arena-aussen.json",
           "name": "ort.capitalArena.aussen",
           "innen": false,
@@ -8699,6 +8730,10 @@
           "datei": "karten/capital-arena-halle.json",
           "name": "ort.capitalArena.halle",
           "innen": true,
+          "eingang": {
+            "dialog": "capital-arena-aussen.halle_betreten",
+            "wenn": "nicht arenaGesehen"
+          },
           "musik": "musik/arena.m4a"
         },
         {
@@ -8775,7 +8810,7 @@
           "name": "figur.turnierleiterin.name",
           "sprite": "figuren/turnierleiterin.png",
           "dialog": "capital-arena-halle.turnierleiterin",
-          "nachtszene": "nicht arenaGesehen oder (finaleTischGesehen und nicht finaleBesprochen)"
+          "nachtszene": "finaleTischGesehen und nicht finaleBesprochen"
         },
         {
           "kennung": "capitalArena.linTreppe",
@@ -8789,7 +8824,6 @@
         },
         {
           "kennung": "capitalArena.lin",
-          "nachtszene": "nicht arenaGesehen",
           "name": "figur.lin.name",
           "sprite": "figuren/lin.png",
           "dialog": "capital-arena-halle.lin"
@@ -8833,7 +8867,6 @@
         },
         {
           "kennung": "capitalArena.nova",
-          "nachtszene": "nicht arenaGesehen",
           "name": "figur.nova.name",
           "sprite": "figuren/nova.png",
           "dialog": "capital-arena-halle.nova",
@@ -9173,7 +9206,8 @@
             "karte": "capitalArena.halle",
             "ausloeser": "halleAusgang"
           },
-          "nachher": true
+          "nachher": true,
+          "wenn": "arenaGesehen oder (stunde >= 7 und stunde < 21)"
         },
         {
           "name": "halleAusgang",

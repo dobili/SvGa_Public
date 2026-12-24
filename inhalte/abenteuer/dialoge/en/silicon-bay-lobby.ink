@@ -83,7 +83,7 @@ Have you been to Theo yet? He measures everyone – me too. #sprecher:victor #st
     -> wahl
 }
 ~ speicherstiftErhalten = true
-{rivale} is standing in front of you, as if waiting for a while already. Then {rivale} holds out a memory stick. #sprecher:erzaehler
+{rivale} is standing in front of you, as if {rv_er} had been waiting for a while. Then {rivale} holds out a memory stick. #sprecher:erzaehler
 The academy's game reports. Every game from last year, training and tournament. #sprecher:victor #stimmung:nachdenklich
 Take a look at them. #sprecher:victor #stimmung:nachdenklich
 * [“Why?”]

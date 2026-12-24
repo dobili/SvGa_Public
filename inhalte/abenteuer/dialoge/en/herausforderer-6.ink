@@ -658,7 +658,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 - ausgangHerausfordererSamira == "sieg":
     {
     - siegeHerausfordererSamira >= 3:
-        You paint with little colour and win. David would like that. #sprecher:botSamira #stimmung:laechelt
+        You paint with little color and win. David would like that. #sprecher:botSamira #stimmung:laechelt
     - siegeHerausfordererSamira == 2:
         Sacrificed wrongly again. I still like the picture. #sprecher:botSamira #stimmung:ueberrascht
     - else:

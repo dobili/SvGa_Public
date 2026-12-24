@@ -28,7 +28,7 @@ VAR wiederUm = ""
 -> END
 
 === schachbrett_leer ===
-{~An empty board. Someone has taken the pieces along.|A board without pieces. One square is a little paler than the others.} #sprecher:erzaehler
+{~An empty board. Someone has taken the pieces.|A board without pieces. One square is a little paler than the others.} #sprecher:erzaehler
 -> END
 
 === kasse ===

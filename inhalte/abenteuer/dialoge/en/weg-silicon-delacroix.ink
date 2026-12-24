@@ -432,7 +432,7 @@ Have another look at the three slips. The board's nailed down; it'll wait. #spre
 === schiffskoch_unterwegs ===
 {
 - tageszeit == "tag":
-    Mr. Ruiz is standing on the jetty by the dyke, apron still on, looking at the water. #sprecher:erzaehler
+    Mr. Ruiz is standing on the dock by the dyke, apron still on, looking at the water. #sprecher:erzaehler
     Break. Twenty minutes without onions. #sprecher:schiffskoch #stimmung:laechelt
 - else:
     Mr. Ruiz sits outside on a row of seats in front of the saloon, his chef's hat beside him, eating his own soup. #sprecher:erzaehler

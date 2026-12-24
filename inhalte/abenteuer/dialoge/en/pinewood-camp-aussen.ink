@@ -307,7 +307,7 @@ You make a wish and know it won't come true. That's all right. #sprecher:erzaehl
 === tandem_angebot ===
 // Plausibilität Nebenquests (11.12.2026): Dex und Mae sind nachts zu Hause (Tagesablauf).
 {tageszeit == "nacht":
-    It's quiet by the fire. Dex and Mae are asleep; tandem will have to wait till tomorrow. #sprecher:erzaehler
+    It's quiet by the fire. Dex and Mae are asleep; Bughouse will have to wait till tomorrow. #sprecher:erzaehler
     -> END
 }
 Sam waves a knight. Dex and Mae are already sitting at the second board. #sprecher:erzaehler #gehe:sam>held
@@ -495,7 +495,7 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
     Cocoa first, then whistle. Things start at eight. #sprecher:ezra #stimmung:froh
 - else:
     {ezraGetroffen:Ezra|A young man with a whistle round his neck} is standing at the picnic table, handing sandwiches to a line of hungry kids. #sprecher:erzaehler
-    Lunch! At one we carry on, canoes and robber chess. #sprecher:ezra #stimmung:froh
+    Lunch! At one we carry on, canoes and Losing Chess. #sprecher:ezra #stimmung:froh
 }
 -> END
 

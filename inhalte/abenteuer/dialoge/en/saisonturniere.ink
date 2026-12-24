@@ -109,7 +109,7 @@ The tournament wasn’t finished. Do you want to start again? #sprecher:turnierl
 === schnee_gewonnen_schon ===
 You already won this winter’s snow tournament. Your name is at the top of the list. #sprecher:turnierleiterin #stimmung:laechelt
 + [“I’ll play again anyway.”]
-    Gladly. No prize this time, just for the honour. #sprecher:turnierleiterin #stimmung:lacht
+    Gladly. No prize this time, just for the honor. #sprecher:turnierleiterin #stimmung:lacht
     -> schnee_start
 + [“See you next winter.”]
     See you then. #sprecher:turnierleiterin #stimmung:laechelt
@@ -220,7 +220,7 @@ The tournament wasn’t finished. Do you want to start again? #sprecher:turnierl
 === strand_gewonnen_schon ===
 You already won this summer’s beach tournament. Your name is at the top of the list. #sprecher:turnierleiterin #stimmung:laechelt
 + [“I’ll play again anyway.”]
-    Gladly. No prize this time, just for the honour. #sprecher:turnierleiterin #stimmung:lacht
+    Gladly. No prize this time, just for the honor. #sprecher:turnierleiterin #stimmung:lacht
     -> strand_start
 + [“See you next summer.”]
     See you then. #sprecher:turnierleiterin #stimmung:laechelt

@@ -757,7 +757,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 - ausgangHerausfordererFelix == "sieg":
     {
     - siegeHerausfordererFelix >= 3:
-        I'm learning the middlegame now. Moritz says there's nothing to it. He's wrong. #sprecher:botFelix #stimmung:laechelt
+        I'm learning the middlegame now. Moritz says there's nothing in it. He's wrong. #sprecher:botFelix #stimmung:laechelt
     - siegeHerausfordererFelix == 2:
         After move ten again. I need to learn more. #sprecher:botFelix #stimmung:ueberrascht
     - else:

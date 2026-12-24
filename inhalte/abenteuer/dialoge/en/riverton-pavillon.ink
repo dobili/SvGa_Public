@@ -243,7 +243,7 @@ Who'd have thought. #sprecher:slick #stimmung:laechelt
 // nicht, solange der Held auf ihr steht.
 === slick_bis_montag ===
 Slick folds the chess clocks shut, one after another, and stacks them in a box. #sprecher:erzaehler #schwenk:slick
-Come back on Monday. Then you'll see what they make of my pavilion. #sprecher:slick #stimmung:ernst
+Come back on Monday. Then you'll see what they're turning my pavilion into. #sprecher:slick #stimmung:ernst
 -> END
 
 === eingang_pavillon ===

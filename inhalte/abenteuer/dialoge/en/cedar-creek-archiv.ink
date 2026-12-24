@@ -101,7 +101,7 @@ Wherever the floor is dry. #sprecher:okafor #stimmung:laechelt
 === ordnen_wahl ===
 She reads out the years. “1972.” #sprecher:erzaehler
 * [To the left]
-    Right. #sprecher:okafor #stimmung:laechelt
+    No. To the right. #sprecher:okafor #stimmung:laechelt
 * [To the right]
     Good. #sprecher:okafor #stimmung:laechelt
 - One box is so soaked that the bottom gives way. Newspapers slide out, brown and soft as autumn leaves. #sprecher:erzaehler
@@ -119,7 +119,7 @@ It stayed dry. #sprecher:erzaehler
 === ordnen_fertig ===
 ~ archivGeordnet = true
 Where I come from we say: whoever only watches their own path falls into the hole beside it. #sprecher:okafor #stimmung:nachdenklich
-I read the calendar and never looked in the box next to it. #sprecher:okafor #stimmung:bitter
+I read the almanac and never looked in the box next to it. #sprecher:okafor #stimmung:bitter
 I have to go up. Otherwise Prudence will close out the register wrong. #sprecher:okafor #stimmung:laechelt
 You'll find your way. #sprecher:okafor #stimmung:laechelt
 // Gehweg (gehweg.karten.test.ts, 7.12.2026): Das Ziel 10,2 lag in der Wand an der Treppe,

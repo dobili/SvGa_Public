@@ -105,7 +105,7 @@ VAR amplatz = true
 === bot_tom_erst ===
 ~ getroffenBotTom = true
 {amplatz:A boy looks at you as if he'd been waiting for you.|A boy waves at you as if he'd been looking out for you.} #sprecher:erzaehler
-I'm Tom. My grandpa Wolff showed me chess, and since Monday I know how! #sprecher:botTom #stimmung:laechelt
+I'm Tom. My grandpa Wolff showed me chess, and I've known how since Monday! #sprecher:botTom #stimmung:laechelt
 My plan is really simple: all my pieces at your king. All at once. #sprecher:botTom #stimmung:laechelt
 So far it's never worked. But someday it will. #sprecher:botTom #stimmung:laechelt
 -> bot_tom_rat ->

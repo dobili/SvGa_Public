@@ -267,7 +267,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     - siegeHerausfordererLina >= 3:
         Maybe I'll castle after all. But only once. #sprecher:botLina #stimmung:laechelt
     - siegeHerausfordererLina == 2:
-        My king wondered again. And rightly again. #sprecher:botLina #stimmung:ueberrascht
+        My king was surprised again. And with good reason again. #sprecher:botLina #stimmung:ueberrascht
     - else:
         My king was surprised. This time with good reason. #sprecher:botLina #stimmung:ueberrascht
     }
@@ -657,7 +657,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 - ausgangHerausfordererPhilipp == "sieg":
     {
     - siegeHerausfordererPhilipp >= 3:
-        I think a king is worth more than all the coins. I need to rebook that. #sprecher:botPhilipp #stimmung:laechelt
+        I think a king is worth more than all the coins. I'll have to redo my books. #sprecher:botPhilipp #stimmung:laechelt
     - siegeHerausfordererPhilipp == 2:
         More pawns again and still lost. The sums don't add up. #sprecher:botPhilipp #stimmung:ueberrascht
     - else:
@@ -855,9 +855,9 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 - ausgangHerausfordererElla == "sieg":
     {
     - siegeHerausfordererElla >= 3:
-        I have a whole page of just your wins. Frau Albrecht should see it. #sprecher:botElla #stimmung:laechelt
+        I have a whole page of just your wins. Mrs. Albrecht should see it. #sprecher:botElla #stimmung:laechelt
     - siegeHerausfordererElla == 2:
-        Written down: won again. That's no accident any more. #sprecher:botElla #stimmung:ueberrascht
+        Written down: won again. That's no accident anymore. #sprecher:botElla #stimmung:ueberrascht
     - else:
         Written down: won. You've gotten better. #sprecher:botElla #stimmung:ueberrascht
     }

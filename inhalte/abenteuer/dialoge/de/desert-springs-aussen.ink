@@ -246,9 +246,9 @@ Eine Minute später: „Landesmeisterschaft im Sommer. Nova spielt auch.“ #spr
 Der letzte Satz gefällt dir nicht. #sprecher:erzaehler #pause
 // Befund des Autors (11.12.2026): Danach war nicht klar, wohin es geht; Mamas Nachricht nennt den Bahnhof.
 Die letzte Nachricht ist von Mama: „Ich komme mit dem Zug aus Port Delacroix. Hol mich am Bahnhof ab.“ #sprecher:erzaehler #schwenk:bahnhof
-Das Tablet von Theo, dem Jungen mit den Zahlen. Es liegt in deinem Rucksack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht #schwenk:held
-Gib es ihm zurück, wenn du ihn siehst. #sprecher:ambrose #stimmung:nachdenklich
-Ich brauche es nicht mehr. #sprecher:ambrose #stimmung:still
+Die leuchtende Tafel von Theo, dem Jungen mit den Zahlen. Sie liegt in deinem Rucksack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht #schwenk:held
+Gib sie ihm zurück, wenn du ihn siehst. #sprecher:ambrose #stimmung:nachdenklich
+Ich brauche sie nicht mehr. #sprecher:ambrose #stimmung:still
 * [„Sicher?“]
 - Nein. Aber ich hoffe es. #sprecher:ambrose #stimmung:lachtOhneSpott
 Und ich habe es geprüft, so gut ich kann. #sprecher:ambrose #stimmung:lachtOhneSpott

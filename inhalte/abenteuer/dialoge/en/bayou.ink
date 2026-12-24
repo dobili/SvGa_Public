@@ -162,7 +162,7 @@ After move 20 the score sheet stops. Nobody wrote down the rest, and it's White 
 -> pepe_angebot
 
 === pepe_angebot ===
-+ [Play on from the position with Ambrose's side]
++ [Play on from the position on Ambrose's side]
     Go on, then. I want to see if the old stuff is still worth anything. #sprecher:pepe #stimmung:laechelt
     ~ beginnePartie("bayou.hausboot")
     -> END
@@ -258,7 +258,7 @@ A little tin finch hangs from the fish trap at the dock. Stuck between the meshe
     {theronGetroffen:Theron|A man with flying goggles on his forehead} is standing at the table in the crawfish shack, peeling crawfish. #sprecher:erzaehler
     Lunch. Peeling crawfish is like fog chess: you feel more than you see. #sprecher:theron #stimmung:laechelt
 - else:
-    {theronGetroffen:Theron|A man with flying goggles on his forehead} is standing at the far end of the jetty, watching the evening mist. #sprecher:erzaehler
+    {theronGetroffen:Theron|A man with flying goggles on his forehead} is standing at the far end of the dock, watching the evening mist. #sprecher:erzaehler
     The propeller's asleep. Tomorrow morning in the fog again. #sprecher:theron #stimmung:laechelt
 }
 -> END

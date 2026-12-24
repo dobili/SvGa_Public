@@ -72,7 +72,7 @@ Sacks of gray canvas, stiff with age, each one sealed with a lump of wax. #sprec
     A very old man in a vest comes over. He looks after the museum. #sprecher:erzaehler #gehe:teague>held
 }
 Mail from eighteen sixty-six. The line was closed for three months, and the postmaster had the fever. #sprecher:teague #stimmung:nachdenklich #schwenk:12,8
-Then came a new postmaster, then a new railroad, then came I. Nobody has ever opened them. #sprecher:teague #stimmung:nachdenklich
+Then came a new postmaster, then a new railroad, then me. Nobody has ever opened them. #sprecher:teague #stimmung:nachdenklich
 + [“Why not?”]
 - Because you don't break a seal, my child. You solve it. #sprecher:teague #stimmung:laechelt
 Little pieces in a grid are pressed into the wax. #sprecher:erzaehler #bild:siegel_stellung

@@ -202,7 +202,7 @@ Ruben calls over from the quay. #sprecher:erzaehler
 The Belle's about to cast off. 5 coins a trip. Where to? #sprecher:ruben #stimmung:laechelt
 * {muenzen < 5} [Come aboard (5 coins)]
     You don't have enough coins. Ruben shrugs. #sprecher:erzaehler
-    Come back when your purse is right. #sprecher:ruben #stimmung:laechelt
+    Come back when you've got the fare. #sprecher:ruben #stimmung:laechelt
     -> END
 * {muenzen >= 5} [To Riverton (5 coins)]
     ~ zahle(5)
@@ -242,7 +242,7 @@ Take another look at the knots before you untie the next one. #sprecher:erzaehle
 // Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Imogen und der Schiffer essen mittags im
 // Gasthaus und sitzen abends noch eine Weile dort. Dort erzählt ihr Dialog nicht von Schleuse und Kai.
 === imogen_unterwegs ===
-Imogen sits in the inn over a bowl of soup, her key ring beside the plate. #sprecher:erzaehler
+Imogen sits in the inn over a bowl of soup, her key ring beside it. #sprecher:erzaehler
 {tageszeit == "abend":Quitting time. The lock is asleep, the board's still hanging outside. I'll be back there first thing tomorrow.|Lunch. The lock can wait, and so can the board. Come and find me at the board later.} #sprecher:imogen #stimmung:laechelt
 -> END
 

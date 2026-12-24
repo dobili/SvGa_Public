@@ -186,7 +186,7 @@ I won't start without your team. The bus from Maple Falls stops outside at the b
 ~ lesesaalMorgen = true
 // Spieltest 8.12.2026 abends: Im Lesesaal liegen zwei Schlafsäcke (Fassung lesesaal), keine Matten;
 // Szenenbild lesesaalNacht (S3, 8.12.2026): Juno schläft im grünen Schlafsack, der graue ist leer.
-Two sleeping bags lie in front of the chess table, a green one and a grey one. #sprecher:erzaehler #musik:aus #schwenk:11,11
+Two sleeping bags lie in front of the chess table, a green one and a gray one. #sprecher:erzaehler #musik:aus #schwenk:11,11
 Juno is yawning before you've got your shoes off. #sprecher:erzaehler #schwenk:held
 Moonlight falls through the tall windows. Juno is already asleep in the green sleeping bag, one hand on the pillow. #sprecher:erzaehler #szenenbild:lesesaalNacht
 Above you the clock in the little tower ticks. Then you hear nothing more. #sprecher:erzaehler #pause:2
@@ -353,7 +353,7 @@ You've been looking all day like you need to talk to someone. #sprecher:juno #st
 ~ dexGetroffen = true
 // S3 (8.12.2026): Der Roboter steht jetzt im Bild neben Dex (Klappe offen, ein Auge fehlt).
 A boy with goggles pushed up on his forehead, a board in front of him. #sprecher:erzaehler
-Next to him stands a tin robot. The hatch on its belly is open, colourful wires spill out, one eye is missing, and the right arm is just a bundle of wires. #sprecher:erzaehler
+Next to him stands a tin robot. The hatch on its belly is open, colorful wires spill out, one eye is missing, and the right arm is just a bundle of wires. #sprecher:erzaehler
 Dex. Hold this. #sprecher:dex #stimmung:neutral
 He presses a pair of pliers into your hand. #sprecher:erzaehler
 My robot. Almost done. It's always almost done. #sprecher:dex #stimmung:nachdenklich
@@ -399,7 +399,7 @@ Will you play me? Grandma only plays once I say yes. #sprecher:dex #stimmung:neu
     -> END
 
 === dex_partie_wieder ===
-Another try? I found the fault. In you, not in me. #sprecher:dex #stimmung:laechelt
+Another try? I found the fault. On your side, not mine. #sprecher:dex #stimmung:laechelt
 * [“One more.”]
     ~ beginnePartie("cedarCreek.dexPartie")
     -> END
@@ -567,7 +567,7 @@ And why do you suppose it's standing there? #sprecher:okafor #stimmung:nachdenkl
 // Partie frei gespielt ist; erzählt nur Okafors Haltung, keine Lage. Setzt clubkampfBauerGesehen nicht.
 === clubkampf_bauer_rueckfall ===
 {clubkampfBauerGesehen: -> END}
-Okafor leans back and looks at you, not at the board. #sprecher:erzaehler #musik:aus
+Mrs. Okafor leans back and looks at you, not at the board. #sprecher:erzaehler #musik:aus
 Before you take something, ask yourself why it's being offered. #sprecher:okafor #stimmung:nachdenklich #pause:2
 You count before you move. Once, twice. #sprecher:erzaehler #musik:karte
 -> END

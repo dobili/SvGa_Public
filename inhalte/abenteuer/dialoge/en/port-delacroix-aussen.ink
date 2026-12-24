@@ -395,7 +395,7 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
 === batiste_unterwegs ===
 {
 - tageszeit == "morgen":
-    Mr. Batiste is standing on the jetty, looking at the water. There's still pitch on his hands. #sprecher:erzaehler
+    Mr. Batiste is standing on the dock, looking at the water. There's still pitch on his hands. #sprecher:erzaehler
     First you look at the water, then at the boat. The water tells you what the boat needs. #sprecher:batiste #stimmung:laechelt
 - tageszeit == "tag":
     Mr. Batiste is standing in the coffee shop, eating a sandwich on his feet. #sprecher:erzaehler

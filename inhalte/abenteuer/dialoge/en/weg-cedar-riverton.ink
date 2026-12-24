@@ -128,7 +128,7 @@ At a hut beside the tracks sits a man in uniform. On a crate, a board and a cloc
 Break time. Twenty minutes, then the eleven-oh-seven comes through – who's up? #sprecher:schaffner #stimmung:laechelt
 Me! #sprecher:juno #stimmung:froh
 Juno plays as if the house were on fire. She loses a bishop, a rook, and knocks over her own king laughing. #sprecher:erzaehler
-I won on time. My bishop's still offended, though. #sprecher:juno #stimmung:froh
+I won on the clock, just not on the board. My bishop's still offended, though. #sprecher:juno #stimmung:froh
 -> quinn_angebot
 
 // Kapitel 17: Der Güterzug, lange bevor man ihn sieht; Ambroses erste Andeutung von 1866.

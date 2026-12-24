@@ -90,7 +90,7 @@ You gathered the boards. The first one is yours. #sprecher:odile #stimmung:laech
 {
 - not musikhausOffen:
     // Plausibilität Nebenquests (11.12.2026): Mabel steht draußen auf der Straße (Szene port-delacroix-aussen), nicht in der Ruine.
-    A brass player practises in front of the construction fence, her music stand battered. Inside they are still building; chess comes back once the music house is open again. #sprecher:erzaehler
+    A brass player practices in front of the construction fence, her music stand battered. Inside they are still building; chess comes back once the music house is open again. #sprecher:erzaehler
     Then we play Chess960. The pieces stand differently every time, like a new piece of music. Come back when we open. #sprecher:blaeser #stimmung:froh #brett:schach960
     -> END
 - not blaeserGetroffen: -> blaeser_regel
@@ -127,7 +127,7 @@ Then the band plays the next one. #sprecher:blaeser #stimmung:lacht
     ~ beginnePartie("portDelacroix.schach960Set1")
     -> END
 + [“Not now.”]
-    Inside, the band plays till midnight. I practise out here till it's my turn. #sprecher:blaeser #stimmung:lacht
+    Inside, the band plays till midnight. I practice out here till it's my turn. #sprecher:blaeser #stimmung:lacht
     -> END
 
 === blaeser_set2 ===
@@ -214,7 +214,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
     ~ beginnePartie("portDelacroix.schach960Set1")
     -> END
 + [“Not now.”]
-    Inside, the band plays till midnight. I practise out here till it's my turn. #sprecher:blaeser #stimmung:lacht
+    Inside, the band plays till midnight. I practice out here till it's my turn. #sprecher:blaeser #stimmung:lacht
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
@@ -239,7 +239,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
     ~ beginnePartie("portDelacroix.schach960Set2")
     -> END
 + [“Not now.”]
-    Inside, the band plays till midnight. I practise out here till it's my turn. #sprecher:blaeser #stimmung:lacht
+    Inside, the band plays till midnight. I practice out here till it's my turn. #sprecher:blaeser #stimmung:lacht
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
@@ -262,7 +262,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
     ~ beginnePartie("portDelacroix.schach960Set3")
     -> END
 + [“Not now.”]
-    Inside, the band plays till midnight. I practise out here till it's my turn. #sprecher:blaeser #stimmung:lacht
+    Inside, the band plays till midnight. I practice out here till it's my turn. #sprecher:blaeser #stimmung:lacht
     -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt blaeser zu manchen Stunden

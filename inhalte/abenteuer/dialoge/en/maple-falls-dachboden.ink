@@ -566,7 +566,7 @@ From the living room downstairs Mom calls: “{held}? The pizza's warm! And brin
 - nadelMapleFalls == 0 and siegeMapleFallsSamPartie + remisMapleFallsSamPartie == 0: First the boy by the window, then the coach. One must have some order. #sprecher:ambrose #stimmung:laechelt
 - nadelMapleFalls == 0: The coach is waiting. #sprecher:ambrose #stimmung:laechelt
 - not kenntHale: A pin on your collar. In my day there was wine for that; for you there's lemonade. #sprecher:ambrose #stimmung:lacht
-- endeAkt1Gesehen and not ankunftRivertonGesehen: Riverton, child. The forest trail begins at the jetty, and your friend already has her backpack on. #sprecher:ambrose #stimmung:laechelt
+- endeAkt1Gesehen and not ankunftRivertonGesehen: Riverton, child. The forest trail begins at the dock, and your friend already has her backpack on. #sprecher:ambrose #stimmung:laechelt
 - endeAkt1Gesehen: The road goes on, but not today. Get some rest. #sprecher:ambrose #stimmung:laechelt
 - ankunftCedarCreekGesehen: Cedar Creek. A clock you can hear through the ceiling, and a woman who reads footnotes. Your team is waiting there, child. #sprecher:ambrose #stimmung:nachdenklich
 - else: Cedar Creek? I've never heard the name. #sprecher:ambrose #stimmung:lacht
@@ -628,7 +628,7 @@ He has no idea what a fridge is. And he's too proud to ask. #sprecher:erzaehler
 * [“And whose move is it?”]
 - His. #sprecher:ambrose #stimmung:still #pause:3
 At some point you're lying in bed again. #sprecher:erzaehler #stelle:held>13,8>liegt
-Just before your eyes close, you think: Mom was right. White stands better. #sprecher:erzaehler
+Just before your eyes close, you think: Mom was right. White is better. #sprecher:erzaehler
 You just don't know how you know that. #sprecher:erzaehler #musik:ambrose #geraeusch:aus
 // Erstspieler-Durchgang 20.11.2026: Der Morgen war nicht erzählt; draußen hieß es plötzlich „Guten
 // Morgen“, und keine Quest nannte das nächste Ziel. Jetzt der Morgen und der Weg zur Schule.

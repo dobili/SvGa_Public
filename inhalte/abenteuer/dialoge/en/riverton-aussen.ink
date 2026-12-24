@@ -365,7 +365,7 @@ Next to it, a note in scrawly handwriting: “Found it here. Keep it, I only pla
 // ---------------------------------------------------------------- Anleger am Kanalbecken (Runde 6)
 
 === anleger_schild ===
-A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport – Ironwood. Trips on announcement.” #sprecher:erzaehler
+A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport – Ironwood. Departures as announced.” #sprecher:erzaehler
 -> anleger_fahrt
 
 // Kapitän Ruben am Anleger (Figur mit wenn lastkahnFrei, 12.12.2026): direkt in den Fahrtteil.
@@ -384,7 +384,7 @@ A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport �
         -> END
     * {muenzen < 5} [Ride along (5 coins)]
         You don't have enough coins. Ruben grumbles. #sprecher:erzaehler
-        Come back when your purse is right. #sprecher:ruben #stimmung:laechelt
+        Come back when you've got the fare. #sprecher:ruben #stimmung:laechelt
         -> END
     * [Stay here]
         -> END
@@ -403,5 +403,5 @@ The workshop is closed. A bike that doesn't get finished today gets finished tom
 -> END
 
 === unterschriftenliste ===
-Two old programs from the park tournament lie on the picnic table. On their backs Slick has written a list against the takeover. Lots of names, some in children's handwriting. #sprecher:erzaehler
+Two old programs from the park tournament lie on the picnic table. On their backs Slick has written a petition against the takeover. Lots of names, some in children's handwriting. #sprecher:erzaehler
 -> END

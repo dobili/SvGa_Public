@@ -243,13 +243,13 @@ She pins it on you herself, a little crooked. #sprecher:erzaehler #klang:fanfare
 === coach_nach_niederlage ===
 // Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
 // Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
-{zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:That was quick. Too quick, for you and for me.|That wasn't it for today. But you fought well in the opening.} #sprecher:coachDelgado #stimmung:laechelt
+{zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:That was quick. Too quick, for you and for me.|Today wasn't your day. But you fought well in the opening.} #sprecher:coachDelgado #stimmung:laechelt
 Again? I've got time, and cookies. #sprecher:coachDelgado #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
     {zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:You didn't count. Not once.|The coach is right about the opening. After that you stopped counting.} #sprecher:ambrose #stimmung:nachdenklich
-    Count first, then count again. #sprecher:ambrose #stimmung:nachdenklich
+    Count first, then try again. #sprecher:ambrose #stimmung:nachdenklich
     -> besprechung_ankuendigen ->
 }
 * [“Again.”]

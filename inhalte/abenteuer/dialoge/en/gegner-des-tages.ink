@@ -89,7 +89,7 @@ A full game from the starting position, cards allowed. The first win of the day 
 - else:
     There's only a prize for the first win of the day. #sprecher:erzaehler
 }
-Tomorrow someone else will challenge you. Who, it says in the journal. #sprecher:erzaehler
+Tomorrow someone else will challenge you. The journal will tell you who. #sprecher:erzaehler
 -> END
 
 === nochmal ===

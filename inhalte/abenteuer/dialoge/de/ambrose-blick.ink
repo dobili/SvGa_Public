@@ -1236,7 +1236,7 @@ Mein Vater hätte ihn aufgeschraubt, um nachzusehen, wo das Klavier steckt. #spr
 
 === blick_siliconBay_hafen_faehre ===
 {ambroseFehlt(): -> END}
-Die Fähre dort: kein Schaufelrad, kein Kessel, kein Heizer mit schwarzem Gesicht. Sie brummt nur und fährt. #sprecher:ambrose #stimmung:nachdenklich #schwenk:41,34
+Die Fähre dort: kein Schaufelrad, kein Kessel, kein Heizer voller Ruß. Sie brummt nur und fährt. #sprecher:ambrose #stimmung:nachdenklich #schwenk:41,34
 Ein Dampfer hat geschnauft wie ein Tier. Man wusste, dass er sich anstrengt. Das hier ist höflicher, aber ich traue ihm weniger. #sprecher:ambrose #stimmung:laechelt
 * [Dafür ist sie pünktlich. #gedanke]
     Pünktlich. Ein Dampfer kam, wenn der Fluss es erlaubte. Man lernte Geduld oder Kartenspielen. #sprecher:ambrose #stimmung:lacht

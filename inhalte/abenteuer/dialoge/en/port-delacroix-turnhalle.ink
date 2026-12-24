@@ -154,7 +154,7 @@ Ninety-eight percent. #sprecher:erzaehler
 - He doesn't look at Remy, and not at you. He looks at the king in the corner. #sprecher:erzaehler
 He's not entirely wrong. #sprecher:ambrose #stimmung:still #pause:4
 Only you hear it. It's the worst thing he has ever said to you. #sprecher:erzaehler
-* [“That was their move. From the tablet.”]
+* [“That was the machine's move. From the tablet.”]
 - It was correct. #sprecher:ambrose #stimmung:nachdenklich
 * [“It wasn't mine!”]
 - The gym hears it. It doesn't understand, but it hears. #sprecher:erzaehler
@@ -436,10 +436,10 @@ Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laec
 // Befund 15 (10.12.2026): Der Junge aus dem Notzelt spielt im Simultan am zweiten Brett.
 === notzeltjunge ===
 {not simultanAngeboten:
-    “I practised knight moves all morning,” the boy says. “In case someone ever plays me.” #sprecher:erzaehler
+    “I practiced knight moves all morning,” the boy says. “In case someone ever plays me.” #sprecher:erzaehler
     -> END
 }
-“I'm on the second board,” the boy says. “I practised knight moves all morning.” #sprecher:erzaehler
+“I'm on the second board,” the boy says. “I practiced knight moves all morning.” #sprecher:erzaehler
 {portDelacroixSimultanVersucht: “This time I'll pay more attention.”|“You start on the left, then it's my turn. I'll wait here.”} #sprecher:erzaehler
 -> END
 

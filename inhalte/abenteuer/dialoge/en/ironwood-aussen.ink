@@ -201,7 +201,7 @@ Otherwise I'd come along. Juno, you keep an eye out. #sprecher:mutter #stimmung:
 I always keep an eye out. #sprecher:juno #stimmung:laechelt
 You lose your hat when you're wearing it. #sprecher:mutter #stimmung:lacht
 But I notice. #sprecher:juno #stimmung:laechelt
-Mom pulls you close, short and tight. Since her game at the steel board she does that more often. #sprecher:erzaehler
+Mom pulls you close, quick and tight. Since her game at the steel board she does that more often. #sprecher:erzaehler
 Take a good look at everything. And don't believe everything that glitters. #sprecher:mutter #stimmung:nachdenklich
 I once played a tournament in one of those glass boxes. You freeze in there, and you don't know why. #sprecher:mutter #stimmung:denktNach
 Juno presses a small wooden box with stickers into your hand. On the lid, in pink letters: “Club Journal, Field Office.” #sprecher:erzaehler #bild:reisebrett
@@ -231,7 +231,7 @@ A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #sti
 === bus_silicon_bay_einsteigen ===
 * [Get on]
     Juno and you get on; Mom waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
-    The bus pulls away, south along the highway. The snow falls behind you. #sprecher:erzaehler #szenenbild:fernbusWinter
+    The bus pulls away, south along the highway. You leave the snow behind. #sprecher:erzaehler #szenenbild:fernbusWinter
     At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
     // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.
     “Last stop,” the driver calls. “Into the city you go on foot, west along the road to the glass bridge.” #sprecher:erzaehler
@@ -395,7 +395,7 @@ Mom has driven you here. {mamaSpielt:She went straight inside, to Big Joe.|She i
 There are more people behind the gate than at a shift change. #sprecher:erzaehler #stelle:victor>66,23
 Nobody talks loudly. #sprecher:erzaehler #stelle:grahamHale>66,21
 A new sign hangs on the factory gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:schild_werkstor
-Underneath, smaller: “In the premises of the former works canteen.” #sprecher:erzaehler #bild:aus
+Underneath, smaller: “In the premises of the former works cafeteria.” #sprecher:erzaehler #bild:aus
 The club stays, of course. At the new tables, at the same times, free of charge. #sprecher:grahamHale #stimmung:laechelt #klang:konzern
 With a coach who never gets tired. #sprecher:grahamHale #stimmung:laechelt
 He believes it. That's the terrible part. #sprecher:erzaehler
@@ -470,7 +470,7 @@ She beams for a week. #sprecher:erzaehler
 ~ weihnachtenGesehen = true
 -> dezember_treppe ->
 On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
-On the second day of Christmas Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
+The day after Christmas Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
 On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5 #stelle:mamaBus>18,28
 A few days after New Year you pack your backpack for Silicon Bay. Mom takes you to the bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
 ~ reise("ironwood.aussen", "bushaltestelle")
@@ -511,7 +511,7 @@ They carry the boxes to the van. #sprecher:erzaehler
 ~ gusAbendGesehen = true
 {not gusGetroffen:
     ~ gusGetroffen = true
-    At the freight yard a shunter sits on an upturned cable drum, a board and a clock in front of him. Gus. #sprecher:erzaehler
+    At the freight yard a switchman sits on an upturned cable drum, a board and a clock in front of him. Gus. #sprecher:erzaehler
 }
 Sit down. I've got time until the evening shift comes. #sprecher:gus #stimmung:laechelt
 * [Play]
@@ -593,7 +593,7 @@ The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmu
         -> END
     * {muenzen < 5} [Ride along (5 coins)]
         You don't have enough coins. Ruben grumbles. #sprecher:erzaehler
-        Come back when the cash box adds up. #sprecher:ruben #stimmung:laechelt
+        Come back when you've got the fare. #sprecher:ruben #stimmung:laechelt
         -> END
     * [Stay here]
         -> END
@@ -608,11 +608,11 @@ The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmu
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === graham_hale_unterwegs ===
 {abschiedGesehen:
-    {ablauf == "nacht": In the canteen Graham Hale stands at a table, phone at his ear. He listens more than he talks.|Graham Hale sits on a bench on the platform, on the phone. He listens more than he talks.} #sprecher:erzaehler
+    {ablauf == "nacht": In the cafeteria Graham Hale stands at a table, phone at his ear. He listens more than he talks.|Graham Hale sits on a bench on the platform, on the phone. He listens more than he talks.} #sprecher:erzaehler
     I have fewer appointments than I used to. That will take some getting used to. #sprecher:grahamHale #stimmung:laechelt
     -> END
 }
-{ablauf == "nacht": In the canteen Graham Hale stands at a table, phone at his ear, looking at the clock above the counter.|Graham Hale sits on a bench on the platform, on the phone. He has loosened his tie, nothing more.} #sprecher:erzaehler
+{ablauf == "nacht": In the cafeteria Graham Hale stands at a table, phone at his ear, looking at the clock above the counter.|Graham Hale sits on a bench on the platform, on the phone. He has loosened his tie, nothing more.} #sprecher:erzaehler
 I don't have time. I only have appointments. #sprecher:grahamHale #stimmung:laechelt
 -> END
 
@@ -621,7 +621,7 @@ I don't have time. I only have appointments. #sprecher:grahamHale #stimmung:laec
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === gus_unterwegs ===
-{ablauf == "nacht": In the canteen Gus stands at a table, a mug in his hand, counting the trains going by outside.|Gus sits on a long bench by the fence, the chess clock on his knee, not letting it run.} #sprecher:erzaehler
+{ablauf == "nacht": In the cafeteria Gus stands at a table, a mug in his hand, counting the trains going by outside.|Gus sits on a long bench by the fence, the chess clock on his knee, not letting it run.} #sprecher:erzaehler
 On break. So is the clock. #sprecher:gus #stimmung:laechelt
 -> END
 

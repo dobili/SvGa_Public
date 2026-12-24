@@ -72,7 +72,7 @@ VAR abschiedGesehen = false
     The table only wobbles now if you lean on it. That's just how it is. #sprecher:erzaehler
 - else:
     ~ angesehenTischPizzakarton = true
-    A folded pizza box is wedged under one table leg. The table no longer wobbles, almost. #sprecher:erzaehler
+    A folded pizza box is wedged under one table leg. The table barely wobbles anymore. #sprecher:erzaehler
     {not abschiedGesehen:
         In my day we used a playing card. The seven of hearts, usually. #sprecher:ambrose #stimmung:lacht
     }
@@ -151,7 +151,7 @@ VAR abschiedGesehen = false
 // ihr auf dem Dachboden (Entscheidung des Hauptchats 13.11.2026).
 {angesehenKisteWhitlock:
     {ersteLektionBesprochen:
-        The same steep handwriting as on the back of the hint card, letter for letter. #sprecher:erzaehler
+        The same steep handwriting as on the back of the Pointer card, letter for letter. #sprecher:erzaehler
     - else:
         The crate stands with the others. “Bed linen”, “Letters 1970–1989”, “Christmas”. #sprecher:erzaehler
         All in the same steep handwriting. #sprecher:erzaehler

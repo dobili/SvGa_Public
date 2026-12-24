@@ -315,7 +315,7 @@ That's the hardest thing in a tournament. Remembering, when everyone is loud. #s
 // Ortstreue der Tätigkeit (13.12.2026): Die Turnierleiterin steht 8 Felder von der Tafel; sie zeigt hin.
 {angesprochen:The tournament director comes over to you and points to the big board. Your name is up there, among the last four.|The tournament director points to the big board. Your name is up there, among the last four.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
 {punktetext()} out of 4 points. You're in the semifinal. Congratulations. #sprecher:turnierleiterin #stimmung:laechelt #schwenk:held
-Your legs are made of cotton wool. #sprecher:erzaehler
+Your legs feel like jelly. #sprecher:erzaehler
 At the other tables the clocks stop. The players shake hands and walk out. #sprecher:erzaehler #gehe:spielerA>halleAusgang;spielerB>halleAusgang;spielerC>halleAusgang;spielerD>halleAusgang;spielerE>halleAusgang;spielerF>halleAusgang
 Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
 // Plausibilität (11.12.2026): Juno nennt, woran sie Kade als Perfect-Move-Spieler erkennt (weiße Jacke mit Zeichen).

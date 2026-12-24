@@ -511,7 +511,7 @@ A little tin finch hangs at the foot of the bridge. Beneath it, in the gap betwe
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dale_unterwegs ===
-{hierKarte == "wegRivertonIronwood.scheune": Mr. Dale stands in the barn by the hay bales, chewing a blade of grass.|{ablauf == "nacht": Mr. Dale sits under the streetlamp at the bus stop, chewing a blade of grass, as if waiting for a bus that no longer comes.|Mr. Dale sits on a bench under a poplar by the canal, chewing a blade of grass.}} #sprecher:erzaehler
+{hierKarte == "wegRivertonIronwood.scheune": Mr. Dale stands in the barn by the straw bales, chewing a blade of grass.|{ablauf == "nacht": Mr. Dale sits under the streetlamp at the bus stop, chewing a blade of grass, as if waiting for a bus that no longer comes.|Mr. Dale sits on a bench under a poplar by the canal, chewing a blade of grass.}} #sprecher:erzaehler
 {wetter == "schnee":The patch is sleeping under the snow. In spring it grows again, even when I'm not looking.|The patch grows even when I'm not looking. So they say.} #sprecher:dale #stimmung:nachdenklich
 -> END
 

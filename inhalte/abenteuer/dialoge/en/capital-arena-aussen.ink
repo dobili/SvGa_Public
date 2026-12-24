@@ -256,7 +256,7 @@ He steps back and makes a small, stiff bow. Like on the first day. #sprecher:erz
 Ambrose Whitlock, at your service. It has been an honor, {held}. #sprecher:ambrose #stimmung:laechelt
 * [“Later?”]
 - He looks at you. #sprecher:erzaehler #musik:aus #pause:2
-Then he laughs, loudly, from deep down. The laugh from the jetty and from the garage. #sprecher:erzaehler
+Then he laughs, loudly, from deep down. The laugh from the dock and from the garage. #sprecher:erzaehler
 No. Not later, not this one time. #sprecher:ambrose #stimmung:lacht #musik:ambrose.nichtSpaeter
 -> abschied_ende
 
@@ -283,7 +283,7 @@ Then you write, in your own handwriting: He has arrived. #sprecher:erzaehler #pa
     -> END
 }
 ~ angesehenFahnen = true
-Two flags in front of the grand staircase, each with a king and the year of the first national championship. The pole is freshly painted. #sprecher:erzaehler
+Two flags in front of the grand staircase, each with a king and the year of the first state championship. The pole is freshly painted. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Der Wanderer (Buchseiten, 15, 1.2)
@@ -313,7 +313,7 @@ Two flags in front of the grand staircase, each with a king and the year of the 
 The man with the yellow backpack is holding a freshly bound book. On the cover is a picture, bright and new, quite unlike the old sheets inside. #sprecher:erzaehler #szenenbild:sammlungWanderer
 // Plausibilität Nebenquests (11.12.2026): Er verschenkt nicht seine Sammlung, sondern das zweite Exemplar.
 I had it bound twice, at the bookbinder's here in the city. One for me, one for whoever found them. #sprecher:wanderer #stimmung:laechelt
-I didn't want grey linen. Those sheets were on the road long enough; now they deserve something nice to wear. #sprecher:wanderer #stimmung:laechelt
+I didn't want gray linen. Those sheets were on the road long enough; now they deserve something nice to wear. #sprecher:wanderer #stimmung:laechelt
 For you. Thirteen sheets were missing, and you've held every one of them in your hands. #sprecher:wanderer #stimmung:laechelt
 ~ gibFund("buchVonGrundAuf")
 {not abschiedGesehen:

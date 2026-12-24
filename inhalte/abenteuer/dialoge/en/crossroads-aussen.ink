@@ -138,7 +138,7 @@ I borrowed the bus. Borrowed is a big word. #sprecher:bigJoe #stimmung:lacht
 * [“Where do you play now?”]
 - For a moment his face turns serious. #sprecher:erzaehler
 In my garage. Twelve guys, one space heater. #sprecher:bigJoe #stimmung:nachdenklich
-The tables in the canteen light up, I heard. Nobody goes. #sprecher:bigJoe #stimmung:nachdenklich
+The tables in the cafeteria light up, I heard. Nobody goes. #sprecher:bigJoe #stimmung:nachdenklich
 The steel board's on the workbench. And next to it, the trophy from two thousand one. #sprecher:bigJoe #stimmung:laechelt
 Your mother said it should stand where people can see it. #sprecher:bigJoe #stimmung:laechelt
 In the bus, Hank and Priya are still asleep, heads against the window. Hank snores, which for him is a speech. #sprecher:erzaehler

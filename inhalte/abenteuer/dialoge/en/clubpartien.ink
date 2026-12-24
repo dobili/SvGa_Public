@@ -101,7 +101,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
     I didn't see that coming. Now Dot, she's at the back of the garage. #sprecher:tomas #stimmung:ueberrascht
     -> END
 - "remis":
-    A draw. My defence holds, so does your attack. #sprecher:tomas #stimmung:laechelt
+    A draw. My defense holds, so does your attack. #sprecher:tomas #stimmung:laechelt
 - else:
     If you sacrifice, you have to calculate it through. Mira always tells me that too. #sprecher:tomas #stimmung:laechelt
 }

@@ -346,7 +346,7 @@ It was right. It was right the whole time. #sprecher:ambrose #stimmung:still
 I would have won the match. If after his bishop move I had taken one breath and counted. #sprecher:ambrose #stimmung:bitter
 I believed my mistake was the courage. My mistake came afterwards. #sprecher:ambrose #stimmung:nachdenklich
 When I stopped believing in it. #sprecher:ambrose #stimmung:nachdenklich
-He starts to laugh. The laugh from the jetty, only louder. #sprecher:erzaehler #stimmung:lachtOhneSpott
+He starts to laugh. The laugh from the dock, only louder. #sprecher:erzaehler #stimmung:lachtOhneSpott
 He laughs until he's holding the sides he doesn't have. #sprecher:erzaehler #stimmung:lachtOhneSpott #pause:6
 A hundred and sixty years, and a child with cookies tells me. In passing – in a garage. #sprecher:ambrose #stimmung:lachtOhneSpott
 * [“She didn't even see you.”]

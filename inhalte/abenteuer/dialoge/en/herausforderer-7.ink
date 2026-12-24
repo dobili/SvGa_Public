@@ -467,7 +467,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - siegeHerausfordererElias >= 3:
         I'm playing more quietly now. Only for you. #sprecher:botElias #stimmung:laechelt
     - siegeHerausfordererElias == 2:
-        A wrong note again. The band is still practising. #sprecher:botElias #stimmung:ueberrascht
+        A wrong note again. The band is still practicing. #sprecher:botElias #stimmung:ueberrascht
     - else:
         Wrong note. I played too loud and listened too little. #sprecher:botElias #stimmung:ueberrascht
     }

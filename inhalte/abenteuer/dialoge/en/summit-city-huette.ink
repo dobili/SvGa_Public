@@ -141,7 +141,7 @@ Seven. #sprecher:ward #stimmung:neutral
 - How did you beat Big Joe? #sprecher:ward #stimmung:nachdenklich
 * [“Back rank. A knight sacrifice so the rook could get down there.”]
 - And the little Castillo girl? #sprecher:ward #stimmung:nachdenklich
-* [“A bishop that couldn't move. Then forty moves of endgame.”]
+* [“A bishop sacrifice that didn't work. Then forty moves of endgame.”]
 - Forty moves. Then you've already seen what it looks like. #sprecher:ward #stimmung:nachdenklich
 Come to the board. #sprecher:ward #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 2): das Brett auf dem Tisch ist voll aufgebaut; Ward räumt es erst ab.

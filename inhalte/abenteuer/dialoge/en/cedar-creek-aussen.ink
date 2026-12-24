@@ -109,11 +109,11 @@ Cedar Creek is smaller than Maple Falls and looks older. In the middle, where ot
 ~ zwillingeStreitOffen = true
 {stunde >= 21 or stunde < 7: -> ankunft_nacht}
 Even the street whispers here. #sprecher:juno #stimmung:laechelt #schwenk:held
-Mrs. Okafor is expecting us. The coach only comes tomorrow, with the bus. #sprecher:juno #stimmung:neutral
+Mrs. Okafor is expecting us. The coach isn't coming until tomorrow, on the bus. #sprecher:juno #stimmung:neutral
 -> END
 
 === ankunft_nacht ===
-The street is empty. Hardly a window still has light. #sprecher:erzaehler
+The street is empty. Hardly a window is still lit. #sprecher:erzaehler
 Even the street whispers here. #sprecher:juno #stimmung:laechelt #schwenk:held
 Mrs. Okafor is expecting us, but not at this hour. We'll wait until it's light. The coach only comes after that, with the bus. #sprecher:juno #stimmung:neutral
 -> END
@@ -176,7 +176,7 @@ Among the books lie an old chess clock, a well-thumbed chess book and a small wo
 // wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
 Ambrose stops at the railing and looks at the water. He says nothing. #sprecher:erzaehler #pause:2
-Down in the library archive, the box with the years 1850 to 1859 is still waiting. That first, you think. Then the jetty. #sprecher:erzaehler
+Down in the library archive, the box with the years 1850 to 1859 is still waiting. That first, you think. Then the dock. #sprecher:erzaehler
 -> END
 
 // Befund des Autors 30.11.2026: Im Vorbeigehen beginnt der Abend am Steg von selbst; wer nur zu Rosa
@@ -185,7 +185,7 @@ Down in the library archive, the box with the years 1850 to 1859 is still waitin
 // hin: ohne Frage gleich ende_akt1.
 === steg_abend ===
 Ambrose stops at the railing and looks at the water, as if he were waiting for something. #sprecher:erzaehler
-* [Go out on the jetty with him]
+* [Go out on the dock with him]
     -> ende_akt1
 * [In a moment. Something else first. #gedanke]
     He nods without turning around. #sprecher:erzaehler
@@ -197,7 +197,7 @@ Ambrose stops at the railing and looks at the water, as if he were waiting for s
 // Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 25, 26): Die drei stehen am Fernrohr beim roten
 // Schuppen, oberhalb des Stegs, die Decke (rv8Plane) liegt darunter; Juno geht mit {held}. Niemand hat ein
 // Bild für das Sitzen am Boden, also erzählt der Text kein Hinsetzen.
-It is getting dark. Above the jetty, by the big telescope, Mae and Dex have spread out a blanket. #sprecher:erzaehler #uhr:abend #schwenk:46,15
+It is getting dark. Above the dock, by the big telescope, Mae and Dex have spread out a blanket. #sprecher:erzaehler #uhr:abend #schwenk:46,15
 Mrs. Okafor has brought a thermos. #sprecher:erzaehler
 There you are! It's about to start! #sprecher:mae #stimmung:froh
 * [Go over to them]
@@ -307,7 +307,7 @@ All that was missing was his reply. One move. #sprecher:ambrose #stimmung:nachde
 * [“And he never replied.”]
 * [Wait]
 - Someone said: Later. #sprecher:ambrose #stimmung:traurig #musik:aus #pause:3
-The word lies between you on the jetty. #sprecher:erzaehler
+The word lies between you on the dock. #sprecher:erzaehler
 * [“Then we'll play it now.”]
     ~ ambroseVertrauen = ambroseVertrauen + 1
     Ambrose stares at you. #sprecher:erzaehler
@@ -365,7 +365,7 @@ Later, you think. But not for much longer. #sprecher:erzaehler
 Weeks have passed since the club match. September has gone by; every morning Juno waved to you from the gate. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 There are pumpkins on Mrs. Calloway's porch now. Every afternoon she loses to an eight-year-old and is delighted about it. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
 In the club room the rain drummed on the window, week after week. Coach Delgado looked over Sam's and Juno's shoulders, game after game. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
-It has turned October. There's no school today, and Juno is standing next to you at the bus stop with her backpack on. The forest trail to Riverton begins at the jetty in Cedar Creek. #sprecher:erzaehler #uhr:morgen #licht:tag
+It has turned October. There's no school today, and Juno is standing next to you at the bus stop with her backpack on. The forest trail to Riverton begins at the dock in Cedar Creek. #sprecher:erzaehler #uhr:morgen #licht:tag
 // Lektorat 19.11.2026: Die Heimfahrt ist erzählt; danach steht {held} in Maple Falls, nicht am Steg.
 ~ reise("mapleFalls.park", "bushaltestelle")
 -> END
@@ -410,12 +410,12 @@ You can't answer him out loud, not in front of the others. In your thoughts you 
 // VC85, Roman Kapitel 14): Rosa sagt es einfach, Ambrose schweigt.
 {nachtImLesesaal and tageszeit == "morgen": In the morning there is mist on the creek. Somewhere a fishing line whirs. #sprecher:erzaehler #klang:angelschnur}
 // Plausibilität Akt 1 (11.12.2026): erst der Anlass (etwas blitzt), dann das Bücken; Rosa sagt, warum er niemandem fehlt.
-Something glints in the reeds by the jetty, where the water moves the stalks. You crouch down: a big key with a round bow, rusty except for one bright spot. #sprecher:erzaehler
+Something glints in the reeds by the dock, where the water moves the stalks. You crouch down: a big key with a round bow, rusty except for one bright spot. #sprecher:erzaehler
 // Ohne Rosa (nachts, im Waschsalon) hebt {held} den Schlüssel allein auf (S2, 23.12.2026).
 {rosaAmBach():
     // Spieltest 8.12.2026 abends (streng-akt1-101-143, Nr. 5): Rosa steht auf dem Steg, ohne Angel im Bild.
-    {not rosaGetroffen: At the end of the jetty stands a woman in a straw hat, her fishing rod in a holder beside her, looking at the water. She doesn't turn around. #sprecher:erzaehler}
-    An angler lost that. Two years ago already. He never came back. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
+    {not rosaGetroffen: At the end of the dock stands a woman in a straw hat, her fishing rod in a holder beside her, looking at the water. She doesn't turn around. #sprecher:erzaehler}
+    An angler lost that. A good two years ago. He never came back. #sprecher:rosa #stimmung:nachdenklich #schwenk:rosa
     Take it with you. Maybe you'll find the lock. #sprecher:rosa #stimmung:laechelt
 }
 ~ gibFund("schluessel")
@@ -424,13 +424,13 @@ Something glints in the reeds by the jetty, where the water moves the stalks. Yo
 === steg_alltag ===
 {
 - nadelCedarCreek > 0:
-    The jetty lies quiet. From the stop, the buses run back to Maple Falls. #sprecher:erzaehler
+    The dock lies quiet. From the stop, the buses run back to Maple Falls. #sprecher:erzaehler
 - (siegeCedarCreekDexPartie > 0 or remisCedarCreekDexPartie > 0) and not maeEingeladen and not nachtImLesesaal:
     // Pfeillücke (24.12.2026): Die Nacht am Steg beginnt erst nach Maes Einladung in der Bibliothek.
-    The creek glitters under the jetty. #sprecher:erzaehler
+    The creek glitters under the dock. #sprecher:erzaehler
     The girl with the mating patterns is looking for you, apprentice. Over there, with the books. #sprecher:ambrose #stimmung:laechelt
 - else:
-    The creek glitters under the jetty. {sternennachtGesehen:This is where you counted eleven shooting stars.|You could probably see the stars well from here in the evening.} #sprecher:erzaehler
+    The creek glitters under the dock. {sternennachtGesehen:This is where you counted eleven shooting stars.|You could probably see the stars well from here in the evening.} #sprecher:erzaehler
 }
 -> END
 
@@ -449,7 +449,7 @@ Something glints in the reeds by the jetty, where the water moves the stalks. Yo
 
 === rosa_erstes_treffen ===
 ~ rosaGetroffen = true
-{gefundenSchluessel:The woman in the straw hat does turn around now. From her vest pocket she pulls a small board with magnetic pieces.|At the end of the jetty stands a woman in a straw hat. From her vest pocket she pulls a small board with magnetic pieces.} #sprecher:erzaehler
+{gefundenSchluessel:The woman in the straw hat does turn around now. From her vest pocket she pulls a small board with magnetic pieces.|At the end of the dock stands a woman in a straw hat. From her vest pocket she pulls a small board with magnetic pieces.} #sprecher:erzaehler
 Easy, easy. The fish can tell when you fidget. #sprecher:rosa #stimmung:laechelt
 So can your opponent. I'm Rosa. #sprecher:rosa #stimmung:laechelt
 -> rosa_angebot
@@ -748,7 +748,7 @@ You hold the letter out to Mr. Kettering. He reads the address twice. #sprecher:
 “To Mr. Amos Kettering, Surveyor, Cedar Creek.” That's my great-grandfather. He staked out the route, peg by peg. #sprecher:kettering #stimmung:ueberrascht
 Back then the bends didn't have names yet. #sprecher:kettering #stimmung:laechelt
 He reads, and at the last sentence he laughs, loud and long. #sprecher:erzaehler
-“The gentlemen from the railroad say no train will ever run on this route. I say: it will.” #sprecher:kettering #stimmung:lacht
+“The gentlemen from the railroad say no motor coach will ever run on this route. I say: Runs anyway.” #sprecher:kettering #stimmung:lacht
 A hundred and sixty years, and he was right. This goes up next to the timetable. #sprecher:kettering #stimmung:froh
 Tell the man at the museum the line is still running. #sprecher:kettering #stimmung:laechelt
 -> bus_zurueck.wahl
@@ -785,7 +785,7 @@ Mr. Kettering glances over at it and says nothing. He nods to you and starts the
 -> bus_zurueck.wahl
 
 === kettering_d ===
-The new timetable has been pasted over. Written on it in ballpoint pen: “Runs after all.” #sprecher:erzaehler #gehe:held>kettering
+The new timetable has been pasted over. Written on it in ballpoint pen: “Runs anyway.” #sprecher:erzaehler #gehe:held>kettering
 Thirty-one years. And a few months, but who's counting? #sprecher:kettering #stimmung:laechelt
 {not abschiedGesehen:
     A man who won't give up his route. He would have driven stagecoaches too. #sprecher:ambrose #stimmung:laechelt

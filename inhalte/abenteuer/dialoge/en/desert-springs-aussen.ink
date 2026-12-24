@@ -73,7 +73,7 @@ VAR mamaHeimgefahren = false
     - mamaHier() and not reisenZuDritt and mamaHeimgefahren:
         ~ mamaHeimgefahren = false
         ~ wuesteWiedersehenErzaehlt = true
-        Mom is already here{junoHier():, and so is Juno}. “The coach was faster than you.” #sprecher:erzaehler
+        Mom is already here{junoHier():, and so is Juno}. “The bus was faster than you.” #sprecher:erzaehler
     - mamaHier() and not reisenZuDritt and not wuesteWiedersehenErzaehlt:
         ~ wuesteWiedersehenErzaehlt = true
         {junoHier():Juno and Mom are|Mom is} already coming to meet you. #sprecher:erzaehler
@@ -246,7 +246,7 @@ A minute later: “State championship in the summer. Nova's playing too.” #spr
 You don't like that last sentence. #sprecher:erzaehler #pause
 // Befund des Autors (11.12.2026): Danach war nicht klar, wohin es geht; Mamas Nachricht nennt den Bahnhof.
 The last message is from Mom: “I'm coming on the train from Port Delacroix. Pick me up at the station.” #sprecher:erzaehler #schwenk:bahnhof
-Theo's tablet, the boy with the numbers. It's in your backpack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht #schwenk:held
+The glowing slate from Theo, the boy with the numbers. It's in your backpack. #sprecher:ambrose #stimmung:nachdenklich #musik:motel.nacht #schwenk:held
 Give it back to him when you see him. #sprecher:ambrose #stimmung:nachdenklich
 I don't need it anymore. #sprecher:ambrose #stimmung:still
 * [“Are you sure?”]
@@ -290,7 +290,7 @@ I've already put in for vacation. #sprecher:mutter #stimmung:laechelt
 - The best in the state. She once beat me in nineteen moves, when I was sixteen. #sprecher:mutter #stimmung:lacht
 She plays endgames as if she had all the time in the world. Cold as a mountain. #sprecher:mutter #stimmung:nachdenklich
 // Befund des Autors (Spieltest 0.3.195, 11.12.2026): Nach dem Akt war nicht klar, wohin es geht.
-But first we go home. The coach leaves from the end of Main Street, where the highway begins. I called the motel from the train about a room. Dot said she'll lend us her car in summer, and we'll drive the highway up to Summit City. Halfway there we should stop at the diner on the desert road, for the cherry pie. #sprecher:mutter #stimmung:laechelt
+But first we go home. The bus leaves from the end of Main Street, where the highway begins. I called the motel from the train about a room. Dot said she'll lend us her car in summer, and we'll drive the highway up to Summit City. Halfway there we should stop at the diner on the desert road, for the cherry pie. #sprecher:mutter #stimmung:laechelt
 An endgame. On Juno's travel board stands a position that has waited generations for a single move. #sprecher:erzaehler #musik:endspiel
 Black to move. #sprecher:erzaehler #pause:3
 ~ endeAkt3Gesehen = true
@@ -304,13 +304,13 @@ Black to move. #sprecher:erzaehler #pause:3
 On the timetable: morning train to Port Delacroix and Cedar Creek. The train's about to leave. Where to? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
-    {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the coach home, from the end of Main Street. The train here only goes to Port Delacroix and Cedar Creek.”} #sprecher:erzaehler
+    {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the bus home, from the end of Main Street. The train here only goes to Port Delacroix and Cedar Creek.”} #sprecher:erzaehler
 }
 + [“To Port Delacroix.”]
     // Hauptchat 11.12.2026: Mama ist erst ab endeAkt3 in Desert Springs (Begleiterin hier, nicht in Port Delacroix
     // oder Maple Falls). Vor dem Frühling wartet sie auf den gemeinsamen Fernbus, danach mit Dot auf die Highwayfahrt.
     {endeAkt3Gesehen and not highwayAufbruchGesehen:
-        {brueckeFruehlingGesehen:Mom stays with Dot. “Say hello to Miss Odile. We’ll wait here for you, then it’s up the highway.”|Mom stays here; the room is paid until the coach leaves. “Say hello to Miss Odile for me. And come back, we’re going home together.”} #sprecher:erzaehler
+        {brueckeFruehlingGesehen:Mom stays with Dot. “Say hello to Miss Odile. We’ll wait here for you, then it’s up the highway.”|Mom stays here; the room is paid until the bus leaves. “Say hello to Miss Odile for me. And come back, we’re going home together.”} #sprecher:erzaehler
     }
     {highwayAufbruchGesehen and mamaHier():
         Juno and Mom stay here. #sprecher:erzaehler
@@ -411,7 +411,7 @@ Mom takes the wheel, Juno the back seat, you beside her. #sprecher:erzaehler #fa
 Ugly. And perfectly right. #sprecher:ambrose #stimmung:lacht
 I'm beginning to enjoy ugly moves. Don't tell anyone. #sprecher:ambrose #stimmung:lacht
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild zeigt nur den Highway, und die Ankunft liegt weit vor Diner und Tankstelle.
-The road shimmers. After an hour a diner appears, a silver car by the roadside. We'll stop for gas there, Mom says. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
+The road shimmers. After an hour a diner appears, a silver dining car by the roadside. We'll stop for gas there, Mom says. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
 ->->
 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf

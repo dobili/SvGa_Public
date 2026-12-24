@@ -205,7 +205,7 @@ Pal, I slept three hours. If I lose today, blame your mother and the ham. #sprec
     ~ clubkampfIronwoodAngesagt = true
     The pin lies on the steel board. A small gear of dark metal, with a rook in the middle. #sprecher:erzaehler
     Mom is sitting at the club table, right by the steel board. For the first time, she's watching you play. #sprecher:erzaehler
-    She leans forward and says two words, so quietly only you can hear them. #sprecher:erzaehler
+    She leans forward and says three words, so quietly only you can hear them. #sprecher:erzaehler
     Back rank. Always. #sprecher:mutter #stimmung:nachdenklich
 }
 For the pin, pal? On my steel board. #sprecher:bigJoe #stimmung:laechelt
@@ -288,7 +288,7 @@ Big Joe stands between the boxes, tearing off packing tape. The sound echoes thr
 
 === big_joe_brief ===
 Big Joe pulls a crumpled envelope out of his breast pocket and presses it into your hand. #sprecher:erzaehler
-Pal, you'll be passing along the canal. Lockport, the lock village. Give this to Captain Ruben, on the pier. #sprecher:bigJoe #stimmung:nachdenklich
+Pal, you'll be passing along the canal. Lockport, the lock village. Give this to Captain Ruben, on the quay. #sprecher:bigJoe #stimmung:nachdenklich
 The man hasn't had any cargo since summer. #sprecher:bigJoe #stimmung:nachdenklich
 {not abschiedGesehen:
     Lockport. Along the canal, {held}. Boatmen don't like to wait. #sprecher:ambrose #stimmung:laechelt
@@ -297,7 +297,7 @@ The man hasn't had any cargo since summer. #sprecher:bigJoe #stimmung:nachdenkli
 -> END
 
 === big_joe_alltag ===
-{~Pal, for thirty years the canteen was our living room.|Laurie's playing again. I never thought I'd live to see it.|A pin is like a crane hook: whatever hangs on it can't get away.} #sprecher:bigJoe #stimmung:laechelt
+{~Pal, for thirty years the cafeteria was our living room.|Laurie's playing again. I never thought I'd live to see it.|A pin is like a crane hook: whatever hangs on it can't get away.} #sprecher:bigJoe #stimmung:laechelt
 + {mamaSpielt and not feierGesehen} [“Is there going to be a party tonight?”]
     // Wer die Feier einmal abgelehnt hat, kann sie nachholen; sonst bliebe die Nebenquest
     // ironwood.feier für immer offen.
@@ -342,7 +342,7 @@ You've never seen Mom like this: red cheeks, sleeves pushed up, between Big Joe,
 At one o'clock Big Joe sings. At half past one Juno's eyes close. #sprecher:erzaehler #uhr:1
 // Spieltest Akt 2 (8.12.2026, Bündel A): Die Feier endet in der Nacht; Big Joes Morgen danach
 // (big_joe_clubkampf.morgen) beginnt am Morgen, nicht um halb zwei in freier Oberwelt.
-In the morning the canteen smells of cold coffee. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeKantineMorgen
+In the morning the cafeteria smells of cold coffee. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeKantineMorgen
 ~ setzeZustand("ironwood.bigJoe", 1.4, "zustand.schlechtGeschlafen")
 -> END
 
@@ -379,7 +379,7 @@ At the iron bridge she goes quiet. #sprecher:erzaehler
 In front of the house with the window boxes she sits for a minute, hands on the steering wheel. #sprecher:erzaehler #pause:2
 What she and Grandma Ruth say at the door, you don't know. You stay in the car. #sprecher:erzaehler
 Some things don't belong to you. #sprecher:erzaehler
-In the canteen the stove is rumbling. Hank and Priya are already there, in their work jackets. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus #gehe:held>19,15>nebenbei
+In the cafeteria the stove is rumbling. Hank and Priya are already there, in their work jackets. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus #gehe:held>19,15>nebenbei
 // Auftritt (Befund des Autors, 26.11.2026): Mama wartet unsichtbar in der Tür (orte.json,
 // auftritt.wartet „nicht mamaInKantine“) und kommt mit dieser Zeile herein, zu Big Joe.
 When Mom appears in the doorway, it goes as quiet as a church. #sprecher:erzaehler #schwenk:kantineAusgang #gehe:mama>18,17>nebenbei
@@ -566,7 +566,7 @@ Pins. Want some? #sprecher:hank #stimmung:laechelt
 ~ return siegeIronwoodHankPartie + remisIronwoodHankPartie > 0
 
 === big_joe_hank_partie_offen ===
-The puzzles are done, buddy. But a game against Hank comes with it. #sprecher:bigJoe #stimmung:laechelt
+The puzzles are done, pal. But a game against Hank comes with it. #sprecher:bigJoe #stimmung:laechelt
 If you can last a game against Hank, you can last mine. He's standing between the tables. #sprecher:bigJoe #stimmung:laechelt
 -> END
 
@@ -776,7 +776,7 @@ And after that I'll show you Losing Chess. I brought it back from summer camp in
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === big_joe_unterwegs ===
 Big Joe sits outside on a bench in front of the flowerbed, jacket open, a thermos between his boots. #sprecher:erzaehler
-Shift's over. The canteen gets me back later. #sprecher:bigJoe #stimmung:laechelt
+Shift's over. The cafeteria gets me back later. #sprecher:bigJoe #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt hank zu manchen Stunden

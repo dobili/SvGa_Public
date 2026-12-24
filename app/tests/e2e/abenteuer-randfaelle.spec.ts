@@ -170,7 +170,9 @@ test("Partie: die Uhr läuft auf null (Blitz), das Ergebnis übersteht das Neula
   expect(funde).toEqual([]);
 });
 
-test("Dialog: neu laden mitten im Gespräch, danach wieder ansprechbar", async ({ page }) => {
+test("Dialog: neu laden mitten im Gespräch, es beginnt von vorn und ist danach wieder ansprechbar", async ({
+  page,
+}) => {
   const funde = beobachte(page);
   const stand = {
     ...GRUNDSTAND,
@@ -185,7 +187,9 @@ test("Dialog: neu laden mitten im Gespräch, danach wieder ansprechbar", async (
   await expect(page.getByTestId("abenteuer-dialog")).toBeVisible({ timeout: 15000 });
   await page.reload();
   await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 30000 });
-  await expect(page.getByTestId("abenteuer-dialog")).toHaveCount(0);
+  // Seit 24.12.2026 öffnet sich das Gespräch von selbst wieder (offenesgespraech.ts).
+  await expect(page.getByTestId("abenteuer-dialog")).toBeVisible({ timeout: 15000 });
+  await findeAusweg(page);
   await expect(page.getByTestId("abenteuer-aktion")).toBeVisible({ timeout: 15000 });
   await page.getByTestId("abenteuer-aktion").click();
   await expect(page.getByTestId("abenteuer-dialog")).toBeVisible({ timeout: 15000 });
@@ -211,8 +215,9 @@ async function questUndVariable(
 test("Dialog: neu laden mitten im Gespräch, danach geht die Quest weiter", async ({ page }) => {
   // Befund der Chaos-Simulation (14.11.2026): Der Quest-Schritt stand sofort im Stand, die
   // Variable des Dialogs erst am Ende. Jo fragt nach Limo (Quest beginnt, limoGefragt), dann lädt
-  // der Leser neu; die Limo ist schon im Gepäck (sonst vom Kiosk), also muss Jo sie beim nächsten
-  // Ansprechen annehmen (Quest erledigt). Ohne gesicherte Variable fragte sie wieder nach Limo.
+  // der Leser neu; die Limo ist schon im Gepäck (sonst vom Kiosk). Seit 24.12.2026 geht beides erst
+  // am Ende des Gesprächs in den Speicher: Nach dem Neuladen fragt Jo noch einmal, die Quest beginnt
+  // genau einmal, und beim nächsten Ansprechen nimmt sie die Limo an (Quest erledigt).
   const funde = beobachte(page);
   const stand = {
     ...GRUNDSTAND,
@@ -233,12 +238,18 @@ test("Dialog: neu laden mitten im Gespräch, danach geht die Quest weiter", asyn
   const dialog = page.getByTestId("abenteuer-dialog");
   await expect(dialog).toContainText("Limo", { timeout: 15000 });
   await dialog.getByRole("button", { name: "Weiter" }).click();
+  // Kein Mischstand: Weder Quest-Schritt noch Variable stehen im Speicher.
+  await page.waitForTimeout(500);
+  expect(await questUndVariable(page, "mapleFalls.limo", "limoGefragt")).toEqual({
+    erledigt: null,
+    wert: undefined,
+  });
+  await page.reload();
+  await expect(dialog).toContainText("Limo", { timeout: 40000 });
+  await findeAusweg(page);
   await expect
     .poll(() => questUndVariable(page, "mapleFalls.limo", "limoGefragt"), { timeout: 10000 })
     .toEqual({ erledigt: false, wert: true });
-  await page.reload();
-  await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 30000 });
-  await expect(dialog).toHaveCount(0);
   await page.getByTestId("abenteuer-aktion").click();
   await expect(dialog).toContainText("Zitronenlimo", { timeout: 15000 });
   await findeAusweg(page);

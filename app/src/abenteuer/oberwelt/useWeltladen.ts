@@ -288,7 +288,8 @@ function standMitSitzung(
   const aktuell = k.dienste.liesStand();
   if (!szene || !aktuell || aktuell.position.karte !== karte) return null;
   if (aktuell.begonnen !== platz) return null;
-  const position = { ...szene.position(), karte };
+  // Im offenen Gespräch steht im Speicher der Stand davor; das Feld von jetzt passte nicht dazu.
+  const position = k.haeltAn() ? aktuell.position : { ...szene.position(), karte };
   const sekunden = Math.round((Date.now() - begonnen) / MS_JE_SEKUNDE);
   const ort = karte.split(".")[0] ?? "";
   return {

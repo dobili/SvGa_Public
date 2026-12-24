@@ -69,6 +69,7 @@ import "./ui/stil/druck.css";
 import "./abenteuer/spielwerte.css";
 import "./abenteuer/spielstil-app.css";
 import { App } from "./app/App";
+import { schuetzeVorDoppeltipp } from "./app/doppeltipp";
 import { Fehlergrenze } from "./app/Fehlergrenze";
 import { starteNachsenden } from "./app/melden";
 import { starteOffline } from "./app/offline";
@@ -76,6 +77,7 @@ import { starteSprache } from "./app/sprachwahl";
 import { lade } from "./speicher/speicher";
 
 starteOffline();
+schuetzeVorDoppeltipp(window);
 // Die Nutzerdaten laden im Hintergrund; bis dahin gilt der vorläufige Stand (speicher.ts).
 void lade();
 // Meldungen, die ohne Netz liegen blieben, jetzt und bei jeder neuen Verbindung senden (V9).

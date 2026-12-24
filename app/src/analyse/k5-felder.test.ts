@@ -36,6 +36,12 @@ describe("k5-felder", () => {
     expect(felder(s, "white").befunde[1]?.zeilen.join(" ")).not.toContain("f6");
   });
 
+  it("Abb. 5.31: ohne Schwerfiguren keine Mattwarnung und kein Turm, den es nicht gibt", () => {
+    const text = zeilen("5.31", "koenig").join("\n");
+    expect(text).toContain("kein Luftloch, doch der Gegner hat weder Turm noch Dame");
+    expect(text).not.toMatch(/Grundreihenmatt droht|aber Turm oder Dame/);
+  });
+
   it("Abb. 5.32 (Carlsbad): Springerfeld e5, solange Schwarz nicht ...f6 spielt", () => {
     expect(zeilen("5.32", "sichere")).toContain(
       "e5: Springerfeld, gestützt und frei von Bauernangriffen, solange der Bauer f7 nicht zieht",

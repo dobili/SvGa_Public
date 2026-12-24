@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kapitel": 12,
- "titel": "Training methods and checklists",
+ "titel": "Training Methods and Checklists",
  "abschnitte": [
   {
    "nummer": "12.1",
@@ -305,7 +305,7 @@
       "antworten": [
        "e6 is then defended twice.",
        "The knight on g5 is then pinned.",
-       "The f7 pawn no longer defends e6: 4. Nxe6 attacks the queen on c7 and the rook on f8."
+       "The pawn on f7 no longer defends e6: 4. Nxe6 attacks the queen on c7 and the rook on f8."
       ],
       "richtig": 2,
       "erklaerung": "f5 blocks the check but gives up the last protection of e6. That is exactly where the fork geometry from step 1 was."
@@ -468,7 +468,7 @@
     },
     {
      "art": "text",
-     "text": " except for one piece: the black queen is on d8 instead of c7. Go through the four steps of the thinking routine for the candidate ",
+     "text": " except for one piece: the black queen stands on d8 instead of c7. Go through the four steps of the thinking routine for the candidate ",
      "stil": "normal"
     },
     {
@@ -562,7 +562,7 @@
     },
     {
      "art": "text",
-     "text": ". Black has won the exchange and given only the d5 pawn for it. This is the discovered attack from Chapter 7 (motif 4). The check takes only a few seconds, because you are just looking for your opponent's checks, and here there is exactly one. The right move is one like ",
+     "text": ". Black has won the exchange, and a pawn has gone on each side. This is the discovered attack from Chapter 7 (motif 4). This safety check takes only a few seconds, because you are just looking for your opponent's checks, and here there is exactly one. The right move is one like ",
      "stil": "normal"
     },
     {
@@ -571,7 +571,7 @@
     },
     {
      "art": "text",
-     "text": ", which closes the diagonal to h2. Only then does ",
+     "text": ", which closes the diagonal to h2. Only then is ",
      "stil": "normal"
     },
     {
@@ -580,7 +580,7 @@
     },
     {
      "art": "text",
-     "text": " really threaten. Remember: even in time trouble, look for your opponent's checks before every capture.",
+     "text": " a real threat. Remember: even in time trouble, look for your opponent's checks before every capture.",
      "stil": "normal"
     }
    ],
@@ -592,7 +592,7 @@
     "loesung": "1. g3",
     "akzeptiert": [],
     "motiv": "Safety check in time trouble",
-    "text": "After 1. Rxd5??, the bishop moves away with check: 1... Bxh2+! 2. Kxh2 Rxd5, and Black wins the exchange. The question about your opponent's checks decides; 1. g3 closes the diagonal, and only then does it threaten Rxd5."
+    "text": "After 1. Rxd5??, the bishop moves away with check: 1... Bxh2+! 2. Kxh2 Rxd5, and Black wins the exchange. The question about your opponent's checks decides; 1. g3 closes the diagonal, and only then is Rxd5 a real threat."
    }
   },
   {
@@ -604,14 +604,14 @@
    "aufgabe": [
     {
      "art": "text",
-     "text": "Take one of your own games and make a mistake record. Name exactly one tactical and one strategic mistake. Assign each a type of mistake from Table 12.2, write down a better candidate move or plan for each, and only afterwards check with an engine whether your analysis caught the main idea. If you don't have a game of your own yet, use a game from Chapter 11 and make the record for a key moment described there.",
+     "text": "Take one of your own games and make a mistake record. Name exactly one tactical and one strategic mistake. Assign each a type of mistake from Table 12.2, write down a better candidate move or plan for each, and only afterward check with an engine whether your analysis caught the main idea. If you do not have a game of your own yet, use a game from Chapter 11 and make the record for a key moment described there.",
      "stil": "normal"
     }
    ],
    "loesung": [
     {
      "art": "text",
-     "text": "A good mistake record names a concrete move instead of a vague phase like “my opening was bad”. Example: “After my move I overlooked the knight fork on d4 (Chapter 7)” and “I traded my active piece for a passive one (Chapter 6)”. The matching types of mistake are called “Missed tactic” and “Plan or piece activity”. The example row in Table 12.1 shows how you enter the first mistake. The engine is only the checking partner, not a replacement for your own analysis. Remember: a mistake you can name in one sentence can be trained in a targeted way.",
+     "text": "A good mistake record names a concrete move instead of a vague phase like “my opening was bad.” Example: “After my move I overlooked the knight fork on d4 (Chapter 7)” and “I traded my active piece for a passive one (Chapter 6)”. The matching types of mistakes are called “Missed tactic” and “Plan or piece activity.” The example row in Table 12.1 shows how you enter the first mistake. The engine is only the checking partner, not a replacement for your own analysis. Remember: a mistake you can name in one sentence can be trained in a targeted way.",
      "stil": "normal"
     }
    ],
@@ -623,7 +623,7 @@
     "loesung": null,
     "akzeptiert": [],
     "motiv": "Mistake record",
-    "text": "A good record names a concrete move and assigns it a type of mistake, such as a missed tactic or a weak plan. Only then does the engine check whether your own analysis caught the main idea."
+    "text": "A good record names a concrete move and assigns it to a type of mistake, such as a missed tactic or a weak plan. Only then does the engine check whether your own analysis caught the main idea."
    }
   },
   {
@@ -635,14 +635,14 @@
    "aufgabe": [
     {
      "art": "text",
-     "text": "Draw up a concrete training plan for seven days. For each day, decide which tactics exercises, which kind of game and which chapter you review. Make sure that at least one day includes analyzing one of your own lost games.",
+     "text": "Draw up a concrete training plan for seven days. For each day, decide which tactics puzzles, which type of game and which chapter you review. Make sure that at least one day includes analyzing one of your own lost games.",
      "stil": "normal"
     }
    ],
    "loesung": [
     {
      "art": "text",
-     "text": "A good plan is concrete: for example, Monday tactics exercises on forks plus a 10+0 game (game day from Table 12.3), Tuesday defending the Philidor position from Chapter 9 on the analysis board against the computer, Wednesday analyzing one of your own games, Thursday playing through a master game on the isolani (Fischer, Chapter 11), Friday playing a short game followed by a hunt for mistakes, Saturday reviewing two basic endgame positions, and Sunday playing a long game (about 15+10), adding to the mistake log and training the most common type of mistake of the week. Remember: what matters is the mix of playing, analysis and targeted study.",
+     "text": "A good plan is concrete: for example, Monday tactics puzzles on forks plus a 10+0 game (game day from Table 12.3), Tuesday defending the Philidor position from Chapter 9 on the analysis board against the computer, Wednesday analyzing one of your own games, Thursday replaying a master game on the isolani (Fischer, Chapter 11), Friday playing a short game followed by a hunt for mistakes, Saturday reviewing two basic endgame positions, and Sunday playing a long game (about 15+10), adding to the mistake log and training the most common type of mistake of the week. Remember: what matters is the mix of playing, analysis and targeted study.",
      "stil": "normal"
     }
    ],

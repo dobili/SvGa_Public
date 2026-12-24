@@ -24,14 +24,15 @@ describe("k7-erzwingend", () => {
     const e = erzwingend(stellungVon("7.14"), "white");
     expect(e.markierungen).toContainEqual({ typ: "feld", farbe: "gold", feld: "h8", text: "2+" });
     expect(e.fazit).toBe(
-      "Weiß hat 8 Kandidaten (Schachs: 2, Schläge: 1, Drohungen: 5). Rechne sie in dieser Reihenfolge, jeden bis zur Ruhe.",
+      "Weiß hat 5 Kandidaten (Schachs: 2, Schläge: 1, Drohungen: 2). Rechne sie in dieser Reihenfolge, jeden bis zur Ruhe.",
     );
   });
 
   it("Abb. 7.14 (B1): die Kandidaten für die Engine in Rechenreihenfolge", () => {
     const liste = erzwingendeKandidaten(stellungVon("7.14"), "white");
     expect(liste.slice(0, 3).map((k) => k.zug.uci)).toEqual(["e1e8", "h1h8", "g5f7"]);
-    expect(liste).toHaveLength(8);
+    // Td1, Te6 und Th6 fehlen: Schwarz schlägt den Turm einfach.
+    expect(liste).toHaveLength(5);
     expect(erzwingendeKandidaten(stellungVon("7.7"), "white")).toEqual([]);
   });
 

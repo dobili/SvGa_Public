@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kapitel": 0,
- "titel": "Your entry into the chess book",
+ "titel": "Getting Started with This Book",
  "abschnitte": [],
  "abbildungen": [
   {
@@ -452,7 +452,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Bishop d4. It reaches 13 squares, all dark: a bishop never changes the color of its squares.",
+     "text": "Bishop d4. It reaches 13 squares, all dark: A bishop never changes the color of its squares.",
      "stil": "normal"
     }
    ],
@@ -529,7 +529,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Knight d4. It reaches eight squares. Its own pawns on c4, d3, d5 and e4 (gray) do not bother it: the knight simply jumps over them.",
+     "text": "Knight d4. It reaches eight squares. Its own pawns on c4, d3, d5 and e4 (gray) do not bother it: The knight simply jumps over them.",
      "stil": "normal"
     }
    ],
@@ -621,7 +621,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Checkmate. Black to move. The queen on g7 gives check (red arrow) and is protected by the king on g6, so it cannot be captured. The squares g8 and h7 (gray), where the king could escape, are attacked: the king on h8 (red) can neither escape nor capture the queen.",
+     "text": "Checkmate. Black to move. The queen on g7 gives check (red arrow) and is protected by the king on g6, so it may not be captured. The squares g8 and h7 (gray), where the king could escape, are attacked: The king on h8 (red) can neither escape nor capture the queen.",
      "stil": "normal"
     }
    ],
@@ -766,7 +766,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Stalemate. Black to move. The same material, but the queen stands on f7: the king on h8 (red) is ",
+     "text": "Stalemate. Black to move. The same material, but the queen stands on f7: The king on h8 (red) is ",
      "stil": "normal"
     },
     {
@@ -947,7 +947,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "After castling, Black to move. Gold: the king stands on g1, the rook on f1.",
+     "text": "After castling, Black to move. Gold: The king stands on g1, the rook on f1.",
      "stil": "normal"
     }
    ],
@@ -1004,7 +1004,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Before White castles queenside, White to move. Gold: the paths of king and rook. Gray: d1 and c1 must be empty and not attacked. b1 only has to be empty: the bishop on e4 attacks that square (red arrow), yet castling is allowed.",
+     "text": "Before White castles queenside, White to move. Gold: the paths of king and rook. Gray: d1 and c1 must be empty and not attacked. b1 only has to be empty: The bishop on e4 attacks that square (red arrow), yet castling is allowed.",
      "stil": "normal"
     }
    ],
@@ -1043,7 +1043,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "After castling queenside, Black to move. Gold: the king stands on c1, the rook on d1.",
+     "text": "After castling queenside, Black to move. Gold: The king stands on c1, the rook on d1.",
      "stil": "normal"
     }
    ],
@@ -1127,7 +1127,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "The black pawn has moved to d5, White to move. The square d6 marked in red is the target square of the en passant capture – White may now immediately capture there with the pawn on e5 (gold arrow), even though no piece stands there. The pawn on d5 (gray) is removed from the board.",
+     "text": "The black pawn has moved to d5, White to move. The square d6 marked in red is the target square of the en passant capture – White may now capture there at once with the pawn on e5 (gold arrow), even though no piece stands there. The pawn on d5 (gray) is removed from the board.",
      "stil": "normal"
     }
    ],
@@ -1241,7 +1241,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "After promotion, Black to move. On a8 the pawn has immediately become a queen and gives check along the eighth rank (red arrow).",
+     "text": "After promotion, Black to move. On a8 the pawn has at once become a queen and gives check along the eighth rank (red arrow).",
      "stil": "normal"
     }
    ],
@@ -1514,7 +1514,7 @@
    "auflage": 1,
    "kapitel": 0,
    "abschnitt": null,
-   "unterabschnitt": "Special symbols: what else a move reveals",
+   "unterabschnitt": "Special symbols: what else a move tells you",
    "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p1B1/2B1P3/3P1N2/PPP2PPP/RN1Q1RK1 b - - 2 6",
    "pfeile": [],
    "felder": [],
@@ -1563,7 +1563,7 @@
    "auflage": 1,
    "kapitel": 0,
    "abschnitt": null,
-   "unterabschnitt": "Special symbols: what else a move reveals",
+   "unterabschnitt": "Special symbols: what else a move tells you",
    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
    "pfeile": [],
    "felder": [],
@@ -1597,7 +1597,7 @@
    "auflage": 1,
    "kapitel": 0,
    "abschnitt": null,
-   "unterabschnitt": "Special symbols: what else a move reveals",
+   "unterabschnitt": "Special symbols: what else a move tells you",
    "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
    "pfeile": [],
    "felder": [],
@@ -1632,7 +1632,7 @@
    "auflage": 1,
    "kapitel": 0,
    "abschnitt": null,
-   "unterabschnitt": "Special symbols: what else a move reveals",
+   "unterabschnitt": "Special symbols: what else a move tells you",
    "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
    "pfeile": [],
    "felder": [],
@@ -1690,7 +1690,7 @@
    "loesung": [
     {
      "art": "text",
-     "text": "Move 1: White moves the pawn to e4, Black to e5. Move 2: White moves the knight to f3, Black to c6. Move 3: White moves the bishop to c4, Black to c5. Remember: the letter names the piece, the square after it its destination, and a pawn move has no letter.",
+     "text": "Move 1: White moves the pawn to e4, Black to e5. Move 2: White moves the knight to f3, Black to c6. Move 3: White moves the bishop to c4, Black to c5. Remember: The letter names the piece, the square after it its target, and a pawn move has no letter.",
      "stil": "normal"
     }
    ],
@@ -1763,7 +1763,7 @@
     },
     {
      "art": "text",
-     "text": ". Remember: if two identical pieces can move to the same square, you also give the file the piece comes from, and if the file is the same, the rank.",
+     "text": ". Remember: If two identical pieces can move to the same square, you also give the file the piece comes from, and if the file is the same, the rank.",
      "stil": "normal"
     }
    ],
@@ -1812,7 +1812,7 @@
     },
     {
      "art": "text",
-     "text": ". Position A arises after the first pair of moves: both sides have advanced a pawn two squares. In position B, the white pawn has captured on d5 from the e-file. The move is therefore written ",
+     "text": ". Position A arises after the first pair of moves: Both sides have advanced a pawn two squares. In position B, the white pawn has captured on d5 from the e-file. The move is therefore written ",
      "stil": "normal"
     },
     {
@@ -1839,7 +1839,7 @@
     },
     {
      "art": "text",
-     "text": "), and this opening is called the Scandinavian Defense. Remember: when a pawn captures, the file it comes from stands before the x.",
+     "text": "), and this opening is called the Scandinavian Defense. Remember: When a pawn captures, the file it comes from stands before the x.",
      "stil": "normal"
     }
    ],

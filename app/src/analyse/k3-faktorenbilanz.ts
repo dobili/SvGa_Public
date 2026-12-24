@@ -11,7 +11,7 @@
  * allen 18 Faktorenbilanzen (Kapitel 3, 6 und 11).
  */
 import type { Color, Role } from "chessops/types";
-import { t } from "../i18n/sprache";
+import { figurwort, t } from "../i18n/sprache";
 import {
   aktivitaet,
   aktivitaetszahlen,
@@ -56,7 +56,7 @@ interface Seitenpaar<T> {
 
 function anzahlText(anzahl: number, rolle: Role): string {
   const buchstabe = ROLLENBUCHSTABE[rolle];
-  if (anzahl === 1) return t(`figur.${buchstabe}`);
+  if (anzahl === 1) return figurwort(buchstabe);
   const zahl = hatZahlwort(anzahl) ? t(`zahl.${anzahl}`) : String(anzahl);
   return `${zahl} ${t(`figurMehrzahl.${buchstabe}`)}`;
 }

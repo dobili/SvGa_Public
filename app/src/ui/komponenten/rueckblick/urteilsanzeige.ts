@@ -30,7 +30,7 @@ export function aenderungstext(
 ): { pfeil: "auf" | "ab" | "gleich"; text: string } {
   const mattBeteiligt = istMattwert(vorher) || istMattwert(nachher);
   const roh = (nachher - vorher) * (weissZog ? 1 : -1);
-  if (Math.abs(roh) < UNVERAENDERT_UNTER) return { pfeil: "gleich", text: "± 0,0" };
+  if (Math.abs(roh) < UNVERAENDERT_UNTER) return { pfeil: "gleich", text: `± ${zahlText(0, 1)}` };
   const pfeil = roh > 0 ? "auf" : "ab";
   const zeichen = pfeil === "auf" ? "▲" : "▼";
   return { pfeil, text: `${zeichen} ${mattBeteiligt ? "M" : zahlText(Math.abs(roh), 1)}` };

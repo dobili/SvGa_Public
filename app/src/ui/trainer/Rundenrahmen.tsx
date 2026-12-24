@@ -148,16 +148,7 @@ export function Rundenrahmen({
           <Fragment key={runde.versuch}>{children}</Fragment>
         </ImSpielKontext>
       </SammelstellungKontext>
-      {!imSpiel && runde.ergebnis !== null && stellung && (
-        <SammelKnopf
-          key={`${runde.index} ${stellung}`}
-          fen={stellung}
-          herkunft={{ herkunft: "trainer", quelle: kennung }}
-        />
-      )}
-      {!imSpiel && runde.ergebnis !== null && stellung && (
-        <AufgabenGabel titel={t(`trainer.${kennung}.name`)} fen={stellung} linie={linie} />
-      )}
+      {/* „Weiter“ gleich unter dem Ergebnis: Unter den Zusatzknöpfen lag es oft außer Sicht. */}
       {runde.ergebnis !== null && (
         <div className="knopfzeile">
           <button type="button" className="knopf-haupt" onClick={runde.weiter}>
@@ -172,6 +163,16 @@ export function Rundenrahmen({
             </button>
           )}
         </div>
+      )}
+      {!imSpiel && runde.ergebnis !== null && stellung && (
+        <SammelKnopf
+          key={`${runde.index} ${stellung}`}
+          fen={stellung}
+          herkunft={{ herkunft: "trainer", quelle: kennung }}
+        />
+      )}
+      {!imSpiel && runde.ergebnis !== null && stellung && (
+        <AufgabenGabel titel={t(`trainer.${kennung}.name`)} fen={stellung} linie={linie} />
       )}
     </div>
   );

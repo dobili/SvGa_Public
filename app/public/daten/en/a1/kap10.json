@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kapitel": 10,
- "titel": "Studies and curiosities",
+ "titel": "Studies and Curiosities",
  "abschnitte": [
   {
    "nummer": "10.1",
@@ -378,7 +378,7 @@
        "The rook on d7 pins the pawn on c7 to the king on b7."
       ],
       "richtig": 2,
-      "erklaerung": "The pawn must not move as long as it shields its own king. If the king steps away, the rook captures the pawn."
+      "erklaerung": "The pawn cannot move as long as it shields its own king. If the king steps away, the rook captures the pawn."
      }
     ]
    }
@@ -1005,7 +1005,7 @@
        "It keeps its own king safe from bishop checks."
       ],
       "richtig": 1,
-      "erklaerung": "After Bxa7 and h7, no black unit can reach h8 anymore. An immediate h7, on the other hand, Black answers with e4."
+      "erklaerung": "After Bxa7 and h7, no black piece can reach h8 anymore. An immediate h7, on the other hand, is met by e4."
      }
     ]
    }
@@ -1255,7 +1255,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Side line after ",
+     "text": "Sideline after ",
      "stil": "normal"
     },
     {
@@ -1323,7 +1323,7 @@
     },
     {
      "art": "text",
-     "text": " The pawn has to move ",
+     "text": " Black has to play ",
      "stil": "normal"
     },
     {
@@ -1341,7 +1341,7 @@
     },
     {
      "art": "text",
-     "text": " mates.",
+     "text": " is mate.",
      "stil": "normal"
     }
    ],
@@ -1371,7 +1371,7 @@
        "It takes h7 from the king; Black has to play h3, and Ng6 mates."
       ],
       "richtig": 2,
-      "erklaerung": "A quiet move puts Black in zugzwang. The pawn that saves Black from stalemate becomes Black's undoing."
+      "erklaerung": "A quiet move puts Black in zugzwang. The pawn that saves Black from stalemate becomes his undoing."
      }
     ]
    }
@@ -1685,11 +1685,11 @@
       "frage": "Why does Black have no move left here?",
       "antworten": [
        "The king is in check and cannot get away.",
-       "The queen on e6 pins f6 and covers f5 and f7, h4 covers g5; all other black units are blocked.",
+       "The queen on e6 pins f6 and covers f5 and f7, h4 covers g5; all other black pieces and pawns are blocked.",
        "Black may not move because White gave check last."
       ],
       "richtig": 1,
-      "erklaerung": "No check, no legal move: that is stalemate. A few white units are enough, because the black ones lock each other in."
+      "erklaerung": "No check, no legal move: that is stalemate. A few white pieces are enough, because the black ones lock each other in."
      }
     ]
    }
@@ -1983,7 +1983,7 @@
     },
     {
      "art": "text",
-     "text": " the black king has only ",
+     "text": " the black king only has ",
      "stil": "normal"
     },
     {
@@ -2001,7 +2001,7 @@
     },
     {
      "art": "text",
-     "text": " mates. Remember: if the new piece takes the king's last square without giving check, and Black cannot move otherwise either, it is stalemate.",
+     "text": " mates. Remember: if the new piece takes the king's last square without giving check, and Black cannot move in any other way either, it is stalemate.",
      "stil": "normal"
     }
    ],
@@ -2219,7 +2219,7 @@
     },
     {
      "art": "text",
-     "text": " holds; after ",
+     "text": " holds. After ",
      "stil": "normal"
     },
     {
@@ -2292,7 +2292,7 @@
     },
     {
      "art": "text",
-     "text": " the queen wins; otherwise the pawn promotes on a8, one move later after a rook check. All other moves throw away the win: ",
+     "text": " the queen wins. Otherwise the pawn promotes on a8, one move later after a rook check. All other moves throw away the win: ",
      "stil": "normal"
     },
     {

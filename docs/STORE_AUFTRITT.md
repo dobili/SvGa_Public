@@ -128,7 +128,7 @@ Einmal kaufen, alles drin: keine Werbung, keine Käufe im Spiel, kein Konto. Dei
 ```text
 A new town, a new room, moving boxes everywhere. In the attic in Maple Falls you find an old chessboard, and suddenly you are no longer alone: Ambrose Whitlock, a ghost, has been waiting since 1866 for a single game to end. What happened back then?
 
-Chessfare is a pixel-art chess adventure. Travel across a whole country, meet club captains and street players, make friends, take on your rival and uncover Ambrose's secret piece by piece, all the way to the national championship at the Capital Arena.
+Chessfare is a pixel-art chess adventure. Travel across a whole country, meet club captains and street players, make friends, take on your rival and uncover Ambrose's secret piece by piece, all the way to the state championship at the Capital Arena.
 
 WHAT AWAITS YOU
 • More than ten hours of story in four acts, with twelve main places and many roads in between

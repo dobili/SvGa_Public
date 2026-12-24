@@ -18,7 +18,7 @@ import type { Chess } from "chessops/chess";
 import { makeSan } from "chessops/san";
 import { SquareSet } from "chessops/squareSet";
 import type { Color, Move, NormalMove, Role, Square } from "chessops/types";
-import { makeUci, opposite, squareRank } from "chessops/util";
+import { makeUci, opposite, parseUci, squareRank } from "chessops/util";
 import { abtausch } from "./abtausch";
 import { FIGURENWERT } from "./stellung";
 
@@ -326,12 +326,41 @@ export function drohungenVon(regeln: Chess, farbe: Color): Drohung[] | null {
 }
 
 /**
+ * Droht der Zug nur mit einer Figur, die der Gegner vorher mit Gewinn schlägt?
+ *
+ * Warum: Abb. 9.3: „Tb6 droht Txh6“ ist keine Drohung, denn Schwarz schlägt den Turm auf b6
+ * einfach (Durchspielen 24.12.2026). Es bleiben: Matt, Drohungen einer anderen Figur (Abzug),
+ * Bauernzüge (Abb. 7.8: 1. g5! als Angebot) und Angebote, deren Annahme mindestens den Wert der
+ * Figur kostet (Abb. 11.64: Sd4! cxd4 Txc8+; Abb. 11.44: Lb5 axb5 Dxa8).
+ * Regel: Kapitel 1, Zählen von Angreifern und Verteidigern (Abtausch auf dem Zielfeld).
+ * Eingaben: Regeln vor und nach dem Zug, Zug, seine neuen Drohungen, Schlüssel der Drohungen,
+ * die es schon vorher gab (sie zählen nicht als Rückgewinn).
+ */
+function drohtVergeblich(
+  danach: Chess,
+  zug: NormalMove,
+  drohungen: readonly Drohung[],
+  vorher: ReadonlySet<string>,
+): boolean {
+  const figur = danach.board.get(zug.to);
+  if (!figur || figur.role === "pawn") return false;
+  if (drohungen.some((d) => d.art === "matt" || d.zug.von !== zug.to)) return false;
+  const wert = FIGURENWERT[figur.role];
+  const holtZurueck = (schlag: Schlagzug) =>
+    sofortigeGewinne(nachZug(danach, parseUci(schlag.uci) as NormalMove)).some(
+      (d) => !vorher.has(schluessel(d)) && (d.art === "matt" || d.zug.bilanz >= wert),
+    );
+  return schlaege(danach).some((s) => s.nach === zug.to && s.bilanz > 0 && !holtZurueck(s));
+}
+
+/**
  * Züge der Seite am Zug, die eine neue Drohung aufbauen.
  *
  * Regel: Konzept 7.2: Nach dem Zug, nochmals am Zug, gäbe es einen Schlag mit Gewinn, den es
  * vorher nicht gab, oder ein Matt in einem Zug. Schachs und Schläge selbst zählen hier nicht,
  * sie stehen in den eigenen Listen (Reihenfolge der Röntgen-Regel).
  * Beispiel: Abb. 7.8 (Weiß am Zug): 1. g5! droht gxf6 (und nach dem Wegzug Dxh7#).
+ * Eine Figur, die der Gegner auf ihrem Zielfeld einfach schlägt, droht nichts (Abb. 9.3).
  * Sonderfälle: Steht die Seite am Zug im Schach, gibt es keine „vorher“-Liste; dann zählt jede
  * Drohung nach dem Zug.
  */
@@ -345,7 +374,8 @@ export function drohendeZuege(regeln: Chess): DrohenderZug[] {
     const neue = sofortigeGewinne(nullzug(danach, regeln.turn)).filter(
       (drohung) => !vorher.has(schluessel(drohung)),
     );
-    if (neue.length > 0) ergebnis.push({ ...angabe(regeln, zug), drohungen: neue });
+    if (neue.length > 0 && !drohtVergeblich(danach, zug, neue, vorher))
+      ergebnis.push({ ...angabe(regeln, zug), drohungen: neue });
   }
   return ergebnis;
 }

@@ -30,6 +30,8 @@ export interface Vorbelegung {
   readonly bot: string;
   /** Zeitart wie in `besiegt`; null: die zuletzt gewählte Bedenkzeit bleibt. */
   readonly tempo: Wertungstempo | null;
+  /** Erste Partie nach dem Kurs: ohne Uhr und ohne Wertung, damit nichts drängt. */
+  readonly inRuhe?: boolean;
 }
 
 /**
@@ -66,8 +68,8 @@ export function vorbelegteVorlieben(
     bot: belegung.bot,
     stufenJePhase: gegner.stufenJePhase,
     stufe: gegner.stufenJePhase.mittelspiel,
-    gewertet: true,
-    uhr: uhrFuerTempo(v.uhr, belegung.tempo),
+    gewertet: !belegung.inRuhe,
+    uhr: belegung.inRuhe ? null : uhrFuerTempo(v.uhr, belegung.tempo),
   };
 }
 
@@ -76,7 +78,7 @@ export function vorbelegteVorlieben(
  * Beispiel (P8): `const spiele = useSpielvorbelegung(); spiele({ bot: "lotte", tempo: null })`.
  */
 export function useSpielvorbelegung(): (belegung: Vorbelegung) => void {
-  const { ansicht, navigiere, ersetze } = useNavigation();
+  const { ansicht, navigiere, ersetze, wechsleBereich } = useNavigation();
   // Seit „Spielen neu“ (J3): Die Startseite zeigt den vorbelegten Bot auf „Schnell eine Partie“.
   // Steht der Leser schon auf der Startseite (Revanche, Rivale), ersetzt sie sich selbst.
   const aufStartseite =
@@ -91,6 +93,10 @@ export function useSpielvorbelegung(): (belegung: Vorbelegung) => void {
         d.spiel,
         vorbelegteVorlieben(d.spiel.vorlieben, belegung, d.spiel.eigeneGegner),
       ),
-    })).then(() => oeffne({ bildschirm: "spielen", seite: VORBELEGT }));
+    })).then(() => {
+      // Nach dem Kurs geht es im Bereich „Spielen“ weiter (Leiste unten passend).
+      if (belegung.inRuhe) wechsleBereich("spielen");
+      (belegung.inRuhe ? ersetze : oeffne)({ bildschirm: "spielen", seite: VORBELEGT });
+    });
   };
 }

@@ -50,7 +50,7 @@ export interface Roentgenaufgabe {
   readonly eigen: Color;
   readonly schritte: Readonly<Record<Roentgenschritt, Schrittloesung>>;
   /** Eigene Züge, die etwas drohen (nur zur Anzeige nach der Aufgabe). */
-  readonly drohende: readonly Pfeil[];
+  readonly drohende: readonly string[];
   /** Stellung aus einer Zugfolge des Buches (Röntgen-Stufen), sonst fehlt das Feld. */
   readonly zugfolge?: { readonly titel: string; readonly zug: number };
 }
@@ -97,7 +97,8 @@ export function roentgenaufgabe(buch: Buchstellung): Roentgenaufgabe | null {
   };
   const anzahl = SCHRITTE.reduce((summe, s) => summe + schritte[s].verlangt.length, 0);
   if (anzahl < MINDESTENS_PFEILE || anzahl > HOECHSTENS_PFEILE) return null;
-  const drohende = pfeile(p.erzwingend()?.drohende ?? []);
+  // Alle Züge, auch die Rochade (Abb. 11.20): so viele, wie das Werkzeug nennt.
+  const drohende = (p.erzwingend()?.drohende ?? []).map((z) => z.uci);
   return {
     nummer: buch.nummer,
     fen: stellung.fen,

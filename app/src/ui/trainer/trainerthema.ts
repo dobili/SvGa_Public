@@ -11,10 +11,28 @@
  * neue Navigation, nur eine Zeile, die das Thema liest.
  * Abhängigkeiten: React.
  */
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect } from "react";
 
 /** Themenkennung oder null (Trainer ohne Vorwahl geöffnet). */
 export const TrainerthemaKontext = createContext<string | null>(null);
+
+/**
+ * Thema „gleich wiederholen“: Der Stapel im Training („Durchgehen“) öffnet den Trainer damit, und
+ * die Startkarte beginnt sofort mit den fälligen Aufgaben (Durchsicht 24.12.2026: Der Knopf führte
+ * nur zur Startkarte, deren großer Knopf eine andere Runde startet).
+ */
+export const GLEICH_WIEDERHOLEN = "wiederholung";
+
+/** Ob die Wiederholung jetzt von selbst beginnen soll; sagt nur beim ersten Mal ja. */
+export const WiederholstartKontext = createContext<() => boolean>(() => false);
+
+/** Startet `starte` einmal, wenn der Trainer mit GLEICH_WIEDERHOLEN geöffnet wurde. */
+export function useWiederholstart(starte: (() => void) | undefined): void {
+  const istDran = useContext(WiederholstartKontext);
+  useEffect(() => {
+    if (starte && istDran()) starte();
+  }, [istDran, starte]);
+}
 
 /**
  * Das Thema, mit dem der Trainer geöffnet wurde, ohne Präfix des Trainers; null ohne Vorwahl.

@@ -42,9 +42,12 @@ test("ein falscher Zug erklärt sich und lässt sich wiederholen", async ({ page
   await page.getByRole("button", { name: "Ich lerne Schach gerade erst" }).click();
   await page.getByTestId("lektion-matt").click();
   await tippe(page, "c7", "c1");
-  await expect(page.getByText(/noch nicht der gesuchte/)).toBeVisible();
+  await expect(page.getByText(/noch nicht der gesuchte.*Der König kann noch ziehen/)).toBeVisible();
   await page.getByRole("button", { name: "Noch einmal" }).click();
-  await tippe(page, "c7", "g7");
+  // Ein verbotener Zug sagt, warum nichts passiert; die Dame bleibt gewählt.
+  await tippe(page, "c7", "b5");
+  await expect(page.getByText(/So darf diese Figur nicht ziehen/)).toBeVisible();
+  await tippe(page, "g7");
   await expect(page.getByText("Richtig!")).toBeVisible();
   const befunde = await new AxeBuilder({ page }).analyze();
   expect(befunde.violations).toEqual([]);
@@ -57,7 +60,9 @@ test("nach allen Lektionen wartet die erste Partie gegen den leichtesten Bot", a
   await starteImBrowser(page, { tourAngebot: true });
   await page.getByRole("button", { name: "Ich lerne Schach gerade erst" }).click();
   await page.getByRole("button", { name: "Zur ersten Partie" }).click();
-  await expect(page.getByTestId("vorschlag-name")).toContainText("Kiki");
+  await expect(page.getByTestId("vorschlag-name")).toContainText("Frau Schulz");
+  await expect(page.getByRole("button", { name: "Spielen", exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/ungewertet/).first()).toBeVisible();
 });
 
 test("die Webseite führt mit „?start=lernen“ gleich in den Kurs, auch beim zweiten Mal", async ({

@@ -120,7 +120,7 @@ function regel3(stellung: Stellung, eigen: Color): string[] {
   if (eigene.length > 0 && fremde.length > 0) return [t("regeln.r3.rennen")];
   if (entfernt.length > 0)
     return [t("regeln.r3.entfernt", { bauern: aufzaehlung(entfernt.map(feldname)) })];
-  return [t("regeln.r3.geduld")];
+  return [t(eigene.length > 0 ? "regeln.r3.geduldNah" : "regeln.r3.geduld")];
 }
 
 /** Regel 4: Tausche klug, je nach Materialstand. */
@@ -150,7 +150,8 @@ function regel5(stellung: Stellung, eigen: Color): string[] {
       zeilen.push(t("regeln.r5.turmPassiv", { turm: feldname(feld) }));
     }
   }
-  return zeilen.length > 0 ? zeilen : [t("regeln.r5.aktiv")];
+  const mitTurm = stellung.brett[eigen].intersects(stellung.brett.rook);
+  return zeilen.length > 0 ? zeilen : [t(mitTurm ? "regeln.r5.aktiv" : "regeln.r5.aktivKoenig")];
 }
 
 /** Regel 6: Rechne bis zur Umwandlung, je Freibauer. */

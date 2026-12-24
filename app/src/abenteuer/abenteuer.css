@@ -449,11 +449,19 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   clip-path: inset(calc(var(--spiel-pixel) * -1) -100vw calc(var(--raster) * -2) -100vw);
 }
 
-/* Zwei Knöpfe direkt untereinander statt in einer Zeile: Das Band des letzten Knopfs deckte den
-   Knopf davor zu („Noch eine Runde“ war unsichtbar, nur „Weiter“ zu sehen; Prüfrunde 24.12.2026,
-   gemessen bei 360 bis 430 px). */
-.abenteuer-ergebnis:not(.abenteuer-meldung) > button:has(+ button:last-child) {
-  display: block;
+/* Zwei Knöpfe am Ende stehen zusammen in der Knopfreihe und kleben gemeinsam: Klebte nur der letzte,
+   deckte sein Band den Knopf davor zu („Noch eine Runde“ und „Weiterspielen“ waren unsichtbar;
+   Prüfrunde 24.12.2026). Hoch untereinander, quer ist die Höhe knapp: nebeneinander. */
+.abenteuer-ergebnis > .knopfreihe {
+  align-items: flex-start;
+  /* Dieselbe Farbe wie das Band: Zwischen den Knöpfen schien sonst der Text durch. */
+  background: rgb(245 240 230);
+}
+
+@media (orientation: landscape) {
+  .abenteuer-ergebnis > .knopfreihe {
+    flex-flow: row wrap;
+  }
 }
 
 /* Vorführung: Lage in oberwelt/vorfuehrung.css (Befund des Autors 13.12.2026). */

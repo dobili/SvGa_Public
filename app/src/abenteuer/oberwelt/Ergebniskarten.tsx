@@ -72,9 +72,9 @@ export function Partieergebniskarte(props: {
         </p>
       ))}
       {kipppunkt === "suche" && <p className="lade">{tSpiel(suche)}</p>}
-      {mitKipppunkt && (
-        <>
-          <p>{tSpiel(satz, { zug: zugNummer(kipppunkt) })}</p>
+      {mitKipppunkt && <p>{tSpiel(satz, { zug: zugNummer(kipppunkt) })}</p>}
+      <div className="knopfreihe">
+        {mitKipppunkt && (
           <button
             type="button"
             className="knopf-haupt"
@@ -83,15 +83,15 @@ export function Partieergebniskarte(props: {
           >
             {tSpiel("ergebnis.nochEinmal", { zug: zugNummer(kipppunkt) })}
           </button>
-        </>
-      )}
-      <button
-        type="button"
-        className={mitKipppunkt ? "knopf-zweit" : "knopf-haupt"}
-        onClick={props.beiWeiter}
-      >
-        {tSpiel("ergebnis.weiter")}
-      </button>
+        )}
+        <button
+          type="button"
+          className={mitKipppunkt ? "knopf-zweit" : "knopf-haupt"}
+          onClick={props.beiWeiter}
+        >
+          {tSpiel("ergebnis.weiter")}
+        </button>
+      </div>
     </section>
   );
 }
@@ -133,23 +133,25 @@ export function Rundenergebniskarte(props: {
       {!e.bestanden && !buch && !e.auftrag.einmal && naechste === "notausgang" && (
         <p data-testid="abenteuer-runde-notausgang">{tSpiel("aufgaben.notausgang")}</p>
       )}
-      {!e.bestanden && !buch && !e.auftrag.einmal && (
+      <div className="knopfreihe">
+        {!e.bestanden && !buch && !e.auftrag.einmal && (
+          <button
+            type="button"
+            className="knopf-haupt"
+            onClick={() => props.beiNochmal(e.auftrag.runde)}
+            data-testid="abenteuer-runde-nochmal"
+          >
+            {tSpiel(naechste === "leichter" ? "aufgaben.nochEinmal" : "aufgaben.nochEinmalGleich")}
+          </button>
+        )}
         <button
           type="button"
-          className="knopf-haupt"
-          onClick={() => props.beiNochmal(e.auftrag.runde)}
-          data-testid="abenteuer-runde-nochmal"
+          className={e.bestanden || buch || e.auftrag.einmal ? "knopf-haupt" : "knopf-zweit"}
+          onClick={props.beiWeiter}
         >
-          {tSpiel(naechste === "leichter" ? "aufgaben.nochEinmal" : "aufgaben.nochEinmalGleich")}
+          {tSpiel("ergebnis.weiter")}
         </button>
-      )}
-      <button
-        type="button"
-        className={e.bestanden || buch || e.auftrag.einmal ? "knopf-haupt" : "knopf-zweit"}
-        onClick={props.beiWeiter}
-      >
-        {tSpiel("ergebnis.weiter")}
-      </button>
+      </div>
     </section>
   );
 }
@@ -165,12 +167,14 @@ export function Fortsetzungskarte(props: {
   return (
     <section className="abenteuer-ergebnis" role="status">
       <p>{tSpiel(props.text)}</p>
-      <button type="button" className="knopf-haupt" onClick={props.beiWeiter}>
-        {tSpiel(props.weiter)}
-      </button>
-      <button type="button" className="knopf-zweit" onClick={props.beiAbbrechen}>
-        {tSpiel(props.abbrechen)}
-      </button>
+      <div className="knopfreihe">
+        <button type="button" className="knopf-haupt" onClick={props.beiWeiter}>
+          {tSpiel(props.weiter)}
+        </button>
+        <button type="button" className="knopf-zweit" onClick={props.beiAbbrechen}>
+          {tSpiel(props.abbrechen)}
+        </button>
+      </div>
     </section>
   );
 }

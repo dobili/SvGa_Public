@@ -685,6 +685,8 @@
     },
     "fz10Fernglas": {
       "quelle": "spiel/eigene/muenzfernglas.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/muenzfernglas.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

@@ -617,6 +617,8 @@
     },
     "sc7Gondel": {
       "quelle": "spiel/eigene/gondel.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/gondel.png",
+      "fein": 2.5,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,

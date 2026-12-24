@@ -32,6 +32,11 @@ GEMELDET = (
 )
 
 GEPRUEFT: dict[str, str] = {
+    "unter_den_fuessen:clubkampfCedarCreekBesprochen:cedar-creek-bibliothek.okafor_nach_sieg"
+    "@cedarCreek.bibliothek": (
+        "Beide Fassungen (clubkampf, nachspiel) haben dieselben Möbel; die Personen stehen in der zweiten "
+        "genau dort, wohin sie im Gespräch gehen (Auswärtsspiel, 23.12.2026)."
+    ),
     # 13.12.2026 (S1, Befund des Autors Erinnerung London): Kieseritzky läuft mit #gehe zur Südtür.
     "vor_dem_sprung_figur:londonTelegrafGesehen:erinnerung-london.rueckkehr_telegraf@erinnerungLondon.kaffeehaus": (  # noqa: E501
         "Kieseritzky geht in derselben Zeile mit #gehe in den Übergang tuer und blendet dort aus; die "

@@ -54,7 +54,10 @@ GEPRUEFT: dict[str, str] = {
         "Maple Falls, nicht ein Ort am Steg; seit 20.12.2026 hier statt am Waldweg (Zeitereignisse)."
     ),
     "abschied:cedarCreek.coachBibliothek:cedar-creek-aussen.zedernwald": (
-        "Steht nur bis zur Nadel von Cedar Creek (wenn: nadelCedarCreek == 0), vor dem Aufbruch."
+        "Steht nur bis zum Ende von Akt 1 (wenn: nicht endeAkt1Gesehen), vor dem Aufbruch."
+    ),
+    "abschied:cedarCreek.juno:cedar-creek-aussen.zedernwald": (
+        "Sitzt nur beim Auswärtsspiel am Brett (wenn: nicht endeAkt1Gesehen); beim Aufbruch geht sie mit."
     ),
     "abschied:mapleFalls.mutterDiner:maple-falls-wohnzimmer.aufbruch_morgen": (
         "Mama steht nur am Diner-Abend im Diner (wenn: nicht dinerAbendErlebt), nicht beim Aufbruch."

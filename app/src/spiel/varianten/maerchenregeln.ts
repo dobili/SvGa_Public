@@ -13,6 +13,7 @@
  * Abhängigkeiten: ffish-es6 (dynamisch geladen), spiel/varianten/variante.ts (Typen).
  */
 import type { FairyStockfish, ModuleOptions } from "ffish-es6";
+import { ladeTeil } from "../../app/teilladen";
 import type { Regelschicht, Variantenende } from "./variante";
 
 let geladen: FairyStockfish | null = null;
@@ -33,10 +34,10 @@ export function meldeMaerchenabschnittAn(ini: string): void {
 
 /** Lädt das Modul im Browser: Die WebAssembly-Datei liegt neben dem Code (Vite, Adresse „?url“). */
 async function ladeModul(weg: Maerchenladeweg): Promise<FairyStockfish> {
-  const { default: Module } = await import("ffish-es6");
+  const { default: Module } = await ladeTeil(() => import("ffish-es6"));
   const optionen: ModuleOptions & Maerchenladeweg = { ...weg };
   if (!weg.wasmBinary) {
-    const { default: adresse } = await import("ffish-es6/ffish.wasm?url");
+    const { default: adresse } = await ladeTeil(() => import("ffish-es6/ffish.wasm?url"));
     optionen.locateFile = () => adresse;
   }
   const modul = await Module(optionen);

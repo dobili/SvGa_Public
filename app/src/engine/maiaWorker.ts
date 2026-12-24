@@ -12,6 +12,7 @@
  * Abhängigkeiten: onnxruntime-web, engine/maia.ts, engine/maiaNachrichten.ts.
  */
 import type { InferenceSession } from "onnxruntime-web";
+import { ladeTeil } from "../app/teilladen";
 import type { Maiamodell } from "./maia";
 import type { AnMaia, VonMaia } from "./maiaNachrichten";
 
@@ -35,7 +36,7 @@ const sitzungen = new Map<Maiamodell, Promise<InferenceSession>>();
 /** onnxruntime-web einmal laden und auf die mitgeschickte Laufzeit stellen. */
 function ortLaden(laufzeit: ArrayBuffer): Promise<Ort> {
   ort ??= (async () => {
-    const modul = await import("onnxruntime-web");
+    const modul = await ladeTeil(() => import("onnxruntime-web"));
     modul.env.wasm.numThreads = 1;
     modul.env.wasm.wasmBinary = laufzeit;
     return modul;

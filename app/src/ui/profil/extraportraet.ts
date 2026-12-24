@@ -10,6 +10,7 @@
  * Abhängigkeiten: training/extras.ts, React.
  */
 import { useEffect, useState } from "react";
+import { ladeTeil } from "../../app/teilladen";
 import { extraZu } from "../../training/extras";
 
 /**
@@ -22,7 +23,7 @@ export function useExtraportraet(wert: string): string | null {
   useEffect(() => {
     if (!pfad) return;
     let aktiv = true;
-    import("../../abenteuer/anbindung/profilportraet")
+    ladeTeil(() => import("../../abenteuer/anbindung/profilportraet"))
       .then((modul) => modul.ladeProfilportraet(pfad))
       .then(
         (adresse) => aktiv && setzeBild({ pfad, adresse }),

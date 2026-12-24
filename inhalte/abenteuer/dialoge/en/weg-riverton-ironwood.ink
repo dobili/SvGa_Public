@@ -454,7 +454,7 @@ Films every game. Nobody asks what for. #sprecher:dime #stimmung:nachdenklich
 - ausgangWegRivertonIronwoodDime == "sieg" and siegeWegRivertonIronwoodDime >= 3:
     You again. “I never lose,” did I say? Scratch that. With you I lose all the time. #sprecher:dime #stimmung:lacht
 - ausgangWegRivertonIronwoodDime == "sieg" and siegeWegRivertonIronwoodDime == 2:
-    Again? Today my coins only travel in one direction. #sprecher:dime #stimmung:lacht
+    Again? Good thing a rematch is free. Otherwise I'd soon be broke. #sprecher:dime #stimmung:lacht
 - ausgangWegRivertonIronwoodDime == "sieg" and partienWegRivertonIronwoodDime == 1:
     Ten cents for the win, twenty for playing. Thirty! And everyone says I exaggerate. #sprecher:dime #stimmung:lacht
 - ausgangWegRivertonIronwoodDime == "sieg":

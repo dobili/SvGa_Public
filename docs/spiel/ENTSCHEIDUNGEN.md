@@ -3059,3 +3059,13 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
   (`ambrose-danach-hauptweg.cjs`). Er spricht bis zum Abschied nur an, was die Hauptquest braucht.
 - **„Was jetzt?“:** Vor der Capital Arena nennt der Hinweis den Mann am Leuchtturm, solange der Held
   nicht mit ihm gesprochen hat; erst danach öffnet sich der Weg.
+
+## Halbfinale: Beim gesuchten Zug bleibt niemand hängen (24.12.2026)
+
+- **Warum:** Nach dem 21. Zug gegen Kade nahm das Spiel nur den besten Zug der Engine an, beliebig oft
+  und mit einem einzigen Hinweis. Der Browserdurchgang bekam 16 Züge hintereinander abgelehnt.
+- **Neu (`regeln/zugerraten.ts`):** Ein Zug zählt auch, wenn er höchstens 0,3 Bauern schlechter ist oder
+  ebenso gewinnt. Nach 3 Fehlversuchen kommt ein Hinweis ohne Zug, nach 6 die Figur mit ihrem Feld,
+  nach 10 gilt jeder Zug. Der allgemeine Hinweis verspricht kein „verbotenes“ Feld mehr.
+- **Wo:** Nur das Halbfinale rät so. Ambroses Erinnerungen zeigen nach einem Fehlversuch den Partiezug
+  und gehen weiter.

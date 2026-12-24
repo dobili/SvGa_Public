@@ -1650,7 +1650,7 @@
           "von": 18,
           "bis": 21,
           "karte": "wegMapleCedar.flussweg",
-          "feld": [52, 19],
+          "feld": [50, 20],
           "tut": "steht"
         },
         {
@@ -2897,7 +2897,7 @@
           "von": 7,
           "bis": 12,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [82, 17],
+          "feld": [84, 14],
           "tut": "steht"
         },
         {
@@ -2913,7 +2913,7 @@
           "von": 14,
           "bis": 18,
           "karte": "wegMapleCedar.landstrasse",
-          "feld": [82, 17],
+          "feld": [84, 14],
           "tut": "steht"
         },
         {
@@ -7634,7 +7634,7 @@
           "von": 19,
           "bis": 21,
           "karte": "capitalArena.aussen",
-          "feld": [57, 38],
+          "feld": [57, 39],
           "tut": "steht"
         },
         {

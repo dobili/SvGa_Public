@@ -923,5 +923,5 @@ You can register again tomorrow. Today I'm off. #sprecher:turnierleiterin #stimm
 // Mitspieler der Vorrunde (Auftrag 23.12.2026): Drei Paare an den freien Tischen, bis die Vorrunde
 // geschafft ist (orte.json); die Turnierleiterin nennt dieselbe Zahl.
 === mitspieler ===
-{~A game is being played here. The clock ticks, nobody looks up.|One writes down a move, the other is already calculating.|You move on quietly. They're playing here.} #sprecher:erzaehler
+{~A game is being played here. Nobody looks up.|One writes down a move, the other is already calculating.|You move on quietly. They're playing here.} #sprecher:erzaehler
 -> END

@@ -928,5 +928,5 @@ Anmelden kann man sich morgen wieder. Heute habe ich frei. #sprecher:turnierleit
 // Mitspieler der Vorrunde (Auftrag 23.12.2026): Drei Paare an den freien Tischen, bis die Vorrunde
 // geschafft ist (orte.json); die Turnierleiterin nennt dieselbe Zahl.
 === mitspieler ===
-{~Hier läuft eine Partie. Die Uhr tickt, keiner sieht auf.|Einer schreibt seinen Zug auf, der andere rechnet schon.|Du gehst leise weiter. Hier wird gespielt.} #sprecher:erzaehler
+{~Hier läuft eine Partie. Keiner sieht auf.|Einer schreibt seinen Zug auf, der andere rechnet schon.|Du gehst leise weiter. Hier wird gespielt.} #sprecher:erzaehler
 -> END

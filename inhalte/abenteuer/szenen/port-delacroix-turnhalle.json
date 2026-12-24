@@ -403,7 +403,7 @@
     },
     {
       "name": "mitspielerSued",
-      "feld": [3, 7],
+      "feld": [3, 8],
       "sitzt": "oben"
     },
     {
@@ -413,7 +413,7 @@
     },
     {
       "name": "mitspielerSued2",
-      "feld": [7, 11],
+      "feld": [7, 12],
       "sitzt": "oben"
     }
   ],

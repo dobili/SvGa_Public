@@ -58,6 +58,15 @@ GEPRUEFT = {
         )
         for name in ("dex", "jonahDrinnen", "mae", "zwillingeDrinnen")
     },
+    **{
+        (
+            "cedarCreek.bibliothek",
+            "teamAngekommen und nicht endeAkt1Gesehen und nadelCedarCreek > 0 und "
+            "clubkampfCedarCreekBesprochen > 0",
+            name,
+        ): "Nach dem Auswärtsspiel spielen die Zwillinge wieder draußen (wenn: nadelCedarCreek == 0)"
+        for name in ("jonahDrinnen", "zwillingeDrinnen")
+    },
     ("cedarCreek.archiv", "archivGeordnet", "okaforArchiv"): "Bedingung „nicht archivGeordnet“",
     (
         "riverton.pavillon",
@@ -74,6 +83,17 @@ GEPRUEFT = {
         "rivertonMontagGesehen",
         "ray",
     ): "Am Montag ist nur Slick im Pavillon (Spieltest P6 Akt 2); Ray spielt danach auf der Treppe",
+    **{
+        ("riverton.aussen", fassung, "eli"): (
+            "Eli am Bildschirmtisch nur bis nadelIronwood; danach sitzt er bei der Brücke (eliBruecke, "
+            "eliHolztisch, 24.12.2026)"
+        )
+        for fassung in (
+            "slickAbschiedGesehen und nadelIronwood >= 1",
+            "slickAbschiedGesehen und nadelDesertSprings >= 1",
+            'nicht ausgangCapitalArenaFinale == ""',
+        )
+    },
     ("riverton.schuppen", "fahrradErhalten", "albescuSchuppen"): "Bedingung „nicht fahrradErhalten“",
     **{
         ("ironwood.aussen", "kaufGesehen", name): _KAUF

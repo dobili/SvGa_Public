@@ -39,9 +39,13 @@ describe("radmassstab", () => {
   });
 
   it("liest die Faktoren je Figur, Zustand und Richtung; fehlt einer, gilt 1", () => {
-    const tabelle = radfaktoren();
-    expect(radfaktor(tabelle, "held-0", "radfahren", "east")).toBeLessThan(0.9);
+    const tabelle = { "held-0": { radfahren: { east: 0.8 } } };
+    expect(radfaktor(tabelle, "held-0", "radfahren", "east")).toBe(0.8);
     expect(radfaktor(tabelle, "held-0", "radaufsteigen", "east")).toBe(1);
     expect(radfaktor(tabelle, "niemand", "radfahren", "east")).toBe(1);
+  });
+
+  it("verkleinert zurzeit niemanden: der Maßstab folgt dem Kopf (23.12.2026)", () => {
+    expect(radfaktoren()).toEqual({});
   });
 });

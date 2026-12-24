@@ -134,6 +134,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "dunmore": (1, 15, 30, "erwachsen"),
     "earl": (2, 14, 29, "erwachsen"),
     "edna": (1, 17, 30, "alt"),
+    "eli": (1, 14, 30, "kind"),  # 24.12.2026 (neu gebaut)
     "elias": (3, 14, 30, "erwachsen"),  # Blindschach 14.12.2026
     "emmett-bramwell": (1, 14, 30, "alt"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ezra": (1, 16, 30, "erwachsen"),

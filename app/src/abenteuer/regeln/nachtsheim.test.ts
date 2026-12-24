@@ -187,7 +187,9 @@ describe("nachtsheim", () => {
       const block = blockZur(ablaeufe.figuren.calloway, stunde);
       const veranda = block?.karte === "mapleFalls.aussen";
       const owenWeg = weg("mapleFalls", { endeAkt1Gesehen: true }, [], stunde).includes("owen");
-      expect(veranda && owenWeg, `${stunde} Uhr`).toBe(false);
+      // Mittags saß Owen im Park, während sie von ihm auf dem zweiten Stuhl sprach (Teil 121).
+      const stuhl = blockZur(ablaeufe.figuren.owen, stunde)?.karte === "mapleFalls.aussen";
+      expect(veranda && (owenWeg || !stuhl), `${stunde} Uhr`).toBe(false);
     }
   });
 

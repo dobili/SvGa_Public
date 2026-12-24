@@ -429,7 +429,7 @@ Dear me, this ticket window is younger than I am and already counts as an antiqu
     By all means. But with good light and a sign that says “Master”. #sprecher:ambrose #stimmung:stolz
 * [Do you recognize anything? #gedanke]
     The little locomotive there. A big one like it once blew the hat right off my head. #sprecher:ambrose #stimmung:lacht
-* [The clock has stopped. #gedanke]
+* [The clock is running slow. #gedanke]
     Then we have something in common, it and I. #sprecher:ambrose #stimmung:still
 - -> END
 

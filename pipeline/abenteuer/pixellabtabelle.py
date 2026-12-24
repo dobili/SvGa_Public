@@ -122,6 +122,11 @@ OHNE_FAKTOR: dict[str, str] = {
     "höher sein als alle anderen.",
 }
 
+# Zielhöhe von Hand, wenn eine Figur kleiner sein muss als ihre Altersgruppe.
+HOEHE_VON_HAND: dict[str, tuple[float, str]] = {
+    "eli": (21.5, "Der Text nennt ihn „kleiner als Tamsin“, sie misst 22 (Hauptchat, 24.12.2026)."),
+}
+
 # Pappkronen und Hüte, die nicht zur Körperhöhe zählen: Zeilen von der obersten sichtbaren Zeile bis zum
 # Scheitel (Kinder des Lebendschachs, Auftrag des Haupt-Chats 14.12.2026, von Claude am vergrößerten
 # Standbild gemessen). Ohne Abzug bekämen Kinder mit hoher Bischofsmütze oder Königskrone einen kleineren

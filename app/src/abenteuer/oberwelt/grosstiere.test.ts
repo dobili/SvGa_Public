@@ -220,8 +220,9 @@ describe("Der Held steckt nie im Körper eines großen Tiers (23.12.2026)", () =
   it("von der Seite sperrt es seine ganze Länge, von vorn und bei kleinen Tieren die Füße", () => {
     const breite = (name: string, richtung: Richtung) =>
       koerperflaeche(tier(name, 0, 0), { richtung }, FUSSFLAECHE).breite;
-    expect(breite("kuehe", "links")).toBeCloseTo(28.7, 1);
-    expect(breite("wildpferde", "rechts")).toBe(29);
+    // Bögen vom 23.12.2026 (64er Leinwand): Länge 52 × 0,6 und 50 × 0,625, je weniger als 1 px mehr als vorher.
+    expect(breite("kuehe", "links")).toBeCloseTo(29.2, 1);
+    expect(breite("wildpferde", "rechts")).toBe(29.25);
     expect(breite("kuehe", "unten")).toBe(FUSSFLAECHE.breite);
     expect(breite("katze", "links")).toBe(FUSSFLAECHE.breite);
   });

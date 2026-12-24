@@ -6,7 +6,14 @@ Schlüssel „Person:Merkmal:Datei.Knoten“. In OFFEN widerspricht der Text dem
 Abhängigkeiten: keine.
 """
 
+_NOVA = (
+    "Ab dem Serverraum trägt sie den Pullover auch im Bild (nova-pullover, portraetsaetze.json); "
+    "das Werkzeug kennt je Person nur ein Bild"
+)
+
 GEPRUEFT: dict[str, str] = {
+    "nova:pullover:crossroads-raststaette.nova_bitte": _NOVA,
+    "nova:pullover:silicon-bay-serverraum.schummelgeraete": _NOVA,
     "okafor:hut:capital-arena-aussen.ankunft_zu_fuss": (
         "Der Hut gehört Mr. Boateng, er steht im selben Satz"
     ),
@@ -34,11 +41,20 @@ GEPRUEFT: dict[str, str] = {
     "wanderer:stiefel:weg-crossroads-pinewood.greta_erstes_treffen": (
         "Andere Wanderer an der Hütte, nicht der Mann mit den Blättern"
     ),
+    # Englische Dialoge und Spieltexte (24.12.2026).
+    "ambrose:mantel:maple-falls-dachboden.ambrose_erwacht": (
+        "Englisch „long coat“ ist sein langer Rock; das Bild zeigt ihn"
+    ),
+    "henri:mantel:port-delacroix-werkstatt.henri_foto": (
+        "Das alte Foto zeigt Ambrose im Rock (englisch „coat“)"
+    ),
+    "greta:stiefel:weg-crossroads-pinewood.greta_erstes_treffen": (
+        "Andere Wanderer an der Hütte (Englisch „Hikers with dusty boots“), nicht Greta"
+    ),
+    "big-joe:helm:texte.tisch.figur.bigJoe.gibtSchach.1": "Redensart am Brett („Helm auf, Kumpel!“)",
+    "ambrose:stiefel:texte.besprechung.ambrose.anekdote.endspiel.1": (
+        "Bild für den König im Endspiel, der hinausgeht; Ambrose selbst ist nicht gemeint"
+    ),
 }
 
-_NOVA = "Der Pullover steht gegen die weiße Konzernjacke; das zweite Bild ist zugesagt und in Arbeit"
-
-OFFEN: dict[str, str] = {
-    "nova:pullover:crossroads-raststaette.nova_bitte": _NOVA,
-    "nova:pullover:silicon-bay-serverraum.schummelgeraete": _NOVA,
-}
+OFFEN: dict[str, str] = {}  # gemeldete Abweichungen mit Grund; seit 23.12.2026 alle behoben

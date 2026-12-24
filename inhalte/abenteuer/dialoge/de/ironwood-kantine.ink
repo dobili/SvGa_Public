@@ -729,7 +729,7 @@ Darunter ein Schildchen aus Messing: 2001. #sprecher:erzaehler
 
 === stahlbrett ===
 {kaufGesehen:
-    Wo das Stahlbrett stand, ist ein heller Fleck auf dem Tisch. Hank und Priya haben es hinausgetragen. #sprecher:erzaehler
+    Wo das Stahlbrett stand, steht jetzt eine leere Kiste. Hank und Priya haben das Brett hinausgetragen. #sprecher:erzaehler
     -> END
 }
 Ein Schachbrett aus Stahl. Die Felder hell geschliffen und dunkel angelassen, die Schweißnähte am Rand dick wie Finger. #sprecher:erzaehler #bild:stahlbrett

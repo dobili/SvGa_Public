@@ -330,8 +330,8 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
 // der Finch-Jagd und ein Problemheft.
 === ereignis_flohmarkt ===
 {nadelMapleFalls < 1:
-    Das Wohnmobil „Gambit“ parkt in der Einfahrt, die Tür ist zu. Auf den Tischen liegen Decken über den Kisten. #sprecher:erzaehler
-    Am Aufsteller steht: „Flohmarkt am Wochenende.“ #sprecher:erzaehler
+    Das Wohnmobil „Gambit“ parkt in der Einfahrt, die Tür ist zu. #sprecher:erzaehler
+    Hinter der Windschutzscheibe klemmt ein Zettel: „Flohmarkt am Wochenende.“ #sprecher:erzaehler
     -> END
 }
 // Nach Akt 1 bleibt Odette, bis die Karte vergeben ist. Wer sie nie getroffen hat, trifft sie ab Akt 4 am

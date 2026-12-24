@@ -170,6 +170,8 @@
       "breite": 32,
       "hoehe": 32,
       "platte": [2, 4, 30, 18],
+      "sitzbank": [0, 21, 32, 8],
+      "vordergrund": { "ab": 0.839 },
       "kollision": true,
       "art": "tisch",
       "sortierlinie": 16,
@@ -639,6 +641,8 @@
     },
     "rv5TuerSuedHolz": {
       "quelle": "spiel/eigene/tuer_sued_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_holz.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -816,6 +820,8 @@
     },
     "rv5TuerSuedHell": {
       "quelle": "spiel/eigene/tuer_sued_hell.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_hell.png",
+      "fein": 2.5,
       "kollision": false,
       "art": "tuer",
       "zustand": "gebraucht",
@@ -1186,7 +1192,7 @@
       "zustand": "gebraucht",
       "stil": "klassisch"
     },
-    "rv5Gepaeckwagen": {
+    "rv5RollkofferGelb": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Yellow_Trolley_1.png",
       "breite": 16,
       "hoehe": 32,
@@ -1278,6 +1284,8 @@
     },
     "rv5TuerSuedGlas": {
       "quelle": "spiel/eigene/tuer_sued_glas.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_glas.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -3593,6 +3601,8 @@
     },
     "rv8GlastuerNord": {
       "quelle": "spiel/eigene/glastuer_nord_doppel.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_nord_doppel.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3606,6 +3616,8 @@
     },
     "rv8GlastuerNordZwischen1": {
       "quelle": "spiel/eigene/glastuer_nord_doppel_zwischen_1.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_nord_doppel_zwischen_1.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3617,6 +3629,8 @@
     },
     "rv8GlastuerNordZwischen2": {
       "quelle": "spiel/eigene/glastuer_nord_doppel_zwischen_2.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_nord_doppel_zwischen_2.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3628,6 +3642,8 @@
     },
     "rv8GlastuerNordOffen": {
       "quelle": "spiel/eigene/glastuer_nord_doppel_offen.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_nord_doppel_offen.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -3639,6 +3655,8 @@
     },
     "rv8GlastuerSued": {
       "quelle": "spiel/eigene/glastuer_sued_doppel.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/glastuer_sued_doppel.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -4670,6 +4688,8 @@
       "fein": 1.5,
       "breite": 48,
       "hoehe": 48,
+      "sitzbank": [11, 38, 29, 8],
+      "vordergrund": { "ab": 0.917 },
       "platte": [3, 12, 58, 26],
       "plaetze": [16, 48],
       "kollision": true,
@@ -4724,6 +4744,8 @@
     },
     "rv27Gedenktafel": {
       "quelle": "spiel/eigene/gedenktafel_odum.png",
+      "quelle_fein": "spiel/eigene/f2/gedenktafel_odum.png",
+      "fein": 2,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

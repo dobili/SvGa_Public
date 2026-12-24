@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 84,
+ "nextobjectid": 80,
  "layers": [
   {
    "id": 1,
@@ -1262,78 +1262,6 @@
     },
     {
      "id": 12,
-     "name": "mitspielerNord",
-     "type": "figur",
-     "x": 48,
-     "y": 80,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "sitzt",
-       "type": "string",
-       "value": "unten"
-      }
-     ]
-    },
-    {
-     "id": 13,
-     "name": "mitspielerSued",
-     "type": "figur",
-     "x": 48,
-     "y": 128,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "sitzt",
-       "type": "string",
-       "value": "oben"
-      }
-     ]
-    },
-    {
-     "id": 14,
-     "name": "mitspielerNord2",
-     "type": "figur",
-     "x": 112,
-     "y": 144,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "sitzt",
-       "type": "string",
-       "value": "unten"
-      }
-     ]
-    },
-    {
-     "id": 15,
-     "name": "mitspielerSued2",
-     "type": "figur",
-     "x": 112,
-     "y": 192,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "sitzt",
-       "type": "string",
-       "value": "oben"
-      }
-     ]
-    },
-    {
-     "id": 16,
      "name": "kinder",
      "type": "statist",
      "x": 160,
@@ -1371,7 +1299,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 13,
      "name": "hausmeister",
      "type": "statist",
      "x": 80,
@@ -1409,7 +1337,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 14,
      "name": "zuschauerin",
      "type": "statist",
      "x": 272,
@@ -1452,7 +1380,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 15,
      "name": "alterHerr",
      "type": "statist",
      "x": 144,
@@ -1495,7 +1423,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 16,
      "name": "pd9Linie5",
      "type": "moebel",
      "x": 143,
@@ -1518,7 +1446,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 17,
      "name": "pd9Linie5",
      "type": "moebel",
      "x": 207,
@@ -1541,7 +1469,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 18,
      "name": "pd9LinieQ4",
      "type": "moebel",
      "x": 144,
@@ -1564,7 +1492,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 19,
      "name": "pd9LinieQ5",
      "type": "moebel",
      "x": 144,
@@ -1587,7 +1515,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 20,
      "name": "pd6Fenster",
      "type": "moebel",
      "x": 32,
@@ -1610,7 +1538,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 21,
      "name": "pd6Fenster",
      "type": "moebel",
      "x": 128,
@@ -1633,7 +1561,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 22,
      "name": "pd6Fenster",
      "type": "moebel",
      "x": 224,
@@ -1656,7 +1584,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 23,
      "name": "rq12PlakatHandgemalt",
      "type": "moebel",
      "x": 192,
@@ -1679,7 +1607,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 24,
      "name": "pd6Fenster",
      "type": "moebel",
      "x": 304,
@@ -1702,7 +1630,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 25,
      "name": "pd6Basketballkorb",
      "type": "moebel",
      "x": 160,
@@ -1725,7 +1653,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 26,
      "name": "pd27Schachregal",
      "type": "moebel",
      "x": 16,
@@ -1748,7 +1676,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 27,
      "name": "pd27Schachregal",
      "type": "moebel",
      "x": 48,
@@ -1771,7 +1699,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 28,
      "name": "pd6Figurenkiste",
      "type": "moebel",
      "x": 80,
@@ -1794,7 +1722,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 29,
      "name": "pd6Klapptisch",
      "type": "moebel",
      "x": 40,
@@ -1808,6 +1736,98 @@
        "name": "tiefe",
        "type": "int",
        "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "name": "pd6Brett",
+     "type": "moebel",
+     "x": 50,
+     "y": 112,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 120.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "name": "pd6StuhlVorn",
+     "type": "moebel",
+     "x": 48,
+     "y": 80,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 104
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "name": "pd6StuhlRuecken",
+     "type": "moebel",
+     "x": 48,
+     "y": 112,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 136
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "name": "pd6Klapptisch",
+     "type": "moebel",
+     "x": 40,
+     "y": 160,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 184
       },
       {
        "name": "kollision",
@@ -1821,7 +1841,7 @@
      "name": "pd6Brett",
      "type": "moebel",
      "x": 50,
-     "y": 112,
+     "y": 176,
      "width": 12,
      "height": 9,
      "rotation": 0,
@@ -1830,7 +1850,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 120.001
+       "value": 184.001
       },
       {
        "name": "kollision",
@@ -1844,7 +1864,7 @@
      "name": "pd6StuhlVorn",
      "type": "moebel",
      "x": 48,
-     "y": 80,
+     "y": 144,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -1853,7 +1873,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 168
       },
       {
        "name": "kollision",
@@ -1867,7 +1887,7 @@
      "name": "pd6StuhlRuecken",
      "type": "moebel",
      "x": 48,
-     "y": 112,
+     "y": 176,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -1876,7 +1896,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 136
+       "value": 200
       },
       {
        "name": "kollision",
@@ -1889,8 +1909,8 @@
      "id": 37,
      "name": "pd6Klapptisch",
      "type": "moebel",
-     "x": 40,
-     "y": 160,
+     "x": 104,
+     "y": 96,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -1899,7 +1919,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 184
+       "value": 120
       },
       {
        "name": "kollision",
@@ -1912,8 +1932,8 @@
      "id": 38,
      "name": "pd6Brett",
      "type": "moebel",
-     "x": 50,
-     "y": 176,
+     "x": 114,
+     "y": 112,
      "width": 12,
      "height": 9,
      "rotation": 0,
@@ -1922,7 +1942,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 184.001
+       "value": 120.001
       },
       {
        "name": "kollision",
@@ -1935,8 +1955,8 @@
      "id": 39,
      "name": "pd6StuhlVorn",
      "type": "moebel",
-     "x": 48,
-     "y": 144,
+     "x": 112,
+     "y": 80,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -1945,7 +1965,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 104
       },
       {
        "name": "kollision",
@@ -1958,8 +1978,8 @@
      "id": 40,
      "name": "pd6StuhlRuecken",
      "type": "moebel",
-     "x": 48,
-     "y": 176,
+     "x": 112,
+     "y": 112,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -1968,7 +1988,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 200
+       "value": 136
       },
       {
        "name": "kollision",
@@ -1982,7 +2002,7 @@
      "name": "pd6Klapptisch",
      "type": "moebel",
      "x": 104,
-     "y": 96,
+     "y": 160,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -1991,7 +2011,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 184
       },
       {
        "name": "kollision",
@@ -2005,7 +2025,7 @@
      "name": "pd6Brett",
      "type": "moebel",
      "x": 114,
-     "y": 112,
+     "y": 176,
      "width": 12,
      "height": 9,
      "rotation": 0,
@@ -2014,7 +2034,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 120.001
+       "value": 184.001
       },
       {
        "name": "kollision",
@@ -2028,7 +2048,7 @@
      "name": "pd6StuhlVorn",
      "type": "moebel",
      "x": 112,
-     "y": 80,
+     "y": 144,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -2037,7 +2057,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 168
       },
       {
        "name": "kollision",
@@ -2051,7 +2071,7 @@
      "name": "pd6StuhlRuecken",
      "type": "moebel",
      "x": 112,
-     "y": 112,
+     "y": 176,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -2060,7 +2080,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 136
+       "value": 200
       },
       {
        "name": "kollision",
@@ -2073,8 +2093,8 @@
      "id": 45,
      "name": "pd6Klapptisch",
      "type": "moebel",
-     "x": 104,
-     "y": 160,
+     "x": 216,
+     "y": 96,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -2083,7 +2103,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 184
+       "value": 120
       },
       {
        "name": "kollision",
@@ -2096,8 +2116,8 @@
      "id": 46,
      "name": "pd6Brett",
      "type": "moebel",
-     "x": 114,
-     "y": 176,
+     "x": 226,
+     "y": 112,
      "width": 12,
      "height": 9,
      "rotation": 0,
@@ -2106,7 +2126,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 184.001
+       "value": 120.001
       },
       {
        "name": "kollision",
@@ -2119,8 +2139,8 @@
      "id": 47,
      "name": "pd6StuhlVorn",
      "type": "moebel",
-     "x": 112,
-     "y": 144,
+     "x": 224,
+     "y": 80,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -2129,7 +2149,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 168
+       "value": 104
       },
       {
        "name": "kollision",
@@ -2142,8 +2162,8 @@
      "id": 48,
      "name": "pd6StuhlRuecken",
      "type": "moebel",
-     "x": 112,
-     "y": 176,
+     "x": 224,
+     "y": 112,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -2152,7 +2172,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 200
+       "value": 136
       },
       {
        "name": "kollision",
@@ -2166,7 +2186,7 @@
      "name": "pd6Klapptisch",
      "type": "moebel",
      "x": 216,
-     "y": 96,
+     "y": 160,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -2175,7 +2195,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 184
       },
       {
        "name": "kollision",
@@ -2189,98 +2209,6 @@
      "name": "pd6Brett",
      "type": "moebel",
      "x": 226,
-     "y": 112,
-     "width": 12,
-     "height": 9,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "float",
-       "value": 120.001
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 51,
-     "name": "pd6StuhlVorn",
-     "type": "moebel",
-     "x": 224,
-     "y": 80,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 104
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 52,
-     "name": "pd6StuhlRuecken",
-     "type": "moebel",
-     "x": 224,
-     "y": 112,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 53,
-     "name": "pd6Klapptisch",
-     "type": "moebel",
-     "x": 216,
-     "y": 160,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 184
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 54,
-     "name": "pd6Brett",
-     "type": "moebel",
-     "x": 226,
      "y": 176,
      "width": 12,
      "height": 9,
@@ -2300,7 +2228,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 51,
      "name": "pd6StuhlVorn",
      "type": "moebel",
      "x": 224,
@@ -2323,7 +2251,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 52,
      "name": "pd6StuhlRuecken",
      "type": "moebel",
      "x": 224,
@@ -2346,7 +2274,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 53,
      "name": "pd6Klapptisch",
      "type": "moebel",
      "x": 280,
@@ -2369,7 +2297,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 54,
      "name": "pd6Brett",
      "type": "moebel",
      "x": 290,
@@ -2392,7 +2320,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 55,
      "name": "pd6StuhlVorn",
      "type": "moebel",
      "x": 288,
@@ -2415,7 +2343,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 56,
      "name": "pd6StuhlRuecken",
      "type": "moebel",
      "x": 288,
@@ -2438,7 +2366,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 57,
      "name": "pd6Klapptisch",
      "type": "moebel",
      "x": 280,
@@ -2461,7 +2389,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 58,
      "name": "pd6Brett",
      "type": "moebel",
      "x": 290,
@@ -2484,7 +2412,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 59,
      "name": "pd6StuhlVorn",
      "type": "moebel",
      "x": 288,
@@ -2507,7 +2435,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 60,
      "name": "pd6StuhlRuecken",
      "type": "moebel",
      "x": 288,
@@ -2530,8 +2458,8 @@
      ]
     },
     {
-     "id": 65,
-     "name": "pd6Spendenkasse",
+     "id": 61,
+     "name": "pd6KorbLeer",
      "type": "moebel",
      "x": 224,
      "y": 48,
@@ -2553,7 +2481,7 @@
      ]
     },
     {
-     "id": 66,
+     "id": 62,
      "name": "pd6TurnmatteLinks",
      "type": "moebel",
      "x": 16,
@@ -2576,7 +2504,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 63,
      "name": "pd6Turnmatte",
      "type": "moebel",
      "x": 32,
@@ -2599,7 +2527,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 64,
      "name": "pd6Ball",
      "type": "moebel",
      "x": 64,
@@ -2622,7 +2550,7 @@
      ]
     },
     {
-     "id": 69,
+     "id": 65,
      "name": "pd6Ball",
      "type": "moebel",
      "x": 320,
@@ -2645,7 +2573,7 @@
      ]
     },
     {
-     "id": 70,
+     "id": 66,
      "name": "pd6Bank",
      "type": "moebel",
      "x": 144,
@@ -2668,7 +2596,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 67,
      "name": "pd6Bank",
      "type": "moebel",
      "x": 288,
@@ -2691,7 +2619,7 @@
      ]
     },
     {
-     "id": 72,
+     "id": 68,
      "name": "pd6Bank",
      "type": "moebel",
      "x": 80,
@@ -2714,7 +2642,7 @@
      ]
     },
     {
-     "id": 73,
+     "id": 69,
      "name": "pd6Kistenstapel",
      "type": "moebel",
      "x": 304,
@@ -2737,7 +2665,7 @@
      ]
     },
     {
-     "id": 74,
+     "id": 70,
      "name": "pd6Kiste",
      "type": "moebel",
      "x": 320,
@@ -2760,7 +2688,7 @@
      ]
     },
     {
-     "id": 75,
+     "id": 71,
      "name": "pd6Kiste",
      "type": "moebel",
      "x": 16,
@@ -2783,7 +2711,7 @@
      ]
     },
     {
-     "id": 76,
+     "id": 72,
      "name": "pd6Fussmatte",
      "type": "moebel",
      "x": 192,
@@ -2806,7 +2734,7 @@
      ]
     },
     {
-     "id": 77,
+     "id": 73,
      "name": "pd6Fussmatte",
      "type": "moebel",
      "x": 208,
@@ -2829,7 +2757,7 @@
      ]
     },
     {
-     "id": 78,
+     "id": 74,
      "name": "pd6Fussmatte",
      "type": "moebel",
      "x": 224,
@@ -2852,7 +2780,7 @@
      ]
     },
     {
-     "id": 79,
+     "id": 75,
      "name": "pd9Lehrertisch",
      "type": "moebel",
      "x": 240,
@@ -2875,7 +2803,7 @@
      ]
     },
     {
-     "id": 80,
+     "id": 76,
      "name": "rv5TuerSuedHell",
      "type": "moebel",
      "x": 192,
@@ -2903,7 +2831,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 77,
      "name": "rv5TuerSuedHell",
      "type": "moebel",
      "x": 208,
@@ -2931,7 +2859,7 @@
      ]
     },
     {
-     "id": 82,
+     "id": 78,
      "name": "rv5TuerSuedHell",
      "type": "moebel",
      "x": 224,
@@ -2959,7 +2887,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 79,
      "name": "pd27Feldlinien",
      "type": "moebel",
      "x": 16,

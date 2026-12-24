@@ -22927,7 +22927,7 @@
     },
     {
      "id": 359,
-     "name": "sd6Steuerhaus",
+     "name": "sd6Kontrollkabine",
      "type": "moebel",
      "x": 784,
      "y": 288,
@@ -23578,7 +23578,7 @@
     },
     {
      "id": 386,
-     "name": "rv5Gepaeckwagen",
+     "name": "rv5RollkofferGelb",
      "type": "moebel",
      "x": 304,
      "y": 768,

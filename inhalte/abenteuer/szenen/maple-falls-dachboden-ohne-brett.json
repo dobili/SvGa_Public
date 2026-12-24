@@ -73,13 +73,24 @@
       "versatz": [0, 5]
     },
     {
-      "moebel": "mf7Truhe",
+      "moebel": "rv14FigurentruheB",
       "feld": [11, 4],
       "id": "truhe1"
     },
     {
-      "moebel": "mf7Truhe",
+      "moebel": "rv8Truhe",
       "feld": [9, 7],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      "maske_fein_grund": "Lily steht im Gespräch direkt dahinter (Feld 9,7), der Weg bleibt so breit wie bisher: der Deckel sperrt nicht, er verdeckt nur die Füße",
       "id": "truhe2"
     },
     {

@@ -87,7 +87,6 @@ GEPRUEFT: dict[str, str] = {
     "port-delacroix-turnhalle:simultan_runde:Du gehst zu Lou": SIMULTAN,
     "port-delacroix-turnhalle:simultan_runde:Dann zum Jungen": SIMULTAN,
     "port-delacroix-turnhalle:simultan_runde:Ein Zug an jedem Brett": SIMULTAN,
-    "riverton-pavillon:slick_alltag:Slick spielt unten auf der Treppe": "Hinweis, wo Slick ist.",
     "maple-falls-aussen:juno_trifft:An der Bushaltestelle steht ein Mädchen": "„geht auf“: ihr Gesicht.",
     "ironwood-kantine:big_joe:Es riecht nach Kaffee, Eisen und nassen Jacken": "Stimmung im Raum, in "
     "dem man schon steht.",

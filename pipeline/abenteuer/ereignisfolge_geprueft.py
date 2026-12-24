@@ -34,11 +34,16 @@ ALTER_STAND = (
 
 GEPRUEFT: dict[str, str] = {
     "unter_den_fuessen_figur:vorrundeGeschafft:capital-arena-halle.vorrunde_geschafft@capitalArena.halle": (
-        "Die Mitspieler der Vorrunde (spielerA bis spielerF) stehen erst nach dem Gespräch auf. " + _AUFTRITT
+        "Die Mitspieler der Vorrunde (spielerA bis spielerF) gehen im Gespräch mit #gehe hinaus."
     ),
     "vor_dem_sprung_figur:tiefpunktGesehen:port-delacroix-turnhalle.vorwurf@portDelacroix.turnhalle": (
         "Die Mitspieler des Turniers sitzen während des Vorwurfs noch da („Die anderen Partien stehen "
         "still“) und sind nach dem Sprung weg."
+    ),
+    "unter_den_fuessen:clubkampfCedarCreekBesprochen:cedar-creek-bibliothek.okafor_nach_sieg"
+    "@cedarCreek.bibliothek": (
+        "Beide Fassungen (clubkampf, nachspiel) haben dieselben Möbel; die Personen stehen in der zweiten "
+        "genau dort, wohin sie im Gespräch gehen (Auswärtsspiel, 23.12.2026)."
     ),
     # 13.12.2026 (S1, Befund des Autors Erinnerung London): Kieseritzky läuft mit #gehe zur Südtür.
     "vor_dem_sprung_figur:londonTelegrafGesehen:erinnerung-london.rueckkehr_telegraf@erinnerungLondon.kaffeehaus": (  # noqa: E501

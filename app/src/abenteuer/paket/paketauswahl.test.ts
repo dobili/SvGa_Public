@@ -67,8 +67,8 @@ describe("Abenteuerpaket: Auswahl", () => {
   });
 
   it("behält nur Möbel, die ein Text als ganzes Wort nennt", () => {
-    const moebel = { sx7Mais: 1, sx7MaisGruen: 2, kiste: 3 };
-    expect(genutzteMoebel(moebel, ['{"name":"sx7MaisGruen"}'])).toEqual({ sx7MaisGruen: 2 });
+    const moebel = { sx7Weizen: 1, sx7WeizenBreit: 2, kiste: 3 };
+    expect(genutzteMoebel(moebel, ['{"name":"sx7WeizenBreit"}'])).toEqual({ sx7WeizenBreit: 2 });
   });
 });
 

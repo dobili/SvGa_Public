@@ -575,7 +575,7 @@
       ],
       "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): längs laufender Zaun sperrt seine ganze Linie ab 3 Pixeln unter der Oberkante"
     },
-    "wds6Spieltisch": {
+    "wds6Schirmgruppe": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Modern_House_Umbrella_Composition_16x16.png",
       "breite": 80,
       "hoehe": 80,
@@ -1072,6 +1072,8 @@
     },
     "wds6Saguaro": {
       "quelle": "spiel/eigene/kaktus_saguaro.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/kaktus_saguaro.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 64,
       "kollision": true,
@@ -1100,6 +1102,8 @@
     },
     "wds6KaktusKlein": {
       "quelle": "spiel/eigene/kaktus_klein.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/kaktus_klein.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
@@ -1111,6 +1115,8 @@
     },
     "wds6KaktusBluehend": {
       "quelle": "spiel/eigene/kaktus_bluehend.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/kaktus_bluehend.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,

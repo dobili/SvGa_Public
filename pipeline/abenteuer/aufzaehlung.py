@@ -81,6 +81,12 @@ GEPRUEFT: dict[str, str] = {
     "aufzaehlung:ray:crossroads-raststaette.varianten_tisch@crossroads.raststaette": (
         "„von Ray“: Herkunft des Bretts"
     ),
+    "aufzaehlung:theron:crossroads-raststaette.varianten_tisch@crossroads.raststaette": (
+        "„von Theron im Bayou“: Herkunft der Variante, beschrieben ist das Brett (24.12.2026)"
+    ),
+    "aufzaehlung:greta:crossroads-raststaette.varianten_tisch@crossroads.raststaette": (
+        "„von Greta an der Hütte“: Herkunft der Variante, beschrieben ist das Brett (24.12.2026)"
+    ),
     "aufzaehlung:pruitt:herausforderer-9.nora_gaestebuch_ende@ghostTown.hotel": (
         "Pruitt kommt erst zum Stein nach"
     ),

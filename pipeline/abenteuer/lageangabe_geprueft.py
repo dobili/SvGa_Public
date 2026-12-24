@@ -60,9 +60,6 @@ GEPRUEFT: dict[str, str] = {
     "treppe:mutter:maple-falls-wohnzimmer.dezember_treppe": (
         "Unter dem Szenenbild (brueckeDezemberTreppe): Die Treppe vor der Schule, nicht das Wohnzimmer."
     ),
-    "treppe:slick:riverton-pavillon.slick_alltag": (
-        "Erzählt, wo Slick gerade ist (unten an der Steinbrücke), während man im Pavillon steht."
-    ),
     # Anwesenheit (28.11.2026): neue Figuren mit Bedingung, die das Werkzeug dem Satz zuordnet.
     "liegt:slickWohnwagen:riverton-wohnwagen.dosentrophaeen": (
         "Die Steinplatte liegt auf dem Bett, nicht Slick."

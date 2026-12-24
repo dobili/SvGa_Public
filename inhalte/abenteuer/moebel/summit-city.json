@@ -617,6 +617,8 @@
     },
     "sc7Gondel": {
       "quelle": "spiel/eigene/gondel.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/gondel.png",
+      "fein": 2.5,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,
@@ -1458,6 +1460,8 @@
     },
     "sc27Festbuehne": {
       "quelle": "spiel/eigene/festbuehne_aufbau.png",
+      "quelle_fein": "spiel/eigene/f2/festbuehne_aufbau.png",
+      "fein": 2,
       "breite": 64,
       "hoehe": 64,
       "kollision": true,

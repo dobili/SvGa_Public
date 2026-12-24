@@ -11,6 +11,7 @@ Abhängigkeiten ohne Pillow.
 from pipeline.abenteuer.deckrahmen import rahmen_von
 from pipeline.abenteuer.heldtiefe import app_tiefe
 from pipeline.abenteuer.sitzplatz import EINZELSITZE, blick_in_lage, ist_sitzmoebel
+from pipeline.abenteuer.tischbank import tischbank
 
 Umriss = tuple[float, float, float, float]  # x, y, Breite, Höhe
 
@@ -35,6 +36,8 @@ def sitzmoebel_der_karte(gesetzt: list[dict], katalog: dict, rahmen: dict) -> li
     sitze = []
     for stueck in gesetzt:
         angabe = katalog.get(stueck["name"], {})
+        if bank := tischbank(stueck, angabe, app_tiefe(stueck, angabe)):
+            sitze.append(bank)
         if not angabe or not ist_sitzmoebel(stueck["name"], angabe.get("art")):
             continue
         art = angabe.get("art") or next((w for w in EINZELSITZE if w in stueck["name"].lower()), None)

@@ -79,7 +79,7 @@
       "zustand": "neu",
       "stil": "laendlich"
     },
-    "sx7Mais": {
+    "sx7Weizen": {
       "quelle": "spiel/eigene/n1412/sx7Mais/weizen.png",
       "quelle_fein": "spiel/eigene/f2/n1412/sx7Mais/weizen.png",
       "fein": 2,
@@ -92,7 +92,7 @@
       "zustand": "neu",
       "stil": "laendlich"
     },
-    "sx7MaisGruen": {
+    "sx7WeizenBreit": {
       "quelle": "spiel/eigene/weizen_breit.png",
       "breite": 32,
       "hoehe": 32,

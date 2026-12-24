@@ -23,7 +23,13 @@ GLASBRUECKE = (
 # Unter {reisenZuDritt: …}: Mama geht dann als Begleitung mit (orte.json `begleiter`, 22.12.2026).
 REISE_ZU_DRITT = "Nur nach einer Fahrt zu dritt; dann ist sie als Begleitung dabei (reisenZuDritt)"
 
+# Abenteuer 6: Eli zeigt sich nur am Fenster und in der Türöffnung (waerterhaus_zettel in der Ink-Datei).
+WAERTERHAUS = "Eli ist im Wärterhaus hinter Scheibe und Tür, nicht auf der Karte; so erzählt es der Text"
+
 GEPRUEFT: dict[str, str] = {
+    "genannt:eli:weg-riverton-ironwood.waerterhaus_tuer@wegRivertonIronwood.bruecke": WAERTERHAUS,
+    "genannt:eli:weg-riverton-ironwood.waerterhaus_klopfen@wegRivertonIronwood.bruecke": WAERTERHAUS,
+    "genannt:eli:weg-riverton-ironwood.waerterhaus_fenster_wahl@wegRivertonIronwood.bruecke": WAERTERHAUS,
     "genannt:mutter:weg-maple-cedar.stamm_s2@wegMapleCedar.zedernpfad": REISE_ZU_DRITT,
     "genannt:mutter:weg-maple-cedar.zurueck_park@wegMapleCedar.landstrasse": REISE_ZU_DRITT,
     "handelt:juno:maple-falls-wohnzimmer.aufbruch_morgen@mapleFalls.wohnzimmer": (

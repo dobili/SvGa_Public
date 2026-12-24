@@ -4,6 +4,17 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Version 0.4.25 (24.12.2026)
+
+- **Räder:** „Du kannst die Räder ruhig verkleinern.“ Abgestellte Räder von Held, Juno und Kindern 18,4
+  Kartenpixel breit, Räder Erwachsener bleiben 23.
+- **Grobe Bilder:** „Ich folge da eurer Empfehlung.“ Feine Fassungen, wo es sie gab, 86 Bilder neu gezeichnet,
+  der Rest bleibt.
+- **Uhrsprung nach einer Nachtankunft:** Karten, auf denen ein Gespräch die Uhr auf den Morgen stellt, werden mit
+  der Tagesbesetzung aufgestellt (Feld `aufstellung` in orte.json), sonst stünde der Held in einer leeren Halle.
+- **Eli in Riverton** bekommt eine Figur (0.4.26), weil der Text ihn an den Bildschirmtischen beschreibt.
+  Widerspruch genügt.
+
 ## Befunde des Autors aus dem Test von Akt 1 und 2 (23.12.2026)
 
 - **Musik bleibt nach Partien weg:** Ein einmal gescheitertes Laden galt für immer, bis eine andere Musik

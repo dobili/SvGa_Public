@@ -34,6 +34,8 @@ export interface Aufstellung {
   readonly figuren: ReadonlyMap<string, Auftrittsfeld>;
   /** Stunde der Spieluhr, nach der die Karte aufgestellt war (aufstellungsstunde). */
   readonly stunde?: number;
+  /** Begleiter neben dem Helden (Kurzname → Feld), für mitAbgestellten (oberwelt/gefolgedaten.ts). */
+  readonly gefolge?: ReadonlyMap<string, Auftrittsfeld>;
   /** Bildausschnitt beim Abbau in Kacheln (regeln/sichtsperre.ts). */
   readonly sicht?: Sichtfeld;
   /** Tiled-Objekte der Figuren beim Aufbau (Sitzen, Blick), für die Sichtsperre. */

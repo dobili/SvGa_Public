@@ -1606,7 +1606,7 @@
       "massstab": 0.75
     },
     {
-      "moebel": "wr5Pappel",
+      "moebel": "wr5BirkeHoch",
       "feld": [14, 166],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
@@ -1616,7 +1616,7 @@
       "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
-      "moebel": "wr5Pappel",
+      "moebel": "wr5BirkeHoch",
       "feld": [12, 172],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
@@ -1626,7 +1626,7 @@
       "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
-      "moebel": "wr5Pappel",
+      "moebel": "wr5BirkeHoch",
       "feld": [14, 178],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
@@ -1636,7 +1636,7 @@
       "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
-      "moebel": "wr5Pappel",
+      "moebel": "wr5BirkeHoch",
       "feld": [12, 184],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },

@@ -102,11 +102,13 @@ def sichtbare_hoehe(pfad: Path) -> int:
     return zeilen[-1] - zeilen[0] + 1 if zeilen else 0
 
 
-def hoehenfaktor(hoehe: int, gruppe: str) -> float | None:
-    """Faktor auf die Zielhöhe der Gruppe (nur verkleinern, höchstens × 1,1); None ohne Änderung."""
+def hoehenfaktor(hoehe: int, gruppe: str, ziel: float | None = None) -> float | None:
+    """Faktor auf die Zielhöhe der Gruppe (nur verkleinern, höchstens × 1,1); None ohne Änderung.
+
+    ``ziel``: eigene Zielhöhe statt der Gruppe (pixellabtabelle.HOEHE_VON_HAND, etwa Eli)."""
     if gruppe not in ZIELHOEHE or hoehe <= 0:
         return None
-    faktor = min(HOECHSTENS, ZIELHOEHE[gruppe] / hoehe)
+    faktor = min(HOECHSTENS, (ziel or ZIELHOEHE[gruppe]) / hoehe)
     return None if abs(faktor - 1) < SCHWELLE else round(faktor, STELLEN)
 
 
@@ -141,7 +143,8 @@ def messe(privat: Path) -> list[dict]:
         # Ohne Export (owen, statist.bauer: alter Ordner) kein Faktor: Alter und Zeichnung unbekannt.
         gruppe = altersgruppe(quelle, texte[quelle]) if quelle in texte else "ohne Export"
         # Ausnahmen mit Grund (der Schiffskoch: die Mütze zählt nicht zur Körperhöhe).
-        faktor = None if quelle in T.OHNE_FAKTOR else hoehenfaktor(hoehe, gruppe)
+        ziel = T.HOEHE_VON_HAND[quelle][0] if quelle in T.HOEHE_VON_HAND else None
+        faktor = None if quelle in T.OHNE_FAKTOR else hoehenfaktor(hoehe, gruppe, ziel)
         zeilen.append({"name": ordner.name, "gruppe": gruppe, "hoehe": hoehe, "faktor": faktor})
     return zeilen
 

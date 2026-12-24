@@ -1401,6 +1401,8 @@
     },
     "cr9Durchreiche": {
       "quelle": "spiel/eigene/durchreiche_offen.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/durchreiche_offen.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": false,
@@ -1725,6 +1727,8 @@
     },
     "cr12KisteMaerchenfiguren": {
       "quelle": "spiel/eigene/kiste_maerchenfiguren.png",
+      "quelle_fein": "spiel/eigene/f2/kiste_maerchenfiguren.png",
+      "fein": 2,
       "breite": 16,
       "sichtbar_breite": 12,
       "hoehe": 16,

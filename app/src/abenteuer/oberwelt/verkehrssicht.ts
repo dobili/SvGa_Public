@@ -28,6 +28,15 @@ export function ausserSicht(p: Pick<Lage, "x" | "y">, s: Sicht): boolean {
   return Math.abs(p.x - mx) > halb || Math.abs(p.y - my) > halb;
 }
 
+/**
+ * Liegt die Bildmitte im Bereich der Route (`nurBei`)? Ohne Angabe überall.
+ * Beispiel: Bahndamm mit nurBei [0, 90], Ausschnitt 95–103 → nein.
+ */
+export function imBereich(r: Route, s: Sicht): boolean {
+  const mitte = (s.links + s.rechts) / 2;
+  return !r.nurBei || (mitte >= r.nurBei[0] && mitte <= r.nurBei[1]);
+}
+
 /** Ist das ganze Fahrzeug außer Sicht (Stichproben über seine Länge)? */
 export function fahrzeugAusserSicht(f: Fahrzeug, s: Sicht): boolean {
   for (let d = -f.laenge / 2; d <= f.laenge / 2 + 1e-6; d += STICHPROBE) {

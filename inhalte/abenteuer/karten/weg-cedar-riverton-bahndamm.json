@@ -10,8 +10,8 @@
  "height": 35,
  "tilewidth": 16,
  "tileheight": 16,
- "nextlayerid": 5,
- "nextobjectid": 662,
+ "nextlayerid": 6,
+ "nextobjectid": 664,
  "layers": [
   {
    "id": 1,
@@ -31242,6 +31242,124 @@
        "name": "wenn",
        "type": "string",
        "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "verkehr",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 662,
+     "name": "gueterzug",
+     "type": "verkehr",
+     "x": -576,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-36,8;123,8,4;123,15,3;153,15"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "zug"
+      },
+      {
+       "name": "tempo",
+       "type": "string",
+       "value": "9"
+      },
+      {
+       "name": "klang",
+       "type": "string",
+       "value": "gueterzug"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "lok+gueterwagen+gueterwagen+gueterwagen+gueterwagen+gueterwagen+gueterwagen"
+      },
+      {
+       "name": "nur_bei",
+       "type": "string",
+       "value": "0,75"
+      },
+      {
+       "name": "story",
+       "type": "string",
+       "value": "true"
+      }
+     ]
+    },
+    {
+     "id": 663,
+     "name": "zugImTakt",
+     "type": "verkehr",
+     "x": -576,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "route",
+       "type": "string",
+       "value": "-36,8;123,8,4;123,15,3;153,15"
+      },
+      {
+       "name": "art",
+       "type": "string",
+       "value": "zug"
+      },
+      {
+       "name": "dichte",
+       "type": "string",
+       "value": "land"
+      },
+      {
+       "name": "tempo",
+       "type": "string",
+       "value": "9"
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "gueterzugGesehen"
+      },
+      {
+       "name": "klang",
+       "type": "string",
+       "value": "gueterzug"
+      },
+      {
+       "name": "bilder",
+       "type": "string",
+       "value": "lok+gueterwagen+gueterwagen+gueterwagen+gueterwagen+gueterwagen+gueterwagen,lok+gueterwagen+gueterwagen+gueterwagen+gueterwagen+gueterwagen+gueterwagen,lok+personenwagen+personenwagen+personenwagen"
+      },
+      {
+       "name": "takt",
+       "type": "string",
+       "value": "150,300"
+      },
+      {
+       "name": "nur_bei",
+       "type": "string",
+       "value": "0,75"
       }
      ]
     }

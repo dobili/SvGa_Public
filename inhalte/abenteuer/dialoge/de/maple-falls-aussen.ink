@@ -378,9 +378,10 @@ Sag Mr. Teague danke. Und sag ihm, ich verliere auch. Aber nicht mehr so schnell
 {angesprochen:Kaum stehst du vor der Tür, ruft jemand von gegenüber. Auf der Veranda sitzt eine alte Frau. Sie hat zwei Stühle.|Gegenüber sitzt eine alte Frau auf ihrer Veranda. Sie hat zwei Stühle.} #sprecher:erzaehler #musik:aus #schwenk:calloway
 Auf dem zweiten sitzt niemand. #sprecher:erzaehler
 {angesprochen:Kind! Ja, du. Du bist {held}. Ich bin Eunice Calloway.|Du bist {held}. Ich bin Eunice Calloway.} #sprecher:calloway #stimmung:laechelt
-// Zuruf aus der Ferne (23.12.2026): Der Held antwortete ihr von der eigenen Haustür, 12 Felder weit; er geht hinüber.
-Ich wohne hier seit vierundsechzig. #sprecher:calloway #stimmung:laechelt #gehe:held>4,31>nebenbei #schwenk:calloway
-Ich habe gesehen, wie ihr die Kisten getragen habt. Alle auf einmal. #sprecher:calloway #stimmung:nachdenklich
+// Zuruf aus der Ferne (23.12.2026): Der Held antwortete ihr von der eigenen Haustür, 12 Felder weit; er geht hinüber,
+// rechts an ihr vorbei, damit er nicht über sie hinwegläuft (Verifizierer, Teil 116).
+Ich wohne hier seit vierundsechzig. #sprecher:calloway #stimmung:laechelt #gehe:held>5,28 #schwenk:calloway
+Ich habe gesehen, wie ihr die Kisten getragen habt. Alle auf einmal. #sprecher:calloway #stimmung:nachdenklich #gehe:held>4,31>nebenbei
 Das ist schlecht für den Rücken. #sprecher:calloway #stimmung:nachdenklich
 * [{tageszeit == "morgen": „Guten Morgen, Mrs. Calloway.“|„Guten Tag, Mrs. Calloway.“}]
 * [„Es waren nur ein paar Kisten.“]

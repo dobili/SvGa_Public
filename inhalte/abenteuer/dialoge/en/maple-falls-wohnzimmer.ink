@@ -183,7 +183,7 @@ You get used to it, the realtor says. After a week you don't hear it anymore. #s
     Me too. #sprecher:mutter #stimmung:bitter #pause
 - Mom doesn't ask how you're doing. You're grateful to her for that. #sprecher:erzaehler
 One more thing. #sprecher:mutter #stimmung:nachdenklich
-She nudges a crate toward you with her foot. Wood, not cardboard. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held #gehe:mutter>held
+She nudges a crate toward you with her foot. Wood, not cardboard. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held
 On the lid, in steep, old-fashioned handwriting: “Whitlock – do not throw away.” #sprecher:erzaehler
 It was in the hall. The previous owner. #sprecher:mutter #stimmung:nachdenklich #bild:aus
 She lived here since … forever, I think. #sprecher:mutter #stimmung:nachdenklich

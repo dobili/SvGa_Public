@@ -382,6 +382,8 @@
     },
     "pd6Tuer": {
       "quelle": "spiel/eigene/tuer_sued_holz.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/tuer_sued_holz.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -473,7 +475,7 @@
       "begehbar": true,
       "begehbar_grund": "liegt flach am Boden"
     },
-    "pd6Spendenkasse": {
+    "pd6KorbLeer": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Basket_1.png",
       "breite": 16,
       "hoehe": 16,

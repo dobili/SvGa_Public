@@ -1,9 +1,25 @@
+Stand: 24.12.2026 morgens (Haupt-Chat): **0.4.25 für beta** (main bleibt 0.4.8). Darin: Rad des Helden im
+Figurstil, stehende Räder kleiner; Güterzug am Bahndamm (Zeile wartet auf die Lok), Lagerfeuer mit Flammen und
+Nachtglut, Tonwächter ohne unnötigen Neuanlauf (S4); feinere Tiere (Pferd, Pony, Kuh, Hirsch), 86 grobe Bilder neu
+gezeichnet, feine Fassungen für Bühne und Gedenktafel, falsch benannte Bilder berichtigt, Slick nach dem Abschied am
+Brunnen, sieben Texte ohne Gegenstück auf der Karte, Annek am richtigen Platz (S3); Auswärtsspiel Cedar Creek an
+drei Brettern, Nachtleben Akte 3 und 4, Karten nach einer Nachtankunft nicht mehr leer (Feld `aufstellung` in
+orte.json, Prüfung `uhrsprung-lauf.cjs`) (S2). Urteile „besser“: Teile 122 bis 136. Gewollte Kartenänderungen:
+privat arbeit/version-0425/gewollt.json. Geprüft: pytest 3383, vitest 6117, Abenteuer-e2e 264 (Chromium), fünf
+Durchläufe (zwei nachts) bis zum Abspann. Bekannt in 0.4.24: Nach der Nacht im Lesesaal fehlt Mrs. Okafor bis zum
+nächsten Kartenwechsel, harmlos.
+Folgt in 0.4.26: Eli als Figur (S3), Glasbrücke (S4), Mitspieler bei Turnieren (S2), „Mom“ im Englischen (S3), leere
+Seite nach Neuladen, Selbsthilfe beim Start (S4), sieben Faktenfehler (S3). Vorschau für den Autor: Gleis von Silicon
+Bay in der Altstadt weiterführen (S3). Danach A6 bis A10,
+Prüfer zusammenlegen.
+
 Stand: 23.12.2026 nachts (Haupt-Chat): **0.4.24 für beta** (main bleibt 0.4.8). Darin: Musik (S4, ton-kopfhoerer:
 durchlaufend im Rätsel, Neuversuch nach gescheitertem Laden, Wächter, Tonprotokoll auf der Aufgabenseite,
 Dauertest `abenteuer-musikdauer`), 18 Schachbilder mit richtigen Stellungen, Ivys Oberteil, Klapptisch fein, Nova im
 Pullover (portraetsaetze.json), Slicks Wohnwagen mit Karton und Dosenpokalen, Marktstände Entwurf A (S3),
 Schulbeginn an der Schultür, Zurufe erst in der Nähe (Prüfung „Zuruf“), Beschreibungen nach den Bildern (S2),
 Geprüft: pytest 3362, vitest 6087, fünf Durchläufe (zwei nachts), Urteile „besser“ (Teile 104 bis 119).
+Der erste Lauf auf beta war in der Pipeline rot (Ausnahme unter Novas altem Bildnamen), behoben.
 Bekannt: Nach „neuer Tonerzeuger“ legt der Wächter einmal zu viel neu an, 1,4 s Stille (S4, 0.4.25).
 Wartende treten nicht mehr auf der Stelle. Gewollte Kartenänderungen: privat arbeit/version-0424/gewollt.json.
 Folgt in 0.4.25: Rad des Helden im Figurstil (S3, freigegeben), Güterzug am Bahndamm und Lagerfeuer (S4), falsch

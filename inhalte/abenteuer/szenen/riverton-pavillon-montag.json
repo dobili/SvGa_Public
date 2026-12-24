@@ -481,11 +481,6 @@
       "feld": [12, 6]
     },
     {
-      "name": "limonadenglas",
-      "feld": [20, 20],
-      "auf_moebel": true
-    },
-    {
       "name": "dingTruhe1",
       "feld": [8, 19],
       "auf_moebel": true

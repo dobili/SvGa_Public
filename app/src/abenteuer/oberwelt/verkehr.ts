@@ -13,7 +13,7 @@
 import type { Feld } from "./belebung";
 import { laenge, lageBei, type Lage, type Route } from "./verkehrsroute";
 import { einfahrtbeginn, einfahrttempo, tempogrenze } from "./einfahrt";
-import { ausserSicht, fahrzeugAusserSicht, hinterDemRand } from "./verkehrssicht";
+import { ausserSicht, fahrzeugAusserSicht, hinterDemRand, imBereich } from "./verkehrssicht";
 
 /** So viele Felder vor seiner Front prüft ein Fahrzeug auf Hindernisse (hält etwa 1 bis 2 davor). */
 export const VORSCHAU = 2;
@@ -338,7 +338,9 @@ export function schrittVerkehr(
     const zurueck = darf && hinterDemRand(f, RAND_FELDER) && einfahrtBelegt(f, () => false, darf);
     const ende = zurueck || (faehrt ? bewege(f, v, belegt, dt, darf) : true);
     // Am Endpunkt auf der Karte angekommen: erst außer Sicht weg (Wunsch des Autors 21.12.2026).
-    if (ende || (f.angekommen && fahrzeugAusserSicht(f, sicht))) weg.push(f);
+    // Ebenso, wenn der Held den Bereich der Route verlässt (nurBei, Bahndamm vor der S-Kurve).
+    const darfWeg = f.angekommen || !imBereich(f.route, sicht);
+    if (ende || (darfWeg && fahrzeugAusserSicht(f, sicht))) weg.push(f);
   }
   v.fahrzeuge = v.fahrzeuge.filter((f) => !weg.includes(f));
   for (const r of v.routen) {
@@ -357,10 +359,11 @@ export function schrittVerkehr(
 /**
  * Darf auf der Route jetzt eines auftauchen, ohne dass man es sieht? Beginnt die Route auf der Karte
  * (startInnen), nur wenn ihr Anfang außer Sicht ist; endet sie auf der Karte, erst wenn das
- * angekommene Fahrzeug fort ist (sonst käme das nächste aus dem Nichts hinterher).
+ * angekommene Fahrzeug fort ist (sonst käme das nächste aus dem Nichts hinterher); `nurBei` der Route.
  */
 function einsatzUnsichtbar(v: Verkehr, r: Route, sicht: Sicht): boolean {
   if (r.endeInnen && v.fahrzeuge.some((f) => f.route.name === r.name && f.angekommen)) return false;
+  if (!imBereich(r, sicht)) return false;
   return !r.startInnen || ausserSicht(lageBei(r, 0), sicht);
 }
 

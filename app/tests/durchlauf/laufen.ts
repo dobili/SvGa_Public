@@ -222,6 +222,9 @@ export async function geheZu(
     const naechste = kacheln[1];
     if (start > PENDEL_AB && naechste) {
       gesperrt.add(`${naechste.x},${naechste.y}`);
+      // Der neue Weg bekommt einen Versuch: Sonst sperrte er gleich auch die freien Nachbarn, und
+      // der Held stand 20 s in der Türnische der Kantine (Ironwood 65,16, Durchlauf 22.12.2026).
+      starts.set(lage.kachel, PENDEL_AB - 1);
       lauf.messung.log(`pendelt auf ${lage.kachel}, sperre ${naechste.x},${naechste.y}, plane um`);
       continue;
     }

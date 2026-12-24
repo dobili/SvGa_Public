@@ -605,7 +605,7 @@ On the timetable: Cedar Creek to Riverton. The next train will be here in a mome
     {reisenZuDritt:
         ~ reisenZuDritt = false
         ~ mamaHeimgefahren = true
-        In Maple Falls Mama goes ahead to unlock the door, and Juno runs over to the house with the red roof. #sprecher:erzaehler
+        In Maple Falls Mom goes ahead to unlock the door, and Juno runs over to the house with the red roof. #sprecher:erzaehler
     }
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END

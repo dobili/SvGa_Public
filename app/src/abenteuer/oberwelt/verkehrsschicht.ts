@@ -19,7 +19,7 @@
  */
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
-import { brueckenflaechen, tiefeUnterBruecke, type Brueckenflaeche } from "./bruecke";
+import { brueckenflaechen, legeUnterBruecken, type Brueckenflaeche } from "./bruecke";
 import { liesFahrbahnen, type Fahrbahn } from "./fahrbahn";
 import { passeBoegenAn } from "./fahrzeugpassung";
 import {
@@ -69,6 +69,7 @@ import {
   type Verkehr,
 } from "./verkehr";
 import { laenge, streckeZu, type Route } from "./verkehrsroute";
+import { Vorbeigeraeusch } from "./vorbeifahrt";
 
 /** Längster Rechenschritt (Sekunden), damit ein Ruckler kein Fahrzeug durch den Helden springt. */
 const LAENGSTER_SCHRITT = 0.1;
@@ -93,7 +94,8 @@ interface Darstellung {
 /** Proben setzen `window.__verkehrSofort = true`: kein Warten auf den ersten Takt. */
 const verkehrSofort = () => (globalThis as { __verkehrSofort?: unknown }).__verkehrSofort === true;
 export class Verkehrsschicht {
-  private readonly verkehr: Verkehr;
+  readonly verkehr: Verkehr; // auch für Vorbeifahrten (fahrzeugregie.ts)
+  private readonly geraeusch = new Vorbeigeraeusch();
   private readonly darstellungen = new Map<number, Darstellung>();
   readonly koerper: Fahrzeugkoerper; // Probe liest heldImFahrzeug
   /** Gemessene Umrisse je Bogen und Blickrichtung (fahrzeuggrundriss.ts). */
@@ -159,10 +161,12 @@ export class Verkehrsschicht {
     };
     const weg = schrittVerkehr(this.verkehr, dt, this.sicht(), this.belegt, undefined, darf);
     for (const f of weg) this.entferne(f);
+    this.geraeusch.melde(this.verkehr.fahrzeuge, held);
     const heldfeld = { x: Math.round(held.x), y: Math.round(held.y) };
     this.weicheAus(dt, heldfeld, this.sicht());
     for (const f of this.verkehr.fahrzeuge) this.zeige(f);
-    for (const d of this.darstellungen.values()) this.unterBruecken(d);
+    for (const d of this.darstellungen.values())
+      legeUnterBruecken(d.bilder, this.bruecken, this.kachel);
     this.koerper.befreie();
     const unter = this.koerper.kacheln(this.kachel);
     this.felder = new Set([...fahrzeugfelder(this.verkehr.fahrzeuge), ...unter]);
@@ -307,7 +311,7 @@ export class Verkehrsschicht {
   }
 
   /** Kameraausschnitt in Feldern. */
-  private sicht(): Sicht {
+  sicht(): Sicht {
     const w = this.szene.cameras.main.worldView;
     const k = this.kachel;
     return { links: w.x / k, oben: w.y / k, rechts: w.right / k, unten: w.bottom / k };
@@ -334,15 +338,6 @@ export class Verkehrsschicht {
     return wagengrundrisse(f, strecke, boegen, this.umrisse, this.fahrbahnen, this.kachel);
   }
 
-  /** Unter einer Brücke liegt jeder Wagen unter Deck und Aufbauten (bruecke.ts). */
-  private unterBruecken(d: Darstellung): void {
-    if (this.bruecken.length === 0) return;
-    for (const b of d.bilder) {
-      const tiefe = tiefeUnterBruecke(this.bruecken, b.x, b.depth);
-      if (tiefe !== null) b.setDepth(tiefe);
-    }
-  }
-
   /** Haben alle Wagen des Fahrzeugs einen Bogen? */
   private mitBoegen(bild: string): boolean {
     return teileVon(bild).every((t) => this.boegen[t] !== undefined);
@@ -355,14 +350,9 @@ export class Verkehrsschicht {
    * am Routenende aus und am Anfang ein (ein Zug fährt Wagen für Wagen in den Bahnhof).
    */
   private zeigeBoegen(f: Fahrzeug, d: Darstellung): void {
-    for (const w of wagenlagen(
-      f,
-      f.strecke,
-      this.boegenVon(f.route),
-      this.fahrbahnen,
-      this.kachel,
-      this.umrisse,
-    )) {
+    const boegen = this.boegenVon(f.route);
+    const { fahrbahnen, kachel, umrisse } = this;
+    for (const w of wagenlagen(f, f.strecke, boegen, fahrbahnen, kachel, umrisse)) {
       const bild = d.bilder[w.index];
       if (!bild) continue;
       // Fahrbilder nach der Strecke, nicht der Uhr: Wer steht, wackelt nicht (Befund 0.3.201).

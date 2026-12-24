@@ -259,6 +259,10 @@
       "beschreibung": "graue Locken, Brille, braune Jacke",
       "passt": ["brille", "jacke", "locken"]
     },
+    "eli": {
+      "beschreibung": "kurze schwarze Locken, braune Haut, graublauer Kapuzenpulli, dunkle Hose, weiße Turnschuhe",
+      "passt": ["haar", "hose", "kapuze", "locken"]
+    },
     "elias": {
       "beschreibung": "graues Haar, grauer Bart, grüne Uniformjacke",
       "passt": ["bart", "haar", "uniform"]
@@ -285,6 +289,14 @@
       "beschreibung": "braunes Haar, helles Hemd, grüne Latzhose, Schaufel",
       "passt": ["haar", "hemd", "latzhose"],
       "traegt": ["stiefel"]
+    },
+    "gus": {
+      "beschreibung": "graue Haare, grauer Schnurr- und Kinnbart, orange Warnweste über grauem Hemd",
+      "passt": ["bart", "haar", "hemd", "weste"]
+    },
+    "hank": {
+      "beschreibung": "graue Wollmütze, Stoppelbart, dunkelblauer Arbeitsanzug mit Leuchtstreifen, Handschuhe",
+      "passt": ["bart", "latzhose", "muetze"]
     },
     "haraldsen": {
       "beschreibung": "Wollmütze mit Bommel, weißer Vollbart, Norwegerpullover",
@@ -393,6 +405,10 @@
     "nova": {
       "beschreibung": "glattes schwarzes Haar, weiße Jacke",
       "passt": ["haar", "jacke"]
+    },
+    "nova-pullover": {
+      "beschreibung": "Nova ab dem Serverraum: glattes schwarzes Haar, zu großer grauer Strickpullover, dunkelblaue Jeans",
+      "passt": ["haar", "hose", "pullover"]
     },
     "odile": {
       "beschreibung": "weißer Dutt, weiße Jacke, dunkelblaues Kleid",

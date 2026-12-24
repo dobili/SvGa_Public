@@ -322,6 +322,8 @@ async function main() {
   // Fahrzeugbögen mit Angabe (S3, 11.12.2026; oberwelt/fahrzeugbogen.ts).
   for (const art of ["pkw", "bus", "zug"])
     await kopierePrivatordner(`fahrzeuge/${art}`, () => true, [".png", ".json"]);
+  // Flammenstreifen der offenen Feuer (S3, 23.12.2026; oberwelt/feuerloop.ts).
+  await kopierePrivatordner("feuer");
   await kopierePrivatordner("portraets");
   // Große Porträts (64 × 64 oder 96 × 96 je Fassung, dialog/Portraet.tsx); fehlen sie, SVG.
   await kopierePrivatordner("portraets/gross", () => true, [".png", ".webp"]);

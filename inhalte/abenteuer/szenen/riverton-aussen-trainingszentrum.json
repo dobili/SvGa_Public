@@ -1218,13 +1218,21 @@
       "feld": [50, 47],
       "id": "schachtisch",
       "versatz": [3, 6],
-      "massstab": 0.8
+      "massstab": 0.8,
+      "figur_davor": {
+        "feld": [51, 48],
+        "hinweis": "Eli sitzt auf der Bank an der Vorderkante und bleibt ganz sichtbar (im Spiel angesehen, 24.12.2026)"
+      }
     },
     {
       "moebel": "rv5Brett",
       "auf": "schachtisch",
       "versatz": [0, -3],
-      "massstab": 0.8
+      "massstab": 0.8,
+      "figur_davor": {
+        "feld": [51, 48],
+        "hinweis": "Eli sitzt auf der Bank an der Vorderkante und bleibt ganz sichtbar (im Spiel angesehen, 24.12.2026)"
+      }
     },
     {
       "moebel": "rv16Schachuhr",
@@ -1284,7 +1292,11 @@
     {
       "moebel": "rv27Bildschirmtisch",
       "feld": [23, 50],
-      "id": "bt4"
+      "id": "bt4",
+      "figur_davor": {
+        "feld": [24, 52],
+        "hinweis": "Eli sitzt auf der Bank an der Vorderkante und bleibt ganz sichtbar (im Spiel angesehen, 24.12.2026)"
+      }
     },
     {
       "moebel": "rv27Bildschirmtisch",
@@ -1645,6 +1657,26 @@
       "feld": [57, 44],
       "sitzt": "unten",
       "zustand": "sitzboden"
+    },
+    {
+      "name": "eli",
+      "feld": [24, 52],
+      "auf_moebel": true,
+      "sitzt": "oben",
+      "zustand": "sitzstuhl"
+    },
+    {
+      "name": "eliBruecke",
+      "feld": [52, 47],
+      "sitzt": "links",
+      "zustand": "sitzboden"
+    },
+    {
+      "name": "eliHolztisch",
+      "feld": [51, 48],
+      "auf_moebel": true,
+      "sitzt": "oben",
+      "zustand": "sitzstuhl"
     }
   ],
   "belebung": [

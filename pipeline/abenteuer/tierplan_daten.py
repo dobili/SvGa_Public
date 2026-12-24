@@ -49,6 +49,8 @@ ARTEN: dict[str, Art] = {
         Art("kojote", 0.75, 1.1, Q, "laufen", "lean coyote", "kojote", r"Kojote"),
         Art("kuh", 1.6, 2.2, Q, "laufen", "black and white dairy cow", "kuh", r"\bKuh|Kühe|Rinder"),
         Art("pferd", 2.1, 2.2, Q, "laufen", "brown horse", "pferd", r"Pferd"),
+        # 23.12.2026: Bogen pferd ohne Zaumzeug (privat werkzeuge/wildpferd_2312.py), Weide am Kürbishof
+        Art("wildpferd", 2.1, 2.2, Q, "laufen", "brown wild horse", "wildpferd", r"Wildpferd"),
         Art("drohne", 0.2, 0.4, C, "fliegen", "small quadcopter drone", "drohne", r"Drohne"),
         Art("lieferroboter", 0.9, 0.7, C, "fahren", "six-wheeled delivery robot", "lieferroboter"),
         Art("kehrroboter", 1.2, 1.4, C, "fahren", "street sweeper robot", "kehrroboter"),
@@ -134,7 +136,7 @@ STAEMME: dict[str, str] = {
     "schafe": "schaf",
     "schafherde": "schaf",
     "ziegen": "ziege",
-    "wildpferde": "pferd",
+    "wildpferde": "wildpferd",
     "bisons": "bison",
     "bisonherde": "bison",
     "wapiti": "hirsch",

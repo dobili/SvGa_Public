@@ -752,8 +752,8 @@
           "name": "ort.cedarCreek.bibliothek",
           "innen": true,
           "eingang": {
-            "dialog": "cedar-creek-bibliothek.lesesaal_morgen",
-            "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht lesesaalMorgen"
+            "dialog": "cedar-creek-bibliothek.bibliothek_eingang",
+            "wenn": "(nachtImLesesaal und nicht teamAngekommen und nicht lesesaalMorgen) oder (teamAngekommen und nicht bretterVerteilt und nadelCedarCreek == 0 und (siegeCedarCreekDexPartie > 0 oder remisCedarCreekDexPartie > 0))"
           },
           "musik": "musik/cedar-creek.bibliothek.m4a",
           "geraeusch": "klang/uhr_ticken.m4a",
@@ -762,7 +762,8 @@
           },
           "zustaende": {
             "nachtImLesesaal und nicht teamAngekommen": "karten/cedar-creek-bibliothek-lesesaal.json",
-            "teamAngekommen und nadelCedarCreek == 0": "karten/cedar-creek-bibliothek-clubkampf.json"
+            "teamAngekommen und (nadelCedarCreek == 0 oder clubkampfCedarCreekBesprochen == 0)": "karten/cedar-creek-bibliothek-clubkampf.json",
+            "teamAngekommen und nicht endeAkt1Gesehen und nadelCedarCreek > 0 und clubkampfCedarCreekBesprochen > 0": "karten/cedar-creek-bibliothek-nachspiel.json"
           }
         },
         {
@@ -937,18 +938,25 @@
           "nachtszene": "nachtImLesesaal und nicht teamAngekommen"
         },
         {
+          "kennung": "cedarCreek.juno",
+          "name": "figur.juno.name",
+          "sprite": "figuren/juno.png",
+          "dialog": "cedar-creek-bibliothek.juno_clubkampf",
+          "wenn": "teamAngekommen und nicht endeAkt1Gesehen"
+        },
+        {
           "kennung": "cedarCreek.coachBibliothek",
           "name": "figur.coachDelgado.name",
           "sprite": "figuren/coach-delgado.png",
           "dialog": "cedar-creek-bibliothek.coach_clubkampf",
-          "wenn": "teamAngekommen und nadelCedarCreek == 0"
+          "wenn": "teamAngekommen und nicht endeAkt1Gesehen"
         },
         {
           "kennung": "cedarCreek.samBibliothek",
           "name": "figur.sam.name",
           "sprite": "figuren/sam.png",
           "dialog": "cedar-creek-bibliothek.sam_clubkampf",
-          "wenn": "teamAngekommen und nadelCedarCreek == 0"
+          "wenn": "teamAngekommen und nicht endeAkt1Gesehen"
         },
         {
           "kennung": "cedarCreek.okaforArchiv",
@@ -2034,6 +2042,30 @@
           "sprite": "figuren/ruben.png",
           "dialog": "riverton-aussen.ruben_anleger",
           "wenn": "lastkahnFrei"
+        },
+        {
+          "kennung": "riverton.eli",
+          "nachts_heim": true,
+          "name": "figur.eli.name",
+          "sprite": "figuren/eli.png",
+          "dialog": "riverton-aussen.eli",
+          "wenn": "(bildschirmtischeGesehen oder tamsinEliErzaehlt) und nadelIronwood == 0"
+        },
+        {
+          "kennung": "riverton.eliBruecke",
+          "nachts_heim": true,
+          "name": "figur.eli.name",
+          "sprite": "figuren/eli.png",
+          "dialog": "riverton-aussen.eli",
+          "wenn": "nadelIronwood >= 1 und nicht endeAkt3Gesehen"
+        },
+        {
+          "kennung": "riverton.eliHolztisch",
+          "nachts_heim": true,
+          "name": "figur.eli.name",
+          "sprite": "figuren/eli.png",
+          "dialog": "riverton-aussen.eli",
+          "wenn": "endeAkt3Gesehen und nicht (bitteKlopfenBegonnen und nicht bitteKlopfenFertig)"
         }
       ],
       "ausloeser": [

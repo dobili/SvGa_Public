@@ -578,7 +578,7 @@
       "begehbar": true,
       "begehbar_grund": "niedrige Pflanze, man geht hindurch"
     },
-    "ws5Schilf": {
+    "ws5Jungtrieb": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Big_Sprout_4.png",
       "breite": 16,
       "hoehe": 32,
@@ -2363,6 +2363,8 @@
     },
     "wsgLieferroboter": {
       "quelle": "spiel/eigene/lieferroboter.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/lieferroboter.png",
+      "fein": 2.5,
       "breite": 16,
       "hoehe": 16,
       "kollision": true,

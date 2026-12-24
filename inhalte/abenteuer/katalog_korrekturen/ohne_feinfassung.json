@@ -7,7 +7,6 @@
     "FASSUNG": "Flut- oder Farbfassung eines anderen Bilds; folgt dessen feiner Fassung, nicht in Mappe 3",
     "LIMEZU": "LimeZu-Bild (verkleinert oder ohne Schatten), kein Gemini-Rohbild; passt in 1× zum Paket",
     "BLASSER": "Mappe 3 gewählt 2×, auch angeglichen blasser als das Spielbild (privat arbeit/fein2/bericht.json)",
-    "FARBE": "feine Fassung blieb nach dem Farbangleich heller als das 1×-Bild (test_farben_wie_spielfassung); bleibt 1× (Jahrmarkt 13.12.2026)",
     "ROHBILD_1X": "Gemini zeichnete das Rohbild in unserer 1×-Dichte (unter 0,7 Gemini-Pixeln je Bildpunkt der feinen Fassung, auch im zweiten Anlauf; Jahrmarkt 13.12.2026, privat werkzeuge/jahrmarkt_ersatz.py NUR_1X); 1× ist die Dichte von LimeZu"
   },
   "eintraege": {
@@ -25,11 +24,9 @@
       "bkWasserWattRandSW",
       "bkWasserWattRandW",
       "ca27TribuenePublikumSteht",
-      "ca7Buehne",
       "cc13SpringerMissraten1",
       "cc13SpringerMissraten2",
       "cc13SpringerMissraten3",
-      "cr12KisteMaerchenfiguren",
       "cr7ViehgatterQuer",
       "gelaenderHolzLaufPfostenLinks",
       "gelaenderHolzLaufPfostenRechts",
@@ -58,18 +55,15 @@
       "mf20GartentorEisenZuVorgarten",
       "n21GoldaderWand",
       "rv10Steinbruecke",
-      "rv27Gedenktafel",
       "rv27Stationsschild",
       "sb27Signalmast",
       "sc16Wolkenmeer",
-      "sc27Festbuehne",
       "sc27OhrensesselBlickLinks",
       "sc27OhrensesselBlickRechts",
       "treppeZumBetrachter",
       "wds21Viehgitter",
       "wg13HolztorOffenLinks",
       "wg13HolztorOffenRechts",
-      "wr5Leiterwagen",
       "wsgOhrstoepsel"
     ],
     "KEIN_ROHBILD": [
@@ -86,7 +80,6 @@
     ],
     "LIMEZU": ["sb10KaffeebecherKlein", "sc8ChaletBlau", "sc8ChaletBraun"],
     "BLASSER": ["sb27Serverschrank"],
-    "FARBE": ["n15ZuschauerbankNord", "n6Schachautomat"],
     "ROHBILD_1X": [
       "n6Buehne",
       "n6Karussell",

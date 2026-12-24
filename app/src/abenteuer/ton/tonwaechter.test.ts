@@ -41,7 +41,11 @@ function probe() {
     return eingriffe;
   };
   const beruehre = (zustand = "running") => waechter.beruehrung(jetzt, zustand);
-  return { sehe, beruehre, waechter };
+  /** Ein neuer Tonerzeuger: Seine Uhr beginnt bei 0. */
+  const neueUhr = () => {
+    uhr = 0;
+  };
+  return { sehe, beruehre, neueUhr, waechter };
 }
 
 describe("Tonwaechter", () => {
@@ -53,6 +57,34 @@ describe("Tonwaechter", () => {
     expect(p.sehe(30, { musik: KLINGT })).toEqual([]);
     expect(p.beruehre()).toBeNull();
   });
+
+  // Teil 119 des Verifizierers: Nach dem Erneuern zählte die alte Uhr weiter, das gab einen zweiten
+  // Tonerzeuger und 1,4 s Stille, obwohl die Musik schon spielte.
+  it("ein neuer Tonerzeuger beginnt mit eigener Uhr: kein zweiter Eingriff, wenn es klingt", () => {
+    const p = probe();
+    p.sehe(12);
+    expect(p.beruehre()).toBe("wecken");
+    p.sehe(6);
+    expect(p.beruehre()).toBe("erneuern");
+    p.neueUhr();
+    for (let i = 0; i < 10; i++) {
+      expect(p.sehe(1, { musik: KLINGT })).toEqual([]);
+      expect(p.beruehre()).toBeNull();
+    }
+  });
+
+  it.each([5, 1])(
+    "auch ein von anderswo erneuerter Erzeuger (%i s alt) gilt nicht als stehend",
+    (n) => {
+      const p = probe();
+      p.sehe(n, { musik: KLINGT });
+      p.neueUhr();
+      for (let i = 0; i < 10; i++) {
+        p.sehe(1, { musik: KLINGT });
+        expect(p.beruehre()).toBeNull();
+      }
+    },
+  );
 
   it("hilft der Neustart nicht: wecken, dann ein neuer Tonerzeuger, je bei der Berührung", () => {
     const p = probe();

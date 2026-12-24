@@ -384,8 +384,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "aufbruch": (
         "capital-arena-aussen:Der Weg führt zurück zum", "port-delacroix-aussen:Zurück auf den Deichweg",
-        "silicon-bay-aussen:Die Glasbrücke führt",
-        "weg-ironwood-silicon:An der Raststätte wartet",
+        "silicon-bay-aussen:Die Glasbrücke führt", "weg-ironwood-silicon:An der Raststätte wartet",
         "weg-summit-crossroads:Der Steg führt zurück,",
     ),
     "gesperrt": (

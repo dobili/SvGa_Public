@@ -251,7 +251,7 @@ She pins it on you herself, a little crooked. #sprecher:erzaehler #klang:fanfare
 - serieMapleFallsClubkampf >= 3:
     You're sitting here again. I can't teach anybody that, you bring it with you. #sprecher:coachDelgado #stimmung:laechelt
 - zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
-    That was quick. Too quick, for you and for me. #sprecher:coachDelgado #stimmung:laechelt
+    {serieMapleFallsClubkampf >= 2:That was quick. Too quick, for you and for me.|That was quick. Never mind, almost everybody here rushes the first time.} #sprecher:coachDelgado #stimmung:laechelt
 - serieMapleFallsClubkampf == 2:
     Not this time either. But you're back, and that counts for more with me. #sprecher:coachDelgado #stimmung:laechelt
 - else:
@@ -265,7 +265,7 @@ Again? I've got time, and cookies. #sprecher:coachDelgado #stimmung:laechelt
     - serieMapleFallsClubkampf >= 3:
         {hatKarteGefahrenradar:Take the Danger Radar to the board. It shows you what's hanging. You find the move yourself.|Ask yourself before every move: what's hanging on my side? Nothing else, for one whole game.} #sprecher:ambrose #stimmung:nachdenklich
     - zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
-        You didn't count. Not once. #sprecher:ambrose #stimmung:nachdenklich
+        {serieMapleFallsClubkampf >= 2:You didn't count. Not once.|My first game was even shorter. I just don't talk about it.} #sprecher:ambrose #stimmung:nachdenklich
         Count first, then try again. #sprecher:ambrose #stimmung:nachdenklich
     - serieMapleFallsClubkampf == 2:
         Two losses. I used to have whole winters of them. #sprecher:ambrose #stimmung:nachdenklich
@@ -632,7 +632,7 @@ In your bag, Ambrose breaks off in the middle of a sentence. #sprecher:erzaehler
 I don't play beginners from the start. My trainer gives me positions. #sprecher:victor #stimmung:bitter #gehe:victorClub>held
 Ruy Lopez, move twelve. You have Black, a knight down and two pawns up. #sprecher:victor #stimmung:kalt
 I'm telling you beforehand so you don't complain afterwards. #sprecher:victor #stimmung:bitter
-A knight … against two pawns. Play, child. #sprecher:ambrose #stimmung:still
+A knight … against two pawns. Nobody has to win that. Play, child. #sprecher:ambrose #stimmung:still
 Don't ask me anything now. #sprecher:ambrose #stimmung:still
 * [“I'll play.”]
     -> victor_partie

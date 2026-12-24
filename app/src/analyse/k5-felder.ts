@@ -59,7 +59,11 @@ function koenigszeilen(k: Koenigsfluegel | null): string[] {
   if (k.loecher.length > 0)
     zeilen.push(t("felder.koenig.loecher", { felder: felderText(k.loecher) }));
   if (k.grundreihenschwaeche) zeilen.push(t("felder.koenig.grundreihe"));
-  else if (k.ohneLuftloch) zeilen.push(t("felder.koenig.luftloch"));
+  else if (k.ohneLuftloch)
+    // Ohne eigene Schwerfigur hinten droht nur deshalb nichts, weil der Gegner keine hat (Abb. 5.31).
+    zeilen.push(
+      t(k.schwerfigurHinten ? "felder.koenig.luftloch" : "felder.koenig.luftlochOhneGefahr"),
+    );
   return zeilen.length > 0 ? zeilen : [t("felder.koenig.dicht")];
 }
 

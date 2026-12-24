@@ -12,7 +12,6 @@
  */
 import type { Color } from "chessops/types";
 import { sprache, t, tZahl } from "../i18n/sprache";
-import { drohtNurVergeblich } from "../schach/drohungen";
 import type { DrohenderZug, Drohung, Schachzug, Schlagzug, Zugangabe } from "../schach/drohungen";
 import { sanInSprache } from "../schach/notation";
 import { feldname, gegner, type Stellung } from "../schach/stellung";
@@ -121,17 +120,12 @@ function finde(stellung: Stellung, eigen: Color): Fund {
   const p = profil(stellung);
   const andere = gegner(eigen);
   const amZug = stellung.amZug === eigen;
-  const { regeln } = stellung;
   return {
     eigen,
     schachs: p.schachsVon(eigen),
     schlaege: p.schlaegeVon(eigen),
     // Drohende Züge gibt es nur für die Seite am Zug (sie zieht als Nächstes, Konzept 7.2).
-    // Eine Figur, die der Gegner auf ihrem Zielfeld einfach schlägt, droht nichts (Abb. 9.3).
-    drohende:
-      amZug && regeln
-        ? (p.erzwingend()?.drohende.filter((z) => !drohtNurVergeblich(regeln, z)) ?? null)
-        : null,
+    drohende: amZug ? (p.erzwingend()?.drohende ?? null) : null,
     gegnerSchachs: p.schachsVon(andere),
     gegnerSchlaege: p.schlaegeVon(andere),
     gegnerDrohungen: p.drohungen(andere),

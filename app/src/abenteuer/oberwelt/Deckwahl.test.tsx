@@ -79,16 +79,16 @@ describe("Deckwahl: Hinweis über den Karten (Prüfrunde 24.12.2026, schwacher N
   });
 
   it("nennt mit mehreren Karten die Deckregeln, Gold erst, wenn der Clubkampf bekannt ist", () => {
-    expect(deckhinweis(BESITZ, 5, false)).toBe("Bis zu 5 Karten, dieselbe bis zu 3-mal.");
-    expect(deckhinweis(BESITZ, 5, true)).toBe(`Bis zu 5 Karten, dieselbe bis zu 3-mal. ${GOLD}`);
+    expect(deckhinweis(BESITZ, 5, false)).toBe("Bis zu 5 Karten, dieselbe Verbrauchskarte bis zu 3-mal.");
+    expect(deckhinweis(BESITZ, 5, true)).toBe(`Bis zu 5 Karten, dieselbe Verbrauchskarte bis zu 3-mal. ${GOLD}`);
     // Eine Kartenart in zwei Stück: Die Kopienregel zählt schon.
     const doppelt = EINE.map((k) => ({ ...k, anzahl: 2 }));
-    expect(deckhinweis(doppelt, 5, false)).toBe("Bis zu 5 Karten, dieselbe bis zu 3-mal.");
+    expect(deckhinweis(doppelt, 5, false)).toBe("Bis zu 5 Karten, dieselbe Verbrauchskarte bis zu 3-mal.");
     expect(deckhinweis(EINE, 5, true)).toContain(GOLD);
   });
 
   it("zeigt ohne Angabe (ältere Aufrufer) den ganzen Hinweis wie bisher", () => {
-    expect(zeichne(false)).toContain(`Bis zu 5 Karten, dieselbe bis zu 3-mal. ${GOLD}`);
+    expect(zeichne(false)).toContain(`Bis zu 5 Karten, dieselbe Verbrauchskarte bis zu 3-mal. ${GOLD}`);
   });
 
   it("lässt den Satz zu Gold weg, solange der Clubkampf unbekannt ist", () => {

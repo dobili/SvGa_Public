@@ -9,8 +9,8 @@ gibt (Obergrenzen im Dauertest ``pipeline/tests/test_abenteuer_querschnitt.py``,
 Regeln:
 - Ein Gleis endet nicht frei: nur am Kartenrand, an einem Prellbock, an einem Bahnhof oder
   Tunnelportal (``tunnelportal.PORTALE``), am tiefen Ende einer Rampe (``RAMPEN``), auf einer Brücke
-  (Teil der Art ``bruecke`` daneben) oder im Fels (Tunnel: nächste Kachel in Fahrtrichtung Wand). Ein Bahnübergang (Lücke bis ``UEBERGANG`` Kacheln zu einem Gleis in derselben Linie) ist
-  kein Ende.
+  (Teil der Art ``bruecke`` daneben) oder im Fels (Tunnel: nächste Kachel in Fahrtrichtung Wand).
+  Ein Bahnübergang (Lücke bis ``UEBERGANG`` Kacheln zu einem Gleis in derselben Linie) ist kein Ende.
 - Ein Weg endet mit Abstand 0 an Tür oder Tor: Liegt Weg 1 bis ``NAH`` Felder vor einer Tür (Auslöser
   ``…Tuer``/``…Eingang``) oder einem Zauntor, aber nicht direkt davor, ist das ein Befund.
 Aufruf: ``python -m pipeline.abenteuer.zusammenhang [--alle]``.

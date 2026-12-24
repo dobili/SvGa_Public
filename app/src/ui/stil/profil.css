@@ -17,6 +17,8 @@
 
 .profileditor {
   display: grid;
+  /* Ohne die 0 macht das Namensfeld bei großer Schrift die Karte breiter als den Bildschirm. */
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--raster) * 1.5);
 }
 
@@ -41,6 +43,7 @@
   flex: 1;
   min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
 }
 

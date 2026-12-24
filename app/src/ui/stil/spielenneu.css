@@ -194,6 +194,9 @@
 }
 
 .spielkachel-titel {
+  max-width: 100%;
+  hyphens: auto;
+  overflow-wrap: break-word;
   font-weight: 600;
   font-size: var(--groesse-grund);
 }

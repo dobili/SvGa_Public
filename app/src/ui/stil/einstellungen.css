@@ -106,6 +106,8 @@
 .einstellungszeile-name {
   flex: 1;
   min-width: 0;
+  hyphens: auto;
+  overflow-wrap: break-word;
   font-size: var(--groesse-grund);
   text-align: left;
 }

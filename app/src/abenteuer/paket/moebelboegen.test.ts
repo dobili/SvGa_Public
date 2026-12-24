@@ -12,7 +12,8 @@ import {
   moebelJeOrt,
   tuerbilder,
 } from "../../../skripte/abenteuerpaket-moebel.mjs";
-import { bildquelle, feinheit, lageFuer, teileJeTextur, type Moebel } from "../oberwelt/moebel";
+import { feinheit } from "../oberwelt/feinbild";
+import { bildquelle, lageFuer, teileJeTextur, type Moebel } from "../oberwelt/moebel";
 
 /** Ein einfarbiges PNG. */
 function flaeche(breite: number, hoehe: number, rot: number): Promise<Buffer> {

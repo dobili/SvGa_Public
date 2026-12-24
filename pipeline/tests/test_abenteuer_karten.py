@@ -15,6 +15,7 @@ import pytest
 from pipeline.abenteuer import karten as k
 from pipeline.abenteuer import moebelliste
 from pipeline.abenteuer.kartenbau import ist_sitzmoebel
+from pipeline.abenteuer.tischbank import TISCHE_MIT_BANK
 
 HAUPTORDNER = Path(__file__).resolve().parents[2]
 INHALTE = HAUPTORDNER / "inhalte" / "abenteuer"
@@ -223,11 +224,21 @@ def test_moebel_bekannt_und_frei_von_ausloesern():
 
 
 def _nur_sitzmoebel(ebene: dict) -> dict:
-    """Die Ebene mit nur den Sitzmöbeln (Stühle, Bänke, Sessel, Sofas) unter ihren Möbeln."""
+    """Die Ebene mit nur den Sitzmöbeln (Stühle, Bänke, Sessel, Sofas, Tische mit Bank) unter ihren Möbeln."""
     if "objects" not in ebene:
         return ebene
-    behalten = [o for o in ebene["objects"] if o.get("type") != "moebel" or ist_sitzmoebel(o.get("name", ""))]
+
+    def sitz(name: str) -> bool:
+        return ist_sitzmoebel(name) or name in TISCHE_MIT_BANK
+
+    behalten = [o for o in ebene["objects"] if o.get("type") != "moebel" or sitz(o.get("name", ""))]
     return {**ebene, "objects": behalten}
+
+
+def test_tische_mit_bank_genau_die_liste():
+    """Nur die zwei angesehenen Tische tragen eine Bankfläche; neue erst nach Ansicht mit Grund eintragen."""
+    mit_bank = {name for name, angabe in k.MOEBEL.items() if angabe.get("sitzbank")}
+    assert mit_bank == set(TISCHE_MIT_BANK)
 
 
 def test_moebel_namen_eindeutig():

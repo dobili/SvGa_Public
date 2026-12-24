@@ -41,6 +41,7 @@
     "dime": 1.052,
     "dot": 0.952,
     "earl": 1.052,
+    "eli": 0.717,
     "elias": 1.089,
     "greta": 1.052,
     "guidry": 1.1,
@@ -152,6 +153,9 @@
     },
     "earl": {
       "sitzstuhl": 0.935
+    },
+    "eli": {
+      "sitzboden": 0.75
     },
     "harlan": {
       "sitzstuhl": 0.933

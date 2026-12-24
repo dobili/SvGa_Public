@@ -173,7 +173,7 @@ Three of them, and they all play like time is running out on them. #sprecher:erz
 }
 
 === clique_erster ===
-The first clique has gone quiet. None of the three says a word any more. #sprecher:erzaehler
+The first clique has gone quiet. None of the three says a word anymore. #sprecher:erzaehler
 // Wo die übrigen stehen, sagt seit 11.12.2026 (Plausibilität Akt 2) der Verlierer selbst nach der
 // Rückkehr aus clique_sieg (naechsterschritt: der nächste Schritt nennt Person und Ort).
 ->->
@@ -194,9 +194,9 @@ Two cliques are quiet. It's getting calmer. #sprecher:erzaehler
 // 100 Münzen gut. Juno gratuliert (Hauptchat, Regel 9): als Begleiterin direkt, sonst am Telefon.
 {bullyCliqueBesiegt and not hatKarteKuehlerKopf:
     ~ gibKarte("kuehlerKopf")
-    The card "Cool Head" is yours now. #sprecher:erzaehler
+    The card “Cool Head” is yours now. #sprecher:erzaehler
 - else:
-    The crew is worth a hundred coins. You already have "Cool Head". #sprecher:erzaehler
+    The clique is worth a hundred coins. You already have “Cool Head”. #sprecher:erzaehler
 }
 {junoDabei():
     Juno has been watching the whole time and can't hold it in any longer. #sprecher:erzaehler
@@ -234,26 +234,26 @@ Rae and Kip play like me. Beat me and maybe they'll listen. You won't, though. #
 
 === zane_wieder ===
 {
-- bullyZaneBesiegt and ausgangBullyZane == "sieg" or ausgangBullyZaneVorgabe == "sieg" or ausgangBullyZaneLangsam == "sieg": Oh, you again. Last time was luck, you know that, right? #sprecher:zane #stimmung:bitter
+- bullyZaneBesiegt: Oh, you again. Last time was luck, you know that, right? #sprecher:zane #stimmung:bitter
 - bullyZaneNiederlagen > 0: Rematch? Sure. I need another clip anyway. #sprecher:zane #stimmung:lacht
 - else: So? Up for a bit of speed after all? #sprecher:zane #stimmung:lacht
 }
 -> zane_angebot
 
 === zane_angebot ===
-+ ["Let's play."]
++ [“Let's play.”]
     ~ bullyZaneFassung = ""
     -> zane_vor_partie
-+ ["Give me time odds."]
++ [“Give me time odds.”]
     Time odds? Don't need it anyway. Take double, I'm still faster. #sprecher:zane #stimmung:lacht
     ~ bullyZaneFassung = "Vorgabe"
     -> zane_vor_partie
-+ {bullyZaneNiederlagen >= 2} ["Three minutes and two seconds a move?"]
-    {not ambroseFehlt(): Ask him for two seconds a move. Two seconds are enough for one thought. #sprecher:ambrose #stimmung:nachdenklich}
++ {bullyZaneNiederlagen >= 2} [“Three minutes and two seconds a move?”]
+    {not ambroseFehlt(): Well asked. Two seconds are enough for one thought. #sprecher:ambrose #stimmung:nachdenklich}
     Three plus two? Okay, grandma mode. Changes nothing. #sprecher:zane #stimmung:lacht
     ~ bullyZaneFassung = "Langsam"
     -> zane_vor_partie
-+ ["Not now."]
++ [“Not now.”]
     Sure. Run off. I'll be here a while. #sprecher:zane #stimmung:lacht
     -> END
 
@@ -339,16 +339,16 @@ That was just the phone. It buzzed. #sprecher:zane #stimmung:bitter
 {ambroseFehlt():
     Only people who don't look walk into traps. You look. #sprecher:erzaehler
 - else:
-    A man who only sets traps is afraid of a real game. Let him talk. #sprecher:ambrose #stimmung:nachdenklich
+    Anyone who only sets traps is afraid of a real game. Let him talk. #sprecher:ambrose #stimmung:nachdenklich
 }
 ->->
 
 // Remis nach Zeit ohne Mattmaterial (Regel: Kapitel 0): Ambrose erklärt es als Lehre.
 === zeitremis_lehre ===
 {ambroseFehlt():
-    The clock ran out, but with what was left on the board, nobody could give mate. Then it's a draw. #sprecher:erzaehler
+    Your clock ran out, but the other side had too little left to give mate. Then it's a draw. #sprecher:erzaehler
 - else:
-    The flag fell, yes. But with what was left, there was no way to mate. Then it's a draw; that is the rule. #sprecher:ambrose #stimmung:laechelt
+    The flag fell, yes. But the other side had too little left to give mate. Then it's a draw; that is the rule. #sprecher:ambrose #stimmung:laechelt
     Remember it: to win on time, you still need pieces that could give mate. #sprecher:ambrose #stimmung:laechelt
 }
 ->->
@@ -376,26 +376,26 @@ Mika and Brick laugh behind her. Mika points her phone at you. #sprecher:erzaehl
 
 === rae_wieder ===
 {
-- bullyRaeBesiegt and ausgangBullyRae == "sieg" or ausgangBullyRaeVorgabe == "sieg" or ausgangBullyRaeLangsam == "sieg": That was yesterday. Today I run faster. #sprecher:rae #stimmung:bitter
+- bullyRaeBesiegt: That was last time. Today I run faster. #sprecher:rae #stimmung:bitter
 - bullyRaeNiederlagen > 0: Again? Sure. My pawns are hungry. #sprecher:rae #stimmung:lacht
 - else: So, brave enough now? #sprecher:rae #stimmung:lacht
 }
 -> rae_angebot
 
 === rae_angebot ===
-+ ["Let's play."]
++ [“Let's play.”]
     ~ bullyRaeFassung = ""
     -> rae_vor_partie
-+ ["Give me time odds."]
++ [“Give me time odds.”]
     More time? Take it. The pawns run anyway. #sprecher:rae #stimmung:lacht
     ~ bullyRaeFassung = "Vorgabe"
     -> rae_vor_partie
-+ {bullyRaeNiederlagen >= 2} ["Three minutes and two seconds a move?"]
-    {not ambroseFehlt(): Ask for two seconds a move. Against a storm, it helps to take one breath. #sprecher:ambrose #stimmung:nachdenklich}
++ {bullyRaeNiederlagen >= 2} [“Three minutes and two seconds a move?”]
+    {not ambroseFehlt(): Good. Against a storm, it helps to take one breath. #sprecher:ambrose #stimmung:nachdenklich}
     Three plus two. Since it's you. Boring, but okay. #sprecher:rae #stimmung:lacht
     ~ bullyRaeFassung = "Langsam"
     -> rae_vor_partie
-+ ["Not now."]
++ [“Not now.”]
     Chickening out? Okay. I'll stay here, I've got time. You don't. #sprecher:rae #stimmung:lacht
     -> END
 
@@ -499,7 +499,7 @@ The board was crooked. For real. #sprecher:rae #stimmung:bitter
 - bullyZaneGetroffen or bullyRaeGetroffen: So it's you. Heard about you. I'm Kip. The others are my students. #sprecher:kip #stimmung:stolz
 - else: I'm Kip. I play bullet. One minute. You know what that is? #sprecher:kip #stimmung:stolz
 }
-Trey, in the same white-and-red tracksuit, grins. Sloane is already filming. #sprecher:erzaehler
+Trey, in the same red-and-white track jacket, grins. Sloane is already filming. #sprecher:erzaehler
 You lot in there play one game an afternoon. I play sixty before you've set up the pieces. #sprecher:kip #stimmung:lacht
 -> kip_gegen ->
 -> clique ->
@@ -507,32 +507,32 @@ You lot in there play one game an afternoon. I play sixty before you've set up t
 
 === kip_wieder ===
 {
-- bullyKipBesiegt and ausgangBullyKip == "sieg" or ausgangBullyKipVorgabe == "sieg" or ausgangBullyKipLangsam == "sieg": Once doesn't count. Sit down. #sprecher:kip #stimmung:bitter
+- bullyKipBesiegt: Once doesn't count. Sit down. #sprecher:kip #stimmung:bitter
 - bullyKipNiederlagen > 0: Rematch? Sure. I need the points anyway. #sprecher:kip #stimmung:lacht
 - else: Still here? You've surely got a minute to spare. #sprecher:kip #stimmung:lacht
 }
 -> kip_angebot
 
 === kip_angebot ===
-+ ["Let's play."]
++ [“Let's play.”]
     ~ bullyKipFassung = ""
     -> kip_vor_partie
-+ ["Give me time odds."]
++ [“Give me time odds.”]
     Two minutes for you? Don't need it anyway. I'll flag you regardless. #sprecher:kip #stimmung:lacht
     ~ bullyKipFassung = "Vorgabe"
     -> kip_vor_partie
-+ {bullyKipNiederlagen >= 2} ["Three minutes and two seconds a move?"]
-    {not ambroseFehlt(): Ask him for three minutes and two seconds a move. Then the board counts, not the hand. #sprecher:ambrose #stimmung:nachdenklich}
++ {bullyKipNiederlagen >= 2} [“Three minutes and two seconds a move?”]
+    {not ambroseFehlt(): Well asked. Then the board counts, not the hand. #sprecher:ambrose #stimmung:nachdenklich}
     Three plus two? That's practically correspondence chess. Fine. #sprecher:kip #stimmung:lacht
     ~ bullyKipFassung = "Langsam"
     -> kip_vor_partie
-+ ["Not now."]
++ [“Not now.”]
     Sure. I'm here. So is the clock. #sprecher:kip #stimmung:lacht
     -> END
 
 === kip_vor_partie ===
 // Ansage (ansagen.json, Merkmal abtausch): Stil „vereinfacher“, er tauscht, bis nur die Uhr zählt.
-One minute. You need longer just to think. I'll trade everything off, then only the clock counts. #sprecher:kip #stimmung:lacht
+{bullyKipFassung == "":One minute. You need longer just to think.|More time won't help you either.} I'll trade everything off, then only the clock counts. #sprecher:kip #stimmung:lacht
 ~ spieltBullyKip = true
 ~ bullyKipGespielt = true
 ~ ausgangBullyKip = ""
@@ -570,7 +570,7 @@ One minute. You need longer just to think. I'll trade everything off, then only 
 }
 
 === kip_nach_sieg_bully ===
-{endeBullyKip == "zeit" or endeBullyKipVorgabe == "zeit" or endeBullyKipLangsam == "zeit":Flagged. That's a skill too.|Sixty seconds. That's all I need.} #sprecher:kip #stimmung:lacht
+{endeBullyKip == "zeit" or endeBullyKipVorgabe == "zeit" or endeBullyKipLangsam == "zeit":Flagged. That's a skill too.|{bullyKipFassung == "Langsam":See? More time, same result.|Sixty seconds. That's all I need.}} #sprecher:kip #stimmung:lacht
 He takes a sip from his can and is already looking for the next one. #sprecher:erzaehler
 -> kip_gegen ->
 -> kip_ende
@@ -624,7 +624,8 @@ That was just the phone. Got a message. #sprecher:kip #stimmung:bitter
 === dante_ansprechen ===
 ~ bullyDanteGetroffen = true
 ~ bullyDanteAngesprochen = bullyDanteAngesprochen + 1
-A tall boy in a black hoodie doesn't even look up from his phone. I'm Dante. I move before you even know where your knight is. #sprecher:dante #stimmung:grossspurig
+A tall boy in a black hoodie doesn't even look up from his phone. #sprecher:erzaehler
+I'm Dante. I move before you even know where your knight is. #sprecher:dante #stimmung:grossspurig
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> clique ->
 -> dante_angebot
@@ -633,7 +634,7 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
 ~ bullyDanteAngesprochen = bullyDanteAngesprochen + 1
 {
 - nadelRiverton > 0 and bullyDanteAngesprochen <= 3: Club chess, yawn. A pin for playing slowly. #sprecher:dante #stimmung:spoettisch
-- else: {~Premoves, bro. I don't think, I move.|You're still calculating? I'm three moves ahead.|Bullet is chess for people with reflexes. Your club plays chess for retirees.} #sprecher:dante #stimmung:spoettisch
+- else: {~Premoves, that's all I'm saying. I don't think, I move.|You're still calculating? I'm three moves ahead.|Bullet is chess for people with reflexes. Your club plays chess for retirees.} #sprecher:dante #stimmung:spoettisch
 }
 {amplatz:You think of the long games at the club. None of them was boring.|You think of the long games at the club. Not one of them was boring.} #sprecher:erzaehler
 -> dante_angebot
@@ -652,7 +653,8 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
 {
 - ausgangBullyDante == "sieg": -> dante_nach_sieg_held
 - ausgangBullyDante == "niederlage":
-    Dante laughs without looking up from his phone. Too slow, bro. #sprecher:erzaehler
+    Dante laughs without looking up from his phone. #sprecher:erzaehler
+    Way too slow. #sprecher:dante #stimmung:spoettisch
     You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 - ausgangBullyDante == "remis":
     A draw. Yawn. #sprecher:dante #stimmung:gelangweilt
@@ -689,7 +691,8 @@ Dante taps at his phone and pretends he hasn't seen you. #sprecher:erzaehler
 === jojo_ansprechen ===
 ~ bullyJojoGetroffen = true
 ~ bullyJojoAngesprochen = bullyJojoAngesprochen + 1
-A girl in a neon-green cap pops a bubble. Jojo. I win on time. Always. That's a win too. #sprecher:jojo #stimmung:grossspurig
+A girl in a neon-green cap pops a bubble. #sprecher:erzaehler
+Jojo. I win on time. Always. That's a win too. #sprecher:jojo #stimmung:grossspurig
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> clique ->
 -> jojo_angebot
@@ -717,7 +720,8 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
 {
 - ausgangBullyJojo == "sieg": -> jojo_nach_sieg_held
 - ausgangBullyJojo == "niederlage":
-    Jojo laughs out loud and taps her watch. Time's up! #sprecher:erzaehler
+    Jojo laughs out loud and taps her watch. #sprecher:erzaehler
+    Time's up! #sprecher:jojo #stimmung:spoettisch
     You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 - ausgangBullyJojo == "remis":
     A draw. Yawn. #sprecher:jojo #stimmung:gelangweilt
@@ -754,7 +758,8 @@ Jojo chews and looks away. #sprecher:erzaehler
 === mika_ansprechen ===
 ~ bullyMikaGetroffen = true
 ~ bullyMikaAngesprochen = bullyMikaAngesprochen + 1
-A girl with a pink streak holds her phone in your face. Hi, chat! I'm Mika, and this here is a club kid. Let's see how long it lasts. #sprecher:mika #stimmung:grossspurig
+A girl with a pink streak holds her phone in your face. #sprecher:erzaehler
+Hi, chat! I'm Mika, and this here is a club kid. Let's see how long they last. #sprecher:mika #stimmung:grossspurig
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> clique ->
 -> mika_angebot
@@ -782,7 +787,8 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
 {
 - ausgangBullyMika == "sieg": -> mika_nach_sieg_held
 - ausgangBullyMika == "niederlage":
-    Mika films your face. This is going to be a clip, chat. #sprecher:erzaehler
+    Mika films your face. #sprecher:erzaehler
+    This is going to be a clip, chat. #sprecher:mika #stimmung:spoettisch
     You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 - ausgangBullyMika == "remis":
     A draw. Yawn. #sprecher:mika #stimmung:gelangweilt
@@ -798,7 +804,8 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
     -> END
 }
 ~ bullyMikaSiegBesprochen = true
-Mika lowers her phone. Okay. We'll cut that out. #sprecher:erzaehler
+Mika lowers her phone. #sprecher:erzaehler
+Okay. We'll cut that out. #sprecher:mika #stimmung:nachdenklich
 -> clique_sieg ->
 -> END
 
@@ -819,7 +826,8 @@ Mika lowers her phone. Okay. We'll cut that out. #sprecher:erzaehler
 === brick_ansprechen ===
 ~ bullyBrickGetroffen = true
 ~ bullyBrickAngesprochen = bullyBrickAngesprochen + 1
-A stocky boy in an orange beanie leans on his skateboard. Brick. I push the pawns, and then you're done for the day. #sprecher:brick #stimmung:grossspurig
+A stocky boy in an orange beanie leans on his skateboard. #sprecher:erzaehler
+Brick. I push the pawns, and then you're done for the day. #sprecher:brick #stimmung:grossspurig
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> clique ->
 -> brick_angebot
@@ -847,7 +855,8 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
 {
 - ausgangBullyBrick == "sieg": -> brick_nach_sieg_held
 - ausgangBullyBrick == "niederlage":
-    Brick yawns for show. Obviously. #sprecher:erzaehler
+    Brick yawns for show. #sprecher:erzaehler
+    Obviously. #sprecher:brick #stimmung:spoettisch
     You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 - ausgangBullyBrick == "remis":
     A draw. Yawn. #sprecher:brick #stimmung:gelangweilt
@@ -884,7 +893,8 @@ Brick rolls a little way off on his skateboard. #sprecher:erzaehler
 === trey_ansprechen ===
 ~ bullyTreyGetroffen = true
 ~ bullyTreyAngesprochen = bullyTreyAngesprochen + 1
-A boy in the same white-and-red tracksuit as Kip adjusts his sunglasses. Trey. You want the final? Cute. Out here we play real chess, one minute. #sprecher:trey #stimmung:grossspurig
+A boy in the same red-and-white track jacket as Kip adjusts his sunglasses. #sprecher:erzaehler
+Trey. You want the final? Cute. Out here we play real chess, one minute. #sprecher:trey #stimmung:grossspurig
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> clique ->
 -> trey_angebot
@@ -949,7 +959,8 @@ Trey looks straight through you, sunglasses on. #sprecher:erzaehler
 === sloane_ansprechen ===
 ~ bullySloaneGetroffen = true
 ~ bullySloaneAngesprochen = bullySloaneAngesprochen + 1
-A girl in a red bomber jacket holds her phone up. Sloane. I'll set you a trap and you'll walk right in. All the club kids do. #sprecher:sloane #stimmung:grossspurig
+A girl in a red bomber jacket holds her phone up. #sprecher:erzaehler
+Sloane. I'll set you a trap and you'll walk right in. All the club kids do. #sprecher:sloane #stimmung:grossspurig
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> clique ->
 -> sloane_angebot
@@ -977,7 +988,8 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
 {
 - ausgangBullySloane == "sieg": -> sloane_nach_sieg_held
 - ausgangBullySloane == "niederlage":
-    Sloane holds up her phone and laughs. Fell for it! #sprecher:erzaehler
+    Sloane holds up her phone and laughs. #sprecher:erzaehler
+    Fell for it! #sprecher:sloane #stimmung:spoettisch
     You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 - ausgangBullySloane == "remis":
     A draw. Yawn. #sprecher:sloane #stimmung:gelangweilt

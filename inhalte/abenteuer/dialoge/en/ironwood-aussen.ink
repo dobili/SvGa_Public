@@ -29,6 +29,7 @@ VAR junoHeimGesehen = false
 VAR highwayAufbruchGesehen = false
 VAR ankunftSummitGesehen = false
 VAR rivalin = false
+VAR nietenkopfGefunden = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
 VAR rv_Er = "Er"
@@ -542,7 +543,7 @@ And maybe then you'll tell me whether I'm on the right side. #sprecher:victor #s
 {rivale} walks off toward the highway without looking back and is soon out of sight. #sprecher:erzaehler #figur:victorBruecke:aus
 {rivalin:A Hale daughter|A Hale son} who asks. That's new. #sprecher:ambrose #stimmung:ueberrascht
 On the first post of the railing, small and neat: J. H. #sprecher:erzaehler
-Ambrose lays his hand on it. This time he leaves it there. #sprecher:erzaehler #musik:ambrose.victor
+Ambrose lays his hand on it. {nietenkopfGefunden:This time he leaves it there.|He leaves it there a long time.} #sprecher:erzaehler #musik:ambrose.victor
 He signed everything. Every rivet. #sprecher:ambrose #stimmung:riss
 What an unbearable, conscientious man. #sprecher:ambrose #stimmung:riss
 {umschlagGeoeffnet:

@@ -37,6 +37,7 @@ VAR kisteSiebenFertig = false
 VAR ausgangDesertSpringsRevanche = ""
 VAR desertSpringsKisteSiebenBestanden = false
 VAR rivalin = false
+VAR notizbuchseiteFotografiert = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
 VAR rv_Er = "Er"
@@ -142,8 +143,13 @@ Damit wir dieselbe Stellung aufbauen, wenn ich ankomme. #sprecher:ambrose #stimm
 Zwei Umschläge am selben Dienstag. Der mit dem Zug kam an. #sprecher:ambrose #stimmung:bitter
 {umschlagGeoeffnet:Der mit der Einladung blieb leer in einem Postsack liegen.|Die Einladung ist nie abgegangen.} #sprecher:ambrose #stimmung:bitter
 Den Brief hat er auf seinem Tisch gefunden, als es zu spät war, und nie geöffnet. #sprecher:ambrose #stimmung:still
-Seine Antwort auf meinen letzten Zug hat er nie abgeschickt. An wen auch. #sprecher:ambrose #stimmung:still
-Sie steht auf der Seite, die fehlt. #sprecher:ambrose #stimmung:still
+// Die fehlende Seite kennt nur, wer die Vitrine in Silicon Bay gesehen hat (24.12.2026).
+{notizbuchseiteFotografiert:
+    Seine Antwort auf meinen letzten Zug hat er nie abgeschickt. An wen auch. #sprecher:ambrose #stimmung:still
+    Sie steht auf der Seite, die fehlt. #sprecher:ambrose #stimmung:still
+- else:
+    Und auf meinen letzten Zug kam keine Antwort mehr. #sprecher:ambrose #stimmung:still
+}
 {gefundenUmschlag:
     Du faltest den Brief und legst ihn in den Umschlag aus Ironwood. Er passt genau. #sprecher:erzaehler
 }

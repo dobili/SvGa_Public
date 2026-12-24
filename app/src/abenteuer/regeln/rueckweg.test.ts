@@ -125,4 +125,23 @@ describe("standNachRunde", () => {
     expect(neben.reiheGeschafft).toBe(false);
     expect(neben.stand.laufendeAufgaben).toBeNull();
   });
+
+  it("lässt im vierten Versuch die Hälfte der Punkte genügen (R31, Notausgang)", () => {
+    const mitHilfe = {
+      kennung: "a",
+      ergebnisse: ["mitHilfe", "mitHilfe", "mitHilfe"] as const,
+      sekunden: 90,
+    };
+    const runde = "mapleFalls.reiheSam";
+    const dritter = standNachRunde(STAND, { ...auftrag(runde), versuch: 3 }, mitHilfe, DATEN);
+    expect(dritter.bestanden).toBe(false);
+    expect(dritter.stand.dialogvariablen.reiheSamBestanden).toBeUndefined();
+    const vierter = standNachRunde(STAND, { ...auftrag(runde), versuch: 4 }, mitHilfe, DATEN);
+    expect(vierter).toMatchObject({ bestanden: true, punkte: 1.5, moeglich: 3 });
+    expect(vierter.stand.dialogvariablen.reiheSamBestanden).toBe(true);
+    expect(vierter.stand.dialogvariablen.reiheSamFehlerfrei).toBeUndefined();
+    // Eine Probe (`einmal`) misst ehrlich: kein Notausgang.
+    const probe = { ...auftrag(runde), versuch: 4, einmal: true };
+    expect(standNachRunde(STAND, probe, mitHilfe, DATEN).bestanden).toBe(false);
+  });
 });

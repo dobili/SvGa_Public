@@ -29,6 +29,7 @@ VAR junoHeimGesehen = false
 VAR highwayAufbruchGesehen = false
 VAR ankunftSummitGesehen = false
 VAR rivalin = false
+VAR nietenkopfGefunden = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
 VAR rv_Er = "Er"
@@ -574,7 +575,7 @@ Und vielleicht sagst du mir dann, ob ich auf der richtigen Seite stehe. #spreche
 {rv_Er} geht zur Schnellstraße, ohne sich umzusehen, und ist bald nicht mehr zu sehen. #sprecher:erzaehler #figur:victorBruecke:aus
 {rivalin:Eine Hale, die|Ein Hale, der} fragt. Das ist neu. #sprecher:ambrose #stimmung:ueberrascht
 Auf dem ersten Pfosten des Geländers, klein und sauber: J. H. #sprecher:erzaehler
-Ambrose legt die Hand darauf. Diesmal lässt er sie dort. #sprecher:erzaehler #musik:ambrose.victor
+Ambrose legt die Hand darauf. {nietenkopfGefunden:Diesmal lässt er sie dort.|Er lässt sie lange dort.} #sprecher:erzaehler #musik:ambrose.victor
 Er hat überall unterschrieben. Auf jeder Niete. #sprecher:ambrose #stimmung:riss
 Was für ein unerträglicher, gewissenhafter Mensch. #sprecher:ambrose #stimmung:riss
 {umschlagGeoeffnet:

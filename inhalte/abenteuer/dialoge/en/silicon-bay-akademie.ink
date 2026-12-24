@@ -33,6 +33,7 @@ VAR siegeSiliconBayNovaPartie = 0
 VAR ausgangSiliconBayTheoPartie = ""
 VAR siegeSiliconBayTheoPartie = 0
 VAR rivalin = false
+VAR novaGesehen = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
 VAR rv_Er = "Er"
@@ -398,7 +399,7 @@ I worked out every explosion in a spreadsheet. I still lose to Bell. #sprecher:t
 ~ novaGetroffen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18): wer Nova anspricht, steht neben ihr in der Stuhlreihe, nicht hinter ihr.
 {angesprochen:Nova Sinclair comes toward you from the ring light. Behind her, a camera on a tripod, its red light off.|A few steps from the ring light sits Nova Sinclair, bent over her screen. By the wall, the ring light and a camera on a tripod, its red light off.} #sprecher:erzaehler
-{angesprochen:She stops in front of you and smiles.|When she notices you looking at her, she smiles.} The smile from the podium in Riverton. #sprecher:erzaehler
+{angesprochen:She stops in front of you and smiles.|When she notices you looking at her, she smiles.} {novaGesehen:The smile from the podium in Riverton.|A smile for the camera.} #sprecher:erzaehler
 It switches on and off again. #sprecher:erzaehler #pause
 -> END
 

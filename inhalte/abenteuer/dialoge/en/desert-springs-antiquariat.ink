@@ -37,6 +37,7 @@ VAR kisteSiebenFertig = false
 VAR ausgangDesertSpringsRevanche = ""
 VAR desertSpringsKisteSiebenBestanden = false
 VAR rivalin = false
+VAR notizbuchseiteFotografiert = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
 VAR rv_Er = "Er"
@@ -142,8 +143,13 @@ So that we'd set up the same position when I arrived. #sprecher:ambrose #stimmun
 Two envelopes on the same Tuesday. The one with the move arrived. #sprecher:ambrose #stimmung:bitter
 {umschlagGeoeffnet:The one with the invitation sat empty in a mailbag.|The invitation was never sent.} #sprecher:ambrose #stimmung:bitter
 He found the letter on his desk when it was too late, and never opened it. #sprecher:ambrose #stimmung:still
-He never sent his answer to my last move. To whom would he have sent it? #sprecher:ambrose #stimmung:still
-It's on the page that's missing. #sprecher:ambrose #stimmung:still
+// Die fehlende Seite kennt nur, wer die Vitrine in Silicon Bay gesehen hat (24.12.2026).
+{notizbuchseiteFotografiert:
+    He never sent his answer to my last move. To whom would he have sent it? #sprecher:ambrose #stimmung:still
+    It's on the page that's missing. #sprecher:ambrose #stimmung:still
+- else:
+    And no answer ever came to my last move. #sprecher:ambrose #stimmung:still
+}
 {gefundenUmschlag:
     You fold the letter and put it in the envelope from Ironwood. It fits exactly. #sprecher:erzaehler
 }

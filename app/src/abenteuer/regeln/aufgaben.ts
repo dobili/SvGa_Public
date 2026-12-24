@@ -1,6 +1,7 @@
 /**
  * Aufgabenrunden (Regelwerk R30, R31; Entscheidung A7): Umfang aus dem Zeitbudget des Clubs,
- * Schwierigkeit aus der Wertung, Bestehen ab 70 Prozent, zweite Runde eine Stufe leichter.
+ * Schwierigkeit aus der Wertung, Bestehen ab 70 Prozent, zweite Runde eine Stufe leichter, ab dem
+ * vierten Versuch genügt die Hälfte der Punkte (Notausgang).
  *
  * Rolle im Gesamtbild: Reine Funktionen ohne Oberfläche; die Oberwelt baut damit aus einer
  * Runde (runden.json) den Aufgabenauftrag und wertet das Ergebnis aus. Die App-Seite
@@ -23,6 +24,14 @@ export const SEKUNDEN_JE_BUCHUEBUNG = 120;
 export const HOECHSTENS_BUCHUEBUNGEN = 3;
 /** Bestanden ab diesem Anteil der möglichen Punkte (R31). */
 export const BESTEHENSGRENZE = 0.7;
+/**
+ * R31, Notausgang (Prüfrunde 24.12.2026: schwacher Spieler hing fest): Ab diesem Versuch derselben
+ * Runde (drei verfehlte davor) genügt NOTAUSGANG_GRENZE der möglichen Punkte. Wer jede Aufgabe
+ * mit Hilfe löst (je 0,5), besteht dann; die Hauptgeschichte geht für jeden weiter.
+ */
+export const NOTAUSGANG_AB_VERSUCH = 4;
+/** Anteil der möglichen Punkte, der im Notausgang zum Bestehen genügt (R31). */
+export const NOTAUSGANG_GRENZE = 0.5;
 /** Wenigstens eine Motivaufgabe je Block, damit eine Runde nie leer ist. */
 const MINDESTENS_MOTIVE = 1;
 const SEKUNDEN_JE_MINUTE = 60;
@@ -68,6 +77,22 @@ export function schwierigkeitDesVersuchs(grund: number, versuch: number): number
   return Math.max(1, grund - Math.max(0, versuch - 1));
 }
 
+/**
+ * Was die nächste Runde nach einem verfehlten Versuch ehrlich verspricht (R31): „leichter“,
+ * solange die Schwierigkeit noch sinken kann; „notausgang“, sobald im nächsten Versuch die Hälfte
+ * der Punkte genügt; sonst „gleich“ (schon Schwierigkeit 1, noch kein Notausgang).
+ * Warum: „Noch eine Runde, leichter“ stand auch da, wenn nichts mehr leichter wurde (Prüfrunde
+ * 24.12.2026).
+ * Beispiel: Versuch 3 mit Schwierigkeit 1 verfehlt → „notausgang“; Versuch 1 mit Schwierigkeit 2
+ * → „leichter“; Versuch 1 mit Schwierigkeit 1 → „gleich“.
+ */
+export function naechsteRunde(
+  auftrag: Pick<Aufgabenauftrag, "versuch" | "schwierigkeit">,
+): "leichter" | "gleich" | "notausgang" {
+  if (auftrag.versuch + 1 >= NOTAUSGANG_AB_VERSUCH) return "notausgang";
+  return auftrag.schwierigkeit > 1 ? "leichter" : "gleich";
+}
+
 /** Punkte einer Antwort (R31): richtig 1, mit Hilfe 0,5, falsch 0. */
 export function punkteFuer(ergebnis: Antwortergebnis): number {
   if (ergebnis === "richtig") return 1;
@@ -75,15 +100,59 @@ export function punkteFuer(ergebnis: Antwortergebnis): number {
   return 0;
 }
 
-/** Punkte, mögliche Punkte und ob die Runde bestanden ist (R31, 70 Prozent). */
-export function wertung(ergebnis: Aufgabenergebnis): {
+/**
+ * Der Versuch, nach dem eine Runde gewertet wird (R31, Notausgang): die Nummer des Versuchs aus
+ * dem Auftrag. Proben (`einmal`) messen ehrlich und Buchrätsel kennen kein Bestehen; beide zählen
+ * immer wie ein erster Versuch.
+ * Beispiel: Sams Block im vierten Versuch → 4; Ambroses Probe auf dem Dachboden → 1.
+ */
+export function wertungsversuch(
+  auftrag: Pick<Aufgabenauftrag, "versuch" | "einmal" | "buchraetsel">,
+): number {
+  return auftrag.einmal || auftrag.buchraetsel ? 1 : auftrag.versuch;
+}
+
+/**
+ * Anteil der möglichen Punkte, ab dem der Versuch bestanden ist (R31): 70 Prozent, ab dem
+ * vierten Versuch die Hälfte (Notausgang).
+ * Beispiel: Versuch 3 → 0,7; Versuch 4 → 0,5.
+ */
+export function bestehensgrenze(versuch: number): number {
+  return versuch >= NOTAUSGANG_AB_VERSUCH ? NOTAUSGANG_GRENZE : BESTEHENSGRENZE;
+}
+
+/**
+ * Punkte, mögliche Punkte und ob die Runde bestanden ist (R31: 70 Prozent, im Notausgang ab dem
+ * vierten Versuch die Hälfte). Ohne Angabe gilt der erste Versuch.
+ * Beispiel: drei Aufgaben, alle mit Hilfe gelöst (1,5 Punkte) → Versuch 1 nicht bestanden,
+ * Versuch 4 bestanden.
+ */
+export function wertung(
+  ergebnis: Aufgabenergebnis,
+  versuch = 1,
+): {
   punkte: number;
   moeglich: number;
   bestanden: boolean;
 } {
   const punkte = ergebnis.ergebnisse.reduce((summe, e) => summe + punkteFuer(e), 0);
   const moeglich = ergebnis.ergebnisse.length;
-  return { punkte, moeglich, bestanden: moeglich > 0 && punkte >= moeglich * BESTEHENSGRENZE };
+  return {
+    punkte,
+    moeglich,
+    bestanden: moeglich > 0 && punkte >= noetigePunkte(moeglich, versuch),
+  };
+}
+
+/**
+ * Das Ergebnis einer Antwort in einer Runde des Spiels (R31): gelöst ohne Hilfe „richtig“, gelöst
+ * nach einem Hinweis oder einem Fehlversuch „mitHilfe“ (halber Punkt), nicht gelöst (Lösung
+ * gezeigt) „falsch“.
+ * Beispiel: „Ambrose fragen“ getippt und dann den Lösungszug gefunden → „mitHilfe“.
+ */
+export function antwortergebnis(geloest: boolean, mitHilfe: boolean): Antwortergebnis {
+  if (!geloest) return "falsch";
+  return mitHilfe ? "mitHilfe" : "richtig";
 }
 
 /** Punkte gibt es in halben Schritten (mit Hilfe 0,5). */
@@ -95,9 +164,10 @@ const RUNDUNGSSPIEL = 1e-9;
  * Wie viele Punkte zum Bestehen nötig sind (R31), aufgerundet auf halbe Punkte, damit die
  * Ergebniskarte eine Zahl statt „70 Prozent“ nennen kann (Spieltest „einstieg“, 15.11.2026).
  * Beispiel: 3 Aufgaben → 2,1 nötig → 2,5 (zwei richtig und eine mit Hilfe); 10 Aufgaben → 7.
+ * Im Notausgang (ab dem vierten Versuch, ohne Angabe der erste): 3 Aufgaben → 1,5; 10 → 5.
  */
-export function noetigePunkte(moeglich: number): number {
-  const halbe = Math.ceil(moeglich * BESTEHENSGRENZE * HALBE_JE_PUNKT - RUNDUNGSSPIEL);
+export function noetigePunkte(moeglich: number, versuch = 1): number {
+  const halbe = Math.ceil(moeglich * bestehensgrenze(versuch) * HALBE_JE_PUNKT - RUNDUNGSSPIEL);
   return halbe / HALBE_JE_PUNKT;
 }
 
@@ -113,7 +183,7 @@ export function mitRundenergebnis(
   ergebnis: Aufgabenergebnis,
 ): readonly Rundenstand[] {
   const alt = runden.find((r) => r.kennung === auftrag.runde);
-  const w = wertung(ergebnis);
+  const w = wertung(ergebnis, wertungsversuch(auftrag));
   const neu: Rundenstand = {
     kennung: auftrag.runde,
     bestanden: (alt?.bestanden ?? false) || w.bestanden,

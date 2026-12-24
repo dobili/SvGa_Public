@@ -366,6 +366,8 @@
   "aufgaben.bestanden": "Puzzles passed: {punkte} of {moeglich} points.",
   "aufgaben.nichtBestanden": "{punkte} of {moeglich} points. You need {noetig} to pass. A hint counts as half a point.",
   "aufgaben.nochEinmal": "Another round, easier",
+  "aufgaben.nochEinmalGleich": "Another round",
+  "aufgaben.notausgang": "In the next round, half the points are enough. Feel free to get help on every puzzle: a puzzle you solve with help still counts as half a point.",
   "aufgaben.buchraetsel": "{richtig} of {moeglich} puzzles solved on the first try. {muenzen} coins.",
   "aufgaben.buchraetselKeine": "No puzzle ready right now. Come back another time.",
   "aufgaben.reiheBestanden": "You've finished {club}'s puzzle series. The club match is waiting.",

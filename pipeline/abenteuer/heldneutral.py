@@ -42,18 +42,11 @@ BEZEICHNUNG = re.compile(
 # wie er). „Kumpel“ ist umgangssprachlich für jedes Geschlecht gebräuchlich („sie ist ein Kumpel“).
 SPRECHER_ANREDE = {("bigJoe", "Kumpel"), ("kerrigan", "Kumpel")}
 
-BULLIES_OFFEN = (
-    "Dante sagt „Bruder“ zu {held}: Lektorat 24.12.2026, Paket 2, LR38; die Datei stellt S3 um (Erzählung "
-    "und Rede getrennt), danach entfällt der Eintrag"
-)
-
 # (Datei, Anfang des Textes): Grund, warum die Stelle nicht den Helden meint oder neutral bleibt.
 GEPRUEFT: dict[tuple[str, str], str] = {
     ("maple-falls-dachboden.ink", "Auf ihrer Veranda verliert Mrs. Calloway"): (
         "Epilog: „den Neuen“ sind neue Schüler von Carla (Mehrzahl), nicht der Held"
     ),
-    ("bullies.ink", "else: {~Premoves, Bruder."): BULLIES_OFFEN,
-    ("bullies.ink", "Dante lacht, ohne vom Handy aufzusehen."): BULLIES_OFFEN,
 }
 
 

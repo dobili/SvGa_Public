@@ -8,7 +8,7 @@
  * Oberwelt über die Rückrufe.
  * Abhängigkeiten: texte/texte.ts, schnittstelle/partie.ts, regeln/rueckweg.ts.
  */
-import { noetigePunkte, punktetext } from "../regeln/aufgaben";
+import { naechsteRunde, noetigePunkte, punktetext, wertungsversuch } from "../regeln/aufgaben";
 import { MUENZEN_JE_BUCHRAETSEL } from "../regeln/buchraetsel";
 import type { Rundenrueckweg } from "../regeln/rueckweg";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
@@ -109,6 +109,7 @@ export function Rundenergebniskarte(props: {
     return <Tagesraetselkarte ergebnis={e.tagesraetsel} beiWeiter={props.beiWeiter} />;
   // Buchrätsel (Auftrag F): kein Bestehen und keine leichtere Runde, nur gelöst und Münzen.
   const buch = e.auftrag.buchraetsel === true;
+  const naechste = naechsteRunde(e.auftrag);
   return (
     <section className="abenteuer-ergebnis" role="status" data-testid="abenteuer-rundenergebnis">
       <p>
@@ -122,12 +123,16 @@ export function Rundenergebniskarte(props: {
             : tSpiel(e.bestanden ? "aufgaben.bestanden" : "aufgaben.nichtBestanden", {
                 punkte: punktetext(e.punkte),
                 moeglich: e.moeglich,
-                noetig: punktetext(noetigePunkte(e.moeglich)),
+                // R31, Notausgang: ab dem vierten Versuch die Hälfte der Punkte.
+                noetig: punktetext(noetigePunkte(e.moeglich, wertungsversuch(e.auftrag))),
               })}
         </strong>
       </p>
       {e.reiheGeschafft && <p>{tSpiel("aufgaben.reiheBestanden", { club: props.club })}</p>}
       {/* Proben (`einmal`, Ambrose auf dem Dachboden) gibt es nur einmal. */}
+      {!e.bestanden && !buch && !e.auftrag.einmal && naechste === "notausgang" && (
+        <p data-testid="abenteuer-runde-notausgang">{tSpiel("aufgaben.notausgang")}</p>
+      )}
       {!e.bestanden && !buch && !e.auftrag.einmal && (
         <button
           type="button"
@@ -135,7 +140,7 @@ export function Rundenergebniskarte(props: {
           onClick={() => props.beiNochmal(e.auftrag.runde)}
           data-testid="abenteuer-runde-nochmal"
         >
-          {tSpiel("aufgaben.nochEinmal")}
+          {tSpiel(naechste === "leichter" ? "aufgaben.nochEinmal" : "aufgaben.nochEinmalGleich")}
         </button>
       )}
       <button

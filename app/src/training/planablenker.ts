@@ -103,7 +103,10 @@ function satzanfang(text: string): string {
 export function mitEigenenFiguren(text: string, p: Stellungsprofil, farbe: Color): string {
   let ergebnis = text;
   for (const a of aktivitaeten(p.sichereFelder(farbe))) {
-    ergebnis = ergebnis.split(figurenname(a.stand)).join(mitBesitz(a.stand));
+    const name = figurenname(a.stand);
+    // Auf Englisch steht der Name nur am Satzanfang groß (i18n/sprache.ts, figurAmSatzanfang).
+    if (ergebnis.startsWith(satzanfang(name))) ergebnis = name + ergebnis.slice(name.length);
+    ergebnis = ergebnis.split(name).join(mitBesitz(a.stand));
   }
   return satzanfang(ergebnis);
 }

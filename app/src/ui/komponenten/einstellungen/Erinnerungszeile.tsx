@@ -20,7 +20,7 @@ import { APP_ADRESSE } from "../teilen/teilbild";
 import { Einstellungszeile } from "./Einstellungszeile";
 
 const VORGABE_UHRZEIT = "18:00";
-const DATEINAME = "schach-erinnerung.ics";
+
 const KALENDERTYP = "text/calendar";
 
 /** Die Zeile mit Uhrzeit, Tagen und Knopf „In den Kalender“. */
@@ -39,7 +39,7 @@ export function Erinnerungszeile() {
     };
     const datei = erinnerungsdatei(angabe, new Date());
     if (datei === null) return;
-    bieteDateiAn(datei, DATEINAME, KALENDERTYP);
+    bieteDateiAn(datei, t("erinnerung.datei"), KALENDERTYP);
     setzeAngelegt(true);
   };
   return (

@@ -71,15 +71,18 @@ const IMPRESSUM_EN: readonly (readonly [string, string])[] = [
 ];
 
 const DATENSCHUTZ_EN: readonly (readonly [string, string])[] = [
-  ["<title>Privacy – Chess from the Ground Up</title>", `<title>Privacy – ${SPIELNAME}</title>`],
+  [
+    "<title>Privacy Policy – Chess from the Ground Up</title>",
+    `<title>Privacy Policy – ${SPIELNAME}</title>`,
+  ],
   ["the chess engine and all book data are", "the chess engine and all game data are"],
   [
     "such as Lichess, GitHub (source code of the app) or retailers of the book.",
     "such as Lichess or GitHub (source code of the app).",
   ],
   [
-    "With “Report a bug” in the settings and “Report an error in the book” at a figure, you can send us a bug, a wish or an error in the book.",
-    "With “Report a bug” under “Data and legal” you can send us a bug or a wish.",
+    "With “Report a bug” in the settings and “Report an error in the book” at a figure, you can send us a bug report, a suggestion or an error in the book.",
+    "With “Report a bug” under “Data and legal” you can send us a bug report or a suggestion.",
   ],
   [
     "screen size, language) as well as the number of the figure and the position on the board.",

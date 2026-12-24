@@ -6,7 +6,7 @@
  * Abhängigkeiten: i18n, schach/stellung.ts, schach/notation.ts.
  */
 import type { Color, Role } from "chessops/types";
-import { sprache, t } from "../i18n/sprache";
+import { figurwort, sprache, t } from "../i18n/sprache";
 import type { Figurenstand } from "../schach/angriffskarte";
 import type { Schlagzug } from "../schach/drohungen";
 import { sanInSprache } from "../schach/notation";
@@ -14,7 +14,7 @@ import { farbkuerzel, feldname, FIGURENWERT, ROLLENBUCHSTABE } from "../schach/s
 
 /** „Springer f6“: Figurenname und Feld (Beispiel: Abb. 4.13, die gefesselte Figur). */
 export function figurenname(stand: Figurenstand): string {
-  return `${t(`figur.${ROLLENBUCHSTABE[stand.figur.role]}`)} ${feldname(stand.feld)}`;
+  return `${figurwort(ROLLENBUCHSTABE[stand.figur.role])} ${feldname(stand.feld)}`;
 }
 
 /** „Weiß“ oder „Schwarz“. */

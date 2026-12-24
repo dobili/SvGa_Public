@@ -227,7 +227,10 @@ export function Motivmarken({ aufgabe }: { aufgabe: Zaehlaufgabe }) {
           text={t("wenigertext.werkzeug.zaehlen.gefesselt", {
             figuren: gefesselt.map((f) => kurzname(stellung, f)).join(", "),
           })}
-          satz={t("zaehltrainer.fesselung", { figuren: gefesselt.map(lang).join(", ") })}
+          satz={t(
+            gefesselt.length > 1 ? "zaehltrainer.fesselungMehrere" : "zaehltrainer.fesselung",
+            { figuren: gefesselt.map(lang).join(", ") },
+          )}
         />
       )}
       {aufgabe.motive.includes("batterie") && (

@@ -15,7 +15,7 @@
  * engine/stil.ts, engine/stile.ts, schach/phase.ts, i18n.
  */
 import { buchtiefeVon } from "./praxisbuch";
-import type { Textschluessel } from "../i18n/sprache";
+import { t, type Textschluessel } from "../i18n/sprache";
 import type { BlinderFleck } from "./blindeFlecken";
 import type { Fehlerart } from "./fehlerart";
 import type { Phase } from "../schach/phase";
@@ -29,6 +29,7 @@ export type Gewichte = Readonly<Partial<Record<Fehlerart | BlinderFleck, number>
 
 export interface Gegner {
   readonly kennung: string;
+  /** Anzeigename in der Sprache der App (botname): „Oma Erna“, englisch „Grandma Erna“. */
   readonly name: string;
   readonly beschreibung: Textschluessel;
   /**
@@ -184,6 +185,31 @@ const STREUUNG = 2;
 /** Höchster Anteil an Zufallszügen (darüber spielt der Bot gar nicht mehr Schach). */
 const ZUFALL_HOECHSTENS = 0.9;
 
+/** Anreden vor dem Namen eines Bots mit ihrem Text je Sprache („Oma {name}“, „Grandma {name}“). */
+const ANREDEN: Readonly<Record<string, Textschluessel>> = {
+  Oma: "botname.oma",
+  Opa: "botname.opa",
+  Onkel: "botname.onkel",
+  Tante: "botname.tante",
+  Frau: "botname.frau",
+  Herr: "botname.herr",
+  Trainer: "botname.trainer",
+  Doktor: "botname.doktor",
+};
+
+/**
+ * Der Name eines Bots in der Sprache der App.
+ *
+ * Warum: Die englische Beschreibung sagt „Grandma Erna“, auf der Karte stand „Oma Erna“.
+ * Eingabe: der deutsche Name aus der Liste. Beispiel: „Herr Wolff“ → englisch „Mr. Wolff“.
+ * Sonderfall: Namen ohne Anrede („Kiki“) bleiben, wie sie sind.
+ */
+export function botname(name: string): string {
+  const [anrede = "", ...rest] = name.split(" ");
+  const schluessel = ANREDEN[anrede];
+  return schluessel && rest.length > 0 ? t(schluessel, { name: rest.join(" ") }) : name;
+}
+
 /**
  * Baut einen Bot und prüft Streuung und Stil. Der letzte Wert ist ein Faktor auf
  * die Fehlerhäufigkeit seiner Persönlichkeit: Die stärksten Bots machen die Fehler der Menschen
@@ -213,7 +239,9 @@ export function bot(
   const c: Charakter = CHARAKTERE[charakter];
   return {
     kennung,
-    name,
+    get name() {
+      return botname(name);
+    },
     beschreibung: `gegner.${kennung}` as Textschluessel,
     portraet,
     stufenJePhase: { eroeffnung, mittelspiel, endspiel },
@@ -249,8 +277,9 @@ export function spassbot(
   if (zufallszuege <= 0 || zufallszuege > ZUFALL_HOECHSTENS) {
     throw new Error(`Spaß-Bot ${kennung}: Zufallsanteil ${zufallszuege}`);
   }
-  return {
-    ...bot(kennung, name, portraet, [stufe, stufe, stufe], charakter, stil, stilname),
-    zufallszuege,
-  };
+  // Object.assign statt „...“: Nur so bleibt der Name ein Abruf in der Sprache der App.
+  return Object.assign(
+    bot(kennung, name, portraet, [stufe, stufe, stufe], charakter, stil, stilname),
+    { zufallszuege },
+  );
 }

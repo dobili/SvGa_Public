@@ -31,7 +31,7 @@
   Content-Type: application/json
 /engine/*
   Cache-Control: public, max-age=604800
-# Zusatzpaket des Schach-Abenteuers: versioniert über paket.json, deshalb eine Woche zwischenspeicherbar.
+# Zusatzpaket des Schach-Abenteuers: versioniert über paketverzeichnis.json, deshalb eine Woche zwischenspeicherbar.
 /abenteuer/*
   Cache-Control: public, max-age=604800
 /assets/*

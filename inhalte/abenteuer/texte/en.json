@@ -1697,6 +1697,7 @@
   "vorfuehrung.schaefermatt.6": "Black attacks the queen and misses what's hanging on f7.",
   "vorfuehrung.schaefermatt.7": "Queen takes on f7, defended by the bishop. Mate! Ask “What's hanging?” first and you won't fall for it.",
   "statist.capitalArena.aussen.schachlehrer": "Anderssen versus Dufresne, Berlin 1852. The Evergreen Game is called that because it never gets old.",
+  "fehler.paket.appZuAlt": "The game package belongs to a newer version of the app ({version}). Please update the app first.",
   "fehler.paket.verzeichnis": "The game package directory can't be reached ({status}).",
   "fehler.paket.laden": "The game file {pfad} couldn't be loaded ({status}).",
   "fehler.paket.stillstand": "The game file {pfad} didn't arrive: the server isn't responding.",

@@ -6377,6 +6377,7 @@
   "abenteuer.tonprotokoll.leer": "Nothing recorded yet.",
   "abenteuer.tonprotokoll.kopieren": "Copy sound log",
   "abenteuer.neuerStand": "There is a new version of the game. It is being downloaded now; your progress is kept.",
+  "abenteuer.appZuAlt": "This game belongs to a newer version of the app. Update the app first, then you can download it; your progress is kept.",
   "app.nachladen": "Loading …",
   "extrasneu.spiel": "Some extras are earned in the chess adventure Chessfare, among them portraits of its characters for your profile.",
   "druck.titel": "Print",

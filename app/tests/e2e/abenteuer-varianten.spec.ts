@@ -96,7 +96,7 @@ const FAELLE: readonly Fall[] = [
 for (const fall of FAELLE) {
   test(`${fall.variante}: eine Partie bis zum Ende und der Satz danach`, async ({ page }) => {
     test.slow();
-    await page.route("**/abenteuer/paket.json", async (r) => {
+    await page.route("**/abenteuer/paketverzeichnis.json", async (r) => {
       const antwort = await r.fetch();
       const verzeichnis = (await antwort.json()) as { dateien: { pfad: string }[] };
       verzeichnis.dateien = verzeichnis.dateien.filter((d) => d.pfad !== "daten/begegnungen.json");

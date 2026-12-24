@@ -97,7 +97,7 @@ const GLEICHZEITIG_HTTP2 = 16;
 
 /**
  * Das Protokoll, mit dem eine schon geladene Adresse kam (Resource Timing), sonst leer.
- * Beispiel: die Adresse von paket.json nach dem Abruf → „h2“ auf der Live-Seite.
+ * Beispiel: die Adresse von paketverzeichnis.json nach dem Abruf → „h2“ auf der Live-Seite.
  */
 export function protokollVon(adresse: string): string {
   if (typeof performance === "undefined") return "";

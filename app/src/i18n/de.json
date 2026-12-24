@@ -6377,6 +6377,7 @@
   "abenteuer.tonprotokoll.leer": "Noch nichts aufgezeichnet.",
   "abenteuer.tonprotokoll.kopieren": "Tonprotokoll kopieren",
   "abenteuer.neuerStand": "Es gibt eine neue Version des Spiels. Sie wird jetzt geladen; dein Spielstand bleibt erhalten.",
+  "abenteuer.appZuAlt": "Dieses Spiel gehört zu einer neueren Version der App. Aktualisiere zuerst die App, dann kannst du es laden; dein Spielstand bleibt erhalten.",
   "app.nachladen": "Wird geladen …",
   "extrasneu.spiel": "Manche Extras verdienst du im Schach-Abenteuer Chessfare, darunter Porträts seiner Figuren für dein Profil.",
   "druck.titel": "Drucken",

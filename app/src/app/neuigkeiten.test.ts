@@ -11,10 +11,10 @@ import {
   NEUIGKEITEN,
   saetzeFuer,
   schonBenutzt,
-  vergleicheVersionen,
   type Neuigkeitenversion,
 } from "./neuigkeiten";
 import { APP_VERSION } from "./version";
+import { vergleicheVersionen } from "./versionsvergleich";
 
 /** So viele Sätze je Sprache höchstens (Wunsch des Autors, 23.12.2026). */
 const HOECHSTENS = 8;

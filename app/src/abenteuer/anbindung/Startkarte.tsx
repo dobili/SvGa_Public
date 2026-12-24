@@ -13,6 +13,7 @@
 import { t } from "../../i18n/sprache";
 import type { Paketzustand } from "../schnittstelle/paket";
 import type { Heldfigur } from "../schnittstelle/spielstand";
+import { Appupdate } from "./Appupdate";
 import { groessentext, mbText } from "./groesse";
 import { Heldwahl } from "./Heldwahl";
 import { Schriftzug } from "./Schriftzug";
@@ -87,7 +88,7 @@ export function Startkarte({
       {/* Kurze Sätze und die Größe vor dem Laden (Spieltest „einstieg“, R9). */}
       {zustand.art === "fehlt" && (
         <p>
-          {groessentext(zustand)} {t("abenteuer.speichertSelbst")}
+          {groessentext(zustand)} {!zustand.appZuAlt && t("abenteuer.speichertSelbst")}
         </p>
       )}
       {zustand.art === "fehler" && (
@@ -109,6 +110,8 @@ export function Startkarte({
       )}
       {!geprueft ? (
         <p className="lade">{t("abenteuer.pruefe")}</p>
+      ) : zustand.art === "fehlt" && zustand.appZuAlt ? (
+        <Appupdate />
       ) : zustand.art === "vorhanden" || zustand.art === "veraltet" ? (
         <button
           type="button"

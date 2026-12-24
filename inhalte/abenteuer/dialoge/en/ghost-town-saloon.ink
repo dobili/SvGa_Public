@@ -123,13 +123,13 @@ There. There. #sprecher:ambrose #stimmung:friedlich
 There it is. #sprecher:ambrose #stimmung:friedlich
 ~ fernpartieAufgebaut = true
 This game belongs to you two. No cards. #sprecher:ambrose #stimmung:laechelt
-Not a word from me. The next moves are yours. #sprecher:ambrose #stimmung:laechelt
+Not a word from me. The first moves play themselves. After that the game is yours. #sprecher:ambrose #stimmung:laechelt
 + [“I'll play for you.”]
 - No. You play for yourself, with my pieces. #sprecher:ambrose #stimmung:nachdenklich
 That's a difference, and it matters to me. #sprecher:ambrose #stimmung:nachdenklich
 A rook against two knights. You stand better. #sprecher:erzaehler #musik:aus
 But two knights are like two dogs that never take their eyes off a sheep. #sprecher:erzaehler
-+ [Make the first move]
++ [Begin]
     ~ beginnePartie("ghostTown.fernpartie")
     -> END
 + [“In a moment.”]
@@ -139,7 +139,7 @@ But two knights are like two dogs that never take their eyes off a sheep. #sprec
 === fernpartie_bereit ===
 The position is still set up under the hole in the roof. {rivale}'s pawn stands on b5. #sprecher:erzaehler
 This game belongs to you two. Not a word from me. #sprecher:ambrose #stimmung:laechelt
-+ [Make the first move]
++ [Begin]
     ~ beginnePartie("ghostTown.fernpartie")
     -> END
 + [“In a moment.”]

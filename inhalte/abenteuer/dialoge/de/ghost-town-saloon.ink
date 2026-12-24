@@ -123,13 +123,13 @@ So. So. #sprecher:ambrose #stimmung:friedlich
 Da ist er. #sprecher:ambrose #stimmung:friedlich
 ~ fernpartieAufgebaut = true
 Diese Partie gehört euch. Keine Karten. #sprecher:ambrose #stimmung:laechelt
-Kein Wort von mir. Die nächsten Züge sind deine. #sprecher:ambrose #stimmung:laechelt
+Kein Wort von mir. Die ersten Züge liegen auf der Hand. Danach gehört sie dir. #sprecher:ambrose #stimmung:laechelt
 + [„Ich spiele für dich.“]
 - Nein. Du spielst für dich, mit meinen Figuren. #sprecher:ambrose #stimmung:nachdenklich
 Das ist ein Unterschied, und er ist mir wichtig. #sprecher:ambrose #stimmung:nachdenklich
 Ein Turm gegen zwei Springer. Du stehst besser. #sprecher:erzaehler #musik:aus
 Aber zwei Springer sind wie zwei Hunde, die ein Schaf nicht aus den Augen lassen. #sprecher:erzaehler
-+ [Den ersten Zug machen]
++ [Anfangen]
     ~ beginnePartie("ghostTown.fernpartie")
     -> END
 + [„Gleich.“]
@@ -139,7 +139,7 @@ Aber zwei Springer sind wie zwei Hunde, die ein Schaf nicht aus den Augen lassen
 === fernpartie_bereit ===
 Die Stellung steht noch unter dem Loch im Dach. {rivale}s Bauer steht auf b5. #sprecher:erzaehler
 Diese Partie gehört euch. Kein Wort von mir. #sprecher:ambrose #stimmung:laechelt
-+ [Den ersten Zug machen]
++ [Anfangen]
     ~ beginnePartie("ghostTown.fernpartie")
     -> END
 + [„Gleich.“]

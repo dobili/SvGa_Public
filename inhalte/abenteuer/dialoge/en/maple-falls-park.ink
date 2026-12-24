@@ -276,7 +276,7 @@ A draw! That doesn't count – another one? #sprecher:skaterJo #stimmung:laechel
 === jo_koenigsrennen_regel ===
 ~ varianteKoenigsrennenGelernt = true
 Racing Kings. All the pieces start at the bottom on the first two ranks, the kings on the outside edges. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
-Whoever gets their king to the last rank first wins. Giving check isn't allowed. #sprecher:skaterJo #stimmung:laechelt
+Whoever gets their king to the last rank first wins. If White gets there first, Black has one more move, and if he makes it too, it's a draw. Giving check isn't allowed. #sprecher:skaterJo #stimmung:laechelt
 ->->
 
 === jo_koenigsrennen_erstmals ===

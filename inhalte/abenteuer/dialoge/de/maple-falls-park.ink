@@ -280,7 +280,7 @@ Unentschieden! Das zählt nicht – noch eine? #sprecher:skaterJo #stimmung:laec
 === jo_koenigsrennen_regel ===
 ~ varianteKoenigsrennenGelernt = true
 Königsrennen. Alle Figuren stehen unten auf den ersten zwei Reihen, die Könige ganz außen. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
-Wer seinen König zuerst auf die letzte Reihe bringt, gewinnt. Schach geben ist verboten. #sprecher:skaterJo #stimmung:laechelt
+Wer seinen König zuerst auf die letzte Reihe bringt, gewinnt. Ist Weiß zuerst da, darf Schwarz noch einen Zug, und kommt er auch an, ist es remis. Schach geben ist verboten. #sprecher:skaterJo #stimmung:laechelt
 ->->
 
 === jo_koenigsrennen_erstmals ===

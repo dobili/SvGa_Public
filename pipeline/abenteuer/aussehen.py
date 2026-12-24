@@ -6,8 +6,8 @@ verglich beides.
 
 Vorgehen: Jeder Satz einer Erzählzeile in Ink (de und en, seit 24.12.2026), der ein Wort für Kleidung,
 Haare, Kopfbedeckung oder ein getragenes Ding nennt (MERKMALE), gehört zu einer Person: zu der,
-deren Name im Satz steht, sonst zu der, deren Dialog der Knoten ist (orte.json). Das Merkmal muss bei dieser Person in
-``inhalte/abenteuer/aussehen.json`` stehen, unter ``passt`` (das Bild zeigt es) oder ``traegt`` (ein Ding,
+deren Name im Satz steht, sonst zu der, deren Dialog der Knoten ist (orte.json). Das Merkmal muss bei
+dieser Person in ``inhalte/abenteuer/aussehen.json`` stehen, unter ``passt`` (das Bild zeigt es) oder ``traegt`` (ein Ding,
 das im Bild fehlen darf, etwa Junos Rucksack). Dort trägt nur ein, wer Porträt UND Spielfigur angesehen
 hat; ``beschreibung`` sagt, was sie zeigen, und dient als Vorlage für neue Texte. Sachen des Helden („dein
 Rucksack“) und wörtliche Rede zählen nicht. Dazu kommen alle Texte aus texte/de.json und

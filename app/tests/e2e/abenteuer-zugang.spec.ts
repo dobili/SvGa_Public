@@ -197,6 +197,14 @@ for (const farbschema of FARBSCHEMATA) {
       await page.reload();
       await page.goto("/app/#abenteuer");
       await expect(page.getByTestId("abenteuer-start")).toBeVisible();
+      // Die Zeile „wird geprüft“ steht nur kurz da; je nach Last maß axe sie mit oder nicht. Hier
+      // immer: Sie muss hell und dunkel lesbar sein (Kontrastfehler, 24.12.2026).
+      await page.getByTestId("abenteuer-start").evaluate((karte) => {
+        const zeile = document.createElement("p");
+        zeile.className = "lade";
+        zeile.textContent = "Ladezeile";
+        karte.append(zeile);
+      });
       expect(await schwereVerstoesse(page)).toEqual([]);
       await ladeAbenteuerpaket(page);
       await expect(page.getByTestId("abenteuer-welt")).toBeVisible({ timeout: 30000 });

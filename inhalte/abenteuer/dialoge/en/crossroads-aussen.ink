@@ -116,7 +116,7 @@ You. Again. #sprecher:mira #stimmung:ernst
 Now. #sprecher:mira #stimmung:ernst
 * [“After we eat.”]
 - {atmeGesagt:I practiced. Breathing. It's boring. But it helps.|I practiced. Every day in the canyon. I got faster.} #sprecher:mira #stimmung:laechelt
-She moves on four boards in a row without looking. #sprecher:erzaehler #musik:crossroads
+She moves on all three boards in a row without looking. #sprecher:erzaehler #musik:crossroads
 -> END
 
 // ---------------------------------------------------------------- Big Joe

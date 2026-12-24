@@ -228,7 +228,7 @@ Was willst du? #sprecher:ward #stimmung:nachdenklich
 Heute nicht mehr. Schlaf dich aus. Um eine Nadel spielt man nicht müde. #sprecher:ward #stimmung:neutral
 Am Morgen kommt Mama den Pfad herauf. Zum ersten Mal ist sie hier oben. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen
 {rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held;victorHuette>10,4
-Sie und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
+Mama und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
 Du warst die Beste in dem Jahr. Ich hätte es dir sagen sollen. #sprecher:ward #stimmung:nachdenklich #pause:2 #gehe:mutterHuette>6,7
@@ -258,8 +258,8 @@ Noch einmal, wenn du es weißt. Nicht vorher. #sprecher:ward #stimmung:nachdenkl
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    Er hat recht. Such die Stelle. #sprecher:ambrose #stimmung:nachdenklich
-    Sie liegt meistens früher, als man denkt. #sprecher:ambrose #stimmung:nachdenklich
+    Sie hat recht. Such die Stelle. #sprecher:ambrose #stimmung:nachdenklich
+    Der Fehler liegt meistens früher, als man denkt. #sprecher:ambrose #stimmung:nachdenklich
 }
 + [„Ich weiß es.“]
     ~ wardMuede = false
@@ -417,7 +417,7 @@ Ward hat das Heft vor Jahren im Antiquariat in Desert Springs gekauft. Der Zette
 // Lektorat 19.11.2026: Wer das Heft erst später spielt („Ein andermal.“), kennt b5 schon, und das
 // Drachenfest ist vorbei.
 - victorSeiteGegeben:
-    Die vier Züge vor b5. Meine Partie gegen Hale. #sprecher:ambrose #stimmung:nachdenklich #pause
+    Mein Angriff, kurz vor b5. Das ist meine Partie gegen Hale. #sprecher:ambrose #stimmung:nachdenklich #pause
 - else:
     Das ist meine Partie gegen Hale. #sprecher:ambrose #stimmung:ueberrascht #pause
 }

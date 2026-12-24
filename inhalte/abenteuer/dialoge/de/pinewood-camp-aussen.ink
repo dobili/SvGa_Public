@@ -1,3 +1,4 @@
+VAR fernpartieGespielt = false
 // Ort: Pinewood Camp am See im Red-Giants-Nationalpark (Akt 4): Hütten, Lagerfeuerplatz, Kanus,
 // Kiosk (Story-Bibel 27.3, Weltbeschreibung 5.12, O3).
 //
@@ -115,7 +116,7 @@ Es ist sehr gut. Ich wollte es dir nur sagen. #sprecher:ambrose #stimmung:friedl
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
 Vor dir steht ein junger Mann mit einer Gitarre auf dem Rücken und einer Pfeife um den Hals. #sprecher:erzaehler
-{lebendschachBelohnt:Da bist du ja! Unser Feldherr aus dem Wald.|Ezra, ich bin hier der Betreuer. Du bist das Schachkind, von dem alle reden?} Heute Abend ist {lagerfeuerGesehen:wieder }Lagerfeuer. #sprecher:ezra #stimmung:froh
+{lebendschachBelohnt:Da bist du ja! Unser König aus dem Wald.|Ezra, ich bin hier der Betreuer. Du bist das Schachkind, von dem alle reden?} Heute Abend ist {lagerfeuerGesehen:wieder }Lagerfeuer. #sprecher:ezra #stimmung:froh
 -> ezra_regeln
 
 === ezra_regeln ===
@@ -158,7 +159,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 -> END
 
 === ezra_alltag ===
-{~Kanus nur mit Weste! Auch du, {held}!|Am Kiosk gibt's Limo und Marshmallows. {tageszeit == "nacht":Die Marshmallows sind schon alle.|Die Marshmallows sind für heute Abend.}|Lou hat gestern im Räuberschach die Dame im ersten Zug verschenkt, absichtlich. Genial.} #sprecher:ezra #stimmung:laechelt
+{~Kanus nur mit Weste! Auch du, {held}!|Am Kiosk gibt's Limo und Marshmallows. {tageszeit == "nacht":Die Marshmallows sind schon alle.|Die Marshmallows sind für heute Abend.}|Lou hat gestern im Räuberschach die Dame schon im zweiten Zug verschenkt, absichtlich. Genial.} #sprecher:ezra #stimmung:laechelt
 + {lagerfeuerGesehen} [„Spielen wir Tandem?“]
     -> tandem_angebot
 + [„Eine Runde Räuberschach?“]
@@ -174,7 +175,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 // Anwesenheit (28.11.2026): Sam ist mit im Camp und steht am Feuer (pinewoodCamp.sam).
 === sam ===
 {lagerfeuerGesehen:
-    {~Die Chefin ist zurück. Merk dir das.|Tandem? Ich nehm das Brett neben dir.|{abschiedGesehen:Neun Kerben. Jetzt fehlt keine mehr.|Acht Kerben. Eine fehlt noch.}} #sprecher:sam #stimmung:froh
+    {~Die Chefin ist zurück. Merk dir das.|Tandem? Ich nehm das Brett neben dir.|{abschiedGesehen:Zehn Kerben. Jetzt fehlt keine mehr.|Neun Kerben. Eine fehlt noch.}} #sprecher:sam #stimmung:froh
 - else:
     Heute Abend ist Lagerfeuer. Bring Hunger mit. #sprecher:sam #stimmung:froh
 }
@@ -301,7 +302,7 @@ Das war immer alles. #sprecher:ambrose #stimmung:friedlich #pause:2
 Über euch fällt ein Stern. Mae schreit auf. #sprecher:erzaehler #klang:sternschnuppe #szenenbild:brueckeLagerfeuerSterne
 Du wünschst dir etwas und weißt, dass es nicht in Erfüllung geht. Das ist in Ordnung. #sprecher:erzaehler
 // Hauptweg (11.12.2026): Juno hat Mae den Plan geschrieben; Mae kennt die Staubstraße hinter dem Camp.
-Morgen wollt ihr nach Ghost Town, hat Juno geschrieben. Hinter dem Camp führt die Staubstraße hin, zwanzig Meilen. #sprecher:mae #stimmung:nachdenklich
+{fernpartieGespielt:Juno hat geschrieben, ihr wart schon in Ghost Town. Gut, dass ihr für das Feuer zurückgekommen seid.|Morgen wollt ihr nach Ghost Town, hat Juno geschrieben. Hinter dem Camp führt die Staubstraße hin, zwanzig Meilen.} #sprecher:mae #stimmung:nachdenklich
 -> END
 
 === lagerfeuer_alltag ===

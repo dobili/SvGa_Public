@@ -313,7 +313,7 @@ Zwei Fahnen vor der Freitreppe, darauf ein König und die Jahreszahl der ersten 
 // einem Bild auf dem Deckel, die einzige bewusste Referenz aufs Buch; der Text nennt keinen Titel.
 Der Mann mit dem gelben Rucksack hält ein frisch gebundenes Buch in den Händen. Auf dem Deckel ein Bild, bunt und neu, ganz anders als die alten Blätter darin. #sprecher:erzaehler #szenenbild:sammlungWanderer
 // Plausibilität Nebenquests (11.12.2026): Er verschenkt nicht seine Sammlung, sondern das zweite Exemplar.
-Ich hab sie zweimal binden lassen, beim Buchbinder hier in der Stadt. Eins für mich, eins für den, der sie gefunden hat. #sprecher:wanderer #stimmung:laechelt
+Ich hab sie zweimal binden lassen, beim Buchbinder hier in der Stadt. Eins für mich, eins für dich. Du hast sie gefunden. #sprecher:wanderer #stimmung:laechelt
 Graues Leinen wollte ich nicht. Die Blätter waren lange genug unterwegs, die sollen jetzt etwas Schönes anhaben. #sprecher:wanderer #stimmung:laechelt
 Für dich. Dreizehn Blätter haben gefehlt, und jedes hast du einmal in der Hand gehabt. #sprecher:wanderer #stimmung:laechelt
 ~ gibFund("buchVonGrundAuf")

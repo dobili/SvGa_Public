@@ -222,7 +222,7 @@ The sun touches the edge of the world. #sprecher:erzaehler #licht:nacht #uhr:20
 = erzaehlung_1866
 He had said yes. To the rematch. #sprecher:ambrose #stimmung:nachdenklich #erinnerung
 By letter, because he was building bridges in the North and I was sitting in the South. #sprecher:ambrose #stimmung:nachdenklich
-One move, one letter. For years. #sprecher:ambrose #stimmung:laechelt
+One move, one letter. Week after week. #sprecher:ambrose #stimmung:laechelt
 It was the best game of my life. #sprecher:ambrose #stimmung:laechelt
 I played like him, conscientiously. And he played a little like me. #sprecher:ambrose #stimmung:alt
 He risked things he would never have risked in our match back then. #sprecher:ambrose #stimmung:alt
@@ -266,8 +266,8 @@ Tomorrow to the garage by the motel, Mira said. If you're good, you'll play. #sp
 In the violin case lies a card you haven't touched since Port Delacroix. #sprecher:erzaehler
 {nietenCanyonGefunden:
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 11, 12): Der Held steigt nicht ab, und die Brücke liegt nicht unter dem Bogen.
-    As you set off, in the last gray light, you both see the bridge farther down. J. #sprecher:erzaehler #schwenk:dd6Bruecke1879
-    H. on every rivet, and on the pier the plate: 1879. #sprecher:erzaehler
+    As you set off, in the last gray light, you both see the bridge farther down. #sprecher:erzaehler #schwenk:dd6Bruecke1879
+    J. H. on every rivet, and on the pier the plate: 1879. #sprecher:erzaehler
     -> fund_nieten.nieten_ambrose
 }
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 11): Der Held steigt nicht ab.

@@ -313,7 +313,7 @@ That's the hardest thing in a tournament. Remembering, when everyone is loud. #s
 === vorrunde_geschafft ===
 ~ vorrundeGeschafft = true
 // Ortstreue der Tätigkeit (13.12.2026): Die Turnierleiterin steht 8 Felder von der Tafel; sie zeigt hin.
-{angesprochen:The tournament director comes over to you and points to the big board. Your name is up there, right at the top.|The tournament director points to the big board. Your name is up there, right at the top.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
+{angesprochen:The tournament director comes over to you and points to the big board. Your name is up there, among the last four.|The tournament director points to the big board. Your name is up there, among the last four.} #sprecher:erzaehler #schwenk:ca27TurniertafelGross
 {punktetext()} out of 4 points. You're in the semifinal. Congratulations. #sprecher:turnierleiterin #stimmung:laechelt #schwenk:held
 Your legs are made of cotton wool. #sprecher:erzaehler
 At the other tables the clocks stop. The players shake hands and walk out. #sprecher:erzaehler #gehe:spielerA>halleAusgang;spielerB>halleAusgang;spielerC>halleAusgang;spielerD>halleAusgang;spielerE>halleAusgang;spielerF>halleAusgang
@@ -436,7 +436,7 @@ Kade Sterling shakes your hand without looking at you. He isn't unfriendly. #spr
 He just isn't there. #sprecher:erzaehler #stelle:held>15,19>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 45): Kein Funkprüfer auf der Karte; die Turnierleiterin hat das Prüfgerät (runde3_vorher) und kommt an den Tisch.
 At the edge the tournament director sweeps her detector, looks at the display and shakes her head. #sprecher:erzaehler #gehe:turnierleiterin>16,20
-He's searching at the ears. Since the girl testified, the others know that's where people look. #sprecher:ambrose #stimmung:nachdenklich
+She's searching at the ears. Since the girl testified, the others know that's where people look. #sprecher:ambrose #stimmung:nachdenklich
 Next to your cards lies a fourth one you didn't put there. “Mentor Move”, with a golden border. #sprecher:erzaehler
 Just once. Today. #sprecher:ambrose #stimmung:laechelt
 If you call me, I'll come. If not, I'll watch. #sprecher:ambrose #stimmung:laechelt
@@ -502,7 +502,7 @@ I don't. You don't. #sprecher:ambrose #stimmung:nachdenklich
 - What did you learn in the desert? #sprecher:ambrose #stimmung:nachdenklich
 + [“Check it as well as you can. Then hope.”]
 - The machine has no face. Not yet. #sprecher:ambrose #stimmung:nachdenklich
-Look at the man with the device. #sprecher:ambrose #stimmung:nachdenklich
+Look the boy in the face. #sprecher:ambrose #stimmung:nachdenklich
 + [“Together.”]
 - Together. #sprecher:ambrose #stimmung:laechelt #musik:zusammen
 You feel his hand on yours, cold and light as breath. #sprecher:erzaehler
@@ -605,7 +605,7 @@ No cards. The board belongs to the two of you. #sprecher:ambrose #stimmung:laech
 I'll stand at the back, with the grandmaster. She turns her head every time I stand next to her. #sprecher:ambrose #stimmung:froh
 I want to see what you do when no one is standing beside you. Not knowing what you'll play. #sprecher:ambrose #stimmung:laechelt
 The best thing in a hundred and sixty years. #sprecher:ambrose #stimmung:laechelt
-A gong sounds from the hall. Your hands aren't shaking anymore. #sprecher:erzaehler #klang:gong #pause:2
+Your hands aren't shaking anymore. #sprecher:erzaehler #pause:2
 * [Stand up]
 - -> finale_angebot
 
@@ -620,7 +620,8 @@ A gong sounds from the hall. Your hands aren't shaking anymore. #sprecher:erzaeh
     The final isn't until tonight. Come on, I'll show you the city until then. #sprecher:nova #stimmung:laechelt #gehe:nova>held
     Until evening Nova shows you the city. In the lobby of the players' hotel hang chandeliers and chess pictures without writing. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover #uhr:11
     By the river you lean on the railing, an old stone bridge before you in the low sun. Nova tells you how her father brought the device home for the first time. #sprecher:erzaehler #szenenbild:brueckeNovaFlussPullover #uhr:18
-    In the evening a single table with a wooden board stands on the stage, under a spotlight. #sprecher:erzaehler #musik:aus #uhr:abend #gehe:held>13,7 #szenenbild:aus
+    In the evening a gong calls everyone into the hall. #sprecher:erzaehler #musik:aus #klang:gong #uhr:abend #gehe:held>13,7 #szenenbild:aus
+    On the stage stands a single table with a wooden board, under a spotlight. #sprecher:erzaehler
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 54): Die Turnierleiterin stand unten vor der Bühne; sie kommt jetzt mit {rivale} herauf.
     {rivale} comes in, in the white jacket, and turns out both pockets in front of the arbiter, though nobody asked. #sprecher:erzaehler #gehe:victor>16,7;turnierleiterin>held
 }
@@ -672,7 +673,7 @@ How am I supposed to write this down? #sprecher:juno #stimmung:froh
 Next to her is a paler patch against the wall, slender, buttoned up high. He is watching {rivale} go. #sprecher:erzaehler
 You can't hear him. But you know he's smiling. #sprecher:erzaehler #pause:2
 {ausgangCapitalArenaFinale == "sieg":At the award ceremony the tournament director presses a trophy into your hands that is too big.|At the award ceremony you stand next to {rivale}, with a medal heavier than it looks.} The stands are on their feet. #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,8 #szenenbild:siegerehrung
-{ausgangCapitalArenaFinale == "sieg":The state championship goes to Maple Falls. Played honestly, from the first round to the final.|Second place in the state championship. Played honestly, from the first round to the final.} #sprecher:turnierleiterin #stimmung:laechelt
+{ausgangCapitalArenaFinale == "sieg":The state championship goes to Maple Falls. Played honestly, from the first round to the final.|{ausgangCapitalArenaFinale == "remis":A draw in the final, so you share the title. Played honestly, from the first round to the final.|Second place in the state championship. Played honestly, from the first round to the final.}} #sprecher:turnierleiterin #stimmung:laechelt
 Played in the {ligapunkte() >= 22:gold league|{ligapunkte() >= 16:silver league|bronze league}}, with {ligapunkte()} points from the clubs. #sprecher:turnierleiterin #stimmung:laechelt
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 55): Um die Bühne stehen keine Leute.
 Mom comes over and holds you tight, for a long time. #sprecher:erzaehler #gehe:mama>held #szenenbild:aus

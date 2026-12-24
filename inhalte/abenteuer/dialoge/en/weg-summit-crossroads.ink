@@ -430,7 +430,7 @@ The next eruption's sure to come. Then we'll try again. #sprecher:bell #stimmung
     {bellVorgestellt:Bell|A ranger in a wide-brimmed hat} is standing in the grass at the edge of the prairie, eating a sandwich, a watch in her other hand. #sprecher:erzaehler
     Lunch. It's quiet out here, no geyser hissing. At one I'm back at the pools. #sprecher:bell #stimmung:froh
 - else:
-    {bellVorgestellt:Bell|A ranger in a wide-brimmed hat} is standing at the wooden ferry house, writing something in a notebook. #sprecher:erzaehler
+    {bellVorgestellt:Bell|A ranger in a wide-brimmed hat} is standing at the ranger hut, writing something in a notebook. #sprecher:erzaehler
     Logging eruptions, every day. In the daytime I'm by the big pools. #sprecher:bell #stimmung:froh
 }
 -> END

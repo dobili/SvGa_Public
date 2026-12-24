@@ -1,3 +1,4 @@
+VAR fernpartieGespielt = false
 // Ort: Pinewood Camp am See im Red-Giants-Nationalpark (Akt 4): Hütten, Lagerfeuerplatz, Kanus,
 // Kiosk (Story-Bibel 27.3, Weltbeschreibung 5.12, O3).
 //
@@ -112,7 +113,7 @@ It's very good. I just wanted to tell you. #sprecher:ambrose #stimmung:friedlich
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
 In front of you stands a young man with a guitar on his back and a whistle around his neck. #sprecher:erzaehler
-{lebendschachBelohnt:There you are! Our general from the woods.|Ezra, I'm the counselor here. You're the chess kid everyone's talking about?} Tonight there's {lagerfeuerGesehen:another }campfire. #sprecher:ezra #stimmung:froh
+{lebendschachBelohnt:There you are! Our king from the woods.|Ezra, I'm the counselor here. You're the chess kid everyone's talking about?} Tonight there's {lagerfeuerGesehen:another }campfire. #sprecher:ezra #stimmung:froh
 -> ezra_regeln
 
 === ezra_regeln ===
@@ -155,7 +156,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 -> END
 
 === ezra_alltag ===
-{~Canoes only with a life vest! You too, {held}!|The kiosk has lemonade and marshmallows. {tageszeit == "nacht":The marshmallows are all gone.|The marshmallows are for tonight.}|Yesterday in Losing Chess, Lou gave away her queen on the very first move, on purpose. Genius.} #sprecher:ezra #stimmung:laechelt
+{~Canoes only with a life vest! You too, {held}!|The kiosk has lemonade and marshmallows. {tageszeit == "nacht":The marshmallows are all gone.|The marshmallows are for tonight.}|Yesterday in Losing Chess, Lou gave away her queen on the second move, on purpose. Genius.} #sprecher:ezra #stimmung:laechelt
 + {lagerfeuerGesehen} [“Shall we play Bughouse?”]
     -> tandem_angebot
 + [“A round of Losing Chess?”]
@@ -171,7 +172,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 // Anwesenheit (28.11.2026): Sam ist mit im Camp und steht am Feuer (pinewoodCamp.sam).
 === sam ===
 {lagerfeuerGesehen:
-    {~The boss lady is back. Remember that.|Bughouse? I'll take the board next to you.|{abschiedGesehen:Nine notches. None missing now.|Eight notches. One still to go.}} #sprecher:sam #stimmung:froh
+    {~The boss lady is back. Remember that.|Bughouse? I'll take the board next to you.|{abschiedGesehen:Ten notches. None missing now.|Nine notches. One still to go.}} #sprecher:sam #stimmung:froh
 - else:
     Campfire tonight. Bring your appetite. #sprecher:sam #stimmung:froh
 }
@@ -296,7 +297,7 @@ That was always everything. #sprecher:ambrose #stimmung:friedlich #pause:2
 A star falls above you. Mae cries out. #sprecher:erzaehler #klang:sternschnuppe #szenenbild:brueckeLagerfeuerSterne
 You make a wish and know it won't come true. That's all right. #sprecher:erzaehler
 // Hauptweg (11.12.2026): Juno hat Mae den Plan geschrieben; Mae kennt die Staubstraße hinter dem Camp.
-Juno wrote that you’re heading to Ghost Town tomorrow. The dirt road behind the camp goes there, twenty miles. #sprecher:mae #stimmung:nachdenklich
+{fernpartieGespielt:Juno wrote that you've already been to Ghost Town. I'm glad you came back for the fire.|Juno wrote that you're heading to Ghost Town tomorrow. The dirt road behind the camp goes there, twenty miles.} #sprecher:mae #stimmung:nachdenklich
 -> END
 
 === lagerfeuer_alltag ===

@@ -280,7 +280,7 @@ Das war gut. Die Kinder wollen ein Foto mit dir. #sprecher:ezra #stimmung:froh
 
 === lebendschach_danach ===
 // Lektorat 19.11.2026: Ezra ist inzwischen im Camp; auf der Lichtung erzählen die Kinder.
-{~Auf der Lichtung üben ein paar Kinder. Eins ruft: „Wann kommandierst du wieder?“|Der Feldherr der Weißen ist wieder gesund und ruft: „Du warst zu streng mit den Bauern!“|An der Lichtung hängt ein Pappschild: „Sommerfest! Lebendschach für alle.“} #sprecher:erzaehler
+{~Auf der Lichtung üben ein paar Kinder. Eins ruft: „Wann bist du wieder unser König?“|Der schwarze König ist wieder gesund und ruft: „Danke, dass du für mich eingesprungen bist!“|An der Lichtung hängt ein Pappschild: „Sommerfest! Lebendschach für alle.“} #sprecher:erzaehler
 -> END
 
 === seite10 ===
@@ -336,9 +336,9 @@ Ganz unten ein kleiner Pfeil, daneben: „Capital“. #sprecher:erzaehler
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).
 === lebendschach_rueckmeldung ===
 {wegCrossroadsPinewoodLebendschachBestanden: -> ereignis_lebendschach}
-Die Weißen stehen ratlos auf dem Rasen, ein Bauer protestiert laut. #sprecher:erzaehler
-Noch nicht gewonnen. Die Kinder wollen gleich noch mal! #sprecher:ezra #stimmung:lacht
-Sag Bescheid, wenn du wieder kommandierst. #sprecher:ezra #stimmung:lacht
+Die Kinder stehen ratlos auf dem Rasen, ein Bauer protestiert laut. #sprecher:erzaehler
+Noch nicht zu Ende gespielt. Die Kinder wollen gleich noch mal! #sprecher:ezra #stimmung:lacht
+Sag Bescheid, wenn du wieder König sein willst. #sprecher:ezra #stimmung:lacht
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt greta zu manchen Stunden

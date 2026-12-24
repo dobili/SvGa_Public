@@ -276,7 +276,7 @@ At the very bottom a small arrow, and next to it: “Lumberjacks”. #sprecher:e
 ~ gibFund("kreide3")
 {ambroseSprichtWieder:
     {not abschiedGesehen:
-        No roof, no counter, and still a club. I like that. #sprecher:ambrose #stimmung:laechelt
+        A mark on the wall, three knocks, and you have a club. I like that. #sprecher:ambrose #stimmung:laechelt
         We used to play in coffeehouses. #sprecher:ambrose #stimmung:laechelt
     }
 }
@@ -517,10 +517,10 @@ We're taking our logs to her. #sprecher:imani #stimmung:nachdenklich
 === ruth_keene_unterwegs ===
 {
 - tageszeit == "morgen" or tageszeit == "tag":
-    {ruthGetroffen:Ruth Keene|A trucker with a radio on her belt} is standing at the counter in the dining room, drinking Earl's coffee. #sprecher:erzaehler
+    {ruthGetroffen:Mama Bear|A trucker with a radio on her belt} is standing at the counter in the dining room, drinking Earl's coffee. #sprecher:erzaehler
     Mama Bear's taking a break. Then back to the radio. #sprecher:ruthKeene #stimmung:lacht
 - else:
-    {ruthGetroffen:Ruth Keene|A trucker with a radio on her belt} is sitting on the garden bench outside the diner, listening to the hiss of the radio. #sprecher:erzaehler
+    {ruthGetroffen:Mama Bear|A trucker with a radio on her belt} is sitting on the garden bench outside the diner, listening to the hiss of the radio. #sprecher:erzaehler
     Off the air for today. Mama Bear, out. #sprecher:ruthKeene #stimmung:lacht
 }
 -> END

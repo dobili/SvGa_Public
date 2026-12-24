@@ -83,7 +83,7 @@ Dann kam immer ein Buch dazwischen. #sprecher:okoro #stimmung:laechelt
 {gefundenUmschlag:
     Du legst den Umschlag aus Ironwood auf den Schalter. Mr. Okoro sieht ihn lange an. #sprecher:erzaehler
 }
-Warte. Ich hole sie dir herauf. #sprecher:okoro #stimmung:neutral
+Warte. Ich hole dir die Kiste herauf. #sprecher:okoro #stimmung:neutral
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe; seit der Theke mit Klappe (S3) bleibt Okoro dahinter, die Luke liegt hinter dem Schalter.
 Er klappt hinter dem Schalter eine Bodenluke auf und holt eine staubige Kiste herauf. #sprecher:erzaehler
 Er stellt sie auf den Schalter. In der Kiste Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel
@@ -123,8 +123,8 @@ Du liest laut, bei einer Glühbirne, für jemanden, der sehr lange gewartet hat.
 „Ich habe sieben Jahre und diese Partie gebraucht, um zu begreifen, dass es Mut war. Und dass ich davon zu wenig habe.“ #sprecher:erzaehler
 „Ein Endspiel spielt man nicht mit der Post. Kommen Sie nach Norden.“ #sprecher:erzaehler
 „Wir spielen die letzten Züge an einem Brett, von Angesicht zu Angesicht. Ich lasse ein Zimmer richten.“ #sprecher:erzaehler
-„Ich warte. J.“ #sprecher:erzaehler
-„Hale“ #sprecher:erzaehler #pause:5
+„Ich warte.“ #sprecher:erzaehler
+„J. Hale“ #sprecher:erzaehler #pause:5
 Ambrose hat die Hand vor den Mund gelegt. Seine Schultern beben, und du hörst nichts, das ist schlimmer. #sprecher:erzaehler #bild:aus #pause:3 #geist:ambrose
 Er hat gewartet. #sprecher:ambrose #stimmung:riss #musik:ambrose.hale
 Er hat wirklich gewartet. Er hat ein Zimmer richten lassen. #sprecher:ambrose #stimmung:ueberrascht
@@ -204,7 +204,7 @@ Spielt eine Partie. Ihr zwei. Dann sehe ich, wer ihr seid. #sprecher:okoro #stim
 -> kiste_revanche_angebot
 
 === kiste_revanche_angebot ===
-{ausgangCapitalArenaFinale == "sieg":Revanche. Seit dem Finale schulde ich dir eine.|Noch eine. Seit dem Finale will ich wissen, ob es Glück war.} #sprecher:victor #stimmung:laechelt
+{ausgangCapitalArenaFinale == "sieg":Revanche. Seit dem Finale schuldest du mir eine.|Noch eine. Seit dem Finale will ich wissen, ob es Glück war.} #sprecher:victor #stimmung:laechelt
 * [„Stell auf.“]
     ~ beginnePartie("desertSprings.revanche")
     {rivale} setzt sich dir gegenüber, so gerade wie die Schrift auf der Karte. #sprecher:erzaehler
@@ -222,7 +222,7 @@ Spielt eine Partie. Ihr zwei. Dann sehe ich, wer ihr seid. #sprecher:okoro #stim
 - ausgangDesertSpringsRevanche == "remis":
     Remis. Das trag ich mir ein. Gegen dich ist das ein Ergebnis. #sprecher:victor #stimmung:laechelt
 - else:
-    Revanche geglückt. Aber du hast es mir schwer gemacht. #sprecher:victor #stimmung:laechelt
+    {ausgangCapitalArenaFinale == "sieg":Revanche geglückt.|Es war kein Glück.} Aber du hast es mir schwer gemacht. #sprecher:victor #stimmung:laechelt
 }
 Mr. Okoro hat die ganze Zeit hinter seinem Tresen zugesehen. Jetzt nimmt er die Brille ab. #sprecher:erzaehler
 Ihr spielt wie Leute, nicht wie Firmen. #sprecher:okoro #stimmung:laechelt

@@ -449,7 +449,7 @@ Noch einmal? Die Kinder bleiben gern sitzen. #sprecher:odile #stimmung:laechelt
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-Nach dem letzten Zug legt jedes Kind einen Dollar in den Korb. Remy hat am dritten Brett knapp verloren, legt seinen Dollar hinein und bleibt sitzen. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
+Nach dem letzten Zug legt jedes Kind einen Dollar in den Korb. Remy legt seinen als Letzter hinein und bleibt am dritten Brett sitzen. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
 {batisteGetroffen:Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren, bei Batiste.|Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren.} #sprecher:remy #stimmung:still
 Du redest mit dem Brett. Ich weiß nicht, warum. #sprecher:remy #stimmung:nachdenklich
 Aber du spielst allein. #sprecher:remy #stimmung:nachdenklich
@@ -502,7 +502,7 @@ Erst zu Miss Odile. Sie hat dein Brett. #sprecher:remy #stimmung:bitter
 === remy_versoehnt ===
 // Nach der Eröffnung (musikhausOffen) redet Remy nicht mehr von ihr (Ansprechprobe, 19.11.2026).
 {musikhausOffen:
-    {~Das Stück zur Eröffnung ist fast fertig. Ich spiele es jeden Dienstag ein bisschen anders.|Du hast das Schild gerade aufgehängt, ich habe nachgemessen. Gerade genug.|Drinnen klingt die Trompete besser als in der Turnhalle. Das Holz singt mit.} #sprecher:remy #stimmung:laechelt
+    {~Mein Stück von der Eröffnung wird nie ganz fertig. Ich spiele es jeden Dienstag ein bisschen anders.|Du hast das Schild gerade aufgehängt, ich habe nachgemessen. Gerade genug.|Drinnen klingt die Trompete besser als in der Turnhalle. Das Holz singt mit.} #sprecher:remy #stimmung:laechelt
     -> END
 }
 {~Willst du hören, was ich zur Eröffnung des Musikhauses spiele? Es ist noch nicht fertig.|Du spielst wie jemand, der was verloren hat. Ich weiß, wie das ist: Der Sturm hat meine Trompete auch fast genommen.|Komm zur Eröffnung. Ich spiele, du hängst das Schild auf.} #sprecher:remy #stimmung:laechelt

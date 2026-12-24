@@ -431,7 +431,7 @@ Der nächste Ausbruch kommt bestimmt. Dann versuchen wir es noch einmal. #sprech
     {bellVorgestellt:Bell|Eine Rangerin mit breitem Hut} steht am Rand der Prärie im Gras und isst ein Brot, die Uhr in der anderen Hand. #sprecher:erzaehler
     Mittag. Hier draußen ist es still, kein Geysir zischt. Um eins wieder bei den Becken. #sprecher:bell #stimmung:froh
 - else:
-    {bellVorgestellt:Bell|Eine Rangerin mit breitem Hut} steht am Fährhaus aus Holz und trägt etwas in ein Heft ein. #sprecher:erzaehler
+    {bellVorgestellt:Bell|Eine Rangerin mit breitem Hut} steht am Rangerhäuschen und trägt etwas in ein Heft ein. #sprecher:erzaehler
     Ausbrüche aufschreiben, jeden Tag. Tagsüber bin ich bei den großen Becken. #sprecher:bell #stimmung:froh
 }
 -> END

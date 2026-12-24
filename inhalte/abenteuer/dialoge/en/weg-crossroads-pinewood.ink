@@ -277,7 +277,7 @@ That was good. The kids want a photo with you. #sprecher:ezra #stimmung:froh
 
 === lebendschach_danach ===
 // Lektorat 19.11.2026: Ezra ist inzwischen im Camp; auf der Lichtung erzählen die Kinder.
-{~A few kids are practicing in the clearing. One shouts: “When are you commanding again?”|The commander of the White army is healthy again and shouts: “You were too hard on the pawns!”|A cardboard sign hangs at the clearing: “Summer festival! Living chess for everyone.”} #sprecher:erzaehler
+{~A few kids are practicing in the clearing. One shouts: “When will you be our king again?”|The black king is well again and shouts: “Thanks for filling in for me!”|A cardboard sign hangs at the clearing: “Summer festival! Living chess for everyone.”} #sprecher:erzaehler
 -> END
 
 === seite10 ===
@@ -333,9 +333,9 @@ At the very bottom a small arrow, and next to it: “Capital”. #sprecher:erzae
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).
 === lebendschach_rueckmeldung ===
 {wegCrossroadsPinewoodLebendschachBestanden: -> ereignis_lebendschach}
-The White army stands on the lawn at a loss; a pawn is protesting loudly. #sprecher:erzaehler
-Not won yet. The kids want to go again right away! #sprecher:ezra #stimmung:lacht
-Let me know when you're commanding again. #sprecher:ezra #stimmung:lacht
+The kids stand on the lawn at a loss; a pawn is protesting loudly. #sprecher:erzaehler
+We didn't finish the game. The kids want to go again right away! #sprecher:ezra #stimmung:lacht
+Let me know when you want to be king again. #sprecher:ezra #stimmung:lacht
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt greta zu manchen Stunden

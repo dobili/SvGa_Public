@@ -447,7 +447,7 @@ Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laec
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-After the last move, each child puts a dollar in the basket. Remy lost narrowly at the third board, drops his dollar in and stays seated. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
+After the last move, each child puts a dollar in the basket. Remy is the last to drop his in, and he stays seated at the third board. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
 {batisteGetroffen:I've been watching you, all these days. With the cart, at Batiste's.|I've been watching you, all these days. With the cart.} #sprecher:remy #stimmung:still
 You talk to the board. I don't know why. #sprecher:remy #stimmung:nachdenklich
 But you play alone. #sprecher:remy #stimmung:nachdenklich
@@ -500,7 +500,7 @@ Miss Odile first. She has your board. #sprecher:remy #stimmung:bitter
 === remy_versoehnt ===
 // Nach der Eröffnung (musikhausOffen) redet Remy nicht mehr von ihr (Ansprechprobe, 19.11.2026).
 {musikhausOffen:
-    {~The piece for the opening is almost finished. I play it a little differently every Tuesday.|You hung the sign straight, I measured. Straight enough.|The trumpet sounds better in here than in the gym. The wood sings along.} #sprecher:remy #stimmung:laechelt
+    {~My piece from the opening is never quite finished. I play it a little differently every Tuesday.|You hung the sign straight, I measured. Straight enough.|The trumpet sounds better in here than in the gym. The wood sings along.} #sprecher:remy #stimmung:laechelt
     -> END
 }
 {~Want to hear what I'm playing at the opening of the music house? It's not finished yet.|You play like someone who's lost something. I know what that's like: the storm nearly took my trumpet too.|Come to the opening. I'll play, you hang the sign.} #sprecher:remy #stimmung:laechelt

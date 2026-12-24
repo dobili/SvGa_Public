@@ -123,8 +123,8 @@ You read aloud, by a single light bulb, for someone who has waited a very long t
 “It took me seven years and this game to understand that it was courage. And that I have too little of it.” #sprecher:erzaehler
 “One does not play an endgame by mail. Come north.” #sprecher:erzaehler
 “We shall play the last moves at one board, face to face. I am having a room prepared.” #sprecher:erzaehler
-“I am waiting. J.” #sprecher:erzaehler
-“Hale” #sprecher:erzaehler #pause:5
+“I am waiting.” #sprecher:erzaehler
+“J. Hale” #sprecher:erzaehler #pause:5
 Ambrose has put his hand over his mouth. His shoulders shake, and you hear nothing, which is worse. #sprecher:erzaehler #bild:aus #pause:3 #geist:ambrose
 He waited. #sprecher:ambrose #stimmung:riss #musik:ambrose.hale
 He really waited. He had a room prepared. #sprecher:ambrose #stimmung:ueberrascht
@@ -202,7 +202,7 @@ Play a game. The two of you. Then I'll see who you are. #sprecher:okoro #stimmun
 -> kiste_revanche_angebot
 
 === kiste_revanche_angebot ===
-{ausgangCapitalArenaFinale == "sieg":A rematch. I've owed you one since the final.|Another one. Since the final I've wanted to know if it was luck.} #sprecher:victor #stimmung:laechelt
+{ausgangCapitalArenaFinale == "sieg":A rematch. You've owed me one since the final.|Another one. Since the final I've wanted to know if it was luck.} #sprecher:victor #stimmung:laechelt
 * [“Set them up.”]
     ~ beginnePartie("desertSprings.revanche")
     {rivale} sits down opposite you, as straight as the handwriting on the card. #sprecher:erzaehler
@@ -220,7 +220,7 @@ Play a game. The two of you. Then I'll see who you are. #sprecher:okoro #stimmun
 - ausgangDesertSpringsRevanche == "remis":
     A draw. I'm writing that down. Against you, that's a result. #sprecher:victor #stimmung:laechelt
 - else:
-    Rematch won. But you made me work for it. #sprecher:victor #stimmung:laechelt
+    {ausgangCapitalArenaFinale == "sieg":Rematch won.|It wasn't luck.} But you made me work for it. #sprecher:victor #stimmung:laechelt
 }
 Mr. Okoro has been watching from behind his counter the whole time. Now he takes off his glasses. #sprecher:erzaehler
 You play like people, not like companies. #sprecher:okoro #stimmung:laechelt

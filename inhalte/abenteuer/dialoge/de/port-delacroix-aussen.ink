@@ -340,7 +340,7 @@ Gleich. Das Wasser steht still – noch einmal? #sprecher:batiste #stimmung:laec
 === arceneaux ===
 {not amplatz: -> arceneaux_unterwegs}
 {arceneauxGetroffen:
-    {~Beignets, frisch aus dem Fett! Für Helfer die Hälfte.|Remy ist mein Enkel. Er ist hitzig, aber ein guter Junge.|Das Musikhaus kommt wieder. Die Kuchen für die Eröffnung hab ich schon bei mir selbst bestellt.} #sprecher:arceneaux #stimmung:laechelt
+    {~Beignets, frisch aus dem Fett! Für Helfer die Hälfte.|Remy ist mein Enkel. Er ist hitzig, aber ein guter Junge.|{musikhausOffen:Das Musikhaus ist wieder da. Zur Eröffnung hab ich die Kuchen bei mir selbst bestellt.|Das Musikhaus kommt wieder. Die Kuchen für die Eröffnung hab ich schon bei mir selbst bestellt.}} #sprecher:arceneaux #stimmung:laechelt
     -> arceneaux_laden
 }
 ~ arceneauxGetroffen = true

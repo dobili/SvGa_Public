@@ -362,8 +362,8 @@ Was du schon kennst: #sprecher:erzaehler
 }
 {regelvariante:
     {ausgang:
-    - "sieg": Nach ihren Regeln geschlagen. Ich lerne noch, und du bist schon weiter. #sprecher:ambrose #stimmung:froh
-    - "remis": Remis. Neue Regeln, alter Mann, junger Gegner. Das ist gerecht. #sprecher:ambrose #stimmung:laechelt
+    - "sieg": Nach fremden Regeln geschlagen. Ich lerne noch, und du bist schon weiter. #sprecher:ambrose #stimmung:froh
+    - "remis": Remis. Neue Regeln, ein alter Mann und du. Das ist gerecht. #sprecher:ambrose #stimmung:laechelt
     - else: Neue Regeln, alte Gewohnheiten. Du hast gespielt, als wäre es gewöhnliches Schach. #sprecher:ambrose #stimmung:nachdenklich
     }
     Der Tisch steht noch da, wenn du wieder magst. #sprecher:ambrose #stimmung:laechelt
@@ -371,7 +371,7 @@ Was du schon kennst: #sprecher:erzaehler
 }
 {ausgang:
 - "sieg": {blind:Geschlagen, und keiner von uns hat das Brett gesehen. Du hast es im Kopf getragen.|Die Figuren standen fremd, und du hast trotzdem einen Plan gefunden.} #sprecher:ambrose #stimmung:froh
-- "remis": {blind:Remis im Dunkeln. Das ist mehr, als die meisten im Hellen schaffen.|Remis. Ein alter Mann lernt um, ein junger auch.} #sprecher:ambrose #stimmung:laechelt
+- "remis": {blind:Remis im Dunkeln. Das ist mehr, als die meisten im Hellen schaffen.|Remis. Ein alter Mann lernt um, und du lernst mit.} #sprecher:ambrose #stimmung:laechelt
 - else: {blind:Im Kopf verrutscht eine Figur leicht. Sag dir die Stellung leise vor, nach jedem Zug.|Fremde Grundreihe, fremde Pläne. Sieh zuerst, wo dein König sicher wird.} #sprecher:ambrose #stimmung:nachdenklich
 }
 Der Tisch steht noch da, wenn du wieder magst. #sprecher:ambrose #stimmung:laechelt

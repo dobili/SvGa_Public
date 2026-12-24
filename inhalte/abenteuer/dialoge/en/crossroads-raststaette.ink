@@ -371,7 +371,7 @@ What you already know: #sprecher:erzaehler
 }
 {ausgang:
 - "sieg": {blind:Beaten, and neither of us saw the board. You carried it in your head.|The pieces stood in strange places, and you still found a plan.} #sprecher:ambrose #stimmung:froh
-- "remis": {blind:A draw in the dark. That's more than most manage in the light.|A draw. An old man relearns, and so does a young one.} #sprecher:ambrose #stimmung:laechelt
+- "remis": {blind:A draw in the dark. That's more than most manage in the light.|A draw. An old man relearns, and you learn along with him.} #sprecher:ambrose #stimmung:laechelt
 - else: {blind:In your head a piece slips easily. Quietly recite the position to yourself after every move.|Strange back rank, strange plans. First see where your king will be safe.} #sprecher:ambrose #stimmung:nachdenklich
 }
 The table will still be here when you feel like another. #sprecher:ambrose #stimmung:laechelt

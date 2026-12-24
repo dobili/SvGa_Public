@@ -338,7 +338,7 @@ Level. The water's standing still – once more? #sprecher:batiste #stimmung:lae
 === arceneaux ===
 {not amplatz: -> arceneaux_unterwegs}
 {arceneauxGetroffen:
-    {~Beignets, fresh from the fryer! Half price for helpers.|Remy's my grandson. He's hotheaded, but a good boy.|The music house is coming back. I've already ordered the cakes for the opening – from myself.} #sprecher:arceneaux #stimmung:laechelt
+    {~Beignets, fresh from the fryer! Half price for helpers.|Remy's my grandson. He's hotheaded, but a good boy.|{musikhausOffen:The music house is back. I ordered the cakes for the opening from myself.|The music house is coming back. I've already ordered the cakes for the opening – from myself.}} #sprecher:arceneaux #stimmung:laechelt
     -> arceneaux_laden
 }
 ~ arceneauxGetroffen = true

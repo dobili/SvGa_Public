@@ -224,7 +224,7 @@ What do you want? #sprecher:ward #stimmung:nachdenklich
 Not today. Get some sleep. You don't play for a pin when you're tired. #sprecher:ward #stimmung:neutral
 In the morning Mom comes up the path. It's the first time she's been up here. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen
 {rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held;victorHuette>10,4
-She and Ward look at each other across the hut. #sprecher:erzaehler
+Mom and Ward look at each other across the hut. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
 You were the best that year. I should have told you. #sprecher:ward #stimmung:nachdenklich #pause:2 #gehe:mutterHuette>6,7
@@ -410,7 +410,7 @@ Ward bought the notebook years ago at the antique bookshop in Desert Springs. Th
 // Lektorat 19.11.2026: Wer das Heft erst später spielt („Ein andermal.“), kennt b5 schon, und das
 // Drachenfest ist vorbei.
 - victorSeiteGegeben:
-    The four moves before b5. My game against Hale. #sprecher:ambrose #stimmung:nachdenklich #pause
+    My attack, shortly before b5. That's my game against Hale. #sprecher:ambrose #stimmung:nachdenklich #pause
 - else:
     That's my game against Hale. #sprecher:ambrose #stimmung:ueberrascht #pause
 }

@@ -53,7 +53,7 @@ A girl in a ranger cap covers her eyes and quietly counts moves. #sprecher:erzae
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindPip == 1:
         Pip takes her hands off her eyes. #sprecher:erzaehler
-        My rook was on h1. The whole time. #sprecher:pip #stimmung:ueberrascht
+        I knew where my rook was. The whole time. #sprecher:pip #stimmung:ueberrascht
     - else:
         Again. Next time I'll write the rook on my hand. #sprecher:pip #stimmung:lacht
     }

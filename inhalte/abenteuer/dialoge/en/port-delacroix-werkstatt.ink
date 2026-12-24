@@ -153,16 +153,16 @@ You can't help laughing. {versoehnungGesehen:Ambrose too.|It's the first time si
     -> wahl
 }
 ~ celesteAngebotGesehen = true
-Céleste looks at the stool. You opened the violin case without noticing. #sprecher:erzaehler
-That looks cool. That's really old. #sprecher:celeste #stimmung:ueberrascht
+Céleste looks at the stool. {abschiedGesehen:You opened Juno's travel board|You opened the violin case} without noticing. #sprecher:erzaehler
+{not abschiedGesehen:That looks cool. That's really old. #sprecher:celeste #stimmung:ueberrascht}
 Can I? #sprecher:celeste #stimmung:ueberrascht
-She runs a finger over the letters on the edge: A. W. 1857. She has his chin, and his hands. #sprecher:erzaehler
+{not abschiedGesehen:She runs a finger over the letters on the edge: A. W. 1857. She has his chin, and his hands. #sprecher:erzaehler}
 * [“Do you know how to play?”]
 - I know how the things move. Sort of. #sprecher:celeste #stimmung:laechelt
 So, I just push the horses around, okay? #sprecher:celeste #stimmung:laechelt
 But with a clock. Ten minutes each. #sprecher:celeste #stimmung:lacht
 My track on the laptop runs another twenty, then I gotta go. #sprecher:celeste #stimmung:lacht
-You copied the position nobody touches onto Juno's travel board. He nodded. #sprecher:erzaehler
+{not abschiedGesehen:You copied the position nobody touches onto Juno's travel board. Ambrose nodded. #sprecher:erzaehler}
 - (wahl)
 + [“Okay. One game.”]
     ~ beginnePartie("portDelacroix.celeste")

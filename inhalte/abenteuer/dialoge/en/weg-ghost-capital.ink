@@ -456,7 +456,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         // Plausibilität Nebenquests (11.12.2026): Er verliert die Seiten selbst unterwegs (wanderer_erstes); diese riss ihm der Wind auf der Fähre weg.
-        Salt on the edge. The wind tore this one out of my hand on the ferry. I thought it was in the lake. #sprecher:wanderer #stimmung:laechelt
+        Salt on the edge. The wind tore this one out of my hand on the ferry. I thought it was in the sea. #sprecher:wanderer #stimmung:laechelt
         The bishop presses, and Black asks back with a pawn. That's how two old acquaintances talk. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite02
         ~ kommentiert = kommentiert + 1
     - else:

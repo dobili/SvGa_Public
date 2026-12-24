@@ -457,7 +457,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     {
     - kommentiert < WANDERER_KOMMENTARE:
         // Plausibilität Nebenquests (11.12.2026): Er verliert die Seiten selbst unterwegs (wanderer_erstes); diese riss ihm der Wind auf der Fähre weg.
-        Salz am Rand. Die hat mir der Wind auf der Fähre aus der Hand gerissen. Ich dachte, sie ist im See. #sprecher:wanderer #stimmung:laechelt
+        Salz am Rand. Die hat mir der Wind auf der Fähre aus der Hand gerissen. Ich dachte, sie ist im Meer. #sprecher:wanderer #stimmung:laechelt
         Der Läufer drückt, und Schwarz fragt mit dem Bauern zurück. So reden zwei, die sich lange kennen. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite02
         ~ kommentiert = kommentiert + 1
     - else:

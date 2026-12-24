@@ -323,7 +323,7 @@ VAR ambroseSprichtWieder = false
 === diplom_start ===
 ~ diplomBegonnen = true
 Heute ist Diplomtag. Und ich bin selbst noch Anfängerin. #sprecher:annek #stimmung:laechelt
-Willst du Prüfer sein? #sprecher:annek #stimmung:laechelt
+Willst du die Prüfung abnehmen? #sprecher:annek #stimmung:laechelt
 Drei Kinder, drei Aufgaben. Such jedem eine aus, die es schaffen kann, nicht die schwerste. #sprecher:annek #stimmung:nachdenklich
 Die Diplome hab ich gemalt! Mit Falke und Bison. #sprecher:kira #stimmung:laechelt
 -> diplom_runde
@@ -347,7 +347,7 @@ Such noch einmal aus. Nicht die schwerste, weißt du noch? #sprecher:annek #stim
 {diplomFertig: -> END}
 ~ diplomFertig = true
 Alle drei haben bestanden. Und ich habe auch etwas gelernt. #sprecher:annek #stimmung:laechelt
-Eins hab ich extra gemalt. Für den Prüfer. #sprecher:kira #stimmung:laechelt
+Eins hab ich extra gemalt. Für dich. #sprecher:kira #stimmung:laechelt
 ~ gibFund("diplomKira")
 {ambroseSprichtWieder:
     {not abschiedGesehen:
@@ -433,6 +433,6 @@ Kira kommt über den Hof gerannt, einen Stapel gemalter Diplome in den Händen. 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === joss_mittag ===
-{jossGetroffen:Joss|Ein Mann mit Öl an der Stirn} steht bei den Felstürmen an einem roten Stein und isst ein Brot aus Papier. #sprecher:erzaehler
+{jossGetroffen:Joss|Ein Mann mit Öl an der Stirn} steht bei den Felstürmen an einem roten Stein und isst ein Brot aus der Papiertüte. #sprecher:erzaehler
 Mittag. Der Bus kann eine Stunde ohne mich. Danach wieder in der Werkstatt an der Schule. #sprecher:joss #stimmung:laechelt
 -> END

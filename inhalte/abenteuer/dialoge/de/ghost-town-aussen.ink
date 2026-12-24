@@ -258,7 +258,7 @@ Ich könnte, glaube ich, ein paar Schritte weiter vom Brett weggehen als bisher.
 Er stellt sich neben dich, die Füße im Staub. Das vierte Mal bleibt er. #sprecher:erzaehler #gehe:ambrose>46,20
 Du hast mitgezählt. #sprecher:erzaehler
 Noch eine Partie. Deine. #sprecher:ambrose #stimmung:friedlich
-Gegen ihn. In der großen Halle, vor allen Leuten. #sprecher:ambrose #stimmung:friedlich
+Gegen {rv_ihn}. In der großen Halle, vor allen Leuten. #sprecher:ambrose #stimmung:friedlich
 Dann ist es gut. #sprecher:ambrose #stimmung:friedlich
 * [„Und dann gehst du.“]
 - Ja. #sprecher:ambrose #stimmung:nachdenklich #pause

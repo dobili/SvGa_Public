@@ -61,7 +61,7 @@ Ein Mädchen mit Ranger-Mütze hält sich die Augen zu und zählt leise Züge. #
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindPip == 1:
         Pip nimmt die Hände von den Augen. #sprecher:erzaehler
-        Mein Turm stand auf h1. Die ganze Zeit. #sprecher:pip #stimmung:ueberrascht
+        Ich hab gewusst, wo mein Turm steht. Die ganze Zeit. #sprecher:pip #stimmung:ueberrascht
     - else:
         Schon wieder. Nächstes Mal schreib ich mir den Turm auf die Hand. #sprecher:pip #stimmung:lacht
     }

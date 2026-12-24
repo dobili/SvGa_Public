@@ -236,7 +236,7 @@ Am Kai probt Remy mit der Blaskapelle. Du hörst vom Poller aus zu. #sprecher:er
 Später spielt Remy allein weiter, die Trompete gegen das Wasser. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
 {abschiedPortDelacroixGesehen:
     // Mama und das Feldbett im Notzelt gibt es nach der Abreise nicht mehr.
-    Am Abend ist es still in der Turnhalle. Miss Odile zählt die Bretter noch einmal. Es sind vier mehr. #sprecher:erzaehler #schwenk:held #uhr:abend #szenenbild:aus
+    Am Abend ist es still in der Turnhalle. Miss Odile zählt die Bretter noch einmal. Es sind vier mehr. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
     ~ reise("portDelacroix.aussen", "turnhalleTuer")
     -> END
 }

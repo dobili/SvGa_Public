@@ -218,7 +218,7 @@ Damit du nicht vergisst, wie man verliert. Spiel mit Ambrose. #sprecher:juno #st
 Oder mit mir, wenn ich anrufe. #sprecher:juno #stimmung:froh
 Ein Brett für die Tasche. Meines ist schwerer, und gesprächiger. #sprecher:ambrose #stimmung:laechelt
 Eine Stadt aus Glas. Wie man wohl darin Schach spielt? #sprecher:ambrose #stimmung:froh
-Der Bus hält vor euch, die Tür geht auf. Mama tritt zur Seite. #sprecher:erzaehler #fahrzeug:fernbus>ankunft #gehe:mamaBus>18,28
+Der Bus ist da. Mama macht euch Platz. #sprecher:erzaehler #fahrzeug:fernbus>ankunft #gehe:mamaBus>18,28
 -> bus_silicon_bay_einsteigen
 
 // Spätere Fahrten (22.12.2026): Schnee und Mamas Winken gehören zur ersten Abfahrt im Januar.

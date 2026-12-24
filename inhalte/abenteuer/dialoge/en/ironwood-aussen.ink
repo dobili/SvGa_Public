@@ -213,7 +213,7 @@ So you don't forget how to lose. Play with Ambrose. #sprecher:juno #stimmung:fro
 Or with me, when I call. #sprecher:juno #stimmung:froh
 A board for your pocket. Mine is heavier, and more talkative. #sprecher:ambrose #stimmung:laechelt
 A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #stimmung:froh
-The bus stops in front of you and the door opens. Mom steps aside. #sprecher:erzaehler #fahrzeug:fernbus>ankunft #gehe:mamaBus>18,28
+The bus is here. Mom makes room for you. #sprecher:erzaehler #fahrzeug:fernbus>ankunft #gehe:mamaBus>18,28
 -> bus_silicon_bay_einsteigen
 
 // Spätere Fahrten (22.12.2026): Schnee und Mamas Winken gehören zur ersten Abfahrt im Januar.

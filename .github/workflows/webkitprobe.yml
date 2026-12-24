@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: "Laden", ref: s4-webkit-probe, tests: "teilladen", mal: 5 }
+          - { name: "Laden", ref: s4-webkit-probe, tests: "zz-diagnose", mal: 1 }
     defaults:
       run:
         working-directory: app

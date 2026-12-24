@@ -399,7 +399,7 @@ Wenn man das Ohr an eine Kiste hält, summt sie. Unter dem Scheibenwischer steck
 
 // ---------------------------------------------------------------- Wegsperre S17: das Testteam
 
-// 32_Wegsperren.md: Die drei haben die Seite gewechselt, ohne Westen und Tablets. Am Weidetor
+// 32_Wegsperren.md: Die drei haben die Seite gewechselt, ohne Westen, die Tablets liegen auf dem Tisch. An der Straße
 // hinter der Tankstelle spielt Zoe ein Endspiel mit {held}. Anders als bei S15 und S16 öffnet nur
 // der Sieg (18.11.2026): Ein Remis ist ein Fehlversuch wie die Niederlage, je Ausgang mit eigenem
 // Satz. Der dritte Fehlversuch öffnet auch; testteamGitterNiederlagen zählt beide. Einstiege:
@@ -423,7 +423,7 @@ Wenn man das Ohr an eine Kiste hält, summt sie. Unter dem Scheibenwischer steck
 }
 {not testteamGitterGesehen:
     ~ testteamGitterGesehen = true
-    Hinter der Tankstelle steht ein offenes Weidetor über der Straße. Daneben stehen drei und halten jeden an, der hinauf zur Meisterschaft will. {testteamStand >= 1:Du kennst sie. Die weißen Westen sind weg, die Tablets auch.|Sie tragen keine Westen und keine Tablets.} #sprecher:erzaehler
+    Hinter der Tankstelle stehen drei an der Straße und halten jeden an, der hinauf zur Meisterschaft will. {testteamStand >= 1:Du kennst sie. Die weißen Westen sind weg.|Sie winken dich heran.} Die Tablets liegen auf einem Klapptisch, und keiner sieht hin. #sprecher:erzaehler
     Kein Testteam mehr. Wir prüfen jetzt selber: Wer rauf zur Meisterschaft will, spielt eine Stellung ohne Stöpsel. #sprecher:zoe #stimmung:laechelt
 }
 Ein Endspiel, fünfzehn Züge. Du hast einen Bauern mehr. #sprecher:zoe #stimmung:laechelt
@@ -431,7 +431,7 @@ Zeig, dass er reicht. #sprecher:zoe #stimmung:laechelt
 + [„Eine Stellung.“]
     -> testteam_gitter_partie
 + [„Später.“]
-    Das Tor steht morgen auch noch hier. #sprecher:zoe #stimmung:laechelt
+    Wir stehen morgen auch noch hier. #sprecher:zoe #stimmung:laechelt
     -> END
 
 === testteam_gitter_partie ===
@@ -458,7 +458,7 @@ Zeig, dass er reicht. #sprecher:zoe #stimmung:laechelt
 === testteam_gitter_genug ===
 Zoe stellt die Figuren zurück in die Schachtel. #sprecher:erzaehler #schwenk:testteamZoe
 Dreimal ehrlich versucht. Das reicht uns. #sprecher:zoe #stimmung:laechelt
-Geh durch. #sprecher:zoe #stimmung:laechelt
+Geh weiter. #sprecher:zoe #stimmung:laechelt
 -> testteam_gitter_offen
 
 === testteam_gitter_durch ===

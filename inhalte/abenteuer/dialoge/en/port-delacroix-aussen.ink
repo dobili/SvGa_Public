@@ -50,6 +50,7 @@ VAR hatGummistiefel = false
 VAR nadelSummitCity = 0
 VAR angesehenBauzaun = false
 VAR abschiedPortDelacroixGesehen = false
+VAR abschiedGesehen = false
 VAR tiefpunktGesehen = false
 // Aus port-delacroix-turnhalle.ink: Clubkampf gewertet (Sieg, Remis oder Notausgang nach drei
 // Niederlagen). Der Wüstenzug fährt auch ohne Nadel. Hier nur gelesen.
@@ -196,7 +197,12 @@ From a kitchen nearby comes the smell of sugared dough. #sprecher:erzaehler
 
 // Gutachten L3.10: der Rahmen beim ersten Brett, gleich an welchem Haus.
 === brett_erstes ===
-Knocking on strangers' doors, in a town where yesterday they said you cheat. Nobody slams the door. #sprecher:erzaehler
+Knocking on strangers' doors, in a town where {abschiedPortDelacroixGesehen:they once|yesterday they} said you cheat. Nobody slams the door. #sprecher:erzaehler
+{ambroseSprichtWieder:
+    // Erst später im Spiel gesammelt (Prüfrunde 24.12.2026): Ambrose spricht längst wieder.
+    {not abschiedGesehen: Look at the edges. Somebody learned on every one of them. #sprecher:ambrose #stimmung:laechelt}
+    -> END
+}
 Nobody is talking beside you. Nobody says “move fourteen”. #sprecher:erzaehler
 It's quiet in your head, for the first time since summer. It's good. #sprecher:erzaehler #pause
 And it's like a missing tooth. #sprecher:erzaehler
@@ -210,7 +216,7 @@ Four boards on the cart. You push it to the gym. #sprecher:erzaehler
 -> END
 
 === bretter_nacht ===
-It's too late for today. You sleep in the emergency tent next to Mom. #sprecher:erzaehler #licht:nacht #uhr:nacht
+It's too late for today. {abschiedPortDelacroixGesehen:Miss Odile finds you a bed for the night.|You sleep in the emergency tent next to Mom.} #sprecher:erzaehler #licht:nacht #uhr:nacht
 ->->
 
 === bretter_turnhalle ===
@@ -219,12 +225,19 @@ In the gym Miss Odile sorts what you've brought. What doesn't match, she puts to
 She sings softly while she works, something in French that sounds very old. #sprecher:erzaehler
 At the other end Remy is tuning his trumpet. He looks at the cart. #sprecher:erzaehler #schwenk:remy
 Then he looks away. #sprecher:erzaehler
-* [Go to the tent]
+* {not abschiedPortDelacroixGesehen} [Go to the tent]
+* {abschiedPortDelacroixGesehen} [Go outside]
 - Remy packs away his trumpet. He and Lou head out, down to the harbour. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
 // Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
 {tageszeit == "abend" or tageszeit == "nacht": -> bretter_nacht ->}
 At the quay Remy rehearses with the brass band. You listen from a bollard. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13
 Later Remy keeps playing on his own, the trumpet against the water. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
+{abschiedPortDelacroixGesehen:
+    // Mama und das Feldbett im Notzelt gibt es nach der Abreise nicht mehr.
+    In the evening the gym is quiet. Miss Odile counts the boards once more. There are four more of them. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
+    ~ reise("portDelacroix.aussen", "turnhalleTuer")
+    -> END
+}
 In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend #szenenbild:aus
 “Maple Falls! We play under the old stone bridge now.” #sprecher:erzaehler
 “We've got a roof, no walls. Tamsin says that counts as a pavilion.” #sprecher:erzaehler

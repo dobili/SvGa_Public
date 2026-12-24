@@ -25,6 +25,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
 VAR tabletNachtGesehen = false
+VAR aussageGesehen = false
 VAR held = "Du"
 VAR glasbrueckeGesehen = false
 VAR buchseiten = 0
@@ -197,7 +198,10 @@ Auf dem Boden glänzt ein Anstecker: „ZERO – Spiel wie die Zukunft.“ #spre
 }
 In der Mitte der Brücke liegt etwas auf dem Glas. Klein, hautfarben, wie ein Kieselstein, ein Ohrstöpsel. #sprecher:erzaehler
 Er ist schwerer, als er sein sollte. An einer Seite ist ein winziges Loch, darin glänzt etwas Metallenes. #sprecher:erzaehler
-{tabletNachtGesehen:
+{
+- aussageGesehen:
+    Seit Novas Aussage weißt du, was das ist. Dieser hier spricht mit niemandem mehr. #sprecher:erzaehler
+- tabletNachtGesehen:
     Hat jemand verloren, denkst du. #sprecher:erzaehler
 - else:
     Hat jemand verloren. #sprecher:juno #stimmung:nachdenklich
@@ -289,12 +293,19 @@ Weiß hat die Dame schon draußen, und der Chat stimmt über meinen Zug ab. #spr
 - else:
     Gut gespielt! Der Chat war heute auf meiner Seite. #sprecher:kiki #stimmung:froh
 }
-Der Chat jubelt. Dann friert das Bild auf dem Laptop ein. #sprecher:erzaehler
-Am Funkmast neben der Brücke blinkt eine rote Leuchte: „Testfeld Signal“. #sprecher:erzaehler
-Das ist jedes Mal so, wenn die da testen. Perfect Move sponsert mich. #sprecher:kiki #stimmung:still
-Ich frage lieber nicht, was sie testen. #sprecher:kiki #stimmung:still
-{(not abschiedGesehen and not ambroseSchweigt()):
-    Ein Mast, der blinkt, wenn Bilder abreißen. Merk ihn dir. #sprecher:ambrose #stimmung:nachdenklich
+// Nach Novas Aussage (Prüfrunde 24.12.2026): keine Tests mehr, kein Geld von Perfect Move.
+{aussageGesehen:
+    Der Chat jubelt, und das Bild auf dem Laptop läuft einfach weiter. #sprecher:erzaehler
+    Früher ist es an der Stelle eingefroren. Seit Nova geredet hat, kein einziges Mal. #sprecher:kiki #stimmung:froh
+    Den Sponsor hab ich auch gewechselt. Jetzt sind es Kekse. #sprecher:kiki #stimmung:lacht
+- else:
+    Der Chat jubelt. Dann friert das Bild auf dem Laptop ein. #sprecher:erzaehler
+    Am Funkmast neben der Brücke blinkt eine rote Leuchte: „Testfeld Signal“. #sprecher:erzaehler
+    Das ist jedes Mal so, wenn die da testen. Perfect Move sponsert mich. #sprecher:kiki #stimmung:still
+    Ich frage lieber nicht, was sie testen. #sprecher:kiki #stimmung:still
+    {(not abschiedGesehen and not ambroseSchweigt()):
+        Ein Mast, der blinkt, wenn Bilder abreißen. Merk ihn dir. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 Hier, ein Foto vom Ringlicht, signiert. Der Chat mochte dich. #sprecher:kiki #stimmung:froh
 ~ gibFund("fotoLive")

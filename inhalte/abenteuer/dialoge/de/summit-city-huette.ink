@@ -227,8 +227,8 @@ Was willst du? #sprecher:ward #stimmung:nachdenklich
 ~ wardLaurieGesagt = true
 // Spieltest S5 (9.12.2026): Mama kam am Vorabend schon mit herein. Jetzt kommt sie am Morgen den
 // Pfad herauf und durch die Tür (orte.json summitCity.mutterHuette, auftritt.wartet).
-Heute nicht mehr. Schlaf dich aus. Um eine Nadel spielt man nicht müde. #sprecher:ward #stimmung:neutral
-Am Morgen kommt Mama den Pfad herauf. Zum ersten Mal ist sie hier oben. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen
+Heute nicht. Schlaf dich aus. Um eine Nadel spielt man nicht müde. #sprecher:ward #stimmung:neutral
+Am nächsten Morgen kommt Mama den Pfad herauf. Zum ersten Mal ist sie hier oben. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen
 {rivale} wärmt sich am Kamin, Mr. Haraldsens Schal um den Hals, der {rv_ihm} viel zu lang ist. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held;victorHuette>10,4
 Sie und Ward sehen einander an, quer durch die Hütte. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich

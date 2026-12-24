@@ -86,7 +86,7 @@ Sie kam aus Lagos und hat im ganzen Staat Turniere gespielt. #sprecher:boateng #
 Die Männer mochten das nicht. #sprecher:boateng #stimmung:bitter
 Er lächelt auf das Brett hinunter. #sprecher:erzaehler
 Sie hat gewartet. Immer. #sprecher:boateng #stimmung:froh
-Bis einer zu früh gekommen ist. #sprecher:boateng #stimmung:froh
+Bis einer zu früh angegriffen hat. #sprecher:boateng #stimmung:froh
 * [„Was ist aus ihr geworden?“]
     Er streicht das Paketband glatt. #sprecher:erzaehler #pause:2
 * [Nichts fragen]
@@ -121,9 +121,9 @@ Die Züge sind englisch notiert, K für König, Kt für Springer. #sprecher:boat
 Er schreibt die Züge Zeile für Zeile in heutiger Notation auf einen Zettel und reicht ihn dir. #sprecher:erzaehler
 // Gutachten K1.6: Welche Partie es ist, bleibt offen bis zum Steg.
 {abschiedGesehen:
-    Es sind seine Züge. In seiner eigenen Hand. #sprecher:erzaehler #pause:2
+    Es sind seine Züge. Von seiner eigenen Hand geschrieben. #sprecher:erzaehler #pause:2
 - else:
-    Das sind Züge von mir. In meiner eigenen Hand. #sprecher:ambrose #stimmung:traurig #pause:2
+    Das sind Züge von mir. Von meiner eigenen Hand geschrieben. #sprecher:ambrose #stimmung:traurig #pause:2
     Ich hatte vergessen, wie ich schrieb. #sprecher:ambrose #stimmung:nachdenklich
 }
 * [„Danke, Mr. Boateng.“]

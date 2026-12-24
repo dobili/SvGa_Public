@@ -134,7 +134,7 @@ Sechzehn Punkte für Silber, zweiundzwanzig für Gold. Du hast … {ligapunkte()
 - ligapunkte() >= 22:
     Gold-Liga. Und es ist mir vollkommen egal. #sprecher:juno #stimmung:froh
 - ligapunkte() >= 16:
-    Du spielst in der Silberliga. Und es ist mir vollkommen egal. #sprecher:juno #stimmung:froh
+    Du spielst in der Silber-Liga. Und es ist mir vollkommen egal. #sprecher:juno #stimmung:froh
 - else:
     Bronze-Liga. Du bist dabei, und alles andere ist mir vollkommen egal. #sprecher:juno #stimmung:froh
 }
@@ -211,7 +211,7 @@ Er steht neben dir, die Hände auf dem Rücken. Durch ihn hindurch siehst du die
 * [„Hast du es gesehen?“]
 - Jeden Zug. Ich habe an der Wand gestanden und mir auf die Zunge gebissen. #sprecher:ambrose #stimmung:laechelt
 Die Großmeisterin hat mich angesehen, als wüsste sie es. #sprecher:ambrose #stimmung:laechelt
-Ich habe mir gewünscht, dass du im Halbfinale den stillen Zug siehst. Dass du danach so spielst, habe ich nicht zu wünschen gewagt. #sprecher:ambrose #stimmung:laechelt
+Du weißt, was ich mir in Ghost Town gewünscht habe. Eine so schöne Partie habe ich nicht zu wünschen gewagt. #sprecher:ambrose #stimmung:laechelt
 * [„War es richtig?“]
 - Ich weiß es nicht. Ich habe es nicht nachgerechnet. #sprecher:ambrose #stimmung:lacht
 Ich wollte nicht. #sprecher:ambrose #stimmung:lacht

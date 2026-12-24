@@ -466,7 +466,7 @@ Ten moves. No fidgeting. #sprecher:rosa #stimmung:laechelt
 === rosa_duell ===
 ~ beginnePartie("cedarCreek.rosaDuell")
 // textgegenstand (9.12.2026, handlung_ort): kein Tisch auf der Karte; die Partie zeigt das Brett.
-Rosa flips open the magnetic board on her knees. The pieces click into their squares. #sprecher:erzaehler
+Rosa flips open the magnetic board and holds it out to you. The pieces click into their squares. #sprecher:erzaehler
 -> END
 
 === rosa_nach_sieg ===
@@ -652,7 +652,7 @@ The river path ends at the Cedar Creek bus stop. #sprecher:erzaehler
 === zedernwald ===
 {
 - not endeAkt1Gesehen:
-    A narrow forest track leads in among the cedars. It's too late for that today; better take the bus. #sprecher:erzaehler
+    A narrow forest track leads in among the cedars, far away from here. Today you have things to do in Cedar Creek. #sprecher:erzaehler
     -> END
 - aufbruchRivertonGesehen:
     The forest track to Riverton.{junoDabei(): Juno is already walking a little way ahead.} #sprecher:erzaehler

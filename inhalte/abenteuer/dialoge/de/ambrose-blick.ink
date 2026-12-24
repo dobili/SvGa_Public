@@ -135,7 +135,7 @@ Die Kühe sind die alten geblieben. Das beruhigt mich. #sprecher:ambrose #stimmu
 * [Die Kühe schauen uns an. #gedanke]
     Wie Zuschauer bei einer langen Partie. Geduldig, und ohne ein Wort zu verstehen. #sprecher:ambrose #stimmung:lacht
 * [Wie lange hättest du gebraucht? #gedanke]
-    Mit der Kutsche einen Vormittag. Zu Fuß so lange wie wir, nur in schlechteren Schuhen. #sprecher:ambrose #stimmung:nachdenklich
+    Mit der Kutsche eine Stunde, wenn kein Rad brach. Zu Fuß so lange wie wir, nur in schlechteren Schuhen. #sprecher:ambrose #stimmung:nachdenklich
 * [Hier fährt auch ein Bus. #gedanke]
     Der gelbe Kasten voller Kinder? Ich gehe lieber. Im Gehen denkt es sich besser. #sprecher:ambrose #stimmung:laechelt
 - -> END
@@ -356,7 +356,7 @@ So hoch über dem Wasser, und nichts wackelt. Ich gehe trotzdem in der Mitte, we
 === blick_lockport_aussen_schleuse ===
 {ambroseFehlt(): -> END}
 Eine Schleuse. Man sperrt das Wasser ein, hebt ein Schiff wie auf einer Hand und lässt es wieder frei. #sprecher:ambrose #stimmung:froh
-Ich habe als Junge stundenlang an einer gestanden. Es ist das geduldigste Bauwerk, das ich kenne. #sprecher:ambrose #stimmung:nachdenklich
+Ich habe auf Reisen einmal einen halben Tag an einer gestanden. Es ist das geduldigste Bauwerk, das ich kenne. #sprecher:ambrose #stimmung:nachdenklich
 * [Du und geduldig? #gedanke]
     Ich sagte, das Bauwerk ist geduldig. Von mir war nicht die Rede. #sprecher:ambrose #stimmung:lacht
 * [Wie ein Bauer auf dem Weg zur Dame. #gedanke]

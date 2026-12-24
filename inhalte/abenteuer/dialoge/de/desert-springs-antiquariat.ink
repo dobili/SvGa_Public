@@ -230,14 +230,16 @@ Wartet. Ich hole Kiste sieben herauf. #sprecher:okoro #stimmung:laechelt
 -> kiste_keller
 
 === kiste_keller_angebot ===
-Kiste sieben. Mr. Okoro holt sie herauf. #sprecher:victor #stimmung:ernst
--> kiste_keller
+Kiste sieben. Das Heft liegt noch da. #sprecher:victor #stimmung:ernst
+-> kiste_keller.wahl
 
 === kiste_keller ===
 Mr. Okoro stellt die siebte Kiste auf den Tresen. Sie ist die schwerste von allen. #sprecher:erzaehler #schwenk:okoro
 Obenauf liegt ein Heft mit Leineneinband: Brückenrechnungen, Lastfälle, Nieten. Dazwischen Endspielstudien, sauber wie mit dem Lineal gezogen. #sprecher:erzaehler
 Auf einer Seite steht eine Studie ohne Lösung. Nur ein Satz darunter: „Wer am Zug ist, gewinnt. Für den, der nach mir kommt.“ #sprecher:erzaehler
-{rivale} schiebt dir das Heft hin. Zusammen? #sprecher:erzaehler
+{rivale} schiebt dir das Heft hin. #sprecher:erzaehler
+Zusammen? #sprecher:victor #stimmung:laechelt
+- (wahl)
 + [Die Studie lösen]
     ~ beginneAufgaben("desertSprings.kisteSieben")
     -> END
@@ -249,7 +251,8 @@ Auf einer Seite steht eine Studie ohne Lösung. Nur ein Satz darunter: „Wer am
 // gelöst das Ende.
 === kiste_keller_danach ===
 {desertSpringsKisteSiebenBestanden: -> kiste_ende}
-{rivale} tippt auf das Brett. Da fehlt noch was. Der alte Hale hätte das gesehen. #sprecher:erzaehler
+{rivale} tippt auf das Brett. #sprecher:erzaehler
+Da fehlt noch was. Der alte Hale hätte das gesehen. #sprecher:victor #stimmung:nachdenklich
 Noch mal. Mit Lineal, wie er. #sprecher:victor #stimmung:ernst
 + [„Noch einmal.“]
     ~ beginneAufgaben("desertSprings.kisteSieben")
@@ -269,7 +272,7 @@ Nimm es mit. Ein Nachlass gehört dem, der weiterspielt. #sprecher:okoro #stimmu
 // Plausibilität (11.12.2026): Der Nachlass gehört {rivale}; {rv_er} gibt den Rechenschieber selbst weiter, mit Grund.
 Unter dem Heft liegt noch etwas. {rivale} nimmt es heraus und hält es dir hin. #sprecher:erzaehler
 Ein Rechenschieber aus Holz, mit einer Kerbe am Rand, wo ein Daumen ihn hundert Jahre lang gehalten hat. #sprecher:erzaehler
-Nimm du ihn. Du hast die Studie mitgerechnet, ich hab nur zugesehen. #sprecher:victor #stimmung:laechelt
+Nimm du ihn. Du hast die Studie gelöst, ich hab nur zugesehen. #sprecher:victor #stimmung:laechelt
 ~ gibFund("rechenschieber")
 Ich nehme den Bus zurück nach Silicon Bay. Ich schreib dir wieder eine Karte. #sprecher:victor #stimmung:laechelt
 {rivale} geht mit dem Heft hinaus. #sprecher:erzaehler #gehe:victor>antiquariatAusgang>nebenbei

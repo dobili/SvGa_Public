@@ -219,7 +219,7 @@ He wrote back. One word. #sprecher:ambrose #stimmung:bitter
 }
 
 === programmheft_zu ===
-A thin, yellowed booklet. It's in a box you're not supposed to open yet. #sprecher:erzaehler
+{archivGeordnet or nadelCedarCreek > 0:A thin, yellowed booklet, at the very bottom of the box. First the newspaper on top.|A thin, yellowed booklet. It's in a box you're not supposed to open yet.} #sprecher:erzaehler
 -> END
 
 === erinnerung ===
@@ -284,7 +284,7 @@ That is chess. Not all this counting. #sprecher:ambrose #stimmung:laechelt
 {ambroseNenntNamen: -> END}
 ~ ambroseNenntNamen = true
 Above you the clock strikes. You don't count. #sprecher:erzaehler #klang:turmuhr #musik:aus
-You put the newspaper back, the program on top. #sprecher:erzaehler
+You put the program back, the newspaper on top. #sprecher:erzaehler
 As you go to close the lid, he says: #sprecher:erzaehler
 {held}. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 He has never called you by name before. Always just “child”. #sprecher:erzaehler

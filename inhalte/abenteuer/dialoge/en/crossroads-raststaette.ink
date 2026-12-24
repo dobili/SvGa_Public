@@ -55,6 +55,7 @@ VAR theoTabletZurueck = false
 // Aus weg-ironwood-silicon (Glasbrücke): der Ohrstöpsel ist ein Fund, kein Muss.
 VAR ohrstoepselGefunden = false
 // Gutachten M3.9: Der Abend im Kaffeehaus erst, wenn draußen alle gesprochen sind.
+VAR arenaGesehen = false
 VAR slickCrossroadsGetroffen = false
 VAR miraCrossroadsGetroffen = false
 VAR bigJoeCrossroadsGetroffen = false
@@ -386,8 +387,10 @@ The table will still be here when you feel like another. #sprecher:ambrose #stim
 }
 ~ postkarteGefunden = true
 Next to the shelves stands a spinning rack of postcards. One shows all the towns at once: Maple Falls, the Cedar Creek library, the pavilion, the factory halls, the glass bridge, the music house, the canyon, the cable car. #sprecher:erzaehler
-We've been everywhere! This one's going in the journal. #sprecher:juno #stimmung:froh
-Right at the back, on the last page. #sprecher:juno #stimmung:froh
+{not arenaGesehen and not abschiedGesehen:
+    Every town is on it! This one's going in the journal. #sprecher:juno #stimmung:froh
+    Right at the back, on the last page. #sprecher:juno #stimmung:froh
+}
 ~ gibFund("postkarteStaedte")
 -> END
 

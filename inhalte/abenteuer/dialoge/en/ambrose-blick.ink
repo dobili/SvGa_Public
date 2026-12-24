@@ -135,7 +135,7 @@ The cows have stayed the same. That reassures me. #sprecher:ambrose #stimmung:la
 * [The cows are looking at us. #gedanke]
     Like spectators at a long game. Patient, and without understanding a word. #sprecher:ambrose #stimmung:lacht
 * [How long would it have taken you? #gedanke]
-    By coach, a morning. On foot as long as us, only in worse shoes. #sprecher:ambrose #stimmung:nachdenklich
+    By coach, an hour, if no wheel broke. On foot as long as us, only in worse shoes. #sprecher:ambrose #stimmung:nachdenklich
 * [There's a bus, too. #gedanke]
     The yellow box full of children? I'd rather walk. One thinks better walking. #sprecher:ambrose #stimmung:laechelt
 - -> END
@@ -239,7 +239,7 @@ Our washerwoman would have wept. For joy, I presume. #sprecher:ambrose #stimmung
 * [You just have to wait. #gedanke]
     Waiting I can do. I've had more practice at it than anyone in this room. #sprecher:ambrose #stimmung:nachdenklich
 * [You can play chess while you wait. #gedanke]
-    At last a sensible thought in this century. Set up. #sprecher:ambrose #stimmung:froh
+    At last a sensible thought in this century. Set up the board. #sprecher:ambrose #stimmung:froh
 - -> END
 
 // ============================================================ Akt 2: Weg nach Riverton, Riverton
@@ -356,7 +356,7 @@ So high above the water, and nothing sways. I'll walk in the middle all the same
 === blick_lockport_aussen_schleuse ===
 {ambroseFehlt(): -> END}
 A lock. You shut the water in, lift a ship as if on a hand and set it free again. #sprecher:ambrose #stimmung:froh
-As a boy I stood at one for hours. It's the most patient structure I know. #sprecher:ambrose #stimmung:nachdenklich
+On my travels I once stood at one for half a day. It's the most patient structure I know. #sprecher:ambrose #stimmung:nachdenklich
 * [You, patient? #gedanke]
     I said the structure is patient. Nobody mentioned me. #sprecher:ambrose #stimmung:lacht
 * [Like a pawn on its way to becoming a queen. #gedanke]

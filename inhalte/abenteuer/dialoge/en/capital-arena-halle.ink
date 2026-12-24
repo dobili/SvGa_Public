@@ -397,7 +397,7 @@ I saw it. In Silicon Bay, in January. #sprecher:victor #stimmung:bitter
 And I didn't tell anyone who could have done something. #sprecher:victor #stimmung:bitter
 In Summit City I had one in my own pocket. I wore it. #sprecher:victor #stimmung:bitter
 * [Look at {rivale}]
-- {victorCedarCreekGesehen:Someone asked me whether I enjoy this. A year ago, at a bus stop. It took me a year to answer.|For years I never asked myself whether I enjoy this. It took me a year to ask.} #sprecher:victor #stimmung:nachdenklich
+- {victorCedarCreekGesehen:Someone asked me whether I enjoy this. A year ago, at a bus stop. It took me a year to answer.|For years I never asked myself whether I enjoy this. This year I started to.} #sprecher:victor #stimmung:nachdenklich
 Nobody claps. But at the back, by the wall, Ward draws herself up, very straight. #sprecher:erzaehler #schwenk:wardHalle
 Then Big Joe, down by the stands, with hands like shovels. #sprecher:erzaehler #schwenk:bigJoeHalle
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Auf der Tribüne sitzen alle (Bild ohne Stehende, Bildwunsch); die Clubs stehen in der Halle.
@@ -466,7 +466,7 @@ Then I'll learn that you didn't need me. That would be a lovely day too. #sprech
 ~ halbfinaleVorne = zugerratenVorne
 {zugerratenTurm:
     {zugerratenVorne:You are already doing well. But you see something more.|You see something. Not a rescue: an attack.} #sprecher:erzaehler #musik:aus
-    A rook, and a square right in the middle of his position. The rook goes right into his position, and behind it is his king. #sprecher:erzaehler
+    A rook, and a square right in the middle of his position. Behind it stands his king. #sprecher:erzaehler
 - else:
     {zugerratenVorne:You are already doing well. But you see something more.|You see something. Not a rescue: an attack.} #sprecher:erzaehler #musik:aus
     There's a move. It looks wrong, and behind it is his king. #sprecher:erzaehler
@@ -526,7 +526,7 @@ I only watched. It was a lovely day. #sprecher:ambrose #stimmung:froh
 -> halbfinale_zum_gang
 
 === halbfinale_mit_dir ===
-{zugerratenTurm:Ambrose looks at your rook, right in the middle of his position.|Ambrose looks at the board, at the move you made together.} #sprecher:erzaehler #musik:mit.dir
+{zugerratenTurm:Ambrose looks at your rook, right in the middle of Kade's position.|Ambrose looks at the board, at the move you made together.} #sprecher:erzaehler #musik:mit.dir
 {zugerratenTurm:Eighteen fifty-eight. A rook, right into the middle of his position.|Eighteen fifty-eight. A move that looked wrong, right into the middle of his position.} #sprecher:ambrose #stimmung:nachdenklich
 He raises the hand that lay on yours. It's almost transparent. #sprecher:erzaehler
 That is my immortal game. With you. #sprecher:ambrose #stimmung:froh #pause:2
@@ -598,8 +598,8 @@ And watch the back rank. #sprecher:mutter #stimmung:laechelt
 === vor_dem_finale_ambrose ===
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 52): Über dem Fanshop hängt kein Bildschirm; die Bildschirme hängen an der Nordwand.
 Ambrose looks up at the dark screens on the wall, as if trying one last time to understand something. #sprecher:erzaehler #musik:ambrose.scherzo #geist:ambrose
-* [“Games running there that nobody plays.”]
-- That much I've grasped. I only wonder who's sitting inside. #sprecher:ambrose #stimmung:lacht
+* [“There were games on there that nobody played.”]
+- That much I've grasped. I only wonder who was sitting inside. #sprecher:ambrose #stimmung:lacht
 I'm saying nothing today. Not a word, not before, not during. #sprecher:ambrose #stimmung:laechelt
 No cards. The board belongs to the two of you. #sprecher:ambrose #stimmung:laechelt
 I'll stand at the back, with the grandmaster. She turns her head every time I stand next to her. #sprecher:ambrose #stimmung:froh
@@ -618,7 +618,7 @@ Your hands aren't shaking anymore. #sprecher:erzaehler #pause:2
 - else:
     ~ finaleTischGesehen = true
     The final isn't until tonight. Come on, I'll show you the city until then. #sprecher:nova #stimmung:laechelt #gehe:nova>held
-    Until evening Nova shows you the city. In the lobby of the players' hotel hang chandeliers and chess pictures without writing. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover #uhr:11
+    Until evening Nova shows you the city. In the lobby of the players' hotel hang chandeliers and old chess pictures. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover #uhr:11
     By the river you lean on the railing, an old stone bridge before you in the low sun. Nova tells you how her father brought the device home for the first time. #sprecher:erzaehler #szenenbild:brueckeNovaFlussPullover #uhr:18
     In the evening a gong calls everyone into the hall. #sprecher:erzaehler #musik:aus #klang:gong #uhr:abend #gehe:held>13,7 #szenenbild:aus
     On the stage stands a single table with a wooden board, under a spotlight. #sprecher:erzaehler
@@ -823,7 +823,7 @@ This makes our statement twice as weighty. I'll submit it today – thank you. #
 === turniertafel ===
 {
 - vorrundeGeschafft:
-    On the board your name stands in the semifinal. Underneath, in chalk: “Played honestly.” #sprecher:erzaehler
+    On the board your name stands in the {ausgangCapitalArenaHalbfinale == "sieg":final|semifinal}. Underneath, in chalk: “Played honestly.” #sprecher:erzaehler
 - else:
     On the tournament board stands your score: {punktetext()} out of 4 points. You go through at {schwellentext()}. #sprecher:erzaehler
 }

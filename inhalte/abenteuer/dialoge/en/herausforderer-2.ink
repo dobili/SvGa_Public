@@ -178,7 +178,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 - ausgangHerausfordererHenry == "niederlage":
     {
     - partienHerausfordererHenry >= siegeHerausfordererHenry + remisHerausfordererHenry + 2:
-        {endeHerausfordererHenry == "matt":Checkmate again! Twice in a row!|Won again! Twice in a row!} #sprecher:botHenry #stimmung:lacht
+        {endeHerausfordererHenry == "matt":Checkmate again! I can do this!|Won again! I can do this!} #sprecher:botHenry #stimmung:lacht
     - else:
         {endeHerausfordererHenry == "matt":Mate! Told you so. Right away!|Won! Told you so. Right away!} #sprecher:botHenry #stimmung:lacht
     }
@@ -310,7 +310,7 @@ It's just my own mistakes I don't see as fast. They're quieter. #sprecher:botDer
 -> bot_derya_angebot
 
 === bot_derya_wieder ===
-My train's late. As always. Another one? #sprecher:botDerya #stimmung:laechelt
+My train's late. As always. {partienHerausfordererDerya > 0:Another one|A game}? #sprecher:botDerya #stimmung:laechelt
 {siegeHerausfordererDerya == 0: -> bot_derya_rat ->}
 -> bot_derya_angebot
 
@@ -570,7 +570,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 - ausgangHerausfordererRolf == "niederlage":
     {
     - partienHerausfordererRolf >= siegeHerausfordererRolf + remisHerausfordererRolf + 2:
-        Right again! Two beautiful moves that win. That's a good day. #sprecher:botRolf #stimmung:lacht
+        Right again! Another beautiful move that wins. That's a good day. #sprecher:botRolf #stimmung:lacht
     - else:
         Did you see that sacrifice? I think it was even sound! #sprecher:botRolf #stimmung:lacht
     }
@@ -604,7 +604,7 @@ I play without tricks, I just go for it. My grandson Tom charges ahead; I don't.
 -> bot_herr_wolff_angebot
 
 === bot_herr_wolff_wieder ===
-{abschiedGesehen:The championship, eh? Tom read it to me from the paper, twice. Another game?|The old board is waiting. Another game?} #sprecher:botHerrWolff #stimmung:laechelt
+{abschiedGesehen:The championship, eh? Tom read it to me from the paper, twice.|The old board is waiting.} {partienHerausfordererHerrWolff > 0:Another|A} game? #sprecher:botHerrWolff #stimmung:laechelt
 {siegeHerausfordererHerrWolff == 0: -> bot_herr_wolff_rat ->}
 -> bot_herr_wolff_angebot
 

@@ -308,7 +308,7 @@ Jakob always wants to trade her off. Sometimes I trade her myself by accident. A
 -> bot_pia_angebot
 
 === bot_pia_wieder ===
-My queen has recovered. Another one? #sprecher:botPia #stimmung:laechelt
+{partienHerausfordererPia > 0:My queen has recovered. Another one?|My queen is ready. A game?} #sprecher:botPia #stimmung:laechelt
 {siegeHerausfordererPia == 0: -> bot_pia_rat ->}
 -> bot_pia_angebot
 
@@ -406,7 +406,7 @@ Pawn structure? Endgame? Boring. I want things to go bang. #sprecher:botYusuf #s
 -> bot_yusuf_angebot
 
 === bot_yusuf_wieder ===
-Another one? I'm in the mood for a bang. #sprecher:botYusuf #stimmung:laechelt
+{partienHerausfordererYusuf > 0:Another one|A game}? I'm in the mood for a bang. #sprecher:botYusuf #stimmung:laechelt
 {siegeHerausfordererYusuf == 0: -> bot_yusuf_rat ->}
 -> bot_yusuf_angebot
 
@@ -568,7 +568,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 - ausgangHerausfordererSvenja == "niederlage":
     {
     - partienHerausfordererSvenja >= siegeHerausfordererSvenja + remisHerausfordererSvenja + 2:
-        It worked again! Two dreams in one day! #sprecher:botSvenja #stimmung:lacht
+        It worked again! Another dream come true! #sprecher:botSvenja #stimmung:lacht
     - else:
         It worked! The great sacrifice! I can't believe it. #sprecher:botSvenja #stimmung:lacht
     }
@@ -659,16 +659,16 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     - siegeHerausfordererPhilipp >= 3:
         I think a king is worth more than all the coins. I'll have to redo my books. #sprecher:botPhilipp #stimmung:laechelt
     - siegeHerausfordererPhilipp == 2:
-        More pawns again and still lost. The sums don't add up. #sprecher:botPhilipp #stimmung:ueberrascht
+        Counted carefully again and still lost. The sums don't add up. #sprecher:botPhilipp #stimmung:ueberrascht
     - else:
-        I had more pawns. And I still lost. That doesn't fit in any ledger. #sprecher:botPhilipp #stimmung:ueberrascht
+        I counted every pawn. And I still lost. That doesn't fit in any ledger. #sprecher:botPhilipp #stimmung:ueberrascht
     }
 - ausgangHerausfordererPhilipp == "niederlage":
     {
     - partienHerausfordererPhilipp >= siegeHerausfordererPhilipp + remisHerausfordererPhilipp + 2:
         In the black again. I'm keeping accounts on you. #sprecher:botPhilipp #stimmung:lacht
     - else:
-        Balance: one pawn up, one game won. Very tidy. #sprecher:botPhilipp #stimmung:lacht
+        Balance: one game won, nothing given away. Very tidy. #sprecher:botPhilipp #stimmung:lacht
     }
 - ausgangHerausfordererPhilipp == "remis":
     {remisHerausfordererPhilipp >= 2:Another draw. Balanced books.|A draw. Balanced books.} #sprecher:botPhilipp #stimmung:laechelt
@@ -800,7 +800,7 @@ I write down every game, Jakob's and Pia's too. That way you can see who's impro
 -> bot_ella_angebot
 
 === bot_ella_wieder ===
-New page in the notebook. Another game? #sprecher:botElla #stimmung:laechelt
+New page in the notebook. {partienHerausfordererElla > 0:Another|A} game? #sprecher:botElla #stimmung:laechelt
 {siegeHerausfordererElla == 0: -> bot_ella_rat ->}
 -> bot_ella_angebot
 

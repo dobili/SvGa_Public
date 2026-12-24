@@ -312,7 +312,7 @@ Meine große Schwester Mara misst im Pegelhaus von Riverton den Fluss. Sie sagt,
 -> bot_erik_angebot
 
 === bot_erik_wieder ===
-Na? Noch eine schnelle Runde? #sprecher:botErik #stimmung:laechelt
+Na? {partienHerausfordererErik > 0:Noch eine|Eine} schnelle Runde? #sprecher:botErik #stimmung:laechelt
 {siegeHerausfordererErik == 0: -> bot_erik_rat ->}
 -> bot_erik_angebot
 
@@ -376,7 +376,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererErik == "niederlage":
     {
     - partienHerausfordererErik >= siegeHerausfordererErik + remisHerausfordererErik + 2:
-        Schon wieder schneller! Ha, zweimal! #sprecher:botErik #stimmung:lacht
+        Schon wieder schneller! Ha! #sprecher:botErik #stimmung:lacht
     - else:
         Schneller gewesen! Ha! #sprecher:botErik #stimmung:lacht
     }
@@ -425,7 +425,7 @@ Meine Tochter wohnt in Cedar Creek, mit meinen Enkelinnen Marie und Lotte. Die E
 -> bot_opa_heinz_angebot
 
 === bot_opa_heinz_wieder ===
-Na, Landratte? Wieder ein Endspiel? #sprecher:botOpaHeinz #stimmung:laechelt
+Na, Landratte? {partienHerausfordererOpaHeinz > 0:Wieder ein|Lust auf ein} Endspiel? #sprecher:botOpaHeinz #stimmung:laechelt
 {siegeHerausfordererOpaHeinz == 0: -> bot_opa_heinz_rat ->}
 -> bot_opa_heinz_angebot
 
@@ -494,7 +494,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
         Am Ende bleibt immer wenig übrig. Und das wenige gehört mir. #sprecher:botOpaHeinz #stimmung:lacht
     }
 - ausgangHerausfordererOpaHeinz == "remis":
-    {remisHerausfordererOpaHeinz >= 2:Schon wieder remis. Zwei Könige, kein Wasser mehr.|Remis. Zwei Könige, kein Wasser mehr.} #sprecher:botOpaHeinz #stimmung:laechelt
+    {remisHerausfordererOpaHeinz >= 2:Schon wieder remis. Kein Wasser mehr unterm Kiel, für uns beide nicht.|Remis. Kein Wasser mehr unterm Kiel, für uns beide nicht.} #sprecher:botOpaHeinz #stimmung:laechelt
 - else:
     Dann eben später. Das Wasser wartet auch. #sprecher:botOpaHeinz #stimmung:neutral
     -> END
@@ -589,7 +589,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - partienHerausfordererLeyla >= siegeHerausfordererLeyla + remisHerausfordererLeyla + 2:
         Noch mal zack! Du lernst gerade die Gabel kennen, oder? #sprecher:botLeyla #stimmung:lacht
     - else:
-        Zack! Hast du die Gabel gesehen? Ich schon. #sprecher:botLeyla #stimmung:lacht
+        Zack! Gewonnen. Und beim nächsten Mal zeig ich dir eine Gabel. #sprecher:botLeyla #stimmung:lacht
     }
 - ausgangHerausfordererLeyla == "remis":
     {remisHerausfordererLeyla >= 2:Schon wieder remis. Keiner ist in die Falle getappt.|Remis. Keiner ist in die Falle getappt.} #sprecher:botLeyla #stimmung:laechelt

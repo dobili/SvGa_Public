@@ -312,7 +312,7 @@ My big sister Mara measures the river in the gauge house in Riverton. She says I
 -> bot_erik_angebot
 
 === bot_erik_wieder ===
-Well? Another quick round? #sprecher:botErik #stimmung:laechelt
+Well? {partienHerausfordererErik > 0:Another|A} quick round? #sprecher:botErik #stimmung:laechelt
 {siegeHerausfordererErik == 0: -> bot_erik_rat ->}
 -> bot_erik_angebot
 
@@ -376,7 +376,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 - ausgangHerausfordererErik == "niederlage":
     {
     - partienHerausfordererErik >= siegeHerausfordererErik + remisHerausfordererErik + 2:
-        Faster again! Ha, twice! #sprecher:botErik #stimmung:lacht
+        Faster again! Ha! #sprecher:botErik #stimmung:lacht
     - else:
         Faster! Ha! #sprecher:botErik #stimmung:lacht
     }
@@ -425,7 +425,7 @@ My daughter lives in Cedar Creek, with my granddaughters Marie and Lotte. I can'
 -> bot_opa_heinz_angebot
 
 === bot_opa_heinz_wieder ===
-Well, landlubber? Another endgame? #sprecher:botOpaHeinz #stimmung:laechelt
+Well, landlubber? {partienHerausfordererOpaHeinz > 0:Another|Fancy an} endgame? #sprecher:botOpaHeinz #stimmung:laechelt
 {siegeHerausfordererOpaHeinz == 0: -> bot_opa_heinz_rat ->}
 -> bot_opa_heinz_angebot
 
@@ -494,7 +494,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
         In the end there's always not much left. And that little bit belongs to me. #sprecher:botOpaHeinz #stimmung:lacht
     }
 - ausgangHerausfordererOpaHeinz == "remis":
-    {remisHerausfordererOpaHeinz >= 2:Another draw. Two kings, no more water.|A draw. Two kings, no more water.} #sprecher:botOpaHeinz #stimmung:laechelt
+    {remisHerausfordererOpaHeinz >= 2:Another draw. No more water under the keel, for either of us.|A draw. No more water under the keel, for either of us.} #sprecher:botOpaHeinz #stimmung:laechelt
 - else:
     Later, then. The water waits too. #sprecher:botOpaHeinz #stimmung:neutral
     -> END
@@ -589,7 +589,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - partienHerausfordererLeyla >= siegeHerausfordererLeyla + remisHerausfordererLeyla + 2:
         Zap again! You're getting to know the fork, aren't you? #sprecher:botLeyla #stimmung:lacht
     - else:
-        Bam! Did you see the fork? I did. #sprecher:botLeyla #stimmung:lacht
+        Bam! I won. And next time I'll show you a fork. #sprecher:botLeyla #stimmung:lacht
     }
 - ausgangHerausfordererLeyla == "remis":
     {remisHerausfordererLeyla >= 2:Another draw. Nobody fell into the trap.|A draw. Nobody fell into the trap.} #sprecher:botLeyla #stimmung:laechelt

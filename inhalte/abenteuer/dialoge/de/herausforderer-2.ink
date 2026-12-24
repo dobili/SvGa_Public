@@ -178,7 +178,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererHenry == "niederlage":
     {
     - partienHerausfordererHenry >= siegeHerausfordererHenry + remisHerausfordererHenry + 2:
-        {endeHerausfordererHenry == "matt":Schon wieder Matt! Zweimal hintereinander!|Schon wieder gewonnen! Zweimal hintereinander!} #sprecher:botHenry #stimmung:lacht
+        {endeHerausfordererHenry == "matt":Schon wieder Matt! Ich kann das!|Schon wieder gewonnen! Ich kann das!} #sprecher:botHenry #stimmung:lacht
     - else:
         {endeHerausfordererHenry == "matt":Matt! Hab ich doch gesagt. Sofort!|Gewonnen! Hab ich doch gesagt. Sofort!} #sprecher:botHenry #stimmung:lacht
     }
@@ -310,7 +310,7 @@ Nur meine eigenen Fehler sehe ich nicht so schnell. Die sind leiser. #sprecher:b
 -> bot_derya_angebot
 
 === bot_derya_wieder ===
-Mein Zug hat Verspätung. Wie immer. Noch eine? #sprecher:botDerya #stimmung:laechelt
+Mein Zug hat Verspätung. Wie immer. {partienHerausfordererDerya > 0:Noch eine|Eine Partie}? #sprecher:botDerya #stimmung:laechelt
 {siegeHerausfordererDerya == 0: -> bot_derya_rat ->}
 -> bot_derya_angebot
 
@@ -570,7 +570,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 - ausgangHerausfordererRolf == "niederlage":
     {
     - partienHerausfordererRolf >= siegeHerausfordererRolf + remisHerausfordererRolf + 2:
-        Schon wieder richtig! Zwei schöne Züge, die gewinnen. Das ist ein guter Tag. #sprecher:botRolf #stimmung:lacht
+        Schon wieder richtig! Noch ein schöner Zug, der gewinnt. Das ist ein guter Tag. #sprecher:botRolf #stimmung:lacht
     - else:
         Hast du das Opfer gesehen? Ich glaube, es war sogar richtig! #sprecher:botRolf #stimmung:lacht
     }
@@ -604,7 +604,7 @@ Ich spiele ohne Kniffe, einfach drauflos. Mein Enkel Tom stürmt los, ich nicht.
 -> bot_herr_wolff_angebot
 
 === bot_herr_wolff_wieder ===
-{abschiedGesehen:Die Meisterschaft, ja? Tom hat es in der Zeitung gelesen und mir vorgelesen, zweimal. Noch eine Partie?|Das alte Brett wartet. Noch eine Partie?} #sprecher:botHerrWolff #stimmung:laechelt
+{abschiedGesehen:Die Meisterschaft, ja? Tom hat es in der Zeitung gelesen und mir vorgelesen, zweimal.|Das alte Brett wartet.} {partienHerausfordererHerrWolff > 0:Noch eine|Eine} Partie? #sprecher:botHerrWolff #stimmung:laechelt
 {siegeHerausfordererHerrWolff == 0: -> bot_herr_wolff_rat ->}
 -> bot_herr_wolff_angebot
 

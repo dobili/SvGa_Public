@@ -504,7 +504,7 @@ Noch eine? Gern. Ich bin warm. #sprecher:sam #stimmung:laechelt
 * [„Noch einmal.“]
     ~ beginnePartie("mapleFalls.samPartie")
     -> END
-* [„Später.“]
+* [„Nicht jetzt.“]
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`).
@@ -527,7 +527,7 @@ Noch eine? Gern. Ich bin warm. #sprecher:sam #stimmung:laechelt
     * [„Noch einmal.“]
         ~ beginnePartie("mapleFalls.samPartie")
         -> END
-    * [„Später.“]
+    * [„Nicht jetzt.“]
         -> END
 - else:
     -> sam

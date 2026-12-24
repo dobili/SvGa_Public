@@ -78,7 +78,7 @@ Auf den Spieltisch fällt die Sonne in einer schrägen Säule durch das Loch im 
 Ich hab hier dreißig Jahre nach Gold gesucht. Ich glaub, ich hab die ganze Zeit auf was anderes gewartet. #sprecher:pruitt #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 6 und 7): Auf dem Tisch liegt schon das alte Saloonbrett; {held} und {rivale} gehen an den Tisch (vorher standen sie drei Felder daneben).
 Du schiebst das alte Brett des Saloons beiseite und legst deins auf den Tisch. Altes Holz, dunkle Ecken. #sprecher:erzaehler #bild:tagebuch_zettel #gehe:held>6,8;victor>11,8 #schwenk:gt10TischDunkel
-A. W. 1857. Daneben Junos Tagebuch mit acht eingeklebten Zetteln aus acht Städten. #sprecher:erzaehler
+A. W. 1857. Daneben Junos Tagebuch mit acht eingeklebten Zetteln, von Maple Falls bis Summit City. #sprecher:erzaehler
 {briefGelesen:
     Und Hales Brief mit dem gebrochenen Siegel, auf der Rückseite vier Züge in senkrechter Schrift. #sprecher:erzaehler
 }
@@ -177,7 +177,7 @@ Du weißt es nicht. #sprecher:erzaehler #pause:2
 {ausgangGhostTownFernpartie == "sieg":
     {rivale} sieht lange auf das Brett. Dann gibt {rv_er} dir die Hand. #sprecher:erzaehler
 - else:
-    Mehr ist nicht mehr zu wollen. Remis? #sprecher:victor #stimmung:laechelt
+    Mehr ist hier nicht zu holen. Remis? #sprecher:victor #stimmung:laechelt
     -> verzaehlt ->
 }
 Ambrose steht neben dem Tisch und sieht auf das ganze Brett. Er weint. #sprecher:erzaehler #stimmung:weintUndLaechelt #musik:aus #geist:ambrose

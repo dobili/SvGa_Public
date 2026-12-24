@@ -239,9 +239,9 @@ Sit down. #sprecher:ambrose #stimmung:nachdenklich
 You sit down on the edge. The dust is still warm from the day. #sprecher:erzaehler #stelle:held>47,20>sitzt:unten
 I have to tell you something. I think you already know. #sprecher:ambrose #stimmung:still
 {esIstStillGesagt:
-    In the forest I told you it had grown quiet. Since noon today it's more than that. #sprecher:ambrose #stimmung:nachdenklich
+    In the forest I told you it had grown quiet. Since the game in the saloon it's more than that. #sprecher:ambrose #stimmung:nachdenklich
 - else:
-    Since the mountain station I no longer see the position in the dark. Since noon today it's more than that. #sprecher:ambrose #stimmung:nachdenklich
+    Since the mountain station I no longer see the position in the dark. Since the game in the saloon it's more than that. #sprecher:ambrose #stimmung:nachdenklich
 }
 I'm lighter. The board doesn't hold me so tightly anymore. #sprecher:ambrose #stimmung:nachdenklich
 He studies his hand. It's more transparent than usual. #sprecher:erzaehler

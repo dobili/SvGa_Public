@@ -211,7 +211,7 @@ He stands beside you, hands behind his back. You can see the flags through him. 
 * [“Did you see it?”]
 - Every move. I stood by the wall and bit my tongue. #sprecher:ambrose #stimmung:laechelt
 The grandmaster looked at me as if she knew. #sprecher:ambrose #stimmung:laechelt
-I wished you would see the quiet move in the semifinal. That you would play like that afterwards, I didn't dare to wish. #sprecher:ambrose #stimmung:laechelt
+You know what I wished for in Ghost Town. A game this beautiful, I didn't dare to wish for. #sprecher:ambrose #stimmung:laechelt
 * [“Was it right?”]
 - I don't know. I didn't calculate it. #sprecher:ambrose #stimmung:lacht
 I didn't want to. #sprecher:ambrose #stimmung:lacht

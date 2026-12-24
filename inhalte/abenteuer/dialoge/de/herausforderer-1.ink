@@ -367,16 +367,16 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
     - siegeHerausfordererOmaErna >= 3:
         Du bist ja schlimmer als der Matrose, Kind. Der hat wenigstens immer verloren. #sprecher:botOmaErna #stimmung:laechelt
     - siegeHerausfordererOmaErna == 2:
-        Schon wieder kein Turm mehr da! Der Matrose hätte gelacht. #sprecher:botOmaErna #stimmung:ueberrascht
+        Schon wieder verloren! Der Matrose hätte gelacht. #sprecher:botOmaErna #stimmung:ueberrascht
     - else:
-        Na so was! Da hab ich eine Gabel gesucht und meinen Turm vergessen. #sprecher:botOmaErna #stimmung:ueberrascht
+        Na so was! Da hab ich nur nach Gabeln gesucht und alles andere vergessen. #sprecher:botOmaErna #stimmung:ueberrascht
     }
 - ausgangHerausfordererOmaErna == "niederlage":
     {
     - partienHerausfordererOmaErna >= siegeHerausfordererOmaErna + remisHerausfordererOmaErna + 2:
-        Noch eine Gabel! Die Enten kommen gar nicht mehr zurück. #sprecher:botOmaErna #stimmung:lacht
+        Schon wieder gewonnen! Die Enten kommen gar nicht mehr zurück. #sprecher:botOmaErna #stimmung:lacht
     - else:
-        Gabel! Hast du gehört, wie ich gejubelt habe? Die Enten sind weggeflattert. #sprecher:botOmaErna #stimmung:lacht
+        Gewonnen! Hast du gehört, wie ich gejubelt habe? Die Enten sind weggeflattert. #sprecher:botOmaErna #stimmung:lacht
     }
 - ausgangHerausfordererOmaErna == "remis":
     {remisHerausfordererOmaErna >= 2:Schon wieder remis. Das hat der Matrose damals auch immer gesagt, wenn er müde war.|Remis. Das hat der Matrose damals auch immer gesagt, wenn er müde war.} #sprecher:botOmaErna #stimmung:laechelt

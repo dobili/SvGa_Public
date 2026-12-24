@@ -38,7 +38,7 @@ VAR lorenVersucht = false
 The boards in front of the mine entrance are only leaning there now. You push them aside. The lantern throws a circle of light onto the rock. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Pruitt hat die Bretter für euch gelockert, weil ihr am Grab nach dem Fremden gefragt habt;
 // der Zettel sagt, warum im Grubenlogbuch etwas über ihn steht.
-{not logbuchGefunden: A note in Pruitt's handwriting is tucked into the first beam: “For the ones with the lantern. Gideon kept the shift log, and he wrote your stranger into it too. It’s in the chamber at the back. No farther than the chamber! You can keep the old miner’s lamp. Pruitt.” #sprecher:erzaehler}
+{not logbuchGefunden: A note in Pruitt's handwriting is tucked into the first beam: “For the ones with the lantern. Gideon is in the mine's logbook, and so is your stranger. It's in the chamber at the back. No farther than the chamber! You can keep the old miner’s lamp. Pruitt.” #sprecher:erzaehler}
 -> END
 
 === logbuch ===
@@ -51,7 +51,7 @@ The boards in front of the mine entrance are only leaning there now. You push th
 === logbuch_gefunden ===
 ~ logbuchGefunden = true
 The table drawer sticks, then it gives. Inside lies a logbook, its pages warped by water. The last entry is from 1866. #sprecher:erzaehler
-“February 1866. Gideon the blacksmith fetches two candles for the sick stranger above the store. Says he is still writing a letter.” #sprecher:erzaehler
+“February 1866. Gideon the blacksmith fetches two candles for the sick stranger above the store. The stranger is still writing a letter, he says.” #sprecher:erzaehler
 ~ gibFund("logbuch1866")
 Under it lies an old miner's lamp. #sprecher:erzaehler
 ~ gibFund("grubenlampe1866")
@@ -71,7 +71,7 @@ Under it lies an old miner's lamp. #sprecher:erzaehler
     The mine cart still sits crooked on the track. You've smudged a few chalk marks, but the endgames aren't solved. #sprecher:erzaehler
 - else:
     // Plausibilität Nebenquests (11.12.2026): Die Kreidestriche stammen aus Pruitts Jahren als Goldsucher; den Satz liest man darunter.
-    A mine cart on the track. On the sleepers, chalk marks from Mr. Pruitt's years as a prospector: lots of little endgames. #sprecher:erzaehler
+    A mine cart on the track. On the ties, chalk marks from Mr. Pruitt's years as a prospector: lots of little endgames. #sprecher:erzaehler
 }
 + [Solve the endgames.]
     ~ beginneAufgaben("goldmine.loren")

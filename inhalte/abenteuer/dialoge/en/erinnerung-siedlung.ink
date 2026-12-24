@@ -101,7 +101,7 @@ Move 39. Now I give check, with the queen. #sprecher:ambrose #stimmung:jung
 Yes. Then he takes her. #sprecher:ambrose #stimmung:jung
 He always trades when he can. I played it anyway, because it was right. #sprecher:ambrose #stimmung:jung
 For the first time in my life I didn't want to win before it was time. #sprecher:ambrose #stimmung:jung
-On the board his queen stands next to my king. 39… Qxg3+. #sprecher:erzaehler
+On the board Hale's queen stands next to the white king. 39… Qxg3+. #sprecher:erzaehler
 -> zug40
 
 === zug40 ===

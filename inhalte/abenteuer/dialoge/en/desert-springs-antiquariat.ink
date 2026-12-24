@@ -228,14 +228,16 @@ Wait here. I'll bring crate seven up. #sprecher:okoro #stimmung:laechelt
 -> kiste_keller
 
 === kiste_keller_angebot ===
-Crate seven. Mr. Okoro is bringing it up. #sprecher:victor #stimmung:ernst
--> kiste_keller
+Crate seven. The notebook is still there. #sprecher:victor #stimmung:ernst
+-> kiste_keller.wahl
 
 === kiste_keller ===
 Mr. Okoro sets the seventh crate on the counter. It is the heaviest of them all. #sprecher:erzaehler #schwenk:okoro
 On top lies a cloth-bound notebook: bridge calculations, load cases, rivets. In between, endgame studies, neat as if drawn with a ruler. #sprecher:erzaehler
 On one page there is a study with no solution. Just one sentence beneath it: “Whoever is to move, wins. For whoever comes after me.” #sprecher:erzaehler
-{rivale} slides the notebook over to you. Together? #sprecher:erzaehler
+{rivale} slides the notebook over to you. #sprecher:erzaehler
+Together? #sprecher:victor #stimmung:laechelt
+- (wahl)
 + [Solve the study]
     ~ beginneAufgaben("desertSprings.kisteSieben")
     -> END
@@ -247,7 +249,8 @@ On one page there is a study with no solution. Just one sentence beneath it: “
 // gelöst das Ende.
 === kiste_keller_danach ===
 {desertSpringsKisteSiebenBestanden: -> kiste_ende}
-{rivale} taps the board. Something's still missing. Old Hale would have seen it. #sprecher:erzaehler
+{rivale} taps the board. #sprecher:erzaehler
+Something's still missing. Old Hale would have seen it. #sprecher:victor #stimmung:nachdenklich
 Again. With a ruler, like him. #sprecher:victor #stimmung:ernst
 + [“One more time.”]
     ~ beginneAufgaben("desertSprings.kisteSieben")
@@ -267,7 +270,7 @@ Take it with you. A legacy belongs to whoever plays on. #sprecher:okoro #stimmun
 // Plausibilität (11.12.2026): Der Nachlass gehört {rivale}; {rv_er} gibt den Rechenschieber selbst weiter, mit Grund.
 There's something else under the notebook. {rivale} takes it out and holds it out to you. #sprecher:erzaehler
 A wooden slide rule, with a notch on the edge where a thumb held it for a hundred years. #sprecher:erzaehler
-You take it. You worked out the study with me, I only watched. #sprecher:victor #stimmung:laechelt
+You take it. You solved the study, I only watched. #sprecher:victor #stimmung:laechelt
 ~ gibFund("rechenschieber")
 I'm taking the bus back to Silicon Bay. I'll write you another card. #sprecher:victor #stimmung:laechelt
 {rivale} walks out with the notebook. #sprecher:erzaehler #gehe:victor>antiquariatAusgang>nebenbei

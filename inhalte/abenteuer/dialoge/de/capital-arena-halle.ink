@@ -402,7 +402,7 @@ Ich hab es gesehen. In Silicon Bay, im Januar. #sprecher:victor #stimmung:bitter
 Und ich hab es keinem gesagt, der etwas hätte tun können. #sprecher:victor #stimmung:bitter
 In Summit City hatte ich selbst eines in der Tasche. Ich hab es getragen. #sprecher:victor #stimmung:bitter
 * [{rivale} ansehen]
-- {victorCedarCreekGesehen:Jemand hat mich gefragt, ob mir das Spaß macht. Vor einem Jahr, an einer Bushaltestelle. Ich hab ein Jahr für die Antwort gebraucht.|Ich hab mich jahrelang nicht gefragt, ob mir das Spaß macht. Ich hab ein Jahr für die Frage gebraucht.} #sprecher:victor #stimmung:nachdenklich
+- {victorCedarCreekGesehen:Jemand hat mich gefragt, ob mir das Spaß macht. Vor einem Jahr, an einer Bushaltestelle. Ich hab ein Jahr für die Antwort gebraucht.|Ich hab mich jahrelang nicht gefragt, ob mir das Spaß macht. Dieses Jahr hab ich damit angefangen.} #sprecher:victor #stimmung:nachdenklich
 Niemand klatscht. Aber hinten an der Wand richtet sich Ward auf, ganz gerade. #sprecher:erzaehler #schwenk:wardHalle
 Dann Big Joe, vorn an der Tribüne, mit Händen wie Schaufeln. #sprecher:erzaehler #schwenk:bigJoeHalle
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 42): Seit dem Bild ca27TribuenePublikumSteht (S3) steht das Publikum auf der Tribüne.
@@ -471,7 +471,7 @@ Dann erfahre ich, dass du mich nicht gebraucht hast. Das wäre auch ein schöner
 ~ halbfinaleVorne = zugerratenVorne
 {zugerratenTurm:
     {zugerratenVorne:Du stehst schon gut. Aber du siehst noch etwas.|Du siehst etwas. Keinen Rettungszug, einen Angriff.} #sprecher:erzaehler #musik:aus
-    Einen Turm, und ein Feld mitten in seiner Stellung. Der Turm geht mitten in seine Stellung, und dahinter ist sein König. #sprecher:erzaehler
+    Einen Turm, und ein Feld mitten in seiner Stellung. Dahinter steht sein König. #sprecher:erzaehler
 - else:
     {zugerratenVorne:Du stehst schon gut. Aber du siehst noch etwas.|Du siehst etwas. Keinen Rettungszug, einen Angriff.} #sprecher:erzaehler #musik:aus
     Da ist ein Zug. Er sieht falsch aus, und dahinter ist sein König. #sprecher:erzaehler
@@ -531,7 +531,7 @@ Ich habe nur zugesehen. Es war ein schöner Tag. #sprecher:ambrose #stimmung:fro
 -> halbfinale_zum_gang
 
 === halbfinale_mit_dir ===
-{zugerratenTurm:Ambrose sieht auf deinen Turm, mitten in seiner Stellung.|Ambrose sieht auf das Brett, auf den Zug, den ihr zusammen gemacht habt.} #sprecher:erzaehler #musik:mit.dir
+{zugerratenTurm:Ambrose sieht auf deinen Turm, mitten in Kades Stellung.|Ambrose sieht auf das Brett, auf den Zug, den ihr zusammen gemacht habt.} #sprecher:erzaehler #musik:mit.dir
 {zugerratenTurm:Achtzehnhundertachtundfünfzig. Ein Turm, mitten in seine Stellung.|Achtzehnhundertachtundfünfzig. Ein Zug, der falsch aussah, mitten in seine Stellung.} #sprecher:ambrose #stimmung:nachdenklich
 Er hebt die Hand, die auf deiner gelegen hat. Sie ist fast durchsichtig. #sprecher:erzaehler
 Das ist meine unsterbliche Partie. Mit dir. #sprecher:ambrose #stimmung:froh #pause:2
@@ -603,8 +603,8 @@ Und guck auf die Grundreihe. #sprecher:mutter #stimmung:laechelt
 === vor_dem_finale_ambrose ===
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 52): Über dem Fanshop hängt kein Bildschirm; die Bildschirme hängen an der Nordwand.
 Ambrose sieht hinauf zu den dunklen Bildschirmen an der Wand, als versuche er ein letztes Mal, etwas zu verstehen. #sprecher:erzaehler #musik:ambrose.scherzo #geist:ambrose
-* [„Da laufen Partien, die niemand spielt.“]
-- Das habe ich begriffen. Ich frage mich nur, wer darin sitzt. #sprecher:ambrose #stimmung:lacht
+* [„Da liefen Partien, die niemand gespielt hat.“]
+- Das habe ich begriffen. Ich frage mich nur, wer darin saß. #sprecher:ambrose #stimmung:lacht
 Ich sage heute nichts. Kein Wort, nicht vorher, nicht währenddessen. #sprecher:ambrose #stimmung:laechelt
 Keine Karten. Das Brett gehört euch. #sprecher:ambrose #stimmung:laechelt
 Ich stehe hinten, bei der Großmeisterin. Sie dreht jedes Mal den Kopf, wenn ich neben ihr stehe. #sprecher:ambrose #stimmung:froh
@@ -624,7 +624,7 @@ Deine Hände zittern nicht mehr. #sprecher:erzaehler #pause:2
     ~ finaleTischGesehen = true
     // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
     Das Finale ist erst heute Abend. Komm, bis dahin zeig ich dir die Stadt. #sprecher:nova #stimmung:laechelt #gehe:nova>held
-    Bis zum Abend zeigt dir Nova die Stadt. In der Lobby des Spielerhotels hängen Kronleuchter und Schachbilder ohne Schrift. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover #uhr:11
+    Bis zum Abend zeigt dir Nova die Stadt. In der Lobby des Spielerhotels hängen Kronleuchter und alte Schachbilder. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover #uhr:11
     Am Fluss lehnt ihr am Geländer, vor euch eine alte Steinbrücke in der tiefen Sonne. Nova erzählt, wie ihr Vater das Gerät zum ersten Mal mitgebracht hat. #sprecher:erzaehler #szenenbild:brueckeNovaFlussPullover #uhr:18
     Am Abend ruft ein Gong in die Halle. #sprecher:erzaehler #musik:aus #klang:gong #uhr:abend #gehe:held>13,7 #szenenbild:aus
     Auf der Bühne steht ein einziger Tisch mit einem Brett aus Holz, unter einem Scheinwerfer. #sprecher:erzaehler
@@ -680,7 +680,7 @@ Neben ihr ist ein hellerer Fleck vor der Wand, schmal, hochgeschlossen. Er sieht
 Du kannst ihn nicht hören. Aber du weißt, dass er lächelt. #sprecher:erzaehler #pause:2
 {ausgangCapitalArenaFinale == "sieg":Bei der Siegerehrung drückt dir die Turnierleiterin einen Pokal in die Hände, der zu groß ist.|Bei der Siegerehrung stehst du neben {rivale}, mit einer Medaille, die schwerer ist, als sie aussieht.} Die Tribünen stehen. #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,8 #szenenbild:siegerehrung
 {ausgangCapitalArenaFinale == "sieg":Die Landesmeisterschaft geht nach Maple Falls. Ehrlich gespielt, von der ersten Runde bis zum Finale.|{ausgangCapitalArenaFinale == "remis":Remis im Finale, also teilt ihr euch den Titel. Ehrlich gespielt, von der ersten Runde bis zum Finale.|Zweiter Platz der Landesmeisterschaft. Ehrlich gespielt, von der ersten Runde bis zum Finale.}} #sprecher:turnierleiterin #stimmung:laechelt
-Gespielt in der {ligapunkte() >= 22:Gold-Liga|{ligapunkte() >= 16:Silberliga|Bronze-Liga}}, mit {ligapunkte()} Punkten aus den Clubs. #sprecher:turnierleiterin #stimmung:laechelt
+Gespielt in der {ligapunkte() >= 22:Gold-Liga|{ligapunkte() >= 16:Silber-Liga|Bronze-Liga}}, mit {ligapunkte()} Punkten aus den Clubs. #sprecher:turnierleiterin #stimmung:laechelt
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 55): Um die Bühne stehen keine Leute.
 Mama kommt herüber und hält dich fest, lange. #sprecher:erzaehler #gehe:mama>held #szenenbild:aus
 Ich hab jeden Zug gesehen. Die Grundreihe auch. #sprecher:mutter #stimmung:froh
@@ -829,7 +829,7 @@ Damit wiegt unsere Aussage doppelt so schwer. Ich reiche das heute noch nach –
 === turniertafel ===
 {
 - vorrundeGeschafft:
-    An der Tafel steht dein Name im Halbfinale. Darunter, mit Kreide: „Ehrlich gespielt.“ #sprecher:erzaehler
+    An der Tafel steht dein Name im {ausgangCapitalArenaHalbfinale == "sieg":Finale|Halbfinale}. Darunter, mit Kreide: „Ehrlich gespielt.“ #sprecher:erzaehler
 - else:
     An der Turniertafel steht dein Stand: {punktetext()} von 4 Punkten. Weiter geht es ab {schwellentext()}. #sprecher:erzaehler
 }

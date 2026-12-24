@@ -85,7 +85,7 @@ There's no check, because half the time you can't even see the attacker. Whoever
     -> nebelhorn
 - else:
     My king was behind the reeds the whole time. You never saw him. #sprecher:theron #stimmung:lacht
-    Another game? The fog will hang around a while yet. #sprecher:theron #stimmung:laechelt
+    Another game? {tageszeit == "morgen":The fog will hang around a while yet.|We'll imagine the fog again.} #sprecher:theron #stimmung:laechelt
     + [“One more.”]
         ~ beginnePartie("bayou.nebelschach")
         -> END
@@ -197,7 +197,7 @@ I'll take the pages to the music house, that's where they belong. You keep that 
     The houseboat rocks gently. The tin box is empty. #sprecher:erzaehler
     -> END
 }
-At the end of the dock lies a houseboat. A lantern is burning, even though it's daytime. #sprecher:erzaehler
+At the end of the dock lies a houseboat. A lantern is burning{tageszeit == "morgen" or tageszeit == "tag":, even though it's daytime}. #sprecher:erzaehler
 -> pepe
 
 // ---------------------------------------------------------------- Ansehen und Sperre S8

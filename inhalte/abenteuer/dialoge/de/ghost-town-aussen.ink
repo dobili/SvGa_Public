@@ -69,7 +69,7 @@ VAR steinZeile = ""
 // Zeitereignisse (20.12.2026, zeitereignis-lauf.cjs): Wer Ghost Town erst nach dem Abschied erreicht, kommt
 // allein (Juno begleitet nur bis abschiedGesehen, orte.json ghostTown.begleiter); dann spricht sie nicht.
 {abschiedGesehen:Du schläfst eine Nacht unter freiem Himmel und brichst früh auf.|Ihr schlaft eine Nacht unter freiem Himmel und brecht früh auf.} #sprecher:erzaehler
-Mit jedem Kilometer wird alles blasser. Das Rot der Erde, das Grün der Büsche, das Blau am Himmel. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown #uhr:tag
+Mit jeder Meile wird alles blasser. Das Rot der Erde, das Grün der Büsche, das Blau am Himmel. #sprecher:erzaehler #musik:aus #geraeusch:ghosttown #uhr:tag
 {not abschiedGesehen:Guck mal. Es sieht aus wie ein altes Foto. #sprecher:juno #stimmung:ueberrascht}
 Die Stadt kommt ohne Schild. Häuser aus Brettern, die das Wetter silbern gemacht hat. #sprecher:erzaehler #schwenk:gt7FassadeSchmiede
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40 (006-023)): Das Bild saloon_fassade_abgesackt (S3) zeigt den abgesackten Balkon.
@@ -183,7 +183,7 @@ Nur nicht dort, wo ich wollte. #sprecher:ambrose #stimmung:friedlich
 Er beugt sich zum Stein hinunter und legt die Hand darauf. Sie geht nicht hindurch. #sprecher:erzaehler
 Ein Schmied. Er hieß Gideon. #sprecher:ambrose #stimmung:lachtOhneSpott
 Er hat jeden Springerzug laut mitgezählt. Eins, zwei, und eins. #sprecher:ambrose #stimmung:lachtOhneSpott
-Ich habe ihn ganz vergessen. #sprecher:ambrose #stimmung:lachtOhneSpott
+Ich hatte ihn ganz vergessen. #sprecher:ambrose #stimmung:lachtOhneSpott
 Ist er hier? Ist das seiner? #sprecher:juno #stimmung:ueberrascht
 * [Nicken]
 - Juno pflückt eine kleine gelbe Blume, die einzige weit und breit, und legt sie auf den Stein. Auf e4. #sprecher:erzaehler #bild:blume_e4 #gehe:held>51,35;juno>49,35
@@ -246,9 +246,9 @@ Setz dich. #sprecher:ambrose #stimmung:nachdenklich
 Du setzt dich auf die Kante. Der Staub ist noch warm vom Tag. #sprecher:erzaehler #stelle:held>47,20>sitzt:unten
 Ich muss dir etwas sagen. Ich glaube, du weißt es schon. #sprecher:ambrose #stimmung:still
 {esIstStillGesagt:
-    Im Wald habe ich dir erzählt, dass es still geworden ist. Seit heute Mittag ist es mehr als das. #sprecher:ambrose #stimmung:nachdenklich
+    Im Wald habe ich dir erzählt, dass es still geworden ist. Seit der Partie im Saloon ist es mehr als das. #sprecher:ambrose #stimmung:nachdenklich
 - else:
-    Seit der Bergstation sehe ich die Stellung nicht mehr im Dunkeln. Seit heute Mittag ist es mehr als das. #sprecher:ambrose #stimmung:nachdenklich
+    Seit der Bergstation sehe ich die Stellung nicht mehr im Dunkeln. Seit der Partie im Saloon ist es mehr als das. #sprecher:ambrose #stimmung:nachdenklich
 }
 Ich bin leichter. Das Brett hält mich nicht mehr so fest. #sprecher:ambrose #stimmung:nachdenklich
 Er betrachtet seine Hand. Sie ist durchsichtiger als sonst. #sprecher:erzaehler

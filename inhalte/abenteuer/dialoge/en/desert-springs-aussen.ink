@@ -218,7 +218,7 @@ A draw! Filling up isn't enough, you've got to drive off too – again? #spreche
 {
 - nadelDesertSprings > 0 and not abendMotelGesehen: -> abend_motel
 - else:
-    {~The neon sign of the “Spring” motel hums. Two letters are missing.|In front of the motel stands a deck chair. On the table next to it, a correspondence chess letter with stamps from all over the world.} #sprecher:erzaehler
+    {~The neon sign of the Spring Motel hums. Two letters are missing.|In front of the motel stands a deck chair. On the table next to it, a correspondence chess letter with stamps from all over the world.} #sprecher:erzaehler
     -> END
 }
 
@@ -290,7 +290,10 @@ I've already put in for vacation. #sprecher:mutter #stimmung:laechelt
 - The best in the state. She once beat me in nineteen moves, when I was sixteen. #sprecher:mutter #stimmung:lacht
 She plays endgames as if she had all the time in the world. Cold as a mountain. #sprecher:mutter #stimmung:nachdenklich
 // Befund des Autors (Spieltest 0.3.195, 11.12.2026): Nach dem Akt war nicht klar, wohin es geht.
-But first we go home. The bus leaves from the end of Main Street, where the highway begins. I called the motel from the train about a room. Dot said she'll lend us her car in summer, and we'll drive the highway up to Summit City. Halfway there we should stop at the diner on the desert road, for the cherry pie. #sprecher:mutter #stimmung:laechelt
+But first we go home. The bus leaves from the end of Main Street, where the highway begins. #sprecher:mutter #stimmung:laechelt
+I called the motel from the train about a room. Dot's lending us her car in the summer. #sprecher:mutter #stimmung:laechelt
+Then we'll drive up the highway to Summit City. #sprecher:mutter #stimmung:laechelt
+Halfway there we should stop at the diner on the desert road, for the cherry pie. #sprecher:mutter #stimmung:laechelt
 An endgame. On Juno's travel board stands a position that has waited generations for a single move. #sprecher:erzaehler #musik:endspiel
 Black to move. #sprecher:erzaehler #pause:3
 ~ endeAkt3Gesehen = true
@@ -301,7 +304,7 @@ Black to move. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-On the timetable: morning train to Port Delacroix and Cedar Creek. The train's about to leave. Where to? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
+On the timetable: train to Port Delacroix and Cedar Creek. It's about to leave. Where to? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
     {brueckeFruehlingGesehen:Mom shakes her head with a smile. “Dot's waiting at the end of Main Street. The highway, not the train.”|Mom shakes her head. “We're taking the bus home, from the end of Main Street. The train here only goes to Port Delacroix and Cedar Creek.”} #sprecher:erzaehler
@@ -401,7 +404,7 @@ She gave you a page in it, empty, with a glitter frame: For what's still to come
 At the end of the main street the highway begins. Mom jingles the car key. #sprecher:erzaehler
 Dot brought us her car, and she's staying here. Three weeks of vacation, the three of us, and we'll see more than from the train. #sprecher:mutter #stimmung:laechelt #schwenk:held
 A carriage without horses. In my day you took the stagecoach, and it didn't always take you. #sprecher:ambrose #stimmung:lacht
-Mom takes the wheel, Juno the back seat, you beside her. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
+Mom takes the wheel, and you sit next to her. In the back, Juno slides over to the middle. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
 * [Drive on]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.
 - Ambrose has been lighter since the canyon. He praises a pawn that simply moves forward one square. #sprecher:erzaehler #szenenbild:wuestenhighway
@@ -411,7 +414,7 @@ Mom takes the wheel, Juno the back seat, you beside her. #sprecher:erzaehler #fa
 Ugly. And perfectly right. #sprecher:ambrose #stimmung:lacht
 I'm beginning to enjoy ugly moves. Don't tell anyone. #sprecher:ambrose #stimmung:lacht
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild zeigt nur den Highway, und die Ankunft liegt weit vor Diner und Tankstelle.
-The road shimmers. After an hour a diner appears, a silver dining car by the roadside. We'll stop for gas there, Mom says. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
+The road shimmers. After an hour a diner appears, a silver dining car by the roadside. There's cherry pie there, Mom says. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
 ->->
 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf

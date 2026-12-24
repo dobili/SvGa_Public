@@ -254,7 +254,7 @@ Now! #sprecher:mira #stimmung:bitter
 Mira. #sprecher:tomas #stimmung:nachdenklich
 She crosses her arms. Then, reluctantly, she presses the copper cactus into your hand. #sprecher:erzaehler
 {atmeGesagt and not warumAtmeGefragt: -> warum_atme ->}
-{not abendMotelGesehen: Outside it's long since dark. Your room at the motel “The Spring” is waiting. #sprecher:erzaehler #uhr:nacht}
+{not abendMotelGesehen: Outside it's long since dark. Your room at the Spring Motel is waiting. #sprecher:erzaehler #uhr:nacht}
 -> END
 
 = warum_atme
@@ -402,7 +402,7 @@ An old car, a workbench, oil drums and a round club table with four chairs. Behi
 Mira only talks once it's dark. Before that, only to the board. #sprecher:tomas #stimmung:neutral #schwenk:held
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 18): Tomás liegt nicht unter dem Auto.
 He stuffs the rag into his pocket. #sprecher:erzaehler
-I'm Tomás. The brother, the club and the supervision. #sprecher:tomas #stimmung:laechelt
+I'm Tomás. The brother, the club and the babysitter. #sprecher:tomas #stimmung:laechelt
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 20): Der Pokal steht auf dem Werkzeugschrank an der Wand.
 On the tool cabinet by the wall gleams a trophy. Made from a soda can, cut open, bent, held together with wire. #sprecher:erzaehler #bild:dosenpokal
 She made it herself. At six. #sprecher:tomas #stimmung:laechelt
@@ -663,12 +663,12 @@ Mira's waiting for her club match. But first something else. #sprecher:dot #stim
 {
 - tageszeit == "morgen":
     {dotGetroffen:Dot|An old lady in hair curlers} is standing at the bus stop with a bundle of letters, looking down the road. #sprecher:erzaehler
-    The bus takes the post, dear. From eight I'm in the garage. #sprecher:dot #stimmung:laechelt
+    The bus takes the mail, honey. From eight I'm in the garage. #sprecher:dot #stimmung:laechelt
 - tageszeit == "tag":
     {dotGetroffen:Dot|An old lady in hair curlers} is standing at the newspaper rack in the gas station, reading the chess column without buying the paper. #sprecher:erzaehler
-    Lunch. I'll be back in the garage in a minute, dear. #sprecher:dot #stimmung:laechelt
+    Lunch. I'll be back in the garage in a minute, honey. #sprecher:dot #stimmung:laechelt
 - else:
     {dotGetroffen:Dot|An old lady in hair curlers} is standing by the motel, looking up at the evening sky. #sprecher:erzaehler
-    I don't write moves in the evening, dear. In the evening I think them. Tomorrow morning in the garage. #sprecher:dot #stimmung:laechelt
+    I don't write moves in the evening, honey. In the evening I think them. Tomorrow morning in the garage. #sprecher:dot #stimmung:laechelt
 }
 -> END

@@ -293,7 +293,10 @@ Ich hab schon Urlaub eingereicht. #sprecher:mutter #stimmung:laechelt
 - Die Beste im Staat. Sie hat mich mal in neunzehn Zügen geschlagen, als ich sechzehn war. #sprecher:mutter #stimmung:lacht
 Sie spielt Endspiele, als hätte sie alle Zeit der Welt. Kalt wie ein Berg. #sprecher:mutter #stimmung:nachdenklich
 // Befund des Autors (Spieltest 0.3.195, 11.12.2026): Nach dem Akt war nicht klar, wohin es geht.
-Aber erst geht es nach Hause. Der Fernbus fährt am Ende der Hauptstraße, wo der Highway beginnt. Ich hab vom Zug aus im Motel angerufen, wegen eines Zimmers. Dot hat gesagt, im Sommer leiht sie uns ihr Auto, dann fahren wir den Highway hinauf nach Summit City. Auf halber Strecke sollen wir am Diner an der Wüstenstraße halten, wegen des Kirschkuchens. #sprecher:mutter #stimmung:laechelt
+Aber erst geht es nach Hause. Der Fernbus fährt am Ende der Hauptstraße, wo der Highway beginnt. #sprecher:mutter #stimmung:laechelt
+Ich hab vom Zug aus im Motel angerufen, wegen eines Zimmers. Dot leiht uns im Sommer ihr Auto. #sprecher:mutter #stimmung:laechelt
+Dann fahren wir den Highway hinauf nach Summit City. #sprecher:mutter #stimmung:laechelt
+Auf halber Strecke sollen wir am Diner an der Wüstenstraße halten, wegen des Kirschkuchens. #sprecher:mutter #stimmung:laechelt
 Ein Endspiel. Auf Junos Reisebrett steht eine Stellung, die seit Generationen auf einen einzigen Zug wartet. #sprecher:erzaehler #musik:endspiel
 Schwarz am Zug. #sprecher:erzaehler #pause:3
 // Erst am Ende (fruehabgang.py, 12.12.2026): Die Variable beendet das wenn einer wartenden Figur, die vorher hereinkommt.
@@ -305,7 +308,7 @@ Schwarz am Zug. #sprecher:erzaehler #pause:3
 // zeigt den Geigenkasten der Fahrt aus Port Delacroix und passt hier nicht.
 // Spieltest Akt 3 (Bündel A und C): Fahrten dauern (Uhr), und Mama bleibt im Motel, solange ihr
 // noch nicht auf dem Highway aufgebrochen seid (sie ist Begleiterin nur in der Wüste und danach).
-Am Fahrplan: Morgenzug nach Port Delacroix und Cedar Creek. Der Zug fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
+Am Fahrplan: Zug nach Port Delacroix und Cedar Creek. Er fährt gleich. Wohin? #sprecher:erzaehler #fahrzeug:morgenzug>ankunft>abbrechbar
 // Befund des Autors (11.12.2026): Der Bahnhof bot nur Zugfahrten, der Weg geht aber über den Highway.
 {endeAkt3Gesehen and not highwayAufbruchGesehen:
     {brueckeFruehlingGesehen:Mama schüttelt lächelnd den Kopf. „Dot wartet am Ende der Hauptstraße. Zum Highway, nicht zum Zug.“|Mama schüttelt den Kopf. „Nach Hause nehmen wir den Fernbus, am Ende der Hauptstraße. Der Zug hier fährt nur nach Port Delacroix und Cedar Creek.“} #sprecher:erzaehler
@@ -408,7 +411,7 @@ Sie hat dir eine Seite darin geschenkt, leer, mit einem Rahmen aus Glitzer: Für
 Am Ende der Hauptstraße beginnt der Highway. Mama klimpert mit dem Autoschlüssel. #sprecher:erzaehler
 Dot hat uns ihr Auto gebracht und bleibt hier. Drei Wochen Urlaub, wir drei, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt #schwenk:held
 Eine Kutsche ohne Pferde. Zu meiner Zeit nahm man die Postkutsche, und die nahm einen nicht immer mit. #sprecher:ambrose #stimmung:lacht
-Mama setzt sich ans Steuer, Juno nach hinten, du daneben. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
+Mama setzt sich ans Steuer, du neben sie. Juno rutscht hinten in die Mitte. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
 * [Weiterfahren]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.
 - Ambrose ist leichter seit dem Canyon. Er lobt einen Bauern, der einfach ein Feld vorrückt. #sprecher:erzaehler #szenenbild:wuestenhighway
@@ -418,7 +421,7 @@ Mama setzt sich ans Steuer, Juno nach hinten, du daneben. #sprecher:erzaehler #f
 Hässlich. Und vollkommen richtig. #sprecher:ambrose #stimmung:lacht
 Ich beginne, an hässlichen Zügen Gefallen zu finden. Sag es niemandem. #sprecher:ambrose #stimmung:lacht
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 37, 38): Das Szenenbild wuestenhighwayDiner zeigt den silbernen Diner am Highway (das Neonschild ist darauf nicht zu lesen).
-Die Straße flimmert. Nach einer Stunde taucht ein Diner auf, ein silberner Wagen am Straßenrand. Dort wird getankt, sagt Mama. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
+Die Straße flimmert. Nach einer Stunde taucht ein Diner auf, ein silberner Wagen am Straßenrand. Dort gibt es Kirschkuchen, sagt Mama. #sprecher:erzaehler #uhr:10 #szenenbild:wuestenhighwayDiner
 ->->
 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf

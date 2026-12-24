@@ -367,16 +367,16 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - siegeHerausfordererOmaErna >= 3:
         You're worse than the sailor, dear. At least he always lost. #sprecher:botOmaErna #stimmung:laechelt
     - siegeHerausfordererOmaErna == 2:
-        My rook's gone again! The sailor would have laughed. #sprecher:botOmaErna #stimmung:ueberrascht
+        Lost again! The sailor would have laughed. #sprecher:botOmaErna #stimmung:ueberrascht
     - else:
-        Well, I never! I was looking for a fork and forgot my rook. #sprecher:botOmaErna #stimmung:ueberrascht
+        Well, I never! I was only looking for forks and forgot everything else. #sprecher:botOmaErna #stimmung:ueberrascht
     }
 - ausgangHerausfordererOmaErna == "niederlage":
     {
     - partienHerausfordererOmaErna >= siegeHerausfordererOmaErna + remisHerausfordererOmaErna + 2:
-        Another fork! The ducks aren't coming back at all. #sprecher:botOmaErna #stimmung:lacht
+        Won again! The ducks aren't coming back at all. #sprecher:botOmaErna #stimmung:lacht
     - else:
-        Fork! Did you hear me cheer? The ducks flew off. #sprecher:botOmaErna #stimmung:lacht
+        I won! Did you hear me cheer? The ducks flew off. #sprecher:botOmaErna #stimmung:lacht
     }
 - ausgangHerausfordererOmaErna == "remis":
     {remisHerausfordererOmaErna >= 2:Another draw. That's what the sailor always said back then, when he was tired.|A draw. That's what the sailor always said back then, when he was tired.} #sprecher:botOmaErna #stimmung:laechelt

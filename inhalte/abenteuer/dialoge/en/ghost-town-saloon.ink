@@ -78,7 +78,7 @@ The sun falls through the hole in the roof in a slanting column onto the game ta
 I spent thirty years here looking for gold. I think the whole time I was waiting for something else. #sprecher:pruitt #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 6 und 7): Auf dem Tisch liegt schon das alte Saloonbrett; {held} und {rivale} gehen an den Tisch (vorher standen sie drei Felder daneben).
 You push the saloon's old board aside and lay yours on the table. Old wood, dark corners. #sprecher:erzaehler #bild:tagebuch_zettel #gehe:held>6,8;victor>11,8 #schwenk:gt10TischDunkel
-A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in from eight towns. #sprecher:erzaehler
+A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in, from Maple Falls to Summit City. #sprecher:erzaehler
 {briefGelesen:
     And Hale's letter with the broken seal, four moves on the back in upright handwriting. #sprecher:erzaehler
 }

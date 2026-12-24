@@ -85,7 +85,7 @@ Schach gibt es nicht, weil du den Angreifer oft gar nicht siehst. Wer den König
     -> nebelhorn
 - else:
     Mein König stand die ganze Zeit hinter dem Schilf. Du hast ihn nie gesehen. #sprecher:theron #stimmung:lacht
-    Noch eine Partie? Der Nebel bleibt noch eine Weile. #sprecher:theron #stimmung:laechelt
+    Noch eine Partie? {tageszeit == "morgen":Der Nebel bleibt noch eine Weile.|Den Nebel denken wir uns wieder dazu.} #sprecher:theron #stimmung:laechelt
     + [„Noch einmal.“]
         ~ beginnePartie("bayou.nebelschach")
         -> END
@@ -197,7 +197,7 @@ Die Blätter bringe ich ins Musikhaus, da gehören sie hin. Das eine behältst d
     Das Hausboot schaukelt leise. Die Blechkiste ist leer. #sprecher:erzaehler
     -> END
 }
-Am Ende des Stegs liegt ein Hausboot. Eine Laterne brennt, obwohl es Tag ist. #sprecher:erzaehler
+Am Ende des Stegs liegt ein Hausboot. Eine Laterne brennt{tageszeit == "morgen" or tageszeit == "tag":, obwohl es Tag ist}. #sprecher:erzaehler
 -> pepe
 
 // ---------------------------------------------------------------- Ansehen und Sperre S8

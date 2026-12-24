@@ -101,7 +101,7 @@ Der 39. Zug. Jetzt gebe ich Schach, mit der Dame. #sprecher:ambrose #stimmung:ju
 Ja. Dann nimmt er sie. #sprecher:ambrose #stimmung:jung
 Er tauscht immer, wenn er kann. Ich habe es trotzdem gespielt, weil es richtig war. #sprecher:ambrose #stimmung:jung
 Zum ersten Mal in meinem Leben wollte ich nicht gewinnen, bevor es so weit war. #sprecher:ambrose #stimmung:jung
-Auf dem Brett steht seine Dame neben meinem König. 39… Dxg3+. #sprecher:erzaehler
+Auf dem Brett steht Hales Dame neben dem weißen König. 39… Dxg3+. #sprecher:erzaehler
 -> zug40
 
 === zug40 ===

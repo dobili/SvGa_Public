@@ -84,7 +84,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     A draw. Two good bishops, neither gives way. #sprecher:lou #stimmung:laechelt
 - else:
-    Your bishop was stuck behind your own pawns. You know that one. #sprecher:lou #stimmung:nachdenklich
+    Mine this time. Take a look at where your bishop was. And whether your pawns were in its way. #sprecher:lou #stimmung:nachdenklich
 }
 + [“One more.”]
     ~ beginnePartie("portDelacroix.louPartie")
@@ -137,12 +137,12 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 {ausgangSummitCityKitPartie:
 - "sieg":
     Kit pushes her last pawn back into the box and grins. #sprecher:erzaehler
-    You won the endgame before I noticed. Now Haraldsen, here in the hut. #sprecher:kit #stimmung:froh
+    You'd won before I noticed. Now Haraldsen, here in the hut. #sprecher:kit #stimmung:froh
     -> END
 - "remis":
-    A draw. The kings face each other, neither gets past. #sprecher:kit #stimmung:nachdenklich
+    A draw. Neither gets past. #sprecher:kit #stimmung:nachdenklich
 - else:
-    My pawn was faster. Count the squares before you run. #sprecher:kit #stimmung:laechelt
+    Mine this time. And in the endgame: count the squares before you run. #sprecher:kit #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("summitCity.kitPartie")

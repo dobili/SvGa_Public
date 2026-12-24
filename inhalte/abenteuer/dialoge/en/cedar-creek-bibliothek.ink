@@ -174,7 +174,7 @@ The puzzles are solved. The match is tomorrow. Your team is coming on the first 
     Go on. It gets cold by the water in the evening. #sprecher:okafor #stimmung:laechelt
     -> END
 * {maeEingeladen} [“I'm going to bed.”]
-    Stars first. Mae has talked about nothing else for days, and I've made tea. #sprecher:okafor #stimmung:laechelt
+    Stars first. Mae has talked about nothing else for days, and I've made cocoa. #sprecher:okafor #stimmung:laechelt
     The sleeping bags aren't going anywhere. #sprecher:okafor #stimmung:laechelt
     -> END
 
@@ -403,7 +403,7 @@ Another try? I found the fault. On your side, not mine. #sprecher:dex #stimmung:
 * [“One more.”]
     ~ beginnePartie("cedarCreek.dexPartie")
     -> END
-* [“Later.”]
+* [“Not now.”]
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`).
@@ -425,7 +425,7 @@ Another try? I found the fault. On your side, not mine. #sprecher:dex #stimmung:
     * [“One more.”]
         ~ beginnePartie("cedarCreek.dexPartie")
         -> END
-    * [“Later.”]
+    * [“Not now.”]
         -> END
 - else:
     -> dex

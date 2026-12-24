@@ -179,7 +179,7 @@ Die Aufgaben sind gelöst. Gespielt wird morgen. Dein Team kommt mit dem ersten 
     Geh nur. Am Wasser wird es abends kalt. #sprecher:okafor #stimmung:laechelt
     -> END
 * {maeEingeladen} [„Ich geh schlafen.“]
-    Erst die Sterne. Mae redet seit Tagen von nichts anderem, und ich habe Tee gekocht. #sprecher:okafor #stimmung:laechelt
+    Erst die Sterne. Mae redet seit Tagen von nichts anderem, und ich habe Kakao gekocht. #sprecher:okafor #stimmung:laechelt
     Die Schlafsäcke laufen nicht weg. #sprecher:okafor #stimmung:laechelt
     -> END
 
@@ -414,7 +414,7 @@ Noch ein Versuch? Ich habe den Fehler gefunden. Bei dir, nicht bei mir. #spreche
 * [„Noch einmal.“]
     ~ beginnePartie("cedarCreek.dexPartie")
     -> END
-* [„Später.“]
+* [„Nicht jetzt.“]
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`).
@@ -436,7 +436,7 @@ Noch ein Versuch? Ich habe den Fehler gefunden. Bei dir, nicht bei mir. #spreche
     * [„Noch einmal.“]
         ~ beginnePartie("cedarCreek.dexPartie")
         -> END
-    * [„Später.“]
+    * [„Nicht jetzt.“]
         -> END
 - else:
     -> dex

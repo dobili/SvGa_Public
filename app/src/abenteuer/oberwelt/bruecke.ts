@@ -4,11 +4,11 @@
  * dem Deck und fuhren sichtbar über die Brücke.
  *
  * Regel: Fährt ein Wagen unter einem Möbel mit Katalogart „bruecke“ durch und berührt sein Bild noch
- * dessen Bildfläche (ein Feld rundum dazu), wird es knapp unter der Oberkante dieser Fläche gezeichnet: unter Deck, Geländer
- * und allem, was auf der Brücke steht (deren Fuß liegt tiefer im Bild), über dem Boden; höher als
- * seine eigene Tiefe wird es dabei nie (tiefeUnterBrueckeBild). Bis 22.12.2026 zählte nur sein
- * Tiefenpunkt: Fuhr ein Wagen unten heraus, sprang er von 143 auf 286 über Deck und Held (200),
- * obwohl sein Bild noch auf dem Deck lag (Hinweis des Verifizierers, Glasbrücke).
+ * dessen Bildfläche (ein Feld rundum dazu), wird es knapp unter der Oberkante dieser Fläche
+ * gezeichnet: unter Deck, Geländer und allem, was auf der Brücke steht (deren Fuß liegt tiefer im
+ * Bild), über dem Boden; höher als seine eigene Tiefe wird es dabei nie (tiefeUnterBrueckeBild).
+ * Bis 22.12.2026 zählte nur sein Tiefenpunkt: Fuhr ein Wagen unten heraus, sprang er von 143 auf
+ * 286 über Deck und Held (200), obwohl sein Bild noch auf dem Deck lag (Hinweis des Verifizierers, Glasbrücke).
  * Rolle im Gesamtbild: reine Regel für verkehrsschicht.ts.
  * Abhängigkeiten: moebel.ts (Typ).
  * Beispiel: Deck wsgDeck16 auf Reihe 10 bis 15 → Fahrzeug auf Reihe 12 bekommt Tiefe 143 (Oberkante
@@ -75,4 +75,26 @@ export function tiefeUnterBrueckeBild(
   });
   if (treffer.length === 0) return null;
   return Math.min(eigen, Math.min(...treffer.map((f) => f.oben)) - 1);
+}
+
+/** Ein Wagenbild, wie die Brückenregel es braucht (Phaser-Bild oder Nachbau im Test). */
+interface Wagenbild {
+  readonly depth: number;
+  getBounds(): Readonly<Record<"left" | "right" | "top" | "bottom", number>>;
+  setDepth(tiefe: number): unknown;
+}
+
+/** Legt jedes Wagenbild, das unter einer Brücke durchfährt, unter Deck und Aufbauten. */
+export function legeUnterBruecken(
+  bilder: readonly Wagenbild[],
+  flaechen: readonly Brueckenflaeche[],
+  kachel: number,
+): void {
+  if (flaechen.length === 0) return;
+  for (const b of bilder) {
+    const r = b.getBounds();
+    const bild = { links: r.left, oben: r.top, rechts: r.right, unten: r.bottom };
+    const tiefe = tiefeUnterBrueckeBild(flaechen, bild, b.depth, kachel);
+    if (tiefe !== null) b.setDepth(tiefe);
+  }
 }

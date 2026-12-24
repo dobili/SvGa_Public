@@ -19,7 +19,7 @@
  */
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
-import { brueckenflaechen, tiefeUnterBrueckeBild, type Brueckenflaeche } from "./bruecke";
+import { brueckenflaechen, legeUnterBruecken, type Brueckenflaeche } from "./bruecke";
 import { liesFahrbahnen, type Fahrbahn } from "./fahrbahn";
 import { passeBoegenAn } from "./fahrzeugpassung";
 import {
@@ -162,7 +162,8 @@ export class Verkehrsschicht {
     const heldfeld = { x: Math.round(held.x), y: Math.round(held.y) };
     this.weicheAus(dt, heldfeld, this.sicht());
     for (const f of this.verkehr.fahrzeuge) this.zeige(f);
-    for (const d of this.darstellungen.values()) this.unterBruecken(d);
+    for (const d of this.darstellungen.values())
+      legeUnterBruecken(d.bilder, this.bruecken, this.kachel);
     this.koerper.befreie();
     const unter = this.koerper.kacheln(this.kachel);
     this.felder = new Set([...fahrzeugfelder(this.verkehr.fahrzeuge), ...unter]);
@@ -332,17 +333,6 @@ export class Verkehrsschicht {
   private grundrisse(f: Fahrzeug, strecke: number): Rechteck[] {
     const boegen = this.mitBoegen(f.bild) ? this.boegenVon(f.route) : {};
     return wagengrundrisse(f, strecke, boegen, this.umrisse, this.fahrbahnen, this.kachel);
-  }
-
-  /** Berührt ein Wagenbild eine Brücke, liegt es unter Deck und Aufbauten (bruecke.ts). */
-  private unterBruecken(d: Darstellung): void {
-    if (this.bruecken.length === 0) return;
-    for (const b of d.bilder) {
-      const r = b.getBounds();
-      const bild = { links: r.left, oben: r.top, rechts: r.right, unten: r.bottom };
-      const tiefe = tiefeUnterBrueckeBild(this.bruecken, bild, b.depth, this.kachel);
-      if (tiefe !== null) b.setDepth(tiefe);
-    }
   }
 
   /** Haben alle Wagen des Fahrzeugs einen Bogen? */

@@ -218,7 +218,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "silicon-bay-akademie:Nova sieht dich an und dann", "silicon-bay-aussen:Dash kauft dir den Burrito",
         "silicon-bay-aussen:{rivale} sieht zurück zur", "summit-city-aussen:Ein Brunnen mit einem",
         "summit-city-aussen:Sol drückt dir eine Schuppe", "summit-city-aussen:{~Am Drachenbrunnen liegt",
-        "summit-city-aussen:Ein Plakat am Platz:",        "summit-city-huette:Mama und Ward sehen einander",
+        "summit-city-aussen:{finaleBesprochen:Auf", "summit-city-huette:Mama und Ward sehen einander",
     ),
     "gespraech": (
         # Spieltest 8.12.2026 abends: Text an das Bild angepasst, Gesprächspartner im Bild.
@@ -304,7 +304,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "summit-city-huette:Ward zieht ihren König ein", "summit-city-huette:Er stellt die polierte",
         "summit-city-huette:{angesprochen:Ein alter Mann",
         # Abenteuer 7 (6.12.2026): „Keine Uhr“ meint die Schachuhr, die im Kellerclub fehlt.
-        "silicon-bay-kellerclub:An vier runden Tischen", "silicon-bay-kellerclub:Vor Nova steht ein",
+        "silicon-bay-kellerclub:{stunde == 7:An den", "silicon-bay-kellerclub:Vor Nova steht ein",
     ),
     "nur zu hoeren": (
         "cedar-creek-bibliothek:Coach Delgado pfeift. In der",
@@ -327,7 +327,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         # Abenteuer 6 und 7 (6.12.2026): Karte von Tamsin, Postkarte von Theo im Poststapel.
         "maple-falls-wohnzimmer:„Eli aus dem Park wohnt", "maple-falls-wohnzimmer:Eine Postkarte aus Silicon",
         "maple-falls-wohnzimmer:„Acht Kinder, ein Heizlüfter",
-        "capital-arena-aussen:Dann lacht er, laut, von ganz", "cedar-creek-aussen:Unten im Archiv der",
+        "capital-arena-aussen:Dann lacht er, laut, von ganz",
         "crossroads-raststaette:König der Hügel, von Abe am",
         "crossroads-raststaette:Königsrennen, {earlGetroffen",
         "crossroads-raststaette:Räuberschach, vom Lagerfeuer",

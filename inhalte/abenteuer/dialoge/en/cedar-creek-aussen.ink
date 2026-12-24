@@ -175,8 +175,8 @@ Among the books lie an old chess clock, a well-thumbed chess book and a small wo
 // „steg“); der Hinweis muss dann allein verständlich sein: wohin und warum erst dorthin. Er kommt
 // wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
-Ambrose stops and looks across at the dock. He says nothing. #sprecher:erzaehler #geist:ambrose #pause:2
-Down in the library archive, the box with the years 1850 to 1859 is still waiting. That first, you think. Then the dock. #sprecher:erzaehler
+Ambrose stops and looks across at the dock. He says nothing. #sprecher:erzaehler #schwenk:47,14 #geist:ambrose #pause:2
+Down in the library archive, the box with the years 1850 to 1859 is still waiting. That first, you think. Then the dock. #sprecher:erzaehler #schwenk:held
 -> END
 
 // Befund des Autors 30.11.2026: Im Vorbeigehen beginnt der Abend am Steg von selbst; wer nur zu Rosa
@@ -184,11 +184,11 @@ Down in the library archive, the box with the years 1850 to 1859 is still waitin
 // ist ein Gedanke: Ambrose hört ihn, Juno nicht. Wer den Steg selbst ansieht (Aktionsknopf), will
 // hin: ohne Frage gleich ende_akt1.
 === steg_abend ===
-Ambrose stops and looks across at the dock, as if something were waiting there. #sprecher:erzaehler #geist:ambrose
+Ambrose stops and looks across at the dock, as if something were waiting there. #sprecher:erzaehler #schwenk:47,14 #geist:ambrose
 * [Go out on the dock with him]
     -> ende_akt1
 * [In a moment. Something else first. #gedanke]
-    He nods without turning around. #sprecher:erzaehler
+    He nods without turning around. #sprecher:erzaehler #schwenk:held #geist:ambrose
     -> END
 
 === sterne_angebot ===

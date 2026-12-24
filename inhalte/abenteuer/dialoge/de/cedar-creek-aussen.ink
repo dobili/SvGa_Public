@@ -176,8 +176,8 @@ Zwischen den Büchern liegen eine alte Schachuhr, ein abgegriffenes Schachbuch u
 // „steg“); der Hinweis muss dann allein verständlich sein: wohin und warum erst dorthin. Er kommt
 // wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
-Ambrose bleibt stehen und sieht hinüber zum Steg. Er sagt nichts. #sprecher:erzaehler #geist:ambrose #pause:2
-Unten im Archiv der Bibliothek steht noch der Karton mit den Jahren 1850 bis 1859. Erst der, denkst du. Dann der Steg. #sprecher:erzaehler
+Ambrose bleibt stehen und sieht hinüber zum Steg. Er sagt nichts. #sprecher:erzaehler #schwenk:47,14 #geist:ambrose #pause:2
+Unten im Archiv der Bibliothek steht noch der Karton mit den Jahren 1850 bis 1859. Erst der, denkst du. Dann der Steg. #sprecher:erzaehler #schwenk:held
 -> END
 
 // Befund des Autors 30.11.2026: Im Vorbeigehen beginnt der Abend am Steg von selbst; wer nur zu Rosa
@@ -185,11 +185,11 @@ Unten im Archiv der Bibliothek steht noch der Karton mit den Jahren 1850 bis 185
 // ist ein Gedanke: Ambrose hört ihn, Juno nicht. Wer den Steg selbst ansieht (Aktionsknopf), will
 // hin: ohne Frage gleich ende_akt1.
 === steg_abend ===
-Ambrose bleibt stehen und sieht hinüber zum Steg, als warte dort etwas. #sprecher:erzaehler #geist:ambrose
+Ambrose bleibt stehen und sieht hinüber zum Steg, als warte dort etwas. #sprecher:erzaehler #schwenk:47,14 #geist:ambrose
 * [Mit ihm auf den Steg gehen]
     -> ende_akt1
 * [Gleich. Erst noch etwas anderes. #gedanke]
-    Er nickt, ohne sich umzudrehen. #sprecher:erzaehler
+    Er nickt, ohne sich umzudrehen. #sprecher:erzaehler #schwenk:held #geist:ambrose
     -> END
 
 === sterne_angebot ===

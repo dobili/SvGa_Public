@@ -43,7 +43,7 @@ VAR kellerFallenFehlerfrei = false
 {kellerclubBetreten: -> END}
 ~ kellerclubBetreten = true
 Die Ladentür ist offen. Der Laden ist so leer wie immer, aber hinter dem Tresen führt eine Treppe nach unten. #sprecher:erzaehler
-Von unten kommt warme Luft und das Klacken von Figuren. #sprecher:erzaehler
+{stunde >= 21 or stunde < 7:Von unten kommt warme Luft und ein leises Brummen.|Von unten kommt warme Luft und das Klacken von Figuren.} #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Dr. Lin
@@ -58,13 +58,14 @@ Von unten kommt warme Luft und das Klacken von Figuren. #sprecher:erzaehler
 }
 
 === lin_beginn ===
-// Prüfrunde 24.12.2026: Die Kinder sind von 8 bis 21 Uhr da; nachts beginnt hier noch nichts.
-{stunde >= 21 or stunde < 8: -> lin_nachts}
+// Prüfrunde 24.12.2026: Theo und Nova sind von 7 bis 21 Uhr da, die übrigen Kinder ab 8 Uhr; nachts beginnt
+// hier noch nichts.
+{stunde >= 21 or stunde < 7: -> lin_nachts}
 ~ kellerclubBegonnen = true
 Ein niedriger Keller mit gekalkten Wänden. In der Ecke brummt ein Heizlüfter und riecht nach warmem Staub. #sprecher:erzaehler
-An vier runden Tischen sitzen Kinder vor ihren Brettern. Keine Uhr, kein Bildschirm, nur das Klacken der Figuren. #sprecher:erzaehler
+{stunde == 7:An den runden Tischen sitzen erst Theo und Nova vor ihren Brettern.|An vier runden Tischen sitzen Kinder vor ihren Brettern.} Keine Uhr, kein Bildschirm, nur das Klacken der Figuren. #sprecher:erzaehler
 Du bist gekommen. Theo hat behauptet, du kommst. Er hat es ausgerechnet. #sprecher:lin #stimmung:laechelt
-Eigentlich sind es acht. Zwei haben heute Schnupfen. #sprecher:lin #stimmung:laechelt
+{stunde == 7:Eigentlich sind es acht. Die anderen kommen nach dem Frühstück.|Eigentlich sind es acht. Zwei haben heute Schnupfen.} #sprecher:lin #stimmung:laechelt
 Hier gibt es nur eine Regel für Gäste: Erst wirst du hereingelegt. Die Kinder lieben Fallen. #sprecher:lin #stimmung:laechelt
 Theo hat drei vorbereitet. Er sitzt vorn links. #sprecher:lin #stimmung:neutral
 -> END

@@ -310,7 +310,7 @@ Hier, ein Foto vom Ringlicht, signiert. Der Chat mochte dich. #sprecher:kiki #st
 -> END
 
 === stream_danach ===
-{~Der Chat fragt nach dir. Ich sage, du bist auf Reisen.|Das Signal bricht immer noch ab. Ich hab mich fast daran gewöhnt.|{abschiedGesehen:Dein Finale lief bei mir im Stream. Der Chat hat noch nie so lange nichts geschrieben.|Spielst du mal bei einem großen Turnier? Dann sitze ich vielleicht im Publikum.}} #sprecher:kiki #stimmung:laechelt
+{~Der Chat fragt nach dir. Ich sage, du bist auf Reisen.|{aussageGesehen:Das Signal hält. Ich trau mich kaum, es laut zu sagen.|Das Signal bricht immer noch ab. Ich hab mich fast daran gewöhnt.}|{abschiedGesehen:Dein Finale lief bei mir im Stream. Der Chat hat noch nie so lange nichts geschrieben.|Spielst du mal bei einem großen Turnier? Dann sitze ich vielleicht im Publikum.}} #sprecher:kiki #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Sammelstellen an der Raststätte

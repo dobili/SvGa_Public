@@ -43,7 +43,7 @@ VAR kellerFallenFehlerfrei = false
 {kellerclubBetreten: -> END}
 ~ kellerclubBetreten = true
 The shop door is open. The shop is as empty as ever, but behind the counter a staircase leads down. #sprecher:erzaehler
-Warm air drifts up from below, and the clack of chess pieces. #sprecher:erzaehler
+{stunde >= 21 or stunde < 7:Warm air drifts up from below, and a low hum.|Warm air drifts up from below, and the clack of chess pieces.} #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Dr. Lin
@@ -58,13 +58,14 @@ Warm air drifts up from below, and the clack of chess pieces. #sprecher:erzaehle
 }
 
 === lin_beginn ===
-// Prüfrunde 24.12.2026: Die Kinder sind von 8 bis 21 Uhr da; nachts beginnt hier noch nichts.
-{stunde >= 21 or stunde < 8: -> lin_nachts}
+// Prüfrunde 24.12.2026: Theo und Nova sind von 7 bis 21 Uhr da, die übrigen Kinder ab 8 Uhr; nachts beginnt
+// hier noch nichts.
+{stunde >= 21 or stunde < 7: -> lin_nachts}
 ~ kellerclubBegonnen = true
 A low basement with whitewashed walls. In the corner a space heater hums and smells of warm dust. #sprecher:erzaehler
-At four round tables, kids sit in front of their boards. No clock, no screen, just the clack of the pieces. #sprecher:erzaehler
+{stunde == 7:At the round tables, only Theo and Nova sit in front of their boards so far.|At four round tables, kids sit in front of their boards.} No clock, no screen, just the clack of the pieces. #sprecher:erzaehler
 You came. Theo said you would. He calculated it. #sprecher:lin #stimmung:laechelt
-There are eight of them, really. Two have a cold today. #sprecher:lin #stimmung:laechelt
+{stunde == 7:There are eight of them, really. The others come after breakfast.|There are eight of them, really. Two have a cold today.} #sprecher:lin #stimmung:laechelt
 There's only one rule for guests here: first, you get tricked. The kids love traps. #sprecher:lin #stimmung:laechelt
 Theo has prepared three. He's sitting at the front on the left. #sprecher:lin #stimmung:neutral
 -> END

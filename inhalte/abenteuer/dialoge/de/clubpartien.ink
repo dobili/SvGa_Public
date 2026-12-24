@@ -44,7 +44,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 === nova_partie_danach ===
 {ausgangSiliconBayNovaPartie:
 - "sieg":
-    Nova lacht, echt diesmal, nicht fürs Podium. #sprecher:erzaehler
+    Nova lacht, echt diesmal, nicht für die Kamera. #sprecher:erzaehler
     Du bist in keine reingefallen. Dann ist Dr. Lin dran, sie steht an ihrem Schreibtisch. #sprecher:nova #stimmung:froh
     -> END
 - "remis":

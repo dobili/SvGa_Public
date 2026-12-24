@@ -323,6 +323,8 @@ You've been looking all day like you need to talk to someone. #sprecher:juno #st
 {
 - not erzaehlung1858Gesehen:
     The box with the years 1850 to 1859 is down in the archive. Feel free to look inside. #sprecher:okafor #stimmung:neutral
+- abschiedGesehen:
+    {~Your games from the Arena are at the front of the binder now.|Whoever plays honestly can explain every move. Explain one to me; I have time.|There's still no screen in here. And your chair is still where it was.} #sprecher:okafor #stimmung:laechelt
 - tiefpunktGesehen:
     {~I've heard what they're saying about you in Port Delacroix. I have your games here in a binder, every single one.|Whoever plays honestly can explain every move. Explain one to me; I have time.|There's still no screen in here. And your chair is still where it was.} #sprecher:okafor #stimmung:nachdenklich
 - nadelIronwood > 0:

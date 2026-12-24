@@ -341,7 +341,7 @@ Du bist so still. Ist was? #sprecher:juno #stimmung:nachdenklich
 
 === zeitungsstand ===
 Zeitungen aus drei Bundesstaaten, ein Ständer mit Limonade, ganz oben ein Regal mit Taschenschachspielen. #sprecher:erzaehler
-In der Lokalzeitung steht groß: „Perfect Move übernimmt Parkclub“. Die Schachspalte ist kleiner geworden. #sprecher:erzaehler
+{abschiedGesehen:In der Lokalzeitung steht groß: „Perfect Move muss Meisterschaft abgeben“. Die Schachspalte ist wieder größer geworden.|In der Lokalzeitung steht groß: „Perfect Move übernimmt Parkclub“. Die Schachspalte ist kleiner geworden.} #sprecher:erzaehler
 -> END
 
 === fund_zeitungsausschnitt ===

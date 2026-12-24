@@ -3037,3 +3037,14 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
   schmaler, das Gleis läge am Bordstein und endete am nächsten Kartenrand.
 - **Prüfung:** `zusammenhang` kennt das tiefe Ende einer Rampe (`RAMPEN`) als erlaubtes Gleisende, wie
   Tunnel und Prellbock; `gleisnaht` braucht für Silicon Bay keine Ausnahme mehr.
+## Nur die Hauptquest: Durchgang ohne Nebenquests (Prüfplan A10, 24.12.2026)
+
+- **Warum:** Wer nur der Hauptquest folgt, trifft viele Figuren erst nach dem Abspann. Ambrose sprach
+  dann beim ersten Treffen mit Dash noch, und Juno, der Coach, Mrs. Okafor, Graham Hale, Dr. Lin, Sam,
+  Dex, Mae, Kiki und die Zeitung in Riverton redeten vom Stand vor dem Finale.
+- **Texte:** Diese Stellen haben jetzt eine Fassung nach dem Abschied, Juno und der Coach dazu eine nach
+  der Nadel von Silicon Bay.
+- **Prüfung:** `ambrose-danach.cjs` hat einen dritten Spieler „hauptweg“
+  (`ambrose-danach-hauptweg.cjs`). Er spricht bis zum Abschied nur an, was die Hauptquest braucht.
+- **„Was jetzt?“:** Vor der Capital Arena nennt der Hinweis den Mann am Leuchtturm, solange der Held
+  nicht mit ihm gesprochen hat; erst danach öffnet sich der Weg.

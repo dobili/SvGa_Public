@@ -3,10 +3,10 @@
 Warum: Entscheidung des Autors (Story-Bibel Abschnitt 33, Frage 5; ``ENTSCHEIDUNGEN.md``, Q21-5).
 ``pipeline/abenteuer/ambrose-danach.cjs`` spielt das Schach-Abenteuer bis nach dem Abschied, geht
 die Welt danach noch einmal ab und meldet jede Zeile mit Sprecher Ambrose, jede Partie gegen ihn und
-jeden seiner Partiemomente. Dieser Test verlangt „0 Funde“ für den gründlichen und den eiligen
-Spieler; wer eine neue Ambrose-Zeile schreibt, hängt sie an ``{not abschiedGesehen: …}``.
+jeden seiner Partiemomente. Dieser Test verlangt „0 Funde“ für alle drei
+Spieler (gründlich, eilig, nur Hauptweg); wer eine neue Ambrose-Zeile schreibt, hängt sie an ``{not abschiedGesehen: …}``.
 
-Der Lauf dauert etwa zwei Minuten; deshalb läuft er wie die Gesamtsimulation und die Lesefassung nur
+Der Lauf dauert etwa zehn Minuten; deshalb läuft er wie die Gesamtsimulation und die Lesefassung nur
 mit ``ABENTEUER_SIMULATION=1``. Die Bausteine ohne Durchlauf (Sprecher aus den Tags, was der
 launische Spieler nie liegen lässt) werden immer geprüft.
 """
@@ -23,12 +23,13 @@ ORDNER = HAUPTORDNER / "pipeline" / "abenteuer"
 SKRIPT = ORDNER / "ambrose-danach.cjs"
 BEOBACHTER = ORDNER / "ambrose-danach-beobachter.cjs"
 LAUNISCH = ORDNER / "ambrose-danach-launisch.cjs"
+HAUPTWEG = ORDNER / "ambrose-danach-hauptweg.cjs"
 REGELN = ORDNER / "gesamtsimulation-regeln.cjs"
 INKJS = HAUPTORDNER / "app" / "node_modules" / "inkjs"
 # Nur ein Sicherheitsnetz je Spieler: Der Lauf endet nach Schritten; unter Last reichten 300
 # Sekunden nicht immer (26.11.2026).
 ZEITBUDGET_SEKUNDEN = 900
-SPIELER = ("gruendlich", "eilig")
+SPIELER = ("gruendlich", "eilig", "hauptweg")
 # Knoten der Hauptquests: Der launische Spieler darf sie nie liegen lassen.
 HAUPTKNOTEN = (
     "maple-falls-dachboden.ambrose_erwacht",
@@ -51,9 +52,9 @@ def node(skript: str) -> str:
 
 @pytest.fixture(scope="module")
 def ausgabe() -> str:
-    """Ein Lauf mit Startwert 1 für beide Spieler; gibt die Ausgabe des Werkzeugs zurück."""
+    """Ein Lauf mit Startwert 1 für alle Spieler; gibt die Ausgabe des Werkzeugs zurück."""
     if os.environ.get("ABENTEUER_SIMULATION") != "1":
-        pytest.skip("Der Lauf dauert etwa zwei Minuten; mit ABENTEUER_SIMULATION=1 starten")
+        pytest.skip("Der Lauf dauert etwa zehn Minuten; mit ABENTEUER_SIMULATION=1 starten")
     if shutil.which("node") is None or not INKJS.exists():
         pytest.skip("Node oder app/node_modules/inkjs fehlt (vorher im Ordner app/ npm ci)")
     befehl = ["node", str(SKRIPT), "--startwert", "1", "--sekunden", str(ZEITBUDGET_SEKUNDEN)]
@@ -72,7 +73,7 @@ def test_null_funde_nach_dem_abschied(ausgabe: str):
     assert ausgabe.strip().splitlines()[-1] == "0 Funde"
 
 
-def test_beide_spieler_erreichen_den_abschied_und_gehen_die_welt_ab(ausgabe: str):
+def test_alle_spieler_erreichen_den_abschied_und_gehen_die_welt_ab(ausgabe: str):
     """Jeder Spieler kommt bis zum Abschied; danach mehrere Durchgänge ohne Zeitnot."""
     for spieler in SPIELER:
         assert f"Spieler „{spieler}“: beim Abschied" in ausgabe
@@ -110,6 +111,20 @@ def test_launischer_spieler_laesst_nichts_liegen_was_die_hauptgeschichte_braucht
     )
     erwartet = ["true"] * len(HAUPTKNOTEN) + ["false"] * len(NEBENKNOTEN)
     assert node(skript) == ",".join(erwartet)
+
+
+@ohne_node
+def test_hauptweg_spieler_laesst_nebenfiguren_liegen():
+    """Dash braucht keine Hauptquest, Dr. Lin schon (Fund 24.12.2026: Dash erst nach dem Abspann getroffen)."""
+    skript = (
+        f"const {{ ladeWelt, neuerStand, FOLGE }} = require({str(REGELN)!r});"
+        f"const {{ hauptwegSpieler }} = require({str(HAUPTWEG)!r});"
+        "const w = ladeWelt(), st = neuerStand(1); hauptwegSpieler(w, st);"
+        "st.phase = FOLGE.indexOf('siliconBay'); st.ruhe = 999; st.versuche = {};"
+        "const lassen = (karte, name) => st.auslassen(w, st, karte, { name });"
+        "console.log([lassen('siliconBay.aussen', 'dash'), lassen('siliconBay.akademie', 'lin')].join(','));"
+    )
+    assert node(skript) == "true,false"
 
 
 @ohne_node

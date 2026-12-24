@@ -70,7 +70,7 @@ VAR mamaVorausDelacroix = false
     -> END
 }
 ~ ankunftPortDelacroixGesehen = true
-{mamaVorausDelacroix: At the end of the levee Mama is waiting, rubber boots on her feet. #sprecher:erzaehler}
+{mamaVorausDelacroix: At the end of the levee Mom is waiting, rubber boots on her feet. #sprecher:erzaehler}
 This air. Salt and wood. #sprecher:ambrose #stimmung:fern
 And tar. And something sweet that's rotting: the magnolias. #sprecher:ambrose #stimmung:fern
 I know this air. #sprecher:ambrose #stimmung:fern

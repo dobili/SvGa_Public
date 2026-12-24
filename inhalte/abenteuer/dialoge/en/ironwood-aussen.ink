@@ -230,7 +230,7 @@ A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #sti
 
 === bus_silicon_bay_einsteigen ===
 * [Get on]
-    Juno and you get on; Mama waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
+    Juno and you get on; Mom waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
     The bus pulls away, south along the highway. The snow falls behind you. #sprecher:erzaehler #szenenbild:fernbusWinter
     At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
     // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.

@@ -134,7 +134,7 @@ The man who called it “remarkably unnecessary”. #sprecher:ambrose #stimmung:
 - For seven years. And I hated him for seven years, for a single word. #sprecher:ambrose #stimmung:bitter
 We were two stubborn mules, {held}. Two stubborn mules, and between us a whole country and {umschlagGeoeffnet:a postmaster with a fever|a letter that was never sent}. #sprecher:ambrose #stimmung:lachtOhneSpott
 He waited for me and I for him. And each of us thought the other was keeping silent. #sprecher:ambrose #stimmung:nachdenklich
-* [“Like Big Joe and Mama.”]
+* [“Like Big Joe and Mom.”]
 - Like half the world, I'm afraid. #sprecher:ambrose #stimmung:laechelt
 On the back there are four moves, neatly one below the other. #sprecher:erzaehler
 Twenty-nine to thirty-two. As a check. #sprecher:ambrose #stimmung:nachdenklich

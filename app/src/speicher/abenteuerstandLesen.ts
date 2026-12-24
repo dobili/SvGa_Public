@@ -71,6 +71,9 @@ export function abenteuerstandAus(roh: unknown): Abenteuerstand | null {
     ...(typeof roh.rueckmeldungOffen === "string"
       ? { rueckmeldungOffen: roh.rueckmeldungOffen }
       : {}),
+    ...(typeof roh.gespraechVersuche === "number"
+      ? { gespraechVersuche: roh.gespraechVersuche }
+      : {}),
     dialogvariablen: istObjekt(roh.dialogvariablen)
       ? (roh.dialogvariablen as Abenteuerstand["dialogvariablen"])
       : {},

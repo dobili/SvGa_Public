@@ -12,7 +12,7 @@
 import { staerkeGeschaetzt } from "../../../engine/botstaerke";
 import { menschlichkeit, staerkerichtung } from "../../../engine/eigenstufen";
 import type { EigenerGegner } from "../../../engine/gegner";
-import { t, tZahl } from "../../../i18n/sprache";
+import { t, tZahl, zahlText } from "../../../i18n/sprache";
 import { aktuelleStufen } from "./fehlerprofil";
 import { MitInfo } from "../bausteine/InfoKnopf";
 import { staerketext } from "../gegner/staerkeangabe";
@@ -32,7 +32,7 @@ export function Gesamtstaerke({ g }: { g: EigenerGegner }) {
   const anteil =
     m.anteil >= GANZE_PROZENT_AB
       ? `${Math.round(m.anteil * PROZENT)} %`
-      : `${(m.anteil * PROZENT).toFixed(1).replace(".", ",")} %`;
+      : `${zahlText(m.anteil * PROZENT, 1)} %`;
   return (
     <div className="profilkopf" data-testid="menschlichkeit" data-urteil={m.urteil}>
       <MitInfo

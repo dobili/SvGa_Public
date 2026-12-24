@@ -2,8 +2,8 @@
  * Geführte Wege (Wunsch des Autors, 20.11.2026; oberwelt/gefuehrterweg.ts): Die erste Nacht im
  * Zimmer beginnt im Bett (`#stelle:held>13,8>liegt`); an der Zeile „Du schlägst die Decke zurück …“
  * geht der Held von selbst zu Ambrose ans Fenster (`#gehe:held>ambrose`). Solange er geht, wartet
- * der Dialog („Weiter“ gesperrt); danach steht er neben Ambrose. Neuladen mitten im Weg: Der Held
- * steht danach am Ziel, weil die Szene als Position schon das Ziel sichert.
+ * der Dialog („Weiter“ gesperrt); danach steht er neben Ambrose. Neuladen mitten im Weg: Die Nacht
+ * beginnt von vorn (offenesgespraech.ts), der Held liegt wieder im Bett und geht denselben Weg.
  */
 import { expect, test, type Page } from "@playwright/test";
 import {
@@ -48,6 +48,12 @@ async function bisZumWeg(seite: Page): Promise<void> {
   const dialog = seite.getByTestId("abenteuer-dialog");
   await expect(dialog).toContainText("Nacht.", { timeout: 15000 });
   await expect.poll(() => kachel(seite)).toBe(BETT);
+  await blaettereBisZumWeg(seite);
+}
+
+/** Blättert im offenen Gespräch bis zur Zeile mit dem Weg. */
+async function blaettereBisZumWeg(seite: Page): Promise<void> {
+  const dialog = seite.getByTestId("abenteuer-dialog");
   for (let i = 0; i < HOECHSTENS_ZEILEN; i++) {
     if ((await dialog.textContent())?.includes("Decke zurück")) return;
     const wahl = seite.locator(".abenteuer-dialog-wahlen button").first();
@@ -69,11 +75,18 @@ test("Erste Nacht: aus dem Bett von selbst zu Ambrose ans Fenster, der Dialog wa
   await expect(weiter).toBeEnabled();
 });
 
-test("Neuladen mitten im Weg: Der Held steht danach am Ziel, nicht im Bett", async ({ page }) => {
+test("Neuladen mitten im Weg: Die Nacht beginnt von vorn, im Bett", async ({ page }) => {
   await bisZumWeg(page);
   await page.reload();
-  await expect(page.getByTestId("abenteuer-welt")).toBeVisible({ timeout: 30000 });
-  const speicher = await page.evaluate(liesSpeicherImBrowser);
-  const position = (speicher.abenteuer?.position ?? {}) as { x?: number; y?: number };
-  expect(NEBEN_AMBROSE).toContain(`${position.x},${position.y}`);
+  const dialog = page.getByTestId("abenteuer-dialog");
+  await expect(dialog).toContainText("Nacht.", { timeout: 40000 });
+  await expect.poll(() => kachel(page)).toBe(BETT);
+  // Im Speicher gehören Feld und Merker zusammen: vor dem Schreibtisch, die Nacht noch nicht gesehen.
+  const { abenteuer } = await page.evaluate(liesSpeicherImBrowser);
+  expect(abenteuer?.position).toMatchObject({ x: STAND.position.x, y: STAND.position.y });
+  expect(abenteuer?.dialogvariablen).not.toMatchObject({ ersteNachtGesehen: true });
+  await blaettereBisZumWeg(page);
+  await expect
+    .poll(async () => NEBEN_AMBROSE.includes(await kachel(page)), { timeout: 15000 })
+    .toBe(true);
 });

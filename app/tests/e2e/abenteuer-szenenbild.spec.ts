@@ -4,8 +4,8 @@
  * Zeilen, und das Dialogfenster bleibt darüber lesbar. Beispiel: die Nacht im Hotelzimmer in Silicon
  * Bay (silicon-bay-aussen.hotel_nacht), gestartet am Hotel auf der Außenkarte.
  * Geprüft: Das Bild deckt die Welt, der Text liegt darüber und ist zu tippen, das Bild bleibt über
- * „Weiter“ stehen, und nach dem Neuladen mitten im Gespräch steht kein Bild mehr (jeder Dialog
- * beginnt ohne). Ohne Bild im Testpaket deckt der dunkle Grund; geprüft wird die Fläche.
+ * „Weiter“ stehen, und nach dem Neuladen mitten im Gespräch beginnt die Szene samt Bild von vorn
+ * (offenesgespraech.ts). Ohne Bild im Testpaket deckt der dunkle Grund; geprüft wird die Fläche.
  */
 import { expect, test } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
@@ -58,9 +58,9 @@ test("Die Nacht im Hotelzimmer deckt die Karte über mehrere Zeilen", async ({ p
     await expect(bild).toHaveAttribute("data-szenenbild", NACHTBILD);
   }
 
-  // Neuladen mitten im Gespräch: Die Welt kommt ohne Bild zurück.
+  // Neuladen mitten im Gespräch: Die Szene beginnt von vorn, mit ihrem Bild.
   await page.reload();
   await page.goto("/app/#abenteuer");
-  await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 40000 });
-  await expect(page.getByTestId("abenteuer-szenenbild")).toHaveCount(0);
+  await expect(zeile).toContainText("Zehn nach drei", { timeout: 40000 });
+  await expect(bild).toHaveAttribute("data-szenenbild", NACHTBILD);
 });

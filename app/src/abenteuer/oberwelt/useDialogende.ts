@@ -12,7 +12,7 @@
  */
 import { fahreNach } from "./fahrt";
 import { useRef, useState } from "react";
-import type { Dialogvariablen, Wirkungen } from "../dialog/geschichte";
+import { knotennamenAus, type Dialogvariablen, type Wirkungen } from "../dialog/geschichte";
 import { stillesEnde } from "../dialog/stillesende";
 import { nurVorstellung } from "../dialog/vorstellung";
 import { erfuellt } from "../regeln/bedingung";
@@ -33,6 +33,7 @@ import { fassungGewechselt } from "./fassungswechsel";
 import { findeKarte } from "../daten/laden";
 import { AUFTRITT } from "./auftrittsbild";
 import { mitGemerktemDialog } from "./nachergebnis";
+import { mitOffenemGespraech, ohneOffenesGespraech, ZWISCHENPUNKTE } from "./offenesgespraech";
 import type { Runden } from "./useAufgabenrunde";
 import type { Partien } from "./usePartiestart";
 import { ladeDialog, type Weltdaten } from "./weltdaten";
@@ -217,7 +218,7 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
    * Sagt der Knoten nichts (offene Wegsperre), folgt gleich das Dialogende mit dem Kartenwechsel,
    * ohne Fenster.
    */
-  const oeffneDialog = (verweis: string, amUebergang = false, schonBetreten = false) => {
+  const oeffneDialog = (verweis: string, amUebergang = false, schonBetreten?: boolean) => {
     const [datei, knoten] = verweis.split(".", 2);
     if (!datei || !knoten) return;
     geoeffnet.current = verweis;
@@ -227,6 +228,9 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
       .then((geladen) => {
         const json = JSON.stringify(geladen);
         const stand = k.standRef.current;
+        // Ein gemerktes Gespräch, das es nicht mehr gibt (umbenannt), verfällt.
+        if (stand?.rueckmeldungOffen === verweis && !knotennamenAus(json).includes(knoten))
+          return k.schreibe(ohneOffenesGespraech(stand));
         const vars = stand ? { ...stand.dialogvariablen, ...variablenAusBesitz(stand) } : {};
         const still =
           amUebergang && stand ? stillesEnde(json, knoten, vars, stand.held.name) : null;
@@ -236,11 +240,23 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
         const wartend = daten && stand ? wartendeKnoten(stand, daten) : new Set<string>();
         const name = stand?.held.name ?? "";
         if (schonBetreten && nurVorstellung(json, { datei, knoten }, vars, name, wartend)) return;
+        // Das offene Gespräch steht im Speicher, bevor der Kern ihn anhält (kern.ts, schreibe): Nach
+        // dem Neuladen beginnt es von vorn (nachergebnis.ts). Am Übergang nicht: Der Held steht noch
+        // davor und geht einfach wieder hinein.
+        const jetzt = k.standRef.current;
+        // Beim Betreten (schonBetreten ist angegeben) stimmt das Feld im Stand, die Szene entsteht erst.
+        const feld = jetzt && (schonBetreten === undefined ? k.position(jetzt) : jetzt.position);
+        if (jetzt && feld)
+          k.schreibe(mitOffenemGespraech(jetzt, amUebergang ? null : verweis, feld));
         // Meldungen aus dem Dialog (Quest, Fund) warten bis zu seinem Ende (meldungsstau.ts).
         k.dialogOffen(true);
         setzeDialog({ json, datei, knoten });
       })
-      .catch(() => k.setzeMeldung(tSpiel("oberwelt.dialogFehlt", { datei })));
+      .catch(() => {
+        const stand = k.standRef.current;
+        if (stand?.rueckmeldungOffen) k.schreibe(ohneOffenesGespraech(stand));
+        k.setzeMeldung(tSpiel("oberwelt.dialogFehlt", { datei }));
+      });
   };
   /** Stand mit den Variablen aus Ink (Hülle gewinnt, regeln/dialogvariablen.ts); null ohne Stand. */
   const mitVariablen = (variablen: Dialogvariablen): Abenteuerstand | null => {
@@ -255,10 +271,9 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
     zuletztAusInk.current = variablen;
     return { ...aktuell, dialogvariablen };
   };
-  // Zwischenstand bei jedem neuen Knoten (Befund der Chaos-Simulation, 14.11.2026): Quest-Schritte
-  // schreibt melde sofort, die Variablen kamen erst am Ende. Wer mitten im Dialog neu lud, trennte
-  // beide (ironwood.mamasFinale: Schritt da, mamaFotoGesehen weg, Mama erschien nie). Nur die
-  // Variablen: Die Folgen nach dem Dialog (Reise, Laden, Partie) bleiben beim Ende.
+  // Zwischenstand bei jedem neuen Knoten: Quest-Schritte prüfen ihre Bedingungen mit den Variablen
+  // dieses Augenblicks. In den Speicher kommt beides erst am Ende (kern.ts, schreibe); so trennt auch
+  // ein Neuladen Schritt und Variablen nicht (ironwood.mamasFinale, Chaos-Simulation 14.11.2026).
   const sichereVariablen = (variablen: Dialogvariablen) => {
     const neu = mitVariablen(variablen);
     if (neu) k.schreibe(neu);
@@ -279,7 +294,7 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
       m.auftrag.current || m.runde.current || m.simultan.current || m.gedaechtnis.current,
     );
     // Das Gespräch ist zu Ende: Eine offene Rückmeldung gilt als gelesen (nachergebnis.ts).
-    const gelesen = { ...ohneDialog, rueckmeldungOffen: null };
+    const gelesen = ohneOffenesGespraech(ohneDialog);
     const gemerkt = mitGemerktemDialog(gelesen, geoeffnet.current, folgeStartet);
     const wo = lernortJetzt(k.weltRef.current?.ort.name, geoeffnet.current);
     const neu = { ...gemerkt, dialogvariablen: mitLernort(gemerkt.dialogvariablen, gelernt, wo) };
@@ -341,7 +356,12 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
     beiDialogende,
     beiKnoten: (knoten, variablen) => {
       sichereVariablen(variablen);
-      if (dialog) k.melde({ art: "dialog", knoten: `${dialog.datei}.${knoten}` });
+      if (!dialog) return;
+      const verweis = `${dialog.datei}.${knoten}`;
+      k.melde({ art: "dialog", knoten: verweis });
+      const jetzt = k.standRef.current;
+      if (jetzt && ZWISCHENPUNKTE.has(verweis))
+        k.schreibeFest(mitOffenemGespraech(jetzt, verweis, k.position(jetzt)));
     },
     abspann,
     schliesseAbspann: () => setzeAbspann(false),

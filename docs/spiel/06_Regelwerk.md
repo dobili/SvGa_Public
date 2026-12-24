@@ -363,6 +363,7 @@ Daten aus `inhalte/abenteuer/karten.json`; Wirkung als Ablauf der Kartenleiste.
 ### R24 Spielen von Karten
 
 - Deck (Wunsch des Autors, 6.12.2026): höchstens `DECKGROESSE` = 5 Karten für jeden (vorher 3, mit der Kartentasche 4; die Kartentasche entfällt). Eine Verbrauchskarte für die Partie („während“) darf bis zu `HOECHSTKOPIEN` = 3-mal hinein, so oft der Leser sie besitzt; dauerhafte Karten und Karten vor der Partie (Farbwahl, Vorgaben, Schmeichelei) je Sorte einmal, weil sie ohnehin die ganze Partie oder nur zu Beginn wirken. Höchstens eine Vorgabe, höchstens ein Refresh (R24a). Gewählt vor der Partie im Dialog vor dem Brett. Im Spielstand ist das Deck eine Liste mit Wiederholung.
+- Hinweis in der Deckwahl (Prüfrunde 24.12.2026): Wer genau eine Karte besitzt, liest „Du kannst deine Karte mitnehmen: Tippe sie an.“ statt der Deckregeln. Der Satz „Im Clubkampf gibt es Gold nur ohne Karten.“ steht erst ab der Deckwahl des ersten Clubkampfs (Gegner mit Rolle `clubchef` oder `Clubstand.versuche` > 0, im zweiten Durchlauf immer; `regeln/kartenregel.ts`).
 - Jede Karte (jede Kopie) einmal je Partie; jede gespielte Kopie zählt für die Nadel wie eine eigene Karte (R17). Dauerhafte Karten bleiben im Besitz, Verbrauchskarten werden beim Spielen abgezogen (sofort im Spielstand, `04_Architektur.md`, Abschnitt 3, Schritt 4).
 - Karten „während“: nur wenn der Leser am Zug ist, die Partie läuft und die Engine nicht denkt (`engineDenkt`); höchstens eine Karte je eigenem Zug.
 - `zweiteChance` erst ab dem ersten eigenen Zug, nicht nach Partieende.
@@ -487,8 +488,10 @@ Daten aus `inhalte/abenteuer/karten.json`; Wirkung als Ablauf der Kartenleiste.
 | `buchuebungen` | Labels der Buchübungen dieses Blocks, Teilmenge von `club.aufgaben.buchuebungen`                                    |
 | `themen`       | Themen der Motivaufgaben (Lichess-Zusatzaufgaben oder Buchmotive des Taktiktrainers); leer: nur Buchübungen         |
 | `anzahl`       | Feste Zahl der Motivaufgaben (Rätsel, Erinnerung); fehlt sie, gilt das Zeitbudget                                   |
+| `hoechstens`   | Obergrenze der Motivaufgaben aus dem Zeitbudget (ohne `anzahl`); rechnet das Budget weniger, bleibt es dabei        |
 
 - Zeitbudget je Block: Motivaufgaben des Clubs nach R30 (Zeitbudget minus höchstens drei Buchübungen à 120 Sekunden, geteilt durch die Sekunden je Aufgabe), gleichmäßig auf die Blöcke mit `reihe: true` verteilt, abgerundet, mindestens eine. Beispiel Cedar Creek, 15 Minuten, Schwierigkeit 2, zwei Blöcke: (900 − 360) / 60 = 9, also 4 Motivaufgaben je Block plus die Buchübungen des Blocks.
+- Obergrenze (Prüfrunde 24.12.2026, schwacher Neuling): `cedarCreek.reiheDex` hat `hoechstens: 3`. Bei Schwierigkeit 1 ergab das Budget 5 Motivaufgaben, mit den zwei Buchübungen sieben Aufgaben am Stück (Grenze 5 Punkte); jetzt sind es fünf (Grenze 3,5). Ab Schwierigkeit 3 rechnet das Budget ohnehin höchstens 3, dort ändert sich nichts.
 - Schwierigkeit: aus der Wertung der App (Tabelle R30), bis die Abenteuerwertung A (R2) gebaut ist; ohne Wertung Schwierigkeit 1.
 - Grenzen des Prototyps: (1) „Mit Hilfe“ (R31) gibt es seit dem 24.12.2026: gelöst nach Hinweis oder Fehlversuch zählt 0,5 (Taktik- und Endspielaufgaben). (2) Nur Buchübungen mit Lösungszug laufen in der Runde (sie liegen im Taktiktrainer); Zählübungen (`ueb:zaehlen-vorstoss`, `ueb:angriff-zaehlen`) und Mattführungen (`ueb:damenmatt`, `ueb:turmmatt`) fallen heraus. (3) Das Thema `zaehlen` hat noch keinen Trainer in der Runde. (4) Erinnerungen (Zugerraten) laufen vorerst als Mattbilder-Runde mit fester Zahl.
 
@@ -501,6 +504,7 @@ Daten aus `inhalte/abenteuer/karten.json`; Wirkung als Ablauf der Kartenleiste.
 - Nicht bestanden: Dasselbe Mitglied stellt eine zweite Runde mit neuen Aufgaben (keine aus der ersten), gleiche Zahl, Schwierigkeit eine Stufe niedriger (mindestens 1). Jeder weitere Versuch eine Stufe leichter als der vorige, mindestens 1, ohne Grenze („Noch eine Runde, eine Stufe leichter“).
 - Notausgang (Prüfrunde 24.12.2026: schwacher Spieler hing fest): Ab dem vierten Versuch derselben Runde genügt die Hälfte der möglichen Punkte; wer jede Aufgabe mit Hilfe löst, besteht dann. „Mit Hilfe“ heißt: gelöst nach einem Hinweis oder einem Fehlversuch; „Ich komme nicht drauf“ zählt 0. Proben (`einmal`) und Buchrätsel haben keinen Notausgang.
 - Die bestandene Aufgabenreihe ist Voraussetzung für den Clubkampf (`Clubstand.aufgabenreihe`).
+- Ergebniskarte einer Runde aus genau einer Aufgabe (Proben, Prüfrunde 24.12.2026): kein Punktesatz, nur „Gelöst!“ oder „Das war es noch nicht.“; Knöpfe und Wertung wie sonst. Ab zwei Aufgaben nennt die Karte Punkte und Grenze.
 - Erinnerungen Ambroses (Zugerraten, Entscheidung C3) folgen derselben 70-Prozent-Grenze, gezählt über die Züge der Partie, die der Leser errät.
 
 ### R32 Zählen in der App

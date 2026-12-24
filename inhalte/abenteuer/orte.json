@@ -8251,7 +8251,7 @@
           "sprite": "figuren/pruitt.png",
           "dialog": "ghost-town-aussen.pruitt",
           "wenn": "(grabGesehen und nicht gaestebuchGesehen) oder steinSchildGesehen",
-          "nachtszene": "grabGesehen und nicht abzeichenGefunden"
+          "nachtszene": "(grabGesehen und nicht abzeichenGefunden) oder (kerzeGesehen und nicht fernpartieGespielt)"
         },
         {
           "kennung": "ghostTown.victorBus",
@@ -8271,6 +8271,7 @@
           "sprite": "figuren/victor.png",
           "dialog": "ghost-town-saloon.victor",
           "wenn": "grabGesehen und nicht ankunftCapitalArenaGesehen",
+          "nachtszene": "kerzeGesehen und nicht fernpartieGespielt",
           "gegner": "ghostTown.victor"
         },
         {

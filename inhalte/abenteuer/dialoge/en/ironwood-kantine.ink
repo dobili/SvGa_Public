@@ -200,11 +200,11 @@ Pal, I slept three hours. If I lose today, blame your mother and the ham. #sprec
 // Lektorat 20.11.2026: Nach „Noch nicht.“ sieht Mama nicht noch einmal „zum ersten Mal“ zu.
 {
 - clubkampfIronwoodAngesagt:
-    Mama is still sitting at the club table, right by the steel board. The pin lies on the board. #sprecher:erzaehler
+    Mom is still sitting at the club table, right by the steel board. The pin lies on the board. #sprecher:erzaehler
 - else:
     ~ clubkampfIronwoodAngesagt = true
     The pin lies on the steel board. A small gear of dark metal, with a rook in the middle. #sprecher:erzaehler
-    Mama is sitting at the club table, right by the steel board. For the first time, she's watching you play. #sprecher:erzaehler
+    Mom is sitting at the club table, right by the steel board. For the first time, she's watching you play. #sprecher:erzaehler
     She leans forward and says two words, so quietly only you can hear them. #sprecher:erzaehler
     Back rank. Always. #sprecher:mutter #stimmung:nachdenklich
 }
@@ -254,7 +254,7 @@ Held tight, pal. Another one? #sprecher:bigJoe #stimmung:laechelt
 }
 Ah, pal. Ah, pal. #sprecher:bigJoe #stimmung:muede #musik:aus
 He tips over his king with one finger. On the steel it makes a soft sound. #sprecher:erzaehler #pause
-Next to the table Mama has both hands over her mouth. #sprecher:erzaehler
+Next to the table Mom has both hands over her mouth. #sprecher:erzaehler
 Back rank. You told the kid, Laurie. #sprecher:bigJoe #stimmung:froh
 Thirty years, and you still know me. #sprecher:bigJoe #stimmung:froh
 He pins the gear to your jacket, next to the other pins. #sprecher:erzaehler #klang:fanfare
@@ -330,15 +330,15 @@ Are you staying? It'll get late. #sprecher:bigJoe #stimmung:laechelt
     In the afternoon Hank stands on the ladder hanging garlands and grumbles at every single one. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
 }
 {kaufGesehen:Big Joe gets a ham out of the chest freezer in his garage.|Big Joe fetches a ham from the cold room.} Priya gives a speech about load-bearing structures. You all applaud. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:aus
-Hank, who usually says three words a day, tells Mama what became of everyone. In order, with years. #sprecher:erzaehler #schwenk:hank
+Hank, who usually says three words a day, tells Mom what became of everyone. In order, with years. #sprecher:erzaehler #schwenk:hank
 Laurie first came here at nine, holding her father's hand. Touched the steel board and said: It's cold. #sprecher:bigJoe #stimmung:froh #schwenk:held
 I'd already bought the trophy for 2001. Beforehand. #sprecher:bigJoe #stimmung:nachdenklich
 That's how sure I was. #sprecher:bigJoe #stimmung:nachdenklich
 Where is it? #sprecher:mutter #stimmung:ueberrascht #musik:aus
 In the cupboard. At my place. #sprecher:bigJoe #stimmung:traurig
 I couldn't give it back. And I couldn't put it on display either. #sprecher:bigJoe #stimmung:traurig
-Mama lays her hand on his arm. Nothing more. #sprecher:erzaehler #pause:2
-You've never seen Mama like this: red cheeks, sleeves pushed up, between Big Joe, Hank and Priya, who call her Laurie. #sprecher:erzaehler #musik:ironwood.feier
+Mom lays her hand on his arm. Nothing more. #sprecher:erzaehler #pause:2
+You've never seen Mom like this: red cheeks, sleeves pushed up, between Big Joe, Hank and Priya, who call her Laurie. #sprecher:erzaehler #musik:ironwood.feier
 At one o'clock Big Joe sings. At half past one Juno's eyes close. #sprecher:erzaehler #uhr:1
 // Spieltest Akt 2 (8.12.2026, Bündel A): Die Feier endet in der Nacht; Big Joes Morgen danach
 // (big_joe_clubkampf.morgen) beginnt am Morgen, nicht um halb zwei in freier Oberwelt.
@@ -353,7 +353,7 @@ In the morning the canteen smells of cold coffee. #sprecher:erzaehler #uhr:morge
 // Hinweis, falls das Gespräch über das Foto zu Hause verloren ging (etwa durch Neuladen mitten im
 // Dialog): Oma Ruth bietet die Heimfahrt dann noch einmal an (Chaos-Prüfung, 14.11.2026).
 - fotoGefunden and not mamaFotoGesehen:
-    There's a free seat at the table by the window. Mama hasn't seen the photo in your bag yet. #sprecher:erzaehler
+    There's a free seat at the table by the window. Mom hasn't seen the photo in your bag yet. #sprecher:erzaehler
     Grandma Ruth on Elm Street knows when the next bus home leaves. #sprecher:erzaehler
     -> END
 - not mamaFotoGesehen:
@@ -374,7 +374,7 @@ In the morning the canteen smells of cold coffee. #sprecher:erzaehler #uhr:morge
 {mamaInKantine: -> mama}
 ~ mamaInKantine = true
 // Szenenbild (29.11.2026): Fahrt und Warten vor Oma Ruths Haus, bevor die Kantine zu sehen ist.
-You drive on Saturday, in the car, Juno in the back seat. Mama talks about the weather the whole way. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+2
+You drive on Saturday, in the car, Juno in the back seat. Mom talks about the weather the whole way. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+2
 At the iron bridge she goes quiet. #sprecher:erzaehler
 In front of the house with the window boxes she sits for a minute, hands on the steering wheel. #sprecher:erzaehler #pause:2
 What she and Grandma Ruth say at the door, you don't know. You stay in the car. #sprecher:erzaehler
@@ -382,7 +382,7 @@ Some things don't belong to you. #sprecher:erzaehler
 In the canteen the stove is rumbling. Hank and Priya are already there, in their work jackets. #sprecher:erzaehler #musik:aus #schwenk:hank #szenenbild:aus #gehe:held>19,15>nebenbei
 // Auftritt (Befund des Autors, 26.11.2026): Mama wartet unsichtbar in der Tür (orte.json,
 // auftritt.wartet „nicht mamaInKantine“) und kommt mit dieser Zeile herein, zu Big Joe.
-When Mama appears in the doorway, it goes as quiet as a church. #sprecher:erzaehler #schwenk:kantineAusgang #gehe:mama>18,17>nebenbei
+When Mom appears in the doorway, it goes as quiet as a church. #sprecher:erzaehler #schwenk:kantineAusgang #gehe:mama>18,17>nebenbei
 // Mama geht nebenbei durch den Raum (gehdauer.py, 3.12.2026: 26 Felder, sonst 8 s gesperrt); sie
 // spricht erst vier Zeilen später, die Zeilen dazwischen erzählen ihren Weg.
 // Der Held geht nebenbei mit nach vorn (Spieler-Durchlauf 29.11.2026: Vom Eingang bis zum
@@ -402,14 +402,14 @@ I know. Now. #sprecher:bigJoe #stimmung:nachdenklich #musik:karte #gehe:bigJoe>3
 // Gehdauer (gehdauer.py, 3.12.2026): Kommt {held} nach einer abgebrochenen Partie wieder herein,
 // beginnt der Weg an der Tür (26 Felder); der Held geht nebenbei, der Dialog wartet nicht.
 === mama_partie_angebot ===
-At the steel board. Mama has White. #sprecher:erzaehler #gehe:held>34,7>nebenbei #schwenk:held
+At the steel board. Mom has White. #sprecher:erzaehler #gehe:held>34,7>nebenbei #schwenk:held
 She looks at the pieces, one after another, as if she had to remember their names. #sprecher:erzaehler
 + [“I'm ready.”]
     Her hand trembles as she touches the first pawn. Queen's pawn, two squares. You put yours against it, and she pushes the one next to it. #sprecher:erzaehler
     Queen's Gambit. She got that from me. #sprecher:bigJoe #stimmung:froh
     ~ beginnePartie("ironwood.mama")
     -> END
-+ [“In a minute, Mama.”]
++ [“In a minute, Mom.”]
     I'm not running away. Not anymore. #sprecher:mutter #stimmung:laechelt
     -> END
 
@@ -425,7 +425,7 @@ She looks at the pieces, one after another, as if she had to remember their name
     You played it to the end. A draw. #sprecher:erzaehler
     It's the only thing that day that doesn't matter. #sprecher:erzaehler
 - else:
-    You played it to the end. Mama won. #sprecher:erzaehler
+    You played it to the end. Mom won. #sprecher:erzaehler
     It's the only thing that day that doesn't matter. #sprecher:erzaehler
 }
 {turnierheftBekommen: -> heft_satz ->}
@@ -442,7 +442,7 @@ With glitter. This time, yes. #sprecher:juno #stimmung:froh
 // was nicht in jeder Partie stimmt: Die Engine wartet nicht auf das Bild aus dem Roman.
 
 === mama_moment_rost ===
-Mama slows down. She calculates, pulls her hand back and says a word you've never heard from her. #sprecher:erzaehler
+Mom slows down. She calculates, pulls her hand back and says a word you've never heard from her. #sprecher:erzaehler
 Rusty. Like an old gate. #sprecher:mutter #stimmung:lachtOhneSpott
 There's oil in the cupboard. #sprecher:bigJoe #stimmung:lacht
 -> END
@@ -455,19 +455,19 @@ There's oil in the cupboard. #sprecher:bigJoe #stimmung:lacht
 // Ausgang; als Einblendung, nicht als Aussage über die Stellung der Engine.
 // Spieltest P6 Akt 2 (8.12.2026): Der Moment kommt nach Zug 28 in jeder Stellung (Mama hatte
 // schon keine Dame mehr). Deshalb erzählt er das Bild von 2001, nicht das Brett.
-Mama plays faster now, beautiful and determined, the way she used to. #sprecher:erzaehler
+Mom plays faster now, beautiful and determined, the way she used to. #sprecher:erzaehler
 Then a picture slides in front of the board, the final of 2001. Her queen, far forward. #sprecher:erzaehler #musik:aus #bild:schraege
 Behind it, on the same diagonal, the square her rook wanted. And Joe's bishop, in the corner. #sprecher:erzaehler
-You go cold. It isn't this game. But Mama looks at the board as if it were. #sprecher:erzaehler #pause:2
+You go cold. It isn't this game. But Mom looks at the board as if it were. #sprecher:erzaehler #pause:2
 * [“Ambrose.”]
 - I see it. #sprecher:ambrose #stimmung:ueberrascht
 * [“What do I do?”]
 - He is silent. The stove rumbles. #sprecher:erzaehler #pause:2
 You play chess. With your mother. #sprecher:ambrose #stimmung:nachdenklich #bild:aus
 She didn't come here to be spared. #sprecher:ambrose #stimmung:nachdenklich
-Mama's hand is already hovering over the board. Then she stops. #sprecher:erzaehler
+Mom's hand is already hovering over the board. Then she stops. #sprecher:erzaehler
 She isn't looking at her attack. Her eyes travel along the diagonals, square by square, into every corner. #sprecher:erzaehler #pause:3
-Big Joe has closed his eyes. Mama pulls her hand back. #sprecher:erzaehler
+Big Joe has closed his eyes. Mom pulls her hand back. #sprecher:erzaehler
 I saw it. The bishop. #sprecher:mutter #stimmung:hatIhnGesehen #musik:mama.vollstaendig
 This time I saw it. #sprecher:mutter #stimmung:hatIhnGesehen
 She grips the edge of the table with both hands. Big Joe's eyes are wet, and he couldn't care less. #sprecher:erzaehler
@@ -502,7 +502,7 @@ And look him in the face while you do. That's half of it. #sprecher:ambrose #sti
 
 // Kapitel 27: Mamas Satz unter dem Finale (Tunnel, nur mit dem blauen Heft).
 === heft_satz ===
-Mama opens the blue notebook, gets up and takes the ballpoint pen out of Big Joe's breast pocket without asking. #sprecher:erzaehler #gehe:mama>bigJoe
+Mom opens the blue notebook, gets up and takes the ballpoint pen out of Big Joe's breast pocket without asking. #sprecher:erzaehler #gehe:mama>bigJoe
 Under “Final. May 12, 2001” she writes a single sentence: “It happens to everyone. Me too.” #sprecher:erzaehler #bild:heft_neuer_satz #gehe:held>34,7>nebenbei
 She turns the page. On the next page there are three sentences in your handwriting. #sprecher:erzaehler #bild:aus #schwenk:mama
 You've been writing in my notebook. #sprecher:mutter #stimmung:ueberrascht

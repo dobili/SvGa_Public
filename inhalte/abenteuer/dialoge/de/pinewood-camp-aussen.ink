@@ -114,7 +114,7 @@ Es ist sehr gut. Ich wollte es dir nur sagen. #sprecher:ambrose #stimmung:friedl
 {not amplatz: -> ezra_unterwegs}
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
-Ein junger Mann mit einer Gitarre auf dem Rücken und einer Pfeife um den Hals kommt angelaufen. #sprecher:erzaehler
+Vor dir steht ein junger Mann mit einer Gitarre auf dem Rücken und einer Pfeife um den Hals. #sprecher:erzaehler
 {lebendschachBelohnt:Da bist du ja! Unser Feldherr aus dem Wald.|Ezra, ich bin hier der Betreuer. Du bist das Schachkind, von dem alle reden?} Heute Abend ist {lagerfeuerGesehen:wieder }Lagerfeuer. #sprecher:ezra #stimmung:froh
 -> ezra_regeln
 
@@ -174,7 +174,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 // Anwesenheit (28.11.2026): Sam ist mit im Camp und steht am Feuer (pinewoodCamp.sam).
 === sam ===
 {lagerfeuerGesehen:
-    {~Die Chefin ist zurück. Merk dir das.|Tandem? Ich nehm das Brett neben dir.|Acht Kerben. Eine fehlt noch.} #sprecher:sam #stimmung:froh
+    {~Die Chefin ist zurück. Merk dir das.|Tandem? Ich nehm das Brett neben dir.|{abschiedGesehen:Neun Kerben. Jetzt fehlt keine mehr.|Acht Kerben. Eine fehlt noch.}} #sprecher:sam #stimmung:froh
 - else:
     Heute Abend ist Lagerfeuer. Bring Hunger mit. #sprecher:sam #stimmung:froh
 }
@@ -422,11 +422,11 @@ Remis. Diesmal hat der Wald keinen von uns gewinnen lassen – noch einmal? #spr
 // ---------------------------------------------------------------- Die Kinder
 
 === dex ===
-{~Ich hab Mae im Räuberschach dreimal geschlagen. Da ist Verlieren Gewinnen, also hat sie gewonnen, glaube ich.|Bea ist Maes große Schwester. Die spielt bei der Meisterschaft, vielleicht gegen dich!|Wusstest du, dass Kanus umkippen? Ich jetzt schon.} #sprecher:dex #stimmung:lacht
+{~Ich hab Mae im Räuberschach dreimal geschlagen. Da ist Verlieren Gewinnen, also hat sie gewonnen, glaube ich.|Bea ist Maes große Schwester. {abschiedGesehen:Sie sagt, du gibst nie auf!|Die spielt bei der Meisterschaft, vielleicht gegen dich!}|Wusstest du, dass Kanus umkippen? Ich jetzt schon.} #sprecher:dex #stimmung:lacht
 -> END
 
 === mae ===
-{~Bea ist meine Schwester und spielt bei der Meisterschaft immer auf Remis. Du brauchst Geduld.|Heute Nacht sieht man die Milchstraße. In der Stadt sieht man die nie.|Sterne sind wie Figuren. Man muss wissen, wo sie stehen.} #sprecher:mae #stimmung:laechelt
+{~{abschiedGesehen:Bea ist meine Schwester. Sie hat mir eure Partie aufgeschrieben, jeden Zug.|Bea ist meine Schwester und spielt bei der Meisterschaft immer auf Remis. Du brauchst Geduld.}|Heute Nacht sieht man die Milchstraße. In der Stadt sieht man die nie.|Sterne sind wie Figuren. Man muss wissen, wo sie stehen.} #sprecher:mae #stimmung:laechelt
 -> END
 
 === tamsin ===

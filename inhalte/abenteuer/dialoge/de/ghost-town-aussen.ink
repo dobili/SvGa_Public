@@ -95,7 +95,7 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
 // Über die Goldmine kommt man auch ohne Camp nach Ghost Town (Uhrlauf S4, 18.12.2026); der Weg zum
 // See öffnet sich wie der Camp-Ausgang erst nach dem Lagerfeuer (orte.json, Übergang wegCapital).
 - fernpartieGespielt and not lagerfeuerGesehen and not arenaGesehen:
-    Die Straße führt nach Norden zum See. #sprecher:erzaehler
+    Die Straße führt nach Osten zum See. #sprecher:erzaehler
     Erst noch ins Camp! Mae hat geschrieben, sie warten mit dem Lagerfeuer auf uns. #sprecher:juno #stimmung:froh
     Pinewood liegt hinter der Staubstraße, zwanzig Meilen nach Westen. Die Meisterschaft fängt erst in ein paar Tagen an. #sprecher:mutter #stimmung:laechelt
 - fernpartieGespielt and not ambroseSagtEsGesehen:
@@ -112,7 +112,7 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
         Hinter den Hügeln kommen die Farben zurück. Dann liegt ein See vor euch, so groß, dass man das andere Ufer nicht sieht. #sprecher:erzaehler
     }
 - else:
-    Die Straße führt nach Norden zum See. Erst willst du hier etwas zu Ende bringen. #sprecher:erzaehler
+    Die Straße führt nach Osten zum See. Erst willst du hier etwas zu Ende bringen. #sprecher:erzaehler
 }
 -> END
 

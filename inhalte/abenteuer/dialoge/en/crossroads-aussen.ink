@@ -203,7 +203,7 @@ The road leads back across the prairie, toward the geysers and the mountains. #s
 -> END
 
 === weg_pinewood ===
-A hiking trail leads north into the woods. A sign: “Long-Distance Trail – Pinewood Camp”. #sprecher:erzaehler
+A hiking trail leads west into the woods. A sign: “Long-Distance Trail – Pinewood Camp”. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Viehgatter (Sperre S13, Q4)
@@ -249,7 +249,7 @@ The driver leans out of the window: “I drive the big loop, once through every 
     ~ mamaHeimgefahren = not arenaGesehen and not abschiedGesehen
     {arenaGesehen or abschiedGesehen:You get on.|You all get on.} #sprecher:erzaehler #fahrzeug:fernbusFahrt>abfahrt:held,mutter,juno
     The bus pulls away. Hours later, beyond the maple trees, the waterfall of Maple Falls roars. #sprecher:erzaehler #szenenbild:fernbusSommer
-    {not arenaGesehen and not abschiedGesehen:In Maple Falls Juno takes off, over to the house with the red roof. Mama goes ahead to unlock the door.} #sprecher:erzaehler
+    {not arenaGesehen and not abschiedGesehen:In Maple Falls Juno takes off, over to the house with the red roof. Mom goes ahead to unlock the door.} #sprecher:erzaehler
     ~ reise("mapleFalls.park", "bushaltestelle")
     -> END
 + [Cedar Creek]

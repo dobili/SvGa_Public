@@ -70,7 +70,7 @@ Nova pulls her sleeves down over her hands. #sprecher:erzaehler
 I was good, you know. Before. #sprecher:nova #stimmung:bitter
 I was really good. #sprecher:nova #stimmung:bitter
 I don't know how good anymore. I don't know which of the moves are mine. #sprecher:nova #stimmung:ernst #pause:2
-You think of Mama's old photo: a girl over a board, her hands tucked into her sleeves. #sprecher:erzaehler
+You think of Mom's old photo: a girl over a board, her hands tucked into her sleeves. #sprecher:erzaehler
 * [Look at Nova]
 - If this gets out, I'm the one to blame. Not them. #sprecher:nova #stimmung:bitter
 They have lawyers. I have a face. #sprecher:nova #stimmung:bitter

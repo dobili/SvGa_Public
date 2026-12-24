@@ -7,6 +7,7 @@
  */
 import { expect, type Page } from "@playwright/test";
 import { starteMitStand } from "./abenteuer-affe";
+import { brettbild, heldfarbe, tippeFelder, waehleZug, type Feldzug } from "./abenteuer-brettzug";
 
 /** So lange darf der Gegner für einen Zug rechnen (ms). */
 const ENGINE_FRIST = 30_000;
@@ -139,21 +140,21 @@ export async function spielePartie(seite: Page): Promise<boolean> {
   });
   // Randbauern statt 1.e4: Die ersten Antworten kämen sonst aus dem Eröffnungsbuch, und die
   // Engine (Worker) liefe nie (Ausdauer, 20.11.2026).
-  const weiss = await seite.getByRole("button", { name: /^e2, Bauer \(Weiß\)/ }).isVisible();
-  const zuege = weiss
-    ? [
-        ["a2", "a3"],
-        ["h2", "h3"],
-        ["a3", "a4"],
-      ]
-    : [
-        ["a7", "a6"],
-        ["h7", "h6"],
-        ["a6", "a5"],
-      ];
-  for (const [von, nach] of zuege) {
-    await seite.getByRole("button", { name: new RegExp(`^${von ?? ""}, Bauer`) }).click();
-    await seite.getByRole("button", { name: nach ?? "", exact: true }).click();
+  const farbe = await heldfarbe(seite);
+  const zuege: readonly Feldzug[] =
+    farbe === "white"
+      ? [
+          ["a2", "a3"],
+          ["h2", "h3"],
+          ["a3", "a4"],
+        ]
+      : [
+          ["a7", "a6"],
+          ["h7", "h6"],
+          ["a6", "a5"],
+        ];
+  for (const zug of zuege) {
+    await tippeFelder(seite, waehleZug(await brettbild(seite), farbe, [zug]));
     await expect(seite.getByTestId("partiestatus")).toHaveText("Du bist am Zug.", {
       timeout: ENGINE_FRIST,
     });

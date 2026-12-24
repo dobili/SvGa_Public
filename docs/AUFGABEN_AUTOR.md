@@ -168,6 +168,16 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       wachsen keine Blumen mehr auf dem Weg. (5) Im Park von Maple Falls reicht der Weg bis an den
       neuen Steg. (6) Auf langsamen Handys bleibt am Highway-Diner vor Summit City kein Auto mehr vor
       dir stehen und versperrt den Weg. Passt das so?
+- [ ] N3567. **Straßenbahn in Silicon Bay (0.4.26, nur Beta, deine Idee):** Auf dem Campus liegen die Schienen jetzt
+      im Asphalt und verschwinden am linken Rand auf einer Rampe unter der Straße. Du kannst an beiden Seiten der Rampe
+      vorbeigehen, hinein kommst du nicht. Auch die Autos sollten dort nicht mehr stehen bleiben.
+- [ ] N3568. **Weg durch Cedar Creek (0.4.26, nur Beta):** Nach dem Sieg gegen Dex zeigt der Pfeil zu Mae in die
+      Bibliothek und erst nach ihrer Einladung auf den Steg.
+- [ ] N3569. **Figuren (0.4.26, nur Beta):** In Riverton hat Eli jetzt eine eigene Figur. In der Turnhalle von Port
+      Delacroix und in der Arena sitzen andere Spieler an den Brettern. Nach dem Abspann reden alle so, als wüssten sie
+      vom Finale.
+- [ ] N3570. **App öffnen und neu laden (0.4.26, nur Beta):** Die App sollte auch bei schlechtem Netz nie mehr leer
+      bleiben. Klappt das Laden nicht, erscheint ein Hinweis mit dem Knopf „Neu laden“.
 - [ ] N3563. **Räder, Zug und Feuer (0.4.25, nur Beta, deine Wünsche):** Beim Aufsteigen aufs Rad bleibt dein
       Kopf gleich groß, abgestellte Räder sind kleiner. Am Bahndamm hinter Cedar Creek fährt der Güterzug
       wirklich vorbei. Lagerfeuer flackern, nachts leuchten sie.
@@ -998,6 +1008,18 @@ die App“. Bitte im dunklen und im hellen Modus ansehen.
       dem nächsten main.
 
 ## Teil 2: Entscheiden
+
+Bei den Wünschen der Arbeitsliste nimmt Claude zunächst die eigene Empfehlung und setzt sie um
+(„Schon umgesetzt, Widerspruch genügt“); was du nicht beantworten musst, steht nicht mehr hier.
+Das Buch ist erschienen; Buchbefunde stehen deshalb nicht mehr hier.
+
+Offen aus deinen Antworten über die Entscheidungsseite (8.11.2026): deine Rückfragen zu Q10-2
+(„Betrifft das die Anzeige im Spiel oder unter Profil?“: gemeint ist die Karte „Deine
+Spielstärke“ unter Profil > Wertung in der App, nicht das Spiel).
+
+Zum Abhaken gibt es die Fragen zum Schach-Abenteuer auch als Seite mit „Empfehlung folgen“, „Nein“
+und Notiz (Wunsch des Autors, 8.11.2026): https://claude.ai/artifact/Kumk513LwSbbDJ3wJ2aJC3 (privat,
+nur für dich). Der Spiel-Chat liest die Antworten von dort und arbeitet sie hier ein.
 
 ### W2 Varianten in der App: Freischaltziele und Gegner (14.12.2026)
 

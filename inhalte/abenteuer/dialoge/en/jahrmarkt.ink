@@ -45,7 +45,7 @@ The first one was built by Wolfgang von Kempelen, in 1770. It played against Nap
 -> schachautomat_raten
 
 === schachautomat_raten ===
-Whoever guesses how he works gets a coin. Well? #sprecher:dolores #stimmung:laechelt
+Whoever guesses how he works gets ten coins. Well? #sprecher:dolores #stimmung:laechelt
 + [“Someone's sitting inside.”]
     -> schachautomat_geloest
 + [“Clockwork with lots and lots of gears.”]
@@ -59,7 +59,7 @@ Whoever guesses how he works gets a coin. Well? #sprecher:dolores #stimmung:laec
 ~ tuerkeGeheimnisGeloest = true
 Three knocks come from inside the cabinet. A flap opens, and a boy with a flashlight grins out. #sprecher:erzaehler
 Busted! I'm Ike. #sprecher:ike #stimmung:froh
-Nobody's guessed that all week. Here, your coin. #sprecher:ike #stimmung:froh
+Nobody's guessed that all week. Here, your ten coins. #sprecher:ike #stimmung:froh
 {not abschiedGesehen:
     There was a person in Kempelen's box too. A strong player who could make himself very small. #sprecher:ambrose #stimmung:laechelt
 }

@@ -198,7 +198,7 @@ You're on your way home, sooner or later. Take it along, then it lights one more
 -> END
 
 === zurueck_ghost ===
-The path leads back south, to Ghost Town. #sprecher:erzaehler
+The path leads back west, to Ghost Town. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Sperre S12 am Seeufer (Runde 6)
@@ -225,9 +225,9 @@ The path leads back south, to Ghost Town. #sprecher:erzaehler
 - weltschachtagBegonnen: -> weltschachtag_angebot
 }
 ~ weltschachtagBegonnen = true
-On the shore stands a stage with two flags, black and white. In front of it a long table with five boards. The opponents wait in the shade of the stage and sit down as soon as you begin; you know every one of them. #sprecher:erzaehler
+On the shore stands a stage with two flags, black and white. In front of it a long table with five boards. The opponents wait in the shade of the stage and sit down as soon as you begin; you know most of them. #sprecher:erzaehler
 // Plausibilität Nebenquests (11.12.2026): Grund, warum die Gegner aus fünf Städten am See sitzen.
-They are all on their way to the championship at the Capital Arena. The special ferry for World Chess Day dropped them off here. #sprecher:erzaehler
+{abschiedGesehen:They were all at the championship at the Capital Arena and are staying by the lake for a few more days.|They are all on their way to the championship at the Capital Arena.} The special ferry for World Chess Day dropped them off here. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Abe Lindgren, lighthouse keeper. Today I'm also the arbiter. #sprecher:abe #stimmung:laechelt

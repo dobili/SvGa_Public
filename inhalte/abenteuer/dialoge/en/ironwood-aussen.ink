@@ -230,7 +230,7 @@ A city made of glass. I wonder how one plays chess in it? #sprecher:ambrose #sti
 
 === bus_silicon_bay_einsteigen ===
 * [Get on]
-    Juno and you get on; Mama waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
+    Juno and you get on; Mom waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno
     The bus pulls away, south along the highway. The snow falls behind you. #sprecher:erzaehler #szenenbild:fernbusWinter
     At the coast there is only sand and palm trees by the road, in front of a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
     // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.
@@ -373,6 +373,10 @@ Tonight, I said. #sprecher:victor #stimmung:nachdenklich
 - not kaufGesehen:
     Graham Hale is on the phone at the works gate, his back to the yard. #sprecher:erzaehler
     -> END
+- abschiedGesehen:
+    Graham Hale is on the phone at the factory gate. #sprecher:erzaehler
+    “No, not tonight. Tonight I'm playing chess.” #sprecher:erzaehler
+    -> END
 - kaufGesehen:
     Graham Hale is on the phone at the factory gate. #sprecher:erzaehler
     “Yes, signed. Yes, from Monday.” #sprecher:erzaehler
@@ -424,7 +428,7 @@ Anyone who wants can sleep in the reading room. Between the endgame books. #spre
 In the evening you take the bus to Cedar Creek. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:abend #licht:abend
 For three days you read endgames until you could set them up in your sleep. Mrs. Okafor keeps handing down one more book from the ladder. #sprecher:erzaehler #szenenbild:brueckeStudientageLesesaal #uhr:tag+1 #licht:tag
 On the library steps you play blitz against Ivy and Jonah. Ivy wins twice; Jonah says she cheated. #sprecher:erzaehler #szenenbild:brueckeStudientageZwillinge #uhr:abend+3 #licht:abend
-Nine days after Ironwood you ride home. Juno sleeps against your shoulder, the diary on her lap. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:17+5 #licht:tag
+Nine days after Ironwood you ride home. Juno sleeps against your shoulder, the journal on her lap. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:17+5 #licht:tag
 ~ reise("mapleFalls.aussen", "start")
 -> END
 
@@ -603,6 +607,11 @@ The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmu
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === graham_hale_unterwegs ===
+{abschiedGesehen:
+    {ablauf == "nacht": In the canteen Graham Hale stands at a table, phone at his ear. He listens more than he talks.|Graham Hale sits on a bench on the platform, on the phone. He listens more than he talks.} #sprecher:erzaehler
+    I have fewer appointments than I used to. That will take some getting used to. #sprecher:grahamHale #stimmung:laechelt
+    -> END
+}
 {ablauf == "nacht": In the canteen Graham Hale stands at a table, phone at his ear, looking at the clock above the counter.|Graham Hale sits on a bench on the platform, on the phone. He has loosened his tie, nothing more.} #sprecher:erzaehler
 I don't have time. I only have appointments. #sprecher:grahamHale #stimmung:laechelt
 -> END

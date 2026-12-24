@@ -31,6 +31,7 @@ test("Absturz eines Bildschirms: freundliche Seite, Leiste bleibt, Melden und Zu
   ).toBeVisible();
   await expect(seite).toContainText("Dein Fortschritt ist gespeichert.");
   await expect(leiste).toBeVisible();
+  await expect(seite.getByRole("button", { name: "Neu laden" })).toBeVisible();
   const technik = seite.locator(".absturz-technik p");
   await expect(technik).toBeHidden();
   await seite.getByText("Technische Meldung").click();

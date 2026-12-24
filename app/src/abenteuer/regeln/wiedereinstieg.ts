@@ -67,6 +67,6 @@ export function erinnerungNachPause(
   if (!(pause >= PAUSE_MS)) return null;
   const q = erinnerungsquest(stand, quests);
   const daten = q ? quests.find((d) => d.kennung === q.kennung) : undefined;
-  const schritt = q && daten ? naechsterSchritt(daten, q) : null;
+  const schritt = q && daten ? naechsterSchritt(daten, q, stand.dialogvariablen) : null;
   return daten && schritt ? { titel: daten.titel, schritt } : null;
 }

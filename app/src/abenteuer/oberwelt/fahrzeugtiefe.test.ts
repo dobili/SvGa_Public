@@ -11,7 +11,8 @@
  * Umspringen: Wer daneben weitergeht, behält seine Tiefe, der Wagen seine.
  * Geprüft: jeder Bogen in allen acht Richtungen (gerade Route ohne Fahrbahn), dazu jede Route aller
  * Karten mit Gegenspur und jedem Bild Schritt für Schritt (Kurven, Züge, Spuren, Tunnelenden). Unter
- * einer Brücke liegt der Wagen unter dem Deck (bruecke.ts); dort zählt nur, dass er darunter bleibt.
+ * einer Brücke (Bild berührt ihre Fläche) liegt der Wagen unter dem Deck (bruecke.ts); dort zählt nur,
+ * dass er darunter bleibt.
  * Ohne privates Paket übersprungen.
  */
 import { readdirSync, readFileSync } from "node:fs";
@@ -24,9 +25,14 @@ vi.mock("./sitzumriss", async (original) => {
   return { ...m, pixelDesRahmens: (r: { key: string }) => PIXEL.get(r.key) ?? null };
 });
 
-import { brueckenflaechen, tiefeUnterBruecke, type Brueckenflaeche } from "./bruecke";
+import {
+  brueckenflaechen,
+  tiefeUnterBruecke,
+  tiefeUnterBrueckeBild,
+  type Brueckenflaeche,
+} from "./bruecke";
 import { liesFahrbahnen, type Fahrbahn } from "./fahrbahn";
-import { SPALTEN, fahrzeuglaenge, type Fahrzeugbild } from "./fahrzeugbogen";
+import { SPALTEN, dichteVon, fahrzeuglaenge, type Fahrzeugbild } from "./fahrzeugbogen";
 import { attrappe, fahrzeugordner, ladeBoegen, schluessel } from "./fahrzeugbogenpixel.testhilfe";
 import { FIGURENSPIEL_PX, misseUmrisse, type Rechteck, type Umrisse } from "./fahrzeuggrundriss";
 import { passeBoegenAn } from "./fahrzeugpassung";
@@ -98,8 +104,8 @@ function befundeBei(
   const grundrisse = wagengrundrisse(f, s, boegen, mess.umrisse, fahrbahnen, K);
   return lagen.flatMap((w, i) => {
     const g = grundrisse[i] as Rechteck;
-    const unterBruecke = tiefeUnterBruecke(bruecken, w.x, w.tiefe);
-    if (unterBruecke !== null) return [];
+    // Unter einer Brücke liegt der Wagen unter dem Deck (bruecke.ts), wie in verkehrsschicht.ts.
+    if (tiefeUnterBrueckeBild(bruecken, bildVon(w), w.tiefe, K) !== null) return [];
     const nord = g.y - KOERPER_UNTEN;
     const sued = g.y + g.hoehe - KOERPER_OBEN - FIGURENSPIEL_PX;
     if (w.tiefe > nord && w.tiefe < sued) return [];
@@ -109,6 +115,23 @@ function befundeBei(
     ];
   });
 }
+
+/** Bildrechteck eines Wagens (Ursprung in der Mitte, Maßstab 1/Dichte) wie in verkehrsschicht.ts. */
+function bildVon(w: ReturnType<typeof wagenlagen>[number]): Brueckenflaeche {
+  const halb = w.bogen.angabe.zelle / dichteVon(w.bogen.angabe) / 2;
+  return { links: w.x - halb, oben: w.y - halb, rechts: w.x + halb, unten: w.y + halb };
+}
+
+/**
+ * Wo die Bildregel der Brücke (tiefeUnterBrueckeBild) eine andere Tiefe gibt als die Regel nach dem
+ * Tiefenpunkt allein (tiefeUnterBruecke): nur dort ändert sie etwas.
+ */
+const andersAlsPunktregel: typeof befundeBei = (wo, f, s, boegen, mess, fahrbahnen, bruecken) =>
+  wagenlagen(f, s, boegen, fahrbahnen, K, mess.umrisse).flatMap((w) => {
+    const punkt = tiefeUnterBruecke(bruecken, w.x, w.tiefe) ?? w.tiefe;
+    const bild = tiefeUnterBrueckeBild(bruecken, bildVon(w), w.tiefe, K) ?? w.tiefe;
+    return punkt === bild ? [] : [`${wo} ${w.lage.richtung}: ${punkt} statt ${bild}`];
+  });
 
 /** Jeder Bogen in allen acht Richtungen auf einer geraden Route ohne Fahrbahn. */
 function befundeRichtungen(mess: Mess): string[] {
@@ -140,7 +163,7 @@ function brueckenDer(karte: object, katalog: Readonly<Record<string, Moebelangab
 }
 
 /** Jede Route jeder Karte, jedes Bild, Schritt für Schritt. */
-function befundeKarten(mess: Mess): string[] {
+function befundeKarten(mess: Mess, befund = befundeBei): string[] {
   const katalog: Record<string, Moebelangabe> = {};
   for (const d of readdirSync(new URL("moebel/", inhalte)).filter((n) => n.endsWith(".json")))
     Object.assign(
@@ -161,7 +184,7 @@ function befundeKarten(mess: Mess): string[] {
         if (!bild.split("+").every((t) => rb[t])) continue; // ohne Bogen: Katalogbild (eigener Test)
         const f = { bild, laenge: fahrzeuglaenge(bild, rb, K) ?? 2, route: r };
         for (let s = 0; s <= laenge(r); s += SCHRITT)
-          aus.push(...befundeBei(`${d} ${r.name} ${s}`, f, s, rb, mess, fahrbahnen, bruecken));
+          aus.push(...befund(`${d} ${r.name} ${s}`, f, s, rb, mess, fahrbahnen, bruecken));
       }
     }
   }
@@ -177,6 +200,22 @@ it.skipIf(!ordner)(
     // Eine Zeile je Bogen und Richtung reicht für die Meldung.
     const kurz = [...new Set(befunde.map((b) => b.replace(/ \d+(\.\d+)?:/, ":")))];
     expect(kurz.slice(0, 40), `${befunde.length} Befunde`).toEqual([]);
+  },
+  300_000,
+);
+
+// Verifizierer 22.12.2026 (teil25): Die Bildregel zog auch den Bus an der Haltestelle neben einer
+// Brücke unter das Deck (Ironwood 476,5 → 429, Park Maple Falls 275,5 → 223).
+it.skipIf(!ordner)(
+  "die Bildregel der Brücke ändert nur Wagen, die senkrecht unter der Glasbrücke durchfahren",
+  async () => {
+    const boegen = await ladeBoegen(ordner);
+    const mess: Mess = { boegen, umrisse: misseUmrisse(attrappe(boegen), boegen, schluessel) };
+    const anders = befundeKarten(mess, andersAlsPunktregel);
+    expect(anders.length).toBeGreaterThan(0);
+    const karten = new Set(anders.map((z) => z.split(" ")[0]));
+    expect([...karten]).toEqual(["weg-ironwood-silicon-glasbruecke.json"]);
+    expect(anders.filter((z) => !/ (oben|unten): /.test(z))).toEqual([]);
   },
   300_000,
 );

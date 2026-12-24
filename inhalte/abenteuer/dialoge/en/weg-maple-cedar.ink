@@ -328,7 +328,7 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
 === ereignis_flohmarkt ===
 {nadelMapleFalls < 1:
     The RV “Gambit” is parked in the driveway, the door shut. #sprecher:erzaehler
-    A note is wedged behind the windshield: “Flea market on the weekend.” #sprecher:erzaehler
+    A note is wedged behind the windshield: “Yard sale this weekend.” #sprecher:erzaehler
     -> END
 }
 // Nach Akt 1 bleibt Odette, bis die Karte vergeben ist. Wer sie nie getroffen hat, trifft sie ab Akt 4 am
@@ -427,7 +427,7 @@ A white boxwood pawn. A square is burned into the underside of its base. #sprech
 {reisenZuDritt:
     ~ reisenZuDritt = false
     ~ mamaHeimgefahren = true
-    Mama takes your backpack. “I'll go put the kettle on.” #sprecher:erzaehler
+    Mom takes your backpack. “I'll go put the kettle on.” #sprecher:erzaehler
     {not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno runs ahead, to the house with the red roof. #sprecher:erzaehler}
 // Nach dem Highway geht Juno auch ohne Mama mit (Hauptchat, 23.12.2026): derselbe Satz, sonst verschwände sie still.
 - else:
@@ -448,7 +448,7 @@ I'm heading home. See you later! #sprecher:juno #stimmung:froh
 {reisenZuDritt:
     ~ reisenZuDritt = false
     ~ mamaHeimgefahren = true
-    Mama takes your backpack. “I'll go put the kettle on.” #sprecher:erzaehler
+    Mom takes your backpack. “I'll go put the kettle on.” #sprecher:erzaehler
     {not junoSchonDa() and junoDabei() and junoHeimgehenErzaehlt: Juno runs ahead, to the house with the red roof. #sprecher:erzaehler}
 // Nach dem Highway geht Juno auch ohne Mama mit (Hauptchat, 23.12.2026): derselbe Satz, sonst verschwände sie still.
 - else:

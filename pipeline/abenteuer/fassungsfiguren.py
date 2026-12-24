@@ -83,6 +83,17 @@ GEPRUEFT = {
         "rivertonMontagGesehen",
         "ray",
     ): "Am Montag ist nur Slick im Pavillon (Spieltest P6 Akt 2); Ray spielt danach auf der Treppe",
+    **{
+        ("riverton.aussen", fassung, "eli"): (
+            "Eli am Bildschirmtisch nur bis nadelIronwood; danach sitzt er bei der Brücke (eliBruecke, "
+            "eliHolztisch, 24.12.2026)"
+        )
+        for fassung in (
+            "slickAbschiedGesehen und nadelIronwood >= 1",
+            "slickAbschiedGesehen und nadelDesertSprings >= 1",
+            'nicht ausgangCapitalArenaFinale == ""',
+        )
+    },
     ("riverton.schuppen", "fahrradErhalten", "albescuSchuppen"): "Bedingung „nicht fahrradErhalten“",
     **{
         ("ironwood.aussen", "kaufGesehen", name): _KAUF

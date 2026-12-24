@@ -67,6 +67,7 @@ VAR nadelIronwood = 0
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR nadelSiliconBay = 0
 // Einleitung (Wunsch des Autors, 19.11.2026): läuft beim ersten Betreten von selbst (orte.json,
 // Feld „eingang“ der Karte mapleFalls.aussen), solange das Brett noch nicht berührt ist.
 VAR einleitungGesehen = false
@@ -226,6 +227,10 @@ Raum 12, Erdgeschoss! Coach Delgado beißt nicht – meistens. #sprecher:juno #s
 // Lektorat Akt 2 (17.11.2026): Juno reist mit; zu Hause redet sie über den Stand der Reise.
 === function junoStand() ===
 {
+- abschiedGesehen:
+    ~ return "Ich hab die Meisterschaft dreimal aufgeschrieben. Einmal mit Glitzer, einmal ohne, einmal nur die Züge."
+- nadelSiliconBay > 0:
+    ~ return "Jede Stadt hat im Tagebuch eigene Seiten. Frag nicht, wie viele Glitzerstifte das gekostet hat."
 - einladungGesehen:
     ~ return "Silicon Bay! Ich hab im Tagebuch schon eine Seite freigemacht. Mit Glitzerrand."
 - nadelIronwood > 0:

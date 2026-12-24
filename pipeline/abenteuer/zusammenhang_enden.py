@@ -8,10 +8,9 @@ gibt (Obergrenzen im Dauertest ``pipeline/tests/test_abenteuer_querschnitt.py``,
 
 Regeln:
 - Ein Gleis endet nicht frei: nur am Kartenrand, an einem Prellbock, an einem Bahnhof oder
-  Tunnelportal (``tunnelportal.PORTALE``), auf einer Brücke (Teil der Art ``bruecke`` daneben)
-  oder im Fels (Tunnel: nächste Kachel in Fahrtrichtung
-  Wand). Ein Bahnübergang (Lücke bis ``UEBERGANG`` Kacheln zu einem Gleis in derselben Linie) ist
-  kein Ende.
+  Tunnelportal (``tunnelportal.PORTALE``), am tiefen Ende einer Rampe (``RAMPEN``), auf einer Brücke
+  (Teil der Art ``bruecke`` daneben) oder im Fels (Tunnel: nächste Kachel in Fahrtrichtung Wand).
+  Ein Bahnübergang (Lücke bis ``UEBERGANG`` Kacheln zu einem Gleis in derselben Linie) ist kein Ende.
 - Ein Weg endet mit Abstand 0 an Tür oder Tor: Liegt Weg 1 bis ``NAH`` Felder vor einer Tür (Auslöser
   ``…Tuer``/``…Eingang``) oder einem Zauntor, aber nicht direkt davor, ist das ein Befund.
 Aufruf: ``python -m pipeline.abenteuer.zusammenhang [--alle]``.
@@ -25,6 +24,9 @@ from pipeline.abenteuer.tunnelportal import PORTALE
 Feld = tuple[int, int]
 UEBERGANG = 3  # so breit darf ein Bahnübergang sein (Ironwood: zwei Kacheln Holz)
 RAND = 1  # so nah am Kartenrand gilt ein Gleis als hinausführend (Randspalte ist oft Wand)
+# Rampen, auf denen ein Gleis unter eine Straße fährt: das tiefe Ende im Westen ist ein Tunnelmund
+# (Wunsch des Autors, 24.12.2026: Straßenbahn in Silicon Bay, vorher ein Tunnelportal).
+RAMPEN = frozenset({"sb24Rampe"})
 PRELLBOCK_NAH = 1  # Kacheln zwischen Gleisende und Prellbock
 BAHNHOF_NAH = 2  # Kacheln zwischen Gleisende und Bahnhof oder Bahnsteig
 NAH = 3  # bis hierhin „endet kurz vor der Tür“; weiter weg führt kein Weg hin (anderes Thema)
@@ -113,7 +115,10 @@ def pruefe_gleise(szene: dict, katalog: dict) -> list[str]:
         if "Prellbock" in name:
             prellbock |= felder_von(stueck)
         elif katalog[name].get("art") == "gleis":
-            gleis |= felder_von(stueck)
+            felder = felder_von(stueck)
+            gleis |= felder
+            if name in RAMPEN:
+                prellbock |= {f for f in felder if f[0] == min(x for x, _ in felder)}
         elif BAHNHOF.search(name) or katalog[name].get("art") == "bruecke" or name in PORTALE:
             # Bahnhof, Brücke oder Tunnelportal (seit 11.12.2026: das Gleis biegt vor dem Portal mit
             # einem Bogen nach Norden, sein Ende liegt dann seitlich am Bogen, nicht vor dem Fels).

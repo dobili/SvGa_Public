@@ -26,6 +26,8 @@ SPRUNG = re.compile(r"->\s*([\w.]+)")
 VARIABLE = re.compile(r"^\s*VAR\s+(\w+)")
 TAG = re.compile(r"#\s*([\w-]+(?::[^#\s|}]*)?)")
 KOMMENTAR = re.compile(r"//.*$")
+# Die Mutter heißt im Englischen „Mom“ (Hauptchat, 24.12.2026); „Mama Bear“ ist ein Rufname am Funk.
+MAMA = re.compile(r"\bMama\b(?! Bear)")
 
 
 def gerippe(inhalt: str) -> list[str]:
@@ -62,6 +64,18 @@ def test_nur_bekannte_dialoge_noch_deutsch():
     deutsch = {p.name for p in (DIALOGE / "de").glob("*.ink")}
     englisch = {p.name for p in (DIALOGE / "en").glob("*.ink")}
     assert deutsch - englisch <= NOCH_DEUTSCH, sorted(deutsch - englisch - NOCH_DEUTSCH)
+
+
+def test_mutter_heisst_im_englischen_mom():
+    """Warum: Beide Wörter standen gemischt in denselben Gesprächen (46-mal „Mama“ neben „Mom“)."""
+    dateien = [*sorted((DIALOGE / "en").glob("*.ink")), DIALOGE.parent / "texte" / "en.json"]
+    funde = [
+        f"{datei.name}:{nummer}"
+        for datei in dateien
+        for nummer, zeile in enumerate(datei.read_text(encoding="utf-8").splitlines(), 1)
+        if MAMA.search(KOMMENTAR.sub("", zeile))
+    ]
+    assert funde == []
 
 
 def test_gerippe_erkennt_logik():

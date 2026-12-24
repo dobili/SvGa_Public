@@ -127,7 +127,8 @@ So etwas wirft man doch nicht einfach weg. Ich habe es abgeschrieben – behalt 
     Du erkennst die Züge. So beginnt seine Partie gegen Hale. #sprecher:erzaehler
     -> END
 }
-Ihr geht ein Stück am Teich entlang. Ambrose ist lange still. #sprecher:erzaehler #pause
+// Ausnahmenprüfung (24.12.2026): „am Teich entlang“ stand im Text, der Held blieb vor der Bank stehen.
+Du steckst den Zettel ein und gehst ein paar Schritte weiter. Ambrose ist lange still. #sprecher:erzaehler #pause #gehe:held>8,14
 Er hat das abgeschrieben. Mit Bleistift – auf einen Zettel. #sprecher:ambrose #stimmung:still #pause
 * [„Kennst du die Stellung?“]
     Ob ich sie kenne. Es ist meine. #sprecher:ambrose #stimmung:still

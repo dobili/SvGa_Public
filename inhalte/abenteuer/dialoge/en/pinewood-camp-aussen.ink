@@ -92,7 +92,7 @@ I need a second journal. #sprecher:juno #stimmung:froh
 ~ esIstStillGesagt = true
 Fog hangs between the trunks. In the soft ground there are tracks, broad, with five toes. #sprecher:erzaehler #bild:baerenspuren
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 30): Mama geht nicht (Begleiter gehen keine #gehe), sie bleibt dicht beim Helden.
-Mama stays close beside you. #sprecher:erzaehler
+Mom stays close beside you. #sprecher:erzaehler
 // Wer das Camp erst nach dem Abschied besucht, sieht nur die Spuren; Ambroses Satz entfällt.
 {abschiedGesehen: ->->}
 {held}, the position on the little board in your pocket. I can't see it in the dark anymore. #sprecher:ambrose #stimmung:nachdenklich #bild:aus
@@ -111,7 +111,7 @@ It's very good. I just wanted to tell you. #sprecher:ambrose #stimmung:friedlich
 {not amplatz: -> ezra_unterwegs}
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
-A young man with a guitar on his back and a whistle around his neck comes running up. #sprecher:erzaehler
+In front of you stands a young man with a guitar on his back and a whistle around his neck. #sprecher:erzaehler
 {lebendschachBelohnt:There you are! Our general from the woods.|Ezra, I'm the counselor here. You're the chess kid everyone's talking about?} Tonight there's {lagerfeuerGesehen:another }campfire. #sprecher:ezra #stimmung:froh
 -> ezra_regeln
 
@@ -171,7 +171,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 // Anwesenheit (28.11.2026): Sam ist mit im Camp und steht am Feuer (pinewoodCamp.sam).
 === sam ===
 {lagerfeuerGesehen:
-    {~The boss lady is back. Remember that.|Bughouse? I'll take the board next to you.|Eight notches. One still to go.} #sprecher:sam #stimmung:froh
+    {~The boss lady is back. Remember that.|Bughouse? I'll take the board next to you.|{abschiedGesehen:Nine notches. None missing now.|Eight notches. One still to go.}} #sprecher:sam #stimmung:froh
 - else:
     Campfire tonight. Bring your appetite. #sprecher:sam #stimmung:froh
 }
@@ -417,11 +417,11 @@ A draw. This time the forest let neither of us win – once more? #sprecher:holl
 // ---------------------------------------------------------------- Die Kinder
 
 === dex ===
-{~I beat Mae three times at Losing Chess. There, losing is winning, so she won, I think.|Bea is Mae's big sister. She's playing in the championship, maybe against you!|Did you know canoes tip over? I do now.} #sprecher:dex #stimmung:lacht
+{~I beat Mae three times at Losing Chess. There, losing is winning, so she won, I think.|Bea is Mae's big sister. {abschiedGesehen:She says you never give up!|She's playing in the championship, maybe against you!}|Did you know canoes tip over? I do now.} #sprecher:dex #stimmung:lacht
 -> END
 
 === mae ===
-{~Bea is my sister, and at the championship she always plays for a draw. You'll need patience.|Tonight you can see the Milky Way. In the city you never see it.|Stars are like pieces. You have to know where they stand.} #sprecher:mae #stimmung:laechelt
+{~{abschiedGesehen:Bea is my sister. She wrote down your game for me, every move.|Bea is my sister, and at the championship she always plays for a draw. You'll need patience.}|Tonight you can see the Milky Way. In the city you never see it.|Stars are like pieces. You have to know where they stand.} #sprecher:mae #stimmung:laechelt
 -> END
 
 === tamsin ===

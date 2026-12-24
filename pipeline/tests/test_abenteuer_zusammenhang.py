@@ -1,6 +1,7 @@
 """Tests der Prüfung auf Zusammenhang draußen (zusammenhang.py, KARTENREGELN 10.32 bis 10.35)."""
 
 from pipeline.abenteuer.zusammenhang import pruefe_breiten, pruefe_enden, pruefe_zaeune
+from pipeline.abenteuer.zusammenhang_enden import pruefe_gleise
 
 BOEDEN = {"s": "asphalt", "e": "erde"}
 
@@ -118,3 +119,22 @@ def test_schraegstueck_zaehlt_als_stufe():
     gestuft = mit_schraegstuecken(szene, zeilen, katalog)
     assert gestuft[1][4:7] == "ss." and gestuft[4][4:7] == "..s"
     assert pruefe_breiten(szene, gestuft) == []
+
+
+def test_gleis_endet_am_tiefen_ende_einer_rampe():
+    """Silicon Bay (24.12.2026): Das Gleis fährt im Westen unter die Straße; ohne Rampe endet es frei."""
+    gleis = {"quelle": "g.png", "art": "gleis", "breite": 16, "hoehe": 32, "kollision": False}
+    rampe = {"quelle": "r.png", "art": "gleis", "breite": 64, "hoehe": 64, "kollision": True}
+    bock = {"quelle": "p.png", "art": "gleis", "breite": 16, "hoehe": 48, "kollision": True}
+    katalog = {"schiene": gleis, "sb24Rampe": rampe, "Prellbock": bock}
+    schienen = [{"moebel": "schiene", "feld": [x, 4]} for x in range(8, 14)]
+    ende = [{"moebel": "Prellbock", "feld": [14, 3]}]
+    szene = {**_szene(["." * 20] * 10), "boden": "e"}
+    ohne = pruefe_gleise({**szene, "objekte": schienen + ende}, katalog)
+    mit = pruefe_gleise(
+        {**szene, "objekte": [{"moebel": "sb24Rampe", "feld": [4, 3]}, *schienen, *ende]}, katalog
+    )
+    assert len(ohne) == 1 and mit == []
+    # Am offenen Kopf im Osten muss weiter ein Gleis anschließen.
+    allein = pruefe_gleise({**szene, "objekte": [{"moebel": "sb24Rampe", "feld": [4, 3]}]}, katalog)
+    assert len(allein) == 1

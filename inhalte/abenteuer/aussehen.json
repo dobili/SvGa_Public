@@ -259,6 +259,10 @@
       "beschreibung": "graue Locken, Brille, braune Jacke",
       "passt": ["brille", "jacke", "locken"]
     },
+    "eli": {
+      "beschreibung": "kurze schwarze Locken, braune Haut, graublauer Kapuzenpulli, dunkle Hose, weiße Turnschuhe",
+      "passt": ["haar", "hose", "kapuze", "locken"]
+    },
     "elias": {
       "beschreibung": "graues Haar, grauer Bart, grüne Uniformjacke",
       "passt": ["bart", "haar", "uniform"]

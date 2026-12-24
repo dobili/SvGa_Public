@@ -110,9 +110,9 @@ const AUFGABEN: Readonly<Record<Lektionskennung, readonly Lektionsaufgabe[]>> = 
     zug("7k/8/6K1/8/8/8/5Q2/8 w - - 0 1", "matt"),
   ],
   rochade: [
-    // Abb. 0.12 und 0.14.
+    // Abb. 0.12. In der zweiten Stellung bewacht der Läufer g1, deshalb geht nur die lange Rochade.
     zug("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1", "liste", ["O-O"]),
-    zug("r3k2r/8/8/8/4b3/8/8/R3K2R w KQkq - 0 1", "liste", ["O-O-O"]),
+    zug("r3k2r/8/8/2b5/8/8/8/R3K2R w KQkq - 0 1", "liste", ["O-O-O"]),
   ],
   eroeffnen: [
     zug("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "liste", ["e4", "d4"]),

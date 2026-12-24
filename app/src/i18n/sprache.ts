@@ -9,6 +9,7 @@
  * erst, wenn sie gebraucht wird (ladeSprache, V4, Nutzungsprüfung 25.10.2026).
  * Abhängigkeiten: keine.
  */
+import { ladeTeil } from "../app/teilladen";
 import de from "./de.json";
 
 /** Alle Schlüssel der deutschen Sprachdatei. Ein Tippfehler im Schlüssel fällt schon beim Bauen auf. */
@@ -29,7 +30,7 @@ type Sprachtexte = Readonly<Record<string, string>>;
  * der Fassung für die Leser (V1: Der Rest wird vor 1.0 übersetzt, unabhängig vom englischen Buch).
  */
 const SPRACHLADER: Readonly<Record<string, () => Promise<Sprachtexte>>> = {
-  en: async () => (await import("./sprachpaket-en")).default,
+  en: async () => (await ladeTeil(() => import("./sprachpaket-en"))).default,
 };
 /** Alle Sprachen der App in der Reihenfolge der Auswahl. */
 const SPRACHEN: readonly string[] = ["de", ...Object.keys(SPRACHLADER)];

@@ -58,6 +58,7 @@ VAR ankunftIronwoodGesehen = false
 VAR nadelIronwood = 0
 VAR endeAkt3Gesehen = false
 VAR eliGesehen = false
+VAR tamsinEliErzaehlt = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -300,9 +301,8 @@ Sie machen keine Fehler. Das ist der Punkt. #sprecher:victor #stimmung:bitter
     -> END
 - bildschirmtischeGesehen: -> bildschirmtische_wieder
 }
-~ bildschirmtischeGesehen = true
 Auf der Wiese stehen Tische mit Bildschirmen, {wetter == "schnee":im Schneetreiben|im Regen}.{nadelIronwood >= 1: Einer der Bildschirme ist zersplittert.} #sprecher:erzaehler #musik:konzern.flaeche
-Auf den anderen laufen Partien. Niemand sitzt davor. #sprecher:erzaehler
+Auf den anderen laufen Partien. {tamsinEliErzaehlt:Fast niemand|Niemand} sitzt davor. #sprecher:erzaehler
 Die Figuren ziehen von selbst, wie Wasser einen Hang hinunter. #sprecher:erzaehler
 * [„Ambrose?“]
     Er dreht sich nicht um. #sprecher:erzaehler
@@ -311,31 +311,30 @@ Die Figuren ziehen von selbst, wie Wasser einen Hang hinunter. #sprecher:erzaehl
 Achtundzwanzig Züge. Und in keinem … #sprecher:ambrose #stimmung:fern #pause:2
 Eine Rechenmaschine, die nie zweifelt, ist kein Spieler. Das ist ein Rechenschieber mit Beleuchtung. #sprecher:ambrose #stimmung:bitter
 Er sagt es laut, mit seiner alten Stimme. Aber er sieht weiter hin. #sprecher:erzaehler
+// Erst am Ende: Danach darf Eli an seinen Tisch kommen (orte.json, eli).
+~ bildschirmtischeGesehen = true
 -> END
 
 === bildschirmtische_wieder ===
-{
-- not eliGesehen: -> eli
-- else:
-    Auf allen Bildschirmen laufen Partien, Zug um Zug, ohne Pause. {not abschiedGesehen:Ambrose sieht hin. Lange.} #sprecher:erzaehler #musik:konzern.flaeche
-    -> END
-}
+Auf allen Bildschirmen laufen Partien, Zug um Zug, ohne Pause. {not abschiedGesehen:Ambrose sieht hin. Lange.} #sprecher:erzaehler #musik:konzern.flaeche
+-> END
 
 // ---------------------------------------------------------------- Eli (kleine Geschichte)
 // Neu im Roman (Kapitel 19, Dokument 19, Abschnitt 3): Der Tisch ist geduldig mit einem, der nicht
-// reden mag. Eli spricht nicht; Stufen nach dem Ortsblatt Riverton. Auslöser „eli“ fehlt noch auf
-// der Karte; bis dahin erreicht man ihn über die Bildschirmtische.
+// reden mag. Eli spricht nicht; Stufen nach dem Ortsblatt Riverton. Seit 24.12.2026 sitzt er auf der
+// Karte: am Bildschirmtisch (eli), am Rand bei der Brücke (eliBruecke), am Holztisch (eliHolztisch).
+// Die Karte zeigt die Brücke von oben, deshalb „bei“ und nicht „unter“ der Brücke.
 === eli ===
 ~ eliGesehen = true
 {
 - endeAkt3Gesehen:
-    Eli spielt heute unter der Brücke, an einem Klappbrett. Gestern saß er am Tisch, beides ist recht. #sprecher:erzaehler
+    Eli spielt heute am Holztisch bei der Brücke. {ausgangCapitalArenaFinale == "":Gestern saß er am Bildschirm, beides ist recht.|Den Bildschirm vermisst er nicht.} #sprecher:erzaehler
 - nadelIronwood > 0:
-    Eli sitzt am Rand unter der Brücke und schaut den anderen zu. Er sagt nichts. #sprecher:erzaehler
+    Eli sitzt am Rand bei der Brücke und schaut zum Brett auf dem Holztisch hinüber. Er sagt nichts. #sprecher:erzaehler
     Er geht auch nicht. #sprecher:erzaehler
 - nadelRiverton > 0:
-    Eli sitzt wieder am leuchtenden Tisch. Neben dem Bildschirm steht eine Dose Limonade. #sprecher:erzaehler
-    Tamsin hat sie hingestellt. #sprecher:erzaehler
+    Eli sitzt wieder am leuchtenden Tisch. #sprecher:erzaehler
+    Tamsin hat ihm vorhin eine Limonade gebracht. #sprecher:erzaehler
 - else:
     An einem Tisch sitzt jetzt ein Junge, kleiner als Tamsin, allein. Der Bildschirm wirft Licht auf sein Gesicht. #sprecher:erzaehler
     Er sieht nicht auf. Der Tisch wartet geduldig, bis er zieht. #sprecher:erzaehler

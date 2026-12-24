@@ -69,3 +69,9 @@ def test_ohne_ablauf_und_ein_platz_sind_befunde_geist_und_ausnahme_nicht():
     }
     befunde = tv.pruefe(orte, ablaeufe)
     assert [(b.person, b.art) for b in befunde] == [("cleo", "ohne_ablauf"), ("dora", "stationen")]
+
+
+def test_statisten_einer_szene_brauchen_keinen_tag():
+    """Mitspieler mit Statistenbild (Arena, Turnhalle) zählen nicht; benannte ohne Ablauf schon."""
+    befunde = tv.pruefe([_ort("dorf", 2, ["statist.mann", "ben"])], {})
+    assert [(b.person, b.art) for b in befunde] == [("ben", "ohne_ablauf")]

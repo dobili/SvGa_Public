@@ -199,7 +199,7 @@ Du bist unterwegs nach Hause, irgendwann. Nimm sie mit, dann leuchtet sie noch e
 -> END
 
 === zurueck_ghost ===
-Der Weg führt zurück nach Süden, nach Ghost Town. #sprecher:erzaehler
+Der Weg führt zurück nach Westen, nach Ghost Town. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Sperre S12 am Seeufer (Runde 6)
@@ -226,9 +226,9 @@ Der Weg führt zurück nach Süden, nach Ghost Town. #sprecher:erzaehler
 - weltschachtagBegonnen: -> weltschachtag_angebot
 }
 ~ weltschachtagBegonnen = true
-Am Ufer steht eine Bühne mit zwei Fahnen, schwarz und weiß. Davor eine lange Tafel mit fünf Brettern. Die Gegner warten im Schatten der Bühne und setzen sich, sobald du anfängst; du kennst jeden von ihnen. #sprecher:erzaehler
+Am Ufer steht eine Bühne mit zwei Fahnen, schwarz und weiß. Davor eine lange Tafel mit fünf Brettern. Die Gegner warten im Schatten der Bühne und setzen sich, sobald du anfängst; die meisten von ihnen kennst du. #sprecher:erzaehler
 // Plausibilität Nebenquests (11.12.2026): Grund, warum die Gegner aus fünf Städten am See sitzen.
-Sie sind alle unterwegs zur Meisterschaft in der Capital Arena. Die Sonderfähre zum Weltschachtag hat sie hier abgesetzt. #sprecher:erzaehler
+{abschiedGesehen:Sie waren alle bei der Meisterschaft in der Capital Arena und bleiben noch ein paar Tage am See.|Sie sind alle unterwegs zur Meisterschaft in der Capital Arena.} Die Sonderfähre zum Weltschachtag hat sie hier abgesetzt. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Abe Lindgren, Leuchtturmwärter. Heute bin ich auch Schiedsrichter. #sprecher:abe #stimmung:laechelt

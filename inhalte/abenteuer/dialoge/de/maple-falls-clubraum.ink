@@ -75,6 +75,7 @@ VAR einladungGesehen = false
 VAR revancheMapleFalls = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied spricht Ambrose nicht mehr. Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR nadelSiliconBay = 0
 // Partiebesprechung (Wunsch des Autors, 25.11.2026; docs/spiel/auftraege/partiebesprechung_25-11.md):
 // Nach dem ersten Clubkampf kündigt Ambrose an, dass man jede Partie im Tagebuch mit ihm
 // durchgehen kann. Die Hülle zeigt „Besprechen“ erst danach (regeln/besprechung.ts).
@@ -262,6 +263,10 @@ Noch einmal? Ich habe Zeit, und Kekse. #sprecher:coachDelgado #stimmung:laechelt
 // nicht mehr von Cedar Creek redet.
 === function coachStand() ===
 {
+- abschiedGesehen:
+    ~ return "Ich habe in der Arena jeden Zug mitgeschrieben. Das Heft bleibt hier im Club."
+- nadelSiliconBay > 0:
+    ~ return "Deine Partien liegen alle in meiner Mappe. Die nächste lege ich obenauf."
 - einladungGesehen:
     ~ return "Silicon Bay. Schick mir jede Partie, die du dort spielst. Die Partien, nicht die Zahlen."
 - nadelIronwood > 0:

@@ -147,8 +147,11 @@ Three minutes, for a burrito. #sprecher:dash #stimmung:lacht
 I'm Dash. I talk while I play. #sprecher:dash #stimmung:lacht
 Does that bother you? Doesn't bother me. #sprecher:dash #stimmung:lacht
 * [“Doesn't bother me either.”]
-- In the park, people talk. And this is a park. #sprecher:ambrose #stimmung:froh
-Even if it's one made of glass, where nobody talks to the person next to them. #sprecher:ambrose #stimmung:froh
+// Nach dem Abschied und im Tiefpunkt ist Ambrose nicht da (Fund 24.12.2026: Dash erst nach dem Abspann getroffen).
+- {(not abschiedGesehen and not ambroseSchweigt()):
+    In the park, people talk. And this is a park. #sprecher:ambrose #stimmung:froh
+    Even if it's one made of glass, where nobody talks to the person next to them. #sprecher:ambrose #stimmung:froh
+}
 -> dash_angebot
 
 === dash_angebot ===
@@ -202,9 +205,14 @@ In the middle of the game you made your move and then stared at the board for a 
 There's nothing there. Is there? #sprecher:dash #stimmung:ueberrascht
 His clock was running. For forty seconds he searched for something that wasn't there. #sprecher:erzaehler
 After the game he laughs, loudly and without a grudge. #sprecher:erzaehler #gehe:victor>held>nebenbei
+{abschiedGesehen or ambroseSchweigt(): -> dash_karte}
 That wasn't nice. #sprecher:ambrose #stimmung:nachdenklich
 * [“You said people talk in the park.”]
 - I didn't say it was nice. #sprecher:ambrose #stimmung:laechelt
+-> dash_karte
+
+// Die Karte aus Rosies Kasse, mit oder ohne Ambroses Satz davor.
+=== dash_karte ===
 Dash buys you the burrito himself. Rosie comes over from her truck and hands you a card, a face with a furrowed brow. #sprecher:erzaehler
 That's been in the cash box since I bought the truck. From an old man in Riverton. #sprecher:rosie #stimmung:laechelt
 He said give it to someone who's earned it. I decided: it goes to whoever gets Dash to shut up. #sprecher:rosie #stimmung:lacht
@@ -348,7 +356,7 @@ You sound weird when you don't tell me anything. #sprecher:juno #stimmung:bitter
 You stand there with a board in your backpack, a travel set in your jacket pocket and a tablet under your arm. #sprecher:erzaehler
 For the first time since you pulled off the blanket, you feel alone. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 // Hauptweg (S1, 11.12.2026): Der nächste Ort kommt mit Mamas Nachricht; sie fährt selbst hin (Notzelt).
-Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands in the emergency tent. I'm already on the early bus. Meet me down at the harbor later, at the Gulf Star? That's the big ferry to Port Delacroix. They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
+Then the phone buzzes. Mom: “Port Delacroix is under water, they need hands in the emergency tent. I'm already on the early bus. Meet me down at the harbor later, at the Gulf Star? That's the big ferry to Port Delacroix. They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
 -> END
 
 // ---------------------------------------------------------------- Fähre
@@ -356,7 +364,7 @@ Then the phone buzzes. Mama: “Port Delacroix is under water, they need hands i
 === faehre ===
 {nadelSiliconBay > 0:
     The coastal ferry heading south lies at the quay. Two days to Port Delacroix. #sprecher:erzaehler
-    {not bugGesehen: Mama has come on the early bus and is already waiting on board, her bag over her shoulder. The emergency tent in Port Delacroix needs hands, and she has two. #sprecher:erzaehler}
+    {not bugGesehen: Mom has come on the early bus and is already waiting on board, her bag over her shoulder. The emergency tent in Port Delacroix needs hands, and she has two. #sprecher:erzaehler}
     {not bugGesehen and not abschiedGesehen and not ambroseSchweigt():
         Port Delacroix. I know that name. #sprecher:ambrose #stimmung:traurig
         I know it very well. #sprecher:ambrose #stimmung:traurig

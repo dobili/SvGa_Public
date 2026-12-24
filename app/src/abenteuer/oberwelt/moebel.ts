@@ -77,6 +77,8 @@ export interface Moebelangabe extends Tuerangabe {
   readonly blick?: string;
   /** Sitzmöbel: vordere Sitzkante als Anteil der sichtbaren Höhe ab Oberkante (sitzkante.ts). */
   readonly sitzkante?: number;
+  /** Tisch mit angebauter Bank: Bankfläche [x, y, Breite, Höhe] im Bild in Spielpixeln (tischbank.ts). */
+  readonly sitzbank?: readonly [number, number, number, number];
   /** Waagrechte Anlagen: Seite des Endstücks; bei Betten die Seite des Kopfendes (sitzrichtung.ts). */
   readonly ende?: string;
   /** Sortierlinie in Pixeln ab der Oberkante des Bildes (zeichentiefe.ts, konturkollision.py). */
@@ -129,9 +131,6 @@ export interface Moebel {
   /** Tür, die sich öffnet: Bilder von zu bis offen (tuerschicht.ts). */
   readonly tuerbilder?: Tuerbilder;
 }
-
-/** Bildpunkte je Spielpixel (feinbild.ts); hier weitergereicht für bisherige Aufrufer. */
-export { feinheit } from "./feinbild";
 
 let angaben: Promise<Readonly<Record<string, Moebelangabe>>> | null = null;
 

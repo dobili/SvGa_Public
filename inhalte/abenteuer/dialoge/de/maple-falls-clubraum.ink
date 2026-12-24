@@ -252,7 +252,7 @@ Sie steckt dir die Nadel an. Selbst, etwas schief. #sprecher:erzaehler #klang:fa
 - serieMapleFallsClubkampf >= 3:
     Du sitzt wieder hier. Das kann ich keinem beibringen, das bringt man mit. #sprecher:coachDelgado #stimmung:laechelt
 - zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
-    Das ging schnell. Zu schnell, für dich und für mich. #sprecher:coachDelgado #stimmung:laechelt
+    {serieMapleFallsClubkampf >= 2:Das ging schnell. Zu schnell, für dich und für mich.|Das ging schnell. Macht nichts, beim ersten Mal ist hier fast jeder zu schnell.} #sprecher:coachDelgado #stimmung:laechelt
 - serieMapleFallsClubkampf == 2:
     Wieder nichts. Aber du bist wieder da, das zählt bei mir mehr. #sprecher:coachDelgado #stimmung:laechelt
 - else:
@@ -266,7 +266,7 @@ Noch einmal? Ich habe Zeit, und Kekse. #sprecher:coachDelgado #stimmung:laechelt
     - serieMapleFallsClubkampf >= 3:
         {hatKarteGefahrenradar:Nimm das Gefahrenradar mit ans Brett. Es zeigt dir, was hängt. Den Zug findest du selbst.|Frag dich vor jedem Zug: Was hängt bei mir? Mehr nicht, eine ganze Partie lang.} #sprecher:ambrose #stimmung:nachdenklich
     - zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
-        Du hast nicht gezählt. Kein einziges Mal. #sprecher:ambrose #stimmung:nachdenklich
+        {serieMapleFallsClubkampf >= 2:Du hast nicht gezählt. Kein einziges Mal.|Meine erste Partie war noch kürzer. Ich erzähle sie nur nicht.} #sprecher:ambrose #stimmung:nachdenklich
         Erst zählen, dann noch einmal. #sprecher:ambrose #stimmung:nachdenklich
     - serieMapleFallsClubkampf == 2:
         Zweimal verloren. Ich hatte früher ganze Winter davon. #sprecher:ambrose #stimmung:nachdenklich
@@ -633,7 +633,7 @@ In deiner Tasche bricht Ambrose mitten im Satz ab. #sprecher:erzaehler #klang:ha
 Ich spiele nicht von vorn gegen Anfänger. Mein Trainer gibt mir Stellungen. #sprecher:victor #stimmung:bitter #gehe:victorClub>held
 Spanisch, Zug zwölf. Du hast Schwarz, einen Springer weniger und zwei Bauern mehr. #sprecher:victor #stimmung:kalt
 Das sage ich dir vorher, damit du dich nachher nicht beschwerst. #sprecher:victor #stimmung:bitter
-Ein Springer … gegen zwei Bauern. Spiel, Kind. #sprecher:ambrose #stimmung:still
+Ein Springer … gegen zwei Bauern. Die muss man nicht gewinnen. Spiel, Kind. #sprecher:ambrose #stimmung:still
 Frag mich jetzt nichts. #sprecher:ambrose #stimmung:still
 * [„Ich spiele.“]
     -> victor_partie

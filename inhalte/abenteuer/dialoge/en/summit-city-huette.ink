@@ -223,8 +223,8 @@ What do you want? #sprecher:ward #stimmung:nachdenklich
 === ward_laurie ===
 ~ wardLaurieGesagt = true
 Not today. Get some sleep. You don't play for a pin when you're tired. #sprecher:ward #stimmung:neutral
-The next morning Mom comes up the path. It's the first time she's been up here. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen
-{rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held;victorHuette>10,4
+The next morning Mom comes up the path. It's the first time she's been up here. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen #stelle:victorHuette>9,4
+{rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held
 Mom and Ward look at each other across the hut. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich

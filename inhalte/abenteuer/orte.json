@@ -6741,6 +6741,7 @@
           "sprite": "figuren/victor.png",
           "dialog": "summit-city-huette.victor_huette",
           "wenn": "ankunftSummitGesehen und (nicht victorKriseGesehen oder (victorSeiteGegeben und clubkampfSummitCityNadel == 0))",
+          "nachtszene": "victorSeiteGegeben und clubkampfSummitCityNadel == 0",
           "auftritt": {
             "wartet": "nicht victorKriseGesehen",
             "von": "huetteAusgang"

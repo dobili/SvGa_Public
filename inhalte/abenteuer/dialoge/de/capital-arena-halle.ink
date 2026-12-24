@@ -428,8 +428,11 @@ Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleite
 - ausgangCapitalArenaHalbfinale == "niederlage":
     Verloren. Aber das Turnier erlaubt eine Wiederholungspartie. #sprecher:turnierleiterin #stimmung:nachdenklich
     // Nach der vierten Niederlage spielt Kade schwächer (R9a, regeln/pflichtnachlass.ts); ohne Gerät passt das zur Geschichte.
-    {halbfinaleNiederlagen >= 4:Kade setzt sich und sieht lange auf das Brett, als müsste er es erst wieder lernen. #sprecher:erzaehler}
-    Noch einmal gegen Kade? #sprecher:turnierleiterin #stimmung:nachdenklich
+    // Nur 7 bis 18 Uhr: Danach sitzt er nach seinem Tagesablauf nicht mehr an Tisch zwei.
+    { halbfinaleNiederlagen >= 4 and stunde >= 7 and stunde < 18:
+        Kade setzt sich und sieht lange auf das Brett, als müsste er es erst wieder lernen. #sprecher:erzaehler #schwenk:kade
+    }
+    Noch einmal gegen Kade? #sprecher:turnierleiterin #stimmung:nachdenklich #schwenk:held
 - not halbfinaleVorherGesehen:
     -> halbfinale_vorher
 }

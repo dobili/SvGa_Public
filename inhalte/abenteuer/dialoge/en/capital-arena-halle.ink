@@ -422,8 +422,10 @@ The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #
     You'll play again. #sprecher:turnierleiterin #stimmung:neutral
 - ausgangCapitalArenaHalbfinale == "niederlage":
     Lost. But the tournament allows a replay. #sprecher:turnierleiterin #stimmung:nachdenklich
-    {halbfinaleNiederlagen >= 4:Kade sits down and looks at the board for a long time, as if he had to learn it all over again. #sprecher:erzaehler}
-    Once more against Kade? #sprecher:turnierleiterin #stimmung:nachdenklich
+    { halbfinaleNiederlagen >= 4 and stunde >= 7 and stunde < 18:
+        Kade sits down and looks at the board for a long time, as if he had to learn it all over again. #sprecher:erzaehler #schwenk:kade
+    }
+    Once more against Kade? #sprecher:turnierleiterin #stimmung:nachdenklich #schwenk:held
 - not halbfinaleVorherGesehen:
     -> halbfinale_vorher
 }

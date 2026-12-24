@@ -156,7 +156,7 @@ He found the letter on his desk when it was too late, and never opened it. #spre
 ~ gibFund("halesBrief")
 Mr. Okoro sees your face and asks nothing. #sprecher:erzaehler
 Some books sit on the shelf for fifty years until someone needs them. That's no misfortune. #sprecher:okoro #stimmung:laechelt
-That's what a secondhand bookshop is. #sprecher:okoro #stimmung:laechelt
+That's what a used bookstore is. #sprecher:okoro #stimmung:laechelt
 -> END
 
 === okoro_alltag ===
@@ -296,7 +296,7 @@ I'm taking the bus back to Silicon Bay. I'll write you another card. #sprecher:v
 {
 - tageszeit == "morgen":
     {okoroGetroffen:Mr. Okoro|A man with glasses and a bow tie} is standing outside the general store, counting change in his hand. #sprecher:erzaehler
-    I open the bookshop at nine. Books are early risers. I'm not. #sprecher:okoro #stimmung:laechelt
+    I open the store at nine. Books are early risers. I'm not. #sprecher:okoro #stimmung:laechelt
 - tageszeit == "tag":
     {okoroGetroffen:Mr. Okoro|A man with glasses and a bow tie} is standing at the old station, looking along the tracks. #sprecher:erzaehler
     Lunch. At one I'm back in the shop. #sprecher:okoro #stimmung:laechelt

@@ -81,6 +81,15 @@ void lade();
 // Meldungen, die ohne Netz liegen blieben, jetzt und bei jeder neuen Verbindung senden (V9).
 starteNachsenden();
 
+/** Der Start ist gelungen: Beim nächsten Fehler darf index.html wieder einmal selbst neu laden. */
+function vergissStartversuch(): void {
+  try {
+    sessionStorage.removeItem("svga.startversuch");
+  } catch (fehler) {
+    console.warn("Merker des Startversuchs nicht löschbar:", fehler);
+  }
+}
+
 /** Zeichnet die App in #wurzel. */
 function zeichneApp(): void {
   const wurzel = document.getElementById("wurzel");
@@ -101,6 +110,7 @@ function zeichneApp(): void {
   );
   // Die App steht: Der Hinweis für zu alte Geräte (index.html, 19.10.2026) wird nicht gebraucht.
   document.getElementById("startproblem")?.remove();
+  vergissStartversuch();
 }
 
 // Zuerst die Sprache: Alle Texte und der Datenordner hängen an ihr. Eine gewählte weitere Sprache

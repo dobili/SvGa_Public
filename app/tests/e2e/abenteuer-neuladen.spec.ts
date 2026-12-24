@@ -5,7 +5,14 @@
  * bekommt den Stand deshalb erst am Ende des Gesprächs (oberwelt/kern.ts, schreibe).
  */
 import { expect, test, type Page } from "@playwright/test";
-import { GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
+import {
+  EINLEITUNG_GESEHEN,
+  findeAusweg,
+  GRUNDSTAND,
+  liesSpeicherImBrowser,
+  starteMitStand,
+} from "./abenteuer-affe";
+import { feldDarunter } from "./abenteuer-karte";
 import { liesDaten } from "./zustand";
 
 /** So viele Zeilen liest der Spieler, bevor die Seite neu lädt. */
@@ -48,6 +55,8 @@ test("Einleitung: neu geladen beginnt sie von vorn und endet im Wohnzimmer", asy
   const mittendrin = await stand(page);
   expect(mittendrin.rueckmeldungOffen).toBe("maple-falls-aussen.eingang");
   expect(mittendrin.dialogvariablen.einleitungGesehen).not.toBe(true);
+  // Im Gespräch gibt es kein Spielmenü: Niemand kann von Hand einen halben Stand sichern.
+  await expect(page.getByTestId("abenteuer-menueknopf")).toBeHidden();
   // Das Handy geht in den Hintergrund: Position und Spielzeit kommen dazu, sonst nichts.
   await page.evaluate(() => {
     Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
@@ -81,4 +90,51 @@ test("Ein gemerktes Gespräch, das es nicht gibt, hält beim Laden niemanden auf
   await expect.poll(async () => (await stand(page)).rueckmeldungOffen ?? null).toBeNull();
   await expect(page.getByTestId("abenteuer-dialog")).toHaveCount(0);
   await expect(page.getByTestId("abenteuer-joystick").first()).toBeVisible();
+});
+
+test("Partie aus einem Gespräch: Das Ergebnis bleibt, die Rückmeldung beginnt nach dem Neuladen von vorn", async ({
+  page,
+}) => {
+  test.slow();
+  await starteMitStand(page, {
+    ...GRUNDSTAND,
+    position: {
+      karte: "mapleFalls.park",
+      ...feldDarunter("maple-falls-park", "skaterJo"),
+      richtung: "oben",
+    },
+    dialogvariablen: { ...EINLEITUNG_GESEHEN, joGetroffen: true },
+  });
+  await page.getByTestId("abenteuer-aktion").click();
+  const los = page.getByTestId("abenteuer-deck-los");
+  await expect(page.getByTestId("abenteuer-dialog")).toBeVisible({ timeout: 15000 });
+  for (let i = 0; i < SCHRITTE_HOECHSTENS && !(await los.isVisible()); i++) await weiter(page);
+  await los.click();
+  await page.getByTestId("abenteuer-partie-aufgeben").click({ timeout: 30000 });
+  await page.getByRole("button", { name: "Ja, aufgeben" }).click();
+  await page.getByTestId("partie-zurueck-zur-stadt").click();
+  const ergebnis = page.getByTestId("abenteuer-ergebnis");
+  await ergebnis.getByRole("button", { name: "Weiter", exact: true }).click({ timeout: 30000 });
+
+  // Mitten in Jos Reaktion neu laden: Die Niederlage steht fest, das Gespräch noch nicht.
+  const text = page.locator(".abenteuer-dialog-text");
+  await expect(text).toContainText("Limo", { timeout: 15000 });
+  const erste = (await text.textContent()) ?? "";
+  await weiter(page);
+  const mittendrin = await stand(page);
+  expect(mittendrin.dialogvariablen.ausgangMapleFallsSkaterJo).toBe("niederlage");
+  expect(mittendrin.dialogvariablen.limoGefragt).not.toBe(true);
+  await page.reload();
+  await expect(text).toHaveText(erste, { timeout: 40000 });
+  await findeAusweg(page);
+  const danach = await stand(page);
+  expect(danach.dialogvariablen).toMatchObject({
+    ausgangMapleFallsSkaterJo: "niederlage",
+    limoGefragt: true,
+  });
+  expect(danach.rueckmeldungOffen ?? null).toBeNull();
+  // Genau eine Partie, zu Ende gespielt.
+  const { partien } = await page.evaluate(liesSpeicherImBrowser);
+  expect(partien.filter((p) => p.kennung !== null)).toHaveLength(1);
+  expect(partien.filter((p) => p.kennung !== null && !p.ende)).toEqual([]);
 });

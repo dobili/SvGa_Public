@@ -48,9 +48,7 @@ KNOTEN = re.compile(r"^\s*===?\s*(?:function\s+)?(\w+)")
 ZIELE = {"morgen": 7, "mittag": 12, "tag": 12, "abend": 19, "nacht": 22}
 
 # (Datei, Anfang des Textes): Grund.
-GEPRUEFT: dict[tuple[str, str], str] = {
-    ("ghost-town-aussen.ink", "Drei Schläge mit dem Hammer."): "Hammerschläge, keine Uhr",
-}
+GEPRUEFT: dict[tuple[str, str], str] = {}
 
 
 def _stunde(angabe: str) -> int | None:

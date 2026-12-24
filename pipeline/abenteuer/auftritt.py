@@ -16,9 +16,10 @@ Geprüft wird jeder Dialog von seinem Einstieg auf jeder Karte aus (wie anwesenh
    über den allgemeinen Auftritt. Befund nur, wenn die Karte keinen Übergang hat (**ohne_eingang**)
    oder ein Simultan oder eine Gedächtnisstellung sie setzt (**ohne_neuaufbau**: beide laufen in der
    Oberwelt, die Karte baut sich danach nicht neu auf).
-2. **erzaehlt**: Eine Erzählzeile erzählt den Auftritt einer Figur dieser Karte („kommt herein“,
-   „steht in der Tür“, „hält vor“ …), aber die Figur wartet nicht (``auftritt.wartet`` in orte.json)
-   oder die Zeile holt sie nicht mit ``#gehe`` herein: Sie stünde schon da.
+2. **erzaehlt** (auftritt_vorbei.py): Eine Erzählzeile erzählt den Auftritt einer Figur dieser Karte
+   („kommt herein“, „steht in der Tür“, „hält vor“ …), aber die Figur wartet nicht (``auftritt.wartet`` in
+   orte.json) oder die Zeile holt sie nicht mit ``#gehe`` herein: Sie stünde schon da. Der Text nennt sie beim
+   Ruf- oder Nachnamen („Kira“, seit 24.12.2026) oder gar nicht („Ein junger Mann“, dann spricht sie).
 3. **kommt_wieder**: Ein ``#gehe`` führt eine Figur in einen Übergang, ihre Bedingung schlägt in
    diesem Gespräch aber nicht um und es führt nicht fort (``reise``): Nach dem nächsten Aufbau stünde
    sie wieder da.
@@ -48,7 +49,7 @@ from pathlib import Path
 
 from pipeline.abenteuer.anwesenheit import lade_welt
 from pipeline.abenteuer.auftritt_geprueft import GEPRUEFT
-from pipeline.abenteuer.auftritt_vorbei import AUFTRITT, abgaenge, beamen, wartet_oder_vorbei
+from pipeline.abenteuer.auftritt_vorbei import abgaenge, beamen, erzaehlte, mit_rufnamen, wartet_oder_vorbei
 from pipeline.abenteuer.bedingung import erfuellt
 from pipeline.abenteuer.bedingung import variablen as bedingungsvariablen
 from pipeline.abenteuer.figurenort import DATEN, _fluss, lade_orte
@@ -278,30 +279,6 @@ def _sprechen_vorher(e: Einstieg, lage: Kartenlage, angaben: dict) -> list[Fund]
     return funde
 
 
-def _erzaehlte(e: Einstieg, lage: Kartenlage, angaben: dict, namen: dict[str, set[str]]) -> list[Fund]:
-    """Prüfung 2: erzählte Auftritte einer Figur, die schon dasteht."""
-    funde = []
-    for zeile in e.zeilen:
-        text = zeile.text.split(" #")[0]
-        if "#sprecher:erzaehler" not in zeile.text and "#sprecher" in zeile.text:
-            continue
-        if not AUFTRITT.search(text):
-            continue
-        geholt = {wer for wer, _ in _gehe_auftraege(zeile.text)}
-        # Nur wer im Satz mit der Wendung steht („Ein Gast kommt herein. Hector dreht sich um.“).
-        satz = next((s for s in re.split(r"(?<=[.!?])\s+", text) if AUFTRITT.search(s)), text)
-        genannt = {f for n, figuren in namen.items() if n in satz for f in figuren}
-        for name in sorted(lage.figuren):
-            figur = angaben.get((e.ort, name), {})
-            sprecher = figur.get("name", "..").split(".")[1]
-            if name not in geholt and sprecher not in genannt:
-                continue
-            if wartet_oder_vorbei(figur) and name in geholt:
-                continue
-            funde.append(Fund("erzaehlt", name, _stelle(e, zeile), e.karte, text.strip()))
-    return funde
-
-
 def _ausgaenge(e: Einstieg, lage: Kartenlage, angaben: dict) -> list[Fund]:
     """Prüfungen 3 und 4: ``#gehe`` in einen Übergang oder davor."""
     gesetzt = set().union(*(gesetzte_variablen(z.text) for z in e.zeilen))
@@ -339,7 +316,7 @@ def funde(daten: Path = DATEN) -> list[Fund]:
     lagen = kartenlagen(orte, daten)
     angaben = _figurenangaben(orte)
     # Der Platzhalter des Rivalen (Story-Bibel 5.2a) nennt Victor oder Victoria.
-    namen = {**lade_welt(daten).namen, "{rivale}": {"victor"}}
+    namen = mit_rufnamen({**lade_welt(daten).namen, "{rivale}": {"victor"}})
     alle = einstiege(daten)
     einmal: dict[str, Fund] = {}
     for e in alle:
@@ -348,7 +325,7 @@ def funde(daten: Path = DATEN) -> list[Fund]:
             continue
         for fund in [
             *_umschlaege(e, lage, angaben),
-            *_erzaehlte(e, lage, angaben, namen),
+            *erzaehlte(e, lage, angaben, namen, Fund),
             *_ausgaenge(e, lage, angaben),
             *_sprechen_vorher(e, lage, angaben),
             *beamen(e, lage, angaben, Fund),

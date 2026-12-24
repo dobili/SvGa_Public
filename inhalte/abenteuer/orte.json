@@ -748,6 +748,12 @@
         },
         {
           "kennung": "cedarCreek.bibliothek",
+          "aufstellung": [
+            {
+              "wenn": "nachtImLesesaal und nicht teamAngekommen und nicht lesesaalMorgen",
+              "stunde": 7
+            }
+          ],
           "datei": "karten/cedar-creek-bibliothek.json",
           "name": "ort.cedarCreek.bibliothek",
           "innen": true,
@@ -6416,7 +6422,11 @@
           "name": "figur.kira.name",
           "sprite": "figuren/kira.png",
           "dialog": "hochebene.ereignis_diplom",
-          "wenn": "diplomtagAufgebaut und nicht diplomFertig"
+          "wenn": "annekSchachGelernt und nicht diplomFertig",
+          "auftritt": {
+            "wartet": "nicht diplomtagAufgebaut",
+            "von": "turnhalleTuer"
+          }
         },
         {
           "kennung": "hochebene.kira",

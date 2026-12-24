@@ -29,8 +29,8 @@ const MILLISEKUNDEN = 1000;
 const LEER_AB = 3;
 /** Geprüfte Stellen „Knoten|Karte“ → Grund. */
 const GEPRUEFT = {
-  "cedar-creek-bibliothek.lesesaal_morgen|cedarCreek.bibliothek":
-    "Der nächste Schritt ist der Bus draußen (Umweg zum Coach); wer zurückkommt, findet Mrs. Okafor am Platz.",
+  "ghost-town-saloon.fund_abzeichen|ghostTown.saloon":
+    "Der Weg führt gleich hinüber in den Laden und in die Erinnerung; wer zurückkommt, findet Mr. Pruitt am Platz.",
 };
 
 /** Dialog eines Übergangs → seine Angaben (Ziel, `nachher`, `wenn`). */

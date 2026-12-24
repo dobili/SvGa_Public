@@ -95,6 +95,9 @@ GEPRUEFT: dict[str, str] = {
         "Der Held schiebt die Bretter in dieser Zeile selbst zur Seite; danach zeigt die Fassung den "
         "offenen Stollen."
     ),
+    "unter_den_fuessen_figur:annekSchachGelernt:hochebene.annek_schach@hochebene.schule": (
+        "Kira wartet ab hier unsichtbar an der Turnhallentür (auftritt.wartet), zu sehen ist nichts."
+    ),
     "unter_den_fuessen_figur:diplomFertig:hochebene.diplom_ende@hochebene.schule": (_AUFTRITT),
     # 13.12.2026 (S1): Wren und Tess stehen erst nach der Versöhnung am Felsbogen (wenn in orte.json).
     "unter_den_fuessen_figur:versoehnungGesehen:weg-delacroix-desert.versoehnung_abend@wegDelacroixDesert.felsbogen": (  # noqa: E501

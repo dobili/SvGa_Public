@@ -398,9 +398,9 @@ The yellow school bus. A forgotten pocket chess set lies on the back seat. #spre
 // Ereignisfolge (Wunsch des Autors, 8.12.2026): Der Schulhof wird über Nacht umgebaut. Die Fassung
 // gilt erst beim nächsten Betreten (orte.json `fassung_beim_betreten`); dieser Eingang erzählt es.
 === diplomtag_aufgebaut ===
-~ diplomtagAufgebaut = true
 Overnight they have rebuilt the schoolyard: a grandstand of planks, stone tables with boards, pennants between the lamps. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeSchulhofNacht
-Kira comes running across the yard, a stack of painted diplomas in her hands. #sprecher:erzaehler #szenenbild:aus
+Kira comes running across the yard, a stack of painted diplomas in her hands. #sprecher:erzaehler #szenenbild:aus #schwenk:30,28 #gehe:kiraSchule>30,28>rennt
+~ diplomtagAufgebaut = true
 -> END
 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf

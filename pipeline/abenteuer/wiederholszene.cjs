@@ -47,8 +47,6 @@ const GEPRUEFT = {
     "Läuft im Spiel von selbst vorbei und steht danach nicht mehr da (tessaZedernGesehen).",
   "wegMapleCedar.tessaFluss weg-maple-cedar.tessa":
     "Läuft im Spiel von selbst vorbei und steht danach nicht mehr da (tessaFlussGesehen).",
-  "cedarCreek.coachCedar cedar-creek-aussen.team_kommt":
-    "Einmalige Szene: Danach ist das Team in der Bibliothek (teamAngekommen).",
 };
 
 /** Ein Gespräch: gesagte Zeilen als { sprecher, text } und ob es in eine Partie oder Runde führt. */

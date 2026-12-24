@@ -678,6 +678,8 @@
     },
     "wr5Leiterwagen": {
       "quelle": "spiel/eigene/leiterwagen.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/leiterwagen.png",
+      "fein": 2.5,
       "lauf": "waagrecht",
       "breite": 48,
       "hoehe": 32,

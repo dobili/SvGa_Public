@@ -13,6 +13,8 @@
     },
     "st8Granitquader": {
       "quelle": "spiel/eigene/granitquader.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/granitquader.png",
+      "fein": 2.5,
       "breite": 32,
       "hoehe": 32,
       "kollision": true,
@@ -72,6 +74,8 @@
     },
     "st8LoreLaengs": {
       "quelle": "spiel/eigene/lore_laengs.png",
+      "quelle_fein": "spiel/eigene/f25/n2312/lore_laengs.png",
+      "fein": 2.5,
       "lauf": "senkrecht",
       "verbund": "gleis",
       "varianten": {

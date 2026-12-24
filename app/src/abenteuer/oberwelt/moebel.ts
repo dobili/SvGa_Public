@@ -132,9 +132,6 @@ export interface Moebel {
   readonly tuerbilder?: Tuerbilder;
 }
 
-/** Bildpunkte je Spielpixel (feinbild.ts); hier weitergereicht für bisherige Aufrufer. */
-export { feinheit } from "./feinbild";
-
 let angaben: Promise<Readonly<Record<string, Moebelangabe>>> | null = null;
 
 /**

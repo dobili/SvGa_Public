@@ -66,6 +66,7 @@ export default defineConfig({
     "ankunftsprobe.spec.ts",
     "weiterprobe.spec.ts",
     "fahrzeugkameraprobe.spec.ts",
+    "glasprobe.spec.ts",
   ],
   timeout: (minuten + ZUSCHLAG_MINUTEN) * MS_JE_MINUTE,
   workers: 1,

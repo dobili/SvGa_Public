@@ -1342,7 +1342,8 @@
           "kennung": "wegMapleCedar.wanderer",
           "name": "figur.wanderer.name",
           "sprite": "figuren/wanderer.png",
-          "dialog": "weg-maple-cedar.wanderer"
+          "dialog": "weg-maple-cedar.wanderer",
+          "wenn": "nicht wandererGetroffen"
         },
         {
           "kennung": "wegMapleCedar.gegnerin",
@@ -3094,7 +3095,7 @@
           "name": "figur.grahamHale.name",
           "sprite": "figuren/graham-hale.png",
           "dialog": "ironwood-aussen.graham_hale",
-          "wenn": "nadelIronwood > 0"
+          "wenn": "nadelIronwood > 0 und (nicht arenaGesehen oder nicht kaufGesehen oder abschiedGesehen)"
         },
         {
           "kennung": "ironwood.botKatrin",
@@ -7391,7 +7392,8 @@
           "kennung": "crossroads.slick",
           "name": "figur.slick.name",
           "sprite": "figuren/slick.png",
-          "dialog": "crossroads-aussen.slick"
+          "dialog": "crossroads-aussen.slick",
+          "wenn": "nicht arenaGesehen oder nicht kaffeehausGesehen"
         },
         {
           "kennung": "crossroads.tamsin",
@@ -7404,13 +7406,15 @@
           "kennung": "crossroads.mira",
           "name": "figur.mira.name",
           "sprite": "figuren/mira.png",
-          "dialog": "crossroads-aussen.mira"
+          "dialog": "crossroads-aussen.mira",
+          "wenn": "nicht arenaGesehen oder nicht kaffeehausGesehen"
         },
         {
           "kennung": "crossroads.bigJoe",
           "name": "figur.bigJoe.name",
           "sprite": "figuren/big-joe.png",
-          "dialog": "crossroads-aussen.big_joe"
+          "dialog": "crossroads-aussen.big_joe",
+          "wenn": "nicht arenaGesehen oder nicht kaffeehausGesehen oder abschiedGesehen"
         },
         {
           "kennung": "crossroads.rosie",
@@ -7422,7 +7426,8 @@
           "kennung": "crossroads.coach",
           "name": "figur.coachDelgado.name",
           "sprite": "figuren/coach-delgado.png",
-          "dialog": "crossroads-aussen.coach"
+          "dialog": "crossroads-aussen.coach",
+          "wenn": "nicht arenaGesehen oder nicht kaffeehausGesehen"
         },
         {
           "kennung": "crossroads.theo",
@@ -7930,13 +7935,15 @@
           "kennung": "pinewoodCamp.lou",
           "name": "figur.lou.name",
           "sprite": "figuren/lou.png",
-          "dialog": "pinewood-camp-aussen.lou"
+          "dialog": "pinewood-camp-aussen.lou",
+          "wenn": "nicht arenaGesehen oder nicht lagerfeuerGesehen"
         },
         {
           "kennung": "pinewoodCamp.tamsin",
           "name": "figur.tamsin.name",
           "sprite": "figuren/tamsin.png",
-          "dialog": "pinewood-camp-aussen.tamsin"
+          "dialog": "pinewood-camp-aussen.tamsin",
+          "wenn": "nicht arenaGesehen oder nicht lagerfeuerGesehen oder (zuschauenAngeboten und nicht slickBeobachtenBestanden)"
         },
         {
           "kennung": "pinewoodCamp.turnierleiterin",
@@ -8628,7 +8635,8 @@
           "kennung": "wegGhostCapital.wanderer",
           "name": "figur.wanderer.name",
           "sprite": "figuren/wanderer.png",
-          "dialog": "weg-ghost-capital.wanderer"
+          "dialog": "weg-ghost-capital.wanderer",
+          "wenn": "wandererSeitenZurueck < 13"
         },
         {
           "kennung": "wegGhostCapital.botMats",
@@ -8897,7 +8905,8 @@
           "kennung": "capitalArena.mama",
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
-          "dialog": "capital-arena-aussen.mama"
+          "dialog": "capital-arena-aussen.mama",
+          "wenn": "nicht abschiedGesehen"
         },
         {
           "kennung": "capitalArena.juno",
@@ -8911,7 +8920,7 @@
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
           "dialog": "capital-arena-aussen.juno",
-          "wenn": "finaleBesprochen",
+          "wenn": "finaleBesprochen und nicht epilogGesehen",
           "auftritt": {
             "wartet": "nicht abschiedGesehen",
             "von": "halleTuer"
@@ -8946,7 +8955,7 @@
           "name": "figur.grahamHale.name",
           "sprite": "figuren/graham-hale.png",
           "dialog": "capital-arena-halle.graham_hale",
-          "wenn": "nicht finaleBesprochen oder abschiedGesehen"
+          "wenn": "nicht finaleBesprochen"
         },
         {
           "kennung": "capitalArena.victorAbschied",
@@ -9018,7 +9027,8 @@
           "kennung": "capitalArena.wanderer",
           "name": "figur.wanderer.name",
           "sprite": "figuren/wanderer.png",
-          "dialog": "capital-arena-aussen.wanderer"
+          "dialog": "capital-arena-aussen.wanderer",
+          "wenn": "wandererSeitenZurueck >= 13"
         },
         {
           "kennung": "capitalArena.testteamZoe",
@@ -9166,35 +9176,35 @@
           "name": "figur.slick.name",
           "sprite": "figuren/slick.png",
           "dialog": "capital-arena-halle.tribuene_gaeste",
-          "wenn": "arenaGesehen"
+          "wenn": "arenaGesehen und nicht abschiedGesehen"
         },
         {
           "kennung": "capitalArena.tamsinHalle",
           "name": "figur.tamsin.name",
           "sprite": "figuren/tamsin.png",
           "dialog": "capital-arena-halle.tribuene_gaeste",
-          "wenn": "arenaGesehen"
+          "wenn": "arenaGesehen und nicht abschiedGesehen"
         },
         {
           "kennung": "capitalArena.bigJoeHalle",
           "name": "figur.bigJoe.name",
           "sprite": "figuren/big-joe.png",
           "dialog": "capital-arena-halle.tribuene_gaeste",
-          "wenn": "arenaGesehen"
+          "wenn": "arenaGesehen und nicht abschiedGesehen"
         },
         {
           "kennung": "capitalArena.miraHalle",
           "name": "figur.mira.name",
           "sprite": "figuren/mira.png",
           "dialog": "capital-arena-halle.tribuene_gaeste",
-          "wenn": "arenaGesehen"
+          "wenn": "arenaGesehen und nicht abschiedGesehen"
         },
         {
           "kennung": "capitalArena.wardHalle",
           "name": "figur.ward.name",
           "sprite": "figuren/ward.png",
           "dialog": "capital-arena-halle.tribuene_gaeste",
-          "wenn": "arenaGesehen"
+          "wenn": "arenaGesehen und nicht abschiedGesehen"
         },
         {
           "kennung": "capitalArena.botFmDuarte",

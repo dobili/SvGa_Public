@@ -74,7 +74,7 @@ Behind the bar. Gideon told me the mail rider was waiting down here in the saloo
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 5): Kein Besen, kein Rücken: Der Tisch steht im Bild schon unter dem Lichtschein; Pruitt hat schon gefegt.
 {tageszeit == "morgen" or tageszeit == "tag":Good, you're here. Now we have light.|Not today. Tomorrow, in daylight.} #sprecher:victor #stimmung:nachdenklich
 {tageszeit == "tag":
-    Mr. Pruitt has swept the saloon, right into the corners, as if company were coming. #sprecher:erzaehler #schwenk:pruitt
+    The saloon has been swept, right into the corners, as if company were coming. #sprecher:erzaehler
 - else:
     In the morning Mr. Pruitt has swept the saloon, right into the corners, as if company were coming. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeGhostMorgen
 }

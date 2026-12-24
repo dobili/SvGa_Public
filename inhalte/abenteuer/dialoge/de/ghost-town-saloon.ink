@@ -77,7 +77,7 @@ Hinter dem Tresen. Gideon hat mir gesagt, der Postreiter wartet hier unten im Sa
 {tageszeit == "morgen" or tageszeit == "tag":Gut, dass du da bist. Jetzt haben wir Licht.|Nicht mehr heute. Morgen, bei Licht.} #sprecher:victor #stimmung:nachdenklich
 // Verifizierer (Teil 154): Wer mittags kommt, spielt gleich; sonst sprang die Uhr auf den nächsten Morgen.
 {tageszeit == "tag":
-    Mr. Pruitt hat den Saloon gefegt, bis in die Ecken, als käme Besuch. #sprecher:erzaehler #schwenk:pruitt
+    Der Saloon ist gefegt, bis in die Ecken, als käme Besuch. #sprecher:erzaehler
 - else:
     Am Morgen hat Mr. Pruitt den Saloon gefegt, bis in die Ecken, als käme Besuch. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeGhostMorgen
 }

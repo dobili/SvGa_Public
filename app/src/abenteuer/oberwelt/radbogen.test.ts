@@ -32,7 +32,7 @@ describe("radbildZu", () => {
     const adresse = await figurenbildAdresse("figuren/juno.png", lies, keineHoehen, keineHoehen);
     const index = () => Promise.resolve({ juno: INDEX });
     const rad = await radbildZu(adresse, lies, index);
-    expect(rad).toEqual({ ...INDEX, adresse: "blob:figurenrad/juno.png" });
+    expect(rad).toEqual({ ...INDEX, adresse: "blob:figurenrad/juno.png", figur: "juno" });
   });
 
   it("ohne Eintrag im Index, ohne Datei oder ohne Bogen kein Rad", async () => {

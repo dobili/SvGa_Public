@@ -85,3 +85,11 @@ export function zeigeKatalogbild(
   bild.setFlipX(gespiegelt && !senkrecht(l));
   if (bild.texture.key === PLATZHALTER) bild.setAngle(senkrecht(l) ? SENKRECHT_GRAD : 0);
 }
+
+/** Lage, Tiefe, Sichtbarkeit und Textur eines Fahrzeugbilds (Probe verkehrsfoto.spec.ts). */
+export function bildlage(b: Phaser.GameObjects.Image): object {
+  return {
+    ...{ x: b.x, y: b.y, tiefe: b.depth, sichtbar: b.visible, alpha: b.alpha },
+    ...{ textur: b.texture.key, rahmen: b.frame.name, breite: b.displayWidth },
+  };
+}

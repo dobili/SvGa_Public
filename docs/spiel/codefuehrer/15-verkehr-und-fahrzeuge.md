@@ -30,13 +30,21 @@ stehen auf der Seite „Werkzeuge: Verkehr, Straßen und Gleise“.
   (Hysterese). Eine Notbremse hält vor Figuren, Statisten und Tieren, die kurz vor der Front auf
   die Fahrbahn treten („niemand wird überfahren“). Gerechnet wird nur, solange ein Teil der Route
   in Sichtnähe des Helden liegt (`inSicht`).
+- **`verkehrsruecksicht.ts`** (24.12.2026): Außer Sicht hängt der Verkehr nicht mehr fest. Statisten
+  und Tiere gehen nur nah am Bild; wer weiter weg gerade auf einer Spur ist, geht noch bis zum
+  nächsten Feld daneben. Sind Fahrzeug und Figur beide weit außerhalb des Bildes, wartet das
+  Fahrzeug nicht auf sie; Held, Begleiter und Story-Fahrten sind ausgenommen. Kommt das Bild näher,
+  während ein Fahrzeug noch über jemandem steht, verschwindet es vorher. Wer außer Sicht länger als
+  6 Sekunden auf jemanden wartet, verschwindet ebenfalls. Im Bild wartet jedes Fahrzeug wie bisher:
+  Figuren gehören deshalb nicht dauerhaft auf eine Spur.
 - **`verkehrsschicht.ts`** zeichnet in Phaser, gibt jedem Fahrzeug einen Körper, der den Helden
   aufhält, und sagt den Regeln, wer im Weg steht. Steht ein Fahrzeug schon auf dem Helden, schaltet
   sein Körper ab, bis beide frei sind: Der Held wird nie eingeklemmt.
 - **`fahrbahn.ts`**: Spurlage auf der gemessenen Straße. Hintere Spur mit den Rädern knapp über
   dem Mittelstrich, vordere mit der Unterkante knapp über dem Bordstein, nie darauf.
 - **`bruecke.ts`**: Fahrzeuge unter einer Brücke liegen unter Deck und Aufbauten (Autobahn unter
-  der Glasbrücke).
+  der Glasbrücke). Wer eine Brücke quer unterfährt, beachtet niemanden oben auf dem Deck und sperrt
+  dort auch niemanden; wer sie längs befährt (Bus in Ironwood), ist auf der Brücke wie alle anderen.
 - **`standbild.ts`**: Gemalte Fahrzeuge am Halt (Bus in Ironwood, Zug in Port Delacroix) blenden
   aus, solange das Fahrzeug einer Story-Fahrt ihrer Route da ist.
 
@@ -55,6 +63,21 @@ stehen auf der Seite „Werkzeuge: Verkehr, Straßen und Gleise“.
 - **`fahrzeugpassung.ts`**: Nach dem Laden misst die App die Breite jedes Bogens von oben und
   erhöht seine Dichte, bis er mit 2 Pixeln Luft in die schmalste Spur der Karte passt (Befund des
   Autors 12.12.2026: Bus breiter als die Spur). Züge bleiben, ihre Lage gibt das Gleis vor.
+
+## Licht bei Nacht
+
+Fahrende und wartende Fahrzeuge haben ab der Dämmerung Scheinwerfer und Rücklichter
+(`scheinwerfer.ts`, Wunsch des Autors 24.12.2026), mit derselben Stärke wie die Laternen
+(`nachtstaerke.ts`). Jeder Scheinwerfer wirft einen eigenen Lichtkegel, beide überlappen sich davor
+(`lichtkegel.ts`); eine fertige Textur je Richtung und Lampenabstand hält beide. Sie liegen auf dem
+Boden unter Figuren und Häusern, unter einem Brückendeck bleibt nur ein Hauch. Jede Lampe ist ein
+kleiner Schein mit hellem Kern (`lichtbild.ts`), den Möbel, andere Wagen und Figuren verdecken. Wo die
+Lampen sitzen, steht je Fahrzeugbild in `fahrzeuglampen.ts`: Ein neues Bild braucht dort einen
+Eintrag, ein Test wacht. Geparkte Autos sind Möbel und bleiben dunkel.
+
+Auch das Fahrrad leuchtet (`radlicht.ts`): Wer bei Dunkelheit auf dem Rad sitzt, Held, Heldin oder
+Juno, hat einen kleinen Kegel, eine Lampe am Lenker und ein rotes Rücklicht. Ein neuer Radbogen
+braucht dort einen Eintrag.
 
 ## Story-Fahrten
 

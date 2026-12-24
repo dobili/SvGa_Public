@@ -3,7 +3,15 @@
  * liegen unter Deck und Aufbauten, außerhalb gilt ihre eigene Tiefe.
  */
 import { describe, expect, it } from "vitest";
-import { brueckenflaechen, tiefeUnterBruecke, tiefeUnterBrueckeBild } from "./bruecke";
+import {
+  brueckenflaechen,
+  decksUeber,
+  decksVon,
+  feldAufDeck,
+  ohneDecks,
+  tiefeUnterBruecke,
+  tiefeUnterBrueckeBild,
+} from "./bruecke";
 import type { Moebel } from "./moebel";
 
 const K = 16;
@@ -56,5 +64,40 @@ describe("Fahrzeuge unter Brücken", () => {
     const fluss = [{ links: 464, oben: 224, rechts: 576, unten: 320 }];
     const park = { links: 372, oben: 220, rechts: 476, unten: 324 };
     expect(tiefeUnterBrueckeBild(fluss, park, 275.5, K)).toBeNull();
+  });
+});
+
+describe("Oben auf dem Deck und unten auf der Straße (24.12.2026)", () => {
+  /** Glasbrücke: 256 × 94 Pixel, liegt waagrecht über der Autobahn. */
+  const glas = { links: 58 * K, oben: 10 * K, rechts: 74 * K, unten: 10 * K + 94 };
+  const [SUED, OST] = [Math.PI / 2, 0];
+
+  it("quer darunter durch, längs darauf", () => {
+    expect(decksUeber(SUED, [glas])).toEqual([glas]);
+    expect(decksUeber(-SUED, [glas])).toEqual([glas]);
+    expect(decksUeber(OST, [glas])).toEqual([]); // Bus auf der Stahlbrücke in Ironwood
+    const hochkant = { links: 0, oben: 0, rechts: 40, unten: 160 };
+    expect(decksUeber(OST, [hochkant])).toEqual([hochkant]);
+  });
+
+  it("wer auf dem Deck steht, zählt nicht für das Auto darunter, daneben schon", () => {
+    expect(feldAufDeck(62, 12, [glas], K)).toBe(true);
+    expect(feldAufDeck(62, 9, [glas], K)).toBe(false);
+    expect(feldAufDeck(62, 16, [glas], K)).toBe(false);
+  });
+
+  it("ein Wagen sperrt nur, was unter dem Deck hervorschaut", () => {
+    const wagen = (y: number, hoehe: number) => ({ x: 60 * K, y, breite: 20, hoehe });
+    const deck = { ...glas, oben: 100, unten: 200 };
+    expect(ohneDecks([wagen(60, 60)], [deck])).toEqual([wagen(60, 40)]);
+    expect(ohneDecks([wagen(120, 40)], [deck])).toEqual([]);
+    expect(ohneDecks([wagen(180, 60)], [deck])).toEqual([wagen(200, 40)]);
+    expect(ohneDecks([wagen(80, 150)], [deck])).toEqual([wagen(80, 20), wagen(200, 30)]);
+    expect(ohneDecks([wagen(10, 50)], [deck])).toEqual([wagen(10, 50)]);
+  });
+
+  it("die Decks sind die Flächen ohne ihr Feld rundum", () => {
+    const [d] = decksVon(brueckenflaechen([moebel("wsgDeck16", 160, 80, "bruecke")], K), K);
+    expect(d).toEqual({ links: 160, oben: 80, rechts: 224, unten: 176 });
   });
 });

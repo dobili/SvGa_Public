@@ -7,7 +7,7 @@
  * Abhängigkeiten: verkehrsroute.ts (lageBei), verkehr.ts (nur Typen).
  */
 import type { Fahrzeug, Sicht } from "./verkehr";
-import { lageBei, type Lage, type Route } from "./verkehrsroute";
+import { laenge, lageBei, type Lage, type Route } from "./verkehrsroute";
 
 /** Rand (Felder) um den Blick, ab dem ein Fahrzeug als außer Sicht gilt (ausserSicht). */
 export const AUSSER_SICHT_RAND = 2;
@@ -16,15 +16,15 @@ const STICHPROBE = 0.5;
 
 /**
  * Liegt der Punkt außer Sicht, im Hoch- wie im Querformat? Geprüft gegen ein Quadrat um die Mitte
- * des Ausschnitts mit seiner längeren Seite, dazu AUSSER_SICHT_RAND (Wunsch des Autors 21.12.2026:
+ * des Ausschnitts mit seiner längeren Seite, dazu `rand` (Wunsch des Autors 21.12.2026:
  * nichts verschwindet oder erscheint im Bild, auch nicht nach dem Drehen des Handys).
  * Beispiel: Ausschnitt 0–8 × 0–18 (hoch), Quadrat x −7 bis 15: Punkt (14, 9) sichtbar, (16, 9) außer
  * Sicht.
  */
-export function ausserSicht(p: Pick<Lage, "x" | "y">, s: Sicht): boolean {
+export function ausserSicht(p: Pick<Lage, "x" | "y">, s: Sicht, rand = AUSSER_SICHT_RAND): boolean {
   const mx = (s.links + s.rechts) / 2;
   const my = (s.oben + s.unten) / 2;
-  const halb = Math.max(s.rechts - s.links, s.unten - s.oben) / 2 + AUSSER_SICHT_RAND;
+  const halb = Math.max(s.rechts - s.links, s.unten - s.oben) / 2 + rand;
   return Math.abs(p.x - mx) > halb || Math.abs(p.y - my) > halb;
 }
 
@@ -74,4 +74,9 @@ export function mitInnenenden(routen: readonly Route[], karte: object): Route[] 
 export function hinterDemRand(f: Fahrzeug, rand: number): boolean {
   if (f.haltBei !== null || f.route.story || f.route.startInnen) return false;
   return f.strecke + f.laenge / 2 <= rand;
+}
+
+/** Deckkraft an einer Stelle der Route: über ein Feld am Anfang ein-, am Ende ausblenden. */
+export function randblende(r: Route, strecke: number): number {
+  return Math.min(1, Math.max(0, Math.min(strecke, laenge(r) - strecke)));
 }

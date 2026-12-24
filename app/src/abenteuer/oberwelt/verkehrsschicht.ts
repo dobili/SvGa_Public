@@ -19,7 +19,7 @@
  */
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
-import { brueckenflaechen, legeUnterBruecken, type Brueckenflaeche } from "./bruecke";
+import { brueckenVon, decksUeber, legeUnterBruecken, ohneDecks, type Bruecken } from "./bruecke";
 import { liesFahrbahnen, type Fahrbahn } from "./fahrbahn";
 import { passeBoegenAn } from "./fahrzeugpassung";
 import {
@@ -32,17 +32,20 @@ import {
 import { Fahrzeugkoerper, WARTEN_HOECHSTENS, type Zellen } from "./fahrzeugkoerper";
 import { ladeBoegenInSzene } from "./fahrzeugladen";
 import { haltewegVon, type Halteweg } from "./haltweg";
-import { geschuetzteKoerper, routenMitGegenverkehr, verkehrsbelegung } from "./verkehrsbelegung";
-import { wagengrundrisse, wagenlagen } from "./wagenlage";
-import { fahrzeugAusserSicht, mitInnenenden } from "./verkehrssicht";
+import { koerperFuer, routenMitGegenverkehr, verkehrsbelegung } from "./verkehrsbelegung";
+import { Durchfahrten, sperrfelder, spurfelder } from "./verkehrsruecksicht";
+import { wagengrundrisse, wagenlagen, type Wagenlage } from "./wagenlage";
+import { fahrzeugAusserSicht, mitInnenenden, randblende } from "./verkehrssicht";
 import {
   erzeugePlatzhalter,
   kataloglaenge,
   katalogbild,
+  bildlage,
   zeigeKatalogbild,
 } from "./fahrzeugkatalog";
 import type { Moebel } from "./moebel";
 import { blendeStandbilder, standbilder, type Standbild } from "./standbild";
+import { Scheinwerfer } from "./scheinwerfer";
 import {
   bildnummer,
   dichteVon,
@@ -54,7 +57,6 @@ import {
 import {
   ANFAHRFREI,
   fahreAb,
-  fahrzeugfelder,
   lageVon,
   neuerVerkehr,
   schrittVerkehr,
@@ -68,7 +70,7 @@ import {
   type Sicht,
   type Verkehr,
 } from "./verkehr";
-import { laenge, streckeZu, type Route } from "./verkehrsroute";
+import { lageBei, streckeZu, type Route } from "./verkehrsroute";
 import { Vorbeigeraeusch } from "./vorbeifahrt";
 
 /** Längster Rechenschritt (Sekunden), damit ein Ruckler kein Fahrzeug durch den Helden springt. */
@@ -79,16 +81,13 @@ const MITTE = 0.5;
 /** Untergrenze des Routentempos für die Fahrbilder (Felder je Sekunde; Tempo 0 hieße teilen durch 0). */
 const KLEINSTES_TEMPO = 1;
 
-/** Deckkraft an einer Stelle der Route: über ein Feld am Anfang ein-, am Ende ausblenden. */
-const randblende = (r: Route, strecke: number): number =>
-  Phaser.Math.Clamp(Math.min(strecke, laenge(r) - strecke), 0, 1);
-
 /** Texturschlüssel eines Fahrzeugbogens. */
 const bogenschluessel = (teil: string) => `fahrzeug:${teil}`;
 
 /** Ein Fahrzeug im Bild: ein Bild je Wagen (Auto: eins); die Körper hält fahrzeugkoerper.ts. */
 interface Darstellung {
   readonly bilder: Phaser.GameObjects.Image[];
+  wagen: readonly Wagenlage[]; // zuletzt gezeichnete Lage (scheinwerfer.ts)
 }
 
 /** Proben setzen `window.__verkehrSofort = true`: kein Warten auf den ersten Takt. */
@@ -96,21 +95,21 @@ const verkehrSofort = () => (globalThis as { __verkehrSofort?: unknown }).__verk
 export class Verkehrsschicht {
   readonly verkehr: Verkehr; // auch für Vorbeifahrten (fahrzeugregie.ts)
   private readonly geraeusch = new Vorbeigeraeusch();
+  private readonly licht: Scheinwerfer; // nachts (scheinwerfer.ts)
   private readonly darstellungen = new Map<number, Darstellung>();
   readonly koerper: Fahrzeugkoerper; // Probe liest heldImFahrzeug
   /** Gemessene Umrisse je Bogen und Blickrichtung (fahrzeuggrundriss.ts). */
   private umrisse = new Map<string, Umrisse>();
-  /** Fahrzeuge, die dieses Bild vor jemandem angehalten haben (Darf). */
-  private angehalten = new Set<number>();
+  private angehalten = new Set<number>(); // in diesem Bild vor jemandem (Darf)
+  private readonly durchfahrten = new Durchfahrten(); // außer Sicht über jemandem
   private belegt: Belegt = () => false; // im letzten Bild
   private boegen: Readonly<Record<string, Fahrzeugbild>> = {};
   /** Dieselben Bögen je Route, in ihre Spur eingepasst (fahrzeugpassung.ts). */
   private routenboegen = new Map<string, Readonly<Record<string, Fahrzeugbild>>>();
-  /** Felder unter den Fahrzeugen jetzt (Figuren warten davor, verkehrsbelegung.ts). */
-  private felder = new Set<string>();
+  private felder = new Set<string>(); // unter den Fahrzeugen: Figuren warten davor
   private geladen = false;
   private readonly fahrbahnen: readonly Fahrbahn[]; // gemessen (fahrbahn.ts): Autos in ihrer Spur
-  private readonly bruecken: readonly Brueckenflaeche[];
+  private readonly bruecken: Bruecken;
   private readonly standbilder: readonly Standbild[]; // gemalte Busse am Halt (standbild.ts)
 
   constructor(
@@ -123,8 +122,11 @@ export class Verkehrsschicht {
   ) {
     const routen = mitInnenenden(routenMitGegenverkehr(karte), karte);
     this.verkehr = neuerVerkehr(routen, Math.random, (b, r) => this.laenge(b, r));
+    const spur = spurfelder(routen);
+    this.strasse = { verkehr: this.belegtesFeld, spur: (x, y) => spur.has(`${x},${y}`) };
     this.fahrbahnen = liesFahrbahnen(karte);
-    this.bruecken = brueckenflaechen(moebel, kachel);
+    this.bruecken = brueckenVon(moebel, kachel);
+    this.licht = new Scheinwerfer(szene, this.bruecken.decks);
     this.standbilder = standbilder(moebel, this.verkehr.routen, kachel);
     this.koerper = new Fahrzeugkoerper(szene, held, zellen);
     erzeugePlatzhalter(szene, kachel);
@@ -148,28 +150,33 @@ export class Verkehrsschicht {
   aktualisiere(deltaMs: number, held: Feld, belebung?: Belegt): void {
     if (this.leer || !this.geladen) return;
     const drin = this.koerper.eingestiegen;
-    this.belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null, drin);
+    const sicht = this.sicht();
+    const { szene, kachel } = this;
+    const { decks, flaechen } = this.bruecken;
+    this.belegt = verkehrsbelegung(szene, held, kachel, belebung ?? null, drin, sicht, decks);
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
-    const geschuetzt = geschuetzteKoerper(this.szene);
+    const geschuetzt = koerperFuer(this.szene, this.kachel, sicht);
     this.angehalten = new Set();
     const darf: Darf = (f, neu) => {
       const amHalt =
         f.haltBei !== null && f.strecke <= f.haltBei ? this.grundrisse(f, f.haltBei) : [];
-      const frei = !this.koerper.trifft(this.grundrisse(f, neu), geschuetzt, amHalt);
+      const frei = !this.koerper.trifft(this.grundrisse(f, neu), geschuetzt(f), amHalt);
       if (!frei) this.angehalten.add(f.id);
       return frei;
     };
-    const weg = schrittVerkehr(this.verkehr, dt, this.sicht(), this.belegt, undefined, darf);
+    const weg = schrittVerkehr(this.verkehr, dt, sicht, this.belegt, undefined, darf);
     for (const f of weg) this.entferne(f);
     this.geraeusch.melde(this.verkehr.fahrzeuge, held);
     const heldfeld = { x: Math.round(held.x), y: Math.round(held.y) };
-    this.weicheAus(dt, heldfeld, this.sicht());
+    this.weicheAus(dt, heldfeld, sicht);
+    const unter = (f?: Fahrzeug) => this.koerper.kacheln(this.kachel, f?.id);
+    const { fahrzeuge } = this.verkehr;
+    this.durchfahrten.zuRaeumen(fahrzeuge, unter, this.belegt, sicht).forEach(this.entferneGanz);
     for (const f of this.verkehr.fahrzeuge) this.zeige(f);
-    for (const d of this.darstellungen.values())
-      legeUnterBruecken(d.bilder, this.bruecken, this.kachel);
+    for (const d of this.darstellungen.values()) legeUnterBruecken(d.bilder, flaechen, kachel);
+    this.licht.zeige(this.verkehr.fahrzeuge, this.darstellungen);
     this.koerper.befreie();
-    const unter = this.koerper.kacheln(this.kachel);
-    this.felder = new Set([...fahrzeugfelder(this.verkehr.fahrzeuge), ...unter]);
+    this.felder = new Set([...sperrfelder(this.verkehr.fahrzeuge, decks, kachel), ...unter()]);
     blendeStandbilder(this.szene, this.standbilder, this.verkehr.fahrzeuge);
   }
 
@@ -207,17 +214,17 @@ export class Verkehrsschicht {
     for (const f of [...this.verkehr.fahrzeuge]) {
       const story = f.haltBei !== null || f.route.story;
       const steht = f.tempo === 0 && !story;
-      const aufJemanden = steht && (this.angehalten.has(f.id) || wartetAufFeld(f, heldfeld));
+      const aufJemanden = steht && (wartetAufFeld(f, heldfeld) || this.stehtVorJemandem(f));
       const lange = this.koerper.wartet(f.id, aufJemanden, dt) > WARTEN_HOECHSTENS;
       if (lange && fahrzeugAusserSicht(f, sicht)) this.entferneGanz(f);
     }
   }
 
   /** Nimmt ein Fahrzeug aus dem Verkehr und aus dem Bild. */
-  private entferneGanz(f: Fahrzeug): void {
+  private readonly entferneGanz = (f: Fahrzeug): void => {
     this.verkehr.fahrzeuge = this.verkehr.fahrzeuge.filter((x) => x !== f);
     this.entferne(f);
-  }
+  };
 
   /** Proben (verkehrsfoto.spec.ts): Auf jeder Route kommt das nächste Fahrzeug sofort. */
   sofort(): void {
@@ -227,14 +234,14 @@ export class Verkehrsschicht {
   /** Bilder der Fahrzeuge (Probe verkehrsfoto.spec.ts): Lage, Tiefe, Sichtbarkeit, Textur. */
   bildlagen(): readonly object[] {
     const erste = [...this.darstellungen.values()].flatMap(({ bilder: [b] }) => (b ? [b] : []));
-    return erste.map((b) => ({
-      ...{ x: b.x, y: b.y, tiefe: b.depth, sichtbar: b.visible, alpha: b.alpha },
-      ...{ textur: b.texture.key, rahmen: b.frame.name, breite: b.displayWidth },
-    }));
+    return erste.map(bildlage);
   }
 
   /** Steht auf diesem Feld ein Fahrzeug (fahrend oder stehend)? Für Figuren und `#gehe`. */
   readonly belegtesFeld = (x: number, y: number): boolean => this.felder.has(`${x},${y}`);
+
+  /** Für die Belebung: belegte Felder und alle Felder der Routen (dort hält niemand außer Sicht). */
+  readonly strasse: { readonly verkehr: Belegt; readonly spur: Belegt };
 
   /** Sind die Bögen geladen (vorher setzt die Schicht keine Fahrzeuge ein)? */
   get bereit(): boolean {
@@ -335,7 +342,9 @@ export class Verkehrsschicht {
    */
   private grundrisse(f: Fahrzeug, strecke: number): Rechteck[] {
     const boegen = this.mitBoegen(f.bild) ? this.boegenVon(f.route) : {};
-    return wagengrundrisse(f, strecke, boegen, this.umrisse, this.fahrbahnen, this.kachel);
+    const { umrisse, fahrbahnen, kachel, bruecken } = this;
+    const alle = wagengrundrisse(f, strecke, boegen, umrisse, fahrbahnen, kachel);
+    return ohneDecks(alle, decksUeber(lageBei(f.route, strecke).winkel, bruecken.decks)); // unter dem Deck sperrt es nicht
   }
 
   /** Haben alle Wagen des Fahrzeugs einen Bogen? */
@@ -352,7 +361,8 @@ export class Verkehrsschicht {
   private zeigeBoegen(f: Fahrzeug, d: Darstellung): void {
     const boegen = this.boegenVon(f.route);
     const { fahrbahnen, kachel, umrisse } = this;
-    for (const w of wagenlagen(f, f.strecke, boegen, fahrbahnen, kachel, umrisse)) {
+    d.wagen = wagenlagen(f, f.strecke, boegen, fahrbahnen, kachel, umrisse);
+    for (const w of d.wagen) {
       const bild = d.bilder[w.index];
       if (!bild) continue;
       // Fahrbilder nach der Strecke, nicht der Uhr: Wer steht, wackelt nicht (Befund 0.3.201).
@@ -367,7 +377,7 @@ export class Verkehrsschicht {
     const bilder = this.mitBoegen(f.bild)
       ? teileVon(f.bild).map((t) => this.bogenbild(t, f.route))
       : [katalogbild(this.szene, this.moebel, f)];
-    const d = { bilder };
+    const d: Darstellung = { bilder, wagen: [] };
     this.darstellungen.set(f.id, d);
     return d;
   }
@@ -383,6 +393,7 @@ export class Verkehrsschicht {
     const d = this.darstellungen.get(f.id);
     if (!d) return;
     this.koerper.entferne(f.id);
+    this.licht.entferne(f.id);
     for (const bild of d.bilder) bild.destroy();
     this.darstellungen.delete(f.id);
   }

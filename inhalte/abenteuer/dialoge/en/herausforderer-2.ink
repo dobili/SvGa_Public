@@ -171,13 +171,13 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     - siegeHerausfordererHenry >= 3:
         Okay. Luis says I should look first and give check after. Maybe I'll try it. #sprecher:botHenry #stimmung:laechelt
     - siegeHerausfordererHenry == 2:
-        {endeHerausfordererHenry == "matt":Checkmate again. On me this time. How does that work?|Lost again. Me this time. How does that work?} #sprecher:botHenry #stimmung:ueberrascht
+        {endeHerausfordererHenry == "matt":Checkmate again. And on me again. How does that work?|Lost again. And it's me again. How does that work?} #sprecher:botHenry #stimmung:ueberrascht
     - else:
         {endeHerausfordererHenry == "matt":What? Mate? But I was going to mate you!|What? I lost? But I was going to mate you!} #sprecher:botHenry #stimmung:ueberrascht
     }
 - ausgangHerausfordererHenry == "niederlage":
     {
-    - partienHerausfordererHenry >= siegeHerausfordererHenry + 2:
+    - partienHerausfordererHenry >= siegeHerausfordererHenry + remisHerausfordererHenry + 2:
         {endeHerausfordererHenry == "matt":Checkmate again! Twice in a row!|Won again! Twice in a row!} #sprecher:botHenry #stimmung:lacht
     - else:
         {endeHerausfordererHenry == "matt":Mate! Told you so. Right away!|Won! Told you so. Right away!} #sprecher:botHenry #stimmung:lacht
@@ -275,7 +275,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererMoritz == "niederlage":
     {
-    - partienHerausfordererMoritz >= siegeHerausfordererMoritz + 2:
+    - partienHerausfordererMoritz >= siegeHerausfordererMoritz + remisHerausfordererMoritz + 2:
         Again! So the middle does help. #sprecher:botMoritz #stimmung:lacht
     - else:
         Won! See? Center! #sprecher:botMoritz #stimmung:lacht
@@ -373,7 +373,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererDerya == "niederlage":
     {
-    - partienHerausfordererDerya >= siegeHerausfordererDerya + 2:
+    - partienHerausfordererDerya >= siegeHerausfordererDerya + remisHerausfordererDerya + 2:
         Again! This time I really looked. #sprecher:botDerya #stimmung:lacht
     - else:
         Zap! Won. Whether it was a fork, I don't even remember. #sprecher:botDerya #stimmung:lacht
@@ -471,13 +471,13 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererJakob == "niederlage":
     {
-    - partienHerausfordererJakob >= siegeHerausfordererJakob + 2:
+    - partienHerausfordererJakob >= siegeHerausfordererJakob + remisHerausfordererJakob + 2:
         Won again. This time the trading worked. #sprecher:botJakob #stimmung:lacht
     - else:
-        King and pawn against king. My favorite ending! #sprecher:botJakob #stimmung:lacht
+        I won! All that's missing is an endgame with king and pawn. That would be my favorite ending. #sprecher:botJakob #stimmung:lacht
     }
 - ausgangHerausfordererJakob == "remis":
-    {remisHerausfordererJakob >= 2:Another draw. Two kings alone, that's a nice ending too.|A draw. Two kings alone, that's a nice ending too.} #sprecher:botJakob #stimmung:laechelt
+    {remisHerausfordererJakob >= 2:Another draw. Then we share it fairly.|A draw. Fairly shared, that's a nice ending too.} #sprecher:botJakob #stimmung:laechelt
 - else:
     Okay. I'll keep counting apples. #sprecher:botJakob #stimmung:neutral
     -> END
@@ -569,7 +569,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererRolf == "niederlage":
     {
-    - partienHerausfordererRolf >= siegeHerausfordererRolf + 2:
+    - partienHerausfordererRolf >= siegeHerausfordererRolf + remisHerausfordererRolf + 2:
         Right again! Two beautiful moves that win. That's a good day. #sprecher:botRolf #stimmung:lacht
     - else:
         Did you see that sacrifice? I think it was even sound! #sprecher:botRolf #stimmung:lacht
@@ -667,7 +667,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererHerrWolff == "niederlage":
     {
-    - partienHerausfordererHerrWolff >= siegeHerausfordererHerrWolff + 2:
+    - partienHerausfordererHerrWolff >= siegeHerausfordererHerrWolff + remisHerausfordererHerrWolff + 2:
         Won again. The old board is on my side today. #sprecher:botHerrWolff #stimmung:lacht
     - else:
         I won. Without tricks. So that works too. #sprecher:botHerrWolff #stimmung:lacht
@@ -765,7 +765,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererFelix == "niederlage":
     {
-    - partienHerausfordererFelix >= siegeHerausfordererFelix + 2:
+    - partienHerausfordererFelix >= siegeHerausfordererFelix + remisHerausfordererFelix + 2:
         Won again! This time I knew what I was doing up to move twelve. #sprecher:botFelix #stimmung:lacht
     - else:
         Won! And all according to plan. Well, up to move ten. #sprecher:botFelix #stimmung:lacht
@@ -863,7 +863,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererRonja == "niederlage":
     {
-    - partienHerausfordererRonja >= siegeHerausfordererRonja + 2:
+    - partienHerausfordererRonja >= siegeHerausfordererRonja + remisHerausfordererRonja + 2:
         Bit again. I waited very quietly. #sprecher:botRonja #stimmung:lacht
     - else:
         Got a bite! I knew you'd try something. #sprecher:botRonja #stimmung:lacht

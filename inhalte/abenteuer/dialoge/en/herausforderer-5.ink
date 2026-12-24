@@ -175,7 +175,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererNele == "niederlage":
     {
-    - partienHerausfordererNele >= siegeHerausfordererNele + 2:
+    - partienHerausfordererNele >= siegeHerausfordererNele + remisHerausfordererNele + 2:
         Held again. The wall is thicker than it looks. #sprecher:botNele #stimmung:laechelt
     - else:
         Wall held. Mistake punished. That's how it goes at the gate. #sprecher:botNele #stimmung:laechelt
@@ -273,7 +273,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererLars == "niederlage":
     {
-    - partienHerausfordererLars >= siegeHerausfordererLars + 2:
+    - partienHerausfordererLars >= siegeHerausfordererLars + remisHerausfordererLars + 2:
         Patient again. That's all it takes. #sprecher:botLars #stimmung:laechelt
     - else:
         Patience. That's all it takes. #sprecher:botLars #stimmung:laechelt
@@ -371,7 +371,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererJana == "niederlage":
     {
-    - partienHerausfordererJana >= siegeHerausfordererJana + 2:
+    - partienHerausfordererJana >= siegeHerausfordererJana + remisHerausfordererJana + 2:
         Elegant again! Two poems in one day. #sprecher:botJana #stimmung:lacht
     - else:
         The elegant solution! Did you see it? #sprecher:botJana #stimmung:lacht
@@ -469,7 +469,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererFrauDemir == "niederlage":
     {
-    - partienHerausfordererFrauDemir >= siegeHerausfordererFrauDemir + 2:
+    - partienHerausfordererFrauDemir >= siegeHerausfordererFrauDemir + remisHerausfordererFrauDemir + 2:
         As planned again. The sums add up. #sprecher:botFrauDemir #stimmung:laechelt
     - else:
         Endgame, as planned. Thank you. #sprecher:botFrauDemir #stimmung:laechelt
@@ -567,7 +567,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererJohanna == "niederlage":
     {
-    - partienHerausfordererJohanna >= siegeHerausfordererJohanna + 2:
+    - partienHerausfordererJohanna >= siegeHerausfordererJohanna + remisHerausfordererJohanna + 2:
         Full speed again! Worked again! #sprecher:botJohanna #stimmung:lacht
     - else:
         Full speed ahead! Worked out! #sprecher:botJohanna #stimmung:lacht
@@ -665,7 +665,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererMarco == "niederlage":
     {
-    - partienHerausfordererMarco >= siegeHerausfordererMarco + 2:
+    - partienHerausfordererMarco >= siegeHerausfordererMarco + remisHerausfordererMarco + 2:
         Theory again. It pays to know it. #sprecher:botMarco #stimmung:laechelt
     - else:
         Theory wins. Like in the museum. #sprecher:botMarco #stimmung:laechelt
@@ -763,7 +763,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererKatrin == "niederlage":
     {
-    - partienHerausfordererKatrin >= siegeHerausfordererKatrin + 2:
+    - partienHerausfordererKatrin >= siegeHerausfordererKatrin + remisHerausfordererKatrin + 2:
         Bang again! The queen can't be stopped today. #sprecher:botKatrin #stimmung:lacht
     - else:
         Queen out front, and bam. That's how I like it. #sprecher:botKatrin #stimmung:lacht
@@ -861,7 +861,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererFrauRomero == "niederlage":
     {
-    - partienHerausfordererFrauRomero >= siegeHerausfordererFrauRomero + 2:
+    - partienHerausfordererFrauRomero >= siegeHerausfordererFrauRomero + remisHerausfordererFrauRomero + 2:
         Material again. And full again. #sprecher:botFrauRomero #stimmung:lacht
     - else:
         Material is material. Enjoy your meal. #sprecher:botFrauRomero #stimmung:lacht

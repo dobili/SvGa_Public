@@ -179,7 +179,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererDennis == "niederlage":
     {
-    - partienHerausfordererDennis >= siegeHerausfordererDennis + 2:
+    - partienHerausfordererDennis >= siegeHerausfordererDennis + remisHerausfordererDennis + 2:
         According to plan again. I think you're slowly getting to know my plan. #sprecher:botDennis #stimmung:lacht
     - else:
         The plan held. I'll tell Philipp and Svenja right away. #sprecher:botDennis #stimmung:lacht
@@ -277,7 +277,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererMara == "niederlage":
     {
-    - partienHerausfordererMara >= siegeHerausfordererMara + 2:
+    - partienHerausfordererMara >= siegeHerausfordererMara + remisHerausfordererMara + 2:
         Secured again. The level stays where it is. #sprecher:botMara #stimmung:laechelt
     - else:
         Secured and won. That's how I like it. #sprecher:botMara #stimmung:laechelt
@@ -375,7 +375,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererErik == "niederlage":
     {
-    - partienHerausfordererErik >= siegeHerausfordererErik + 2:
+    - partienHerausfordererErik >= siegeHerausfordererErik + remisHerausfordererErik + 2:
         Faster again! Ha, twice! #sprecher:botErik #stimmung:lacht
     - else:
         Faster! Ha! #sprecher:botErik #stimmung:lacht
@@ -482,13 +482,13 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - siegeHerausfordererOpaHeinz >= 3:
         You play like the old lock keepers. They always beat me too. #sprecher:botOpaHeinz #stimmung:laechelt
     - siegeHerausfordererOpaHeinz == 2:
-        You avoided the endgame again. You've seen through me. #sprecher:botOpaHeinz #stimmung:ueberrascht
+        You again. You've seen through me. #sprecher:botOpaHeinz #stimmung:ueberrascht
     - else:
-        Ah, well done. You didn't go into the endgame, that was smart. #sprecher:botOpaHeinz #stimmung:ueberrascht
+        Ah, well done. And I always save my best for the endgame. #sprecher:botOpaHeinz #stimmung:ueberrascht
     }
 - ausgangHerausfordererOpaHeinz == "niederlage":
     {
-    - partienHerausfordererOpaHeinz >= siegeHerausfordererOpaHeinz + 2:
+    - partienHerausfordererOpaHeinz >= siegeHerausfordererOpaHeinz + remisHerausfordererOpaHeinz + 2:
         Little left over again. And the little belongs to me again. #sprecher:botOpaHeinz #stimmung:lacht
     - else:
         In the end there's always not much left. And that little bit belongs to me. #sprecher:botOpaHeinz #stimmung:lacht
@@ -516,7 +516,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_leyla_erst ===
 ~ getroffenBotLeyla = true
 {amplatz:Behind the shop's game table a woman is setting up pieces as if showing a child a fork.|A woman is setting up pieces on a pocket board as if showing a child a fork.} #sprecher:erzaehler
-Welcome to “Bim Bum”. I'm Leyla. Costumes, games and chess, everything that's fun. #sprecher:botLeyla #stimmung:lacht
+{amplatz:Welcome to “Bim Bum”. I'm Leyla.|I'm Leyla, from the toy shop, “Bim Bum”.} Costumes, games and chess, everything that's fun. #sprecher:botLeyla #stimmung:lacht
 I see tactics quickly, the way other people see colors. Fork, skewer, pin, bam, when there is one. #sprecher:botLeyla #stimmung:laechelt
 Only when things get quiet do I lose the thread. My husband Simon plays in the pavilion in the evenings, he looks for the beautiful moves. I find the fast ones. #sprecher:botLeyla #stimmung:laechelt
 -> bot_leyla_rat ->
@@ -586,7 +586,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererLeyla == "niederlage":
     {
-    - partienHerausfordererLeyla >= siegeHerausfordererLeyla + 2:
+    - partienHerausfordererLeyla >= siegeHerausfordererLeyla + remisHerausfordererLeyla + 2:
         Zap again! You're getting to know the fork, aren't you? #sprecher:botLeyla #stimmung:lacht
     - else:
         Bam! Did you see the fork? I did. #sprecher:botLeyla #stimmung:lacht
@@ -614,7 +614,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_simon_erst ===
 ~ getroffenBotSimon = true
 {amplatz:A man in the pavilion gazes at the water and moves his lips as if reciting a poem.|A man sits there moving his lips as if reciting a poem.} #sprecher:erzaehler
-Simon. I play here because moves sound more beautiful under a roof with a view of the water. #sprecher:botSimon #stimmung:laechelt
+Simon. {amplatz:I play here|I like to play in the pavilion best} because moves sound more beautiful under a roof with a view of the water. #sprecher:botSimon #stimmung:laechelt
 I look for the beautiful combination. If it isn't there, I play it anyway. #sprecher:botSimon #stimmung:lacht
 My wife Leyla runs the toy shop on Main Street. She sees which combinations work. I see which ones would be beautiful. #sprecher:botSimon #stimmung:nachdenklich
 -> bot_simon_rat ->
@@ -684,7 +684,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererSimon == "niederlage":
     {
-    - partienHerausfordererSimon >= siegeHerausfordererSimon + 2:
+    - partienHerausfordererSimon >= siegeHerausfordererSimon + remisHerausfordererSimon + 2:
         Beautiful and right again! I must tell Leyla. #sprecher:botSimon #stimmung:lacht
     - else:
         You see? Sometimes beautiful is also correct. #sprecher:botSimon #stimmung:lacht
@@ -782,7 +782,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererLuca == "niederlage":
     {
-    - partienHerausfordererLuca >= siegeHerausfordererLuca + 2:
+    - partienHerausfordererLuca >= siegeHerausfordererLuca + remisHerausfordererLuca + 2:
         Won again. This time the theory lasted long enough. #sprecher:botLuca #stimmung:laechelt
     - else:
         I'd learned all of that. Really. #sprecher:botLuca #stimmung:laechelt
@@ -880,7 +880,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererHolger == "niederlage":
     {
-    - partienHerausfordererHolger >= siegeHerausfordererHolger + 2:
+    - partienHerausfordererHolger >= siegeHerausfordererHolger + remisHerausfordererHolger + 2:
         Me again. Hard work pays off more than once. #sprecher:botHolger #stimmung:laechelt
     - else:
         That's what hard work gets you. It pays off. #sprecher:botHolger #stimmung:laechelt

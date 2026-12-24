@@ -176,7 +176,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererHerrHartmann == "niederlage":
     {
-    - partienHerausfordererHerrHartmann >= siegeHerausfordererHerrHartmann + 2:
+    - partienHerausfordererHerrHartmann >= siegeHerausfordererHerrHartmann + remisHerausfordererHerrHartmann + 2:
         By the theory again. It pays off, as you see. #sprecher:botHerrHartmann #stimmung:lacht
     - else:
         Entirely by the theory. Almost to the end. #sprecher:botHerrHartmann #stimmung:lacht
@@ -274,7 +274,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererDavid == "niederlage":
     {
-    - partienHerausfordererDavid >= siegeHerausfordererDavid + 2:
+    - partienHerausfordererDavid >= siegeHerausfordererDavid + remisHerausfordererDavid + 2:
         The final chord again. Two songs, one evening. #sprecher:botDavid #stimmung:lacht
     - else:
         Do you hear that? That was the final chord. #sprecher:botDavid #stimmung:lacht
@@ -372,7 +372,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererIgor == "niederlage":
     {
-    - partienHerausfordererIgor >= siegeHerausfordererIgor + 2:
+    - partienHerausfordererIgor >= siegeHerausfordererIgor + remisHerausfordererIgor + 2:
         Everything counted again. The list is getting long. #sprecher:botIgor #stimmung:lacht
     - else:
         All counted. All mine. #sprecher:botIgor #stimmung:lacht
@@ -470,7 +470,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererHerrVogel == "niederlage":
     {
-    - partienHerausfordererHerrVogel >= siegeHerausfordererHerrVogel + 2:
+    - partienHerausfordererHerrVogel >= siegeHerausfordererHerrVogel + remisHerausfordererHerrVogel + 2:
         The endgame again. Calm as the island. #sprecher:botHerrVogel #stimmung:lacht
     - else:
         Endgame. That's where I feel at home. #sprecher:botHerrVogel #stimmung:lacht
@@ -568,7 +568,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererMiriam == "niederlage":
     {
-    - partienHerausfordererMiriam >= siegeHerausfordererMiriam + 2:
+    - partienHerausfordererMiriam >= siegeHerausfordererMiriam + remisHerausfordererMiriam + 2:
         Bit again. Patience. #sprecher:botMiriam #stimmung:lacht
     - else:
         Got a bite. #sprecher:botMiriam #stimmung:lacht
@@ -666,7 +666,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererSamira == "niederlage":
     {
-    - partienHerausfordererSamira >= siegeHerausfordererSamira + 2:
+    - partienHerausfordererSamira >= siegeHerausfordererSamira + remisHerausfordererSamira + 2:
         Another finished picture. I'll frame it. #sprecher:botSamira #stimmung:lacht
     - else:
         See? The picture is finished. #sprecher:botSamira #stimmung:lacht
@@ -693,7 +693,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_frau_wagner_erst ===
 ~ getroffenBotFrauWagner = true
-{amplatz:A woman with rolled-up sleeves is counting the coins from the washing machine without looking up.|A woman with rolled-up sleeves is counting change in her cupped hand without looking up.} #sprecher:erzaehler
+{amplatz:A woman with rolled-up sleeves is counting the coins from the car wash machine without looking up.|A woman with rolled-up sleeves is counting change in her cupped hand without looking up.} #sprecher:erzaehler
 Wagner. I've leased the gas station for twenty years. #sprecher:botFrauWagner #stimmung:laechelt
 At the board I trade off whatever I don't like and steer into the endgame. I know my way around there like on the highway. #sprecher:botFrauWagner #stimmung:laechelt
 Setting traps? No. I'd rather drive around traps, like road works. #sprecher:botFrauWagner #stimmung:laechelt
@@ -764,7 +764,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererFrauWagner == "niederlage":
     {
-    - partienHerausfordererFrauWagner >= siegeHerausfordererFrauWagner + 2:
+    - partienHerausfordererFrauWagner >= siegeHerausfordererFrauWagner + remisHerausfordererFrauWagner + 2:
         Last stop, endgame, again. I know every metre of it. #sprecher:botFrauWagner #stimmung:lacht
     - else:
         Last stop: endgame. #sprecher:botFrauWagner #stimmung:lacht
@@ -862,7 +862,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererGuenter == "niederlage":
     {
-    - partienHerausfordererGuenter >= siegeHerausfordererGuenter + 2:
+    - partienHerausfordererGuenter >= siegeHerausfordererGuenter + remisHerausfordererGuenter + 2:
         Faster again! And I caught the tram too! #sprecher:botGuenter #stimmung:lacht
     - else:
         Faster than you! Ha! #sprecher:botGuenter #stimmung:lacht

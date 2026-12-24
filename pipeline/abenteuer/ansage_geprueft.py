@@ -44,7 +44,7 @@ GEPRUEFT: dict[tuple[str, str], str] = {
         "Grundsatz über Material, keine Zusage über das eigene Spiel"
     ),
     ("herausforderer-4.ink", "Am Brett genauso: ziehen, angreifen"): SCHWAECHE,
-    ("herausforderer-4.ink", "Willkommen im „Bim Bum“"): BEGRUESSUNG,
+    ("herausforderer-4.ink", "{amplatz:Willkommen im „Bim Bum“"): BEGRUESSUNG,
     ("herausforderer-4.ink", "Ich suche die schöne Kombination"): (
         "nennt die Schwäche gleich mit („spiele ich sie trotzdem“); Charakter „traeumer“"
     ),

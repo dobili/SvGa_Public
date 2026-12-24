@@ -1,3 +1,4 @@
+VAR endeHerausfordererElias = ""
 // Herausforderer, Gruppe 7: Bots der Schach-App als Figuren der Welt
 // (docs/spiel/33_Botbegegnungen.md; Wunsch des Autors, 1.12.2026; Welle 5, 2.12.2026).
 //
@@ -177,7 +178,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererHerrKuehn == "niederlage":
     {
-    - partienHerausfordererHerrKuehn >= siegeHerausfordererHerrKuehn + 2:
+    - partienHerausfordererHerrKuehn >= siegeHerausfordererHerrKuehn + remisHerausfordererHerrKuehn + 2:
         Worked out again. The plan holds. #sprecher:botHerrKuehn #stimmung:lacht
     - else:
         The plan worked out. Just as drawn. #sprecher:botHerrKuehn #stimmung:lacht
@@ -275,7 +276,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererFiona == "niederlage":
     {
-    - partienHerausfordererFiona >= siegeHerausfordererFiona + 2:
+    - partienHerausfordererFiona >= siegeHerausfordererFiona + remisHerausfordererFiona + 2:
         Elegant enough again. Thank you, I'll take a bow. #sprecher:botFiona #stimmung:lacht
     - else:
         Well? Elegant enough? #sprecher:botFiona #stimmung:lacht
@@ -373,7 +374,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererDefne == "niederlage":
     {
-    - partienHerausfordererDefne >= siegeHerausfordererDefne + 2:
+    - partienHerausfordererDefne >= siegeHerausfordererDefne + remisHerausfordererDefne + 2:
         Three moves deep again. And right again. #sprecher:botDefne #stimmung:lacht
     - else:
         Three moves deep. Like I said. #sprecher:botDefne #stimmung:lacht
@@ -472,10 +473,10 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererElias == "niederlage":
     {
-    - partienHerausfordererElias >= siegeHerausfordererElias + 2:
+    - partienHerausfordererElias >= siegeHerausfordererElias + remisHerausfordererElias + 2:
         Fanfare again! The band was listening! #sprecher:botElias #stimmung:lacht
     - else:
-        Fanfare! Checkmate! #sprecher:botElias #stimmung:lacht
+        {endeHerausfordererElias == "matt":Fanfare! Checkmate!|Fanfare! I win!} #sprecher:botElias #stimmung:lacht
     }
 - ausgangHerausfordererElias == "remis":
     {remisHerausfordererElias >= 2:Another draw. Two trumpets, no winner.|A draw. Two trumpets, no winner.} #sprecher:botElias #stimmung:laechelt
@@ -570,7 +571,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererJuna == "niederlage":
     {
-    - partienHerausfordererJuna >= siegeHerausfordererJuna + 2:
+    - partienHerausfordererJuna >= siegeHerausfordererJuna + remisHerausfordererJuna + 2:
         Page forty-one again. The book is right. #sprecher:botJuna #stimmung:lacht
     - else:
         Page forty-one. Exactly like that. #sprecher:botJuna #stimmung:lacht
@@ -668,7 +669,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererAmaya == "niederlage":
     {
-    - partienHerausfordererAmaya >= siegeHerausfordererAmaya + 2:
+    - partienHerausfordererAmaya >= siegeHerausfordererAmaya + remisHerausfordererAmaya + 2:
         On time again. The timetable holds. #sprecher:botAmaya #stimmung:lacht
     - else:
         Arrived on time. End of the line. #sprecher:botAmaya #stimmung:lacht
@@ -766,7 +767,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererFrauSommer == "niederlage":
     {
-    - partienHerausfordererFrauSommer >= siegeHerausfordererFrauSommer + 2:
+    - partienHerausfordererFrauSommer >= siegeHerausfordererFrauSommer + remisHerausfordererFrauSommer + 2:
         First again! The king is running well today. #sprecher:botFrauSommer #stimmung:lacht
     - else:
         First across the line! #sprecher:botFrauSommer #stimmung:lacht
@@ -864,7 +865,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererHerrLorenz == "niederlage":
     {
-    - partienHerausfordererHerrLorenz >= siegeHerausfordererHerrLorenz + 2:
+    - partienHerausfordererHerrLorenz >= siegeHerausfordererHerrLorenz + remisHerausfordererHerrLorenz + 2:
         Held again. The dyke is old, but good. #sprecher:botHerrLorenz #stimmung:lacht
     - else:
         Held. As always. #sprecher:botHerrLorenz #stimmung:lacht

@@ -175,7 +175,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererHerrKrause == "niederlage":
     {
-    - partienHerausfordererHerrKrause >= siegeHerausfordererHerrKrause + 2:
+    - partienHerausfordererHerrKrause >= siegeHerausfordererHerrKrause + remisHerausfordererHerrKrause + 2:
         The fence held again. Bernd should come and look. #sprecher:botHerrKrause #stimmung:lacht
     - else:
         Fence held. And I won in the end after all. #sprecher:botHerrKrause #stimmung:lacht
@@ -273,7 +273,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererLina == "niederlage":
     {
-    - partienHerausfordererLina >= siegeHerausfordererLina + 2:
+    - partienHerausfordererLina >= siegeHerausfordererLina + remisHerausfordererLina + 2:
         Another march through! The pawns know the way now. #sprecher:botLina #stimmung:lacht
     - else:
         Breakthrough! The pawns have arrived! #sprecher:botLina #stimmung:lacht
@@ -371,7 +371,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererPia == "niederlage":
     {
-    - partienHerausfordererPia >= siegeHerausfordererPia + 2:
+    - partienHerausfordererPia >= siegeHerausfordererPia + remisHerausfordererPia + 2:
         Boom again! She's really warmed up. #sprecher:botPia #stimmung:lacht
     - else:
         Boom! I told you, she's the best. #sprecher:botPia #stimmung:lacht
@@ -469,7 +469,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererYusuf == "niederlage":
     {
-    - partienHerausfordererYusuf >= siegeHerausfordererYusuf + 2:
+    - partienHerausfordererYusuf >= siegeHerausfordererYusuf + remisHerausfordererYusuf + 2:
         Zap again! This time I really calculated. #sprecher:botYusuf #stimmung:lacht
     - else:
         Bam! See, sometimes it does go bang. #sprecher:botYusuf #stimmung:lacht
@@ -567,7 +567,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererSvenja == "niederlage":
     {
-    - partienHerausfordererSvenja >= siegeHerausfordererSvenja + 2:
+    - partienHerausfordererSvenja >= siegeHerausfordererSvenja + remisHerausfordererSvenja + 2:
         It worked again! Two dreams in one day! #sprecher:botSvenja #stimmung:lacht
     - else:
         It worked! The great sacrifice! I can't believe it. #sprecher:botSvenja #stimmung:lacht
@@ -665,7 +665,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererPhilipp == "niederlage":
     {
-    - partienHerausfordererPhilipp >= siegeHerausfordererPhilipp + 2:
+    - partienHerausfordererPhilipp >= siegeHerausfordererPhilipp + remisHerausfordererPhilipp + 2:
         In the black again. I'm keeping accounts on you. #sprecher:botPhilipp #stimmung:lacht
     - else:
         Balance: one pawn up, one game won. Very tidy. #sprecher:botPhilipp #stimmung:lacht
@@ -765,10 +765,10 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererFrauAlbrecht == "niederlage":
     {
-    - partienHerausfordererFrauAlbrecht >= siegeHerausfordererFrauAlbrecht + 2:
+    - partienHerausfordererFrauAlbrecht >= siegeHerausfordererFrauAlbrecht + remisHerausfordererFrauAlbrecht + 2:
         Another pretty move that won. What a day. #sprecher:botFrauAlbrecht #stimmung:lacht
     - else:
-        Did you see my bishop move? Gorgeous, wasn't it? #sprecher:botFrauAlbrecht #stimmung:lacht
+        Did you see my prettiest move? Gorgeous, wasn't it? #sprecher:botFrauAlbrecht #stimmung:lacht
     }
 - ausgangHerausfordererFrauAlbrecht == "remis":
     {remisHerausfordererFrauAlbrecht >= 2:Another draw. A pretty equilibrium.|A draw. A pretty equilibrium.} #sprecher:botFrauAlbrecht #stimmung:laechelt
@@ -863,7 +863,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
     }
 - ausgangHerausfordererElla == "niederlage":
     {
-    - partienHerausfordererElla >= siegeHerausfordererElla + 2:
+    - partienHerausfordererElla >= siegeHerausfordererElla + remisHerausfordererElla + 2:
         Written down: lost again. But you lasted longer than the first time. #sprecher:botElla #stimmung:lacht
     - else:
         Written down: lost. Next time maybe. #sprecher:botElla #stimmung:lacht

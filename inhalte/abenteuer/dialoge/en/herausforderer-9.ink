@@ -191,7 +191,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererOmaIlse == "niederlage":
     {
-    - partienHerausfordererOmaIlse >= siegeHerausfordererOmaIlse + 2:
+    - partienHerausfordererOmaIlse >= siegeHerausfordererOmaIlse + remisHerausfordererOmaIlse + 2:
         The bishop again. Sixty years of searching, found twice in one day. #sprecher:botOmaIlse #stimmung:lacht
     - else:
         Did you see the bishop move? I searched sixty years for that one. #sprecher:botOmaIlse #stimmung:lacht
@@ -289,7 +289,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererTarik == "niederlage":
     {
-    - partienHerausfordererTarik >= siegeHerausfordererTarik + 2:
+    - partienHerausfordererTarik >= siegeHerausfordererTarik + remisHerausfordererTarik + 2:
         A clean shave again. Until nothing was left. #sprecher:botTarik #stimmung:lacht
     - else:
         King and rook. Shaved clean. #sprecher:botTarik #stimmung:lacht
@@ -387,7 +387,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererOle == "niederlage":
     {
-    - partienHerausfordererOle >= siegeHerausfordererOle + 2:
+    - partienHerausfordererOle >= siegeHerausfordererOle + remisHerausfordererOle + 2:
         {endeHerausfordererOle == "matt":Stroke, stroke, mate again! Every stroke counted.|Stroke, stroke, won again! Every stroke counted.} #sprecher:botOle #stimmung:lacht
     - else:
         {endeHerausfordererOle == "matt":Stroke, stroke, mate! Told you so.|Stroke, stroke, won! Told you so.} #sprecher:botOle #stimmung:lacht
@@ -481,11 +481,11 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - siegeHerausfordererHerrYilmaz == 2:
         Dreamed more beautifully than me again. Bravo. #sprecher:botHerrYilmaz #stimmung:ueberrascht
     - else:
-        Bravo. Someone else was dreaming there, and it was more beautiful. #sprecher:botHerrYilmaz #stimmung:ueberrascht
+        Bravo. This time you did the dreaming, and it was more beautiful. #sprecher:botHerrYilmaz #stimmung:ueberrascht
     }
 - ausgangHerausfordererHerrYilmaz == "niederlage":
     {
-    - partienHerausfordererHerrYilmaz >= siegeHerausfordererHerrYilmaz + 2:
+    - partienHerausfordererHerrYilmaz >= siegeHerausfordererHerrYilmaz + remisHerausfordererHerrYilmaz + 2:
         The second look again. It's worth it. #sprecher:botHerrYilmaz #stimmung:lacht
     - else:
         Did you see the knight? The second look pays off. #sprecher:botHerrYilmaz #stimmung:lacht
@@ -584,7 +584,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererMelek == "niederlage":
     {
-    - partienHerausfordererMelek >= siegeHerausfordererMelek + 2:
+    - partienHerausfordererMelek >= siegeHerausfordererMelek + remisHerausfordererMelek + 2:
         Full throttle again. The road was clear. #sprecher:botMelek #stimmung:lacht
     - else:
         {endeHerausfordererMelek == "matt":Open file, full throttle, mate.|Open file, full throttle, finish line.} #sprecher:botMelek #stimmung:lacht
@@ -682,7 +682,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererArjun == "niederlage":
     {
-    - partienHerausfordererArjun >= siegeHerausfordererArjun + 2:
+    - partienHerausfordererArjun >= siegeHerausfordererArjun + remisHerausfordererArjun + 2:
         Short, long, short again. Reception good. #sprecher:botArjun #stimmung:lacht
     - else:
         {endeHerausfordererArjun == "matt":Short, long, short: mate.|Short, long, short: win.} #sprecher:botArjun #stimmung:lacht
@@ -781,7 +781,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererNora == "niederlage":
     {
-    - partienHerausfordererNora >= siegeHerausfordererNora + 2:
+    - partienHerausfordererNora >= siegeHerausfordererNora + remisHerausfordererNora + 2:
         Held again. First safe, then attack. #sprecher:botNora #stimmung:lacht
     - else:
         Secure first, then attack. It held. #sprecher:botNora #stimmung:lacht
@@ -840,11 +840,11 @@ The ink plays tricks. Once more? I'll hold the page steadier. #sprecher:botNora 
 
 === nora_gaestebuch_ende ===
 ~ gaestebuchGesehen = true
-Nora compares your position with the page and nods. Knight beside knight, the way a blacksmith sets them up for practice. #sprecher:erzaehler #brett:gaestebuch
+Nora compares your position with the page and nods. Three knights, the way a blacksmith sets them up for practice. #sprecher:erzaehler #brett:gaestebuch
 Someone stayed here who practiced knight moves. With a blacksmith, I'd guess. #sprecher:botNora #stimmung:laechelt
 Nora carefully separates the page from the binding and hands it to you. #sprecher:erzaehler
 ~ gibFund("gaestebuchseite")
-For Mr. Pruitt. I'll take it over to him right away, he'll put it next to the parish register. I'll keep clearing out. #sprecher:botNora #stimmung:laechelt
+That's for you. I'll take the book over to Mr. Pruitt right away, he'll put it next to the parish register. #sprecher:botNora #stimmung:laechelt
 {gefundenUmschlag:“A. W., New Orleans.” And the envelope from Ironwood: “Mr. A. Whitlock, Esq.”|“A. W., New Orleans, with board.” A name, a place, a time.} That's enough for a sign. #sprecher:erzaehler
 Now to the stone: down Main Street, all the way at the back of the cemetery. Mr. Pruitt will follow with the hammer. #sprecher:erzaehler
 -> END
@@ -931,7 +931,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererBastian == "niederlage":
     {
-    - partienHerausfordererBastian >= siegeHerausfordererBastian + 2:
+    - partienHerausfordererBastian >= siegeHerausfordererBastian + remisHerausfordererBastian + 2:
         In the catalogue again. Drawer twelve. #sprecher:botBastian #stimmung:lacht
     - else:
         Sideline twelve. It was in the catalog. #sprecher:botBastian #stimmung:lacht

@@ -143,7 +143,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererKiki == "niederlage":
     {
-    - partienHerausfordererKiki >= siegeHerausfordererKiki + 2:
+    - partienHerausfordererKiki >= siegeHerausfordererKiki + remisHerausfordererKiki + 2:
         Jackpot again! I don't believe it! #sprecher:botKiki #stimmung:lacht
     - else:
         Grand prize! I won! #sprecher:botKiki #stimmung:lacht
@@ -241,7 +241,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererOnkelOtto == "niederlage":
     {
-    - partienHerausfordererOnkelOtto >= siegeHerausfordererOnkelOtto + 2:
+    - partienHerausfordererOnkelOtto >= siegeHerausfordererOnkelOtto + remisHerausfordererOnkelOtto + 2:
         Bagged everything again! Everything's spinning today! #sprecher:botOnkelOtto #stimmung:lacht
     - else:
         Bagged everything that was lying around. Just like at the stand! #sprecher:botOnkelOtto #stimmung:lacht
@@ -339,7 +339,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererTanteHilde == "niederlage":
     {
-    - partienHerausfordererTanteHilde >= siegeHerausfordererTanteHilde + 2:
+    - partienHerausfordererTanteHilde >= siegeHerausfordererTanteHilde + remisHerausfordererTanteHilde + 2:
         Won again! And I still don't know how. #sprecher:botTanteHilde #stimmung:lacht
     - else:
         I won! And I don't even know how. #sprecher:botTanteHilde #stimmung:lacht
@@ -437,7 +437,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererBodo == "niederlage":
     {
-    - partienHerausfordererBodo >= siegeHerausfordererBodo + 2:
+    - partienHerausfordererBodo >= siegeHerausfordererBodo + remisHerausfordererBodo + 2:
         {endeHerausfordererBodo == "matt":Full throttle and mate again! Vroom!|Full throttle and won again! Vroom!} #sprecher:botBodo #stimmung:lacht
     - else:
         {endeHerausfordererBodo == "matt":Full throttle and mate! That's how it's done!|Full throttle and a win! That's how it's done!} #sprecher:botBodo #stimmung:lacht

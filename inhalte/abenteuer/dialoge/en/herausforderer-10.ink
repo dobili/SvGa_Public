@@ -171,7 +171,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererMats == "niederlage":
     {
-    - partienHerausfordererMats >= siegeHerausfordererMats + 2:
+    - partienHerausfordererMats >= siegeHerausfordererMats + remisHerausfordererMats + 2:
         Everything covered again. The night stayed quiet. #sprecher:botMats #stimmung:lacht
     - else:
         Everything protected, nothing lost. That's how I like it. #sprecher:botMats #stimmung:lacht
@@ -271,7 +271,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererOpaWalter == "niederlage":
     {
-    - partienHerausfordererOpaWalter >= siegeHerausfordererOpaWalter + 2:
+    - partienHerausfordererOpaWalter >= siegeHerausfordererOpaWalter + remisHerausfordererOpaWalter + 2:
         Zap, again! I'm writing that to Ilse today. #sprecher:botOpaWalter #stimmung:lacht
     - else:
         Bam, done! Barely breathed out, eh? #sprecher:botOpaWalter #stimmung:lacht
@@ -369,7 +369,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererFmDuarte == "niederlage":
     {
-    - partienHerausfordererFmDuarte >= siegeHerausfordererFmDuarte + 2:
+    - partienHerausfordererFmDuarte >= siegeHerausfordererFmDuarte + remisHerausfordererFmDuarte + 2:
         First at the king again. But it was close. #sprecher:botFmDuarte #stimmung:lacht
     - else:
         {endeHerausfordererFmDuarte == "matt":Alarm, attack, mate. Picture perfect.|Alarm, attack, win. Picture perfect.} #sprecher:botFmDuarte #stimmung:lacht
@@ -467,7 +467,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererGmIvanova == "niederlage":
     {
-    - partienHerausfordererGmIvanova >= siegeHerausfordererGmIvanova + 2:
+    - partienHerausfordererGmIvanova >= siegeHerausfordererGmIvanova + remisHerausfordererGmIvanova + 2:
         The endgame again. Learn it, then we'll see. #sprecher:botGmIvanova #stimmung:lacht
     - else:
         Rook and pawn against rook. Just like in my books. #sprecher:botGmIvanova #stimmung:lacht
@@ -565,7 +565,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererImKraft == "niederlage":
     {
-    - partienHerausfordererImKraft >= siegeHerausfordererImKraft + 2:
+    - partienHerausfordererImKraft >= siegeHerausfordererImKraft + remisHerausfordererImKraft + 2:
         Delivered again. The post always arrives. #sprecher:botImKraft #stimmung:lacht
     - else:
         Received, checked, delivered. #sprecher:botImKraft #stimmung:lacht
@@ -663,7 +663,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererFrauHoffmann == "niederlage":
     {
-    - partienHerausfordererFrauHoffmann >= siegeHerausfordererFrauHoffmann + 2:
+    - partienHerausfordererFrauHoffmann >= siegeHerausfordererFrauHoffmann + remisHerausfordererFrauHoffmann + 2:
         Cashed in again. The coffee costs double this time. #sprecher:botFrauHoffmann #stimmung:lacht
     - else:
         And cashed in! Another coffee with that? #sprecher:botFrauHoffmann #stimmung:lacht
@@ -762,7 +762,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererGmBerglund == "niederlage":
     {
-    - partienHerausfordererGmBerglund >= siegeHerausfordererGmBerglund + 2:
+    - partienHerausfordererGmBerglund >= siegeHerausfordererGmBerglund + remisHerausfordererGmBerglund + 2:
         Good up to move thirty again. Next time, further. #sprecher:botGmBerglund #stimmung:lacht
     - else:
         Well played up to move thirty. Then not anymore. #sprecher:botGmBerglund #stimmung:lacht
@@ -860,7 +860,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererWimOkafor == "niederlage":
     {
-    - partienHerausfordererWimOkafor >= siegeHerausfordererWimOkafor + 2:
+    - partienHerausfordererWimOkafor >= siegeHerausfordererWimOkafor + remisHerausfordererWimOkafor + 2:
         Secured again, seized again. By the book. #sprecher:botWimOkafor #stimmung:lacht
     - else:
         Everything secured, then strike. By the book. #sprecher:botWimOkafor #stimmung:lacht

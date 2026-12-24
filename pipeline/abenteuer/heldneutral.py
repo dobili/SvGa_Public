@@ -7,7 +7,8 @@ Tagebuch in der Ich-Form). Dieses Werkzeug findet Stellen, die das verletzen:
 
 1. ein Pronomen mit Geschlecht (er, sie, ihn, ihm, sein…, ihr…) im selben Satz nach {held};
 2. eine Anrede oder Bezeichnung mit Geschlecht: „mein Junge“, „meine Tochter“, „junger Mann“,
-   „Kleiner,“, „der Neue“, „Heldin“ und ähnliche, als Anrede am Satzanfang oder nach einem Komma.
+   „Kleiner,“, „der Neue“, „Heldin“ und ähnliche, als Anrede am Satzanfang oder nach einem Komma;
+   seit dem Lektorat vom 24.12.2026 auch „der Stärkere“, „Verlierer“, „Prüfer“, „Bruder“.
 
 Geprüft werden die gesprochenen Zeilen aller Ink-Dateien (ohne Kommentare und Tags) und die
 Spieltexte (inhalte/abenteuer/texte/de.json). Ausnahmen stehen mit Grund in GEPRUEFT (Datei und
@@ -29,19 +30,30 @@ PRONOMEN_NACH_HELD = re.compile(r"\{held\}[^.!?„“\"]*?\b(er|sie|ihn|ihm|sein
 ANREDE = re.compile(
     r"(?:^|[„\"“.!?,:–]\s*)((?:mein|meine|lieber|liebe|kleiner|kleine)\s+)?"
     r"(Junge|Mädchen|Sohn|Tochter|Kleiner|Kleine|Großer|Kumpel|Bursche|Mädel|Jungchen|Held|Heldin"
-    r"|junger Mann|junge Dame|Süßer|Süße)\s*[,!?.…]"
+    r"|junger Mann|junge Dame|Süßer|Süße|Bruder|Bro)\s*[,!?.…]"
 )
-BEZEICHNUNG = re.compile(r"\b(der Neue|die Neue|den Neuen|dem Neuen|unser Held|unsere Heldin|Heldin)\b")
+BEZEICHNUNG = re.compile(
+    r"\b(der Neue|die Neue|den Neuen|dem Neuen|unser Held|unsere Heldin|Heldin"
+    r"|der (?:Stärkere|Schwächere)|(?:ein|als) Verlierer"
+    r"|(?:der|den|dem|du) Prüfer|du Sieger|als Sieger)\b"
+)
 
 # Sprecher, die alle Menschen so anreden (Story-Bibel: Big Joe „nennt alle Kumpel“, Mr. Kerrigan
 # wie er). „Kumpel“ ist umgangssprachlich für jedes Geschlecht gebräuchlich („sie ist ein Kumpel“).
 SPRECHER_ANREDE = {("bigJoe", "Kumpel"), ("kerrigan", "Kumpel")}
+
+BULLIES_OFFEN = (
+    "Dante sagt „Bruder“ zu {held}: Lektorat 24.12.2026, Paket 2, LR38; die Datei stellt S3 um (Erzählung "
+    "und Rede getrennt), danach entfällt der Eintrag"
+)
 
 # (Datei, Anfang des Textes): Grund, warum die Stelle nicht den Helden meint oder neutral bleibt.
 GEPRUEFT: dict[tuple[str, str], str] = {
     ("maple-falls-dachboden.ink", "Auf Mrs. Calloways Veranda verliert sie"): (
         "Epilog: „den Neuen“ sind neue Schüler von Carla (Mehrzahl), nicht der Held"
     ),
+    ("bullies.ink", "else: {~Premoves, Bruder."): BULLIES_OFFEN,
+    ("bullies.ink", "Dante lacht, ohne vom Handy aufzusehen."): BULLIES_OFFEN,
 }
 
 

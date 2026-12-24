@@ -98,12 +98,12 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 {ausgangDesertSpringsTomasPartie:
 - "sieg":
     Tomás leans back and whistles softly. #sprecher:erzaehler
-    I didn't see the sacrifice coming. Now Dot, she's at the back of the garage. #sprecher:tomas #stimmung:ueberrascht
+    I didn't see that coming. Now Dot, she's at the back of the garage. #sprecher:tomas #stimmung:ueberrascht
     -> END
 - "remis":
     A draw. My defence holds, so does your attack. #sprecher:tomas #stimmung:laechelt
 - else:
-    You sacrificed, but you didn't calculate it through. Mira always tells me that too. #sprecher:tomas #stimmung:laechelt
+    If you sacrifice, you have to calculate it through. Mira always tells me that too. #sprecher:tomas #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("desertSprings.tomasPartie")
@@ -156,12 +156,12 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 {ausgangSummitCityHaraldsenPartie:
 - "sieg":
     Haraldsen laughs out loud and knocks on the table. #sprecher:erzaehler
-    The rook belongs behind the passed pawn, and you put it there. Ward is waiting by the fire. #sprecher:haraldsen #stimmung:lacht
+    Well played. And remember: the rook belongs behind the passed pawn. Ward is waiting by the fire. #sprecher:haraldsen #stimmung:lacht
     -> END
 - "remis":
     A draw. Rook endgames are always drawn, they say up here. Almost always. #sprecher:haraldsen #stimmung:laechelt
 - else:
-    Your rook stood in front of the pawn instead of behind it. Again? #sprecher:haraldsen #stimmung:laechelt
+    Mine this time. The rook belongs behind the passed pawn, not in front of it. Again? #sprecher:haraldsen #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("summitCity.haraldsenPartie")

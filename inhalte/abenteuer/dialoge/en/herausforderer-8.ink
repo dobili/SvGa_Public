@@ -177,7 +177,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererGmNovak == "niederlage":
     {
-    - partienHerausfordererGmNovak >= siegeHerausfordererGmNovak + 2:
+    - partienHerausfordererGmNovak >= siegeHerausfordererGmNovak + remisHerausfordererGmNovak + 2:
         Every piece on its square again. Disturb the plan earlier. #sprecher:botGmNovak #stimmung:lacht
     - else:
         Every piece on its square. That's how it's done. #sprecher:botGmNovak #stimmung:lacht
@@ -275,7 +275,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererTrainerMaier == "niederlage":
     {
-    - partienHerausfordererTrainerMaier >= siegeHerausfordererTrainerMaier + 2:
+    - partienHerausfordererTrainerMaier >= siegeHerausfordererTrainerMaier + remisHerausfordererTrainerMaier + 2:
         Combination again! Remember where you should have defended. #sprecher:botTrainerMaier #stimmung:lacht
     - else:
         Combination! Did you see it? I'll show you where you should have defended. #sprecher:botTrainerMaier #stimmung:lacht
@@ -320,7 +320,7 @@ I've read a new variation. Another game? #sprecher:botGmOkoro #stimmung:laechelt
 - einschaetzungGrob == "leichter":
     He knows the books by heart, but not your moves. Play something unusual, and he will leaf through them in vain. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
-    A man of the library, like the gentlemen at my club in London. Leave the known paths early. #sprecher:ambrose #stimmung:nachdenklich
+    A man of the library, like the quiet gentlemen at the coffeehouse in London. Leave the known paths early. #sprecher:ambrose #stimmung:nachdenklich
 - else:
     He has more pages in his head than a stagecoach full of letters. Today every road leads through his pages. #sprecher:ambrose #stimmung:nachdenklich
 }
@@ -373,7 +373,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererGmOkoro == "niederlage":
     {
-    - partienHerausfordererGmOkoro >= siegeHerausfordererGmOkoro + 2:
+    - partienHerausfordererGmOkoro >= siegeHerausfordererGmOkoro + remisHerausfordererGmOkoro + 2:
         Variation seventeen again. The books are rarely wrong. #sprecher:botGmOkoro #stimmung:lacht
     - else:
         Variation seventeen, subsection three. As predicted. #sprecher:botGmOkoro #stimmung:lacht
@@ -471,7 +471,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererImLindgren == "niederlage":
     {
-    - partienHerausfordererImLindgren >= siegeHerausfordererImLindgren + 2:
+    - partienHerausfordererImLindgren >= siegeHerausfordererImLindgren + remisHerausfordererImLindgren + 2:
         Ripe again. I only had to wait. #sprecher:botImLindgren #stimmung:lacht
     - else:
         The position was ripe. I only had to wait. #sprecher:botImLindgren #stimmung:lacht
@@ -561,7 +561,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 - ausgangHerausfordererImBecker == "sieg":
     {
     - siegeHerausfordererImBecker >= 3:
-        Frau Lindgren will be pleased. At last I lose too. #sprecher:botImBecker #stimmung:laechelt
+        Ms. Lindgren will be pleased. I keep losing to you. #sprecher:botImBecker #stimmung:laechelt
     - siegeHerausfordererImBecker == 2:
         Precise again. You should be operating. #sprecher:botImBecker #stimmung:ueberrascht
     - else:
@@ -569,7 +569,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererImBecker == "niederlage":
     {
-    - partienHerausfordererImBecker >= siegeHerausfordererImBecker + 2:
+    - partienHerausfordererImBecker >= siegeHerausfordererImBecker + remisHerausfordererImBecker + 2:
         That one mistake again. I like to wait. #sprecher:botImBecker #stimmung:lacht
     - else:
         There was the one mistake. I only waited. #sprecher:botImBecker #stimmung:lacht
@@ -667,7 +667,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererFrauProfReich == "niederlage":
     {
-    - partienHerausfordererFrauProfReich >= siegeHerausfordererFrauProfReich + 2:
+    - partienHerausfordererFrauProfReich >= siegeHerausfordererFrauProfReich + remisHerausfordererFrauProfReich + 2:
         Predictable again. The orbit holds. #sprecher:botFrauProfReich #stimmung:lacht
     - else:
         King and pawn against king. Calculable. #sprecher:botFrauProfReich #stimmung:lacht
@@ -765,7 +765,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererDoktorFalk == "niederlage":
     {
-    - partienHerausfordererDoktorFalk >= siegeHerausfordererDoktorFalk + 2:
+    - partienHerausfordererDoktorFalk >= siegeHerausfordererDoktorFalk + remisHerausfordererDoktorFalk + 2:
         At the top again. And my king didn't notice again. #sprecher:botDoktorFalk #stimmung:lacht
     - else:
         Summit reached. My king didn't even notice. #sprecher:botDoktorFalk #stimmung:lacht
@@ -864,7 +864,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererWgmTanaka == "niederlage":
     {
-    - partienHerausfordererWgmTanaka >= siegeHerausfordererWgmTanaka + 2:
+    - partienHerausfordererWgmTanaka >= siegeHerausfordererWgmTanaka + remisHerausfordererWgmTanaka + 2:
         Held again. The grip and the sacrifice. #sprecher:botWgmTanaka #stimmung:lacht
     - else:
         It held! The sacrifice and the grip. #sprecher:botWgmTanaka #stimmung:lacht

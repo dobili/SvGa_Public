@@ -176,7 +176,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererTom == "niederlage":
     {
-    - partienHerausfordererTom >= siegeHerausfordererTom + 2:
+    - partienHerausfordererTom >= siegeHerausfordererTom + remisHerausfordererTom + 2:
         It worked again! All the pieces at once, just like I planned! #sprecher:botTom #stimmung:lacht
     - else:
         {endeHerausfordererTom == "matt":Mate! Did you see that? It worked!|I won! Did you see that? It worked!} #sprecher:botTom #stimmung:lacht
@@ -274,7 +274,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererMarie == "niederlage":
     {
-    - partienHerausfordererMarie >= siegeHerausfordererMarie + 2:
+    - partienHerausfordererMarie >= siegeHerausfordererMarie + remisHerausfordererMarie + 2:
         Won again, and everything still tidy. Grandpa Heinz would be proud. #sprecher:botMarie #stimmung:lacht
     - else:
         I won! And everything is still neat. #sprecher:botMarie #stimmung:lacht
@@ -365,7 +365,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 - ausgangHerausfordererOmaErna == "sieg":
     {
     - siegeHerausfordererOmaErna >= 3:
-        You're worse than the sailor, dear. He always won too. #sprecher:botOmaErna #stimmung:laechelt
+        You're worse than the sailor, dear. At least he always lost. #sprecher:botOmaErna #stimmung:laechelt
     - siegeHerausfordererOmaErna == 2:
         My rook's gone again! The sailor would have laughed. #sprecher:botOmaErna #stimmung:ueberrascht
     - else:
@@ -373,7 +373,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererOmaErna == "niederlage":
     {
-    - partienHerausfordererOmaErna >= siegeHerausfordererOmaErna + 2:
+    - partienHerausfordererOmaErna >= siegeHerausfordererOmaErna + remisHerausfordererOmaErna + 2:
         Another fork! The ducks aren't coming back at all. #sprecher:botOmaErna #stimmung:lacht
     - else:
         Fork! Did you hear me cheer? The ducks flew off. #sprecher:botOmaErna #stimmung:lacht
@@ -471,7 +471,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererLuis == "niederlage":
     {
-    - partienHerausfordererLuis >= siegeHerausfordererLuis + 2:
+    - partienHerausfordererLuis >= siegeHerausfordererLuis + remisHerausfordererLuis + 2:
         Won again? Maybe covering everything works after all. #sprecher:botLuis #stimmung:lacht
     - else:
         I won? I hardly did anything. #sprecher:botLuis #stimmung:lacht
@@ -569,7 +569,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererClara == "niederlage":
     {
-    - partienHerausfordererClara >= siegeHerausfordererClara + 2:
+    - partienHerausfordererClara >= siegeHerausfordererClara + remisHerausfordererClara + 2:
         Another lovely journey! My queen knows every square on your side now. #sprecher:botClara #stimmung:lacht
     - else:
         I won! My queen made it all the way to your back rank. That was the best trip ever. #sprecher:botClara #stimmung:lacht
@@ -667,7 +667,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererOnkelBernd == "niederlage":
     {
-    - partienHerausfordererOnkelBernd >= siegeHerausfordererOnkelBernd + 2:
+    - partienHerausfordererOnkelBernd >= siegeHerausfordererOnkelBernd + remisHerausfordererOnkelBernd + 2:
         Won again. With patience, like with the pumpkins. #sprecher:botOnkelBernd #stimmung:lacht
     - else:
         I won. You see, the endgame is like pumpkins: you just have to be able to wait. #sprecher:botOnkelBernd #stimmung:lacht
@@ -765,7 +765,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererFrauSchulz == "niederlage":
     {
-    - partienHerausfordererFrauSchulz >= siegeHerausfordererFrauSchulz + 2:
+    - partienHerausfordererFrauSchulz >= siegeHerausfordererFrauSchulz + remisHerausfordererFrauSchulz + 2:
         Won again, and the laundry still isn't done! #sprecher:botFrauSchulz #stimmung:lacht
     - else:
         I won! And I've still got four minutes of break. #sprecher:botFrauSchulz #stimmung:lacht
@@ -863,7 +863,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererLotte == "niederlage":
     {
-    - partienHerausfordererLotte >= siegeHerausfordererLotte + 2:
+    - partienHerausfordererLotte >= siegeHerausfordererLotte + remisHerausfordererLotte + 2:
         More for the tin! I'll need a second one soon. #sprecher:botLotte #stimmung:lacht
     - else:
         I won! Your pieces all go in the tin. Just for looking at, I promise. #sprecher:botLotte #stimmung:lacht

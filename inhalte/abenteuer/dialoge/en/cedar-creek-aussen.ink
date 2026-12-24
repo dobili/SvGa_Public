@@ -175,7 +175,7 @@ Among the books lie an old chess clock, a well-thumbed chess book and a small wo
 // „steg“); der Hinweis muss dann allein verständlich sein: wohin und warum erst dorthin. Er kommt
 // wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
-Ambrose stops at the railing and looks at the water. He says nothing. #sprecher:erzaehler #pause:2
+Ambrose stops and looks across at the dock. He says nothing. #sprecher:erzaehler #geist:ambrose #pause:2
 Down in the library archive, the box with the years 1850 to 1859 is still waiting. That first, you think. Then the dock. #sprecher:erzaehler
 -> END
 
@@ -184,7 +184,7 @@ Down in the library archive, the box with the years 1850 to 1859 is still waitin
 // ist ein Gedanke: Ambrose hört ihn, Juno nicht. Wer den Steg selbst ansieht (Aktionsknopf), will
 // hin: ohne Frage gleich ende_akt1.
 === steg_abend ===
-Ambrose stops at the railing and looks at the water, as if he were waiting for something. #sprecher:erzaehler
+Ambrose stops and looks across at the dock, as if something were waiting there. #sprecher:erzaehler #geist:ambrose
 * [Go out on the dock with him]
     -> ende_akt1
 * [In a moment. Something else first. #gedanke]

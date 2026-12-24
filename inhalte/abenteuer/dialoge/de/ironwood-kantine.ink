@@ -604,7 +604,7 @@ Wer gegen Hank eine Partie durchhält, hält auch meine aus. Er steht zwischen d
 // Pflichtpartie gegen Hank (Auftrag des Autors, 14.12.2026), nach beiden Aufgabenreihen.
 === hank_partie ===
 {ausgangIronwoodHankPartie == "niederlage": -> hank_partie_wieder}
-Hank zieht einen Stuhl heran und setzt sich, ohne etwas zu sagen. #sprecher:erzaehler #schwenk:hank
+Hank zeigt auf einen freien Stuhl, ohne etwas zu sagen. #sprecher:erzaehler #schwenk:hank
 Aufgaben sind eine Schicht. Eine Partie ist die ganze Woche. #sprecher:hank #stimmung:neutral
 Spielst du? #sprecher:hank #stimmung:neutral
 * [„Ich spiele.“]

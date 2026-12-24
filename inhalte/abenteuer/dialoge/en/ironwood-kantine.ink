@@ -597,7 +597,7 @@ If you can last a game against Hank, you can last mine. He's standing between th
 // Pflichtpartie gegen Hank (Auftrag des Autors, 14.12.2026), nach beiden Aufgabenreihen.
 === hank_partie ===
 {ausgangIronwoodHankPartie == "niederlage": -> hank_partie_wieder}
-Hank pulls up a chair and sits down without a word. #sprecher:erzaehler #schwenk:hank
+Hank points at an empty chair without a word. #sprecher:erzaehler #schwenk:hank
 Puzzles are one shift. A game is the whole week. #sprecher:hank #stimmung:neutral
 You playing? #sprecher:hank #stimmung:neutral
 * [“I'm playing.”]

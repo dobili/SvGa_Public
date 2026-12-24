@@ -164,7 +164,7 @@ Sie hat die Aufgaben selbst aufgeschrieben. #sprecher:coachDelgado #stimmung:lae
 {gespieltSamRevanche() and ausgangMapleFallsClubkampf == "" and not pauseVorClubkampfGesehen: -> pause_vor_clubkampf}
 // Szene 11 nach dem Roman, Kapitel 8, und der Dialogprüfung (VM57 bis VM60). Stimmung:
 // Herzklopfen, das erste echte. Klang: Clubkampf-Thema mit Schlagwerk; die Pfeife liegt auf dem Pult.
-Heute ist ein Tisch für den Clubkampf freigeräumt. Die anderen drängen sich drumherum. #sprecher:erzaehler #musik:mapleFalls.clubkampf
+Heute ist ein Tisch für den Clubkampf freigeräumt. Im Raum wird es still. #sprecher:erzaehler #musik:mapleFalls.clubkampf
 Die Pfeife liegt auf dem Pult. #sprecher:erzaehler
 Die Aufgaben sind erledigt, und an Sams Brett hast du bestanden. Dann ist es so weit: du gegen mich, um die Clubnadel. #sprecher:coachDelgado #stimmung:nachdenklich
 Eine Partie. Ich spiele, wie ich spiele, ich schenke dir nichts. #sprecher:coachDelgado #stimmung:nachdenklich
@@ -537,11 +537,11 @@ Noch eine? Gern. Ich bin warm. #sprecher:sam #stimmung:laechelt
 - "sieg":
     Okay. Okay. Das zählt. #sprecher:sam #stimmung:ueberrascht
     Juno malt einen Stern ins Heft, groß. #sprecher:erzaehler #gehe:junoClub>held
-    Geh zum Coach, bevor ich's mir anders überlege. Sie steht am Pult. #sprecher:sam #stimmung:laechelt
+    Geh zum Coach, bevor ich's mir anders überlege. Sie wartet schon. #sprecher:sam #stimmung:laechelt
     -> END
 - "remis":
     Remis. Gegen mich. #sprecher:sam #stimmung:nachdenklich
-    Zählt. Sag's nur keinem. Der Coach steht am Pult, geh hin. #sprecher:sam #stimmung:laechelt
+    Zählt. Sag's nur keinem. Der Coach wartet schon, geh hin. #sprecher:sam #stimmung:laechelt
     -> END
 - "niederlage":
     Sam lehnt sich zurück und verschränkt die Arme hinter dem Kopf. #sprecher:erzaehler #schwenk:sam

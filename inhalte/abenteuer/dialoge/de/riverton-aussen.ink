@@ -305,7 +305,7 @@ Auf der Wiese stehen Tische mit Bildschirmen, {wetter == "schnee":im Schneetreib
 Auf den anderen laufen Partien. {tamsinEliErzaehlt:Fast niemand|Niemand} sitzt davor. #sprecher:erzaehler
 Die Figuren ziehen von selbst, wie Wasser einen Hang hinunter. #sprecher:erzaehler
 * [„Ambrose?“]
-    Er dreht sich nicht um. #sprecher:erzaehler
+    Er dreht sich nicht um. #sprecher:erzaehler #geist:ambrose
 * [Hinsehen]
 - Sie hat nicht gezögert. Kein einziges Mal. #sprecher:ambrose #stimmung:fern
 Achtundzwanzig Züge. Und in keinem … #sprecher:ambrose #stimmung:fern #pause:2
@@ -316,7 +316,10 @@ Er sagt es laut, mit seiner alten Stimme. Aber er sieht weiter hin. #sprecher:er
 -> END
 
 === bildschirmtische_wieder ===
-Auf allen Bildschirmen laufen Partien, Zug um Zug, ohne Pause. {not abschiedGesehen:Ambrose sieht hin. Lange.} #sprecher:erzaehler #musik:konzern.flaeche
+Auf allen Bildschirmen laufen Partien, Zug um Zug, ohne Pause. #sprecher:erzaehler #musik:konzern.flaeche
+{not abschiedGesehen:
+    Ambrose sieht hin. Lange. #sprecher:erzaehler #geist:ambrose
+}
 -> END
 
 // ---------------------------------------------------------------- Eli (kleine Geschichte)

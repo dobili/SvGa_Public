@@ -163,7 +163,7 @@ She wrote the puzzles down herself. #sprecher:coachDelgado #stimmung:laechelt
 {gespieltSamRevanche() and ausgangMapleFallsClubkampf == "" and not pauseVorClubkampfGesehen: -> pause_vor_clubkampf}
 // Szene 11 nach dem Roman, Kapitel 8, und der Dialogprüfung (VM57 bis VM60). Stimmung:
 // Herzklopfen, das erste echte. Klang: Clubkampf-Thema mit Schlagwerk; die Pfeife liegt auf dem Pult.
-Today one desk is cleared for the match. The others crowd around. #sprecher:erzaehler #musik:mapleFalls.clubkampf
+Today one desk is cleared for the match. The room goes quiet. #sprecher:erzaehler #musik:mapleFalls.clubkampf
 The whistle lies on the teacher's desk. #sprecher:erzaehler
 The puzzles are done, and you held your own at Sam's board. Then it's time: you against me, for the club pin. #sprecher:coachDelgado #stimmung:nachdenklich
 One game. I play the way I play; I won't give you anything. #sprecher:coachDelgado #stimmung:nachdenklich
@@ -536,11 +536,11 @@ Another one? Sure. I'm warmed up. #sprecher:sam #stimmung:laechelt
 - "sieg":
     Okay. Okay. That counts. #sprecher:sam #stimmung:ueberrascht
     Juno draws a star in her notebook, a big one. #sprecher:erzaehler #gehe:junoClub>held
-    Go to the coach before I change my mind. She's at the desk. #sprecher:sam #stimmung:laechelt
+    Go to the coach before I change my mind. She's waiting. #sprecher:sam #stimmung:laechelt
     -> END
 - "remis":
     A draw. Against me. #sprecher:sam #stimmung:nachdenklich
-    That counts. Just don't tell anyone. The coach is at the desk, go on. #sprecher:sam #stimmung:laechelt
+    That counts. Just don't tell anyone. The coach is waiting, go on. #sprecher:sam #stimmung:laechelt
     -> END
 - "niederlage":
     Sam leans back and folds his arms behind his head. #sprecher:erzaehler #schwenk:sam

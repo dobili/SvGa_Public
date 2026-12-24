@@ -305,7 +305,7 @@ Tables with screens stand on the lawn, {wetter == "schnee":in the driving snow|i
 Games are running on the others. {tamsinEliErzaehlt:Hardly anybody|Nobody} is sitting in front of them. #sprecher:erzaehler
 The pieces move by themselves, like water running down a slope. #sprecher:erzaehler
 * [“Ambrose?”]
-    He doesn't turn around. #sprecher:erzaehler
+    He doesn't turn around. #sprecher:erzaehler #geist:ambrose
 * [Look]
 - It didn't hesitate. Not once. #sprecher:ambrose #stimmung:fern
 Twenty-eight moves. And in not one … #sprecher:ambrose #stimmung:fern #pause:2
@@ -316,7 +316,10 @@ He says it loudly, in his old voice. But he keeps watching. #sprecher:erzaehler
 -> END
 
 === bildschirmtische_wieder ===
-Games run on every screen, move after move, without a pause. {not abschiedGesehen:Ambrose watches. For a long time.} #sprecher:erzaehler #musik:konzern.flaeche
+Games run on every screen, move after move, without a pause. #sprecher:erzaehler #musik:konzern.flaeche
+{not abschiedGesehen:
+    Ambrose watches. For a long time. #sprecher:erzaehler #geist:ambrose
+}
 -> END
 
 // ---------------------------------------------------------------- Eli (kleine Geschichte)

@@ -5,13 +5,13 @@ hatte im Text zwei Zöpfe und im Bild einen. Die Sätze waren älter als die Bil
 verglich beides.
 
 Vorgehen: Jeder Satz einer Erzählzeile in Ink (de und en, seit 24.12.2026), der ein Wort für Kleidung,
-Haare, Kopfbedeckung oder ein getragenes Ding nennt (MERKMALE), gehört zu einer Person: zu der,
-deren Name im Satz steht, sonst zu der, deren Dialog der Knoten ist (orte.json). Das Merkmal muss bei
-dieser Person in ``inhalte/abenteuer/aussehen.json`` stehen, unter ``passt`` (das Bild zeigt es) oder ``traegt`` (ein Ding,
-das im Bild fehlen darf, etwa Junos Rucksack). Dort trägt nur ein, wer Porträt UND Spielfigur angesehen
-hat; ``beschreibung`` sagt, was sie zeigen, und dient als Vorlage für neue Texte. Sachen des Helden („dein
-Rucksack“) und wörtliche Rede zählen nicht. Dazu kommen alle Texte aus texte/de.json und
-texte/en.json: Person ist, wessen Name im Satz oder im Schlüssel steht („moment.lin.vorsichtig“ → Dr. Lin).
+Haare, Kopfbedeckung oder ein getragenes Ding nennt (MERKMALE), gehört zu einer Person: zu der, deren Name
+im Satz steht, sonst zu der, deren Dialog der Knoten ist (orte.json). Das Merkmal muss bei dieser Person in
+``inhalte/abenteuer/aussehen.json`` stehen, unter ``passt`` (das Bild zeigt es) oder ``traegt`` (ein Ding,
+das im Bild fehlen darf, etwa Junos Rucksack). Dort trägt nur ein, wer Porträt UND Spielfigur angesehen hat;
+``beschreibung`` sagt, was sie zeigen, und dient als Vorlage für neue Texte. Sachen des Helden („dein
+Rucksack“) und wörtliche Rede zählen nicht. Dazu kommen alle Texte aus texte/de.json und texte/en.json:
+Person ist, wessen Name im Satz oder im Schlüssel steht („moment.lin.vorsichtig“ → Dr. Lin).
 Grenzen: Farben, Alter und Zeilen über Personen ohne Namen in fremden Dialogen sieht das Werkzeug nicht.
 
 Jeder Fund ist behoben, steht mit Grund in ``GEPRUEFT`` (ein anderes Ding ist gemeint) oder in ``OFFEN``

@@ -15,10 +15,14 @@ Die 5 (Fund der Prüfrunde, 24.12.2026): Sie war eine gespiegelte 2 mit fast ges
 sah auf der Schachuhr aus wie eine 8 („8:03“ statt 5:03). Die neue hat den vollen Balken oben, den
 Strich links und unten den offenen Bogen (``FUENF``).
 
+Die 7 und die 2 (24.12.2026): Die 7 war eine 1 mit etwas längerem Haken („in 17 Zügen“ las sich „in 11
+Zügen“), die 2 klein fast eine 8 („28“ wie „88“). Die neue 7 hat den vollen Balken und einen schrägen
+Strich, die neue 2 den runden Kopf, die Schräge und den vollen Fuß (``ZIFFERN``).
+
 Rolle im Gesamtbild: einmaliges Werkzeug für ``app/src/abenteuer/schrift/``; die geänderte Datei
 liegt im Repository. Nach einem Tausch der Schriftdatei (neue Fassung von Fontsource) erneut laufen
 lassen; der Dauertest ``pipeline/tests/test_abenteuer_schriftglyphe.py`` meldet ein Z, das wieder
-wie die 2 aussieht, und eine 5, die der 8 gleicht.
+wie die 2 aussieht, und eine 2, 5 oder 7, die einer anderen Ziffer gleicht.
 Abhängigkeiten: fonttools, brotli (woff2).
 Aufruf: ``python -m pipeline.abenteuer.schriftglyphe`` (ändert die Datei, wenn nötig).
 """
@@ -86,6 +90,26 @@ FUENF = (
     "#...#",
     ".###.",
 )
+ZWEI = (
+    ".###.",
+    "#...#",
+    "....#",
+    "...#.",
+    "..#..",
+    ".#...",
+    "#####",
+)
+SIEBEN = (
+    "#####",
+    "....#",
+    "....#",
+    "...#.",
+    "..#..",
+    "..#..",
+    "..#..",
+)
+# Die neu gezeichneten Ziffern und ihr Bild.
+ZIFFERN = {"2": ZWEI, "5": FUENF, "7": SIEBEN}
 
 
 def pixelumriss(bild: tuple[str, ...]) -> list[Punkt]:
@@ -166,20 +190,21 @@ def ersetze_z(schrift: TTFont) -> bool:
     return ersetze(schrift, "Z", z_umriss())
 
 
-def ersetze_fuenf(schrift: TTFont) -> bool:
-    """Setzt die neue 5 ein. Ausgabe: wahr, wenn sich die Schrift geändert hat."""
-    return ersetze(schrift, schrift.getBestCmap()[ord("5")], pixelumriss(FUENF))
+def ersetze_ziffer(schrift: TTFont, ziffer: str) -> bool:
+    """Setzt eine neue Ziffer aus ``ZIFFERN`` ein. Ausgabe: wahr, wenn sich die Schrift geändert hat."""
+    return ersetze(schrift, schrift.getBestCmap()[ord(ziffer)], pixelumriss(ZIFFERN[ziffer]))
 
 
 def haupt() -> int:
-    """Liest die Schrift des Spiels, ersetzt Z und 5 und schreibt sie zurück."""
+    """Liest die Schrift des Spiels, ersetzt Z, 2, 5 und 7 und schreibt sie zurück."""
     schrift = TTFont(SCHRIFT)
-    geaendert = [n for n, tue in (("Z", ersetze_z), ("5", ersetze_fuenf)) if tue(schrift)]
+    geaendert = ["Z"] if ersetze_z(schrift) else []
+    geaendert += [z for z in ZIFFERN if ersetze_ziffer(schrift, z)]
     if not geaendert:
-        print("Z und 5 sind schon ersetzt.")
+        print("Z, 2, 5 und 7 sind schon ersetzt.")
         return 0
     schrift.save(SCHRIFT)
-    print(f"{' und '.join(geaendert)} ersetzt in {SCHRIFT}")
+    print(f"{', '.join(geaendert)} ersetzt in {SCHRIFT}")
     return 0
 
 

@@ -61,6 +61,8 @@ export interface Umgebung {
   readonly belegt?: (x: number, y: number) => boolean;
   /** Felder unter Fahrzeugen (verkehrsbelegung.ts): Statisten und Tiere warten davor. */
   readonly verkehr?: (x: number, y: number) => boolean;
+  /** Führt eine Fahrzeugroute über das Feld? Wer außer Sicht anhält, hält nicht dort. */
+  readonly spur?: (x: number, y: number) => boolean;
 }
 
 /** Werte eines Verhaltens: Tempo in Kacheln je Sekunde, Pausen in Sekunden, Scheu in Kacheln. */

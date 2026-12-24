@@ -17,9 +17,13 @@ import type { Feld } from "./belebung";
 import { VORGABEBILDER } from "./fahrzeugbogen";
 import { fusskoerper, type Rechteck } from "./fahrzeuggrundriss";
 import { fusskachel } from "./heldkoerper";
-import type { Belegt } from "./verkehr";
+import type { Belegt, Fahrzeug, Sicht } from "./verkehr";
 import { geglaettet } from "./verkehrsbogen";
 import { gegenspur, liesRouten, type Route } from "./verkehrsroute";
+import { unbeachtet } from "./verkehrsruecksicht";
+
+/** Namensanfang der Begleiter (gefolgeschicht.ts): Sie zählen wie der Held immer. */
+const GEFOLGE = "gefolge:";
 
 /**
  * Alle Routen der Karte mit ihren Gegenspuren (Gegenverkehr, `gegen`); Routen ohne `bilder`
@@ -37,28 +41,33 @@ export function routenMitGegenverkehr(karte: object): Route[] {
  * Belegte Felder für den Verkehr: der Held, alle benannten Figuren (auch Begleiter `gefolge:…`)
  * und was die Belebung meldet (Statisten, Tiere am Boden; tierweg.ts). Eingabe: Szene, Feld des
  * Helden, Belegung der Belebung, ob der Held in einem Fahrzeug sitzt (dann zählt sein Feld nicht).
- * Ausgabe: Abfrage je Feld.
+ * Ausgabe: Abfrage je Feld; mit Fahrzeug ohne die, die es außer Sicht übergeht (`sicht`,
+ * verkehrsruecksicht.ts), nie ohne Held und Begleiter.
  */
 export function verkehrsbelegung(
   szene: Phaser.Scene,
   held: Feld,
   kachel: number,
   belebung: Belegt | null,
-  eingestiegen = false,
+  eingestiegen: boolean,
+  sicht: Sicht,
 ): Belegt {
   const heldfeld = `${Math.round(held.x)},${Math.round(held.y)}`;
-  const felder = new Set(eingestiegen ? [] : [heldfeld]);
+  const immer = new Set(eingestiegen ? [] : [heldfeld]);
+  const felder = new Set<string>();
   for (const kind of szene.children.list) {
     // Begleiter (`gefolge:juno`) sind einfache Sprites, keine Arcade-Figuren; der Geist zählt nicht.
     if (!(kind instanceof Phaser.GameObjects.Sprite) || !kind.name || !kind.visible) continue;
     if (kind.alpha <= 0 || kind.name.startsWith("begleiter:")) continue;
     const f = fusskachel(kind, kachel);
-    felder.add(`${f.x},${f.y}`);
+    (kind.name.startsWith(GEFOLGE) ? immer : felder).add(`${f.x},${f.y}`);
   }
-  return (x, y) => {
+  return (x, y, f) => {
     const feld = `${x},${y}`;
     if (eingestiegen && feld === heldfeld) return false; // die Belebung meldet ihn dort noch
-    return felder.has(feld) || belebung?.(x, y) === true;
+    if (immer.has(feld)) return true;
+    if (!felder.has(feld) && belebung?.(x, y) !== true) return false;
+    return !f || !unbeachtet(f, { x, y }, sicht);
   };
 }
 
@@ -66,14 +75,20 @@ export function verkehrsbelegung(
  * Fußstreifen aller benannten, sichtbaren Figuren der Szene (auch Begleiter `gefolge:…`, ohne den
  * Geist), wie in `verkehrsbelegung`: Kein Fahrzeug fährt mit seinem Grundriss in sie hinein
  * (fahrzeugkoerper.ts, Befund des Autors 21.12.2026: Juno stand im fahrenden Bus). Der Held zählt
- * mit seinem Körper selbst (fahrzeugkoerper.ts, heldkoerper).
+ * mit seinem Körper selbst (fahrzeugkoerper.ts, heldkoerper). Ausgabe: je Fahrzeug die Körper, auf
+ * die es achten muss, ohne die, die es außer Sicht übergeht (Begleiter zählen immer).
  */
-export function geschuetzteKoerper(szene: Phaser.Scene): Rechteck[] {
-  const aus: Rechteck[] = [];
+export function koerperFuer(
+  szene: Phaser.Scene,
+  kachel: number,
+  sicht: Sicht,
+): (f: Fahrzeug) => Rechteck[] {
+  const alle: { readonly koerper: Rechteck; readonly feld: Feld; readonly immer: boolean }[] = [];
   for (const kind of szene.children.list) {
     if (!(kind instanceof Phaser.GameObjects.Sprite) || !kind.name || !kind.visible) continue;
     if (kind.alpha <= 0 || kind.name.startsWith("begleiter:")) continue;
-    aus.push(fusskoerper(kind));
+    const immer = kind.name.startsWith(GEFOLGE);
+    alle.push({ koerper: fusskoerper(kind), feld: fusskachel(kind, kachel), immer });
   }
-  return aus;
+  return (f) => alle.filter((a) => a.immer || !unbeachtet(f, a.feld, sicht)).map((a) => a.koerper);
 }

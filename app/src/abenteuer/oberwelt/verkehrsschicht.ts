@@ -32,7 +32,8 @@ import {
 import { Fahrzeugkoerper, WARTEN_HOECHSTENS, type Zellen } from "./fahrzeugkoerper";
 import { ladeBoegenInSzene } from "./fahrzeugladen";
 import { haltewegVon, type Halteweg } from "./haltweg";
-import { geschuetzteKoerper, routenMitGegenverkehr, verkehrsbelegung } from "./verkehrsbelegung";
+import { koerperFuer, routenMitGegenverkehr, verkehrsbelegung } from "./verkehrsbelegung";
+import { Durchfahrten, spurfelder } from "./verkehrsruecksicht";
 import { wagengrundrisse, wagenlagen } from "./wagenlage";
 import { fahrzeugAusserSicht, mitInnenenden } from "./verkehrssicht";
 import {
@@ -102,6 +103,7 @@ export class Verkehrsschicht {
   private umrisse = new Map<string, Umrisse>();
   /** Fahrzeuge, die dieses Bild vor jemandem angehalten haben (Darf). */
   private angehalten = new Set<number>();
+  private readonly durchfahrten = new Durchfahrten(); // außer Sicht über jemandem
   private belegt: Belegt = () => false; // im letzten Bild
   private boegen: Readonly<Record<string, Fahrzeugbild>> = {};
   /** Dieselben Bögen je Route, in ihre Spur eingepasst (fahrzeugpassung.ts). */
@@ -123,6 +125,8 @@ export class Verkehrsschicht {
   ) {
     const routen = mitInnenenden(routenMitGegenverkehr(karte), karte);
     this.verkehr = neuerVerkehr(routen, Math.random, (b, r) => this.laenge(b, r));
+    const spur = spurfelder(routen);
+    this.strasse = { verkehr: this.belegtesFeld, spur: (x, y) => spur.has(`${x},${y}`) };
     this.fahrbahnen = liesFahrbahnen(karte);
     this.bruecken = brueckenflaechen(moebel, kachel);
     this.standbilder = standbilder(moebel, this.verkehr.routen, kachel);
@@ -148,28 +152,31 @@ export class Verkehrsschicht {
   aktualisiere(deltaMs: number, held: Feld, belebung?: Belegt): void {
     if (this.leer || !this.geladen) return;
     const drin = this.koerper.eingestiegen;
-    this.belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null, drin);
+    const sicht = this.sicht();
+    this.belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null, drin, sicht);
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
-    const geschuetzt = geschuetzteKoerper(this.szene);
+    const geschuetzt = koerperFuer(this.szene, this.kachel, sicht);
     this.angehalten = new Set();
     const darf: Darf = (f, neu) => {
       const amHalt =
         f.haltBei !== null && f.strecke <= f.haltBei ? this.grundrisse(f, f.haltBei) : [];
-      const frei = !this.koerper.trifft(this.grundrisse(f, neu), geschuetzt, amHalt);
+      const frei = !this.koerper.trifft(this.grundrisse(f, neu), geschuetzt(f), amHalt);
       if (!frei) this.angehalten.add(f.id);
       return frei;
     };
-    const weg = schrittVerkehr(this.verkehr, dt, this.sicht(), this.belegt, undefined, darf);
+    const weg = schrittVerkehr(this.verkehr, dt, sicht, this.belegt, undefined, darf);
     for (const f of weg) this.entferne(f);
     this.geraeusch.melde(this.verkehr.fahrzeuge, held);
     const heldfeld = { x: Math.round(held.x), y: Math.round(held.y) };
-    this.weicheAus(dt, heldfeld, this.sicht());
+    this.weicheAus(dt, heldfeld, sicht);
+    const unter = (f?: Fahrzeug) => this.koerper.kacheln(this.kachel, f?.id);
+    const { fahrzeuge } = this.verkehr;
+    this.durchfahrten.zuRaeumen(fahrzeuge, unter, this.belegt, sicht).forEach(this.entferneGanz);
     for (const f of this.verkehr.fahrzeuge) this.zeige(f);
     for (const d of this.darstellungen.values())
       legeUnterBruecken(d.bilder, this.bruecken, this.kachel);
     this.koerper.befreie();
-    const unter = this.koerper.kacheln(this.kachel);
-    this.felder = new Set([...fahrzeugfelder(this.verkehr.fahrzeuge), ...unter]);
+    this.felder = new Set([...fahrzeugfelder(this.verkehr.fahrzeuge), ...unter()]);
     blendeStandbilder(this.szene, this.standbilder, this.verkehr.fahrzeuge);
   }
 
@@ -207,17 +214,17 @@ export class Verkehrsschicht {
     for (const f of [...this.verkehr.fahrzeuge]) {
       const story = f.haltBei !== null || f.route.story;
       const steht = f.tempo === 0 && !story;
-      const aufJemanden = steht && (this.angehalten.has(f.id) || wartetAufFeld(f, heldfeld));
+      const aufJemanden = steht && (wartetAufFeld(f, heldfeld) || this.stehtVorJemandem(f));
       const lange = this.koerper.wartet(f.id, aufJemanden, dt) > WARTEN_HOECHSTENS;
       if (lange && fahrzeugAusserSicht(f, sicht)) this.entferneGanz(f);
     }
   }
 
   /** Nimmt ein Fahrzeug aus dem Verkehr und aus dem Bild. */
-  private entferneGanz(f: Fahrzeug): void {
+  private readonly entferneGanz = (f: Fahrzeug): void => {
     this.verkehr.fahrzeuge = this.verkehr.fahrzeuge.filter((x) => x !== f);
     this.entferne(f);
-  }
+  };
 
   /** Proben (verkehrsfoto.spec.ts): Auf jeder Route kommt das nächste Fahrzeug sofort. */
   sofort(): void {
@@ -235,6 +242,9 @@ export class Verkehrsschicht {
 
   /** Steht auf diesem Feld ein Fahrzeug (fahrend oder stehend)? Für Figuren und `#gehe`. */
   readonly belegtesFeld = (x: number, y: number): boolean => this.felder.has(`${x},${y}`);
+
+  /** Für die Belebung: belegte Felder und alle Felder der Routen (dort hält niemand außer Sicht). */
+  readonly strasse: { readonly verkehr: Belegt; readonly spur: Belegt };
 
   /** Sind die Bögen geladen (vorher setzt die Schicht keine Fahrzeuge ein)? */
   get bereit(): boolean {

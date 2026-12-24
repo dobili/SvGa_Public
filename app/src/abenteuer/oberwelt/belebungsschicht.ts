@@ -21,6 +21,7 @@ import { koerperflaeche, sperrtInSchar } from "./grosstiere";
 import { inDerEnge } from "./heldkoerper";
 import { scharplaetze, type Freiabfrage } from "./scharwahl";
 import Phaser from "phaser";
+import { aufSpur } from "./verkehrsruecksicht";
 import { passtZurStunde, statistenbild, type Belebung, type Feld } from "./belebung";
 import {
   haeltAuf,
@@ -68,7 +69,6 @@ function massstabFuer(art: string, vorgabe: number): number {
 /** Bilder der Belebung im Paket: Pfad („figuren/statist-07.png“, „tiere/taube.png“) → Adresse. */
 export type Belebungsbilder = Readonly<Record<string, string>>;
 
-/** Ein gezeichneter Statist oder ein Tier. */
 /** Ruhende Tiere blicken zur Seite: Ihr Vordergrund ist der Teil unter der Sitzfläche. */
 const TIERBLICK = "links";
 
@@ -302,7 +302,7 @@ export class Belebungsschicht {
     deltaMs: number,
     held: Feld,
     frei: Umgebung["frei"],
-    blick?: Pick<Umgebung, "heldBlick" | "heldGeht" | "verkehr">,
+    blick?: Pick<Umgebung, "heldBlick" | "heldGeht" | "verkehr" | "spur">,
   ): void {
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
     const sicht = this.szene.cameras.main.worldView;
@@ -319,7 +319,7 @@ export class Belebungsschicht {
         py > sicht.y - RAND * k &&
         py < sicht.bottom + RAND * k;
       const ruht = this.ruhende.has(d.v.name);
-      if (nah && !ruht && !belebungStill())
+      if ((nah || aufSpur(d.b, blick)) && !ruht && !belebungStill())
         schritt(d.b, d.v, dt, this.tierweg.umgebungFuer(d, umgebung));
       const fort = d.b.fort !== undefined; // „durch“: hinausgegangen, bis sie wiederkommt (laufweg.ts)
       d.sprite.setVisible(nah && !ruht && !fort);

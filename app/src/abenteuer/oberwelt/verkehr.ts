@@ -51,8 +51,8 @@ export interface Fahrzeug {
   angekommen?: boolean;
 }
 
-/** Was ein Fahrzeug von der Welt wissen muss: Wer steht auf diesem Feld? */
-export type Belegt = (x: number, y: number) => boolean;
+/** Wer steht auf diesem Feld? Mit `f`: Muss dieses Fahrzeug darauf achten (verkehrsruecksicht.ts)? */
+export type Belegt = (x: number, y: number, f?: Fahrzeug) => boolean;
 
 /** Ausschnitt der Kamera in Feldern. */
 export interface Sicht {
@@ -127,7 +127,7 @@ function hindernis(f: Fahrzeug, belegt: Belegt, bis: number): number | null {
   for (let voraus = 0; voraus < bis + 1; voraus++) {
     const weit = Math.min(voraus, bis);
     const feld = feldVon(lageBei(f.route, f.strecke + weit));
-    if (belegt(feld.x, feld.y)) return weit;
+    if (belegt(feld.x, feld.y, f)) return weit;
   }
   return null;
 }
@@ -210,7 +210,7 @@ function bewege(f: Fahrzeug, v: Verkehr, belegt: Belegt, dt: number, darf?: Darf
   const fremd = fremdeFahrzeuge(f, v);
   // Hysterese: Wer steht, fährt erst an, wenn ein Feld mehr frei ist (kein Zucken an der Grenze).
   const zusatz = f.tempo === 0 ? ANFAHRFREI : 0;
-  const alle = (x: number, y: number) => belegt(x, y) || fremd(x, y);
+  const alle = (x: number, y: number) => belegt(x, y, f) || fremd(x, y);
   f.tempo = neuesTempo(f, wegFrei(f, v, alle, zusatz), dt);
   const gewollt = f.strecke + f.tempo * dt;
   let neu = vorHindernis(f, alle, gewollt);
@@ -252,7 +252,7 @@ function einfahrtBelegt(f: Fahrzeug, belegt: Belegt, darf?: Darf): boolean {
   const bis = Math.min(laenge(f.route), f.strecke + RAND_FELDER + f.laenge + VORSCHAU);
   for (let s = f.strecke; s <= bis; s += STICHPROBE) {
     const feld = feldVon(lageBei(f.route, s));
-    if (belegt(feld.x, feld.y) || (darf && !darf(f, s))) return true;
+    if (belegt(feld.x, feld.y, f) || (darf && !darf(f, s))) return true;
   }
   return false;
 }

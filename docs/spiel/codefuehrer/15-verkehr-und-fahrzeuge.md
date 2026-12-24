@@ -30,6 +30,13 @@ stehen auf der Seite „Werkzeuge: Verkehr, Straßen und Gleise“.
   (Hysterese). Eine Notbremse hält vor Figuren, Statisten und Tieren, die kurz vor der Front auf
   die Fahrbahn treten („niemand wird überfahren“). Gerechnet wird nur, solange ein Teil der Route
   in Sichtnähe des Helden liegt (`inSicht`).
+- **`verkehrsruecksicht.ts`** (24.12.2026): Außer Sicht hängt der Verkehr nicht mehr fest. Statisten
+  und Tiere gehen nur nah am Bild; wer weiter weg gerade auf einer Spur ist, geht noch bis zum
+  nächsten Feld daneben. Sind Fahrzeug und Figur beide weit außerhalb des Bildes, wartet das
+  Fahrzeug nicht auf sie; Held, Begleiter und Story-Fahrten sind ausgenommen. Kommt das Bild näher,
+  während ein Fahrzeug noch über jemandem steht, verschwindet es vorher. Wer außer Sicht länger als
+  6 Sekunden auf jemanden wartet, verschwindet ebenfalls. Im Bild wartet jedes Fahrzeug wie bisher:
+  Figuren gehören deshalb nicht dauerhaft auf eine Spur.
 - **`verkehrsschicht.ts`** zeichnet in Phaser, gibt jedem Fahrzeug einen Körper, der den Helden
   aufhält, und sagt den Regeln, wer im Weg steht. Steht ein Fahrzeug schon auf dem Helden, schaltet
   sein Körper ab, bis beide frei sind: Der Held wird nie eingeklemmt.

@@ -4,6 +4,15 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Version 0.4.26 (24.12.2026)
+
+- **Straßenbahn Silicon Bay:** „Die Rampenvariante ist super“, „aber vielleicht kombinieren? Die Schienen im Asphalt
+  sind für so eine Bahn ja realistischer.“ Schienen im Asphalt auf dem Campus, Rampe am Westrand, Altstadt unverändert.
+- **Scheinwerfer:** Der Autor regt an, die Fahrzeuge nachts leuchten zu lassen. Umsetzung ab 0.4.27, dezent, ohne
+  neue Bilder, geparkte Fahrzeuge bleiben dunkel.
+- **Neuladen mitten im Gespräch:** Der Stand wird künftig erst am Gesprächsende fest geschrieben (0.4.27), Ergebnisse
+  von Partien sofort. Eine Stelle in der App statt vieler Dialoge. Widerspruch genügt.
+
 ## Version 0.4.25 (24.12.2026)
 
 - **Räder:** „Du kannst die Räder ruhig verkleinern.“ Abgestellte Räder von Held, Juno und Kindern 18,4

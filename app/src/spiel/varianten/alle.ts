@@ -11,6 +11,7 @@
  */
 import "./standardvarianten";
 import "./maerchenfiguren";
+import { ladeTeil } from "../../app/teilladen";
 import { mitSpiel } from "../../pwa/fassung";
 import { varianteVon } from "./variante";
 
@@ -42,7 +43,7 @@ export function bekannteVariante(kennung: string): boolean {
 export async function ladeSpielvarianten(): Promise<void> {
   try {
     if (!mitSpiel()) return;
-    await import("../../abenteuer/varianten/sonderformen");
+    await ladeTeil(() => import("../../abenteuer/varianten/sonderformen"));
   } catch (fehler) {
     console.error("Varianten des Abenteuers nicht geladen:", fehler);
   }

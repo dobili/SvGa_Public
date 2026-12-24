@@ -681,6 +681,7 @@
   "fehler.berichtGesendet": "Thank you, the report has arrived.",
   "fehler.berichtNicht": "The report could not be sent. You can copy the text and send it to {adresse}.",
   "absturz.titel": "Something went wrong here.",
+  "absturz.ladefehler": "Part of the app could not be loaded.",
   "absturz.gespeichert": "Your progress is saved.",
   "absturz.zurueck": "Back",
   "absturz.melden": "Report error",

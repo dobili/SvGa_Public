@@ -37,6 +37,7 @@ import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import { AbzeichenProbe } from "../komponenten/fortschritt/AbzeichenProbe";
 import { OrdenProbe } from "../komponenten/fortschritt/OrdenProbe";
 import { nachgeladen } from "../../app/nachladen";
+import { ladeTeil } from "../../app/teilladen";
 import { mitSpiel } from "../../pwa/fassung";
 import { RueckblickProbe } from "../komponenten/rueckblick/RueckblickKarten";
 import { ThemenProbe } from "../komponenten/themen/ThemenProbe";
@@ -54,7 +55,7 @@ const MERKER = "autorAufgaben";
 
 /** Lädt die Aufgabendatei (eigener Teil der App, erst beim ersten Öffnen geladen). */
 async function ladeAufgabendatei(): Promise<Aufgabendatei> {
-  const modul = await import("../../../../docs/AUFGABEN_AUTOR.md?raw");
+  const modul = await ladeTeil(() => import("../../../../docs/AUFGABEN_AUTOR.md?raw"));
   return liesAufgabendatei(modul.default);
 }
 

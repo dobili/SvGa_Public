@@ -186,7 +186,8 @@ I won't start without your team. The bus from Maple Falls stops outside at the b
 ~ lesesaalMorgen = true
 // Spieltest 8.12.2026 abends: Im Lesesaal liegen zwei Schlafsäcke (Fassung lesesaal), keine Matten;
 // Szenenbild lesesaalNacht (S3, 8.12.2026): Juno schläft im grünen Schlafsack, der graue ist leer.
-Two sleeping bags lie in front of the chess table, a green one and a grey one. Juno is yawning before you've got your shoes off. #sprecher:erzaehler #musik:aus
+Two sleeping bags lie in front of the chess table, a green one and a grey one. #sprecher:erzaehler #musik:aus #schwenk:11,11
+Juno is yawning before you've got your shoes off. #sprecher:erzaehler #schwenk:held
 Moonlight falls through the tall windows. Juno is already asleep in the green sleeping bag, one hand on the pillow. #sprecher:erzaehler #szenenbild:lesesaalNacht
 Above you the clock in the little tower ticks. Then you hear nothing more. #sprecher:erzaehler #pause:2
 In the morning, light falls through the tall windows. Outside, a bus honks. #sprecher:erzaehler #szenenbild:aus #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte

@@ -638,7 +638,8 @@ A gong sounds from the hall. Your hands aren't shaking anymore. #sprecher:erzaeh
     -> END
 
 === nach_dem_finale ===
-~ finaleBesprochen = true
+// finaleBesprochen setzt erst finale_lauf am Ende: Wer mitten im Gespräch neu lud, fand {rivale} nicht mehr
+// und verlor die Siegerehrung (24.12.2026, wie abschiedGesehen beim Abschied).
 {
 - ausgangCapitalArenaFinale == "sieg":
     {endeCapitalArenaFinale == "matt":Checkmate. {rivale} looks for a long time at the king that has no square left. The hall is silent.|{rivale} tips over the king with one finger. The hall is silent.} #sprecher:erzaehler
@@ -678,6 +679,7 @@ Mom comes over and holds you tight, for a long time. #sprecher:erzaehler #gehe:m
 I saw every move. The back rank too. #sprecher:mutter #stimmung:froh
 // Wohin danach (Wunsch des Autors, 19.11.2026): der Abschied auf der Treppe vor der Arena.
 The hall slowly empties. Outside, the wide steps in front of the arena are waiting. #sprecher:erzaehler
+~ finaleBesprochen = true
 -> END
 
 // ---------------------------------------------------------------- Die Gegner der Vorrunde

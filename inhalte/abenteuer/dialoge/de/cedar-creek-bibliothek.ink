@@ -72,6 +72,8 @@ VAR ablauf = "szene"
 // Die Nacht im Lesesaal ist vorbei (lesesaal_morgen): Danach steht der Lesesaal im Tageslicht
 // (orte.json, licht_zustaende), und die Uhr steht am Morgen.
 VAR lesesaalMorgen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Mrs. Okafor
 
@@ -334,7 +336,7 @@ Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #spreche
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {bretterVerteilt and nadelCedarCreek == 0: An den anderen Brettern wird noch gespielt. #sprecher:erzaehler}
-{not abschiedGesehen:
+{ambroseDa():
     {
     - serieCedarCreekClubkampf >= 3:
         {hatKarteFingerzeig:Spiel den Fingerzeig, wenn du nicht weiterweißt. Er zeigt dir die Figur, die arbeiten will.|Frag dich, welche Figur am schlechtesten steht. Die ziehst du.} #sprecher:ambrose #stimmung:nachdenklich
@@ -503,7 +505,7 @@ Erst Dex, dann ich. Meine sind schwerer – Matt in zwei! #sprecher:mae #stimmun
 Das hier ist das Arabische. Und das … #sprecher:mae #stimmung:laechelt
 Sie senkt die Stimme. #sprecher:erzaehler
 Das ist das Erstickte. Da hat der König so viele Freunde um sich, dass er keine Luft kriegt. #sprecher:mae #stimmung:lacht
-{not abschiedGesehen:
+{ambroseDa():
     Mattbilder sind wie Gesichter. Wer eines kennt, erkennt es in jeder Menge. #sprecher:ambrose #stimmung:still
 }
 * [„Los geht's.“]
@@ -562,7 +564,7 @@ Dex kommt, Juno kommt, Mrs. Okafor passt auf. Kommst du auch? #sprecher:mae #sti
 Am Tresen hängt eine Strichliste in Miss Ashbys Schrift: Ivy 14, Jonah 14. #sprecher:erzaehler
 Die Zwillinge spielen am langen Tisch. Leise. #sprecher:erzaehler
 Keiner sagt, wer gewinnt. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Vierzehn zu vierzehn. Die gerechteste Zahl, die es gibt, und die langweiligste. #sprecher:ambrose #stimmung:lacht
 }
 -> END
@@ -715,3 +717,8 @@ Deine Nadel ist noch bei Mrs. Okafor. Hol sie dir ab. #sprecher:erzaehler
 // Spieltest Akt 1 (7.12.2026, Bündel 4): „Die Bibliothek ist zu“ stimmte nicht, die Tür ist immer offen.
 {ablauf == "nacht":Die Bücher schlafen schon. Ich nie ganz.|Drinnen findet mich jeder. Hier draußen nur, wer mich sucht.} #sprecher:okafor #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

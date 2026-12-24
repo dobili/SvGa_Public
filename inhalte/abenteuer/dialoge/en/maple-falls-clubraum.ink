@@ -85,6 +85,9 @@ VAR besprechungAngekuendigt = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Coach Delgado
 
@@ -260,7 +263,7 @@ She pins it on you herself, a little crooked. #sprecher:erzaehler #klang:fanfare
 Again? I've got time, and cookies. #sprecher:coachDelgado #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
-{not abschiedGesehen:
+{ambroseDa():
     {
     - serieMapleFallsClubkampf >= 3:
         {hatKarteGefahrenradar:Take the Danger Radar to the board. It shows you what's hanging. You find the move yourself.|Ask yourself before every move: what's hanging on my side? Nothing else, for one whole game.} #sprecher:ambrose #stimmung:nachdenklich
@@ -785,3 +788,8 @@ Fine. Juno's got puzzles too, with glitter, probably. #sprecher:sam #stimmung:la
 {ablauf == "nacht": Sam sits on a stool at the diner counter, feet on the rail, twirling a straw between his fingers.|Sam sits in the park on a bench, not looking up.} #sprecher:erzaehler
 No board, no coach. Just a break. #sprecher:sam #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

@@ -78,6 +78,9 @@ VAR hierKarte = ""
 VAR reisenZuDritt = false
 // Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
 VAR mamaHeimgefahren = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Rätseltafel
 
@@ -201,14 +204,14 @@ Otherwise you carry my board all the way to Cedar Creek. #sprecher:nia #stimmung
 
 === nia_duell ===
 // Ambrose schweigt auf dem ersten Weg bis zum Fluss (Roman, Kapitel 10).
-{faehrsteinGesehen and not abschiedGesehen: She had the pieces set up before I could say “Good day.” #sprecher:ambrose #stimmung:ueberrascht}
+{faehrsteinGesehen and ambroseDa(): She had the pieces set up before I could say “Good day.” #sprecher:ambrose #stimmung:ueberrascht}
 ~ beginnePartie("wegMapleCedar.nia")
 Nia's pieces are on her board so fast you can barely watch. #sprecher:erzaehler
 -> END
 
 === nia_nach_sieg ===
 Okay, okay. You're faster than you look – again? #sprecher:nia #stimmung:ueberrascht
-{faehrsteinGesehen and not abschiedGesehen: She was fast. You were there. #sprecher:ambrose #stimmung:laechelt}
+{faehrsteinGesehen and ambroseDa(): She was fast. You were there. #sprecher:ambrose #stimmung:laechelt}
 + [“One more.”]
     -> nia_duell
 + [“I have to move on.”]
@@ -218,7 +221,7 @@ Okay, okay. You're faster than you look – again? #sprecher:nia #stimmung:ueber
 
 === nia_nach_niederlage ===
 Carry the board! Just kidding – another round? #sprecher:nia #stimmung:lacht
-{faehrsteinGesehen and not abschiedGesehen: Three minutes. That's how long it took a gentleman to take off his hat. #sprecher:ambrose #stimmung:laechelt}
+{faehrsteinGesehen and ambroseDa(): Three minutes. That's how long it took a gentleman to take off his hat. #sprecher:ambrose #stimmung:laechelt}
 + [“Rematch.”]
     -> nia_duell
 + [“Not now.”]
@@ -258,7 +261,7 @@ A score sheet, closely written, the ink faded. #sprecher:erzaehler
 ~ gibFund("formular1857")
 // Gutachten K1.11: Vor dem Fluss schweigt Ambrose (Roman Kapitel 10); die Handschrift erkennt er
 // erst beim Entziffern im Waschsalon.
-{faehrsteinGesehen and not abschiedGesehen:
+{faehrsteinGesehen and ambroseDa():
     Keep it safe, {ambroseNenntNamen:{held}|child}. #sprecher:ambrose #stimmung:traurig
 - else:
     The backpack stays silent. #sprecher:erzaehler #pause:2
@@ -274,7 +277,7 @@ A score sheet, closely written, the ink faded. #sprecher:erzaehler
 A small wooden box sits under the big tree. Coins jingle inside. #sprecher:erzaehler
 ~ gibFund("muenzenFlussweg")
 // Dialogprüfung, 17.11.2026: Die Kiste liegt vor der Fährstelle; bis dorthin schweigt Ambrose.
-{faehrsteinGesehen and not abschiedGesehen: Coins under a tree. Someone made a wish here and then thought better of it. #sprecher:ambrose #stimmung:nachdenklich|The backpack stays silent. #sprecher:erzaehler #pause:2}
+{faehrsteinGesehen and ambroseDa(): Coins under a tree. Someone made a wish here and then thought better of it. #sprecher:ambrose #stimmung:nachdenklich|The backpack stays silent. #sprecher:erzaehler #pause:2}
 -> END
 
 // ---------------------------------------------------------------- Rast und Schild
@@ -350,7 +353,7 @@ But first I'll set you a trap. #sprecher:odette #stimmung:laechelt
 Mate in one. Looks like stalemate, but it isn't. #sprecher:odette #stimmung:laechelt
 I've got three of them, each one meaner than the last. #sprecher:odette #stimmung:lacht
 // Dialogprüfung, 17.11.2026: Auf dem ersten Weg schweigt Ambrose bis zur Fährstelle.
-{faehrsteinGesehen and not abschiedGesehen: Puzzles like these used to run in the newspapers. Beautiful and mean. #sprecher:ambrose #stimmung:laechelt}
+{faehrsteinGesehen and ambroseDa(): Puzzles like these used to run in the newspapers. Beautiful and mean. #sprecher:ambrose #stimmung:laechelt}
 * [Solve the traps]
     ~ beginneAufgaben("wegMapleCedar.finchFallen")
     -> END
@@ -368,7 +371,7 @@ I'll keep the king until you have them all. #sprecher:odette #stimmung:laechelt
 ~ gibFund("finchKarte")
 Wherever one lies, I've painted a finch. And take the booklet with you, three puzzles for the road. #sprecher:odette #stimmung:laechelt
 ~ gibFund("problemheft")
-{faehrsteinGesehen and not abschiedGesehen: Fifteen pieces. That'll be a long walk, {ambroseNenntNamen:{held}|apprentice}. A lovely one. #sprecher:ambrose #stimmung:lacht}
+{faehrsteinGesehen and ambroseDa(): Fifteen pieces. That'll be a long walk, {ambroseNenntNamen:{held}|apprentice}. A lovely one. #sprecher:ambrose #stimmung:lacht}
 -> END
 
 === flohmarkt_spaeter ===
@@ -393,7 +396,7 @@ In the margin, a small stamp: “Collection W. Finder, please bring to the light
 ~ seite00Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite00")
-{faehrsteinGesehen and not abschiedGesehen: A position the wind brought. Keep it, you never know. #sprecher:ambrose #stimmung:nachdenklich|The backpack stays silent. #sprecher:erzaehler #pause:2}
+{faehrsteinGesehen and ambroseDa(): A position the wind brought. Keep it, you never know. #sprecher:ambrose #stimmung:nachdenklich|The backpack stays silent. #sprecher:erzaehler #pause:2}
 -> END
 
 === finch_bauer_a ===
@@ -506,7 +509,7 @@ Juno puts a dollar in the box and takes two apples. She gives you one. #sprecher
 === apfelstand_b ===
 Now there's a note stuck to the tin box, in big letters. #sprecher:erzaehler
 “Whoever it was can put it back. I won't ask.” #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     A woman who doesn't ask. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
@@ -514,7 +517,7 @@ Now there's a note stuck to the tin box, in big letters. #sprecher:erzaehler
 === apfelstand_c ===
 The note is still on the box. Underneath, someone has taped an apple seed. #sprecher:erzaehler
 “All square again,” it says next to it in Ada's handwriting. “With interest.” #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     An apple seed as an apology. I like that. #sprecher:ambrose #stimmung:lacht
 }
 -> END
@@ -561,7 +564,7 @@ You never know. #sprecher:ada #stimmung:laechelt
 === faehrstein ===
 {faehrsteinGesehen: -> faehrstein_spaeter}
 ~ faehrsteinGesehen = true
-{abschiedGesehen: -> faehrstein_ohne}
+{not ambroseDa(): -> faehrstein_ohne}
 // Gutachten K1.12: Ambroses erster Satz seit dem Aufbruch, mit Porträt und Pause, vor dem Stein.
 It's nicer here. #sprecher:ambrose #stimmung:still
 Since setting out he has hardly said a word. #sprecher:erzaehler #pause:2
@@ -630,7 +633,7 @@ She runs on. Her water bottle stands at the dock, like a marker. #sprecher:erzae
 === tessa_c ===
 Under the cedars someone runs toward you, steadily, unhurried. The jogger. #sprecher:erzaehler #gehe:tessaZedern>held>rennt
 She just raises a hand and runs on. She no longer needs her breath for talking. #sprecher:erzaehler #gehe:tessaZedern>zedernZurueckPark>rennt>nebenbei
-{not abschiedGesehen:
+{ambroseDa():
     The whole distance. Who would have thought? #sprecher:ambrose #stimmung:laechelt
     She probably didn't either. #sprecher:ambrose #stimmung:laechelt
 }
@@ -674,3 +677,8 @@ The buckets are empty. You never know what'll come in next. #sprecher:ada #stimm
 Mr. Pratt, the janitor, sits on a bench by the river path, wiping chalk off his fingers. #sprecher:erzaehler
 He nods to you. The puzzle board hangs in its box next to the town sign. #sprecher:erzaehler
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

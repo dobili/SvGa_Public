@@ -74,6 +74,7 @@ VAR wegCedarRivertonTafelVersucht = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR hierKarte = ""
+VAR ambroseSprichtWieder = false
 
 // ---------------------------------------------------------------- Mrs. Fenwick
 
@@ -104,7 +105,7 @@ Das weiß jeder. Bis er angreift. #sprecher:fenwick #stimmung:laechelt
 // wortgleich neu an).
 {wegCedarRivertonTafelVersucht: Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler}
 Am Wegweiser „Riverton, 3 Meilen“ hängt eine Holztafel mit drei Diagrammen: „Ein Zug, zwei Angriffe. Findest du sie?“ #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Doppelangriffe. Ein Zug, zwei Ziele. #sprecher:ambrose #stimmung:nachdenklich
 }
 + [Die Aufgaben lösen]
@@ -143,7 +144,7 @@ Pause. Zwanzig Minuten, dann kommt der Elfuhrsieben – wer will? #sprecher:scha
 ~ gueterzugGesehen = true
 Erst singt die Schiene. Dann zittert der Boden. #sprecher:erzaehler #fahrzeug:gueterzug>vorbei
 Dann rattert ein langer Güterzug vorbei. Du zählst die Wagen. #sprecher:erzaehler #fahrzeug:gueterzug>da
-{abschiedGesehen: ->->}
+{not ambroseDa(): ->->}
 So schnell. #sprecher:ambrose #stimmung:ueberrascht #pause:2
 Er klingt nicht beeindruckt. Er klingt müde. #sprecher:erzaehler
 Ich habe elf Tage gebraucht. Von New Orleans bis … nun. #sprecher:ambrose #stimmung:traurig
@@ -156,7 +157,7 @@ Elf Tage, und ich bin nicht angekommen. #sprecher:ambrose #stimmung:traurig
 === quinn_angebot ===
 Jetzt du. Drei Minuten, und zwei Sekunden für jeden Zug dazu. #sprecher:schaffner #stimmung:laechelt
 + [„Abgemacht.“]
-    {not abschiedGesehen:
+    {ambroseDa():
         Ruhig. Die Uhr ist auch eine Figur. #sprecher:ambrose #stimmung:nachdenklich
         Sie gehört zum Spiel. Aber sie ist nicht der König. #sprecher:ambrose #stimmung:nachdenklich
     }
@@ -193,7 +194,7 @@ Ich hab nie verstanden, wofür sie gut ist. #sprecher:schaffner #stimmung:nachde
 -
 // Spruchkarten (Wunsch des Autors, 3.12.2026): Sammelbilder derselben Serie, auf denen der Spruch
 // steht; {held} sagt ihn selbst, Ambrose braucht es dafür nicht. Einmal je Spielstand (spruchkarteErklaert).
-{not spruchkarteErklaert and not abschiedGesehen and not (tiefpunktGesehen and not versoehnungGesehen):
+{not spruchkarteErklaert and ambroseDa():
     ~ spruchkarteErklaert = true
     Eine Spruchkarte aus derselben Serie wie dein Fingerzeig. Den Spruch sagst du selbst, das ist deine Sache, nicht meine. #sprecher:ambrose #stimmung:laechelt
 }
@@ -204,7 +205,7 @@ Ihr habt keinen. #sprecher:erzaehler
 
 === quinn_nach_niederlage ===
 Verspätung. Das passiert den Besten – noch einmal? #sprecher:schaffner #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     Lass dich nicht hetzen. #sprecher:ambrose #stimmung:nachdenklich
 }
 + [„Revanche.“]
@@ -234,7 +235,7 @@ Pünktlich, aber nicht vorn. Remis – noch einmal? #sprecher:schaffner #stimmun
 ~ pfeilspitzeGefunden = true
 Unter einem Farn am Bach glänzt etwas: eine Pfeilspitze aus Stein, scharf wie am ersten Tag. #sprecher:erzaehler
 ~ gibFund("pfeilspitze")
-{not abschiedGesehen:
+{ambroseDa():
     Wer hier jagte, kannte den Wald besser als jede Karte. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
@@ -250,7 +251,7 @@ Unter dem Fuß ist ein Feld eingebrannt, daneben ein winziger Fink. #sprecher:er
 ~ holzspringerGefunden = true
 ~ finchFiguren = finchFiguren + 1
 ~ gibFund("finchSpringerA")
-{not abschiedGesehen:
+{ambroseDa():
     Ein Springer, allein im Wald. Er hüpft wohl noch. #sprecher:ambrose #stimmung:lacht
 }
 -> END
@@ -263,7 +264,7 @@ Unter dem Fuß ist ein Feld eingebrannt, daneben ein winziger Fink. #sprecher:er
 ~ fahrkarte1958Gefunden = true
 Im Schotter steckt eine vergilbte Pappkarte: „Riverton, einfache Fahrt, 1958“. #sprecher:erzaehler
 ~ gibFund("fahrkarte1958")
-{not abschiedGesehen:
+{ambroseDa():
     Einfache Fahrt. Wer fuhr damals, und kam er an? #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
@@ -305,7 +306,7 @@ Du hängst den besseren Zug ans Signal. #sprecher:erzaehler #fahrzeug:gueterzug>
 Der Güterzug rattert vorbei, aus dem Führerhaus winkt eine Hand mit einer Tafel. #sprecher:erzaehler #fahrzeug:gueterzug>da
 Hier, die alte Signalkelle aus dem Stellwerk. Die brauch ich nicht mehr, seit es Strom gibt. #sprecher:rosalind #stimmung:nachdenklich
 ~ gibFund("signalkelle")
-{not abschiedGesehen:
+{ambroseDa():
     Sie warten aufeinander. Und es macht sie nicht unglücklich. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -396,7 +397,7 @@ Zehn Züge gegen Benji. Wer danach besser steht, hat gewonnen. #sprecher:zoe #st
 === testteam_wald_niederlage ===
 Noch ein Datenpunkt. Danke. #sprecher:zoe #stimmung:laechelt
 {testteamWaldNiederlagen >= 3: -> testteam_wald_genug}
-{not abschiedGesehen:
+{ambroseDa():
     Er schlägt, ohne zu schauen. Lass ihn schlagen, und schau du. #sprecher:ambrose #stimmung:nachdenklich
 - else:
     Er hat geschlagen, ohne zu schauen. Du auch. #sprecher:erzaehler
@@ -462,3 +463,8 @@ Schau noch einmal drauf, der nächste Güterzug kommt bald. #sprecher:rosalind #
 // Juno geht hier mit (orte.json `begleiter`, wie junoDabei() in weg-maple-cedar.ink ohne den Anfang von Akt 1).
 === function junoDabei() ===
 ~ return not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen)
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

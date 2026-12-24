@@ -23,6 +23,9 @@ VAR mamaFotoGesehen = false
 VAR abschiedGesehen = false
 // Ortstreue: die App setzt amplatz beim Ansprechen (regeln/ortstreue.ts).
 VAR amplatz = true
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 === oma_ruth ===
 {not amplatz: -> oma_ruth_unterwegs}
@@ -91,7 +94,7 @@ She left it here with me. I think she wanted someone to keep writing. #sprecher:
 She puts it in your hands. #sprecher:erzaehler
 Take it with you. Maybe you'll keep writing. Or she will. #sprecher:omaRuth #stimmung:laechelt
 Outside, the sky over the steelworks flares orange. The roar arrives a breath later. #sprecher:erzaehler #licht:ironwood #klang:hochofen
-{abschiedGesehen: -> heimfahrt}
+{not ambroseDa(): -> heimfahrt}
 Three sentences after every game. Your mother was a tidy player, {held}. #sprecher:ambrose #stimmung:still
 I never was. I didn't write my defeats down. #sprecher:ambrose #stimmung:nachdenklich
 I learned them by heart. #sprecher:ambrose #stimmung:nachdenklich
@@ -125,7 +128,7 @@ What else. #sprecher:ambrose #stimmung:laechelt
 }
 ~ medailleGesehen = true
 A medal hangs on the wall from a blue ribbon. Silver. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Silver. A defeat you hang on the wall is a brave one. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -150,3 +153,8 @@ Move thirty-three is circled. Pressed so hard the paper is almost worn through. 
 Grandma Ruth sits {wetter == "schnee":all bundled up on a bench|on a bench in the sun}, knitting something gray. #sprecher:erzaehler
 An hour here every afternoon. It's cramped inside, not out here. Come by later, there'll be hot chocolate. #sprecher:omaRuth #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

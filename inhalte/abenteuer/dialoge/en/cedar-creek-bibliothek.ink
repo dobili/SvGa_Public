@@ -69,6 +69,8 @@ VAR schachbuchErkannt = false
 VAR amplatz = true
 VAR ablauf = "szene"
 VAR lesesaalMorgen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Mrs. Okafor
 
@@ -323,7 +325,7 @@ You've been looking all day like you need to talk to someone. #sprecher:juno #st
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {bretterVerteilt and nadelCedarCreek == 0: At the other boards they are still playing. #sprecher:erzaehler}
-{not abschiedGesehen:
+{ambroseDa():
     {
     - serieCedarCreekClubkampf >= 3:
         {hatKarteFingerzeig:Play the Pointer when you're stuck. It shows you the piece that wants to work.|Ask yourself which piece is standing worst. That's the one you move.} #sprecher:ambrose #stimmung:nachdenklich
@@ -492,7 +494,7 @@ Dex first, then me. Mine are harder – mate in two! #sprecher:mae #stimmung:lae
 This one is the Arabian. And this … #sprecher:mae #stimmung:laechelt
 She lowers her voice. #sprecher:erzaehler
 This is the smothered mate. The king has so many friends around him that he can't breathe. #sprecher:mae #stimmung:lacht
-{not abschiedGesehen:
+{ambroseDa():
     Mating patterns are like faces. Once you know one, you recognize it in any crowd. #sprecher:ambrose #stimmung:still
 }
 * [“Let's go.”]
@@ -551,7 +553,7 @@ Dex is coming, Juno's coming, Mrs. Okafor is keeping an eye on us. Are you comin
 A tally sheet in Miss Ashby's handwriting hangs at the desk: Ivy 14, Jonah 14. #sprecher:erzaehler
 The twins are playing at the long table. Quietly. #sprecher:erzaehler
 Neither says who's winning. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Fourteen to fourteen. The fairest score there is, and the most boring. #sprecher:ambrose #stimmung:lacht
 }
 -> END
@@ -703,3 +705,8 @@ Your pin is still with Mrs. Okafor. Go and get it. #sprecher:erzaehler
 {ablauf == "nacht": Mrs. Okafor is still sitting outside on her usual bench, her book closed, looking up at the dark windows of the library.|Mrs. Okafor sits outside on a bench, a book in her lap, and only briefly looks up.} #sprecher:erzaehler
 {ablauf == "nacht":The books are already asleep. I never quite am.|Inside, anyone can find me. Out here, only those who are looking.} #sprecher:okafor #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

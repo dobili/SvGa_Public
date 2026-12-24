@@ -22,6 +22,9 @@ VAR angesehenKellertuer = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Bibliothek
 
@@ -40,7 +43,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenGlobus = true
     An old globe with yellowed oceans. Some of the countries on it don't exist anymore. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         I'm looking for New Orleans. There. #sprecher:ambrose #stimmung:froh
         It's still there. #sprecher:ambrose #stimmung:froh
     }
@@ -53,7 +56,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenSchildFluestern = true
     A small sign hangs next to the window: “Please whisper.” #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Whispering. That I can do. #sprecher:ambrose #stimmung:laechelt
         You're the only one who can hear me anyway. #sprecher:ambrose #stimmung:laechelt
     }
@@ -90,7 +93,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenBoxerfoto = true
     A yellowed photo: a boxer with raised fists, and below it “Cedar Creek, 1923.” #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         A man with two talents. The second was the better one. #sprecher:ambrose #stimmung:laechelt
     }
 }
@@ -102,7 +105,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenWasserfleck = true
     A water stain on the wall, exactly in the shape of a knight. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         A knight. The water really made an effort. #sprecher:ambrose #stimmung:laechelt
     }
 }
@@ -134,8 +137,13 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenAutomat = true
     A machine for detergent and gum. One gumball costs one coin. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         One coin, one ball. No thanks, no word. Strange. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

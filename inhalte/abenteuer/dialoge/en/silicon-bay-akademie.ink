@@ -210,7 +210,7 @@ Let's see what you have against it. #sprecher:lin #stimmung:laechelt
     Well played. But I knew the position from theory until deep into the middlegame, and you didn't. #sprecher:lin #stimmung:laechelt
 }
 // Nach dem Abschied schweigt Ambrose (Entscheidung Q21-5); vorher fehlte die Bedingung.
-{not abschiedGesehen:
+{ambroseDa():
     {
     - serieSiliconBayClubkampf >= 3:
         {hatKarteZielkompass:Take the Goal Compass along. When the book ends, it tells you whether you've arrived.|Center, development, king. Check all three when the book ends.} #sprecher:ambrose #stimmung:laechelt
@@ -380,7 +380,7 @@ Theo turns around on his chair. On the screen a chessboard explodes into little 
 This is Atomic Chess. I learned it on the class trip, up at the geyser, from a ranger called Bell. #sprecher:theo #stimmung:froh
 Whoever captures sets off an explosion: the capturing piece and every piece around the square fly off the board, your own too, only pawns stay. #sprecher:theo #stimmung:laechelt
 I worked out every explosion in a spreadsheet. I still lose to Bell. #sprecher:theo #stimmung:nachdenklich
-{not abschiedGesehen and not (tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen):
+{ambroseDa():
     A game in which capturing is dangerous. Like a powder keg with rules. #sprecher:ambrose #stimmung:lacht
 }
 -> theo_atomschach_angebot
@@ -551,3 +551,8 @@ Not yet. Please. #sprecher:nova #stimmung:ernst
     -> END
 + [“Later.”]
     -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

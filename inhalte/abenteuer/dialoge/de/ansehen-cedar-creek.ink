@@ -22,6 +22,9 @@ VAR angesehenKellertuer = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Bibliothek
 
@@ -40,7 +43,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenGlobus = true
     Ein alter Globus mit vergilbten Meeren. Manche Länder darauf gibt es heute nicht mehr. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Ich suche New Orleans. Da. #sprecher:ambrose #stimmung:froh
         Es ist noch da. #sprecher:ambrose #stimmung:froh
     }
@@ -53,7 +56,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenSchildFluestern = true
     Neben dem Fenster hängt ein kleines Schild: „Bitte flüstern“. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Flüstern. Das kann ich. #sprecher:ambrose #stimmung:laechelt
         Mich hörst ohnehin nur du. #sprecher:ambrose #stimmung:laechelt
     }
@@ -90,7 +93,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenBoxerfoto = true
     Ein vergilbtes Foto: ein Boxer mit erhobenen Fäusten, darunter „Cedar Creek, 1923“. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Ein Mann mit zwei Talenten. Das zweite war das bessere. #sprecher:ambrose #stimmung:laechelt
     }
 }
@@ -102,7 +105,7 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenWasserfleck = true
     An der Wand ein Wasserfleck, genau in der Form eines Springers. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Ein Springer. Das Wasser hat sich Mühe gegeben. #sprecher:ambrose #stimmung:laechelt
     }
 }
@@ -134,8 +137,13 @@ VAR abschiedGesehen = false
 - else:
     ~ angesehenAutomat = true
     Ein Automat für Waschpulver und Kaugummi. Eine Kugel Kaugummi kostet eine Münze. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Eine Münze, eine Kugel. Kein Dank, kein Wort, sonderbar. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

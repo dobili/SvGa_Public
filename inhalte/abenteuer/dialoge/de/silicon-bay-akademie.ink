@@ -211,7 +211,7 @@ Mal sehen, was du dagegen hast. #sprecher:lin #stimmung:laechelt
     Gut gespielt. Aber ich kannte die Stellung bis weit ins Mittelspiel aus der Theorie, und du nicht. #sprecher:lin #stimmung:laechelt
 }
 // Nach dem Abschied schweigt Ambrose (Entscheidung Q21-5); vorher fehlte die Bedingung.
-{not abschiedGesehen:
+{ambroseDa():
     {
     - serieSiliconBayClubkampf >= 3:
         {hatKarteZielkompass:Nimm den Zielkompass mit. Wenn das Buch aufhört, sagt er dir, ob du angekommen bist.|Zentrum, Entwicklung, König. Prüf die drei, wenn das Buch aufhört.} #sprecher:ambrose #stimmung:laechelt
@@ -383,7 +383,7 @@ Theo dreht sich auf seinem Stuhl zu dir um. Auf dem Bildschirm explodiert ein Sc
 Das ist Atomschach. Hab ich auf der Klassenfahrt gelernt, oben am Geysir, von einer Rangerin namens Bell. #sprecher:theo #stimmung:froh
 Wer schlägt, löst eine Explosion aus: Die schlagende Figur und alle Figuren rund um das Feld fliegen vom Brett, eigene auch, nur Bauern nicht. #sprecher:theo #stimmung:laechelt
 Ich hab jede Explosion in einer Tabelle nachgerechnet. Trotzdem verliere ich gegen Bell. #sprecher:theo #stimmung:nachdenklich
-{not abschiedGesehen and not (tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen):
+{ambroseDa():
     Eine Partie, in der Schlagen gefährlich ist. Wie ein Pulverfass mit Regeln. #sprecher:ambrose #stimmung:lacht
 }
 -> theo_atomschach_angebot
@@ -556,3 +556,8 @@ Noch nicht. Bitte. #sprecher:nova #stimmung:ernst
     -> END
 + [„Später.“]
     -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

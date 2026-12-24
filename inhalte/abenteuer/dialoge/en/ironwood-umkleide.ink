@@ -12,6 +12,9 @@ VAR holzlaeuferGefunden = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 === schliessfach ===
 {
@@ -21,7 +24,7 @@ VAR abschiedGesehen = false
 - not hatLaterne:
     A locker with no name on it, the door sticks. Behind it, pitch darkness. #sprecher:erzaehler
     Without light you can't see a thing. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Edna sells lanterns, they said. A candle would have done for me. #sprecher:ambrose #stimmung:laechelt
     }
     -> END
@@ -30,7 +33,7 @@ VAR abschiedGesehen = false
 You hold the lantern up to the sticking locker. At the back, under an old helmet, lies a rook of pale wood. #sprecher:erzaehler
 ~ gibFund("holzturm")
 {
-- abschiedGesehen:
+- not ambroseDa():
     -> END
 - holzspringerGefunden and holzlaeuferGefunden:
     Knight, bishop, rook. Now they're all together. #sprecher:ambrose #stimmung:stolz
@@ -38,3 +41,8 @@ You hold the lantern up to the sticking locker. At the back, under an old helmet
     Another one from the same wood. The others are out there somewhere. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

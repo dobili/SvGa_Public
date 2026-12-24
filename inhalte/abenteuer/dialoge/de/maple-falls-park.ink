@@ -70,6 +70,7 @@ VAR amplatz = true
 VAR ablauf = "szene"
 VAR tageszeit = "tag"
 VAR hierKarte = ""
+VAR ambroseSprichtWieder = false
 
 // ---------------------------------------------------------------- Mr. Abernathy
 
@@ -98,7 +99,7 @@ Heute früh war ich unten am Teich und habe die Enten gezählt. Danach weiß ich
 * [„Wie sieht es aus?“]
     Klein, grün, mit Magnetfiguren. Daneben liegt ein Zettel mit Aufgaben, die ich nicht lösen kann. #sprecher:abernathy #stimmung:laechelt
     Und es steht eine Stellung darauf. Bitte nichts verschieben. #sprecher:abernathy #stimmung:laechelt
-- {not abschiedGesehen: Ein Mann, der Stellungen aufhebt. Das gefällt mir. #sprecher:ambrose #stimmung:laechelt}
+- {ambroseDa(): Ein Mann, der Stellungen aufhebt. Das gefällt mir. #sprecher:ambrose #stimmung:laechelt}
 -> END
 
 === bibliothekar_wartet ===
@@ -121,7 +122,7 @@ Nichts als Schachzüge, Zeile um Zeile. Unterschrift: A. W. #sprecher:abernathy 
 Du wohnst doch jetzt in Margarets Haus? Dann gehört das eher zu dir als zu mir. #sprecher:abernathy #stimmung:nachdenklich
 So etwas wirft man doch nicht einfach weg. Ich habe es abgeschrieben – behalt die Abschrift. #sprecher:abernathy #stimmung:laechelt
 // Nach dem Abschied (abschiedGesehen) erkennt {held} die Züge selbst; Ambrose spricht nicht mehr.
-{abschiedGesehen:
+{not ambroseDa():
     A. W. #sprecher:erzaehler
     Du erkennst die Züge. So beginnt seine Partie gegen Hale. #sprecher:erzaehler
     -> END
@@ -163,7 +164,7 @@ Es fehlt ein Bauer. #sprecher:ambrose #stimmung:lacht
 ~ parkbankBrettGefunden = true
 Auf der Bank liegt ein kleines grünes Brett mit Magnetfiguren. Daneben ein Zettel mit drei kleinen Diagrammen. #sprecher:erzaehler
 „Wer zieht, setzt in einem Zug matt.“ #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Ein Zug, {ambroseNenntNamen:{held}|Lehrling}. Sieh nach, wohin der König noch kann. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> parkbank_raetsel
@@ -246,7 +247,7 @@ Noch eine? Aber diesmal von vorn, mit allen Figuren. #sprecher:skaterJo #stimmun
 - else:
     Limo, bitte. Mit Eis. #sprecher:skaterJo #stimmung:lacht
 }
-{not abschiedGesehen:
+{ambroseDa():
     Du hast vergessen zu fragen, was hängt. #sprecher:ambrose #stimmung:nachdenklich
 }
 + [„Revanche.“]
@@ -286,7 +287,7 @@ Wer seinen König zuerst auf die letzte Reihe bringt, gewinnt. Ist Weiß zuerst 
 === jo_koenigsrennen_erstmals ===
 -> jo_koenigsrennen_regel ->
 Die Fernfahrer an der Raststätte spielen das um Kaffee. Ich spiel's um Limo. #sprecher:skaterJo #stimmung:lacht
-{not abschiedGesehen:
+{ambroseDa():
     Ein Rennen ohne Angriff. Merk dir, wie der König läuft. #sprecher:ambrose #stimmung:nachdenklich
 }
 Rennen wir? #sprecher:skaterJo #stimmung:laechelt
@@ -351,7 +352,7 @@ Du reichst Jo die kalte Zitronenlimo. Sie trinkt die halbe Flasche in einem Zug 
     Danke. {siegeMapleFallsSkaterJo >= 1:Du hast mich ja schon geschlagen|Du hast ja schon remis gehalten}, also verrat ich nicht mehr viel. #sprecher:skaterJo #stimmung:laechelt
     Nur so viel: Rückwärts zieh ich nicht gern. Revanche, wenn die Limo leer ist. #sprecher:skaterJo #stimmung:laechelt
 }
-{not abschiedGesehen:
+{ambroseDa():
     Eine Limonade für eine Schwäche. Ein guter Handel. #sprecher:ambrose #stimmung:lacht
 }
 Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
@@ -414,7 +415,7 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
     // Karten als Sammelbilder (Wunsch des Autors, 3.12.2026): eine alte Serie, noch heute gedruckt.
     Die Schachbilder sind eine uralte Serie. Gedruckt wird sie immer noch, und gesammelt auch. #sprecher:patel #stimmung:laechelt
     Münzen gibt es hier fürs Gewinnen. Bei mir wirst du sie wieder los. #sprecher:patel #stimmung:lacht
-    {ersteLektionBesprochen and not abschiedGesehen and not (tiefpunktGesehen and not versoehnungGesehen):
+    {ersteLektionBesprochen and ambroseDa():
         Man druckt sie also noch. Fürwahr, dann finde ich den Weg zu dir auch durch die neuen. #sprecher:ambrose #stimmung:laechelt #pause
     }
 }
@@ -514,14 +515,14 @@ Ins Geländer hat jemand Buchstaben geritzt: „M. W. + E. C. 1952“. #sprecher
 === parkbank_danach ===
 {parkbankRaetselBestanden:
     Drei Stellungen, dreimal matt in einem Zug. Du klappst das grüne Brett zu. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Gut gezählt. Der Herr mit der Thermoskanne sucht sein Brett – bring es ihm. #sprecher:ambrose #stimmung:laechelt
     - else:
         Mr. Abernathy wartet oben auf seiner Bank. Er sucht sein Brett bestimmt schon. #sprecher:erzaehler
     }
 - else:
     Bei einer Stellung entwischt der König noch. Der Zettel bleibt auf der Bank liegen. #sprecher:erzaehler
-    {not abschiedGesehen:
+    {ambroseDa():
         Einer entwischt dir noch. Zähl seine Felder, eins nach dem anderen. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
@@ -544,3 +545,8 @@ Lesen ist auch eine Art zu suchen. Nur im Sitzen. #sprecher:abernathy #stimmung:
 {hierKarte == "mapleFalls.diner": Jo sitzt im Diner, das Board unter dem Stuhl, und isst Pommes, eine nach der anderen.|Jo sitzt auf einer Bank am Rand des Parks, das Board quer über den Knien, und schraubt an einer Achse.} #sprecher:erzaehler
 {tageszeit == "tag":Mittagspause für die Rollen. Gleich geht es weiter.|Feierabend für die Rollen.} #sprecher:skaterJo #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

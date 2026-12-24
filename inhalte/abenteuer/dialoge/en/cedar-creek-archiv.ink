@@ -54,6 +54,9 @@ VAR ausgangMapleFallsVictor = ""
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Eingang
 // Beim ersten Betreten des Archivs (orte.json, cedarCreek.archiv, eingang).
@@ -202,7 +205,7 @@ He wrote back. One word. #sprecher:ambrose #stimmung:bitter
 
 
 === karton_alltag ===
-{abschiedGesehen:
+{not ambroseDa():
     The 1858 newspaper lies on top. You know what it says. #sprecher:erzaehler
     -> END
 }
@@ -214,9 +217,16 @@ He wrote back. One word. #sprecher:ambrose #stimmung:bitter
 === programmheft ===
 {
 - not erzaehlung1858Gesehen: -> programmheft_zu
+- newYorkBesprochen: -> programmheft_danach
+- not ambroseDa() and not abschiedGesehen: -> programmheft_still
 - erinnerungNewYorkBestanden: -> programmheft_danach
 - else: -> erinnerung
 }
+
+// Zwischen Tiefpunkt und Versöhnung schweigt Ambrose (22.12.2026): Seine Erinnerung wartet, bis er wieder spricht.
+=== programmheft_still ===
+“First American Chess Congress. New York, 1857.” Ambrose could surely tell you something about it. Not a word comes from the backpack, and you leave the booklet where it is. #sprecher:erzaehler
+-> END
 
 === programmheft_zu ===
 {archivGeordnet or nadelCedarCreek > 0:A thin, yellowed booklet, at the very bottom of the box. First the newspaper on top.|A thin, yellowed booklet. It's in a box you're not supposed to open yet.} #sprecher:erzaehler
@@ -224,7 +234,7 @@ He wrote back. One word. #sprecher:ambrose #stimmung:bitter
 
 === erinnerung ===
 “First American Chess Congress. New York, 1857.” A program booklet with an eagle on the cover. #sprecher:erzaehler #bild:erinnerungNewYork
-{abschiedGesehen: -> allein}
+{not ambroseDa(): -> allein}
 Ambrose makes a sound you've never heard from him. #sprecher:erzaehler
 I was there. I stood in the third row. #sprecher:ambrose #stimmung:stolz #musik:ambrose.walzer
 A boy from my city was playing a master from the West, Paulsen. The boy's name was Morphy. #sprecher:ambrose #stimmung:laechelt
@@ -257,7 +267,7 @@ Inside is a game, move by move: Paulsen against Morphy. #sprecher:erzaehler
     -> END
 }
 ~ newYorkBesprochen = true
-{abschiedGesehen:
+{not ambroseDa():
     Morphy sacrifices the queen, and you forget to breathe. You put the booklet back in the box. #sprecher:erzaehler #musik:aus
     -> END
 }
@@ -296,3 +306,7 @@ He looks toward the stairs. #sprecher:erzaehler
 Then again, there was never anyone to tell. #sprecher:ambrose #stimmung:nachdenklich #musik:karte
 -> END
 
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

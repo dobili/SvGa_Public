@@ -25,6 +25,9 @@ VAR abschiedGesehen = false
 VAR amplatz = true
 VAR ablauf = "szene"
 VAR hierKarte = ""
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 === boateng ===
 {not amplatz: -> boateng_unterwegs}
@@ -120,7 +123,7 @@ Das ist eine alte Schrift. Mein Großvater schrieb noch so, er war Lehrer in Acc
 Die Züge sind englisch notiert, K für König, Kt für Springer. #sprecher:boateng #stimmung:nachdenklich
 Er schreibt die Züge Zeile für Zeile in heutiger Notation auf einen Zettel und reicht ihn dir. #sprecher:erzaehler
 // Gutachten K1.6: Welche Partie es ist, bleibt offen bis zum Steg.
-{abschiedGesehen:
+{not ambroseDa():
     Es sind seine Züge. Von seiner eigenen Hand geschrieben. #sprecher:erzaehler #pause:2
 - else:
     Das sind Züge von mir. Von meiner eigenen Hand geschrieben. #sprecher:ambrose #stimmung:traurig #pause:2
@@ -151,3 +154,8 @@ Er schreibt die Züge Zeile für Zeile in heutiger Notation auf einen Zettel und
 {hierKarte == "cedarCreek.bibliothek":Mr. Boateng sitzt im Lesesaal vor einer aufgeschlagenen Zeitung und hat die Augen zu.|{ablauf == "nacht": Mr. Boateng sitzt noch auf der grünen Bank am Bahnsteig. Die Fenster des Waschsalons sind dunkel.|Mr. Boateng sitzt auf der grünen Bank am Bahnsteig, den Wäschekorb neben sich, und sieht den Gleisen nach.}} #sprecher:erzaehler
 {hierKarte == "cedarCreek.bibliothek":Mittagspause. Hier schleudert wenigstens nichts.|Die Maschinen haben Feierabend. Ich auch, ein bisschen.} #sprecher:boateng #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

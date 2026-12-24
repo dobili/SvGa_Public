@@ -76,6 +76,7 @@ VAR novaNachPartieGesehen = false
 VAR pauseNachRunde2Gesehen = false
 VAR vorrundePartieLaeuft = false
 VAR vorrundeNiederlagen = 0
+VAR halbfinaleNiederlagen = 0
 VAR nachspielregelGesagt = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
@@ -421,6 +422,7 @@ The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #
     You'll play again. #sprecher:turnierleiterin #stimmung:neutral
 - ausgangCapitalArenaHalbfinale == "niederlage":
     Lost. But the tournament allows a replay. #sprecher:turnierleiterin #stimmung:nachdenklich
+    {halbfinaleNiederlagen >= 4:Kade sits down and looks at the board for a long time, as if he had to learn it all over again. #sprecher:erzaehler}
     Once more against Kade? #sprecher:turnierleiterin #stimmung:nachdenklich
 - not halbfinaleVorherGesehen:
     -> halbfinale_vorher
@@ -868,7 +870,9 @@ A long banner hangs above the stage: “STATE CHAMPIONSHIP”. At one corner the
 - "sieg": Semifinal won. You play the final on the stage. #sprecher:turnierleiterin #stimmung:laechelt
 {rivale} is waiting up on the stage. #sprecher:turnierleiterin #stimmung:laechelt
 - "remis": Semifinal drawn. That isn't enough for the final. #sprecher:turnierleiterin #stimmung:neutral
-- else: The semifinal is lost. #sprecher:turnierleiterin #stimmung:neutral
+- else:
+    ~ halbfinaleNiederlagen = halbfinaleNiederlagen + 1
+    The semifinal is lost. #sprecher:turnierleiterin #stimmung:neutral
 }
 -> turnierleiterin
 

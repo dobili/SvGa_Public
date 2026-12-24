@@ -722,7 +722,7 @@ Beneath it a little brass plate: 2001. #sprecher:erzaehler
 
 === stahlbrett ===
 {kaufGesehen:
-    Where the steel board stood there's a pale patch on the table. Hank and Priya carried it out. #sprecher:erzaehler
+    Where the steel board stood there's an empty crate now. Hank and Priya carried the board out. #sprecher:erzaehler
     -> END
 }
 A chessboard of steel. The squares ground bright and tempered dark, the welds along the edge as thick as fingers. #sprecher:erzaehler #bild:stahlbrett

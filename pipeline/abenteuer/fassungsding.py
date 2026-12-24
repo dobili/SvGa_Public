@@ -32,6 +32,24 @@ KACHEL = 16
 # Felder um den Auslöser, in denen das erzählte Ding stehen muss (Schilder hängen am Pfosten daneben).
 UMKREIS = 3
 
+# Weitere Dinge, die nur diese Prüfung kennt (Wort im Text, Möbelname auf der Karte). Befunde vom 24.12.2026:
+# Limonadenglas im Pavillon, Tische und Aufsteller des Flohmarkts, Bildschirmtische im Nachspiel. Nicht in
+# GEGENSTAENDE, weil textgegenstand.py „Tisch“ schon über die Handlungen am Tisch prüft.
+WEITERE: dict[str, tuple[re.Pattern, re.Pattern]] = {
+    "limonade": (re.compile(r"\bLimo(?:nade\w*)?\b"), re.compile(r"limo", re.I)),
+    "tisch": (
+        re.compile(r"\b(?:\w+t|T)isch(?:e|en|chen)?\b"),
+        re.compile(r"tisch|table|pult|tresen|theke|board", re.I),
+    ),
+    "bildschirm": (re.compile(r"\bBildschirm\w*\b"), re.compile(r"bildschirm|monitor|screen|tv", re.I)),
+    "aufsteller": (re.compile(r"\bAufsteller\b"), re.compile(r"aufsteller|schild|tafel", re.I)),
+}
+
+_FLOHMARKT = (
+    "Vor dem Wochenende (nadelMapleFalls < 1) nennt der Knoten nur das Wohnmobil und den Zettel; die Tische "
+    "stehen im Zweig danach."
+)
+
 # Schlüssel „Karte|Fassung|Auslöser|Ding“ → Grund. Nur mit Grund, der am Bild oder Text geprüft ist.
 GEPRUEFT: dict[str, str] = {
     "mapleFalls.park|maple-falls-park-steg-neu.json|steg|schild": (
@@ -45,6 +63,19 @@ GEPRUEFT: dict[str, str] = {
     "crossroads.aussen|crossroads-aussen-gatter-offen.json|viehgatter|schild": (
         "Mit gatterschluessel springt der Knoten nach viehgatter_offen; "
         "das Schild am Gatter wird nicht gelesen."
+    ),
+    # Verschärfung vom 24.12.2026 (WEITERE): Text je Fassung gelesen, das Ding steht in einem anderen Zweig.
+    "wegMapleCedar.landstrasse|weg-maple-cedar-landstrasse-flohmarkt-leer.json|ereignisFlohmarkt|tisch": (
+        _FLOHMARKT
+    ),
+    "wegMapleCedar.landstrasse|weg-maple-cedar-landstrasse-gatter-offen-leer.json|ereignisFlohmarkt|tisch": (
+        _FLOHMARKT
+    ),
+    "riverton.aussen|riverton-aussen-nachspiel.json|bildschirmtische|bildschirm": (
+        "Im Nachspiel (ausgangCapitalArenaFinale gesetzt) sagt der Knoten „Kein Kabel, kein Bildschirm“."
+    ),
+    "wegRivertonIronwood.bruecke|weg-riverton-ironwood-2-ohne-tische.json|ereignisBrueckenbauern|tisch": (
+        "Ab nadelIronwood >= 1 sagt der Knoten, dass Dime die Klapptische weggeräumt hat."
     ),
 }
 
@@ -94,6 +125,12 @@ def knotentext(dialog: str, daten: Path = DATEN) -> str:
     return "\n".join(z for z in sauber if z)
 
 
+def erzaehlte_dinge(text: str) -> dict[str, re.Pattern]:
+    """Ding im Text → Muster für seinen Möbelnamen. Beispiel: „ein Glas Limonade“ → {"limonade": …}."""
+    dinge = {ding: GEGENSTAENDE[ding][1] for ding in _dinge(text)}
+    return dinge | {ding: moebel for ding, (wort, moebel) in WEITERE.items() if wort.search(text)}
+
+
 def _moebel_nah(objekte: list[dict], ziel: set, muster: re.Pattern) -> bool:
     return any(
         o.get("type") == "moebel" and muster.search(o["name"]) and _nah(_felder(o), ziel) for o in objekte
@@ -113,8 +150,7 @@ def _pruefe_karte(angabe: dict, dialoge: dict[str, str], daten: Path) -> list[Fu
         fassung = _objekte(pfad)
         for ausl in (o for o in fassung if o.get("type") == "ausloeser" and o["name"] in dialoge):
             ziel = _felder(ausl)
-            for ding in _dinge(knotentext(dialoge[ausl["name"]], daten)):
-                muster = GEGENSTAENDE[ding][1]
+            for ding, muster in erzaehlte_dinge(knotentext(dialoge[ausl["name"]], daten)).items():
                 if _moebel_nah(basis, ziel, muster) and not _moebel_nah(fassung, ziel, muster):
                     funde.append(Fund(angabe["kennung"], Path(datei).name, ausl["name"], ding))
     return funde

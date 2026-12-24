@@ -169,12 +169,15 @@ for (const format of [
       await expect(page.locator(".abenteuer-dialog-text")).toHaveAttribute("data-schwenk", "ja");
       await page.locator(".abenteuer-dialog-weiter").click();
       await amZiel(page, SPRUNG_MS);
-      const zurueck = await kamera(page);
+      // Der Held hat sich nicht bewegt, die Kamera ist ein Stück gefahren und wieder bei ihm. Der Sprung
+      // wirkt mit dem nächsten Bild der Szene, die Zeile steht schon davor (rot unter Last, 24.12.2026).
+      const weg = async (): Promise<number> => {
+        const jetzt = await kamera(page);
+        return Math.hypot(bibliothek.x - jetzt.x, bibliothek.y - jetzt.y);
+      };
+      await expect.poll(weg, { timeout: SPRUNG_MS }).toBeGreaterThan(MINDESTWEG);
       await foto(page, "2-zurueck");
-      // Der Held hat sich nicht bewegt, die Kamera ist ein Stück gefahren und wieder bei ihm.
       expect(await kachel(page)).toBe(feld);
-      const weg = Math.hypot(bibliothek.x - zurueck.x, bibliothek.y - zurueck.y);
-      expect(weg).toBeGreaterThan(MINDESTWEG);
     });
   });
 }

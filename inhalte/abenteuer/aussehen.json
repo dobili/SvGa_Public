@@ -286,6 +286,14 @@
       "passt": ["haar", "hemd", "latzhose"],
       "traegt": ["stiefel"]
     },
+    "gus": {
+      "beschreibung": "graue Haare, grauer Schnurr- und Kinnbart, orange Warnweste über grauem Hemd",
+      "passt": ["bart", "haar", "hemd", "weste"]
+    },
+    "hank": {
+      "beschreibung": "graue Wollmütze, Stoppelbart, dunkelblauer Arbeitsanzug mit Leuchtstreifen, Handschuhe",
+      "passt": ["bart", "latzhose", "muetze"]
+    },
     "haraldsen": {
       "beschreibung": "Wollmütze mit Bommel, weißer Vollbart, Norwegerpullover",
       "passt": ["bart", "muetze", "pullover"],

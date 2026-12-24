@@ -4,34 +4,37 @@ Warum: Befund von S3 (23.12.2026): „Eine Frau in dunkelblauer Uniform“ trug 
 hatte im Text zwei Zöpfe und im Bild einen. Die Sätze waren älter als die Bilder, und keine Prüfung
 verglich beides.
 
-Vorgehen: Jeder Satz einer Erzählzeile in Ink (de), der ein Wort für Kleidung, Haare, Kopfbedeckung oder
-ein getragenes Ding nennt (MERKMALE), gehört zu einer Person: zu der, deren Name im Satz steht, sonst zu
-der, deren Dialog der Knoten ist (orte.json). Das Merkmal muss bei dieser Person in
+Vorgehen: Jeder Satz einer Erzählzeile in Ink (de und en, seit 24.12.2026), der ein Wort für Kleidung,
+Haare, Kopfbedeckung oder ein getragenes Ding nennt (MERKMALE), gehört zu einer Person: zu der,
+deren Name im Satz steht, sonst zu der, deren Dialog der Knoten ist (orte.json). Das Merkmal muss bei dieser Person in
 ``inhalte/abenteuer/aussehen.json`` stehen, unter ``passt`` (das Bild zeigt es) oder ``traegt`` (ein Ding,
 das im Bild fehlen darf, etwa Junos Rucksack). Dort trägt nur ein, wer Porträt UND Spielfigur angesehen
 hat; ``beschreibung`` sagt, was sie zeigen, und dient als Vorlage für neue Texte. Sachen des Helden („dein
-Rucksack“) und wörtliche Rede zählen nicht.
-Grenzen: Farben, Alter und Zeilen über Personen ohne Namen in fremden Dialogen sieht das Werkzeug nicht;
-Englisch und die Texte in texte/de.json prüft es nicht.
+Rucksack“) und wörtliche Rede zählen nicht. Dazu kommen alle Texte aus texte/de.json und
+texte/en.json: Person ist, wessen Name im Satz oder im Schlüssel steht („moment.lin.vorsichtig“ → Dr. Lin).
+Grenzen: Farben, Alter und Zeilen über Personen ohne Namen in fremden Dialogen sieht das Werkzeug nicht.
 
 Jeder Fund ist behoben, steht mit Grund in ``GEPRUEFT`` (ein anderes Ding ist gemeint) oder in ``OFFEN``
 (gemeldet, Text folgt). Der Dauertest (pipeline/tests/test_abenteuer_aussehen.py) meldet neue Funde und
 Einträge ohne Fund. Regel: MENSCHLICHES_AUGE G1.
 
 Aufruf: ``python -m pipeline.abenteuer.aussehen [--alle]``.
-Abhängigkeiten: aussehen.json, aussehen_geprueft.py, orte.json, texte/de.json, dialoge/de.
+Abhängigkeiten: aussehen.json, aussehen_geprueft.py, aussehen_englisch.py, orte.json, texte und dialoge.
 """
 
 import json
 import re
 import sys
+from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
+from pipeline.abenteuer.aussehen_englisch import MERKMALE_ENGLISCH
 from pipeline.abenteuer.aussehen_geprueft import GEPRUEFT, OFFEN
 
 DATEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
+SPRACHEN = ("de", "en")
 
 # Merkmal → Wortformen (Wortende zählt, damit „Strohhut“ und „Trainingsjacke“ gefunden werden).
 MERKMALE = {
@@ -63,7 +66,7 @@ MERKMALE = {
     "bluse": r"Bluse",
     "kleid": r"Kleid",
     "rock": r"(?:Rock|Jeansrock)",
-    "latzhose": r"(?:Latzhose|Overall)",
+    "latzhose": r"(?:Latzhose|Overall|Blaumann)",
     "hose": r"(?![Ll]atz)\w*[Hh]ose",
     "laufkleidung": r"Laufkleidung",
     "oelzeug": r"Ölzeug",
@@ -77,12 +80,19 @@ MERKMALE = {
     "pfeife": r"\w*[Pp]feife",
     "fernrohr": r"Fernrohr",
 }
-_MUSTER = {m: re.compile(rf"(?<![\wÄÖÜäöüß]){w}(?![\wäöüß])") for m, w in MERKMALE.items()}
-_HELD = re.compile(r"\b(?:dein\w*|dir|du|Du)\b[^,.:]*$")
-_REDE = re.compile(r"„[^“]*“")
+_MUSTER = {
+    "de": {m: re.compile(rf"(?<![\wÄÖÜäöüß]){w}(?![\wäöüß])") for m, w in MERKMALE.items()},
+    "en": {m: re.compile(rf"(?<![\w-]){w}(?!\w)") for m, w in MERKMALE_ENGLISCH.items()},
+}
+_HELD = {
+    "de": re.compile(r"\b(?:dein\w*|dir|du|Du)\b[^,.:]*$"),
+    "en": re.compile(r"\b[Yy]ou(?:rs?)?\b[^,.:]*$"),
+}
+_REDE = re.compile(r"„[^“]*“|“[^”]*”")
 # Titel und Artikel, die allein kein Name sind („Frau Schulz“ ist nicht „Frau“).
 _TITEL = "Der Die Das Ein Eine Frau Herr Mr. Mrs. Miss Dr. Oma Opa Onkel Tante Coach Doktor Kapitän".split()
 _TITEL += "Trainer Rangerin Junge Mädchen GM IM FM WGM WIM Prof. Jemand".split()
+_TITEL += "The Grandma Grandpa Uncle Aunt Captain Someone Mama".split()
 
 
 @dataclass(frozen=True)
@@ -94,6 +104,7 @@ class Fund:
     stelle: str
     zeile: int
     satz: str
+    sprache: str = "de"
 
     @property
     def schluessel(self) -> str:
@@ -108,9 +119,16 @@ def lade_aussehen(daten: Path = DATEN) -> dict[str, dict]:
 
 
 @cache
-def _personen(daten: Path) -> tuple[dict[str, str], dict[str, str]]:
-    """(Name im Text → Bildname, Dialogknoten „datei.knoten“ → Bildname) aus orte.json und texte/de.json."""
-    texte = json.loads((daten / "texte" / "de.json").read_text(encoding="utf-8"))
+def _texte(daten: Path, sprache: str) -> dict[str, str]:
+    """Alle Texte der Sprache (Schlüssel → Text); leer, wenn es die Datei nicht gibt."""
+    pfad = daten / "texte" / f"{sprache}.json"
+    return json.loads(pfad.read_text(encoding="utf-8")) if pfad.exists() else {}
+
+
+@cache
+def _personen(daten: Path, sprache: str = "de") -> tuple[dict[str, str], dict[str, str]]:
+    """(Name im Text → Bildname, Dialogknoten „datei.knoten“ → Bildname) aus orte.json und den Texten."""
+    texte = _texte(daten, sprache)
     namen: dict[str, str] = {}
     knoten: dict[str, str] = {}
     for ort in json.loads((daten / "orte.json").read_text(encoding="utf-8"))["orte"]:
@@ -140,14 +158,22 @@ def person_am_knoten(knoten: dict[str, str], stelle: str) -> str | None:
     return None
 
 
-def merkmale_im_satz(satz: str) -> list[str]:
+def person_im_schluessel(bilder: set[str], schluessel: str) -> str | None:
+    """Person, deren Name ein Teil des Textschlüssels ist. Beispiel: „tisch.figur.bigJoe.sieg“ → „big-joe“."""
+    teile = [re.sub(r"(?<!^)(?=[A-Z])", "-", teil).lower() for teil in schluessel.split(".")]
+    return next((teil for teil in teile if teil in bilder), None)
+
+
+def merkmale_im_satz(satz: str, sprache: str = "de") -> list[str]:
     """Merkmale, die der Satz jemand anderem als dem Helden gibt, ohne wörtliche Rede.
 
     Beispiel: „Ein Mann mit Strohhut sieht auf deine Jacke.“ → ["strohhut"].
     """
     rein = _REDE.sub(" ", satz)
     return [
-        m for m, w in _MUSTER.items() if any(not _HELD.search(rein[: t.start()]) for t in w.finditer(rein))
+        m
+        for m, w in _MUSTER[sprache].items()
+        if any(not _HELD[sprache].search(rein[: t.start()]) for t in w.finditer(rein))
     ]
 
 
@@ -168,28 +194,39 @@ def _teile(text: str) -> list[str]:
     return [s for s in re.split(r"[|{}]|(?<!Mr\.)(?<!Mrs\.)(?<!Dr\.)(?<=[.!?])\s+", ohne) if s.strip()]
 
 
-def funde(daten: Path = DATEN) -> list[Fund]:
-    """Alle Merkmale im Text, die in aussehen.json bei der Person fehlen, je Schlüssel einmal."""
-    namen, knoten = _personen(daten)
-    aussehen = lade_aussehen(daten)
-    einmal: dict[str, Fund] = {}
-    for pfad in sorted((daten / "dialoge" / "de").glob("*.ink")):
+def _erzaehlzeilen(daten: Path, sprache: str) -> Iterator[tuple[str, int, str]]:
+    """(Stelle „datei.knoten“, Zeile, Text) jeder Erzählzeile der Dialoge einer Sprache."""
+    for pfad in sorted((daten / "dialoge" / sprache).glob("*.ink")):
         stelle = pfad.stem
         for nummer, roh in enumerate(pfad.read_text(encoding="utf-8").split("\n"), 1):
             if kopf := re.match(r"=+\s*(?:function\s+)?(\w+)", roh):
                 stelle = f"{pfad.stem}.{kopf[1]}"
             text, _, marken = roh.strip().partition(" #")
-            if "sprecher:erzaehler" not in marken or text.startswith("//"):
-                continue
+            if "sprecher:erzaehler" in marken and not text.startswith("//"):
+                yield stelle, nummer, text
+
+
+def funde(daten: Path = DATEN) -> list[Fund]:
+    """Alle Merkmale im Text, die in aussehen.json bei der Person fehlen, je Schlüssel einmal."""
+    aussehen = lade_aussehen(daten)
+    einmal: dict[str, Fund] = {}
+    for sprache in SPRACHEN:
+        namen, knoten = _personen(daten, sprache)
+        bilder = {*namen.values(), *aussehen}
+        zeilen = [(s, n, t, person_am_knoten(knoten, s)) for s, n, t in _erzaehlzeilen(daten, sprache)]
+        zeilen += [
+            (f"texte.{k}", 0, t, person_im_schluessel(bilder, k)) for k, t in _texte(daten, sprache).items()
+        ]
+        for stelle, nummer, text, zustaendig in zeilen:
             for satz in _teile(text):
-                gefunden = merkmale_im_satz(satz)
-                person = gefunden and (person_im_satz(namen, satz) or person_am_knoten(knoten, stelle))
+                gefunden = merkmale_im_satz(satz, sprache)
+                person = gefunden and (person_im_satz(namen, satz) or zustaendig)
                 if not person:
                     continue
                 eintrag = aussehen.get(person, {})
                 for merkmal in gefunden:
                     if merkmal not in [*eintrag.get("passt", []), *eintrag.get("traegt", [])]:
-                        fund = Fund(person, merkmal, stelle, nummer, satz.strip())
+                        fund = Fund(person, merkmal, stelle, nummer, satz.strip(), sprache)
                         einmal.setdefault(fund.schluessel, fund)
     return list(einmal.values())
 
@@ -208,7 +245,7 @@ def veraltete(alle: list[Fund]) -> list[str]:
 def zeile_fuer(fund: Fund) -> str:
     """Eine Zeile der Liste, mit dem Bild der Person als Vorlage."""
     bild = lade_aussehen().get(fund.person, {}).get("beschreibung", "kein Eintrag in aussehen.json")
-    return f"{fund.schluessel} (Zeile {fund.zeile}): „{fund.satz[:110]}“ – Bild: {bild}"
+    return f"{fund.schluessel} ({fund.sprache}, Zeile {fund.zeile}): „{fund.satz[:110]}“ – Bild: {bild}"
 
 
 def main(argumente: list[str] | None = None) -> int:

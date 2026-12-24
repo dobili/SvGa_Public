@@ -61,3 +61,48 @@ def test_neuer_widerspruch_faellt_auf(tmp_path: Path):
         encoding="utf-8",
     )
     assert [f.schluessel for f in a.funde(tmp_path)] == ["juno:zoepfe:x.juno"]
+
+
+def test_englisch_kennt_dieselben_merkmale():
+    assert set(a.MERKMALE_ENGLISCH) == set(a.MERKMALE)
+
+
+def test_merkmale_im_englischen_satz():
+    def merkmale(satz: str) -> list[str]:
+        return a.merkmale_im_satz(satz, "en")
+
+    assert merkmale("A man in a straw hat looks at your jacket.") == ["strohhut"]
+    assert merkmale("A girl with red pigtails and a knitted hat.") == ["muetze", "zoepfe"]
+    assert merkmale("A young woman with a hard hat waves.") == ["helm"]
+    assert merkmale("Buck slams the hood, then it would be a tie.") == []
+    assert merkmale("“Nice cap,” he says.") == []
+
+
+def test_person_im_schluessel():
+    assert a.person_im_schluessel({"big-joe"}, "tisch.figur.bigJoe.sieg.1") == "big-joe"
+    assert a.person_im_schluessel({"big-joe"}, "ort.mapleFalls.name") is None
+
+
+def test_englischer_dialog_und_spieltext_fallen_auf(tmp_path: Path):
+    """Der Widerspruch steht nur im englischen Dialog oder nur im Spieltext: beides ist ein Fund."""
+    (tmp_path / "dialoge" / "en").mkdir(parents=True)
+    (tmp_path / "texte").mkdir()
+    (tmp_path / "texte" / "de.json").write_text(
+        '{"figur.juno.name": "Juno", "moment.juno.froh": "Sie rückt die Mütze zurecht."}', encoding="utf-8"
+    )
+    (tmp_path / "texte" / "en.json").write_text('{"figur.juno.name": "Juno"}', encoding="utf-8")
+    (tmp_path / "orte.json").write_text(
+        '{"orte": [{"figuren": [{"sprite": "figuren/juno.png", '
+        '"name": "figur.juno.name", "dialog": "x.juno"}]}]}',
+        encoding="utf-8",
+    )
+    (tmp_path / "aussehen.json").write_text(
+        '{"personen": {"juno": {"beschreibung": "gelbe Jacke", "passt": ["jacke"]}}}', encoding="utf-8"
+    )
+    (tmp_path / "dialoge" / "en" / "x.ink").write_text(
+        "=== juno ===\nA girl with braids zips up her jacket. #sprecher:erzaehler\n", encoding="utf-8"
+    )
+    assert [f.schluessel for f in a.funde(tmp_path)] == [
+        "juno:muetze:texte.moment.juno.froh",
+        "juno:zoepfe:x.juno",
+    ]

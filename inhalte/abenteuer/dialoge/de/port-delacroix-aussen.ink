@@ -130,6 +130,7 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
 Am Morgen rollt der Wüstenzug nach Westen in den Bahnhof ein. Mama bleibt hier; das Notzelt braucht sie noch ein paar Tage. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen #fahrzeug:wuestenzugFahrt>ankunft
 Fahr, {held}. In sechs Monaten bist du weitergekommen als ich in fünfundzwanzig Jahren. #sprecher:mutter #stimmung:laechelt
+Hinter dem Canyon liegt Desert Springs. Miss Odile sagt, da spielt ein Mädchen, das schneller opfert, als andere denken. #sprecher:mutter #stimmung:laechelt
 Ich hole dich ein. #sprecher:mutter #stimmung:laechelt
 * [Mama umarmen]
 - Sie riecht nach Desinfektionsmittel und Meer. #sprecher:erzaehler

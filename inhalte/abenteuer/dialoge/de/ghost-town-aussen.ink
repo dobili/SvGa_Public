@@ -239,6 +239,7 @@ Am Nachmittag flimmert die Hitze über dem Gehsteig. Juno klebt Zettel ins Tageb
 Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt neben dir eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 Glitzer ist für alles, was man nicht vergessen will. Das ist die Regel. #sprecher:juno #stimmung:froh
 Ich hab sie gemacht. #sprecher:juno #stimmung:froh
+{not arenaGesehen: Morgen geht es zum See. Und hinter dem See wartet die Capital Arena, das schreib ich noch dazu. #sprecher:juno #stimmung:froh}
 Draußen liegt Mondlicht auf den Brettern. Die Stadt kommt dir nicht mehr leer vor. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck #gehe:juno>saloonTuer>nebenbei;mutter>saloonTuer>nebenbei
 Sie kommt dir vor wie etwas, das fertig ist. #sprecher:erzaehler
 Ambrose wartet am Ende des Gehsteigs, wo die Bretter aufhören. #sprecher:erzaehler #geist:ambrose

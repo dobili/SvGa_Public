@@ -232,6 +232,7 @@ In the afternoon the heat shimmers over the boardwalk. Juno glues slips of paper
 It smells of beans from the saloon; Mr. Pruitt is cooking. Next to you, Juno is gluing a whole game into the journal; inside, {rivale} said you're not allowed to do that. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 Glitter is for everything you don't want to forget. That's the rule. #sprecher:juno #stimmung:froh
 I made it. #sprecher:juno #stimmung:froh
+{not arenaGesehen: Tomorrow we go to the lake. And beyond the lake the Capital Arena is waiting, I'm writing that down, too. #sprecher:juno #stimmung:froh}
 Outside, moonlight lies on the boards. The town doesn't seem empty to you anymore. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck #gehe:juno>saloonTuer>nebenbei;mutter>saloonTuer>nebenbei
 It seems like something that is finished. #sprecher:erzaehler
 Ambrose is waiting at the end of the boardwalk, where the planks stop. #sprecher:erzaehler #geist:ambrose

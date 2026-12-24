@@ -30,6 +30,7 @@ VAR tageszeit = "tag"
 VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
 VAR postkarteGefunden = false
+VAR lagerfeuerGesehen = false
 VAR lieferungFuerDolores = false
 VAR gatterschluessel = false
 VAR varianteDreischachGelernt = false
@@ -181,6 +182,7 @@ Dein Telefon summt. Mae: „Den Fernwanderweg hoch bis zur Schutzhütte, von da 
 Es wird ein langer Abend, an einem Tisch aus vier Tischen, zwischen Menschen aus acht Städten. Du kennst jeden. #sprecher:erzaehler #musik:crossroads #geraeusch:kaffeehaus
 Du weißt, wie jeder von ihnen spielt. Was jeder übersieht. #sprecher:erzaehler
 Was jeder kann, das du nie können wirst. #sprecher:erzaehler
+{not lagerfeuerGesehen: Zwischendurch summt dein Telefon. Mae: „Das Holz fürs Lagerfeuer liegt schon. Wann kommt ihr ins Camp?“ #sprecher:erzaehler #klang:handy}
 {not abschiedGesehen:
     Weißt du, was das ist? Ein Kaffeehaus. #sprecher:ambrose #stimmung:still
     Es sieht nicht so aus. Aber es ist eines. #sprecher:ambrose #stimmung:still

@@ -30,6 +30,7 @@ VAR tageszeit = "tag"
 VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
 VAR postkarteGefunden = false
+VAR lagerfeuerGesehen = false
 VAR lieferungFuerDolores = false
 VAR gatterschluessel = false
 VAR varianteDreischachGelernt = false
@@ -181,6 +182,7 @@ Your phone buzzes. Mae: “Up the long-distance trail to the shelter hut, from t
 It turns into a long evening, at a table made of four tables, among people from eight towns. You know every one of them. #sprecher:erzaehler #musik:crossroads #geraeusch:kaffeehaus
 You know how each of them plays. What each one overlooks. #sprecher:erzaehler
 What each one can do that you never will. #sprecher:erzaehler
+{not lagerfeuerGesehen: In between, your phone buzzes. Mae: “The wood for the campfire is ready. When are you coming to camp?” #sprecher:erzaehler #klang:handy}
 {not abschiedGesehen:
     Do you know what this is? A coffeehouse. #sprecher:ambrose #stimmung:still
     It doesn't look like one. But it is. #sprecher:ambrose #stimmung:still

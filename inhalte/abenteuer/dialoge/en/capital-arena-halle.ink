@@ -551,6 +551,10 @@ And not even that one alone. #sprecher:ambrose #stimmung:lacht
 - not vorDemFinaleGesehen: -> vor_dem_finale
 - ausgangCapitalArenaFinale == "" or ausgangCapitalArenaFinale == "abgebrochen": -> finale_angebot
 - not finaleBesprochen: -> nach_dem_finale
+- abschiedGesehen:
+    It's gotten quieter in here. I like it better this way. #sprecher:victor #stimmung:laechelt
+    My father asked how it was. Not how it ended. #sprecher:victor #stimmung:laechelt
+    -> END
 - else:
     Rematch? Anytime. #sprecher:victor #stimmung:froh
     But not today. Today we celebrate. #sprecher:victor #stimmung:froh
@@ -665,7 +669,7 @@ Your hands aren't shaking anymore. #sprecher:erzaehler #pause:2
 {rivale} snatches the score sheet off the table and runs. Off the stage, down the center aisle, the sheet held high overhead like a flag. #sprecher:erzaehler #musik:victor.lauf #gehe:victor>halleAusgang>rennt
 Father! Look at how we played! #sprecher:victor #stimmung:lacht
 That's the most beautiful game I've ever … #sprecher:victor #stimmung:lacht
-The rest is drowned out. A two-finger whistle, a trumpet, Big Joe bellowing something with “buddy” in it, Mira shouting: “Again! Now!” #sprecher:erzaehler
+The rest is drowned out. A two-finger whistle, a trumpet, Big Joe bellowing something with “pal” in it, Mira shouting: “Again! Now!” #sprecher:erzaehler
 Juno runs into you. She's lost both journals and doesn't notice. #sprecher:erzaehler #gehe:juno>held>rennt
 How am I supposed to write this down? #sprecher:juno #stimmung:froh
 * [Look over her shoulder]
@@ -822,6 +826,8 @@ This makes our statement twice as weighty. I'll submit it today – thank you. #
 
 === turniertafel ===
 {
+- abschiedGesehen:
+    The tournament board has been wiped clean. Only at the very bottom it still says, in chalk: “Honestly played.” #sprecher:erzaehler
 - vorrundeGeschafft:
     On the board your name stands in the {ausgangCapitalArenaHalbfinale == "sieg":final|semifinal}. Underneath, in chalk: “Played honestly.” #sprecher:erzaehler
 - else:

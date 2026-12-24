@@ -238,19 +238,27 @@ On the board of light, the pieces arrange themselves into a new position. #sprec
 // Probe als Angebot), „wiedersehen“ (Neues Spiel+, dann die erste Lektion), sonst Ende (Gespräch
 // allein mit Ambrose, ambrose_rat).
 === regeln_menue ===
-- (menue)
+-> menue
+
+// Zurück im Menü eine kurze Zeile (Prüfrunde 24.12.2026): Unter der langen Erklärung lag die letzte
+// Antwort sonst unter dem Rand.
+= nochmal
+What else? #sprecher:ambrose #stimmung:laechelt
+-> menue
+
+= menue
 + [“How do the pieces move?”]
     -> figuren_menue ->
-    -> menue
+    -> nochmal
 + [“What is the goal?”]
     -> regel_ziel ->
-    -> menue
+    -> nochmal
 + [“What is castling?”]
     -> regel_rochade ->
-    -> menue
+    -> nochmal
 + [“What is en passant?”]
     -> regel_en_passant ->
-    -> menue
+    -> nochmal
 + [“That's enough, let's go on.”]
     -> regeln_ende
 
@@ -335,7 +343,7 @@ Black is to move and can go nowhere. No check, no move: that is a draw. Annoying
 Castling. Once in the game, king and rook may move together. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade
 The king steps two squares to the side, and the rook comes to stand right beside him on the other side. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade.1
 That only works if neither has moved yet and nothing stands in between. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
-And the king may not be in check, nor step onto an attacked square on his way. To the other side it is called long castling. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
+And the king may not be in check, nor step onto an attacked square on his way. To the other side it is called queenside castling. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
 ->->
 
 === regel_en_passant ===

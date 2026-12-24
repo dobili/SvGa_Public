@@ -239,19 +239,27 @@ Auf dem Brett aus Licht stellen sich die Figuren zu einer neuen Stellung auf. #s
 // Probe als Angebot), „wiedersehen“ (Neues Spiel+, dann die erste Lektion), sonst Ende (Gespräch
 // allein mit Ambrose, ambrose_rat).
 === regeln_menue ===
-- (menue)
+-> menue
+
+// Zurück im Menü eine kurze Zeile (Prüfrunde 24.12.2026): Unter der langen Erklärung lag die letzte
+// Antwort sonst unter dem Rand.
+= nochmal
+Was noch? #sprecher:ambrose #stimmung:laechelt
+-> menue
+
+= menue
 + [„Wie ziehen die Figuren?“]
     -> figuren_menue ->
-    -> menue
+    -> nochmal
 + [„Was ist das Ziel?“]
     -> regel_ziel ->
-    -> menue
+    -> nochmal
 + [„Was ist die Rochade?“]
     -> regel_rochade ->
-    -> menue
+    -> nochmal
 + [„Was ist en passant?“]
     -> regel_en_passant ->
-    -> menue
+    -> nochmal
 + [„Das reicht, lass uns weitermachen.“]
     -> regeln_ende
 

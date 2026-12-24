@@ -556,6 +556,10 @@ Und den nicht einmal allein. #sprecher:ambrose #stimmung:lacht
 - not vorDemFinaleGesehen: -> vor_dem_finale
 - ausgangCapitalArenaFinale == "" or ausgangCapitalArenaFinale == "abgebrochen": -> finale_angebot
 - not finaleBesprochen: -> nach_dem_finale
+- abschiedGesehen:
+    Es ist leiser geworden hier drin. So gefällt es mir besser. #sprecher:victor #stimmung:laechelt
+    Mein Vater hat gefragt, wie es war. Nicht, wie es ausging. #sprecher:victor #stimmung:laechelt
+    -> END
 - else:
     Revanche? Jederzeit. #sprecher:victor #stimmung:froh
     Aber nicht heute. Heute feiern wir. #sprecher:victor #stimmung:froh
@@ -828,6 +832,8 @@ Damit wiegt unsere Aussage doppelt so schwer. Ich reiche das heute noch nach –
 
 === turniertafel ===
 {
+- abschiedGesehen:
+    Die Turniertafel ist abgewischt. Nur ganz unten steht noch, mit Kreide: „Ehrlich gespielt.“ #sprecher:erzaehler
 - vorrundeGeschafft:
     An der Tafel steht dein Name im {ausgangCapitalArenaHalbfinale == "sieg":Finale|Halbfinale}. Darunter, mit Kreide: „Ehrlich gespielt.“ #sprecher:erzaehler
 - else:

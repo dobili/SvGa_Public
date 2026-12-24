@@ -216,7 +216,7 @@ Du weißt, was ich mir in Ghost Town gewünscht habe. Eine so schöne Partie hab
 - Ich weiß es nicht. Ich habe es nicht nachgerechnet. #sprecher:ambrose #stimmung:lacht
 Ich wollte nicht. #sprecher:ambrose #stimmung:lacht
 // Fall 7 der strengen Prüfung Akt 4 (9.12.2026): erst ein kurzes Stück im Bild, außer Sicht weiter zum Ausgang.
-Unten machen sich {rivale} und {rv_sein} Vater auf den Weg, das Formular zwischen sich, jeder hält eine Ecke. Graham Hale hat keinen Stift in der Hand. #sprecher:erzaehler #gehe:victorAbschied>30,40;grahamAbschied>30,41 #schwenk:victorAbschied
+Unten machen sich {rivale} und {rv_sein} Vater auf den Weg, das Formular zwischen sich, jeder hält eine Ecke. Graham Hale hat keinen Stift in der Hand. #sprecher:erzaehler #gehe:victorAbschied>36,40;grahamAbschied>36,41 #schwenk:39,40
 -> abschied_rede
 
 === abschied_rede ===

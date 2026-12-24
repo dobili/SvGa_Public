@@ -215,7 +215,7 @@ You know what I wished for in Ghost Town. A game this beautiful, I didn't dare t
 * [“Was it right?”]
 - I don't know. I didn't calculate it. #sprecher:ambrose #stimmung:lacht
 I didn't want to. #sprecher:ambrose #stimmung:lacht
-Down below, {rivale} and Graham Hale set off side by side, the score sheet between them, each holding one corner. There is no pen in the father's hand. #sprecher:erzaehler #gehe:victorAbschied>30,40;grahamAbschied>30,41 #schwenk:victorAbschied
+Down below, {rivale} and Graham Hale set off side by side, the score sheet between them, each holding one corner. There is no pen in the father's hand. #sprecher:erzaehler #gehe:victorAbschied>36,40;grahamAbschied>36,41 #schwenk:39,40
 -> abschied_rede
 
 === abschied_rede ===

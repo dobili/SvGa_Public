@@ -1,3 +1,4 @@
+VAR stunde = 12
 VAR fernpartieGespielt = false
 // Ort: Pinewood Camp am See im Red-Giants-Nationalpark (Akt 4): Hütten, Lagerfeuerplatz, Kanus,
 // Kiosk (Story-Bibel 27.3, Weltbeschreibung 5.12, O3).
@@ -305,9 +306,10 @@ You make a wish and know it won't come true. That's all right. #sprecher:erzaehl
 -> tandem_angebot
 
 === tandem_angebot ===
+// Prüfrunde 24.12.2026: Sie kommen erst um sieben (tagesablaeufe.json), die Nacht endet früher.
 // Plausibilität Nebenquests (11.12.2026): Dex und Mae sind nachts zu Hause (Tagesablauf).
-{tageszeit == "nacht":
-    It's quiet by the fire. Dex and Mae are asleep; Bughouse will have to wait till tomorrow. #sprecher:erzaehler
+{tageszeit == "nacht" or stunde < 7:
+    It's quiet by the fire. Dex and Mae are still asleep; Bughouse will have to wait. #sprecher:erzaehler
     -> END
 }
 Sam waves a knight. Dex and Mae are already sitting at the second board. #sprecher:erzaehler #gehe:sam>held

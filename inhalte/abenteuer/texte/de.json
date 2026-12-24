@@ -4513,5 +4513,14 @@
   "figur.pip.name": "Pip Calder",
   "figur.wendell.name": "Wendell Pike",
   "figur.marisol.name": "Marisol Vega",
-  "figur.elias.name": "Elias Hart"
+  "figur.elias.name": "Elias Hart",
+  "teilen.knopf": "Teilen",
+  "teilen.titel": "Chessfare",
+  "teilen.unterzeile": "Schach-Abenteuer · {ort}",
+  "teilen.satz": "{name} hat {gegner} besiegt.",
+  "teilen.satzOhneName": "Sieg über {gegner}!",
+  "teilen.zuege": "in {zahl} Zügen",
+  "teilen.zug": "in einem Zug",
+  "teilen.adresse": "schach-von-grund-auf.com",
+  "teilen.text": "{satz} Chessfare, das Schach-Abenteuer: https://{adresse}"
 }

@@ -30,6 +30,7 @@ import { Deckwahl } from "./Deckwahl";
 import { Fensterbank } from "./Fensterbank";
 import { Tagebuchseite } from "./Tagebuchseite";
 import { Partieergebniskarte, Rundenergebniskarte } from "./Ergebniskarten";
+import { teilbildplan } from "../teilen/teilbildplan";
 import { Fortsetzungen } from "./Fortsetzungen";
 import { Gedaechtnisstellung } from "./Gedaechtnisstellung";
 import { szeneAus, useOberweltkern } from "./kern";
@@ -365,6 +366,7 @@ export function Oberwelt() {
           hinweise={
             stand.ergebniskarte?.art === "partie" ? stand.ergebniskarte.hinweise : undefined
           }
+          teilbild={teilbildplan(ergebnis, welt.daten, stand.held.name)}
           beiWiedereinstieg={(p) => partie.starteWiedereinstieg(ergebnis, p)}
           beiWeiter={() => {
             partie.schliesseErgebnis();

@@ -62,7 +62,7 @@ export function imBild(feld: Auftrittsfeld, sicht: Sichtfeld, rand = SICHTRAND):
 }
 
 /** Feld eines Objekts in Kacheln. */
-const feldVon = (o: Figurobjekt): Auftrittsfeld => ({
+export const feldVon = (o: Figurobjekt): Auftrittsfeld => ({
   x: Math.floor((o.x ?? 0) / KACHEL),
   y: Math.floor((o.y ?? 0) / KACHEL),
 });

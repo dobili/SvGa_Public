@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import type { Ortdaten } from "../daten/laden";
 import { mitSichtsperre } from "../regeln/sichtsperre";
-import { begleitendeObjekte, begleiterStart } from "./gefolgedaten";
+import { begleitendeObjekte, begleiterStart, mitAbgestellten } from "./gefolgedaten";
 
 const PARK = {
   kennung: "mapleFalls",
@@ -38,6 +38,21 @@ describe("Begleiter beim Neuaufbau", () => {
       juno: { x: 61, y: 20 },
     });
     expect(begleiterStart(PARK, ["juno"], VORHER, "wegMapleCedar.landstrasse")).toEqual({});
+  });
+
+  it("mitAbgestellten: am Platz abgestellt zählt als aufgestellt, weiter weg nicht", () => {
+    const objekt = { name: "junoLandstrasse", type: "figur", x: 61 * 16, y: 20 * 16 };
+    const mit = (x: number) => ({
+      ...VORHER,
+      figuren: new Map([["patel", { x: 30, y: 10 }]]),
+      gefolge: new Map([["juno", { x, y: 20 }]]),
+    });
+    const namen = (x: number) => [
+      ...(mitAbgestellten(mit(x), PARK, [objekt])?.figuren.keys() ?? []),
+    ];
+    expect(namen(60)).toEqual(["patel", "junoLandstrasse"]);
+    expect(namen(50)).toEqual(["patel"]);
+    expect(mitAbgestellten(null, PARK, [objekt])).toBeNull();
   });
 
   it("die Sichtsperre stellt die mitgehende Juno nicht wieder hin (nie zwei Junos)", () => {

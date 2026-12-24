@@ -31,6 +31,7 @@ import {
   uebergangsfelder,
 } from "./auftrittsbild";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
+import { fusskachel } from "./heldkoerper";
 import { tiefeIn } from "./stehtiefe";
 import { punktAuf } from "./standlage";
 import { LIEGT } from "./sitzrichtung";
@@ -47,6 +48,8 @@ export interface Szenenauftritt {
   readonly start?: Readonly<Record<string, Auftrittsfeld>>;
 }
 
+/** Namensanfang der Begleiter, die dem Helden folgen (gefolgeschicht.ts). */
+const GEFOLGE = "gefolge:";
 /** So lange (ms) steht die Karte still, bevor die erste Figur hereinkommt: erst sehen, dann gehen. */
 const VERZUG_MS = 400;
 /** So oft (ms) sieht eine Gehende nach, ob das Gespräch zu Ende ist. */
@@ -202,6 +205,8 @@ export function richteAuftritteEin(
 /** Was die Szene beim Abbau über ihre Figuren weiß (auftrittsgedaechtnis.ts). */
 export interface Szenenaufstellung {
   readonly figuren: Map<string, Auftrittsfeld>;
+  /** Begleiter (Kurzname → Feld), die gerade dem Helden folgen (gefolgeschicht.ts). */
+  readonly gefolge: Map<string, Auftrittsfeld>;
   /** Bildausschnitt der Kamera in Kacheln (regeln/sichtsperre.ts). */
   readonly sicht: Sichtfeld;
 }
@@ -222,6 +227,11 @@ export function aufgestellteFiguren(z: Fuehrungszugang | null): Szenenaufstellun
     if (figur.getData(AUFTRITT) === "wartet" || figur.getData(AUSGEBLENDET) === true) continue;
     figuren.set(a.name, { x: a.x, y: a.y });
   }
+  const gefolge = new Map<string, Auftrittsfeld>();
+  for (const kind of z.szene.children.list) {
+    if (!(kind instanceof Phaser.GameObjects.Sprite) || !kind.name.startsWith(GEFOLGE)) continue;
+    gefolge.set(kind.name.slice(GEFOLGE.length), fusskachel(kind, z.kachel));
+  }
   const blick = z.szene.cameras.main.worldView;
   const sicht = {
     x: blick.x / z.kachel,
@@ -229,5 +239,5 @@ export function aufgestellteFiguren(z: Fuehrungszugang | null): Szenenaufstellun
     breite: blick.width / z.kachel,
     hoehe: blick.height / z.kachel,
   };
-  return { figuren, sicht };
+  return { figuren, gefolge, sicht };
 }

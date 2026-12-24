@@ -8,6 +8,8 @@
  * Abhängigkeiten: daten/laden.ts (Typ), figurbogen.ts.
  */
 import type { Ortdaten } from "../daten/laden";
+import type { Aufstellung } from "../regeln/auftritt";
+import { feldVon, type Figurobjekt } from "../regeln/sichtsperre";
 import { figurenbildAdresse } from "./figurbogen";
 
 interface Kartenobjekt {
@@ -119,4 +121,35 @@ export function begleiterStart(
     if (feld) start[kurz] = { x: feld.x, y: feld.y };
   }
   return start;
+}
+
+/** So nah (Felder, größere Achse) an ihrem Platz gilt eine Begleiterin als dort abgestellt. */
+const AM_PLATZ = 1;
+
+/**
+ * Das Gegenstück zu begleiterStart: Wer bis eben mitging und jetzt an einem Platz der Karte steht,
+ * war schon da, wenn der Dialog ihn dorthin geführt hat. Ausgabe: die gemerkte Aufstellung mit
+ * diesen Figuren, damit der Auftritt sie nicht noch einmal einblendet oder durch die Tür holt.
+ * Warum (Verifizierer, 24.12.2026, Auswärtsspiel in Cedar Creek): Juno verschwand neben dem Helden
+ * und erschien am zweiten Brett.
+ * Beispiel: gefolge juno auf 16,9, Objekt „juno“ auf 16,8 → „juno“ zählt als aufgestellt.
+ * Sonderfall: Sie steht weiter weg als ein Feld → unverändert (sie kommt durch den Übergang).
+ */
+export function mitAbgestellten(
+  vorher: Aufstellung | null,
+  ort: Ortdaten,
+  objekte: readonly Figurobjekt[],
+): Aufstellung | null {
+  if (!vorher?.gefolge?.size) return vorher;
+  const figuren = new Map(vorher.figuren);
+  for (const o of objekte) {
+    const name = String(o.name);
+    const figur = ort.figuren.find((f) => f.kennung === `${ort.kennung}.${name}`);
+    const stand = vorher.gefolge.get(figur ? sprecherDer(figur) : name);
+    const platz = feldVon(o);
+    if (!stand || figuren.has(name)) continue;
+    const weit = Math.max(Math.abs(stand.x - platz.x), Math.abs(stand.y - platz.y));
+    if (weit <= AM_PLATZ) figuren.set(name, stand);
+  }
+  return { ...vorher, figuren };
 }

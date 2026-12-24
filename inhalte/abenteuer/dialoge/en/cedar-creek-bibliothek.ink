@@ -195,16 +195,22 @@ The team! #sprecher:juno #stimmung:froh
 
 === bibliothek_eingang ===
 // Zwei Szenen beim Betreten: der Morgen nach der Nacht im Lesesaal, danach die Aufstellung mit dem Team.
-{teamAngekommen: -> bretter_verteilen}
+{teamAngekommen:
+    // Aus der schmalen Nische hinaus, sonst steht der Held Juno auf dem Weg zu ihrem Brett im Weg.
+    It's quiet inside. You and Juno walk in between the shelves. #sprecher:erzaehler #gehe:held>6,6
+    -> bretter_verteilen
+}
 -> lesesaal_morgen
 
 === bretter_verteilen ===
 {bretterVerteilt: -> END}
 There is a board on each of the two reading tables. Sam is already sitting there, with Dex across from him. #sprecher:erzaehler #schwenk:samBibliothek
 Cedar Creek can field three boards, so we're playing on three. #sprecher:coachDelgado #stimmung:laechelt #schwenk:coachBibliothek
-Sam plays board one, Juno board two. {held}, you take the last one. #sprecher:coachDelgado #stimmung:froh
-The last board is mine. Let the young ones play up front. #sprecher:okafor #stimmung:laechelt #schwenk:okafor
+// Junos Stuhl ist nur über das Feld von Mrs. Okafor (13,7) zu erreichen: Sie tritt zur Seite und zurück.
+Sam plays board one, Juno board two. {held}, you take the last one. #sprecher:coachDelgado #stimmung:froh #gehe:okafor>13,6>nebenbei
 Mae again. This time I'm counting her knights. #sprecher:juno #stimmung:laechelt #schwenk:held
+Mrs. Okafor steps aside, and Juno runs past her to her chair. #sprecher:erzaehler #gehe:juno>16,7
+The last board is mine. Let the young ones play up front. #sprecher:okafor #stimmung:laechelt #schwenk:okafor #gehe:okafor>13,7
 ~ bretterVerteilt = true
 ~ begleiter = ""
 -> END
@@ -249,7 +255,8 @@ Sit down. #sprecher:okafor #stimmung:laechelt
     You came back. I like that more than the win. #sprecher:okafor #stimmung:laechelt
     -> END
 }
-~ clubkampfCedarCreekBesprochen = nadelCedarCreek
+// clubkampfCedarCreekBesprochen erst am Ende von okafor_nadel: Wer mitten im Ergebnis neu lädt, hört es
+// noch einmal (Verifizierer, 24.12.2026).
 {ausgangCedarCreekClubkampf == "remis":
     A draw. That was close. #sprecher:okafor #stimmung:laechelt
     The bronze pin is yours. #sprecher:okafor #stimmung:laechelt
@@ -289,8 +296,9 @@ She hands you the pin across the board. #sprecher:erzaehler #klang:fanfare
 // Lektorat 19.11.2026: Bronze ist 1; bei Silber und Gold fehlte Junos Hinweis auf den Steg.
 // Befund des Autors 30.11.2026: Warum zum Steg, und warum erst am Abend? Der Bus fährt erst um
 // sieben; bis dahin wartet ihr am Steg, wo es still ist.
-The bus doesn't leave till seven. Until then we'll wait at the dock; it's quiet there. #sprecher:juno #stimmung:laechelt
+The bus doesn't leave till seven. Until then we'll wait at the dock; it's quiet there. #sprecher:juno #stimmung:laechelt #gehe:juno>13,9
 You've been looking all day like you need to talk to someone. #sprecher:juno #stimmung:laechelt
+~ clubkampfCedarCreekBesprochen = nadelCedarCreek
 ~ begleiter = "juno"
 -> END
 
@@ -618,6 +626,7 @@ Mae's waiting with her mating patterns. The ones with names. #sprecher:dex #stim
 // (cedarCreek.coachBibliothek, samBibliothek); vorher redeten sie nur im Text.
 
 === coach_clubkampf ===
+{nadelCedarCreek > 0 and clubkampfCedarCreekBesprochen == 0: -> nadel_abholen}
 {nadelCedarCreek > 0:
     {~The bus leaves at seven. Until then I'm having coffee with Mrs. Okafor.|Our first away match. I'll be whistling three more times today, just so you know.} #sprecher:coachDelgado #stimmung:laechelt
     -> END
@@ -626,7 +635,13 @@ Mae's waiting with her mating patterns. The ones with names. #sprecher:dex #stim
 {~Count first, then move. And whisper, we're in a library.|Mrs. Okafor has been playing for sixty years. Don't let the cardigan fool you.} #sprecher:coachDelgado #stimmung:laechelt
 -> END
 
+// Neu geladen, bevor das Ergebnis zu Ende erzählt war: Mrs. Okafor erzählt es noch einmal.
+=== nadel_abholen ===
+Your pin is still with Mrs. Okafor. Go and get it. #sprecher:erzaehler
+-> END
+
 === juno_clubkampf ===
+{nadelCedarCreek > 0 and clubkampfCedarCreekBesprochen == 0: -> nadel_abholen}
 // Nur wenn das Gespräch nach dem Sieg abgebrochen wurde: Sie geht dann hier wieder mit.
 {nadelCedarCreek > 0:
     The bus doesn't leave till seven. Come on, let's wait at the dock. #sprecher:juno #stimmung:laechelt
@@ -645,6 +660,7 @@ Mae's waiting with her mating patterns. The ones with names. #sprecher:dex #stim
 -> END
 
 === sam_clubkampf ===
+{nadelCedarCreek > 0 and clubkampfCedarCreekBesprochen == 0: -> nadel_abholen}
 {nadelCedarCreek > 0:
     {~Dex is about to show me his robot. First I'm enjoying having won for a bit longer.|By the time the bus leaves, maybe the robot can castle. Says Dex.} #sprecher:sam #stimmung:lacht
     -> END

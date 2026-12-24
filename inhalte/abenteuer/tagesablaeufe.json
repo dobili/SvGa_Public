@@ -7451,7 +7451,7 @@
           "von": 19,
           "bis": 21,
           "karte": "capitalArena.aussen",
-          "feld": [19, 38],
+          "feld": [19, 39],
           "tut": "steht"
         },
         {
@@ -10248,7 +10248,7 @@
           "von": 7,
           "bis": 12,
           "karte": "capitalArena.aussen",
-          "feld": [37, 38],
+          "feld": [39, 35],
           "tut": "steht"
         },
         {
@@ -10264,7 +10264,7 @@
           "von": 14,
           "bis": 17,
           "karte": "capitalArena.aussen",
-          "feld": [37, 38],
+          "feld": [39, 35],
           "tut": "steht"
         },
         {
@@ -10291,7 +10291,7 @@
           "von": 7,
           "bis": 12,
           "karte": "capitalArena.aussen",
-          "feld": [40, 38],
+          "feld": [40, 35],
           "tut": "steht"
         },
         {
@@ -10307,7 +10307,7 @@
           "von": 14,
           "bis": 17,
           "karte": "capitalArena.aussen",
-          "feld": [40, 38],
+          "feld": [40, 35],
           "tut": "steht"
         },
         {

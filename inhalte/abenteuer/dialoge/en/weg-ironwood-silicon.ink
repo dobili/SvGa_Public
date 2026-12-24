@@ -299,7 +299,7 @@ Here, a photo of the ring light, signed. The chat liked you. #sprecher:kiki #sti
 -> END
 
 === stream_danach ===
-{~The chat keeps asking about you. I tell them you're traveling.|The signal still keeps dropping. I've almost gotten used to it.|Will you play at a big tournament someday? Then maybe I'll be in the audience.} #sprecher:kiki #stimmung:laechelt
+{~The chat keeps asking about you. I tell them you're traveling.|The signal still keeps dropping. I've almost gotten used to it.|{abschiedGesehen:I streamed your final. The chat has never gone that long without typing.|Will you play at a big tournament someday? Then maybe I'll be in the audience.}} #sprecher:kiki #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Sammelstellen an der Raststätte

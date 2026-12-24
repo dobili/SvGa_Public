@@ -382,6 +382,10 @@ Heute Abend, habe ich gesagt. #sprecher:victor #stimmung:nachdenklich
 - not kaufGesehen:
     Graham Hale telefoniert am Werkstor, den Rücken zum Platz. #sprecher:erzaehler
     -> END
+- abschiedGesehen:
+    Graham Hale telefoniert am Werkstor. #sprecher:erzaehler
+    „Nein, heute Abend nicht. Heute Abend spiele ich Schach.“ #sprecher:erzaehler
+    -> END
 - kaufGesehen:
     Graham Hale telefoniert am Werkstor. #sprecher:erzaehler
     „Ja, unterschrieben. Ja, ab Montag.“ #sprecher:erzaehler
@@ -635,6 +639,11 @@ Die h-Linie ist breiter als die a-Linie. Aber es sind acht. #sprecher:juno #stim
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === graham_hale_unterwegs ===
+{abschiedGesehen:
+    {ablauf == "nacht": In der Kantine steht Graham Hale an einem Tisch, das Telefon am Ohr. Er hört mehr zu, als er redet.|Graham Hale sitzt auf einer Bank am Bahnsteig und telefoniert. Er hört mehr zu, als er redet.} #sprecher:erzaehler
+    Ich habe weniger Termine als früher. Daran muss ich mich erst gewöhnen. #sprecher:grahamHale #stimmung:laechelt
+    -> END
+}
 {ablauf == "nacht": In der Kantine steht Graham Hale an einem Tisch, das Telefon am Ohr, und sieht auf die Uhr über der Ausgabe.|Graham Hale sitzt auf einer Bank am Bahnsteig und telefoniert. Er hat die Krawatte gelockert, sonst nichts.} #sprecher:erzaehler
 Ich habe keine Zeit. Ich habe nur Termine. #sprecher:grahamHale #stimmung:laechelt
 -> END

@@ -15,7 +15,8 @@
 // --startwert: Startwert des Zufalls für die Wahlen bis zum Abschied (wiederholbar).
 // --spieler: „gruendlich“ fasst bis zum Abschied alles an (wie die Gesamtsimulation); „eilig“
 //   lässt Abstecher, Nebenorte und Wegränder liegen (ambrose-danach-eilig.cjs), damit nachholbare
-//   Szenen erst nach dem Abschied laufen. Vorgabe: beide nacheinander. „launisch“ (nur auf
+//   Szenen erst nach dem Abschied laufen. „hauptweg“ spricht nur an, was die Hauptquest braucht
+//   (ambrose-danach-hauptweg.cjs). Vorgabe: alle drei nacheinander. „launisch“ (nur auf
 //   Wunsch) lässt je nach Startwert ein Drittel aller Figuren und Dinge aus: für die Suche mit
 //   vielen Startwerten, findet Nebenquests, die mitten im Lauf stehen geblieben sind.
 // --sekunden: Zeitbudget je Spieler.
@@ -56,12 +57,13 @@ const {
   AMBROSE,
 } = require("./ambrose-danach-beobachter.cjs");
 const { eiligerSpieler } = require("./ambrose-danach-eilig.cjs");
+const { hauptwegSpieler } = require("./ambrose-danach-hauptweg.cjs");
 const { launischerSpieler } = require("./ambrose-danach-launisch.cjs");
 
 const MILLISEKUNDEN = 1000;
 /** Variable, die capital-arena-aussen.abschied setzt. */
 const ABSCHIED = "abschiedGesehen";
-const SPIELER = ["gruendlich", "eilig"];
+const SPIELER = ["gruendlich", "eilig", "hauptweg"];
 /** Höchstens so viele Durchgänge durch alle Orte; meist ist nach drei nichts mehr neu. */
 const DURCHGAENGE = 8;
 /** Schritte je Ort und Durchgang, und nach wie vielen Schritten ohne Neues der Ort als fertig gilt. */
@@ -245,13 +247,14 @@ function zurueckZumAbschied(welt, st, frist) {
 /** Stellt den Spieler bis zum Abschied ein; Ausgabe: Funktion, die ihn danach zurückstellt. */
 function spielerFuer(spieler, welt, st, startwert) {
   if (spieler === "eilig") return eiligerSpieler(welt, st);
+  if (spieler === "hauptweg") return hauptwegSpieler(welt, st);
   if (spieler === "launisch") return launischerSpieler(welt, st, startwert);
   return () => {};
 }
 
 /**
  * Ein Lauf mit einem Spieler: bis zum Abschied, dann die Welt abgehen.
- * Eingaben: Name des Spielers („gruendlich“, „eilig“ oder „launisch“), Startwert, Zeitbudget in Sekunden.
+ * Eingaben: Name des Spielers (aus SPIELER oder „launisch“), Startwert, Zeitbudget in Sekunden.
  * Ausgabe: { spieler, erreicht (Abschied gesehen), beobachter, st, welt, durchgaenge, offen
  * (Quests, die beim Abschied nicht fertig waren), unbesucht (Orte, die beim Abschied fehlten) }.
  * Sonderfall: Erreicht der Spieler den Abschied nicht, bleibt `beobachter` null.

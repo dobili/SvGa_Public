@@ -373,6 +373,10 @@ Tonight, I said. #sprecher:victor #stimmung:nachdenklich
 - not kaufGesehen:
     Graham Hale is on the phone at the works gate, his back to the yard. #sprecher:erzaehler
     -> END
+- abschiedGesehen:
+    Graham Hale is on the phone at the factory gate. #sprecher:erzaehler
+    “No, not tonight. Tonight I'm playing chess.” #sprecher:erzaehler
+    -> END
 - kaufGesehen:
     Graham Hale is on the phone at the factory gate. #sprecher:erzaehler
     “Yes, signed. Yes, from Monday.” #sprecher:erzaehler
@@ -603,6 +607,11 @@ The h-file is wider than the a-file. But there are eight. #sprecher:juno #stimmu
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === graham_hale_unterwegs ===
+{abschiedGesehen:
+    {ablauf == "nacht": In the canteen Graham Hale stands at a table, phone at his ear. He listens more than he talks.|Graham Hale sits on a bench on the platform, on the phone. He listens more than he talks.} #sprecher:erzaehler
+    I have fewer appointments than I used to. That will take some getting used to. #sprecher:grahamHale #stimmung:laechelt
+    -> END
+}
 {ablauf == "nacht": In the canteen Graham Hale stands at a table, phone at his ear, looking at the clock above the counter.|Graham Hale sits on a bench on the platform, on the phone. He has loosened his tie, nothing more.} #sprecher:erzaehler
 I don't have time. I only have appointments. #sprecher:grahamHale #stimmung:laechelt
 -> END

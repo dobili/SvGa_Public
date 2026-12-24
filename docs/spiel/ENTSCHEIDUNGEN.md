@@ -29,8 +29,7 @@ die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) o
   melancholisch; andere Stücke prüfen; gibt es Kampfmusik für Partien?
 - Messung aus den Satzplänen (Tonart, Anteil der Mollakkorde in der Form, Tempo, Zahl der Karten
   in orte.json): am traurigsten und zugleich auf vielen Karten sind die Familie von Cedar Creek
-  (Ort, Nacht, Bibliothek, Archiv, Zedernpfad, Zedernwald und Bahndamm: 9 Karten, d-Moll, 60 bis
-  80) und Ironwood (f-Moll, 76, Nacht 60, je 8 Karten). Riverton (c-Moll, aber Swing 126) und
+  (Ort, Nacht, Bibliothek, Archiv, Zedernpfad, Zedernwald und Bahndamm: 9 Karten, d-Moll, 60 bis 80) und Ironwood (f-Moll, 76, Nacht 60, je 8 Karten). Riverton (c-Moll, aber Swing 126) und
   Summit City (D-Dur, karg) bleiben.
 - Entscheidung (Regel 9, Widerspruch genügt): beide Familien dorisch. Die Unterdominante wird
   Dur, die Sexte vor der Dominante steigt (kein Seufzer b6 – 5 mehr), Kopf und Form bleiben.
@@ -2096,7 +2095,6 @@ untereinander (auch im Laden und im Abspann), die Überschrift der Deckwahl blei
 Vorleseprogramme, die Karten sind quer 72 bis 80 px breit. Der Oberflächentest prüft, dass die
 erste Karte ohne Rollen ganz im Bild steht.
 
-
 4.12.2026, Version 0.3.91, offene App-Partie vor einer Begegnung (Befund und Durchsicht des
 Schach-App-Chats): Begann der Leser im Abenteuer eine Partie, während in der App eine eigene lief,
 ging diese verloren. Jetzt wandert sie mit angehaltener Uhr in das neue Feld `spiel.zurueckgestellt`
@@ -2440,6 +2438,7 @@ Durch einen Dauertest gesichert (nur Funktion, kein Urteil des Autors nötig):
 ### Optionale Erweiterungen I bis M und Selbstprüfung (Autor, 5.12.2026 abends)
 
 Der Autor nickt alle optionalen Punkte ab, „sofern ihr das alleine machen könnt“:
+
 - I: englische Fassung des Spiels (Spieltexte `texte/en.json`, Dialoge `dialoge/en/`; die Technik
   aus mittel-2 steht, Dokument 17). Schilder mit Schrift bleiben vorerst, wie sie sind (Regel 5
   dort). Übersetzt wird außerhalb des Repositorys und erst vollständig übernommen.
@@ -2452,6 +2451,7 @@ Der Autor nickt alle optionalen Punkte ab, „sofern ihr das alleine machen kön
   bekommen „Vorgeprüft: …“.
 
 **Englische Fassung des Spiels (Erweiterung I, 0.3.122, 5.12.2026)**
+
 - Übersetzt sind alle Spieltexte und 81 von 84 Dialogen; die drei Dialoge von Nachspiel 4 und 5
   (Diner, Wohnzimmer, Museum) folgen, bis dahin spielt das Spiel sie deutsch (gewollter Rückfall
   von `ladeDialog`). Die Liste der noch deutschen Dialoge im Dauertest darf nur schrumpfen.
@@ -2494,11 +2494,13 @@ bekannter Herausforderer wird auch angesprochen, wenn er Ziel eines Umwegs ist (
 Rückkehr reist weiter, sobald ein anderer Umweg gilt (sonst blieb sie beim ersten Empfänger).
 
 **Nachspiel 4 und 5 englisch (0.3.123, 5.12.2026)**
+
 - Damit ist das ganze Spiel englisch (84 von 84 Dialogen); die Liste der noch deutschen Dialoge im
   Dauertest ist leer. Wortwahl (Widerspruch genügt): „The Other Sacks“, „The Lease“, Tischset
   „placemat“, Mamas „Spatz“ „sweetheart“, Kettering: „no train will ever run on this route“.
 
 **Selbst geprüft (5.12.2026)**
+
 - N2973: „Im Buch nachlesen“. Prüfweg: Oberflächentest „Im Buch nachlesen: Blatt mit Gabel und Abb.
   7.2, zurück im selben Gespräch“ und Komponententest ImBuchKnopf (kein Knopf in Chessfare allein)
   grün; die beiden „noch offen“ sind Ankündigungen.
@@ -2527,6 +2529,7 @@ Rückkehr reist weiter, sobald ein anderer Umweg gilt (sonst blieb sie beim erst
   eben erschienene Antwort) grün, dazu Spieler-Durchlauf „eilig“ mit Wache.
 
 **Befunde der Selbstprüfung behoben (0.3.123, 5.12.2026)**
+
 - Schriftzug „Chessfare“ mittel: „fare“ ist auf dunklem Grund (Hauptmenü mit Navy-Verlauf,
   Startkarte im dunklen Farbschema) creme statt navy (N2830).
 - Jo nach dem ersten Sieg: Dialog und Einstieg passen zur ganzen Partie von vorn (N2725). Allgemein
@@ -2535,6 +2538,7 @@ Rückkehr reist weiter, sobald ein anderer Umweg gilt (sonst blieb sie beim erst
   (`einstiegstext`, anbindung/kurzformtexte.ts).
 
 **Sammlung im Tagebuch (Erweiterung K, 0.3.125, 5.12.2026)**
+
 - Neues Lesezeichen „Sammlung“ („Collection“) mit Stern hinter den Funden (N2987): je Sammelziel
   „x von y“ mit Balken, volle Sammlungen mit goldenem Rand, Stern und „Vollständig!“ (nur Text und
   Farbe, keine neuen Bilder); darunter die Fundstücke nach Ort zum Aufklappen. Regeln in
@@ -2562,6 +2566,7 @@ Rückkehr reist weiter, sobald ein anderer Umweg gilt (sonst blieb sie beim erst
   Bilder lädt ein Ort erst beim Aufklappen.
 
 **Neues Spiel+ nach dem Abspann (Erweiterung L, 5.12.2026, freigegeben vom Autor)**
+
 - Weg: Knopf „Neues Spiel+“ („New Game+“) im Hauptmenü unter „Fortsetzen“ und im Spielmenü in
   der Welt, nur wenn der Stand den Abschied gesehen hat (`abschiedGesehen`, gleich danach läuft
   der Abspann). Rückfrage nennt, was bleibt und was neu beginnt. Ja legt einen **neuen
@@ -2600,11 +2605,13 @@ Rückkehr reist weiter, sobald ein anderer Umweg gilt (sonst blieb sie beim erst
 - Die Gesamtsimulation spielt weiter nur den ersten Durchlauf; einen zweiten stößt sie nicht an.
 
 **J zweiter Spielstand: gab es schon (6.12.2026)**
+
 - Seit 27.11.2026 hat das Abenteuer beliebig viele Speicherplätze (anbindung/speicherplaetze.ts,
   Ladeliste im Hauptmenü, Wunsch des Autors „beliebig viele wäre wohl besser“). Erweiterung J
   ist damit erfüllt; „Neues Spiel+“ (0.3.126) legt ebenfalls einen eigenen Platz an.
 
 **M Messung mit gedrosselter CPU (6.12.2026, Chromium, Messlauf abenteuer-zeitlupe)**
+
 - Gemessen: Kartenwechsel Maple Falls ↔ Park, je 6 Wechsel bei 1×, 4×, 6× und 10× Drosselung
   (10× entspricht grob einem sehr schwachen Android-Handy).
 - Lauftempo nach dem Wechsel in allen Stufen 99 bis 103 % des Solls: keine Zeitlupe mehr
@@ -2621,6 +2628,7 @@ docs/spiel/34_Nach_dem_Abspann.md gebaut (N2988), deutsch und englisch. Der Post
 zwei weitere Karten: Tamsin schreibt für Eli („Klopf einfach!“), Theo schickt seine Postkarte („Acht
 Kinder, ein Heizlüfter, kein Bildschirm.“); wer schon dort war, liest sie ohne neuen Auftrag
 (Quests wegRivertonIronwood.postTamsin, siliconBay.postTheo).
+
 - „Bitte klopfen“ (wegRivertonIronwood.bitteKlopfen, weg-riverton-ironwood.ink): Nach dem Epilog
   sind die Bretter vom Wärterhaus ab, an der Tür „Bitte klopfen. Wirklich.“ Eli schreibt mit Kreide
   von innen ans Fenster. Dort steht seit dreißig Jahren die Fernpartie seines Großvaters mit den
@@ -2683,12 +2691,12 @@ Kinder, ein Heizlüfter, kein Bildschirm.“); wer schon dort war, liest sie ohn
   im englischen Glossar für „Im Buch nachlesen“. Kennt das deutsche Glossar das Konzept, ist es
   genau der Begriff der Übersetzungstabelle (test_abenteuer_brettbeispiel_englisch.py). Damit ist
   der offene Punkt „englische Glossar-Zuordnung“ aus Erweiterung H erledigt.
-6.12.2026, Bilder der Nachspiel-Abenteuer aus Gemini (Version setzt der Hauptchat): Der Autor erlaubt
-Gemini ab jetzt generell für Bilder (6.12.2026); Regel 7a bleibt, Gemini erzeugt nur, Freistellen,
-Raster, Zuschnitt, Wahl und Prüfung am vergrößerten Bild macht Claude. Werkzeug im privaten Paket
-werkzeuge/bildwuensche_0612.py (Rohbilder ki-roh/bildwuensche_0612/), 23 Gemini-Aufträge: 5 zum
-vollen Preis (Proben Rechenschieber, Heizlüfter zweimal, Caleb in zwei Schritten), 18 im Stapel zum
-halben Preis (8 + 1 Nachspielbilder, 9 ältere Bilder; jeder Stapel war in wenigen Minuten fertig).
+  6.12.2026, Bilder der Nachspiel-Abenteuer aus Gemini (Version setzt der Hauptchat): Der Autor erlaubt
+  Gemini ab jetzt generell für Bilder (6.12.2026); Regel 7a bleibt, Gemini erzeugt nur, Freistellen,
+  Raster, Zuschnitt, Wahl und Prüfung am vergrößerten Bild macht Claude. Werkzeug im privaten Paket
+  werkzeuge/bildwuensche_0612.py (Rohbilder ki-roh/bildwuensche_0612/), 23 Gemini-Aufträge: 5 zum
+  vollen Preis (Proben Rechenschieber, Heizlüfter zweimal, Caleb in zwei Schritten), 18 im Stapel zum
+  halben Preis (8 + 1 Nachspielbilder, 9 ältere Bilder; jeder Stapel war in wenigen Minuten fertig).
 - Eingebaut: Porträtblätter Caleb (gegner.json mapleFalls.caleb, vorher Zeitungsjunge) und Eli
   (wegRivertonIronwood.eli, vorher Ike) nach spiel/portraets/blatt/; Elis Blatt kam als 4 × 2 und ist
   aus sechs Feldern neu gelegt. Fundbilder Rechenschieber, Siegelwachs, Tischset Nr. 1, Kreide vom
@@ -2717,6 +2725,7 @@ halben Preis (8 + 1 Nachspielbilder, 9 ältere Bilder; jeder Stapel war in wenig
   Fahrrad klein ist die Prüffassung der feinen und muss zu ihr passen. Gemini füllt schmale Lücken
   (ein bis zwei Spielpixel) auch auf ausdrückliche Bitte dunkel; für diese Bilder bleibt nur
   Handarbeit oder ein Kauf.
+
 ## Chessfare allein: Menüs der Buch-App im Spielstil (6.12.2026)
 
 - Wunsch des Autors: In der Fassung „spiel“ sollen alle Menüs im Spielstil erscheinen; die
@@ -2829,6 +2838,7 @@ Club entsprechend anpassen.“ Umgesetzt mit diesen Auslegungen (Widerspruch gen
 - Prüfungen: pipeline/abenteuer/kartenlehre.py (jede Karte hat ihre Lehre, Texte de und en,
   Bretter da), neue Prüfarten `kandidaten`, `vorgabe`, `material` in brettbeispiel_pruefung.py,
   Buchstellungen in brettbeispiel.py.
+
 ## Kartenfunde des Autors und Großkacheln (6.12.2026)
 
 - Anlass: acht Funde des Autors auf dem Handy, die keine Prüfung und keine Vorschau zeigte.
@@ -2854,6 +2864,7 @@ Club entsprechend anpassen.“ Umgesetzt mit diesen Auslegungen (Widerspruch gen
   - Weg Riverton–Ironwood 2: Plakette an der Brücke
 
   Kreidezeichen bleiben, wie sie sind.
+
 - Hütte am Bach in Cedar Creek: Vor ihrer Tür lag Wasser. Jetzt steht dort der Bootsschuppen des
   Kanuverleihs (cc4Bootsschuppen, Tor zum Wasser, `zum_wasser`), wie ihn die Geschichte nennt.
 - Türschwelle bei nicht betretbaren Gebäuden (allgemein): Der Held stand am braunen Schuppen mit den
@@ -2885,8 +2896,7 @@ Fünf Funde auf Fotos des Autors. Vier sind behoben, aus zwei sind Prüfregeln g
 dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
 
 - **Gartenhaus im Beet (Kanalweg Riverton–Ironwood):** wc5Gartenhaus (2,68) stand mit der unteren
-  Ecke im Acker wr8Acker4x4 (4,71). Der Garten ist innen nur 6 Felder breit, Haus und Beet brauchen
-  7. Das Beet und sein Kohl rücken eine Spalte nach rechts, der gemeinsame Zaun zum Nachbargarten
+  Ecke im Acker wr8Acker4x4 (4,71). Der Garten ist innen nur 6 Felder breit, Haus und Beet brauchen 7. Das Beet und sein Kohl rücken eine Spalte nach rechts, der gemeinsame Zaun zum Nachbargarten
   (wr14ZaunSenkrecht, Enden) eine Spalte mit; dort ist Platz. Beide Fassungen (auch `-graffiti`).
 - **Leiste im Feld (ebenda):** Für KARTENREGELN 6.3 (Felder bis an den Rand) lag unter jedem der
   beiden linken Äcker ein zweiter wr8Acker6x5 eine Spalte weiter links, mit eigenem Rahmen; dessen
@@ -3037,3 +3047,15 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
   schmaler, das Gleis läge am Bordstein und endete am nächsten Kartenrand.
 - **Prüfung:** `zusammenhang` kennt das tiefe Ende einer Rampe (`RAMPEN`) als erlaubtes Gleisende, wie
   Tunnel und Prellbock; `gleisnaht` braucht für Silicon Bay keine Ausnahme mehr.
+
+## Nur die Hauptquest: Durchgang ohne Nebenquests (Prüfplan A10, 24.12.2026)
+
+- **Warum:** Wer nur der Hauptquest folgt, trifft viele Figuren erst nach dem Abspann. Ambrose sprach
+  dann beim ersten Treffen mit Dash noch, und Juno, der Coach, Mrs. Okafor, Graham Hale, Dr. Lin, Sam,
+  Dex, Mae, Kiki und die Zeitung in Riverton redeten vom Stand vor dem Finale.
+- **Texte:** Diese Stellen haben jetzt eine Fassung nach dem Abschied, Juno und der Coach dazu eine nach
+  der Nadel von Silicon Bay.
+- **Prüfung:** `ambrose-danach.cjs` hat einen dritten Spieler „hauptweg“
+  (`ambrose-danach-hauptweg.cjs`). Er spricht bis zum Abschied nur an, was die Hauptquest braucht.
+- **„Was jetzt?“:** Vor der Capital Arena nennt der Hinweis den Mann am Leuchtturm, solange der Held
+  nicht mit ihm gesprochen hat; erst danach öffnet sich der Weg.

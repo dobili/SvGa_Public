@@ -3025,3 +3025,15 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
   auch über Gespräch und Partie.
 - **Wo:** app/src/abenteuer/regeln/nachtsheim.ts, dieselbe Regel in
   pipeline/abenteuer/gesamtsimulation-uhr.cjs; Tests nachtsheim.test.ts, test_abenteuer_nachtsheim.py.
+
+## Straßenbahn in Silicon Bay: Rampe statt Portal (Wunsch des Autors, 24.12.2026)
+
+- **Warum:** Das Gleis brach am Westrand des Campus ab, in der Altstadt daneben liegt keines. Der
+  frühere Tunneleingang gefiel dem Autor als Idee, war aber von vorn gezeichnet, obwohl das Gleis nach
+  Westen läuft.
+- **Lösung:** Die Bahn fährt auf einer Rampe unter die Straße, auf dem Campus liegen die Schienen im
+  Asphalt. Die Altstadt bleibt unverändert.
+- **Verworfen:** Schwellengleis oder Schienen auch durch die Altstadt. Die Straße ist dort ein Feld
+  schmaler, das Gleis läge am Bordstein und endete am nächsten Kartenrand.
+- **Prüfung:** `zusammenhang` kennt das tiefe Ende einer Rampe (`RAMPEN`) als erlaubtes Gleisende, wie
+  Tunnel und Prellbock; `gleisnaht` braucht für Silicon Bay keine Ausnahme mehr.

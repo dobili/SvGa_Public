@@ -925,3 +925,18 @@ Laubbäume, gedämpfte Hecken; Nadelbäume, Zypressen und Häuser bleiben. Die R
 Schnee (Rest von vor RO21), die Glasbrücke daneben im Sommer; sie liegt an der Küste (Watt,
 Strand) und ist mit Ironwood nur über den Bus verbunden, deshalb ohne Schnee. Campus, Hafen und
 Innenräume bleiben ohne Jahreszeit (Glas, Kunstlicht). Prüfung: `pipeline/abenteuer/jahreszeit.py`.
+
+## Straßenbahn auf dem Campus: Rampe und Schienen im Asphalt (Wunsch des Autors, 24.12.2026)
+
+Diese Angaben ersetzen das Tunnelportal und die offenen Gleise in den Abschnitten oben.
+
+- **Gleis:** Von der Rampe (x 15) bis zum Prellbock (x 66) liegen die Schienen eingelassen im Asphalt
+  (`sb24Schiene`, ohne Schwellen, Spur wie vorher). Sie sind begehbar wie die Straße; nur die stehende
+  Bahn und der Prellbock sperren.
+- **Rampe am Westrand** (`sb24Rampe`, x 3 bis 14, Reihen 33 bis 36): ein Trog zwischen niedrigen
+  Betonmauern. Das Gleis läuft auf Betonboden hinein und wird nach Westen tiefer und dunkler, am Ende
+  steht eine rot-weiße Stirnmauer. Der Trog sperrt ganz.
+- **Deckel** (x 0 bis 2): Asphalt mit Mittelstreifen auf der Höhe der Altstadt. Die Bahn fährt darunter
+  weiter; in der Altstadt ist deshalb kein Gleis zu sehen.
+- **Drohne:** Sie fliegt jetzt über dem Gehweg vor dem Konzernturm, nicht mehr über dem Trog.
+- Bilder: `werkzeuge/strassenbahn_rampe_2412.py` im privaten Repository.

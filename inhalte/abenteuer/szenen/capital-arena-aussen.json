@@ -917,17 +917,17 @@
     },
     {
       "name": "kip",
-      "feld": [38, 35],
+      "feld": [48, 35],
       "blick": "rechts"
     },
     {
       "name": "trey",
-      "feld": [39, 35],
+      "feld": [49, 35],
       "blick": "rechts"
     },
     {
       "name": "sloane",
-      "feld": [40, 35],
+      "feld": [50, 35],
       "blick": "oben"
     }
   ],

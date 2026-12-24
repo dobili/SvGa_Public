@@ -34,6 +34,7 @@ import {
 import type { Geraeuschquelle } from "./geraeuschraum";
 import { KEINE_NAEHE, naehe, type Klangort, type Naehe } from "./klangquelle";
 import { artVon, Raumregie, type Raumuhr } from "./raumregie";
+import type { Einmalklang } from "./einmalklang";
 import { Mischregie } from "./mischregie";
 import type { Musikmessung } from "./musikspuren";
 import type { Mischlage } from "./spurenmischung";
@@ -63,6 +64,8 @@ export interface Tonmessung {
   /** Spitze am Ausgang der Musik gerade jetzt (0 bis 1): Kommt wirklich etwas an? */
   readonly spitze: number | null;
 }
+
+type Tags = Readonly<Record<string, string>>;
 
 /** Der Fehlerweg eines Spielers (spielwerk.ts, `tonfehler`). */
 const fehlerVon = (werk: Spielwerk) => (fehler: unknown) => tonfehler(fehler, werk);
@@ -228,10 +231,10 @@ export class Tonregie {
   }
 
   /** Ein Klang einmal; `turmuhr` ohne Zahl schlägt so oft, wie die Spieluhr zeigt (glockenschlag.ts). */
-  private spieleKlang(kennung: string, tags: Readonly<Record<string, string>>): void {
+  private spieleKlang(kennung: string, tags: Tags, wie?: Einmalklang): void {
     const schlaege = kennung === GLOCKE_NACH_UHR ? schlaegeFuerZeile(tags) : 0;
     if (schlaege === 0) {
-      this.mitWerk((w) => void w.spieleEinmal(kennung).catch(fehlerVon(w)));
+      this.mitWerk((w) => void w.spieleEinmal(kennung, wie).catch(fehlerVon(w)));
       return;
     }
     for (let i = 0; i < schlaege; i++)
@@ -241,10 +244,10 @@ export class Tonregie {
       );
   }
 
-  /** Ein Klang außerhalb eines Dialogs (Zeitbrücken: das Telefon vor dem Anruf), mit Untertitel. */
-  klangEinmal(kennung: string): void {
+  /** Ein Klang außerhalb eines Dialogs (Telefon einer Zeitbrücke, vorbeifahrender Zug), mit Untertitel. */
+  klangEinmal(kennung: string, wie?: Einmalklang): void {
     if (this.untertitelAn) this.melde("klang", kennung);
-    if (this.laut) this.spieleKlang(kennung, {});
+    if (this.laut) this.spieleKlang(kennung, {}, wie);
   }
 
   /** Der Dialog ist zu Ende: zurück zum Ton der Karte (außer `#musik:bleibt`). */

@@ -13,6 +13,8 @@
  * - `#fahrzeug:ROUTE>abfahrt`: Das stehende Fahrzeug fährt weiter bis zum Ende der Route.
  * - `#fahrzeug:ROUTE>abfahrt:held,mutter,juno`: Erst gehen die Genannten zur Tür und steigen ein.
  *   Ohne `held` ist das zugleich „Mama fährt weg“.
+ * - `#fahrzeug:ROUTE>vorbei`: Ein Fahrzeug fährt am Helden vorbei, der Dialog wartet nicht
+ *   (vorbeifahrt.ts); `#fahrzeug:ROUTE>fort` wartet, bis der letzte Wagen außer Sicht ist.
  * Rolle im Gesamtbild: reine Regel (Lesen des Tags) für fahrzeugregie.ts.
  * Abhängigkeiten: verkehr.ts (Lage eines Fahrzeugs), belebung.ts (Feld).
  * Beispiel: „fernbus>abfahrt:held,juno“ → { route: "fernbus", art: "abfahrt", personen: ["held", "juno"] }.
@@ -24,7 +26,7 @@ import { lageVon, type Fahrzeug } from "./verkehr";
 /** Was eine Story-Fahrt tun soll. */
 export interface Fahrzeugauftrag {
   readonly route: string;
-  readonly art: "ankunft" | "abfahrt";
+  readonly art: "ankunft" | "abfahrt" | "vorbei" | "fort";
   /** Ankunft: wer aussteigt; Abfahrt: wer einsteigt (in dieser Reihenfolge). */
   readonly personen: readonly string[];
   /** Ankunft: Feld, auf das die Ausgestiegenen gehen (`>zu:x,y`); ohne Angabe zum Helden. */
@@ -65,6 +67,7 @@ export function fahrzeugauftrag(wert: string | undefined): Fahrzeugauftrag | nul
       ...(rest.includes(ABBRECHBAR) ? { abbrechbar: true } : {}),
     };
   }
+  if (art === "vorbei" || art === "fort") return { route, art, personen: [] };
   const [name, liste] = art.split(":");
   if (name !== "abfahrt") return null;
   return { route, art: "abfahrt", personen: namen(liste ?? "") };

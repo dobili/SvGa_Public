@@ -6,7 +6,7 @@
  * Der Kartenbau (pipeline/abenteuer/kartenverkehr.py) schreibt jede Route der Szene (`verkehr`)
  * als Objekt `type: "verkehr"` mit den Eigenschaften `route` („x,y;x,y;…“ in Feldern), `art`,
  * `dichte`, `tempo`, `bilder`, `takt` („min,max“ in Sekunden), `halt` („x,y“), `wenn`, `gegen`,
- * `steht` (Bedingung: Story-Fahrzeug steht beim Betreten am Halt; regeln/figurbedingung.ts setzt
+ * `klang` (Geräusch der Vorbeifahrt, vorbeifahrt.ts), `nur_bei` („von,bis“ in Spalten), `steht` (Bedingung: Story-Fahrzeug steht beim Betreten am Halt; regeln/figurbedingung.ts setzt
  * sie beim Laden auf „true“ oder entfernt sie).
  * Abhängigkeiten: achtrichtung.ts, ausloeserebene.ts (Tiledobjekt), belebung.ts (Feld).
  * Beispiel: Route [[0,21],[30,21]] → Länge 30 Felder, Lage nach 10 Feldern (10, 21), Richtung rechts.
@@ -50,6 +50,14 @@ export interface Route {
   readonly story?: boolean;
   /** Steht beim Betreten schon am Halt, bis `#fahrzeug:ROUTE>abfahrt` (Wunsch S2, 19.12.2026). */
   readonly stehtAmHalt?: boolean;
+  /** Geräusch, das jedes Fahrzeug der Route beim Vorbeifahren macht (vorbeifahrt.ts). */
+  readonly klang?: string;
+  /**
+   * Im Takt kommt nur ein Fahrzeug, wenn die Bildmitte zwischen diesen Spalten liegt; geht der Held
+   * hinaus, verschwindet es, sobald es außer Sicht ist. Bahndamm: Die
+   * S-Kurve im Osten ist für die langen Wagen zu eng, dort sähe man sie neben dem Gleis (23.12.2026).
+   */
+  readonly nurBei?: readonly [number, number];
   /**
    * Endpunkt oder Anfang liegt auf der Karte (Station, Sackgasse), nicht jenseits des Rands
    * (verkehrsschicht.ts setzt es nach der Kartengröße). Dort hält das Fahrzeug und verschwindet erst
@@ -115,6 +123,7 @@ export function routeAus(o: Tiledobjekt): Route | null {
   const taktText = eigenschaft(o, "takt");
   const takt = taktText ? (taktText.split(",").map(Number) as [number, number]) : null;
   const halt = eigenschaft(o, "halt");
+  const nurBei = feldAus(eigenschaft(o, "nur_bei") ?? "");
   return {
     name: o.name ?? "",
     art: eigenschaft(o, "art") ?? "auto",
@@ -129,6 +138,8 @@ export function routeAus(o: Tiledobjekt): Route | null {
     wenn: eigenschaft(o, "wenn"),
     gegen: versatzAus(eigenschaft(o, "gegen")),
     ...(eigenschaft(o, "story") === "true" ? { story: true } : {}),
+    ...(eigenschaft(o, "klang") ? { klang: eigenschaft(o, "klang") ?? "" } : {}),
+    ...(nurBei ? { nurBei: [nurBei.x, nurBei.y] as const } : {}),
     ...(eigenschaft(o, "steht") === "true" ? { stehtAmHalt: true } : {}),
   };
 }

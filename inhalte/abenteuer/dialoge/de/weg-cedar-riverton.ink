@@ -132,10 +132,11 @@ Ich hab die Zeit gewonnen. Mein Läufer ist trotzdem beleidigt. #sprecher:juno #
 -> quinn_angebot
 
 // Kapitel 17: Der Güterzug, lange bevor man ihn sieht; Ambroses erste Andeutung von 1866.
+// Der Zug fährt wirklich (Befund des Autors, 23.12.2026), sein Geräusch gehört zur Route (vorbeifahrt.ts).
 === gueterzug ===
 ~ gueterzugGesehen = true
-Erst singt die Schiene. Dann zittert der Boden. #sprecher:erzaehler #klang:gueterzug
-Dann rattert ein Güterzug vorbei, vierzig Wagen. Du zählst sie. #sprecher:erzaehler
+Erst singt die Schiene. Dann zittert der Boden. #sprecher:erzaehler #fahrzeug:gueterzug>vorbei
+Dann rattert ein langer Güterzug vorbei. Du zählst die Wagen. #sprecher:erzaehler
 {abschiedGesehen: ->->}
 So schnell. #sprecher:ambrose #stimmung:ueberrascht #pause:2
 Er klingt nicht beeindruckt. Er klingt müde. #sprecher:erzaehler
@@ -143,7 +144,7 @@ Ich habe elf Tage gebraucht. Von New Orleans bis … nun. #sprecher:ambrose #sti
 Elf Tage, und ich bin nicht angekommen. #sprecher:ambrose #stimmung:traurig
 * [Warten, ob er weiterspricht]
 * [„Wohin?“]
-    Er antwortet nicht. Der letzte Wagen ist längst vorbei. #sprecher:erzaehler
+    Er antwortet nicht. Der letzte Wagen ist längst vorbei. #sprecher:erzaehler #fahrzeug:gueterzug>fort
 - ->->
 
 === quinn_angebot ===
@@ -294,7 +295,8 @@ Mein erster Einfall ist der Läufer nach vorn. Schaust du drauf, bevor wir ihn a
 ~ zugpartieErledigt = true
 Marian sieht auf das Brett. #sprecher:erzaehler #gehe:held>38,9 #schwenk:38,7
 Der Läufer hätte gehangen. Und Clyde sieht so etwas sofort. #sprecher:rosalind #stimmung:nachdenklich
-Du hängst den besseren Zug ans Signal. Der Güterzug rattert vorbei, aus dem Führerhaus winkt eine Hand mit einer Tafel. #sprecher:erzaehler
+Du hängst den besseren Zug ans Signal. #sprecher:erzaehler #fahrzeug:gueterzug>vorbei
+Der Güterzug rattert vorbei, aus dem Führerhaus winkt eine Hand mit einer Tafel. #sprecher:erzaehler
 Hier, die alte Signalkelle aus dem Stellwerk. Die brauch ich nicht mehr, seit es Strom gibt. #sprecher:rosalind #stimmung:nachdenklich
 ~ gibFund("signalkelle")
 {not abschiedGesehen:

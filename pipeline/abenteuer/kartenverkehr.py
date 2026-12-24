@@ -26,8 +26,9 @@ from __future__ import annotations
 K = 16  # Kachelgröße in Pixeln (wie kartentiled.K)
 DICHTEN = ("stadt", "land", "highway")
 WAND = "#"
+# klang: Geräusch jedes Fahrzeugs der Route beim Vorbeifahren (oberwelt/vorbeifahrt.ts, 23.12.2026).
 # steht: Bedingung, unter der ein Story-Fahrzeug beim Betreten schon am Halt steht (verkehrsroute.ts).
-TEXTFELDER = ("art", "dichte", "tempo", "wenn", "steht")
+TEXTFELDER = ("art", "dichte", "tempo", "wenn", "steht", "klang")
 
 
 def _ohne_halbmesser(route: list[list[float]]) -> list[list[int]]:
@@ -75,7 +76,9 @@ def _routenbefunde(r: dict, zeilen: list[str]) -> list[str]:
     for x, y in routenfelder(route):
         if not (0 <= x < breite and 0 <= y < hoehe):
             continue  # jenseits des Rands: unsichtbar (Zug fährt zum „Stellwerk“ hinaus und kommt wieder)
-        if zeilen[y][x] == WAND:
+        # Die Randwand hält nur den Helden auf der Karte; ein Zug fährt auf seinem Gleis hindurch
+        # (Bahndamm, Ostrand, 23.12.2026).
+        if zeilen[y][x] == WAND and not (r.get("art") == "zug" and _am_rand([x, y], breite, hoehe)):
             befunde.append(f"{name}: Feld {[x, y]} liegt in einer Wand")
             break
     enden = r.get("enden", ["rand", "rand"])
@@ -106,6 +109,9 @@ def _eigenschaften(r: dict) -> list[dict]:
         eig.append({"name": "bilder", "type": "string", "value": ",".join(r["bilder"])})
     if r.get("takt"):
         eig.append({"name": "takt", "type": "string", "value": f"{r['takt'][0]},{r['takt'][1]}"})
+    if r.get("nur_bei"):
+        # Spalten, zwischen denen der Held stehen muss, damit im Takt etwas kommt (verkehrsroute.ts).
+        eig.append({"name": "nur_bei", "type": "string", "value": f"{r['nur_bei'][0]},{r['nur_bei'][1]}"})
     if r.get("halt"):
         eig.append({"name": "halt", "type": "string", "value": f"{r['halt'][0]},{r['halt'][1]}"})
     if r.get("story"):

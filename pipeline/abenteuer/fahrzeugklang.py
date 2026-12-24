@@ -44,9 +44,7 @@ GEPRUEFT: dict[str, str] = {
     "silicon-bay-aussen|lieferroboter": "Der Lieferroboter fährt als Statist über den Platz (Szene).",
 }
 # Gemeldet, noch ohne Fahrzeug im Bild (Hauptchat, 23.12.2026): Die Liste darf nur kürzer werden.
-OFFEN: dict[str, str] = {
-    "ironwood-aussen|wagen": "Mama hält vor dem Werkstor, der Motor läuft; auf der Karte steht kein Wagen.",
-}
+OFFEN: dict[str, str] = {}
 
 
 def _textzeilen(text: str) -> list[tuple[str, int, str]]:

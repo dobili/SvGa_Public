@@ -14,10 +14,11 @@
  */
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
+import { decksUeber, feldAufDeck, type Brueckenflaeche } from "./bruecke";
 import { VORGABEBILDER } from "./fahrzeugbogen";
 import { fusskoerper, type Rechteck } from "./fahrzeuggrundriss";
 import { fusskachel } from "./heldkoerper";
-import type { Belegt, Fahrzeug, Sicht } from "./verkehr";
+import { lageVon, type Belegt, type Fahrzeug, type Sicht } from "./verkehr";
 import { geglaettet } from "./verkehrsbogen";
 import { gegenspur, liesRouten, type Route } from "./verkehrsroute";
 import { unbeachtet } from "./verkehrsruecksicht";
@@ -51,6 +52,7 @@ export function verkehrsbelegung(
   belebung: Belegt | null,
   eingestiegen: boolean,
   sicht: Sicht,
+  decks: readonly Brueckenflaeche[],
 ): Belegt {
   const heldfeld = `${Math.round(held.x)},${Math.round(held.y)}`;
   const immer = new Set(eingestiegen ? [] : [heldfeld]);
@@ -65,6 +67,8 @@ export function verkehrsbelegung(
   return (x, y, f) => {
     const feld = `${x},${y}`;
     if (eingestiegen && feld === heldfeld) return false; // die Belebung meldet ihn dort noch
+    // Wer auf der Brücke steht, zählt für Fahrzeuge darunter nicht (bruecke.ts).
+    if (f && feldAufDeck(x, y, decksUeber(lageVon(f).winkel, decks), kachel)) return false;
     if (immer.has(feld)) return true;
     if (!felder.has(feld) && belebung?.(x, y) !== true) return false;
     return !f || !unbeachtet(f, { x, y }, sicht);

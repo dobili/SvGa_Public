@@ -10,10 +10,12 @@
  * Niemand sieht ein Fahrzeug durch eine Figur fahren: Der Abstand zum Bild wächst mit der Länge des
  * Fahrzeugs, und kommt die Figur dem Bild näher, während es noch über ihr steht, verschwindet es
  * (`Durchfahrten`).
- * Rolle im Gesamtbild: reine Regeln ohne Phaser. Abhängigkeiten: verkehrsroute.ts, verkehrssicht.ts.
+ * Rolle im Gesamtbild: reine Regeln ohne Phaser. Abhängigkeiten: verkehrsroute.ts, verkehrssicht.ts,
+ * bruecke.ts.
  */
 import type { Feld } from "./belebung";
-import type { Belegt, Fahrzeug, Sicht } from "./verkehr";
+import { decksUeber, feldAufDeck, type Brueckenflaeche } from "./bruecke";
+import { fahrzeugfelder, lageVon, type Belegt, type Fahrzeug, type Sicht } from "./verkehr";
 import { laenge, lageBei, type Route } from "./verkehrsroute";
 import { AUSSER_SICHT_RAND, ausserSicht, fahrzeugAusserSicht } from "./verkehrssicht";
 
@@ -54,6 +56,24 @@ export function unbeachtet(f: Fahrzeug, feld: Feld, sicht: Sicht): boolean {
   if (f.haltBei !== null || f.route.story) return false;
   const rand = AUSSER_SICHT_RAND + f.laenge + RESERVE;
   return ausserSicht(feld, sicht, rand) && fahrzeugAusserSicht(f, sicht);
+}
+
+/**
+ * Felder unter den Fahrzeugen, vor denen Figuren warten: ohne die unter einer Brücke, denn dort steht
+ * die Figur oben auf dem Deck.
+ */
+export function sperrfelder(
+  fahrzeuge: readonly Fahrzeug[],
+  decks: readonly Brueckenflaeche[],
+  kachel: number,
+): string[] {
+  return fahrzeuge.flatMap((f) => {
+    const ueber = decksUeber(lageVon(f).winkel, decks);
+    return [...fahrzeugfelder([f])].filter((feld) => {
+      const [x = 0, y = 0] = feld.split(",").map(Number);
+      return !feldAufDeck(x, y, ueber, kachel);
+    });
+  });
 }
 
 /** Was unter einem Fahrzeug steht: niemand, nur Unbeachtete oder jemand, der zählt. */

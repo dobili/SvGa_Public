@@ -43,7 +43,8 @@ stehen auf der Seite „Werkzeuge: Verkehr, Straßen und Gleise“.
 - **`fahrbahn.ts`**: Spurlage auf der gemessenen Straße. Hintere Spur mit den Rädern knapp über
   dem Mittelstrich, vordere mit der Unterkante knapp über dem Bordstein, nie darauf.
 - **`bruecke.ts`**: Fahrzeuge unter einer Brücke liegen unter Deck und Aufbauten (Autobahn unter
-  der Glasbrücke).
+  der Glasbrücke). Wer eine Brücke quer unterfährt, beachtet niemanden oben auf dem Deck und sperrt
+  dort auch niemanden; wer sie längs befährt (Bus in Ironwood), ist auf der Brücke wie alle anderen.
 - **`standbild.ts`**: Gemalte Fahrzeuge am Halt (Bus in Ironwood, Zug in Port Delacroix) blenden
   aus, solange das Fahrzeug einer Story-Fahrt ihrer Route da ist.
 

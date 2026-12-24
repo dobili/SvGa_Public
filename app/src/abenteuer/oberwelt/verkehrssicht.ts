@@ -7,7 +7,7 @@
  * Abhängigkeiten: verkehrsroute.ts (lageBei), verkehr.ts (nur Typen).
  */
 import type { Fahrzeug, Sicht } from "./verkehr";
-import { lageBei, type Lage, type Route } from "./verkehrsroute";
+import { laenge, lageBei, type Lage, type Route } from "./verkehrsroute";
 
 /** Rand (Felder) um den Blick, ab dem ein Fahrzeug als außer Sicht gilt (ausserSicht). */
 export const AUSSER_SICHT_RAND = 2;
@@ -74,4 +74,9 @@ export function mitInnenenden(routen: readonly Route[], karte: object): Route[] 
 export function hinterDemRand(f: Fahrzeug, rand: number): boolean {
   if (f.haltBei !== null || f.route.story || f.route.startInnen) return false;
   return f.strecke + f.laenge / 2 <= rand;
+}
+
+/** Deckkraft an einer Stelle der Route: über ein Feld am Anfang ein-, am Ende ausblenden. */
+export function randblende(r: Route, strecke: number): number {
+  return Math.min(1, Math.max(0, Math.min(strecke, laenge(r) - strecke)));
 }

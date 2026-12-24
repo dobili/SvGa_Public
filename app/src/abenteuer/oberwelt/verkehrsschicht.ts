@@ -19,7 +19,7 @@
  */
 import Phaser from "phaser";
 import type { Feld } from "./belebung";
-import { brueckenflaechen, legeUnterBruecken, type Brueckenflaeche } from "./bruecke";
+import { brueckenVon, decksUeber, legeUnterBruecken, ohneDecks, type Bruecken } from "./bruecke";
 import { liesFahrbahnen, type Fahrbahn } from "./fahrbahn";
 import { passeBoegenAn } from "./fahrzeugpassung";
 import {
@@ -33,13 +33,14 @@ import { Fahrzeugkoerper, WARTEN_HOECHSTENS, type Zellen } from "./fahrzeugkoerp
 import { ladeBoegenInSzene } from "./fahrzeugladen";
 import { haltewegVon, type Halteweg } from "./haltweg";
 import { koerperFuer, routenMitGegenverkehr, verkehrsbelegung } from "./verkehrsbelegung";
-import { Durchfahrten, spurfelder } from "./verkehrsruecksicht";
+import { Durchfahrten, sperrfelder, spurfelder } from "./verkehrsruecksicht";
 import { wagengrundrisse, wagenlagen } from "./wagenlage";
-import { fahrzeugAusserSicht, mitInnenenden } from "./verkehrssicht";
+import { fahrzeugAusserSicht, mitInnenenden, randblende } from "./verkehrssicht";
 import {
   erzeugePlatzhalter,
   kataloglaenge,
   katalogbild,
+  bildlage,
   zeigeKatalogbild,
 } from "./fahrzeugkatalog";
 import type { Moebel } from "./moebel";
@@ -55,7 +56,6 @@ import {
 import {
   ANFAHRFREI,
   fahreAb,
-  fahrzeugfelder,
   lageVon,
   neuerVerkehr,
   schrittVerkehr,
@@ -69,7 +69,7 @@ import {
   type Sicht,
   type Verkehr,
 } from "./verkehr";
-import { laenge, streckeZu, type Route } from "./verkehrsroute";
+import { lageBei, streckeZu, type Route } from "./verkehrsroute";
 import { Vorbeigeraeusch } from "./vorbeifahrt";
 
 /** Längster Rechenschritt (Sekunden), damit ein Ruckler kein Fahrzeug durch den Helden springt. */
@@ -79,10 +79,6 @@ const MS_JE_S = 1000;
 const MITTE = 0.5;
 /** Untergrenze des Routentempos für die Fahrbilder (Felder je Sekunde; Tempo 0 hieße teilen durch 0). */
 const KLEINSTES_TEMPO = 1;
-
-/** Deckkraft an einer Stelle der Route: über ein Feld am Anfang ein-, am Ende ausblenden. */
-const randblende = (r: Route, strecke: number): number =>
-  Phaser.Math.Clamp(Math.min(strecke, laenge(r) - strecke), 0, 1);
 
 /** Texturschlüssel eines Fahrzeugbogens. */
 const bogenschluessel = (teil: string) => `fahrzeug:${teil}`;
@@ -112,7 +108,7 @@ export class Verkehrsschicht {
   private felder = new Set<string>();
   private geladen = false;
   private readonly fahrbahnen: readonly Fahrbahn[]; // gemessen (fahrbahn.ts): Autos in ihrer Spur
-  private readonly bruecken: readonly Brueckenflaeche[];
+  private readonly bruecken: Bruecken;
   private readonly standbilder: readonly Standbild[]; // gemalte Busse am Halt (standbild.ts)
 
   constructor(
@@ -128,7 +124,7 @@ export class Verkehrsschicht {
     const spur = spurfelder(routen);
     this.strasse = { verkehr: this.belegtesFeld, spur: (x, y) => spur.has(`${x},${y}`) };
     this.fahrbahnen = liesFahrbahnen(karte);
-    this.bruecken = brueckenflaechen(moebel, kachel);
+    this.bruecken = brueckenVon(moebel, kachel);
     this.standbilder = standbilder(moebel, this.verkehr.routen, kachel);
     this.koerper = new Fahrzeugkoerper(szene, held, zellen);
     erzeugePlatzhalter(szene, kachel);
@@ -153,7 +149,9 @@ export class Verkehrsschicht {
     if (this.leer || !this.geladen) return;
     const drin = this.koerper.eingestiegen;
     const sicht = this.sicht();
-    this.belegt = verkehrsbelegung(this.szene, held, this.kachel, belebung ?? null, drin, sicht);
+    const { szene, kachel } = this;
+    const { decks, flaechen } = this.bruecken;
+    this.belegt = verkehrsbelegung(szene, held, kachel, belebung ?? null, drin, sicht, decks);
     const dt = Math.min(deltaMs / MS_JE_S, LAENGSTER_SCHRITT);
     const geschuetzt = koerperFuer(this.szene, this.kachel, sicht);
     this.angehalten = new Set();
@@ -173,10 +171,9 @@ export class Verkehrsschicht {
     const { fahrzeuge } = this.verkehr;
     this.durchfahrten.zuRaeumen(fahrzeuge, unter, this.belegt, sicht).forEach(this.entferneGanz);
     for (const f of this.verkehr.fahrzeuge) this.zeige(f);
-    for (const d of this.darstellungen.values())
-      legeUnterBruecken(d.bilder, this.bruecken, this.kachel);
+    for (const d of this.darstellungen.values()) legeUnterBruecken(d.bilder, flaechen, kachel);
     this.koerper.befreie();
-    this.felder = new Set([...fahrzeugfelder(this.verkehr.fahrzeuge), ...unter()]);
+    this.felder = new Set([...sperrfelder(this.verkehr.fahrzeuge, decks, kachel), ...unter()]);
     blendeStandbilder(this.szene, this.standbilder, this.verkehr.fahrzeuge);
   }
 
@@ -234,10 +231,7 @@ export class Verkehrsschicht {
   /** Bilder der Fahrzeuge (Probe verkehrsfoto.spec.ts): Lage, Tiefe, Sichtbarkeit, Textur. */
   bildlagen(): readonly object[] {
     const erste = [...this.darstellungen.values()].flatMap(({ bilder: [b] }) => (b ? [b] : []));
-    return erste.map((b) => ({
-      ...{ x: b.x, y: b.y, tiefe: b.depth, sichtbar: b.visible, alpha: b.alpha },
-      ...{ textur: b.texture.key, rahmen: b.frame.name, breite: b.displayWidth },
-    }));
+    return erste.map(bildlage);
   }
 
   /** Steht auf diesem Feld ein Fahrzeug (fahrend oder stehend)? Für Figuren und `#gehe`. */
@@ -345,7 +339,9 @@ export class Verkehrsschicht {
    */
   private grundrisse(f: Fahrzeug, strecke: number): Rechteck[] {
     const boegen = this.mitBoegen(f.bild) ? this.boegenVon(f.route) : {};
-    return wagengrundrisse(f, strecke, boegen, this.umrisse, this.fahrbahnen, this.kachel);
+    const { umrisse, fahrbahnen, kachel, bruecken } = this;
+    const alle = wagengrundrisse(f, strecke, boegen, umrisse, fahrbahnen, kachel);
+    return ohneDecks(alle, decksUeber(lageBei(f.route, strecke).winkel, bruecken.decks)); // unter dem Deck sperrt es nicht
   }
 
   /** Haben alle Wagen des Fahrzeugs einen Bogen? */

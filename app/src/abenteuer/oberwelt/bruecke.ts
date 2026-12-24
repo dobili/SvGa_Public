@@ -9,12 +9,15 @@
  * Bild), über dem Boden; höher als seine eigene Tiefe wird es dabei nie (tiefeUnterBrueckeBild).
  * Bis 22.12.2026 zählte nur sein Tiefenpunkt: Fuhr ein Wagen unten heraus, sprang er von 143 auf
  * 286 über Deck und Held (200), obwohl sein Bild noch auf dem Deck lag (Hinweis des Verifizierers, Glasbrücke).
+ * Seit 24.12.2026 trennt sie auch, wer oben und wer unten ist (`decksUeber`, `ohneDecks`): Ein Auto
+ * unter der Glasbrücke wartete auf den Helden, der oben auf dem Deck stand, und sperrte ihn dort.
  * Rolle im Gesamtbild: reine Regel für verkehrsschicht.ts.
  * Abhängigkeiten: moebel.ts (Typ).
  * Beispiel: Deck wsgDeck16 auf Reihe 10 bis 15 → Fahrzeug auf Reihe 12 bekommt Tiefe 143 (Oberkante
  * 160 minus ein Feld minus 1), der Held auf dem Deck (Fuß etwa 200) liegt darüber.
  */
 import type { Moebel } from "./moebel";
+import type { Rechteck } from "./fahrzeuggrundriss";
 
 /** Rechteck in Kartenpixeln. */
 export interface Brueckenflaeche {
@@ -34,6 +37,77 @@ export function brueckenflaechen(moebel: readonly Moebel[], kachel: number): Bru
       rechts: m.x + m.angabe.breite + kachel,
       unten: m.y + m.angabe.hoehe + kachel,
     }));
+}
+
+/** Die Decks selbst, ohne das Feld rundum, das `brueckenflaechen` dazugibt. */
+export function decksVon(flaechen: readonly Brueckenflaeche[], rand: number): Brueckenflaeche[] {
+  return flaechen.map((f) => ({
+    links: f.links + rand,
+    oben: f.oben + rand,
+    rechts: f.rechts - rand,
+    unten: f.unten - rand,
+  }));
+}
+
+/** Die Brücken einer Karte: Bildflächen mit einem Feld rundum (Tiefe) und die Decks selbst. */
+export interface Bruecken {
+  readonly flaechen: readonly Brueckenflaeche[];
+  readonly decks: readonly Brueckenflaeche[];
+}
+
+/** Liest die Brücken aus den Möbeln der Karte. */
+export function brueckenVon(moebel: readonly Moebel[], kachel: number): Bruecken {
+  const flaechen = brueckenflaechen(moebel, kachel);
+  return { flaechen, decks: decksVon(flaechen, kachel) };
+}
+
+/**
+ * Die Decks, unter denen jemand mit dieser Fahrtrichtung (Winkel im Bogenmaß) durchfährt: die, die
+ * quer zu ihm liegen. Wer längs fährt, fährt auf der Brücke (Bus auf der Stahlbrücke in Ironwood,
+ * auf der Holzbrücke im Park von Maple Falls).
+ * Beispiel: Autobahn nach Süden, Glasbrücke 256 × 94 → darunter; Bus nach Osten, 160 × 84 → darauf.
+ */
+export function decksUeber(
+  winkel: number,
+  decks: readonly Brueckenflaeche[],
+): readonly Brueckenflaeche[] {
+  if (decks.length === 0) return decks;
+  const senkrecht = Math.abs(Math.sin(winkel)) > Math.abs(Math.cos(winkel));
+  return decks.filter((d) => d.rechts - d.links >= d.unten - d.oben === senkrecht);
+}
+
+/** Liegt die Mitte des Felds auf einem dieser Decks? */
+export function feldAufDeck(
+  x: number,
+  y: number,
+  decks: readonly Brueckenflaeche[],
+  kachel: number,
+): boolean {
+  const [px, py] = [(x + 0.5) * kachel, (y + 0.5) * kachel];
+  return decks.some((d) => px >= d.links && px <= d.rechts && py >= d.oben && py <= d.unten);
+}
+
+/**
+ * Was von den Grundrissen eines Fahrzeugs außerhalb der Decks über ihm liegt: Nur dort sperrt es und
+ * hält vor jemandem. Je Deck bleiben die Stücke davor und dahinter (Decks reichen quer über die Spur).
+ * Beispiel: Wagen y 60 bis 120, Deck y 100 bis 200 → y 60 bis 100.
+ */
+export function ohneDecks(
+  grundrisse: readonly Rechteck[],
+  decks: readonly Brueckenflaeche[],
+): Rechteck[] {
+  return decks.reduce<Rechteck[]>(
+    (rest, d) =>
+      rest.flatMap((r) => {
+        const beruehrt =
+          r.x < d.rechts && r.x + r.breite > d.links && r.y < d.unten && r.y + r.hoehe > d.oben;
+        if (!beruehrt) return [r];
+        const davor = { ...r, hoehe: d.oben - r.y };
+        const dahinter = { ...r, y: d.unten, hoehe: r.y + r.hoehe - d.unten };
+        return [davor, dahinter].filter((s) => s.hoehe > 0);
+      }),
+    [...grundrisse],
+  );
 }
 
 /** Zeichentiefe unter der Brücke an einem Punkt (x, Tiefe), oder null außerhalb jeder Brücke. */

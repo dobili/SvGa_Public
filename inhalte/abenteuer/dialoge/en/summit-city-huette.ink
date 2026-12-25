@@ -256,7 +256,7 @@ Then I'll say no more. #sprecher:ambrose #stimmung:lacht
     Good. That's the part I can't teach anyone. #sprecher:ward #stimmung:nachdenklich
 - zuegeSummitCityClubkampf < 15:
     Lost, and we hardly saw the endgame. #sprecher:ward #stimmung:nachdenklich
-    Did you see where it tipped? #sprecher:ward #stimmung:nachdenklich
+    Did you see where it turned? #sprecher:ward #stimmung:nachdenklich
 - serieSummitCityClubkampf == 2:
     Lost again. In the same spot? #sprecher:ward #stimmung:nachdenklich
     A new one would be something. #sprecher:ward #stimmung:nachdenklich

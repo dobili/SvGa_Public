@@ -356,7 +356,7 @@ Somebody on the early shift left something made of wood in his locker in the loc
 {
 - nadelIronwood > 0 and not studientageGesehen: -> studientage_einladung
 - not kaufGesehen:
-    {rivale} stands at the works gate looking at the tablet. {rv_Er} doesn't look up. #sprecher:erzaehler
+    {rivale} stands at the factory gate looking at the tablet. {rv_Er} doesn't look up. #sprecher:erzaehler
     -> END
 - not einladungVerabredet: -> einladung_verabreden
 - else:
@@ -365,7 +365,7 @@ Somebody on the early shift left something made of wood in his locker in the loc
 }
 
 === victor_bruecke ===
-// Probelauf act 2 (23.12.2026): after the sale {rivale} still stood at the works gate; talking there
+// Probelauf act 2 (23.12.2026): after the sale {rivale} still stood at the factory gate; talking there
 // in the evening sent the hero on a 20-second run to the bridge. Now {rivale} waits at the bridge
 // (ironwood.victorBruecke) once the meeting is set, and the hero walks there.
 {gusAbendGesehen or tageszeit == "abend" or tageszeit == "nacht": -> einladung}
@@ -377,14 +377,14 @@ Tonight, I said. #sprecher:victor #stimmung:nachdenklich
 {
 - nadelIronwood > 0 and not studientageGesehen: -> studientage_einladung
 - not kaufGesehen:
-    Graham Hale is on the phone at the works gate, his back to the yard. #sprecher:erzaehler
+    Graham Hale is on the phone at the factory gate, his back to the yard. #sprecher:erzaehler
     -> END
 - abschiedGesehen:
-    Graham Hale is on the phone at the works gate. #sprecher:erzaehler
+    Graham Hale is on the phone at the factory gate. #sprecher:erzaehler
     “No, not tonight. Tonight I'm playing chess.” #sprecher:erzaehler
     -> END
 - kaufGesehen:
-    Graham Hale is on the phone at the works gate. #sprecher:erzaehler
+    Graham Hale is on the phone at the factory gate. #sprecher:erzaehler
     “Yes, signed. Yes, from Monday.” #sprecher:erzaehler
     -> END
 - else:
@@ -400,7 +400,7 @@ Tonight, I said. #sprecher:victor #stimmung:nachdenklich
 Mom has driven you here. {mamaSpielt:She went straight inside, to Big Joe.|She is waiting outside the gate.} #sprecher:erzaehler #musik:aus #stelle:held>65,22
 There are more people behind the gate than at a shift change. #sprecher:erzaehler #stelle:victor>66,23
 Nobody talks loudly. #sprecher:erzaehler #stelle:grahamHale>66,21
-A new sign hangs on the works gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:schild_werkstor
+A new sign hangs on the factory gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:schild_werkstor
 Underneath, smaller: “On the premises of the former works cafeteria.” #sprecher:erzaehler #bild:aus
 The club stays, of course. At the new tables, at the same times, free of charge. #sprecher:grahamHale #stimmung:laechelt #klang:konzern
 With a coach who never gets tired. #sprecher:grahamHale #stimmung:laechelt
@@ -498,7 +498,7 @@ They carry the boxes to the van. #sprecher:erzaehler
 -> END
 
 === einladung_verabreden ===
-{rivale} stands at the works gate, hands in {rv_sein} jacket pockets. #sprecher:erzaehler
+{rivale} stands at the factory gate, hands in {rv_sein} jacket pockets. #sprecher:erzaehler
 {tageszeit == "abend" or tageszeit == "nacht":Not here.|Tonight.} At the old steel bridge over the canal, at the edge of town. Come alone. #sprecher:victor #stimmung:nachdenklich
 // Plausibility act 2 (11.12.2026): whoever has already played Gus doesn't hear "when you'll finally play".
 {

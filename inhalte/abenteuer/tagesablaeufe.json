@@ -2075,7 +2075,13 @@
         }
       ],
       "questorte": ["mapleFalls.clubraum"],
-      "fest_wenn": "nicht samGetroffen"
+      "fest_wenn": "nicht samGetroffen",
+      "fest_auf": [
+        {
+          "wenn": "schulVormittagGesehen und nicht victorGesehen und nicht kenntHale",
+          "karte": "mapleFalls.clubraum"
+        }
+      ]
     },
     "coral": {
       "ort": "pelikaninsel",
@@ -9136,7 +9142,7 @@
           "von": 21,
           "bis": 23,
           "karte": "riverton.bahnhofshalle",
-          "feld": [2, 11],
+          "feld": [14, 8],
           "tut": "sitzt"
         },
         {

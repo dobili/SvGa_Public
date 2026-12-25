@@ -283,7 +283,7 @@ A yellowed cardboard ticket is stuck in the gravel: “Riverton, one way, 1958.�
 {wegCedarRivertonZugpartieBestanden: -> zugpartie_geloest}
 {rosalindGetroffen: -> zugpartie_angebot}
 ~ rosalindGetroffen = true
-In front of the signal box an older woman sits on the bench, her right hand in a bandage. #sprecher:erzaehler #gehe:held>38,9 #schwenk:38,7
+In front of the signal tower an older woman sits on the bench, her right hand in a bandage. #sprecher:erzaehler #gehe:held>38,9 #schwenk:38,7
 Marian Shaw. For twenty-three years I've been playing with Clyde, the engineer on the freight train. #sprecher:rosalind #stimmung:nachdenklich
 One move each time he passes. #sprecher:rosalind #stimmung:nachdenklich
 -> zugpartie_angebot
@@ -304,7 +304,7 @@ Marian looks at the board. #sprecher:erzaehler #gehe:held>38,9 #schwenk:38,7
 The bishop would have been hanging. And Clyde sees that kind of thing right away. #sprecher:rosalind #stimmung:nachdenklich
 You hang the better move on the signal. #sprecher:erzaehler #fahrzeug:gueterzug>vorbei
 The freight train rattles past; from the cab a hand waves a board. #sprecher:erzaehler #fahrzeug:gueterzug>da
-Here, the old signal paddle from the signal box. I haven't needed it since we got electricity. #sprecher:rosalind #stimmung:nachdenklich
+Here, the old signal paddle from the signal tower. I haven't needed it since we got electricity. #sprecher:rosalind #stimmung:nachdenklich
 ~ gibFund("signalkelle")
 {ambroseDa():
     They wait for each other. And it doesn't make them unhappy. #sprecher:ambrose #stimmung:laechelt
@@ -456,7 +456,7 @@ Have another look; the next freight train is coming soon. #sprecher:rosalind #st
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === schaffner_unterwegs ===
-{hierKarte == "wegCedarRiverton.zedernwald":Mr. Quinn sits on the log bench by the track|Mr. Quinn sits on the bench by the signal box}, his cap beside him, the clock with the two faces silent on his knee. #sprecher:erzaehler
+{hierKarte == "wegCedarRiverton.zedernwald":Mr. Quinn sits on the log bench by the track|Mr. Quinn sits on the bench by the signal tower}, his cap beside him, the clock with the two faces silent on his knee. #sprecher:erzaehler
 {hierKarte == "wegCedarRiverton.zedernwald":Lunch break.|Off duty.} The trains run anyway, just without my blessing. #sprecher:schaffner #stimmung:laechelt
 -> END
 

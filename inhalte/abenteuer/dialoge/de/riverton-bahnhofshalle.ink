@@ -312,7 +312,7 @@ Mit jedem Schlag wird die Halle heller, und der Hall wird zu Hufen auf Pflaster.
     -> END
 
 === uhr_wieder ===
-Juno gähnt. Die Uhr tickt laut in der leeren Halle. #sprecher:erzaehler
+Juno gähnt. Die Uhr tickt laut. #sprecher:erzaehler
 {ambroseDa():
     Das Kaffeehaus wartet noch. Komm. #sprecher:ambrose #stimmung:laechelt
 }

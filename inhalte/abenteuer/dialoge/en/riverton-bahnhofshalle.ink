@@ -309,7 +309,7 @@ With every stroke the hall grows brighter, and the echo turns into hooves on cob
     -> END
 
 === uhr_wieder ===
-Juno yawns. The clock ticks loudly in the empty hall. #sprecher:erzaehler
+Juno yawns. The clock ticks loudly. #sprecher:erzaehler
 {ambroseDa():
     The coffeehouse is still waiting. Come. #sprecher:ambrose #stimmung:laechelt
 }

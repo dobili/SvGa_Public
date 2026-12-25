@@ -66,7 +66,7 @@ She looks so sure of herself. #sprecher:erzaehler #bild:aus #pause
 On the wall, under glass, hangs a score sheet. Move thirty-three is circled, pressed so hard the paper is almost worn through. #sprecher:erzaehler #bild:partieformular2001
 She framed it and never looked at it again. #sprecher:omaRuth #stimmung:nachdenklich #bild:aus
 Your mother was the quietest child on the street. Except when she won. #sprecher:omaRuth #stimmung:laechelt
-Then you could hear her all the way to the works gate. #sprecher:omaRuth #stimmung:laechelt
+Then you could hear her all the way to the factory gate. #sprecher:omaRuth #stimmung:laechelt
 Joe says in thirty years he never had another one like her. Then came the final. #sprecher:omaRuth #stimmung:nachdenklich
 She missed something, a bishop. #sprecher:omaRuth #stimmung:nachdenklich
 She came home and carried the case with the pieces down to the cellar. #sprecher:omaRuth #stimmung:traurig

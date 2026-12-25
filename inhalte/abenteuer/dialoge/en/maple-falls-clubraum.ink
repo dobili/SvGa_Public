@@ -347,16 +347,16 @@ It wasn't a beautiful game. #sprecher:ambrose #stimmung:nachdenklich
 - The lamplight falls through the window onto the board. You can almost see through him. #sprecher:erzaehler #pause
 No. #sprecher:ambrose #stimmung:still #pause:3
 No. That's the strange thing. #sprecher:ambrose #stimmung:still #musik:karte
--> besprechung_ankuendigen ->
 ->->
 
-// Partiebesprechung (25.11.2026): einmal nach dem ersten Clubkampf, nach Sieg (Heimweg, nach „Zu
-// meiner Zeit hätte man so etwas nicht aufgeschrieben.“) oder Niederlage (beim Coach). Danach
-// steht im Tagebuch bei jeder Partie „Besprechen“.
+// Partiebesprechung (25.11.2026): einmal nach dem ersten Clubkampf. Nach einer Niederlage beim Coach;
+// nach dem Sieg seit dem 25.12.2026 nicht mehr mitten in „Bist du enttäuscht?“, sondern wenn {held}
+// das Tagebuch aufschlägt (victor_ambrose) oder die Partie gegen {rivale} verschiebt, also immer vor
+// der nächsten freien Partie. Danach steht im Tagebuch bei jeder Partie „Besprechen“.
 === besprechung_ankuendigen ===
 {besprechungAngekuendigt: ->->}
 ~ besprechungAngekuendigt = true
-One more thing. {heimwegNadelGesehen:It gets written down anyway, in your journal.|This game is in your journal too.} #sprecher:ambrose #stimmung:nachdenklich
+{heimwegNadelGesehen:Turn back a few pages in your journal, child. Your games are in there too.|One more thing. This game is in your journal too.} #sprecher:ambrose #stimmung:nachdenklich
 Next to your games it now says “Review.” Then we go through them together, move by move, you and I. #sprecher:ambrose #stimmung:laechelt
 I'll tell you where it was good and where it wasn't. Nothing more, for now. #sprecher:ambrose #stimmung:nachdenklich
 ->->
@@ -644,6 +644,8 @@ Don't ask me anything now. #sprecher:ambrose #stimmung:still
     -> victor_partie
 * [“Not now.”]
     Of course. #sprecher:victor #stimmung:bitter
+    // Wer hier verschiebt, spielt vielleicht erst andere Partien: Dann kündigt Ambrose es jetzt an.
+    -> besprechung_ankuendigen ->
     -> END
 
 === victor_partie ===
@@ -723,6 +725,7 @@ Are you coming? I know the way. #sprecher:juno #stimmung:laechelt
 Juno left the club journal out for you, open at your page. You turn to a new one. #sprecher:erzaehler #musik:aus
 In your own handwriting, without glitter. #sprecher:erzaehler #klang:tagebuch #schwenk:held
 ~ schreibeTagebuch("besserWerden")
+-> besprechung_ankuendigen ->
 // Grundsatz des Autors (11.12.2026, hauptweg.py): Der nächste Schritt (Mama, Aufbruch) steht im Text.
 Your phone buzzes. Mom: “Coach Delgado called. Come home, I'm in the living room.” #sprecher:erzaehler #klang:handy
 -> END

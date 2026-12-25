@@ -132,6 +132,10 @@ GEPRUEFT: dict[str, str] = {
     "naehe:kade:capital-arena-halle.halbfinale_vorher@capitalArena.halle": (
         "Handschlag über Tisch zwei: Held 15,16, Kade sitzt 12,16; der Abstand ist die Tischbreite."
     ),
+    "ausser_sicht:coachDelgado:maple-falls-clubraum.coach_nach_niederlage@mapleFalls.clubraum": (
+        "der Weg über victor_wartet führt nicht hierher: Der Tunnel besprechung_ankuendigen kehrt zum "
+        "Aufrufer zurück, die Prüfung folgt jeder Rückkehr; beim Coach steht der Held neben ihr"
+    ),
     "ausser_sicht:lily:maple-falls-dachboden.epilog_lily@mapleFalls.dachboden": (
         "epilog_lily läuft nur nach epilog_oben, das {held} an den Tisch stellt (#gehe:held>8,7); Lily "
         "steht dann bei 10,6, zwei Felder weiter. Die Prüfung setzt den Helden an den Eingang (Spieltest "

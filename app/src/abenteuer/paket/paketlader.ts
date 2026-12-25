@@ -158,7 +158,13 @@ export async function ladePaket(fortschritt: Ladefortschritt): Promise<void> {
   let geladen = 0;
   // Ton und Großbilder gehören nicht dazu: Das Spiel startet ohne sie, paket/aktton.ts lädt sie
   // im Hintergrund.
-  const grundpaket = verzeichnis.dateien.filter((d) => d.akt === undefined && !d.hintergrund);
+  // Beim ersten Laden kommen auch die Orte nach Akt 1 erst danach (`spaeter`). Liegt schon ein Paket
+  // da, laden sie mit: Es wird gleich gelöscht, und ohne Netz fehlten sonst Karten, die da waren.
+  const erstesLaden = (await geladenesVerzeichnis()) === null;
+  const grundpaket = verzeichnis.dateien.filter(
+    (d) => d.akt === undefined && !d.hintergrund && !(erstesLaden && d.spaeter),
+  );
+  const gesamt = grundpaket.reduce((summe, d) => summe + d.bytes, 0);
   // Nach einem Fehler meldet kein Abruf mehr Fortschritt (ladehilfen.ts, bisZumFehler).
   const melder = bisZumFehler(fortschritt);
   await jeGleichzeitig(grundpaket, gleichzeitig(), (datei) =>
@@ -166,7 +172,7 @@ export async function ladePaket(fortschritt: Ladefortschritt): Promise<void> {
       (weiter) => ladeDatei(speicher, datei, weiter),
       (bytes) => {
         geladen += bytes;
-        melder.melde(Math.min(geladen, verzeichnis.bytes), verzeichnis.bytes);
+        melder.melde(Math.min(geladen, gesamt), gesamt);
       },
     ),
   ).catch((fehler: unknown) => {
@@ -179,7 +185,7 @@ export async function ladePaket(fortschritt: Ladefortschritt): Promise<void> {
       await caches.delete(name);
     }
   }
-  fortschritt(verzeichnis.bytes, verzeichnis.bytes);
+  fortschritt(gesamt, gesamt);
   // Den Code für das Spielen ohne Netz sichert danach aktton.ts im Hintergrund (spielcode.ts).
   melde();
 }
@@ -198,7 +204,10 @@ export async function ladeNach(
   const geladen = await geladenesVerzeichnis();
   if (!geladen) return false;
   const passt = passtZurFassung(await tonfassung(), geladen.pfade);
-  const auswahl = geladen.verzeichnis.dateien.filter((d) => waehle(d) && passt(d));
+  // Zuerst die Orte und Porträts nach Akt 1: Ohne sie ginge es dort ohne Netz nicht weiter.
+  const auswahl = geladen.verzeichnis.dateien
+    .filter((d) => waehle(d) && passt(d))
+    .sort((a, b) => Number(b.spaeter ?? false) - Number(a.spaeter ?? false));
   const gesamt = auswahl.reduce((summe, d) => summe + d.bytes, 0);
   const speicher = await caches.open(geladen.name);
   let bisher = 0;

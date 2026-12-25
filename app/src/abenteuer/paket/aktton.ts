@@ -93,6 +93,11 @@ function zumAkt(akt: number, figur: Heldfigur | null): (datei: Paketdatei) => bo
   return (d) => (d.akt === undefined || d.akt === akt) && !istMusik(d) && gehoertZurFigur(d, figur);
 }
 
+/** Lädt die Datei nach dem Start, ohne zu einem Akt zu gehören (Großbilder, Orte nach Akt 1)? */
+function nachStart(datei: Paketdatei): boolean {
+  return datei.hintergrund === true || datei.spaeter === true;
+}
+
 /** Laufende Ladevorgänge je Akt, damit ein Akt nicht doppelt lädt. */
 const laufend = new Map<number, Promise<boolean>>();
 
@@ -116,7 +121,7 @@ export function ladeAktton(
   let vorgang = laufend.get(akt);
   if (!vorgang) {
     vorgang = ladeNach(
-      (d) => (d.akt === akt || d.hintergrund === true) && !istMusik(d) && gehoertZurFigur(d, figur),
+      (d) => (d.akt === akt || nachStart(d)) && !istMusik(d) && gehoertZurFigur(d, figur),
       fortschritt,
       true,
     ).catch((fehler: unknown) => {
@@ -192,7 +197,7 @@ export async function ladeTonImHintergrund(
 /** Alles außerhalb des Grundpakets, ohne die Szenenbilder der anderen Figur. */
 function zumNachladen(): (datei: Paketdatei) => boolean {
   const figur = heldfigurJetzt();
-  return (d) => (d.akt !== undefined || d.hintergrund === true) && gehoertZurFigur(d, figur);
+  return (d) => (d.akt !== undefined || nachStart(d)) && gehoertZurFigur(d, figur);
 }
 
 /** Lädt den Ton aller Akte samt aller Musik (Wunsch im Spielmenü). */

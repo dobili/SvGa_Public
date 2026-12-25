@@ -23,12 +23,22 @@ export const BETA_TEILE: ReadonlySet<string> = new Set([
   "ebookprobe",
 ]);
 
+/** Bausteine nur für Bauten mit Buch und Schach-Abenteuer (der Einstieg ins Spiel, 25.12.2026). */
+export const SPIEL_TEILE: ReadonlySet<string> = new Set(["einstiegabenteuer"]);
+
 /**
- * Wird der Baustein in diesem Bau eingesetzt? Eingaben: Name, Beta-Bau ja/nein, Fassung.
+ * Wird der Baustein in diesem Bau eingesetzt? Eingaben: Name, Beta-Bau ja/nein, Fassung, ob die
+ * Leiste den Reiter „Abenteuer“ zeigt (ohne ihn gibt es auch keinen Einstieg dorthin).
  * Ausgabe: true für alle gewöhnlichen Bausteine; für einen Beta-Baustein nur in der Beta und nicht
  * in der Spielseite. Beispiel: („ebookkauf“, false, „voll“) → false, also auf main nichts.
  */
-export function teilImBau(name: string, beta: boolean, fassung: Fassung): boolean {
+export function teilImBau(
+  name: string,
+  beta: boolean,
+  fassung: Fassung,
+  mitReiter = true,
+): boolean {
+  if (SPIEL_TEILE.has(name)) return fassung === "voll" && mitReiter;
   if (!BETA_TEILE.has(name)) return true;
   return beta && fassung !== "spiel";
 }

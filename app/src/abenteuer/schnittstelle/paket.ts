@@ -56,6 +56,13 @@ export interface Paketdatei {
    */
   readonly hintergrund?: boolean;
   /**
+   * Gehört zum Grundpaket, lädt beim ersten Laden aber erst nach dem Start, vor Ton und Großbildern
+   * (seit 25.12.2026: Orte nach Akt 1 und Porträts, die Akt 1 nicht zeigt). Warum: Vor der ersten Szene
+   * luden 35 MB, jetzt etwa 10. Eine neue Version lädt sie weiter vorab mit (paketlader.ts), damit niemand
+   * ohne Netz Karten verliert, die er schon hatte.
+   */
+  readonly spaeter?: boolean;
+  /**
    * Szenenbild, das es auch als Held und Heldin gibt (`<name>.held.webp`, `<name>.heldin.webp`, seit
    * 23.12.2026): Im Hintergrund lädt nur die Fassung der gewählten Figur, das Grundbild erst, wenn
    * sie fehlt. So lädt ein Leser nicht mehr als vorher (regeln/heldfigur.ts, gehoertZurFigur).
@@ -88,6 +95,8 @@ export type Paketzustand =
   | {
       readonly art: "fehlt";
       readonly bytes?: number;
+      /** Bytes, die vor dem ersten Spielen laden (ohne `spaeter` und `hintergrund`). */
+      readonly erst?: number;
       readonly neuerStand?: boolean;
       readonly appZuAlt?: boolean;
     }

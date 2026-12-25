@@ -26,6 +26,9 @@ export function groessentext(zustand: Extract<Paketzustand, { art: "fehlt" }>): 
   if (zustand.appZuAlt) return t("abenteuer.appZuAlt");
   if (zustand.neuerStand) return t("abenteuer.neuerStand");
   return zustand.bytes
-    ? t("abenteuer.groesse", { mb: mbText(zustand.bytes) })
+    ? t(zustand.erst ? "abenteuer.groesseErst" : "abenteuer.groesse", {
+        mb: mbText(zustand.bytes),
+        erst: mbText(zustand.erst ?? 0),
+      })
     : t("abenteuer.groesseUnbekannt");
 }

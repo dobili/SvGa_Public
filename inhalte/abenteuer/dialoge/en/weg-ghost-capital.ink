@@ -444,7 +444,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     ~ wandererSeite01Gelesen = true
     {
     - kommentiert < WANDERER_KOMMENTARE:
-        Gravel in the corners. That one lay by the railway embankment, didn't it? The train surely carried it a while. #sprecher:wanderer #stimmung:laechelt
+        Gravel in the corners. That one lay by the railroad embankment, didn't it? The train surely carried it a while. #sprecher:wanderer #stimmung:laechelt
         The king who goes for an early walk. I did it once too. Only once. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite01
         ~ kommentiert = kommentiert + 1
     - else:

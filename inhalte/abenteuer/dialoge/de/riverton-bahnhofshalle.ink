@@ -312,7 +312,7 @@ Mit jedem Schlag wird die Halle heller, und der Hall wird zu Hufen auf Pflaster.
     -> END
 
 === uhr_wieder ===
-Juno gähnt. Die Uhr tickt laut in der leeren Halle. #sprecher:erzaehler
+Juno gähnt. Die Uhr tickt laut. #sprecher:erzaehler
 {ambroseDa():
     Das Kaffeehaus wartet noch. Komm. #sprecher:ambrose #stimmung:laechelt
 }
@@ -341,7 +341,7 @@ Sie müssten nicht hoffen. #sprecher:ambrose #stimmung:nachdenklich
 {held}. Was wäre, wenn sie die Partie spielen könnten, die ich nie spielte? #sprecher:ambrose #stimmung:fern
 * [„Ich weiß es nicht.“]
 * [Schweigen]
-- Juno steht auf und kommt zu dir. Sie sieht dich an, müde, dann genauer. #sprecher:erzaehler #gehe:juno>13,4
+- Juno steht auf und kommt zu dir. Sie sieht dich an, müde, dann genauer. #sprecher:erzaehler #gehe:juno>13,3
 Du bist so still. Ist was? #sprecher:juno #stimmung:nachdenklich
 * [„Nein.“]
 - Sie glaubt dir nicht. Sie schreibt nichts auf. #sprecher:erzaehler

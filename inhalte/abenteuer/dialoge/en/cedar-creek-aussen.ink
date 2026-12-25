@@ -368,7 +368,7 @@ Later, you think. But not for much longer. #sprecher:erzaehler
 Weeks have passed since the club match. September has gone by; every morning Juno waved to you from the gate. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 There are pumpkins on Mrs. Calloway's porch now. Every afternoon she loses to an eight-year-old and is delighted about it. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
 In the club room the rain drummed on the window, week after week. Coach Delgado looked over Sam's and Juno's shoulders, game after game. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
-It has turned October. There's no school today, and Juno is standing next to you at the bus stop with her backpack on. The forest trail to Riverton begins at the dock in Cedar Creek. #sprecher:erzaehler #uhr:morgen #licht:tag
+It's October now. There's no school today, and Juno is standing next to you at the bus stop with her backpack on. The forest trail to Riverton begins at the dock in Cedar Creek. #sprecher:erzaehler #uhr:morgen #licht:tag
 // Lektorat 19.11.2026: Die Heimfahrt ist erzählt; danach steht {held} in Maple Falls, nicht am Steg.
 ~ reise("mapleFalls.park", "bushaltestelle")
 -> END
@@ -484,7 +484,7 @@ Another round while the fish are asleep? #sprecher:rosa #stimmung:laechelt
     -> END
 
 === rosa_nach_niederlage ===
-Fidgeted. The advantage swam away – again? #sprecher:rosa #stimmung:laechelt
+Fidgeted. The advantage swam away. Want to try again? #sprecher:rosa #stimmung:laechelt
 Easy, easy. The king isn't going anywhere. #sprecher:rosa #stimmung:laechelt
 + [“Rematch.”]
     -> rosa_duell
@@ -495,7 +495,7 @@ Easy, easy. The king isn't going anywhere. #sprecher:rosa #stimmung:laechelt
 // vorteil. Vorher ging es in rosa_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
 // Spieler-Durchlauf, 19.11.2026).
 === rosa_nach_remis ===
-Held, but not built on. A draw – again? #sprecher:rosa #stimmung:laechelt
+Held, but not built on. A draw. Want to try again? #sprecher:rosa #stimmung:laechelt
 + [“Rematch.”]
     -> rosa_duell
 + [“Not now.”]
@@ -580,7 +580,7 @@ On the timetable: Cedar Creek to Riverton. The next train will be here in a mome
 - nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt
 - endeAkt1Gesehen:
     // Spieltest 8.12.2026 abends (Nr. 3, 32): „golden vom Abendlicht“ zeigte das Bild nicht.
-    The timetable says Maple Falls. The bus comes round whenever someone wants a ride. #sprecher:erzaehler
+    The timetable says Maple Falls. The bus comes around whenever someone wants a ride. #sprecher:erzaehler
 - nadelCedarCreek > 0:
     // Plausibilität Akt 1 (11.12.2026): Warum der Bus vor sieben nach Maple Falls fährt.
     At seven the bus takes the team home. Before that Mr. Kettering has to go to Maple Falls for fuel anyway; anyone who wants can ride along. #sprecher:erzaehler
@@ -751,7 +751,7 @@ You hold the letter out to Mr. Kettering. He reads the address twice. #sprecher:
 “To Mr. Amos Kettering, Surveyor, Cedar Creek.” That's my great-grandfather. He staked out the route, peg by peg. #sprecher:kettering #stimmung:ueberrascht
 Back then the bends didn't have names yet. #sprecher:kettering #stimmung:laechelt
 He reads, and at the last sentence he laughs, loud and long. #sprecher:erzaehler
-“The gentlemen from the railroad say no motor coach will ever run on this route. I say: Runs anyway.” #sprecher:kettering #stimmung:lacht
+“The gentlemen from the railroad say no coach will ever run on this route. I say: Runs anyway.” #sprecher:kettering #stimmung:lacht
 A hundred and sixty years, and he was right. This goes up next to the timetable. #sprecher:kettering #stimmung:froh
 Tell the man at the museum the line is still running. #sprecher:kettering #stimmung:laechelt
 -> bus_zurueck.wahl

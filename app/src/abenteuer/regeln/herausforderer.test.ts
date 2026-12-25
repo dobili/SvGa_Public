@@ -1,4 +1,5 @@
 // Herausforderungen: Bots der App als Figuren der Welt (docs/spiel/33_Botbegegnungen.md).
+import { tSpiel } from "../texte/texte";
 import { describe, expect, it } from "vitest";
 import { GEGNER } from "../../engine/gegner";
 import { BOT_STAERKE } from "../../engine/botstaerke-daten";
@@ -86,6 +87,10 @@ describe("Stärke wie in der App", () => {
     // Gleich, welche Wertung der Leser hat: Der Bot passt sich nicht an.
     const wertung = { aktuell: 1800, eingang: 1500 };
     expect(zielElo({ art: "bot", bot: "tom" }, wertung)).toBe(BOT_STAERKE.tom);
+  });
+
+  it("jeder Bot heißt in den Spieltexten wie in der App (Liste im Tagebuch)", () => {
+    for (const g of GEGNER) expect(tSpiel(`figur.${figurDesBots(g.kennung)}.name`)).toBe(g.name);
   });
 
   it("startet die Partie mit dem Bot der App statt einer eigenen Stufe", () => {

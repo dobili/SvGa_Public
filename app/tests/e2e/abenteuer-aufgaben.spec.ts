@@ -116,6 +116,32 @@ test("Aufgabenrunde von Sam: weitermachen, durchspielen, Ergebnis in der Stadt",
   await expect(page.getByText("Deine Aufgabenrunde läuft noch.")).toHaveCount(0);
 });
 
+test("Aufgabenrunde quer: die nächste Aufgabe beginnt oben, das Brett ist ganz zu sehen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await starteImBrowser(page);
+  await expect.poll(() => page.evaluate(schreibeStand, STAND)).toBe(true);
+  await page.reload();
+  await page.goto("/app/#abenteuer");
+  await ladeAbenteuerpaket(page);
+  await page.getByRole("button", { name: "Weitermachen" }).click();
+  const runde = page.getByTestId("trainerrunde");
+  await expect(runde).toContainText("Aufgabe 1 von 3", { timeout: 20000 });
+  await page.getByRole("button", { name: "Ich komme nicht drauf" }).click();
+  const weiter = page.getByRole("button", { name: "Weiter", exact: true });
+  await expect(weiter).toBeVisible({ timeout: 10000 });
+  // Wer den Hinweis zu Ende liest, hat die Seite nach unten gerollt.
+  await page.evaluate(() => {
+    document.body.style.minHeight = "1200px";
+    window.scrollTo(0, 60);
+  });
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await weiter.dispatchEvent("click");
+  await expect(runde).toContainText("Aufgabe 2 von 3");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test("Aufgabenrunde: nach dem Neuladen weiter bei der offenen Aufgabe (R5)", async ({ page }) => {
   await starteImBrowser(page);
   await expect.poll(() => page.evaluate(schreibeStand, STAND)).toBe(true);
@@ -192,4 +218,29 @@ test("Erinnerung New York 1857: Zugerraten der Partie Paulsen gegen Morphy", asy
   await expect(page.getByTestId("abenteuer-aufgaben")).toBeVisible();
   await expect(page.locator(".trainer-auftrag")).toContainText("Paulsen", { timeout: 20000 });
   await expect(page.locator(".trainer-auftrag")).toContainText("Schwarz");
+});
+
+test("Aufgabenrunde auf Englisch neu geladen: Texte und Rivalin stimmen ohne die Welt", async ({
+  page,
+}) => {
+  await starteImBrowser(page, { weitermachen: true });
+  const stand = {
+    ...STAND,
+    laufendeAufgaben: { ...STAND.laufendeAufgaben, steller: "figur.victor.name" },
+    dialogvariablen: { ...EINLEITUNG_GESEHEN, rivalin: true },
+  };
+  await expect.poll(() => page.evaluate(schreibeStand, stand)).toBe(true);
+  await page.evaluate(() => window.localStorage.setItem("svga.sprache", "en"));
+  await page.reload();
+  await page.goto("/app/#abenteuer");
+  await ladeAbenteuerpaket(page);
+  await page.getByRole("button", { name: "Keep going" }).click();
+  const kopf = page.getByTestId("abenteuer-huelle-kopf");
+  await expect(kopf).toContainText("Victoria Hale", { timeout: 20000 });
+  await expect(kopf).toContainText("Attic");
+  // „Neue Version“ lädt die Seite mitten in der Runde neu; die Welt war dann noch nicht offen.
+  await page.reload();
+  await expect(page.getByTestId("trainerrunde")).toBeVisible({ timeout: 20000 });
+  await expect(kopf).toContainText("Victoria Hale");
+  await expect(kopf).toContainText("Attic");
 });

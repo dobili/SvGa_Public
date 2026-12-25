@@ -113,6 +113,9 @@ export function fuehreBegleiter(z: Fuehrungszugang, auftrag: Wegauftrag): Promis
     ? schrittZurueck(start, fusskachel(z.held, z.kachel), frei)
     : ziele(z, auftrag, frei);
   const weg = wegZu(start, felder, frei) ?? [];
+  // Wer saß (Juno auf der Bahnhofsbank), steht zum Gehen auf; sonst behielt sie den Ursprung des
+  // Sitzbilds und stand ein Feld zu tief, hinter der Lehne (Verifizierer 2, 25.12.2026).
+  if (weg.length > 0) stehtAuf(sprite);
   const ende = weg.at(-1) ?? start;
   const bogen = bogenVon(z, sprite, auftrag.wer);
   const blick = blickAuf ? blickZu(ende, blickAuf) : null;

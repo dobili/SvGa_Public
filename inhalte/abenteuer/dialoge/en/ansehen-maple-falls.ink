@@ -63,7 +63,7 @@ VAR versoehnungGesehen = false
     }
     {ersteLektionBesprochen:An empty pizza box on the floor. One slice is missing, and nobody admits to it.|A pizza box on the floor, still closed. It already smells of cheese.} #sprecher:erzaehler
     {ersteLektionBesprochen and ambroseDa():
-        In my day we ate off plates. And we put them away afterwards. #sprecher:ambrose #stimmung:nachdenklich
+        In my day we ate off plates. And we put them away afterward. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
 -> END
@@ -156,7 +156,7 @@ VAR versoehnungGesehen = false
     {ersteLektionBesprochen:
         The same steep handwriting as on the back of the Pointer card, letter for letter. #sprecher:erzaehler
     - else:
-        The crate stands with the others. “Bed linen”, “Letters 1970–1989”, “Christmas.” #sprecher:erzaehler
+        The crate stands with the others. “Bed linen,” “Letters 1970–1989,” “Christmas.” #sprecher:erzaehler
         All in the same steep handwriting. #sprecher:erzaehler
     }
 - else:

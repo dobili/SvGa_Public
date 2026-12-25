@@ -111,6 +111,8 @@ export const BAUSTEINE: readonly Lizenzbaustein[] = [
     text: "/lizenzen/mit-bauwerkzeuge.txt",
     pakete: ["vite", "rolldown", "vite-plugin-pwa"],
   },
+  // Hülle der Android-Apps (docs/ANDROID.md, android/): Apache 2.0 verlangt den Lizenztext.
+  { kennung: "androidhuelle", text: "/lizenzen/apache-2.0-android.txt" },
   { kennung: "lucide", text: PAKETTEXTE, pakete: ["lucide-react"] },
   { kennung: "idb", text: PAKETTEXTE, pakete: ["idb"] },
   // Schach-Abenteuer (docs/spiel/LIZENZEN.md): Oberwelt und Dialoge, nur im Zusatzpaket.

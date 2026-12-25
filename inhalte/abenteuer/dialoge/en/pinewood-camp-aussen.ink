@@ -445,7 +445,7 @@ Want to see it? Watch for what Slick doesn't see. #sprecher:tamsin #stimmung:nac
     -> END
 
 === lou ===
-{~The music house is almost finished, the roof is new! Miss Odile plays every evening.|It's so quiet here. At home you can always hear music somewhere.|Losing Chess is like jazz. You give everything away and win anyway.} #sprecher:lou #stimmung:laechelt
+{~The music hall is almost finished, the roof is new! Miss Odile plays every evening.|It's so quiet here. At home you can always hear music somewhere.|Losing Chess is like jazz. You give everything away and win anyway.} #sprecher:lou #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Kiosk und Wege

@@ -5,10 +5,8 @@ vor. Viele Zeilen brauchen keinen: Die Figur steht schon im Bild, „Turm“ ist
 Uhr ist nur zu hören. Schlüssel: „Datei:Zeilenanfang“ (mindestens 10 Zeichen, ohne Sammlerstrich),
 Wert: Grund. Der Dauertest zählt diese Zeilen nicht als offen; jeder Schlüssel muss eine Zeile treffen.
 
-Inventur 3.12.2026 (Rang 4): Die Stellen der Gruppe „im Bild“ sind nachgerechnet wie
-sichtbarkeit.py (Ausschnitt im Hochformat in jeder Lage); die übrigen Gruppen von Hand angesehen.
-Neue Stellen erst mit ``#schwenk:ZIEL`` versuchen, sonst hier mit Grund eintragen.
-"""
+Gruppe „im Bild“ ist nachgerechnet wie sichtbarkeit.py, der Rest von Hand angesehen (3.12.2026). Neue
+Stellen erst mit ``#schwenk:ZIEL`` versuchen, sonst hier mit Grund eintragen."""
 
 # Einzeln begründet (seit 26.11.2026). Die Hotelzeile in capital-arena-aussen (Szenenbild) fiel heraus.
 EINZELN: dict[str, str] = {
@@ -176,6 +174,9 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "pinewood-camp-aussen:Ezra pfeift. Was du schlägst,",
         "pinewood-camp-aussen:Am Kiosk des Camps hängen",
         "pinewood-camp-aussen:Der Steg ragt in den See. Das",
+        "port-delacroix-turnhalle:Neben jedem Brett steht eine",
+        "port-delacroix-turnhalle:Nach dem letzten Zug legt jedes",
+        "port-delacroix-turnhalle:Ein Zug an jedem Brett, dann",
         "port-delacroix-turnhalle:Die erste Runde gewinnst du,",
         "port-delacroix-turnhalle:Wer in der Halle ist, sieht",
         "port-delacroix-turnhalle:Er sieht nicht Remy an und",

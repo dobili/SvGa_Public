@@ -1883,7 +1883,7 @@ Wirkung: Dialogvariable `ambroseSprichtWieder`. Etwa 12 Minuten.
 **69. Die Benefiz-Simultan** · N hilfe `portDelacroix.wiederaufbau` (Besuch 2 von 3)
 Ort `portDelacroix.turnhalle` · Miss Odile, Remy, Lou, Kinder der Stadt. Ereignis: Benefiz-Simultan:
 {held} spielt nacheinander drei kurze Stellungsduelle gegen Kinder der Stadt (Aufgabenformat oder
-drei Duelle, Datenauftrag), jedes Kind spendet einen Dollar in die Kasse für das Musikhaus. Remy
+drei Duelle, Datenauftrag; seit 25.12.2026 mit drei Uhren: 15, 8 und 3 Minuten), jedes Kind spendet einen Dollar in die Kasse für das Musikhaus. Remy
 spielt das dritte Brett und entschuldigt sich danach: „Ich hab dich beobachtet. Du redest mit dem
 Brett, aber du spielst allein. Tut mir leid.“ Belohnung: 30 Münzen (gehen in die Kasse), Wiederaufbau
 Schritt 2, und von Miss Odile die Karte **Schutzengel** (K4): „Damit du nicht wieder etwas verlierst, was dir wichtig ist.“ Wirkung: Ambrose hält einen Zug, der Material verliert, mit einer Zeile auf (Entscheidung vom 13.11.2026, `docs/spiel/ENTSCHEIDUNGEN.md`). Etwa 10 Minuten.

@@ -71,6 +71,8 @@ VAR portDelacroixSimultanVersucht = false
 VAR simultanAngeboten = false
 VAR portDelacroixSimultanPunkte = 0
 VAR simultanGedankt = false
+// Läuft eine freiwillige Runde für den Korb (odile_korbrunde)? Setzt und löscht nur diese Datei.
+VAR simultanKorbrunde = false
 VAR ausgangPortDelacroixClubkampf = ""
 VAR nadelPortDelacroix = 0
 VAR clubkampfPortDelacroixNadel = 0
@@ -217,6 +219,7 @@ Das ist Remy. Er hilft jeden Abend im Zelt. Tagsüber steht er in der Turnhalle 
 {
 - not tiefpunktGesehen: -> vorwurf
 - portDelacroixSimultanBestanden and not simultanGedankt: -> odile_nach_simultan
+- simultanKorbrunde: -> odile_nach_korbrunde
 - portDelacroixSimultanVersucht and not portDelacroixSimultanBestanden: -> odile_simultan_nochmal
 - nadelPortDelacroix > clubkampfPortDelacroixNadel: -> odile_nach_partie
 - revanchePortDelacroix: -> odile_nach_revanche
@@ -276,6 +279,8 @@ Den Geigenkasten gibt sie dir mit. #sprecher:erzaehler
 }
 + {bretterGesammelt >= 4 and ambroseSprichtWieder and not portDelacroixSimultanBestanden} [„Was kann ich noch für das Musikhaus tun?“]
     -> odile_simultan
++ {simultanGedankt and nadelDesertSprings == 0 and tageszeit != "abend" and tageszeit != "nacht"} [„Noch eine Runde für den Korb?“]
+    -> odile_korbrunde
 + {reiheRemyBestanden and reiheLouBestanden and siegePortDelacroixRemyPartie > 0 and siegePortDelacroixLouPartie > 0 and nadelPortDelacroix == 0} [„Ich möchte um die Nadel spielen.“]
     -> odile_clubkampf
 + {nadelPortDelacroix > 0 and nadelPortDelacroix < 3} [„Revanche um eine bessere Nadel?“]
@@ -457,21 +462,47 @@ Am zweiten Tisch steht ein Junge aus dem Notzelt. Er will nicht sitzen, im Stehe
 Am dritten setzt sich Remy hin, die Arme verschränkt. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
 Miss Odile hat auf jedem Brett eine Stellung aufgebaut, in der du etwas besser stehst. #sprecher:erzaehler #schwenk:held
 Du musst es nur halten. #sprecher:odile #stimmung:laechelt
+Neben jedem Brett steht eine Uhr für dich: fünfzehn Minuten bei Lou, acht beim Jungen, drei bei Remy. #sprecher:erzaehler
 -> simultan_runde
 
 === simultan_runde ===
 Du gehst zu Lou. Sie zieht schnell, die Bauern zuerst, wie immer. #sprecher:erzaehler #gehe:held>lou
 Dann zum Jungen. Er wartet, bis du kommst, und setzt seinen Springer erst, wenn du hinsiehst. #sprecher:erzaehler #gehe:held>notzeltjunge
 Dann zu Remy. Er sieht dich nicht an, er sieht nur das Brett. #sprecher:erzaehler #gehe:held>remy
-Ein Zug an jedem Brett, dann der nächste Tisch. So geht ein Simultan: Du gehst, sie warten. #sprecher:erzaehler
+Ein Zug an jedem Brett, dann der nächste Tisch. Während du an Brett eins stehst, laufen deine anderen Uhren weiter. #sprecher:erzaehler
 + [Das Simultan spielen]
+    {simultanGedankt:
+        ~ simultanKorbrunde = true
+        ~ portDelacroixSimultanPunkte = -1
+    }
     ~ beginneSimultan("portDelacroix.simultan")
     -> END
 + [„Gleich.“]
     Die Kinder bleiben sitzen. Lou baut die Figuren schon zum zweiten Mal auf. #sprecher:erzaehler #schwenk:3,10
     -> END
 
-// Nach einem Simultan unter zwei Punkten (portDelacroixSimultanVersucht ohne Bestanden).
+// Freiwillige Runde für den Korb (Idee des Autors, 25.12.2026): nur tagsüber und bis zur Nadel in der Wüste,
+// danach steht Miss Odile im Musikhaus. Die Punkte −1 heißen „abgebrochen“: dann bleibt es beim Alltag.
+=== odile_korbrunde ===
+Lou rennt an den linken Tisch, der Junge steht schon am zweiten. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten #schwenk:3,10
+Remy setzt sich an den dritten. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
+Die Uhren stehen wieder auf Anfang: fünfzehn Minuten, acht, drei. #sprecher:erzaehler #schwenk:held
+-> simultan_runde
+
+=== odile_nach_korbrunde ===
+~ simultanKorbrunde = false
+{portDelacroixSimultanPunkte < 0: -> odile_alltag}
+{
+- portDelacroixSimultanPunkte >= 3: Drei Punkte aus drei Brettern. Hörst du den Korb? Der klingt nicht mehr hohl. #sprecher:odile #stimmung:laechelt
+- portDelacroixSimultanPunkte >= 2: Wieder ein paar Dollar mehr. Das reicht für eine Handvoll Dachziegel. #sprecher:odile #stimmung:laechelt
+- portDelacroixSimultanPunkte >= 1: Die Kinder waren stark heute. Für einen Dachziegel reicht es. #sprecher:odile #stimmung:laechelt
+- else: Heute gehört der Applaus den Kindern. Ihre Dollar nehme ich trotzdem. #sprecher:odile #stimmung:laechelt
+}
+Danke. Die Kinder reden den ganzen Abend davon. #sprecher:odile #stimmung:laechelt
+-> END
+
+// Nach einem Simultan unter zwei Punkten (portDelacroixSimultanVersucht ohne Bestanden): nur noch alte
+// Spielstände. Seit den drei Uhren (25.12.2026) zählt das Simultan nach dem ersten Durchgang immer.
 === odile_simultan_nochmal ===
 {portDelacroixSimultanPunkte >= 1: Knapp. Im Korb liegen ein paar Dollar, aber für das Dach reicht es noch nicht.|Die Kinder haben gewonnen und freuen sich. Der Korb ist fast leer.} #sprecher:odile #stimmung:nachdenklich
 Noch einmal? Die Kinder bleiben gern sitzen. #sprecher:odile #stimmung:laechelt
@@ -495,7 +526,14 @@ Noch einmal? Die Kinder bleiben gern sitzen. #sprecher:odile #stimmung:laechelt
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-Nach dem letzten Zug legt jedes Kind einen Dollar in den Korb. Remy legt seinen als Letzter hinein und bleibt am dritten Brett sitzen. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
+Nach dem letzten Zug legt jedes Kind einen Dollar in den Korb, Remy als Letzter. #sprecher:erzaehler
+{
+- portDelacroixSimultanPunkte >= 3: Drei Bretter, drei Punkte. Aus dem Notzelt kam noch viel dazu, der Korb ist voll. #sprecher:erzaehler
+- portDelacroixSimultanPunkte >= 2: Aus dem Notzelt kam noch etwas dazu. Der Korb ist gut halb voll. #sprecher:erzaehler
+- portDelacroixSimultanPunkte >= 1: Aus dem Notzelt kamen noch ein paar Münzen dazu. Der Boden vom Korb ist bedeckt. #sprecher:erzaehler
+- else: Die Kinder haben gewonnen und jubeln. Im Korb liegen nur ihre drei Dollar. #sprecher:erzaehler
+}
+Remy bleibt am dritten Brett sitzen. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
 {batisteGetroffen:Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren, bei Batiste.|Ich hab dich beobachtet, die ganzen Tage. Mit dem Karren.} #sprecher:remy #stimmung:still
 Du redest mit dem Brett. Ich weiß nicht, warum. #sprecher:remy #stimmung:nachdenklich
 Aber du spielst allein. #sprecher:remy #stimmung:nachdenklich

@@ -54,9 +54,9 @@
             }
           },
           "mindestens": {
-            "description": "So viele Siege braucht es zum Bestehen (Remis zählt halb)",
+            "description": "So viele Siege braucht es zum Bestehen (Remis zählt halb); 0: nach dem letzten Brett gilt es immer als gespielt (Benefiz in Port Delacroix)",
             "type": "number",
-            "minimum": 0.5
+            "minimum": 0
           }
         }
       }

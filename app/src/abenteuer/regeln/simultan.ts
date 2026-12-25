@@ -7,6 +7,10 @@
  * Spielstands: `simultan.laeuft` (Kennung), `simultan.brett` (Index), `simultan.punkte`.
  * Am Ende: `<name>Bestanden` wie bei Aufgabenrunden und `<name>Punkte` für die Dialoge.
  * Beispiel: drei Bretter, mindestens 2: Sieg, Remis, Sieg → 2,5 Punkte, bestanden.
+ * Mit `mindestens` 0 (Benefiz in Port Delacroix) gilt es nach dem letzten Brett immer als gespielt.
+ * Laufende Uhren: Jede Begegnung nennt ihre Bedenkzeit (`zeit` in begegnungen.json); in Port
+ * Delacroix hat Brett 2 weniger als Brett 1 und Brett 3 am wenigsten, weil alle Uhren zugleich
+ * laufen, während der Held von Brett zu Brett geht (Idee des Autors, 25.12.2026).
  */
 import { variablenNachRunde } from "./dialogvariablen";
 
@@ -35,6 +39,19 @@ export function starteSimultan(variablen: Variablen, eintrag: Simultaneintrag): 
 export function laufendesSimultan(variablen: Variablen): string | null {
   const laeuft = variablen[LAEUFT];
   return typeof laeuft === "string" && laeuft.length > 0 ? laeuft : null;
+}
+
+/**
+ * Die Punkte für die Dialoge, kurz und mit Ort wie bei Aufgabenrunden (variablenNachRunde). Bis zum
+ * 25.12.2026 fehlte die Form mit Ort: Miss Odile sagte nach jedem verfehlten Benefiz-Simultan „Der
+ * Korb ist fast leer“, auch bei anderthalb Punkten.
+ * Beispiel: („portDelacroix.simultan“, 1) → { simultanPunkte: 1, portDelacroixSimultanPunkte: 1 }.
+ */
+function punkteVariablen(kennung: string, punkte: number): Variablen {
+  const teile = kennung.split(".");
+  const name = teile.pop() ?? kennung;
+  const lang = `${teile.join("")}${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+  return { [`${name}Punkte`]: punkte, [`${lang}Punkte`]: punkte };
 }
 
 /** Was nach einer Partie im Simultan folgt. */
@@ -73,14 +90,13 @@ export function nachSimultanpartie(
     };
   }
   const bestanden = punkte >= eintrag.mindestens;
-  const name = eintrag.kennung.split(".").pop() ?? eintrag.kennung;
   return {
     variablen: {
       ...variablen,
       [LAEUFT]: "",
       [BRETT]: 0,
       [PUNKTE]: 0,
-      [`${name}Punkte`]: punkte,
+      ...punkteVariablen(eintrag.kennung, punkte),
       // Fehlerfrei: jedes Brett gewonnen (Vorschlag S1, 11.12.2026).
       ...variablenNachRunde(eintrag.kennung, bestanden, punkte >= eintrag.begegnungen.length),
     },

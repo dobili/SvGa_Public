@@ -256,7 +256,7 @@ What you already know: #sprecher:erzaehler
     Blindfold chess, from Greta at the hut. Its board is empty; the pieces stand only in your head. #sprecher:erzaehler
 }
 {varianteSchach960Gelernt:
-    Chess960, from Mabel at the music house. A die lies beside the board, and the back rank is all jumbled. #sprecher:erzaehler
+    Chess960, from Mabel at the music hall. A die lies beside the board, and the back rank is all jumbled. #sprecher:erzaehler
 }
 // Der Tisch ist Kulisse: Die Sätze zeigen, was dort gespielt wird, ohne ein Versprechen an den
 // Spieler („Kommt bald“). Spielbar gegen Ambrose: Blindschach, Schach960 und seit 26.11.2026 die
@@ -388,7 +388,7 @@ The table will still be here when you feel like another. #sprecher:ambrose #stim
     -> END
 }
 ~ postkarteGefunden = true
-Next to the shelves stands a spinning rack of postcards. One shows all the towns at once: Maple Falls, the Cedar Creek library, the pavilion, the factory halls, the glass bridge, the music house, the canyon, the cable car. #sprecher:erzaehler
+Next to the shelves stands a spinning rack of postcards. One shows all the towns at once: Maple Falls, the Cedar Creek library, the pavilion, the factory halls, the glass bridge, the music hall, the canyon, the cable car. #sprecher:erzaehler
 {not arenaGesehen and not abschiedGesehen:
     Every town is on it! This one's going in the journal. #sprecher:juno #stimmung:froh
     Right at the back, on the last page. #sprecher:juno #stimmung:froh

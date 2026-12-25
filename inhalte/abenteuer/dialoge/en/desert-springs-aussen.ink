@@ -283,7 +283,7 @@ On the second morning you're back at the station. The morning train will be here
 The morning train whistles. You run to the platform. #sprecher:erzaehler #musik:mama.schnee #uhr:morgen #licht:tag #szenenbild:zugWueste
 Mom arrives from Port Delacroix. Sunburn on her nose, the blue notebook under her arm. #sprecher:erzaehler #szenenbild:aus #stelle:held>30,9 #fahrzeug:morgenzug>ankunft>aus:mamaZug
 It's gotten thicker. #sprecher:erzaehler #gehe:mamaZug>held
-Port Delacroix says hello. They're roofing the music house, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
+Port Delacroix says hello. They're roofing the music hall, and Miss Odile says you're hanging the sign. #sprecher:mutter #stimmung:froh
 And after that: Summit City. Grandmaster Ward. #sprecher:mutter #stimmung:laechelt
 I've already put in for vacation. #sprecher:mutter #stimmung:laechelt
 * [“Who's that?”]

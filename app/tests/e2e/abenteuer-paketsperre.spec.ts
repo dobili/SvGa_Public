@@ -11,7 +11,11 @@ import { ohneMaiaImHintergrund, PAKET_FRIST_MS, startbildWeg } from "./abenteuer
 test.use({ serviceWorkers: "block" });
 
 interface Verzeichnis {
-  readonly dateien: readonly { readonly pfad: string; readonly gruppe: string }[];
+  readonly dateien: readonly {
+    readonly pfad: string;
+    readonly gruppe: string;
+    readonly spaeter?: boolean;
+  }[];
 }
 
 /**
@@ -24,7 +28,7 @@ async function sperreBild(seite: Page, entbehrlich: boolean): Promise<() => void
   await starteImBrowser(seite);
   const antwort = await seite.request.get("/abenteuer/paket.json");
   const verzeichnis = (await antwort.json()) as Verzeichnis;
-  const datei = verzeichnis.dateien.find((d) => d.gruppe === "grafik");
+  const datei = verzeichnis.dateien.find((d) => d.gruppe === "grafik" && !d.spaeter);
   expect(datei, "kein Bild im Paket").toBeDefined();
   if (entbehrlich) {
     const dateien = verzeichnis.dateien.map((d) => (d === datei ? { ...d, hintergrund: true } : d));

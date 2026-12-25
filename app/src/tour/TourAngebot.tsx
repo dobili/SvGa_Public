@@ -1,13 +1,15 @@
 /**
- * Startwahl beim ersten Start: „Wie möchtest du starten?“ mit vier Wegen und „Später“.
+ * Startwahl beim ersten Start: „Wie möchtest du starten?“ mit den Wegen und „Später“.
  *
  * Rolle im Gesamtbild: Wunsch des Autors R52 (23.10.2026): Beim ersten Start fragt die App einmal
  * nach einem Rundgang. Seit 0.3.43 (Wunsch des Autors, 31.10.2026) fragt sie nach dem Weg:
  * „Ich lese das Buch“ (Tour start.buch auf der Buchseite), „Ich will spielen und auswerten“
  * (Tour start.spielen auf der Spielen-Seite) oder „Erst umsehen“ (kurze Haupttour), siehe
  * starttouren.ts. Seit dem 22.12.2026 steht „Ich lerne Schach gerade erst“ vorn (Wunsch des Autors:
- * Einstieg ohne Buch): Er öffnet gleich den Kurs „Erste Schritte“ statt einer Tour. Mit `?start=buch` (QR-Code
- * im Buch), `?start=lernen` oder `?start=spielen` (Webseite) beginnt der Weg ohne Frage; der Kurs
+ * Einstieg ohne Buch): Er öffnet gleich den Kurs „Erste Schritte“ statt einer Tour. Seit dem 25.12.2026
+ * führt „Ich will das Schach-Abenteuer spielen“ gleich ins Spiel (Messung „Einstieg“: Es war nur über „Später“
+ * und die Leiste zu finden), nur in Fassungen mit Spiel. Mit `?start=buch` (QR-Code
+ * im Buch), `?start=lernen`, `?start=spielen` oder `?start=abenteuer` (Webseite) beginnt der Weg ohne Frage; der Kurs
  * öffnet sich so auch, wenn die Frage längst beantwortet ist. Die Frage liegt unter der Startanimation. Sie kommt nicht, wenn das Symbol
  * in den Einstellungen aus ist oder die App über einen Sprung geöffnet wurde (etwa „#abb-6.20“ von
  * den Trainingsseiten der Website): Dann erst beim nächsten normalen Start. Einstellungen › Hilfe
@@ -16,7 +18,14 @@
  * Abhängigkeiten: tourMerker.ts, tourStand.ts, app/sprachangebot.ts, Navigation, i18n, lucide-react.
  */
 import { merkeStartweg, type Startweg } from "../training/startweg";
-import { BookOpen, Compass, GraduationCap, Swords, type LucideIcon } from "lucide-react";
+import {
+  BookOpen,
+  Compass,
+  GraduationCap,
+  Map as Landkarte,
+  Swords,
+  type LucideIcon,
+} from "lucide-react";
 import { useEffect, useId, useRef, useState, type RefObject } from "react";
 import { useZurueckSchliesst } from "../app/blattstapel";
 import type { Ansicht, Bereich } from "../app/stapel";
@@ -25,6 +34,7 @@ import { useNavigation } from "../app/navigationsKontext";
 import { useSprachangebotFaellig } from "../app/sprachangebot";
 import { t, type Textschluessel } from "../i18n/sprache";
 import { haltFokus } from "./haltFokus";
+import { mitAbenteuer } from "./tourbedingung";
 import { merkeAngeboten, useTourMerker } from "./tourMerker";
 import { schliesseStartwahl, starteTour, useStartwahlOffen } from "./tourStand";
 import type { TourKennung } from "./touren";
@@ -36,6 +46,8 @@ const WEGSYMBOLGROESSE = 24;
 interface Startwegwahl {
   /** Der gemerkte Weg (training/startweg.ts): steuert die Vorschläge der Karte „Heute“. */
   readonly weg: Startweg;
+  /** Name in der Adresse (`?start=…`), wenn er nicht der gemerkte Weg ist. */
+  readonly adresse?: string;
   readonly zeichen: LucideIcon;
   readonly text: Textschluessel;
   readonly bereich: Bereich;
@@ -50,6 +62,16 @@ const BUCHWEG: Startwegwahl = {
   text: "starttour.wahl.buch",
   bereich: "buch",
   tour: "start.buch",
+};
+
+/** Gleich ins Spiel. Die Vorschläge auf „Heute“ richten sich dann nach dem Spielweg. */
+const ABENTEUERWEG: Startwegwahl = {
+  zeichen: Landkarte,
+  weg: "spielen",
+  adresse: "abenteuer",
+  text: "starttour.wahl.abenteuer",
+  bereich: "spielen",
+  ansicht: { bildschirm: "zusatz", kennung: "abenteuer" },
 };
 
 const WEGE: readonly Startwegwahl[] = [
@@ -67,6 +89,7 @@ const WEGE: readonly Startwegwahl[] = [
     bereich: "spielen",
     tour: "start.spielen",
   },
+  ...(mitAbenteuer() ? [ABENTEUERWEG] : []),
   BUCHWEG,
   {
     zeichen: Compass,
@@ -80,7 +103,7 @@ const WEGE: readonly Startwegwahl[] = [
 /** Der Weg, den die Adresse verlangt (`?start=buch`), oder null. */
 function wegAusAdresse(): Startwegwahl | null {
   const wunsch = new URLSearchParams(window.location.search).get("start");
-  return WEGE.find((weg) => weg.weg === wunsch) ?? null;
+  return WEGE.find((weg) => (weg.adresse ?? weg.weg) === wunsch) ?? null;
 }
 
 /** Nimmt „?start=…“ aus der Adresse, damit ein Neuladen den Weg nicht noch einmal beginnt. */
@@ -110,7 +133,7 @@ function useWegWahl() {
   };
 }
 
-/** Die Karte mit Frage, vier Wegen und „Später“. */
+/** Die Karte mit Frage, Wegen und „Später“. */
 function Startwahlkarte({
   erster,
   waehle,
@@ -143,7 +166,7 @@ function Startwahlkarte({
         <div className="startwahl">
           {WEGE.map((weg, i) => (
             <button
-              key={weg.weg}
+              key={weg.text}
               ref={i === 0 ? erster : undefined}
               type="button"
               className="startwahl-weg"

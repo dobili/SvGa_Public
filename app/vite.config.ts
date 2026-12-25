@@ -151,7 +151,7 @@ function liesTexte(sprache: Seitensprache): Record<string, string> {
  * E-Book-Kauf, betateile.ts) bleiben in anderen Bauten leer.
  */
 function liesTeil(name: string, sprache: Seitensprache): string {
-  if (!teilImBau(name, BETA_BAU, FASSUNG)) return "";
+  if (!teilImBau(name, BETA_BAU, FASSUNG, process.env.VEROEFFENTLICHUNG !== "1")) return "";
   const eigen = new URL(`${name}.${sprache}.html`, TEILE);
   const datei = existsSync(eigen) ? eigen : new URL(`${name}.html`, TEILE);
   // Bausteine dürfen Bausteine enthalten (seit 20.12.2026: der E-Book-Knopf in der Kaufkarte).

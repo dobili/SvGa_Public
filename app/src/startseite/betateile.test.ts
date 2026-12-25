@@ -17,4 +17,10 @@ describe("teilImBau", () => {
     expect(teilImBau("ebookdatenschutz", false, "voll")).toBe(false);
     expect(teilImBau("ebookkauf", true, "spiel")).toBe(false);
   });
+
+  it("bietet das Abenteuer nur an, wo es dabei und sichtbar ist", () => {
+    expect(teilImBau("einstiegabenteuer", false, "voll")).toBe(true);
+    expect(teilImBau("einstiegabenteuer", false, "buch")).toBe(false);
+    expect(teilImBau("einstiegabenteuer", true, "voll", false)).toBe(false);
+  });
 });

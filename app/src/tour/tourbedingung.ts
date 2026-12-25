@@ -19,7 +19,7 @@ function installiert(): boolean {
 }
 
 /** Wie die Leiste (Leiste.tsx): Reiter „Abenteuer“ nur außerhalb der Fassung für die Leser. */
-function mitAbenteuer(): boolean {
+export function mitAbenteuer(): boolean {
   return !__VEROEFFENTLICHUNG__ && mitSpiel();
 }
 

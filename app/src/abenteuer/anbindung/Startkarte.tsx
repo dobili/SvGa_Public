@@ -7,7 +7,7 @@
  * Heldin; Wunsch des Autors, 22.11.2026; Heldwahl.tsx). Name und Figur gelten für das ganze Spiel
  * (Wunsch des Autors, 24.11.2026 für die Figur, 28.11.2026 für den Namen: nur einmal beim Start).
  * Den Rivalen (Victor oder Victoria) wählt der Leser nicht mehr; er wird beim Start ausgelost
- * (rivalzufall.ts, Wunsch des Autors, 28.11.2026).
+ * (rivalzufall.ts, Wunsch des Autors, 28.11.2026). Beides steht schon da, während das Paket lädt.
  * Abhängigkeiten: i18n, groesse.ts, Heldwahl.tsx, schnittstelle/paket.ts.
  */
 import { t } from "../../i18n/sprache";
@@ -100,7 +100,8 @@ export function Startkarte({
           <div style={{ width: `${(100 * zustand.geladen) / Math.max(1, zustand.gesamt)}%` }} />
         </div>
       )}
-      {(zustand.art === "vorhanden" || zustand.art === "veraltet") && name !== null && (
+      {/* Schon beim Laden (25.12.2026): Mit langsamem Netz gab es sonst minutenlang nichts zu tun. */}
+      {(laedt || zustand.art === "vorhanden" || zustand.art === "veraltet") && name !== null && (
         <>
           <Namensfeld name={name} beiAenderung={beiName} />
           <Heldwahl figur={figur} beiWahl={beiFigur} />

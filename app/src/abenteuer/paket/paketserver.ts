@@ -27,6 +27,13 @@ export async function verzeichnisVomServer(): Promise<Paketverzeichnis> {
 /** So lange wartet die Startkarte höchstens auf den Server; danach gilt das vorhandene Paket. */
 export const SERVER_ZEITLIMIT_MS = 3000;
 
+/** Bytes der Dateien, die vor dem ersten Spielen laden (wie ladePaket ohne älteres Paket). */
+function vorDemStart(verzeichnis: Paketverzeichnis): number {
+  return verzeichnis.dateien
+    .filter((d) => d.akt === undefined && !d.hintergrund && !d.spaeter)
+    .reduce((summe, d) => summe + d.bytes, 0);
+}
+
 /**
  * „Fehlt“ mit der Größe des Grundpakets vom Server, damit die Startkarte sie vor dem Laden nennt
  * (Spieltest „einstieg“, 15.11.2026, R9: die 45 MB standen erst nach dem Tippen da). Ohne Netz
@@ -36,7 +43,7 @@ export async function fehltMitGroesse(): Promise<Paketzustand> {
   try {
     const verzeichnis = await mitZeitlimit(verzeichnisVomServer(), SERVER_ZEITLIMIT_MS);
     return typeof verzeichnis.bytes === "number"
-      ? { art: "fehlt", bytes: verzeichnis.bytes }
+      ? { art: "fehlt", bytes: verzeichnis.bytes, erst: vorDemStart(verzeichnis) }
       : { art: "fehlt" };
   } catch {
     // Ohne Netz bleibt nur „fehlt“; das Laden meldet seinen Fehler dann selbst.

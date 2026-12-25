@@ -25,6 +25,9 @@ export function mbText(bytes: number): string {
 export function groessentext(zustand: Extract<Paketzustand, { art: "fehlt" }>): string {
   if (zustand.neuerStand) return t("abenteuer.neuerStand");
   return zustand.bytes
-    ? t("abenteuer.groesse", { mb: mbText(zustand.bytes) })
+    ? t(zustand.erst ? "abenteuer.groesseErst" : "abenteuer.groesse", {
+        mb: mbText(zustand.bytes),
+        erst: mbText(zustand.erst ?? 0),
+      })
     : t("abenteuer.groesseUnbekannt");
 }

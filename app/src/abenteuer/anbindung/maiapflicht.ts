@@ -69,7 +69,7 @@ export async function mitMaiaPflicht(
   // (23.12.2026; vorher stand sie dann für immer bei „Spiel wird gesucht …“).
   const maiaBytes = await mitZeitlimit(maia.groesse(), SERVER_ZEITLIMIT_MS).catch(() => undefined);
   if (maiaBytes === undefined || spiel.bytes === undefined) return { art: "fehlt" };
-  return { art: "fehlt", bytes: spiel.bytes + maiaBytes };
+  return { ...spiel, bytes: spiel.bytes + maiaBytes };
 }
 
 /** Name des Testschalters am Fenster (tests/e2e/abenteuer-paket.ts setzt ihn per addInitScript). */

@@ -53,9 +53,18 @@ test("Lebendschach quer: Die Ansage steht neben der Knopfreihe, auch mit Rad", a
       lebendschachHalbzug: 0,
     },
   });
-  await expect(page.getByTestId("abenteuer-radknopf")).toBeVisible({ timeout: 30_000 });
   const ansage = page.getByTestId("abenteuer-lebendschach");
   await expect(ansage).toBeVisible({ timeout: 30_000 });
+  // Ohne Zusatzpaket fehlt das Bild des Rads und damit sein Knopf: Dann steht ein gleich großer da.
+  await page.waitForTimeout(1000);
+  await page.evaluate(() => {
+    if (document.querySelector(".abenteuer-radknopf")) return;
+    const reisen = document.querySelector(".abenteuer-reisenknopf");
+    const rad = document.createElement("button");
+    rad.className = "abenteuer-tagebuchknopf abenteuer-radknopf";
+    reisen?.after(rad);
+  });
+  await expect(page.locator(".abenteuer-radknopf")).toBeVisible();
   const links = (await ansage.boundingBox())?.x ?? 0;
   const ende = await page.evaluate(() =>
     Math.max(

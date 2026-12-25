@@ -260,7 +260,7 @@ Dann sage ich nichts mehr. #sprecher:ambrose #stimmung:lacht
 - serieSummitCityClubkampf >= 3:
     Verloren. Und du sitzt noch da. #sprecher:ward #stimmung:nachdenklich
     Gut. Das ist der Teil, den ich niemandem beibringen kann. #sprecher:ward #stimmung:nachdenklich
-- zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+- zuegeSummitCityClubkampf < 15:
     Verloren, und das Endspiel haben wir kaum gesehen. #sprecher:ward #stimmung:nachdenklich
     Hast du gesehen, wo es gekippt ist? #sprecher:ward #stimmung:nachdenklich
 - serieSummitCityClubkampf == 2:
@@ -278,7 +278,7 @@ Noch einmal, wenn du es weißt. Nicht vorher. #sprecher:ward #stimmung:nachdenkl
     {
     - serieSummitCityClubkampf >= 3:
         {hatKarteEndspielkompass:Nimm den Endspielkompass mit. Auf einem Berg schämt sich niemand für einen Kompass.|König nach vorn, Freibauer zählen, Opposition. Sag dir das vor, wenn die Damen weg sind.} #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+    - zuegeSummitCityClubkampf < 15:
         Sie wollte mit dir ins Endspiel. Beim nächsten Mal kommst du mit. #sprecher:ambrose #stimmung:nachdenklich
     - serieSummitCityClubkampf == 2:
         Zwei Partien, zwei Stellen. Leg sie nebeneinander. #sprecher:ambrose #stimmung:nachdenklich
@@ -478,7 +478,7 @@ Ward hat das Heft vor Jahren im Antiquariat in Desert Springs gekauft. Der Zette
 === ward_woche ===
 ~ brueckeWardGesehen = true
 Bevor du weiterspielst: eine Woche hier oben. Holz, Endspiele, Luft. #sprecher:ward #stimmung:neutral
-Am nächsten Morgen hackt Ward Holz im Schnee, und du stapelst die Scheite. Sie zählt nicht mit und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+Am nächsten Morgen liegt Schnee vor der Hütte, mitten im Juli. Ward hackt Holz, und du stapelst die Scheite. Sie zählt nicht mit und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Abends am Kamin: König und Bauer gegen König, immer wieder, bis du die Felder siehst, bevor du sie zählst. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
 Ein paar Tage später steigt ihr auf Schneeschuhen Richtung Bergstation. Hoch oben am Fels hängt die Seilbahn, winzig klein. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
 Am Abend stellt Ward die Schneeschuhe an den Ofen. Morgen kommt jemand, sagt sie. Mehr nicht. #sprecher:erzaehler #szenenbild:aus #uhr:abend

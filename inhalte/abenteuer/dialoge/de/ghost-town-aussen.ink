@@ -163,15 +163,15 @@ Die meisten fragen nach dem Gold. #sprecher:pruitt #stimmung:laechelt
 // mit ambrose.angekommen; Junos gelbe Blume auf e4, das einzige Farbige im Bild.
 {not pruittGetroffen:
     ~ pruittGetroffen = true
-    Ein alter Mann mit breitem Hut und einem Metalldetektor eilt zwischen den Kreuzen heran, so schnell es seine Knie erlauben. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
+    Ein alter Mann mit breitem Hut und einem Metalldetektor eilt zwischen den Kreuzen heran, so schnell es seine Knie erlauben. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>51,32>rennt
     Pruitt. Ich bin die Einwohnerzahl. #sprecher:pruitt #stimmung:laechelt
 - else:
     // Gehdauer (gehdauer.py, 3.12.2026): Wer Pruitt schon kennt, wartete sonst 12 s, bis er gehend
     // die 37 Felder vom Saloon zum Grab geschafft hatte; jetzt eilt er auch hier.
-    Mr. Pruitt eilt mit seinem Metalldetektor zwischen den Kreuzen heran, so schnell es seine Knie erlauben. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
+    Mr. Pruitt eilt mit seinem Metalldetektor zwischen den Kreuzen heran, so schnell es seine Knie erlauben. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>51,32>rennt
 }
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 43 (006-023)): Der Stein liegt im Bild im Friedhof am hinteren Zaun, der Zaun läuft weiter.
-Ganz hinten am Zaun, dahinter fängt die Wüste an, liegt ein niedriger Stein ohne Namen. Eingeritzt: acht mal acht Vierecke. #sprecher:erzaehler #bild:stein_brett #gehe:pruittAussen>held
+Ganz hinten am Zaun, dahinter fängt die Wüste an, liegt ein niedriger Stein ohne Namen. Eingeritzt: acht mal acht Vierecke. #sprecher:erzaehler #bild:stein_brett #gehe:held>50,35;juno>49,36;mutter>51,36
 Mr. Pruitt nimmt den Hut ab. #sprecher:erzaehler #bild:aus
 Im Kirchenbuch steht eine Zeile dazu. Ich kann sie auswendig. #sprecher:pruitt #stimmung:nachdenklich
 „Ein Reisender aus dem Süden, Februar 1866. Fieber. Führte ein Schachbrett mit sich und bat, es seiner Schwester zu senden.“ #sprecher:pruitt #stimmung:nachdenklich
@@ -186,7 +186,7 @@ Er hat jeden Springerzug laut mitgezählt. Eins, zwei, und eins. #sprecher:ambro
 Ich hatte ihn ganz vergessen. #sprecher:ambrose #stimmung:lachtOhneSpott
 Ist er hier? Ist das seiner? #sprecher:juno #stimmung:ueberrascht
 * [Nicken]
-- Juno pflückt eine kleine gelbe Blume, die einzige weit und breit, und legt sie auf den Stein. Auf e4. #sprecher:erzaehler #bild:blume_e4 #gehe:held>51,35;juno>49,35
+- Juno pflückt eine kleine gelbe Blume, die einzige weit und breit, und legt sie auf den Stein. Auf e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>49,35
 Guter Zug. #sprecher:ambrose #stimmung:laechelt
 Du sagst es ihr. Sie wird rot. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.

@@ -67,6 +67,9 @@ VAR amplatz = true
 VAR ablauf = "szene"
 // tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
 VAR tageszeit = "tag"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Slick
 
@@ -196,7 +199,7 @@ Jedes Mal. Vierzehn Jahre lang. #sprecher:slick #stimmung:nachdenklich
 {
 - serieRivertonClubkampf >= 3:
     Du gibst nicht auf. Das gefällt mir, auch wenn ich gewinne. #sprecher:slick #stimmung:laechelt
-- zuegeRivertonClubkampf > 0 and zuegeRivertonClubkampf < 15:
+- zuegeRivertonClubkampf < 15:
     So schnell gewinne ich sonst nur beim Blitz. #sprecher:slick #stimmung:laechelt
 - serieRivertonClubkampf == 2:
     Schon wieder ich. Ich schreib es nicht auf, ich erzähl es nur jedem. #sprecher:slick #stimmung:laechelt
@@ -206,11 +209,11 @@ Jedes Mal. Vierzehn Jahre lang. #sprecher:slick #stimmung:nachdenklich
 Noch einmal, solange es den Pavillon gibt? #sprecher:slick #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
-{not abschiedGesehen:
+{ambroseDa():
     {
     - serieRivertonClubkampf >= 3:
         {hatKarteFingerzeig:Gegen Eile hilft eine Karte. Spiel den Fingerzeig, und sieh dir die Figur an, bevor du ziehst.|Gegen Eile hilft eine Regel. Nimm die Hand erst vom Schoß, wenn du den Zug kennst.} #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeRivertonClubkampf > 0 and zuegeRivertonClubkampf < 15:
+    - zuegeRivertonClubkampf < 15:
         Das war sein Takt. Beim nächsten Mal gibst du ihn vor. #sprecher:ambrose #stimmung:nachdenklich
     - serieRivertonClubkampf == 2:
         Hast du gehört, wie viel er redet? Wer so viel redet, will nicht, dass du nachdenkst. #sprecher:ambrose #stimmung:nachdenklich
@@ -524,7 +527,7 @@ Noch eine Runde auf der Linie? #sprecher:ray #stimmung:laechelt
 }
 ~ odumGedenktafelGesehen = true
 Am Geländer zum Fluss steht eine kleine Tafel unter einem Holzdach, darauf eine Messingplatte: „Für Elias Odum, der hier Generationen von Kindern das Schachspiel zeigte.“ #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Ein Lehrer, der eine Tafel bekommt. Das ist mehr, als die meisten Meister bekommen. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
@@ -598,3 +601,8 @@ Hast du's gesehen? Er guckt nur nach vorn. #sprecher:tamsin #stimmung:nachdenkli
 === zuschauer ===
 {~„Psst. Gleich geht es los.“|„Wir sind nur zum Zusehen hier. Spiel du.“|„Wir drücken dir die Daumen.“} #sprecher:erzaehler
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

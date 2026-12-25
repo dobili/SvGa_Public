@@ -78,6 +78,9 @@ VAR angesprochen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Big Joe
 
@@ -224,7 +227,7 @@ For the pin, pal? On my steel board. #sprecher:bigJoe #stimmung:laechelt
 {
 - serieIronwoodClubkampf >= 3:
     You don't give in. I know that from your mom. Another one? #sprecher:bigJoe #stimmung:laechelt
-- zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+- zuegeIronwoodClubkampf < 15:
     That wasn't a shift, pal, that was a coffee break. Another one? #sprecher:bigJoe #stimmung:laechelt
 - serieIronwoodClubkampf == 2:
     Still holding, pal. Another one? #sprecher:bigJoe #stimmung:laechelt
@@ -233,12 +236,12 @@ For the pin, pal? On my steel board. #sprecher:bigJoe #stimmung:laechelt
 }
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
-{not abschiedGesehen:
+{ambroseDa():
     {
     - serieIronwoodClubkampf >= 3:
         {hatKarteFaktorenwaage:Take the Factor Scales along. They show you what you give and what you get for it.|Ask yourself before every trade: what do I give, what do I get for it?} #sprecher:ambrose #stimmung:nachdenklich
         He can hold on. You have to do the arithmetic. #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+    - zuegeIronwoodClubkampf < 15:
         Steel doesn't give way in ten minutes. Take your time with him. #sprecher:ambrose #stimmung:nachdenklich
     - serieIronwoodClubkampf == 2:
         You push in one place, and that's exactly where he's standing. #sprecher:ambrose #stimmung:nachdenklich
@@ -271,7 +274,7 @@ For the pin, pal? On my steel board. #sprecher:bigJoe #stimmung:laechelt
     A draw. Honestly earned, pal. #sprecher:bigJoe #stimmung:laechelt
     He pins the gear to your jacket, next to the other pins. #sprecher:erzaehler #klang:fanfare
     {feierGesehen: Rematch once I've had some sleep! #sprecher:bigJoe #stimmung:froh}
-    {not abschiedGesehen:
+    {ambroseDa():
         It was sound. We'll make up the beautiful part later. #sprecher:ambrose #stimmung:lachtOhneSpott
     }
     -> END
@@ -286,7 +289,7 @@ He pins the gear to your jacket, next to the other pins. #sprecher:erzaehler #kl
     Rematch once I've had some sleep! #sprecher:bigJoe #stimmung:froh
 }
 Big Joe laughs so loudly the windows rattle. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     In all the noise, Ambrose says something. You almost don't catch it. #sprecher:erzaehler #pause
     It was beautiful, and it was sound. Both. #sprecher:ambrose #stimmung:still #musik:ambrose.mama
 }
@@ -314,7 +317,7 @@ Big Joe stands between the boxes, tearing off packing tape. The sound echoes thr
 Big Joe pulls a crumpled envelope out of his breast pocket and presses it into your hand. #sprecher:erzaehler
 Pal, you'll be passing along the canal. Lockport, the lock village. Give this to Captain Ruben, on the quay. #sprecher:bigJoe #stimmung:nachdenklich
 The man hasn't had any cargo since summer. #sprecher:bigJoe #stimmung:nachdenklich
-{not abschiedGesehen:
+{ambroseDa():
     Lockport. Along the canal, {held}. Boatmen don't like to wait. #sprecher:ambrose #stimmung:laechelt
 }
 ~ briefFuerRuben = true
@@ -691,7 +694,7 @@ The king is just an ordinary piece. There's no check, and it can be captured too
 === priya_raeuberschach_erstmals ===
 -> priya_raeuberschach_regel ->
 At summer camp in Pinewood, Ezra, the counselor, won with it every evening. He gave away his queen on the second move, on purpose. #sprecher:priya #stimmung:lacht
-{not abschiedGesehen:
+{ambroseDa():
     Losing in order to win. A strange kind of statics. #sprecher:ambrose #stimmung:nachdenklich
 }
 One game? #sprecher:priya #stimmung:laechelt
@@ -750,7 +753,7 @@ Beneath it a little brass plate: 2001. #sprecher:erzaehler
     -> END
 }
 A chessboard of steel. The squares ground bright and tempered dark, the welds along the edge as thick as fingers. #sprecher:erzaehler #bild:stahlbrett
-{not abschiedGesehen:
+{ambroseDa():
     Steel for the board, wood for the pieces. A man who knows what has to be hard and what doesn't. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -820,3 +823,8 @@ Off work. #sprecher:hank #stimmung:neutral
 Priya sits on a bench on the platform, her hard hat beside her, sketching a bridge in her notebook. #sprecher:erzaehler
 Off work. The statics keep calculating anyway, in my head. #sprecher:priya #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

@@ -23,6 +23,9 @@ VAR mamaFotoGesehen = false
 VAR abschiedGesehen = false
 // Ortstreue: die App setzt amplatz beim Ansprechen (regeln/ortstreue.ts).
 VAR amplatz = true
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 === oma_ruth ===
 {not amplatz: -> oma_ruth_unterwegs}
@@ -93,7 +96,7 @@ Sie hat es mir dagelassen. Ich glaube, sie wollte, dass jemand weiterschreibt. #
 Sie legt es dir in die Hände. #sprecher:erzaehler
 Nimm es mit. Vielleicht schreibst du weiter. Oder sie. #sprecher:omaRuth #stimmung:laechelt
 Draußen leuchtet der Himmel über dem Werk orange auf. Das Fauchen kommt einen Atemzug später. #sprecher:erzaehler #licht:ironwood #klang:hochofen
-{abschiedGesehen: -> heimfahrt}
+{not ambroseDa(): -> heimfahrt}
 Drei Sätze nach jeder Partie. Deine Mutter war eine ordentliche Spielerin, {held}. #sprecher:ambrose #stimmung:still
 Ich war das nie. Ich habe meine Niederlagen nicht aufgeschrieben. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe sie auswendig gelernt. #sprecher:ambrose #stimmung:nachdenklich
@@ -128,7 +131,7 @@ Was sonst. #sprecher:ambrose #stimmung:laechelt
 }
 ~ medailleGesehen = true
 An der Wand hängt eine Medaille an einem blauen Band. Silber. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Silber. Eine Niederlage, die man aufhängt, ist eine mutige. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -153,3 +156,8 @@ Um den dreiunddreißigsten Zug ist ein Kreis. So fest gedrückt, dass das Papier
 Oma Ruth sitzt {wetter == "schnee":dick eingepackt auf einer Bank|auf einer Bank in der Sonne} und strickt an etwas Grauem. #sprecher:erzaehler
 Jeden Nachmittag eine Stunde hier. Drinnen ist es eng, hier nicht. Komm nachher vorbei, dann gibt es Kakao. #sprecher:omaRuth #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

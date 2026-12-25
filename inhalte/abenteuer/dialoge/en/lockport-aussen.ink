@@ -38,6 +38,9 @@ VAR abschiedGesehen = false
 // Ortstreue: die App setzt amplatz und tageszeit beim Ansprechen (regeln/ortstreue.ts).
 VAR amplatz = true
 VAR tageszeit = "tag"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Rätseltafel und Imogen (S3)
 
@@ -97,9 +100,9 @@ The footbridge railing lies unscrewed on the wall. A sign: “Autumn maintenance
 {not amplatz: -> ruben_unterwegs}
 {rubenGetroffen: -> kai_auswahl}
 ~ rubenGetroffen = true
-A man in a skipper's cap sits on a bollard, looking at the empty barge. #sprecher:erzaehler
+A man in a skipper's cap sits on a bollard, looking at his barge. #sprecher:erzaehler
 Ruben Castellano. Captain of the Ashford Belle. #sprecher:ruben #stimmung:laechelt
-A barge without cargo is a house without people. #sprecher:ruben #stimmung:laechelt
+A barge that doesn't sail is a house without people. #sprecher:ruben #stimmung:laechelt
 -> kai_auswahl
 
 === kai_auswahl ===
@@ -117,9 +120,9 @@ A barge without cargo is a house without people. #sprecher:ruben #stimmung:laech
 -> END
 
 === kahnrennen_angebot ===
-// Plausibility act 2 (11.12.2026): {held} doesn't know the boy's name yet; Ruben says it.
-Three wooden toy barges float by the quay. A boy and two other children kneel at the edge. #sprecher:erzaehler
-Finn built the big barge, the boy there. I'm the referee. Whoever hits two barges with one move at the board gets to fire the starting signal. #sprecher:ruben #stimmung:laechelt
+// Prüfrunde 25.12.2026 (N36): Kähne und Kinder sind nicht im Bild; Ruben erzählt, was nachher kommt.
+Later on, the kids from the quay are racing three toy barges, made of wood. #sprecher:ruben #stimmung:laechelt
+Finn built the big one. I'm the referee. Whoever hits two barges with one move at the board gets to fire the starting signal. #sprecher:ruben #stimmung:laechelt
 + [To the chalkboard]
     ~ beginneAufgaben("lockport.kahnrennen")
     -> END
@@ -129,8 +132,8 @@ Finn built the big barge, the boy there. I'm the referee. Whoever hits two barge
 
 === kahnrennen_geloest ===
 ~ kahnrennenErledigt = true
-Three for three. Off you go, you give the signal. #sprecher:ruben #stimmung:froh
-You clap your hands. The barges drift off; Finn's barge spins once and wins anyway. #sprecher:erzaehler
+Three for three. Then you get to give the signal later. #sprecher:ruben #stimmung:froh
+Once all the kids are there, you clap your hands. The barges drift off; Finn's barge spins once and wins anyway. #sprecher:erzaehler
 -> END
 
 === post_abgeben ===
@@ -143,7 +146,7 @@ A letter? For me? #sprecher:ruben #stimmung:ueberrascht
 ~ lastkahnFrei = true
 Ruben reads, then laughs so loud the gulls take off. #sprecher:erzaehler
 A load of steel girders. As long as Joe's in charge, the Belle sails again. #sprecher:ruben #stimmung:froh
-{not abschiedGesehen:
+{ambroseDa():
     A letter can move a whole ship. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -166,10 +169,11 @@ Henrik's rowboat hangs on four ropes. Untie the wrong one and it all tips over. 
     -> END
 
 === taue_geloest ===
-One rope after another, and the boat glides up the slipway. #sprecher:erzaehler
+One rope after another, and the boat is free. #sprecher:erzaehler
 Henrik has run over from the inn and is already standing next to the boat. #sprecher:erzaehler #schwenk:henrikKai
 So you won't get wet feet next time you're in a boat. I've got two pairs. #sprecher:henrik #stimmung:laechelt
 He presses a pair of rubber boots into your hands. #sprecher:erzaehler #gehe:henrikKai>held
+Then you pull the boat up onto the quay together. #sprecher:erzaehler
 // Erst jetzt erledigt: Henrik steht als Figur am Boot, solange die Taue offen sind (12.12.2026).
 ~ taueErledigt = true
 -> END
@@ -192,7 +196,7 @@ A brass bell hangs from a post on the bank. Imogen rings it for every barge that
 
 === lastkahn ===
 {not lastkahnFrei:
-    The Ashford Belle lies moored under her tarp. Without cargo she's going nowhere. #sprecher:erzaehler
+    The Ashford Belle lies moored at the quay. Without a job she's going nowhere. #sprecher:erzaehler
     -> END
 }
 Ruben calls over from the quay. #sprecher:erzaehler
@@ -221,8 +225,8 @@ The Belle's about to cast off. 5 coins a trip. Where to? #sprecher:ruben #stimmu
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).
 === kahnrennen_rueckmeldung ===
 {lockportKahnrennenBestanden: -> kai}
-Missed. The barges are still floating every which way. #sprecher:ruben #stimmung:laechelt
-Try the board again if you like. The kids are waiting for the starting signal. #sprecher:ruben #stimmung:laechelt
+Missed. Like that, the barges would drift every which way. #sprecher:ruben #stimmung:laechelt
+Try the board again if you like. No starting signal, no race. #sprecher:ruben #stimmung:laechelt
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).
@@ -250,3 +254,8 @@ Imogen sits in the inn over a bowl of soup, her key ring beside it. #sprecher:er
 The skipper stands in the inn, a mug of coffee in his hand, looking over at the bowling lane. #sprecher:erzaehler
 The barge won't run off. More's the pity. We'll talk more outside on the quay. #sprecher:ruben #stimmung:nachdenklich
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

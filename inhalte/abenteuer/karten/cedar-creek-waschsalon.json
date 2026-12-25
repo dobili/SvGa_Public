@@ -680,8 +680,8 @@
      "id": 12,
      "name": "mannMitZeitung",
      "type": "statist",
-     "x": 48,
-     "y": 128,
+     "x": 128,
+     "y": 64,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -701,11 +701,6 @@
        "name": "sagt",
        "type": "string",
        "value": "statist.cedarCreek.waschsalon.mannMitZeitung"
-      },
-      {
-       "name": "sitzt",
-       "type": "string",
-       "value": "unten"
       }
      ]
     },

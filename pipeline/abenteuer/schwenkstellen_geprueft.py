@@ -198,13 +198,13 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-bahnhofshalle:Mr. Harlan hört die Schachuhr",
         "riverton-bahnhofshalle:Mr. Harlan dreht eine zweite,",
         "riverton-bahnhofshalle:Auf der Bank unter der Uhr",
-        "riverton-bahnhofshalle:Unter der großen Uhr sitzt",
+        "riverton-bahnhofshalle:Unter der großen Uhr steht",
         "riverton-bahnhofshalle:Mr. Harlan hebt den Kopf,",
         "riverton-bahnhofshalle:Er sieht hinauf zur großen",
-        "riverton-bahnhofshalle:Die große Uhr tickt. {not",
+        "riverton-bahnhofshalle:Die große Uhr tickt",
         "riverton-bahnhofshalle:Eine Uhr, so groß wie ein", "riverton-bahnhofshalle:Er sieht nicht zu den",
-        "riverton-bahnhofshalle:Die Uhr schlägt, schwer", "riverton-bahnhofshalle:Juno schläft noch auf der",
-        "riverton-bahnhofshalle:Du sitzt wieder auf der Bank",
+        "riverton-bahnhofshalle:Die Uhr schlägt, schwer", "riverton-bahnhofshalle:Juno gähnt. Die Uhr tickt",
+        "riverton-bahnhofshalle:Du stehst wieder unter der Uhr",
         "riverton-bahnhofshalle:Auf Mr. Harlans Bank liegen", "riverton-bahnhofshalle:Auf der Bank neben",
         "riverton-pavillon:{~Regen trommelt aufs",
         "riverton-pavillon:Er beugt sich vor, und einen",
@@ -263,7 +263,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     "am ausloeser": (
         "riverton-aussen:Die Tür des Wohnwagens steht", "maple-falls-park:Die Bank ist leer. Das",
         # Befund 41 des Autors (10.12.2026): Der Held steht am Steg-Auslöser.
-        "lockport-aussen:Der Steg ist wieder offen.",
+        "lockport-aussen:Der Steg ist wieder offen.", "lockport-aussen:Dann zieht ihr das Boot",
         # Abenteuer 7 (6.12.2026): Ladentür am Hafen, der Held steht davor (Satz vor dem Wechsel).
         "silicon-bay-kellerclub:Die Tür des leeren Ladens", "silicon-bay-kellerclub:Die Ladentür ist offen",
         "capital-arena-aussen:Die breite Treppe vor der", "capital-arena-aussen:Auf der Treppe vor der Arena",

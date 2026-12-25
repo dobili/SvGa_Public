@@ -87,6 +87,9 @@ VAR gefundenPavillonspringer = false
 VAR gefundenZahnrad = false
 VAR gefundenMuschelMitLoch = false
 VAR gefundenLeuchtturmlinse = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 === dachboden_brett ===
 {abschiedGesehen and not epilogGesehen: -> epilog}
@@ -502,6 +505,10 @@ Nun? Die Figuren stehen, und ich habe Zeit – zu viel davon. #sprecher:ambrose 
     Es ist still im Zimmer. Draußen rauscht der Wasserfall. #sprecher:erzaehler
     -> END
 - not ambroseErwachtGesehen: -> ambrose_erwacht
+// Zwischen Tiefpunkt und Versöhnung schweigt er auch hier (22.12.2026, ambrose-stille.cjs).
+- not ambroseDa():
+    Auf dem Schreibtisch ist es still. Du fragst leise nach Ambrose. Er antwortet nicht. #sprecher:erzaehler
+    -> END
 - probeOffen: -> probe_fortsetzen
 - ausgangMapleFallsErsteLektion == "" or ausgangMapleFallsErsteLektion == "abgebrochen": -> ambrose_wartet
 - not ersteLektionBesprochen: -> nach_erster_partie
@@ -781,3 +788,8 @@ Durch das runde Fenster fällt das Licht. Der Staub hängt in der Luft wie etwas
 ~ epilogGesehen = true
 ~ setzeSzene("akt5.postGame")
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

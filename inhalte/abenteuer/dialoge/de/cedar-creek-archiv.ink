@@ -47,6 +47,7 @@ VAR erinnerungNewYorkBestanden = false
 VAR nadelCedarCreek = 0
 VAR ersterTagSpaeter = false
 VAR ambroseNenntNamen = false
+VAR endeAkt1Gesehen = false
 VAR newYorkBesprochen = false
 // Ausgang der Partie gegen Victor (setzt die Hülle): Der Vergleich „wie bei mir gegen Victor“
 // passt nur nach einer Niederlage (Dialogprüfung, 17.11.2026).
@@ -54,6 +55,9 @@ VAR ausgangMapleFallsVictor = ""
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Eingang
 // Beim ersten Betreten des Archivs (orte.json, cedarCreek.archiv, eingang).
@@ -202,7 +206,7 @@ Er schrieb zurück. Ein Wort. #sprecher:ambrose #stimmung:bitter
 
 
 === karton_alltag ===
-{abschiedGesehen:
+{not ambroseDa():
     Die Zeitung von 1858 liegt obenauf. Du weißt, was darin steht. #sprecher:erzaehler
     -> END
 }
@@ -214,9 +218,16 @@ Er schrieb zurück. Ein Wort. #sprecher:ambrose #stimmung:bitter
 === programmheft ===
 {
 - not erzaehlung1858Gesehen: -> programmheft_zu
+- newYorkBesprochen: -> programmheft_danach
+- not ambroseDa() and not abschiedGesehen: -> programmheft_still
 - erinnerungNewYorkBestanden: -> programmheft_danach
 - else: -> erinnerung
 }
+
+// Zwischen Tiefpunkt und Versöhnung schweigt Ambrose (22.12.2026): Seine Erinnerung wartet, bis er wieder spricht.
+=== programmheft_still ===
+„Erster Amerikanischer Schachkongress. New York, 1857.“ Ambrose könnte dazu sicher etwas erzählen. Aus dem Rucksack kommt kein Wort, und du lässt das Heft liegen. #sprecher:erzaehler
+-> END
 
 === programmheft_zu ===
 {archivGeordnet or nadelCedarCreek > 0:Ein dünnes, vergilbtes Heft, ganz unten im Karton. Erst die Zeitung, die obenauf liegt.|Ein dünnes, vergilbtes Heft. Es liegt in einem Karton, den du noch nicht öffnen sollst.} #sprecher:erzaehler
@@ -224,7 +235,7 @@ Er schrieb zurück. Ein Wort. #sprecher:ambrose #stimmung:bitter
 
 === erinnerung ===
 „Erster Amerikanischer Schachkongress. New York, 1857.“ Ein Programmheft mit einem Adler auf dem Umschlag. #sprecher:erzaehler #bild:erinnerungNewYork
-{abschiedGesehen: -> allein}
+{not ambroseDa(): -> allein}
 Ambrose macht ein Geräusch, das du von ihm nicht kennst. #sprecher:erzaehler
 Ich war dort. Ich stand in der dritten Reihe. #sprecher:ambrose #stimmung:stolz #musik:ambrose.walzer
 Ein Junge aus meiner Stadt spielte gegen einen Meister aus dem Westen, Paulsen. Der Junge hieß Morphy. #sprecher:ambrose #stimmung:laechelt
@@ -257,7 +268,7 @@ Darin steht eine Partie, Zug für Zug: Paulsen gegen Morphy. #sprecher:erzaehler
     -> END
 }
 ~ newYorkBesprochen = true
-{abschiedGesehen:
+{not ambroseDa():
     Morphy opfert die Dame, und du vergisst zu atmen. Du legst das Heft zurück in den Karton. #sprecher:erzaehler #musik:aus
     -> END
 }
@@ -288,8 +299,13 @@ Das ist Schach. Nicht dieses Zählen. #sprecher:ambrose #stimmung:laechelt
 Du legst das Programm zurück, die Zeitung obenauf. #sprecher:erzaehler
 Als du den Deckel schließen willst, sagt er: #sprecher:erzaehler
 {held}. #sprecher:ambrose #stimmung:nachdenklich #pause:2
-Er hat dich noch nie beim Namen genannt. Immer nur „Kind“. #sprecher:erzaehler
-Oder „Lehrling“. #sprecher:erzaehler
+// Nach Akt 1 nennt er den Namen auch anderswo (riverton-aussen; Prüfrunde 25.12.2026, N38).
+{endeAkt1Gesehen:
+    Er sagt es leise, als wäre noch jemand im Raum. #sprecher:erzaehler
+- else:
+    Er hat dich noch nie beim Namen genannt. Immer nur „Kind“. #sprecher:erzaehler
+    Oder „Lehrling“. #sprecher:erzaehler
+}
 * [„Ja?“]
 * [Den Deckel offen lassen]
 - Ich habe das noch niemandem erzählt. #sprecher:ambrose #stimmung:nachdenklich
@@ -297,3 +313,7 @@ Er sieht zur Treppe. #sprecher:erzaehler
 Es gab allerdings auch niemanden. #sprecher:ambrose #stimmung:nachdenklich #musik:karte
 -> END
 
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

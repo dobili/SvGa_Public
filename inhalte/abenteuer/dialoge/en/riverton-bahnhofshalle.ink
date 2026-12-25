@@ -54,6 +54,9 @@ VAR schachuhrGerichtet = false
 VAR amplatz = true
 VAR hierKarte = ""
 VAR tageszeit = "tag"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Mr. Harlan
 
@@ -108,7 +111,7 @@ Fifty years of clockwork. You don't see the gears with it. #sprecher:harlan #sti
 You see where it catches. #sprecher:harlan #stimmung:nachdenklich
 With me: I think too long. You're allowed to know that. #sprecher:harlan #stimmung:nachdenklich
 Most don't want to know; they just want to be faster. #sprecher:harlan #stimmung:nachdenklich
-{not abschiedGesehen:
+{ambroseDa():
     An honest tool. It only shows what is there anyway. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -116,7 +119,7 @@ Most don't want to know; they just want to be faster. #sprecher:harlan #stimmung
 === harlan_erstes_treffen ===
 // Kapitel 19: Pops stellt ihn vor; die große Uhr tickt so laut, dass man es im Bauch spürt.
 ~ harlanGetroffen = true
-Under the big clock a man with magnifying spectacles sits on a bench, looking at a board. He doesn't move. #sprecher:erzaehler
+Under the big clock stands a man with magnifying spectacles, quietly counting the ticks. Nothing else about him moves. #sprecher:erzaehler
 The man at the newsstand calls over to you. #sprecher:erzaehler #schwenk:pops
 Mr. Harlan. Watchmaker. #sprecher:pops #stimmung:laechelt
 Winds that one up there every morning, forty-two years now. #sprecher:pops #stimmung:laechelt
@@ -130,7 +133,7 @@ Mr. Harlan raises his head, very slowly. Behind the lenses his eyes are huge. #s
 One position, ten moves. With a clock? #sprecher:harlan #stimmung:laechelt
 He looks up at the big clock. #sprecher:erzaehler
 Haste is the enemy of the mainspring. And of the balance wheel, but very well. #sprecher:harlan #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     A man who weighs every move for ten minutes. Don't give him ten minutes. #sprecher:ambrose #stimmung:laechelt
 }
 + [“Let's play.”]
@@ -254,22 +257,25 @@ The train to Cedar Creek stands ready to leave at the platform. Through the wind
 {
 - flashbackLondonBestanden and not londonNachgespraechGesehen: -> london_nachgespraech
 - flashbackLondonBestanden:
-    The big clock ticks. {not abschiedGesehen:Ambrose looks at the tall windows and says nothing.} #sprecher:erzaehler
+    The big clock ticks. {ambroseDa():Ambrose looks at the tall windows and says nothing.} #sprecher:erzaehler
     -> END
 - not bildschirmtischeGesehen:
     A clock as big as a wagon wheel. It ticks so loudly you can feel it in your stomach. #sprecher:erzaehler
     -> END
 }
 // Lektorat 20.11.2026: Nach „Nicht jetzt“ nicht noch einmal Zug, Juno, Klavierbauer und neun Schläge.
+// Zwischen Tiefpunkt und Versöhnung schweigt Ambrose (22.12.2026): Seine Erinnerung wartet, bis er wieder spricht.
+{not ambroseDa() and not abschiedGesehen: -> uhr_still}
 {uhrAngebotGesehen: -> uhr_wieder}
 // Bild und Satz (23.12.2026): Das Bild zeigt einen Tresen am Fluss, keinen Zeitungsstand (siehe de).
 You spent a long time at the café on the promenade. Chess clocks stand on the counter, and the regulars line up to play blitz against you. #sprecher:erzaehler #szenenbild:brueckeImbissBlitz
-In the evening you take one more walk along the promenade and then head back to the station. #sprecher:erzaehler #szenenbild:brueckeRivertonAbend #uhr:abend #licht:abend
+In the evening you take one more walk along the promenade and then head back to the station. #sprecher:erzaehler #szenenbild:brueckeRivertonAbend #uhr:abend #licht:abend #stelle:juno>14,5>sitzt:unten
 Your train is gone. The next one leaves in fifty minutes. #sprecher:erzaehler #szenenbild:aus
-Juno falls asleep on the bench, her head on the journal. #sprecher:erzaehler
+// Prüfrunde 25.12.2026 (N37): Juno hat kein Schlafbild; sie sitzt müde auf der Bank.
+Juno sits on the bench, the journal on her lap. She can hardly keep her eyes open. #sprecher:erzaehler
 Through the tall windows the six tables in the park glow, white and still. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) erzählt Ambrose nicht mehr; die Uhr führt allein nach London.
-{abschiedGesehen: -> uhr_schlag}
+{not ambroseDa(): -> uhr_schlag}
 I was young once too. That was a long time ago. #sprecher:ambrose #stimmung:laechelt
 He doesn't look at the windows. He looks up at the clock. #sprecher:erzaehler
 My father built pianos. He traveled to London for the wood, once a year. #sprecher:ambrose #stimmung:nachdenklich
@@ -280,27 +286,31 @@ I heard nothing. I was thinking of something else. #sprecher:ambrose #stimmung:l
 * [Listen]
 - -> uhr_schlag
 
+=== uhr_still ===
+The big clock ticks loudly. Ambrose would be telling you something about the old days now. He stays silent. #sprecher:erzaehler
+-> END
+
 // Eigener Knoten (Befund des Autors 13.12.2026, Bahnhof Riverton): Die Quest flashbackLondon beginnt
 // erst hier, wo die Erinnerung angeboten wird, nicht schon beim ersten Blick auf die Uhr.
 === uhr_schlag ===
 ~ uhrAngebotGesehen = true
 The clock strikes, heavy and slow. #sprecher:erzaehler #klang:uhr_hufschlag #musik:aus
 With every stroke the hall grows brighter, and the echo turns into hooves on cobblestones. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Come. I'll show you. #sprecher:ambrose #stimmung:laechelt
 }
 * [Go along]
     ~ reise("erinnerungLondon.strand", "ankunft")
     -> END
 * [“Not now.”]
-    {not abschiedGesehen:
+    {ambroseDa():
         The coffeehouse has been waiting for a hundred and seventy-five years. It can wait another hour. #sprecher:ambrose #stimmung:laechelt
     }
     -> END
 
 === uhr_wieder ===
-Juno is still asleep on the bench. The clock ticks loudly in the empty hall. #sprecher:erzaehler
-{not abschiedGesehen:
+Juno yawns. The clock ticks loudly in the empty hall. #sprecher:erzaehler
+{ambroseDa():
     The coffeehouse is still waiting. Come. #sprecher:ambrose #stimmung:laechelt
 }
 * [Go along]
@@ -313,9 +323,9 @@ Juno is still asleep on the bench. The clock ticks loudly in the empty hall. #sp
 // Musik ambrose.zweifel (Ambroses Kopf mit dem Konzernton). Juno merkt es und schreibt nichts auf.
 === london_nachgespraech ===
 ~ londonNachgespraechGesehen = true
-You're sitting on the bench under the clock again. Juno is asleep. #sprecher:erzaehler
+You're standing under the clock again. Juno sits on the bench, blinking. #sprecher:erzaehler #stelle:juno>14,5>sitzt:unten
 Your hands are your own. #sprecher:erzaehler
-{abschiedGesehen: -> END}
+{not ambroseDa(): -> END}
 They call it the Immortal Game. Still today, I suppose. #sprecher:ambrose #stimmung:nachdenklich
 * [“Yes.”]
 * [Nod]
@@ -328,7 +338,7 @@ They wouldn't have to hope. #sprecher:ambrose #stimmung:nachdenklich
 {held}. What if they could play the game I never played? #sprecher:ambrose #stimmung:fern
 * [“I don't know.”]
 * [Stay silent]
-- Juno has woken up. She looks at you, sleepy, then more closely. #sprecher:erzaehler
+- Juno gets up and comes over. She looks at you, tired, then more closely. #sprecher:erzaehler #gehe:juno>13,4
 You're so quiet. Something wrong? #sprecher:juno #stimmung:nachdenklich
 * [“No.”]
 - She doesn't believe you. She doesn't write anything down. #sprecher:erzaehler
@@ -375,7 +385,7 @@ Want to give it a try? For Elias. #sprecher:pops #stimmung:laechelt
 ~ taubenfederGefunden = true
 On the bench next to {harlanGetroffen:Mr. Harlan|the man with the magnifying spectacles} lies a gray pigeon feather. He slides it over to you without looking up. #sprecher:erzaehler
 ~ gibFund("taubenfeder")
-{not abschiedGesehen:
+{ambroseDa():
     A feather. People used to write down games with those. #sprecher:ambrose #stimmung:laechelt
     I did too. #sprecher:ambrose #stimmung:laechelt
 }
@@ -393,3 +403,8 @@ Mr. Harlan is sitting outside on the green bench under the station sign, winding
 === plakat_meisterschaft ===
 Next to the kiosk stands a sign with a poster: “State Championship. Capital Arena.” In one corner someone has stuck a small photo of the pavilion. #sprecher:erzaehler #schwenk:19,7
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

@@ -158,15 +158,15 @@ Most folks ask about the gold. #sprecher:pruitt #stimmung:laechelt
 // mit ambrose.angekommen; Junos gelbe Blume auf e4, das einzige Farbige im Bild.
 {not pruittGetroffen:
     ~ pruittGetroffen = true
-    An old man with a wide-brimmed hat and a metal detector hurries over between the crosses, as fast as his knees allow. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
+    An old man with a wide-brimmed hat and a metal detector hurries over between the crosses, as fast as his knees allow. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>51,32>rennt
     Pruitt. I'm the population. #sprecher:pruitt #stimmung:laechelt
 - else:
     // Gehdauer (gehdauer.py, 3.12.2026): Wer Pruitt schon kennt, wartete sonst 12 s, bis er gehend
     // die 37 Felder vom Saloon zum Grab geschafft hatte; jetzt eilt er auch hier.
-    Mr. Pruitt hurries over between the crosses with his metal detector, as fast as his knees allow. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>held>rennt
+    Mr. Pruitt hurries over between the crosses with his metal detector, as fast as his knees allow. #sprecher:erzaehler #klang:metalldetektor #gehe:pruittAussen>51,32>rennt
 }
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 43 (006-023)): Der Stein liegt im Bild im Friedhof am hinteren Zaun, der Zaun läuft weiter.
-Right at the back by the fence, with the desert beyond it, lies a low stone without a name. Carved into it: eight by eight squares. #sprecher:erzaehler #bild:stein_brett #gehe:pruittAussen>held
+Right at the back by the fence, with the desert beyond it, lies a low stone without a name. Carved into it: eight by eight squares. #sprecher:erzaehler #bild:stein_brett #gehe:held>50,35;juno>49,36;mutter>51,36
 Mr. Pruitt takes off his hat. #sprecher:erzaehler #bild:aus
 There's a line about it in the parish register. I know it by heart. #sprecher:pruitt #stimmung:nachdenklich
 “A traveler from the South, February 1866. Fever. Carried a chessboard with him and asked that it be sent to his sister.” #sprecher:pruitt #stimmung:nachdenklich
@@ -181,7 +181,7 @@ He counted every knight move out loud. One, two, and one. #sprecher:ambrose #sti
 I had forgotten him completely. #sprecher:ambrose #stimmung:lachtOhneSpott
 Is he here? Is that his? #sprecher:juno #stimmung:ueberrascht
 * [Nod]
-- Juno picks a small yellow flower, the only one for miles, and lays it on the stone. On e4. #sprecher:erzaehler #bild:blume_e4 #gehe:held>51,35;juno>49,35
+- Juno picks a small yellow flower, the only one for miles, and lays it on the stone. On e4. #sprecher:erzaehler #bild:blume_e4 #gehe:juno>49,35
 Good move. #sprecher:ambrose #stimmung:laechelt
 You tell her. She blushes. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.

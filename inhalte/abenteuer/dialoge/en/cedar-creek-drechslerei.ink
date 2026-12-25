@@ -28,10 +28,14 @@ VAR gluecksbauerErkannt = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 === dunmore ===
 {not amplatz: -> dunmore_unterwegs}
-{hatGluecksbringer and not gluecksbauerErkannt: -> dunmore_gluecksbauer}
+// Beim ersten Besuch stellt ihn erst dunmore_a vor (Prüfrunde 24.12.2026, N30).
+{hatGluecksbringer and not gluecksbauerErkannt and (dunmoreAGesehen or nadelCedarCreek > 0): -> dunmore_gluecksbauer}
 {
 - nadelIronwood > 0: -> dunmore_d
 - nadelRiverton > 0: -> dunmore_c
@@ -63,7 +67,7 @@ The mane won't cooperate. #sprecher:dunmore #stimmung:nachdenklich
     Watching is free. Talking costs you a shaving. #sprecher:dunmore #stimmung:laechelt
 * [“Why is the knight so hard?”]
     Everything else is round. The horse has a head – heads are hard. #sprecher:dunmore #stimmung:laechelt
-- {not abschiedGesehen: A craftsman driven to despair by a knight. Welcome to chess, sir. #sprecher:ambrose #stimmung:lacht}
+- {ambroseDa(): A craftsman driven to despair by a knight. Welcome to chess, sir. #sprecher:ambrose #stimmung:lacht}
 -> END
 
 === dunmore_b ===
@@ -82,7 +86,7 @@ The horse won't cooperate. Not yet. #sprecher:dunmore #stimmung:nachdenklich
 The knight is finished. It's a little crooked and looks very proud. #sprecher:erzaehler
 It's over at the club, on the long table. Mrs. Okafor says it always looks the wrong way. #sprecher:dunmore #stimmung:laechelt
 I say: it's looking where it wants to go. #sprecher:dunmore #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     A knight with a mind of its own. Those are the best ones. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -106,3 +110,8 @@ Still needs pieces, though. #sprecher:dunmore #stimmung:nachdenklich
 {ablauf == "nacht": Mr. Dunmore is still sitting on his usual bench by the meadow. A knight without a mane pokes out of his apron pocket.|Mr. Dunmore sits outside on a bench, whittling a leftover piece of maple with his pocketknife. Wood curls fall on his shoes.} #sprecher:erzaehler
 The lathe needs a rest now and then too. I don't, but it does. #sprecher:dunmore #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

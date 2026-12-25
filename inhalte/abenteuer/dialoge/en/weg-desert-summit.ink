@@ -421,7 +421,7 @@ If you put your ear to a crate, it hums. A waybill is tucked under the windshiel
 }
 {not testteamGitterGesehen:
     ~ testteamGitterGesehen = true
-    Behind the gas station three people stand at the road, stopping everyone who wants to go up to the championship. {testteamStand >= 1:You know them. The white vests are gone.|They wave you over.} The tablets lie on a folding table, and nobody looks at them. #sprecher:erzaehler
+    Behind the gas station three people stand at the road, stopping everyone who wants to go up to the championship. {testteamStand >= 1:You know them.|They wave you over.} The tablets lie on a folding table, and nobody looks at them. #sprecher:erzaehler
     No more test team. We do the testing ourselves now: anyone who wants to go up to the championship plays one position without earpieces. #sprecher:zoe #stimmung:laechelt
 }
 An endgame, fifteen moves. You're a pawn up. #sprecher:zoe #stimmung:laechelt

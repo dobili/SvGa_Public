@@ -401,7 +401,7 @@ On the billboard at the edge of the city a glass king turns, then the words appe
 }
 {not testteamBrueckeGesehen:
     ~ testteamBrueckeGesehen = true
-    At the bridgehead, under the three lanterns, stands a folding table. {testteamStand >= 1:Behind it, the three from the cedar forest, in the same white vests.|Behind it, three people in white vests, each with a small silver logo.} #sprecher:erzaehler
+    At the bridgehead stands a folding table. {testteamStand >= 1:Behind it, the three from the cedar forest, in the same white vests.|Behind it, three people in white vests, each with a small silver logo.} #sprecher:erzaehler
     Test Field Glass Bridge. Admission after one position. #sprecher:zoe #stimmung:laechelt
     You know the first four moves. From move five on I play my own line. That's the task. #sprecher:imani #stimmung:nachdenklich
 }

@@ -256,7 +256,7 @@ Then I'll say no more. #sprecher:ambrose #stimmung:lacht
 - serieSummitCityClubkampf >= 3:
     Lost. And you're still sitting there. #sprecher:ward #stimmung:nachdenklich
     Good. That's the part I can't teach anyone. #sprecher:ward #stimmung:nachdenklich
-- zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+- zuegeSummitCityClubkampf < 15:
     Lost, and we hardly saw the endgame. #sprecher:ward #stimmung:nachdenklich
     Did you see where it tipped? #sprecher:ward #stimmung:nachdenklich
 - serieSummitCityClubkampf == 2:
@@ -274,7 +274,7 @@ Again, once you know. Not before. #sprecher:ward #stimmung:nachdenklich
     {
     - serieSummitCityClubkampf >= 3:
         {hatKarteEndspielkompass:Take the Endgame Compass along. Nobody on a mountain is ashamed of a compass.|King forward, count the passed pawns, opposition. Tell yourself that when the queens are gone.} #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+    - zuegeSummitCityClubkampf < 15:
         She wanted to go into the endgame with you. Next time, come along. #sprecher:ambrose #stimmung:nachdenklich
     - serieSummitCityClubkampf == 2:
         Two games, two spots. Put them side by side. #sprecher:ambrose #stimmung:nachdenklich
@@ -468,7 +468,7 @@ Ward bought the notebook years ago at the used bookstore in Desert Springs. The 
 === ward_woche ===
 ~ brueckeWardGesehen = true
 Before you play on: one week up here. Wood, endgames, air. #sprecher:ward #stimmung:neutral
-The next morning Ward chops wood in the snow, and you stack the logs. She doesn't count and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+The next morning there's snow outside the hut, in the middle of July. Ward chops wood, and you stack the logs. She doesn't count and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Evenings by the fire: king and pawn against king, again and again, until you see the squares before you count them. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
 A few days later you climb on snowshoes toward the mountain station. High up on the rock hangs the cable car, tiny. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
 In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorrow, she says. Nothing more. #sprecher:erzaehler #szenenbild:aus #uhr:abend

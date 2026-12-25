@@ -79,18 +79,37 @@ describe("rueckblickFuer", () => {
     dialogvariablen: variablen,
   });
   const HAUPT = questdaten.quests.filter((q) => "haupt" in q && q.haupt);
+  const DORT = {
+    ambroseErwachtGesehen: true,
+    mamaFotoGesehen: true,
+    ankunftSiliconBayGesehen: true,
+    ankunftSummitGesehen: true,
+  };
   const echte = HAUPT as unknown as readonly Questdaten[];
 
   it("jede Hauptquest hat in beiden Sprachen einen Rückblick mit höchstens zwei Sätzen", () => {
     expect(HAUPT.length).toBeGreaterThan(15);
-    for (const { kennung } of HAUPT)
+    const staende: Record<string, boolean>[] = [{}, DORT];
+    for (const { kennung, variablen } of HAUPT.flatMap((q) =>
+      staende.map((variablen) => ({ ...q, variablen })),
+    ))
       for (const texte of [textDe, textEn] as Record<string, string>[]) {
-        const text = texte[rueckblickFuer(mit(kennung), echte)?.text ?? ""];
+        const text = texte[rueckblickFuer(mit(kennung, variablen), echte)?.text ?? ""];
         expect(text, kennung).toBeTruthy();
         expect((text ?? "").match(/[.!?](?=\s|$)/g)?.length, kennung).toBeLessThanOrEqual(2);
         // Passt zu jedem Schritt und jeder Pause: keine Zeitangabe.
         expect(text, kennung).not.toMatch(/gestern|heute|morgen|yesterday|today|tomorrow/i);
       }
+  });
+
+  it("nennt keinen Ort, an dem man noch nicht war, und kein gelüftetes Geheimnis", () => {
+    const schluessel = (k: string, v = {}) =>
+      rueckblickFuer(mit(k, v), echte)?.text.split(".").pop();
+    expect(schluessel("siliconBay.akademie")).toBe("unterwegs");
+    expect(schluessel("siliconBay.akademie", DORT)).toBe("akademie");
+    expect(schluessel("summitCity.endspiel")).toBe("unterwegs");
+    expect(schluessel("ironwood.mamasFinale", DORT)).toBe("erzaehlt");
+    expect(schluessel("mapleFalls.dasBrett", DORT)).toBe("wach");
   });
 
   it("Ambrose spricht nur, wenn er da ist", () => {

@@ -168,7 +168,7 @@ GEPRUEFT: dict[str, str] = {
     ),
     "unter_den_fuessen:taueErledigt:lockport-aussen.taue_geloest@lockport.aussen": (
         "Unmittelbare, sichtbare Folge der Handlung des Helden in dieser Szene (die Taue sind "
-        "gelöst, das Boot gleitet die Slipanlage hinauf)"
+        "gelöst, ihr zieht das Boot auf den Kai)"
     ),
     "vor_dem_sprung_figur:clubBeigetreten:maple-falls-clubraum.coach_erstes_treffen@mapleFalls.clubraum": (
         "Figur kommt oder geht sichtbar: Die App lässt Figuren, deren Bedingung nach dem "

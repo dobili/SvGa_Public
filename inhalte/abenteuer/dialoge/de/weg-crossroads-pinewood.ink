@@ -65,11 +65,15 @@ VAR ablauf = "szene"
 // Züge sagen; Ambroses Thema ohne Begleitung.
 ~ gretaGetroffen = true
 ~ varianteBlindschachGelernt = true
-An einer Hütte aus Stämmen sitzen Wanderer mit staubigen Stiefeln. Sie haben kein Brett, aber sie spielen. #sprecher:erzaehler #musik:aus
+Vor einer Hütte aus Stämmen steht eine Frau. Drinnen ruhen sich Wanderer aus. Sie haben kein Brett, aber sie spielen. #sprecher:erzaehler #musik:aus
 Springer f3. #sprecher:greta #stimmung:nachdenklich
 d5. #sprecher:erzaehler
-Ein Mann sagt es, ohne die Augen zu öffnen. #sprecher:erzaehler
-Wo ist das Brett? #sprecher:juno #stimmung:ueberrascht
+Ein Mann ruft es aus der Hütte. #sprecher:erzaehler
+{abschiedGesehen:
+    Ein Brett ist nirgends zu sehen. #sprecher:erzaehler
+- else:
+    Wo ist das Brett? #sprecher:juno #stimmung:ueberrascht
+}
 Wer drei Wochen läuft, trägt kein Holz, das er nicht braucht. Das Brett ist da drin. #sprecher:greta #stimmung:laechelt
 Sie tippt sich an die Stirn. #sprecher:erzaehler
 Am ersten Tag sieht man nichts. Am dritten die Mitte. #sprecher:greta #stimmung:laechelt

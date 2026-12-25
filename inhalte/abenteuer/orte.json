@@ -3751,6 +3751,10 @@
         {
           "kennung": "erinnerungLondon.kaffeehaus",
           "datei": "karten/erinnerung-london-kaffeehaus.json",
+          "eingang": {
+            "dialog": "erinnerung-london.kaffeehaus_innen",
+            "wenn": "londonKaffeehausGesehen und nicht londonInnenGesehen und nicht londonSchlussGesehen"
+          },
           "name": "ort.erinnerungLondon.kaffeehaus",
           "innen": true,
           "geraeusch": "klang/kaffeehaus.m4a"

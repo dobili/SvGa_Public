@@ -25,6 +25,9 @@ VAR abschiedGesehen = false
 VAR amplatz = true
 VAR ablauf = "szene"
 VAR hierKarte = ""
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 === boateng ===
 {not amplatz: -> boateng_unterwegs}
@@ -120,7 +123,7 @@ That's an old hand. My grandfather still wrote like that; he was a teacher in Ac
 The moves are in the old English notation, K for King, Kt for Knight. #sprecher:boateng #stimmung:nachdenklich
 Line by line he writes the moves out in modern notation on a slip of paper and hands it to you. #sprecher:erzaehler
 // Gutachten K1.6: Welche Partie es ist, bleibt offen bis zum Steg.
-{abschiedGesehen:
+{not ambroseDa():
     They are his moves. In his own hand. #sprecher:erzaehler #pause:2
 - else:
     Those are my moves. In my own hand. #sprecher:ambrose #stimmung:traurig #pause:2
@@ -151,3 +154,8 @@ Line by line he writes the moves out in modern notation on a slip of paper and h
 {hierKarte == "cedarCreek.bibliothek":Mr. Boateng sits in the reading room in front of an open newspaper, his eyes closed.|{ablauf == "nacht": Mr. Boateng is still sitting on the green bench on the platform. The laundromat windows are dark.|Mr. Boateng sits on the green bench on the platform, the laundry basket beside him, watching the tracks.}} #sprecher:erzaehler
 {hierKarte == "cedarCreek.bibliothek":Lunch break. At least nothing spins in here.|The machines are done for the day. So am I, for a bit.} #sprecher:boateng #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

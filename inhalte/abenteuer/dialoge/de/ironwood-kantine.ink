@@ -79,6 +79,9 @@ VAR angesprochen = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Big Joe
 
@@ -225,7 +228,7 @@ Um die Nadel, Kumpel? Auf meinem Stahlbrett. #sprecher:bigJoe #stimmung:laechelt
 {
 - serieIronwoodClubkampf >= 3:
     Du gibst nicht nach. Das kenn ich von deiner Mama. Noch eine? #sprecher:bigJoe #stimmung:laechelt
-- zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+- zuegeIronwoodClubkampf < 15:
     Das war keine Schicht, Kumpel, das war eine Kaffeepause. Noch eine? #sprecher:bigJoe #stimmung:laechelt
 - serieIronwoodClubkampf == 2:
     Hält immer noch, Kumpel. Noch eine? #sprecher:bigJoe #stimmung:laechelt
@@ -234,12 +237,12 @@ Um die Nadel, Kumpel? Auf meinem Stahlbrett. #sprecher:bigJoe #stimmung:laechelt
 }
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
-{not abschiedGesehen:
+{ambroseDa():
     {
     - serieIronwoodClubkampf >= 3:
         {hatKarteFaktorenwaage:Nimm die Faktorenwaage mit. Sie zeigt dir, was du gibst und was du dafür bekommst.|Frag dich vor jedem Tausch: Was gebe ich, was bekomme ich dafür?} #sprecher:ambrose #stimmung:nachdenklich
         Festhalten kann er. Rechnen musst du. #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+    - zuegeIronwoodClubkampf < 15:
         Stahl gibt nicht in zehn Minuten nach. Lass dir Zeit mit ihm. #sprecher:ambrose #stimmung:nachdenklich
     - serieIronwoodClubkampf == 2:
         Du drückst an einer Stelle, und genau dort steht er. #sprecher:ambrose #stimmung:nachdenklich
@@ -272,7 +275,7 @@ Um die Nadel, Kumpel? Auf meinem Stahlbrett. #sprecher:bigJoe #stimmung:laechelt
     Remis. Ehrlich verdient, Kumpel. #sprecher:bigJoe #stimmung:laechelt
     Er steckt dir das Zahnrad an die Jacke, neben die anderen Nadeln. #sprecher:erzaehler #klang:fanfare
     {feierGesehen: Revanche, wenn ich ausgeschlafen bin! #sprecher:bigJoe #stimmung:froh}
-    {not abschiedGesehen:
+    {ambroseDa():
         Es hat gestimmt. Das Schöne holen wir nach. #sprecher:ambrose #stimmung:lachtOhneSpott
     }
     -> END
@@ -287,7 +290,7 @@ Er steckt dir das Zahnrad an die Jacke, neben die anderen Nadeln. #sprecher:erza
     Revanche, wenn ich ausgeschlafen bin! #sprecher:bigJoe #stimmung:froh
 }
 Big Joe lacht so laut, dass die Fenster klirren. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Im Lärm sagt Ambrose etwas. Du verstehst es fast nicht. #sprecher:erzaehler #pause
     Es war schön, und es hat gestimmt. Beides. #sprecher:ambrose #stimmung:still #musik:ambrose.mama
 }
@@ -317,7 +320,7 @@ Big Joe steht zwischen den Kartons und reißt Klebeband ab. Das Geräusch hallt 
 Big Joe zieht einen zerknitterten Umschlag aus der Brusttasche und drückt ihn dir in die Hand. #sprecher:erzaehler
 Kumpel, du kommst doch am Kanal entlang. Lockport, das Schleusendorf. Gib das Kapitän Ruben, am Kai. #sprecher:bigJoe #stimmung:nachdenklich
 Der Mann hat seit dem Sommer keine Fracht. #sprecher:bigJoe #stimmung:nachdenklich
-{not abschiedGesehen:
+{ambroseDa():
     Lockport. Am Kanal entlang, {held}. Schiffer warten nicht gern. #sprecher:ambrose #stimmung:laechelt
 }
 ~ briefFuerRuben = true
@@ -698,7 +701,7 @@ Der König ist eine ganz normale Figur. Schach gibt es nicht, und er darf auch g
 === priya_raeuberschach_erstmals ===
 -> priya_raeuberschach_regel ->
 Im Ferienlager in Pinewood hat Ezra, der Betreuer, damit jeden Abend gewonnen. Er hat seine Dame schon im zweiten Zug verschenkt, mit Absicht. #sprecher:priya #stimmung:lacht
-{not abschiedGesehen:
+{ambroseDa():
     Verlieren, um zu gewinnen. Eine seltsame Statik. #sprecher:ambrose #stimmung:nachdenklich
 }
 Eine Runde? #sprecher:priya #stimmung:laechelt
@@ -757,7 +760,7 @@ Darunter ein Schildchen aus Messing: 2001. #sprecher:erzaehler
     -> END
 }
 Ein Schachbrett aus Stahl. Die Felder hell geschliffen und dunkel angelassen, die Schweißnähte am Rand dick wie Finger. #sprecher:erzaehler #bild:stahlbrett
-{not abschiedGesehen:
+{ambroseDa():
     Stahl für das Brett, Holz für die Figuren. Ein Mann, der weiß, was hart sein muss und was nicht. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -827,3 +830,8 @@ Feierabend. #sprecher:hank #stimmung:neutral
 Priya sitzt auf einer Bank am Bahnsteig, den Bauhelm neben sich, und zeichnet eine Brücke ins Notizbuch. #sprecher:erzaehler
 Feierabend. Die Statik rechnet trotzdem weiter, im Kopf. #sprecher:priya #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

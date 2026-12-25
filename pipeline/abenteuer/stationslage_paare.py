@@ -7,11 +7,16 @@ hat (mfBank mit Maßstab 0,75 vor dem Rathaus in Ironwood: Teague 18–21 Uhr au
 von Sitzblöcken der Tagesabläufe mit gemeinsamer Stunde: Überlappen sich ihre Bilder waagerecht um
 mehr als ERLAUBT Pixel und liegen ihre Fußlinien weniger als VERSATZ_MINDESTENS auseinander, ist das
 ein Befund ``doppelt``. Abhilfe in den Daten: eine der beiden Stationen auf einen anderen Platz.
+Seit 25.12.2026 zählen auch die Sitzenden der Szenen mit, Statisten in den Stunden ihres ``wann`` und
+Figuren ohne Tagesablauf immer (Waschsalon Cedar Creek: Der Mann mit der Zeitung, Feld 3, 8, verdeckte
+mittags Jonah auf 3, 7 derselben Bank; feldbelegung.py vergleicht nur gleiche Felder).
 Abhängigkeiten ohne Pillow.
 """
 
 from itertools import combinations
 
+from pipeline.abenteuer.belebung import sitzt
+from pipeline.abenteuer.laufplatz import TAG, lade_stunden, unterwegs
 from pipeline.abenteuer.tagesablauf_entwurf import stunden
 
 # Bild einer Sitzenden (wie stationslage.py): halbe Breite und Höhe in Kartenpixeln.
@@ -21,6 +26,11 @@ ERLAUBT = 3
 # So weit müssen die Fußlinien zweier Sitzender mindestens auseinander liegen (hintereinander auf einer
 # seitlich gesehenen Bank: die untere sitzt vor der oberen).
 VERSATZ_MINDESTENS = 6
+
+# Bekannte Paare (Karte, wer, wer), im Spiel angesehen am 25.12.2026: Die Person aus dem Tagesablauf sitzt
+# unsichtbar hinter der anderen. Behebung in den Daten (S2); die Liste wird nur kürzer, der Dauertest
+# meldet erledigte Einträge.
+OFFEN: frozenset[tuple[str, str, str]] = frozenset()
 
 
 def sitzbloecke(ablaeufe: dict) -> list[tuple[str, dict, set[int]]]:
@@ -33,24 +43,66 @@ def sitzbloecke(ablaeufe: dict) -> list[tuple[str, dict, set[int]]]:
     ]
 
 
+def szenensitze(szene: dict, ablaeufe: dict, zeiten: dict) -> list[tuple[str, tuple[int, int], str, set]]:
+    """(Quelle, Feld, Sitzrichtung, Stunden) der Sitzenden einer Szene, die kein Tagesablauf führt.
+
+    Eingaben: Szene einer Fassung, Tagesabläufe, Stunden je ``wann`` (laufplatz.lade_stunden).
+    Beispiel: mannMitZeitung, ``wann`` „arbeit“ → Stunden 6 bis 17; Figur ohne Tagesablauf → alle.
+    """
+    gefuehrt = set(ablaeufe) | {
+        b["figur"] for a in ablaeufe.values() for b in a.get("bloecke", []) if "figur" in b
+    }
+    sitze = []
+    for f in szene.get("figuren", []):
+        if f.get("sitzt") and f["name"] not in gefuehrt:
+            sitze.append((f"szene {f['name']}", f["feld"], f["sitzt"], set(range(TAG))))
+    for b in szene.get("belebung", []):
+        if b.get("typ") != "statist" or "feld" not in b or not sitzt(b):
+            continue
+        e = b.get("eigenschaften", {})
+        da = {h for h in range(TAG) if unterwegs(e.get("wann", "immer"), h, zeiten)}
+        sitze.append((f"statist {b['name']}", b["feld"], e.get("sitzt"), da))
+    return [(q, tuple(feld), r if isinstance(r, str) else "", da) for q, feld, r, da in sitze]
+
+
+def ueberlappung(karte, a, b) -> float | None:  # noqa: ANN001
+    """Pixel, um die sich zwei Sitzende auf demselben Platz überlappen; None, wenn beide Platz haben."""
+    (xa, fa, _), (xb, fb, _) = karte.sitzpunkt(a), karte.sitzpunkt(b)
+    breit = 2 * SITZ_HALB - abs(xa - xb)
+    return breit if breit > ERLAUBT and abs(fa - fb) < VERSATZ_MINDESTENS else None
+
+
 def doppelte(karten: dict, ablaeufe: dict, geprueft: dict) -> list:
-    """Befunde ``doppelt`` für Paare von Sitzenden mit gemeinsamer Stunde auf demselben Platz."""
+    """Befunde ``doppelt`` für Paare von Sitzenden mit gemeinsamer Stunde, ohne die bekannten (OFFEN)."""
+    return [b for paar, b in alle_paare(karten, ablaeufe, geprueft) if paar not in OFFEN]
+
+
+def alle_paare(karten: dict, ablaeufe: dict, geprueft: dict) -> list[tuple[tuple[str, str, str], object]]:
+    """((Karte, wer, wer), Befund) jedes Paars auf demselben Platz, auch der bekannten."""
     from pipeline.abenteuer.stationslage import Befund, Station
 
+    bloecke = [
+        (name, Station(f"ablauf {name} {b['von']}–{b['bis']}", b["karte"], tuple(b["feld"]), "sitzt"), da)
+        for name, b, da in sitzbloecke(ablaeufe)
+    ]
+    zeiten = lade_stunden()
     gefunden = []
-    for (a, ba, ha), (b, bb, hb) in combinations(sitzbloecke(ablaeufe), 2):
-        gemeinsam = ha & hb
-        if a == b or ba["karte"] != bb["karte"] or not gemeinsam or ba["feld"] == bb["feld"]:
-            continue
-        sa = Station(f"ablauf {a} {ba['von']}–{ba['bis']}", ba["karte"], tuple(ba["feld"]), "sitzt")
-        sb = Station(f"ablauf {b} {bb['von']}–{bb['bis']}", bb["karte"], tuple(bb["feld"]), "sitzt")
-        if (sa.karte, sa.feld, "doppelt") in geprueft:
-            continue
-        for karte in karten.get(sa.karte, []):
-            (xa, fa, _), (xb, fb, _) = karte.sitzpunkt(sa), karte.sitzpunkt(sb)
-            ueberlapp = 2 * SITZ_HALB - abs(xa - xb)
-            if ueberlapp > ERLAUBT and abs(fa - fb) < VERSATZ_MINDESTENS:
-                wann = min(gemeinsam)
-                text = f"{ueberlapp:.0f} px auf demselben Platz wie {sb.quelle} {sb.feld} ({wann} Uhr)"
-                gefunden.append(Befund(sa, karte.fassung, "doppelt", text))
+    for name, fassungen in karten.items():
+        hier = [b for b in bloecke if b[1].karte == name]
+        for karte in fassungen:
+            fest = [
+                (quelle, Station(quelle, name, feld, "sitzt", richtung, karte.fassung), da)
+                for quelle, feld, richtung, da in szenensitze(karte.szene, ablaeufe, zeiten)
+            ]
+            for (wer, a, ha), (wer_b, b, hb) in combinations(hier + fest, 2):
+                # Gleiches Feld zweier Tagesabläufe meldet feldbelegung.py.
+                beide_ablauf = not a.fassung and not b.fassung
+                if wer == wer_b or not ha & hb or (beide_ablauf and a.feld == b.feld):
+                    continue
+                if (name, a.feld, "doppelt") in geprueft:
+                    continue
+                if (px := ueberlappung(karte, a, b)) is not None:
+                    text = f"{px:.0f} px auf demselben Platz wie {b.quelle} {b.feld} ({min(ha & hb)} Uhr)"
+                    paar = (name, wer.split()[-1], wer_b.split()[-1])
+                    gefunden.append((paar, Befund(a, karte.fassung, "doppelt", text)))
     return gefunden

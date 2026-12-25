@@ -86,6 +86,9 @@ VAR besprechungAngekuendigt = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR ablauf = "szene"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Coach Delgado
 
@@ -251,7 +254,7 @@ Sie steckt dir die Nadel an. Selbst, etwas schief. #sprecher:erzaehler #klang:fa
 {
 - serieMapleFallsClubkampf >= 3:
     Du sitzt wieder hier. Das kann ich keinem beibringen, das bringt man mit. #sprecher:coachDelgado #stimmung:laechelt
-- zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+- zuegeMapleFallsClubkampf < 15:
     {serieMapleFallsClubkampf >= 2:Das ging schnell. Zu schnell, für dich und für mich.|Das ging schnell. Macht nichts, beim ersten Mal ist hier fast jeder zu schnell.} #sprecher:coachDelgado #stimmung:laechelt
 - serieMapleFallsClubkampf == 2:
     Wieder nichts. Aber du bist wieder da, das zählt bei mir mehr. #sprecher:coachDelgado #stimmung:laechelt
@@ -261,11 +264,11 @@ Sie steckt dir die Nadel an. Selbst, etwas schief. #sprecher:erzaehler #klang:fa
 Noch einmal? Ich habe Zeit, und Kekse. #sprecher:coachDelgado #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
-{not abschiedGesehen:
+{ambroseDa():
     {
     - serieMapleFallsClubkampf >= 3:
         {hatKarteGefahrenradar:Nimm das Gefahrenradar mit ans Brett. Es zeigt dir, was hängt. Den Zug findest du selbst.|Frag dich vor jedem Zug: Was hängt bei mir? Mehr nicht, eine ganze Partie lang.} #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+    - zuegeMapleFallsClubkampf < 15:
         {serieMapleFallsClubkampf >= 2:Du hast nicht gezählt. Kein einziges Mal.|Meine erste Partie war noch kürzer. Ich erzähle sie nur nicht.} #sprecher:ambrose #stimmung:nachdenklich
         Erst zählen, dann noch einmal. #sprecher:ambrose #stimmung:nachdenklich
     - serieMapleFallsClubkampf == 2:
@@ -786,3 +789,8 @@ Na gut. Juno hat auch noch Aufgaben, mit Glitzer, wahrscheinlich. #sprecher:sam 
 {ablauf == "nacht": Sam sitzt im Diner auf einem Hocker an der Theke, die Füße auf der Stange, und dreht einen Strohhalm zwischen den Fingern.|Sam sitzt im Park auf einer Bank und sieht nicht hoch.} #sprecher:erzaehler
 Kein Brett, kein Coach. Nur Pause. #sprecher:sam #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

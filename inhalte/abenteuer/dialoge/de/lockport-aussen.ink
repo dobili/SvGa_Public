@@ -38,6 +38,9 @@ VAR abschiedGesehen = false
 // Ortstreue: die App setzt amplatz und tageszeit beim Ansprechen (regeln/ortstreue.ts).
 VAR amplatz = true
 VAR tageszeit = "tag"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Rätseltafel und Imogen (S3)
 
@@ -97,9 +100,9 @@ Das Geländer des Stegs liegt abgeschraubt auf der Mauer. Ein Schild: „Herbstw
 {not amplatz: -> ruben_unterwegs}
 {rubenGetroffen: -> kai_auswahl}
 ~ rubenGetroffen = true
-Ein Mann mit Schiffermütze sitzt auf einem Poller und sieht auf den leeren Kahn. #sprecher:erzaehler
+Ein Mann mit Schiffermütze sitzt auf einem Poller und sieht auf seinen Kahn. #sprecher:erzaehler
 Ruben Castellano. Kapitän der Ashford Belle. #sprecher:ruben #stimmung:laechelt
-Ein Kahn ohne Fracht ist ein Haus ohne Leute. #sprecher:ruben #stimmung:laechelt
+Ein Kahn, der nicht fährt, ist ein Haus ohne Leute. #sprecher:ruben #stimmung:laechelt
 -> kai_auswahl
 
 === kai_auswahl ===
@@ -117,9 +120,9 @@ Ein Kahn ohne Fracht ist ein Haus ohne Leute. #sprecher:ruben #stimmung:laechelt
 -> END
 
 === kahnrennen_angebot ===
-// Plausibilität Akt 2 (11.12.2026): Den Namen des Jungen kennt {held} noch nicht; Ruben nennt ihn.
-Am Kai schwimmen drei Spielzeugkähne aus Holz. Ein Junge und zwei andere Kinder knien an der Kante. #sprecher:erzaehler
-Den großen Kahn hat Finn gebaut, der Junge da. Ich bin Schiedsrichter. Wer an der Tafel zwei Kähne mit einem Zug trifft, darf den Startschuss geben. #sprecher:ruben #stimmung:laechelt
+// Prüfrunde 25.12.2026 (N36): Kähne und Kinder sind nicht im Bild; Ruben erzählt, was nachher kommt.
+Nachher lassen die Kinder vom Kai drei Spielzeugkähne schwimmen, aus Holz. #sprecher:ruben #stimmung:laechelt
+Den großen hat Finn gebaut. Ich bin Schiedsrichter. Wer an der Tafel zwei Kähne mit einem Zug trifft, darf den Startschuss geben. #sprecher:ruben #stimmung:laechelt
 + [An die Kreidetafel]
     ~ beginneAufgaben("lockport.kahnrennen")
     -> END
@@ -129,8 +132,8 @@ Den großen Kahn hat Finn gebaut, der Junge da. Ich bin Schiedsrichter. Wer an d
 
 === kahnrennen_geloest ===
 ~ kahnrennenErledigt = true
-Drei von drei. Dann los, du gibst das Zeichen. #sprecher:ruben #stimmung:froh
-Du klatschst in die Hände. Die Kähne treiben los, Finns Kahn dreht sich einmal und gewinnt trotzdem. #sprecher:erzaehler
+Drei von drei. Dann gibst du nachher das Zeichen. #sprecher:ruben #stimmung:froh
+Als alle Kinder da sind, klatschst du in die Hände. Die Kähne treiben los, Finns Kahn dreht sich einmal und gewinnt trotzdem. #sprecher:erzaehler
 -> END
 
 === post_abgeben ===
@@ -143,7 +146,7 @@ Ein Brief? Für mich? #sprecher:ruben #stimmung:ueberrascht
 ~ lastkahnFrei = true
 Ruben liest, dann lacht er so laut, dass die Möwen auffliegen. #sprecher:erzaehler
 Eine Fuhre Stahlträger. Solange Joe das Sagen hat, fährt die Belle wieder. #sprecher:ruben #stimmung:froh
-{not abschiedGesehen:
+{ambroseDa():
     Ein Brief kann ein ganzes Schiff bewegen. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -166,10 +169,11 @@ Henriks Ruderboot hängt an vier Tauen. Löst du das falsche, kippt alles. #spre
     -> END
 
 === taue_geloest ===
-Ein Tau nach dem anderen, und das Boot gleitet die Slipanlage hinauf. #sprecher:erzaehler
+Ein Tau nach dem anderen, und das Boot ist frei. #sprecher:erzaehler
 Henrik ist aus dem Gasthaus herübergelaufen und steht schon neben dem Boot. #sprecher:erzaehler #schwenk:henrikKai
 Damit du beim nächsten Boot keine nassen Füße kriegst. Ich hab zwei Paar. #sprecher:henrik #stimmung:laechelt
 Er drückt dir ein Paar Gummistiefel in die Hand. #sprecher:erzaehler #gehe:henrikKai>held
+Dann zieht ihr das Boot zusammen auf den Kai. #sprecher:erzaehler
 // Erst jetzt erledigt: Henrik steht als Figur am Boot, solange die Taue offen sind (12.12.2026).
 ~ taueErledigt = true
 -> END
@@ -192,7 +196,7 @@ An einem Pfosten am Ufer hängt eine Messingglocke. Imogen läutet sie für jede
 
 === lastkahn ===
 {not lastkahnFrei:
-    Die Ashford Belle liegt vertäut unter ihrer Plane. Ohne Fracht fährt sie nirgendwohin. #sprecher:erzaehler
+    Die Ashford Belle liegt vertäut am Kai. Ohne Auftrag fährt sie nirgendwohin. #sprecher:erzaehler
     -> END
 }
 Vom Kai ruft Ruben herüber. #sprecher:erzaehler
@@ -221,8 +225,8 @@ Die Belle legt gleich ab. 5 Münzen die Fahrt. Wohin? #sprecher:ruben #stimmung:
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).
 === kahnrennen_rueckmeldung ===
 {lockportKahnrennenBestanden: -> kai}
-Daneben. Die Kähne schwimmen noch kreuz und quer. #sprecher:ruben #stimmung:laechelt
-Noch einmal an die Tafel, wenn du magst. Die Kinder warten auf den Startschuss. #sprecher:ruben #stimmung:laechelt
+Daneben. So treiben uns die Kähne kreuz und quer. #sprecher:ruben #stimmung:laechelt
+Noch einmal an die Tafel, wenn du magst. Ohne Startschuss kein Rennen. #sprecher:ruben #stimmung:laechelt
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).
@@ -250,3 +254,8 @@ Imogen sitzt im Gasthaus vor einem Teller Suppe, den Schlüsselbund neben dem Te
 Der Schiffer steht im Gasthaus, einen Becher Kaffee in der Hand, und sieht zur Kegelbahn hinüber. #sprecher:erzaehler
 Der Kahn läuft mir nicht weg. Leider. Draußen am Kai reden wir weiter. #sprecher:ruben #stimmung:nachdenklich
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

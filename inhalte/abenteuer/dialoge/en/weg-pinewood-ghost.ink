@@ -34,7 +34,7 @@ VAR finchBauerEGezaehlt = false
 }
 ~ juniperGetroffen = true
 ~ varianteDreischachGelernt = true
-On the canyon rim a woman hangs in a rope and waves. Down on a rock ledge there's a board. #sprecher:erzaehler
+On the canyon rim stands a woman in a climbing helmet, waving. Down on a rock ledge there's a board. #sprecher:erzaehler
 Juniper. We climbers play Three-Check here. #sprecher:juniper #stimmung:laechelt
 Whoever gives check three times wins. #sprecher:juniper #stimmung:laechelt
 With every check we shout out loud. When the third echo has died away, it's over. #sprecher:juniper #stimmung:laechelt

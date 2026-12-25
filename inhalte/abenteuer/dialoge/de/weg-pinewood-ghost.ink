@@ -34,7 +34,7 @@ VAR finchBauerEGezaehlt = false
 }
 ~ juniperGetroffen = true
 ~ varianteDreischachGelernt = true
-Am Canyonrand hängt eine Frau im Seil und winkt. Unten auf einem Felsvorsprung steht ein Brett. #sprecher:erzaehler
+Am Canyonrand steht eine Frau mit Kletterhelm und winkt. Unten auf einem Felsvorsprung steht ein Brett. #sprecher:erzaehler
 Juniper. Wir Kletterer spielen hier Drei-Schach. #sprecher:juniper #stimmung:laechelt
 Wer dreimal Schach gibt, gewinnt. #sprecher:juniper #stimmung:laechelt
 Bei jedem Schach rufen wir laut. Wenn das dritte Echo verklungen ist, ist Schluss. #sprecher:juniper #stimmung:laechelt

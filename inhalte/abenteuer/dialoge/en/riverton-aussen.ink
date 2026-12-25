@@ -69,6 +69,9 @@ VAR amplatz = true
 VAR wetter = ""
 VAR ablauf = "szene"
 VAR ausgangCapitalArenaFinale = ""
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -118,7 +121,7 @@ Back onto the dirt road along the railroad embankment. The train would be faster
 {nadelRiverton > 0:
     The towpath along the canal leads to Ironwood. It's a good walk. #sprecher:erzaehler
     // Spieltest Akt 2 (8.12.2026, Bündel G): Wer schon in Ironwood war, hört keinen Erstbesuch.
-    {not abschiedGesehen and not ankunftIronwoodGesehen:
+    {ambroseDa() and not ankunftIronwoodGesehen:
         Ironwood. They say the air there smells of iron. #sprecher:ambrose #stimmung:laechelt
         Let's go. #sprecher:ambrose #stimmung:laechelt
     }
@@ -317,7 +320,7 @@ He says it loudly, in his old voice. But he keeps watching. #sprecher:erzaehler
 
 === bildschirmtische_wieder ===
 Games run on every screen, move after move, without a pause. #sprecher:erzaehler #musik:konzern.flaeche
-{not abschiedGesehen:
+{ambroseDa():
     Ambrose watches. For a long time. #sprecher:erzaehler #geist:ambrose
 }
 -> END
@@ -360,7 +363,7 @@ In the window, under the Perfect Move logo: “Your personal trainer, starting t
 At the bridgehead, where a street musician usually plays guitar, a bishop of pale wood lies on a crate. #sprecher:erzaehler
 Next to it, a note in scrawly handwriting: “Found it here. Keep it, I only play guitar.” #sprecher:erzaehler
 ~ gibFund("holzlaeufer")
-{not abschiedGesehen:
+{ambroseDa():
     A bishop of pale wood, all alone. Someone has lost a whole set. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
@@ -408,3 +411,8 @@ The workshop is closed. A bike that doesn't get finished today gets finished tom
 === unterschriftenliste ===
 Two old programs from the park tournament lie on the picnic table. On their backs Slick has written a petition against the takeover. Lots of names, some in children's handwriting. #sprecher:erzaehler
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

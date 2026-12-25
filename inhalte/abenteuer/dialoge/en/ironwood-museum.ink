@@ -39,6 +39,9 @@ VAR ironwoodSaeckeSiegelBestanden = false
 VAR briefCallowayZugestellt = false
 VAR briefKetteringZugestellt = false
 VAR briefHeinzZugestellt = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 === teague ===
 {not amplatz: -> teague_unterwegs}
@@ -103,7 +106,7 @@ The flap is open. The envelope is empty. #sprecher:erzaehler
 Strange. The letter must have fallen out. #sprecher:teague #stimmung:ueberrascht
 There was an ordinance back then, in case of fever … #sprecher:teague #stimmung:ueberrascht
 // Nach dem Abschied (abschiedGesehen) spricht Ambrose nicht mehr: gleich weiter mit Mr. Teague.
-{abschiedGesehen: -> umschlag_leer}
+{not ambroseDa(): -> umschlag_leer}
 Ambrose stands stiller than you have ever seen him. #sprecher:erzaehler #pause:5
 He wrote to me. #sprecher:ambrose #stimmung:still #musik:ambrose.cello
 After I … Eighteen sixty-six. #sprecher:ambrose #stimmung:nachdenklich
@@ -129,11 +132,13 @@ Maybe you'll find what belongs in it. #sprecher:teague #stimmung:nachdenklich
 {erinnerungBirdBestanden and not birdNachgesprochen: -> vitrine_mut}
 // Die Hülle öffnet vitrine_mut nach der Runde von selbst (runden.json, danach), auch ohne Bestehen.
 {erinnerungBirdBestanden:
-    In the display case lies the newspaper from 1858. {not abschiedGesehen:Ambrose doesn't look at it anymore.} #sprecher:erzaehler
+    In the display case lies the newspaper from 1858. {ambroseDa():Ambrose doesn't look at it anymore.} #sprecher:erzaehler
     -> END
 }
+// Zwischen Tiefpunkt und Versöhnung schweigt Ambrose (22.12.2026): Seine Erinnerung wartet, bis er wieder spricht.
+{not ambroseDa() and not abschiedGesehen: -> vitrine_still}
 In the display case lies a yellowed newspaper, open at a small printed chessboard. #sprecher:erzaehler
-{abschiedGesehen: -> allein}
+{not ambroseDa(): -> allein}
 I read that one. The night after the match – four to three. #sprecher:ambrose #stimmung:alt
 I never wanted to touch a piece again. On the table lay this newspaper, six weeks old, from London. #sprecher:ambrose #stimmung:bitter
 Young Morphy against a man named Bird. I played it through. #sprecher:ambrose #stimmung:nachdenklich
@@ -154,6 +159,10 @@ Under the board are the moves: Morphy against Bird, London 1858. #sprecher:erzae
 + [Move on]
     -> END
 
+=== vitrine_still ===
+In the display case lies a yellowed newspaper, open at a small printed chessboard. You wait a moment. Not a word comes from the backpack. #sprecher:erzaehler
+-> END
+
 // Kapitel 26, Schluss: was Ambrose in dieser Nacht gelernt hat.
 // Kapitel 26, Schluss: was Ambrose in dieser Nacht gelernt hat (Gutachten L1.10).
 === vitrine_mut ===
@@ -165,7 +174,7 @@ Under the board are the moves: Morphy against Bird, London 1858. #sprecher:erzae
 ~ birdNachgesprochen = true
 A rook, put there to be taken, into the middle of nowhere. Then the queen, across the whole board, to the edge. #sprecher:erzaehler
 It takes three moves before you see why. #sprecher:erzaehler
-{abschiedGesehen: -> END}
+{not ambroseDa(): -> END}
 He never lost heart. That is what I learned that night. #sprecher:ambrose #stimmung:nachdenklich
 Not how to sacrifice. How to get up the next morning. #sprecher:ambrose #stimmung:nachdenklich
 {umschlagGeoeffnet: He looks at the envelope in your hand. #sprecher:erzaehler}
@@ -188,7 +197,7 @@ Mr. Teague nods: “Take it. It's not part of the collection, a visitor must hav
 ~ gibFund("glasfunke")
 // Erst hier (23.12.2026): Die Variable nimmt den Funken auf der Karte aus dem Schaukasten.
 ~ glasfunkeGefunden = true
-{not abschiedGesehen:
+{ambroseDa():
     Pretty. But in my coffeehouse it would not have burned. #sprecher:ambrose #stimmung:laechelt #schwenk:held
 }
 -> END
@@ -270,7 +279,7 @@ I'm too old for the train. But not too old to wait. #sprecher:teague #stimmung:l
 -> END
 
 === saecke_unterwegs ===
-Mr. Teague counts off on his fingers who already has their letter. #sprecher:erzaehler
+Mr. Teague counts off on his fingers who is still waiting for a letter. #sprecher:erzaehler
 {not briefCallowayZugestellt: Miss Hattie Calloway, Maple Falls. Ask across from the old Whitlock house. #sprecher:teague #stimmung:nachdenklich}
 {not briefKetteringZugestellt: Kettering the surveyor, Cedar Creek. The bus driver there has the same name. #sprecher:teague #stimmung:nachdenklich}
 {not briefHeinzZugestellt: The skipper of the Margarethe, Lockport. Ask on the south quay. #sprecher:teague #stimmung:nachdenklich}
@@ -295,3 +304,8 @@ We'll keep that one. For the next child. #sprecher:teague #stimmung:laechelt
 === saecke_danach ===
 {~The thank-you letter hangs straight. I check it every morning, right after the grandfather clock.|I'm not opening the third sack. It's waiting for someone who doesn't know yet that they're coming.|Mrs. Calloway wrote to me. She loses more slowly now, she says.} #sprecher:teague #stimmung:laechelt
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

@@ -224,7 +224,7 @@ Die Hand von jemandem, unter dem der Boden weggebrochen ist. #sprecher:erzaehler
 {
 - serieDesertSpringsClubkampf >= 3:
     Du hörst ja nicht auf. Ich auch nicht. #sprecher:mira #stimmung:laechelt
-- zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 15:
+- zuegeDesertSpringsClubkampf < 15:
     Schon vorbei? Noch mal. #sprecher:mira #stimmung:laechelt
 - serieDesertSpringsClubkampf == 2:
     Wieder ich. Noch mal. #sprecher:mira #stimmung:laechelt
@@ -239,7 +239,7 @@ Jetzt. #sprecher:mira #stimmung:laechelt
     - serieDesertSpringsClubkampf >= 3:
         {hatKarteTaktikspuernase:Nimm die Taktikspürnase mit. Sie zeigt dir jedes Schach, jeden Schlag und jede Drohung.|Jedes Schach, jeder Schlag, jede Drohung. Prüf sie, bevor du etwas anderes ansiehst.} #sprecher:ambrose #stimmung:nachdenklich
         Auch ihre. Vor allem ihre. #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 15:
+    - zuegeDesertSpringsClubkampf < 15:
         Das war kein Feuerwerk, das war ein Streichholz. Sieh erst nach, was sie opfert. #sprecher:ambrose #stimmung:nachdenklich
     - serieDesertSpringsClubkampf == 2:
         Sie schlägt zu, bevor sie rechnet. Also rechne du. #sprecher:ambrose #stimmung:nachdenklich

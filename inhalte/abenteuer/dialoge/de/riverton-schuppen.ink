@@ -10,6 +10,9 @@ VAR wetter = ""
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 === fahrrad ===
 // Kapitel 20: „Es soll fahren. Nicht stehen.“ Musik riverton.gitarre, Klingel als Geräusch des
@@ -33,7 +36,7 @@ Nimm es. #sprecher:albescu #stimmung:laechelt
 - Fahr damit weit. Und wenn die Kette springt, kommst du her, und ich zeige dir, wie man das macht. #sprecher:albescu #stimmung:laechelt
 Dafür brauche ich keine Knie. #sprecher:albescu #stimmung:lacht
 Du drückst auf die Klingel. Sie funktioniert noch. #sprecher:erzaehler #klang:fahrradklingel
-{not abschiedGesehen:
+{ambroseDa():
     Ein Gefährt mit Klingel und Schmetterling. Dafür brauchte man einst einen Kutscher. #sprecher:ambrose #stimmung:lacht
     Und ein zweites Pferd für den Kutscher. #sprecher:ambrose #stimmung:lacht
 }
@@ -42,3 +45,7 @@ Darunter, kleiner: „Mrs. A. hat geweint, aber gut.“ #sprecher:erzaehler
 Dann schiebst du das Rad hinaus {wetter == "schnee":in den Schnee|in den Regen}. #sprecher:erzaehler
 -> END
 
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

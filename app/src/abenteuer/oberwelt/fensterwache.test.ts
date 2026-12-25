@@ -51,6 +51,7 @@ const ALLTAG = {
   dinerAbendGesehen: true,
   samGetroffen: true,
   clubBeigetreten: true,
+  victorGesehen: true,
 };
 
 function wach(
@@ -81,6 +82,10 @@ describe("istWach", () => {
 
   it("die Geschichte geht vor: Am ersten Abend ist Mama auch um 3 Uhr wach", () => {
     expect(wach(HAUS, 3, { ...ALLTAG, ersteNachtGesehen: false })).toBe(true);
+  });
+
+  it("erster Clubtag: Im Clubraum brennt Licht, bis die Hales da waren", () => {
+    expect(wach(SCHULE, 20, { ...ALLTAG, victorGesehen: false })).toBe(true);
   });
 
   it("Mama im Diner lässt das Haus dunkel", () => {

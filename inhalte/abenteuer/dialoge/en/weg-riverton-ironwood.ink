@@ -68,6 +68,9 @@ VAR bitteKlopfenBegonnen = false
 VAR bitteKlopfenFertig = false
 VAR ausgangWegRivertonIronwoodFensterpartie = ""
 VAR ausgangWegRivertonIronwoodEli = ""
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Mr. Dale
 
@@ -123,8 +126,8 @@ The rook gets ultramarine. Grandpa would have said: too colorful. #sprecher:noor
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegRivertonIronwoodTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
-On an old wooden shelter where no bus stops anymore hangs a tin puzzle board: “What's pinned down can't get away.” #sprecher:erzaehler
-{not abschiedGesehen:
+A tin puzzle board hangs at an old stop where the bus no longer comes: “What's pinned down can't get away.” #sprecher:erzaehler
+{ambroseDa():
     Pinned down. A harsh word for a piece that's only being loyal. #sprecher:ambrose #stimmung:laechelt
 }
 + [Solve the puzzles]
@@ -145,7 +148,7 @@ A factory of red brick, and nobody inside. Windows without glass. #sprecher:erza
 A tree is growing out of the chimney. #sprecher:erzaehler
 By the fence lies a gear wheel as big as a hand. #sprecher:erzaehler #schwenk:held
 ~ gibFund("zahnrad")
-{not abschiedGesehen:
+{ambroseDa():
     A wheel that no longer turns any other. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
@@ -169,7 +172,7 @@ On the next one too. And on the one after that. #sprecher:erzaehler
 The builder. He signed everything – show-off! #sprecher:juno #stimmung:lacht
 ~ gibFund("nietenkopf")
 // Nach dem Abschied (abschiedGesehen) steht Ambrose nicht mehr am Geländer; {held} kennt den Namen.
-{abschiedGesehen:
+{not ambroseDa():
     J. H. #sprecher:erzaehler #bild:aus
     By now you know whose bridge this is. #sprecher:erzaehler
     ->->
@@ -196,7 +199,7 @@ A bridge of rust-red iron spans the canal, very old and very beautiful, in a ste
 And thousands of rivets, round heads in straight rows. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) gibt es Ambroses Kaffeehaus-Trick und seine Karte nicht mehr
 // (die Karte „Großes Maul“ schenkt auch Buck in Desert Springs); es bleibt der Fund an den Nieten.
-{abschiedGesehen:
+{not ambroseDa():
     {nietenkopfGefunden == false:
         -> jh ->
     }
@@ -476,7 +479,7 @@ Another one? #sprecher:dime #stimmung:laechelt
 }
 A drone hovers above the canal. A logo glows on its underside: Perfect Move. #sprecher:erzaehler
 It turns slowly toward Dime, as if it were watching. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Whoever builds such a thing sits in a big city. Where the big tournaments are. #sprecher:ambrose #stimmung:nachdenklich
 }
 ~ gibFund("spurPM1")
@@ -529,3 +532,8 @@ The tables under the bridge are closed for the day. I'm not; I'm still talking. 
 // seinem Tagesablauf am Kanalweg sitzt (ab 18 Uhr). Dann ist er hier nicht.
 Nobody is under the bridge. In the evening Dime sits by the canal path, talking to the pigeons. #sprecher:erzaehler
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

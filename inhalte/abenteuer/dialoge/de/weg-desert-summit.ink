@@ -423,7 +423,7 @@ Wenn man das Ohr an eine Kiste hält, summt sie. Unter dem Scheibenwischer steck
 }
 {not testteamGitterGesehen:
     ~ testteamGitterGesehen = true
-    Hinter der Tankstelle stehen drei an der Straße und halten jeden an, der hinauf zur Meisterschaft will. {testteamStand >= 1:Du kennst sie. Die weißen Westen sind weg.|Sie winken dich heran.} Die Tablets liegen auf einem Klapptisch, und keiner sieht hin. #sprecher:erzaehler
+    Hinter der Tankstelle stehen drei an der Straße und halten jeden an, der hinauf zur Meisterschaft will. {testteamStand >= 1:Du kennst sie.|Sie winken dich heran.} Die Tablets liegen auf einem Klapptisch, und keiner sieht hin. #sprecher:erzaehler
     Kein Testteam mehr. Wir prüfen jetzt selber: Wer rauf zur Meisterschaft will, spielt eine Stellung ohne Stöpsel. #sprecher:zoe #stimmung:laechelt
 }
 Ein Endspiel, fünfzehn Züge. Du hast einen Bauern mehr. #sprecher:zoe #stimmung:laechelt

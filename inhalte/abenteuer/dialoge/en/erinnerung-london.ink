@@ -30,6 +30,7 @@ VAR londonHaltGesehen = false
 VAR held = "Du"
 VAR flashbackLondonBestanden = false
 VAR londonKaffeehausGesehen = false
+VAR londonInnenGesehen = false
 VAR zeitungsjungeGesehen = false
 VAR londonSchlussGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
@@ -76,7 +77,12 @@ You look down at hands that aren't yours. Slender, ink-stained; the boots pinch.
     The voice comes from inside you. #sprecher:erzaehler
 }
 * [Go inside]
-- The door is heavy. Behind it, it's warm and crowded, many voices all speaking in hushed tones. #sprecher:erzaehler #musik:ambrose.london #geraeusch:kaffeehaus
+- -> END
+
+// Eingang der Karte (orte.json; Prüfrunde 25.12.2026, N40): Vorher liefen diese Zeilen noch auf der Straße.
+=== kaffeehaus_innen ===
+~ londonInnenGesehen = true
+The door is heavy. Behind it, it's warm and crowded, many voices all speaking in hushed tones. #sprecher:erzaehler #musik:ambrose.london #geraeusch:kaffeehaus
 Newspapers on wooden poles. Coffee in thick cups. #sprecher:erzaehler
 Men with sideburns bent over boards, and behind them onlookers, three rows deep. #sprecher:erzaehler
 {not abschiedGesehen:

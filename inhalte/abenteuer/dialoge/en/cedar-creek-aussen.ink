@@ -92,6 +92,9 @@ VAR abernathyBrief = false
 VAR reisenZuDritt = false
 // Mama ist mit nach Hause gefahren und kommt mit dem Fernbus nach (desert-springs-aussen.ankunft_zu_fuss).
 VAR mamaHeimgefahren = false
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Ankunft
 
@@ -125,7 +128,7 @@ Mrs. Okafor is expecting us, but not at this hour. We'll wait until it's light. 
 {nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt}
 A big, glossy poster: “Perfect Move – Chess for the Future. Coming soon to your town.” #sprecher:erzaehler
 On it, a child smiling into a screen. It is the only shiny thing for miles. #sprecher:erzaehler
-{abschiedGesehen: -> END}
+{not ambroseDa(): -> END}
 A poster that threatens. And smiles while it does. #sprecher:ambrose #stimmung:streng
 * [“That's {rivale}'s father's company.”]
     I see. Then the threat has a name. #sprecher:ambrose #stimmung:nachdenklich
@@ -150,7 +153,7 @@ A poster that threatens. And smiles while it does. #sprecher:ambrose #stimmung:s
 On a table next to the bus stop sit boxes of books and odds and ends. A cardboard sign: “Library Book Sale. Prices on the slips. Money in the tin.” #sprecher:erzaehler
 Beside it, a tin box with a slot. Nobody is watching. #sprecher:erzaehler
 Among the books lie an old chess clock, a well-thumbed chess book and a small wooden pawn on a leather cord. #sprecher:erzaehler
-{not abschiedGesehen: A till without a cashier. In my day I would have taken it for a trap. #sprecher:ambrose #stimmung:laechelt}
+{ambroseDa(): A till without a cashier. In my day I would have taken it for a trap. #sprecher:ambrose #stimmung:laechelt}
 -> basar_laden
 
 = basar_laden
@@ -225,7 +228,7 @@ That one's Cassiopeia. It looks like a W. #sprecher:mae #stimmung:laechelt
 And that's the Big Dipper, and that … #sprecher:mae #stimmung:laechelt
 Mae. You don't have to name everything. #sprecher:dex #stimmung:laechelt
 Yes, I do. Otherwise you don't know what you're seeing. #sprecher:mae #stimmung:laechelt
-* {not abschiedGesehen} [Put your hand on the board]
+* {ambroseDa()} [Put your hand on the board]
     The board is in your backpack, wrapped in its towel. You rest your hand on it. #sprecher:erzaehler
     -> sterne_ambrose ->
 * [Look up]
@@ -472,7 +475,7 @@ Rosa flips open the magnetic board and holds it out to you. The pieces click int
 === rosa_nach_sieg ===
 No fidgeting. Good. #sprecher:rosa #stimmung:laechelt
 Another round while the fish are asleep? #sprecher:rosa #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     Steady hands, steady head. I didn't have that at your age. #sprecher:ambrose #stimmung:laechelt
 }
 + [“One more.”]
@@ -787,7 +790,7 @@ Mr. Kettering glances over at it and says nothing. He nods to you and starts the
 === kettering_d ===
 The new timetable has been pasted over. Written on it in ballpoint pen: “Runs anyway.” #sprecher:erzaehler #gehe:held>kettering
 Thirty-one years. And a few months, but who's counting? #sprecher:kettering #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     A man who won't give up his route. He would have driven stagecoaches too. #sprecher:ambrose #stimmung:laechelt
 }
 -> bus_zurueck.wahl
@@ -877,3 +880,8 @@ The fish are on a break now. So am I. #sprecher:rosa #stimmung:laechelt
 // Rosa sagt beim Schlüssel, wem er gehörte; nachts und im Waschsalon ist sie nicht am Bach (Tagesablauf).
 === function rosaAmBach() ===
 ~ return (stunde >= 5 and stunde < 10) or (stunde >= 12 and stunde < 23)
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

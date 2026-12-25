@@ -66,6 +66,9 @@ VAR amplatz = true
 VAR ablauf = "szene"
 // tageszeit setzt die App beim Ansprechen (regeln/ortstreue.ts).
 VAR tageszeit = "tag"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Slick
 
@@ -195,7 +198,7 @@ Every time. Fourteen years. #sprecher:slick #stimmung:nachdenklich
 {
 - serieRivertonClubkampf >= 3:
     You don't give up. I like that, even when I win. #sprecher:slick #stimmung:laechelt
-- zuegeRivertonClubkampf > 0 and zuegeRivertonClubkampf < 15:
+- zuegeRivertonClubkampf < 15:
     I usually only win that fast at blitz. #sprecher:slick #stimmung:laechelt
 - serieRivertonClubkampf == 2:
     Me again. I don't write it down, I just tell everybody. #sprecher:slick #stimmung:laechelt
@@ -205,11 +208,11 @@ Every time. Fourteen years. #sprecher:slick #stimmung:nachdenklich
 Once more, while the pavilion's still here? #sprecher:slick #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
-{not abschiedGesehen:
+{ambroseDa():
     {
     - serieRivertonClubkampf >= 3:
         {hatKarteFingerzeig:A card helps against hurry. Play the Pointer, and look at the piece before you move.|A rule helps against hurry. Keep your hand in your lap until you know the move.} #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeRivertonClubkampf > 0 and zuegeRivertonClubkampf < 15:
+    - zuegeRivertonClubkampf < 15:
         That was his rhythm. Next time you set it. #sprecher:ambrose #stimmung:nachdenklich
     - serieRivertonClubkampf == 2:
         Did you hear how much he talks? Someone who talks that much doesn't want you to think. #sprecher:ambrose #stimmung:nachdenklich
@@ -521,7 +524,7 @@ Another trip down the line? #sprecher:ray #stimmung:laechelt
 }
 ~ odumGedenktafelGesehen = true
 By the railing above the river stands a small plaque under a wooden roof, with a brass plate: “For Elias Odum, who showed generations of children the game of chess here.” #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     A teacher who gets a plaque. That's more than most masters get. #sprecher:ambrose #stimmung:nachdenklich
 }
 -> END
@@ -595,3 +598,8 @@ Did you see? He only looks forward. #sprecher:tamsin #stimmung:nachdenklich
 === zuschauer ===
 {~“Shh. It's about to start.”|“We're only here to watch. You play.”|“We're keeping our fingers crossed.”} #sprecher:erzaehler
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

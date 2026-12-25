@@ -54,6 +54,9 @@ VAR schachuhrGerichtet = false
 VAR amplatz = true
 VAR hierKarte = ""
 VAR tageszeit = "tag"
+VAR tiefpunktGesehen = false
+VAR ambroseSprichtWieder = false
+VAR versoehnungGesehen = false
 
 // ---------------------------------------------------------------- Mr. Harlan
 
@@ -108,7 +111,7 @@ Fünfzig Jahre an Uhrwerken. Man sieht damit nicht die Zahnräder. #sprecher:har
 Man sieht, wo es hakt. #sprecher:harlan #stimmung:nachdenklich
 Bei mir: Ich denke zu lange. Du darfst das wissen. #sprecher:harlan #stimmung:nachdenklich
 Die meisten wollen es nicht wissen, sie wollen nur schneller sein. #sprecher:harlan #stimmung:nachdenklich
-{not abschiedGesehen:
+{ambroseDa():
     Ein ehrliches Werkzeug. Es zeigt nur, was ohnehin da ist. #sprecher:ambrose #stimmung:laechelt
 }
 -> END
@@ -116,7 +119,7 @@ Die meisten wollen es nicht wissen, sie wollen nur schneller sein. #sprecher:har
 === harlan_erstes_treffen ===
 // Kapitel 19: Pops stellt ihn vor; die große Uhr tickt so laut, dass man es im Bauch spürt.
 ~ harlanGetroffen = true
-Unter der großen Uhr sitzt ein Mann mit Lupenbrille auf einer Bank und sieht auf ein Brett. Er bewegt sich nicht. #sprecher:erzaehler
+Unter der großen Uhr steht ein Mann mit Lupenbrille und zählt leise die Schläge mit. Sonst bewegt sich nichts an ihm. #sprecher:erzaehler
 Der Mann vom Zeitungsstand ruft zu euch herüber. #sprecher:erzaehler #schwenk:pops
 Mr. Harlan. Uhrmacher. #sprecher:pops #stimmung:laechelt
 Zieht die da oben jeden Morgen auf, seit zweiundvierzig Jahren. #sprecher:pops #stimmung:laechelt
@@ -130,7 +133,7 @@ Mr. Harlan hebt den Kopf, sehr langsam. Hinter den Gläsern sind seine Augen rie
 Eine Stellung, zehn Züge. Mit Uhr? #sprecher:harlan #stimmung:laechelt
 Er sieht hinauf zur großen Uhr. #sprecher:erzaehler
 Eile ist der Feind der Feder. Und der Unruh, aber bitte. #sprecher:harlan #stimmung:laechelt
-{not abschiedGesehen:
+{ambroseDa():
     Ein Mann, der jeden Zug zehn Minuten wiegt. Gib ihm keine zehn Minuten. #sprecher:ambrose #stimmung:laechelt
 }
 + [„Spielen wir.“]
@@ -254,24 +257,27 @@ Der Zug nach Cedar Creek steht abfahrbereit am Bahnsteig. Durch die Fenster sieh
 {
 - flashbackLondonBestanden and not londonNachgespraechGesehen: -> london_nachgespraech
 - flashbackLondonBestanden:
-    Die große Uhr tickt. {not abschiedGesehen:Ambrose sieht zu den hohen Fenstern und sagt nichts.} #sprecher:erzaehler
+    Die große Uhr tickt. {ambroseDa():Ambrose sieht zu den hohen Fenstern und sagt nichts.} #sprecher:erzaehler
     -> END
 - not bildschirmtischeGesehen:
     Eine Uhr, so groß wie ein Wagenrad. Sie tickt so laut, dass man es im Bauch spürt. #sprecher:erzaehler
     -> END
 }
 // Lektorat 20.11.2026: Nach „Nicht jetzt“ nicht noch einmal Zug, Juno, Klavierbauer und neun Schläge.
+// Zwischen Tiefpunkt und Versöhnung schweigt Ambrose (22.12.2026): Seine Erinnerung wartet, bis er wieder spricht.
+{not ambroseDa() and not abschiedGesehen: -> uhr_still}
 {uhrAngebotGesehen: -> uhr_wieder}
 // Zeitbrücke (docs/spiel/auftraege/zeitbruecken_09-12.md, 9.12.2026): Die Stunden vergehen als Bildfolge.
 // Bild und Satz (23.12.2026): Das Bild zeigt einen Tresen am Fluss, keinen Zeitungsstand. In Riverton steht
 // an der Promenade ein Café (rv5Cafe); Pops kommt hier nicht mehr vor, sein Stand bleibt im Bahnhof.
 Ihr wart lange im Café an der Promenade. Auf dem Tresen stehen Schachuhren, und die Stammgäste stehen Schlange, um gegen dich zu blitzen. #sprecher:erzaehler #szenenbild:brueckeImbissBlitz
-Am Abend lauft ihr noch an der Promenade entlang und dann zurück zum Bahnhof. #sprecher:erzaehler #szenenbild:brueckeRivertonAbend #uhr:abend #licht:abend
+Am Abend lauft ihr noch an der Promenade entlang und dann zurück zum Bahnhof. #sprecher:erzaehler #szenenbild:brueckeRivertonAbend #uhr:abend #licht:abend #stelle:juno>14,5>sitzt:unten
 Euer Zug ist weg. Der nächste fährt in fünfzig Minuten. #sprecher:erzaehler #szenenbild:aus
-Juno schläft auf der Bank ein, den Kopf auf dem Tagebuch. #sprecher:erzaehler
+// Prüfrunde 25.12.2026 (N37): Juno hat kein Schlafbild; sie sitzt müde auf der Bank.
+Juno sitzt auf der Bank, das Tagebuch auf dem Schoß. Sie kann die Augen kaum noch offen halten. #sprecher:erzaehler
 Durch die hohen Fenster leuchten die sechs Tische im Park, weiß und still. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) erzählt Ambrose nicht mehr; die Uhr führt allein nach London.
-{abschiedGesehen: -> uhr_schlag}
+{not ambroseDa(): -> uhr_schlag}
 Ich war auch einmal jung. Das ist lange her. #sprecher:ambrose #stimmung:laechelt
 Er sieht nicht zu den Fenstern. Er sieht hinauf zur Uhr. #sprecher:erzaehler
 Mein Vater baute Klaviere. Für das Holz fuhr er nach London, einmal im Jahr. #sprecher:ambrose #stimmung:nachdenklich
@@ -282,6 +288,10 @@ Ich habe nichts gehört. Ich dachte an etwas anderes. #sprecher:ambrose #stimmun
 * [Zuhören]
 - -> uhr_schlag
 
+=== uhr_still ===
+Die große Uhr tickt laut. Ambrose würde jetzt etwas von früher erzählen. Er bleibt still. #sprecher:erzaehler
+-> END
+
 // Eigener Knoten (Befund des Autors 13.12.2026, Bahnhof Riverton): Die Quest flashbackLondon beginnt
 // erst hier, wo die Erinnerung angeboten wird, nicht schon beim ersten Blick auf die Uhr.
 === uhr_schlag ===
@@ -289,21 +299,21 @@ Ich habe nichts gehört. Ich dachte an etwas anderes. #sprecher:ambrose #stimmun
 // Uhrprüfung (uhrstellen.py, 7.12.2026): „Neunmal“ widersprach der Spieluhr; der Klang schlägt neun, der Text zählt nicht mit.
 Die Uhr schlägt, schwer und langsam. #sprecher:erzaehler #klang:uhr_hufschlag #musik:aus
 Mit jedem Schlag wird die Halle heller, und der Hall wird zu Hufen auf Pflaster. #sprecher:erzaehler
-{not abschiedGesehen:
+{ambroseDa():
     Komm. Ich zeige es dir. #sprecher:ambrose #stimmung:laechelt
 }
 * [Mitgehen]
     ~ reise("erinnerungLondon.strand", "ankunft")
     -> END
 * [„Nicht jetzt.“]
-    {not abschiedGesehen:
+    {ambroseDa():
         Das Kaffeehaus wartet seit hundertfünfundsiebzig Jahren. Es wartet auch noch eine Stunde. #sprecher:ambrose #stimmung:laechelt
     }
     -> END
 
 === uhr_wieder ===
-Juno schläft noch auf der Bank. Die Uhr tickt laut in der leeren Halle. #sprecher:erzaehler
-{not abschiedGesehen:
+Juno gähnt. Die Uhr tickt laut in der leeren Halle. #sprecher:erzaehler
+{ambroseDa():
     Das Kaffeehaus wartet noch. Komm. #sprecher:ambrose #stimmung:laechelt
 }
 * [Mitgehen]
@@ -316,9 +326,9 @@ Juno schläft noch auf der Bank. Die Uhr tickt laut in der leeren Halle. #sprech
 // Musik ambrose.zweifel (Ambroses Kopf mit dem Konzernton). Juno merkt es und schreibt nichts auf.
 === london_nachgespraech ===
 ~ londonNachgespraechGesehen = true
-Du sitzt wieder auf der Bank unter der Uhr. Juno schläft. #sprecher:erzaehler
+Du stehst wieder unter der Uhr. Juno sitzt auf der Bank und blinzelt. #sprecher:erzaehler #stelle:juno>14,5>sitzt:unten
 Deine Hände sind deine. #sprecher:erzaehler
-{abschiedGesehen: -> END}
+{not ambroseDa(): -> END}
 Sie nennen sie die Unsterbliche. Heute noch, nehme ich an. #sprecher:ambrose #stimmung:nachdenklich
 * [„Ja.“]
 * [Nicken]
@@ -331,7 +341,7 @@ Sie müssten nicht hoffen. #sprecher:ambrose #stimmung:nachdenklich
 {held}. Was wäre, wenn sie die Partie spielen könnten, die ich nie spielte? #sprecher:ambrose #stimmung:fern
 * [„Ich weiß es nicht.“]
 * [Schweigen]
-- Juno ist aufgewacht. Sie sieht dich an, verschlafen, dann genauer. #sprecher:erzaehler
+- Juno steht auf und kommt zu dir. Sie sieht dich an, müde, dann genauer. #sprecher:erzaehler #gehe:juno>13,4
 Du bist so still. Ist was? #sprecher:juno #stimmung:nachdenklich
 * [„Nein.“]
 - Sie glaubt dir nicht. Sie schreibt nichts auf. #sprecher:erzaehler
@@ -378,7 +388,7 @@ Willst du es versuchen? Für Elias. #sprecher:pops #stimmung:laechelt
 ~ taubenfederGefunden = true
 Auf der Bank neben {harlanGetroffen:Mr. Harlan|dem Mann mit der Lupenbrille} liegt eine graue Taubenfeder. Er schiebt sie dir hin, ohne aufzusehen. #sprecher:erzaehler
 ~ gibFund("taubenfeder")
-{not abschiedGesehen:
+{ambroseDa():
     Eine Feder. Damit schrieb man früher Partien auf. #sprecher:ambrose #stimmung:laechelt
     Ich auch. #sprecher:ambrose #stimmung:laechelt
 }
@@ -397,3 +407,8 @@ Mr. Harlan sitzt draußen auf der grünen Bank unter dem Stationsschild und zieh
 === plakat_meisterschaft ===
 Neben dem Kiosk steht ein Aufsteller mit einem Plakat: „Landesmeisterschaft. Capital Arena.“ In einer Ecke klebt ein kleines Foto vom Pavillon. #sprecher:erzaehler #schwenk:19,7
 -> END
+
+// Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix
+// und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
+=== function ambroseDa() ===
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)

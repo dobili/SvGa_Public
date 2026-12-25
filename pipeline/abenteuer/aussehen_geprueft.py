@@ -25,6 +25,7 @@ GEPRUEFT: dict[str, str] = {
     ),
     "mae:muetze:cedar-creek-aussen.sterne_ende": "Die Kappe gehört auf das Fernrohr",
     "big-joe:rucksack:crossroads-aussen.big_joe": "Der Held geht „einfach so, mit dem Rucksack“",
+    "big-joe:rucksack:crossroads-aussen.big_joe_danach": "Der Rucksack ist der des Helden",
     "bot-fiona:hut:herausforderer-7.bot_fiona_erst": (
         "Sie zieht den genähten Hut aus der Tasche und trägt ihn nicht"
     ),
@@ -38,9 +39,6 @@ GEPRUEFT: dict[str, str] = {
     "henri:rock:port-delacroix-werkstatt.henri_foto": (
         "Das alte Foto an der Wand zeigt Ambrose, nicht Henri"
     ),
-    "wanderer:stiefel:weg-crossroads-pinewood.greta_erstes_treffen": (
-        "Andere Wanderer an der Hütte, nicht der Mann mit den Blättern"
-    ),
     # Englische Dialoge und Spieltexte (24.12.2026).
     "ambrose:mantel:maple-falls-dachboden.ambrose_erwacht": (
         "Englisch „long coat“ ist sein langer Rock; das Bild zeigt ihn"
@@ -48,10 +46,8 @@ GEPRUEFT: dict[str, str] = {
     "henri:mantel:port-delacroix-werkstatt.henri_foto": (
         "Das alte Foto zeigt Ambrose im Rock (englisch „coat“)"
     ),
-    "greta:stiefel:weg-crossroads-pinewood.greta_erstes_treffen": (
-        "Andere Wanderer an der Hütte (Englisch „Hikers with dusty boots“), nicht Greta"
-    ),
     "big-joe:helm:texte.tisch.figur.bigJoe.gibtSchach.1": "Redensart am Brett („Helm auf, Kumpel!“)",
+    "juniper:helm:weg-pinewood-ghost.juniper": "Ihr Bild trägt den orangen Kletterhelm (25.12.2026)",
     "ambrose:stiefel:texte.besprechung.ambrose.anekdote.endspiel.1": (
         "Bild für den König im Endspiel, der hinausgeht; Ambrose selbst ist nicht gemeint"
     ),

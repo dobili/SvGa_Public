@@ -235,6 +235,22 @@
       "name": "dingSchalter1",
       "feld": [4, 5],
       "auf_moebel": true
+    },
+    {
+      "name": "reisezeichen2",
+      "feld": [14, 4]
+    },
+    {
+      "name": "reisezeichen2",
+      "feld": [15, 4]
+    },
+    {
+      "name": "reisezeichen2",
+      "feld": [14, 3]
+    },
+    {
+      "name": "reisezeichen2",
+      "feld": [15, 3]
     }
   ],
   "figuren": [

@@ -348,7 +348,8 @@ That was just the phone. It buzzed. #sprecher:zane #stimmung:bitter
 
 === zane_gegen ===
 {ambroseFehlt():
-    Only people who don't look walk into traps. You look. #sprecher:erzaehler
+    // Nach einer Niederlage stimmt „Du siehst hin“ nicht (N73, 25.12.2026).
+    {ausgangBullyZane == "niederlage" or ausgangBullyZaneVorgabe == "niederlage" or ausgangBullyZaneLangsam == "niederlage":Let him talk. He'll give you a rematch any time.|Only people who don't look walk into traps. You look.} #sprecher:erzaehler
 - else:
     Anyone who only sets traps is afraid of a real game. Let him talk. #sprecher:ambrose #stimmung:nachdenklich
 }

@@ -37,6 +37,7 @@ interface Merker<T> {
 export interface Nachdialogmerker {
   readonly abspann: Merker<boolean>;
   readonly fensterbank: Merker<boolean>;
+  readonly reisen: Merker<boolean>;
   readonly tagebuchseite: Merker<string | null>;
   readonly laden: Merker<string | null>;
   readonly auftrag: Merker<Partieauftrag | null>;
@@ -125,6 +126,9 @@ export function dialogwirkungen(k: Wirkungskontext): Wirkungen {
     },
     zeigeFensterbank: () => {
       m().fensterbank.current = true;
+    },
+    zeigeReisen: () => {
+      m().reisen.current = true;
     },
     zeigeAbspann: () => {
       m().abspann.current = true;

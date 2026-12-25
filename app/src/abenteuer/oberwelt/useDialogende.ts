@@ -79,6 +79,9 @@ export interface Dialoge {
   /** Fensterbank mit den Funden (T15), nach `zeigeFensterbank()` im Dialog. */
   readonly fensterbank: boolean;
   readonly schliesseFensterbank: () => void;
+  /** Reisefenster der Monatskarte: Knopf „Reisen“ oder `zeigeReisen()` an einer Haltestelle. */
+  readonly reisen: boolean;
+  readonly setzeReisen: (offen: boolean) => void;
   /** Tagebuchseite mit Schreibanimation (Name des Eintrags), nach `schreibeTagebuch` im Dialog. */
   readonly tagebuchseite: string | null;
   readonly schliesseTagebuchseite: () => void;
@@ -94,6 +97,7 @@ function useMerker(): Nachdialogmerker {
   return {
     abspann: useRef(false),
     fensterbank: useRef(false),
+    reisen: useRef(false),
     tagebuchseite: useRef<string | null>(null),
     laden: useRef<string | null>(null),
     auftrag: useRef(null),
@@ -202,6 +206,7 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
   const [dialog, setzeDialog] = useState<OffenerDialog | null>(null);
   const [abspann, setzeAbspann] = useState(false);
   const [fensterbank, setzeFensterbank] = useState(false);
+  const [reisen, setzeReisen] = useState(false);
   const [tagebuchseite, setzeTagebuchseite] = useState<string | null>(null);
   const [offenerLaden, setzeOffenerLaden] = useState<string | null>(null);
   const [vorfuehrung, setzeVorfuehrung] = useState<string | null>(null);
@@ -332,6 +337,7 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
       k.stelleNeuAuf();
     if (nimm(m.abspann, false)) setzeAbspann(true);
     if (nimm(m.fensterbank, false)) setzeFensterbank(true);
+    if (nimm(m.reisen, false)) setzeReisen(true);
     const seite = nimm(m.tagebuchseite, null);
     if (seite) setzeTagebuchseite(seite);
     const laden = nimm(m.laden, null);
@@ -368,6 +374,8 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
     schliesseAbspann: () => setzeAbspann(false),
     fensterbank,
     schliesseFensterbank: () => setzeFensterbank(false),
+    reisen,
+    setzeReisen,
     tagebuchseite,
     schliesseTagebuchseite: () => setzeTagebuchseite(null),
     offenerLaden,

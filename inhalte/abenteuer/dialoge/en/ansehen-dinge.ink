@@ -7,6 +7,9 @@
 // Wer fehlt und ab wann die Person wieder da ist, setzt die App (oberwelt/wiederda.ts); leer: unbekannt.
 VAR werFehlt = ""
 VAR wiederUm = ""
+// Gegenstand „Monatskarte“ (App, regeln/dialogvariablen.ts) und das Reisefenster dazu.
+VAR hatMonatskarte = false
+EXTERNAL zeigeReisen()
 
 // Dinge, deren Szene eine Person braucht, die gerade nicht da ist (`braucht` in orte.json, S2 23.12.2026).
 === niemand_da ===
@@ -94,4 +97,43 @@ A safe. The numbers on the dial are worn. It stays shut. #sprecher:erzaehler
 
 === schalter ===
 {~A switch. You'd rather leave it as it is.|Next to the switch, handwritten: “Do not touch.”} #sprecher:erzaehler
+-> END
+
+// Reisezeichen (Befund des Autors 25.12.2026, Hauptchat): An jeder Haltestelle und jedem Fahrplan geht es
+// weiter. Mit der Monatskarte öffnet zeigeReisen das Reisefenster (Knopf „Reisen“), sonst sagt der Satz,
+// was man braucht und wo es das gibt. hatMonatskarte setzt die App aus den Gegenständen.
+=== haltestelle ===
+{hatMonatskarte:
+    A bus stop. Your monthly pass is good for every town you've already been to. #sprecher:erzaehler
+    ~ zeigeReisen()
+- else:
+    A bus stop. With a monthly pass, you can go from here to any town you've already been to. You can buy one at the newsstand in Riverton station. #sprecher:erzaehler
+}
+-> END
+
+=== abfahrten ===
+{hatMonatskarte:
+    You read the departures. Your monthly pass is good for every town you've already been to. #sprecher:erzaehler
+    ~ zeigeReisen()
+- else:
+    You read the departures. With a monthly pass, you can go from here to any town you've already been to. You can buy one at the newsstand in Riverton station. #sprecher:erzaehler
+}
+-> END
+
+=== hafenplan ===
+{hatMonatskarte:
+    You read the timetable at the harbor. Your monthly pass is good for every town you've already been to. #sprecher:erzaehler
+    ~ zeigeReisen()
+- else:
+    You read the timetable at the harbor. With a monthly pass, you can go from here to any town you've already been to. You can buy one at the newsstand in Riverton station. #sprecher:erzaehler
+}
+-> END
+
+=== reiseschalter ===
+{hatMonatskarte:
+    The ticket window. With your monthly pass, you don't need a ticket. #sprecher:erzaehler
+    ~ zeigeReisen()
+- else:
+    A note is taped to the glass of the ticket window: “Monthly passes for all towns at the newsstand in Riverton station.” #sprecher:erzaehler
+}
 -> END

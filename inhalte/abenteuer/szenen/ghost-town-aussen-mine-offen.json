@@ -684,6 +684,15 @@
     {
       "name": "ladenTuer",
       "feld": [4, 20]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [52, 27]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [52, 26],
+      "auf_moebel": true
     }
   ],
   "figuren": [

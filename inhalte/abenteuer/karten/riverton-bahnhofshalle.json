@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 56,
+ "nextobjectid": 60,
  "layers": [
   {
    "id": 1,
@@ -1418,6 +1418,50 @@
     },
     {
      "id": 10,
+     "name": "reisezeichen2",
+     "type": "ausloeser",
+     "x": 224,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 11,
+     "name": "reisezeichen2",
+     "type": "ausloeser",
+     "x": 240,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 12,
+     "name": "reisezeichen2",
+     "type": "ausloeser",
+     "x": 224,
+     "y": 48,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 13,
+     "name": "reisezeichen2",
+     "type": "ausloeser",
+     "x": 240,
+     "y": 48,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 14,
      "name": "harlan",
      "type": "figur",
      "x": 192,
@@ -1428,7 +1472,7 @@
      "visible": true
     },
     {
-     "id": 11,
+     "id": 15,
      "name": "pops",
      "type": "figur",
      "x": 368,
@@ -1439,7 +1483,7 @@
      "visible": true
     },
     {
-     "id": 12,
+     "id": 16,
      "name": "zane",
      "type": "figur",
      "x": 352,
@@ -1457,7 +1501,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 17,
      "name": "dante",
      "type": "figur",
      "x": 368,
@@ -1475,7 +1519,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 18,
      "name": "jojo",
      "type": "figur",
      "x": 384,
@@ -1493,7 +1537,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 19,
      "name": "reisende",
      "type": "statist",
      "x": 256,
@@ -1526,7 +1570,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 20,
      "name": "taube",
      "type": "tier",
      "x": 240,
@@ -1554,7 +1598,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 21,
      "name": "schaffnerin",
      "type": "statist",
      "x": 272,
@@ -1587,7 +1631,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 22,
      "name": "el7Zeitungshalter",
      "type": "moebel",
      "x": 352,
@@ -1610,7 +1654,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 23,
      "name": "el7Zeitungshalter",
      "type": "moebel",
      "x": 368,
@@ -1633,7 +1677,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 24,
      "name": "el7Zeitungshalter",
      "type": "moebel",
      "x": 384,
@@ -1656,7 +1700,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 25,
      "name": "rv5Bahnhofsuhr",
      "type": "moebel",
      "x": 192,
@@ -1679,7 +1723,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 26,
      "name": "rv9Abfahrtsmonitor",
      "type": "moebel",
      "x": 224,
@@ -1702,7 +1746,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 27,
      "name": "rv5Netzplan",
      "type": "moebel",
      "x": 256,
@@ -1725,7 +1769,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 28,
      "name": "rv8GlastuerNord",
      "type": "moebel",
      "x": 304,
@@ -1748,7 +1792,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 29,
      "name": "rv8GetraenkeVorn",
      "type": "moebel",
      "x": 336,
@@ -1771,7 +1815,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 30,
      "name": "rv8KaffeeVorn",
      "type": "moebel",
      "x": 368,
@@ -1794,7 +1838,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 31,
      "name": "rv27Kioskstand",
      "type": "moebel",
      "x": 352,
@@ -1817,7 +1861,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 32,
      "name": "rv8Rollkoffer",
      "type": "moebel",
      "x": 144,
@@ -1840,7 +1884,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 33,
      "name": "rv8Pflanze",
      "type": "moebel",
      "x": 16,
@@ -1863,112 +1907,20 @@
      ]
     },
     {
-     "id": 30,
-     "name": "rv8Saeule",
-     "type": "moebel",
-     "x": 128,
-     "y": 64,
-     "width": 16,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 31,
-     "name": "rv8Saeule",
-     "type": "moebel",
-     "x": 128,
-     "y": 144,
-     "width": 16,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 200
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 32,
-     "name": "rv8Saeule",
-     "type": "moebel",
-     "x": 272,
-     "y": 64,
-     "width": 16,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 33,
-     "name": "rv8Saeule",
-     "type": "moebel",
-     "x": 272,
-     "y": 144,
-     "width": 16,
-     "height": 64,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 200
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 34,
-     "name": "rv8Pflanze",
+     "name": "rv8Saeule",
      "type": "moebel",
      "x": 128,
-     "y": 208,
+     "y": 64,
      "width": 16,
-     "height": 32,
+     "height": 64,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 232
+       "value": 120
       },
       {
        "name": "kollision",
@@ -1979,6 +1931,98 @@
     },
     {
      "id": 35,
+     "name": "rv8Saeule",
+     "type": "moebel",
+     "x": 128,
+     "y": 144,
+     "width": 16,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 200
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "name": "rv8Saeule",
+     "type": "moebel",
+     "x": 272,
+     "y": 64,
+     "width": 16,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "name": "rv8Saeule",
+     "type": "moebel",
+     "x": 272,
+     "y": 144,
+     "width": 16,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 200
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "name": "rv8Pflanze",
+     "type": "moebel",
+     "x": 128,
+     "y": 208,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 232
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 39,
      "name": "rv8Pflanze",
      "type": "moebel",
      "x": 272,
@@ -2001,7 +2045,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 40,
      "name": "rv8Pflanze",
      "type": "moebel",
      "x": 144,
@@ -2024,7 +2068,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 41,
      "name": "rv8Pflanze",
      "type": "moebel",
      "x": 256,
@@ -2047,99 +2091,99 @@
      ]
     },
     {
-     "id": 38,
-     "name": "rv8Wartebank",
-     "type": "moebel",
-     "x": 160,
-     "y": 64,
-     "width": 48,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 88
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 39,
-     "name": "rv8Wartebank",
-     "type": "moebel",
-     "x": 208,
-     "y": 64,
-     "width": 48,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 88
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 40,
-     "name": "rv8Wartebank",
-     "type": "moebel",
-     "x": 160,
-     "y": 128,
-     "width": 48,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 152
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 41,
-     "name": "rv8Wartebank",
-     "type": "moebel",
-     "x": 208,
-     "y": 128,
-     "width": 48,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 152
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 42,
+     "name": "rv8Wartebank",
+     "type": "moebel",
+     "x": 160,
+     "y": 64,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 88
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 43,
+     "name": "rv8Wartebank",
+     "type": "moebel",
+     "x": 208,
+     "y": 64,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 88
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 44,
+     "name": "rv8Wartebank",
+     "type": "moebel",
+     "x": 160,
+     "y": 128,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 152
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 45,
+     "name": "rv8Wartebank",
+     "type": "moebel",
+     "x": 208,
+     "y": 128,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 152
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 46,
      "name": "rv8Koffer",
      "type": "moebel",
      "x": 256,
@@ -2162,7 +2206,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 47,
      "name": "rv8Zweierbank",
      "type": "moebel",
      "x": 160,
@@ -2185,7 +2229,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 48,
      "name": "rv8Zweierbank",
      "type": "moebel",
      "x": 224,
@@ -2208,7 +2252,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 49,
      "name": "rv8Zweierbank",
      "type": "moebel",
      "x": 32,
@@ -2231,7 +2275,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 50,
      "name": "rv8Zweierbank",
      "type": "moebel",
      "x": 64,
@@ -2254,7 +2298,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 51,
      "name": "rv8Sackkarre",
      "type": "moebel",
      "x": 304,
@@ -2277,7 +2321,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 52,
      "name": "cc27Rucksack",
      "type": "moebel",
      "x": 96,
@@ -2300,7 +2344,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 53,
      "name": "rv8GlastuerSued",
      "type": "moebel",
      "x": 192,
@@ -2328,7 +2372,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 54,
      "name": "rv14Fahrkartenschalter",
      "type": "moebel",
      "x": 32,
@@ -2351,7 +2395,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 55,
      "name": "rv9Bogenfenster",
      "type": "moebel",
      "x": 144,
@@ -2374,7 +2418,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 56,
      "name": "rv8Zweierbank",
      "type": "moebel",
      "x": 192,
@@ -2397,7 +2441,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 57,
      "name": "rv27Schliessfaecher",
      "type": "moebel",
      "x": 16,
@@ -2420,7 +2464,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 58,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 192,
@@ -2443,7 +2487,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 59,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 208,

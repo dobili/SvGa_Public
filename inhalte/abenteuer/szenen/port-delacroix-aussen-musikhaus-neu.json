@@ -1112,6 +1112,63 @@
       }
     },
     {
+      "name": "wuestenzug",
+      "feld": [3, 12],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
+    },
+    {
+      "name": "wuestenzug",
+      "feld": [3, 13],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
+    },
+    {
+      "name": "wuestenzug",
+      "feld": [3, 15],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
+    },
+    {
+      "name": "wuestenzug",
+      "feld": [3, 16],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
+    },
+    {
+      "name": "wuestenzug",
+      "feld": [3, 17],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
+    },
+    {
+      "name": "wuestenzug",
+      "feld": [3, 18],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
+    },
+    {
+      "name": "fahrplanWueste",
+      "feld": [4, 21],
+      "auf_moebel": true
+    },
+    {
+      "name": "fahrplanWueste",
+      "feld": [3, 21],
+      "auf_moebel": true
+    },
+    {
+      "name": "fahrplanWueste",
+      "feld": [5, 21],
+      "auf_moebel": true
+    },
+    {
       "name": "gebaeckstand",
       "feld": [34, 25]
     },

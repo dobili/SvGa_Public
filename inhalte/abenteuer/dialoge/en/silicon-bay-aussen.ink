@@ -283,6 +283,8 @@ I sell cards too. On paper, not on a screen. #sprecher:rosie #stimmung:laechelt
     The hotel room has been tidied. You carry the tablet in your backpack; its screen stays dark. #sprecher:erzaehler
     -> END
 }
+// Seit man in die Tür hineinläuft, fehlte der Weg ins Bett (N74, 25.12.2026).
+In the evening you take the elevator to the twelfth floor, lie down, and fall asleep at once. #sprecher:erzaehler #szenenbild:hotelzimmerAbend #uhr:nacht
 -> hotel_nacht
 
 === hotel_nacht ===

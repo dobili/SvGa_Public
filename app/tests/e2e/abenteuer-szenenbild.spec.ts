@@ -28,6 +28,9 @@ test("Die Nacht im Hotelzimmer deckt die Karte über mehrere Zeilen", async ({ p
   await starteMitStand(page, HOTEL);
   await page.getByTestId("abenteuer-aktion").click({ timeout: 15000 });
   const zeile = page.locator(".abenteuer-dialog-text");
+  // Erst der Weg ins Bett (Bild vom Abend, seit 25.12.2026), dann die Nacht.
+  await expect(zeile).toContainText("zwölften Stock", { timeout: 15000 });
+  await page.locator(".abenteuer-dialog-weiter").click({ timeout: 8000 });
   await expect(zeile).toContainText("Zehn nach drei", { timeout: 15000 });
   const bild = page.getByTestId("abenteuer-szenenbild");
   await expect(bild).toBeVisible();
@@ -61,6 +64,9 @@ test("Die Nacht im Hotelzimmer deckt die Karte über mehrere Zeilen", async ({ p
   // Neuladen mitten im Gespräch: Die Szene beginnt von vorn, mit ihrem Bild.
   await page.reload();
   await page.goto("/app/#abenteuer");
+  // Erst der Weg ins Bett (Bild vom Abend, seit 25.12.2026), dann die Nacht.
+  await expect(zeile).toContainText("zwölften Stock", { timeout: 40000 });
+  await page.locator(".abenteuer-dialog-weiter").click({ timeout: 8000 });
   await expect(zeile).toContainText("Zehn nach drei", { timeout: 40000 });
   await expect(bild).toHaveAttribute("data-szenenbild", NACHTBILD);
 });

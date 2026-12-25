@@ -295,8 +295,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "ironwood-museum:Ein Turm, zum Schlagen", "ironwood-umkleide:Du hältst die Laterne in das",
         "maple-falls-dachboden:Die Figuren stehen mitten in",
         "port-delacroix-turnhalle:Sechs Züge später steht dein",
-        "port-delacroix-werkstatt:Das größte ist der König. Das",
-        "port-delacroix-werkstatt:„Zeig es noch mal. Das mit",
+        "port-delacroix-werkstatt:Auf der Werkbank steht dein",
         "riverton-pavillon:Er steckt dir die Nadel an,", "silicon-bay-akademie:Eine andere Partie. Ein Opfer",
         "silicon-bay-aussen:Seine Uhr lief. Er hat",
         "summit-city-aussen:Auf dem Gipfelfelsen steht", "summit-city-huette:Ein Turm, der hängt und hängt",
@@ -360,7 +359,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-aussen:Am Samstag früh klingelt eine",
         "maple-falls-clubraum:Dein Handy summt. Mama: „Coach",
         "desert-springs-garage:{not abendMotelGesehen: Draußen ist es",
-        "cedar-creek-aussen:Es ist Oktober geworden. Heute",
         "maple-falls-park:Juno wartet schon, wo die",
         "maple-falls-wohnzimmer:Unten klappert Mama noch mit",
         "capital-arena-halle:Langsam wird die Halle leer.",
@@ -371,7 +369,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-aussen:Juno fragt nach dem Weg zu", "silicon-bay-aussen:Er zieht unter der Theke eine",
     ),
     "letzte zeile": (
-        "port-delacroix-werkstatt:Das Gold verblasst. Henri",
+        "port-delacroix-werkstatt:{not flashbackWerkstattBestanden: Das Gold",
     ),
     "auftritt": (
         "maple-falls-clubraum:Ein schwarzer Wagen hält vor",

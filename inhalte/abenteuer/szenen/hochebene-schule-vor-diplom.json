@@ -559,6 +559,15 @@
       "name": "dingBriefkasten1",
       "feld": [49, 31],
       "auf_moebel": true
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [44, 33]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [44, 32],
+      "auf_moebel": true
     }
   ],
   "figuren": [

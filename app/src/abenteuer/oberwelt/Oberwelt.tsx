@@ -83,14 +83,13 @@ export function Oberwelt() {
   const runden = useAufgabenrunde(k, partie);
   const { rundenergebnis, offeneRunde, gedaechtnis } = runden;
   const dialoge = useDialogende(k, partie, runden);
-  const { dialog, oeffneDialog, vorfuehrung, offenerLaden } = dialoge;
+  const { dialog, oeffneDialog, vorfuehrung, offenerLaden, abspann, reisen, setzeReisen } = dialoge;
   // Rückmeldung nach dem Ergebnis: der Dialog, der die Folge gestartet hat (nachergebnis.ts).
   const rueck = nachErgebnis(k, oeffneDialog);
   const ortDesHelden = welt?.ort.kennung ?? null;
   const rahmen = useRef<HTMLDivElement>(null);
   const kachelanzeige = useRef<HTMLSpanElement>(null);
   const [tagebuch, setzeTagebuch] = useState(false);
-  const [reisen, setzeReisen] = useState(false);
   const ausl = useAusloeser(k, dialoge); // Auslöser, Aktionsknopf, Sprechblase der Statisten
   const { treffer, sprechblase } = ausl;
 

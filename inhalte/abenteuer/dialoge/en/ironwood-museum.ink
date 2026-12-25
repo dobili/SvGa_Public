@@ -230,6 +230,8 @@ The museum is closed. It's only open when I'm there, after all. #sprecher:teague
 {
 - not saeckeBegonnen: -> saecke_beginn
 - not ironwoodSaeckeSiegelBestanden: -> saecke_siegel_angebot
+// Ohne die Briefe ginge die Quest nicht weiter (pfeilneben.cjs, 25.12.2026: abgebrochene Rückmeldung).
+- not saeckeBriefe: -> saecke_offen
 - briefCallowayZugestellt and briefKetteringZugestellt and briefHeinzZugestellt: -> saecke_ende
 - else: -> saecke_unterwegs
 }

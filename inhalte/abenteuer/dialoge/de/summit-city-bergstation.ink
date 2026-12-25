@@ -21,6 +21,9 @@
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
+// Reisefenster der Monatskarte (ansehen-dinge.ink, Reisezeichen); hatMonatskarte setzt die App.
+EXTERNAL zeigeReisen()
+VAR hatMonatskarte = false
 
 VAR tageszeit = "tag"
 VAR rivalin = false
@@ -265,6 +268,10 @@ Draußen am Hang pfeift etwas zurück. #sprecher:erzaehler
 // >>> Runde 6 (mittel-4)
 === fahrplan ===
 Der Fahrplan der Seilbahn: jede halbe Stunde eine Gondel, bei Sturm keine. Darunter ein Zettel: „Schachbretter bitte nicht in der Gondel liegen lassen.“ #sprecher:erzaehler
+{hatMonatskarte:
+    Deine Monatskarte gilt in jeder Stadt, in der du schon warst. #sprecher:erzaehler
+    ~ zeigeReisen()
+}
 -> END
 // <<< Runde 6 (mittel-4)
 

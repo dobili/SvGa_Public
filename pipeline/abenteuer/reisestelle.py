@@ -12,6 +12,11 @@ direkt verweist, und nennt Bus, Zug, Fähre, Kahn, Boot oder Schiff) braucht auf
 Wartehaus, Gangway, Fahrkarte, Abfahrt) oder eine Figur höchstens ``FIGUR_NAH`` Felder entfernt
 (Schiffer, Fährmann). Ausnahmen mit Grund in ``GEPRUEFT`` (Schlüssel „szene:auslöser“).
 
+Zweite Regel, andersherum (Befund des Autors 25.12.2026, Wüstenzug in Port Delacroix: am Fahrplan
+stehen und nichts geschieht): An jedem Reisezeichen einer Karte liegt höchstens ein Feld entfernt ein
+Auslöser, der reist (``reise(``, Übergang mit Fahrzeug) oder das Reisefenster öffnet (``zeigeReisen(``,
+ansehen-dinge.ink). Ausnahmen in ``KEIN_REISEZEICHEN`` (Ausstellungsstücke) nach „szene:möbel“.
+
 Aufruf: ``python -m pipeline.abenteuer.reisestelle`` (Rückgabe 1 bei Befunden).
 Dauertest: pipeline/tests/test_abenteuer_reisestelle.py („0 Befunde“).
 """
@@ -43,6 +48,16 @@ GEPRUEFT: dict[str, str] = {
     "weg-silicon-delacroix-faehre:relingBug": (
         "auf dem Schiff geht man über die Reling an Land (uebergangssicht, Regel fahrzeug)"
     ),
+}
+
+# „szene:möbel“ → Grund: sieht aus wie ein Reisezeichen, ist aber keins.
+_AUSSTELLUNG = "Ausstellungsstück, von hier fährt nichts"
+KEIN_REISEZEICHEN: dict[str, str] = {
+    "desert-springs-antiquariat:iw9VitrineFahrkarten": _AUSSTELLUNG,
+    "desert-springs-antiquariat-leihgabe:iw9VitrineFahrkarten": _AUSSTELLUNG,
+    "ironwood-museum:cc4Fahrplan": _AUSSTELLUNG,
+    "ironwood-museum:iw9VitrineFahrkarten": _AUSSTELLUNG,
+    "pelikaninsel-dorf:n4GangwayHolz": "am Steg fährt die Inselfähre (Übergang faehre in den Hafen)",
 }
 
 
@@ -93,14 +108,79 @@ def hat_zeichen(szene: dict, felder: set, katalog: dict) -> bool:
     )
 
 
-def alle_befunde() -> list[str]:
-    """Je Reisestelle ohne Zeichen eine Zeile „szene:auslöser: Grund“."""
-    katalog = lade_moebel()
-    orte = json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))["orte"]
+def fuehrt_weiter(dialog: str | None) -> bool:
+    """Ob ein Dialog irgendwo auf seinem Weg reist oder das Reisefenster öffnet.
+
+    Beispiel: „ansehen-dinge.haltestelle“ (zeigeReisen) → True, „ansehen-dinge.kasse“ → False.
+    """
+    if not dialog or "." not in dialog:
+        return False
+    datei, start = dialog.split(".", 1)
+    alle = knoten(datei)
+    offen, gesehen = [start], set()
+    while offen:
+        name = offen.pop()
+        if name in gesehen or name not in alle:
+            continue
+        gesehen.add(name)
+        text = re.sub(r"//.*", "", alle[name])
+        if "reise(" in text or "zeigeReisen(" in text:
+            return True
+        offen += re.findall(r"->\s*(\w+)", text)
+    return False
+
+
+def zeichen_ohne_reise(stem: str, szene: dict, reisend: set[str], katalog: dict) -> list[str]:
+    """Reisezeichen einer Szene, neben denen kein Auslöser aus ``reisend`` liegt."""
+    eintraege = [a for a in szene.get("ausloeser", []) if a["name"] in reisend]
+    felder = felder_des_ausloesers(eintraege)
+    offen = {}
+    for name, _, fs in objektfelder(szene, katalog):
+        if not REISEZEICHEN.search(name) or f"{stem}:{name}" in KEIN_REISEZEICHEN:
+            continue
+        nahe = {(x + dx, y + dy) for x, y in fs for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+        if not felder & nahe:
+            offen[f"{stem}:{name}"] = (
+                f"{stem}:{name}: Reisezeichen bei {min(fs)}, aber dort geht es nicht weiter"
+            )
+    return list(offen.values())
+
+
+def lade_szenen() -> dict[str, list[tuple[str, dict]]]:
+    """Alle Szenen nach Karte: Kennung → [(Dateiname ohne Endung, Szene)]."""
     szenen: dict[str, list[tuple[str, dict]]] = {}
     for pfad in sorted(Path(INHALTE / "szenen").glob("*.json")):
         szene = json.loads(pfad.read_text(encoding="utf-8"))
         szenen.setdefault(szene.get("karte", ""), []).append((pfad.stem, szene))
+    return szenen
+
+
+def zeichenbefunde() -> list[str]:
+    """Zweite Regel: Reisezeichen ohne Reise auf allen Karten."""
+    katalog = lade_moebel()
+    orte = json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))["orte"]
+    szenen = lade_szenen()
+    befunde = []
+    for ort in orte:
+        if ort.get("art") == "erinnerung":  # Ambroses Zeit: der Held reist dort nicht
+            continue
+        reisend = [
+            a
+            for a in ort.get("ausloeser", [])
+            if (a.get("art") == "uebergang" and a.get("fahrzeug")) or fuehrt_weiter(a.get("dialog"))
+        ]
+        for k in ort.get("karten", []):
+            namen = {a["name"] for a in reisend if a.get("karte") in (None, k["kennung"])}
+            for stem, szene in szenen.get(k["kennung"], []):
+                befunde += zeichen_ohne_reise(stem, szene, namen, katalog)
+    return befunde
+
+
+def alle_befunde() -> list[str]:
+    """Je Reisestelle ohne Zeichen eine Zeile „szene:auslöser: Grund“."""
+    katalog = lade_moebel()
+    orte = json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))["orte"]
+    szenen = lade_szenen()
     befunde = []
     for ort in orte:
         alle_karten = [k["kennung"] for k in ort.get("karten", [])]
@@ -119,7 +199,7 @@ def alle_befunde() -> list[str]:
 
 def befunde() -> list[str]:
     """Offene Befunde (ohne GEPRUEFT)."""
-    return [b for b in alle_befunde() if b.rsplit(":", 1)[0] not in GEPRUEFT]
+    return [b for b in alle_befunde() if b.rsplit(":", 1)[0] not in GEPRUEFT] + zeichenbefunde()
 
 
 def main() -> int:

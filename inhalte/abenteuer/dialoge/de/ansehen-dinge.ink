@@ -7,6 +7,9 @@
 // Wer fehlt und ab wann die Person wieder da ist, setzt die App (oberwelt/wiederda.ts); leer: unbekannt.
 VAR werFehlt = ""
 VAR wiederUm = ""
+// Gegenstand „Monatskarte“ (App, regeln/dialogvariablen.ts) und das Reisefenster dazu.
+VAR hatMonatskarte = false
+EXTERNAL zeigeReisen()
 
 // Dinge, deren Szene eine Person braucht, die gerade nicht da ist (`braucht` in orte.json, S2 23.12.2026).
 === niemand_da ===
@@ -94,4 +97,43 @@ Ein Tresor. Die Zahlen am Rad sind abgegriffen. Er bleibt zu. #sprecher:erzaehle
 
 === schalter ===
 {~Ein Schalter. Du lässt ihn lieber, wie er ist.|Neben dem Schalter steht, von Hand geschrieben: „Nicht berühren“.} #sprecher:erzaehler
+-> END
+
+// Reisezeichen (Befund des Autors 25.12.2026, Hauptchat): An jeder Haltestelle und jedem Fahrplan geht es
+// weiter. Mit der Monatskarte öffnet zeigeReisen das Reisefenster (Knopf „Reisen“), sonst sagt der Satz,
+// was man braucht und wo es das gibt. hatMonatskarte setzt die App aus den Gegenständen.
+=== haltestelle ===
+{hatMonatskarte:
+    Eine Haltestelle. Deine Monatskarte gilt in jeder Stadt, in der du schon warst. #sprecher:erzaehler
+    ~ zeigeReisen()
+- else:
+    Eine Haltestelle. Mit einer Monatskarte fährst du von hier in jede Stadt, in der du schon warst. Es gibt sie am Zeitungsstand im Bahnhof von Riverton. #sprecher:erzaehler
+}
+-> END
+
+=== abfahrten ===
+{hatMonatskarte:
+    Du liest die Abfahrten. Deine Monatskarte gilt in jeder Stadt, in der du schon warst. #sprecher:erzaehler
+    ~ zeigeReisen()
+- else:
+    Du liest die Abfahrten. Mit einer Monatskarte fährst du von hier in jede Stadt, in der du schon warst. Es gibt sie am Zeitungsstand im Bahnhof von Riverton. #sprecher:erzaehler
+}
+-> END
+
+=== hafenplan ===
+{hatMonatskarte:
+    Du liest den Fahrplan am Hafen. Deine Monatskarte gilt in jeder Stadt, in der du schon warst. #sprecher:erzaehler
+    ~ zeigeReisen()
+- else:
+    Du liest den Fahrplan am Hafen. Mit einer Monatskarte fährst du von hier in jede Stadt, in der du schon warst. Es gibt sie am Zeitungsstand im Bahnhof von Riverton. #sprecher:erzaehler
+}
+-> END
+
+=== reiseschalter ===
+{hatMonatskarte:
+    Der Fahrkartenschalter. Mit deiner Monatskarte brauchst du keine Fahrkarte. #sprecher:erzaehler
+    ~ zeigeReisen()
+- else:
+    An der Scheibe vom Fahrkartenschalter klebt ein Zettel: „Monatskarten für alle Städte gibt es am Zeitungsstand im Bahnhof von Riverton.“ #sprecher:erzaehler
+}
 -> END

@@ -56,9 +56,14 @@ Handwerker decken das Dach. Das Schild lehnt noch an der Wand und wartet. #sprec
 // neben dem Eingang (Auslöser zettelMusikhaus auf portDelacroix.aussen, Umweg in Quest wiederaufbau).
 === zettel_tuer ===
 Am Bauzaun neben dem Eingang klebt ein Zettel in Miss Odiles Handschrift. #sprecher:erzaehler
-// Plausibilität (11.12.2026): Der Zettel kann schon vor Odiles Hinweis auf die Wüste hängen; er nennt nur das Dach.
-// Plausibilität Nebenquests (11.12.2026): Odile hat die Wüste beim Simultan genannt, der Zettel hängt erst danach (simultanGedankt).
-„Komm wieder, wenn du aus der Wüste zurück bist. Dann ist das Dach dicht.“ #sprecher:erzaehler
+// Befund des Autors (25.12.2026, IMG_3078): Der Aushang hängt öffentlich und spricht niemanden persönlich
+// an; die Wüste denkt sich der Held dazu (Odile hat sie beim Simultan genannt, simultanGedankt).
+„Musikhaus geschlossen, das Dach wird gedeckt. Wir öffnen wieder, sobald es dicht ist, in ein paar Wochen. O.“ #sprecher:erzaehler
+{ambroseSprichtWieder and not abschiedGesehen:
+    Bis dahin sind wir aus der Wüste zurück. #sprecher:ambrose #stimmung:laechelt
+- else:
+    Bis dahin bist du aus der Wüste zurück. #sprecher:erzaehler
+}
 Oben auf dem Dach hämmern die Handwerker. #sprecher:erzaehler
 -> END
 

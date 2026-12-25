@@ -253,6 +253,22 @@
     {
       "name": "plakatMeisterschaft",
       "feld": [19, 8]
+    },
+    {
+      "name": "reisezeichen2",
+      "feld": [14, 4]
+    },
+    {
+      "name": "reisezeichen2",
+      "feld": [15, 4]
+    },
+    {
+      "name": "reisezeichen2",
+      "feld": [14, 3]
+    },
+    {
+      "name": "reisezeichen2",
+      "feld": [15, 3]
     }
   ],
   "figuren": [

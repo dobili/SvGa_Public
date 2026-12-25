@@ -5,27 +5,14 @@ stehen in `docs/ANDROID.md`.
 
 ## 1. Drei Auftritte, ein Bau
 
-| Wo                                | Inhalt                    | Preis                                                 |
-| --------------------------------- | ------------------------- | ----------------------------------------------------- |
-| Webseite schach-von-grund-auf.com | App mit Schach-Abenteuer  | kostenlos                                             |
-| Play Store „Schach von Grund auf“ | App ohne Schach-Abenteuer | kostenlos                                             |
-| Play Store „Chessfare“            | nur das Schach-Abenteuer  | kostenpflichtig (Entscheidung des Autors, 22.12.2026) |
+| Wo                                | Inhalt                    |
+| --------------------------------- | ------------------------- |
+| Webseite schach-von-grund-auf.com | App mit Schach-Abenteuer  |
+| Play Store „Schach von Grund auf“ | App ohne Schach-Abenteuer |
+| Play Store „Chessfare“            | nur das Schach-Abenteuer  |
 
-Veröffentlicht wird nur bei Google Play, Apple ist nicht geplant (Entscheidung des Autors,
-22.12.2026). Auf dem iPhone installiert man die App weiter über die Webseite.
-
-**In Store-Texten, Bildern, Neuigkeiten und Antworten auf Bewertungen steht nie, dass es App oder
-Spiel auf der Webseite kostenlos gibt** (Vorgabe des Autors, 22.12.2026). Auch die Store-Fassungen
-selbst geben ihre Store-Seite weiter (`istStoreApp`, `app/src/pwa/fassung.ts`).
-
-**Achtung beim Preis von Chessfare** (Hilfe der Play Console, gelesen am 22.12.2026):
-
-- Eine App, die einmal kostenlos angeboten wurde, lässt sich nicht mehr kostenpflichtig machen. Es
-  bräuchte eine neue App mit neuem Paketnamen. Der Preis muss also vor der ersten Veröffentlichung
-  stehen. Umgekehrt geht es jederzeit.
-- Im geschlossenen Test müssen Tester eine kostenpflichtige App kaufen, nur im internen Test nicht.
-  Für die Testphase empfiehlt sich deshalb ein niedriger Preis, der danach steigt.
-- Zum Verkaufen braucht das Konto ein Zahlungsprofil.
+Auf dem iPhone installiert man die App über die Webseite. Auch die Store-Fassungen selbst geben ihre
+Store-Seite weiter (`istStoreApp`, `app/src/pwa/fassung.ts`).
 
 ## 2. „Schach von Grund auf“ (ohne Spiel)
 
@@ -95,7 +82,7 @@ deutsch und englisch. Erzeugen: `cd app && npm run build && STOREBILDER=ORDNER n
 höchstens ein Fünftel des Bildes, kein „Kostenlos“, „Neu“ oder „Beste“, keine Aufforderung wie
 „Jetzt laden“.
 
-## 3. „Chessfare“ (nur das Spiel, kostenpflichtig)
+## 3. „Chessfare“ (nur das Spiel)
 
 **Kurzbeschreibung de:** Ein Geist, ein altes Schachbrett und eine Partie, die seit 1866 offen ist.
 

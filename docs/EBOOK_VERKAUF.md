@@ -1,8 +1,8 @@
 # E-Book-Verkauf mit persönlichem Wasserzeichen
 
 Stand 19.12.2026. Wunsch des Autors: Das EPUB wird über die eigene Seite verkauft, mit leichtem
-Kopierschutz. Vorerst nur auf der Beta. Für main fehlen noch das Einverständnis des Verlags, der
-Produktlink, der Preis und die Freigabe.
+Kopierschutz. Vorerst nur auf der Beta. Auf main erst nach
+Freigabe des Autors.
 
 ## Ablauf
 

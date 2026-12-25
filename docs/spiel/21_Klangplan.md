@@ -1279,7 +1279,7 @@ Kosten und Empfehlung: `28_Tonquellen.md`.
    werden nur im Paket der App ausgeliefert, ohne eigene Downloadliste.
 2. **Namensnennung bleibt Pflicht**, wo die Lizenz sie verlangt (CC BY, viele Pakete), auf der
    Abspannseite „Musik und Geräusche“ und in der Liste der Herkünfte (D4).
-3. **„Nicht kommerziell“ (NC) bleibt ausgeschlossen**, weil das Spiel verkauft werden darf.
+3. **„Nicht kommerziell“ (NC) bleibt ausgeschlossen.**
 4. **Kein KI-Training:** Dateien, deren Lizenz es verbietet (etwa Sonniss), gehen nicht an Bild-
    oder Musik-KI.
 
@@ -1301,11 +1301,7 @@ Kosten und Empfehlung: `28_Tonquellen.md`.
 | **Udio** (KI)                            | AGB                                                | **nein**: nur privat, Herunterladen nicht erlaubt                                                                                   | –                                                                                                                                                                      | –                   | udio.com/terms-of-service                                                                                             |
 | **Stable Audio** (KI)                    | Stability Community License (Modelle)              | Ausgaben gehören dem Nutzer bis 1 Mio. $ Jahresumsatz; AGB des Webdiensts nicht geprüft                                             | –                                                                                                                                                                      | –                   | stability.ai/license                                                                                                  |
 
-**KI-Musik:** Nach dem Bericht des US Copyright Office (Januar 2025) machen Eingaben allein den
-Nutzer nicht zum Urheber („prompts alone do not provide sufficient human control“). Eine GPL- oder
-CC-Angabe an einer solchen Datei wäre rechtlich leer, die AGB des Anbieters gelten trotzdem, und es
-bleibt das Risiko, dass das Modell fremde Werke nachbildet. Deshalb nicht (Begründung mit dem
-Stand der Anbieter: `28_Tonquellen.md`, Abschnitt 3.2).
+**KI-Musik:** nicht verwendet (`28_Tonquellen.md`, Abschnitt 3.2).
 
 ### D3. Kandidaten für die fünf Schlüsselstücke
 

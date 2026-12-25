@@ -5,7 +5,6 @@ Stand: 07.11.2026 – Ideensammlung für ein Story-Spiel als optionale Erweiteru
 ## Ziel und Rahmen
 
 - Marketing für das Schachbuch: Die App soll sich unter Kindern und Jugendlichen per Mundpropaganda verbreiten.
-- Das Spiel ist kostenlos; eine kostenpflichtige Option soll aber offengehalten werden.
 - Spieler lernen nebenbei Schach, entdecken die übrigen App-Funktionen und bekommen Interesse am Buch.
 - Eltern kaufen meist das Buch – das Spiel sollte für sie sichtbar nach „Schach lernen“ aussehen.
 - Es wird echtes Schach gespielt, keine veränderten Regeln.

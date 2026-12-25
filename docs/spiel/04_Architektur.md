@@ -16,8 +16,6 @@ Das Spiel ist ein Modul, das die App auf Wunsch lädt. Es liegt vollständig in 
 
 Warum so streng: Die Buchbegleitung hat Vorrang und muss ohne das Spiel vollständig laufen. Außerdem will der Autor das fertige Spiel möglicherweise in ein privates Repository verschieben (Entscheidung A10); dann bleiben in der App genau diese fünf Stellen und der dynamische Import, und das Spiel zieht als Ganzes um.
 
-Lizenzhinweis dazu (keine Rechtsberatung): Der Autor hält die Rechte am Code und kann ihn aus dem GPL-Repository in ein privates verschieben. Die App hängt aber an GPL-Bibliotheken (chessops GPL-3.0, Stockfish GPL-3.0, Brettbilder von Lichess AGPL). Ein Spiel, das die Partieansicht der App nutzt, nutzt diese Bibliotheken mit. Verkaufen ist unter der GPL erlaubt, aber Käufer haben Anspruch auf den Quelltext. „Privat und bezahlt“ heißt also „Quelltext nur an Käufer“, nicht „geschlossen“. Das ist mit dem heutigen Schnitt möglich; es ändert nichts an der Architektur.
-
 ```
  App (Kern, GPL, öffentlich)                      Zusatzpaket „Abenteuer“ (Cache abenteuer-<version>)
  ┌──────────────────────────────┐                 ┌─────────────────────────────────────────────┐

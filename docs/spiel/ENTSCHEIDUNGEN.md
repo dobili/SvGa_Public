@@ -252,11 +252,8 @@ die Entscheidungsseite (Claude-Artefakt „Schach-Abenteuer Entscheidungen“) o
   `revanchen`, nicht im Protokoll, ohne Münzen, Nadel, Wertung oder Folgen für Dialoge (sonst
   Münzquelle und verwirrte Dialoge). Keine Revanche gegen Ambrose und Hale 1858.
 
-## 6.12.2026 abends – Vertrieb und Erweiterungen
+## 6.12.2026 abends – Erweiterungen
 
-- **Vertrieb (Wunsch des Autors, 6.12.2026):** Kein Apple App Store („das ist mir zu teuer“).
-  Veröffentlicht wird auf Google Play (Trusted Web Activity) und über die eigene Website; ein
-  weiterer Bezahlweg ist offen. Checkliste 31, A1 und A2, R6 angepasst.
 - **Erweiterungen angenommen:** Tagesrätsel mit Serie, Neues Spiel+, Erfolge (im Spiel, ohne
   Konto und Netz; kein Game Center), Gegnergalerie mit Bilanz und Revanche, Saisonturniere nach
   Gerätedatum. Eine Stimme für Ambrose wurde später zurückgenommen (6.12.2026 spätabends).
@@ -578,11 +575,8 @@ Steckbrief.
   daraus 12 bis 15 Aufgaben auf zwei bis drei Clubmitglieder verteilt, Schwierigkeit aus der
   Wertung, bestanden ab 70 Prozent (`04_Architektur.md`, Abschnitt 5). Die Spielzeit wird im
   Spielstand gezählt, um die Richtwerte nachzumessen.
-- **A10 Ergänzung des Autors:** Der ganze Spielcode darf später in ein privates Repository ziehen,
-  um das Spiel notfalls kostenpflichtig anbieten zu können. Folge: Modulgrenze so streng, dass das
-  Spiel als Ganzes umziehen kann (`04_Architektur.md`, Abschnitt 1). Hinweis dort: Die
-  GPL-Abhängigkeiten der App (chessops, Stockfish, Lichess-Bretter) bleiben; Verkauf ist unter der
-  GPL erlaubt, Käufer haben Anspruch auf den Quelltext. Keine Rechtsberatung.
+- **A10 Ergänzung des Autors:** Der ganze Spielcode darf später in ein privates Repository ziehen. Folge: Modulgrenze so streng, dass das
+  Spiel als Ganzes umziehen kann (`04_Architektur.md`, Abschnitt 1).
 - **A13 Zweigname:** offen gelassen; Arbeit bleibt auf `claude/friendly-shannon-y8bf90`.
 - **C1 Stellungsduelle (Autor: Später, mit Ergänzung):** Ausgangsstellungen nicht nur aus dem
   Buch, sondern auch aus Lichess-Eröffnungen, aus den Meisterpartien des Trainers „Zug erraten“
@@ -609,10 +603,6 @@ Autor vor der Umsetzung des Tauschs (frühestens Schritt 8).
   ersten 5 bis 10 Partien festgelegt, wenn die App nicht genug gewertete Partien hat. Umsetzung:
   E läuft mit der aktuellen Wertung mit, bis 10 gewertete Partien (App plus Story aus der
   Grundstellung) vorliegen, dann eingefroren; Feld `eingangPartien` im Spielstand.
-- **Quelltext bei Verkauf unter der GPL (Frage des Autors):** nicht jedem Käufer schicken; es
-  genügt, den Quelltext am selben Ort wie das Programm anzubieten (GPLv3, Abschnitt 6d: Download
-  von derselben Stelle, ohne Aufpreis), etwa ein Link in den Einstellungen und auf der Website.
-  Keine Rechtsberatung.
 
 **Schritt 4 erledigt (Datenformate):** Schemas `schemas/abenteuer-{gegner,karten,quests,orte,texte}.schema.json`
 (die App erzeugt daraus Typen in `app/src/daten/generiert/abenteuer-*.ts`, wie bei den Buchdaten),
@@ -1806,23 +1796,6 @@ Browserprüfung der Sperren S16 und S17 mit echt gespielten kurzen Partien (Fabl
   2–3 Schleifen und Steigerung je Sieg verändern die Musik.
 - Gleichmäßige Lautheit (A0.6) für alle Musik, geprüft mit `ton/lautheit.py`.
 - Umsetzung: mittel-4 (Stücke je Akt, Akt 1 zuerst), mittel-3 (Wiedergabe in Spuren).
-
-### Vertrieb: kostenlos in der App, Spiel einzeln im Store (Entscheidung des Autors, 26.11.2026)
-
-- Das Schach-Abenteuer bleibt vollständig kostenlos als Zusatzpaket der Schach-App
-  (schach-von-grund-auf.com, Zugang über den QR-Code im Buch). Weitergeben der Seite ist
-  erwünscht: Wer die App lädt, erfährt vom Buch.
-- Später zusätzlich in den Stores, zuerst Google Play als Testphase, danach App Store:
-  - die Schach-App kostenlos, ohne das Spiel;
-  - das Spiel als eigene, kostenpflichtige Fassung, unabhängig von der App.
-- Bau der Spielfassung (Empfehlung des Autors): das Gesamtpaket unverändert einpacken und nur die
-  Oberfläche der Schach-App ausblenden, sodass die App direkt ins Spiel startet. Grund: Nichts aus
-  dem Code herausschneiden, damit keine neuen Fehler entstehen. Erst, wenn alles fertig ist.
-- Vorher zu klären (Einschätzung des Haupt-Chats, keine Rechtsberatung): Lizenz des Winterwalds
-  (Maru, keine Lizenz gefunden: nachfragen oder ersetzen), Geräusche aus Freesound und OpenGameArt
-  Datei für Datei (kein CC BY-NC), PixelLab-Abo mit kommerziellen Rechten, GPL-Pflichten
-  (Quelltext öffentlich, Lizenzseite, eigene Lizenzbedingungen im App Store wegen Stockfish und
-  Fairy-Stockfish). Technik: Android als Capacitor- oder TWA-Paket, iOS mit Capacitor.
 
 ### Antworten zu Mappe 17 (Entscheidung des Autors, 26.11.2026)
 
@@ -3069,6 +3042,7 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
   nach 10 gilt jeder Zug. Der allgemeine Hinweis verspricht kein „verbotenes“ Feld mehr.
 - **Wo:** Nur das Halbfinale rät so. Ambroses Erinnerungen zeigen nach einem Fehlversuch den Partiezug
   und gehen weiter.
+
 ## Befunde aus Akt 2: Sitzende, Kinder, Kanal (25.12.2026)
 
 - **Sitzende:** Die App zeichnete Bodenbilder im Ganzen auf drei Viertel, der Kopf schrumpfte mit. Jetzt

@@ -348,16 +348,16 @@ Es war keine schöne Partie. #sprecher:ambrose #stimmung:nachdenklich
 - Das Laternenlicht fällt durch das Fenster auf das Brett. Man sieht fast durch ihn hindurch. #sprecher:erzaehler #pause
 Nein. #sprecher:ambrose #stimmung:still #pause:3
 Nein. Das ist das Merkwürdige. #sprecher:ambrose #stimmung:still #musik:karte
--> besprechung_ankuendigen ->
 ->->
 
-// Partiebesprechung (25.11.2026): einmal nach dem ersten Clubkampf, nach Sieg (Heimweg, nach „Zu
-// meiner Zeit hätte man so etwas nicht aufgeschrieben.“) oder Niederlage (beim Coach). Danach
-// steht im Tagebuch bei jeder Partie „Besprechen“.
+// Partiebesprechung (25.11.2026): einmal nach dem ersten Clubkampf. Nach einer Niederlage beim Coach;
+// nach dem Sieg seit dem 25.12.2026 nicht mehr mitten in „Bist du enttäuscht?“, sondern wenn {held}
+// das Tagebuch aufschlägt (victor_ambrose) oder die Partie gegen {rivale} verschiebt, also immer vor
+// der nächsten freien Partie. Danach steht im Tagebuch bei jeder Partie „Besprechen“.
 === besprechung_ankuendigen ===
 {besprechungAngekuendigt: ->->}
 ~ besprechungAngekuendigt = true
-Eines noch. {heimwegNadelGesehen:Aufgeschrieben wird sie trotzdem, in deinem Tagebuch.|Auch diese Partie steht in deinem Tagebuch.} #sprecher:ambrose #stimmung:nachdenklich
+{heimwegNadelGesehen:Blättere in deinem Tagebuch einmal zurück, Kind. Deine Partien stehen auch darin.|Eines noch. Auch diese Partie steht in deinem Tagebuch.} #sprecher:ambrose #stimmung:nachdenklich
 Bei den Partien steht jetzt „Besprechen“. Dann gehen wir sie zusammen durch, Zug für Zug, du und ich. #sprecher:ambrose #stimmung:laechelt
 Ich sage dir, wo es gut war und wo nicht. Mehr nicht, fürs Erste. #sprecher:ambrose #stimmung:nachdenklich
 ->->
@@ -645,6 +645,8 @@ Frag mich jetzt nichts. #sprecher:ambrose #stimmung:still
     -> victor_partie
 * [„Nicht jetzt.“]
     Natürlich. #sprecher:victor #stimmung:bitter
+    // Wer hier verschiebt, spielt vielleicht erst andere Partien: Dann kündigt Ambrose es jetzt an.
+    -> besprechung_ankuendigen ->
     -> END
 
 === victor_partie ===
@@ -724,6 +726,7 @@ Kommst du mit? Ich kenn den Weg. #sprecher:juno #stimmung:laechelt
 Juno hat das Clubtagebuch für dich liegen lassen, aufgeschlagen bei deiner Seite. Du schlägst eine neue auf. #sprecher:erzaehler #musik:aus
 In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch #schwenk:held
 ~ schreibeTagebuch("besserWerden")
+-> besprechung_ankuendigen ->
 // Grundsatz des Autors (11.12.2026, hauptweg.py): Der nächste Schritt (Mama, Aufbruch) steht im Text.
 Dein Handy summt. Mama: „Coach Delgado hat angerufen. Komm heim, ich bin im Wohnzimmer.“ #sprecher:erzaehler #klang:handy
 -> END

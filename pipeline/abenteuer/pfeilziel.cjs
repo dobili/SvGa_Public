@@ -131,13 +131,14 @@ function knotenZu(welt, z) {
 /** Löst das Gespräch das Ereignis des Schritts aus? */
 function loestAus(folgen, e) {
   if (e.art === "partie") return folgen.partie === e.begegnung;
-  if (e.art === "aufgaben") return folgen.runde === e.runde;
+  // Simultan und Gedächtnisstellung zählen als Runde (partieformen.json, 25.12.2026).
+  if (e.art === "aufgaben") return folgen.runde === e.runde || folgen.partieform === e.runde;
   // Ein Dialogschritt nach einer Partie oder Runde (Vorrunde, dann „vorrunde_geschafft“): Startet
   // das Gespräch sie, bringt es weiter.
   if (e.art === "dialog") {
     return (
       (folgen.besucht || []).includes(e.knoten) ||
-      Boolean(folgen.partie || folgen.runde)
+      Boolean(folgen.partie || folgen.runde || folgen.partieform || folgen.lebendschach)
     );
   }
   return true;

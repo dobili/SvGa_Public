@@ -1247,10 +1247,6 @@
       "massstab": 0.8
     },
     {
-      "moebel": "sb8Kreidespringer",
-      "feld": [35, 54]
-    },
-    {
       "moebel": "rvLaubbaumDunkel",
       "feld": [48, 50],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
@@ -1757,7 +1753,7 @@
       "eigenschaften": {
         "von": "35,53",
         "bis": "35,53",
-        "tun": "malen ein Brett mit Kreide auf den Weg",
+        "tun": "stehen am Pavillon und reiben sich die kalten Hände",
         "wann": "kinder",
         "blick": "links"
       }

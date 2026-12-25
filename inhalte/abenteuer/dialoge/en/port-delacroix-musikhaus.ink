@@ -56,9 +56,14 @@ Workers are putting on a new roof. The sign still leans against the wall, waitin
 // neben dem Eingang (Auslöser zettelMusikhaus auf portDelacroix.aussen, Umweg in Quest wiederaufbau).
 === zettel_tuer ===
 On the construction fence next to the entrance, a note in Miss Odile's handwriting is taped up. #sprecher:erzaehler
-// Plausibilität (11.12.2026): Der Zettel kann schon vor Odiles Hinweis auf die Wüste hängen; er nennt nur das Dach.
-// Plausibilität Nebenquests (11.12.2026): Odile hat die Wüste beim Simultan genannt, der Zettel hängt erst danach (simultanGedankt).
-“Come back when you're home from the desert. The roof will be done by then.” #sprecher:erzaehler
+// Befund des Autors (25.12.2026, IMG_3078): Der Aushang hängt öffentlich und spricht niemanden persönlich
+// an; die Wüste denkt sich der Held dazu (Odile hat sie beim Simultan genannt, simultanGedankt).
+“Music hall closed while the roof is being done. We'll open again once it's tight, in a few weeks. O.” #sprecher:erzaehler
+{ambroseSprichtWieder and not abschiedGesehen:
+    We'll be back from the desert by then. #sprecher:ambrose #stimmung:laechelt
+- else:
+    You'll be back from the desert by then. #sprecher:erzaehler
+}
 Up on the roof, the workers are hammering. #sprecher:erzaehler
 -> END
 
@@ -90,7 +95,7 @@ You gathered the boards. The first one is yours. #sprecher:odile #stimmung:laech
 {
 - not musikhausOffen:
     // Plausibilität Nebenquests (11.12.2026): Mabel steht draußen auf der Straße (Szene port-delacroix-aussen), nicht in der Ruine.
-    A brass player practices in front of the construction fence, her music stand battered. Inside they are still building; chess comes back once the music house is open again. #sprecher:erzaehler
+    A brass player practices in front of the construction fence, her music stand battered. Inside they are still building; chess comes back once the music hall is open again. #sprecher:erzaehler
     Then we play Chess960. The pieces stand differently every time, like a new piece of music. Come back when we open. #sprecher:blaeser #stimmung:froh #brett:schach960
     -> END
 - not blaeserGetroffen: -> blaeser_regel

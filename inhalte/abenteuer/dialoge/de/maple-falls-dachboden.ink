@@ -403,15 +403,18 @@ Wo waren wir? Richtig, du wolltest mir etwas zeigen. #sprecher:ambrose #stimmung
 // Nach der ersten Aufgabe (runden.json „danach“): gelöst → 2 Punkte und die zweite Aufgabe;
 // sonst erklärt Ambrose das Matt und die Probe ist vorbei.
 === probe_matt_danach ===
+// Ambrose sitzt dem Helden nach jeder Aufgabe und nach der Partie am Brett gegenüber (25.12.2026,
+// vorher stand er hinter ihm). Die Karte baut sich dort neu auf, deshalb steht die Marke jedes Mal.
+// Der Held sitzt links: Sprach er das Brett von rechts an, stand er sonst auf Ambroses Stuhl (N61).
 ~ probeOffen = false
 {mapleFallsAmbroseMattBestanden:
     ~ selbsteinschaetzung = selbsteinschaetzung + 2
-    Der Turm auf die letzte Reihe, und der König kann nicht weg. Seine eigenen Bauern versperren ihm den Weg. #sprecher:ambrose #stimmung:stolz
+    Der Turm auf die letzte Reihe, und der König kann nicht weg. Seine eigenen Bauern versperren ihm den Weg. #sprecher:ambrose #stimmung:stolz #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
     So ein Matt heißt Grundreihenmatt. Noch eine Aufgabe, die ist schwerer. #sprecher:ambrose #stimmung:laechelt
     * [„Zeig her.“]
         -> probe_grundreihe
 - else:
-    Der Turm geht ganz nach hinten, und der König sitzt hinter seinen eigenen Bauern fest. So ein Matt heißt Grundreihenmatt. #sprecher:ambrose #stimmung:laechelt
+    Der Turm geht ganz nach hinten, und der König sitzt hinter seinen eigenen Bauern fest. So ein Matt heißt Grundreihenmatt. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
     Jetzt kennst du es. Das ist schon etwas. #sprecher:ambrose #stimmung:laechelt
     -> probe_schluss
 }
@@ -420,9 +423,9 @@ Wo waren wir? Richtig, du wolltest mir etwas zeigen. #sprecher:ambrose #stimmung
 ~ probeOffen = false
 {mapleFallsAmbroseGrundreiheBestanden:
     ~ selbsteinschaetzung = selbsteinschaetzung + 2
-    Erst opfert der Turm sich, damit der König ihn schlagen muss. Dann kommt die Dame auf die letzte Reihe. Sauber. #sprecher:ambrose #stimmung:ueberrascht
+    Erst opfert der Turm sich, damit der König ihn schlagen muss. Dann kommt die Dame auf die letzte Reihe. Sauber. #sprecher:ambrose #stimmung:ueberrascht #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
 - else:
-    Der Turm schlägt den Turm, der König muss zurückschlagen, und dann kommt die Dame auf die letzte Reihe. Wieder Grundreihenmatt. #sprecher:ambrose #stimmung:laechelt
+    Der Turm schlägt den Turm, der König muss zurückschlagen, und dann kommt die Dame auf die letzte Reihe. Wieder Grundreihenmatt. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
     Die war schwer. Viele Erwachsene sehen sie nicht. #sprecher:ambrose #stimmung:laechelt
 }
 -> probe_schluss
@@ -450,7 +453,7 @@ Wo waren wir? Richtig, du wolltest mir etwas zeigen. #sprecher:ambrose #stimmung
 
 === erste_lektion ===
 // Gekürzt nach dem Spieltest „einstieg“ (R3, 15.11.2026): Das Nicken ist jetzt eine Wahl.
-Stell ihn zurück. Sachte. #sprecher:ambrose #stimmung:still
+Und jetzt stell meinen König zurück. Sachte. #sprecher:ambrose #stimmung:still
 Und sag mir: Spielt man noch? Dort draußen? #sprecher:ambrose #stimmung:still #pause
 * [Nicken]
 - Er schließt die Augen. #sprecher:erzaehler
@@ -523,11 +526,16 @@ Nun? Die Figuren stehen, und ich habe Zeit – zu viel davon. #sprecher:ambrose 
 // Szene 3 nach dem Roman, Kapitel 3, und der Dialogprüfung (VM15 bis VM19).
 ~ ersteLektionBesprochen = true
 {ausgangMapleFallsErsteLektion:
-- "sieg": Du hast gewonnen. Glück ist der Anfang jeder Begabung. #sprecher:ambrose #stimmung:stolz
-Der Rest ist Arbeit. #sprecher:ambrose #stimmung:stolz
-- "remis": Remis. Weder du noch ich. #sprecher:ambrose #stimmung:laechelt
+// Akt 1 als Aushängeschild (25.12.2026): Der erste Sieg war in zwei kühlen Zeilen vorbei. Jetzt sieht
+// der Spieler den König fallen, Ambrose freut sich, und erst danach kommt sein Lehrsatz.
+- "sieg": Auf dem Brett aus Licht neigt sich sein König und legt sich langsam auf die Seite. #sprecher:erzaehler #geist:ambrose #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
+Geschlagen. In meiner ersten Partie seit einer Ewigkeit. #sprecher:ambrose #stimmung:ueberrascht #pause
+Er lacht. Es klingt, als hätte er vergessen, dass er das kann. #sprecher:erzaehler
+Du hast gewonnen, Kind. Genieß das einen Augenblick. #sprecher:ambrose #stimmung:stolz
+Glück ist der Anfang jeder Begabung. Der Rest ist Arbeit. #sprecher:ambrose #stimmung:laechelt
+- "remis": Remis. Weder du noch ich. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
 Für den ersten Abend ist das gar nicht übel. #sprecher:ambrose #stimmung:laechelt
-- else: Verloren. Gut. #sprecher:ambrose #stimmung:laechelt
+- else: Verloren. Gut. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
 Jetzt weißt du, was du lernen willst. #sprecher:ambrose #stimmung:laechelt
 }
 // Nach Länge der Partie (Spieltest „einstieg“, R2): zuegeMapleFallsErsteLektion setzt die Hülle
@@ -535,16 +543,15 @@ Jetzt weißt du, was du lernen willst. #sprecher:ambrose #stimmung:laechelt
 // Eine kurze Partie hatte den Moment „Was hängt?“ (Zug 6) noch nicht, deshalb fragt Ambrose hier.
 ~ temp kurz = zuegeMapleFallsErsteLektion > 0 and zuegeMapleFallsErsteLektion < KURZE_PARTIE
 { kurz:
-    Das ging schnell. Trotzdem dämmert es draußen schon, und durch das Fenster zirpen Grillen. #sprecher:erzaehler #licht:abend #geraeusch:grillen #uhr:abend
+    Das ging schnell. Trotzdem dämmert es draußen schon, und durch das Fenster zirpen Grillen. #sprecher:erzaehler #geraeusch:grillen #uhr:abend
     {ausgangMapleFallsErsteLektion == "sieg":So schnell war ich lange nicht matt. Ich habe vergessen zu fragen: Was hängt?|So schnell kann es gehen. Eine Frage, und es wäre anders gekommen: Was hängt?} #sprecher:ambrose #stimmung:nachdenklich
 - else:
-    Draußen dämmert es. Ihr habt lange gespielt. #sprecher:erzaehler #licht:abend #geraeusch:grillen #uhr:abend
-    Durch das Fenster zirpen Grillen. #sprecher:erzaehler
+    Draußen dämmert es, und durch das Fenster zirpen Grillen. Ihr habt lange gespielt. #sprecher:erzaehler #geraeusch:grillen #uhr:abend
+    // Ohne #licht:abend (25.12.2026): Es überschrieb das Abendlicht der Uhr, und der Raum wurde heller.
     // Befund des Autors 29.11.2026: „zweimal gefragt“ stimmte nicht, gefragt hat Ambrose.
     Du hast hingesehen, bevor du gezogen hast. Die meisten, gegen die ich spielte, haben das ihr Leben lang nicht getan. #sprecher:ambrose #stimmung:laechelt
 }
-Der Fingerzeig bleibt dir. Die Figur zeige ich. #sprecher:ambrose #stimmung:laechelt
-Den Zug findest du selbst. #sprecher:ambrose #stimmung:laechelt
+Der Fingerzeig bleibt dir. Die Figur zeige ich, den Zug findest du selbst. #sprecher:ambrose #stimmung:laechelt
 * {not kurz} [„Was hängt? Das hast du mich gefragt.“]
     Eine alte Gewohnheit. Ich frage es vor jedem Zug. #sprecher:ambrose #stimmung:nachdenklich
 * {kurz} [„Was heißt das: Was hängt?“]
@@ -577,6 +584,8 @@ Von unten aus dem Wohnzimmer ruft Mama: „{held}? Die Pizza ist warm! Und bring
 
 === ambrose_rat ===
 {
+// Akt 1 (25.12.2026): Vor dem ersten Abend kennt niemand das Schachteam; Mama ruft zur Pizza.
+- not clubBeigetreten and not ersterAbendGesehen: Deine Mutter hat gerufen. Geh hinunter, und vergiss das Brett nicht. #sprecher:ambrose #stimmung:laechelt
 - not clubBeigetreten: Die Schule, Kind. Das Schachteam wartet, und ich werde nicht jünger. #sprecher:ambrose #stimmung:laechelt
 - not (reiheSamBestanden and reiheJunoBestanden): Erst die Stellungen, die deine Mitspieler dir vorlegen. Wer das Rätsel scheut, scheut auch den Gegner. #sprecher:ambrose #stimmung:nachdenklich
 - nadelMapleFalls == 0 and siegeMapleFallsSamPartie + remisMapleFallsSamPartie == 0: Erst der Junge am Fenster, dann die Trainerin. So viel Ordnung muss sein. #sprecher:ambrose #stimmung:laechelt

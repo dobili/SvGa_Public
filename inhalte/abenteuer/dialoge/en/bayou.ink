@@ -184,12 +184,12 @@ It's still lovely to have played it once more. #sprecher:ambrose #stimmung:laech
 }
 Pépé puts the match back in the box. #sprecher:erzaehler
 Fine. Then nothing burns today. #sprecher:pepe #stimmung:laechelt
-I'll take the pages to the music house, that's where they belong. You keep that one. #sprecher:pepe #stimmung:laechelt
+I'll take the pages to the music hall, that's where they belong. You keep that one. #sprecher:pepe #stimmung:laechelt
 ~ gibFund("formularCafeDesExiles")
 -> END
 
 === pepe_danach ===
-{~The pages are in the music house now, nice and dry. Henri reads one every evening.|My great-grandfather would've bought you a coffee. All I've got is water, but plenty of it.|Hear the frogs? They play too, just without a board.} #sprecher:pepe #stimmung:laechelt
+{~The pages are in the music hall now, nice and dry. Henri reads one every evening.|My great-grandfather would've bought you a coffee. All I've got is water, but plenty of it.|Hear the frogs? They play too, just without a board.} #sprecher:pepe #stimmung:laechelt
 -> END
 
 === ereignis_hausboot ===

@@ -89,7 +89,7 @@ Along the walls of the houses, at hip height, runs a faded brown mark, from hous
 Further along the quay stands a house with a caved-in roof, tarps over it, the windows boarded up. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): das Schild „MAISON DE MUSIQUE“ hängt im Bild über der Tür (Bildwunsch: Ruine ohne Schild, dann der alte Satz).
 Above the entrance only two bent screws are left. The sign has fallen off; inside, it leans against the wall. #sprecher:erzaehler
-The music house. My father tuned the organ in there. #sprecher:ambrose #stimmung:fern
+The music hall. My father tuned the organ in there. #sprecher:ambrose #stimmung:fern
 I used to sit under the gallery and wait until he was finished. #sprecher:ambrose #stimmung:fern
 * [Wait]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 33): Ambrose ist Geist neben dem Helden und kann nicht gehen; Kamera zurück zu ihm.
@@ -120,6 +120,28 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
     The timetable lists the desert train west, stop at the canyon. First you want to finish something here. #sprecher:erzaehler
 }
 -> END
+
+// Ansehen am Fahrplan (Befund des Autors, 25.12.2026, IMG_3079): Nach dem Abschied fand man den Zug nicht
+// wieder; wie auf den anderen Strecken fährt man vom Fahrplan aus. Fahrt wie im Übergang wuestenzug.
+=== fahrplan_wueste ===
+{nadelPortDelacroix == 0 and not clubkampfPortDelacroixGewertet:
+    The timetable lists the desert train west, stop at the canyon. First you want to finish something here. #sprecher:erzaehler
+    -> END
+}
+{not abschiedPortDelacroixGesehen: -> abschied_mama}
+On the timetable: desert train west, stop at the canyon. The train is already waiting. Beyond the mountains lies Desert Springs. #sprecher:erzaehler
++ [Board the desert train]
+    You get on. #sprecher:erzaehler #fahrzeug:wuestenzugFahrt>abfahrt:held
+    {tageszeit == "morgen":
+        It rattles for hours through flat red country until it stops at the canyon at noon. #sprecher:erzaehler #uhr:tag #szenenbild:zugWueste
+    - else:
+        At this hour only the slow train runs. It stops everywhere and takes all night. #sprecher:erzaehler #uhr:nacht
+        Then it rattles through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
+    }
+    ~ reise("wegDelacroixDesert.canyonpfad", "zurueckDelacroix")
+    -> END
++ [Stay a while]
+    -> END
 
 // Roman Kapitel 41, Anfang: Mama bleibt im Notzelt; der Held fährt allein mit dem Geigenkasten.
 === abschied_mama ===
@@ -239,8 +261,8 @@ At the quay Remy rehearses with the brass band. You listen from a bollard. #spre
 Later Remy keeps playing on his own, the trumpet against the water. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
 {abschiedPortDelacroixGesehen:
     // Mama und das Feldbett im Notzelt gibt es nach der Abreise nicht mehr.
-    In the evening the gym is quiet. Miss Odile counts the boards once more. There are four more of them. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
-    ~ reise("portDelacroix.aussen", "turnhalleTuer")
+    In the evening things quiet down in the gym. Miss Odile counts the boards once more. There are four more of them. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
+    // Ort nach dem Zeitsprung (25.12.2026): Der Abend spielt in der Turnhalle, also bleibt {held} dort.
     -> END
 }
 In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend #szenenbild:aus
@@ -356,14 +378,14 @@ Level. The water's standing still – once more? #sprecher:batiste #stimmung:lae
 === arceneaux ===
 {not amplatz: -> arceneaux_unterwegs}
 {arceneauxGetroffen:
-    {~Beignets, fresh from the fryer! Half price for helpers.|Remy's my grandson. He's hotheaded, but a good boy.|{musikhausOffen:The music house is back. I ordered the cakes for the opening from myself.|The music house is coming back. I've already ordered the cakes for the opening – from myself.}} #sprecher:arceneaux #stimmung:laechelt
+    {~Beignets, fresh from the fryer! Half price for helpers.|Remy's my grandson. He's hotheaded, but a good boy.|{musikhausOffen:The music hall is back. I ordered the cakes for the opening from myself.|The music hall is coming back. I've already ordered the cakes for the opening – from myself.}} #sprecher:arceneaux #stimmung:laechelt
     -> arceneaux_laden
 }
 ~ arceneauxGetroffen = true
 In front of the gym there's a pastry stand, powdered sugar everywhere. An old lady wipes her hands on her apron. #sprecher:erzaehler
 Arceneaux. Whoever helps gets pastry. #sprecher:arceneaux #stimmung:lacht
 Whoever doesn't help gets pastry too, but with a guilty conscience. #sprecher:arceneaux #stimmung:lacht
-I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #stimmung:laechelt
+I've got cards too. The proceeds go to the music hall. #sprecher:arceneaux #stimmung:laechelt
 -> arceneaux_laden
 
 === arceneaux_laden ===
@@ -383,7 +405,7 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
 ~ bayouOffen = musikhausOffen and (hatGummistiefel or nadelSummitCity > 0)
 {
 - not musikhausOffen:
-    An airboat lies under a tarp at the quay. A note says: “Bayou trips and Fog Chess in the morning mist, once the music house is open again.” Below it, a little painted propeller. #sprecher:erzaehler
+    An airboat lies under a tarp at the quay. A note says: “Bayou trips and Fog Chess in the morning mist, once the music hall is open again.” Below it, a little painted propeller. #sprecher:erzaehler
 - not bayouOffen:
     The marsh path is under water. Without rubber boots you won't get any further. #sprecher:erzaehler
 - else:
@@ -397,12 +419,12 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
 === bauzaun ===
 {
 - musikhausOffen:
-    The construction fence is gone. A new sign hangs on the music house, and someone is playing inside. #sprecher:erzaehler #schwenk:44,35
+    The construction fence is gone. A new sign hangs on the music hall, and someone is playing inside. #sprecher:erzaehler #schwenk:44,35
 - angesehenBauzaun:
-    {tageszeit == "nacht":Behind the construction fence it's quiet. The hammering starts again tomorrow.|Behind the construction fence someone is hammering. The music house is coming back.} #sprecher:erzaehler
+    {tageszeit == "nacht":Behind the construction fence it's quiet. The hammering starts again tomorrow.|Behind the construction fence someone is hammering. The music hall is coming back.} #sprecher:erzaehler
 - else:
     ~ angesehenBauzaun = true
-    A construction fence with blue tarp in front of the music house. A sign: “No entry. Music allowed.” #sprecher:erzaehler
+    A construction fence with blue tarp in front of the music hall. A sign: “No entry. Music allowed.” #sprecher:erzaehler
 }
 -> END
 

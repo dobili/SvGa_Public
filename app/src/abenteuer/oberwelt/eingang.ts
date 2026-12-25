@@ -17,6 +17,7 @@ import type { Ortdaten } from "../daten/laden";
 import { erfuellt } from "../regeln/bedingung";
 import { mitVorstellung, vorgestellt, vorstellungsschluessel } from "../regeln/vorstellungen";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { kartenfassung } from "./kartenfassung";
 
 /**
  * Der Dialog („datei.knoten“), der beim Betreten dieser Karte von selbst läuft, oder null.
@@ -33,6 +34,23 @@ export function eingangsdialog(
   const eingang = ort.karten.find((k) => k.kennung === karte)?.eingang;
   if (!eingang) return null;
   return erfuellt(eingang.wenn, variablen) ? eingang.dialog : null;
+}
+
+/**
+ * Baut sich die Karte neu auf, wenn eine Reise auf ihr selbst endet? Ja, wenn das Gespräch ihre
+ * Fassung umgeschaltet hat oder jetzt ihr Eingangsdialog ansteht; er läuft nur beim Aufbau.
+ * Warum (Befund der Prüfung, 25.12.2026): Wer Mama im Wohnzimmer ansprach, kam nach Neujahr auf
+ * dieselbe Karte zurück, und ihr Gespräch über die Fahrt nach Silicon Bay blieb aus.
+ * Eingaben: Ort und Karte des Ziels, die Dialogvariablen und die Fassung, die gerade steht.
+ * Beispiel: mapleFalls.wohnzimmer mit weihnachtenGesehen → true; Steg über die Schleuse → false.
+ */
+export function neuNachReise(
+  ziel: { readonly ort: Ortdaten; readonly karte: Ortdaten["karten"][number] },
+  variablen: Readonly<Record<string, number | string | boolean>>,
+  zustand: string | null,
+): boolean {
+  if (kartenfassung(ziel.karte, variablen).zustand !== zustand) return true;
+  return eingangsdialog(ziel.ort, ziel.karte.kennung, variablen) !== null;
 }
 
 /** Der Dialog einer Ankunft zu Fuß, der nach dem Wechsel laufen soll (einer zur Zeit). */

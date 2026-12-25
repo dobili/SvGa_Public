@@ -9,7 +9,7 @@
  * sprechen an, solange ihre Bedingung gilt, ohne Hauptquest und ohne Pfeil (anspricht unten).
  * Ein Schritt mit `ansprechen: false` (quests.json, mit `ansprechenGrund`) schaltet es ab. Ist das
  * Ziel ein Ding (Brett, Tür), gibt es keinen Eintrag mit Figur auf der Karte, und es geschieht
- * nichts (die Szene findet keine Figur dieses Namens).
+ * nichts (die Szene findet keine Figur dieses Namens); Dinge beginnen nach dingziel.ts.
  * Rolle im Gesamtbild: gelesen von useAnsprechen.ts. Abhängigkeiten: zielsuche.ts,
  * regeln/ansprechen.ts, daten/laden.ts.
  */
@@ -26,7 +26,7 @@ export interface Ansprechziel {
 }
 
 /** Liegt die Zielangabe auf dieser Karte (oder ohne Karte in diesem Ort)? Nur mit Objekt. */
-function hier(angabe: Zielangabe | null, karte: string, ort: string): angabe is Zielangabe {
+export function hier(angabe: Zielangabe | null, karte: string, ort: string): angabe is Zielangabe {
   if (!angabe?.objekt) return false;
   if (angabe.karte) return angabe.karte === karte;
   return !angabe.ort || angabe.ort === ort;
@@ -76,7 +76,7 @@ function anspricht(stand: Abenteuerstand, daten: Spieldaten, ort: string): Anspr
 }
 
 /** Die Zielfiguren der Hauptquests (oder der Lücke zwischen ihnen) auf dieser Karte. */
-function questziele(
+export function questziele(
   stand: Abenteuerstand,
   daten: Spieldaten,
   karte: string,

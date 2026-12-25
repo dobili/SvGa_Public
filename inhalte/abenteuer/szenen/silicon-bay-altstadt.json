@@ -813,7 +813,7 @@
       "feld": [60, 42]
     },
     {
-      "moebel": "sb8Kreidespringer",
+      "moebel": "sbKreidezeichnung",
       "feld": [21, 45]
     },
     {
@@ -1241,6 +1241,10 @@
     {
       "name": "angelladenTuer",
       "feld": [4, 41]
+    },
+    {
+      "name": "kreidebildAltstadt",
+      "feld": [21, 46]
     }
   ],
   "figuren": [

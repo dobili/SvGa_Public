@@ -117,6 +117,10 @@
       "eigenschaften": {
         "durchgang": "links"
       }
+    },
+    {
+      "name": "kreideTafel",
+      "feld": [5, 3]
     }
   ],
   "figuren": [

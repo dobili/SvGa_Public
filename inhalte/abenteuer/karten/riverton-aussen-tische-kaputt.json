@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 327,
+ "nextobjectid": 326,
  "layers": [
   {
    "id": 1,
@@ -12905,7 +12905,7 @@
       {
        "name": "tun",
        "type": "string",
-       "value": "malen ein Brett mit Kreide auf den Weg"
+       "value": "stehen am Pavillon und reiben sich die kalten Hände"
       },
       {
        "name": "wann",
@@ -18647,29 +18647,6 @@
     },
     {
      "id": 271,
-     "name": "sb8Kreidespringer",
-     "type": "moebel",
-     "x": 560,
-     "y": 864,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 272,
      "name": "rvLaubbaumDunkel",
      "type": "moebel",
      "x": 768,
@@ -18697,7 +18674,7 @@
      ]
     },
     {
-     "id": 273,
+     "id": 272,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 768,
@@ -18725,7 +18702,7 @@
      ]
     },
     {
-     "id": 274,
+     "id": 273,
      "name": "rvLaubbaum",
      "type": "moebel",
      "x": 832,
@@ -18753,7 +18730,7 @@
      ]
     },
     {
-     "id": 275,
+     "id": 274,
      "name": "ntKahlCamp1",
      "type": "moebel",
      "x": 832,
@@ -18781,7 +18758,7 @@
      ]
     },
     {
-     "id": 276,
+     "id": 275,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 288,
@@ -18804,7 +18781,7 @@
      ]
     },
     {
-     "id": 277,
+     "id": 276,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 880,
@@ -18827,7 +18804,7 @@
      ]
     },
     {
-     "id": 278,
+     "id": 277,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 1088,
@@ -18850,7 +18827,7 @@
      ]
     },
     {
-     "id": 279,
+     "id": 278,
      "name": "sb5SchildPerfectMove",
      "type": "moebel",
      "x": 608,
@@ -18873,7 +18850,7 @@
      ]
     },
     {
-     "id": 280,
+     "id": 279,
      "name": "gc7Absperrbock",
      "type": "moebel",
      "x": 624,
@@ -18911,7 +18888,7 @@
      ]
     },
     {
-     "id": 281,
+     "id": 280,
      "name": "rv27Bildschirmtisch",
      "type": "moebel",
      "x": 368,
@@ -18934,10 +18911,33 @@
      ]
     },
     {
-     "id": 282,
+     "id": 281,
      "name": "rv9BildschirmtischKaputt",
      "type": "moebel",
      "x": 432,
+     "y": 752,
+     "width": 48,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 792
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 282,
+     "name": "rv27Bildschirmtisch",
+     "type": "moebel",
+     "x": 496,
      "y": 752,
      "width": 48,
      "height": 48,
@@ -18960,29 +18960,6 @@
      "id": 283,
      "name": "rv27Bildschirmtisch",
      "type": "moebel",
-     "x": 496,
-     "y": 752,
-     "width": 48,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 792
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 284,
-     "name": "rv27Bildschirmtisch",
-     "type": "moebel",
      "x": 368,
      "y": 800,
      "width": 48,
@@ -19003,7 +18980,7 @@
      ]
     },
     {
-     "id": 285,
+     "id": 284,
      "name": "rv27Bildschirmtisch",
      "type": "moebel",
      "x": 432,
@@ -19026,7 +19003,7 @@
      ]
     },
     {
-     "id": 286,
+     "id": 285,
      "name": "rv9BildschirmtischKaputt",
      "type": "moebel",
      "x": 496,
@@ -19049,7 +19026,7 @@
      ]
     },
     {
-     "id": 287,
+     "id": 286,
      "name": "cr9BordL12",
      "type": "moebel",
      "x": 800,
@@ -19072,7 +19049,7 @@
      ]
     },
     {
-     "id": 288,
+     "id": 287,
      "name": "cr9BordL3",
      "type": "moebel",
      "x": 880,
@@ -19095,7 +19072,7 @@
      ]
     },
     {
-     "id": 289,
+     "id": 288,
      "name": "cr9BordL6",
      "type": "moebel",
      "x": 880,
@@ -19118,7 +19095,7 @@
      ]
     },
     {
-     "id": 290,
+     "id": 289,
      "name": "sa9Zebrastreifen",
      "type": "moebel",
      "x": 528,
@@ -19141,7 +19118,7 @@
      ]
     },
     {
-     "id": 291,
+     "id": 290,
      "name": "cc27SchuppenRot",
      "type": "moebel",
      "x": 1072,
@@ -19164,7 +19141,7 @@
      ]
     },
     {
-     "id": 292,
+     "id": 291,
      "name": "rv14Pegelhaus",
      "type": "moebel",
      "x": 1088,
@@ -19187,7 +19164,7 @@
      ]
     },
     {
-     "id": 293,
+     "id": 292,
      "name": "rv14Bruecke",
      "type": "moebel",
      "x": 800,
@@ -19210,7 +19187,7 @@
      ]
     },
     {
-     "id": 294,
+     "id": 293,
      "name": "cc5Poller",
      "type": "moebel",
      "x": 816,
@@ -19233,7 +19210,7 @@
      ]
     },
     {
-     "id": 295,
+     "id": 294,
      "name": "cc5Poller",
      "type": "moebel",
      "x": 848,
@@ -19256,7 +19233,7 @@
      ]
     },
     {
-     "id": 296,
+     "id": 295,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 0,
@@ -19279,7 +19256,7 @@
      ]
     },
     {
-     "id": 297,
+     "id": 296,
      "name": "sb8Kaimauer",
      "type": "moebel",
      "x": 1136,
@@ -19302,7 +19279,7 @@
      ]
     },
     {
-     "id": 298,
+     "id": 297,
      "name": "rv14Fahrradschuppen",
      "type": "moebel",
      "x": 240,
@@ -19325,7 +19302,7 @@
      ]
     },
     {
-     "id": 299,
+     "id": 298,
      "name": "ri8Klapphocker",
      "type": "moebel",
      "x": 192,
@@ -19348,7 +19325,7 @@
      ]
     },
     {
-     "id": 300,
+     "id": 299,
      "name": "rvBahnsteigbankRuecken",
      "type": "moebel",
      "x": 327,
@@ -19386,7 +19363,7 @@
      ]
     },
     {
-     "id": 301,
+     "id": 300,
      "name": "rv27Stationsschild",
      "type": "moebel",
      "x": 320,
@@ -19409,7 +19386,7 @@
      ]
     },
     {
-     "id": 302,
+     "id": 301,
      "name": "rvBahnsteigbankRuecken",
      "type": "moebel",
      "x": 791,
@@ -19447,7 +19424,7 @@
      ]
     },
     {
-     "id": 303,
+     "id": 302,
      "name": "rv27Stationsschild",
      "type": "moebel",
      "x": 768,
@@ -19470,7 +19447,7 @@
      ]
     },
     {
-     "id": 304,
+     "id": 303,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 148,
@@ -19493,7 +19470,7 @@
      ]
     },
     {
-     "id": 305,
+     "id": 304,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 204,
@@ -19516,7 +19493,7 @@
      ]
     },
     {
-     "id": 306,
+     "id": 305,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 200,
@@ -19539,7 +19516,7 @@
      ]
     },
     {
-     "id": 307,
+     "id": 306,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 146,
@@ -19562,7 +19539,7 @@
      ]
     },
     {
-     "id": 308,
+     "id": 307,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 176,
@@ -19585,7 +19562,7 @@
      ]
     },
     {
-     "id": 309,
+     "id": 308,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 665,
@@ -19608,7 +19585,7 @@
      ]
     },
     {
-     "id": 310,
+     "id": 309,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 739,
@@ -19631,7 +19608,7 @@
      ]
     },
     {
-     "id": 311,
+     "id": 310,
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 745,
@@ -19654,7 +19631,7 @@
      ]
     },
     {
-     "id": 312,
+     "id": 311,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 707,
@@ -19677,7 +19654,7 @@
      ]
     },
     {
-     "id": 313,
+     "id": 312,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
      "x": 146,
@@ -19700,7 +19677,7 @@
      ]
     },
     {
-     "id": 314,
+     "id": 313,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 184,
@@ -19723,7 +19700,7 @@
      ]
     },
     {
-     "id": 315,
+     "id": 314,
      "name": "mf4Busch",
      "type": "moebel",
      "x": 208,
@@ -19746,7 +19723,7 @@
      ]
     },
     {
-     "id": 316,
+     "id": 315,
      "name": "rv12Lastkahn",
      "type": "moebel",
      "x": 960,
@@ -19774,10 +19751,33 @@
      ]
     },
     {
-     "id": 317,
+     "id": 316,
      "name": "rv12GlasdachTisch",
      "type": "moebel",
      "x": 376,
+     "y": 729,
+     "width": 32,
+     "height": 49,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 768.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 317,
+     "name": "rv12GlasdachTisch",
+     "type": "moebel",
+     "x": 440,
      "y": 729,
      "width": 32,
      "height": 49,
@@ -19800,7 +19800,7 @@
      "id": 318,
      "name": "rv12GlasdachTisch",
      "type": "moebel",
-     "x": 440,
+     "x": 504,
      "y": 729,
      "width": 32,
      "height": 49,
@@ -19823,29 +19823,6 @@
      "id": 319,
      "name": "rv12GlasdachTisch",
      "type": "moebel",
-     "x": 504,
-     "y": 729,
-     "width": 32,
-     "height": 49,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "float",
-       "value": 768.001
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 320,
-     "name": "rv12GlasdachTisch",
-     "type": "moebel",
      "x": 376,
      "y": 777,
      "width": 32,
@@ -19866,7 +19843,7 @@
      ]
     },
     {
-     "id": 321,
+     "id": 320,
      "name": "rv12GlasdachTisch",
      "type": "moebel",
      "x": 440,
@@ -19889,7 +19866,7 @@
      ]
     },
     {
-     "id": 322,
+     "id": 321,
      "name": "rv12GlasdachTisch",
      "type": "moebel",
      "x": 504,
@@ -19912,7 +19889,7 @@
      ]
     },
     {
-     "id": 323,
+     "id": 322,
      "name": "rv12Besen",
      "type": "moebel",
      "x": 198,
@@ -19935,7 +19912,7 @@
      ]
     },
     {
-     "id": 324,
+     "id": 323,
      "name": "rv12Skateboard",
      "type": "moebel",
      "x": 850,
@@ -19970,7 +19947,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 325,
+     "id": 324,
      "name": "hauptstrasse",
      "type": "verkehr",
      "x": -64,
@@ -20013,7 +19990,7 @@
      ]
     },
     {
-     "id": 326,
+     "id": 325,
      "name": "hauptstrasseBusse",
      "type": "verkehr",
      "x": -64,

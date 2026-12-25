@@ -117,7 +117,9 @@ Morning! I'll explain everything tomorrow! #sprecher:juno #stimmung:froh
 // Szene 5 nach dem Roman, Kapitel 5, und der Dialogprüfung (VM27 bis VM29). Stimmung: fremd,
 // dann überrumpelt. Juno redet schnell; das Brett steckt im Rucksack.
 ~ junoGetroffen = true
-{angesprochen:A girl in a yellow jacket, her braid over one shoulder, comes over to you from the bus stop, a notebook held shut with a rubber band under her arm. Her whole face lights up.|At the bus stop stands a girl in a yellow jacket, her braid over one shoulder, with a notebook held shut with a rubber band. Her whole face lights up.} #sprecher:erzaehler
+// Er wendet sich ihr zu (25.12.2026): Nach „Du drehst dich um“ stand der Held das ganze Gespräch mit dem
+// Rücken zu Juno; neben ihr geht er mit #gehe:held>juno nicht mehr, er sieht sie nur an.
+{angesprochen:A girl in a yellow jacket, her braid over one shoulder, comes over to you from the bus stop, a notebook held shut with a rubber band under her arm. Her whole face lights up.|At the bus stop stands a girl in a yellow jacket, her braid over one shoulder, with a notebook held shut with a rubber band. Her whole face lights up.} #sprecher:erzaehler #gehe:held>juno
 You're the kid from the Whitlock house! #sprecher:juno #stimmung:froh #schwenk:juno
 Juno Martínez. Two houses down, the one with the red roof. #sprecher:juno #stimmung:laechelt
 Everyone's talking about you. #sprecher:juno #stimmung:laechelt

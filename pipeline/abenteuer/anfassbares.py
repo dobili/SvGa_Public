@@ -34,6 +34,9 @@ from pipeline.abenteuer.spieltest_daten import (
 STARK = re.compile(
     r"truhe|briefkasten|klavier|jukebox|automat|schalter|glocke|kasse|globus|teleskop|fernglas"
     r"|schachbrett|schachuhr|schachtisch|radio|laptop|tresor|trinkbrunnen|pumpe"
+    # Kreidebilder (Befund des Autors 25.12.2026, Altstadt Silicon Bay): Ein Springer aus Kreide heißt
+    # im Spiel „gehört zur Spur“; einer ohne „Ansehen“ lässt den Spieler vergeblich suchen.
+    r"|kreidespringer|kreidezeichnung"
 )
 # Kulisse: Spind, Kiste, Kühlschrank, Herd stehen meist herum; ein Mensch tippt sie nur manchmal an.
 KULISSE = re.compile(r"spind|kuehlschrank|herd(?!topf)|kiste(?!nstapel)")

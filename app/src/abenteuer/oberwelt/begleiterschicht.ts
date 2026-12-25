@@ -20,7 +20,7 @@ import {
   BEGLEITER_BLENDE_MS,
   begleiterblick,
   begleiterfeld,
-  nebenDemHelden,
+  bleibtAmPlatz,
   type Blick,
   type Kachelfeld,
 } from "../regeln/begleiter";
@@ -29,6 +29,7 @@ import type { Fuehrungszugang } from "./fuehrungsschicht";
 import { tiefeIn } from "./stehtiefe";
 import { lasseGeistErscheinen } from "./geistfigur";
 import { PLATZHALTER_BILD } from "./zuwendung";
+import { SITZT } from "./zuwendungsschicht";
 import { fusskachel } from "./heldkoerper";
 import { punktAuf } from "./standlage";
 
@@ -71,14 +72,17 @@ function entferne(szene: Phaser.Scene): void {
  * Zeigt den Begleiter `name` neben dem Helden. Eingaben: Zugang der Szene, Kurzname der Figur
  * („ambrose“), Blick des Helden. Ausgabe: true, wenn er jetzt zu sehen ist.
  * Beispiel: Im Diner sagt Ambrose etwas → er blendet rechts neben dem Helden ein.
- * Sonderfälle: Steht er schon neben dem Helden, bleibt er, wo er ist. Ist der Held inzwischen
+ * Sonderfälle: Steht er schon neben dem Helden oder sitzt er, bleibt er, wo er ist. Ist der Held inzwischen
  * weitergegangen (`#gehe`), erscheint er neu neben ihm. Ohne freies Feld: nichts (das Porträt im
  * Gespräch bleibt). Ohne eigenen Bogen zeigt er die Platzhalterfigur.
  */
 export function zeigeBegleiter(z: Fuehrungszugang, name: string, blick: Blick): boolean {
   const held = fusskachel(z.held, z.kachel);
   const alt = begleiter.get(z.szene);
-  if (alt?.sprite.active && nebenDemHelden(alt.feld, held)) return true;
+  // Wer sich gesetzt hat (`#stelle … >sitzt`), bleibt sitzen, auch wenn der Held den Platz wechselte
+  // (Dachboden, 25.12.2026: Ambrose sprang in der nächsten Zeile vom Stuhl neben den Helden).
+  const sitzt = alt?.sprite.getData(SITZT) === true;
+  if (alt?.sprite.active && bleibtAmPlatz(alt.feld, held, sitzt)) return true;
   entferne(z.szene);
   const besetzt = besetzteFelder(z);
   // Standkacheln (standlage.ts): Auf einem Steg zählt das Deck zwischen den Geländern als frei, und

@@ -84,10 +84,12 @@ describe("Daten der Auslöser im Vorbeigehen", () => {
       .filter((a) => a.vorbei)
       .map((a) => [`${o.kennung}.${a.name}`, o.kennung, a] as const),
   );
-  it("gibt es (der Steg von Cedar Creek)", () => {
+  it("gibt es (Steg, Werkbank, Bahnsteig von Desert Springs)", () => {
     expect(mitVorbei.map(([kennung]) => kennung)).toEqual([
       "cedarCreek.zwillingeStreit",
       "cedarCreek.steg",
+      "portDelacroix.werkbank",
+      "desertSprings.bahnhof",
     ]);
   });
   it.each(mitVorbei)("%s: Dialog, lesbare Bedingung, Feld auf einer Szene", (_, ort, a) => {

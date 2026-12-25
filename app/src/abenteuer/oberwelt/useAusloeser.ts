@@ -20,6 +20,7 @@ import { herausfordererVariablen } from "../regeln/herausforderer";
 import { ansprechenAmTag, tagDesGeraets } from "../regeln/tagesgegner";
 import { variablenAusBesitz } from "../regeln/dialogvariablen";
 import { buchraetselVariablen } from "../regeln/buchraetsel";
+import { beginntBeimHineingehen } from "../regeln/hineingehen";
 import { meldetBeimBeruehren } from "../regeln/ortsereignis";
 import { stundeJetzt } from "../regeln/spieluhr";
 import { ankunftNachher } from "./eingang";
@@ -104,6 +105,11 @@ export function useAusloeser(
       if (a.ziel && a.fahrzeug) fahreNach(k, a.ziel.karte, a.ziel.ausloeser);
       else if (a.ziel) k.wechsleKarte(a.ziel.karte, a.ziel.ausloeser);
       else k.setzeMeldung(tSpiel("oberwelt.karteFehlt", { karte: a.name }));
+      return;
+    }
+    // Auf den Eingang zugegangen (Hotel Silicon Bay, 25.12.2026): wie der Aktionsknopf.
+    if (t.typ === "ausloeser" && t.durch && beginntBeimHineingehen(a, bedingungen)) {
+      oeffneAusloeser(t.name, false);
       return;
     }
     // Mit Dialog meldet erst das Öffnen (oeffneAusloeser), damit der Tagebucheintrag nach dem

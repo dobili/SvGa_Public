@@ -251,7 +251,7 @@ Sie steckt dir die Nadel an. Selbst, etwas schief. #sprecher:erzaehler #klang:fa
 {
 - serieMapleFallsClubkampf >= 3:
     Du sitzt wieder hier. Das kann ich keinem beibringen, das bringt man mit. #sprecher:coachDelgado #stimmung:laechelt
-- zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+- zuegeMapleFallsClubkampf < 15:
     {serieMapleFallsClubkampf >= 2:Das ging schnell. Zu schnell, für dich und für mich.|Das ging schnell. Macht nichts, beim ersten Mal ist hier fast jeder zu schnell.} #sprecher:coachDelgado #stimmung:laechelt
 - serieMapleFallsClubkampf == 2:
     Wieder nichts. Aber du bist wieder da, das zählt bei mir mehr. #sprecher:coachDelgado #stimmung:laechelt
@@ -265,7 +265,7 @@ Noch einmal? Ich habe Zeit, und Kekse. #sprecher:coachDelgado #stimmung:laechelt
     {
     - serieMapleFallsClubkampf >= 3:
         {hatKarteGefahrenradar:Nimm das Gefahrenradar mit ans Brett. Es zeigt dir, was hängt. Den Zug findest du selbst.|Frag dich vor jedem Zug: Was hängt bei mir? Mehr nicht, eine ganze Partie lang.} #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+    - zuegeMapleFallsClubkampf < 15:
         {serieMapleFallsClubkampf >= 2:Du hast nicht gezählt. Kein einziges Mal.|Meine erste Partie war noch kürzer. Ich erzähle sie nur nicht.} #sprecher:ambrose #stimmung:nachdenklich
         Erst zählen, dann noch einmal. #sprecher:ambrose #stimmung:nachdenklich
     - serieMapleFallsClubkampf == 2:

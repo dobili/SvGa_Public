@@ -31,7 +31,8 @@ VAR ablauf = "szene"
 
 === dunmore ===
 {not amplatz: -> dunmore_unterwegs}
-{hatGluecksbringer and not gluecksbauerErkannt: -> dunmore_gluecksbauer}
+// Beim ersten Besuch stellt ihn erst dunmore_a vor (Prüfrunde 24.12.2026, N30).
+{hatGluecksbringer and not gluecksbauerErkannt and (dunmoreAGesehen or nadelCedarCreek > 0): -> dunmore_gluecksbauer}
 {
 - nadelIronwood > 0: -> dunmore_d
 - nadelRiverton > 0: -> dunmore_c

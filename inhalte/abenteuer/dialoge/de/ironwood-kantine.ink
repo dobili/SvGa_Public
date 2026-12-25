@@ -225,7 +225,7 @@ Um die Nadel, Kumpel? Auf meinem Stahlbrett. #sprecher:bigJoe #stimmung:laechelt
 {
 - serieIronwoodClubkampf >= 3:
     Du gibst nicht nach. Das kenn ich von deiner Mama. Noch eine? #sprecher:bigJoe #stimmung:laechelt
-- zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+- zuegeIronwoodClubkampf < 15:
     Das war keine Schicht, Kumpel, das war eine Kaffeepause. Noch eine? #sprecher:bigJoe #stimmung:laechelt
 - serieIronwoodClubkampf == 2:
     Hält immer noch, Kumpel. Noch eine? #sprecher:bigJoe #stimmung:laechelt
@@ -239,7 +239,7 @@ Um die Nadel, Kumpel? Auf meinem Stahlbrett. #sprecher:bigJoe #stimmung:laechelt
     - serieIronwoodClubkampf >= 3:
         {hatKarteFaktorenwaage:Nimm die Faktorenwaage mit. Sie zeigt dir, was du gibst und was du dafür bekommst.|Frag dich vor jedem Tausch: Was gebe ich, was bekomme ich dafür?} #sprecher:ambrose #stimmung:nachdenklich
         Festhalten kann er. Rechnen musst du. #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+    - zuegeIronwoodClubkampf < 15:
         Stahl gibt nicht in zehn Minuten nach. Lass dir Zeit mit ihm. #sprecher:ambrose #stimmung:nachdenklich
     - serieIronwoodClubkampf == 2:
         Du drückst an einer Stelle, und genau dort steht er. #sprecher:ambrose #stimmung:nachdenklich

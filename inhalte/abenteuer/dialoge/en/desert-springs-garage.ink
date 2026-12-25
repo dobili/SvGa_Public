@@ -223,7 +223,7 @@ The hand of someone who has felt the ground give way. #sprecher:erzaehler
 {
 - serieDesertSpringsClubkampf >= 3:
     You're not stopping. Neither am I. #sprecher:mira #stimmung:laechelt
-- zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 15:
+- zuegeDesertSpringsClubkampf < 15:
     Over already? Again. #sprecher:mira #stimmung:laechelt
 - serieDesertSpringsClubkampf == 2:
     Me again. Another one. #sprecher:mira #stimmung:laechelt
@@ -238,7 +238,7 @@ Now. #sprecher:mira #stimmung:laechelt
     - serieDesertSpringsClubkampf >= 3:
         {hatKarteTaktikspuernase:Take the Tactics Nose along. It shows you every check, every capture and every threat.|Every check, every capture, every threat. Go through them before you look at anything else.} #sprecher:ambrose #stimmung:nachdenklich
         Hers too. Hers above all. #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 15:
+    - zuegeDesertSpringsClubkampf < 15:
         That wasn't a firework, that was a match. First look at what she's sacrificing. #sprecher:ambrose #stimmung:nachdenklich
     - serieDesertSpringsClubkampf == 2:
         She strikes before she calculates. So you calculate. #sprecher:ambrose #stimmung:nachdenklich

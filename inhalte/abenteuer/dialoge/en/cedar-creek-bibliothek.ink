@@ -313,7 +313,7 @@ You've been looking all day like you need to talk to someone. #sprecher:juno #st
 {
 - serieCedarCreekClubkampf >= 3:
     I'm setting up the pieces again. There's no hurry – once more? #sprecher:okafor #stimmung:laechelt
-- zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:
+- zuegeCedarCreekClubkampf < 15:
     Not this time. That was quick. Once more, and slowly this time? #sprecher:okafor #stimmung:laechelt
 - serieCedarCreekClubkampf == 2:
     Not this time either. Some books you have to read twice – once more? #sprecher:okafor #stimmung:laechelt
@@ -328,7 +328,7 @@ You've been looking all day like you need to talk to someone. #sprecher:juno #st
     - serieCedarCreekClubkampf >= 3:
         {hatKarteFingerzeig:Play the Pointer when you're stuck. It shows you the piece that wants to work.|Ask yourself which piece is standing worst. That's the one you move.} #sprecher:ambrose #stimmung:nachdenklich
         Being patient doesn't mean you have to find everything alone. #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:
+    - zuegeCedarCreekClubkampf < 15:
         You don't stop reading a book after the preface either. Stay seated longer than she does. #sprecher:ambrose #stimmung:nachdenklich
     - serieCedarCreekClubkampf == 2:
         She made you wait again, and you ran ahead again. #sprecher:ambrose #stimmung:nachdenklich

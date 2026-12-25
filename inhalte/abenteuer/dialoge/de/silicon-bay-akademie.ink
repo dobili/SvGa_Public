@@ -203,7 +203,7 @@ Mal sehen, was du dagegen hast. #sprecher:lin #stimmung:laechelt
 {
 - serieSiliconBayClubkampf >= 3:
     Du kommst immer wieder. Das kann ich keinem Programm beibringen. #sprecher:lin #stimmung:laechelt
-- zuegeSiliconBayClubkampf > 0 and zuegeSiliconBayClubkampf < 15:
+- zuegeSiliconBayClubkampf < 15:
     Eine kurze Partie. Aus denen habe ich früher am meisten gelernt. #sprecher:lin #stimmung:laechelt
 - serieSiliconBayClubkampf == 2:
     Noch eine für mein Heft. Ich schreibe auch die auf, die ich gewinne. #sprecher:lin #stimmung:laechelt
@@ -215,7 +215,7 @@ Mal sehen, was du dagegen hast. #sprecher:lin #stimmung:laechelt
     {
     - serieSiliconBayClubkampf >= 3:
         {hatKarteZielkompass:Nimm den Zielkompass mit. Wenn das Buch aufhört, sagt er dir, ob du angekommen bist.|Zentrum, Entwicklung, König. Prüf die drei, wenn das Buch aufhört.} #sprecher:ambrose #stimmung:laechelt
-    - zuegeSiliconBayClubkampf > 0 and zuegeSiliconBayClubkampf < 15:
+    - zuegeSiliconBayClubkampf < 15:
         Sie hat nur nachgeschlagen, {held}. Zieh etwas, das nicht auf der Seite steht. #sprecher:ambrose #stimmung:laechelt
     - serieSiliconBayClubkampf == 2:
         Wieder dieselbe ruhige Seite. Mach ein Eselsohr hinein, {held}. #sprecher:ambrose #stimmung:laechelt

@@ -250,7 +250,7 @@ She pins it on you herself, a little crooked. #sprecher:erzaehler #klang:fanfare
 {
 - serieMapleFallsClubkampf >= 3:
     You're sitting here again. I can't teach anybody that, you bring it with you. #sprecher:coachDelgado #stimmung:laechelt
-- zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+- zuegeMapleFallsClubkampf < 15:
     {serieMapleFallsClubkampf >= 2:That was quick. Too quick, for you and for me.|That was quick. Never mind, almost everybody here rushes the first time.} #sprecher:coachDelgado #stimmung:laechelt
 - serieMapleFallsClubkampf == 2:
     Not this time either. But you're back, and that counts for more with me. #sprecher:coachDelgado #stimmung:laechelt
@@ -264,7 +264,7 @@ Again? I've got time, and cookies. #sprecher:coachDelgado #stimmung:laechelt
     {
     - serieMapleFallsClubkampf >= 3:
         {hatKarteGefahrenradar:Take the Danger Radar to the board. It shows you what's hanging. You find the move yourself.|Ask yourself before every move: what's hanging on my side? Nothing else, for one whole game.} #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+    - zuegeMapleFallsClubkampf < 15:
         {serieMapleFallsClubkampf >= 2:You didn't count. Not once.|My first game was even shorter. I just don't talk about it.} #sprecher:ambrose #stimmung:nachdenklich
         Count first, then try again. #sprecher:ambrose #stimmung:nachdenklich
     - serieMapleFallsClubkampf == 2:

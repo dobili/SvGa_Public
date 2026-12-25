@@ -195,7 +195,7 @@ Every time. Fourteen years. #sprecher:slick #stimmung:nachdenklich
 {
 - serieRivertonClubkampf >= 3:
     You don't give up. I like that, even when I win. #sprecher:slick #stimmung:laechelt
-- zuegeRivertonClubkampf > 0 and zuegeRivertonClubkampf < 15:
+- zuegeRivertonClubkampf < 15:
     I usually only win that fast at blitz. #sprecher:slick #stimmung:laechelt
 - serieRivertonClubkampf == 2:
     Me again. I don't write it down, I just tell everybody. #sprecher:slick #stimmung:laechelt
@@ -209,7 +209,7 @@ Once more, while the pavilion's still here? #sprecher:slick #stimmung:laechelt
     {
     - serieRivertonClubkampf >= 3:
         {hatKarteFingerzeig:A card helps against hurry. Play the Pointer, and look at the piece before you move.|A rule helps against hurry. Keep your hand in your lap until you know the move.} #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeRivertonClubkampf > 0 and zuegeRivertonClubkampf < 15:
+    - zuegeRivertonClubkampf < 15:
         That was his rhythm. Next time you set it. #sprecher:ambrose #stimmung:nachdenklich
     - serieRivertonClubkampf == 2:
         Did you hear how much he talks? Someone who talks that much doesn't want you to think. #sprecher:ambrose #stimmung:nachdenklich

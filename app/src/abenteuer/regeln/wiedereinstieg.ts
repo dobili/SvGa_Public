@@ -8,10 +8,11 @@
  * Gute Abenteuer erinnern nach einer Pause in einem Satz an das laufende Ziel, ohne Rückblende.
  * Rolle im Gesamtbild: reine Regel für oberwelt/useWiedereinstieg.ts (zeigt die Meldung) und
  * oberwelt/useWeltladen.ts (stempelt „zuletztGespielt“ beim Sichern der Sitzung).
- * Abhängigkeiten: daten/laden.ts (Questdaten), regeln/quests.ts, regeln/verfolgung.ts.
+ * Abhängigkeiten: daten/laden.ts (Questdaten), regeln/bedingung.ts, quests.ts, verfolgung.ts.
  */
 import type { Questdaten } from "../daten/laden";
 import type { Abenteuerstand, Queststand } from "../schnittstelle/spielstand";
+import { erfuellt } from "./bedingung";
 import { naechsterSchritt } from "./quests";
 import { verfolgteLaufendeQuest } from "./verfolgung";
 
@@ -45,8 +46,26 @@ const VOM_ERZAEHLER: ReadonlySet<string> = new Set([
 ]);
 
 /**
+ * Andere Fassung, solange die Bedingung gilt (Prüfrunde 24.12.2026): Der Satz zur ganzen Quest nannte
+ * einen Ort, an dem man noch nicht war, oder ein Geheimnis, das schon gelüftet ist.
+ */
+const FASSUNGEN: Readonly<Record<string, { readonly wenn: string; readonly fassung: string }>> = {
+  "mapleFalls.dasBrett": { wenn: "ambroseErwachtGesehen", fassung: "wach" },
+  "ironwood.mamasFinale": { wenn: "mamaFotoGesehen", fassung: "erzaehlt" },
+  "siliconBay.akademie": { wenn: "nicht ankunftSiliconBayGesehen", fassung: "unterwegs" },
+  "summitCity.endspiel": { wenn: "nicht ankunftSummitGesehen", fassung: "unterwegs" },
+};
+
+/** Der Textschlüssel des Rückblicks. Beispiel: „siliconBay.akademie“ an der Raststätte → „….unterwegs“. */
+function rueckblicktext(kennung: string, variablen: Abenteuerstand["dialogvariablen"]): string {
+  const andere = FASSUNGEN[kennung];
+  const zusatz = andere && erfuellt(andere.wenn, variablen) ? `.${andere.fassung}` : "";
+  return `wiedereinstieg.quest.${kennung}${zusatz}`;
+}
+
+/**
  * Der Rückblick zur zuletzt angenommenen laufenden Hauptquest (Texte wiedereinstieg.quest.…). Er
- * passt zu jedem ihrer Schritte, deshalb nennt er keine Tage und verrät nichts.
+ * passt zu ihren Schritten (FASSUNGEN), deshalb nennt er keine Tage und verrät nichts.
  * Beispiel: „riverton.parkclub“ läuft → Ambrose über Riverton. Sonderfall: Schweigt Ambrose gerade
  * (nach dem Vorwurf, nach dem Abschied), entfällt sein Rückblick.
  */
@@ -59,9 +78,9 @@ export function rueckblickFuer(
   );
   const kennung = zuletztAngenommen(haupt)?.kennung;
   if (!kennung) return null;
-  const text = `wiedereinstieg.quest.${kennung}`;
-  if (VOM_ERZAEHLER.has(kennung)) return { text, von: "erzaehler" };
   const v = stand.dialogvariablen;
+  const text = rueckblicktext(kennung, v);
+  if (VOM_ERZAEHLER.has(kennung)) return { text, von: "erzaehler" };
   const schweigt = v.tiefpunktGesehen === true && v.ambroseSprichtWieder !== true;
   return schweigt || v.abschiedGesehen === true ? null : { text, von: "ambrose" };
 }

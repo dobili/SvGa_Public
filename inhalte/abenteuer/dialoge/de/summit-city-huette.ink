@@ -258,7 +258,7 @@ Dann sage ich nichts mehr. #sprecher:ambrose #stimmung:lacht
 - serieSummitCityClubkampf >= 3:
     Verloren. Und du sitzt noch da. #sprecher:ward #stimmung:nachdenklich
     Gut. Das ist der Teil, den ich niemandem beibringen kann. #sprecher:ward #stimmung:nachdenklich
-- zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+- zuegeSummitCityClubkampf < 15:
     Verloren, und das Endspiel haben wir kaum gesehen. #sprecher:ward #stimmung:nachdenklich
     Hast du gesehen, wo es gekippt ist? #sprecher:ward #stimmung:nachdenklich
 - serieSummitCityClubkampf == 2:
@@ -276,7 +276,7 @@ Noch einmal, wenn du es weißt. Nicht vorher. #sprecher:ward #stimmung:nachdenkl
     {
     - serieSummitCityClubkampf >= 3:
         {hatKarteEndspielkompass:Nimm den Endspielkompass mit. Auf einem Berg schämt sich niemand für einen Kompass.|König nach vorn, Freibauer zählen, Opposition. Sag dir das vor, wenn die Damen weg sind.} #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+    - zuegeSummitCityClubkampf < 15:
         Sie wollte mit dir ins Endspiel. Beim nächsten Mal kommst du mit. #sprecher:ambrose #stimmung:nachdenklich
     - serieSummitCityClubkampf == 2:
         Zwei Partien, zwei Stellen. Leg sie nebeneinander. #sprecher:ambrose #stimmung:nachdenklich

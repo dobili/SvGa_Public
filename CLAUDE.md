@@ -47,6 +47,11 @@ Grundlagen (Claude Docs, nur lesen):
    7a. **Gemini nur für Bilderzeugung** (Wunsch des Autors, 28.11.2026): Die Gemini-Schnittstelle
    erzeugt ausschließlich Bilder. Analyse, Erkennung und Beurteilung von Bildern (Bauteile,
    Kollision, Prüfungen) und alles andere, was Claude kann, machen Claude und seine Helfer selbst.
+   7b. **Rechtliches und Geschäftliches nur privat** (Wunsch des Autors, 25.12.2026): Fragen und
+   Entscheidungen zu Rechten, Lizenzen, Verträgen, Preisen und Verkauf stehen nur im privaten
+   Repository (`arbeit/rechte/`), nie hier, auch nicht in Commit-Texten, Zweignamen oder Aufgaben des
+   Autors. Öffentlich bleiben nur die Pflichtangaben (Lizenzübersicht, Lizenzseite, Abspann,
+   Datenschutzerklärung). Das geht den Regeln 8 und 9 vor.
 8. **Eine Datei für den Autor:** Alles, was der Autor testen oder entscheiden soll, steht
    vollständig in `docs/AUFGABEN_AUTOR.md` (Teil 1 Tests, Teil 2 Rückfragen), mit allen nötigen
    Informationen im Text, ohne Verweise auf andere Dateien, und nur Offenes (Wunsch des Autors,

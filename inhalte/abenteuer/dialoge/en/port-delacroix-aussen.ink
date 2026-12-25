@@ -248,13 +248,18 @@ It's too late for today. {abschiedPortDelacroixGesehen:Miss Odile finds you a be
 
 === bretter_turnhalle ===
 ~ bretterTurnhalleGesehen = true
-In the gym Miss Odile sorts what you've brought. What doesn't match, she puts together anyway. #sprecher:erzaehler #musik:odile #schwenk:odile
+// Das Bild zeigt die Halle bei Tag; abends und nachts zeigt die Kamera Miss Odile.
+{tageszeit == "abend" or tageszeit == "nacht":
+    In the gym Miss Odile sorts what you've brought. What doesn't match, she puts together anyway. #sprecher:erzaehler #musik:odile #schwenk:odile
+- else:
+    In the gym Miss Odile sorts what you've brought. What doesn't match, she puts together anyway. #sprecher:erzaehler #musik:odile #szenenbild:bretterTurnhalle
+}
 She sings softly while she works, something in French that sounds very old. #sprecher:erzaehler
 At the other end Remy is tuning his trumpet. He looks at the cart. #sprecher:erzaehler #schwenk:remy
 Then he looks away. #sprecher:erzaehler
 * {not abschiedPortDelacroixGesehen} [Go to the tent]
 * {abschiedPortDelacroixGesehen} [Go outside]
-- Remy packs away his trumpet. He and Lou head out, down to the harbor. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
+- Remy packs away his trumpet. He and Lou head out, down to the harbor. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei #szenenbild:aus
 // Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
 {tageszeit == "abend" or tageszeit == "nacht": -> bretter_nacht ->}
 At the quay Remy rehearses with the brass band. You listen from a bollard. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13

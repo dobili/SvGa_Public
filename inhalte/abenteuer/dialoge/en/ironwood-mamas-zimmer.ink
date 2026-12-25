@@ -87,11 +87,11 @@ Below that, three sentences: “What I learned.” #sprecher:erzaehler
 “When I attack, I don't see anything else. Watch out!!” #sprecher:erzaehler
 “Patience isn't waiting. Patience is looking.” #sprecher:erzaehler
 The handwriting grows up. The last page written on: “Final. May 12, 2001.” Below it the heading. #sprecher:erzaehler
-And below that, nothing. After it only empty pages. #sprecher:erzaehler #musik:aus
+And below that, nothing. After it only empty pages. #sprecher:erzaehler #musik:aus #szenenbild:omaRuthHeft
 More than half the notebook. #sprecher:erzaehler #pause:2
 She left it here with me. I think she wanted someone to keep writing. #sprecher:omaRuth #stimmung:nachdenklich
 // Plausibility act 2 (11.12.2026): the notebook was never handed over, yet the journal carries it afterwards.
-She puts it in your hands. #sprecher:erzaehler
+She puts it in your hands. #sprecher:erzaehler #szenenbild:aus
 Take it with you. Maybe you'll keep writing. Or she will. #sprecher:omaRuth #stimmung:laechelt
 Outside, the sky over the steelworks flares orange. The roar arrives a breath later. #sprecher:erzaehler #licht:ironwood #klang:hochofen
 {not ambroseDa(): -> heimfahrt}

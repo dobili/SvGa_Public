@@ -139,7 +139,7 @@ Maybe you'll find what belongs in it. #sprecher:teague #stimmung:nachdenklich
 {not ambroseDa() and not abschiedGesehen: -> vitrine_still}
 In the display case lies a yellowed newspaper, open at a small printed chessboard. #sprecher:erzaehler
 {not ambroseDa(): -> allein}
-I read that one. The night after the match – four to three. #sprecher:ambrose #stimmung:alt
+I read that one. The night after the match – four to three. #sprecher:ambrose #stimmung:alt #szenenbild:vitrineBird
 I never wanted to touch a piece again. On the table lay this newspaper, six weeks old, from London. #sprecher:ambrose #stimmung:bitter
 Young Morphy against a man named Bird. I played it through. #sprecher:ambrose #stimmung:nachdenklich
 Twenty times. Until it grew light. #sprecher:ambrose #stimmung:nachdenklich

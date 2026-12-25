@@ -291,13 +291,13 @@ Under the old sign there's a new note: “Please knock. Really.” #sprecher:erz
 ~ bitteKlopfenBegonnen = true
 You knock. Inside, a chair scrapes, then it's quiet. #sprecher:erzaehler
 A face appears behind the glass: Eli from the park in Riverton, the boy who always sat alone at the glowing table. #sprecher:erzaehler
-He doesn't open the door. He picks up a piece of chalk and writes on the inside of the glass, letter by letter, so you can read it: “Hello.” #sprecher:erzaehler
+He doesn't open the door. He picks up a piece of chalk and writes on the inside of the glass, letter by letter, so you can read it: “Hello.” #sprecher:erzaehler #szenenbild:waerterhausFenster
 Below it is something older, half rubbed away: a whole position in chalk, square by square. #sprecher:erzaehler #brett:haengendebauern
 Eli keeps writing: “Grandpa. Bridge keeper. 30 years. With the skippers.” #sprecher:erzaehler
 Bit by bit you understand. Every barge that passed under the bridge brought a move with it. The skipper called it up, the bridge keeper wrote it on the window and his own reply underneath. #sprecher:erzaehler
 One move per passage, for thirty years. Now hardly any barges come through, and the game has stopped. #sprecher:erzaehler
 Black has two pawns side by side in the center, c5 and d5, with no neighbors: hanging pawns. Strong while they stand. Weak as soon as one of them has to move. #sprecher:erzaehler #brett:haengendebauern
-Eli points at you, then at the white pieces. Then he writes: “You're the barge?” #sprecher:erzaehler
+Eli points at you, then at the white pieces. Then he writes: “You're the barge?” #sprecher:erzaehler #szenenbild:aus
 -> waerterhaus_fenster_wahl
 
 === waerterhaus_fenster ===

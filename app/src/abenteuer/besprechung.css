@@ -89,6 +89,36 @@
   outline: 2px solid var(--gold);
 }
 
+/* Quer auf dem Handy (Fund N68, 25.12.2026, 568 × 320): Die Spalte ist schmal und niedrig. Die Blase
+   behält ihre Höhe, sonst schrumpfte sie auf 3,5em und ihr Satz lief hinter die Knöpfe; das Porträt
+   ist kleiner, und die Blätterknöpfe teilen sich die Breite, statt über den Rand zu ragen. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .abenteuer-besprechung-blase {
+    flex-shrink: 0;
+  }
+
+  .abenteuer-besprechung-blase .abenteuer-dialog-portraet {
+    zoom: 0.6;
+  }
+
+  .abenteuer-huelle-besprechung .abenteuer-huelle-blaettern {
+    gap: calc(var(--raster) / 2);
+  }
+
+  .abenteuer-huelle-besprechung .abenteuer-huelle-blaettern .chip {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0;
+  }
+
+  /* „Halbzug 0 von 7“ in zwei Zeilen, damit die Knöpfe breit genug zum Tippen bleiben. */
+  .abenteuer-huelle-besprechung .abenteuer-huelle-blaettern > [role="status"] {
+    width: min-content;
+    line-height: 1.25;
+    text-align: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .abenteuer-besprechung-blase {
     animation: none;

@@ -16,8 +16,11 @@ import type { Protokolleintrag } from "../schnittstelle/spielstand";
 
 /** So viele Niederlagen in Folge bleiben ohne Nachlass (bis dahin wächst „überheblich“). */
 export const NIEDERLAGEN_OHNE_NACHLASS = 3;
-/** Nachlass in Elo je weiterer Niederlage. */
-export const NACHLASS_JE_NIEDERLAGE = 100;
+/**
+ * Nachlass in Elo je weiterer Niederlage. 200 statt 100 seit 25.12.2026: Ein Leser mit Stärke 500,
+ * den die App mit 800 führt, brauchte gegen Ward im Mittel 8,4 Versuche, nun 7,2 (Messung in R9a).
+ */
+export const NACHLASS_JE_NIEDERLAGE = 200;
 /** Schwächer als die aktuelle Wertung des Lesers minus diesen Abstand wird der Gegner nie. */
 export const NACHLASS_GRENZE = 100;
 
@@ -69,7 +72,7 @@ export function niederlagenserie(
 /**
  * Der Nachlass in Elo (0 oder mehr), der von der Zielstärke abgeht.
  * Eingaben: Niederlagen in Folge, Zielstärke des Gegners, aktuelle Wertung des Lesers.
- * Beispiel: Kade 1450, Leser 800: nach 3 Niederlagen 0, nach 4 100, nach 7 400, nie mehr als 750
+ * Beispiel: Kade 1450, Leser 800: nach 3 Niederlagen 0, nach 4 200, nach 6 600, nie mehr als 750
  * (Gegner 700). Sonderfall: Ist der Gegner schon schwächer als die Grenze, 0.
  */
 export function pflichtnachlass(serie: number, zielElo: number, wertung: number): number {

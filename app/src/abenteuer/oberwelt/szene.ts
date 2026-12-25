@@ -16,6 +16,7 @@ import {
   type Meldezustand,
 } from "./ausloeserebene";
 import { OHNE_RAENDER, type Raender } from "./kamera";
+import { zeigeHintergrund } from "./kartenhintergrund";
 import { Kamerafuehrung } from "./kamerafuehrung";
 import { ZOOM } from "./weltmassstab";
 import { bewegeHeld, tippRichtung } from "./heldlauf";
@@ -149,8 +150,7 @@ export class Oberweltszene extends Phaser.Scene {
       if (this.daten.hintergrund) ebene.setVisible(false);
       feste.push(ebene);
     }
-    const bild = this.daten.hintergrund && mitAdresse("hintergrund", this.daten.hintergrund);
-    if (bild) this.add.image(0, 0, bild).setOrigin(0, 0).setDepth(HINTERGRUND_TIEFE);
+    zeigeHintergrund(this, this.daten, HINTERGRUND_TIEFE);
     const { x, y } = this.daten.start;
     const echt = Boolean(this.daten.heldfigur);
     const held = this.physics.add.sprite(

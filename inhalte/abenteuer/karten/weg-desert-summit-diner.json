@@ -17511,8 +17511,8 @@
      "id": 115,
      "name": "highwayBusse",
      "type": "verkehr",
-     "x": -64,
-     "y": 272,
+     "x": 2448,
+     "y": 240,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -17521,7 +17521,7 @@
       {
        "name": "route",
        "type": "string",
-       "value": "-4,17;153,17"
+       "value": "153,15;-4,15"
       },
       {
        "name": "art",
@@ -17542,11 +17542,6 @@
        "name": "takt",
        "type": "string",
        "value": "40,90"
-      },
-      {
-       "name": "gegen",
-       "type": "string",
-       "value": "2"
       }
      ]
     }

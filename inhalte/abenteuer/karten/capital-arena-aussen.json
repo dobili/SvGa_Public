@@ -18650,8 +18650,8 @@
      "id": 185,
      "name": "arenastrasseBusse",
      "type": "verkehr",
-     "x": -64,
-     "y": 608,
+     "x": 1328,
+     "y": 576,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -18660,7 +18660,7 @@
       {
        "name": "route",
        "type": "string",
-       "value": "-4,38;83,38"
+       "value": "83,36;-4,36"
       },
       {
        "name": "art",
@@ -18681,11 +18681,6 @@
        "name": "takt",
        "type": "string",
        "value": "90,180"
-      },
-      {
-       "name": "gegen",
-       "type": "string",
-       "value": "2"
       }
      ]
     }

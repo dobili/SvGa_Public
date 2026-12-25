@@ -18366,8 +18366,8 @@
      "id": 162,
      "name": "innenstadtBusse",
      "type": "verkehr",
-     "x": -64,
-     "y": 560,
+     "x": 1328,
+     "y": 528,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -18376,7 +18376,7 @@
       {
        "name": "route",
        "type": "string",
-       "value": "-4,35;83,35"
+       "value": "83,33;-4,33"
       },
       {
        "name": "art",
@@ -18397,11 +18397,6 @@
        "name": "takt",
        "type": "string",
        "value": "90,180"
-      },
-      {
-       "name": "gegen",
-       "type": "string",
-       "value": "2"
       }
      ]
     }

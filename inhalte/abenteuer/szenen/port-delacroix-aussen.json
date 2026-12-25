@@ -1171,24 +1171,209 @@
       }
     },
     {
+      "name": "wuestenzug",
+      "feld": [3, 12],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
+    },
+    {
+      "name": "wuestenzug",
+      "feld": [3, 13],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
+    },
+    {
+      "name": "wuestenzug",
+      "feld": [3, 15],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
+    },
+    {
+      "name": "wuestenzug",
+      "feld": [3, 16],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
+    },
+    {
+      "name": "wuestenzug",
+      "feld": [3, 17],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
+    },
+    {
+      "name": "wuestenzug",
+      "feld": [3, 18],
+      "eigenschaften": {
+        "durchgang": "links"
+      }
+    },
+    {
+      "name": "fahrplanWueste",
+      "feld": [4, 21],
+      "auf_moebel": true
+    },
+    {
+      "name": "fahrplanWueste",
+      "feld": [3, 21],
+      "auf_moebel": true
+    },
+    {
+      "name": "fahrplanWueste",
+      "feld": [5, 21],
+      "auf_moebel": true
+    },
+    {
       "name": "gebaeckstand",
       "feld": [34, 25]
     },
     {
       "name": "brettHaus1",
-      "feld": [13, 25]
+      "feld": [12, 25],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus1",
+      "feld": [11, 25],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus1",
+      "feld": [11, 24],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus1",
+      "feld": [12, 24],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
     },
     {
       "name": "brettHaus2",
-      "feld": [44, 25]
+      "feld": [44, 25],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus2",
+      "feld": [43, 25],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus2",
+      "feld": [43, 24],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus2",
+      "feld": [44, 24],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
     },
     {
       "name": "brettHaus3",
       "feld": [27, 53]
     },
     {
+      "name": "brettHaus3",
+      "feld": [26, 50],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus3",
+      "feld": [27, 50],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus3",
+      "feld": [26, 52],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus3",
+      "feld": [27, 52],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus3",
+      "feld": [26, 51],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus3",
+      "feld": [27, 51],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
       "name": "brettHaus4",
-      "feld": [37, 53]
+      "feld": [36, 53],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus4",
+      "feld": [35, 51],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus4",
+      "feld": [36, 51],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus4",
+      "feld": [35, 53],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus4",
+      "feld": [35, 52],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "brettHaus4",
+      "feld": [36, 52],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
     },
     {
       "name": "bauzaun",

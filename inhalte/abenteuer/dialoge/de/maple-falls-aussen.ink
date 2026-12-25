@@ -117,7 +117,9 @@ Morgen! Ich erklär dir morgen alles! #sprecher:juno #stimmung:froh
 // Szene 5 nach dem Roman, Kapitel 5, und der Dialogprüfung (VM27 bis VM29). Stimmung: fremd,
 // dann überrumpelt. Juno redet schnell; das Brett steckt im Rucksack.
 ~ junoGetroffen = true
-{angesprochen:Ein Mädchen in gelber Jacke, den Zopf über der Schulter, kommt von der Bushaltestelle auf dich zu, unter dem Arm ein Heft, das ein Gummiband zusammenhält. Ihr ganzes Gesicht geht auf.|An der Bushaltestelle steht ein Mädchen in gelber Jacke, den Zopf über der Schulter, mit einem Heft, das ein Gummiband zusammenhält. Ihr ganzes Gesicht geht auf.} #sprecher:erzaehler
+// Er wendet sich ihr zu (25.12.2026): Nach „Du drehst dich um“ stand der Held das ganze Gespräch mit dem
+// Rücken zu Juno; neben ihr geht er mit #gehe:held>juno nicht mehr, er sieht sie nur an.
+{angesprochen:Ein Mädchen in gelber Jacke, den Zopf über der Schulter, kommt von der Bushaltestelle auf dich zu, unter dem Arm ein Heft, das ein Gummiband zusammenhält. Ihr ganzes Gesicht geht auf.|An der Bushaltestelle steht ein Mädchen in gelber Jacke, den Zopf über der Schulter, mit einem Heft, das ein Gummiband zusammenhält. Ihr ganzes Gesicht geht auf.} #sprecher:erzaehler #gehe:held>juno
 Du bist das Kind aus dem Whitlock-Haus! #sprecher:juno #stimmung:froh #schwenk:juno
 Juno Martínez. Zwei Häuser weiter, das mit dem roten Dach. #sprecher:juno #stimmung:laechelt
 Alle reden über euch. #sprecher:juno #stimmung:laechelt

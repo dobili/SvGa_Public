@@ -41,11 +41,9 @@ describe("ansprechziele", () => {
     expect(ansprechziele(s, daten, "mapleFalls.aussen", "mapleFalls")).toEqual([]);
   });
 
-  it("ein Ding als Ziel (das Brett) wird übergeben; die Szene findet keine Figur dazu", () => {
+  it("das Brett auf dem Dachboden wartet auf „Ansehen“ (ansprechen: false, Einführung)", () => {
     const s = stand([quest("mapleFalls.dasBrett")]);
-    expect(ansprechziele(s, daten, "mapleFalls.dachboden", "mapleFalls")).toEqual([
-      { figur: "brett", schluessel: "mapleFalls.dasBrett#0:brett" },
-    ]);
+    expect(ansprechziele(s, daten, "mapleFalls.dachboden", "mapleFalls")).toEqual([]);
   });
 
   it("zwischen den Quests: Juno an der Bushaltestelle", () => {

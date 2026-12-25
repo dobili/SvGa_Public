@@ -12,7 +12,8 @@
  * Vorbeilauf (28.11.2026, vorbeilauf.ts): Im selben Takt beginnt das Gespräch einer Figur, die
  * unsichtbar wartet, bis der Held vorbeikommt (Tessa, die Joggerin), mit denselben Sperren; ebenso
  * ein Auslöser mit `vorbei` (30.11.2026, regeln/ortsvorbei.ts: der Steg von Cedar Creek am Abend).
- * Abhängigkeiten: kern.ts, eingang.ts, ansprechziel.ts, ansprechschicht.ts, vorbeilauf.ts,
+ * Dinge als Ziel (25.12.2026, dingziel.ts): Das Ding des Schritts beginnt einmal von selbst.
+ * Abhängigkeiten: kern.ts, eingang.ts, ansprechziel.ts, dingziel.ts, ansprechschicht.ts, vorbeilauf.ts,
  * regeln/ansprechen.ts.
  */
 import { useEffect, useRef } from "react";
@@ -24,6 +25,7 @@ import {
 } from "../regeln/ansprechen";
 import { figurVorDemHelden, kommZumHelden } from "./ansprechschicht";
 import { ansprechziele } from "./ansprechziel";
+import { dingBeimHelden, dingziele } from "./dingziel";
 import { eingangsdialog } from "./eingang";
 import { szeneAus, type Oberweltkern } from "./kern";
 import type { Ausloeser } from "./useAusloeser";
@@ -95,6 +97,17 @@ export function useAnsprechen(
         loeseOrtsvorbeiAus(stand, ortslage, ortsvorbei, (n) => oeffne.current(n, true))
       )
         return;
+      // Ein Ding, an dem der Schritt weitergeht (dingziel.ts): einmal von selbst, wie „Ansehen“.
+      const dinge = ohneSperre ? dingziele(stand, welt.daten, karte, welt.ort.kennung) : [];
+      const fuehrung = dinge.length > 0 ? szene.fuehrungszugang() : null;
+      const ding = fuehrung
+        ? dingBeimHelden(dinge, fuehrung.ausloeser, { x, y }, fuehrung.frei)
+        : null;
+      if (ding) {
+        k.schreibe(nachAnsprechen(stand, ding.schluessel));
+        oeffne.current(ding.figur, false);
+        return;
+      }
       const ziele = ansprechziele(stand, welt.daten, karte, welt.ort.kennung).filter(
         (z) => !schonAngesprochen(stand, z.schluessel),
       );

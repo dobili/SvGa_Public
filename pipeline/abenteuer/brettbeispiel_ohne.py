@@ -40,6 +40,7 @@ OHNE: dict[tuple[str, str], str] = {
     # Probe stand; nach einem Fehlversuch zeigte die Runde die Lösung schon mit Pfeilen.
     ("maple-falls-dachboden.ink", "probe_matt_danach"): "Rückblick auf die Aufgabe der Probe am Brett",
     ("maple-falls-dachboden.ink", "probe_grundreihe_danach"): "Rückblick auf die Aufgabe der Probe am Brett",
+    ("maple-falls-dachboden.ink", "probe_schwer_danach"): "Rückblick auf die Aufgabe der Probe am Brett",
     ("desert-springs-garage.ink", "clubkampf_sturm"): PARTIE,
     ("desert-springs-garage.ink", "mira_erinnerung"): "Erinnerung mit eigenem Bild (#bild:stellung18)",
     ("desert-springs-garage.ink", "mira_nach_erinnerung"): PARTIE,

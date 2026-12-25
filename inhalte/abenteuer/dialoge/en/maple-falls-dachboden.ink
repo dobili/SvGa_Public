@@ -49,6 +49,12 @@ VAR probeOffen = false
 VAR mapleFallsAmbroseMattVersucht = false
 VAR mapleFallsAmbroseMattBestanden = false
 VAR mapleFallsAmbroseGrundreiheBestanden = false
+// Dritte Aufgabe für Spieler mit Wertung (probe_schwer, Startwertung starker Spieler, 25.12.2026).
+VAR mapleFallsAmbroseGrundreiheVersucht = false
+VAR mapleFallsAmbroseSchwerBestanden = false
+VAR probeMitWertung = false
+// Antwort auf die Frage nach der Wertung (9 bis 13 für schaetzeStaerke); -1: keine, dann zählen die Punkte.
+VAR probeWertung = -1
 VAR brettBeruehrt = false
 // Ergänzt mit dem Auftrag mittel-1 (Dialoge Maple Falls): ausgangMapleFallsErsteLektion,
 // reiheSamBestanden, reiheJunoBestanden und nadelMapleFalls setzt die Hülle nach Partie,
@@ -182,6 +188,8 @@ You're holding the king like a soup spoon. #sprecher:ambrose #stimmung:laechelt
 // Wer immer die erste Antwort nimmt und die Probe verfehlt (Simulation „eilig“), bleibt bei 600.
 === ambrose_fragt ===
 ~ selbsteinschaetzung = 0
+~ probeMitWertung = false
+~ probeWertung = -1
 ~ regelnKenntnis = 2
 Before we play, I want to know whom I am dealing with. #sprecher:ambrose #stimmung:streng
 Do you know the rules? Do you know how the pieces move? #sprecher:ambrose #stimmung:streng
@@ -223,9 +231,11 @@ Do you know what castling is? #sprecher:ambrose #stimmung:streng
     ~ selbsteinschaetzung = selbsteinschaetzung + 1
     Against a calculating machine? In my day, a man sat hidden inside such a machine. #sprecher:ambrose #stimmung:nachdenklich
 * [“Online against people, with a rating.”]
+    ~ probeMitWertung = true
     ~ selbsteinschaetzung = selbsteinschaetzung + 2
     Against strangers you never see, and someone counts the points. I won't ask further. Not yet. #sprecher:ambrose #stimmung:nachdenklich
 * [“At a club, with a rating or tournaments.”]
+    ~ probeMitWertung = true
     ~ selbsteinschaetzung = selbsteinschaetzung + 3
     Tournaments. Then you have already lost in front of an audience. Good. That teaches more than any win. #sprecher:ambrose #stimmung:laechelt
 - And finally. You don't say this answer, you show it. #sprecher:ambrose #stimmung:nachdenklich
@@ -397,20 +407,27 @@ White again. This time you need two moves to mate. #sprecher:ambrose #stimmung:l
 The board of light still lies next to the old one. The pieces are waiting. #sprecher:erzaehler
 Where were we? Right, you wanted to show me something. #sprecher:ambrose #stimmung:laechelt
 * [Take a look]
-- {mapleFallsAmbroseMattVersucht: -> probe_grundreihe|-> probe_matt}
+- {
+- probeMitWertung and mapleFallsAmbroseGrundreiheVersucht: -> probe_schwer
+- mapleFallsAmbroseMattVersucht: -> probe_grundreihe
+- else: -> probe_matt
+}
 
 // Nach der ersten Aufgabe (runden.json „danach“): gelöst → 2 Punkte und die zweite Aufgabe;
 // sonst erklärt Ambrose das Matt und die Probe ist vorbei.
 === probe_matt_danach ===
+// Ambrose sitzt dem Helden nach jeder Aufgabe und nach der Partie am Brett gegenüber (25.12.2026,
+// vorher stand er hinter ihm). Die Karte baut sich dort neu auf, deshalb steht die Marke jedes Mal.
+// Der Held sitzt links: Sprach er das Brett von rechts an, stand er sonst auf Ambroses Stuhl (N61).
 ~ probeOffen = false
 {mapleFallsAmbroseMattBestanden:
     ~ selbsteinschaetzung = selbsteinschaetzung + 2
-    The rook to the last rank, and the king cannot get away. His own pawns block his path. #sprecher:ambrose #stimmung:stolz
+    The rook to the last rank, and the king cannot get away. His own pawns block his path. #sprecher:ambrose #stimmung:stolz #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
     That kind of mate is called a back-rank mate. One more puzzle, a harder one. #sprecher:ambrose #stimmung:laechelt
     * [“Show me.”]
         -> probe_grundreihe
 - else:
-    The rook goes all the way to the last rank, and the king is stuck behind his own pawns. That kind of mate is called a back-rank mate. #sprecher:ambrose #stimmung:laechelt
+    The rook goes all the way to the last rank, and the king is stuck behind his own pawns. That kind of mate is called a back-rank mate. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
     Now you know it. That is something already. #sprecher:ambrose #stimmung:laechelt
     -> probe_schluss
 }
@@ -419,19 +436,69 @@ Where were we? Right, you wanted to show me something. #sprecher:ambrose #stimmu
 ~ probeOffen = false
 {mapleFallsAmbroseGrundreiheBestanden:
     ~ selbsteinschaetzung = selbsteinschaetzung + 2
-    First the rook sacrifices itself so the king has to take it. Then the queen comes to the last rank. Clean. #sprecher:ambrose #stimmung:ueberrascht
+    First the rook sacrifices itself so the king has to take it. Then the queen comes to the last rank. Clean. #sprecher:ambrose #stimmung:ueberrascht #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
 - else:
-    The rook takes the rook, the king has to take back, and then the queen comes to the last rank. A back-rank mate again. #sprecher:ambrose #stimmung:laechelt
+    The rook takes the rook, the king has to take back, and then the queen comes to the last rank. A back-rank mate again. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
     That one was hard. Many grown-ups don't see it. #sprecher:ambrose #stimmung:laechelt
 }
+{probeMitWertung and mapleFallsAmbroseMattBestanden and mapleFallsAmbroseGrundreiheBestanden: -> probe_schwer_angebot}
 -> probe_schluss
+
+// Wer mit Wertung spielt und beide Aufgaben löst, bekommt eine dritte, schwere und die Frage nach der
+// Wertung (Startwertung starker Spieler, 25.12.2026). Einsteiger und Kinder merken davon nichts.
+=== probe_schwer_angebot ===
+Two out of two. Now I will ask further after all. I have one more, and it is truly hard. #sprecher:ambrose #stimmung:nachdenklich
+* [“Show me.”]
+    -> probe_schwer
+
+=== probe_schwer ===
+~ probeOffen = true
+It's White's move, and White mates in three. Take your time. #sprecher:ambrose #stimmung:laechelt
+~ beginneAufgaben("mapleFalls.ambroseSchwer")
+-> END
+
+// Lösung: 1. Dxf8+ Kxf8 2. Sd7+ Kg8 3. Te8#.
+=== probe_schwer_danach ===
+~ probeOffen = false
+{mapleFallsAmbroseSchwerBestanden:
+    The queen gives herself up on f8, and the king has to take her. The knight gives check on d7, and the rook mates on e8. The back rank again. #sprecher:ambrose #stimmung:ueberrascht #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
+    As a young man, I needed a whole evening for that one. #sprecher:ambrose #stimmung:laechelt
+- else:
+    The queen sacrifices herself on f8, and the king has to take her. The knight gives check on d7, and the rook mates on e8. The back rank again. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
+    Don't let it bother you. Club players take a long time over that one, too. #sprecher:ambrose #stimmung:laechelt
+}
+So someone counts your points. Roughly how high is your rating? #sprecher:ambrose #stimmung:nachdenklich
+* [“Under 1400.”]
+    ~ probeWertung = 9
+    An honest number. I can work with that. #sprecher:ambrose #stimmung:laechelt
+* [“1400 to 1700.”]
+    ~ probeWertung = 10
+    Then you have seen many boards already. #sprecher:ambrose #stimmung:laechelt
+* [“1700 to 2000.”]
+    ~ probeWertung = 11
+    {mapleFallsAmbroseSchwerBestanden:
+        ~ probeWertung = 12
+    }
+    Then I had better dress warmly. And I am cold already. #sprecher:ambrose #stimmung:laechelt
+* [“Over 2000.”]
+    ~ probeWertung = 11
+    {mapleFallsAmbroseSchwerBestanden:
+        ~ probeWertung = 13
+    }
+    Then set up the pieces well. I want to see what you do with them. #sprecher:ambrose #stimmung:laechelt
+* [“I don't know.”]
+    Good. Numbers never interested me either. The board will tell us. #sprecher:ambrose #stimmung:laechelt
+- -> probe_schluss
 
 // Die Summe setzt die Startstärke (schaetzeStaerke vor beginnePartie); höchstens 4 Punkte ohne
 // gelöste Aufgabe, ab 6 hat {held} mindestens eine Aufgabe gelöst.
 === probe_schluss ===
 // Regel-Neulinge (regelnKenntnis 0 oder 1): Startstärke 400 oder 500 statt der Punkte (S4).
-{regelnKenntnis < 2:
+{
+- regelnKenntnis < 2:
     ~ schaetzeEinsteiger(regelnKenntnis)
+- probeWertung >= 0:
+    ~ schaetzeStaerke(probeWertung)
 - else:
     ~ schaetzeStaerke(selbsteinschaetzung)
 }
@@ -449,7 +516,7 @@ Where were we? Right, you wanted to show me something. #sprecher:ambrose #stimmu
 
 === erste_lektion ===
 // Gekürzt nach dem Spieltest „einstieg“ (R3, 15.11.2026): Das Nicken ist jetzt eine Wahl.
-Put him back. Gently. #sprecher:ambrose #stimmung:still
+And now put my king back. Gently. #sprecher:ambrose #stimmung:still
 And tell me: do people still play? Out there? #sprecher:ambrose #stimmung:still #pause
 * [Nod]
 - He closes his eyes. #sprecher:erzaehler
@@ -522,11 +589,16 @@ Well? The pieces are set up, and I have time – too much of it. #sprecher:ambro
 // Szene 3 nach dem Roman, Kapitel 3, und der Dialogprüfung (VM15 bis VM19).
 ~ ersteLektionBesprochen = true
 {ausgangMapleFallsErsteLektion:
-- "sieg": You won. Luck is the beginning of every talent. #sprecher:ambrose #stimmung:stolz
-The rest is work. #sprecher:ambrose #stimmung:stolz
-- "remis": A draw. Neither you nor I. #sprecher:ambrose #stimmung:laechelt
+// Akt 1 als Aushängeschild (25.12.2026): Der erste Sieg war in zwei kühlen Zeilen vorbei. Jetzt sieht
+// der Spieler den König fallen, Ambrose freut sich, und erst danach kommt sein Lehrsatz.
+- "sieg": On the board of light, his king tilts and slowly lies down on its side. #sprecher:erzaehler #geist:ambrose #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
+Beaten. In my first game in an eternity. #sprecher:ambrose #stimmung:ueberrascht #pause
+He laughs. It sounds as if he had forgotten that he could. #sprecher:erzaehler
+You won, child. Enjoy that for a moment. #sprecher:ambrose #stimmung:stolz
+Luck is the beginning of every talent. The rest is work. #sprecher:ambrose #stimmung:laechelt
+- "remis": A draw. Neither you nor I. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
 For a first evening, that's not bad at all. #sprecher:ambrose #stimmung:laechelt
-- else: Lost. Good. #sprecher:ambrose #stimmung:laechelt
+- else: Lost. Good. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
 Now you know what you want to learn. #sprecher:ambrose #stimmung:laechelt
 }
 // Nach Länge der Partie (Spieltest „einstieg“, R2): zuegeMapleFallsErsteLektion setzt die Hülle
@@ -534,16 +606,15 @@ Now you know what you want to learn. #sprecher:ambrose #stimmung:laechelt
 // Eine kurze Partie hatte den Moment „Was hängt?“ (Zug 6) noch nicht, deshalb fragt Ambrose hier.
 ~ temp kurz = zuegeMapleFallsErsteLektion > 0 and zuegeMapleFallsErsteLektion < KURZE_PARTIE
 { kurz:
-    That was quick. Even so, it's already getting dark outside, and crickets chirp through the window. #sprecher:erzaehler #licht:abend #geraeusch:grillen #uhr:abend
+    That was quick. Even so, it's already getting dark outside, and crickets chirp through the window. #sprecher:erzaehler #geraeusch:grillen #uhr:abend
     {ausgangMapleFallsErsteLektion == "sieg":I haven't been mated that fast in a long time. I forgot to ask: What's hanging?|That's how fast it can go. One question, and it would have gone differently: What's hanging?} #sprecher:ambrose #stimmung:nachdenklich
 - else:
-    It's getting dark outside. You've played a long time. #sprecher:erzaehler #licht:abend #geraeusch:grillen #uhr:abend
-    Crickets chirp through the window. #sprecher:erzaehler
+    It's getting dark outside, and crickets chirp through the window. You've played a long time. #sprecher:erzaehler #geraeusch:grillen #uhr:abend
+    // Ohne #licht:abend (25.12.2026): Es überschrieb das Abendlicht der Uhr, und der Raum wurde heller.
     // Befund des Autors 29.11.2026: „zweimal gefragt“ stimmte nicht, gefragt hat Ambrose.
     You looked before you moved. Most of the people I played never did that in their whole lives. #sprecher:ambrose #stimmung:laechelt
 }
-The Pointer is yours to keep. I show you the piece. #sprecher:ambrose #stimmung:laechelt
-You find the move yourself. #sprecher:ambrose #stimmung:laechelt
+The Pointer is yours to keep. I show you the piece; you find the move yourself. #sprecher:ambrose #stimmung:laechelt
 * {not kurz} [“What's hanging? You asked me that.”]
     An old habit. I ask it before every move. #sprecher:ambrose #stimmung:nachdenklich
 * {kurz} [“What does that mean: What's hanging?”]
@@ -576,6 +647,8 @@ From the living room downstairs Mom calls: “{held}? The pizza's warm! And brin
 
 === ambrose_rat ===
 {
+// Akt 1 (25.12.2026): Vor dem ersten Abend kennt niemand das Schachteam; Mama ruft zur Pizza.
+- not clubBeigetreten and not ersterAbendGesehen: Your mother called. Go on down, and don't forget the board. #sprecher:ambrose #stimmung:laechelt
 - not clubBeigetreten: School, child. The chess team is waiting, and I'm not getting any younger. #sprecher:ambrose #stimmung:laechelt
 - not (reiheSamBestanden and reiheJunoBestanden): First the positions your teammates set for you. Whoever shies away from a puzzle shies away from an opponent too. #sprecher:ambrose #stimmung:nachdenklich
 - nadelMapleFalls == 0 and siegeMapleFallsSamPartie + remisMapleFallsSamPartie == 0: First the boy by the window, then the coach. One must have some order. #sprecher:ambrose #stimmung:laechelt

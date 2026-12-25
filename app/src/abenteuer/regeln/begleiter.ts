@@ -200,3 +200,12 @@ export function gefluestert(
 export function istGedanke(tags: Readonly<Record<string, string>> | undefined): boolean {
   return tags?.gedanke !== undefined;
 }
+
+/**
+ * Bleibt der Begleiter in der nächsten Zeile, wo er ist? Ja neben dem Helden und immer, wenn er sich
+ * gesetzt hat (`#stelle:ambrose>9,5>sitzt`), auch wenn der Held den Platz wechselte.
+ * Beispiel: Ambrose sitzt am Brett (9, 5), der Held links (6, 5) → true; stehend → false.
+ */
+export function bleibtAmPlatz(feld: Kachelfeld, held: Kachelfeld, sitzt: boolean): boolean {
+  return sitzt || nebenDemHelden(feld, held);
+}

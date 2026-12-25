@@ -56,9 +56,14 @@ Workers are putting on a new roof. The sign still leans against the wall, waitin
 // neben dem Eingang (Auslöser zettelMusikhaus auf portDelacroix.aussen, Umweg in Quest wiederaufbau).
 === zettel_tuer ===
 On the construction fence next to the entrance, a note in Miss Odile's handwriting is taped up. #sprecher:erzaehler
-// Plausibilität (11.12.2026): Der Zettel kann schon vor Odiles Hinweis auf die Wüste hängen; er nennt nur das Dach.
-// Plausibilität Nebenquests (11.12.2026): Odile hat die Wüste beim Simultan genannt, der Zettel hängt erst danach (simultanGedankt).
-“Come back when you're home from the desert. The roof will be done by then.” #sprecher:erzaehler
+// Befund des Autors (25.12.2026, IMG_3078): Der Aushang hängt öffentlich und spricht niemanden persönlich
+// an; die Wüste denkt sich der Held dazu (Odile hat sie beim Simultan genannt, simultanGedankt).
+“Music house closed while the roof is being done. We'll open again once it's tight, in a few weeks. O.” #sprecher:erzaehler
+{ambroseSprichtWieder and not abschiedGesehen:
+    We'll be back from the desert by then. #sprecher:ambrose #stimmung:laechelt
+- else:
+    You'll be back from the desert by then. #sprecher:erzaehler
+}
 Up on the roof, the workers are hammering. #sprecher:erzaehler
 -> END
 

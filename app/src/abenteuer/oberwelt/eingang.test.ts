@@ -7,7 +7,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Ortdaten } from "../daten/laden";
 import { STARTPOSITION } from "../regeln/spielstand";
-import { ankunftNachher, dialogBeimBetreten, eingangsdialog } from "./eingang";
+import { ankunftNachher, dialogBeimBetreten, eingangsdialog, neuNachReise } from "./eingang";
+import { kartenfassung } from "./kartenfassung";
 
 const INHALTE = new URL("../../../../inhalte/abenteuer/", import.meta.url);
 const orte = (
@@ -87,5 +88,25 @@ describe("Ankunft zu Fuß nach dem Wechsel (nachher)", () => {
     expect(
       dialogBeimBetreten(mapleFalls, "mapleFalls.aussen", { einleitungGesehen: true }),
     ).toBeNull();
+  });
+});
+
+describe("neuNachReise", () => {
+  const karte = mapleFalls.karten.find((k) => k.kennung === "mapleFalls.wohnzimmer");
+  if (!karte) throw new Error("Wohnzimmer fehlt in orte.json");
+  const ziel = { ort: mapleFalls, karte };
+  const winter = { ersteNachtGesehen: true, clubBeigetreten: true, ankunftGesehen: true };
+  const neujahr = { ...winter, einladungGesehen: true, weihnachtenGesehen: true };
+
+  it("nach Neujahr im Wohnzimmer steht Mamas Gespräch an: neu aufbauen (25.12.2026)", () => {
+    const { zustand } = kartenfassung(karte, neujahr);
+    expect(neuNachReise(ziel, neujahr, zustand)).toBe(true);
+    expect(neuNachReise(ziel, { ...neujahr, siliconFahrtBesprochen: true }, zustand)).toBe(false);
+  });
+
+  it("umgeschaltete Fassung baut neu auf, sonst bleibt die Karte stehen", () => {
+    const { zustand } = kartenfassung(karte, winter);
+    expect(neuNachReise(ziel, winter, zustand)).toBe(false);
+    expect(neuNachReise(ziel, winter, "eine andere Fassung")).toBe(true);
   });
 });

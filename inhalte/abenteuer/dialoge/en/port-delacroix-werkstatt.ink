@@ -49,6 +49,8 @@ VAR versoehnungGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+// Stunde der Spieluhr (0 bis 23), setzt die App (regeln/dialogvariablen.ts).
+VAR stunde = 14
 
 // ---------------------------------------------------------------- Henri
 
@@ -77,6 +79,7 @@ A piano has two hundred and thirty strings, and your game only has sixty-four sq
 ~ fotoAmbroseGesehen = true
 ~ henriGetroffen = true
 Blue light falls through a hole in the roof with a tarp stretched over it. The workbench stands in the same spot. #sprecher:erzaehler
+{leimAuftrag: The glue for the club? I'll take it over to Miss Odile myself later. #sprecher:henri #stimmung:laechelt}
 This'll interest you, if you like chess. #sprecher:henri #stimmung:laechelt
 An oval photograph, very old, brown. A young man in a high-collared coat, a chessboard in front of him. #sprecher:erzaehler
 An ancestor. Nobody knows who anymore. #sprecher:henri #stimmung:nachdenklich
@@ -114,7 +117,7 @@ My father would have liked him very much. #sprecher:ambrose #stimmung:still
 - -> tuer
 
 = tuer
-At the laptop, the girl pushes one headphone off her ear. Fifteen, maybe, a skateboard leaning against her chair. #sprecher:erzaehler #musik:celeste
+At the laptop, the girl pushes one headphone off her ear. Fifteen, maybe, a skateboard leaning against the table beside her. #sprecher:erzaehler #musik:celeste
 Dad, where's my charger … chess? #sprecher:celeste #stimmung:ueberrascht
 Isn't that for old people? #sprecher:celeste #stimmung:ueberrascht
 {abschiedGesehen: -> END}
@@ -138,6 +141,15 @@ You can't help laughing. {versoehnungGesehen:Ambrose too.|It's the first time si
 {
 - not fotoAmbroseGesehen:
     A girl with headphones is typing on a laptop. She nods to you and keeps typing. #sprecher:erzaehler
+    // Befund des Autors (25.12.2026, IMG_3077): mittags war Henri fort, und hier stand man ohne Erklärung.
+    {
+    - odileHandGegeben:
+        “Dad's over there,” she says without looking up. #sprecher:erzaehler
+    - stunde >= 7 and stunde < 9:
+        “Dad's still out getting coffee,” she says without looking up. “He'll be back at nine.” #sprecher:erzaehler
+    - stunde >= 12 and stunde < 13:
+        “Dad's getting a beignet,” she says without looking up. “He'll be back at one.” #sprecher:erzaehler
+    }
     -> END
 - ausgangPortDelacroixCeleste == "" or ausgangPortDelacroixCeleste == "abgebrochen": -> celeste_angebot
 // Eigener Merker statt ambroseSprichtWieder: Den setzt auch der Canyon (weg-delacroix-desert.ink);
@@ -246,8 +258,7 @@ At the rock arch I told you what is more beautiful. Here I see that it's true. #
 
 === werkbank_flashback ===
 On the wall hangs a sign, newer than the others, the lettering old: “Whitlock-Duval. Facteurs de pianos depuis 1826.” #sprecher:erzaehler
-Freshly planed wood. Glue, warm. #sprecher:erzaehler
-Something resinous. A smell you know without knowing it. #sprecher:erzaehler
+It smells of planed wood and warm glue. A smell you know without knowing it. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) spricht Ambrose nicht mehr; die Werkstatt erinnert sich allein.
 {abschiedGesehen: -> golden}
 // Lektorat 20.11.2026: Nach „Zurück in die Gegenwart“ nicht noch einmal „Hier war es“; „zum ersten
@@ -259,68 +270,64 @@ Here. This is where it was. #sprecher:ambrose #stimmung:fern #musik:ambrose.vers
 -> golden
 
 = golden
-{abschiedGesehen:The workshop turns golden.|Nothing more. But the workshop turns golden.} #sprecher:erzaehler
+// Auch nach dem Abschied: Beim zweiten Mal beginnt sie nicht mehr von selbst (orte.json, vorbei).
+~ werkstattGoldGesehen = true
+{abschiedGesehen:The workshop turns golden.|Nothing more. But the workshop turns golden.} #sprecher:erzaehler #erinnerung
 -> gold_wahl
 
 = golden_wieder
-The workshop turns golden again. #sprecher:erzaehler
+The workshop turns golden again. #sprecher:erzaehler #erinnerung
 -> gold_wahl
 
 = gold_wahl
 + [Go with it]
     -> werkstatt_1840
 + [Back to the present]
-    The gold fades. Henri is planing, Céleste is typing. #sprecher:erzaehler
+    The gold fades. You're back in the workshop of today. #sprecher:erzaehler #erinnerung:aus
     -> END
 
-// Erinnerung 1840: das Brett aus Abfallholz, die Figuren aus Tastenholz.
+// Rückblende in vier Bildern (Wunsch des Autors, 25.12.2026, IMG_3076: viel Erzähltext, während der
+// Held nur dasteht): Späne 1840, Tastenholz 1840, das neue Brett 1852, Claire klatscht. Je Bild ein,
+// zwei Sätze; die Marken #szenenbild setzt S2, sobald die Bilder im Paket liegen (Auftrag an S3).
+// Bild 1: erinnerungWerkstattSpaene
 === werkstatt_1840 ===
-You are small. The floor is close. #sprecher:erzaehler #musik:stimmton
-Around you lie shavings, pale curls, ankle-deep. #sprecher:erzaehler
-“Sweep, Ambrose. Don't play.” A man strikes a string, listens, turns something, strikes it again. #sprecher:erzaehler
+You are small. Around you lie shavings, pale curls, ankle-deep. #sprecher:erzaehler #musik:stimmton
+“Sweep, Ambrose. Don't play.” Your father strikes a string, listens, turns something. #sprecher:erzaehler
 * [“Papa. What are you doing?”]
-- “I'm looking for the note. It's in there.” #sprecher:erzaehler
-“You just have to help it out.” #sprecher:erzaehler
-You set little blocks of key wood on the workbench. He puts down his tool and scratches eight by eight squares into a scrap board. #sprecher:erzaehler
-The biggest one is the king. The straight one is the rook. #sprecher:erzaehler
-The crooked one, the one that slipped under the saw, is the horse. #sprecher:erzaehler
-“A piano and a chessboard have one thing in common, Ambrose. Every key, every piece has to know its place.” #sprecher:erzaehler
-“Then it sounds right.” #sprecher:erzaehler
+- “I'm looking for the note. It's in there. You just have to help it out.” #sprecher:erzaehler
+// Bild 2: erinnerungWerkstattTastenholz
+He scratches eight by eight squares into a scrap board. Your little blocks of key wood become pieces: the biggest one is the king, the crooked one the horse. #sprecher:erzaehler
+“A piano and a chessboard have one thing in common, Ambrose. Every key, every piece has to know its place. Then it sounds right.” #sprecher:erzaehler
 * [The shavings fly up]
     -> werkstatt_1852
 
 // Erinnerung 1852: das neue Brett, noch ohne die Buchstaben am Rand; Claire auf dem Schemel.
+// Bild 3: erinnerungWerkstattClaire
 === werkstatt_1852 ===
-You are grown. The boots from London pinch. #sprecher:erzaehler #musik:ambrose.vierhaendig
-The man at the workbench has gray hair. #sprecher:erzaehler
-On a stool sits a girl of maybe eight, in a dress with glue stains. #sprecher:erzaehler
-“Show it again. The thing with the rook.” #sprecher:erzaehler
-On the workbench stands a board, light wood and dark, the corners still sharp. The edge is smooth and blank. #sprecher:erzaehler
+You are grown. The boots from London pinch, and your father has gray hair. #sprecher:erzaehler #musik:ambrose.vierhaendig
+On the workbench stands your new board, the corners still sharp, the edge blank. “Show it again,” says your little sister from the stool. “The thing with the rook.” #sprecher:erzaehler
 + [Play the game for them]
     ~ beginneAufgaben("portDelacroix.flashbackWerkstatt")
     -> END
 + [Back to the present]
-    The gold fades. Henri is planing, Céleste is typing. #sprecher:erzaehler
+    The gold fades. You're back in the workshop of today. #sprecher:erzaehler #erinnerung:aus
     -> END
 
 === werkbank_nach_flashback ===
 // Gutachten L3.6: startet nach der Runde von selbst (runden.json „danach“).
-{not flashbackWerkstattBestanden: The gold fades. Henri is planing, Céleste is typing. #sprecher:erzaehler}
+{not flashbackWerkstattBestanden: The gold fades. You're back in the workshop of today. #sprecher:erzaehler #erinnerung:aus}
 {not flashbackWerkstattBestanden: -> END}
 {claireErzaehlt: -> END}
 ~ claireErzaehlt = true
-“He just leaves it there? The whole bishop? That's a waste.” – “That's music, Papa.” #sprecher:erzaehler #musik:ambrose.vierhaendig
-At every sacrifice Claire claps. She doesn't understand any of it. #sprecher:erzaehler
-She claps because you're beaming so. #sprecher:erzaehler
+// Bild 4: erinnerungWerkstattKlatscht
+“He just leaves it there? The whole bishop?” your father asks. “That's music, Papa,” you say. Claire claps at every sacrifice. #sprecher:erzaehler #musik:ambrose.vierhaendig #erinnerung
 * [Watch Claire]
-- “When I'm grown up, I want that board.” #sprecher:erzaehler
-“It's mine. I only just built it.” #sprecher:erzaehler
+- “When I'm grown up, I want that board.” – “It's mine. I only just built it.” #sprecher:erzaehler
 “Then when you're dead.” #sprecher:erzaehler #pause
-“Claire!” says your father. You laugh. #sprecher:erzaehler
-You are twenty-one, and you have all the time in the world. #sprecher:erzaehler
+“Claire!” says your father. You laugh. You are twenty-one, and you have all the time in the world. #sprecher:erzaehler
 * [“Deal. But you have to take care of it.”]
 - “I always take care of things,” says Claire. #sprecher:erzaehler
-The gold fades. You're standing in the workshop, your face is wet, and you don't know whether the tears are yours. #sprecher:erzaehler #musik:aus
+The gold fades. You're standing in the workshop, your face is wet, and you don't know whether the tears are yours. #sprecher:erzaehler #erinnerung:aus #musik:aus
 // Nach dem Abschied (abschiedGesehen) sagt es der Erzähler: Was Ambrose über Claire erzählt hätte.
 {abschiedGesehen:
     Claire took care of it. Today the board stands in the North, in a town with a waterfall. #sprecher:erzaehler

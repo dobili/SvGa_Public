@@ -13,6 +13,12 @@
  * in die Richtung, die die Szene nennt (Eigenschaft `durchgang` am Auslöser, etwa „oben“ für eine
  * Treppe mitten im Raum). Beispiel: Auf dem Gehweg vor dem Waschsalon wechselt erst die Taste nach
  * oben die Karte; wer am Laden vorbeigeht, bleibt draußen.
+ *
+ * Hineingehen ohne Kartenwechsel (Befund des Autors, 25.12.2026, Hotel in Silicon Bay): Ein Ding
+ * an einem Eingang trägt an der Schwelle die Eigenschaft `hinein` („oben“). Geht der Held dort in
+ * diese Richtung, meldet die Szene ebenfalls `durch`; ob dann sein Dialog beginnt, sagt die
+ * Bedingung `hinein` in orte.json (useAusloeser.ts). Anders als `durchgang` bleibt es ein Ding:
+ * „Ansehen“ gibt es weiter, auch aus dem Umkreis.
  */
 import { liesFigurversatz, type Bildversatz } from "./figurversatz";
 import { blickrichtung, sitzrichtung } from "./sitzrichtung";
@@ -27,6 +33,8 @@ export interface Ausloeser {
   readonly y: number;
   /** Richtungen, in denen man von diesem Feld in den Durchgang geht (nur Auslöser). */
   readonly durchgang?: readonly string[];
+  /** Richtungen, in denen man von diesem Feld auf den Eingang eines Dings zugeht (`hinein`). */
+  readonly hinein?: readonly string[];
   /** Blickrichtung einer sitzenden Figur (Eigenschaft `sitzt`, figurensitz.ts). */
   readonly sitzt?: Richtung;
   /** Blickrichtung einer stehenden Figur (Eigenschaft `blick`, R008); fehlt sie, unten. */
@@ -65,6 +73,7 @@ export function liesAusloeser(objekte: readonly Tiledobjekt[], kachel: number): 
     .filter((o) => !KEINE_AUSLOESER.includes(o.type ?? ""))
     .map((o) => {
       const angabe = o.properties?.find((e) => e.name === "durchgang")?.value;
+      const hinein = o.properties?.find((e) => e.name === "hinein")?.value;
       const wert = (name: string): unknown => o.properties?.find((e) => e.name === name)?.value;
       const sitzt = o.type === "figur" ? sitzrichtung(wert("sitzt")) : null;
       const blick = o.type === "figur" && !sitzt ? blickrichtung(wert("blick")) : null;
@@ -80,6 +89,7 @@ export function liesAusloeser(objekte: readonly Tiledobjekt[], kachel: number): 
         y: Math.round((o.y ?? 0) / kachel),
         // „oben“ oder „oben,links“: die Szene nennt den Durchgang selbst (Treppe mitten im Raum).
         ...(typeof angabe === "string" && angabe ? { durchgang: angabe.split(",") } : {}),
+        ...(typeof hinein === "string" && hinein ? { hinein: hinein.split(",") } : {}),
         ...(sitzt ? { sitzt } : {}),
         ...(blick ? { blick } : {}),
         ...(versatz ? { versatz } : {}),
@@ -257,6 +267,8 @@ export interface Meldezustand {
   readonly sperre?: string;
   /** So viele Bilder stand der Held schon still auf dem Auslöser der Ankunft (bis RUHEBILDER). */
   readonly ruhe?: number;
+  /** Eingang (`hinein`), der schon ausgelöst hat; zählt erst wieder, wenn der Held ihn verließ. */
+  readonly betreten?: string;
 }
 
 /**
@@ -309,8 +321,12 @@ export function meldeschritt(
   // ohne Knopf, bis man einen Schritt weg und zurück ging; schwacher Durchlauf, 24.11.2026).
   const ankunft = darauf?.durchgang ? darauf.name : undefined;
   const sperre = zustand.startOffen ? ankunft : zustand.sperre;
-  const durch =
-    darauf !== null && held.geht === true && (darauf.durchgang ?? []).includes(held.richtung);
+  // Wer nach dem Gespräch noch auf der Schwelle steht und weiter drückt, geht nicht gleich wieder
+  // hinein (Hinweis S4, 25.12.2026; Wärterhaus nach „Weitergehen“), auch nicht nach dem Neuaufbau.
+  const schonDrin = darauf?.hinein && (zustand.startOffen || zustand.betreten === darauf.name);
+  const hindurch = darauf?.durchgang ?? (schonDrin ? undefined : darauf?.hinein) ?? [];
+  const durch = darauf !== null && held.geht === true && hindurch.includes(held.richtung);
+  const merke = darauf?.hinein && (schonDrin || durch) ? { betreten: darauf.name } : {};
   if (sperre !== undefined && darauf?.name === sperre) {
     const bisher = zustand.ruhe ?? 0;
     const ruhe = held.geht === true ? bisher : Math.min(bisher + 1, RUHEBILDER);
@@ -320,9 +336,10 @@ export function meldeschritt(
   }
   const lage = treffer === darauf ? (durch ? "durch" : "darauf") : "davor";
   const name = treffer ? `${treffer.name}|${lage}` : null;
-  if (name === zustand.letzter) return { zustand: { letzter: name, startOffen: false } };
+  const neu = { letzter: name, startOffen: false, ...merke };
+  if (name === zustand.letzter) return { zustand: neu };
   return {
-    zustand: { letzter: name, startOffen: false },
+    zustand: neu,
     meldung: treffer
       ? { name: treffer.name, typ: treffer.typ, darauf: treffer === darauf, durch }
       : null,

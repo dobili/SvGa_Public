@@ -56,7 +56,7 @@
           },
           "eingang": {
             "dialog": "maple-falls-wohnzimmer.eingang",
-            "wenn": "(einleitungGesehen und nicht ankunftGesehen) oder (ersteLektionBesprochen und nicht ersterAbendGesehen und nicht treppeAbendGesehen) oder (ersteNachtGesehen und nicht morgenMamaGesehen und nicht clubBeigetreten)"
+            "wenn": "(einleitungGesehen und nicht ankunftGesehen) oder (ersteLektionBesprochen und nicht ersterAbendGesehen und nicht treppeAbendGesehen) oder (ersteNachtGesehen und nicht morgenMamaGesehen und nicht clubBeigetreten) oder (weihnachtenGesehen und nicht siliconFahrtBesprochen und nicht abfahrtSiliconGesehen)"
           },
           "musik_nacht": "musik/maple-falls.nacht.m4a"
         },
@@ -145,7 +145,7 @@
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
           "dialog": "maple-falls-wohnzimmer.mutter",
-          "wenn": "nicht dinerLos oder dinerAbendErlebt"
+          "wenn": "(nicht dinerLos oder dinerAbendErlebt) und (nicht siliconFahrtBesprochen oder abfahrtSiliconGesehen)"
         },
         {
           "kennung": "mapleFalls.mutterAussen",
@@ -2320,6 +2320,12 @@
           "karte": "riverton.bahnhofshalle",
           "art": "gegenstand",
           "dialog": "riverton-bahnhofshalle.plakat_meisterschaft"
+        },
+        {
+          "name": "kreidebildPark",
+          "karte": "riverton.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-kreide.stadtpark"
         }
       ],
       "club": {
@@ -2504,7 +2510,8 @@
         {
           "name": "waerterhaus",
           "art": "gegenstand",
-          "dialog": "weg-riverton-ironwood.waerterhaus"
+          "dialog": "weg-riverton-ironwood.waerterhaus",
+          "hinein": "epilogGesehen und nicht bitteKlopfenFertig"
         },
         {
           "name": "aussichtTal",
@@ -2853,7 +2860,7 @@
     },
     {
       "kennung": "ironwood",
-      "nachtszenen": false,
+      "nachtszenen": "joeAngerufen und nicht kaufGesehen",
       "begleiter": [
         {
           "name": "juno",
@@ -4492,7 +4499,8 @@
           "name": "hotel",
           "karte": "siliconBay.aussen",
           "art": "gegenstand",
-          "dialog": "silicon-bay-aussen.hotel"
+          "dialog": "silicon-bay-aussen.hotel",
+          "hinein": "nadelSiliconBay > 0 und nicht tabletNachtGesehen"
         },
         {
           "name": "faehre",
@@ -4699,6 +4707,12 @@
           "karte": "siliconBay.plattenladen",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.jukebox"
+        },
+        {
+          "name": "kreidebildAltstadt",
+          "karte": "siliconBay.altstadt",
+          "art": "gegenstand",
+          "dialog": "ansehen-kreide.altstadt"
         }
       ],
       "club": {
@@ -5335,25 +5349,29 @@
           "name": "brettHaus1",
           "karte": "portDelacroix.aussen",
           "art": "gegenstand",
-          "dialog": "port-delacroix-aussen.brett_haus1"
+          "dialog": "port-delacroix-aussen.brett_haus1",
+          "hinein": "brettersammelnBegonnen und nicht brettHaus1Gesehen"
         },
         {
           "name": "brettHaus2",
           "karte": "portDelacroix.aussen",
           "art": "gegenstand",
-          "dialog": "port-delacroix-aussen.brett_haus2"
+          "dialog": "port-delacroix-aussen.brett_haus2",
+          "hinein": "brettersammelnBegonnen und nicht brettHaus2Gesehen"
         },
         {
           "name": "brettHaus3",
           "karte": "portDelacroix.aussen",
           "art": "gegenstand",
-          "dialog": "port-delacroix-aussen.brett_haus3"
+          "dialog": "port-delacroix-aussen.brett_haus3",
+          "hinein": "brettersammelnBegonnen und nicht brettHaus3Gesehen"
         },
         {
           "name": "brettHaus4",
           "karte": "portDelacroix.aussen",
           "art": "gegenstand",
-          "dialog": "port-delacroix-aussen.brett_haus4"
+          "dialog": "port-delacroix-aussen.brett_haus4",
+          "hinein": "brettersammelnBegonnen und nicht brettHaus4Gesehen"
         },
         {
           "name": "gebaeckstand",
@@ -5365,7 +5383,11 @@
           "name": "werkbank",
           "karte": "portDelacroix.werkstatt",
           "art": "gegenstand",
-          "dialog": "port-delacroix-werkstatt.werkbank"
+          "dialog": "port-delacroix-werkstatt.werkbank",
+          "vorbei": {
+            "radius": 2,
+            "wenn": "leimAuftrag und nicht werkstattGoldGesehen und nicht flashbackWerkstattBestanden"
+          }
         },
         {
           "name": "schild",
@@ -5393,6 +5415,12 @@
             "ausloeser": "zurueckDelacroix"
           },
           "fahrzeug": true
+        },
+        {
+          "name": "fahrplanWueste",
+          "karte": "portDelacroix.aussen",
+          "art": "gegenstand",
+          "dialog": "port-delacroix-aussen.fahrplan_wueste"
         },
         {
           "name": "bayou",
@@ -5977,13 +6005,18 @@
           "name": "motel",
           "karte": "desertSprings.aussen",
           "art": "gegenstand",
-          "dialog": "desert-springs-aussen.motel"
+          "dialog": "desert-springs-aussen.motel",
+          "hinein": "nadelDesertSprings > 0 und nicht abendMotelGesehen"
         },
         {
           "name": "bahnhof",
           "karte": "desertSprings.aussen",
           "art": "dialog",
-          "dialog": "desert-springs-aussen.bahnhof"
+          "dialog": "desert-springs-aussen.bahnhof",
+          "vorbei": {
+            "radius": 3,
+            "wenn": "abendMotelGesehen und nicht brueckeCanyonGesehen"
+          }
         },
         {
           "name": "highway",
@@ -6357,6 +6390,12 @@
           "karte": "wegDesertSummit.gastraum",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.jukebox"
+        },
+        {
+          "name": "kreideTafel",
+          "karte": "wegDesertSummit.hinterzimmer",
+          "art": "gegenstand",
+          "dialog": "ansehen-kreide.clubtafel"
         }
       ]
     },
@@ -7346,7 +7385,10 @@
         {
           "kennung": "crossroads.aussen",
           "aufstellung": [
-            { "wenn": "nicht ankunftCrossroadsGesehen", "stunde": 19 }
+            {
+              "wenn": "nicht ankunftCrossroadsGesehen",
+              "stunde": 19
+            }
           ],
           "datei": "karten/crossroads-aussen.json",
           "name": "ort.crossroads.aussen",
@@ -7898,7 +7940,12 @@
       "karten": [
         {
           "kennung": "pinewoodCamp.aussen",
-          "aufstellung": [{ "wenn": "nicht ankunftCampGesehen", "stunde": 12 }],
+          "aufstellung": [
+            {
+              "wenn": "nicht ankunftCampGesehen",
+              "stunde": 12
+            }
+          ],
           "geraeusch": "klang/camp.m4a",
           "datei": "karten/pinewood-camp-aussen.json",
           "name": "ort.pinewoodCamp.aussen",
@@ -8202,7 +8249,10 @@
         {
           "kennung": "ghostTown.aussen",
           "aufstellung": [
-            { "wenn": "nicht ankunftGhostTownGesehen", "stunde": 12 }
+            {
+              "wenn": "nicht ankunftGhostTownGesehen",
+              "stunde": 12
+            }
           ],
           "datei": "karten/ghost-town-aussen.json",
           "name": "ort.ghostTown.aussen",
@@ -9381,7 +9431,8 @@
           "name": "treppe",
           "karte": "capitalArena.aussen",
           "art": "gegenstand",
-          "dialog": "capital-arena-aussen.treppe"
+          "dialog": "capital-arena-aussen.treppe",
+          "hinein": "finaleBesprochen und nicht abschiedGesehen"
         },
         {
           "name": "ubahn",
@@ -9572,6 +9623,12 @@
           "karte": "capitalArena.stadthaus",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.schachbrett_grundstellung"
+        },
+        {
+          "name": "kreideBahnsteig",
+          "karte": "capitalArena.ubahnhof",
+          "art": "gegenstand",
+          "dialog": "ansehen-kreide.bahnsteig"
         }
       ]
     },

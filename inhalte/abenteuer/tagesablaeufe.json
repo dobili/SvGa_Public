@@ -3325,6 +3325,8 @@
     "henri": {
       "ort": "portDelacroix",
       "kind": false,
+      "questorte": ["portDelacroix.werkstatt"],
+      "fest_wenn": "odileHandGegeben und nicht fotoAmbroseGesehen",
       "fest_auf": [
         {
           "wenn": "simultanGedankt und nadelDesertSprings > 0 und nicht musikhausOffen",
@@ -4609,7 +4611,7 @@
         }
       ],
       "questorte": ["mapleFalls.wohnzimmer"],
-      "fest_wenn": "nicht ersteNachtGesehen oder nicht treppeAbendGesehen oder nicht ersteLektionBesprochen oder nicht ersterAbendGesehen oder (kenntHale und nadelMapleFalls > 0 und nicht aufbruchGesehen) oder (stunde >= 5 und stunde < 23 und ((studientageGesehen und nicht joeAngerufen) oder (einladungGesehen und nicht weihnachtenGesehen) oder (fotoGefunden und nicht mamaFotoGesehen) oder (mamaFotoGesehen und nicht mamaInKantine) oder (nadelRiverton > 0 und nicht verbotGesehen und nicht ankunftIronwoodGesehen) oder (joGetroffen und nicht dinerAbendGesehen und nicht mamaSpielt) oder (dinerLilyOffen und nicht dinerLos und nicht mamaSpielt) oder (epilogGesehen und nicht postGesehen)))"
+      "fest_wenn": "nicht ersteNachtGesehen oder nicht treppeAbendGesehen oder nicht ersteLektionBesprochen oder nicht ersterAbendGesehen oder (kenntHale und nadelMapleFalls > 0 und nicht aufbruchGesehen) oder (stunde >= 5 und stunde < 23 und ((studientageGesehen und nicht joeAngerufen) oder (einladungGesehen und nicht weihnachtenGesehen) oder (weihnachtenGesehen und nicht siliconFahrtBesprochen und nicht abfahrtSiliconGesehen) oder (fotoGefunden und nicht mamaFotoGesehen) oder (mamaFotoGesehen und nicht mamaInKantine) oder (nadelRiverton > 0 und nicht verbotGesehen und nicht ankunftIronwoodGesehen) oder (joGetroffen und nicht dinerAbendGesehen und nicht mamaSpielt) oder (dinerLilyOffen und nicht dinerLos und nicht mamaSpielt) oder (epilogGesehen und nicht postGesehen)))"
     },
     "ngata": {
       "ort": "sternwarte",

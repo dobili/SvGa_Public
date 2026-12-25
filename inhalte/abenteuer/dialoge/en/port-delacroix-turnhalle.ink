@@ -59,6 +59,8 @@ VAR batisteGetroffen = false
 VAR leimAuftrag = false
 VAR tiefpunktGesehen = false
 VAR ambroseSprichtWieder = false
+// Aus port-delacroix-werkstatt.ink: Henri hat das alte Foto gezeigt. Hier nur gelesen.
+VAR fotoAmbroseGesehen = false
 VAR brettersammelnBegonnen = false
 VAR bretterGesammelt = 0
 VAR reiheRemyBestanden = false
@@ -246,24 +248,60 @@ We have eleven boards for forty children. Before the storm every family here had
 // Klavierbauer in der Rue des Facteurs.
 === odile_leim ===
 ~ leimAuftrag = true
-A piano maker lives on the Rue des Facteurs. He has glue, the good kind, for the boards that have warped. #sprecher:odile #stimmung:laechelt
+{fotoAmbroseGesehen:Henri on the Rue des Facteurs has glue, the good kind, for the boards that have warped.|A piano maker lives on the Rue des Facteurs. He has glue, the good kind, for the boards that have warped.} #sprecher:odile #stimmung:laechelt
 She sends the violin case along with you. #sprecher:erzaehler
 * [“It's heavy.”]
 - It's meant to be. #sprecher:odile #stimmung:laechelt #pause
+{
+- not odileHandGegeben:
+    // Bretter vor der Nadel (N76, 25.12.2026): Pfeil und Tagebuch zeigen dann auf Remy.
+    {
+    - not reiheRemyBestanden or siegePortDelacroixRemyPartie == 0: The glue can wait. First you play for the pin: Remy, then Lou, then me. #sprecher:odile #stimmung:laechelt
+    - not reiheLouBestanden or siegePortDelacroixLouPartie == 0: The glue can wait. First you play for the pin: Lou is next, then me. #sprecher:odile #stimmung:laechelt
+    - else: The glue can wait. First you play for the pin, against me. Tell me when you're ready. #sprecher:odile #stimmung:laechelt
+    }
+- ambroseSprichtWieder: And after that you can help me with the music hall roof. Go ahead and ask me right away. #sprecher:odile #stimmung:laechelt
+}
 -> END
 
 === odile_alltag ===
 // Sicherung für alte Spielstände: Wer schon eine Nadel hat, hat den Clubkampf gespielt.
 {nadelPortDelacroix > 0 and not clubkampfPortDelacroixGewertet: -> clubkampf_gewertet ->}
-{~Pawns are the melody. The pieces just play along.|Listen to the rhythm of the position. Not to the noise in the hall.} #sprecher:odile #stimmung:laechelt
+{
+- bretterGesammelt >= 4 and leimAuftrag and not ambroseSprichtWieder and not portDelacroixSimultanBestanden: -> odile_vor_simultan ->
+- bretterGesammelt >= 4 and ambroseSprichtWieder and not portDelacroixSimultanBestanden: There you are. I've been thinking about the music house roof. #sprecher:odile #stimmung:laechelt
+- else: {~Pawns are the melody. The pieces just play along.|Listen to the rhythm of the position. Not to the noise in the hall.} #sprecher:odile #stimmung:laechelt
+}
++ {bretterGesammelt >= 4 and ambroseSprichtWieder and not portDelacroixSimultanBestanden} [“What else can I do for the music house?”]
+    -> odile_simultan
 + {reiheRemyBestanden and reiheLouBestanden and siegePortDelacroixRemyPartie > 0 and siegePortDelacroixLouPartie > 0 and nadelPortDelacroix == 0} [“I'd like to play for the pin.”]
     -> odile_clubkampf
 + {nadelPortDelacroix > 0 and nadelPortDelacroix < 3} [“A rematch for a better pin?”]
     -> odile_clubkampf
-+ {bretterGesammelt >= 4 and ambroseSprichtWieder and not portDelacroixSimultanBestanden} [“What else can I do for the music house?”]
-    -> odile_simultan
 + [“See you later, Miss Odile.”]
     -> END
+
+// Befund des Autors (25.12.2026, IMG_3075): Nadel zuerst, dann die Bretter. Der Pfeil zeigte auf Miss
+// Odile, sie sagte nur einen Alltagssatz. Jetzt sagt sie, was vor dem Simultan fehlt (Umwege in
+// quests.json, portDelacroix.wiederaufbau, Schritt 2).
+=== odile_vor_simultan ===
+{
+- not odileHandGegeben:
+    For the music house roof I'm planning a simul: you at three boards at once, against the kids. #sprecher:odile #stimmung:nachdenklich
+    {
+    - not reiheRemyBestanden or siegePortDelacroixRemyPartie == 0: But first you play for the pin. Start with Remy, then Lou, then me. #sprecher:odile #stimmung:laechelt
+    - not reiheLouBestanden or siegePortDelacroixLouPartie == 0: But first you play for the pin. Lou is next, then me. #sprecher:odile #stimmung:laechelt
+    - else: But first you play for the pin. Against me. Tell me when you're ready. #sprecher:odile #stimmung:laechelt
+    }
+- not fotoAmbroseGesehen:
+    The glue first. I can't sit the kids down at warped boards. #sprecher:odile #stimmung:nachdenklich
+    Go see Henri, the piano maker, in the workshop on the Rue des Facteurs. After that you play here for the roof: a simul against the kids. #sprecher:odile #stimmung:laechelt
+- else:
+    Henri is bringing me the glue himself. Until it's dry, we have time. #sprecher:odile #stimmung:nachdenklich
+    Go back to his workshop while you wait. His daughter Céleste says chess is for old people. Show her a game. #sprecher:odile #stimmung:laechelt
+    After that I need you here, for a simul against the kids. #sprecher:odile #stimmung:laechelt
+}
+->->
 
 === odile_clubkampf ===
 {nadelPortDelacroix > 0:

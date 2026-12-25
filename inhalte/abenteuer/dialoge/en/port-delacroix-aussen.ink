@@ -121,6 +121,28 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 }
 -> END
 
+// Ansehen am Fahrplan (Befund des Autors, 25.12.2026, IMG_3079): Nach dem Abschied fand man den Zug nicht
+// wieder; wie auf den anderen Strecken fährt man vom Fahrplan aus. Fahrt wie im Übergang wuestenzug.
+=== fahrplan_wueste ===
+{nadelPortDelacroix == 0 and not clubkampfPortDelacroixGewertet:
+    The timetable lists the desert train west, stop at the canyon. First you want to finish something here. #sprecher:erzaehler
+    -> END
+}
+{not abschiedPortDelacroixGesehen: -> abschied_mama}
+On the timetable: desert train west, stop at the canyon. The train is already waiting. Beyond the mountains lies Desert Springs. #sprecher:erzaehler
++ [Board the desert train]
+    You get on. #sprecher:erzaehler #fahrzeug:wuestenzugFahrt>abfahrt:held
+    {tageszeit == "morgen":
+        It rattles for hours through flat red country until it stops at the canyon at noon. #sprecher:erzaehler #uhr:tag #szenenbild:zugWueste
+    - else:
+        At this hour only the slow train runs. It stops everywhere and takes all night. #sprecher:erzaehler #uhr:nacht
+        Then it rattles through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
+    }
+    ~ reise("wegDelacroixDesert.canyonpfad", "zurueckDelacroix")
+    -> END
++ [Stay a while]
+    -> END
+
 // Roman Kapitel 41, Anfang: Mama bleibt im Notzelt; der Held fährt allein mit dem Geigenkasten.
 === abschied_mama ===
 ~ abschiedPortDelacroixGesehen = true
@@ -239,8 +261,8 @@ At the quay Remy rehearses with the brass band. You listen from a bollard. #spre
 Later Remy keeps playing on his own, the trumpet against the water. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
 {abschiedPortDelacroixGesehen:
     // Mama und das Feldbett im Notzelt gibt es nach der Abreise nicht mehr.
-    In the evening the gym is quiet. Miss Odile counts the boards once more. There are four more of them. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
-    ~ reise("portDelacroix.aussen", "turnhalleTuer")
+    In the evening things quiet down in the gym. Miss Odile counts the boards once more. There are four more of them. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
+    // Ort nach dem Zeitsprung (25.12.2026): Der Abend spielt in der Turnhalle, also bleibt {held} dort.
     -> END
 }
 In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend #szenenbild:aus

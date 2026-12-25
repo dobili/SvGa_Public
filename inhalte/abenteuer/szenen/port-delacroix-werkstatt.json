@@ -154,6 +154,16 @@
       "auf_moebel": true
     },
     {
+      "name": "werkbank",
+      "feld": [8, 5],
+      "auf_moebel": true
+    },
+    {
+      "name": "werkbank",
+      "feld": [10, 5],
+      "auf_moebel": true
+    },
+    {
       "name": "fotoWand",
       "feld": [14, 3]
     },
@@ -189,8 +199,9 @@
     },
     {
       "name": "celeste",
-      "feld": [13, 8],
-      "blick": "rechts"
+      "feld": [15, 11],
+      "versatz": [6, 0],
+      "blick": "oben"
     }
   ],
   "belebung": [],

@@ -763,15 +763,52 @@
     },
     {
       "name": "treppe",
-      "feld": [39, 32]
+      "feld": [39, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
     },
     {
       "name": "treppe",
-      "feld": [38, 32]
+      "feld": [38, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
     },
     {
       "name": "treppe",
-      "feld": [40, 32]
+      "feld": [40, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "treppe",
+      "feld": [36, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "treppe",
+      "feld": [37, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "treppe",
+      "feld": [41, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "treppe",
+      "feld": [42, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
     },
     {
       "name": "innenstadt",

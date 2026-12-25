@@ -156,7 +156,7 @@ VAR versoehnungGesehen = false
     {ersteLektionBesprochen:
         The same steep handwriting as on the back of the Pointer card, letter for letter. #sprecher:erzaehler
     - else:
-        The crate stands with the others. “Bed linen”, “Letters 1970–1989”, “Christmas.” #sprecher:erzaehler
+        The crate stands with the others. “Bed linen,” “Letters 1970–1989,” “Christmas.” #sprecher:erzaehler
         All in the same steep handwriting. #sprecher:erzaehler
     }
 - else:

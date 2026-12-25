@@ -2712,7 +2712,7 @@
           "von": 12,
           "bis": 13,
           "karte": "ironwood.aussen",
-          "feld": [25, 30],
+          "feld": [25, 28],
           "tut": "steht"
         },
         {
@@ -9540,7 +9540,7 @@
           "von": 11,
           "bis": 13,
           "karte": "ironwood.aussen",
-          "feld": [26, 30],
+          "feld": [26, 28],
           "tut": "steht"
         },
         {
@@ -9691,7 +9691,7 @@
           "von": 6,
           "bis": 8,
           "karte": "ironwood.aussen",
-          "feld": [60, 30],
+          "feld": [56, 28],
           "tut": "steht"
         },
         {

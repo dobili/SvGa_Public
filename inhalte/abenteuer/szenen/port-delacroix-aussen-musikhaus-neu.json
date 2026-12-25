@@ -1302,10 +1302,10 @@
     {
       "name": "kehrerin",
       "typ": "statist",
-      "feld": [46, 27],
+      "feld": [46, 25],
       "eigenschaften": {
-        "von": "40,27",
-        "bis": "50,27",
+        "von": "40,25",
+        "bis": "50,25",
         "tun": "schiebt Wasser mit dem Besen in den Gully",
         "wann": "tag"
       }

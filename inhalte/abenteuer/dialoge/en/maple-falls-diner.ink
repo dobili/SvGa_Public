@@ -78,7 +78,7 @@ EXTERNAL gibFund(kennung)
 {hectorGetroffen:
     {dinerAbendErlebt:
         New week, new puzzle. I can't figure it out. #sprecher:hector #stimmung:nachdenklich
-        But since your arrow, I know it can be done. #sprecher:hector #stimmung:nachdenklich
+        But ever since that arrow of yours, I've known it can be done. #sprecher:hector #stimmung:nachdenklich
     - else:
         Puzzle of the week. I can't figure it out. #sprecher:hector #stimmung:nachdenklich
         Eleventh week in a row. #sprecher:hector #stimmung:nachdenklich
@@ -89,7 +89,7 @@ EXTERNAL gibFund(kennung)
 Order in! #sprecher:hector #stimmung:froh
 {dinerAbendErlebt:Hector is standing behind the counter.|Behind the counter stands a man in an apron.} Next to the register lies a stack of paper placemats, each with a chess puzzle on it. #sprecher:erzaehler
 Those are lying there because I never solve one. I buy them every week anyway. #sprecher:hector #stimmung:laechelt
-{dinerAbendErlebt:Since your arrow the other day, I know: it can be done. If I ever get one myself, fries are on the house.|Someday somebody's gonna walk in who can do it. Then fries are on the house.} #sprecher:hector #stimmung:laechelt
+{dinerAbendErlebt:Ever since that arrow of yours the other day, I've known it can be done. If I ever get one myself, fries are on the house.|Someday somebody's gonna walk in who can do it. Then fries are on the house.} #sprecher:hector #stimmung:laechelt
 * [“Can I take a look?”]
     Take one with you. But eat first. #sprecher:hector #stimmung:laechelt
     On an empty stomach you can't see a thing. #sprecher:hector #stimmung:laechelt

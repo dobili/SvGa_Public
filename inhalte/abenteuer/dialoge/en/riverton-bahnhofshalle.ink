@@ -181,7 +181,7 @@ Slow is a speed too. Again? #sprecher:harlan #stimmung:laechelt
 // vorteil. Vorher ging es in harlan_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
 // Spieler-Durchlauf, 19.11.2026).
 === harlan_nach_remis ===
-A draw. The train is on time, but no faster – again? #sprecher:harlan #stimmung:laechelt
+A draw. The train is on time, but no faster. One more? #sprecher:harlan #stimmung:laechelt
 + [“Again.”]
     ~ beginnePartie("riverton.harlan")
     -> END

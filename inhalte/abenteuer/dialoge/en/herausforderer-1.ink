@@ -604,7 +604,7 @@ On the way there I'll happily give away a pawn now and then. My neighbor Krause 
 -> bot_onkel_bernd_angebot
 
 === bot_onkel_bernd_wieder ===
-Fancy a quiet endgame? Only we'll have to play a game to get there first. #sprecher:botOnkelBernd #stimmung:laechelt
+Fancy a quiet endgame? We'll just have to play a game to get there first. #sprecher:botOnkelBernd #stimmung:laechelt
 {siegeHerausfordererOnkelBernd == 0: -> bot_onkel_bernd_rat ->}
 -> bot_onkel_bernd_angebot
 

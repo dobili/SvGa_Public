@@ -310,7 +310,7 @@ It's just my own mistakes I don't see as fast. They're quieter. #sprecher:botDer
 -> bot_derya_angebot
 
 === bot_derya_wieder ===
-My train's late. As always. {partienHerausfordererDerya > 0:Another one|A game}? #sprecher:botDerya #stimmung:laechelt
+My train's late. As always. {partienHerausfordererDerya > 0:Another game|A game}? #sprecher:botDerya #stimmung:laechelt
 {siegeHerausfordererDerya == 0: -> bot_derya_rat ->}
 -> bot_derya_angebot
 

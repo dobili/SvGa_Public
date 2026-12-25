@@ -200,7 +200,7 @@ And afterward I'll show you Racing Kings. I picked it up at the truck stop in Cr
 Five minutes. One game. #sprecher:skaterJo #stimmung:laechelt
 // After the first win Jo plays from the start (jo_duell).
 {siegeMapleFallsSkaterJo >= 1: From the start this time. No head start for you. #sprecher:skaterJo #stimmung:laechelt|I don't play from the start, takes too long. #sprecher:skaterJo #stimmung:laechelt}
-{siegeMapleFallsSkaterJo >= 1: Loser gets the lemonade. #sprecher:skaterJo #stimmung:laechelt|You've got the better position. Loser gets the lemonade. #sprecher:skaterJo #stimmung:laechelt}
+{siegeMapleFallsSkaterJo >= 1: Loser buys the lemonade. #sprecher:skaterJo #stimmung:laechelt|You've got the better position. Loser buys the lemonade. #sprecher:skaterJo #stimmung:laechelt}
 * [“Deal.”]
     -> jo_duell
 * [“Another time.”]
@@ -277,7 +277,7 @@ A draw! That doesn't count – another one? #sprecher:skaterJo #stimmung:laechel
 === jo_koenigsrennen_regel ===
 ~ varianteKoenigsrennenGelernt = true
 Racing Kings. All the pieces start at the bottom on the first two ranks, the kings on the outside edges. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
-Whoever gets their king to the last rank first wins. If White gets there first, Black has one more move, and if he makes it too, it's a draw. Giving check isn't allowed. #sprecher:skaterJo #stimmung:laechelt
+Whoever gets their king to the last rank first wins. If White gets there first, Black gets one more move, and if Black makes it too, it's a draw. Giving check isn't allowed. #sprecher:skaterJo #stimmung:laechelt
 ->->
 
 === jo_koenigsrennen_erstmals ===
@@ -326,7 +326,7 @@ Another race? #sprecher:skaterJo #stimmung:laechelt
 === jo_limo ===
 ~ limoGefragt = true
 {ausgangMapleFallsSkaterJo == "niederlage":
-    Loser gets the lemonade. That's how it works here. #sprecher:skaterJo #stimmung:laechelt
+    Loser buys the lemonade. That's how it works here. #sprecher:skaterJo #stimmung:laechelt
 - else:
     The lemonade's actually on me. But I'm broke. #sprecher:skaterJo #stimmung:laechelt
     Will you get one? Then I'll tell you something. #sprecher:skaterJo #stimmung:laechelt
@@ -340,7 +340,7 @@ Ice-cold. Mr. Patel knows; the kiosk is up by the path. #sprecher:skaterJo #stim
 
 === jo_limo_gebracht ===
 ~ limoGebracht = true
-You hand Jo the cold lemon soda. She drinks half the bottle in one go and leans against the edge of the half-pipe. #sprecher:erzaehler
+You hand Jo the cold lemonade. She drinks half the bottle in one go and leans against the edge of the half-pipe. #sprecher:erzaehler
 {ausgangMapleFallsSkaterJo == "niederlage":
     I always attack. I don't like moving backward – that's just how it is. #sprecher:skaterJo #stimmung:laechelt #pause
     Not on my skateboard either. #sprecher:skaterJo #stimmung:laechelt

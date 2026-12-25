@@ -44,6 +44,7 @@ export default defineConfig({
     "verdeckungsfoto.spec.ts",
     "flohmarktprobe.spec.ts",
     "blickprobe.spec.ts",
+    "gespraechslauf.spec.ts",
     "gespraechsprobe.spec.ts",
     "busprobe.spec.ts",
     "pflichtpartieprobe.spec.ts",

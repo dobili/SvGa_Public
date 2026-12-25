@@ -375,7 +375,8 @@ Seit dem Clubkampf sind Wochen vergangen. Auf Mrs. Calloways Veranda stehen jetz
 Im Clubraum hat der Regen ans Fenster getrommelt, Woche um Woche. Coach Delgado hat Sam und Juno über die Schulter gesehen, Partie um Partie. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
 Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. Von Riverton hat sie seitdem nicht aufgehört zu reden. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 Es ist Oktober geworden. Heute ist schulfrei, und Juno steht mit gepacktem Rucksack neben dir an der Haltestelle. #sprecher:erzaehler #uhr:morgen #licht:tag
-Der Waldweg nach Riverton fängt am Steg in Cedar Creek an. Ich will das sehen, bevor alles umgebaut ist. Kommst du? #sprecher:juno #stimmung:nachdenklich
+Der Waldweg nach Riverton fängt am Steg in Cedar Creek an. #sprecher:juno #stimmung:nachdenklich
+Ich will das sehen, bevor alles umgebaut ist. Kommst du? #sprecher:juno #stimmung:nachdenklich
 * [„Ich hab das Brett dabei.“]
 * [„Was glaubst du, was da los ist?“]
     Keine Ahnung. Deswegen ja. #sprecher:juno #stimmung:nachdenklich

@@ -405,15 +405,16 @@ Wo waren wir? Richtig, du wolltest mir etwas zeigen. #sprecher:ambrose #stimmung
 === probe_matt_danach ===
 // Ambrose sitzt dem Helden nach jeder Aufgabe und nach der Partie am Brett gegenüber (25.12.2026,
 // vorher stand er hinter ihm). Die Karte baut sich dort neu auf, deshalb steht die Marke jedes Mal.
+// Der Held sitzt links: Sprach er das Brett von rechts an, stand er sonst auf Ambroses Stuhl (N61).
 ~ probeOffen = false
 {mapleFallsAmbroseMattBestanden:
     ~ selbsteinschaetzung = selbsteinschaetzung + 2
-    Der Turm auf die letzte Reihe, und der König kann nicht weg. Seine eigenen Bauern versperren ihm den Weg. #sprecher:ambrose #stimmung:stolz #stelle:ambrose>9,5>sitzt:links
+    Der Turm auf die letzte Reihe, und der König kann nicht weg. Seine eigenen Bauern versperren ihm den Weg. #sprecher:ambrose #stimmung:stolz #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
     So ein Matt heißt Grundreihenmatt. Noch eine Aufgabe, die ist schwerer. #sprecher:ambrose #stimmung:laechelt
     * [„Zeig her.“]
         -> probe_grundreihe
 - else:
-    Der Turm geht ganz nach hinten, und der König sitzt hinter seinen eigenen Bauern fest. So ein Matt heißt Grundreihenmatt. #sprecher:ambrose #stimmung:laechelt #stelle:ambrose>9,5>sitzt:links
+    Der Turm geht ganz nach hinten, und der König sitzt hinter seinen eigenen Bauern fest. So ein Matt heißt Grundreihenmatt. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
     Jetzt kennst du es. Das ist schon etwas. #sprecher:ambrose #stimmung:laechelt
     -> probe_schluss
 }
@@ -422,9 +423,9 @@ Wo waren wir? Richtig, du wolltest mir etwas zeigen. #sprecher:ambrose #stimmung
 ~ probeOffen = false
 {mapleFallsAmbroseGrundreiheBestanden:
     ~ selbsteinschaetzung = selbsteinschaetzung + 2
-    Erst opfert der Turm sich, damit der König ihn schlagen muss. Dann kommt die Dame auf die letzte Reihe. Sauber. #sprecher:ambrose #stimmung:ueberrascht #stelle:ambrose>9,5>sitzt:links
+    Erst opfert der Turm sich, damit der König ihn schlagen muss. Dann kommt die Dame auf die letzte Reihe. Sauber. #sprecher:ambrose #stimmung:ueberrascht #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
 - else:
-    Der Turm schlägt den Turm, der König muss zurückschlagen, und dann kommt die Dame auf die letzte Reihe. Wieder Grundreihenmatt. #sprecher:ambrose #stimmung:laechelt #stelle:ambrose>9,5>sitzt:links
+    Der Turm schlägt den Turm, der König muss zurückschlagen, und dann kommt die Dame auf die letzte Reihe. Wieder Grundreihenmatt. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
     Die war schwer. Viele Erwachsene sehen sie nicht. #sprecher:ambrose #stimmung:laechelt
 }
 -> probe_schluss
@@ -527,14 +528,14 @@ Nun? Die Figuren stehen, und ich habe Zeit – zu viel davon. #sprecher:ambrose 
 {ausgangMapleFallsErsteLektion:
 // Akt 1 als Aushängeschild (25.12.2026): Der erste Sieg war in zwei kühlen Zeilen vorbei. Jetzt sieht
 // der Spieler den König fallen, Ambrose freut sich, und erst danach kommt sein Lehrsatz.
-- "sieg": Auf dem Brett aus Licht neigt sich sein König und legt sich langsam auf die Seite. #sprecher:erzaehler #geist:ambrose #stelle:ambrose>9,5>sitzt:links
+- "sieg": Auf dem Brett aus Licht neigt sich sein König und legt sich langsam auf die Seite. #sprecher:erzaehler #geist:ambrose #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
 Geschlagen. In meiner ersten Partie seit einer Ewigkeit. #sprecher:ambrose #stimmung:ueberrascht #pause
 Er lacht. Es klingt, als hätte er vergessen, dass er das kann. #sprecher:erzaehler
 Du hast gewonnen, Kind. Genieß das einen Augenblick. #sprecher:ambrose #stimmung:stolz
 Glück ist der Anfang jeder Begabung. Der Rest ist Arbeit. #sprecher:ambrose #stimmung:laechelt
-- "remis": Remis. Weder du noch ich. #sprecher:ambrose #stimmung:laechelt #stelle:ambrose>9,5>sitzt:links
+- "remis": Remis. Weder du noch ich. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
 Für den ersten Abend ist das gar nicht übel. #sprecher:ambrose #stimmung:laechelt
-- else: Verloren. Gut. #sprecher:ambrose #stimmung:laechelt #stelle:ambrose>9,5>sitzt:links
+- else: Verloren. Gut. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
 Jetzt weißt du, was du lernen willst. #sprecher:ambrose #stimmung:laechelt
 }
 // Nach Länge der Partie (Spieltest „einstieg“, R2): zuegeMapleFallsErsteLektion setzt die Hülle

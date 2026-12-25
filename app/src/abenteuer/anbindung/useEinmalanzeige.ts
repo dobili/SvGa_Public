@@ -15,6 +15,8 @@ import { AuftragAbgebrochen } from "../../engine/engineDienst";
 import { offeneAnzeige } from "../regeln/kartendauer";
 import type { Kartensorte } from "../schnittstelle/karten";
 import type { Partiekarten } from "../schnittstelle/spielstand";
+import type { Partie } from "../../spiel/partie";
+import { mentoranzeige } from "./kartenablauf";
 import { kartenbild } from "./kartenwirken";
 import type { Kartenanzeige } from "./kartenwirkungen";
 import type { Dauerpartie, Kartenmarken } from "./useKartendauer";
@@ -26,6 +28,8 @@ interface Anzeigelage {
   readonly fen: string;
   readonly eigene: Color;
   readonly lage: Dauerpartie;
+  /** Die laufende Partie (Mentor-Zug nach dem Neuladen); null ohne. */
+  readonly partie: Partie | null;
 }
 
 /** Eine Anzeige: für genau eine Stellung oder (fen null) bis zum nächsten eigenen Zug. */
@@ -33,6 +37,28 @@ interface Einmal {
   readonly fen: string | null;
   readonly eigeneZuege: number;
   readonly marken: Kartenmarken;
+}
+
+/** Eine neu gerechnete Anzeige nach dem Neuladen. */
+interface Wiederbild {
+  readonly sorte: Kartensorte;
+  readonly bild: Kartenanzeige;
+  readonly werkzeug?: string;
+  /** Gilt bis zum nächsten eigenen Zug (Mentor-Zug), sonst nur für diese Stellung. */
+  readonly nachZug?: number;
+}
+
+/** Die Anzeige, die zur Stellung gehört: erst der Mentor-Zug, dann die einmalige Karte; sonst null. */
+async function wiederanzeige(a: Anzeigelage): Promise<Wiederbild | null> {
+  if (!a.karten) return null;
+  const mentor = a.partie && mentoranzeige(a.partie, a.karten);
+  const mentorsorte = a.sorten.find((s) => s.wirkung.art === "mentorzug");
+  if (mentor && mentorsorte)
+    return { sorte: mentorsorte, bild: mentor, nachZug: a.lage.eigeneZuege };
+  const offen = offeneAnzeige(a.karten, a.sorten, a.lage.halbzug);
+  if (!offen) return null;
+  const bild = await kartenbild(offen.sorte, a.fen, a.eigene, undefined, offen.werkzeug);
+  return bild ? { ...offen, bild } : null;
 }
 
 /** Gehört die Anzeige zur gezeigten Stellung? */
@@ -49,7 +75,7 @@ function gilt(e: Einmal, fen: string, eigeneZuege: number): boolean {
  * Beispiel: Flüstern gespielt, Seite neu geladen → die drei Pfeile stehen wieder da.
  */
 export function useEinmalanzeige(
-  { karten, sorten, fen, eigene, lage }: Anzeigelage,
+  { karten, sorten, fen, eigene, lage, partie }: Anzeigelage,
   beiWiederanzeige: (sorte: Kartensorte, bild: Kartenanzeige) => void,
 ): {
   readonly einmalig: Kartenmarken | null;
@@ -67,14 +93,12 @@ export function useEinmalanzeige(
   useEffect(() => {
     if (!bereit || lage.beendet || erledigt.current) return;
     erledigt.current = true;
-    const offen = offeneAnzeige(karten, sorten, lage.halbzug);
-    if (!offen) return;
-    const { sorte, werkzeug } = offen;
-    kartenbild(sorte, fen, eigene, undefined, werkzeug)
-      .then((bild) => {
-        if (!bild) return;
-        zeigeEinmal({ sorte, markierungen: bild.markierungen, werkzeug });
-        beiWiederanzeige(sorte, bild);
+    void wiederanzeige({ karten, sorten, fen, eigene, lage, partie })
+      .then((w) => {
+        if (!w) return;
+        const marken = { sorte: w.sorte, markierungen: w.bild.markierungen, werkzeug: w.werkzeug };
+        zeigeEinmal(marken, w.nachZug);
+        beiWiederanzeige(w.sorte, w.bild);
       })
       .catch((fehler: unknown) => {
         if (!(fehler instanceof AuftragAbgebrochen)) console.warn("Wiederanzeige:", fehler);

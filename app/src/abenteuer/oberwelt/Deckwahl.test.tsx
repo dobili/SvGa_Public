@@ -82,6 +82,26 @@ describe("Deckwahl: Vorgaben nur aus der Grundstellung (R24, Kartenprobe 25.12.2
   });
 });
 
+describe("Deckwahl: nur Karten für nachher (N75)", () => {
+  it("sagt bei einer Sanduhr allein nicht „noch keine Karten“", () => {
+    const html = (besitz: typeof BESITZ) =>
+      renderToStaticMarkup(
+        <Deckwahl
+          besitz={besitz}
+          sorten={SORTEN}
+          mitKarten
+          zeitwahl={false}
+          beiWahl={() => undefined}
+          beiAbbruch={() => undefined}
+        />,
+      );
+    expect(html([{ kennung: "sanduhr", anzahl: 1, erhalten: "" }])).toContain(
+      "Du hast keine Karten für diese Partie.",
+    );
+    expect(html([])).toContain("Du hast noch keine Karten.");
+  });
+});
+
 describe("Deckwahl: Rückweg", () => {
   it("zeigt immer einen Knopf „Zurück“ (Affentest: sonst nur über die Zurück-Taste)", () => {
     const html = zeichne(false);

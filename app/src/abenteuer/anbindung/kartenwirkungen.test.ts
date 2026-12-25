@@ -1,11 +1,12 @@
 // Werkzeugkarten und Nullzug (docs/spiel/11, K1, K2, K6) ohne Engine; Was droht? mit Stockfish.
 import { afterAll, describe, expect, it } from "vitest";
-import { rechneKandidatenruhe } from "../../engine/kandidatenruhe";
+import { rechneKandidatenruhe, type Kandidatenruhe } from "../../engine/kandidatenruhe";
 import { festeTiefe, nodeEngine } from "../../engine/nodeEngine.testhilfe";
 import type { Bewerter } from "../../engine/ruhe";
 import { stellungAusFen } from "../../schach/stellung";
 import type { Partie } from "../../spiel/partie";
 import {
+  drohart,
   drohung,
   drohungsanzeige,
   istEchteDrohung,
@@ -75,20 +76,20 @@ describe("Was droht? (Befund des Autors 9.12.2026: immer den Zug zeigen und eino
   const NULLZUG = "4k3/8/8/1b6/8/8/1P6/4K3 b - - 0 1";
 
   it("eine echte Drohung: roter Pfeil, Zug mit deutschen Figurenbuchstaben", () => {
-    const anzeige = drohungsanzeige("4k3/8/8/8/1b6/8/3P4/4K3 b - - 0 1", "b4d2", true);
+    const anzeige = drohungsanzeige("4k3/8/8/8/1b6/8/3P4/4K3 b - - 0 1", "b4d2", "droht");
     expect(anzeige.markierungen).toEqual([{ typ: "pfeil", farbe: "rot", von: "b4", nach: "d2" }]);
     expect(anzeige.text).toBe("Der Gegner will Lxd2+ spielen.");
   });
 
   it("ein ruhiger Zug wird trotzdem gezeigt, blau und ohne Drohung", () => {
-    const anzeige = drohungsanzeige(NULLZUG, "e8d7", false);
+    const anzeige = drohungsanzeige(NULLZUG, "e8d7", "ruhig");
     expect(anzeige.markierungen).toEqual([{ typ: "pfeil", farbe: "blau", von: "e8", nach: "d7" }]);
     expect(anzeige.text).toContain("Kd7");
     expect(anzeige.text).toContain("gewinnt nicht sofort etwas");
   });
 
   it("ohne Zug der Engine: kein Pfeil, ehrlicher Satz", () => {
-    expect(drohungsanzeige(NULLZUG, null, false).markierungen).toEqual([]);
+    expect(drohungsanzeige(NULLZUG, null, "ruhig").markierungen).toEqual([]);
   });
 });
 
@@ -112,6 +113,19 @@ describe("Was droht? Drohung heißt Material gewinnen oder mattsetzen (Kapitel 1
   ])("%s: %s ist %s", async (_name, nullzug, farbe) => {
     const anzeige = await drohung(vorNullzug(nullzug), bewerter);
     expect(anzeige.markierungen).toMatchObject([{ typ: "pfeil", farbe }]);
+  });
+
+  it("Te8 gewinnt den Springer, dann wird Schwarz matt: der Satz behauptet nichts", async () => {
+    const fen = "1q3r1k/4Nppp/8/7Q/8/3R4/5PPP/6K1 b - - 0 1";
+    const ruhe = await rechneKandidatenruhe(bewerter, fen, "f8e8", 1);
+    expect(ruhe && drohart(ruhe, "black")).not.toBe("droht");
+    expect(drohart({ ...(ruhe as Kandidatenruhe), bilanz: 3, matt: "wird" }, "black")).toBe(
+      "offen",
+    );
+    expect(drohart({ ...(ruhe as Kandidatenruhe), bilanz: 0, matt: "wird" }, "black")).toBe(
+      "ruhig",
+    );
+    expect(drohungsanzeige(fen, "f8e8", "offen").text).not.toContain("gewinnt nicht");
   });
 
   it("ein bloßer Tausch ist keine Drohung (dxe4)", async () => {
@@ -141,5 +155,7 @@ describe("Was droht? Drohung heißt Material gewinnen oder mattsetzen (Kapitel 1
     };
     const anzeige = await drohung("8/7P/8/4n3/8/8/k7/2K5 b - - 0 1", kaputt);
     expect(anzeige.markierungen).toMatchObject([{ farbe: "blau" }]);
+    expect(anzeige.text).toContain("spielte er h8=D");
+    expect(anzeige.text).not.toContain("gewinnt nicht");
   });
 });

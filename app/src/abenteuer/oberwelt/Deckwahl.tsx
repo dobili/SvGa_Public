@@ -221,7 +221,7 @@ export function Deckwahl({
           </p>
         )}
         {!mitKarten ? null : waehlbar.length === 0 ? (
-          <p>{tSpiel("deck.keine")}</p>
+          <p>{tSpiel(besitz.length > 0 ? "deck.keineFuerPartie" : "deck.keine")}</p>
         ) : (
           <Kartenfaecher
             beschriftung={tSpiel("deck.titel")}

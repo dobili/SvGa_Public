@@ -120,7 +120,7 @@ export async function drohung(fen: string, bewerter: Bewerter = engine): Promise
   const uci = (await bewerter.bewerte(nullzug, RECHENZEIT_MS, 1)).besterZug ?? null;
   const ruhe = uci ? await bisZurRuheGerechnet(bewerter, nullzug, uci) : null;
   const gegner = nullzug.split(" ")[1] === "w" ? "white" : "black";
-  return drohungsanzeige(nullzug, uci, ruhe !== null && istEchteDrohung(ruhe, gegner));
+  return drohungsanzeige(nullzug, uci, ruhe ? drohart(ruhe, gegner) : "offen");
 }
 
 /** Der Zug des Gegners bis zur Ruhe; null bei einem Fehler der Engine (abgebrochen wird weiter). */
@@ -158,6 +158,26 @@ export function istEchteDrohung(
 }
 
 /**
+ * Wie der Zug des Gegners eingeordnet wird: „droht“ (rot), „ruhig“ (blau, „gewinnt nicht sofort
+ * etwas“) oder „offen“ (blau, ohne Aussage): Die Rechnung scheiterte, oder er gewinnt Material und
+ * wird danach matt; „gewinnt nichts“ wäre dann behauptet (App-Chat, 25.12.2026).
+ */
+export type Drohart = "droht" | "ruhig" | "offen";
+
+/** Die Art zu einem gerechneten Zug. Beispiel: Te8 gewinnt den Springer, wird aber matt → „offen“. */
+export function drohart(ruhe: Kandidatenruhe, gegner: Color): Drohart {
+  if (istEchteDrohung(ruhe, gegner)) return "droht";
+  return ruhe.bilanz > 0 ? "offen" : "ruhig";
+}
+
+/** Der Satz je Einordnung. */
+const DROHSATZ: Readonly<Record<Drohart, string>> = {
+  droht: "karte.drohung.zug",
+  ruhig: "karte.drohung.ruhig",
+  offen: "karte.drohung.offen",
+};
+
+/**
  * Anzeige zum besten Zug des Gegners in der Stellung mit ihm am Zug (`nullzug`, mitGegnerAmZug):
  * eine echte Drohung (istEchteDrohung) als roter Pfeil mit „Der Gegner will … spielen“, sonst sein
  * Plan als blauer Pfeil mit ruhigem Satz. Der Zug steht in der Notation der Sprache des Spiels.
@@ -165,16 +185,16 @@ export function istEchteDrohung(
  * würde nur f6 ziehen → blau mit „f6“.
  * Sonderfall: ohne Zug der Engine (kein Zug, Fehler) der Satz „keine Drohung“ ohne Pfeil.
  */
-export function drohungsanzeige(nullzug: string, uci: string | null, echt: boolean): Kartenanzeige {
+export function drohungsanzeige(nullzug: string, uci: string | null, art: Drohart): Kartenanzeige {
   const san = uci ? uciZuSan(nullzug, uci) : null;
   if (!uci || !san) return { markierungen: [], text: tSpiel("karte.drohung.keine") };
   const pfeil: Markierung = {
     typ: "pfeil",
-    farbe: echt ? "rot" : "blau",
+    farbe: art === "droht" ? "rot" : "blau",
     von: uci.slice(0, 2),
     nach: uci.slice(2, 4),
   };
-  const text = tSpiel(echt ? "karte.drohung.zug" : "karte.drohung.ruhig", {
+  const text = tSpiel(DROHSATZ[art], {
     zug: sanInSprache(san, spielsprache()),
   });
   return { markierungen: [pfeil], text };

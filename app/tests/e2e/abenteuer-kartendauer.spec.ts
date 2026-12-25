@@ -347,6 +347,9 @@ test("Neuladen, Schutzengel, Zweite Chance und Mentor-Zug (Kartenprobe 25.12.202
   });
   await expect(amBrett).toContainText("Ambroses Zug");
   await foto(page, "9-mentorzug");
+  await ladeNeu(page);
+  await expect(satz).toHaveText(/^Ich spiele .+\.$/, { timeout: ENGINE_FRIST });
+  await expect(amBrett).toContainText("Ambroses Zug");
   await ziehe(page);
   await expect(satz).toHaveCount(0);
   await expect(amBrett).toHaveCount(0);

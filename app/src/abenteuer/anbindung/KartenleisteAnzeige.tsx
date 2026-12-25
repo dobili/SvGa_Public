@@ -169,7 +169,7 @@ export function KartenleisteAnzeige({
   // Die Anzeige der zuletzt gespielten oder eingesetzten Karte ohne Dauer (useEinmalanzeige.ts),
   // mit Sorte und Werkzeug für die Zeichenerklärung am Brett (Brettzeichen.tsx).
   const { einmalig, zeigeEinmal } = useEinmalanzeige(
-    { karten, sorten: decksorten, fen: steuerung.fen, eigene, lage },
+    { karten, sorten: decksorten, fen: steuerung.fen, eigene, lage, partie },
     (sorte, bild) => melde(meldungstext([], bild.text ? [bild.text] : [], sorte, true)),
   );
   useBrettanzeige(

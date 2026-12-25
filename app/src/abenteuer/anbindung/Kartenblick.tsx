@@ -50,6 +50,7 @@ export function Kartenblick({
   grundwerte,
   aktionen,
   kopf,
+  frei = false,
 }: {
   readonly sorte: Kartensorte;
   readonly ansicht: Kartenansicht;
@@ -66,6 +67,8 @@ export function Kartenblick({
   readonly aktionen?: readonly Blickknopf[];
   /** Zeile über der Karte, etwa „Neue Karte!“ (oberwelt/useKartenvorstellung.tsx); fehlt: keine. */
   readonly kopf?: string;
+  /** Freie Karte der Begegnung (R29): Ambrose zieht nicht, er ist nur da. */
+  readonly frei?: boolean;
 }) {
   const knoepfe: readonly Blickknopf[] = aktionen ?? [
     {
@@ -116,7 +119,7 @@ export function Kartenblick({
         <p className="abenteuer-kartenblick-spruch">{tSpiel(sorte.spruch)}</p>
         <p className="abenteuer-kartenblick-erklaerung">
           {ambroseDa && <strong>{tSpiel("faecher.ambrose")}</strong>}{" "}
-          {tSpiel(`karte.${sorte.kennung}.erklaerung`)}
+          {tSpiel(frei ? "karte.mentorzug.erklaerungFrei" : `karte.${sorte.kennung}.erklaerung`)}
         </p>
         {beiErklaeren && (
           <button

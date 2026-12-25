@@ -101,7 +101,7 @@ Wherever the floor is dry. #sprecher:okafor #stimmung:laechelt
 === ordnen_wahl ===
 She reads out the years. “1972.” #sprecher:erzaehler
 * [To the left]
-    Right. #sprecher:okafor #stimmung:laechelt
+    No. To the right. #sprecher:okafor #stimmung:laechelt
 * [To the right]
     Good. #sprecher:okafor #stimmung:laechelt
 - One box is so soaked that the bottom gives way. Newspapers slide out, brown and soft as autumn leaves. #sprecher:erzaehler
@@ -110,7 +110,7 @@ She reads out the years. “1972.” #sprecher:erzaehler
 * [Leave them lying]
 - Those are lost. You can't save everything. #sprecher:okafor #stimmung:bitter
 She says it calmly. But she picks up every single one anyway. #sprecher:erzaehler #pause:2
-The last box sits all the way at the back on a shelf. It says “1850 to 1859”. #sprecher:erzaehler
+The last box sits all the way at the back on a shelf. It says “1850 to 1859.” #sprecher:erzaehler
 It stayed dry. #sprecher:erzaehler
 * [Set it carefully on the table]
 * [Carry it under the lamp]
@@ -119,7 +119,7 @@ It stayed dry. #sprecher:erzaehler
 === ordnen_fertig ===
 ~ archivGeordnet = true
 Where I come from we say: whoever only watches their own path falls into the hole beside it. #sprecher:okafor #stimmung:nachdenklich
-I read the calendar and never looked in the box next to it. #sprecher:okafor #stimmung:bitter
+I read the almanac and never looked in the box next to it. #sprecher:okafor #stimmung:bitter
 I have to go up. Otherwise Prudence will close out the register wrong. #sprecher:okafor #stimmung:laechelt
 You'll find your way. #sprecher:okafor #stimmung:laechelt
 // Gehweg (gehweg.karten.test.ts, 7.12.2026): Das Ziel 10,2 lag in der Wand an der Treppe,
@@ -136,7 +136,7 @@ Her steps on the wooden stairs. Then nothing. #sprecher:erzaehler #pause:2 #gehe
 // Plausibilität Akt 1 (11.12.2026): woher eine Zeitung aus New Orleans in einen Keller in Cedar Creek kommt.
 Below the years on the lid, smaller: “Estate of a collector. Chess papers from the South.” #sprecher:erzaehler
 In the box lies a newspaper. Four pages, thin, the print so small it swims before your eyes. #sprecher:erzaehler
-“Crescent City Herald”. A date in October 1858. At the very bottom of the box lies a booklet. #sprecher:erzaehler
+“Crescent City Herald.” A date in October 1858. At the very bottom of the box lies a booklet. #sprecher:erzaehler
 -> erzaehlung_1858
 
 === erzaehlung_1858 ===
@@ -219,7 +219,7 @@ He wrote back. One word. #sprecher:ambrose #stimmung:bitter
 }
 
 === programmheft_zu ===
-A thin, yellowed booklet. It's in a box you're not supposed to open yet. #sprecher:erzaehler
+{archivGeordnet or nadelCedarCreek > 0:A thin, yellowed booklet, at the very bottom of the box. First the newspaper on top.|A thin, yellowed booklet. It's in a box you're not supposed to open yet.} #sprecher:erzaehler
 -> END
 
 === erinnerung ===
@@ -284,11 +284,11 @@ That is chess. Not all this counting. #sprecher:ambrose #stimmung:laechelt
 {ambroseNenntNamen: -> END}
 ~ ambroseNenntNamen = true
 Above you the clock strikes. You don't count. #sprecher:erzaehler #klang:turmuhr #musik:aus
-You put the newspaper back, the program on top. #sprecher:erzaehler
+You put the program back, the newspaper on top. #sprecher:erzaehler
 As you go to close the lid, he says: #sprecher:erzaehler
 {held}. #sprecher:ambrose #stimmung:nachdenklich #pause:2
-He has never called you by name before. Always just “child”. #sprecher:erzaehler
-Or “apprentice”. #sprecher:erzaehler
+He has never called you by name before. Always just “child.” #sprecher:erzaehler
+Or “apprentice.” #sprecher:erzaehler
 * [“Yes?”]
 * [Leave the lid open]
 - I've never told anyone that. #sprecher:ambrose #stimmung:nachdenklich

@@ -50,9 +50,12 @@ export function useWiedereinstieg(k: Oberweltkern, frei: boolean): void {
     const zeile = erinnerungNachPause(stand, welt.daten.quests, new Date());
     if (!zeile) return;
     k.setzeMeldung(
-      tSpiel("wiedereinstieg.meldung", {
+      tSpiel(`wiedereinstieg.${zeile.rueckblick?.von ?? "meldung"}`, {
         titel: tSpiel(zeile.titel),
         schritt: tSpiel(zeile.schritt),
+        rueckblick: zeile.rueckblick
+          ? tSpiel(zeile.rueckblick.text, { held: stand.held.name })
+          : "",
       }),
     );
     // Kern bleibt gleich; es zählen Stand, Welt und ob sie frei ist.

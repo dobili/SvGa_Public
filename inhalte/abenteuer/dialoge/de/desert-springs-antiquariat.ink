@@ -84,7 +84,7 @@ Dann kam immer ein Buch dazwischen. #sprecher:okoro #stimmung:laechelt
 {gefundenUmschlag:
     Du legst den Umschlag aus Ironwood auf den Schalter. Mr. Okoro sieht ihn lange an. #sprecher:erzaehler
 }
-Warte. Ich hole sie dir herauf. #sprecher:okoro #stimmung:neutral
+Warte. Ich hole dir die Kiste herauf. #sprecher:okoro #stimmung:neutral
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe; seit der Theke mit Klappe (S3) bleibt Okoro dahinter, die Luke liegt hinter dem Schalter.
 Er klappt hinter dem Schalter eine Bodenluke auf und holt eine staubige Kiste herauf. #sprecher:erzaehler
 Er stellt sie auf den Schalter. In der Kiste Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel
@@ -124,8 +124,8 @@ Du liest laut, bei einer Glühbirne, für jemanden, der sehr lange gewartet hat.
 „Ich habe sieben Jahre und diese Partie gebraucht, um zu begreifen, dass es Mut war. Und dass ich davon zu wenig habe.“ #sprecher:erzaehler
 „Ein Endspiel spielt man nicht mit der Post. Kommen Sie nach Norden.“ #sprecher:erzaehler
 „Wir spielen die letzten Züge an einem Brett, von Angesicht zu Angesicht. Ich lasse ein Zimmer richten.“ #sprecher:erzaehler
-„Ich warte. J.“ #sprecher:erzaehler
-„Hale“ #sprecher:erzaehler #pause:5
+„Ich warte.“ #sprecher:erzaehler
+„J. Hale“ #sprecher:erzaehler #pause:5
 Ambrose hat die Hand vor den Mund gelegt. Seine Schultern beben, und du hörst nichts, das ist schlimmer. #sprecher:erzaehler #bild:aus #pause:3 #geist:ambrose
 Er hat gewartet. #sprecher:ambrose #stimmung:riss #musik:ambrose.hale
 Er hat wirklich gewartet. Er hat ein Zimmer richten lassen. #sprecher:ambrose #stimmung:ueberrascht
@@ -210,7 +210,7 @@ Spielt eine Partie. Ihr zwei. Dann sehe ich, wer ihr seid. #sprecher:okoro #stim
 -> kiste_revanche_angebot
 
 === kiste_revanche_angebot ===
-{ausgangCapitalArenaFinale == "sieg":Revanche. Seit dem Finale schulde ich dir eine.|Noch eine. Seit dem Finale will ich wissen, ob es Glück war.} #sprecher:victor #stimmung:laechelt
+{ausgangCapitalArenaFinale == "sieg":Revanche. Seit dem Finale schuldest du mir eine.|Noch eine. Seit dem Finale will ich wissen, ob es Glück war.} #sprecher:victor #stimmung:laechelt
 * [„Stell auf.“]
     ~ beginnePartie("desertSprings.revanche")
     {rivale} setzt sich dir gegenüber, so gerade wie die Schrift auf der Karte. #sprecher:erzaehler
@@ -228,7 +228,7 @@ Spielt eine Partie. Ihr zwei. Dann sehe ich, wer ihr seid. #sprecher:okoro #stim
 - ausgangDesertSpringsRevanche == "remis":
     Remis. Das trag ich mir ein. Gegen dich ist das ein Ergebnis. #sprecher:victor #stimmung:laechelt
 - else:
-    Revanche geglückt. Aber du hast es mir schwer gemacht. #sprecher:victor #stimmung:laechelt
+    {ausgangCapitalArenaFinale == "sieg":Revanche geglückt.|Es war kein Glück.} Aber du hast es mir schwer gemacht. #sprecher:victor #stimmung:laechelt
 }
 Mr. Okoro hat die ganze Zeit hinter seinem Tresen zugesehen. Jetzt nimmt er die Brille ab. #sprecher:erzaehler
 Ihr spielt wie Leute, nicht wie Firmen. #sprecher:okoro #stimmung:laechelt
@@ -236,14 +236,18 @@ Wartet. Ich hole Kiste sieben herauf. #sprecher:okoro #stimmung:laechelt
 -> kiste_keller
 
 === kiste_keller_angebot ===
-Kiste sieben. Mr. Okoro holt sie herauf. #sprecher:victor #stimmung:ernst
--> kiste_keller
+Kiste sieben. Das Heft liegt noch da. #sprecher:victor #stimmung:ernst
+-> kiste_keller_wahl
 
 === kiste_keller ===
 Mr. Okoro stellt die siebte Kiste auf den Tresen. Sie ist die schwerste von allen. #sprecher:erzaehler #schwenk:okoro
 Obenauf liegt ein Heft mit Leineneinband: Brückenrechnungen, Lastfälle, Nieten. Dazwischen Endspielstudien, sauber wie mit dem Lineal gezogen. #sprecher:erzaehler
 Auf einer Seite steht eine Studie ohne Lösung. Nur ein Satz darunter: „Wer am Zug ist, gewinnt. Für den, der nach mir kommt.“ #sprecher:erzaehler
-{rivale} schiebt dir das Heft hin. Zusammen? #sprecher:erzaehler
+{rivale} schiebt dir das Heft hin. #sprecher:erzaehler
+Zusammen? #sprecher:victor #stimmung:laechelt
+-> kiste_keller_wahl
+
+=== kiste_keller_wahl ===
 + [Die Studie lösen]
     ~ beginneAufgaben("desertSprings.kisteSieben")
     -> END
@@ -255,7 +259,8 @@ Auf einer Seite steht eine Studie ohne Lösung. Nur ein Satz darunter: „Wer am
 // gelöst das Ende.
 === kiste_keller_danach ===
 {desertSpringsKisteSiebenBestanden: -> kiste_ende}
-{rivale} tippt auf das Brett. Da fehlt noch was. Der alte Hale hätte das gesehen. #sprecher:erzaehler
+{rivale} tippt auf das Brett. #sprecher:erzaehler
+Da fehlt noch was. Der alte Hale hätte das gesehen. #sprecher:victor #stimmung:nachdenklich
 Noch mal. Mit Lineal, wie er. #sprecher:victor #stimmung:ernst
 + [„Noch einmal.“]
     ~ beginneAufgaben("desertSprings.kisteSieben")
@@ -275,7 +280,7 @@ Nimm es mit. Ein Nachlass gehört dem, der weiterspielt. #sprecher:okoro #stimmu
 // Plausibilität (11.12.2026): Der Nachlass gehört {rivale}; {rv_er} gibt den Rechenschieber selbst weiter, mit Grund.
 Unter dem Heft liegt noch etwas. {rivale} nimmt es heraus und hält es dir hin. #sprecher:erzaehler
 Ein Rechenschieber aus Holz, mit einer Kerbe am Rand, wo ein Daumen ihn hundert Jahre lang gehalten hat. #sprecher:erzaehler
-Nimm du ihn. Du hast die Studie mitgerechnet, ich hab nur zugesehen. #sprecher:victor #stimmung:laechelt
+Nimm du ihn. Du hast die Studie gelöst, ich hab nur zugesehen. #sprecher:victor #stimmung:laechelt
 ~ gibFund("rechenschieber")
 Ich nehme den Bus zurück nach Silicon Bay. Ich schreib dir wieder eine Karte. #sprecher:victor #stimmung:laechelt
 {rivale} geht mit dem Heft hinaus. #sprecher:erzaehler #gehe:victor>antiquariatAusgang>nebenbei

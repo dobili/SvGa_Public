@@ -122,6 +122,8 @@ div.startleiste-wer {
 
 /* Der Name darf in eine zweite Zeile: „Mensch (beide Seiten selbst)“ war abgeschnitten. */
 .startleiste-text strong {
+  hyphens: auto;
+  overflow-wrap: break-word;
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;

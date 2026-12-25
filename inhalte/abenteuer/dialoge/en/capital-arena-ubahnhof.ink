@@ -123,7 +123,8 @@ Just came down the stairs from the arena. Hasn't said a word, but their clock is
     -> END
 
 === mo_victor ===
-~ kreidenachtErledigt = true
+// Prüfrunde 24.12.2026: {rivale} sitzt nach Runde drei sichtbar am Tisch (orte.json victorKreide) und
+// geht am Ende die Treppe hinauf; der Merker steht deshalb erst am Schluss.
 After the last move, your opponent pulls back the hood. It's {rivale}. #sprecher:erzaehler
 {ausgangCapitalArenaKreidenacht3:
 - "sieg": {rivale} lost, and is smiling anyway. #sprecher:erzaehler
@@ -138,10 +139,12 @@ And for the clock. #sprecher:mo #stimmung:laechelt
 ~ gibKarte("sanduhr")
 ~ gibFund("fotoKreidenacht")
 Mo holds up an instant photo: {rivale} and you at the folding table, both with chalk on your fingers. She presses it into your hand. #sprecher:erzaehler #gehe:mo>held
+{rv_Er} nods to you and climbs the stairs. #sprecher:erzaehler #gehe:victorKreide>ubahnAusgang>nebenbei
 {not abschiedGesehen:
     Nobody here asks for a name. Two people and a board. #sprecher:ambrose #stimmung:friedlich
     That's how it was in the coffeehouse, too. #sprecher:ambrose #stimmung:friedlich
 }
+~ kreidenachtErledigt = true
 -> END
 
 === mo_danach ===

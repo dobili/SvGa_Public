@@ -76,7 +76,6 @@ STATIST_ALS_FIGUR: dict[tuple[str | None, str], str] = {
     # Mr. Pike am Fährhäuschen ist der Fährmann der Inselfähre (docs/spiel/orte/silicon-bay.md).
     ("siliconBay.hafen", "pike"): "faehrmann",
     # Der Blitzspieler mit Kapuze ist {rivale}; er zieht sie nach der dritten Runde ab (mo_victor).
-    ("capitalArena.ubahnhof", "zuschauer"): "victor",
 }
 # Sprecher, die eine Figur unter anderem Namen ist (Tessa heißt, bis sie sich vorstellt, „Joggerin“).
 SPRECHER_ALS_FIGUR = {"joggerin": "tessa"}

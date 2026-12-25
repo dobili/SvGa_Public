@@ -239,19 +239,27 @@ Auf dem Brett aus Licht stellen sich die Figuren zu einer neuen Stellung auf. #s
 // Probe als Angebot), „wiedersehen“ (Neues Spiel+, dann die erste Lektion), sonst Ende (Gespräch
 // allein mit Ambrose, ambrose_rat).
 === regeln_menue ===
-- (menue)
+-> menue
+
+// Zurück im Menü eine kurze Zeile (Prüfrunde 24.12.2026): Unter der langen Erklärung lag die letzte
+// Antwort sonst unter dem Rand.
+= nochmal
+Was noch? #sprecher:ambrose #stimmung:laechelt
+-> menue
+
+= menue
 + [„Wie ziehen die Figuren?“]
     -> figuren_menue ->
-    -> menue
+    -> nochmal
 + [„Was ist das Ziel?“]
     -> regel_ziel ->
-    -> menue
+    -> nochmal
 + [„Was ist die Rochade?“]
     -> regel_rochade ->
-    -> menue
+    -> nochmal
 + [„Was ist en passant?“]
     -> regel_en_passant ->
-    -> menue
+    -> nochmal
 + [„Das reicht, lass uns weitermachen.“]
     -> regeln_ende
 
@@ -335,7 +343,8 @@ Schwarz ist am Zug und kann nirgendwohin. Kein Schach, kein Zug: Das ist ein Une
 === regel_rochade ===
 Die Rochade. Einmal in der Partie dürfen König und Turm zusammen ziehen. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade
 Der König geht zwei Felder zur Seite, und der Turm stellt sich auf der anderen Seite direkt neben ihn. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade.1
-Das geht nur, wenn beide noch nicht gezogen haben, nichts dazwischen steht und der König nicht durch ein Schach muss. Zur anderen Seite heißt sie lange Rochade. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
+Das geht nur, wenn beide noch nicht gezogen haben und nichts dazwischen steht. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
+Und der König darf nicht im Schach stehen und auf seinem Weg kein angegriffenes Feld betreten. Zur anderen Seite heißt sie lange Rochade. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
 ->->
 
 === regel_en_passant ===
@@ -684,7 +693,7 @@ Du hast es ihm erklärt, nicht ich. Wie hast du es gesagt? #sprecher:ambrose #st
 * [„Die Dame läuft allein über einen leeren Platz.“]
     Und jeder kann auf sie zeigen. Während die anderen in Ruhe ihre Leute aufstellen. #sprecher:ambrose #stimmung:laechelt
 * [„Ich hab erzählt, wie es mir ging.“]
-    Vor zwei Wochen wusstest du es selbst nicht. Deshalb hat er dir zugehört. #sprecher:ambrose #stimmung:laechelt
+    Vor ein paar Tagen wusstest du es selbst nicht. Deshalb hat er dir zugehört. #sprecher:ambrose #stimmung:laechelt
 - Er schweigt einen Moment. Dann klingt er beinahe verlegen. #sprecher:erzaehler
 Das war gut. Besser, als ich es erklärt hätte. #sprecher:ambrose #stimmung:lacht
 Ich hätte ihm von Morphy erzählt, und er wäre eingeschlafen. #sprecher:ambrose #stimmung:lacht
@@ -718,7 +727,7 @@ Ich hätte ihm von Morphy erzählt, und er wäre eingeschlafen. #sprecher:ambros
 ~ epilogHerbst = true
 Im Herbst werden die Ahornbäume an der Birch Lane wieder rot. Erst an den Rändern. #sprecher:erzaehler #musik:mapleFalls.herbst #szenenbild:epilogHerbst #uhr:15+1
 Du hörst den Wasserfall noch immer. #sprecher:erzaehler
-Auf Mrs. Calloways Veranda verliert sie jeden Nachmittag gegen einen Achtjährigen. In Raum zwölf bringt Carla den Neuen das Zählen bei. #sprecher:erzaehler #szenenbild:epilogVeranda
+Auf ihrer Veranda verliert Mrs. Calloway jeden Nachmittag gegen einen Achtjährigen. In Raum zwölf bringt Carla den Neuen das Zählen bei. #sprecher:erzaehler #szenenbild:epilogVeranda
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 66): Im Szenenbild sind vier Kinder zu sehen, nicht acht.
 In einem Keller in Silicon Bay unterrichtet eine Frau acht Kinder bei einem Heizlüfter. #sprecher:erzaehler #szenenbild:epilogKellerLehrerin
 Eines davon hatte früher zwei Titel und kommt jetzt jeden Tag. #sprecher:erzaehler
@@ -759,7 +768,7 @@ Der weiße König ist schwer, unten mit Blei ausgegossen, und das Kreuz auf sein
 * [„Setz dich. Du hast Weiß.“]
 // Spieltest 9.12.2026 (Nr. 65): Lily geht an den Stuhl am Tisch und setzt sich (#stelle … >sitzt, stellschicht.ts).
 - Lily geht um den Tisch herum zum Stuhl dir gegenüber. #sprecher:erzaehler #gehe:lilyDachboden>10,6
-Sie setzt sich ganz vorn auf die Kante und sieht auf zweiunddreißig Dinge, von denen ihr keines etwas sagt. #sprecher:erzaehler #stelle:lilyDachboden>9,7>sitzt:links
+Sie setzt sich ganz vorn auf die Kante und sieht auf zweiunddreißig Dinge. Nur die Springer sagen ihr etwas. #sprecher:erzaehler #stelle:lilyDachboden>9,6>sitzt:links
 Und jetzt? #sprecher:lily #stimmung:nachdenklich
 Durch das runde Fenster fällt das Licht. Der Staub hängt in der Luft wie etwas, das sich entschieden hat, nicht zu fallen. #sprecher:erzaehler
 * [„Schau nicht auf alles. Stell eine Frage.“]

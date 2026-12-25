@@ -176,8 +176,8 @@ Zwischen den Büchern liegen eine alte Schachuhr, ein abgegriffenes Schachbuch u
 // „steg“); der Hinweis muss dann allein verständlich sein: wohin und warum erst dorthin. Er kommt
 // wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
-Ambrose bleibt am Geländer stehen und sieht aufs Wasser. Er sagt nichts. #sprecher:erzaehler #pause:2
-Unten im Archiv der Bibliothek steht noch der Karton mit den Jahren 1850 bis 1859. Erst der, denkst du. Dann der Steg. #sprecher:erzaehler
+Ambrose bleibt stehen und sieht hinüber zum Steg. Er sagt nichts. #sprecher:erzaehler #schwenk:47,14 #geist:ambrose #pause:2
+Unten im Archiv der Bibliothek steht noch der Karton mit den Jahren 1850 bis 1859. Erst der, denkst du. Dann der Steg. #sprecher:erzaehler #schwenk:held
 -> END
 
 // Befund des Autors 30.11.2026: Im Vorbeigehen beginnt der Abend am Steg von selbst; wer nur zu Rosa
@@ -185,11 +185,11 @@ Unten im Archiv der Bibliothek steht noch der Karton mit den Jahren 1850 bis 185
 // ist ein Gedanke: Ambrose hört ihn, Juno nicht. Wer den Steg selbst ansieht (Aktionsknopf), will
 // hin: ohne Frage gleich ende_akt1.
 === steg_abend ===
-Ambrose bleibt am Geländer stehen und sieht aufs Wasser, als warte er auf etwas. #sprecher:erzaehler
+Ambrose bleibt stehen und sieht hinüber zum Steg, als warte dort etwas. #sprecher:erzaehler #schwenk:47,14 #geist:ambrose
 * [Mit ihm auf den Steg gehen]
     -> ende_akt1
 * [Gleich. Erst noch etwas anderes. #gedanke]
-    Er nickt, ohne sich umzudrehen. #sprecher:erzaehler
+    Er nickt, ohne sich umzudrehen. #sprecher:erzaehler #schwenk:held #geist:ambrose
     -> END
 
 === sterne_angebot ===
@@ -366,7 +366,7 @@ Später, denkst du. Aber nicht mehr lange. #sprecher:erzaehler
 // Zeitereignisse (Befund des Autors 20.12.2026): Die Wochen bis Oktober vergehen hier, nach der
 // Heimfahrt. Vorher erzählte sie der Waldweg (zedernwald), wenn {held} schon allein nach Cedar Creek
 // gegangen war: „Ihr seid mit dem Bus gefahren“, und die Wochen vergingen am Waldrand.
-Seit dem Clubkampf sind Wochen vergangen. Der September ist vergangen; Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+Seit dem Clubkampf sind Wochen vergangen. Der September ist vorbei; Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 Auf Mrs. Calloways Veranda stehen jetzt Kürbisse. Sie verliert jeden Nachmittag gegen einen Achtjährigen und freut sich darüber. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
 Im Clubraum hat der Regen ans Fenster getrommelt, Woche um Woche. Coach Delgado hat Sam und Juno über die Schulter gesehen, Partie um Partie. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
 Es ist Oktober geworden. Heute ist schulfrei, und Juno steht mit gepacktem Rucksack neben dir an der Haltestelle. Der Waldweg nach Riverton fängt am Steg in Cedar Creek an. #sprecher:erzaehler #uhr:morgen #licht:tag
@@ -386,7 +386,7 @@ Es ist Oktober geworden. Heute ist schulfrei, und Juno steht mit gepacktem Rucks
 Du spielst nicht schön, {ambroseNenntNamen:{held}|Lehrling}. Ich sage das ohne Bosheit. #sprecher:ambrose #stimmung:nachdenklich
 Du spielst wie jemand, der ein Haus abschließt, bevor er geht. Erst die Fenster, dann die Tür. #sprecher:ambrose #stimmung:laechelt
 Zu meiner Zeit hätte ich so jemanden nicht einmal gegrüßt. #sprecher:ambrose #stimmung:laechelt
-{ausgangCedarCreekClubkampf == "remis":Und du hast heute gegen eine Frau gehalten, gegen die ich nicht sicher wäre.|Und du hast heute eine Frau geschlagen, gegen die ich nicht sicher wäre.} #sprecher:ambrose #stimmung:stolz
+{ausgangCedarCreekClubkampf == "remis":Und du hast heute ein Remis gegen eine Frau gehalten, gegen die ich nicht sicher wäre.|Und du hast heute eine Frau geschlagen, gegen die ich nicht sicher wäre.} #sprecher:ambrose #stimmung:stolz
 ->->
 
 // Runde 11 (Roman, Kapitel 14): Ambrose in der Sternennacht, nur mit dem Brett. Bereitet Port
@@ -470,7 +470,7 @@ Zehn Züge. Nicht zappeln. #sprecher:rosa #stimmung:laechelt
 === rosa_duell ===
 ~ beginnePartie("cedarCreek.rosaDuell")
 // textgegenstand (9.12.2026, handlung_ort): kein Tisch auf der Karte; die Partie zeigt das Brett.
-Rosa klappt das Magnetbrett auf ihren Knien auf. Die Figuren klicken auf ihre Felder. #sprecher:erzaehler
+Rosa klappt das Magnetbrett auf und hält es dir hin. Die Figuren klicken auf ihre Felder. #sprecher:erzaehler
 -> END
 
 === rosa_nach_sieg ===
@@ -659,7 +659,7 @@ Der Flussweg endet an der Bushaltestelle von Cedar Creek. #sprecher:erzaehler
 === zedernwald ===
 {
 - not endeAkt1Gesehen:
-    Ein schmaler Waldweg führt zwischen die Zedern. Für heute ist es zu spät, nimm lieber den Bus. #sprecher:erzaehler
+    Ein schmaler Waldweg führt zwischen die Zedern, weit weg von hier. Heute hast du in Cedar Creek zu tun. #sprecher:erzaehler
     -> END
 - aufbruchRivertonGesehen:
     Der Waldweg nach Riverton.{junoDabei(): Juno läuft schon ein Stück voraus.} #sprecher:erzaehler

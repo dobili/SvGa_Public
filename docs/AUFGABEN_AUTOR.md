@@ -178,6 +178,28 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       vom Finale.
 - [ ] N3570. **App öffnen und neu laden (0.4.26, nur Beta):** Die App sollte auch bei schlechtem Netz nie mehr leer
       bleiben. Klappt das Laden nicht, erscheint ein Hinweis mit dem Knopf „Neu laden“.
+- [ ] N3575. **Deine Befunde vom 25.12. (0.4.27, nur Beta):** (1) Sitzende haben einen Kopf so groß wie im Stehen
+      (Ruben am Kai in Lockport, Lilly am Straßenrand); am Boden Sitzende sind dadurch etwa 90 % so hoch wie im
+      Stand. Wirkt das wie Sitzen oder wie Knien? (2) Kinder sind 24 statt 22 Pixel hoch, bis acht Jahre 23.
+      (3) Die Fabrikruine am Kanalweg ist größer. (4) Der Kahn am Kai ist fein gezeichnet. (5) Henrik Dahl sieht im
+      Gasthaus aus wie auf seinem Porträt. (6) Das Schild der Bäckerei ist vollständig. (7) Die Gleisbrücke in
+      Ironwood liegt auf Gleishöhe zwischen den Kanalmauern. (8) In Ironwood liegt die Markise über den Kisten.
+      (9) In der Umkleide verdeckt die Pinnwand die Garderobe nicht mehr.
+- [ ] N3576. **Nacht und Verkehr (0.4.27, nur Beta, deine Wünsche):** Autos haben nachts zwei Lichtkegel, die sich
+      in der Mitte überlappen, dein Rad hat eine Lampe. Fahrzeuge warten nicht mehr hinter Leuten, die weit weg
+      stehen. Auf der Glasbrücke fahren die Autos sichtbar unter dem Glas.
+- [ ] N3577. **Nach Niederlagen (0.4.27, nur Beta):** Jeder der acht Clubchefs hat eigene tröstende Sätze, je nachdem,
+      wie oft du in Folge verloren hast. Ab der fünften Niederlage wird der Gegner je Partie deutlicher schwächer
+      (200 statt 100 Punkte), die Untergrenze bleibt. Im Halbfinale gegen Kade zählt beim gesuchten Zug auch ein fast
+      gleich guter; nach drei Fehlversuchen kommt ein Hinweis, nach sechs die Figur mit Feld, nach zehn gilt jeder Zug.
+- [ ] N3578. **Rückblick (0.4.27, nur Beta):** Öffnest du das Spiel nach einer längeren Pause, erzählt Ambrose in zwei,
+      drei Sätzen, was zuletzt geschah. An drei Aktübergängen gibt es einen kurzen Ausblick.
+- [ ] N3579. **Sieg teilen (0.4.27, nur Beta):** Nach einem Clubsieg steht auf der Ergebniskarte „Teilen“. Der Knopf
+      erzeugt ein Bild mit Ort, Gegner und Schlussstellung. Öffnet sich auf dem iPhone das Teilen-Menü, und sieht das
+      Bild in einer Nachricht gut aus?
+- [ ] N3580. **Eilige Finger und Querformat (0.4.27, nur Beta):** Doppeltes Tippen auf „Aufgeben“, „Paket löschen“
+      oder „Laden“ löst nichts doppelt aus. Im Querformat passen lange Sätze, „Weiterspielen“ und „Neue Karte!“ ins
+      Bild. Die Ziffern 2, 5 und 7 der Pixelschrift sind neu gezeichnet.
 - [ ] N3571. **Neu laden und Drehen (0.4.26, nur Beta):** Lädst du die Seite mitten in einem Gespräch neu oder
       legst die App weg, geht das Gespräch danach an derselben Stelle weiter. Drehst du das Handy gleich nach dem
       Start, füllt die Karte sofort das Bild. Nach dem Neuladen im Lebendschach steht deine Figur auf ihrem Feld.

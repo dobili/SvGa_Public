@@ -15,6 +15,12 @@ import { amZug, type Partie } from "../../../spiel/partie";
 import type { Partiesteuerung } from "./usePartie";
 import { Knopfsymbol } from "../bausteine/Knopfsymbol";
 
+/** Holt die Rückfrage ins Bild: Auf kleinen Handys lag „Abbrechen“ unter der Leiste. */
+function zeigeNachfrage(nachfrage: HTMLDivElement | null): void {
+  nachfrage?.scrollIntoView({ block: "nearest" });
+  nachfrage?.querySelector<HTMLButtonElement>(".knopf-zweit")?.focus({ preventScroll: true });
+}
+
 function statustext(s: Partiesteuerung, partie: Partie): string {
   if (s.fehler) return t("partie.engineFehler", { fehler: s.fehler });
   if (partie.einstellung.gegner === "mensch") {
@@ -76,7 +82,7 @@ export function Partiestatus({
         </div>
       )}
       {aufgeben && !partie.ende && (
-        <div className="nachfrage">
+        <div className="nachfrage" ref={zeigeNachfrage}>
           <p>{t("partie.aufgebenFrage")}</p>
           <div className="knopfreihe">
             <button type="button" className="knopf-gefahr" onClick={s.gibAuf}>

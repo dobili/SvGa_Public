@@ -47,7 +47,8 @@ describe("englische Sprachdatei", () => {
 
   it("schreibt Züge mit englischen Buchstaben (Lf4 → Bf4) und Zahlen mit Punkt", () => {
     const deutscherZug = /\b[DTLS][a-h]?[1-8]?x?[a-h][1-8]\b/;
-    const dezimalkomma = /\d,\d/;
+    // Tausendertrennung („40,000 moves“) ist im Englischen richtig, ein Dezimalkomma nicht.
+    const dezimalkomma = /\d,(?!\d{3}\b)\d/;
     const auffaellig = Object.entries(ENGLISCH).filter(
       ([, v]) => deutscherZug.test(v) || dezimalkomma.test(v),
     );

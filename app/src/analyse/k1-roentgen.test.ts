@@ -70,7 +70,14 @@ describe("k1-roentgen an den Buchabbildungen", () => {
 
   it("zählt Schläge, die Material verlieren, nur mit ihrer Anzahl", () => {
     const schwarz = zeilen(ergebnis("1.23"), "schlaege-gegner");
-    expect(schwarz.at(-1)).toMatch(/^dazu \d+ Schläge, die Material verlieren$/);
+    expect(schwarz.at(-1)).toMatch(
+      /^dazu \d+ Schläge, die nach einfachem Zählen Material verlieren$/,
+    );
+  });
+
+  it("Abb. 9.3: Ein Turm, der auf dem Zielfeld einfach geschlagen wird, droht nichts", () => {
+    const drohend = zeilen(ergebnis("9.3"), "drohungen").join("\n");
+    expect(drohend).not.toMatch(/Tb6 droht|Th7 droht/);
   });
 
   it("Frage 4 ist eine automatische Einschätzung (N) mit Verweis auf die Engine", () => {

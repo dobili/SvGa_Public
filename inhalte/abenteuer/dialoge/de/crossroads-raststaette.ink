@@ -30,6 +30,7 @@ VAR tageszeit = "tag"
 VAR novaBitteGehoert = false
 VAR novaHilfeZugesagt = false
 VAR postkarteGefunden = false
+VAR lagerfeuerGesehen = false
 VAR lieferungFuerDolores = false
 VAR gatterschluessel = false
 VAR varianteDreischachGelernt = false
@@ -55,6 +56,7 @@ VAR theoTabletZurueck = false
 // Aus weg-ironwood-silicon (Glasbrücke): der Ohrstöpsel ist ein Fund, kein Muss.
 VAR ohrstoepselGefunden = false
 // Gutachten M3.9: Der Abend im Kaffeehaus erst, wenn draußen alle gesprochen sind.
+VAR arenaGesehen = false
 VAR slickCrossroadsGetroffen = false
 VAR miraCrossroadsGetroffen = false
 VAR bigJoeCrossroadsGetroffen = false
@@ -180,6 +182,7 @@ Dein Telefon summt. Mae: „Den Fernwanderweg hoch bis zur Schutzhütte, von da 
 Es wird ein langer Abend, an einem Tisch aus vier Tischen, zwischen Menschen aus acht Städten. Du kennst jeden. #sprecher:erzaehler #musik:crossroads #geraeusch:kaffeehaus
 Du weißt, wie jeder von ihnen spielt. Was jeder übersieht. #sprecher:erzaehler
 Was jeder kann, das du nie können wirst. #sprecher:erzaehler
+{not lagerfeuerGesehen: Zwischendurch summt dein Telefon. Mae: „Das Holz fürs Feuer liegt schon. Wann kommt ihr ins Camp?“ #sprecher:erzaehler #klang:handy}
 {not abschiedGesehen:
     Weißt du, was das ist? Ein Kaffeehaus. #sprecher:ambrose #stimmung:still
     Es sieht nicht so aus. Aber es ist eines. #sprecher:ambrose #stimmung:still
@@ -362,8 +365,8 @@ Was du schon kennst: #sprecher:erzaehler
 }
 {regelvariante:
     {ausgang:
-    - "sieg": Nach ihren Regeln geschlagen. Ich lerne noch, und du bist schon weiter. #sprecher:ambrose #stimmung:froh
-    - "remis": Remis. Neue Regeln, alter Mann, junger Gegner. Das ist gerecht. #sprecher:ambrose #stimmung:laechelt
+    - "sieg": Nach fremden Regeln geschlagen. Ich lerne noch, und du bist schon weiter. #sprecher:ambrose #stimmung:froh
+    - "remis": Remis. Neue Regeln, ein alter Mann und du. Das ist gerecht. #sprecher:ambrose #stimmung:laechelt
     - else: Neue Regeln, alte Gewohnheiten. Du hast gespielt, als wäre es gewöhnliches Schach. #sprecher:ambrose #stimmung:nachdenklich
     }
     Der Tisch steht noch da, wenn du wieder magst. #sprecher:ambrose #stimmung:laechelt
@@ -371,7 +374,7 @@ Was du schon kennst: #sprecher:erzaehler
 }
 {ausgang:
 - "sieg": {blind:Geschlagen, und keiner von uns hat das Brett gesehen. Du hast es im Kopf getragen.|Die Figuren standen fremd, und du hast trotzdem einen Plan gefunden.} #sprecher:ambrose #stimmung:froh
-- "remis": {blind:Remis im Dunkeln. Das ist mehr, als die meisten im Hellen schaffen.|Remis. Ein alter Mann lernt um, ein junger auch.} #sprecher:ambrose #stimmung:laechelt
+- "remis": {blind:Remis im Dunkeln. Das ist mehr, als die meisten im Hellen schaffen.|Remis. Ein alter Mann lernt um, und du lernst mit.} #sprecher:ambrose #stimmung:laechelt
 - else: {blind:Im Kopf verrutscht eine Figur leicht. Sag dir die Stellung leise vor, nach jedem Zug.|Fremde Grundreihe, fremde Pläne. Sieh zuerst, wo dein König sicher wird.} #sprecher:ambrose #stimmung:nachdenklich
 }
 Der Tisch steht noch da, wenn du wieder magst. #sprecher:ambrose #stimmung:laechelt
@@ -386,8 +389,10 @@ Der Tisch steht noch da, wenn du wieder magst. #sprecher:ambrose #stimmung:laech
 }
 ~ postkarteGefunden = true
 Neben den Regalen steht ein Drehständer mit Postkarten. Auf einer sind alle Städte zugleich: Maple Falls, die Bibliothek von Cedar Creek, der Pavillon, die Werkhallen, die Glasbrücke, das Musikhaus, der Canyon, die Seilbahn. #sprecher:erzaehler
-Wir waren überall! Die kommt ins Tagebuch. #sprecher:juno #stimmung:froh
-Ganz hinten, auf die letzte Seite. #sprecher:juno #stimmung:froh
+{not arenaGesehen and not abschiedGesehen:
+    Da ist jede Stadt drauf! Die kommt ins Tagebuch. #sprecher:juno #stimmung:froh
+    Ganz hinten, auf die letzte Seite. #sprecher:juno #stimmung:froh
+}
 ~ gibFund("postkarteStaedte")
 -> END
 

@@ -29,6 +29,6 @@ describe("Zug in gesprochenen Worten", () => {
     setzeSprache("en");
     expect(sprechansage("Nf3")).toBe("Knight f3");
     expect(sprechansage("Bxe5+")).toBe("Bishop takes e5, check");
-    expect(sprechansage("O-O")).toBe("Castles short");
+    expect(sprechansage("O-O")).toBe("Castles kingside");
   });
 });

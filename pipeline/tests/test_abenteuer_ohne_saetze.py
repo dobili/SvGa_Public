@@ -50,6 +50,10 @@ NOTIZFELDER = {
     "freigeben_grund",
     # Feine Maske an einem Szeneneintrag mit Grund (Gleise vor dem Museum Ironwood, 10.12.2026).
     "maske_fein_grund",
+    # Englischer Glossarbegriff eines Brettbeispiels (brettbeispiele.json): ein Fachbegriff aus dem
+    # englischen Buch, kein Satz („Rule of the square“ hat vier Wörter); den Wortlaut prüft
+    # test_abenteuer_brettbeispiel_englisch.py gegen das Glossar.
+    "konzeptEn",
 }
 # Bedingungen je Karte (orte.json, Begleiter `wenn_karte`, 8.12.2026): Schlüssel sind Kartenkennungen,
 # Werte Bedingungen wie „nicht victorKriseGesehen oder wardLaurieGesagt“.

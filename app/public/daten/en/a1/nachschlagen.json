@@ -6,17 +6,17 @@
    {
     "nummer": 1,
     "titel": "Assess the position.",
-    "text": "What did your opponent's last move change, and what is the threat? Warning signs on both sides. Which phase? Then the tool from card 2."
+    "text": "What did your opponent's last move change, what does it threaten? Warning signs on both sides. Which phase? Then the tool from card 2."
    },
    {
     "nummer": 2,
     "titel": "Collect candidates.",
-    "text": "First checks, captures, threats, yours and your opponent's. If nothing is forcing: the best quiet move with the tool of your phase. Two or three candidates."
+    "text": "First checks, captures, threats, yours and your opponent's. If nothing is forcing: the best quiet move with the tool for your phase. Two or three candidates."
    },
    {
     "nummer": 3,
     "titel": "Look for the strongest reply.",
-    "text": "For each candidate, the strongest reply, not the most convenient one. At least two replies deep; calculate every candidate to the end."
+    "text": "For each candidate, the strongest reply, not the most comfortable one. At least two replies deep; calculate each candidate to the end."
    },
    {
     "nummer": 4,
@@ -26,7 +26,7 @@
   ],
   "sicherheitsblick": {
    "titel": "Safety check.",
-   "text": "Is my king safe afterwards? Can my opponent capture the moved piece right away? Do I allow a check or mate?"
+   "text": "Is my king safe after the move? Can my opponent capture the moved piece right away? Do I allow a check or mate?"
   },
   "zurueck": "refuted or unsafe?",
   "abschluss": "Move",
@@ -47,7 +47,7 @@
       "titel": "Watch especially for",
       "punkte": [
        "the four deadly sins (Ch. 1)",
-       "gifts: first the Why question (Ch. 4)",
+       "gifts: first the why question (Ch. 4)",
        "gambits: the factor balance (Ch. 3)"
       ]
      }
@@ -75,7 +75,7 @@
    },
    {
     "name": "Endgame",
-    "wann": "You are here when the queens are off, both kings are safe, your king may go to the center and the pawns decide (Ch. 8).",
+    "wann": "You are here when the queens are gone, both kings are safe, your king may go to the center and the pawns decide (Ch. 8).",
     "abschnitte": [
      {
       "titel": "Quiet move with",
@@ -107,15 +107,15 @@
   "zeilen": [
    {
     "kapitel": 0,
-    "kernfrage": "Can I read and write down any move sequence?",
+    "kernfrage": "Can I read and write down every move sequence?",
     "werkzeug": "Notation and special symbols",
     "fehlerart": "Rule or notation"
    },
    {
     "kapitel": 1,
-    "kernfrage": "What happens now?",
-    "werkzeug": "Chess X-ray rule (check, capture, threat, optimization); golden attack rule",
-    "fehlerart": "Missed a check or capture"
+    "kernfrage": "What is happening right now?",
+    "werkzeug": "Chess X-ray rule (check, capture, threat, improvement); golden attack rule",
+    "fehlerart": "Missed check or capture"
    },
    {
     "kapitel": 2,
@@ -127,12 +127,12 @@
     "kapitel": 3,
     "kernfrage": "Is the sacrifice worth it, and for how long?",
     "werkzeug": "Factor balance (material, time, king safety, activity) with durability",
-    "fehlerart": "Judging sacrifices"
+    "fehlerart": "Judging a sacrifice"
    },
    {
     "kapitel": 4,
-    "kernfrage": "Why is my opponent allowing this?",
-    "werkzeug": "golden defense rule, check questions F1–F3, warning signs W1–W5",
+    "kernfrage": "Why does my opponent allow this?",
+    "werkzeug": "Golden defense rule, check questions F1–F3, warning signs W1–W5",
     "fehlerart": "Trap or bait"
    },
    {
@@ -144,43 +144,43 @@
    {
     "kapitel": 6,
     "kernfrage": "Where do I play, what does my opponent want, which piece do I bring there?",
-    "werkzeug": "three plan questions, plan balance, LAP principle",
+    "werkzeug": "Three plan questions, plan balance, LAP principle",
     "fehlerart": "Plan or piece activity"
    },
    {
     "kapitel": 7,
-    "kernfrage": "Is the combination sound?",
-    "werkzeug": "tactics in three steps, warning signs W6 and W7, twelve motifs, mating patterns",
+    "kernfrage": "Is the combination correct?",
+    "werkzeug": "Tactics in three steps, warning signs W6 and W7, twelve motifs, mating patterns",
     "fehlerart": "Missed tactic"
    },
    {
     "kapitel": 8,
     "kernfrage": "Which basic endgame is on the board?",
-    "werkzeug": "six golden endgame rules",
+    "werkzeug": "Six golden endgame rules",
     "fehlerart": "Basic endgame"
    },
    {
     "kapitel": 9,
     "kernfrage": "Which recognition pattern fits?",
-    "werkzeug": "cutting off, checking distance, short and long side; Philidor, Lucena, Vancura",
+    "werkzeug": "Cutting off, checking distance, short and long side; Philidor, Lucena, Vancura",
     "fehlerart": "Endgame technique"
    },
    {
     "kapitel": 10,
     "kernfrage": "Is there a hidden motif?",
-    "werkzeug": "Study tool: opponent's plan, every promotion, stalemate, quiet move",
+    "werkzeug": "Study tool: the opponent's plan, every promotion, stalemate, quiet move",
     "fehlerart": "Hidden motif"
    },
    {
     "kapitel": 11,
     "kernfrage": "Which tool fits this phase of the game?",
-    "werkzeug": "the tools across the whole game",
+    "werkzeug": "The tools in the whole game",
     "fehlerart": "Choice of plan"
    },
    {
     "kapitel": 12,
-    "kernfrage": "Am I working with a routine?",
-    "werkzeug": "thinking routine, checkpoints, mistake log",
+    "kernfrage": "Do I work with a routine?",
+    "werkzeug": "Thinking routine, checkpoints, mistake log",
     "fehlerart": "Routine or time"
    }
   ]
@@ -188,35 +188,35 @@
  "lernziele": [
   {
    "kapitel": 0,
-   "einleitung": "Before you read on with Chapter 1, you should be able to do the following with confidence:",
+   "einleitung": "Before you go on with Chapter 1, you should be able to do the following with confidence:",
    "punkte": [
     "orient the board from White's point of view",
     "move and capture legally with every piece",
-    "get out of check",
+    "defend against check",
     "tell stalemate from checkmate",
     "name the conditions for castling",
     "recognize en passant",
     "read a short move sequence in algebraic notation and write one down yourself",
-    "know the rules at the tournament board and the ways a game can end in a draw"
+    "know the rules at the tournament board and the kinds of draws"
    ]
   },
   {
    "kapitel": 1,
-   "einleitung": "Before you read on with Chapter 2, you should be able to do the following with confidence:",
+   "einleitung": "Before you go on with Chapter 2, you should be able to do the following with confidence:",
    "punkte": [
     "check the three opening goals in a position",
     "recognize the four deadly sins of the opening",
     "ask the four questions of the Chess X-ray rule before every move",
-    "count the attackers and defenders on a contested square, together with their values",
-    "hold the tension until the exchange gets you something",
-    "count whether you have superior force before you attack"
+    "count the attackers and defenders on a contested square along with their values",
+    "keep up tension until the exchange gains you something",
+    "check that you outnumber the defenders before an attack"
    ]
   },
   {
    "kapitel": 2,
    "einleitung": "Before you read on with Chapter 3, you should be able to do the following with confidence:",
    "punkte": [
-    "carry out the three checks (center, development, king safety) for both sides in an opening position",
+    "carry out the three tests (center, development, king safety) for both sides in an opening position",
     "play the main line of your three openings on the board up to the final position and say what both sides have achieved there",
     "recognize the typical mistakes in your openings, such as 4... Nf6?? in the Petrov Defense or 5... Nxd5?! in the Two Knights Defense",
     "recognize a known position even after a transposition",
@@ -228,7 +228,7 @@
    "einleitung": "Before you read on with Chapter 4, you should be able to do the following with confidence:",
    "punkte": [
     "recognize a pawn offer as a real sacrifice or a pseudo-sacrifice",
-    "draw up a factor balance for a position yourself, taking into account who is to move when you count time",
+    "draw up a factor balance for a position yourself, taking into account who is to move when counting time",
     "play the defense against the gambits that hit your repertoire",
     "give back an extra pawn at the right moment"
    ]
@@ -237,33 +237,33 @@
    "kapitel": 4,
    "einleitung": "Before you read on with Chapter 5, you should be able to do the following with confidence:",
    "punkte": [
-    "ask the three check questions before taking any material you are offered",
-    "recognize the five warning signs on the board",
+    "ask the three check questions before taking any offered material",
+    "spot the five warning signs on the board",
     "know the traps that hit your repertoire, both as the victim and as the trap-setter"
    ]
   },
   {
    "kapitel": 5,
-   "einleitung": "Before you read on with Chapter 6, you should be able to do the following with confidence:",
+   "einleitung": "Before you go on to Chapter 6, you should be able to do the following with confidence:",
    "punkte": [
-    "before each pawn move of your own, say which squares it gives up forever and which of the four reasons it fulfills",
-    "recognize holes, outposts and the danger in front of your own king",
-    "use the protection test to find doubled pawns, backward pawns, isolanis, hanging pawns and chain bases, and count the pawn islands",
-    "read from the direction of the chains, space and the majorities which wing you play on, and blockade an enemy passed pawn",
-    "recognize whether a position is open, half-open, closed or mobile, and decide whether to open it",
-    "use the skeleton X-ray to put a plan for an unfamiliar structure into one sentence and derive a first move from it"
+    "before each of your own pawn moves, say which squares it gives up forever and which of the four reasons it fulfills",
+    "recognize holes, outposts, and the danger in front of your own king",
+    "use the protection test to find doubled pawns, backward pawns, isolanis, hanging pawns, and chain bases, and count the pawn islands",
+    "read from the direction of the chains, the space, and the majorities on which wing you play, and blockade an enemy passed pawn",
+    "recognize whether a position is open, half-open, closed, or mobile, and decide whether to open it up",
+    "use the skeleton X-ray to put a plan for an unknown structure into one sentence and find a first move from it"
    ]
   },
   {
    "kapitel": 6,
-   "einleitung": "Before you read on with Chapter 7, you should be able to do the following with confidence:",
+   "einleitung": "Before you go on to Chapter 7, you should be able to do the following with confidence:",
    "punkte": [
-    "say what counts now in a quiet position: king safety, activity and pawn structure",
-    "decide whether to play on a wing or in the center – depending on whether the center is closed or open and where the kings are",
-    "check the three conditions for a king attack with same-side castling",
+    "say what counts now in a quiet position: king safety, activity, and pawn structure",
+    "decide whether you play on the wing or in the center – depending on whether the center is closed or open and where the kings stand",
+    "check the three conditions for an attack on the king with same-side castling",
     "spot your opponent's plan from a concrete move and prevent it in advance",
     "use the five defensive resources to take away one of the conditions of an attack already under way",
-    "fix a weakness, play against it and create a second one",
+    "fix a weakness, play against it, and create a second one",
     "find your least active piece and clear a path for it to the plan, for example a rook via the open file to the seventh rank",
     "draw up a plan balance for both sides",
     "judge an unequal trade and an exchange sacrifice with the factor balance",
@@ -274,10 +274,10 @@
    "kapitel": 7,
    "einleitung": "Before you read on with Chapter 8, you should be able to do the following:",
    "punkte": [
-    "find the matching motif for every warning sign, for both sides",
-    "calculate several candidates one after another until the position is quiet, and draw up the balance",
-    "test a threat with the five defense questions",
-    "count an exchange on a square correctly, including pieces lined up one behind the other",
+    "find the matching motif for each warning sign, for both sides",
+    "calculate several candidates one after the other to a quiet position and draw up the balance",
+    "check a threat with the five defense questions",
+    "count an exchange on one square correctly, even with pieces that stand one behind the other",
     "recognize the mating patterns of this chapter",
     "look for perpetual check and stalemate in a lost position"
    ]
@@ -288,11 +288,11 @@
    "punkte": [
     "deliver mate with queen and with rook confidently and without stalemate, the rook mate also from the middle of the board",
     "recognize and use the opposition, also from a distance",
-    "determine a pawn's key squares and lead the king there",
+    "determine the key squares of a pawn and lead the king there",
     "calculate the pawn endgame before trading the last piece",
     "decide with the square rule and by counting whether a passed pawn gets through",
-    "create a passed pawn from a majority and use an outside passed pawn as a lure",
-    "hand over the right to move with triangulation or a spare tempo"
+    "turn a majority into a passed pawn and use an outside passed pawn as a decoy",
+    "pass the move with triangulation or a spare tempo"
    ]
   },
   {
@@ -301,10 +301,10 @@
    "punkte": [
     "recognize whether a king is cut off, and tell the short side from the long side",
     "set up the Philidor position and switch behind the pawn at the right moment",
-    "win the Lucena position: drive the king away, rook to the 4th rank, build a bridge",
+    "win the Lucena position: drive the king away, rook to the 4th rank, build the bridge",
     "apply the Vancura idea against a rook's pawn and avoid the skewer on the 7th rank",
     "assess rook against pawn by cutting off and counting",
-    "win queen against pawn without stalemate and keep perpetual check in mind in queen endgames",
+    "win queen against pawn without stalemate and think of perpetual check in queen endgames",
     "recognize the typical drawing patterns with bishops and the fortress"
    ]
   },

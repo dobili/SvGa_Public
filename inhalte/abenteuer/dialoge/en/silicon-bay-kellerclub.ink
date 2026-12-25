@@ -23,6 +23,7 @@ EXTERNAL schreibeTagebuch(name)
 
 VAR held = "Du"
 VAR epilogGesehen = false
+VAR stunde = 12
 VAR kellerclubBetreten = false
 VAR kellerclubBegonnen = false
 VAR kellerclubFertig = false
@@ -42,7 +43,7 @@ VAR kellerFallenFehlerfrei = false
 {kellerclubBetreten: -> END}
 ~ kellerclubBetreten = true
 The shop door is open. The shop is as empty as ever, but behind the counter a staircase leads down. #sprecher:erzaehler
-Warm air drifts up from below, and the clack of chess pieces. #sprecher:erzaehler
+{stunde >= 21 or stunde < 7:Warm air drifts up from below, and a low hum.|Warm air drifts up from below, and the clack of chess pieces.} #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Dr. Lin
@@ -57,13 +58,22 @@ Warm air drifts up from below, and the clack of chess pieces. #sprecher:erzaehle
 }
 
 === lin_beginn ===
+// Prüfrunde 24.12.2026: Theo und Nova sind von 7 bis 21 Uhr da, die übrigen Kinder ab 8 Uhr; nachts beginnt
+// hier noch nichts.
+{stunde >= 21 or stunde < 7: -> lin_nachts}
 ~ kellerclubBegonnen = true
 A low basement with whitewashed walls. In the corner a space heater hums and smells of warm dust. #sprecher:erzaehler
-At four round tables, kids sit in front of their boards. No clock, no screen, just the clack of the pieces. #sprecher:erzaehler
+{stunde == 7:At the round tables, only Theo and Nova sit in front of their boards so far.|At four round tables, kids sit in front of their boards.} No clock, no screen, just the clack of the pieces. #sprecher:erzaehler
 You came. Theo said you would. He calculated it. #sprecher:lin #stimmung:laechelt
-There are eight of them, really. Two have a cold today. #sprecher:lin #stimmung:laechelt
+{stunde == 7:There are eight of them, really. The others come after breakfast.|There are eight of them, really. Two have a cold today.} #sprecher:lin #stimmung:laechelt
 There's only one rule for guests here: first, you get tricked. The kids love traps. #sprecher:lin #stimmung:laechelt
 Theo has prepared three. He's sitting at the front on the left. #sprecher:lin #stimmung:neutral
+-> END
+
+=== lin_nachts ===
+A low basement with whitewashed walls. The chairs at the round tables are empty, and in the corner a space heater hums. #sprecher:erzaehler
+You came. Theo said you would. He didn't calculate what time. #sprecher:lin #stimmung:laechelt
+The kids have been asleep for hours. Come back during the day, then every table is taken. #sprecher:lin #stimmung:laechelt
 -> END
 
 === lin_fallen_wieder ===
@@ -78,7 +88,7 @@ She's waiting for you, not for me. #sprecher:lin #stimmung:laechelt
 // Nachgespräch (Quest Schritt 3): Novas erstes freies Turnier, Fund und Tagebuch. Das Plakat an der
 // Wand ist ein Möbel mit wenn kellerclubFertig (szenen/silicon-bay-kellerclub.json).
 === lin_ende ===
-Dr. Lin stood at the board the whole game and didn't look over. Almost didn't. #sprecher:erzaehler
+Dr. Lin stood at the blackboard the whole game and didn't look over. Almost didn't. #sprecher:erzaehler
 {
 - ausgangSiliconBayKellerNova == "sieg":
     You won? Good. Now she knows how that feels when it doesn't mean anything. #sprecher:lin #stimmung:laechelt
@@ -98,7 +108,7 @@ Come back whenever you like. In the evenings I'm here, during the day back up at
 -> END
 
 === lin_alltag ===
-{~Theo wants a second space heater. He's calculated that we'd be ten kids then.|I used to write cards that told everyone what they did wrong. Here I say nothing at all. They find it themselves.|Nova's tournament is on Saturday. I'm not going. She shouldn't be looking for me.} #sprecher:lin #stimmung:laechelt
+{~Theo wants a second space heater. He's calculated that it would bring us up to ten kids.|I used to write cards that told everyone what they did wrong. Here I say nothing at all. They find it themselves.|Nova's tournament is on Saturday. I'm not going. She shouldn't be looking for me.} #sprecher:lin #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Theo und die Fallen
@@ -107,7 +117,7 @@ Come back whenever you like. In the evenings I'm here, during the day back up at
 {
 - kellerclubFertig: -> theo_alltag
 - not kellerclubBegonnen:
-    You're really here. Dr. Lin is up front at the board. Say hi to her, then we'll start. #sprecher:theo #stimmung:froh
+    You're really here. Dr. Lin is up front at the blackboard. Say hi to her, then we'll start. #sprecher:theo #stimmung:froh
     -> END
 - not siliconBayKellerFallenBestanden: -> fallen_angebot
 - else:
@@ -147,7 +157,7 @@ Now you get to stay. Nova's waiting, front right. #sprecher:theo #stimmung:laech
 -> END
 
 === theo_alltag ===
-{~We're eight now, when nobody has a cold. I keep the books.|With a tablet I'd have seen the traps in a second. Without one it takes longer. It's better like this, I think.|Nova's tournament: I looked up every opponent. She doesn't want the list. She doesn't want to know.} #sprecher:theo #stimmung:laechelt
+{~We're eight now, when nobody has a cold. I keep count.|With a tablet I'd have seen the traps in a second. Without one it takes longer. It's better like this, I think.|Nova's tournament: I looked up every opponent. She doesn't want the list. She doesn't want to know.} #sprecher:theo #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Nova
@@ -164,7 +174,7 @@ Now you get to stay. Nova's waiting, front right. #sprecher:theo #stimmung:laech
 {kellerclubBegonnen:
     Traps first. That's the law down here. It was for me too, on my first day. #sprecher:nova #stimmung:laechelt
 - else:
-    Hi. Dr. Lin is up front at the board. Down here, you start with her. #sprecher:nova #stimmung:laechelt
+    Hi. Dr. Lin is up front at the blackboard. Down here, you start with her. #sprecher:nova #stimmung:laechelt
 }
 -> END
 

@@ -69,8 +69,8 @@
     "##~~~~~~~~kkkkkkkkkkppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "##~~~~~~~~kkkkkkkkkkppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
     "##~~~~~~~~kkkkkkkkkkccccccccccccccccccccccccccccccccccccccccccuuccccccccccccccc#",
-    "#hhhhhhhhhccccccccccccccccccccccccccccccccccccccccccccccccccccuuccccccccccccccc#",
-    "#hhhhhhhhhccccccccccccccccccccccccccccccccccccccccccccccccccccuuccccccccccccccc#",
+    "cchhhhhhhhccccccccccccccccccccccccccccccccccccccccccccccccccccuuccccccccccccccc#",
+    "cchhhhhhhhccccccccccccccccccccccccccccccccccccccccccccccccccccuuccccccccccccccc#",
     "##~~~~~~~~ccccccccccccccccccccccccccccccccccccccccccccccccccccuuccccccccccccccc#",
     "##~~~~~~~~...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...............#",
     "##~~~~~~~~...eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee...............#",
@@ -90,7 +90,7 @@
     {
       "moebel": "wrLastkahnHeck",
       "feld": [4, 21],
-      "versatz": [11, 0],
+      "versatz": [11, -8],
       "wenn": "lastkahnFrei"
     },
     {
@@ -266,13 +266,13 @@
     {
       "moebel": "iw8KorbKohl",
       "auf": "iwStand1",
-      "versatz": [-8, 8],
+      "versatz": [-8, 12],
       "massstab": 0.75
     },
     {
       "moebel": "iw8KorbKarotte",
       "auf": "iwStand1",
-      "versatz": [14, 8]
+      "versatz": [14, 11]
     },
     {
       "moebel": "wg4Marktstand",
@@ -282,13 +282,13 @@
     {
       "moebel": "iw8KorbMais",
       "auf": "iwStand2",
-      "versatz": [-8, 8],
+      "versatz": [-8, 12],
       "massstab": 0.75
     },
     {
       "moebel": "iw8KorbKarotte",
       "auf": "iwStand2",
-      "versatz": [14, 8]
+      "versatz": [14, 11]
     },
     {
       "moebel": "wg4Marktstand",
@@ -298,13 +298,13 @@
     {
       "moebel": "iw8KorbBeeren",
       "auf": "iwStand3",
-      "versatz": [-8, 8],
+      "versatz": [-8, 12],
       "massstab": 0.75
     },
     {
       "moebel": "iw8KorbKarotte",
       "auf": "iwStand3",
-      "versatz": [14, 8]
+      "versatz": [14, 11]
     },
     {
       "moebel": "wg4Marktstand",
@@ -314,13 +314,13 @@
     {
       "moebel": "iw8KorbKohl",
       "auf": "iwStand4",
-      "versatz": [-8, 8],
+      "versatz": [-8, 12],
       "massstab": 0.75
     },
     {
       "moebel": "iw8KorbKarotte",
       "auf": "iwStand4",
-      "versatz": [14, 8]
+      "versatz": [14, 11]
     },
     {
       "moebel": "wg6StandGross",
@@ -330,19 +330,19 @@
     {
       "moebel": "iw8KorbKohl",
       "auf": "iwStand5",
-      "versatz": [-24, 8],
+      "versatz": [-24, 12],
       "massstab": 0.75
     },
     {
       "moebel": "iw8KorbKuerbis",
       "auf": "iwStand5",
-      "versatz": [0, 8],
+      "versatz": [0, 12],
       "massstab": 0.75
     },
     {
       "moebel": "iw8KorbMais",
       "auf": "iwStand5",
-      "versatz": [24, 8],
+      "versatz": [24, 12],
       "massstab": 0.75
     },
     {
@@ -353,19 +353,19 @@
     {
       "moebel": "iw8KorbKuerbis",
       "auf": "iwStand6",
-      "versatz": [-24, 8],
+      "versatz": [-24, 12],
       "massstab": 0.75
     },
     {
       "moebel": "iw8KorbBeeren",
       "auf": "iwStand6",
-      "versatz": [0, 8],
+      "versatz": [0, 12],
       "massstab": 0.75
     },
     {
       "moebel": "iw8KorbKohl",
       "auf": "iwStand6",
-      "versatz": [24, 8],
+      "versatz": [24, 12],
       "massstab": 0.75
     },
     {
@@ -842,15 +842,14 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "wr9EisenbrueckeHoch",
-      "feld": [0, 49],
-      "zuschnitt": [16, 0, 0, 0],
+      "moebel": "iw33GleisbrueckeKanal",
+      "feld": [2, 49],
+      "versatz": [0, -2],
       "bauteil_ok": true
     },
     {
       "moebel": "cc4Gleis",
       "feld": [0, 50],
-      "kollision": false,
       "bauteil_ok": true
     },
     {
@@ -896,13 +895,11 @@
     {
       "moebel": "cc4Gleis",
       "feld": [9, 50],
-      "kollision": false,
       "bauteil_ok": true
     },
     {
       "moebel": "cc4Gleis",
       "feld": [10, 50],
-      "kollision": false,
       "bauteil_ok": true
     },
     {
@@ -2259,6 +2256,8 @@
   "markierung": ["s"],
   "wasserton": "kanal",
   "sperren": [
+    [0, 50],
+    [0, 51],
     [28, 27],
     [41, 38],
     [41, 43],

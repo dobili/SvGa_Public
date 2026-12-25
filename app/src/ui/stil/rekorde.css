@@ -35,7 +35,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .rekord-erreicht .rekordname {
@@ -69,6 +69,7 @@
 .rekord-los {
   min-width: 4rem;
   border-radius: 999px;
+  text-align: center;
 }
 
 /* Teilen und „Verbessern“ untereinander rechts (zurückgeholt am 31.10.2026). */

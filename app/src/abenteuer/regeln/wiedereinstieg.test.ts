@@ -3,7 +3,10 @@ import { describe, expect, it } from "vitest";
 import type { Questdaten } from "../daten/laden";
 import type { Abenteuerstand, Queststand } from "../schnittstelle/spielstand";
 import { abenteuerstandAus, leererAbenteuerstand } from "./spielstand";
-import { erinnerungNachPause, erinnerungsquest, PAUSE_MS } from "./wiedereinstieg";
+import { erinnerungNachPause, erinnerungsquest, PAUSE_MS, rueckblickFuer } from "./wiedereinstieg";
+import questdaten from "../../../../inhalte/abenteuer/quests.json";
+import textDe from "../../../../inhalte/abenteuer/texte/de.json";
+import textEn from "../../../../inhalte/abenteuer/texte/en.json";
 
 const JETZT = new Date("2026-11-20T18:00:00Z");
 const ZWEI_TAGE = new Date(JETZT.getTime() - 2 * PAUSE_MS).toISOString();
@@ -44,6 +47,7 @@ describe("erinnerungNachPause", () => {
     expect(erinnerungNachPause(stand(BEIDE, ZWEI_TAGE), QUESTS, JETZT)).toEqual({
       titel: "quest.ersterAbend.titel",
       schritt: "quest.ersterAbend.schritt2",
+      rueckblick: { text: "wiedereinstieg.quest.mapleFalls.ersterAbend", von: "ambrose" },
     });
   });
 
@@ -66,5 +70,38 @@ describe("erinnerungsquest", () => {
   it("der Zeitstempel übersteht das Laden des Spielstands", () => {
     const geladen = abenteuerstandAus(JSON.parse(JSON.stringify(stand(BEIDE, ZWEI_TAGE))));
     expect(geladen?.zuletztGespielt).toBe(ZWEI_TAGE);
+  });
+});
+
+describe("rueckblickFuer", () => {
+  const mit = (kennung: string, variablen: Record<string, boolean> = {}) => ({
+    ...stand([quest(kennung, 0, "2026-11-18T10:00:00Z")]),
+    dialogvariablen: variablen,
+  });
+  const HAUPT = questdaten.quests.filter((q) => "haupt" in q && q.haupt);
+  const echte = HAUPT as unknown as readonly Questdaten[];
+
+  it("jede Hauptquest hat in beiden Sprachen einen Rückblick mit höchstens zwei Sätzen", () => {
+    expect(HAUPT.length).toBeGreaterThan(15);
+    for (const { kennung } of HAUPT)
+      for (const texte of [textDe, textEn] as Record<string, string>[]) {
+        const text = texte[rueckblickFuer(mit(kennung), echte)?.text ?? ""];
+        expect(text, kennung).toBeTruthy();
+        expect((text ?? "").match(/[.!?](?=\s|$)/g)?.length, kennung).toBeLessThanOrEqual(2);
+        // Passt zu jedem Schritt und jeder Pause: keine Zeitangabe.
+        expect(text, kennung).not.toMatch(/gestern|heute|morgen|yesterday|today|tomorrow/i);
+      }
+  });
+
+  it("Ambrose spricht nur, wenn er da ist", () => {
+    expect(rueckblickFuer(mit("mapleFalls.einzug"), echte)?.von).toBe("erzaehler");
+    expect(rueckblickFuer(mit("riverton.parkclub"), echte)?.von).toBe("ambrose");
+    const stumm = mit("summitCity.endspiel", { tiefpunktGesehen: true });
+    expect(rueckblickFuer(stumm, echte)).toBeNull();
+    const versoehnt = { tiefpunktGesehen: true, ambroseSprichtWieder: true };
+    expect(rueckblickFuer(mit("summitCity.endspiel", versoehnt), echte)?.von).toBe("ambrose");
+    expect(
+      rueckblickFuer(mit("crossroads.treffpunkt", { ...versoehnt, abschiedGesehen: true }), echte),
+    ).toBeNull();
   });
 });

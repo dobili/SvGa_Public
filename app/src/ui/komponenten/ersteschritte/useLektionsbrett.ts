@@ -23,6 +23,8 @@ export interface Lektionsbrett {
   readonly letzterZug: { readonly von: string; readonly nach: string } | null;
   readonly figur: string | null;
   readonly ziele: readonly string[];
+  /** Der letzte Versuch ging auf ein Feld, das die Figur nicht erreicht; sie bleibt gewählt. */
+  readonly verboten: boolean;
   readonly beiFeld: (feld: string) => void;
   readonly ziehen: Ziehbedienung;
   readonly vonVorn: () => void;
@@ -40,25 +42,32 @@ export function useLektionsbrett(aufgabe: Lektionsaufgabe): Lektionsbrett {
   const [stand, setzeStand] = useState(() => anfang(aufgabe));
   const [letzterZug, setzeLetzterZug] = useState<Lektionsbrett["letzterZug"]>(null);
   const [figur, setzeFigur] = useState<string | null>(null);
+  const [verboten, setzeVerboten] = useState(false);
   const ruht = stand.geloest || stand.fehler !== null;
   const felder = useMemo(() => (ruht ? [] : beweglicheFelder(stand.fen)), [ruht, stand.fen]);
   const ziele = figur && !ruht ? lektionsziele(stand.fen, figur) : [];
   const spiele = (von: string, nach: string) => {
     const neu = lektionszug(aufgabe, stand, von, nach);
-    setzeFigur(null);
+    setzeVerboten(!neu && von !== nach);
     if (!neu) return;
+    setzeFigur(null);
     setzeStand(neu);
     setzeLetzterZug({ von, nach });
   };
+  const waehle = (feld: string | null) => {
+    setzeVerboten(false);
+    setzeFigur(feld);
+  };
   const beiFeld = (feld: string) => {
-    if (figur && ziele.includes(feld)) spiele(figur, feld);
-    else setzeFigur(felder.includes(feld) && feld !== figur ? feld : null);
+    if (feld === figur) waehle(null);
+    else if (felder.includes(feld)) waehle(feld);
+    else if (figur) spiele(figur, feld);
   };
   const vonVorn = () => {
     setzeStand(anfang(aufgabe));
     setzeLetzterZug(null);
-    setzeFigur(null);
+    waehle(null);
   };
-  const ziehen = { felder, beginne: setzeFigur, lege: spiele };
-  return { stand, letzterZug, figur, ziele, beiFeld, ziehen, vonVorn };
+  const ziehen = { felder, beginne: waehle, lege: spiele };
+  return { stand, letzterZug, figur, ziele, verboten, beiFeld, ziehen, vonVorn };
 }

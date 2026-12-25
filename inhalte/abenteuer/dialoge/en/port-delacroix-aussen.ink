@@ -50,6 +50,7 @@ VAR hatGummistiefel = false
 VAR nadelSummitCity = 0
 VAR angesehenBauzaun = false
 VAR abschiedPortDelacroixGesehen = false
+VAR abschiedGesehen = false
 VAR tiefpunktGesehen = false
 // Aus port-delacroix-turnhalle.ink: Clubkampf gewertet (Sieg, Remis oder Notausgang nach drei
 // Niederlagen). Der Wüstenzug fährt auch ohne Nadel. Hier nur gelesen.
@@ -109,8 +110,12 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 {(nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet) and not abschiedPortDelacroixGesehen: -> abschied_mama}
 {nadelPortDelacroix > 0 or clubkampfPortDelacroixGewertet:
     On the timetable: desert train west, stop at the canyon. The train is already waiting. Beyond the mountains lies Desert Springs. #sprecher:erzaehler
-    The train travels through the night. #sprecher:erzaehler #uhr:nacht
-    Then it rattles for hours through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
+    {tageszeit == "morgen":
+        It rattles for hours through flat red country until it stops at the canyon at noon. #sprecher:erzaehler #uhr:tag #szenenbild:zugWueste
+    - else:
+        At this hour only the slow train runs. It stops everywhere and takes all night. #sprecher:erzaehler #uhr:nacht
+        Then it rattles through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
+    }
 - else:
     The timetable lists the desert train west, stop at the canyon. First you want to finish something here. #sprecher:erzaehler
 }
@@ -124,6 +129,7 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 // statt den Übergang zu nehmen (sonst blieb der Held nach dem Abschied in Port Delacroix).
 In the morning the desert train heading west rolls into the station. Mom is staying here; the relief tent needs her for a few more days. #sprecher:erzaehler #gehe:mamaBahnhof>held #uhr:morgen #fahrzeug:wuestenzugFahrt>ankunft
 Go, {held}. In six months you've come further than I did in twenty-five years. #sprecher:mutter #stimmung:laechelt
+Beyond the canyon is Desert Springs. Miss Odile says there's a girl there who sacrifices faster than other people think. #sprecher:mutter #stimmung:laechelt
 I'll catch up with you. #sprecher:mutter #stimmung:laechelt
 * [Hug Mom]
 - She smells of disinfectant and the sea. #sprecher:erzaehler
@@ -162,7 +168,7 @@ An old man looks out, nods and hands you a board through the gap. One half is li
 - brettHaus2Gesehen: -> haus_schon_besucht
 }
 ~ brettHaus2Gesehen = true
-A woman with a baby on her arm brings pieces in a jam jar. Two pawns are missing. #sprecher:erzaehler
+A woman with a baby on her hip brings pieces in a jam jar. Two pawns are missing. #sprecher:erzaehler
 She's put seashells in with them. #sprecher:erzaehler
 -> brett_gezaehlt
 
@@ -196,8 +202,13 @@ From a kitchen nearby comes the smell of sugared dough. #sprecher:erzaehler
 
 // Gutachten L3.10: der Rahmen beim ersten Brett, gleich an welchem Haus.
 === brett_erstes ===
-Knocking on strangers' doors, in a town where yesterday they said you cheat. Nobody slams the door. #sprecher:erzaehler
-Nobody is talking beside you. Nobody says “move fourteen”. #sprecher:erzaehler
+Knocking on strangers' doors, in a town where {abschiedPortDelacroixGesehen:they once|yesterday they} said you cheat. Nobody slams the door. #sprecher:erzaehler
+{ambroseSprichtWieder:
+    // Erst später im Spiel gesammelt (Prüfrunde 24.12.2026): Ambrose spricht längst wieder.
+    {not abschiedGesehen: Look at the edges. Somebody learned on every one of them. #sprecher:ambrose #stimmung:laechelt}
+    -> END
+}
+Nobody is talking beside you. Nobody says “move fourteen.” #sprecher:erzaehler
 It's quiet in your head, for the first time since summer. It's good. #sprecher:erzaehler #pause
 And it's like a missing tooth. #sprecher:erzaehler
 -> END
@@ -210,7 +221,7 @@ Four boards on the cart. You push it to the gym. #sprecher:erzaehler
 -> END
 
 === bretter_nacht ===
-It's too late for today. You sleep in the emergency tent next to Mom. #sprecher:erzaehler #licht:nacht #uhr:nacht
+It's too late for today. {abschiedPortDelacroixGesehen:Miss Odile finds you a bed for the night.|You sleep in the relief tent next to Mom.} #sprecher:erzaehler #licht:nacht #uhr:nacht
 ->->
 
 === bretter_turnhalle ===
@@ -219,12 +230,19 @@ In the gym Miss Odile sorts what you've brought. What doesn't match, she puts to
 She sings softly while she works, something in French that sounds very old. #sprecher:erzaehler
 At the other end Remy is tuning his trumpet. He looks at the cart. #sprecher:erzaehler #schwenk:remy
 Then he looks away. #sprecher:erzaehler
-* [Go to the tent]
-- Remy packs away his trumpet. He and Lou head out, down to the harbour. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
+* {not abschiedPortDelacroixGesehen} [Go to the tent]
+* {abschiedPortDelacroixGesehen} [Go outside]
+- Remy packs away his trumpet. He and Lou head out, down to the harbor. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei
 // Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
 {tageszeit == "abend" or tageszeit == "nacht": -> bretter_nacht ->}
 At the quay Remy rehearses with the brass band. You listen from a bollard. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13
 Later Remy keeps playing on his own, the trumpet against the water. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
+{abschiedPortDelacroixGesehen:
+    // Mama und das Feldbett im Notzelt gibt es nach der Abreise nicht mehr.
+    In the evening the gym is quiet. Miss Odile counts the boards once more. There are four more of them. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
+    ~ reise("portDelacroix.aussen", "turnhalleTuer")
+    -> END
+}
 In the evening there's a postcard at your spot in the tent, forwarded by Juno. On the front, a bridge in the rain. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend #szenenbild:aus
 “Maple Falls! We play under the old stone bridge now.” #sprecher:erzaehler
 “We've got a roof, no walls. Tamsin says that counts as a pavilion.” #sprecher:erzaehler
@@ -338,7 +356,7 @@ Level. The water's standing still – once more? #sprecher:batiste #stimmung:lae
 === arceneaux ===
 {not amplatz: -> arceneaux_unterwegs}
 {arceneauxGetroffen:
-    {~Beignets, fresh from the fryer! Half price for helpers.|Remy's my grandson. He's hotheaded, but a good boy.|The music house is coming back. I've already ordered the cakes for the opening – from myself.} #sprecher:arceneaux #stimmung:laechelt
+    {~Beignets, fresh from the fryer! Half price for helpers.|Remy's my grandson. He's hotheaded, but a good boy.|{musikhausOffen:The music house is back. I ordered the cakes for the opening from myself.|The music house is coming back. I've already ordered the cakes for the opening – from myself.}} #sprecher:arceneaux #stimmung:laechelt
     -> arceneaux_laden
 }
 ~ arceneauxGetroffen = true
@@ -395,13 +413,13 @@ I've got cards too. The proceeds go to the music house. #sprecher:arceneaux #sti
 === batiste_unterwegs ===
 {
 - tageszeit == "morgen":
-    Mr. Batiste is standing on the jetty, looking at the water. There's still pitch on his hands. #sprecher:erzaehler
+    Mr. Batiste is standing on the dock, looking at the water. There's still pitch on his hands. #sprecher:erzaehler
     First you look at the water, then at the boat. The water tells you what the boat needs. #sprecher:batiste #stimmung:laechelt
 - tageszeit == "tag":
     Mr. Batiste is standing in the coffee shop, eating a sandwich on his feet. #sprecher:erzaehler
     Lunch. The boat won't run off, it's lying keel up. #sprecher:batiste #stimmung:laechelt
 - tageszeit == "abend":
-    Mr. Batiste sits on the bench at the edge of the gym, watching the children chase each other round the boards. There's still pitch on his hands. #sprecher:erzaehler
+    Mr. Batiste sits on the bench at the edge of the gym, watching the children chase each other around the boards. There's still pitch on his hands. #sprecher:erzaehler
     The boat has to dry overnight. Till then, I'm watching. #sprecher:batiste #stimmung:laechelt
 - else:
     Mr. Batiste sits on the bench at the edge of the gym. The children are asleep already; he keeps his voice low. #sprecher:erzaehler

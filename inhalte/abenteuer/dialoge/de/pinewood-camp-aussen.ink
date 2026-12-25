@@ -1,3 +1,4 @@
+VAR fernpartieGespielt = false
 // Ort: Pinewood Camp am See im Red-Giants-Nationalpark (Akt 4): Hütten, Lagerfeuerplatz, Kanus,
 // Kiosk (Story-Bibel 27.3, Weltbeschreibung 5.12, O3).
 //
@@ -24,6 +25,8 @@ EXTERNAL oeffneLaden(kennung)
 // Ortstreue (28.11.2026): Tageszeit beim Ansprechen (regeln/ortstreue.ts); Ezras Marshmallows
 // „für heute Abend“ nicht mitten in der Nacht (uhrstellen_mehr.py, zufall, 7.12.2026).
 VAR tageszeit = "tag"
+// Von der App gesetzt; die Morgenblöcke der Tagesabläufe beginnen um 5, „tageszeit“ heißt bis 6 noch „nacht“.
+VAR stunde = 12
 // Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
 VAR amplatz = true
 VAR held = "Du"
@@ -115,7 +118,7 @@ Es ist sehr gut. Ich wollte es dir nur sagen. #sprecher:ambrose #stimmung:friedl
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
 Vor dir steht ein junger Mann mit einer Gitarre auf dem Rücken und einer Pfeife um den Hals. #sprecher:erzaehler
-{lebendschachBelohnt:Da bist du ja! Unser Feldherr aus dem Wald.|Ezra, ich bin hier der Betreuer. Du bist das Schachkind, von dem alle reden?} Heute Abend ist {lagerfeuerGesehen:wieder }Lagerfeuer. #sprecher:ezra #stimmung:froh
+{lebendschachBelohnt:Da bist du ja! Unser König aus dem Wald.|Ezra, ich bin hier der Betreuer. Du bist das Schachkind, von dem alle reden?} Heute Abend ist {lagerfeuerGesehen:wieder }Lagerfeuer. #sprecher:ezra #stimmung:froh
 -> ezra_regeln
 
 === ezra_regeln ===
@@ -158,7 +161,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 -> END
 
 === ezra_alltag ===
-{~Kanus nur mit Weste! Auch du, {held}!|Am Kiosk gibt's Limo und Marshmallows. {tageszeit == "nacht":Die Marshmallows sind schon alle.|Die Marshmallows sind für heute Abend.}|Lou hat gestern im Räuberschach die Dame im ersten Zug verschenkt, absichtlich. Genial.} #sprecher:ezra #stimmung:laechelt
+{~Kanus nur mit Weste! Auch du, {held}!|Am Kiosk gibt's Limo und Marshmallows. {tageszeit == "nacht":Die Marshmallows sind schon alle.|Die Marshmallows sind für heute Abend.}|Lou hat gestern im Räuberschach die Dame schon im zweiten Zug verschenkt, absichtlich. Genial.} #sprecher:ezra #stimmung:laechelt
 + {lagerfeuerGesehen} [„Spielen wir Tandem?“]
     -> tandem_angebot
 + [„Eine Runde Räuberschach?“]
@@ -174,7 +177,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 // Anwesenheit (28.11.2026): Sam ist mit im Camp und steht am Feuer (pinewoodCamp.sam).
 === sam ===
 {lagerfeuerGesehen:
-    {~Die Chefin ist zurück. Merk dir das.|Tandem? Ich nehm das Brett neben dir.|{abschiedGesehen:Neun Kerben. Jetzt fehlt keine mehr.|Acht Kerben. Eine fehlt noch.}} #sprecher:sam #stimmung:froh
+    {~Die Chefin ist zurück. Merk dir das.|Tandem? Ich nehm das Brett neben dir.|{abschiedGesehen:Zehn Kerben. Jetzt fehlt keine mehr.|Neun Kerben. Eine fehlt noch.}} #sprecher:sam #stimmung:froh
 - else:
     Heute Abend ist Lagerfeuer. Bring Hunger mit. #sprecher:sam #stimmung:froh
 }
@@ -264,7 +267,7 @@ Die Kleinen dürfen heute länger aufbleiben. Ihr sitzt am Feuer, und Mae zeigt 
 Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt
 Du musst nicht alles benennen. #sprecher:dex #stimmung:laechelt
 Doch. #sprecher:mae #stimmung:laechelt
-Dieselbe Stelle am Himmel. Monate später, fünfhundert Meilen weiter. #sprecher:erzaehler
+{sternennachtGesehen:Dieselbe Stelle am Himmel. Monate später, fünfhundert Meilen weiter. #sprecher:erzaehler}
 {not stockGefunden:
     ~ stockGefunden = true
     Sam reicht dir einen Stock, vom Feuer geschwärzt, mit Kerben in der Rinde. #sprecher:erzaehler #gehe:sam>held #szenenbild:aus
@@ -301,17 +304,18 @@ Das war immer alles. #sprecher:ambrose #stimmung:friedlich #pause:2
 Über euch fällt ein Stern. Mae schreit auf. #sprecher:erzaehler #klang:sternschnuppe #szenenbild:brueckeLagerfeuerSterne
 Du wünschst dir etwas und weißt, dass es nicht in Erfüllung geht. Das ist in Ordnung. #sprecher:erzaehler
 // Hauptweg (11.12.2026): Juno hat Mae den Plan geschrieben; Mae kennt die Staubstraße hinter dem Camp.
-Morgen wollt ihr nach Ghost Town, hat Juno geschrieben. Hinter dem Camp führt die Staubstraße hin, zwanzig Meilen. #sprecher:mae #stimmung:nachdenklich
+{fernpartieGespielt:Juno hat geschrieben, ihr wart schon in Ghost Town. Gut, dass ihr für das Feuer zurückgekommen seid.|Morgen wollt ihr nach Ghost Town, hat Juno geschrieben. Hinter dem Camp führt die Staubstraße hin, zwanzig Meilen.} #sprecher:mae #stimmung:nachdenklich
 -> END
 
 === lagerfeuer_alltag ===
-{~Das Feuer ist heruntergebrannt. In der Glut liegt ein verkohlter Marshmallow.|Am Feuerplatz stehen noch zwei Bretter. Auf einem liegt ein Stapel geschlagener Figuren für das Tandem.|Über dem See steht der Polarstern. Er bleibt immer da.} #sprecher:erzaehler
+{~Das Feuer ist heruntergebrannt. In der Glut liegt ein verkohlter Marshmallow.|Am Feuerplatz stehen noch zwei Bretter. Auf einem liegt ein Stapel geschlagener Figuren für das Tandem.|{tageszeit == "nacht":Über dem See steht der Polarstern. Er bleibt immer da.|Vom See her klopft ein Paddel gegen ein Kanu.}} #sprecher:erzaehler
 -> tandem_angebot
 
 === tandem_angebot ===
+// Prüfrunde 24.12.2026: Sie kommen erst um sieben (tagesablaeufe.json), die Nacht endet früher.
 // Plausibilität Nebenquests (11.12.2026): Dex und Mae sind nachts zu Hause (Tagesablauf).
-{tageszeit == "nacht":
-    Am Feuer ist es still. Dex und Mae schlafen, das Tandem muss bis morgen warten. #sprecher:erzaehler
+{tageszeit == "nacht" or stunde < 7:
+    Am Feuer ist es still. Dex und Mae schlafen noch, das Tandem muss warten. #sprecher:erzaehler
     -> END
 }
 Sam winkt mit einem Springer. Dex und Mae sitzen schon am zweiten Brett. #sprecher:erzaehler #gehe:sam>held
@@ -494,7 +498,7 @@ Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbre
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === ezra_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht vor der Blockhütte mit dem Kamin und trinkt Kakao aus einem Blechbecher. #sprecher:erzaehler
     Erst Kakao, dann Pfeife. Um acht geht's los am Platz. #sprecher:ezra #stimmung:froh
 - else:
@@ -507,7 +511,7 @@ Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbre
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === hollis_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {hollisGetroffen:Hollis|Eine Rangerin mit breitem Hut} steht vor der grünen Blockhütte und schnürt ihre Stiefel. #sprecher:erzaehler
     Ab acht bin ich unter den Riesenbäumen. Das Brett wartet auf seiner Wurzel. #sprecher:hollis #stimmung:laechelt
 - tageszeit == "tag":

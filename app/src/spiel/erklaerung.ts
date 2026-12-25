@@ -180,7 +180,9 @@ function erklaerungZu(
       marken: antwort ? [pfeil(antwort)] : [],
     };
   }
-  if (befund.art === "verfruehteDame") return { text: t("erklaerung.dame"), marken: [] };
+  // Die Dame bleibt auf der Grundreihe (Dd1–e1): Sie kommt nicht heraus, der Satz passte nicht.
+  if (befund.art === "verfruehteDame")
+    return uci[1] === uci[3] ? null : { text: t("erklaerung.dame"), marken: [] };
   if (befund.art === "koenigMitte") return { text: t("erklaerung.koenig"), marken: [] };
   const schluessel = PHASENTEXT[befund.art];
   if (!schluessel) return null;

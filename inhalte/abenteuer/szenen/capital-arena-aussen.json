@@ -87,11 +87,6 @@
       "versatz": [0, -1]
     },
     {
-      "moebel": "ca9BordQ1",
-      "feld": [24, 36],
-      "versatz": [0, -1]
-    },
-    {
       "moebel": "ca9BordQ16",
       "feld": [27, 36],
       "versatz": [0, -1]
@@ -100,11 +95,6 @@
       "moebel": "ca9BordQ9",
       "feld": [43, 36],
       "versatz": [0, -1]
-    },
-    {
-      "moebel": "ca9BordQ1",
-      "feld": [24, 16],
-      "versatz": [0, -2]
     },
     {
       "moebel": "ca9BordL16",
@@ -130,16 +120,6 @@
       "moebel": "ca9BordL13",
       "feld": [54, 1],
       "versatz": [-1, 0]
-    },
-    {
-      "moebel": "ca9BordL16",
-      "feld": [24, 16],
-      "versatz": [-2, 0]
-    },
-    {
-      "moebel": "ca9BordL4",
-      "feld": [24, 32],
-      "versatz": [-2, 0]
     },
     {
       "moebel": "ca9BordL13",

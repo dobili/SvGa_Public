@@ -60,7 +60,7 @@ Und das dort in der Ecke ist mein Kummer. #sprecher:teague #stimmung:nachdenklic
 === postsack ===
 {
 - saeckeFertig:
-    Zwei Säcke sind offen und sauber zugebunden. Der dritte trägt sein Siegel noch. #sprecher:erzaehler
+    Zwei Säcke sind entsiegelt und sauber wieder zugebunden. Der dritte trägt sein Siegel noch. #sprecher:erzaehler
     -> END
 - umschlagGeoeffnet:
     Die Postsäcke liegen in der Ecke. Einer ist offen, Mr. Teague hat ihn sorgfältig wieder zugebunden. #sprecher:erzaehler

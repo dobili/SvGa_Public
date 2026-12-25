@@ -94,7 +94,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
 // Through the gold mine you can reach Ghost Town without the camp (clock run S4, 18.12.2026); like the
 // camp exit, the road to the lake only opens after the campfire (orte.json, transition wegCapital).
 - fernpartieGespielt and not lagerfeuerGesehen and not arenaGesehen:
-    The road runs east towards the lake. #sprecher:erzaehler
+    The road runs east toward the lake. #sprecher:erzaehler
     Camp first! Mae wrote that they're saving the campfire for us. #sprecher:juno #stimmung:froh
     Pinewood is beyond the dust road, twenty miles west. The championship doesn't start for a few days. #sprecher:mutter #stimmung:laechelt
 - fernpartieGespielt and not ambroseSagtEsGesehen:
@@ -103,13 +103,13 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
     -> nacht_ambrose
 - fernpartieGespielt:
     The night is short and cool. You hardly sleep, and you don't mind. #sprecher:erzaehler
-    The next morning a bus stops at the edge of town: “Great Lakes, Capital Arena”. {rivale} gets on. You take the path along the lake. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
+    The next morning a bus stops at the edge of town: “Great Lakes, Capital Arena.” {rivale} gets on. You take the path along the lake. #sprecher:erzaehler #szenenbild:busSee #uhr:morgen+1
     {not seeErreichtGesehen:
         ~ seeErreichtGesehen = true
         Beyond the hills the colors come back. Then a lake lies before you, so big you can't see the far shore. #sprecher:erzaehler
     }
 - else:
-    The road runs east towards the lake. First you want to finish something here. #sprecher:erzaehler
+    The road runs east toward the lake. First you want to finish something here. #sprecher:erzaehler
 }
 -> END
 
@@ -186,7 +186,7 @@ Good move. #sprecher:ambrose #stimmung:laechelt
 You tell her. She blushes. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 46 (006-023)): Am Ortsausgang steht im Bild ein Haltestellenschild; {rivale} trägt im Bild eine Jacke, keinen Pullover.
 // Plausibilität (11.12.2026): {rivale} wusste von Juno, wohin ihr fahrt (Bitte an der Bergstation).
-Since Crossroads, Juno has written to {rivale} every evening about where you’re going. Last night’s message said: Ghost Town. #sprecher:erzaehler
+Since Crossroads, Juno has written to {rivale} every evening about where you're going. Last night's message said: Ghost Town. #sprecher:erzaehler
 ~ grabBusGekommen = true
 A long-distance bus stops at the stop at the end of main street, where hardly anything ever stops. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle #fahrzeug:ueberlandbus>ankunft>aus:victorBus>zu:50,24
 {rivalin:A girl|A boy} gets off with a backpack and a small old book. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
@@ -211,10 +211,10 @@ I'll be in the saloon. #sprecher:victor #stimmung:nachdenklich
 === nacht ===
 {
 - not fernpartieGespielt:
-    The sun stands over Ghost Town. The stars won't come out until tonight. #sprecher:erzaehler
+    {tageszeit == "nacht":The stars stand close together over Ghost Town.|{tageszeit == "abend":The sky over Ghost Town is growing darker. The stars will be out soon.|The sun stands over Ghost Town. The stars won't come out until tonight.}} #sprecher:erzaehler
     -> END
 - ambroseSagtEsGesehen:
-    There are more stars over Ghost Town than houses. #sprecher:erzaehler
+    {tageszeit == "nacht" or tageszeit == "abend":There|At night there} are more stars over Ghost Town than houses. #sprecher:erzaehler
     -> END
 }
 -> nacht_ambrose
@@ -232,6 +232,7 @@ In the afternoon the heat shimmers over the boardwalk. Juno glues slips of paper
 It smells of beans from the saloon; Mr. Pruitt is cooking. Next to you, Juno is gluing a whole game into the journal; inside, {rivale} said you're not allowed to do that. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 Glitter is for everything you don't want to forget. That's the rule. #sprecher:juno #stimmung:froh
 I made it. #sprecher:juno #stimmung:froh
+{not arenaGesehen: Tomorrow we go to the lake. And beyond the lake the Capital Arena is waiting, I'm writing that down, too. #sprecher:juno #stimmung:froh}
 Outside, moonlight lies on the boards. The town doesn't seem empty to you anymore. #sprecher:erzaehler #geraeusch:ghosttown #musik:nachtstueck #gehe:juno>saloonTuer>nebenbei;mutter>saloonTuer>nebenbei
 It seems like something that is finished. #sprecher:erzaehler
 Ambrose is waiting at the end of the boardwalk, where the planks stop. #sprecher:erzaehler #geist:ambrose
@@ -239,9 +240,9 @@ Sit down. #sprecher:ambrose #stimmung:nachdenklich
 You sit down on the edge. The dust is still warm from the day. #sprecher:erzaehler #stelle:held>47,20>sitzt:unten
 I have to tell you something. I think you already know. #sprecher:ambrose #stimmung:still
 {esIstStillGesagt:
-    In the forest I told you it had grown quiet. Since noon today it's more than that. #sprecher:ambrose #stimmung:nachdenklich
+    In the forest I told you it had grown quiet. Since the game in the saloon it's more than that. #sprecher:ambrose #stimmung:nachdenklich
 - else:
-    Since the mountain station I no longer see the position in the dark. Since noon today it's more than that. #sprecher:ambrose #stimmung:nachdenklich
+    Since the mountain station I no longer see the position in the dark. Since the game in the saloon it's more than that. #sprecher:ambrose #stimmung:nachdenklich
 }
 I'm lighter. The board doesn't hold me so tightly anymore. #sprecher:ambrose #stimmung:nachdenklich
 He studies his hand. It's more transparent than usual. #sprecher:erzaehler
@@ -267,7 +268,7 @@ A ghost who stays becomes a piece of furniture, {held}. Something people walk ar
 I was a board long enough. #sprecher:ambrose #stimmung:nachdenklich
 In Maple Falls an old woman sits on a porch with two chairs. I don't want to be the reason you set out an empty chair. #sprecher:ambrose #stimmung:nachdenklich
 * [“Mrs. Calloway is learning chess now. From Owen.”]
-- Owen wrote to you: they've put a table between the chairs. #sprecher:erzaehler
+- Owen, the boy from across the street, wrote to you: they've put a table between the chairs. #sprecher:erzaehler
 Then it's even better than I thought. #sprecher:ambrose #stimmung:lachtOhneSpott
 {bleib:I'm glad you said it. In my whole life nobody ever asked me to stay.|You didn't ask me to stay. That is the kindest thing you could have done.} #sprecher:ambrose #stimmung:laechelt
 {bleib:I was very good at leaving. It's a strange gift, to be asked at the end.|I was very good at leaving. You make it easy for me.} #sprecher:ambrose #stimmung:friedlich
@@ -318,7 +319,7 @@ A rusty anvil in the sand. A horseshoe still lies on it, as if the blacksmith ha
     Visitors! Twice in one year. That's a record for Ghost Town. #sprecher:pruitt #stimmung:froh
 }
 I want to give the stone without a name a sign. A grave without a name is like a house without a door. #sprecher:pruitt #stimmung:nachdenklich
-But the parish register says “Name illegible”. And I don't write anything I can't prove. #sprecher:pruitt #stimmung:nachdenklich
+But the parish register says “Name illegible.” And I don't write anything I can't prove. #sprecher:pruitt #stimmung:nachdenklich
 * {gefundenUmschlag} [Show the empty envelope from Ironwood]
     ~ umschlagGezeigt = true
     You lay the envelope in front of him: “To Mr. A. Whitlock, Esq., New Orleans.” #sprecher:erzaehler

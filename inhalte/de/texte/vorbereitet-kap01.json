@@ -73,7 +73,7 @@
       "Sie weicht dem Angriff aus und deckt c7; die beiden Damenzüge waren damit umsonst."
      ],
      "richtig": 2,
-     "erklaerung": "d8 ist das einzige Feld, auf dem die Dame zugleich sicher steht und die Gabel auf c7 verhindert. Weiß hat dabei zwei Figuren entwickelt, Schwarz nur Züge verloren."
+     "erklaerung": "d8 ist das beste Feld: Dort steht die Dame sicher und verhindert zugleich die Gabel auf c7. Weiß hat dabei zwei Figuren entwickelt, Schwarz nur Züge verloren."
     }
    ],
    "engineGeprueft": "2026-10-15"

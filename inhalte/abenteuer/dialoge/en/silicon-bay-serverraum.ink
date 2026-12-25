@@ -91,7 +91,7 @@ Whether that was right, you can't be sure. #sprecher:erzaehler
     The door stays shut. The little light on the card reader glows red. #sprecher:erzaehler
 - else:
     ~ angesehenHintertuer = true
-    A gray door with a card reader. The sign says “Technical – Authorized ID only”. #sprecher:erzaehler
+    A gray door with a card reader. The sign says “Technical – Authorized ID only.” #sprecher:erzaehler
     Locked. #sprecher:erzaehler
 }
 -> END

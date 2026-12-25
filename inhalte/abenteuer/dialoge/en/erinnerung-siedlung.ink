@@ -101,7 +101,7 @@ Move 39. Now I give check, with the queen. #sprecher:ambrose #stimmung:jung
 Yes. Then he takes her. #sprecher:ambrose #stimmung:jung
 He always trades when he can. I played it anyway, because it was right. #sprecher:ambrose #stimmung:jung
 For the first time in my life I didn't want to win before it was time. #sprecher:ambrose #stimmung:jung
-On the board his queen stands next to my king. 39… Qxg3+. #sprecher:erzaehler
+On the board Hale's queen stands next to the white king. 39… Qxg3+. #sprecher:erzaehler
 -> zug40
 
 === zug40 ===
@@ -128,7 +128,7 @@ Twice I have to stop. #sprecher:ambrose #stimmung:jung
 “40. King takes g3.” #sprecher:erzaehler #pause
 Below it I wanted to write that I had forgiven him. Somewhere around move twenty, without noticing. #sprecher:ambrose #stimmung:jung
 The hand won't do it anymore. #sprecher:ambrose #stimmung:jung
-Give the letter to the post rider, over in the saloon. He's to take it north, someone is waiting there. #sprecher:ambrose #stimmung:jung
+Give the letter to the mail rider, over in the saloon. He's to take it north, someone is waiting there. #sprecher:ambrose #stimmung:jung
 Who? #sprecher:gideon #stimmung:ueberrascht
 An unbearable man. The best opponent I ever had. #sprecher:ambrose #stimmung:jung
 And the board, Mister? Who should I give it to? #sprecher:gideon #stimmung:traurig

@@ -19,7 +19,7 @@ VAR angesehenLandstrasseHolztor = false
     The door stays shut. Behind it, a fridge hums. #sprecher:erzaehler
 - else:
     ~ angesehenMotelTuer = true
-    A plain wooden door with a brass sign: “Staff only”. #sprecher:erzaehler
+    A plain wooden door with a brass sign: “Staff only.” #sprecher:erzaehler
 }
 -> END
 
@@ -46,7 +46,7 @@ VAR angesehenLandstrasseHolztor = false
     The door stays shut. Behind it, the air smells of rubber and oil. #sprecher:erzaehler
 - else:
     ~ angesehenTankstelleLagertuer = true
-    A door with an oil stain on the handle. The sign says: “Storage”. #sprecher:erzaehler
+    A door with an oil stain on the handle. The sign says: “Storage.” #sprecher:erzaehler
 }
 -> END
 
@@ -64,7 +64,7 @@ VAR angesehenLandstrasseHolztor = false
     The door stays shut. Behind it, an alarm clock ticks softly. #sprecher:erzaehler
 - else:
     ~ angesehenWohnungGrauTuer = true
-    The bedroom door is closed. You’d rather not knock. #sprecher:erzaehler
+    The bedroom door is closed. You'd rather not knock. #sprecher:erzaehler
 }
 -> END
 
@@ -118,7 +118,7 @@ VAR angesehenLandstrasseHolztor = false
     The door stays shut. Paper rustles inside. #sprecher:erzaehler
 - else:
     ~ angesehenBibliothekSeiteneingang = true
-    The library’s side entrance. A sign: “Deliveries only”. #sprecher:erzaehler
+    The library's side entrance. A sign: “Deliveries only.” #sprecher:erzaehler
 }
 -> END
 

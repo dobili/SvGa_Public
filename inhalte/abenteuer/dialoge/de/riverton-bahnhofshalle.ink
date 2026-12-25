@@ -211,7 +211,7 @@ Für Münzen gibt es hier Karten für unterwegs. #sprecher:pops #stimmung:laeche
 // Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Pops macht mittags eine kurze Pause vor dem
 // Bahnhof und spät abends eine auf dem Bahnsteig. Dort erzählt der Dialog nicht vom Zeitungsstand.
 === pops_unterwegs ===
-{hierKarte == "riverton.aussen" and tageszeit == "nacht":Pops steht auf dem Bahnsteig und sieht den Gleisen nach, die Hände in den Taschen.|Pops steht vor dem Bahnhof in der Sonne und isst ein Sandwich aus seinem eigenen Kiosk.} #sprecher:erzaehler
+{hierKarte == "riverton.aussen" and tageszeit == "nacht":Pops steht auf dem Bahnsteig und sieht den Gleisen nach, die Hände in den Taschen.|Pops steht vor dem Bahnhof, den Kragen hochgeschlagen, und isst ein Sandwich aus seinem eigenen Kiosk.} #sprecher:erzaehler
 {tageszeit == "nacht":Der letzte Zug ist durch. Fünf Minuten Ruhe, dann schließe ich die Zeitungen weg.|Mittagspause. Der Stand läuft weg, wenn ich nicht aufpasse, sagt meine Frau. Er läuft nie weg.} #sprecher:pops #stimmung:laechelt
 -> END
 

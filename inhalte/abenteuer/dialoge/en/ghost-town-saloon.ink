@@ -72,13 +72,17 @@ Behind the bar. Gideon told me the mail rider was waiting down here in the saloo
 {fernpartieAufgebaut: -> fernpartie_bereit}
 ~ victorSaloonGetroffen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 5): Kein Besen, kein Rücken: Der Tisch steht im Bild schon unter dem Lichtschein; Pruitt hat schon gefegt.
-{tageszeit == "morgen":Good, you're here. Now we have light.|Not today. Tomorrow, in daylight.} #sprecher:victor #stimmung:nachdenklich
-In the morning Mr. Pruitt has swept the saloon, right into the corners, as if company were coming. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeGhostMorgen
+{tageszeit == "morgen" or tageszeit == "tag":Good, you're here. Now we have light.|Not today. Tomorrow, in daylight.} #sprecher:victor #stimmung:nachdenklich
+{tageszeit == "tag":
+    The saloon has been swept, right into the corners, as if company were coming. #sprecher:erzaehler
+- else:
+    In the morning Mr. Pruitt has swept the saloon, right into the corners, as if company were coming. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeGhostMorgen
+}
 The sun falls through the hole in the roof in a slanting column onto the game table. #sprecher:erzaehler #szenenbild:aus
 I spent thirty years here looking for gold. I think the whole time I was waiting for something else. #sprecher:pruitt #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 6 und 7): Auf dem Tisch liegt schon das alte Saloonbrett; {held} und {rivale} gehen an den Tisch (vorher standen sie drei Felder daneben).
 You push the saloon's old board aside and lay yours on the table. Old wood, dark corners. #sprecher:erzaehler #bild:tagebuch_zettel #gehe:held>6,8;victor>11,8 #schwenk:gt10TischDunkel
-A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in from eight towns. #sprecher:erzaehler
+A. W. 1857. Next to it, Juno's journal with eight slips of paper glued in, from Maple Falls to Summit City. #sprecher:erzaehler
 {briefGelesen:
     And Hale's letter with the broken seal, four moves on the back in upright handwriting. #sprecher:erzaehler
 }
@@ -123,13 +127,13 @@ There. There. #sprecher:ambrose #stimmung:friedlich
 There it is. #sprecher:ambrose #stimmung:friedlich
 ~ fernpartieAufgebaut = true
 This game belongs to you two. No cards. #sprecher:ambrose #stimmung:laechelt
-Not a word from me. The next moves are yours. #sprecher:ambrose #stimmung:laechelt
+Not a word from me. The first moves play themselves. After that the game is yours. #sprecher:ambrose #stimmung:laechelt
 + [“I'll play for you.”]
 - No. You play for yourself, with my pieces. #sprecher:ambrose #stimmung:nachdenklich
 That's a difference, and it matters to me. #sprecher:ambrose #stimmung:nachdenklich
 A rook against two knights. You stand better. #sprecher:erzaehler #musik:aus
 But two knights are like two dogs that never take their eyes off a sheep. #sprecher:erzaehler
-+ [Make the first move]
++ [Begin]
     ~ beginnePartie("ghostTown.fernpartie")
     -> END
 + [“In a moment.”]
@@ -139,7 +143,7 @@ But two knights are like two dogs that never take their eyes off a sheep. #sprec
 === fernpartie_bereit ===
 The position is still set up under the hole in the roof. {rivale}'s pawn stands on b5. #sprecher:erzaehler
 This game belongs to you two. Not a word from me. #sprecher:ambrose #stimmung:laechelt
-+ [Make the first move]
++ [Begin]
     ~ beginnePartie("ghostTown.fernpartie")
     -> END
 + [“In a moment.”]
@@ -240,7 +244,7 @@ Stay the night. When it's dark, there are more stars over Ghost Town than houses
 ~ abzeichenGefunden = true
 Mr. Pruitt comes over from the swinging door. #sprecher:erzaehler #gehe:pruitt>held
 There's only dust behind that counter. Come on, I'll show you something better: the old mine. #sprecher:pruitt #stimmung:laechelt
-{tageszeit == "abend" or tageszeit == "nacht":The next afternoon|In the afternoon} you're standing in front of the mine. With his metal detector he points at the boarded-up entrance: there's still silver in there, but nobody goes in. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
+{tageszeit == "abend" or tageszeit == "nacht":The next afternoon|In the afternoon} you're standing in front of the mine. With his metal detector he points at the boarded-up entrance: there's still gold in there, but nobody goes in. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
 You watch the sunset from an old mine cart, the headframe in front of you. #sprecher:erzaehler #szenenbild:brueckeMineAbend #uhr:abend
 You spend the night in the saloon. Mr. Pruitt leaves a lantern burning. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 You can't sleep. #sprecher:erzaehler

@@ -23,6 +23,7 @@ EXTERNAL setzeZustand(gegner, faktor, grund)
 
 // Partie gegen Kit nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Haraldsen nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR serieSummitCityClubkampf = 0
 VAR ausgangSummitCityHaraldsenPartie = ""
 VAR siegeSummitCityHaraldsenPartie = 0
 VAR ausgangSummitCityKitPartie = ""
@@ -92,6 +93,8 @@ VAR angesprochen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+// Von der App gesetzt; die Morgenblöcke der Tagesabläufe beginnen um 5, „tageszeit“ heißt bis 6 noch „nacht“.
+VAR stunde = 12
 
 // ---------------------------------------------------------------- Eingang
 
@@ -141,7 +144,7 @@ Seven. #sprecher:ward #stimmung:neutral
 - How did you beat Big Joe? #sprecher:ward #stimmung:nachdenklich
 * [“Back rank. A knight sacrifice so the rook could get down there.”]
 - And the little Castillo girl? #sprecher:ward #stimmung:nachdenklich
-* [“A bishop that couldn't move. Then forty moves of endgame.”]
+* [“A bishop sacrifice that didn't work. Then forty moves of endgame.”]
 - Forty moves. Then you've already seen what it looks like. #sprecher:ward #stimmung:nachdenklich
 Come to the board. #sprecher:ward #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 2): das Brett auf dem Tisch ist voll aufgebaut; Ward räumt es erst ab.
@@ -182,7 +185,7 @@ Then we'll see. #sprecher:ward #stimmung:neutral
 === abend_fernpartie ===
 ~ fernpartieEndspielGesagt = true
 Enough for today. Again tomorrow, right after breakfast. #sprecher:ward #stimmung:neutral
-On the third evening the lights come on down in the town. #sprecher:erzaehler #uhr:abend
+In the evening the lights come on down in the town. #sprecher:erzaehler #uhr:abend
 * [“The correspondence game. That's an endgame too.”]
 - A rook against two knights. And pawns. #sprecher:ambrose #stimmung:nachdenklich
 I've stared at it for a hundred and sixty years. #sprecher:ambrose #stimmung:nachdenklich
@@ -222,9 +225,9 @@ What do you want? #sprecher:ward #stimmung:nachdenklich
 === ward_laurie ===
 ~ wardLaurieGesagt = true
 Not today. Get some sleep. You don't play for a pin when you're tired. #sprecher:ward #stimmung:neutral
-In the morning Mom comes up the path. It's the first time she's been up here. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen
-{rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held;victorHuette>10,4
-She and Ward look at each other across the hut. #sprecher:erzaehler
+The next morning Mom comes up the path. It's the first time she's been up here. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeHuetteMorgen #stelle:victorHuette>9,4
+{rivale} is warming up by the fire, Mr. Haraldsen's scarf around {rv_sein} neck, much too long. #sprecher:erzaehler #szenenbild:aus #gehe:mutterHuette>held
+Mom and Ward look at each other across the hut. #sprecher:erzaehler
 Laurie. #sprecher:ward #stimmung:nachdenklich
 Mrs. Ward. #sprecher:mutter #stimmung:nachdenklich
 You were the best that year. I should have told you. #sprecher:ward #stimmung:nachdenklich #pause:2 #gehe:mutterHuette>6,7
@@ -247,15 +250,39 @@ Then I'll say no more. #sprecher:ambrose #stimmung:lacht
 -> END
 
 === ward_nach_niederlage ===
-Lost. And? #sprecher:ward #stimmung:nachdenklich
-Did you see where? #sprecher:ward #stimmung:nachdenklich
+// Trost je Versuch (24.12.2026): serieSummitCityClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieSummitCityClubkampf >= 3:
+    Lost. And you're still sitting there. #sprecher:ward #stimmung:nachdenklich
+    Good. That's the part I can't teach anyone. #sprecher:ward #stimmung:nachdenklich
+- zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+    Lost, and we hardly saw the endgame. #sprecher:ward #stimmung:nachdenklich
+    Did you see where it tipped? #sprecher:ward #stimmung:nachdenklich
+- serieSummitCityClubkampf == 2:
+    Lost again. In the same spot? #sprecher:ward #stimmung:nachdenklich
+    A new one would be something. #sprecher:ward #stimmung:nachdenklich
+- else:
+    Lost. And? #sprecher:ward #stimmung:nachdenklich
+    Did you see where? #sprecher:ward #stimmung:nachdenklich
+}
 Again, once you know. Not before. #sprecher:ward #stimmung:nachdenklich
 {wardMuede: But don't wait too long. Haraldsen's study cost me the night; that won't last forever. #sprecher:ward #stimmung:neutral}
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    She's right. Find the spot. #sprecher:ambrose #stimmung:nachdenklich
-    It's usually earlier than you think. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieSummitCityClubkampf >= 3:
+        {hatKarteEndspielkompass:Take the Endgame Compass along. Nobody on a mountain is ashamed of a compass.|King forward, count the passed pawns, opposition. Tell yourself that when the queens are gone.} #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+        She wanted to go into the endgame with you. Next time, come along. #sprecher:ambrose #stimmung:nachdenklich
+    - serieSummitCityClubkampf == 2:
+        Two games, two spots. Put them side by side. #sprecher:ambrose #stimmung:nachdenklich
+        If it's the same one, you know what to practice. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        She's right. Find the spot. #sprecher:ambrose #stimmung:nachdenklich
+        It's usually earlier than you think. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [“I know where.”]
     ~ wardMuede = false
@@ -293,9 +320,9 @@ The thought. #sprecher:ward #stimmung:nachdenklich
 That you counted as well as you could, and then went for it. #sprecher:erzaehler
 You hoped. #sprecher:ward #stimmung:ueberrascht
 * [“Yes.”]
-- {endeSummitCityClubkampf == "matt":Against me. For forty years I believed there was nothing to hope for against me. You didn't even let it reach the endgame.|In an endgame. For forty years I believed there was nothing to hope for in an endgame.} #sprecher:ward #stimmung:nachdenklich
+- {endeSummitCityClubkampf == "matt":Against me. For forty years I believed there was nothing to hope for against me.{zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 40: You didn't even let it reach the endgame.}|In an endgame. For forty years I believed there was nothing to hope for in an endgame.} #sprecher:ward #stimmung:nachdenklich
 Only things to know. #sprecher:ward #stimmung:nachdenklich
-{erinnerungHastingsBesprochen:She smiles, for the second time in six days.|Then she smiles. It makes her twenty years younger.} #sprecher:erzaehler
+{erinnerungHastingsBesprochen:She smiles, for the second time since you came up here.|Then she smiles. It makes her twenty years younger.} #sprecher:erzaehler
 There you see how old one can get without being finished. #sprecher:ward #stimmung:laechelt
 -> ward_nadel
 
@@ -403,14 +430,14 @@ That's unusual. I won't ask. #sprecher:ward #stimmung:nachdenklich
 = zettel
 Between the pages is a slip of paper in an unfamiliar hand. Moves from an old correspondence game, four pairs. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Herkunft des Hefts; im Antiquariat in Desert Springs lag auch der Nachlass der Hales.
-Ward bought the notebook years ago at the antique bookshop in Desert Springs. The slip was already inside; she doesn't know who put it there. #sprecher:erzaehler
+Ward bought the notebook years ago at the used bookstore in Desert Springs. The slip was already inside; she doesn't know who put it there. #sprecher:erzaehler
 {
 - abschiedGesehen:
     You know these moves. It's Ambrose's game against Hale. #sprecher:erzaehler #pause
 // Lektorat 19.11.2026: Wer das Heft erst später spielt („Ein andermal.“), kennt b5 schon, und das
 // Drachenfest ist vorbei.
 - victorSeiteGegeben:
-    The four moves before b5. My game against Hale. #sprecher:ambrose #stimmung:nachdenklich #pause
+    My attack, shortly before b5. That's my game against Hale. #sprecher:ambrose #stimmung:nachdenklich #pause
 - else:
     That's my game against Hale. #sprecher:ambrose #stimmung:ueberrascht #pause
 }
@@ -441,9 +468,9 @@ Ward bought the notebook years ago at the antique bookshop in Desert Springs. Th
 === ward_woche ===
 ~ brueckeWardGesehen = true
 Before you play on: one week up here. Wood, endgames, air. #sprecher:ward #stimmung:neutral
-On the first morning Ward chops wood in the snow, and you stack the logs. She doesn't count and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
+The next morning Ward chops wood in the snow, and you stack the logs. She doesn't count and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Evenings by the fire: king and pawn against king, again and again, until you see the squares before you count them. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
-On the fourth day you climb on snowshoes up to the mountain station. High up on the rock hangs the cable car, tiny. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
+A few days later you climb on snowshoes toward the mountain station. High up on the rock hangs the cable car, tiny. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
 In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorrow, she says. Nothing more. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 
@@ -451,7 +478,7 @@ In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorro
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
-On the fifth day it's {rivale}'s turn. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
+The next day it's {rivale}'s turn. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
 Outside, the man in the gray suit is waiting. Ward won't let him into the hut. #sprecher:erzaehler #szenenbild:aus #gehe:victorHuette>6,7
 In here there are players and a fire. You are neither. #sprecher:ward #stimmung:bitter
 // Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
@@ -467,10 +494,10 @@ After thirty moves {rivale} is a pawn up in a rook endgame you know. Haraldsen s
 Something buzzes. One short, then two long. #sprecher:erzaehler
 {rivale} moves the rook. Not to the fourth rank. #sprecher:erzaehler
 Ward moves her king one square. The bridge can no longer be built. #sprecher:erzaehler
-Move by move it slips through {rivale}'s fingers. Ward just keeps stepping into the square {rivale} needs to pass – opposition. #sprecher:erzaehler
+Move by move it slips through {rivale}'s fingers. Ward just keeps stepping into the square {rv_er} needs to pass – opposition. #sprecher:erzaehler
 After seventy moves {rivale} has lost. A won endgame, a pawn up. #sprecher:erzaehler
-A phone rings. The screen says “Dad”. #sprecher:erzaehler #klang:telefon
-{rivale} looks at it, three seconds, four. Then declines the call. #sprecher:erzaehler
+A phone rings. The screen says “Dad.” #sprecher:erzaehler #klang:telefon
+{rivale} looks at it, three seconds, four. Then {rv_er} declines the call. #sprecher:erzaehler
 * [Look at {rivale}]
 - {rivale} throws something gray and flat onto the table. It skids across the board and knocks over the kings. #sprecher:erzaehler #klang:figuren_kippen #musik:aus
 It said plus two point one. The whole time. #sprecher:victor #stimmung:muede
@@ -479,10 +506,10 @@ I did what it told me. #sprecher:victor #stimmung:muede
 {rivale} is too well brought up to knock a chair over. #sprecher:erzaehler #gehe:victorHuette>huetteAusgang>rennt
 Outside, the man in the gray suit calls out, then running footsteps on the path. Uphill, not down. #sprecher:erzaehler #pause:2
 Ward picks up the black king and sets it back in place. #sprecher:erzaehler #pause
-{rivale} plays as if not even there. #sprecher:ward #stimmung:nachdenklich
-* [“{rivale} saw the bridge. {rivale} knew.”]
-- Of course {rivale} knew. {rivale} is {rivalin:the most gifted girl|the most gifted boy} I've had up here in thirty years. #sprecher:ward #stimmung:nachdenklich
-But didn't believe it. Someone taught {rivale} very thoroughly not to trust their own judgment. #sprecher:ward #stimmung:bitter
+{rv_Er} plays as if {rv_er} weren't even there. #sprecher:ward #stimmung:nachdenklich
+* [“{rivale} saw the bridge. {rv_Er} knew.”]
+- Of course {rv_er} knew. {rv_Er} is {rivalin:the most gifted girl|the most gifted boy} I've had up here in thirty years. #sprecher:ward #stimmung:nachdenklich
+But {rv_er} didn't believe it. Someone taught {rv_ihn} very thoroughly not to trust {rv_sein} own judgment. #sprecher:ward #stimmung:bitter
 // Hauptweg (11.12.2026): Ward kennt den Berg seit dreißig Jahren; der Pfad aufwärts endet an der Bergstation.
 The path upward only goes to the cable car's top station. What are you waiting for? I'm sixty-four. #sprecher:ward #stimmung:nachdenklich
 I don't run after anyone anymore. #sprecher:ward #stimmung:nachdenklich
@@ -576,10 +603,10 @@ You built the bridge. And you got across. #sprecher:haraldsen #stimmung:laechelt
 // Ward nicht kennt, hält sie eine Nacht wach. Haraldsen bietet sie an; der Held entscheidet.
 === haraldsen_studie ===
 {studieAngeboten:
-    The study is still in my trouser pocket. It isn't getting any younger, and neither am I. #sprecher:haraldsen #stimmung:laechelt
+    The study is still in my pants pocket. It isn't getting any younger, and neither am I. #sprecher:haraldsen #stimmung:laechelt
 - else:
     ~ studieAngeboten = true
-    Haraldsen pats the pocket of his trousers. It crinkles. #sprecher:erzaehler
+    Haraldsen pats the pocket of his pants. It crinkles. #sprecher:erzaehler
     There's a study in there. A rook endgame, White to move and hold. #sprecher:haraldsen #stimmung:nachdenklich
     I've been carrying it around for thirty years. #sprecher:haraldsen #stimmung:nachdenklich
     Eleanor doesn't know it. If she sees it in the evening, she won't sleep all night. #sprecher:haraldsen #stimmung:lacht
@@ -721,7 +748,7 @@ Steinitz wouldn't have found every move either. Not the first time. #sprecher:wa
     Lunch. At one I'm back in the hut. #sprecher:ward #stimmung:nachdenklich
 - else:
     Eleanor Ward sits on the park bench, a pocket chess set on her knees, playing a position out to the end. #sprecher:erzaehler
-    The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:ward #stimmung:nachdenklich
+    The hut is for learning. The bench is for thinking. Come back tomorrow. #sprecher:ward #stimmung:nachdenklich
 }
 -> END
 
@@ -729,7 +756,7 @@ Steinitz wouldn't have found every move either. Not the first time. #sprecher:wa
 // solFest vor den Augen des Spielers, während Sol schon am Gipfelfelsen stand.
 {not wardLektionGesehen: -> ward_lektion}
 Eleanor Ward sits on the park bench, a pocket chess set on her knees, playing a position out to the end. #sprecher:erzaehler
-The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:ward #stimmung:nachdenklich
+The hut is for learning. The bench is for thinking. Come back tomorrow. #sprecher:ward #stimmung:nachdenklich
 -> END
 
 === mutter_huette ===
@@ -761,13 +788,13 @@ The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:wa
 === kit_unterwegs ===
 {
 - tageszeit == "morgen":
-    {kitGetroffen:Kit|A young woman in a bobble hat} is standing at the market stall, waiting for a hot chocolate. #sprecher:erzaehler
+    {kitGetroffen:Kit|A girl in a bobble hat} is standing at the market stall, waiting for a hot chocolate. #sprecher:erzaehler
     No cocoa, no endgame. At nine I'm in the hut. #sprecher:kit #stimmung:laechelt
 - tageszeit == "tag":
-    {kitGetroffen:Kit|A young woman in a bobble hat} is standing by the backpacks in the mountain shop, trying one on. #sprecher:erzaehler
+    {kitGetroffen:Kit|A girl in a bobble hat} is standing by the backpacks in the mountain shop, trying one on. #sprecher:erzaehler
     Lunch. I'm not buying, just dreaming. At one in the hut. #sprecher:kit #stimmung:laechelt
 - else:
-    {kitGetroffen:Kit|A young woman in a bobble hat} is sitting on a park bench, counting squares on her knee with one finger. #sprecher:erzaehler
+    {kitGetroffen:Kit|A girl in a bobble hat} is sitting on a park bench, counting squares on her knee with one finger. #sprecher:erzaehler
     I count squares even in my sleep. Tomorrow at nine in the hut. #sprecher:kit #stimmung:nachdenklich
 }
 -> END
@@ -776,7 +803,7 @@ The hut is for learning. The bench is for thinking. Tomorrow again. #sprecher:wa
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === haraldsen_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {haraldsenGetroffen:Haraldsen|An old man with a white beard} is standing in the mountain shop, having his thermos filled. #sprecher:erzaehler
     Coffee for the gondola. The cable car runs from nine. #sprecher:haraldsen #stimmung:laechelt
 - else:

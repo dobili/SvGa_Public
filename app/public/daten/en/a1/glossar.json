@@ -6,7 +6,7 @@
    "text": [
     {
      "art": "text",
-     "text": "If neither side has moved a pawn or captured a piece for 50 moves, you can claim a draw (Chapter 0, ",
+     "text": "If neither side has moved a pawn or captured a piece for 50 moves, you can claim a draw (",
      "stil": "normal"
     },
     {
@@ -16,7 +16,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -130,7 +130,7 @@
     },
     {
      "art": "text",
-     "text": " (Chapter 0, ",
+     "text": " (",
      "stil": "normal"
     },
     {
@@ -140,7 +140,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -1101,7 +1101,7 @@
    "text": [
     {
      "art": "text",
-     "text": "The only move with two of your own pieces: the king moves two squares toward a rook, and that rook jumps over it to the square next to it. Castling toward the kingside is called short, toward the queenside long. It is allowed only if king and rook have not yet moved, nothing stands between them, and the king is not in check and does not pass over or land on an attacked square (Chapter 0, ",
+     "text": "The only move with two of your own pieces: the king moves two squares toward a rook, and that rook jumps over it to the square next to it. Castling toward the kingside is called short, toward the queenside long. It is allowed only if king and rook have not yet moved, nothing stands between them, and the king is not in check and does not pass over or land on an attacked square (",
      "stil": "normal"
     },
     {
@@ -1111,7 +1111,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -1265,7 +1265,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A piece attacks the king. The player under attack must react immediately: move the king away, capture the attacking piece or put a piece in between (Chapter 0, ",
+     "text": "A piece attacks the king. The player under attack must react immediately: move the king away, capture the attacking piece or put a piece in between (",
      "stil": "normal"
     },
     {
@@ -1275,7 +1275,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -1406,7 +1406,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A move number for which you decide before the game how much thinking time you want to have left at that point at least (Chapter 12, ",
+     "text": "A move number for which you decide before the game the minimum thinking time you want to have left at that point (Chapter 12, ",
      "stil": "normal"
     },
     {
@@ -1464,7 +1464,7 @@
    "text": [
     {
      "art": "text",
-     "text": "The check before every move, in this order and for both sides: checks, captures, threats. If none of these forces anything, optimization follows: Which quiet move improves my position the most? (Chapter 1, ",
+     "text": "The check before every move, in this order and for both sides: checks, captures, threats. If none of these forces anything, improvement follows: Which quiet move improves my position the most? (Chapter 1, ",
      "stil": "normal"
     },
     {
@@ -1635,7 +1635,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A forced move sequence that wins material or leads to mate, even against the best defense (Chapter 7, ",
+     "text": "A forced move sequence that wins material or leads to mate, even against the best defense (",
      "stil": "normal"
     },
     {
@@ -1645,7 +1645,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 7).",
      "stil": "normal"
     }
    ],
@@ -1779,7 +1779,7 @@
    "text": [
     {
      "art": "text",
-     "text": "You control a square if one of your pawns or pieces could capture there as soon as an enemy piece steps onto it (Chapter 2, ",
+     "text": "You control a square if one of your pawns or pieces could capture there as soon as an enemy piece steps onto it (",
      "stil": "normal"
     },
     {
@@ -1789,7 +1789,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 2).",
      "stil": "normal"
     }
    ],
@@ -1849,7 +1849,7 @@
    "text": [
     {
      "art": "text",
-     "text": "Threats of its own by the side that is defending. Whoever has counterplay forces the attacker to also take care of their own position.",
+     "text": "The defending side's own threats. Whoever has counterplay forces the attacker to also take care of his own position.",
      "stil": "normal"
     }
    ],
@@ -1958,7 +1958,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A position in which neither side can give mate anymore, not even against the worst possible defense, for example king against king. The game is a draw immediately (Chapter 0, ",
+     "text": "A position in which neither side can give mate anymore, not even against the worst possible defense, for example king against king. The game is a draw immediately (",
      "stil": "normal"
     },
     {
@@ -1968,7 +1968,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -2251,12 +2251,12 @@
     },
     {
      "art": "begriff",
-     "text": "long-range pieces",
+     "text": "long-range piece",
      "begriff": "Long-range piece"
     },
     {
      "art": "text",
-     "text": ", which now attacks. If the moving piece also attacks something itself, you create two threats with one move (Chapters 3 and 7; ",
+     "text": "s, which now attacks. If the moving piece also attacks something itself, you create two threats with one move (Chapters 3 and 7; ",
      "stil": "normal"
     },
     {
@@ -2458,7 +2458,7 @@
    "text": [
     {
      "art": "text",
-     "text": "Two pieces give check at the same time. Capturing and blocking no longer help; only a king move saves (Chapters 0 and 7; ",
+     "text": "Two pieces give check at the same time. Capturing and blocking no longer help; only a king move can save you (Chapters 0 and 7; ",
      "stil": "normal"
     },
     {
@@ -2577,7 +2577,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A tied game. A game ends in a draw by stalemate, agreement, a dead position, threefold repetition or the 50-move rule. The last two you have to claim, since the game only ends by itself after fivefold repetition or 75 moves without a pawn move or capture (Chapter 0, ",
+     "text": "A tied game. A game ends in a draw by stalemate, agreement, a dead position, threefold repetition or the 50-move rule. The last two you have to claim, since the game only ends by itself after fivefold repetition or 75 moves without a pawn move or capture (",
      "stil": "normal"
     },
     {
@@ -2587,7 +2587,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -2709,7 +2709,7 @@
    "text": [
     {
      "art": "text",
-     "text": "French for “in passing”. If a pawn moves two squares forward from its starting square and lands next to an enemy pawn, that pawn may capture it on the very next move as if it had advanced only one square (Chapter 0, ",
+     "text": "French for “in passing.” If a pawn moves two squares forward from its starting square and lands next to an enemy pawn, that pawn may capture it on the very next move as if it had advanced only one square (",
      "stil": "normal"
     },
     {
@@ -2719,7 +2719,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -3111,12 +3111,12 @@
     },
     {
      "art": "begriff",
-     "text": "ranks",
+     "text": "rank",
      "begriff": "Rank"
     },
     {
      "art": "text",
-     "text": " (Chapter 0, ",
+     "text": "s (",
      "stil": "normal"
     },
     {
@@ -3126,7 +3126,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -3675,7 +3675,7 @@
     },
     {
      "art": "text",
-     "text": " consists of two half-moves (Chapter 0, ",
+     "text": " consists of two half-moves (",
      "stil": "normal"
     },
     {
@@ -3685,7 +3685,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -3847,7 +3847,7 @@
    "text": [
     {
      "art": "text",
-     "text": "An advanced pawn in front of your own king, for example on h3: a target the opponent can hook into with their pawns (Chapter 5, ",
+     "text": "An advanced pawn in front of your own king, for example on h3: a target the opponent can hook into with his pawns (Chapter 5, ",
      "stil": "normal"
     },
     {
@@ -3990,7 +3990,7 @@
    "text": [
     {
      "art": "text",
-     "text": "The seconds that are added to your thinking time for every move you make: with 10+5 it is 5 seconds. In German, the time the opponent receives as compensation after an illegal move goes by the same name (Chapters 0 and 12; ",
+     "text": "The seconds that are added to your thinking time for every move you make: with 10+5 it is 5 seconds (",
      "stil": "normal"
     },
     {
@@ -4000,7 +4000,7 @@
     },
     {
      "art": "text",
-     "text": " and ",
+     "text": " and Chapter 12, ",
      "stil": "normal"
     },
     {
@@ -4125,7 +4125,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A move that postpones the expected reply, such as recapturing, because it poses an even more urgent threat (Chapters 3 and 7; ",
+     "text": "Also called zwischenzug or in-between move. A move that postpones the expected reply, such as recapturing, because it poses an even more urgent threat (Chapters 3 and 7; ",
      "stil": "normal"
     },
     {
@@ -4512,7 +4512,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A game with at least 15 minutes plus 10 seconds per move, which you analyze thoroughly afterwards. By FIDE's limits it can still be → ",
+     "text": "A game with at least 15 minutes plus 10 seconds per move, which you analyze thoroughly afterward. By FIDE's limits it can still be → ",
      "stil": "normal"
     },
     {
@@ -4685,7 +4685,7 @@
     },
     {
      "art": "text",
-     "text": ", that gives it a escape square against → ",
+     "text": ", that gives it an escape square against → ",
      "stil": "normal"
     },
     {
@@ -4726,7 +4726,7 @@
    "text": [
     {
      "art": "text",
-     "text": "The most important move sequence of an opening. The other variations and side lines branch off from it (Chapter 2, ",
+     "text": "The most important move sequence of an opening. The other variations and sidelines branch off from it (Chapter 2, ",
      "stil": "normal"
     },
     {
@@ -4808,7 +4808,7 @@
    "text": [
     {
      "art": "text",
-     "text": "The king is in check, and no legal reply helps: neither moving away nor capturing nor blocking. The game is over (Chapter 0, ",
+     "text": "The king is in check, and no legal reply helps: neither moving away nor capturing nor blocking. The game is over (",
      "stil": "normal"
     },
     {
@@ -4818,7 +4818,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -5848,7 +5848,7 @@
    "text": [
     {
      "art": "text",
-     "text": "The three pawns directly in front of the castled king; after kingside castling, the f-, g- and h-pawns (Chapter 2, ",
+     "text": "The three pawns directly in front of the castled king; after kingside castling, the f-, g- and h-pawns (",
      "stil": "normal"
     },
     {
@@ -5858,7 +5858,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 2).",
      "stil": "normal"
     }
    ],
@@ -5906,7 +5906,7 @@
    "text": [
     {
      "art": "text",
-     "text": "The arrangement of all the pawns on the board. Since pawns never move backward, in the long run it determines which files are open, which squares become weak and where the pieces belong. That is why it is also called the skeleton of the game (Chapter 5, ",
+     "text": "The arrangement of all the pawns on the board. Since pawns never move backward, in the long run it determines which files are open, which squares become weak and where the pieces belong. That is why it is also called the skeleton of the game (",
      "stil": "normal"
     },
     {
@@ -5916,7 +5916,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 5).",
      "stil": "normal"
     }
    ],
@@ -6074,7 +6074,7 @@
    "text": [
     {
      "art": "text",
-     "text": "In the broad sense, everything that stands on the board, including the pawns. In the narrower sense the book means knights, bishops, rooks and queen; the pawn is then named separately (Chapter 0, ",
+     "text": "In the broad sense, everything that stands on the board, including the pawns. In the narrower sense the book means knights, bishops, rooks and queen; the pawn is then named separately (",
      "stil": "normal"
     },
     {
@@ -6084,7 +6084,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -6304,7 +6304,7 @@
    "text": [
     {
      "art": "text",
-     "text": "The defender can often hold a single weakness. That is why you create a second one on the other wing, and the defender has to split their pieces between two places (Chapter 6, ",
+     "text": "The defender can often hold a single weakness. That is why you create a second one on the other wing, and the defender has to split his pieces between two places (Chapter 6, ",
      "stil": "normal"
     },
     {
@@ -6333,7 +6333,7 @@
    "text": [
     {
      "art": "text",
-     "text": "When a pawn reaches the last rank, it becomes, in the same move and by your choice, a queen, rook, bishop or knight of your own color (Chapter 0, ",
+     "text": "When a pawn reaches the last rank, it becomes, in the same move and by your choice, a queen, rook, bishop or knight of your own color (",
      "stil": "normal"
     },
     {
@@ -6343,7 +6343,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -6362,7 +6362,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A promotion in which the new queen gives check right away. It gains a tempo, since the opponent first has to move their king (Chapter 8, ",
+     "text": "A promotion in which the new queen gives check right away. It gains a tempo, since the opponent first has to move his king (Chapter 8, ",
      "stil": "normal"
     },
     {
@@ -6391,7 +6391,7 @@
    "text": [
     {
      "art": "text",
-     "text": "Preventing your opponent's plan before they can carry it out. Aaron Nimzowitsch introduced the term into chess teaching [11] (Chapter 6, ",
+     "text": "Preventing your opponent's plan before he can carry it out. Aron Nimzowitsch introduced the term into chess teaching [11] (Chapter 6, ",
      "stil": "normal"
     },
     {
@@ -6576,7 +6576,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A move that gives no check and captures nothing. Often it is exactly this move that solves the puzzle, because it prepares two things at once or hands the move over to the opponent (Chapter 10, ",
+     "text": "A move that gives no check and captures nothing. Often it is exactly this move that solves the puzzle, because it prepares two things at once or passes the move to the opponent (Chapter 10, ",
      "stil": "normal"
     },
     {
@@ -6639,12 +6639,12 @@
     },
     {
      "art": "begriff",
-     "text": "files",
+     "text": "file",
      "begriff": "File"
     },
     {
      "art": "text",
-     "text": " (Chapter 0, ",
+     "text": "s (",
      "stil": "normal"
     },
     {
@@ -6654,7 +6654,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -6751,7 +6751,7 @@
    "text": [
     {
      "art": "text",
-     "text": "Tournament rule: once you have released a piece on a square and the move is legal, you may no longer change it (Chapter 0, ",
+     "text": "Tournament rule: once you have released a piece on a square and the move is legal, you may no longer change it (",
      "stil": "normal"
     },
     {
@@ -6761,7 +6761,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -6821,7 +6821,7 @@
    "text": [
     {
      "art": "text",
-     "text": "If the same position occurs for the third time, with the same side to move and the same possible moves, you can claim a draw (Chapter 0, ",
+     "text": "If the same position occurs for the third time, with the same side to move and the same possible moves, you can claim a draw (",
      "stil": "normal"
     },
     {
@@ -6831,7 +6831,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -6919,24 +6919,29 @@
    "text": [
     {
      "art": "text",
-     "text": "→ ",
+     "text": "Draw a square from the passed pawn to the promotion square, toward the side of the enemy king. If the king can step into it when it is to move, it catches the pawn (Chapter 8, ",
      "stil": "normal"
     },
     {
-     "art": "begriff",
-     "text": "Square rule",
-     "begriff": "Square rule"
+     "art": "stelle",
+     "text": "Section 8.7",
+     "anker": "quadratregel-8"
     },
     {
      "art": "text",
-     "text": ".",
+     "text": ").",
      "stil": "normal"
     }
    ],
-   "stellen": [],
-   "verweise": [
-    "Square rule"
-   ]
+   "stellen": [
+    {
+     "anker": "quadratregel-8",
+     "kapitel": 8,
+     "abschnitt": "8.7",
+     "abbildung": "8.37"
+    }
+   ],
+   "verweise": []
   },
   {
    "begriff": "Sacrifice",
@@ -7017,7 +7022,7 @@
    "text": [
     {
      "art": "text",
-     "text": "Both sides castle on the same wing. A pawn storm is then a risk, since every advanced pawn is afterwards missing in front of your own king (Chapter 6, ",
+     "text": "Both sides castle on the same wing. A pawn storm is then a risk, since every advanced pawn is afterward missing in front of your own king (Chapter 6, ",
      "stil": "normal"
     },
     {
@@ -7129,7 +7134,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A position or line is called sharp when both sides take risks, must calculate precisely and a single mistake often decides the game. The opposite is quiet.",
+     "text": "A position or line is called sharp when both sides take risks and must calculate precisely, and a single mistake often decides the game. The opposite is quiet.",
      "stil": "normal"
     }
    ],
@@ -7141,7 +7146,7 @@
    "text": [
     {
      "art": "text",
-     "text": "In rook endgames, the two sides next to the pawn's file: the short side with fewer files to the edge, the long side with more. The defender places their king on the short side and their rook on the long side (Chapter 9, ",
+     "text": "In rook endgames, the two sides next to the pawn's file: the short side with fewer files to the edge, the long side with more. The defender places his king on the short side and his rook on the long side (Chapter 9, ",
      "stil": "normal"
     },
     {
@@ -7428,7 +7433,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A pawn move kept in reserve, with which you hand over the move in a zugzwang position without worsening your king's position (Chapter 8, ",
+     "text": "A pawn move kept in reserve, with which you pass the move in a zugzwang position without worsening your king's position (Chapter 8, ",
      "stil": "normal"
     },
     {
@@ -7457,36 +7462,31 @@
    "text": [
     {
      "art": "text",
-     "text": "Draw a square from the passed pawn to the promotion square, toward the side of the enemy king. If the king can step into it when it is to move, it catches the pawn (Chapter 8, ",
+     "text": "→ ",
      "stil": "normal"
     },
     {
-     "art": "stelle",
-     "text": "Section 8.7",
-     "anker": "quadratregel-8"
+     "art": "begriff",
+     "text": "Rule of the square",
+     "begriff": "Rule of the square"
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ".",
      "stil": "normal"
     }
    ],
-   "stellen": [
-    {
-     "anker": "quadratregel-8",
-     "kapitel": 8,
-     "abschnitt": "8.7",
-     "abbildung": "8.37"
-    }
-   ],
-   "verweise": []
+   "stellen": [],
+   "verweise": [
+    "Rule of the square"
+   ]
   },
   {
    "begriff": "Stalemate",
    "text": [
     {
      "art": "text",
-     "text": "The side to move is not in check, but has no legal move. The game ends in a draw immediately (Chapter 0, ",
+     "text": "The side to move is not in check, but has no legal move. The game ends in a draw immediately (",
      "stil": "normal"
     },
     {
@@ -7496,7 +7496,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -7809,7 +7809,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A move as a unit of time. A move comes “with tempo” when the opponent has to react immediately instead of pursuing their own plan. A ",
+     "text": "A move as a unit of time. A move comes “with tempo” when the opponent has to react immediately instead of pursuing his own plan. A ",
      "stil": "normal"
     },
     {
@@ -8159,7 +8159,7 @@
    "text": [
     {
      "art": "text",
-     "text": "Tournament rule: if you deliberately touch one of your own pieces, you must move it. If you deliberately touch one of your opponent's pieces, you must capture it, in each case provided this is legal. If you only want to adjust a piece, you announce this beforehand (Chapter 0, ",
+     "text": "Tournament rule: if you deliberately touch one of your own pieces, you must move it. If you deliberately touch one of your opponent's pieces, you must capture it, in each case provided this is legal. If you only want to adjust a piece, you announce this beforehand (",
      "stil": "normal"
     },
     {
@@ -8169,7 +8169,7 @@
     },
     {
      "art": "text",
-     "text": ").",
+     "text": ", Chapter 0).",
      "stil": "normal"
     }
    ],
@@ -8252,7 +8252,7 @@
    "text": [
     {
      "art": "text",
-     "text": "An offer that looks as if the opponent wins something, but that in truth costs them material, the position or the game (Chapter 4, ",
+     "text": "An offer that looks as if the opponent wins something, but that in truth costs him material, the position or the game (Chapter 4, ",
      "stil": "normal"
     },
     {
@@ -8281,7 +8281,7 @@
    "text": [
     {
      "art": "text",
-     "text": "The review at the end of every trap: who falls into it, which rule would have been enough, and which move saves. It includes the ",
+     "text": "The review at the end of every trap: who falls into it, which rule would have been enough, and which move saves you. It includes the ",
      "stil": "normal"
     },
     {
@@ -8418,7 +8418,7 @@
    "text": [
     {
      "art": "text",
-     "text": "Your king walks a small triangle on three squares, while the enemy king can only shuttle between two squares. Afterwards the same position is on the board, but with the opponent to move (Chapter 8, ",
+     "text": "Your king walks a small triangle on three squares, while the enemy king can only shuttle between two squares. Afterward the same position is on the board, but with the opponent to move (Chapter 8, ",
      "stil": "normal"
     },
     {
@@ -8595,7 +8595,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A move that changes your own position as little as possible and only serves to hand the move over to your opponent, usually to put them in → ",
+     "text": "A move that changes your own position as little as possible and only serves to pass the move to your opponent, usually to put him in → ",
      "stil": "normal"
     },
     {
@@ -8865,17 +8865,7 @@
    "text": [
     {
      "art": "text",
-     "text": "A strict form of repetition (",
-     "stil": "normal"
-    },
-    {
-     "art": "text",
-     "text": "Woodpecker Method",
-     "stil": "kursiv"
-    },
-    {
-     "art": "text",
-     "text": "), described by the Swedish grandmasters Axel Smith and Hans Tikkanen [15]: you solve the same large set of puzzles several times in a row, each round faster (Chapter 12, ",
+     "text": "A strict form of repetition, described by the Swedish grandmasters Axel Smith and Hans Tikkanen [15]: you solve the same large set of puzzles several times in a row, each round faster (Chapter 12, ",
      "stil": "normal"
     },
     {
@@ -8957,7 +8947,7 @@
    "text": [
     {
      "art": "text",
-     "text": "You have to move, even though every possible move worsens your position. If the opponent would also be at a disadvantage in the same position if they had to move, the zugzwang is called mutual (Chapter 8, ",
+     "text": "You have to move, even though every possible move worsens your position. If the opponent would also be at a disadvantage in the same position if he had to move, the zugzwang is called mutual (Chapter 8, ",
      "stil": "normal"
     },
     {

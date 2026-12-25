@@ -21,7 +21,7 @@ VAR abschiedGesehen = false
 {rafeGetroffen: -> rafe_angebot}
 ~ rafeGetroffen = true
 A boy in a hoodie leans against the stone table, headphones around his neck. #sprecher:erzaehler
-So it's you. Kira said you know the hawk now. #sprecher:rafeVell #stimmung:neutral
+So it's you. Kira said you know the falcon now. #sprecher:rafeVell #stimmung:neutral
 Rafe. I'm the cousin who needed a year. She tells everyone. #sprecher:rafeVell #stimmung:lacht
 -> rafe_angebot
 
@@ -92,7 +92,7 @@ Nobody traps mine. At most you lose it. #sprecher:nitaVell #stimmung:laechelt
 -> nita_angebot
 
 === nita_angebot ===
-{~Sit down. I have time. The others are always in a hurry.|My mother carved the hawks. She played better than she carved.|One game. And not as loud as Rafe.} #sprecher:nitaVell #stimmung:neutral
+{~Sit down. I have time. The others are always in a hurry.|My mother carved the falcons. She played better than she carved.|One game. And not as loud as Rafe.} #sprecher:nitaVell #stimmung:neutral
 + [Sit down and play]
     ~ beginnePartie("hochebene.falkeNita")
     -> END

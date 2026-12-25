@@ -73,41 +73,83 @@
   margin: 0;
 }
 
-.erstschritt .trainer-auftrag {
-  scroll-margin-top: calc(var(--sicher-oben) + var(--raster));
-}
-
-/* Antwort und „Weiter“ unter dem Brett; beim Hinrollen bleiben sie über der Leiste. */
-.erstschritt-antwort {
+.erstschritt-rueckmeldung {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--raster) * 2);
-  scroll-margin-bottom: calc(var(--unten-fest) + var(--raster));
+  gap: var(--raster);
 }
 
-.erstschritt-antwort > p {
+.erstschritt-rueckmeldung > p {
   margin: 0;
 }
 
-/* Kleine Handys (375 × 667): Die unterste Reihe lag hinter der Leiste, in „Die Rochade“ stand der
-   eigene König nicht im Bild. Engere Abstände, etwas kleinere Regel und ein Brett, das in die Höhe
-   passt, damit alles ohne Rollen zu sehen ist (25.12.2026). */
-@media (max-height: 700px) and (orientation: portrait) {
-  .erstschritt {
+/* Hochkant (die Gegenprobe zu breit.css): Die Lektion füllt genau den Platz über der Leiste. Das
+   Brett nimmt, was Text und Rückmeldung übrig lassen, damit auf kleinen Handys (375 × 667 und
+   320 × 568) alle Reihen und „Weiter“ ohne Schieben zu sehen sind (Prüfrunde 24.12.2026, F3). */
+@media not all and (min-aspect-ratio: 5/4) and (min-width: 600px) {
+  .erstschritt:has(> .brettbereich) {
+    min-height: calc(100dvh - var(--unten-fest));
+    height: calc(100dvh - var(--unten-fest));
     gap: var(--raster);
+    padding-bottom: var(--raster);
   }
 
-  .erstschritt > p:not(.trainer-auftrag) {
-    font-size: var(--groesse-mittel);
-    line-height: 1.4;
+  .erstschritt > .brettbereich {
+    flex: 1 1 auto;
+    min-height: 220px;
+    max-height: min(100vw, 480px);
+    container-type: size;
   }
 
-  .erstschritt .trainer-auftrag {
-    font-size: var(--groesse-gross);
+  .erstschritt > .brettbereich .brett {
+    width: min(100cqw, 100cqh);
   }
 
-  .erstschritt .brettbereich {
-    width: min(100% + var(--raster) * 2, max(240px, 100dvh - 340px));
-    align-self: center;
+  .erstschritt-rueckmeldung {
+    position: sticky;
+    bottom: var(--unten-fest);
+    z-index: 1;
+    flex: none;
+    min-height: calc(var(--tippflaeche) + var(--raster));
+    background: var(--grund);
+  }
+
+  /* „Richtig!“ und „Weiter“ nebeneinander: So bleibt das Brett nach der Lösung gleich groß. */
+  .erstschritt-rueckmeldung:has(> .gut) {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .erstschritt-rueckmeldung > .knopf-haupt {
+    flex: 1;
+  }
+}
+
+/* Niedrig: Auftrag und Regel etwas kleiner, das Brett ist wichtiger; „Noch einmal“ neben dem Grund. */
+@media (max-height: 700px) and (max-aspect-ratio: 5/4) {
+  .erstschritt:has(> .brettbereich) > p,
+  .erstschritt-rueckmeldung > .schlecht {
+    font-size: var(--groesse-klein);
+    line-height: 1.35;
+  }
+
+  .erstschritt-rueckmeldung:has(> .schlecht) {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .erstschritt-rueckmeldung > .schlecht {
+    flex: 1;
+  }
+}
+
+/* Sehr niedrig (320 × 568): Die Zählung weicht, sonst passt das Brett bei langen Regeln nicht. */
+@media (max-height: 600px) and (max-aspect-ratio: 5/4) {
+  .erstschritt:has(> .brettbereich) > .hinweis {
+    display: none;
+  }
+
+  .erstschritt > .brettbereich {
+    min-height: 192px;
   }
 }

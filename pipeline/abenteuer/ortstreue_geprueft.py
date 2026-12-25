@@ -63,6 +63,10 @@ GEPRUEFT: dict[str, str] = {
         "Rückmeldung direkt nach der Partie gegen Sam (14.12.2026): Die Partie beginnt nur am Platz "
         "(sam_partie über den Einstieg sam, amplatz), die Rückmeldung folgt ohne Zeitsprung am selben Brett."
     ),
+    "schwenk:okoro:desert-springs-antiquariat.kiste_keller": (
+        "Mr. Okoro bleibt am Tresen, solange die Geschichte um Kiste sieben läuft (tagesablaeufe.json "
+        "fest_wenn: epilogGesehen und nicht kisteSiebenFertig)"
+    ),
     "schwenk:tomas:desert-springs-garage.mira_weil_ich_kann": (
         "Die Szene gibt es erst nach der Versöhnung; ab da hält ihn fest_wenn bis zur Nadel in der Garage."
     ),
@@ -80,6 +84,10 @@ GEPRUEFT: dict[str, str] = {
         "Die Vorrunde endet nach der Mittagspause (#uhr:mittag) und vor dem Halbfinale (#uhr:15); "
         "Kade sitzt laut Tagesablauf von 6 bis 18 Uhr an seinem Tisch in der Halle (Spieltest "
         "9.12.2026, streng-0175-akt4 Nr. 33)."
+    ),
+    "schwenk:kade:capital-arena-halle.halbfinale_angebot": (
+        "Die Zeile kommt nur von 7 bis 18 Uhr (stunde in Ink); so lange sitzt Kade laut Tagesablauf an "
+        "seinem Tisch in der Halle."
     ),
     "schwenk:juno:maple-falls-aussen.schultuer": (
         "Bis zum ersten Treffen hält fest_auf sie vor der Schule, zu jeder Stunde (D8, 22.12.2026)."

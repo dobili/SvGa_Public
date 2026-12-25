@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kapitel": 6,
- "titel": "Middlegame strategy",
+ "titel": "Middlegame Strategy",
  "abschnitte": [
   {
    "nummer": "6.1",
@@ -115,7 +115,7 @@
     "label": "sec:k6-wo",
     "titel": "Question 1: Where do I play?"
    },
-   "unterabschnitt": "Closed center: Play where your pawn chain points",
+   "unterabschnitt": "Closed center: play where your pawn chain points",
    "fen": "6k1/ppp2p1p/3p2p1/3Pp3/2P1P3/8/PP3PPP/6K1 w - - 0 1",
    "pfeile": [
     {
@@ -197,7 +197,7 @@
     "label": "sec:k6-wo",
     "titel": "Question 1: Where do I play?"
    },
-   "unterabschnitt": "Open center: Play with your pieces",
+   "unterabschnitt": "Open center: play with your pieces",
    "fen": "r2q1rk1/pb1n1ppp/1p2pn2/6B1/1bBP4/2N2N2/PP2QPPP/R2R2K1 b - - 2 12",
    "pfeile": [
     {
@@ -281,7 +281,7 @@
     "label": "sec:k6-wo",
     "titel": "Question 1: Where do I play?"
    },
-   "unterabschnitt": "A wing attack with an open center: Respond in the middle",
+   "unterabschnitt": "A wing attack with an open center: respond in the middle",
    "fen": "rnbqkbnr/ppp2ppp/8/3p4/4Pp2/5N2/PPPP2PP/RNBQKB1R w KQkq d6 0 4",
    "pfeile": [
     {
@@ -335,7 +335,7 @@
     "label": "sec:k6-wo",
     "titel": "Question 1: Where do I play?"
    },
-   "unterabschnitt": "A wing attack with an open center: Respond in the middle",
+   "unterabschnitt": "A wing attack with an open center: respond in the middle",
    "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 3 9",
    "pfeile": [
     {
@@ -411,7 +411,7 @@
       "frage": "Why does White play 9. Bc4 even before castling queenside?",
       "antworten": [
        "It attacks the knight on f6 right away.",
-       "It wants to trade the bishop for the knight on c6.",
+       "White wants to trade the bishop for the knight on c6.",
        "It guards d5: now three white attackers face two black defenders, and the counterstrike ...d5 doesn't work."
       ],
       "richtig": 2,
@@ -585,7 +585,7 @@
        "After the capture, Black is mated at once."
       ],
       "richtig": 0,
-      "erklaerung": "The pawn on e5 has driven the knight away from f6, the most important defender. After the sacrifice, the knight and queen arrive quickly via g5 and h5."
+      "erklaerung": "The pawn on e5 has driven the knight, the most important defender, away from f6. After the sacrifice, the knight and queen arrive quickly via g5 and h5."
      }
     ]
    }
@@ -599,7 +599,7 @@
     "label": "sec:k6-wo",
     "titel": "Question 1: Where do I play?"
    },
-   "unterabschnitt": "No attack in sight: Play against the weakness",
+   "unterabschnitt": "No attack in sight: play against the weakness",
    "fen": "6k1/pp3ppp/2p5/3p4/3P4/4P3/PP3PPP/6K1 w - - 0 1",
    "pfeile": [
     {
@@ -637,7 +637,7 @@
     "label": "sec:k6-wo",
     "titel": "Question 1: Where do I play?"
    },
-   "unterabschnitt": "No attack in sight: Play against the weakness",
+   "unterabschnitt": "No attack in sight: play against the weakness",
    "fen": "6k1/pp3ppp/2p5/1P1p4/3P4/4P3/P4PPP/6K1 b - - 0 1",
    "pfeile": [
     {
@@ -675,7 +675,7 @@
     "label": "sec:k6-wo",
     "titel": "Question 1: Where do I play?"
    },
-   "unterabschnitt": "No attack in sight: Play against the weakness",
+   "unterabschnitt": "No attack in sight: play against the weakness",
    "fen": "6k1/p4ppp/2p5/3p4/3P4/4P3/P4PPP/6K1 w - - 0 1",
    "pfeile": [],
    "felder": [
@@ -735,7 +735,7 @@
     "label": "sec:k6-wo",
     "titel": "Question 1: Where do I play?"
    },
-   "unterabschnitt": "No attack in sight: Play against the weakness",
+   "unterabschnitt": "No attack in sight: play against the weakness",
    "fen": "r1rnb1k1/B1n1q1bp/3p1pp1/1p1PpP2/1Pp1P3/2P4P/R2QN1PN/RB4K1 b - - 0 31",
    "pfeile": [
     {
@@ -1219,7 +1219,7 @@
       "frage": "Why is the knight on d2 White's least active piece?",
       "antworten": [
        "It is pinned to the king.",
-       "White's own pieces occupy almost all of its squares; only b1 and b3 are free, and neither has a task.",
+       "White's own pieces occupy almost all of its squares; only b1 and b3 are free, and it would have nothing to do on either.",
        "It is attacked by the pawn on e5."
       ],
       "richtig": 1,
@@ -1275,7 +1275,7 @@
       "frage": "Why does White now play 1. Rd7?",
       "antworten": [
        "It escapes an attack by the rook on c8.",
-       "It wants to trade off the rook on c8.",
+       "White wants to trade off the rook on c8.",
        "The rook invades on the 7th rank and attacks the pawns on b7 and f7 from the side."
       ],
       "richtig": 2,
@@ -1907,7 +1907,7 @@
     "status": "freigegeben",
     "fragen": [
      {
-      "frage": "Why may Black push the pawns in front of its own king here?",
+      "frage": "Why may Black push the pawns in front of his own king here?",
       "antworten": [
        "Because White has no pieces on the kingside.",
        "Because White's king has not castled yet.",
@@ -2065,7 +2065,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "After ...Rxc3 bxc3, Black to move. Red: the pawn shield in front of the king on c1 is destroyed: doubled pawns on c2 and c3, an isolated pawn on a2, and on top of that the open b-file.",
+     "text": "After ...Rxc3 bxc3, Black to move. Red: the pawn shield in front of the king on c1 is wrecked: doubled pawns on c2 and c3, an isolated pawn on a2, and on top of that the open b-file.",
      "stil": "normal"
     }
    ],
@@ -2413,7 +2413,7 @@
       "antworten": [
        "Trade pawns and keep both knights.",
        "Trade nothing at all, because every trade helps the defender.",
-       "Trade a pair of knights and keep your own pawns."
+       "Trade a pair of knights and keep his own pawns."
       ],
       "richtig": 2,
       "erklaerung": "With a knight and five pawns against four pawns, White will queen a pawn. Two knights against one without pawns, on the other hand, would usually be a draw."
@@ -2687,7 +2687,7 @@
    "aufgabe": [
     {
      "art": "text",
-     "text": "The bishop on d3 is aiming at h7, and the knight on f3 can go to g5. Check the three conditions for a king attack with same-side castling. What happens after ",
+     "text": "The bishop on d3 aims at h7, and the knight on f3 can go to g5. Check the three conditions for an attack on the king with same-side castling. What happens after ",
      "stil": "normal"
     },
     {
@@ -2755,7 +2755,7 @@
     },
     {
      "art": "text",
-     "text": " not met. The square h7, at which the bishop aims, is defended by the king and the knight; the square g7 is defended only by the king, but no white piece can reach it. There is no hook either. ",
+     "text": " not met. The square h7, at which the bishop aims, is defended by king and knight, and only the king defends the square g7, but no white piece reaches it. There is no hook either. ",
      "stil": "normal"
     },
     {
@@ -2775,7 +2775,7 @@
     },
     {
      "art": "text",
-     "text": ". White can achieve both only through the center, with the lever ",
+     "text": ". White can only achieve both through the center, with the lever ",
      "stil": "normal"
     },
     {
@@ -2784,7 +2784,7 @@
     },
     {
      "art": "text",
-     "text": " or with a knight on e5. Remember: a bishop aimed at h7 is not yet an attack. As long as the knight on f6 stays, you work in the center first.",
+     "text": " or with a knight on e5. Remember: a bishop aiming at h7 is not yet an attack. As long as the knight stands on f6, you work in the center first.",
      "stil": "normal"
     }
    ],
@@ -2819,7 +2819,7 @@
     },
     {
      "art": "text",
-     "text": " before developing the bishop to e3. Which black move did White prevent in advance? Name the move and its goal. Why is ",
+     "text": " before developing the bishop to e3. Which black move did White prevent in advance with it? Name the move and its goal. Why is ",
      "stil": "normal"
     },
     {
@@ -2871,16 +2871,7 @@
     },
     {
      "art": "text",
-     "text": ", White would have gotten doubled pawns on the e-file (Chapter 5) and lost the bishop pair. The pawn on f3 takes the square g4 away from the knight: if it goes there anyway, ",
-     "stil": "normal"
-    },
-    {
-     "art": "zug",
-     "text": "fxg4"
-    },
-    {
-     "art": "text",
-     "text": " captures it. ",
+     "text": ", White would have gotten doubled pawns on the e-file (Chapter 5) and lost the bishop pair. The pawn on ",
      "stil": "normal"
     },
     {
@@ -2889,7 +2880,16 @@
     },
     {
      "art": "text",
-     "text": " is not a mere precautionary move, because it also defends the pawn on e4 and prepares White's plan: ",
+     "text": " takes the square g4 away from the knight: if it goes there anyway, ",
+     "stil": "normal"
+    },
+    {
+     "art": "zug",
+     "text": "fxg4"
+    },
+    {
+     "art": "text",
+     "text": " captures it. f3 is not a mere precautionary move, since it also defends the pawn on e4 and prepares White's plan: ",
      "stil": "normal"
     },
     {
@@ -2917,7 +2917,7 @@
     },
     {
      "art": "text",
-     "text": "). Remember: the best prophylaxis prevents a concrete move by your opponent and at the same time furthers your own plan.",
+     "text": "). Remember: the best prophylaxis prevents a concrete enemy move and at the same time furthers your own plan.",
      "stil": "normal"
     }
    ],
@@ -2943,7 +2943,7 @@
    "aufgabe": [
     {
      "art": "text",
-     "text": "Apply the third plan question for both sides: which white piece and which black piece has the fewest tasks? Where does it belong, and by which route does it get there?",
+     "text": "Apply the third plan question for both sides: Which white piece and which black piece has the fewest tasks? Where does it belong, and by which route does it get there?",
      "stil": "normal"
     }
    ],
@@ -2965,7 +2965,7 @@
     },
     {
      "art": "text",
-     "text": "), f1 is already free here, since the rook already stands on e1. The rook on a1 has no task yet either, but it can only join in once a file opens. The knight, by contrast, already has a route today. ",
+     "text": "), f1 is already free here, since the rook already stands on e1. The rook on a1 has no task yet either, but it can only join in once a file opens. The knight, by contrast, already has a route now. ",
      "stil": "normal"
     },
     {
@@ -2984,7 +2984,7 @@
     },
     {
      "art": "text",
-     "text": ", the rook therefore gets behind the queen in a single move. A second candidate is the bishop on e7: the pawns on d6 and e5 stand on its color, so it is the bad bishop from Chapter 5. Regrouping it, however, takes several moves. Remember: the knight route d2–f1–g3 is a standard maneuver in the quiet e4 openings, and a rook without a file is almost always the first candidate for the LAP principle.",
+     "text": ", the rook therefore gets behind the queen in a single move. A second candidate is the bishop on e7: the pawns on d6 and e5 stand on its color, so it is the bad bishop from Chapter 5. But regrouping it costs several moves. Remember: the knight route d2–f1–g3 is a standard maneuver in the quiet e4 openings, and a rook without a file is almost always the first candidate for the LAP principle.",
      "stil": "normal"
     }
    ],
@@ -3010,7 +3010,7 @@
    "aufgabe": [
     {
      "art": "text",
-     "text": "First carry out the skeleton X-ray: what has ",
+     "text": "First carry out the skeleton X-ray: What has ",
      "stil": "normal"
     },
     {
@@ -3031,7 +3031,7 @@
     },
     {
      "art": "text",
-     "text": " White no longer has a d-pawn, so the d-file is half-open for White, and the pawn on d6 stands on it. It fails the protection test: the c-pawn is already on c6 and the e-pawn on e5, so neither can ever defend d6. Nor can d6 advance, because the pawns on c4 and e4 guard d5. So d6 is a backward pawn on a half-open file (Chapter 5). White's pawn on e6 is just as weak, because no white pawn can defend it as long as Black's pawn on f5 holds up the f-pawn. In return, though, it cramps Black's pieces. ",
+     "text": " White has no d-pawn left, so the d-file is half-open for White, and the pawn on d6 stands on it. It fails the protection test: the c-pawn is already on c6 and the e-pawn on e5, so neither can ever defend d6. Nor can d6 advance, since the pawns on c4 and e4 guard d5. So d6 is a backward pawn on a half-open file (Chapter 5). White's pawn on e6 is just as weak, because no white pawn can defend it as long as Black's pawn on f5 holds up the f-pawn. In return, though, it cramps Black's pieces. ",
      "stil": "normal"
     },
     {
@@ -3059,7 +3059,7 @@
     },
     {
      "art": "text",
-     "text": ", after which the f-file is half-open for the rook on f8, and Black has to keep an eye on the pressure against d6. Which piece? After a queen move, White brings the rooks to the d-file, and Black attacks e6 with the queen from c8 and uses the rook on f8. The plan in one sentence, White: “I use the wedge on e6, attack d6, and secure e4.” Black: “I use the f-file, attack e6, and secure d6.” Remember: after every pawn trade the skeleton X-ray starts over, since a new skeleton brings new plans.",
+     "text": ", after which the f-file is half-open for the rook on f8, and Black has to keep an eye on the pressure against d6. Which piece? After a queen move, White brings the rooks to the d-file, and Black attacks e6 with the queen from c8 and uses the rook on f8. Plan in one sentence, White: “I use the wedge on e6, attack d6, and secure e4.” Black: “I use the f-file, attack e6, and secure d6.” Remember: after every pawn trade the skeleton X-ray starts over, since a new skeleton brings new plans.",
      "stil": "normal"
     }
    ],
@@ -3114,7 +3114,7 @@
     },
     {
      "art": "text",
-     "text": ", rook and knight against rook remain. With accurate defense that is a draw, because without pawns White can no longer get a queen. Every other move loses, including ",
+     "text": ", rook and knight against rook remain. With accurate defense that is a draw, since without pawns White can no longer get a queen. Every other move loses, including ",
      "stil": "normal"
     },
     {
@@ -3123,7 +3123,7 @@
     },
     {
      "art": "text",
-     "text": ", because White then keeps the h-pawn. The rule behind it: whoever has less material trades pawns. If it were White's move, White would capture on g5 itself, with the pawn or with the knight: both moves keep a pawn, and only they win. Remember: the defender does not count the pieces but the opponent's pawns, since an extra piece without pawns is often worth nothing.",
+     "text": ", because White then keeps his h-pawn. The rule behind it: whoever has less material trades pawns. If it were White's move, White would capture on g5 himself, with the pawn or with the knight: both moves keep a pawn, and only they win. Remember: the defender does not count the pieces but the opponent's pawns, since an extra piece without pawns is often worth nothing.",
      "stil": "normal"
     }
    ],
@@ -3135,7 +3135,7 @@
     "loesung": "1... gxh4+!",
     "akzeptiert": [],
     "motiv": "Whoever has less material trades pawns",
-    "text": "1... gxh4+! trades off White's last pawn; rook and knight against rook is a draw without pawns. If it were White's move, White would capture on g5 itself and keep a pawn."
+    "text": "1... gxh4+! trades off White's last pawn; rook and knight against rook is a draw without pawns. If it were White's move, White would capture on g5 himself and keep a pawn."
    }
   }
  ],
@@ -3442,7 +3442,7 @@
    "haltbarkeit": [
     {
      "art": "text",
-     "text": "lasting – no black pawn can ever drive the knight away from d6, and Black's king will not get a pawn shield back.",
+     "text": "lasting – no black pawn can ever drive away the knight on d6, and Black's king does not get a pawn shield back.",
      "stil": "normal"
     }
    ],
@@ -3465,7 +3465,7 @@
    "id": "k06-a1",
    "kapitel": 6,
    "abschnitt": null,
-   "titel": "Middlegame strategy",
+   "titel": "Middlegame Strategy",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {
@@ -5305,7 +5305,7 @@
    "id": "k06-a3",
    "kapitel": 6,
    "abschnitt": "6.3",
-   "titel": "Open center: Play with your pieces",
+   "titel": "Open center: play with your pieces",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {
@@ -6029,7 +6029,7 @@
    "id": "k06-a4",
    "kapitel": 6,
    "abschnitt": "6.3",
-   "titel": "A wing attack with an open center: Respond in the middle",
+   "titel": "A wing attack with an open center: respond in the middle",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {
@@ -6095,7 +6095,7 @@
    "id": "k06-a5",
    "kapitel": 6,
    "abschnitt": "6.3",
-   "titel": "A wing attack with an open center: Respond in the middle",
+   "titel": "A wing attack with an open center: respond in the middle",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {

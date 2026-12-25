@@ -163,7 +163,7 @@ The captains played it here while they waited for better weather. The king has t
 
 === tafel ===
 {wegGhostCapitalTafelBestanden:
-    Someone has drawn a lighthouse in chalk on the board at the pier. Below it: “Solved”. #sprecher:erzaehler
+    Someone has drawn a lighthouse in chalk on the board at the pier. Below it: “Solved.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
@@ -382,7 +382,7 @@ White to move and win. Finch's last trap, and the oldest. #sprecher:odette #stim
 
 === odette_nochmal ===
 Once more? White to move and win. #sprecher:odette #stimmung:laechelt
-Look at the knight, and then look at my queen. #sprecher:odette #stimmung:laechelt
+Look at the knight, and then look at your queen. #sprecher:odette #stimmung:laechelt
 + [Try the master problem again]
     ~ beginnePartie("wegGhostCapital.meisterproblem")
     -> END
@@ -456,7 +456,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     {
     - kommentiert < WANDERER_KOMMENTARE:
         // Plausibilität Nebenquests (11.12.2026): Er verliert die Seiten selbst unterwegs (wanderer_erstes); diese riss ihm der Wind auf der Fähre weg.
-        Salt on the edge. The wind tore this one out of my hand on the ferry. I thought it was in the lake. #sprecher:wanderer #stimmung:laechelt
+        Salt on the edge. The wind tore this one out of my hand on the ferry. I thought it was in the sea. #sprecher:wanderer #stimmung:laechelt
         The bishop presses, and Black asks back with a pawn. That's how two old acquaintances talk. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite02
         ~ kommentiert = kommentiert + 1
     - else:
@@ -544,7 +544,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     ~ wandererSeite10Gelesen = true
     {
     - kommentiert < WANDERER_KOMMENTARE:
-        Among the redwoods? Every position looks small there. Here it's big again. #sprecher:wanderer #stimmung:laechelt
+        Among the giant sequoias? Every position looks small there. Here it's big again. #sprecher:wanderer #stimmung:laechelt
         A king doing two things at once: chasing the other pawn and helping his own. And in the end it's enough. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite10
         ~ kommentiert = kommentiert + 1
     - else:
@@ -619,7 +619,7 @@ A small ferry terminal with a timetable under glass. The ferry crosses the lake 
 === odette_unterwegs ===
 {
 - tageszeit == "morgen":
-    Odette Finch is standing on the lakeshore, trouser legs rolled up, coaxing a finch with breadcrumbs. #sprecher:erzaehler
+    Odette Finch is standing on the lakeshore, pant legs rolled up, coaxing a finch with breadcrumbs. #sprecher:erzaehler
     Mornings the finches come first. At nine I'm at the lighthouse. #sprecher:odette #stimmung:laechelt
 - tageszeit == "tag":
     Odette Finch is standing by a flat rock eating a sandwich. A finch pecks at the crumbs. #sprecher:erzaehler

@@ -219,7 +219,7 @@ Er schrieb zurück. Ein Wort. #sprecher:ambrose #stimmung:bitter
 }
 
 === programmheft_zu ===
-Ein dünnes, vergilbtes Heft. Es liegt in einem Karton, den du noch nicht öffnen sollst. #sprecher:erzaehler
+{archivGeordnet or nadelCedarCreek > 0:Ein dünnes, vergilbtes Heft, ganz unten im Karton. Erst die Zeitung, die obenauf liegt.|Ein dünnes, vergilbtes Heft. Es liegt in einem Karton, den du noch nicht öffnen sollst.} #sprecher:erzaehler
 -> END
 
 === erinnerung ===
@@ -285,7 +285,7 @@ Das ist Schach. Nicht dieses Zählen. #sprecher:ambrose #stimmung:laechelt
 ~ ambroseNenntNamen = true
 // Spieltest Akt 1 (7.12.2026, Bündel 3): „Sieben Mal“ passte nur um sieben; die Uhr schlägt nach der Spieluhr.
 Über dir schlägt die Uhr. Du zählst nicht mit. #sprecher:erzaehler #klang:turmuhr #musik:aus
-Du legst die Zeitung zurück, das Programm obenauf. #sprecher:erzaehler
+Du legst das Programm zurück, die Zeitung obenauf. #sprecher:erzaehler
 Als du den Deckel schließen willst, sagt er: #sprecher:erzaehler
 {held}. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 Er hat dich noch nie beim Namen genannt. Immer nur „Kind“. #sprecher:erzaehler

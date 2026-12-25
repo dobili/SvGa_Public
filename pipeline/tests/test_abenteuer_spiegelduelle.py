@@ -22,3 +22,11 @@ def test_farbwort_und_feld():
     assert spiegelduelle.FARBWORT.search("Du spielst Schwarz.")
     assert spiegelduelle.FELD.search("Spiel Sf3!")
     assert not spiegelduelle.FELD.search("Basa1d")
+
+
+def test_liest_auch_die_texte_vor_und_nach_der_partie():
+    """24.12.2026: Das Testteam sprach gespiegelt weiter vom „Bauern auf e4“ (texte, nicht Ink)."""
+    b = {"erzaehlung": {"vorher": "erzaehlung.testteamWald.vorher", "verlauf": {"sieg": "x"}}}
+    assert spiegelduelle._textschluessel(b["erzaehlung"]) == ["erzaehlung.testteamWald.vorher", "x"]
+    assert "Benji" in spiegelduelle._erzaehlung(b, "de")
+    assert spiegelduelle.FELD.search("Er schlägt deinen Bauern auf e4, du schlägst")

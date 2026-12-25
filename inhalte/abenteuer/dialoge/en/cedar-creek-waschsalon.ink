@@ -86,7 +86,7 @@ She came from Lagos and played tournaments all over the state. #sprecher:boateng
 The men didn't like that. #sprecher:boateng #stimmung:bitter
 He smiles down at the board. #sprecher:erzaehler
 She waited. Always. #sprecher:boateng #stimmung:froh
-Until someone came too early. #sprecher:boateng #stimmung:froh
+Until someone attacked too soon. #sprecher:boateng #stimmung:froh
 * [“What became of her?”]
     He smooths out the packing tape. #sprecher:erzaehler #pause:2
 * [Don't ask]

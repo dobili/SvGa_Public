@@ -70,10 +70,37 @@ const hoerer = new Set<() => void>();
  */
 export function t(schluessel: Textschluessel, werte: Textwerte = {}): string {
   const vorlage = geladen.get(aktuelleSprache)?.[schluessel] ?? de[schluessel];
-  return vorlage.replace(/\{(\w+)\}/g, (ganz, name: string) => {
+  return vorlage.replace(/\{(\w+)\}/g, (ganz, name: string, stelle: number) => {
     const wert = werte[name];
-    return wert === undefined ? ganz : String(wert);
+    if (wert === undefined) return ganz;
+    return stelle === 0 ? figurAmSatzanfang(String(wert)) : String(wert);
   });
+}
+
+/** Ein englischer Figurenname mit Feld am Anfang eines Werts („knight c3“). */
+const ENGLISCHE_FIGUR_VORN = /^(pawn|knight|bishop|rook|queen|king) [a-h][1-8]/;
+
+/**
+ * Großer Anfangsbuchstabe für einen englischen Figurennamen, der den Text beginnt.
+ *
+ * Warum: figurwort schreibt Figuren auf Englisch klein („your knight c3“); steht der Name ganz
+ * vorn, braucht der Satz trotzdem einen großen Buchstaben.
+ * Beispiel: „knight c3“ in „{figur} is still at home“ → „Knight c3 is still at home“ (Abb. 6.20).
+ */
+function figurAmSatzanfang(wert: string): string {
+  return aktuelleSprache === "en" && ENGLISCHE_FIGUR_VORN.test(wert)
+    ? wert.charAt(0).toUpperCase() + wert.slice(1)
+    : wert;
+}
+
+/**
+ * Der Name einer Figur mitten im Satz: deutsch groß („Springer“), englisch klein („knight“).
+ * Für Überschriften, Knöpfe und Bildschirmleser bleibt t(`figur.n`) mit großem Buchstaben.
+ * Eingabe: Buchstabe aus ROLLENBUCHSTABE. Beispiel: figurwort("n") → „Springer“ (Abb. 4.13).
+ */
+export function figurwort(buchstabe: "p" | "n" | "b" | "r" | "q" | "k"): string {
+  const name = t(`figur.${buchstabe}`);
+  return aktuelleSprache === "en" ? name.toLowerCase() : name;
 }
 
 /**

@@ -16,6 +16,7 @@ import { useNavigation } from "../../../app/navigationsKontext";
 import { datumText, t, tZahl } from "../../../i18n/sprache";
 import { MitInfoblase } from "../bausteine/Infoblase";
 import { useFaelligeUebersicht, type FaelligeUebersicht } from "./vorhandeneAufgaben";
+import { GLEICH_WIEDERHOLEN } from "../../trainer/trainerthema";
 
 /** Größe des Buchzeichens im Knopf „Übungen lösen“ (Bildpunkte). */
 const KNOPFZEICHEN = 18;
@@ -81,7 +82,7 @@ export function Stapelkarte() {
   const ersterTrainer = trainer[0];
   const durchgehen = () => {
     if (erste) navigiere({ bildschirm: "uebung", ...erste, reihe });
-    else if (ersterTrainer) navigiere({ bildschirm: "trainer", kennung: ersterTrainer.kennung });
+    else if (ersterTrainer) navigiere({ bildschirm: "trainer", kennung: ersterTrainer.kennung, thema: GLEICH_WIEDERHOLEN });
   };
   return (
     <section className="karte stapelkarte" data-testid="faellig" data-tour="training-faellig">

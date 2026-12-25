@@ -273,8 +273,9 @@
       "feld": [15, 10]
     },
     {
-      "moebel": "wr12Fabrikruine",
-      "feld": [3, 10]
+      "moebel": "wr33Fabrikruine",
+      "feld": [2, 5],
+      "versatz": [-6, 0]
     },
     {
       "moebel": "wr14ZaunSenkrecht",
@@ -1547,7 +1548,8 @@
       "moebel": "wr8StegPfaehleKanal",
       "feld": [20, 168],
       "bauteil_ok": true,
-      "versatz": [0, 1]
+      "versatz": [5, 1],
+      "zuschnitt": [5, 0, 0, 0]
     },
     {
       "moebel": "wr8StegPfaehleKanal",
@@ -1938,8 +1940,9 @@
       "feld": [9, 183]
     },
     {
-      "moebel": "wr14Kutter",
+      "moebel": "wr33Kutter",
       "feld": [20, 50],
+      "versatz": [-4, 0],
       "bauteil_ok": true
     },
     {

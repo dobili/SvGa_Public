@@ -106,6 +106,11 @@ describe("Kalibrierung Kapitel 8 (Übungen 8.55 bis 8.66)", () => {
     ]);
   });
 
+  it("8.22: Freibauer e5 nah am König: Regel 3 leugnet ihn nicht, Regel 5 nennt keinen Turm", () => {
+    expect(regel("8.22", 3)[0]).toMatch(/^Kein entfernter Freibauer/);
+    expect(regel("8.22", 5).join()).not.toMatch(/Türme/);
+  });
+
   it("8.66: der entfernte Freibauer h4 (1. h5)", () => {
     expect(regel("8.66", 3)[0]).toMatch(/entfernte Freibauer h4/);
   });

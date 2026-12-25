@@ -11,6 +11,7 @@
  * 60 Sekunden je Motivaufgabe → (720 − 360) / 60 = 6 Motivaufgaben, auf zwei Reihenblöcke
  * verteilt also 3 je Block.
  */
+import { zahlText } from "../../i18n/sprache";
 import type { Antwortergebnis } from "../../training/wiederholung";
 import type { Aufgabenauftrag, Aufgabenergebnis, Rundenstand } from "../schnittstelle/aufgaben";
 
@@ -179,9 +180,9 @@ export function noetigePunkte(moeglich: number, versuch = 1): number {
   return halbe / HALBE_JE_PUNKT;
 }
 
-/** Punkte für die Anzeige mit deutschem Komma. Beispiel: 2.5 → „2,5“, 3 → „3“. */
+/** Punkte in der Sprache der App. Beispiel: 2.5 → „2,5“ (englisch „2.5“), 3 → „3“. */
 export function punktetext(punkte: number): string {
-  return String(punkte).replace(".", ",");
+  return zahlText(punkte, 1, false);
 }
 
 /** Der Stand der Runde nach einem Versuch (ersetzt den alten Eintrag derselben Runde). */

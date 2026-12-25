@@ -1,3 +1,4 @@
+VAR fernpartieGespielt = false
 // Ort: Pinewood Camp am See im Red-Giants-Nationalpark (Akt 4): Hütten, Lagerfeuerplatz, Kanus,
 // Kiosk (Story-Bibel 27.3, Weltbeschreibung 5.12, O3).
 //
@@ -22,6 +23,8 @@ EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(kennung)
 
 VAR tageszeit = "tag"
+// Von der App gesetzt; die Morgenblöcke der Tagesabläufe beginnen um 5, „tageszeit“ heißt bis 6 noch „nacht“.
+VAR stunde = 12
 // Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
 VAR amplatz = true
 VAR held = "Du"
@@ -112,7 +115,7 @@ It's very good. I just wanted to tell you. #sprecher:ambrose #stimmung:friedlich
 {ezraGetroffen: -> ezra_alltag}
 ~ ezraGetroffen = true
 In front of you stands a young man with a guitar on his back and a whistle around his neck. #sprecher:erzaehler
-{lebendschachBelohnt:There you are! Our general from the woods.|Ezra, I'm the counselor here. You're the chess kid everyone's talking about?} Tonight there's {lagerfeuerGesehen:another }campfire. #sprecher:ezra #stimmung:froh
+{lebendschachBelohnt:There you are! Our king from the woods.|Ezra, I'm the counselor here. You're the chess kid everyone's talking about?} Tonight there's {lagerfeuerGesehen:another }campfire. #sprecher:ezra #stimmung:froh
 -> ezra_regeln
 
 === ezra_regeln ===
@@ -155,7 +158,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 -> END
 
 === ezra_alltag ===
-{~Canoes only with a life vest! You too, {held}!|The kiosk has lemonade and marshmallows. {tageszeit == "nacht":The marshmallows are all gone.|The marshmallows are for tonight.}|Yesterday in Losing Chess, Lou gave away her queen on the very first move, on purpose. Genius.} #sprecher:ezra #stimmung:laechelt
+{~Canoes only with a life vest! You too, {held}!|The kiosk has lemonade and marshmallows. {tageszeit == "nacht":The marshmallows are all gone.|The marshmallows are for tonight.}|Yesterday in Losing Chess, Lou gave away her queen on the second move, on purpose. Genius.} #sprecher:ezra #stimmung:laechelt
 + {lagerfeuerGesehen} [“Shall we play Bughouse?”]
     -> tandem_angebot
 + [“A round of Losing Chess?”]
@@ -171,7 +174,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 // Anwesenheit (28.11.2026): Sam ist mit im Camp und steht am Feuer (pinewoodCamp.sam).
 === sam ===
 {lagerfeuerGesehen:
-    {~The boss lady is back. Remember that.|Bughouse? I'll take the board next to you.|{abschiedGesehen:Nine notches. None missing now.|Eight notches. One still to go.}} #sprecher:sam #stimmung:froh
+    {~The boss lady is back. Remember that.|Bughouse? I'll take the board next to you.|{abschiedGesehen:Ten notches. None missing now.|Nine notches. One still to go.}} #sprecher:sam #stimmung:froh
 - else:
     Campfire tonight. Bring your appetite. #sprecher:sam #stimmung:froh
 }
@@ -259,7 +262,7 @@ The little ones may stay up late tonight. You all sit by the fire, and Mae point
 Cassiopeia. Looks like a W. #sprecher:mae #stimmung:laechelt
 You don't have to name everything. #sprecher:dex #stimmung:laechelt
 Yes, I do. #sprecher:mae #stimmung:laechelt
-The same patch of sky. Months later, five hundred miles further on. #sprecher:erzaehler
+{sternennachtGesehen:The same patch of sky. Months later, five hundred miles further on. #sprecher:erzaehler}
 {not stockGefunden:
     ~ stockGefunden = true
     Sam hands you a stick, blackened by the fire, with notches in the bark. #sprecher:erzaehler #gehe:sam>held #szenenbild:aus
@@ -296,17 +299,18 @@ That was always everything. #sprecher:ambrose #stimmung:friedlich #pause:2
 A star falls above you. Mae cries out. #sprecher:erzaehler #klang:sternschnuppe #szenenbild:brueckeLagerfeuerSterne
 You make a wish and know it won't come true. That's all right. #sprecher:erzaehler
 // Hauptweg (11.12.2026): Juno hat Mae den Plan geschrieben; Mae kennt die Staubstraße hinter dem Camp.
-Juno wrote that you’re heading to Ghost Town tomorrow. The dirt road behind the camp goes there, twenty miles. #sprecher:mae #stimmung:nachdenklich
+{fernpartieGespielt:Juno wrote that you've already been to Ghost Town. I'm glad you came back for the fire.|Juno wrote that you're heading to Ghost Town tomorrow. The dirt road behind the camp goes there, twenty miles.} #sprecher:mae #stimmung:nachdenklich
 -> END
 
 === lagerfeuer_alltag ===
-{~The fire has burned down. A charred marshmallow lies in the embers.|Two boards are still set up by the fire. On one lies a pile of captured pieces for Bughouse.|The North Star stands above the lake. It always stays put.} #sprecher:erzaehler
+{~The fire has burned down. A charred marshmallow lies in the embers.|Two boards are still set up by the fire. On one lies a pile of captured pieces for Bughouse.|{tageszeit == "nacht":The North Star stands above the lake. It always stays put.|Down by the lake, a paddle knocks against a canoe.}} #sprecher:erzaehler
 -> tandem_angebot
 
 === tandem_angebot ===
+// Prüfrunde 24.12.2026: Sie kommen erst um sieben (tagesablaeufe.json), die Nacht endet früher.
 // Plausibilität Nebenquests (11.12.2026): Dex und Mae sind nachts zu Hause (Tagesablauf).
-{tageszeit == "nacht":
-    It's quiet by the fire. Dex and Mae are asleep; tandem will have to wait till tomorrow. #sprecher:erzaehler
+{tageszeit == "nacht" or stunde < 7:
+    It's quiet by the fire. Dex and Mae are still asleep; Bughouse will have to wait. #sprecher:erzaehler
     -> END
 }
 Sam waves a knight. Dex and Mae are already sitting at the second board. #sprecher:erzaehler #gehe:sam>held
@@ -464,13 +468,13 @@ The long-distance trail leads back under the giant trees, toward Crossroads. #sp
 // (orte.json, Übergang wegGhost: „lagerfeuerGesehen oder arenaGesehen“); vorher bleibt der Held.
 === weg_ghost ===
 {not lagerfeuerGesehen and not arenaGesehen:
-    Behind the camp a dust road leads east. A weathered sign: “Ghost Town, 20 miles”. #sprecher:erzaehler
+    Behind the camp a dust road leads east. A weathered sign: “Ghost Town, 20 miles.” #sprecher:erzaehler
     You want to leave now? There's a campfire tonight! #sprecher:juno #stimmung:ueberrascht
     The championship doesn't start for a few more days. One night by the fire is fine. #sprecher:mutter #stimmung:laechelt
     At the fire pit by the lake, the wood is already stacked. #sprecher:erzaehler
     -> END
 }
-Behind the camp a dust road leads east, to the rim of a canyon. A weathered sign: “Ghost Town, 20 miles”. #sprecher:erzaehler
+Behind the camp a dust road leads east, to the rim of a canyon. A weathered sign: “Ghost Town, 20 miles.” #sprecher:erzaehler
 -> END
 
 // >>> Runde 6 (mittel-4)
@@ -489,12 +493,12 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === ezra_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {ezraGetroffen:Ezra|A young man with a whistle round his neck} is standing outside the cabin with the chimney, drinking cocoa from a tin mug. #sprecher:erzaehler
     Cocoa first, then whistle. Things start at eight. #sprecher:ezra #stimmung:froh
 - else:
-    {ezraGetroffen:Ezra|A young man with a whistle round his neck} is standing at the picnic table, handing sandwiches to a line of hungry kids. #sprecher:erzaehler
-    Lunch! At one we carry on, canoes and robber chess. #sprecher:ezra #stimmung:froh
+    {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing at the picnic table, handing sandwiches to a line of hungry kids. #sprecher:erzaehler
+    Lunch! At one we carry on, canoes and Losing Chess. #sprecher:ezra #stimmung:froh
 }
 -> END
 
@@ -502,7 +506,7 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === hollis_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {hollisGetroffen:Hollis|A ranger in a broad hat} is standing outside the green cabin, lacing up her boots. #sprecher:erzaehler
     From eight I'm under the giant trees. The board waits on its root. #sprecher:hollis #stimmung:laechelt
 - tageszeit == "tag":

@@ -9,13 +9,13 @@
  * Buchbezug: Kapitel 6, „Frage 3: Welche Figur bringe ich dorthin?“ (Abb. 6.16, freie Felder
  * zählen) und Abb. 6.20 (der Läufer c1 noch zu Hause).
  */
-import { t, tZahl } from "../i18n/sprache";
+import { figurwort, t, tZahl } from "../i18n/sprache";
 import { ROLLENBUCHSTABE } from "../schach/stellung";
 import type { Lapaufgabe, Lapfigur } from "./planbilanztrainer";
 
 /** „Springer e7“. */
 function name(f: Lapfigur): string {
-  return `${t(`figur.${ROLLENBUCHSTABE[f.rolle]}`)} ${f.feld}`;
+  return `${figurwort(ROLLENBUCHSTABE[f.rolle])} ${f.feld}`;
 }
 
 /** Leichtfiguren vor Türmen, Türme vor der Dame (Reihenfolge der App, aktivitaet.ts). */

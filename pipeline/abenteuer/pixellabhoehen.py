@@ -5,7 +5,9 @@ Erwachsene sind meist 30 bis 31 Pixel hoch, einige nur 27 bis 28; Jugendliche 30
 28 („short, child height“ wurde übergangen). Damit Kinder, Jugendliche, Erwachsene und Alte im Spiel
 nebeneinander stimmen, bekommt jede Figur einen Faktor, mit dem die App sie zeichnet
 (app/src/abenteuer/oberwelt/figurhoehen.json, gelesen in figurbogen.ts). Auftrag des Haupt-Chats,
-23.11.2026: Zielhöhen Erwachsene 30,5, Alte 29,5, Jugendliche 27,5, Kinder 22; nur verkleinern oder
+23.11.2026: Zielhöhen Erwachsene 30,5, Alte 29,5, Jugendliche 27,5, Kinder 22 (seit 25.12.2026
+24 und bis acht Jahre 23, Befund des Autors: Kinder neben dem Helden eher zu klein; 24 zu 27,5 sind
+87 Prozent wie bei Elf- gegen Vierzehnjährigen); nur verkleinern oder
 höchstens × 1,1 vergrößern; der Fuß bleibt auf der Fußzeile (die App skaliert um den Fußpunkt).
 
 Gemessen wird das Standbild Süd (figuren-neu/<name>/rotations/south.png) ohne den Bodenschatten
@@ -33,7 +35,7 @@ from pipeline.abenteuer.pixellabimport import zuordnungsdateien
 ZUORDNUNG = Path("ki-roh") / "zuordnung_23-11.json"
 FIGUREN = Path("spiel") / "figuren-neu"
 TABELLE = Path(__file__).resolve().parents[2] / "app" / "src" / "abenteuer" / "oberwelt" / "figurhoehen.json"
-ZIELHOEHE = {"kind": 22.0, "jugend": 27.5, "erwachsen": 30.5, "alt": 29.5}
+ZIELHOEHE = {"kleinkind": 23.0, "kind": 24.0, "jugend": 27.5, "erwachsen": 30.5, "alt": 29.5}
 HOECHSTENS = 1.1
 # Unterschiede unter 2 % bleiben ohne Faktor (ein halbes Pixel bei Erwachsenen).
 SCHWELLE = 0.02
@@ -41,6 +43,7 @@ STELLEN = 3
 SCHATTEN = (0x4F, 0x4F, 0x4E)
 # Der Bodenschatten liegt in den unteren acht Zeilen des Bilds (bei 32 × 32 ab Zeile 24).
 SCHATTEN_ZEILEN = 8
+KLEINKIND_BIS = 8
 KIND_BIS = 12
 JUGEND_BIS = 17
 ALT_AB = 65
@@ -70,12 +73,14 @@ def alter_aus_prompt(prompt: str) -> int | None:
 
 
 def altersgruppe(name: str, prompt: str) -> str:
-    """Kind, Jugend, Erwachsen oder Alt (oder „keine“ für Roboter, ALTER_VON_HAND)."""
+    """Kleinkind, Kind, Jugend, Erwachsen oder Alt (oder „keine“ für Roboter, ALTER_VON_HAND)."""
     if name in T.ALTER_VON_HAND:
         return T.ALTER_VON_HAND[name]
     alter = alter_aus_prompt(prompt)
     if alter is None:
         return "erwachsen"
+    if alter <= KLEINKIND_BIS:
+        return "kleinkind"
     if alter <= KIND_BIS:
         return "kind"
     if alter <= JUGEND_BIS:

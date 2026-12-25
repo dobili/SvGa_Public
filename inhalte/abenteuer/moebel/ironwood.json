@@ -3061,6 +3061,18 @@
       ],
       "sortierlinie": 76,
       "beschreibung": "Graham Hales schwarzer Wagen (LimeZu Car_Down_7 schwarz lackiert, flach 8.12.2026, werkzeuge/schluss_flach_0812.py; Ironwood, Spieltest Akt 2 abends, 028)"
+    },
+    "iw33GleisbrueckeKanal": {
+      "quelle": "spiel/eigene/gleisbruecke_kanal.png",
+      "lauf": "waagrecht",
+      "breite": 128,
+      "hoehe": 72,
+      "kollision": false,
+      "art": "bruecke",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "ebene": "boden",
+      "beschreibung": "Fachwerkbrücke der Bahn über den Kanal: genau zwischen den Kanalmauern, Fahrbahn auf Gleishöhe, ohne Sockel und Pfeiler; ohne Kollision, weil Wasser und Gleis selbst sperren (Befund des Autors 25.12.2026, Foto 09: die alte Brücke wr9EisenbrueckeHoch stand eine Etage höher als das Gleis; privat werkzeuge/gleisbruecke_kanal_2512.py)"
     }
   }
 }

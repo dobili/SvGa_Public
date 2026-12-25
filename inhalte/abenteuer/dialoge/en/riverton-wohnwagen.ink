@@ -24,7 +24,7 @@ VAR dosenEingepackt = false
         The box of cans is still here, with “Fragile” on it, twice. The stone slab with the hollow lies beside it, wrapped in a towel. #sprecher:erzaehler
         -> END
     }
-    {~On the shelf above the bed: “Park Champion 2019”, “Park Champion 2020”, “Best Loser 2017”. All soda cans.|The stone slab with the hollow lies on the bed, wrapped in a towel.} #sprecher:erzaehler
+    {~On the shelf above the bed: “Park Champion 2019”, “Park Champion 2020”, “Best Loser 2017.” All soda cans.|The stone slab with the hollow lies on the bed, wrapped in a towel.} #sprecher:erzaehler
     -> END
 }
 -> slick_abschied
@@ -65,7 +65,7 @@ By the time the last can is in the box, it's dark outside. Slick tapes the box s
 // Kapitel 22, Schluss: draußen am Fluss. Ambrose will zum ersten Mal wirklich eine Antwort.
 === slick_fluss ===
 // Gutachten K2.4 und K2.5: drei Schläge mit Stille; Ambrose antwortet in keinem Zweig.
-Outside, the river runs black under the bridge. Up in the park the lights are on, in ten places now. #sprecher:erzaehler #musik:aus #geraeusch:fluss #uhr:abend
+Outside, the river runs black under the bridge. Up in the park the lights are on, in twelve places now. #sprecher:erzaehler #musik:aus #geraeusch:fluss #uhr:abend
 Slick is right. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 He's right, and it's a wrong, and I'd like to tell the city council something you don't say in front of children. #sprecher:ambrose #stimmung:bitter
 And still the tables play better than he does. #sprecher:ambrose #stimmung:nachdenklich

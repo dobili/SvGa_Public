@@ -18,7 +18,10 @@ Abhängigkeiten: nur die Standardbibliothek. Genutzt von pipeline/abenteuer/inkb
 """
 
 import re
+from collections.abc import Mapping, Sequence, Set
 from dataclasses import dataclass, field
+from functools import lru_cache
+from types import MappingProxyType
 
 KNOTEN = re.compile(r"^\s*={2,}\s*(function\s+)?(\w+)\s*(?:\(([^)]*)\))?\s*=*\s*$")
 STITCH = re.compile(r"^\s*=\s*(\w+)\s*(?:\(([^)]*)\))?\s*$")
@@ -38,6 +41,8 @@ AUFRUF = re.compile(r"\b(\w+)\s*\(")
 FALL = re.compile(r"^\s*-(?!>)")
 SONST = re.compile(r"^\s*-\s*else\s*:")
 ENDEN = ("END", "DONE")
+# So viele zerlegte Texte bleiben im Speicher (alle Dialogdateien beider Sprachen und die der Tests).
+TEXTE_IM_SPEICHER = 1024
 
 
 @dataclass
@@ -59,8 +64,8 @@ class Zeile:
 class Fluss:
     """Die gelesene Datei: Zeilen, Namen, Variablen und die Nachfolger je Zeile."""
 
-    zeilen: list[Zeile] = field(default_factory=list)
-    nachfolger: dict[int, set[int]] = field(default_factory=dict)
+    zeilen: Sequence[Zeile] = field(default_factory=list)
+    nachfolger: Mapping[int, Set[int]] = field(default_factory=dict)
     globale: set[str] = field(default_factory=set)  # VAR, CONST, LIST
     lokale: dict[str, set[str]] = field(default_factory=dict)  # je Knoten: temp und Parameter
     funktionen: set[str] = field(default_factory=set)  # Ink-Funktionen und EXTERNAL
@@ -74,6 +79,7 @@ def ohne_kommentar(text: str) -> str:
     return text.split("//", 1)[0].rstrip()
 
 
+@lru_cache(maxsize=TEXTE_IM_SPEICHER)
 def lies(quelle: str) -> Fluss:
     """Liest eine Ink-Datei und baut den Fluss zwischen ihren Zeilen.
 
@@ -83,6 +89,9 @@ def lies(quelle: str) -> Fluss:
     ``-> mira_erinnerung_wahl`` zum Kopf dieses Knotens; umgekehrt gibt es keinen Weg.
     Sonderfälle: Leere Zeilen und Kommentare fallen weg; Inhalt vor dem ersten Knoten zählt zum
     Knoten mit leerem Namen und ist von keinem Startknoten aus erreichbar.
+    Derselbe Text wird nur einmal zerlegt (24.12.2026: Die Prüfer lasen dieselben 90 Dateien
+    tausendfach). Alle Aufrufer teilen sich das Ergebnis; Zeilen und Nachfolger sind deshalb fest,
+    wer sie verändern will, bekommt eine Ausnahme.
     """
     fluss = Fluss()
     _lies_zeilen(quelle, fluss)
@@ -93,6 +102,8 @@ def lies(quelle: str) -> Fluss:
         fluss.nachfolger[index] = _nachfolger(fluss, index)
     _verbinde_bloecke(fluss)
     _verbinde_tunnel(fluss)
+    fluss.zeilen = tuple(fluss.zeilen)
+    fluss.nachfolger = MappingProxyType({i: frozenset(n) for i, n in fluss.nachfolger.items()})
     return fluss
 
 

@@ -135,7 +135,7 @@ Die Kühe sind die alten geblieben. Das beruhigt mich. #sprecher:ambrose #stimmu
 * [Die Kühe schauen uns an. #gedanke]
     Wie Zuschauer bei einer langen Partie. Geduldig, und ohne ein Wort zu verstehen. #sprecher:ambrose #stimmung:lacht
 * [Wie lange hättest du gebraucht? #gedanke]
-    Mit der Kutsche einen Vormittag. Zu Fuß so lange wie wir, nur in schlechteren Schuhen. #sprecher:ambrose #stimmung:nachdenklich
+    Mit der Kutsche eine Stunde, wenn kein Rad brach. Zu Fuß so lange wie wir, nur in schlechteren Schuhen. #sprecher:ambrose #stimmung:nachdenklich
 * [Hier fährt auch ein Bus. #gedanke]
     Der gelbe Kasten voller Kinder? Ich gehe lieber. Im Gehen denkt es sich besser. #sprecher:ambrose #stimmung:laechelt
 - -> END
@@ -356,7 +356,7 @@ So hoch über dem Wasser, und nichts wackelt. Ich gehe trotzdem in der Mitte, we
 === blick_lockport_aussen_schleuse ===
 {ambroseFehlt(): -> END}
 Eine Schleuse. Man sperrt das Wasser ein, hebt ein Schiff wie auf einer Hand und lässt es wieder frei. #sprecher:ambrose #stimmung:froh
-Ich habe als Junge stundenlang an einer gestanden. Es ist das geduldigste Bauwerk, das ich kenne. #sprecher:ambrose #stimmung:nachdenklich
+Ich habe auf Reisen einmal einen halben Tag an einer gestanden. Es ist das geduldigste Bauwerk, das ich kenne. #sprecher:ambrose #stimmung:nachdenklich
 * [Du und geduldig? #gedanke]
     Ich sagte, das Bauwerk ist geduldig. Von mir war nicht die Rede. #sprecher:ambrose #stimmung:lacht
 * [Wie ein Bauer auf dem Weg zur Dame. #gedanke]
@@ -1150,7 +1150,7 @@ Der Kutscher sitzt vorn links hinter Glas. Dann friert er wenigstens nicht. #spr
 
 === blick_mapleFalls_aussen_lastwagen ===
 {ambroseFehlt(): -> END}
-Hier stand der Wagen, mit dem ihr gekommen seid. Zehn Räder habe ich gezählt, und dann aufgehört. Zu meiner Zeit hatte ein reicher Mann vier, und zwei davon quietschten. #sprecher:ambrose #stimmung:ueberrascht
+Hier stand also der Wagen, mit dem ihr gekommen seid. Zehn Räder soll er gehabt haben, sagst du? Zu meiner Zeit hatte ein reicher Mann vier, und zwei davon quietschten. #sprecher:ambrose #stimmung:ueberrascht
 * [Darin waren alle unsere Sachen. #gedanke]
     Ein ganzes Leben auf zehn Rädern. Und nichts ist zerbrochen? Dann achte ich den Kutscher. #sprecher:ambrose #stimmung:laechelt
 * [Das war noch ein kleiner. #gedanke]
@@ -1236,7 +1236,7 @@ Mein Vater hätte ihn aufgeschraubt, um nachzusehen, wo das Klavier steckt. #spr
 
 === blick_siliconBay_hafen_faehre ===
 {ambroseFehlt(): -> END}
-Die Fähre dort: kein Schaufelrad, kein Kessel, kein Heizer mit schwarzem Gesicht. Sie brummt nur und fährt. #sprecher:ambrose #stimmung:nachdenklich #schwenk:41,34
+Die Fähre dort: kein Schaufelrad, kein Kessel, kein Heizer voller Ruß. Sie brummt nur und fährt. #sprecher:ambrose #stimmung:nachdenklich #schwenk:41,34
 Ein Dampfer hat geschnauft wie ein Tier. Man wusste, dass er sich anstrengt. Das hier ist höflicher, aber ich traue ihm weniger. #sprecher:ambrose #stimmung:laechelt
 * [Dafür ist sie pünktlich. #gedanke]
     Pünktlich. Ein Dampfer kam, wenn der Fluss es erlaubte. Man lernte Geduld oder Kartenspielen. #sprecher:ambrose #stimmung:lacht

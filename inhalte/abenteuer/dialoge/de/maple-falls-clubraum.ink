@@ -17,6 +17,8 @@ EXTERNAL setzeSzene(kennung)
 EXTERNAL schreibeTagebuch(name)
 EXTERNAL gibKarte(kennung)
 
+VAR serieMapleFallsClubkampf = 0
+VAR hatKarteGefahrenradar = false
 VAR rivalin = false
 VAR rivale = "Victor"
 VAR rv_er = "er"
@@ -162,7 +164,7 @@ Sie hat die Aufgaben selbst aufgeschrieben. #sprecher:coachDelgado #stimmung:lae
 {gespieltSamRevanche() and ausgangMapleFallsClubkampf == "" and not pauseVorClubkampfGesehen: -> pause_vor_clubkampf}
 // Szene 11 nach dem Roman, Kapitel 8, und der Dialogprüfung (VM57 bis VM60). Stimmung:
 // Herzklopfen, das erste echte. Klang: Clubkampf-Thema mit Schlagwerk; die Pfeife liegt auf dem Pult.
-Heute ist ein Tisch für den Clubkampf freigeräumt. Die anderen drängen sich drumherum. #sprecher:erzaehler #musik:mapleFalls.clubkampf
+Heute ist ein Tisch für den Clubkampf freigeräumt. Im Raum wird es still. #sprecher:erzaehler #musik:mapleFalls.clubkampf
 Die Pfeife liegt auf dem Pult. #sprecher:erzaehler
 Die Aufgaben sind erledigt, und an Sams Brett hast du bestanden. Dann ist es so weit: du gegen mich, um die Clubnadel. #sprecher:coachDelgado #stimmung:nachdenklich
 Eine Partie. Ich spiele, wie ich spiele, ich schenke dir nichts. #sprecher:coachDelgado #stimmung:nachdenklich
@@ -242,15 +244,37 @@ Sie steckt dir die Nadel an. Selbst, etwas schief. #sprecher:erzaehler #klang:fa
 -> END
 
 === coach_nach_niederlage ===
+// Trost je Versuch (24.12.2026): serieMapleFallsClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
 // Spieltest Akt 1 (8.12.2026 abends, Bündel M): Nach einer kurzen Niederlage (Aufgabe nach wenigen
 // Zügen, schnelles Matt) passte „gut gekämpft“ / „lange gehalten“ nicht; die Länge entscheidet.
-{zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:Das ging schnell. Zu schnell, für dich und für mich.|Das war nichts für heute. Aber du hast in der Eröffnung gut gekämpft.} #sprecher:coachDelgado #stimmung:laechelt
+{
+- serieMapleFallsClubkampf >= 3:
+    Du sitzt wieder hier. Das kann ich keinem beibringen, das bringt man mit. #sprecher:coachDelgado #stimmung:laechelt
+- zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+    {serieMapleFallsClubkampf >= 2:Das ging schnell. Zu schnell, für dich und für mich.|Das ging schnell. Macht nichts, beim ersten Mal ist hier fast jeder zu schnell.} #sprecher:coachDelgado #stimmung:laechelt
+- serieMapleFallsClubkampf == 2:
+    Wieder nichts. Aber du bist wieder da, das zählt bei mir mehr. #sprecher:coachDelgado #stimmung:laechelt
+- else:
+    Das war nichts für heute. Aber du hast in der Eröffnung gut gekämpft. #sprecher:coachDelgado #stimmung:laechelt
+}
 Noch einmal? Ich habe Zeit, und Kekse. #sprecher:coachDelgado #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    {zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:Du hast nicht gezählt. Kein einziges Mal.|Der Coach hat recht mit der Eröffnung. Danach hast du aufgehört zu zählen.} #sprecher:ambrose #stimmung:nachdenklich
-    Erst zählen, dann noch einmal. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieMapleFallsClubkampf >= 3:
+        {hatKarteGefahrenradar:Nimm das Gefahrenradar mit ans Brett. Es zeigt dir, was hängt. Den Zug findest du selbst.|Frag dich vor jedem Zug: Was hängt bei mir? Mehr nicht, eine ganze Partie lang.} #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeMapleFallsClubkampf > 0 and zuegeMapleFallsClubkampf < 15:
+        {serieMapleFallsClubkampf >= 2:Du hast nicht gezählt. Kein einziges Mal.|Meine erste Partie war noch kürzer. Ich erzähle sie nur nicht.} #sprecher:ambrose #stimmung:nachdenklich
+        Erst zählen, dann noch einmal. #sprecher:ambrose #stimmung:nachdenklich
+    - serieMapleFallsClubkampf == 2:
+        Zweimal verloren. Ich hatte früher ganze Winter davon. #sprecher:ambrose #stimmung:nachdenklich
+        Such dir einen einzigen Fehler aus, und mach nur den nicht noch einmal. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        Der Coach hat recht mit der Eröffnung. Danach hast du aufgehört zu zählen. #sprecher:ambrose #stimmung:nachdenklich
+        Erst zählen, dann noch einmal. #sprecher:ambrose #stimmung:nachdenklich
+    }
     -> besprechung_ankuendigen ->
 }
 * [„Noch einmal.“]
@@ -504,7 +528,7 @@ Noch eine? Gern. Ich bin warm. #sprecher:sam #stimmung:laechelt
 * [„Noch einmal.“]
     ~ beginnePartie("mapleFalls.samPartie")
     -> END
-* [„Später.“]
+* [„Nicht jetzt.“]
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`).
@@ -513,11 +537,11 @@ Noch eine? Gern. Ich bin warm. #sprecher:sam #stimmung:laechelt
 - "sieg":
     Okay. Okay. Das zählt. #sprecher:sam #stimmung:ueberrascht
     Juno malt einen Stern ins Heft, groß. #sprecher:erzaehler #gehe:junoClub>held
-    Geh zum Coach, bevor ich's mir anders überlege. Sie steht am Pult. #sprecher:sam #stimmung:laechelt
+    Geh zum Coach, bevor ich's mir anders überlege. Sie wartet schon. #sprecher:sam #stimmung:laechelt
     -> END
 - "remis":
     Remis. Gegen mich. #sprecher:sam #stimmung:nachdenklich
-    Zählt. Sag's nur keinem. Der Coach steht am Pult, geh hin. #sprecher:sam #stimmung:laechelt
+    Zählt. Sag's nur keinem. Der Coach wartet schon, geh hin. #sprecher:sam #stimmung:laechelt
     -> END
 - "niederlage":
     Sam lehnt sich zurück und verschränkt die Arme hinter dem Kopf. #sprecher:erzaehler #schwenk:sam
@@ -527,7 +551,7 @@ Noch eine? Gern. Ich bin warm. #sprecher:sam #stimmung:laechelt
     * [„Noch einmal.“]
         ~ beginnePartie("mapleFalls.samPartie")
         -> END
-    * [„Später.“]
+    * [„Nicht jetzt.“]
         -> END
 - else:
     -> sam
@@ -599,7 +623,7 @@ Ein Programm, das nie krank wird und nie die Geduld verliert. Perfect Move. #spr
 Schach für die Zukunft. #sprecher:grahamHale #stimmung:laechelt
 Was kostet das? #sprecher:coachDelgado #stimmung:nachdenklich
 Für Pilotschulen zunächst nichts. #sprecher:grahamHale #stimmung:laechelt
-Am Fenster steht {rivalin:ein Mädchen|ein Junge}, die Arme verschränkt. {rv_Er} hat sich nicht gesetzt. #sprecher:erzaehler #schwenk:9,3
+Am Fenster steht {rivalin:das Mädchen|der Junge}, die Arme verschränkt. {rv_Er} hat sich nicht gesetzt. #sprecher:erzaehler #schwenk:9,3
 {rv_Er} kommt herüber und sieht auf deine Nadel. #sprecher:erzaehler #gehe:victorClub>13,6 #schwenk:held
 {rivale} Hale. Zeig mal, was eine Nadel hier wert ist. #sprecher:victor #stimmung:kalt #musik:victor
 In deiner Tasche bricht Ambrose mitten im Satz ab. #sprecher:erzaehler #klang:hale #pause:3 #schwenk:held
@@ -609,7 +633,7 @@ In deiner Tasche bricht Ambrose mitten im Satz ab. #sprecher:erzaehler #klang:ha
 Ich spiele nicht von vorn gegen Anfänger. Mein Trainer gibt mir Stellungen. #sprecher:victor #stimmung:bitter #gehe:victorClub>held
 Spanisch, Zug zwölf. Du hast Schwarz, einen Springer weniger und zwei Bauern mehr. #sprecher:victor #stimmung:kalt
 Das sage ich dir vorher, damit du dich nachher nicht beschwerst. #sprecher:victor #stimmung:bitter
-Ein Springer … gegen zwei Bauern. Spiel, Kind. #sprecher:ambrose #stimmung:still
+Ein Springer … gegen zwei Bauern. Die muss man nicht gewinnen. Spiel, Kind. #sprecher:ambrose #stimmung:still
 Frag mich jetzt nichts. #sprecher:ambrose #stimmung:still
 * [„Ich spiele.“]
     -> victor_partie
@@ -716,7 +740,7 @@ Das bekommt einen Stern mit Glitzer. #sprecher:juno #stimmung:froh
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Sam, sonst wie bisher.
 === sam_reihe_danach ===
 {not reiheSamBestanden: -> sam}
-{reiheSamFehlerfrei:Du hast jedes Mal gezählt. Und nicht einmal genommen, was ich dir hingestellt hab.|Du hast gezählt, bevor du genommen hast. Das macht hier sonst keiner.} #sprecher:sam #stimmung:ueberrascht
+{reiheSamFehlerfrei:Du hast jedes Mal gezählt. Und kein einziges Mal danebengegriffen.|Du hast gezählt, bevor du genommen hast. Das macht hier sonst keiner.} #sprecher:sam #stimmung:ueberrascht
 Na gut. Juno hat auch noch Aufgaben, mit Glitzer, wahrscheinlich. #sprecher:sam #stimmung:laechelt
 -> END
 

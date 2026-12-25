@@ -25,6 +25,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
 VAR tabletNachtGesehen = false
+VAR aussageGesehen = false
 VAR held = "Du"
 VAR glasbrueckeGesehen = false
 VAR buchseiten = 0
@@ -70,6 +71,8 @@ VAR versoehnungGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+// Von der App gesetzt; die Morgenblöcke der Tagesabläufe beginnen um 5, „tageszeit“ heißt bis 6 noch „nacht“.
+VAR stunde = 12
 VAR ablauf = "szene"
 === kowalczyk ===
 {not amplatz: -> kowalczyk_unterwegs}
@@ -195,7 +198,10 @@ A button glints on the floor: “ZERO – Play like the future.” #sprecher:erz
 }
 In the middle of the bridge something lies on the glass. Small, skin-colored, like a pebble: an earbud. #sprecher:erzaehler
 It's heavier than it should be. On one side there's a tiny hole, and something metallic gleams inside. #sprecher:erzaehler
-{tabletNachtGesehen:
+{
+- aussageGesehen:
+    Since Nova's testimony you know what this is. This one isn't talking to anyone anymore. #sprecher:erzaehler
+- tabletNachtGesehen:
     Somebody lost it, you think. #sprecher:erzaehler
 - else:
     Somebody lost it. #sprecher:juno #stimmung:nachdenklich
@@ -287,19 +293,26 @@ White already has the queen out, and the chat is voting on my move. #sprecher:ki
 - else:
     Well played! The chat was on my side today. #sprecher:kiki #stimmung:froh
 }
-The chat cheers. Then the picture on the laptop freezes. #sprecher:erzaehler
-On the radio mast next to the bridge a red light blinks: “Test Field Signal”. #sprecher:erzaehler
-It's like this every time they run tests. Perfect Move sponsors me. #sprecher:kiki #stimmung:still
-I'd rather not ask what they're testing. #sprecher:kiki #stimmung:still
-{(not abschiedGesehen and not ambroseSchweigt()):
-    A mast that blinks when pictures drop out. Remember it. #sprecher:ambrose #stimmung:nachdenklich
+// Nach Novas Aussage (Prüfrunde 24.12.2026): keine Tests mehr, kein Geld von Perfect Move.
+{aussageGesehen:
+    The chat cheers, and the picture on the laptop just keeps running. #sprecher:erzaehler
+    It used to freeze right here. Not once since Nova talked. #sprecher:kiki #stimmung:froh
+    I switched sponsors, too. It's cookies now. #sprecher:kiki #stimmung:lacht
+- else:
+    The chat cheers. Then the picture on the laptop freezes. #sprecher:erzaehler
+    On the radio mast next to the bridge a red light blinks: “Test Field Signal.” #sprecher:erzaehler
+    It's like this every time they run tests. Perfect Move sponsors me. #sprecher:kiki #stimmung:still
+    I'd rather not ask what they're testing. #sprecher:kiki #stimmung:still
+    {(not abschiedGesehen and not ambroseSchweigt()):
+        A mast that blinks when pictures drop out. Remember it. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 Here, a photo of the ring light, signed. The chat liked you. #sprecher:kiki #stimmung:froh
 ~ gibFund("fotoLive")
 -> END
 
 === stream_danach ===
-{~The chat keeps asking about you. I tell them you're traveling.|The signal still keeps dropping. I've almost gotten used to it.|{abschiedGesehen:I streamed your final. The chat has never gone that long without typing.|Will you play at a big tournament someday? Then maybe I'll be in the audience.}} #sprecher:kiki #stimmung:laechelt
+{~The chat keeps asking about you. I tell them you're traveling.|{aussageGesehen:The signal is holding. I hardly dare say it out loud.|The signal still keeps dropping. I've almost gotten used to it.}|{abschiedGesehen:I streamed your final. The chat has never gone that long without typing.|Will you play at a big tournament someday? Then maybe I'll be in the audience.}} #sprecher:kiki #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Sammelstellen an der Raststätte
@@ -311,7 +324,7 @@ Here, a photo of the ring light, signed. The chat liked you. #sprecher:kiki #sti
 }
 On the wall of the container behind the rest stop, a knight is drawn in chalk. #sprecher:erzaehler
 Underneath, very small: “K2. If you know the word, you're in.” #sprecher:erzaehler
-At the very bottom a small arrow, and next to it: “Diner”. #sprecher:erzaehler
+At the very bottom a small arrow, and next to it: “Diner.” #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):
     A club without a house. The best clubs I knew had nothing but a table and a stove. #sprecher:ambrose #stimmung:laechelt
 }
@@ -427,7 +440,7 @@ Three data points from the same person. The program doesn't want more than that 
 
 === testteam_bruecke_durch ===
 From move five on, that was my line. I came up with it myself, in the fall. It doesn't hold up to much, but it's mine. #sprecher:imani #stimmung:nachdenklich
-She turns the tablet around. There's her sequence of moves under “ZERO, Variation 31”. #sprecher:erzaehler
+She turns the tablet around. There's her sequence of moves under “ZERO, Variation 31.” #sprecher:erzaehler
 Without her name. #sprecher:erzaehler
 -> testteam_bruecke_offen
 
@@ -448,7 +461,7 @@ That's all it says. Benji unzips his jacket. #sprecher:erzaehler
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).
 === stream_rueckmeldung ===
 {wegIronwoodSiliconStreamBestanden: -> ereignis_stream}
-And … the chat is typing “F”. A trap got you. #sprecher:kiki #stimmung:lacht
+And … the chat is typing “F.” A trap got you. #sprecher:kiki #stimmung:lacht
 Warm up again, then we'll go live. I'm here till my battery dies. #sprecher:kiki #stimmung:laechelt
 -> END
 
@@ -470,14 +483,14 @@ Stream's off. The chat's asleep. Almost. #sprecher:kiki #stimmung:lacht
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === kowalczyk_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {kowalczykGetroffen:Kowalczyk|A trucker with arms like Big Joe} is standing at the coffee machine in the service building, waiting for her second cup. #sprecher:erzaehler
     The first cup is for the eyes. The second's for the head. #sprecher:kowalczyk #stimmung:laechelt
 - tageszeit == "tag":
     {kowalczykGetroffen:Kowalczyk|A trucker with arms like Big Joe} is standing at a table in the service building, eating a sausage out of her hand. #sprecher:erzaehler
     Lunch. Then I drive on. Or not. #sprecher:kowalczyk #stimmung:laechelt
 - else:
-    {kowalczykGetroffen:Kowalczyk|A trucker with arms like Big Joe} is standing by the tyres in the wash bay, giving one a testing kick. #sprecher:erzaehler
-    Evenings I check the tyres. Nine hours to the coast, I don't want surprises. #sprecher:kowalczyk #stimmung:neutral
+    {kowalczykGetroffen:Kowalczyk|A trucker with arms like Big Joe} is standing by the tires in the wash bay, giving one a testing kick. #sprecher:erzaehler
+    Evenings I check the tires. Nine hours to the coast, I don't want surprises. #sprecher:kowalczyk #stimmung:neutral
 }
 -> END

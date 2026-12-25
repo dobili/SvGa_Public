@@ -88,6 +88,8 @@ export interface Koenigsfluegel {
   /** König auf der Grundreihe ohne Fluchtfeld nach vorn (Abb. 5.12: ohne Luftloch). */
   readonly ohneLuftloch: boolean;
   /** Ohne Luftloch und ohne eigenen Turm oder Dame auf der Grundreihe: Grundreihenmatt droht. */
+  /** Eine eigene Dame oder ein eigener Turm bewacht die Grundreihe. */
+  readonly schwerfigurHinten: boolean;
   readonly grundreihenschwaeche: boolean;
 }
 
@@ -270,7 +272,12 @@ function koenigsfluegelVon(
     luftloecher: luftloecherVon(vorgerueckt, umgebung, farbe),
     loecher,
     ohneLuftloch,
-    grundreihenschwaeche: ohneLuftloch && !schwerfigurHinten,
+    schwerfigurHinten,
+    // Grundreihenmatt gibt nur eine Dame oder ein Turm (Abb. 5.31: Schwarz hat bloß einen Springer).
+    grundreihenschwaeche:
+      ohneLuftloch &&
+      !schwerfigurHinten &&
+      brett.rook.union(brett.queen).intersects(brett[gegner(farbe)]),
   };
 }
 

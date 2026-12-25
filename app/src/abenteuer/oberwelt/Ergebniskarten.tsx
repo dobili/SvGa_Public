@@ -6,7 +6,8 @@
  * Rolle im Gesamtbild: Teil von oberwelt/Oberwelt.tsx, ausgelagert, damit der Bildschirm lesbar
  * bleibt (Wunsch des Haupt-Chats, 10.11.2026). Nur Anzeige; was die Knöpfe tun, entscheidet die
  * Oberwelt über die Rückrufe.
- * Abhängigkeiten: texte/texte.ts, schnittstelle/partie.ts, regeln/rueckweg.ts.
+ * Abhängigkeiten: texte/texte.ts, schnittstelle/partie.ts, regeln/rueckweg.ts, teilen/ (Knopf
+ * „Teilen“ nach einem gewonnenen Clubkampf).
  */
 import { naechsteRunde, noetigePunkte, punktetext, wertungsversuch } from "../regeln/aufgaben";
 import { MUENZEN_JE_BUCHRAETSEL } from "../regeln/buchraetsel";
@@ -14,6 +15,8 @@ import type { Rundenrueckweg } from "../regeln/rueckweg";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import type { Wertungshinweis } from "../regeln/wertungshinweis";
 import type { Kipppunkt, Nadelstufe, Partieergebnis } from "../schnittstelle/partie";
+import { Siegteilen } from "../teilen/Siegteilen";
+import type { Teilbildplan } from "../teilen/teilbildplan";
 import { nameNachGegen, tSpiel } from "../texte/texte";
 import { Tagesraetselkarte } from "./Tagesraetsel";
 
@@ -30,6 +33,8 @@ function zugNummer(k: Kipppunkt): number {
  * mit Karte ohne Wertung, Partie gegen einen Bot der App zählt auch in der App.
  * Ist Ambrose nicht da (`ohneAmbrose`, regeln/abwesenheit.ts: Tiefpunkt, nach dem Abschied),
  * bleibt der Wiedereinstieg, aber der Satz ist der des Helden, ohne Ambroses Namen.
+ * Nach einem gewonnenen Clubkampf (`teilbild`, teilen/teilbildplan.ts) steht neben dem Ergebnis
+ * ein kleiner Knopf „Teilen“; die Hauptknöpfe bleiben, wie sie sind.
  */
 export function Partieergebniskarte(props: {
   readonly ergebnis: Partieergebnis;
@@ -42,6 +47,8 @@ export function Partieergebniskarte(props: {
   readonly ohneAmbrose?: boolean;
   /** Hinweise zur Wertung (regeln/wertungshinweis.ts): Revanche, Karte, App; fehlt: keine. */
   readonly hinweise?: readonly Wertungshinweis[];
+  /** Plan des Bildes zum Teilen nach einem gewonnenen Clubkampf; fehlt oder null: kein Knopf. */
+  readonly teilbild?: Teilbildplan | null;
   readonly beiWiedereinstieg: (k: Kipppunkt) => void;
   readonly beiWeiter: () => void;
 }) {
@@ -50,13 +57,23 @@ export function Partieergebniskarte(props: {
   const allein = props.ohneAmbrose === true;
   const suche = allein ? "ergebnis.kipppunktSucheAllein" : "ergebnis.kipppunktSuche";
   const satz = allein ? "ergebnis.kipppunktAllein" : "ergebnis.kipppunkt";
+  const ausgang = (
+    <p>
+      <strong>
+        {tSpiel(`ergebnis.${ergebnis.ausgang}`, { gegner: nameNachGegen(props.gegner) })}
+      </strong>
+    </p>
+  );
   return (
     <section className="abenteuer-ergebnis" role="status" data-testid="abenteuer-ergebnis">
-      <p>
-        <strong>
-          {tSpiel(`ergebnis.${ergebnis.ausgang}`, { gegner: nameNachGegen(props.gegner) })}
-        </strong>
-      </p>
+      {props.teilbild ? (
+        <div className="abenteuer-ergebnis-kopf">
+          {ausgang}
+          <Siegteilen plan={props.teilbild} />
+        </div>
+      ) : (
+        ausgang
+      )}
       {props.neueNadel && (
         <p>
           <strong>

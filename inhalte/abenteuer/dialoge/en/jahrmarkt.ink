@@ -100,10 +100,10 @@ The automaton's puppet holds its hands still above the board. It only plays agai
 {
 - tageszeit == "morgen":
     Dolores is standing at the market stall picking out apples. #sprecher:erzaehler
-    The doll's still asleep. Guessing starts at nine. #sprecher:dolores #stimmung:laechelt
+    The puppet's still asleep. Guessing starts at nine. #sprecher:dolores #stimmung:laechelt
 - tageszeit == "tag":
-    Dolores is standing at a beer bench eating a pretzel. #sprecher:erzaehler
-    Lunch. The doll waits; she's patient. #sprecher:dolores #stimmung:laechelt
+    Dolores is standing at a picnic table eating a pretzel. #sprecher:erzaehler
+    Lunch. The puppet can wait; he's patient. #sprecher:dolores #stimmung:laechelt
 - else:
     Dolores leans against the end of the spectator benches, watching the string lights. #sprecher:erzaehler
     The puppet is off duty. Tomorrow you can guess again. #sprecher:dolores #stimmung:laechelt

@@ -38,7 +38,7 @@ VAR lorenVersucht = false
 Die Bretter vor dem Stolleneingang sind nur noch angelehnt. Du schiebst sie zur Seite. Die Laterne wirft einen Kreis auf den Fels. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Pruitt hat die Bretter für euch gelockert, weil ihr am Grab nach dem Fremden gefragt habt;
 // der Zettel sagt, warum im Grubenlogbuch etwas über ihn steht.
-{not logbuchGefunden: Am ersten Balken steckt ein Zettel in Pruitts Schrift: „Für die mit der Laterne. Gideon war Schichtschreiber, er hat auch euren Fremden ins Logbuch geschrieben. Es liegt hinten in der Kammer. Nur bis zur Kammer! Die alte Grubenlampe dürft ihr behalten. Pruitt.“ #sprecher:erzaehler}
+{not logbuchGefunden: Am ersten Balken steckt ein Zettel in Pruitts Schrift: „Für die mit der Laterne. Gideon steht im Logbuch der Mine, und euer Fremder auch. Es liegt hinten in der Kammer. Nur bis zur Kammer! Die alte Grubenlampe dürft ihr behalten. Pruitt.“ #sprecher:erzaehler}
 -> END
 
 === logbuch ===
@@ -51,7 +51,7 @@ Die Bretter vor dem Stolleneingang sind nur noch angelehnt. Du schiebst sie zur 
 === logbuch_gefunden ===
 ~ logbuchGefunden = true
 Die Schublade am Tisch klemmt, dann gibt sie nach. Darin liegt ein Logbuch, die Seiten gewellt vom Wasser. Die letzte Eintragung ist von 1866. #sprecher:erzaehler
-„Februar 1866. Gideon, der Schmied, holt zwei Kerzen für den kranken Fremden über dem Laden. Er schreibe noch einen Brief.“ #sprecher:erzaehler
+„Februar 1866. Gideon, der Schmied, holt zwei Kerzen für den kranken Fremden über dem Laden. Der schreibt noch einen Brief, sagt er.“ #sprecher:erzaehler
 ~ gibFund("logbuch1866")
 Darunter liegt eine alte Grubenlampe. #sprecher:erzaehler
 ~ gibFund("grubenlampe1866")

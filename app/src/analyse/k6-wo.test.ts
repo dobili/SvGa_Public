@@ -117,6 +117,13 @@ describe("k6-wo", () => {
     }
   });
 
+  // Kartenprobe 25.12.2026: „Weiß spielt: Noch offen: …“ war kein Satz.
+  it("Abb. 0.24: noch keine Richtung, das Fazit sagt es in einem ganzen Satz", () => {
+    expect(wo(stellungVon("0.24"), "white").fazit).toBe(
+      "Noch offen, wo Weiß spielt: Weder Zentrum noch Könige noch Schwächen geben einen Ort vor.",
+    );
+  });
+
   it("Abb. 11.34 (Karpow–Kortschnoi): Weiß stürmt mit h4–h5 in einem Zug gegen den Haken g6", () => {
     expect(zeilen("11.34", "white", "verschiedeneFluegel")[0]).toBe("Du: h4–h5 in 1 Zug gegen g6");
   });

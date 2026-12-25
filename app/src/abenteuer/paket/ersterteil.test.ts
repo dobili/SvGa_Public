@@ -7,7 +7,7 @@
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { laedtSpaeter, mitStaffel, ortDerDatei } from "../../../skripte/abenteuerpaket-staffel.mjs";
-import type { Paketverzeichnis } from "../schnittstelle/paket";
+import { VERZEICHNIS_DATEI, type Paketverzeichnis } from "../schnittstelle/paket";
 
 const ORTE = ["mapleFalls", "wegMapleCedar", "cedarCreek", "riverton", "wegRivertonIronwood"];
 
@@ -94,7 +94,8 @@ describe("Paket laden: erster Teil", () => {
     vi.stubGlobal("caches", caches);
     vi.stubGlobal("fetch", (adresse: string) => {
       const pfad = adresse.replace(BASIS, "").replace(/\?.*$/, "");
-      if (pfad === "paket.json") return Promise.resolve(new Response(JSON.stringify(VERZEICHNIS)));
+      if (pfad === VERZEICHNIS_DATEI)
+        return Promise.resolve(new Response(JSON.stringify(VERZEICHNIS)));
       abrufe.push(pfad);
       return Promise.resolve(new Response(INHALT));
     });
@@ -130,7 +131,7 @@ describe("Paket laden: erster Teil", () => {
   it("eine neue Version lädt alle Orte, bevor die alte verschwindet", async () => {
     speicher.set(
       "abenteuer-1",
-      new Map([[`${BASIS}paket.json`, JSON.stringify({ ...VERZEICHNIS, version: "1" })]]),
+      new Map([[`${BASIS}${VERZEICHNIS_DATEI}`, JSON.stringify({ ...VERZEICHNIS, version: "1" })]]),
     );
     const { ladePaket } = await import("./paketlader");
     await ladePaket(() => undefined);

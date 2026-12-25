@@ -293,6 +293,11 @@
           "description": "uebergang mit dialog: Der Dialog läuft nach dem Wechsel auf der Zielkarte (Ankunft zu Fuß, die beschreibt, was dort zu sehen ist; die Kamera kann dorthin schwenken). Gilt `wenn` nicht, läuft er wie sonst vor dem Wechsel, und der Held bleibt.",
           "type": "boolean"
         },
+        "hinein": {
+          "description": "gegenstand oder dialog an einem Eingang: Der Dialog beginnt auch ohne Aktionsknopf, wenn der Held auf die Tür (Treppe, Tor) zugeht und diese Bedingung gilt (Befund des Autors 25.12.2026, Hotel in Silicon Bay; app/src/abenteuer/regeln/hineingehen.ts). Die Felder an der Schwelle tragen in der Szene die Eigenschaft `hinein` mit der Richtung. Muss nach dem Gespräch falsch werden.",
+          "type": "string",
+          "minLength": 1
+        },
         "vorbei": {
           "description": "gegenstand oder dialog: Der Dialog beginnt im Vorbeigehen, ohne Aktionsknopf, sobald der Held im Radius um den Auslöser steht und `wenn` gilt (Befund des Autors 30.11.2026: der Abend am Steg von Cedar Creek). Einmal je Annäherung: Erst wer den Radius verlässt, löst wieder aus (app/src/abenteuer/regeln/vorbeilauf.ts). `wenn` muss nach dem Gespräch falsch werden oder der Dialog kurz sein.",
           "type": "object",

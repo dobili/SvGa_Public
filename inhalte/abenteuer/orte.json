@@ -2510,7 +2510,8 @@
         {
           "name": "waerterhaus",
           "art": "gegenstand",
-          "dialog": "weg-riverton-ironwood.waerterhaus"
+          "dialog": "weg-riverton-ironwood.waerterhaus",
+          "hinein": "epilogGesehen und nicht bitteKlopfenFertig"
         },
         {
           "name": "aussichtTal",
@@ -4498,7 +4499,8 @@
           "name": "hotel",
           "karte": "siliconBay.aussen",
           "art": "gegenstand",
-          "dialog": "silicon-bay-aussen.hotel"
+          "dialog": "silicon-bay-aussen.hotel",
+          "hinein": "nadelSiliconBay > 0 und nicht tabletNachtGesehen"
         },
         {
           "name": "faehre",
@@ -5347,25 +5349,29 @@
           "name": "brettHaus1",
           "karte": "portDelacroix.aussen",
           "art": "gegenstand",
-          "dialog": "port-delacroix-aussen.brett_haus1"
+          "dialog": "port-delacroix-aussen.brett_haus1",
+          "hinein": "brettersammelnBegonnen und nicht brettHaus1Gesehen"
         },
         {
           "name": "brettHaus2",
           "karte": "portDelacroix.aussen",
           "art": "gegenstand",
-          "dialog": "port-delacroix-aussen.brett_haus2"
+          "dialog": "port-delacroix-aussen.brett_haus2",
+          "hinein": "brettersammelnBegonnen und nicht brettHaus2Gesehen"
         },
         {
           "name": "brettHaus3",
           "karte": "portDelacroix.aussen",
           "art": "gegenstand",
-          "dialog": "port-delacroix-aussen.brett_haus3"
+          "dialog": "port-delacroix-aussen.brett_haus3",
+          "hinein": "brettersammelnBegonnen und nicht brettHaus3Gesehen"
         },
         {
           "name": "brettHaus4",
           "karte": "portDelacroix.aussen",
           "art": "gegenstand",
-          "dialog": "port-delacroix-aussen.brett_haus4"
+          "dialog": "port-delacroix-aussen.brett_haus4",
+          "hinein": "brettersammelnBegonnen und nicht brettHaus4Gesehen"
         },
         {
           "name": "gebaeckstand",
@@ -5989,13 +5995,18 @@
           "name": "motel",
           "karte": "desertSprings.aussen",
           "art": "gegenstand",
-          "dialog": "desert-springs-aussen.motel"
+          "dialog": "desert-springs-aussen.motel",
+          "hinein": "nadelDesertSprings > 0 und nicht abendMotelGesehen"
         },
         {
           "name": "bahnhof",
           "karte": "desertSprings.aussen",
           "art": "dialog",
-          "dialog": "desert-springs-aussen.bahnhof"
+          "dialog": "desert-springs-aussen.bahnhof",
+          "vorbei": {
+            "radius": 3,
+            "wenn": "abendMotelGesehen und nicht brueckeCanyonGesehen"
+          }
         },
         {
           "name": "highway",
@@ -9410,7 +9421,8 @@
           "name": "treppe",
           "karte": "capitalArena.aussen",
           "art": "gegenstand",
-          "dialog": "capital-arena-aussen.treppe"
+          "dialog": "capital-arena-aussen.treppe",
+          "hinein": "finaleBesprochen und nicht abschiedGesehen"
         },
         {
           "name": "ubahn",

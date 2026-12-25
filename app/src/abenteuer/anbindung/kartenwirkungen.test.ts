@@ -79,7 +79,7 @@ describe("Was droht? (Befund des Autors 9.12.2026: immer den Zug zeigen und eino
     const anzeige = drohungsanzeige(NULLZUG, "e8d7");
     expect(anzeige.markierungen).toEqual([{ typ: "pfeil", farbe: "blau", von: "e8", nach: "d7" }]);
     expect(anzeige.text).toContain("Kd7");
-    expect(anzeige.text).toContain("keine echte Drohung");
+    expect(anzeige.text).toContain("gewinnt nicht sofort etwas");
   });
 
   it("ohne Zug der Engine: kein Pfeil, ehrlicher Satz", () => {

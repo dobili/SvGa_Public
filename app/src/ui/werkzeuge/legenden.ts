@@ -183,8 +183,7 @@ export const LEGENDEN: Readonly<Record<string, readonly Legendeneintrag[]>> = {
   ],
   "k9-erkennungsbilder": [
     e("feld", "gold", "wenigertext.werkzeug.wort.dafuer"),
-    // Nicht „gefährdet“ (Kartenprobe 25.12.2026): Bei Lucena ist es der eigene König, der feststeckt.
-    e("feld", "rot", "wenigertext.werkzeug.wort.hindernis"),
+    e("feld", "rot", "wenigertext.werkzeug.wort.gefahr"),
     e("feld", "grau", "wenigertext.werkzeug.wort.orientierung"),
   ],
   "k11-phase": [e("pfeil", "gold", "wenigertext.werkzeug.wort.koenigsweg")],

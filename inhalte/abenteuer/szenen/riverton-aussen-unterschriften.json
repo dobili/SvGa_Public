@@ -1981,12 +1981,11 @@
       "name": "hauptstrasseBusse",
       "art": "bus",
       "route": [
-        [-4, 25],
-        [75, 25]
+        [75, 23],
+        [-4, 23]
       ],
       "enden": ["rand", "rand"],
       "dichte": "stadt",
-      "gegen": 2,
       "bilder": ["bus_5"],
       "takt": [90, 180]
     }

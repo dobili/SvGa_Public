@@ -20090,8 +20090,8 @@
      "id": 324,
      "name": "hauptstrasseBusse",
      "type": "verkehr",
-     "x": -64,
-     "y": 400,
+     "x": 1200,
+     "y": 368,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -20100,7 +20100,7 @@
       {
        "name": "route",
        "type": "string",
-       "value": "-4,25;75,25"
+       "value": "75,23;-4,23"
       },
       {
        "name": "art",
@@ -20121,11 +20121,6 @@
        "name": "takt",
        "type": "string",
        "value": "90,180"
-      },
-      {
-       "name": "gegen",
-       "type": "string",
-       "value": "2"
       }
      ]
     }

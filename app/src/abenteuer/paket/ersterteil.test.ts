@@ -6,8 +6,14 @@
  */
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { laedtSpaeter, mitStaffel, ortDerDatei } from "../../../skripte/abenteuerpaket-staffel.mjs";
-import type { Paketverzeichnis } from "../schnittstelle/paket";
+import {
+  ersteSprecher,
+  herausfordererDialoge,
+  laedtSpaeter,
+  mitStaffel,
+  ortDerDatei,
+} from "../../../skripte/abenteuerpaket-staffel.mjs";
+import { VERZEICHNIS_DATEI, type Paketverzeichnis } from "../schnittstelle/paket";
 
 const ORTE = ["mapleFalls", "wegMapleCedar", "cedarCreek", "riverton", "wegRivertonIronwood"];
 
@@ -32,6 +38,16 @@ describe("Staffel des Pakets", () => {
     expect(spaeter("portraets/blatt/buck.webp")).toBe(true);
     // Unbekanntes bleibt vorn.
     expect(spaeter("daten/neu.json")).toBe(false);
+  });
+
+  it("nimmt die Porträts der Herausforderer an den ersten Orten mit (N60)", () => {
+    const orte = [
+      { kennung: "mapleFalls", figuren: [{ dialog: "herausforderer-1.bot_tom" }] },
+      { kennung: "riverton", figuren: [{ dialog: "herausforderer-1.bot_ben" }] },
+    ];
+    const ink = "VAR held = 1\n=== bot_tom\n-> bot_tom_rat\n=== bot_tom_rat\nHallo #sprecher:tom\n";
+    const texte = new Map([["herausforderer-1", `${ink}=== bot_ben\nHi #sprecher:ben\n`]]);
+    expect([...ersteSprecher(herausfordererDialoge(orte, texte))]).toEqual(["tom"]);
   });
 
   it("lässt Ton und Hintergrundbilder, wie sie sind", () => {
@@ -65,6 +81,8 @@ const BASIS = "http://localhost/abenteuer/";
 
 describe("Paket laden: erster Teil", () => {
   const abrufe: string[] = [];
+  /** Was der Server liefert; die Tests stellen ihn um (Netz weg, neue Veröffentlichung). */
+  let server: { verzeichnis: Paketverzeichnis; inhalt: string; netz: boolean };
   const speicher = new Map<string, Map<string, string>>();
   const lies = (t: Map<string, string> | undefined, a: string) =>
     Promise.resolve(t?.has(a) ? new Response(t.get(a)) : undefined);
@@ -90,13 +108,17 @@ describe("Paket laden: erster Teil", () => {
     vi.resetModules();
     abrufe.length = 0;
     speicher.clear();
+    server = { verzeichnis: VERZEICHNIS, inhalt: INHALT, netz: true };
     vi.stubGlobal("window", { location: { href: "http://localhost/app/" }, caches });
     vi.stubGlobal("caches", caches);
     vi.stubGlobal("fetch", (adresse: string) => {
+      if (!server.netz) return Promise.reject(new TypeError("Failed to fetch"));
       const pfad = adresse.replace(BASIS, "").replace(/\?.*$/, "");
-      if (pfad === "paket.json") return Promise.resolve(new Response(JSON.stringify(VERZEICHNIS)));
+      if (pfad === VERZEICHNIS_DATEI) {
+        return Promise.resolve(new Response(JSON.stringify(server.verzeichnis)));
+      }
       abrufe.push(pfad);
-      return Promise.resolve(new Response(INHALT));
+      return Promise.resolve(new Response(server.inhalt));
     });
   });
   afterEach(() => vi.unstubAllGlobals());
@@ -127,10 +149,56 @@ describe("Paket laden: erster Teil", () => {
     expect(abrufe).toEqual(["karten/riverton.json"]);
   });
 
+  it("reißt das Netz ab, kommt ein Fehler statt eines halben Orts; mit Netz geht es weiter (N58)", async () => {
+    const { halteVor, ladePaket } = await import("./paketlader");
+    const { ladegrund } = await import("./ladegrund");
+    await ladePaket(() => undefined);
+    server.netz = false;
+    const versuch = halteVor(["karten/maple-falls.json", "karten/riverton.json"]);
+    expect(ladegrund(await versuch.catch((f: unknown) => f))).toBe("ohneNetz");
+    // Was da ist oder was das Paket nicht kennt, braucht kein Netz.
+    await halteVor(["karten/maple-falls.json", "grafik/karten/unbekannt.png"]);
+    server.netz = true;
+    await halteVor(["karten/riverton.json"]);
+    server.netz = false;
+    await halteVor(["karten/riverton.json"]);
+  });
+
+  it("alte App, neues Paket auf dem Server: nie eine neue Karte zum alten Rest", async () => {
+    const { halteVor, ladePaket, liesPaketdatei, paketzustand } = await import("./paketlader");
+    const { ladegrund } = await import("./ladegrund");
+    await ladePaket(() => undefined);
+    const neu = { ...VERZEICHNIS, version: "3", appVersion: "99.0.0" };
+    server = { verzeichnis: neu, inhalt: "neuer Inhalt", netz: true };
+    expect(await paketzustand()).toMatchObject({ art: "vorhanden", version: "2" });
+    await expect(ladePaket(() => undefined)).rejects.toThrow("appZuAlt");
+    for (const versuch of [
+      liesPaketdatei("karten/riverton.json"),
+      halteVor(["karten/riverton.json"]),
+    ]) {
+      expect(ladegrund(await versuch.catch((f: unknown) => f))).toBe("neueFassung");
+    }
+    // Das Nachladen im Hintergrund legt nichts Falsches ab, und Akt 1 geht weiter.
+    const { ladeAktton } = await import("./aktton");
+    expect(await ladeAktton(1)).toBe(false);
+    expect([...(speicher.get("abenteuer-2")?.values() ?? [])]).not.toContain("neuer Inhalt");
+    expect(await (await liesPaketdatei("karten/maple-falls.json")).text()).toBe(INHALT);
+    expect([...speicher.keys()]).toEqual(["abenteuer-2"]);
+  });
+
+  it("ein Bild, das nur gerade nicht lädt, gilt nicht für immer als fehlend (N60)", async () => {
+    const { bildMerkliste } = await import("./paketmerker");
+    const einmal = bildMerkliste<string>();
+    expect(await einmal("tom", () => Promise.reject(new TypeError("Failed to fetch")))).toBeNull();
+    expect(await einmal("tom", () => Promise.resolve("blob:tom"))).toBe("blob:tom");
+    expect(await einmal("ohne", () => Promise.resolve(null))).toBeNull();
+    expect(await einmal("ohne", () => Promise.resolve("blob:neu"))).toBeNull(); // fehlt im Paket: gemerkt
+  });
+
   it("eine neue Version lädt alle Orte, bevor die alte verschwindet", async () => {
     speicher.set(
       "abenteuer-1",
-      new Map([[`${BASIS}paket.json`, JSON.stringify({ ...VERZEICHNIS, version: "1" })]]),
+      new Map([[`${BASIS}${VERZEICHNIS_DATEI}`, JSON.stringify({ ...VERZEICHNIS, version: "1" })]]),
     );
     const { ladePaket } = await import("./paketlader");
     await ladePaket(() => undefined);

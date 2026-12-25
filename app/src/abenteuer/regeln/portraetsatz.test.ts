@@ -94,7 +94,7 @@ describe("Suche der Bilder", () => {
       beiPaketAenderung: () => () => undefined,
       liesPaketJson: () => Promise.resolve({ spalten: 3, zeilen: 2 }),
       paketdateiAlsAdresse: (p: string) => Promise.reject(new Error(p)),
-      paketdateiAlsAdresseOderNull: (p: string) => Promise.resolve(da.has(p) ? p : null),
+      paketdateiAlsAdresseWennDa: (p: string) => Promise.resolve(da.has(p) ? p : null),
     }));
   });
   afterEach(() => vi.doUnmock("../paket/paketlader"));

@@ -3,8 +3,14 @@
  * stehen schon da, während der erste Teil des Pakets lädt; ein Ort nach Akt 1 öffnet auch, bevor er im
  * Hintergrund geladen ist.
  */
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { starteImBrowser } from "./hilfen";
+import {
+  EINLEITUNG_GESEHEN,
+  GRUNDSTAND,
+  liesSpeicherImBrowser,
+  starteMitStand,
+} from "./abenteuer-affe";
 import { ohneMaiaImHintergrund, PAKET_FRIST_MS, startbildWeg } from "./abenteuer-paket";
 
 const FOTOS = process.env.EINSTIEG_FOTOS;
@@ -46,4 +52,70 @@ test("Willkommensfenster: das Schach-Abenteuer ist eine eigene Wahl", async ({ p
   await expect(
     page.getByTestId("abenteuer-startbild").or(page.getByTestId("abenteuer-start")).first(),
   ).toBeVisible({ timeout: 20_000 });
+});
+
+/** Riverton ist noch nicht geladen, das Netz reißt ab: Seine Bilder kommen nicht (N58). */
+const RIVERTON = /\/abenteuer\/(grafik\/karten|moebelboegen)\/riverton/;
+const STAND = {
+  ...GRUNDSTAND,
+  position: { karte: "mapleFalls.aussen", x: 47, y: 22, richtung: "oben" as const },
+  besuchteOrte: ["mapleFalls", "cedarCreek", "riverton"],
+  dialogvariablen: { ...EINLEITUNG_GESEHEN },
+};
+
+const karteImStand = async (page: Page) =>
+  ((await page.evaluate(liesSpeicherImBrowser)).abenteuer?.position as { karte: string }).karte;
+
+test("Netz reißt beim Nachladen ab: Der Held bleibt, wo er ist, mit Grund; danach geht es weiter", async ({
+  page,
+}) => {
+  await page.context().route(RIVERTON, (weg) => weg.abort());
+  await starteMitStand(page, STAND);
+  const reise = async () => {
+    await page.getByRole("button", { name: "Reisen" }).click();
+    await page.getByTestId("abenteuer-reisen").getByRole("button", { name: "Riverton" }).click();
+  };
+  await reise();
+  await expect(page.getByText(/gerade fehlt das Internet/)).toBeVisible();
+  if (FOTOS) await page.screenshot({ path: `${FOTOS}/ohne-netz.png` });
+  expect(await karteImStand(page)).toBe("mapleFalls.aussen");
+  await expect(page.locator(".abenteuer-welt canvas")).toBeVisible();
+  await page.context().unroute(RIVERTON);
+  await page.keyboard.press("Escape");
+  await reise();
+  await expect.poll(() => karteImStand(page), { timeout: 30_000 }).toBe("riverton.aussen");
+  await expect(page.locator(".abenteuer-welt canvas")).toBeVisible();
+});
+
+test("Spielstand in Riverton ohne geladene Bilder: Grund und neuer Versuch statt leerer Karte", async ({
+  page,
+}) => {
+  await page.context().route(RIVERTON, (weg) => weg.abort());
+  await starteMitStand(page, STAND);
+  await page.evaluate(async () => {
+    // Nur der Spielstand zieht um; das Paket bleibt halb geladen.
+    const db = await new Promise<IDBDatabase>((ja, nein) => {
+      const anfrage = indexedDB.open("schach-von-grund-auf");
+      anfrage.onsuccess = () => ja(anfrage.result);
+      anfrage.onerror = () => nein(new Error("Speicher"));
+    });
+    const bereich = db.transaction("nutzerdaten", "readwrite").objectStore("nutzerdaten");
+    await new Promise<void>((ja) => {
+      const lesen = bereich.get("aktuell");
+      lesen.onsuccess = () => {
+        const alt = lesen.result as { abenteuer: { position: object } };
+        alt.abenteuer.position = { karte: "riverton.aussen", x: 30, y: 20, richtung: "unten" };
+        bereich.put(alt, "aktuell").onsuccess = () => ja();
+      };
+    });
+    db.close();
+  });
+  await page.reload();
+  const fehler = page.getByTestId("abenteuer-weltfehler");
+  await expect(fehler).toContainText("gerade fehlt das Internet", { timeout: 40_000 });
+  if (FOTOS) await page.screenshot({ path: `${FOTOS}/stand-ohne-netz.png` });
+  await page.context().unroute(RIVERTON);
+  await fehler.getByRole("button", { name: "Noch einmal versuchen" }).click();
+  await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 30_000 });
+  await expect(fehler).toHaveCount(0);
 });

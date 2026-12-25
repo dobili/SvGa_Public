@@ -6,7 +6,8 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ladeDatei, uebernimmAusAlterFassung } from "./dateiladen";
-import { paketdateiAlsAdresse, paketpfad } from "./paketlader";
+import { paketpfad } from "./paketadresse";
+import { paketdateiAlsAdresse } from "./paketlader";
 
 describe("Abenteuerpaket: Pfad im Paket", () => {
   it("setzt PNG der Quellen auf WebP um, anderes bleibt", () => {

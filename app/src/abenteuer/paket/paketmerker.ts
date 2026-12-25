@@ -32,6 +32,30 @@ export function paketmerkliste<T>(): Map<string, T> {
 }
 
 /**
+ * Eine Merkliste für Bilder: Jedes lädt einmal, „fehlt im Paket“ (null) bleibt gemerkt. Scheitert das
+ * Laden (Netz weg), ist das Ergebnis null, aber nicht gemerkt; der nächste Aufruf versucht es neu.
+ * Warum: Porträts, die erst nach dem Start laden, blieben nach einem Aussetzer bis zum Neuladen das
+ * Ersatzbild (N60, 25.12.2026).
+ * Beispiel: `einmal("blatt:tom", () => ladeBlatt("tom"))` ohne Netz → null, mit Netz → das Blatt.
+ */
+export function bildMerkliste<T>(): (
+  schluessel: string,
+  lade: () => Promise<T | null>,
+) => Promise<T | null> {
+  const liste = paketmerkliste<Promise<T | null>>();
+  return (schluessel, lade) => {
+    const gemerkt = liste.get(schluessel);
+    if (gemerkt) return gemerkt;
+    const bild: Promise<T | null> = lade().catch(() => {
+      if (liste.get(schluessel) === bild) liste.delete(schluessel);
+      return null;
+    });
+    liste.set(schluessel, bild);
+    return bild;
+  };
+}
+
+/**
  * Der Stand des Pakets als Zahl: Sie wächst mit jeder Änderung. In die Abhängigkeiten eines
  * Ladeeffekts gesetzt, sucht eine offene Ansicht ihr Bild nach der Änderung neu.
  */

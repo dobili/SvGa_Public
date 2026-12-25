@@ -26,6 +26,7 @@ import { variablenAusBesitz, variablenNachDialog } from "../regeln/dialogvariabl
 import { mitLernort, neuGelernt, type Lernort } from "../regeln/variantenbuch";
 import { wartendeKnoten } from "../regeln/vorstellungen";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { ortsfehler } from "../texte/ortsfehler";
 import { tSpiel } from "../texte/texte";
 import { dialogwirkungen, type Nachdialogmerker } from "./dialogwirkungen";
 import { szeneAus, type Oberweltkern } from "./kern";
@@ -252,10 +253,10 @@ export function useDialogende(k: Oberweltkern, partie: Partien, runden: Runden):
         k.dialogOffen(true);
         setzeDialog({ json, datei, knoten });
       })
-      .catch(() => {
+      .catch((fehler: unknown) => {
         const stand = k.standRef.current;
         if (stand?.rueckmeldungOffen) k.schreibe(ohneOffenesGespraech(stand));
-        k.setzeMeldung(tSpiel("oberwelt.dialogFehlt", { datei }));
+        k.setzeMeldung(ortsfehler(fehler, tSpiel("oberwelt.dialogFehlt", { datei })));
       });
   };
   /** Stand mit den Variablen aus Ink (Hülle gewinnt, regeln/dialogvariablen.ts); null ohne Stand. */

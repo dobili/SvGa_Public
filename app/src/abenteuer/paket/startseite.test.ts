@@ -4,7 +4,7 @@
  * kaputtes Bild (Owen Fisk, Ivy; eiliger Spieler, 20.11.2026).
  */
 import { describe, expect, it } from "vitest";
-import { alsStartseite } from "./paketlader";
+import { alsStartseite } from "./serverdatei";
 
 const antwort = (art: string) => new Response("x", { headers: { "content-type": art } });
 

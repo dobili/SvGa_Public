@@ -360,22 +360,41 @@ def _mattzuege(brett, zuege: int) -> list:
     return gefunden
 
 
+def _zusatzaufgaben() -> dict[str, dict]:
+    """Die Zusatzaufgaben der App („lichess:…“) in der Form des Taktiktrainers: Stellung nach dem Zug
+    des Gegners, Lösung in SAN (wie training/zusatzaufgaben.ts, alsZusatzaufgabe)."""
+    import chess
+
+    datei = HAUPTORDNER / "app" / "public" / "daten" / "zusatzaufgaben.json"
+    aus: dict[str, dict] = {}
+    for eintrag in json.loads(datei.read_text(encoding="utf-8"))["aufgaben"]:
+        vorzug, *rest = eintrag["zuege"].split()
+        brett = chess.Board(eintrag["fen"])
+        brett.push_uci(vorzug)
+        aufgabe = {"fen": brett.fen(), "ziel": eintrag["ziel"], "loesung": []}
+        for uci in rest:
+            zug = chess.Move.from_uci(uci)
+            aufgabe["loesung"].append(brett.san(zug))
+            brett.push(zug)
+        aus[f"lichess:{eintrag['id']}"] = aufgabe
+    return aus
+
+
 def test_feste_aufgaben_der_runden_sind_eindeutig():
-    """Feste Aufgaben (runden.json `aufgaben`) gibt es im Taktiktrainer, und ein Matt hat genau
-    eine Lösung, auch in jedem Zwischenschritt (Ambroses Probe, Selbsteinschätzung 8.12.2026):
-    sonst wiese das Brett einen gleich guten Zug als falsch zurück."""
+    """Feste Aufgaben (runden.json `aufgaben`) gibt es im Taktiktrainer oder in den Zusatzaufgaben, und
+    ein Matt hat genau eine Lösung, auch in jedem Zwischenschritt (Ambroses Probe, 8.12.2026): sonst wiese das Brett einen gleich guten Zug als falsch zurück."""
     import chess
 
     taktik = json.loads(
         (HAUPTORDNER / "inhalte" / "de" / "trainer" / "taktik.json").read_text(encoding="utf-8")
     )
-    aufgaben = {a["id"]: a for a in taktik["aufgaben"]}
+    aufgaben = {a["id"]: a for a in taktik["aufgaben"]} | _zusatzaufgaben()
     fehler: list[str] = []
     for runde in _lade("runden.json")["runden"]:
         for kennung in runde.get("aufgaben", []):
             aufgabe = aufgaben.get(kennung)
             if aufgabe is None:
-                fehler.append(f"{runde['kennung']}: Aufgabe {kennung} fehlt im Taktiktrainer")
+                fehler.append(f"{runde['kennung']}: Aufgabe {kennung} fehlt in den Trainerdaten")
                 continue
             if aufgabe["ziel"] != "matt":
                 continue

@@ -293,13 +293,13 @@ Unter dem alten Schild klebt ein neuer Zettel: „Bitte klopfen. Wirklich.“ #s
 ~ bitteKlopfenBegonnen = true
 Du klopfst. Drinnen scharrt ein Stuhl, dann ist es still. #sprecher:erzaehler
 Hinter der Scheibe taucht ein Gesicht auf: Eli aus dem Park von Riverton, der Junge, der immer allein am leuchtenden Tisch saß. #sprecher:erzaehler
-Er macht nicht auf. Er nimmt ein Stück Kreide und schreibt von innen an die Scheibe, Buchstabe für Buchstabe, damit du es lesen kannst: „Hallo.“ #sprecher:erzaehler
+Er macht nicht auf. Er nimmt ein Stück Kreide und schreibt von innen an die Scheibe, Buchstabe für Buchstabe, damit du es lesen kannst: „Hallo.“ #sprecher:erzaehler #szenenbild:waerterhausFenster
 Darunter steht etwas Älteres, halb verwischt: eine ganze Stellung in Kreide, Feld für Feld. #sprecher:erzaehler #brett:haengendebauern
 Eli schreibt weiter: „Opa. Brückenwärter. 30 Jahre. Mit den Schiffern.“ #sprecher:erzaehler
 Nach und nach verstehst du es. Jeder Kahn, der unter der Brücke durchfuhr, brachte einen Zug mit. Der Schiffer rief ihn hinauf, der Brückenwärter schrieb ihn ans Fenster und seinen eigenen darunter. #sprecher:erzaehler
 Ein Zug je Durchfahrt, dreißig Jahre lang. Jetzt fahren kaum noch Kähne, und die Partie steht. #sprecher:erzaehler
 Schwarz hat zwei Bauern nebeneinander in der Mitte, c5 und d5, ohne Nachbarn: hängende Bauern. Stark, solange sie stehen. Schwach, sobald einer ziehen muss. #sprecher:erzaehler #brett:haengendebauern
-Eli zeigt auf dich, dann auf die weißen Figuren. Dann schreibt er: „Du bist der Kahn?“ #sprecher:erzaehler
+Eli zeigt auf dich, dann auf die weißen Figuren. Dann schreibt er: „Du bist der Kahn?“ #sprecher:erzaehler #szenenbild:aus
 -> waerterhaus_fenster_wahl
 
 === waerterhaus_fenster ===

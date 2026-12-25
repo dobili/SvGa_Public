@@ -126,13 +126,13 @@ Du liest laut, bei einer Glühbirne, für jemanden, der sehr lange gewartet hat.
 „Wir spielen die letzten Züge an einem Brett, von Angesicht zu Angesicht. Ich lasse ein Zimmer richten.“ #sprecher:erzaehler
 „Ich warte.“ #sprecher:erzaehler
 „J. Hale“ #sprecher:erzaehler #pause:5
-Ambrose hat die Hand vor den Mund gelegt. Seine Schultern beben, und du hörst nichts, das ist schlimmer. #sprecher:erzaehler #bild:aus #pause:3 #geist:ambrose
+Ambrose hat die Hand vor den Mund gelegt. Seine Schultern beben, und du hörst nichts, das ist schlimmer. #sprecher:erzaehler #bild:aus #pause:3 #geist:ambrose #szenenbild:okoroBrief
 Er hat gewartet. #sprecher:ambrose #stimmung:riss #musik:ambrose.hale
 Er hat wirklich gewartet. Er hat ein Zimmer richten lassen. #sprecher:ambrose #stimmung:ueberrascht
 Mut. Er schreibt, es war Mut. #sprecher:ambrose #stimmung:ueberrascht
 Der Mann, der es „bemerkenswert unnötig“ genannt hat. #sprecher:ambrose #stimmung:ueberrascht
 * [„Er hat sich geschämt.“]
-- Sieben Jahre lang. Und ich habe ihn sieben Jahre lang gehasst, für ein einziges Wort. #sprecher:ambrose #stimmung:bitter
+- Sieben Jahre lang. Und ich habe ihn sieben Jahre lang gehasst, für ein einziges Wort. #sprecher:ambrose #stimmung:bitter #szenenbild:aus #geist:ambrose
 Wir waren zwei Dickköpfe, {held}. Zwei Dickköpfe, und zwischen uns ein Land und {umschlagGeoeffnet:ein Postmeister mit Fieber|ein Brief, der nie abging}. #sprecher:ambrose #stimmung:lachtOhneSpott
 Er hat auf mich gewartet und ich auf ihn. Und jeder hat gedacht, der andere schweigt. #sprecher:ambrose #stimmung:nachdenklich
 * [„Wie Big Joe und Mama.“]

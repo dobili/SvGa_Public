@@ -126,13 +126,13 @@ You read aloud, by a single light bulb, for someone who has waited a very long t
 “We shall play the last moves at one board, face to face. I am having a room prepared.” #sprecher:erzaehler
 “I am waiting.” #sprecher:erzaehler
 “J. Hale” #sprecher:erzaehler #pause:5
-Ambrose has put his hand over his mouth. His shoulders shake, and you hear nothing, which is worse. #sprecher:erzaehler #bild:aus #pause:3 #geist:ambrose
+Ambrose has put his hand over his mouth. His shoulders shake, and you hear nothing, which is worse. #sprecher:erzaehler #bild:aus #pause:3 #geist:ambrose #szenenbild:okoroBrief
 He waited. #sprecher:ambrose #stimmung:riss #musik:ambrose.hale
 He really waited. He had a room prepared. #sprecher:ambrose #stimmung:ueberrascht
 Courage. He writes that it was courage. #sprecher:ambrose #stimmung:ueberrascht
 The man who called it “remarkably unnecessary.” #sprecher:ambrose #stimmung:ueberrascht
 * [“He was ashamed.”]
-- For seven years. And I hated him for seven years, for a single word. #sprecher:ambrose #stimmung:bitter
+- For seven years. And I hated him for seven years, for a single word. #sprecher:ambrose #stimmung:bitter #szenenbild:aus #geist:ambrose
 We were two stubborn mules, {held}. Two stubborn mules, and between us a whole country and {umschlagGeoeffnet:a postmaster with a fever|a letter that was never sent}. #sprecher:ambrose #stimmung:lachtOhneSpott
 He waited for me and I for him. And each of us thought the other was keeping silent. #sprecher:ambrose #stimmung:nachdenklich
 * [“Like Big Joe and Mom.”]

@@ -139,7 +139,7 @@ Vielleicht findest du, was hineingehört. #sprecher:teague #stimmung:nachdenklic
 {not ambroseDa() and not abschiedGesehen: -> vitrine_still}
 In der Vitrine liegt eine vergilbte Zeitung, aufgeschlagen bei einem kleinen gedruckten Schachbrett. #sprecher:erzaehler
 {not ambroseDa(): -> allein}
-Die habe ich gelesen. In der Nacht nach dem Match – vier zu drei. #sprecher:ambrose #stimmung:alt
+Die habe ich gelesen. In der Nacht nach dem Match – vier zu drei. #sprecher:ambrose #stimmung:alt #szenenbild:vitrineBird
 Ich wollte nie wieder eine Figur anrühren. Auf dem Tisch lag diese Zeitung, sechs Wochen alt, aus London. #sprecher:ambrose #stimmung:bitter
 Der junge Morphy gegen einen Mann namens Bird. Ich habe sie nachgespielt. #sprecher:ambrose #stimmung:nachdenklich
 Zwanzigmal. Bis es hell wurde. #sprecher:ambrose #stimmung:nachdenklich

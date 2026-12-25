@@ -295,7 +295,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "ironwood-museum:Ein Turm, zum Schlagen", "ironwood-umkleide:Du hältst die Laterne in das",
         "maple-falls-dachboden:Die Figuren stehen mitten in",
         "port-delacroix-turnhalle:Sechs Züge später steht dein",
-        "port-delacroix-werkstatt:Auf der Werkbank steht dein",
+        "port-delacroix-werkstatt:Auf dem Arbeitstisch steht dein",
         "riverton-pavillon:Er steckt dir die Nadel an,", "silicon-bay-akademie:Eine andere Partie. Ein Opfer",
         "silicon-bay-aussen:Seine Uhr lief. Er hat",
         "summit-city-aussen:Auf dem Gipfelfelsen steht", "summit-city-huette:Ein Turm, der hängt und hängt",
@@ -367,9 +367,6 @@ STELLEN: dict[str, tuple[str, ...]] = {
     "wort": (
         "ironwood-kantine:Kranführer, dreißig Jahre,", "ironwood-kantine:Eine junge Frau mit Bauhelm",
         "riverton-aussen:Juno fragt nach dem Weg zu", "silicon-bay-aussen:Er zieht unter der Theke eine",
-    ),
-    "letzte zeile": (
-        "port-delacroix-werkstatt:{not flashbackWerkstattBestanden: Das Gold",
     ),
     "auftritt": (
         "maple-falls-clubraum:Ein schwarzer Wagen hält vor",

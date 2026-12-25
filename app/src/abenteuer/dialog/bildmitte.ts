@@ -10,6 +10,7 @@
  */
 const BILDMITTE: Readonly<Record<string, number>> = {
   "autofahrt-ironwood": 72,
+  "bretter-turnhalle": 62,
   "bruecke-angeln-steg": 39,
   "bruecke-bach-steine": 38,
   "bruecke-canyon-klettern": 12,
@@ -60,11 +61,15 @@ const BILDMITTE: Readonly<Record<string, number>> = {
   "busfahrt-zedern": 75,
   "diner-weg": 65,
   "epilog-keller-lehrerin": 85,
+  "erinnerung-werkstatt-klatscht": 90,
   "hotelzimmer-nacht-ambrose": 72,
   "hutte-victor-partie": 58,
   "lebendschach-matt": 62,
   nachtzug: 58,
+  "oma-ruth-heft": 72,
   "saloon-fernpartie": 62,
+  "vitrine-bird": 37,
+  "waerterhaus-fenster": 54,
   "wuestenhighway-diner": 97,
   wuestenzug: 62,
   "zimmer-oben-mond-ambrose": 97,

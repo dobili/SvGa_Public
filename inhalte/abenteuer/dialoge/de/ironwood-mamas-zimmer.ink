@@ -89,11 +89,11 @@ Darunter drei Sätze: „Was ich gelernt habe.“ #sprecher:erzaehler
 „Wenn ich angreife, sehe ich nichts anderes. Aufpassen!!“ #sprecher:erzaehler
 „Geduld ist kein Warten. Geduld ist Hinsehen.“ #sprecher:erzaehler
 Die Schrift wird erwachsener. Die letzte beschriebene Seite: „Finale. 12. Mai 2001.“ Darunter die Überschrift. #sprecher:erzaehler
-Und darunter nichts. Danach nur leere Seiten. #sprecher:erzaehler #musik:aus
+Und darunter nichts. Danach nur leere Seiten. #sprecher:erzaehler #musik:aus #szenenbild:omaRuthHeft
 Mehr als die Hälfte des Hefts. #sprecher:erzaehler #pause:2
 Sie hat es mir dagelassen. Ich glaube, sie wollte, dass jemand weiterschreibt. #sprecher:omaRuth #stimmung:nachdenklich
 // Plausibilität Akt 2 (11.12.2026): Das Heft wurde nie übergeben, das Tagebuch führt es danach.
-Sie legt es dir in die Hände. #sprecher:erzaehler
+Sie legt es dir in die Hände. #sprecher:erzaehler #szenenbild:aus
 Nimm es mit. Vielleicht schreibst du weiter. Oder sie. #sprecher:omaRuth #stimmung:laechelt
 Draußen leuchtet der Himmel über dem Werk orange auf. Das Fauchen kommt einen Atemzug später. #sprecher:erzaehler #licht:ironwood #klang:hochofen
 {not ambroseDa(): -> heimfahrt}

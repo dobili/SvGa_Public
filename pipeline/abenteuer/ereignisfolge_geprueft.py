@@ -76,7 +76,7 @@ GEPRUEFT: dict[str, str] = {
         _AUFTRITT
     ),
     "unter_den_fuessen_figur:slickCrossroadsGetroffen:crossroads-aussen.slick@crossroads.aussen": (_AUFTRITT),
-    "unter_den_fuessen:briefGelesen:desert-springs-antiquariat.okoro_brief@desertSprings.antiquariat": (
+    "vor_dem_sprung:briefGelesen:desert-springs-antiquariat.okoro_brief@desertSprings.antiquariat": (
         "Die Leihgabe-Fassung braucht zusätzlich abschiedGesehen (Ende Akt 4); der Brief gehört zur "
         "Siegel-Quest in Akt 3, hier schaltet nichts."
     ),

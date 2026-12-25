@@ -357,7 +357,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-pavillon:Der Regen trommelt noch immer", "riverton-pavillon:Vom Fluss weht ein kühler",
     ),
     "erzaehlt": (
-        "maple-falls-aussen:Am Samstag früh klingelt eine", "maple-falls-wohnzimmer:Ein paar Tage nach",
+        "maple-falls-aussen:Am Samstag früh klingelt eine",
         "maple-falls-clubraum:Dein Handy summt. Mama: „Coach",
         "desert-springs-garage:{not abendMotelGesehen: Draußen ist es",
         "cedar-creek-aussen:Es ist Oktober geworden. Heute",

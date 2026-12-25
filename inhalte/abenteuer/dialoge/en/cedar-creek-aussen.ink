@@ -372,7 +372,8 @@ In the club room the rain drummed on the window, week after week. Coach Delgado 
 Nobody calls you “the kid from the Whitlock house” anymore. Every morning Juno waves to you from the gate, and every morning she talks about Riverton. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 It's October now. There's no school today, and Juno is standing next to you at the bus stop with her backpack on. #sprecher:erzaehler #uhr:morgen #licht:tag
 The forest trail to Riverton starts at the dock in Cedar Creek. #sprecher:juno #stimmung:nachdenklich
-I want to see it before they've changed everything. Are you coming? #sprecher:juno #stimmung:nachdenklich
+I want to see it before they've changed everything. #sprecher:juno #stimmung:nachdenklich
+Are you coming? #sprecher:juno #stimmung:nachdenklich
 * [“I've got the board with me.”]
 * [“What do you think is going on there?”]
     No idea. That's why. #sprecher:juno #stimmung:nachdenklich

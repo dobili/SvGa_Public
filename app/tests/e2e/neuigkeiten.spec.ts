@@ -15,6 +15,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import stand048 from "./stand-048.json" with { type: "json" };
 import { oeffneAussehen, oeffneEinstellungsseite, starteImBrowser } from "./hilfen";
+import { oeffnePartieEinstellen, schliessePartieEinstellen } from "./spielenhilfen";
 import { GRUNDSTAND, schreibeStandImBrowser } from "./abenteuer-affe";
 
 /** Wie TESTSCHALTER_NEUIGKEITEN in app/neuigkeiten.ts (die Tests binden die App nicht ein). */
@@ -76,6 +77,19 @@ for (const sprung of ["#abb-6.20", "#trainer-koordinaten"])
     await page.locator("nav.leiste").getByRole("button", { name: "Training" }).click();
     await expect(fenster).toBeVisible();
   });
+
+test("Nicht hinter „Partie einstellen“, sondern erst danach (N84)", async ({ page }) => {
+  // Über einer Abbildung wartet das Fenster noch.
+  await starteBenutzt(page, "/app/?fassung=buch#abb-6.20");
+  // Schneller als das Fenster: „Spielen“ und gleich „Einstellen“.
+  await page.locator("nav.leiste").getByRole("button", { name: "Spielen" }).click();
+  await oeffnePartieEinstellen(page);
+  const fenster = page.getByTestId("neuigkeiten-fenster");
+  await page.waitForTimeout(RUHE_MS);
+  await expect(fenster).toHaveCount(0);
+  await schliessePartieEinstellen(page);
+  await expect(fenster).toBeVisible();
+});
 
 test("Volle Fassung: Wer zuerst ins Spiel geht, liest dort beide Teile", async ({ page }) => {
   await starteImBrowser(page, { weitermachen: true });

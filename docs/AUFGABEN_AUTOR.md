@@ -104,12 +104,10 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       schlank und lang und passen in die Spur. In Cedar Creek hält der gelbe Schulbus gerade an der
       Haltestelle, in Ghost Town zwei Felder früher als bisher. Am Diner kommst du an wartenden
       Autos vorbei. In Desert Springs steigt Mama am Bahnsteig aus. Passt das im Spiel?
-- [ ] N3514. **E-Book-Kauf über Payhip, nur auf der Beta (19.12.2026, Schach-App, dein Auftrag):**
-      Auf der Beta-Startseite ist in der Karte „Das Buch erhältst du“ unter Thalia und Amazon der
-      dritte Knopf „als E-Book direkt beim Autor“ (seit 0.4.6, statt eigener Karte). Das Info-Symbol
-      daneben öffnet ein Fenster mit Text, Preis („Preis folgt“), Payhip-Hinweis und Link. In der
-      Datenschutzseite (deutsch und englisch) steht ein Absatz „E-Book-Kauf über Payhip“. Auf main
-      erscheint beides nicht. Passen Karte und Absatz?
+- [ ] N3514. **E-Book-Knopf, nur auf der Beta (19.12.2026, Schach-App):** Tippe auf der
+      Beta-Startseite in der Karte „Das Buch erhältst du“ auf das Info-Symbol neben „als E-Book
+      direkt beim Autor“ und lies den Absatz „E-Book-Kauf über Payhip“ in der Datenschutzseite
+      (deutsch und englisch). Passen Karte und Absatz?
 - [ ] N3515. **E-Book mit persönlichem Vermerk, nur auf der Beta (19.12.2026, Schach-App, dein
       Wunsch):** Öffne auf der Beta die Seite /ebook/ und lege mit deiner eigenen E-Mail einen
       Probekauf an. Lade das Buch herunter und öffne es in einer Lese-App: Unter dem Probetext steht
@@ -549,7 +547,7 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       **Play Store, deine Schritte, wenn du so weit bist:** (1) Play-Console-Konto anlegen (25
       US-Dollar, Ausweisprüfung; bei einem privaten Konto braucht jede App vor dem Start einen
       eigenen geschlossenen Test mit mindestens 12 Testern über 14 Tage). (2) Zwei Apps anlegen:
-      „Schach von Grund auf“ und „Chessfare“, Deutsch, kostenlos. (3) Upload-Schlüssel auf deinem
+      „Schach von Grund auf“ und „Chessfare“, Deutsch. (3) Upload-Schlüssel auf deinem
       Rechner erzeugen (Java 17):
       `keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000`;
       Datei und Passwort an zwei getrennten sicheren Orten aufbewahren, nie ins Repository, nie in
@@ -561,8 +559,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Claude ergänzt einen Satz zur Android-App. (7) Datensicherheit: keine Weitergabe; erhoben
       wird nur, was „Fehler melden“ freiwillig sendet. Kein Konto, keine Werbung, kein Standort.
       (8) Store-Eintrag: Kurzbeschreibung, Beschreibung, Symbol 512 × 512, Grafik 1024 × 500,
-      zwei Bildschirmfotos vom Handy, Kategorie Lernen. (9) Inhaltseinstufung: voraussichtlich
-      USK 0 / PEGI 3. (10) Zielgruppe: Empfehlung zuerst ab 13 Jahren.
+      zwei Bildschirmfotos vom Handy, Kategorie Lernen. (9) Inhaltseinstufung ausfüllen. (10) Zielgruppe
+      eintragen.
       **Rückfrage:** Passen die Paketnamen com.schachvongrundauf.app (Buch-App) und
       com.schachvongrundauf.chessfare (Spiel-App)? Empfehlung: so lassen; nach der ersten
       Veröffentlichung sind sie nicht mehr änderbar.
@@ -1138,18 +1136,15 @@ Seiten werden nur verlinkt; die Tablebase passt offline nicht in die App (bis f�
 Test- und Entscheidungspunkte aus der Schlussrunde. Sie gehören inhaltlich zu Teil 1 (N34xx) und
 Teil 2 (Q-CF3, Q-REL1) und stehen hier am Dateiende, damit sich parallele Zweige nicht stören.
 
-- [ ] Q-EB1. **E-Book über Payhip für main (19.12.2026):** Bevor Karte und Datenschutzabsatz auch
-      auf main kommen, braucht es: das Einverständnis deines Verlags, den Payhip-Produktlink und
-      den E-Book-Preis (Buchpreisbindung: derselbe Preis wie bei allen anderen E-Book-Händlern).
-      Für den Verkauf mit Vermerk dazu: im Cloudflare-Dashboard unter R2 einen privaten Speicher
-      „svga-ebook“ anlegen und das EPUB als „schach-von-grund-auf.epub“ hochladen (danach trage ich
-      die Verbindung ein); im EPUB auf der Impressumsseite den Kommentar <!-- lizenzvermerk -->
-      setzen; in Payhip als Datei nur eine kurze Abholanleitung hochladen, unter Settings ›
-      Developer die Webhook-Adresse https://schach-von-grund-auf.com/api/ebook/payhip eintragen und
-      den API-Schlüssel von dort im Cloudflare-Dashboard beim Worker als Secret PAYHIP_SCHLUESSEL
-      speichern (nie im Chat). Ein Testkauf mit echtem Geld klärt, wie Payhip die Bestellnummer
-      nennt.
-      **Antwort:** etwa „Q-EB1: Verlag ok, Link …, Preis … €, auf main“.
+- [ ] Q-EB1. **E-Book für main (19.12.2026):** Bitte liefere den Produktlink und deine Freigabe.
+      Technisch dazu: im Cloudflare-Dashboard unter R2 einen privaten Speicher „svga-ebook“
+      anlegen und das EPUB als „schach-von-grund-auf.epub“ hochladen; im EPUB auf der
+      Impressumsseite den Kommentar <!-- lizenzvermerk --> setzen; in Payhip als Datei nur eine
+      kurze Abholanleitung hochladen und unter Settings › Developer die Webhook-Adresse
+      https://schach-von-grund-auf.com/api/ebook/payhip eintragen; den API-Schlüssel von dort im
+      Cloudflare-Dashboard beim Worker als Secret PAYHIP_SCHLUESSEL speichern (nie im Chat);
+      danach ein Testkauf.
+      **Antwort:** etwa „Q-EB1: Link …, frei für main“.
 - [ ] Q-REL1. **Version 0.4.4 ist auf main (19.12.2026), live mit echter Grafik:** Das Spiel ist
       dort mit dem Reiter „Abenteuer“ sichtbar. Bitte am Handy: installierte App öffnen, „Neue
       Version“ antippen, Nummer 0.4.4 (Einstellungen › Über die App), Daten und Lernstand noch da;

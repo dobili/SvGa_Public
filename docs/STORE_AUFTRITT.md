@@ -107,7 +107,7 @@ AUCH FÜR EINSTEIGER
 Du kannst noch nicht gut Schach? Ambrose und die Leute im Club zeigen dir vieles direkt am Brett. Wer schon spielt, bekommt stärkere Gegner.
 
 FAIR
-Einmal kaufen, alles drin: keine Werbung, keine Käufe im Spiel, kein Konto. Dein Spielstand bleibt auf deinem Gerät. Nach dem ersten Laden läuft das Spiel auch ohne Internet.
+Keine Werbung, kein Konto. Dein Spielstand bleibt auf deinem Gerät. Nach dem ersten Laden läuft das Spiel auch ohne Internet.
 ```
 
 **Long description en:**
@@ -129,7 +129,7 @@ BEGINNERS WELCOME
 Not good at chess yet? Ambrose and the people at the club show you a lot right on the board. If you already play, you get stronger opponents.
 
 FAIR
-Buy once, get everything: no ads, no in-game purchases, no account. Your save stays on your device. After the first download the game also runs offline.
+No ads, no account. Your save stays on your device. After the first download the game also runs offline.
 ```
 
 **Bilder:** nimmt der Hauptchat des Spiels auf, weil sie die gekaufte Spielgrafik zeigen.

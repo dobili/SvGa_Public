@@ -184,8 +184,8 @@ I can keep quiet. If I want to. #sprecher:juno #stimmung:lacht
 * [“We're coming.”]
 - ~ angelnGesehen = true
 In the morning mist you sit with Sam on the dock, a thermos between you. For four hours nobody catches anything. Sam says that's exactly how it should be. #sprecher:erzaehler #szenenbild:brueckeAngelnSteg #uhr:morgen+1 #licht:morgen
-On Thursday Coach Delgado writes the lineup for Ironwood on the board. Next to board three is your name, with a question mark. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag #stelle:held>5,24
-Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2 #stelle:juno>6,24
+On Thursday Coach Delgado writes the lineup for Ironwood on the board. Next to board three is your name, with a question mark. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag #stelle:juno>6,24
+Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2 #stelle:held>5,24
 -> juno_fahrrad
 
 

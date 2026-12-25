@@ -131,9 +131,9 @@ A safe. The numbers on the dial are worn. It stays shut. #sprecher:erzaehler
 
 === reiseschalter ===
 {hatMonatskarte:
-    There's nobody at the ticket window right now. With your monthly pass, you don't need a ticket anyway. #sprecher:erzaehler
+    The ticket window. With your monthly pass, you don't need a ticket. #sprecher:erzaehler
     ~ zeigeReisen()
 - else:
-    There's nobody at the ticket window right now. A note is taped to the glass: “Monthly passes for all towns at the newsstand in Riverton station.” #sprecher:erzaehler
+    A note is taped to the glass of the ticket window: “Monthly passes for all towns at the newsstand in Riverton station.” #sprecher:erzaehler
 }
 -> END

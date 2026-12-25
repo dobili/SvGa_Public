@@ -131,9 +131,9 @@ Ein Tresor. Die Zahlen am Rad sind abgegriffen. Er bleibt zu. #sprecher:erzaehle
 
 === reiseschalter ===
 {hatMonatskarte:
-    Am Fahrkartenschalter sitzt gerade niemand. Mit deiner Monatskarte brauchst du auch keine Fahrkarte. #sprecher:erzaehler
+    Der Fahrkartenschalter. Mit deiner Monatskarte brauchst du keine Fahrkarte. #sprecher:erzaehler
     ~ zeigeReisen()
 - else:
-    Am Fahrkartenschalter sitzt gerade niemand. An der Scheibe klebt ein Zettel: „Monatskarten für alle Städte gibt es am Zeitungsstand im Bahnhof von Riverton.“ #sprecher:erzaehler
+    An der Scheibe vom Fahrkartenschalter klebt ein Zettel: „Monatskarten für alle Städte gibt es am Zeitungsstand im Bahnhof von Riverton.“ #sprecher:erzaehler
 }
 -> END

@@ -1,24 +1,18 @@
 /**
  * Referenztests für das Werkzeug k1-zaehlen: Es muss die Pfeile des Buches reproduzieren.
  *
- * Die Stellungen und Pfeile kommen aus den erzeugten Buchdaten (public/daten/de/a1/kap01.json),
- * also genau aus dem LaTeX. Buchbezug: Kapitel 1, Abb. 1.6, 1.26 und 1.28.
+ * Die Stellungen und Pfeile kommen aus den erzeugten Buchdaten (public/daten/de/a1),
+ * also genau aus dem LaTeX. Buchbezug: Kapitel 1, Abb. 1.6, 1.26 und 1.28; Kapitel 3, Abb. 3.59.
  */
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { Kapitel } from "../daten/generiert/kapitel";
+import { abbildung as buchabbildung } from "../schach/buchabbildungen.testhilfe";
 import { feldAusName, stellungAusFen } from "../schach/stellung";
 import { zaehle } from "./k1-zaehlen";
 import type { Markierung } from "./werkzeug";
 
-const kapitel1 = JSON.parse(
-  readFileSync(new URL("../../public/daten/de/a1/kap01.json", import.meta.url), "utf8"),
-) as Kapitel;
-
 /** Wendet das Werkzeug auf eine Abbildung an und liefert das Ergebnis. */
 function zaehleInAbbildung(nummer: string, feld: string) {
-  const abbildung = kapitel1.abbildungen.find((a) => a.id === nummer);
-  if (!abbildung) throw new Error(`Abb. ${nummer} fehlt in den Daten`);
+  const abbildung = buchabbildung(nummer);
   const stellung = stellungAusFen(abbildung.fen);
   const ziel = feldAusName(feld);
   if (!stellung.ok || ziel === null) throw new Error(`Abb. ${nummer} nicht lesbar`);
@@ -87,6 +81,13 @@ describe("k1-zaehlen nennt Figuren und Bilanz wie das Buch", () => {
     expect(befunde[1]?.zeilen).toEqual(["Springer c3"]); // gezählt wird er weiter
     expect(fazit).toBe(
       "1 gegen 1: Schwarz gewinnt mit Sxe4 Material: +1 Bauerneinheit. An den König gefesselt und schlägt hier nicht mit: Springer c3.",
+    );
+  });
+
+  it("rechnet einen gefesselten Verteidiger hinter der schlagenden Dame nicht mit (Abb. 3.59, a1)", () => {
+    const { ergebnis } = zaehleInAbbildung("3.59", "a1");
+    expect(ergebnis.fazit).toBe(
+      "1 gegen 0: Schwarz gewinnt mit Dxa1 Material: +5 Bauerneinheiten.",
     );
   });
 

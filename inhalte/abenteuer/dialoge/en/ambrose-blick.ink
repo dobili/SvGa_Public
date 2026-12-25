@@ -31,6 +31,9 @@
 // - Kein Wissen aus Quests, keine Lösungen, keine Hinweise auf Funde.
 // - Moderne Dinge umschreibt er (Taschenspiegel, Rechenmaschine, Telegraf ohne Draht).
 
+// Winter im Süden (S3, 25.12.2026): vom Kauf des Werks bis zur Nadel in Desert Springs, hier nur gelesen.
+VAR kaufGesehen = false
+VAR nadelDesertSprings = 0
 VAR held = "Du"
 // Aus maple-falls-dachboden.ink: Erst nach der ersten Lektion ist Ambrose erwacht. Hier nur gelesen.
 VAR ersteLektionBesprochen = false
@@ -166,11 +169,13 @@ Go on ahead. I don't stumble anymore; that's one of the few advantages. #spreche
 
 === blick_kuerbishof_hof_irrgarten ===
 {ambroseFehlt(): -> END}
-A maze made of corn. People come here to get lost? #sprecher:ambrose #stimmung:ueberrascht
+{kaufGesehen and nadelDesertSprings < 1:A maze made of stubble. In summer people come here to get lost?|A maze made of corn. People come here to get lost?} #sprecher:ambrose #stimmung:ueberrascht
 In my day one got lost for free and wasn't proud of it. #sprecher:ambrose #stimmung:lacht
 * [You need a plan in a maze. #gedanke]
     As at the board. Whoever just follows the next path soon stands before a wall. #sprecher:ambrose #stimmung:nachdenklich
-* [So many pumpkins. #gedanke]
+* {kaufGesehen and nadelDesertSprings < 1} [Only a few pumpkins left. #gedanke]
+    The last ones on the board. In the end, those are often the most important. #sprecher:ambrose #stimmung:nachdenklich
+* {not (kaufGesehen and nadelDesertSprings < 1)} [So many pumpkins. #gedanke]
     Round, contented fellows. They lie there like pawns who never had to move. #sprecher:ambrose #stimmung:laechelt
 * [Did you have scarecrows too? #gedanke]
     Certainly. Ours wore my uncle's old top hat. The crows had great respect for him. #sprecher:ambrose #stimmung:lacht

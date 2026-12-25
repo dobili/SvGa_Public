@@ -89,7 +89,7 @@ def zu_pruefen(eintrag: dict, angabe: dict | None) -> bool:
         return False
     if angabe.get("ebene") == "boden" or eintrag.get("ebene_boden"):
         return False
-    return "feld" in eintrag and not any(eintrag.get(k) for k in ("auf", "an_wand", "vorn"))
+    return "feld" in eintrag and not any(eintrag.get(k) for k in ("auf", "an_wand"))
 
 
 def pruefe_szene(name: str, szene: dict, katalog: dict, rahmen: dict) -> list[Befund]:

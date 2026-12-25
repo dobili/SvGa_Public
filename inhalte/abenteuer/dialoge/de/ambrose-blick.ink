@@ -31,6 +31,9 @@
 // - Kein Wissen aus Quests, keine Lösungen, keine Hinweise auf Funde.
 // - Moderne Dinge umschreibt er (Taschenspiegel, Rechenmaschine, Telegraf ohne Draht).
 
+// Winter im Süden (S3, 25.12.2026): vom Kauf des Werks bis zur Nadel in Desert Springs, hier nur gelesen.
+VAR kaufGesehen = false
+VAR nadelDesertSprings = 0
 VAR held = "Du"
 // Aus maple-falls-dachboden.ink: Erst nach der ersten Lektion ist Ambrose erwacht. Hier nur gelesen.
 VAR ersteLektionBesprochen = false
@@ -166,11 +169,13 @@ Geh ruhig voran. Ich stolpere nicht mehr, das ist einer der wenigen Vorzüge. #s
 
 === blick_kuerbishof_hof_irrgarten ===
 {ambroseFehlt(): -> END}
-Ein Irrgarten aus Mais. Die Leute kommen her, um sich zu verlaufen? #sprecher:ambrose #stimmung:ueberrascht
+{kaufGesehen and nadelDesertSprings < 1:Ein Irrgarten aus Stoppeln. Im Sommer kommen die Leute her, um sich zu verlaufen?|Ein Irrgarten aus Mais. Die Leute kommen her, um sich zu verlaufen?} #sprecher:ambrose #stimmung:ueberrascht
 Zu meiner Zeit verlief man sich umsonst und war nicht stolz darauf. #sprecher:ambrose #stimmung:lacht
 * [Im Irrgarten braucht man einen Plan. #gedanke]
     Wie am Brett. Wer nur dem nächsten Gang folgt, steht bald vor einer Wand. #sprecher:ambrose #stimmung:nachdenklich
-* [So viele Kürbisse. #gedanke]
+* {kaufGesehen and nadelDesertSprings < 1} [Nur noch ein paar Kürbisse. #gedanke]
+    Die letzten auf dem Brett. Am Ende sind das oft die wichtigsten. #sprecher:ambrose #stimmung:nachdenklich
+* {not (kaufGesehen and nadelDesertSprings < 1)} [So viele Kürbisse. #gedanke]
     Runde, zufriedene Burschen. Sie liegen da wie Bauern, die nie ziehen mussten. #sprecher:ambrose #stimmung:laechelt
 * [Gab es bei euch auch Vogelscheuchen? #gedanke]
     Gewiss. Unsere trug den alten Zylinder meines Onkels. Die Krähen hatten großen Respekt vor ihm. #sprecher:ambrose #stimmung:lacht

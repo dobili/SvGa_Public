@@ -25145,6 +25145,11 @@
    "name": "wasserton",
    "type": "string",
    "value": "meer"
+  },
+  {
+   "name": "sperren_fein",
+   "type": "string",
+   "value": "210,7,....##..##......;213,7,......##..##...."
   }
  ]
 }

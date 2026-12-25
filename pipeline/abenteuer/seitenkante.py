@@ -17,7 +17,7 @@ Rolle im Gesamtbild: ``klippenbild.wandfelder`` und ``klippenbild._seitenwaende`
 Raster und Kollision bleiben, wie sie sind.
 """
 
-from pipeline.abenteuer.klippe import SPALTEN, WAND, vorhandene_fassung
+from pipeline.abenteuer.klippe import REIHE_KANTE, SPALTEN, WAND, vorhandene_fassung
 
 Feld = tuple[int, int]
 # Eine Seitenkante mit schrägem Fuß ist mindestens zwei Felder hoch; ein einzelnes Feld bleibt, wie es
@@ -35,12 +35,17 @@ def rueckwandluecken(zeilen: list[str], felder: dict, hat) -> dict[Feld, tuple[i
     Eingaben: Raster, schon gefundene Wandfelder (Feld → Kachel), ``hat`` des Kachelsatzes.
     Ausgabe: weitere Wandfelder; liegt links und rechts Wand derselben Rolle, läuft sie durch
     (mittlere Spalte der Fassung des linken Nachbarn). Beispiel: Felsnase (5, 0) → (15, 44).
+    Sonderfall: Beginnt die Wand in dieser Spalte eine Reihe tiefer, bleibt das Feld Hochfläche; sonst läge
+    eine zweite Kante lose über der ersten (Summit City (5, 1), 25.12.2026).
     """
     luecken = {}
     for y, zeile in enumerate(zeilen):
         for x in range(1, len(zeile) - 1):
             links, rechts = felder.get((x - 1, y)), felder.get((x + 1, y))
             if zeile[x] != WAND or (x, y) in felder or not links or not rechts or links[1] != rechts[1]:
+                continue
+            unten = felder.get((x, y + 1))
+            if links[1] == REIHE_KANTE and unten and unten[1] == REIHE_KANTE:
                 continue
             spalten = next((s for s in SPALTEN.values() if links[0] in s), SPALTEN["erde"])
             luecken[(x, y)] = vorhandene_fassung((spalten[1], links[1]), hat)

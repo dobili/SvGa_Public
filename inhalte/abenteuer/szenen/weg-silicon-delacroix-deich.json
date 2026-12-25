@@ -1123,5 +1123,9 @@
   "kante": "klippe",
   "fels": "gras",
   "jahreszeit": "winter_mild",
-  "wasserton": "meer"
+  "wasserton": "meer",
+  "sperren_fein": [
+    [210, 7, "....##..##......"],
+    [213, 7, "......##..##...."]
+  ]
 }

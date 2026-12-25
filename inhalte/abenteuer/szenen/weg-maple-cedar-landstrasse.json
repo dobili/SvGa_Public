@@ -3620,11 +3620,13 @@
     },
     {
       "moebel": "rvHeuhaufen",
-      "feld": [77, 19]
+      "feld": [77, 19],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "rvHeuhaufen",
-      "feld": [86, 20]
+      "feld": [86, 20],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wg4Laubbaum",
@@ -4012,7 +4014,13 @@
     },
     {
       "moebel": "wg4BuschBluete",
-      "feld": [32, 18]
+      "feld": [32, 18],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "wg4BuschB",
+      "feld": [32, 18],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf8FlohmarktHof",

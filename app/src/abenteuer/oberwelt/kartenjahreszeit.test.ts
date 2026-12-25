@@ -52,6 +52,10 @@ describe("Jahreszeit nach dem Stand", () => {
     expect(winterfremd("n1Kuerbis", "winter_mild")).toBe(true);
     expect(winterfremd("n1Kuerbis", "herbst")).toBe(false);
     expect(winterfremd("iw8KorbKuerbis", "winter")).toBe(false);
+    expect(winterfremd("n9MaisWand", "winter_mild")).toBe(true); // Kürbishof: Irrgarten abgeerntet
+    expect(winterfremd("kh12KuerbisFeld", "winter_mild")).toBe(true);
+    expect(winterfremd("n1KuerbisKiste", "winter_mild")).toBe(false);
+    expect(winterfremd("iw8KorbMais", "winter")).toBe(false);
     // Steinbruchgrube (22.12.2026): Seerosen trugen Schneehauben auf offenem Wasser
     expect(winterfremd("mf27Seerose1", "winter")).toBe(true);
     expect(winterfremd("mf27Seerose1", "herbst")).toBe(false);
@@ -63,6 +67,24 @@ describe("Jahreszeit nach dem Stand", () => {
     // Herbst im Epilog: Blumen und Pfützen bleiben
     expect(winterfremd("mf4Blumenbeet", "herbst")).toBe(false);
     expect(winterfremd("rv9PfuetzeKlein", "herbst")).toBe(false);
+  });
+
+  it("lässt Pilzsammlerin und Picknick im Winter ruhen, andere Statisten nicht (Hinweis S2, 25.12.2026)", () => {
+    const karte = {
+      layers: [
+        {
+          objects: [
+            { name: "pilzsammlerin", type: "statist" },
+            { name: "picknickVater", type: "statist" },
+            { name: "vogelbeobachterin", type: "statist" },
+          ],
+        },
+      ],
+    };
+    const namen = (j: "winter_mild" | "herbst") =>
+      mitJahreszeit(karte, j).layers[0]?.objects.map((o) => o.name);
+    expect(namen("winter_mild")).toEqual(["vogelbeobachterin"]);
+    expect(namen("herbst")).toHaveLength(3);
   });
 
   it("Hintergrund mit Jahreszeit nur, wenn sie von der Szene abweicht", () => {

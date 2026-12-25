@@ -37,7 +37,7 @@ export interface Jahreszeitangabe {
  * Korb) stehen in keinem Winter, ebenso Korn und Mais auf den Feldern der Landstraße: geerntet, es
  * bleibt der Acker (winter.py, BLUEHT).
  */
-const BLUEHT = /blume|pilz(?!kiosk)|loewenzahn|^n1Kuerbis$|^cc(?:Korn|Mais)$/i;
+const BLUEHT = /blume|pilz(?!kiosk)|loewenzahn|^n1Kuerbis$|KuerbisFeld$|^ccKorn$|^(cc|n\d)Mais/i;
 /** Offene Pfützen und Seerosen gibt es nicht im Schnee (winter.py, PFUETZE). */
 const PFUETZE = /pfuetze|seerose/i;
 /**
@@ -46,6 +46,12 @@ const PFUETZE = /pfuetze|seerose/i;
  * in pipeline/abenteuer/winter.py (SOMMERTIER).
  */
 const SOMMERTIER = /libell|schmetterling|nachtfalter|frosch|echse|schildkroete|flederm|murmeltier/i;
+
+/**
+ * Statisten, die etwas tun, was es nur in der warmen Zeit gibt: Pilze suchen, picknicken, ernten (Hinweis von
+ * S2, 25.12.2026). Im Winter ohne Schnee standen sie zwischen kahlen Bäumen.
+ */
+const SOMMERSTATIST = /pilzsammler|picknick|erntehelfer|apfelpflueckerin/i;
 
 /**
  * Die Jahreszeit, die der Stand vorgibt: letzter Eintrag von `jahreszeit_zustaende`, dessen
@@ -84,7 +90,7 @@ export function ruhendesTier(name: string, jahreszeit: Jahreszeit): boolean {
   return jahreszeit !== "herbst" && SOMMERTIER.test(name);
 }
 
-/** Bleibt ein Objekt der Karte in dieser Jahreszeit? Möbel nach `winterfremd`, Tiere nach `ruhendesTier`. */
+/** Bleibt ein Objekt der Karte in dieser Jahreszeit? Möbel, Tiere, Statisten. */
 function bleibt(
   o: { readonly name?: unknown; readonly type?: unknown },
   jahreszeit: Jahreszeit,
@@ -92,6 +98,7 @@ function bleibt(
   const name = String(o.name ?? "");
   if (o.type === "moebel") return !winterfremd(name, jahreszeit);
   if (o.type === "tier") return !ruhendesTier(name, jahreszeit);
+  if (o.type === "statist") return jahreszeit === "herbst" || !SOMMERSTATIST.test(name);
   return true;
 }
 

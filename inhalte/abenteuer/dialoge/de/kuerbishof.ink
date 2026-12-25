@@ -5,6 +5,9 @@
 // >>> Runde 6 (mittel-4)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
+// Winter im Süden (S3, 25.12.2026): vom Kauf des Werks bis zur Nadel in Desert Springs, hier nur gelesen.
+VAR kaufGesehen = false
+VAR nadelDesertSprings = 0
 VAR waltGetroffen = false
 VAR cloverGetroffen = false
 VAR omaGetroffen = false
@@ -18,7 +21,7 @@ VAR amplatz = true
 
 === walt ===
 {waltGetroffen:
-    Das Herbstfest ist in zwei Wochen. Bis dahin muss jeder Kürbis rund sein. #sprecher:walt #stimmung:nachdenklich
+    {kaufGesehen and nadelDesertSprings < 1:Das Herbstfest ist vorbei. Jetzt hat der Acker Pause, und ich auch ein bisschen.|Das Herbstfest ist in zwei Wochen. Bis dahin muss jeder Kürbis rund sein.} #sprecher:walt #stimmung:nachdenklich
     -> END
 }
 ~ waltGetroffen = true
@@ -34,18 +37,18 @@ Wer es aufbekommt, ist hier willkommen. #sprecher:walt #stimmung:laechelt
 }
 {cloverGetroffen: -> clover_irrgarten}
 ~ cloverGetroffen = true
-Ich bin Clover. Den Irrgarten im Mais hab ich selbst geschnitten, wie jedes Jahr. #sprecher:clover #stimmung:laechelt
+{kaufGesehen and nadelDesertSprings < 1:Ich bin Clover. Den Irrgarten im Mais hab ich selbst geschnitten. Jetzt ist geerntet, aber die Gänge siehst du noch in den Stoppeln.|Ich bin Clover. Den Irrgarten im Mais hab ich selbst geschnitten, wie jedes Jahr.} #sprecher:clover #stimmung:laechelt
 -> clover_irrgarten
 
 === clover_irrgarten ===
 {irrgartenBestanden: -> END}
-An jeder Kreuzung hängt eine Stellung. Wer das Matt findet, weiß den Weg. #sprecher:clover #stimmung:laechelt
+{kaufGesehen and nadelDesertSprings < 1:Zu jeder Kreuzung hab ich die Stellung aufgehoben. Wer das Matt findet, weiß den Weg.|An jeder Kreuzung hängt eine Stellung. Wer das Matt findet, weiß den Weg.} #sprecher:clover #stimmung:laechelt
 Traust du dich? #sprecher:clover #stimmung:laechelt
-+ [Ja, rein in den Mais.]
++ [{kaufGesehen and nadelDesertSprings < 1:Ja, rein in die Stoppeln.|Ja, rein in den Mais.}]
     ~ beginneAufgaben("kuerbishof.irrgarten")
     -> END
 + [Nicht jetzt.]
-    Der Mais läuft nicht weg. #sprecher:clover #stimmung:laechelt
+    {kaufGesehen and nadelDesertSprings < 1:Die Stoppeln laufen nicht weg.|Der Mais läuft nicht weg.} #sprecher:clover #stimmung:laechelt
     -> END
 
 === oma_miller ===
@@ -59,7 +62,7 @@ Kuchen, Kürbisse, Apfelsaft. Und wer stehen bleibt, bekommt eine Geschichte gra
 -> END
 
 === irrgarten ===
-Ein Schild am Maisfeld: „Clovers Irrgarten – Eingang. Ausgang auf eigene Gefahr.“ #sprecher:erzaehler
+{kaufGesehen and nadelDesertSprings < 1:Ein Schild am Stoppelfeld:|Ein Schild am Maisfeld:} „Clovers Irrgarten – Eingang. Ausgang auf eigene Gefahr.“ #sprecher:erzaehler
 -> END
 
 === vogelscheuche ===

@@ -353,7 +353,7 @@ def ist_winter(szene: dict) -> bool:
 
 # Blumen und Pilze bleiben beim Umfärben bunt; in Winterszenen (mit und ohne Schnee) kommen sie weg.
 # Dazu Löwenzahn und reife Kürbisse, Korn und Mais im Feld (geerntet); Kürbisware im Korb bleibt.
-BLUEHT = re.compile(r"blume|pilz(?!kiosk)|loewenzahn|^n1Kuerbis$|^cc(?:Korn|Mais)$", re.I)
+BLUEHT = re.compile(r"blume|pilz(?!kiosk)|loewenzahn|^n1Kuerbis$|KuerbisFeld$|^ccKorn$|^(cc|n\d)Mais", re.I)
 
 
 # Pfützen sind offenes Wasser; im Schnee gehören sie weg (Durchsicht Riverton 6.12.2026, Vorplatz und

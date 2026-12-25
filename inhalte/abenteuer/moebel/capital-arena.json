@@ -4009,6 +4009,20 @@
       "blick": "unten",
       "gebaeude": false
     },
+    "ca25KreidespringerHell": {
+      "quelle": "spiel/eigene/kreidespringer_heller_boden.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "deko",
+      "blick": "unten",
+      "begehbar": true,
+      "begehbar_grund": "liegt flach am Boden",
+      "ebene": "boden",
+      "zustand": "neu",
+      "stil": "industrie",
+      "hinweis": "Kreidespringer für hellen Boden, mit dunkel verwischtem Rand (Hinweis N72, 25.12.2026)"
+    },
     "ci8Kreidespringer": {
       "kollision": false,
       "zustand": "neu",

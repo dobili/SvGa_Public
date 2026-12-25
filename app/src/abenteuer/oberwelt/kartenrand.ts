@@ -6,6 +6,8 @@
  * Knöpfen steht (kamera.ts, R7). Bisher lag darunter der dunkle Grund der Szene. Jetzt liegt dort der
  * Hintergrund der Karte, am Rand gespiegelt: Wiese bleibt Wiese, Wasser bleibt Wasser, ohne Naht. Etwas
  * dunkler, damit man sieht, dass die Welt hier endet.
+ * Karten wie Inseln (die Fähre im Wasser, der Strand der Erinnerung im Dunkel) sind am Rand ringsum
+ * einfarbig: Gespiegelt schwamm draußen ein zweites Deck (Fund N69). Dort setzt sich nur der Rand fort.
  * Rolle im Gesamtbild: die Rechnung (welches Stück wohin), ohne Phaser prüfbar; gezeichnet wird in
  * kartenhintergrund.ts. Innenräume behalten den dunklen Grund, dort endet der Raum.
  * Abhängigkeiten: keine.
@@ -63,4 +65,66 @@ export function randstuecke(breite: number, hoehe: number): Randstueck[] {
         : [],
     ),
   );
+}
+
+/** Breite des Streifens (Kartenpixel), an dem erkannt wird, ob der Rand ringsum einfarbig ist. */
+export const PRUEFSTREIFEN_PX = 8;
+/** Ein Stück Rand aus der Ecke, mit dem draußen gekachelt wird: zwei Kacheln, teilt RAND_PX glatt. */
+export const ECKSTUECK_PX = 32;
+/** So weit darf ein Farbwert (0 bis 255) vom Mittel abweichen; Wellen und Schaumtupfer liegen darunter. */
+const FARBNAEHE = 24;
+/** So viel vom Rand muss nah am Mittel liegen. Gemessen: Fähre 99,5 %, Jahrmarkt (Wiese mit Weg) 97 %. */
+const EINFARBIG_AB = 0.98;
+/** Werte je Bildpunkt in Bilddaten: Rot, Grün, Blau, Deckung. */
+const WERTE_JE_PUNKT = 4;
+
+/**
+ * Ist der Rand einer Karte ringsum einfarbig, ist sie also eine Insel?
+ * Eingabe: Bilddaten der Randstreifen (RGBA hintereinander, wie getImageData). Leer → nein.
+ * Beispiel: Fähre, überall Wasser → ja; Cedar Creek, Wiese, Weg und Häuser → nein.
+ */
+export function istEinfarbig(streifen: readonly ArrayLike<number>[]): boolean {
+  const mittel = [0, 0, 0];
+  let punkte = 0;
+  for (const daten of streifen)
+    for (let i = 0; i < daten.length; i += WERTE_JE_PUNKT) {
+      punkte += 1;
+      mittel.forEach((_, k) => (mittel[k] = (mittel[k] ?? 0) + (daten[i + k] ?? 0)));
+    }
+  if (punkte === 0) return false;
+  let nah = 0;
+  for (const daten of streifen)
+    for (let i = 0; i < daten.length; i += WERTE_JE_PUNKT)
+      if (mittel.every((m, k) => Math.abs((daten[i + k] ?? 0) - m / punkte) < FARBNAEHE)) nah += 1;
+  return nah / punkte >= EINFARBIG_AB;
+}
+
+/** Ein Rechteck in Kartenpixeln. */
+export interface Rechteck {
+  readonly x: number;
+  readonly y: number;
+  readonly b: number;
+  readonly h: number;
+}
+
+/** Die vier Streifen am Rand der Karte, an denen istEinfarbig misst. */
+export function pruefstreifen(breite: number, hoehe: number): Rechteck[] {
+  const p = PRUEFSTREIFEN_PX;
+  return [
+    { x: 0, y: 0, b: breite, h: p },
+    { x: 0, y: hoehe - p, b: breite, h: p },
+    { x: 0, y: 0, b: p, h: hoehe },
+    { x: breite - p, y: 0, b: p, h: hoehe },
+  ];
+}
+
+/** Die vier Flächen draußen um eine Insel: oben und unten mit den Ecken, dazu links und rechts. */
+export function randflaechen(breite: number, hoehe: number): Rechteck[] {
+  const r = RAND_PX;
+  return [
+    { x: -r, y: -r, b: breite + 2 * r, h: r },
+    { x: -r, y: hoehe, b: breite + 2 * r, h: r },
+    { x: -r, y: 0, b: r, h: hoehe },
+    { x: breite, y: 0, b: r, h: hoehe },
+  ];
 }

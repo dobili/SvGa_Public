@@ -1,7 +1,14 @@
 /** Tests zum fortgeführten Boden am Kartenrand (kartenrand.ts), samt den Rändern der Kamera. */
 import { describe, expect, it } from "vitest";
 import { kameragrenzen, verdeckteRaender } from "./kamera";
-import { RAND_PX, randstuecke } from "./kartenrand";
+import {
+  ECKSTUECK_PX,
+  istEinfarbig,
+  pruefstreifen,
+  RAND_PX,
+  randflaechen,
+  randstuecke,
+} from "./kartenrand";
 
 describe("randstuecke", () => {
   it("setzt unten den gespiegelten letzten Streifen der Karte an", () => {
@@ -41,4 +48,31 @@ describe("randstuecke", () => {
       expect(g.y + g.hoehe).toBeLessThanOrEqual(800 + RAND_PX);
     },
   );
+});
+
+describe("Inseln (Fund N69)", () => {
+  const punkte = (anzahl: number, farbe: readonly number[]) =>
+    Array.from({ length: anzahl }, () => [...farbe, 255]).flat();
+  const wasser = [49, 93, 146];
+
+  it("erkennt Wasser ringsum, auch mit Wellen und einzelnem Schaum", () => {
+    expect(istEinfarbig([punkte(500, wasser), punkte(490, [40, 84, 138])])).toBe(true);
+    expect(istEinfarbig([punkte(990, wasser), punkte(10, [255, 255, 255])])).toBe(true);
+  });
+
+  it("nicht, wenn ein Weg an den Rand läuft oder nichts zu messen ist", () => {
+    expect(istEinfarbig([punkte(960, [72, 148, 87]), punkte(40, [180, 150, 100])])).toBe(false);
+    expect(istEinfarbig([])).toBe(false);
+  });
+
+  it("umschließt die Karte lückenlos und kachelt glatt", () => {
+    const [b, h] = [480, 1280];
+    const flaeche = randflaechen(b, h).reduce((summe, f) => summe + f.b * f.h, 0);
+    expect(flaeche).toBe((b + 2 * RAND_PX) * (h + 2 * RAND_PX) - b * h);
+    expect(RAND_PX % ECKSTUECK_PX).toBe(0);
+    for (const s of pruefstreifen(b, h)) {
+      expect(s.x + s.b).toBeLessThanOrEqual(b);
+      expect(s.y + s.h).toBeLessThanOrEqual(h);
+    }
+  });
 });

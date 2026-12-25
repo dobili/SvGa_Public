@@ -5,16 +5,43 @@
  * texturanbindung.ts.
  */
 import type Phaser from "phaser";
-import { randstuecke } from "./kartenrand";
+import { ECKSTUECK_PX, istEinfarbig, pruefstreifen, randflaechen, randstuecke } from "./kartenrand";
 import { mitAdresse } from "./texturanbindung";
 
 /** Abdunkelung als Farbe, mit der das Bild malgenommen wird. */
 const DUNKLER = 0xb4b4b4;
 
+/** Name des Eckstücks in der Textur, mit dem der Rand einer Insel gekachelt wird. */
+const ECKSTUECK = "rand-ecke";
+
+/** Misst am Bild selbst, ob die Karte ringsum einfarbig endet; ohne Zeichenfläche: nein. */
+function istInsel(bild: CanvasImageSource, breite: number, hoehe: number): boolean {
+  const streifen = pruefstreifen(breite, hoehe).map(({ x, y, b, h }) => {
+    const flaeche = document.createElement("canvas");
+    flaeche.width = b;
+    flaeche.height = h;
+    const stift = flaeche.getContext("2d", { willReadFrequently: true });
+    stift?.drawImage(bild, x, y, b, h, 0, 0, b, h);
+    return stift?.getImageData(0, 0, b, h).data ?? [];
+  });
+  return istEinfarbig(streifen);
+}
+
 /** Zeichnet den fortgeführten Boden um den Hintergrund `schluessel` (Textur der Karte). */
 function fuehreBodenFort(szene: Phaser.Scene, schluessel: string, tiefe: number): void {
   const textur = szene.textures.get(schluessel);
-  const { width, height } = textur.getSourceImage();
+  const bild = textur.getSourceImage() as HTMLImageElement | HTMLCanvasElement;
+  const { width, height } = bild;
+  if (istInsel(bild, width, height)) {
+    if (!textur.has(ECKSTUECK)) textur.add(ECKSTUECK, 0, 0, 0, ECKSTUECK_PX, ECKSTUECK_PX);
+    for (const f of randflaechen(width, height))
+      szene.add
+        .tileSprite(f.x, f.y, f.b, f.h, schluessel, ECKSTUECK)
+        .setOrigin(0, 0)
+        .setTint(DUNKLER)
+        .setDepth(tiefe);
+    return;
+  }
   for (const s of randstuecke(width, height)) {
     if (!textur.has(s.name)) textur.add(s.name, 0, s.quelle.x, s.quelle.y, s.quelle.b, s.quelle.h);
     szene.add
@@ -28,7 +55,7 @@ function fuehreBodenFort(szene: Phaser.Scene, schluessel: string, tiefe: number)
 
 /**
  * Zeigt das Hintergrundbild einer Karte (ohne Bild zeichnen die Kacheln), draußen mit fortgeführtem
- * Boden am Rand. Beispiel: Clubraum → nur das Bild; Cedar Creek → dazu acht gespiegelte Randstücke.
+ * Boden am Rand. Beispiel: Clubraum → nur das Bild; Cedar Creek → dazu acht gespiegelte Randstücke; Fähre → ringsum Wasser.
  */
 export function zeigeHintergrund(
   szene: Phaser.Scene,

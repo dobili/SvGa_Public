@@ -21,7 +21,7 @@ test("Neue Version des Spiels: die Startkarte sagt es und lädt sie, danach „S
   await ladeAbenteuerpaket(page);
   await expect(page.getByTestId("abenteuer-spielen")).toBeVisible({ timeout: 30000 });
   // Der Server meldet ab jetzt eine neuere Version des Pakets (gleiche Dateien, andere Nummer).
-  await page.route("**/abenteuer/paket.json", async (route) => {
+  await page.route("**/abenteuer/paketverzeichnis.json", async (route) => {
     const antwort = await route.fetch();
     const verzeichnis = (await antwort.json()) as { version: string };
     await route.fulfill({

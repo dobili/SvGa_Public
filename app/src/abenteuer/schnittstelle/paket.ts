@@ -17,7 +17,15 @@
 /** Pfad des Pakets auf dem Server und im Build, relativ zur Basis der App. */
 export const PAKET_PFAD = "abenteuer/";
 /** Name der Verzeichnisdatei; sie wird zuletzt in den Cache gelegt und markiert „vollständig“. */
-export const VERZEICHNIS_DATEI = "paket.json";
+export const VERZEICHNIS_DATEI = "paketverzeichnis.json";
+/**
+ * So hieß die Verzeichnisdatei bis 0.4.26. Der Bau legt sie nicht mehr ab (24.12.2026): Eine App bis
+ * dahin lud jede andere Version sofort, auch eine für eine neuere App, und spielte neue Dialoge und
+ * Karten mit altem Code. Ohne die Datei bekommt sie die Startseite statt JSON, hält das für „kein
+ * Netz“ und spielt mit ihrem eigenen Paket weiter, bis das App-Update angenommen ist. Im Cache liegt
+ * der alte Name auf solchen Geräten noch; paketlader.ts erkennt ihr Paket daran.
+ */
+export const ALTES_VERZEICHNIS = "paket.json";
 /** Höchste Dateigröße; Cloudflare nimmt höchstens 25 MiB, wir bleiben bei 15 MB wie Maia. */
 export const HOECHSTE_DATEI_BYTES = 15 * 1024 * 1024;
 
@@ -59,7 +67,10 @@ export interface Paketdatei {
 export interface Paketverzeichnis {
   /** Version des Pakets, zum Beispiel „1.0.3“; neue Version = neuer Cache-Name. */
   readonly version: string;
-  /** Version der App, mit der das Paket gebaut wurde; ein zu altes Paket wird neu geladen. */
+  /**
+   * Version der App, mit der das Paket gebaut wurde. Ist sie höher als die laufende App, lädt sie das
+   * Paket nicht, sondern bleibt bei ihrem (paketserver.ts, fuerNeuereApp).
+   */
   readonly appVersion: string;
   readonly dateien: readonly Paketdatei[];
   /** Summe der Bytes des Grundpakets (ohne Ton), für die Anzeige vor dem Laden. */
@@ -71,9 +82,15 @@ export type Paketzustand =
   /**
    * Fehlt; `bytes` ist die Größe des Grundpakets auf dem Server, wenn er antwortete. `neuerStand`:
    * Ein älteres Paket ist da, auf dem Server liegt eine neue Version (wird geladen, der Spielstand
-   * bleibt; anbindung/maiapflicht.ts).
+   * bleibt; anbindung/maiapflicht.ts). `appZuAlt`: Auf dem Server liegt nur ein Paket für eine neuere
+   * App; erst die App aktualisieren (Startkarte).
    */
-  | { readonly art: "fehlt"; readonly bytes?: number; readonly neuerStand?: boolean }
+  | {
+      readonly art: "fehlt";
+      readonly bytes?: number;
+      readonly neuerStand?: boolean;
+      readonly appZuAlt?: boolean;
+    }
   | { readonly art: "laedt"; readonly geladen: number; readonly gesamt: number }
   | { readonly art: "vorhanden"; readonly version: string; readonly bytes: number }
   /** Vorhanden, aber eine neuere Version liegt auf dem Server. */

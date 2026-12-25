@@ -152,7 +152,7 @@ test("Nach einer neuen Paketversion zeigt das Porträt weiter ein Bild", async (
   const vorher = await gespraechMitPortraets(page);
   expect(vorher.filter((z) => z.startsWith("Mama"))[0]).toMatch(/→ geladen$/);
   // Der Server meldet ab jetzt eine neuere Version (gleiche Dateien, andere Nummer).
-  await page.route("**/abenteuer/paket.json", async (route) => {
+  await page.route("**/abenteuer/paketverzeichnis.json", async (route) => {
     const antwort = await route.fetch();
     const verzeichnis = (await antwort.json()) as { version: string };
     await route.fulfill({

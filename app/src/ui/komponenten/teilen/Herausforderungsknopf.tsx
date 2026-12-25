@@ -14,22 +14,14 @@ import { herausforderungslink } from "./herausforderungslink";
 import { teileLink, type Teilergebnis } from "./teileBild";
 
 /**
- * Der Knopf. Beispiel: trainer „taktik“, aufgabe „l-1Vybh“, text „Schaffst du das? Weiß zieht
- * und gewinnt.“ → Teilen-Menü mit Satz und Link; ohne Menü „Link kopiert“.
+ * Der Knopf zu einem beliebigen Link in die App. Beispiel: text „Schaffst du das? …“ und die
+ * Adresse → Teilen-Menü mit Satz und Link; ohne Menü „Link kopiert“.
  */
-export function Herausforderungsknopf({
-  trainer,
-  aufgabe,
-  text,
-}: {
-  trainer: string;
-  aufgabe: string;
-  text: string;
-}) {
+export function Linkknopf({ text, adresse }: { text: string; adresse: string }) {
   const [ergebnis, setzeErgebnis] = useState<Teilergebnis | "fehler" | null>(null);
   const teile = async () => {
     try {
-      setzeErgebnis(await teileLink(text, herausforderungslink(trainer, aufgabe)));
+      setzeErgebnis(await teileLink(text, adresse));
     } catch (fehler) {
       console.warn("Herausforderung nicht geteilt:", fehler);
       setzeErgebnis("fehler");
@@ -48,4 +40,17 @@ export function Herausforderungsknopf({
       )}
     </p>
   );
+}
+
+/** Der Knopf zu einer Aufgabe. Beispiel: trainer „taktik“, aufgabe „l-1Vybh“, text wie oben. */
+export function Herausforderungsknopf({
+  trainer,
+  aufgabe,
+  text,
+}: {
+  trainer: string;
+  aufgabe: string;
+  text: string;
+}) {
+  return <Linkknopf text={text} adresse={herausforderungslink(trainer, aufgabe)} />;
 }

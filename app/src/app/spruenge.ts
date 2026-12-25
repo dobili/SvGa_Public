@@ -9,6 +9,7 @@
  * pwa/fassung.ts.
  */
 import { HERAUSFORDERUNGSSPRUNG } from "../ui/komponenten/teilen/herausforderungen";
+import { STELLUNGSSPRUNG } from "../ui/komponenten/teilen/stellungssprung";
 import { ANSICHT_ABENTEUER } from "../abenteuer/schnittstelle/modul";
 import { mitSpiel } from "../pwa/fassung";
 import { NAECHSTER_ANSICHT } from "../training/vorschlagsarten";
@@ -45,6 +46,8 @@ export interface Sprung {
 export const SPRUENGE: readonly Sprung[] = [
   // P9: geteilte Aufgabe „#aufgabe-taktik-l-1Vybh“ (ui/komponenten/teilen/herausforderungen.ts).
   HERAUSFORDERUNGSSPRUNG,
+  // Geschickte Stellung „#stellung-<FEN>“ (ui/komponenten/teilen/stellungssprung.ts).
+  STELLUNGSSPRUNG,
   ABENTEUERSPRUNG,
   TAGESSPRUNG,
   SPIELSPRUNG,

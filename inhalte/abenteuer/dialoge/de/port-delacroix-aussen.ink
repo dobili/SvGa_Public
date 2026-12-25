@@ -243,7 +243,7 @@ Später spielt Remy allein weiter, die Trompete gegen das Wasser. #sprecher:erza
 {abschiedPortDelacroixGesehen:
     // Mama und das Feldbett im Notzelt gibt es nach der Abreise nicht mehr.
     Am Abend ist es still in der Turnhalle. Miss Odile zählt die Bretter noch einmal. Es sind vier mehr. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
-    ~ reise("portDelacroix.aussen", "turnhalleTuer")
+    // Ort nach dem Zeitsprung (25.12.2026): Der Abend spielt in der Turnhalle, also bleibt {held} dort.
     -> END
 }
 Am Abend liegt an deinem Platz im Zelt eine Postkarte, von Juno nachgeschickt. Vorn eine Brücke im Regen. #sprecher:erzaehler #musik:riverton.postkarte #schwenk:held #uhr:abend #szenenbild:aus

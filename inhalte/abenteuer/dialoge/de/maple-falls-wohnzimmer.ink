@@ -107,6 +107,8 @@ VAR angelnOffen = false
 VAR angelnGesehen = false
 VAR weihnachtenGesehen = false
 VAR dezemberGesehen = false
+VAR siliconFahrtBesprochen = false
+VAR abfahrtSiliconGesehen = false
 VAR dinerLilyOffen = false
 VAR lilyKreideGesehen = false
 VAR dinerLos = false
@@ -128,6 +130,7 @@ VAR lilyGetroffen = false
 - kenntHale and nadelMapleFalls > 0 and not aufbruchGesehen: -> aufbruch
 - studientageGesehen and not joeAngerufen: -> joe_ruft_an_zuhause
 - einladungGesehen and not weihnachtenGesehen: -> weihnachten_zuhause
+- siliconFahrtOffen(): -> vor_silicon_bay
 - fotoGefunden and not mamaFotoGesehen: -> mama_foto
 - mamaFotoGesehen and not mamaInKantine: -> mama_fahrt
 - nadelRiverton > 0 and not verbotGesehen and not ankunftIronwoodGesehen: -> nicht_ironwood
@@ -146,6 +149,7 @@ VAR lilyGetroffen = false
 {
 - not ankunftGesehen: -> ankunft
 - ersteNachtGesehen and (stunde >= 23 or stunde < 5): -> END // Mama schläft; die Szene kommt am Morgen.
+- siliconFahrtOffen(): -> vor_silicon_bay
 - ersteNachtGesehen and not morgenMamaGesehen: -> morgen_mama
 - else: -> treppe_abend
 }
@@ -391,8 +395,23 @@ Oma Ruth fragt, ob wir Weihnachten kommen. Joe auch. Er sagt, das Stahlbrett ste
 Am Heiligabend zeigt Oma Ruth Mama, wie man Zimtsterne aussticht. Mama kann es noch. Juno hat Mehl auf der Nase. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 Am zweiten Feiertag spielen Mama und Joe in der Garage am Stahlbrett, bis nach Mitternacht. Die halbe Straße sieht zu. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
 An Silvester steigt das Feuerwerk über den Schloten auf. Juno schreibt mit der Wunderkerze ein J in die Luft. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
-Ein paar Tage nach Neujahr packst du den Rucksack für Silicon Bay. Mama bringt dich zum Bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
-~ reise("ironwood.aussen", "bushaltestelle")
+// Ort nach dem Zeitsprung (Autor, 25.12.2026): Man landet, wo die Erzählung endet, also zu Hause.
+Nach Neujahr fahrt ihr wieder nach Hause. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
+~ reise("mapleFalls.wohnzimmer", "start")
+-> END
+
+// Nach Weihnachten und Neujahr, vor der Abfahrt nach Silicon Bay: Steht das Gespräch zu Hause noch aus?
+=== function siliconFahrtOffen() ===
+~ return weihnachtenGesehen and not siliconFahrtBesprochen and not abfahrtSiliconGesehen
+
+// Zu Hause nach den Feiertagen (Eingang des Wohnzimmers, Autor 25.12.2026): Mama nennt den Weg und
+// geht dann aus dem Haus (orte.json, mapleFalls.mutter); sie wartet als ironwood.mamaBus.
+=== vor_silicon_bay ===
+Zu Hause packst du den Rucksack für Silicon Bay. Mama hat den Mantel schon an. #sprecher:erzaehler #gehe:mutter>held
+Der Fernbus fährt in Ironwood ab, an der Haltestelle an der Schnellstraße. #sprecher:mutter #stimmung:nachdenklich
+Ich muss Oma Ruth vorher noch ihre Keksdose zurückbringen. Wir treffen uns an der Haltestelle. #sprecher:mutter #stimmung:laechelt
+Nimm den Bus am Park, über Cedar Creek und Riverton. Juno steigt unterwegs zu. #sprecher:mutter #stimmung:laechelt
+~ siliconFahrtBesprochen = true
 -> END
 
 === dezember_treppe ===

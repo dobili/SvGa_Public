@@ -104,6 +104,8 @@ VAR angelnOffen = false
 VAR angelnGesehen = false
 VAR weihnachtenGesehen = false
 VAR dezemberGesehen = false
+VAR siliconFahrtBesprochen = false
+VAR abfahrtSiliconGesehen = false
 VAR dinerLilyOffen = false
 VAR lilyKreideGesehen = false
 VAR dinerLos = false
@@ -125,6 +127,7 @@ VAR lilyGetroffen = false
 - kenntHale and nadelMapleFalls > 0 and not aufbruchGesehen: -> aufbruch
 - studientageGesehen and not joeAngerufen: -> joe_ruft_an_zuhause
 - einladungGesehen and not weihnachtenGesehen: -> weihnachten_zuhause
+- siliconFahrtOffen(): -> vor_silicon_bay
 - fotoGefunden and not mamaFotoGesehen: -> mama_foto
 - mamaFotoGesehen and not mamaInKantine: -> mama_fahrt
 - nadelRiverton > 0 and not verbotGesehen and not ankunftIronwoodGesehen: -> nicht_ironwood
@@ -143,6 +146,7 @@ VAR lilyGetroffen = false
 {
 - not ankunftGesehen: -> ankunft
 - ersteNachtGesehen and (stunde >= 23 or stunde < 5): -> END // Mama schläft; die Szene kommt am Morgen.
+- siliconFahrtOffen(): -> vor_silicon_bay
 - ersteNachtGesehen and not morgenMamaGesehen: -> morgen_mama
 - else: -> treppe_abend
 }
@@ -377,8 +381,23 @@ Grandma Ruth is asking if we'll come for Christmas. Joe too. He says the steel b
 On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 The day after Christmas, Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
 On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
-A few days after New Year's, you pack your backpack for Silicon Bay. Mom takes you to the bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
-~ reise("ironwood.aussen", "bushaltestelle")
+// Ort nach dem Zeitsprung (Autor, 25.12.2026): Man landet, wo die Erzählung endet, also zu Hause.
+After New Year's you all drive back home. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
+~ reise("mapleFalls.wohnzimmer", "start")
+-> END
+
+// Nach Weihnachten und Neujahr, vor der Abfahrt nach Silicon Bay: Steht das Gespräch zu Hause noch aus?
+=== function siliconFahrtOffen() ===
+~ return weihnachtenGesehen and not siliconFahrtBesprochen and not abfahrtSiliconGesehen
+
+// Zu Hause nach den Feiertagen (Eingang des Wohnzimmers, Autor 25.12.2026): Mama nennt den Weg und
+// geht dann aus dem Haus (orte.json, mapleFalls.mutter); sie wartet als ironwood.mamaBus.
+=== vor_silicon_bay ===
+At home you pack your backpack for Silicon Bay. Mom already has her coat on. #sprecher:erzaehler #gehe:mutter>held
+The bus to Silicon Bay leaves from Ironwood, from the stop by the highway. #sprecher:mutter #stimmung:nachdenklich
+I have to take Grandma Ruth her cookie tin back first. I'll meet you at the stop. #sprecher:mutter #stimmung:laechelt
+Take the bus by the park, through Cedar Creek and Riverton. Juno will get on along the way. #sprecher:mutter #stimmung:laechelt
+~ siliconFahrtBesprochen = true
 -> END
 
 === dezember_treppe ===

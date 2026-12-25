@@ -519,8 +519,7 @@
     },
     {
       "moebel": "mfBushaltestelle",
-      "feld": [53, 19],
-      "vorn": true
+      "feld": [53, 19]
     },
     {
       "moebel": "rv8Infokiosk",

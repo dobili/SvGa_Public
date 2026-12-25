@@ -13,6 +13,7 @@ import pytest
 
 from pipeline.abenteuer.felskante import laeufe, randstueck, streifen, unterbrochen, weiche_stufe
 from pipeline.abenteuer.kartenbau import INHALTE, raster
+from pipeline.abenteuer.seitenkante import rueckwandluecken
 from pipeline.abenteuer.zustaende import bildname
 
 STREIFENBREITE = 4
@@ -59,3 +60,11 @@ def test_alle_ecken_geschlossen():
         offen += [f"{pfad.stem}: Seitenkante endet frei bei {feld}" for feld in enden]
     assert gezaehlt > 0
     assert offen == [], "\n".join(offen)
+
+
+def test_keine_zweite_kante_ueber_einer_tieferen_oberkante():
+    """Summit City (5, 1): Die Wand beginnt dort eine Reihe tiefer als links und rechts."""
+    zeilen = ["###", "###", "###"]
+    felder = {(0, 0): (9, 44), (2, 0): (9, 44), (1, 1): (9, 44)}
+    assert rueckwandluecken(zeilen, felder, lambda feld: True) == {}
+    assert (1, 0) in rueckwandluecken(zeilen, {(0, 0): (9, 44), (2, 0): (9, 44)}, lambda feld: True)

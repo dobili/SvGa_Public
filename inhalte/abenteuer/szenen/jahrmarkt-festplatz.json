@@ -50,8 +50,7 @@
   "objekte": [
     {
       "moebel": "n6Torbogen",
-      "feld": [21, 26],
-      "vorn": true
+      "feld": [21, 26]
     },
     {
       "moebel": "n6Riesenrad",

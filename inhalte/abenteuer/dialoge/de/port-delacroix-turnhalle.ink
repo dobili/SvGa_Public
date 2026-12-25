@@ -345,7 +345,7 @@ Dann ist er fort, und du bist allein mit vierundsechzig Feldern. #sprecher:erzae
 - odileNiederlagen == 2:
     Miss Odile stellt die Figuren zurück, langsam, eine nach der anderen. #sprecher:erzaehler #schwenk:odile
     Du hast schneller gespielt als beim ersten Mal. Das war nicht besser. #sprecher:odile #stimmung:nachdenklich
-- zuegePortDelacroixClubkampf > 0 and zuegePortDelacroixClubkampf < 15:
+- zuegePortDelacroixClubkampf < 15:
     So kurz? Das war ein Auftakt, keine Partie. Hör auf die Bauern, nicht auf die Uhr. #sprecher:odile #stimmung:nachdenklich
 - seriePortDelacroixClubkampf >= 3:
     Du kennst mein Lied jetzt. Sing es beim nächsten Mal langsamer, dann hörst du die falsche Note. #sprecher:odile #stimmung:nachdenklich

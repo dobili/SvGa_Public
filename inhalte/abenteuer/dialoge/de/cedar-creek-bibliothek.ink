@@ -326,7 +326,7 @@ Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #spreche
 {
 - serieCedarCreekClubkampf >= 3:
     Ich stelle die Figuren wieder auf. Es eilt nicht – noch einmal? #sprecher:okafor #stimmung:laechelt
-- zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:
+- zuegeCedarCreekClubkampf < 15:
     Diesmal nicht. Das ging schnell. Noch einmal, und diesmal langsam? #sprecher:okafor #stimmung:laechelt
 - serieCedarCreekClubkampf == 2:
     Wieder nicht. Manche Bücher muss man zweimal lesen – noch einmal? #sprecher:okafor #stimmung:laechelt
@@ -341,7 +341,7 @@ Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #spreche
     - serieCedarCreekClubkampf >= 3:
         {hatKarteFingerzeig:Spiel den Fingerzeig, wenn du nicht weiterweißt. Er zeigt dir die Figur, die arbeiten will.|Frag dich, welche Figur am schlechtesten steht. Die ziehst du.} #sprecher:ambrose #stimmung:nachdenklich
         Geduld heißt nicht, dass man alles allein finden muss. #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeCedarCreekClubkampf > 0 and zuegeCedarCreekClubkampf < 15:
+    - zuegeCedarCreekClubkampf < 15:
         Ein Buch liest man auch nicht nur bis zum Vorwort. Bleib länger sitzen als sie. #sprecher:ambrose #stimmung:nachdenklich
     - serieCedarCreekClubkampf == 2:
         Sie hat dich wieder warten lassen, und du bist wieder losgelaufen. #sprecher:ambrose #stimmung:nachdenklich

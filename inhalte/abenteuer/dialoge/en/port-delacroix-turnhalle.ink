@@ -343,7 +343,7 @@ Then he's gone, and you're alone with sixty-four squares. #sprecher:erzaehler
 - odileNiederlagen == 2:
     Miss Odile puts the pieces back, slowly, one after another. #sprecher:erzaehler #schwenk:odile
     You played faster than the first time. That wasn't better. #sprecher:odile #stimmung:nachdenklich
-- zuegePortDelacroixClubkampf > 0 and zuegePortDelacroixClubkampf < 15:
+- zuegePortDelacroixClubkampf < 15:
     That short? That was an upbeat, not a game. Listen to the pawns, not to the clock. #sprecher:odile #stimmung:nachdenklich
 - seriePortDelacroixClubkampf >= 3:
     You know my song by now. Sing it slower next time, and you'll hear the wrong note. #sprecher:odile #stimmung:nachdenklich

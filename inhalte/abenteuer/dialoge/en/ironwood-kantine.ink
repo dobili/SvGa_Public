@@ -227,7 +227,7 @@ For the pin, pal? On my steel board. #sprecher:bigJoe #stimmung:laechelt
 {
 - serieIronwoodClubkampf >= 3:
     You don't give in. I know that from your mom. Another one? #sprecher:bigJoe #stimmung:laechelt
-- zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+- zuegeIronwoodClubkampf < 15:
     That wasn't a shift, pal, that was a coffee break. Another one? #sprecher:bigJoe #stimmung:laechelt
 - serieIronwoodClubkampf == 2:
     Still holding, pal. Another one? #sprecher:bigJoe #stimmung:laechelt
@@ -241,7 +241,7 @@ For the pin, pal? On my steel board. #sprecher:bigJoe #stimmung:laechelt
     - serieIronwoodClubkampf >= 3:
         {hatKarteFaktorenwaage:Take the Factor Scales along. They show you what you give and what you get for it.|Ask yourself before every trade: what do I give, what do I get for it?} #sprecher:ambrose #stimmung:nachdenklich
         He can hold on. You have to do the arithmetic. #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeIronwoodClubkampf > 0 and zuegeIronwoodClubkampf < 15:
+    - zuegeIronwoodClubkampf < 15:
         Steel doesn't give way in ten minutes. Take your time with him. #sprecher:ambrose #stimmung:nachdenklich
     - serieIronwoodClubkampf == 2:
         You push in one place, and that's exactly where he's standing. #sprecher:ambrose #stimmung:nachdenklich

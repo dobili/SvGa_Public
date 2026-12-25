@@ -202,7 +202,7 @@ Let's see what you have against it. #sprecher:lin #stimmung:laechelt
 {
 - serieSiliconBayClubkampf >= 3:
     You keep coming back. I can't teach that to any program. #sprecher:lin #stimmung:laechelt
-- zuegeSiliconBayClubkampf > 0 and zuegeSiliconBayClubkampf < 15:
+- zuegeSiliconBayClubkampf < 15:
     A short game. Those are the ones I used to learn the most from. #sprecher:lin #stimmung:laechelt
 - serieSiliconBayClubkampf == 2:
     Another one for my notebook. I write down the ones I win, too. #sprecher:lin #stimmung:laechelt
@@ -214,7 +214,7 @@ Let's see what you have against it. #sprecher:lin #stimmung:laechelt
     {
     - serieSiliconBayClubkampf >= 3:
         {hatKarteZielkompass:Take the Goal Compass along. When the book ends, it tells you whether you've arrived.|Center, development, king. Check all three when the book ends.} #sprecher:ambrose #stimmung:laechelt
-    - zuegeSiliconBayClubkampf > 0 and zuegeSiliconBayClubkampf < 15:
+    - zuegeSiliconBayClubkampf < 15:
         She only looked it up, {held}. Play something that isn't on the page. #sprecher:ambrose #stimmung:laechelt
     - serieSiliconBayClubkampf == 2:
         The same quiet page again. Fold down a corner, {held}. #sprecher:ambrose #stimmung:laechelt

@@ -344,13 +344,13 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
 {wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
 {odetteGetroffen: -> flohmarkt_angebot}
 ~ odetteGetroffen = true
-Lamps, crates and a bicycle without a chain lie on the tables. In front of the RV an old lady sits on a camping chair and laughs. #sprecher:erzaehler
+Lamps, crates and a bicycle without a chain lie on the tables. In front of the RV an old lady sits on a camping chair and laughs. #sprecher:erzaehler #gehe:held>odette
 Odette Finch. Problem booklets, fifty cents apiece. #sprecher:odette #stimmung:laechelt
 But first I'll set you a trap. #sprecher:odette #stimmung:laechelt
 -> flohmarkt_angebot
 
 === flohmarkt_angebot ===
-Mate in one. Looks like stalemate, but it isn't. #sprecher:odette #stimmung:laechelt
+Mate in one. Looks like stalemate, but it isn't. #sprecher:odette #stimmung:laechelt #gehe:held>odette
 I've got three of them, each one meaner than the last. #sprecher:odette #stimmung:lacht
 // Dialogprüfung, 17.11.2026: Auf dem ersten Weg schweigt Ambrose bis zur Fährstelle.
 {faehrsteinGesehen and ambroseDa(): Puzzles like these used to run in the newspapers. Beautiful and mean. #sprecher:ambrose #stimmung:laechelt}

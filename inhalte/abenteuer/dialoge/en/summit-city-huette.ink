@@ -254,7 +254,7 @@ Then I'll say no more. #sprecher:ambrose #stimmung:lacht
 - serieSummitCityClubkampf >= 3:
     Lost. And you're still sitting there. #sprecher:ward #stimmung:nachdenklich
     Good. That's the part I can't teach anyone. #sprecher:ward #stimmung:nachdenklich
-- zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+- zuegeSummitCityClubkampf < 15:
     Lost, and we hardly saw the endgame. #sprecher:ward #stimmung:nachdenklich
     Did you see where it tipped? #sprecher:ward #stimmung:nachdenklich
 - serieSummitCityClubkampf == 2:
@@ -272,7 +272,7 @@ Again, once you know. Not before. #sprecher:ward #stimmung:nachdenklich
     {
     - serieSummitCityClubkampf >= 3:
         {hatKarteEndspielkompass:Take the Endgame Compass along. Nobody on a mountain is ashamed of a compass.|King forward, count the passed pawns, opposition. Tell yourself that when the queens are gone.} #sprecher:ambrose #stimmung:nachdenklich
-    - zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < 15:
+    - zuegeSummitCityClubkampf < 15:
         She wanted to go into the endgame with you. Next time, come along. #sprecher:ambrose #stimmung:nachdenklich
     - serieSummitCityClubkampf == 2:
         Two games, two spots. Put them side by side. #sprecher:ambrose #stimmung:nachdenklich

@@ -34,7 +34,7 @@ Squares in pink and blue, a yellow sun, and right in the middle a blue knight. T
 -> ambrose_dazu
 
 === stadtpark ===
-Someone has drawn a chessboard on the path, brightly colored and only nine squares big. A blue knight stands in the middle, and the sun is shining next to it. #sprecher:erzaehler
+Someone has drawn a chessboard on the path, brightly colored and only nine squares big. A blue knight stands in the middle, with a yellow sun next to it. #sprecher:erzaehler
 {
 - kreidenachtErledigt:
     Even after the night in the old subway station, it's still standing in the middle. On nine squares, it can't go anywhere. #sprecher:erzaehler

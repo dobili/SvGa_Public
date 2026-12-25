@@ -34,7 +34,7 @@ Kästchen in Rosa und Blau, eine gelbe Sonne und mittendrin ein blauer Springer.
 -> ambrose_dazu
 
 === stadtpark ===
-Jemand hat ein Schachbrett auf den Weg gemalt, bunt und nur neun Felder groß. In der Mitte steht ein blauer Springer, daneben scheint die Sonne. #sprecher:erzaehler
+Jemand hat ein Schachbrett auf den Weg gemalt, bunt und nur neun Felder groß. In der Mitte steht ein blauer Springer, daneben ist eine gelbe Sonne. #sprecher:erzaehler
 {
 - kreidenachtErledigt:
     Auch nach der Nacht im alten U-Bahnhof steht er noch in der Mitte. Auf neun Feldern kommt er nirgendwohin. #sprecher:erzaehler

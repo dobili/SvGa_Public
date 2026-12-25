@@ -261,6 +261,10 @@ Quellen der Stellungen (`Startstellung`): `abbildung` (Buchabbildung des Clubkap
   Prüfung einige Sekunden und nicht jede liefert eine passende Stellung; mit der
   WebAssembly-Engine auf einem Kern wäre es ein Vielfaches.
 - **Kein Wiedereinstieg** (R14, Punkt 1).
+- **Benefiz-Simultan Port Delacroix mit Uhren (25.12.2026):** Brett 1 mit 15, Brett 2 mit 8,
+  Brett 3 mit 3 Minuten ohne Zuschlag, weil die anderen Uhren laufen. Zeit abgelaufen heißt: dieses
+  Brett ist verloren, weiter am nächsten. Nach dem ersten Durchgang gilt es als gespielt, auch mit
+  null Punkten (`mindestens: 0`).
 - **Prüfung:** `python -m pipeline.abenteuer.kurzformate` bewertet alle Startstellungen einmal
   mit derselben Engine wie die App (Fenster wie oben, Spielraum 0,1; auch die Simultanbretter).
 - **Einsatz (17.11.2026):** Etwa ein Drittel der ganzen Straßen- und Nebenpartien ist kurz:

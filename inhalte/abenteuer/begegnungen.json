@@ -3574,6 +3574,10 @@
         "art": "vorrat",
         "format": "stellungsduell"
       },
+      "zeit": {
+        "sekunden": 900,
+        "zuschlag": 0
+      },
       "kartenErlaubt": false,
       "zaehltFuerApp": false
     },
@@ -3590,6 +3594,10 @@
         "art": "vorrat",
         "format": "stellungsduell"
       },
+      "zeit": {
+        "sekunden": 480,
+        "zuschlag": 0
+      },
       "kartenErlaubt": false,
       "zaehltFuerApp": false
     },
@@ -3605,6 +3613,10 @@
       "startstellung": {
         "art": "vorrat",
         "format": "stellungsduell"
+      },
+      "zeit": {
+        "sekunden": 180,
+        "zuschlag": 0
       },
       "kartenErlaubt": false,
       "zaehltFuerApp": false,

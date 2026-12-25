@@ -3081,3 +3081,15 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
 - **Marktstände Ironwood:** Kisten stehen auf der Theke unter der Markise. **Bude im Steinbruch:**
   Pinnwand und Garderobe nebeneinander. **Henrik Dahl** trägt seine eigene Figur, `portraetfigur.py`
   meldet vergessene Ersatzbilder.
+
+## Benefiz-Simultan mit drei Uhren (25.12.2026)
+
+- **Idee des Autors:** Wer an drei Brettern spielt, dem läuft an den anderen die Zeit davon. Brett 1 (Lou)
+  hat 15 Minuten, Brett 2 (Junge aus dem Notzelt) 8, Brett 3 (Remy) 3. Jede Uhr startet nach dem ersten
+  Zug an ihrem Brett. Es sind sechs eigene Züge je Brett, also am dritten etwa 30 Sekunden je Zug.
+- **Zeit abgelaufen:** Dieses Brett ist verloren, es geht am nächsten weiter.
+- **Nach dem ersten Durchgang gilt es als gespielt,** auch mit null Punkten (`mindestens: 0` in
+  `partieformen.json`). Früher brauchte es zwei Punkte. Wer es früher bestanden hat, behält das.
+- **Behobener Fehler:** Die App schrieb nur `simultanPunkte`, der Dialog las
+  `portDelacroixSimultanPunkte` und fand immer 0. Jetzt schreibt sie beide.
+- Die anderen Simultane (Capital Arena, Maple Falls, Summit City, Strandturnier) bleiben ohne Uhr.

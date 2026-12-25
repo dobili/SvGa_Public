@@ -25,6 +25,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
 VAR tabletNachtGesehen = false
+VAR aussageGesehen = false
 VAR held = "Du"
 VAR glasbrueckeGesehen = false
 VAR buchseiten = 0
@@ -70,6 +71,8 @@ VAR versoehnungGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+// Von der App gesetzt; die Morgenblöcke der Tagesabläufe beginnen um 5, „tageszeit“ heißt bis 6 noch „nacht“.
+VAR stunde = 12
 VAR ablauf = "szene"
 === kowalczyk ===
 {not amplatz: -> kowalczyk_unterwegs}
@@ -195,7 +198,10 @@ Auf dem Boden glänzt ein Anstecker: „ZERO – Spiel wie die Zukunft.“ #spre
 }
 In der Mitte der Brücke liegt etwas auf dem Glas. Klein, hautfarben, wie ein Kieselstein, ein Ohrstöpsel. #sprecher:erzaehler
 Er ist schwerer, als er sein sollte. An einer Seite ist ein winziges Loch, darin glänzt etwas Metallenes. #sprecher:erzaehler
-{tabletNachtGesehen:
+{
+- aussageGesehen:
+    Seit Novas Aussage weißt du, was das ist. Dieser hier spricht mit niemandem mehr. #sprecher:erzaehler
+- tabletNachtGesehen:
     Hat jemand verloren, denkst du. #sprecher:erzaehler
 - else:
     Hat jemand verloren. #sprecher:juno #stimmung:nachdenklich
@@ -287,19 +293,26 @@ Weiß hat die Dame schon draußen, und der Chat stimmt über meinen Zug ab. #spr
 - else:
     Gut gespielt! Der Chat war heute auf meiner Seite. #sprecher:kiki #stimmung:froh
 }
-Der Chat jubelt. Dann friert das Bild auf dem Laptop ein. #sprecher:erzaehler
-Am Funkmast neben der Brücke blinkt eine rote Leuchte: „Testfeld Signal“. #sprecher:erzaehler
-Das ist jedes Mal so, wenn die da testen. Perfect Move sponsert mich. #sprecher:kiki #stimmung:still
-Ich frage lieber nicht, was sie testen. #sprecher:kiki #stimmung:still
-{(not abschiedGesehen and not ambroseSchweigt()):
-    Ein Mast, der blinkt, wenn Bilder abreißen. Merk ihn dir. #sprecher:ambrose #stimmung:nachdenklich
+// Nach Novas Aussage (Prüfrunde 24.12.2026): keine Tests mehr, kein Geld von Perfect Move.
+{aussageGesehen:
+    Der Chat jubelt, und das Bild auf dem Laptop läuft einfach weiter. #sprecher:erzaehler
+    Früher ist es an der Stelle eingefroren. Seit Nova geredet hat, kein einziges Mal. #sprecher:kiki #stimmung:froh
+    Den Sponsor hab ich auch gewechselt. Jetzt sind es Kekse. #sprecher:kiki #stimmung:lacht
+- else:
+    Der Chat jubelt. Dann friert das Bild auf dem Laptop ein. #sprecher:erzaehler
+    Am Funkmast neben der Brücke blinkt eine rote Leuchte: „Testfeld Signal“. #sprecher:erzaehler
+    Das ist jedes Mal so, wenn die da testen. Perfect Move sponsert mich. #sprecher:kiki #stimmung:still
+    Ich frage lieber nicht, was sie testen. #sprecher:kiki #stimmung:still
+    {(not abschiedGesehen and not ambroseSchweigt()):
+        Ein Mast, der blinkt, wenn Bilder abreißen. Merk ihn dir. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 Hier, ein Foto vom Ringlicht, signiert. Der Chat mochte dich. #sprecher:kiki #stimmung:froh
 ~ gibFund("fotoLive")
 -> END
 
 === stream_danach ===
-{~Der Chat fragt nach dir. Ich sage, du bist auf Reisen.|Das Signal bricht immer noch ab. Ich hab mich fast daran gewöhnt.|{abschiedGesehen:Dein Finale lief bei mir im Stream. Der Chat hat noch nie so lange nichts geschrieben.|Spielst du mal bei einem großen Turnier? Dann sitze ich vielleicht im Publikum.}} #sprecher:kiki #stimmung:laechelt
+{~Der Chat fragt nach dir. Ich sage, du bist auf Reisen.|{aussageGesehen:Das Signal hält. Ich trau mich kaum, es laut zu sagen.|Das Signal bricht immer noch ab. Ich hab mich fast daran gewöhnt.}|{abschiedGesehen:Dein Finale lief bei mir im Stream. Der Chat hat noch nie so lange nichts geschrieben.|Spielst du mal bei einem großen Turnier? Dann sitze ich vielleicht im Publikum.}} #sprecher:kiki #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Sammelstellen an der Raststätte
@@ -470,7 +483,7 @@ Stream ist aus. Der Chat schläft. Fast. #sprecher:kiki #stimmung:lacht
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === kowalczyk_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {kowalczykGetroffen:Kowalczyk|Eine Fernfahrerin mit Armen wie Big Joe} steht im Rasthaus am Kaffeeautomaten und wartet auf den zweiten Becher. #sprecher:erzaehler
     Der erste Becher ist für die Augen. Der zweite für den Kopf. #sprecher:kowalczyk #stimmung:laechelt
 - tageszeit == "tag":

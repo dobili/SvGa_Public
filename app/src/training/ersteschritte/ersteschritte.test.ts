@@ -47,6 +47,12 @@ describe("Erste Schritte: Aufgaben", () => {
         `ersteschritte.${kennung}`,
         `ersteschritte.${kennung}.regel`,
         ...aufgaben.map((_, i) => `ersteschritte.${kennung}.${i + 1}`),
+        // Wo ein erlaubter Zug falsch sein kann, sagt ein Satz, woran es liegt.
+        ...aufgaben.flatMap((a, i) =>
+          a.art === "zug" && a.ziel !== "ausSchach"
+            ? [`ersteschritte.${kennung}.${i + 1}.falsch`]
+            : [],
+        ),
       ];
       for (const s of schluessel) {
         expect(de, s).toHaveProperty([s]);
@@ -57,6 +63,15 @@ describe("Erste Schritte: Aufgaben", () => {
 });
 
 describe("Erste Schritte: Züge", () => {
+  it("ein Bauer, der am Stern vorbeizieht, meldet es statt stumm hängen zu bleiben", () => {
+    const aufgabe = LEKTIONEN.find((l) => l.kennung === "bauer")?.aufgaben[1];
+    if (aufgabe?.art !== "sammeln") throw new Error("Bauer, Aufgabe 2 fehlt");
+    const stand = { fen: aufgabe.fen, offen: aufgabe.sterne };
+    expect(lektionszug(aufgabe, stand, "e2", "e3")?.fehler).toBe("vorbei");
+    expect(lektionszug(aufgabe, stand, "e2", "f3")?.fehler).toBe("vorbei");
+    expect(lektionszug(aufgabe, stand, "e2", "d3")?.geloest).toBe(true);
+  });
+
   it("in der zweiten Rochadestellung ist die kurze Rochade verboten, wie es der Text sagt", () => {
     const aufgabe = LEKTIONEN.find((l) => l.kennung === "rochade")?.aufgaben[1];
     if (!aufgabe) throw new Error("Rochadestellung fehlt");

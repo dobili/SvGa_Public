@@ -110,7 +110,7 @@ Nets hang on the rack to dry. One has a hole in it the size of a fist. #sprecher
 The beacon on the rocky point is dark. The battery is missing from the box. #sprecher:erzaehler
 It's been out since the autumn storm. You can only get the battery over in Silicon Bay. #sprecher:delphine #stimmung:nachdenklich
 // Plausibilität Nebenquests (11.12.2026): Delphine bittet darum, die Fischerkasse zahlt (Münzen der Quest).
-In a winter wind the fishermen otherwise come home in the dark. Will you bring one? Whoever gets it going again gets the fishermen's kitty, it's in the box under the light. #sprecher:delphine #stimmung:nachdenklich
+When the winter wind blows, the fishermen have to come home in the dark. Will you bring one? Whoever gets it going again gets the fishermen's kitty, it's in the box under the light. #sprecher:delphine #stimmung:nachdenklich
 -> END
 
 === leuchtfeuer_einsetzen ===
@@ -154,17 +154,17 @@ A little tin finch hangs from a post. Below it, stuck in the sand, is a white bo
 === old_pete_unterwegs ===
 {
 - tageszeit == "morgen":
-    {peteGetroffen:Old Pete|An old man in a woolly hat} is standing by the bollard, looking across at the ferry. #sprecher:erzaehler
+    {peteGetroffen:Old Pete|An old man in a knit cap} is standing by the bollard, looking across at the ferry. #sprecher:erzaehler
     First see who's coming. Then the nets. #sprecher:oldPete #stimmung:laechelt
 - tageszeit == "tag":
-    {peteGetroffen:Old Pete|An old man in a woolly hat} is standing by the barrels, peeling an apple with his pocketknife. #sprecher:erzaehler
+    {peteGetroffen:Old Pete|An old man in a knit cap} is standing by the barrels, peeling an apple with his pocketknife. #sprecher:erzaehler
     Lunch. At one I'm back at the nets.{not netzeBestanden: Come by, four eyes find the hole faster.} #sprecher:oldPete #stimmung:laechelt
 - tageszeit == "abend":
-    {peteGetroffen:Old Pete|An old man in a woolly hat} is standing at the beacon, looking out over the water. #sprecher:erzaehler
+    {peteGetroffen:Old Pete|An old man in a knit cap} is standing at the beacon, looking out over the water. #sprecher:erzaehler
     In the evening I count the boats coming home. All of them today. #sprecher:oldPete #stimmung:laechelt
     {not netzeBestanden: From nine tomorrow I'll be looking for the hole in the big net. Four eyes find it faster. #sprecher:oldPete #stimmung:nachdenklich}
 - else:
-    {peteGetroffen:Old Pete|An old man in a woolly hat} is standing at the round table in the stilt house, shuffling a deck of cards. #sprecher:erzaehler
+    {peteGetroffen:Old Pete|An old man in a knit cap} is standing at the round table in the stilt house, shuffling a deck of cards. #sprecher:erzaehler
     At night I play cards against myself. I always lose by a hair. #sprecher:oldPete #stimmung:lacht
     {not netzeBestanden: From nine tomorrow I'll be looking for the hole in the big net. Four eyes find it faster. #sprecher:oldPete #stimmung:nachdenklich}
 }

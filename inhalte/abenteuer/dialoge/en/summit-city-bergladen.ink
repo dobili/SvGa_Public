@@ -16,7 +16,7 @@ VAR abschiedGesehen = false
     The mountain shop smells of hemp and wax. Ropes hang from the ceiling, and on the wall are maps of every peak. #sprecher:erzaehler
     // Spieltest Akt 4 (Bündel B, 8.12.2026): Hinter der Theke steht die Aushilfe (Statist ladenhilfe);
     // das Schild sagte „Bedient euch“, als wäre niemand da.
-    On the counter stands a sign: “At Ward's cabin. The assistant takes the money. Stay honest.” #sprecher:erzaehler
+    On the counter stands a sign: “At Ward's hut. The assistant takes the money. Stay honest.” #sprecher:erzaehler
     {not abschiedGesehen:
         The owner would rather play chess than sell. A man after my own heart. #sprecher:ambrose #stimmung:lacht
     }

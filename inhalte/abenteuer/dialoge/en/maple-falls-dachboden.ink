@@ -238,19 +238,27 @@ On the board of light, the pieces arrange themselves into a new position. #sprec
 // Probe als Angebot), „wiedersehen“ (Neues Spiel+, dann die erste Lektion), sonst Ende (Gespräch
 // allein mit Ambrose, ambrose_rat).
 === regeln_menue ===
-- (menue)
+-> menue
+
+// Zurück im Menü eine kurze Zeile (Prüfrunde 24.12.2026): Unter der langen Erklärung lag die letzte
+// Antwort sonst unter dem Rand.
+= nochmal
+What else? #sprecher:ambrose #stimmung:laechelt
+-> menue
+
+= menue
 + [“How do the pieces move?”]
     -> figuren_menue ->
-    -> menue
+    -> nochmal
 + [“What is the goal?”]
     -> regel_ziel ->
-    -> menue
+    -> nochmal
 + [“What is castling?”]
     -> regel_rochade ->
-    -> menue
+    -> nochmal
 + [“What is en passant?”]
     -> regel_en_passant ->
-    -> menue
+    -> nochmal
 + [“That's enough, let's go on.”]
     -> regeln_ende
 
@@ -334,7 +342,8 @@ Black is to move and can go nowhere. No check, no move: that is a draw. Annoying
 === regel_rochade ===
 Castling. Once in the game, king and rook may move together. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade
 The king steps two squares to the side, and the rook comes to stand right beside him on the other side. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade.1
-Only if neither has moved yet, nothing stands in between and the king does not pass through check. To the other side it is called long castling. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
+That only works if neither has moved yet and nothing stands in between. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
+And the king may not be in check, nor step onto an attacked square on his way. To the other side it is called queenside castling. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
 ->->
 
 === regel_en_passant ===
@@ -544,7 +553,7 @@ I learned it from a lost rook, in front of a full coffeehouse. You'll learn it c
     A lost rook is boring. Asking takes one breath. #sprecher:ambrose #stimmung:streng
 // Roman, Kapitel 3 (neu): dieselbe Schrift auf Karte und Kisten; Mrs. Whitlock hat das Brett
 // sechzig Jahre abgestaubt und Ambrose nie gehört. Gibt ihm von Anfang an Schuld und Dank.
-- You turn the card over. On the back, in steep handwriting: “Pointer”. #sprecher:erzaehler
+- You turn the card over. On the back, in steep handwriting: “Pointer.” #sprecher:erzaehler
 The same handwriting as on the boxes. #sprecher:erzaehler #pause
 * [“Who lived here? Before us?”]
 * [“Who wrote that?”]
@@ -565,7 +574,7 @@ From the living room downstairs Mom calls: “{held}? The pizza's warm! And brin
 - nadelMapleFalls == 0 and siegeMapleFallsSamPartie + remisMapleFallsSamPartie == 0: First the boy by the window, then the coach. One must have some order. #sprecher:ambrose #stimmung:laechelt
 - nadelMapleFalls == 0: The coach is waiting. #sprecher:ambrose #stimmung:laechelt
 - not kenntHale: A pin on your collar. In my day there was wine for that; for you there's lemonade. #sprecher:ambrose #stimmung:lacht
-- endeAkt1Gesehen and not ankunftRivertonGesehen: Riverton, child. The forest trail begins at the jetty, and your friend already has her backpack on. #sprecher:ambrose #stimmung:laechelt
+- endeAkt1Gesehen and not ankunftRivertonGesehen: Riverton, child. The forest trail begins at the dock, and your friend already has her backpack on. #sprecher:ambrose #stimmung:laechelt
 - endeAkt1Gesehen: The road goes on, but not today. Get some rest. #sprecher:ambrose #stimmung:laechelt
 - ankunftCedarCreekGesehen: Cedar Creek. A clock you can hear through the ceiling, and a woman who reads footnotes. Your team is waiting there, child. #sprecher:ambrose #stimmung:nachdenklich
 - else: Cedar Creek? I've never heard the name. #sprecher:ambrose #stimmung:lacht
@@ -627,7 +636,7 @@ He has no idea what a fridge is. And he's too proud to ask. #sprecher:erzaehler
 * [“And whose move is it?”]
 - His. #sprecher:ambrose #stimmung:still #pause:3
 At some point you're lying in bed again. #sprecher:erzaehler #stelle:held>13,8>liegt
-Just before your eyes close, you think: Mom was right. White stands better. #sprecher:erzaehler
+Just before your eyes close, you think: Mom was right. White is better. #sprecher:erzaehler
 You just don't know how you know that. #sprecher:erzaehler #musik:ambrose #geraeusch:aus
 // Erstspieler-Durchgang 20.11.2026: Der Morgen war nicht erzählt; draußen hieß es plötzlich „Guten
 // Morgen“, und keine Quest nannte das nächste Ziel. Jetzt der Morgen und der Weg zur Schule.
@@ -681,7 +690,7 @@ You explained it to him, not I. How did you put it? #sprecher:ambrose #stimmung:
 * [“The queen walks alone across an empty square.”]
     And everyone can point at her. While the others calmly set up their people. #sprecher:ambrose #stimmung:laechelt
 * [“I told him how it went for me.”]
-    Two weeks ago you didn't know it yourself. That's why he listened to you. #sprecher:ambrose #stimmung:laechelt
+    A few days ago you didn't know it yourself. That's why he listened to you. #sprecher:ambrose #stimmung:laechelt
 - He's silent for a moment. Then he sounds almost embarrassed. #sprecher:erzaehler
 That was good. Better than I would have explained it. #sprecher:ambrose #stimmung:lacht
 I'd have told him about Morphy, and he'd have fallen asleep. #sprecher:ambrose #stimmung:lacht
@@ -755,7 +764,7 @@ You clear away the final position, piece by piece, carefully, and lay them in th
 The white king is heavy, weighted with lead underneath, and the cross on its crown is a little crooked. #sprecher:erzaehler
 * [“Sit down. You have White.”]
 - Lily walks around the table to the chair across from you. #sprecher:erzaehler #gehe:lilyDachboden>10,6
-She sits right on the edge of it and looks at thirty-two things, none of which mean anything to her. #sprecher:erzaehler #stelle:lilyDachboden>9,7>sitzt:links
+She sits right on the edge of it and looks at thirty-two things. Only the knights mean anything to her. #sprecher:erzaehler #stelle:lilyDachboden>9,6>sitzt:links
 And now? #sprecher:lily #stimmung:nachdenklich
 Light falls through the round window. The dust hangs in the air like something that has decided not to fall. #sprecher:erzaehler
 * [“Don't look at everything. Ask a question.”]

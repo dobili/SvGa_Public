@@ -90,7 +90,7 @@ But we tell the story anyway. It led the people out of the mountain when the lig
 - "remis":
     A draw. Two miners who both made it out again. #sprecher:emmettBramwell #stimmung:laechelt
 - else:
-    Emmett strokes his moustache. #sprecher:erzaehler
+    Emmett strokes his mustache. #sprecher:erzaehler
     You brought the dragon in before you knew where to put it. #sprecher:emmettBramwell #stimmung:laechelt
 }
 + [“One more.”]

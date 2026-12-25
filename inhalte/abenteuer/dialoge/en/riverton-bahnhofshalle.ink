@@ -103,7 +103,7 @@ Now it's right. And I'll give you an extra minute, for the day you need it. #spr
 === harlan_lupe ===
 // Kapitel 19: eine kleine Lupe aus Messing, kein Gerät; Ambrose lobt die Ehrlichkeit, nicht den Nutzen.
 ~ lupeGeschenkt = true
-He reaches into his waistcoat pocket and puts something in your hand. A small brass magnifying glass, the folding kind, rubbed shiny. #sprecher:erzaehler
+He reaches into his vest pocket and puts something in your hand. A small brass magnifying glass, the folding kind, rubbed shiny. #sprecher:erzaehler
 Fifty years of clockwork. You don't see the gears with it. #sprecher:harlan #stimmung:nachdenklich
 You see where it catches. #sprecher:harlan #stimmung:nachdenklich
 With me: I think too long. You're allowed to know that. #sprecher:harlan #stimmung:nachdenklich
@@ -211,7 +211,7 @@ For coins you can get cards for the road here. #sprecher:pops #stimmung:laechelt
 // Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Pops macht mittags eine kurze Pause vor dem
 // Bahnhof und spät abends eine auf dem Bahnsteig. Dort erzählt der Dialog nicht vom Zeitungsstand.
 === pops_unterwegs ===
-{hierKarte == "riverton.aussen" and tageszeit == "nacht":Pops stands on the platform, looking down the tracks, hands in his pockets.|Pops stands outside the station in the sun, eating a sandwich from his own stand.} #sprecher:erzaehler
+{hierKarte == "riverton.aussen" and tageszeit == "nacht":Pops stands on the platform, looking down the tracks, hands in his pockets.|Pops stands outside the station, collar turned up, eating a sandwich from his own stand.} #sprecher:erzaehler
 {tageszeit == "nacht":The last train's gone through. Five minutes of quiet, then I lock the papers away.|Lunch break. My wife says the stand will run off if I don't watch it. It never does.} #sprecher:pops #stimmung:laechelt
 -> END
 
@@ -338,7 +338,7 @@ You're so quiet. Something wrong? #sprecher:juno #stimmung:nachdenklich
 
 === zeitungsstand ===
 Newspapers from three states, a rack of lemonade, and right at the top a shelf of pocket chess sets. #sprecher:erzaehler
-{abschiedGesehen:The local paper's headline reads: “Perfect Move Stripped of Championship”. The chess column has gotten bigger again.|The local paper's headline reads: “Perfect Move Takes Over Park Club”. The chess column has gotten smaller.} #sprecher:erzaehler
+{abschiedGesehen:The local paper's headline reads: “Perfect Move Stripped of Championship.” The chess column has gotten bigger again.|The local paper's headline reads: “Perfect Move Takes Over Park Club.” The chess column has gotten smaller.} #sprecher:erzaehler
 -> END
 
 === fund_zeitungsausschnitt ===

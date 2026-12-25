@@ -1,3 +1,4 @@
+VAR ausgangSiliconBayDash = ""
 // Ort: Lobby des Konzerns in Silicon Bay (Akt 3). Figuren: Victor, der Empfangsroboter.
 //
 // Szenen der Story-Bibel (Abschnitt 20): 56 Die Spielberichte (Quest siliconBay.spielberichte,
@@ -82,7 +83,7 @@ Have you been to Theo yet? He measures everyone – me too. #sprecher:victor #st
     -> wahl
 }
 ~ speicherstiftErhalten = true
-{rivale} is standing in front of you, as if waiting for a while already. Then {rivale} holds out a memory stick. #sprecher:erzaehler
+{rivale} is standing in front of you, as if {rv_er} had been waiting for a while. Then {rv_er} holds out a memory stick. #sprecher:erzaehler
 The academy's game reports. Every game from last year, training and tournament. #sprecher:victor #stimmung:nachdenklich
 Take a look at them. #sprecher:victor #stimmung:nachdenklich
 * [“Why?”]
@@ -101,7 +102,7 @@ Take a look at them. #sprecher:victor #stimmung:nachdenklich
 // falsch“ aus der Story-Bibel (Abschnitt 18.1) steht am Schluss.
 ~ victorFalschGesagt = true
 // Erst ein Satz, dann das Bild (S2, 23.12.2026): Wer jemanden anspricht, soll nicht ohne Antwort einen Tag verlieren.
-I can't stop thinking about Nova's games. Take another look at them. Tomorrow morning at the fountain, okay? #sprecher:victor #stimmung:nachdenklich
+I can't stop thinking about Nova's games. Take another look at them. The morning after next, at the fountain, okay? #sprecher:victor #stimmung:nachdenklich
 In the morning Dash picks you up: you have to see the glass bridge in fog. Below you only white, the piers sticking out. #sprecher:erzaehler #szenenbild:brueckeGlasbrueckeNebel #uhr:10
 In the late afternoon the fog lifts. Dash points at the academy and tells you who trains there and for how long. #sprecher:erzaehler #szenenbild:brueckeGlasbrueckeAbend #uhr:17
 {tabletNachtGesehen:That evening, in the hotel room. You sit on the carpet until midnight, Juno on the phone.|That evening, in the hotel room. Juno and you sit on the carpet until midnight.} #sprecher:erzaehler #uhr:abend #szenenbild:hotelzimmerAbend
@@ -112,10 +113,16 @@ Maybe she's better in tournaments. Some people are. #sprecher:juno #stimmung:nac
 The only move that wins. You only see it fourteen moves later. #sprecher:erzaehler
 * [“That one's too good.”]
 - Can a move be too good? #sprecher:juno #stimmung:ueberrascht
-* [“Okafor wouldn't have found it. Big Joe wouldn't. Would you?”]
-- Ambrose doesn't look at the position. He looks at the tablet on the nightstand, dark. #sprecher:erzaehler
-He doesn't answer right away. #sprecher:erzaehler #pause
-No. Not I. #sprecher:ambrose #stimmung:fern
+* {not ambroseSchweigt()} [“Okafor wouldn't have found it. Big Joe wouldn't. Would you?”]
+* {ambroseSchweigt()} [“Okafor wouldn't have found it. Big Joe wouldn't.”]
+- {ambroseSchweigt():
+    And you? #sprecher:juno #stimmung:nachdenklich
+    You shake your head. #sprecher:erzaehler
+- else:
+    Ambrose doesn't look at the position. He looks at the tablet on the nightstand, dark. #sprecher:erzaehler
+    He doesn't answer right away. #sprecher:erzaehler #pause
+    No. Not I. #sprecher:ambrose #stimmung:fern
+}
 * [Go to sleep]
 - The next morning {rivale} is waiting outside by the fountain, having found the same spots. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 For the first time, {rivale} says it out loud. #sprecher:erzaehler
@@ -125,7 +132,7 @@ The raw data is in the server room. Theo knows the way, ask him. #sprecher:victo
 -> END
 
 === victor_alltag ===
-{~My father asked if you're any good, and I said “yes.” He didn't ask anything else.|I watched you play at Dash's: you laugh while you play. I never measured that.|Look out for Nova. I don't think she has a choice.} #sprecher:victor #stimmung:laechelt
+{~My father asked if you're any good, and I said “yes.” He didn't ask anything else.|{ausgangSiliconBayDash != "":I watched you play Dash|I've watched you play}: you laugh while you play. I never measured that.|Look out for Nova. I don't think she has a choice.} #sprecher:victor #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Empfangsroboter
@@ -154,17 +161,17 @@ Please smile for the camera. #sprecher:empfangsroboter #stimmung:laechelt
 // erst nach der Bergstation kommt, erkennt die Schrift und braucht die Quest nicht mehr.
 {
 - notizbuchseiteFotografiert and victorSeiteGegeben:
-    The display case “Hale – Engineers since 1850”. The page missing here, you know it now. #sprecher:erzaehler
+    The display case “Hale – Engineers since 1850.” The page missing here, you know it now. #sprecher:erzaehler
     -> END
 - notizbuchseiteFotografiert:
-    The display case “Hale – Engineers since 1850”. The notebook lies open; the page is still missing. #sprecher:erzaehler
+    The display case “Hale – Engineers since 1850.” The notebook lies open; the page is still missing. #sprecher:erzaehler
     -> END
 - victorSeiteGegeben: -> vitrine_spaet
 }
 -> vitrine_erstmals
 
 === vitrine_spaet ===
-The display case “Hale – Engineers since 1850”. On a stand lies a notebook, chess moves in two columns. #sprecher:erzaehler
+The display case “Hale – Engineers since 1850.” On a stand lies a notebook, chess moves in two columns. #sprecher:erzaehler
 The right-hand page has been torn out. You know the handwriting: the page was in {rivale}'s book at the mountain station. #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):
     My moves on the left, his reply is missing. We both know where it is. #sprecher:ambrose #stimmung:still
@@ -191,7 +198,7 @@ And the page that's missing. That was his reply. #sprecher:ambrose #stimmung:tra
 
 = seite_fehlt
 My father says the page has always been missing. #sprecher:victor #stimmung:nachdenklich
-{(not abschiedGesehen and not ambroseSchweigt()):{rivale} didn't hear Ambrose. }{rivale} says it because {rivale} sees where you're looking. #sprecher:erzaehler
+{(not abschiedGesehen and not ambroseSchweigt()):{rivale} didn't hear Ambrose. }{rivale} says it because {rv_er} sees where you're looking. #sprecher:erzaehler
 * [“Who wrote this?”]
     -> vitrine_victor
 

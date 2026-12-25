@@ -9,6 +9,7 @@
  */
 import { Download, ListOrdered } from "lucide-react";
 import { useState } from "react";
+import { gegnername } from "../../../engine/gegner";
 import { stufe } from "../../../engine/stufen";
 import { t } from "../../../i18n/sprache";
 import { enginefehler, type Zugurteil } from "../../../spiel/auswertung";
@@ -32,6 +33,7 @@ function usePgnText(partie: Partie, urteile: readonly Zugurteil[]): string {
   const zeichen = new Map(
     urteile.flatMap((u) => (u.zeichen ? [[u.index, u.zeichen] as const] : [])),
   );
+  const { bot, botName } = partie.einstellung;
   const mensch = partie.einstellung.gegner === "mensch";
   const kopf = {
     ereignis: mensch
@@ -39,7 +41,10 @@ function usePgnText(partie: Partie, urteile: readonly Zugurteil[]): string {
       : t("pgn.ereignis", { nummer: s.nummer, name: t(s.name) }),
     // Seit 0.2.140 der Name aus dem Profil, sonst „Leser“.
     leser: mensch ? t("pgn.weiss") : profil.name || t("pgn.leser"),
-    engine: mensch ? t("pgn.schwarz") : t("pgn.engine", { nummer: s.nummer }),
+    // Seit 24.12.2026 der Name des Bots, wie ihn die Partie zeigt.
+    engine: mensch
+      ? t("pgn.schwarz")
+      : (gegnername(bot, botName) ?? t("pgn.engine", { nummer: s.nummer })),
     // Ohne Engine nach Brettfarbe, eingelesene Partien mit ihren Namen (RV2, Befund 4).
     namen: namenNachFarbe(partie, { weiss: t("pgn.weiss"), schwarz: t("pgn.schwarz") }),
   };

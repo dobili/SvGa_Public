@@ -30,6 +30,7 @@ import { Deckwahl } from "./Deckwahl";
 import { Fensterbank } from "./Fensterbank";
 import { Tagebuchseite } from "./Tagebuchseite";
 import { Partieergebniskarte, Rundenergebniskarte } from "./Ergebniskarten";
+import { teilbildplan } from "../teilen/teilbildplan";
 import { Fortsetzungen } from "./Fortsetzungen";
 import { Gedaechtnisstellung } from "./Gedaechtnisstellung";
 import { szeneAus, useOberweltkern } from "./kern";
@@ -119,11 +120,9 @@ export function Oberwelt() {
     vorfuehrung !== null ||
     gedaechtnis !== null ||
     offenerLaden !== null;
-  // Aktseite und Abspann; auch über ihnen keine Meldung (Akt 4, 20.11.2026).
-  const schluss = useSchlussseiten(k, !andereFenster, dialoge);
-  // Neue Karte einblenden, sobald die Welt frei ist (useKartenvorstellung.tsx, 7.12.2026).
+  const schluss = useSchlussseiten(k, !andereFenster, dialoge); // Aktseite, Abspann
   const kartenfrei = welt !== null && !andereFenster && !schluss.offen && meldung === null;
-  const vorstellung = useKartenvorstellung(k, kartenfrei);
+  const vorstellung = useKartenvorstellung(k, kartenfrei); // neue Karte einblenden
   const fensterOffen = andereFenster || schluss.offen || vorstellung.offen;
   useEffect(() => {
     szeneAus(spiel)?.laufenErlaubt(!fensterOffen);
@@ -365,6 +364,7 @@ export function Oberwelt() {
           hinweise={
             stand.ergebniskarte?.art === "partie" ? stand.ergebniskarte.hinweise : undefined
           }
+          teilbild={teilbildplan(ergebnis, welt.daten, stand.held.name)}
           beiWiedereinstieg={(p) => partie.starteWiedereinstieg(ergebnis, p)}
           beiWeiter={() => {
             partie.schliesseErgebnis();

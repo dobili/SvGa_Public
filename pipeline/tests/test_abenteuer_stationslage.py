@@ -4,6 +4,7 @@ from pipeline.abenteuer.heldtiefe import Tiefenmoebel
 from pipeline.abenteuer.sitzplatz import bankplatz, sitzlage
 from pipeline.abenteuer.stationslage import ablaufstationen, befunde, ueberstand, zeichentiefe
 from pipeline.abenteuer.stationslage_geprueft import GEPRUEFT
+from pipeline.abenteuer.stationslage_verborgen import verborgen
 
 
 def test_bankplatz_wie_in_der_app():
@@ -30,6 +31,15 @@ def test_zeichentiefe_meldet_ein_bild_ueber_einer_figur_daneben():
     stuhl = Tiefenmoebel("ca7StuhlRechts", 210, (110, 184, 126, 216), {28: 216, 29: 216}, 200)
     assert [a for a, _ in zeichentiefe(104, 200, 200, (94, 172, 114, 210), [stuhl])] == ["verdeckt"]
     assert zeichentiefe(104, 200, 210.01, (94, 172, 114, 210), [stuhl]) == []
+
+
+def test_verborgen_meldet_lily_hinter_der_truhe():
+    # Schlussszene (24.12.2026): Lily saß am Boden hinter der Truhe, zu sehen war nur das Haar.
+    truhe = Tiefenmoebel("rv8Truhe", 144, (144, 112, 176, 144), {}, 128)
+    assert verborgen((146, 108, 158, 128), 120, [truhe]) == [("verborgen", "zu 80% hinter rv8Truhe")]
+    assert verborgen((146, 87, 158, 107), 103, [truhe]) == []
+    # Ein Bild unter der Figur verdeckt nichts.
+    assert verborgen((146, 108, 158, 128), 150, [truhe]) == []
 
 
 def test_stationen_aus_den_tagesablaeufen():

@@ -17,6 +17,7 @@
  */
 import Phaser from "phaser";
 import {
+  bildpixel,
   deckanteile,
   deckkraftSchritt,
   deckmaskeAus,
@@ -106,6 +107,44 @@ function grenzenVon(bild: Phaser.GameObjects.Image): Rechteck {
   return { x: r.x, y: r.y, breite: r.width, hoehe: r.height };
 }
 
+/** Ein Möbelbild mit seinem Zuschnitt. */
+interface Moebelteil {
+  readonly bild: Phaser.GameObjects.Image;
+  readonly zuschnitt?: Rechteck | undefined;
+}
+
+/** Kantenlänge eines Fachs im Raster der Möbelbilder (Weltpixel). */
+const FACH_PX = 32;
+const rasterfach = (x: number, y: number): string =>
+  `${Math.floor(x / FACH_PX)},${Math.floor(y / FACH_PX)}`;
+
+/** Trägt jedes Bild in alle Fächer ein, die sein Rahmen berührt. */
+function rasterAus(teile: readonly Moebelteil[]): Map<string, Moebelteil[]> {
+  const raster = new Map<string, Moebelteil[]>();
+  for (const teil of teile) {
+    const r = grenzenVon(teil.bild);
+    for (let y = Math.floor(r.y / FACH_PX); y * FACH_PX < r.y + r.hoehe; y++)
+      for (let x = Math.floor(r.x / FACH_PX); x * FACH_PX < r.x + r.breite; x++) {
+        const fach = `${x},${y}`;
+        raster.set(fach, [...(raster.get(fach) ?? []), teil]);
+      }
+  }
+  return raster;
+}
+
+/** Hat das Bild an diesem Punkt (Weltpixel) ein deckendes Pixel? */
+export function decktPunkt(
+  bild: Phaser.GameObjects.Image,
+  x: number,
+  y: number,
+  zuschnitt?: Rechteck,
+): boolean {
+  if (!bild.visible || !ueberlappen(grenzenVon(bild), { x, y, breite: 0, hoehe: 0 })) return false;
+  const p = bildpixel(lageVon(bild, zuschnitt), x, y);
+  const maske = p && maskeVon(bild);
+  return !!maske && maske.deckt[p.y * maske.breite + p.x] === 1;
+}
+
 /**
  * Darf das Möbel blenden? Nicht Sitz- und Liegemöbel (ihr Vordergrund deckt mit Absicht) und keine
  * Lichtkegel: Der Durchblick zog sie nachts auf volle Deckkraft zurück, auf dem Dachboden lag um
@@ -121,6 +160,8 @@ export class Durchblick {
   private readonly bilder: Blendbild[] = [];
   /** Sitz- und Liegemöbel: blenden nicht, zählen aber für Zielfelder (`verdecktAuf`). */
   private readonly sitzbilder: { bild: Phaser.GameObjects.Image; zuschnitt?: Rechteck }[] = [];
+  /** Alle Möbelbilder nach Ort (punktVerdeckt); entsteht beim ersten Fragen, Möbel stehen fest. */
+  private raster: Map<string, Moebelteil[]> | null = null;
   private readonly beteiligte = new Set<string>();
   private readonly haeuser = new Map<Moebel, Gucklochhaus>();
 
@@ -248,6 +289,15 @@ export class Durchblick {
         maske !== null && deckanteile(lageVon(bild, zuschnitt), maske, figur).ganz >= ZIEL_ANTEIL
       );
     });
+  }
+
+  /** Liegt über diesem Punkt (Weltpixel) ein deckendes Möbelbild mit größerer Tiefe (scheinwerfer.ts)? */
+  punktVerdeckt(x: number, y: number, tiefe: number): boolean {
+    this.raster ??= rasterAus([...this.bilder, ...this.sitzbilder]);
+    return (this.raster.get(rasterfach(x, y)) ?? []).some(
+      ({ bild, zuschnitt }) =>
+        bild.active && bild.depth > tiefe && decktPunkt(bild, x, y, zuschnitt),
+    );
   }
 
   /** Die sichtbaren Figuren des Gesprächs, die auf der Karte stehen. */

@@ -54,7 +54,7 @@ The games are up there, and sign-up is open. #sprecher:erzaehler #schwenk:held
 
 === schnee_angebot ===
 Snow tournament! Three boards, three opponents from Summit City. Two points, and the Cool Head card is yours. #sprecher:turnierleiterin #stimmung:laechelt
-+ [“I’m in.”]
++ [“I'm in.”]
     -> schnee_start
 + [“Later.”]
     Fine. The list stays open as long as there is snow. #sprecher:turnierleiterin #stimmung:laechelt
@@ -82,12 +82,12 @@ Board one. The clock is running. #sprecher:turnierleiterin #stimmung:neutral
 For the record: {schneeturnierPunkte} out of 3. #sprecher:erzaehler
 You won! Here is your prize: the Cool Head card. Whoever stays calm in the cold stays calm anywhere. #sprecher:turnierleiterin #stimmung:froh
 ~ gibKarte("kuehlerKopf")
-Next winter there will be another snow tournament. I’m counting on you. #sprecher:turnierleiterin #stimmung:laechelt
+Next winter there will be another snow tournament. I'm counting on you. #sprecher:turnierleiterin #stimmung:laechelt
 -> END
 
 === schnee_sieg_ohne_preis ===
 {schneeturnierPunkte} out of 3. As strong as the first time. #sprecher:turnierleiterin #stimmung:froh
-You already have this winter’s prize. Next winter there will be a new one. #sprecher:turnierleiterin #stimmung:laechelt
+You already have this winter's prize. Next winter there will be a new one. #sprecher:turnierleiterin #stimmung:laechelt
 -> END
 
 === schnee_verloren ===
@@ -99,7 +99,7 @@ You already have this winter’s prize. Next winter there will be a new one. #sp
     -> END
 
 === schnee_abgebrochen ===
-The tournament wasn’t finished. Do you want to start again? #sprecher:turnierleiterin #stimmung:neutral
+The tournament wasn't finished. Do you want to start again? #sprecher:turnierleiterin #stimmung:neutral
 + [“Yes, from the start.”]
     -> schnee_start
 + [“Later.”]
@@ -107,16 +107,16 @@ The tournament wasn’t finished. Do you want to start again? #sprecher:turnierl
     -> END
 
 === schnee_gewonnen_schon ===
-You already won this winter’s snow tournament. Your name is at the top of the list. #sprecher:turnierleiterin #stimmung:laechelt
-+ [“I’ll play again anyway.”]
-    Gladly. No prize this time, just for the honour. #sprecher:turnierleiterin #stimmung:lacht
+You already won this winter's snow tournament. Your name is at the top of the list. #sprecher:turnierleiterin #stimmung:laechelt
++ [“I'll play again anyway.”]
+    Gladly. No prize this time, just for the honor. #sprecher:turnierleiterin #stimmung:lacht
     -> schnee_start
 + [“See you next winter.”]
     See you then. #sprecher:turnierleiterin #stimmung:laechelt
     -> END
 
 === schnee_vorbei ===
-The snow tournament is over. Next winter again. #sprecher:turnierleiterin #stimmung:laechelt
+The snow tournament is over. It'll be back next winter. #sprecher:turnierleiterin #stimmung:laechelt
 -> END
 
 // The three opponents at their boards (orte.json summitCity.kitTurnier, solTurnier, haraldsenTurnier;
@@ -131,7 +131,7 @@ The snow tournament is over. Next winter again. #sprecher:turnierleiterin #stimm
 - saisonJahr > schneeturnierJahr:
     Board one is mine. Get the tournament director to sign you up, then we play. #sprecher:kit #stimmung:laechelt
 - else:
-    Next winter I'm taking my revenge. #sprecher:kit #stimmung:lacht
+    Next winter I'm getting my rematch. #sprecher:kit #stimmung:lacht
 }
 -> END
 
@@ -165,10 +165,10 @@ The snow tournament is over. Next winter again. #sprecher:turnierleiterin #stimm
 
 === strand_angebot ===
 Beach tournament! Three boards, three opponents. Two points, and the Time-Out card is yours. #sprecher:turnierleiterin #stimmung:laechelt
-+ [“I’m in.”]
++ [“I'm in.”]
     -> strand_start
 + [“Later.”]
-    Fine. The list stays open as long as it’s summer. #sprecher:turnierleiterin #stimmung:laechelt
+    Fine. The list stays open as long as it's summer. #sprecher:turnierleiterin #stimmung:laechelt
     -> END
 
 === strand_start ===
@@ -193,12 +193,12 @@ Board one. The clock is running. #sprecher:turnierleiterin #stimmung:neutral
 For the record: {strandturnierPunkte} out of 3. #sprecher:erzaehler
 You won! Here is your prize: the Time-Out card, for the game where it counts. #sprecher:turnierleiterin #stimmung:froh
 ~ gibKarte("auszeit")
-Next summer there will be another beach tournament. I’m counting on you. #sprecher:turnierleiterin #stimmung:laechelt
+Next summer there will be another beach tournament. I'm counting on you. #sprecher:turnierleiterin #stimmung:laechelt
 -> END
 
 === strand_sieg_ohne_preis ===
 {strandturnierPunkte} out of 3. As strong as the first time. #sprecher:turnierleiterin #stimmung:froh
-You already have this summer’s prize. Next summer there will be a new one. #sprecher:turnierleiterin #stimmung:laechelt
+You already have this summer's prize. Next summer there will be a new one. #sprecher:turnierleiterin #stimmung:laechelt
 -> END
 
 === strand_verloren ===
@@ -210,7 +210,7 @@ You already have this summer’s prize. Next summer there will be a new one. #sp
     -> END
 
 === strand_abgebrochen ===
-The tournament wasn’t finished. Do you want to start again? #sprecher:turnierleiterin #stimmung:neutral
+The tournament wasn't finished. Do you want to start again? #sprecher:turnierleiterin #stimmung:neutral
 + [“Yes, from the start.”]
     -> strand_start
 + [“Later.”]
@@ -218,14 +218,14 @@ The tournament wasn’t finished. Do you want to start again? #sprecher:turnierl
     -> END
 
 === strand_gewonnen_schon ===
-You already won this summer’s beach tournament. Your name is at the top of the list. #sprecher:turnierleiterin #stimmung:laechelt
-+ [“I’ll play again anyway.”]
-    Gladly. No prize this time, just for the honour. #sprecher:turnierleiterin #stimmung:lacht
+You already won this summer's beach tournament. Your name is at the top of the list. #sprecher:turnierleiterin #stimmung:laechelt
++ [“I'll play again anyway.”]
+    Gladly. No prize this time, just for the honor. #sprecher:turnierleiterin #stimmung:lacht
     -> strand_start
 + [“See you next summer.”]
     See you then. #sprecher:turnierleiterin #stimmung:laechelt
     -> END
 
 === strand_vorbei ===
-The beach tournament is over. Next summer again. #sprecher:turnierleiterin #stimmung:laechelt
+The beach tournament is over. It'll be back next summer. #sprecher:turnierleiterin #stimmung:laechelt
 -> END

@@ -22,7 +22,7 @@ VAR abschiedGesehen = false
 
 === cafe_kasse ===
 {angesehenCafeKasse:
-    Next to the till stands a tip jar. Someone has dropped a wooden pawn into it. #sprecher:erzaehler
+    Next to the register stands a tip jar. Someone has dropped a wooden pawn into it. #sprecher:erzaehler
 - else:
     ~ angesehenCafeKasse = true
     An old cash register with a crank. A note beside it reads: “Chess players pay after the game.” #sprecher:erzaehler
@@ -55,7 +55,7 @@ VAR abschiedGesehen = false
     A list of results is tucked under the laptop. Almost every game ended in a draw. #sprecher:erzaehler
 - else:
     ~ angesehenPolizeiLaptopSchreibtisch = true
-    A closed laptop with a sticker on it. It says: “Police Chess Club, since 1962”. #sprecher:erzaehler
+    A closed laptop with a sticker on it. It says: “Police Chess Club, since 1962.” #sprecher:erzaehler
 }
 -> END
 
@@ -64,7 +64,7 @@ VAR abschiedGesehen = false
     A postcard sticks halfway out of the slot. It has a single move written on it. #sprecher:erzaehler
 - else:
     ~ angesehenPostBriefkasten = true
-    A mailbox with a narrow slot. A note above it reads: “Correspondence chess, please post here.” #sprecher:erzaehler
+    A mailbox with a narrow slot. A note above it reads: “Correspondence chess: please mail here.” #sprecher:erzaehler
     {not abschiedGesehen:
         Correspondence chess. One move a week. #sprecher:ambrose #stimmung:laechelt
         I would have the time for it. #sprecher:ambrose #stimmung:laechelt
@@ -79,7 +79,7 @@ VAR abschiedGesehen = false
     At the very bottom of the chest lies a wooden chess piece. The king has lost the cross on his crown. #sprecher:erzaehler
 - else:
     ~ angesehenTurnhalleTruhe = true
-    An old wooden chest full of skipping ropes and cones. A single gym shoe lies on top. #sprecher:erzaehler
+    An old wooden chest full of jump ropes and cones. A single sneaker lies on top. #sprecher:erzaehler
 }
 -> END
 

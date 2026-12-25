@@ -162,4 +162,7 @@ OHNE: dict[tuple[str, str], str] = {
     ("clubpartien.ink", "haraldsen_partie_danach"): BOT_NACHHER,
     ("desert-springs-garage.ink", "dot_partie"): NEBENBEI + " (Dot kündigt ihren Lieblingstrick an)",
     ("summit-city-huette.ink", "kit_partie"): NEBENBEI + " (Kit kündigt ihr Endspiel an)",
+    # Trost nach verlorenem Clubkampf (24.12.2026): eine Merkfrage für die nächste Partie, keine Erklärung.
+    ("silicon-bay-akademie.ink", "lin_nach_niederlage"): NEBENBEI + " (Merkfrage vor der nächsten Partie)",
+    ("summit-city-huette.ink", "ward_nach_niederlage"): NEBENBEI + " (Merkfrage vor der nächsten Partie)",
 }

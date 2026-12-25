@@ -85,6 +85,9 @@ Seit Ende November prüfen eigene Werkzeuge, ob Außenkarten wie Landschaft wirk
 - `figurensperre.py`, `engstelle.py`, `feinmasken_pruefung.py`, `durchlass.py`: Niemand und nichts
   versperrt den Weg; Ziele, die nur durch eine Lücke genau in Körperbreite erreichbar sind, werden
   gemeldet.
+- `bitreihen.py`, `fusspunkte.py`: Rechenhilfen dazu. Eine Kartenreihe ist eine Ganzzahl (Bit x =
+  Spalte x), freie Plätze und erreichbare Flächen entstehen reihenweise; die Regeln stehen weiter in
+  `engstelle.py`. `inkfluss.py` zerlegt jede Dialogdatei nur einmal, das Ergebnis ist unveränderlich.
 - `kopfkachel.py`, `fussstreifen.py`: Seit Figuren nur noch ihren Fußstreifen sperren, kann der
   Held dicht hinter ihnen vorbei. Die Prüfungen melden Bereiche, die dadurch erst erreichbar
   wurden.

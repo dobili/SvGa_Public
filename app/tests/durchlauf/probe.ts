@@ -8,7 +8,7 @@
  * PROBE_VARIABLEN (JSON, überschreibt Dialogvariablen), PROBE_STUNDE (Spieluhr am zweiten Spieltag;
  * für Figuren nach dem Tagesablauf, etwa Kit und Sol abends vor dem Plakat in Summit City),
  * PROBE_FELD (Startfeld des Helden „x,y,richtung“, etwa über Ward an der Bank: 41,35,unten),
- * PROBE_FORMAT=quer (Querformat), PROBE_HELDFIGUR (heldin-0, held-0), RENN_MESSUNG=1 (rennmessung.ts).
+ * PROBE_STANDFELDER='{"protokoll":[…]}' (Felder des Spielstands), PROBE_FORMAT=quer (Querformat), PROBE_HELDFIGUR (heldin-0, held-0), RENN_MESSUNG=1 (rennmessung.ts).
  * Abhängigkeiten: simstand.ts, welt.ts, eingabe.ts, messung.ts, schwach.ts, e2e/abenteuer-affe.ts.
  */
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -124,7 +124,9 @@ export async function starteProbe(
     await seite.addInitScript("window.__gehwegMessung = true;");
   // Rennprobe (9.12.2026): Animation und Rahmen von Held und Begleitern (oberwelt/rennmessung.ts).
   if (process.env.RENN_MESSUNG === "1") await seite.addInitScript("window.__rennMessung = true;");
-  await starteMitStand(seite, { ...stand, ...uhr });
+  // PROBE_STANDFELDER (JSON): Felder des Spielstands, die keine Variable sind, etwa `protokoll`.
+  const felder = JSON.parse(process.env.PROBE_STANDFELDER ?? "{}") as Partial<Abenteuerstand>;
+  await starteMitStand(seite, { ...stand, ...uhr, ...felder });
   await schliesseHinweise(seite);
   const lauf: Lauf = {
     seite,

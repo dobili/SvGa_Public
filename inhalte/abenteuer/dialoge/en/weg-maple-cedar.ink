@@ -201,7 +201,7 @@ Otherwise you carry my board all the way to Cedar Creek. #sprecher:nia #stimmung
 
 === nia_duell ===
 // Ambrose schweigt auf dem ersten Weg bis zum Fluss (Roman, Kapitel 10).
-{faehrsteinGesehen and not abschiedGesehen: She had the pieces set up before I could say “Good day”. #sprecher:ambrose #stimmung:ueberrascht}
+{faehrsteinGesehen and not abschiedGesehen: She had the pieces set up before I could say “Good day.” #sprecher:ambrose #stimmung:ueberrascht}
 ~ beginnePartie("wegMapleCedar.nia")
 Nia's pieces are on her board so fast you can barely watch. #sprecher:erzaehler
 -> END
@@ -312,7 +312,7 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
     // Plausibilität Akt 1 (11.12.2026): Walt wusste von der Tafel, ohne dass es ihm jemand sagte.
     // Jetzt hängt sein Zettel auch hier, und er fragt.
     The gate stands ajar. A note on the post: “Whoever solved the board at the edge of town may help.” #sprecher:erzaehler
-    Behind it a man in a green cap waves. “About the note? Solved the board?” You nod. “Then come on in, gate shut.” #sprecher:erzaehler
+    Behind it a man in an orange cap waves. “About the note? Solved the board?” You nod. “Then come on in, gate shut.” #sprecher:erzaehler
     -> END
 - else:
     The gate is shut. A note on the post: “Cows got loose. Out looking. W. Miller.” #sprecher:erzaehler
@@ -393,7 +393,7 @@ In the margin, a small stamp: “Collection W. Finder, please bring to the light
 ~ seite00Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite00")
-{faehrsteinGesehen and not abschiedGesehen: A position the wind brought. Pick it up, you never know. #sprecher:ambrose #stimmung:nachdenklich|The backpack stays silent. #sprecher:erzaehler #pause:2}
+{faehrsteinGesehen and not abschiedGesehen: A position the wind brought. Keep it, you never know. #sprecher:ambrose #stimmung:nachdenklich|The backpack stays silent. #sprecher:erzaehler #pause:2}
 -> END
 
 === finch_bauer_a ===
@@ -574,7 +574,7 @@ The ferrymen played on the stone while they waited. With pebbles – light ones 
 * [“Are the fish biting today?”]
     He pulls in the line. The hook is empty. #sprecher:erzaehler
     They know when I'm coming. #sprecher:silas #stimmung:laechelt
-- I traveled for weeks on roads like that one up there. In a carriage that felt every rut. #sprecher:ambrose #stimmung:nachdenklich
+- I traveled for days on roads like that one up there. In a carriage that felt every rut. #sprecher:ambrose #stimmung:nachdenklich
 By the river, at least, you can think. #sprecher:ambrose #stimmung:nachdenklich
 * [“Where did you travel to?”]
     He doesn't answer right away. #sprecher:erzaehler #pause:2
@@ -616,7 +616,7 @@ The stone with the carved board. You feel the lines more than you see them. #spr
 // auf dieser Karte nicht mehr (Merker tessaLandstrasseGesehen, tessaFlussGesehen, tessaZedernGesehen).
 === tessa_a ===
 A woman comes running along the road, red in the face. She stops next to you, panting. #sprecher:erzaehler #gehe:tessa>held>rennt
-Three – more – kilometers! Half – way! #sprecher:joggerin #stimmung:laechelt
+Two – more – miles! Half – way! #sprecher:joggerin #stimmung:laechelt
 And off she runs again. #sprecher:erzaehler #gehe:tessa>zurueckPark>rennt>nebenbei
 -> END
 

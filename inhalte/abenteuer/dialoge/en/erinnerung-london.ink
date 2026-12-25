@@ -98,7 +98,8 @@ A waiter in a white apron balances a tray of cups between the tables. #sprecher:
 
 === zeitungsleser ===
 {londonSchlussGesehen:
-    The gentleman lowers his newspaper for the first time. The other one lost, and he's laughing. #sprecher:zeitungsleser #stimmung:bitter
+    The gentleman lowers his newspaper for the first time. #sprecher:erzaehler
+    The other one lost, and he's laughing. #sprecher:zeitungsleser #stimmung:bitter
     -> END
 }
 An elderly gentleman holds a newspaper as big as a tablecloth and doesn't look up. #sprecher:erzaehler

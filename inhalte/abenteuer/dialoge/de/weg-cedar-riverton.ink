@@ -25,6 +25,10 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
 
+VAR ankunftSummitGesehen = false
+VAR highwayAufbruchGesehen = false
+VAR junoHeimGesehen = false
+VAR arenaGesehen = false
 VAR buchseiten = 0
 VAR finchFiguren = 0
 VAR wegCedarRivertonTafelBestanden = false
@@ -76,7 +80,7 @@ VAR hierKarte = ""
 === fenwick ===
 {not amplatz: -> fenwick_unterwegs}
 {fenwickGetroffen:
-    {~Immer den Gleisen nach. Der Wald hat Zeit, du auch.|Zähl zuerst, wer verteidigt. Dann greif an.|Grüß Riverton von mir. Und nehmt einen Schirm mit.} #sprecher:fenwick #stimmung:laechelt
+    {~Immer den Gleisen nach. Der Wald hat Zeit, du auch.|Zähl zuerst, wer verteidigt. Dann greif an.|Grüßt Riverton von mir. Und nehmt einen Schirm mit.} #sprecher:fenwick #stimmung:laechelt
     -> END
 }
 ~ fenwickGetroffen = true
@@ -85,7 +89,7 @@ Riverton? Immer den Gleisen nach. #sprecher:fenwick #stimmung:laechelt
 Und merkt euch eins, wenn ihr dort spielen wollt. #sprecher:fenwick #stimmung:laechelt
 Sie zeigt mit dem Apfel auf euch. #sprecher:erzaehler
 Wer angreift, soll zuerst zählen, wer verteidigt. #sprecher:fenwick #stimmung:nachdenklich
-Das wissen wir. #sprecher:juno #stimmung:laechelt
+{junoDabei():Das wissen wir. #sprecher:juno #stimmung:laechelt|Das weißt du längst. #sprecher:erzaehler}
 Das weiß jeder. Bis er angreift. #sprecher:fenwick #stimmung:laechelt
 -> END
 
@@ -126,9 +130,11 @@ Am Wegweiser „Riverton, 3 Meilen“ hängt eine Holztafel mit drei Diagrammen:
 {not gueterzugGesehen: -> gueterzug ->}
 An einer Bude neben den Gleisen sitzt ein Mann in Uniform. Auf einer Kiste ein Brett und eine Uhr mit zwei Zifferblättern. #sprecher:erzaehler
 Pause. Zwanzig Minuten, dann kommt der Elfuhrsieben – wer will? #sprecher:schaffner #stimmung:laechelt
-Ich! #sprecher:juno #stimmung:froh
-Juno spielt, als würde das Haus brennen. Sie verliert einen Läufer, einen Turm, und wirft vor Lachen den König selbst um. #sprecher:erzaehler
-Ich hab die Zeit gewonnen. Mein Läufer ist trotzdem beleidigt. #sprecher:juno #stimmung:froh
+{junoDabei():
+    Ich! #sprecher:juno #stimmung:froh
+    Juno spielt, als würde das Haus brennen. Sie verliert einen Läufer, einen Turm, und wirft vor Lachen den König selbst um. #sprecher:erzaehler
+    Ich hab die Zeit gewonnen. Mein Läufer ist trotzdem beleidigt. #sprecher:juno #stimmung:froh
+}
 -> quinn_angebot
 
 // Kapitel 17: Der Güterzug, lange bevor man ihn sieht; Ambroses erste Andeutung von 1866.
@@ -388,7 +394,7 @@ Zehn Züge gegen Benji. Wer danach besser steht, hat gewonnen. #sprecher:zoe #st
 -> END
 
 === testteam_wald_niederlage ===
-Datenpunkt 4113. Danke. #sprecher:zoe #stimmung:laechelt
+Noch ein Datenpunkt. Danke. #sprecher:zoe #stimmung:laechelt
 {testteamWaldNiederlagen >= 3: -> testteam_wald_genug}
 {not abschiedGesehen:
     Er schlägt, ohne zu schauen. Lass ihn schlagen, und schau du. #sprecher:ambrose #stimmung:nachdenklich
@@ -452,3 +458,7 @@ Schau noch einmal drauf, der nächste Güterzug kommt bald. #sprecher:rosalind #
 {hierKarte == "wegCedarRiverton.zedernwald":Mr. Quinn sitzt auf der Baumstammbank am Gleis|Mr. Quinn sitzt auf der Bank am Stellwerk}, die Mütze neben sich, die Uhr mit den zwei Zifferblättern still auf dem Knie. #sprecher:erzaehler
 {hierKarte == "wegCedarRiverton.zedernwald":Mittagspause.|Dienstschluss.} Die Züge fahren trotzdem, nur ohne meinen Segen. #sprecher:schaffner #stimmung:laechelt
 -> END
+
+// Juno geht hier mit (orte.json `begleiter`, wie junoDabei() in weg-maple-cedar.ink ohne den Anfang von Akt 1).
+=== function junoDabei() ===
+~ return not arenaGesehen and not abschiedGesehen and (not junoHeimGesehen or highwayAufbruchGesehen or ankunftSummitGesehen)

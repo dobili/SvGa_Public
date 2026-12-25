@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kapitel": 7,
- "titel": "Tactics: how to turn small advantages into material",
+ "titel": "Tactics: How to Turn Small Advantages into Material",
  "abschnitte": [
   {
    "nummer": "7.1",
@@ -406,7 +406,7 @@
        "White must interpose the rook on a1."
       ],
       "richtig": 0,
-      "erklaerung": "The rook on h1 controls every square of the king on the first rank. So the king moves up, and Rxa1 follows."
+      "erklaerung": "The rook on h1 controls every square on the first rank that the king could go to. So the king moves up, and Rxa1 follows."
      }
     ]
    }
@@ -837,7 +837,7 @@
     "label": "sec:k7-motive",
     "titel": "The twelve basic motifs"
    },
-   "unterabschnitt": "6. Bait, decoy and clearance",
+   "unterabschnitt": "6. Bait, decoy, and clearance",
    "fen": "r5k1/pp3pp1/3q4/6N1/8/2P5/PP3PP1/4R1KR w - - 0 1",
    "pfeile": [
     {
@@ -922,7 +922,7 @@
     "label": "sec:k7-motive",
     "titel": "The twelve basic motifs"
    },
-   "unterabschnitt": "6. Bait, decoy and clearance",
+   "unterabschnitt": "6. Bait, decoy, and clearance",
    "fen": "r6k/pp3Np1/3q4/8/8/2P5/PP3PP1/4R1K1 b - - 0 2",
    "pfeile": [
     {
@@ -981,7 +981,7 @@
     "label": "sec:k7-motive",
     "titel": "The twelve basic motifs"
    },
-   "unterabschnitt": "6. Bait, decoy and clearance",
+   "unterabschnitt": "6. Bait, decoy, and clearance",
    "fen": "6k1/5r1p/p2N4/nppP2q1/2P5/1P2N3/PQ5P/7K w - - 0 30",
    "pfeile": [
     {
@@ -1045,7 +1045,7 @@
     "label": "sec:k7-motive",
     "titel": "The twelve basic motifs"
    },
-   "unterabschnitt": "6. Bait, decoy and clearance",
+   "unterabschnitt": "6. Bait, decoy, and clearance",
    "fen": "r6k/1p3pRp/8/5N2/8/q7/P4P1P/6QK w - - 0 1",
    "pfeile": [
     {
@@ -1095,7 +1095,7 @@
       "frage": "Why does White sacrifice the rook with 1. Rxh7+?",
       "antworten": [
        "It wins the pawn on h7 and gives White's own king some air.",
-       "It wins the pawn on h7 and hopes that Black won't recapture.",
+       "White wins the pawn on h7 and hopes that Black won't recapture.",
        "It clears the square g7 with check, so that the queen can mate there."
       ],
       "richtig": 2,
@@ -1211,7 +1211,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. Red: the knight attacks the king, rook and bishop at the same time.",
+     "text": ", Black to move. Red: the knight attacks the king, rook, and bishop at the same time.",
      "stil": "normal"
     }
    ],
@@ -1980,7 +1980,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "White to move. Red: the knight on c3, the bishop on g2 and the rook on d1 attack d5 three times. Gray: the pawn on e6, the knight on f6 and the rook on d8 defend it three times.",
+     "text": "White to move. Red: the knight on c3, the bishop on g2, and the rook on d1 attack d5 three times. Gray: the pawn on e6, the knight on f6, and the rook on d8 defend it three times.",
      "stil": "normal"
     }
    ],
@@ -2004,12 +2004,12 @@
      {
       "frage": "Why shouldn't White capture on d5 here?",
       "antworten": [
-       "Because the pawn on d5 is poisoned: afterwards mate is threatened.",
+       "Because the pawn on d5 is poisoned: afterward, mate is threatened.",
        "Because three defenders face three attackers and Black captures with the cheaper material.",
        "Because White would lose the right to castle."
       ],
       "richtig": 1,
-      "erklaerung": "You count not only the number but also the value. In the end, White has given much more material than White got back."
+      "erklaerung": "You count not only the number but also the value. In the end, White has given up much more material than he got back."
      }
     ]
    }
@@ -2434,7 +2434,7 @@
     },
     {
      "art": "text",
-     "text": ". Gray: the knight on e7 blocks g6 and g8.",
+     "text": ". Gray: the knight on e7 covers g6 and g8.",
      "stil": "normal"
     }
    ],
@@ -2460,7 +2460,7 @@
       "antworten": [
        "To win the pawn on h7 and then trade queens.",
        "Because otherwise the queen on h5 would be lost.",
-       "The king must go to h7, and there Rh3 is mate; the knight blocks g6 and g8."
+       "The king must go to h7, and there Rh3 is mate; the knight covers g6 and g8."
       ],
       "richtig": 2,
       "erklaerung": "Kxh7 is the only move. Then the rook comes along the third rank to the h-file: Anastasia's mate."
@@ -2499,7 +2499,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Anastasia's mate. Gray: the knight on e7 blocks g6 and g8. Red: the rook on h3 controls the h-file.",
+     "text": "Anastasia's mate. Gray: the knight on e7 covers g6 and g8. Red: the rook on h3 controls the h-file.",
      "stil": "normal"
     }
    ],
@@ -2594,7 +2594,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Ladder mate. Gray: the rook on b7 blocks the 7th rank. Red: the rook on a8 gives check on the 8th rank.",
+     "text": "Ladder mate. Gray: the rook on b7 controls the 7th rank. Red: the rook on a8 gives check on the 8th rank.",
      "stil": "normal"
     }
    ],
@@ -2679,7 +2679,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Damiano's mate. Red: the queen gives check and controls h8. Gray: the pawn on g6 defends it. The king's own pieces stand on f7, g7 and f8.",
+     "text": "Damiano's mate. Red: the queen gives check and controls h8. Gray: the pawn on g6 defends it. The king's own pieces stand on f7, g7, and f8.",
      "stil": "normal"
     }
    ],
@@ -2722,7 +2722,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "Lolli's mate. Red: the queen gives check and controls h8. Gray: the pawn on f6 defends it. The king's own pieces stand on f7, h7 and f8.",
+     "text": "Lolli's mate. Red: the queen gives check and controls h8. Gray: the pawn on f6 defends it. The king's own pieces stand on f7, h7, and f8.",
      "stil": "normal"
     }
    ],
@@ -3391,7 +3391,7 @@
    "aufgabe": [
     {
      "art": "text",
-     "text": "White is lost. Find the only move that holds the draw, and explain why Black cannot escape it.",
+     "text": "White is losing. Find the only move that holds the draw, and explain why Black cannot escape it.",
      "stil": "normal"
     }
    ],
@@ -3411,7 +3411,7 @@
     },
     {
      "art": "text",
-     "text": ". If Black captures it, with the king or the queen, White is stalemated: the pawn on f2 covers g1, the pawn on h3 covers g2, and the pawn on h2 is blocked. If the king steps aside, the next check follows. White only avoids squares where the rook would be captured with check: the first rank (there the queen or the pawn on f2 captures with promotion) and the square b7. All other moves lose, for example ",
+     "text": ". If Black captures it, with the king or the queen, White is stalemated: the pawn on f2 covers g1, the pawn on h3 covers g2, and the pawn on h2 is blocked. If the king steps aside, the next check follows. White only avoids squares where the rook is captured with check: the first rank (there the queen captures, or the pawn on f2 captures and promotes) and the square b7. All other moves lose, for example ",
      "stil": "normal"
     },
     {
@@ -3465,7 +3465,7 @@
     },
     {
      "art": "text",
-     "text": ", and why would it be mate? Name a concrete pawn move with which Black prevents the mate, and explain why. Which preventive move has White already played?",
+     "text": ", and why would it be mate? Name a concrete pawn move with which Black prevents the mate, and explain why. Which preventive move has White already played himself?",
      "stil": "normal"
     }
    ],
@@ -3481,7 +3481,7 @@
     },
     {
      "art": "text",
-     "text": ", because the pawns on f7, g7 and h7 take all the squares on the 7th rank from the king, and no black piece can then capture on e8 or interpose on f8. A pawn move like ",
+     "text": ", since the pawns on f7, g7, and h7 take all squares on the 7th rank away from the king, and no black piece can then capture on e8 or block on f8. A pawn move like ",
      "stil": "normal"
     },
     {
@@ -3517,7 +3517,7 @@
     },
     {
      "art": "text",
-     "text": ", which blocks the e-file. White has already taken precautions with ",
+     "text": ", which blocks the e-file. White himself has already taken precautions with ",
      "stil": "normal"
     },
     {
@@ -3526,7 +3526,7 @@
     },
     {
      "art": "text",
-     "text": ": if a black rook comes to the first rank with check, the white king has the square h2. Remember: luft costs a pawn move; the back-rank mate costs the game.",
+     "text": ": if a black rook comes to the first rank with check, White's king has the square h2. Remember: luft costs one pawn move, the back-rank mate costs the game.",
      "stil": "normal"
     }
    ],
@@ -3563,7 +3563,7 @@
     },
     {
      "art": "text",
-     "text": ", and the bishop on g5 defends the rook. This is how Morphy's famous Opera Game (Paris 1858) ended; you will play through the whole game in Chapter 11. On the questions: the first move is a ",
+     "text": ", and the bishop on g5 defends the rook. This is how Morphy's famous Opera Game (Paris 1858) ended, which you replay in full in Chapter 11. On the questions: the first move is a ",
      "stil": "normal"
     },
     {
@@ -3573,7 +3573,7 @@
     },
     {
      "art": "text",
-     "text": ": Black must respond. An intermezzo is impossible, because a king in check must be helped at once. The only legal reply is therefore ",
+     "text": ": Black has to react. An intermezzo is impossible, since a king in check must be helped at once. So the only legal reply is ",
      "stil": "normal"
     },
     {
@@ -3582,7 +3582,7 @@
     },
     {
      "art": "text",
-     "text": ". The balance plays no role: White does give the queen for a knight, but the mate ends the game. Remember: if the line ends in mate, material doesn't count.",
+     "text": ". The balance plays no role: White does give the queen for a knight, but the mate ends the game. Remember: if the line ends in mate, no material counts.",
      "stil": "normal"
     }
    ],
@@ -3618,7 +3618,7 @@
     },
     {
      "art": "text",
-     "text": " attacks the king on e8 and the rook on a8. The queen on e7 cannot capture on c7, because the pawn on d7 is in the way. After ",
+     "text": " attacks the king on e8 and the rook on a8. The queen on e7 cannot capture on c7, since the pawn on d7 is in the way. After ",
      "stil": "normal"
     },
     {
@@ -3645,7 +3645,7 @@
     },
     {
      "art": "text",
-     "text": " follows. The knight will hardly get out of the corner again. But even if Black wins it later, White has got a rook for a knight, that is, the exchange. The similar ",
+     "text": " follows. The knight can hardly get back out of the corner. But even if Black wins it later, White has gotten a rook for a knight, that is, the exchange. The similar ",
      "stil": "normal"
     },
     {
@@ -3663,7 +3663,7 @@
     },
     {
      "art": "text",
-     "text": ". Remember: a fork with check leaves your opponent no time to save the second target.",
+     "text": ". Remember: a fork with check gives the opponent no time to save the second target.",
      "stil": "normal"
     }
    ],
@@ -3699,7 +3699,7 @@
     },
     {
      "art": "text",
-     "text": ". No black piece reaches d8, e8 or f8, and the pawns on f7, g7 and h7 block the escape. The queen on a5 cannot get to d8, because its own pawn on b6 is in the way. Remember: with every back-rank move, check which enemy piece can still reach the back rank.",
+     "text": ". No black piece reaches d8, e8, or f8, and the pawns on f7, g7, and h7 block the escape. The queen on a5 cannot get to d8, because its own pawn on b6 is in the way. Remember: with every move to the back rank, check which enemy piece can still reach the back rank.",
      "stil": "normal"
     }
    ],
@@ -3735,7 +3735,7 @@
     },
     {
      "art": "text",
-     "text": " gives check, and the king on e6 and the queen on g8 stand on the same diagonal. The king must move away (the rook on d1 controls d6 and d7, and f7 is still on the diagonal), and then ",
+     "text": " gives check, and the king on e6 and the queen on g8 stand on the same diagonal. The king has to move away (the rook on d1 controls d6 and d7, and f7 is still on the diagonal), and then ",
      "stil": "normal"
     },
     {
@@ -3744,7 +3744,7 @@
     },
     {
      "art": "text",
-     "text": " follows. Remember: a skewer with check is the safest, because the king has to move.",
+     "text": " follows. Remember: a skewer with check is the safest, since the king has to move.",
      "stil": "normal"
     }
    ],
@@ -3756,7 +3756,7 @@
     "loesung": "1. Bb3+!",
     "akzeptiert": [],
     "motiv": "Skewer with check",
-    "text": "1. Bb3+! attacks the king on e6, behind which the queen on g8 stands on the same diagonal. The king must move away, and 2. Bxg8 wins the queen."
+    "text": "1. Bb3+! attacks the king on e6, and the queen on g8 stands behind it on the same diagonal. The king must move away, and 2. Bxg8 wins the queen."
    }
   },
   {
@@ -3780,7 +3780,7 @@
     },
     {
      "art": "text",
-     "text": " pins the queen on d5 to the king on g8, and the bishop is defended by the pawn on b3 and by the queen on c2. Black can only give the queen for the bishop, for example ",
+     "text": " pins the queen on d5 to the king on g8, and the bishop is defended by the pawn on b3 and the queen on c2. Black can only give the queen for the bishop, for example ",
      "stil": "normal"
     },
     {
@@ -3816,7 +3816,7 @@
     },
     {
      "art": "text",
-     "text": ") and only then takes care of the queen. Remember: against an absolutely pinned queen, a defended minor piece is enough.",
+     "text": ") and only then takes care of his queen. Remember: against an absolutely pinned queen, a defended minor piece is enough.",
      "stil": "normal"
     }
    ],
@@ -3828,7 +3828,7 @@
     "loesung": "1. Bc4!",
     "akzeptiert": [],
     "motiv": "Pinning the queen",
-    "text": "1. Bc4! pins the queen on d5 to the king on g8, and the bishop is defended by b3 and by the queen on c2. Black can only give the queen for the bishop; if a knight attacks the queen on c2, White first captures on d5 with check."
+    "text": "1. Bc4! pins the queen on d5 to the king on g8, and the bishop is defended by the pawn on b3 and the queen on c2. Black can only give the queen for the bishop; if a knight attacks the queen on c2, White first captures on d5 with check."
    }
   },
   {
@@ -3870,7 +3870,7 @@
     },
     {
      "art": "text",
-     "text": " or ",
+     "text": ", or ",
      "stil": "normal"
     },
     {
@@ -3888,7 +3888,7 @@
     },
     {
      "art": "text",
-     "text": " follows. If Black interposes the queen with ",
+     "text": " follows. If Black puts the queen in between with ",
      "stil": "normal"
     },
     {
@@ -3906,7 +3906,7 @@
     },
     {
      "art": "text",
-     "text": " captures it. ",
+     "text": " captures. ",
      "stil": "normal"
     },
     {
@@ -3915,7 +3915,7 @@
     },
     {
      "art": "text",
-     "text": " also gives check, even double check, but it leaves the queen alone. Remember: in a discovered check, the moving piece gets a free move. Look for the most valuable target for it.",
+     "text": " also gives check, even double check, but leaves the queen alone. Remember: with a discovered check, the piece moving away has a free move. Look for the most valuable target for it.",
      "stil": "normal"
     }
    ],
@@ -3951,7 +3951,7 @@
     },
     {
      "art": "text",
-     "text": " lures the queen to c8. After ",
+     "text": " decoys the queen to c8. After ",
      "stil": "normal"
     },
     {
@@ -3978,7 +3978,7 @@
     },
     {
      "art": "text",
-     "text": " follow: White gives the rook and wins the queen. If the queen interposes with ",
+     "text": " follow: White gives the rook and wins the queen. If the queen blocks with ",
      "stil": "normal"
     },
     {
@@ -4014,7 +4014,7 @@
     },
     {
      "art": "text",
-     "text": ". Remember: if the fork lacks a second target, lure it to the right square with check.",
+     "text": ". Remember: if the fork is missing a second target, lure it onto the right square with check.",
      "stil": "normal"
     }
    ],
@@ -4026,7 +4026,7 @@
     "loesung": "1. Rc8+!",
     "akzeptiert": [],
     "motiv": "Decoy and fork",
-    "text": "1. Rc8+! lures the queen to c8: after 1... Qxc8, the fork 2. Ne7+ wins the queen; after 1... Qe8, 2. Rxe8# is mate. The immediate 1. Ne7+? fails to 1... Qxe7."
+    "text": "1. Rc8+! decoys the queen to c8: after 1... Qxc8, the fork 2. Ne7+ wins the queen; after 1... Qe8, 2. Rxe8# is mate. The immediate 1. Ne7+? fails to 1... Qxe7."
    }
   },
   {
@@ -4069,7 +4069,7 @@
     },
     {
      "art": "text",
-     "text": " would be mate. So Black must defend the queen and the back rank at the same time with ",
+     "text": " would be mate. So Black has to defend queen and back rank at the same time with ",
      "stil": "normal"
     },
     {
@@ -4078,7 +4078,7 @@
     },
     {
      "art": "text",
-     "text": ", and White stays a piece up. The immediate ",
+     "text": ", and White remains the exchange up. The immediate ",
      "stil": "normal"
     },
     {
@@ -4105,7 +4105,7 @@
     },
     {
      "art": "text",
-     "text": ". Remember: first capture what the overloaded defender is defending, not the defender itself.",
+     "text": ". Remember: first capture what the overloaded defender defends, not the defender itself.",
      "stil": "normal"
     }
    ],
@@ -4117,7 +4117,7 @@
     "loesung": "1. Qxc7!",
     "akzeptiert": [],
     "motiv": "Overloading",
-    "text": "The queen on d8 must defend the knight on c7 and the square e8 at the same time. After 1. Qxc7!, it cannot recapture, because 2. Re8# would follow, and White stays a piece up."
+    "text": "The queen on d8 must defend the knight on c7 and the square e8 at the same time. After 1. Qxc7!, it cannot recapture, because 2. Re8# would follow, and White remains the exchange up."
    }
   },
   {
@@ -4150,7 +4150,7 @@
     },
     {
      "art": "text",
-     "text": ": the black king has no square (the knight covers g8, the rook covers g7), and Black cannot add a defender to h7, because the pawn on c7 blocks the rook on c8 from reaching the 7th rank. Against any black move, ",
+     "text": ": the black king has no square (the knight covers g8, the rook covers g7), and Black cannot defend h7 a second time, since the pawn on c7 blocks the rook on c8's way to the 7th rank. Every black move is met by ",
      "stil": "normal"
     },
     {
@@ -4159,7 +4159,7 @@
     },
     {
      "art": "text",
-     "text": " follows; after ",
+     "text": ", and ",
      "stil": "normal"
     },
     {
@@ -4177,7 +4177,7 @@
     },
     {
      "art": "text",
-     "text": ", ",
+     "text": " by ",
      "stil": "normal"
     },
     {
@@ -4186,7 +4186,7 @@
     },
     {
      "art": "text",
-     "text": ". Remember: not every combination starts with a check, because an unstoppable mate threat is just as forcing.",
+     "text": ". Remember: not every combination starts with check, since an unstoppable mate threat is just as forcing.",
      "stil": "normal"
     }
    ],
@@ -4258,7 +4258,7 @@
     },
     {
      "art": "text",
-     "text": ". The king may not capture the queen, because the knight on h6 covers the square g8. This sequence is called ",
+     "text": ". The king must not capture the queen, because the knight on h6 defends the square g8. This sequence is called ",
      "stil": "normal"
     },
     {
@@ -4268,7 +4268,7 @@
     },
     {
      "art": "text",
-     "text": ". Remember: the queen sacrifice on g8 forces the rook to take the last square from its own king.",
+     "text": ". Remember: the queen sacrifice on g8 forces the rook to take the last square away from its own king.",
      "stil": "normal"
     }
    ],
@@ -4349,7 +4349,7 @@
    "loesung": [
     {
      "art": "text",
-     "text": "Removing the defender: apart from the king, only the knight on f6 covers the square h7. ",
+     "text": "Removing the defender: apart from the king, only the knight on f6 defends the square h7. ",
      "stil": "normal"
     },
     {
@@ -4385,7 +4385,7 @@
     },
     {
      "art": "text",
-     "text": " follows (the bishop on d3 defends the queen). If Black prevents the mate some other way (for example with ",
+     "text": " follows (the bishop on d3 defends the queen). If Black prevents the mate in another way (for example with ",
      "stil": "normal"
     },
     {
@@ -4403,7 +4403,7 @@
     },
     {
      "art": "text",
-     "text": " or ",
+     "text": ", or ",
      "stil": "normal"
     },
     {
@@ -4484,7 +4484,7 @@
     },
     {
      "art": "text",
-     "text": ". The knight on e7 blocks g6 and g8, and the rook controls the h-file. Remember: when a knight stands on e7, check the sacrifice on h7.",
+     "text": ". The knight on e7 covers g6 and g8, and the rook controls the h-file. Remember: if a knight stands on e7, check the sacrifice on h7.",
      "stil": "normal"
     }
    ],
@@ -4520,7 +4520,7 @@
     },
     {
      "art": "text",
-     "text": ". Black must capture with the pawn, because the king has no square (the bishop on f4 controls b8) and no piece can interpose on c7. Then the bishops' diagonals cross: one gives check on a6 and takes b7 from the king, the other takes c7 and b8. On d7 and d8, Black's own pieces are in the king's way. Remember: if, after queenside castling, only the b-pawn still keeps the diagonal a6–c8 closed, check the sacrifice that draws it away.",
+     "text": ". Black has to capture with the pawn, since the king has no square (the bishop on f4 controls b8) and no piece can block on c7. Then the diagonals of the bishops cross: one gives check on a6 and takes b7 away from the king, and the other takes c7 and b8. On d7 and d8, Black's own pieces are in the way. Remember: if, after queenside castling, only the b-pawn keeps the diagonal a6–c8 closed, check the sacrifice that pulls it away.",
      "stil": "normal"
     }
    ],
@@ -4574,7 +4574,7 @@
     },
     {
      "art": "text",
-     "text": ". The rook sacrifice lures the king to h8 (decoy, motif 6): the queen comes to the h-file with check, and the pawn on g6 defends the mating square. The queen on d5 is attacked by the pawn on c6, but Black never gets the chance to capture it, because every white move gives check. Remember: as long as you give check, none of your opponent's threats get a turn.",
+     "text": ". The rook sacrifice decoys the king to h8 (decoy, motif 6): the queen comes onto the h-file with check, and the pawn on g6 defends the mating square. The queen on d5 is attacked by the pawn on c6, but Black never gets to capture it, since every white move gives check. Remember: as long as you give check, none of the opponent's threats gets its turn.",
      "stil": "normal"
     }
    ],
@@ -4588,7 +4588,7 @@
      "1. Rh8+! Kxh8 2. Qh1+"
     ],
     "motiv": "Damiano's mate",
-    "text": "The rook sacrifice 1. Rh8+! lures the king to h8, the queen comes to the h-file with check, and 3. Qh7# is mate because g6 defends the mating square. Because every move gives check, Black never gets the chance to capture the queen on d5."
+    "text": "The rook sacrifice 1. Rh8+! decoys the king to h8, the queen comes to the h-file with check, and 3. Qh7# is mate because g6 defends the mating square. Because every move gives check, Black never gets the chance to capture the queen on d5."
    }
   },
   {
@@ -4621,7 +4621,7 @@
     },
     {
      "art": "text",
-     "text": ", and Black can no longer defend the square g7, because the bishop that guards it in the fianchetto is missing. Once again a quiet move decides, as in ",
+     "text": ", and Black can no longer defend the square g7, since the bishop that guards it in the fianchetto is missing. Again a quiet move decides, as in ",
      "stil": "normal"
     },
     {
@@ -4850,7 +4850,7 @@
    "id": "k07-a14",
    "kapitel": 7,
    "abschnitt": "7.2",
-   "titel": "6. Bait, decoy and clearance",
+   "titel": "6. Bait, decoy, and clearance",
    "startFen": "r5k1/pp3pp1/3q4/6N1/8/2P5/PP3PP1/4R1KR w - - 0 1",
    "zuege": [
     {
@@ -4923,7 +4923,7 @@
    "id": "k07-a16",
    "kapitel": 7,
    "abschnitt": "7.2",
-   "titel": "6. Bait, decoy and clearance",
+   "titel": "6. Bait, decoy, and clearance",
    "startFen": "6k1/5r1p/p2N4/nppP2q1/2P5/1P2N3/PQ5P/7K w - - 0 30",
    "zuege": [
     {
@@ -4959,7 +4959,7 @@
    "id": "k07-a17",
    "kapitel": 7,
    "abschnitt": "7.2",
-   "titel": "6. Bait, decoy and clearance",
+   "titel": "6. Bait, decoy, and clearance",
    "startFen": "r6k/1p3pRp/8/5N2/8/q7/P4P1P/6QK w - - 0 1",
    "zuege": [
     {

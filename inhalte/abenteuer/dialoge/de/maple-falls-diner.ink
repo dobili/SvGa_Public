@@ -19,6 +19,7 @@
 //    Pacht; danach hängt das zweite gerahmte Tischset, und der Kakao geht aufs Haus.
 
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR pachtAbendErzaehlt = false
 VAR hectorCGesehen = false
 VAR hectorBGesehen = false
 VAR held = "Du"
@@ -121,7 +122,7 @@ Die meisten nicken nur. Aber ich weiß, was es heißt. #sprecher:hector #stimmun
 ~ hectorCGesehen = true
 Hast du's gehört? Ich hab eins gelöst. #sprecher:hector #stimmung:froh
 Selbst! Matt in zwei! #sprecher:hector #stimmung:froh
-Ich hab erst die Dame gezogen, dann gemerkt, das ist falsch, dann den Turm. Und dann stand er da. #sprecher:hector #stimmung:laechelt
+Erst dachte ich, die Dame geb ich nie her. Dann hab ich sie hergegeben, dann der Turm. Und dann stand er da. #sprecher:hector #stimmung:laechelt
 Matt. #sprecher:hector #stimmung:laechelt
 * [„Glückwunsch, Hector.“]
 * (dauer) [„Wie lange hat es gedauert?“]
@@ -241,12 +242,19 @@ Komm wieder zu mir an die Theke, wenn du so weit bist. #sprecher:hector #stimmun
 -> END
 
 === pacht_abend_angebot ===
+// Wer „Gleich.“ sagt und wiederkommt, erlebt den Nachmittag nicht noch einmal (Lektorat 24.12.2026).
+{pachtAbendErzaehlt:
+    Die Bretter stehen, die Leute warten. Fangen wir an? #sprecher:hector #stimmung:froh
+    -> wahl
+}
+~ pachtAbendErzaehlt = true
 // Zeitbrücke (docs/spiel/auftraege/zeitbruecken_09-12.md, 9.12.2026): Die Stunden vergehen als Bildfolge.
 Hector hat Plakate gemacht, ein großes Schachbrett und eine Kaffeetasse darauf. Den Nachmittag bringst du sie durch ganz Maple Falls und klebst sie an die Laternen. #sprecher:erzaehler #szenenbild:brueckePlakateMaple
 Als du zurückkommst, stellt Hector schon Bretter auf die Tische. #sprecher:erzaehler #szenenbild:brueckeDinerAufbau
 Am Abend ist das Diner voll. An fünf Tischen stehen Bretter, neben der Kasse eine leere Kaffeedose mit Schlitz im Deckel. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 Fünf Bretter, fünf Gegner. Du gehst von Tisch zu Tisch, und an jedem steht schon eine Stellung, in der du besser stehst. #sprecher:hector #stimmung:froh
 Drei Siege, und die Leute bleiben bis zum Schluss. Wer bleibt, bestellt. Hab ich ausgerechnet. Ungefähr. #sprecher:hector #stimmung:lacht
+- (wahl)
 + [Den Schachabend beginnen]
     ~ beginneSimultan("mapleFalls.schachabend")
     -> END
@@ -270,7 +278,7 @@ Noch eine Runde? Die Bretter stehen noch, und der Kaffee ist frisch. #sprecher:h
 {pachtFertig: -> END}
 ~ pachtFertig = true
 Nach dem letzten Brett klatscht das ganze Diner. Hector schüttet die Dose auf die Theke und zählt, zweimal. #sprecher:erzaehler #schwenk:hector
-{schachabendPunkte >= 4:Du hast fast alle geschlagen, und keiner ist gegangen. Die meisten haben noch was bestellt.|Drei Siege. Genau wie ausgerechnet.} #sprecher:hector #stimmung:froh
+{schachabendPunkte >= 5:Alle fünf geschlagen, und keiner ist gegangen. Die meisten haben noch was bestellt.|{schachabendPunkte >= 4:Kaum einer kam gegen dich an, und keiner ist gegangen. Die meisten haben noch was bestellt.|Es hat gereicht. Genau wie ausgerechnet.}} #sprecher:hector #stimmung:froh
 Mit dem, was heute bestellt wurde, zahl ich die Pacht für ein Jahr im Voraus. Knapp. Aber es reicht. #sprecher:hector #stimmung:froh
 Und der Eigentümer hat angerufen. Er hat von dem Abend gehört. Er verkauft nicht, solange hier jemand Schach spielt. #sprecher:hector #stimmung:laechelt
 Hector nimmt das Bild mit der Pflanze von der Wand und hängt einen zweiten Rahmen hin. Darin ein Tischset, auf dem ein Pfeil eingezeichnet ist. #sprecher:erzaehler

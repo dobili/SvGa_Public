@@ -153,16 +153,16 @@ Du musst lachen. {versoehnungGesehen:Ambrose auch.|Es ist das erste Mal seit der
     -> wahl
 }
 ~ celesteAngebotGesehen = true
-Céleste sieht auf den Hocker. Du hast den Geigenkasten aufgemacht, ohne es zu merken. #sprecher:erzaehler
-Das sieht cool aus. Das ist ja richtig alt. #sprecher:celeste #stimmung:ueberrascht
+Céleste sieht auf den Hocker. {abschiedGesehen:Du hast Junos Reisebrett aufgeklappt|Du hast den Geigenkasten aufgemacht}, ohne es zu merken. #sprecher:erzaehler
+{not abschiedGesehen:Das sieht cool aus. Das ist ja richtig alt. #sprecher:celeste #stimmung:ueberrascht}
 Darf ich? #sprecher:celeste #stimmung:ueberrascht
-Sie fährt mit dem Finger über die Buchstaben am Rand: A. W. 1857. Sie hat sein Kinn, und die Hände. #sprecher:erzaehler
+{not abschiedGesehen:Sie fährt mit dem Finger über die Buchstaben am Rand: A. W. 1857. Sie hat sein Kinn, und die Hände. #sprecher:erzaehler}
 * [„Kannst du es?“]
 - Ich weiß, wie die Dinger ziehen. Ungefähr. #sprecher:celeste #stimmung:laechelt
 Also, ich schieb die Pferde einfach rum, okay? #sprecher:celeste #stimmung:laechelt
 Aber mit Uhr. Zehn Minuten für jeden. #sprecher:celeste #stimmung:lacht
 Mein Stück auf dem Laptop läuft noch zwanzig, dann muss ich los. #sprecher:celeste #stimmung:lacht
-Die Stellung, die niemand anrührt, hast du auf Junos Reisebrett übertragen. Er hat genickt. #sprecher:erzaehler
+{not abschiedGesehen:Die Stellung, die niemand anrührt, hast du auf Junos Reisebrett übertragen. Ambrose hat genickt. #sprecher:erzaehler}
 - (wahl)
 + [„Okay. Eine Partie.“]
     ~ beginnePartie("portDelacroix.celeste")
@@ -281,7 +281,7 @@ Um dich liegen Späne, helle Locken, knöcheltief. #sprecher:erzaehler
 * [„Papa. Was machst du da?“]
 - „Ich suche den Ton. Er ist da drin.“ #sprecher:erzaehler
 „Man muss ihm nur helfen.“ #sprecher:erzaehler
-Du stellst Klötzchen aus Tastenholz auf die Werkbank. Er legt das Werkzeug hin und ritzt acht mal acht Linien in ein Abfallbrett. #sprecher:erzaehler
+Du stellst Klötzchen aus Tastenholz auf die Werkbank. Er legt das Werkzeug hin und ritzt acht mal acht Felder in ein Abfallbrett. #sprecher:erzaehler
 Das größte ist der König. Das gerade der Turm. #sprecher:erzaehler
 Das schiefe, beim Sägen verrutscht, ist das Pferd. #sprecher:erzaehler
 „Ein Klavier und ein Schachbrett haben eines gemeinsam, Ambrose. Jede Taste, jede Figur muss ihren Platz kennen.“ #sprecher:erzaehler

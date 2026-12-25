@@ -1,3 +1,4 @@
+VAR wetter = ""
 // Ort: Mamas altes Zimmer im Reihenhaus von Oma Ruth, Elm Street, Ironwood (Akt 2).
 // Figur: Oma Ruth. Gegenstände: Medaille, Partieformular von 2001 (Auslöser partieformular2001).
 //
@@ -149,6 +150,6 @@ Um den dreiunddreißigsten Zug ist ein Kreis. So fest gedrückt, dass das Papier
 // Ortstreue (Tagesabläufe, Auftrag des Autors 16.12.2026): Nachmittags sitzt Oma Ruth auf einer Bank am
 // Platz in der Sonne. Ihr erster Besuch mit dem Foto hält sie mit fest_wenn zu Hause.
 === oma_ruth_unterwegs ===
-Oma Ruth sitzt auf einer Bank in der Sonne und strickt an etwas Grauem. #sprecher:erzaehler
-Jeden Nachmittag eine Stunde hier. Die Wohnung ist klein, die Sonne nicht. Komm nachher rauf, dann gibt es Kakao. #sprecher:omaRuth #stimmung:laechelt
+Oma Ruth sitzt {wetter == "schnee":dick eingepackt auf einer Bank|auf einer Bank in der Sonne} und strickt an etwas Grauem. #sprecher:erzaehler
+Jeden Nachmittag eine Stunde hier. Drinnen ist es eng, hier nicht. Komm nachher vorbei, dann gibt es Kakao. #sprecher:omaRuth #stimmung:laechelt
 -> END

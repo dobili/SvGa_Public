@@ -59,7 +59,7 @@ Am Bauzaun neben dem Eingang klebt ein Zettel in Miss Odiles Handschrift. #sprec
 // Plausibilität (11.12.2026): Der Zettel kann schon vor Odiles Hinweis auf die Wüste hängen; er nennt nur das Dach.
 // Plausibilität Nebenquests (11.12.2026): Odile hat die Wüste beim Simultan genannt, der Zettel hängt erst danach (simultanGedankt).
 „Komm wieder, wenn du aus der Wüste zurück bist. Dann ist das Dach dicht.“ #sprecher:erzaehler
-Drinnen hämmern die Handwerker auf dem Dach. #sprecher:erzaehler
+Oben auf dem Dach hämmern die Handwerker. #sprecher:erzaehler
 -> END
 
 === schild_aufhaengen ===
@@ -148,7 +148,7 @@ Zweites Set. Jetzt spiele ich mit, nicht nur zum Warmwerden. #sprecher:blaeser #
     -> END
 
 === blaeser_set3 ===
-Letztes Set, die Jam-Session. Die ganze Band schaut zu, und ich spiele, so gut ich kann. #sprecher:blaeser #stimmung:laechelt
+Letztes Set, die Jam-Session. Drinnen spielt die ganze Band, und ich spiele, so gut ich kann. #sprecher:blaeser #stimmung:laechelt
 Und schneller. Fünf Minuten, drei Sekunden je Zug. #sprecher:blaeser #stimmung:lacht
 Eine Jam-Session wartet auf niemanden. #sprecher:blaeser #stimmung:lacht
 {not abschiedGesehen:
@@ -202,7 +202,7 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
 {ausgangPortDelacroixSchach960Set1:
 - "sieg": -> blaeser
 - "remis":
-    Remis. Die Band nickt im Takt. #sprecher:blaeser #stimmung:laechelt
+    Remis. Drinnen spielt die Band einfach weiter. #sprecher:blaeser #stimmung:laechelt
     -> blaeser
 - else:
     Das Set geht an mich. Die Band spielt trotzdem weiter. #sprecher:blaeser #stimmung:lacht
@@ -227,7 +227,7 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
     Zweites Set an dich! Die Band spielt einen Tusch, nur für dich. #sprecher:blaeser #stimmung:froh
     -> blaeser
 - "remis":
-    Remis. Die Band nickt im Takt. #sprecher:blaeser #stimmung:laechelt
+    Remis. Drinnen spielt die Band einfach weiter. #sprecher:blaeser #stimmung:laechelt
     -> blaeser
 - else:
     Das Set geht an mich. Die Band spielt trotzdem weiter. #sprecher:blaeser #stimmung:lacht
@@ -250,7 +250,7 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
 {ausgangPortDelacroixSchach960Set3:
 - "sieg": -> blaeser
 - "remis":
-    Remis. Die Band nickt im Takt. #sprecher:blaeser #stimmung:laechelt
+    Remis. Drinnen spielt die Band einfach weiter. #sprecher:blaeser #stimmung:laechelt
     -> blaeser
 - else:
     Das Set geht an mich. Die Band spielt trotzdem weiter. #sprecher:blaeser #stimmung:lacht

@@ -6,7 +6,7 @@
  "kapitel": [
   {
    "kapitel": 0,
-   "titel": "Your entry into the chess book",
+   "titel": "Getting Started with This Book",
    "datei": "kap00.json",
    "abbildungen": [
     "0.1",
@@ -42,7 +42,7 @@
   },
   {
    "kapitel": 1,
-   "titel": "Basic principles of chess",
+   "titel": "Basic Principles of Chess",
    "datei": "kap01.json",
    "abbildungen": [
     "1.1",
@@ -112,7 +112,7 @@
   },
   {
    "kapitel": 2,
-   "titel": "Classical opening systems",
+   "titel": "Classical Opening Systems",
    "datei": "kap02.json",
    "abbildungen": [
     "2.1",
@@ -309,7 +309,7 @@
   },
   {
    "kapitel": 3,
-   "titel": "Gambits: time and activity versus material",
+   "titel": "Gambits: Time and Activity versus Material",
    "datei": "kap03.json",
    "abbildungen": [
     "3.1",
@@ -431,7 +431,7 @@
   },
   {
    "kapitel": 4,
-   "titel": "The cabinet of traps",
+   "titel": "The Cabinet of Traps",
    "datei": "kap04.json",
    "abbildungen": [
     "4.1",
@@ -518,7 +518,7 @@
   },
   {
    "kapitel": 5,
-   "titel": "Pawn structures: the skeleton of the chessboard",
+   "titel": "Pawn Structures: The Skeleton of the Chessboard",
    "datei": "kap05.json",
    "abbildungen": [
     "5.1",
@@ -595,7 +595,7 @@
   },
   {
    "kapitel": 6,
-   "titel": "Middlegame strategy",
+   "titel": "Middlegame Strategy",
    "datei": "kap06.json",
    "abbildungen": [
     "6.1",
@@ -658,7 +658,7 @@
   },
   {
    "kapitel": 7,
-   "titel": "Tactics: how to turn small advantages into material",
+   "titel": "Tactics: How to Turn Small Advantages into Material",
    "datei": "kap07.json",
    "abbildungen": [
     "7.1",
@@ -745,7 +745,7 @@
   },
   {
    "kapitel": 8,
-   "titel": "Endgame foundations",
+   "titel": "Endgame Foundations",
    "datei": "kap08.json",
    "abbildungen": [
     "8.1",
@@ -845,7 +845,7 @@
   },
   {
    "kapitel": 9,
-   "titel": "Endgame deep dive",
+   "titel": "Endgame Deep Dive",
    "datei": "kap09.json",
    "abbildungen": [
     "9.1",
@@ -928,7 +928,7 @@
   },
   {
    "kapitel": 10,
-   "titel": "Studies and curiosities",
+   "titel": "Studies and Curiosities",
    "datei": "kap10.json",
    "abbildungen": [
     "10.1",
@@ -978,7 +978,7 @@
   },
   {
    "kapitel": 11,
-   "titel": "Model games: how the concepts work together",
+   "titel": "Model Games: How the Concepts Work Together",
    "datei": "kap11.json",
    "abbildungen": [
     "11.1",
@@ -1121,7 +1121,7 @@
   },
   {
    "kapitel": 12,
-   "titel": "Training methods and checklists",
+   "titel": "Training Methods and Checklists",
    "datei": "kap12.json",
    "abbildungen": [
     "12.1",

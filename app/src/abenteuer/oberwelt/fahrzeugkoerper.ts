@@ -91,9 +91,10 @@ export class Fahrzeugkoerper {
     return [...this.rechtecke.values()].flat();
   }
 
-  /** Kacheln unter allen Grundrissen (Statisten, Tiere, `#gehe` warten davor). */
-  kacheln(k: number): Set<string> {
-    return new Set(this.alle().flatMap((r) => kachelnUnter(r, k)));
+  /** Kacheln unter allen Grundrissen (Statisten, Tiere, `#gehe` warten davor), mit `id` unter diesem. */
+  kacheln(k: number, id?: number): Set<string> {
+    const alle = id === undefined ? this.alle() : (this.rechtecke.get(id) ?? []);
+    return new Set(alle.flatMap((r) => kachelnUnter(r, k)));
   }
 
   /** Steckt der Held jetzt in einem Fahrzeug (Probe fahrzeugprobe.spec.ts: muss nie sein)? */

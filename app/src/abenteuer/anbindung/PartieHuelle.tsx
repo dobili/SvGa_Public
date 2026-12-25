@@ -271,7 +271,7 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
         />
       )}
       {raten.zeile && (
-        <BrettfreieZeile testid="abenteuer-zugerraten">{tSpiel(raten.zeile)}</BrettfreieZeile>
+        <BrettfreieZeile testid="abenteuer-zugerraten">{raten.zeile}</BrettfreieZeile>
       )}
       {tasche && <Taschenzeile tasche={tasche} eigene={eigene} gegner={gegner} />}
       {zaehler && (

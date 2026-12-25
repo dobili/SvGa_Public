@@ -31,7 +31,8 @@ export { streuwert } from "./statistenwahl";
  * „arbeit“ (Abendfotos, 1.12.2026): Wer tagsüber arbeitet (Bauarbeiter, Briefträgerin,
  * Marktstand, Landvermesser, Schulklasse), hat um 18 Uhr Feierabend; „tag“ reicht bis 22 Uhr.
  */
-export type Tageszeit = "morgen" | "tag" | "kinder" | "arbeit" | "abend" | "nacht" | "immer";
+export type Tageszeit =
+  "morgen" | "tag" | "kinder" | "arbeit" | "abend" | "abendnacht" | "nacht" | "immer";
 
 /** Verhalten eines Tiers (Dokument 16, Abschnitt 5.1). */
 export type Tierverhalten =
@@ -106,6 +107,7 @@ const TAGESZEITEN: readonly Tageszeit[] = [
   "kinder",
   "arbeit",
   "abend",
+  "abendnacht",
   "nacht",
   "immer",
 ];
@@ -221,6 +223,8 @@ const STUNDEN: Readonly<Record<Exclude<Tageszeit, "immer">, readonly [number, nu
   // Feierabend wie in den Tagesabläufen (tagesablaeufe.json: ab 16 Uhr gehen die ersten).
   arbeit: [6, 18],
   abend: [16, 24],
+  // Durch bis zum Morgen: die Nacht der Kreidespringer (Mo spielt bis fünf, 24.12.2026).
+  abendnacht: [16, 6],
   nacht: [20, 6],
 };
 

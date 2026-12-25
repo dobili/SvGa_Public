@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kapitel": 4,
- "titel": "The cabinet of traps",
+ "titel": "The Cabinet of Traps",
  "abschnitte": [
   {
    "nummer": "4.1",
@@ -123,7 +123,7 @@
      {
       "frage": "Why does White aim at the pawn on b5 with 4. a4?",
       "antworten": [
-       "Otherwise the pawn on a4 would be lost itself.",
+       "Otherwise the pawn on a4 would itself be lost.",
        "b5 is the base of the b5–c4 chain: if b5 falls, c4 loses its support.",
        "White is preparing to castle queenside."
       ],
@@ -258,7 +258,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. Red: along the open diagonal, the queen attacks the undefended rook on a8.",
+     "text": ", Black to move. Red: Along the open diagonal, the queen attacks the undefended rook on a8.",
      "stil": "normal"
     }
    ],
@@ -391,7 +391,7 @@
     },
     {
      "art": "text",
-     "text": ": Black is to move. Red: the pawn on d4 can capture the third pawn. Gray: the bishop on c4 aims at f7.",
+     "text": ": Black is to move. Red: The pawn on d4 can capture the third pawn. Gray: The bishop on c4 aims at f7.",
      "stil": "normal"
     }
    ],
@@ -427,14 +427,14 @@
     "status": "freigegeben",
     "fragen": [
      {
-      "frage": "What speaks against 7... dxc3?",
+      "frage": "What is wrong with 7... dxc3?",
       "antworten": [
        "The pawn on c3 is defended three times.",
        "After dxc3, the black king is mated at once.",
        "Black grabs the third pawn with yet another pawn move, while White develops and opens lines against f7."
       ],
       "richtig": 2,
-      "erklaerung": "White has castled, Black has developed hardly anything. After Qb3, the queen and the bishop on c4 aim at f7 together."
+      "erklaerung": "White has castled, while Black has hardly developed at all. After Qb3, the queen and the bishop on c4 aim at f7 together."
      }
     ]
    }
@@ -475,7 +475,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. Red: the bishop on c4 attacks f7, with the queen on b3 behind it. Gray: Nd5 as the next step.",
+     "text": ", Black to move. Red: The bishop on c4 attacks f7, with the queen on b3 behind it. Gray: Nd5 as the next step.",
      "stil": "normal"
     }
    ],
@@ -546,7 +546,7 @@
     },
     {
      "art": "text",
-     "text": ". Red: queen and king stand on the open e-file.",
+     "text": ". Red: Queen and king stand on the open e-file.",
      "stil": "normal"
     }
    ],
@@ -596,7 +596,7 @@
        "Queen and king stand one behind the other: a rook on e1 pins the queen to the king."
       ],
       "richtig": 2,
-      "erklaerung": "An open file in front of your own king is an invitation to the enemy rooks. That is why the king belongs in safety early."
+      "erklaerung": "An open file in front of your own king is an invitation to the enemy rooks. That is why you should bring your king to safety early."
      }
     ]
    }
@@ -637,7 +637,7 @@
     },
     {
      "art": "text",
-     "text": ". Red: the bishop attacks the queen; behind it lies g7. Gray: Rfe1 brings the rook to the open e-file.",
+     "text": ". Red: The bishop attacks the queen; behind it lies g7. Gray: Rfe1 brings the rook to the open e-file.",
      "stil": "normal"
     }
    ],
@@ -798,7 +798,7 @@
     },
     {
      "art": "text",
-     "text": ": Black is to move. Gray: the open d-file. Red: the knight can go to c7 via b5.",
+     "text": ": Black is to move. Gray: the open d-file. Red: The knight can go to c7 via b5.",
      "stil": "normal"
     }
    ],
@@ -891,7 +891,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. Red: the bishop attacks the queen, the knight threatens Nxc7 mate. Gray: the rook on d1 controls d7 and d8.",
+     "text": ", Black to move. Red: The bishop attacks the queen, the knight threatens Nxc7 mate. Gray: The rook on d1 controls d7 and d8.",
      "stil": "normal"
     }
    ],
@@ -972,7 +972,7 @@
     },
     {
      "art": "text",
-     "text": ". Gray: the bishop on g5 pins the knight on f6 to the queen on d8.",
+     "text": ". Gray: The bishop on g5 pins the knight on f6 to the queen on d8.",
      "stil": "normal"
     }
    ],
@@ -1045,7 +1045,7 @@
     },
     {
      "art": "text",
-     "text": ": White is to move. Gray: the seemingly weakly defended pawn on d5 and the g5–d8 pin.",
+     "text": ": White is to move. Gray: the pawn on d5, which seems weakly defended, and the g5–d8 pin.",
      "stil": "normal"
     }
    ],
@@ -1321,7 +1321,7 @@
     "label": "sec:fallen-kat2",
     "titel": "Category II: When a pin only seems to protect"
    },
-   "unterabschnitt": "Légal's Mate (the Légal Trap)",
+   "unterabschnitt": "Légal's mate (the Légal Trap)",
    "fen": "r2qkbnr/ppp2ppp/2np4/4p3/2B1P1b1/2N2N1P/PPPP1PP1/R1BQK2R b KQkq - 0 5",
    "pfeile": [
     {
@@ -1358,7 +1358,7 @@
     },
     {
      "art": "text",
-     "text": ": Black is to move. Gray: the g4–d1 pin; it is only relative. Red: the bishop on c4 is already aiming at f7.",
+     "text": ": Black is to move. Gray: the g4–d1 pin; it is only relative. Red: The bishop on c4 is already aiming at f7.",
      "stil": "normal"
     }
    ],
@@ -1410,7 +1410,7 @@
     "label": "sec:fallen-kat2",
     "titel": "Category II: When a pin only seems to protect"
    },
-   "unterabschnitt": "Légal's Mate (the Légal Trap)",
+   "unterabschnitt": "Légal's mate (the Légal Trap)",
    "fen": "r2qkbnr/ppp2ppp/2np4/4N2b/2B1P3/2N4P/PPPP1PP1/R1BQK2R b KQkq - 0 6",
    "pfeile": [],
    "felder": [
@@ -1485,7 +1485,7 @@
     "label": "sec:fallen-kat2",
     "titel": "Category II: When a pin only seems to protect"
    },
-   "unterabschnitt": "Légal's Mate (the Légal Trap)",
+   "unterabschnitt": "Légal's mate (the Légal Trap)",
    "fen": "r2q1bnr/ppp1kBpp/2np4/3NN3/4P3/7P/PPPP1PP1/R1BbK2R b KQ - 2 8",
    "pfeile": [
     {
@@ -1524,7 +1524,7 @@
     },
     {
      "art": "text",
-     "text": ". Red: the knight on d5 gives check. Gray: the free neighboring squares d7, e6, e8 and f6 are all covered; the knight on e5 defends the bishop on f7.",
+     "text": ". Red: The knight on d5 gives check. Gray: The free neighboring squares d7, e6, e8 and f6 are all covered; the knight on e5 defends the bishop on f7.",
      "stil": "normal"
     }
    ],
@@ -1587,7 +1587,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. Gray: the bishop pins the knight on d2 to the king.",
+     "text": ", Black to move. Gray: The bishop pins the knight on d2 to the king.",
      "stil": "normal"
     }
    ],
@@ -1753,7 +1753,7 @@
     },
     {
      "art": "text",
-     "text": ". The knight mates because the white king is boxed in and the e2 pawn may not capture the knight because of the pin (gray).",
+     "text": " The knight mates because the white king is boxed in and the e2 pawn may not capture the knight because of the pin (gray).",
      "stil": "normal"
     }
    ],
@@ -1889,7 +1889,7 @@
     },
     {
      "art": "text",
-     "text": ": Black is to move. Gray: the pawn on e4 is undefended. Red: the knight on b5 eyes d6.",
+     "text": ": Black is to move. Gray: The pawn on e4 is undefended. Red: The knight on b5 eyes d6.",
      "stil": "normal"
     }
    ],
@@ -1977,7 +1977,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. Red: the queen attacks the knight. Gray: behind it stand the pawn on e7 and the king on e8.",
+     "text": ", Black to move. Red: The queen attacks the knight. Gray: Behind it stand the pawn on e7 and the king on e8.",
      "stil": "normal"
     }
    ],
@@ -2048,7 +2048,7 @@
     },
     {
      "art": "text",
-     "text": ". Red: check. Gray: the queen pins the pawn on e7 to the king.",
+     "text": ". Red: check. Gray: The queen pins the pawn on e7 to the king.",
      "stil": "normal"
     }
    ],
@@ -2168,7 +2168,7 @@
     },
     {
      "art": "text",
-     "text": ", White to move. Gray: the queen is already eyeing h2.",
+     "text": ", White to move. Gray: The queen is already eyeing h2.",
      "stil": "normal"
     }
    ],
@@ -2327,7 +2327,7 @@
     },
     {
      "art": "text",
-     "text": ". Red: the knight attacks the queen, the queen on c7 aims at h2. Gray: the tempting capture.",
+     "text": ". Red: The knight attacks the queen, the queen on c7 aims at h2. Gray: the tempting capture.",
      "stil": "normal"
     }
    ],
@@ -2427,7 +2427,7 @@
     },
     {
      "art": "text",
-     "text": ". Gray: f1, f2 and g2 are occupied by White's own pieces. Red: the queen itself controls h1, and the king cannot capture it because the knight on g4 defends it.",
+     "text": ". Gray: f1, f2 and g2 are occupied by White's own pieces. Red: The queen itself controls h1, and the king cannot capture it because the knight on g4 defends it.",
      "stil": "normal"
     }
    ],
@@ -2475,7 +2475,7 @@
     "label": "sec:fallen-kat5",
     "titel": "Category V: When a piece runs out of squares"
    },
-   "unterabschnitt": "Noah's Ark Trap",
+   "unterabschnitt": "The Noah's Ark Trap",
    "fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
    "pfeile": [],
    "felder": [],
@@ -2527,7 +2527,7 @@
     "label": "sec:fallen-kat5",
     "titel": "Category V: When a piece runs out of squares"
    },
-   "unterabschnitt": "Noah's Ark Trap",
+   "unterabschnitt": "The Noah's Ark Trap",
    "fen": "r1bqkbnr/2p2ppp/p1np4/1p2p3/3PP3/1B3N2/PPP2PPP/RNBQK2R b KQkq - 1 6",
    "pfeile": [],
    "felder": [
@@ -2548,7 +2548,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. Gray: the bishop on b3 stands behind the black pawns on a6 and b5.",
+     "text": ", Black to move. Gray: The bishop on b3 stands behind the black pawns on a6 and b5.",
      "stil": "normal"
     }
    ],
@@ -2588,7 +2588,7 @@
     "label": "sec:fallen-kat5",
     "titel": "Category V: When a piece runs out of squares"
    },
-   "unterabschnitt": "Noah's Ark Trap",
+   "unterabschnitt": "The Noah's Ark Trap",
    "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3pP3/1B6/PPP2PPP/RNBQK2R w KQkq - 0 8",
    "pfeile": [],
    "felder": [],
@@ -2672,7 +2672,7 @@
     "label": "sec:fallen-kat5",
     "titel": "Category V: When a piece runs out of squares"
    },
-   "unterabschnitt": "Noah's Ark Trap",
+   "unterabschnitt": "The Noah's Ark Trap",
    "fen": "r1bqkbnr/5ppp/p2p4/1pp5/3QP3/1B6/PPP2PPP/RNB1K2R w KQkq c6 0 9",
    "pfeile": [
     {
@@ -2699,7 +2699,7 @@
     },
     {
      "art": "text",
-     "text": ", White to move. Red: the pawn attacks the queen. Gray: next, ...c4 is threatened.",
+     "text": ", White to move. Red: The pawn attacks the queen. Gray: Next, ...c4 is threatened.",
      "stil": "normal"
     }
    ],
@@ -2744,7 +2744,7 @@
     "label": "sec:fallen-kat5",
     "titel": "Category V: When a piece runs out of squares"
    },
-   "unterabschnitt": "Noah's Ark Trap",
+   "unterabschnitt": "The Noah's Ark Trap",
    "fen": "r2qkbnr/3b1ppp/p1Qp4/1pp5/4P3/1B6/PPP2PPP/RNB1K2R w KQkq - 4 11",
    "pfeile": [
     {
@@ -2771,7 +2771,7 @@
     },
     {
      "art": "text",
-     "text": ", White to move. The queen has to go back. Red: the pawn on c5 moves straight on to c4. Gray: the bishop on b3, which is what it is all about.",
+     "text": ", White to move. The queen has to go back. Red: The pawn on c5 moves on to c4 next. Gray: the bishop on b3, which is what it is all about.",
      "stil": "normal"
     }
    ],
@@ -2820,7 +2820,7 @@
     "label": "sec:fallen-kat5",
     "titel": "Category V: When a piece runs out of squares"
    },
-   "unterabschnitt": "Noah's Ark Trap",
+   "unterabschnitt": "The Noah's Ark Trap",
    "fen": "r2qkbnr/3b1ppp/p2p4/1p1Q4/2p1P3/1B6/PPP2PPP/RNB1K2R w KQkq - 0 12",
    "pfeile": [
     {
@@ -2847,7 +2847,7 @@
     },
     {
      "art": "text",
-     "text": ", White to move. Red: the pawn on b5 covers a4 and c4. The bishop on b3 has no safe square left.",
+     "text": ", White to move. Red: The pawn on b5 covers a4 and c4. The bishop on b3 has no safe square left.",
      "stil": "normal"
     }
    ],
@@ -2951,7 +2951,7 @@
     },
     {
      "art": "text",
-     "text": ": White is to move. Gray: the queen's path to h4, from where it would give check along the open h4–e1 diagonal. Red: the bishop on c5 looks through f2 at g1.",
+     "text": ": White is to move. Gray: the queen's path to h4, from where it would give check along the open h4–e1 diagonal. Red: The bishop on c5 looks across f2 at g1.",
      "stil": "normal"
     }
    ],
@@ -3026,7 +3026,7 @@
     },
     {
      "art": "text",
-     "text": ", White to move. Red: the queen gives check and at the same time attacks the rook on h1.",
+     "text": ", White to move. Red: The queen gives check and at the same time attacks the rook on h1.",
      "stil": "normal"
     }
    ],
@@ -3220,7 +3220,7 @@
     },
     {
      "art": "text",
-     "text": ". Red: the queen attacks the undefended pawn on g2 and the knight on e5 at the same time. White cannot cover both.",
+     "text": ". Red: The queen attacks the undefended pawn on g2 and the knight on e5 at the same time. White cannot defend both.",
      "stil": "normal"
     }
    ],
@@ -3283,7 +3283,7 @@
     },
     {
      "art": "text",
-     "text": ". Gray: the knight on f7 attacks the rook on h8. Red: but it is Black's move, and the queen captures on e4 with check.",
+     "text": ". Gray: The knight on f7 attacks the rook on h8. Red: But it is Black's move, and the queen captures on e4 with check.",
      "stil": "normal"
     }
    ],
@@ -3324,7 +3324,7 @@
        "Because the rook on h8 is defended."
       ],
       "richtig": 0,
-      "erklaerung": "With the check, White has no time for Nxh8. After 7. Be2 Nf3 the king is smothered, because the queen on e4 pins the bishop on e2."
+      "erklaerung": "Because of the check, White has no time for Nxh8. After 7. Be2 Nf3 the king is smothered, because the queen on e4 pins the bishop on e2."
      }
     ]
    }
@@ -3381,7 +3381,7 @@
     },
     {
      "art": "text",
-     "text": ". Red: the knight gives check. Gray: all the king's neighboring squares are occupied by White's own pieces – a smothered mate. The bishop on e2 may not capture the knight, because the queen on e4 pins it to the king.",
+     "text": ". Red: The knight gives check. Gray: All the squares next to the king are occupied by White's own pieces – a smothered mate. The bishop on e2 may not capture the knight, because the queen on e4 pins it to the king.",
      "stil": "normal"
     }
    ],
@@ -3460,7 +3460,7 @@
     },
     {
      "art": "text",
-     "text": ": Black is to move. Red: the knight attacks the queen. Gray: the pawn on g2, which the queen could capture as it moves away.",
+     "text": ": Black is to move. Red: The knight attacks the queen. Gray: the pawn on g2, which the queen could capture as it moves away.",
      "stil": "normal"
     }
    ],
@@ -3681,7 +3681,7 @@
     },
     {
      "art": "text",
-     "text": ": Black is to move. Gray: the pawn on b2 seems to be undefended.",
+     "text": ": Black is to move. Gray: The pawn on b2 seems to be undefended.",
      "stil": "normal"
     }
    ],
@@ -3723,7 +3723,7 @@
       "antworten": [
        "Because the rook on a1 defends the pawn on b2.",
        "Because White then castles queenside.",
-       "Because Na4 attacks the queen and it no longer finds a safe square."
+       "Because Na4 attacks the queen, which has no safe square left."
       ],
       "richtig": 2,
       "erklaerung": "Black has to give up the queen for a knight: 9... Qxd4 10. Qxd4. After that, the game is lost."
@@ -3779,7 +3779,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. Red: the knight attacks the queen. Gray: the squares around it are all covered.",
+     "text": ", Black to move. Red: The knight attacks the queen. Gray: The squares around it are all covered.",
      "stil": "normal"
     }
    ],
@@ -3841,7 +3841,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. Black has given up the queen for a knight and is lost.",
+     "text": ", Black to move. Black has given up the queen for a knight and a pawn and is lost.",
      "stil": "normal"
     }
    ],
@@ -3926,7 +3926,7 @@
     },
     {
      "art": "text",
-     "text": ": Black is to move. Red: the knight attacks the queen and at the same time threatens Nxc7+.",
+     "text": ": Black is to move. Red: The knight attacks the queen and at the same time threatens Nxc7+.",
      "stil": "normal"
     }
    ],
@@ -4006,7 +4006,7 @@
     },
     {
      "art": "text",
-     "text": ", Black to move. Red: the knight gives check and at the same time attacks the rook on a8.",
+     "text": ", Black to move. Red: The knight gives check and at the same time attacks the rook on a8.",
      "stil": "normal"
     }
    ],
@@ -4210,7 +4210,7 @@
    "aufgabe": [
     {
      "art": "text",
-     "text": "Against the Queen's Gambit, Black can also play a gambit, with ",
+     "text": "Against the Queen's Gambit, Black can play a gambit of his own with ",
      "stil": "normal"
     },
     {
@@ -4279,7 +4279,7 @@
     },
     {
      "art": "text",
-     "text": ": Why does Black leave the bishop on b4? The answer: the pawn on e3 is much more dangerous than the bishop, because after ",
+     "text": ": Why does Black leave his bishop on b4? The answer: the pawn on e3 is much more dangerous than the bishop, because after ",
      "stil": "normal"
     },
     {
@@ -4315,7 +4315,7 @@
     },
     {
      "art": "text",
-     "text": ", because the d-file is open, so ",
+     "text": ", because the d-file is open. So ",
      "stil": "normal"
     },
     {
@@ -4398,7 +4398,7 @@
     },
     {
      "art": "text",
-     "text": ": the white queen on d1 stands on the same file as the black queen on d8, with only White's own bishop on d2 in between, so the d-file is open as soon as the bishop moves to b4. The right move is ",
+     "text": ": the white queen on d1 stands with its own bishop on d2 on the same file as the black queen on d8, so the d-file is open as soon as the bishop moves to b4. The right move is ",
      "stil": "normal"
     },
     {
@@ -4434,7 +4434,7 @@
     },
     {
      "art": "text",
-     "text": " is a good move even if White does not fall for it. Remember: if an enemy piece stands undefended, ready to be taken, first look for the check your opponent has afterwards.",
+     "text": " is a good move even if White does not fall for it. Remember: if an enemy piece stands undefended, ready to be taken, first look for the check your opponent has afterward.",
      "stil": "normal"
     }
    ],
@@ -4460,7 +4460,7 @@
    "aufgabe": [
     {
      "art": "text",
-     "text": "Black has moved the knight away from c6 with ",
+     "text": "Black has moved his knight away from c6 with ",
      "stil": "normal"
     },
     {
@@ -4587,7 +4587,7 @@
     },
     {
      "art": "text",
-     "text": ", it threatens ",
+     "text": ", he threatens ",
      "stil": "normal"
     },
     {
@@ -4596,7 +4596,7 @@
     },
     {
      "art": "text",
-     "text": " itself. ",
+     "text": " himself. ",
      "stil": "normal"
     },
     {
@@ -4641,7 +4641,7 @@
     },
     {
      "art": "text",
-     "text": " is playable, and the knight wants to come into play via g6. But it moves a second time and delays development. So this trap is only partly recommendable as a weapon of your own. Remember: if the only defender of a pawn moves away voluntarily, the pawn is rarely really free.",
+     "text": " is playable, and the knight wants to come into play via g6. But it moves a second time and delays development. So as a weapon of your own, this trap is only partly to be recommended. Remember: if the only defender of a pawn moves away of its own free will, the pawn is rarely really free.",
      "stil": "normal"
     }
    ],
@@ -4738,7 +4738,7 @@
     },
     {
      "art": "text",
-     "text": " double duty: the knight on f3 in the Siberian Trap, which is the only piece effectively defending h2. ",
+     "text": " double duty: the knight on f3 in the Siberian Trap, which is the only piece that effectively defends h2. ",
      "stil": "normal"
     },
     {
@@ -4748,7 +4748,7 @@
     },
     {
      "art": "text",
-     "text": " gift: the white queen on d1 in the Légal Trap, the white queen on f3 in the Halosar Trap, the pawn on d5 in the Elephant Trap, the pawn on d4 in Noah's Ark Trap, the pawn on e5 in the Blackburne Shilling Gambit and in the King's Gambit Declined. Remember: a warning sign does not tell you what is threatened, but it shows you where you need to calculate.",
+     "text": " gift: the white queen on d1 in the Légal Trap, the white queen on f3 in the Halosar Trap, the pawn on d5 in the Elephant Trap, the pawn on d4 in the Noah's Ark Trap, the pawn on e5 in the Blackburne Shilling Gambit and in the King's Gambit Declined. Remember: a warning sign does not tell you what is threatened, but it shows you where you need to calculate.",
      "stil": "normal"
     }
    ],
@@ -4931,7 +4931,7 @@
       },
       {
        "art": "text",
-       "text": ", White offers a trade. Why? Because a line opens afterwards, not because of the pawn.",
+       "text": ", White offers a trade. Why? Because a line opens afterward, not because of the pawn.",
        "stil": "normal"
       }
      ],
@@ -4969,7 +4969,7 @@
    "rettung": [
     {
      "art": "text",
-     "text": "Anyone who calculates two replies ahead already avoids the mistake ",
+     "text": "If you calculate two replies ahead, you already avoid the mistake ",
      "stil": "normal"
     },
     {
@@ -5251,7 +5251,7 @@
      "text": [
       {
        "art": "text",
-       "text": "Why does White leave the ",
+       "text": "Why does White leave his ",
        "stil": "normal"
       },
       {
@@ -5608,7 +5608,7 @@
      "text": [
       {
        "art": "text",
-       "text": "Why does White leave the ",
+       "text": "Why does White leave his ",
        "stil": "normal"
       },
       {
@@ -5841,7 +5841,7 @@
     },
     {
      "art": "text",
-     "text": ": the king gets the e2 square, and the bishop on f1 covers d3.",
+     "text": ": The king gets the e2 square, and the bishop on f1 covers d3.",
      "stil": "normal"
     }
    ],
@@ -5913,7 +5913,7 @@
      "text": [
       {
        "art": "text",
-       "text": "Why does White leave the center pawn undefended?",
+       "text": "Why does White leave his center pawn undefended?",
        "stil": "normal"
       }
      ],
@@ -5963,7 +5963,7 @@
      "text": [
       {
        "art": "text",
-       "text": "All neighboring squares of the king on e8 are occupied by Black's own pieces.",
+       "text": "All the squares next to the king on e8 are occupied by its own pieces.",
        "stil": "normal"
       }
      ],
@@ -6069,7 +6069,7 @@
      "text": [
       {
        "art": "text",
-       "text": "The knight on f3 is the only effective defender of h2. Any second task overloads it.",
+       "text": "The knight on f3 is the only effective defender of h2. Any second job overloads it.",
        "stil": "normal"
       }
      ],
@@ -6168,7 +6168,7 @@
      },
      {
       "art": "text",
-      "text": " is an active move that puts pressure on h2. Black sets the trap with moves that fit Black's plan anyway.",
+      "text": " is an active move that puts pressure on h2. Black sets the trap with moves that fit his plan anyway.",
       "stil": "normal"
      }
     ]
@@ -6301,7 +6301,7 @@
     },
     {
      "art": "text",
-     "text": ", since the pawn on d4 is not going anywhere and White wins it back with ",
+     "text": ", since the pawn on d4 is not going anywhere, and White wins it back with ",
      "stil": "normal"
     },
     {
@@ -6382,7 +6382,7 @@
      "text": [
       {
        "art": "text",
-       "text": "Why does Black simply leave e5 where it is? Because after the capture, the h4–e1 diagonal is open.",
+       "text": "Why does Black simply leave the pawn on e5 undefended? Because after the capture, the h4–e1 diagonal is open.",
        "stil": "normal"
       }
      ],
@@ -6424,7 +6424,7 @@
     },
     {
      "art": "text",
-     "text": ": the knight develops and covers the h4 square, so that ",
+     "text": ": The knight develops and covers the h4 square, so that ",
      "stil": "normal"
     },
     {
@@ -6551,7 +6551,7 @@
       },
       {
        "art": "text",
-       "text": ", the king is hemmed in by White's own pieces.",
+       "text": ", the king is hemmed in by its own pieces.",
        "stil": "normal"
       }
      ],
@@ -6588,7 +6588,7 @@
     },
     {
      "art": "text",
-     "text": ". White is further developed, and the black pawn on d4 is a target.",
+     "text": ". White is ahead in development, and the black pawn on d4 is a target.",
      "stil": "normal"
     }
    ],
@@ -6601,7 +6601,7 @@
      },
      {
       "art": "text",
-      "text": " lives only on the opponent's mistake: if White plays correctly, Black stands worse. Black has moved a knight for the second time and let it be traded off (when counting time as in Chapter 3, each piece counts only once, no matter how often it moves). This is exactly the kind of trap you should not set yourself.",
+      "text": " lives only on the opponent's mistake: if White plays correctly, Black stands worse. He has moved a knight for the second time and let it be traded off (when counting time as in Chapter 3, each piece counts only once, no matter how often it moves). This is exactly the kind of trap you should not set yourself.",
       "stil": "normal"
      }
     ]
@@ -6709,7 +6709,7 @@
      "text": [
       {
        "art": "text",
-       "text": "The bishop on b2 pins the pawn on g7 to the undefended rook on h8 (relative): if g7 moves, h8 falls.",
+       "text": "The bishop on b2 pins the pawn on g7 to the undefended rook on h8 (relative): if the g-pawn moves, the rook on h8 falls.",
        "stil": "normal"
       }
      ],
@@ -6889,7 +6889,7 @@
      },
      {
       "art": "text",
-      "text": " covers the b4 square and prepares White's own actions. If Black does not fall for it, White has a normal, good position.",
+      "text": " covers the b4 square and prepares White's own play. If Black does not fall for it, White has a normal, good position.",
       "stil": "normal"
      }
     ]
@@ -6945,7 +6945,7 @@
      "text": [
       {
        "art": "text",
-       "text": "The pawn on c7 and the rook on a8 behind it have had no defender since the queen left d8.",
+       "text": "The pawn on c7 has had no defender since the queen left d8, and the rook on a8 has none either.",
        "stil": "normal"
       }
      ],
@@ -6975,7 +6975,7 @@
     },
     {
      "art": "text",
-     "text": ": only from d8 does the queen cover the c7 square. Better still, Black does not bring it out so early in the first place (Chapter 1).",
+     "text": ": From d8, the queen covers the c7 square. Better still, Black does not bring the queen out so early in the first place (Chapter 1).",
      "stil": "normal"
     }
    ],
@@ -7408,7 +7408,7 @@
    "id": "k04-a17",
    "kapitel": 4,
    "abschnitt": "4.5",
-   "titel": "Légal's Mate (the Légal Trap)",
+   "titel": "Légal's mate (the Légal Trap)",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {
@@ -8317,7 +8317,7 @@
    "id": "k04-a32",
    "kapitel": 4,
    "abschnitt": "4.8",
-   "titel": "Noah's Ark Trap",
+   "titel": "The Noah's Ark Trap",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {

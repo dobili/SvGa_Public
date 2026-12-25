@@ -40,6 +40,9 @@ EXTERNAL reise(karte, ausloeser)
 // Mama auf den Stufen nach dem Vorwurf (Eingang der Außenkarte, orte.json).
 // Partie gegen Remy nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Lou nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR seriePortDelacroixClubkampf = 0
+VAR zuegePortDelacroixClubkampf = 0
+VAR nadelDesertSprings = 0
 VAR ausgangPortDelacroixLouPartie = ""
 VAR siegePortDelacroixLouPartie = 0
 VAR ausgangPortDelacroixRemyPartie = ""
@@ -154,7 +157,7 @@ Ninety-eight percent. #sprecher:erzaehler
 - He doesn't look at Remy, and not at you. He looks at the king in the corner. #sprecher:erzaehler
 He's not entirely wrong. #sprecher:ambrose #stimmung:still #pause:4
 Only you hear it. It's the worst thing he has ever said to you. #sprecher:erzaehler
-* [“That was their move. From the tablet.”]
+* [“That was the machine's move. From the tablet.”]
 - It was correct. #sprecher:ambrose #stimmung:nachdenklich
 * [“It wasn't mine!”]
 - The gym hears it. It doesn't understand, but it hears. #sprecher:erzaehler
@@ -184,7 +187,7 @@ You go out into the rain. #sprecher:erzaehler
 // Spieltest Akt 3 (Bündel A und C): Das Turnier dauert bis zum Abend („Wir sehen uns heute Abend“);
 // Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Mama kommt jetzt wirklich vom Zelt (mamaStufen startet neben pd6Zelt); kein Kittel im Bild.
-Miss Odile presses a list into your hand: the older people in the relief tent need blankets. You hand them out, camp bed by camp bed. #sprecher:erzaehler #szenenbild:brueckeNotzeltDecken #uhr:11
+The woman with the white hair hands you a list: the older people in the relief tent need blankets. You hand them out, camp bed by camp bed. #sprecher:erzaehler #szenenbild:brueckeNotzeltDecken #uhr:11
 In the afternoon Mom takes a child's temperature, and you hold the water bottle. #sprecher:erzaehler #szenenbild:brueckeNotzeltMama #uhr:15
 Evening has come. Mom comes over from the relief tent and stops close beside you. She doesn't ask anything. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend #szenenbild:aus
 She smells of disinfectant and the sea. #sprecher:erzaehler
@@ -336,9 +339,14 @@ Then he's gone, and you're alone with sixty-four squares. #sprecher:erzaehler
 // Niederlage ohne Nadel nach der ersten (die erste beantwortet odile_hand): ein Satz zum Ausgang
 // und die nächste Partie, vor dem Notausgang.
 === odile_nach_niederlage ===
-{odileNiederlagen == 2:
+{
+- odileNiederlagen == 2:
     Miss Odile puts the pieces back, slowly, one after another. #sprecher:erzaehler #schwenk:odile
     You played faster than the first time. That wasn't better. #sprecher:odile #stimmung:nachdenklich
+- zuegePortDelacroixClubkampf > 0 and zuegePortDelacroixClubkampf < 15:
+    That short? That was an upbeat, not a game. Listen to the pawns, not to the clock. #sprecher:odile #stimmung:nachdenklich
+- seriePortDelacroixClubkampf >= 3:
+    You know my song by now. Sing it slower next time, and you'll hear the wrong note. #sprecher:odile #stimmung:nachdenklich
 - else:
     My game again. Listen to the pawns, not to the clock. #sprecher:odile #stimmung:nachdenklich
 }
@@ -405,7 +413,7 @@ Will you play a simul against the town's children? Every child puts a dollar in 
 // drei Stellungsduelle, mindestens 2 Punkte). Nach dem letzten Brett öffnet die App Miss Odile wieder.
 === simultan_aufbau ===
 Three tables, three children. Lou sits down at the table on the left and sets up the pieces as if she's in a hurry. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten #schwenk:3,10
-At the second table stands a boy from the emergency tent. He doesn't want to sit; standing, he can see over the board better. #sprecher:erzaehler #schwenk:notzeltjunge
+At the second table stands a boy from the relief tent. He doesn't want to sit; standing, he can see over the board better. #sprecher:erzaehler #schwenk:notzeltjunge
 At the third, Remy sits down, arms crossed. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
 Miss Odile has set up a position on every board where you stand a little better. #sprecher:erzaehler #schwenk:held
 You just have to hold it. #sprecher:odile #stimmung:laechelt
@@ -436,10 +444,10 @@ Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laec
 // Befund 15 (10.12.2026): Der Junge aus dem Notzelt spielt im Simultan am zweiten Brett.
 === notzeltjunge ===
 {not simultanAngeboten:
-    “I practised knight moves all morning,” the boy says. “In case someone ever plays me.” #sprecher:erzaehler
+    “I practiced knight moves all morning,” the boy says. “In case someone ever plays me.” #sprecher:erzaehler
     -> END
 }
-“I'm on the second board,” the boy says. “I practised knight moves all morning.” #sprecher:erzaehler
+“I'm on the second board,” the boy says. “I practiced knight moves all morning.” #sprecher:erzaehler
 {portDelacroixSimultanVersucht: “This time I'll pay more attention.”|“You start on the left, then it's my turn. I'll wait here.”} #sprecher:erzaehler
 -> END
 
@@ -447,12 +455,12 @@ Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laec
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-After the last move, each child puts a dollar in the basket. Remy lost narrowly at the third board, drops his dollar in and stays seated. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
+After the last move, each child puts a dollar in the basket. Remy is the last to drop his in, and he stays seated at the third board. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
 {batisteGetroffen:I've been watching you, all these days. With the cart, at Batiste's.|I've been watching you, all these days. With the cart.} #sprecher:remy #stimmung:still
 You talk to the board. I don't know why. #sprecher:remy #stimmung:nachdenklich
 But you play alone. #sprecher:remy #stimmung:nachdenklich
 I'm sorry. The glass people brought us screens when we needed blankets. #sprecher:remy #stimmung:nachdenklich
-* [“You weren't entirely wrong. I didn't find that move.”]
+* [“You weren't entirely wrong. That move wasn't mine.”]
 - Remy looks at you for a long time. Then he takes the trumpet out of its case and plays the fast part. #sprecher:erzaehler #musik:odile.tanz
 The whole gym claps along. Lou pulls a man from the relief tent into the middle to dance. #sprecher:erzaehler #gehe:lou>9,9>nebenbei
 Miss Odile presses a card into your hand: a little angel with a shield. #sprecher:erzaehler #gehe:odile>held
@@ -460,7 +468,7 @@ So you don't lose something important to you again. #sprecher:odile #stimmung:la
 ~ gibKarte("schutzengel")
 She lays her hand on the violin case at your side. #sprecher:erzaehler
 Keep it. It hasn't carried a violin in a long time; now it has a job again. #sprecher:odile #stimmung:laechelt
-And when you come back from the desert, we'll hang the sign on the music house together. #sprecher:odile #stimmung:laechelt
+{nadelDesertSprings > 0:And now we'll hang the sign on the music house together.|And when you come back from the desert, we'll hang the sign on the music house together.} #sprecher:odile #stimmung:laechelt
 You look at it. The lid is open. #sprecher:erzaehler
 -> END
 
@@ -500,7 +508,7 @@ Miss Odile first. She has your board. #sprecher:remy #stimmung:bitter
 === remy_versoehnt ===
 // Nach der Eröffnung (musikhausOffen) redet Remy nicht mehr von ihr (Ansprechprobe, 19.11.2026).
 {musikhausOffen:
-    {~The piece for the opening is almost finished. I play it a little differently every Tuesday.|You hung the sign straight, I measured. Straight enough.|The trumpet sounds better in here than in the gym. The wood sings along.} #sprecher:remy #stimmung:laechelt
+    {~My piece from the opening is never quite finished. I play it a little differently every Tuesday.|You hung the sign straight, I measured. Straight enough.|The trumpet sounds better in here than in the gym. The wood sings along.} #sprecher:remy #stimmung:laechelt
     -> END
 }
 {~Want to hear what I'm playing at the opening of the music house? It's not finished yet.|You play like someone who's lost something. I know what that's like: the storm nearly took my trumpet too.|Come to the opening. I'll play, you hang the sign.} #sprecher:remy #stimmung:laechelt
@@ -638,7 +646,7 @@ Listen to her, she talks fast. #sprecher:remy #stimmung:neutral
 === lou_unterwegs ===
 {
 - tageszeit == "tag":
-    Lou is standing in the coffee shop, sorting sugar packets by colour. #sprecher:erzaehler
+    Lou is standing in the coffee shop, sorting sugar packets by color. #sprecher:erzaehler
     White, brown, white. That's not a plan. That's a pattern. #sprecher:lou #stimmung:laechelt
 - else:
     Lou is sitting outside on the bench by the tracks, sorting shells by the number of their ridges. #sprecher:erzaehler
@@ -656,11 +664,11 @@ Listen to her, she talks fast. #sprecher:remy #stimmung:neutral
     Remy is standing outside the gym, the trumpet in its case at his feet, waiting. #sprecher:erzaehler
     Too early. The gym's still locked. #sprecher:remy #stimmung:bitter
 - tageszeit == "tag":
-    Remy is standing in the coffee shop eating a sandwich, not looking at you. #sprecher:erzaehler
+    {simultanGedankt:Remy is standing in the coffee shop, eating a sandwich, and raises a hand.|Remy is standing in the coffee shop eating a sandwich, not looking at you.} #sprecher:erzaehler
     Lunch. After that I'm back in the gym. #sprecher:remy #stimmung:bitter
 - else:
-    Remy is sitting outside on the bench by the tracks, the trumpet in its case on his lap, and doesn't look up. #sprecher:erzaehler
-    Done for the day. You too. #sprecher:remy #stimmung:bitter
+    Remy is sitting outside on the bench by the tracks, the trumpet in its case on his lap, and {simultanGedankt:moves over a little|doesn't look up}. #sprecher:erzaehler
+    {simultanGedankt:Done for the day. Sit down if you like. #sprecher:remy #stimmung:laechelt|Done for the day. You too. #sprecher:remy #stimmung:bitter}
 }
 -> END
 

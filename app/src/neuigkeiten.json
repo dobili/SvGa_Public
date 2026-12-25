@@ -17,15 +17,15 @@
     "spiel": {
       "de": [
         "Im Schach-Abenteuer reisen deine Begleiter jetzt sichtbar mit dir.",
-        "Winter, Nacht und Licht sehen an vielen Orten schöner aus.",
-        "Viele Figuren haben ein eigenes Aussehen bekommen und verhalten sich natürlicher.",
-        "Auf den Szenenbildern siehst du jetzt deine eigene Spielfigur, und wir haben viele kleine Fehler behoben."
+        "Winter, Nacht und Licht sehen an vielen Orten schöner aus, und Fahrzeuge fahren nachts mit Licht.",
+        "Wer öfter verliert, bekommt Zuspruch und einen etwas leichteren Gegner, und nach einer Pause erzählt Ambrose, was zuletzt geschah.",
+        "Einen Clubsieg kannst du als Bild teilen, und wir haben viele kleine Fehler behoben."
       ],
       "en": [
         "In the chess adventure, your companions now visibly travel with you.",
-        "Winter, night and light look better in many places.",
-        "Many characters have their own look now and behave more naturally.",
-        "The story pictures now show the character you chose, and we fixed many small bugs."
+        "Winter, night and light look better in many places, and vehicles drive with their lights on at night.",
+        "If you lose several times, you get some encouragement and a slightly easier opponent, and after a break Ambrose tells you what happened last.",
+        "You can share a club win as a picture, and we fixed many small bugs."
       ]
     }
   },

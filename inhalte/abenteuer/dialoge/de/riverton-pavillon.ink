@@ -21,6 +21,9 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL reise(karte, ausloeser)
 
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
+VAR serieRivertonClubkampf = 0
+VAR zuegeRivertonClubkampf = 0
+VAR hatKarteFingerzeig = false
 VAR angesprochen = false
 VAR slickNiederlageGesehen = false
 VAR odumMomentGesehen = false
@@ -99,10 +102,10 @@ VAR tageszeit = "tag"
 // Kapitel 18: Slick redet schnell und verstummt bei Mr. Odum (Stille S29: die Trompete setzt aus).
 ~ slickGetroffen = true
 Steintische mit eingelassenen Brettern, glatt gespielt von sehr vielen Händen. #sprecher:erzaehler
-{angesprochen:Mitten im Pavillon steht einer mit Kuriertasche und redet, ohne Luft zu holen.|Einer mit Kuriertasche kommt herüber und redet schon, bevor er da ist:} #sprecher:erzaehler #schwenk:slick
+{angesprochen:Einer mit Kuriertasche kommt herüber und redet schon, bevor er da ist:|Mitten im Pavillon steht einer mit Kuriertasche und redet, ohne Luft zu holen.} #sprecher:erzaehler #schwenk:slick
 Zwei Angriffe, ein Zug. Das nennt man Gabel, und ich esse damit. #sprecher:slick #stimmung:froh #brett:bauerngabel.1
 Schade um deinen Turm. #sprecher:slick #stimmung:froh
-{angesprochen:Dann sieht er euch richtig an.|Er grinst euch an.} #sprecher:erzaehler
+{angesprochen:Er grinst euch an.|Dann sieht er euch richtig an.} #sprecher:erzaehler
 Kundschaft! #sprecher:slick #stimmung:lacht
 Slick. Eigentlich Marcus, aber so nennt mich keiner. #sprecher:slick #stimmung:laechelt
 Nicht mal meine Mutter. #sprecher:slick #stimmung:laechelt
@@ -185,15 +188,36 @@ Jedes Mal. Vierzehn Jahre lang. #sprecher:slick #stimmung:nachdenklich
 -> END
 
 === slick_nach_niederlage ===
+// Trost je Versuch (24.12.2026): serieRivertonClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
 // Lektorat 19.11.2026: Der Applaus gehört zum Sonntag, nicht zu jedem späteren Ansprechen.
 {not slickNiederlageGesehen: Am Geländer klatschen sie. Es war ihr Mann. #sprecher:erzaehler}
 ~ slickNiederlageGesehen = true
-Gut gekämpft. Aber Riverton bleibt bei mir. #sprecher:slick #stimmung:laechelt
+{
+- serieRivertonClubkampf >= 3:
+    Du gibst nicht auf. Das gefällt mir, auch wenn ich gewinne. #sprecher:slick #stimmung:laechelt
+- zuegeRivertonClubkampf > 0 and zuegeRivertonClubkampf < 15:
+    So schnell gewinne ich sonst nur beim Blitz. #sprecher:slick #stimmung:laechelt
+- serieRivertonClubkampf == 2:
+    Schon wieder ich. Ich schreib es nicht auf, ich erzähl es nur jedem. #sprecher:slick #stimmung:laechelt
+- else:
+    Gut gekämpft. Aber Riverton bleibt bei mir. #sprecher:slick #stimmung:laechelt
+}
 Noch einmal, solange es den Pavillon gibt? #sprecher:slick #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    Er spielt schnell, damit du schnell spielst. Spiel langsam, dann ist er mit seiner Eile allein. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieRivertonClubkampf >= 3:
+        {hatKarteFingerzeig:Gegen Eile hilft eine Karte. Spiel den Fingerzeig, und sieh dir die Figur an, bevor du ziehst.|Gegen Eile hilft eine Regel. Nimm die Hand erst vom Schoß, wenn du den Zug kennst.} #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeRivertonClubkampf > 0 and zuegeRivertonClubkampf < 15:
+        Das war sein Takt. Beim nächsten Mal gibst du ihn vor. #sprecher:ambrose #stimmung:nachdenklich
+    - serieRivertonClubkampf == 2:
+        Hast du gehört, wie viel er redet? Wer so viel redet, will nicht, dass du nachdenkst. #sprecher:ambrose #stimmung:nachdenklich
+        Lass ihn reden, und denk nach. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        Er spielt schnell, damit du schnell spielst. Spiel langsam, dann ist er mit seiner Eile allein. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [„Noch einmal.“]
     ~ beginnePartie("riverton.clubkampf")
@@ -222,7 +246,7 @@ Applaus für Maple Falls! Na los! #sprecher:slick #stimmung:lacht #klang:applaus
 Der Eintritt war frei, also klatscht! #sprecher:slick #stimmung:lacht
 Sie klatschen. Es klingt wie noch mehr Regen. #sprecher:erzaehler #klang:fanfare.riverton
 Er steckt dir die Nadel an, ein kleines Achteck aus grünem Blech mit einer Uhr darauf, und hält dich einen Moment an der Schulter. #sprecher:erzaehler
-Lang spielen. Ich. #sprecher:slick #stimmung:laechelt
+Kaum geredet. Ich. #sprecher:slick #stimmung:laechelt
 Wer hätte das gedacht. #sprecher:slick #stimmung:laechelt
 -> END
 
@@ -263,8 +287,8 @@ Am Montag, nach der Schule, fahrt ihr noch einmal hin. Juno hat gesagt, man müs
 {rivertonMontagErlebt: -> slick}
 ~ rivertonMontagErlebt = true
 Im Pavillon stehen Bildschirmtische. Sechs Stück, links und rechts je drei, weiß. #sprecher:erzaehler #szenenbild:aus #musik:konzern.flaeche #gehe:held>slick
-Die Steintische sind weg. Am Rand stehen Kisten mit dem Logo von Perfect Move. #sprecher:erzaehler
-Von den Steintischen ist nichts geblieben. #sprecher:erzaehler #pause:2
+Am Rand stehen Kisten mit dem Logo von Perfect Move. #sprecher:erzaehler
+Die Steintische sind weg. #sprecher:erzaehler #pause:2
 Slick steht in der Mitte, die Kuriertasche über der Schulter. Darin steckt die Steinplatte mit der Mulde. Ohne das Reden sieht er jünger aus. #sprecher:erzaehler #schwenk:slick
 Die haben sie mir gelassen. Einer von den Arbeitern hat weggeguckt. #sprecher:slick #stimmung:laechelt
 * [Warten]

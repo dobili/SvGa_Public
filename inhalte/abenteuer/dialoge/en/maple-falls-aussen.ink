@@ -62,6 +62,7 @@ VAR springerLilyBestanden = false
 VAR nadelMapleFalls = 0
 VAR held = "Du"
 VAR callowayGetroffen = false
+VAR callowayLernt = false
 VAR endeAkt1Gesehen = false
 VAR nadelIronwood = 0
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
@@ -161,7 +162,7 @@ You turn around. #sprecher:erzaehler #schwenk:held #gehe:juno>held
 // Gespräch mit Juno, noch vor dem Clubraum; die Uhr steht auf 14, bevor die Karte sich aufstellt. Der
 // Merker folgt erst am Ende: Wer mitten im Bild neu lädt, sieht es beim nächsten Durchgehen noch einmal.
 === schulvormittag ===
-In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!”. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
+In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!” #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
 At recess she shows you the way. Twice, in case you forget. #sprecher:erzaehler
 After the last period the school bell rings. #sprecher:erzaehler #klang:schulglocke #uhr:14
 ~ schulVormittagGesehen = true
@@ -176,7 +177,7 @@ I can keep quiet. If I want to. #sprecher:juno #stimmung:lacht
 * [“We're coming.”]
 - ~ angelnGesehen = true
 In the morning mist you sit with Sam on the dock, a thermos between you. For four hours nobody catches anything. Sam says that's exactly how it should be. #sprecher:erzaehler #szenenbild:brueckeAngelnSteg #uhr:morgen+1 #licht:morgen
-On Thursday Coach Delgado writes the lineup for Ironwood on the board. Behind board three is your name, with a question mark. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
+On Thursday Coach Delgado writes the lineup for Ironwood on the board. Next to board three is your name, with a question mark. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
 Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
 -> juno_fahrrad
 
@@ -224,7 +225,7 @@ Room 12, ground floor! Coach Delgado doesn't bite – mostly. #sprecher:juno #st
 - einladungGesehen:
     ~ return "Silicon Bay! I already cleared a page in the journal. With a glitter border."
 - nadelIronwood > 0:
-    ~ return "Four pins in the journal. And a photo of your mom. With glitter, this time yes."
+    ~ return "Four pins in the journal. And a photo of your mom. And this time, yes, with glitter."
 // Lektorat 20.11.2026: Junos „Ich warte. Das Rad auch.“ (juno_fahrrad) greift sie hier auf.
 - verbotGesehen and not ankunftIronwoodGesehen:
     ~ return "The bike's still outside your door. To Cedar Creek, train to Riverton, then along the canal."
@@ -260,7 +261,7 @@ Room 12, ground floor! Coach Delgado doesn't bite – mostly. #sprecher:juno #st
 Lily has drawn a new chalk board on the sidewalk, bigger than the old one, with eight squares in every row. #sprecher:erzaehler
 Your mom said you have until seven. That's enough for three games. #sprecher:lily #stimmung:froh
 * [“Let's go.”]
-- You play with the plastic horse and pebbles instead of pawns. Lily loses the first, wins the second and doesn't want the third, because then it would be a tie. #sprecher:erzaehler
+- You play with the plastic horse and pebbles instead of pawns. Lily loses the first, wins the second and doesn't want the third, because right now it's such a nice tie. #sprecher:erzaehler
 When the streetlights come on, she wipes the chalk off her hands. #sprecher:erzaehler #uhr:abend
 Go home. Your mom's probably got her jacket on already. #sprecher:lily #stimmung:laechelt
 -> END
@@ -344,6 +345,7 @@ Over at the bus stop, someone waves to you. #sprecher:erzaehler #schwenk:mfBusha
 {saeckeBriefe and not briefCallowayZugestellt: -> calloway_brief}
 {not amplatz: -> calloway_unterwegs}
 {
+- callowayLernt: -> calloway_lernt
 - nadelIronwood > 0: -> calloway_d
 - endeAkt1Gesehen: -> calloway_c
 - nadelMapleFalls > 0: -> calloway_b
@@ -382,7 +384,7 @@ That's bad for the back. #sprecher:calloway #stimmung:nachdenklich
 - Margaret never carries more than one. She says there's time. #sprecher:calloway #stimmung:laechelt
 Every Sunday she plays chess. Against people she has never seen. #sprecher:calloway #stimmung:laechelt
 By mail. One move, one stamp. #sprecher:calloway #stimmung:laechelt
-She says “plays”. Not “played”. #sprecher:erzaehler #pause
+She says “plays.” Not “played.” #sprecher:erzaehler #pause
 Nobody ever opened the boxes in the attic. Not even her. #sprecher:calloway #stimmung:nachdenklich
 Then she blinks, as if coming back from far away, and smiles. #sprecher:erzaehler
 You'll be late for school, child. #sprecher:calloway #stimmung:froh
@@ -428,7 +430,7 @@ People who know how to lose. Then she would not have liked me. #sprecher:ambrose
 On the second chair sits a boy in a bike helmet, holding five cards like a fan. Owen Fisk from across the street. #sprecher:erzaehler
 I'm teaching him rummy. He's teaching me how to turn up the volume on a phone. #sprecher:calloway #stimmung:froh
 Margaret never played cards. She thought cards were luck, and luck was too loud for her. #sprecher:calloway #stimmung:nachdenklich
-She says “played”. Not “plays” anymore. #sprecher:erzaehler #pause
+She says “played.” Not “plays” anymore. #sprecher:erzaehler #pause
 * [“You miss her.”]
     Every Sunday. But at least the chair isn't empty anymore. #sprecher:calloway #stimmung:laechelt
 * [“Owen, you're holding the cards backwards.”]
@@ -437,7 +439,13 @@ She says “played”. Not “plays” anymore. #sprecher:erzaehler #pause
 
 // Stufe D (nach Akt 2): ein kleiner Tisch zwischen den Stühlen, darauf ein Schachbrett. Sie lernt
 // es von Owen. Endet warm.
+=== calloway_lernt ===
+// Danach wechselnde Sätze statt derselben Szene (Prüfrunde 24.12.2026).
+{~Owen says the queen stays home at first. If you ask me, she's been sitting indoors long enough.|Yesterday I sacrificed a rook. By accident, but the boy was amazed.|I lose every afternoon. I haven't had this much fun in a long time.} #sprecher:calloway #stimmung:laechelt
+-> END
+
 === calloway_d ===
+~ callowayLernt = true
 Between the two chairs stands a small table with a chessboard on it. Owen, the boy from across the street, is explaining. #sprecher:erzaehler
 Mrs. Calloway frowns. #sprecher:erzaehler #schwenk:calloway
 The knight, the boy says, always jumps onto the other color. Is that true? #sprecher:calloway #stimmung:nachdenklich #brett:springerfarbe

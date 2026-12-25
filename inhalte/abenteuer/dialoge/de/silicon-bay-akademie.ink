@@ -25,6 +25,11 @@ EXTERNAL gibKarte(kennung)
 
 // Partie gegen Theo nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Nova nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR serieSiliconBayClubkampf = 0
+VAR zuegeSiliconBayClubkampf = 0
+VAR versoehnungGesehen = false
+VAR ambroseSprichtWieder = false
+VAR tiefpunktGesehen = false
 VAR ausgangSiliconBayNovaPartie = ""
 VAR siegeSiliconBayNovaPartie = 0
 VAR ausgangSiliconBayTheoPartie = ""
@@ -193,10 +198,30 @@ Mal sehen, was du dagegen hast. #sprecher:lin #stimmung:laechelt
     -> END
 
 === lin_nach_niederlage ===
-Gut gespielt bis zum Mittelspiel. Danach kannte ich die Stellung aus der Theorie, und du nicht. #sprecher:lin #stimmung:laechelt
+// Trost je Versuch (24.12.2026): serieSiliconBayClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
+{
+- serieSiliconBayClubkampf >= 3:
+    Du kommst immer wieder. Das kann ich keinem Programm beibringen. #sprecher:lin #stimmung:laechelt
+- zuegeSiliconBayClubkampf > 0 and zuegeSiliconBayClubkampf < 15:
+    Eine kurze Partie. Aus denen habe ich früher am meisten gelernt. #sprecher:lin #stimmung:laechelt
+- serieSiliconBayClubkampf == 2:
+    Noch eine für mein Heft. Ich schreibe auch die auf, die ich gewinne. #sprecher:lin #stimmung:laechelt
+- else:
+    Gut gespielt. Aber ich kannte die Stellung bis weit ins Mittelspiel aus der Theorie, und du nicht. #sprecher:lin #stimmung:laechelt
+}
 // Nach dem Abschied schweigt Ambrose (Entscheidung Q21-5); vorher fehlte die Bedingung.
 {not abschiedGesehen:
-    Sie spielt wie eine sehr gute Seite in einem sehr guten Buch. Lass sie das Buch zuklappen, {held}. #sprecher:ambrose #stimmung:laechelt
+    {
+    - serieSiliconBayClubkampf >= 3:
+        {hatKarteZielkompass:Nimm den Zielkompass mit. Wenn das Buch aufhört, sagt er dir, ob du angekommen bist.|Zentrum, Entwicklung, König. Prüf die drei, wenn das Buch aufhört.} #sprecher:ambrose #stimmung:laechelt
+    - zuegeSiliconBayClubkampf > 0 and zuegeSiliconBayClubkampf < 15:
+        Sie hat nur nachgeschlagen, {held}. Zieh etwas, das nicht auf der Seite steht. #sprecher:ambrose #stimmung:laechelt
+    - serieSiliconBayClubkampf == 2:
+        Wieder dieselbe ruhige Seite. Mach ein Eselsohr hinein, {held}. #sprecher:ambrose #stimmung:laechelt
+    - else:
+        Sie spielt wie eine sehr gute Seite in einem sehr guten Buch. Lass sie das Buch zuklappen, {held}. #sprecher:ambrose #stimmung:laechelt
+    }
 }
 + [„Noch einmal.“]
     ~ beginnePartie("siliconBay.clubkampf")
@@ -358,7 +383,7 @@ Theo dreht sich auf seinem Stuhl zu dir um. Auf dem Bildschirm explodiert ein Sc
 Das ist Atomschach. Hab ich auf der Klassenfahrt gelernt, oben am Geysir, von einer Rangerin namens Bell. #sprecher:theo #stimmung:froh
 Wer schlägt, löst eine Explosion aus: Die schlagende Figur und alle Figuren rund um das Feld fliegen vom Brett, eigene auch, nur Bauern nicht. #sprecher:theo #stimmung:laechelt
 Ich hab jede Explosion in einer Tabelle nachgerechnet. Trotzdem verliere ich gegen Bell. #sprecher:theo #stimmung:nachdenklich
-{not abschiedGesehen:
+{not abschiedGesehen and not (tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen):
     Eine Partie, in der Schlagen gefährlich ist. Wie ein Pulverfass mit Regeln. #sprecher:ambrose #stimmung:lacht
 }
 -> theo_atomschach_angebot
@@ -501,7 +526,7 @@ Noch nicht. Bitte. #sprecher:nova #stimmung:ernst
 === theo_unterwegs ===
 {
 - tageszeit == "morgen":
-    Theo steht draußen auf dem Campus und zählt die Tauben. Zweimal. #sprecher:erzaehler
+    Theo steht draußen auf dem Campus und zählt die Lieferroboter. Zweimal. #sprecher:erzaehler
     Zwölf. Beide Male. Dann kann der Tag anfangen. #sprecher:theo #stimmung:nachdenklich
 - tageszeit == "tag":
     Theo steht vor der Bäckerei in der Altstadt, eine Brezel in der Hand, und zählt die Salzkörner. #sprecher:erzaehler

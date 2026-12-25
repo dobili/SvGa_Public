@@ -114,9 +114,9 @@ Ich würde nicht fragen, warum. #sprecher:mo #stimmung:lacht
 - "niederlage":
     Mama Bear nimmt den Punkt mit. Sie sagt, das liegt an der Uhr. #sprecher:mo #stimmung:lacht
 }
-Runde drei. Hier am Tisch sitzt einer mit Kapuze. #sprecher:mo #stimmung:nachdenklich
+Runde drei. Hier am Tisch sitzt jemand mit Kapuze. #sprecher:mo #stimmung:nachdenklich
 // Plausibilität Nebenquests (11.12.2026): {rivale} steht tagsüber in der Halle; nachts kommt {rv_er} herunter (der Kapuzenspieler ist {rv_er}, mo_victor).
-Kam eben die Treppe von der Arena herunter. Hat kein Wort gesagt, aber seine Uhr läuft schon. #sprecher:mo #stimmung:nachdenklich
+Kam eben die Treppe von der Arena herunter. Hat kein Wort gesagt, aber die Uhr läuft schon. #sprecher:mo #stimmung:nachdenklich
 + [Runde drei spielen]
     ~ beginnePartie("capitalArena.kreidenacht3")
     -> END
@@ -124,7 +124,8 @@ Kam eben die Treppe von der Arena herunter. Hat kein Wort gesagt, aber seine Uhr
     -> END
 
 === mo_victor ===
-~ kreidenachtErledigt = true
+// Prüfrunde 24.12.2026: {rivale} sitzt nach Runde drei sichtbar am Tisch (orte.json victorKreide) und
+// geht am Ende die Treppe hinauf; der Merker steht deshalb erst am Schluss.
 Nach dem letzten Zug zieht dein Gegenüber die Kapuze vom Kopf. Es ist {rivale}. #sprecher:erzaehler
 {ausgangCapitalArenaKreidenacht3:
 - "sieg": {rv_Er} hat verloren und lächelt dabei. #sprecher:erzaehler
@@ -139,10 +140,12 @@ Und für die Uhr. #sprecher:mo #stimmung:laechelt
 ~ gibKarte("sanduhr")
 ~ gibFund("fotoKreidenacht")
 Mo hält ein Sofortbild hoch: {rivale} und du am Klapptisch, beide mit Kreide an den Fingern. Sie drückt es dir in die Hand. #sprecher:erzaehler #gehe:mo>held
+{rv_Er} nickt dir zu und geht die Treppe hinauf. #sprecher:erzaehler #gehe:victorKreide>ubahnAusgang>nebenbei
 {not abschiedGesehen:
     Niemand fragt hier nach einem Namen. Zwei Menschen und ein Brett. #sprecher:ambrose #stimmung:friedlich
     So war es im Kaffeehaus auch. #sprecher:ambrose #stimmung:friedlich
 }
+~ kreidenachtErledigt = true
 -> END
 
 === mo_danach ===

@@ -194,6 +194,9 @@
 }
 
 .spielkachel-titel {
+  max-width: 100%;
+  hyphens: auto;
+  overflow-wrap: break-word;
   font-weight: 600;
   font-size: var(--groesse-grund);
 }
@@ -398,7 +401,12 @@
 }
 
 /* Namen in „Zuletzt gespielt“ in einer Zeile, zur Not gekürzt. */
-.zuletzt-text strong,
+/* Der Name bricht um: Mit Ergebnis und „Revanche“ daneben blieb auf 360 px nur „Frau Sch…“. */
+.zuletzt-text strong {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
 .zuletzt-text > span {
   overflow: hidden;
   text-overflow: ellipsis;

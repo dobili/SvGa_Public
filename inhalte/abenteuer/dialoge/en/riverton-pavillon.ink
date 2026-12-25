@@ -21,6 +21,9 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL reise(karte, ausloeser)
 
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
+VAR serieRivertonClubkampf = 0
+VAR zuegeRivertonClubkampf = 0
+VAR hatKarteFingerzeig = false
 VAR angesprochen = false
 VAR slickNiederlageGesehen = false
 VAR odumMomentGesehen = false
@@ -98,10 +101,10 @@ VAR tageszeit = "tag"
 // Kapitel 18: Slick redet schnell und verstummt bei Mr. Odum (Stille S29: die Trompete setzt aus).
 ~ slickGetroffen = true
 Stone tables with boards set into them, worn smooth by a great many hands. #sprecher:erzaehler
-{angesprochen:In the middle of the pavilion stands a guy with a courier bag, talking without taking a breath.|A guy with a courier bag comes over, already talking before he gets there:} #sprecher:erzaehler #schwenk:slick
+{angesprochen:A guy with a courier bag comes over, already talking before he gets there:|In the middle of the pavilion stands a guy with a courier bag, talking without taking a breath.} #sprecher:erzaehler #schwenk:slick
 Two attacks, one move. That's called a fork, and I eat with it. #sprecher:slick #stimmung:froh #brett:bauerngabel.1
 Shame about your rook. #sprecher:slick #stimmung:froh
-{angesprochen:Then he really looks at you.|He grins at you.} #sprecher:erzaehler
+{angesprochen:He grins at you.|Then he really looks at you.} #sprecher:erzaehler
 Customers! #sprecher:slick #stimmung:lacht
 Slick. Marcus, really, but nobody calls me that. #sprecher:slick #stimmung:laechelt
 Not even my mother. #sprecher:slick #stimmung:laechelt
@@ -184,15 +187,36 @@ Every time. Fourteen years. #sprecher:slick #stimmung:nachdenklich
 -> END
 
 === slick_nach_niederlage ===
+// Trost je Versuch (24.12.2026): serieRivertonClubkampf zählt die Niederlagen in Folge (regeln/niederlagenserie.ts);
+// ab der dritten schlägt Ambrose eine Karte vor (Regel R34, Punkt 5).
 // Lektorat 19.11.2026: Der Applaus gehört zum Sonntag, nicht zu jedem späteren Ansprechen.
 {not slickNiederlageGesehen: At the railing they applaud. He was their man. #sprecher:erzaehler}
 ~ slickNiederlageGesehen = true
-Well fought. But Riverton stays with me. #sprecher:slick #stimmung:laechelt
+{
+- serieRivertonClubkampf >= 3:
+    You don't give up. I like that, even when I win. #sprecher:slick #stimmung:laechelt
+- zuegeRivertonClubkampf > 0 and zuegeRivertonClubkampf < 15:
+    I usually only win that fast at blitz. #sprecher:slick #stimmung:laechelt
+- serieRivertonClubkampf == 2:
+    Me again. I don't write it down, I just tell everybody. #sprecher:slick #stimmung:laechelt
+- else:
+    Well fought. But Riverton stays with me. #sprecher:slick #stimmung:laechelt
+}
 Once more, while the pavilion's still here? #sprecher:slick #stimmung:laechelt
 // Ambrose nach dem verlorenen Clubkampf (schwacher Spieler im Durchlauf, 19.11.2026: vorher
 // sprach nur der Clubchef). Nach dem Abschied schweigt er.
 {not abschiedGesehen:
-    He plays fast so that you'll play fast. Play slowly, and he's left alone with his hurry. #sprecher:ambrose #stimmung:nachdenklich
+    {
+    - serieRivertonClubkampf >= 3:
+        {hatKarteFingerzeig:A card helps against hurry. Play the Pointer, and look at the piece before you move.|A rule helps against hurry. Keep your hand in your lap until you know the move.} #sprecher:ambrose #stimmung:nachdenklich
+    - zuegeRivertonClubkampf > 0 and zuegeRivertonClubkampf < 15:
+        That was his rhythm. Next time you set it. #sprecher:ambrose #stimmung:nachdenklich
+    - serieRivertonClubkampf == 2:
+        Did you hear how much he talks? Someone who talks that much doesn't want you to think. #sprecher:ambrose #stimmung:nachdenklich
+        Let him talk, and think. #sprecher:ambrose #stimmung:nachdenklich
+    - else:
+        He plays fast so that you'll play fast. Play slowly, and he's left alone with his hurry. #sprecher:ambrose #stimmung:nachdenklich
+    }
 }
 + [“Once more.”]
     ~ beginnePartie("riverton.clubkampf")
@@ -221,7 +245,7 @@ A round of applause for Maple Falls! Come on! #sprecher:slick #stimmung:lacht #k
 Admission was free, so clap! #sprecher:slick #stimmung:lacht
 They clap. It sounds like more rain. #sprecher:erzaehler #klang:fanfare.riverton
 He fastens the pin to your jacket, a little octagon of green tin with a clock on it, and holds you by the shoulder for a moment. #sprecher:erzaehler
-Playing long. Me. #sprecher:slick #stimmung:laechelt
+Hardly talked. Me. #sprecher:slick #stimmung:laechelt
 Who'd have thought. #sprecher:slick #stimmung:laechelt
 -> END
 
@@ -243,7 +267,7 @@ Who'd have thought. #sprecher:slick #stimmung:laechelt
 // nicht, solange der Held auf ihr steht.
 === slick_bis_montag ===
 Slick folds the chess clocks shut, one after another, and stacks them in a box. #sprecher:erzaehler #schwenk:slick
-Come back on Monday. Then you'll see what they make of my pavilion. #sprecher:slick #stimmung:ernst
+Come back on Monday. Then you'll see what they're turning my pavilion into. #sprecher:slick #stimmung:ernst
 -> END
 
 === eingang_pavillon ===
@@ -262,8 +286,8 @@ On Monday, after school, you go there once more. Juno said you had to see it. #s
 {rivertonMontagErlebt: -> slick}
 ~ rivertonMontagErlebt = true
 There are screen tables in the pavilion. Six of them, three on each side, white. #sprecher:erzaehler #szenenbild:aus #musik:konzern.flaeche #gehe:held>slick
-The stone tables are gone. Crates with the Perfect Move logo stand along the edge. #sprecher:erzaehler
-Nothing is left of the stone tables. #sprecher:erzaehler #pause:2
+Crates with the Perfect Move logo stand along the edge. #sprecher:erzaehler
+The stone tables are gone. #sprecher:erzaehler #pause:2
 Slick stands in the middle, the courier bag over his shoulder. The stone slab with the hollow is inside it. Without the talking he looks younger. #sprecher:erzaehler #schwenk:slick
 They let me have that. One of the workers looked the other way. #sprecher:slick #stimmung:laechelt
 * [Wait]
@@ -296,7 +320,7 @@ My trailer's right next to it. #sprecher:slick #stimmung:laechelt
 ~ tamsinGetroffen = true
 {angesprochen:A girl gets up from the floor, takes her chess clock along and comes over to you, still counting backward out loud. Behind her, Slick makes a move.|On the floor, a chess clock beside her, a girl counts backward out loud while Slick makes a move.} #sprecher:erzaehler
 Five, four, three, two – fork! See? #sprecher:tamsin #stimmung:froh #brett:damengabel
-Don't think. Look – I'm Tamsin. #sprecher:tamsin #stimmung:laechelt
+Don't think. Just look. I'm Tamsin. #sprecher:tamsin #stimmung:laechelt
 -> tamsin_reihe
 
 === tamsin_reihe ===
@@ -450,7 +474,7 @@ Ray sets his hat down next to the board, brim up. #sprecher:erzaehler #schwenk:r
 Puzzles are stops. A game is the whole line. #sprecher:ray #stimmung:laechelt
 I drive slowly. But I always arrive. #sprecher:ray #stimmung:laechelt
 * [“All aboard.”]
-    Please. We don't need tickets. #sprecher:ray #stimmung:laechelt
+    Hop on. No tickets needed. #sprecher:ray #stimmung:laechelt
     ~ beginnePartie("riverton.rayPartie")
     -> END
 * [“In a minute.”]
@@ -508,7 +532,7 @@ By the railing above the river stands a small plaque under a wooden roof, with a
     -> END
 }
 ~ limonadenglasGesehen = true
-A glass of lemonade stands on a little table by the railing, with three notes stuck to it: “Slick vs. Ray”, “Tamsin vs. Slick”, “Slick vs. everybody”. #sprecher:erzaehler
+A glass of lemonade stands on a little table by the railing, with three notes stuck to it: “Slick vs. Ray”, “Tamsin vs. Slick”, “Slick vs. everybody.” #sprecher:erzaehler
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Ray, sonst wie bisher.

@@ -62,6 +62,7 @@ VAR springerLilyBestanden = false
 VAR nadelMapleFalls = 0
 VAR held = "Du"
 VAR callowayGetroffen = false
+VAR callowayLernt = false
 VAR endeAkt1Gesehen = false
 VAR nadelIronwood = 0
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
@@ -272,7 +273,7 @@ Raum 12, Erdgeschoss! Coach Delgado beißt nicht – meistens. #sprecher:juno #s
 Lily hat ein neues Kreidebrett auf den Gehweg gemalt, größer als das alte, mit acht Feldern in jeder Reihe. #sprecher:erzaehler
 Deine Mama hat gesagt, du hast Zeit bis sieben. Das reicht für drei Partien. #sprecher:lily #stimmung:froh
 * [„Dann los.“]
-- Ihr spielt mit dem Plastikpferd und Kieseln statt Bauern. Lily verliert die erste, gewinnt die zweite und will die dritte nicht, weil es dann unentschieden steht. #sprecher:erzaehler
+- Ihr spielt mit dem Plastikpferd und Kieseln statt Bauern. Lily verliert die erste, gewinnt die zweite und will die dritte nicht, weil es gerade so schön unentschieden steht. #sprecher:erzaehler
 Als die Laternen angehen, wischt sie sich die Kreide von den Händen. #sprecher:erzaehler #uhr:abend
 Geh heim. Deine Mama hat bestimmt schon die Jacke an. #sprecher:lily #stimmung:laechelt
 -> END
@@ -356,6 +357,7 @@ Drüben an der Bushaltestelle winkt dir jemand zu. #sprecher:erzaehler #schwenk:
 {saeckeBriefe and not briefCallowayZugestellt: -> calloway_brief}
 {not amplatz: -> calloway_unterwegs}
 {
+- callowayLernt: -> calloway_lernt
 - nadelIronwood > 0: -> calloway_d
 - endeAkt1Gesehen: -> calloway_c
 - nadelMapleFalls > 0: -> calloway_b
@@ -449,7 +451,13 @@ Sie sagt „hat“. Nicht mehr „spielt“. #sprecher:erzaehler #pause
 
 // Stufe D (nach Akt 2): ein kleiner Tisch zwischen den Stühlen, darauf ein Schachbrett. Sie lernt
 // es von Owen. Endet warm.
+=== calloway_lernt ===
+// Danach wechselnde Sätze statt derselben Szene (Prüfrunde 24.12.2026).
+{~Owen sagt, die Dame bleibt am Anfang zu Hause. Ich finde, sie hat lange genug drinnen gesessen.|Gestern hab ich einen Turm geopfert. Aus Versehen, aber der Junge hat gestaunt.|Ich verliere jeden Nachmittag. So gut hab ich mich lange nicht unterhalten.} #sprecher:calloway #stimmung:laechelt
+-> END
+
 === calloway_d ===
+~ callowayLernt = true
 Zwischen den beiden Stühlen steht ein kleiner Tisch, darauf ein Schachbrett. Owen, der Junge von gegenüber, erklärt. #sprecher:erzaehler
 Mrs. Calloway runzelt die Stirn. #sprecher:erzaehler #schwenk:calloway
 Der Springer, sagt der Junge, springt immer auf die andere Farbe. Stimmt das? #sprecher:calloway #stimmung:nachdenklich #brett:springerfarbe

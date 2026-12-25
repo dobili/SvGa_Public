@@ -39,7 +39,15 @@ export function ProfilEditor({
     beiFertig();
   };
   return (
-    <div className="profileditor" data-testid="profileditor">
+    // Formular, damit auch die Eingabetaste der Bildschirmtastatur speichert.
+    <form
+      className="profileditor"
+      data-testid="profileditor"
+      onSubmit={(e) => {
+        e.preventDefault();
+        speichere();
+      }}
+    >
       <div className="profileditor-vorschau">
         <Spielerbild profil={entwurf} portraet="ohne" />
         <label className="profileditor-name">
@@ -55,7 +63,7 @@ export function ProfilEditor({
       </div>
       <Portraetwahl zustand={wahl} titel={t("profil.bild")} mitEigenem />
       <div className="knopfreihe">
-        <button type="button" className="knopf-haupt" onClick={speichere}>
+        <button type="submit" className="knopf-haupt">
           <Knopfsymbol art="speichern" />
           {t("profil.speichern")}
         </button>
@@ -63,6 +71,6 @@ export function ProfilEditor({
           {t("spielen.editor.abbrechen")}
         </button>
       </div>
-    </div>
+    </form>
   );
 }

@@ -71,7 +71,7 @@ VAR mamaVorausDelacroix = false
 ~ anBordGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25): Mama ist Begleiterin und steht schon neben dem Helden.
 The ferry casts off. Mom stands beside you at the railing. #sprecher:erzaehler
-Two days on the water. I haven't had a holiday in years, and now I'm sailing to work. #sprecher:mutter #stimmung:laechelt
+Two days on the water. I haven't had a vacation in years, and now I'm sailing to work. #sprecher:mutter #stimmung:laechelt
 -> END
 
 === schiffskoch ===
@@ -139,7 +139,7 @@ Hindsight is always twenty-twenty. #sprecher:guidry #stimmung:nachdenklich
 
 === tafel ===
 {wegSiliconDelacroixTafelBestanden:
-    On the board in the lounge someone has drawn a seagull in chalk. Beneath it: “Solved”. #sprecher:erzaehler
+    On the board in the lounge someone has drawn a seagull in chalk. Beneath it: “Solved.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
@@ -160,7 +160,7 @@ In the ferry's lounge hangs a board with three diagrams: “Understand the pawns
     -> END
 }
 ~ flaschenpostGefunden = true
-Wedged between two life rings is a bottle with a rolled-up note inside. On it, a chess diagram and “Who can find the move?”. #sprecher:erzaehler
+Wedged between two life rings is a bottle with a rolled-up note inside. On it, a chess diagram and “Who can find the move?” #sprecher:erzaehler
 ~ gibFund("flaschenpost")
 -> END
 
@@ -224,7 +224,7 @@ Then he walks to the cabin, takes the three slips from the frame and puts them i
 -> END
 
 === kapitaen_danach ===
-{~You can hear that horn all the way to Port Delacroix. Now everyone knows someone solved the board.|My predecessor would have laughed. He always said the solution would come aboard one day.|No more slips. I just hang up the board, with your name beside it.} #sprecher:kapitaen #stimmung:laechelt
+{~You can hear that horn all the way to Port Delacroix. Now everyone knows someone solved the board.|My predecessor would have laughed. He always said the solution would come aboard one day.|No more slips. The only thing next to the board now is your name.} #sprecher:kapitaen #stimmung:laechelt
 + [“When do we dock?”]
     -> kapitaen_anlegen
 + [“Back to Silicon Bay, please.”]
@@ -241,14 +241,14 @@ Whenever you're ready. I'll bring her in as soon as the coast is there. #spreche
 
 === reling_bug ===
 {not bugGesehen: -> bug_fahrt ->}
-Up ahead lies the coast, flat and green. The dike comes closer. #sprecher:erzaehler #szenenbild:aus
+Up ahead lies the coast, flat and green. The levee comes closer. #sprecher:erzaehler #szenenbild:aus
 + [Go ashore]
     -> anlegen
 + [Stay on board a little longer]
     -> END
 
 === anlegen ===
-The Gulf Star docks at the dike. The ramp slams down on the concrete. #sprecher:erzaehler #szenenbild:aus
+The Gulf Star docks at the levee. The ramp slams down on the concrete. #sprecher:erzaehler #szenenbild:aus
 ~ reise("wegSiliconDelacroix.deich", "zurueckFaehre")
 -> END
 
@@ -268,7 +268,7 @@ The Gulf Star only sails back once the flood relief containers are ashore in Por
 // Die Gulf Star bringt erst die Hochwasserhilfe (Container auf dem Achterdeck) nach Port Delacroix;
 // wer an Bord bleibt, fährt mit der nächsten Fahrt zurück (Zeitsprung, dann reise).
 === zurueck_fahrt ===
-Turn around? I've got flood relief on board. The containers on the aft deck are waiting in Port Delacroix for every sandbag. #sprecher:kapitaen #stimmung:nachdenklich
+Turn around? I've got flood relief on the aft deck. In Port Delacroix they're waiting for every sandbag. #sprecher:kapitaen #stimmung:nachdenklich
 First we dock at the levee. Whoever stays aboard rides back with me as soon as we've unloaded. #sprecher:kapitaen #stimmung:laechelt
 + [Stay aboard and ride back]
     -> rueckfahrt
@@ -307,7 +307,7 @@ A framed board hangs on the cabin wall. Three slips of paper are tucked into the
     -> END
 }
 ~ angesehenLadung = true
-On the aft deck stand containers marked “Flood Relief”. One is open: sandbags, blankets, canned food. #sprecher:erzaehler
+On the aft deck stand containers marked “Flood Relief.” One is open: sandbags, blankets, canned food. #sprecher:erzaehler
 -> END
 
 === delfin ===
@@ -392,7 +392,7 @@ A square is burned into the bottom of the rook. #sprecher:erzaehler
     -> END
 }
 // Plausibilität (11.12.2026): Die Mappe lag ohne Grund im Gras; die Tür des Messwagens klemmt, der Wind hat sie herausgeweht.
-The back door of the white survey van is stuck half open, rattling in the wind. In the grass in front of it lies a folder, blown out. On the cover: “Flood relief: 40 screen tables, user data Port Delacroix”. #sprecher:erzaehler
+The back door of the white survey van is stuck half open, rattling in the wind. In the grass in front of it lies a folder, blown out. On the cover: “Flood relief: 40 screen tables, user data Port Delacroix.” #sprecher:erzaehler
 ~ spurPM3Gefunden = true
 ~ spurenPM = spurenPM + 1
 ~ gibFund("spurPM3")
@@ -417,7 +417,7 @@ Have another look at the three slips. The board's nailed down; it'll wait. #spre
 === guidry_unterwegs ===
 {
 - tageszeit == "morgen" or tageszeit == "tag":
-    Mr. Guidry is standing at the table in the dyke hut, drinking coffee from a tin mug. #sprecher:erzaehler
+    Mr. Guidry is standing at the table in the levee hut, drinking coffee from a tin mug. #sprecher:erzaehler
     Coffee first, then sandbags. The sandbags wait, the coffee doesn't. #sprecher:guidry #stimmung:nachdenklich
 - else:
     Mr. Guidry sits on a row of deck seats, his rubber boots beside him, rubbing his back. #sprecher:erzaehler
@@ -432,10 +432,10 @@ Have another look at the three slips. The board's nailed down; it'll wait. #spre
 === schiffskoch_unterwegs ===
 {
 - tageszeit == "tag":
-    Mr. Ruiz is standing on the jetty by the dyke, apron still on, looking at the water. #sprecher:erzaehler
+    Mr. Ruiz is standing on the dock by the levee, apron still on, looking at the water. #sprecher:erzaehler
     Break. Twenty minutes without onions. #sprecher:schiffskoch #stimmung:laechelt
 - else:
-    Mr. Ruiz sits outside on a row of seats in front of the saloon, his chef's hat beside him, eating his own soup. #sprecher:erzaehler
+    Mr. Ruiz sits outside on a row of seats in front of the lounge, his chef's hat beside him, eating his own soup. #sprecher:erzaehler
     The galley's closed. The soup simmers overnight. #sprecher:schiffskoch #stimmung:laechelt
 }
 -> END

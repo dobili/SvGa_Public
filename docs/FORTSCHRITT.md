@@ -1,3 +1,13 @@
+Stand: 25.12.2026 früh (Haupt-Chat): **0.4.27 für beta** (main bleibt 0.4.8). Darin: Befunde des Autors vom 25.12.
+(Sitzende, Kinder, Fabrikruine, Kutter, Henrik Dahl, Bäckerei, Gleisbrücke, Marktstand, Umkleide; S3), Kartenblick 1
+und 2, Schultür, Felsrand Ghost Town, Meister, Zugerraten, Aufholen mit Nachlass 200 (S3); ein-ort, zwei Fundlisten,
+Lektorat, Trost, Rückblick, Sichtbarkeit Fahrzeug (S2); Scheinwerfer, Fahrradlampe, Verkehr wartet, Glasbrücke, eilige
+Finger und Querformat, Prüfer-Grundlage (S4); Teilen-Knopf nach Clubsieg; App-Zweig c0821ffb8. Gewollte Kartenänderungen:
+privat arbeit/version-0427/gewollt.json. Offen beim Autor: Figurenentwürfe (privat s3/figurportraet-0428), Umschlag Hale
+(s3/umschlag-0428), Nova und Victoria, Wohnwagen Desert Springs, Fotos 06 und 08 vom 25.12. ohne Befundtext.
+Folgt in 0.4.28: s4/main-klein, s4/sitzplatz-pruefer, schluss/funde3-0428 (Funde gruendlich-12 und -34),
+schluss/ambrose-stille. Für main: s4/paketfassung (Urteil besser), Changelog, Freigabe des Autors.
+
 Stand: 25.12.2026 nachts (Haupt-Chat): **0.4.26 auf beta** (main bleibt 0.4.8). Zusätzlich zu unten: Neuladen mitten
 im Gespräch ohne Verlust und Lebendschach nach dem Neuladen (S2), Drehen gleich nach dem Start (S4), Ghost Town bei
 Nacht und Crossroads bis zum Kaffeehaus (S3, S2), Pflichtrunden mit halbem Punkt für Hilfe und Notausgang ab dem

@@ -19,7 +19,6 @@ AUSSAGE = (
 STAND = "Der Text sagt selbst, dass der Stand vor 8 und ab 19 Uhr zu ist (gebaeckstand_zu)."
 SEIL = "Wren und Ferris stehen und ruhen mit derselben Bedingung; braucht nennt Wren."
 DIPLOM = "Am Diplomtag hält fest_wenn Annek auf dem Hof; braucht nennt Kira, sie geht vor Annek (21 Uhr)."
-KREIDE = "Nach der zweiten Runde hält nachtszene {rivale} im U-Bahnhof, bis die Kreidenacht zu Ende ist."
 ABZEICHEN = "Zwischen Grab und Abzeichen bleibt Pruitt auch nachts im Saloon (nachtszene)."
 FEUER = "Sam und Dex sind beide Kinder im Camp und gehen zur selben Zeit; braucht nennt Dex."
 KELLER = "Ray ist von 6 bis 18 Uhr hier; abends und nachts sagt der Text, dass der Keller leer ist."
@@ -51,7 +50,6 @@ GEPRUEFT: dict[str, str] = {
     "capitalArena.halle.pressetisch:lin": AUSSAGE,
     "capitalArena.halle.pressetisch:turnierleiterin": AUSSAGE,
     "capitalArena.halle.pressetisch:victor": AUSSAGE,
-    "capitalArena.ubahnhof.ereignisKreidenacht:victor": KREIDE,
     "ghostTown.saloon.abzeichen:pruitt": ABZEICHEN,
     "pinewoodCamp.aussen.lagerfeuer:sam": FEUER,
     "wegSummitCrossroads.praerie.sturmkeller:rayCastillo": KELLER,

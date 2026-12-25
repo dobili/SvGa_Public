@@ -78,6 +78,7 @@ VAR remisHerausfordererSimon = 0
 VAR getroffenBotLuca = false
 VAR spieltBotLuca = false
 VAR ausgangHerausfordererLuca = ""
+VAR zuegeHerausfordererLuca = 0
 VAR siegeHerausfordererLuca = 0
 VAR partienHerausfordererLuca = 0
 VAR remisHerausfordererLuca = 0
@@ -132,7 +133,7 @@ I've got a new plan. Want to see if it holds? #sprecher:botDennis #stimmung:laec
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.|You can manage this. Count anyway before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -179,7 +180,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererDennis == "niederlage":
     {
-    - partienHerausfordererDennis >= siegeHerausfordererDennis + 2:
+    - partienHerausfordererDennis >= siegeHerausfordererDennis + remisHerausfordererDennis + 2:
         According to plan again. I think you're slowly getting to know my plan. #sprecher:botDennis #stimmung:lacht
     - else:
         The plan held. I'll tell Philipp and Svenja right away. #sprecher:botDennis #stimmung:lacht
@@ -230,7 +231,7 @@ The river's calm. So am I. A game? #sprecher:botMara #stimmung:laechelt
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.|You can manage this. Count anyway before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -277,7 +278,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererMara == "niederlage":
     {
-    - partienHerausfordererMara >= siegeHerausfordererMara + 2:
+    - partienHerausfordererMara >= siegeHerausfordererMara + remisHerausfordererMara + 2:
         Secured again. The level stays where it is. #sprecher:botMara #stimmung:laechelt
     - else:
         Secured and won. That's how I like it. #sprecher:botMara #stimmung:laechelt
@@ -312,7 +313,7 @@ My big sister Mara measures the river in the gauge house in Riverton. She says I
 -> bot_erik_angebot
 
 === bot_erik_wieder ===
-Well? Another quick round? #sprecher:botErik #stimmung:laechelt
+Well? {partienHerausfordererErik > 0:Another|A} quick round? #sprecher:botErik #stimmung:laechelt
 {siegeHerausfordererErik == 0: -> bot_erik_rat ->}
 -> bot_erik_angebot
 
@@ -328,7 +329,7 @@ Well? Another quick round? #sprecher:botErik #stimmung:laechelt
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.|You can manage this. Count anyway before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -375,13 +376,13 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererErik == "niederlage":
     {
-    - partienHerausfordererErik >= siegeHerausfordererErik + 2:
-        Faster again! Ha, twice! #sprecher:botErik #stimmung:lacht
+    - partienHerausfordererErik >= siegeHerausfordererErik + remisHerausfordererErik + 2:
+        Faster again! Ha! #sprecher:botErik #stimmung:lacht
     - else:
         Faster! Ha! #sprecher:botErik #stimmung:lacht
     }
 - ausgangHerausfordererErik == "remis":
-    {remisHerausfordererErik >= 2:A draw again! A draw? That's too slow for me.|A draw? That's too slow for me.} #sprecher:botErik #stimmung:laechelt
+    {remisHerausfordererErik >= 2:Another draw? That's too slow for me.|A draw? That's too slow for me.} #sprecher:botErik #stimmung:laechelt
 - else:
     Too bad. I'll do another lap. #sprecher:botErik #stimmung:neutral
     -> END
@@ -419,13 +420,13 @@ Tell the man at the museum the crate isn't lost. It's been played with for a hun
 ~ getroffenBotOpaHeinz = true
 An old man with a white beard mutters the moves of an endgame to himself, just kings and a few pawns. #sprecher:erzaehler
 Heinz. Forty years on the barge, up and down past Lockport. #sprecher:botOpaHeinz #stimmung:laechelt
-I learned chess at the lock, in the long nights waiting for the water. In the end there's always not much left, on the board too. #sprecher:botOpaHeinz #stimmung:nachdenklich
+I learned chess at the lock, in the long nights waiting for the water. There's never much left in the end, on the board or off it. #sprecher:botOpaHeinz #stimmung:nachdenklich
 My daughter lives in Cedar Creek, with my granddaughters Marie and Lotte. I can't do openings. But I know how it ends. #sprecher:botOpaHeinz #stimmung:laechelt
 -> bot_opa_heinz_rat ->
 -> bot_opa_heinz_angebot
 
 === bot_opa_heinz_wieder ===
-Well, landlubber? Another endgame? #sprecher:botOpaHeinz #stimmung:laechelt
+Well, landlubber? {partienHerausfordererOpaHeinz > 0:Another|Fancy an} endgame? #sprecher:botOpaHeinz #stimmung:laechelt
 {siegeHerausfordererOpaHeinz == 0: -> bot_opa_heinz_rat ->}
 -> bot_opa_heinz_angebot
 
@@ -441,7 +442,7 @@ Well, landlubber? Another endgame? #sprecher:botOpaHeinz #stimmung:laechelt
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.|You can manage this. Count anyway before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -482,19 +483,19 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - siegeHerausfordererOpaHeinz >= 3:
         You play like the old lock keepers. They always beat me too. #sprecher:botOpaHeinz #stimmung:laechelt
     - siegeHerausfordererOpaHeinz == 2:
-        You avoided the endgame again. You've seen through me. #sprecher:botOpaHeinz #stimmung:ueberrascht
+        You again. You've seen through me. #sprecher:botOpaHeinz #stimmung:ueberrascht
     - else:
-        Ah, well done. You didn't go into the endgame, that was smart. #sprecher:botOpaHeinz #stimmung:ueberrascht
+        Ah, well done. And I always save my best for the endgame. #sprecher:botOpaHeinz #stimmung:ueberrascht
     }
 - ausgangHerausfordererOpaHeinz == "niederlage":
     {
-    - partienHerausfordererOpaHeinz >= siegeHerausfordererOpaHeinz + 2:
-        Little left over again. And the little belongs to me again. #sprecher:botOpaHeinz #stimmung:lacht
+    - partienHerausfordererOpaHeinz >= siegeHerausfordererOpaHeinz + remisHerausfordererOpaHeinz + 2:
+        Not much left again. And what's left is mine again. #sprecher:botOpaHeinz #stimmung:lacht
     - else:
-        In the end there's always not much left. And that little bit belongs to me. #sprecher:botOpaHeinz #stimmung:lacht
+        There's never much left in the end. And what little there is belongs to me. #sprecher:botOpaHeinz #stimmung:lacht
     }
 - ausgangHerausfordererOpaHeinz == "remis":
-    {remisHerausfordererOpaHeinz >= 2:Another draw. Two kings, no more water.|A draw. Two kings, no more water.} #sprecher:botOpaHeinz #stimmung:laechelt
+    {remisHerausfordererOpaHeinz >= 2:Another draw. No more water under the keel, for either of us.|A draw. No more water under the keel, for either of us.} #sprecher:botOpaHeinz #stimmung:laechelt
 - else:
     Later, then. The water waits too. #sprecher:botOpaHeinz #stimmung:neutral
     -> END
@@ -516,9 +517,9 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_leyla_erst ===
 ~ getroffenBotLeyla = true
 {amplatz:Behind the shop's game table a woman is setting up pieces as if showing a child a fork.|A woman is setting up pieces on a pocket board as if showing a child a fork.} #sprecher:erzaehler
-Welcome to “Bim Bum”. I'm Leyla. Costumes, games and chess, everything that's fun. #sprecher:botLeyla #stimmung:lacht
+{amplatz:Welcome to “Bim Bum.” I'm Leyla.|I'm Leyla, from the toy shop, “Bim Bum.”} Costumes, games and chess, everything that's fun. #sprecher:botLeyla #stimmung:lacht
 I see tactics quickly, the way other people see colors. Fork, skewer, pin, bam, when there is one. #sprecher:botLeyla #stimmung:laechelt
-Only when things get quiet do I lose the thread. My husband Simon plays in the pavilion in the evenings, he looks for the beautiful moves. I find the fast ones. #sprecher:botLeyla #stimmung:laechelt
+Only when things get quiet do I lose the thread. My husband Simon plays in the pavilion in the afternoons, he looks for the beautiful moves. I find the fast ones. #sprecher:botLeyla #stimmung:laechelt
 -> bot_leyla_rat ->
 -> bot_leyla_angebot
 
@@ -539,7 +540,7 @@ I've unpacked some new traps. Want to test them? #sprecher:botLeyla #stimmung:la
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.|You can manage this. Count anyway before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -586,10 +587,10 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererLeyla == "niederlage":
     {
-    - partienHerausfordererLeyla >= siegeHerausfordererLeyla + 2:
-        Zap again! You're getting to know the fork, aren't you? #sprecher:botLeyla #stimmung:lacht
+    - partienHerausfordererLeyla >= siegeHerausfordererLeyla + remisHerausfordererLeyla + 2:
+        Bam again! You're getting to know the fork, aren't you? #sprecher:botLeyla #stimmung:lacht
     - else:
-        Bam! Did you see the fork? I did. #sprecher:botLeyla #stimmung:lacht
+        Bam! I won. And next time I'll show you a fork. #sprecher:botLeyla #stimmung:lacht
     }
 - ausgangHerausfordererLeyla == "remis":
     {remisHerausfordererLeyla >= 2:Another draw. Nobody fell into the trap.|A draw. Nobody fell into the trap.} #sprecher:botLeyla #stimmung:laechelt
@@ -614,7 +615,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_simon_erst ===
 ~ getroffenBotSimon = true
 {amplatz:A man in the pavilion gazes at the water and moves his lips as if reciting a poem.|A man sits there moving his lips as if reciting a poem.} #sprecher:erzaehler
-Simon. I play here because moves sound more beautiful under a roof with a view of the water. #sprecher:botSimon #stimmung:laechelt
+Simon. {amplatz:I play here|I like to play in the pavilion best} because moves sound more beautiful under a roof with a view of the water. #sprecher:botSimon #stimmung:laechelt
 I look for the beautiful combination. If it isn't there, I play it anyway. #sprecher:botSimon #stimmung:lacht
 My wife Leyla runs the toy shop on Main Street. She sees which combinations work. I see which ones would be beautiful. #sprecher:botSimon #stimmung:nachdenklich
 -> bot_simon_rat ->
@@ -637,7 +638,7 @@ There's a beautiful combination in the air today. Will you play? #sprecher:botSi
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.|You can manage this. Count anyway before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -684,7 +685,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererSimon == "niederlage":
     {
-    - partienHerausfordererSimon >= siegeHerausfordererSimon + 2:
+    - partienHerausfordererSimon >= siegeHerausfordererSimon + remisHerausfordererSimon + 2:
         Beautiful and right again! I must tell Leyla. #sprecher:botSimon #stimmung:lacht
     - else:
         You see? Sometimes beautiful is also correct. #sprecher:botSimon #stimmung:lacht
@@ -712,7 +713,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_luca_erst ===
 ~ getroffenBotLuca = true
 {amplatz:A young man is muttering moves to himself and counting them off on his fingers.|A young man leafs through a notebook full of openings, muttering moves to himself.} #sprecher:erzaehler
-Luca. I study in the city and I'm spending the holidays with my aunt. Out here it's quiet enough to study. #sprecher:botLuca #stimmung:laechelt
+Luca. I study in the city and I'm spending the break with my aunt. Out here it's quiet enough to study. #sprecher:botLuca #stimmung:laechelt
 I've studied lots of openings and know early on what I want. #sprecher:botLuca #stimmung:laechelt
 It's just that the longer the game goes, the less of it is in my notebooks. Then I sometimes lose the thread. #sprecher:botLuca #stimmung:nachdenklich
 -> bot_luca_rat ->
@@ -735,7 +736,7 @@ I've learned a new opening. Can I show you? #sprecher:botLuca #stimmung:laechelt
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.|You can manage this. Count anyway before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -778,11 +779,11 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - siegeHerausfordererLuca == 2:
         Lost after the theory again. I'm studying the wrong end. #sprecher:botLuca #stimmung:ueberrascht
     - else:
-        After move fifteen my theory ran out. And then my plan. #sprecher:botLuca #stimmung:ueberrascht
+        {zuegeHerausfordererLuca > 0 and zuegeHerausfordererLuca < 16:My theory went up to move fifteen. We didn't even get that far.|After move fifteen my theory ran out. And then my plan.} #sprecher:botLuca #stimmung:ueberrascht
     }
 - ausgangHerausfordererLuca == "niederlage":
     {
-    - partienHerausfordererLuca >= siegeHerausfordererLuca + 2:
+    - partienHerausfordererLuca >= siegeHerausfordererLuca + remisHerausfordererLuca + 2:
         Won again. This time the theory lasted long enough. #sprecher:botLuca #stimmung:laechelt
     - else:
         I'd learned all of that. Really. #sprecher:botLuca #stimmung:laechelt
@@ -809,7 +810,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_holger_erst ===
 ~ getroffenBotHolger = true
-{amplatz:A sturdy man in the barn wipes his hands on his trousers and nods to you.|A sturdy man wipes his hands on his trousers and nods to you.} #sprecher:erzaehler
+{amplatz:A sturdy man in the barn wipes his hands on his pants and nods to you.|A sturdy man wipes his hands on his pants and nods to you.} #sprecher:erzaehler
 Holger. Farmer here by the canal, for as long as I can remember. #sprecher:botHolger #stimmung:laechelt
 I play without preferences, the way you learn it in the village. I make the usual mistakes, some small, some bigger. #sprecher:botHolger #stimmung:laechelt
 My twin brother Lars is foreman at the quarry behind Ironwood. We play exactly as strong as each other. He's only a minute older and tells everyone. #sprecher:botHolger #stimmung:lacht
@@ -833,7 +834,7 @@ The barn work is done. Time for a game? #sprecher:botHolger #stimmung:laechelt
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Play every move as if it were the last anyway.|You can manage this. Count anyway before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -876,11 +877,11 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - siegeHerausfordererHolger == 2:
         You again. Lars won't believe me. #sprecher:botHolger #stimmung:ueberrascht
     - else:
-        You won. Won it honestly. I'll tell Lars. #sprecher:botHolger #stimmung:ueberrascht
+        You won, fair and square. I have to tell Lars. #sprecher:botHolger #stimmung:ueberrascht
     }
 - ausgangHerausfordererHolger == "niederlage":
     {
-    - partienHerausfordererHolger >= siegeHerausfordererHolger + 2:
+    - partienHerausfordererHolger >= siegeHerausfordererHolger + remisHerausfordererHolger + 2:
         Me again. Hard work pays off more than once. #sprecher:botHolger #stimmung:laechelt
     - else:
         That's what hard work gets you. It pays off. #sprecher:botHolger #stimmung:laechelt

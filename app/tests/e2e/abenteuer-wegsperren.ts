@@ -93,11 +93,11 @@ const S17: Sperre = {
   anlauf: 6,
   voraussetzung: { endeAkt3Gesehen: true },
   stamm: "testteamGitter",
-  // Satzteil, der vor und nach dem Tausch Viehgitter → Weidetor (12.12.2026, S1) gleich bleibt.
+  // Satzteil, der bei Änderungen am Bild der Sperre gleich bleibt (zuletzt 24.12.2026).
   erste: "hinauf zur Meisterschaft",
   // Seit dem Teilen der Zeilen (zwei Sätze je Zeile, 20.11.2026) steht die letzte Zeile bei der Wahl.
   angebot: "Zeig, dass er reicht",
-  spaeter: "Das Tor steht morgen auch noch hier.",
+  spaeter: "Wir stehen morgen auch noch hier.",
   meldungen: ["Neu im Tagebuch: Die Wahrheit des Endspiels"],
   schild: "Diner an der Wüstenstraße",
   zielschild: "Bergstraße",
@@ -142,7 +142,7 @@ export const SPERREN = {
       niederlage: "Er beißt in seinen Apfel",
     },
     durch: "Das war ich. Nicht das Tablet.",
-    verloren: "Datenpunkt 4113",
+    verloren: "Noch ein Datenpunkt",
     genug: "Drei Datenpunkte von derselben Person",
     remiswert: 0.1,
     schwellen: { sieg: 1, remis: 0 },

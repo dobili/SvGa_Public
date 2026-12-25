@@ -153,7 +153,8 @@ Stay until sunset. I want to show you something. #sprecher:victor #stimmung:nach
 === victor_warten_wahl ===
 {
 - tageszeit == "abend" or tageszeit == "nacht":
-    {rivale} looks out over the clouds. It's time now. #sprecher:victor #stimmung:nachdenklich #gehe:victor>held
+    {rivale} looks out over the clouds. #sprecher:erzaehler #gehe:victor>held
+    It's time now. #sprecher:victor #stimmung:nachdenklich
     -> victor_seite
 }
 The view is over there. It's better than any opening. #sprecher:victor #stimmung:laechelt
@@ -215,7 +216,7 @@ What is he saying? #sprecher:victor #stimmung:ueberrascht #pause:2
 Because of the board. #sprecher:victor #stimmung:nachdenklich
 You glance at Ambrose. He nods. #sprecher:erzaehler #pause #geist:ambrose
 * [“He says your ancestor was conscientious and insufferable.”]
-- And that he waited a lifetime and longer for this move. #sprecher:erzaehler
+- “And that he waited a lifetime and longer for this move.” #sprecher:erzaehler
 What's it like? The move. #sprecher:victor #stimmung:laechelt
 Is it good? #sprecher:victor #stimmung:laechelt
 Tell {rivale} it's exactly the one I would have played in his place. #sprecher:ambrose #stimmung:froh

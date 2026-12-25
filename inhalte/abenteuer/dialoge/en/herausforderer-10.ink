@@ -15,6 +15,7 @@
 
 EXTERNAL beginnePartie(begegnung)
 
+VAR zuegeHerausfordererGmBerglund = 0
 VAR held = "Du"
 // Aus maple-falls-dachboden.ink, port-delacroix-turnhalle.ink, weg-delacroix-desert.ink und
 // capital-arena-aussen.ink: Wann Ambrose da ist. Hier nur gelesen.
@@ -124,7 +125,7 @@ Still awake? Me too. A game keeps your eyes open. #sprecher:botMats #stimmung:la
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|You can do this, certainly. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -171,7 +172,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererMats == "niederlage":
     {
-    - partienHerausfordererMats >= siegeHerausfordererMats + 2:
+    - partienHerausfordererMats >= siegeHerausfordererMats + remisHerausfordererMats + 2:
         Everything covered again. The night stayed quiet. #sprecher:botMats #stimmung:lacht
     - else:
         Everything protected, nothing lost. That's how I like it. #sprecher:botMats #stimmung:lacht
@@ -202,7 +203,7 @@ An old man with a white beard and glasses shifts impatiently from one foot to th
 Walter! Grandpa Walter to anyone who asks fast enough. I move before you've breathed out. #sprecher:botOpaWalter #stimmung:laechelt
 I'm up here in the mountains for the fresh air. My Ilse is minding our townhouse in Capital Arena meanwhile. #sprecher:botOpaWalter #stimmung:laechelt
 She has been looking for the beautiful move for sixty years. I find the fast one. #sprecher:botOpaWalter #stimmung:laechelt
-We play a game every day, by letter for now, and I mostly win. She says her moves are more beautiful. It's even true. #sprecher:botOpaWalter #stimmung:laechelt
+At home we play a game every day; for now we send our moves by letter. I mostly win. She says her moves are more beautiful. It's even true. #sprecher:botOpaWalter #stimmung:laechelt
 I hardly make mistakes. Only when I rush too much, then things wobble. #sprecher:botOpaWalter #stimmung:laechelt
 -> bot_opa_walter_rat ->
 -> bot_opa_walter_angebot
@@ -224,7 +225,7 @@ Quick, quick, another one? The mountain air only makes me faster. #sprecher:botO
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|You can do this, certainly. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -271,7 +272,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererOpaWalter == "niederlage":
     {
-    - partienHerausfordererOpaWalter >= siegeHerausfordererOpaWalter + 2:
+    - partienHerausfordererOpaWalter >= siegeHerausfordererOpaWalter + remisHerausfordererOpaWalter + 2:
         Zap, again! I'm writing that to Ilse today. #sprecher:botOpaWalter #stimmung:lacht
     - else:
         Bam, done! Barely breathed out, eh? #sprecher:botOpaWalter #stimmung:lacht
@@ -299,9 +300,9 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_fm_duarte_erst ===
 ~ getroffenBotFmDuarte = true
 A man in a purple sweater stretches and rolls his shoulders. #sprecher:erzaehler
-Duarte. When the alarm goes, I'm in the truck in forty seconds. On the board I'm just as quick to reach the king. #sprecher:botFmDuarte #stimmung:laechelt
+Duarte. When the alarm goes off, I'm in the truck in forty seconds. On the board I'm just as quick to reach the king. #sprecher:botFmDuarte #stimmung:laechelt
 I attack it wherever I find it. You can clean up afterward. #sprecher:botFmDuarte #stimmung:laechelt
-I earned my master title between two call-outs. My colleagues watched from the truck. #sprecher:botFmDuarte #stimmung:laechelt
+I earned my master title between two calls. My colleagues watched from the truck. #sprecher:botFmDuarte #stimmung:laechelt
 -> bot_fm_duarte_rat ->
 -> bot_fm_duarte_angebot
 
@@ -322,7 +323,7 @@ The guys are still out. Time for a game? #sprecher:botFmDuarte #stimmung:laechel
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|You can do this, certainly. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -369,7 +370,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererFmDuarte == "niederlage":
     {
-    - partienHerausfordererFmDuarte >= siegeHerausfordererFmDuarte + 2:
+    - partienHerausfordererFmDuarte >= siegeHerausfordererFmDuarte + remisHerausfordererFmDuarte + 2:
         First at the king again. But it was close. #sprecher:botFmDuarte #stimmung:lacht
     - else:
         {endeHerausfordererFmDuarte == "matt":Alarm, attack, mate. Picture perfect.|Alarm, attack, win. Picture perfect.} #sprecher:botFmDuarte #stimmung:lacht
@@ -420,7 +421,7 @@ Another endgame? I have time. #sprecher:botGmIvanova #stimmung:laechelt
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|You can do this, certainly. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -467,10 +468,10 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererGmIvanova == "niederlage":
     {
-    - partienHerausfordererGmIvanova >= siegeHerausfordererGmIvanova + 2:
+    - partienHerausfordererGmIvanova >= siegeHerausfordererGmIvanova + remisHerausfordererGmIvanova + 2:
         The endgame again. Learn it, then we'll see. #sprecher:botGmIvanova #stimmung:lacht
     - else:
-        Rook and pawn against rook. Just like in my books. #sprecher:botGmIvanova #stimmung:lacht
+        Simplified, then decided. Just like in my books. #sprecher:botGmIvanova #stimmung:lacht
     }
 - ausgangHerausfordererGmIvanova == "remis":
     {remisHerausfordererGmIvanova >= 2:Another draw. The endgame was balanced. Correct.|A draw. The endgame was balanced. Correct.} #sprecher:botGmIvanova #stimmung:laechelt
@@ -518,7 +519,7 @@ Back again? I've checked the math. Another one? #sprecher:botImKraft #stimmung:l
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|You can do this, certainly. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -542,7 +543,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 + [“Let's play.”]
     -> bot_im_kraft_partie
 + [“Not now.”]
-    Please. Next. #sprecher:botImKraft #stimmung:neutral
+    Very well. Next, please. #sprecher:botImKraft #stimmung:neutral
     -> END
 
 === bot_im_kraft_partie ===
@@ -565,15 +566,15 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererImKraft == "niederlage":
     {
-    - partienHerausfordererImKraft >= siegeHerausfordererImKraft + 2:
-        Delivered again. The post always arrives. #sprecher:botImKraft #stimmung:lacht
+    - partienHerausfordererImKraft >= siegeHerausfordererImKraft + remisHerausfordererImKraft + 2:
+        Delivered again. The mail always arrives. #sprecher:botImKraft #stimmung:lacht
     - else:
         Received, checked, delivered. #sprecher:botImKraft #stimmung:lacht
     }
 - ausgangHerausfordererImKraft == "remis":
     {remisHerausfordererImKraft >= 2:Another draw. In due order.|A draw. In due order.} #sprecher:botImKraft #stimmung:laechelt
 - else:
-    Please. Next. #sprecher:botImKraft #stimmung:neutral
+    Very well. Next, please. #sprecher:botImKraft #stimmung:neutral
     -> END
 }
 + [“One more.”]
@@ -616,7 +617,7 @@ Well, up for a second cup? Or a second game? #sprecher:botFrauHoffmann #stimmung
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|You can do this, certainly. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -663,7 +664,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererFrauHoffmann == "niederlage":
     {
-    - partienHerausfordererFrauHoffmann >= siegeHerausfordererFrauHoffmann + 2:
+    - partienHerausfordererFrauHoffmann >= siegeHerausfordererFrauHoffmann + remisHerausfordererFrauHoffmann + 2:
         Cashed in again. The coffee costs double this time. #sprecher:botFrauHoffmann #stimmung:lacht
     - else:
         And cashed in! Another coffee with that? #sprecher:botFrauHoffmann #stimmung:lacht
@@ -693,7 +694,10 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 A gaunt old man with white hair and dark-rimmed glasses raises his head, as if he had been expecting a visitor for a long time. #sprecher:erzaehler
 Berglund. Once a grandmaster, now someone who listens to frogs. #sprecher:botGmBerglund #stimmung:laechelt
 I play everything: attack, defense, endgame. I had forty years to get to know every corner of the board. #sprecher:botGmBerglund #stimmung:laechelt
-Novak lives in Summit City and is still building his big plans. As boys we played every week, and he beat me almost every time. Later I pulled away from him, but he still leads our head-to-head. That annoys me more than any lost tournament game. #sprecher:botGmBerglund #stimmung:laechelt
+Novak lives in Summit City and is still building his big plans. #sprecher:botGmBerglund #stimmung:laechelt
+As boys we played every week, and he beat me almost every time. #sprecher:botGmBerglund #stimmung:laechelt
+Later I pulled away from him, but he still leads our head-to-head. #sprecher:botGmBerglund #stimmung:laechelt
+That annoys me more than any lost tournament game. #sprecher:botGmBerglund #stimmung:laechelt
 Hardly anyone comes here. Those who come usually want to play. #sprecher:botGmBerglund #stimmung:laechelt
 -> bot_gm_berglund_rat ->
 -> bot_gm_berglund_angebot
@@ -715,7 +719,7 @@ You're back. The frogs announced you. #sprecher:botGmBerglund #stimmung:laechelt
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|You can do this, certainly. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -762,13 +766,13 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererGmBerglund == "niederlage":
     {
-    - partienHerausfordererGmBerglund >= siegeHerausfordererGmBerglund + 2:
-        Good up to move thirty again. Next time, further. #sprecher:botGmBerglund #stimmung:lacht
+    - partienHerausfordererGmBerglund >= siegeHerausfordererGmBerglund + remisHerausfordererGmBerglund + 2:
+        {zuegeHerausfordererGmBerglund >= 30:Good up to move thirty again. Next time, further.|A good start again. Next time, further.} #sprecher:botGmBerglund #stimmung:lacht
     - else:
-        Well played up to move thirty. Then not anymore. #sprecher:botGmBerglund #stimmung:lacht
+        {zuegeHerausfordererGmBerglund >= 30:Well played up to move thirty. Then not anymore.|A good start. Then not anymore.} #sprecher:botGmBerglund #stimmung:lacht
     }
 - ausgangHerausfordererGmBerglund == "remis":
-    {remisHerausfordererGmBerglund >= 2:A draw again! A draw against me. Not many manage that.|A draw against me. Not many manage that.} #sprecher:botGmBerglund #stimmung:laechelt
+    {remisHerausfordererGmBerglund >= 2:Another draw against me. Not many manage that.|A draw against me. Not many manage that.} #sprecher:botGmBerglund #stimmung:laechelt
 - else:
     I'll wait. I'm good at that. #sprecher:botGmBerglund #stimmung:neutral
     -> END
@@ -813,7 +817,7 @@ Back again? I already have your particulars. A game? #sprecher:botWimOkafor #sti
 }
 {
 - einschaetzung == "leicht":
-    {~If you stay alert, this is a stroll along the riverbank.|You can do this, certainly. Just don't get careless.} #sprecher:ambrose #stimmung:laechelt
+    {~If you stay alert, this is a stroll along the riverbank.|Certainly, you can manage this. Just don't get careless.|That should go well. Don't underestimate it, though; pride comes before the mate.|Here you're the stronger one. Even so, play every move as if it were your last.|You can manage this. Still, count before you capture.|A friendly opponent for today. Friendly doesn't mean harmless.|You have the edge. Don't give it away in the first ten moves.|Very doable. Take your time anyway, you have it.} #sprecher:ambrose #stimmung:laechelt
 - einschaetzung == "sehrSchwer":
     {~Today this one is a size too big for you, a rowboat beside a paddle steamer. With a few good cards in hand, you can still manage it.|This will be a lesson, not a game. Play your cards, or come back when you've grown.|This opponent is stronger than you, I'd rather tell you beforehand. But the stronger ones lose too when they underestimate you.|Steeply uphill, my dear. Take some cards and see how far you get.|In your place I'd play carefully and learn a lot. Winning is hard, but not forbidden.} #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzung == "aussichtslos":
@@ -860,10 +864,10 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     }
 - ausgangHerausfordererWimOkafor == "niederlage":
     {
-    - partienHerausfordererWimOkafor >= siegeHerausfordererWimOkafor + 2:
+    - partienHerausfordererWimOkafor >= siegeHerausfordererWimOkafor + remisHerausfordererWimOkafor + 2:
         Secured again, seized again. By the book. #sprecher:botWimOkafor #stimmung:lacht
     - else:
-        Everything secured, then strike. By the book. #sprecher:botWimOkafor #stimmung:lacht
+        Everything secured, then seized. By the book. #sprecher:botWimOkafor #stimmung:lacht
     }
 - ausgangHerausfordererWimOkafor == "remis":
     {remisHerausfordererWimOkafor >= 2:Another draw. Nobody gets through, nobody gives in.|A draw. Nobody gets through, nobody gives in.} #sprecher:botWimOkafor #stimmung:laechelt

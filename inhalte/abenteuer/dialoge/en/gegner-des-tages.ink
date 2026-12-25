@@ -85,11 +85,11 @@ A full game from the starting position, cards allowed. The first win of the day 
 - tagesgegnerMuenzen > 0:
     Your prize: {tagesgegnerMuenzen} coins. #sprecher:erzaehler
 - tagesgegnerKarte != "":
-    Your prize: the card “{kartenname(tagesgegnerKarte)}”. #sprecher:erzaehler
+    Your prize: the card “{kartenname(tagesgegnerKarte)}.” #sprecher:erzaehler
 - else:
     There's only a prize for the first win of the day. #sprecher:erzaehler
 }
-Tomorrow someone else will challenge you. Who, it says in the journal. #sprecher:erzaehler
+Tomorrow someone else will challenge you. The journal will tell you who. #sprecher:erzaehler
 -> END
 
 === nochmal ===
@@ -157,7 +157,7 @@ Tomorrow someone else will challenge you. Who, it says in the journal. #sprecher
 === batiste(art) ===
 {
 - art == "gruss": I've got time today. We'll play a real game, you and me. #sprecher:batiste #stimmung:laechelt
-- art == "spaeter": Go on. I'll watch for a while. #sprecher:batiste #stimmung:laechelt
+- art == "spaeter": Go on. I'll look on in the meantime. #sprecher:batiste #stimmung:laechelt
 - art == "sieg": There you go. You can tell you've been around. #sprecher:batiste #stimmung:froh
 - art == "remis": Nobody sank. That's how I like it. #sprecher:batiste #stimmung:laechelt
 - else: Rowed too fast. Breathe first, then move. #sprecher:batiste #stimmung:nachdenklich

@@ -58,15 +58,15 @@ Workers are putting on a new roof. The sign still leans against the wall, waitin
 On the construction fence next to the entrance, a note in Miss Odile's handwriting is taped up. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Der Zettel kann schon vor Odiles Hinweis auf die Wüste hängen; er nennt nur das Dach.
 // Plausibilität Nebenquests (11.12.2026): Odile hat die Wüste beim Simultan genannt, der Zettel hängt erst danach (simultanGedankt).
-“Come back when you’re home from the desert. The roof will be done by then.” #sprecher:erzaehler
-Inside, the workers are hammering on the roof. #sprecher:erzaehler
+“Come back when you're home from the desert. The roof will be done by then.” #sprecher:erzaehler
+Up on the roof, the workers are hammering. #sprecher:erzaehler
 -> END
 
 === schild_aufhaengen ===
 ~ musikhausOffen = true
 The roof is new. Tables stand in the hall, on each one a board from somewhere in town. #sprecher:erzaehler
 In the corner, Henri's piano gleams. Instruments hang on the wall again, guitars and a violin, and the crates are unpacked. #sprecher:erzaehler
-The sign leans against the north wall, a stepladder beside it. Miss Odile, Remy, Lou and Henri gather round you. #sprecher:erzaehler #gehe:odile>held;remy>held;lou>held;henri>held
+The sign leans against the north wall, a stepladder beside it. Miss Odile, Remy, Lou and Henri gather around you. #sprecher:erzaehler #gehe:odile>held;remy>held;lou>held;henri>held
 Remy holds the ladder. You climb up and hang the sign on the wall: “Maison de Musique. Club d'Échecs, depuis 1889.” #sprecher:erzaehler #pause
 Remy plays three notes on the trumpet. Everyone claps. #sprecher:erzaehler
 Since 1889. And once again. #sprecher:odile #stimmung:froh
@@ -90,7 +90,7 @@ You gathered the boards. The first one is yours. #sprecher:odile #stimmung:laech
 {
 - not musikhausOffen:
     // Plausibilität Nebenquests (11.12.2026): Mabel steht draußen auf der Straße (Szene port-delacroix-aussen), nicht in der Ruine.
-    A brass player practises in front of the construction fence, her music stand battered. Inside they are still building; chess comes back once the music house is open again. #sprecher:erzaehler
+    A brass player practices in front of the construction fence, her music stand battered. Inside they are still building; chess comes back once the music house is open again. #sprecher:erzaehler
     Then we play Chess960. The pieces stand differently every time, like a new piece of music. Come back when we open. #sprecher:blaeser #stimmung:froh #brett:schach960
     -> END
 - not blaeserGetroffen: -> blaeser_regel
@@ -127,7 +127,7 @@ Then the band plays the next one. #sprecher:blaeser #stimmung:lacht
     ~ beginnePartie("portDelacroix.schach960Set1")
     -> END
 + [“Not now.”]
-    Inside, the band plays till midnight. I practise out here till it's my turn. #sprecher:blaeser #stimmung:lacht
+    Inside, the band plays till midnight. I practice out here till it's my turn. #sprecher:blaeser #stimmung:lacht
     -> END
 
 === blaeser_set2 ===
@@ -145,7 +145,7 @@ Second set. Now I'm playing for real, not just to warm up. #sprecher:blaeser #st
     -> END
 
 === blaeser_set3 ===
-Last set, the jam session. The whole band is watching, and I'll play as well as I can. #sprecher:blaeser #stimmung:laechelt
+Last set, the jam session. The whole band's playing inside, and I'll play as well as I can. #sprecher:blaeser #stimmung:laechelt
 And faster. Five minutes, three seconds per move. #sprecher:blaeser #stimmung:lacht
 A jam session waits for nobody. #sprecher:blaeser #stimmung:lacht
 {not abschiedGesehen:
@@ -199,7 +199,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
 {ausgangPortDelacroixSchach960Set1:
 - "sieg": -> blaeser
 - "remis":
-    A draw. The band nods along in time. #sprecher:blaeser #stimmung:laechelt
+    A draw. Inside, the band just plays on. #sprecher:blaeser #stimmung:laechelt
     -> blaeser
 - else:
     That set goes to me. The band plays on anyway. #sprecher:blaeser #stimmung:lacht
@@ -214,7 +214,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
     ~ beginnePartie("portDelacroix.schach960Set1")
     -> END
 + [“Not now.”]
-    Inside, the band plays till midnight. I practise out here till it's my turn. #sprecher:blaeser #stimmung:lacht
+    Inside, the band plays till midnight. I practice out here till it's my turn. #sprecher:blaeser #stimmung:lacht
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
@@ -224,7 +224,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
     Second set to you! The band plays a fanfare, just for you. #sprecher:blaeser #stimmung:froh
     -> blaeser
 - "remis":
-    A draw. The band nods along in time. #sprecher:blaeser #stimmung:laechelt
+    A draw. Inside, the band just plays on. #sprecher:blaeser #stimmung:laechelt
     -> blaeser
 - else:
     That set goes to me. The band plays on anyway. #sprecher:blaeser #stimmung:lacht
@@ -239,7 +239,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
     ~ beginnePartie("portDelacroix.schach960Set2")
     -> END
 + [“Not now.”]
-    Inside, the band plays till midnight. I practise out here till it's my turn. #sprecher:blaeser #stimmung:lacht
+    Inside, the band plays till midnight. I practice out here till it's my turn. #sprecher:blaeser #stimmung:lacht
     -> END
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
@@ -247,7 +247,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
 {ausgangPortDelacroixSchach960Set3:
 - "sieg": -> blaeser
 - "remis":
-    A draw. The band nods along in time. #sprecher:blaeser #stimmung:laechelt
+    A draw. Inside, the band just plays on. #sprecher:blaeser #stimmung:laechelt
     -> blaeser
 - else:
     That set goes to me. The band plays on anyway. #sprecher:blaeser #stimmung:lacht
@@ -262,7 +262,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
     ~ beginnePartie("portDelacroix.schach960Set3")
     -> END
 + [“Not now.”]
-    Inside, the band plays till midnight. I practise out here till it's my turn. #sprecher:blaeser #stimmung:lacht
+    Inside, the band plays till midnight. I practice out here till it's my turn. #sprecher:blaeser #stimmung:lacht
     -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt blaeser zu manchen Stunden

@@ -157,7 +157,8 @@ Bleib bis Sonnenuntergang. Ich will dir etwas zeigen. #sprecher:victor #stimmung
 === victor_warten_wahl ===
 {
 - tageszeit == "abend" or tageszeit == "nacht":
-    {rivale} sieht über die Wolken. Jetzt ist es so weit. #sprecher:victor #stimmung:nachdenklich #gehe:victor>held
+    {rivale} sieht über die Wolken. #sprecher:erzaehler #gehe:victor>held
+    Jetzt ist es so weit. #sprecher:victor #stimmung:nachdenklich
     -> victor_seite
 }
 Die Aussicht ist da drüben. Sie ist besser als jede Eröffnung. #sprecher:victor #stimmung:laechelt
@@ -221,7 +222,7 @@ Was sagt er? #sprecher:victor #stimmung:ueberrascht #pause:2
 Wegen des Bretts. #sprecher:victor #stimmung:nachdenklich
 Du siehst zu Ambrose. Er nickt. #sprecher:erzaehler #pause #geist:ambrose
 * [„Er sagt, dein Vorfahr war gewissenhaft und unerträglich.“]
-- Und dass er ein Leben und länger auf diesen Zug gewartet hat. #sprecher:erzaehler
+- „Und dass er ein Leben und länger auf diesen Zug gewartet hat.“ #sprecher:erzaehler
 Wie ist er? Der Zug. #sprecher:victor #stimmung:laechelt
 Ist er gut? #sprecher:victor #stimmung:laechelt
 Sag {rv_ihm}, er ist genau der, den ich an seiner Stelle auch gespielt hätte. #sprecher:ambrose #stimmung:froh

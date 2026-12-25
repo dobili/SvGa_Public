@@ -2560,7 +2560,7 @@
       "antworten": [
        "Schwarz kann den Springer d4 nicht zurückschlagen.",
        "Nach 8... Dxd4 folgt 9. Lb5+, und die Dame d1 schlägt die Dame d4.",
-       "Weiß hat danach eine Figur mehr."
+       "Schwarz ist danach sofort matt."
       ],
       "richtig": 1,
       "erklaerung": "Der Läufer d3 verdeckt die d-Linie. Zieht er mit Schach nach b5, greift die Dame d1 die Dame d4 an, und Schwarz muss zuerst das Schach abwehren."

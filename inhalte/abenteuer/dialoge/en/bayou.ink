@@ -85,7 +85,7 @@ There's no check, because half the time you can't even see the attacker. Whoever
     -> nebelhorn
 - else:
     My king was behind the reeds the whole time. You never saw him. #sprecher:theron #stimmung:lacht
-    Another game? The fog will hang around a while yet. #sprecher:theron #stimmung:laechelt
+    Another game? {tageszeit == "morgen":The fog will hang around a while yet.|We'll imagine the fog again.} #sprecher:theron #stimmung:laechelt
     + [“One more.”]
         ~ beginnePartie("bayou.nebelschach")
         -> END
@@ -162,7 +162,7 @@ After move 20 the score sheet stops. Nobody wrote down the rest, and it's White 
 -> pepe_angebot
 
 === pepe_angebot ===
-+ [Play on from the position with Ambrose's side]
++ [Play on from the position on Ambrose's side]
     Go on, then. I want to see if the old stuff is still worth anything. #sprecher:pepe #stimmung:laechelt
     ~ beginnePartie("bayou.hausboot")
     -> END
@@ -197,7 +197,7 @@ I'll take the pages to the music house, that's where they belong. You keep that 
     The houseboat rocks gently. The tin box is empty. #sprecher:erzaehler
     -> END
 }
-At the end of the dock lies a houseboat. A lantern is burning, even though it's daytime. #sprecher:erzaehler
+At the end of the dock lies a houseboat. A lantern is burning{tageszeit == "morgen" or tageszeit == "tag":, even though it's daytime}. #sprecher:erzaehler
 -> pepe
 
 // ---------------------------------------------------------------- Ansehen und Sperre S8
@@ -258,7 +258,7 @@ A little tin finch hangs from the fish trap at the dock. Stuck between the meshe
     {theronGetroffen:Theron|A man with flying goggles on his forehead} is standing at the table in the crawfish shack, peeling crawfish. #sprecher:erzaehler
     Lunch. Peeling crawfish is like fog chess: you feel more than you see. #sprecher:theron #stimmung:laechelt
 - else:
-    {theronGetroffen:Theron|A man with flying goggles on his forehead} is standing at the far end of the jetty, watching the evening mist. #sprecher:erzaehler
+    {theronGetroffen:Theron|A man with flying goggles on his forehead} is standing at the far end of the dock, watching the evening mist. #sprecher:erzaehler
     The propeller's asleep. Tomorrow morning in the fog again. #sprecher:theron #stimmung:laechelt
 }
 -> END

@@ -51,6 +51,9 @@ function spielePartie(welt, st, b) {
   // (14.12.2026) gelten mit siege… + remis… > 0 als bestanden.
   if (a === "remis")
     st.vars["remis" + name] = (st.vars["remis" + name] || 0) + 1;
+  // Niederlagen in Folge gegen den Clubchef wie in der App (regeln/niederlagenserie.ts).
+  if (b.endsWith(".clubkampf") && a !== "abgebrochen")
+    st.vars["serie" + name] = a === "niederlage" ? (st.vars["serie" + name] || 0) + 1 : 0;
   // Begrenzte Gegner merken: Erst dann schaut die Simulation bei Wahlen voraus (erlaubteWahlen).
   if (wiederholungBegrenzt(welt, st, b)) (st.gekappt = st.gekappt || new Set()).add(b);
   // Wie die App (regeln/dialogvariablen.ts, seit 8.12.2026): jede zu Ende gespielte Partie.

@@ -78,7 +78,7 @@ It's pleasant. #sprecher:ambrose #stimmung:still
 
 === tafel ===
 {wegDelacroixDesertTafelBestanden:
-    Someone has drawn a little cactus in chalk on the trail sign. Below it: “Solved”. #sprecher:erzaehler
+    Someone has drawn a little cactus in chalk on the trail sign. Below it: “Solved.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
@@ -222,7 +222,7 @@ The sun touches the edge of the world. #sprecher:erzaehler #licht:nacht #uhr:20
 = erzaehlung_1866
 He had said yes. To the rematch. #sprecher:ambrose #stimmung:nachdenklich #erinnerung
 By letter, because he was building bridges in the North and I was sitting in the South. #sprecher:ambrose #stimmung:nachdenklich
-One move, one letter. For years. #sprecher:ambrose #stimmung:laechelt
+One move, one letter. Week after week. #sprecher:ambrose #stimmung:laechelt
 It was the best game of my life. #sprecher:ambrose #stimmung:laechelt
 I played like him, conscientiously. And he played a little like me. #sprecher:ambrose #stimmung:alt
 He risked things he would never have risked in our match back then. #sprecher:ambrose #stimmung:alt
@@ -266,8 +266,8 @@ Tomorrow to the garage by the motel, Mira said. If you're good, you'll play. #sp
 In the violin case lies a card you haven't touched since Port Delacroix. #sprecher:erzaehler
 {nietenCanyonGefunden:
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 11, 12): Der Held steigt nicht ab, und die Brücke liegt nicht unter dem Bogen.
-    As you set off, in the last gray light, you both see the bridge farther down. J. #sprecher:erzaehler #schwenk:dd6Bruecke1879
-    H. on every rivet, and on the pier the plate: 1879. #sprecher:erzaehler
+    As you set off, in the last gray light, you both see the bridge farther down. #sprecher:erzaehler #schwenk:dd6Bruecke1879
+    J. H. on every rivet, and on the pier the plate: 1879. #sprecher:erzaehler
     -> fund_nieten.nieten_ambrose
 }
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 11): Der Held steigt nicht ab.
@@ -394,7 +394,7 @@ Look closely. Down below, Wren can't see the board. #sprecher:ferris #stimmung:n
 === seilschaft_ende ===
 {seilschaftFertig: -> END}
 ~ seilschaftFertig = true
-The echo carries your moves through the canyon. Below, Wren nods; above, Tess cheers. #sprecher:erzaehler
+The echo carries the position through the canyon, square by square. Below, Wren nods; above, Tess cheers. #sprecher:erzaehler
 You kept the position in your head. Here, the carabiner is yours. #sprecher:wren #stimmung:laechelt #schwenk:wren
 It holds more than it weighs. #sprecher:wren #stimmung:laechelt
 ~ gibFund("karabiner")
@@ -444,7 +444,7 @@ A square is burned into its base. #sprecher:erzaehler
 - not versoehnungGesehen:
     Scree lies across the path leading up. With the quarrel on your mind, you don't want to climb here. #sprecher:erzaehler
 - else:
-    The path to the outcrop climbs steeply through the scree, and it's already getting dark. Without a light it's too dangerous. #sprecher:erzaehler
+    The path to the outcrop climbs steeply through the scree, and it will be night up there. Without a light for the way back it's too dangerous. #sprecher:erzaehler
 }
 -> END
 // <<< Runde 6 (mittel-4)

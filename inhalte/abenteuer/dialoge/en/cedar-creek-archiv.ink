@@ -47,6 +47,7 @@ VAR erinnerungNewYorkBestanden = false
 VAR nadelCedarCreek = 0
 VAR ersterTagSpaeter = false
 VAR ambroseNenntNamen = false
+VAR endeAkt1Gesehen = false
 VAR newYorkBesprochen = false
 // Ausgang der Partie gegen Victor (setzt die Hülle): Der Vergleich „wie bei mir gegen Victor“
 // passt nur nach einer Niederlage (Dialogprüfung, 17.11.2026).
@@ -297,8 +298,13 @@ Above you the clock strikes. You don't count. #sprecher:erzaehler #klang:turmuhr
 You put the program back, the newspaper on top. #sprecher:erzaehler
 As you go to close the lid, he says: #sprecher:erzaehler
 {held}. #sprecher:ambrose #stimmung:nachdenklich #pause:2
-He has never called you by name before. Always just “child.” #sprecher:erzaehler
-Or “apprentice.” #sprecher:erzaehler
+// Nach Akt 1 nennt er den Namen auch anderswo (riverton-aussen; Prüfrunde 25.12.2026, N38).
+{endeAkt1Gesehen:
+    He says it quietly, as if someone else were in the room. #sprecher:erzaehler
+- else:
+    He has never called you by name before. Always just “child.” #sprecher:erzaehler
+    Or “apprentice.” #sprecher:erzaehler
+}
 * [“Yes?”]
 * [Leave the lid open]
 - I've never told anyone that. #sprecher:ambrose #stimmung:nachdenklich

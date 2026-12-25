@@ -100,9 +100,9 @@ The footbridge railing lies unscrewed on the wall. A sign: “Autumn maintenance
 {not amplatz: -> ruben_unterwegs}
 {rubenGetroffen: -> kai_auswahl}
 ~ rubenGetroffen = true
-A man in a skipper's cap sits on a bollard, looking at the empty barge. #sprecher:erzaehler
+A man in a skipper's cap sits on a bollard, looking at his barge. #sprecher:erzaehler
 Ruben Castellano. Captain of the Ashford Belle. #sprecher:ruben #stimmung:laechelt
-A barge without cargo is a house without people. #sprecher:ruben #stimmung:laechelt
+A barge that doesn't sail is a house without people. #sprecher:ruben #stimmung:laechelt
 -> kai_auswahl
 
 === kai_auswahl ===
@@ -120,9 +120,9 @@ A barge without cargo is a house without people. #sprecher:ruben #stimmung:laech
 -> END
 
 === kahnrennen_angebot ===
-// Plausibility act 2 (11.12.2026): {held} doesn't know the boy's name yet; Ruben says it.
-Three wooden toy barges float by the quay. A boy and two other children kneel at the edge. #sprecher:erzaehler
-Finn built the big barge, the boy there. I'm the referee. Whoever hits two barges with one move at the board gets to fire the starting signal. #sprecher:ruben #stimmung:laechelt
+// Prüfrunde 25.12.2026 (N36): Kähne und Kinder sind nicht im Bild; Ruben erzählt, was nachher kommt.
+Later on, the kids from the quay are racing three toy barges, made of wood. #sprecher:ruben #stimmung:laechelt
+Finn built the big one. I'm the referee. Whoever hits two barges with one move at the board gets to fire the starting signal. #sprecher:ruben #stimmung:laechelt
 + [To the chalkboard]
     ~ beginneAufgaben("lockport.kahnrennen")
     -> END
@@ -132,8 +132,8 @@ Finn built the big barge, the boy there. I'm the referee. Whoever hits two barge
 
 === kahnrennen_geloest ===
 ~ kahnrennenErledigt = true
-Three for three. Off you go, you give the signal. #sprecher:ruben #stimmung:froh
-You clap your hands. The barges drift off; Finn's barge spins once and wins anyway. #sprecher:erzaehler
+Three for three. Then you get to give the signal later. #sprecher:ruben #stimmung:froh
+Once all the kids are there, you clap your hands. The barges drift off; Finn's barge spins once and wins anyway. #sprecher:erzaehler
 -> END
 
 === post_abgeben ===
@@ -196,7 +196,7 @@ A brass bell hangs from a post on the bank. Imogen rings it for every barge that
 
 === lastkahn ===
 {not lastkahnFrei:
-    The Ashford Belle lies moored under her tarp. Without cargo she's going nowhere. #sprecher:erzaehler
+    The Ashford Belle lies moored at the quay. Without a job she's going nowhere. #sprecher:erzaehler
     -> END
 }
 Ruben calls over from the quay. #sprecher:erzaehler
@@ -225,8 +225,8 @@ The Belle's about to cast off. 5 coins a trip. Where to? #sprecher:ruben #stimmu
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).
 === kahnrennen_rueckmeldung ===
 {lockportKahnrennenBestanden: -> kai}
-Missed. The barges are still floating every which way. #sprecher:ruben #stimmung:laechelt
-Try the board again if you like. The kids are waiting for the starting signal. #sprecher:ruben #stimmung:laechelt
+Missed. Like that, the barges would drift every which way. #sprecher:ruben #stimmung:laechelt
+Try the board again if you like. No starting signal, no race. #sprecher:ruben #stimmung:laechelt
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026).

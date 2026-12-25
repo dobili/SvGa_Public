@@ -126,7 +126,7 @@ The rook gets ultramarine. Grandpa would have said: too colorful. #sprecher:noor
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegRivertonIronwoodTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
-On an old wooden shelter where no bus stops anymore hangs a tin puzzle board: “What's pinned down can't get away.” #sprecher:erzaehler
+A tin puzzle board hangs at an old stop where the bus no longer comes: “What's pinned down can't get away.” #sprecher:erzaehler
 {ambroseDa():
     Pinned down. A harsh word for a piece that's only being loyal. #sprecher:ambrose #stimmung:laechelt
 }

@@ -47,6 +47,7 @@ VAR erinnerungNewYorkBestanden = false
 VAR nadelCedarCreek = 0
 VAR ersterTagSpaeter = false
 VAR ambroseNenntNamen = false
+VAR endeAkt1Gesehen = false
 VAR newYorkBesprochen = false
 // Ausgang der Partie gegen Victor (setzt die Hülle): Der Vergleich „wie bei mir gegen Victor“
 // passt nur nach einer Niederlage (Dialogprüfung, 17.11.2026).
@@ -298,8 +299,13 @@ Das ist Schach. Nicht dieses Zählen. #sprecher:ambrose #stimmung:laechelt
 Du legst das Programm zurück, die Zeitung obenauf. #sprecher:erzaehler
 Als du den Deckel schließen willst, sagt er: #sprecher:erzaehler
 {held}. #sprecher:ambrose #stimmung:nachdenklich #pause:2
-Er hat dich noch nie beim Namen genannt. Immer nur „Kind“. #sprecher:erzaehler
-Oder „Lehrling“. #sprecher:erzaehler
+// Nach Akt 1 nennt er den Namen auch anderswo (riverton-aussen; Prüfrunde 25.12.2026, N38).
+{endeAkt1Gesehen:
+    Er sagt es leise, als wäre noch jemand im Raum. #sprecher:erzaehler
+- else:
+    Er hat dich noch nie beim Namen genannt. Immer nur „Kind“. #sprecher:erzaehler
+    Oder „Lehrling“. #sprecher:erzaehler
+}
 * [„Ja?“]
 * [Den Deckel offen lassen]
 - Ich habe das noch niemandem erzählt. #sprecher:ambrose #stimmung:nachdenklich

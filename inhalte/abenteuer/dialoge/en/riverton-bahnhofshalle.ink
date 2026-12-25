@@ -269,9 +269,10 @@ The train to Cedar Creek stands ready to leave at the platform. Through the wind
 {uhrAngebotGesehen: -> uhr_wieder}
 // Bild und Satz (23.12.2026): Das Bild zeigt einen Tresen am Fluss, keinen Zeitungsstand (siehe de).
 You spent a long time at the café on the promenade. Chess clocks stand on the counter, and the regulars line up to play blitz against you. #sprecher:erzaehler #szenenbild:brueckeImbissBlitz
-In the evening you take one more walk along the promenade and then head back to the station. #sprecher:erzaehler #szenenbild:brueckeRivertonAbend #uhr:abend #licht:abend
+In the evening you take one more walk along the promenade and then head back to the station. #sprecher:erzaehler #szenenbild:brueckeRivertonAbend #uhr:abend #licht:abend #stelle:juno>14,5>sitzt:unten
 Your train is gone. The next one leaves in fifty minutes. #sprecher:erzaehler #szenenbild:aus
-Juno falls asleep on the bench, her head on the journal. #sprecher:erzaehler
+// Prüfrunde 25.12.2026 (N37): Juno hat kein Schlafbild; sie sitzt müde auf der Bank.
+Juno sits on the bench, the journal on her lap. She can hardly keep her eyes open. #sprecher:erzaehler
 Through the tall windows the six tables in the park glow, white and still. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) erzählt Ambrose nicht mehr; die Uhr führt allein nach London.
 {not ambroseDa(): -> uhr_schlag}
@@ -308,7 +309,7 @@ With every stroke the hall grows brighter, and the echo turns into hooves on cob
     -> END
 
 === uhr_wieder ===
-Juno is still asleep on the bench. The clock ticks loudly in the empty hall. #sprecher:erzaehler
+Juno yawns. The clock ticks loudly in the empty hall. #sprecher:erzaehler
 {ambroseDa():
     The coffeehouse is still waiting. Come. #sprecher:ambrose #stimmung:laechelt
 }
@@ -322,7 +323,7 @@ Juno is still asleep on the bench. The clock ticks loudly in the empty hall. #sp
 // Musik ambrose.zweifel (Ambroses Kopf mit dem Konzernton). Juno merkt es und schreibt nichts auf.
 === london_nachgespraech ===
 ~ londonNachgespraechGesehen = true
-You're sitting on the bench under the clock again. Juno is asleep. #sprecher:erzaehler
+You're standing under the clock again. Juno sits on the bench, blinking. #sprecher:erzaehler #stelle:juno>14,5>sitzt:unten
 Your hands are your own. #sprecher:erzaehler
 {not ambroseDa(): -> END}
 They call it the Immortal Game. Still today, I suppose. #sprecher:ambrose #stimmung:nachdenklich
@@ -337,7 +338,7 @@ They wouldn't have to hope. #sprecher:ambrose #stimmung:nachdenklich
 {held}. What if they could play the game I never played? #sprecher:ambrose #stimmung:fern
 * [“I don't know.”]
 * [Stay silent]
-- Juno has woken up. She looks at you, sleepy, then more closely. #sprecher:erzaehler
+- Juno gets up and comes over. She looks at you, tired, then more closely. #sprecher:erzaehler #gehe:juno>13,4
 You're so quiet. Something wrong? #sprecher:juno #stimmung:nachdenklich
 * [“No.”]
 - She doesn't believe you. She doesn't write anything down. #sprecher:erzaehler

@@ -30,6 +30,7 @@ VAR londonHaltGesehen = false
 VAR held = "Du"
 VAR flashbackLondonBestanden = false
 VAR londonKaffeehausGesehen = false
+VAR londonInnenGesehen = false
 VAR zeitungsjungeGesehen = false
 VAR londonSchlussGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
@@ -76,7 +77,12 @@ Du siehst auf Hände hinunter, die nicht deine sind. Schmal, mit Tintenflecken, 
     Die Stimme kommt aus dir. #sprecher:erzaehler
 }
 * [Hineingehen]
-- Die Tür ist schwer. Dahinter ist es warm und voll, viele Stimmen, die alle halblaut sprechen. #sprecher:erzaehler #musik:ambrose.london #geraeusch:kaffeehaus
+- -> END
+
+// Eingang der Karte (orte.json; Prüfrunde 25.12.2026, N40): Vorher liefen diese Zeilen noch auf der Straße.
+=== kaffeehaus_innen ===
+~ londonInnenGesehen = true
+Die Tür ist schwer. Dahinter ist es warm und voll, viele Stimmen, die alle halblaut sprechen. #sprecher:erzaehler #musik:ambrose.london #geraeusch:kaffeehaus
 Zeitungen an Holzstangen. Kaffee in dicken Tassen. #sprecher:erzaehler
 Männer mit Backenbärten über Brettern, und hinter ihnen Zuschauer, drei Reihen tief. #sprecher:erzaehler
 {not abschiedGesehen:

@@ -1247,10 +1247,6 @@
       "massstab": 0.8
     },
     {
-      "moebel": "sbKreidezeichnung",
-      "feld": [35, 54]
-    },
-    {
       "moebel": "rvLaubbaumDunkel",
       "feld": [48, 50],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
@@ -1599,10 +1595,6 @@
       "name": "dingSchachuhr1",
       "feld": [50, 47],
       "auf_moebel": true
-    },
-    {
-      "name": "kreidebildPark",
-      "feld": [35, 55]
     }
   ],
   "figuren": [
@@ -1761,7 +1753,7 @@
       "eigenschaften": {
         "von": "35,53",
         "bis": "35,53",
-        "tun": "malen ein Brett mit Kreide auf den Weg",
+        "tun": "stehen am Pavillon und reiben sich die kalten Hände",
         "wann": "kinder",
         "blick": "links"
       }

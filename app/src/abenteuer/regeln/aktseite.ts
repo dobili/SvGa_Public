@@ -13,6 +13,7 @@ import type { Ortdaten, Spieldaten } from "../daten/laden";
 import type { GezeigteAktseite } from "../schnittstelle/aktseiten";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { AKTQUESTS } from "./rueckblick";
+import { staerkeschaetzung, zuwachsSeit } from "./staerkeverlauf";
 
 /** Eine Zahl der Seite; `von` nur bei „X von Y“. */
 export interface Aktzahl {
@@ -32,6 +33,12 @@ export interface Aktstation {
 export interface Aktbilanz {
   readonly akt: number;
   readonly zahlen: readonly Aktzahl[];
+  /** Geschätzte Spielstärke mit Zuwachs im Akt und Textschlüssel eines etwa gleich starken Gegners. */
+  readonly staerke: {
+    readonly jetzt: number;
+    readonly zuwachs: number;
+    readonly wie: string | null;
+  } | null;
   readonly spielzeitSekunden: number;
   readonly route: readonly Aktstation[];
 }
@@ -176,7 +183,7 @@ function route(besucht: readonly string[], orte: readonly Ortdaten[]): readonly 
  */
 export function aktbilanz(
   stand: Abenteuerstand,
-  daten: Pick<Spieldaten, "orte" | "quests">,
+  daten: Pick<Spieldaten, "orte" | "quests" | "gegner">,
   akt: number,
 ): Aktbilanz {
   // Die Seite steht genau am Ende des Akts: Alles seit der vorigen gehört dazu.
@@ -198,9 +205,15 @@ export function aktbilanz(
     { name: "nebenaufgaben", wert: erledigt, von: erledigt + offen },
     { name: "funde", wert: stand.funde.filter((f) => imAkt(f.gefunden)).length },
   ];
+  const schaetzung = staerkeschaetzung(stand);
   return {
     akt,
     zahlen: zahlen.filter((z) => z.wert > 0),
+    staerke: schaetzung && {
+      jetzt: schaetzung.jetzt,
+      zuwachs: zuwachsSeit(stand, von),
+      wie: daten.gegner.find((g) => g.kennung === schaetzung.wie)?.name ?? null,
+    },
     spielzeitSekunden: stand.spielzeitSekunden,
     route: route(besucht, daten.orte),
   };

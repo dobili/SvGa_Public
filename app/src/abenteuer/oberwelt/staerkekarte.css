@@ -1,0 +1,25 @@
+/* Spielstärke im Tagebuch (Staerkekarte.tsx): die Zahl groß, darunter eine dünne Linie in Tinte. */
+.abenteuer-staerke p {
+  margin: calc(var(--raster) / 2) 0;
+}
+
+.abenteuer-staerke-zahl strong {
+  font-size: 1.6em;
+}
+
+.abenteuer-staerke svg {
+  display: block;
+  width: min(100%, 18em);
+  height: auto;
+}
+
+.abenteuer-staerke polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.abenteuer-staerke circle {
+  fill: currentColor;
+}

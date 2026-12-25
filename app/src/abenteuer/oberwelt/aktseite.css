@@ -28,6 +28,10 @@
   font-weight: 600;
 }
 
+.abenteuer-aktseite-wie {
+  margin: calc(var(--raster) / 2) 0 0;
+}
+
 .abenteuer-aktroute {
   --punkt: 12px;
   --wegpunkt: 6px;

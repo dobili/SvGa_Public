@@ -45,6 +45,18 @@ const STAND = {
   })),
   runden: [{ kennung: "riverton.reiheRay", bestanden: true, versuche: 1, punkte: 6, moeglich: 8 }],
   funde: [{ kennung: "muenzeRiverton", gefunden: "2026-11-11T06:00:00.000Z" }],
+  wertung: 780,
+  wertungPartien: 4,
+  revanchen: [
+    ["cedarCreek.dex", 640, 600, "08"],
+    ["riverton.ray", 700, 660, "10"],
+    ["cedarCreek.dex", 760, 720, "11"],
+  ].map(([gegner, staerke, held, tag]) => ({
+    gegner,
+    ausgang: "sieg",
+    beendet: `2026-11-${tag}T06:00:00.000Z`,
+    staerkevergleich: { gegner: staerke, held },
+  })),
 };
 
 const FOTOS = process.env.AKTSEITE_FOTOS;
@@ -85,12 +97,21 @@ for (const [breite, hoehe, schrift] of [
     });
     await expect(seite).toContainText("Nebenaufgaben1 von 1");
     await expect(seite).toContainText("8 Std. 20 Min.");
+    // Seit Akt 1 (660) auf 780, zuletzt gegen Dex mit 760.
+    await expect(page.getByTestId("abenteuer-aktseite-staerke")).toContainText("780 (+120)");
+    await expect(seite).toContainText("Du spielst jetzt etwa so stark wie Dex.");
     await expect(seite.getByRole("listitem")).toHaveText([
       "Cedar Creek",
       "Riverton",
       "Lockport",
       "Ironwood",
     ]);
+    // Quer steht die Reise neben den Zahlen, nicht darunter.
+    if (breite === 844) {
+      const zahlen = await seite.locator("dl").boundingBox();
+      const reise = await seite.getByRole("heading", { name: "Deine Reise" }).boundingBox();
+      expect(reise?.x ?? 0).toBeGreaterThan((zahlen?.x ?? 0) + (zahlen?.width ?? 0));
+    }
     if (FOTOS) await page.screenshot({ path: `${FOTOS}/aktseite-${breite}-${schrift}.png` });
     expect(await ragtHinaus(page)).toEqual([]);
     await expect(seite.getByRole("button", { name: "Weiter" })).toBeInViewport({ ratio: 1 });
@@ -188,3 +209,18 @@ test("Schnelles Tippen auf „Weiter“ überspringt weder Seite noch Abspann", 
   await weiter.click();
   await expect(page.getByTestId("abenteuer-abspann")).toBeVisible();
 });
+
+for (const [wertungPartien, text] of [
+  [4, "Angefangen habe ich mit 600, jetzt sind es 780."],
+  [2, "Nach 3 gewerteten Partien steht hier"],
+] as const)
+  test(`Tagebuch: Spielstärke nach ${wertungPartien} gezählten Partien`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await starteMitStand(page, { ...STAND, aktseiten: undefined, wertungPartien });
+    await page.getByTestId("abenteuer-tagebuchknopf").click({ timeout: 30_000 });
+    await page.getByTestId("abenteuer-tagebuch-reiter-clubs").click();
+    const karte = page.getByTestId("abenteuer-staerke");
+    await expect(karte).toContainText(text);
+    await expect(karte.locator("svg")).toHaveCount(wertungPartien > 2 ? 1 : 0);
+    if (FOTOS) await page.screenshot({ path: `${FOTOS}/staerke-${wertungPartien}.png` });
+  });

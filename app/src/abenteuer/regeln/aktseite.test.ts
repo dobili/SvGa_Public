@@ -1,5 +1,6 @@
 /** Tests der Seite am Ende eines Akts (regeln/aktseite.ts): wann sie kommt und was sie zählt. */
 import { describe, expect, it } from "vitest";
+import gegner from "../../../../inhalte/abenteuer/gegner.json";
 import orte from "../../../../inhalte/abenteuer/orte.json";
 import quests from "../../../../inhalte/abenteuer/quests.json";
 import de from "../../../../inhalte/abenteuer/texte/de.json";
@@ -18,7 +19,11 @@ import {
 import { AKTQUESTS } from "./rueckblick";
 import { leererAbenteuerstand } from "./spielstand";
 
-const DATEN = { orte: orte.orte, quests: quests.quests } as unknown as Spieldaten;
+const DATEN = {
+  orte: orte.orte,
+  quests: quests.quests,
+  gegner: gegner.gegner,
+} as unknown as Spieldaten;
 const TAG = (tag: number) => `2026-12-0${tag}T12:00:00.000Z`;
 const quest = (kennung: string, angenommen: string, erledigtAm: string | null) => ({
   kennung,

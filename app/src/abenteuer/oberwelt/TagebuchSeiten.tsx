@@ -9,7 +9,7 @@
  * Abhängigkeiten: regeln/quests.ts, regeln/verfolgung.ts, oberwelt/zielsuche.ts, texte/texte.ts,
  * oberwelt/steckbrieftext.ts, oberwelt/notizbuch.ts, oberwelt/FinchKarte.tsx,
  * oberwelt/Tagebuchseite.tsx, oberwelt/WasBisherGeschah.tsx, regeln/rueckblick.ts,
- * oberwelt/Herausforderungen.tsx, oberwelt/Tagesgegnerzeile.tsx, oberwelt/Gegnergalerie.tsx.
+ * oberwelt/Staerkekarte.tsx, oberwelt/Herausforderungen.tsx, oberwelt/Tagesgegnerzeile.tsx, oberwelt/Gegnergalerie.tsx.
  */
 import type { Spieldaten } from "../daten/laden";
 import { naechsterSchritt } from "../regeln/quests";
@@ -26,6 +26,7 @@ import { Gegnergalerie } from "./Gegnergalerie";
 import { Tagesraetselzeile } from "./Tagesraetsel";
 import { Tagesgegnerzeile } from "./Tagesgegnerzeile";
 import { TAGESGEGNER } from "../regeln/tagesgegner";
+import { Staerkekarte } from "./Staerkekarte";
 import { EigeneSeiten } from "./Tagebuchseite";
 import { WasBisherGeschah } from "./WasBisherGeschah";
 import { geladeneAblaeufe } from "./tagesaufstellung";
@@ -152,11 +153,7 @@ export function ClubsSeite({ stand, daten }: Seitendaten) {
           })}
         </ul>
       )}
-      <p className="hinweis">
-        {tSpiel("tagebuch.wertung", { wertung: stand.wertung })}
-        <br />
-        {tSpiel("tagebuch.wertungErklaerung")}
-      </p>
+      <Staerkekarte stand={stand} daten={daten} />
     </>
   );
 }

@@ -5,9 +5,9 @@
  * Rolle im Gesamtbild: Das Spiel kennt Gegner nur als Ziel-Elo; die App kennt zehn Stufen zu je
  * 300 Elo (engine/stufen.ts) und eine Fehlerhäufigkeit als Faktor (1 = wie Menschen der Stufe).
  * Diese Datei übersetzt. Reine Funktionen, keine Abhängigkeit von Oberfläche oder Speicher.
- * Absichtlich die einfache Leiter (300 je Stufe) statt der gemessenen Stärke (engine/botstaerke.ts):
- * Das Spiel braucht eine vorhersagbare Leiter; die gemessene Stärke nutzt es dort, wo sie zählt
- * (herausforderer.ts, zeitklassenwertung.ts). Durchsicht der Doppelstrukturen 10.12.2026.
+ * Bis Zielstärke 1500 die einfache Leiter (300 je Stufe), darüber die gemessene Stärke
+ * (gemessenestaerke.ts, Regel R6a, 25.12.2026): Starke Gegner spielten sonst schwächer, als ihre
+ * Zahl sagt, und Leser über 1800 gewannen fast immer.
  * Abhängigkeiten: engine/stufen.ts (Stufennummer, ELO_JE_STUFE), schnittstelle/gegnerprofil.ts.
  * Regeln: docs/spiel/06_Regelwerk.md, R6 bis R10 (Stufe gerundet, Eichpunkt in der Mitte).
  * Beispiel: Eingangswertung 800, Clubchef 1 (eingang + 220) → Ziel 1020 → Stufe 3 (Eichpunkt
@@ -16,6 +16,7 @@
  */
 import type { Stufennummer } from "../../engine/stufen";
 import type { Phase } from "../../schach/phase";
+import { leiterwert } from "./gemessenestaerke";
 import { zahlDesBots } from "./herausforderer";
 import type {
   Gegnerprofil,
@@ -45,10 +46,27 @@ export const WERTUNG_OHNE = 600;
  * bekäme sonst immer leichtere Clubchefs (Balance-Analyse, 15.11.2026). Startwert.
  */
 export const E_NACHFUEHRUNG_ABSTAND = 200;
+/**
+ * Vorsprung über E für starke Leser (R4a, 25.12.2026): Ab diesem E sinkt der Versatz der Gegner auf
+ * E, bis er bei VORSPRUNG_HALB die Hälfte erreicht. Grund: Seit starke Gegner so stark spielen wie
+ * ihre Zahl, wären 640 über einem Leser mit 2000 nicht zu schaffen. Mit diesen Werten bleibt die
+ * Siegchance bis 2000 etwa wie vorher (gegnerzahl.messung.ts).
+ */
+export const VORSPRUNG_VOLL = 1400;
+export const VORSPRUNG_HALB = 1900;
 /** Aufschlag auf die Zielstärke im zweiten Durchlauf (Post-Game, R10). */
 export const POST_GAME_AUFSCHLAG = 300;
 
 const PHASEN: readonly Phase[] = ["eroeffnung", "mittelspiel", "endspiel"];
+
+/**
+ * Der Versatz über E, für starke Leser gesenkt (R4a). Beispiel: Clubchef 8 (+640): E 1200 → 640,
+ * E 1650 → 480, E 2200 → 320. Sonderfall: Ein negativer Versatz bleibt.
+ */
+export function vorsprung(versatz: number, eingang: number): number {
+  const anteil = (eingang - VORSPRUNG_VOLL) / (VORSPRUNG_HALB - VORSPRUNG_VOLL);
+  return versatz <= 0 ? versatz : versatz * (1 - Math.min(1, Math.max(0, anteil)) / 2);
+}
 
 /**
  * Der Ziel-Elo eines Gegners aus seiner Zielstärke und den Wertungen des Lesers.
@@ -69,7 +87,7 @@ export function zielElo(
     case "aktuell":
       return aktuell + staerke.versatz;
     case "eingang":
-      return eingang + staerke.versatz;
+      return eingang + vorsprung(staerke.versatz, eingang);
     case "bot":
       return zahlDesBots(staerke.bot) ?? aktuell;
   }
@@ -109,7 +127,8 @@ export function gerechneteStaerke(
   aufschlag = 0,
 ): Gerechnetestaerke {
   const ziel = Math.max(ELO_MIN, Math.round(zielElo(profil.staerke, wertung) + aufschlag));
-  const grund = stufeZu(ziel);
+  const leiter = leiterwert(ziel);
+  const grund = stufeZu(leiter);
   const stufenJePhase = Object.fromEntries(
     PHASEN.map((phase) => {
       const versatz = profil.phasenversatz?.[phase] ?? 0;
@@ -118,6 +137,6 @@ export function gerechneteStaerke(
     }),
   ) as Record<Phase, Stufennummer>;
   const faktor = Math.min(ZUSTAND_MAX, zustand.haeufigkeitsfaktor * zustand.ueberheblich);
-  const roh = Math.min(HAEUFIGKEIT_MAX, Math.max(HAEUFIGKEIT_MIN, haeufigkeitZu(ziel) * faktor));
+  const roh = Math.min(HAEUFIGKEIT_MAX, Math.max(HAEUFIGKEIT_MIN, haeufigkeitZu(leiter) * faktor));
   return { zielElo: ziel, stufenJePhase, haeufigkeit: Math.round(roh * 100) / 100 };
 }

@@ -48,3 +48,22 @@ def test_benannte_figur_traegt_kein_fremdes_kartenbild():
     funde = {f for f, _ in P.geteilte_bilder(P.figuren_mit_bild(orte), P.portraetnamen(PRIVAT))}
     assert sorted(funde - P.GETEILT.keys()) == [], "eigenes Porträt, aber Kartenbild einer anderen Figur"
     assert sorted(P.GETEILT.keys() - funde) == [], "veralteter Eintrag in GETEILT"
+
+
+def test_fremdes_bild_trotz_eigener_figur():
+    szenen = {
+        "gasthaus": {
+            "belebung": [
+                {"name": "henrik", "eigenschaften": {"bild": "statist.rentner"}},
+                {"name": "stammgast", "eigenschaften": {"bild": "statist.rentner"}},
+                {"name": "wren", "eigenschaften": {"bild": "wren"}},
+            ]
+        }
+    }
+    assert P.fremde_bilder(szenen, {"henrik", "wren"}) == [("gasthaus", "henrik", "statist.rentner")]
+
+
+@MIT_PAKET
+def test_wer_eine_figur_hat_traegt_sie():
+    figuren = {d.name for d in (PRIVAT / "spiel" / "figuren-neu").iterdir()}
+    assert P.fremde_bilder(P.lade_szenen(), figuren) == []

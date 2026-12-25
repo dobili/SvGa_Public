@@ -150,8 +150,10 @@ AUSNAHMEN_FEINER = {2.0: 109, 2.5: 183}
 # City, 12.12.2026 abends; dazu die zwei kahlen Birken am Bahndamm, 22.12.2026, und vier kahle
 # Bäume für die Schneekarten, 23.12.2026); steht fest wie oben.
 # Ein Eintrag mit 1,5 hat seit dem 14.12.2026 eine Neuzeichnung mit 2,5; dazu kam am 23.12.2026 das
-# Wärterhaus im Epilog (wr12WaerterhausOffen, gleiche Dichte wie das vernagelte).
-ANDERTHALB = 242
+# Wärterhaus im Epilog (wr12WaerterhausOffen, gleiche Dichte wie das vernagelte). Am 25.12.2026
+# kamen die größere Fabrikruine und der neue Kutter am Kanalweg dazu (Befunde des Autors: Maßstab zu klein,
+# zu grob verpixelt).
+ANDERTHALB = 244
 
 
 def test_ausnahmen_feiner_nur_nach_mappe3():

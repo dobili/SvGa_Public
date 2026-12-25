@@ -11,6 +11,8 @@ Zweite Regel (22.12.2026, S2 und S3): Eine benannte Figur aus orte.json mit eige
 das Kartenbild (``sprite``) einer anderen benannten Figur. Zane, Rae und Kip liefen als Skaterin Jo, Nele
 und Luis herum, während im Gespräch ihr eigenes Gesicht zu sehen war (seither eigene Figuren).
 Ausnahmen mit Grund: ``GETEILT``.
+Dritte Regel (Befund des Autors 25.12.2026): Ein Statist mit eigener Figur trägt kein fremdes ``bild``.
+Henriks Figur war seit dem 12.12. im Paket, in der Szene stand noch der Rentner mit Mütze und Stock.
 Eingaben: Szenen (``inhalte/abenteuer/szenen``), orte.json, privates Paket (Porträts und Figuren).
 Ausgabe: Befunde.
 Aufruf: ``python -m pipeline.abenteuer.portraetfigur [--privat PRIVAT]``
@@ -63,6 +65,24 @@ def befunde(privat: Path) -> list[tuple[str, str]]:
     return ergebnis
 
 
+def fremde_bilder(szenen: dict[str, dict], figuren: set[str]) -> list[tuple[str, str, str]]:
+    """(Szene, Name, Bild) je Statist, der eine eigene Figur hat, aber das ``bild`` einer anderen trägt.
+    Beispiel: Henrik mit ``statist.rentner``, obwohl es ``figuren-neu/henrik`` gibt."""
+    return [
+        (szene, eintrag["name"], eintrag["eigenschaften"]["bild"])
+        for szene, daten in sorted(szenen.items())
+        for eintrag in daten.get("belebung", [])
+        if "bild" in eintrag.get("eigenschaften", {})
+        and {eintrag["name"], kennung(eintrag["name"])} & figuren
+        and eintrag["eigenschaften"]["bild"] not in (eintrag["name"], kennung(eintrag["name"]))
+    ]
+
+
+def lade_szenen() -> dict[str, dict]:
+    """Alle Szenen, Dateiname ohne Endung → Inhalt."""
+    return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in SZENEN.glob("*.json")}
+
+
 def figuren_mit_bild(orte: dict) -> list[tuple[str, str, str]]:
     """(Kennung ohne Ort, Namensschlüssel, Kartenbild) je Figur in orte.json, etwa
     (``zane``, ``figur.zane.name``, ``skater-jo``)."""
@@ -103,6 +123,10 @@ def main(argumente: list[str] | None = None) -> int:
             f"{szene}: {name} hat ein eigenes Porträt, aber keine Figur und kein bild"
             + (" (offen)" if offen else "")
         )
+    figuren = {d.name for d in (privat / "spiel" / "figuren-neu").iterdir()}
+    for szene, name, bild in fremde_bilder(lade_szenen(), figuren):
+        neu += 1
+        print(f"{szene}: {name} hat eine eigene Figur, trägt aber das Bild {bild}")
     orte = json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))
     for figur, bild in geteilte_bilder(figuren_mit_bild(orte), portraetnamen(privat)):
         neu += figur not in GETEILT

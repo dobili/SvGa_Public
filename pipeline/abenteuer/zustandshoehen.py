@@ -4,14 +4,16 @@ Warum: Im Finale saß Juno am Boden und überragte im Sitzen den stehenden Helde
 die Zustände (zustaende/sitzboden, zustaende/sitzstuhl) auf derselben Leinwand wie das Standbild und
 füllt sie wieder ganz aus: Junos Bodenbild ist 32 Zeilen hoch, ihr Standbild 31. Bei den
 chibi-artigen Figuren (großer Kopf, kurze Beine) ist eine Sitzende zwar nicht viel kleiner, am
-Boden aber deutlich: Beine und Hüfte liegen. Die App zeichnet deshalb jedes Zustandsbild mit
-einem eigenen Faktor (figurhoehen.json, Feld ``zustaende``, gelesen in oberwelt/zustandshoehe.ts),
-der Fuß bleibt dabei auf seinem Punkt.
+Boden aber deutlich: Beine und Hüfte liegen. Bis zum 25.12.2026 zeichnete die App deshalb das ganze
+Bild kleiner (am Boden drei Viertel); dabei schrumpfte der Kopf mit (Befund des Autors, Kapitän und
+Lily). Seitdem kürzt sitzrumpf.py den Rumpf im Bild, und hier steht im Normalfall kein Faktor mehr.
+Das Feld ``zustaende`` in figurhoehen.json (gelesen in oberwelt/zustandshoehe.ts, der Fuß bleibt auf
+seinem Punkt) trägt nur noch ``VON_HAND``. Neue Zustandsbilder: erst sitzrumpf, dann dieser Befehl.
 
 Regel: am Boden höchstens ``BODEN_ANTEIL`` der Standhöhe, auf dem Stuhl höchstens die Standhöhe
-(``STUHL_ANTEIL``); vergrößert wird nie. Gemessen werden die Südbilder ohne Bodenschatten
-(pixellabhoehen.sichtbare_hoehe), Pappkronen zählen wie dort nicht. Statisten-Kopien
-(statist-NN) bekommen den Faktor ihres Ordners wie jede Figur.
+(``STUHL_ANTEIL``); der Kopf bleibt so groß wie im Stand (kopfgroesse.py).
+Gemessen werden die Südbilder ohne Bodenschatten (pixellabhoehen.sichtbare_hoehe), Pappkronen zählen
+wie dort nicht. Statisten-Kopien (statist-NN) bekommen den Faktor ihres Ordners wie jede Figur.
 
 Ablauf (im Hauptordner): python -m pipeline.abenteuer.zustandshoehen PRIVAT
 Dauertest (pipeline/tests/test_abenteuer_zustandshoehen.py): Werte in figurhoehen.json im
@@ -26,8 +28,9 @@ from pathlib import Path
 from pipeline.abenteuer import pixellabtabelle as T
 from pipeline.abenteuer.pixellabhoehen import FIGUREN, TABELLE, sichtbare_hoehe
 
-# Am Boden (Schneidersitz, Knie angezogen) höchstens drei Viertel der Standhöhe.
-BODEN_ANTEIL = 0.75
+# Am Boden (Schneidersitz, Knie angezogen) höchstens neun Zehntel der Standhöhe: Der Kopf ist bei
+# unseren Figuren die halbe Höhe und bleibt gleich groß, kürzer wird nur der Rumpf.
+BODEN_ANTEIL = 0.9
 # Auf dem Stuhl nie höher als im Stand.
 STUHL_ANTEIL = 1.0
 ANTEILE = {"sitzboden": BODEN_ANTEIL, "sitzstuhl": STUHL_ANTEIL}
@@ -37,12 +40,17 @@ SCHWELLE = 0.02
 # dem erlaubten Maß ein Faktor, sonst verrückten sich gut 120 Sitzbilder um ein halbes Pixel.
 MINDESTENS_ZEILEN = 2
 STELLEN = 3
+# Zustandsbilder, die PixelLab kleiner gezeichnet hat als das Standbild: Faktor von Hand, damit der
+# Kopf passt (am vergrößerten Bild gemessen, Claude 25.12.2026).
+VON_HAND: dict[str, dict[str, float]] = {
+    "okafor": {"sitzstuhl": 1.125},  # Kopf 16 statt 18 Pixel breit
+}
 
 
 def zustandsfaktor(standhoehe: int, zustandshoehe: int, anteil: float) -> float | None:
     """Faktor, der das Zustandsbild auf höchstens ``anteil`` der Standhöhe bringt; None ohne Änderung.
 
-    Beispiel: Juno 31 stehend, 32 am Boden, Anteil 0,75 → 0,727;
+    Beispiel: 31 stehend, 32 am Boden, Anteil 0,75 → 0,727;
     Mutter auf dem Stuhl 31 zu 32 → None (nur eine Zeile).
     """
     if standhoehe <= 0 or zustandshoehe <= 0:
@@ -69,6 +77,7 @@ def messe(privat: Path) -> dict[str, dict[str, float]]:
                 faktor = zustandsfaktor(stand, sichtbare_hoehe(bild) - hut, anteil)
                 if faktor is not None:
                     faktoren[zustand] = faktor
+        faktoren.update(VON_HAND.get(ordner.name, {}))
         if faktoren:
             ergebnis[ordner.name] = faktoren
     return ergebnis

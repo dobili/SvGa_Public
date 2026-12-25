@@ -3069,3 +3069,15 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
   nach 10 gilt jeder Zug. Der allgemeine Hinweis verspricht kein „verbotenes“ Feld mehr.
 - **Wo:** Nur das Halbfinale rät so. Ambroses Erinnerungen zeigen nach einem Fehlversuch den Partiezug
   und gehen weiter.
+## Befunde aus Akt 2: Sitzende, Kinder, Kanal (25.12.2026)
+
+- **Sitzende:** Die App zeichnete Bodenbilder im Ganzen auf drei Viertel, der Kopf schrumpfte mit. Jetzt
+  kürzt `sitzrumpf.py` nur den Rumpf im Bild; `figurhoehen.json` trägt im Feld `zustaende` nur noch
+  Ausnahmen von Hand (Okafor). Juno überragt am Boden weiterhin niemanden (Befund vom 18.12.2026).
+- **Kinder:** 24 statt 22 Pixel, bis acht Jahre 23 (Held 27,5). Eli bleibt kleiner als Tamsin.
+- **Gleisbrücke Ironwood:** `iw33GleisbrueckeKanal` liegt zwischen den Kanalmauern auf Gleishöhe, ohne
+  Sockel und Pfeiler; ersetzt `wr9EisenbrueckeHoch`. Die Gleisbrücke in Cedar Creek war schon flach.
+- **Kanalweg:** Fabrikruine 1,6-mal so groß (`wr33Fabrikruine`), Kutter neu gezeichnet (`wr33Kutter`).
+- **Marktstände Ironwood:** Kisten stehen auf der Theke unter der Markise. **Bude im Steinbruch:**
+  Pinnwand und Garderobe nebeneinander. **Henrik Dahl** trägt seine eigene Figur, `portraetfigur.py`
+  meldet vergessene Ersatzbilder.

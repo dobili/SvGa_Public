@@ -60,11 +60,14 @@ export function bewacheTon(): () => void {
     const eingriff = ctx && waechter.beruehrung(performance.now(), ctx.state);
     if (eingriff) greifeEin(eingriff, waechter.anlass);
   };
+  const beiSichtwechsel = () => waechter.ruhe();
+  document.addEventListener("visibilitychange", beiSichtwechsel);
   const uhr = setInterval(blicke, BLICK_MS);
   const optionen = { capture: true, passive: true } as const;
   for (const art of BERUEHRUNGEN) document.addEventListener(art, beruehrt, optionen);
   return () => {
     clearInterval(uhr);
+    document.removeEventListener("visibilitychange", beiSichtwechsel);
     for (const art of BERUEHRUNGEN) document.removeEventListener(art, beruehrt, optionen);
   };
 }

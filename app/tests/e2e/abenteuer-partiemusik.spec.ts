@@ -184,3 +184,52 @@ test("Angehaltener Ton: die nächste Berührung weckt ihn, auch bei ausgeschalte
   await page.locator(".abenteuer-welt canvas").click({ position: { x: 5, y: 5 } });
   await expect.poll(() => page.evaluate(tonzustand)).toBe("running");
 });
+
+/** Stellt die Seite in den Hintergrund oder zurück, wie das iPhone beim Sperren und beim App-Wechsel. */
+function stelleSicht(stand: "hidden" | "visible"): void {
+  Object.defineProperty(document, "visibilityState", { configurable: true, get: () => stand });
+  Object.defineProperty(document, "hidden", { configurable: true, get: () => stand === "hidden" });
+  document.dispatchEvent(new Event("visibilitychange"));
+}
+
+/** Uhr und Zustand des jüngsten Tonerzeugers: Steht die Uhr, klingt nichts. */
+function tonuhr(): { zustand: string; uhr: number; zahl: number } {
+  const alle = (globalThis as { __ton?: AudioContext[] }).__ton ?? [];
+  const ctx = alle.at(-1);
+  return { zustand: ctx?.state ?? "–", uhr: ctx?.currentTime ?? 0, zahl: alle.length };
+}
+
+// Befund des Autors, iPhone 17 Pro, 25.12.2026: Bei gesperrtem Handy und nach dem Wechsel in eine
+// andere App lief die Musik weiter. In WebKit gibt der Test Web Audio nicht verlässlich frei; dort
+// gilt nur, dass im Hintergrund nichts läuft.
+test("Handy gesperrt oder andere App: sofort still, danach dieselbe Musik an ihrer Stelle", async ({
+  page,
+  browserName,
+}) => {
+  await page.addInitScript(merkeTonerzeuger);
+  await page.addInitScript(zeichneTonAuf);
+  await starteMitStand(page, STAND);
+  await page.locator(".abenteuer-welt canvas").click({ position: { x: 5, y: 5 } });
+  await beginneAufzeichnung(page);
+  const laeuft = browserName === "chromium";
+  if (laeuft) await expect.poll(() => page.evaluate(tonzustand)).toBe("running");
+  await page.evaluate(stelleSicht, "hidden" as const);
+  await expect.poll(() => page.evaluate(tonzustand)).not.toBe("running");
+  const still = await page.evaluate(tonuhr);
+  // Auch eine Berührung oder der Wächter weckt nichts, solange die Seite nicht zu sehen ist.
+  await page.evaluate(() => document.dispatchEvent(new Event("click")));
+  await page.waitForTimeout(4000);
+  expect(await page.evaluate(tonuhr)).toEqual(still);
+  expect((await page.evaluate(aufzeichnung)).sitzungen).toEqual(["auto"]);
+  await page.evaluate(stelleSicht, "visible" as const);
+  if (laeuft) await expect.poll(() => page.evaluate(tonzustand)).toBe("running");
+  // Kein neuer Tonerzeuger und kein Neustart des Stücks, auch nicht durch den Wächter.
+  await page.waitForTimeout(4000);
+  expect((await page.evaluate(tonuhr)).zahl).toBe(still.zahl);
+  expect(await page.evaluate(aufzeichnung)).toEqual({
+    musik: [KARTENMUSIK],
+    sitzungen: ["auto", "playback"],
+  });
+  const protokoll = await page.evaluate(() => JSON.stringify({ ...localStorage }));
+  if (laeuft) expect(protokoll).not.toContain("Wächter:");
+});

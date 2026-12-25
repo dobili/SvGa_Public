@@ -1187,6 +1187,27 @@
     {
       "name": "hotel",
       "feld": [52, 31]
+    },
+    {
+      "name": "hotel",
+      "feld": [50, 30],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "hotel",
+      "feld": [51, 30],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "hotel",
+      "feld": [52, 30],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
     }
   ],
   "figuren": [

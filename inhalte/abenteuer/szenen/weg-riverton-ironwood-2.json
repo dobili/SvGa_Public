@@ -1686,6 +1686,20 @@
       "feld": [11, 18]
     },
     {
+      "name": "waerterhaus",
+      "feld": [10, 17],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "waerterhaus",
+      "feld": [11, 17],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
       "name": "ereignisBrueckenbauern",
       "feld": [24, 62]
     },
@@ -2038,7 +2052,11 @@
       "name": "taube",
       "typ": "tier",
       "feld": [21, 67],
-      "eigenschaften": {"von": "21,67", "bis": "23,67", "verhalten": "ausweichen"}
+      "eigenschaften": {
+        "von": "21,67",
+        "bis": "23,67",
+        "verhalten": "ausweichen"
+      }
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],

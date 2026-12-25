@@ -89,9 +89,11 @@ def ist_aussen(unten: bool, x: int, y: int, zellen: int = ZELLEN) -> bool:
 def rand_mit_boden(unten: bool, x: int, y: int, zellen: int = ZELLEN) -> bool:
     """Ob das Pixel in der Randkachel liegt, unter der der Hintergrund Dielen statt Wiese zeigt.
 
-    Beispiel: oben links (0, 70) → ja (Kachel (0, 4)), (0, 40) → nein; unten links (0, 20) → ja.
+    Beispiel: oben links (0, 70) → ja (Kachel (0, 4)), (0, 40) → nein; unten links (0, 20) → ja, ebenso
+    (64, 95) in der letzten Reihe neben der Geraden.
     """
-    return x // K == 0 and y // K == (1 if unten else zellen - 1)
+    kachel = (x // K, y // K)
+    return kachel in ({(0, 1), (zellen - 1, zellen)} if unten else {(0, zellen - 1)})
 
 
 def ist_deck(unten: bool, i: int, j: int, zellen: int = ZELLEN) -> bool:

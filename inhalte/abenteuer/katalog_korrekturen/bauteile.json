@@ -4080,14 +4080,9 @@
         "typ": "tuer",
         "rahmen": [8, 32, 40, 62],
         "hinweis": "großes Brettertor"
-      },
-      {
-        "typ": "sonstiges",
-        "rahmen": [2, 28, 8, 36],
-        "hinweis": "Rettungsring an der Wand"
       }
     ],
-    "geprueft": "Claude, Ansicht 28.11.2026"
+    "geprueft": "Claude, Ansicht 25.12.2026 (neues Bild)"
   },
   "cc4Drechslerei": {
     "bauteile": [

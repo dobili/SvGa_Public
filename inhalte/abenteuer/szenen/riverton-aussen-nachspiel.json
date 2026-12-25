@@ -1236,7 +1236,7 @@
       "massstab": 0.8
     },
     {
-      "moebel": "sb8Kreidespringer",
+      "moebel": "sbKreidezeichnung",
       "feld": [35, 54]
     },
     {
@@ -1600,6 +1600,10 @@
       "name": "dingSchachuhr1",
       "feld": [50, 47],
       "auf_moebel": true
+    },
+    {
+      "name": "kreidebildPark",
+      "feld": [35, 55]
     }
   ],
   "figuren": [

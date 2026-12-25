@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 25,
+ "nextobjectid": 26,
  "layers": [
   {
    "id": 1,
@@ -424,6 +424,17 @@
     },
     {
      "id": 3,
+     "name": "kreideTafel",
+     "type": "ausloeser",
+     "x": 80,
+     "y": 48,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 4,
      "name": "mags",
      "type": "figur",
      "x": 48,
@@ -441,7 +452,7 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "ruthKeene",
      "type": "figur",
      "x": 96,
@@ -459,7 +470,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "gegnerMags",
      "type": "statist",
      "x": 48,
@@ -487,7 +498,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "gegnerRuth",
      "type": "statist",
      "x": 96,
@@ -510,7 +521,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "spielerA",
      "type": "statist",
      "x": 144,
@@ -538,7 +549,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "spielerB",
      "type": "statist",
      "x": 144,
@@ -566,7 +577,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "mf2Tafel",
      "type": "moebel",
      "x": 64,
@@ -589,7 +600,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "cr8Kreidespringer",
      "type": "moebel",
      "x": 80,
@@ -612,7 +623,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "cc4RegalA",
      "type": "moebel",
      "x": 16,
@@ -635,7 +646,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "cc5Tisch",
      "type": "moebel",
      "x": 40,
@@ -658,7 +669,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "cc4Brett",
      "type": "moebel",
      "x": 50,
@@ -681,7 +692,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "cc5Tisch",
      "type": "moebel",
      "x": 88,
@@ -704,7 +715,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "cc4Brett",
      "type": "moebel",
      "x": 98,
@@ -727,7 +738,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "cc5Tisch",
      "type": "moebel",
      "x": 136,
@@ -750,7 +761,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "cc4Brett",
      "type": "moebel",
      "x": 146,
@@ -773,7 +784,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 48,
@@ -796,7 +807,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 96,
@@ -819,7 +830,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "cc4StuhlVorn",
      "type": "moebel",
      "x": 144,
@@ -842,7 +853,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 22,
      "name": "cc4StuhlRuecken",
      "type": "moebel",
      "x": 144,
@@ -865,7 +876,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "iwFass",
      "type": "moebel",
      "x": 160,
@@ -888,7 +899,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "cc4PflanzeK",
      "type": "moebel",
      "x": 160,
@@ -911,7 +922,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "wds21SeitentuerWest",
      "type": "moebel",
      "x": 0,

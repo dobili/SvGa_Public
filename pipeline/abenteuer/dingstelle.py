@@ -4,7 +4,8 @@ Warum: Befund von S3 (23.12.2026): Im renovierten Musikhaus drückte man am Scha
 der Auslöser aus der Fassung mit Klavier übrig war; in der Raststätte kam der Satz zur Kasse fünf Felder
 neben ihr. ``anfassbares`` prüft nur die andere Richtung (Ding ohne Auslöser).
 
-Vorgehen: Jeder Auslöser in jeder Fassung einer Karte, dessen Dialog in ``ansehen-dinge.ink`` steht (Art
+Vorgehen: Jeder Auslöser in jeder Fassung einer Karte, dessen Dialog in ``ansehen-dinge.ink`` (oder
+``ansehen-kreide.ink``) steht (Art
 im Knotennamen, etwa ``kasse``), braucht ein Möbel dieser Art (``ansehdinge.art_von``), dessen Bild
 höchstens ein Feld neben dem Auslöserfeld liegt. So weit reicht das Ansehen in der App
 (oberwelt/ausloeserebene.ts, dingInDerNaehe).
@@ -17,11 +18,16 @@ Abhängigkeiten: ansehdinge.py, kartenbau.py, moebelliste.py, orte.json, Szenen.
 """
 
 import json
+import re
 import sys
 
 from pipeline.abenteuer.ansehdinge import DIALOG, ORTE, SZENEN, art_von
 from pipeline.abenteuer.kartenbau import K, platziere
 from pipeline.abenteuer.moebelliste import lade_moebel
+
+# Kreidebilder haben eigene Sätze (ansehen-kreide.ink), Auslöser und Bild gehören ebenso zusammen.
+KREIDE = "kreidebild"
+KREIDEBILD = re.compile("kreidespringer|kreidezeichnung")
 
 OFFEN: dict[str, str] = {}  # gemeldete Stellen mit Grund; seit 23.12.2026 alle behoben
 
@@ -38,7 +44,17 @@ def dingausloeser(orte: list[dict]) -> dict[tuple[str, str], str]:
         for ort in orte
         for a in ort.get("ausloeser", [])
         if str(a.get("dialog", "")).startswith(f"{DIALOG}.")
+    } | {
+        (a["karte"], a["name"]): KREIDE
+        for ort in orte
+        for a in ort.get("ausloeser", [])
+        if str(a.get("dialog", "")).startswith("ansehen-kreide.")
     }
+
+
+def art_des_moebels(name: str) -> str | None:
+    """Art eines Möbels, auch der Kreidebilder. Beispiel: „sbKreidezeichnung“ → „kreidebild“."""
+    return KREIDE if KREIDEBILD.search(name.lower()) else art_von(name)
 
 
 def ding_in_der_naehe(art: str, feld: tuple[int, int], stuecke: list[dict]) -> bool:
@@ -46,7 +62,7 @@ def ding_in_der_naehe(art: str, feld: tuple[int, int], stuecke: list[dict]) -> b
     links, oben = (feld[0] - 1) * K, (feld[1] - 1) * K
     rechts, unten = (feld[0] + 2) * K, (feld[1] + 2) * K
     return any(
-        art_von(s["name"]) == art
+        art_des_moebels(s["name"]) == art
         and s["x"] < rechts
         and s["x"] + s["breite"] > links
         and s["y"] < unten

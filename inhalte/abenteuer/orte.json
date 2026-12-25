@@ -2320,6 +2320,12 @@
           "karte": "riverton.bahnhofshalle",
           "art": "gegenstand",
           "dialog": "riverton-bahnhofshalle.plakat_meisterschaft"
+        },
+        {
+          "name": "kreidebildPark",
+          "karte": "riverton.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-kreide.stadtpark"
         }
       ],
       "club": {
@@ -4699,6 +4705,12 @@
           "karte": "siliconBay.plattenladen",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.jukebox"
+        },
+        {
+          "name": "kreidebildAltstadt",
+          "karte": "siliconBay.altstadt",
+          "art": "gegenstand",
+          "dialog": "ansehen-kreide.altstadt"
         }
       ],
       "club": {
@@ -6357,6 +6369,12 @@
           "karte": "wegDesertSummit.gastraum",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.jukebox"
+        },
+        {
+          "name": "kreideTafel",
+          "karte": "wegDesertSummit.hinterzimmer",
+          "art": "gegenstand",
+          "dialog": "ansehen-kreide.clubtafel"
         }
       ]
     },
@@ -7346,7 +7364,10 @@
         {
           "kennung": "crossroads.aussen",
           "aufstellung": [
-            { "wenn": "nicht ankunftCrossroadsGesehen", "stunde": 19 }
+            {
+              "wenn": "nicht ankunftCrossroadsGesehen",
+              "stunde": 19
+            }
           ],
           "datei": "karten/crossroads-aussen.json",
           "name": "ort.crossroads.aussen",
@@ -7898,7 +7919,12 @@
       "karten": [
         {
           "kennung": "pinewoodCamp.aussen",
-          "aufstellung": [{ "wenn": "nicht ankunftCampGesehen", "stunde": 12 }],
+          "aufstellung": [
+            {
+              "wenn": "nicht ankunftCampGesehen",
+              "stunde": 12
+            }
+          ],
           "geraeusch": "klang/camp.m4a",
           "datei": "karten/pinewood-camp-aussen.json",
           "name": "ort.pinewoodCamp.aussen",
@@ -8202,7 +8228,10 @@
         {
           "kennung": "ghostTown.aussen",
           "aufstellung": [
-            { "wenn": "nicht ankunftGhostTownGesehen", "stunde": 12 }
+            {
+              "wenn": "nicht ankunftGhostTownGesehen",
+              "stunde": 12
+            }
           ],
           "datei": "karten/ghost-town-aussen.json",
           "name": "ort.ghostTown.aussen",
@@ -9572,6 +9601,12 @@
           "karte": "capitalArena.stadthaus",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.schachbrett_grundstellung"
+        },
+        {
+          "name": "kreideBahnsteig",
+          "karte": "capitalArena.ubahnhof",
+          "art": "gegenstand",
+          "dialog": "ansehen-kreide.bahnsteig"
         }
       ]
     },

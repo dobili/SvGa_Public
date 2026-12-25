@@ -25,13 +25,20 @@ const OHNE_VERGLEICH = "mapleFalls.ambrose";
 export interface Staerkeschaetzung {
   /** Startwert, dazwischen je Partie der Wert, zuletzt der heutige; nie unter dem Startwert. */
   readonly verlauf: readonly number[];
-  readonly start: number;
+  /** Womit der Leser anfing; null, wenn die ersten Partien nicht mehr gespeichert sind. */
+  readonly start: number | null;
   readonly jetzt: number;
-  /** Kennung des Gegners, der zuletzt etwa so stark war, oder null. */
+  /**
+   * Kennung des Gegners, der zuletzt etwa so stark war; null ohne einen, und solange die Anzeige
+   * über der gerechneten Wertung steht (Untergrenze): Dann wäre der Vergleich zu freundlich.
+   */
   readonly wie: string | null;
 }
 
-type Quelle = Pick<Abenteuerstand, "protokoll" | "revanchen" | "wertung" | "wertungPartien">;
+type Quelle = Pick<
+  Abenteuerstand,
+  "protokoll" | "revanchen" | "wertung" | "wertungPartien" | "handlung"
+>;
 
 /** Eine Partie mit den Stärken beim Start. */
 interface Punkt {
@@ -75,15 +82,19 @@ function vergleich(liste: readonly Punkt[], wert: number): string | null {
  * Die Schätzung aus dem Spielstand, oder null, solange zu wenige Partien zählen.
  * Beispiel: Start 600, nach fünf Partien 700, zuletzt gegen Dex (680) → { start: 600, jetzt: 700,
  * wie: „cedarCreek.dex“ }.
- * Sonderfall: ältere Partien ohne gespeicherte Stärken fehlen im Verlauf; ganz ohne solche null.
+ * Sonderfall: Fehlen gezählte Partien im Verlauf (Neues Spiel+ mit leerem Protokoll, ältere Partien
+ * ohne gespeicherte Stärken), ist der Anfang unbekannt: Dann steht nur die heutige Zahl da, ohne
+ * Startwert und Untergrenze (Fund N67, 25.12.2026).
  */
 export function staerkeschaetzung(stand: Quelle): Staerkeschaetzung | null {
   const liste = punkte(stand);
-  const start = liste[0]?.held;
-  if (start === undefined || stand.wertungPartien < MINDESTPARTIEN) return null;
-  const verlauf = [...liste.map((p) => p.held), stand.wertung].map((w) => Math.max(start, w));
-  const jetzt = Math.max(start, stand.wertung);
-  return { verlauf, start, jetzt, wie: vergleich(liste, jetzt) };
+  if (stand.wertungPartien < MINDESTPARTIEN) return null;
+  const vonAnfang = stand.handlung.durchlauf === 1 && liste.length >= stand.wertungPartien;
+  const start = vonAnfang ? (liste[0]?.held ?? null) : null;
+  const mindestens = (wert: number) => Math.max(start ?? wert, wert);
+  const verlauf = [...liste.map((p) => p.held), stand.wertung].map(mindestens);
+  const jetzt = mindestens(stand.wertung);
+  return { verlauf, start, jetzt, wie: jetzt === stand.wertung ? vergleich(liste, jetzt) : null };
 }
 
 /**
@@ -94,7 +105,7 @@ export function zuwachsSeit(stand: Quelle, von: string): number {
   const s = staerkeschaetzung(stand);
   if (!s) return 0;
   const erste = punkte(stand).find((p) => p.beendet >= von);
-  return erste ? s.jetzt - Math.max(s.start, erste.held) : 0;
+  return erste ? s.jetzt - Math.max(s.start ?? erste.held, erste.held) : 0;
 }
 
 /** Zeichenfläche der Linie in Einheiten der viewBox und der Rand für den Endpunkt. */

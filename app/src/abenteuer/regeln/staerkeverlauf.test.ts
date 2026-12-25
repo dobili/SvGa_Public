@@ -39,11 +39,29 @@ describe("geschätzte Spielstärke", () => {
     expect(staerkeschaetzung(stand(DREI, 900))?.wie).toBeNull();
   });
 
-  it("schweigt vor drei gezählten Partien und ohne gespeicherte Stärken", () => {
+  it("schweigt vor drei gezählten Partien", () => {
     expect(staerkeschaetzung(stand(DREI.slice(0, 2), 700))).toBeNull();
+  });
+
+  it("nennt ohne gespeicherten Anfang nur die heutige Zahl, keinen Startwert (N67)", () => {
     const alt = stand(DREI, 710);
     const ohne = alt.protokoll.map((p) => ({ ergebnis: p.ergebnis, ort: p.ort, gegner: p.gegner }));
-    expect(staerkeschaetzung({ ...alt, protokoll: ohne })).toBeNull();
+    const nur = { verlauf: [710], start: null, jetzt: 710, wie: null };
+    expect(staerkeschaetzung({ ...alt, protokoll: ohne })).toEqual(nur);
+    // Neues Spiel+: Die Zählung bleibt, das Protokoll beginnt leer und füllt sich dann.
+    expect(staerkeschaetzung({ ...alt, protokoll: [], wertungPartien: 42 })).toEqual(nur);
+    const zweiter = { ...alt.handlung, durchlauf: 2 };
+    expect(staerkeschaetzung({ ...alt, handlung: zweiter })?.start).toBeNull();
+    expect(staerkeschaetzung({ ...stand(DREI, 650), wertungPartien: 45 })).toMatchObject({
+      verlauf: [600, 640, 690, 650],
+      start: null,
+      jetzt: 650,
+    });
+  });
+
+  it("vergleicht nicht, solange die Untergrenze die Anzeige hebt", () => {
+    const partien = [["cedarCreek.dex", 720, 700], DREI[1], DREI[2]] as const;
+    expect(staerkeschaetzung(stand(partien, 430))).toMatchObject({ jetzt: 700, wie: null });
   });
 
   it("fällt nie unter den Startwert, auch nicht in der Mitte", () => {

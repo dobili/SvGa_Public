@@ -46,11 +46,15 @@ export function Staerkekarte({
             <strong>{s.jetzt}</strong> {tSpiel("staerke.schaetzung")}
           </p>
           {wie && <p>{tSpiel("staerke.ichWie", { gegner: wie })}</p>}
-          <svg viewBox={`0 0 ${BREITE} ${HOEHE}`} aria-hidden="true">
-            <polyline points={punkte.map((p) => p.join(",")).join(" ")} />
-            <circle cx={ende[0]} cy={ende[1]} r={4} />
-          </svg>
-          <p>{tSpiel("staerke.verlauf", { start: s.start, jetzt: s.jetzt })}</p>
+          {punkte.length > 1 && (
+            <svg viewBox={`0 0 ${BREITE} ${HOEHE}`} aria-hidden="true">
+              <polyline points={punkte.map((p) => p.join(",")).join(" ")} />
+              <circle cx={ende[0]} cy={ende[1]} r={4} />
+            </svg>
+          )}
+          {s.start !== null && (
+            <p>{tSpiel("staerke.verlauf", { start: s.start, jetzt: s.jetzt })}</p>
+          )}
         </>
       )}
       <p className="hinweis">{tSpiel("staerke.erklaerung")}</p>

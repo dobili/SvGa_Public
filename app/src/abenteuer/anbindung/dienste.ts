@@ -20,7 +20,7 @@ import { neuePartie, type Partie } from "../../spiel/partie";
 import { varianteVon } from "../varianten/alle";
 import { mitVorgabe } from "../regeln/zeitkarten";
 import { variantenengine } from "../../spiel/varianten/variantenengine";
-import { aktuelleWertung, verlaufDerZeitklasse } from "../../spiel/wertung";
+import { aktuelleWertung, kennzahlenquelle, verlaufDerZeitklasse } from "../../spiel/wertung";
 import { useMaiaBereit } from "../../ui/komponenten/einstellungen/maiastand";
 import { neueKennung } from "../../ui/komponenten/spielstart/spielwahl";
 import { auswertungsEngine } from "../../engine/engineDienst";
@@ -181,6 +181,13 @@ export function useAppdienste(): Appdienste {
       // Zeitklasse, damit eine Blitz- oder Klassikpartie der App A nicht springen lässt.
       wertung: () =>
         aktuelleWertung(verlaufDerZeitklasse(speicherzustand().daten.spiel.wertung, "rapid")),
+      zugkennzahlen: (id) => {
+        const { partien } = speicherzustand().daten.spiel;
+        const eintrag = partien.find((e) => e.partie.id === id);
+        // Aus der Liste gefallen: Die Züge sind weg, das Ergebnis zählt trotzdem.
+        if (!eintrag) return null;
+        return eintrag.werte.length === 0 ? undefined : kennzahlenquelle(partien)(id);
+      },
       baueEinstellung: (auftrag) => partieeinstellungAus(auftrag, mitMaia),
       startePartie: async (auftrag) => {
         const id = await legePartieAn(auftrag, mitMaia);

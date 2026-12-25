@@ -57,6 +57,7 @@ export function abenteuerstandAus(roh: unknown): Abenteuerstand | null {
     appWertungZuletzt: typeof roh.appWertungZuletzt === "number" ? roh.appWertungZuletzt : null,
     wertungPartien: zahl(roh.wertungPartien),
     ...aufholAus(roh),
+    ...anfangAus(roh.anfang),
     laufendeWertung: laufendeWertungAus(roh.laufendeWertung),
     held: { name: text(roh.held.name), figur: heldfigurAus(roh.held.figur) },
     handlung,
@@ -159,6 +160,24 @@ function aufholAus(
       (w): w is number => typeof w === "number" && Number.isFinite(w),
     ),
   };
+}
+
+/**
+ * Die Startwertung der ersten zehn Partien (R2c, 25.12.2026). Fehlt sie oder ist sie beschädigt, gilt
+ * die Regel von vorher; Partien ohne brauchbare Zahlen fallen weg.
+ * Beispiel: alter Stand mit vier gezählten Partien → kein Feld, A und E bleiben.
+ */
+function anfangAus(roh: unknown): Pick<Abenteuerstand, "anfang"> {
+  if (!istObjekt(roh) || typeof roh.start !== "number") return {};
+  type Anfang = NonNullable<Abenteuerstand["anfang"]>;
+  const partien = liste<unknown>(roh.partien).filter(
+    (p): p is Anfang["partien"][number] =>
+      istObjekt(p) &&
+      typeof p.partieId === "string" &&
+      [p.gegner, p.ergebnis, p.gewicht].every((w) => typeof w === "number") &&
+      (p.zuege === null || p.zuege === "offen" || istObjekt(p.zuege)),
+  );
+  return { anfang: { start: roh.start, partien, geurteilt: zahl(roh.geurteilt) } };
 }
 
 /** Das späteste `ergebnis.beendet` im Protokoll, oder null. */

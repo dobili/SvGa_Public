@@ -31,6 +31,7 @@ import type { Nadelstufe, Partieergebnis } from "./partie";
 import type { Revanche, Staerkevergleich } from "./revanche";
 export type { Revanche, Staerkevergleich } from "./revanche";
 import type { Partie } from "../../spiel/partie";
+import type { Anfangsrechnung } from "../regeln/anfangsurteil";
 
 /** Version dieses Spielstandformats; wächst unabhängig von SCHEMA_VERSION der App. */
 export const ABENTEUER_VERSION = 1;
@@ -180,9 +181,8 @@ export interface Fragmente {
 }
 
 /**
- * Der vollständige Spielstand. Alles readonly; Änderungen erzeugen einen neuen Stand (wie überall
- * im Speicher der App). Größe: wenige Kilobyte; das Partieprotokoll trägt PGN-Texte und ist der
- * größte Teil (bei 60 Partien etwa 60 KB).
+ * Der vollständige Spielstand, alles readonly. Größe: wenige Kilobyte, dazu PGN im Protokoll (60
+ * Partien etwa 60 KB). Änderungen erzeugen einen neuen Stand (wie überall im Speicher der App).
  */
 export interface Abenteuerstand {
   readonly version: typeof ABENTEUER_VERSION;
@@ -195,19 +195,19 @@ export interface Abenteuerstand {
   readonly eingangswertung: number;
   readonly eingangPartien: number;
   /**
-   * Abenteuerwertung A (Regelwerk R2, Vorschlag V1): startet mit der Wertung der App oder 600,
-   * folgt Änderungen der App-Wertung und wächst mit Story-Partien, die nach R38 zählen.
+   * Abenteuerwertung A (R2): startet mit der App-Wertung oder 600, folgt ihr und den Story-Partien.
    */
   readonly wertung: number;
-  /** Zuletzt gelesene Wertung der App, um ihre Änderung auf A zu übertragen; null ohne Wertung. */
+  /** Zuletzt gelesene App-Wertung, um ihre Änderung auf A zu übertragen; null ohne. */
   readonly appWertungZuletzt: number | null;
   /** Zahl der Story-Partien, die für A gezählt haben (K = 32 in den ersten 10, dann 20). */
   readonly wertungPartien: number;
-  /** Aufholmodus (R2b, regeln/wertung.ts): Datum, Serie, offene Partien, gleitende Abweichung. */
+  /** Aufholmodus (R2b, wertung.ts); `anfang`: Startwertung der ersten zehn Partien (R2c). */
   readonly letzteWertungspartie?: string;
   readonly aufholserie?: number;
   readonly aufholPartien?: number;
   readonly aufholverlauf?: readonly number[];
+  readonly anfang?: Anfangsrechnung;
   /**
    * Zielstärke der laufenden Partie vor dem Zustandsfaktor und ob sie für A zählt (R38, geprüft
    * beim Start); null ohne laufende Partie.

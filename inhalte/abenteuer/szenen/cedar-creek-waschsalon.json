@@ -209,12 +209,11 @@
     {
       "name": "mannMitZeitung",
       "typ": "statist",
-      "feld": [3, 8],
+      "feld": [8, 4],
       "eigenschaften": {
         "tun": "wartet mit der Zeitung auf den Trockner",
         "wann": "arbeit",
-        "sagt": "statist.cedarCreek.waschsalon.mannMitZeitung",
-        "sitzt": "unten"
+        "sagt": "statist.cedarCreek.waschsalon.mannMitZeitung"
       }
     }
   ],

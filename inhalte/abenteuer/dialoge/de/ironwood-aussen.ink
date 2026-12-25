@@ -334,7 +334,7 @@ Revanche? Die Pause kann ich strecken. #sprecher:gus #stimmung:laechelt
     -> edna_laden
 }
 ~ ednaGetroffen = true
-Hinter einem Verkaufsfenster voller Schrauben, Laternen und Fahrradketten steht eine alte Dame mit Lesebrille. #sprecher:erzaehler
+Vor einem Schaufenster voller Schrauben, Laternen und Fahrradketten steht eine alte Dame mit Lesebrille. #sprecher:erzaehler
 Edna. Eisenwaren. #sprecher:edna #stimmung:stolz
 Was du hier kaufst, hält. #sprecher:edna #stimmung:stolz
 {

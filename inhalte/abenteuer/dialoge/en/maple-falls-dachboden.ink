@@ -402,15 +402,17 @@ Where were we? Right, you wanted to show me something. #sprecher:ambrose #stimmu
 // Nach der ersten Aufgabe (runden.json „danach“): gelöst → 2 Punkte und die zweite Aufgabe;
 // sonst erklärt Ambrose das Matt und die Probe ist vorbei.
 === probe_matt_danach ===
+// Ambrose sitzt dem Helden nach jeder Aufgabe und nach der Partie am Brett gegenüber (25.12.2026,
+// vorher stand er hinter ihm). Die Karte baut sich dort neu auf, deshalb steht die Marke jedes Mal.
 ~ probeOffen = false
 {mapleFallsAmbroseMattBestanden:
     ~ selbsteinschaetzung = selbsteinschaetzung + 2
-    The rook to the last rank, and the king cannot get away. His own pawns block his path. #sprecher:ambrose #stimmung:stolz
+    The rook to the last rank, and the king cannot get away. His own pawns block his path. #sprecher:ambrose #stimmung:stolz #stelle:ambrose>9,5>sitzt:links
     That kind of mate is called a back-rank mate. One more puzzle, a harder one. #sprecher:ambrose #stimmung:laechelt
     * [“Show me.”]
         -> probe_grundreihe
 - else:
-    The rook goes all the way to the last rank, and the king is stuck behind his own pawns. That kind of mate is called a back-rank mate. #sprecher:ambrose #stimmung:laechelt
+    The rook goes all the way to the last rank, and the king is stuck behind his own pawns. That kind of mate is called a back-rank mate. #sprecher:ambrose #stimmung:laechelt #stelle:ambrose>9,5>sitzt:links
     Now you know it. That is something already. #sprecher:ambrose #stimmung:laechelt
     -> probe_schluss
 }
@@ -419,9 +421,9 @@ Where were we? Right, you wanted to show me something. #sprecher:ambrose #stimmu
 ~ probeOffen = false
 {mapleFallsAmbroseGrundreiheBestanden:
     ~ selbsteinschaetzung = selbsteinschaetzung + 2
-    First the rook sacrifices itself so the king has to take it. Then the queen comes to the last rank. Clean. #sprecher:ambrose #stimmung:ueberrascht
+    First the rook sacrifices itself so the king has to take it. Then the queen comes to the last rank. Clean. #sprecher:ambrose #stimmung:ueberrascht #stelle:ambrose>9,5>sitzt:links
 - else:
-    The rook takes the rook, the king has to take back, and then the queen comes to the last rank. A back-rank mate again. #sprecher:ambrose #stimmung:laechelt
+    The rook takes the rook, the king has to take back, and then the queen comes to the last rank. A back-rank mate again. #sprecher:ambrose #stimmung:laechelt #stelle:ambrose>9,5>sitzt:links
     That one was hard. Many grown-ups don't see it. #sprecher:ambrose #stimmung:laechelt
 }
 -> probe_schluss
@@ -524,14 +526,14 @@ Well? The pieces are set up, and I have time – too much of it. #sprecher:ambro
 {ausgangMapleFallsErsteLektion:
 // Akt 1 als Aushängeschild (25.12.2026): Der erste Sieg war in zwei kühlen Zeilen vorbei. Jetzt sieht
 // der Spieler den König fallen, Ambrose freut sich, und erst danach kommt sein Lehrsatz.
-- "sieg": On the board of light, his king tilts and slowly lies down on its side. #sprecher:erzaehler
+- "sieg": On the board of light, his king tilts and slowly lies down on its side. #sprecher:erzaehler #geist:ambrose #stelle:ambrose>9,5>sitzt:links
 Beaten. In my first game in an eternity. #sprecher:ambrose #stimmung:ueberrascht #pause
 He laughs. It sounds as if he had forgotten that he could. #sprecher:erzaehler
 You won, child. Enjoy that for a moment. #sprecher:ambrose #stimmung:stolz
 Luck is the beginning of every talent. The rest is work. #sprecher:ambrose #stimmung:laechelt
-- "remis": A draw. Neither you nor I. #sprecher:ambrose #stimmung:laechelt
+- "remis": A draw. Neither you nor I. #sprecher:ambrose #stimmung:laechelt #stelle:ambrose>9,5>sitzt:links
 For a first evening, that's not bad at all. #sprecher:ambrose #stimmung:laechelt
-- else: Lost. Good. #sprecher:ambrose #stimmung:laechelt
+- else: Lost. Good. #sprecher:ambrose #stimmung:laechelt #stelle:ambrose>9,5>sitzt:links
 Now you know what you want to learn. #sprecher:ambrose #stimmung:laechelt
 }
 // Nach Länge der Partie (Spieltest „einstieg“, R2): zuegeMapleFallsErsteLektion setzt die Hülle

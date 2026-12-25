@@ -27,10 +27,16 @@ export interface Dauerbild {
   readonly markierungen: readonly Markierung[];
   /** Dieselben Markierungen je Karte, für die Zeichenerklärung am Brett (Brettzeichen.tsx). */
   readonly karten: readonly Kartenmarken[];
-  /** Das Fazit von Abzählen zur angetippten Figur, sonst null. */
-  readonly zeile: string | null;
+  /** Der Satz jeder aktiven Karte zur gezeigten Stellung (Abzählen: zur angetippten Figur). */
+  readonly zeilen: readonly Kartenzeile[];
   /** Merkt sich das Bild beim Ausspielen, damit es nicht noch einmal rechnet. */
   readonly merke: (sorte: Kartensorte, anzeige: Kartenanzeige) => void;
+}
+
+/** Was eine aktive Karte zu dieser Stellung sagt, etwa „Rot mit „!“: …“ vom Gefahrenradar. */
+export interface Kartenzeile {
+  readonly sorte: Kartensorte;
+  readonly text: string;
 }
 
 /** Die Markierungen einer Karte; bei Karten mit Auswahl mit dem gewählten Werkzeug. */
@@ -82,7 +88,7 @@ export function sichtbareDauerkarten(
  * Eingaben: Partiekarten, Sorten des Decks, FEN, eigene Farbe, Lage der Partie und das zuletzt
  * angetippte Feld (undefined: der Gastgeber meldet keine Tipps).
  * Beispiel: Gefahrenradar vor einem eigenen Zug gespielt, Spieler wieder am Zug → die roten
- * Felder der neuen Stellung; Röntgenblick ausgeblendet → nichts von ihm.
+ * Felder der neuen Stellung und der Satz dazu; Röntgenblick ausgeblendet → nichts von ihm.
  */
 export function useKartendauer(
   karten: Partiekarten | null,
@@ -125,16 +131,15 @@ export function useKartendauer(
     [fen, angetippt],
   );
 
-  if (!bereit) return { markierungen: [], karten: [], zeile: null, merke };
+  if (!bereit) return { markierungen: [], karten: [], zeilen: [], merke };
   const bilder = sichtbar.flatMap((s) => {
     const bild = speicher.get(schluessel(s, fen, angetippt));
     return bild ? [{ sorte: s, bild }] : [];
   });
-  const zaehlen = bilder.find((b) => b.sorte.dauer?.art === "partie");
   return {
     markierungen: bilder.flatMap((b) => b.bild.markierungen),
     karten: bilder.map((b) => ({ sorte: b.sorte, markierungen: b.bild.markierungen })),
-    zeile: zaehlen?.bild.text || null,
+    zeilen: bilder.flatMap((b) => (b.bild.text ? [{ sorte: b.sorte, text: b.bild.text }] : [])),
     merke,
   };
 }

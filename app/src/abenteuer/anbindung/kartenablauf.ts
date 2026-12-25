@@ -21,7 +21,7 @@ import { nurAnwesenheit } from "../regeln/karten";
 import type { Kartensorte } from "../schnittstelle/karten";
 import type { Partiekarten } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
-import { kartenbild, zurueckOhneErlaubnis } from "./kartenwirken";
+import { eigeneZuege, kartenbild, zurueckOhneErlaubnis } from "./kartenwirken";
 import { remisangebot, stellungNochGleich } from "./kartenwirkungen";
 import { spieleZeitkarte, type Spruchzeilen } from "./spruchkarte";
 
@@ -44,6 +44,11 @@ export interface Wirkergebnis {
   readonly ergebnis: readonly string[];
   readonly spruch: Spruchzeilen | null;
   readonly markierungen: readonly Markierung[] | null;
+  /**
+   * Eigene Züge der Partie nach der Wirkung, wenn die Karte sie ändert (Mentor-Zug, Zweite Chance).
+   * So lange, bis der Spieler wieder zieht, gilt der Satz der Karte.
+   */
+  readonly eigeneZuege?: number;
 }
 
 /** Ein Ergebnis ohne Anzeige am Brett. */
@@ -59,8 +64,9 @@ async function mentorzug(k: Wirkkontext, sorte: Kartensorte): Promise<Wirkergebn
   // Inzwischen gezogen: Die Karte bleibt unverbraucht in der Hand.
   if (!stellungNochGleich(k.partie, neueste(k.partie.id))) throw new AuftragAbgebrochen();
   const san = bewertung.besterZug ? uciZuSan(fen, bewertung.besterZug) : null;
-  if (san) k.steuerung.spieleLeser(san);
-  return nurText([]);
+  if (!san) return nurText([]);
+  k.steuerung.spieleLeser(san);
+  return { ...nurText([]), eigeneZuege: eigeneZuege(k.partie) + 1 };
 }
 
 /** Remisangebot: Der Gegner nimmt an oder lehnt ab (kartenwirkungen.ts, remisangebot). */
@@ -101,9 +107,11 @@ export async function wirkeKarte(
   switch (sorte.wirkung.art) {
     case "mentorzug":
       return mentorzug(k, sorte);
-    case "zweiteChance":
-      await aendere((d) => ({ ...d, spiel: mitLaufender(d.spiel, zurueckOhneErlaubnis(partie)) }));
-      return nurText([]);
+    case "zweiteChance": {
+      const zurueck = zurueckOhneErlaubnis(partie);
+      await aendere((d) => ({ ...d, spiel: mitLaufender(d.spiel, zurueck) }));
+      return { ...nurText([]), eigeneZuege: eigeneZuege(zurueck) };
+    }
     case "zeit":
     case "zeitnot": {
       const folge = spieleZeitkarte(partie, sorte, k.gegner, k.spruecheBisher);

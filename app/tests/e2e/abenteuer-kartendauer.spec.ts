@@ -9,7 +9,7 @@
  * Mit KARTENDAUER_FOTOS=ORDNER legt der Test Fotos dorthin (nur lokal, nie ins Repository).
  */
 import { join } from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 import { brettbild, waehleZug } from "./abenteuer-brettzug";
 
@@ -178,6 +178,18 @@ async function ziehe(seite: Page): Promise<void> {
   await expect(status).toHaveText("Du bist am Zug.", { timeout: ENGINE_FRIST });
 }
 
+/**
+ * Der Satz des Gefahrenradars gehört zur gezeigten Stellung: „Rot mit „!““ nur, wenn auf dem Brett
+ * ein „!“ steht, sonst „keine deiner Figuren in Gefahr“ (bis 25.12.2026 blieb der alte stehen).
+ */
+async function pruefeRadarsatz(seite: Page): Promise<void> {
+  const zeile = seite.getByTestId("abenteuer-gefahrenradar-zeile");
+  await expect(zeile).toBeVisible();
+  const gefahr =
+    (await seite.locator('[data-karte="gefahrenradar"].abenteuer-brettzeichen-zeile').count()) > 0;
+  await expect(zeile).toContainText(gefahr ? "Rot mit „!“" : "keine deiner Figuren in Gefahr");
+}
+
 test("Karten wirken über mehrere Züge, mit Einsätzen und Wahl", async ({ page }) => {
   await partieMitDeck(page);
   await expect(page.getByTestId("partiestatus")).toHaveText("Du bist am Zug.", {
@@ -199,9 +211,17 @@ test("Karten wirken über mehrere Züge, mit Einsätzen und Wahl", async ({ page
   // Gefahrenradar: nur die hängenden Figuren, 5 Züge aktiv.
   await knopf(page, "gefahrenradar", "abenteuer-karte-ausspielen");
   await expect(page.getByTestId("abenteuer-karte-rest-gefahrenradar")).toHaveText("5 Züge");
+  await expect(page.getByTestId("abenteuer-gefahrenradar-zeile")).toContainText("Rot mit „!“");
+  // Die Zeichenerklärung steht in der Schriftfarbe der Leiste (Kartenprobe 25.12.2026: dunkel auf
+  // dunkel, nicht zu lesen).
+  const farbe = (ort: Locator) => ort.evaluate((e) => getComputedStyle(e).color);
+  expect(await farbe(page.locator(".abenteuer-brettzeichen .pfeillegende"))).toBe(
+    await farbe(page.getByTestId("abenteuer-brettzeichen")),
+  );
   await foto(page, "2-gefahrenradar");
   await ziehe(page);
   await expect(page.getByTestId("abenteuer-karte-rest-gefahrenradar")).toHaveText("4 Züge");
+  await pruefeRadarsatz(page);
 
   // Waage: einmal ausgespielt, dann „2/3“.
   await knopf(page, "waage", "abenteuer-karte-ausspielen");
@@ -211,7 +231,11 @@ test("Karten wirken über mehrere Züge, mit Einsätzen und Wahl", async ({ page
   // In derselben Stellung zeigte ein zweiter Einsatz dasselbe: aus.
   await expect(page.getByTestId("abenteuer-karte-einsetzen")).toBeDisabled();
   await page.getByTestId("abenteuer-karte-zurueck").click();
+  // Der Satz der Waage gilt nur für diese Stellung und geht mit dem eigenen Zug.
+  await expect(page.getByTestId("abenteuer-karte-meldung")).toBeVisible();
   await ziehe(page);
+  await expect(page.getByTestId("abenteuer-karte-meldung")).toHaveCount(0);
+  await pruefeRadarsatz(page);
   await knopf(page, "waage", "abenteuer-karte-einsetzen");
   await expect(page.getByTestId("abenteuer-karte-rest-waage")).toHaveText("1/3");
 

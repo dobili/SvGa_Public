@@ -15,6 +15,8 @@
 import type { RefObject } from "react";
 import type { Ortdaten } from "../daten/laden";
 import { erfuellt } from "../regeln/bedingung";
+import { ortsvariablen } from "../regeln/ortstreue";
+import { stundeJetzt } from "../regeln/spieluhr";
 import { mitVorstellung, vorgestellt, vorstellungsschluessel } from "../regeln/vorstellungen";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 
@@ -71,7 +73,9 @@ export function dialogBeimBetreten(
  * Beim Betreten einer Karte: merkt sie (in ihrer Fassung) im Spielstand als betreten und öffnet
  * den Dialog beim Betreten, mit der Angabe, ob die Karte vorher schon betreten war. Dann läuft eine
  * reine Vorstellung nicht noch einmal (Wunsch des Autors, 10.12.2026; useDialogende.ts fragt
- * dialog/vorstellung.ts).
+ * dialog/vorstellung.ts). Der Dialog bekommt die Ortsvariablen wie ein angesprochener Auslöser
+ * (Tageszeit nach der Uhr), sonst gälten die des letzten Gesprächs (Nachtrag 25.12.2026: Das Schild am
+ * Werkstor zeigte abends den Tag).
  * Eingaben: die geladene Welt, Ref auf den Stand und Schreiben (Oberweltkern), Öffnen des Dialogs.
  */
 export function betrittKarte(
@@ -89,5 +93,11 @@ export function betrittKarte(
   // Neu geladen mitten in einem Gespräch: Das öffnet sich wieder (nachergebnis.ts), nicht beide.
   if (stand?.rueckmeldungOffen) return;
   const dialog = dialogBeimBetreten(w.ort, w.kennung, stand?.dialogvariablen ?? {});
-  if (dialog) oeffne(dialog, false, schonBetreten);
+  if (!dialog) return;
+  const jetzt = k.standRef.current;
+  if (jetzt) {
+    const lage = ortsvariablen(undefined, stundeJetzt(jetzt));
+    k.schreibe({ ...jetzt, dialogvariablen: { ...jetzt.dialogvariablen, ...lage } });
+  }
+  oeffne(dialog, false, schonBetreten);
 }

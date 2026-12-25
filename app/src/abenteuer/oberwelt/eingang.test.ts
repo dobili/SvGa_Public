@@ -7,7 +7,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Ortdaten } from "../daten/laden";
 import { STARTPOSITION } from "../regeln/spielstand";
-import { ankunftNachher, dialogBeimBetreten, eingangsdialog } from "./eingang";
+import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { ankunftNachher, betrittKarte, dialogBeimBetreten, eingangsdialog } from "./eingang";
 
 const INHALTE = new URL("../../../../inhalte/abenteuer/", import.meta.url);
 const orte = (
@@ -87,5 +88,24 @@ describe("Ankunft zu Fuß nach dem Wechsel (nachher)", () => {
     expect(
       dialogBeimBetreten(mapleFalls, "mapleFalls.aussen", { einleitungGesehen: true }),
     ).toBeNull();
+  });
+});
+
+describe("betrittKarte", () => {
+  it("gibt dem Eingangsdialog die Tageszeit der Uhr, nicht die des letzten Gesprächs", () => {
+    // Werkstor in Ironwood um 22 Uhr (25.12.2026): Das Schild zeigte sonst den Tag.
+    const ironwood = orte.find((o) => o.kennung === "ironwood") as Ortdaten;
+    const alt = { joeAngerufen: true, tageszeit: "tag", amplatz: false };
+    const stand = { dialogvariablen: alt, spieluhr: 22 * 60 } as unknown as Abenteuerstand;
+    const standRef = { current: stand };
+    const schreibe = (neu: Abenteuerstand) => {
+      standRef.current = neu;
+    };
+    const geoeffnet: string[] = [];
+    const welt = { ort: ironwood, kennung: "ironwood.aussen", zustand: null };
+    betrittKarte(welt, { standRef, schreibe }, (verweis) => geoeffnet.push(verweis));
+    expect(geoeffnet).toEqual(["ironwood-aussen.kauf"]);
+    const { tageszeit, amplatz } = standRef.current.dialogvariablen;
+    expect({ tageszeit, amplatz }).toEqual({ tageszeit: "nacht", amplatz: true });
   });
 });

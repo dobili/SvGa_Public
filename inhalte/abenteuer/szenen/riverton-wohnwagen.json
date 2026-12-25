@@ -27,13 +27,13 @@
     {
       "moebel": "rv30PokalDoseRot",
       "auf": "bord",
-      "versatz": [-14, -3],
+      "versatz": [-13, -3],
       "wenn": "nicht dosenEingepackt"
     },
     {
       "moebel": "rv30PokalDoseBlau",
       "auf": "bord",
-      "versatz": [1, -3],
+      "versatz": [2, -3],
       "wenn": "nicht dosenEingepackt"
     },
     {

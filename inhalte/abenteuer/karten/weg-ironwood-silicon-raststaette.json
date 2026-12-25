@@ -20282,8 +20282,8 @@
      "id": 295,
      "name": "schnellstrasseBusse",
      "type": "verkehr",
-     "x": -64,
-     "y": 64,
+     "x": 2624,
+     "y": 32,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -20292,7 +20292,7 @@
       {
        "name": "route",
        "type": "string",
-       "value": "-4,4;164,4"
+       "value": "164,2;-4,2"
       },
       {
        "name": "art",
@@ -20313,11 +20313,6 @@
        "name": "takt",
        "type": "string",
        "value": "40,90"
-      },
-      {
-       "name": "gegen",
-       "type": "string",
-       "value": "2"
       }
      ]
     },

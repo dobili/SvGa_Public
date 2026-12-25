@@ -30,6 +30,7 @@ VAR varianteKoenigsrennenGelernt = false
 VAR dotKoenigsrennenErzaehlt = false
 VAR dinerRechnungGegeben = false
 VAR ausgangWegDesertSummitKoenigsrennen = ""
+VAR endeWegDesertSummitKoenigsrennen = ""
 VAR neonGefunden = false
 VAR neonRepariert = false
 // Zähl-Merker der Sammelstücke (Chaos-Prüfung, 14.11.2026): gesetzt erst zusammen mit dem
@@ -101,7 +102,7 @@ See? Run, don't capture. The window seat's free right now. Shall we race? #sprec
     Both kings at the top at the same time. Then everybody pays for their own coffee. #sprecher:earl #stimmung:laechelt
     -> earl_nochmal
 - else:
-    My king was faster. You captured too much along the way. #sprecher:earl #stimmung:lacht
+    {endeWegDesertSummitKoenigsrennen != "aufgabe":My king was faster. You captured too much along the way.|Pulled over? You don't give up on the road.} #sprecher:earl #stimmung:lacht
     -> earl_nochmal
 }
 -> END

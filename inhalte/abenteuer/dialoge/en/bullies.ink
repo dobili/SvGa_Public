@@ -93,6 +93,7 @@ VAR bullyJojoAngesprochen = 0
 VAR spieltBullyJojo = false
 VAR bullyJojoSiegBesprochen = false
 VAR ausgangBullyJojo = ""
+VAR endeBullyJojo = ""
 VAR bullyMikaGetroffen = false
 VAR bullyMikaBesiegt = false
 VAR bullyMikaNiederlagen = 0
@@ -720,8 +721,8 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
 {
 - ausgangBullyJojo == "sieg": -> jojo_nach_sieg_held
 - ausgangBullyJojo == "niederlage":
-    Jojo laughs out loud and taps her watch. #sprecher:erzaehler
-    Time's up! #sprecher:jojo #stimmung:spoettisch
+    Jojo laughs out loud{endeBullyJojo == "zeit": and taps her watch}. #sprecher:erzaehler
+    {endeBullyJojo == "zeit":Time's up!|Bye-bye!} #sprecher:jojo #stimmung:spoettisch
     You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 - ausgangBullyJojo == "remis":
     A draw. Yawn. #sprecher:jojo #stimmung:gelangweilt

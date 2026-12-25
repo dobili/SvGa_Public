@@ -32,6 +32,7 @@ VAR rayCastilloGetroffen = false
 VAR varianteAtomschachGelernt = false
 VAR geysirSinterGegeben = false
 VAR ausgangWegSummitCrossroadsAtomschach = ""
+VAR endeWegSummitCrossroadsAtomschach = ""
 VAR varianteEntenschachGelernt = false
 VAR ausgangWegSummitCrossroadsEntenschach = ""
 VAR holzenteGeschenkt = false
@@ -112,7 +113,7 @@ That's what it looks like. I brought the board from the station. One game before
     A draw. Old Patience too: today she's erupting halfway, twice. #sprecher:bell #stimmung:laechelt
     -> bell_nochmal
 - else:
-    Your king stood next to the wrong square. One capture, and everything flies. #sprecher:bell #stimmung:lacht
+    {endeWegSummitCrossroadsAtomschach == "variante":Your king stood next to the wrong square. One capture, and everything flies.|My game this time, and no king went flying.} #sprecher:bell #stimmung:lacht
     -> bell_nochmal
 }
 -> END

@@ -154,7 +154,7 @@ Die Kapitäne haben das hier gespielt, wenn sie auf besseres Wetter gewartet hab
     Keiner im Hafen. Dann wartet ihr beide auf besseres Wetter. #sprecher:abe #stimmung:laechelt
     -> abe_angebot
 - else:
-    Mein König war zuerst in der Mitte. Deiner hat zu lange am Ufer gewartet. #sprecher:abe #stimmung:laechelt
+    {endeWegGhostCapitalKoenigDerHuegel == "variante":Mein König war zuerst in der Mitte. Deiner hat zu lange am Ufer gewartet.|Deiner hat den Hafen nicht gesehen. Das kommt vor, bei dem Wetter.} #sprecher:abe #stimmung:laechelt
     -> abe_angebot
 }
 -> END

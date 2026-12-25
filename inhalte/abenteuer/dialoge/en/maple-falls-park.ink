@@ -40,6 +40,7 @@ VAR joSiegeBesprochen = 0
 // Königsrennen mit Jo (Varianten in Akt 1, 12.12.2026); die Hülle setzt den Ausgang.
 VAR varianteKoenigsrennenGelernt = false
 VAR ausgangMapleFallsKoenigsrennen = ""
+VAR endeMapleFallsKoenigsrennen = ""
 VAR aufbruchGesehen = false
 VAR ankunftCedarCreekGesehen = false
 // Wer mit {held} geht (regeln/gefolge.ts): Juno ab dem Ortsschild bis nach Riverton.
@@ -307,7 +308,7 @@ Jo sets up the pieces in two rows, black on the left, white on the right. #sprec
 - "abgebrochen":
     The race isn't going anywhere. #sprecher:skaterJo #stimmung:laechelt
 - else:
-    My king got to the top first. You took too much along the way. #sprecher:skaterJo #stimmung:lacht
+    {endeMapleFallsKoenigsrennen != "aufgabe":My king got to the top first. You took too much along the way.|Giving up? Your king was still on its way.} #sprecher:skaterJo #stimmung:lacht
 }
 Another race? #sprecher:skaterJo #stimmung:laechelt
 + [“One more.”]

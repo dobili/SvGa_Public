@@ -661,7 +661,7 @@ Deine Hände zittern nicht mehr. #sprecher:erzaehler #pause:2
 // und verlor die Siegerehrung (24.12.2026, wie abschiedGesehen beim Abschied).
 {
 - ausgangCapitalArenaFinale == "sieg":
-    {endeCapitalArenaFinale == "matt":Matt. {rivale} sieht lange auf {rv_sein}en König, der kein Feld mehr hat. Die Halle ist still.|{rivale} legt {rv_sein}en König mit einem Finger um. Die Halle ist still.} #sprecher:erzaehler
+    {endeCapitalArenaFinale == "matt":Matt. {rivale} sieht lange auf {rv_sein}en König, der kein Feld mehr hat. Die Halle ist still.|{endeCapitalArenaFinale == "zeit":Die Uhr von {rivale} steht auf null.|{rivale} legt {rv_sein}en König mit einem Finger um.} Die Halle ist still.} #sprecher:erzaehler
     Sie weiß noch nicht, was sie gesehen hat. #sprecher:erzaehler
     Dann fängt {rv_er} an zu lachen, das helle Lachen von der Bergstation. {rv_Er} nimmt deine Hand mit beiden Händen. #sprecher:erzaehler
     Hast du es gesehen? Bis zum Ende? #sprecher:victor #stimmung:lacht
@@ -670,7 +670,7 @@ Deine Hände zittern nicht mehr. #sprecher:erzaehler #pause:2
     {rv_Er} nimmt deine Hand mit beiden Händen. #sprecher:erzaehler
     Hast du gesehen, wie wir gespielt haben? #sprecher:victor #stimmung:lacht
 - else:
-    {endeCapitalArenaFinale == "matt":Matt. Dein König hat kein Feld mehr.|Du legst deinen König um.} {rivale} sieht auf das Brett und fängt an zu lachen. #sprecher:erzaehler
+    {endeCapitalArenaFinale == "matt":Matt. Dein König hat kein Feld mehr.|{endeCapitalArenaFinale == "zeit":Deine Uhr steht auf null.|Du legst deinen König um.}} {rivale} sieht auf das Brett und fängt an zu lachen. #sprecher:erzaehler
     {rv_Er} nimmt deine Hand mit beiden Händen. #sprecher:erzaehler
     Du hast mich gezwungen, gut zu spielen, {held}. Danke. #sprecher:victor #stimmung:lacht
 }

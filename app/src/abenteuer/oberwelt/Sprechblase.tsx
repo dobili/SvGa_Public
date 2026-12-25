@@ -69,7 +69,7 @@ export function Sprechblase(props: {
         {zeigt && (
           <button
             type="button"
-            className="knopf"
+            className="knopf-haupt"
             onClick={() => props.beiZeigen(zeigt)}
             data-testid="abenteuer-vorfuehrung-zeigen"
           >

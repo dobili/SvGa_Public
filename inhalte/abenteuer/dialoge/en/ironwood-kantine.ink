@@ -45,6 +45,7 @@ VAR reihePriyaFehlerfrei = false
 // Räuberschach mit Priya (Varianten in Akt 2, 12.12.2026); die Hülle setzt den Ausgang.
 VAR varianteRaeuberschachGelernt = false
 VAR ausgangIronwoodRaeuberschach = ""
+VAR endeIronwoodRaeuberschach = ""
 VAR turnierErklaert = false
 VAR ausgangIronwoodMama = ""
 VAR ausgangIronwoodClubkampf = ""
@@ -718,7 +719,7 @@ Priya closes her notebook and pushes her pieces forward as if she can't get rid 
 - "abgebrochen":
     We'll keep playing when you have time. #sprecher:priya #stimmung:laechelt
 - else:
-    Mine are all gone! You paid too much attention, and in Losing Chess that's a mistake. #sprecher:priya #stimmung:lacht
+    {endeIronwoodRaeuberschach != "aufgabe":Mine are all gone! You paid too much attention, and in Losing Chess that's a mistake.|You're giving up? In Losing Chess you give away pieces, not the game.} #sprecher:priya #stimmung:lacht
 }
 Another one? #sprecher:priya #stimmung:laechelt
 + [“Another one.”]

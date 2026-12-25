@@ -288,8 +288,11 @@ White already has the queen out, and the chat is voting on my move. #sprecher:ki
 
 === stream_ende ===
 ~ streamBelohnt = true
-{ausgangWegIronwoodSiliconStream == "sieg":
+{
+- ausgangWegIronwoodSiliconStream == "sieg":
     The chat tricked me. And you saw it! #sprecher:kiki #stimmung:lacht
+- ausgangWegIronwoodSiliconStream == "remis":
+    A draw! Now the chat is arguing about who was better. #sprecher:kiki #stimmung:lacht
 - else:
     Well played! The chat was on my side today. #sprecher:kiki #stimmung:froh
 }

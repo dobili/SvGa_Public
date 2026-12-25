@@ -46,6 +46,7 @@ VAR dotGetroffen = false
 VAR varianteKoenigsrennenGelernt = false
 VAR dotKoenigsrennenErzaehlt = false
 VAR ausgangDesertSpringsKoenigsrennen = ""
+VAR endeDesertSpringsKoenigsrennen = ""
 VAR dotOkoroErzaehlt = false
 // Kapitel 45: Stellungsduell ab Hales Läuferzug (Begegnung desertSprings.erinnerung1858, Gegner
 // desertSprings.hale1858); den Ausgang setzt die Hülle (R42).
@@ -596,7 +597,7 @@ Bei Earl zahlt der Verlierer den Kaffee. Bei mir nur die Ehre. #sprecher:dot #st
 - "remis":
     Beide zugleich oben. Das schreibe ich Earl auf eine Postkarte. #sprecher:dot #stimmung:lacht
 - else:
-    Mein König war schneller. Im Rennen zählt jeder Schritt, Liebes. #sprecher:dot #stimmung:laechelt
+    {endeDesertSpringsKoenigsrennen != "aufgabe":Mein König war schneller. Im Rennen zählt jeder Schritt, Liebes.|Mitten im Rennen stehen geblieben, Liebes? Das macht Earl auch manchmal.} #sprecher:dot #stimmung:laechelt
 }
 -> dot_koenigsrennen_angebot
 

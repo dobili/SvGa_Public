@@ -15,6 +15,7 @@ VAR juniperGetroffen = false
 VAR varianteDreischachGelernt = false
 VAR echoKarabinerGegeben = false
 VAR ausgangWegPinewoodGhostDreischach = ""
+VAR endeWegPinewoodGhostDreischach = ""
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -68,7 +69,7 @@ A game? The board's down on the ledge, and the echo is free. #sprecher:juniper #
     No third echo, for either of us. The canyon is disappointed. #sprecher:juniper #stimmung:laechelt
     -> juniper_angebot
 - else:
-    My third echo. Your king was too exposed; every check echoes twice there. #sprecher:juniper #stimmung:lacht
+    {endeWegPinewoodGhostDreischach == "variante":My third echo. Your king was too exposed; every check echoes twice there.|Quiet already? It never even got to a third echo.} #sprecher:juniper #stimmung:lacht
     -> juniper_angebot
 }
 -> END

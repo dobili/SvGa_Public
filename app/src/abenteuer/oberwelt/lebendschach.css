@@ -36,7 +36,20 @@
 }
 
 @media (orientation: landscape) and (max-height: 600px) {
+  /* Rechts neben der Knopfreihe wie die Steuerhinweise; in der Mitte lag sie halb unter ihr. */
   .abenteuer-lebendschach {
     top: calc(var(--sicher-oben) + var(--raster));
+    left: max(calc(var(--kopfreihe-ende) + var(--raster)), calc(50% - 14rem));
+    right: calc(env(safe-area-inset-right) + var(--raster) * 2);
+    max-width: 28rem;
+    width: auto;
+    transform: none;
+  }
+
+  .abenteuer-welt[data-held="oben"] .abenteuer-lebendschach {
+    top: auto;
+    bottom: calc(var(--daumen-unten) + var(--leistenknopf) + var(--raster));
+    left: calc(var(--daumen-rand) + var(--kreuz-hoehe) + var(--raster));
+    right: calc(var(--daumen-rand) + var(--kreuz-hoehe) + var(--raster));
   }
 }

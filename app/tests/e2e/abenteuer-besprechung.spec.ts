@@ -128,6 +128,21 @@ async function imBild(seite: Page, testid: string): Promise<boolean> {
   );
 }
 
+/** Was oben oder unten aus der Blase ragt oder als Knopf auf ihr liegt. */
+function ausDerBlase(seite: Page): Promise<string[]> {
+  return seite.getByTestId("abenteuer-besprechung-blase").evaluate((blase) => {
+    const b = blase.getBoundingClientRect();
+    const teile = [...blase.querySelectorAll("p, .abenteuer-dialog-portraet")].filter((e) => {
+      const r = e.getBoundingClientRect();
+      return r.top < b.top - 1 || r.bottom > b.bottom + 1;
+    });
+    const knoepfe = [...(blase.parentElement?.querySelectorAll("button") ?? [])].filter(
+      (k) => k.getBoundingClientRect().top < b.bottom - 1,
+    );
+    return [...teile, ...knoepfe].map((e) => e.textContent || e.className);
+  });
+}
+
 async function besprechungAblaufen(seite: Page): Promise<void> {
   await oeffneTagebuch(seite, STAND);
   await seite.getByTestId("abenteuer-partie-besprechen").first().click();
@@ -160,6 +175,8 @@ async function besprechungAblaufen(seite: Page): Promise<void> {
   await expect(blase).not.toBeEmpty();
   expect(await imBild(seite, "abenteuer-besprechung-blase")).toBe(true);
   expect(await imBild(seite, "abenteuer-besprechung-naechste")).toBe(true);
+  // Text und Porträt bleiben in der Blase, der Knopf steht darunter (Prüfer, 25.12.2026).
+  expect(await ausDerBlase(seite)).toEqual([]);
   // Blase über dem Brett (hoch) oder rechts daneben (quer), nie darauf.
   const b = await blase.boundingBox();
   const brett = await seite.locator(".abenteuer-huelle .brett").first().boundingBox();
@@ -208,6 +225,32 @@ test.describe("quer", () => {
   test("Besprechung aus dem Tagebuch, quer", async ({ page }) => {
     test.slow();
     await besprechungAblaufen(page);
+  });
+});
+
+test.describe("quer auf einem kleinen Handy", () => {
+  test.use({ viewport: { width: 667, height: 375 }, isMobile: true, hasTouch: true });
+  test("Besprechung: alle vier Blätterknöpfe ganz im Bild (Querprobe, 25.12.2026)", async ({
+    page,
+  }) => {
+    test.slow();
+    await oeffneTagebuch(page, STAND);
+    await page.getByTestId("abenteuer-partie-besprechen").first().click();
+    const reihe = page.getByTestId("abenteuer-besprechung-bedienung");
+    await expect(reihe).toBeVisible({ timeout: 20000 });
+    for (const knopf of await reihe.getByRole("button").all())
+      await expect(knopf).toBeInViewport({ ratio: 1 });
+    // Kein Knopf ragt aus der Spalte neben dem Brett, die ihn sonst abschneidet.
+    expect(
+      await reihe.evaluate((e) => {
+        const spalte = e.closest(".abenteuer-partie-seite, .abenteuer-huelle-seite") ?? e;
+        const s = spalte.getBoundingClientRect();
+        return [...e.querySelectorAll("button")].every((k) => {
+          const r = k.getBoundingClientRect();
+          return r.left >= s.left - 1 && r.right <= s.right + 1;
+        });
+      }),
+    ).toBe(true);
   });
 });
 

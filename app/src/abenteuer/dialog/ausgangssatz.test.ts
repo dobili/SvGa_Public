@@ -1,0 +1,186 @@
+/**
+ * Sätze nach verlorenen und gewonnenen Partien an den echten Dialogen (Prüfrunde 25.12.2026): Was die
+ * Figur behauptet, stand auch auf dem Brett. Warum: Nach dem Aufgeben sagte Jo „Mein König war zuerst
+ * oben“, Priya „Meine sind alle weg!“, und Jojo rief nach einem Matt „Zeit ist um!“.
+ * Die Hülle setzt `ausgang…` und `ende…` (regeln/dialogvariablen.ts).
+ */
+import { readFileSync } from "node:fs";
+import { Compiler } from "inkjs/compiler/Compiler";
+import { CompilerOptions } from "inkjs/compiler/CompilerOptions";
+import { describe, expect, it } from "vitest";
+import { Geschichte, type Wirkungen } from "./geschichte";
+
+/** `wahr`: Endeart, bei der die Behauptung stimmt; `anders`: eine, bei der sie falsch wäre. */
+type Fall = readonly [
+  datei: string,
+  knoten: string,
+  begegnung: string,
+  ausgang: string,
+  wahr: string,
+  anders: string,
+  de: RegExp,
+  en: RegExp,
+];
+const FAELLE: readonly Fall[] = [
+  [
+    "maple-falls-park",
+    "jo_koenigsrennen_danach",
+    "MapleFallsKoenigsrennen",
+    "niederlage",
+    "variante",
+    "aufgabe",
+    /zuerst oben/,
+    /got to the top first/,
+  ],
+  [
+    "weg-desert-summit",
+    "earl_koenigsrennen_danach",
+    "WegDesertSummitKoenigsrennen",
+    "niederlage",
+    "variante",
+    "aufgabe",
+    /war schneller/,
+    /was faster/,
+  ],
+  [
+    "desert-springs-garage",
+    "dot_koenigsrennen_danach",
+    "DesertSpringsKoenigsrennen",
+    "niederlage",
+    "variante",
+    "aufgabe",
+    /war schneller/,
+    /was faster/,
+  ],
+  [
+    "ironwood-kantine",
+    "priya_raeuberschach_danach",
+    "IronwoodRaeuberschach",
+    "niederlage",
+    "variante",
+    "aufgabe",
+    /alle weg/,
+    /all gone/,
+  ],
+  [
+    "pinewood-camp-aussen",
+    "ezra_raeuberschach_danach",
+    "PinewoodCampRaeuberschach",
+    "niederlage",
+    "variante",
+    "aufgabe",
+    /zu gut aufgepasst/,
+    /too much attention/,
+  ],
+  [
+    "silicon-bay-akademie",
+    "theo_atomschach_danach",
+    "SiliconBayAtomschach",
+    "niederlage",
+    "variante",
+    "matt",
+    /alles fliegt/,
+    /everything flies/,
+  ],
+  [
+    "weg-summit-crossroads",
+    "bell_atomschach_danach",
+    "WegSummitCrossroadsAtomschach",
+    "niederlage",
+    "variante",
+    "aufgabe",
+    /alles fliegt/,
+    /everything flies/,
+  ],
+  [
+    "weg-ghost-capital",
+    "abe_koenigderhuegel_danach",
+    "WegGhostCapitalKoenigDerHuegel",
+    "niederlage",
+    "variante",
+    "matt",
+    /zuerst in der Mitte/,
+    /center first/,
+  ],
+  [
+    "weg-pinewood-ghost",
+    "juniper_dreischach_danach",
+    "WegPinewoodGhostDreischach",
+    "niederlage",
+    "variante",
+    "matt",
+    /drittes Echo\. Dein/,
+    /third echo\. Your/,
+  ],
+  [
+    "weg-crossroads-pinewood-blindabend",
+    "wendell_danach",
+    "WegCrossroadsPinewoodBlindWendell",
+    "sieg",
+    "matt",
+    "zeit",
+    /^Matt\./,
+    /^Mate\./,
+  ],
+  [
+    "weg-riverton-ironwood",
+    "waerterhaus_ende",
+    "WegRivertonIronwoodEli",
+    "niederlage",
+    "matt",
+    "zeit",
+    /Dein König liegt/,
+    /Your king is down/,
+  ],
+  [
+    "capital-arena-halle",
+    "nach_dem_finale",
+    "CapitalArenaFinale",
+    "niederlage",
+    "aufgabe",
+    "zeit",
+    /legst deinen König um/,
+    /tip over your king/,
+  ],
+  [
+    "bullies",
+    "jojo_nachher",
+    "BullyJojo",
+    "niederlage",
+    "zeit",
+    "matt",
+    /Zeit ist um/,
+    /Time's up/,
+  ],
+];
+
+/** Alle Zeilen bis zur ersten Wahl. */
+function sprich(sprache: string, f: Fall, ende: string): string {
+  const [datei, knoten, name, ausgang] = f;
+  const pfad = `../../../../inhalte/abenteuer/dialoge/${sprache}/${datei}.ink`;
+  const roh = readFileSync(new URL(pfad, import.meta.url), "utf8");
+  const quelle = new Compiler(roh, new CompilerOptions(null, [], true)).Compile().ToJson() ?? "";
+  const wirkungen = new Proxy<Wirkungen>({} as Wirkungen, { get: () => () => undefined });
+  const variablen = { [`ausgang${name}`]: ausgang, [`ende${name}`]: ende, [`siege${name}`]: 1 };
+  const geschichte = new Geschichte(quelle, wirkungen, variablen, "Kim");
+  geschichte.starte(knoten);
+  const zeilen: string[] = [];
+  for (let s = geschichte.weiter(); s.art === "zeile"; s = geschichte.weiter())
+    zeilen.push(s.zeile.text);
+  return zeilen.join(" ");
+}
+
+describe.each(FAELLE)("%s.%s", (...f) => {
+  const [, , , , wahr, anders, de, en] = f;
+  it("behauptet nur, was auf dem Brett geschah (de und en)", () => {
+    for (const [sprache, satz] of [
+      ["de", de],
+      ["en", en],
+    ] as const) {
+      expect(sprich(sprache, f, wahr)).toMatch(satz);
+      const sonst = sprich(sprache, f, anders);
+      expect(sonst).not.toMatch(satz);
+      expect(sonst.length).toBeGreaterThan(10);
+    }
+  });
+});

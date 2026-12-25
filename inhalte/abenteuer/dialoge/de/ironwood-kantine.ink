@@ -46,6 +46,7 @@ VAR reihePriyaFehlerfrei = false
 // Räuberschach mit Priya (Varianten in Akt 2, 12.12.2026); die Hülle setzt den Ausgang.
 VAR varianteRaeuberschachGelernt = false
 VAR ausgangIronwoodRaeuberschach = ""
+VAR endeIronwoodRaeuberschach = ""
 VAR turnierErklaert = false
 VAR ausgangIronwoodMama = ""
 VAR ausgangIronwoodClubkampf = ""
@@ -725,7 +726,7 @@ Priya klappt ihr Notizbuch zu und schiebt ihre Figuren nach vorn, als könnte si
 - "abgebrochen":
     Wir spielen weiter, wenn du Zeit hast. #sprecher:priya #stimmung:laechelt
 - else:
-    Meine sind alle weg! Du hast zu gut aufgepasst, im Räuberschach ist das ein Fehler. #sprecher:priya #stimmung:lacht
+    {endeIronwoodRaeuberschach != "aufgabe":Meine sind alle weg! Du hast zu gut aufgepasst, im Räuberschach ist das ein Fehler.|Du gibst auf? Im Räuberschach verschenkt man Figuren, nicht die Partie.} #sprecher:priya #stimmung:lacht
 }
 Noch eine? #sprecher:priya #stimmung:laechelt
 + [„Noch eine.“]

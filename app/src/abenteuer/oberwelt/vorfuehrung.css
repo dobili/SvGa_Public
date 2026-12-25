@@ -56,6 +56,21 @@
 }
 
 @media (orientation: landscape) and (max-height: 600px) {
+  /* Quer zählt jede Zeile für das Brett: Das Fenster liegt über der Knopfreihe wie das Tagebuch
+     (vorher blieb das Brett bei 229 von 375 Pixeln Höhe; Querprobe, 25.12.2026). */
+  .bildschirm-abenteuer .abenteuer-welt .abenteuer-ergebnis.abenteuer-vorfuehrung {
+    top: calc(var(--sicher-oben) + var(--raster));
+    z-index: 5;
+    max-height: calc(var(--welt-hoehe) - var(--raster) * 2);
+    --vf-fenster: calc(var(--welt-hoehe) - var(--raster) * 8);
+  }
+
+  /* Die Knopfreihe darunter schaute sonst am schmaleren Gedächtnisfenster halb hervor. */
+  .bildschirm-abenteuer:has(.abenteuer-vorfuehrung)
+    :is(.abenteuer-menueknopf, .abenteuer-tagebuchknopf, .abenteuer-leiste, .abenteuer-muenzen) {
+    visibility: hidden;
+  }
+
   /* Quer breiter als die übrigen Fenster (bedienung.css: 36rem), damit rechts neben dem Brett
      Titel, Text und beide Knopfzeilen ohne Rollen Platz haben. Zwei Bereiche statt einzelner
      Zeilen: Mit einer Zeile je Kind schnitt das Raster den Text auf seine Mindesthöhe zu. */

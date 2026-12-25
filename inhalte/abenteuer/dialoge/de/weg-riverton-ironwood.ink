@@ -67,10 +67,12 @@ VAR epilogGesehen = false
 VAR bitteKlopfenBegonnen = false
 VAR bitteKlopfenFertig = false
 VAR ausgangWegRivertonIronwoodFensterpartie = ""
+VAR endeWegRivertonIronwoodFensterpartie = ""
 VAR ausgangWegRivertonIronwoodEli = ""
 VAR tiefpunktGesehen = false
 VAR ambroseSprichtWieder = false
 VAR versoehnungGesehen = false
+VAR endeWegRivertonIronwoodEli = ""
 
 // ---------------------------------------------------------------- Mr. Dale
 
@@ -324,7 +326,7 @@ Er tippt mit der Kreide ans Glas: „Kahn?“ #sprecher:erzaehler
 - ausgangWegRivertonIronwoodFensterpartie == "remis":
     Nach zwölf Zügen steht keiner besser. Eli schreibt: „Remis. Wie immer.“ #sprecher:erzaehler
 - else:
-    Nach zwölf Zügen steht Schwarz besser. Eli schreibt: „Opa sagt, die Stellung hält.“ Darunter malt er einen Haken. #sprecher:erzaehler
+    {endeWegRivertonIronwoodFensterpartie != "aufgabe":Nach zwölf Zügen steht Schwarz besser. Eli schreibt: „Opa sagt, die Stellung hält.“|Du gibst auf. Eli schreibt: „Opa hätte weitergespielt.“} Darunter malt er einen Haken. #sprecher:erzaehler
 }
 -> waerterhaus_tuer
 
@@ -351,7 +353,7 @@ Kein Glas mehr dazwischen. Er sieht dich nicht an, nur das Brett. #sprecher:erza
 - ausgangWegRivertonIronwoodEli == "remis":
     Remis. Eli zählt die Figuren nach, als könnte eine fehlen. Dann sieht er dich zum ersten Mal an. #sprecher:erzaehler
 - else:
-    Dein König liegt. Eli starrt darauf, als hätte er etwas kaputtgemacht. Dann sieht er dich zum ersten Mal an. #sprecher:erzaehler
+    {endeWegRivertonIronwoodEli == "matt" or endeWegRivertonIronwoodEli == "aufgabe":Dein König liegt. Eli starrt darauf, als hätte er etwas kaputtgemacht.|Deine Zeit ist um. Eli starrt auf die Uhr, als hätte er etwas kaputtgemacht.} Dann sieht er dich zum ersten Mal an. #sprecher:erzaehler
 }
 „Noch eine“, sagt er. Laut. Es ist das erste Wort, das du von ihm hörst. #sprecher:erzaehler
 Er gibt dir ein Stück Kreide vom Fensterbrett, abgegriffen und kurz. An die Scheibe schreibt er: „Für die Schiffer. Falls einer kommt und ich nicht da bin.“ #sprecher:erzaehler

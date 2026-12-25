@@ -5,6 +5,9 @@
 // >>> Runde 6 (mittel-4)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
+// Winter im Süden (S3, 25.12.2026): vom Kauf des Werks bis zur Nadel in Desert Springs, hier nur gelesen.
+VAR kaufGesehen = false
+VAR nadelDesertSprings = 0
 VAR waltGetroffen = false
 VAR cloverGetroffen = false
 VAR omaGetroffen = false
@@ -18,7 +21,7 @@ VAR amplatz = true
 
 === walt ===
 {waltGetroffen:
-    The harvest festival is in two weeks. Every pumpkin has to be round by then. #sprecher:walt #stimmung:nachdenklich
+    {kaufGesehen and nadelDesertSprings < 1:The harvest festival's over. The field gets a rest now, and so do I, a little.|The harvest festival is in two weeks. Every pumpkin has to be round by then.} #sprecher:walt #stimmung:nachdenklich
     -> END
 }
 ~ waltGetroffen = true
@@ -34,18 +37,18 @@ Whoever gets it open is welcome here. #sprecher:walt #stimmung:laechelt
 }
 {cloverGetroffen: -> clover_irrgarten}
 ~ cloverGetroffen = true
-I'm Clover. I cut the maze in the corn myself, same as every year. #sprecher:clover #stimmung:laechelt
+{kaufGesehen and nadelDesertSprings < 1:I'm Clover. I cut the maze in the corn myself. It's harvested now, but you can still see the paths in the stubble.|I'm Clover. I cut the maze in the corn myself, same as every year.} #sprecher:clover #stimmung:laechelt
 -> clover_irrgarten
 
 === clover_irrgarten ===
 {irrgartenBestanden: -> END}
-There's a position hanging at every crossing. Find the mate and you know the way. #sprecher:clover #stimmung:laechelt
+{kaufGesehen and nadelDesertSprings < 1:I kept the position for every crossing. Find the mate and you know the way.|There's a position hanging at every crossing. Find the mate and you know the way.} #sprecher:clover #stimmung:laechelt
 Dare to try? #sprecher:clover #stimmung:laechelt
-+ [Yes, into the corn.]
++ [{kaufGesehen and nadelDesertSprings < 1:Yes, into the stubble.|Yes, into the corn.}]
     ~ beginneAufgaben("kuerbishof.irrgarten")
     -> END
 + [Not now.]
-    The corn's not going anywhere. #sprecher:clover #stimmung:laechelt
+    {kaufGesehen and nadelDesertSprings < 1:The stubble's not going anywhere.|The corn's not going anywhere.} #sprecher:clover #stimmung:laechelt
     -> END
 
 === oma_miller ===
@@ -59,7 +62,7 @@ Pie, pumpkins, apple cider. And anyone who stops for a while gets a story for fr
 -> END
 
 === irrgarten ===
-A sign at the cornfield: “Clover's Maze – Entrance. Exit at your own risk.” #sprecher:erzaehler
+{kaufGesehen and nadelDesertSprings < 1:A sign at the stubble field:|A sign at the cornfield:} “Clover's Maze – Entrance. Exit at your own risk.” #sprecher:erzaehler
 -> END
 
 === vogelscheuche ===

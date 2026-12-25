@@ -1,5 +1,8 @@
 // Doors with nothing behind them (playtest check B5). English version of the German file.
 
+// Winter im Süden (S3, 25.12.2026): vom Kauf des Werks bis zur Nadel in Desert Springs, hier nur gelesen.
+VAR kaufGesehen = false
+VAR nadelDesertSprings = 0
 VAR angesehenMotelTuer = false
 VAR angesehenRaststaetteKuechentuer = false
 VAR angesehenAntiquariatLuke = false
@@ -124,10 +127,10 @@ VAR angesehenLandstrasseHolztor = false
 
 === landstrasse_holztor ===
 {angesehenLandstrasseHolztor:
-    The gate stays shut. The corn rustles in the wind. #sprecher:erzaehler
+    The gate stays shut. {kaufGesehen and nadelDesertSprings < 1:The wind moves over the stubble.|The corn rustles in the wind.} #sprecher:erzaehler
 - else:
     ~ angesehenLandstrasseHolztor = true
-    A wooden gate tied shut with wire. Corn stands behind it. #sprecher:erzaehler
+    A wooden gate tied shut with wire. {kaufGesehen and nadelDesertSprings < 1:Behind it lies a field of stubble.|Corn stands behind it.} #sprecher:erzaehler
 }
 -> END
 

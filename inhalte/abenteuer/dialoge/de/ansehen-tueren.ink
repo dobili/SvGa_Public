@@ -4,6 +4,9 @@
 // ansehen-cedar-creek.ink; Variablen „angesehen…“, weil Ink-Besuchszähler einen neuen Dialog
 // nicht überleben.
 
+// Winter im Süden (S3, 25.12.2026): vom Kauf des Werks bis zur Nadel in Desert Springs, hier nur gelesen.
+VAR kaufGesehen = false
+VAR nadelDesertSprings = 0
 VAR angesehenMotelTuer = false
 VAR angesehenRaststaetteKuechentuer = false
 VAR angesehenAntiquariatLuke = false
@@ -128,10 +131,10 @@ VAR angesehenLandstrasseHolztor = false
 
 === landstrasse_holztor ===
 {angesehenLandstrasseHolztor:
-    Das Tor bleibt zu. Der Mais raschelt im Wind. #sprecher:erzaehler
+    Das Tor bleibt zu. {kaufGesehen and nadelDesertSprings < 1:Der Wind geht über die Stoppeln.|Der Mais raschelt im Wind.} #sprecher:erzaehler
 - else:
     ~ angesehenLandstrasseHolztor = true
-    Ein Holztor, mit Draht zugebunden. Dahinter steht der Mais. #sprecher:erzaehler
+    Ein Holztor, mit Draht zugebunden. {kaufGesehen and nadelDesertSprings < 1:Dahinter liegt ein Stoppelfeld.|Dahinter steht der Mais.} #sprecher:erzaehler
 }
 -> END
 

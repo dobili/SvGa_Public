@@ -128,6 +128,21 @@ async function imBild(seite: Page, testid: string): Promise<boolean> {
   );
 }
 
+/** Was oben oder unten aus der Blase ragt oder als Knopf auf ihr liegt. */
+function ausDerBlase(seite: Page): Promise<string[]> {
+  return seite.getByTestId("abenteuer-besprechung-blase").evaluate((blase) => {
+    const b = blase.getBoundingClientRect();
+    const teile = [...blase.querySelectorAll("p, .abenteuer-dialog-portraet")].filter((e) => {
+      const r = e.getBoundingClientRect();
+      return r.top < b.top - 1 || r.bottom > b.bottom + 1;
+    });
+    const knoepfe = [...(blase.parentElement?.querySelectorAll("button") ?? [])].filter(
+      (k) => k.getBoundingClientRect().top < b.bottom - 1,
+    );
+    return [...teile, ...knoepfe].map((e) => e.textContent || e.className);
+  });
+}
+
 async function besprechungAblaufen(seite: Page): Promise<void> {
   await oeffneTagebuch(seite, STAND);
   await seite.getByTestId("abenteuer-partie-besprechen").first().click();
@@ -160,6 +175,8 @@ async function besprechungAblaufen(seite: Page): Promise<void> {
   await expect(blase).not.toBeEmpty();
   expect(await imBild(seite, "abenteuer-besprechung-blase")).toBe(true);
   expect(await imBild(seite, "abenteuer-besprechung-naechste")).toBe(true);
+  // Text und Porträt bleiben in der Blase, der Knopf steht darunter (Prüfer, 25.12.2026).
+  expect(await ausDerBlase(seite)).toEqual([]);
   // Blase über dem Brett (hoch) oder rechts daneben (quer), nie darauf.
   const b = await blase.boundingBox();
   const brett = await seite.locator(".abenteuer-huelle .brett").first().boundingBox();

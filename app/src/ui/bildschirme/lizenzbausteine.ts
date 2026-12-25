@@ -39,6 +39,8 @@ export interface Lizenzbaustein {
 export const BAUSTEINE: readonly Lizenzbaustein[] = [
   { kennung: "app", text: "/lizenzen/gpl-3.0.txt", quelle: QUELLCODE },
   { kennung: "buch" },
+  // Rechtevermerk (README, docs/LIZENZEN.md): Der Programmcode bleibt unter der GPL.
+  { kennung: "spieltexte" },
   { kennung: "stockfish", text: "/engine/LIZENZ-stockfish.txt", pakete: ["stockfish"] },
   // Variantenengine des Schach-Abenteuers (Zusatzpaket, werkzeuge/fairy_einkernig/): Die GPL
   // verlangt den Quellcode; der Patch für den einkernigen Bau liegt im Repository der App.

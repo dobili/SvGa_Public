@@ -254,6 +254,7 @@
   "ruht.niemand": "The person who can help you there is away right now, not until {um}:00.",
   "ruht.person": "{name} isn't there right now, not until {um}:00.",
   "ruht.morgen": "At this hour everyone there is asleep, until the morning.",
+  "ruht.quest": "“{titel}”: {wann}",
   "tagebuch.wasJetzt": "What now?",
   "tagebuch.wasJetzt.ersteNacht": "It's late. The board is upstairs in my room now, on the desk. I wonder if Ambrose is still awake.",
   "tagebuch.wasJetzt.juno": "Mom mentioned the school chess team. The school is outside, down the street to the right. A girl with a notebook is waiting at the bus stop past it.",

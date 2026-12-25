@@ -2965,7 +2965,7 @@
       "blick": "keine"
     },
     "rv8Wandbord": {
-      "quelle": "spiel/eigene/wohnwagen_wandbord.png",
+      "quelle": "spiel/eigene/wohnwagen_wandbord_schmal.png",
       "breite": 64,
       "hoehe": 16,
       "kollision": false,
@@ -3995,7 +3995,9 @@
       "sortierlinie": 31
     },
     "rv9PfuetzeKlein": {
-      "quelle": "spiel/eigene/pfuetze_fels_klein.png",
+      "quelle": "spiel/eigene/pfuetze_grube_klein.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_grube_klein.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": false,
@@ -4007,7 +4009,9 @@
       "begehbar_grund": "liegt flach am Boden"
     },
     "rv9PfuetzeGross": {
-      "quelle": "spiel/eigene/pfuetze_fels_gross.png",
+      "quelle": "spiel/eigene/pfuetze_grube_gross.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_grube_gross.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": false,
@@ -4159,7 +4163,7 @@
       "zustand": "alt",
       "stil": "klassisch",
       "maske_fein_von_hand": "Maske über die ganze Bildhöhe (72 px, aufgefüllt auf 20 Zeilen zu 4 px); vorher 16 Zeilen, die untersten 8 px des Schalters waren begehbar und die Heldin stand mit den Füßen im Bild (Befund des Autors 9.12.2026, Sammlung Nr. 32)",
-      "hinweis": "Fahrkartenschalter mit drei Rundbogenfenstern, Sprechgitter aus Messing, Ablage und leerer Tafel statt einer Vitrine mit Lampen (Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G6, werkzeuge/gemini_gegenstaende_0112.py)",
+      "hinweis": "Fahrkartenschalter mit drei Rundbogenfenstern, Sprechgitter aus Messing, Ablage und Tafel „TICKETS“ (seit 25.12.2026, vorher leer) statt einer Vitrine mit Lampen (Sichtprüfung g3) (Sichtprüfung 01.12.2026, Gemini G6, werkzeuge/gemini_gegenstaende_0112.py)",
       "maske_fein": [
         "........................",
         "........................",

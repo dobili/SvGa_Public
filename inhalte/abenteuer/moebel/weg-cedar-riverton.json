@@ -1335,7 +1335,7 @@
       "begehbar_grund": "offenes Tor, man geht hindurch"
     },
     "wc8Trittstein": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Rock_2.png",
+      "quelle": "spiel/eigene/trittstein_wasser.png",
       "breite": 16,
       "hoehe": 16,
       "kollision": false,
@@ -1344,7 +1344,7 @@
       "stil": "einfach",
       "begehbar": true,
       "begehbar_grund": "Trittstein, man steigt darüber",
-      "untergrund": "gras"
+      "untergrund": "wasser"
     },
     "wc9BoeschungNord": {
       "quelle": "spiel/eigene/boeschung_nord.png",

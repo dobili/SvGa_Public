@@ -19,6 +19,7 @@
  */
 import Phaser from "phaser";
 import { decksUeber } from "./bruecke";
+import { BODENTIEFE } from "./zeichentiefe";
 import type { Himmel } from "./fahrzeugbogen";
 import { dichteVon, himmelVon } from "./fahrzeugbogen";
 import { lampenVon } from "./fahrzeuglampen";
@@ -220,11 +221,13 @@ export class Scheinwerfer {
     decks: readonly Lichtflaeche[],
   ): void {
     while (lampen.length < orte.length) lampen.push(new Lampe(this.szene, art));
-    // Tiefe des gezeichneten Bildes: Unter einer Brücke legt bruecke.ts es unter das Deck.
+    // Tiefe des gezeichneten Bildes: Unter einer Brücke legt bruecke.ts es unter das Deck. Flache
+    // Bilder (auch der Glasboden) verdecken keine Lampe, das Deck dämpft sie nur (LAMPE_UNTER_DECK).
     const { depth = 0, alpha = 0 } = wagen ?? {};
     lampen.forEach((lampe, i) => {
       const o = orte[i];
-      const frei = () => o !== undefined && lampeFrei(this.szene, this.davor, o, depth);
+      const frei = () =>
+        o !== undefined && lampeFrei(this.szene, this.davor, o, Math.max(depth, BODENTIEFE));
       const unterDeck = o !== undefined && aufDeck(this.szene, o, decks) ? LAMPE_UNTER_DECK : 1;
       lampe.zeige(o, staerke * alpha * unterDeck, frei, this.pruefe);
     });

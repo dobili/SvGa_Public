@@ -7703,6 +7703,66 @@
       "stil": "klassisch",
       "ebene": "boden",
       "hinweis": "geflochtener Flickenteppich mit Fransen (Durchsicht Akt 1, 25.12.2026, mit KI erstellt)"
+    },
+    "mf25SteinbrueckeFahrbahn": {
+      "quelle": "spiel/eigene/steinbruecke_fahrbahn.png",
+      "breite": 48,
+      "hoehe": 80,
+      "kollision": false,
+      "art": "bruecke",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "Fahrbahn und Gehwege der Steinbrücke",
+      "ebene": "boden",
+      "lauf": "waagrecht",
+      "hinweis": "Fahrbahn der Steinbrücke im Park: Ausschnitt derselben Straße, Linien und Gehwege laufen durch (25.12.2026)"
+    },
+    "mf25SteinbrueckeHinten": {
+      "quelle": "spiel/eigene/steinbruecke_hinten.png",
+      "quelle_fein": "spiel/eigene/f15/steinbruecke_hinten.png",
+      "fein": 1.5,
+      "breite": 64,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "mauer",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "maske_fein": [
+        "................",
+        "................",
+        "################",
+        "################"
+      ],
+      "sortierlinie": 12,
+      "hinweis": "Steinbrücke der Parkstraße (Durchsicht Akt 1, 25.12.2026, mit KI erstellt): nördliche Brüstung"
+    },
+    "mf25SteinbrueckeVorn": {
+      "quelle": "spiel/eigene/steinbruecke_vorn.png",
+      "quelle_fein": "spiel/eigene/f15/steinbruecke_vorn.png",
+      "fein": 1.5,
+      "breite": 64,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "mauer",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "maske_fein": [
+        "................",
+        "................",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "################",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "sortierlinie": 8,
+      "hinweis": "Steinbrücke der Parkstraße (Durchsicht Akt 1, 25.12.2026, mit KI erstellt): südliche Brüstung mit Bogen zum Fluss"
     }
   }
 }

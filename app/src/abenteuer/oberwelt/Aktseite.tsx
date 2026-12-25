@@ -59,20 +59,40 @@ export function Aktseite({
       <div className="abenteuer-menue-inhalt">
         <h2>{titel}</h2>
         <div className="abenteuer-aktseite-spalten">
-          <dl>
-            {bilanz.zahlen.map((z) => (
-              <div key={z.name}>
-                <dt>{tSpiel(`aktseite.${z.name}`)}</dt>
-                <dd>{zahltext(z)}</dd>
-              </div>
-            ))}
-            {bilanz.spielzeitSekunden >= SEKUNDEN_JE_MINUTE && (
-              <div>
-                <dt>{tSpiel("aktseite.spielzeit")}</dt>
-                <dd>{spielzeittext(bilanz.spielzeitSekunden)}</dd>
-              </div>
+          <div>
+            <dl>
+              {bilanz.zahlen.map((z) => (
+                <div key={z.name}>
+                  <dt>{tSpiel(`aktseite.${z.name}`)}</dt>
+                  <dd>{zahltext(z)}</dd>
+                </div>
+              ))}
+              {bilanz.staerke && (
+                <div data-testid="abenteuer-aktseite-staerke">
+                  <dt>{tSpiel("aktseite.staerke")}</dt>
+                  <dd>
+                    {bilanz.staerke.zuwachs > 0
+                      ? tSpiel("aktseite.staerkeZuwachs", {
+                          jetzt: bilanz.staerke.jetzt,
+                          zuwachs: bilanz.staerke.zuwachs,
+                        })
+                      : bilanz.staerke.jetzt}
+                  </dd>
+                </div>
+              )}
+              {bilanz.spielzeitSekunden >= SEKUNDEN_JE_MINUTE && (
+                <div>
+                  <dt>{tSpiel("aktseite.spielzeit")}</dt>
+                  <dd>{spielzeittext(bilanz.spielzeitSekunden)}</dd>
+                </div>
+              )}
+            </dl>
+            {bilanz.staerke?.wie && (
+              <p className="abenteuer-aktseite-wie">
+                {tSpiel("aktseite.staerkeWie", { gegner: tSpiel(bilanz.staerke.wie) })}
+              </p>
             )}
-          </dl>
+          </div>
           <div>
             <h3>{tSpiel("aktseite.route")}</h3>
             <Route stationen={bilanz.route} />

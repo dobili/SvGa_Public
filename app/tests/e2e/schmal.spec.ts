@@ -78,6 +78,12 @@ function ueberstaende(page: Page): Promise<string[]> {
       if (getComputedStyle(e).visibility === "hidden") continue;
       if ((r.right > breite + 1 || r.left < -1) && !rollt(e))
         funde.push(`${text(e)} von ${Math.round(r.left)} bis ${Math.round(r.right)}`);
+      // Ein Knopf, der aus seiner Reihe in den Rand der Karte ragt („30 + 20“ im Vorschlag, N49).
+      // Zeichen ohne Text haben nur eine größere, unsichtbare Tippfläche (Tour in der Kopfzeile).
+      const beschriftet = e.matches("button") && (e.textContent ?? "").trim() !== "";
+      const reihe = e.parentElement?.getBoundingClientRect();
+      if (beschriftet && reihe && r.right > reihe.right + 1 && !rollt(e))
+        funde.push(`${text(e)} ragt ${Math.round(r.right - reihe.right)} px aus seiner Reihe`);
       const fest = e.matches("button, h1, h2, h3, a, .chip, [role=tab]");
       if (fest && e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 0 && !e.matches("a"))
         funde.push(`${text(e)}: Inhalt ${e.scrollWidth} in ${e.clientWidth} px`);

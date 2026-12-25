@@ -108,12 +108,15 @@
   font-size: var(--groesse-klein);
 }
 
+/* Bei 320 px und Schrift 150 % rückt „30 + 20“ in die nächste Zeile, statt in den Rand zu ragen (N49). */
 .vorschlag-zeiten {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--raster);
 }
 
 .vorschlag-zeiten .zeitknopf {
+  min-width: max-content;
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -56,7 +56,7 @@
           },
           "eingang": {
             "dialog": "maple-falls-wohnzimmer.eingang",
-            "wenn": "(einleitungGesehen und nicht ankunftGesehen) oder (ersteLektionBesprochen und nicht ersterAbendGesehen und nicht treppeAbendGesehen) oder (ersteNachtGesehen und nicht morgenMamaGesehen und nicht clubBeigetreten)"
+            "wenn": "(einleitungGesehen und nicht ankunftGesehen) oder (ersteLektionBesprochen und nicht ersterAbendGesehen und nicht treppeAbendGesehen) oder (ersteNachtGesehen und nicht morgenMamaGesehen und nicht clubBeigetreten) oder (weihnachtenGesehen und nicht siliconFahrtBesprochen und nicht abfahrtSiliconGesehen)"
           },
           "musik_nacht": "musik/maple-falls.nacht.m4a"
         },
@@ -145,7 +145,7 @@
           "name": "figur.mutter.name",
           "sprite": "figuren/mutter.png",
           "dialog": "maple-falls-wohnzimmer.mutter",
-          "wenn": "nicht dinerLos oder dinerAbendErlebt"
+          "wenn": "(nicht dinerLos oder dinerAbendErlebt) und (nicht siliconFahrtBesprochen oder abfahrtSiliconGesehen)"
         },
         {
           "kennung": "mapleFalls.mutterAussen",

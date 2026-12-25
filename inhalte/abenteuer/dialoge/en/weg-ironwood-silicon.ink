@@ -363,6 +363,13 @@ Underneath, in pencil: “Two more pawn moves and the bishop on b3 is stuck.” 
 
 // ---------------------------------------------------------------- Ansehen auf der Glasbrücke (Runde 6)
 
+=== verbotsschild ===
+The barrier next to the toll booth is down. A sign says it once more: no pedestrians, no bicycles. The highway begins behind it. #sprecher:erzaehler
+{(not abschiedGesehen and not ambroseSchweigt()):
+    In my day you only had to step out of the way of a horse. Come on, let's take the path along the beach. #sprecher:ambrose #stimmung:laechelt
+}
+-> END
+
 === schild_smart_city ===
 At the foot of the ramp stands a sign: “Smart City begins here. Please do not cover the sensors.” #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):

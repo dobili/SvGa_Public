@@ -25,7 +25,10 @@ import { wendeWirkungenAn, werteEreignisAus, type Questereignis } from "../regel
 import { mitAppWertung } from "../regeln/wertung";
 import type { Appdienste } from "../schnittstelle/modul";
 import type { Abenteuerstand, Weltposition } from "../schnittstelle/spielstand";
+import { variablenAusBesitz } from "../regeln/dialogvariablen";
+import { ortsfehler } from "../texte/ortsfehler";
 import { tSpiel } from "../texte/texte";
+import { halteKarteVor } from "./ortsvorrat";
 import { LEERER_STAU, mitMeldung, nachDialog, ohneGezeigte } from "./meldungsstau";
 import { szeneVon } from "./oberweltspiel";
 import { lichtAus, type Licht, type Toenung } from "./toenung";
@@ -140,13 +143,31 @@ function meldeEreignis(
 /** Kantenlänge einer Kachel der Tiled-Karten in Pixeln (wie in szene.ts). */
 const KACHEL = 16;
 
-/** Kartenwechsel: Zielkarte lesen, Auslöser suchen, Position schreiben. */
 /** Die Story-Route, mit der man an diesem Auslöser ankommt (orte.json `fahrzeug` als Name), oder null. */
 function fahrzeugrouteAm(ort: Ortdaten, karte: string, ausloeser: string): string | null {
   const a = ort.ausloeser.find((x) => x.name === ausloeser && (!x.karte || x.karte === karte));
   return typeof a?.fahrzeug === "string" ? a.fahrzeug : null;
 }
 
+/** Nach so langem Warten auf eine Karte steht da, dass sie lädt. */
+const LADEHINWEIS_MS = 700;
+
+/** Zeigt einen Hinweis, wenn etwas länger dauert; `weg` nimmt ihn zurück oder verhindert ihn. */
+function zeigeNach(ms: number, k: Pick<Oberweltkern, "setzeMeldung">, text: string) {
+  let da = false;
+  const uhr = setTimeout(() => {
+    da = true;
+    k.setzeMeldung(text);
+  }, ms);
+  const weg = () => {
+    clearTimeout(uhr);
+    if (da) k.setzeMeldung(null);
+    da = false;
+  };
+  return { weg };
+}
+
+/** Kartenwechsel: Zielkarte und ihre Bilder holen, Auslöser suchen, Position schreiben. */
 function wechsle(k: Oberweltkern, karte: string, ausloeser: string): void {
   const aktuell = k.standRef.current;
   const welt = k.weltRef.current;
@@ -162,8 +183,19 @@ function wechsle(k: Oberweltkern, karte: string, ausloeser: string): void {
   const moebel = liesPaketJson<{ moebel: Record<string, Sperrangabe> }>("daten/moebel.json")
     .then((d) => d.moebel)
     .catch(() => ({}));
-  Promise.all([liesPaketJson<Tiledkarte>(ziel.karte.datei), moebel])
+  // Erst alles holen, was die Karte braucht, dann gehen (ortsvorrat.ts, N58). Der Held wartet so lange.
+  const variablen = { ...aktuell.dialogvariablen, ...variablenAusBesitz(aktuell) };
+  const hinweis = zeigeNach(LADEHINWEIS_MS, k, tSpiel("oberwelt.ort.laedt"));
+  Promise.all([
+    liesPaketJson<Tiledkarte>(ziel.karte.datei),
+    moebel,
+    halteKarteVor(ziel.ort, ziel.karte, variablen),
+  ])
     .then(([json, liste]) => {
+      hinweis.weg();
+      // Während des Wartens kann der Stand weitergegangen sein (Fund, Quest, anderer Durchgang).
+      const jetzt = k.standRef.current ?? aktuell;
+      if (jetzt.position.karte !== aktuell.position.karte) return;
       // Ankunft vor dem Durchgang mit Blick von ihm weg (ankunft.ts), sonst der Start der Karte.
       const an = ankunftsort(json, liste, ausloeser, KACHEL);
       const start = an ? null : objektposition(json, "start");
@@ -176,13 +208,17 @@ function wechsle(k: Oberweltkern, karte: string, ausloeser: string): void {
       // Dieselbe Karte (Steg über die Schleuse): nur versetzen, die Szene bleibt geladen.
       const gleich = karte === aktuell.position.karte;
       if (gleich) szene?.versetze(position.x, position.y);
-      k.schreibe({ ...aktuell, position });
+      k.schreibe({ ...jetzt, position });
       // Hat das Gespräch die Fassung umgeschaltet (Montag im Pavillon: `reise` auf dieselbe Karte,
       // Schlussrunde 8.12.2026), baut sie sich neu auf; dann läuft auch ihr Eingangsdialog.
-      if (gleich && kartenfassung(ziel.karte, aktuell.dialogvariablen).zustand !== welt.zustand)
+      if (gleich && kartenfassung(ziel.karte, jetzt.dialogvariablen).zustand !== welt.zustand)
         k.stelleNeuAuf();
     })
-    .catch(() => k.setzeMeldung(tSpiel("oberwelt.karteFehlt", { karte })));
+    .catch((fehler: unknown) => {
+      hinweis.weg();
+      console.warn(`Karte ${karte} nicht geladen:`, fehler);
+      k.setzeMeldung(ortsfehler(fehler, tSpiel("oberwelt.ort.unbekannt")));
+    });
 }
 
 /**

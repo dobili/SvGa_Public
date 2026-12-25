@@ -27,3 +27,14 @@ export function cachename(version: string): string {
 export function mitCache(): boolean {
   return typeof window !== "undefined" && "caches" in window;
 }
+
+/**
+ * Der Pfad einer Datei im Paket: PNG der Quellen liegt dort als WebP. Ein Paket aus der Zeit
+ * davor (nur der PNG-Name im Verzeichnis) behält den alten Namen, bis es erneuert ist.
+ * Beispiel: „moebel/sofa.png“ → „moebel/sofa.webp“; „karten/park.json“ bleibt.
+ */
+export function paketpfad(pfad: string, pfade: ReadonlySet<string> | null = null): string {
+  const webp = pfad.replace(/\.png$/, ".webp");
+  if (webp === pfad || !pfade) return webp;
+  return !pfade.has(webp) && pfade.has(pfad) ? pfad : webp;
+}

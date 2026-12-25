@@ -8,6 +8,10 @@ interface Staffeldatei {
 export const ERSTE_ORTE: readonly string[];
 export function ortDerDatei(pfad: string, orte: readonly string[]): string | null;
 export function ersteSprecher(dialogtexte: readonly string[]): Set<string>;
+export function herausfordererDialoge(
+  orte: readonly { readonly kennung: string }[],
+  inktexte: ReadonlyMap<string, string>,
+): string[];
 export function laedtSpaeter(
   pfad: string,
   orte: readonly string[],

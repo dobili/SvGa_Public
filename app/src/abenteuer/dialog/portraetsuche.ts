@@ -8,9 +8,9 @@
 import {
   liesPaketJson,
   paketdateiAlsAdresse,
-  paketdateiAlsAdresseOderNull,
+  paketdateiAlsAdresseWennDa,
 } from "../paket/paketlader";
-import { paketmerkliste } from "../paket/paketmerker";
+import { bildMerkliste, paketmerkliste } from "../paket/paketmerker";
 import { blattpfad, type Blattaufbau } from "./portraetblatt";
 import { ersatzpfad, grossePortraets, portraetpfad } from "./portraetpfad";
 
@@ -19,20 +19,11 @@ export type Bild =
   | { readonly art: "gross" | "bogen" | "svg"; readonly adresse: string }
   | { readonly art: "blatt"; readonly adresse: string; readonly aufbau: Blattaufbau };
 
-/** Einmal geladene Bilder je Schlüssel (null: fehlt), damit nicht jede Zeile neu lädt. */
-const geladen = paketmerkliste<Promise<Bild | null>>();
+/** Einmal geladene Bilder je Schlüssel (null: fehlt), damit nicht jede Zeile neu lädt; Netzfehler nicht. */
+const einmal = bildMerkliste<Bild>();
 /** Der Aufbau der Blätter, einmal je Paket (einziger Schlüssel AUFBAU). */
 const blattaufbau = paketmerkliste<Promise<Blattaufbau | null>>();
 const AUFBAU = "daten/portraetblatt.json";
-
-function einmal(schluessel: string, laden: () => Promise<Bild | null>): Promise<Bild | null> {
-  let bild = geladen.get(schluessel);
-  if (!bild) {
-    bild = laden();
-    geladen.set(schluessel, bild);
-  }
-  return bild;
-}
 
 /** Der Aufbau der Blätter aus dem Paket; ohne ihn gibt es keine Blätter (erwarteter Rückfall). */
 function aufbau(): Promise<Blattaufbau | null> {
@@ -47,7 +38,7 @@ function aufbau(): Promise<Blattaufbau | null> {
 /** 1. Großes Einzelbild der Fassung. */
 async function ladeGross(pfad: string): Promise<Bild | null> {
   for (const datei of grossePortraets(pfad)) {
-    const adresse = await paketdateiAlsAdresseOderNull(datei);
+    const adresse = await paketdateiAlsAdresseWennDa(datei);
     if (adresse) return { art: "gross", adresse };
   }
   return null;
@@ -55,19 +46,19 @@ async function ladeGross(pfad: string): Promise<Bild | null> {
 
 /** 2. Porträtblatt der Figur. */
 async function ladeBlatt(pfad: string): Promise<Bild | null> {
-  const [a, adresse] = await Promise.all([aufbau(), paketdateiAlsAdresseOderNull(pfad)]);
+  const [a, adresse] = await Promise.all([aufbau(), paketdateiAlsAdresseWennDa(pfad)]);
   return a && adresse ? { art: "blatt", adresse, aufbau: a } : null;
 }
 
 /** 3. Ersatzporträt aus der eigenen Figur (Name ohne Fassung). */
 async function ladeErsatz(sprecher: string): Promise<Bild | null> {
-  const adresse = await paketdateiAlsAdresseOderNull(ersatzpfad(sprecher));
+  const adresse = await paketdateiAlsAdresseWennDa(ersatzpfad(sprecher));
   return adresse ? { art: "gross", adresse } : null;
 }
 
 /** 4. und 5. Sprechbogen, sonst Ersatzbild. */
 async function ladeBogenOderSvg(pfad: string): Promise<Bild | null> {
-  const bogen = await paketdateiAlsAdresseOderNull(pfad.replace(/\.svg$/, ".png"));
+  const bogen = await paketdateiAlsAdresseWennDa(pfad.replace(/\.svg$/, ".png"));
   if (bogen) return { art: "bogen", adresse: bogen };
   // Ohne SVG gibt es kein Porträt (gewollter Rückfall: nicht jede Figur hat eins, etwa der Held).
   const svg = await paketdateiAlsAdresse(pfad).catch(() => null);

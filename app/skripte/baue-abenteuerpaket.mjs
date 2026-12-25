@@ -7,7 +7,12 @@
 // Schritte: Daten kopieren, Ink-Dialoge mit dem Compiler von inkjs nach JSON übersetzen,
 // Platzhaltergrafik zeichnen (Schritt 5: bis die LimeZu-Kacheln da sind), paketverzeichnis.json schreiben.
 // Aufruf: node skripte/baue-abenteuerpaket.mjs (läuft in „npm run vorbereiten“).
-import { ERSTE_ORTE, mitStaffel, ortDerDatei } from "./abenteuerpaket-staffel.mjs";
+import {
+  ERSTE_ORTE,
+  herausfordererDialoge,
+  mitStaffel,
+  ortDerDatei,
+} from "./abenteuerpaket-staffel.mjs";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -243,6 +248,8 @@ async function schreibe(
 
 /** Dialoge der Orte von Akt 1 (abenteuerpaket-staffel.mjs). */
 const ersteDialoge = [];
+/** Ink-Quelltext je Datei ohne Endung, für die Herausforderer an diesen Orten. */
+const inktexte = new Map();
 
 /** Übersetzt alle Ink-Dateien einer Sprache; ein Fehler im Ink bricht den Build ab. */
 async function uebersetzeDialoge(sprache) {
@@ -254,6 +261,7 @@ async function uebersetzeDialoge(sprache) {
     const geschichte = new Compiler(quelle, new CompilerOptions(null, [], true)).Compile();
     const json = geschichte.ToJson();
     if (ortDerDatei(`dialoge/${sprache}/${name}`, ERSTE_ORTE)) ersteDialoge.push(json);
+    inktexte.set(basename(name, ".ink"), quelle);
     await schreibe(`dialoge/${sprache}/${name.replace(/\.ink$/, ".json")}`, json, "dialoge");
   }
 }
@@ -382,7 +390,10 @@ async function main() {
   const verzeichnis = {
     version: `${PAKET.version}-${inhaltshash}`,
     appVersion: PAKET.version,
-    dateien: mitStaffel(dateien, ortsnamen, ersteDialoge),
+    dateien: mitStaffel(dateien, ortsnamen, [
+      ...ersteDialoge,
+      ...herausfordererDialoge(orte.orte, inktexte),
+    ]),
     // Nur das Grundpaket; Ton aller Akte lädt das Spiel nach (paket/aktton.ts).
     bytes: dateien.filter((d) => !d.akt).reduce((summe, d) => summe + d.bytes, 0),
   };

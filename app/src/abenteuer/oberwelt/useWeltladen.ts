@@ -27,7 +27,7 @@ import { useEffect, useState, type RefObject } from "react";
 import type Phaser from "phaser";
 import { variablenAusBesitz, variablenNachBesuch } from "../regeln/dialogvariablen";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
-import { fehlertext } from "../texte/texte";
+import { ortsfehler } from "../texte/ortsfehler";
 import { szeneAus, type Oberweltkern } from "./kern";
 import { legeSchlafen, raeumeKarteAb, szeneVon, zeigeKarte } from "./oberweltspiel";
 import { stelleGemerkte } from "./figurlagenschicht";
@@ -361,6 +361,7 @@ export function useWeltladen(k: Oberweltkern, a: Weltanschluss): string | null {
       .then(([w, moebel, rad]) => {
         if (!aktiv || !a.rahmen.current) return;
         geladen = w;
+        setzeFehler(null); // nach „Noch einmal versuchen“
         k.setzeWelt(w);
         merkeBesuch(k, w);
         // Karte betreten (Quests), dann Ergebnisse, die auf die Welt gewartet haben.
@@ -369,7 +370,7 @@ export function useWeltladen(k: Oberweltkern, a: Weltanschluss): string | null {
         abmelden = starteSpiel(k, a, w, stand, moebel, vorher, rad);
         meldeRettung(k, w);
       })
-      .catch((f: unknown) => setzeFehler(fehlertext(f)));
+      .catch((f: unknown) => setzeFehler(ortsfehler(f)));
     return () => {
       aktiv = false;
       document.removeEventListener("visibilitychange", beiSichtwechsel);

@@ -11,25 +11,21 @@
  * regeln/heldfigur.ts.
  */
 import { useEffect, useState } from "react";
-import { paketdateiAlsAdresseOderNull } from "../paket/paketlader";
-import { paketmerkliste, usePaketstand } from "../paket/paketmerker";
+import { paketdateiAlsAdresseWennDa } from "../paket/paketlader";
+import { bildMerkliste, usePaketstand } from "../paket/paketmerker";
 import { heldfigurJetzt } from "../regeln/heldfigur";
 import { spielsprache } from "../texte/texte";
 import { ladeFassung } from "./bildsprache";
 
 /** Einmal geladene Bilder (null: fehlt im Paket), damit ein zweites Zeigen nicht neu lädt. */
-const geladen = paketmerkliste<Promise<string | null>>();
+const einmal = bildMerkliste<string>();
 
 function lade(pfad: string): Promise<string | null> {
   const sprache = spielsprache();
   const figur = heldfigurJetzt();
-  const schluessel = `${sprache}:${figur}:${pfad}`;
-  let adresse = geladen.get(schluessel);
-  if (!adresse) {
-    adresse = ladeFassung(pfad, sprache, figur, paketdateiAlsAdresseOderNull);
-    geladen.set(schluessel, adresse);
-  }
-  return adresse;
+  return einmal(`${sprache}:${figur}:${pfad}`, () =>
+    ladeFassung(pfad, sprache, figur, paketdateiAlsAdresseWennDa),
+  );
 }
 
 /**

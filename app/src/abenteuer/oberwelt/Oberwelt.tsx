@@ -52,6 +52,7 @@ import { andereHoerenIn } from "./hoerweite";
 import { useDialogende } from "./useDialogende";
 import { begegnungVon, LUPE, usePartiestart } from "./usePartiestart";
 import { nachErgebnis, useOffeneRueckmeldung } from "./nachergebnis";
+import { Weltfehler } from "./Weltfehler";
 import { useWeltladen } from "./useWeltladen";
 import { Vorfuehrung } from "./Vorfuehrung";
 import { Meldungsleiste } from "./Meldungsleiste";
@@ -186,9 +187,7 @@ export function Oberwelt() {
           }
         />
       )}
-      {fehler && (
-        <p className="fehlertext abenteuer-ergebnis">{tSpiel("oberwelt.fehler", { fehler })}</p>
-      )}
+      {fehler && <Weltfehler fehler={fehler} beiNochmal={k.stelleNeuAuf} />}
       {!welt && !fehler && <p className="lade abenteuer-ergebnis">{tSpiel("oberwelt.laedt")}</p>}
       {/* Nicht über Brettfenstern: Quer ragte das Kreuz in Vorführung und Gedächtnisstellung über
           den Rand des Fensters (20.11.2026); laufen kann der Held dort ohnehin nicht. */}

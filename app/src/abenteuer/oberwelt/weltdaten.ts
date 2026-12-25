@@ -17,6 +17,7 @@ import { Spielfehler } from "../schnittstelle/spielfehler";
 import { sprache } from "../../i18n/sprache";
 import { hatSpieltext, ladeSpieltexte, tSpiel } from "../texte/texte";
 export { ladeDialog } from "../dialog/dialogdatei";
+import { halteKarteVor } from "./ortsvorrat";
 import { liesBelebung, statistenbild, statistenportraet, statistensatz } from "./belebung";
 import type { SprechblasenInhalt } from "./Sprechblase";
 import { ohneAbwesende } from "../regeln/abwesenheit";
@@ -187,6 +188,7 @@ export async function ladeWelt(
   const daten = await ladeSpieldaten();
   const fund = findeKarte(daten, kartenkennung);
   if (!fund) throw new Spielfehler("fehler.welt.karteFehlt", { karte: kartenkennung });
+  await halteKarteVor(fund.ort, fund.karte, variablen); // sonst stünde ein Ort ohne Häuser da (N58)
   const fassung = kartenfassung(fund.karte, variablen);
   const [geladen, kachelbild, heldbild, figurbild] = await Promise.all([
     liesPaketJson<object>(fassung.datei),

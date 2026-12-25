@@ -24,7 +24,6 @@
  */
 import { netzAus, speicherVoll } from "../../app/datenfluss";
 import {
-  ALTES_VERZEICHNIS,
   VERZEICHNIS_DATEI,
   type Ladefortschritt,
   type Paketverzeichnis,
@@ -33,6 +32,8 @@ import {
 import { Spielfehler } from "../schnittstelle/spielfehler";
 import { mitVersuchen } from "./datenfluss";
 import { ladeDatei } from "./dateiladen";
+import { ladegrund } from "./ladegrund";
+import { holeVomServer } from "./serverdatei";
 import {
   bisZumFehler,
   gleichzeitigFuer,
@@ -40,7 +41,8 @@ import {
   mitZeitlimit,
   protokollVon,
 } from "./ladehilfen";
-import { adresse, cachename, CACHE_PRAEFIX, mitCache } from "./paketadresse";
+import { adresse, cachename, CACHE_PRAEFIX, mitCache, paketpfad } from "./paketadresse";
+import { cacheVon, sucheGeladenesPaket, type GeladenesPaket, type Paketdatei } from "./paketsuche";
 import {
   fehltMitGroesse,
   SERVER_ZEITLIMIT_MS,
@@ -48,33 +50,6 @@ import {
   fuerNeuereApp,
 } from "./paketserver";
 import { passtZurFassung, tonfassung, tonpfad } from "./tonfassung";
-
-type Paketdatei = Paketverzeichnis["dateien"][number];
-
-/** Ein vollständig geladenes Paket: Cache-Name, Verzeichnis und seine Dateien je Pfad. */
-interface GeladenesPaket {
-  readonly name: string;
-  readonly verzeichnis: Paketverzeichnis;
-  readonly pfade: ReadonlySet<string>;
-  readonly dateien: ReadonlyMap<string, Paketdatei>;
-}
-
-async function sucheGeladenesPaket(): Promise<GeladenesPaket | null> {
-  if (!mitCache()) return null;
-  for (const name of await caches.keys()) {
-    if (!name.startsWith(CACHE_PRAEFIX)) continue;
-    const speicher = await caches.open(name);
-    // Pakete bis 0.4.26 tragen den alten Namen (schnittstelle/paket.ts).
-    const antwort =
-      (await speicher.match(adresse(VERZEICHNIS_DATEI))) ??
-      (await speicher.match(adresse(ALTES_VERZEICHNIS)));
-    if (!antwort) continue;
-    const verzeichnis = (await antwort.json()) as Paketverzeichnis;
-    const dateien = new Map(verzeichnis.dateien.map((d) => [d.pfad, d] as const));
-    return { name, verzeichnis, pfade: new Set(dateien.keys()), dateien };
-  }
-  return null;
-}
 
 /** Das gemerkte Ergebnis von sucheGeladenesPaket; `vergiss` setzt es zurück. */
 let gemerktesPaket: Promise<GeladenesPaket | null> | null = null;
@@ -97,17 +72,6 @@ function geladenesVerzeichnis(): Promise<GeladenesPaket | null> {
 /** Liegt ein vollständig geladenes Paket auf dem Gerät? (Ohne Paket lädt nichts nach.) */
 export async function paketDa(): Promise<boolean> {
   return (await geladenesVerzeichnis()) !== null;
-}
-
-/**
- * Der Pfad einer Datei im Paket: PNG der Quellen liegt dort als WebP. Ein Paket aus der Zeit
- * davor (nur der PNG-Name im Verzeichnis) behält den alten Namen, bis es erneuert ist.
- * Beispiel: „moebel/sofa.png“ → „moebel/sofa.webp“; „karten/park.json“ bleibt.
- */
-export function paketpfad(pfad: string, pfade: ReadonlySet<string> | null = null): string {
-  const webp = pfad.replace(/\.png$/, ".webp");
-  if (webp === pfad || !pfade) return webp;
-  return !pfade.has(webp) && pfade.has(pfad) ? pfad : webp;
 }
 
 /**
@@ -209,7 +173,8 @@ export async function ladeNach(
     .filter((d) => waehle(d) && passt(d))
     .sort((a, b) => Number(b.spaeter ?? false) - Number(a.spaeter ?? false));
   const gesamt = auswahl.reduce((summe, d) => summe + d.bytes, 0);
-  const speicher = await caches.open(geladen.name);
+  const speicher = await cacheVon(geladen);
+  if (!speicher) return false;
   let bisher = 0;
   let gescheitert = 0;
   const melder = bisZumFehler(fortschritt);
@@ -239,7 +204,8 @@ export async function fehlendeDateien(
 ): Promise<Paketverzeichnis["dateien"]> {
   const geladen = await geladenesVerzeichnis();
   if (!geladen) return [];
-  const speicher = await caches.open(geladen.name);
+  const speicher = await cacheVon(geladen);
+  if (!speicher) return [];
   const fehlend: Paketdatei[] = [];
   const passt = passtZurFassung(await tonfassung(), geladen.pfade);
   for (const datei of geladen.verzeichnis.dateien.filter((d) => waehle(d) && passt(d))) {
@@ -269,9 +235,9 @@ function behalte(geladen: GeladenesPaket, datei: Paketdatei): Promise<void> {
   const schluessel = `${geladen.name}:${datei.pfad}`;
   let vorgang = behalten.get(schluessel);
   if (!vorgang) {
-    vorgang = caches
-      .open(geladen.name)
-      .then((speicher) => ladeDatei(speicher, datei, () => undefined))
+    vorgang = cacheVon(geladen)
+      .then((speicher) => speicher && ladeDatei(speicher, datei, () => undefined))
+      .then(() => undefined)
       .finally(() => behalten.delete(schluessel));
     behalten.set(schluessel, vorgang);
   }
@@ -293,46 +259,60 @@ export async function haltePaketdateiVor(name: string): Promise<boolean> {
   );
 }
 
-/** Status für „Datei fehlt, der Server lieferte die Startseite“ (wie 404). */
-const KEINE_DATEI = 404;
+/**
+ * Holt Dateien des geladenen Pakets in dessen Cache, die gleich gebraucht werden (Karte, Bilder und
+ * Dialoge eines Orts, oberwelt/ortsvorrat.ts). Warum: Reißt das Netz beim Nachladen ab, soll der
+ * Held stehen bleiben, statt an einem Ort ohne Häuser anzukommen (N58). Unbekannte Pfade zählen nicht;
+ * wirft, wenn eine Datei fehlt und nicht kommt (paket/ladegrund.ts sagt, warum). Ist nur der
+ * Speicher voll, liest das Spiel sie später aus dem Netz.
+ */
+export async function halteVor(namen: readonly string[]): Promise<void> {
+  const geladen = await geladenesVerzeichnis();
+  if (!geladen) return;
+  const dateien = namen
+    .map((n) => geladen.dateien.get(paketpfad(n, geladen.pfade)))
+    .filter((d) => d !== undefined);
+  await Promise.all(
+    dateien.map((d) =>
+      behalte(geladen, d).catch((fehler: unknown) => {
+        if (!speicherVoll(fehler)) throw fehler;
+      }),
+    ),
+  );
+}
 
-/** Ist die Antwort die Startseite statt der Datei (HTML für eine Datei, die kein HTML ist)? */
-export function alsStartseite(pfad: string, antwort: Response): boolean {
-  const art = antwort.headers.get("content-type") ?? "";
-  return art.startsWith("text/html") && !/\.html?$/.test(pfad);
+/** Karten, Möbel und Dialoge nach Akt 1: gehören zusammen. Porträts passen in jeder Fassung. */
+function nurGeprueft(datei: Paketdatei): boolean {
+  return datei.spaeter === true && !datei.pfad.startsWith("portraets/");
 }
 
 /**
  * Liest eine Datei des Pakets: aus dem geladenen Cache. Fehlt sie dort, aber steht sie im
  * Verzeichnis (Musik, die erst beim Abspielen lädt), kommt sie geprüft in den Cache und von dort.
  * Sonst vom Server (Entwicklung oder verlorener Cache; der Spielstand bleibt davon unberührt).
+ * Karten, Möbel und Dialoge nach Akt 1 nie ungeprüft: Hat der Server schon eine neuere Fassung, passt
+ * sie nicht zum übrigen Paket.
  */
 export async function liesPaketdatei(name: string): Promise<Response> {
   const geladen = await geladenesVerzeichnis();
   const pfad = await geraetepfad(name, geladen?.pfade);
   if (geladen) {
-    const speicher = await caches.open(geladen.name);
-    const antwort = await speicher.match(adresse(pfad));
+    const speicher = await cacheVon(geladen);
+    const antwort = await speicher?.match(adresse(pfad));
     if (antwort) return antwort;
     const datei = geladen.dateien.get(pfad);
     // Ohne Netz bleibt nur der Versuch unten; er meldet den Fehler.
-    const behalten = datei
+    const fehler = datei
       ? await behalte(geladen, datei).then(
-          () => true,
-          () => false,
+          () => null,
+          (grund: unknown) => grund,
         )
-      : false;
-    const nachgeladen = behalten ? await speicher.match(adresse(pfad)) : undefined;
+      : null;
+    const nachgeladen = await speicher?.match(adresse(pfad));
     if (nachgeladen) return nachgeladen;
+    if (datei && nurGeprueft(datei) && ladegrund(fehler) === "neueFassung") throw fehler;
   }
-  const antwort = await fetch(adresse(pfad));
-  if (!antwort.ok) throw new Spielfehler("fehler.paket.datei", { pfad, status: antwort.status });
-  // Fehlt eine Datei, liefert der Server statt 404 oft die Startseite (HTML, Status 200). Ein
-  // Porträt ohne Bild zeigte dann ein kaputtes Bild (Abspann: Owen Fisk, Ivy; 20.11.2026).
-  if (alsStartseite(pfad, antwort)) {
-    throw new Spielfehler("fehler.paket.datei", { pfad, status: KEINE_DATEI });
-  }
-  return antwort;
+  return holeVomServer(pfad);
 }
 
 /** Eine JSON-Datei des Pakets. */
@@ -375,12 +355,19 @@ function vergiss(): void {
 /**
  * Wie `paketdateiAlsAdresse`, aber null, wenn das Paket die Datei nicht enthält: für Bilder, die
  * nur mit der gekauften Grafik da sind (Figuren, Porträts). Ein geladenes Paket wird zuerst im
- * Verzeichnis gefragt, damit fehlende Bilder keine Anfragen an den Server auslösen.
+ * Verzeichnis gefragt, damit fehlende Bilder keine Anfragen an den Server auslösen. Wirft, wenn das
+ * Bild im Paket steht und gerade nur nicht lädt (Netz weg): Wer sich „fehlt“ merkt, darf das nicht
+ * merken (paketmerker.ts, bildMerkliste; N60).
  */
-export async function paketdateiAlsAdresseOderNull(pfad: string): Promise<string | null> {
+export async function paketdateiAlsAdresseWennDa(pfad: string): Promise<string | null> {
   const geladen = await geladenesVerzeichnis();
-  if (geladen && !geladen.pfade.has(paketpfad(pfad, geladen.pfade))) return null;
-  return paketdateiAlsAdresse(pfad).catch(() => null);
+  if (!geladen) return paketdateiAlsAdresse(pfad).catch(() => null);
+  return geladen.pfade.has(paketpfad(pfad, geladen.pfade)) ? paketdateiAlsAdresse(pfad) : null;
+}
+
+/** Wie `paketdateiAlsAdresseWennDa`, aber null auch dann, wenn das Bild gerade nicht lädt. */
+export function paketdateiAlsAdresseOderNull(pfad: string): Promise<string | null> {
+  return paketdateiAlsAdresseWennDa(pfad).catch(() => null);
 }
 
 /** Beobachter des Paketzustands (für useSyncExternalStore in der Startkarte). */

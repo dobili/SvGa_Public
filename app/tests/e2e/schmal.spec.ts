@@ -192,3 +192,48 @@ for (const schrift of ["100", "150"])
     }
     expect(funde).toEqual([]);
   });
+
+/**
+ * Wörter in Titeln, die über zwei Zeilen gehen; am Bindestrich darf umbrochen werden. In den schmalen
+ * Trainerkacheln dürfen lange Wörter ab 12 Buchstaben getrennt werden.
+ */
+function getrennteWoerter(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const titel = document.querySelectorAll(
+      ".rekord-text, .spielkachel-titel, .startkopf-satz, .startzeile-wert, .trainerkachel-name",
+    );
+    const funde: string[] = [];
+    for (const e of titel) {
+      const lauf = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      for (let knoten = lauf.nextNode(); knoten; knoten = lauf.nextNode()) {
+        for (const wort of (knoten.textContent ?? "").matchAll(/[\p{L}\d]+/gu)) {
+          const bereich = document.createRange();
+          bereich.setStart(knoten, wort.index);
+          bereich.setEnd(knoten, wort.index + wort[0].length);
+          const zeilen = new Set([...bereich.getClientRects()].map((r) => Math.round(r.top)));
+          const lang = e.matches(".trainerkachel-name") && wort[0].length >= 12;
+          if (zeilen.size > 1 && !lang) funde.push(wort[0]);
+        }
+      }
+    }
+    return funde;
+  });
+}
+
+for (const breite of [360, 375, 390, 412])
+  test(`${breite} px, normale Schrift: Titel trennen keine kurzen Wörter`, async ({ page }) => {
+    await page.setViewportSize({ width: breite, height: 800 });
+    const funde: string[] = [];
+    for (const b of HAUPTBILDSCHIRME) {
+      await starteImBrowser(page);
+      await b.oeffnen(page);
+      await page.waitForTimeout(250);
+      if (process.env.SCHMAL_FOTOS && b.name === "Training")
+        await page.screenshot({
+          path: `${process.env.SCHMAL_FOTOS}/training-${breite}.png`,
+          fullPage: true,
+        });
+      funde.push(...(await getrennteWoerter(page)).map((w) => `${b.name}: ${w}`));
+    }
+    expect(funde).toEqual([]);
+  });

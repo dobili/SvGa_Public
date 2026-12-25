@@ -1050,3 +1050,18 @@ a.knopf-zweit {
   /* Lange Adressen brechen um; bei großer Schrift ließ sich die Seite sonst seitlich schieben. */
   overflow-wrap: anywhere;
 }
+
+/* Titel in Kacheln und auf der Startseite trennen nur, wo es eng ist: unter 360 Pixeln oder mit
+   geänderter Schriftgröße (app/schriftgroesse.ts). Sonst trennte der Browser auch kurze Wörter, die in
+   die nächste Zeile passen (N48, 25.12.2026). Die Trainerkacheln sind auf jedem Handy gleich breit und
+   haben ihre eigene Regel (trainingslook.css). */
+@media (max-width: 359px) {
+  :is(.rekord-text, .spielkachel-titel, .startkopf-satz, .startzeile-wert) {
+    hyphens: auto;
+  }
+}
+
+:root[style*="--schriftfaktor"]
+  :is(.rekord-text, .spielkachel-titel, .startkopf-satz, .startzeile-wert) {
+  hyphens: auto;
+}

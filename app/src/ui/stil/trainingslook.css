@@ -217,7 +217,10 @@
   padding: 4px 10px 0;
   font-weight: 700;
   line-height: 1.2;
+  /* Nur lange Wörter trennen („Abweichungsmodus“ ist breiter als die Kachel), nicht „Röntgen“ (N48).
+     Browser ohne hyphenate-limit-chars trennen auch kürzere. */
   hyphens: auto;
+  hyphenate-limit-chars: 12 5 4;
   overflow-wrap: anywhere;
 }
 

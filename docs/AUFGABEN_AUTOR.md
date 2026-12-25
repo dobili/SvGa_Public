@@ -178,6 +178,10 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       vom Finale.
 - [ ] N3570. **App öffnen und neu laden (0.4.26, nur Beta):** Die App sollte auch bei schlechtem Netz nie mehr leer
       bleiben. Klappt das Laden nicht, erscheint ein Hinweis mit dem Knopf „Neu laden“.
+- [ ] N3584. **Ton im Hintergrund (0.4.30):** Je im Safari-Tab und in der installierten App: (1) Handy sperren und
+      entsperren, (2) zum Startbildschirm und zurück, (3) dasselbe mit Bluetooth-Kopfhörern. Musik und Geräusche
+      schweigen sofort und laufen beim Zurückkommen an derselben Stelle weiter (spätestens mit der ersten Berührung).
+      Der Abspielknopf auf dem Sperrbildschirm startet nichts.
 - [ ] N3583. **Englisch und schmale Bildschirme (0.4.29, nur Beta):** Auf Englisch bleiben Partie, Aufgabenrunde und
       Besprechung nach „Neu laden“ englisch, und Victoria heißt weiter Victoria. Hauptmenü und Erfolge sind ganz
       englisch, der englische Abspann heißt „Chessfare“. Beim Zugerraten ist die Zugliste lesbar (dunkelblau auf

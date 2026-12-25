@@ -128,7 +128,7 @@ Am Wegweiser „Riverton, 3 Meilen“ hängt eine Holztafel mit drei Diagrammen:
 === quinn_erstes_treffen ===
 ~ quinnGetroffen = true
 {not gueterzugGesehen: -> gueterzug ->}
-An einer Bude neben den Gleisen sitzt ein Mann in Uniform. Auf einer Kiste ein Brett und eine Uhr mit zwei Zifferblättern. #sprecher:erzaehler
+Neben den Gleisen steht ein Mann in Uniform. Vor ihm auf einer Kiste ein Brett und eine Uhr mit zwei Zifferblättern. #sprecher:erzaehler
 Pause. Zwanzig Minuten, dann kommt der Elfuhrsieben – wer will? #sprecher:schaffner #stimmung:laechelt
 {junoDabei():
     Ich! #sprecher:juno #stimmung:froh

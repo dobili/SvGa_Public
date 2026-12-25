@@ -166,10 +166,11 @@ Henrik's rowboat hangs on four ropes. Untie the wrong one and it all tips over. 
     -> END
 
 === taue_geloest ===
-One rope after another, and the boat glides up the slipway. #sprecher:erzaehler
+One rope after another, and the boat is free. #sprecher:erzaehler
 Henrik has run over from the inn and is already standing next to the boat. #sprecher:erzaehler #schwenk:henrikKai
 So you won't get wet feet next time you're in a boat. I've got two pairs. #sprecher:henrik #stimmung:laechelt
 He presses a pair of rubber boots into your hands. #sprecher:erzaehler #gehe:henrikKai>held
+Then you pull the boat up onto the quay together. #sprecher:erzaehler
 // Erst jetzt erledigt: Henrik steht als Figur am Boot, solange die Taue offen sind (12.12.2026).
 ~ taueErledigt = true
 -> END

@@ -128,7 +128,7 @@ On the signpost “Riverton, 3 miles” hangs a wooden board with three diagrams
 === quinn_erstes_treffen ===
 ~ quinnGetroffen = true
 {not gueterzugGesehen: -> gueterzug ->}
-At a hut beside the tracks sits a man in uniform. On a crate, a board and a clock with two faces. #sprecher:erzaehler
+Beside the tracks stands a man in uniform. In front of him, on a crate, a board and a clock with two faces. #sprecher:erzaehler
 Break time. Twenty minutes, then the eleven-oh-seven comes through – who's up? #sprecher:schaffner #stimmung:laechelt
 {junoDabei():
     Me! #sprecher:juno #stimmung:froh

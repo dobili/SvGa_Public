@@ -326,7 +326,7 @@ Rematch? I can stretch the break. #sprecher:gus #stimmung:laechelt
     -> edna_laden
 }
 ~ ednaGetroffen = true
-Behind a sales window full of screws, lanterns and bike chains stands an old lady with reading glasses. #sprecher:erzaehler
+In front of a shop window full of screws, lanterns and bike chains stands an old lady with reading glasses. #sprecher:erzaehler
 Edna. Hardware. #sprecher:edna #stimmung:stolz
 What you buy here holds. #sprecher:edna #stimmung:stolz
 {

@@ -3590,7 +3590,9 @@
               "art": "muenzen",
               "anzahl": 20
             }
-          ]
+          ],
+          "ansprechen": false,
+          "ansprechenGrund": "Beim zweiten Mal beginnt hier sofort die Partie oder Runde; „Ansehen“ ist das Ja dazu (N79)."
         }
       ]
     },
@@ -3643,7 +3645,9 @@
           "ziel": {
             "karte": "wegDesertSummit.diner",
             "objekt": "ereignisFunkschach"
-          }
+          },
+          "ansprechen": false,
+          "ansprechenGrund": "Beim zweiten Mal beginnt hier sofort die Partie oder Runde; „Ansehen“ ist das Ja dazu (N79)."
         },
         {
           "text": "quest.funkschach.schritt2",
@@ -3660,7 +3664,9 @@
               "art": "muenzen",
               "anzahl": 30
             }
-          ]
+          ],
+          "ansprechen": false,
+          "ansprechenGrund": "Beim zweiten Mal beginnt hier sofort die Partie oder Runde; „Ansehen“ ist das Ja dazu (N79)."
         }
       ]
     },
@@ -3685,7 +3691,9 @@
           "ziel": {
             "karte": "hochebene.schule",
             "objekt": "ereignisDiplom"
-          }
+          },
+          "ansprechen": false,
+          "ansprechenGrund": "Beim zweiten Mal beginnt hier sofort die Partie oder Runde; „Ansehen“ ist das Ja dazu (N79)."
         },
         {
           "text": "quest.bauerndiplom.schritt2",
@@ -3702,7 +3710,9 @@
               "art": "muenzen",
               "anzahl": 20
             }
-          ]
+          ],
+          "ansprechen": false,
+          "ansprechenGrund": "Beim zweiten Mal beginnt hier sofort die Partie oder Runde; „Ansehen“ ist das Ja dazu (N79)."
         }
       ]
     },

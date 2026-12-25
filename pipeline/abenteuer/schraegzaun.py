@@ -19,8 +19,10 @@ Verfahren (je Ecke ein Bild über ``ZELLEN`` Kacheln Breite und eine Kachel mehr
   unten an der Reihe des geraden Holms von ``Bottom_Middle``. An der Seite steht ein Eckpfosten aus
   ``Top_Left`` oder ``Bottom_Left`` (Spalten 0 bis 4), an den das Seitenstück (``Middle_Left``)
   anschließt.
-- **Wiese außen:** Was außerhalb des Bands liegt, bekommt die Graskachel der Szene (``wandart``
-  „gras“). So endet der Dielenboden am Geländer, auch wo der Kartenrand Boden zeigt.
+- **Wiese außen:** Was außerhalb des Bands liegt, bleibt leer; dort zeigt der Hintergrund die Wiese der
+  Szene mit ihrer Körnung (vorher deckte eine glatte Graskachel sie zu, im Winter grün auf Schnee;
+  Durchsicht Akt 2, 25.12.2026). Nur am Kartenrand, wo das Raster Boden zeigt (``rand_mit_boden``),
+  bekommt das Dreieck außen die Graskachel. So endet der Dielenboden am Geländer.
 - **Geraden:** ``gerade_oben`` trägt dasselbe Profil über die ganze Kachel, damit Holm und Fuß an der
   Schräge in derselben Reihe liegen und keine Graszeile zwischen Geländer und Dielen bleibt.
   ``gerade_unten`` und ``durchgang`` sind LimeZus Stücke mit Wiese in der untersten Reihe.
@@ -84,6 +86,14 @@ def ist_aussen(unten: bool, x: int, y: int, zellen: int = ZELLEN) -> bool:
     return (y - x - 1 >= len(PROFIL_REIHEN)) if unten else (x + y < K * zellen - 1)
 
 
+def rand_mit_boden(unten: bool, x: int, y: int, zellen: int = ZELLEN) -> bool:
+    """Ob das Pixel in der Randkachel liegt, unter der der Hintergrund Dielen statt Wiese zeigt.
+
+    Beispiel: oben links (0, 70) → ja (Kachel (0, 4)), (0, 40) → nein; unten links (0, 20) → ja.
+    """
+    return x // K == 0 and y // K == (1 if unten else zellen - 1)
+
+
 def ist_deck(unten: bool, i: int, j: int, zellen: int = ZELLEN) -> bool:
     """Ob die Kachel (i, j) im Bild einer linken Schräge Dielenboden ist (Raster „.“).
 
@@ -117,7 +127,7 @@ def pfosten(ecke: "Image.Image", seite: "Image.Image", hoehe: int) -> "Image.Ima
 
 
 def schraege(teile: dict, gras: "Image.Image", unten: bool, zellen: int = ZELLEN) -> "Image.Image":
-    """Das Bild einer linken Schräge: Wiese außen, geschertes Band, Eckpfosten an der Seite.
+    """Das Bild einer linken Schräge: außen leer (am Rand Wiese), geschertes Band, Eckpfosten an der Seite.
 
     Eingaben: ``teile`` mit den Bildern ``Top_Middle``/``Bottom_Middle``, ``Top_Left``/``Bottom_Left``
     und ``Middle_Left``; ``gras`` eine Kachel 16 × 16. Ausgabe: RGBA, 16·zellen × 16·(zellen + 1).
@@ -134,7 +144,7 @@ def schraege(teile: dict, gras: "Image.Image", unten: bool, zellen: int = ZELLEN
             reihe = bandreihe(unten, x, y, zellen)
             if reihe is not None:
                 px[x, y] = band[reihe][x % K]
-            elif ist_aussen(unten, x, y, zellen):
+            elif ist_aussen(unten, x, y, zellen) and rand_mit_boden(unten, x, y, zellen):
                 px[x, y] = wiese[x % K, y % K]
     if unten:
         bild.alpha_composite(pfosten(teile["Bottom_Left"], teile["Middle_Left"], K + PFOSTEN), (0, 0))

@@ -65,6 +65,24 @@ describe("Jahreszeit nach dem Stand", () => {
     expect(winterfremd("rv9PfuetzeKlein", "herbst")).toBe(false);
   });
 
+  it("lässt Pilzsammlerin und Picknick im Winter ruhen, andere Statisten nicht (Hinweis S2, 25.12.2026)", () => {
+    const karte = {
+      layers: [
+        {
+          objects: [
+            { name: "pilzsammlerin", type: "statist" },
+            { name: "picknickVater", type: "statist" },
+            { name: "vogelbeobachterin", type: "statist" },
+          ],
+        },
+      ],
+    };
+    const namen = (j: "winter_mild" | "herbst") =>
+      mitJahreszeit(karte, j).layers[0]?.objects.map((o) => o.name);
+    expect(namen("winter_mild")).toEqual(["vogelbeobachterin"]);
+    expect(namen("herbst")).toHaveLength(3);
+  });
+
   it("Hintergrund mit Jahreszeit nur, wenn sie von der Szene abweicht", () => {
     expect(hintergrundpfad("riverton.aussen", "tische-kaputt", "winter", null)).toBe(
       "grafik/karten/riverton.aussen-tische-kaputt.winter.png",

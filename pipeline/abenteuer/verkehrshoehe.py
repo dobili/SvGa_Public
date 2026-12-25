@@ -47,7 +47,8 @@ GEPRUEFT: dict[tuple[str, str], str] = {
     (
         "weg-ironwood-silicon-raststaette",
         "fernbus",
-    ): "Ereignisfahrt, die kein Dialog startet; im Spiel fährt sie nicht",
+    ): "Ankunft aus Ironwood (orte.json, Auslöser start): Der Bus setzt erst 17 Felder vor dem Halt ein "
+    "(einfahrt.ts), auf der Schnellstraße links der Schranke fährt er nie",
     (
         "weg-desert-summit-bergstrasse",
         "serpentineBus",

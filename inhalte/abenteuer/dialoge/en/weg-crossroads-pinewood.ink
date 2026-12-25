@@ -65,7 +65,7 @@ VAR ablauf = "szene"
 // Züge sagen; Ambroses Thema ohne Begleitung.
 ~ gretaGetroffen = true
 ~ varianteBlindschachGelernt = true
-A woman in an apron stands in front of a log cabin. Hikers are resting inside. They have no board, but they're playing. #sprecher:erzaehler #musik:aus
+A woman stands in front of a log cabin. Hikers are resting inside. They have no board, but they're playing. #sprecher:erzaehler #musik:aus
 Knight f3. #sprecher:greta #stimmung:nachdenklich
 d5. #sprecher:erzaehler
 A man calls it out from inside the cabin. #sprecher:erzaehler

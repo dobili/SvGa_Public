@@ -5,6 +5,10 @@ GEPRUEFT: Die Stelle passt, mit Grund. Bericht: docs/spiel/auftraege/auftritt_26
 """
 
 GEPRUEFT: dict[str, str] = {
+    "beamt:pruitt:ghost-town-saloon.fund_abzeichen@ghostTown.saloon": (
+        "Unter dem Szenenbild (Abend an der Mine) setzt die Zeile die Schlafenden an ihre Plätze für die "
+        "Nacht im Saloon; die Karte ist verdeckt (25.12.2026)"
+    ),
     "beamt:mamaBus:ironwood-aussen.weihnachten_folge@ironwood.aussen": (
         "Unter dem Szenenbild (Silvester am Werk) stellt die Zeile Mama zurück neben den Halt; die Karte "
         "ist verdeckt, und seit ihrem Weg zum Helden sind Wochen vergangen (23.12.2026)"

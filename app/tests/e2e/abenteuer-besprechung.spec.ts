@@ -273,6 +273,58 @@ test.describe("quer auf einem kleinen Handy", () => {
   });
 });
 
+/**
+ * Schmales Querformat (iPhone SE, 568 × 320; Fund N68, 25.12.2026): Der Satz lief hinter die Knöpfe zum
+ * Blättern, und die Knopfreihe war breiter als ihre Spalte, „ans Ende“ fehlte zur Hälfte.
+ */
+test.describe("schmal quer", () => {
+  test.use({ viewport: { width: 568, height: 320 }, isMobile: true, hasTouch: true });
+  test("Satz und Knöpfe überdecken sich nicht und bleiben in ihrer Spalte", async ({ page }) => {
+    test.slow();
+    await oeffneTagebuch(page, STAND);
+    await page.getByTestId("abenteuer-partie-besprechen").first().click();
+    const blase = page.getByTestId("abenteuer-besprechung-blase");
+    await expect(blase).toBeVisible({ timeout: 20000 });
+    await expect(page.getByTestId("abenteuer-besprechung-naechste")).toBeAttached();
+    const fotos = process.env.BESPRECHUNG_FOTOS;
+    if (fotos) await page.screenshot({ path: `${fotos}/besprechung-568.png` });
+    const lage = await page.evaluate(() => {
+      const r = (e: Element | null) => e?.getBoundingClientRect() ?? new DOMRect();
+      const spalte = r(document.querySelector(".abenteuer-partie-seite"));
+      const satz = r(document.querySelector(".abenteuer-besprechung-blase"));
+      const knoepfe = [...document.querySelectorAll(".abenteuer-partie-seite button")].map(r);
+      return {
+        rechts: Math.max(...knoepfe.map((k) => k.right)) - spalte.right,
+        // Finger brauchen Platz: jeder Blätterknopf mindestens 32 Pixel breit.
+        schmal: Math.min(
+          ...[...document.querySelectorAll(".abenteuer-huelle-blaettern button")].map(
+            (k) => r(k).width,
+          ),
+        ),
+        oben: Math.min(...knoepfe.map((k) => k.top)) - satz.bottom,
+        rollt: (() => {
+          const e = document.querySelector(".abenteuer-partie-seite");
+          return e ? e.scrollWidth - e.clientWidth : 0;
+        })(),
+      };
+    });
+    expect(lage.rechts).toBeLessThanOrEqual(0);
+    expect(lage.schmal).toBeGreaterThanOrEqual(32);
+    expect(lage.rollt).toBeLessThanOrEqual(0);
+    expect(lage.oben).toBeGreaterThanOrEqual(0);
+    // Auch die lange Frage ist ganz zu lesen, ohne zu rollen (Fund N81).
+    const satz = page.locator(".abenteuer-besprechung-blase p").filter({ visible: true });
+    for (let i = 0; i < 4 && !(await satz.innerText()).includes("besseren Weg zeigen"); i += 1)
+      await page.getByTestId("abenteuer-besprechung-naechste").click();
+    await expect(satz).toContainText("besseren Weg zeigen");
+    expect(await satz.evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
+    // Dabei bleiben die Blätterknöpfe ohne Rollen im Bild.
+    const letzter = page.locator(".abenteuer-huelle-blaettern button").last();
+    await expect(letzter).toBeInViewport({ ratio: 0.99 });
+    if (fotos) await page.screenshot({ path: `${fotos}/besprechung-568-frage.png` });
+  });
+});
+
 test("ohne Ankündigung kein „Besprechen“", async ({ page }) => {
   test.slow();
   const ohne = {

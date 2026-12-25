@@ -1,7 +1,7 @@
 // Gegnerstärke: Ziel-Elo, Stufe und Häufigkeit (docs/spiel/04_Architektur.md, Abschnitt 4).
 import { describe, expect, it } from "vitest";
 import { gerechneteStaerke, haeufigkeitZu, stufeZu, vorsprung, zielElo } from "./gegnerstaerke";
-import { gemesseneStaerke, leiterwert } from "./gemessenestaerke";
+import { EIGENHEITEN_KOSTEN, gemesseneStaerke, leiterwert } from "./gemessenestaerke";
 
 describe("zielElo", () => {
   it("rechnet Straße relativ zur aktuellen, Clubchef relativ zur Eingangswertung", () => {
@@ -85,8 +85,8 @@ describe("gerechneteStaerke", () => {
       { aktuell: null, eingang: null },
     );
     expect(stark.stufenJePhase.eroeffnung).toBe(10);
-    // Ab 1500 gilt die gemessene Stärke (R6a): Stufe 10 misst 3287, 3100 liegt darunter.
-    expect(stark.haeufigkeit).toBeCloseTo(1.14, 2);
+    // Ab 1500 gilt die gemessene Stärke (R6a): Stufe 10 misst 3287, 3100 + 90 liegt darunter.
+    expect(stark.haeufigkeit).toBeCloseTo(1.07, 2);
     const extrem = gerechneteStaerke(
       { staerke: { art: "fest", elo: 3100 } },
       { haeufigkeitsfaktor: 0.1, ueberheblich: 1 },
@@ -107,10 +107,12 @@ describe("gerechneteStaerke", () => {
       expect(stufe(elo).haeufigkeit).toBeCloseTo(haeufigkeitZu(elo), 2);
     }
     for (const elo of [1500, 1650, 1800, 2000, 2200, 2500]) {
-      expect(gemesseneStaerke(leiterwert(elo))).toBeCloseTo(elo, 0);
+      expect(gemesseneStaerke(leiterwert(elo))).toBeCloseTo(elo + EIGENHEITEN_KOSTEN, 0);
       expect(stufe(elo).zielElo).toBe(elo);
     }
-    expect(stufe(2200).stufenJePhase.mittelspiel).toBe(8);
+    expect(stufe(2200).stufenJePhase.mittelspiel).toBe(9);
+    // Kein Sprung nach unten an der Grenze: 1500 spielt nicht schwächer als 1499.
+    expect(leiterwert(1500)).toBeGreaterThanOrEqual(1499);
   });
 
   it("senkt den Vorsprung der Gegner auf E von 1400 bis 1900 auf die Hälfte (R4a)", () => {

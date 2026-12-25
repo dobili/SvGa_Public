@@ -137,7 +137,7 @@ Mit Zustand „abgelenkt“ 1,4: Clubchef 1 bei E = 800 → h = 0,76 · 1,4 = 1,
 
 ### R6a Gemessene Stärke ab Zielstärke 1500 (25.12.2026)
 
-- Ab Z = 1500 (`GEMESSEN_AB`) wählt das Spiel Stufe und Häufigkeit so, dass die gemessene Stärke des Gegners Z entspricht (`regeln/gemessenestaerke.ts`): Z wird erst in den Wert der Leiter übersetzt, dann gilt R6. Grundlage sind die Messungen der Stufen mit Maia (`engine/botstaerke-maia-daten.ts`), dazwischen gleichmäßig. Beispiel: Z = 2200 → Leiter etwa 2465, Stufe 8.
+- Ab Z = 1500 (`GEMESSEN_AB`) wählt das Spiel Stufe und Häufigkeit so, dass die gemessene Stärke des Gegners Z entspricht (`regeln/gemessenestaerke.ts`): Z wird erst in den Wert der Leiter übersetzt, dann gilt R6. Grundlage sind die Messungen der Stufen mit Maia (`engine/botstaerke-maia-daten.ts`), dazwischen gleichmäßig. Die Gegner der Geschichte spielen wegen Stil, Fehlergewichten und festen Eröffnungen etwa 90 schwächer als ihre reine Stufe (`EIGENHEITEN_KOSTEN`, gemessen an neun Zellen zu je 40 Partien, `zielstaerke.messung.ts`); so viel kommt auf das Ziel. Beispiel: Z = 2200 → gesucht 2290 → Leiter etwa 2635, Stufe 9.
 - Darunter bleibt die Leiter „300 je Stufe“, wie sie erprobt ist. Die Zahl ist dort eher ein Schwierigkeitsregler: Würde auch dort die gemessene zählen, gewönne ein 800er auf der Straße 43 statt 49 von 100 Partien.
 - Gerechnet wird immer mit Maia. Maia lädt im Abenteuer von selbst mit; ohne Maia läuft höchstens die erste Partie, bis das Laden fertig ist.
 

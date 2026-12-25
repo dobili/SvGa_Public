@@ -139,7 +139,7 @@ function gemerkt(k: Partiekennzahlen | null): Partiekennzahlen | null {
 
 /**
  * Das Urteil über die Stärke: der wahrscheinlichste Wert aus Startwert, Zügen und Ergebnissen.
- * Beispiel: Start 1500, keine Partie → 1500; drei Siege gegen 1500er ohne Züge → etwa 1690.
+ * Beispiel: Start 1500, keine Partie → 1500; drei Siege gegen 1500er ohne Züge → 1770.
  */
 export function anfangsurteil(anfang: Pick<Anfangsrechnung, "start" | "partien">): number {
   const zuege = anfang.partien
@@ -189,8 +189,9 @@ export function mitAnfangsurteil(stand: Abenteuerstand, quelle: Zugquelle): Aben
     if (p.zuege !== "offen") return p;
     const k = quelle(p.partieId);
     if (k === undefined) return p;
-    if (k) geschaetzt.set(p.partieId, schaetzung("rapid", k, 1).mitte);
-    return { ...p, zuege: gemerkt(k) };
+    const zuege = gemerkt(k);
+    if (zuege) geschaetzt.set(p.partieId, schaetzung("rapid", zuege, 1).mitte);
+    return { ...p, zuege };
   });
   const offen = partien.at(-1)?.zuege === "offen";
   const faellig = !offen && alt.geurteilt < partien.length;

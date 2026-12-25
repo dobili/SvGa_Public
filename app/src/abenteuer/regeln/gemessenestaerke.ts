@@ -20,6 +20,13 @@ const ERSTE = 1;
 const LETZTE = 10;
 /** Ab dieser Zielstärke gilt die gemessene Stärke statt der Leiter (Entscheidung, 25.12.2026). */
 export const GEMESSEN_AB = 1500;
+/**
+ * So viel schwächer als ihre reine Stufe spielen die Gegner der Geschichte: Stil, erhöhte
+ * Fehlergewichte und feste Eröffnungen kosten Stärke. Gemessen am 25.12.2026 an neun Zellen zu je
+ * 40 Partien (zielstaerke.messung.ts, Big Joe und Mira): im Mittel 88 unter der Zielstärke; die Bots
+ * der App liegen ähnlich weit unter ihrer Stufe.
+ */
+export const EIGENHEITEN_KOSTEN = 90;
 
 /** Die gemessene Stärke zu einem Wert der Leiter; unter Stufe 1 und über Stufe 10 der Randwert. */
 export function gemesseneStaerke(leiter: number, maia = true): number {
@@ -31,15 +38,18 @@ export function gemesseneStaerke(leiter: number, maia = true): number {
 
 /**
  * Der Wert auf der Leiter, bei dem ein Gegner so stark spielt, wie seine Zielstärke sagt.
- * Beispiel: 2200 → etwa 2465 (Stufe 8, etwas genauer); 1400 → 1400 (unter GEMESSEN_AB).
+ * Gerechnet wird mit EIGENHEITEN_KOSTEN über dem Ziel, damit der Gegner sein Ziel wirklich trifft.
+ * Beispiel: 2200 → gesucht 2290 → etwa 2635 (Stufe 9, etwas ungenauer); 1400 → 1400 (unter
+ * GEMESSEN_AB).
  * Sonderfall: Über der gemessenen Stufe 10 läuft die Leiter weiter (genauer, bis zur Grenze in R7).
  */
 export function leiterwert(zielstaerke: number): number {
   if (zielstaerke < GEMESSEN_AB) return zielstaerke;
+  const gesucht = zielstaerke + EIGENHEITEN_KOSTEN;
   for (let stufe = ERSTE; stufe < LETZTE; stufe++) {
     const [unten, oben] = [stufe, stufe + 1].map((n) => gemesseneStaerke(n * ELO_JE_STUFE));
-    if (unten === undefined || oben === undefined || zielstaerke > oben) continue;
-    return (stufe + (zielstaerke - unten) / (oben - unten)) * ELO_JE_STUFE;
+    if (unten === undefined || oben === undefined || gesucht > oben) continue;
+    return (stufe + (gesucht - unten) / (oben - unten)) * ELO_JE_STUFE;
   }
-  return LETZTE * ELO_JE_STUFE + zielstaerke - gemesseneStaerke(LETZTE * ELO_JE_STUFE);
+  return LETZTE * ELO_JE_STUFE + gesucht - gemesseneStaerke(LETZTE * ELO_JE_STUFE);
 }

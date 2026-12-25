@@ -141,6 +141,9 @@ describe("mitAnfangsurteil", () => {
     };
     const wert = mitAnfangsurteil(offen, () => STARK).protokoll[0]?.ergebnis.geschaetzteStaerke;
     expect(wert).toBe(schaetzung("rapid", STARK, 1).mitte);
+    // Zu wenige Züge sagen nichts: keine Schätzung im Protokoll (Hinweis des App-Chats).
+    const kurz = mitAnfangsurteil(offen, () => zuege(0.05, 97, 9)).protokoll[0]?.ergebnis;
+    expect(kurz?.geschaetzteStaerke).toBeNull();
   });
 });
 

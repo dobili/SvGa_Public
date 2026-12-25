@@ -83,7 +83,7 @@
           "von": 16,
           "bis": 21,
           "karte": "mapleFalls.park",
-          "feld": [18, 12],
+          "feld": [19, 12],
           "tut": "sitzt"
         },
         {
@@ -634,7 +634,7 @@
           "von": 12,
           "bis": 13,
           "karte": "cedarCreek.bibliothek",
-          "feld": [14, 9],
+          "feld": [22, 11],
           "tut": "sitzt"
         },
         {
@@ -1354,7 +1354,7 @@
           "von": 13,
           "bis": 15,
           "karte": "cedarCreek.bibliothek",
-          "feld": [14, 9],
+          "feld": [22, 11],
           "tut": "sitzt"
         },
         {
@@ -1686,7 +1686,7 @@
           "von": 11,
           "bis": 13,
           "karte": "lockport.gasthaus",
-          "feld": [13, 8],
+          "feld": [11, 8],
           "tut": "sitzt"
         },
         {
@@ -6818,7 +6818,7 @@
           "von": 14,
           "bis": 17,
           "karte": "lockport.gasthaus",
-          "feld": [3, 8],
+          "feld": [6, 8],
           "tut": "sitzt"
         },
         {
@@ -9251,7 +9251,7 @@
           "von": 10,
           "bis": 12,
           "karte": "cedarCreek.bibliothek",
-          "feld": [14, 9],
+          "feld": [22, 11],
           "tut": "sitzt"
         },
         {
@@ -9398,7 +9398,7 @@
           "von": 12,
           "bis": 14,
           "karte": "steinbruch.grube",
-          "feld": [26, 10],
+          "feld": [27, 10],
           "tut": "sitzt"
         },
         {

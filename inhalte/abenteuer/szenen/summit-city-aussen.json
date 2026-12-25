@@ -1458,7 +1458,7 @@
     {
       "name": "rentner",
       "typ": "statist",
-      "feld": [40, 38],
+      "feld": [32, 38],
       "eigenschaften": {
         "von": "40,38",
         "bis": "40,38",

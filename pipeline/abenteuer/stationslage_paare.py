@@ -30,23 +30,7 @@ VERSATZ_MINDESTENS = 6
 # Bekannte Paare (Karte, wer, wer), im Spiel angesehen am 25.12.2026: Die Person aus dem Tagesablauf sitzt
 # unsichtbar hinter der anderen. Behebung in den Daten (S2); die Liste wird nur kürzer, der Dauertest
 # meldet erledigte Einträge.
-OFFEN: frozenset[tuple[str, str, str]] = frozenset(
-    {
-        ("cedarCreek.bibliothek", "boateng", "samBibliothek"),
-        ("cedarCreek.bibliothek", "boateng", "student"),
-        ("cedarCreek.bibliothek", "botErik", "samBibliothek"),
-        ("cedarCreek.bibliothek", "botErik", "student"),
-        ("cedarCreek.bibliothek", "botMoritz", "samBibliothek"),
-        ("cedarCreek.bibliothek", "botMoritz", "student"),
-        ("cedarCreek.waschsalon", "botFrauSchulz", "mannMitZeitung"),
-        ("cedarCreek.waschsalon", "jonah", "mannMitZeitung"),
-        ("lockport.gasthaus", "botSamira", "wanderinBeimEssen"),
-        ("lockport.gasthaus", "botSvenja", "stammgast"),
-        ("mapleFalls.park", "abernathy", "rentner"),
-        ("steinbruch.grube", "botLars", "hargrove"),
-        ("summitCity.aussen", "sol", "rentner"),
-    }
-)
+OFFEN: frozenset[tuple[str, str, str]] = frozenset()
 
 
 def sitzbloecke(ablaeufe: dict) -> list[tuple[str, dict, set[int]]]:

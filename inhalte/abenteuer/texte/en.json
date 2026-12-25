@@ -110,6 +110,8 @@
   "uhr.hinweis.feierabend": "Lots of people are calling it a day.",
   "uhr.hinweis.abend": "Work's over: the workplaces are empty.",
   "warten.titel": "Wait …",
+  "warten.bis.stunde": "1 hour",
+  "warten.bis.zweiStunden": "2 hours",
   "warten.bis.morgen": "until morning",
   "warten.bis.mittag": "until noon",
   "warten.bis.abend": "until evening",

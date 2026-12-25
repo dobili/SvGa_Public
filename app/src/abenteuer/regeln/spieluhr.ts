@@ -146,6 +146,22 @@ export function naechsteStunde(spielminute: number, stunde: number): number {
   return heute > spielminute ? heute : heute + MINUTEN_JE_TAG;
 }
 
+/** Feste Spannen zum Warten in Stunden, zusätzlich zu den Tageszeiten (ZIELE). */
+const WARTESTUNDEN: Readonly<Record<string, number>> = { stunde: 1, zweiStunden: 2 };
+
+/**
+ * Die Spielminute nach dem Warten: eine oder zwei Stunden später oder die nächste Tageszeit.
+ * Warum die Stunden: Der Autor wartete bis Mittag und brauchte 13 Uhr (Henri macht von 12 bis 13 Uhr
+ * Pause, 25.12.2026); zwischen den Tageszeiten blieb nur Herumstehen.
+ * Beispiel: Tag 1, 12.10 Uhr, „stunde“ → 13.10 Uhr; 23 Uhr, „zweiStunden“ → Tag 2, 1 Uhr; 14 Uhr,
+ * „nacht“ → 22 Uhr.
+ */
+export function nachWarten(spielminute: number, ziel: string): number {
+  const stunden = WARTESTUNDEN[ziel];
+  if (stunden !== undefined) return spielminute + stunden * MINUTEN_JE_STUNDE;
+  return naechsteStunde(spielminute, ZIELE[ziel] ?? 0);
+}
+
 /**
  * Stunden nach dem Ziel einer Phase, in denen `#uhr:<phase>` die Uhr stehen lässt (Nachlauf).
  * Warum: Spieltest Akt 1 (7.12.2026, Bündel 3). Die Uhr geht nur vorwärts; `#uhr:abend` um 22 Uhr

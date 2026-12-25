@@ -110,6 +110,8 @@
   "uhr.hinweis.feierabend": "Viele machen jetzt Feierabend.",
   "uhr.hinweis.abend": "Feierabend: Die Arbeitsplätze sind leer.",
   "warten.titel": "Warten …",
+  "warten.bis.stunde": "1 Stunde",
+  "warten.bis.zweiStunden": "2 Stunden",
   "warten.bis.morgen": "bis Morgen",
   "warten.bis.mittag": "bis Mittag",
   "warten.bis.abend": "bis Abend",

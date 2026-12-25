@@ -9,9 +9,17 @@
  */
 import { useSyncExternalStore } from "react";
 
-/** Wohin gewartet wird (Stunde in regeln/spieluhr.ts, ZIELE). */
-export type Warteziel = "morgen" | "mittag" | "abend" | "nacht";
-export const WARTEZIELE: readonly Warteziel[] = ["morgen", "mittag", "abend", "nacht"];
+/** Wie lange oder bis wann gewartet wird (regeln/spieluhr.ts, nachWarten). */
+export type Warteziel = "stunde" | "zweiStunden" | "morgen" | "mittag" | "abend" | "nacht";
+/** In der Reihenfolge der Knöpfe: erst die kurzen Spannen, dann die Tageszeiten. */
+export const WARTEZIELE: readonly Warteziel[] = [
+  "stunde",
+  "zweiStunden",
+  "morgen",
+  "mittag",
+  "abend",
+  "nacht",
+];
 
 /** Was das Menü wissen muss: ob Warten geht und die Uhrzeit für die Anzeige. */
 export interface Wartelage {

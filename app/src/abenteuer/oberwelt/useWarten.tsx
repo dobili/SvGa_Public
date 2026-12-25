@@ -1,6 +1,6 @@
 /**
- * Warten und Ausruhen (Spieluhr, Wunsch des Autors, 22.11.2026): Im Spielmenü „Warten …“ bis
- * Morgen, Mittag, Abend oder Nacht; in der Welt an einer Bank „Ausruhen“ (dieselbe Wahl) und am
+ * Warten und Ausruhen (Spieluhr, Wunsch des Autors, 22.11.2026): Im Spielmenü „Warten …“ eine
+ * oder zwei Stunden (Wunsch des Autors, 25.12.2026) oder bis Morgen, Mittag, Abend oder Nacht; in der Welt an einer Bank „Ausruhen“ (dieselbe Wahl) und am
  * eigenen Bett „Schlafen bis morgen“. Geht nur in freier Oberwelt.
  *
  * Ablauf: Die Uhr springt auf die nächste solche Zeit (nie zurück, regeln/spieluhr.ts), dazu
@@ -13,7 +13,7 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { bettszene } from "../regeln/bettszene";
-import { naechsteStunde, spielminuteJetzt, spieltag, stundeJetzt, ZIELE } from "../regeln/spieluhr";
+import { nachWarten, spielminuteJetzt, spieltag, stundeJetzt } from "../regeln/spieluhr";
 import { tSpiel } from "../texte/texte";
 import { naechsterAufbauOhneAuftritt } from "./auftrittsgedaechtnis";
 import { szeneAus, type Oberweltkern } from "./kern";
@@ -69,7 +69,7 @@ export function useWarten(
     if (!stand) return;
     setzeAuswahl(false);
     const von = spielminuteJetzt(stand);
-    const nach = naechsteStunde(von, ZIELE[ziel] ?? 0);
+    const nach = nachWarten(von, ziel);
     const neu = { ...stand, position: kern.position(stand), spieluhr: nach };
     kern.merke(neu);
     geschrieben.current = kern.dienste.schreibeStand(neu);

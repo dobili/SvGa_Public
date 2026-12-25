@@ -6,7 +6,7 @@
  * Abhängigkeiten: i18n, schach/stellung.ts, schach/notation.ts.
  */
 import type { Color, Role } from "chessops/types";
-import { figurwort, sprache, t } from "../i18n/sprache";
+import { figurwort, sprache, t, tZahl } from "../i18n/sprache";
 import type { Figurenstand } from "../schach/angriffskarte";
 import type { Schlagzug } from "../schach/drohungen";
 import { sanInSprache } from "../schach/notation";
@@ -39,6 +39,14 @@ export function aufzaehlung(teile: readonly string[]): string {
 /** „einen Zug“ oder „3 Züge“ (Kapitel 8: „Beide Bauern brauchen zwei Züge“). */
 export function zugzahl(anzahl: number): string {
   return anzahl === 1 ? t("text.einZug") : t("text.zuege", { anzahl });
+}
+
+/**
+ * „einem Zug“ oder „3 Zügen“ nach „in“ (Dativ), wo zugzahl „einen Zug“ und „3 Züge“ sagt.
+ * Beispiel: Abb. 8.1: „Sicherer Weg nach d4 in 4 Zügen“.
+ */
+export function zugzahlNachIn(anzahl: number): string {
+  return tZahl("text.zuegeNachIn", anzahl, { anzahl });
 }
 
 /** „einen Punkt“ oder „2 Punkte“ (Kapitel 1: Bauer 1, Springer und Läufer 3, Turm 5, Dame 9). */

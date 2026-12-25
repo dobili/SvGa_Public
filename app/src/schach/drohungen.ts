@@ -13,13 +13,13 @@
  * Material gewinnen oder mattsetzen würde“); Kapitel 7, Schritt 2.
  */
 import { attacks, ray } from "chessops/attacks";
-import type { Board } from "chessops/board";
 import type { Chess } from "chessops/chess";
 import { makeSan } from "chessops/san";
 import { SquareSet } from "chessops/squareSet";
 import type { Color, Move, NormalMove, Role, Square } from "chessops/types";
 import { makeUci, opposite, parseUci, squareRank } from "chessops/util";
 import { abtausch } from "./abtausch";
+import { fesselndeFigur } from "./schlagfesselung";
 import { FIGURENWERT } from "./stellung";
 
 /** Ein Zug mit Herkunft, Ziel und Schreibweise (SAN englisch wie in den Daten, dazu UCI). */
@@ -162,29 +162,6 @@ function nachZug(regeln: Chess, zug: Move): Chess {
   const kopie = regeln.clone();
   kopie.play(zug);
   return kopie;
-}
-
-/**
- * Die Figur, die eine Figur an den eigenen König fesselt, sodass sie nicht auf `ziel` schlagen
- * darf, oder null.
- *
- * Regel: Kapitel 2 (absolute Fesselung): Die Figur steht zwischen dem eigenen König und einer
- * gegnerischen Langschrittfigur. Schlagen darf sie nur entlang der Fesselungslinie.
- * Beispiel: Abb. 2.25: Der Springer c3 ist an den König e1 gefesselt (Lb4) und deckt e4 nicht,
- * deshalb gewinnt 7... Sxe4 den Bauern.
- */
-function fesselndeFigur(brett: Board, feld: Square, ziel: Square): Square | null {
-  const figur = brett.get(feld);
-  const koenig = figur ? brett.kingOf(figur.color) : undefined;
-  if (!figur || koenig === undefined || figur.role === "king") return null;
-  const linie = ray(koenig, feld);
-  if (linie.isEmpty() || linie.has(ziel)) return null;
-  const ohne = brett.occupied.without(feld);
-  for (const stand of linie.intersect(brett[opposite(figur.color)])) {
-    const fessler = brett.get(stand);
-    if (fessler && attacks(fessler, stand, ohne).has(koenig)) return stand;
-  }
-  return null;
 }
 
 /** Gesperrte Figuren für abtausch(): Felder und, wo es eine Fesselung ist, die fesselnde Figur. */

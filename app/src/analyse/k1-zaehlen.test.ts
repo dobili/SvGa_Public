@@ -76,4 +76,24 @@ describe("k1-zaehlen nennt Figuren und Bilanz wie das Buch", () => {
     const { ergebnis } = zaehleInAbbildung("1.26", "d4");
     expect(ergebnis.markierungen).toContainEqual({ typ: "feld", farbe: "rot", feld: "d4" });
   });
+
+  it("nennt einen an den König gefesselten Verteidiger und rechnet ihn nicht mit (wie Abb. 2.25)", () => {
+    const stellung = stellungAusFen(
+      "r1bqk2r/pppp1ppp/2n2n2/8/1b1PP3/1PN5/P4PPP/R1BQKBNR w KQkq - 0 6",
+    );
+    const ziel = feldAusName("e4");
+    if (!stellung.ok || ziel === null) throw new Error("Stellung nicht lesbar");
+    const { fazit, befunde } = zaehle(stellung.wert, ziel);
+    expect(befunde[1]?.zeilen).toEqual(["Springer c3"]); // gezählt wird er weiter
+    expect(fazit).toBe(
+      "1 gegen 1: Schwarz gewinnt mit Sxe4 Material: +1 Bauerneinheit. An den König gefesselt und schlägt hier nicht mit: Springer c3.",
+    );
+  });
+
+  it("ein gefesselter Angreifer kann nicht schlagen", () => {
+    const stellung = stellungAusFen("4k3/8/8/8/1b6/2N5/4p3/4K3 w - - 0 1");
+    const ziel = feldAusName("e2");
+    if (!stellung.ok || ziel === null) throw new Error("Stellung nicht lesbar");
+    expect(zaehle(stellung.wert, ziel).fazit).toContain("schlägt hier nicht mit: Springer c3.");
+  });
 });

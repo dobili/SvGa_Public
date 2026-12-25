@@ -11,6 +11,7 @@ import {
   stellungVon,
   verlaufBis,
 } from "../../schach/buchabbildungen.testhilfe";
+import { stellungAusFen } from "../../schach/stellung";
 import { phasenregel } from "../../schach/phase";
 import { mitLeerfall, WERKZEUGE_MIT_LEERFALL } from "./leerfall";
 
@@ -30,8 +31,8 @@ function karte(id: string, nummer: string) {
 }
 
 describe("Leerfälle der Werkzeugkarten (U12)", () => {
-  it("14 Werkzeuge haben eine Bedingung (das Turmendspiel hat seine Sätze schon)", () => {
-    expect(WERKZEUGE_MIT_LEERFALL).toHaveLength(14);
+  it("15 Werkzeuge haben eine Bedingung (das Turmendspiel hat seine Sätze schon)", () => {
+    expect(WERKZEUGE_MIT_LEERFALL).toHaveLength(15);
   });
 
   it("Abb. 8.2 (Damen am Brett): Opposition, Schlüsselfelder und Quadrat greifen nicht", () => {
@@ -79,5 +80,22 @@ describe("Leerfälle der Werkzeugkarten (U12)", () => {
         `${id} ${nummer}`,
       ).not.toContain(e.fazit);
     }
+  });
+
+  it("Planfrage 1 „Wo?“ schweigt im Endspiel ohne Bauernplan (reines Turmendspiel)", () => {
+    const s = stellungAusFen("8/5k2/8/8/8/8/5K2/4R3 w - - 0 1");
+    if (!s.ok) throw new Error("Stellung nicht lesbar");
+    const e = wende("k6-wo", { stellung: s.wert, perspektive: "white" });
+    if (!e) throw new Error("k6-wo fehlt");
+    const leer = mitLeerfall(e, { stellung: s.wert, regel: phasenregel(false) });
+    expect(leer.fazit).toMatch(/^Planfrage 1 gilt .* Hier nicht: Es ist Endspiel\.$/);
+    expect(leer.befunde).toEqual([]);
+  });
+
+  it("die Skelette des Buches behalten ihren Plan (Abb. 6.2, 6.8 bis 6.10) und die Planbilanzen", () => {
+    const skelette = ["6.2", "6.8", "6.9", "6.10"];
+    const bilanzen = bilanzfaelle("plan").map((f) => f.abbildung);
+    for (const nummer of [...skelette, ...bilanzen])
+      expect(karte("k6-wo", nummer).fazit, nummer).not.toContain("Hier nicht");
   });
 });

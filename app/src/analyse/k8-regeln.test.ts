@@ -9,6 +9,7 @@ import { elementarmattWerkzeug } from "./k8-elementarmatt";
 import { opposition } from "./k8-opposition";
 import { quadratregel } from "./k8-quadrat";
 import { regeln } from "./k8-regeln";
+import { zugzahlNachIn } from "./texte";
 
 function regel(nummer: string, nr: number): readonly string[] {
   const s = stellungVon(nummer);
@@ -19,7 +20,7 @@ describe("k8-regeln", () => {
   it("Abb. 8.1 (Damen getauscht): Regel 1 und 5, der König g1 gehört nach vorn, Weg ins Zentrum", () => {
     expect(regel("8.1", 1)).toEqual([
       "Der König steht auf g1 (eigene 1. Reihe).",
-      "Sicherer Weg nach d4 in 4 Züge: f1–e2–d3–d4 (goldene Pfeile).",
+      "Sicherer Weg nach d4 in 4 Zügen: f1–e2–d3–d4 (goldene Pfeile).",
     ]);
     expect(regel("8.1", 5)).toEqual([
       "Der König g1 steht noch hinter den Bauern: Im Endspiel gehört er nach vorn.",
@@ -31,6 +32,12 @@ describe("k8-regeln", () => {
       von: "g1",
       nach: "f1",
     });
+  });
+
+  it("nach „in“ steht der Dativ: in einem Zug, in 2 Zügen", () => {
+    expect([1, 2].map(zugzahlNachIn)).toEqual(["einem Zug", "2 Zügen"]);
+    const s = stellungVon("8.1");
+    expect(regeln(s, s.amZug).fazit).not.toMatch(/in (einen Zug|\d+ Züge\b)/);
   });
 
   it("Abb. 8.2 (Damen am Brett): Regel 1 mahnt, Regel 4 zählt den Mehrbauern", () => {
@@ -82,11 +89,11 @@ describe("Kalibrierung Kapitel 8 (Übungen 8.55 bis 8.66)", () => {
   });
 
   it("8.60: 1. Kc3! ist der erste Schritt zum Schlüsselfeld c5", () => {
-    expect(regel("8.60", 1)[1]).toBe("Sicherer Weg nach c5 in 3 Züge: c3–c4–c5 (goldene Pfeile).");
+    expect(regel("8.60", 1)[1]).toBe("Sicherer Weg nach c5 in 3 Zügen: c3–c4–c5 (goldene Pfeile).");
   });
 
   it("8.61: 1. Kb6 führt zum Schlüsselfeld b7 des Randbauern", () => {
-    expect(regel("8.61", 1)[1]).toBe("Sicherer Weg nach b7 in 2 Züge: b6–b7 (goldene Pfeile).");
+    expect(regel("8.61", 1)[1]).toBe("Sicherer Weg nach b7 in 2 Zügen: b6–b7 (goldene Pfeile).");
   });
 
   it("8.62: Regel 4 rät mit Mehrmaterial zum Figurentausch (1. Txe8!)", () => {

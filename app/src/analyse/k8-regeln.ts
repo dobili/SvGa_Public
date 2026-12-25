@@ -22,7 +22,7 @@ import { schluesselfelder } from "../schach/schluesselfelder";
 import { feldAusName, feldname, FIGURENWERT, gegner, type Stellung } from "../schach/stellung";
 import { hinweistext, lagetext } from "./k8-opposition";
 import { profil } from "./stellungsprofil";
-import { aufzaehlung, farbname, punktzahl, zugtext, zugzahl } from "./texte";
+import { aufzaehlung, farbname, punktzahl, zugtext, zugzahl, zugzahlNachIn } from "./texte";
 import type { Befund, Markierung, Werkzeug, Werkzeugergebnis } from "./werkzeug";
 
 /** Die Überschriften der sechs Regeln. */
@@ -83,7 +83,7 @@ function regel1(
     zeilen.push(
       t("regeln.r1.weg", {
         ziel: feldname(weg.ziel),
-        zuege: zugzahl(weg.weg.length),
+        zuege: zugzahlNachIn(weg.weg.length),
         weg: weg.weg.map(feldname).join("–"),
       }),
     );
@@ -233,7 +233,7 @@ export function regeln(stellung: Stellung, eigen: Color): Werkzeugergebnis {
     befunde,
     fazit:
       weg && weg.weg.length > 0 && koenig !== undefined
-        ? t("regeln.fazitWeg", { ziel: feldname(weg.ziel), zuege: zugzahl(weg.weg.length) })
+        ? t("regeln.fazitWeg", { ziel: feldname(weg.ziel), zuege: zugzahlNachIn(weg.weg.length) })
         : t("regeln.fazit"),
     markierungen: markierungen(koenig, weg?.weg ?? []),
     stufen: [kennungen.slice(0, 2), kennungen.slice(0, 4), kennungen],

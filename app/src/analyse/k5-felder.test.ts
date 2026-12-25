@@ -3,6 +3,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { stellungVon } from "../schach/buchabbildungen.testhilfe";
+import { stellungAusFen } from "../schach/stellung";
 import { felder } from "./k5-felder";
 
 function zeilen(nummer: string, kennung: string): readonly string[] {
@@ -73,5 +74,12 @@ describe("k5-felder", () => {
     expect(zeilen("5.3", "koenig")).toEqual([
       "Noch nicht rochiert: Der Schild entsteht erst mit der Rochade.",
     ]);
+  });
+
+  it("das Fazit zählt nur goldene, freie Felder (d4 besetzt, d6 nicht erreichbar)", () => {
+    const s = stellungAusFen("r2q1rk1/pp2bppp/2n1bn2/3p4/3N4/2N1B3/PPP1BPPP/R2Q1RK1 w - - 0 1");
+    if (!s.ok) throw new Error("Stellung nicht lesbar");
+    expect(felder(s.wert, "white").fazit).toContain("freie starke Felder in Gold: 0");
+    expect(felder(s.wert, "black").fazit).toContain("freie starke Felder in Gold: 2"); // c4, e4
   });
 });

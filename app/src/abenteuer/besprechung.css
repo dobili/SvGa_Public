@@ -31,8 +31,8 @@
 
 /* Feste Höhe (8.12.2026): Der längste Satz liegt unsichtbar in derselben Rasterzelle wie der
    sichtbare; hoch höchstens sechs Zeilen, quer ohne Grenze, weil dort die Spalte rollt. Bei vier
-   Zeilen endete ein Satz vorzeitig, ohne Zeichen, dass er weitergeht (Prüfer, 25.12.2026). Die Blase blendet nicht bei jedem Halbzug neu
-   ein, weil sie immer steht. */
+   Zeilen endete ein Satz vorzeitig, ohne Zeichen, dass er weitergeht (Prüfer, 25.12.2026). Die Blase
+   blendet nicht bei jedem Halbzug neu ein, weil sie immer steht. */
 .abenteuer-besprechung-zeilen {
   display: grid;
   flex: 1;
@@ -93,10 +93,30 @@
   outline: 2px solid var(--gold);
 }
 
+/* Quer hält das unsichtbare Maß vier Zeilen frei, damit die Blätterknöpfe auf kleinen Handys
+   (667 × 375) im Bild bleiben. Ein längerer Satz steht trotzdem ganz da: Die Blase wächst, die
+   Spalte rollt, und die Knöpfe bleiben unten vor ihr stehen. */
 @media (min-aspect-ratio: 5/4) and (min-width: 600px),
   (orientation: landscape) and (max-height: 600px) {
   .abenteuer-besprechung-blase p {
     max-height: none;
+  }
+
+  .abenteuer-besprechung-blase .abenteuer-besprechung-mass {
+    max-height: calc(4 * 1.35em);
+  }
+
+  /* Ohne den großen Rand unten (Platz für die Kartenleiste der Partie): Die Knöpfe stünden sonst
+     mitten in der Spalte, und „Zeig es mir“ lugte darunter hervor. */
+  .abenteuer-huelle.abenteuer-huelle-besprechung .abenteuer-partie-seite {
+    padding-bottom: var(--raster);
+  }
+
+  .abenteuer-huelle-besprechung .abenteuer-huelle-blaettern {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background: var(--navy);
   }
 }
 

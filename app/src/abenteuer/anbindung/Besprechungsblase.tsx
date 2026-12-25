@@ -5,11 +5,13 @@
  *
  * Wie: Die Blase legt den längsten Satz der Besprechung unsichtbar unter den sichtbaren Text
  * (gleiche Rasterzelle). So richtet sich die Höhe nach diesem Satz, hoch höchstens sechs Zeilen
- * (besprechung.css, längere Sätze rollen in der Blase), quer ohne Grenze. Ohne eigenen Satz steht gedämpft der
- * Zug in Worten („12. Sf3“) oder „…“ da, mit Porträt.
+ * (besprechung.css, längere Sätze rollen in der Blase). Quer hält das Maß vier Zeilen frei, ein längerer
+ * Satz lässt die Blase wachsen, und die Spalte rollt; mit jedem neuen Satz steht sie wieder oben. Ohne
+ * eigenen Satz steht gedämpft der Zug in Worten („12. Sf3“) oder „…“ da, mit Porträt.
  * Rolle im Gesamtbild: nur von Besprechung.tsx benutzt. Abhängigkeiten: dialog/Portraet.tsx,
  * regeln/abwesenheit.ts, texte/texte.ts.
  */
+import { useEffect, useRef } from "react";
 import { Portraet } from "../dialog/Portraet";
 import { AMBROSE } from "../regeln/abwesenheit";
 import { tSpiel } from "../texte/texte";
@@ -28,8 +30,15 @@ export function Besprechungsblase(props: {
 }) {
   const { text, ruhig, mass, mitAmbrose } = props;
   const zeile = text || ruhig || RUHIGE_ZEILE;
+  const blase = useRef<HTMLDivElement>(null);
+  // Wer im langen Satz gerollt hat, sieht den nächsten sonst nicht (quer, Prüfer 25.12.2026).
+  useEffect(() => {
+    const spalte = blase.current?.closest(".abenteuer-partie-seite");
+    if (spalte) spalte.scrollTop = 0;
+  }, [zeile]);
   return (
     <div
+      ref={blase}
       className="abenteuer-besprechung-blase"
       data-erscheinung={mitAmbrose ? "geist" : "notiz"}
       data-ruhig={text ? undefined : "ja"}

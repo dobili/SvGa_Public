@@ -78,8 +78,16 @@ function freiesFeldUm(mitte: Feld, u: Umgebung): Feld | null {
 }
 
 /**
+ * Drehungen der Fluchtrichtung in Achtelkreisen: erst geradeaus weg, dann schräg, zur Seite und
+ * zuletzt über den Helden hinweg.
+ */
+const DREHUNGEN: readonly number[] = [0, 1, -1, 2, -2, 3, -3, 4];
+
+/**
  * Landeziel FLUGWEITE Kacheln vom Helden weg, in Richtung vom Helden zum Vogel (etwas gestreut),
- * auf einem freien Feld. Sonderfall: Steht der Held genau auf ihm, fliegt er nach oben weg.
+ * auf einem freien Feld. Ist dort nichts frei, sucht er schräg, zur Seite und zuletzt hinter dem
+ * Helden: Am Kai liegt geradeaus weg oft nur Wasser, dort blieb der Pelikan bis zum 25.12.2026
+ * sitzen oder lief ein Stück. Sonderfall: Steht der Held genau auf ihm, fliegt er nach oben weg.
  */
 export function landeziel(b: Pick<Bewegung, "x" | "y">, u: Umgebung): Feld | null {
   const dx = b.x - u.held.x;
@@ -87,11 +95,17 @@ export function landeziel(b: Pick<Bewegung, "x" | "y">, u: Umgebung): Feld | nul
   const laenge = Math.hypot(dx, dy) || 1;
   const streu = (u.zufall() - 1 / 2) * 2;
   const [rx, ry] = dx === 0 && dy === 0 ? [0, -1] : [dx / laenge, dy / laenge];
-  const ziel = {
-    x: Math.round(u.held.x + (rx - (ry * streu) / 2) * FLUGWEITE),
-    y: Math.round(u.held.y + (ry + (rx * streu) / 2) * FLUGWEITE),
-  };
-  return freiesFeldUm(ziel, u);
+  for (const achtel of DREHUNGEN) {
+    const [cos, sin] = [Math.cos((achtel * Math.PI) / 4), Math.sin((achtel * Math.PI) / 4)];
+    const [x, y] = [rx * cos - ry * sin, rx * sin + ry * cos];
+    const ziel = {
+      x: Math.round(u.held.x + (x - (y * streu) / 2) * FLUGWEITE),
+      y: Math.round(u.held.y + (y + (x * streu) / 2) * FLUGWEITE),
+    };
+    const frei = freiesFeldUm(ziel, u);
+    if (frei) return frei;
+  }
+  return null;
 }
 
 /** Fliegt geradewegs auf das Ziel zu; true, wenn er angekommen ist. */
@@ -107,10 +121,16 @@ function fliegeZu(b: Bewegung, ziel: Feld, weite: number): boolean {
   return abstand(b, ziel) <= ANGEKOMMEN;
 }
 
-/** Startet einen Flug zu `ziel`. */
+/**
+ * Startet einen Flug zu `ziel`. Wer eben noch am Boden vor einem besetzten Feld wartete, wartet
+ * nicht mehr: Sonst galt er den ganzen Flug lang als stehend, und sein Standbild glitt über die
+ * Karte (Befund des Autors 25.12.2026, Pelikane am Kai).
+ */
 function starte(b: Bewegung, ziel: Feld): void {
   b.fliegt = true;
   b.flieht = true;
+  b.verscheucht = false;
+  b.wartet = 0;
   b.ziel = ziel;
   b.pause = 0;
 }

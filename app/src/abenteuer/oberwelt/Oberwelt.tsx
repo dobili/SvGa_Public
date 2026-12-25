@@ -123,7 +123,7 @@ export function Oberwelt() {
     offenerLaden !== null;
   const schluss = useSchlussseiten(k, !andereFenster, dialoge); // Aktseite, Abspann
   const kartenfrei = welt !== null && !andereFenster && !schluss.offen && meldung === null;
-  const vorstellung = useKartenvorstellung(k, kartenfrei); // neue Karte einblenden
+  const vorstellung = useKartenvorstellung(k, kartenfrei, deckwahl !== null); // neue Karte einblenden
   const fensterOffen = andereFenster || schluss.offen || vorstellung.offen;
   useEffect(() => {
     szeneAus(spiel)?.laufenErlaubt(!fensterOffen);
@@ -226,7 +226,7 @@ export function Oberwelt() {
           andereHoeren={() => andereHoerenIn(k)}
         />
       )}
-      {deckwahl && welt && (
+      {deckwahl && welt && !vorstellung.offen && (
         <Deckwahl
           besitz={stand.karten}
           sorten={welt.daten.karten}

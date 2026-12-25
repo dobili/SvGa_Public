@@ -6,7 +6,7 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 
 const DIALOGE = fileURLToPath(new URL("../../../inhalte/abenteuer/dialoge/", import.meta.url));
@@ -41,26 +41,45 @@ function laengsterSatz(sprache: string): string {
   return zeilen.reduce((a, b) => (b.length > a.length ? b : a), "");
 }
 
+/**
+ * Wartet, bis das Dialogfenster fertig gerollt ist. Unter Last rollte es länger als eine feste Pause;
+ * der nächste Tipp kam dann schon am Ende an und blätterte weiter.
+ */
+async function rolltNicht(page: Page): Promise<void> {
+  const lage = () => page.getByTestId("abenteuer-dialog").evaluate((f) => f.scrollTop);
+  let vorher = -1;
+  await page.waitForTimeout(300);
+  await expect
+    .poll(
+      async () => {
+        const jetzt = await lage();
+        const steht = jetzt === vorher;
+        vorher = jetzt;
+        return steht;
+      },
+      { intervals: [200] },
+    )
+    .toBe(true);
+  await page.waitForTimeout(100); // der Pfeil folgt dem Rollen
+}
+
+/**
+ * Tippt auf die sichtbare Stelle des Textes wie ein Finger. `click()` rollt das Element vorher selbst
+ * in die Mitte; damit stand der Satz am Ende, und der Tipp blätterte weiter.
+ */
+async function tippeSichtbar(text: Locator, page: Page): Promise<void> {
+  const [t, f] = [
+    await text.boundingBox(),
+    await page.getByTestId("abenteuer-dialog").boundingBox(),
+  ];
+  const oben = Math.max(t?.y ?? 0, f?.y ?? 0);
+  await page.mouse.click((t?.x ?? 0) + (t?.width ?? 0) / 2, oben + 30);
+}
+
 async function oeffneGespraech(page: Page): Promise<void> {
   await starteMitStand(page, STAND);
   await page.getByTestId("abenteuer-aktion").click({ timeout: 15_000 });
   await expect(page.getByTestId("abenteuer-dialog")).toBeVisible({ timeout: 10_000 });
-}
-
-/**
- * Wartet, bis das sanfte Rollen steht. Eine feste halbe Sekunde reichte auf einem ausgelasteten
- * Rechner nicht: Das Rollen endete zwischen Blick auf den Pfeil und Tipp, und der Tipp ging schon
- * zum nächsten Satz (25.12.2026).
- */
-async function rollenFertig(page: Page): Promise<void> {
-  const stelle = () => page.getByTestId("abenteuer-dialog").evaluate((f) => f.scrollTop);
-  let [vorher, ruhig] = [-1, 0];
-  while (ruhig < 3) {
-    await page.waitForTimeout(150);
-    const jetzt = await stelle();
-    ruhig = jetzt === vorher ? ruhig + 1 : 0;
-    vorher = jetzt;
-  }
 }
 
 for (const [breite, hoehe] of [
@@ -93,8 +112,8 @@ for (const [breite, hoehe] of [
           path: `${process.env.ROLLTEXT_FOTOS}/${sprache}-${breite}-oben.png`,
         });
       for (let i = 0; i < TIPPS && (await mehr.count()) > 0; i++) {
-        await (i % 2 ? text : weiter).click();
-        await rollenFertig(page);
+        await (i % 2 ? tippeSichtbar(text, page) : weiter.click());
+        await rolltNicht(page);
       }
       await expect(mehr).toHaveCount(0);
       // Noch derselbe Satz, sein Ende steht frei über „Weiter“.

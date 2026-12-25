@@ -157,6 +157,12 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
       await ergebnis.getByRole("button", { name: "Weiter", exact: true }).click();
       continue;
     }
+    // „Neue Karte!“ stellt den Fingerzeig vor, bevor er zur Wahl steht (25.12.2026).
+    const neueKarte = page.getByTestId("abenteuer-neuekarte-weiter");
+    if (await neueKarte.isVisible()) {
+      await neueKarte.click();
+      continue;
+    }
     const naechste = page.getByRole("button", { name: "Weiter", exact: true });
     if ((await page.getByTestId("trainerrunde").isVisible()) && (await naechste.isVisible())) {
       await naechste.click();

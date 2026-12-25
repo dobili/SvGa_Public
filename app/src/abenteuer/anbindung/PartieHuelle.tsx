@@ -61,8 +61,10 @@ import {
   variantenstellung,
   variantenzaehler,
 } from "../../spiel/varianten/variantenbrett";
+import { Aufgabeangebot } from "./Aufgabeangebot";
 import { Aufgabefrage } from "./Aufgabefrage";
 import { useKurzsperre } from "./useKurzsperre";
+import { bietetAufgabeAn } from "../regeln/aufgabeangebot";
 import { useVariantenbereit } from "../../ui/komponenten/partie/useVariantenbereit";
 import { Testleiste } from "./Testleiste";
 import { useBlindhuelle } from "./blinddarstellung";
@@ -81,11 +83,18 @@ function gegenfarbe(farbe: Farbe): Farbe {
  */
 function Spielfuss({ s, gegner, wertet }: { s: Partiesteuerung; gegner: string; wertet: boolean }) {
   const [frage, setzeFrage] = useState(false);
+  // Ambrose bietet in der ersten Partie einmal an aufzugeben; ein Zug auf dem Brett lehnt auch ab.
+  const angebot = s.partie !== null && bietetAufgabeAn(s.partie);
+  const [angeboten, setzeAngeboten] = useState<"offen" | "vorbei" | null>(null);
+  if (angebot && angeboten === null) setzeAngeboten("offen");
+  if (!angebot && angeboten === "offen") setzeAngeboten("vorbei");
   // Ein doppelter Tipp auf „Weiter“ davor traf sonst „Aufgeben“ (useKurzsperre.ts).
   const bereit = useKurzsperre();
   if (frage) {
     return <Aufgabefrage beiJa={s.gibAuf} beiNein={() => setzeFrage(false)} />;
   }
+  if (s.partie && angebot && angeboten === "offen")
+    return <Aufgabeangebot partie={s.partie} beiNein={() => setzeAngeboten("vorbei")} />;
   return (
     <section className="abenteuer-huelle-fuss">
       {!wertet && (

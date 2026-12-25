@@ -169,6 +169,11 @@
   font-size: var(--groesse-klein);
 }
 
+.admin-meldungsfoto {
+  display: block;
+  max-width: 100%;
+}
+
 .admin-bearbeiten {
   display: flex;
   flex-wrap: wrap;

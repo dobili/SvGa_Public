@@ -13,12 +13,16 @@
  * Abhängigkeiten: betahinweisregel.ts (wann fällig), app/merker.ts, app/version.ts, app/blattstapel.ts,
  * Meldeformular.tsx, i18n.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useZurueckSchliesst } from "../../app/blattstapel";
 import { schreibeMerker } from "../../app/merker";
 import { APP_VERSION } from "../../app/version";
 import { t } from "../../i18n/sprache";
 import { Meldeformular } from "../../ui/komponenten/einstellungen/Meldeformular";
+import { bildDerWelt } from "../oberwelt/bildwunsch";
+import { standZumLesen } from "../oberwelt/sicherungswunsch";
+import { meldeort } from "../regeln/meldeort";
+import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { betahinweisFaellig, MERKER_BETAHINWEIS } from "./betahinweisregel";
 
 /**
@@ -72,8 +76,30 @@ export function Betahinweis({
   );
 }
 
-/** Das Fenster „Problem melden“ mit dem Meldeformular der App. */
-export function Meldefenster({ beiSchliessen }: { readonly beiSchliessen: () => void }) {
+/**
+ * Das Fenster „Problem melden“ mit dem Meldeformular der App. In der Welt gehen die Stelle im Spiel
+ * (mit dem Häkchen für die Angaben) und auf Wunsch ein Bild der Spielwelt mit (Auftrag 25.12.2026).
+ * Eingaben: der Spielstand, solange die Welt offen ist (sonst null), und das Schließen.
+ */
+export function Meldefenster({
+  stand,
+  beiSchliessen,
+}: {
+  readonly stand: Abenteuerstand | null;
+  readonly beiSchliessen: () => void;
+}) {
+  // Die Stelle von jetzt: Der Speicher kennt das Feld erst nach dem Verlassen der Karte.
+  const [seite] = useState(() => (stand ? meldeort(standZumLesen() ?? stand) : undefined));
+  const [bild, setzeBild] = useState<string | null>(null);
+  useEffect(() => {
+    let da = true;
+    void bildDerWelt().then((b) => {
+      if (da) setzeBild(b);
+    });
+    return () => {
+      da = false;
+    };
+  }, []);
   useZurueckSchliesst(true, beiSchliessen);
   return (
     <section
@@ -83,7 +109,12 @@ export function Meldefenster({ beiSchliessen }: { readonly beiSchliessen: () => 
       data-testid="abenteuer-meldefenster"
     >
       <h2>{t("abenteuer.beta.melden")}</h2>
-      <Meldeformular angaben={`Chessfare ${APP_VERSION}`} beiSchliessen={beiSchliessen} />
+      <Meldeformular
+        seite={seite}
+        bild={stand ? bild : null}
+        angaben={[`Chessfare ${APP_VERSION}`, ...(seite ? [seite] : [])].join("\n")}
+        beiSchliessen={beiSchliessen}
+      />
     </section>
   );
 }

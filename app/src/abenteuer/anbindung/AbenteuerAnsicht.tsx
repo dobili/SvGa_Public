@@ -367,7 +367,9 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
       {rechtliches && <DatenUndRechtliches beiSchliessen={() => setzeRechtliches(false)} />}
       <Betahinweis bereit={!startbild} beiMelden={() => setzeMelden(true)} />
       <Neuigkeitenfenster imSpiel erlaubt={!inWelt && !neu && !startbild && !menue} />
-      {melden && <Meldefenster beiSchliessen={() => setzeMelden(false)} />}
+      {melden && (
+        <Meldefenster stand={inWelt ? stand : null} beiSchliessen={() => setzeMelden(false)} />
+      )}
       {startbild && (
         <Startbild
           figur={plaetze.plaetze[0]?.stand.held.figur ?? ERSATZFIGUR}

@@ -50,16 +50,27 @@ async function uebersicht(env: Umgebung, wer: string): Promise<Response> {
   });
 }
 
+/** Spalte „hat_foto“ (0 oder 1): Das Bild selbst holt das Dashboard erst auf Wunsch. */
+const HAT_FOTO = "EXISTS (SELECT 1 FROM meldungsfotos WHERE meldung = meldungen.id) AS hat_foto";
+
+/** GET /api/admin/meldungen/<nummer>/foto: das Bild aus dem Spiel als Daten-Adresse; 404 ohne. */
+async function meldungsfoto(env: Umgebung, nummer: number): Promise<Response> {
+  const zeile = await env.ADMIN_DB.prepare("SELECT daten FROM meldungsfotos WHERE meldung = ?")
+    .bind(nummer)
+    .first<{ daten: string }>();
+  return zeile ? jsonAntwort({ daten: zeile.daten }) : fehler(404, "foto");
+}
+
 /** GET /api/admin/meldungen?status=neu (ohne status: alle offenen, also neu und in Arbeit). */
 async function meldungen(env: Umgebung, url: URL): Promise<Response> {
   const status = url.searchParams.get("status");
   const abfrage =
     status && (STATUS as readonly string[]).includes(status)
       ? env.ADMIN_DB.prepare(
-          "SELECT * FROM meldungen WHERE status = ? ORDER BY id DESC LIMIT ?",
+          `SELECT meldungen.*, ${HAT_FOTO} FROM meldungen WHERE status = ? ORDER BY id DESC LIMIT ?`,
         ).bind(status, MELDUNGEN_JE_ABRUF)
       : env.ADMIN_DB.prepare(
-          "SELECT * FROM meldungen WHERE status IN ('neu', 'in_arbeit') ORDER BY id DESC LIMIT ?",
+          `SELECT meldungen.*, ${HAT_FOTO} FROM meldungen WHERE status IN ('neu', 'in_arbeit') ORDER BY id DESC LIMIT ?`,
         ).bind(MELDUNGEN_JE_ABRUF);
   const { results } = await abfrage.all();
   return jsonAntwort({ meldungen: results });
@@ -108,6 +119,8 @@ export async function verwalte(anfrage: Request, env: Umgebung, wer: string): Pr
   if (anfrage.method === "GET" && pfad === "wiki/suche") return wikisuche(env, url);
   // Karteneditor (worker/editor.ts, 20.12.2026)
   if (pfad === "editor" || pfad.startsWith("editor/")) return editor(anfrage, env, wer, pfad);
+  const foto = /^meldungen\/(\d+)\/foto$/.exec(pfad);
+  if (anfrage.method === "GET" && foto) return meldungsfoto(env, Number(foto[1]));
   const treffer = /^meldungen\/(\d+)$/.exec(pfad);
   if (anfrage.method === "POST" && treffer?.[1]) {
     return aendereMeldung(env, Number(treffer[1]), anfrage);

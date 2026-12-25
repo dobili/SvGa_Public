@@ -3,10 +3,12 @@
  */
 import { describe, expect, it } from "vitest";
 import worker from "./index";
-import { pruefeMeldung, MELDUNGEN_JE_STUNDE } from "./meldungen";
+import { FOTO_ZEICHEN, pruefeMeldung, MELDUNGEN_JE_STUNDE } from "./meldungen";
 import { verlaufJePunkt, type Bericht, type Pruefpunkt } from "./bericht";
 import { testausfuehrung, testumgebung } from "./testhilfe";
 import { pruefeZeichen, setzeSchluessel } from "./zugang";
+import { FOTO_ZEICHEN as FOTO_ZEICHEN_APP } from "../src/app/melden";
+import { verwalte } from "./verwaltung";
 import { raeumeAuf, wochentext } from "./woche";
 import type { Umgebung } from "./umgebung";
 
@@ -15,6 +17,9 @@ const TEAM = "beispiel.cloudflareaccess.com";
 const AUD = "aud-des-dashboards";
 const STUNDE_S = 3600;
 const SCHLUESSEL = "geheimer-testschluessel";
+
+/** Kleinste gültige Form eines Fotos (Inhalt gleichgültig). */
+const FOTO = "data:image/jpeg;base64,/9j/4AAQ";
 
 function anfrage(pfad: string, init: RequestInit = {}): Request {
   return new Request(`${SEITE}${pfad}`, init);
@@ -66,6 +71,40 @@ describe("Meldungen", () => {
     expect((await melde(env, { art: "wunsch", text: "anderer Absender" }, "5.6.7.8")).status).toBe(
       200,
     );
+  });
+
+  it("nimmt als Foto nur ein JPEG in erlaubter Länge", () => {
+    const mit = (foto: unknown) => pruefeMeldung({ art: "fehler", text: "x", foto });
+    const kopf = "data:image/jpeg;base64,";
+    expect(mit(FOTO)?.foto).toBe(FOTO);
+    expect(mit(undefined)?.foto).toBeNull();
+    expect(mit(kopf + "A".repeat(FOTO_ZEICHEN - kopf.length))).not.toBeNull();
+    expect(mit(kopf + "A".repeat(FOTO_ZEICHEN))).toBeNull();
+    expect(mit("data:image/svg+xml;base64,AAAA")).toBeNull();
+    expect(mit("https://beispiel.de/bild.jpg")).toBeNull();
+    expect(mit(5)).toBeNull();
+    expect(FOTO_ZEICHEN).toBe(FOTO_ZEICHEN_APP);
+  });
+
+  it("speichert das Foto getrennt, zeigt es im Dashboard auf Abruf und löscht es mit", async () => {
+    const env = testumgebung();
+    const gross = `data:image/jpeg;base64,${"A".repeat(80_000)}`;
+    expect((await melde(env, { art: "fehler", text: "mit", foto: gross })).status).toBe(200);
+    await melde(env, { art: "fehler", text: "ohne" });
+    const hole = (pfad: string) => verwalte(anfrage(`/api/admin/${pfad}`), env, "autor");
+    const { meldungen } = (await (await hole("meldungen")).json()) as {
+      meldungen: Record<string, unknown>[];
+    };
+    expect(meldungen.map((m) => [m.text, m.hat_foto])).toEqual([
+      ["ohne", 0],
+      ["mit", 1],
+    ]);
+    expect(JSON.stringify(meldungen)).not.toContain("base64");
+    expect(await (await hole("meldungen/1/foto")).json()).toEqual({ daten: gross });
+    expect((await hole("meldungen/2/foto")).status).toBe(404);
+    await env.ADMIN_DB.prepare("UPDATE meldungen SET zeit = '2025-01-01T00:00:00Z'").run();
+    await raeumeAuf(env, new Date());
+    expect((await hole("meldungen/1/foto")).status).toBe(404);
   });
 
   it("lehnt ungültige Meldungen, falsche Methoden und fehlenden Turnstile-Nachweis ab", async () => {

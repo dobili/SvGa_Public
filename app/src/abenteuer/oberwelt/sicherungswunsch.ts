@@ -10,8 +10,11 @@
  */
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 
-/** Liefert den Stand mit der Position von jetzt; null ohne Welt. */
-type Standquelle = () => Abenteuerstand | null;
+/**
+ * Liefert den Stand mit der Position von jetzt; null ohne Welt. `nurLesen`: Der Stand wird nicht
+ * geschrieben, die Spielzeit zählt deshalb weiter statt von vorn.
+ */
+type Standquelle = (nurLesen: boolean) => Abenteuerstand | null;
 
 let quelle: Standquelle | null = null;
 
@@ -26,5 +29,10 @@ export function meldeStandquelle(neu: Standquelle | null): void {
  * gleich geschrieben wird (useSpeicherplaetze.ts, sichere).
  */
 export function standZumSichern(): Abenteuerstand | null {
-  return quelle?.() ?? null;
+  return quelle?.(false) ?? null;
+}
+
+/** Der Stand mit der Position von jetzt nur zum Ansehen („Problem melden“); null ohne Welt. */
+export function standZumLesen(): Abenteuerstand | null {
+  return quelle?.(true) ?? null;
 }

@@ -7,7 +7,12 @@
  * Abhängigkeiten: src/admin/schnittstelle.ts, src/admin/texte.ts.
  */
 import { useState } from "react";
-import { aendereMeldung, type GespeicherteMeldung, type Meldestatus } from "./schnittstelle";
+import {
+  aendereMeldung,
+  holeMeldungsfoto,
+  type GespeicherteMeldung,
+  type Meldestatus,
+} from "./schnittstelle";
 import { ARTEN, STATUSNAMEN, TEXTE, zeitText } from "./texte";
 
 const ANGABEN = ["version", "geraet", "bildschirm", "sprache", "abbildung", "seite"] as const;
@@ -19,6 +24,25 @@ const ANSICHTEN: readonly (Meldestatus | null)[] = [
   "kein_fehler",
   "doppelt",
 ];
+
+/** Das Bild aus dem Spiel; es kommt erst beim Aufklappen vom Server. */
+function Meldungsfoto({ id }: { id: number }) {
+  const [daten, setzeDaten] = useState<string | null>(null);
+  const [grund, setzeGrund] = useState<string | null>(null);
+  const lade = () => {
+    if (daten) return;
+    holeMeldungsfoto(id)
+      .then(setzeDaten)
+      .catch((fehler: unknown) => setzeGrund(String(fehler)));
+  };
+  return (
+    <details onToggle={(e) => e.currentTarget.open && lade()}>
+      <summary>{TEXTE.felder.foto}</summary>
+      {daten && <img className="admin-meldungsfoto" src={daten} alt={TEXTE.felder.foto} />}
+      {grund && <p role="alert">{grund}</p>}
+    </details>
+  );
+}
 
 /** Eine Meldung mit Bearbeitung. */
 function Meldung({
@@ -74,6 +98,7 @@ function Meldung({
           </button>
         </details>
       )}
+      {Boolean(meldung.hat_foto) && <Meldungsfoto id={meldung.id} />}
       <div className="admin-bearbeiten">
         <select
           value={status}

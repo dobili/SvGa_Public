@@ -28,7 +28,15 @@ import { Segmentwahl } from "../bausteine/Segmentwahl";
  * Beispiel: App-Version 0.2.131, Browser und Gerät „Mozilla/5.0 (Linux; Android 14 …)“,
  * Bildschirm „412×915 @2.625“, Sprache „de“, an einer Abbildung dazu Nummer und FEN.
  */
-function Sendeangaben({ abbildung, stellung }: { abbildung?: string; stellung?: string }) {
+function Sendeangaben({
+  abbildung,
+  stellung,
+  seite,
+}: {
+  abbildung?: string;
+  stellung?: string;
+  seite?: string;
+}) {
   const g = geraeteangaben();
   const zeilen: readonly (readonly [string, string | undefined])[] = [
     [t("melden.angabe.version"), g.version],
@@ -37,6 +45,7 @@ function Sendeangaben({ abbildung, stellung }: { abbildung?: string; stellung?: 
     [t("melden.angabe.sprache"), g.sprache],
     [t("melden.angabe.abbildung"), abbildung],
     [t("melden.angabe.stellung"), stellung],
+    [t("melden.angabe.spielstelle"), seite],
   ];
   return (
     <details className="sendeangaben">
@@ -56,8 +65,43 @@ function Sendeangaben({ abbildung, stellung }: { abbildung?: string; stellung?: 
   );
 }
 
+/** Eigenes Häkchen für das Bild aus dem Spiel, ohne Voreinstellung, mit Vorschau. */
+function Bildhaken({
+  bild,
+  mit,
+  beiWahl,
+}: {
+  bild: string;
+  mit: boolean;
+  beiWahl: (mit: boolean) => void;
+}) {
+  return (
+    <div className="meldebild">
+      <label className="meldehaken">
+        <input type="checkbox" checked={mit} onChange={(e) => beiWahl(e.target.checked)} />
+        {t("melden.mitBild")}
+      </label>
+      <img src={bild} alt={t("melden.bildvorschau")} data-testid="melden-bild" />
+    </div>
+  );
+}
+
+/** Beschriftung des Häkchens für die Angaben: an einer Abbildung, im Spiel oder nur das Gerät. */
+function hakentext(abbildung?: string, seite?: string): string {
+  if (abbildung) return t("melden.mitAbbildung", { nummer: abbildung });
+  return seite ? t("melden.mitSpielstelle") : t("melden.mitGeraet");
+}
+
 /** Rückmeldung nach dem Senden, bei Fehler mit Kopierknopf. */
-function Ergebnis({ ergebnis, kopiertext }: { ergebnis: Sendeergebnis; kopiertext: string }) {
+function Ergebnis({
+  ergebnis,
+  kopiertext,
+  mitBild = false,
+}: {
+  ergebnis: Sendeergebnis;
+  kopiertext: string;
+  mitBild?: boolean;
+}) {
   const [kopiert, setzeKopiert] = useState(false);
   if (ergebnis.art === "gesendet") {
     return (
@@ -69,7 +113,7 @@ function Ergebnis({ ergebnis, kopiertext }: { ergebnis: Sendeergebnis; kopiertex
   if (ergebnis.art === "vorgemerkt") {
     return (
       <p className="hinweis" role="status">
-        {t("melden.vorgemerkt")}
+        {t("melden.vorgemerkt")} {mitBild && t("melden.vorgemerktOhneBild")}
       </p>
     );
   }
@@ -97,40 +141,50 @@ function Ergebnis({ ergebnis, kopiertext }: { ergebnis: Sendeergebnis; kopiertex
 }
 
 /**
- * Eingaben: Art zu Beginn, auf Wunsch Abbildung und Stellung (FEN), Angaben für den Kopierweg,
- * Schließen.
+ * Eingaben: Art zu Beginn, auf Wunsch Abbildung und Stellung (FEN), Stelle und Bild aus dem Spiel
+ * (`seite`, `bild`), Angaben für den Kopierweg, Schließen.
  * Beispiel: an Abbildung 3.12 → Art „Fehler im Buch“, Abbildung und FEN gehen mit.
  */
 export function Meldeformular({
   anfangsart = "fehler",
   abbildung,
   stellung,
+  seite,
+  bild,
   angaben,
   beiSchliessen,
 }: {
   anfangsart?: Exclude<Meldeart, "absturz">;
   abbildung?: string;
   stellung?: string;
+  seite?: string;
+  bild?: string | null;
   angaben: string;
   beiSchliessen: () => void;
 }) {
   const [art, setzeArt] = useState(anfangsart);
   const [text, setzeText] = useState("");
   const [mitGeraet, setzeMitGeraet] = useState(true);
+  const [mitBild, setzeMitBild] = useState(false);
   const [sendet, setzeSendet] = useState(false);
   const [ergebnis, setzeErgebnis] = useState<Sendeergebnis | null>(null);
   const sende = async () => {
     setzeSendet(true);
     const zusatz = mitGeraet
-      ? { ...(abbildung ? { abbildung } : {}), ...(stellung ? { stellung } : {}) }
+      ? {
+          ...(abbildung ? { abbildung } : {}),
+          ...(stellung ? { stellung } : {}),
+          ...(seite ? { seite } : {}),
+        }
       : {};
-    setzeErgebnis(await sendeMeldung({ art, text, ...zusatz }, mitGeraet));
+    const foto = mitBild && bild ? { foto: bild } : {};
+    setzeErgebnis(await sendeMeldung({ art, text, ...zusatz, ...foto }, mitGeraet));
     setzeSendet(false);
   };
   if (ergebnis?.art === "gesendet" || ergebnis?.art === "vorgemerkt") {
     return (
       <div className="meldeformular" data-testid="meldeformular">
-        <Ergebnis ergebnis={ergebnis} kopiertext="" />
+        <Ergebnis ergebnis={ergebnis} kopiertext="" mitBild={mitBild} />
         <button type="button" className="knopf-zweit" onClick={beiSchliessen}>
           {t("melden.schliessen")}
         </button>
@@ -161,9 +215,10 @@ export function Meldeformular({
           checked={mitGeraet}
           onChange={(e) => setzeMitGeraet(e.target.checked)}
         />
-        {abbildung ? t("melden.mitAbbildung", { nummer: abbildung }) : t("melden.mitGeraet")}
+        {hakentext(abbildung, seite)}
       </label>
-      <Sendeangaben abbildung={abbildung} stellung={stellung} />
+      <Sendeangaben abbildung={abbildung} stellung={stellung} seite={seite} />
+      {bild && <Bildhaken bild={bild} mit={mitBild} beiWahl={setzeMitBild} />}
       <p className="hinweis klein">
         {t("melden.datenschutz")}{" "}
         <a href={t("installation.datenschutzPfad")}>{t("melden.datenschutzLink")}</a>

@@ -228,6 +228,14 @@
   flex: none;
 }
 
+/* Bild aus dem Spiel im Meldefenster (25.12.2026): eigenes Häkchen, darunter die Vorschau. */
+.meldebild img {
+  display: block;
+  max-width: 100%;
+  max-height: 160px;
+  margin: var(--raster) 0 0 calc(var(--raster) * 4);
+}
+
 /* T3 (0.2.131): „Was wird gesendet?“ unter dem Häkchen, mit den echten Werten. */
 .sendeangaben {
   margin-left: calc(var(--raster) * 4);

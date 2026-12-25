@@ -15,6 +15,8 @@
  * Oberwelt den Bildschirm verlässt (Partie, Besprechung, Startkarte), `beendeOberwelt` zerstört es.
  * Abhängigkeiten: phaser, szene.ts, zeitbasis.ts (Takt), texturanbindung.ts, phaserNachlass.ts.
  */
+import { meldeBildquelle } from "./bildwunsch";
+import { fotografiere } from "./weltfoto";
 import Phaser from "phaser";
 import { FIGURFAKTOR } from "./figurbilder";
 import { richteProtokollhakenEin } from "./protokollhaken";
@@ -122,6 +124,12 @@ function baueSitzung(element: HTMLElement): Sitzung {
     wartet: null,
     szenen: 0,
   };
+  // Bild für „Problem melden“, nur solange eine Karte zu sehen ist (bildwunsch.ts).
+  meldeBildquelle(() =>
+    sitzung?.element && sitzung.spiel.loop.running
+      ? fotografiere(sitzung.spiel)
+      : Promise.resolve(null),
+  );
   // Phaser lässt beim Beenden einen Sichtbarkeitshörer am Dokument zurück.
   raeumePhaserNachlassAuf(spiel);
   spiel.events.once(Phaser.Core.Events.READY, () => {

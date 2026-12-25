@@ -30,8 +30,15 @@ const LAENGEN = {
 type Feld = keyof typeof LAENGEN;
 const FELDER = Object.keys(LAENGEN) as Feld[];
 
-/** Größte angenommene Anfrage in Bytes (alle Felder voll plus Rand). */
-export const GROESSTE_MELDUNG_BYTES = 16 * 1024;
+/**
+ * Höchstlänge des Fotos aus dem Spiel als Daten-Adresse, etwa 67 KB Bild (wie FOTO_ZEICHEN in
+ * src/app/melden.ts).
+ */
+export const FOTO_ZEICHEN = 90_000;
+/** Nur JPEG als Base64: Das Dashboard zeigt den Wert als Bild an, nichts anderes darf hinein. */
+const FOTO_FORM = /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
+/** Größte angenommene Anfrage in Bytes (alle Felder voll plus Rand), dazu das Foto. */
+export const GROESSTE_MELDUNG_BYTES = 16 * 1024 + FOTO_ZEICHEN;
 /** Meldungen je Absender und Stunde. */
 export const MELDUNGEN_JE_STUNDE = 5;
 
@@ -45,6 +52,12 @@ export interface Meldung {
   stellung: string | null;
   abbildung: string | null;
   seite: string | null;
+  foto: string | null;
+}
+
+/** Ist der Wert ein JPEG als Daten-Adresse in erlaubter Länge? */
+function istFoto(wert: unknown): wert is string {
+  return typeof wert === "string" && wert.length <= FOTO_ZEICHEN && FOTO_FORM.test(wert);
 }
 
 /**
@@ -70,7 +83,9 @@ export function pruefeMeldung(roh: unknown): Meldung | null {
   }
   const text = meldung["text"]?.trim();
   if (!text) return null;
-  return { ...(meldung as Omit<Meldung, "art">), text, art: art as Meldeart };
+  const foto = daten["foto"] ?? null;
+  if (foto !== null && !istFoto(foto)) return null;
+  return { ...(meldung as Omit<Meldung, "art" | "foto">), text, foto, art: art as Meldeart };
 }
 
 /** SHA-256 als Hex-Text. */
@@ -132,7 +147,7 @@ export async function turnstileBestanden(
   return ergebnis.success === true;
 }
 
-/** Speichert eine geprüfte Meldung und liefert ihre Nummer. */
+/** Speichert eine geprüfte Meldung (das Foto in seiner eigenen Tabelle) und liefert ihre Nummer. */
 export async function speichereMeldung(env: Umgebung, m: Meldung, jetzt: Date): Promise<number> {
   const zeile = await env.ADMIN_DB.prepare(
     `INSERT INTO meldungen (zeit, art, text, version, geraet, bildschirm, sprache, stellung,
@@ -141,6 +156,11 @@ export async function speichereMeldung(env: Umgebung, m: Meldung, jetzt: Date): 
     .bind(jetzt.toISOString(), m.art, m.text, ...FELDER.slice(1).map((f) => m[f]))
     .first<{ id: number }>();
   if (!zeile) throw new Error("Meldung wurde nicht gespeichert");
+  if (m.foto) {
+    await env.ADMIN_DB.prepare("INSERT INTO meldungsfotos (meldung, daten) VALUES (?, ?)")
+      .bind(zeile.id, m.foto)
+      .run();
+  }
   return zeile.id;
 }
 

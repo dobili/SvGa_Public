@@ -343,9 +343,9 @@ export function useWeltladen(k: Oberweltkern, a: Weltanschluss): string | null {
     document.addEventListener("visibilitychange", beiSichtwechsel);
     // Speichern im Spielmenü: der Stand von jetzt; er wird gleich geschrieben, die Spielzeit zählt
     // danach von vorn (sicherungswunsch.ts).
-    meldeStandquelle(() => {
+    meldeStandquelle((nurLesen) => {
       const jetzt = standMitSitzung(k, karte, begonnen, stand.begonnen);
-      if (jetzt) begonnen = Date.now();
+      if (jetzt && !nurLesen) begonnen = Date.now();
       return jetzt;
     });
     // Zustände der Karte dürfen auch nach Besitz fragen (hatLaterne, Runde 8).

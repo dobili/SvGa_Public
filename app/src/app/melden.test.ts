@@ -49,6 +49,21 @@ describe("sendeMeldung", () => {
     expect(wartende(geraet).map((e) => e.koerper.text)).toEqual(["Brett bleibt leer"]);
   });
 
+  it("sendet das Foto mit, merkt es ohne Netz aber nicht vor", async () => {
+    const meldung = {
+      ...MELDUNG,
+      seite: "mapleFalls.park 12,8",
+      foto: "data:image/jpeg;base64,AA",
+    };
+    const { melden, geraet, fetchAttrappe } = await umgebung([antwort(200), ohneNetz]);
+    await melden.sendeMeldung(meldung, false);
+    expect(JSON.parse(String(fetchAttrappe.mock.calls[0]?.[1].body))).toEqual(meldung);
+    expect(await melden.sendeMeldung(meldung, false)).toEqual({ art: "vorgemerkt" });
+    expect(wartende(geraet).map((e) => e.koerper)).toEqual([
+      { ...MELDUNG, seite: "mapleFalls.park 12,8" },
+    ]);
+  });
+
   it("merkt vor, ohne zu senden, wenn das Gerät offline ist", async () => {
     const { melden, geraet, fetchAttrappe } = await umgebung([], false);
     expect(await melden.sendeMeldung(MELDUNG, false)).toEqual({ art: "vorgemerkt" });

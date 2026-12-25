@@ -50,6 +50,34 @@ test("ein falscher Zug erklärt sich und lässt sich wiederholen", async ({ page
   expect(befunde.violations).toEqual([]);
 });
 
+test("375 × 667: In jeder Lektion ist das ganze Brett zu sehen, nach der Lösung „Weiter“", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await starteImBrowser(page);
+  const leiste = page.getByRole("navigation", { name: "Hauptbereiche" });
+  const verdeckt: string[] = [];
+  for (const lektion of LEKTIONEN.split(",")) {
+    await page.goto("/app/?start=lernen");
+    await page.getByTestId(`lektion-${lektion}`).click();
+    const brett = await page.getByTestId("lektion").locator(".brettbereich").boundingBox();
+    const oben = (await leiste.boundingBox())?.y ?? 0;
+    if (!brett || brett.y + brett.height > oben) verdeckt.push(lektion);
+  }
+  expect(verdeckt, "unterste Reihe hinter der Leiste").toEqual([]);
+  await page.goto("/app/?start=lernen");
+  await page.getByTestId("lektion-matt").click();
+  await tippe(page, "c7", "g7");
+  const weiter = page.getByRole("button", { name: "Weiter", exact: true });
+  await expect(async () => {
+    const knopf = await weiter.boundingBox();
+    const oben = (await leiste.boundingBox())?.y ?? 0;
+    expect((knopf?.y ?? oben) + (knopf?.height ?? 1)).toBeLessThanOrEqual(oben);
+  }).toPass({ timeout: 5000 });
+  await weiter.click();
+  await expect(page.getByTestId("lektion-auftrag")).toBeInViewport({ ratio: 1 });
+});
+
 test("nach allen Lektionen wartet die erste Partie gegen den leichtesten Bot", async ({ page }) => {
   await page.addInitScript((lektionen) => {
     localStorage.setItem("svga.ersteSchritte", lektionen);

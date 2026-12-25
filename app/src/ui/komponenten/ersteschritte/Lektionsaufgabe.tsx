@@ -7,13 +7,14 @@
  * Abhängigkeiten: useLektionsbrett.ts, ui/brett, training/ersteschritte, i18n.
  */
 import { Lightbulb, RotateCcw } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Markierung } from "../../../analyse/werkzeug";
 import { liesMerker } from "../../../app/merker";
 import { t, type Textschluessel } from "../../../i18n/sprache";
 import type { Lektionsaufgabe as Aufgabe } from "../../../training/ersteschritte/lektionen";
 import { tippfelder } from "../../../training/ersteschritte/lektionszug";
 import { Brett } from "../../brett/Brett";
+import { bewegungReduziert } from "../auswertung/useWischreihe";
 import { useLektionsbrett, type Lektionsbrett } from "./useLektionsbrett";
 
 const SYMBOLGROESSE = 18;
@@ -41,19 +42,29 @@ function Rueckmeldung({
   weiter: () => void;
 }) {
   const { stand, letzterZug, vonVorn } = brett;
+  // Auf kleinen Handys (375 × 667) liegt die Antwort unter dem Brett außerhalb des Bildes: hinrollen.
+  const bereich = useRef<HTMLDivElement>(null);
+  const antwort = stand.geloest ? "geloest" : stand.fehler;
+  useEffect(() => {
+    if (!antwort) return;
+    bereich.current?.scrollIntoView?.({
+      block: "nearest",
+      behavior: bewegungReduziert() ? "auto" : "smooth",
+    });
+  }, [antwort]);
   if (stand.geloest)
     return (
-      <>
+      <div className="erstschritt-antwort" ref={bereich}>
         <p className="meldung gut" role="status">
           {t("ersteschritte.richtig")}
         </p>
         <button type="button" className="knopf-haupt" onClick={weiter}>
           {t("ersteschritte.weiter")}
         </button>
-      </>
+      </div>
     );
   return (
-    <>
+    <div className="erstschritt-antwort" ref={bereich}>
       {stand.fehler && (
         <p className="meldung schlecht" role="status">
           {t(`ersteschritte.fehler.${stand.fehler}`)}
@@ -73,7 +84,7 @@ function Rueckmeldung({
           </button>
         )}
       </div>
-    </>
+    </div>
   );
 }
 
@@ -92,9 +103,14 @@ export function Lektionsaufgabe({
   const [koordinaten] = useState(liesMerker("koordinaten") !== "aus");
   const { stand } = brett;
   const offen = !stand.geloest && !stand.fehler;
+  // Nach „Weiter“ kann die Seite noch gerollt sein: Der neue Auftrag gehört ins Bild.
+  const auftrag = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    auftrag.current?.scrollIntoView?.({ block: "nearest" });
+  }, []);
   return (
     <>
-      <p className="trainer-auftrag" data-testid="lektion-auftrag">
+      <p className="trainer-auftrag" data-testid="lektion-auftrag" ref={auftrag}>
         {t(text)}
       </p>
       <div className="brettbereich">

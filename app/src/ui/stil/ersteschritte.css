@@ -72,3 +72,42 @@
 .erstschritt > p {
   margin: 0;
 }
+
+.erstschritt .trainer-auftrag {
+  scroll-margin-top: calc(var(--sicher-oben) + var(--raster));
+}
+
+/* Antwort und „Weiter“ unter dem Brett; beim Hinrollen bleiben sie über der Leiste. */
+.erstschritt-antwort {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--raster) * 2);
+  scroll-margin-bottom: calc(var(--unten-fest) + var(--raster));
+}
+
+.erstschritt-antwort > p {
+  margin: 0;
+}
+
+/* Kleine Handys (375 × 667): Die unterste Reihe lag hinter der Leiste, in „Die Rochade“ stand der
+   eigene König nicht im Bild. Engere Abstände, etwas kleinere Regel und ein Brett, das in die Höhe
+   passt, damit alles ohne Rollen zu sehen ist (25.12.2026). */
+@media (max-height: 700px) and (orientation: portrait) {
+  .erstschritt {
+    gap: var(--raster);
+  }
+
+  .erstschritt > p:not(.trainer-auftrag) {
+    font-size: var(--groesse-mittel);
+    line-height: 1.4;
+  }
+
+  .erstschritt .trainer-auftrag {
+    font-size: var(--groesse-gross);
+  }
+
+  .erstschritt .brettbereich {
+    width: min(100% + var(--raster) * 2, max(240px, 100dvh - 340px));
+    align-self: center;
+  }
+}

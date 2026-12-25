@@ -172,11 +172,21 @@ export function wo(stellung: Stellung, eigen: Color): Werkzeugergebnis {
     art: "E",
     ueberschrift: t("wo.titel"),
     befunde,
-    fazit: t("wo.fazit", { farbe: farbname(eigen), antwort: woText(l) }),
+    fazit: fazit(l, eigen),
     markierungen: markierungen(l),
     stufen: [kennungen.slice(0, 2), kennungen, kennungen],
     regel: t("werkzeug.k6-wo.regel"),
   };
+}
+
+/**
+ * Das Fazit: wo die Seite spielt. Bleibt die Frage offen, ein eigener Satz, weil „Weiß spielt: Noch
+ * offen“ kein Deutsch ist (Kartenprobe 25.12.2026).
+ */
+function fazit(l: Planlage, eigen: Color): string {
+  const farbe = farbname(eigen);
+  if (l.antwort.art === "offen") return t("wo.fazitOffen", { farbe });
+  return t("wo.fazit", { farbe, antwort: woText(l) });
 }
 
 /** Das Werkzeug k6-wo in der gemeinsamen Form aller Werkzeuge (Konzept 7.1). */

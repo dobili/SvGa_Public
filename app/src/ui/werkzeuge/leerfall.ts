@@ -115,6 +115,15 @@ const PRUEFUNGEN: Readonly<Record<string, Pruefung>> = {
     if (!mitBauern(lage.stellung)) return grund("keineBauern");
     return mitFiguren(lage.stellung) ? null : grund("keineFiguren");
   },
+  // Kapitel 6, Mittelspielstrategie: Planfrage 1 fragt nach Zentrum, Rochade und Königsangriff.
+  // Die Phase ist wie bei Angriffsregel und Zielbilanz die der App (Kapitel 11). Sie allein wäre zu
+  // streng: Das Buch zeigt Pläne auch an Skeletten, die nach Material Endspiele sind (Abb. 6.2 Kette,
+  // 6.8 Minderheitsangriff, 6.10 Schwäche). Deshalb wie bei den Faktoren mit dem Ergebnis: leer nur,
+  // wenn im Endspiel weder Hebel noch Sturm einen Plan geben; dann führen die Regeln aus Kapitel 8.
+  "k6-wo": (lage, e) =>
+    e.fazit.includes(t("plan.gegenschlagKeiner")) || e.fazit.includes(t("plan.sturmKeiner"))
+      ? inPhase(lage, ["endspiel"])
+      : null,
   // Kapitel 7, Schritt 3: Ruhe gibt es nur zu prüfen, wo etwas in der Luft liegt.
   "k7-ruhe": (lage, e) =>
     e.fazit === t("ruhe.fazit") && !schachOderSchlag(lage.stellung)

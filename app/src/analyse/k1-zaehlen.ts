@@ -3,16 +3,19 @@
  *
  * Rolle im Gesamtbild: Das erste Werkzeug der App (Durchstich, AP 1). Es zeigt am Brett dieselben
  * Pfeile wie das Buch: Rot die angreifende Seite, Gold die verteidigende.
- * Abhängigkeiten: analyse/stellungsprofil.ts (Angriffskarte, Abtausch), i18n.
+ * Abhängigkeiten: analyse/stellungsprofil.ts (Angriffskarte, Abtausch), schach/schlagfesselung.ts
+ * (Fesselungen), i18n.
  * Buchbezug: Kapitel 1, „Werte von Angreifer und Verteidiger zählen“ und
  * „Zählen in der Praxis: der Bauernhebel“ (Abb. 1.26 bis 1.28).
  */
 import type { Board } from "chessops/board";
 import type { Color, Square } from "chessops/types";
+import { SquareSet } from "chessops/squareSet";
 import { squareFile, squareRank } from "chessops/util";
 import { figurenbuchstaben, figurwort, sprache, t } from "../i18n/sprache";
-import type { Abtausch } from "../schach/abtausch";
+import { abtausch, type Abtausch } from "../schach/abtausch";
 import type { Angreifer } from "../schach/angreifer";
+import { gefesseltBeimSchlag } from "../schach/schlagfesselung";
 import {
   farbkuerzel,
   feldAusName,
@@ -23,6 +26,7 @@ import {
   type Stellung,
 } from "../schach/stellung";
 import { profil } from "./stellungsprofil";
+import { aufzaehlung } from "./texte";
 import type { Befund, Markierung, Werkzeug, Werkzeugergebnis } from "./werkzeug";
 
 /** Ab diesem Abstand nennt das Buch die Linie, über die eine Figur deckt („über die d-Linie“). */
@@ -151,6 +155,33 @@ function listenbefund(
 }
 
 /**
+ * Fazit zum Abtausch, bei dem an den König gefesselte Figuren nicht mitschlagen.
+ *
+ * Warum: Gezählt werden alle Figuren wie im Buch; der Satz „Schlagen gewinnt kein Material“ wäre
+ * aber falsch, wenn der einzige Verteidiger gar nicht zurückschlagen darf.
+ * Regel: Kapitel 2, Abb. 2.25 (Springer c3 an den König e1 gefesselt, 7... Sxe4 geht); Kapitel 1,
+ * Abb. 1.12 („Ein gefesselter … Verteidiger zählt weniger“).
+ * Eingaben: Brett, Feld, die Rechnung ohne Fesselungen, angreifende Seite. Ausgabe: der Satz zur
+ * Bilanz, bei einer Fesselung dazu, wer nicht mitschlägt. Sonderfall: leeres Feld ohne Hinweis.
+ */
+function fazitMitFesselung(
+  brett: Board,
+  ziel: Square,
+  ergebnis: Abtausch | null,
+  seite: Color,
+  figuren: readonly Angreifer[],
+): string {
+  const gefesselt = gefesseltBeimSchlag(brett, ziel);
+  if (ergebnis === null || gefesselt.size === 0) return fazitZurBilanz(ergebnis, seite, ziel);
+  const gesperrt = [...gefesselt.keys()].reduce((menge, f) => menge.with(f), SquareSet.empty());
+  const namen = figuren
+    .filter((f) => gefesselt.has(f.feld))
+    .map((f) => `${figurwort(ROLLENBUCHSTABE[f.rolle])} ${feldname(f.feld)}`);
+  const satz = fazitZurBilanz(abtausch(brett, ziel, gesperrt, gefesselt), seite, ziel);
+  return `${satz} ${t("zaehlen.gefesselt", { figuren: aufzaehlung(namen) })}`;
+}
+
+/**
  * Zählt Angreifer und Verteidiger eines Feldes und berechnet die Abtauschbilanz.
  *
  * Warum: Das Buch verlangt vor jedem Schlagabtausch: „Zähle auf dem umkämpften Feld immer
@@ -159,14 +190,15 @@ function listenbefund(
  * Ausgabe: Werkzeugergebnis.
  * Beispiel: Abb. 1.26, d4: Schwarz greift an mit Bauer c5, Springer c6, Dame b6 (Batterie hinter
  * c5); Weiß deckt mit Bauer c3, Springer f3, Dame d1 (über die d-Linie). 3 gegen 3, Bilanz 0.
- * Sonderfälle: Leeres Feld: Die Seite am Zug gilt als angreifend, eine Bilanz gibt es nicht.
+ * Sonderfälle: An den König gefesselte Figuren zählen mit, schlagen aber nicht (fazitMitFesselung).
+ * Leeres Feld: Die Seite am Zug gilt als angreifend, eine Bilanz gibt es nicht.
  */
 export function zaehle(stellung: Stellung, ziel: Square): Werkzeugergebnis {
-  const { angriffskarte, abtausch } = profil(stellung);
+  const p = profil(stellung);
   const seite = angreifendeSeite(stellung.brett, ziel, stellung.amZug);
-  const rot = nachWert(angriffskarte.angreiferVon(ziel, seite));
-  const gold = nachWert(angriffskarte.angreiferVon(ziel, gegner(seite)));
-  const ergebnis = abtausch(ziel);
+  const rot = nachWert(p.angriffskarte.angreiferVon(ziel, seite));
+  const gold = nachWert(p.angriffskarte.angreiferVon(ziel, gegner(seite)));
+  const satz = fazitMitFesselung(stellung.brett, ziel, p.abtausch(ziel), seite, [...rot, ...gold]);
   const farbname = (farbe: Color) => t(`farbe.${farbkuerzel(farbe)}`);
   const stand = t("zaehlen.stand", { angreifer: rot.length, verteidiger: gold.length });
   return {
@@ -189,7 +221,7 @@ export function zaehle(stellung: Stellung, ziel: Square): Werkzeugergebnis {
         "gold",
       ),
     ],
-    fazit: `${stand}: ${fazitZurBilanz(ergebnis, seite, ziel)}`,
+    fazit: `${stand}: ${satz}`,
     markierungen: markierungen(rot, gold, ziel),
     // Schon Stufe 1 zeigt beide Seiten: Zählen heißt Angreifer gegen Verteidiger stellen
     // (Regel: Kapitel 1, Zählen von Angreifern und Verteidigern); das Fazit nennt beide Zahlen.

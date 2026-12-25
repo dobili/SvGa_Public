@@ -85,6 +85,21 @@ function markierungen(f: Felderbefund): Markierung[] {
 }
 
 /**
+ * Wie viele der goldenen Felder noch frei sind.
+ *
+ * Warum: Das Fazit zählte früher auch starke Felder, die am Brett ohne Gold blieben (weder gestützt
+ * noch mit einem Zug erreichbar) oder schon besetzt waren. Gezählt wird jetzt, was der Leser golden
+ * sieht und noch besetzen kann.
+ * Regel: Kapitel 5, Leitfrage 1: „Kann ich ein gegnerisches Loch mit einer Figur besetzen?“
+ * Beispiel: Abb. 5.8: d5 ist golden und frei.
+ */
+function freieStarke(stellung: Stellung, marken: readonly Markierung[]): number {
+  const besetzt = new Set([...stellung.brett.occupied].map(feldname));
+  return marken.filter((m) => m.typ === "feld" && m.farbe === "gold" && !besetzt.has(m.feld))
+    .length;
+}
+
+/**
  * Beantwortet Leitfrage 1 für die gewählte Seite.
  *
  * Warum: „Welche Felder kann kein Bauer mehr kontrollieren – bei mir und beim Gegner? Kann ich
@@ -98,6 +113,7 @@ function markierungen(f: Felderbefund): Markierung[] {
 export function felder(stellung: Stellung, eigen: Color): Werkzeugergebnis {
   const p = profil(stellung);
   const mein = felderFuer(p, eigen);
+  const marken = markierungen(mein);
   const befunde: Befund[] = [
     {
       kennung: "loecher",
@@ -130,9 +146,9 @@ export function felder(stellung: Stellung, eigen: Color): Werkzeugergebnis {
     fazit: t("felder.fazit", {
       eigen: farbname(eigen),
       anzahlEigene: nutzbar(mein),
-      anzahlStarke: mein.sichere.length + mein.springerfelder.length,
+      anzahlStarke: freieStarke(stellung, marken),
     }),
-    markierungen: markierungen(mein),
+    markierungen: marken,
     stufen: [
       ["loecher", "sichere"],
       ["loecher", "sichere", "koenig"],

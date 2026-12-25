@@ -10484,3 +10484,26 @@ Nachtrag 25.12.2026 (Nacht, der Autor schläft und hat erneut alle Entscheidunge
   Lagerfeuer Pinewood). Der englische Glossarbegriff der Brettbeispiele gilt in der Prüfung „ohne Sätze“ nicht als
   Satz.
 - **Prüfer-Grundlage (S4):** 110 Prüfer melden alt und neu zeichengleich und laufen 1,6-mal so schnell; übernommen.
+
+## Spielkarten und App-Werkzeuge (Kartenprobe, 25.12.2026)
+
+Der Autor folgt den Empfehlungen des App-Chats:
+
+- **Grundsatz:** Rechnung, Satz und „Hier nicht“ einer Karte folgen dem App-Werkzeug. Abweichen darf nur der Umfang:
+  weniger Text, kein Urteil der Engine. Den besten Zug zeigen nur Flüstern, Fingerzeig und Mentor-Zug.
+- **„Hier nicht“:** Gilt das Werkzeug in der Stellung nicht, bleibt die Karte in der Hand (kein Einsatz, keine Wirkung
+  auf die Clubnadel). Eine echte Auskunft wie „keine Figur in Gefahr“ kostet einen Einsatz.
+- **Vorgaben** nur in ganzen Partien aus der Grundstellung (R24), auch nicht nach einer Eröffnung.
+- **Sanduhr** nur im Clubkampf, als zweiter Knopf beim Wiedereinstieg: Gold bleibt möglich.
+- **Klares Flüstern** zeigt zwei Züge. **Röntgenblick** behält den Namen (Schach-Röntgen-Regel, Kapitel 1), seine Texte
+  sprechen von Schachs, Schlägen und Drohungen.
+- **Spürnase und Zielkompass** bleiben ohne Nachrechnung der Engine; das „!“ der App am stärksten Kandidaten wäre in der
+  Partie fast der beste Zug.
+- **„Was droht?“** zeigt weiter immer den Zug, rot aber nur bei Materialgewinn oder Matt (Kapitel 1: Ein Zug droht
+  etwas, „wenn er im nächsten Zug Material gewinnen oder mattsetzen würde“). Ersetzt die Farbregel vom 9.12.2026. Gemessen
+  an 175 Abbildungen: 13 von 54 roten Pfeilen waren ein Tausch oder ein Schach ohne Gewinn, drei Umwandlungen fehlten.
+- **Bleibt:** W1 und W3 in der Grundstellung (Kapitel 4), der rote König im Lucena-Bild (Abb. 9.8), die eigenen Namen
+  der Karten.
+- **In der App geändert:** Das Abzählen beachtet beim Fazit die Fesselung, starke Felder zählen nur, wenn sie frei sind,
+  der Planfinder sagt im Endspiel ohne Bauernplan „Hier nicht“ und schreibt „Noch offen, wo Weiß spielt: …“; in der
+  Zeichenerklärung des Erkennungsbilds heißt Rot „Knackpunkt“ statt „gefährdet“.

@@ -6,10 +6,13 @@
  * „Export auf einem Gerät und Import auf einem anderen“. Die Datei ist JSON mit Kennung,
  * App-Version, Zeitpunkt und den Nutzerdaten (Konzept 4.7: „Export schreibt alle Daten mit
  * schemaVersion und App-Version“). Beim Einspielen gilt dieselbe Umwandlung wie beim Laden.
- * Abhängigkeiten: speicher/format.ts, speicher/speicher.ts.
+ * Der Kursstand („Erste Schritte“) liegt als Merker außerhalb der Nutzerdaten; er steht deshalb eigens
+ * in der Datei (`kurs`, seit 25.12.2026). Ältere Apps übergehen das Feld, ältere Dateien haben es nicht.
+ * Abhängigkeiten: speicher/format.ts, speicher/speicher.ts, training/ersteschritte/kursstand.ts.
  */
 import { wandleUm, type Nutzerdaten, type Sicherungserinnerung } from "./format";
 import { aendere, speichere, speicherzustand } from "./speicher";
+import { geschaffteLektionen, setzeLektionen } from "../training/ersteschritte/kursstand";
 import { fassung, nurSpiel, type Fassung } from "../pwa/fassung";
 
 /** Kennung im Kopf jeder Sicherungsdatei; Dateien ohne sie werden als fremd abgelehnt. */
@@ -38,6 +41,8 @@ export interface Sicherungsdatei {
   readonly appVersion: string;
   readonly exportiert: string;
   readonly daten: Nutzerdaten;
+  /** Geschaffte Lektionen der „Ersten Schritte“; fehlt in Dateien bis 0.4.26. */
+  readonly kurs?: readonly string[];
 }
 
 export type Sicherungspruefung =
@@ -46,6 +51,8 @@ export type Sicherungspruefung =
       readonly daten: Nutzerdaten;
       readonly appVersion: string;
       readonly exportiert: string;
+      /** Geschaffte Lektionen aus der Datei; fehlt, wenn die Datei keinen Kursstand trägt. */
+      readonly kurs?: readonly unknown[];
     }
   | { readonly ok: false; readonly grund: "keinJson" | "fremd" | "kaputt" | "neuer" };
 
@@ -71,13 +78,19 @@ export function dateiname(jetzt: Date, f: Fassung = fassung()): string {
   return `${nurSpiel(f) ? "chessfare" : "schach-von-grund-auf"}-sicherung-${tag}.json`;
 }
 
-/** Die Sicherungsdatei als Text (rein, für Tests). */
-export function sicherungAlsText(daten: Nutzerdaten, appVersion: string, jetzt: Date): string {
+/** Die Sicherungsdatei als Text (rein, für Tests); `kurs`: geschaffte Lektionen, fehlt: ohne. */
+export function sicherungAlsText(
+  daten: Nutzerdaten,
+  appVersion: string,
+  jetzt: Date,
+  kurs?: readonly string[],
+): string {
   const datei: Sicherungsdatei = {
     art: DATEIKENNUNG,
     appVersion,
     exportiert: jetzt.toISOString(),
     daten,
+    ...(kurs ? { kurs } : {}),
   };
   return JSON.stringify(datei, null, EINRUECKUNG);
 }
@@ -116,6 +129,7 @@ export function pruefeSicherung(text: string, jetzt: Date): Sicherungspruefung {
     daten: ergebnis.daten,
     appVersion: typeof roh.appVersion === "string" ? roh.appVersion : "?",
     exportiert: typeof roh.exportiert === "string" ? roh.exportiert : "",
+    ...(Array.isArray(roh.kurs) ? { kurs: roh.kurs } : {}),
   };
 }
 
@@ -195,7 +209,7 @@ export function sicherungFaellig(
  */
 export function sicherungstext(appVersion: string, jetzt: Date): string {
   const daten = { ...speicherzustand().daten, letzteSicherung: jetzt.toISOString() };
-  return sicherungAlsText(daten, appVersion, jetzt);
+  return sicherungAlsText(daten, appVersion, jetzt, geschaffteLektionen());
 }
 
 /** Merkt das Datum einer gelungenen Sicherung (Erinnerung beginnt neu). */
@@ -210,14 +224,18 @@ export function merkeSicherung(jetzt: Date): Promise<boolean> {
  */
 export async function exportiere(appVersion: string, jetzt: Date = new Date()): Promise<string> {
   await merkeSicherung(jetzt);
-  return sicherungAlsText(speicherzustand().daten, appVersion, jetzt);
+  return sicherungAlsText(speicherzustand().daten, appVersion, jetzt, geschaffteLektionen());
 }
 
 /**
  * Ersetzt alle eigenen Daten durch eine geprüfte Sicherung (nach der Rückfrage).
  *
- * Ausgabe: true, wenn gespeichert; sonst steht der Fehler im Speicherhinweis.
+ * Eingaben: Nutzerdaten und Kursstand der Datei. Ausgabe: true, wenn gespeichert; sonst steht der
+ * Fehler im Speicherhinweis, und auch der Kursstand bleibt, wie er war.
+ * Sonderfall: Datei ohne Kursstand (bis 0.4.26) → der Kursstand dieses Geräts bleibt.
  */
-export function importiere(daten: Nutzerdaten): Promise<boolean> {
-  return speichere(daten);
+export async function importiere(daten: Nutzerdaten, kurs?: readonly unknown[]): Promise<boolean> {
+  const gespeichert = await speichere(daten);
+  if (gespeichert && kurs) setzeLektionen(kurs);
+  return gespeichert;
 }

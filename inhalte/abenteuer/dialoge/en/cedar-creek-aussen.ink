@@ -369,7 +369,7 @@ Later, you think. But not for much longer. #sprecher:erzaehler
 // Junos Frage und dem Aufbruch; ihr Bild (Schultor) steht dabei zuletzt.
 Weeks have passed since the club match. There are pumpkins on Mrs. Calloway's porch now. Every afternoon she loses to an eight-year-old and is delighted about it. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
 In the club room the rain drummed on the window, week after week. Coach Delgado looked over Sam's and Juno's shoulders, game after game. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
-Every morning Juno waved to you from the gate. She hasn't stopped talking about Riverton since. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+Nobody calls you “the kid from the Whitlock house” anymore. Every morning Juno waves to you from the gate, and every morning she talks about Riverton. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 It's October now. There's no school today, and Juno is standing next to you at the bus stop with her backpack on. #sprecher:erzaehler #uhr:morgen #licht:tag
 The forest trail to Riverton starts at the dock in Cedar Creek. I want to see it before they've changed everything. Are you coming? #sprecher:juno #stimmung:nachdenklich
 * [“I've got the board with me.”]

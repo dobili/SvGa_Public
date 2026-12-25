@@ -268,8 +268,7 @@ Der Highschools. Die hat noch nie verloren. #sprecher:juno #stimmung:ueberrascht
 }
 ~ victorRivertonGesehen = true
 Neben dem Podium steht {rivale}, im selben Weiß, die Hände auf dem Rücken. Auf {rv_sein}er Jacke steht {rv_sein} Name. #sprecher:erzaehler
-{rv_Er} tritt ans Mikrofon. #sprecher:erzaehler #gehe:victor>41,20
-Ins Mikrofon sagt {rv_er} drei Sätze. Es sind die Sätze {rv_sein}es Vaters. #sprecher:erzaehler
+{rv_Er} tritt ans Mikrofon und sagt drei Sätze. Es sind die Sätze {rv_sein}es Vaters. #sprecher:erzaehler #gehe:victor>41,20
 Dann kommt {rv_er} herüber, nicht schnell. #sprecher:erzaehler #gehe:victor>held
 {held}. #sprecher:victor #stimmung:kalt
 {rv_Er} sieht auf deine Jacke. #sprecher:erzaehler
@@ -305,7 +304,7 @@ Sie machen keine Fehler. Das ist der Punkt. #sprecher:victor #stimmung:bitter
 - bildschirmtischeGesehen: -> bildschirmtische_wieder
 }
 Auf der Wiese stehen Tische mit Bildschirmen, {wetter == "schnee":im Schneetreiben|im Regen}.{nadelIronwood >= 1: Einer der Bildschirme ist zersplittert.} #sprecher:erzaehler #musik:konzern.flaeche
-Auf den anderen laufen Partien. {tamsinEliErzaehlt:Fast niemand|Niemand} sitzt davor. #sprecher:erzaehler
+{nadelIronwood >= 1:Auf den anderen|Auf allen} laufen Partien. {tamsinEliErzaehlt:Fast niemand|Niemand} sitzt davor. #sprecher:erzaehler
 Die Figuren ziehen von selbst, wie Wasser einen Hang hinunter. #sprecher:erzaehler
 * [„Ambrose?“]
     Er dreht sich nicht um. #sprecher:erzaehler #geist:ambrose
@@ -342,7 +341,7 @@ Auf allen Bildschirmen laufen Partien, Zug um Zug, ohne Pause. #sprecher:erzaehl
     Eli sitzt wieder am leuchtenden Tisch. #sprecher:erzaehler
     Tamsin hat ihm vorhin eine Limonade gebracht. #sprecher:erzaehler
 - else:
-    An einem Tisch sitzt jetzt ein Junge, kleiner als Tamsin, allein. Der Bildschirm wirft Licht auf sein Gesicht. #sprecher:erzaehler
+    An einem Tisch sitzt jetzt ein kleiner Junge, allein. Der Bildschirm wirft Licht auf sein Gesicht. #sprecher:erzaehler
     Er sieht nicht auf. Der Tisch wartet geduldig, bis er zieht. #sprecher:erzaehler
     Geduldig ist der Tisch, das muss man ihm lassen. Geduldiger als ich. #sprecher:ambrose #stimmung:nachdenklich
 }

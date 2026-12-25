@@ -199,7 +199,7 @@ Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprec
     ~ junoFahrradGesehen = true
     // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
     // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes.
-    Juno is already waiting next to a green bike she borrowed from the neighbor, one hand on the bell{fahrradErhalten:. Your red bike leans beside it}. #sprecher:erzaehler #klang:fahrradklingel
+    Juno is standing next to a green bike she borrowed from the neighbor, one hand on the bell{fahrradErhalten:. Your red bike leans beside it}. #sprecher:erzaehler #klang:fahrradklingel
     I'm not even asking. I'm just coming along. #sprecher:juno #stimmung:froh
     {fahrradErhalten:First we ride our bikes to Cedar Creek, that's where the railroad starts.|The bus takes us to Cedar Creek, that's where the railroad starts.} Then the train to Riverton, bikes are allowed. From there it's along the canal all the way to Ironwood. #sprecher:juno #stimmung:froh
 }

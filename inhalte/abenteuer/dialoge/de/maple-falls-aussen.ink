@@ -209,7 +209,7 @@ Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf d
     // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
     // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes;
     // „auf dem Gepäckträger“ klang nach Mitfahren und passte nicht zum Bild.
-    Juno wartet schon neben einem grünen Fahrrad, das sie sich beim Nachbarn geliehen hat, eine Hand an der Klingel{fahrradErhalten:. Dein rotes Rad lehnt daneben}. #sprecher:erzaehler #klang:fahrradklingel
+    Juno steht neben einem grünen Fahrrad, das sie sich beim Nachbarn geliehen hat, eine Hand an der Klingel{fahrradErhalten:. Dein rotes Rad lehnt daneben}. #sprecher:erzaehler #klang:fahrradklingel
     Ich frag gar nicht. Ich komm einfach mit. #sprecher:juno #stimmung:froh
     {fahrradErhalten:Erst mit den Rädern nach Cedar Creek, da fängt die Bahn an.|Der Bus nimmt uns mit nach Cedar Creek, da fängt die Bahn an.} Bis Riverton mit dem Zug, Räder dürfen mit. Ab da immer am Kanal entlang, bis Ironwood. #sprecher:juno #stimmung:froh
 }

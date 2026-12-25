@@ -373,7 +373,7 @@ Später, denkst du. Aber nicht mehr lange. #sprecher:erzaehler
 // Junos Frage und dem Aufbruch; ihr Bild (Schultor) steht dabei zuletzt.
 Seit dem Clubkampf sind Wochen vergangen. Auf Mrs. Calloways Veranda stehen jetzt Kürbisse. Sie verliert jeden Nachmittag gegen einen Achtjährigen und freut sich darüber. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
 Im Clubraum hat der Regen ans Fenster getrommelt, Woche um Woche. Coach Delgado hat Sam und Juno über die Schulter gesehen, Partie um Partie. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
-Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. Von Riverton hat sie seitdem nicht aufgehört zu reden. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+Niemand nennt dich mehr „das Kind aus dem Whitlock-Haus“. Juno winkt jeden Morgen schon vom Tor aus, und jeden Morgen redet sie von Riverton. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 Es ist Oktober geworden. Heute ist schulfrei, und Juno steht mit gepacktem Rucksack neben dir an der Haltestelle. #sprecher:erzaehler #uhr:morgen #licht:tag
 Der Waldweg nach Riverton fängt am Steg in Cedar Creek an. Ich will das sehen, bevor alles umgebaut ist. Kommst du? #sprecher:juno #stimmung:nachdenklich
 * [„Ich hab das Brett dabei.“]

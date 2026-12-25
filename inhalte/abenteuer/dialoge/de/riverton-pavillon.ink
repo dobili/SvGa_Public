@@ -501,11 +501,11 @@ Noch eine Runde auf der Linie? #sprecher:ray #stimmung:laechelt
 - "sieg":
     Ray setzt den Hut wieder auf und tippt an die Krempe. #sprecher:erzaehler #schwenk:ray
     Endstation. Für mich. Sauber gefahren. #sprecher:ray #stimmung:froh
-    Jetzt Slick. Er wartet im Pavillon. #sprecher:ray #stimmung:laechelt
+    Jetzt Slick. Er steht da drüben und tut so, als hätte er nicht zugesehen. #sprecher:ray #stimmung:laechelt
     -> END
 - "remis":
     Remis. Wir sind beide angekommen, nur nicht beim anderen. #sprecher:ray #stimmung:laechelt
-    Das reicht für Slick. Er wartet im Pavillon. #sprecher:ray #stimmung:laechelt
+    Das reicht für Slick. Er steht da drüben und tut so, als hätte er nicht zugesehen. #sprecher:ray #stimmung:laechelt
     -> END
 - "niederlage":
     Ray klopft zweimal auf den Tisch, wie an eine Bustür. #sprecher:erzaehler #schwenk:ray

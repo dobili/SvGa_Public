@@ -498,11 +498,11 @@ Another trip down the line? #sprecher:ray #stimmung:laechelt
 - "sieg":
     Ray puts his hat back on and taps the brim. #sprecher:erzaehler #schwenk:ray
     End of the line. For me. A clean run. #sprecher:ray #stimmung:froh
-    Now Slick. He's waiting in the pavilion. #sprecher:ray #stimmung:laechelt
+    Now Slick. He's over there, pretending he wasn't watching. #sprecher:ray #stimmung:laechelt
     -> END
 - "remis":
     A draw. We both arrived, just not at each other. #sprecher:ray #stimmung:laechelt
-    That's enough for Slick. He's waiting in the pavilion. #sprecher:ray #stimmung:laechelt
+    That's enough for Slick. He's over there, pretending he wasn't watching. #sprecher:ray #stimmung:laechelt
     -> END
 - "niederlage":
     Ray knocks twice on the table, like on a bus door. #sprecher:erzaehler #schwenk:ray

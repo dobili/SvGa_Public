@@ -105,7 +105,7 @@ Take a look at them. #sprecher:victor #stimmung:nachdenklich
 I can't stop thinking about Nova's games. Take another look at them. The morning after next, at the fountain, okay? #sprecher:victor #stimmung:nachdenklich
 In the morning Dash picks you up: you have to see the glass bridge in fog. Below you only white, the piers sticking out. #sprecher:erzaehler #szenenbild:brueckeGlasbrueckeNebel #uhr:10
 In the late afternoon the fog lifts. Dash points at the academy and tells you who trains there and for how long. #sprecher:erzaehler #szenenbild:brueckeGlasbrueckeAbend #uhr:17
-{tabletNachtGesehen:That evening, in the hotel room. You sit on the carpet until midnight, Juno on the phone.|That evening, in the hotel room. Juno and you sit on the carpet until midnight.} #sprecher:erzaehler #uhr:abend #szenenbild:hotelzimmerAbend
+{tabletNachtGesehen:That evening, in the hotel room. You sit on the carpet until midnight, Juno on the phone.|That evening, in the hotel room. You and Juno sit on the carpet until midnight.} #sprecher:erzaehler #uhr:abend #szenenbild:hotelzimmerAbend
 In training Nova plays at seventy-four percent, every week, all year. In tournaments, ninety-eight. #sprecher:erzaehler #musik:spannung
 Maybe she's better in tournaments. Some people are. #sprecher:juno #stimmung:nachdenklich
 * [“Not like this.”]

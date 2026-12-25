@@ -239,7 +239,7 @@ At the quay Remy rehearses with the brass band. You listen from a bollard. #spre
 Later Remy keeps playing on his own, the trumpet against the water. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
 {abschiedPortDelacroixGesehen:
     // Mama und das Feldbett im Notzelt gibt es nach der Abreise nicht mehr.
-    In the evening the gym is quiet. Miss Odile counts the boards once more. There are four more of them. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
+    In the evening things quiet down in the gym. Miss Odile counts the boards once more. There are four more of them. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
     // Ort nach dem Zeitsprung (25.12.2026): Der Abend spielt in der Turnhalle, also bleibt {held} dort.
     -> END
 }

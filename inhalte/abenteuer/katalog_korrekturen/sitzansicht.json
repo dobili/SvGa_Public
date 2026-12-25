@@ -1,0 +1,253 @@
+{
+  "bqParkbank": ["spiel/eigene/parkbank_lesbar.png", "vorn"],
+  "ca27Bierkastenhocker": ["spiel/eigene/bierkasten_hocker.png", "ohne"],
+  "ca7Bank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png",
+    "vorn"
+  ],
+  "ca7BankGarten": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Big_Bench_Horizontal.png",
+    "ohne"
+  ],
+  "ca7StuhlRuecken": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_2.png",
+    "hinten"
+  ],
+  "ca7StuhlVorn": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_1.png",
+    "vorn"
+  ],
+  "cc11BahnsteigbankHinten": [
+    "spiel/eigene/n1412/cc11BahnsteigbankHinten/bahnsteigbank_hinten.png",
+    "hinten"
+  ],
+  "cc11BankHintenGruen": ["spiel/eigene/n1412/cc11BankHintenGruen/bank_hinten_gruen.png", "hinten"],
+  "cc27OhrensesselLinks": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_213.png",
+    "seite"
+  ],
+  "cc4Bahnbank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Green_Bench_Frontal_1.png",
+    "ohne"
+  ],
+  "cc4Hocker": [
+    "modern-farm/Single_Files_16x16/Props_and_Buildings_16x16/Stool_Wood_1_16x16.png",
+    "ohne"
+  ],
+  "cc4Stammbank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Cut_Wood_Bench_2.png",
+    "vorn"
+  ],
+  "cc4StuhlHinten": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_1.png",
+    "vorn"
+  ],
+  "cc4StuhlRuecken": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_2.png",
+    "hinten"
+  ],
+  "cc4StuhlVorn": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_1.png",
+    "vorn"
+  ],
+  "cc6SesselLinks": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_210.png",
+    "seite"
+  ],
+  "cc6SesselRechts": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_214.png",
+    "seite"
+  ],
+  "ci8Bank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Grey_Bench_Frontal_1.png",
+    "ohne"
+  ],
+  "ci8BankB": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Grey_Bench_Frontal_2.png",
+    "ohne"
+  ],
+  "cr7Hocker": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_103.png",
+    "ohne"
+  ],
+  "el7Lederbank3": ["spiel/eigene/n1412/el7Lederbank3/lederbank_laengs_3.png", "vorn"],
+  "fzDeckbank": ["spiel/eigene/faehre_deckbank_m.png", "vorn"],
+  "fzDeckbankLaengs": ["spiel/eigene/faehre_deckbank_laengs_m.png", "seite"],
+  "fzDeckbankLaengsR": ["spiel/eigene/faehre_deckbank_laengs_r_m.png", "seite"],
+  "gc10Hocker": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/6_Music_and_Sport_Black_Shadow_Singles_16x16/Music_and_Sport_Black_Shadow_Singles_171.png",
+    "ohne"
+  ],
+  "gc7Bank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Big_Bench_Horizontal.png",
+    "ohne"
+  ],
+  "gt7Barhocker": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_109.png",
+    "ohne"
+  ],
+  "iw18KabeltrommelHocker": [
+    "spiel/eigene/n1412/iw18KabeltrommelHocker/kabeltrommel_hocker.png",
+    "ohne"
+  ],
+  "iw8Museumsbank": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/22_Museum_Black_Shadow_Singles_16x16/Museum_Black_Shadow_Singles_36.png",
+    "vorn"
+  ],
+  "iw9UmkleidebankWaagrecht": [
+    "spiel/eigene/n1412/iw9UmkleidebankWaagrecht/umkleidebank_waagrecht.png",
+    "ohne"
+  ],
+  "ld5Barhocker": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_109.png",
+    "ohne"
+  ],
+  "mf11BahnsteigbankHinten": ["spiel/eigene/bahnsteigbank_hinten.png", "hinten"],
+  "mf12NischenbankLinks": ["spiel/eigene/nischenbank_links.png", "seite"],
+  "mf12NischenbankRechts": ["spiel/eigene/nischenbank_rechts.png", "seite"],
+  "mf12SchaukelstuhlVorn": ["spiel/eigene/schaukelstuhl_vorn_klar.png", "vorn"],
+  "mf27Parkbank": ["spiel/eigene/parkbank_holz.png", "vorn"],
+  "mf2BankLang": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png",
+    "vorn"
+  ],
+  "mf2StuhlR": ["spiel/generic/generic_115.png", "seite"],
+  "mf4Gartenbank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/7_Villas_Singles_16x16/ME_Singles_Villas_16x16_Armchair_2.png",
+    "vorn"
+  ],
+  "mf4SesselHinten": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_206.png",
+    "hinten"
+  ],
+  "mf5Hocker": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_107.png",
+    "ohne"
+  ],
+  "mf7SesselAlt": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_202.png",
+    "vorn"
+  ],
+  "mf7SesselWeissLinks": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_210.png",
+    "seite"
+  ],
+  "mf8SchulstuhlHinten": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_2.png",
+    "hinten"
+  ],
+  "n15ZuschauerbankNord": ["spiel/eigene/zuschauerbank_nord.png", "hinten"],
+  "n6Tribuene": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/13_School_Singles_16x16/ME_Singles_School_16x16_Stands_1.png",
+    "vorn"
+  ],
+  "n9Beobachterstuhl": ["spiel/eigene/n1412/n9Beobachterstuhl/beobachterstuhl.png", "vorn"],
+  "parkbank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_1.png",
+    "vorn"
+  ],
+  "pd6Bank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Big_Bench_Horizontal.png",
+    "ohne"
+  ],
+  "pd6SesselGelb": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_202.png",
+    "vorn"
+  ],
+  "pd6StuhlRuecken": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_2.png",
+    "hinten"
+  ],
+  "pd6StuhlVorn": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_1.png",
+    "vorn"
+  ],
+  "pd9Klavierhocker": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/6_Music_and_Sport_Black_Shadow_Singles_16x16/Music_and_Sport_Black_Shadow_Singles_171.png",
+    "ohne"
+  ],
+  "pw30Campingstuhl": ["spiel/eigene/campingstuhl.png", "vorn"],
+  "ri8Klapphocker": ["spiel/eigene/n1412/ri8Klapphocker/klapphocker.png", "ohne"],
+  "rv15BankLangSenkrecht": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Big_Bench_Vertical.png",
+    "ohne"
+  ],
+  "rv5BankLang": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Big_Bench_Horizontal.png",
+    "ohne"
+  ],
+  "rv5SesselGelb": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_202.png",
+    "vorn"
+  ],
+  "rv5StuhlRuecken": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_2.png",
+    "hinten"
+  ],
+  "rv5StuhlVorn": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/5_Classroom_and_Library_Black_Shadow_Singles_16x16/Classroom_and_Library_Singles_1.png",
+    "vorn"
+  ],
+  "rv5Wartebank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Orange_Triple_Wait_Seat_1.png",
+    "vorn"
+  ],
+  "rv8Wartebank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Orange_Triple_Wait_Seat_1.png",
+    "vorn"
+  ],
+  "rv8Zweierbank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Orange_Couple_Wait_Seat_1.png",
+    "vorn"
+  ],
+  "rvBahnsteigbank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Three_Seats_Green_Bench_Frontal_1.png",
+    "ohne"
+  ],
+  "rvBahnsteigbankRuecken": ["spiel/eigene/bahnsteigbank_ruecken.png", "hinten"],
+  "sb17SesselWeissLinks": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_210.png",
+    "seite"
+  ],
+  "sb17SesselWeissRechts": [
+    "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_214.png",
+    "seite"
+  ],
+  "sb27Loungesofa": ["spiel/eigene/loungesofa.png", "vorn"],
+  "sb5SesselRund": ["modern-office/Modern Office Singles/Modern_Office_Singles_196.png", "vorn"],
+  "sb8Sofa": ["spiel/eigene/akademie_sofa.png", "vorn"],
+  "sb8StuhlRuecken": ["spiel/eigene/akademie_stuhl_hinten.png", "hinten"],
+  "sb8StuhlVorn": ["spiel/eigene/akademie_stuhl_ruecken.png", "vorn"],
+  "sc27BankHolz": ["spiel/eigene/holzbank_hell.png", "ohne"],
+  "sc27OhrensesselBlickLinks": ["spiel/eigene/ohrensessel_gruen_links.png", "seite"],
+  "sc27OhrensesselBlickRechts": ["spiel/eigene/ohrensessel_gruen_rechts.png", "seite"],
+  "sd6Liegestuhl": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/24_Additional_Houses_Singles_16x16/24_Additional_Houses_Modern_House_Deck_Chair_White_16x16.png",
+    "vorn"
+  ],
+  "wc11BahnsteigbankHinten": ["spiel/eigene/bahnsteigbank_hinten.png", "hinten"],
+  "wc5Bank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Medium_Bench_Horizontal.png",
+    "ohne"
+  ],
+  "wc8StellwerkBank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Medium_Bench_Horizontal.png",
+    "ohne"
+  ],
+  "wds6Bank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Cut_Wood_Bench_2.png",
+    "vorn"
+  ],
+  "wg4Bank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Medium_Bench_Horizontal.png",
+    "ohne"
+  ],
+  "wg4Baumstammbank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Cut_Wood_Bench_2.png",
+    "vorn"
+  ],
+  "ws5Bank": [
+    "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/17_Garden_Singles_16x16/ME_Singles_Garden_16x16_Medium_Bench_Horizontal.png",
+    "ohne"
+  ]
+}

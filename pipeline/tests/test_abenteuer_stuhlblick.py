@@ -3,7 +3,7 @@ Nr. 7: Stühle im Clubraum der Kantine Ironwood mit der Lehne auf derselben Seit
 für die Lehnenmessung, dazu der Dauertest „0 Befunde“ ohne private Bilder (lehnen.json)."""
 
 from pipeline.abenteuer import stuhlblick
-from pipeline.abenteuer.stuhlblick import katalogbefunde, lehnenseite
+from pipeline.abenteuer.stuhlblick import ansichtsbefunde, katalogbefunde, lehnenseite
 
 
 def _stuhl(lehne_rechts: bool) -> list[list[bool]]:
@@ -30,6 +30,20 @@ def test_katalogblick_gegen_lehne():
     assert [b.split()[0] for b in katalogbefunde(falsch, lehnen)] == ["katalog"]
     assert katalogbefunde(richtig, lehnen) == []
     assert [b.split()[0] for b in katalogbefunde(neu, lehnen)] == ["neu_messen"]
+
+
+def test_rueckansicht_muss_von_hinten_gezeichnet_sein():
+    """Akademie Silicon Bay (25.12.2026): Blick „oben“ im Katalog, das Bild zeigt den Stuhl von vorn."""
+    katalog = {"stuhl": {"quelle": "a.png", "blick": "oben"}}
+    vorn, hinten, alt = (
+        {"stuhl": ["a.png", "vorn"]},
+        {"stuhl": ["a.png", "hinten"]},
+        {"stuhl": ["b.png", "hinten"]},
+    )
+    arten = [
+        [b.split()[0] for b in ansichtsbefunde(katalog, a, {}, {"stuhl"})] for a in (vorn, hinten, alt, {})
+    ]
+    assert arten == [["ansicht"], [], ["neu_ansehen"], ["ansicht_fehlt"]]
 
 
 def test_stuhlblick_ohne_befund():

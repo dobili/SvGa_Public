@@ -15,7 +15,15 @@ Regeln:
    der Bildquelle nach ``katalog_korrekturen/lehnen.json``; ohne klare Lehne (Sessel mit Wangen,
    Vorder- und Rückansicht) steht nichts dort. ``neu_messen``: Die Quelle hat sich seit der
    Messung geändert.
-2. ``szene``: Ein Stuhl direkt an Tisch, Schreibtisch, Tresen oder Theke blickt zu ihm (Regel 4
+2. ``ansicht``: Vorder- und Rückansicht verwechselt der Katalog sonst unbemerkt (Befund des Autors
+   25.12.2026, Akademie Silicon Bay: ``sb8StuhlRuecken`` zeigte den Stuhl von vorn, die Schüler
+   saßen verkehrt darauf; Messung und Szene glaubten beide dem Katalog). Darum steht jeder benutzte
+   Sitz ohne gemessene Lehne mit seiner Ansicht in ``katalog_korrekturen/sitzansicht.json``, von
+   Claude am vergrößerten Bild bestimmt (Regel 7a): „vorn“ (Blick unten), „hinten“ (Blick oben),
+   „seite“ (Blick links oder rechts), „ohne“ (Hocker, Bank ohne Lehne: jeder Blick). Fehlt ein Sitz
+   oder hat sich seine Quelle geändert, ist das ein Befund: Bild ansehen und eintragen. Ob die
+   Figur zum Sitz passt, prüft ``bankblick`` mit demselben Katalogblick.
+3. ``szene``: Ein Stuhl direkt an Tisch, Schreibtisch, Tresen oder Theke blickt zu ihm (Regel 4
    aus ausrichtung.py, mit Drehung und Spiegelung der Szene).
 
 Aufruf: ``python -m pipeline.abenteuer.stuhlblick [--messen PRIVAT]``. Dauertest „0 Befunde“ ohne
@@ -34,8 +42,16 @@ from pipeline.abenteuer.moebelliste import lade_moebel
 WURZEL = Path(__file__).resolve().parents[2]
 SZENEN = WURZEL / "inhalte" / "abenteuer" / "szenen"
 LEHNEN = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "lehnen.json"
+ANSICHTEN = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "sitzansicht.json"
 SITZE = {"stuhl", "sessel", "bank", "sofa"}
 LEHNE_UEBER = 4  # so viele Pixel höher muss die Lehne beginnen als Sitz und andere Seite
+# Ansicht im Bild → erlaubter Katalogblick (ohne Angabe gilt „unten“).
+BLICK_ZUR_ANSICHT = {
+    "vorn": {"unten"},
+    "hinten": {"oben"},
+    "seite": {"links", "rechts"},
+    "ohne": {"oben", "unten", "links", "rechts"},
+}
 GEGEN = {"links": "rechts", "rechts": "links"}
 # (Szenenanfang oder Katalogname, Möbel) → Grund. Nur nach Ansicht am Bild.
 GEPRUEFT: dict[tuple[str, str], str] = {}
@@ -98,8 +114,32 @@ def katalogbefunde(katalog: dict, lehnen: dict) -> list[str]:
     return befunde
 
 
+def benutzte_sitze(katalog: dict, szenen: list[dict]) -> set[str]:
+    """Namen aller Sitzmöbel (Katalogart), die in mindestens einer Szene stehen."""
+    namen = {o.get("moebel") for szene in szenen for o in szene.get("objekte", [])}
+    return {n for n in namen if katalog.get(n, {}).get("art") in SITZE}
+
+
+def ansichtsbefunde(katalog: dict, ansichten: dict, lehnen: dict, benutzt: set[str]) -> list[str]:
+    """Regel 2: Katalogblick gegen die von Hand bestimmte Ansicht jedes benutzten Sitzes.
+
+    Beispiel: ``sb8StuhlRuecken`` mit Ansicht „vorn“ und Blick „oben“ → Befund.
+    """
+    befunde = []
+    for name in sorted(benutzt - lehnen.keys()):
+        quelle, ansicht = ansichten.get(name, (None, None))
+        blick = katalog[name].get("blick", "unten")
+        if ansicht is None:
+            befunde.append(f"ansicht_fehlt {name}: Bild ansehen, in sitzansicht.json eintragen")
+        elif katalog[name].get("quelle") != quelle:
+            befunde.append(f"neu_ansehen {name}: Quelle geändert seit dem Ansehen (sitzansicht.json)")
+        elif blick not in BLICK_ZUR_ANSICHT[ansicht]:
+            befunde.append(f"ansicht {name}: Bild zeigt den Sitz von „{ansicht}“, Katalogblick {blick}")
+    return befunde
+
+
 def szenenbefunde(name: str, szene: dict, katalog: dict) -> list[str]:
-    """Regel 2: Stühle an Tischen einer Szene blicken zum Tisch."""
+    """Regel 3: Stühle an Tischen einer Szene blicken zum Tisch."""
     teile = teile_der_szene(szene, katalog)
     befunde = []
     for b in pruefe_sitze(szene, teile):
@@ -114,9 +154,12 @@ def pruefe() -> list[str]:
     """Alle Befunde: Katalog gegen Messung, dann alle Szenen."""
     katalog = lade_moebel()
     lehnen = json.loads(LEHNEN.read_text(encoding="utf-8")) if LEHNEN.exists() else {}
+    ansichten = json.loads(ANSICHTEN.read_text(encoding="utf-8"))
+    szenen = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(SZENEN.glob("*.json"))}
     befunde = katalogbefunde(katalog, lehnen)
-    for pfad in sorted(SZENEN.glob("*.json")):
-        befunde += szenenbefunde(pfad.stem, json.loads(pfad.read_text(encoding="utf-8")), katalog)
+    befunde += ansichtsbefunde(katalog, ansichten, lehnen, benutzte_sitze(katalog, list(szenen.values())))
+    for name, szene in szenen.items():
+        befunde += szenenbefunde(name, szene, katalog)
     return befunde
 
 

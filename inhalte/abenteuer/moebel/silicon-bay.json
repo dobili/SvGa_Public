@@ -3197,7 +3197,7 @@
       "blick": "unten"
     },
     "sb8StuhlRuecken": {
-      "quelle": "spiel/eigene/akademie_stuhl_vorn.png",
+      "quelle": "spiel/eigene/akademie_stuhl_hinten.png",
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

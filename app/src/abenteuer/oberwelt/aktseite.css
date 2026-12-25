@@ -1,0 +1,84 @@
+/* Seite am Ende eines Akts (Aktseite.tsx): Zahlen als Zeilen, die Route als Linie mit Punkten.
+   Hoch stehen beide untereinander, bei genug Breite nebeneinander. */
+.abenteuer-aktseite-spalten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+  gap: calc(var(--raster) * 2) calc(var(--raster) * 4);
+}
+
+.abenteuer-aktseite :is(h2, h3, dl) {
+  margin: 0;
+}
+
+.abenteuer-aktseite dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: calc(var(--raster) * 2);
+  padding-block: calc(var(--raster) / 2);
+}
+
+.abenteuer-aktseite dt {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.abenteuer-aktseite dd {
+  margin: 0 0 0 auto;
+  font-weight: 600;
+}
+
+.abenteuer-aktroute {
+  --punkt: 12px;
+  --wegpunkt: 6px;
+
+  margin: calc(var(--raster)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.abenteuer-aktroute li {
+  position: relative;
+  padding: 0 0 var(--raster) calc(var(--punkt) * 2);
+  overflow-wrap: anywhere;
+}
+
+/* Die Linie zur nächsten Station; nach der letzten endet sie. */
+.abenteuer-aktroute li:not(:last-child)::before {
+  position: absolute;
+  top: 0.7em;
+  bottom: -0.7em;
+  left: calc(var(--punkt) / 2 - 1px);
+  width: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.abenteuer-aktroute li::after {
+  position: absolute;
+  top: calc(0.7em - var(--punkt) / 2);
+  left: 0;
+  width: var(--punkt);
+  height: var(--punkt);
+  background: currentColor;
+  content: "";
+}
+
+.abenteuer-aktroute-weg {
+  display: block;
+  width: var(--wegpunkt);
+  height: var(--wegpunkt);
+  margin: calc(var(--raster) / 2) 0 0 calc(var(--punkt) * -1.5 - var(--wegpunkt) / 2);
+  background: currentColor;
+}
+
+/* Wege nach der letzten Stadt führten zu keiner weiteren: Die Linie endet an der Stadt. */
+.abenteuer-aktroute li:last-child .abenteuer-aktroute-weg {
+  display: none;
+}
+
+/* Gesperrt (useTipppause): Der Tipp geht an die Seite darunter, damit er die Pause neu beginnt. */
+.abenteuer-aktseite button:disabled,
+.abenteuer-abspann button:disabled {
+  pointer-events: none;
+}

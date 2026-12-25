@@ -134,13 +134,14 @@ export function ohneSicherungenDes<T extends Sicherungsdaten>(d: T, platz: strin
     : { ...d, abenteuersicherungen: bleiben };
 }
 
-/** Felder, die sich ohne Fortschritt ändern (Verlassen der Welt, Laufen, Uhr). */
+/** Felder, die sich ohne Fortschritt ändern (Verlassen der Welt, Laufen, Uhr, gezeigte Seiten). */
 const OHNE_FORTSCHRITT: ReadonlySet<string> = new Set([
   "position",
   "spielzeitSekunden",
   "spielzeitJeOrt",
   "zuletztGespielt",
   "spieluhr",
+  "aktseiten",
 ]);
 
 /**

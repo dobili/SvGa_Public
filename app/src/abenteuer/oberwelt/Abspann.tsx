@@ -8,11 +8,13 @@
  * Abhängigkeiten: daten/laden.ts, dialog/Portraet.tsx, texte/texte.ts, app/blattstapel.ts.
  */
 import { useZurueckSchliesst } from "../../app/blattstapel";
+import { useTipppause } from "../anbindung/useKurzsperre";
 import type { Spieldaten } from "../daten/laden";
 import { figurenDerWelt } from "./abspannfiguren";
 import { Portraet } from "../dialog/Portraet";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import "./aktseite.css";
 
 /**
  * Die Bausteine, die das Spiel verwendet (vollständig in docs/spiel/LIZENZEN.md). Pflicht ist die
@@ -44,6 +46,7 @@ export function Abspann({
   readonly beiSchliessen: () => void;
 }) {
   useZurueckSchliesst(true, beiSchliessen);
+  const bereit = useTipppause();
   return (
     <section
       className="abenteuer-menue abenteuer-abspann"
@@ -71,7 +74,7 @@ export function Abspann({
         </ul>
       </div>
       <div className="abenteuer-menue-fuss">
-        <button type="button" className="knopf-haupt" onClick={beiSchliessen}>
+        <button type="button" className="knopf-haupt" disabled={!bereit} onClick={beiSchliessen}>
           {tSpiel("abspann.schliessen")}
         </button>
       </div>

@@ -22,6 +22,7 @@ import {
   type Revanche,
   type Weltposition,
 } from "../abenteuer/schnittstelle/spielstand";
+import type { GezeigteAktseite } from "../abenteuer/schnittstelle/aktseiten";
 import type { Kartenbesitz } from "../abenteuer/schnittstelle/karten";
 import {
   besitzUmgeschrieben,
@@ -113,9 +114,22 @@ export function abenteuerstandAus(roh: unknown): Abenteuerstand | null {
           ),
         }
       : {}),
+    // Gezeigte Seiten „Akt N geschafft“ (regeln/aktseite.ts); fehlt in älteren Ständen.
+    ...(Array.isArray(roh.aktseiten) ? { aktseiten: roh.aktseiten.filter(istAktseite) } : {}),
     // Revanchen aus der Gegnergalerie (regeln/revanche.ts); fehlt in älteren Ständen.
     ...(Array.isArray(roh.revanchen) ? { revanchen: roh.revanchen.filter(istRevanche) } : {}),
   };
+}
+
+/** Ist der Rohwert eine gezeigte Aktseite (Akt, Zeitpunkt, Zwischenstand als Zahlen oder fehlend)? */
+function istAktseite(roh: unknown): roh is GezeigteAktseite {
+  const zahlOderFehlt = (w: unknown) => w === undefined || Number.isFinite(w);
+  return (
+    istObjekt(roh) &&
+    typeof roh.akt === "number" &&
+    typeof roh.gezeigt === "string" &&
+    [roh.orte, roh.nadeln, roh.aufgaben].every(zahlOderFehlt)
+  );
 }
 
 /** Ausgänge einer Partie (schnittstelle/partie.ts, Ausgang). */

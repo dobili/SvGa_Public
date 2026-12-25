@@ -24,16 +24,22 @@ import sys
 from pipeline.abenteuer.ansehdinge import DIALOG, ORTE, SZENEN, art_von
 from pipeline.abenteuer.kartenbau import K, platziere
 from pipeline.abenteuer.moebelliste import lade_moebel
+from pipeline.abenteuer.uebergangssicht import REISEZEICHEN
 
 # Kreidebilder haben eigene Sätze (ansehen-kreide.ink), Auslöser und Bild gehören ebenso zusammen.
 KREIDE = "kreidebild"
 KREIDEBILD = re.compile("kreidespringer|kreidezeichnung")
+# Haltestellen und Fahrpläne (reisestelle.py, 25.12.2026): mehrere Sätze, ein Ding.
+REISE = "reisezeichen"
+REISEKNOTEN = ("haltestelle", "abfahrten", "hafenplan")
 
 OFFEN: dict[str, str] = {}  # gemeldete Stellen mit Grund; seit 23.12.2026 alle behoben
 
 
 def art_des_knotens(knoten: str) -> str:
     """Art des Dings aus dem Knotennamen, wie beim Möbel. Beispiel: „fahrkartenschalter“ → „schalter“."""
+    if knoten in REISEKNOTEN:
+        return REISE
     return art_von(knoten) or knoten.split("_")[0]
 
 
@@ -54,7 +60,9 @@ def dingausloeser(orte: list[dict]) -> dict[tuple[str, str], str]:
 
 def art_des_moebels(name: str) -> str | None:
     """Art eines Möbels, auch der Kreidebilder. Beispiel: „sbKreidezeichnung“ → „kreidebild“."""
-    return KREIDE if KREIDEBILD.search(name.lower()) else art_von(name)
+    if KREIDEBILD.search(name.lower()):
+        return KREIDE
+    return REISE if REISEZEICHEN.search(name) and not art_von(name) else art_von(name)
 
 
 def ding_in_der_naehe(art: str, feld: tuple[int, int], stuecke: list[dict]) -> bool:

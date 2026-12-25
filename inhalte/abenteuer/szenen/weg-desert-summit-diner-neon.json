@@ -673,12 +673,11 @@
       "name": "highwayBusse",
       "art": "bus",
       "route": [
-        [-4, 17],
-        [153, 17]
+        [153, 15],
+        [-4, 15]
       ],
       "enden": ["rand", "rand"],
       "dichte": "land",
-      "gegen": 2,
       "bilder": ["fernbus", "fernbus", "bus_1"],
       "takt": [40, 90]
     }

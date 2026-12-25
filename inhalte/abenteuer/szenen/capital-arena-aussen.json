@@ -1200,12 +1200,11 @@
       "name": "arenastrasseBusse",
       "art": "bus",
       "route": [
-        [-4, 38],
-        [83, 38]
+        [83, 36],
+        [-4, 36]
       ],
       "enden": ["rand", "rand"],
       "dichte": "stadt",
-      "gegen": 2,
       "bilder": ["bus_1", "bus_4", "bus_5"],
       "takt": [90, 180]
     }

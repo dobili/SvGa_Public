@@ -411,9 +411,9 @@ Heute Abend, habe ich gesagt. #sprecher:victor #stimmung:nachdenklich
 Mama hat dich hergefahren. {mamaSpielt:Sie ist gleich hineingegangen, zu Big Joe.|Sie wartet draußen vor dem Tor.} #sprecher:erzaehler #musik:aus #stelle:held>65,22
 Hinter dem Tor stehen mehr Leute als bei einem Schichtwechsel. #sprecher:erzaehler #stelle:victor>66,23
 Niemand redet laut. #sprecher:erzaehler #stelle:grahamHale>66,21
-Am Werkstor hängt ein neues Schild, weiß und glänzend: „Perfect Move Trainingszentrum Ironwood. Eröffnung im Januar.“ #sprecher:erzaehler #musik:aus #bild:schild_werkstor
-Darunter, kleiner: „In den Räumen der ehemaligen Werkskantine.“ #sprecher:erzaehler #bild:aus
-Der Club bleibt selbstverständlich. An den neuen Tischen, zu denselben Zeiten, kostenlos. #sprecher:grahamHale #stimmung:laechelt #klang:konzern
+Am Werkstor hängt ein neues Schild, weiß und glänzend: „Perfect Move Trainingszentrum Ironwood. Eröffnung im Januar.“ #sprecher:erzaehler #musik:aus #bild:{imDunkeln():schild_werkstor_abend|schild_werkstor}
+Darunter, kleiner: „In den Räumen der ehemaligen Werkskantine.“ #sprecher:erzaehler #bild:{imDunkeln():schild_werkstor_abend|schild_werkstor}
+Der Club bleibt selbstverständlich. An den neuen Tischen, zu denselben Zeiten, kostenlos. #sprecher:grahamHale #stimmung:laechelt #klang:konzern #bild:aus
 Mit einem Trainer, der nie müde wird. #sprecher:grahamHale #stimmung:laechelt
 Er glaubt es. Das ist das Schlimme. #sprecher:erzaehler
 Er hält es wirklich für ein Geschenk. #sprecher:erzaehler
@@ -675,3 +675,7 @@ Feierabend. Morgen früh zähle ich wieder Schrauben, heute schaue ich mir die L
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+=== function imDunkeln() ===
+// Abend oder Nacht nach der Uhr (tageszeit setzt die App, regeln/ortstreue.ts): Abendfassung eines Bildes.
+~ return tageszeit == "abend" or tageszeit == "nacht"

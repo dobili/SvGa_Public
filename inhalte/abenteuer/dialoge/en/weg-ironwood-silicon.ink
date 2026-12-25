@@ -74,6 +74,8 @@ VAR tageszeit = "tag"
 // Von der App gesetzt; die Morgenblöcke der Tagesabläufe beginnen um 5, „tageszeit“ heißt bis 6 noch „nacht“.
 VAR stunde = 12
 VAR ablauf = "szene"
+// Ambroses Zeile an der Schranke der Raststätte kommt nur einmal (Urteil 172).
+VAR verbotsschildAmbrose = false
 === kowalczyk ===
 {not amplatz: -> kowalczyk_unterwegs}
 {kowalczykGetroffen:
@@ -368,8 +370,9 @@ Underneath, in pencil: “Two more pawn moves and the bishop on b3 is stuck.” 
 
 === verbotsschild ===
 The barrier next to the toll booth is down. A sign says it once more: no pedestrians, no bicycles. The highway begins behind it. #sprecher:erzaehler
-{(not abschiedGesehen and not ambroseSchweigt()):
+{(not verbotsschildAmbrose and not abschiedGesehen and not ambroseSchweigt()):
     In my day you only had to step out of the way of a horse. Come on, let's take the path along the beach. #sprecher:ambrose #stimmung:laechelt
+    ~ verbotsschildAmbrose = true
 }
 -> END
 

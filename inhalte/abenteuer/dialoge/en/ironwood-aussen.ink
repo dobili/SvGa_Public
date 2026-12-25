@@ -400,9 +400,9 @@ Tonight, I said. #sprecher:victor #stimmung:nachdenklich
 Mom has driven you here. {mamaSpielt:She went straight inside, to Big Joe.|She is waiting outside the gate.} #sprecher:erzaehler #musik:aus #stelle:held>65,22
 There are more people behind the gate than at a shift change. #sprecher:erzaehler #stelle:victor>66,23
 Nobody talks loudly. #sprecher:erzaehler #stelle:grahamHale>66,21
-A new sign hangs on the factory gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:schild_werkstor
-Underneath, smaller: “On the premises of the former works cafeteria.” #sprecher:erzaehler #bild:aus
-The club stays, of course. At the new tables, at the same times, free of charge. #sprecher:grahamHale #stimmung:laechelt #klang:konzern
+A new sign hangs on the factory gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:{imDunkeln():schild_werkstor_abend|schild_werkstor}
+Underneath, smaller: “On the premises of the former works cafeteria.” #sprecher:erzaehler #bild:{imDunkeln():schild_werkstor_abend|schild_werkstor}
+The club stays, of course. At the new tables, at the same times, free of charge. #sprecher:grahamHale #stimmung:laechelt #klang:konzern #bild:aus
 With a coach who never gets tired. #sprecher:grahamHale #stimmung:laechelt
 He believes it. That's the terrible part. #sprecher:erzaehler
 He really thinks it's a gift. #sprecher:erzaehler
@@ -643,3 +643,7 @@ Quitting time. Tomorrow morning I'll count screws again; tonight I'm looking at 
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+=== function imDunkeln() ===
+// Abend oder Nacht nach der Uhr (tageszeit setzt die App, regeln/ortstreue.ts): Abendfassung eines Bildes.
+~ return tageszeit == "abend" or tageszeit == "nacht"

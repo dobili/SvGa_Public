@@ -26,8 +26,11 @@ import { Neuigkeitentext } from "./Neuigkeitentext";
 
 /** Kurz warten, damit andere Fenster des Starts zuerst kommen. */
 const WARTEN_MS = 800;
-/** Was das Fenster nicht überdecken darf. */
-const ANDERES = '[role="dialog"], .startanimation';
+/**
+ * Was das Fenster nicht überdecken darf. „Partie einstellen“ ist ein natives <dialog> ohne role und
+ * läge sonst über dem Fenster, das dann ungelesen als gesehen gälte (Fund N84, 25.12.2026).
+ */
+const ANDERES = '[role="dialog"], dialog[open], .startanimation';
 
 /** Wartet auf einen freien Augenblick und liefert dann den fälligen Text. */
 function useFaellig(erlaubt: boolean) {

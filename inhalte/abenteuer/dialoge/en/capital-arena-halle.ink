@@ -76,6 +76,7 @@ VAR novaNachPartieGesehen = false
 VAR pauseNachRunde2Gesehen = false
 VAR vorrundePartieLaeuft = false
 VAR vorrundeNiederlagen = 0
+VAR halbfinaleNiederlagen = 0
 VAR nachspielregelGesagt = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
@@ -421,7 +422,10 @@ The semifinal starts soon. Kade Sterling, table two. #sprecher:turnierleiterin #
     You'll play again. #sprecher:turnierleiterin #stimmung:neutral
 - ausgangCapitalArenaHalbfinale == "niederlage":
     Lost. But the tournament allows a replay. #sprecher:turnierleiterin #stimmung:nachdenklich
-    Once more against Kade? #sprecher:turnierleiterin #stimmung:nachdenklich
+    { halbfinaleNiederlagen >= 4 and stunde >= 7 and stunde < 18:
+        Kade sits down and looks at the board for a long time, as if he had to learn it all over again. #sprecher:erzaehler #schwenk:kade
+    }
+    Once more against Kade? #sprecher:turnierleiterin #stimmung:nachdenklich #schwenk:held
 - not halbfinaleVorherGesehen:
     -> halbfinale_vorher
 }
@@ -437,7 +441,7 @@ He just isn't there. #sprecher:erzaehler #stelle:held>15,19>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 45): Kein Funkprüfer auf der Karte; die Turnierleiterin hat das Prüfgerät (runde3_vorher) und kommt an den Tisch.
 At the edge the tournament director sweeps her detector, looks at the display and shakes her head. #sprecher:erzaehler #gehe:turnierleiterin>16,20
 She's searching at the ears. Since the girl testified, the others know that's where people look. #sprecher:ambrose #stimmung:nachdenklich
-Next to your cards lies a fourth one you didn't put there. “Mentor Move”, with a golden border. #sprecher:erzaehler
+Next to your cards lies one more that you didn't put there. “Mentor Move”, with a golden border. #sprecher:erzaehler
 Just once. Today. #sprecher:ambrose #stimmung:laechelt
 If you call me, I'll come. If not, I'll watch. #sprecher:ambrose #stimmung:laechelt
 Either is fine with me. #sprecher:ambrose #stimmung:laechelt
@@ -502,7 +506,7 @@ I don't. You don't. #sprecher:ambrose #stimmung:nachdenklich
 - What did you learn in the desert? #sprecher:ambrose #stimmung:nachdenklich
 + [“Check it as well as you can. Then hope.”]
 - The machine has no face. Not yet. #sprecher:ambrose #stimmung:nachdenklich
-Look the boy in the face. #sprecher:ambrose #stimmung:nachdenklich
+That boy does. Look at his face. #sprecher:ambrose #stimmung:nachdenklich
 + [“Together.”]
 - Together. #sprecher:ambrose #stimmung:laechelt #musik:zusammen
 You feel his hand on yours, cold and light as breath. #sprecher:erzaehler
@@ -875,7 +879,9 @@ A long banner hangs above the stage: “STATE CHAMPIONSHIP.” At one corner the
 - "sieg": Semifinal won. You play the final on the stage. #sprecher:turnierleiterin #stimmung:laechelt
 {rivale} is waiting up on the stage. #sprecher:turnierleiterin #stimmung:laechelt
 - "remis": Semifinal drawn. That isn't enough for the final. #sprecher:turnierleiterin #stimmung:neutral
-- else: The semifinal is lost. #sprecher:turnierleiterin #stimmung:neutral
+- else:
+    ~ halbfinaleNiederlagen = halbfinaleNiederlagen + 1
+    The semifinal is lost. #sprecher:turnierleiterin #stimmung:neutral
 }
 -> turnierleiterin
 

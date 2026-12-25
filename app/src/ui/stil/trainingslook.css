@@ -127,7 +127,10 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--raster);
+  /* Bei großer Schrift auf schmalen Handys rutscht die Kapitelangabe in die nächste Zeile; sonst
+     würde die ganze Seite breiter als der Bildschirm. */
+  flex-wrap: wrap;
+  gap: 0 var(--raster);
   padding: 0 4px;
 }
 
@@ -211,6 +214,8 @@
 }
 
 .trainerkachel-name {
+  hyphens: auto;
+  overflow-wrap: break-word;
   padding: 4px 10px 0;
   font-weight: 700;
   line-height: 1.2;

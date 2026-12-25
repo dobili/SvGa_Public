@@ -143,6 +143,9 @@
 }
 
 .gegnerstufe-kopf {
+  /* „Gelegenheitsspieler“ liefe bei großer Schrift sonst unter die Porträts. */
+  hyphens: auto;
+  overflow-wrap: break-word;
   font-size: var(--groesse-mittel);
   font-weight: 700;
   color: var(--text);

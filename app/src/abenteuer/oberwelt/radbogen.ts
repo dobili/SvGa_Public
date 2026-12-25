@@ -29,6 +29,8 @@ export interface Radindex {
 /** Ein geladener Radbogen: Adresse und Index. */
 export interface Radbild extends Radindex {
   readonly adresse: string;
+  /** Name des Bogens, etwa „held-0“ (Lampen am Rad, radlicht.ts). */
+  readonly figur: string;
 }
 
 /** Radbilder einer Karte: des Helden (oder null) und der Begleiter nach Name. */
@@ -86,7 +88,7 @@ export async function radbildZu(
   const eintrag = name ? (await index())[name] : undefined;
   if (!name || !eintrag) return null;
   const adresse = await lies(`figurenrad/${name}.png`);
-  return adresse ? { ...eintrag, adresse } : null;
+  return adresse ? { ...eintrag, adresse, figur: name } : null;
 }
 
 /**

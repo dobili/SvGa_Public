@@ -67,11 +67,13 @@ const ENTSCHIEDEN = 3;
 /**
  * Leser je Lesestärke: drei vorgefertigte Bots mit gemessener Stärke nahe E (mit Maia,
  * engine/botstaerke-maia-daten.ts), im Wechsel, damit nicht ein Stil das Ergebnis bestimmt.
+ * 500: derya 470, felix 499, herr-krause 533 (Mittel 501; für Leser, die die App zu hoch führt).
  * 800: mara 783, leyla 797, holger 871 (Mittel 817; Tante Hilde 796 ist ein Spaß-Bot). 1200:
  * frau-demir 1151, frau-romero 1187, katrin 1232. 1600: herr-vogel 1538, guenter 1600,
  * herr-kuehn 1723 (Mittel 1620).
  */
 export const LESER: Readonly<Record<number, readonly string[]>> = {
+  500: ["derya", "felix", "herr-krause"],
   800: ["mara", "leyla", "holger"],
   1200: ["frau-demir", "frau-romero", "katrin"],
   1600: ["herr-vogel", "guenter", "herr-kuehn"],

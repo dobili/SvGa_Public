@@ -123,9 +123,22 @@ export const OHNE_PHASEN: Readonly<Record<Phase, number | null>> = {
 /** Höchstens so viele Punkte bleiben im Verlauf (die ältesten fallen weg). */
 export const MAX_WERTUNGSPUNKTE = 1000;
 
+/**
+ * Schon gerechnete Partien: Einträge ändern sich nie, eine geänderte Partie ist ein neues Objekt. In
+ * den ersten zehn Partien rechnet die Wertung nach jeder alle früheren mit (wertungsanfang.ts), jede
+ * kostet einige zehn Millisekunden (24.12.2026).
+ */
+const gerechnet = new WeakMap<Partieeintrag, Spielstaerke>();
+
 /** Die Spielstärke beider Seiten einer ausgewerteten Partie; null ohne Auswertung. */
 export function staerkeDerPartie(eintrag: Partieeintrag): Spielstaerke | null {
   if (eintrag.werte.length === 0) return null;
+  const bekannt = gerechnet.get(eintrag) ?? rechneStaerke(eintrag);
+  gerechnet.set(eintrag, bekannt);
+  return bekannt;
+}
+
+function rechneStaerke(eintrag: Partieeintrag): Spielstaerke {
   const p = eintrag.partie;
   const urteile = zugurteile(p, eintrag.werte, eintrag.beste, eintrag.abstaende);
   const alle = stellungen(p);

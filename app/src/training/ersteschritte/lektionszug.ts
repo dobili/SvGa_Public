@@ -99,7 +99,12 @@ export interface Lektionsergebnis {
   readonly offen: readonly string[];
   readonly geloest: boolean;
   /** Bei „patt“ sagt die App ausdrücklich, dass die Partie remis wäre. */
-  readonly fehler: "falsch" | "patt" | null;
+  readonly fehler: "falsch" | "patt" | "vorbei" | null;
+}
+
+/** Stehen nur weiße Bauern am Brett? Sie gehen nie zurück und können an einem Stern vorbeiziehen. */
+function nurBauern(fen: string): boolean {
+  return /^[^A-Z]*P[^A-OQ-Z]*$/.test(fen.split(" ")[0] ?? "");
 }
 
 /** Ein Zug in einer Sammelaufgabe: Der Stern auf dem Zielfeld ist eingesammelt. */
@@ -110,7 +115,7 @@ function sammle(offen: readonly string[], fen: string, von: string, nach: string
     offen: rest,
     geloest: rest.length === 0,
     fehler: null,
-  };
+  } as const;
 }
 
 /** Hat der Zug sein Ziel erreicht? */
@@ -144,7 +149,8 @@ export function sterneVon(aufgabe: Lektionsaufgabe): readonly string[] {
  * Eingaben: Aufgabe, gezeigte Stellung, noch offene Sterne, Zug von Feld zu Feld.
  * Ausgabe: das Ergebnis, oder null für einen Zug, den die Figur nicht darf.
  * Beispiel: Lektion „Turm“, a2 nach a7 → Stern a7 weg, g7 offen; dann a7 nach g7 → gelöst.
- * Sonderfall: Df7 in der dritten Mattaufgabe → `fehler: "patt"`.
+ * Sonderfälle: Df7 in der dritten Mattaufgabe → `fehler: "patt"`; der Bauer e2 zieht nach e3 am
+ * schwarzen Bauern d3 vorbei → `fehler: "vorbei"`.
  */
 export function lektionszug(
   aufgabe: Lektionsaufgabe,
@@ -153,9 +159,13 @@ export function lektionszug(
   nach: string,
 ): Lektionsergebnis | null {
   if (!lektionsziele(stand.fen, von).includes(nach)) return null;
-  return aufgabe.art === "sammeln"
-    ? sammle(stand.offen, stand.fen, von, nach)
-    : pruefeZug(aufgabe, von, nach);
+  if (aufgabe.art === "zug") return pruefeZug(aufgabe, von, nach);
+  const neu = sammle(stand.offen, stand.fen, von, nach);
+  const vorbei =
+    !neu.geloest &&
+    nurBauern(neu.fen) &&
+    kuerzesterWeg({ art: "sammeln", fen: neu.fen, sterne: neu.offen }) === null;
+  return vorbei ? { ...neu, fehler: "vorbei" } : neu;
 }
 
 /** Kürzeste Zahl von Zügen, um alle Sterne zu holen; null, wenn es nicht geht (Prüfhilfe). */

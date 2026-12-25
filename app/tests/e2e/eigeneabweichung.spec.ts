@@ -95,7 +95,6 @@ test("Abweichung in der Auswertung, Karte im Repertoire-Trainer lösbar", async 
     .click();
   await expect(page.getByTestId("stapel-zahl")).toContainText("Repertoire-Trainer");
   await page.getByTestId("faellig").getByRole("button", { name: "Durchgehen" }).click();
-  await page.getByRole("button", { name: /^Wiederholen/ }).click();
   const runde = page.getByTestId("trainerrunde");
   await expect(runde).toContainText("Hier hast du das Buch verlassen");
   await feld(page, "b1").click();

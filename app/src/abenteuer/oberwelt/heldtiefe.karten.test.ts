@@ -203,4 +203,24 @@ describe("Zeichentiefe des Helden über alle Karten", () => {
     const rahmen = heldbild(x, y, RAHMEN_HALB);
     expect(heldtiefe(x, y, rahmen, moebel, KACHEL).tiefe).toBeGreaterThan(pfahl.tiefe);
   });
+
+  // Prüfrunde 24.12.2026 (N1): Vier Pixel der Podestkante gehörten zum Haus. An der Wand stand der
+  // Held deshalb „hinter“ der Schule, und die ganze Schule wurde durchsichtig (durchblick.ts).
+  it.each([
+    ["maple-falls-aussen", "mf4Schule", 39, 0],
+    ["hochebene-schule", "hb7Schule", 18, 1],
+  ])("%s: auf dem Podest der Schule dicht an der Wand vor dem Haus", (datei, name, fx, fy) => {
+    const karte = JSON.parse(
+      readFileSync(new URL(`karten/${datei}.json`, INHALTE), "utf8"),
+    ) as Tiledkarte;
+    const moebel = moebelDer(karte);
+    // Der Kasten des Hauses ist das Teil mit der kleinsten Tiefe, die Podestkante hat ihre eigene.
+    const haus = Math.min(...moebel.filter((m) => m.name === name).map((m) => m.tiefe));
+    // Im Bild der Schule: Podest x 112 bis 272, frei ab y 324; dort beginnt der Fußkörper.
+    for (const bx of [128, 176, 224, 256]) {
+      const x = fx * KACHEL + bx;
+      const y = fy * KACHEL + 324 - KOERPER_OBEN;
+      expect(heldtiefe(x, y, heldbild(x, y), moebel, KACHEL).tiefe).toBeGreaterThan(haus);
+    }
+  });
 });

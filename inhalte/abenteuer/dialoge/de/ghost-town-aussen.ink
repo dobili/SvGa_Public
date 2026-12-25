@@ -217,7 +217,8 @@ Ich bin im Saloon. #sprecher:victor #stimmung:nachdenklich
 === nacht ===
 {
 - not fernpartieGespielt:
-    {tageszeit == "nacht" or tageszeit == "abend":Über Ghost Town ist es dunkel und still.|Über Ghost Town steht die Sonne. Die Sterne kommen erst heute Nacht.} #sprecher:erzaehler
+    // Browserdurchgang (24.12.2026): Nach der Erinnerung ist es Nacht, der Satz sprach trotzdem von der Sonne.
+    {tageszeit == "nacht":Über Ghost Town stehen die Sterne, dicht an dicht.|{tageszeit == "abend":Über Ghost Town wird der Himmel dunkler. Die Sterne kommen bald.|Über Ghost Town steht die Sonne. Die Sterne kommen erst heute Nacht.}} #sprecher:erzaehler
     -> END
 - ambroseSagtEsGesehen:
     {tageszeit == "nacht" or tageszeit == "abend":Über Ghost Town stehen|Nachts stehen über Ghost Town} mehr Sterne als Häuser. #sprecher:erzaehler
@@ -275,7 +276,8 @@ Ein Geist, der bleibt, wird ein Möbelstück, {held}. Etwas, um das man herumgeh
 Ich war lange genug ein Brett. #sprecher:ambrose #stimmung:nachdenklich
 In Maple Falls sitzt eine alte Frau auf einer Veranda mit zwei Stühlen. Ich möchte nicht der sein, wegen dem du einen leeren Stuhl hinstellst. #sprecher:ambrose #stimmung:nachdenklich
 * [„Mrs. Calloway lernt jetzt Schach. Von Owen.“]
-- Owen hat dir geschrieben: Sie haben einen Tisch zwischen die Stühle gestellt. #sprecher:erzaehler
+// Browserdurchgang (24.12.2026): Wer Mrs. Calloway nach Akt 1 nicht mehr besucht, kennt Owen nicht.
+- Owen, der Junge von gegenüber, hat dir geschrieben: Sie haben einen Tisch zwischen die Stühle gestellt. #sprecher:erzaehler
 Dann ist es noch besser, als ich dachte. #sprecher:ambrose #stimmung:lachtOhneSpott
 {bleib:Ich bin froh, dass du es gesagt hast. Es hat mich in meinem ganzen Leben niemand gebeten zu bleiben.|Du hast mich nicht gebeten zu bleiben. Das ist das Freundlichste, was du tun konntest.} #sprecher:ambrose #stimmung:laechelt
 {bleib:Ich war sehr gut im Gehen. Es ist ein seltsames Geschenk, am Ende gefragt zu werden.|Ich war sehr gut im Gehen. Du machst es mir leicht.} #sprecher:ambrose #stimmung:friedlich

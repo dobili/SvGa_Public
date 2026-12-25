@@ -61,6 +61,7 @@ import {
   variantenstellung,
   variantenzaehler,
 } from "../../spiel/varianten/variantenbrett";
+import { Aufgabefrage } from "./Aufgabefrage";
 import { useKurzsperre } from "./useKurzsperre";
 import { useVariantenbereit } from "../../ui/komponenten/partie/useVariantenbereit";
 import { Testleiste } from "./Testleiste";
@@ -83,19 +84,7 @@ function Spielfuss({ s, gegner, wertet }: { s: Partiesteuerung; gegner: string; 
   // Ein doppelter Tipp auf „Weiter“ davor traf sonst „Aufgeben“ (useKurzsperre.ts).
   const bereit = useKurzsperre();
   if (frage) {
-    return (
-      <section className="abenteuer-huelle-fuss">
-        <p>{tSpiel("huelle.aufgebenFrage")}</p>
-        <div className="knopfreihe">
-          <button type="button" className="knopf-gefahr" onClick={s.gibAuf}>
-            {tSpiel("huelle.aufgebenJa")}
-          </button>
-          <button type="button" className="knopf-zweit" onClick={() => setzeFrage(false)}>
-            {tSpiel("huelle.aufgebenNein")}
-          </button>
-        </div>
-      </section>
-    );
+    return <Aufgabefrage beiJa={s.gibAuf} beiNein={() => setzeFrage(false)} />;
   }
   return (
     <section className="abenteuer-huelle-fuss">
@@ -282,7 +271,7 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
         />
       )}
       {raten.zeile && (
-        <BrettfreieZeile testid="abenteuer-zugerraten">{tSpiel(raten.zeile)}</BrettfreieZeile>
+        <BrettfreieZeile testid="abenteuer-zugerraten">{raten.zeile}</BrettfreieZeile>
       )}
       {tasche && <Taschenzeile tasche={tasche} eigene={eigene} gegner={gegner} />}
       {zaehler && (

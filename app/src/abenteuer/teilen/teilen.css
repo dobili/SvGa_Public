@@ -1,0 +1,23 @@
+/*
+ * Knopf „Teilen“ auf der Ergebniskarte (teilen/Siegteilen.tsx): Kopfzeile der Karte mit dem
+ * Ergebnis links und dem kleinen Knopf rechts. Ist die Karte schmal (320 px), rutscht der Knopf
+ * unter den Satz, rechtsbündig. Farben, Rahmen und Tippfläche kommen von .knopf-zweit
+ * (spielfarben.css), also derselbe Kontrast wie „Weiter“ nach einer Niederlage.
+ */
+.abenteuer-ergebnis-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--raster);
+}
+
+.abenteuer-ergebnis-kopf > p {
+  flex: 1 1 8em;
+  margin: 0;
+}
+
+.abenteuer-teilen {
+  flex: none;
+  font-size: var(--groesse-klein);
+}

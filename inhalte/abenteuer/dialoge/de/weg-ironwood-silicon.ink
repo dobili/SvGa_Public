@@ -71,6 +71,8 @@ VAR versoehnungGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+// Von der App gesetzt; die Morgenblöcke der Tagesabläufe beginnen um 5, „tageszeit“ heißt bis 6 noch „nacht“.
+VAR stunde = 12
 VAR ablauf = "szene"
 === kowalczyk ===
 {not amplatz: -> kowalczyk_unterwegs}
@@ -481,7 +483,7 @@ Stream ist aus. Der Chat schläft. Fast. #sprecher:kiki #stimmung:lacht
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === kowalczyk_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {kowalczykGetroffen:Kowalczyk|Eine Fernfahrerin mit Armen wie Big Joe} steht im Rasthaus am Kaffeeautomaten und wartet auf den zweiten Becher. #sprecher:erzaehler
     Der erste Becher ist für die Augen. Der zweite für den Kopf. #sprecher:kowalczyk #stimmung:laechelt
 - tageszeit == "tag":

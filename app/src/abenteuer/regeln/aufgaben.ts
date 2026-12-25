@@ -6,7 +6,7 @@
  * Rolle im Gesamtbild: Reine Funktionen ohne Oberfläche; die Oberwelt baut damit aus einer
  * Runde (runden.json) den Aufgabenauftrag und wertet das Ergebnis aus. Die App-Seite
  * (anbindung/AufgabenAnsicht.tsx) spielt den Auftrag und kennt diese Regeln nicht.
- * Abhängigkeiten: schnittstelle/aufgaben.ts, i18n/sprache.ts (Zahlen).
+ * Abhängigkeiten: schnittstelle/aufgaben.ts.
  * Beispiel: Maple Falls, Zeitbudget 12 Minuten, drei Buchübungen, A = 850 → Schwierigkeit 2,
  * 60 Sekunden je Motivaufgabe → (720 − 360) / 60 = 6 Motivaufgaben, auf zwei Reihenblöcke
  * verteilt also 3 je Block.
@@ -180,7 +180,7 @@ export function noetigePunkte(moeglich: number, versuch = 1): number {
   return halbe / HALBE_JE_PUNKT;
 }
 
-/** Punkte für die Anzeige in der Sprache der App. Beispiel: 2.5 → „2,5“, englisch „2.5“; 3 → „3“. */
+/** Punkte in der Sprache der App. Beispiel: 2.5 → „2,5“ (englisch „2.5“), 3 → „3“. */
 export function punktetext(punkte: number): string {
   return zahlText(punkte, 1, false);
 }

@@ -93,6 +93,8 @@ VAR angesprochen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+// Von der App gesetzt; die Morgenblöcke der Tagesabläufe beginnen um 5, „tageszeit“ heißt bis 6 noch „nacht“.
+VAR stunde = 12
 
 // ---------------------------------------------------------------- Eingang
 
@@ -813,7 +815,7 @@ Die Hütte ist zum Lernen. Die Bank ist zum Nachdenken. Morgen wieder. #sprecher
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === haraldsen_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {haraldsenGetroffen:Haraldsen|Ein alter Mann mit weißem Bart} steht im Bergladen und lässt sich die Thermoskanne füllen. #sprecher:erzaehler
     Kaffee für die Gondel. Um neun läuft die Seilbahn. #sprecher:haraldsen #stimmung:laechelt
 - else:

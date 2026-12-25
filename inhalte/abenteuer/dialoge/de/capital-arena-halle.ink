@@ -76,6 +76,7 @@ VAR novaNachPartieGesehen = false
 VAR pauseNachRunde2Gesehen = false
 VAR vorrundePartieLaeuft = false
 VAR vorrundeNiederlagen = 0
+VAR halbfinaleNiederlagen = 0
 VAR nachspielregelGesagt = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
@@ -426,7 +427,12 @@ Das Halbfinale beginnt gleich. Kade Sterling, Tisch zwei. #sprecher:turnierleite
     Ihr spielt noch einmal. #sprecher:turnierleiterin #stimmung:neutral
 - ausgangCapitalArenaHalbfinale == "niederlage":
     Verloren. Aber das Turnier erlaubt eine Wiederholungspartie. #sprecher:turnierleiterin #stimmung:nachdenklich
-    Noch einmal gegen Kade? #sprecher:turnierleiterin #stimmung:nachdenklich
+    // Nach der vierten Niederlage spielt Kade schwächer (R9a, regeln/pflichtnachlass.ts); ohne Gerät passt das zur Geschichte.
+    // Nur 7 bis 18 Uhr: Danach sitzt er nach seinem Tagesablauf nicht mehr an Tisch zwei.
+    { halbfinaleNiederlagen >= 4 and stunde >= 7 and stunde < 18:
+        Kade setzt sich und sieht lange auf das Brett, als müsste er es erst wieder lernen. #sprecher:erzaehler #schwenk:kade
+    }
+    Noch einmal gegen Kade? #sprecher:turnierleiterin #stimmung:nachdenklich #schwenk:held
 - not halbfinaleVorherGesehen:
     -> halbfinale_vorher
 }
@@ -442,7 +448,8 @@ Er ist nicht da. #sprecher:erzaehler #stelle:held>15,19>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 45): Kein Funkprüfer auf der Karte; die Turnierleiterin hat das Prüfgerät (runde3_vorher) und kommt an den Tisch.
 Am Rand schwenkt die Turnierleiterin ihr Prüfgerät, sieht auf die Anzeige und schüttelt den Kopf. #sprecher:erzaehler #gehe:turnierleiterin>16,20
 Sie sucht an den Ohren. Seit das Mädchen ausgesagt hat, wissen die anderen, dass dort gesucht wird. #sprecher:ambrose #stimmung:nachdenklich
-Neben deinen Karten liegt eine vierte, die du nicht hingelegt hast. „Mentor-Zug“, mit einem goldenen Rand. #sprecher:erzaehler
+// Browserdurchgang (24.12.2026): nicht mehr „eine vierte“, das Deck fasst bis zu fünf Karten.
+Neben deinen Karten liegt noch eine, die du nicht hingelegt hast. „Mentor-Zug“, mit einem goldenen Rand. #sprecher:erzaehler
 Ein einziges Mal. Heute. #sprecher:ambrose #stimmung:laechelt
 Wenn du mich rufst, komme ich. Wenn nicht, schaue ich zu. #sprecher:ambrose #stimmung:laechelt
 Beides ist mir recht. #sprecher:ambrose #stimmung:laechelt
@@ -507,7 +514,8 @@ Ich nicht. Du nicht. #sprecher:ambrose #stimmung:nachdenklich
 - Was hast du in der Wüste gelernt? #sprecher:ambrose #stimmung:nachdenklich
 + [„Prüfen, so gut man kann. Dann hoffen.“]
 - Die Maschine hat kein Gesicht. Noch nicht. #sprecher:ambrose #stimmung:nachdenklich
-Sieh dem Jungen ins Gesicht. #sprecher:ambrose #stimmung:nachdenklich
+// Browserdurchgang (24.12.2026): Den Mann mit dem Prüfgerät gibt es seit dem 9.12. nicht mehr; gemeint ist Kade.
+Der Junge da schon. Sieh ihm ins Gesicht. #sprecher:ambrose #stimmung:nachdenklich
 + [„Zusammen.“]
 - Zusammen. #sprecher:ambrose #stimmung:laechelt #musik:zusammen
 Du fühlst seine Hand auf deiner, kalt und leicht wie Atem. #sprecher:erzaehler
@@ -881,7 +889,9 @@ Am Fanshop gibt es Schals und Anstecker der Meisterschaft. #sprecher:erzaehler
 - "sieg": Halbfinale gewonnen. Das Finale spielst du auf der Bühne. #sprecher:turnierleiterin #stimmung:laechelt
 {rivale} wartet oben auf der Bühne. #sprecher:turnierleiterin #stimmung:laechelt
 - "remis": Halbfinale remis. Für das Finale reicht das nicht. #sprecher:turnierleiterin #stimmung:neutral
-- else: Das Halbfinale ist verloren. #sprecher:turnierleiterin #stimmung:neutral
+- else:
+    ~ halbfinaleNiederlagen = halbfinaleNiederlagen + 1
+    Das Halbfinale ist verloren. #sprecher:turnierleiterin #stimmung:neutral
 }
 -> turnierleiterin
 

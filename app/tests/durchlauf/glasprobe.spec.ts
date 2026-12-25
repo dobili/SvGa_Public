@@ -82,7 +82,7 @@ function probe(seite: import("@playwright/test").Page) {
     type F = { links: number; oben: number; rechts: number; unten: number };
     type Schicht = {
       darstellungen: Map<number, { bilder: Bild[] }>;
-      bruecken: readonly F[];
+      bruecken: { flaechen: readonly F[] };
       koerper: { held: { y: number; depth: number } };
     };
     const s = (globalThis as { __verkehrsschicht?: Schicht }).__verkehrsschicht;
@@ -93,7 +93,7 @@ function probe(seite: import("@playwright/test").Page) {
       .filter((b) => b.visible && b.alpha > 0);
     const falsch = wagen.filter((b) => {
       const r = b.getBounds();
-      const aufBruecke = s.bruecken.some(
+      const aufBruecke = s.bruecken.flaechen.some(
         (f) => r.left <= f.rechts && r.right >= f.links && r.top <= f.unten && r.bottom >= f.oben,
       );
       return aufBruecke && b.depth > held;

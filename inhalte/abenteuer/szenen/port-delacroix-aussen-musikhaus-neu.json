@@ -676,10 +676,6 @@
     },
     {
       "moebel": "pd6DielenNass",
-      "feld": [44, 42]
-    },
-    {
-      "moebel": "pd6DielenNass",
       "feld": [53, 20]
     },
     {
@@ -688,7 +684,7 @@
     },
     {
       "moebel": "pd6DielenNass",
-      "feld": [65, 26]
+      "feld": [64, 28]
     },
     {
       "moebel": "pd6Leiter",

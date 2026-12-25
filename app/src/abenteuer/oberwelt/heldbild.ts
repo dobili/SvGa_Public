@@ -18,6 +18,7 @@ import { BILD_JE_RICHTUNG, laufname, rennname, standbild, stelleAufKachel } from
 import type { Steuereingabe } from "./heldsteuerung";
 import { erzeugeRadanimationen, spieleAufsteigen, zeigeAufRad, zeigeZuFuss } from "./radbild";
 import type { Radbild } from "./radbogen";
+import { richteRadlichtEin } from "./radlicht";
 import { radbildzeit, radImGespraech, setzeRadVerfuegbar, sollFahren } from "./radfahrt";
 import { heldRuht } from "./stellschicht";
 import type { Richtung } from "./szene";
@@ -45,7 +46,10 @@ export class Heldbild {
     private readonly rad: Radbild | null,
     private readonly kachel: number,
   ) {
-    if (fuss && rad) erzeugeRadanimationen(szene, fuss, rad);
+    if (fuss && rad) {
+      erzeugeRadanimationen(szene, fuss, rad);
+      richteRadlichtEin(szene, held, rad.figur); // nachts (radlicht.ts)
+    }
     setzeRadVerfuegbar(this.radDa()); // Radknopf nur draußen mit Rad (Radknopf.tsx)
     this.aufRad = sollFahren();
   }

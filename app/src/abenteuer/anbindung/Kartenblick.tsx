@@ -12,8 +12,9 @@
  * Seit dem 7.12.2026 (Karten mit Dauer) kann der Kartenfächer statt „Ausspielen“ eigene Knöpfe geben
  * (`aktionen`): Einsetzen einer aktiven Karte, Aus- und Einblenden, ein Knopf je Werkzeug der Auswahl.
  * Abhängigkeiten: anbindung/Spielkarte.tsx, app/blattstapel.ts, schnittstelle/karten.ts,
- * texte/texte.ts, Stil in spielkarte.css.
+ * texte/texte.ts, Stil in spielkarte.css und kartenblick-quer.css.
  */
+import "../kartenblick-quer.css";
 import { useEffect, useId, useRef } from "react";
 import { useZurueckSchliesst } from "../../app/blattstapel";
 import type { Kartensorte } from "../schnittstelle/karten";
@@ -84,7 +85,7 @@ export function Kartenblick({
   }, [beiZurueck]);
   useZurueckSchliesst(true, beiZurueck);
   useEffect(() => {
-    erster.current?.focus();
+    erster.current?.focus({ preventScroll: true });
     const taste = (e: KeyboardEvent) => {
       if (e.key === ESCAPE) zurueck.current();
     };

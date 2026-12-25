@@ -29,6 +29,7 @@ import { Lampenschein } from "./lampenschein";
 import { lampenscheinStaerke } from "./lampenscheinstaerke";
 import { Lichtkarte } from "./lichtkarte";
 import type { Lichtquelle } from "./lichtquellen";
+import { setzeNachtstaerke } from "./nachtstaerke";
 import type { Wandkarte } from "./scheinmaske";
 import { DUNKEL_DECKKRAFT, lichtkreis, type Licht, type Schleier } from "./toenung";
 
@@ -94,6 +95,8 @@ export class Toenungsschicht {
     if (licht.wach) this.glas?.setzeWache(licht.wach);
     this.glas?.zeige(staerke, sofortGewuenscht || !this.gesetzt);
     this.glut?.zeige(staerke, sofortGewuenscht || !this.gesetzt);
+    // Für die Scheinwerfer der Fahrzeuge (scheinwerfer.ts).
+    setzeNachtstaerke(this.szene, staerke, sofortGewuenscht || !this.gesetzt ? 0 : UMBLENDEN_MS);
     const vorher = this.zuletzt;
     if (vorher && gleich(vorher.licht, licht) && vorher.laterne === laterne) return;
     this.zuletzt = { licht, laterne };

@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kapitel": 5,
- "titel": "Pawn structures: the skeleton of the chessboard",
+ "titel": "Pawn Structures: The Skeleton of the Chessboard",
  "abschnitte": [
   {
    "nummer": "5.1",
@@ -16,22 +16,22 @@
   {
    "nummer": "5.3",
    "label": "sec:k5-felder",
-   "titel": "Guiding question 1: Squares"
+   "titel": "Guiding question 1: squares"
   },
   {
    "nummer": "5.4",
    "label": "sec:k5-bauern",
-   "titel": "Guiding question 2: Pawns"
+   "titel": "Guiding question 2: pawns"
   },
   {
    "nummer": "5.5",
    "label": "sec:k5-richtung",
-   "titel": "Guiding question 3: Direction"
+   "titel": "Guiding question 3: direction"
   },
   {
    "nummer": "5.6",
    "label": "sec:k5-figuren",
-   "titel": "Guiding question 4: Pieces"
+   "titel": "Guiding question 4: pieces"
   },
   {
    "nummer": "5.7",
@@ -113,7 +113,7 @@
    "unterschrift": [
     {
      "art": "text",
-     "text": "After e2–e4 it covers d5 and f5 (gold). It will never be able to cover the squares d3 and f3 (red) again.",
+     "text": "After e2–e4, it covers d5 and f5 (gold). It will never be able to cover the squares d3 and f3 (red) again.",
      "stil": "normal"
     }
    ],
@@ -359,7 +359,7 @@
    "abschnitt": {
     "nummer": "5.3",
     "label": "sec:k5-felder",
-    "titel": "Guiding question 1: Squares"
+    "titel": "Guiding question 1: squares"
    },
    "unterabschnitt": "Pawn holes: the price of every pawn move",
    "fen": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
@@ -427,7 +427,7 @@
    "abschnitt": {
     "nummer": "5.3",
     "label": "sec:k5-felder",
-    "titel": "Guiding question 1: Squares"
+    "titel": "Guiding question 1: squares"
    },
    "unterabschnitt": "Strong squares and outposts",
    "fen": "rnbqkbnr/pppp1p1p/8/4N3/4PppP/8/PPPP2P1/RNBQKB1R b KQkq - 1 5",
@@ -486,7 +486,7 @@
    "abschnitt": {
     "nummer": "5.3",
     "label": "sec:k5-felder",
-    "titel": "Guiding question 1: Squares"
+    "titel": "Guiding question 1: squares"
    },
    "unterabschnitt": "Strong squares and outposts",
    "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQ1RK1 w - - 4 9",
@@ -577,7 +577,7 @@
    "abschnitt": {
     "nummer": "5.3",
     "label": "sec:k5-felder",
-    "titel": "Guiding question 1: Squares"
+    "titel": "Guiding question 1: squares"
    },
    "unterabschnitt": "Holes in front of your own king: hook and luft",
    "fen": "6k1/5p1p/8/6p1/8/7P/5PP1/6K1 w - - 0 1",
@@ -601,7 +601,7 @@
     },
     {
      "art": "text",
-     "text": ", Black attacks it and opens files in front of White's king – as soon as Black's pieces support the square g4, because without that support, h3 would capture the pawn.",
+     "text": ", Black attacks it and opens files in front of White's king – as soon as his pieces support the square g4, because on its own, the pawn would be captured by h3.",
      "stil": "normal"
     }
    ],
@@ -739,7 +739,7 @@
    "abschnitt": {
     "nummer": "5.3",
     "label": "sec:k5-felder",
-    "titel": "Guiding question 1: Squares"
+    "titel": "Guiding question 1: squares"
    },
    "unterabschnitt": "Holes in front of your own king: hook and luft",
    "fen": "4k3/pppppppp/8/8/4PP2/8/PPPP2PP/4K3 b - - 0 1",
@@ -783,7 +783,7 @@
    "abschnitt": {
     "nummer": "5.3",
     "label": "sec:k5-felder",
-    "titel": "Guiding question 1: Squares"
+    "titel": "Guiding question 1: squares"
    },
    "unterabschnitt": "Holes in front of your own king: hook and luft",
    "fen": "rnb1k1nr/pppp1ppp/8/2b1P3/4P2q/8/PPPP2PP/RNBQKBNR w KQkq - 1 4",
@@ -855,7 +855,7 @@
    "abschnitt": {
     "nummer": "5.3",
     "label": "sec:k5-felder",
-    "titel": "Guiding question 1: Squares"
+    "titel": "Guiding question 1: squares"
    },
    "unterabschnitt": "Holes in front of your own king: hook and luft",
    "fen": "6k1/8/8/8/8/8/5PPP/4r1K1 w - - 0 1",
@@ -892,7 +892,7 @@
    "abschnitt": {
     "nummer": "5.3",
     "label": "sec:k5-felder",
-    "titel": "Guiding question 1: Squares"
+    "titel": "Guiding question 1: squares"
    },
    "unterabschnitt": "Holes in front of your own king: hook and luft",
    "fen": "6k1/8/8/8/8/7P/5PP1/4r1K1 w - - 0 1",
@@ -949,7 +949,7 @@
    "abschnitt": {
     "nummer": "5.3",
     "label": "sec:k5-felder",
-    "titel": "Guiding question 1: Squares"
+    "titel": "Guiding question 1: squares"
    },
    "unterabschnitt": "Holes in front of your own king: hook and luft",
    "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P3/1NN1B3/PPPQBPPP/R4RK1 w - - 8 11",
@@ -1053,7 +1053,7 @@
    "abschnitt": {
     "nummer": "5.4",
     "label": "sec:k5-bauern",
-    "titel": "Guiding question 2: Pawns"
+    "titel": "Guiding question 2: pawns"
    },
    "unterabschnitt": "Doubled pawns",
    "fen": "3k4/ppp2ppp/2p5/4P3/8/8/PPP2PPP/6K1 w - - 0 1",
@@ -1102,7 +1102,7 @@
    "abschnitt": {
     "nummer": "5.4",
     "label": "sec:k5-bauern",
-    "titel": "Guiding question 2: Pawns"
+    "titel": "Guiding question 2: pawns"
    },
    "unterabschnitt": "Doubled pawns",
    "fen": "rnbqk2r/pppp1ppp/4pn2/8/2PP4/P1P5/4PPPP/R1BQKBNR b KQkq - 0 5",
@@ -1175,7 +1175,7 @@
        "Black can never attack these pawns."
       ],
       "richtig": 0,
-      "erklaerung": "Black has given up the bishop for the knight on c3. White trades a pawn weakness for the bishop pair."
+      "erklaerung": "Black has given up the bishop for the knight on c3. White accepts a pawn weakness in exchange for the bishop pair."
      }
     ]
    }
@@ -1187,7 +1187,7 @@
    "abschnitt": {
     "nummer": "5.4",
     "label": "sec:k5-bauern",
-    "titel": "Guiding question 2: Pawns"
+    "titel": "Guiding question 2: pawns"
    },
    "unterabschnitt": "The isolani: a structure with two faces",
    "fen": "r2q1rk1/pb1n1ppp/1p2pn2/6B1/1bBP4/2N2N2/PP2QPPP/R2R2K1 b - - 2 12",
@@ -1275,7 +1275,7 @@
    "abschnitt": {
     "nummer": "5.4",
     "label": "sec:k5-bauern",
-    "titel": "Guiding question 2: Pawns"
+    "titel": "Guiding question 2: pawns"
    },
    "unterabschnitt": "The isolani: a structure with two faces",
    "fen": "r1bq1rk1/pp2bppp/2n5/1B1p4/3N4/1P2P3/PB2QPPP/R4RK1 b - - 0 12",
@@ -1341,7 +1341,7 @@
    "abschnitt": {
     "nummer": "5.4",
     "label": "sec:k5-bauern",
-    "titel": "Guiding question 2: Pawns"
+    "titel": "Guiding question 2: pawns"
    },
    "unterabschnitt": "The isolani: a structure with two faces",
    "fen": "rnbqkbnr/ppp2ppp/8/3p4/2B1P3/8/PB3PPP/RN1QK1NR w KQkq d6 0 6",
@@ -1409,7 +1409,7 @@
    "abschnitt": {
     "nummer": "5.4",
     "label": "sec:k5-bauern",
-    "titel": "Guiding question 2: Pawns"
+    "titel": "Guiding question 2: pawns"
    },
    "unterabschnitt": "Hanging pawns: strong together, weak alone",
    "fen": "r2q1rk1/pbpnbpp1/1p2pn1p/3p4/2PP3B/2NBPN2/PP3PPP/R2Q1RK1 w - - 4 10",
@@ -1478,7 +1478,7 @@
    "abschnitt": {
     "nummer": "5.4",
     "label": "sec:k5-bauern",
-    "titel": "Guiding question 2: Pawns"
+    "titel": "Guiding question 2: pawns"
    },
    "unterabschnitt": "Hanging pawns: strong together, weak alone",
    "fen": "r2q1rk1/pb1nbpp1/1p3n1p/2pp4/3P3B/2NBPN2/PP3PPP/2RQ1RK1 w - - 0 12",
@@ -1567,7 +1567,7 @@
    "abschnitt": {
     "nummer": "5.4",
     "label": "sec:k5-bauern",
-    "titel": "Guiding question 2: Pawns"
+    "titel": "Guiding question 2: pawns"
    },
    "unterabschnitt": "Hanging pawns: strong together, weak alone",
    "fen": "r2q1rk1/pb1nbpp1/5n1p/2pp4/7B/2NBPN2/PP3PPP/2RQ1RK1 w - - 0 13",
@@ -1660,7 +1660,7 @@
    "abschnitt": {
     "nummer": "5.4",
     "label": "sec:k5-bauern",
-    "titel": "Guiding question 2: Pawns"
+    "titel": "Guiding question 2: pawns"
    },
    "unterabschnitt": "Hanging pawns: strong together, weak alone",
    "fen": "rn1qkb1r/3ppppp/b4n2/2pP4/8/8/PP2PPPP/RNBQKBNR w KQkq - 0 6",
@@ -1736,7 +1736,7 @@
    "abschnitt": {
     "nummer": "5.5",
     "label": "sec:k5-richtung",
-    "titel": "Guiding question 3: Direction"
+    "titel": "Guiding question 3: direction"
    },
    "unterabschnitt": "Space: who has more room behind their pawns?",
    "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
@@ -1803,7 +1803,7 @@
    "abschnitt": {
     "nummer": "5.5",
     "label": "sec:k5-richtung",
-    "titel": "Guiding question 3: Direction"
+    "titel": "Guiding question 3: direction"
    },
    "unterabschnitt": "Pawn chains and their base",
    "fen": "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/5N2/PP2BPPP/RNBQK2R b KQkq - 0 7",
@@ -1881,7 +1881,7 @@
       "frage": "Why does the knight go to the edge with 7... Nh6?",
       "antworten": [
        "It attacks the bishop on e2.",
-       "It wants to work against d4 via f5 as a third attacker; the pawn on e5 takes f6 away from it.",
+       "It is heading for f5 to become the third attacker of d4; the pawn on e5 takes f6 away from it.",
        "It prepares queenside castling."
       ],
       "richtig": 1,
@@ -1897,7 +1897,7 @@
    "abschnitt": {
     "nummer": "5.5",
     "label": "sec:k5-richtung",
-    "titel": "Guiding question 3: Direction"
+    "titel": "Guiding question 3: direction"
    },
    "unterabschnitt": "Pawn chains and their base",
    "fen": "r1b1kb1r/pp3ppp/1qn1p3/3pPn2/3P4/2N2N2/PP2BPPP/R1BQK2R w KQkq - 3 9",
@@ -1983,9 +1983,9 @@
    "abschnitt": {
     "nummer": "5.5",
     "label": "sec:k5-richtung",
-    "titel": "Guiding question 3: Direction"
+    "titel": "Guiding question 3: direction"
    },
-   "unterabschnitt": "Choosing a wing: Play where your pawn chain points",
+   "unterabschnitt": "Choosing a wing: play where your pawn chain points",
    "fen": "6k1/ppp2p1p/3p2p1/3Pp3/2P1P3/8/PP3PPP/6K1 w - - 0 1",
    "pfeile": [
     {
@@ -2067,9 +2067,9 @@
    "abschnitt": {
     "nummer": "5.5",
     "label": "sec:k5-richtung",
-    "titel": "Guiding question 3: Direction"
+    "titel": "Guiding question 3: direction"
    },
-   "unterabschnitt": "Choosing a wing: Play where your pawn chain points",
+   "unterabschnitt": "Choosing a wing: play where your pawn chain points",
    "fen": "r4rk1/2qbbppp/2np1n2/1p2p3/p2PP3/4BN1P/PPBN1PP1/R2QR1K1 w - - 2 17",
    "pfeile": [
     {
@@ -2154,7 +2154,7 @@
    "abschnitt": {
     "nummer": "5.5",
     "label": "sec:k5-richtung",
-    "titel": "Guiding question 3: Direction"
+    "titel": "Guiding question 3: direction"
    },
    "unterabschnitt": "Pawn majorities: the plan behind the passed pawn",
    "fen": "4k3/1pp5/8/8/8/8/PPP1K3/8 w - - 0 1",
@@ -2286,7 +2286,7 @@
    "abschnitt": {
     "nummer": "5.5",
     "label": "sec:k5-richtung",
-    "titel": "Guiding question 3: Direction"
+    "titel": "Guiding question 3: direction"
    },
    "unterabschnitt": "Pawn majorities: the plan behind the passed pawn",
    "fen": "3k4/ppp2ppp/2p5/4P3/8/8/PPP2PPP/6K1 w - - 0 1",
@@ -2367,7 +2367,7 @@
    "abschnitt": {
     "nummer": "5.5",
     "label": "sec:k5-richtung",
-    "titel": "Guiding question 3: Direction"
+    "titel": "Guiding question 3: direction"
    },
    "unterabschnitt": "Pawn majorities: the plan behind the passed pawn",
    "fen": "6k1/pp3ppp/3n4/3P4/8/8/PP3PPP/6K1 w - - 0 1",
@@ -2404,7 +2404,7 @@
    "abschnitt": {
     "nummer": "5.5",
     "label": "sec:k5-richtung",
-    "titel": "Guiding question 3: Direction"
+    "titel": "Guiding question 3: direction"
    },
    "unterabschnitt": "The minority attack: fewer pawns attack more",
    "fen": "6k1/pp3ppp/2p5/3p4/3P4/4P3/PP3PPP/6K1 w - - 0 1",
@@ -2457,7 +2457,7 @@
    "abschnitt": {
     "nummer": "5.5",
     "label": "sec:k5-richtung",
-    "titel": "Guiding question 3: Direction"
+    "titel": "Guiding question 3: direction"
    },
    "unterabschnitt": "The minority attack: fewer pawns attack more",
    "fen": "6k1/pp3ppp/2p5/1P1p4/3P4/4P3/P4PPP/6K1 b - - 0 1",
@@ -2495,7 +2495,7 @@
    "abschnitt": {
     "nummer": "5.5",
     "label": "sec:k5-richtung",
-    "titel": "Guiding question 3: Direction"
+    "titel": "Guiding question 3: direction"
    },
    "unterabschnitt": "The minority attack: fewer pawns attack more",
    "fen": "6k1/p4ppp/2p5/3p4/3P4/4P3/P4PPP/6K1 w - - 0 1",
@@ -2551,7 +2551,7 @@
    "abschnitt": {
     "nummer": "5.6",
     "label": "sec:k5-figuren",
-    "titel": "Guiding question 4: Pieces"
+    "titel": "Guiding question 4: pieces"
    },
    "unterabschnitt": "Open, half-open, and closed positions",
    "fen": "6k1/ppp2p1p/3p2p1/3Pp3/2P1P3/8/PP3PPP/6K1 w - - 0 1",
@@ -2600,7 +2600,7 @@
    "abschnitt": {
     "nummer": "5.6",
     "label": "sec:k5-figuren",
-    "titel": "Guiding question 4: Pieces"
+    "titel": "Guiding question 4: pieces"
    },
    "unterabschnitt": "Open, half-open, and closed positions",
    "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQ1RK1 w - - 4 9",
@@ -2671,7 +2671,7 @@
    "abschnitt": {
     "nummer": "5.6",
     "label": "sec:k5-figuren",
-    "titel": "Guiding question 4: Pieces"
+    "titel": "Guiding question 4: pieces"
    },
    "unterabschnitt": "Open, half-open, and closed positions",
    "fen": "r1bqk2r/p4pp1/2pb1n1p/n7/8/3N4/PPP1BPPP/RNBQK2R b KQkq - 0 12",
@@ -2756,7 +2756,7 @@
    "abschnitt": {
     "nummer": "5.6",
     "label": "sec:k5-figuren",
-    "titel": "Guiding question 4: Pieces"
+    "titel": "Guiding question 4: pieces"
    },
    "unterabschnitt": "Open, half-open, and closed positions",
    "fen": "6k1/ppp2ppp/4p3/8/3PP3/8/PPP2PPP/6K1 w - - 0 1",
@@ -2804,7 +2804,7 @@
    "abschnitt": {
     "nummer": "5.6",
     "label": "sec:k5-figuren",
-    "titel": "Guiding question 4: Pieces"
+    "titel": "Guiding question 4: pieces"
    },
    "unterabschnitt": "Open, half-open, and closed positions",
    "fen": "6k1/ppp2ppp/4p3/4P3/3P4/8/PPP2PPP/6K1 b - - 0 1",
@@ -2852,7 +2852,7 @@
    "abschnitt": {
     "nummer": "5.6",
     "label": "sec:k5-figuren",
-    "titel": "Guiding question 4: Pieces"
+    "titel": "Guiding question 4: pieces"
    },
    "unterabschnitt": "Good and bad bishops",
    "fen": "r1bqkb1r/pp3ppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP3PPP/RN1QK2R b KQkq - 2 6",
@@ -2932,7 +2932,7 @@
    "abschnitt": {
     "nummer": "5.6",
     "label": "sec:k5-figuren",
-    "titel": "Guiding question 4: Pieces"
+    "titel": "Guiding question 4: pieces"
    },
    "unterabschnitt": "Good and bad bishops",
    "fen": "4k3/4b3/8/p2n3p/P2B4/3B1K1P/8/8 w - - 0 1",
@@ -3062,7 +3062,7 @@
    "abschnitt": {
     "nummer": "5.6",
     "label": "sec:k5-figuren",
-    "titel": "Guiding question 4: Pieces"
+    "titel": "Guiding question 4: pieces"
    },
    "unterabschnitt": "Knights, rooks, and the exchange question",
    "fen": "r1b1k2r/pp3ppp/2nqpn2/2pp4/3P4/2PBPN2/PP3PPP/RN1QK2R w KQkq - 0 8",
@@ -3120,7 +3120,7 @@
    "abschnitt": {
     "nummer": "5.6",
     "label": "sec:k5-figuren",
-    "titel": "Guiding question 4: Pieces"
+    "titel": "Guiding question 4: pieces"
    },
    "unterabschnitt": "Knights, rooks, and the exchange question",
    "fen": "r4rk1/pp1b1ppp/2nqpn2/2pp4/3P4/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 4 10",
@@ -3630,7 +3630,7 @@
     },
     {
      "art": "text",
-     "text": ", the diagonal c1–h6 has been open, and the bishop on c1 attacks h6. For now, the bishop on f8, the knight on g8, and the rook on h8 still defend it. The pawn that has lost a protector is g6: before, f7 and h7 protected it; now only f7 does. If the f-pawn moves, g6 stands without pawn protection. ",
+     "text": ", the diagonal c1–h6 has been open, and the bishop on c1 attacks h6. For now, the bishop on f8, the knight on g8, and the rook on h8 still defend it. The pawn that has lost a protector is g6, because before, f7 and h7 protected it; now only f7 does. If the f-pawn moves, g6 stands without pawn protection. ",
      "stil": "normal"
     },
     {
@@ -3639,7 +3639,7 @@
     },
     {
      "art": "text",
-     "text": " fulfills none of the four reasons: it does not gain an important square, does not create a weakness for the opponent, does not get an attack going, and does not open a path for any piece. Remember: a second pawn move on the same wing often doubles the price of the first.",
+     "text": " fulfills none of the four reasons: it does not win an important square, does not create a weakness for the opponent, does not get an attack going, and does not open a path for any piece. Remember: a second pawn move on the same wing often doubles the price of the first.",
      "stil": "normal"
     }
    ],
@@ -3675,7 +3675,7 @@
     },
     {
      "art": "text",
-     "text": ": Which pawns fail it, and which weakness from this chapter does each one have? Then count the pawn islands of both sides. Which side is structurally better according to the rule of thumb, and what does the other side have as compensation?",
+     "text": ": which pawns fail it, and which weakness from this chapter is it in each case? Then count the pawn islands of both sides. Which side stands better in the structure according to the rule of thumb, and what does the other side have in return?",
      "stil": "normal"
     }
    ],
@@ -3702,7 +3702,7 @@
     },
     {
      "art": "text",
-     "text": ": its neighbor d5 is already ahead of it, and there is no pawn on the b-file that could protect it. The pawn on d5, on the other hand, is healthy, because c6 protects it. The islands: Black has three (a7, c6–d5, and f7–h7), White only two (a2–c2 and f2–h2). According to the rule of thumb, White is therefore structurally better. In return, Black has the half-open b-file, on which a rook can put pressure on the pawn on b2, and active bishops. Remember: the protection test shows you which pawns will tie down pieces later.",
+     "text": ": its neighbor d5 is already ahead of it, and on the b-file there is no pawn that could protect it. The pawn on d5, on the other hand, is healthy, because c6 protects it. The islands: Black has three (a7, c6–d5, and f7–h7), White only two (a2–c2 and f2–h2). So by the rule of thumb, White stands better in the structure. In return, Black has the half-open b-file, where a rook can put pressure on the pawn on b2, and active bishops. Remember: the protection test shows you which pawns will tie down pieces later.",
      "stil": "normal"
     }
    ],
@@ -3728,7 +3728,7 @@
    "aufgabe": [
     {
      "art": "text",
-     "text": "Which of the two black bishops in ",
+     "text": "In ",
      "stil": "normal"
     },
     {
@@ -3738,14 +3738,14 @@
     },
     {
      "art": "text",
-     "text": " is the “bad” one and which is the “good” one? Explain your answer. Which white bishop is bad by the same standard?",
+     "text": ", which of the two black bishops is the “bad” one and which is the “good” one? Explain your answer. Which white bishop is bad by the same measure?",
      "stil": "normal"
     }
    ],
    "loesung": [
     {
      "art": "text",
-     "text": "The bishop on f8, which travels on dark squares, is the bad bishop, since both d6 and e5 are dark squares and block its diagonals. The bishop on c8 is the good one, because the central black pawns do not stand on its light color: exactly the opposite of the French Advance Variation, where the light-squared bishop on c8 was the bad one. For White, d3 and e4 stand on light squares, so the light-squared bishop on f1 is the bad one. Remember: what decides is not the color of the bishop itself, but the color on which your own pawns stand.",
+     "text": "The bishop on f8, which moves on dark squares, is the bad bishop, since both d6 and e5 are dark squares and block its diagonals. The bishop on c8 is the good one, because the central black pawns do not stand on its light square color: exactly the opposite of the French Advance Variation, where the light-squared bishop on c8 was the bad one. For White, d3 and e4 stand on light squares, so the light-squared bishop on f1 is the bad one. Remember: what matters is not the color of the bishop itself but the color your own pawns stand on.",
      "stil": "normal"
     }
    ],
@@ -3781,7 +3781,7 @@
     },
     {
      "art": "text",
-     "text": ": answer all four guiding questions for White and for Black, and then formulate a plan in one sentence for each side. Compare the result with the French Advance Variation from Section 5.7: where does the most important difference lie?",
+     "text": ": answer all four guiding questions for White and for Black, and then put a plan for each side into one sentence. Compare the result with the French Advance Variation from Section 5.7: what is the most important difference?",
      "stil": "normal"
     }
    ],
@@ -3793,7 +3793,7 @@
     },
     {
      "art": "text",
-     "text": " The e5-pawn takes d6 and f6 away from Black, and the d5-pawn takes c4 and e4 away from White. There is no hole that either side could use immediately. ",
+     "text": " The e5-pawn takes d6 and f6 away from Black, and the d5-pawn takes c4 and e4 away from White. There is no hole that either side could use right away. ",
      "stil": "normal"
     },
     {
@@ -3803,7 +3803,7 @@
     },
     {
      "art": "text",
-     "text": " White's base d4 fails the protection test, since the c-pawn has been traded and the e-pawn already stands ahead of it. That is why the knights on b3 and f3, the bishop on e3, and the queen on d1 guard it. For Black, everything is healthy: d5 is protected by e6, e6 by f7. Both sides have two pawn islands. ",
+     "text": " The white base d4 fails the protection test, since the c-pawn has been traded and the e-pawn already stands ahead of it. That is why the knights on b3 and f3, the bishop on e3, and the queen on d1 guard it. For Black, everything is healthy: d5 is protected by e6, e6 by f7. Both sides have two pawn islands. ",
      "stil": "normal"
     },
     {
@@ -3813,7 +3813,7 @@
     },
     {
      "art": "text",
-     "text": " White's chain points to the kingside, and White has space there. Black's chain points to the queenside. The lever ",
+     "text": " The white chain points to the kingside, where White has space. The black chain points to the queenside. The lever ",
      "stil": "normal"
     },
     {
@@ -3822,7 +3822,7 @@
     },
     {
      "art": "text",
-     "text": " has already been played, and Black is now pressing on d4 with pieces and using the open c-file. ",
+     "text": " has already been played, and Black now presses on d4 with pieces and uses the open c-file. ",
      "stil": "normal"
     },
     {
@@ -3832,7 +3832,7 @@
     },
     {
      "art": "text",
-     "text": " The center is closed. Black's bishop on f5 stands ",
+     "text": " The center is closed. The black bishop on f5 stands ",
      "stil": "normal"
     },
     {
@@ -3842,7 +3842,7 @@
     },
     {
      "art": "text",
-     "text": " the chain and is active. White's bishop on e3 stands on the color of its own chain, but is busy defending d4. The rooks of both sides belong on the open c-file. ",
+     "text": " the chain and is active. White's bishop on e3 stands on the color of its own chain, but it is busy as a defender of d4. The rooks of both sides belong on the open c-file. ",
      "stil": "normal"
     },
     {
@@ -3862,7 +3862,7 @@
     },
     {
      "art": "text",
-     "text": " from the French Advance Variation lies in the fourth guiding question: Black has no locked-in bishop, because Black developed it before ",
+     "text": " from the French Advance Variation lies in the fourth guiding question: Black has no locked-in bishop, because he developed it before ",
      "stil": "normal"
     },
     {
@@ -3871,7 +3871,7 @@
     },
     {
      "art": "text",
-     "text": ". Remember: the same pawn structure can turn out quite differently for the pieces. That is why the fourth question is always part of it.",
+     "text": ". Remember: the same pawn structure can work out quite differently for the pieces. That is why the fourth question always belongs in the check.",
      "stil": "normal"
     }
    ],
@@ -3935,7 +3935,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The e5-pawn takes the squares d4 and f4 away from White. There is no white hole that Black could use permanently. d5 is watched by the bishop on e6, the knight on f6, and later the knight on d7 via b6.",
+          "text": "The e5-pawn takes the squares d4 and f4 away from White. There is no white hole that Black could use for good. d5 is watched by the bishop on e6, the knight on f6, and later the knight on d7 via b6.",
           "stil": "normal"
          }
         ]
@@ -4094,7 +4094,7 @@
     },
     {
      "art": "text",
-     "text": " and avoids exchanges. Black blockades d5, trades pieces, and steers toward an endgame. Black starts with ",
+     "text": " and avoids trades. Black blockades d5, trades pieces, and steers toward an endgame. He starts with ",
      "stil": "normal"
     },
     {
@@ -4103,7 +4103,7 @@
     },
     {
      "art": "text",
-     "text": ": one piece has been traded, and the isolani becomes the pair c3–d4. The pawn on d4 is now protected, but c3 fails the protection test and stands on the c-file, which is half-open for Black: the target moves from d4 to c3. Black holds the pair in place with pieces on c4 and d5. If c3 does advance to c4, they become hanging pawns.",
+     "text": ": one piece is traded, and the isolani becomes the pair c3–d4. The pawn on d4 is now protected, but c3 fails the protection test and stands on the c-file, which is half-open for Black: the target moves from d4 to c3. On c4 and d5, Black holds the pair in place with pieces. If c3 does advance to c4, the two become hanging pawns.",
      "stil": "normal"
     }
    ],
@@ -4148,7 +4148,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The squares in front of the black pawns, b4, c4, d4, and e4, are still under their control. If one of them advances, a hole appears: after ",
+          "text": "In front of the black pawns, b4, c4, d4, and e4 are still under their control. If one of them advances, a hole appears: on d4 after ",
           "stil": "normal"
          },
          {
@@ -4157,7 +4157,7 @@
          },
          {
           "art": "text",
-          "text": " on d4, after ",
+          "text": ", on c4 after ",
           "stil": "normal"
          },
          {
@@ -4166,7 +4166,7 @@
          },
          {
           "art": "text",
-          "text": " on c4.",
+          "text": ".",
           "stil": "normal"
          }
         ]
@@ -4199,7 +4199,7 @@
         "text": [
          {
           "art": "text",
-          "text": "Of c5 and d5, only one ever passes the protection test: if one advances, the other protects it and is then left behind without protection itself, because there is no black pawn left on the b- or the e-file. Three pawn islands (a7, c5–d5, and f7–h6).",
+          "text": "Of c5 and d5, only one at a time passes the protection test: if one advances, the other protects it and is then itself left without protection, because there is no black pawn left on the b- or the e-file. Three pawn islands (a7, c5–d5, and f7–h6).",
           "stil": "normal"
          }
         ]
@@ -4230,7 +4230,7 @@
     },
     {
      "art": "text",
-     "text": ": both attack the knight on d7, which protects c5. Black keeps the pawns together and looks for active play with the pieces. Black moves one of the pawns only when it threatens something concrete.",
+     "text": ": both attack the knight on d7, which protects c5. Black keeps the pawns together and looks for active play with his pieces. He only moves one of the pawns when it creates a concrete threat.",
      "stil": "normal"
     }
    ],
@@ -4285,7 +4285,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The d5-pawn controls c4 and e4. The knight on f5 is safe as long as White does not play ",
+          "text": "The d5-pawn controls c4 and e4. The knight on f5 stands safely as long as White does not play ",
           "stil": "normal"
          },
          {
@@ -4330,7 +4330,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The chain points to the kingside: White has space there.",
+          "text": "The chain points to the kingside: there, White has space.",
           "stil": "normal"
          }
         ]
@@ -4340,7 +4340,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The chain points to the queenside, and the c-file is open: that is where Black plays, against d4.",
+          "text": "The chain points to the queenside, and the c-file is open: Black plays there, against d4.",
           "stil": "normal"
          }
         ]
@@ -4353,7 +4353,7 @@
    "urteil": [
     {
      "art": "text",
-     "text": "Three black pieces attack d4, and only two white ones defend it. White must act immediately: after ",
+     "text": "Three black pieces attack d4, only two white ones defend. White must act at once: after ",
      "stil": "normal"
     },
     {
@@ -4380,7 +4380,7 @@
     },
     {
      "art": "text",
-     "text": ": the knight attacks the queen, one of the three attackers, and thereby gains time.",
+     "text": ": the knight attacks the queen, one of the three attackers, and so gains time.",
      "stil": "normal"
     }
    ],
@@ -4476,7 +4476,7 @@
         "text": [
          {
           "art": "text",
-          "text": "Healthy before the minority attack; afterwards c6 is backward and a7 isolated (",
+          "text": "Healthy before the minority attack; after it, c6 is backward and a7 is isolated (",
           "stil": "normal"
          },
          {
@@ -4549,7 +4549,7 @@
    "urteil": [
     {
      "art": "text",
-     "text": "With the minority attack, White creates a permanent target on the queenside and starts with ",
+     "text": "With the minority attack, White creates a lasting target on the queenside and starts with ",
      "stil": "normal"
     },
     {
@@ -4567,7 +4567,7 @@
     },
     {
      "art": "text",
-     "text": " can follow. Black must be faster on the other wing.",
+     "text": " can follow. Black has to be faster on the other wing.",
      "stil": "normal"
     }
    ],
@@ -4621,7 +4621,7 @@
          },
          {
           "art": "text",
-          "text": ") can still watch over it.",
+          "text": ") can still watch it.",
           "stil": "normal"
          }
         ]
@@ -4631,7 +4631,7 @@
         "text": [
          {
           "art": "text",
-          "text": "e4 is held by the bishop on d3 and the knight on d2. Neither side has a permanent hole.",
+          "text": "e4 is held by the bishop on d3 and the knight on d2. There is no lasting hole on either side.",
           "stil": "normal"
          }
         ]
@@ -4695,7 +4695,7 @@
          },
          {
           "art": "text",
-          "text": " attacks d4; alternatively ",
+          "text": " attacks d4; or else ",
           "stil": "normal"
          },
          {
@@ -4717,7 +4717,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The bishop on d3 is good, because White's center pawns stand on dark squares. White wants to open the center so that the bishop and the rooks can work.",
+          "text": "The bishop on d3 is good, because the white center pawns stand on dark squares. White wants to open the center so that the bishop and the rooks come to life.",
           "stil": "normal"
          }
         ]
@@ -4749,7 +4749,7 @@
    "urteil": [
     {
      "art": "text",
-     "text": "Both sides want to open the center, but for different reasons: White, so that the good bishop and the rooks can work; Black, to free the bad bishop. White starts with ",
+     "text": "Both sides want to open the center, but for different reasons: White so that his good bishop and the rooks come to life, Black to free his bad bishop. White starts with ",
      "stil": "normal"
     },
     {
@@ -4767,7 +4767,7 @@
     },
     {
      "art": "text",
-     "text": ". Black can answer with a lever of its own, ",
+     "text": ". Black can answer with his own lever ",
      "stil": "normal"
     },
     {
@@ -4790,7 +4790,7 @@
    "titel": [
     {
      "art": "text",
-     "text": "Advance Variation after 13... Bd7 (",
+     "text": "After 13... Bd7 (",
      "stil": "normal"
     },
     {
@@ -4821,7 +4821,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The e5-pawn takes d6 and f6 away from Black. White could drive away the strong knight on f5 with a pawn only by ",
+          "text": "The e5-pawn takes d6 and f6 away from Black. White could only drive away the strong knight on f5 with a pawn by playing ",
           "stil": "normal"
          },
          {
@@ -4830,7 +4830,7 @@
          },
          {
           "art": "text",
-          "text": ", and this move would weaken White's own king.",
+          "text": ", and that move would weaken his own king.",
           "stil": "normal"
          }
         ]
@@ -4840,7 +4840,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The d5-pawn holds c4 and e4: white pieces cannot settle there permanently.",
+          "text": "The d5-pawn holds c4 and e4: white pieces cannot settle there for good.",
           "stil": "normal"
          }
         ]
@@ -4876,7 +4876,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The chain points to the kingside, and White has space there. White wants to occupy the open c-file too.",
+          "text": "The chain points to the kingside, where White has space. White wants to occupy the open c-file himself.",
           "stil": "normal"
          }
         ]
@@ -4895,7 +4895,7 @@
          },
          {
           "art": "text",
-          "text": " does attack the head of the chain, but it makes the f-file half-open for the rook on f8.",
+          "text": " does attack the head, but it makes the f-file half-open for the rook on f8.",
           "stil": "normal"
          }
         ]
@@ -4918,7 +4918,7 @@
         "text": [
          {
           "art": "text",
-          "text": "The knights on c6 and f5 attack d4 and are active. The bishop on d7 is bad: d5 and e6 stand on light squares.",
+          "text": "The knights on c6 and f5 attack d4 and stand actively. The bishop on d7 is bad: d5 and e6 stand on light squares.",
           "stil": "normal"
          }
         ]
@@ -4931,7 +4931,7 @@
    "urteil": [
     {
      "art": "text",
-     "text": "White secures d4 with more pieces and uses the extra space. Black presses on d4, occupies the c-file, and with ",
+     "text": "White secures d4 with more pieces and uses his space. Black presses on d4, occupies the c-file, and with ",
      "stil": "normal"
     },
     {
@@ -4940,7 +4940,7 @@
     },
     {
      "art": "text",
-     "text": " makes the f-file half-open for the rooks, after which the bishop on d7 also finds new paths.",
+     "text": " makes the f-file half-open for his rooks, after which the bishop on d7 also finds new paths.",
      "stil": "normal"
     }
    ],
@@ -5828,7 +5828,7 @@
    "id": "k05-a28",
    "kapitel": 5,
    "abschnitt": "5.5",
-   "titel": "Choosing a wing: Play where your pawn chain points",
+   "titel": "Choosing a wing: play where your pawn chain points",
    "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
    "zuege": [
     {

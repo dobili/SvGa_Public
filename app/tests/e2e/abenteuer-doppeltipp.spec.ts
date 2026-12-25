@@ -7,6 +7,7 @@
  * Seit 9.12.2026 (Durchläufe Akt 4 und „eilig“: etwa 80 von 410 Zeilen übersprungen) auch für
  * Zeilen und den Aktionsknopf (dialog/schrittschutz.ts): Ein Doppeltipp zeigt genau eine neue Zeile,
  * und ein Doppeltipp auf den Aktionsknopf überspringt die erste Zeile des Gesprächs nicht.
+ * Seit 24.12.2026: Ein Doppeltipp auf „Aufgeben“ gibt die Partie nicht auf (anbindung/Aufgabefrage.tsx).
  */
 import { expect, test, type Page } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
@@ -127,3 +128,36 @@ test("Doppeltipp auf den Aktionsknopf und auf „Weiter“ überspringt keine Ze
   }
   expect(geprueft).toBeGreaterThan(0);
 });
+
+for (const [breite, hoehe] of [
+  [390, 844],
+  [932, 430],
+] as const)
+  test(`Doppeltipp auf „Aufgeben“ (${breite} × ${hoehe}): Die Frage bleibt stehen, die Partie läuft`, async ({
+    page,
+  }) => {
+    test.slow();
+    await page.setViewportSize({ width: breite, height: hoehe });
+    await starteMitStand(page, { ...GRUNDSTAND, dialogvariablen: EINLEITUNG_GESEHEN });
+    const hinweis = page.getByTestId("abenteuer-meldung").getByRole("button", { name: "Weiter" });
+    await expect(page.getByTestId("abenteuer-reisebrettknopf")).toBeVisible({ timeout: 20000 });
+    if (await hinweis.isVisible()) await hinweis.click();
+    await page.getByTestId("abenteuer-reisebrettknopf").click();
+    await page.getByTestId("abenteuer-deck-los").click();
+    const aufgeben = page.getByTestId("abenteuer-partie-aufgeben");
+    await expect(aufgeben).toBeEnabled({ timeout: 30000 });
+    await aufgeben.scrollIntoViewIfNeeded();
+    const box = await aufgeben.boundingBox();
+    if (!box) throw new Error("„Aufgeben“ hat keine Lage");
+    // Mehrmals schnell auf dieselbe Stelle, wie im Prüflauf (0,14 und 0,30 s Abstand).
+    for (const pause of [0, 140, 160]) {
+      await page.waitForTimeout(pause);
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    }
+    const ja = page.getByRole("button", { name: "Ja, aufgeben" });
+    await expect(ja).toBeVisible();
+    await page.waitForTimeout(NACH_DOPPELTIPP_MS);
+    await expect(ja).toBeEnabled(); // die Partie läuft noch, und jetzt darf er
+    await ja.click();
+    await expect(page.getByTestId("partie-zurueck-zur-stadt")).toBeVisible({ timeout: 20000 });
+  });

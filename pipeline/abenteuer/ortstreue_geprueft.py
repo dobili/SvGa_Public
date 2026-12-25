@@ -85,6 +85,10 @@ GEPRUEFT: dict[str, str] = {
         "Kade sitzt laut Tagesablauf von 6 bis 18 Uhr an seinem Tisch in der Halle (Spieltest "
         "9.12.2026, streng-0175-akt4 Nr. 33)."
     ),
+    "schwenk:kade:capital-arena-halle.halbfinale_angebot": (
+        "Die Zeile kommt nur von 7 bis 18 Uhr (stunde in Ink); so lange sitzt Kade laut Tagesablauf an "
+        "seinem Tisch in der Halle."
+    ),
     "schwenk:juno:maple-falls-aussen.schultuer": (
         "Bis zum ersten Treffen hält fest_auf sie vor der Schule, zu jeder Stunde (D8, 22.12.2026)."
     ),

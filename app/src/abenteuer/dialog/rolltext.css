@@ -1,0 +1,55 @@
+/*
+ * Langer Text im Dialogfenster (rolltext.ts, 24.12.2026): Die Knöpfe bleiben unten stehen, der Text
+ * verläuft darüber ins Dunkle, und ein Pfeil zeigt, dass noch etwas folgt. Gilt nur, wenn das Fenster
+ * rollt (data-fest, data-rest); kurze Zeilen sehen aus wie immer.
+ */
+.abenteuer-dialog[data-fest="ja"] > :is(.abenteuer-dialog-wahlen, .abenteuer-dialog-weiter) {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--spiel-navy);
+  /* Deckt auch den Innenrand des Fensters darunter, sonst schaute dort Text hervor. */
+  box-shadow: 0 calc(var(--raster) * 2) 0 var(--spiel-navy);
+}
+
+.abenteuer-dialog-mehr {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  flex: none;
+  height: 0;
+  color: var(--gold);
+  text-align: center;
+  pointer-events: none;
+}
+
+.abenteuer-dialog-mehr::before {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(var(--raster) * 5);
+  background: linear-gradient(transparent, var(--spiel-navy) 75%);
+  content: "";
+}
+
+.abenteuer-dialog-mehr > span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  line-height: 1.2;
+  animation: abenteuer-mehr 1.2s steps(2) infinite;
+}
+
+@keyframes abenteuer-mehr {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abenteuer-dialog-mehr > span {
+    animation: none;
+  }
+}

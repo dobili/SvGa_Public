@@ -76,6 +76,19 @@ describe("drohendeZuege", () => {
     expect(g5?.drohungen.map((d) => d.zug.san)).toContain("gxf6");
   });
 
+  it("Abb. 9.3: Ein Turm, der auf dem Zielfeld einfach geschlagen wird, droht nichts", () => {
+    const zuege = drohendeZuege(regeln("9.3")).map((z) => z.san);
+    expect(zuege).not.toContain("Rb6");
+    expect(zuege).not.toContain("Rh7");
+  });
+
+  it.each([
+    ["11.64", "Nd4"], // cxd4 Txc8+
+    ["11.44", "Bb5"], // axb5 Dxa8
+  ])("Abb. %s: %s bleibt eine Drohung, weil das Schlagen die Figur wieder kostet", (nr, san) => {
+    expect(drohendeZuege(regeln(nr)).map((z) => z.san)).toContain(san);
+  });
+
   it("zählt nur neue Drohungen: Abb. 1.30, Weiß am Zug, 8. Sc3?! droht nichts Neues gegen d4", () => {
     const drohende = drohendeZuege(regeln("1.30"));
     const sc3 = drohende.find((z) => z.san === "Nc3");

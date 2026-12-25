@@ -4,8 +4,9 @@
  *
  * Warum: PixelLab füllt auch die Zustandsbilder (Schneidersitz, Stuhl) ganz aus; Junos Bodenbild ist
  * höher als ihr Standbild. pipeline/abenteuer/zustandshoehen.py misst das und schreibt je Figur einen
- * Faktor nach figurhoehen.json (Feld `zustaende`: am Boden höchstens drei Viertel der Standhöhe, auf
- * dem Stuhl nie höher als im Stand). Hier wird er beim Setzen angewendet, der Fuß bleibt auf seinem
+ * Faktor nach figurhoehen.json (Feld `zustaende`). Seit 25.12.2026 (Befund des Autors: Kopf der
+ * Sitzenden zu klein) kürzt pipeline/abenteuer/sitzrumpf.py stattdessen den Rumpf im Bild; Faktoren
+ * gibt es nur noch von Hand, wo PixelLab einen Zustand kleiner gezeichnet hat. Hier wird er beim Setzen angewendet, der Fuß bleibt auf seinem
  * Punkt; beim Aufstehen nimmt die Figur ihren Maßstab zurück.
  * Rolle im Gesamtbild: figurbogen.ts liest die Faktoren je Adresse, figurbilder.ts merkt sie je
  * Texturschlüssel, figurensitz.ts wendet sie an. Ohne Import von Phaser zur Laufzeit.
@@ -28,7 +29,7 @@ const ANGEWENDET = "zustandsfaktor";
 const GROSS_RAHMEN = 32;
 const GROSS_FUSSRAND = 2;
 
-/** Faktoren eines Bogens nach Namen. Beispiel: „juno“ → { sitzboden: 0,727 }; unbekannt → undefined. */
+/** Faktoren eines Bogens nach Namen. Beispiel: „okafor“ → { sitzstuhl: 1,125 }; unbekannt → undefined. */
 export function zustandsfaktorenNachName(name: string): Zustandsfaktoren | undefined {
   return NACH_NAME[name];
 }
@@ -54,7 +55,7 @@ function fusszeile(sprite: Phaser.GameObjects.Sprite): number {
  * Skaliert eine aufgestellte Figur auf den Faktor ihres Zustands (null: zurück auf ihren Maßstab).
  * Der Abstand der Füße vom Ursprung bleibt in Kartenpixeln gleich, also bleiben sie auf dem Punkt.
  * Ein früher angewendeter Faktor wird erst zurückgenommen, darum ist zweimaliges Setzen harmlos.
- * Beispiel: Juno am Boden, Maßstab 2/3 → 2/3 × 0,727, Füße unverändert.
+ * Beispiel: Okafor auf dem Stuhl, Maßstab 2/3 → 2/3 × 1,125, Füße unverändert.
  */
 export function skaliereFuerZustand(
   sprite: Phaser.GameObjects.Sprite,

@@ -10,7 +10,7 @@
 import type { Board } from "chessops/board";
 import type { Color, Square } from "chessops/types";
 import { squareFile, squareRank } from "chessops/util";
-import { figurenbuchstaben, sprache, t } from "../i18n/sprache";
+import { figurenbuchstaben, figurwort, sprache, t } from "../i18n/sprache";
 import type { Abtausch } from "../schach/abtausch";
 import type { Angreifer } from "../schach/angreifer";
 import {
@@ -32,7 +32,7 @@ const ZWEI_SEITEN = ["angreifer", "verteidiger"] as const;
 
 /** Name einer Figur mit Feld, etwa „Dame b6“, dazu Batterie oder Linie. */
 function beschreibe(figur: Angreifer, ziel: Square): string {
-  const name = `${t(`figur.${ROLLENBUCHSTABE[figur.rolle]}`)} ${feldname(figur.feld)}`;
+  const name = `${figurwort(ROLLENBUCHSTABE[figur.rolle])} ${feldname(figur.feld)}`;
   if (figur.hinter !== null) {
     return `${name} ${t("zaehlen.batterie", { feld: feldname(figur.hinter) })}`;
   }

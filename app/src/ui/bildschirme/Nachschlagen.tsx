@@ -60,7 +60,10 @@ export function Nachschlagen() {
       <Eintrag
         symbol={<BookA size={SYMBOLGROESSE} />}
         titel={t("glossar.titel")}
-        zusatz={tZahl("glossar.anzahl", anzahl, { anzahl })}
+        zusatz={
+          // Ohne Daten (offline vor dem ersten Laden) keine falsche „0“.
+          anzahl === 0 ? t("glossar.ohneZahl") : tZahl("glossar.anzahl", anzahl, { anzahl })
+        }
         beiKlick={() => navigiere({ bildschirm: "glossar" })}
         tour="nachschlagen-glossar"
       />

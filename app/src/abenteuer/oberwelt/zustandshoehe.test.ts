@@ -1,6 +1,7 @@
 /**
  * Tests für zustandshoehe.ts (Befund B14 des Autors, 18.12.2026): Sitz- und Bodenbilder mit eigenem
- * Faktor, Füße bleiben auf dem Punkt, zweimal Setzen und Aufstehen sind harmlos.
+ * Faktor, Füße bleiben auf dem Punkt, zweimal Setzen und Aufstehen sind harmlos. Seit 25.12.2026
+ * (Befund des Autors: Kopf der Sitzenden zu klein) kürzt sitzrumpf.py den Rumpf im Bild.
  */
 import type Phaser from "phaser";
 import { describe, expect, it } from "vitest";
@@ -48,17 +49,17 @@ function fussabstand(s: Phaser.GameObjects.Sprite): number {
 }
 
 describe("Höhenfaktor der Sitz- und Bodenbilder", () => {
-  it("Juno sitzt am Boden höchstens drei Viertel so hoch wie sie steht", () => {
-    const juno = zustandsfaktorenNachName("juno");
-    expect(juno?.sitzboden).toBeGreaterThan(0.6);
-    expect(juno?.sitzboden).toBeLessThanOrEqual(0.75);
+  it("Kapitän, Juno und Lily sitzen ohne Faktor: Der Kopf bleibt so groß wie im Stand", () => {
+    for (const name of ["kapitaen", "juno", "lily"]) {
+      expect(zustandsfaktorenNachName(name)).toBeUndefined();
+    }
   });
 
-  it("alle Faktoren verkleinern und bleiben über der Hälfte", () => {
+  it("die wenigen Faktoren von Hand bleiben nahe an der Standgröße", () => {
     for (const faktoren of Object.values(figurhoehen.zustaende)) {
       for (const f of Object.values(faktoren)) {
-        expect(f).toBeGreaterThan(0.5);
-        expect(f).toBeLessThan(1);
+        expect(f).toBeGreaterThan(0.85);
+        expect(f).toBeLessThan(1.2);
       }
     }
   });

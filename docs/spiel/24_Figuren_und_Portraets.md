@@ -88,6 +88,10 @@ Für Ambrose: Figur farbig erzeugen (natürliche, blasse Haut), das Geisterhafte
    eine ganze Gruppe in einem ZIP exportiert, erkennt der Paketbau die Zustände ersatzweise an
    Wörtern im Namen oder in der Beschreibung (chair, cross-legged/floor, sleep/lying).
 
+   Danach `python -m pipeline.abenteuer.sitzrumpf PRIVAT` und `zustandshoehen PRIVAT`: Am Boden ist die
+   Figur höchstens neun Zehntel so hoch wie im Stand, auf dem Stuhl nicht höher. Dafür fallen Zeilen am
+   Rumpf weg, der Kopf bleibt gleich groß (Befund des Autors, 25.12.2026; Prüfung `kopfgroesse`).
+
    Der Paketbau (`app/skripte/figurenzustaende.mjs`) verkleinert die Zustände auf die Kopfbreite
    des Standbilds (PixelLab zeichnet sie etwa ein Fünftel größer) und legt sie in den Bogen:
    - Reihe 3 (ab Rahmen 48): Stuhl, rechts, oben, links, unten.
@@ -114,7 +118,7 @@ Für Ambrose: Figur farbig erzeugen (natürliche, blasse Haut), das Geisterhafte
    Richtungen (Ordner `radfahren`), „standing still on the bicycle“ nur Standbilder (`radstehen`)
    und „pushing a small … bicycle“ mit Aufsteigeanimation in vier Richtungen (`radaufsteigen`).
    Die Exporte liegen als `ki-roh/<figur>_rad_09-12.zip`; `python -m pipeline.abenteuer.pixellabrad
-   PRIVAT` legt sie unter `zustaende/<ordner>/rotations/` und `…/animations/<richtung>/` ab (auch
+PRIVAT` legt sie unter `zustaende/<ordner>/rotations/` und `…/animations/<richtung>/` ab (auch
    nach jedem vollen Import). Der Paketbau (`app/skripte/figurrad.mjs`) baut daraus einen eigenen
    Radbogen `figurenrad/<figur>.png` mit Rahmen 48 × 48 (je Richtung Standbild und Fahrbilder,
    danach je Richtung Aufsteigen; fehlende Aufsteigerichtungen nimmt er von der nächstliegenden)
@@ -139,7 +143,7 @@ Animation). Für rund 100 Figuren reicht die Gratisprobe nicht; das Abo kostet 2
 - **Sitzen in den Szenen:** Figur `{ "name": …, "feld": …, "sitzt": "unten" }` (oder `true` für
   unten) auf einem Stuhl-, Bank-, Sessel- oder Sofafeld; Statist mit `"eigenschaften": { "sitzt":
 "unten" }`, er läuft dann nicht. Kartenbau und Regel 10.55 akzeptieren das (ein stehender
-Statist auf dem Feld einer Bank oder eines Stuhls ist seit 2.12.2026 ein Befund, belebung.py)
+  Statist auf dem Feld einer Bank oder eines Stuhls ist seit 2.12.2026 ein Befund, belebung.py)
   (`pipeline/abenteuer/kartenbau.py`, `sitzrichtung`), die App liest es in
   `app/src/abenteuer/oberwelt/sitzrichtung.ts`.
 - **Kleinere Leinwand (jüngere Kinder 24×24):** Der Paketbau liest die Leinwand aus
@@ -196,7 +200,8 @@ Prompts in `ki-roh/zuordnung_23-11.json`).
   - Ohne Export (`owen`, `statist.bauer`) bleibt der alte Bogen.
 - **Höhen** (`pixellabhoehen.py`): PixelLab liefert alle auf 32 × 32 und übergeht „short, child
   height“ bei Jugendlichen. Je Figur ein Höhenfaktor auf die Zielhöhe der Altersgruppe
-  (Erwachsene 30,5, Alte 29,5, Jugendliche 27,5, Kinder 22 Pixel; nur verkleinern, höchstens
+  (Erwachsene 30,5, Alte 29,5, Jugendliche 27,5, Kinder 24, bis acht Jahre 23 Pixel, bis
+  25.12.2026 alle Kinder 22; nur verkleinern, höchstens
   × 1,1). Die App zeichnet die Figur damit (`figurhoehen.json`, `figurbogen.ts`,
   `figurbilder.ts`): Die Füße bleiben auf der Kachel, der Körper für Kollisionen bleibt eine
   Kachel. Im Spiel statt im Bogen skaliert, damit die Pixelzeichnung nicht neu gerastert wird.

@@ -1,4 +1,3 @@
-VAR stunde = 12
 VAR fernpartieGespielt = false
 // Ort: Pinewood Camp am See im Red-Giants-Nationalpark (Akt 4): Hütten, Lagerfeuerplatz, Kanus,
 // Kiosk (Story-Bibel 27.3, Weltbeschreibung 5.12, O3).
@@ -26,6 +25,8 @@ EXTERNAL oeffneLaden(kennung)
 // Ortstreue (28.11.2026): Tageszeit beim Ansprechen (regeln/ortstreue.ts); Ezras Marshmallows
 // „für heute Abend“ nicht mitten in der Nacht (uhrstellen_mehr.py, zufall, 7.12.2026).
 VAR tageszeit = "tag"
+// Von der App gesetzt; die Morgenblöcke der Tagesabläufe beginnen um 5, „tageszeit“ heißt bis 6 noch „nacht“.
+VAR stunde = 12
 // Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
 VAR amplatz = true
 VAR held = "Du"
@@ -307,7 +308,7 @@ Du wünschst dir etwas und weißt, dass es nicht in Erfüllung geht. Das ist in 
 -> END
 
 === lagerfeuer_alltag ===
-{~Das Feuer ist heruntergebrannt. In der Glut liegt ein verkohlter Marshmallow.|Am Feuerplatz stehen noch zwei Bretter. Auf einem liegt ein Stapel geschlagener Figuren für das Tandem.|Über dem See {tageszeit == "nacht" or tageszeit == "abend":steht|steht nachts} der Polarstern. Er bleibt immer da.} #sprecher:erzaehler
+{~Das Feuer ist heruntergebrannt. In der Glut liegt ein verkohlter Marshmallow.|Am Feuerplatz stehen noch zwei Bretter. Auf einem liegt ein Stapel geschlagener Figuren für das Tandem.|{tageszeit == "nacht":Über dem See steht der Polarstern. Er bleibt immer da.|Vom See her klopft ein Paddel gegen ein Kanu.}} #sprecher:erzaehler
 -> tandem_angebot
 
 === tandem_angebot ===
@@ -497,7 +498,7 @@ Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbre
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === ezra_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht vor der Blockhütte mit dem Kamin und trinkt Kakao aus einem Blechbecher. #sprecher:erzaehler
     Erst Kakao, dann Pfeife. Um acht geht's los am Platz. #sprecher:ezra #stimmung:froh
 - else:
@@ -510,7 +511,7 @@ Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbre
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === hollis_unterwegs ===
 {
-- tageszeit == "morgen":
+- tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {hollisGetroffen:Hollis|Eine Rangerin mit breitem Hut} steht vor der grünen Blockhütte und schnürt ihre Stiefel. #sprecher:erzaehler
     Ab acht bin ich unter den Riesenbäumen. Das Brett wartet auf seiner Wurzel. #sprecher:hollis #stimmung:laechelt
 - tageszeit == "tag":

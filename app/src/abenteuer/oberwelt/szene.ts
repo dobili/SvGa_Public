@@ -312,8 +312,8 @@ export class Oberweltszene extends Phaser.Scene {
   override update(_zeit: number, delta: number): void {
     if (!this.held) return;
     const heldfeld: Feld = { x: this.held.x / KACHEL - 0.5, y: this.held.y / KACHEL - 0.5 };
-    const verkehr = this.verkehr?.belegtesFeld; // Statisten warten vor Fahrzeugen (tierweg.ts)
-    const blick = { heldBlick: this.blick, heldGeht: this.geht, verkehr }; // Angesehene bleiben
+    const strasse = this.verkehr?.strasse; // Statisten warten vor Fahrzeugen (tierweg.ts)
+    const blick = { heldBlick: this.blick, heldGeht: this.geht, ...strasse }; // Angesehene bleiben
     this.belebungsschicht?.aktualisiere(delta, heldfeld, this.sperren.kachel, blick);
     this.verkehr?.aktualisiere(delta, heldfeld, this.belebungsschicht?.tierweg.belegt(heldfeld));
     const gewuenscht = this.steuerung.wunsch(this.blick) ?? this.tippschritt();

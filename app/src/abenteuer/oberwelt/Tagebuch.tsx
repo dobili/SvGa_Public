@@ -22,7 +22,7 @@
  * speicher/speicher.ts (Partien der App), regeln/spieluhr.ts, Tagebuchreiter.tsx, TagebuchSeiten.tsx,
  * SammlungSeite.tsx.
  */
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useZurueckSchliesst } from "../../app/blattstapel";
 import { useSpeicher } from "../../speicher/speicher";
 import { meinePartien } from "../anbindung/meinePartien";
@@ -80,6 +80,11 @@ export function Tagebuch({
     zuletztAufgeschlagen = seite;
     setzeOffen(seite);
   };
+  // Eine neue Seite beginnt oben, auch wenn die vorige weit gerollt war (Querprobe, 25.12.2026).
+  const rolle = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (rolle.current) rolle.current.scrollTop = 0;
+  }, [offen]);
   const seiten: Readonly<Record<Tagebuchseitenname, ReactNode>> = {
     aufgaben: (
       <AufgabenSeite
@@ -118,7 +123,7 @@ export function Tagebuch({
       {/* Blatt mit Ringbindung am linken Rand (Wunsch des Autors, 29.11.2026); die Ringe stehen
           fest, nur der Inhalt darin rollt. */}
       <div className="abenteuer-buch-blatt">
-        <div className="abenteuer-buch-rolle">
+        <div className="abenteuer-buch-rolle" ref={rolle}>
           <header className="abenteuer-buch-kopf">
             <h2>{tSpiel("tagebuch.titel")}</h2>
             {/* Tageszeit der Spieluhr (regeln/spieluhr.ts, 22.11.2026) und Münzen (20.11.2026):
@@ -192,7 +197,9 @@ function MeinePartien({
                   ausgang: tSpiel(`tagebuch.ausgang.${z.ausgang}`),
                 })}
                 {" · "}
-                {tSpiel("tagebuch.partieZuege", { anzahl: z.zuege })}
+                {z.zuege === 1
+                  ? tSpiel("tagebuch.partieZug")
+                  : tSpiel("tagebuch.partieZuege", { anzahl: z.zuege })}
               </span>
               <span className="abenteuer-partienknoepfe">
                 {besprechbar && z.besprechbar && (

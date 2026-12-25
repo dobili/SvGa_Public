@@ -99,7 +99,7 @@
 }
 
 /* Wie weit die Reihe reicht, für Meldung und Hinweise quer, die rechts daneben stehen: so viele
-   Knöpfe, wie gerade da sind (♞ und 🎫 erst mit ihren Gegenständen), und der Sonnenstand. */
+   Knöpfe, wie gerade da sind (♞, 🎫 und 🚲 erst mit ihren Gegenständen), und der Sonnenstand. */
 .abenteuer-welt {
   --kopfreihe-knoepfe: 2;
   --kopfreihe-ende: calc(
@@ -108,13 +108,22 @@
   );
 }
 
-.abenteuer-welt:has(.abenteuer-reisebrettknopf),
-.abenteuer-welt:has(.abenteuer-reisenknopf) {
+.abenteuer-welt:has(:is(.abenteuer-reisebrettknopf, .abenteuer-reisenknopf, .abenteuer-radknopf)) {
   --kopfreihe-knoepfe: 3;
 }
 
-.abenteuer-welt:has(.abenteuer-reisebrettknopf):has(.abenteuer-reisenknopf) {
+.abenteuer-welt:has(.abenteuer-reisebrettknopf):has(.abenteuer-reisenknopf),
+.abenteuer-welt:has(.abenteuer-radknopf):has(
+    :is(.abenteuer-reisebrettknopf, .abenteuer-reisenknopf)
+  ) {
   --kopfreihe-knoepfe: 4;
+}
+
+/* Mit dem Rad sind es fünf; ohne diese Zeile lagen Hinweise quer unter dem Sonnenstand (25.12.2026). */
+.abenteuer-welt:has(.abenteuer-reisebrettknopf):has(.abenteuer-reisenknopf):has(
+    .abenteuer-radknopf
+  ) {
+  --kopfreihe-knoepfe: 5;
 }
 
 /* Nur das Zeichen; der Name bleibt der zugängliche Name (aria-label, Kopfleiste.tsx). */

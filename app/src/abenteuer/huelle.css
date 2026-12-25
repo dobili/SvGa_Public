@@ -160,6 +160,21 @@
   color: rgba(245, 240, 230, 0.9);
 }
 
+/* Vier Knöpfe und „Halbzug 12 von 60“ neben dem Brett kleiner Handys quer (667 × 375): Die äußeren
+   Knöpfe waren abgeschnitten (Querprobe, 25.12.2026). */
+@media (orientation: landscape) and (max-width: 760px) {
+  .abenteuer-huelle-blaettern {
+    gap: calc(var(--raster) / 2);
+    text-align: center;
+  }
+
+  .abenteuer-huelle-blaettern .chip {
+    flex: none;
+    min-width: var(--tippflaeche);
+    padding: 0 var(--raster);
+  }
+}
+
 .abenteuer-huelle-test {
   display: flex;
   flex-wrap: wrap;

@@ -211,6 +211,32 @@ test.describe("quer", () => {
   });
 });
 
+test.describe("quer auf einem kleinen Handy", () => {
+  test.use({ viewport: { width: 667, height: 375 }, isMobile: true, hasTouch: true });
+  test("Besprechung: alle vier Blätterknöpfe ganz im Bild (Querprobe, 25.12.2026)", async ({
+    page,
+  }) => {
+    test.slow();
+    await oeffneTagebuch(page, STAND);
+    await page.getByTestId("abenteuer-partie-besprechen").first().click();
+    const reihe = page.getByTestId("abenteuer-besprechung-bedienung");
+    await expect(reihe).toBeVisible({ timeout: 20000 });
+    for (const knopf of await reihe.getByRole("button").all())
+      await expect(knopf).toBeInViewport({ ratio: 1 });
+    // Kein Knopf ragt aus der Spalte neben dem Brett, die ihn sonst abschneidet.
+    expect(
+      await reihe.evaluate((e) => {
+        const spalte = e.closest(".abenteuer-partie-seite, .abenteuer-huelle-seite") ?? e;
+        const s = spalte.getBoundingClientRect();
+        return [...e.querySelectorAll("button")].every((k) => {
+          const r = k.getBoundingClientRect();
+          return r.left >= s.left - 1 && r.right <= s.right + 1;
+        });
+      }),
+    ).toBe(true);
+  });
+});
+
 test("ohne Ankündigung kein „Besprechen“", async ({ page }) => {
   test.slow();
   const ohne = {

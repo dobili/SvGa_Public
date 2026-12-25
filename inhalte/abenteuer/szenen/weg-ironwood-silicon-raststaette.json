@@ -33,20 +33,20 @@
     "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
     "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
     "#....................................................................................................ssss......................................................#",
-    "#....................................................................................................ssss...............zzzzzzz................................#",
-    "#....................................................................................................ssss...............zzzzzzz................................#",
-    "#....................................................................................................ssss...............zzzzzzz.pppp...........................#",
-    "#....................................................................................................ssss...............zzzzzzz.pppp...........................#",
-    "#........ddddd.......................................................................................ssss........zzzzzzzzzzzzzz.pppp...........ppppppp.........#",
-    "#...ddddddddddddddd..................................................................................ssss........zzzzzzzzzzzzzzpppppp..........ppppppp.........#",
-    "#.ddddddddddddddddddd.......qqqqqq...................................................................ssss........zzzzzzzzzzzzzzpppppp..........ppppppp.........#",
-    "#.ddddddddddddddddddd.......qqqqqq...................................................................ssss........zzzzzzzzzzzzzzpppppp..........ppppppp.........#",
-    "#.ddddddddddddddddddd.......qqqqqq............dddd...................................................sssszzzzzzzzzzzzzzzzzzzzzzpppppp..........ppppppp.........#",
-    "#.ddddddddddddddddddd...aaaaaaaaaaaaaa.......dddddd.................aaaaaaaaaaaaaaaaaa...............sssszzzzzzzzzzzzzzzzzzzzzppppppppppppppppppppppppp........#",
-    "#...ddddddddddddddd..aaaaaaaaaaaaaaaaaaa....dd~~~~dd..............aaaaaaaaaaaaaaaaaaaaa..............sssszzzzzzzzzzzzzzzzzzzzzppppppppppppppppppppppppp........#",
-    "#........ddddd......aaaaa............aaaa...dd~~~~dd.............aaaa..........aa....aaa.............sssszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
-    "aaaaaaaaaaaaaaaaaaaaaa.................aaaa.dd~~~~dd...........aaaa............aa.....aaaa...........sssszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
-    "aaaaaaaaaaaaaaaaaaaaa...................aaaaaahhhhaaaaaaaaaaaaaaaa.............aa......aaaa..........sssszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "#....................................................................................................zzzz...............zzzzzzz................................#",
+    "#....................................................................................................zzzz...............zzzzzzz................................#",
+    "#....................................................................................................zzzz...............zzzzzzz.pppp...........................#",
+    "#....................................................................................................zzzz...............zzzzzzz.pppp...........................#",
+    "#........ddddd.......................................................................................zzzz........zzzzzzzzzzzzzz.pppp...........ppppppp.........#",
+    "#...ddddddddddddddd..................................................................................zzzz........zzzzzzzzzzzzzzpppppp..........ppppppp.........#",
+    "#.ddddddddddddddddddd.......qqqqqq...................................................................zzzz........zzzzzzzzzzzzzzpppppp..........ppppppp.........#",
+    "#.ddddddddddddddddddd.......qqqqqq...................................................................zzzz........zzzzzzzzzzzzzzpppppp..........ppppppp.........#",
+    "#.ddddddddddddddddddd.......qqqqqq............dddd...................................................zzzzzzzzzzzzzzzzzzzzzzzzzzpppppp..........ppppppp.........#",
+    "#.ddddddddddddddddddd...aaaaaaaaaaaaaa.......dddddd.................aaaaaaaaaaaaaaaaaa...............zzzzzzzzzzzzzzzzzzzzzzzzzppppppppppppppppppppppppp........#",
+    "#...ddddddddddddddd..aaaaaaaaaaaaaaaaaaa....dd~~~~dd..............aaaaaaaaaaaaaaaaaaaaa..............zzzzzzzzzzzzzzzzzzzzzzzzzppppppppppppppppppppppppp........#",
+    "#........ddddd......aaaaa............aaaa...dd~~~~dd.............aaaa..........aa....aaa.............zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "aaaaaaaaaaaaaaaaaaaaaa.................aaaa.dd~~~~dd...........aaaa............aa.....aaaa...........zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "aaaaaaaaaaaaaaaaaaaaa...................aaaaaahhhhaaaaaaaaaaaaaaaa.............aa......aaaa..........zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
     "#.........................................aaaahhhhaaaaaaaaaaaaaa...............aa........aaaaaaaaaaaaaaaaaaaaazzzzzzzzzzzzzzzzzzz...zzzzzzzzzzzzzzzppppppppppp.#",
     "#........................ddddddddd..........dd~~~~dd.........dddddddd..........aa.........aaaaaaaaaaaaaaaaaaaazzzzzzzzzzzzzzzzzzz...zzzzzzzzzzzzzzzppppppppppp.#",
     "#d........dddddddddddddddddddddddddddd.....ddd~~~~dd.....ddddddddddddddddddaaaaaaddd........dddddddd....aaaaaazzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
@@ -730,11 +730,30 @@
     },
     {
       "moebel": "wsrPlanke5",
-      "feld": [96, 5]
+      "feld": [96, 5],
+      "zuschnitt": [0, 0, 16, 0]
     },
     {
       "moebel": "wsrPlanke7",
       "feld": [105, 5]
+    },
+    {
+      "moebel": "wsr25SperreFahrbahn",
+      "feld": [101, 6],
+      "versatz": [0, -4]
+    },
+    {
+      "moebel": "wsr25Verbotsschild",
+      "feld": [99, 6]
+    },
+    {
+      "moebel": "wsr25Schranke",
+      "feld": [100, 4]
+    },
+    {
+      "moebel": "iw5Pfoertner",
+      "feld": [105, 5],
+      "versatz": [6, 0]
     },
     {
       "moebel": "wsgSaeule10",
@@ -1276,6 +1295,19 @@
       "auf_moebel": true
     },
     {
+      "name": "verbotsschild",
+      "feld": [99, 7],
+      "auf_moebel": true
+    },
+    {
+      "name": "verbotsschild",
+      "feld": [102, 6]
+    },
+    {
+      "name": "verbotsschild",
+      "feld": [103, 6]
+    },
+    {
       "name": "fundAnstecker",
       "feld": [150, 23]
     },
@@ -1447,37 +1479,9 @@
   "wasserton": "meer",
   "sperren": [
     [101, 5],
-    [101, 6],
-    [101, 7],
-    [101, 8],
-    [101, 9],
-    [101, 10],
-    [101, 11],
-    [101, 12],
-    [101, 13],
-    [101, 14],
-    [101, 15],
-    [101, 16],
-    [101, 17],
-    [101, 18],
-    [101, 19],
-    [102, 19],
-    [103, 19],
+    [102, 5],
+    [103, 5],
     [104, 5],
-    [104, 6],
-    [104, 7],
-    [104, 8],
-    [104, 9],
-    [104, 10],
-    [104, 11],
-    [104, 12],
-    [104, 13],
-    [104, 14],
-    [104, 15],
-    [104, 16],
-    [104, 17],
-    [104, 18],
-    [104, 19],
     [0, 1],
     [0, 2],
     [0, 3],

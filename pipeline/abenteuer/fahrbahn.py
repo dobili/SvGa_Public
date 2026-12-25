@@ -37,7 +37,7 @@ FAHRBAHN: dict[str, tuple[str, str]] = {
     ),
     "weg-ironwood-silicon-raststaette": (
         "s",
-        "Schnellstraße oben und ihre Abfahrt; „z“ ist der Rastplatz, auf dem man gehen darf",
+        "Schnellstraße oben bis zur Haltelinie; auf „z“ (Rastplatz und Zufahrt) darf man gehen",
     ),
 }
 NENNT_FAHRBAHN = re.compile(r"Autobahn|Schnellstraße")

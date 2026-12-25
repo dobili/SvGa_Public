@@ -132,9 +132,12 @@ async function imBild(seite: Page, testid: string): Promise<boolean> {
 function ausDerBlase(seite: Page): Promise<string[]> {
   return seite.getByTestId("abenteuer-besprechung-blase").evaluate((blase) => {
     const b = blase.getBoundingClientRect();
-    const teile = [...blase.querySelectorAll("p, .abenteuer-dialog-portraet")].filter((e) => {
+    // Das unsichtbare Maß (längster Satz) hält nur Platz frei und darf abgeschnitten sein.
+    const sichtbar = "p:not(.abenteuer-besprechung-mass), .abenteuer-dialog-portraet";
+    const teile = [...blase.querySelectorAll(sichtbar)].filter((e) => {
       const r = e.getBoundingClientRect();
-      return r.top < b.top - 1 || r.bottom > b.bottom + 1;
+      // Auch in sich ganz lesbar: Ein Absatz, der rollt, endete ohne Zeichen mitten im Satz (N57).
+      return r.top < b.top - 1 || r.bottom > b.bottom + 1 || e.scrollHeight > e.clientHeight + 1;
     });
     const knoepfe = [...(blase.parentElement?.querySelectorAll("button") ?? [])].filter(
       (k) => k.getBoundingClientRect().top < b.bottom - 1,
@@ -238,8 +241,24 @@ test.describe("quer auf einem kleinen Handy", () => {
     await page.getByTestId("abenteuer-partie-besprechen").first().click();
     const reihe = page.getByTestId("abenteuer-besprechung-bedienung");
     await expect(reihe).toBeVisible({ timeout: 20000 });
-    for (const knopf of await reihe.getByRole("button").all())
-      await expect(knopf).toBeInViewport({ ratio: 1 });
+    // An jeder Stelle: Knöpfe im Bild, und der Satz lässt sich bis zur letzten Zeile über sie rollen.
+    const stand = page.getByTestId("abenteuer-besprechung-stand");
+    const satz = page.locator("p:has(> .abenteuer-besprechung-satz)");
+    for (let halbzug = 0; ; halbzug += 1) {
+      await expect(stand).toHaveText(`Halbzug ${halbzug} von 7`);
+      for (const knopf of await reihe.getByRole("button").all())
+        await expect(knopf).toBeInViewport({ ratio: 1 });
+      await expect(satz).toBeInViewport(); // nach dem Rollen steht der nächste Satz wieder oben
+      expect(await satz.evaluate((e) => e.scrollHeight <= e.clientHeight + 1)).toBe(true);
+      await satz.evaluate((e) => {
+        const rolle = e.closest(".abenteuer-partie-seite");
+        if (rolle) rolle.scrollTop = rolle.scrollHeight;
+      });
+      const [s, r] = [await satz.boundingBox(), await reihe.boundingBox()];
+      expect((s?.y ?? 0) + (s?.height ?? 0)).toBeLessThanOrEqual((r?.y ?? 0) + 1);
+      if (halbzug === 7) break;
+      await page.getByTestId("abenteuer-besprechung-vor").click();
+    }
     // Kein Knopf ragt aus der Spalte neben dem Brett, die ihn sonst abschneidet.
     expect(
       await reihe.evaluate((e) => {

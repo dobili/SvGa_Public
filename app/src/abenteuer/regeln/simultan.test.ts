@@ -2,6 +2,8 @@
 import { describe, expect, it } from "vitest";
 import daten from "../../../../inhalte/abenteuer/begegnungen.json";
 import formen from "../../../../inhalte/abenteuer/partieformen.json";
+import { abenteuerstandAus } from "../../speicher/abenteuerstandLesen";
+import { leererAbenteuerstand } from "./spielstand";
 import { laufendesSimultan, nachSimultanpartie, starteSimultan } from "./simultan";
 
 const TAFEL = {
@@ -55,5 +57,18 @@ describe("Simultan", () => {
       simultanPunkte: 1,
     });
     expect(v.portDelacroixSimultanFehlerfrei).toBeUndefined();
+  });
+
+  it("trägt in alten Ständen die Punkte des Benefiz-Simultans mit Ort nach", () => {
+    const stand = leererAbenteuerstand(new Date("2026-12-25T10:00:00Z"), "Kim", null, false);
+    const geladen = (dialogvariablen: Record<string, number | boolean>) =>
+      abenteuerstandAus({ ...stand, dialogvariablen })?.dialogvariablen.portDelacroixSimultanPunkte;
+    const alt = { portDelacroixSimultanBestanden: true, simultanPunkte: 2.5 };
+    expect(geladen(alt)).toBe(2.5);
+    expect(geladen({ ...alt, portDelacroixSimultanPunkte: 0 })).toBe(2.5);
+    // Schon gedankt, nie bestanden oder neu mit null Punkten: nichts zu tun.
+    expect(geladen({ ...alt, simultanGedankt: true })).toBeUndefined();
+    expect(geladen({ simultanPunkte: 1 })).toBeUndefined();
+    expect(geladen({ ...alt, simultanPunkte: 0, portDelacroixSimultanPunkte: 0 })).toBe(0);
   });
 });

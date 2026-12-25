@@ -37,6 +37,8 @@ const STAND = {
 };
 /** Uhr je Brett beim Beginn; sie läuft erst nach dem ersten Zug. */
 const BRETTER = ["15:00", "8:00", "3:00"];
+/** Die Uhr des Lesers; wiederholte Duelle sind manchmal gespiegelt, dann spielt er Schwarz. */
+const EIGENE_UHR = ".abenteuer-huelle-uhr:not(.abenteuer-huelle-uhr-gegner)";
 /** An diesem Brett läuft die Zeit ab, an den anderen gibt der Leser auf. */
 const BRETT_MIT_ZEITABLAUF = "8:00";
 const ZEITSPRUNG_MS = 9 * 60 * 1000;
@@ -52,7 +54,13 @@ async function lasseZeitAblaufen(seite: Page): Promise<void> {
     await tippeZug(seite, makeSquare(von) + makeSquare(nach));
     break;
   }
-  const eigene = seite.getByTestId("uhr-white");
+  // Erst die Antwort des Gegners abwarten: Sonst träfe der Zeitsprung seine Uhr statt der eigenen.
+  await expect
+    .poll(async () => (await seite.evaluate(liesPartieImBrowser))?.zuege.length, {
+      timeout: 60_000,
+    })
+    .toBe(2);
+  const eigene = seite.locator(EIGENE_UHR);
   await expect(eigene).toHaveAttribute("data-laeuft", "true", { timeout: 30_000 });
   await seite.evaluate((sprung) => {
     const jetzt = Date.now.bind(Date);
@@ -66,6 +74,9 @@ async function gibAuf(seite: Page): Promise<void> {
   await seite.getByRole("button", { name: "Ja, aufgeben" }).click();
 }
 
+/** Miss Odile nach einer freiwilligen Runde ohne Punkt. */
+const KORB_LEER = "Heute gehört der Applaus den Kindern";
+
 /** Klickt durch das Gespräch bis zur Wahl mit diesem Text und nimmt sie. */
 async function waehle(seite: Page, text: string): Promise<void> {
   const wahl = seite.locator(".abenteuer-dialog-wahlen button", { hasText: text });
@@ -77,8 +88,33 @@ async function waehle(seite: Page, text: string): Promise<void> {
   await wahl.click();
 }
 
-test.setTimeout(240_000);
+test.setTimeout(150_000);
 test.use({ viewport: { width: 390, height: 844 } });
+
+/** Spielt die drei Bretter: zweimal aufgeben, einmal läuft die Zeit ab. */
+async function verliereAlleBretter(page: Page): Promise<void> {
+  for (const [i, zeit] of BRETTER.entries()) {
+    const uhr = page.locator(EIGENE_UHR).getByRole("timer");
+    await expect(uhr).toHaveText(zeit, { timeout: 30_000 });
+    if (FOTOS) await page.screenshot({ path: join(FOTOS, `simultan-${i + 1}.png`) });
+    if (zeit === BRETT_MIT_ZEITABLAUF) await lasseZeitAblaufen(page);
+    else await gibAuf(page);
+    await page.getByTestId("partie-zurueck-zur-stadt").click();
+    await page.getByTestId("abenteuer-ergebnis").getByRole("button").last().click();
+  }
+}
+
+/** Klickt durch das Gespräch, bis eine Zeile diesen Text enthält. */
+async function lieseBis(seite: Page, text: string): Promise<void> {
+  const dialog = seite.getByTestId("abenteuer-dialog");
+  await expect(dialog).toBeVisible({ timeout: 30_000 });
+  for (let i = 0; i < 60 && !(await dialog.textContent())?.includes(text); i++) {
+    const weiter = seite.locator(".abenteuer-dialog-weiter");
+    if (await weiter.isVisible()) await weiter.click().catch(() => undefined);
+    await seite.waitForTimeout(150);
+  }
+  await expect(dialog).toContainText(text);
+}
 
 test("Drei Bretter mit 15, 8 und 3 Minuten; alles verloren zählt als gespielt", async ({
   page,
@@ -87,17 +123,21 @@ test("Drei Bretter mit 15, 8 und 3 Minuten; alles verloren zählt als gespielt",
   await page.getByTestId("abenteuer-aktion").click({ timeout: 30_000 });
   await waehle(page, "Noch eine Runde");
   await waehle(page, "Das Simultan spielen");
-  for (const [i, zeit] of BRETTER.entries()) {
-    const uhr = page.getByTestId("uhr-white").getByRole("timer");
-    await expect(uhr).toHaveText(zeit, { timeout: 30_000 });
-    if (FOTOS) await page.screenshot({ path: join(FOTOS, `simultan-${i + 1}.png`) });
-    if (zeit === BRETT_MIT_ZEITABLAUF) await lasseZeitAblaufen(page);
-    else await gibAuf(page);
-    if (FOTOS) await page.screenshot({ path: join(FOTOS, `simultan-${i + 1}-ende.png`) });
-    await page.getByTestId("partie-zurueck-zur-stadt").click();
-    await page.getByTestId("abenteuer-ergebnis").getByRole("button").last().click();
-  }
-  await expect(page.getByTestId("abenteuer-dialog")).toContainText("legt jedes Kind einen Dollar", {
-    timeout: 30_000,
-  });
+  await verliereAlleBretter(page);
+  await lieseBis(page, "Die Kinder haben gewonnen und jubeln");
+  await lieseBis(page, "Remy bleibt am dritten Brett sitzen");
+});
+
+test("Noch eine Runde für den Korb ist freiwillig, danach sagt Miss Odile, was dazukam", async ({
+  page,
+}) => {
+  const fertig = { portDelacroixSimultanBestanden: true, simultanGedankt: true };
+  const dialogvariablen = { ...STAND.dialogvariablen, ...fertig, portDelacroixSimultanPunkte: 2 };
+  await starteMitStand(page, { ...STAND, dialogvariablen });
+  await page.getByTestId("abenteuer-aktion").click({ timeout: 30_000 });
+  await waehle(page, "Noch eine Runde für den Korb?");
+  await lieseBis(page, "Die Uhren stehen wieder auf Anfang");
+  await waehle(page, "Das Simultan spielen");
+  await verliereAlleBretter(page);
+  await lieseBis(page, KORB_LEER);
 });

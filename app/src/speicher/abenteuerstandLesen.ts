@@ -75,7 +75,7 @@ export function abenteuerstandAus(roh: unknown): Abenteuerstand | null {
       ? { gespraechVersuche: roh.gespraechVersuche }
       : {}),
     dialogvariablen: istObjekt(roh.dialogvariablen)
-      ? (roh.dialogvariablen as Abenteuerstand["dialogvariablen"])
+      ? mitSimultanpunkten(roh.dialogvariablen as Abenteuerstand["dialogvariablen"])
       : {},
     vorratGenutzt: liste<unknown>(roh.vorratGenutzt).filter(
       (k): k is string => typeof k === "string",
@@ -129,6 +129,21 @@ function istRevanche(roh: unknown): roh is Revanche {
     AUSGAENGE.has(roh.ausgang) &&
     typeof roh.beendet === "string"
   );
+}
+
+/**
+ * Stände von vor dem 25.12.2026 trugen die Punkte des Benefiz-Simultans in Port Delacroix nur kurz
+ * (`simultanPunkte`). Miss Odile fragt die Form mit Ort und hätte nach einem bestandenen Simultan
+ * gesagt, die Kinder hätten gewonnen. Beispiel: bestanden mit 2,5 Punkten, Dank noch offen → 2,5.
+ */
+function mitSimultanpunkten(
+  variablen: Abenteuerstand["dialogvariablen"],
+): Abenteuerstand["dialogvariablen"] {
+  const { portDelacroixSimultanBestanden, simultanGedankt, simultanPunkte } = variablen;
+  const fehlt = portDelacroixSimultanBestanden === true && simultanGedankt !== true;
+  if (!fehlt || variablen.portDelacroixSimultanPunkte || typeof simultanPunkte !== "number")
+    return variablen;
+  return { ...variablen, portDelacroixSimultanPunkte: simultanPunkte };
 }
 
 /**

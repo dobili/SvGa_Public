@@ -366,6 +366,13 @@ Mit Bleistift darunter: „Noch zwei Bauernzüge, und der Läufer auf b3 sitzt f
 
 // ---------------------------------------------------------------- Ansehen auf der Glasbrücke (Runde 6)
 
+=== verbotsschild ===
+Neben dem Mauthäuschen ist die Schranke unten. Ein Schild sagt es noch einmal: keine Fußgänger, keine Fahrräder. Dahinter beginnt die Schnellstraße. #sprecher:erzaehler
+{(not abschiedGesehen and not ambroseSchweigt()):
+    Früher reichte es, einem Pferd auszuweichen. Komm, wir nehmen den Weg am Strand. #sprecher:ambrose #stimmung:laechelt
+}
+-> END
+
 === schild_smart_city ===
 Am Fuß der Rampe steht ein Schild: „Ab hier: Smart City. Bitte Sensoren nicht verdecken.“ #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):

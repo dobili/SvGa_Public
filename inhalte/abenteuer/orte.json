@@ -4009,6 +4009,12 @@
           "braucht": "kiki"
         },
         {
+          "name": "verbotsschild",
+          "karte": "wegIronwoodSilicon.raststaette",
+          "art": "gegenstand",
+          "dialog": "weg-ironwood-silicon.verbotsschild"
+        },
+        {
           "name": "kreide2",
           "karte": "wegIronwoodSilicon.raststaette",
           "art": "gegenstand",

@@ -15,6 +15,9 @@
  * Eingangsphase (R3, zehn Partien mit K = 32) und der Aufholmodus (R2b, regeln/wertung.ts)
  * korrigieren eine falsche Einschätzung danach.
  * Beispiel: en passant ja (1), Verein (3), beide Aufgaben gelöst (4) → 8 Punkte → A = 1500.
+ * Starke Leser (25.12.2026, R2a): Wer online mit Wertung oder im Verein spielt und beide Aufgaben
+ * löst, bekommt eine dritte, schwere Aufgabe und nennt seine ungefähre Wertung; Ink übergibt dann
+ * statt der Punkte eine der Zahlen 9 bis 13 (WERTUNGSANGABE). Alle anderen merken nichts davon.
  * Einsteiger (16.12.2026): Wer sagt, er kenne die Regeln nicht (oder nur ein bisschen), startet mit
  * 400 (oder 500) über `schaetzeEinsteiger(stufe)`; Ink ruft das statt `schaetzeStaerke`.
  * Sonderfälle: Eine App-Wertung geht immer vor (sie ist gemessen, die Antworten nur gesagt); nach
@@ -42,6 +45,7 @@ export const OHNE_AUFGABE_HOECHSTENS = 1000;
 export const PROBERUNDEN: readonly string[] = [
   "mapleFalls.ambroseMatt",
   "mapleFalls.ambroseGrundreihe",
+  "mapleFalls.ambroseSchwer",
 ];
 
 /**
@@ -71,16 +75,26 @@ export const STAERKE_JE_PUNKTE: readonly number[] = [
 ];
 
 /**
+ * Startstärke nach der genannten Wertung (Index minus 9 = Zahl aus Ink), für Leser mit Wertung oder
+ * Verein, die beide Aufgaben der Probe lösten (Vorschlag des App-Chats, 25.12.2026): 9 „unter 1400“,
+ * 10 „1400 bis 1700“, 11 mehr genannt, aber die dritte Aufgabe verfehlt, 12 „1700 bis 2000“ und
+ * 13 „über 2000“, beide nur mit gelöster dritter Aufgabe. Wer es nicht weiß, behält seine Punkte.
+ * Grund: Ein Spieler mit 2200 begann bei 1500 und hatte viele zu leichte Gegner; die Nennung allein
+ * reicht nicht über 1600 hinaus. Zu hoch genannt, holt R2c es in wenigen Partien zurück.
+ */
+export const WERTUNGSANGABE: readonly number[] = [1400, 1550, 1600, 1800, 2000];
+
+/**
  * Die Startstärke zu einer Punktzahl der Selbsteinschätzung.
  *
- * Eingaben: Punkte (Ink-Zahl; Kommazahlen werden abgerundet, Werte außerhalb 0 bis 8 begrenzt).
+ * Eingaben: Punkte (Ink-Zahl; Kommazahlen werden abgerundet, Werte außerhalb 0 bis 13 begrenzt).
  * Ausgabe: Wertung A für den Start.
- * Beispiel: 5 → 1000; 0 → 600; 12 → 1500.
+ * Beispiel: 5 → 1000; 0 → 600; 8 → 1500; 12 (1700 bis 2000 genannt, dritte Aufgabe gelöst) → 1800.
  */
 export function staerkeNachSelbsteinschaetzung(punkte: number): number {
   const ganz = Number.isFinite(punkte) ? Math.floor(punkte) : 0;
-  const begrenzt = Math.min(SELBSTEINSCHAETZUNG_HOECHSTENS, Math.max(0, ganz));
-  return STAERKE_JE_PUNKTE[begrenzt] ?? A_START;
+  const tabelle = [...STAERKE_JE_PUNKTE, ...WERTUNGSANGABE];
+  return tabelle[Math.min(tabelle.length - 1, Math.max(0, ganz))] ?? A_START;
 }
 
 /**

@@ -34,12 +34,15 @@ function staerkeFuer(enPassant: number, gegner: number, aufgaben: number): numbe
 }
 
 describe("Selbsteinschätzung: Punkte und Startstärke", () => {
-  it("ordnet 0 bis 8 Punkte 600 bis 1500 zu und begrenzt Ausreißer", () => {
+  it("ordnet 0 bis 8 Punkte 600 bis 1500 zu, 9 bis 13 die genannte Wertung, und begrenzt Ausreißer", () => {
     const staerken = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(staerkeNachSelbsteinschaetzung);
     expect(staerken).toEqual([600, 600, 700, 800, 900, 1000, 1100, 1300, 1500]);
     expect(SELBSTEINSCHAETZUNG_HOECHSTENS).toBe(8);
     expect(staerkeNachSelbsteinschaetzung(-1)).toBe(600);
-    expect(staerkeNachSelbsteinschaetzung(SELBSTEINSCHAETZUNG_HOECHSTENS + 3)).toBe(1500);
+    expect([9, 10, 11, 12, 13].map(staerkeNachSelbsteinschaetzung)).toEqual([
+      1400, 1550, 1600, 1800, 2000,
+    ]);
+    expect(staerkeNachSelbsteinschaetzung(40)).toBe(2000);
     expect(staerkeNachSelbsteinschaetzung(Number.NaN)).toBe(600);
   });
 

@@ -285,6 +285,8 @@ Karten verkauf ich auch. Auf Papier, nicht auf dem Bildschirm. #sprecher:rosie #
     Das Hotelzimmer ist aufgeräumt. Das Tablet trägst du im Rucksack; der Bildschirm bleibt dunkel. #sprecher:erzaehler
     -> END
 }
+// Seit man in die Tür hineinläuft, fehlte der Weg ins Bett (N74, 25.12.2026).
+Am Abend fährst du in den zwölften Stock, legst dich hin und schläfst sofort ein. #sprecher:erzaehler #szenenbild:hotelzimmerAbend #uhr:nacht
 -> hotel_nacht
 
 === hotel_nacht ===

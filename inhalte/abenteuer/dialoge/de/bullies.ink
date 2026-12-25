@@ -337,7 +337,8 @@ Lag nur am Handy. Das hat vibriert. #sprecher:zane #stimmung:bitter
 
 === zane_gegen ===
 {ambroseFehlt():
-    In Fallen tappt nur, wer nicht hinsieht. Du siehst hin. #sprecher:erzaehler
+    // Nach einer Niederlage stimmt „Du siehst hin“ nicht (N73, 25.12.2026).
+    {ausgangBullyZane == "niederlage" or ausgangBullyZaneVorgabe == "niederlage" or ausgangBullyZaneLangsam == "niederlage":Lass ihn reden. Eine Revanche gibt er dir jederzeit.|In Fallen tappt nur, wer nicht hinsieht. Du siehst hin.} #sprecher:erzaehler
 - else:
     Wer nur Fallen stellt, hat Angst vor einer richtigen Partie. Lass ihn reden. #sprecher:ambrose #stimmung:nachdenklich
 }

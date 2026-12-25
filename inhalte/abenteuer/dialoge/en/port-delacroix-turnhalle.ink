@@ -252,7 +252,16 @@ We have eleven boards for forty children. Before the storm every family here had
 She sends the violin case along with you. #sprecher:erzaehler
 * [“It's heavy.”]
 - It's meant to be. #sprecher:odile #stimmung:laechelt #pause
-{ambroseSprichtWieder: And after that you can help me with the music house roof. Go ahead and ask me right away. #sprecher:odile #stimmung:laechelt}
+{
+- not odileHandGegeben:
+    // Bretter vor der Nadel (N76, 25.12.2026): Pfeil und Tagebuch zeigen dann auf Remy.
+    {
+    - not reiheRemyBestanden or siegePortDelacroixRemyPartie == 0: The glue can wait. First you play for the pin: Remy, then Lou, then me. #sprecher:odile #stimmung:laechelt
+    - not reiheLouBestanden or siegePortDelacroixLouPartie == 0: The glue can wait. First you play for the pin: Lou is next, then me. #sprecher:odile #stimmung:laechelt
+    - else: The glue can wait. First you play for the pin, against me. Tell me when you're ready. #sprecher:odile #stimmung:laechelt
+    }
+- ambroseSprichtWieder: And after that you can help me with the music hall roof. Go ahead and ask me right away. #sprecher:odile #stimmung:laechelt
+}
 -> END
 
 === odile_alltag ===

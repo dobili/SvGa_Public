@@ -7,7 +7,8 @@
  *
  * Rolle im Gesamtbild: Teil von oberwelt/Oberwelt.tsx. Die Einblendung wartet, bis die Welt frei
  * ist (kein Gespräch, keine Ergebniskarte, kein Laden): Karten aus einem Dialog erscheinen also
- * gleich nach dessen Ende. Solange sie offen ist, zählt sie als Fenster (der Held steht).
+ * gleich nach dessen Ende. Folgt auf das Gespräch die Kartenwahl einer Partie, kommt die Vorstellung davor
+ * (S2, 25.12.2026: Den Fingerzeig konnte man wählen, bevor er erklärt war). Solange sie offen ist, zählt sie als Fenster (der Held steht).
  * Abhängigkeiten: regeln/kartenvorstellung.ts, regeln/kartenlehre.ts, regeln/abwesenheit.ts,
  * anbindung/Kartenblick.tsx, anbindung/Kartenlehre.tsx.
  */
@@ -44,12 +45,17 @@ function sorteVon(k: Oberweltkern, kennung: string | null): Kartensorte | null {
 }
 
 /**
- * Die Vorstellung neuer Karten. Eingaben: Kern der Oberwelt, ob die Welt frei ist.
+ * Die Vorstellung neuer Karten. Eingaben: Kern der Oberwelt, ob die Welt frei ist, ob gerade die
+ * Kartenwahl einer Partie ansteht (dann sofort).
  * Beispiel: Jo gibt im Gespräch den „Fingerzeig“ (Ink `gibKarte`) → nach dem Gespräch steht die
  * Karte groß da; „Erklären“ zeigt Ambroses Seiten, „Weiter“ schließt.
  * Sonderfälle: unbekannte Sorte (Paket ohne Daten) → still als vorgestellt gemerkt.
  */
-export function useKartenvorstellung(k: Oberweltkern, frei: boolean): Kartenvorstellung {
+export function useKartenvorstellung(
+  k: Oberweltkern,
+  frei: boolean,
+  vorPartie = false,
+): Kartenvorstellung {
   const [lehre, setzeLehre] = useState(false);
   const [ruhig, setzeRuhig] = useState(false);
   useEffect(() => {
@@ -73,7 +79,8 @@ export function useKartenvorstellung(k: Oberweltkern, frei: boolean): Kartenvors
       k.schreibe(mitVorgestellterKarte(jetzt, naechste));
     }
   }, [k, stand, naechste]);
-  if (!stand || !sorte || !frei || (!ruhig && !lehre)) return { offen: false, fenster: null };
+  const jetztZeigen = vorPartie || (frei && (ruhig || lehre));
+  if (!stand || !sorte || !jetztZeigen) return { offen: false, fenster: null };
   const aktuell = () => k.standRef.current ?? stand;
   const schliesse = () => {
     k.schreibe(mitVorgestellterKarte(aktuell(), sorte.kennung));

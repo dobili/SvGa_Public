@@ -1,7 +1,8 @@
 /**
  * Ambrose bietet in der ersten Partie an, aufzugeben (regeln/aufgabeangebot.ts, 25.12.2026): Die Partie
  * wird im Speicher in eine gewonnene Stellung nach zwölf Zügen umgeschrieben. Annehmen gewinnt sie,
- * „zu Ende spielen“ lässt das Brett frei, und die Frage kommt nicht wieder.
+ * „zu Ende spielen“ lässt das Brett frei, und die Frage kommt nicht wieder. Auf dem Weg dorthin: Die neue
+ * Karte steht vor der Kartenwahl.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { GRUNDSTAND, EINLEITUNG_GESEHEN, starteMitStand } from "./abenteuer-affe";
@@ -72,7 +73,14 @@ async function bisZumAngebot(page: Page): Promise<void> {
   const wahlen = page.locator(".abenteuer-dialog-wahlen button");
   // Der kürzeste Weg ans Brett: keine Regeln, keine Probe.
   const kurz = wahlen.filter({ hasText: /Lieber gleich spielen|Das reicht|„Nein\.“|wegziehen/ });
+  const neueKarte = page.getByTestId("abenteuer-neuekarte-weiter");
+  let vorgestellt = false;
   for (let i = 0; i < 300 && !(await los.isVisible()); i++) {
+    if (await neueKarte.isVisible()) {
+      vorgestellt = true;
+      await neueKarte.click();
+      continue;
+    }
     const ziel = (await kurz.first().isVisible())
       ? kurz.first()
       : (await wahlen.first().isVisible())
@@ -80,6 +88,8 @@ async function bisZumAngebot(page: Page): Promise<void> {
         : page.locator(".abenteuer-dialog-weiter");
     await ziel.click({ timeout: 1000 }).catch(() => undefined);
   }
+  // Der Fingerzeig stellt sich vor, bevor man ihn wählen kann (useKartenvorstellung.tsx).
+  expect(vorgestellt).toBe(true);
   await los.click();
   await expect(page.getByTestId("partiestatus")).toHaveText(AM_ZUG, { timeout: ENGINE_FRIST });
   // Erst die App verlassen (sie schriebe ihren Stand sonst zurück), dann umschreiben.

@@ -122,7 +122,8 @@ export function Oberwelt() {
     offenerLaden !== null ||
     abspann; // auch der Abspann: eine Meldung lag sonst unter ihm (Akt 4, 20.11.2026)
   // Neue Karte einblenden, sobald die Welt frei ist (useKartenvorstellung.tsx, 7.12.2026).
-  const vorstellung = useKartenvorstellung(k, welt !== null && !andereFenster && meldung === null);
+  const frei = welt !== null && !andereFenster && meldung === null;
+  const vorstellung = useKartenvorstellung(k, frei, deckwahl !== null);
   const fensterOffen = andereFenster || vorstellung.offen;
   useEffect(() => {
     szeneAus(spiel)?.laufenErlaubt(!fensterOffen);
@@ -227,7 +228,7 @@ export function Oberwelt() {
           andereHoeren={() => andereHoerenIn(k)}
         />
       )}
-      {deckwahl && welt && (
+      {deckwahl && welt && !vorstellung.offen && (
         <Deckwahl
           besitz={stand.karten}
           sorten={welt.daten.karten}

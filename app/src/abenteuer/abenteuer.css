@@ -464,6 +464,13 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   }
 }
 
+/* Zusatz im Knopf („Gold bleibt möglich“ unter „Mit Sanduhr ab hier“, 25.12.2026). */
+.abenteuer-knopfzusatz {
+  display: block;
+  font-size: var(--groesse-fein);
+  font-weight: 400;
+}
+
 /* Vorführung: Lage in oberwelt/vorfuehrung.css (Befund des Autors 13.12.2026). */
 
 /* Die Kartenleiste in der Partie (Erweiterungspunkt, Entscheidung A4). */

@@ -368,7 +368,7 @@ export function Oberwelt() {
             stand.ergebniskarte?.art === "partie" ? stand.ergebniskarte.hinweise : undefined
           }
           teilbild={teilbildplan(ergebnis, welt.daten, stand.held.name)}
-          beiWiedereinstieg={(p) => partie.starteWiedereinstieg(ergebnis, p)}
+          {...partie.wiedereinstieg(ergebnis)}
           beiWeiter={() => {
             partie.schliesseErgebnis();
             const b = welt.daten.begegnungen.find((x) => x.kennung === begegnungVon(ergebnis));

@@ -212,7 +212,8 @@ h3 {
 .startseite-kopf h1 {
   font-family: var(--schrift-titel);
   font-weight: 600;
-  font-size: var(--groesse-seite);
+  /* Auf schmalen Handys mit großer Schrift nur so groß, dass „Nachschlagen“ in die Zeile passt. */
+  font-size: min(var(--groesse-seite), 10.8vw);
   line-height: 1.1;
 }
 

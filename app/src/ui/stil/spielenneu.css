@@ -110,10 +110,12 @@
 
 .vorschlag-zeiten {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--raster);
 }
 
 .vorschlag-zeiten .zeitknopf {
+  min-width: max-content;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -194,8 +196,12 @@
 }
 
 .spielkachel-titel {
+  max-width: 100%;
   font-weight: 600;
   font-size: var(--groesse-grund);
+  /* „Schachvarianten“ bei 320 px und Schrift 150 %: umbrechen statt die Seite zu verbreitern. */
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .spielkachel-text {

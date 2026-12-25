@@ -93,6 +93,10 @@
 
 .einstellungszeile-oben {
   display: flex;
+  /* Schmal oder mit großer Schrift rücken Wert und Knöpfe rechts unter den Namen, statt auf ihm zu
+     liegen (320 px, „Schriftgröße“; 25.12.2026). */
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 12px;
   min-height: var(--tippflaeche);
@@ -104,8 +108,8 @@
 }
 
 .einstellungszeile-name {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 0;
+  min-width: min-content;
   font-size: var(--groesse-grund);
   text-align: left;
 }
@@ -157,7 +161,8 @@
 
 /* Liste der Unterseiten: jede Zeile ein Knopf mit Wert und Pfeil. */
 .seitenzeile {
-  flex-direction: row;
+  flex-flow: row wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 12px;
   width: 100%;

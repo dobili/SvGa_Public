@@ -84,5 +84,6 @@
 
 /* Vier Stärken in einer Reihe: „Very strong“ stieß auf Englisch an den Knopfrand. */
 .zeitknopf.variantenknopf {
+  min-width: max-content;
   padding-inline: 4px;
 }

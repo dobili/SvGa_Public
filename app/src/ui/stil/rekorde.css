@@ -35,6 +35,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .rekord-erreicht .rekordname {

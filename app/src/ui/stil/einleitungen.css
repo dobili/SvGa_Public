@@ -1,18 +1,20 @@
 /*
  * Kleine Einleitungen hinter ⓘ (Weniger Text P15, 31.10.2026): Kopf des Maia-Reiters mit Zeichen,
  * Titel, kompaktem Ladeknopf „⬇ 96 MB“ und ⓘ. Nur Tokens aus basis.css; bei 360 px bricht der
- * Titel in zwei Zeilen um, der Knopf bleibt daneben.
+ * Titel in zwei Zeilen um, der Knopf bleibt daneben; ist es noch schmaler, rückt der Knopf darunter
+ * (bei 320 px lag er auf dem Titel).
  */
 
 .maia-kopf {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--raster);
 }
 
 .maia-kopf .einstellung-name {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 0;
+  min-width: min-content;
   margin: 0;
 }
 

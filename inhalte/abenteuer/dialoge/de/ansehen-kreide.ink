@@ -19,7 +19,7 @@ VAR ambroseSprichtWieder = false
 VAR versoehnungGesehen = false
 
 === function ambroseDa() ===
-~ return not abschiedGesehen and not (tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen)
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
 
 === altstadt ===
 Kästchen in Rosa und Blau, eine gelbe Sonne und mittendrin ein blauer Springer. So malt ein Kind mit Straßenkreide. #sprecher:erzaehler

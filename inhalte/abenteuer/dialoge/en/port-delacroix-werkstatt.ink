@@ -146,7 +146,7 @@ You can't help laughing. {versoehnungGesehen:Ambrose too.|It's the first time si
     - odileHandGegeben:
         “Dad's over there,” she says without looking up. #sprecher:erzaehler
     - stunde >= 7 and stunde < 9:
-        “Dad's still having coffee at the café on the pier,” she says without looking up. “He'll be back at nine.” #sprecher:erzaehler
+        “Dad's still out getting coffee,” she says without looking up. “He'll be back at nine.” #sprecher:erzaehler
     - stunde >= 12 and stunde < 13:
         “Dad's getting a beignet,” she says without looking up. “He'll be back at one.” #sprecher:erzaehler
     }

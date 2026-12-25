@@ -7,8 +7,8 @@
  * unter ihnen. Die Kamera darf deshalb so weit über die Karte hinaus, dass der Kartenrand neben den
  * Bedienelementen liegt, und kleine Räume stehen mittig in der freien Fläche.
  * - Hochformat (Spieltest „einstieg“, 15.11.2026, R7): unten Joystick, Aktionsknopf und Leiste.
- * - Querformat (Spieltest Variante B, 16.11.2026, F3): links der Joystick, rechts die
- *   Knopfspalte mit Aktionsknopf, Menü und Leiste; sie reichen von unten fast bis oben.
+ * - Querformat (Spieltest Variante B, 16.11.2026, F3): links der Joystick, rechts der
+ *   Aktionsknopf, oder umgekehrt (Wahl seit 25.12.2026).
  * - Oben in beiden Lagen die Münzen (F3: im Hochformat deckten sie den Helden zu 30 %), mindestens
  *   aber eine halbe Figurenhöhe: Der Kopf ragt über die Fußkachel, in der obersten Kartenreihe
  *   wurde er sonst am Bildrand abgeschnitten (F4, Zedernpfad-Ausgang im Park).
@@ -23,10 +23,10 @@
  * 152 (bis 26.11.2026 Steuerkreuz 160), Fuge 8, Leiste 48, dazu etwas Luft).
  */
 const VERDECKT_HOCHFORMAT_PX = 240;
-/** Querformat links: Rand 16 und Joystick 152 (bedienung.css), dazu 16 Luft. */
-const VERDECKT_QUER_LINKS_PX = 184;
-/** Querformat rechts: Rand 16 und Aktionsknopf 72 (die Knopfspalte ist schmaler), dazu 8 Luft. */
-const VERDECKT_QUER_RECHTS_PX = 96;
+/** Querformat, Seite des Joysticks: Rand 16 und Joystick 152 (bedienung.css), dazu 16 Luft. */
+const VERDECKT_QUER_JOYSTICK_PX = 184;
+/** Querformat, andere Seite: Rand 16 und Aktionsknopf 72 (die Knopfspalte ist schmaler), dazu 8 Luft. */
+const VERDECKT_QUER_AKTION_PX = 96;
 /** Oben: Münzen (abenteuer.css: Abstand 8, Knopfhöhe 40) und 8 Luft. */
 const VERDECKT_OBEN_PX = 56;
 /** Mindestens so viel Luft oben in Kartenpixeln: Der Kopf ragt etwa 4 Pixel über die Fußkachel. */
@@ -84,14 +84,15 @@ export function bedienungQuer(ansichtBreite: number, ansichtHoehe: number, zoom:
 
 /**
  * Die verdeckten Ränder einer Ansicht in Kartenpixeln (siehe Dateikopf).
- * Eingaben: Ansicht in Kartenpixeln und Vergrößerung.
+ * Eingaben: Ansicht in Kartenpixeln, Vergrößerung, ob der Joystick quer rechts steht.
  * Beispiel: hoch 140 × 267 bei ZOOM 3 → oben 19, unten 80, links und rechts 0; quer 267 × 140 →
- * oben 19, links 61, rechts 32, unten 0. Sonderfall: jede Seite höchstens ein Viertel der Breite.
+ * oben 19, links 61, rechts 32, unten 0 (Joystick rechts: umgekehrt). Sonderfall: jede Seite höchstens ein Viertel der Breite.
  */
 export function verdeckteRaender(
   ansichtBreite: number,
   ansichtHoehe: number,
   zoom: number,
+  joystickRechts = false,
 ): Raender {
   const oben = Math.max(KOPF_LUFT, Math.round(VERDECKT_OBEN_PX / zoom));
   if (!bedienungQuer(ansichtBreite, ansichtHoehe, zoom)) {
@@ -101,8 +102,8 @@ export function verdeckteRaender(
   return {
     oben,
     unten: 0,
-    links: seite(VERDECKT_QUER_LINKS_PX),
-    rechts: seite(VERDECKT_QUER_RECHTS_PX),
+    links: seite(joystickRechts ? VERDECKT_QUER_AKTION_PX : VERDECKT_QUER_JOYSTICK_PX),
+    rechts: seite(joystickRechts ? VERDECKT_QUER_JOYSTICK_PX : VERDECKT_QUER_AKTION_PX),
   };
 }
 

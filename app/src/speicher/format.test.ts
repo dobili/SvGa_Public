@@ -40,6 +40,7 @@ describe("Format 0: Merker der Versionen 0.2.x", () => {
       maia: "an",
       abenteuerton: STANDARD_ABENTEUERTON,
       abenteuersteuerkreuz: "rechts",
+      abenteuersteuerkreuzquer: "links",
       sicherungserinnerung: "vierWochen",
     });
     expect(ergebnis.daten.lernstand).toEqual({ 1: [0, 3], 8: [] });
@@ -116,6 +117,7 @@ describe("Format 1", () => {
           maia: "an",
           abenteuerton: STANDARD_ABENTEUERTON,
           abenteuersteuerkreuz: "rechts",
+          abenteuersteuerkreuzquer: "links",
           sicherungserinnerung: "vierWochen",
         },
         // Beantwortete Warum-Fragen fehlen in Format 1 und lesen sich leer.
@@ -418,6 +420,15 @@ describe("Format 8 (Varianten)", () => {
     expect(einstellungenAus({}).abenteuersteuerkreuz).toBe("rechts");
     expect(einstellungenAus({ abenteuersteuerkreuz: "links" }).abenteuersteuerkreuz).toBe("links");
     expect(einstellungenAus({ abenteuersteuerkreuz: "oben" }).abenteuersteuerkreuz).toBe("rechts");
+  });
+
+  it("liest die Seite im Querformat für sich; alte Stände behalten quer den Joystick links", () => {
+    const quer = (roh: object) => einstellungenAus(roh).abenteuersteuerkreuzquer;
+    expect(quer({ abenteuersteuerkreuz: "rechts" })).toBe("links");
+    expect(quer({ abenteuersteuerkreuz: "links", abenteuersteuerkreuzquer: "rechts" })).toBe(
+      "rechts",
+    );
+    expect(quer({ abenteuersteuerkreuzquer: "oben" })).toBe("links");
   });
 
   it("liest den Abstand der Sicherungserinnerung; fehlend oder unbekannt heißt vier Wochen", () => {

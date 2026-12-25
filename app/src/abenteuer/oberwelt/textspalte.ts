@@ -14,6 +14,7 @@
  * Beispiel: iPhone 15 quer 734 breit, Spalte 294 + Rand → rechts 102 Kartenpixel verdeckt (ZOOM 3).
  */
 import { useEffect } from "react";
+import { useJoystickseite } from "./joystickseite";
 
 /** Wie querformat.css: quer und höchstens 600 CSS-Pixel hoch. */
 const QUER = "(orientation: landscape) and (max-height: 600px)";
@@ -44,9 +45,11 @@ export function misseTextspalte(): number {
 
 /**
  * Hält die Kamera passend zur Spalte: bei jedem Öffnen und Schließen eines Dialogs und beim
- * Drehen des Geräts neu messen; hat sich die Breite geändert, die Kamera neu einrichten.
+ * Drehen des Geräts neu messen; hat sich die Breite geändert, die Kamera neu einrichten. Ebenso bei
+ * einer neuen Wahl der Joystickseite (joystickseite.ts).
  */
 export function useTextspalte(dialogOffen: boolean, passeKameraAn: () => void): void {
+  useJoystickseite(passeKameraAn);
   useEffect(() => {
     const pruefe = () => {
       const neu = dialogOffen ? misseTextspalte() : 0;

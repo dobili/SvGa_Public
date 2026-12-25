@@ -59,6 +59,16 @@ describe("verdeckte Ränder (Spieltest Variante B, F3 und F4)", () => {
     expect(verdeckteRaender(267, 140, 3)).toEqual({ oben: 19, unten: 0, links: 61, rechts: 32 });
   });
 
+  it("Querformat mit Joystick rechts: die Ränder tauschen die Seiten, hoch ändert sich nichts", () => {
+    expect(verdeckteRaender(267, 140, 3, true)).toEqual({
+      oben: 19,
+      unten: 0,
+      links: 32,
+      rechts: 61,
+    });
+    expect(verdeckteRaender(140, 267, 3, true)).toEqual(verdeckteRaender(140, 267, 3));
+  });
+
   it("quer wie bedienung.css nur bis 600 Pixel Höhe", () => {
     expect(bedienungQuer(267, 140, 3)).toBe(true);
     expect(bedienungQuer(427, 267, 3)).toBe(false);

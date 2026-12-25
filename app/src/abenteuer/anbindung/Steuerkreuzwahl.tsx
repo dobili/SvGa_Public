@@ -4,9 +4,11 @@
  * (docs/spiel/30_Bedienung_und_Brettstile.md, Abschnitt 2).
  *
  * Rolle im Gesamtbild: Teil von anbindung/AbenteuerAnsicht.tsx (Spielmenü), neben den Tonreglern.
- * Der Wert steht wie der Ton in den Einstellungen der App (Feld abenteuersteuerkreuz) und geht mit
- * der Datensicherung mit; AbenteuerAnsicht schreibt ihn als data-steuerkreuz an die Ansicht, die
- * Lage der Knöpfe regelt bedienung.css. Im Querformat gilt die feste Lage aus Abschnitt 3.
+ * Seit 25.12.2026 auch fürs Querformat, mit eigener Wahl (Vorgabe links wie bisher).
+ * Die Werte stehen wie der Ton in den Einstellungen der App (abenteuersteuerkreuz,
+ * abenteuersteuerkreuzquer) und gehen mit der Datensicherung mit; AbenteuerAnsicht schreibt sie als
+ * data-steuerkreuz und data-steuerkreuz-quer an die Ansicht, die Lage der Knöpfe regelt
+ * bedienung.css, die Ränder der Kamera oberwelt/joystickseite.ts.
  * Abhängigkeiten: app/einstellungen.ts, i18n.
  */
 import {
@@ -18,25 +20,31 @@ import { t } from "../../i18n/sprache";
 
 const SEITEN: readonly Steuerkreuzseite[] = ["rechts", "links"];
 
-/** Zwei Wahlknöpfe „Steuerkreuz rechts“ und „Steuerkreuz links“. */
+/** Die Einstellung je Lage des Handys und ihre Kennung in den Testnamen. */
+const LAGEN = [
+  { lage: "hoch", feld: "abenteuersteuerkreuz", kennung: "abenteuer-steuerkreuz" },
+  { lage: "quer", feld: "abenteuersteuerkreuzquer", kennung: "abenteuer-steuerkreuz-quer" },
+] as const;
+
+/** Je zwei Wahlknöpfe „Joystick rechts“ und „Joystick links“ für Hoch- und Querformat. */
 export function Steuerkreuzwahl() {
-  const { abenteuersteuerkreuz } = useEinstellungen();
-  return (
-    <fieldset className="abenteuer-ton" data-testid="abenteuer-steuerkreuzwahl">
-      <legend>{t("abenteuer.steuerkreuz.titel")}</legend>
+  const einstellungen = useEinstellungen();
+  return LAGEN.map(({ lage, feld, kennung }) => (
+    <fieldset key={lage} className="abenteuer-ton" data-testid={`${kennung}wahl`}>
+      <legend>{t(`abenteuer.steuerkreuz.titel.${lage}`)}</legend>
       {SEITEN.map((seite) => (
         <label key={seite} className="abenteuer-tonregler">
           <input
             type="radio"
-            name="abenteuer-steuerkreuz"
+            name={kennung}
             value={seite}
-            checked={abenteuersteuerkreuz === seite}
-            data-testid={`abenteuer-steuerkreuz-${seite}`}
-            onChange={() => aendereEinstellungen({ abenteuersteuerkreuz: seite })}
+            checked={einstellungen[feld] === seite}
+            data-testid={`${kennung}-${seite}`}
+            onChange={() => aendereEinstellungen({ [feld]: seite })}
           />
           {t(`abenteuer.steuerkreuz.${seite}`)}
         </label>
       ))}
     </fieldset>
-  );
+  ));
 }

@@ -49,6 +49,10 @@ Daumenzonen:
 
 ## 3. Querformat
 
+Seit 25.12.2026 hat das Querformat eine eigene Seitenwahl im Spielmenü (Vorgabe: Joystick links,
+Aktionsknopf rechts, wie unten beschrieben). Joystick rechts tauscht beide; Reihe oben links, Münzen und
+Textspalte bleiben.
+
 - **Oberwelt:** Die Welt füllt den Bildschirm. Der Joystick liegt links unten, halb
   durchsichtig, über der Welt. Die Reihe Symbolknöpfe mit dem Sonnenstand steht wie hochkant oben
   links (neben der Notch eingerückt). Rechts unten liegt der Aktionsknopf. Hinweise und Meldungen

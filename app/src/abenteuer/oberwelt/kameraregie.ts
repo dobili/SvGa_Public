@@ -5,10 +5,11 @@
  * 16.11.2026, F3/F4: quer Steuerkreuz und Knopfspalte, oben Münzen und abgeschnittener Kopf).
  *
  * Rolle im Gesamtbild: Gemeinsame Hilfe für oberwelt/szene.ts (Aufbau) und oberwelt/oberweltspiel.ts
- * (Drehen des Geräts). Abhängigkeiten: Phaser (Typen), kamera.ts.
+ * (Drehen des Geräts). Abhängigkeiten: Phaser (Typen), kamera.ts, joystickseite.ts.
  */
 import type Phaser from "phaser";
 import { kameragrenzen, verdeckteRaender, type Raender } from "./kamera";
+import { joystickQuerRechts } from "./joystickseite";
 import { textspalteVerdeckt } from "./textspalte";
 
 /**
@@ -27,7 +28,7 @@ export function richteKameraEin(
 ): Raender {
   kamera.setZoom(zoom);
   const { sichtBreite, sichtHoehe } = sichtflaeche(kamera);
-  const bedienung = verdeckteRaender(sichtBreite, sichtHoehe, zoom);
+  const bedienung = verdeckteRaender(sichtBreite, sichtHoehe, zoom, joystickQuerRechts());
   // Quer im Gespräch verdeckt die Textspalte rechts mehr als die Knopfspalte (textspalte.ts).
   const spalte = Math.round(textspalteVerdeckt() / zoom);
   const raender = { ...bedienung, rechts: Math.max(bedienung.rechts, spalte) };

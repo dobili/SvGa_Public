@@ -143,11 +143,22 @@ Mit Zustand „abgelenkt“ 1,4: Clubchef 1 bei E = 800 → h = 0,76 · 1,4 = 1,
 ### R9a Nachlass in Pflichtpartien (24.12.2026)
 
 - Gilt für jede Partie der Hauptquest, die eine Niederlage nicht weiterbringt (quests.json: Schritt mit `partie`, dessen `ausgang` „niederlage“ nicht nennt). Fernpartie und Finale zählen bei jedem Ausgang und bekommen keinen Nachlass; Miss Odile und die Wegsperren haben ihren eigenen Ausweg.
-- Ab der vierten Niederlage in Folge sinkt die Zielstärke Z je weiterer Niederlage um 100 (`NACHLASS_JE_NIEDERLAGE`), also ab der fünften Partie. Untergrenze: aktuelle Wertung A − 100 (`NACHLASS_GRENZE`). „Überheblich“ (R9) gilt daneben weiter.
+- Ab der vierten Niederlage in Folge sinkt die Zielstärke Z je weiterer Niederlage um 200 (`NACHLASS_JE_NIEDERLAGE`, bis 25.12.2026 um 100), also ab der fünften Partie. Untergrenze: aktuelle Wertung A − 100 (`NACHLASS_GRENZE`). „Überheblich“ (R9) gilt daneben weiter.
 - Die Serie kommt aus dem Partieprotokoll, je Begegnung, bis zum letzten Ausgang, der weiterbringt. Ein Remis, das nicht weiterbringt (Halbfinale), unterbricht sie nicht. Ein verlorener Wiedereinstieg zählt nicht extra. Das Speicherformat bleibt gleich.
 - Grund: „Überheblich“ endet nach der vierten Niederlage bei etwa 210 Elo; das Halbfinale liegt bei E + 650 und verlangt einen Sieg. Umsetzung: `regeln/pflichtnachlass.ts`, eingebunden in `oberwelt/auftraege.ts`.
 - Gemessen (24.12.2026, je 20 Partien, Leser mit 800 ohne Karten, Siege/Remis/Niederlagen). Halbfinale ohne Niederlage zuvor 4/1/15, nach vier Niederlagen ohne Nachlass 6/2/12, mit Nachlass 200 12/1/7, 400 7/2/11, 600 13/1/6. Ward nach vier Niederlagen ohne Nachlass 2/1/17, mit Nachlass 200 4/2/14, 400 9/1/10. Je Zelle schwankt eine Quote um etwa ±10 Prozentpunkte.
-- Beispiel: Kade, E = A = 800, Z = 1450: Partie 1 bis 4 gegen 1450, Partie 5 gegen 1350, Partie 8 gegen 1050, nie unter 700.
+- Schritt 200 statt 100 (25.12.2026, je 30 Partien mit überheblichem Gegner, Siege/Remis/Niederlagen bei Z 1450, 1250, 1050, 850, 700). Leser mit Stärke 500, von der App mit 800 geführt: Halbfinale 4/0/26, 9/3/18, 7/4/19, 17/1/12, 11/6/13; Ward 1/2/27, 2/3/25, 5/0/25, 7/1/22, 11/5/14. Leser mit echten 800: Halbfinale 10/2/18, 16/3/11, 15/4/11, 20/1/9, 24/2/4; Ward (Z je 10 niedriger außer 700) 3/1/26, 7/5/18, 16/2/12, 14/7/9, 19/4/7. Daraus gerechnet (Remis wie eine Niederlage, Zwischenwerte linear):
+
+  | Leser, Partie   | Mittel Versuche, Schritt 100 → 200 | geschafft bis Partie 8 |
+  | --------------- | ---------------------------------- | ---------------------- |
+  | 500, Halbfinale | 5,0 → 4,7                          | 84 → 92 %              |
+  | 500, Ward       | 8,4 → 7,2                          | 49 → 70 %              |
+  | 800, Halbfinale | 2,8 → 2,7                          | 99 → 100 %             |
+  | 800, Ward       | 5,4 → 4,9                          | 88 → 96 %              |
+
+  Die ersten vier Partien sind unverändert; die Untergrenze A − 100 auch (ein tieferer Boden brachte weniger als der größere Schritt).
+
+- Beispiel: Kade, E = A = 800, Z = 1450: Partie 1 bis 4 gegen 1450, Partie 5 gegen 1250, Partie 6 gegen 1050, Partie 7 gegen 850, ab Partie 8 gegen 700.
 
 ### R10 Post-Game
 

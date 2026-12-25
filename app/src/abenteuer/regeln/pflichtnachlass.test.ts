@@ -60,8 +60,8 @@ describe("niederlagenserie", () => {
 });
 
 describe("pflichtnachlass", () => {
-  it("beginnt mit der vierten Niederlage und wächst um 100", () => {
-    expect([0, 3, 4, 7].map((n) => pflichtnachlass(n, 1450, 800))).toEqual([0, 0, 100, 400]);
+  it("beginnt mit der vierten Niederlage und wächst um 200", () => {
+    expect([0, 3, 4, 6].map((n) => pflichtnachlass(n, 1450, 800))).toEqual([0, 0, 200, 600]);
   });
 
   it("macht den Gegner nie schwächer als die Wertung des Lesers minus 100", () => {
@@ -90,7 +90,7 @@ describe("Zielstärke im Partieauftrag", () => {
     expect([0, 1, 2, 3].map((n) => ziel(HALBFINALE, niederlagen(n)))).toEqual([
       1450, 1450, 1450, 1450,
     ]);
-    expect(ziel(HALBFINALE, niederlagen(4))).toBe(1350);
+    expect(ziel(HALBFINALE, niederlagen(4))).toBe(1250);
     expect(ziel(HALBFINALE, niederlagen(20))).toBe(700);
   });
 

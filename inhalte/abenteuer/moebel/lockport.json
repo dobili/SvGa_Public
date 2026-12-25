@@ -38,7 +38,9 @@
       "sortierlinie": 30
     },
     "lpLinde": {
-      "quelle": "spiel/eigene/natur_linde.png",
+      "quelle": "spiel/eigene/linde_lockport.png",
+      "quelle_fein": "spiel/eigene/f15/linde_lockport.png",
+      "fein": 1.5,
       "breite": 64,
       "hoehe": 80,
       "kollision": true,
@@ -61,14 +63,14 @@
         "................",
         "................",
         "................",
-        "................",
-        "................",
-        "................",
-        ".......##.......",
-        "......####......"
+        "......#####.....",
+        ".....#######....",
+        "....#########...",
+        "....#########...",
+        ".....#######...."
       ],
       "flora": "laubbaum",
-      "hinweis": "große alte Dorflinde mit breiter, gewölbter Krone und kurzem dickem Stamm, ohne Graskreis (Dorfplatz Lockport, Beschreibung „Brunnen, Linde und Bank“; Großkachel-Durchsicht p11; von Hand gezeichnet, werkzeuge/durchsicht_hand_0612.py, 6.12.2026; Gemini war an der Ausgabengrenze)",
+      "hinweis": "große alte Dorflinde mit plastischer Krone, Wurzeln und Baumscheibe mit Steinring (Dorfplatz Lockport, Beschreibung „Brunnen, Linde und Bank“; Befund des Autors 25.12.2026, Foto 06: Die alte Linde wirkte wie ein Abziehbild; Gemini, werkzeuge/linde_tor_2512.py). Der Steinring sperrt ganz.",
       "sortierlinie": 74
     },
     "ld5Barhocker": {

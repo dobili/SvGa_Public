@@ -152,8 +152,8 @@ AUSNAHMEN_FEINER = {2.0: 109, 2.5: 183}
 # Ein Eintrag mit 1,5 hat seit dem 14.12.2026 eine Neuzeichnung mit 2,5; dazu kam am 23.12.2026 das
 # Wärterhaus im Epilog (wr12WaerterhausOffen, gleiche Dichte wie das vernagelte). Am 25.12.2026
 # kamen die größere Fabrikruine und der neue Kutter am Kanalweg dazu (Befunde des Autors: Maßstab zu klein,
-# zu grob verpixelt).
-ANDERTHALB = 244
+# zu grob verpixelt), dazu die neue Dorflinde von Lockport (Befund: wirkt wie ein Abziehbild).
+ANDERTHALB = 245
 
 
 def test_ausnahmen_feiner_nur_nach_mappe3():

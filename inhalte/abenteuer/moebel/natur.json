@@ -678,8 +678,8 @@
       "hinweis": "kahler Baum (Ahorn) im Winter, Ersatz für mfAhorn (Camping Tree_20) auf Karten im Schnee (Hauptchat 23.12.2026; Gemini, werkzeuge/winterbaeume_2312.py). Maske, Stammfuß und Zeichentiefe vom Vorbild; „kahl“: nur der Rasenfleck am Stamm färbt sich mit."
     },
     "ntKahlLinde": {
-      "quelle": "spiel/eigene/natur_kahl_linde.png",
-      "quelle_fein": "spiel/eigene/f15/natur_kahl_linde.png",
+      "quelle": "spiel/eigene/linde_lockport_kahl.png",
+      "quelle_fein": "spiel/eigene/f15/linde_lockport_kahl.png",
       "fein": 1.5,
       "breite": 64,
       "hoehe": 80,
@@ -704,14 +704,14 @@
         "................",
         "................",
         "................",
-        "................",
-        "................",
-        "................",
-        ".......##.......",
-        "......####......"
+        "......#####.....",
+        ".....#######....",
+        "....#########...",
+        "....#########...",
+        ".....#######...."
       ],
       "sortierlinie": 74,
-      "hinweis": "kahler Baum (Linde) im Winter, Ersatz für lpLinde (natur_linde.png) auf Karten im Schnee (Hauptchat 23.12.2026; Gemini, werkzeuge/winterbaeume_2312.py). Maske, Stammfuß und Zeichentiefe vom Vorbild; „kahl“: nur der Rasenfleck am Stamm färbt sich mit."
+      "hinweis": "dieselbe Dorflinde kahl, Schnee auf der Baumscheibe, Ersatz für lpLinde auf Karten im Schnee (Befund des Autors 25.12.2026, Foto 06: Die alte Linde wirkte wie ein Abziehbild; Gemini, werkzeuge/linde_tor_2512.py). Maske und Zeichentiefe wie lpLinde; „kahl“: nur der Rasenfleck am Stamm färbt sich mit."
     },
     "ntKahlEiche": {
       "quelle": "spiel/eigene/natur_kahl_eiche.png",

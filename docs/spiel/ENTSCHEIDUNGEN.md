@@ -3069,6 +3069,7 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
   nach 10 gilt jeder Zug. Der allgemeine Hinweis verspricht kein „verbotenes“ Feld mehr.
 - **Wo:** Nur das Halbfinale rät so. Ambroses Erinnerungen zeigen nach einem Fehlversuch den Partiezug
   und gehen weiter.
+
 ## Befunde aus Akt 2: Sitzende, Kinder, Kanal (25.12.2026)
 
 - **Sitzende:** Die App zeichnete Bodenbilder im Ganzen auf drei Viertel, der Kopf schrumpfte mit. Jetzt
@@ -3081,3 +3082,11 @@ dieselbe Art Fehler auf keiner Karte wiederkommt (Testpunkte N3440 bis N3443).
 - **Marktstände Ironwood:** Kisten stehen auf der Theke unter der Markise. **Bude im Steinbruch:**
   Pinnwand und Garderobe nebeneinander. **Henrik Dahl** trägt seine eigene Figur, `portraetfigur.py`
   meldet vergessene Ersatzbilder.
+
+## Dorflinde Lockport und offenes Schleusentor (25.12.2026)
+
+- **Linde:** „Das Asset von einem Baum ist einfach so ein Abziehbild, das hat keine Tiefe.“ Die Zeichentiefe stimmte
+  (Held vor und hinter dem Baum geprüft), flach war das Bild. `lpLinde` und die kahle `ntKahlLinde` sind neu
+  gezeichnet: plastische Krone, Wurzeln, Baumscheibe mit Steinring, der ganz sperrt. Den Baum gibt es nur in Lockport.
+- **Schleusentor:** Beide Flügel von `wrSchleusentorOffen` endeten oben waagrecht abgeschnitten; Holm und Kopf des
+  Endpfostens sind ergänzt. Das geschlossene Tor war vollständig.

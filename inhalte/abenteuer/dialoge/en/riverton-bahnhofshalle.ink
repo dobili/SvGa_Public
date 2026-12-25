@@ -338,7 +338,7 @@ They wouldn't have to hope. #sprecher:ambrose #stimmung:nachdenklich
 {held}. What if they could play the game I never played? #sprecher:ambrose #stimmung:fern
 * [“I don't know.”]
 * [Stay silent]
-- Juno gets up and comes over. She looks at you, tired, then more closely. #sprecher:erzaehler #gehe:juno>13,4
+- Juno gets up and comes over. She looks at you, tired, then more closely. #sprecher:erzaehler #gehe:juno>13,3
 You're so quiet. Something wrong? #sprecher:juno #stimmung:nachdenklich
 * [“No.”]
 - She doesn't believe you. She doesn't write anything down. #sprecher:erzaehler

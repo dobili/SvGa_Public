@@ -178,6 +178,13 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       vom Finale.
 - [ ] N3570. **App öffnen und neu laden (0.4.26, nur Beta):** Die App sollte auch bei schlechtem Netz nie mehr leer
       bleiben. Klappt das Laden nicht, erscheint ein Hinweis mit dem Knopf „Neu laden“.
+- [ ] N3581. **Funde der Prüfrunde, zweiter Teil (0.4.28, nur Beta):** Bei der Clubaufnahme in Maple Falls sind Sam
+      und Juno auch abends im Clubraum. Im Waschsalon von Cedar Creek, im Bahnhof Riverton (Slick) und an elf weiteren
+      Plätzen sitzen nicht mehr zwei Leute auf demselben Platz. Juno sitzt am Bahnhof Riverton müde auf der Bank,
+      statt zu „schlafen“. Der Lastkahn in Lockport „liegt vertäut am Kai“. Die Zeilen zum Kaffeehaus kommen erst
+      drinnen.
+- [ ] N3582. **Ambrose schweigt (0.4.28, nur Beta):** Zwischen dem Tiefpunkt und der Versöhnung sagt Ambrose auch in
+      den Orten aus Akt 1 bis 3 nichts mehr. Davor und danach spricht er wie bisher.
 - [ ] N3575. **Deine Befunde vom 25.12. (0.4.27, nur Beta):** (1) Sitzende haben einen Kopf so groß wie im Stehen
       (Ruben am Kai in Lockport, Lilly am Straßenrand); am Boden Sitzende sind dadurch etwa 90 % so hoch wie im
       Stand. Wirkt das wie Sitzen oder wie Knien? (2) Kinder sind 24 statt 22 Pixel hoch, bis acht Jahre 23.

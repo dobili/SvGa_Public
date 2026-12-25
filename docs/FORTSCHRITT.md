@@ -1,3 +1,9 @@
+Stand: 25.12.2026 morgens (Haupt-Chat): **0.4.28 für beta** (main bleibt 0.4.8). Darin: Fundlisten 3 und 4 und
+„Ambrose schweigt“ (S2, schluss/funde4-0428 enthält funde3, ambrose-stille und S4s Sitzplatzprüfer), Slick doppelt (S4).
+Urteile alle „besser“ (Verifizierer 2). Gewollte Kartenänderungen: privat arbeit/version-0428/gewollt.json.
+Folgt in 0.4.29: s4/main-klein (Stand 6c48b2805, Urteil besser), Aktseite (s4/aktseite-0429), Englisch und Heldin
+(schluss/englisch-0428). Offen beim Autor wie unten.
+
 Stand: 25.12.2026 früh (Haupt-Chat): **0.4.27 für beta** (main bleibt 0.4.8). Darin: Befunde des Autors vom 25.12.
 (Sitzende, Kinder, Fabrikruine, Kutter, Henrik Dahl, Bäckerei, Gleisbrücke, Marktstand, Umkleide; S3), Kartenblick 1
 und 2, Schultür, Felsrand Ghost Town, Meister, Zugerraten, Aufholen mit Nachlass 200 (S3); ein-ort, zwei Fundlisten,

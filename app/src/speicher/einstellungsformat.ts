@@ -83,6 +83,11 @@ export interface Einstellungen {
   /** Seite des Steuerkreuzes im Schach-Abenteuer (seit 14.11.2026, docs/spiel/30). */
   readonly abenteuersteuerkreuz: Steuerkreuzseite;
   /**
+   * Dieselbe Wahl fürs Querformat (Befund des Autors, 25.12.2026). Eigener Eintrag, Vorgabe links wie
+   * bisher: Sonst spränge der Joystick quer bei allen, die hochkant rechts spielen.
+   */
+  readonly abenteuersteuerkreuzquer: Steuerkreuzseite;
+  /**
    * Abstand der Erinnerung an die Datensicherung (seit 6.12.2026, speicher/sicherung.ts). Ältere
    * Stände ohne diesen Eintrag lesen sich als „vierWochen“ (Konzept 9.4).
    */
@@ -155,6 +160,7 @@ export const STANDARD_EINSTELLUNGEN: Einstellungen = {
   maia: "an",
   abenteuerton: STANDARD_ABENTEUERTON,
   abenteuersteuerkreuz: "rechts",
+  abenteuersteuerkreuzquer: "links",
   sicherungserinnerung: "vierWochen",
 };
 
@@ -180,6 +186,7 @@ export function einstellungenAus(roh: unknown): Einstellungen {
     maia: roh.maia === "aus" ? "aus" : "an",
     abenteuerton: abenteuertonAus(roh.abenteuerton),
     abenteuersteuerkreuz: roh.abenteuersteuerkreuz === "links" ? "links" : "rechts",
+    abenteuersteuerkreuzquer: roh.abenteuersteuerkreuzquer === "rechts" ? "rechts" : "links",
     sicherungserinnerung:
       SICHERUNGSERINNERUNGEN.find((wert) => wert === roh.sicherungserinnerung) ??
       STANDARD_EINSTELLUNGEN.sicherungserinnerung,

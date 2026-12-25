@@ -196,7 +196,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
   const [erfolge, setzeErfolge] = useState(false);
   const pixelrahmen = usePixelrahmen();
   // Steuerkreuz rechts oder links (docs/spiel/30): bedienung.css legt danach die Knöpfe.
-  const { abenteuersteuerkreuz } = useEinstellungen();
+  const { abenteuersteuerkreuz, abenteuersteuerkreuzquer } = useEinstellungen();
   // Wahl für ein neues Spiel; ein leerer Name heißt „Du“.
   const [neuerName, setzeNeuenNamen] = useState("");
   const [neueFigur, setzeNeueFigur] = useState<Heldfigur>(ERSATZFIGUR);
@@ -290,6 +290,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
       className={`bildschirm bildschirm-abenteuer ${pixelrahmen?.klasse ?? ""}`}
       style={pixelrahmen?.stil}
       data-steuerkreuz={abenteuersteuerkreuz}
+      data-steuerkreuz-quer={abenteuersteuerkreuzquer}
       data-testid="abenteuer"
     >
       {/* Im Hauptmenü stehen Einstellungen und der Weg zur App als eigene Knöpfe. */}

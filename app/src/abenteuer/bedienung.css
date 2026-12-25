@@ -10,8 +10,8 @@
  * unten unter dem Aktionsknopf, im Dialog oben rechts). Die Reihe steht in jedem Format und auch
  * im Dialog an derselben Stelle; unten bleiben nur Joystick und Aktionsknopf, „Weiter“ liegt auf
  * der Seite des Aktionsknopfs. Münzen oben rechts.
- * Querformat (niedrige Höhe): Joystick links unten, halb durchsichtig (das Querformat hat keine
- * Seitenwahl, der Joystick steht immer links); rechts unten der Aktionsknopf. Der Dialog steht
+ * Querformat (niedrige Höhe): Joystick unten auf der gewählten Seite (data-steuerkreuz-quer, eigene
+ * Wahl seit 25.12.2026, Vorgabe links), halb durchsichtig; gegenüber der Aktionsknopf. Der Dialog steht
  * als Spalte rechts (querformat.css).
  * Gehört zu anbindung/AbenteuerAnsicht.tsx, oberwelt/Joystick.tsx, oberwelt/Kopfleiste.tsx
  * und dialog/Dialog.tsx; Farben und Pixelrahmen in spielfarben.css.
@@ -239,7 +239,7 @@
   .bildschirm-abenteuer {
     --daumen-links: calc(env(safe-area-inset-left) + var(--daumen-rand));
     --daumen-rechts: calc(env(safe-area-inset-right) + var(--daumen-rand));
-    /* Unten zwischen Kreuz (links) und Aktionsknopf (rechts) frei: Breite für Hinweise dort. */
+    /* Unten zwischen Kreuz und Aktionsknopf frei (auf beiden Seiten gleich viel): Breite für Hinweise dort. */
     --zwischen-den-daumen: calc(
       100% - (var(--daumen-rand) + var(--kreuz-hoehe) + var(--raster)) * 2
     );
@@ -255,6 +255,16 @@
     left: auto;
     right: var(--daumen-rechts);
     bottom: var(--daumen-unten);
+  }
+
+  .bildschirm-abenteuer[data-steuerkreuz-quer="rechts"] .abenteuer-steuerkreuz {
+    left: auto;
+    right: var(--daumen-rechts);
+  }
+
+  .bildschirm-abenteuer[data-steuerkreuz-quer="rechts"] .abenteuer-aktion {
+    left: var(--daumen-links);
+    right: auto;
   }
 
   /* Meldungen und Ergebniskarten quer nicht über die ganze Breite, sondern in der Mitte. */

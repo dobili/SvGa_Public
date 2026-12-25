@@ -29,6 +29,8 @@ from pipeline.abenteuer.klippenrolle import WAND
 WACKELN = 2
 # So viele Pixel am linken und rechten Rand eines Stufenfelds tragen den Seitenrand der Kachel.
 SEITENRAND = 3
+# Ab dieser Verschiebung verlässt die Kantenlinie ihr Randfeld nach unten (sie liegt in Zeile 7 von 16).
+STREIFENRAND = 7
 
 
 def dachfelder(zeilen: list[str], gras: set[str], hoehe: int) -> set[tuple[int, int]]:
@@ -104,9 +106,19 @@ def glaette(grund: Image.Image, zeilen: list[str], gras: set[str], hoehe: int, s
             nachbarn = [lauf[j][1] for j in (i // K - 1, i // K + 1) if 0 <= j < len(lauf)]
             a = x * K + i % K
             sa = _quelle_a(a, any(n != y for n in nachbarn))
-            oben, unten = (y - 1) * K, (y + 1) * K
+            # An einer Stufe von zwei Reihen liegt die schräge Linie außerhalb des Streifens; darin blieben
+            # ihr Spiegelbild und der Seitenrand des Felds darunter als lose Striche stehen (Canyonpfad,
+            # 25.12.2026). Dort reicht der Streifen in Richtung der Verschiebung ein Feld weiter, nach oben
+            # nur über demselben Boden (sonst wanderte am Diner die Straße mit).
+            weit = any(abs(n - y) > 1 for n in nachbarn) or abs(d) > STREIFENRAND
+            hoch = weit and d < 0 and y > 1 and zeilen[y - 2][x] == zeilen[y - 1][x]
+            tiefer = weit and d > 0 and y + 1 < len(zeilen) and zeilen[y + 1][x] == WAND
+            oben, unten = (y - 1 - hoch) * K, (y + 1 + tiefer) * K
+            # Wandert die Linie nach oben, rückt von unten Fels nach, nicht das Spiegelbild der Linie.
+            fels = weit and d < 0 and y + 1 < len(zeilen) and zeilen[y + 1][x] == WAND
+            quellende = unten + fels * K
             for b in range(oben, unten):
-                px[a, b] = quelle[sa, _gespiegelt(b - d, oben, unten)]
+                px[a, b] = quelle[sa, _gespiegelt(b - d, oben, quellende)]
 
 
 def _gespiegelt(b: int, oben: int, unten: int) -> int:

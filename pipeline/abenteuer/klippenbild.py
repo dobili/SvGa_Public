@@ -41,7 +41,7 @@ from pipeline.abenteuer import (
     klippenrolle,
 )
 from pipeline.abenteuer.bodenraster import randergaenzt, randnachbar
-from pipeline.abenteuer.felsbahn import WEICH_REIHEN
+from pipeline.abenteuer.felskante import randstueck, streifen, weiche_stufe
 from pipeline.abenteuer.kartenbau import GESPERRT, K, raster
 from pipeline.abenteuer.klippe import (
     HOEHE_STANDARD,
@@ -62,6 +62,7 @@ from pipeline.abenteuer.klippe import (
     vorhandene_fassung,
 )
 from pipeline.abenteuer.klippenarten import Kachelsatz, kachelsatz, zeichne_treppen
+from pipeline.abenteuer.seitenecken import schliesse
 from pipeline.abenteuer.seitenkante import bis_zum_plateau, rueckwandluecken, schraege_seitenkanten
 
 ROLLEN = {REIHE_KANTE: "kante", REIHE_WAND: "wand", REIHE_FUSS: "fuss"}
@@ -226,8 +227,11 @@ def _seitenwaende(grund: Image.Image, zeilen: list[str], szene: dict, satz: Kach
     for y, zeile in enumerate(zeilen):
         for x, z in enumerate(zeile):
             # Die Randspalten sind Kollision, keine Seitenkante im Bild.
-            seite = z == WAND and 0 < x < len(zeile) - 1 and not _weiche_stufe(zeilen, x, y)
+            seite = z == WAND and 0 < x < len(zeile) - 1 and not weiche_stufe(zeilen, x, y)
             hoch = (hochseite(zeilen, x, y) or schraeg.get((x, y))) if seite else None
+            if hoch and randstueck(zeilen, x, y, hoch):  # nur Boden, kein Pfosten am Kartenrand
+                _hochboden(grund, (x, y), -1 if hoch == "links" else 1, 0)
+                continue
             feld = klippenfeld(zeilen, x, y, gras, hoehe) if hoch else None
             feld = (feld[0], REIHE_OBEN) if feld and (x, y) in schraeg else feld
             if feld is None or feld[1] not in (REIHE_OBEN, REIHE_RAND):
@@ -245,24 +249,7 @@ def _seitenwaende(grund: Image.Image, zeilen: list[str], szene: dict, satz: Kach
             # Neben einer oberen Felswand läuft die Kante bis aufs Plateau (Foto 19, 13.12.2026).
             for weiter in bis_zum_plateau(zeilen, x, y, hoch) if (x, y - 1) not in schraeg else []:
                 _seitenstreifen(grund, fels, weiter, hoch == "links", 0, satz.umriss)
-
-
-def _weiche_stufe(zeilen: list[str], x: int, y: int) -> bool:
-    """Ob (x, y) eine weiche Stufe der Hinterkante eines Blocks ist, keine Seitenkante.
-
-    Weich: Boden darüber, daneben Wand, deren Hinterkante höchstens ``felsbahn.WEICH_REIHEN`` Reihen
-    höher liegt. ``felsdecke`` zeichnet dort eine schräge Kante; ein Felsstreifen stand sonst als
-    Strich an jeder Stufe (Diner-Riegel, Restbefund 2.12.2026). Höhere Sprünge bleiben Ecken.
-    """
-    if y == 0 or zeilen[y - 1][x] == WAND:
-        return False
-    for n in (x - 1, x + 1):
-        hoehe = 0
-        while y - hoehe >= 0 and zeilen[y - hoehe][n] == WAND:
-            hoehe += 1
-        if 0 < hoehe <= WEICH_REIHEN and y - hoehe >= 0:
-            return True
-    return False
+    schliesse(grund, zeilen, streifen(zeilen, szene), SEITENWAND, satz.umriss, hoehe)  # Ecken, 25.12.2026
 
 
 def _hochboden(grund: Image.Image, feld: tuple[int, int], richtung: int, oben: int) -> None:

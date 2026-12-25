@@ -11,7 +11,8 @@ Regel (wie der Zeichner, ohne Pillow): Ein Feld trägt einen Seitenstreifen, wen
 in der Randspalte liegt, keine weiche Stufe ist (Boden darüber und daneben eine Wand, deren
 Hinterkante höchstens ``WEICH_REIHEN`` Reihen höher liegt) und ``klippe.hochseite`` eine Seite nennt.
 - ``unterbrochen``: Zwei Streifen in derselben oder der Nachbarspalte, mit höchstens ``LUECKE``
-  Reihen Abstand übereinander. Ein durchgezogener Streifen wäre richtig (Foto 13).
+  Reihen Abstand übereinander, auch direkt aneinander (Canyonpfad (54, 21) über (53, 22), 25.12.2026:
+  ein Versatz um ein Feld ohne Eckstück). Ein durchgezogener Streifen wäre richtig (Foto 13).
 - ``leiste``: Eine einzelne Spalte „#“, mindestens zwei Reihen hoch, mit Boden links, rechts und
   darunter steht als dunkle Leiste mitten im Sand (das sichtbare Muster der Fotos 12 und 13).
 - ``stummel``: Ein Streifen von nur einer Reihe, der unten in die Ecke einer tieferen Kante läuft
@@ -78,16 +79,48 @@ class Befund:
 
 
 def weiche_stufe(zeilen: list[str], x: int, y: int) -> bool:
-    """Wie ``klippenbild._weiche_stufe``: Boden darüber, daneben eine niedrige Hinterkante."""
-    if y == 0 or zeilen[y - 1][x] == WAND:
+    """Ob die Hinterkante hier als schräge Linie läuft (``felsdecke``), also kein Streifen steht.
+
+    Entweder liegt Boden darüber und daneben eine höchstens ``WEICH_REIHEN`` höhere Hinterkante, oder das
+    Feld gehört zur höheren Seite einer solchen Stufe (Canyonpfad (139, 18) und (139, 19), 25.12.2026:
+    Neben der schrägen Linie stand noch ein Stück Streifen).
+    """
+    if y == 0:
         return False
+    if zeilen[y - 1][x] != WAND:
+        for n in (x - 1, x + 1):
+            hoehe = 0
+            while y - hoehe >= 0 and zeilen[y - hoehe][n] == WAND:
+                hoehe += 1
+            if 0 < hoehe <= WEICH_REIHEN and y - hoehe >= 0:
+                return True
+    return _hohe_seite_weicher_stufe(zeilen, x, y)
+
+
+def _hohe_seite_weicher_stufe(zeilen: list[str], x: int, y: int) -> bool:
+    """Ob (x, y) über einer höchstens ``WEICH_REIHEN`` tieferen Hinterkante im Nachbarfeld liegt."""
+    oben = y
+    while oben > 0 and zeilen[oben - 1][x] == WAND:
+        oben -= 1
     for n in (x - 1, x + 1):
-        hoehe = 0
-        while y - hoehe >= 0 and zeilen[y - hoehe][n] == WAND:
-            hoehe += 1
-        if 0 < hoehe <= WEICH_REIHEN and y - hoehe >= 0:
+        tiefer = next((t for t in range(y, len(zeilen)) if zeilen[t][n] == WAND), None)
+        if tiefer is None or tiefer == y or oben == 0 or tiefer - oben > WEICH_REIHEN:
+            continue
+        frei = all(zeilen[t][n] != WAND for t in range(oben, tiefer))
+        dach = rolle(zeilen, n, tiefer) is None and rolle(zeilen, x, oben) is None
+        if frei and dach and zeilen[tiefer][x] == WAND:
             return True
     return False
+
+
+def randstueck(zeilen: list[str], x: int, y: int, seite: str) -> bool:
+    """Ein einzelnes Feld Seitenkante in Reihe 0, unter dem sich die Hochfläche zur tiefen Seite verbreitert.
+
+    Es stünde als kurzer Pfosten am oberen Kartenrand im Gras und stieße an nichts an (Park Maple Falls,
+    (28, 0) und (35, 0), Durchsicht 25.12.2026); der Zeichner lässt es weg.
+    """
+    tief = x + 1 if seite == "links" else x - 1
+    return y == 0 and len(zeilen) > 1 and zeilen[1][x] == WAND and zeilen[1][tief] == WAND
 
 
 def streifen(zeilen: list[str], szene: dict | None = None) -> dict[Feld, str]:
@@ -105,6 +138,8 @@ def streifen(zeilen: list[str], szene: dict | None = None) -> dict[Feld, str]:
             if zeichen != WAND or not 0 < x < len(zeile) - 1 or weiche_stufe(zeilen, x, y):
                 continue
             seite = hochseite(zeilen, x, y) or schraeg.get((x, y))
+            if seite and randstueck(zeilen, x, y, seite):
+                continue
             feld = klippenfeld(zeilen, x, y, gras, hoehe) if seite else None
             feld = (feld[0], REIHE_OBEN) if feld and (x, y) in schraeg else feld
             if feld is not None and feld[1] in (REIHE_OBEN, REIHE_RAND):
@@ -148,7 +183,7 @@ def unterbrochen(felder: dict[Feld, str]) -> list[Feld]:
             # Stufen einer schrägen Seitenkante (je ein Feld) sind gewollt; unterbrochen ist eine
             # Wand erst, wenn beide Stücke mindestens MINDESTLAENGE Reihen hoch sind (Foto 13).
             lang = min(unten - oben, unten2 - oben2) + 1 >= MINDESTLAENGE
-            if lang and abs(x2 - x) <= 1 and 1 <= oben - unten2 - 1 <= LUECKE:
+            if lang and abs(x2 - x) <= 1 and 0 <= oben - unten2 - 1 <= LUECKE:
                 funde.append((x, oben))
                 break
     return funde

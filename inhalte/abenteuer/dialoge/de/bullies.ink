@@ -158,6 +158,16 @@ VAR amplatz = true
 Drei von ihnen, und alle spielen, als liefe ihnen die Zeit davon. #sprecher:erzaehler
 ->->
 
+// Die Gegenstimme (Regel im Dateikopf): Bis zum 25.12.2026 stand an 18 Stellen wortgleich derselbe
+// Gedanke. Jetzt wechselt er; nach einer verlorenen Partie sieht {held} auf das Brett statt zurück.
+=== gegenstimme ===
+{~Du denkst an die langen Partien im Club. Langweilig war keine davon.|Du denkst an Mrs. Okafor. Vierzig Züge, und keiner davon war eilig.|Erst zählen, dann schlagen, sagt Coach Delgado. Von schnell hat sie nie etwas gesagt.|Im Club sieht keiner auf ein Handy, wenn ein anderer nachdenkt.} #sprecher:erzaehler
+->->
+
+=== verloren_gedanke ===
+{~Du siehst noch einmal auf das Brett. Da war ein besserer Zug. Er hätte nur eine Minute gebraucht.|Du atmest einmal aus. Beim nächsten Mal zählst du zuerst.|Im Club würdet ihr die Stellung jetzt noch einmal aufbauen. Hier sieht keiner mehr hin.} #sprecher:erzaehler
+->->
+
 // Nach jedem ersten Sieg über einen von ihnen: Schritte der Nebenquest (Variablen für die App).
 === clique_sieg ===
 {
@@ -627,8 +637,8 @@ Lag nur am Handy. Hab eine Nachricht gekriegt. #sprecher:kip #stimmung:bitter
 ~ bullyDanteAngesprochen = bullyDanteAngesprochen + 1
 Ein langer Junge im schwarzen Hoodie sieht nicht mal vom Handy auf. #sprecher:erzaehler
 Ich bin Dante. Ich zieh, bevor du überhaupt weißt, wo dein Springer steht. #sprecher:dante #stimmung:grossspurig
-Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
--> clique ->
+-> gegenstimme ->
+{not bullyZaneGetroffen and not bullyJojoGetroffen: -> clique ->}
 -> dante_angebot
 
 === dante_wieder ===
@@ -637,7 +647,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - nadelRiverton > 0 and bullyDanteAngesprochen <= 3: Club-Schach, gähn. Eine Nadel fürs Langsamspielen. #sprecher:dante #stimmung:spoettisch
 - else: {~Premoves, sag ich nur. Ich denk nicht nach, ich zieh.|Du rechnest noch? Ich bin schon drei Züge weiter.|Bullet ist Schach für Leute mit Reflexen. Dein Club spielt Schach für Rentner.} #sprecher:dante #stimmung:spoettisch
 }
-{amplatz:Du denkst an die langen Partien im Club. Langweilig war keine davon.|Du denkst an die langen Partien im Club. Keine davon war langweilig.} #sprecher:erzaehler
+-> gegenstimme ->
 -> dante_angebot
 
 === dante_angebot ===
@@ -656,7 +666,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - ausgangBullyDante == "niederlage":
     Dante lacht, ohne vom Handy aufzusehen. #sprecher:erzaehler
     Viel zu langsam. #sprecher:dante #stimmung:spoettisch
-    Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
+    -> verloren_gedanke ->
 - ausgangBullyDante == "remis":
     Remis. Gähn. #sprecher:dante #stimmung:gelangweilt
 - else:
@@ -694,8 +704,8 @@ Dante tippt auf seinem Handy und tut, als hätte er dich nicht gesehen. #spreche
 ~ bullyJojoAngesprochen = bullyJojoAngesprochen + 1
 Ein Mädchen mit neongrüner Cap lässt eine Kaugummiblase platzen. #sprecher:erzaehler
 Jojo. Ich gewinne auf Zeit. Immer. Das ist auch ein Sieg. #sprecher:jojo #stimmung:grossspurig
-Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
--> clique ->
+-> gegenstimme ->
+{not bullyZaneGetroffen and not bullyDanteGetroffen: -> clique ->}
 -> jojo_angebot
 
 === jojo_wieder ===
@@ -704,7 +714,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - nadelRiverton > 0 and bullyJojoAngesprochen <= 3: Gratuliere zur Nadel. Hat ja nur drei Stunden gedauert. #sprecher:jojo #stimmung:spoettisch
 - else: {~Du hast noch zwei Minuten? Ich hab genug für drei Partien.|Normales Schach ist wie Hausaufgaben. Mit Uhr ist es ein Spiel.|Dein Club trinkt Tee zwischen den Zügen, oder?} #sprecher:jojo #stimmung:spoettisch
 }
-{amplatz:Du denkst an die langen Partien im Club. Langweilig war keine davon.|Du denkst an die langen Partien im Club. Keine davon war langweilig.} #sprecher:erzaehler
+-> gegenstimme ->
 -> jojo_angebot
 
 === jojo_angebot ===
@@ -723,7 +733,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - ausgangBullyJojo == "niederlage":
     Jojo lacht laut{endeBullyJojo == "zeit": und tippt auf ihre Uhr}. #sprecher:erzaehler
     {endeBullyJojo == "zeit":Zeit ist um!|Und tschüss!} #sprecher:jojo #stimmung:spoettisch
-    Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
+    -> verloren_gedanke ->
 - ausgangBullyJojo == "remis":
     Remis. Gähn. #sprecher:jojo #stimmung:gelangweilt
 - else:
@@ -761,8 +771,8 @@ Jojo kaut und sieht weg. #sprecher:erzaehler
 ~ bullyMikaAngesprochen = bullyMikaAngesprochen + 1
 Ein Mädchen mit pinker Strähne hält dir das Handy ins Gesicht. #sprecher:erzaehler
 Hi, Chat! Ich bin Mika, und das hier ist ein Club-Kind. Mal sehen, wie lange es durchhält. #sprecher:mika #stimmung:grossspurig
-Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
--> clique ->
+-> gegenstimme ->
+{not bullyRaeGetroffen and not bullyBrickGetroffen: -> clique ->}
 -> mika_angebot
 
 === mika_wieder ===
@@ -771,7 +781,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - nadelSiliconBay > 0 and bullyMikaAngesprochen <= 3: Chat, guckt mal: eine Club-Nadel. Wie süß. #sprecher:mika #stimmung:spoettisch
 - else: {~Chat sagt, du spielst wie ein Roboter. Das ist kein Kompliment.|Ich geb dir Schach, Schach, Schach, bis du heulst. Fürs Video.|Langweiliges Schach kriegt keine Klicks.} #sprecher:mika #stimmung:spoettisch
 }
-Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
+-> gegenstimme ->
 -> mika_angebot
 
 === mika_angebot ===
@@ -790,7 +800,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - ausgangBullyMika == "niederlage":
     Mika filmt dein Gesicht. #sprecher:erzaehler
     Das wird ein Clip, Chat. #sprecher:mika #stimmung:spoettisch
-    Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
+    -> verloren_gedanke ->
 - ausgangBullyMika == "remis":
     Remis. Gähn. #sprecher:mika #stimmung:gelangweilt
 - else:
@@ -829,8 +839,8 @@ Okay. Das schneiden wir raus. #sprecher:mika #stimmung:nachdenklich
 ~ bullyBrickAngesprochen = bullyBrickAngesprochen + 1
 Ein stämmiger Junge mit oranger Mütze lehnt auf seinem Skateboard. #sprecher:erzaehler
 Brick. Ich schieb die Bauern vor, und dann ist bei dir Feierabend. #sprecher:brick #stimmung:grossspurig
-Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
--> clique ->
+-> gegenstimme ->
+{not bullyRaeGetroffen and not bullyMikaGetroffen: -> clique ->}
 -> brick_angebot
 
 === brick_wieder ===
@@ -839,7 +849,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - nadelSiliconBay > 0 and bullyBrickAngesprochen <= 3: Eine Nadel. Kann man die essen? #sprecher:brick #stimmung:spoettisch
 - else: {~Club-Schach ist Zeitverschwendung. Drei Minuten reichen für alles.|Rochade? Ich rochier nie. Bringt nix.|Ihr redet nach jeder Partie eine Stunde. Wir spielen zehn.} #sprecher:brick #stimmung:spoettisch
 }
-Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
+-> gegenstimme ->
 -> brick_angebot
 
 === brick_angebot ===
@@ -858,7 +868,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - ausgangBullyBrick == "niederlage":
     Brick gähnt demonstrativ. #sprecher:erzaehler
     War klar. #sprecher:brick #stimmung:spoettisch
-    Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
+    -> verloren_gedanke ->
 - ausgangBullyBrick == "remis":
     Remis. Gähn. #sprecher:brick #stimmung:gelangweilt
 - else:
@@ -896,8 +906,8 @@ Brick rollt auf dem Skateboard ein Stück weg. #sprecher:erzaehler
 ~ bullyTreyAngesprochen = bullyTreyAngesprochen + 1
 Ein Junge in derselben weiß-roten Trainingsjacke wie Kip schiebt die Sonnenbrille zurecht. #sprecher:erzaehler
 Trey. Du willst ins Finale? Süß. Wir spielen hier das echte Schach, mit einer Minute. #sprecher:trey #stimmung:grossspurig
-Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
--> clique ->
+-> gegenstimme ->
+{not bullyKipGetroffen and not bullySloaneGetroffen: -> clique ->}
 -> trey_angebot
 
 === trey_wieder ===
@@ -906,7 +916,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - vorrundeGeschafft  and bullyTreyAngesprochen <= 3: Vorrunde geschafft? Mit Bedenkzeit kann das jeder. #sprecher:trey #stimmung:spoettisch
 - else: {~In der Halle spielen sie mit zwei Stunden. Zwei Stunden! Für eine Partie!|Ein Turnier mit Bedenkzeit ist eine Lesestunde.|Die echten Spieler stehen draußen.} #sprecher:trey #stimmung:spoettisch
 }
-Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
+-> gegenstimme ->
 -> trey_angebot
 
 === trey_angebot ===
@@ -924,7 +934,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - ausgangBullyTrey == "sieg": -> trey_nach_sieg_held
 - ausgangBullyTrey == "niederlage":
     Trey schiebt die Sonnenbrille auf die Nase und dreht sich weg. #sprecher:erzaehler
-    Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
+    -> verloren_gedanke ->
 - ausgangBullyTrey == "remis":
     Remis. Gähn. #sprecher:trey #stimmung:gelangweilt
 - else:
@@ -962,8 +972,8 @@ Trey sieht durch dich hindurch, die Sonnenbrille auf der Nase. #sprecher:erzaehl
 ~ bullySloaneAngesprochen = bullySloaneAngesprochen + 1
 Ein Mädchen in roter Bomberjacke hält das Handy hoch. #sprecher:erzaehler
 Sloane. Ich stell dir eine Falle, und du läufst rein. Das machen alle aus den Clubs. #sprecher:sloane #stimmung:grossspurig
-Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
--> clique ->
+-> gegenstimme ->
+{not bullyKipGetroffen and not bullyTreyGetroffen: -> clique ->}
 -> sloane_angebot
 
 === sloane_wieder ===
@@ -972,7 +982,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - vorrundeGeschafft  and bullySloaneAngesprochen <= 3: Oh, eine Nadel. Steck sie dir an, dann sieht man von weitem, wer langsam spielt. #sprecher:sloane #stimmung:spoettisch
 - else: {~Vierter Zug, Matt. Hab ich schon hundertmal gemacht.|Ihr lernt Eröffnungen aus Büchern. Ich lern sie, damit ihr reinfallt.|Normales Schach ist so vorhersehbar.} #sprecher:sloane #stimmung:spoettisch
 }
-Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
+-> gegenstimme ->
 -> sloane_angebot
 
 === sloane_angebot ===
@@ -991,7 +1001,7 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 - ausgangBullySloane == "niederlage":
     Sloane hält das Handy hoch und lacht. #sprecher:erzaehler
     Reingefallen! #sprecher:sloane #stimmung:spoettisch
-    Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
+    -> verloren_gedanke ->
 - ausgangBullySloane == "remis":
     Remis. Gähn. #sprecher:sloane #stimmung:gelangweilt
 - else:

@@ -14,6 +14,7 @@ import {
   geistDerZeile,
   istGedanke,
   istGegenueber,
+  bleibtAmPlatz,
   nebenDemHelden,
   type Begleiterlage,
 } from "./begleiter";
@@ -160,5 +161,17 @@ describe("Geist der Zeile (Durchlauf Akt 4, 9.12.2026: #gehe:ambrose wirkte nich
     expect(geistDerZeile({ sprecher: "juno", geist: "ambrose" }, GEISTER)).toBe("ambrose");
     expect(geistDerZeile({ sprecher: "juno", gehe: "juno>held" }, GEISTER)).toBe("juno");
     expect(geistDerZeile({}, GEISTER)).toBeUndefined();
+  });
+});
+
+describe("Begleiter bleibt am Platz", () => {
+  it("sitzend auch drei Felder vom Helden, stehend nur daneben", () => {
+    const [stuhl, held] = [
+      { x: 9, y: 5 },
+      { x: 6, y: 5 },
+    ];
+    expect(bleibtAmPlatz(stuhl, held, true)).toBe(true);
+    expect(bleibtAmPlatz(stuhl, held, false)).toBe(false);
+    expect(bleibtAmPlatz({ x: 7, y: 5 }, held, false)).toBe(true);
   });
 });

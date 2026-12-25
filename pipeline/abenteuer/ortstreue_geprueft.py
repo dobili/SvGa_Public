@@ -50,9 +50,11 @@ GEPRUEFT: dict[str, str] = {
     "einstieg:botOmaIlse:herausforderer-9.bot_oma_ilse_erst": _ORTSNEUTRAL,
     "einstieg:botTarik:herausforderer-9.bot_tarik_erst": _ORTSNEUTRAL,
     "einstieg:botWimOkafor:herausforderer-10.bot_wim_okafor_erst": _ORTSNEUTRAL,
-    "einstieg:brick:bullies.brick_ansprechen": _ORTSNEUTRAL,
-    "einstieg:sloane:bullies.sloane_ansprechen": _ORTSNEUTRAL,
-    "einstieg:trey:bullies.trey_ansprechen": _ORTSNEUTRAL,
+    "einstieg:brick:bullies.clique": _ORTSNEUTRAL,
+    "einstieg:dante:bullies.clique": _ORTSNEUTRAL,
+    "einstieg:jojo:bullies.clique": _ORTSNEUTRAL,
+    "einstieg:sloane:bullies.clique": _ORTSNEUTRAL,
+    "einstieg:trey:bullies.clique": _ORTSNEUTRAL,
     "einstieg:kip:bullies.kip_ansprechen": (
         "Tagesablauf mit Leben (16.12.2026): Kip, Trey und Sloane ziehen zusammen; mittags stehen "
         "alle drei am Café in der Innenstadt, abends am Brunnen vor der Arena, je auf Nachbarfeldern. "

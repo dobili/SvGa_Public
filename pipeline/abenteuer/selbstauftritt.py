@@ -56,6 +56,10 @@ GEPRUEFT: dict[str, str] = {
     "mapleFalls.lilyDachboden": _OHNE_ABBRUCH,
     "lockport.henrikKai": _OHNE_ABBRUCH,
     "summitCity.victorHuette": _OHNE_ABBRUCH,
+    "mapleFalls.mutter": (
+        "Mama steht schon im Wohnzimmer und kommt nur näher (vier Zeilen vor der Fahrt nach Silicon Bay); "
+        "nach einem Neuladen sagt sie sie noch einmal, ohne Zeitsprung oder Schleife"
+    ),
 }
 
 

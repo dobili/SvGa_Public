@@ -268,8 +268,7 @@ High school. She's never lost. #sprecher:juno #stimmung:ueberrascht
 }
 ~ victorRivertonGesehen = true
 Next to the stage stands {rivale}, in the same white, hands behind the back. Printed on {rv_sein} jacket: {rv_sein} name. #sprecher:erzaehler
-{rv_Er} steps up to the microphone. #sprecher:erzaehler #gehe:victor>41,20
-Into the microphone {rv_er} says three sentences. They are {rv_sein} father's sentences. #sprecher:erzaehler
+{rv_Er} steps up to the microphone and says three sentences. They are {rv_sein} father's sentences. #sprecher:erzaehler #gehe:victor>41,20
 Then {rv_er} comes over, not quickly. #sprecher:erzaehler #gehe:victor>held
 {held}. #sprecher:victor #stimmung:kalt
 {rv_Er} looks at your jacket. #sprecher:erzaehler
@@ -305,7 +304,7 @@ They don't make mistakes. That's the point. #sprecher:victor #stimmung:bitter
 - bildschirmtischeGesehen: -> bildschirmtische_wieder
 }
 Tables with screens stand on the lawn, {wetter == "schnee":in the driving snow|in the rain}.{nadelIronwood >= 1: One of the screens is shattered.} #sprecher:erzaehler #musik:konzern.flaeche
-Games are running on the others. {tamsinEliErzaehlt:Hardly anybody|Nobody} is sitting in front of them. #sprecher:erzaehler
+Games are running on {nadelIronwood >= 1:the others|all of them}. {tamsinEliErzaehlt:Hardly anybody|Nobody} is sitting in front of them. #sprecher:erzaehler
 The pieces move by themselves, like water running down a slope. #sprecher:erzaehler
 * [“Ambrose?”]
     He doesn't turn around. #sprecher:erzaehler #geist:ambrose
@@ -342,7 +341,7 @@ Games run on every screen, move after move, without a pause. #sprecher:erzaehler
     Eli is sitting at the glowing table again. #sprecher:erzaehler
     Tamsin brought him a lemonade a while ago. #sprecher:erzaehler
 - else:
-    A boy now sits at one of the tables, smaller than Tamsin, alone. The screen throws light on his face. #sprecher:erzaehler
+    A small boy now sits at one of the tables, alone. The screen throws light on his face. #sprecher:erzaehler
     He doesn't look up. The table waits patiently for him to move. #sprecher:erzaehler
     Patient, that table, I'll give it that. More patient than me. #sprecher:ambrose #stimmung:nachdenklich
 }

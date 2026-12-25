@@ -159,7 +159,7 @@ Sunday's the last game. Are you ready? #sprecher:slick #stimmung:nachdenklich
     On Sunday it really pours. It drums so loudly on the tin roof that you have to shout. #sprecher:erzaehler #musik:riverton.clubkampf #gehe:popsPavillon>14,20>nebenbei;harlanPavillon>11,20>nebenbei;albescuPavillon>15,20>nebenbei #uhr:14+1 #szenenbild:brueckeSonntagRegen
 }
 Everyone came anyway. Pops, Mr. Harlan and Mrs. Albescu stand at the railing, coats wet, watching. #sprecher:erzaehler #schwenk:13,20 #szenenbild:aus
-Slick waits in the middle of the pavilion, by the big floor board. The courier bag still hangs from his shoulder, but he doesn't touch it. #sprecher:erzaehler #schwenk:slick
+Slick waits between the stone tables and the big floor board. The courier bag still hangs from his shoulder, but he doesn't touch it. #sprecher:erzaehler #schwenk:slick
 He hardly talks. #sprecher:erzaehler
 Blitz? Three minutes. #sprecher:slick #stimmung:laechelt
 The way it should be. #sprecher:slick #stimmung:laechelt
@@ -498,11 +498,11 @@ Another trip down the line? #sprecher:ray #stimmung:laechelt
 - "sieg":
     Ray puts his hat back on and taps the brim. #sprecher:erzaehler #schwenk:ray
     End of the line. For me. A clean run. #sprecher:ray #stimmung:froh
-    Now Slick. He's waiting in the pavilion. #sprecher:ray #stimmung:laechelt
+    Now Slick. He's over there, pretending he wasn't watching. #sprecher:ray #stimmung:laechelt
     -> END
 - "remis":
     A draw. We both arrived, just not at each other. #sprecher:ray #stimmung:laechelt
-    That's enough for Slick. He's waiting in the pavilion. #sprecher:ray #stimmung:laechelt
+    That's enough for Slick. He's over there, pretending he wasn't watching. #sprecher:ray #stimmung:laechelt
     -> END
 - "niederlage":
     Ray knocks twice on the table, like on a bus door. #sprecher:erzaehler #schwenk:ray

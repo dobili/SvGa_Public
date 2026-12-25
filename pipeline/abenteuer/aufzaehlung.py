@@ -97,7 +97,6 @@ GEPRUEFT: dict[str, str] = {
     "aufzaehlung:hector:maple-falls-wohnzimmer.post_brief_hector@mapleFalls.wohnzimmer": (
         "Hectors Tischset in der Post"
     ),
-    "aufzaehlung:tamsin:riverton-aussen.eli@riverton.aussen": "„kleiner als Tamsin“: Vergleich",
     "aufzaehlung:bigJoe:weg-ironwood-silicon.kowalczyk@wegIronwoodSilicon.raststaette": (
         "„wie Big Joe“: Vergleich"
     ),

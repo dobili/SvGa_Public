@@ -339,10 +339,10 @@
           "x": 62,
           "y": 17,
           "tun": "trinkt Kaffee vor der Kantine",
-          "bild": null,
-          "rolle": "werk",
+          "bild": "statist.buerokraft",
+          "rolle": "alltag",
           "sitzt": false,
-          "erwartet": "statist.frau"
+          "erwartet": "statist.buerokraft"
         },
         {
           "name": "nachbar",
@@ -412,7 +412,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.einkaeuferin"
+          "erwartet": "statist.frau"
         }
       ]
     },

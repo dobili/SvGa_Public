@@ -241,7 +241,7 @@ Der Bus ist da. Mama macht euch Platz. #sprecher:erzaehler #fahrzeug:fernbus>ank
 
 === bus_silicon_bay_einsteigen ===
 * [Einsteigen]
-    Juno und du steigt ein, Mama winkt. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno #schwenk:mamaBus
+    Du steigst mit Juno ein, Mama winkt. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno #schwenk:mamaBus
     Der Bus fährt los, die Schnellstraße entlang nach Süden. Der Schnee bleibt hinter euch zurück. #sprecher:erzaehler #szenenbild:fernbusWinter
     An der Küste gibt es nur noch Sand und Palmen. Der Bus hält an einer Raststätte vor der Stadt aus Glas. #sprecher:erzaehler #szenenbild:fernbusKueste
     // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.
@@ -501,9 +501,10 @@ Sie strahlt eine Woche lang. #sprecher:erzaehler
 -> dezember_treppe ->
 Am Heiligabend zeigt Oma Ruth Mama, wie man Zimtsterne aussticht. Mama kann es noch. Juno hat Mehl auf der Nase. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 Am zweiten Feiertag spielen Mama und Joe in der Garage am Stahlbrett, bis nach Mitternacht. Die halbe Straße sieht zu. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
-An Silvester steigt das Feuerwerk über den Schloten auf. Juno schreibt mit der Wunderkerze ein J in die Luft. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5 #stelle:mamaBus>18,28
-Ein paar Tage nach Neujahr packst du den Rucksack für Silicon Bay. Mama bringt dich zum Bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
-~ reise("ironwood.aussen", "bushaltestelle")
+An Silvester steigt das Feuerwerk über den Schloten auf. Juno schreibt mit der Wunderkerze ein J in die Luft. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
+// Ort nach dem Zeitsprung (Autor, 25.12.2026): Man landet, wo die Erzählung endet, also zu Hause.
+Nach Neujahr fahrt ihr wieder nach Hause. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
+~ reise("mapleFalls.wohnzimmer", "start")
 -> END
 
 
@@ -588,7 +589,7 @@ Was für ein unerträglicher, gewissenhafter Mensch. #sprecher:ambrose #stimmung
     Und er hat mir geschrieben. #sprecher:ambrose #stimmung:riss
 }
 // Spieltest Akt 2 (8.12.2026, Bündel G): Juno folgt als Begleiterin und steht schon da.
-Juno hat ein paar Schritte weiter gewartet, das Tagebuch unter der Jacke. #sprecher:erzaehler
+Juno hat ein paar Schritte weiter gewartet, das Tagebuch unter der Jacke. #sprecher:erzaehler #gehe:juno>held
 Was hat {rv_er} gewollt? #sprecher:juno #stimmung:nachdenklich
 * [Ihr die Karte zeigen]
 - Sie liest. Sie dreht die Karte um und liest die Rückseite laut vor. #sprecher:erzaehler

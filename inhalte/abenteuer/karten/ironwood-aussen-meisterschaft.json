@@ -15391,7 +15391,12 @@
       {
        "name": "rolle",
        "type": "string",
-       "value": "werk"
+       "value": "alltag"
+      },
+      {
+       "name": "bild",
+       "type": "string",
+       "value": "statist.buerokraft"
       },
       {
        "name": "von",

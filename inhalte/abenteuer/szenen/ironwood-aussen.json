@@ -2158,7 +2158,8 @@
       "typ": "statist",
       "feld": [62, 17],
       "eigenschaften": {
-        "rolle": "werk",
+        "rolle": "alltag",
+        "bild": "statist.buerokraft",
         "von": "62,17",
         "bis": "62,17",
         "tun": "trinkt Kaffee vor der Kantine",

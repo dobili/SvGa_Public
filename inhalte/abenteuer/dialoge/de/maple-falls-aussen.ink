@@ -117,7 +117,9 @@ Morgen! Ich erklär dir morgen alles! #sprecher:juno #stimmung:froh
 // Szene 5 nach dem Roman, Kapitel 5, und der Dialogprüfung (VM27 bis VM29). Stimmung: fremd,
 // dann überrumpelt. Juno redet schnell; das Brett steckt im Rucksack.
 ~ junoGetroffen = true
-{angesprochen:Ein Mädchen in gelber Jacke, den Zopf über der Schulter, kommt von der Bushaltestelle auf dich zu, unter dem Arm ein Heft, das ein Gummiband zusammenhält. Ihr ganzes Gesicht geht auf.|An der Bushaltestelle steht ein Mädchen in gelber Jacke, den Zopf über der Schulter, mit einem Heft, das ein Gummiband zusammenhält. Ihr ganzes Gesicht geht auf.} #sprecher:erzaehler
+// Er wendet sich ihr zu (25.12.2026): Nach „Du drehst dich um“ stand der Held das ganze Gespräch mit dem
+// Rücken zu Juno; neben ihr geht er mit #gehe:held>juno nicht mehr, er sieht sie nur an.
+{angesprochen:Ein Mädchen in gelber Jacke, den Zopf über der Schulter, kommt von der Bushaltestelle auf dich zu, unter dem Arm ein Heft, das ein Gummiband zusammenhält. Ihr ganzes Gesicht geht auf.|An der Bushaltestelle steht ein Mädchen in gelber Jacke, den Zopf über der Schulter, mit einem Heft, das ein Gummiband zusammenhält. Ihr ganzes Gesicht geht auf.} #sprecher:erzaehler #gehe:held>juno
 Du bist das Kind aus dem Whitlock-Haus! #sprecher:juno #stimmung:froh #schwenk:juno
 Juno Martínez. Zwei Häuser weiter, das mit dem roten Dach. #sprecher:juno #stimmung:laechelt
 Alle reden über euch. #sprecher:juno #stimmung:laechelt
@@ -183,14 +185,16 @@ Nach der letzten Stunde läutet die Schulglocke. #sprecher:erzaehler #klang:schu
 // Seitdem zählt sie nur auf mapleFalls.aussen (zeitbruecken.json „karte“), wo Juno in dieser Zeit
 // steht; sie kommt zum Helden (#gehe:juno>held). Prüfung: zeitereignis.py und zeitereignis-lauf.cjs.
 === angeln_einladung ===
+// Vor das Haus (25.12.2026): Junos grünes Rad lehnt dort am Zaun; das Gespräch begann aber, wo {held}
+// gerade war, und „neben einem grünen Fahrrad“ stimmte nicht. Das Szenenbild deckt den Wechsel.
 Juno hält dir ihr Telefon hin. Eine Nachricht von Sam. #sprecher:erzaehler #gehe:juno>held
 „Kommt ihr mit an den Fluss? Mein Opa hat zwei Angeln übrig. Ich brauch jemanden, der still sein kann.“ #sprecher:erzaehler
 Still sein kann ich. Wenn ich will. #sprecher:juno #stimmung:lacht
 * [„Wir kommen.“]
 - ~ angelnGesehen = true
 Im Morgennebel sitzt ihr mit Sam am Steg, eine Thermoskanne zwischen euch. Vier Stunden fängt keiner etwas. Sam sagt, genau so ist es richtig. #sprecher:erzaehler #szenenbild:brueckeAngelnSteg #uhr:morgen+1 #licht:morgen
-Am Donnerstag schreibt Coach Delgado die Aufstellung für Ironwood an die Tafel. Hinter Brett drei steht dein Name, mit Fragezeichen. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
-Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf dem Rücken. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
+Am Donnerstag schreibt Coach Delgado die Aufstellung für Ironwood an die Tafel. Hinter Brett drei steht dein Name, mit Fragezeichen. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag #stelle:juno>6,24
+Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf dem Rücken. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2 #stelle:held>5,24
 -> juno_fahrrad
 
 
@@ -207,7 +211,7 @@ Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf d
     // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
     // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes;
     // „auf dem Gepäckträger“ klang nach Mitfahren und passte nicht zum Bild.
-    Juno wartet schon neben einem grünen Fahrrad, das sie sich beim Nachbarn geliehen hat, eine Hand an der Klingel{fahrradErhalten:. Dein rotes Rad lehnt daneben}. #sprecher:erzaehler #klang:fahrradklingel
+    Juno steht neben einem grünen Fahrrad, das sie sich beim Nachbarn geliehen hat, eine Hand an der Klingel{fahrradErhalten:. Dein rotes Rad steht noch hinter dem Haus}. #sprecher:erzaehler #klang:fahrradklingel
     Ich frag gar nicht. Ich komm einfach mit. #sprecher:juno #stimmung:froh
     {fahrradErhalten:Erst mit den Rädern nach Cedar Creek, da fängt die Bahn an.|Der Bus nimmt uns mit nach Cedar Creek, da fängt die Bahn an.} Bis Riverton mit dem Zug, Räder dürfen mit. Ab da immer am Kanal entlang, bis Ironwood. #sprecher:juno #stimmung:froh
 }

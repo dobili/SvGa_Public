@@ -632,11 +632,11 @@ Noch eine Schicht? #sprecher:hank #stimmung:neutral
 {ausgangIronwoodHankPartie:
 - "sieg":
     Gut gespielt. Mehr sag ich nicht. #sprecher:hank #stimmung:laechelt
-    Geh zu Big Joe. Er sitzt am Stahlbrett. #sprecher:hank #stimmung:neutral
+    Geh zu Big Joe. Er wartet am Stahlbrett. #sprecher:hank #stimmung:neutral
     -> END
 - "remis":
     Remis. Keiner kam los. #sprecher:hank #stimmung:neutral
-    Reicht. Geh zu Big Joe, er sitzt am Stahlbrett. #sprecher:hank #stimmung:laechelt
+    Reicht. Geh zu Big Joe, er wartet am Stahlbrett. #sprecher:hank #stimmung:laechelt
     -> END
 - "niederlage":
     Hank stellt die Figuren schon wieder auf. #sprecher:erzaehler #schwenk:hank

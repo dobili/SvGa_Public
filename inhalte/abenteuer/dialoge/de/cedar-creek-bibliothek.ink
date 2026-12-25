@@ -213,7 +213,7 @@ Das Team! #sprecher:juno #stimmung:froh
 // Zwei Szenen beim Betreten: der Morgen nach der Nacht im Lesesaal, danach die Aufstellung mit dem Team.
 {teamAngekommen:
     // Aus der schmalen Nische hinaus, sonst steht der Held Juno auf dem Weg zu ihrem Brett im Weg.
-    Drinnen ist es still. Juno und du geht zwischen den Regalen hinein. #sprecher:erzaehler #gehe:held>6,6
+    Drinnen ist es still. Du gehst mit Juno zwischen den Regalen hinein. #sprecher:erzaehler #gehe:held>6,6
     -> bretter_verteilen
 }
 -> lesesaal_morgen

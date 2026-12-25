@@ -33,7 +33,7 @@ import { LEERER_STAU, mitMeldung, nachDialog, ohneGezeigte } from "./meldungssta
 import { szeneVon } from "./oberweltspiel";
 import { lichtAus, type Licht, type Toenung } from "./toenung";
 import { ankunftsort } from "./ankunft";
-import { kartenfassung } from "./kartenfassung";
+import { neuNachReise } from "./eingang";
 import { standFuerNeuaufbau } from "./neuaufbau";
 import { mitGespeicherterZeit } from "./offenesgespraech";
 import type { Sperrangabe, Tiledkarte } from "./begehbar";
@@ -210,9 +210,9 @@ function wechsle(k: Oberweltkern, karte: string, ausloeser: string): void {
       if (gleich) szene?.versetze(position.x, position.y);
       k.schreibe({ ...jetzt, position });
       // Hat das Gespräch die Fassung umgeschaltet (Montag im Pavillon: `reise` auf dieselbe Karte,
-      // Schlussrunde 8.12.2026), baut sie sich neu auf; dann läuft auch ihr Eingangsdialog.
-      if (gleich && kartenfassung(ziel.karte, jetzt.dialogvariablen).zustand !== welt.zustand)
-        k.stelleNeuAuf();
+      // Schlussrunde 8.12.2026), baut sie sich neu auf; dann läuft auch ihr Eingangsdialog. Ebenso,
+      // wenn er nach dem Gespräch ansteht (Neujahr im Wohnzimmer, eingang.ts).
+      if (gleich && neuNachReise(ziel, jetzt.dialogvariablen, welt.zustand)) k.stelleNeuAuf();
     })
     .catch((fehler: unknown) => {
       hinweis.weg();

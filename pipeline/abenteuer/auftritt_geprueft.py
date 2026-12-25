@@ -9,9 +9,9 @@ GEPRUEFT: dict[str, str] = {
         "Unter dem Szenenbild (Abend an der Mine) setzt die Zeile die Schlafenden an ihre Plätze für die "
         "Nacht im Saloon; die Karte ist verdeckt (25.12.2026)"
     ),
-    "beamt:mamaBus:ironwood-aussen.weihnachten_folge@ironwood.aussen": (
-        "Unter dem Szenenbild (Silvester am Werk) stellt die Zeile Mama zurück neben den Halt; die Karte "
-        "ist verdeckt, und seit ihrem Weg zum Helden sind Wochen vergangen (23.12.2026)"
+    "beamt:juno:maple-falls-aussen.angeln_einladung@mapleFalls.aussen": (
+        "unter dem Szenenbild brueckeClubraumTafel (Donnerstag), die Karte ist verdeckt; am Samstag steht "
+        "Juno neben ihrem Rad (25.12.2026, im Spiel gesehen)"
     ),
     "abgang:greta:weg-crossroads-pinewood.greta_warten@wegCrossroadsPinewood.huetten": (
         "Zeitsprung bis zum Spieleabend (#uhr:19, +1, +2; Wunsch des Autors 14.12.2026): Greta "

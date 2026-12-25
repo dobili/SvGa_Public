@@ -236,7 +236,7 @@ The bus is here. Mom makes room for you. #sprecher:erzaehler #fahrzeug:fernbus>a
 
 === bus_silicon_bay_einsteigen ===
 * [Get on]
-    Juno and you get on; Mom waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno #schwenk:mamaBus
+    You get on with Juno; Mom waves. #sprecher:erzaehler #fahrzeug:fernbus>abfahrt:held,juno #schwenk:mamaBus
     The bus pulls away, south along the highway. You leave the snow behind. #sprecher:erzaehler #szenenbild:fernbusWinter
     On the coast there's nothing but sand and palm trees. The bus stops at a rest stop outside the city of glass. #sprecher:erzaehler #szenenbild:fernbusKueste
     // Eindeutigkeit (11.12.2026): Die Raststätte ist 140 Felder lang; der Fahrer nennt die Richtung zur Glasbrücke.
@@ -477,9 +477,10 @@ She beams for a week. #sprecher:erzaehler
 -> dezember_treppe ->
 On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 The day after Christmas Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
-On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5 #stelle:mamaBus>18,28
-A few days after New Year's, you pack your backpack for Silicon Bay. Mom takes you to the bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
-~ reise("ironwood.aussen", "bushaltestelle")
+On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
+// Ort nach dem Zeitsprung (Autor, 25.12.2026): Man landet, wo die Erzählung endet, also zu Hause.
+After New Year's you all drive back home. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
+~ reise("mapleFalls.wohnzimmer", "start")
 -> END
 
 
@@ -556,7 +557,7 @@ What an unbearable, conscientious man. #sprecher:ambrose #stimmung:riss
     And he wrote to me. #sprecher:ambrose #stimmung:riss
 }
 // Spieltest Akt 2 (8.12.2026, Bündel G): Juno folgt als Begleiterin und steht schon da.
-Juno has been waiting a few steps away, the journal under her jacket. #sprecher:erzaehler
+Juno has been waiting a few steps away, the journal under her jacket. #sprecher:erzaehler #gehe:juno>held
 What did {rivale} want? #sprecher:juno #stimmung:nachdenklich
 * [Show her the card]
 - She reads. She turns the card over and reads the back out loud. #sprecher:erzaehler

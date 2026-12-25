@@ -26,7 +26,7 @@ VERWEIS = re.compile(
     r"|nachlesen|nachschlagen|\blies nach\b|Lektion|\{kapitel\}|\b\d{1,2}\.\d{1,2}\b"
     # Englisch (Erweiterung I, 5.12.2026): „lesson“ allein ist eine Stunde in der Spielwelt (Lily,
     # der Coach, wie deutsch „Stunde“); auf das Buch zeigt nur die nummerierte Lektion.
-    r"|\bchapter\b|\bhandbook\b|\bin the book\b|\blesson\s+\d",
+    r"|\bchapter\b|\bhandbook\b|\bin the book\b|\bthe book calls\b|\blesson\s+\d",
     re.IGNORECASE,
 )
 # Schlüssel, die das Buch nennen dürfen: der Abspann dankt dem Buch als Quelle.

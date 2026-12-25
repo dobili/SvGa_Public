@@ -71,7 +71,7 @@ VAR stunde = 14
 ~ henriGetroffen = true
 A man with sawdust in his eyebrows nods to you. He laughs a lot and keeps working while he does. #sprecher:erzaehler
 Henri Whitlock-Duval. {leimAuftrag:Glue for the club? Of course, for the club. Free of charge.|Piano maker, six generations running.} #sprecher:henri #stimmung:laechelt
-My grandmother used to play piano in the music house while the gentlemen had their games. The only audience that never claps and never leaves. #sprecher:henri #stimmung:laechelt
+My grandmother used to play piano in the music hall while the gentlemen had their games. The only audience that never claps and never leaves. #sprecher:henri #stimmung:laechelt
 A piano has two hundred and thirty strings, and your game only has sixty-four squares? Sounds restful. #sprecher:henri #stimmung:lacht
 -> END
 
@@ -128,10 +128,10 @@ You can't help laughing. {versoehnungGesehen:Ambrose too.|It's the first time si
 === henri_alltag ===
 // Nach der Eröffnung (musikhausOffen) steht sein Klavier schon im Musikhaus (Ansprechprobe, 19.11.2026).
 {musikhausOffen:
-    {~My old piano is in the music house now. It still sounds like a thunderstorm, but a friendly one.|The roof holds. I go over in the evenings and listen to the pieces clatter.|Céleste makes music on her laptop. I don't understand it, but it's got a beat.} #sprecher:henri #stimmung:laechelt
+    {~My old piano is in the music hall now. It still sounds like a thunderstorm, but a friendly one.|The roof holds. I go over in the evenings and listen to the pieces clatter.|Céleste makes music on her laptop. I don't understand it, but it's got a beat.} #sprecher:henri #stimmung:laechelt
     -> END
 }
-{~The roof is almost watertight. The pianos thank us for it.|I'm donating a piano to the music house. That old one back there, it sounds like a thunderstorm.|Céleste makes music on her laptop. I don't understand it, but it's got a beat.} #sprecher:henri #stimmung:laechelt
+{~The roof is almost watertight. The pianos thank us for it.|I'm donating a piano to the music hall. That old one back there, it sounds like a thunderstorm.|Céleste makes music on her laptop. I don't understand it, but it's got a beat.} #sprecher:henri #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Céleste

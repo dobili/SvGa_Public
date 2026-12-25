@@ -5211,7 +5211,7 @@
           "sprite": "figuren/notzeltjunge.png",
           "dialog": "port-delacroix-turnhalle.notzeltjunge",
           "gegner": "portDelacroix.notzeltjunge",
-          "wenn": "bretterGesammelt >= 4 und nicht portDelacroixSimultanBestanden"
+          "wenn": "bretterGesammelt >= 4 und nicht nadelDesertSprings"
         },
         {
           "kennung": "portDelacroix.batiste",

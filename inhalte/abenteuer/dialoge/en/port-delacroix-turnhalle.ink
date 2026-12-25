@@ -71,6 +71,8 @@ VAR portDelacroixSimultanVersucht = false
 VAR simultanAngeboten = false
 VAR portDelacroixSimultanPunkte = 0
 VAR simultanGedankt = false
+// Läuft eine freiwillige Runde für den Korb (odile_korbrunde)? Setzt und löscht nur diese Datei.
+VAR simultanKorbrunde = false
 VAR ausgangPortDelacroixClubkampf = ""
 VAR nadelPortDelacroix = 0
 VAR clubkampfPortDelacroixNadel = 0
@@ -216,6 +218,7 @@ That's Remy. He helps in the tent every evening. During the day he stands at his
 {
 - not tiefpunktGesehen: -> vorwurf
 - portDelacroixSimultanBestanden and not simultanGedankt: -> odile_nach_simultan
+- simultanKorbrunde: -> odile_nach_korbrunde
 - portDelacroixSimultanVersucht and not portDelacroixSimultanBestanden: -> odile_simultan_nochmal
 - nadelPortDelacroix > clubkampfPortDelacroixNadel: -> odile_nach_partie
 - revanchePortDelacroix: -> odile_nach_revanche
@@ -252,7 +255,16 @@ We have eleven boards for forty children. Before the storm every family here had
 She sends the violin case along with you. #sprecher:erzaehler
 * [“It's heavy.”]
 - It's meant to be. #sprecher:odile #stimmung:laechelt #pause
-{ambroseSprichtWieder: And after that you can help me with the music house roof. Go ahead and ask me right away. #sprecher:odile #stimmung:laechelt}
+{
+- not odileHandGegeben:
+    // Bretter vor der Nadel (N76, 25.12.2026): Pfeil und Tagebuch zeigen dann auf Remy.
+    {
+    - not reiheRemyBestanden or siegePortDelacroixRemyPartie == 0: The glue can wait. First you play for the pin: Remy, then Lou, then me. #sprecher:odile #stimmung:laechelt
+    - not reiheLouBestanden or siegePortDelacroixLouPartie == 0: The glue can wait. First you play for the pin: Lou is next, then me. #sprecher:odile #stimmung:laechelt
+    - else: The glue can wait. First you play for the pin, against me. Tell me when you're ready. #sprecher:odile #stimmung:laechelt
+    }
+- ambroseSprichtWieder: And after that you can help me with the music hall roof. Go ahead and ask me right away. #sprecher:odile #stimmung:laechelt
+}
 -> END
 
 === odile_alltag ===
@@ -260,11 +272,13 @@ She sends the violin case along with you. #sprecher:erzaehler
 {nadelPortDelacroix > 0 and not clubkampfPortDelacroixGewertet: -> clubkampf_gewertet ->}
 {
 - bretterGesammelt >= 4 and leimAuftrag and not ambroseSprichtWieder and not portDelacroixSimultanBestanden: -> odile_vor_simultan ->
-- bretterGesammelt >= 4 and ambroseSprichtWieder and not portDelacroixSimultanBestanden: There you are. I've been thinking about the music house roof. #sprecher:odile #stimmung:laechelt
+- bretterGesammelt >= 4 and ambroseSprichtWieder and not portDelacroixSimultanBestanden: There you are. I've been thinking about the music hall roof. #sprecher:odile #stimmung:laechelt
 - else: {~Pawns are the melody. The pieces just play along.|Listen to the rhythm of the position. Not to the noise in the hall.} #sprecher:odile #stimmung:laechelt
 }
-+ {bretterGesammelt >= 4 and ambroseSprichtWieder and not portDelacroixSimultanBestanden} [“What else can I do for the music house?”]
++ {bretterGesammelt >= 4 and ambroseSprichtWieder and not portDelacroixSimultanBestanden} [“What else can I do for the music hall?”]
     -> odile_simultan
++ {simultanGedankt and nadelDesertSprings == 0 and tageszeit != "abend" and tageszeit != "nacht"} [“Another round for the basket?”]
+    -> odile_korbrunde
 + {reiheRemyBestanden and reiheLouBestanden and siegePortDelacroixRemyPartie > 0 and siegePortDelacroixLouPartie > 0 and nadelPortDelacroix == 0} [“I'd like to play for the pin.”]
     -> odile_clubkampf
 + {nadelPortDelacroix > 0 and nadelPortDelacroix < 3} [“A rematch for a better pin?”]
@@ -278,7 +292,7 @@ She sends the violin case along with you. #sprecher:erzaehler
 === odile_vor_simultan ===
 {
 - not odileHandGegeben:
-    For the music house roof I'm planning a simul: you at three boards at once, against the kids. #sprecher:odile #stimmung:nachdenklich
+    For the music hall roof I'm planning a simul: you at three boards at once, against the kids. #sprecher:odile #stimmung:nachdenklich
     {
     - not reiheRemyBestanden or siegePortDelacroixRemyPartie == 0: But first you play for the pin. Start with Remy, then Lou, then me. #sprecher:odile #stimmung:laechelt
     - not reiheLouBestanden or siegePortDelacroixLouPartie == 0: But first you play for the pin. Lou is next, then me. #sprecher:odile #stimmung:laechelt
@@ -307,7 +321,7 @@ She sends the violin case along with you. #sprecher:erzaehler
 }
 ~ odileClubkampfEingeleitet = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 47): abends sind wenige Leute in der Halle, niemand kommt herein.
-It's evening. A few people have come into {musikhausOffen:the music house|the gym} to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus #uhr:abend
+It's evening. A few people have come into {musikhausOffen:the music hall|the gym} to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus #uhr:abend
 You set the violin case on the arbiter's table, closed. Your cards lie next to it, face down. #sprecher:erzaehler #gehe:odile>15,6
 // Spieltest 9.12.2026 (Nr. 48): Miss Odile und der Held sitzen am Tisch bei der Spendenkasse (#stelle … >sitzt).
 Miss Odile sits down across the table from you, in a dress with little treble clefs. #sprecher:erzaehler #stelle:odile>14,6>sitzt:unten #schwenk:odile
@@ -355,7 +369,7 @@ Then he's gone, and you're alone with sixty-four squares. #sprecher:erzaehler
 {nadelPortDelacroix > 0:
     A better pin. No cards at all. #sprecher:odile #stimmung:laechelt
 - else:
-    Once more, if you like. I'm here until the music house stands again. #sprecher:odile #stimmung:laechelt
+    Once more, if you like. I'm here until the music hall stands again. #sprecher:odile #stimmung:laechelt
 }
 -> END
 
@@ -446,21 +460,47 @@ At the second table stands a boy from the relief tent. He doesn't want to sit; s
 At the third, Remy sits down, arms crossed. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
 Miss Odile has set up a position on every board where you stand a little better. #sprecher:erzaehler #schwenk:held
 You just have to hold it. #sprecher:odile #stimmung:laechelt
+Next to each board stands a clock for you: fifteen minutes at Lou's, eight at the boy's, three at Remy's. #sprecher:erzaehler
 -> simultan_runde
 
 === simultan_runde ===
 You go to Lou. She moves fast, pawns first, as always. #sprecher:erzaehler #gehe:held>lou
 Then to the boy. He waits until you arrive and only moves his knight when you look. #sprecher:erzaehler #gehe:held>notzeltjunge
 Then to Remy. He doesn't look at you, only at the board. #sprecher:erzaehler #gehe:held>remy
-One move at each board, then the next table. That's how a simul works: you walk, they wait. #sprecher:erzaehler
+One move at each board, then the next table. While you're standing at board one, your other clocks keep running. #sprecher:erzaehler
 + [Play the simul]
+    {simultanGedankt:
+        ~ simultanKorbrunde = true
+        ~ portDelacroixSimultanPunkte = -1
+    }
     ~ beginneSimultan("portDelacroix.simultan")
     -> END
 + [“In a moment.”]
     The children stay seated. Lou is setting up the pieces for the second time. #sprecher:erzaehler #schwenk:3,10
     -> END
 
-// Nach einem Simultan unter zwei Punkten (portDelacroixSimultanVersucht ohne Bestanden).
+// Freiwillige Runde für den Korb (Idee des Autors, 25.12.2026): nur tagsüber und bis zur Nadel in der Wüste,
+// danach steht Miss Odile im Musikhaus. Die Punkte −1 heißen „abgebrochen“: dann bleibt es beim Alltag.
+=== odile_korbrunde ===
+Lou runs to the table on the left; the boy is already standing at the second. #sprecher:erzaehler #stelle:lou>3,10>sitzt:unten #schwenk:3,10
+Remy sits down at the third. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #schwenk:7,6
+The clocks are back at the start: fifteen minutes, eight, three. #sprecher:erzaehler #schwenk:held
+-> simultan_runde
+
+=== odile_nach_korbrunde ===
+~ simultanKorbrunde = false
+{portDelacroixSimultanPunkte < 0: -> odile_alltag}
+{
+- portDelacroixSimultanPunkte >= 3: Three points from three boards. Hear that basket? It doesn't sound hollow anymore. #sprecher:odile #stimmung:laechelt
+- portDelacroixSimultanPunkte >= 2: A few more dollars. That's enough for a handful of roof tiles. #sprecher:odile #stimmung:laechelt
+- portDelacroixSimultanPunkte >= 1: The children were strong today. It's enough for one roof tile. #sprecher:odile #stimmung:laechelt
+- else: Today the applause belongs to the children. I'll take their dollars anyway. #sprecher:odile #stimmung:laechelt
+}
+Thank you. The children will be talking about it all evening. #sprecher:odile #stimmung:laechelt
+-> END
+
+// Nach einem Simultan unter zwei Punkten (portDelacroixSimultanVersucht ohne Bestanden): nur noch alte
+// Spielstände. Seit den drei Uhren (25.12.2026) zählt das Simultan nach dem ersten Durchgang immer.
 === odile_simultan_nochmal ===
 {portDelacroixSimultanPunkte >= 1: Close. There are a few dollars in the basket, but it's not enough for the roof yet.|The children won and they're thrilled. The basket is almost empty.} #sprecher:odile #stimmung:nachdenklich
 Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laechelt
@@ -484,7 +524,14 @@ Once more? The children are happy to stay seated. #sprecher:odile #stimmung:laec
 // Kapitel 40: Remys Entschuldigung; der Held gibt ihm halb recht. Miss Odile gibt die Karte
 // Schutzengel (Szene 69).
 ~ simultanGedankt = true
-After the last move, each child puts a dollar in the basket. Remy is the last to drop his in, and he stays seated at the third board. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
+After the last move, each child puts a dollar in the basket, Remy last of all. #sprecher:erzaehler
+{
+- portDelacroixSimultanPunkte >= 3: Three boards, three points. The people in the relief tent added a lot more; the basket is full. #sprecher:erzaehler
+- portDelacroixSimultanPunkte >= 2: The people in the relief tent added something too. The basket is a good half full. #sprecher:erzaehler
+- portDelacroixSimultanPunkte >= 1: The people in the relief tent added a few coins. The bottom of the basket is covered. #sprecher:erzaehler
+- else: The children won, and they cheer. All that's in the basket is their three dollars. #sprecher:erzaehler
+}
+Remy stays seated at the third board. #sprecher:erzaehler #stelle:remy>7,6>sitzt:unten #gehe:held>remy
 {batisteGetroffen:I've been watching you, all these days. With the cart, at Batiste's.|I've been watching you, all these days. With the cart.} #sprecher:remy #stimmung:still
 You talk to the board. I don't know why. #sprecher:remy #stimmung:nachdenklich
 But you play alone. #sprecher:remy #stimmung:nachdenklich
@@ -497,7 +544,7 @@ So you don't lose something important to you again. #sprecher:odile #stimmung:la
 ~ gibKarte("schutzengel")
 She lays her hand on the violin case at your side. #sprecher:erzaehler
 Keep it. It hasn't carried a violin in a long time; now it has a job again. #sprecher:odile #stimmung:laechelt
-{nadelDesertSprings > 0:And now we'll hang the sign on the music house together.|And when you come back from the desert, we'll hang the sign on the music house together.} #sprecher:odile #stimmung:laechelt
+{nadelDesertSprings > 0:And now we'll hang the sign on the music hall together.|And when you come back from the desert, we'll hang the sign on the music hall together.} #sprecher:odile #stimmung:laechelt
 You look at it. The lid is open. #sprecher:erzaehler
 -> END
 
@@ -540,7 +587,7 @@ Miss Odile first. She has your board. #sprecher:remy #stimmung:bitter
     {~My piece from the opening is never quite finished. I play it a little differently every Tuesday.|You hung the sign straight, I measured. Straight enough.|The trumpet sounds better in here than in the gym. The wood sings along.} #sprecher:remy #stimmung:laechelt
     -> END
 }
-{~Want to hear what I'm playing at the opening of the music house? It's not finished yet.|You play like someone who's lost something. I know what that's like: the storm nearly took my trumpet too.|Come to the opening. I'll play, you hang the sign.} #sprecher:remy #stimmung:laechelt
+{~Want to hear what I'm playing at the opening of the music hall? It's not finished yet.|You play like someone who's lost something. I know what that's like: the storm nearly took my trumpet too.|Come to the opening. I'll play, you hang the sign.} #sprecher:remy #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Lou
@@ -599,10 +646,10 @@ Bishops are important for plans. #sprecher:lou #stimmung:laechelt
 
 === lou_alltag ===
 {musikhausOffen:
-    {~My shell shelf stands next to the piano. The shells hear music every day now.|Miss Odile says a plan isn't a sprint. I still like to run, now even through a whole hall.|In the music house I've got my own table with a board from the town. You brought it.} #sprecher:lou #stimmung:laechelt
+    {~My shell shelf stands next to the piano. The shells hear music every day now.|Miss Odile says a plan isn't a sprint. I still like to run, now even through a whole hall.|In the music hall I've got my own table with a board from the town. You brought it.} #sprecher:lou #stimmung:laechelt
     -> END
 }
-{~This shell has eleven ridges, this one twelve. That's a plan, I think.|Miss Odile says a plan isn't a sprint. I still like to run.|When the music house is finished, I'll get a shelf for my shells.} #sprecher:lou #stimmung:laechelt
+{~This shell has eleven ridges, this one twelve. That's a plan, I think.|Miss Odile says a plan isn't a sprint. I still like to run.|When the music hall is finished, I'll get a shelf for my shells.} #sprecher:lou #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Ansehen (Runde 6)
@@ -613,7 +660,7 @@ Bishops are important for plans. #sprecher:lou #stimmung:laechelt
     -> END
 }
 ~ angesehenSpendenkasse = true
-A basket with a note on it: “For the music house.” Inside: coins, a button and a bus ticket. #sprecher:erzaehler
+A basket with a note on it: “For the music hall.” Inside: coins, a button and a bus ticket. #sprecher:erzaehler
 -> END
 
 === notenheft ===

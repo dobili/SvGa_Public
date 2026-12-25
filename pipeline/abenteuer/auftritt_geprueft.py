@@ -42,10 +42,6 @@ GEPRUEFT: dict[str, str] = {
         "(tagsüber und abends auf der Bank an den Gleisen). Die Prüfung liest nur `wenn` aus orte.json "
         "(Befund 16 des Autors, 10.12.2026)"
     ),
-    "ohne_neuaufbau:notzeltjunge:port-delacroix-turnhalle.simultan_runde@portDelacroix.turnhalle": (
-        "Gewollt: Der Junge bleibt nach dem Simultan stehen, während Miss Odile dankt und jedes Kind "
-        "seinen Dollar in die Dose legt; beim nächsten Betreten ist er fort (Befund 15, 10.12.2026)"
-    ),
     "vor_der_tuer:mama:ironwood-kantine.mama_ankunft@ironwood.kantine": (
         "Gewollt (Probelauf Akt 2, 23.12.2026): Mama kommt herein und bleibt auf der Fußmatte in der "
         "Tür stehen, bis alle sie gesehen haben; erst zwei Zeilen später geht sie durch den Raum"

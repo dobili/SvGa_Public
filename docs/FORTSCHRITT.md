@@ -1,3 +1,14 @@
+Stand: 25.12.2026 nachts (Haupt-Chat): **0.4.26 auf beta** (main bleibt 0.4.8). Zusätzlich zu unten: Neuladen mitten
+im Gespräch ohne Verlust und Lebendschach nach dem Neuladen (S2), Drehen gleich nach dem Start (S4), Ghost Town bei
+Nacht und Crossroads bis zum Kaffeehaus (S3, S2), Pflichtrunden mit halbem Punkt für Hilfe und Notausgang ab dem
+vierten Versuch, Schachfunde der Prüfrunde in der App, Einstieg freundlicher (Einzelaufgabe, Stärke, Deckhinweis, Dex),
+Nia aus der Fahrspur, Fahrzeugbögen laden nicht mehr in eine beendete Szene. Schlusslauf: Abenteuer-e2e Chromium,
+6181 App-Tests, 3410 Pipeline-Tests, Simulation 1 bis 3 und Nacht. Entscheidungen der Weihnachtstage: ENTSCHEIDUNGEN.md.
+Nächster Schritt: **0.4.27** liegt lokal als entwurf-0427 (ein-ort, funde, meister, zugerraten, aufholen, kartenblick 1
+und 2, schultuer, scheinwerfer mit verkehr-warten, eilig, Teilen-Knopf, App-Zweig c0821ffb8); es fehlen die Urteile zu
+lektorat, trost, rueckblick, sichtbarkeit-fahrzeug, funde2 (S2), felsrand-ghost (S3), pruefer-grundlage und
+paketfassung (S4); danach voller Lauf, Kartenwächter, privat die gleichnamigen Zweige, Version 0.4.27.
+
 Stand: 24.12.2026 mittags (Haupt-Chat): **0.4.26 für beta** (main bleibt 0.4.8). Darin: Eli als Figur, Straßenbahn
 Silicon Bay mit Schienen im Asphalt und Rampe (Wunsch des Autors), sieben Faktenfehler, „Mom“ im Englischen, Sätze
 nach dem Finale, Hinweis am Leuchtturm, Pfeil zu Mae in Cedar Creek (S3); Mitspieler in Turnhalle und Arena, Kira kommt

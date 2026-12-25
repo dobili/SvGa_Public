@@ -178,6 +178,18 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       vom Finale.
 - [ ] N3570. **App öffnen und neu laden (0.4.26, nur Beta):** Die App sollte auch bei schlechtem Netz nie mehr leer
       bleiben. Klappt das Laden nicht, erscheint ein Hinweis mit dem Knopf „Neu laden“.
+- [ ] N3571. **Neu laden und Drehen (0.4.26, nur Beta):** Lädst du die Seite mitten in einem Gespräch neu oder
+      legst die App weg, geht das Gespräch danach an derselben Stelle weiter. Drehst du das Handy gleich nach dem
+      Start, füllt die Karte sofort das Bild. Nach dem Neuladen im Lebendschach steht deine Figur auf ihrem Feld.
+- [ ] N3572. **Niemand bleibt hängen (0.4.26, nur Beta):** In einer Pflichtrunde zählt eine Aufgabe, die du mit
+      Hilfe löst, einen halben Punkt. Ab dem vierten Versuch genügt die Hälfte der Punkte, die Karte sagt es dir.
+- [ ] N3573. **Freundlicher Einstieg (0.4.26, nur Beta):** Nach einer einzelnen Aufgabe steht „Gelöst!“ oder „Das war
+      es noch nicht.“ statt einer Punktzahl. Deine Spielstärke wird dir erst nach einer Partie erklärt, die du nicht
+      verloren hast. Vor der ersten Partie nennt die Kartenwahl nur, was du schon kennst. Dex stellt beim ersten Mal
+      höchstens fünf Aufgaben.
+- [ ] N3574. **Schachübungen in der App (0.4.26, nur Beta):** Die Quadratregel wertet es richtig, wenn der König den
+      Bauern sofort schlägt. Zwölf Strukturaufgaben, deren Plan nicht zur Stellung passte, sind entfernt. Zwei
+      Taktikaufgaben nehmen jetzt auch die zweite richtige Lösung an.
 - [ ] N3563. **Räder, Zug und Feuer (0.4.25, nur Beta, deine Wünsche):** Beim Aufsteigen aufs Rad bleibt dein
       Kopf gleich groß, abgestellte Räder sind kleiner. Am Bahndamm hinter Cedar Creek fährt der Güterzug
       wirklich vorbei. Lagerfeuer flackern, nachts leuchten sie.

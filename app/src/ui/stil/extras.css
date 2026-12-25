@@ -189,13 +189,19 @@
   font-size: var(--groesse-mittel);
   font-weight: 600;
   line-height: 1.2;
+  /* So breit wie die Kachel, nie wie ihr längstes Wort: Ohne Silbentrennung (WebKit ohne Wörterbuch)
+     ragte „Schachbrettkante“ bei 320 Pixeln hinaus. „anywhere“ bricht dann im Wort, wo Platz endet. */
+  max-width: 100%;
+  min-width: 0;
+  -webkit-hyphens: auto;
   hyphens: auto;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 /* Titel trennen nur an den weichen Trennstellen der Texte („Endspiel-kenner“), nicht nach der
    Silbenregel des Browsers („Endspielken-ner“, Selbstprüfung N2950, 6.12.2026). */
 .extrakachel-art-titel .extrakachel-name {
+  -webkit-hyphens: manual;
   hyphens: manual;
 }
 

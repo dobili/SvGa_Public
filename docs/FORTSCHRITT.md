@@ -1,3 +1,12 @@
+Stand: 25.12.2026 abends (Haupt-Chat): **0.4.30 ist auf main** (seit 25.12.; main höchstens alle zwei Tage).
+**0.4.31 für beta.** Darin: Spielkarten nach der Stellungnahme des App-Chats (s4/karten1 bis karten4, schluss/kartentexte),
+Warten um 1 oder 2 Stunden, Nachtpfeil, Pelikane, Stärkesatz (S4); Eingänge lösen beim Hineingehen aus, Akt-1- und
+Akt-2-Feinschliff, Kreidespringer (S2); Schnellstraße, Bürostühle, Nacharbeit, Winter ohne Schnee im Süden, Felsrand,
+Ambrose-Porträt, Busse (S3); App-Werkzeuge Abzählen (App-Chat). Urteile alle „besser“. Gewollte Kartenänderungen: privat
+arbeit/version-0431/gewollt.json. Folgt in 0.4.32: schluss/werkbank-0430 (Simultan-Umweg, Werkbank, Aushang, Wüstenzug),
+schluss/reisezeichen-0430, Benefiz-Simultan mit Uhren, Startwertung für starke Spieler (s4/startwertung-0430),
+s3/ausdruck-0430 (nach Nachbesserung „bitter“), s3/sammel-0430, Gehbild-Probe.
+
 Stand: 25.12.2026 vormittags (Haupt-Chat): **0.4.29 für beta** (main bleibt 0.4.8). Darin: Englisch-Durchgang mit
 Heldin und Victoria (S2, schluss/englisch-0428 557bab7a1), kleine App-Punkte für schmale Bildschirme und Kursstand in der
 Datensicherung (S4, s4/main-klein 6c48b2805); Urteile „besser“ (Verifizierer 2). Gewollte Kartenänderungen: privat

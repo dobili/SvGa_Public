@@ -1,5 +1,28 @@
 {
-  "entwurf": null,
+  "entwurf": {
+    "app": {
+      "de": [
+        "Beim Abzählen von Angreifern und Verteidigern rechnen die Werkzeuge jetzt genauer, auch bei gefesselten Figuren."
+      ],
+      "en": [
+        "When counting attackers and defenders, the tools are now more precise, also with pinned pieces."
+      ]
+    },
+    "spiel": {
+      "de": [
+        "Die Spielkarten im Schach-Abenteuer erklären jetzt genauer, was auf dem Brett los ist, und kosten nichts, wenn sie nichts zu sagen haben.",
+        "Im Menü kannst du jetzt auch eine oder zwei Stunden warten.",
+        "Ziele in Häusern findest du leichter: Viele Aufgaben beginnen von selbst, sobald du durch die Tür gehst.",
+        "Vögel fliegen sauber auf, Felsränder und Porträts sind ausgebessert, und der Süden hat einen Winter ohne Schnee."
+      ],
+      "en": [
+        "The cards in the chess adventure now explain more precisely what is happening on the board, and cost nothing when they have nothing to say.",
+        "In the menu you can now also wait for one or two hours.",
+        "Goals inside buildings are easier to find: many tasks start by themselves as soon as you walk through the door.",
+        "Birds take off cleanly, cliff edges and portraits have been touched up, and the south has a winter without snow."
+      ]
+    }
+  },
   "versionen": [
     {
       "version": "0.4.30",

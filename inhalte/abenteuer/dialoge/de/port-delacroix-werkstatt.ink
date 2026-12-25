@@ -146,7 +146,7 @@ Du musst lachen. {versoehnungGesehen:Ambrose auch.|Es ist das erste Mal seit der
     - odileHandGegeben:
         „Papa ist da drüben“, sagt sie, ohne aufzusehen. #sprecher:erzaehler
     - stunde >= 7 and stunde < 9:
-        „Papa trinkt noch Kaffee im Café am Kai“, sagt sie, ohne aufzusehen. „Um neun ist er wieder da.“ #sprecher:erzaehler
+        „Papa holt sich noch einen Kaffee“, sagt sie, ohne aufzusehen. „Um neun ist er wieder da.“ #sprecher:erzaehler
     - stunde >= 12 and stunde < 13:
         „Papa holt sich ein Beignet“, sagt sie, ohne aufzusehen. „Um eins ist er wieder da.“ #sprecher:erzaehler
     }

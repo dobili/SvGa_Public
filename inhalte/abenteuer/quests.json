@@ -3999,7 +3999,8 @@
           "text": "quest.lebendschach.schritt2",
           "ereignis": {
             "art": "dialog",
-            "knoten": "weg-crossroads-pinewood.lebendschach_ende"
+            "knoten": "weg-crossroads-pinewood.lebendschach_ende",
+            "variable": "lebendschachBelohnt"
           },
           "ziel": {
             "karte": "wegCrossroadsPinewood.riesenbaeume",

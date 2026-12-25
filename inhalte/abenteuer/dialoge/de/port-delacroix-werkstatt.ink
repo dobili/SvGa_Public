@@ -49,6 +49,8 @@ VAR versoehnungGesehen = false
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
 VAR tageszeit = "tag"
+// Stunde der Spieluhr (0 bis 23), setzt die App (regeln/dialogvariablen.ts).
+VAR stunde = 14
 
 // ---------------------------------------------------------------- Henri
 
@@ -115,7 +117,7 @@ Mein Vater hätte ihn sehr gemocht. #sprecher:ambrose #stimmung:still
 - -> tuer
 
 = tuer
-Am Laptop schiebt das Mädchen einen Kopfhörer vom Ohr. Fünfzehn vielleicht, ein Skateboard lehnt an ihrem Stuhl. #sprecher:erzaehler #musik:celeste
+Am Laptop schiebt das Mädchen einen Kopfhörer vom Ohr. Fünfzehn vielleicht, ein Skateboard lehnt neben ihr am Tisch. #sprecher:erzaehler #musik:celeste
 Papa, wo ist mein Ladekabel … Schach? #sprecher:celeste #stimmung:ueberrascht
 Das ist doch was für alte Leute. #sprecher:celeste #stimmung:ueberrascht
 {abschiedGesehen: -> END}
@@ -139,6 +141,15 @@ Du musst lachen. {versoehnungGesehen:Ambrose auch.|Es ist das erste Mal seit der
 {
 - not fotoAmbroseGesehen:
     Ein Mädchen mit Kopfhörern tippt auf einem Laptop. Sie nickt dir zu und tippt weiter. #sprecher:erzaehler
+    // Befund des Autors (25.12.2026, IMG_3077): mittags war Henri fort, und hier stand man ohne Erklärung.
+    {
+    - odileHandGegeben:
+        „Papa ist da drüben“, sagt sie, ohne aufzusehen. #sprecher:erzaehler
+    - stunde >= 7 and stunde < 9:
+        „Papa trinkt noch Kaffee im Café am Kai“, sagt sie, ohne aufzusehen. „Um neun ist er wieder da.“ #sprecher:erzaehler
+    - stunde >= 12 and stunde < 13:
+        „Papa holt sich ein Beignet“, sagt sie, ohne aufzusehen. „Um eins ist er wieder da.“ #sprecher:erzaehler
+    }
     -> END
 - ausgangPortDelacroixCeleste == "" or ausgangPortDelacroixCeleste == "abgebrochen": -> celeste_angebot
 // Eigener Merker statt ambroseSprichtWieder: Den setzt auch der Canyon (weg-delacroix-desert.ink);

@@ -963,8 +963,8 @@
      "id": 11,
      "name": "celeste",
      "type": "figur",
-     "x": 208,
-     "y": 128,
+     "x": 240,
+     "y": 176,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -973,7 +973,12 @@
       {
        "name": "blick",
        "type": "string",
-       "value": "rechts"
+       "value": "oben"
+      },
+      {
+       "name": "versatz",
+       "type": "string",
+       "value": "6,0"
       }
      ]
     },

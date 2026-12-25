@@ -37,6 +37,8 @@ const MIT_GESPRAECH = ["partie", "aufgaben", "dialog"];
 
 /** Bewusst offene Stellen: „quest#schritt“ (ab 0) → Grund. */
 const AUSNAHMEN = {
+  "mapleFalls.samsDame#0":
+    "Sam will zuerst die Pflichtpartie des Clubs spielen und beginnt sie; danach folgen die Aufgaben.",
   "mapleFalls.samsDame#1":
     "Sam will zuerst die Pflichtpartie des Clubs spielen und beginnt sie; danach folgt die Revanche.",
   "wegGhostCapital.finchJagd#0":

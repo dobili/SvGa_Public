@@ -189,8 +189,9 @@
     },
     {
       "name": "celeste",
-      "feld": [13, 8],
-      "blick": "rechts"
+      "feld": [15, 11],
+      "versatz": [6, 0],
+      "blick": "oben"
     }
   ],
   "belebung": [],

@@ -100,7 +100,7 @@ Das Geländer des Stegs liegt abgeschraubt auf der Mauer. Ein Schild: „Herbstw
 {not amplatz: -> ruben_unterwegs}
 {rubenGetroffen: -> kai_auswahl}
 ~ rubenGetroffen = true
-Ein Mann mit Schiffermütze steht am Kai und sieht zu seinem Kahn hinüber. #sprecher:erzaehler
+Ein Mann mit Schiffermütze sitzt am Kai und sieht zu seinem Kahn hinüber. #sprecher:erzaehler
 Ruben Castellano. Kapitän der Ashford Belle. #sprecher:ruben #stimmung:laechelt
 Ein Kahn, der nicht fährt, ist ein Haus ohne Leute. #sprecher:ruben #stimmung:laechelt
 -> kai_auswahl

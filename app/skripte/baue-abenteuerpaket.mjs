@@ -5,7 +5,7 @@
 // ausgeliefert wird ein Paket mit Verzeichnisdatei (Version, Dateien, Prüfsummen), das die App
 // erst auf Wunsch in ihren Cache lädt. public/abenteuer/ ist erzeugt und in .gitignore.
 // Schritte: Daten kopieren, Ink-Dialoge mit dem Compiler von inkjs nach JSON übersetzen,
-// Platzhaltergrafik zeichnen (Schritt 5: bis die LimeZu-Kacheln da sind), paket.json schreiben.
+// Platzhaltergrafik zeichnen (Schritt 5: bis die LimeZu-Kacheln da sind), paketverzeichnis.json schreiben.
 // Aufruf: node skripte/baue-abenteuerpaket.mjs (läuft in „npm run vorbereiten“).
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -380,7 +380,9 @@ async function main() {
     // Nur das Grundpaket; Ton aller Akte lädt das Spiel nach (paket/aktton.ts).
     bytes: dateien.filter((d) => !d.akt).reduce((summe, d) => summe + d.bytes, 0),
   };
-  await writeFile(join(ZIEL, "paket.json"), JSON.stringify(verzeichnis, null, 1));
+  // Nicht mehr „paket.json“: Daran erkannten Apps bis 0.4.26 jede neue Version und luden sie auch,
+  // wenn sie zu neu für sie war (src/abenteuer/schnittstelle/paket.ts, ALTES_VERZEICHNIS).
+  await writeFile(join(ZIEL, "paketverzeichnis.json"), JSON.stringify(verzeichnis, null, 1));
   console.log(
     `Abenteuerpaket ${verzeichnis.version}: ${dateien.length} Dateien, ${(verzeichnis.bytes / 1024).toFixed(0)} KB; ` +
       `${moebelzahlen.moebel} Möbel auf ${moebelzahlen.boegen} Bögen je Ort (${moebelzahlen.doppelt} doppelt).`,

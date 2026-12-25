@@ -77,7 +77,7 @@ describe("Abenteuerpaket: Musik beim Abspielen laden", () => {
     nachbau = cacheNachbau();
     nachbau.speicher.set(
       "abenteuer-1",
-      new Map([[`${BASIS}paket.json`, JSON.stringify(VERZEICHNIS)]]),
+      new Map([[`${BASIS}paketverzeichnis.json`, JSON.stringify(VERZEICHNIS)]]),
     );
     const fenster = { location: { href: "http://localhost/app/" }, caches: nachbau.caches };
     vi.stubGlobal("window", fenster);
@@ -115,7 +115,9 @@ describe("Abenteuerpaket: Musik beim Abspielen laden", () => {
   });
 
   it("eine fehlende Datei hält die übrigen nicht auf; der nächste Lauf holt nur sie", async () => {
-    nachbau.speicher.get("abenteuer-1")?.set(`${BASIS}paket.json`, JSON.stringify(ZWEI_GERAEUSCHE));
+    nachbau.speicher
+      .get("abenteuer-1")
+      ?.set(`${BASIS}paketverzeichnis.json`, JSON.stringify(ZWEI_GERAEUSCHE));
     let gesperrt = true;
     vi.stubGlobal("fetch", (adresse: string) => {
       abrufe.push(adresse);
@@ -145,7 +147,7 @@ describe("Abenteuerpaket: Musik beim Abspielen laden", () => {
   it("lädt im Hintergrund nur die Fassung der gewählten Figur", async () => {
     nachbau.speicher
       .get("abenteuer-1")
-      ?.set(`${BASIS}paket.json`, JSON.stringify(MIT_HELDENBILDERN));
+      ?.set(`${BASIS}paketverzeichnis.json`, JSON.stringify(MIT_HELDENBILDERN));
     const { ladeAktton } = await import("./aktton");
     expect(await ladeAktton(1, undefined, "heldin-0")).toBe(true);
     expect(abrufe).toEqual([`${BASIS}bilder/zeugnis.heldin.webp`]);
@@ -189,7 +191,7 @@ describe("Abenteuerpaket: nur eine Tonfassung je Gerät", () => {
     const nachbau = cacheNachbau();
     nachbau.speicher.set(
       "abenteuer-1",
-      new Map([[`${BASIS}paket.json`, JSON.stringify(MIT_OPUS)]]),
+      new Map([[`${BASIS}paketverzeichnis.json`, JSON.stringify(MIT_OPUS)]]),
     );
     vi.stubGlobal("window", {
       location: { href: "http://localhost/app/" },

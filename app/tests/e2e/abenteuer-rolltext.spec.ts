@@ -47,6 +47,22 @@ async function oeffneGespraech(page: Page): Promise<void> {
   await expect(page.getByTestId("abenteuer-dialog")).toBeVisible({ timeout: 10_000 });
 }
 
+/**
+ * Wartet, bis das sanfte Rollen steht. Eine feste halbe Sekunde reichte auf einem ausgelasteten
+ * Rechner nicht: Das Rollen endete zwischen Blick auf den Pfeil und Tipp, und der Tipp ging schon
+ * zum nächsten Satz (25.12.2026).
+ */
+async function rollenFertig(page: Page): Promise<void> {
+  const stelle = () => page.getByTestId("abenteuer-dialog").evaluate((f) => f.scrollTop);
+  let [vorher, ruhig] = [-1, 0];
+  while (ruhig < 3) {
+    await page.waitForTimeout(150);
+    const jetzt = await stelle();
+    ruhig = jetzt === vorher ? ruhig + 1 : 0;
+    vorher = jetzt;
+  }
+}
+
 for (const [breite, hoehe] of [
   [667, 375],
   [568, 320],
@@ -78,7 +94,7 @@ for (const [breite, hoehe] of [
         });
       for (let i = 0; i < TIPPS && (await mehr.count()) > 0; i++) {
         await (i % 2 ? text : weiter).click();
-        await page.waitForTimeout(500);
+        await rollenFertig(page);
       }
       await expect(mehr).toHaveCount(0);
       // Noch derselbe Satz, sein Ende steht frei über „Weiter“.

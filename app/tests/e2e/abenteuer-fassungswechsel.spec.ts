@@ -54,14 +54,14 @@ test("Neue Fassung lädt nicht: mit der vorhandenen weiterspielen, später lädt
   page,
 }) => {
   await starteMitStand(page, GRUNDSTAND);
-  const antwort = await page.request.get("/abenteuer/paket.json");
+  const antwort = await page.request.get("/abenteuer/paketverzeichnis.json");
   const verzeichnis = (await antwort.json()) as Verzeichnis;
   // Die neue Fassung hat eine Datei mehr; sie kommt zuerst nicht an.
   const inhalt = "neu";
   const sha256 = createHash("sha256").update(inhalt).digest("hex");
   const neu = { pfad: "texte/probe.txt", bytes: 3, sha256, gruppe: "texte", staffel: 1 };
   const dateien = [...verzeichnis.dateien, neu];
-  await page.route("**/abenteuer/paket.json", (weg) =>
+  await page.route("**/abenteuer/paketverzeichnis.json", (weg) =>
     weg.fulfill({ json: { ...verzeichnis, version: "neue-fassung", dateien } }),
   );
   let gesperrt = true;

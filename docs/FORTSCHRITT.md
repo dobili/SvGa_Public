@@ -1,3 +1,10 @@
+Stand: 25.12.2026 vormittags (Haupt-Chat): **0.4.29 für beta** (main bleibt 0.4.8). Darin: Englisch-Durchgang mit
+Heldin und Victoria (S2, schluss/englisch-0428 557bab7a1), kleine App-Punkte für schmale Bildschirme und Kursstand in der
+Datensicherung (S4, s4/main-klein 6c48b2805); Urteile „besser“ (Verifizierer 2). Gewollte Kartenänderungen: privat
+arbeit/version-0429/gewollt.json. Folgt in 0.4.30: Aktseite (s4/aktseite-0429 0193d1f26) und Querformat/verlorene
+Partien (s4/quer-verloren-0429) nach dem Urteil, Baum und Schleusentor (s3/befunde2-2512), schluss/quer-0430.
+Dem Autor liegt eine Auswahlmappe vor (privat arbeit/auswahl-2512): Umschlag, Figurenentwürfe, Nova, Victoria, Wohnwagen.
+
 Stand: 25.12.2026 morgens (Haupt-Chat): **0.4.28 für beta** (main bleibt 0.4.8). Darin: Fundlisten 3 und 4 und
 „Ambrose schweigt“ (S2, schluss/funde4-0428 enthält funde3, ambrose-stille und S4s Sitzplatzprüfer), Slick doppelt (S4).
 Urteile alle „besser“ (Verifizierer 2). Gewollte Kartenänderungen: privat arbeit/version-0428/gewollt.json.

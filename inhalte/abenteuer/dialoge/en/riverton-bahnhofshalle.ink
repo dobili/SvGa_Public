@@ -109,7 +109,7 @@ Now it's right. And I'll give you an extra minute, for the day you need it. #spr
 He reaches into his vest pocket and puts something in your hand. A small brass magnifying glass, the folding kind, rubbed shiny. #sprecher:erzaehler
 Fifty years of clockwork. You don't see the gears with it. #sprecher:harlan #stimmung:nachdenklich
 You see where it catches. #sprecher:harlan #stimmung:nachdenklich
-With me: I think too long. You're allowed to know that. #sprecher:harlan #stimmung:nachdenklich
+In my case, I think too long. You're allowed to know that. #sprecher:harlan #stimmung:nachdenklich
 Most don't want to know; they just want to be faster. #sprecher:harlan #stimmung:nachdenklich
 {ambroseDa():
     An honest tool. It only shows what is there anyway. #sprecher:ambrose #stimmung:laechelt
@@ -181,7 +181,7 @@ Slow is a speed too. Again? #sprecher:harlan #stimmung:laechelt
 // vorteil. Vorher ging es in harlan_nach_sieg mit „gewonnen“ und Karte (schwacher Spieler im
 // Spieler-Durchlauf, 19.11.2026).
 === harlan_nach_remis ===
-A draw. The train is on time, but no faster – again? #sprecher:harlan #stimmung:laechelt
+A draw. The train is on time, but no faster. One more? #sprecher:harlan #stimmung:laechelt
 + [“Again.”]
     ~ beginnePartie("riverton.harlan")
     -> END
@@ -309,7 +309,7 @@ With every stroke the hall grows brighter, and the echo turns into hooves on cob
     -> END
 
 === uhr_wieder ===
-Juno yawns. The clock ticks loudly in the empty hall. #sprecher:erzaehler
+Juno yawns. The clock ticks loudly. #sprecher:erzaehler
 {ambroseDa():
     The coffeehouse is still waiting. Come. #sprecher:ambrose #stimmung:laechelt
 }
@@ -338,7 +338,7 @@ They wouldn't have to hope. #sprecher:ambrose #stimmung:nachdenklich
 {held}. What if they could play the game I never played? #sprecher:ambrose #stimmung:fern
 * [“I don't know.”]
 * [Stay silent]
-- Juno gets up and comes over. She looks at you, tired, then more closely. #sprecher:erzaehler #gehe:juno>13,4
+- Juno gets up and comes over. She looks at you, tired, then more closely. #sprecher:erzaehler #gehe:juno>13,3
 You're so quiet. Something wrong? #sprecher:juno #stimmung:nachdenklich
 * [“No.”]
 - She doesn't believe you. She doesn't write anything down. #sprecher:erzaehler
@@ -359,7 +359,7 @@ Newspapers from three states, a rack of lemonade, and right at the top a shelf o
 - zeitungsausschnittGefunden: -> odum_aufgabe
 }
 ~ zeitungsausschnittGefunden = true
-Behind the newspaper rack a yellowed clipping is stuck: a chess column, a puzzle, and below it in pencil “E. O.”. #sprecher:erzaehler
+Behind the newspaper rack a yellowed clipping is stuck: a chess column, a puzzle, and below it in pencil “E. O.” #sprecher:erzaehler
 ~ gibFund("zeitungsausschnitt")
 {not popsGetroffen:
     The man behind the newsstand leans over. #sprecher:erzaehler

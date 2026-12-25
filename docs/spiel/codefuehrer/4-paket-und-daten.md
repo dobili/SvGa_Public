@@ -12,7 +12,7 @@ Das Spiel kommt nicht mit der App, sondern als Zusatzpaket, das der Leser auf Wu
    Paketbau eigene Platzhalter.
 3. **Paketbau**: `app/skripte/baue-abenteuerpaket.mjs` (Teil von `npm run vorbereiten`) kopiert die
    Daten, übersetzt die Ink-Dialoge, legt Möbel zusammen, wandelt Bilder nach WebP und schreibt
-   `paket.json` mit Version, Dateien und Prüfsummen nach `app/public/abenteuer/` (erzeugt, nicht
+   `paketverzeichnis.json` mit Version, Dateien und Prüfsummen nach `app/public/abenteuer/` (erzeugt, nicht
    im Repository).
 
 Die Tondateien bekommen beim Bau eine Opus-Fassung neben die AAC-Datei

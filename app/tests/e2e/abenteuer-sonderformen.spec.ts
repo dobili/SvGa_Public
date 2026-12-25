@@ -68,7 +68,7 @@ for (const fall of FAELLE) {
     // Eigene Gesamtfrist statt test.slow (180 s): Paket, Gespräch, Bot und Rückweg können unter Last je
     // eine halbe Minute brauchen.
     test.setTimeout(4 * FRIST_MS);
-    await page.route("**/abenteuer/paket.json", async (r) => {
+    await page.route("**/abenteuer/paketverzeichnis.json", async (r) => {
       const antwort = await r.fetch();
       const verzeichnis = (await antwort.json()) as { dateien: { pfad: string }[] };
       verzeichnis.dateien = verzeichnis.dateien.filter((d) => d.pfad !== "daten/begegnungen.json");

@@ -16,6 +16,8 @@ import { feldVon } from "./abenteuer-karte";
 const LAUFZEIT_MS = 1400;
 /** Abstand des Starts zum Statisten in Kacheln. */
 const ANLAUF = 2;
+/** Spieluhr um 22 Uhr (Minuten): Slick sitzt nur nachts auf der Bank (Szene, seit 25.12.2026). */
+const NACHTS = 22 * 60;
 
 /** Spielstand in der Bahnhofshalle, `ANLAUF` Kacheln unter dem Statisten, Blick nach oben. */
 function standUnter(feld: { x: number; y: number }, variablen: Record<string, number>): object {
@@ -51,7 +53,10 @@ test("der Held läuft nicht durch die Schaffnerin und kann sie ansprechen", asyn
 test("Slick auf der Bank in der Bahnhofshalle antwortet", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Laufen mit gehaltener Taste nur in Chromium");
   const slick = feldVon("riverton-bahnhofshalle-slick-auf-der-bank", "slickAufDerBank");
-  await starteMitStand(page, standUnter(slick, { nadelIronwood: 1 }));
+  await starteMitStand(page, {
+    ...standUnter(slick, { nadelIronwood: 1 }),
+    spieluhr: NACHTS,
+  });
   expect(await laufeHoch(page)).toBe(`${slick.x},${slick.y + 1}`);
   await page.getByTestId("abenteuer-aktion").click();
   await expect(page.getByText("Gegen mich selbst verliere ich nie.")).toBeVisible();

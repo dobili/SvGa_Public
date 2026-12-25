@@ -91,7 +91,7 @@ async function drossle(seite: Page, kontext: BrowserContext): Promise<void> {
 
 /**
  * Zählt die Dateien des Pakets, die unter /abenteuer/ angefragt wurden, mit ihrer Größe laut
- * paket.json (die Größenangaben des Browsers fehlen bei Abrufen des Service Workers oft).
+ * paketverzeichnis.json (die Größenangaben des Browsers fehlen bei Abrufen des Service Workers oft).
  */
 function zaehler(kontext: BrowserContext): {
   bytes: () => number;
@@ -100,7 +100,10 @@ function zaehler(kontext: BrowserContext): {
 } {
   const dateien = (
     JSON.parse(
-      readFileSync(new URL("../../public/abenteuer/paket.json", import.meta.url), "utf8"),
+      readFileSync(
+        new URL("../../public/abenteuer/paketverzeichnis.json", import.meta.url),
+        "utf8",
+      ),
     ) as { dateien: { pfad: string; bytes: number; gruppe: string; akt?: number }[] }
   ).dateien;
   const groessen = new Map<string, number>(dateien.map((d) => [d.pfad, d.bytes]));

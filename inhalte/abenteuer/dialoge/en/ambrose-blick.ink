@@ -1078,7 +1078,7 @@ And the coffee comes from a house that itself looks like a cup. They clearly wan
 * [You'll never find your way around here. #gedanke]
     Yes, you will. In every city the widest street leads to the most important house. It was always so. #sprecher:ambrose #stimmung:stolz
 * [There are stairs going underground. #gedanke]
-    To a railway in the cellar, I presume. You bury your trains. I won't ask why. #sprecher:ambrose #stimmung:ueberrascht
+    To a railroad in the cellar, I presume. You bury your trains. I won't ask why. #sprecher:ambrose #stimmung:ueberrascht
 * [Are you excited? #gedanke]
     The way I was before my first tournament. Don't tell anyone. Nobody can ask you anyway. #sprecher:ambrose #stimmung:laechelt
 - -> END

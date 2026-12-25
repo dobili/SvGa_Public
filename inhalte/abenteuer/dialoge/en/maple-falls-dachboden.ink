@@ -346,7 +346,7 @@ Black is to move and can go nowhere. No check, no move: that is a draw. Annoying
 Castling. Once in the game, king and rook may move together. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade
 The king steps two squares to the side, and the rook comes to stand right beside him on the other side. #sprecher:ambrose #stimmung:laechelt #brett:regelRochade.1
 That only works if neither has moved yet and nothing stands in between. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
-And the king may not be in check, nor step onto an attacked square on his way. To the other side it is called queenside castling. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
+And the king may not be in check, nor step onto an attacked square on his way. On the other side, it is called queenside castling. #sprecher:ambrose #stimmung:nachdenklich #brett:regelRochade.1
 ->->
 
 === regel_en_passant ===
@@ -383,7 +383,7 @@ Do you want to try it yourself? A mate in a single move. #sprecher:ambrose #stim
 // an (Knoten ambrose, probe_fortsetzen), statt ohne Einschätzung zur ersten Partie zu springen.
 === probe_matt ===
 ~ probeOffen = true
-White to move gives mate, with one single move. Show me. #sprecher:ambrose #stimmung:laechelt
+It's White's move, and White can mate in a single move. Show me. #sprecher:ambrose #stimmung:laechelt
 ~ beginneAufgaben("mapleFalls.ambroseMatt")
 -> END
 
@@ -410,7 +410,7 @@ Where were we? Right, you wanted to show me something. #sprecher:ambrose #stimmu
     * [“Show me.”]
         -> probe_grundreihe
 - else:
-    The rook goes all the way back, and the king is stuck behind his own pawns. That kind of mate is called a back-rank mate. #sprecher:ambrose #stimmung:laechelt
+    The rook goes all the way to the last rank, and the king is stuck behind his own pawns. That kind of mate is called a back-rank mate. #sprecher:ambrose #stimmung:laechelt
     Now you know it. That is something already. #sprecher:ambrose #stimmung:laechelt
     -> probe_schluss
 }
@@ -714,7 +714,7 @@ I'd have told him about Morphy, and he'd have fallen asleep. #sprecher:ambrose #
 {not (gefundenPavillonspringer or gefundenZahnrad or gefundenMuschelMitLoch or gefundenLeuchtturmlinse): The windowsill is still empty. There's room here for everything you'll find.|You look at everything you've found along the way. The room tells the story of the journey.} #sprecher:erzaehler
 {gefundenPavillonspringer: In front stands the knight from the pavilion, its mane chipped. #sprecher:erzaehler}
 {gefundenZahnrad: Next to it the little cog, dark with old oil. #sprecher:erzaehler}
-{gefundenMuschelMitLoch: The shell with the hole. If you look through it, the garden turns round. #sprecher:erzaehler}
+{gefundenMuschelMitLoch: The shell with the hole. If you look through it, the whole garden looks round. #sprecher:erzaehler}
 {gefundenLeuchtturmlinse: On the far right, the lens from the lighthouse. It throws a small rainbow onto the wall. #sprecher:erzaehler}
 ~ zeigeFensterbank()
 -> END

@@ -16,6 +16,7 @@
  * ton/tonangaben.ts (Tabellen einmalig und Anhebung), ton/puffervorrat.ts (Budget der dekodierten
  * Puffer: Ohne Grenze wuchs der Speicher in langen Sitzungen mit jeder Karte).
  */
+import { imHintergrund } from "../../app/tonruhe";
 import { raumpegel } from "./geraeuschraum";
 import { motivFuer } from "./motive";
 import {
@@ -230,6 +231,7 @@ export class Tonspieler {
    * spielt es mit der Musik (Regler „Musik“). Mit `wie` beginnt eine Datei später und spielt leiser (Zug, der schon nah ist).
    */
   async spieleEinmal(angabe: string, wie?: Einmalklang): Promise<void> {
+    if (imHintergrund()) return; // sonst klänge alles Verpasste bei der Rückkehr auf einmal
     const motiv = motivFuer(angabe);
     if (motiv) {
       spieleMotiv(this.ctx, this.gesamt.musik, motiv);
@@ -239,7 +241,7 @@ export class Tonspieler {
       this.holePuffer("klang", angabe),
       this.tabellen(),
     ]);
-    if (!geladen) return;
+    if (!geladen || imHintergrund()) return;
     const quelle = this.ctx.createBufferSource();
     quelle.buffer = geladen.puffer;
     const ziel = klangziel(this.ctx, this.gesamt.geraeusche, wie);

@@ -61,11 +61,11 @@ function sprecherUndStimmungen(): Set<string> {
 }
 
 /**
- * Die Pfade des gebauten Pakets (public/abenteuer/paket.json, PNG liegt dort als WebP); ohne
+ * Die Pfade des gebauten Pakets (public/abenteuer/paketverzeichnis.json, PNG liegt dort als WebP); ohne
  * gebautes Paket die Quellen in inhalte/abenteuer (dann nur die SVG).
  */
 function paketpfade(): ReadonlySet<string> {
-  const verzeichnis = new URL("public/abenteuer/paket.json", APP);
+  const verzeichnis = new URL("public/abenteuer/paketverzeichnis.json", APP);
   if (existsSync(verzeichnis)) {
     const paket = JSON.parse(readFileSync(verzeichnis, "utf8")) as { dateien: { pfad: string }[] };
     return new Set(paket.dateien.map((d) => d.pfad));

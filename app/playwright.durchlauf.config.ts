@@ -35,6 +35,7 @@ export default defineConfig({
     "tagebuchfoto.spec.ts",
     "ansprechprobe.spec.ts",
     "neuladeprobe.spec.ts",
+    "umstiegsprobe.spec.ts",
     "tierfoto.spec.ts",
     "verkehrszeuge.spec.ts",
     "gucklochprobe.spec.ts",

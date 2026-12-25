@@ -336,6 +336,9 @@ Netzzugang der Cloud-Umgebung: „Voll“. npm und PyPI sind erreichbar, es gilt
    (Entscheidung V2, 19.10.2026). Vorher immer alle Prüfungen bestehen lassen und die
    Versionsnummer erhöhen. Der Autor erlaubt ausdrücklich (14.10.2026), nach `main` zu pushen,
    wenn es sinnvoll ist; der übliche Weg führt seit der Beta aber über `beta`.
+   Seit es Leser gibt (Wunsch des Autors, 25.12.2026): `main` höchstens alle zwei Tage (zuletzt
+   0.4.30 am 25.12.2026); früher nur für Fehler, die Spiel oder App sonst kaputt machen. Alles
+   andere sammelt sich auf `beta`.
 5. Schutz vor Arbeitsverlust: Teilschritte, die in eine Sitzung passen. Nach jedem Teilschritt
    committen und pushen, spätestens nach etwa 30 Minuten. `docs/FORTSCHRITT.md` hält fest, was fertig
    ist, was offen ist und den genauen nächsten Schritt. Im claude.ai-Projekt hält

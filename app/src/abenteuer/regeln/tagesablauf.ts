@@ -258,6 +258,14 @@ function hatEditorzustand(o: Kartenobjekt): boolean {
   return (o.properties ?? []).some((p) => p.name === "zustand" || p.name === "standbild");
 }
 
+/** Bildname eines Statisten als Personenname. Beispiel: „skater-jo“ → „skaterJo“; ohne Bild null. */
+function statistenperson(o: Kartenobjekt): string | null {
+  if (o.type !== "statist") return null;
+  const bild = o.properties?.find((p) => p.name === "bild")?.value;
+  if (typeof bild !== "string") return null;
+  return bild.replace(/-([a-z])/g, (_, buchstabe: string) => buchstabe.toUpperCase());
+}
+
 /** Was die Aufstellung braucht: Karte, Stunde, Zuordnung, Festgehaltene und Abläufe. */
 export interface Aufstellung {
   readonly karte: string;
@@ -328,10 +336,14 @@ export function nachTagesablauf<T extends object>(karte: T, a: Aufstellung): T {
     const objekt = eigenes ? { ...eigenes, name: ersatz.name } : ersatz;
     neu.push({ ...objekt, properties: [...(objekt.properties ?? []), ...platz] });
   }
+  // Zeigt die Kartenfassung die Person schon als Statisten, gilt die Figur der Uhr (man kann sie
+  // ansprechen). Beispiel: Slick saß abends zweimal auf der Bank im Bahnhof (Befund 25.12.2026).
+  const gestellt = new Set(neu.map((o) => a.zuordnung.get(String(o.name)) ?? String(o.name)));
+  const doppelt = (o: Kartenobjekt): boolean => gestellt.has(statistenperson(o) ?? "");
   let eingefuegt = false;
   const gefiltert = ebenen.map((e) => {
     if (!e.objects) return e;
-    const objekte = e.objects.filter((o) => !beweglich(o) && !anderswo(o));
+    const objekte = e.objects.filter((o) => !beweglich(o) && !anderswo(o) && !doppelt(o));
     if (e.name !== "ausloeser" || eingefuegt) return { ...e, objects: objekte };
     eingefuegt = true;
     return { ...e, objects: [...objekte, ...neu] };

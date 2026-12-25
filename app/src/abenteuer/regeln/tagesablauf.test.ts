@@ -159,6 +159,32 @@ describe("Tagesablauf", () => {
     ]);
   });
 
+  it("stellt niemanden doppelt hin, den die Kartenfassung schon als Statisten zeigt", () => {
+    // Befund 25.12.2026: Slick saß um 22 Uhr zweimal auf der Bank im Bahnhof von Riverton.
+    const statist = (name: string, bild: string) => ({
+      name,
+      type: "statist",
+      x: 48,
+      y: 192,
+      properties: [{ name: "bild", value: bild }],
+    });
+    const objekte = [statist("carlaAufDerBank", "carla"), statist("schaffnerin", "statist-3")];
+    const um = (stunde: number) =>
+      nachTagesablauf(
+        { layers: [{ name: "ausloeser", objects: objekte }] },
+        {
+          karte: "mapleFalls.park",
+          stunde,
+          zuordnung: personenDerFiguren(FIGUREN, ABLAEUFE),
+          fest: new Set<string>(),
+          ablaeufe: ABLAEUFE,
+        },
+      ).layers[0]?.objects.map((o) => o.name);
+    expect(um(19)).toEqual(["schaffnerin", "carla"]);
+    // Solange die Uhr sie woanders hinstellt, bleibt der Statist der Fassung.
+    expect(um(12)).toEqual(["carlaAufDerBank", "schaffnerin"]);
+  });
+
   it("behält auf dem Feld der Szene Zustand und Standbild aus dem Editor (1.9)", () => {
     const z = personenDerFiguren(FIGUREN, ABLAEUFE);
     const zustand = { name: "zustand", value: "sitzboden" };

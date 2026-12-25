@@ -75,12 +75,12 @@
       "feld": [31, 14]
     },
     {
-      "moebel": "mf25SteinbrueckeHinten",
+      "moebel": "mf25SteingelaenderHinten",
       "feld": [30, 13],
       "versatz": [8, 4]
     },
     {
-      "moebel": "mf25SteinbrueckeVorn",
+      "moebel": "mf25SteingelaenderVorn",
       "feld": [30, 18],
       "versatz": [8, 3]
     },

@@ -4963,7 +4963,7 @@
     },
     {
      "id": 38,
-     "name": "mf25SteinbrueckeHinten",
+     "name": "mf25SteingelaenderHinten",
      "type": "moebel",
      "x": 488,
      "y": 212,
@@ -4986,7 +4986,7 @@
     },
     {
      "id": 39,
-     "name": "mf25SteinbrueckeVorn",
+     "name": "mf25SteingelaenderVorn",
      "type": "moebel",
      "x": 488,
      "y": 291,

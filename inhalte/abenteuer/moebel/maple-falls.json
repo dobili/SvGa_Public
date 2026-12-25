@@ -7718,7 +7718,7 @@
       "lauf": "waagrecht",
       "hinweis": "Fahrbahn der Steinbrücke im Park: Ausschnitt derselben Straße, Linien und Gehwege laufen durch (25.12.2026)"
     },
-    "mf25SteinbrueckeHinten": {
+    "mf25SteingelaenderHinten": {
       "quelle": "spiel/eigene/steinbruecke_hinten.png",
       "quelle_fein": "spiel/eigene/f15/steinbruecke_hinten.png",
       "fein": 1.5,
@@ -7734,10 +7734,11 @@
         "################",
         "################"
       ],
+      "maske_fein_von_hand": "Claude 25.12.2026 (Steinbrücke der Parkstraße): Die nördliche Brüstung sperrt auf ganzer Breite in Höhe ihrer Krone, der Gehsteig davor und dahinter bleibt frei",
       "sortierlinie": 12,
       "hinweis": "Steinbrücke der Parkstraße (Durchsicht Akt 1, 25.12.2026, mit KI erstellt): nördliche Brüstung"
     },
-    "mf25SteinbrueckeVorn": {
+    "mf25SteingelaenderVorn": {
       "quelle": "spiel/eigene/steinbruecke_vorn.png",
       "quelle_fein": "spiel/eigene/f15/steinbruecke_vorn.png",
       "fein": 1.5,
@@ -7761,6 +7762,7 @@
         "................",
         "................"
       ],
+      "maske_fein_von_hand": "Claude 25.12.2026 (Steinbrücke der Parkstraße): Die südliche Brüstung sperrt auf ganzer Breite in Höhe ihrer Krone, der Gehsteig davor und dahinter bleibt frei",
       "sortierlinie": 8,
       "hinweis": "Steinbrücke der Parkstraße (Durchsicht Akt 1, 25.12.2026, mit KI erstellt): südliche Brüstung mit Bogen zum Fluss"
     }

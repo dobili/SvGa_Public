@@ -23,6 +23,7 @@ const UNTER_FUSS = 24;
 const FORMATE = [
   { name: "hoch", viewport: { width: 390, height: 844 } },
   { name: "quer", viewport: { width: 844, height: 390 } },
+  { name: "schmal quer", viewport: { width: 568, height: 320 } },
 ];
 /**
  * Mitten im Park und am oberen Kartenrand (die Kamera hält dort an, der Held steht oben im Bild):
@@ -90,6 +91,9 @@ for (const format of FORMATE) {
           });
           await starteMitStand(page, {
             ...GRUNDSTAND,
+            // Alle Knöpfe der Reihe oben links, auch das Rad (N70, 25.12.2026). Es erscheint nur mit dem
+            // privaten Paket, ohne dieses prüft der Test die kürzere Reihe.
+            gegenstaende: [...GRUNDSTAND.gegenstaende, "fahrrad"],
             position: lage.position,
             dialogvariablen: text.variablen,
           });
@@ -108,8 +112,11 @@ for (const format of FORMATE) {
           expect(schneiden(r, await heldRechteck(page)), "Text über dem Helden").toBe(false);
           const bedienung = await rechteckVon(
             page,
-            ".abenteuer-steuerkreuz, .abenteuer-aktion, .abenteuer-tagebuchknopf, .abenteuer-menueknopf",
+            ".abenteuer-steuerkreuz, .abenteuer-aktion, .abenteuer-tagebuchknopf, .abenteuer-menueknopf, .abenteuer-sonnenstand-knopf",
           );
+          const fotos = process.env.HINWEIS_FOTOS;
+          const datei = `${format.name}-${lage.name}-${text.name}`.replaceAll(" ", "-");
+          if (fotos) await page.screenshot({ path: `${fotos}/${datei}.png` });
           for (const b of bedienung) expect(schneiden(r, b), "Text über der Bedienung").toBe(false);
         });
       }

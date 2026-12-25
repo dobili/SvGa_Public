@@ -93,9 +93,9 @@
   outline: 2px solid var(--gold);
 }
 
-/* Quer hält das unsichtbare Maß vier Zeilen frei, damit die Blätterknöpfe auf kleinen Handys
-   (667 × 375) im Bild bleiben. Ein längerer Satz steht trotzdem ganz da: Die Blase wächst, die
-   Spalte rollt, und die Knöpfe bleiben unten vor ihr stehen. */
+/* Quer hält das unsichtbare Maß vier Zeilen frei (auf dem Handy sechs engere, unten), damit die
+   Blätterknöpfe auf kleinen Handys im Bild bleiben. Ein längerer Satz steht trotzdem ganz da:
+   Die Blase wächst, die Spalte rollt, und die Knöpfe bleiben unten vor ihr stehen. */
 @media (min-aspect-ratio: 5/4) and (min-width: 600px),
   (orientation: landscape) and (max-height: 600px) {
   .abenteuer-besprechung-blase p {
@@ -117,6 +117,60 @@
     bottom: 0;
     z-index: 1;
     background: var(--navy);
+  }
+}
+
+/* Quer auf dem Handy (Fund N68, 25.12.2026, 568 × 320): Die Spalte ist schmal und niedrig. Die Blase
+   behält ihre Höhe, sonst schrumpfte sie auf 3,5em und ihr Satz lief hinter die Knöpfe; das Porträt
+   ist kleiner, und die Blätterknöpfe teilen sich die Breite, statt über den Rand zu ragen. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .abenteuer-besprechung-blase {
+    flex-shrink: 0;
+  }
+
+  /* Die schmale Spalte bricht mehr um als hoch: sechs etwas engere Zeilen frei (Fund N81: „Soll ich
+     dir den besseren Weg zeigen?“ lag verdeckt). */
+  .abenteuer-besprechung-blase p {
+    line-height: 1.25;
+  }
+
+  .abenteuer-besprechung-blase .abenteuer-besprechung-mass {
+    max-height: calc(6 * 1.25em);
+  }
+
+  .abenteuer-besprechung-blase .abenteuer-dialog-portraet {
+    zoom: 0.6;
+  }
+
+  .abenteuer-huelle-besprechung .abenteuer-huelle-blaettern {
+    gap: calc(var(--raster) / 2);
+  }
+
+  .abenteuer-huelle-besprechung .abenteuer-huelle-blaettern .chip {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0;
+  }
+
+  /* „Halbzug 0 von 7“ in zwei Zeilen, damit die Knöpfe breit genug zum Tippen bleiben. */
+  .abenteuer-huelle-besprechung .abenteuer-huelle-blaettern > [role="status"] {
+    width: min-content;
+    line-height: 1.25;
+    text-align: center;
+  }
+}
+
+/* Kleines Handy quer (568 × 320): Das große Porträt des Spielpakets (96 Pixel) nimmt dem Satz sonst
+   ein Viertel der Breite; als 32 Pixel (genau ein Drittel, scharf) und mit schmaleren
+   Rändern bleibt der Satz ganz zu lesen. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 639px) {
+  .abenteuer-besprechung-blase {
+    gap: calc(var(--raster) / 2);
+    padding: calc(var(--raster) / 2) var(--raster);
+  }
+
+  .abenteuer-besprechung-blase .abenteuer-dialog-portraet.abenteuer-portraet-gross {
+    zoom: calc(1 / 3);
   }
 }
 

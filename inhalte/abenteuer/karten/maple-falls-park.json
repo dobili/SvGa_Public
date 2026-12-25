@@ -4944,7 +4944,7 @@
      "type": "moebel",
      "x": 496,
      "y": 224,
-     "width": 48,
+     "width": 64,
      "height": 80,
      "rotation": 0,
      "visible": true,
@@ -4989,7 +4989,7 @@
      "name": "mf25SteingelaenderVorn",
      "type": "moebel",
      "x": 488,
-     "y": 291,
+     "y": 300,
      "width": 64,
      "height": 48,
      "rotation": 0,
@@ -4998,7 +4998,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 331
+       "value": 340
       },
       {
        "name": "kollision",

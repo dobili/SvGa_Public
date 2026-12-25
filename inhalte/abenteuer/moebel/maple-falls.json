@@ -7706,7 +7706,7 @@
     },
     "mf25SteinbrueckeFahrbahn": {
       "quelle": "spiel/eigene/steinbruecke_fahrbahn.png",
-      "breite": 48,
+      "breite": 64,
       "hoehe": 80,
       "kollision": false,
       "art": "bruecke",

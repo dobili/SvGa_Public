@@ -43,6 +43,8 @@ NOTIZFELDER = {
     "wartet",
     # Wer den Helden von selbst anspricht (orte.json, Bullies 10.12.2026, oberwelt/ansprechziel.ts).
     "anspricht",
+    # Wann ein Eingang beim Hineingehen beginnt (orte.json, regeln/hineingehen.ts, 25.12.2026).
+    "hinein",
     # Bedingung der Blickpunkte (ambrose_blickpunkte.json, regeln/blickpunkte.ts).
     "wann",
     # Begründungen für Kollision im Karteneditor (Regel 10.69, kollisionspinsel.py): Notiz für Menschen.

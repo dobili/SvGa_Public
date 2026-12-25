@@ -936,6 +936,48 @@
       "feld": [13, 29]
     },
     {
+      "name": "motel",
+      "feld": [9, 28],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "motel",
+      "feld": [9, 27],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "motel",
+      "feld": [12, 28],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "motel",
+      "feld": [12, 27],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "motel",
+      "feld": [15, 28],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
+      "name": "motel",
+      "feld": [15, 27],
+      "eigenschaften": {
+        "hinein": "oben"
+      }
+    },
+    {
       "name": "tankstelleTuer",
       "feld": [40, 12]
     },

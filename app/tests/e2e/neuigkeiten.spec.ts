@@ -1,6 +1,7 @@
 /**
  * „Was ist neu“ nach einem Update (Wunsch des Autors, 23.12.2026):
- * - Wer die App schon benutzt hat, sieht das Fenster einmal auf der Startseite, danach nicht mehr;
+ * - Wer die App schon benutzt hat, sieht das Fenster einmal, auf welcher Hauptseite er auch beginnt
+ *   (25.12.2026), nie über einem Trainer oder einer Abbildung, danach nicht mehr;
  *   ein neues Gerät sieht nichts.
  * - Unter „Über die App“ stehen die Texte zum Nachlesen.
  * - Chessfare zeigt nur den Teil zum Spiel, die Store-App zum Buch nur den Teil zur App.
@@ -46,6 +47,52 @@ test("Nach einem Update einmal auf der Startseite, mit Tastatur zu schließen", 
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
   await page.waitForTimeout(RUHE_MS);
+  await expect(fenster).toHaveCount(0);
+});
+
+for (const reiter of ["Training", "Spielen", "Nachschlagen", "Profil"])
+  test(`Auch wer bei „${reiter}“ weitermacht, sieht es`, async ({ page }) => {
+    await starteBenutzt(page, "/app/?fassung=buch");
+    await page.getByTestId("neuigkeiten-weiter").click();
+    const leiste = page.locator("nav.leiste");
+    await leiste.getByRole("button", { name: reiter }).click();
+    await expect(leiste.locator('[aria-current="page"]')).toHaveAccessibleName(reiter);
+    // Wie nach dem nächsten Update: noch nicht gesehen, die App macht auf diesem Reiter weiter.
+    await page.evaluate(() => window.localStorage.removeItem("svga.neuigkeiten.gesehen"));
+    await page.reload();
+    await expect(page.getByTestId("neuigkeiten-fenster")).toBeVisible();
+    await expect(leiste.locator('[aria-current="page"]')).toHaveAccessibleName(reiter);
+    await page.getByTestId("neuigkeiten-weiter").click();
+    await expect(page.getByTestId("neuigkeiten-fenster")).toHaveCount(0);
+  });
+
+for (const sprung of ["#abb-6.20", "#trainer-koordinaten"])
+  test(`Nicht über ${sprung}, erst auf der Hauptseite danach`, async ({ page }) => {
+    await starteBenutzt(page, `/app/?fassung=buch${sprung}`);
+    const fenster = page.getByTestId("neuigkeiten-fenster");
+    await expect(page.locator("nav.leiste")).toBeVisible();
+    await page.waitForTimeout(RUHE_MS);
+    await expect(fenster).toHaveCount(0);
+    await page.locator("nav.leiste").getByRole("button", { name: "Training" }).click();
+    await expect(fenster).toBeVisible();
+  });
+
+test("Volle Fassung: Wer zuerst ins Spiel geht, liest dort beide Teile", async ({ page }) => {
+  await starteImBrowser(page, { weitermachen: true });
+  await expect.poll(() => page.evaluate(schreibeStandImBrowser, GRUNDSTAND)).toBe(true);
+  await page.evaluate(() => window.localStorage.removeItem("svga.neuigkeiten.gesehen"));
+  await page.goto("/app/#abenteuer");
+  await page.reload();
+  const fenster = page.getByTestId("neuigkeiten-fenster");
+  await page.getByTestId("abenteuer-startbild").click();
+  await expect(fenster).toBeVisible();
+  await expect(fenster.locator(".neuigkeiten-teil")).toHaveCount(2);
+  const letzter = fenster.getByRole("listitem").last();
+  await letzter.scrollIntoViewIfNeeded();
+  await expect(letzter).toBeInViewport();
+  const weiter = page.getByTestId("neuigkeiten-weiter");
+  await weiter.scrollIntoViewIfNeeded();
+  await weiter.click();
   await expect(fenster).toHaveCount(0);
 });
 

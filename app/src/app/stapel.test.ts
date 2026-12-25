@@ -1,6 +1,6 @@
 /** Tests für die Navigation als Stapel (Konzept 6.6). */
 import { describe, expect, it } from "vitest";
-import { bereichDerStartansicht, neuerStapel, oben, schritt } from "./stapel";
+import { bereichDerStartansicht, istHauptseite, neuerStapel, oben, schritt } from "./stapel";
 
 describe("Navigationsstapel", () => {
   it("öffnet, ersetzt und geht zurück", () => {
@@ -40,5 +40,17 @@ describe("Navigationsstapel", () => {
     expect(bereichDerStartansicht({ bildschirm: "spielen", seite: "gegner" })).toBeNull();
     expect(bereichDerStartansicht({ bildschirm: "kapitel", nummer: 0 })).toBeNull();
     expect(bereichDerStartansicht({ bildschirm: "einstellungen" })).toBeNull();
+  });
+});
+
+describe("istHauptseite", () => {
+  it("gilt für die erste Ansicht aller fünf Reiter und für nichts darüber", () => {
+    for (const bereich of ["buch", "training", "spielen", "nachschlagen", "ich"] as const) {
+      const stapel = neuerStapel(bereich);
+      expect(istHauptseite(stapel)).toBe(true);
+      const trainer = { bildschirm: "trainer", kennung: "taktik" } as const;
+      expect(istHauptseite(schritt(stapel, { art: "navigiere", ansicht: trainer }))).toBe(false);
+      expect(istHauptseite(schritt(stapel, { art: "ersetze", ansicht: trainer }))).toBe(false);
+    }
   });
 });

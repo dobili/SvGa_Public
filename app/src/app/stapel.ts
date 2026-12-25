@@ -103,6 +103,16 @@ export function bereichDerStartansicht(ansicht: Ansicht): Bereich | null {
   return bereiche.find((b) => JSON.stringify(startansicht(b)) === JSON.stringify(ansicht)) ?? null;
 }
 
+/**
+ * Steht der Leser auf einer Hauptseite, also der ersten Ansicht eines Reiters der Leiste?
+ * Warum: Nur dort darf sich „Was ist neu“ melden, nie über Partie, Aufgabe oder Abbildung.
+ * Beispiel: Reiter „Training“ → ja; Training mit offenem Trainer → nein; „Spielen“ mit vorbereiteter
+ * Stellung → nein.
+ */
+export function istHauptseite(stapel: Stapel): boolean {
+  return stapel.ansichten.length === 1 && bereichDerStartansicht(stapel.ansichten[0]) !== null;
+}
+
 /** Ein neuer Stapel für einen Bereich. */
 export function neuerStapel(bereich: Bereich): Stapel {
   return { bereich, ansichten: [startansicht(bereich)] };

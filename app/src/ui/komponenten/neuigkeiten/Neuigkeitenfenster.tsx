@@ -2,9 +2,10 @@
  * Fenster „Was ist neu“, einmal nach jedem Update auf eine veröffentlichte Version (Wunsch des
  * Autors, 23.12.2026).
  *
- * Rolle im Gesamtbild: Steht in App.tsx (erlaubt nur auf der Startseite) und in der Hülle des
- * Abenteuers (erlaubt nur vor dem Spiel, im Hauptmenü), nie über Partie, Aufgabe oder Spielszene. Es wartet, bis
- * kein anderes Fenster offen ist (Startwahl, Sprache, Beta-Hinweis, Startanimation). Ob etwas
+ * Rolle im Gesamtbild: Steht in App.tsx (erlaubt auf den Hauptseiten der fünf Reiter) und in der
+ * Hülle des Abenteuers (erlaubt nur vor dem Spiel, im Hauptmenü), nie über Partie, Aufgabe oder
+ * Spielszene. Es wartet, bis kein anderes Fenster offen ist (Startwahl, Sprache, Tour, Beta-Hinweis,
+ * Startanimation). Ob etwas
  * fällig ist, rechnet app/neuigkeiten.ts; gemerkt wird beim Schließen.
  * Abhängigkeiten: app/neuigkeiten.ts, Blatt.tsx, app/blattstapel.ts, speicher, i18n.
  */

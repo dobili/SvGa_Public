@@ -10472,3 +10472,22 @@ unberührt (echte Leser), bestehende Bilder werden nicht getauscht, es wird kein
   Fund der Prüfrunde); die Behebung kommt noch in 0.4.26.
 - **Lektoratsfunde:** S2 übernimmt die gesichteten Pakete (112 inhaltlich oder schachlich falsche Stellen,
   12 mit festem Geschlecht) für 0.4.27 und liest jeden Eintrag gegen.
+
+Nachtrag 25.12.2026 (Nacht, der Autor schläft und hat erneut alle Entscheidungen übertragen):
+
+- **Erleichterung nach Niederlagen:** Ab der fünften Niederlage sinkt der Gegner um 200 statt 100 Punkte je Partie;
+  die ersten vier Partien und die Untergrenze bleiben. Grund: Messung von S3 (je 30 Partien, vom Verifizierer
+  nachgemessen): Ein Leser mit Stärke 500 schafft Ward bis zur achten Partie in 67 statt 43 % der Fälle. Die
+  Untergrenze wird nicht gesenkt, das hätte nur einen Versuch gespart.
+- **Nia an der Landstraße** steht ein Feld nördlicher, nicht mehr in der Fahrspur nach Westen.
+- **Teilen-Knopf** nach einem Clubsieg: Bild mit Ort, Gegner und Schlussstellung über das Teilen-Menü des Geräts.
+- **Sitzende:** Der Kopf bleibt so groß wie im Stehen (Wunsch des Autors), gekürzt wird der Rumpf. Folge: Am Boden
+  Sitzende sind etwa 90 % so hoch wie im Stand. Bleibt so, bis der Autor es im Spiel gesehen hat.
+- **Kinder:** 24 statt 22 Pixel, bis acht Jahre 23 (Held 27,5).
+- **Figur und Porträt:** Entwürfe für Imogen, Postreiter, David, Guidry, Herrn Krause gezeichnet, nicht eingebaut;
+  Nova, Victoria und der Umschlag von Hale warten auf den Autor (Bildtausch bleibt seine Entscheidung).
+- **Lastkahn Lockport:** Der Text wird ans Bild angepasst (Laderaum voll Kohle), nicht das Bild an den Text.
+- **Zusammenführen:** Bei drei Dialogstellen mit zwei Fassungen gilt die von S3 (Arena-Halle, Ghost Town bei Nacht,
+  Lagerfeuer Pinewood). Der englische Glossarbegriff der Brettbeispiele gilt in der Prüfung „ohne Sätze“ nicht als
+  Satz.
+- **Prüfer-Grundlage (S4):** 110 Prüfer melden alt und neu zeichengleich und laufen 1,6-mal so schnell; übernommen.

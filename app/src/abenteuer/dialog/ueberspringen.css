@@ -1,0 +1,36 @@
+/*
+ * „Überspringen“ (ueberspringen.tsx): klein und ohne Gold auf der Gegenseite von „Weiter“, in derselben
+ * Zeile. So wächst das Fenster nicht, und gewohntes Tippen trifft ihn nicht.
+ */
+.abenteuer-dialog-ueberspringen {
+  float: right;
+  min-height: 48px;
+  margin: calc(var(--raster) * 3) 0 0 var(--raster);
+  padding: 0 var(--raster);
+  border: 0;
+  background: transparent;
+  color: var(--creme);
+  font-size: calc(var(--groesse) * 0.85);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.75;
+}
+
+[data-steuerkreuz="links"] .abenteuer-dialog-ueberspringen {
+  float: left;
+  margin: calc(var(--raster) * 3) var(--raster) 0 0;
+}
+
+/* Quer steht das Gespräch in einer Spalte: rechtsbündig über „Weiter“. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .abenteuer-dialog > .abenteuer-dialog-ueberspringen {
+    flex: none;
+    align-self: flex-end;
+    min-height: 44px;
+    margin: auto 0 0;
+  }
+
+  .abenteuer-dialog > .abenteuer-dialog-ueberspringen ~ .abenteuer-dialog-weiter {
+    margin-top: 0;
+  }
+}

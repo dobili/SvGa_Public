@@ -127,6 +127,8 @@
   "oberwelt.nochNichtGebaut": "That isn't in the prototype yet.",
   "dialog.weiter": "Next",
   "dialog.abbrechen": "Cancel",
+  "dialog.ueberspringen": "Skip",
+  "dialog.anhalten": "Stop",
   "blindwahl.frage": "How do you want to play blind?",
   "blindwahl.erklaerung": "With checkers you see where something stands, but not what. Moves are announced either way.",
   "blindwahl.blind": "Fully blind",

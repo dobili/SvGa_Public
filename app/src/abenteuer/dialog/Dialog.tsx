@@ -42,6 +42,8 @@ import { LoseSeite } from "./LoseSeite";
 import "./loseseite.css";
 import { useRolltext } from "./rolltext";
 import "./rolltext.css";
+import { Sprungknopf } from "./Sprungknopf";
+import { sprungtags, useUeberspringen } from "./ueberspringen";
 import { Geschichte, type Dialogschritt, type Dialogvariablen, type Wirkungen } from "./geschichte";
 
 const ERZAEHLER = "erzaehler";
@@ -142,6 +144,7 @@ export function Dialog({
   const [erinnerung, setzeErinnerung] = useState(() =>
     letzteZeile ? erinnerungNach(false, letzteZeile) : false,
   );
+  const [springt, setzeSpringt] = useState(false);
   const fenster = useRef<HTMLElement>(null);
   const geister = useGeistsprecher();
   // Wer in diesem Gespräch schon gesprochen hat: Nach einer anderen Figur flüstert der Geist.
@@ -151,7 +154,7 @@ export function Dialog({
   useEffect(() => {
     // Musik, Geräusche und Klänge der Zeile (#musik, #geraeusch, #klang; ton/tonregie.ts).
     if (letzteZeile?.art === "zeile") {
-      tonregie.dialogzeile(letzteZeile.zeile.tags);
+      tonregie.dialogzeile(sprungtags(letzteZeile.zeile.tags, springt));
       beiZeile?.(letzteZeile.zeile.tags);
       // Zusammen mit der Sperre der Bühne in einem Zug, sonst wäre „Weiter“ dazwischen ein Bild frei.
       // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -214,6 +217,15 @@ export function Dialog({
       geschichte.waehle(index);
       naechste();
     });
+
+  const mitSprung = useUeberspringen({
+    springt,
+    setzeSpringt,
+    schritt,
+    gesperrt: buehneWartet || fahrt.laeuft || (mitFahrzeug && gespielt !== letzteZeile),
+    weiter,
+    waehle,
+  });
 
   useZurueckSchliesst(true, () => {
     tonregie.dialogBeendet();
@@ -333,6 +345,10 @@ export function Dialog({
           >
             {tSpiel("dialog.abbrechen")}
           </button>
+        )}
+        {/* Nur in der Welt, nicht für Sätze in der Partie (die ohne Bühne laufen). */}
+        {beiZeile && !abbrechen && mitSprung && (
+          <Sprungknopf springt={springt} setze={setzeSpringt} />
         )}
         {rest && (
           <div

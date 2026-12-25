@@ -127,6 +127,8 @@
   "oberwelt.nochNichtGebaut": "Das gibt es im Prototyp noch nicht.",
   "dialog.weiter": "Weiter",
   "dialog.abbrechen": "Abbrechen",
+  "dialog.ueberspringen": "Überspringen",
+  "dialog.anhalten": "Anhalten",
   "blindwahl.frage": "Wie willst du blind spielen?",
   "blindwahl.erklaerung": "Mit Damesteinen siehst du, wo etwas steht, aber nicht, was. Die Züge werden in beiden Fällen angesagt.",
   "blindwahl.blind": "Ganz blind",

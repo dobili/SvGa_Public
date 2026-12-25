@@ -37,6 +37,8 @@ export function useDialogfokus(
   useEffect(() => {
     const element = fenster.current;
     if (!element || !darfFokussieren(element)) return;
-    element.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
+    element
+      .querySelector<HTMLButtonElement>("button:not(:disabled)")
+      ?.focus({ preventScroll: true });
   }, [fenster, schritt, zeile, wartet]);
 }

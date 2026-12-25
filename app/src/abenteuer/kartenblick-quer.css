@@ -1,0 +1,40 @@
+/**
+ * Die große Karte quer (Fund der Prüfrunde, 24.12.2026): Motiv links, Text und Knöpfe rechts, wie in
+ * der Partie (huellenlage.css). „Neue Karte!“ in der Welt war höher als der Bildschirm und öffnete
+ * am Ende. Reicht die Höhe trotzdem nicht, rollt das Fenster, und die Knöpfe kleben unten im Bild
+ * (nicht bei der Auswahl mit vielen Reihen). Eingebunden in anbindung/Kartenblick.tsx. „section“ und
+ * „div“ vor den Klassen: So gilt es vor spielkarte.css und hinter huellenlage.css, egal in welcher
+ * Reihenfolge die Dateien geladen werden.
+ */
+@media (orientation: landscape) and (min-width: 500px) {
+  div.abenteuer-kartenblick-grund {
+    padding-top: calc(var(--sicher-oben) + var(--raster) * 2);
+  }
+
+  section.abenteuer-kartenblick {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: calc(var(--raster) * 2);
+    row-gap: calc(var(--raster) / 2);
+    width: min(36rem, 100%);
+    text-align: left;
+  }
+
+  section.abenteuer-kartenblick > .abenteuer-spielkarte-motiv {
+    grid-row: 1 / span 6;
+  }
+
+  section.abenteuer-kartenblick > :not(.abenteuer-spielkarte-motiv) {
+    grid-column: 2;
+  }
+
+  section.abenteuer-kartenblick .knopfreihe:not([data-viele]) {
+    position: sticky;
+    z-index: 1;
+    bottom: calc(var(--raster) * -1);
+    flex-wrap: nowrap;
+    padding: calc(var(--raster) / 2) 0 calc(var(--raster) / 2 + var(--sicher-unten));
+    background: var(--creme);
+  }
+}

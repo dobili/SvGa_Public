@@ -40,6 +40,8 @@ import { useWahlschutz } from "./wahlschutz";
 import { istLoseSeite, ohneVermerk } from "./loseseite";
 import { LoseSeite } from "./LoseSeite";
 import "./loseseite.css";
+import { useRolltext } from "./rolltext";
+import "./rolltext.css";
 import { Geschichte, type Dialogschritt, type Dialogvariablen, type Wirkungen } from "./geschichte";
 
 const ERZAEHLER = "erzaehler";
@@ -234,6 +236,10 @@ export function Dialog({
   // Fokus auf „Weiter“ oder die erste Wahl, je Schritt und nach einer Pause (Tastatur, Bildschirmleser).
   useDialogfokus(fenster, schritt, letzteZeile, wartet || geschuetzt);
 
+  // Langer Text: Solange unten etwas folgt, rollt der Tipp, statt weiterzugehen (rolltext.ts).
+  const { rest, fest, ueberKnopf, rolle } = useRolltext(fenster, schritt);
+  const tippe = rest ? rolle : weiter;
+
   if (schritt.art === "ende") return null;
   const zeile = letzteZeile?.art === "zeile" ? letzteZeile.zeile : null;
   const sprecher = zeile?.tags.sprecher ?? ERZAEHLER;
@@ -256,6 +262,8 @@ export function Dialog({
       <section
         className={erinnerung ? "abenteuer-dialog abenteuer-dialog-erinnerung" : "abenteuer-dialog"}
         ref={fenster}
+        data-rest={rest ? "ja" : undefined}
+        data-fest={fest ? "ja" : undefined}
         role="dialog"
         aria-label={
           sprecher !== ERZAEHLER ? tSpiel(`figur.${sprecher}.name`) : tSpiel("dialog.titel")
@@ -306,7 +314,7 @@ export function Dialog({
           data-weiter={textWeiter ? "ja" : undefined}
           data-schwenk={fahrt.laeuft ? "ja" : undefined}
           data-ton={fluestert ? "fluestern" : gedanke ? "gedanke" : undefined}
-          onClick={textWeiter ? weiter : undefined}
+          onClick={textWeiter ? tippe : undefined}
         >
           {seite && zeile ? ohneVermerk(zeile.text) : (zeile?.text ?? "")}
         </p>
@@ -325,6 +333,16 @@ export function Dialog({
           >
             {tSpiel("dialog.abbrechen")}
           </button>
+        )}
+        {rest && (
+          <div
+            className="abenteuer-dialog-mehr"
+            data-testid="abenteuer-dialog-mehr"
+            aria-hidden="true"
+            style={{ bottom: ueberKnopf }}
+          >
+            <span>▼</span>
+          </div>
         )}
         {schritt.art === "wahl" ? (
           <div className="abenteuer-dialog-wahlen">
@@ -350,7 +368,7 @@ export function Dialog({
             disabled={wartet && (mitFahrzeug || !fahrt.laeuft)}
             data-pause={wartet ? "ja" : undefined}
             aria-disabled={zeileGeschuetzt ? true : undefined}
-            onClick={fahrt.laeuft || zeileGeschuetzt ? undefined : weiter}
+            onClick={fahrt.laeuft || zeileGeschuetzt ? undefined : tippe}
           >
             {tSpiel("dialog.weiter")}
           </button>

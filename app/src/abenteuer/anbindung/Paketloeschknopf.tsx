@@ -8,6 +8,7 @@
  */
 import { useEffect, useState } from "react";
 import { t } from "../../i18n/sprache";
+import { useFragesperre } from "./useKurzsperre";
 
 /** So lange wartet der Knopf auf den zweiten Tipp (ms). */
 const RUECKFRAGE_MS = 4000;
@@ -18,6 +19,7 @@ const RUECKFRAGE_MS = 4000;
  */
 export function Paketloeschknopf({ beiLoeschen }: { readonly beiLoeschen: () => void }) {
   const [fragt, setzeFragt] = useState(false);
+  const bereit = useFragesperre(fragt ? "loeschen" : null); // ein Doppeltipp löscht nicht
   useEffect(() => {
     if (!fragt) return;
     const uhr = window.setTimeout(() => setzeFragt(false), RUECKFRAGE_MS);
@@ -31,6 +33,7 @@ export function Paketloeschknopf({ beiLoeschen }: { readonly beiLoeschen: () => 
       aria-live="polite"
       onClick={() => {
         if (!fragt) return setzeFragt(true);
+        if (!bereit) return;
         setzeFragt(false);
         beiLoeschen();
       }}

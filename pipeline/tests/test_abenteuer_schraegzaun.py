@@ -84,7 +84,11 @@ def test_schraege_zeichnet_wiese_band_und_pfosten():
     bild = s.schraege(teile(), gras, unten=False)
     assert bild.size == (K * s.ZELLEN, K * (s.ZELLEN + 1))
     assert bild.getpixel((K * s.ZELLEN - 1, 0)) == HOLM  # Holm in der Reihe des geraden Stücks
-    assert bild.getpixel((0, 0)) == GRAS  # außen Wiese
+    assert bild.getpixel((0, 0))[3] == 0  # außen leer: der Hintergrund zeigt die Wiese der Szene
+    assert bild.getpixel((0, K * (s.ZELLEN - 1))) == GRAS  # am Kartenrand liegen Dielen darunter
+    unten = s.schraege(teile(), gras, unten=True)
+    assert unten.getpixel((K * (s.ZELLEN - 1), K * (s.ZELLEN + 1) - 1)) == GRAS  # unterste Reihe ebenso
+    assert unten.getpixel((K, K * (s.ZELLEN + 1) - 1))[3] == 0
     assert bild.getpixel((K * s.ZELLEN - 1, K * s.ZELLEN))[3] == 0  # innen frei für die Dielen
     assert bild.getpixel((1, K * s.ZELLEN + 4)) == PFOSTEN  # Eckpfosten an der Seite
 

@@ -66,8 +66,8 @@ AUSNAHMEN: dict[tuple[str, str], str] = {}
 def boden_an(szene: dict, zeilen: list[str], x: int, y: int) -> str | None:
     """Der gezeichnete Boden einer Kachel (Name aus materialien), oder None für Wand ohne Boden."""
     zeichen = zeilen[y][x]
-    if zeichen == WASSER:
-        return "wasser"
+    if zeichen == WASSER or zeichen in szene.get("bruecken", []):
+        return "wasser"  # „bruecken“ sind begehbar, der Zeichner malt dort Wasser (kartenbild.py)
     if zeichen == WAND:
         if (innen := randnachbar(zeilen, x, y)) is not None:
             return boden_an(szene, zeilen, *innen)

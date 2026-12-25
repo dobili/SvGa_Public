@@ -34,6 +34,8 @@
     },
     "st8GranitquaderStapel": {
       "quelle": "spiel/eigene/granitquader_stapel.png",
+      "quelle_fein": "spiel/eigene/f15/granitquader_stapel.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -386,7 +388,9 @@
       "begehbar_grund": "hängt an der Wand"
     },
     "st5PfuetzeKlein": {
-      "quelle": "spiel/eigene/pfuetze_fels_klein.png",
+      "quelle": "spiel/eigene/pfuetze_grube_klein.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_grube_klein.png",
+      "fein": 1.5,
       "breite": 32,
       "hoehe": 16,
       "kollision": true,
@@ -396,7 +400,9 @@
       "stil": "natur"
     },
     "st5PfuetzeGross": {
-      "quelle": "spiel/eigene/pfuetze_fels_gross.png",
+      "quelle": "spiel/eigene/pfuetze_grube_gross.png",
+      "quelle_fein": "spiel/eigene/f15/pfuetze_grube_gross.png",
+      "fein": 1.5,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,

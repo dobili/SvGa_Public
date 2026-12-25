@@ -1698,6 +1698,21 @@
       "begehbar_grund": "liegt flach am Boden",
       "ebene": "boden"
     },
+    "iw25Kreidebrett": {
+      "quelle": "spiel/eigene/kreidebrett_ironwood.png",
+      "quelle_fein": "spiel/eigene/f15/kreidebrett_ironwood.png",
+      "fein": 1.5,
+      "breite": 24,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "einfach",
+      "begehbar": true,
+      "begehbar_grund": "Kreide auf dem Gehweg",
+      "ebene": "boden",
+      "hinweis": "Von Kindern gemalt, Kieselsteine als Figuren, h-Linie breiter als die a-Linie wie im Dialog (Durchsicht Akt 2, 25.12.2026); vorher ein grünes Klappbrett"
+    },
     "iw5StrassenbrueckeGehwegQuer6": {
       "quelle": "spiel/eigene/bruecke_strasse_gehweg_quer_6.png",
       "lauf": "waagrecht",

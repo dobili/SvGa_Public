@@ -98,7 +98,7 @@ Gray, the way things are gray that have worked. #sprecher:erzaehler
 Row houses, one after another, with steps up to the doors. #sprecher:erzaehler #schwenk:iw5Reihenhaus
 Above the factory halls the sky flares orange. A breath later comes the sound, a deep hiss. #sprecher:erzaehler #klang:hochofen #licht:ironwood
 {verbotGesehen:
-    On the sidewalks, kids are drawing chessboards in chalk. Real ones, eight by eight. #sprecher:erzaehler #schwenk:iw5Kreidebrett
+    On the sidewalks, kids are drawing chessboards in chalk. Real ones, eight by eight. #sprecher:erzaehler #schwenk:iw25Kreidebrett
     They can count here. #sprecher:juno #stimmung:laechelt #schwenk:juno
     I'm counting the chalk boards. Ironwood is one big board. #sprecher:juno #stimmung:laechelt
     -> END

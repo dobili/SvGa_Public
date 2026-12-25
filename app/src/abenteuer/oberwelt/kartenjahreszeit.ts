@@ -34,9 +34,10 @@ export interface Jahreszeitangabe {
 
 /**
  * Blumen, Löwenzahn, Pilze (nicht der Pilzkiosk) und die reifen Kürbisse im Feld (nicht die Ware im
- * Korb) stehen in keinem Winter (winter.py, BLUEHT).
+ * Korb) stehen in keinem Winter, ebenso Korn und Mais auf den Feldern der Landstraße: geerntet, es
+ * bleibt der Acker (winter.py, BLUEHT).
  */
-const BLUEHT = /blume|pilz(?!kiosk)|loewenzahn|^n1Kuerbis$/i;
+const BLUEHT = /blume|pilz(?!kiosk)|loewenzahn|^n1Kuerbis$|^cc(?:Korn|Mais)$/i;
 /** Offene Pfützen und Seerosen gibt es nicht im Schnee (winter.py, PFUETZE). */
 const PFUETZE = /pfuetze|seerose/i;
 /**

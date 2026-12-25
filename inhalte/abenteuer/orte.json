@@ -65,6 +65,7 @@
           "datei": "karten/maple-falls-aussen.json",
           "name": "ort.mapleFalls.aussen",
           "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter_mild",
             "epilogHerbst": "herbst"
           },
           "innen": false,
@@ -97,6 +98,7 @@
           "datei": "karten/maple-falls-park.json",
           "name": "ort.mapleFalls.park",
           "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter_mild",
             "epilogHerbst": "herbst"
           },
           "innen": false,
@@ -726,6 +728,9 @@
           "kennung": "cedarCreek.aussen",
           "datei": "karten/cedar-creek-aussen.json",
           "name": "ort.cedarCreek.aussen",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter_mild"
+          },
           "innen": false,
           "eingang": {
             "dialog": "cedar-creek-aussen.ankunft",
@@ -1308,6 +1313,9 @@
           "kennung": "wegMapleCedar.landstrasse",
           "datei": "karten/weg-maple-cedar-landstrasse.json",
           "name": "ort.wegMapleCedar.landstrasse",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter_mild"
+          },
           "innen": false,
           "musik": "musik/weg.m4a",
           "zustaende": {
@@ -1322,6 +1330,9 @@
           "kennung": "wegMapleCedar.flussweg",
           "datei": "karten/weg-maple-cedar-flussweg.json",
           "name": "ort.wegMapleCedar.flussweg",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter_mild"
+          },
           "innen": false,
           "musik": "musik/weg.fluss.m4a",
           "geraeusch": "klang/fluss.m4a",
@@ -1331,6 +1342,9 @@
           "kennung": "wegMapleCedar.zedernpfad",
           "datei": "karten/weg-maple-cedar-zedernpfad.json",
           "name": "ort.wegMapleCedar.zedernpfad",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter_mild"
+          },
           "innen": false,
           "musik": "musik/weg.zedern.m4a",
           "geraeusch": "klang/wald_still.m4a",
@@ -1593,6 +1607,9 @@
           "kennung": "wegCedarRiverton.zedernwald",
           "datei": "karten/weg-cedar-riverton-zedernwald.json",
           "name": "ort.wegCedarRiverton.zedernwald",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter_mild"
+          },
           "innen": false,
           "musik": "musik/weg.zedernwald.m4a"
         },

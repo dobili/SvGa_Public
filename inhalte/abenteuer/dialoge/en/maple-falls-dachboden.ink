@@ -581,7 +581,7 @@ From the living room downstairs Mom calls: “{held}? The pizza's warm! And brin
 === ambrose_rat ===
 {
 // Akt 1 (25.12.2026): Vor dem ersten Abend kennt niemand das Schachteam; Mama ruft zur Pizza.
-- not ersterAbendGesehen: Your mother called. Go on down, and don't forget the board. #sprecher:ambrose #stimmung:laechelt
+- not clubBeigetreten and not ersterAbendGesehen: Your mother called. Go on down, and don't forget the board. #sprecher:ambrose #stimmung:laechelt
 - not clubBeigetreten: School, child. The chess team is waiting, and I'm not getting any younger. #sprecher:ambrose #stimmung:laechelt
 - not (reiheSamBestanden and reiheJunoBestanden): First the positions your teammates set for you. Whoever shies away from a puzzle shies away from an opponent too. #sprecher:ambrose #stimmung:nachdenklich
 - nadelMapleFalls == 0 and siegeMapleFallsSamPartie + remisMapleFallsSamPartie == 0: First the boy by the window, then the coach. One must have some order. #sprecher:ambrose #stimmung:laechelt

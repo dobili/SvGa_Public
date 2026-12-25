@@ -24,7 +24,6 @@ NACH_PARTIE_MONTAG = (
     "Läuft über den Eingang nur nach einer Revanche ({rivertonMontagErlebt: -> slick}); der Held "
     "steht dann bei Slick in der Mitte des Pavillons"
 )
-JUNO_TUER = "Juno kommt an der Schultür mit #gehe:juno>held herüber (im Spiel gesehen, 23.12.2026)."
 SLICK_EINGANG = (
     "Über den Eingang führt der Dialog nur am Montag zu Slick, und dann steht der Held schon bei ihm; "
     "sonst beginnt das Gespräch neben ihm."
@@ -34,8 +33,6 @@ GEPRUEFT: dict[str, str] = {
     "zuruf:mutter:ironwood-aussen.ankunft_zu_fuss@ironwood.aussen": (
         "Mama ist am Telefon („Dein Handy klingelt“)."
     ),
-    "zuruf:juno:maple-falls-aussen.juno_trifft@mapleFalls.aussen": JUNO_TUER,
-    "zuruf_held_unsichtbar:juno:maple-falls-aussen.juno_trifft@mapleFalls.aussen": JUNO_TUER,
     "zuruf_held_unsichtbar:carla:maple-falls-aussen.carla_c@mapleFalls.aussen": (
         "Dieser Knoten läuft nur bei carlaSchule am Fenster (nach Akt 1), dort steht der Held neben ihr."
     ),
@@ -135,6 +132,9 @@ GEPRUEFT: dict[str, str] = {
     "ausser_sicht:coachDelgado:maple-falls-clubraum.coach_nach_niederlage@mapleFalls.clubraum": (
         "der Weg über victor_wartet führt nicht hierher: Der Tunnel besprechung_ankuendigen kehrt zum "
         "Aufrufer zurück, die Prüfung folgt jeder Rückkehr; beim Coach steht der Held neben ihr"
+    ),
+    "ausser_sicht_quer:coachDelgado:maple-falls-clubraum.coach_nach_niederlage@mapleFalls.clubraum": (
+        "Wie ausser_sicht: Der Weg über victor_wartet führt nicht hierher."
     ),
     "ausser_sicht:lily:maple-falls-dachboden.epilog_lily@mapleFalls.dachboden": (
         "epilog_lily läuft nur nach epilog_oben, das {held} an den Tisch stellt (#gehe:held>8,7); Lily "

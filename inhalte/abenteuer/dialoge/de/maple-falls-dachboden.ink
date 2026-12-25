@@ -582,7 +582,7 @@ Von unten aus dem Wohnzimmer ruft Mama: „{held}? Die Pizza ist warm! Und bring
 === ambrose_rat ===
 {
 // Akt 1 (25.12.2026): Vor dem ersten Abend kennt niemand das Schachteam; Mama ruft zur Pizza.
-- not ersterAbendGesehen: Deine Mutter hat gerufen. Geh hinunter, und vergiss das Brett nicht. #sprecher:ambrose #stimmung:laechelt
+- not clubBeigetreten and not ersterAbendGesehen: Deine Mutter hat gerufen. Geh hinunter, und vergiss das Brett nicht. #sprecher:ambrose #stimmung:laechelt
 - not clubBeigetreten: Die Schule, Kind. Das Schachteam wartet, und ich werde nicht jünger. #sprecher:ambrose #stimmung:laechelt
 - not (reiheSamBestanden and reiheJunoBestanden): Erst die Stellungen, die deine Mitspieler dir vorlegen. Wer das Rätsel scheut, scheut auch den Gegner. #sprecher:ambrose #stimmung:nachdenklich
 - nadelMapleFalls == 0 and siegeMapleFallsSamPartie + remisMapleFallsSamPartie == 0: Erst der Junge am Fenster, dann die Trainerin. So viel Ordnung muss sein. #sprecher:ambrose #stimmung:laechelt

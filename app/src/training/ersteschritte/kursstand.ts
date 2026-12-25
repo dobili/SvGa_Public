@@ -4,6 +4,7 @@
  * Rolle im Gesamtbild: Der Kursstand liegt wie der Startweg nur als Merker auf dem Gerät: Er
  * steuert Vorschläge und Häkchen, geht er verloren, wiederholt man höchstens ein paar Minuten. So
  * bleibt das Speicherformat der Leser unverändert (feste Regel seit dem Erscheinen des Buchs).
+ * Die Sicherungsdatei nimmt ihn eigens mit (speicher/sicherung.ts, seit 25.12.2026).
  * Abhängigkeiten: app/merker.ts, lektionen.ts.
  */
 import { liesMerker, schreibeMerker } from "../../app/merker";
@@ -24,6 +25,14 @@ export function merkeLektion(kennung: Lektionskennung): void {
     (k) => k === kennung || geschaffteLektionen().includes(k),
   );
   schreibeMerker(MERKER_KURS, neu.join(","));
+}
+
+/**
+ * Ersetzt den Kursstand (Einspielen einer Sicherung). Unbekannte Kennungen, etwa aus einer neueren
+ * App oder einer veränderten Datei, fallen weg. Beispiel: ["dame", "xyz", "turm"] → „turm,dame“.
+ */
+export function setzeLektionen(kennungen: readonly unknown[]): void {
+  schreibeMerker(MERKER_KURS, LEKTIONSKENNUNGEN.filter((k) => kennungen.includes(k)).join(","));
 }
 
 /** Die erste offene Lektion; null, wenn alle geschafft sind. */

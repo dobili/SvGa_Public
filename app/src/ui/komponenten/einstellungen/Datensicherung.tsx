@@ -214,7 +214,7 @@ export function Datensicherung() {
   };
 
   const ersetze = async (sicherung: Gepruefte) => {
-    const ok = await importiere(sicherung.daten);
+    const ok = await importiere(sicherung.daten, sicherung.kurs);
     // Keine Gratulation zu alten Stufen der eingespielten Daten (N2495).
     if (ok) vergissGefeierteStufe();
     melde(t(ok ? "sicherung.eingespielt" : "sicherung.nichtGespeichert"), !ok);

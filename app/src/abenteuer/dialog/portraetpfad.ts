@@ -7,13 +7,14 @@
 
 /**
  * Stimmungen mit eigenem Bild: `jung` (Ambroses Erinnerungen) und die Fassungen aus T4 (Bilder
- * folgen). Andere Stimmungen (froh, lacht, …) zeigen die Grundfassung.
+ * folgen). „alt“ steht nicht dabei (Befund des Autors 25.12.2026): Das deutlich ältere Einzelbild
+ * wechselte mitten im Gespräch Ambroses Alter; die Stimmung zeigt jetzt „nachdenklich“ vom Blatt.
+ * Andere Stimmungen (froh, lacht, …) zeigen die Grundfassung.
  */
 export const FASSUNGEN: readonly string[] = [
   "jung",
   "ertappt",
   "riss",
-  "alt",
   "lachtOhneSpott",
   "muede",
   // Ambrose starrt gebannt auf den Bildschirm des Konzerns (Gemini-Einzelporträt, 14.11.2026).

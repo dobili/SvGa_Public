@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import aufbauDatei from "../../../../inhalte/abenteuer/portraetblatt.json";
 import { blattfeld, blattpfad, type Blattaufbau } from "./portraetblatt";
+import { FASSUNGEN } from "./portraetpfad";
 
 const AUFBAU = aufbauDatei as unknown as Blattaufbau;
 
@@ -19,6 +20,11 @@ describe("Porträtblatt", () => {
     for (const fassung of Object.values(AUFBAU.stimmungen)) {
       expect(AUFBAU.fassungen[fassung], fassung).toBeDefined();
     }
+  });
+
+  it("zeigt „alt“ als nachdenkliches Feld desselben Gesichts (Befund des Autors 25.12.2026)", () => {
+    expect(blattfeld(AUFBAU, "alt", "ambrose")).toEqual({ spalte: 2, zeile: 0 });
+    expect(FASSUNGEN).not.toContain("alt");
   });
 
   it("bildet den Pfad des Blatts", () => {

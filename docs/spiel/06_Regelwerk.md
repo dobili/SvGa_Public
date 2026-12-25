@@ -232,7 +232,7 @@ Quellen der Stellungen (`Startstellung`): `abbildung` (Buchabbildung des Clubkap
   Eröffnungsprofil gibt es in der App nicht; die Partienliste genügt. Die Auswahl nach den
   Schwächen des Lesers (Fehlerdatenbank) ist nicht gebaut: Sie bräuchte eine Zuordnung von
   Fehlerarten zu Eröffnungen, die es noch nicht gibt.
-- Karten: wie das Format; Vorgaben nur bei ganzer Partie.
+- Karten: wie das Format; keine Vorgaben (R24: nur aus der Grundstellung, sonst passt die Eröffnung nicht mehr; Entscheidung vom 25.12.2026).
 
 ### Gemeinsam für R13 bis R13c
 
@@ -388,7 +388,7 @@ Daten aus `inhalte/abenteuer/karten.json`; Wirkung als Ablauf der Kartenleiste.
 - Karten „während“: nur wenn der Leser am Zug ist, die Partie läuft und die Engine nicht denkt (`engineDenkt`); höchstens eine Karte je eigenem Zug.
 - `zweiteChance` erst ab dem ersten eigenen Zug, nicht nach Partieende.
 - Karten „vorher“: werden beim Start angewandt und tragen Halbzug 0 im `Kartenspiel`.
-- `zeitbonus` und Vorgaben nur in ganzen Partien aus der Grundstellung.
+- `zeitbonus` und Vorgaben nur in ganzen Partien aus der Grundstellung (`regeln/karten.ts`, `vorgabeMoeglich`). Sonst liegt die Vorgabe in der Deckwahl grau mit „Nur aus der Grundstellung.“; `oberwelt/partiestart.ts` ersetzt nie eine fremde Startstellung (Kartenprobe 25.12.2026).
 
 ### R24a Refresh (Wunsch des Autors, 6.12.2026)
 

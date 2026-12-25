@@ -285,6 +285,7 @@
   "deck.losEine": "Play with one card",
   "deck.erklaerungLeer": "Tap a card and you'll see what it does here.",
   "deck.vorgabeHinweis": "Odds: your opponent starts with less material.",
+  "deck.vorgabeFehlt": "Only from the starting position.",
   "ergebnis.nadel.gold": "Club pin for {club}, gold level!",
   "ergebnis.nadel.silber": "Club pin for {club}, silver level.",
   "ergebnis.nadel.bronze": "Club pin for {club}, bronze level.",

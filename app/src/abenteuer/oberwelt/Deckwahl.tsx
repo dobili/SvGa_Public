@@ -49,6 +49,7 @@ export function Deckwahl({
   sprueche = false,
   zeitwahl,
   farbeFrei = false,
+  vorgabeErlaubt = true,
   mentorGesperrt = false,
   ambroseNichtDa = false,
   schutzengelGesperrt = false,
@@ -72,6 +73,8 @@ export function Deckwahl({
   readonly zeitwahl: boolean;
   /** Wird die Farbe ausgelost? Nur dann gibt es die Karte Farbwahl in der Auswahl. */
   readonly farbeFrei?: boolean;
+  /** Beginnt eine ganze Partie in der Grundstellung? Sonst liegen Vorgaben grau mit Grund da (R24). */
+  readonly vorgabeErlaubt?: boolean;
   /** Regel R29: Mentor-Zug zwischen Tiefpunkt und Versöhnung gesperrt. */
   readonly mentorGesperrt?: boolean;
   /** Ambrose ist nicht da (Tiefpunkt, nach dem Abschied): seine Karten grau mit „Er ist nicht da.“ */
@@ -116,13 +119,17 @@ export function Deckwahl({
     if (sorte?.wirkung.art === "farbwahl" && !farbeFrei) return false;
     return sorte !== undefined && sorte.zeitpunkt !== "nachher";
   });
-  /** Gesperrte Karten bleiben sichtbar, aber grau: Ambrose ist nicht da (regeln/abwesenheit.ts). */
-  const gesperrt = (kennung: string) => {
-    const sorte = alleSorten.find((s) => s.kennung === kennung);
-    if (!sorte) return false;
-    if (ambroseNichtDa && istAmbrosesKarte(sorte)) return true;
-    if (sorte.wirkung.art === "mentorzug" && mentorGesperrt) return true;
-    return sorte.wirkung.art === "schutzengel" && schutzengelGesperrt;
+  /**
+   * Der Grund einer gesperrten Karte (Textschlüssel) oder null: Sie bleibt sichtbar, aber grau.
+   * Ambrose ist nicht da (regeln/abwesenheit.ts), oder die Vorgabe passt nicht zur Partie (R24).
+   */
+  const sperrgrund = (sorte: Kartensorte): string | null => {
+    if (sorte.wirkung.art === "vorgabe" && !vorgabeErlaubt) return "deck.vorgabeFehlt";
+    const fehlt =
+      (ambroseNichtDa && istAmbrosesKarte(sorte)) ||
+      (sorte.wirkung.art === "mentorzug" && mentorGesperrt) ||
+      (sorte.wirkung.art === "schutzengel" && schutzengelGesperrt);
+    return fehlt ? "deck.ambroseFehlt" : null;
   };
   /** Wie oft der Leser die Karte besitzt (Grenze für Kopien im Deck). */
   const bestand = (kennung: string) => besitz.find((k) => k.kennung === kennung)?.anzahl ?? 1;
@@ -223,7 +230,8 @@ export function Deckwahl({
               if (!sorte) return [];
               const imDeck = anzahlIn(deck, k.kennung);
               const gewaehlt = imDeck > 0;
-              const fehlt = gesperrt(k.kennung);
+              const grund = sperrgrund(sorte);
+              const fehlt = grund !== null;
               const geht = gewaehlt || deckErlaubt(deck, k.kennung, alleSorten, groesse);
               return [
                 {
@@ -249,10 +257,8 @@ export function Deckwahl({
                               {tSpiel("deck.kopien", { anzahl: imDeck })}
                             </small>
                           )}
-                          {fehlt && (
-                            <small className="abenteuer-karte-grund">
-                              {tSpiel("deck.ambroseFehlt")}
-                            </small>
+                          {grund && (
+                            <small className="abenteuer-karte-grund">{tSpiel(grund)}</small>
                           )}
                         </>
                       }

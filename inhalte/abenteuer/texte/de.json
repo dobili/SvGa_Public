@@ -285,6 +285,7 @@
   "deck.losEine": "Mit einer Karte spielen",
   "deck.erklaerungLeer": "Tippe eine Karte an, dann steht hier, was sie kann.",
   "deck.vorgabeHinweis": "Vorgabe: Der Gegner beginnt mit weniger Material.",
+  "deck.vorgabeFehlt": "Nur aus der Grundstellung.",
   "ergebnis.nadel.gold": "Clubnadel für {club}, Stufe Gold!",
   "ergebnis.nadel.silber": "Clubnadel für {club}, Stufe Silber.",
   "ergebnis.nadel.bronze": "Clubnadel für {club}, Stufe Bronze.",

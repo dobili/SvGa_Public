@@ -55,6 +55,33 @@ describe("Deckwahl ohne Ambrose", () => {
   });
 });
 
+describe("Deckwahl: Vorgaben nur aus der Grundstellung (R24, Kartenprobe 25.12.2026)", () => {
+  const VORGABE = [{ kennung: "bauernvorgabe", anzahl: 1, erhalten: "2026-11-13T10:00:00.000Z" }];
+  const zeichneVorgabe = (vorgabeErlaubt: boolean) =>
+    knopf(
+      renderToStaticMarkup(
+        <Deckwahl
+          besitz={VORGABE}
+          sorten={SORTEN}
+          mitKarten
+          zeitwahl={false}
+          vorgabeErlaubt={vorgabeErlaubt}
+          beiWahl={() => undefined}
+          beiAbbruch={() => undefined}
+        />,
+      ),
+      "bauernvorgabe",
+    );
+
+  it("liegt im Stellungsduell grau mit Grund da, sonst wählbar", () => {
+    const gesperrt = zeichneVorgabe(false);
+    expect(gesperrt).toContain('data-gesperrt="ja"');
+    expect(gesperrt).toContain("disabled");
+    expect(gesperrt).toContain("Nur aus der Grundstellung.");
+    expect(zeichneVorgabe(true)).not.toContain("disabled");
+  });
+});
+
 describe("Deckwahl: Rückweg", () => {
   it("zeigt immer einen Knopf „Zurück“ (Affentest: sonst nur über die Zurück-Taste)", () => {
     const html = zeichne(false);

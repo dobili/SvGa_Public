@@ -148,6 +148,7 @@ test("Werkzeugkarten im Duell: Abzählen und Waage", async ({ page }) => {
     karten: [
       { kennung: "abzaehlen", anzahl: 1, erhalten: "2026-11-08T05:00:00.000Z" },
       { kennung: "waage", anzahl: 1, erhalten: "2026-11-08T05:00:00.000Z" },
+      { kennung: "bauernvorgabe", anzahl: 1, erhalten: "2026-11-08T05:00:00.000Z" },
     ],
     gegenstaende: ["lupe"],
   };
@@ -168,6 +169,10 @@ test("Werkzeugkarten im Duell: Abzählen und Waage", async ({ page }) => {
   }
   // Die Lupe des Uhrmachers verrät Jos Steckbrief (ihr blinder Fleck: Rückzüge).
   await expect(page.getByTestId("abenteuer-lupe")).toContainText("Rückzüge");
+  // Das Duell beginnt mit einer Buchstellung: Die Vorgabe liegt grau mit Grund da (R24).
+  const vorgabe = page.getByTestId("abenteuer-deckkarte-bauernvorgabe");
+  await expect(vorgabe).toBeDisabled();
+  await expect(vorgabe).toContainText("Nur aus der Grundstellung.");
   await deckwahl.getByRole("button", { name: "Abzählen" }).click();
   await deckwahl.getByRole("button", { name: "Waage" }).click();
   await page.getByTestId("abenteuer-deck-los").click();

@@ -20,7 +20,7 @@ import {
   type Kartenspiel,
   type Kartenstufe,
 } from "../schnittstelle/karten";
-import type { Ausgang, Nadelstufe } from "../schnittstelle/partie";
+import type { Ausgang, Nadelstufe, Partieauftrag } from "../schnittstelle/partie";
 import type { Abenteuerstand, Partiekarten } from "../schnittstelle/spielstand";
 import { ambroseNichtDa } from "./abwesenheit";
 import { beimAusspielen } from "./kartendauer";
@@ -92,6 +92,16 @@ export function vorgabeFen(fen: string, feld: string, gegnerfarbe: Color): strin
   if (!figur || figur.color !== gegnerfarbe) return null;
   setup.value.board.take(quadrat);
   return makeFen(setup.value);
+}
+
+/**
+ * Darf eine Vorgabe in diese Partie (R24)? Nur in ganze Partien aus der Grundstellung. Warum: Im
+ * Stellungsduell, im Endspiel und nach einer Eröffnung ersetzte die Karte bis zum 25.12.2026 die
+ * Stellung der Begegnung durch die Grundstellung, die Partie war dann eine andere (Kartenprobe).
+ * Beispiel: Jo im Skatepark (Abbildung 1.21) → false; Clubkampf aus der Grundstellung → true.
+ */
+export function vorgabeMoeglich(partie: Pick<Partieauftrag, "format" | "startstellung">): boolean {
+  return partie.format.art === "partie" && partie.startstellung.art === "grundstellung";
 }
 
 /** Wie oft steht `kennung` in der Liste? Beispiel: ["fingerzeig", "fingerzeig"] → 2. */

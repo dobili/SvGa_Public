@@ -9,7 +9,7 @@
  */
 import { bilanzNach } from "../regeln/farbausgleich";
 import { GRUNDSTELLUNG } from "../anbindung/partiestart";
-import { vorgabeFen } from "../regeln/karten";
+import { vorgabeFen, vorgabeMoeglich } from "../regeln/karten";
 import { deckNachKartenregel } from "../regeln/kartenregel";
 import { appWertungsklasse } from "../regeln/appwertung";
 import { zaehltFuerA } from "../regeln/wertung";
@@ -47,8 +47,7 @@ function wendeVorherAn(
     if (sorte.spruch_art && !spruecheErlaubt(auftrag.profil.rolle)) continue;
     if (sorte.wirkung.art === "schmeichelei") auftrag = mitSchmeichelei(auftrag, aktuell);
     if (sorte.wirkung.art === "vorgabe") {
-      const fen = startstellung.art === "fen" ? startstellung.fen : GRUNDSTELLUNG;
-      const neu = vorgabeFen(fen, sorte.wirkung.feld, gegnerfarbe);
+      const neu = vorgabeFen(GRUNDSTELLUNG, sorte.wirkung.feld, gegnerfarbe);
       if (neu) startstellung = { art: "fen", fen: neu };
     }
     gespielt.push({ kennung, stufe: sorte.stufe, halbzug: 0 });
@@ -59,6 +58,20 @@ function wendeVorherAn(
     }
   }
   return { auftrag, startstellung, gespielt, karten };
+}
+
+/**
+ * Das Deck ohne Vorgaben, wenn die Partie nicht als ganze in der Grundstellung beginnt (R24).
+ * Sicherung hinter der Deckwahl: Eine Vorgabe ersetzt nie die Stellung der Begegnung, sie bleibt
+ * dann ungespielt im Besitz (Kartenprobe 25.12.2026).
+ */
+function ohneFremdeVorgabe(
+  deck: readonly string[],
+  begegnung: Partieauftrag,
+  sorten: readonly Kartensorte[],
+): readonly string[] {
+  if (vorgabeMoeglich(begegnung)) return deck;
+  return deck.filter((k) => sorten.find((s) => s.kennung === k)?.wirkung.art !== "vorgabe");
 }
 
 /**
@@ -80,7 +93,7 @@ export function partiestart(
   position: Weltposition,
   erneuert: readonly string[] = [],
 ): { readonly stand: Abenteuerstand; readonly auftrag: Partieauftrag } {
-  const deck = deckNachKartenregel(aktuell, gewaehlt);
+  const deck = ohneFremdeVorgabe(deckNachKartenregel(aktuell, gewaehlt), begegnung, sorten);
   const v = wendeVorherAn(aktuell, begegnung, deck, schonGespielt, sorten);
   const auftrag = v.auftrag;
   // Bot der App ohne eigene Karte vorher: zählt auch für die Wertung der App (A2, 8.12.2026).

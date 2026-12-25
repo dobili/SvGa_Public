@@ -16,7 +16,7 @@
 import { fahreNach } from "./fahrt";
 import { useEffect, useRef, useState } from "react";
 import { Dialog } from "../dialog/Dialog";
-import { deckwahlregel, mentorzugGesperrt } from "../regeln/karten";
+import { deckwahlregel, mentorzugGesperrt, vorgabeMoeglich } from "../regeln/karten";
 import { schutzengelGesperrt } from "../regeln/schutzengel";
 import { ambroseNichtDa } from "../regeln/abwesenheit";
 import { useKartenvorstellung } from "./useKartenvorstellung";
@@ -241,6 +241,7 @@ export function Oberwelt() {
             stand.gegenstaende.includes(LUPE),
           )}
           farbeFrei={deckwahl.farbeFrei === true}
+          vorgabeErlaubt={vorgabeMoeglich(deckwahl)}
           mentorGesperrt={mentorzugGesperrt(stand.dialogvariablen)}
           ambroseNichtDa={ambroseNichtDa(stand.dialogvariablen)}
           schutzengelGesperrt={schutzengelGesperrt(stand.dialogvariablen, deckwahl.kennung)}

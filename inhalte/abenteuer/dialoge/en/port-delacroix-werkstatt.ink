@@ -288,46 +288,42 @@ The workshop turns golden again. #sprecher:erzaehler #erinnerung
 
 // Rückblende in vier Bildern (Wunsch des Autors, 25.12.2026, IMG_3076: viel Erzähltext, während der
 // Held nur dasteht): Späne 1840, Tastenholz 1840, das neue Brett 1852, Claire klatscht. Je Bild ein,
-// zwei Sätze; die Marken #szenenbild setzt S2, sobald die Bilder im Paket liegen (Auftrag an S3).
-// Bild 1: erinnerungWerkstattSpaene
+// zwei Sätze. Der Läufer auf dem vierten Bild ist Ambroses eigener: Er führt Weiß in der Unsterblichen vor.
 === werkstatt_1840 ===
-You are small. Around you lie shavings, pale curls, ankle-deep. #sprecher:erzaehler #musik:stimmton
+You are small. Around you lie shavings, pale curls, ankle-deep. #sprecher:erzaehler #musik:stimmton #szenenbild:erinnerungWerkstattSpaene
 “Sweep, Ambrose. Don't play.” Your father strikes a string, listens, turns something. #sprecher:erzaehler
 * [“Papa. What are you doing?”]
 - “I'm looking for the note. It's in there. You just have to help it out.” #sprecher:erzaehler
-// Bild 2: erinnerungWerkstattTastenholz
-He scratches eight by eight squares into a scrap board. Your little blocks of key wood become pieces: the biggest one is the king, the crooked one the horse. #sprecher:erzaehler
+He scratches eight by eight squares into a scrap board. Your little blocks of key wood become pieces: the biggest one is the king, the crooked one the horse. #sprecher:erzaehler #szenenbild:erinnerungWerkstattTastenholz
 “A piano and a chessboard have one thing in common, Ambrose. Every key, every piece has to know its place. Then it sounds right.” #sprecher:erzaehler
 * [The shavings fly up]
     -> werkstatt_1852
 
 // Erinnerung 1852: das neue Brett, noch ohne die Buchstaben am Rand; Claire auf dem Schemel.
-// Bild 3: erinnerungWerkstattClaire
 === werkstatt_1852 ===
-You are grown. The boots from London pinch, and your father has gray hair. #sprecher:erzaehler #musik:ambrose.vierhaendig
-On the workbench stands your new board, the corners still sharp, the edge blank. “Show it again,” says your little sister from the stool. “The thing with the rook.” #sprecher:erzaehler
+You are grown. The boots from London pinch, and your father has gray hair. #sprecher:erzaehler #musik:ambrose.vierhaendig #szenenbild:erinnerungWerkstattClaire
+On the worktable stands your new board, the corners still sharp, the edge blank. “Show it again,” says your little sister from the stool. “The thing with the rook.” #sprecher:erzaehler
 + [Play the game for them]
     ~ beginneAufgaben("portDelacroix.flashbackWerkstatt")
     -> END
 + [Back to the present]
-    The gold fades. You're back in the workshop of today. #sprecher:erzaehler #erinnerung:aus
+    The gold fades. You're back in the workshop of today. #sprecher:erzaehler #erinnerung:aus #szenenbild:aus
     -> END
 
 === werkbank_nach_flashback ===
 // Gutachten L3.6: startet nach der Runde von selbst (runden.json „danach“).
-{not flashbackWerkstattBestanden: The gold fades. You're back in the workshop of today. #sprecher:erzaehler #erinnerung:aus}
+{not flashbackWerkstattBestanden: The gold fades. You're back in the workshop of today. #sprecher:erzaehler #erinnerung:aus #szenenbild:aus}
 {not flashbackWerkstattBestanden: -> END}
 {claireErzaehlt: -> END}
 ~ claireErzaehlt = true
-// Bild 4: erinnerungWerkstattKlatscht
-“He just leaves it there? The whole bishop?” your father asks. “That's music, Papa,” you say. Claire claps at every sacrifice. #sprecher:erzaehler #musik:ambrose.vierhaendig #erinnerung
+“He just leaves it there? The whole bishop?” your father asks. “That's music, Papa,” you say. Claire claps at every sacrifice. #sprecher:erzaehler #musik:ambrose.vierhaendig #erinnerung #szenenbild:erinnerungWerkstattKlatscht
 * [Watch Claire]
 - “When I'm grown up, I want that board.” – “It's mine. I only just built it.” #sprecher:erzaehler
 “Then when you're dead.” #sprecher:erzaehler #pause
 “Claire!” says your father. You laugh. You are twenty-one, and you have all the time in the world. #sprecher:erzaehler
 * [“Deal. But you have to take care of it.”]
 - “I always take care of things,” says Claire. #sprecher:erzaehler
-The gold fades. You're standing in the workshop, your face is wet, and you don't know whether the tears are yours. #sprecher:erzaehler #erinnerung:aus #musik:aus
+The gold fades. You're standing in the workshop, your face is wet, and you don't know whether the tears are yours. #sprecher:erzaehler #erinnerung:aus #szenenbild:aus #musik:aus
 // Nach dem Abschied (abschiedGesehen) sagt es der Erzähler: Was Ambrose über Claire erzählt hätte.
 {abschiedGesehen:
     Claire took care of it. Today the board stands in the North, in a town with a waterfall. #sprecher:erzaehler

@@ -60,6 +60,7 @@ const BILDMITTE: Readonly<Record<string, number>> = {
   "busfahrt-zedern": 75,
   "diner-weg": 65,
   "epilog-keller-lehrerin": 85,
+  "erinnerung-werkstatt-klatscht": 90,
   "hotelzimmer-nacht-ambrose": 72,
   "hutte-victor-partie": 58,
   "lebendschach-matt": 62,

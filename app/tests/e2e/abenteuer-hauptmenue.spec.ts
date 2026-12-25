@@ -317,3 +317,30 @@ test("Speichern und Laden: Sicherung im Spielmenü, laden und löschen in der La
   await page.goBack();
   await expect(page.getByTestId("abenteuer-hauptmenue")).toBeVisible();
 });
+
+test("Englisch: Ortsname und Erfolge schon im Hauptmenü übersetzt (Prüfung 25.12.2026)", async ({
+  page,
+  context,
+}) => {
+  test.slow();
+  await ohneSpringer(page);
+  await starteMitStand(page, {
+    ...WELTSTAND,
+    position: { karte: "wegMapleCedar.landstrasse", x: 40, y: 16, richtung: "unten" },
+  });
+  await page.evaluate(() => window.localStorage.setItem("svga.sprache", "en"));
+  // Ein neuer Tab beginnt im Hauptmenü: Vor der Welt waren die englischen Spieltexte nicht geladen.
+  const neu = await context.newPage();
+  // starteMitStand überspringt das Hauptmenü mit einem Testschalter; hier soll es kommen.
+  await neu.addInitScript(() => Reflect.set(window, "__abenteuerOhneHauptmenue", false));
+  await neu.goto("/app/#abenteuer");
+  const startbild = neu.getByTestId("abenteuer-startbild");
+  const menue = neu.getByTestId("abenteuer-hauptmenue");
+  await expect(startbild.or(menue).first()).toBeVisible({ timeout: 20000 });
+  if (await startbild.isVisible()) await startbild.click();
+  await expect(neu.getByTestId("abenteuer-fortsetzen")).toContainText(
+    "Country road to Cedar Creek",
+  );
+  await neu.getByTestId("abenteuer-hauptmenue-erfolge").click();
+  await expect(neu.getByTestId("abenteuer-erfolgsfenster")).toContainText("Achievements");
+});

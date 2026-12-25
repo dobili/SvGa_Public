@@ -45,6 +45,7 @@ import type { Appdienste } from "../schnittstelle/modul";
 import { useAbenteuerton } from "../ton/useAbenteuerton";
 import { useTitelmusik } from "../ton/useTitelmusik";
 import { useAktton } from "../paket/aktton";
+import { useSpieltexte } from "../texte/useSpieltexte";
 import { nurSpiel } from "../../pwa/fassung";
 import { Neuigkeitenfenster } from "../../ui/komponenten/neuigkeiten/Neuigkeitenfenster";
 import { useAbenteuerstand, useAppdienste } from "./dienste";
@@ -204,6 +205,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
   const [listeZuerst, setzeListeZuerst] = useState(false);
   // Musik und Geräusche des Abenteuers (ton/): Einstellungen anwenden, beim Verlassen ausblenden.
   useAbenteuerton();
+  useSpieltexte(paket.da);
   useAktton(stand?.handlung.akt ?? 1, stand?.held.figur ?? null); // Ton des Akts im Hintergrund (paket/aktton.ts)
   useEffect(() => {
     if (startbild) startbildGelaufen = true;

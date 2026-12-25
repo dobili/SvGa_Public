@@ -25,6 +25,11 @@ export interface Kartenlage {
   /** Porträt und Name des Gegners für die obere Blase. */
   readonly gegner: { readonly sprecher: string | null; readonly name: string };
   readonly ambroseDa: boolean;
+  /**
+   * Freie Karte der Begegnung (R29, Mentor-Zug im Halbfinale): Ambrose zieht nicht, er ist nur da.
+   * Seine Zeilen („Merk dir diesen Zug.“) wären dann falsch und bleiben weg.
+   */
+  readonly frei?: boolean;
   /** Erklärt Ambrose jetzt zum ersten Mal, wo Sprüche hingehören? */
   readonly ersterSpruch: boolean;
 }
@@ -51,11 +56,11 @@ function spruchstimmen(lage: Kartenlage, spruch: Spruchzeilen): Blasenzeile[] {
  * Die Blasenzeilen einer gespielten Karte, in der Reihenfolge, in der sie gesprochen werden.
  * Beispiel: Großes Maul gegen Jo, erster Spruch → Held (unten), Jo (oben), Ambroses Erklärung
  * (unten, nach dem Held). Abzählen → eine Zeile des Helden. Sonderfall: Ambrose fehlt → seine
- * Zeilen entfallen.
+ * Zeilen entfallen; eine freie Karte spricht nicht (in der Leiste steht „Er ist da.“).
  */
 export function stimmenDerKarte(lage: Kartenlage): readonly Blasenzeile[] {
   const zeilen = lage.spruch ? spruchstimmen(lage, lage.spruch) : [];
-  if (!lage.spruch) {
+  if (!lage.spruch && lage.frei !== true) {
     const eigene = kartenzeile(lage.sorte, lage.partie, lage.ambroseDa);
     if (eigene) zeilen.push(eigene);
   }

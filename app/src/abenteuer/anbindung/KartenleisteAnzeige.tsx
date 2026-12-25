@@ -39,7 +39,7 @@ import { t } from "../../i18n/sprache";
 import { aendere } from "../../speicher/speicher";
 import { leserAmZug } from "../../spiel/partie";
 import { ladeSpieldaten, type Gegnerdaten, type Kartendaten } from "../daten/laden";
-import { mitGespielterKarte } from "../regeln/karten";
+import { mitGespielterKarte, nurAnwesenheit } from "../regeln/karten";
 import { mitEinsatz, mitUmgeschalteterAnzeige } from "../regeln/kartendauer";
 import { lehreVorWirkung, mitErklaerterKarte, mitLanghinweis } from "../regeln/kartenlehre";
 import { remisMoeglich, spruecheErlaubt } from "../regeln/zeitkarten";
@@ -232,6 +232,8 @@ export function KartenleisteAnzeige({
   const melde = (text: string, zuege = lage.eigeneZuege) =>
     setzeMeldung({ text, eigeneZuege: zuege });
 
+  // Gilt das Werkzeug hier nicht („Hier nicht: Es ist Endspiel.“), steht nur der Grund da, und die
+  // Karte bleibt ungespielt in der Hand (25.12.2026, wie der Leerfall der App).
   /** Spielt eine Karte: Wirkung ausführen, im Spielstand verbuchen, die Karte sprechen lassen. */
   const spiele = async (sorte: Kartensorte, werkzeug?: string) => {
     setzeLaeuft(sorte.kennung);
@@ -239,6 +241,7 @@ export function KartenleisteAnzeige({
     try {
       const wirkung = await wirkeKarte(kontext, sorte, werkzeug);
       const { ergebnis, spruch, markierungen } = wirkung;
+      if (wirkung.gilt === false) return melde(ergebnis.join(" "));
       zeige(sorte, markierungen, ergebnis.join(" "), werkzeug);
       // Beim ersten Spruch erklärt Ambrose, wo Sprüche hingehören (docs/spiel/10, S2).
       const ersterSpruch =
@@ -269,6 +272,7 @@ export function KartenleisteAnzeige({
           name: gegnerName(partie),
         },
         ambroseDa: !ambroseNichtDa(stand.dialogvariablen),
+        frei: nurAnwesenheit(karten, sorte.kennung),
         ersterSpruch,
       });
       stimmen.forEach((z) => blasen?.zeige(z));
@@ -287,7 +291,8 @@ export function KartenleisteAnzeige({
     setzeLaeuft(sorte.kennung);
     setzeMeldung(null);
     try {
-      const { ergebnis, markierungen } = await wirkeKarte(kontext, sorte, werkzeug);
+      const { ergebnis, markierungen, gilt } = await wirkeKarte(kontext, sorte, werkzeug);
+      if (gilt === false) return melde(ergebnis.join(" "));
       zeige(sorte, markierungen, ergebnis.join(" "), werkzeug);
       await aendere((d) => ({
         ...d,

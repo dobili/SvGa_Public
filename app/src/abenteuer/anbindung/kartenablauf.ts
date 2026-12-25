@@ -49,6 +49,8 @@ export interface Wirkergebnis {
    * So lange, bis der Spieler wieder zieht, gilt der Satz der Karte.
    */
   readonly eigeneZuege?: number;
+  /** false: Das Werkzeug gilt hier nicht; die Leiste verbucht die Karte dann nicht. */
+  readonly gilt?: false;
 }
 
 /** Ein Ergebnis ohne Anzeige am Brett. */
@@ -102,6 +104,7 @@ export async function wirkeKarte(
       ergebnis: anzeige.text ? [anzeige.text] : [],
       spruch: null,
       markierungen: anzeige.markierungen,
+      ...(anzeige.gilt === false ? { gilt: false } : {}),
     };
   }
   switch (sorte.wirkung.art) {

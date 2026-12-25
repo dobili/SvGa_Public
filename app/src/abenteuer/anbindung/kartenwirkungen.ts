@@ -23,6 +23,7 @@ import { pausiere } from "../../spiel/ablauf";
 import type { Partie } from "../../spiel/partie";
 import { uciZuSan } from "../../spiel/zuege";
 import { spielsprache, tSpiel } from "../texte/texte";
+import { kartensatz, werkzeugbefund } from "./kartenfazit";
 
 /** Rechenzeit für Drohung, Waage und Remis (wie der Fingerzeig, R23). */
 const RECHENZEIT_MS = 1500;
@@ -33,6 +34,11 @@ const ZAEHLWERKZEUG = "k1-zaehlen";
 export interface Kartenanzeige {
   readonly markierungen: readonly Markierung[];
   readonly text: string;
+  /**
+   * false: Das Werkzeug gilt hier nicht. Die Karte sagt nur, warum, und bleibt ungespielt in der
+   * Hand: kein Einsatz, kein Verbrauch, keine Wirkung auf die Nadel (25.12.2026).
+   */
+  readonly gilt?: false;
 }
 
 const NICHTS: Kartenanzeige = { markierungen: [], text: "" };
@@ -40,6 +46,7 @@ const NICHTS: Kartenanzeige = { markierungen: [], text: "" };
 /**
  * Ein Werkzeug des Buches auf die Stellung, aus Sicht des Lesers.
  * Beispiel: Bauernkompass (k5-bauern) → Markierungen der schwachen Bauern und das Fazit des Werkzeugs.
+ * Gilt das Werkzeug hier nicht („Hier nicht: Es ist Endspiel.“), dann `gilt: false`.
  * Sonderfall: Abzählen zählt auf `feld` (die angetippte Figur, seit 7.12.2026); ohne Feld wählt es
  * das heißeste Feld selbst (waehleZaehlfeld).
  */
@@ -57,8 +64,10 @@ export function werkzeugkarte(
   const ergebnis = wende(werkzeug, { stellung, perspektive: eigene, ...(feld ? { feld } : {}) });
   // Ohne Ergebnis (Abzählen ohne angegriffene Figur) sagt die Karte ehrlich, dass nichts ist.
   if (!ergebnis) return { markierungen: [], text: tSpiel("karte.werkzeug.nichts") };
-  const text = ergebnis.fazit || tSpiel("karte.werkzeug.nichts");
-  return { markierungen: ergebnis.markierungen, text };
+  const befund = werkzeugbefund(ergebnis, stellung);
+  const text = kartensatz(befund.ergebnis) || tSpiel("karte.werkzeug.nichts");
+  const { markierungen } = befund.ergebnis;
+  return befund.gilt ? { markierungen, text } : { markierungen, text, gilt: false };
 }
 
 /**
@@ -106,7 +115,8 @@ export function mitGegnerAmZug(fen: string): string | null {
  */
 export async function drohung(fen: string, bewerter: Bewerter = engine): Promise<Kartenanzeige> {
   const nullzug = mitGegnerAmZug(fen);
-  if (!nullzug) return { markierungen: [], text: tSpiel("karte.drohung.schach") };
+  // Im Schach wird nichts gerechnet: Die Karte bleibt in der Hand.
+  if (!nullzug) return { markierungen: [], text: tSpiel("karte.drohung.schach"), gilt: false };
   const uci = (await bewerter.bewerte(nullzug, RECHENZEIT_MS, 1)).besterZug ?? null;
   const ruhe = uci ? await bisZurRuheGerechnet(bewerter, nullzug, uci) : null;
   const gegner = nullzug.split(" ")[1] === "w" ? "white" : "black";

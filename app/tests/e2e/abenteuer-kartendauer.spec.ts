@@ -206,7 +206,16 @@ test("Karten wirken über mehrere Züge, mit Einsätzen und Wahl", async ({ page
   // Das Einblenden der Karte abwarten (sonst ist sie auf dem Foto halb durchsichtig).
   await page.waitForTimeout(600);
   await foto(page, "1-endspielfibel-wahl");
-  await page.getByTestId("abenteuer-karte-zurueck").click();
+  // „Hier nicht“ (R24, 25.12.2026): Mit Figuren am Brett gibt es keine Opposition. Die Karte sagt
+  // nur das, bleibt ungespielt, und im selben Zug darf gleich eine andere folgen.
+  await page.getByTestId("abenteuer-karte-ausspielen-k8-opposition").click();
+  await expect(page.getByTestId("abenteuer-karte-meldung")).toContainText("Hier nicht:");
+  await expect(page.getByTestId("abenteuer-karte-rest-endspielfibel")).toHaveCount(0);
+  await expect(page.getByTestId("abenteuer-karte-endspielfibel")).toHaveAttribute(
+    "data-ansicht",
+    "hell",
+  );
+  await foto(page, "1b-hier-nicht");
 
   // Gefahrenradar: nur die hängenden Figuren, 5 Züge aktiv.
   await knopf(page, "gefahrenradar", "abenteuer-karte-ausspielen");

@@ -8,6 +8,9 @@ späteren Version (`GPL-3.0-or-later`, siehe `LICENSE`). Bausteine anderer Urheb
 Figurensätze, Schriften, Lichess-Daten und weitere) stehen unter ihren eigenen Lizenzen: Übersicht
 in `docs/LIZENZEN.md`, in der App unter Einstellungen › Lizenzen.
 Die Inhalte des Buches (Texte, Diagramme, Abbildungen) sind davon ausgenommen: alle Rechte vorbehalten.
+Ebenfalls ausgenommen sind Geschichte, Figuren, Dialoge und Spieltexte des Schach-Abenteuers
+„Chessfare“ (`inhalte/abenteuer/dialoge/`, `inhalte/abenteuer/texte/`, Geschichte in `docs/spiel/`):
+alle Rechte vorbehalten. Der Programmcode bleibt unter der GPL.
 
 ## Wegweiser
 

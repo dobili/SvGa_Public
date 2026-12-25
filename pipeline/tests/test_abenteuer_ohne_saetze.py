@@ -45,6 +45,8 @@ NOTIZFELDER = {
     "anspricht",
     # Wann ein Eingang beim Hineingehen beginnt (orte.json, regeln/hineingehen.ts, 25.12.2026).
     "hinein",
+    # Warum ein Ding nicht von selbst anspricht (quests.json, oberwelt/dingziel.ts, 25.12.2026).
+    "ansprechenGrund",
     # Bedingung der Blickpunkte (ambrose_blickpunkte.json, regeln/blickpunkte.ts).
     "wann",
     # Begründungen für Kollision im Karteneditor (Regel 10.69, kollisionspinsel.py): Notiz für Menschen.

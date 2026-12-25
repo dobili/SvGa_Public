@@ -87,6 +87,9 @@ GEPRUEFT: dict[str, str] = {
     "ohne_ort:maple-falls-wohnzimmer.mama_foto@mapleFalls.wohnzimmer": (
         "{held} geht nach oben, Mama kommt am nächsten Nachmittag in dieselbe Küche"
     ),
+    "ohne_ort:port-delacroix-aussen.fahrplan_wueste@wegDelacroixDesert.canyonpfad": (
+        "der Satz endet am Canyon, und dort steigt der Held auch aus (Fahrplan, 25.12.2026)"
+    ),
     "ohne_ort:port-delacroix-aussen.wuestenzug@portDelacroix.aussen": (
         "Dialog des Übergangs am Bahnsteig: „bis er am Canyon hält“, danach führt er an den Canyon"
     ),

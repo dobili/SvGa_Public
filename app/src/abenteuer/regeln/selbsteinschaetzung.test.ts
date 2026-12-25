@@ -34,12 +34,15 @@ function staerkeFuer(enPassant: number, gegner: number, aufgaben: number): numbe
 }
 
 describe("Selbsteinschätzung: Punkte und Startstärke", () => {
-  it("ordnet 0 bis 8 Punkte 600 bis 1500 zu und begrenzt Ausreißer", () => {
+  it("ordnet 0 bis 8 Punkte 600 bis 1500 zu, 9 bis 13 die genannte Wertung, und begrenzt Ausreißer", () => {
     const staerken = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(staerkeNachSelbsteinschaetzung);
     expect(staerken).toEqual([600, 600, 700, 800, 900, 1000, 1100, 1300, 1500]);
     expect(SELBSTEINSCHAETZUNG_HOECHSTENS).toBe(8);
     expect(staerkeNachSelbsteinschaetzung(-1)).toBe(600);
-    expect(staerkeNachSelbsteinschaetzung(SELBSTEINSCHAETZUNG_HOECHSTENS + 3)).toBe(1500);
+    expect([9, 10, 11, 12, 13].map(staerkeNachSelbsteinschaetzung)).toEqual([
+      1400, 1550, 1600, 1800, 2000,
+    ]);
+    expect(staerkeNachSelbsteinschaetzung(40)).toBe(2000);
     expect(staerkeNachSelbsteinschaetzung(Number.NaN)).toBe(600);
   });
 
@@ -121,6 +124,9 @@ describe("Einsteiger: Startstärke für Leser ohne Regelkenntnis", () => {
   });
 });
 
+/** Fünfte Antwort auf „Wie hoch ist deine Wertung ungefähr?“. */
+const WEISS_ICH_NICHT = 4;
+
 /** Die übersetzte Dachboden-Geschichte einer Sprache. */
 function dachboden(sprache: "de" | "en"): string {
   const datei = new URL(
@@ -187,7 +193,13 @@ function spiele(
  * (die Hülle setzt nach jeder Runde die Variablen wie regeln/dialogvariablen.ts). Gibt die
  * gemeldeten Punkte und die begonnenen Runden zurück.
  */
-function gespraech(sprache: "de" | "en", wahl: number, geloest: number, durchlauf = 1) {
+function gespraech(
+  sprache: "de" | "en",
+  wahl: number,
+  geloest: number,
+  durchlauf = 1,
+  angabe = WEISS_ICH_NICHT,
+) {
   const json = dachboden(sprache);
   const fragen = spiele(json, "ambrose_erwacht", mitRegeln(wahl), { durchlauf });
   const runden = [...fragen.runden];
@@ -201,11 +213,21 @@ function gespraech(sprache: "de" | "en", wahl: number, geloest: number, durchlau
   if (nachMatt.runden.length === 0) return { punkte: nachMatt.punkte, runden };
   const nachZwei = spiele(json, "probe_grundreihe_danach", 0, {
     ...nachMatt.variablen,
+    mapleFallsAmbroseGrundreiheVersucht: true,
     mapleFallsAmbroseGrundreiheBestanden: geloest >= 2,
   });
-  return { punkte: nachZwei.punkte, runden };
+  runden.push(...nachZwei.runden);
+  if (nachZwei.runden.length === 0) return { punkte: nachZwei.punkte, runden };
+  // Mit Wertung oder Verein: die schwere dritte Aufgabe, dann die Frage nach der Wertung.
+  const nachDrei = spiele(json, "probe_schwer_danach", angabe, {
+    ...nachZwei.variablen,
+    mapleFallsAmbroseSchwerVersucht: true,
+    mapleFallsAmbroseSchwerBestanden: geloest >= 3,
+  });
+  return { punkte: nachDrei.punkte, runden };
 }
 
+const SCHWER = "mapleFalls.ambroseSchwer";
 const MATT = "mapleFalls.ambroseMatt";
 const GRUNDREIHE = "mapleFalls.ambroseGrundreihe";
 
@@ -217,7 +239,31 @@ describe("Selbsteinschätzung im ersten Gespräch mit Ambrose", () => {
       // En passant ja, Freunde/Computer, erste gelöst: 1 + 1 + 2.
       expect(gespraech(sprache, 1, 1)).toEqual({ punkte: [4], runden: [MATT, GRUNDREIHE] });
       // Letzte Antworten (Verein), beide gelöst: 1 + 3 + 4.
-      expect(gespraech(sprache, 3, 2)).toEqual({ punkte: [8], runden: [MATT, GRUNDREIHE] });
+      // „Weiß ich nicht“ auf die Frage nach der Wertung behält die Punkte.
+      const alle = [MATT, GRUNDREIHE, SCHWER];
+      expect(gespraech(sprache, 3, 2)).toEqual({ punkte: [8], runden: alle });
+      expect(gespraech(sprache, 3, 3)).toEqual({ punkte: [8], runden: alle });
+    });
+
+    it(`startet nur mit gelöster dritter Aufgabe über 1600 (${sprache})`, () => {
+      const start = (geloest: number, angabe: number) =>
+        staerkeNachSelbsteinschaetzung(
+          gespraech(sprache, 3, geloest, 1, angabe).punkte[0] ?? Number.NaN,
+        );
+      expect([0, 1, 2, 3].map((a) => start(3, a))).toEqual([1400, 1550, 1800, 2000]);
+      expect([0, 1, 2, 3].map((a) => start(2, a))).toEqual([1400, 1550, 1600, 1600]);
+    });
+
+    it(`hebt mit „unter 1400“ niemanden über seine Punkte (${sprache}, Fund N82)`, () => {
+      // En passant ja, online mit Wertung, beide gelöst: 1 + 2 + 4 → 1300, wie bei „Weiß ich nicht“.
+      expect(gespraech(sprache, 2, 2, 1, 0).punkte).toEqual([7]);
+      expect(gespraech(sprache, 2, 2).punkte).toEqual([7]);
+    });
+
+    it(`stellt die dritte Aufgabe nur mit Wertung und beiden Lösungen (${sprache})`, () => {
+      // Freunde oder Computer: beide gelöst, trotzdem keine dritte; im Verein mit nur einer auch nicht.
+      expect(gespraech(sprache, 1, 2).runden).not.toContain(SCHWER);
+      expect(gespraech(sprache, 3, 1).runden).not.toContain(SCHWER);
     });
 
     it(`bietet eine abgebrochene Probe am Brett wieder an (${sprache})`, () => {

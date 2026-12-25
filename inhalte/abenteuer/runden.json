@@ -51,6 +51,17 @@
       "danach": "maple-falls-dachboden.probe_grundreihe_danach"
     },
     {
+      "kennung": "mapleFalls.ambroseSchwer",
+      "ort": "mapleFalls",
+      "steller": "mapleFalls.ambrose",
+      "reihe": false,
+      "buchuebungen": [],
+      "themen": [],
+      "aufgaben": ["lichess:2ybqN"],
+      "einmal": true,
+      "danach": "maple-falls-dachboden.probe_schwer_danach"
+    },
+    {
       "kennung": "mapleFalls.parkbankRaetsel",
       "danach": "maple-falls-park.parkbank_danach",
       "ort": "mapleFalls",

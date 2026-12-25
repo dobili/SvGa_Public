@@ -30,6 +30,7 @@ import { gegnerDerTagespartie, standNachTagespartie } from "./tagesgegner";
 import { standNachTagesraetsel, tagDesAuftrags } from "./tagesraetsel";
 import { volleUhrbilanz, zaehltNurUeberApp } from "./appwertung";
 import { nachStoryPartie } from "./wertung";
+import { mitAnfangspartie } from "./anfangsurteil";
 import { gegnerDerRevanche, standNachRevanche } from "./revanche";
 import { mitFreierVariante, varianteDerBegegnung } from "./freievarianten";
 
@@ -330,21 +331,21 @@ function gewerteterStand(stand: Abenteuerstand, ergebnis: Partieergebnis): Abent
   const begegnung = ergebnis.kennung.split("#")[0] ?? "";
   if (zaehltNurUeberApp(stand, { ...ergebnis, uhrbilanz: volleUhrbilanz(stand, ergebnis) }))
     return stand;
-  return laufend?.zaehlt && herausforderungGewertet(begegnung, ergebnis.gespielteKarten)
-    ? nachStoryPartie(
-        stand,
-        laufend.zielElo,
-        ergebnis.ausgang,
-        ergebnis.gespielteKarten,
-        laufend.zeitwahl
-          ? {
-              zeitwahl: true,
-              uhr: stand.partiekarten?.uhr ?? null,
-              bilanz: ergebnis.uhrbilanz ?? null,
-              abzug: laufend.uhrAbzug ?? 0,
-            }
-          : null,
-        ergebnis.beendet,
-      )
-    : stand;
+  if (!laufend?.zaehlt || !herausforderungGewertet(begegnung, ergebnis.gespielteKarten))
+    return stand;
+  const zeit = {
+    zeitwahl: laufend.zeitwahl ?? false,
+    uhr: stand.partiekarten?.uhr ?? null,
+    bilanz: ergebnis.uhrbilanz ?? null,
+    abzug: laufend.uhrAbzug ?? 0,
+  };
+  const nachher = nachStoryPartie(
+    stand,
+    laufend.zielElo,
+    ergebnis.ausgang,
+    ergebnis.gespielteKarten,
+    zeit.zeitwahl ? zeit : null,
+    ergebnis.beendet,
+  );
+  return mitAnfangspartie(stand, nachher, laufend.zielElo, ergebnis, zeit);
 }

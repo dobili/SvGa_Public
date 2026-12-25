@@ -78,8 +78,11 @@ export function mitAppWertung(stand: Abenteuerstand, appWertung: number | null):
   const neu = Math.max(A_MIN, Math.round(wertung));
   // Solange E noch läuft (R3), folgt E dem neuen A (Hinweis von mittel-2, vierter Bericht).
   const eingangLaeuft = stand.eingangPartien < EINGANG_PARTIEN;
+  // Der gemerkte Startwert (R2c) geht mit, sonst zöge das nächste Urteil die Änderung zurück.
+  const { anfang } = stand;
   return {
     ...stand,
+    ...(anfang ? { anfang: { ...anfang, start: anfang.start + neu - stand.wertung } } : {}),
     wertung: neu,
     appWertungZuletzt: appWertung,
     eingangswertung: eingangLaeuft ? neu : stand.eingangswertung,

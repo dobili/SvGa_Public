@@ -49,6 +49,12 @@ VAR probeOffen = false
 VAR mapleFallsAmbroseMattVersucht = false
 VAR mapleFallsAmbroseMattBestanden = false
 VAR mapleFallsAmbroseGrundreiheBestanden = false
+// Dritte Aufgabe für Spieler mit Wertung (probe_schwer, Startwertung starker Spieler, 25.12.2026).
+VAR mapleFallsAmbroseGrundreiheVersucht = false
+VAR mapleFallsAmbroseSchwerBestanden = false
+VAR probeMitWertung = false
+// Antwort auf die Frage nach der Wertung (9 bis 13 für schaetzeStaerke); -1: keine, dann zählen die Punkte.
+VAR probeWertung = -1
 VAR brettBeruehrt = false
 // Ergänzt mit dem Auftrag mittel-1 (Dialoge Maple Falls): ausgangMapleFallsErsteLektion,
 // reiheSamBestanden, reiheJunoBestanden und nadelMapleFalls setzt die Hülle nach Partie,
@@ -183,6 +189,8 @@ Du hältst den König wie einen Suppenlöffel. #sprecher:ambrose #stimmung:laech
 // Wer immer die erste Antwort nimmt und die Probe verfehlt (Simulation „eilig“), bleibt bei 600.
 === ambrose_fragt ===
 ~ selbsteinschaetzung = 0
+~ probeMitWertung = false
+~ probeWertung = -1
 ~ regelnKenntnis = 2
 Bevor wir spielen, will ich wissen, mit wem ich es zu tun habe. #sprecher:ambrose #stimmung:streng
 Kennst du die Regeln? Weißt du, wie die Figuren ziehen? #sprecher:ambrose #stimmung:streng
@@ -224,9 +232,11 @@ Weißt du, was die Rochade ist? #sprecher:ambrose #stimmung:streng
     ~ selbsteinschaetzung = selbsteinschaetzung + 1
     Gegen eine Rechenmaschine? Zu meiner Zeit saß in so einer Maschine ein Mensch versteckt. #sprecher:ambrose #stimmung:nachdenklich
 * [„Online gegen Menschen, mit Wertung.“]
+    ~ probeMitWertung = true
     ~ selbsteinschaetzung = selbsteinschaetzung + 2
     Gegen Fremde, die du nie siehst, und jemand zählt die Punkte. Ich frage nicht weiter. Noch nicht. #sprecher:ambrose #stimmung:nachdenklich
 * [„Im Verein, mit DWZ oder Turnieren.“]
+    ~ probeMitWertung = true
     ~ selbsteinschaetzung = selbsteinschaetzung + 3
     Turniere. Dann hast du schon vor Zuschauern verloren. Gut. Das lehrt mehr als jeder Sieg. #sprecher:ambrose #stimmung:laechelt
 - Und zum Schluss. Die Antwort sagst du nicht, die zeigst du. #sprecher:ambrose #stimmung:nachdenklich
@@ -398,7 +408,11 @@ Wieder Weiß. Diesmal brauchst du zwei Züge bis zum Matt. #sprecher:ambrose #st
 Das Brett aus Licht liegt noch neben dem alten. Die Figuren warten. #sprecher:erzaehler
 Wo waren wir? Richtig, du wolltest mir etwas zeigen. #sprecher:ambrose #stimmung:laechelt
 * [Hinsehen]
-- {mapleFallsAmbroseMattVersucht: -> probe_grundreihe|-> probe_matt}
+- {
+- probeMitWertung and mapleFallsAmbroseGrundreiheVersucht: -> probe_schwer
+- mapleFallsAmbroseMattVersucht: -> probe_grundreihe
+- else: -> probe_matt
+}
 
 // Nach der ersten Aufgabe (runden.json „danach“): gelöst → 2 Punkte und die zweite Aufgabe;
 // sonst erklärt Ambrose das Matt und die Probe ist vorbei.
@@ -428,14 +442,67 @@ Wo waren wir? Richtig, du wolltest mir etwas zeigen. #sprecher:ambrose #stimmung
     Der Turm schlägt den Turm, der König muss zurückschlagen, und dann kommt die Dame auf die letzte Reihe. Wieder Grundreihenmatt. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
     Die war schwer. Viele Erwachsene sehen sie nicht. #sprecher:ambrose #stimmung:laechelt
 }
+{probeMitWertung and mapleFallsAmbroseMattBestanden and mapleFallsAmbroseGrundreiheBestanden: -> probe_schwer_angebot}
 -> probe_schluss
+
+// Wer mit Wertung spielt und beide Aufgaben löst, bekommt eine dritte, schwere und die Frage nach der
+// Wertung (Startwertung starker Spieler, 25.12.2026). Einsteiger und Kinder merken davon nichts.
+=== probe_schwer_angebot ===
+Zwei von zwei. Jetzt frage ich doch weiter. Eine habe ich noch, und die ist wirklich schwer. #sprecher:ambrose #stimmung:nachdenklich
+* [„Zeig her.“]
+    -> probe_schwer
+
+=== probe_schwer ===
+~ probeOffen = true
+Weiß ist am Zug und setzt in drei Zügen matt. Nimm dir Zeit. #sprecher:ambrose #stimmung:laechelt
+~ beginneAufgaben("mapleFalls.ambroseSchwer")
+-> END
+
+// Lösung: 1. Dxf8+ Kxf8 2. Sd7+ Kg8 3. Te8#.
+=== probe_schwer_danach ===
+~ probeOffen = false
+{mapleFallsAmbroseSchwerBestanden:
+    Die Dame gibt sich auf f8 her, der König muss sie nehmen. Der Springer gibt auf d7 Schach, und der Turm setzt auf e8 matt. Wieder die Grundreihe. #sprecher:ambrose #stimmung:ueberrascht #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
+    Dafür habe ich als junger Mann einen ganzen Abend gebraucht. #sprecher:ambrose #stimmung:laechelt
+- else:
+    Die Dame opfert sich auf f8, der König muss sie nehmen. Der Springer gibt auf d7 Schach, und der Turm setzt auf e8 matt. Wieder die Grundreihe. #sprecher:ambrose #stimmung:laechelt #stelle:held>6,5>sitzt:rechts #stelle:ambrose>9,5>sitzt:links
+    Mach dir nichts daraus. An der sitzen auch Vereinsspieler lange. #sprecher:ambrose #stimmung:laechelt
+}
+Jemand zählt also deine Punkte. Wie hoch ist deine Wertung ungefähr? #sprecher:ambrose #stimmung:nachdenklich
+* [„Unter 1400.“]
+    // Es gelten die Punkte, höchstens 1400 (Fund N82, 25.12.2026): Beide Aufgaben davor löst auch ein 900er.
+    {selbsteinschaetzung >= 8:
+        ~ probeWertung = 9
+    }
+    Eine ehrliche Zahl. Mit der kann ich arbeiten. #sprecher:ambrose #stimmung:laechelt
+* [„1400 bis 1700.“]
+    ~ probeWertung = 10
+    Dann hast du schon viele Bretter gesehen. #sprecher:ambrose #stimmung:laechelt
+* [„1700 bis 2000.“]
+    ~ probeWertung = 11
+    {mapleFallsAmbroseSchwerBestanden:
+        ~ probeWertung = 12
+    }
+    Dann muss ich mich warm anziehen. Und mir ist jetzt schon kalt. #sprecher:ambrose #stimmung:laechelt
+* [„Über 2000.“]
+    ~ probeWertung = 11
+    {mapleFallsAmbroseSchwerBestanden:
+        ~ probeWertung = 13
+    }
+    Dann stell die Figuren gut hin. Ich will sehen, was du damit machst. #sprecher:ambrose #stimmung:laechelt
+* [„Weiß ich nicht.“]
+    Gut. Zahlen haben mich auch nie interessiert. Das Brett sagt es uns. #sprecher:ambrose #stimmung:laechelt
+- -> probe_schluss
 
 // Die Summe setzt die Startstärke (schaetzeStaerke vor beginnePartie); höchstens 4 Punkte ohne
 // gelöste Aufgabe, ab 6 hat {held} mindestens eine Aufgabe gelöst.
 === probe_schluss ===
 // Regel-Neulinge (regelnKenntnis 0 oder 1): Startstärke 400 oder 500 statt der Punkte (S4).
-{regelnKenntnis < 2:
+{
+- regelnKenntnis < 2:
     ~ schaetzeEinsteiger(regelnKenntnis)
+- probeWertung >= 0:
+    ~ schaetzeStaerke(probeWertung)
 - else:
     ~ schaetzeStaerke(selbsteinschaetzung)
 }

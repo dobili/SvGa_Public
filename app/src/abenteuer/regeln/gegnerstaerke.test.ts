@@ -1,6 +1,7 @@
 // Gegnerstärke: Ziel-Elo, Stufe und Häufigkeit (docs/spiel/04_Architektur.md, Abschnitt 4).
 import { describe, expect, it } from "vitest";
-import { gerechneteStaerke, haeufigkeitZu, stufeZu, zielElo } from "./gegnerstaerke";
+import { gerechneteStaerke, haeufigkeitZu, stufeZu, vorsprung, zielElo } from "./gegnerstaerke";
+import { EIGENHEITEN_KOSTEN, gemesseneStaerke, leiterwert } from "./gemessenestaerke";
 
 describe("zielElo", () => {
   it("rechnet Straße relativ zur aktuellen, Clubchef relativ zur Eingangswertung", () => {
@@ -84,14 +85,43 @@ describe("gerechneteStaerke", () => {
       { aktuell: null, eingang: null },
     );
     expect(stark.stufenJePhase.eroeffnung).toBe(10);
-    // 3100 liegt 100 über dem Eichpunkt 3000 der Stufe 10.
-    expect(stark.haeufigkeit).toBeCloseTo(0.8, 2);
+    // Ab 1500 gilt die gemessene Stärke (R6a): Stufe 10 misst 3287, 3100 + 90 liegt darunter.
+    expect(stark.haeufigkeit).toBeCloseTo(1.07, 2);
     const extrem = gerechneteStaerke(
       { staerke: { art: "fest", elo: 3100 } },
       { haeufigkeitsfaktor: 0.1, ueberheblich: 1 },
       { aktuell: null, eingang: null },
     );
     expect(extrem.haeufigkeit).toBe(0.5);
+  });
+
+  it("lässt Gegner unter 1500 wie erprobt und stellt sie darüber nach der Messung ein (R6a)", () => {
+    const stufe = (elo: number) =>
+      gerechneteStaerke(
+        { staerke: { art: "fest", elo } },
+        { haeufigkeitsfaktor: 1, ueberheblich: 1 },
+        { aktuell: null, eingang: null },
+      );
+    for (const elo of [400, 700, 1000, 1300, 1499]) {
+      expect(stufe(elo).stufenJePhase.mittelspiel).toBe(stufeZu(elo));
+      expect(stufe(elo).haeufigkeit).toBeCloseTo(haeufigkeitZu(elo), 2);
+    }
+    for (const elo of [1500, 1650, 1800, 2000, 2200, 2500]) {
+      expect(gemesseneStaerke(leiterwert(elo))).toBeCloseTo(elo + EIGENHEITEN_KOSTEN, 0);
+      expect(stufe(elo).zielElo).toBe(elo);
+    }
+    expect(stufe(2200).stufenJePhase.mittelspiel).toBe(9);
+    // Kein Sprung nach unten an der Grenze: 1500 spielt nicht schwächer als 1499.
+    expect(leiterwert(1500)).toBeGreaterThanOrEqual(1499);
+  });
+
+  it("senkt den Vorsprung der Gegner auf E von 1400 bis 1900 auf die Hälfte (R4a)", () => {
+    const chef = (e: number) =>
+      zielElo({ art: "eingang", versatz: 640 }, { aktuell: e, eingang: e }) - e;
+    expect([800, 1200, 1400].map(chef)).toEqual([640, 640, 640]);
+    expect(chef(1650)).toBe(480);
+    expect([1900, 2200].map(chef)).toEqual([320, 320]);
+    expect(vorsprung(-200, 2200)).toBe(-200);
   });
 
   it("legt im zweiten Durchlauf 300 auf die Zielstärke (R10)", () => {

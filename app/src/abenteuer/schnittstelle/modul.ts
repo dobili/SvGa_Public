@@ -18,6 +18,7 @@
  * Abhängigkeiten: React (Komponententypen), schnittstelle/*, spiel/partie.ts (Partieeinstellung),
  * ui/komponenten/partie/usePartie.ts (Partiesteuerung), training/wiederholung.ts.
  */
+import type { Zugquelle } from "../regeln/anfangsurteil";
 import type { ComponentType } from "react";
 import type { Markierung } from "../../analyse/werkzeug";
 import type { Partieeinstellung } from "../../spiel/partie";
@@ -53,6 +54,8 @@ export const ANSICHT_BESPRECHUNG = "abenteuer-besprechung";
 export interface Appdienste {
   /** Aktuelle Wertung des Lesers in Schnellschach (Maßstab von A) oder null ohne Wertung. */
   readonly wertung: () => number | null;
+  /** Kennzahlen der eigenen Züge einer Partie (regeln/anfangsurteil.ts); undefined: rechnet noch. */
+  readonly zugkennzahlen?: Zugquelle;
   /**
    * Rechnet Profil und Zustand in Stufe je Phase und Häufigkeit um (reine Funktion des Spiels, hier
    * damit die App die Partieeinstellung bauen kann, ohne das Spiel zu kennen).

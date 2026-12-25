@@ -62,7 +62,7 @@
       "passt": ["bluse", "haar", "rock"]
     },
     "bot-david": {
-      "beschreibung": "blondes Haar, lila Pullover, hellblaue Hose; nur die Figur trägt einen Hut",
+      "beschreibung": "kurzes blondes Haar, fliederfarbenes T-Shirt, hellblaue Hose",
       "passt": ["haar", "hose", "pullover"]
     },
     "bot-derya": {
@@ -294,7 +294,7 @@
       "traegt": ["krawatte"]
     },
     "guidry": {
-      "beschreibung": "braunes Haar, helles Hemd, grüne Latzhose, Schaufel",
+      "beschreibung": "braunes Haar, grauer Stoppelbart, helles Hemd, grüne Latzhose, Schaufel",
       "passt": ["haar", "hemd", "latzhose"],
       "traegt": ["stiefel"]
     },
@@ -341,7 +341,7 @@
       "passt": ["haar", "jacke", "muetze"]
     },
     "imogen": {
-      "beschreibung": "kurzes rotes Haar, dunkelblaue Arbeitsjacke; nur das Porträt zeigt die Schlüssel, nur die Figur eine Brille",
+      "beschreibung": "kurzes rotes Haar, blaue Arbeitsjacke, Schlüsselbund an der Brust",
       "passt": ["haar", "jacke"],
       "traegt": ["stiefel"]
     },
@@ -419,11 +419,11 @@
       "passt": ["brille", "haar", "jacke"]
     },
     "nova": {
-      "beschreibung": "glattes schwarzes Haar, weiße Jacke",
+      "beschreibung": "langes glattes schwarzes Haar, braune Haut, weiße Jacke",
       "passt": ["haar", "jacke"]
     },
     "nova-pullover": {
-      "beschreibung": "Nova ab dem Serverraum: glattes schwarzes Haar, zu großer grauer Strickpullover, dunkelblaue Jeans",
+      "beschreibung": "Nova ab dem Serverraum: langes glattes schwarzes Haar, zu großer grauer Strickpullover, dunkelblaue Jeans",
       "passt": ["haar", "hose", "pullover"]
     },
     "odile": {
@@ -525,6 +525,10 @@
     "trey": {
       "beschreibung": "rote Kappe, Sonnenbrille, weiß-rote Trainingsjacke",
       "passt": ["jacke", "muetze", "sonnenbrille"]
+    },
+    "victoria": {
+      "beschreibung": "sandblondes Haar im Pferdeschwanz, weiße Jacke, graue Hose",
+      "passt": ["haar", "hose", "jacke"]
     },
     "victor": {
       "beschreibung": "blondes Haar, weiße Jacke",

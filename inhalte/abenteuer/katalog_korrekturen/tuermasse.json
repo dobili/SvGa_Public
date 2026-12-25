@@ -907,6 +907,18 @@
     "rahmen": [31, 31, 49, 47],
     "herkunft": "von Hand"
   },
+  "spiel/eigene/wohnwagen_wueste.png": {
+    "rahmen": [25, 57, 54, 87],
+    "herkunft": "gemessen"
+  },
+  "spiel/eigene/huette_maple_blau.png": {
+    "rahmen": [55, 50, 74, 77],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/huette_maple_gruen.png": {
+    "rahmen": [55, 55, 73, 80],
+    "herkunft": "von Hand"
+  },
   "spiel/eigene/blockhuette_rot.png": {
     "rahmen": [16, 67, 37, 94],
     "herkunft": "von Hand"

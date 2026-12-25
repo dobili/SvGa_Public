@@ -35,7 +35,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "bot-bastian": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-bodo": (0, 14, 31, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-clara": (1, 16, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
-    "bot-david": (1, 15, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
+    "bot-david": (2, 15, 30, "erwachsen"),  # 25.12.2026: ans Porträt angeglichen, ohne Hut
     "bot-defne": (1, 18, 30, "erwachsen"),
     "bot-dennis": (1, 16, 30, "erwachsen"),  # Kopfneubau 13.12.2026 (Wahl des Autors: neu)
     "bot-derya": (1, 17, 30, "jugend"),
@@ -156,7 +156,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "hollis": (5, 16, 29, "erwachsen"),
     "holloway": (2, 16, 29, "erwachsen"),
     "imani": (1, 16, 30, "jugend"),
-    "imogen": (1, 15, 30, "erwachsen"),  # 23.12.2026 (statist.studentin, umgefärbt)
+    "imogen": (0, 13, 30, "erwachsen"),  # 25.12.2026: eigene Figur nach dem Porträt
     "ines-harrow": (2, 13, 29, "erwachsen"),  # Varianten-Gegner 13.12.2026 (neu gebaut, Kopf 44 %)
     "ivy": (6, 16, 26, "kind"),
     "joggerin": (3, 15, 29, "erwachsen"),

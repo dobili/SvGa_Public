@@ -210,7 +210,7 @@ STYLE REFERENCE: The attached image is a style reference only (palette, pixel si
 
 RULES: No text, no letters, no numbers, no logos anywhere in the image; leave sign, paper and plate areas blank so the game can lay text over them. No real persons, no recognisable faces of real people, no real brands. No frame, no border, no watermark.
 
-SCENE: a thick yellowish envelope from the 1860s lying in a museum display case, the address area left blank, a broken wax seal on the back flap visible at the edge, soft display light.
+SCENE: an opened, clearly empty envelope of thick yellowish paper from the 1860s lying on a worn canvas mail sack on a dark wooden museum table, seen from slightly above. The flap is folded open, only dark shadow inside, a small remnant of a broken red wax seal on its tip and a few red crumbs on the canvas; three short unreadable ink strokes as address; behind it a bundle of old letters tied with string. No display case, no glass.
 ```
 
 #### A10. `foto2001`

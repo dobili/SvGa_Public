@@ -566,7 +566,7 @@
       "stil": "modern"
     },
     "ds8WohnwagenKlein": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Mobile_House_Small_1.png",
+      "quelle": "spiel/eigene/wohnwagen_wueste.png",
       "breite": 96,
       "hoehe": 96,
       "kollision": true,

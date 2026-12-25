@@ -581,7 +581,7 @@
       "feld": [57, 11]
     },
     {
-      "moebel": "mf2Zeder",
+      "moebel": "ntFichte",
       "feld": [56, 15]
     },
     {
@@ -661,7 +661,7 @@
       "spiegeln": true
     },
     {
-      "moebel": "mf2Zeder",
+      "moebel": "ntFichte",
       "feld": [24, 24]
     },
     {
@@ -673,11 +673,11 @@
       "feld": [25, 31]
     },
     {
-      "moebel": "mf2ZederSchmal",
-      "feld": [43, 16]
+      "moebel": "ntFichte",
+      "feld": [46, 4]
     },
     {
-      "moebel": "mf2Zeder",
+      "moebel": "ntFichte",
       "feld": [33, 31]
     },
     {
@@ -1088,7 +1088,7 @@
       "versatz": [4, 2]
     },
     {
-      "moebel": "svBusch",
+      "moebel": "cc3BuschB",
       "feld": [39, 36]
     },
     {

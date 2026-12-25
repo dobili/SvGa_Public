@@ -52,6 +52,8 @@ export interface GespeicherteMeldung {
   status: Meldestatus;
   doppelt_von: number | null;
   notiz: string | null;
+  /** 1, wenn ein Bild aus dem Spiel dabei ist (holeMeldungsfoto); fehlt bei älterem Worker. */
+  hat_foto?: number;
 }
 
 /** Fehler mit Statuscode, damit die Seite „Kein Zugang“ von anderen Fehlern trennen kann. */
@@ -75,6 +77,10 @@ export const ladeMeldungen = (status: Meldestatus | null) =>
   hole<{ meldungen: GespeicherteMeldung[] }>(
     status ? `/api/admin/meldungen?status=${status}` : "/api/admin/meldungen",
   ).then((d) => d.meldungen);
+
+/** Das Bild aus dem Spiel zu einer Meldung, als Daten-Adresse. */
+export const holeMeldungsfoto = (id: number) =>
+  hole<{ daten: string }>(`/api/admin/meldungen/${id}/foto`).then((d) => d.daten);
 
 export interface Aenderung {
   status: Meldestatus;

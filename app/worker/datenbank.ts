@@ -11,6 +11,8 @@ import type { D1Datenbank } from "./umgebung";
 
 /**
  * meldungen: Fehler, Wünsche, Buchbefunde und Absturzberichte aus App und Website.
+ * meldungsfotos: das Bild aus dem Spiel zu einer Meldung (25.12.2026), eigene Tabelle, damit die
+ * Liste der Meldungen klein bleibt und der Worker von main (gleiche Datenbank) nichts davon merkt.
  * berichte: die Prüfberichte aus GitHub Actions (Ampel je Punkt als JSON).
  * wikiseiten: die Seiten der Wikis „app“ und „spiel“ (worker/wiki.ts), je Wiki beim Hochladen ganz
  * ersetzt. Die frühere Tabelle „wiki“ (nur das Wiki der App) übernimmt MIGRATION_WIKI.
@@ -38,6 +40,10 @@ const SCHEMA = [
     status TEXT NOT NULL DEFAULT 'neu',
     doppelt_von INTEGER,
     notiz TEXT
+  )`,
+  `CREATE TABLE IF NOT EXISTS meldungsfotos (
+    meldung INTEGER PRIMARY KEY,
+    daten TEXT NOT NULL
   )`,
   `CREATE TABLE IF NOT EXISTS berichte (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -80,6 +80,7 @@ export const TEXTE = {
     abbildung: "Abbildung",
     seite: "Seite",
     stellung: "Stellung",
+    foto: "Bild aus dem Spiel",
   },
 } as const;
 

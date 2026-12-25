@@ -51,12 +51,18 @@ const MELDUNG = {
   status: "neu",
   doppelt_von: null,
   notiz: null,
+  hat_foto: 1,
 };
+/** Ein Pixel als JPEG-Adresse genügt: Geprüft wird, dass das Bild erst auf Wunsch kommt. */
+const FOTO = "data:image/jpeg;base64,/9j/4AAQ";
 
 async function bildeNach(page: Page, aenderungen: unknown[]) {
   await page.route("**/api/admin/uebersicht", (route) => route.fulfill({ json: UEBERSICHT }));
   await page.route("**/api/admin/meldungen**", (route) =>
     route.fulfill({ json: { meldungen: [MELDUNG] } }),
+  );
+  await page.route("**/api/admin/meldungen/3/foto", (route) =>
+    route.fulfill({ json: { daten: FOTO } }),
   );
   await page.route("**/api/admin/meldungen/3", (route) => {
     aenderungen.push(route.request().postDataJSON());
@@ -76,6 +82,10 @@ test("Dashboard: Ampel, Meldung bearbeiten, Aufgabe für Claude", async ({ page,
   const meldung = page.getByTestId("meldung-3");
   await expect(meldung).toContainText("Buchbefund");
   await expect(meldung).toContainText("3.12");
+  const bild = meldung.getByRole("img", { name: "Bild aus dem Spiel" });
+  await expect(bild).toHaveCount(0);
+  await meldung.getByText("Bild aus dem Spiel").click();
+  await expect(bild).toHaveAttribute("src", FOTO);
   await meldung.getByLabel("Status").selectOption("erledigt");
   await meldung.getByLabel("Notiz").fill("in 0.2.125");
   await meldung.getByRole("button", { name: "Speichern" }).click();

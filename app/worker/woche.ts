@@ -43,7 +43,7 @@ export function wochentext(neu: number, offen: number, bericht: Bericht | null):
 
 /**
  * Löscht, was nach der Datenschutzerklärung weg muss: Zähler der Drossel von früheren Tagen
- * und Meldungen, die älter als zwölf Monate sind, dazu abgelaufene Käufe des E-Books.
+ * und Meldungen, die älter als zwölf Monate sind, mit ihren Bildern, dazu abgelaufene Käufe des E-Books.
  */
 export async function raeumeAuf(env: Umgebung, jetzt: Date): Promise<void> {
   await sorgeFuerTabellen(env.ADMIN_DB);
@@ -53,6 +53,7 @@ export async function raeumeAuf(env: Umgebung, jetzt: Date): Promise<void> {
   await db.batch([
     db.prepare("DELETE FROM drossel WHERE stunde < ?").bind(heute),
     db.prepare("DELETE FROM meldungen WHERE zeit < ?").bind(grenze),
+    db.prepare("DELETE FROM meldungsfotos WHERE meldung NOT IN (SELECT id FROM meldungen)"),
   ]);
   await raeumeKaeufeAuf(env, jetzt);
 }

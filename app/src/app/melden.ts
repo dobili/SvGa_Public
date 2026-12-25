@@ -32,13 +32,18 @@ export interface Meldung {
   text: string;
   abbildung?: string;
   stellung?: string;
+  /** Stelle in der App oder im Spiel (regeln/meldeort.ts), höchstens 200 Zeichen. */
   seite?: string;
+  /** Foto der Spielwelt als JPEG-Daten-Adresse, nur mit eigenem Häkchen (höchstens FOTO_ZEICHEN). */
+  foto?: string;
 }
 
 /** Adresse für den Kopierweg, wenn das Senden scheitert. */
 export const KONTAKT_ADRESSE = "kontakt@schach-von-grund-auf.com";
 /** Höchstlänge des Texts (wie im Worker). */
 export const TEXT_ZEICHEN = 4000;
+/** Höchstlänge des Fotos als Daten-Adresse, etwa 67 KB (wie im Worker). */
+export const FOTO_ZEICHEN = 90_000;
 const SCHNITTSTELLE = "/api/melden";
 /** HTTP-Status für „zu viele Meldungen“ (Drossel des Workers). */
 const ZU_VIELE = 429;
@@ -77,6 +82,15 @@ function meldekoerper(meldung: Meldung, mitGeraet: boolean): Meldekoerper {
     text: meldung.text.slice(0, TEXT_ZEICHEN),
     ...(mitGeraet ? geraeteangaben() : {}),
   };
+}
+
+/**
+ * Die Meldung ohne Foto für die Warteschlange: Zehn Fotos füllten sonst den kleinen Speicher der
+ * Merker, und Text und Stelle genügen meist.
+ */
+function ohneFoto(koerper: Meldekoerper): Meldekoerper {
+  const rest = Object.entries(koerper).filter(([feld]) => feld !== "foto");
+  return { ...Object.fromEntries(rest), art: koerper.art, text: koerper.text };
 }
 
 /** Wertet die Antwort des Servers aus. */
@@ -124,7 +138,7 @@ export async function sendeMeldung(meldung: Meldung, mitGeraet: boolean): Promis
   const versuch = await versuche(koerper);
   switch (versuch.art) {
     case "ohneNetz":
-      merkeVor(koerper, new Date());
+      merkeVor(ohneFoto(koerper), new Date());
       return { art: "vorgemerkt" };
     case "gesendet":
       void sendeVorgemerkte();

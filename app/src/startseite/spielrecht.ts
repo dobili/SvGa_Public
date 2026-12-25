@@ -51,8 +51,8 @@ const DATENSCHUTZ: readonly (readonly [string, string])[] = [
     "Über „Fehler melden“ unter „Daten und Rechtliches“ kannst du uns einen Fehler oder einen Wunsch schicken.",
   ],
   [
-    "Bildschirmgröße, Sprache) sowie die Nummer der Abbildung und die Stellung auf dem Brett.",
-    "Bildschirmgröße, Sprache).",
+    "Bildschirmgröße, Sprache) sowie die Nummer der Abbildung und die Stellung auf dem Brett oder, im Schach-Abenteuer, die Stelle im Spiel (Karte, Feld, Akt, Uhrzeit im Spiel, laufende Partie und Aufträge). Im Schach-Abenteuer kannst du außerdem ein Bild der Spielwelt mitschicken;",
+    "Bildschirmgröße, Sprache) und die Stelle im Spiel (Karte, Feld, Akt, Uhrzeit im Spiel, laufende Partie und Aufträge). Du kannst außerdem ein Bild der Spielwelt mitschicken;",
   ],
   ["um die App und das Buch zu verbessern", "um die App zu verbessern"],
   ["wenn es um die App oder das Buch geht,", "wenn es um die App geht,"],
@@ -85,8 +85,8 @@ const DATENSCHUTZ_EN: readonly (readonly [string, string])[] = [
     "With “Report a bug” under “Data and legal” you can send us a bug report or a suggestion.",
   ],
   [
-    "screen size, language) as well as the number of the figure and the position on the board.",
-    "screen size, language).",
+    "screen size, language) as well as the number of the figure and the position on the board or, in the chess adventure, where you are in the game (map, square, act, time of day in the game, current game and quests). In the chess adventure you can also include a picture of the game world;",
+    "screen size, language) and where you are in the game (map, square, act, time of day in the game, current game and quests). You can also include a picture of the game world;",
   ],
   ["to improve the app and the book", "to improve the app"],
   ["if it concerns the app or the book,", "if it concerns the app,"],

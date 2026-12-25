@@ -62,6 +62,9 @@ VAR finchBauerAGefunden = false
 VAR gatterOffenGesehen = false
 VAR nadelRiverton = 0
 VAR nadelIronwood = 0
+// Winter im Süden (S3, 25.12.2026): vom Kauf des Werks bis zur Nadel in Desert Springs, hier nur gelesen.
+VAR kaufGesehen = false
+VAR nadelDesertSprings = 0
 VAR adaGetroffen = false
 VAR faehrsteinGesehen = false
 VAR tafelGesehen = false
@@ -576,7 +579,7 @@ Am Ende des Stegs steht ein alter Mann und angelt. Der Eimer neben ihm ist leer.
 Mein Großvater hat hier Leute übergesetzt. Als es die Brücke noch nicht gab. #sprecher:silas #stimmung:nachdenklich
 Die Fährleute haben auf dem Stein gespielt, während sie warteten. Mit Kieseln – helle und dunkle. #sprecher:silas #stimmung:laechelt
 * [Die Hand auf den Stein legen]
-    Der Stein ist warm von der Sonne. #sprecher:erzaehler
+    {kaufGesehen and nadelDesertSprings < 1:Der Stein ist kalt und glatt.|Der Stein ist warm von der Sonne.} #sprecher:erzaehler
 * [„Beißen die Fische heute?“]
     Er zieht die Angel heraus. Der Haken ist leer. #sprecher:erzaehler
     Die wissen, wann ich komme. #sprecher:silas #stimmung:laechelt

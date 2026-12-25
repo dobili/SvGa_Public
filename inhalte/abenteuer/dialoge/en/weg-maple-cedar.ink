@@ -62,6 +62,9 @@ VAR finchBauerAGefunden = false
 VAR gatterOffenGesehen = false
 VAR nadelRiverton = 0
 VAR nadelIronwood = 0
+// Winter im Süden (S3, 25.12.2026): vom Kauf des Werks bis zur Nadel in Desert Springs, hier nur gelesen.
+VAR kaufGesehen = false
+VAR nadelDesertSprings = 0
 VAR adaGetroffen = false
 VAR faehrsteinGesehen = false
 VAR tafelGesehen = false
@@ -573,7 +576,7 @@ At the end of the dock an old man stands fishing. The bucket next to him is empt
 My grandfather ferried people across here. Back when there was no bridge yet. #sprecher:silas #stimmung:nachdenklich
 The ferrymen played on the stone while they waited. With pebbles – light ones and dark ones. #sprecher:silas #stimmung:laechelt
 * [Put your hand on the stone]
-    The stone is warm from the sun. #sprecher:erzaehler
+    {kaufGesehen and nadelDesertSprings < 1:The stone is cold and smooth.|The stone is warm from the sun.} #sprecher:erzaehler
 * [“Are the fish biting today?”]
     He pulls in the line. The hook is empty. #sprecher:erzaehler
     They know when I'm coming. #sprecher:silas #stimmung:laechelt

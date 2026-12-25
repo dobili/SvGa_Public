@@ -5383,7 +5383,11 @@
           "name": "werkbank",
           "karte": "portDelacroix.werkstatt",
           "art": "gegenstand",
-          "dialog": "port-delacroix-werkstatt.werkbank"
+          "dialog": "port-delacroix-werkstatt.werkbank",
+          "vorbei": {
+            "radius": 2,
+            "wenn": "leimAuftrag und nicht werkstattGoldGesehen und nicht flashbackWerkstattBestanden"
+          }
         },
         {
           "name": "schild",

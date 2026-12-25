@@ -21,7 +21,9 @@
           "ziel": {
             "karte": "mapleFalls.dachboden",
             "objekt": "brett"
-          }
+          },
+          "ansprechen": false,
+          "ansprechenGrund": "Einführung: Am Brett lernt der Spieler den Aktionsknopf „Ansehen“ kennen; es beginnt nicht von selbst."
         }
       ]
     },
@@ -45,7 +47,9 @@
           "ziel": {
             "karte": "mapleFalls.dachboden",
             "objekt": "brett"
-          }
+          },
+          "ansprechen": false,
+          "ansprechenGrund": "Einführung: Am Brett lernt der Spieler den Aktionsknopf „Ansehen“ kennen; es beginnt nicht von selbst."
         },
         {
           "text": "quest.dasBrett.schritt2",
@@ -67,7 +71,9 @@
           "ziel": {
             "karte": "mapleFalls.dachboden",
             "objekt": "brett"
-          }
+          },
+          "ansprechen": false,
+          "ansprechenGrund": "Einführung: Am Brett lernt der Spieler den Aktionsknopf „Ansehen“ kennen; es beginnt nicht von selbst."
         },
         {
           "text": "quest.dasBrett.schritt3",
@@ -86,7 +92,9 @@
           "ziel": {
             "karte": "mapleFalls.dachboden",
             "objekt": "brett"
-          }
+          },
+          "ansprechen": false,
+          "ansprechenGrund": "Einführung: Am Brett lernt der Spieler den Aktionsknopf „Ansehen“ kennen; es beginnt nicht von selbst."
         }
       ]
     },
@@ -129,7 +137,9 @@
           "ziel": {
             "karte": "mapleFalls.zimmer",
             "objekt": "brettSchreibtisch"
-          }
+          },
+          "ansprechen": false,
+          "ansprechenGrund": "Einführung: Am Brett lernt der Spieler den Aktionsknopf „Ansehen“ kennen; es beginnt nicht von selbst."
         },
         {
           "text": "quest.ersterAbend.schritt3",

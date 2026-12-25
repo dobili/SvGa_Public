@@ -58,3 +58,12 @@ def test_schwelle_und_bedingung_gehoeren_zusammen():
 
 def test_freies_feld_hinter_der_schwelle_ist_kein_eingang():
     assert _arten({"hinein": "unten"}, {"hinein": "x"}) == ["kein_eingang"]
+
+
+def test_breites_moebel_braucht_ausloeser_ueber_die_ganze_vorderseite():
+    """Werkbank über sechs Felder: ein Auslöser links lässt das rechte Ende aus, einer mehr nicht."""
+    bank = [("bank", {"kollision": True, "art": "tisch"}, {(x, 3) for x in range(1, 7)})]
+    links = {"ausloeser": [{"name": "bank", "feld": [1, 3]}]}
+    beide = {"ausloeser": [{"name": "bank", "feld": [2, 3]}, {"name": "bank", "feld": [5, 3]}]}
+    assert e.ferne_felder(links, "bank", bank, set()) == [(4, 4), (5, 4), (6, 4)]
+    assert e.ferne_felder(beide, "bank", bank, set()) == []

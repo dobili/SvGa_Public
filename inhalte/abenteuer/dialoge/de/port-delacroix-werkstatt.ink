@@ -258,8 +258,7 @@ Am Felsbogen habe ich dir gesagt, was schöner ist. Hier sehe ich, dass es stimm
 
 === werkbank_flashback ===
 An der Wand hängt ein Schild, neuer als die anderen, die Buchstaben alt: „Whitlock-Duval. Facteurs de pianos depuis 1826.“ #sprecher:erzaehler
-Frisch gehobeltes Holz. Leim, warm. #sprecher:erzaehler
-Etwas Harziges. Ein Geruch, den du kennst, ohne ihn zu kennen. #sprecher:erzaehler
+Es riecht nach gehobeltem Holz und warmem Leim. Ein Geruch, den du kennst, ohne ihn zu kennen. #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) spricht Ambrose nicht mehr; die Werkstatt erinnert sich allein.
 {abschiedGesehen: -> golden}
 // Lektorat 20.11.2026: Nach „Zurück in die Gegenwart“ nicht noch einmal „Hier war es“; „zum ersten
@@ -271,68 +270,64 @@ Hier. Hier war es. #sprecher:ambrose #stimmung:fern #musik:ambrose.verstimmt
 -> golden
 
 = golden
-{abschiedGesehen:Die Werkstatt wird golden.|Mehr nicht. Aber die Werkstatt wird golden.} #sprecher:erzaehler
+// Auch nach dem Abschied: Beim zweiten Mal beginnt sie nicht mehr von selbst (orte.json, vorbei).
+~ werkstattGoldGesehen = true
+{abschiedGesehen:Die Werkstatt wird golden.|Mehr nicht. Aber die Werkstatt wird golden.} #sprecher:erzaehler #erinnerung
 -> gold_wahl
 
 = golden_wieder
-Die Werkstatt wird wieder golden. #sprecher:erzaehler
+Die Werkstatt wird wieder golden. #sprecher:erzaehler #erinnerung
 -> gold_wahl
 
 = gold_wahl
 + [Mitgehen]
     -> werkstatt_1840
 + [Zurück in die Gegenwart]
-    Das Gold verblasst. Henri hobelt, Céleste tippt. #sprecher:erzaehler
+    Das Gold verblasst. Du stehst wieder in der Werkstatt von heute. #sprecher:erzaehler #erinnerung:aus
     -> END
 
-// Erinnerung 1840: das Brett aus Abfallholz, die Figuren aus Tastenholz.
+// Rückblende in vier Bildern (Wunsch des Autors, 25.12.2026, IMG_3076: viel Erzähltext, während der
+// Held nur dasteht): Späne 1840, Tastenholz 1840, das neue Brett 1852, Claire klatscht. Je Bild ein,
+// zwei Sätze; die Marken #szenenbild setzt S2, sobald die Bilder im Paket liegen (Auftrag an S3).
+// Bild 1: erinnerungWerkstattSpaene
 === werkstatt_1840 ===
-Du bist klein. Der Boden ist nah. #sprecher:erzaehler #musik:stimmton
-Um dich liegen Späne, helle Locken, knöcheltief. #sprecher:erzaehler
-„Fegen, Ambrose. Nicht spielen.“ Ein Mann schlägt eine Saite an, lauscht, dreht an etwas, schlägt wieder an. #sprecher:erzaehler
+Du bist klein. Um dich liegen Späne, helle Locken, knöcheltief. #sprecher:erzaehler #musik:stimmton
+„Fegen, Ambrose. Nicht spielen.“ Dein Vater schlägt eine Saite an, lauscht, dreht an etwas. #sprecher:erzaehler
 * [„Papa. Was machst du da?“]
-- „Ich suche den Ton. Er ist da drin.“ #sprecher:erzaehler
-„Man muss ihm nur helfen.“ #sprecher:erzaehler
-Du stellst Klötzchen aus Tastenholz auf die Werkbank. Er legt das Werkzeug hin und ritzt acht mal acht Felder in ein Abfallbrett. #sprecher:erzaehler
-Das größte ist der König. Das gerade der Turm. #sprecher:erzaehler
-Das schiefe, beim Sägen verrutscht, ist das Pferd. #sprecher:erzaehler
-„Ein Klavier und ein Schachbrett haben eines gemeinsam, Ambrose. Jede Taste, jede Figur muss ihren Platz kennen.“ #sprecher:erzaehler
-„Dann klingt es.“ #sprecher:erzaehler
+- „Ich suche den Ton. Er ist da drin. Man muss ihm nur helfen.“ #sprecher:erzaehler
+// Bild 2: erinnerungWerkstattTastenholz
+Er ritzt acht mal acht Felder in ein Abfallbrett. Deine Klötzchen aus Tastenholz werden Figuren: das größte ist der König, das schiefe das Pferd. #sprecher:erzaehler
+„Klavier und Schachbrett haben eines gemeinsam, Ambrose. Jede Taste, jede Figur muss ihren Platz kennen. Dann klingt es.“ #sprecher:erzaehler
 * [Die Späne fliegen auf]
     -> werkstatt_1852
 
 // Erinnerung 1852: das neue Brett, noch ohne die Buchstaben am Rand; Claire auf dem Schemel.
+// Bild 3: erinnerungWerkstattClaire
 === werkstatt_1852 ===
-Du bist groß. Die Stiefel aus London drücken. #sprecher:erzaehler #musik:ambrose.vierhaendig
-Der Mann an der Werkbank hat graues Haar. #sprecher:erzaehler
-Auf einem Schemel sitzt ein Mädchen von vielleicht acht Jahren, in einem Kleid mit Leimflecken. #sprecher:erzaehler
-„Zeig es noch mal. Das mit dem Turm.“ #sprecher:erzaehler
-Auf der Werkbank steht ein Brett, helles Holz und dunkles, die Ecken noch scharf. Der Rand ist glatt und leer. #sprecher:erzaehler
+Du bist groß. Die Stiefel aus London drücken, und dein Vater hat graues Haar. #sprecher:erzaehler #musik:ambrose.vierhaendig
+Auf der Werkbank steht dein neues Brett, die Ecken noch scharf, der Rand leer. „Zeig es noch mal“, sagt deine kleine Schwester vom Schemel. „Das mit dem Turm.“ #sprecher:erzaehler
 + [Die Partie vorspielen]
     ~ beginneAufgaben("portDelacroix.flashbackWerkstatt")
     -> END
 + [Zurück in die Gegenwart]
-    Das Gold verblasst. Henri hobelt, Céleste tippt. #sprecher:erzaehler
+    Das Gold verblasst. Du stehst wieder in der Werkstatt von heute. #sprecher:erzaehler #erinnerung:aus
     -> END
 
 === werkbank_nach_flashback ===
 // Gutachten L3.6: startet nach der Runde von selbst (runden.json „danach“).
-{not flashbackWerkstattBestanden: Das Gold verblasst. Henri hobelt, Céleste tippt. #sprecher:erzaehler}
+{not flashbackWerkstattBestanden: Das Gold verblasst. Du stehst wieder in der Werkstatt von heute. #sprecher:erzaehler #erinnerung:aus}
 {not flashbackWerkstattBestanden: -> END}
 {claireErzaehlt: -> END}
 ~ claireErzaehlt = true
-„Er lässt ihn stehen? Den ganzen Läufer? Das ist doch Verschwendung.“ – „Das ist Musik, Papa.“ #sprecher:erzaehler #musik:ambrose.vierhaendig
-Bei jedem Opfer klatscht Claire. Sie versteht nichts davon. #sprecher:erzaehler
-Sie klatscht, weil du so strahlst. #sprecher:erzaehler
+// Bild 4: erinnerungWerkstattKlatscht
+„Er lässt ihn stehen? Den ganzen Läufer?“, fragt dein Vater. „Das ist Musik, Papa“, sagst du. Claire klatscht bei jedem Opfer. #sprecher:erzaehler #musik:ambrose.vierhaendig #erinnerung
 * [Claire zusehen]
-- „Wenn ich groß bin, will ich das Brett haben.“ #sprecher:erzaehler
-„Es ist meines. Ich habe es gerade erst gebaut.“ #sprecher:erzaehler
+- „Wenn ich groß bin, will ich das Brett haben.“ – „Es ist meines. Ich habe es gerade erst gebaut.“ #sprecher:erzaehler
 „Dann eben, wenn du tot bist.“ #sprecher:erzaehler #pause
-„Claire!“, sagt dein Vater. Du lachst. #sprecher:erzaehler
-Du bist einundzwanzig, und du hast alle Zeit der Welt. #sprecher:erzaehler
+„Claire!“, sagt dein Vater. Du lachst. Du bist einundzwanzig, und du hast alle Zeit der Welt. #sprecher:erzaehler
 * [„Abgemacht. Aber du musst darauf aufpassen.“]
 - „Ich pass immer auf“, sagt Claire. #sprecher:erzaehler
-Das Gold verblasst. Du stehst in der Werkstatt, dein Gesicht ist nass, und du weißt nicht, ob es deine Tränen sind. #sprecher:erzaehler #musik:aus
+Das Gold verblasst. Du stehst in der Werkstatt, dein Gesicht ist nass, und du weißt nicht, ob es deine Tränen sind. #sprecher:erzaehler #erinnerung:aus #musik:aus
 // Nach dem Abschied (abschiedGesehen) sagt es der Erzähler: Was Ambrose über Claire erzählt hätte.
 {abschiedGesehen:
     Claire hat aufgepasst. Das Brett steht heute im Norden, in einer Stadt mit einem Wasserfall. #sprecher:erzaehler

@@ -16,6 +16,10 @@ von seinem Knoten aus das Ereignis des Schritts erreicht (auch über mehrere Uml
   umgekehrt ein markiertes Feld ohne ``hinein`` in ``orte.json``).
 - ``kein_eingang``: Von einem markierten Feld geht es in der Richtung frei weiter, und die Reihe
   dahinter ist nicht markiert als Treppe (``TREPPEN``); im Vorbeigehen löste er dann aus.
+- ``flaeche`` (Befund des Autors 25.12.2026, Werkbank Port Delacroix): Ein Ding, an dem ein Schritt
+  weitergeht, liegt auf einem Möbel, und an dessen Vorderseite gibt es ein Feld, das weiter als
+  ``DINGWEITE`` vom nächsten Auslöserfeld entfernt ist. In dieser Weite beginnt das Ding des
+  laufenden Schritts von selbst (App: ``oberwelt/dingziel.ts``).
 Ausnahmen stehen mit Grund in ``GEPRUEFT``.
 
 Rolle im Gesamtbild: Dauertest ``pipeline/tests/test_abenteuer_eingangslauf.py`` („0 Befunde“).
@@ -37,6 +41,10 @@ Befund = tuple[str, str, str]  # Karte:Auslöser, Art, Angabe
 RICHTUNGEN = {"oben": (0, -1), "unten": (0, 1), "links": (-1, 0), "rechts": (1, 0)}
 KNOTEN = re.compile(r"^=+\s*(?:function\s+)?(\w+)", re.M)
 UMLEITUNG = re.compile(r"->\s*(\w+)")
+
+DINGWEITE = 2  # wie in app/src/abenteuer/oberwelt/dingziel.ts
+AUSNEHMBAR = ("ohne_hinein", "flaeche")  # nur diese Befunde nimmt GEPRUEFT aus
+KEIN_MOEBEL = frozenset({"gebaeude", "haus", "gebaeude_teil", "gleis"})
 
 # Treppen, auf denen es weitergeht: Der Auslöser liegt mitten auf den Stufen, beim Gehen darüber
 # beginnt er. „Karte:Auslöser“ → Grund.
@@ -185,6 +193,22 @@ def pruefe_felder(datei: str, szene: dict, alle: dict[str, dict], moebel: dict) 
     return befunde
 
 
+def ferne_felder(szene: dict, name: str, bilder: list, zellen: set) -> list[tuple[int, int]]:
+    """Freie Felder an der Vorderseite des Möbels unter dem Auslöser, die zu weit von ihm liegen.
+
+    Beispiel: Kartons im Archiv von Cedar Creek über sechs Felder, Auslöser nur auf den linken drei
+    → das rechte Ende. Ohne Möbel auf dem Feld des Auslösers (Kreide am Boden) → []."""
+    felder = [(a["feld"][0], a["feld"][1]) for a in szene["ausloeser"] if a["name"] == name]
+    fern = set()
+    for _, angabe, bild in bilder:
+        if not angabe.get("kollision") or angabe.get("art") in KEIN_MOEBEL or not bild & set(felder):
+            continue
+        unten = max(y for _, y in bild)
+        vorn = {(x, unten + 1) for x, _ in bild if geht_weiter(zellen, (x, unten), "unten")}
+        fern |= {f for f in vorn if all(max(abs(f[0] - x), abs(f[1] - y)) > DINGWEITE for x, y in felder)}
+    return sorted(fern)
+
+
 def alle_befunde() -> tuple[list[Befund], dict[str, list[str]]]:
     """Alle Befunde (auch geprüfte) und die Questschritte je Auslöser."""
     alle, moebel = ausloeser_mit_dialog(), lade_moebel()
@@ -194,11 +218,17 @@ def alle_befunde() -> tuple[list[Befund], dict[str, list[str]]]:
         for b in pruefe_felder(datei, szene, alle, moebel):
             befunde.setdefault((b[0], b[2]), b)
         bilder = objektfelder(szene, moebel)
+        zellen: set | None = None
         for name in sorted({a["name"] for a in szene.get("ausloeser", [])}):
             schluessel = f"{szene['karte']}:{name}"
             eintrag = alle.get(schluessel, {})
             if schluessel not in schritte or "hinein" in eintrag or "vorbei" in eintrag:
                 continue
+            zellen = gesperrte_zellen(szene, moebel)[0] if zellen is None else zellen
+            fern = ferne_felder(szene, name, bilder, zellen)
+            if fern:
+                angabe = f"{datei}: {' '.join(f'{x},{y}' for x, y in fern)} ({schritte[schluessel][0]})"
+                befunde.setdefault((schluessel, "flaeche"), (schluessel, "flaeche", angabe))
             gezeigt = eingangsbilder(szene, name, bilder)
             if gezeigt:
                 angabe = f"{', '.join(sorted(gezeigt))} ({'; '.join(schritte[schluessel])})"
@@ -208,12 +238,12 @@ def alle_befunde() -> tuple[list[Befund], dict[str, list[str]]]:
 
 def befunde() -> list[Befund]:
     """Die offenen Befunde ohne die geprüften Ausnahmen."""
-    return [b for b in alle_befunde()[0] if not (b[1] == "ohne_hinein" and b[0] in GEPRUEFT)]
+    return [b for b in alle_befunde()[0] if not (b[1] in AUSNEHMBAR and b[0] in GEPRUEFT)]
 
 
 def veraltet() -> list[str]:
     """Ausnahmen, die kein Befund mehr sind (dann gehört der Eintrag gelöscht)."""
-    gefunden = {b[0] for b in alle_befunde()[0] if b[1] == "ohne_hinein"}
+    gefunden = {b[0] for b in alle_befunde()[0] if b[1] in AUSNEHMBAR}
     return sorted(set(GEPRUEFT) - gefunden)
 
 

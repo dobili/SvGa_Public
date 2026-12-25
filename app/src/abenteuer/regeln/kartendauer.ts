@@ -90,12 +90,26 @@ export function restZuege(sorte: Kartensorte, spiel: Kartenspiel, eigeneZuege: n
 }
 
 /**
+ * Wie viele eigene Züge der Schutzengel noch wacht (Kartenprobe 25.12.2026: Er zeigte als einzige
+ * Karte mit Dauer keinen Rest). Er merkt sich nur den Halbzug des Ausspielens; von dort zieht der
+ * Spieler in jedem ersten, dritten, fünften … Halbzug. Gleiche Zählung wie schutzengelWacht.
+ * Beispiel: bei Halbzug 10 gespielt, jetzt 12 → 4 von 5; einen Zug aufgehalten → 0.
+ */
+function restWache(sorte: Kartensorte, spiel: Kartenspiel, halbzug: number): number {
+  if (sorte.wirkung.art !== "schutzengel" || spiel.ausgeloest === true) return 0;
+  const seit = Math.max(0, Math.ceil((halbzug - spiel.halbzug) / 2));
+  return Math.max(0, sorte.wirkung.zuege - seit);
+}
+
+/**
  * Wirkt die zuletzt gespielte Karte dieser Sorte noch (aktiv im Fächer, Anzeige am Brett)?
  * Beispiel: Gefahrenradar vor 2 eigenen Zügen gespielt → ja; Abzählen → bis zum Ende ja; Waage
  * nach dem dritten Einsatz → nein. Nach dem Ende der Partie wirkt nichts mehr.
  */
 export function wirktNoch(sorte: Kartensorte, spiel: Kartenspiel | null, lage: Dauerlage): boolean {
-  if (!spiel || !sorte.dauer || lage.beendet) return false;
+  if (!spiel || lage.beendet) return false;
+  if (sorte.wirkung.art === "schutzengel") return restWache(sorte, spiel, lage.halbzug) > 0;
+  if (!sorte.dauer) return false;
   switch (sorte.dauer.art) {
     case "zuege":
       return restZuege(sorte, spiel, lage.eigeneZuege) > 0;
@@ -112,7 +126,14 @@ export function kartenrest(
   spiel: Kartenspiel | null,
   lage: Dauerlage,
 ): Kartenrest | null {
-  if (!spiel || !sorte.dauer || !wirktNoch(sorte, spiel, lage)) return null;
+  if (!spiel || !wirktNoch(sorte, spiel, lage)) return null;
+  if (sorte.wirkung.art === "schutzengel")
+    return {
+      art: "zuege",
+      rest: restWache(sorte, spiel, lage.halbzug),
+      gesamt: sorte.wirkung.zuege,
+    };
+  if (!sorte.dauer) return null;
   switch (sorte.dauer.art) {
     case "zuege":
       return {
@@ -149,6 +170,38 @@ export function einsatzMoeglich(
   return !einsaetzeVon(sorte, spiel).some(
     (e) => e.halbzug === lage.halbzug && (werkzeug === undefined || e.werkzeug === werkzeug),
   );
+}
+
+/** Wirkungen, die einmalig etwas am Brett oder als Satz zeigen (anbindung/kartenwirken.ts). */
+const EINMALIG_ZEIGEND: ReadonlySet<string> = new Set([
+  "fluestern",
+  "werkzeug",
+  "drohung",
+  "waage",
+]);
+
+/**
+ * Die Karte, deren einmalige Anzeige zur jetzigen Stellung gehört: in diesem Halbzug gespielt oder
+ * eingesetzt. Warum: Nach dem Neuladen war die Anzeige weg, der Einsatz aber verbraucht
+ * (Kartenprobe 25.12.2026); die Leiste rechnet sie damit neu. Karten mit Dauer in Zügen oder für
+ * die ganze Partie rechnet useKartendauer.ts ohnehin.
+ * Beispiel: Opposition im Halbzug 40 eingesetzt, neu geladen in Halbzug 40 → Endspielfibel mit
+ * „k8-opposition“; in Halbzug 42 → null.
+ */
+export function offeneAnzeige(
+  karten: Partiekarten,
+  sorten: readonly Kartensorte[],
+  halbzug: number,
+): { readonly sorte: Kartensorte; readonly werkzeug?: string } | null {
+  for (const spiel of [...karten.gespielt].reverse()) {
+    const sorte = sorten.find((s) => s.kennung === spiel.kennung);
+    if (!sorte || !EINMALIG_ZEIGEND.has(sorte.wirkung.art)) continue;
+    if (sorte.dauer && sorte.dauer.art !== "einsaetze") continue;
+    const letzter = einsaetzeVon(sorte, spiel).at(-1);
+    if (letzter?.halbzug !== halbzug) continue;
+    return { sorte, ...(letzter.werkzeug ? { werkzeug: letzter.werkzeug } : {}) };
+  }
+  return null;
 }
 
 /** Ändert das zuletzt gespielte Kartenspiel einer Sorte im Spielstand. */

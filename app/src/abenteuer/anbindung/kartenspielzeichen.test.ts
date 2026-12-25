@@ -83,7 +83,9 @@ describe("Zeichen der Karten im Spiel", () => {
   });
 
   it("jede Karte, die etwas markiert, hat eine vollständige Erklärung für die Kartenlehre", () => {
-    const markierend = new Set(["fingerzeig", "fluestern", "gefahrenradar", "drohung", "werkzeug"]);
+    const markierend = new Set(
+      "fingerzeig fluestern mentorzug gefahrenradar drohung werkzeug".split(" "),
+    );
     const ohne = SORTEN.filter((s) => markierend.has(s.wirkung.art))
       .filter((s) =>
         kartenzeichen(s.wirkung, FARBEN).every((g) => g.erklaerung.zeichen.length === 0),

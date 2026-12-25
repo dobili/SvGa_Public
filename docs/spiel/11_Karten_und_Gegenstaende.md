@@ -379,3 +379,9 @@ Alle Karten wurden an Stellungen des Spiels gegen Buch und App geprüft. Seitdem
   Partie wäre das fast der beste Zug für eine Lernkarte. Beim Zielkompass kann „1 von 3“ deshalb in
   Einzelfällen milder sein als in der App.
 - **Erkennungsbild** nennt den Plan, der **Endspielkompass** die Regeln, zu denen etwas zu sehen ist.
+- **Nach der Zweiten Chance** zählt „eine Karte je Zug“ in der zurückgeholten Stellung; nach dem neuen Zug
+  ist wieder eine Karte frei.
+- **Nach dem Neuladen** rechnet die Leiste die Anzeige der in dieser Stellung gespielten Karte neu; der
+  Spielstand merkte sich Karte, Halbzug und Werkzeug schon.
+- **Schutzengel** zeigt wie die anderen Karten mit Dauer, wie viele Züge er noch wacht.
+- **Mentor-Zug:** Ambrose nennt seinen Zug, ein goldener Pfeil zeigt ihn bis zum nächsten eigenen Zug.

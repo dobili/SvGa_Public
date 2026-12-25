@@ -47,12 +47,13 @@ const GEFAHRZEICHEN = "!";
 
 /**
  * Was Karten ohne Werkzeug im Spiel setzen, je Wirkung (anbindung/kartenwirken.ts, kartenbild):
- * Fingerzeig das Startfeld des besten Zuges, Flüstern die besten Züge, Gefahrenradar rote Felder
+ * Fingerzeig das Startfeld des besten Zuges, Flüstern die besten Züge, Mentor-Zug seinen Zug, Gefahrenradar rote Felder
  * mit „!“, Was droht? die Drohung rot oder den ruhigen Plan blau. Die Waage zeigt nichts.
  */
 const ANZEIGEN: Partial<Record<Kartenwirkung["art"], readonly Kartenzeichen[]>> = {
   fingerzeig: [{ zeichen: "feld", farbe: "gold", text: "kartenzeichen.fingerzeig.feldGold" }],
   fluestern: [{ zeichen: "pfeil", farbe: "gold", text: "kartenzeichen.fluestern.pfeilGold" }],
+  mentorzug: [{ zeichen: "pfeil", farbe: "gold", text: "kartenzeichen.mentorzug.pfeilGold" }],
   gefahrenradar: [
     { zeichen: "kennung", farbe: "rot", text: "kartenzeichen.gefahrenradar.kennungRot" },
   ],

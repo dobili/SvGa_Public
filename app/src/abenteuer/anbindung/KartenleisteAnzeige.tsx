@@ -61,7 +61,8 @@ import { Kartenzeilen } from "./Kartenzeilen";
 import { Kulisse } from "./Kulisse";
 import { Partiefaecher } from "./Partiefaecher";
 import { usePixelrahmen } from "./pixelrahmen";
-import { useKartendauer, type Kartenmarken } from "./useKartendauer";
+import { useKartendauer } from "./useKartendauer";
+import { useEinmalanzeige } from "./useEinmalanzeige";
 import { Brettzeichen } from "./Brettzeichen";
 
 /** Dialogvariable: Ambrose hat beim ersten Spruch erklärt, wo Sprüche hingehören. */
@@ -134,12 +135,6 @@ export function KartenleisteAnzeige({
     vorWirkung: boolean;
     werkzeug?: string;
   } | null>(null);
-  // Die Anzeige der zuletzt gespielten oder eingesetzten Karte ohne Dauer, für eine Stellung;
-  // mit Sorte und Werkzeug für die Zeichenerklärung am Brett (Brettzeichen.tsx).
-  const [einmal, setzeEinmal] = useState<{ fen: string; marken: Kartenmarken | null }>({
-    fen: "",
-    marken: null,
-  });
 
   useEffect(() => {
     let aktiv = true;
@@ -167,8 +162,16 @@ export function KartenleisteAnzeige({
     eigeneZuege: partie ? eigeneZuege(partie) : 0,
   };
   const eigene = partie?.einstellung.eigeneFarbe ?? "white";
+  /** Der Satz unter den Karten; `zuege`: eigene Züge der Partie nach der Wirkung. */
+  const melde = (text: string, zuege = lage.eigeneZuege) =>
+    setzeMeldung({ text, eigeneZuege: zuege });
   const dauer = useKartendauer(karten, decksorten, steuerung.fen, eigene, lage, angetippt);
-  const einmalig = einmal.fen === steuerung.fen ? einmal.marken : null;
+  // Die Anzeige der zuletzt gespielten oder eingesetzten Karte ohne Dauer (useEinmalanzeige.ts),
+  // mit Sorte und Werkzeug für die Zeichenerklärung am Brett (Brettzeichen.tsx).
+  const { einmalig, zeigeEinmal } = useEinmalanzeige(
+    { karten, sorten: decksorten, fen: steuerung.fen, eigene, lage },
+    (sorte, bild) => melde(meldungstext([], bild.text ? [bild.text] : [], sorte, true)),
+  );
   useBrettanzeige(
     steuerung.fen,
     [...dauer.markierungen, ...(einmalig?.markierungen ?? KEINE)],
@@ -221,16 +224,13 @@ export function KartenleisteAnzeige({
     marken: readonly Markierung[] | null,
     text: string,
     werkzeug?: string,
+    nachZug?: number,
   ) => {
     if (marken === null) return;
     const mitDauer = sorte.dauer?.art === "zuege" || sorte.dauer?.art === "partie";
     if (mitDauer) dauer.merke(sorte, { markierungen: marken, text });
-    else setzeEinmal({ fen: steuerung.fen, marken: { sorte, markierungen: marken, werkzeug } });
+    else zeigeEinmal({ sorte, markierungen: marken, werkzeug }, nachZug);
   };
-
-  /** Der Satz unter den Karten; `zuege`: eigene Züge der Partie nach der Wirkung. */
-  const melde = (text: string, zuege = lage.eigeneZuege) =>
-    setzeMeldung({ text, eigeneZuege: zuege });
 
   // Gilt das Werkzeug hier nicht („Hier nicht: Es ist Endspiel.“), steht nur der Grund da, und die
   // Karte bleibt ungespielt in der Hand (25.12.2026, wie der Leerfall der App).
@@ -242,7 +242,7 @@ export function KartenleisteAnzeige({
       const wirkung = await wirkeKarte(kontext, sorte, werkzeug);
       const { ergebnis, spruch, markierungen } = wirkung;
       if (wirkung.gilt === false) return melde(ergebnis.join(" "));
-      zeige(sorte, markierungen, ergebnis.join(" "), werkzeug);
+      zeige(sorte, markierungen, ergebnis.join(" "), werkzeug, wirkung.eigeneZuege);
       // Beim ersten Spruch erklärt Ambrose, wo Sprüche hingehören (docs/spiel/10, S2).
       const ersterSpruch =
         sorte.spruch_art === true && stand.dialogvariablen[SPRUCH_ERKLAERT] !== true;
@@ -258,7 +258,7 @@ export function KartenleisteAnzeige({
         ),
         abenteuer: d.abenteuer
           ? mitErklaerung(
-              mitGespielterKarte(d.abenteuer, sorte, lage.halbzug, ausspielen),
+              mitGespielterKarte(d.abenteuer, sorte, wirkung.halbzug ?? lage.halbzug, ausspielen),
               ersterSpruch,
             )
           : d.abenteuer,

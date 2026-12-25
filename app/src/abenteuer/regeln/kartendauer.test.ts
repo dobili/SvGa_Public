@@ -8,6 +8,8 @@ import type { Kartensorte, Kartenspiel } from "../schnittstelle/karten";
 import { leererAbenteuerstand } from "./spielstand";
 import { mitGespielterKarte } from "./karten";
 import {
+  kartenrest,
+  offeneAnzeige,
   einsatzMoeglich,
   gesamtEinsaetze,
   mitEinsatz,
@@ -122,5 +124,55 @@ describe("Wirkdauer der Karten", () => {
     const wieder = mitUmgeschalteterAnzeige(aus, "roentgenblick");
     expect(wieder.partiekarten?.gespielt[1]?.aus).toBeUndefined();
     expect(wieder.partiekarten?.gespielt[1]?.eigeneZuege).toBe(5);
+  });
+});
+
+describe("Schutzengel: Rest wie bei den anderen Karten mit Dauer (Kartenprobe 25.12.2026)", () => {
+  const engel = sorte("schutzengel");
+  const rest = (halbzug: number, dazu: object = {}) =>
+    kartenrest(engel, spiel("schutzengel", { halbzug: 10, ...dazu }), { ...LAGE, halbzug })?.rest;
+
+  it("zählt seine fünf eigenen Züge herunter und ist nach dem Aufhalten verbraucht", () => {
+    expect([10, 11, 12, 13, 14, 18, 19, 20].map((h) => rest(h))).toEqual([
+      5,
+      4,
+      4,
+      3,
+      3,
+      1,
+      undefined,
+      undefined,
+    ]);
+    expect(rest(12, { ausgeloest: true })).toBeUndefined();
+    // Zweite Chance vor das Ausspielen zurück: höchstens die volle Dauer.
+    expect(rest(8)).toBe(5);
+  });
+});
+
+describe("Anzeige nach dem Neuladen (offeneAnzeige)", () => {
+  const karten = (kennung: string, dazu: object) => ({
+    deck: [kennung],
+    gespielt: [spiel(kennung, dazu)],
+    wiedereinstieg: false,
+    letzterHalbzug: 8,
+  });
+  const sorten = ["fluestern", "endspielfibel", "gefahrenradar", "zweiteChance"].map(sorte);
+
+  it("nennt die in diesem Halbzug gespielte Karte mit ihrem Werkzeug", () => {
+    const fluestern = karten("fluestern", { halbzug: 8 });
+    expect(offeneAnzeige(fluestern, sorten, 8)?.sorte.kennung).toBe("fluestern");
+    expect(offeneAnzeige(fluestern, sorten, 10)).toBeNull();
+    const einsaetze = [
+      { halbzug: 4, werkzeug: "k9-turmbegriffe" },
+      { halbzug: 8, werkzeug: "k8-opposition" },
+    ];
+    expect(
+      offeneAnzeige(karten("endspielfibel", { halbzug: 4, einsaetze }), sorten, 8),
+    ).toMatchObject({ werkzeug: "k8-opposition" });
+  });
+
+  it("lässt Karten mit Dauer (die rechnen ohnehin) und Karten ohne Bild aus", () => {
+    expect(offeneAnzeige(karten("gefahrenradar", { halbzug: 8 }), sorten, 8)).toBeNull();
+    expect(offeneAnzeige(karten("zweiteChance", { halbzug: 8 }), sorten, 8)).toBeNull();
   });
 });

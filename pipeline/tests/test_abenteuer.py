@@ -382,7 +382,8 @@ def _zusatzaufgaben() -> dict[str, dict]:
 
 def test_feste_aufgaben_der_runden_sind_eindeutig():
     """Feste Aufgaben (runden.json `aufgaben`) gibt es im Taktiktrainer oder in den Zusatzaufgaben, und
-    ein Matt hat genau eine Lösung, auch in jedem Zwischenschritt (Ambroses Probe, 8.12.2026): sonst wiese das Brett einen gleich guten Zug als falsch zurück."""
+    ein Matt hat genau eine Lösung, auch in jedem Zwischenschritt (Ambroses Probe, 8.12.2026):
+    sonst wiese das Brett einen gleich guten Zug als falsch zurück."""
     import chess
 
     taktik = json.loads(

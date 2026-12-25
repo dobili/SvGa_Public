@@ -52,6 +52,10 @@ describe("Jahreszeit nach dem Stand", () => {
     expect(winterfremd("n1Kuerbis", "winter_mild")).toBe(true);
     expect(winterfremd("n1Kuerbis", "herbst")).toBe(false);
     expect(winterfremd("iw8KorbKuerbis", "winter")).toBe(false);
+    expect(winterfremd("n9MaisWand", "winter_mild")).toBe(true); // Kürbishof: Irrgarten abgeerntet
+    expect(winterfremd("kh12KuerbisFeld", "winter_mild")).toBe(true);
+    expect(winterfremd("n1KuerbisKiste", "winter_mild")).toBe(false);
+    expect(winterfremd("iw8KorbMais", "winter")).toBe(false);
     // Steinbruchgrube (22.12.2026): Seerosen trugen Schneehauben auf offenem Wasser
     expect(winterfremd("mf27Seerose1", "winter")).toBe(true);
     expect(winterfremd("mf27Seerose1", "herbst")).toBe(false);

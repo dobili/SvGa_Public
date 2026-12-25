@@ -82,10 +82,11 @@ UEBERGANG_MILD = {
     "wegSummitCrossroads.geysirbecken": "Winter nach dem Abschied: zwischen Summit City und der Prärie",
 }
 # Dazu Maple Falls bis Zedernwald, im Winter von Akt 3 mit der Monatskarte besucht (25.12.2026, vorher
-# Sommerlaub). Der Kürbishof bleibt im Herbst (Maislabyrinth).
+# Sommerlaub). Am Kürbishof sind Mais und Kürbisse dann geerntet (Stoppeln, trockene Ranken).
 UEBERGANG_MILD |= dict.fromkeys([
     "mapleFalls.aussen", "mapleFalls.park", "wegMapleCedar.landstrasse", "wegMapleCedar.flussweg",
     "wegMapleCedar.zedernpfad", "cedarCreek.aussen", "wegCedarRiverton.zedernwald",
+    "kuerbishof.hof",
 ], "Winter von Akt 3: zwischen Sommer und dem Schnee im Norden")  # fmt: skip
 # Herbst nur im Epilog in Maple Falls (Entscheidung des Hauptchats 8.12.2026, Variable epilogHerbst).
 HERBST_ORTE = {"mapleFalls"}

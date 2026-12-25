@@ -9749,6 +9749,9 @@
           "kennung": "kuerbishof.hof",
           "datei": "karten/kuerbishof-hof.json",
           "name": "ort.kuerbishof.hof",
+          "jahreszeit_zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "winter_mild"
+          },
           "innen": false,
           "musik": "musik/weg.kuerbishof.m4a",
           "geraeusch": "klang/huehner.m4a"

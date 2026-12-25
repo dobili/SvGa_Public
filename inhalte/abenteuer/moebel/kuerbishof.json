@@ -647,6 +647,28 @@
       "hinweis": "Kürbiswaage am Hofladen mit Kürbis auf der Schale (Auslöser kuerbiswaage; Gemini K32, Schnittstelle 26.11.2026, statt der Marktwaage kh13Kuerbiswaage)",
       "maske_fein": ["....", "....", "....", "....", ".##.", "####", ".###", "####"],
       "sortierlinie": 24
+    },
+    "khStoppeln": {
+      "quelle": "spiel/eigene/kuerbishof_stoppeln.png",
+      "breite": 224,
+      "hoehe": 288,
+      "kollision": false,
+      "art": "boden_teil",
+      "zustand": "gebraucht",
+      "stil": "laendlich",
+      "ebene": "boden",
+      "hinweis": "Stoppeln nach der Maisernte, je Pflanze eine Kachel: Der Grundriss des Irrgartens bleibt zu sehen (nur im Winter ohne Schnee; eigene Zeichnung, werkzeuge/kuerbishof_winter_2512.py)"
+    },
+    "khRanken": {
+      "quelle": "spiel/eigene/kuerbishof_ranken.png",
+      "breite": 144,
+      "hoehe": 240,
+      "kollision": false,
+      "art": "boden_teil",
+      "zustand": "gebraucht",
+      "stil": "laendlich",
+      "ebene": "boden",
+      "hinweis": "vertrocknete Ranken nach der Kürbisernte, je Pflanze eine Kachel (nur im Winter ohne Schnee; eigene Zeichnung, werkzeuge/kuerbishof_winter_2512.py)"
     }
   }
 }

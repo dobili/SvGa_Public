@@ -1006,6 +1006,16 @@
       "feld": [46, 15]
     },
     {
+      "moebel": "khStoppeln",
+      "feld": [0, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "khRanken",
+      "feld": [38, 2],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
       "moebel": "n1Vogelscheuche",
       "feld": [41, 5]
     },
@@ -1070,15 +1080,18 @@
     },
     {
       "moebel": "n1Heu",
-      "feld": [35, 22]
+      "feld": [35, 22],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "n1Heu",
-      "feld": [25, 23]
+      "feld": [25, 23],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "n1Heu",
-      "feld": [15, 22]
+      "feld": [15, 22],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "n10Traenke",
@@ -1086,15 +1099,33 @@
     },
     {
       "moebel": "n1Apfelbaum",
-      "feld": [35, 27]
+      "feld": [35, 27],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [35, 28],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "n1Apfelbaum",
-      "feld": [40, 28]
+      "feld": [40, 28],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [40, 29],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "n1Apfelbaum",
-      "feld": [14, 27]
+      "feld": [14, 27],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [14, 28],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "n1Sonnenblume",
@@ -1106,19 +1137,43 @@
     },
     {
       "moebel": "n1Apfelbaum",
-      "feld": [15, 2]
+      "feld": [15, 2],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [15, 3],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "n1Apfelbaum",
-      "feld": [19, 2]
+      "feld": [19, 2],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [19, 3],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "n1Apfelbaum",
-      "feld": [27, 1]
+      "feld": [27, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [27, 2],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "n1Apfelbaum",
-      "feld": [31, 2]
+      "feld": [31, 2],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [31, 3],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "n1Holzstapel",
@@ -1453,11 +1508,13 @@
     },
     {
       "moebel": "n1Heu",
-      "feld": [7, 20]
+      "feld": [7, 20],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "n1Heu",
-      "feld": [13, 20]
+      "feld": [13, 20],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "fz11TraktorVorn",
@@ -1581,7 +1638,7 @@
       }
     },
     {
-      "name": "marktfrau",
+      "name": "apfelpflueckerin",
       "typ": "statist",
       "feld": [35, 31],
       "eigenschaften": {

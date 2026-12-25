@@ -275,7 +275,8 @@
     },
     {
       "moebel": "wr33Fabrikruine",
-      "feld": [2, 5]
+      "feld": [2, 5],
+      "versatz": [-6, 0]
     },
     {
       "moebel": "wr14ZaunSenkrecht",

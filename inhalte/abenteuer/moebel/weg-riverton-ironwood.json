@@ -1503,7 +1503,7 @@
       "zustand": "alt",
       "stil": "industrie",
       "blick": "unten",
-      "beschreibung": "Ruine einer Fabrik aus rotem Backstein: eingestürztes Dach mit Schutt und Unkraut, Bogenfenster ohne Glas, zerbrochenes Tor, rechts der Schornstein, aus dem eine Birke wächst (Gemini 8.12.2026); 1,6-mal so groß wie wr12Fabrikruine, das Tor höher als der Held (Befund des Autors 25.12.2026, Foto 04, werkzeuge/kanalweg_2512.py)",
+      "beschreibung": "Ruine einer Fabrik aus rotem Backstein: eingestürztes Dach mit Schutt und Unkraut, Bogenfenster ohne Glas, zerbrochenes Tor, rechts der Schornstein, aus dem eine Birke wächst (Gemini 8.12.2026); 1,6-mal so groß wie wr12Fabrikruine, das Tor gut anderthalb Figuren hoch (Befund des Autors 25.12.2026, Foto 04, werkzeuge/kanalweg_2512.py)",
       "maske_fein": [
         "....................................................",
         "....................................................",
@@ -1570,8 +1570,8 @@
     },
     "wr33Kutter": {
       "quelle": "spiel/eigene/kutter_kanal.png",
-      "quelle_fein": "spiel/eigene/f2/kutter_kanal.png",
-      "fein": 2,
+      "quelle_fein": "spiel/eigene/f15/kutter_kanal.png",
+      "fein": 1.5,
       "lauf": "senkrecht",
       "breite": 64,
       "hoehe": 144,

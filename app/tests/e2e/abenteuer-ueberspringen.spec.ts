@@ -35,7 +35,9 @@ async function spiele(page: Page, springt: boolean): Promise<number> {
     const wahl = wahlen(page).first();
     const weiter = page.locator(".abenteuer-dialog-weiter");
     const sprung = knopf(page);
-    if (springt && (await sprung.isVisible()) && (await sprung.textContent()) === "Anhalten") {
+    // Der Knopf kann zwischen zwei Blicken verschwinden; ohne Frist wartete der Test dann ewig.
+    const aufschrift = async () => sprung.textContent({ timeout: 500 }).catch(() => null);
+    if (springt && (await sprung.isVisible()) && (await aufschrift()) === "Anhalten") {
       await page.waitForTimeout(100);
       continue;
     }

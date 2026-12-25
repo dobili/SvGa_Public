@@ -256,6 +256,9 @@ test.describe("schmal quer", () => {
       await page.getByTestId("abenteuer-besprechung-naechste").click();
     await expect(satz).toContainText("besseren Weg zeigen");
     expect(await satz.evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
+    // Dabei bleiben die Blätterknöpfe ohne Rollen im Bild.
+    const letzter = page.locator(".abenteuer-huelle-blaettern button").last();
+    await expect(letzter).toBeInViewport({ ratio: 0.99 });
     if (fotos) await page.screenshot({ path: `${fotos}/besprechung-568-frage.png` });
   });
 });

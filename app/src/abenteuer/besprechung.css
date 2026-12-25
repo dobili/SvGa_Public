@@ -127,6 +127,19 @@
   }
 }
 
+/* Kleines Handy quer (568 × 320): Das große Porträt des Spielpakets (96 Pixel) nimmt dem Satz sonst
+   ein Viertel der Breite; als 32 Pixel (genau ein Drittel, scharf) und mit schmaleren Rändern bleibt der Satz ganz zu lesen. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 639px) {
+  .abenteuer-besprechung-blase {
+    gap: calc(var(--raster) / 2);
+    padding: calc(var(--raster) / 2) var(--raster);
+  }
+
+  .abenteuer-besprechung-blase .abenteuer-dialog-portraet.abenteuer-portraet-gross {
+    zoom: calc(1 / 3);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .abenteuer-besprechung-blase {
     animation: none;

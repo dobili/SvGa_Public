@@ -202,5 +202,12 @@ describe("Lizenzseite gegen die Auslieferung", () => {
     for (const name of ["vite", "rolldown", "vite-plugin-pwa"]) {
       expect(werkzeuge, name).toContain(version(name));
     }
+    // Hülle der Android-Apps: Die Version steht in android/package.json, nicht in der App.
+    const huelle = JSON.parse(lies("../android/package.json")) as {
+      dependencies: Record<string, string>;
+    };
+    expect(lies("public/lizenzen/apache-2.0-android.txt")).toContain(
+      `Bubblewrap ${huelle.dependencies["@bubblewrap/core"]}`,
+    );
   });
 });

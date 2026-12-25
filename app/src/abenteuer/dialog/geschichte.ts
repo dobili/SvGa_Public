@@ -39,6 +39,8 @@ export interface Wirkungen {
   readonly zeigeAbspann?: () => void;
   /** Zeigt nach dem Dialog die Fensterbank mit allen Funden (Atmosphäre T15, Kapitel 23). */
   readonly zeigeFensterbank?: () => void;
+  /** Öffnet nach dem Dialog das Reisefenster der Monatskarte (Haltestelle, Fahrplan). */
+  readonly zeigeReisen?: () => void;
   /** Der Held schreibt eine Seite ins Tagebuch (Text tagebuch.eintrag.<name>), mit Schreibanimation. */
   readonly schreibeTagebuch?: (name: string) => void;
   /** Reise auf eine Karte eines anderen Ortes (Bus nach Cedar Creek); wirkt nach dem Dialog. */
@@ -138,6 +140,7 @@ export class Geschichte {
       () => wirkungen.zeigeFensterbank?.(),
       false,
     );
+    this.story.BindExternalFunction("zeigeReisen", () => wirkungen.zeigeReisen?.(), false);
     this.story.BindExternalFunction("setzeSzene", (k: string) => wirkungen.setzeSzene(k), false);
     this.story.BindExternalFunction(
       "beginnePartie",

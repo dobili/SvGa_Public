@@ -684,6 +684,10 @@
     {
       "name": "ladenTuer",
       "feld": [4, 20]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [52, 27]
     }
   ],
   "figuren": [

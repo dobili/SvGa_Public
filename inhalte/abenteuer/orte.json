@@ -688,6 +688,12 @@
           "karte": "mapleFalls.park",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.wasser"
+        },
+        {
+          "name": "reisezeichen1",
+          "karte": "mapleFalls.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.haltestelle"
         }
       ],
       "club": {
@@ -2289,7 +2295,7 @@
           "name": "dingSchalter1",
           "karte": "riverton.bahnhofshalle",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schalter"
+          "dialog": "ansehen-dinge.reiseschalter"
         },
         {
           "name": "dingTruhe1",
@@ -2326,6 +2332,18 @@
           "karte": "riverton.aussen",
           "art": "gegenstand",
           "dialog": "ansehen-kreide.stadtpark"
+        },
+        {
+          "name": "reisezeichen1",
+          "karte": "riverton.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.haltestelle"
+        },
+        {
+          "name": "reisezeichen2",
+          "karte": "riverton.bahnhofshalle",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.abfahrten"
         }
       ],
       "club": {
@@ -2560,6 +2578,18 @@
             "karte": "wegRivertonIronwood.kanalweg",
             "ausloeser": "scheuneTuer"
           }
+        },
+        {
+          "name": "reisezeichen1",
+          "karte": "wegRivertonIronwood.kanalweg",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.haltestelle"
+        },
+        {
+          "name": "reisezeichen2",
+          "karte": "wegRivertonIronwood.kanalweg",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.haltestelle"
         }
       ]
     },
@@ -4713,6 +4743,12 @@
           "karte": "siliconBay.altstadt",
           "art": "gegenstand",
           "dialog": "ansehen-kreide.altstadt"
+        },
+        {
+          "name": "reisezeichen1",
+          "karte": "siliconBay.hafen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.hafenplan"
         }
       ],
       "club": {
@@ -5792,13 +5828,19 @@
           "name": "dingSchalter1",
           "karte": "wegDelacroixDesert.wartesaal",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schalter"
+          "dialog": "ansehen-dinge.reiseschalter"
         },
         {
           "name": "dingSchalter2",
           "karte": "wegDelacroixDesert.wartesaal",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schalter"
+          "dialog": "ansehen-dinge.reiseschalter"
+        },
+        {
+          "name": "reisezeichen1",
+          "karte": "wegDelacroixDesert.wartesaal",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.abfahrten"
         }
       ],
       "begleiter": [
@@ -6088,6 +6130,12 @@
           "karte": "desertSprings.tankstelle",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.automat"
+        },
+        {
+          "name": "reisezeichen1",
+          "karte": "desertSprings.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.haltestelle"
         }
       ],
       "club": {
@@ -6631,6 +6679,12 @@
           "karte": "hochebene.schule",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.briefkasten"
+        },
+        {
+          "name": "reisezeichen1",
+          "karte": "hochebene.schule",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.haltestelle"
         }
       ]
     },
@@ -7140,7 +7194,7 @@
           "name": "dingSchalter1",
           "karte": "summitCity.bergstation",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schalter"
+          "dialog": "ansehen-dinge.reiseschalter"
         },
         {
           "name": "dingKasse1",
@@ -8559,6 +8613,12 @@
           "karte": "ghostTown.saloon",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.klavier"
+        },
+        {
+          "name": "reisezeichen1",
+          "karte": "ghostTown.aussen",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.haltestelle"
         }
       ]
     },
@@ -9629,6 +9689,12 @@
           "karte": "capitalArena.ubahnhof",
           "art": "gegenstand",
           "dialog": "ansehen-kreide.bahnsteig"
+        },
+        {
+          "name": "reisezeichen1",
+          "karte": "capitalArena.innenstadt",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.haltestelle"
         }
       ]
     },

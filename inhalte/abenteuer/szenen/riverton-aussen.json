@@ -1613,6 +1613,26 @@
     {
       "name": "kreidebildPark",
       "feld": [35, 55]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [53, 22]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [54, 22]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [55, 22]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [56, 22]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [57, 22]
     }
   ],
   "figuren": [

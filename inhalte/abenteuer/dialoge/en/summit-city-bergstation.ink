@@ -21,6 +21,9 @@
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
+// Reisefenster der Monatskarte (ansehen-dinge.ink, Reisezeichen); hatMonatskarte setzt die App.
+EXTERNAL zeigeReisen()
+VAR hatMonatskarte = false
 
 VAR tageszeit = "tag"
 VAR rivalin = false
@@ -259,6 +262,10 @@ Outside on the slope, something whistles back. #sprecher:erzaehler
 // >>> Runde 6 (mittel-4)
 === fahrplan ===
 The cable car timetable: a gondola every half hour, none in a storm. Below it, a note: “Please do not leave chessboards in the gondola.” #sprecher:erzaehler
+{hatMonatskarte:
+    Your monthly pass is good for every town you've already been to. #sprecher:erzaehler
+    ~ zeigeReisen()
+}
 -> END
 // <<< Runde 6 (mittel-4)
 

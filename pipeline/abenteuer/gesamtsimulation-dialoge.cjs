@@ -105,6 +105,7 @@ function geschichte(welt, st, datei) {
     "setzeToenung",
     "zeigeVorfuehrung",
     "zeigeFensterbank",
+    "zeigeReisen",
     "schreibeTagebuch",
     // Selbsteinschätzung (regeln/selbsteinschaetzung.ts): Die Simulation führt keine Wertung.
     "schaetzeStaerke",

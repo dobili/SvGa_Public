@@ -2541,8 +2541,14 @@
     }
   ],
   "ausloeser": [
-    { "name": "scheuneTuer", "feld": [3, 142] },
-    { "name": "scheuneTuer", "feld": [4, 142] },
+    {
+      "name": "scheuneTuer",
+      "feld": [3, 142]
+    },
+    {
+      "name": "scheuneTuer",
+      "feld": [4, 142]
+    },
     {
       "name": "start",
       "feld": [17, 1],
@@ -2593,6 +2599,14 @@
     {
       "name": "fundKonservendose",
       "feld": [22, 166]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [14, 40]
+    },
+    {
+      "name": "reisezeichen2",
+      "feld": [5, 39]
     }
   ],
   "figuren": [

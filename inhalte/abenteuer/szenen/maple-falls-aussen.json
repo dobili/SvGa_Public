@@ -1516,6 +1516,26 @@
       "name": "dingSchachbrett1",
       "feld": [4, 32],
       "auf_moebel": true
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [57, 24]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [58, 24]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [59, 24]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [60, 24]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [61, 24]
     }
   ],
   "figuren": [

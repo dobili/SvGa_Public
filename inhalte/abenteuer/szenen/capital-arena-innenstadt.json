@@ -742,6 +742,26 @@
     {
       "name": "arenaStrasse",
       "feld": [0, 35]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [47, 40]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [48, 40]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [49, 40]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [50, 40]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [51, 40]
     }
   ],
   "figuren": [],

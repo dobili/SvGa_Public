@@ -210,6 +210,15 @@ describe("Paket laden: erster Teil", () => {
     expect([...speicher.keys()]).toEqual(["abenteuer-2"]);
   });
 
+  it("ein später Abruf für das ersetzte Paket legt dessen Cache nicht wieder an", async () => {
+    const { ladePaket } = await import("./paketlader");
+    const { cacheVon } = await import("./paketsuche");
+    await ladePaket(() => undefined);
+    expect(await cacheVon({ name: "abenteuer-2" })).not.toBeNull();
+    expect(await cacheVon({ name: "abenteuer-1" })).toBeNull();
+    expect([...speicher.keys()]).toEqual(["abenteuer-2"]);
+  });
+
   it("nennt vor dem Laden, wie viel vor dem Spielen kommt", async () => {
     const { paketzustand } = await import("./paketlader");
     expect(await paketzustand()).toEqual({

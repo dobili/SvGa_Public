@@ -42,7 +42,7 @@ import {
   protokollVon,
 } from "./ladehilfen";
 import { adresse, cachename, CACHE_PRAEFIX, mitCache, paketpfad } from "./paketadresse";
-import { sucheGeladenesPaket, type GeladenesPaket, type Paketdatei } from "./paketsuche";
+import { cacheVon, sucheGeladenesPaket, type GeladenesPaket, type Paketdatei } from "./paketsuche";
 import {
   fehltMitGroesse,
   SERVER_ZEITLIMIT_MS,
@@ -173,7 +173,8 @@ export async function ladeNach(
     .filter((d) => waehle(d) && passt(d))
     .sort((a, b) => Number(b.spaeter ?? false) - Number(a.spaeter ?? false));
   const gesamt = auswahl.reduce((summe, d) => summe + d.bytes, 0);
-  const speicher = await caches.open(geladen.name);
+  const speicher = await cacheVon(geladen);
+  if (!speicher) return false;
   let bisher = 0;
   let gescheitert = 0;
   const melder = bisZumFehler(fortschritt);
@@ -203,7 +204,8 @@ export async function fehlendeDateien(
 ): Promise<Paketverzeichnis["dateien"]> {
   const geladen = await geladenesVerzeichnis();
   if (!geladen) return [];
-  const speicher = await caches.open(geladen.name);
+  const speicher = await cacheVon(geladen);
+  if (!speicher) return [];
   const fehlend: Paketdatei[] = [];
   const passt = passtZurFassung(await tonfassung(), geladen.pfade);
   for (const datei of geladen.verzeichnis.dateien.filter((d) => waehle(d) && passt(d))) {
@@ -233,9 +235,9 @@ function behalte(geladen: GeladenesPaket, datei: Paketdatei): Promise<void> {
   const schluessel = `${geladen.name}:${datei.pfad}`;
   let vorgang = behalten.get(schluessel);
   if (!vorgang) {
-    vorgang = caches
-      .open(geladen.name)
-      .then((speicher) => ladeDatei(speicher, datei, () => undefined))
+    vorgang = cacheVon(geladen)
+      .then((speicher) => speicher && ladeDatei(speicher, datei, () => undefined))
+      .then(() => undefined)
       .finally(() => behalten.delete(schluessel));
     behalten.set(schluessel, vorgang);
   }
@@ -295,8 +297,8 @@ export async function liesPaketdatei(name: string): Promise<Response> {
   const geladen = await geladenesVerzeichnis();
   const pfad = await geraetepfad(name, geladen?.pfade);
   if (geladen) {
-    const speicher = await caches.open(geladen.name);
-    const antwort = await speicher.match(adresse(pfad));
+    const speicher = await cacheVon(geladen);
+    const antwort = await speicher?.match(adresse(pfad));
     if (antwort) return antwort;
     const datei = geladen.dateien.get(pfad);
     // Ohne Netz bleibt nur der Versuch unten; er meldet den Fehler.
@@ -306,7 +308,7 @@ export async function liesPaketdatei(name: string): Promise<Response> {
           (grund: unknown) => grund,
         )
       : null;
-    const nachgeladen = await speicher.match(adresse(pfad));
+    const nachgeladen = await speicher?.match(adresse(pfad));
     if (nachgeladen) return nachgeladen;
     if (datei && nurGeprueft(datei) && ladegrund(fehler) === "neueFassung") throw fehler;
   }

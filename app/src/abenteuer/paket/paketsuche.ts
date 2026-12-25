@@ -36,3 +36,12 @@ export async function sucheGeladenesPaket(): Promise<GeladenesPaket | null> {
   }
   return null;
 }
+
+/**
+ * Der Cache eines geladenen Pakets; null, wenn ihn inzwischen eine neue Version ersetzt hat.
+ * Warum: `caches.open` legt einen gelöschten Cache leer wieder an. Lief beim Wechsel noch ein Abruf für
+ * das alte Paket, blieb davon ein Rest auf dem Gerät liegen, bis zur übernächsten Version.
+ */
+export async function cacheVon(paket: Pick<GeladenesPaket, "name">): Promise<Cache | null> {
+  return (await caches.keys()).includes(paket.name) ? caches.open(paket.name) : null;
+}

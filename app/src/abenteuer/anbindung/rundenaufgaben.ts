@@ -165,15 +165,19 @@ function mitGedaechtnis<T>(
  * Taktikdaten nicht kennen, fallen weg. War eine schon dran, kommt eine gleichwertige aus dem
  * Bestand (gleiches Motiv, Schwierigkeit höchstens eine Stufe daneben), die länger nicht kam.
  * Beispiel: Ambroses Probe [„taktik-l-gBG5o“] → das Grundreihenmatt Td8#; schon gesehen → ein
- * anderes Grundreihenmatt ähnlicher Schwierigkeit.
+ * anderes Grundreihenmatt ähnlicher Schwierigkeit. Kennungen „lichess:…“ meinen eine Zusatzaufgabe
+ * (die schwere dritte der Probe); sie steht ohne ihr Thema da, das den Zug verriete.
  */
 function festeAufgaben(
   kennungen: readonly string[],
   taktik: readonly Aufgabe[],
+  zusaetze: readonly Zusatzaufgabe[],
   gesehen: Aufgabengedaechtnis,
 ): Rundenaufgabe[] {
   const genommen = new Set<string>();
   return kennungen.flatMap((id) => {
+    const zusatz = zusaetze.find((z) => z.aufgabe.id === id)?.aufgabe;
+    if (zusatz) return [{ art: "taktik" as const, aufgabe: zusatz, motivAbfragen: false }];
     const fest = taktik.find((a) => a.id === id);
     if (!fest) return [];
     const aufgabe =
@@ -215,7 +219,7 @@ export function rundenaufgaben(
   weitere: Weitere = { fallen: [], strukturen: [] },
   gesehen: Aufgabengedaechtnis = {},
 ): Rundenaufgabe[] {
-  if (auftrag.aufgaben) return festeAufgaben(auftrag.aufgaben, taktik, gesehen);
+  if (auftrag.aufgaben) return festeAufgaben(auftrag.aufgaben, taktik, zusaetze, gesehen);
   const buch: Rundenaufgabe[] = auftrag.buchuebungen.flatMap((id) =>
     taktik
       .filter((a) => a.herkunft.quelle === "buch" && a.herkunft.uebung === id)

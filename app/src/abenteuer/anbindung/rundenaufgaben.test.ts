@@ -1,7 +1,11 @@
 // Zusammenstellung einer Aufgabenrunde (Regelwerk R30, R31) mit nachgebauten Trainerdaten.
 import { describe, expect, it } from "vitest";
 import type { Taktikaufgabe } from "../../daten/trainerdaten";
-import type { Zusatzaufgabe } from "../../training/zusatzaufgaben";
+import {
+  alsZusatzaufgabe,
+  zusatzeintraegeAus,
+  type Zusatzaufgabe,
+} from "../../training/zusatzaufgaben";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import {
   buchfrage,
@@ -203,5 +207,25 @@ describe("feste Aufgaben (Ambroses Probe, runden.json `aufgaben`)", () => {
       a.art === "taktik" ? a.aufgabe.id : "",
     );
     expect(ids).toEqual(["t3", "t1"]);
+  });
+
+  it("findet die schwere dritte Aufgabe der Probe in den Zusatzaufgaben (25.12.2026)", async () => {
+    const { readFileSync } = await import("node:fs");
+    const lies = (pfad: string): unknown =>
+      JSON.parse(readFileSync(new URL(pfad, import.meta.url), "utf8"));
+    const eintraege = zusatzeintraegeAus(lies("../../../public/daten/zusatzaufgaben.json")) ?? [];
+    const zusaetze = eintraege.flatMap((e) => alsZusatzaufgabe(e) ?? []);
+    const { runden } = lies("../../../../inhalte/abenteuer/runden.json") as {
+      runden: { kennung: string; aufgaben?: string[] }[];
+    };
+    const aufgaben = runden.find((r) => r.kennung === "mapleFalls.ambroseSchwer")?.aufgaben ?? [];
+    const [erste, ...rest] = rundenaufgaben({ ...AUFTRAG, aufgaben, anzahl: 1 }, [], zusaetze);
+    expect(rest).toEqual([]);
+    // Als gewöhnliche Aufgabe, damit kein Thema „Grundreihenmatt“ den Zug verrät.
+    expect(erste).toMatchObject({ art: "taktik", motivAbfragen: false });
+    expect(erste?.aufgabe).toMatchObject({
+      fen: "5rk1/ppp2ppp/1q6/4N3/1Q1n4/8/PPP5/2K1R3 w - - 4 27",
+      loesung: ["Qxf8+", "Kxf8", "Nd7+", "Kg8", "Re8#"],
+    });
   });
 });

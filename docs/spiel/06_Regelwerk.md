@@ -37,7 +37,7 @@ Ergebnis ist ein `Gerechnetestaerke` (zielElo = Z, stufenJePhase, haeufigkeit = 
 ### R2 Aktuelle Wertung A
 
 - A ist die **Abenteuerwertung** im Spielstand, nicht direkt die Wertung der App. Grund: Story-Partien zählen nicht für die Elo-Wertung der App (Entscheidung A2). Ein Kind, das nur das Abenteuer spielt, hätte sonst eine Wertung, die nie steigt, und die Straßengegner würden nie stärker. Seit 8.12.2026 (Wunsch des Autors, mit dem App-Chat abgestimmt) zählen Partien gegen **Bots der App** (Herausforderer, `gegner.json` `staerke.art` „bot“) auch für die Wertung der App, wenn sie ganz aus der Grundstellung ohne mittlere oder starke Karte gespielt werden (R37, `regeln/appwertung.ts`); Story-Gegner bleiben draußen.
-- Start: A = Wertung der App in Schnellschach (`Appdienste.wertung`, Kette „rapid“; bis 8.12.2026 der letzte Punkt jeder Zeitklasse), wenn vorhanden; sonst **600** (`A_START`) oder der Wert der Selbsteinschätzung im ersten Gespräch mit Ambrose (R2a). Offen: Die Schätzung aus den Zügen (`Partieergebnis.geschaetzteStaerke`) liefert die App noch nicht; sobald sie da ist, ersetzt die erste Schätzung den Startwert 600.
+- Start: A = Wertung der App in Schnellschach (`Appdienste.wertung`, Kette „rapid“; bis 8.12.2026 der letzte Punkt jeder Zeitklasse), wenn vorhanden; sonst **600** (`A_START`) oder der Wert der Selbsteinschätzung im ersten Gespräch mit Ambrose (R2a). Die Schätzung aus den Zügen wirkt in den ersten zehn Partien (R2c).
 - Nach jeder gewerteten Partie der App: A += Änderung der Schnellschach-Wertung der App seit dem letzten Lesen (`mitAppWertung`, beim Aufbau der Oberwelt und bei jedem Schreiben des Spielstands in der Oberwelt, damit eine im Hintergrund ausgewertete Partie gegen einen Bot der App bald ankommt). Liest das Spiel zum ersten Mal eine App-Wertung und hat noch keine Story-Partie für A gezählt, übernimmt A sie ganz (ersetzt den Startwert).
 - Nach jeder Story-Partie, die R38 als „zählt für A“ einstuft, außer einer Partie gegen einen Bot der App, die die App in Schnellschach wertet (sie zählt für A nur über `mitAppWertung`, sonst doppelt; wertet die App sie in Blitz oder Klassisch, rechnet A sie wie bisher selbst, weil `mitAppWertung` nur die Schnellschach-Kette liest): A += K · (S − W), mit S = 1 / 0,5 / 0 für Sieg / Remis / Niederlage, W = 1 / (1 + 10^((Z − A) / 400)), K = 32 in den ersten 10 solchen Partien und im Aufholmodus (R2b), sonst 20 (wie `spiel/wertung.ts`). Z ist die Zielstärke **vor** dem Zustandsfaktor.
 - A ist nie kleiner als 100 (`A_MIN`).
@@ -50,6 +50,7 @@ Ergebnis ist ein `Gerechnetestaerke` (zielElo = Z, stufenJePhase, haeufigkeit = 
   2. „Gegen wen spielst du?“ – „Kaum gegen andere.“ (0) / „Gegen Freunde, Familie oder den Computer.“ (1, auch Schach-AG) / „Online gegen Menschen, mit Wertung.“ (2) / „Im Verein, mit DWZ oder Turnieren.“ (3).
   3. Probe am Brett als Aufgabenrunde mit fester Aufgabe (`runden.json`, `aufgaben`, `einmal`): erst `mapleFalls.ambroseMatt` (Grundreihenmatt in einem Zug, `taktik-l-gBG5o`, FEN `6k1/2p3pp/p1q5/3R4/4rr2/1Q5P/PP3PP1/6K1 w - - 0 25`, Lösung Td8#), nur wenn gelöst dann `mapleFalls.ambroseGrundreihe` (Matt in zwei, `taktik-l-hxAD8`, FEN `1R3rk1/2Q2ppp/4p3/8/P7/4n2P/6PK/5q2 w - - 5 38`, Lösung Txf8+ Kxf8 Dd8#). Beide Stellungen haben genau eine Lösung (python-chess, `pipeline/tests/test_abenteuer.py`). Keine gelöst 0, eine 2, beide 4 Punkte. Wer einen Hinweis holt, bekommt die Aufgabe nur halb (`mitHilfe`, nicht bestanden); Proben haben kein „Noch einmal“, bringen keine Münzen, zählen nicht für das Tagesrätsel und nicht für die Sammlung. Eine abgebrochene Probe bietet das Brett wieder an (`probeOffen`, Knoten `probe_fortsetzen`).
 - Summe 0 bis 8 → Startwert von A und E (`STAERKE_JE_PUNKTE`, `regeln/selbsteinschaetzung.ts`): 0 und 1 → 600, 2 → 700, 3 → 800, 4 → 900, 5 → 1000, 6 → 1100, 7 → 1300, 8 → 1500. Spielertypen: Kind mit Opa (0/1/0) 600, Schach-AG (0–1/1/eine Aufgabe) 800 bis 900, online (1/2/eine) 1000, Verein Jugend und Erwachsene (1/3/beide) 1500. Ohne gelöste Aufgabe höchstens 1000 (es sind dann höchstens 4 Punkte, also 900). Ink ruft `schaetzeStaerke(punkte)` im Knoten `probe_schluss` vor `beginnePartie`; die Punkte stehen auch in der Dialogvariable `selbsteinschaetzung` (−1, solange nicht gefragt).
+- Starke Leser (25.12.2026): Wer „Online …“ oder „Im Verein …“ antwortet **und** beide Aufgaben löst, bekommt eine dritte, schwere Aufgabe (`mapleFalls.ambroseSchwer`, `lichess:2ybqN`, Lichess etwa 1900, FEN `5rk1/ppp2ppp/1q6/4N3/1Q1n4/8/PPP5/2K1R3 w - - 4 27`, Lösung Dxf8+ Kxf8 Sd7+ Kg8 Te8#) und die Frage nach seiner ungefähren Wertung. Start: unter 1400 → nach Punkten, höchstens 1400 (die beiden leichten Aufgaben löst oft auch ein 900er), 1400 bis 1700 → 1550, 1700 bis 2000 → 1800, über 2000 → 2000; die letzten beiden nur mit gelöster dritter Aufgabe, sonst 1600. „Weiß ich nicht“ behält die Punkte (`WERTUNGSANGABE`, Ink übergibt 9 bis 13). Alle anderen merken nichts davon.
 - Vorrang: Eine übernommene App-Wertung (`appWertungZuletzt` gesetzt) und eine schon für A gezählte Partie gehen vor; dann ändert die Einschätzung nichts. Eine später erstmals gelesene App-Wertung ersetzt die Einschätzung (R2). Die Eingangsphase (R3, K = 32) und der Aufholmodus (R2b) korrigieren eine falsche Einschätzung.
 - Im Neuen Spiel+ fragt Ambrose nicht. Wer immer die erste Antwort nimmt und die Probe verfehlt (Simulation, eiliger Spieler), bleibt bei 600. Die ehrliche Antwort „Nein.“ auf die erste Frage gibt `ambroseVertrauen` + 1.
 
@@ -60,6 +61,17 @@ Ergebnis ist ein `Gerechnetestaerke` (zielElo = Z, stufenJePhase, haeufigkeit = 
 - Felder im Spielstand: `letzteWertungspartie` (Ende der letzten gezählten Partie, ISO), `aufholserie` (positiv Überraschungssiege, negativ Überraschungsniederlagen in Folge), `aufholPartien` (offene Partien mit K = 32), `aufholverlauf` (S − W der letzten 10 gezählten Partien, drei Nachkommastellen). Alte Stände: das Laden ergänzt das Datum aus dem letzten Protokolleintrag (wenn schon eine Partie für A zählte), Serie und Aufholpartien 0, Verlauf leer. Das Neue Spiel+ nimmt die Felder mit.
 - `E_NACHFUEHRUNG_ABSTAND` (200, R3a) bleibt; E selbst ändert der Aufholmodus nicht.
 - Messung (`app/src/abenteuer/regeln/aufholen.messung.ts`, 2000 Folgen zu 100 Partien, Gegner A ± 150, Partien bis A erstmals ±100 an der wahren Stärke, Median ohne/mit): Rückkehrer +400 nach 60 Tagen 55/26, Kind 500 zu hoch eingestuft 60/30, normal 200 unterschätzt 24/21; stabile Spieler: Standardabweichung von A 37,7/39,6 (+5 %). Zum Vergleich die erste Fassung (nur Pause und strenge Serie): 47, 58, 24; mit weicher Serie und K = 32 ab |Σ| ≥ 2,5, aber ohne K = 64: 37, 45, 21. Dauertest in `wertung.test.ts`: Rückkehrer und Kind höchstens 30, Stabile höchstens +10 %.
+
+### R2c Startwertung in den ersten zehn Partien (25.12.2026)
+
+- Grund: Ein Leser mit 2200, der bei 1500 beginnt, stand nach fünf gezählten Partien bei 1567 und bekam viel zu leichte Gegner. Umsetzung: `regeln/anfangsurteil.ts`, Feld `anfang` im Spielstand.
+- Nach jeder gezählten Partie macht A zuerst den Elo-Schritt (R2). Ab der dritten Partie entsteht ein Urteil U: der wahrscheinlichste Wert aus Startwert (Streuung 300), Schätzung aus den Zügen (`spiel/elomodell.ts`, Schnellschach, Streuung = Spanne / 1,645, nur Partien, deren Züge zählen) und Ergebnissen gegen die Zielstärke der Gegner (dieselbe Zahl wie im Elo-Schritt).
+- Liegt U mehr als 100 von A entfernt, rückt A bis auf 100 heran, höchstens um 300 je Partie und nur, wenn die Ergebnisse in dieselbe Richtung zeigen (nach oben wie nach unten). E geht mit (R3).
+- Züge zählen nur in ganzen Partien aus der Grundstellung ab 15 gezählten eigenen Zügen, ohne Karte in der Partie, ohne Rücknahme, nicht im Blitz. Blitz zählt bei den Ergebnissen halb.
+- Die App wertet die Züge im Hintergrund aus. A rückt erst, wenn das fertig ist, und nie in einer laufenden Partie. Dann steht auch `geschaetzteStaerke` im Protokoll.
+- Kommt während der ersten zehn Partien eine App-Wertung dazu, geht der Startwert mit jeder Änderung mit. Wer schon mit einer App-Wertung beginnt, bekommt kein Urteil (sie stammt schon aus den Zügen). Nach der zehnten Partie fällt das Feld weg, dann gilt R2b.
+- Alte Spielstände ohne das Feld behalten ihre Zahlen; wer schon gezählte Partien hat, spielt nach der alten Regel weiter.
+- Rechnung (`anfangsurteil.messung.ts`, je 600 Verläufe), A nach 3, 5 und 10 Partien, heute gegen neu: 2200 mit Start 1500: 1540/1567/1660 gegen 1772/1902/2009. 1500 mit Start 1500: 1494/1490/1480 gegen 1484/1478/1469. 700 mit Start 1000: 961/935/857 gegen 840/781/722. 800 und 600 richtig eingestuft liegen nach zehn Partien 21 und 39 unter heute, nicht darüber. Der Preis ist mehr Schwankung (Streuung nach zehn Partien etwa 80 bis 110 statt 30 bis 60).
 
 ### R3 Eingangswertung E
 
@@ -89,6 +101,11 @@ Die Versatzbereiche sind Prüfregeln: Der Test `test_abenteuer.py` meldet Profil
 
 Clubpartie (Auftrag des Autors, 14.12.2026): In jedem Club spielt man vor dem Clubchef eine Pflichtpartie gegen einen Rätselsteller (Begegnung `<ort>.<name>Partie`, gewonnen oder remis). Dieser Rätselsteller rechnet mit E und genau dem halben Clubchef-Versatz (80 + 30 · n), liegt also zwischen den Clubmitgliedern auf A und dem Clubchef. Der Test prüft: Ein Clubmitglied auf E braucht eine solche Begegnung und genau diesen Versatz.
 
+### R4a Kleinerer Vorsprung bei starken Lesern (25.12.2026)
+
+- Der Versatz jedes Gegners auf E (Clubchef, Clubpartie, Story, Turnier) gilt voll bis E 1400 (`VORSPRUNG_VOLL`), sinkt bis E 1900 (`VORSPRUNG_HALB`) gleichmäßig auf die Hälfte und bleibt darüber halb. Beispiel Clubchef 8 (+640): E 1200 → 1840, E 1650 → 2130, E 2200 → 2520. Ein höheres E gibt immer auch einen stärkeren Gegner.
+- Grund: Starke Gegner spielen seit R6a so stark, wie ihre Zahl sagt. Siegchance gegen Clubchef 1, 4 und 8 (Rechnung mit Maia, `gegnerzahl.messung.ts`), vorher gegen nachher: 1200: 18/9/3 % und 18/11/3 %; 1600 mit Start 1500: 28/16/9 % und 35/17/6 %; 2000 mit Start 1500: 72/55/27 % und 79/53/28 %; 2200 mit Start 2000: 66/45/9 % und 56/40/25 %.
+
 ### R5 Bezugspunkt für Akt und Durchlauf
 
 - Clubchefs rechnen mit E (nachgeführt nach R3a), nie direkt mit A: Die Lücke wächst von +220 (Club 1) auf +640 (Club 8) und wird durch Lernen, Vorbereitung und Karten geschlossen (`04_Architektur.md`, Abschnitt 4).
@@ -117,6 +134,12 @@ Beispiele ohne Zustand (Stufe s, Häufigkeit h):
 | Finale Victor (E + 800, Silber, R22) | 1400: s 5, 1,25 | 1600: s 5, 0,80 | 2000: s 7, 1,25 |
 
 Mit Zustand „abgelenkt“ 1,4: Clubchef 1 bei E = 800 → h = 0,76 · 1,4 = 1,06.
+
+### R6a Gemessene Stärke ab Zielstärke 1500 (25.12.2026)
+
+- Ab Z = 1500 (`GEMESSEN_AB`) wählt das Spiel Stufe und Häufigkeit so, dass die gemessene Stärke des Gegners Z entspricht (`regeln/gemessenestaerke.ts`): Z wird erst in den Wert der Leiter übersetzt, dann gilt R6. Grundlage sind die Messungen der Stufen mit Maia (`engine/botstaerke-maia-daten.ts`), dazwischen gleichmäßig. Die Gegner der Geschichte spielen wegen Stil, Fehlergewichten und festen Eröffnungen etwa 90 schwächer als ihre reine Stufe (`EIGENHEITEN_KOSTEN`, gemessen an neun Zellen zu je 40 Partien, `zielstaerke.messung.ts`); so viel kommt auf das Ziel. Beispiel: Z = 2200 → gesucht 2290 → Leiter etwa 2635, Stufe 9.
+- Darunter bleibt die Leiter „300 je Stufe“, wie sie erprobt ist. Die Zahl ist dort eher ein Schwierigkeitsregler: Würde auch dort die gemessene zählen, gewönne ein 800er auf der Straße 43 statt 49 von 100 Partien.
+- Gerechnet wird immer mit Maia. Maia lädt im Abenteuer von selbst mit; ohne Maia läuft höchstens die erste Partie, bis das Laden fertig ist.
 
 ### R7 Phasen und Grenzen
 

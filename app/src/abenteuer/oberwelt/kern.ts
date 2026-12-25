@@ -22,6 +22,7 @@ import { appdienste } from "../modul/abenteuer";
 import { liesPaketJson } from "../paket/paketlader";
 import { geschenkeImDurchlauf } from "../regeln/durchlauf";
 import { wendeWirkungenAn, werteEreignisAus, type Questereignis } from "../regeln/quests";
+import { mitAnfangsurteil } from "../regeln/anfangsurteil";
 import { mitAppWertung } from "../regeln/wertung";
 import type { Appdienste } from "../schnittstelle/modul";
 import type { Abenteuerstand, Weltposition } from "../schnittstelle/spielstand";
@@ -100,6 +101,13 @@ export function szeneAus(spiel: RefObject<Phaser.Game | null>) {
   return spiel.current ? szeneVon(spiel.current) : null;
 }
 
+/** A mit der Änderung der App-Wertung (R2) und fertigen Auswertungen des Anfangs (R2c). */
+function mitWertung(stand: Abenteuerstand, dienste: Appdienste): Abenteuerstand {
+  const { zugkennzahlen } = dienste;
+  const a = mitAppWertung(stand, dienste.wertung());
+  return zugkennzahlen ? mitAnfangsurteil(a, zugkennzahlen) : a;
+}
+
 /**
  * Wertung A folgt der App (R2). Lernkarten gibt es seit RO11 (15.11.2026) nur noch im Spiel selbst,
  * als Lohn der passenden Lektion (Dialoge, docs/spiel/11, Abschnitt 5), nicht mehr für Buchkapitel.
@@ -108,7 +116,7 @@ function useAufbaupruefungen(k: Oberweltkern): void {
   useEffect(() => {
     const aktuell = k.standRef.current;
     if (!aktuell) return;
-    const neu = mitAppWertung(aktuell, k.dienste.wertung());
+    const neu = mitWertung(aktuell, k.dienste);
     if (neu !== aktuell) k.schreibe(neu);
     // Nur beim Aufbau; danach ändert nur die Oberwelt den Stand.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -279,7 +287,7 @@ export function useOberweltkern(): Oberweltkern {
     // App erst nach ihrer Auswertung im Hintergrund (A2 seit 8.12.2026, regeln/appwertung.ts).
     // Die Spielzeit zählt auch im Gespräch weiter im Speicher (Handy weggelegt).
     const mitZeit = mitGespeicherterZeit(stand, dienste.liesStand());
-    const neu = mitAppWertung(mitZeit, dienste.wertung());
+    const neu = mitWertung(mitZeit, dienste);
     merke(neu);
     offeneSchreibvorgaenge.current += 1;
     void dienste.schreibeStand(neu).finally(() => {
@@ -288,7 +296,7 @@ export function useOberweltkern(): Oberweltkern {
   };
   // Im offenen Gespräch nur hier: Sein Ende schreibt alles zusammen (offenesgespraech.ts).
   const schreibe = (neu: Abenteuerstand) =>
-    imDialog.current ? merke(mitAppWertung(neu, dienste.wertung())) : schreibeFest(neu);
+    imDialog.current ? merke(mitWertung(neu, dienste)) : schreibeFest(neu);
   const k: Oberweltkern = {
     dienste,
     stand,

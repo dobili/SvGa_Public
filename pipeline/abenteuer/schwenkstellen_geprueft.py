@@ -271,6 +271,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "cedar-creek-aussen:Der Bücherbasar der", "cedar-creek-aussen:Auf einem Tisch neben der",
         "cedar-creek-aussen:Im Schilf neben dem Steg blitzt", "cedar-creek-aussen:Der Steg liegt still. Von",
         "cedar-creek-aussen:Der Bach glitzert unter dem", "cedar-creek-aussen:Um sieben fährt der Bus das",
+        "cedar-creek-aussen:Es ist Oktober geworden",
         "crossroads-aussen:Ganz oben, neu angeschraubt:", "ironwood-aussen:Der Bus nach Riverton kommt",
         "ironwood-kantine:Wo das Stahlbrett stand, steht", "lockport-aussen:Ein Tau rutscht, das Boot",
         "maple-falls-park:Auf der Bank liegt nichts",

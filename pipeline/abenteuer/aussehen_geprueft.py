@@ -47,6 +47,7 @@ GEPRUEFT: dict[str, str] = {
         "Das alte Foto zeigt Ambrose im Rock (englisch „coat“)"
     ),
     "big-joe:helm:texte.tisch.figur.bigJoe.gibtSchach.1": "Redensart am Brett („Helm auf, Kumpel!“)",
+    "juniper:helm:weg-pinewood-ghost.juniper": "Ihr Bild trägt den orangen Kletterhelm (im Spiel gesehen, 25.12.2026)",
     "ambrose:stiefel:texte.besprechung.ambrose.anekdote.endspiel.1": (
         "Bild für den König im Endspiel, der hinausgeht; Ambrose selbst ist nicht gemeint"
     ),

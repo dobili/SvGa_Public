@@ -66,19 +66,43 @@
     },
     {
       "moebel": "mfBaum",
-      "feld": [12, 4]
+      "feld": [12, 4],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp1",
+      "feld": [12, 4],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mfAhorn",
-      "feld": [16, 4]
+      "feld": [16, 4],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlAhorn",
+      "feld": [16, 4],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mfAhorn",
-      "feld": [22, 4]
+      "feld": [22, 4],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlAhorn",
+      "feld": [22, 4],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mfBaum",
-      "feld": [26, 4]
+      "feld": [26, 4],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp1",
+      "feld": [26, 4],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf4Gemuesebeet",
@@ -943,7 +967,13 @@
     },
     {
       "moebel": "mf4BaumGruen",
-      "feld": [12, 35]
+      "feld": [12, 35],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [12, 35],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf25HuetteGruen",
@@ -952,7 +982,13 @@
     },
     {
       "moebel": "mf4BaumGruen",
-      "feld": [61, 38]
+      "feld": [61, 38],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [61, 38],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf10SchildSackgasse",
@@ -1370,7 +1406,13 @@
     },
     {
       "moebel": "mf4BaumRot",
-      "feld": [38, 33]
+      "feld": [38, 33],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp145",
+      "feld": [38, 33],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "mf4Busch",

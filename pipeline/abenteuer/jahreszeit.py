@@ -75,12 +75,18 @@ SCHNEE_ORTE = {
 SUED_ORTE = {
     "siliconBay", "pelikaninsel", "wegSiliconDelacroix", "wegIronwoodSilicon", "portDelacroix", "bayou",
 }  # fmt: skip
-# Winter ohne Schnee im Norden, nur als Übergang zwischen Schnee und Sommer (Karte → Grund).
+# Winter ohne Schnee außerhalb des Südens, zwischen Schnee und Sommer (Karte → Grund).
 UEBERGANG_MILD = {
     "wegCedarRiverton.bahndamm": "Winter von Akt 3: zwischen dem verschneiten Riverton und Cedar Creek",
     "wegDesertSummit.bergstrasse": "Winter nach dem Abschied: zwischen Summit City und dem Diner",
     "wegSummitCrossroads.geysirbecken": "Winter nach dem Abschied: zwischen Summit City und der Prärie",
 }
+# Dazu Maple Falls bis Zedernwald, im Winter von Akt 3 mit der Monatskarte besucht (25.12.2026, vorher
+# Sommerlaub). Der Kürbishof bleibt im Herbst (Maislabyrinth).
+UEBERGANG_MILD |= dict.fromkeys([
+    "mapleFalls.aussen", "mapleFalls.park", "wegMapleCedar.landstrasse", "wegMapleCedar.flussweg",
+    "wegMapleCedar.zedernpfad", "cedarCreek.aussen", "wegCedarRiverton.zedernwald",
+], "Winter von Akt 3: zwischen Sommer und dem Schnee im Norden")  # fmt: skip
 # Herbst nur im Epilog in Maple Falls (Entscheidung des Hauptchats 8.12.2026, Variable epilogHerbst).
 HERBST_ORTE = {"mapleFalls"}
 # Schnee neben Sommer oder neben Herbst ist ein Sprung.

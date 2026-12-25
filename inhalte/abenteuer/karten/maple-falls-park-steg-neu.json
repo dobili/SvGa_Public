@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 90,
+ "nextobjectid": 99,
  "layers": [
   {
    "id": 1,
@@ -5229,11 +5229,44 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
     {
      "id": 49,
+     "name": "ntKahlCamp1",
+     "type": "moebel",
+     "x": 624,
+     "y": 144,
+     "width": 64,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 200
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 50,
      "name": "mf2BankLang",
      "type": "moebel",
      "x": 272,
@@ -5271,7 +5304,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 51,
      "name": "mf4Abfalleimer",
      "type": "moebel",
      "x": 320,
@@ -5294,7 +5327,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 52,
      "name": "mf12Kioskwagen",
      "type": "moebel",
      "x": 392,
@@ -5317,7 +5350,7 @@
      ]
     },
     {
-     "id": 52,
+     "id": 53,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 32,
@@ -5340,7 +5373,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 54,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 240,
@@ -5363,7 +5396,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 55,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 384,
@@ -5386,7 +5419,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 56,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 608,
@@ -5409,7 +5442,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 57,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 144,
@@ -5432,7 +5465,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 58,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 272,
@@ -5455,7 +5488,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 59,
      "name": "mf4Laterne",
      "type": "moebel",
      "x": 608,
@@ -5478,7 +5511,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 60,
      "name": "mf6BankSeiteLinks",
      "type": "moebel",
      "x": 240,
@@ -5501,7 +5534,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 61,
      "name": "mf6BankSeiteLinks",
      "type": "moebel",
      "x": 240,
@@ -5524,7 +5557,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 62,
      "name": "mf6BankSeiteLinks",
      "type": "moebel",
      "x": 352,
@@ -5562,7 +5595,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 63,
      "name": "mf2Blumenbeet",
      "type": "moebel",
      "x": 288,
@@ -5585,7 +5618,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 64,
      "name": "mf21Wartehaeuschen",
      "type": "moebel",
      "x": 352,
@@ -5608,7 +5641,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 65,
      "name": "mf4Abfalleimer",
      "type": "moebel",
      "x": 464,
@@ -5631,7 +5664,7 @@
      ]
     },
     {
-     "id": 65,
+     "id": 66,
      "name": "mf27Seerose1",
      "type": "moebel",
      "x": 384,
@@ -5654,7 +5687,7 @@
      ]
     },
     {
-     "id": 66,
+     "id": 67,
      "name": "mf27Seerose2",
      "type": "moebel",
      "x": 416,
@@ -5677,7 +5710,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 68,
      "name": "mf27Seerose3",
      "type": "moebel",
      "x": 416,
@@ -5700,7 +5733,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 69,
      "name": "mf3BrettKlein",
      "type": "moebel",
      "x": 357,
@@ -5743,7 +5776,7 @@
      ]
     },
     {
-     "id": 69,
+     "id": 70,
      "name": "mf2Blumenbeet",
      "type": "moebel",
      "x": 160,
@@ -5766,7 +5799,7 @@
      ]
     },
     {
-     "id": 70,
+     "id": 71,
      "name": "mfBaum",
      "type": "moebel",
      "x": 544,
@@ -5785,11 +5818,44 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
     {
-     "id": 71,
+     "id": 72,
+     "name": "ntKahlCamp1",
+     "type": "moebel",
+     "x": 544,
+     "y": 432,
+     "width": 64,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 488
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 73,
      "name": "mfAhorn",
      "type": "moebel",
      "x": 608,
@@ -5808,11 +5874,44 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
     {
-     "id": 72,
+     "id": 74,
+     "name": "ntKahlAhorn",
+     "type": "moebel",
+     "x": 608,
+     "y": 64,
+     "width": 64,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 75,
      "name": "mf4Strassenbaum",
      "type": "moebel",
      "x": 528,
@@ -5831,11 +5930,44 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
     {
-     "id": 73,
+     "id": 76,
+     "name": "ntKahlCamp145",
+     "type": "moebel",
+     "x": 528,
+     "y": 128,
+     "width": 48,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 168
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 77,
      "name": "mfAhorn",
      "type": "moebel",
      "x": 272,
@@ -5854,11 +5986,44 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
     {
-     "id": 74,
+     "id": 78,
+     "name": "ntKahlAhorn",
+     "type": "moebel",
+     "x": 272,
+     "y": 432,
+     "width": 64,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 488
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 79,
      "name": "mf4Strassenbaum",
      "type": "moebel",
      "x": 96,
@@ -5877,11 +6042,44 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
     {
-     "id": 75,
+     "id": 80,
+     "name": "ntKahlCamp145",
+     "type": "moebel",
+     "x": 96,
+     "y": 144,
+     "width": 48,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 184
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 81,
      "name": "mf4Strassenbaum",
      "type": "moebel",
      "x": 176,
@@ -5900,11 +6098,44 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
     {
-     "id": 76,
+     "id": 82,
+     "name": "ntKahlCamp145",
+     "type": "moebel",
+     "x": 176,
+     "y": 144,
+     "width": 48,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 184
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 83,
      "name": "mf4Strassenbaum",
      "type": "moebel",
      "x": 320,
@@ -5923,11 +6154,44 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
     {
-     "id": 77,
+     "id": 84,
+     "name": "ntKahlCamp145",
+     "type": "moebel",
+     "x": 320,
+     "y": 144,
+     "width": 48,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 184
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 85,
      "name": "mf9StegNeu",
      "type": "moebel",
      "x": 80,
@@ -5950,7 +6214,7 @@
      ]
     },
     {
-     "id": 78,
+     "id": 86,
      "name": "mf12WasserfallBand",
      "type": "moebel",
      "x": 480,
@@ -5973,7 +6237,7 @@
      ]
     },
     {
-     "id": 79,
+     "id": 87,
      "name": "mf12HalfpipeHolz",
      "type": "moebel",
      "x": 280,
@@ -5996,7 +6260,7 @@
      ]
     },
     {
-     "id": 80,
+     "id": 88,
      "name": "mf3BrettKleinFiguren",
      "type": "moebel",
      "x": 280,
@@ -6019,7 +6283,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 89,
      "name": "mf4BaumRot",
      "type": "moebel",
      "x": 480,
@@ -6038,11 +6302,44 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
     },
     {
-     "id": 82,
+     "id": 90,
+     "name": "ntKahlCamp145",
+     "type": "moebel",
+     "x": 480,
+     "y": 416,
+     "width": 48,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 456
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "(kaufGesehen und nadelDesertSprings < 1)"
+      }
+     ]
+    },
+    {
+     "id": 91,
      "name": "mf4Busch",
      "type": "moebel",
      "x": 608,
@@ -6065,7 +6362,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 92,
      "name": "mf6Busch",
      "type": "moebel",
      "x": 528,
@@ -6088,7 +6385,7 @@
      ]
     },
     {
-     "id": 84,
+     "id": 93,
      "name": "mf9Trinkbrunnen",
      "type": "moebel",
      "x": 192,
@@ -6111,7 +6408,7 @@
      ]
     },
     {
-     "id": 85,
+     "id": 94,
      "name": "rq12Thermoskanne",
      "type": "moebel",
      "x": 67,
@@ -6134,7 +6431,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 95,
      "name": "pd6Ball",
      "type": "moebel",
      "x": 126,
@@ -6157,7 +6454,7 @@
      ]
     },
     {
-     "id": 87,
+     "id": 96,
      "name": "rv12Skateboard",
      "type": "moebel",
      "x": 246,
@@ -6180,7 +6477,7 @@
      ]
     },
     {
-     "id": 88,
+     "id": 97,
      "name": "cc4Fahrplan",
      "type": "moebel",
      "x": 448,
@@ -6215,7 +6512,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 89,
+     "id": 98,
      "name": "bus",
      "type": "verkehr",
      "x": -64,

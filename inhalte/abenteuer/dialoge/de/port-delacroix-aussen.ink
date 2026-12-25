@@ -242,7 +242,7 @@ Am Kai probt Remy mit der Blaskapelle. Du hörst vom Poller aus zu. #sprecher:er
 Später spielt Remy allein weiter, die Trompete gegen das Wasser. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
 {abschiedPortDelacroixGesehen:
     // Mama und das Feldbett im Notzelt gibt es nach der Abreise nicht mehr.
-    Am Abend ist es still in der Turnhalle. Miss Odile zählt die Bretter noch einmal. Es sind vier mehr. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
+    Am Abend wird es ruhiger in der Turnhalle. Miss Odile zählt die Bretter noch einmal. Es sind vier mehr. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus
     // Ort nach dem Zeitsprung (25.12.2026): Der Abend spielt in der Turnhalle, also bleibt {held} dort.
     -> END
 }

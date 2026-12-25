@@ -35,6 +35,7 @@ PIXELGENAU: dict[str, list] = {
 HAND: dict[str, list[list[int]]] = {
     # Fabrikruine: kein Dach mehr, also kein Dachschnee (Leerliste: keine Fläche)
     "wr12Fabrikruine": [],
+    "wr33Fabrikruine": [],
     # Summit City und Hochebene (Fund D11, 22.12.2026: Schnee über Fenstern und Wänden). Die Giebelfront
     # schneidet GIEBEL aus; Schornsteine, Maschinenraum der Talstation und Balkon bleiben frei.
     "pw7Campbude": [[0, 4, 80, 47]],

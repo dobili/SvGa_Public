@@ -359,16 +359,23 @@ They've got a club in the park there, always have. It's being reorganized. #spre
 A photo: a row of tables with screens, and nobody sitting at them. #sprecher:erzaehler #bild:fotoRiverton #musik:aus #klang:konzern
 Underneath: “With Perfect Move. Isn't it great?” #sprecher:erzaehler #pause:2
 // Grundsatz des Autors (11.12.2026, hauptweg.py): Akt 2 beginnt am Steg (Übergang zedernwald); das sagt Juno hier.
-Riverton is past the cedar woods. The forest trail starts at the dock in Cedar Creek. That's where we're going. #sprecher:juno #stimmung:nachdenklich
+Riverton is past the cedar woods. That's where we're going. #sprecher:juno #stimmung:nachdenklich
 The board is in your backpack. Black to move. #sprecher:erzaehler
 Later, you think. But not for much longer. #sprecher:erzaehler
 // Zeitereignisse (Befund des Autors 20.12.2026): Die Wochen bis Oktober vergehen hier, nach der
 // Heimfahrt. Vorher erzählte sie der Waldweg (zedernwald), wenn {held} schon allein nach Cedar Creek
 // gegangen war: „Ihr seid mit dem Bus gefahren“, und die Wochen vergingen am Waldrand.
-Weeks have passed since the club match. September has gone by; every morning Juno waved to you from the gate. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
-There are pumpkins on Mrs. Calloway's porch now. Every afternoon she loses to an eight-year-old and is delighted about it. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
+// Akt 1 als Aushängeschild (25.12.2026): Der Akt endete auf einer Wegbeschreibung. Jetzt endet er mit
+// Junos Frage und dem Aufbruch; ihr Bild (Schultor) steht dabei zuletzt.
+Weeks have passed since the club match. There are pumpkins on Mrs. Calloway's porch now. Every afternoon she loses to an eight-year-old and is delighted about it. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
 In the club room the rain drummed on the window, week after week. Coach Delgado looked over Sam's and Juno's shoulders, game after game. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
-It's October now. There's no school today, and Juno is standing next to you at the bus stop with her backpack on. The forest trail to Riverton begins at the dock in Cedar Creek. #sprecher:erzaehler #uhr:morgen #licht:tag
+Every morning Juno waved to you from the gate. She hasn't stopped talking about Riverton since. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+It's October now. There's no school today, and Juno is standing next to you at the bus stop with her backpack on. #sprecher:erzaehler #uhr:morgen #licht:tag
+The forest trail to Riverton starts at the dock in Cedar Creek. I want to see it before they've changed everything. Are you coming? #sprecher:juno #stimmung:nachdenklich
+* [“I've got the board with me.”]
+* [“What do you think is going on there?”]
+    No idea. That's why. #sprecher:juno #stimmung:nachdenklich
+- Then let's go, child. I lay in a crate long enough. #sprecher:ambrose #stimmung:laechelt
 // Lektorat 19.11.2026: Die Heimfahrt ist erzählt; danach steht {held} in Maple Falls, nicht am Steg.
 ~ reise("mapleFalls.park", "bushaltestelle")
 -> END

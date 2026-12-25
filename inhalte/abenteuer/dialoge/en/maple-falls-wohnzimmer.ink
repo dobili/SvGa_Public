@@ -182,13 +182,10 @@ You get used to it, the realtor says. After a week you don't hear it anymore. #s
 * [“I miss the old apartment.”]
     Me too. #sprecher:mutter #stimmung:bitter #pause
 - Mom doesn't ask how you're doing. You're grateful to her for that. #sprecher:erzaehler
-One more thing. #sprecher:mutter #stimmung:nachdenklich
-She nudges a crate toward you with her foot. Wood, not cardboard. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held
+She nudges one more crate toward you with her foot. Wood, not cardboard. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held
 On the lid, in steep, old-fashioned handwriting: “Whitlock – do not throw away.” #sprecher:erzaehler
-It was in the hall. The previous owner. #sprecher:mutter #stimmung:nachdenklich #bild:aus
-She lived here since … forever, I think. #sprecher:mutter #stimmung:nachdenklich
-The attic is still full of her things. That's why the house was so cheap. #sprecher:mutter #stimmung:nachdenklich
-Everything up there belongs to us now. #sprecher:mutter #stimmung:nachdenklich
+It was in the hall. The previous owner's. She lived here since … forever, I think. #sprecher:mutter #stimmung:nachdenklich #bild:aus
+The attic is still full of her things. That's why the house was so cheap, and everything up there belongs to us now. #sprecher:mutter #stimmung:nachdenklich
 * [“And what do we do with it?”]
     Nothing, for now. #sprecher:mutter #stimmung:nachdenklich
 * [“Pizza first?”]

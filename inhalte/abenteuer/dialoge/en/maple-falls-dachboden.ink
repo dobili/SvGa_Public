@@ -449,7 +449,7 @@ Where were we? Right, you wanted to show me something. #sprecher:ambrose #stimmu
 
 === erste_lektion ===
 // Gekürzt nach dem Spieltest „einstieg“ (R3, 15.11.2026): Das Nicken ist jetzt eine Wahl.
-Put him back. Gently. #sprecher:ambrose #stimmung:still
+And now put my king back. Gently. #sprecher:ambrose #stimmung:still
 And tell me: do people still play? Out there? #sprecher:ambrose #stimmung:still #pause
 * [Nod]
 - He closes his eyes. #sprecher:erzaehler
@@ -522,8 +522,13 @@ Well? The pieces are set up, and I have time – too much of it. #sprecher:ambro
 // Szene 3 nach dem Roman, Kapitel 3, und der Dialogprüfung (VM15 bis VM19).
 ~ ersteLektionBesprochen = true
 {ausgangMapleFallsErsteLektion:
-- "sieg": You won. Luck is the beginning of every talent. #sprecher:ambrose #stimmung:stolz
-The rest is work. #sprecher:ambrose #stimmung:stolz
+// Akt 1 als Aushängeschild (25.12.2026): Der erste Sieg war in zwei kühlen Zeilen vorbei. Jetzt sieht
+// der Spieler den König fallen, Ambrose freut sich, und erst danach kommt sein Lehrsatz.
+- "sieg": On the board of light, his king tilts and slowly lies down on its side. #sprecher:erzaehler
+Beaten. In my first game in an eternity. #sprecher:ambrose #stimmung:ueberrascht #pause
+He laughs. It sounds as if he had forgotten that he could. #sprecher:erzaehler
+You won, child. Enjoy that for a moment. #sprecher:ambrose #stimmung:stolz
+Luck is the beginning of every talent. The rest is work. #sprecher:ambrose #stimmung:laechelt
 - "remis": A draw. Neither you nor I. #sprecher:ambrose #stimmung:laechelt
 For a first evening, that's not bad at all. #sprecher:ambrose #stimmung:laechelt
 - else: Lost. Good. #sprecher:ambrose #stimmung:laechelt
@@ -534,16 +539,15 @@ Now you know what you want to learn. #sprecher:ambrose #stimmung:laechelt
 // Eine kurze Partie hatte den Moment „Was hängt?“ (Zug 6) noch nicht, deshalb fragt Ambrose hier.
 ~ temp kurz = zuegeMapleFallsErsteLektion > 0 and zuegeMapleFallsErsteLektion < KURZE_PARTIE
 { kurz:
-    That was quick. Even so, it's already getting dark outside, and crickets chirp through the window. #sprecher:erzaehler #licht:abend #geraeusch:grillen #uhr:abend
+    That was quick. Even so, it's already getting dark outside, and crickets chirp through the window. #sprecher:erzaehler #geraeusch:grillen #uhr:abend
     {ausgangMapleFallsErsteLektion == "sieg":I haven't been mated that fast in a long time. I forgot to ask: What's hanging?|That's how fast it can go. One question, and it would have gone differently: What's hanging?} #sprecher:ambrose #stimmung:nachdenklich
 - else:
-    It's getting dark outside. You've played a long time. #sprecher:erzaehler #licht:abend #geraeusch:grillen #uhr:abend
-    Crickets chirp through the window. #sprecher:erzaehler
+    It's getting dark outside, and crickets chirp through the window. You've played a long time. #sprecher:erzaehler #geraeusch:grillen #uhr:abend
+    // Ohne #licht:abend (25.12.2026): Es überschrieb das Abendlicht der Uhr, und der Raum wurde heller.
     // Befund des Autors 29.11.2026: „zweimal gefragt“ stimmte nicht, gefragt hat Ambrose.
     You looked before you moved. Most of the people I played never did that in their whole lives. #sprecher:ambrose #stimmung:laechelt
 }
-The Pointer is yours to keep. I show you the piece. #sprecher:ambrose #stimmung:laechelt
-You find the move yourself. #sprecher:ambrose #stimmung:laechelt
+The Pointer is yours to keep. I show you the piece; you find the move yourself. #sprecher:ambrose #stimmung:laechelt
 * {not kurz} [“What's hanging? You asked me that.”]
     An old habit. I ask it before every move. #sprecher:ambrose #stimmung:nachdenklich
 * {kurz} [“What does that mean: What's hanging?”]
@@ -576,6 +580,8 @@ From the living room downstairs Mom calls: “{held}? The pizza's warm! And brin
 
 === ambrose_rat ===
 {
+// Akt 1 (25.12.2026): Vor dem ersten Abend kennt niemand das Schachteam; Mama ruft zur Pizza.
+- not ersterAbendGesehen: Your mother called. Go on down, and don't forget the board. #sprecher:ambrose #stimmung:laechelt
 - not clubBeigetreten: School, child. The chess team is waiting, and I'm not getting any younger. #sprecher:ambrose #stimmung:laechelt
 - not (reiheSamBestanden and reiheJunoBestanden): First the positions your teammates set for you. Whoever shies away from a puzzle shies away from an opponent too. #sprecher:ambrose #stimmung:nachdenklich
 - nadelMapleFalls == 0 and siegeMapleFallsSamPartie + remisMapleFallsSamPartie == 0: First the boy by the window, then the coach. One must have some order. #sprecher:ambrose #stimmung:laechelt

@@ -4,11 +4,13 @@
  *
  * Rolle im Gesamtbild: Teil von oberwelt/Oberwelt.tsx. Die Aktseite wartet, bis kein Gespräch und
  * keine Ergebniskarte offen ist, und kommt vor Meldungen und neuen Karten. Gemerkt wird sie erst
- * beim Schließen: Wer vorher neu lädt, sieht sie noch einmal.
+ * beim Schließen: Wer vorher neu lädt, sieht sie noch einmal. Das gilt auch für den Abspann, die
+ * letzte Seite (ABSPANNSEITE); er kam früher nur aus dem Dialogende und fehlte nach einem Neuladen.
  * Abhängigkeiten: regeln/aktseite.ts, oberwelt/Aktseite.tsx, oberwelt/Abspann.tsx.
  */
 import { useEffect, useState, type ReactNode } from "react";
 import {
+  ABSPANNSEITE,
   aktbilanz,
   mitAltenAktseiten,
   mitGezeigterAktseite,
@@ -41,15 +43,16 @@ export function useSchlussseiten(
   const { stand, welt } = k;
   const { abspann, schliesseAbspann } = dialoge;
   const [ruhig, setzeRuhig] = useState(false);
-  const akt = stand && welt && !welt.erinnerung && frei ? offeneAktseite(stand, welt.daten) : null;
+  const seite =
+    stand && welt && !welt.erinnerung && frei ? offeneAktseite(stand, welt.daten) : null;
   useEffect(() => {
-    if (akt === null) return;
+    if (seite === null) return;
     const uhr = setTimeout(() => setzeRuhig(true), RUHE_MS);
     return () => {
       clearTimeout(uhr);
       setzeRuhig(false);
     };
-  }, [akt]);
+  }, [seite]);
   useEffect(() => {
     // Auf dem neuesten Stand aufbauen, andere Effekte desselben Durchgangs schreiben auch.
     const jetzt = k.standRef.current;
@@ -57,20 +60,21 @@ export function useSchlussseiten(
       k.schreibe(mitAltenAktseiten(jetzt, welt.daten, new Date()));
   }, [k, stand, welt]);
   if (!stand || !welt) return { offen: false, fenster: null };
-  if (akt !== null) {
+  const gezeigt = (nummer: number): void =>
+    k.schreibe(mitGezeigterAktseite(k.standRef.current ?? stand, nummer, new Date()));
+  if (seite !== null && seite !== ABSPANNSEITE) {
     const fenster = (ruhig || abspann) && (
-      <Aktseite
-        bilanz={aktbilanz(stand, welt.daten, akt)}
-        beiSchliessen={() =>
-          k.schreibe(mitGezeigterAktseite(k.standRef.current ?? stand, akt, new Date()))
-        }
-      />
+      <Aktseite bilanz={aktbilanz(stand, welt.daten, seite)} beiSchliessen={() => gezeigt(seite)} />
     );
     return { offen: true, fenster };
   }
-  if (!abspann) return { offen: false, fenster: null };
-  return {
-    offen: true,
-    fenster: <Abspann stand={stand} daten={welt.daten} beiSchliessen={schliesseAbspann} />,
+  if (!abspann && seite === null) return { offen: false, fenster: null };
+  const schliesse = (): void => {
+    schliesseAbspann();
+    gezeigt(ABSPANNSEITE);
   };
+  const fenster = (ruhig || abspann) && (
+    <Abspann stand={stand} daten={welt.daten} beiSchliessen={schliesse} />
+  );
+  return { offen: true, fenster };
 }

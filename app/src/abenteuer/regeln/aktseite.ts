@@ -3,12 +3,14 @@
  * bis zu fünf Zahlen und der Reiseroute. Alles kommt aus dem vorhandenen Spielstand; neu ist nur
  * `aktseiten`, die Liste der schon gezeigten Seiten, damit eine Seite ein Neuladen übersteht.
  *
- * Ein Akt reicht von der Seite des vorigen bis zu seinem Schlussgespräch. Zeitpunkte ordnen Funde und Nebenaufgaben zu, Orte die
- * Clubnadeln und Aufgaben (Runden tragen keinen Zeitpunkt). Die Spielzeit gibt es nur als Summe.
+ * Ein Akt reicht von der Seite des vorigen bis zu seinem Schlussgespräch. Zeitpunkte ordnen Funde und Nebenaufgaben zu;
+ * Orte, Clubnadeln und Aufgaben tragen keinen, für sie merkt jede Seite den Zwischenstand. Die Spielzeit
+ * gibt es nur als Summe.
  * Rolle im Gesamtbild: reine Regel für oberwelt/useSchlussseiten.tsx und oberwelt/Aktseite.tsx.
  * Abhängigkeiten: regeln/rueckblick.ts, schnittstelle/spielstand.ts.
  */
 import type { Ortdaten, Spieldaten } from "../daten/laden";
+import type { GezeigteAktseite } from "../schnittstelle/aktseiten";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { AKTQUESTS } from "./rueckblick";
 
@@ -41,8 +43,6 @@ export interface Aktbilanz {
 export const SCHLUSSSZENEN = ["akt1.ende", "akt2.einladung", "akt3.ende", "akt4.abschied"] as const;
 
 type Questdaten = Pick<Spieldaten, "quests">;
-/** Eine gezeigte Seite: Akt und Zeitpunkt (ISO); von da an zählt der nächste Akt. */
-export type GezeigteAktseite = NonNullable<Abenteuerstand["aktseiten"]>[number];
 
 /** Ist der Questschritt mit der Schlussszene des Akts vorbei? */
 function vorbei(stand: Pick<Abenteuerstand, "quests">, daten: Questdaten, akt: number): boolean {
@@ -56,6 +56,9 @@ function vorbei(stand: Pick<Abenteuerstand, "quests">, daten: Questdaten, akt: n
   });
 }
 
+/** Der Abspann als fünfte Seite nach den vier Akten: So übersteht auch er ein Neuladen (N50). */
+export const ABSPANNSEITE = SCHLUSSSZENEN.length + 1;
+
 /** Die abgeschlossenen Akte. Beispiel: Schlussgespräche von Akt 1 und 2 geführt → [1, 2]. */
 export function fertigeAkte(
   stand: Pick<Abenteuerstand, "quests">,
@@ -65,8 +68,8 @@ export function fertigeAkte(
 }
 
 /**
- * Der Akt, dessen Seite noch zu zeigen ist; null: keiner.
- * Beispiel: gezeigt Akt 1, abgeschlossen 1 und 2 → 2.
+ * Die Seite, die noch zu zeigen ist: ein Akt oder ABSPANNSEITE; null: keine.
+ * Beispiel: gezeigt Akt 1, abgeschlossen 1 und 2 → 2; alle vier gezeigt → ABSPANNSEITE.
  * Sonderfall: ältere Stände ohne `aktseiten` → null (mitAltenAktseiten übernimmt sie still).
  */
 export function offeneAktseite(
@@ -75,12 +78,15 @@ export function offeneAktseite(
 ): number | null {
   const gezeigt = stand.aktseiten;
   if (!gezeigt) return null;
-  return fertigeAkte(stand, daten).find((a) => !gezeigt.some((s) => s.akt === a)) ?? null;
+  const fertig = fertigeAkte(stand, daten);
+  const seiten = fertig.includes(ABSPANNSEITE - 1) ? [...fertig, ABSPANNSEITE] : fertig;
+  return seiten.find((a) => !gezeigt.some((s) => s.akt === a)) ?? null;
 }
 
 /**
  * Ein Stand ohne Liste (neu oder älter): Alle fertigen Akte gelten als gezeigt, nie rückwirkend. Als
- * Zeitpunkt zählt das Ende der letzten Hauptquest des Akts, sonst jetzt.
+ * Zeitpunkt zählt das Ende der letzten Hauptquest des Akts, sonst jetzt. Der Abspann gilt erst nach
+ * dem Epilog als gesehen: Wer zwischen Abschied und Abspann neu lud, verlor ihn früher.
  * Beispiel: alter Stand mitten in Akt 3 → Akt 1 und 2 gezeigt; die nächste Seite kommt nach Akt 3.
  */
 export function mitAltenAktseiten(
@@ -89,14 +95,33 @@ export function mitAltenAktseiten(
   jetzt: Date,
 ): Abenteuerstand {
   if (stand.aktseiten) return stand;
-  const aktseiten = fertigeAkte(stand, daten).map((akt) => {
+  const aktseiten: GezeigteAktseite[] = fertigeAkte(stand, daten).map((akt) => {
     const letzte = stand.quests.find((q) => q.kennung === AKTQUESTS[akt - 1]?.at(-1));
     return { akt, gezeigt: letzte?.erledigtAm ?? jetzt.toISOString() };
   });
+  if (stand.dialogvariablen.epilogGesehen === true)
+    aktseiten.push({ akt: ABSPANNSEITE, gezeigt: jetzt.toISOString() });
   return { ...stand, aktseiten };
 }
 
-/** Merkt die Seite des Akts als gezeigt. Beispiel: Akt 1 gezeigt, jetzt 2 → beide. */
+/** Was bis jetzt zusammenkam; je Akt zählt der Unterschied zur vorigen Seite. */
+type Zwischenstand = Required<Pick<GezeigteAktseite, "orte" | "nadeln" | "aufgaben">>;
+
+/** Nadeln und Aufgaben an den genannten Orten; `orte` ist ihre Zahl. */
+function zaehle(stand: Abenteuerstand, orte: readonly string[]): Zwischenstand {
+  return {
+    orte: orte.length,
+    nadeln: stand.clubs.filter((c) => c.nadel !== null && orte.includes(c.kennung)).length,
+    aufgaben: stand.runden
+      .filter((r) => orte.includes(ortVon(r.kennung)))
+      .reduce((summe, r) => summe + r.punkte, 0),
+  };
+}
+
+/**
+ * Merkt die Seite als gezeigt, mit Zeitpunkt und Zwischenstand: Von da an zählt der nächste Akt.
+ * Beispiel: Akt 1 gezeigt, jetzt 2 → beide.
+ */
 export function mitGezeigterAktseite(
   stand: Abenteuerstand,
   akt: number,
@@ -104,7 +129,8 @@ export function mitGezeigterAktseite(
 ): Abenteuerstand {
   const gezeigt = stand.aktseiten ?? [];
   if (gezeigt.some((s) => s.akt === akt)) return stand;
-  return { ...stand, aktseiten: [...gezeigt, { akt, gezeigt: jetzt.toISOString() }] };
+  const seite = { akt, gezeigt: jetzt.toISOString(), ...zaehle(stand, stand.besuchteOrte) };
+  return { ...stand, aktseiten: [...gezeigt, seite] };
 }
 
 /** Ort einer Kennung. Beispiel: „cedarCreek.reiheDex“ → „cedarCreek“. */
@@ -113,13 +139,18 @@ function ortVon(kennung: string): string {
 }
 
 /**
- * Die Orte des Akts in der Reihenfolge des ersten Besuchs, vom Ziel des vorigen Akts an.
- * Beispiel: Akt 2 → [cedarCreek, wegCedarRiverton, riverton, …].
+ * Der Zwischenstand zu Beginn des Akts: von der vorigen Seite gemerkt; bei übernommenen Ständen
+ * geschätzt aus den Orten bis zum Ziel des vorigen Akts.
+ * Beispiel: Akt 1 → alles 0; Akt 2 nach gemerkter Seite 1 → deren Zahlen.
  */
-function orteDesAkts(stand: Abenteuerstand, akt: number): readonly string[] {
+function zuBeginn(stand: Abenteuerstand, akt: number): Zwischenstand {
   const vorige = AKTQUESTS[akt - 2]?.at(-1);
-  const beginn = vorige ? stand.besuchteOrte.indexOf(ortVon(vorige)) : 0;
-  return stand.besuchteOrte.slice(Math.max(0, beginn));
+  if (!vorige) return zaehle(stand, []);
+  const seite = stand.aktseiten?.find((s) => s.akt === akt - 1);
+  if (seite?.orte !== undefined && seite.nadeln !== undefined && seite.aufgaben !== undefined)
+    return { orte: seite.orte, nadeln: seite.nadeln, aufgaben: seite.aufgaben };
+  const ziel = stand.besuchteOrte.indexOf(ortVon(vorige));
+  return zaehle(stand, stand.besuchteOrte.slice(0, ziel + 1));
 }
 
 /** Städte mit Namen und die Zahl der Wege dazwischen; Erinnerungen sind keine Reise. */
@@ -149,26 +180,21 @@ export function aktbilanz(
   akt: number,
 ): Aktbilanz {
   // Die Seite steht genau am Ende des Akts: Alles seit der vorigen gehört dazu.
-  const von = stand.aktseiten?.find((s) => s.akt === akt - 1)?.gezeigt ?? "";
-  const imAkt = (zeit: string | null): boolean => zeit !== null && zeit > von;
-  const besucht = orteDesAkts(stand, akt);
-  // Das Ziel des vorigen Akts steht am Anfang der Route, seine Erfolge zählten schon dort.
-  const orte = new Set(akt > 1 ? besucht.slice(1) : besucht);
+  // Akt 1 beginnt mit dem Stand: Ins Neue Spiel+ mitgenommene Funde sind keine neuen.
+  const von = stand.aktseiten?.find((s) => s.akt === akt - 1)?.gezeigt ?? stand.begonnen;
+  const imAkt = (zeit: string | null): boolean => zeit !== null && zeit >= von;
+  const beginn = zuBeginn(stand, akt);
+  const jetzt = zaehle(stand, stand.besuchteOrte);
+  // Die Route beginnt am Ziel des vorigen Akts.
+  const vorige = AKTQUESTS[akt - 2]?.at(-1);
+  const besucht = [...(vorige ? [ortVon(vorige)] : []), ...stand.besuchteOrte.slice(beginn.orte)];
   const neben = new Set(daten.quests.filter((q) => !q.haupt).map((q) => q.kennung));
   const angenommen = stand.quests.filter((q) => neben.has(q.kennung));
   const erledigt = angenommen.filter((q) => q.erledigt && imAkt(q.erledigtAm)).length;
   const offen = angenommen.filter((q) => !q.erledigt).length;
   const zahlen: Aktzahl[] = [
-    {
-      name: "nadeln",
-      wert: stand.clubs.filter((c) => c.nadel !== null && orte.has(c.kennung)).length,
-    },
-    {
-      name: "aufgaben",
-      wert: stand.runden
-        .filter((r) => orte.has(ortVon(r.kennung)))
-        .reduce((summe, r) => summe + r.punkte, 0),
-    },
+    { name: "nadeln", wert: jetzt.nadeln - beginn.nadeln },
+    { name: "aufgaben", wert: jetzt.aufgaben - beginn.aufgaben },
     { name: "nebenaufgaben", wert: erledigt, von: erledigt + offen },
     { name: "funde", wert: stand.funde.filter((f) => imAkt(f.gefunden)).length },
   ];

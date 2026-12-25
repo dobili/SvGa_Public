@@ -26,6 +26,7 @@ import type {
   Rundenstand,
   Tagesraetselergebnis,
 } from "./aufgaben";
+import type { GezeigteAktseite } from "./aktseiten";
 import type { Kartenbesitz, Kartenspiel } from "./karten";
 import type { Nadelstufe, Partieergebnis } from "./partie";
 import type { Revanche, Staerkevergleich } from "./revanche";
@@ -328,7 +329,7 @@ export interface Abenteuerstand {
    */
   readonly vorgestellteKarten?: readonly string[];
   /** Gezeigte Seiten „Akt N geschafft“ (regeln/aktseite.ts); fehlt: alle fertigen Akte. */
-  readonly aktseiten?: readonly { readonly akt: number; readonly gezeigt: string }[];
+  readonly aktseiten?: readonly GezeigteAktseite[];
   /** Gespielte Revanchen aus der Gegnergalerie (regeln/revanche.ts). Fehlt in älteren Ständen. */
   readonly revanchen?: readonly Revanche[];
 }

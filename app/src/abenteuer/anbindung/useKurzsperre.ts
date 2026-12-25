@@ -8,7 +8,8 @@
  * Seit 24.12.2026 auch für Nachfragen: Ein Doppeltipp auf „Aufgeben“ traf „Ja, aufgeben“, das an derselben
  * Stelle erschien, und die Partie war verloren, ohne dass man die Frage sah.
  * Rolle im Gesamtbild: anbindung/PartieHuelle.tsx (Aufgeben und seine Nachfrage), oberwelt/Deckwahl.tsx
- * (Los, Zurück), anbindung/Paketloeschknopf.tsx und oberwelt/Laden.tsx (derselbe Knopf fragt nach).
+ * (Los, Zurück), anbindung/Paketloeschknopf.tsx und oberwelt/Laden.tsx (derselbe Knopf fragt nach),
+ * oberwelt/Aktseite.tsx und oberwelt/Abspann.tsx (Tipppause).
  * Gesperrte Knöpfe nehmen keinen Tipp an; Playwright wartet beim Klick von selbst, bis sie frei sind.
  */
 import { useEffect, useState } from "react";
@@ -26,6 +27,32 @@ export function useKurzsperre(): boolean {
     const uhr = setTimeout(() => setzeBereit(true), KURZSPERRE_MS);
     return () => clearTimeout(uhr);
   }, []);
+  return bereit;
+}
+
+/**
+ * Für Seiten, die während schnellen Tippens erscheinen: bedienbar erst, wenn KURZSPERRE_MS lang
+ * niemand getippt hat; jeder Tipp beginnt die Pause neu. Quer liegt „Weiter“ der Aktseite dort, wo eben
+ * noch das „Weiter“ des Gesprächs lag: Wer durchtippte, schloss Aktseite und Abspann ungesehen
+ * (Prüfer, 25.12.2026).
+ * Sonderfall: Der gesperrte Knopf braucht `pointer-events: none` (aktseite.css), sonst meldet der
+ * Browser den Tipp auf ihn nicht.
+ */
+export function useTipppause(): boolean {
+  const [bereit, setzeBereit] = useState(false);
+  useEffect(() => {
+    if (bereit) return;
+    let uhr = setTimeout(() => setzeBereit(true), KURZSPERRE_MS);
+    const vonVorn = (): void => {
+      clearTimeout(uhr);
+      uhr = setTimeout(() => setzeBereit(true), KURZSPERRE_MS);
+    };
+    window.addEventListener("pointerdown", vonVorn, true);
+    return () => {
+      clearTimeout(uhr);
+      window.removeEventListener("pointerdown", vonVorn, true);
+    };
+  }, [bereit]);
   return bereit;
 }
 

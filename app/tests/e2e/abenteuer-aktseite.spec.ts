@@ -1,6 +1,7 @@
 /**
  * „Akt N geschafft“ (oberwelt/Aktseite.tsx): erscheint nach dem Aktende, passt auf kleine Handys hoch
- * und quer, auch mit Schrift 150 %, übersteht Neuladen und kommt nach „Weiter“ nicht wieder.
+ * und quer, auch mit Schrift 150 %, übersteht Neuladen und kommt nach „Weiter“ nicht wieder. Nach Akt 4
+ * folgt der Abspann, auch wenn dazwischen neu geladen wurde; schnelles Tippen schließt nichts.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
@@ -118,4 +119,72 @@ test("Ein älterer Stand ohne „aktseiten“ zeigt keine Seite rückwirkend", a
   await expect(page.locator(".abenteuer-steuerkreuz")).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(1500);
   await expect(page.getByTestId("abenteuer-aktseite")).toHaveCount(0);
+});
+
+const ZEIT4 = "2026-11-20T06:00:00.000Z";
+/** Das Finale ist vorbei, die Seiten von Akt 1 bis 3 waren da. */
+const FINALE = {
+  ...STAND,
+  aktseiten: [1, 2, 3].map((akt) => ({ akt, gezeigt: ZEIT4 })),
+  quests: [
+    ...STAND.quests,
+    quest("desertSprings.versoehnung", ZEIT4),
+    quest("capitalArena.meisterschaft", ZEIT4),
+  ],
+};
+
+test("Neuladen auf der Seite von Akt 4 verliert den Abspann nicht", async ({ page }) => {
+  await starteMitStand(page, FINALE);
+  const seite = page.getByTestId("abenteuer-aktseite");
+  const abspann = page.getByTestId("abenteuer-abspann");
+  await expect(seite).toContainText("Akt 4 geschafft", { timeout: 20_000 });
+  await page.reload();
+  await expect(seite).toBeVisible({ timeout: 30_000 });
+  await seite.getByRole("button", { name: "Weiter" }).click();
+  await expect(abspann).toBeVisible();
+  // Auch auf dem Abspann selbst neu laden.
+  await page.reload();
+  await expect(abspann).toBeVisible({ timeout: 30_000 });
+  await abspann.getByRole("button", { name: "Zurück in die Welt" }).click();
+  await expect(abspann).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator(".abenteuer-steuerkreuz")).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  await expect(abspann).toHaveCount(0);
+});
+
+for (const [name, aktseiten] of [
+  ["mit vier gezeigten Seiten", [1, 2, 3, 4].map((akt) => ({ akt, gezeigt: ZEIT4 }))],
+  ["ohne „aktseiten“ vor dem Epilog", undefined],
+] as const)
+  test(`Ein Stand ${name}, der den Abspann verlor, bekommt ihn`, async ({ page }) => {
+    await starteMitStand(page, { ...FINALE, aktseiten });
+    await expect(page.getByTestId("abenteuer-abspann")).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId("abenteuer-aktseite")).toHaveCount(0);
+  });
+
+test("Schnelles Tippen auf „Weiter“ überspringt weder Seite noch Abspann", async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await starteMitStand(page, FINALE);
+  const seite = page.getByTestId("abenteuer-aktseite");
+  const weiter = seite.getByRole("button", { name: "Weiter" });
+  await expect(weiter).toBeVisible({ timeout: 20_000 });
+  const kasten = await weiter.boundingBox();
+  if (!kasten) throw new Error("„Weiter“ hat keinen Kasten");
+  // Wer im Gespräch durchtippt, tippt schon, bevor die Seite kommt.
+  await page.reload();
+  const tippe = () => page.mouse.click(kasten.x + kasten.width / 2, kasten.y + kasten.height / 2);
+  while ((await seite.count()) === 0) {
+    await tippe();
+    await page.waitForTimeout(100);
+  }
+  // Länger als die Pause, die der Knopf ohne Tippen braucht (useKurzsperre.ts).
+  for (let i = 0; i < 15; i += 1) {
+    await tippe();
+    await page.waitForTimeout(100);
+  }
+  await expect(seite).toBeVisible();
+  await expect(weiter).toBeEnabled();
+  await weiter.click();
+  await expect(page.getByTestId("abenteuer-abspann")).toBeVisible();
 });

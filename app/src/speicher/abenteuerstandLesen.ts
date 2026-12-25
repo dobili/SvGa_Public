@@ -22,6 +22,7 @@ import {
   type Revanche,
   type Weltposition,
 } from "../abenteuer/schnittstelle/spielstand";
+import type { GezeigteAktseite } from "../abenteuer/schnittstelle/aktseiten";
 import type { Kartenbesitz } from "../abenteuer/schnittstelle/karten";
 import {
   besitzUmgeschrieben,
@@ -120,9 +121,15 @@ export function abenteuerstandAus(roh: unknown): Abenteuerstand | null {
   };
 }
 
-/** Ist der Rohwert eine gezeigte Aktseite (Akt, Zeitpunkt)? */
-function istAktseite(roh: unknown): roh is { akt: number; gezeigt: string } {
-  return istObjekt(roh) && typeof roh.akt === "number" && typeof roh.gezeigt === "string";
+/** Ist der Rohwert eine gezeigte Aktseite (Akt, Zeitpunkt, Zwischenstand als Zahlen oder fehlend)? */
+function istAktseite(roh: unknown): roh is GezeigteAktseite {
+  const zahlOderFehlt = (w: unknown) => w === undefined || Number.isFinite(w);
+  return (
+    istObjekt(roh) &&
+    typeof roh.akt === "number" &&
+    typeof roh.gezeigt === "string" &&
+    [roh.orte, roh.nadeln, roh.aufgaben].every(zahlOderFehlt)
+  );
 }
 
 /** Ausgänge einer Partie (schnittstelle/partie.ts, Ausgang). */

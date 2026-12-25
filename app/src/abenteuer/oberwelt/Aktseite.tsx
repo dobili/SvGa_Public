@@ -6,6 +6,7 @@
  * Abhängigkeiten: regeln/aktseite.ts, anbindung/platztext.ts (Spielzeit), texte/texte.ts.
  */
 import { useZurueckSchliesst } from "../../app/blattstapel";
+import { useTipppause } from "../anbindung/useKurzsperre";
 import { spielzeittext } from "../anbindung/platztext";
 import type { Aktbilanz, Aktstation, Aktzahl } from "../regeln/aktseite";
 import { tSpiel } from "../texte/texte";
@@ -46,6 +47,7 @@ export function Aktseite({
   readonly beiSchliessen: () => void;
 }) {
   useZurueckSchliesst(true, beiSchliessen);
+  const bereit = useTipppause();
   const titel = tSpiel("aktseite.titel", { akt: bilanz.akt });
   return (
     <section
@@ -78,7 +80,7 @@ export function Aktseite({
         </div>
       </div>
       <div className="abenteuer-menue-fuss">
-        <button type="button" className="knopf-haupt" onClick={beiSchliessen}>
+        <button type="button" className="knopf-haupt" disabled={!bereit} onClick={beiSchliessen}>
           {tSpiel("ergebnis.weiter")}
         </button>
       </div>

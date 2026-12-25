@@ -76,3 +76,9 @@
 .abenteuer-aktroute li:last-child .abenteuer-aktroute-weg {
   display: none;
 }
+
+/* Gesperrt (useTipppause): Der Tipp geht an die Seite darunter, damit er die Pause neu beginnt. */
+.abenteuer-aktseite button:disabled,
+.abenteuer-abspann button:disabled {
+  pointer-events: none;
+}

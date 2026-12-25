@@ -7,6 +7,7 @@ import { abenteuerstandAus } from "../../speicher/abenteuerstandLesen";
 import type { Spieldaten } from "../daten/laden";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import {
+  ABSPANNSEITE,
   aktbilanz,
   fertigeAkte,
   mitAltenAktseiten,
@@ -138,9 +139,56 @@ describe("Seite am Ende eines Akts", () => {
     expect(mitAltenAktseiten(STAND, DATEN, new Date(TAG(5)))).toBe(STAND);
   });
 
+  it("nach Akt 4 bleibt der Abspann offen, bis er geschlossen ist (Neuladen dazwischen)", () => {
+    const ende = {
+      ...STAND,
+      quests: [...STAND.quests, ...[3, 4].map((akt) => quest(letzte(akt), TAG(5), TAG(6)))],
+      aktseiten: [1, 2, 3].map((akt) => ({ akt, gezeigt: TAG(5) })),
+    };
+    expect(offeneAktseite(ende, DATEN)).toBe(4);
+    const vier = mitGezeigterAktseite(ende, 4, new Date(TAG(6)));
+    expect(offeneAktseite(vier, DATEN)).toBe(ABSPANNSEITE);
+    const alles = mitGezeigterAktseite(vier, ABSPANNSEITE, new Date(TAG(6)));
+    expect(offeneAktseite(alles, DATEN)).toBeNull();
+    // Älterer Stand: vor dem Epilog steht der Abspann noch aus, danach nicht.
+    const alt: Abenteuerstand = { ...ende };
+    delete (alt as { aktseiten?: unknown }).aktseiten;
+    const vorEpilog = mitAltenAktseiten(alt, DATEN, new Date(TAG(7)));
+    expect(offeneAktseite(vorEpilog, DATEN)).toBe(ABSPANNSEITE);
+    const danach = { ...alt, dialogvariablen: { ...alt.dialogvariablen, epilogGesehen: true } };
+    expect(offeneAktseite(mitAltenAktseiten(danach, DATEN, new Date(TAG(7))), DATEN)).toBeNull();
+  });
+
+  it("Neues Spiel+: mitgenommene Funde zählen in Akt 1 nicht als neu", () => {
+    const zweiter = { ...ENDE_AKT1, begonnen: TAG(3), funde: STAND.funde };
+    expect(werte(zweiter, 1).funde).toBe(2);
+    expect(werte({ ...zweiter, begonnen: TAG(5) }, 1).funde).toBeUndefined();
+  });
+
+  it("zählt Orte, Nadeln und Aufgaben nicht doppelt, wenn man vor dem Aktende weiter reiste", () => {
+    // Riverton war vor dem Schlussgespräch in Cedar Creek schon besucht und gewonnen.
+    const voraus = {
+      ...ENDE_AKT1,
+      besuchteOrte: STAND.besuchteOrte.slice(0, 6),
+      clubs: STAND.clubs,
+    };
+    expect(werte(voraus, 1).nadeln).toBe(3);
+    const nach = mitGezeigterAktseite(voraus, 1, new Date(TAG(2)));
+    const akt2 = { ...STAND, aktseiten: nach.aktseiten ?? [] };
+    // Die Aufgaben in Riverton löste er erst in Akt 2: Sie zählen dort.
+    expect(werte(akt2, 2)).toMatchObject({ aufgaben: 6, funde: 2 });
+    expect(werte(akt2, 2).nadeln).toBeUndefined();
+    expect(aktbilanz(akt2, DATEN, 2).route.map((s) => s.kennung)).toEqual([
+      "cedarCreek",
+      "ironwood",
+    ]);
+  });
+
   it("übersteht Speichern und Laden; ein beschädigtes Feld bricht nichts", () => {
     const gelesen = (roh: unknown) => abenteuerstandAus(JSON.parse(JSON.stringify(roh)))?.aktseiten;
     expect(gelesen(STAND)).toEqual(STAND.aktseiten);
+    const mitZahlen = mitGezeigterAktseite(STAND, 2, new Date(TAG(4)));
+    expect(gelesen(mitZahlen)).toEqual(mitZahlen.aktseiten);
     expect(gelesen({ ...STAND, aktseiten: ["x", 2, { akt: 2, gezeigt: "g" }] })).toEqual([
       { akt: 2, gezeigt: "g" },
     ]);

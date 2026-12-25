@@ -77,6 +77,7 @@ A piano has two hundred and thirty strings, and your game only has sixty-four sq
 ~ fotoAmbroseGesehen = true
 ~ henriGetroffen = true
 Blue light falls through a hole in the roof with a tarp stretched over it. The workbench stands in the same spot. #sprecher:erzaehler
+{leimAuftrag: The glue for the club? I'll take it over to Miss Odile myself later. #sprecher:henri #stimmung:laechelt}
 This'll interest you, if you like chess. #sprecher:henri #stimmung:laechelt
 An oval photograph, very old, brown. A young man in a high-collared coat, a chessboard in front of him. #sprecher:erzaehler
 An ancestor. Nobody knows who anymore. #sprecher:henri #stimmung:nachdenklich

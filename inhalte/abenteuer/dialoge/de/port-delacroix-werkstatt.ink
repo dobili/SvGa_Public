@@ -77,6 +77,7 @@ Ein Klavier hat zweihundertdreißig Saiten, dein Spiel nur vierundsechzig Felder
 ~ fotoAmbroseGesehen = true
 ~ henriGetroffen = true
 Durch ein Loch im Dach, über das eine Plane gespannt ist, fällt blaues Licht. Die Werkbank steht an derselben Stelle. #sprecher:erzaehler
+{leimAuftrag: Der Leim für den Club? Den bringe ich Miss Odile nachher selbst vorbei. #sprecher:henri #stimmung:laechelt}
 Das hier wird dich interessieren, wenn du Schach magst. #sprecher:henri #stimmung:laechelt
 Ein ovales Foto, sehr alt, braun. Ein junger Mann im Rock mit hohem Kragen, vor ihm ein Schachbrett. #sprecher:erzaehler
 Ein Vorfahr. Keiner weiß mehr, wer. #sprecher:henri #stimmung:nachdenklich

@@ -363,6 +363,10 @@
           "ereignis": {
             "art": "aufgaben",
             "runde": "mapleFalls.parkbankRaetsel"
+          },
+          "ziel": {
+            "karte": "mapleFalls.park",
+            "objekt": "parkbank"
           }
         },
         {
@@ -632,7 +636,11 @@
               "art": "karte",
               "karte": "fluestern"
             }
-          ]
+          ],
+          "ziel": {
+            "karte": "cedarCreek.waschsalon",
+            "objekt": "trockner"
+          }
         }
       ]
     },
@@ -726,7 +734,11 @@
               "art": "karte",
               "karte": "bauernvorgabe"
             }
-          ]
+          ],
+          "ziel": {
+            "karte": "cedarCreek.archiv",
+            "objekt": "programmheft"
+          }
         }
       ]
     },
@@ -972,7 +984,11 @@
               "art": "karte",
               "karte": "fluestern"
             }
-          ]
+          ],
+          "ziel": {
+            "karte": "riverton.bahnhofshalle",
+            "objekt": "fundZeitungsausschnitt"
+          }
         }
       ]
     },
@@ -1417,7 +1433,11 @@
               "art": "karte",
               "karte": "fluestern"
             }
-          ]
+          ],
+          "ziel": {
+            "karte": "ironwood.museum",
+            "objekt": "postsack"
+          }
         }
       ]
     },
@@ -1996,6 +2016,36 @@
               "art": "muenzen",
               "anzahl": 20
             }
+          ],
+          "umwege": [
+            {
+              "wenn": "nicht brettHaus1Gesehen",
+              "ziel": {
+                "karte": "portDelacroix.aussen",
+                "objekt": "brettHaus1"
+              }
+            },
+            {
+              "wenn": "nicht brettHaus2Gesehen",
+              "ziel": {
+                "karte": "portDelacroix.aussen",
+                "objekt": "brettHaus2"
+              }
+            },
+            {
+              "wenn": "nicht brettHaus3Gesehen",
+              "ziel": {
+                "karte": "portDelacroix.aussen",
+                "objekt": "brettHaus3"
+              }
+            },
+            {
+              "wenn": "nicht brettHaus4Gesehen",
+              "ziel": {
+                "karte": "portDelacroix.aussen",
+                "objekt": "brettHaus4"
+              }
+            }
           ]
         },
         {
@@ -2007,7 +2057,57 @@
           "ziel": {
             "karte": "portDelacroix.turnhalle",
             "objekt": "odile"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "nicht leimAuftrag",
+              "text": "quest.wiederaufbau.umwegOdile",
+              "ziel": {
+                "karte": "portDelacroix.turnhalle",
+                "objekt": "odile"
+              }
+            },
+            {
+              "wenn": "nicht ambroseSprichtWieder und nicht odileHandGegeben und (nicht reiheRemyBestanden oder siegePortDelacroixRemyPartie < 1)",
+              "text": "quest.wiederaufbau.umwegNadel",
+              "ziel": {
+                "karte": "portDelacroix.turnhalle",
+                "objekt": "remy"
+              }
+            },
+            {
+              "wenn": "nicht ambroseSprichtWieder und nicht odileHandGegeben und (nicht reiheLouBestanden oder siegePortDelacroixLouPartie < 1)",
+              "text": "quest.wiederaufbau.umwegNadel",
+              "ziel": {
+                "karte": "portDelacroix.turnhalle",
+                "objekt": "lou"
+              }
+            },
+            {
+              "wenn": "nicht ambroseSprichtWieder und nicht odileHandGegeben",
+              "text": "quest.wiederaufbau.umwegNadel",
+              "ziel": {
+                "karte": "portDelacroix.turnhalle",
+                "objekt": "odile"
+              }
+            },
+            {
+              "wenn": "nicht ambroseSprichtWieder und nicht fotoAmbroseGesehen",
+              "text": "quest.wiederaufbau.umwegLeim",
+              "ziel": {
+                "karte": "portDelacroix.werkstatt",
+                "objekt": "henri"
+              }
+            },
+            {
+              "wenn": "nicht ambroseSprichtWieder",
+              "text": "quest.wiederaufbau.umwegCeleste",
+              "ziel": {
+                "karte": "portDelacroix.werkstatt",
+                "objekt": "celeste"
+              }
+            }
+          ]
         },
         {
           "text": "quest.wiederaufbau.schritt3",
@@ -3393,6 +3493,10 @@
           "ereignis": {
             "art": "aufgaben",
             "runde": "lockport.taue"
+          },
+          "ziel": {
+            "karte": "lockport.aussen",
+            "objekt": "henriksBoot"
           }
         },
         {
@@ -3567,6 +3671,10 @@
           "ereignis": {
             "art": "aufgaben",
             "runde": "hochebene.diplom"
+          },
+          "ziel": {
+            "karte": "hochebene.schule",
+            "objekt": "ereignisDiplom"
           }
         },
         {
@@ -3716,6 +3824,15 @@
               "art": "muenzen",
               "anzahl": 35
             }
+          ],
+          "umwege": [
+            {
+              "wenn": "nicht batterieErhalten",
+              "ziel": {
+                "karte": "siliconBay.eisenwaren",
+                "objekt": "eisenwaren"
+              }
+            }
           ]
         }
       ]
@@ -3834,6 +3951,10 @@
           "ereignis": {
             "art": "aufgaben",
             "runde": "wegSummitCrossroads.geysirblitz"
+          },
+          "ziel": {
+            "karte": "wegSummitCrossroads.geysirbecken",
+            "objekt": "ereignisGeysirblitz"
           }
         },
         {
@@ -4871,6 +4992,13 @@
             "objekt": "teague"
           },
           "umwege": [
+            {
+              "wenn": "nicht saeckeBriefe",
+              "ziel": {
+                "karte": "ironwood.museum",
+                "objekt": "teague"
+              }
+            },
             {
               "wenn": "nicht briefCallowayZugestellt",
               "ziel": {

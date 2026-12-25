@@ -59,6 +59,8 @@ VAR batisteGetroffen = false
 VAR leimAuftrag = false
 VAR tiefpunktGesehen = false
 VAR ambroseSprichtWieder = false
+// Aus port-delacroix-werkstatt.ink: Henri hat das alte Foto gezeigt. Hier nur gelesen.
+VAR fotoAmbroseGesehen = false
 VAR brettersammelnBegonnen = false
 VAR bretterGesammelt = 0
 VAR reiheRemyBestanden = false
@@ -248,24 +250,51 @@ Wir haben elf Bretter für vierzig Kinder. Vor dem Sturm hatte jede Familie hier
 // Klavierbauer in der Rue des Facteurs.
 === odile_leim ===
 ~ leimAuftrag = true
-In der Rue des Facteurs wohnt ein Klavierbauer. Der hat Leim, den guten, für die Bretter, die sich verzogen haben. #sprecher:odile #stimmung:laechelt
+{fotoAmbroseGesehen:Henri in der Rue des Facteurs hat Leim, den guten, für die Bretter, die sich verzogen haben.|In der Rue des Facteurs wohnt ein Klavierbauer. Der hat Leim, den guten, für die Bretter, die sich verzogen haben.} #sprecher:odile #stimmung:laechelt
 Den Geigenkasten gibt sie dir mit. #sprecher:erzaehler
 * [„Er ist schwer.“]
 - Das soll er sein. #sprecher:odile #stimmung:laechelt #pause
+{ambroseSprichtWieder: Und danach hilfst du mir bei dem Dach vom Musikhaus. Frag mich ruhig gleich. #sprecher:odile #stimmung:laechelt}
 -> END
 
 === odile_alltag ===
 // Sicherung für alte Spielstände: Wer schon eine Nadel hat, hat den Clubkampf gespielt.
 {nadelPortDelacroix > 0 and not clubkampfPortDelacroixGewertet: -> clubkampf_gewertet ->}
-{~Bauern sind die Melodie. Die Figuren spielen nur dazu.|Hör auf den Takt der Stellung. Nicht auf den Lärm in der Halle.} #sprecher:odile #stimmung:laechelt
+{
+- bretterGesammelt >= 4 and leimAuftrag and not ambroseSprichtWieder and not portDelacroixSimultanBestanden: -> odile_vor_simultan ->
+- bretterGesammelt >= 4 and ambroseSprichtWieder and not portDelacroixSimultanBestanden: Da bist du ja. Ich habe über das Dach vom Musikhaus nachgedacht. #sprecher:odile #stimmung:laechelt
+- else: {~Bauern sind die Melodie. Die Figuren spielen nur dazu.|Hör auf den Takt der Stellung. Nicht auf den Lärm in der Halle.} #sprecher:odile #stimmung:laechelt
+}
++ {bretterGesammelt >= 4 and ambroseSprichtWieder and not portDelacroixSimultanBestanden} [„Was kann ich noch für das Musikhaus tun?“]
+    -> odile_simultan
 + {reiheRemyBestanden and reiheLouBestanden and siegePortDelacroixRemyPartie > 0 and siegePortDelacroixLouPartie > 0 and nadelPortDelacroix == 0} [„Ich möchte um die Nadel spielen.“]
     -> odile_clubkampf
 + {nadelPortDelacroix > 0 and nadelPortDelacroix < 3} [„Revanche um eine bessere Nadel?“]
     -> odile_clubkampf
-+ {bretterGesammelt >= 4 and ambroseSprichtWieder and not portDelacroixSimultanBestanden} [„Was kann ich noch für das Musikhaus tun?“]
-    -> odile_simultan
 + [„Bis später, Miss Odile.“]
     -> END
+
+// Befund des Autors (25.12.2026, IMG_3075): Nadel zuerst, dann die Bretter. Der Pfeil zeigte auf Miss
+// Odile, sie sagte nur einen Alltagssatz. Jetzt sagt sie, was vor dem Simultan fehlt (Umwege in
+// quests.json, portDelacroix.wiederaufbau, Schritt 2).
+=== odile_vor_simultan ===
+{
+- not odileHandGegeben:
+    Für das Dach vom Musikhaus plane ich ein Simultan: du an drei Brettern zugleich, gegen die Kinder. #sprecher:odile #stimmung:nachdenklich
+    {
+    - not reiheRemyBestanden or siegePortDelacroixRemyPartie == 0: Aber erst spielst du um die Nadel. Fang bei Remy an, dann Lou, dann ich. #sprecher:odile #stimmung:laechelt
+    - not reiheLouBestanden or siegePortDelacroixLouPartie == 0: Aber erst spielst du um die Nadel. Lou ist die Nächste, dann ich. #sprecher:odile #stimmung:laechelt
+    - else: Aber erst spielst du um die Nadel. Gegen mich. Sag, wenn du so weit bist. #sprecher:odile #stimmung:laechelt
+    }
+- not fotoAmbroseGesehen:
+    Erst der Leim. An verzogene Bretter kann ich die Kinder nicht setzen. #sprecher:odile #stimmung:nachdenklich
+    Geh zu Henri, dem Klavierbauer, in die Werkstatt in der Rue des Facteurs. Danach spielst du hier für das Dach: ein Simultan gegen die Kinder. #sprecher:odile #stimmung:laechelt
+- else:
+    Henri bringt mir den Leim selbst vorbei. Bis er trocken ist, haben wir Zeit. #sprecher:odile #stimmung:nachdenklich
+    Geh so lange noch einmal in seine Werkstatt. Seine Tochter Céleste sagt, Schach ist etwas für alte Leute. Zeig ihr eine Partie. #sprecher:odile #stimmung:laechelt
+    Danach brauche ich dich hier, für ein Simultan gegen die Kinder. #sprecher:odile #stimmung:laechelt
+}
+->->
 
 === odile_clubkampf ===
 {nadelPortDelacroix > 0:

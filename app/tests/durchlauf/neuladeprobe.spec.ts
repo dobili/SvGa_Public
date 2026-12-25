@@ -36,7 +36,10 @@ async function sprichAn(lauf: Lauf, daten: Spieldaten): Promise<void> {
   const wissen = kartenwissen(daten, KARTE, await liesStand(lauf.seite));
   const ding = wissen.dinge.find((d) => d.name === DING);
   if (!ding) throw new Error(`${DING} steht nicht auf ${KARTE}`);
-  expect(await geheAn(lauf, wissen, ding.felder, ding.name)).toBe("aktion");
+  const ankunft = await geheAn(lauf, wissen, ding.felder, ding.name);
+  // Manche Dinge beginnen im Vorbeigehen (orte.json `vorbei`, etwa der Steg in Cedar Creek).
+  if (ankunft === "fenster" && (await liesLage(lauf.seite)).dialog) return;
+  expect(ankunft).toBe("aktion");
   await tippe(lauf, lauf.seite.getByTestId("abenteuer-aktion"), "Aktionsknopf");
 }
 
@@ -71,8 +74,9 @@ test("Neuladen mitten im Gespräch", async () => {
       geladen = true;
       await seite.reload();
       await seite.locator(".abenteuer-welt canvas").waitFor({ timeout: WELT_FRIST_MS });
-      await seite.waitForTimeout(1000);
-      await sprichAn(lauf, daten);
+      await seite.waitForTimeout(3000);
+      // Seit 0.4.26 öffnet sich das offene Gespräch nach dem Neuladen von selbst (offenesgespraech.ts).
+      if (!(await liesLage(seite)).dialog) await sprichAn(lauf, daten);
       await seite.getByTestId("abenteuer-dialog").first().waitFor({ timeout: 5000 });
       console.log(`Nach dem Neuladen: ${(await liesLage(seite)).dialog?.text ?? ""}`);
       continue;

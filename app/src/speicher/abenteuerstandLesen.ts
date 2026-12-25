@@ -113,9 +113,16 @@ export function abenteuerstandAus(roh: unknown): Abenteuerstand | null {
           ),
         }
       : {}),
+    // Gezeigte Seiten „Akt N geschafft“ (regeln/aktseite.ts); fehlt in älteren Ständen.
+    ...(Array.isArray(roh.aktseiten) ? { aktseiten: roh.aktseiten.filter(istAktseite) } : {}),
     // Revanchen aus der Gegnergalerie (regeln/revanche.ts); fehlt in älteren Ständen.
     ...(Array.isArray(roh.revanchen) ? { revanchen: roh.revanchen.filter(istRevanche) } : {}),
   };
+}
+
+/** Ist der Rohwert eine gezeigte Aktseite (Akt, Zeitpunkt)? */
+function istAktseite(roh: unknown): roh is { akt: number; gezeigt: string } {
+  return istObjekt(roh) && typeof roh.akt === "number" && typeof roh.gezeigt === "string";
 }
 
 /** Ausgänge einer Partie (schnittstelle/partie.ts, Ausgang). */

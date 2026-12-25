@@ -25,7 +25,7 @@ import { variablenAusBesitz } from "../regeln/dialogvariablen";
 import { spruecheErlaubt, ZEITKLASSEN } from "../regeln/zeitkarten";
 import type { Kartensorte } from "../schnittstelle/karten";
 import { tSpiel } from "../texte/texte";
-import { Abspann } from "./Abspann";
+import { useSchlussseiten } from "./useSchlussseiten";
 import { Deckwahl } from "./Deckwahl";
 import { Fensterbank } from "./Fensterbank";
 import { Tagebuchseite } from "./Tagebuchseite";
@@ -81,7 +81,7 @@ export function Oberwelt() {
   const runden = useAufgabenrunde(k, partie);
   const { rundenergebnis, offeneRunde, gedaechtnis } = runden;
   const dialoge = useDialogende(k, partie, runden);
-  const { dialog, oeffneDialog, vorfuehrung, offenerLaden, abspann } = dialoge;
+  const { dialog, oeffneDialog, vorfuehrung, offenerLaden } = dialoge;
   // Rückmeldung nach dem Ergebnis: der Dialog, der die Folge gestartet hat (nachergebnis.ts).
   const rueck = nachErgebnis(k, oeffneDialog);
   const ortDesHelden = welt?.ort.kennung ?? null;
@@ -118,11 +118,13 @@ export function Oberwelt() {
     partie.deckwahl !== null ||
     vorfuehrung !== null ||
     gedaechtnis !== null ||
-    offenerLaden !== null ||
-    abspann; // auch der Abspann: eine Meldung lag sonst unter ihm (Akt 4, 20.11.2026)
+    offenerLaden !== null;
+  // Aktseite und Abspann; auch über ihnen keine Meldung (Akt 4, 20.11.2026).
+  const schluss = useSchlussseiten(k, !andereFenster, dialoge);
   // Neue Karte einblenden, sobald die Welt frei ist (useKartenvorstellung.tsx, 7.12.2026).
-  const vorstellung = useKartenvorstellung(k, welt !== null && !andereFenster && meldung === null);
-  const fensterOffen = andereFenster || vorstellung.offen;
+  const kartenfrei = welt !== null && !andereFenster && !schluss.offen && meldung === null;
+  const vorstellung = useKartenvorstellung(k, kartenfrei);
+  const fensterOffen = andereFenster || schluss.offen || vorstellung.offen;
   useEffect(() => {
     szeneAus(spiel)?.laufenErlaubt(!fensterOffen);
     // Neue Figuren kommen herein, sobald keine Ergebniskarte davor liegt (auftrittsschicht.ts).
@@ -273,9 +275,7 @@ export function Oberwelt() {
           beiSchliessen={dialoge.schliesseLaden}
         />
       )}
-      {abspann && welt && (
-        <Abspann stand={stand} daten={welt.daten} beiSchliessen={dialoge.schliesseAbspann} />
-      )}
+      {schluss.fenster}
       {dialoge.tagebuchseite && (
         <Tagebuchseite
           name={dialoge.tagebuchseite}

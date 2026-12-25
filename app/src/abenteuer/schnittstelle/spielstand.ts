@@ -313,11 +313,7 @@ export interface Abenteuerstand {
    * erster Morgen, 6 Uhr.
    */
   readonly spieluhr?: number;
-  /**
-   * Hauptfiguren, die den Helden schon angesprochen haben (Wunsch des Autors, 25.11.2026,
-   * regeln/ansprechen.ts): je Questschritt und Figur ein Schlüssel „quest#schritt:figur“, damit
-   * jede höchstens einmal je Schritt auf ihn zugeht. Fehlt in älteren Ständen.
-   */
+  /** Wer den Helden schon ansprach: „quest#schritt:figur“ (regeln/ansprechen.ts); fehlt: niemand. */
   readonly ansprachen?: readonly string[];
   /**
    * Kartensorten, die Ambrose schon ausführlich erklärt hat (Kartenlehre, Wunsch des Autors,
@@ -331,6 +327,8 @@ export interface Abenteuerstand {
    * Besitz als vorgestellt, und erst die nächste neue erscheint.
    */
   readonly vorgestellteKarten?: readonly string[];
+  /** Gezeigte Seiten „Akt N geschafft“ (regeln/aktseite.ts); fehlt: alle fertigen Akte. */
+  readonly aktseiten?: readonly { readonly akt: number; readonly gezeigt: string }[];
   /** Gespielte Revanchen aus der Gegnergalerie (regeln/revanche.ts). Fehlt in älteren Ständen. */
   readonly revanchen?: readonly Revanche[];
 }

@@ -588,7 +588,7 @@ Was für ein unerträglicher, gewissenhafter Mensch. #sprecher:ambrose #stimmung
     Und er hat mir geschrieben. #sprecher:ambrose #stimmung:riss
 }
 // Spieltest Akt 2 (8.12.2026, Bündel G): Juno folgt als Begleiterin und steht schon da.
-Juno hat ein paar Schritte weiter gewartet, das Tagebuch unter der Jacke. #sprecher:erzaehler
+Juno hat ein paar Schritte weiter gewartet, das Tagebuch unter der Jacke. #sprecher:erzaehler #gehe:juno>held
 Was hat {rv_er} gewollt? #sprecher:juno #stimmung:nachdenklich
 * [Ihr die Karte zeigen]
 - Sie liest. Sie dreht die Karte um und liest die Rückseite laut vor. #sprecher:erzaehler

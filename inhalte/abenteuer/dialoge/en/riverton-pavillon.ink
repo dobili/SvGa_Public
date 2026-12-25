@@ -159,7 +159,7 @@ Sunday's the last game. Are you ready? #sprecher:slick #stimmung:nachdenklich
     On Sunday it really pours. It drums so loudly on the tin roof that you have to shout. #sprecher:erzaehler #musik:riverton.clubkampf #gehe:popsPavillon>14,20>nebenbei;harlanPavillon>11,20>nebenbei;albescuPavillon>15,20>nebenbei #uhr:14+1 #szenenbild:brueckeSonntagRegen
 }
 Everyone came anyway. Pops, Mr. Harlan and Mrs. Albescu stand at the railing, coats wet, watching. #sprecher:erzaehler #schwenk:13,20 #szenenbild:aus
-Slick waits in the middle of the pavilion, by the big floor board. The courier bag still hangs from his shoulder, but he doesn't touch it. #sprecher:erzaehler #schwenk:slick
+Slick waits between the stone tables and the big floor board. The courier bag still hangs from his shoulder, but he doesn't touch it. #sprecher:erzaehler #schwenk:slick
 He hardly talks. #sprecher:erzaehler
 Blitz? Three minutes. #sprecher:slick #stimmung:laechelt
 The way it should be. #sprecher:slick #stimmung:laechelt

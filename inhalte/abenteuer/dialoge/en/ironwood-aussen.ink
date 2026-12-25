@@ -556,7 +556,7 @@ What an unbearable, conscientious man. #sprecher:ambrose #stimmung:riss
     And he wrote to me. #sprecher:ambrose #stimmung:riss
 }
 // Spieltest Akt 2 (8.12.2026, Bündel G): Juno folgt als Begleiterin und steht schon da.
-Juno has been waiting a few steps away, the journal under her jacket. #sprecher:erzaehler
+Juno has been waiting a few steps away, the journal under her jacket. #sprecher:erzaehler #gehe:juno>held
 What did {rivale} want? #sprecher:juno #stimmung:nachdenklich
 * [Show her the card]
 - She reads. She turns the card over and reads the back out loud. #sprecher:erzaehler

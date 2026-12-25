@@ -176,14 +176,16 @@ After the last period the school bell rings. #sprecher:erzaehler #klang:schulglo
 // Befund des Autors (20.12.2026 abends): Die Brücke lief auf der Landstraße, Juno sprach außer Bild.
 // Seitdem zählt sie nur auf mapleFalls.aussen (zeitbruecken.json „karte“); Juno kommt zum Helden.
 === angeln_einladung ===
+// Vor das Haus (25.12.2026): Junos grünes Rad lehnt dort am Zaun; das Gespräch begann aber, wo {held}
+// gerade war, und „neben einem grünen Fahrrad“ stimmte nicht. Das Szenenbild deckt den Wechsel.
 Juno holds out her phone. A message from Sam. #sprecher:erzaehler #gehe:juno>held
 “You two coming to the river? My grandpa has two spare rods. I need someone who can keep quiet.” #sprecher:erzaehler
 I can keep quiet. If I want to. #sprecher:juno #stimmung:lacht
 * [“We're coming.”]
 - ~ angelnGesehen = true
 In the morning mist you sit with Sam on the dock, a thermos between you. For four hours nobody catches anything. Sam says that's exactly how it should be. #sprecher:erzaehler #szenenbild:brueckeAngelnSteg #uhr:morgen+1 #licht:morgen
-On Thursday Coach Delgado writes the lineup for Ironwood on the board. Next to board three is your name, with a question mark. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
-Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
+On Thursday Coach Delgado writes the lineup for Ironwood on the board. Next to board three is your name, with a question mark. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag #stelle:held>5,24
+Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2 #stelle:juno>6,24
 -> juno_fahrrad
 
 
@@ -199,7 +201,7 @@ Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprec
     ~ junoFahrradGesehen = true
     // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
     // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes.
-    Juno is standing next to a green bike she borrowed from the neighbor, one hand on the bell{fahrradErhalten:. Your red bike leans beside it}. #sprecher:erzaehler #klang:fahrradklingel
+    Juno is standing next to a green bike she borrowed from the neighbor, one hand on the bell{fahrradErhalten:. Your red bike is still behind the house}. #sprecher:erzaehler #klang:fahrradklingel
     I'm not even asking. I'm just coming along. #sprecher:juno #stimmung:froh
     {fahrradErhalten:First we ride our bikes to Cedar Creek, that's where the railroad starts.|The bus takes us to Cedar Creek, that's where the railroad starts.} Then the train to Riverton, bikes are allowed. From there it's along the canal all the way to Ironwood. #sprecher:juno #stimmung:froh
 }

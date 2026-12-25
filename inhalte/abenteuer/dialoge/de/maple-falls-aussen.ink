@@ -185,14 +185,16 @@ Nach der letzten Stunde läutet die Schulglocke. #sprecher:erzaehler #klang:schu
 // Seitdem zählt sie nur auf mapleFalls.aussen (zeitbruecken.json „karte“), wo Juno in dieser Zeit
 // steht; sie kommt zum Helden (#gehe:juno>held). Prüfung: zeitereignis.py und zeitereignis-lauf.cjs.
 === angeln_einladung ===
+// Vor das Haus (25.12.2026): Junos grünes Rad lehnt dort am Zaun; das Gespräch begann aber, wo {held}
+// gerade war, und „neben einem grünen Fahrrad“ stimmte nicht. Das Szenenbild deckt den Wechsel.
 Juno hält dir ihr Telefon hin. Eine Nachricht von Sam. #sprecher:erzaehler #gehe:juno>held
 „Kommt ihr mit an den Fluss? Mein Opa hat zwei Angeln übrig. Ich brauch jemanden, der still sein kann.“ #sprecher:erzaehler
 Still sein kann ich. Wenn ich will. #sprecher:juno #stimmung:lacht
 * [„Wir kommen.“]
 - ~ angelnGesehen = true
 Im Morgennebel sitzt ihr mit Sam am Steg, eine Thermoskanne zwischen euch. Vier Stunden fängt keiner etwas. Sam sagt, genau so ist es richtig. #sprecher:erzaehler #szenenbild:brueckeAngelnSteg #uhr:morgen+1 #licht:morgen
-Am Donnerstag schreibt Coach Delgado die Aufstellung für Ironwood an die Tafel. Hinter Brett drei steht dein Name, mit Fragezeichen. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag
-Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf dem Rücken. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2
+Am Donnerstag schreibt Coach Delgado die Aufstellung für Ironwood an die Tafel. Hinter Brett drei steht dein Name, mit Fragezeichen. #sprecher:erzaehler #szenenbild:brueckeClubraumTafel #uhr:15+2 #licht:tag #stelle:held>5,24
+Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf dem Rücken. #sprecher:erzaehler #szenenbild:aus #klang:fahrradklingel #uhr:9+2 #stelle:juno>6,24
 -> juno_fahrrad
 
 
@@ -209,7 +211,7 @@ Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf d
     // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
     // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes;
     // „auf dem Gepäckträger“ klang nach Mitfahren und passte nicht zum Bild.
-    Juno steht neben einem grünen Fahrrad, das sie sich beim Nachbarn geliehen hat, eine Hand an der Klingel{fahrradErhalten:. Dein rotes Rad lehnt daneben}. #sprecher:erzaehler #klang:fahrradklingel
+    Juno steht neben einem grünen Fahrrad, das sie sich beim Nachbarn geliehen hat, eine Hand an der Klingel{fahrradErhalten:. Dein rotes Rad steht noch hinter dem Haus}. #sprecher:erzaehler #klang:fahrradklingel
     Ich frag gar nicht. Ich komm einfach mit. #sprecher:juno #stimmung:froh
     {fahrradErhalten:Erst mit den Rädern nach Cedar Creek, da fängt die Bahn an.|Der Bus nimmt uns mit nach Cedar Creek, da fängt die Bahn an.} Bis Riverton mit dem Zug, Räder dürfen mit. Ab da immer am Kanal entlang, bis Ironwood. #sprecher:juno #stimmung:froh
 }

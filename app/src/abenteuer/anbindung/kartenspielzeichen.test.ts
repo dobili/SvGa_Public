@@ -75,8 +75,8 @@ describe("Zeichen der Karten im Spiel", () => {
     expect(bild.markierungen.length).toBeGreaterThan(0);
     expect(radarquelle && unerklaert(bild.markierungen, radarquelle)).toEqual([]);
     const drohquelle = spielquelle(droht.wirkung, FARBEN);
-    const echt = drohungsanzeige("6k1/8/8/8/8/8/4q3/6K1 b - - 0 1", "e2e1");
-    const ruhig = drohungsanzeige("4k3/8/8/8/8/8/8/4K3 b - - 0 1", "e8f7");
+    const echt = drohungsanzeige("6k1/8/8/8/8/8/4q3/6K1 b - - 0 1", "e2e1", true);
+    const ruhig = drohungsanzeige("4k3/8/8/8/8/8/8/4K3 b - - 0 1", "e8f7", false);
     expect(
       drohquelle && unerklaert([...echt.markierungen, ...ruhig.markierungen], drohquelle),
     ).toEqual([]);

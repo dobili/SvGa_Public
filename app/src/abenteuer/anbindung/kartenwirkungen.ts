@@ -13,13 +13,16 @@ import type { Color } from "chessops/types";
 import { AUSGEGLICHEN_BIS, einschaetzungDerEngine } from "../../analyse/einschaetzung";
 import { wende } from "../../analyse/register";
 import type { Markierung } from "../../analyse/werkzeug";
-import { engine } from "../../engine/engineDienst";
+import { AuftragAbgebrochen, engine } from "../../engine/engineDienst";
 import { wertFuer } from "../../engine/fallenurteil";
+import { rechneKandidatenruhe, type Kandidatenruhe } from "../../engine/kandidatenruhe";
+import type { Bewerter } from "../../engine/ruhe";
+import { sanInSprache } from "../../schach/notation";
 import { stellungAusFen, type Stellung } from "../../schach/stellung";
 import { pausiere } from "../../spiel/ablauf";
 import type { Partie } from "../../spiel/partie";
 import { uciZuSan } from "../../spiel/zuege";
-import { tSpiel } from "../texte/texte";
+import { spielsprache, tSpiel } from "../texte/texte";
 
 /** Rechenzeit für Drohung, Waage und Remis (wie der Fingerzeig, R23). */
 const RECHENZEIT_MS = 1500;
@@ -97,44 +100,74 @@ export function mitGegnerAmZug(fen: string): string | null {
 /**
  * „Was droht?“: der beste Zug des Gegners, wenn er jetzt am Zug wäre, immer als Pfeil und eingeordnet
  * (Befund des Autors 9.12.2026, Partie gegen Marco: Die Karte sagte nur „keine Drohung“, sollte aber
- * den Zug zeigen, den der Gegner spielen würde).
+ * den Zug zeigen, den der Gegner spielen würde). Ob er etwas gewinnt, rechnet die Engine bis zur
+ * Ruhe (kandidatenruhe.ts); scheitert das, bleibt der Zug ein Plan statt einer falschen Drohung.
  * Regel: Kapitel 4 und 12, Frage „Was will der Gegner?“.
  */
-export async function drohung(fen: string): Promise<Kartenanzeige> {
+export async function drohung(fen: string, bewerter: Bewerter = engine): Promise<Kartenanzeige> {
   const nullzug = mitGegnerAmZug(fen);
   if (!nullzug) return { markierungen: [], text: tSpiel("karte.drohung.schach") };
-  const bewertung = await engine.bewerte(nullzug, RECHENZEIT_MS, 1);
-  return drohungsanzeige(nullzug, bewertung.besterZug ?? null);
+  const uci = (await bewerter.bewerte(nullzug, RECHENZEIT_MS, 1)).besterZug ?? null;
+  const ruhe = uci ? await bisZurRuheGerechnet(bewerter, nullzug, uci) : null;
+  const gegner = nullzug.split(" ")[1] === "w" ? "white" : "black";
+  return drohungsanzeige(nullzug, uci, ruhe !== null && istEchteDrohung(ruhe, gegner));
+}
+
+/** Der Zug des Gegners bis zur Ruhe; null bei einem Fehler der Engine (abgebrochen wird weiter). */
+async function bisZurRuheGerechnet(
+  bewerter: Bewerter,
+  nullzug: string,
+  uci: string,
+): Promise<Kandidatenruhe | null> {
+  try {
+    return await rechneKandidatenruhe(bewerter, nullzug, uci, RECHENZEIT_MS);
+  } catch (fehler) {
+    if (fehler instanceof AuftragAbgebrochen) throw fehler;
+    console.warn("Was droht?: Zug nicht bis zur Ruhe gerechnet", fehler);
+    return null;
+  }
+}
+
+/**
+ * Droht der Zug etwas? Regel: Kapitel 1, „Ein Zug droht etwas, wenn er im nächsten Zug Material
+ * gewinnen oder mattsetzen würde.“ Ein bloßer Tausch oder ein Schach ohne Gewinn ist keine Drohung
+ * (Kartenprobe 25.12.2026; bis dahin zählte jeder Schlag und jedes Schach).
+ * Eingaben: der Zug bis zur Ruhe gerechnet, Farbe des Gegners, der ihn spielt.
+ * Beispiel: Lxc3+ gewinnt den Springer → true; dxe4 dxe4 → false; h8=D → true.
+ * Sonderfall: Gewinnt der Zug Material und wird der Gegner danach matt, ist es keine Drohung.
+ */
+export function istEchteDrohung(
+  ruhe: Pick<Kandidatenruhe, "bilanz" | "matt" | "wert">,
+  gegner: Color,
+): boolean {
+  if (ruhe.matt === "setzt") return true;
+  if (ruhe.matt === "wird") return false;
+  // Der Wert gilt aus Sicht von Weiß: Matt mit Vorzeichen für die Seite, die mattsetzt.
+  if (ruhe.wert.art === "matt") return ruhe.wert.zuege > 0 === (gegner === "white");
+  return ruhe.bilanz > 0;
 }
 
 /**
  * Anzeige zum besten Zug des Gegners in der Stellung mit ihm am Zug (`nullzug`, mitGegnerAmZug):
- * Schlag, Schach oder Matt ist eine echte Drohung (roter Pfeil, „Der Gegner will … spielen“); ein
- * ruhiger Zug ist sein Plan, aber keine unmittelbare Gefahr (blauer Pfeil, ruhiger Satz).
- * Beispiel: Weiß am Zug, Schwarz könnte Lxb2 schlagen → rot „Der Gegner will Lxb2 spielen.“;
- * Schwarz würde nur f6 ziehen → blau mit „f6“ und „keine echte Drohung“.
+ * eine echte Drohung (istEchteDrohung) als roter Pfeil mit „Der Gegner will … spielen“, sonst sein
+ * Plan als blauer Pfeil mit ruhigem Satz. Der Zug steht in der Notation der Sprache des Spiels.
+ * Beispiel: Schwarz gewinnt mit Lxb2 einen Bauern → rot „Der Gegner will Lxb2 spielen.“; Schwarz
+ * würde nur f6 ziehen → blau mit „f6“.
  * Sonderfall: ohne Zug der Engine (kein Zug, Fehler) der Satz „keine Drohung“ ohne Pfeil.
  */
-export function drohungsanzeige(nullzug: string, uci: string | null): Kartenanzeige {
+export function drohungsanzeige(nullzug: string, uci: string | null, echt: boolean): Kartenanzeige {
   const san = uci ? uciZuSan(nullzug, uci) : null;
   if (!uci || !san) return { markierungen: [], text: tSpiel("karte.drohung.keine") };
-  const echt = istDrohung(san);
   const pfeil: Markierung = {
     typ: "pfeil",
     farbe: echt ? "rot" : "blau",
     von: uci.slice(0, 2),
     nach: uci.slice(2, 4),
   };
-  const text = tSpiel(echt ? "karte.drohung.zug" : "karte.drohung.ruhig", { zug: san });
+  const text = tSpiel(echt ? "karte.drohung.zug" : "karte.drohung.ruhig", {
+    zug: sanInSprache(san, spielsprache()),
+  });
   return { markierungen: [pfeil], text };
-}
-
-/**
- * Droht der Zug etwas? Ein Schlag, ein Schach oder ein Matt ist eine Drohung; ein ruhiger Zug
- * nicht (dann zeigt die Karte ihn trotzdem, als Plan des Gegners).
- */
-function istDrohung(san: string): boolean {
-  return /[x+#]/.test(san);
 }
 
 /** „Waage“: wer besser steht, ohne Zahl (Kapitel 12, Stellungsbeurteilung). */

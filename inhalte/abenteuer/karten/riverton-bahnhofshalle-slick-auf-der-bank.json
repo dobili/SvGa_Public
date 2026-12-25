@@ -1608,6 +1608,11 @@
        "value": "unten"
       },
       {
+       "name": "wann",
+       "type": "string",
+       "value": "nacht"
+      },
+      {
        "name": "tun",
        "type": "string",
        "value": "Slick sitzt auf der Bank und spielt Blitz gegen sich selbst"

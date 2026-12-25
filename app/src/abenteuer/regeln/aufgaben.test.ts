@@ -1,4 +1,5 @@
 // Aufgabenrunden: Umfang aus dem Zeitbudget, Schwierigkeit, Bestehen (Regelwerk R30, R31).
+import { GRUNDSPRACHE, ladeSprache, setzeSprache } from "../../i18n/sprache";
 import { describe, expect, it } from "vitest";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import {
@@ -145,13 +146,17 @@ describe("Aufgabenrunden", () => {
     expect(naechsteRunde({ versuch: 6, schwierigkeit: 1 })).toBe("notausgang");
   });
 
-  it("nennt die nötigen Punkte in halben Schritten, passend zur Wertung", () => {
+  it("nennt die nötigen Punkte in halben Schritten, passend zur Wertung", async () => {
+    await ladeSprache("en");
     expect(noetigePunkte(3)).toBe(2.5);
     expect(noetigePunkte(4)).toBe(3);
     expect(noetigePunkte(7)).toBe(5);
     expect(noetigePunkte(10)).toBe(7);
     expect(punktetext(2.5)).toBe("2,5");
     expect(punktetext(3)).toBe("3");
+    setzeSprache("en");
+    expect(punktetext(2.5)).toBe("2.5");
+    setzeSprache(GRUNDSPRACHE);
     // Wer genau die nötigen Punkte hat, besteht.
     for (const moeglich of [1, 2, 3, 4, 5, 6, 7, 10, 13]) {
       const noetig = noetigePunkte(moeglich);

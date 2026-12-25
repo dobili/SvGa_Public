@@ -68,13 +68,22 @@ function pruefeMain(version) {
 
 /** Spielpaket in dist/: vorhanden, zur Version passend, mit echter Grafik (Großbilder)? */
 function pruefePaket(version) {
-  const pfad = join(DIST, "abenteuer", "paket.json");
-  if (!existsSync(pfad)) return [["Spielpaket gebaut", false, "dist/abenteuer/paket.json fehlt"]];
+  const pfad = join(DIST, "abenteuer", "paketverzeichnis.json");
+  if (!existsSync(pfad)) {
+    return [["Spielpaket gebaut", false, "dist/abenteuer/paketverzeichnis.json fehlt"]];
+  }
+  const altes = existsSync(join(DIST, "abenteuer", "paket.json"));
   const paket = JSON.parse(readFileSync(pfad, "utf8"));
   const bilder = join(DIST, "abenteuer", "bilder");
   const grossbilder = existsSync(bilder) ? readdirSync(bilder).length : 0;
   return [
     ["Spielpaket gebaut", true, `${paket.version}, ${paket.dateien.length} Dateien`],
+    // Mit der alten Datei lüden Apps bis 0.4.26 das neue Paket vor ihrem Update (schnittstelle/paket.ts).
+    [
+      "kein paket.json alten Namens",
+      !altes,
+      altes ? "dist/abenteuer/paket.json löschen, sonst laden alte Apps das neue Paket" : "ja",
+    ],
     ["Paket zur App-Version", paket.appVersion === version, `Paket ${paket.appVersion}`],
     [
       "echte Grafik (nicht Platzhalter)",

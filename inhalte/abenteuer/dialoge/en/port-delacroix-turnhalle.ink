@@ -701,7 +701,7 @@ Listen to her, she talks fast. #sprecher:remy #stimmung:neutral
     I unlock the gym at nine. Come then. Before that I'm just a person with coffee. #sprecher:odile #stimmung:laechelt
 - else:
     Miss Odile is standing outside the gym by the pastry stand, eating a beignet out of a paper bag. #sprecher:erzaehler
-    Ten minutes for lunch. Afterwards in the gym, then we'll talk. #sprecher:odile #stimmung:laechelt
+    Ten minutes for lunch. Then back in the gym, and we'll talk. #sprecher:odile #stimmung:laechelt
 }
 -> END
 

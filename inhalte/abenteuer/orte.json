@@ -195,6 +195,7 @@
           "sprite": "figuren/coach-delgado.png",
           "dialog": "maple-falls-clubraum.coach",
           "gegner": "mapleFalls.coachDelgado",
+          "nachtszene": "schulVormittagGesehen und nicht victorGesehen und nicht kenntHale und stunde >= 7 und stunde < 23",
           "wenn": "nicht nachtImLesesaal oder nadelCedarCreek > 0 oder endeAkt1Gesehen"
         },
         {
@@ -204,6 +205,7 @@
           "sprite": "figuren/sam.png",
           "dialog": "maple-falls-clubraum.sam",
           "gegner": "mapleFalls.sam",
+          "nachtszene": "clubBeigetreten und nicht victorGesehen und nicht kenntHale und stunde >= 7 und stunde < 23",
           "wenn": "nicht nachtImLesesaal oder nadelCedarCreek > 0 oder endeAkt1Gesehen"
         },
         {
@@ -312,6 +314,7 @@
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
           "dialog": "maple-falls-clubraum.juno",
+          "nachtszene": "clubBeigetreten und nicht victorGesehen und nicht kenntHale und stunde >= 7 und stunde < 23",
           "wenn": "(clubBeigetreten oder junoGetroffen) und (nicht aufbruchGesehen oder endeAkt1Gesehen)"
         },
         {

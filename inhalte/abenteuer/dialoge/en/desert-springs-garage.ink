@@ -162,7 +162,7 @@ Dot says you should go see Mr. Okoro first. #sprecher:mira #stimmung:neutral
     -> wahl
 }
 ~ miraClubkampfEingeleitet = true
-Through the open door you hear half of Desert Springs talking out on the street. Buck, Dot and Mr. Okoro want to know afterwards how it went. #sprecher:erzaehler
+Through the open door you hear half of Desert Springs talking out on the street. Buck, Dot and Mr. Okoro want to know afterward how it went. #sprecher:erzaehler
 The pin lies on the table. A little copper cactus with a single blossom. #sprecher:erzaehler #bild:nadel_kaktus
 Cards? #sprecher:tomas #stimmung:ueberrascht #bild:aus #gehe:tomas>held
 Only if you want. Then I'll comment. #sprecher:ambrose #stimmung:nachdenklich
@@ -325,7 +325,7 @@ There. The rook goes there. #sprecher:ambrose #stimmung:nachdenklich
 Now you, for Black. Look for what he looked for. #sprecher:ambrose #stimmung:nachdenklich
 You know it exists: the quiet move. The bishop, one square back – it covers everything. #sprecher:erzaehler #bild:stellung1858
 Remarkably unnecessary. #sprecher:ambrose #stimmung:still
-He shows you what he played afterwards. A check that achieves nothing. #sprecher:erzaehler #klang:figuren_kippen
+He shows you what he played afterward. A check that achieves nothing. #sprecher:erzaehler #klang:figuren_kippen
 A retreat. A second check. #sprecher:erzaehler
 I knew I had miscalculated. That everyone had seen it. #sprecher:ambrose #stimmung:bitter #bild:aus #erinnerung:aus
 All I wanted was for it to be over. #sprecher:ambrose #stimmung:bitter #pause:2
@@ -360,14 +360,14 @@ Then the queen comes over, and the pawn runs, and he can't cover everything anym
 That wins. Not right away, but that wins. #sprecher:mira #stimmung:laechelt
 Who played this? #sprecher:mira #stimmung:ueberrascht
 * [“Someone I know.”]
-- But he hesitated afterwards. This here is nonsense. #sprecher:mira #stimmung:nachdenklich
+- But he hesitated afterward. This here is nonsense. #sprecher:mira #stimmung:nachdenklich
 That's fear. #sprecher:mira #stimmung:nachdenklich
 He sacrificed correctly and then got scared. Tell him that. #sprecher:mira #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): Ambrose steht mitten im Raum, kein Kanister in der Nähe; Sitzen per #stelle gibt es nicht.
 Ambrose stands very still, in the middle of the garage. #sprecher:erzaehler #musik:aus #geist:ambrose
 It was right. It was right the whole time. #sprecher:ambrose #stimmung:still
 I would have won the match. If after his bishop move I had taken one breath and counted. #sprecher:ambrose #stimmung:bitter
-I believed my mistake was the courage. My mistake came afterwards. #sprecher:ambrose #stimmung:nachdenklich
+I believed my mistake was the courage. My mistake came afterward. #sprecher:ambrose #stimmung:nachdenklich
 When I stopped believing in it. #sprecher:ambrose #stimmung:nachdenklich
 He starts to laugh. The laugh from the dock, only louder. #sprecher:erzaehler #stimmung:lachtOhneSpott
 He laughs until he's holding the sides he doesn't have. #sprecher:erzaehler #stimmung:lachtOhneSpott #pause:6

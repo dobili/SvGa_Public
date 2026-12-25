@@ -2,7 +2,7 @@
  * Zusatzpaket des Abenteuers laden, vorhalten, lesen und löschen (docs/spiel/04_Architektur.md,
  * Abschnitt 7; Vertrag in schnittstelle/paket.ts).
  *
- * Rolle im Gesamtbild: Vorbild ist app/maiapaket.ts. Unterschiede: Das Verzeichnis paket.json
+ * Rolle im Gesamtbild: Vorbild ist app/maiapaket.ts. Unterschiede: Das Verzeichnis paketverzeichnis.json
  * trägt eine Version und je Datei eine Prüfsumme; der Cache heißt „abenteuer-<version>“, ältere
  * Caches werden nach erfolgreichem Laden gelöscht. Der Code des Spiels (assets/abenteuer-*.js)
  * geht den Weg der Sprachpakete über den Service Worker (sw/dateiliste.ts); aktton.ts
@@ -24,6 +24,7 @@
  */
 import { netzAus, speicherVoll } from "../../app/datenfluss";
 import {
+  ALTES_VERZEICHNIS,
   VERZEICHNIS_DATEI,
   type Ladefortschritt,
   type Paketverzeichnis,
@@ -40,7 +41,12 @@ import {
   protokollVon,
 } from "./ladehilfen";
 import { adresse, cachename, CACHE_PRAEFIX, mitCache } from "./paketadresse";
-import { fehltMitGroesse, SERVER_ZEITLIMIT_MS, verzeichnisVomServer } from "./paketserver";
+import {
+  fehltMitGroesse,
+  SERVER_ZEITLIMIT_MS,
+  verzeichnisVomServer,
+  fuerNeuereApp,
+} from "./paketserver";
 import { passtZurFassung, tonfassung, tonpfad } from "./tonfassung";
 
 type Paketdatei = Paketverzeichnis["dateien"][number];
@@ -58,7 +64,10 @@ async function sucheGeladenesPaket(): Promise<GeladenesPaket | null> {
   for (const name of await caches.keys()) {
     if (!name.startsWith(CACHE_PRAEFIX)) continue;
     const speicher = await caches.open(name);
-    const antwort = await speicher.match(adresse(VERZEICHNIS_DATEI));
+    // Pakete bis 0.4.26 tragen den alten Namen (schnittstelle/paket.ts).
+    const antwort =
+      (await speicher.match(adresse(VERZEICHNIS_DATEI))) ??
+      (await speicher.match(adresse(ALTES_VERZEICHNIS)));
     if (!antwort) continue;
     const verzeichnis = (await antwort.json()) as Paketverzeichnis;
     const dateien = new Map(verzeichnis.dateien.map((d) => [d.pfad, d] as const));
@@ -111,7 +120,8 @@ async function geraetepfad(name: string, pfade: ReadonlySet<string> | undefined)
 
 /**
  * Zustand des Pakets für die Startkarte: vorhanden, veraltet (neue Version auf dem Server) oder
- * fehlt mit Größe. Ohne Netz gilt ein vorhandenes Paket als aktuell.
+ * fehlt mit Größe. Ohne Netz gilt ein vorhandenes Paket als aktuell, ebenso, solange auf dem Server
+ * nur eines für eine neuere App liegt (die App muss zuerst aktualisiert werden).
  */
 export async function paketzustand(): Promise<Paketzustand> {
   const geladen = await geladenesVerzeichnis();
@@ -119,14 +129,15 @@ export async function paketzustand(): Promise<Paketzustand> {
   const { version, bytes } = geladen.verzeichnis;
   try {
     const neu = await mitZeitlimit(verzeichnisVomServer(), SERVER_ZEITLIMIT_MS);
-    if (neu.version !== version) return { art: "veraltet", version, neu: neu.version };
+    if (neu.version !== version && !fuerNeuereApp(neu))
+      return { art: "veraltet", version, neu: neu.version };
   } catch {
     // Ohne Netz oder bei hängendem Netz bleibt das vorhandene Paket gültig (Sinn des Caches).
   }
   return { art: "vorhanden", version, bytes };
 }
 
-/** Gleichzeitige Abrufe nach dem Protokoll von paket.json (ladehilfen.ts, gleichzeitigFuer). */
+/** Gleichzeitige Abrufe nach dem Protokoll von paketverzeichnis.json (ladehilfen.ts, gleichzeitigFuer). */
 function gleichzeitig(): number {
   return gleichzeitigFuer(protokollVon(adresse(VERZEICHNIS_DATEI)));
 }
@@ -140,6 +151,9 @@ function gleichzeitig(): number {
 export async function ladePaket(fortschritt: Ladefortschritt): Promise<void> {
   if (!mitCache()) throw new Spielfehler("fehler.paket.ohneSpeicher");
   const verzeichnis = await verzeichnisVomServer();
+  if (fuerNeuereApp(verzeichnis)) {
+    throw new Spielfehler("fehler.paket.appZuAlt", { version: verzeichnis.appVersion });
+  }
   const speicher = await caches.open(cachename(verzeichnis.version));
   let geladen = 0;
   // Ton und Großbilder gehören nicht dazu: Das Spiel startet ohne sie, paket/aktton.ts lädt sie

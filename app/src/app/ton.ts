@@ -9,8 +9,11 @@
  * (Einstellungen).
  * iPhone und iPad spielen Töne erst nach einer Berührung: Deshalb weckt der erste Tipp auf der
  * Seite den Tonerzeuger (halteTonWach, angemeldet in App.tsx und im Abenteuer).
- * Abhängigkeiten: keine (Browser-Schnittstelle AudioContext).
+ * Im Hintergrund (Handy gesperrt, andere App, anderer Tab, Seite geschlossen) schweigt alles, was
+ * über diesen Tonerzeuger läuft, auch die Musik des Abenteuers (app/tonruhe.ts, 25.12.2026).
+ * Abhängigkeiten: app/tonruhe.ts, Browser-Schnittstelle AudioContext.
  */
+import { beiTonruhe, imHintergrund } from "./tonruhe";
 
 export type Zugton = "zug" | "schlag";
 /**
@@ -92,7 +95,7 @@ export function weckeTonNeu(): void {
   mitTon((ctx) => {
     ctx
       .suspend()
-      .then(() => ctx.resume())
+      .then(() => (imHintergrund() ? undefined : ctx.resume()))
       .catch((fehler: unknown) => console.warn("Ton nicht neu geweckt:", fehler));
   });
 }
@@ -101,9 +104,48 @@ function holeErzeuger(): AudioContext | null {
   if (seiteGeht) return null;
   if (erzeuger && erzeuger.state !== "closed") return erzeuger;
   if (typeof window === "undefined" || typeof window.AudioContext !== "function") return null;
-  erzeuger = new window.AudioContext();
+  const ctx = new window.AudioContext();
+  erzeuger = ctx;
+  if (imHintergrund()) halteAn(ctx);
+  // Weckt ihn etwas anderes als die App (Knopf am Kopfhörer, Ende eines Anrufs), schweigt er wieder.
+  ctx.addEventListener?.("statechange", () => {
+    if (imHintergrund() && ctx.state === "running") halteAn(ctx);
+  });
   return erzeuger;
 }
+
+/** Lief der Ton, als die Seite in den Hintergrund ging? Nur dann weckt ihn die Rückkehr hier. */
+let liefVorher = false;
+
+/**
+ * Hält den Tonerzeuger an: sofort still, seine Uhr steht, die Musik wartet an ihrer Stelle.
+ * Sonderfall (N64): Kommt die Seite zurück, bevor das Anhalten fertig ist, meldet er noch „running“,
+ * und das Wecken der Rückkehr tut nichts. Deshalb danach noch einmal wecken; im Hintergrund tut
+ * entsperreTon nichts.
+ */
+function halteAn(ctx: AudioContext): void {
+  if (ctx.state === "closed") return;
+  const danach = () => {
+    if (liefVorher) entsperreTon();
+  };
+  ctx
+    .suspend()
+    .then(danach)
+    .catch((fehler: unknown) => console.warn("Ton nicht angehalten:", fehler));
+}
+
+// `liefVorher` bleibt stehen: Bei schnellem Hin und Her ist das Wecken noch unterwegs („suspended“),
+// wenn die Seite wieder geht, und der Ton soll danach trotzdem zurückkommen.
+beiTonruhe({
+  geht: () => {
+    if (!erzeuger) return;
+    liefVorher ||= erzeuger.state === "running";
+    halteAn(erzeuger);
+  },
+  kommt: () => {
+    if (liefVorher) entsperreTon();
+  },
+});
 
 /**
  * Führt Arbeit am Tonerzeuger aus. Ist er gestoppt, wird er verworfen (der Ton fällt diesmal aus,
@@ -154,9 +196,10 @@ export function vorhandenerTonErzeuger(): AudioContext | null {
 /**
  * Weckt den Tonerzeuger; aufzurufen bei einer Berührung des Lesers (Vorgabe von Safari). Schon
  * laufender Ton bleibt unberührt, deshalb darf jede Berührung rufen.
- * Sonderfall: Ohne Web Audio (alte Browser, Tests) geschieht nichts.
+ * Sonderfälle: Ohne Web Audio (alte Browser, Tests) und im Hintergrund geschieht nichts.
  */
 export function entsperreTon(): void {
+  if (imHintergrund()) return;
   mitTon((ctx) => {
     // Safari kennt außer „suspended“ auch „interrupted“ (Anruf, App gewechselt, Bildschirm aus):
     // Auch dann weckt erst die nächste Berührung den Ton wieder.
@@ -192,25 +235,6 @@ export function halteTonWach(): () => void {
   return () => {
     for (const art of ENTSPERR_EREIGNISSE) document.removeEventListener(art, wecke, optionen);
   };
-}
-
-/** Tonsitzung des Browsers (Safari ab 16.4; in den TypeScript-Typen noch nicht enthalten). */
-interface Tonsitzung {
-  type: "auto" | "playback";
-}
-
-/**
- * Meldet dem iPhone, ob hier Musik läuft wie in einer Musik-App („playback“) oder nur Beiwerk
- * („auto“).
- * Warum: Ohne Angabe gilt Web Audio in Safari als Beiwerk. Mit Bluetooth-Kopfhörern blieb das
- * Abenteuer dann ganz stumm, bis eine andere App Musik spielte (Befund des Autors, iPhone 17 Pro,
- * 23.12.2026). Als Musik hält es dafür andere Musik an und klingt auch bei „lautlos“.
- * Sonderfall: Browser ohne Tonsitzung (Chrome, Firefox) bleiben, wie sie sind.
- */
-export function setzeTonsitzung(art: Tonsitzung["type"]): void {
-  if (typeof navigator === "undefined") return;
-  const sitzung = (navigator as Navigator & { audioSession?: Tonsitzung }).audioSession;
-  if (sitzung) sitzung.type = art;
 }
 
 /** Ein Rauschpuffer der gegebenen Länge (weißes Rauschen, ein Kanal). */

@@ -124,3 +124,21 @@
   background: var(--spiel-creme);
   color: var(--spiel-navy);
 }
+
+/* Zugliste beim Zugerraten (Hastings bei Ward, Erinnerungen): Die Leiste der App ist hell, die Hülle
+   schreibt in Creme; Züge und Blätterknöpfe standen fast unsichtbar hell auf weiß (englischer
+   Durchlauf quer, 25.12.2026). Jetzt Navy auf Pergament, auch wenn das Gerät dunkel eingestellt ist. */
+.abenteuer-huelle .zugleiste {
+  --flaeche: var(--spiel-pergament);
+  --text: var(--spiel-navy);
+  --text-leise: var(--spiel-text-leise);
+  --linie: var(--spiel-linie);
+  --linie-stark: var(--spiel-linie-stark);
+  color: var(--spiel-navy);
+  color-scheme: light;
+}
+
+.abenteuer-huelle .zugleiste .zug[aria-current="step"] {
+  background: var(--spiel-navy);
+  color: var(--spiel-creme);
+}

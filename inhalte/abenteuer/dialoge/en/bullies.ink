@@ -196,7 +196,7 @@ Two cliques are quiet. It's getting calmer. #sprecher:erzaehler
     ~ gibKarte("kuehlerKopf")
     The card “Cool Head” is yours now. #sprecher:erzaehler
 - else:
-    The clique is worth a hundred coins. You already have “Cool Head”. #sprecher:erzaehler
+    The clique is worth a hundred coins. You already have “Cool Head.” #sprecher:erzaehler
 }
 {junoDabei():
     Juno has been watching the whole time and can't hold it in any longer. #sprecher:erzaehler
@@ -500,7 +500,7 @@ The board was crooked. For real. #sprecher:rae #stimmung:bitter
 - else: I'm Kip. I play bullet. One minute. You know what that is? #sprecher:kip #stimmung:stolz
 }
 Trey, in the same red-and-white track jacket, grins. Sloane is already filming. #sprecher:erzaehler
-You lot in there play one game an afternoon. I play sixty before you've set up the pieces. #sprecher:kip #stimmung:lacht
+You guys in there play one game an afternoon. I play sixty before you've set up the pieces. #sprecher:kip #stimmung:lacht
 -> kip_gegen ->
 -> clique ->
 -> kip_angebot
@@ -836,7 +836,7 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
 ~ bullyBrickAngesprochen = bullyBrickAngesprochen + 1
 {
 - nadelSiliconBay > 0 and bullyBrickAngesprochen <= 3: A pin. Can you eat it? #sprecher:brick #stimmung:spoettisch
-- else: {~Club chess is a waste of time. Three minutes is enough for anything.|Castling? I never castle. Pointless.|You lot talk for an hour after every game. We play ten.} #sprecher:brick #stimmung:spoettisch
+- else: {~Club chess is a waste of time. Three minutes is enough for anything.|Castling? I never castle. Pointless.|You guys talk for an hour after every game. We play ten.} #sprecher:brick #stimmung:spoettisch
 }
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> brick_angebot
@@ -969,7 +969,7 @@ You think of the long games at the club. None of them was boring. #sprecher:erza
 ~ bullySloaneAngesprochen = bullySloaneAngesprochen + 1
 {
 - vorrundeGeschafft  and bullySloaneAngesprochen <= 3: Oh, a pin. Wear it, then everyone can see from a distance who plays slow. #sprecher:sloane #stimmung:spoettisch
-- else: {~Fourth move, mate. Done it a hundred times.|You lot learn openings from books. I learn them so you fall for them.|Normal chess is so predictable.} #sprecher:sloane #stimmung:spoettisch
+- else: {~Checkmate on move four. Done it a hundred times.|You guys learn openings from books. I learn them so you fall for them.|Normal chess is so predictable.} #sprecher:sloane #stimmung:spoettisch
 }
 You think of the long games at the club. None of them was boring. #sprecher:erzaehler
 -> sloane_angebot

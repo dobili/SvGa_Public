@@ -8,20 +8,9 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import {
-  oeffneAbbildung,
-  oeffneEinstellungen,
-  oeffneTrainer,
-  starteImBrowser,
-  oeffneProfilseite,
-} from "./hilfen";
+import { bereich, HAUPTBILDSCHIRME } from "./bildschirme";
+import { starteImBrowser } from "./hilfen";
 import { spieleFenGegenStufe } from "./spielenhilfen";
-
-/** Ein Bildschirm: Name für die Ausnahmeliste und der Weg dorthin (nach dem Start im Buch). */
-interface Bildschirm {
-  name: string;
-  oeffnen: (page: Page) => Promise<void>;
-}
 
 const ENGINE_FRIST = 60_000;
 /** So viele Tab-Schritte prüft der Fokustest je Bildschirm. */
@@ -32,46 +21,6 @@ const TAB_SCHRITTE = 12;
  * ergänzen: Ein neuer Verstoß wird behoben, nicht eingetragen.
  */
 const AUSNAHMEN: readonly string[] = [];
-
-async function bereich(page: Page, name: string): Promise<void> {
-  await page
-    .getByRole("navigation", { name: "Hauptbereiche" })
-    .getByRole("button", { name, exact: true })
-    .click();
-}
-
-const BILDSCHIRME: readonly Bildschirm[] = [
-  { name: "Buch", oeffnen: async () => {} },
-  { name: "Abbildung", oeffnen: (p) => oeffneAbbildung(p, "1.26", "1.26") },
-  { name: "Training", oeffnen: (p) => bereich(p, "Training") },
-  { name: "Trainer", oeffnen: (p) => oeffneTrainer(p, "taktik") },
-  { name: "Spielen", oeffnen: (p) => bereich(p, "Spielen") },
-  { name: "Nachschlagen", oeffnen: (p) => bereich(p, "Nachschlagen") },
-  {
-    name: "Schachvarianten",
-    oeffnen: async (p) => {
-      await bereich(p, "Spielen");
-      await p.getByTestId("spielkachel-varianten").click();
-    },
-  },
-  {
-    name: "Abbildung suchen",
-    oeffnen: async (p) => {
-      await bereich(p, "Nachschlagen");
-      await p.getByRole("button", { name: /^Abbildung suchen/ }).click();
-      await p.getByRole("searchbox").fill("Fesselung");
-      await expect(p.getByText(/^\d+ Abbildungen$/)).toBeVisible();
-    },
-  },
-  { name: "Profil", oeffnen: (p) => bereich(p, "Profil") },
-  ...(["wertung", "erfolge", "rekorde", "weg", "aussehen", "partien"] as const).map((seite) => ({
-    name: `Profil ${seite}`,
-    oeffnen: async (p: Page) => {
-      await oeffneProfilseite(p, seite);
-    },
-  })),
-  { name: "Einstellungen", oeffnen: (p) => oeffneEinstellungen(p) },
-];
 
 /**
  * Kontrastfälle, die axe nicht entscheiden kann (Verlauf, überlagerte Fläche, ein Zeichen):
@@ -129,7 +78,7 @@ for (const schema of ["light", "dark"] as const) {
     const fokus: string[] = [];
     await page.goto("/");
     for (const [k, v] of await verstoesse(page, "Start", schema)) gefunden.set(k, v);
-    for (const b of BILDSCHIRME) {
+    for (const b of HAUPTBILDSCHIRME) {
       await starteImBrowser(page);
       await b.oeffnen(page);
       for (const [k, v] of await verstoesse(page, b.name, schema)) gefunden.set(k, v);

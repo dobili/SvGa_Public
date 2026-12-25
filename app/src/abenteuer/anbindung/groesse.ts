@@ -23,6 +23,7 @@ export function mbText(bytes: number): string {
  * mit `neuerStand` → „Es gibt eine neue Version des Spiels …“.
  */
 export function groessentext(zustand: Extract<Paketzustand, { art: "fehlt" }>): string {
+  if (zustand.appZuAlt) return t("abenteuer.appZuAlt");
   if (zustand.neuerStand) return t("abenteuer.neuerStand");
   return zustand.bytes
     ? t("abenteuer.groesse", { mb: mbText(zustand.bytes) })

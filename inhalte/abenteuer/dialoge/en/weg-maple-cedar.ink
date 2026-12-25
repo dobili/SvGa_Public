@@ -94,7 +94,7 @@ VAR versoehnungGesehen = false
 // Erster Blick: aus der VAR, nicht aus dem Besuchszähler; die App beginnt jeden Dialog als neue
 // Geschichte, „tafel == 1“ galt deshalb immer (python -m pipeline.abenteuer.inkbesuche, 17.11.2026).
 {not tafelGesehen: Behind the park the town simply stops. A sign: “Maple Falls, pop. 2,140.” #sprecher:erzaehler}
-Next to the town sign stands a little wooden box with a roof, a board with magnetic pieces inside: “Puzzle at the edge of town. Solve it and you may leave. Don't, and you may too.” #sprecher:erzaehler
+Next to the town sign stands a little wooden box with a roof, a board with magnetic pieces inside: “Puzzle at the edge of town. Solve it and you may leave. If you don't, you may leave anyway.” #sprecher:erzaehler
 {not tafelGesehen and junoDabei():
     Mr. Pratt does that. A new one every month – nobody knows why. #sprecher:juno #stimmung:froh
 }
@@ -210,7 +210,7 @@ Nia's pieces are on her board so fast you can barely watch. #sprecher:erzaehler
 -> END
 
 === nia_nach_sieg ===
-Okay, okay. You're faster than you look – again? #sprecher:nia #stimmung:ueberrascht
+Okay, okay. You're faster than you look. One more? #sprecher:nia #stimmung:ueberrascht
 {faehrsteinGesehen and ambroseDa(): She was fast. You were there. #sprecher:ambrose #stimmung:laechelt}
 + [“One more.”]
     -> nia_duell

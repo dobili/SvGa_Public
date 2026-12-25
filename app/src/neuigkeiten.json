@@ -1,33 +1,37 @@
 {
-  "entwurf": {
-    "app": {
-      "de": [
-        "Wer Schach noch gar nicht kann, lernt es jetzt im neuen Kurs „Erste Schritte“ direkt am Brett.",
-        "Jede Abbildung des Buches findest du jetzt über ein Wort aus ihrer Bildunterschrift.",
-        "Die Aufgabe des Tages lässt sich mit Freunden teilen, und auf Wunsch erinnert dich dein Kalender daran.",
-        "Profil, Training und Spielen haben wir aufgeräumt, damit du schneller findest, was du suchst."
-      ],
-      "en": [
-        "If you are completely new to chess, the new course “First steps” teaches you right on the board.",
-        "You can now find any figure in the book by a word from its caption.",
-        "You can share the daily puzzle with friends, and your calendar can remind you of it if you like.",
-        "We tidied up the profile, training and play sections so you find things faster."
-      ]
-    },
-    "spiel": {
-      "de": [
-        "Im Schach-Abenteuer reisen deine Begleiter jetzt sichtbar mit dir.",
-        "Winter, Nacht und Licht sehen an vielen Orten schöner aus, und Fahrzeuge fahren nachts mit Licht.",
-        "Wer öfter verliert, bekommt Zuspruch und einen etwas leichteren Gegner, und nach einer Pause erzählt Ambrose, was zuletzt geschah.",
-        "Einen Clubsieg kannst du als Bild teilen, und wir haben viele kleine Fehler behoben."
-      ],
-      "en": [
-        "In the chess adventure, your companions now visibly travel with you.",
-        "Winter, night and light look better in many places, and vehicles drive with their lights on at night.",
-        "If you lose several times, you get some encouragement and a slightly easier opponent, and after a break Ambrose tells you what happened last.",
-        "You can share a club win as a picture, and we fixed many small bugs."
-      ]
+  "entwurf": null,
+  "versionen": [
+    {
+      "version": "0.4.30",
+      "datum": "2026-12-25",
+      "app": {
+        "de": [
+          "Wer Schach noch gar nicht kann, lernt es jetzt im neuen Kurs „Erste Schritte“ direkt am Brett.",
+          "Jede Abbildung des Buches findest du jetzt über ein Wort aus ihrer Bildunterschrift.",
+          "Die Aufgabe des Tages lässt sich mit Freunden teilen, und auf Wunsch erinnert dich dein Kalender daran.",
+          "Profil, Training und Spielen haben wir aufgeräumt, damit du schneller findest, was du suchst."
+        ],
+        "en": [
+          "If you are completely new to chess, the new course “First steps” teaches you right on the board.",
+          "You can now find any figure in the book by a word from its caption.",
+          "You can share the daily puzzle with friends, and your calendar can remind you of it if you like.",
+          "We tidied up the profile, training and play sections so you find things faster."
+        ]
+      },
+      "spiel": {
+        "de": [
+          "Im Schach-Abenteuer reisen deine Begleiter jetzt sichtbar mit dir.",
+          "Winter, Nacht und Licht sehen an vielen Orten schöner aus, und Fahrzeuge fahren nachts mit Licht.",
+          "Wer öfter verliert, bekommt Zuspruch und einen etwas leichteren Gegner, und nach einer Pause erzählt Ambrose, was zuletzt geschah.",
+          "Einen Clubsieg kannst du als Bild teilen, und wir haben viele kleine Fehler behoben."
+        ],
+        "en": [
+          "In the chess adventure, your companions now visibly travel with you.",
+          "Winter, night and light look better in many places, and vehicles drive with their lights on at night.",
+          "If you lose several times, you get some encouragement and a slightly easier opponent, and after a break Ambrose tells you what happened last.",
+          "You can share a club win as a picture, and we fixed many small bugs."
+        ]
+      }
     }
-  },
-  "versionen": []
+  ]
 }

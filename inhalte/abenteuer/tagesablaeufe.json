@@ -2075,7 +2075,13 @@
         }
       ],
       "questorte": ["mapleFalls.clubraum"],
-      "fest_wenn": "nicht samGetroffen"
+      "fest_wenn": "nicht samGetroffen",
+      "fest_auf": [
+        {
+          "wenn": "schulVormittagGesehen und nicht victorGesehen und nicht kenntHale",
+          "karte": "mapleFalls.clubraum"
+        }
+      ]
     },
     "coral": {
       "ort": "pelikaninsel",
@@ -2712,7 +2718,7 @@
           "von": 12,
           "bis": 13,
           "karte": "ironwood.aussen",
-          "feld": [25, 30],
+          "feld": [25, 28],
           "tut": "steht"
         },
         {
@@ -9136,7 +9142,7 @@
           "von": 21,
           "bis": 23,
           "karte": "riverton.bahnhofshalle",
-          "feld": [2, 11],
+          "feld": [14, 8],
           "tut": "sitzt"
         },
         {
@@ -9540,7 +9546,7 @@
           "von": 11,
           "bis": 13,
           "karte": "ironwood.aussen",
-          "feld": [26, 30],
+          "feld": [26, 28],
           "tut": "steht"
         },
         {
@@ -9691,7 +9697,7 @@
           "von": 6,
           "bis": 8,
           "karte": "ironwood.aussen",
-          "feld": [60, 30],
+          "feld": [56, 28],
           "tut": "steht"
         },
         {

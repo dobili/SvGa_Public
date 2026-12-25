@@ -20,7 +20,7 @@ describe("gleichzeitigFuer", () => {
 
 describe("protokollVon", () => {
   it("ist leer für eine Adresse, die nie geladen wurde", () => {
-    expect(protokollVon("https://beispiel.invalid/abenteuer/paket.json")).toBe("");
+    expect(protokollVon("https://beispiel.invalid/abenteuer/paketverzeichnis.json")).toBe("");
   });
 });
 

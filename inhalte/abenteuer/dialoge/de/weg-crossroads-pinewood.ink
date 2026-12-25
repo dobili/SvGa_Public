@@ -65,7 +65,7 @@ VAR ablauf = "szene"
 // Züge sagen; Ambroses Thema ohne Begleitung.
 ~ gretaGetroffen = true
 ~ varianteBlindschachGelernt = true
-Vor einer Hütte aus Stämmen steht eine Frau mit Schürze. Drinnen ruhen sich Wanderer aus. Sie haben kein Brett, aber sie spielen. #sprecher:erzaehler #musik:aus
+Vor einer Hütte aus Stämmen steht eine Frau. Drinnen ruhen sich Wanderer aus. Sie haben kein Brett, aber sie spielen. #sprecher:erzaehler #musik:aus
 Springer f3. #sprecher:greta #stimmung:nachdenklich
 d5. #sprecher:erzaehler
 Ein Mann ruft es aus der Hütte. #sprecher:erzaehler

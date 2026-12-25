@@ -100,7 +100,7 @@ The footbridge railing lies unscrewed on the wall. A sign: “Autumn maintenance
 {not amplatz: -> ruben_unterwegs}
 {rubenGetroffen: -> kai_auswahl}
 ~ rubenGetroffen = true
-A man in a skipper's cap sits on a bollard, looking at his barge. #sprecher:erzaehler
+A man in a skipper's cap stands on the quay, looking over at his barge. #sprecher:erzaehler
 Ruben Castellano. Captain of the Ashford Belle. #sprecher:ruben #stimmung:laechelt
 A barge that doesn't sail is a house without people. #sprecher:ruben #stimmung:laechelt
 -> kai_auswahl

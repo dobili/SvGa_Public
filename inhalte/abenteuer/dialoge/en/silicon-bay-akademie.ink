@@ -50,6 +50,7 @@ VAR linGetroffen = false
 VAR theoGetroffen = false
 VAR varianteAtomschachGelernt = false
 VAR ausgangSiliconBayAtomschach = ""
+VAR endeSiliconBayAtomschach = ""
 VAR novaGetroffen = false
 VAR schweigenErklaert = false
 VAR serverraumOffen = false
@@ -400,7 +401,7 @@ I worked out every explosion in a spreadsheet. I still lose to Bell. #sprecher:t
 - "remis":
     A draw. Both kings still there, that almost never happens in Atomic Chess. #sprecher:theo #stimmung:laechelt
 - else:
-    One capture too early, and everything flies. That's in my spreadsheet now too. #sprecher:theo #stimmung:laechelt
+    {endeSiliconBayAtomschach == "variante":One capture too early, and everything flies. That's in my spreadsheet now too.|My game this time, without any bang. That's in my spreadsheet now too.} #sprecher:theo #stimmung:laechelt
 }
 -> theo_atomschach_angebot
 

@@ -42,6 +42,7 @@ VAR ausgangPinewoodCampTandem = ""
 VAR tandemlisteGeschenkt = false
 VAR raeuberHolzfigurGegeben = false
 VAR ausgangPinewoodCampRaeuberschach = ""
+VAR endePinewoodCampRaeuberschach = ""
 VAR hollisGetroffen = false
 VAR hollisKarteGegeben = false
 VAR ausgangPinewoodCampHollis = ""
@@ -155,7 +156,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
     Unentschieden im Räuberschach. Das gibt's selten. Das schreib ich mir auf. #sprecher:ezra #stimmung:laechelt
     -> ezra_angebot
 - else:
-    Du hast zu gut aufgepasst. Im Räuberschach ist das ein Fehler. #sprecher:ezra #stimmung:lacht
+    {endePinewoodCampRaeuberschach != "aufgabe":Du hast zu gut aufgepasst. Im Räuberschach ist das ein Fehler.|Aufgeben gilt nicht. Im Räuberschach verschenkt man Figuren, nicht die Partie.} #sprecher:ezra #stimmung:lacht
     -> ezra_angebot
 }
 -> END

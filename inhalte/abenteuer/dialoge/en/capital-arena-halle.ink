@@ -651,7 +651,7 @@ Your hands aren't shaking anymore. #sprecher:erzaehler #pause:2
 // und verlor die Siegerehrung (24.12.2026, wie abschiedGesehen beim Abschied).
 {
 - ausgangCapitalArenaFinale == "sieg":
-    {endeCapitalArenaFinale == "matt":Checkmate. {rivale} looks for a long time at the king that has no square left. The hall is silent.|{rivale} tips over the king with one finger. The hall is silent.} #sprecher:erzaehler
+    {endeCapitalArenaFinale == "matt":Checkmate. {rivale} looks for a long time at the king that has no square left. The hall is silent.|{endeCapitalArenaFinale == "zeit":{rivale}'s clock reads zero.|{rivale} tips over the king with one finger.} The hall is silent.} #sprecher:erzaehler
     It doesn't know yet what it has seen. #sprecher:erzaehler
     Then {rivale} starts to laugh, the bright laugh from the mountain station, and takes your hand in both hands. #sprecher:erzaehler
     Did you see it? All the way to the end? #sprecher:victor #stimmung:lacht
@@ -660,7 +660,7 @@ Your hands aren't shaking anymore. #sprecher:erzaehler #pause:2
     {rivale} takes your hand in both hands. #sprecher:erzaehler
     Did you see how we played? #sprecher:victor #stimmung:lacht
 - else:
-    {endeCapitalArenaFinale == "matt":Checkmate. Your king has no square left.|You tip over your king.} {rivale} looks at the board and starts to laugh. #sprecher:erzaehler
+    {endeCapitalArenaFinale == "matt":Checkmate. Your king has no square left.|{endeCapitalArenaFinale == "zeit":Your clock reads zero.|You tip over your king.}} {rivale} looks at the board and starts to laugh. #sprecher:erzaehler
     {rivale} takes your hand in both hands. #sprecher:erzaehler
     You made me play well, {held}. Thank you. #sprecher:victor #stimmung:lacht
 }

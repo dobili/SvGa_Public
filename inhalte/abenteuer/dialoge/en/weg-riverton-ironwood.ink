@@ -67,7 +67,9 @@ VAR epilogGesehen = false
 VAR bitteKlopfenBegonnen = false
 VAR bitteKlopfenFertig = false
 VAR ausgangWegRivertonIronwoodFensterpartie = ""
+VAR endeWegRivertonIronwoodFensterpartie = ""
 VAR ausgangWegRivertonIronwoodEli = ""
+VAR endeWegRivertonIronwoodEli = ""
 
 // ---------------------------------------------------------------- Mr. Dale
 
@@ -318,7 +320,7 @@ He taps the glass with his chalk: “Barge?” #sprecher:erzaehler
 - ausgangWegRivertonIronwoodFensterpartie == "remis":
     After twelve moves, neither side is better. Eli writes: “Draw. As always.” #sprecher:erzaehler
 - else:
-    After twelve moves, Black is better. Eli writes: “Grandpa says the position holds.” He draws a check mark after it. #sprecher:erzaehler
+    {endeWegRivertonIronwoodFensterpartie != "aufgabe":After twelve moves, Black is better. Eli writes: “Grandpa says the position holds.”|You resign. Eli writes: “Grandpa would have played on.”} He draws a check mark after it. #sprecher:erzaehler
 }
 -> waerterhaus_tuer
 
@@ -345,7 +347,7 @@ No more glass between you. He doesn't look at you, only at the board. #sprecher:
 - ausgangWegRivertonIronwoodEli == "remis":
     A draw. Eli counts the pieces, as if one might be missing. Then he looks at you for the first time. #sprecher:erzaehler
 - else:
-    Your king is down. Eli stares at it as if he'd broken something. Then he looks at you for the first time. #sprecher:erzaehler
+    {endeWegRivertonIronwoodEli == "matt" or endeWegRivertonIronwoodEli == "aufgabe":Your king is down. Eli stares at it as if he'd broken something.|Your time is up. Eli stares at the clock as if he'd broken something.} Then he looks at you for the first time. #sprecher:erzaehler
 }
 “Another one,” he says. Out loud. It's the first word you've heard from him. #sprecher:erzaehler
 He hands you a piece of chalk from the windowsill, worn and short. On the glass he writes: “For the skippers. In case one comes by and I'm not here.” #sprecher:erzaehler

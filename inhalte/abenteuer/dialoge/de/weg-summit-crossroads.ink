@@ -32,6 +32,7 @@ VAR rayCastilloGetroffen = false
 VAR varianteAtomschachGelernt = false
 VAR geysirSinterGegeben = false
 VAR ausgangWegSummitCrossroadsAtomschach = ""
+VAR endeWegSummitCrossroadsAtomschach = ""
 VAR varianteEntenschachGelernt = false
 VAR ausgangWegSummitCrossroadsEntenschach = ""
 VAR holzenteGeschenkt = false
@@ -113,7 +114,7 @@ So sieht das aus. Das Brett aus der Station hab ich dabei. Eine Partie, bevor Ol
     Unentschieden. Old Patience auch: Heute bricht sie zweimal halb aus. #sprecher:bell #stimmung:laechelt
     -> bell_nochmal
 - else:
-    Dein König stand neben dem falschen Feld. Ein Schlag, und alles fliegt. #sprecher:bell #stimmung:lacht
+    {endeWegSummitCrossroadsAtomschach == "variante":Dein König stand neben dem falschen Feld. Ein Schlag, und alles fliegt.|Diesmal ich, und kein König ist geflogen.} #sprecher:bell #stimmung:lacht
     -> bell_nochmal
 }
 -> END

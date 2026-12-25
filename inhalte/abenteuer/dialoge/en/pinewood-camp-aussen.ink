@@ -40,6 +40,7 @@ VAR ausgangPinewoodCampTandem = ""
 VAR tandemlisteGeschenkt = false
 VAR raeuberHolzfigurGegeben = false
 VAR ausgangPinewoodCampRaeuberschach = ""
+VAR endePinewoodCampRaeuberschach = ""
 VAR hollisGetroffen = false
 VAR hollisKarteGegeben = false
 VAR ausgangPinewoodCampHollis = ""
@@ -152,7 +153,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
     A draw in Losing Chess. That's rare. I'll write that down. #sprecher:ezra #stimmung:laechelt
     -> ezra_angebot
 - else:
-    You paid too much attention. In Losing Chess, that's a mistake. #sprecher:ezra #stimmung:lacht
+    {endePinewoodCampRaeuberschach != "aufgabe":You paid too much attention. In Losing Chess, that's a mistake.|No resigning. In Losing Chess you give away pieces, not the game.} #sprecher:ezra #stimmung:lacht
     -> ezra_angebot
 }
 -> END

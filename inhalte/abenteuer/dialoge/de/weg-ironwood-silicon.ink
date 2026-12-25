@@ -288,8 +288,11 @@ Weiß hat die Dame schon draußen, und der Chat stimmt über meinen Zug ab. #spr
 
 === stream_ende ===
 ~ streamBelohnt = true
-{ausgangWegIronwoodSiliconStream == "sieg":
+{
+- ausgangWegIronwoodSiliconStream == "sieg":
     Der Chat hat mich reingelegt. Und du hast es gesehen! #sprecher:kiki #stimmung:lacht
+- ausgangWegIronwoodSiliconStream == "remis":
+    Remis! Jetzt streitet der Chat, wer besser stand. #sprecher:kiki #stimmung:lacht
 - else:
     Gut gespielt! Der Chat war heute auf meiner Seite. #sprecher:kiki #stimmung:froh
 }

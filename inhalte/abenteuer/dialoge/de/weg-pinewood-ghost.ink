@@ -15,6 +15,7 @@ VAR juniperGetroffen = false
 VAR varianteDreischachGelernt = false
 VAR echoKarabinerGegeben = false
 VAR ausgangWegPinewoodGhostDreischach = ""
+VAR endeWegPinewoodGhostDreischach = ""
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -68,7 +69,7 @@ Eine Partie? Das Brett steht unten am Vorsprung, das Echo ist umsonst. #sprecher
     Kein drittes Echo, für keinen. Der Canyon ist enttäuscht. #sprecher:juniper #stimmung:laechelt
     -> juniper_angebot
 - else:
-    Mein drittes Echo. Dein König stand zu offen, da hallt jedes Schach doppelt. #sprecher:juniper #stimmung:lacht
+    {endeWegPinewoodGhostDreischach == "variante":Mein drittes Echo. Dein König stand zu offen, da hallt jedes Schach doppelt.|Schon still? Für ein drittes Echo hat es gar nicht mehr gereicht.} #sprecher:juniper #stimmung:lacht
     -> juniper_angebot
 }
 -> END

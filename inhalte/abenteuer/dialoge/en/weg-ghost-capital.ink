@@ -154,7 +154,7 @@ The captains played it here while they waited for better weather. The king has t
     Nobody in harbor. Then you'll both wait for better weather. #sprecher:abe #stimmung:laechelt
     -> abe_angebot
 - else:
-    My king reached the center first. Yours waited on the shore too long. #sprecher:abe #stimmung:laechelt
+    {endeWegGhostCapitalKoenigDerHuegel == "variante":My king reached the center first. Yours waited on the shore too long.|Yours never saw the harbor. It happens, in this weather.} #sprecher:abe #stimmung:laechelt
     -> abe_angebot
 }
 -> END

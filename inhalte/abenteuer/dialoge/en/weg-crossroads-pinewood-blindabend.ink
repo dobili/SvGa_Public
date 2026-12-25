@@ -18,6 +18,7 @@ VAR amplatz = true
 VAR ausgangWegCrossroadsPinewoodBlindPip = ""
 VAR siegeWegCrossroadsPinewoodBlindPip = 0
 VAR ausgangWegCrossroadsPinewoodBlindWendell = ""
+VAR endeWegCrossroadsPinewoodBlindWendell = ""
 VAR siegeWegCrossroadsPinewoodBlindWendell = 0
 VAR ausgangWegCrossroadsPinewoodBlindMarisol = ""
 VAR siegeWegCrossroadsPinewoodBlindMarisol = 0
@@ -89,7 +90,7 @@ An old man sits on the bench by the fire, a mail carrier's cap in his lap. #spre
 {ausgangWegCrossroadsPinewoodBlindWendell:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindWendell == 1:
-        Mate. Mate. #sprecher:wendell #stimmung:lacht
+        {endeWegCrossroadsPinewoodBlindWendell == "matt":Mate. Mate.|You won. You won.} #sprecher:wendell #stimmung:lacht
         Wendell laughs quietly. #sprecher:erzaehler
         In the old days I'd only have noticed after three letters. #sprecher:wendell #stimmung:lacht
     - else:

@@ -93,6 +93,7 @@ VAR bullyJojoAngesprochen = 0
 VAR spieltBullyJojo = false
 VAR bullyJojoSiegBesprochen = false
 VAR ausgangBullyJojo = ""
+VAR endeBullyJojo = ""
 VAR bullyMikaGetroffen = false
 VAR bullyMikaBesiegt = false
 VAR bullyMikaNiederlagen = 0
@@ -720,8 +721,8 @@ Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:e
 {
 - ausgangBullyJojo == "sieg": -> jojo_nach_sieg_held
 - ausgangBullyJojo == "niederlage":
-    Jojo lacht laut und tippt auf ihre Uhr. #sprecher:erzaehler
-    Zeit ist um! #sprecher:jojo #stimmung:spoettisch
+    Jojo lacht laut{endeBullyJojo == "zeit": und tippt auf ihre Uhr}. #sprecher:erzaehler
+    {endeBullyJojo == "zeit":Zeit ist um!|Und tschüss!} #sprecher:jojo #stimmung:spoettisch
     Du denkst an die langen Partien im Club. Langweilig war keine davon. #sprecher:erzaehler
 - ausgangBullyJojo == "remis":
     Remis. Gähn. #sprecher:jojo #stimmung:gelangweilt

@@ -26,6 +26,7 @@ VAR amplatz = true
 VAR ausgangWegCrossroadsPinewoodBlindPip = ""
 VAR siegeWegCrossroadsPinewoodBlindPip = 0
 VAR ausgangWegCrossroadsPinewoodBlindWendell = ""
+VAR endeWegCrossroadsPinewoodBlindWendell = ""
 VAR siegeWegCrossroadsPinewoodBlindWendell = 0
 VAR ausgangWegCrossroadsPinewoodBlindMarisol = ""
 VAR siegeWegCrossroadsPinewoodBlindMarisol = 0
@@ -97,7 +98,7 @@ Ein alter Mann sitzt auf der Bank am Feuer, eine Postmütze im Schoß. #sprecher
 {ausgangWegCrossroadsPinewoodBlindWendell:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindWendell == 1:
-        Matt. Matt. #sprecher:wendell #stimmung:lacht
+        {endeWegCrossroadsPinewoodBlindWendell == "matt":Matt. Matt.|Gewonnen. Gewonnen.} #sprecher:wendell #stimmung:lacht
         Wendell lacht leise. #sprecher:erzaehler
         Das hätte ich früher erst nach drei Briefen gemerkt. #sprecher:wendell #stimmung:lacht
     - else:

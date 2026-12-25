@@ -409,6 +409,10 @@
     {
       "name": "ereignisKreidenacht",
       "feld": [18, 14]
+    },
+    {
+      "name": "kreideBahnsteig",
+      "feld": [8, 15]
     }
   ],
   "figuren": [

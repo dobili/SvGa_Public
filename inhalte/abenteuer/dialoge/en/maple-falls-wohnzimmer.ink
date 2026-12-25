@@ -659,7 +659,7 @@ A postcard from Ironwood, with an old railroad station on it. Mr. Teague. You've
 ~ briefHectorGelesen = true
 At the very bottom, a placemat from the diner, folded. On the back, in ballpoint: “Chess night at the diner. We need everyone. You especially. – Hector” #sprecher:erzaehler
 Hector. He's worried about the lease, everybody here says so. #sprecher:mutter #stimmung:nachdenklich
-I'm on the late shift all week. Tell me afterwards who paid the most. #sprecher:mutter #stimmung:lacht
+I'm on the late shift all week. Tell me afterward who paid the most. #sprecher:mutter #stimmung:lacht
 -> post_brief_tamsin
 
 === post_brief_hector_bekannt ===

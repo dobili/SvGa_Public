@@ -63,7 +63,7 @@ VAR versoehnungGesehen = false
     }
     {ersteLektionBesprochen:An empty pizza box on the floor. One slice is missing, and nobody admits to it.|A pizza box on the floor, still closed. It already smells of cheese.} #sprecher:erzaehler
     {ersteLektionBesprochen and ambroseDa():
-        In my day we ate off plates. And we put them away afterwards. #sprecher:ambrose #stimmung:nachdenklich
+        In my day we ate off plates. And we put them away afterward. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
 -> END

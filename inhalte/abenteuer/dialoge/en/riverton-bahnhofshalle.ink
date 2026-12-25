@@ -109,7 +109,7 @@ Now it's right. And I'll give you an extra minute, for the day you need it. #spr
 He reaches into his vest pocket and puts something in your hand. A small brass magnifying glass, the folding kind, rubbed shiny. #sprecher:erzaehler
 Fifty years of clockwork. You don't see the gears with it. #sprecher:harlan #stimmung:nachdenklich
 You see where it catches. #sprecher:harlan #stimmung:nachdenklich
-With me: I think too long. You're allowed to know that. #sprecher:harlan #stimmung:nachdenklich
+In my case, I think too long. You're allowed to know that. #sprecher:harlan #stimmung:nachdenklich
 Most don't want to know; they just want to be faster. #sprecher:harlan #stimmung:nachdenklich
 {ambroseDa():
     An honest tool. It only shows what is there anyway. #sprecher:ambrose #stimmung:laechelt
@@ -359,7 +359,7 @@ Newspapers from three states, a rack of lemonade, and right at the top a shelf o
 - zeitungsausschnittGefunden: -> odum_aufgabe
 }
 ~ zeitungsausschnittGefunden = true
-Behind the newspaper rack a yellowed clipping is stuck: a chess column, a puzzle, and below it in pencil “E. O.”. #sprecher:erzaehler
+Behind the newspaper rack a yellowed clipping is stuck: a chess column, a puzzle, and below it in pencil “E. O.” #sprecher:erzaehler
 ~ gibFund("zeitungsausschnitt")
 {not popsGetroffen:
     The man behind the newsstand leans over. #sprecher:erzaehler

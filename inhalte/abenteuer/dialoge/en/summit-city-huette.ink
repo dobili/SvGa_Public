@@ -405,7 +405,7 @@ A rook that hangs and hangs and must not be taken, because every time something 
 He was fifty-nine. #sprecher:ward #stimmung:neutral
 {not lernkartePhasenblick:
     ~ lernkartePhasenblick = true
-    With every move he knew which part of the game he was in, and what it wanted from him. Most people only know afterwards. #sprecher:ward #stimmung:nachdenklich
+    With every move he knew which part of the game he was in, and what it wanted from him. Most people only know afterward. #sprecher:ward #stimmung:nachdenklich
     {not hatKartePhasenblick:
         She pulls a card from the notebook, as if it had been a bookmark: three squares, light, gray, dark. #sprecher:erzaehler
         ~ gibKarte("phasenblick")
@@ -416,7 +416,7 @@ He was fifty-nine. #sprecher:ward #stimmung:neutral
 // selbst erkennt.
 {abschiedGesehen: -> zettel}
 Eighteen ninety-five. Twenty-nine years after me. #sprecher:ambrose #stimmung:nachdenklich
-I thought that afterwards they only calculated. Bridge builders, everywhere. #sprecher:ambrose #stimmung:ueberrascht
+I thought that afterward they only calculated. Bridge builders, everywhere. #sprecher:ambrose #stimmung:ueberrascht
 And they play even more beautifully. More beautifully than we did. #sprecher:ambrose #stimmung:ueberrascht
 * [“Does that make you sad?”]
 - It comforts me. I believed I had missed something. #sprecher:ambrose #stimmung:froh
@@ -488,7 +488,7 @@ In here there are players and a fire. You are neither. #sprecher:ward #stimmung:
 {rivale}'s right hand stays in the jacket pocket. #sprecher:erzaehler
 After thirty moves {rivale} is a pawn up in a rook endgame you know. Haraldsen showed it to you: the bridge. #sprecher:erzaehler #szenenbild:hutteVictorPartie
 * [Watch]
-- {rivale} doesn't move. One shoulder is hunched, as if listening for something. #sprecher:erzaehler #klang:geraet_summen
+- {rivale} doesn't move. One shoulder is hunched, as if {rv_er} were listening for something. #sprecher:erzaehler #klang:geraet_summen
 Something buzzes. One short, then two long. #sprecher:erzaehler
 {rivale} moves the rook. Not to the fourth rank. #sprecher:erzaehler
 Ward moves her king one square. The bridge can no longer be built. #sprecher:erzaehler

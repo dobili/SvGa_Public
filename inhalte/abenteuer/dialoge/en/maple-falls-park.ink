@@ -193,7 +193,7 @@ On the bench lies a small green board with magnetic pieces. Next to it, a slip o
 ~ joGetroffen = true
 On the edge of the half-pipe lies a board so scratched you can only guess where the dark squares are. The pieces are already set up, in the middle of a position. #sprecher:erzaehler
 Jo. I play for lemonade. #sprecher:skaterJo #stimmung:laechelt
-And afterwards I'll show you Racing Kings. I picked it up at the truck stop in Crossroads. #sprecher:skaterJo #stimmung:froh
+And afterward I'll show you Racing Kings. I picked it up at the truck stop in Crossroads. #sprecher:skaterJo #stimmung:froh
 -> jo_angebot
 
 === jo_angebot ===

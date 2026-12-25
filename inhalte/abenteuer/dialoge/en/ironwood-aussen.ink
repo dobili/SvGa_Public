@@ -96,7 +96,7 @@ VAR versoehnungGesehen = false
 Ironwood is gray. Not ugly. #sprecher:erzaehler #musik:ironwood
 Gray, the way things are gray that have worked. #sprecher:erzaehler
 Row houses, one after another, with steps up to the doors. #sprecher:erzaehler #schwenk:iw5Reihenhaus
-Above the halls the sky flares orange. A breath later comes the sound, a deep hiss. #sprecher:erzaehler #klang:hochofen #licht:ironwood
+Above the factory halls the sky flares orange. A breath later comes the sound, a deep hiss. #sprecher:erzaehler #klang:hochofen #licht:ironwood
 {verbotGesehen:
     On the sidewalks, kids are drawing chessboards in chalk. Real ones, eight by eight. #sprecher:erzaehler #schwenk:iw5Kreidebrett
     They can count here. #sprecher:juno #stimmung:laechelt #schwenk:juno
@@ -343,7 +343,7 @@ What you buy here holds. #sprecher:edna #stimmung:stolz
     In the window there's a bike for anyone who doesn't have one. And lanterns for dark corners. #sprecher:edna #stimmung:neutral
 }
 // Plausibility act 2 (11.12.2026): reason for the wooden rook in the locker (ironwood-umkleide.schliessfach).
-One of the early shift left something made of wood in his locker in the locker room. Wanted to come back with a lantern. Never did. #sprecher:edna #stimmung:nachdenklich
+Somebody on the early shift left something made of wood in his locker in the locker room. Wanted to come back with a lantern. Never did. #sprecher:edna #stimmung:nachdenklich
 -> edna_laden
 
 === edna_laden ===
@@ -380,11 +380,11 @@ Tonight, I said. #sprecher:victor #stimmung:nachdenklich
     Graham Hale is on the phone at the works gate, his back to the yard. #sprecher:erzaehler
     -> END
 - abschiedGesehen:
-    Graham Hale is on the phone at the factory gate. #sprecher:erzaehler
+    Graham Hale is on the phone at the works gate. #sprecher:erzaehler
     “No, not tonight. Tonight I'm playing chess.” #sprecher:erzaehler
     -> END
 - kaufGesehen:
-    Graham Hale is on the phone at the factory gate. #sprecher:erzaehler
+    Graham Hale is on the phone at the works gate. #sprecher:erzaehler
     “Yes, signed. Yes, from Monday.” #sprecher:erzaehler
     -> END
 - else:
@@ -400,8 +400,8 @@ Tonight, I said. #sprecher:victor #stimmung:nachdenklich
 Mom has driven you here. {mamaSpielt:She went straight inside, to Big Joe.|She is waiting outside the gate.} #sprecher:erzaehler #musik:aus #stelle:held>65,22
 There are more people behind the gate than at a shift change. #sprecher:erzaehler #stelle:victor>66,23
 Nobody talks loudly. #sprecher:erzaehler #stelle:grahamHale>66,21
-A new sign hangs on the factory gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:schild_werkstor
-Underneath, smaller: “In the premises of the former works cafeteria.” #sprecher:erzaehler #bild:aus
+A new sign hangs on the works gate, white and glossy: “Perfect Move Training Center Ironwood. Opening in January.” #sprecher:erzaehler #musik:aus #bild:schild_werkstor
+Underneath, smaller: “On the premises of the former works cafeteria.” #sprecher:erzaehler #bild:aus
 The club stays, of course. At the new tables, at the same times, free of charge. #sprecher:grahamHale #stimmung:laechelt #klang:konzern
 With a coach who never gets tired. #sprecher:grahamHale #stimmung:laechelt
 He believes it. That's the terrible part. #sprecher:erzaehler
@@ -521,7 +521,7 @@ They carry the boxes to the van. #sprecher:erzaehler
 }
 Sit down. I've got time until the evening shift comes. #sprecher:gus #stimmung:laechelt
 * [Play]
-- You play game after game. In between Gus shunts a wagon and comes back as if nothing happened. Juno counts the freight cars and loses track at forty-seven. #sprecher:erzaehler
+- You play game after game. In between, Gus switches a freight car and comes back as if nothing had happened. Juno counts the freight cars and loses track at forty-seven. #sprecher:erzaehler
 When the lamps along the track come on, Gus pushes the pieces together. #sprecher:erzaehler #uhr:abend
 // Plausibility act 2 (11.12.2026): Gus only knows about the meeting from what he saw.
 Go. A while ago someone all in white came by here, heading for the steel bridge, checking the time over and over. I think that's for you. #sprecher:gus #stimmung:nachdenklich

@@ -634,7 +634,7 @@ In your bag, Ambrose breaks off in the middle of a sentence. #sprecher:erzaehler
 === victor_wartet ===
 I don't play beginners from the start. My trainer gives me positions. #sprecher:victor #stimmung:bitter #gehe:victorClub>held
 Ruy Lopez, move twelve. You have Black, a knight down and two pawns up. #sprecher:victor #stimmung:kalt
-I'm telling you beforehand so you don't complain afterwards. #sprecher:victor #stimmung:bitter
+I'm telling you beforehand so you don't complain afterward. #sprecher:victor #stimmung:bitter
 A knight … against two pawns. Nobody has to win that. Play, child. #sprecher:ambrose #stimmung:still
 Don't ask me anything now. #sprecher:ambrose #stimmung:still
 * [“I'll play.”]

@@ -52,7 +52,7 @@ She makes hot chocolate and asks Juno questions as if Juno were the guest of hon
 // Spieltest Akt 2 (8.12.2026, Bündel G): Das Zimmer liegt neben der Küche (Szene ironwood-mamas-zimmer);
 // Oma Ruth und {held} gehen hinüber, statt in der Küche vom Zimmer zu erzählen.
 Come. I'll show you something. #sprecher:omaRuth #stimmung:laechelt
-She'll be cross with me. Let her. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,10>nebenbei #schwenk:omaRuth
+She'll be mad at me. Let her. #sprecher:omaRuth #stimmung:laechelt #gehe:omaRuth>11,10>nebenbei #schwenk:omaRuth
 Mom's old room, right next to the kitchen. From back then you only remember the hot chocolate, not this door. #sprecher:erzaehler #gehe:held>10,10 #schwenk:held
 A narrow bed with a purple blanket, a desk, a wardrobe. All still there. #sprecher:erzaehler
 // Bild und Satz (Hauptchat, 23.12.2026): Das Bild zeigt das Foto gerahmt an der Wand, nicht in der Schublade.
@@ -66,7 +66,7 @@ She looks so sure of herself. #sprecher:erzaehler #bild:aus #pause
 On the wall, under glass, hangs a score sheet. Move thirty-three is circled, pressed so hard the paper is almost worn through. #sprecher:erzaehler #bild:partieformular2001
 She framed it and never looked at it again. #sprecher:omaRuth #stimmung:nachdenklich #bild:aus
 Your mother was the quietest child on the street. Except when she won. #sprecher:omaRuth #stimmung:laechelt
-Then you could hear her all the way to the factory gate. #sprecher:omaRuth #stimmung:laechelt
+Then you could hear her all the way to the works gate. #sprecher:omaRuth #stimmung:laechelt
 Joe says in thirty years he never had another one like her. Then came the final. #sprecher:omaRuth #stimmung:nachdenklich
 She missed something, a bishop. #sprecher:omaRuth #stimmung:nachdenklich
 She came home and carried the case with the pieces down to the cellar. #sprecher:omaRuth #stimmung:traurig

@@ -30,7 +30,8 @@
 }
 
 /* Feste Höhe (8.12.2026): Der längste Satz liegt unsichtbar in derselben Rasterzelle wie der
-   sichtbare; höchstens vier Zeilen, längere rollen. Die Blase blendet nicht bei jedem Halbzug neu
+   sichtbare; hoch höchstens sechs Zeilen, quer ohne Grenze, weil dort die Spalte rollt. Bei vier
+   Zeilen endete ein Satz vorzeitig, ohne Zeichen, dass er weitergeht (Prüfer, 25.12.2026). Die Blase blendet nicht bei jedem Halbzug neu
    ein, weil sie immer steht. */
 .abenteuer-besprechung-zeilen {
   display: grid;
@@ -41,7 +42,7 @@
   grid-area: 1 / 1;
   margin: 0;
   line-height: 1.35;
-  max-height: calc(4 * 1.35em);
+  max-height: calc(6 * 1.35em);
   overflow-y: auto;
 }
 
@@ -90,6 +91,13 @@
 
 .abenteuer-besprechung-momente .chip[aria-pressed="true"] {
   outline: 2px solid var(--gold);
+}
+
+@media (min-aspect-ratio: 5/4) and (min-width: 600px),
+  (orientation: landscape) and (max-height: 600px) {
+  .abenteuer-besprechung-blase p {
+    max-height: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

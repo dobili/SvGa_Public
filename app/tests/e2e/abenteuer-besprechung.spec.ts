@@ -134,7 +134,8 @@ function ausDerBlase(seite: Page): Promise<string[]> {
     const b = blase.getBoundingClientRect();
     const teile = [...blase.querySelectorAll("p, .abenteuer-dialog-portraet")].filter((e) => {
       const r = e.getBoundingClientRect();
-      return r.top < b.top - 1 || r.bottom > b.bottom + 1;
+      // Auch in sich ganz lesbar: Ein Absatz, der rollt, endete ohne Zeichen mitten im Satz (N57).
+      return r.top < b.top - 1 || r.bottom > b.bottom + 1 || e.scrollHeight > e.clientHeight + 1;
     });
     const knoepfe = [...(blase.parentElement?.querySelectorAll("button") ?? [])].filter(
       (k) => k.getBoundingClientRect().top < b.bottom - 1,

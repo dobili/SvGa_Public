@@ -4,8 +4,8 @@
  * beim Blättern nie springt.
  *
  * Wie: Die Blase legt den längsten Satz der Besprechung unsichtbar unter den sichtbaren Text
- * (gleiche Rasterzelle). So richtet sich die Höhe nach diesem Satz, höchstens vier Zeilen
- * (besprechung.css, längere Sätze rollen in der Blase). Ohne eigenen Satz steht gedämpft der
+ * (gleiche Rasterzelle). So richtet sich die Höhe nach diesem Satz, hoch höchstens sechs Zeilen
+ * (besprechung.css, längere Sätze rollen in der Blase), quer ohne Grenze. Ohne eigenen Satz steht gedämpft der
  * Zug in Worten („12. Sf3“) oder „…“ da, mit Porträt.
  * Rolle im Gesamtbild: nur von Besprechung.tsx benutzt. Abhängigkeiten: dialog/Portraet.tsx,
  * regeln/abwesenheit.ts, texte/texte.ts.

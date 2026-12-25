@@ -254,7 +254,16 @@ Wir haben elf Bretter für vierzig Kinder. Vor dem Sturm hatte jede Familie hier
 Den Geigenkasten gibt sie dir mit. #sprecher:erzaehler
 * [„Er ist schwer.“]
 - Das soll er sein. #sprecher:odile #stimmung:laechelt #pause
-{ambroseSprichtWieder: Und danach hilfst du mir bei dem Dach vom Musikhaus. Frag mich ruhig gleich. #sprecher:odile #stimmung:laechelt}
+{
+- not odileHandGegeben:
+    // Bretter vor der Nadel (N76, 25.12.2026): Pfeil und Tagebuch zeigen dann auf Remy.
+    {
+    - not reiheRemyBestanden or siegePortDelacroixRemyPartie == 0: Der Leim hat Zeit. Erst spielst du um die Nadel: Remy zuerst, dann Lou, dann ich. #sprecher:odile #stimmung:laechelt
+    - not reiheLouBestanden or siegePortDelacroixLouPartie == 0: Der Leim hat Zeit. Erst spielst du um die Nadel: Lou ist die Nächste, dann ich. #sprecher:odile #stimmung:laechelt
+    - else: Der Leim hat Zeit. Erst spielst du um die Nadel, gegen mich. Sag, wenn du so weit bist. #sprecher:odile #stimmung:laechelt
+    }
+- ambroseSprichtWieder: Und danach hilfst du mir bei dem Dach vom Musikhaus. Frag mich ruhig gleich. #sprecher:odile #stimmung:laechelt
+}
 -> END
 
 === odile_alltag ===

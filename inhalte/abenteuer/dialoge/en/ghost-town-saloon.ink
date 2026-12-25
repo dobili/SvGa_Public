@@ -245,7 +245,7 @@ Stay the night. When it's dark, there are more stars over Ghost Town than houses
 Mr. Pruitt comes over from the swinging door. #sprecher:erzaehler #gehe:pruitt>held
 There's only dust behind that counter. Come on, I'll show you something better: the old mine. #sprecher:pruitt #stimmung:laechelt
 {tageszeit == "abend" or tageszeit == "nacht":The next afternoon|In the afternoon} you're standing in front of the mine. With his metal detector he points at the boarded-up entrance: there's still gold in there, but nobody goes in. #sprecher:erzaehler #szenenbild:brueckeMineEingang #uhr:14
-You watch the sunset from an old mine cart, the headframe in front of you. #sprecher:erzaehler #szenenbild:brueckeMineAbend #uhr:abend #stelle:juno>2,10>sitzt:rechts #stelle:mutter>5,10>sitzt:links #stelle:pruitt>9,3
+You watch the sunset from an old mine cart, the headframe in front of you. #sprecher:erzaehler #szenenbild:brueckeMineAbend #uhr:abend #stelle:juno>2,10>sitzt:rechts #stelle:mutter>5,10>sitzt:links #stelle:pruitt>5,4
 You spend the night in the saloon. Mr. Pruitt leaves a lantern burning. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
 You can't sleep. #sprecher:erzaehler
 {hatLaterne:

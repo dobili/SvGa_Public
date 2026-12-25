@@ -92,7 +92,7 @@ for (const [breite, hoehe, schrift] of [
     await starteMitStand(page, STAND);
     const seite = page.getByTestId("abenteuer-aktseite");
     await expect(seite.getByRole("heading", { name: "Akt 2 geschafft" })).toBeInViewport({
-      ratio: 1,
+      ratio: 0.99, // WebKit rundet: 0,9994 bei ganz sichtbarer Zeile
       timeout: 20_000,
     });
     await expect(seite).toContainText("Nebenaufgaben1 von 1");
@@ -210,9 +210,12 @@ test("Schnelles Tippen auf „Weiter“ überspringt weder Seite noch Abspann", 
   await expect(page.getByTestId("abenteuer-abspann")).toBeVisible();
 });
 
+// Drei Partien stehen im Verlauf. Zählt eine vierte ohne gespeicherte Stärke, ist der Anfang unbekannt,
+// und nur die heutige Zahl steht da (Fund N67, 25.12.2026).
 for (const [wertungPartien, text] of [
-  [4, "Angefangen habe ich mit 600, jetzt sind es 780."],
+  [3, "Angefangen habe ich mit 600, jetzt sind es 780."],
   [2, "Nach 3 gewerteten Partien steht hier"],
+  [4, "780 (Schätzung)"],
 ] as const)
   test(`Tagebuch: Spielstärke nach ${wertungPartien} gezählten Partien`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -221,6 +224,7 @@ for (const [wertungPartien, text] of [
     await page.getByTestId("abenteuer-tagebuch-reiter-clubs").click();
     const karte = page.getByTestId("abenteuer-staerke");
     await expect(karte).toContainText(text);
+    if (wertungPartien !== 3) await expect(karte).not.toContainText("Angefangen habe ich");
     await expect(karte.locator("svg")).toHaveCount(wertungPartien > 2 ? 1 : 0);
     if (FOTOS) await page.screenshot({ path: `${FOTOS}/staerke-${wertungPartien}.png` });
   });

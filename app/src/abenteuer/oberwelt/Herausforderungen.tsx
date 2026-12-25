@@ -7,7 +7,7 @@
  * Rolle im Gesamtbild: reine Anzeige für oberwelt/TagebuchSeiten.tsx (GegnerSeite).
  * Abhängigkeiten: regeln/herausforderer.ts, texte/texte.ts.
  */
-import { alleHerausforderer, herausforderungen } from "../regeln/herausforderer";
+import { alleHerausforderer, figurDesBots, herausforderungen } from "../regeln/herausforderer";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 
@@ -38,7 +38,9 @@ export function Herausforderungen({ stand }: { readonly stand: Abenteuerstand })
       <ul data-testid="abenteuer-herausforderungen">
         {liste.map((h) => (
           <li key={h.bot.kennung}>
-            <strong>{h.bot.name}</strong>{" "}
+            {/* Name aus den Spieltexten: Die App kennt „Frau Schulz“ nur deutsch, englisch heißt sie
+                „Mrs. Schulz“ (Prüfung 25.12.2026). */}
+            <strong>{tSpiel(`figur.${figurDesBots(h.bot.kennung)}.name`)}</strong>{" "}
             {tSpiel("tagebuch.herausforderung.gruppe", { gruppe: h.gruppe })}{" "}
             {bilanz(h.siege, h.zuletzt)}
           </li>

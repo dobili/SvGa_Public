@@ -82,7 +82,7 @@ test("Ortsthema in Spuren: gemeinsamer Start, Ausdünnen nach drei Schleifen, wi
   // Das Verzeichnis des Pakets ohne musik/spuren.json: Mit dem privaten Paket gehört die echte Datei
   // zum Grundpaket; die Testfassung unten hätte dann die falsche Prüfsumme, und das Laden schlüge
   // fehl (Befund 23.11.2026). So liest die App die Datei zur Laufzeit übers Netz, also die Route.
-  await page.route("**/abenteuer/paket.json", async (r) => {
+  await page.route("**/abenteuer/paketverzeichnis.json", async (r) => {
     const antwort = await r.fetch();
     const verzeichnis = (await antwort.json()) as { dateien: { pfad: string }[] };
     verzeichnis.dateien = verzeichnis.dateien.filter((d) => d.pfad !== "musik/spuren.json");

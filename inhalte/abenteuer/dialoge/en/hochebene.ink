@@ -221,7 +221,7 @@ Tomorrow is Diploma Day. Come by again, you won't recognize the schoolyard. #spr
     {jossGetroffen: Done for the day. The bus runs, the heating heats, now I play. #sprecher:joss #stimmung:laechelt|Joss Vell. By day I keep the bus alive, in the evening I play. #sprecher:joss #stimmung:laechelt}
     ~ jossGetroffen = true
 }
-{~I play the way I fix things: slowly, and afterwards it holds.|The bison is a tractor. You just have to get it into the right gear.|One game, then I still have to check on the school bus.} #sprecher:joss #stimmung:laechelt
+{~I play the way I fix things: slowly, and afterward it holds.|The bison is a tractor. You just have to get it into the right gear.|One game, then I still have to check on the school bus.} #sprecher:joss #stimmung:laechelt
 + [Sit down and play]
     ~ beginnePartie("hochebene.falkeJoss")
     -> END

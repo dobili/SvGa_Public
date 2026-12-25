@@ -94,8 +94,8 @@ Eine Taktikaufgabe der Schwierigkeit 1 bis 2 dauert mit den gestuften Hilfen der
 
 ## 7. Zusatzpaket und Cache (Baustein F9)
 
-- Ordner `public/abenteuer/` mit Verzeichnisdatei `paket.json` (`Paketverzeichnis`: Version, Dateien mit Bytes, SHA-256, Gruppe, Staffel). Die Verzeichnisdatei wird beim Build erzeugt (`skripte/baue-abenteuerpaket.mjs`, Schritt 5).
-- Laden in der Seite wie `app/maiapaket.ts`: nacheinander, byteweiser Fortschritt, Prüfsumme je Datei, `paket.json` zuletzt als Marke „vollständig“. Fortsetzbar nach Abbruch (fehlende Dateien). Cache `abenteuer-<version>`; nach erfolgreichem Laden werden ältere `abenteuer-*`-Caches gelöscht. Dateien bleiben unter 15 MB (Cloudflare: 25 MiB).
+- Ordner `public/abenteuer/` mit Verzeichnisdatei `paketverzeichnis.json` (`Paketverzeichnis`: Version, Dateien mit Bytes, SHA-256, Gruppe, Staffel). Die Verzeichnisdatei wird beim Build erzeugt (`skripte/baue-abenteuerpaket.mjs`, Schritt 5).
+- Laden in der Seite wie `app/maiapaket.ts`: nacheinander, byteweiser Fortschritt, Prüfsumme je Datei, `paketverzeichnis.json` zuletzt als Marke „vollständig“. Fortsetzbar nach Abbruch (fehlende Dateien). Cache `abenteuer-<version>`; nach erfolgreichem Laden werden ältere `abenteuer-*`-Caches gelöscht. Dateien bleiben unter 15 MB (Cloudflare: 25 MiB).
 - Staffeln: `Paketdatei.staffel` erlaubt, Staffel 2 erst zu laden, wenn sie beginnt; Musik ist die größte Gruppe und kann als letzte kommen („Spiel startet, Musik lädt im Hintergrund“).
 - Code: Der dynamische Import `import("./abenteuer/modul")` erzeugt einen Chunk; über `output.chunkFileNames` bekommt er den Namen `assets/abenteuer-[hash].js`, und `sw/dateiliste.ts` nimmt `assets/abenteuer-*` wie die Sprachpakete aus dem Kern. Phaser und inkjs landen im selben Chunk (sie werden nur dort importiert).
 - Budget: `pruefe-groesse.mjs` bekommt eine zweite Zusatzpaket-Regel `^abenteuer\/` und `^assets\/abenteuer-`; `globIgnores` in `vite.config.ts` nimmt `abenteuer/**` auf; `_headers` setzt `/abenteuer/*` auf `public, max-age=604800` (eine Woche) wie `/engine/*`, weil die Dateien versioniert sind.

@@ -204,7 +204,7 @@ So, you game? #sprecher:buck #stimmung:laechelt
 // Spieler-Durchlauf, 19.11.2026).
 === buck_nach_remis ===
 ~ buckSpielt = false
-A draw! Filling up isn't enough, you've got to drive off too – again? #sprecher:buck #stimmung:laechelt
+A draw! Filling up isn't enough, you've got to drive off too. One more? #sprecher:buck #stimmung:laechelt
 + [“Rematch.”]
     ~ buckSpielt = true
     ~ beginnePartie("desertSprings.buck")

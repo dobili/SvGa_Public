@@ -82,6 +82,49 @@ describe("Rundreise", () => {
   });
 });
 
+describe("Kursstand „Erste Schritte“ (Merker, seit 25.12.2026)", () => {
+  /** Ein Gerät mit eigenem Merkerspeicher; `kurs` ist sein Kursstand. */
+  async function geraet(kurs: string) {
+    frischeUmgebung();
+    const merker = new Map([["svga.ersteSchritte", kurs]]);
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (n: string) => merker.get(n) ?? null,
+        setItem: (n: string, w: string) => void merker.set(n, w),
+      },
+    });
+    const speicher = await import("./speicher");
+    await speicher.lade(JETZT);
+    return { merker, sicherung: await import("./sicherung") };
+  }
+
+  it("zieht mit der Sicherung um, Unbekanntes fällt weg", async () => {
+    const erstes = await geraet("turm,laeufer,dame");
+    const text = await erstes.sicherung.exportiere("0.4.27", JETZT);
+    expect(JSON.parse(erstes.sicherung.sicherungstext("0.4.27", JETZT))).toHaveProperty("kurs", [
+      "turm",
+      "laeufer",
+      "dame",
+    ]);
+    const zweites = await geraet("turm");
+    const fremd = text.replace('"laeufer"', '"laeufer", "gibtsnicht", 7');
+    const pruefung = zweites.sicherung.pruefeSicherung(fremd, JETZT);
+    if (!pruefung.ok) throw new Error(pruefung.grund);
+    expect(await zweites.sicherung.importiere(pruefung.daten, pruefung.kurs)).toBe(true);
+    expect(zweites.merker.get("svga.ersteSchritte")).toBe("turm,laeufer,dame");
+  });
+
+  it("eine ältere Datei ohne Kursstand lässt den des Geräts stehen", async () => {
+    const zweites = await geraet("turm,laeufer");
+    const alt = zweites.sicherung.sicherungAlsText(leereDaten(JETZT), "0.4.26", JETZT);
+    expect(JSON.parse(alt)).not.toHaveProperty("kurs");
+    const pruefung = zweites.sicherung.pruefeSicherung(alt, JETZT);
+    if (!pruefung.ok) throw new Error(pruefung.grund);
+    await zweites.sicherung.importiere(pruefung.daten, pruefung.kurs);
+    expect(zweites.merker.get("svga.ersteSchritte")).toBe("turm,laeufer");
+  });
+});
+
 describe("Prüfung der Datei", () => {
   const gueltig = sicherungAlsText(leereDaten(JETZT), "0.2.22", JETZT);
 

@@ -416,7 +416,7 @@ Go on, take it. #sprecher:sam #stimmung:laechelt
 // Szene 9 nach dem Roman, Kapitel 6, und der Dialogprüfung (VM48 bis VM51).
 ~ samKlagt = true
 Sam has his head down on the table. #sprecher:erzaehler
-The boss got trapped. Again. #sprecher:sam #stimmung:bitter
+The boss lady got trapped. Again. #sprecher:sam #stimmung:bitter
 That doesn't count, that was bad luck! #sprecher:sam #stimmung:bitter
 How many times was it bad luck? I've got eleven. #sprecher:juno #stimmung:laechelt #gehe:junoClub>held
 You write that down? #sprecher:sam #stimmung:ueberrascht
@@ -434,7 +434,7 @@ I write everything down. #sprecher:juno #stimmung:froh
     -> END
 
 === sam_klagt_wieder ===
-So? Are you going to show me why the boss always gets trapped? #sprecher:sam #stimmung:nachdenklich
+So? Are you going to show me why the boss lady always gets trapped? #sprecher:sam #stimmung:nachdenklich
 * [“Yes, let's go.”]
     ~ beginneAufgaben("mapleFalls.todsuenden")
     -> END
@@ -478,7 +478,7 @@ So? Are you going to show me why the boss always gets trapped? #sprecher:sam #st
 === sam_nach_revanche ===
 // Der Tipp zur Trainerin ist Sams Lohn nach der Revanche (Roman, Kapitel 6; Dialogprüfung VM49).
 ~ samVersoehnt = true
-Okay. The boss stayed home like a good girl. #sprecher:sam #stimmung:laechelt
+Okay. The boss lady stayed home like a good girl. #sprecher:sam #stimmung:laechelt
 I still lost. #sprecher:sam #stimmung:laechelt
 You're good, {held}. Not as good as me. #sprecher:sam #stimmung:froh
 Not yet. #sprecher:sam #stimmung:froh
@@ -634,7 +634,7 @@ In your bag, Ambrose breaks off in the middle of a sentence. #sprecher:erzaehler
 === victor_wartet ===
 I don't play beginners from the start. My trainer gives me positions. #sprecher:victor #stimmung:bitter #gehe:victorClub>held
 Ruy Lopez, move twelve. You have Black, a knight down and two pawns up. #sprecher:victor #stimmung:kalt
-I'm telling you beforehand so you don't complain afterwards. #sprecher:victor #stimmung:bitter
+I'm telling you beforehand so you don't complain afterward. #sprecher:victor #stimmung:bitter
 A knight … against two pawns. Nobody has to win that. Play, child. #sprecher:ambrose #stimmung:still
 Don't ask me anything now. #sprecher:ambrose #stimmung:still
 * [“I'll play.”]
@@ -776,7 +776,7 @@ Fine. Juno's got puzzles too, with glitter, probably. #sprecher:sam #stimmung:la
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === coach_unterwegs ===
-{ablauf == "nacht": Coach Delgado sits in a booth at the diner, a notebook of games in front of her and a coffee that went cold long ago.|Coach Delgado sits in the park on the bench by the halfpipe, a notebook of games on her knee.} #sprecher:erzaehler
+{ablauf == "nacht": Coach Delgado sits in a booth at the diner, a notebook of games in front of her and a coffee that went cold long ago.|Coach Delgado sits in the park on the bench by the half-pipe, a notebook of games on her knee.} #sprecher:erzaehler
 {ablauf == "nacht":The coffee here is bad, but Hector refills it without asking. That's why I come.|Coaches get time off too. Mostly they still think about openings.} #sprecher:coachDelgado #stimmung:laechelt
 -> END
 

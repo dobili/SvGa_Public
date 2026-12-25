@@ -22,6 +22,7 @@
   }
 
   section.abenteuer-kartenblick > .abenteuer-spielkarte-motiv {
+    grid-column: 1;
     grid-row: 1 / span 6;
   }
 
@@ -36,5 +37,18 @@
     flex-wrap: nowrap;
     padding: calc(var(--raster) / 2) 0 calc(var(--raster) / 2 + var(--sicher-unten));
     background: var(--creme);
+  }
+
+  /* „Erklären“ unter das Bild: In der rechten Spalte lag es bei 568 × 320 halb hinter den Knöpfen
+     (Hinweis der Prüfung, 25.12.2026). In der Partie (Hülle) bleibt es rechts. */
+  section.abenteuer-kartenblick:not(.abenteuer-huelle *) {
+    min-height: 260px;
+  }
+
+  section.abenteuer-kartenblick > .abenteuer-kartenblick-erklaeren:not(.abenteuer-huelle *) {
+    grid-column: 1;
+    grid-row: 1 / span 7;
+    align-self: end;
+    padding-inline: 0;
   }
 }

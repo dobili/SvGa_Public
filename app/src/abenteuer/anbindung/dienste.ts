@@ -57,7 +57,7 @@ export async function aktualisierePaketzustand(): Promise<Paketzustand> {
 }
 
 /** Der Spielstand aus den Nutzerdaten (null ohne Abenteuer oder solange der Speicher lädt). */
-function standJetzt(): Abenteuerstand | null {
+export function standJetzt(): Abenteuerstand | null {
   return speicherzustand().daten.abenteuer;
 }
 

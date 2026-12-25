@@ -130,7 +130,7 @@ She moves on all three boards in a row without looking. #sprecher:erzaehler #mus
 ~ bigJoeCrossroadsGetroffen = true
 // Prüfrunde 24.12.2026: Nach dem Finale ist die Fahrt zur Meisterschaft vorbei.
 {abschiedGesehen: -> big_joe_danach}
-Buddy! #sprecher:bigJoe #stimmung:froh
+Pal! #sprecher:bigJoe #stimmung:froh
 It takes Big Joe a while to get out of the bus. Then he lifts you up. #sprecher:erzaehler
 Just like that, backpack and all. #sprecher:erzaehler
 Eight! I heard! #sprecher:bigJoe #stimmung:lacht
@@ -147,7 +147,7 @@ In the bus, Hank and Priya are still asleep, heads against the window. Hank snor
 -> END
 
 === big_joe_danach ===
-Buddy! #sprecher:bigJoe #stimmung:froh
+Pal! #sprecher:bigJoe #stimmung:froh
 He lifts you up. Just like that, backpack and all. #sprecher:erzaehler
 The whole shift was in the stands. Hank clapped. Twice! #sprecher:bigJoe #stimmung:lacht
 We play in my garage now. Twelve guys, one space heater. #sprecher:bigJoe #stimmung:laechelt

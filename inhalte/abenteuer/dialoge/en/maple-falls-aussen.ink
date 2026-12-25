@@ -527,7 +527,7 @@ One does not forget what one has loved. #sprecher:ambrose #stimmung:nachdenklich
 // Stufe C (nach Akt 1): Sie steht von außen am Fenster des Clubraums und schaut zu. Sie geht,
 // wenn man sie anspricht.
 === carla_c ===
-Carla is standing at the clubroom window, looking in. Inside, two sixth-graders are playing. #sprecher:erzaehler #schwenk:carlaSchule
+Carla is standing at the club room window, looking in. Inside, two sixth-graders are playing. #sprecher:erzaehler #schwenk:carlaSchule
 * [“Don't you want to come in?”]
     Just looking. I gotta go. #sprecher:carla #stimmung:nachdenklich
 * [Stand next to her and watch]
@@ -631,7 +631,7 @@ On the porch you sit all day. In the evening you sit somewhere else, or you turn
 
 === owen_unterwegs ===
 Owen, the boy from across the street, sits on a bench in the park, his bike helmet on, fanning out five cards. #sprecher:erzaehler
-He sees you and quickly turns them the right way round. #sprecher:erzaehler
+He sees you and quickly turns them the right way around. #sprecher:erzaehler
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt carla zu manchen Stunden

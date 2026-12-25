@@ -148,7 +148,7 @@ In the box lies a newspaper. Four pages, thin, the print so small it swims befor
 ~ erzaehlung1858Gesehen = true
 On the third page, between an advertisement for ship passages and the price of cotton, there's a paragraph. #sprecher:erzaehler
 “Mr. Hale, engineer, defeats Mr. Whitlock in match, four to three.” #sprecher:erzaehler #bild:zeitung1858 #klang:zeitung
-“Mr. Whitlock's sacrifice in the final game will long be discussed. Mr. Hale called it ‘remarkably unnecessary’.” #sprecher:erzaehler #musik:aus #pause:3
+“Mr. Whitlock's sacrifice in the final game will long be discussed. Mr. Hale called it ‘remarkably unnecessary.’” #sprecher:erzaehler #musik:aus #pause:3
 You read it twice. #sprecher:erzaehler
 Put it away. #sprecher:ambrose #stimmung:bitter #pause:2
 // Spieltest 8.12.2026 abends (streng-akt1-051-100, Nr. 24): Ambrose geht als Begleiter hinter {held} her

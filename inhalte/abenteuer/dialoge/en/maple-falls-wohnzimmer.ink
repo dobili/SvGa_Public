@@ -380,7 +380,7 @@ Grandma Ruth is asking if we'll come for Christmas. Joe too. He says the steel b
 On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 The day after Christmas, Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht
 On New Year's Eve the fireworks go up over the smokestacks. Juno writes a J in the air with a sparkler. #sprecher:erzaehler #szenenbild:brueckeSilvesterWerk #uhr:nacht+5
-A few days after New Year you pack your backpack for Silicon Bay. Mom takes you to the bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
+A few days after New Year's, you pack your backpack for Silicon Bay. Mom takes you to the bus. #sprecher:erzaehler #uhr:morgen+3 #licht:tag
 ~ reise("ironwood.aussen", "bushaltestelle")
 -> END
 
@@ -659,7 +659,7 @@ A postcard from Ironwood, with an old railroad station on it. Mr. Teague. You've
 ~ briefHectorGelesen = true
 At the very bottom, a placemat from the diner, folded. On the back, in ballpoint: “Chess night at the diner. We need everyone. You especially. – Hector” #sprecher:erzaehler
 Hector. He's worried about the lease, everybody here says so. #sprecher:mutter #stimmung:nachdenklich
-I'm on the late shift all week. Tell me afterwards who paid the most. #sprecher:mutter #stimmung:lacht
+I'm on the late shift all week. Tell me afterward who paid the most. #sprecher:mutter #stimmung:lacht
 -> post_brief_tamsin
 
 === post_brief_hector_bekannt ===

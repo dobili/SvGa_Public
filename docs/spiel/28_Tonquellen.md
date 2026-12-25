@@ -29,10 +29,6 @@ Keine der Angaben ist Rechtsberatung.
 3. **Geräusche:** Die Geräusche kommen von Freesound (nur CC0 und CC BY, nie NC) und aus den
    kostenlosen Sonniss-GDC-Paketen. Kenney liefert Oberflächengeräusche. Kosten: 0 $.
 4. **KI-Musikdienste nehmen wir nicht.** Sie können die Töne der Motive nicht zuverlässig halten.
-   Bei Suno ist das Urheberrecht an den Ausgaben offen, und nicht alle Klagen der Musikverlage zum
-   Training sind beigelegt. Udio lässt keine Downloads zu. ElevenLabs ist der einzige Dienst mit
-   lizenziertem Training und Freigabe für kleine Spiele. Er ist eine Rückfallmöglichkeit für
-   Ortsmusik, nicht für Motive.
 5. **Gesamtkosten des empfohlenen Wegs:** 0 bis etwa 150 $ ohne Komponisten. Ein Komponist für alle
    Musik würde nach den Marktsätzen 54.000 bis 84.000 $ kosten (Abschnitt 3.1).
 
@@ -50,18 +46,13 @@ wie bei den Grafikpaketen von LimeZu (`EINKAUF_GRAFIK.md`). Daraus folgt:
 - **Kommerzielle Spiellizenzen sind brauchbar.** Auch Lizenzen, die das Weitergeben der Dateien
   verbieten, gehen jetzt, etwa Sonniss, itch.io-Pakete mit eigener Lizenz, Ovani oder
   Humble-Pakete. Die GPL berührt die Tondateien nicht, weil sie nicht im Code-Repository liegen.
-- **Restrisiko [Schätzung]:** Die App liefert die Dateien als Teil des Zusatzpakets an jedes Gerät
-  aus. Technisch kann man sie also herausziehen. Die üblichen Lizenzen verbieten nur, die Dateien
-  „als Geräusche“ oder „eigenständig“ weiterzugeben, nicht als Teil eines Spiels (zum Beispiel
-  Sonniss, unten [gelesen]). Für die LimeZu-Grafik wurde dasselbe Risiko schon akzeptiert. Die
-  Dateien also nur im Paket ausliefern, ohne eigene Downloadliste.
 - **KI-Training:** Mehrere Lizenzen verbieten es ausdrücklich, darunter Sonniss [gelesen] und
   WidseyLabs. Solche Dateien gehen deshalb nicht an Bild- oder Musik-KI, also auch nicht an Gemini.
   Das ist die Regel, die schon für die Grafik gilt.
 - **Namensnennung:** Sie bleibt Pflicht bei CC BY (Incompetech, ein Teil von Freesound) und bei
   manchen Paketen. Die Nennungen kommen auf die Abspannseite „Musik und Geräusche“ und in eine Liste
   der Herkünfte (Klangplan D4).
-- **NC-Lizenzen bleiben ausgeschlossen:** Das Spiel soll verkauft werden dürfen.
+- **NC-Lizenzen bleiben ausgeschlossen.**
 
 ---
 
@@ -150,24 +141,8 @@ Kopf 5 – 3 – ♯4 – 2, Victors Fassung mit denselben Tönen und der Konzer
 
 ### 3.2 KI-Musikdienste
 
-| Dienst         | Kommerzielle Nutzung                                                                                                                                                                                                                                                                                                                                      | Training                                                                                                                                                                   | Beleg                                        |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| **Suno**       | Kostenlos und Basic: nur privat. Pro und Premier: Suno überträgt seine Rechte, kommerziell nur mit „permitted download“. „Suno makes no representation or warranty to you that any copyright will vest in any Output“; Ausgaben können anderen Nutzern ähnlich erzeugt werden. AGB vom 10.08.2026, gültig ab 03.09.2026                                   | Warner hat sich im November 2025 geeinigt, neue lizenzierte Modelle sind für 2026 angekündigt; Universal und Sony klagten laut einer Zusammenfassung vom April 2026 weiter | AGB [gelesen]; Einigung und Klagen [Suche]   |
-| **Udio**       | Downloads seit 30.10.2025 abgeschaltet, nur noch Hören auf der Plattform („walled garden“). Für ein Spiel unbrauchbar                                                                                                                                                                                                                                     | Einigung mit Universal, neue Plattform für 2026 angekündigt                                                                                                                | [Suche]                                      |
-| **ElevenLabs** | Bezahlte Stufen (Starter bis Business): kommerziell erlaubt, ausgenommen „Studio Games“. Ein Indie-Spiel (unter 500.000 $ Spielumsatz, Firma unter 1 Mio. $ Jahresumsatz) ist erlaubt; wird es größer, 60 Tage Zeit für die Enterprise-Stufe. Ab Starter ohne Namensnennung; kostenlos nicht herunterladbar. Stand 09.10.2026. Monatspreise nicht geprüft | laut Anbieter nur lizenzierte Daten (Merlin, Kobalt)                                                                                                                       | Musikbedingungen [gelesen]; Training [Suche] |
-
-**Bewertung [Schätzung]:**
-
-- **Motive:** Kein Dienst setzt vorgegebene Töne verlässlich um. Man beschreibt Stimmung und
-  Instrumente, nicht „5 – 3 – ♯4 – 2 in G“. Eine Melodievorlage kann man bei manchen Diensten
-  hochladen, aber die Treue zu den Tönen ist nicht zugesichert. Damit scheitert die KI an der
-  wichtigsten Anforderung, nämlich dass dieselben vier Töne in 65 Fassungen wiederkehren.
-- **Urheberrecht:** Nach dem Bericht des US Copyright Office vom Januar 2025 entsteht durch
-  Eingaben allein kein Urheberrecht (Klangplan D2). Andere könnten die Musik also frei verwenden.
-- **Ruf:** Für eine App zu einem Schachlehrbuch kann KI-Musik in Rezensionen negativ auffallen.
-  Viele Spielerinnen und Spieler und Plattformen achten darauf.
-- **Wenn überhaupt:** Allenfalls ElevenLabs für Ortsmusik ohne Motiv, als Rückfall, falls ein Stil
-  nicht als Paket zu finden ist.
+Nicht verwendet: Kein Dienst setzt vorgegebene Töne verlässlich um. Damit fehlt die wichtigste
+Eigenschaft, nämlich dass dieselben vier Töne in 65 Fassungen wiederkehren.
 
 ### 3.3 Selbst setzen: Noten (MIDI) und freie Instrumente
 

@@ -4,7 +4,7 @@
  *
  * Rolle im Gesamtbild: Wunsch des Autors (10.12.2026): „bei allen Karten, die man ausspielen kann,
  * die irgendwas markieren auf dem Feld … sind die ausreichend erläutert für jemanden, der das Buch
- * nicht hat“; das Spiel soll auch ohne Buch verkauft werden. Die Kartenlehre erklärte bis dahin
+ * nicht hat“; das Spiel muss auch ohne Buch verständlich sein. Die Kartenlehre erklärte bis dahin
  * nur die Zeichen ihres Beispielbretts (Sieben Warnsignale: W1, W2, W6 von sieben), und am Brett
  * der Partie stand gar keine Erklärung. Dieses Modul liefert beides:
  * - `kartenzeichen`: die vollständige Erklärung einer Karte für die letzte Seite der Kartenlehre;

@@ -9961,9 +9961,7 @@ automatische Verlängerung). Umsetzung im Zweig `webseiten-domains`:
   in Deutsch (/) und Englisch (/en/, Texte aus en.json; `seitensprache` in
   `src/startseite/werbebilder.ts`). Kopf mit Logo, einem Satz und „Bald bei Google Play“
   (Platzhalter), Geschichte, Merkmale, Bildschirmfotos, ausführlich das Buch mit Shops und
-  Vorzügen als Ergänzung zum Spiel, aber **ohne Link auf die Buchseite** (dort gibt es App und
-  Spiel kostenlos; das Spiel soll später bei Google Play gekauft werden). „Für Eltern und
-  Lehrkräfte“ ohne das Wort „kostenlos“ (aus demselben Grund). Spielen im Browser und
+  Vorzügen als Ergänzung zum Spiel, aber **ohne Link auf die Buchseite**. „Für Eltern und Lehrkräfte“ ohne das Wort „kostenlos“. Spielen im Browser und
   Installieren stehen ganz unten im Baustein `teile/chessfaredownload.html`, der sich mit einer
   Zeile entfernen lässt. Fußzeile mit Impressum, Datenschutz, Quellcode (GPL). Ohne `noindex`.
 - **chess-from-the-ground-up.com** (Haupt-Worker): englische Buchseite `app/en/index.html` mit
@@ -10393,13 +10391,8 @@ Zweig guckloch-probe, `oberwelt/guckloch.ts`; alle Häuser erst nach seinem Urte
   Schnee liegt genau auf den Dachflächen (alle Gebäude auf Schneekarten prüfen).
 - **Flussfarbe am Pavillon Riverton:** wie der Kanal draußen.
 
-### Vertrieb, Spielzeit, Kiefern, Zweige der Helfer (Entscheidungen des Autors, 22.12.2026)
+### Spielzeit, Kiefern, Zweige der Helfer (Entscheidungen des Autors, 22.12.2026)
 
-- **Website:** Die App mit dem Schach-Abenteuer bleibt dort dauerhaft kostenlos, als Zugabe zum Buch.
-- **Store:** Das Spiel immer einzeln und kostenpflichtig, die App ohne Spiel einzeln und kostenlos. Die
-  Texte und die Store-Fassungen selbst weisen nicht auf die kostenlose Fassung der Website hin.
-  Laut Google lässt sich eine einmal kostenlos angebotene App nicht mehr kostenpflichtig machen: Der Preis
-  des Spiels wird vor der ersten Veröffentlichung gesetzt. Nur Google Play; Apple vorerst nicht (zu teuer).
 - **Spielzeit:** „Mehr als zehn Stunden“ darf in die Texte (der Autor brauchte 13 Stunden).
 - **Kiefern:** Stamm rindenbraun statt rot, sonst das gleiche Bild.
 - **Zweige:** Der Hauptchat entscheidet, welche Helfer eigene Arbeitszweige anlegen. Beta und main lädt nur

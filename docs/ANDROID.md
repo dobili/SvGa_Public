@@ -161,9 +161,7 @@ danach die Einträge beider Apps.
    stattdessen eine D-U-N-S-Nummer.
 2. **Zwei Apps anlegen:** „Schach von Grund auf“ (Sprache Deutsch, App, nicht Spiel, kostenlos)
    und „Chessfare“ (Spiel, Kategorie etwa „Brettspiele“ oder „Lernspiele“,
-   kostenpflichtig, Entscheidung des Autors vom 22.12.2026). **Den Preis vor der ersten
-   Veröffentlichung setzen:** Einmal kostenlos angeboten, lässt sich eine App nie mehr
-   kostenpflichtig machen (`docs/STORE_AUFTRITT.md`, Abschnitt 1). Jede hat
+   Preis nach Vorgabe des Autors). Jede hat
    einen eigenen Store-Eintrag mit Beschreibung, Bildern, Inhaltseinstufung und Formular
    Datensicherheit; die Angaben unten gelten für beide. Bei einem privaten Konto braucht jede App
    ihren eigenen geschlossenen Test (12 Tester, 14 Tage).

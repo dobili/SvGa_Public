@@ -185,7 +185,7 @@ für zehn Statistentypen (0.4.10), Befunde des Autors 21.12. (Seil, Graffiti, Fi
 Gleisbrücke, Hängeteile über allem, 0.4.11), Fahrzeugkollision aus jeder Richtung mit
 Bodengrundriss, Warten am Endpunkt bis außer Sicht, Figuren mit Standplatz vom Fahrweg, Nia
 tritt nach dem Gespräch an den Rand (0.4.12/0.4.13). Offen: Tests N3521 bis N3525 des Autors,
-Bank an der Landstraße steht im Fahrweg (Kartenbefund), Q-EB1 (Verlag).
+Bank an der Landstraße steht im Fahrweg (Kartenbefund), Q-EB1.
 
 Stand: 21.12.2026 nachts (Haupt-Chat): **0.4.9 nur auf beta** (main bleibt 0.4.8): Fahrrad im
 Maßstab des stehenden Helden (S3, radhoehen.py), Zeitereignisse nur an passenden Orten (S2,
@@ -195,8 +195,7 @@ E5UJ6uVkCzusAuFbnAHYXQ), Rückfrage Q-RAD1 (Fahrbilder im Chibi-Stil).
 
 Stand: 20.12.2026 abends (Haupt-Chat): **0.4.8** auf beta und main (Freigabe des Autors): alles seit
 0.4.4 (Wiki-Umbau, Aufgabentext bei Buchübungen, Karteneditor im Dashboard Stufen 1 bis 3,
-Pavillon Riverton, Statistenwege über mehrere Punkte). E-Book-Kauf weiter nur auf beta (Q-EB1 wartet
-auf den Verlag). Service-Token der Chats wirkt.
+Pavillon Riverton, Statistenwege über mehrere Punkte). E-Book-Kauf weiter nur auf beta (Q-EB1). Service-Token der Chats wirkt.
 
 Stand: 20.12.2026 nachmittags (Haupt-Chat): **0.4.7** für beta: Karteneditor im Dashboard, Stufen 1
 bis 3 (S4: Reiter „Karten“, Einsenden, Prüfampel, Probelauf, Zeit/Stand, Pins, Laufwege, Verlauf,

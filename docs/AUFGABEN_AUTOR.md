@@ -178,6 +178,11 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       vom Finale.
 - [ ] N3570. **App öffnen und neu laden (0.4.26, nur Beta):** Die App sollte auch bei schlechtem Netz nie mehr leer
       bleiben. Klappt das Laden nicht, erscheint ein Hinweis mit dem Knopf „Neu laden“.
+- [ ] N3583. **Englisch und schmale Bildschirme (0.4.29, nur Beta):** Auf Englisch bleiben Partie, Aufgabenrunde und
+      Besprechung nach „Neu laden“ englisch, und Victoria heißt weiter Victoria. Hauptmenü und Erfolge sind ganz
+      englisch, der englische Abspann heißt „Chessfare“. Beim Zugerraten ist die Zugliste lesbar (dunkelblau auf
+      Pergament). In der App trennt „Schach-Röntgen-Trainer“ nicht mehr mitten im Wort, der Kursstand steckt in der
+      Datensicherung. Rund 130 englische Textstellen sind verbessert.
 - [ ] N3581. **Funde der Prüfrunde, zweiter Teil (0.4.28, nur Beta):** Bei der Clubaufnahme in Maple Falls sind Sam
       und Juno auch abends im Clubraum. Im Waschsalon von Cedar Creek, im Bahnhof Riverton (Slick) und an elf weiteren
       Plätzen sitzen nicht mehr zwei Leute auf demselben Platz. Juno sitzt am Bahnhof Riverton müde auf der Bank,

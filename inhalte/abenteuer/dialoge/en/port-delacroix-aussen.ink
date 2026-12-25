@@ -121,6 +121,28 @@ Back onto the levee path to the ferry. #sprecher:erzaehler
 }
 -> END
 
+// Ansehen am Fahrplan (Befund des Autors, 25.12.2026, IMG_3079): Nach dem Abschied fand man den Zug nicht
+// wieder; wie auf den anderen Strecken fährt man vom Fahrplan aus. Fahrt wie im Übergang wuestenzug.
+=== fahrplan_wueste ===
+{nadelPortDelacroix == 0 and not clubkampfPortDelacroixGewertet:
+    The timetable lists the desert train west, stop at the canyon. First you want to finish something here. #sprecher:erzaehler
+    -> END
+}
+{not abschiedPortDelacroixGesehen: -> abschied_mama}
+On the timetable: desert train west, stop at the canyon. The train is already waiting. Beyond the mountains lies Desert Springs. #sprecher:erzaehler
++ [Board the desert train]
+    You get on. #sprecher:erzaehler #fahrzeug:wuestenzugFahrt>abfahrt:held
+    {tageszeit == "morgen":
+        It rattles for hours through flat red country until it stops at the canyon at noon. #sprecher:erzaehler #uhr:tag #szenenbild:zugWueste
+    - else:
+        At this hour only the slow train runs. It stops everywhere and takes all night. #sprecher:erzaehler #uhr:nacht
+        Then it rattles through flat red country until it stops at the canyon. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
+    }
+    ~ reise("wegDelacroixDesert.canyonpfad", "zurueckDelacroix")
+    -> END
++ [Stay a while]
+    -> END
+
 // Roman Kapitel 41, Anfang: Mama bleibt im Notzelt; der Held fährt allein mit dem Geigenkasten.
 === abschied_mama ===
 ~ abschiedPortDelacroixGesehen = true

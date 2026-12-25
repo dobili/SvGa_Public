@@ -2860,7 +2860,7 @@
     },
     {
       "kennung": "ironwood",
-      "nachtszenen": false,
+      "nachtszenen": "joeAngerufen und nicht kaufGesehen",
       "begleiter": [
         {
           "name": "juno",
@@ -5415,6 +5415,12 @@
             "ausloeser": "zurueckDelacroix"
           },
           "fahrzeug": true
+        },
+        {
+          "name": "fahrplanWueste",
+          "karte": "portDelacroix.aussen",
+          "art": "gegenstand",
+          "dialog": "port-delacroix-aussen.fahrplan_wueste"
         },
         {
           "name": "bayou",

@@ -123,6 +123,28 @@ Zurück auf den Deichweg zur Fähre. #sprecher:erzaehler
 }
 -> END
 
+// Ansehen am Fahrplan (Befund des Autors, 25.12.2026, IMG_3079): Nach dem Abschied fand man den Zug nicht
+// wieder; wie auf den anderen Strecken fährt man vom Fahrplan aus. Fahrt wie im Übergang wuestenzug.
+=== fahrplan_wueste ===
+{nadelPortDelacroix == 0 and not clubkampfPortDelacroixGewertet:
+    Am Fahrplan steht der Wüstenzug nach Westen, Halt am Canyon. Erst willst du hier noch etwas zu Ende bringen. #sprecher:erzaehler
+    -> END
+}
+{not abschiedPortDelacroixGesehen: -> abschied_mama}
+Am Fahrplan: Wüstenzug nach Westen, Halt am Canyon. Der Zug wartet schon. Hinter den Bergen liegt Desert Springs. #sprecher:erzaehler
++ [In den Wüstenzug steigen]
+    Du steigst ein. #sprecher:erzaehler #fahrzeug:wuestenzugFahrt>abfahrt:held
+    {tageszeit == "morgen":
+        Er rattert stundenlang durch flaches, rotes Land, bis er mittags am Canyon hält. #sprecher:erzaehler #uhr:tag #szenenbild:zugWueste
+    - else:
+        Um diese Zeit fährt nur der Bummelzug. Er hält überall und braucht die ganze Nacht. #sprecher:erzaehler #uhr:nacht
+        Dann rattert er durch flaches, rotes Land, bis er am Canyon hält. #sprecher:erzaehler #uhr:tag+1 #szenenbild:zugWueste
+    }
+    ~ reise("wegDelacroixDesert.canyonpfad", "zurueckDelacroix")
+    -> END
++ [Noch bleiben]
+    -> END
+
 // Roman Kapitel 41, Anfang: Mama bleibt im Notzelt; der Held fährt allein mit dem Geigenkasten.
 === abschied_mama ===
 ~ abschiedPortDelacroixGesehen = true

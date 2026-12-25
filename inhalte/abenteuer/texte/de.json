@@ -1730,6 +1730,7 @@
   "vorfuehrung.schaefermatt.6": "Schwarz greift die Dame an und übersieht, was auf f7 hängt.",
   "vorfuehrung.schaefermatt.7": "Dame schlägt auf f7, der Läufer deckt sie. Matt! Wer zuerst fragt „Was hängt?“, fällt nicht darauf herein.",
   "statist.capitalArena.aussen.schachlehrer": "Anderssen gegen Dufresne, Berlin 1852. Die Immergrüne Partie heißt so, weil sie nie alt wird.",
+  "fehler.paket.appZuAlt": "Das Spielpaket gehört zu einer neueren Version der App ({version}). Bitte zuerst die App aktualisieren.",
   "fehler.paket.verzeichnis": "Das Verzeichnis des Spielpakets ist nicht erreichbar ({status}).",
   "fehler.paket.laden": "Die Spieldatei {pfad} konnte nicht geladen werden ({status}).",
   "fehler.paket.stillstand": "Die Spieldatei {pfad} kam nicht an: Der Server antwortet nicht.",

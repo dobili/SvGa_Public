@@ -26,13 +26,13 @@ interface Verzeichnis {
 async function sperreBild(seite: Page, entbehrlich: boolean): Promise<() => void> {
   test.info().setTimeout(test.info().timeout + PAKET_FRIST_MS);
   await starteImBrowser(seite);
-  const antwort = await seite.request.get("/abenteuer/paket.json");
+  const antwort = await seite.request.get("/abenteuer/paketverzeichnis.json");
   const verzeichnis = (await antwort.json()) as Verzeichnis;
   const datei = verzeichnis.dateien.find((d) => d.gruppe === "grafik" && !d.spaeter);
   expect(datei, "kein Bild im Paket").toBeDefined();
   if (entbehrlich) {
     const dateien = verzeichnis.dateien.map((d) => (d === datei ? { ...d, hintergrund: true } : d));
-    await seite.route("**/abenteuer/paket.json", (weg) =>
+    await seite.route("**/abenteuer/paketverzeichnis.json", (weg) =>
       weg.fulfill({ json: { ...verzeichnis, dateien } }),
     );
   }

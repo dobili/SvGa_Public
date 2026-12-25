@@ -5,5 +5,8 @@
  */
 declare const __APP_VERSION__: string;
 
-/** Version der App, etwa „0.1.0“. */
-export const APP_VERSION: string = __APP_VERSION__;
+/**
+ * Version der App, etwa „0.1.0“. Leer, wo kein Bau sie einsetzt: Der Spieler-Durchlauf
+ * (tests/durchlauf) bindet Regeln der App ohne Vite ein.
+ */
+export const APP_VERSION: string = typeof __APP_VERSION__ === "undefined" ? "" : __APP_VERSION__;

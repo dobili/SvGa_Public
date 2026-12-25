@@ -63,7 +63,7 @@ export async function mitMaiaPflicht(
   maia: Maiazugriff = MAIA_DER_APP,
 ): Promise<Paketzustand> {
   if (spiel.art === "veraltet") return maia.online() ? { art: "fehlt", neuerStand: true } : spiel;
-  if (spiel.art !== "fehlt") return spiel;
+  if (spiel.art !== "fehlt" || spiel.appZuAlt) return spiel;
   if (await maia.geladen()) return spiel;
   // Die Größe ist nur Anzeige: Antwortet der Server nicht, kommt die Startkarte ohne sie
   // (23.12.2026; vorher stand sie dann für immer bei „Spiel wird gesucht …“).

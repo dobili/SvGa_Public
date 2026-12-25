@@ -435,39 +435,93 @@
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [116, 0]
+      "feld": [116, 0],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [116, 0],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5BirkeKlein",
-      "feld": [116, 26]
+      "feld": [116, 26],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [116, 26],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [120, 25]
+      "feld": [120, 25],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [120, 25],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5Birke",
-      "feld": [124, 25]
+      "feld": [124, 25],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [124, 25],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [128, 25]
+      "feld": [128, 25],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [128, 25],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [132, 25]
+      "feld": [132, 25],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [132, 25],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5Birke",
-      "feld": [134, 0]
+      "feld": [134, 0],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [134, 0],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5BirkeKlein",
-      "feld": [136, 26]
+      "feld": [136, 26],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [136, 26],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [117, 16]
+      "feld": [117, 16],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [117, 16],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5ZederSchmal",
@@ -540,7 +594,13 @@
     },
     {
       "moebel": "wc5BirkeKlein",
-      "feld": [136, 23]
+      "feld": [136, 23],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [136, 23],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -577,7 +637,13 @@
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [135, 19]
+      "feld": [135, 19],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [135, 19],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -633,7 +699,13 @@
     },
     {
       "moebel": "wc5Birke",
-      "feld": [129, 9]
+      "feld": [129, 9],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [129, 9],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5ZederSchmal",
@@ -641,7 +713,13 @@
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [135, 6]
+      "feld": [135, 6],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [135, 6],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5ZederSchmal",
@@ -721,7 +799,13 @@
     },
     {
       "moebel": "wc5Birke",
-      "feld": [127, 19]
+      "feld": [127, 19],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [127, 19],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5Zeder",
@@ -757,7 +841,13 @@
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [132, 9]
+      "feld": [132, 9],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [132, 9],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -783,7 +873,13 @@
     },
     {
       "moebel": "wc5BirkeHerbst",
-      "feld": [132, 17]
+      "feld": [132, 17],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [132, 17],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5Zeder",
@@ -792,7 +888,13 @@
     },
     {
       "moebel": "wc5BirkeKlein",
-      "feld": [125, 16]
+      "feld": [125, 16],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirkeKlein",
+      "feld": [125, 16],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc5Zeder",
@@ -1389,7 +1491,13 @@
     },
     {
       "moebel": "wc5Birke",
-      "feld": [126, 3]
+      "feld": [126, 3],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlBirke",
+      "feld": [126, 3],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
       "moebel": "wc8Trittstein",

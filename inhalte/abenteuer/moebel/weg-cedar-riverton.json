@@ -363,6 +363,7 @@
     "wc5Stumpf": {
       "kollision": true,
       "art": "baum",
+      "kahl": true,
       "zustand": "neu",
       "stil": "einfach",
       "quelle": "spiel/eigene/natur_wurzelstock.png",

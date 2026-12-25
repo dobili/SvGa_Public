@@ -114,15 +114,28 @@ function holeErzeuger(): AudioContext | null {
   return erzeuger;
 }
 
-/** Hält den Tonerzeuger an: sofort still, seine Uhr steht, die Musik wartet an ihrer Stelle. */
-function halteAn(ctx: AudioContext): void {
-  if (ctx.state === "closed") return;
-  ctx.suspend().catch((fehler: unknown) => console.warn("Ton nicht angehalten:", fehler));
-}
-
 /** Lief der Ton, als die Seite in den Hintergrund ging? Nur dann weckt ihn die Rückkehr hier. */
 let liefVorher = false;
 
+/**
+ * Hält den Tonerzeuger an: sofort still, seine Uhr steht, die Musik wartet an ihrer Stelle.
+ * Sonderfall (N64): Kommt die Seite zurück, bevor das Anhalten fertig ist, meldet er noch „running“,
+ * und das Wecken der Rückkehr tut nichts. Deshalb danach noch einmal wecken; im Hintergrund tut
+ * entsperreTon nichts.
+ */
+function halteAn(ctx: AudioContext): void {
+  if (ctx.state === "closed") return;
+  const danach = () => {
+    if (liefVorher) entsperreTon();
+  };
+  ctx
+    .suspend()
+    .then(danach)
+    .catch((fehler: unknown) => console.warn("Ton nicht angehalten:", fehler));
+}
+
+// `liefVorher` bleibt stehen: Bei schnellem Hin und Her ist das Wecken noch unterwegs („suspended“),
+// wenn die Seite wieder geht, und der Ton soll danach trotzdem zurückkommen.
 beiTonruhe({
   geht: () => {
     if (!erzeuger) return;
@@ -131,7 +144,6 @@ beiTonruhe({
   },
   kommt: () => {
     if (liefVorher) entsperreTon();
-    liefVorher = false;
   },
 });
 

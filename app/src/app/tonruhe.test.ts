@@ -4,8 +4,11 @@
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+/** So lange (ms) braucht der langsame Tonerzeuger für jeden Wechsel (Safari, N64). */
+const TRAEGE_MS = 120;
+
 /** Seite, Tonerzeuger, Ton- und Mediensitzung wie in Safari; `ablauf` merkt sich die Reihenfolge. */
-async function stelleBereit() {
+async function stelleBereit(traege = false) {
   const ablauf: string[] = [];
   const seite = Object.assign(new EventTarget(), { visibilityState: "visible" });
   const fenster = new EventTarget();
@@ -14,10 +17,19 @@ async function stelleBereit() {
     currentTime = 0;
     suspend = () => this.wechsle("suspended");
     resume = () => this.wechsle("running");
+    private warte: Promise<void> = Promise.resolve();
     private wechsle(neu: string): Promise<void> {
       ablauf.push(neu);
-      this.state = neu;
-      return Promise.resolve();
+      if (!traege) {
+        this.state = neu;
+        return Promise.resolve();
+      }
+      // Der Reihe nach: Der Zustand gilt erst, wenn der Wechsel fertig ist.
+      this.warte = this.warte.then(async () => {
+        await new Promise((fertig) => setTimeout(fertig, TRAEGE_MS));
+        this.state = neu;
+      });
+      return this.warte;
     }
   }
   const medien = { playbackState: "none", setActionHandler: vi.fn() };
@@ -41,6 +53,7 @@ async function stelleBereit() {
 }
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.resetModules();
 });
@@ -82,6 +95,48 @@ describe("Ton im Hintergrund", () => {
     await ctx?.suspend();
     sicht("hidden");
     sicht("visible");
+    expect(ctx?.state).toBe("suspended");
+  });
+
+  it.each([10, 60, 110, 200, 600])(
+    "langsames Anhalten: zurück nach %i ms, der Ton läuft wieder (N64)",
+    async (ms) => {
+      vi.useFakeTimers();
+      const { ton, sicht } = await stelleBereit(true);
+      const ctx = ton.tonErzeuger();
+      sicht("hidden");
+      await vi.advanceTimersByTimeAsync(ms);
+      sicht("visible");
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(ctx?.state).toBe("running");
+    },
+  );
+
+  it("langsames Anhalten, schnell hin und her: am Ende still im Hintergrund, zurück läuft er", async () => {
+    vi.useFakeTimers();
+    const { ton, sicht } = await stelleBereit(true);
+    const ctx = ton.tonErzeuger();
+    for (const stand of ["hidden", "visible", "hidden", "visible", "hidden"] as const) {
+      sicht(stand);
+      await vi.advanceTimersByTimeAsync(50);
+    }
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(ctx?.state).toBe("suspended");
+    sicht("visible");
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(ctx?.state).toBe("running");
+  });
+
+  it("langsames Anhalten weckt keinen Ton, der vorher nicht lief", async () => {
+    vi.useFakeTimers();
+    const { ton, sicht } = await stelleBereit(true);
+    const ctx = ton.tonErzeuger();
+    void ctx?.suspend();
+    await vi.advanceTimersByTimeAsync(TRAEGE_MS);
+    sicht("hidden");
+    await vi.advanceTimersByTimeAsync(10);
+    sicht("visible");
+    await vi.advanceTimersByTimeAsync(1000);
     expect(ctx?.state).toBe("suspended");
   });
 

@@ -19,7 +19,7 @@ VAR ambroseSprichtWieder = false
 VAR versoehnungGesehen = false
 
 === function ambroseDa() ===
-~ return not abschiedGesehen and not (tiefpunktGesehen and not ambroseSprichtWieder and not versoehnungGesehen)
+~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
 
 === altstadt ===
 Squares in pink and blue, a yellow sun, and right in the middle a blue knight. That's how a kid draws with sidewalk chalk. #sprecher:erzaehler

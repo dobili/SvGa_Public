@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   MINUTEN_JE_TAG,
   START_SPIELMINUTE,
+  nachWarten,
   naechsteStunde,
   phase,
   rueckeVor,
@@ -48,6 +49,14 @@ describe("Spieluhr", () => {
     expect(naechsteStunde(um(23), 7)).toBe(um(7, 2));
     expect(naechsteStunde(um(7), 7)).toBe(um(7, 2));
     expect(stundeAus(um(1, 2))).toBe(1);
+  });
+
+  it("Warten: eine oder zwei Stunden auf die Minute, auch über Mitternacht (25.12.2026)", () => {
+    expect(nachWarten(um(12) + 10, "stunde")).toBe(um(13) + 10);
+    expect(nachWarten(um(12), "zweiStunden")).toBe(um(14));
+    expect(nachWarten(um(23) + 30, "stunde")).toBe(um(0, 2) + 30);
+    expect(spieltag({ spieluhr: nachWarten(um(23), "zweiStunden") })).toBe(2);
+    expect(nachWarten(um(14), "nacht")).toBe(um(22));
   });
 
   it("Angabe aus Ink: Name oder Stunde, gleiche Phase bleibt", () => {

@@ -31,9 +31,11 @@ import {
   uebergangsfelder,
 } from "./auftrittsbild";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
+import { besetzteKacheln } from "./feldfrei";
+import { freiesFeldBei } from "../regeln/feldbelegung";
 import { fusskachel } from "./heldkoerper";
 import { tiefeIn } from "./stehtiefe";
-import { punktAuf } from "./standlage";
+import { punktAuf, stelleAuf } from "./standlage";
 import { LIEGT } from "./sitzrichtung";
 import { pruefeRuecken } from "./figurkoerper";
 import { SITZT } from "./zuwendungsschicht";
@@ -199,7 +201,26 @@ export function richteAuftritteEin(
   if (!z) return null;
   const schicht = new Auftrittsschicht(z, daten.auftritt);
   if (frei) schicht.gibFrei();
+  raeumeHeldenfeld(z);
   return schicht;
+}
+
+/**
+ * Steht beim Aufbau eine Figur genau dort, wo der Held steht, rückt er auf das nächste freie Feld
+ * daneben (seitlich zuerst). Warum: Nach „Warten“ stellt die Uhr die Figuren neu auf; wer um 18 Uhr
+ * auf dem Feld des Helden arbeitet, stand sonst auf ihm (25.12.2026, Tom auf der Straße in Maple
+ * Falls). Wer noch in der Tür wartet, zählt nicht (aufgestellteFiguren). Ringsum nichts frei: Er
+ * bleibt, und beim Ansprechen tritt er zur Seite (heldplatz.ts).
+ */
+export function raeumeHeldenfeld(z: Fuehrungszugang): void {
+  const figuren = [...(aufgestellteFiguren(z)?.figuren.values() ?? [])];
+  const hier = fusskachel(z.held, z.kachel);
+  if (!figuren.some((f) => f.x === hier.x && f.y === hier.y)) return;
+  const besetzt = besetzteKacheln(z.szene, z.held, z.kachel, z.held);
+  const stand = z.weg ?? z.frei;
+  const frage = (x: number, y: number) => besetzt.has(`${x},${y}`);
+  const feld = freiesFeldBei(hier, (x, y) => stand(x, y) && !frage(x, y), frage);
+  if (feld) stelleAuf(z.held, stand, feld, z.kachel);
 }
 
 /** Was die Szene beim Abbau über ihre Figuren weiß (auftrittsgedaechtnis.ts). */

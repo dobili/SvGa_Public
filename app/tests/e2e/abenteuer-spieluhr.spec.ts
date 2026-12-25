@@ -5,7 +5,7 @@
  * neu aufgestellt (die Statisten des Tages sind fort), das Tagebuch zeigt die Nacht, der
  * Sonnenstand oben links nennt erst den Morgen, dann die Nacht.
  */
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 
 const STAND = {
@@ -47,4 +47,48 @@ test("Warten bis Nacht: Nachttönung, andere Statisten, Tagebuch zeigt die Nacht
 
   await page.getByTestId("abenteuer-tagebuchknopf").click();
   await expect(page.getByTestId("abenteuer-tagebuch-uhr")).toContainText("Nacht");
+});
+
+/** Felder der Figuren auf der Karte (figurenblick.ts) und das Feld des Helden. */
+async function felder(page: Page): Promise<{ held: string; figuren: string[] }> {
+  const held = (await page.getByTestId("abenteuer-kachel").textContent()) ?? "";
+  const figuren = await page.evaluate(() => {
+    type Blick = () => Record<string, { x: number; y: number }> | null;
+    const blick = (globalThis as { __abenteuerFiguren?: Blick }).__abenteuerFiguren;
+    return Object.values(blick?.() ?? {}).map((f) => `${f.x},${f.y}`);
+  });
+  return { held, figuren };
+}
+
+test("1 Stunde warten: Die Uhr geht eine Stunde weiter, niemand steht auf dem Helden", async ({
+  page,
+}) => {
+  await page.addInitScript(() => window.localStorage.setItem("svga.safariHinweis", "aus"));
+  // Tom steht von 18 bis 21 Uhr auf (50, 28), wo der Held um 17.20 Uhr wartet.
+  const position = { karte: "mapleFalls.aussen", x: 50, y: 28, richtung: "unten" };
+  await starteMitStand(page, { ...STAND, position, spieluhr: 17 * 60 + 20 });
+  const welt = page.getByTestId("abenteuer-welt");
+  await expect(welt).toHaveAttribute("data-stunde", "17", { timeout: 20000 });
+  await page.getByTestId("abenteuer-menueknopf").click();
+  const warten = page.getByTestId("abenteuer-warten");
+  await expect(warten.getByRole("button")).toHaveText([
+    "1 Stunde",
+    "2 Stunden",
+    "bis Morgen",
+    "bis Mittag",
+    "bis Abend",
+    "bis Nacht",
+  ]);
+  if (process.env.WARTEN_FOTOS)
+    await page.screenshot({ path: `${process.env.WARTEN_FOTOS}/w1.png` });
+  await warten.locator('button[data-ziel="stunde"]').click();
+  await expect(welt).toHaveAttribute("data-stunde", "18", { timeout: 20000 });
+  await expect(page.getByTestId("abenteuer-warteblende")).toHaveCount(0, { timeout: 10000 });
+  await page.waitForTimeout(1500);
+  if (process.env.WARTEN_FOTOS)
+    await page.screenshot({ path: `${process.env.WARTEN_FOTOS}/w2.png` });
+  const f = await felder(page);
+  // Tom ist gekommen, der Held ist einen Schritt zur Seite gerückt.
+  expect(f.figuren).toContain("50,28");
+  expect(f.figuren).not.toContain(f.held);
 });

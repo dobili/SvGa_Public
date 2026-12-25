@@ -431,7 +431,7 @@ body.abenteuer-mit-kulisse {
   }
 }
 
-/* Die Wahl an einer Bank und im Menü: vier Ziele in einer Zeile, auf schmalen Schirmen zwei. */
+/* Die Wahl an einer Bank und im Menü: sechs Knöpfe, hoch zwei nebeneinander. */
 .abenteuer-warteauswahl {
   z-index: 4;
   text-align: center;
@@ -442,6 +442,18 @@ body.abenteuer-mit-kulisse {
   grid-template-columns: repeat(2, 1fr);
   gap: var(--raster);
   margin: var(--raster) 0;
+}
+
+/* Quer ist die Höhe knapp: Drei nebeneinander, sonst lagen „bis Abend“ und „bis Nacht“ bei 568 × 320
+   ohne Hinweis hinter „Doch nicht“ (sechs Knöpfe seit 25.12.2026). */
+@media (orientation: landscape) {
+  .abenteuer-wartezeile {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bildschirm-abenteuer .abenteuer-wartezeile > button:is(.knopf-haupt, .knopf-zweit) {
+    padding-inline: calc(var(--raster) / 2);
+  }
 }
 
 .abenteuer-warten h3 {

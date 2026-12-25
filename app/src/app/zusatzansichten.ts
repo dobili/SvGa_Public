@@ -58,16 +58,24 @@ const AbenteuerAnsicht = nachgeladen(
   () => import("../abenteuer/anbindung/AbenteuerAnsicht").then((m) => m.AbenteuerAnsicht),
   true,
 );
+/** Partie, Runde und Besprechung laden Sprache und Rivalin selbst: Nach dem Neuladen fehlt die Welt. */
+async function spielbereit<P extends object>(
+  bildschirm: Promise<ComponentType<P>>,
+): Promise<ComponentType<P>> {
+  const { mitSpieltexten } = await import("../abenteuer/anbindung/Spielbereit");
+  return mitSpieltexten(await bildschirm);
+}
 const AufgabenAnsicht = nachgeladen(
-  () => import("../abenteuer/anbindung/AufgabenAnsicht").then((m) => m.AufgabenAnsicht),
+  () =>
+    spielbereit(import("../abenteuer/anbindung/AufgabenAnsicht").then((m) => m.AufgabenAnsicht)),
   true,
 );
 const PartieHuelle = nachgeladen(
-  () => import("../abenteuer/anbindung/PartieHuelle").then((m) => m.PartieHuelle),
+  () => spielbereit(import("../abenteuer/anbindung/PartieHuelle").then((m) => m.PartieHuelle)),
   true,
 );
 const Besprechung = nachgeladen(
-  () => import("../abenteuer/anbindung/Besprechung").then((m) => m.Besprechung),
+  () => spielbereit(import("../abenteuer/anbindung/Besprechung").then((m) => m.Besprechung)),
   true,
 );
 

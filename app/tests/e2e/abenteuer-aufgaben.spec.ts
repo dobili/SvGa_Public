@@ -219,3 +219,28 @@ test("Erinnerung New York 1857: Zugerraten der Partie Paulsen gegen Morphy", asy
   await expect(page.locator(".trainer-auftrag")).toContainText("Paulsen", { timeout: 20000 });
   await expect(page.locator(".trainer-auftrag")).toContainText("Schwarz");
 });
+
+test("Aufgabenrunde auf Englisch neu geladen: Texte und Rivalin stimmen ohne die Welt", async ({
+  page,
+}) => {
+  await starteImBrowser(page, { weitermachen: true });
+  const stand = {
+    ...STAND,
+    laufendeAufgaben: { ...STAND.laufendeAufgaben, steller: "figur.victor.name" },
+    dialogvariablen: { ...EINLEITUNG_GESEHEN, rivalin: true },
+  };
+  await expect.poll(() => page.evaluate(schreibeStand, stand)).toBe(true);
+  await page.evaluate(() => window.localStorage.setItem("svga.sprache", "en"));
+  await page.reload();
+  await page.goto("/app/#abenteuer");
+  await ladeAbenteuerpaket(page);
+  await page.getByRole("button", { name: "Keep going" }).click();
+  const kopf = page.getByTestId("abenteuer-huelle-kopf");
+  await expect(kopf).toContainText("Victoria Hale", { timeout: 20000 });
+  await expect(kopf).toContainText("Attic");
+  // „Neue Version“ lädt die Seite mitten in der Runde neu; die Welt war dann noch nicht offen.
+  await page.reload();
+  await expect(page.getByTestId("trainerrunde")).toBeVisible({ timeout: 20000 });
+  await expect(kopf).toContainText("Victoria Hale");
+  await expect(kopf).toContainText("Attic");
+});

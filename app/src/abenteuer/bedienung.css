@@ -368,11 +368,15 @@
 
 /* Kleines Handy quer (568 × 320; N70, 25.12.2026): Neben der Reihe oben blieben keine 100 Pixel, und
    unter ihr steht gleich der Held. Meldung und Steuerhinweis liegen dort immer unten zwischen Kreuz
-   und Aktionsknopf. Doppelte Klassen, damit die Lagen für „Held oben“ nicht gewinnen. */
+   und Aktionsknopf. Doppelte Klassen, damit die Lagen für „Held oben“ nicht gewinnen. Ein
+   Fund mit Bild bleibt das große Fenster (unten): Das iPhone 15 ist quer nur 734 Pixel breit. */
 @media (orientation: landscape) and (max-height: 600px) and (max-width: 759px) {
   .bildschirm-abenteuer
     .abenteuer-welt.abenteuer-welt[data-held]:not(:has(.abenteuer-dialog))
-    :is(.abenteuer-ergebnis.abenteuer-meldung, .abenteuer-steuerhinweis) {
+    :is(
+      .abenteuer-ergebnis.abenteuer-meldung:not(:has(> .abenteuer-fundbild)),
+      .abenteuer-steuerhinweis
+    ) {
     top: auto;
     bottom: calc(env(safe-area-inset-bottom) + var(--raster));
     left: calc(var(--daumen-links) + var(--kreuz-hoehe) + var(--raster));

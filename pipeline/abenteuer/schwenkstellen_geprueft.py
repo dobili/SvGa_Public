@@ -201,7 +201,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "riverton-bahnhofshalle:Unter der großen Uhr steht",
         "riverton-bahnhofshalle:Mr. Harlan hebt den Kopf,",
         "riverton-bahnhofshalle:Er sieht hinauf zur großen",
-        "riverton-bahnhofshalle:Die große Uhr tickt. {not",
+        "riverton-bahnhofshalle:Die große Uhr tickt",
         "riverton-bahnhofshalle:Eine Uhr, so groß wie ein", "riverton-bahnhofshalle:Er sieht nicht zu den",
         "riverton-bahnhofshalle:Die Uhr schlägt, schwer", "riverton-bahnhofshalle:Juno gähnt. Die Uhr tickt",
         "riverton-bahnhofshalle:Du stehst wieder unter der Uhr",

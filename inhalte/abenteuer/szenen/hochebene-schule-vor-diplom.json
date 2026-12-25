@@ -563,6 +563,11 @@
     {
       "name": "reisezeichen1",
       "feld": [44, 33]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [44, 32],
+      "auf_moebel": true
     }
   ],
   "figuren": [

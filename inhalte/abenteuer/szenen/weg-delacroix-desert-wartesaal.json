@@ -123,6 +123,18 @@
     {
       "name": "reisezeichen1",
       "feld": [6, 4]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [4, 3]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [5, 3]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [6, 3]
     }
   ],
   "figuren": [

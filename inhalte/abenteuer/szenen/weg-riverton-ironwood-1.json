@@ -2369,8 +2369,18 @@
       "feld": [14, 40]
     },
     {
+      "name": "reisezeichen1",
+      "feld": [14, 39],
+      "auf_moebel": true
+    },
+    {
       "name": "reisezeichen2",
       "feld": [5, 39]
+    },
+    {
+      "name": "reisezeichen2",
+      "feld": [5, 38],
+      "auf_moebel": true
     }
   ],
   "figuren": [

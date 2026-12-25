@@ -994,6 +994,11 @@
     {
       "name": "reisezeichen1",
       "feld": [5, 21]
+    },
+    {
+      "name": "reisezeichen1",
+      "feld": [5, 22],
+      "auf_moebel": true
     }
   ],
   "figuren": [

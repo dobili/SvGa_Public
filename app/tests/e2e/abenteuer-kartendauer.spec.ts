@@ -9,18 +9,18 @@
  * Mit KARTENDAUER_FOTOS=ORDNER legt der Test Fotos dorthin (nur lokal, nie ins Repository).
  */
 import { join } from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 import { brettbild, waehleZug } from "./abenteuer-brettzug";
 
 /** Das Deck der Partie (fünf Karten, R24). */
 const DECK = ["gefahrenradar", "waage", "endspielfibel", "abzaehlen", "roentgenblick"];
 /** Alle schon erklärt: Die Kartenlehre steht nicht vor der Wirkung. */
-const STAND = {
+const standMit = (deck: string[]) => ({
   ...GRUNDSTAND,
-  karten: DECK.map((kennung) => ({ kennung, anzahl: 1, erhalten: "2026-12-07T10:00:00.000Z" })),
-  erklaerteKarten: DECK,
-};
+  karten: deck.map((kennung) => ({ kennung, anzahl: 1, erhalten: "2026-12-07T10:00:00.000Z" })),
+  erklaerteKarten: deck,
+});
 /**
  * Weiß am Zug: Der schwarze Läufer b4 greift den ungedeckten Springer c3 an (und fesselt ihn), der
  * Springer f6 den Bauern e4, der deshalb auch hängt. Kapitel 1: Angreifer und Verteidiger zählen.
@@ -100,17 +100,17 @@ function setzePartieImBrowser(angaben: { deck: string[]; fen: string }): Promise
 }
 
 /** In die Partie mit dem Deck und der festen Stellung. */
-async function partieMitDeck(seite: Page): Promise<void> {
-  await starteMitStand(seite, STAND);
+async function partieMitDeck(seite: Page, deck: string[] = DECK): Promise<void> {
+  await starteMitStand(seite, standMit(deck));
   const hinweis = seite.getByTestId("abenteuer-meldung").getByRole("button", { name: "Weiter" });
   await expect(seite.getByTestId("abenteuer-reisebrettknopf")).toBeVisible({ timeout: 20000 });
   if (await hinweis.isVisible()) await hinweis.click();
   await seite.getByTestId("abenteuer-reisebrettknopf").click();
   await expect(seite.getByTestId("abenteuer-deckwahl")).toBeVisible();
-  await seite.getByTestId(`abenteuer-deckkarte-${DECK[0]}`).click();
+  await seite.getByTestId(`abenteuer-deckkarte-${deck[0]}`).click();
   await seite.getByTestId("abenteuer-deck-los").click();
   await expect(seite.getByTestId("abenteuer-kartenleiste")).toBeVisible({ timeout: 30000 });
-  const angaben = { deck: DECK, fen: STELLUNG };
+  const angaben = { deck, fen: STELLUNG };
   // Erst die App verlassen, dann schreiben: Sonst speichert die laufende App ihren Stand danach
   // noch einmal und überschreibt das Deck (Lauf in Actions 19.12.2026: 1 statt 5 Karten im Fächer).
   // Die Lizenzdatei liegt auf derselben Herkunft, also mit derselben IndexedDB.
@@ -125,7 +125,7 @@ async function partieMitDeck(seite: Page): Promise<void> {
   const leiste = seite.getByTestId("abenteuer-kartenleiste");
   await expect(weiter.or(leiste)).toBeVisible({ timeout: 30000 });
   if (await weiter.isVisible()) await weiter.click();
-  await expect(seite.locator(".abenteuer-faecher li")).toHaveCount(DECK.length, { timeout: 30000 });
+  await expect(seite.locator(".abenteuer-faecher li")).toHaveCount(deck.length, { timeout: 30000 });
   // Es ist wirklich die feste Stellung, nicht die ausgeloste Partie.
   await expect(seite.locator('.brett [data-feld="c3"]')).toHaveAttribute(
     "aria-label",
@@ -165,17 +165,46 @@ async function schalte(seite: Page, kennung: string): Promise<void> {
   await expect(seite.getByTestId("abenteuer-karte-gross")).toHaveCount(0);
 }
 
-/** Wartet, bis der Spieler am Zug ist, zieht und wartet auf die Antwort des Gegners. */
-async function ziehe(seite: Page): Promise<void> {
-  const status = seite.getByTestId("partiestatus");
-  await expect(status).toHaveText("Du bist am Zug.", { timeout: ENGINE_FRIST });
+/** Lädt die Seite neu und setzt die laufende Partie fort. */
+async function ladeNeu(seite: Page): Promise<void> {
+  await seite.reload();
+  const weiter = seite.getByRole("button", { name: "Weiterspielen" });
+  const leiste = seite.getByTestId("abenteuer-kartenleiste");
+  await expect(weiter.or(leiste)).toBeVisible({ timeout: 30000 });
+  if (await weiter.isVisible()) await weiter.click();
+  await expect(leiste).toBeVisible({ timeout: 30000 });
+}
+
+/** Tippt den ersten spielbaren Zug aus ZUEGE, ohne zu warten, ob er gespielt wird. */
+async function tippeZug(seite: Page): Promise<readonly [string, string]> {
   const [von, nach] = waehleZug(await brettbild(seite), "white", ZUEGE);
   const figur = seite.locator(`.brett [data-feld="${von}"]`);
   await figur.click();
   await expect(figur).toHaveAttribute("aria-pressed", "true");
   await seite.locator(`.brett [data-feld="${nach}"]`).click();
+  return [von, nach];
+}
+
+/** Wartet, bis der Spieler am Zug ist, zieht und wartet auf die Antwort des Gegners. */
+async function ziehe(seite: Page): Promise<void> {
+  const status = seite.getByTestId("partiestatus");
+  await expect(status).toHaveText("Du bist am Zug.", { timeout: ENGINE_FRIST });
+  const [von, nach] = await tippeZug(seite);
+  const figur = seite.locator(`.brett [data-feld="${von}"]`);
   await expect(figur, `Zug ${von} nach ${nach}`).toHaveAttribute("aria-label", von);
   await expect(status).toHaveText("Du bist am Zug.", { timeout: ENGINE_FRIST });
+}
+
+/**
+ * Der Satz des Gefahrenradars gehört zur gezeigten Stellung: „Rot mit „!““ nur, wenn auf dem Brett
+ * ein „!“ steht, sonst „keine deiner Figuren in Gefahr“ (bis 25.12.2026 blieb der alte stehen).
+ */
+async function pruefeRadarsatz(seite: Page): Promise<void> {
+  const zeile = seite.getByTestId("abenteuer-gefahrenradar-zeile");
+  await expect(zeile).toBeVisible();
+  const gefahr =
+    (await seite.locator('[data-karte="gefahrenradar"].abenteuer-brettzeichen-zeile').count()) > 0;
+  await expect(zeile).toContainText(gefahr ? "Rot mit „!“" : "keine deiner Figuren in Gefahr");
 }
 
 test("Karten wirken über mehrere Züge, mit Einsätzen und Wahl", async ({ page }) => {
@@ -194,14 +223,31 @@ test("Karten wirken über mehrere Züge, mit Einsätzen und Wahl", async ({ page
   // Das Einblenden der Karte abwarten (sonst ist sie auf dem Foto halb durchsichtig).
   await page.waitForTimeout(600);
   await foto(page, "1-endspielfibel-wahl");
-  await page.getByTestId("abenteuer-karte-zurueck").click();
+  // „Hier nicht“ (R24, 25.12.2026): Mit Figuren am Brett gibt es keine Opposition. Die Karte sagt
+  // nur das, bleibt ungespielt, und im selben Zug darf gleich eine andere folgen.
+  await page.getByTestId("abenteuer-karte-ausspielen-k8-opposition").click();
+  await expect(page.getByTestId("abenteuer-karte-meldung")).toContainText("Hier nicht:");
+  await expect(page.getByTestId("abenteuer-karte-rest-endspielfibel")).toHaveCount(0);
+  await expect(page.getByTestId("abenteuer-karte-endspielfibel")).toHaveAttribute(
+    "data-ansicht",
+    "hell",
+  );
+  await foto(page, "1b-hier-nicht");
 
   // Gefahrenradar: nur die hängenden Figuren, 5 Züge aktiv.
   await knopf(page, "gefahrenradar", "abenteuer-karte-ausspielen");
   await expect(page.getByTestId("abenteuer-karte-rest-gefahrenradar")).toHaveText("5 Züge");
+  await expect(page.getByTestId("abenteuer-gefahrenradar-zeile")).toContainText("Rot mit „!“");
+  // Die Zeichenerklärung steht in der Schriftfarbe der Leiste (Kartenprobe 25.12.2026: dunkel auf
+  // dunkel, nicht zu lesen).
+  const farbe = (ort: Locator) => ort.evaluate((e) => getComputedStyle(e).color);
+  expect(await farbe(page.locator(".abenteuer-brettzeichen .pfeillegende"))).toBe(
+    await farbe(page.getByTestId("abenteuer-brettzeichen")),
+  );
   await foto(page, "2-gefahrenradar");
   await ziehe(page);
   await expect(page.getByTestId("abenteuer-karte-rest-gefahrenradar")).toHaveText("4 Züge");
+  await pruefeRadarsatz(page);
 
   // Waage: einmal ausgespielt, dann „2/3“.
   await knopf(page, "waage", "abenteuer-karte-ausspielen");
@@ -211,7 +257,11 @@ test("Karten wirken über mehrere Züge, mit Einsätzen und Wahl", async ({ page
   // In derselben Stellung zeigte ein zweiter Einsatz dasselbe: aus.
   await expect(page.getByTestId("abenteuer-karte-einsetzen")).toBeDisabled();
   await page.getByTestId("abenteuer-karte-zurueck").click();
+  // Der Satz der Waage gilt nur für diese Stellung und geht mit dem eigenen Zug.
+  await expect(page.getByTestId("abenteuer-karte-meldung")).toBeVisible();
   await ziehe(page);
+  await expect(page.getByTestId("abenteuer-karte-meldung")).toHaveCount(0);
+  await pruefeRadarsatz(page);
   await knopf(page, "waage", "abenteuer-karte-einsetzen");
   await expect(page.getByTestId("abenteuer-karte-rest-waage")).toHaveText("1/3");
 
@@ -252,4 +302,69 @@ test("Karten wirken über mehrere Züge, mit Einsätzen und Wahl", async ({ page
     "data-ansicht",
     "glanz",
   );
+});
+
+test("Neuladen, Schutzengel, Zweite Chance und Mentor-Zug (Kartenprobe 25.12.2026)", async ({
+  page,
+}) => {
+  await partieMitDeck(page, [
+    "schutzengel",
+    "klaresFluestern",
+    "zweiteChance",
+    "mentorzug",
+    "waage",
+  ]);
+  const amBrett = page.getByTestId("abenteuer-brettzeichen");
+  const satz = page.getByTestId("abenteuer-karte-meldung");
+
+  // Klares Flüstern: Die Pfeile stehen nach dem Neuladen wieder da, die Karte bleibt verbraucht.
+  await knopf(page, "klaresFluestern", "abenteuer-karte-ausspielen");
+  await expect(amBrett).toBeVisible({ timeout: ENGINE_FRIST });
+  await foto(page, "7-klares-fluestern");
+  await ladeNeu(page);
+  await expect(amBrett).toBeVisible({ timeout: ENGINE_FRIST });
+  await expect(page.getByTestId("abenteuer-karte-klaresFluestern")).toHaveAttribute(
+    "data-ansicht",
+    "rueckseite",
+  );
+  await foto(page, "8-nach-neuladen");
+  await ziehe(page);
+  await expect(amBrett).toHaveCount(0);
+
+  // Zweite Chance: In der zurückgeholten Stellung gilt „eine Karte je Zug“, nach dem neuen Zug
+  // ist wieder eine frei (bis 25.12.2026 war es umgekehrt).
+  await knopf(page, "zweiteChance", "abenteuer-karte-ausspielen");
+  const waage = page.getByTestId("abenteuer-karte-waage");
+  await expect(waage).toHaveAttribute("data-ansicht", "gedaempft");
+  await ziehe(page);
+  await expect(waage).toHaveAttribute("data-ansicht", "hell");
+
+  // Mentor-Zug: Ambrose nennt seinen Zug, der Pfeil bleibt bis zum nächsten eigenen Zug.
+  await knopf(page, "mentorzug", "abenteuer-karte-ausspielen");
+  await expect(satz).toHaveText(/^Ich spiele .+\.$/, { timeout: ENGINE_FRIST });
+  await expect(page.getByTestId("partiestatus")).toHaveText("Du bist am Zug.", {
+    timeout: ENGINE_FRIST,
+  });
+  await expect(amBrett).toContainText("Ambroses Zug");
+  await foto(page, "9-mentorzug");
+  await ziehe(page);
+  await expect(satz).toHaveCount(0);
+  await expect(amBrett).toHaveCount(0);
+
+  // Schutzengel zuletzt: Rest auf der Karte wie bei den anderen Karten mit Dauer. Ist der nächste
+  // Zug ein grober Fehler (die Züge des Gegners sind offen), hält Ambrose ihn auf, und die Karte
+  // ist verbraucht; sonst zählt sie herunter.
+  await knopf(page, "schutzengel", "abenteuer-karte-ausspielen");
+  await expect(page.getByTestId("abenteuer-karte-rest-schutzengel")).toHaveText("5 Züge");
+  await tippeZug(page);
+  const rest = page.getByTestId("abenteuer-karte-rest-schutzengel");
+  const engel = page.getByTestId("abenteuer-karte-schutzengel");
+  await expect
+    .poll(
+      async () =>
+        (await engel.getAttribute("data-ansicht")) === "rueckseite" ||
+        (await rest.textContent()) === "4 Züge",
+      { timeout: ENGINE_FRIST },
+    )
+    .toBe(true);
 });

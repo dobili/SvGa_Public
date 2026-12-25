@@ -361,3 +361,27 @@ verschwenderischer Spieler wie vorher fast immer bei null, ohne festzuhängen. A
 Silber für den sparsamen Spieler, eine leichte Karte vor jedem Clubkampf, starke Karten erst ab
 Akt 3, Rest höchstens 400, keine dauerhafte Karte, die der sparsame Spieler nie kaufen konnte.
 
+## Kartenprobe vom 25.12.2026: Entscheidungen
+
+Alle Karten wurden an Stellungen des Spiels gegen Buch und App geprüft. Seitdem gilt:
+
+- **Karte und App-Werkzeug:** Rechnung, Satz und „Hier nicht“ sind dieselben. Die Karte weicht nur im
+  Umfang ab: weniger Text, keine Befundliste, kein Engine-Urteil über den besten Zug.
+- **„Hier nicht“ kostet nichts** (Regelwerk R24), eine echte Auskunft kostet.
+- **Sätze gelten für die gezeigte Stellung:** Karten mit Dauer sagen nach jedem Zug den neuen Satz,
+  der Satz einer einmaligen Karte geht mit dem eigenen Zug.
+- **Was droht?:** Rot nur, wenn der Zug Material gewinnt oder mattsetzt (Kapitel 1), sonst blau als Plan.
+  Der Zug wird immer gezeigt.
+- **Vorgaben** nur in ganzen Partien aus der Grundstellung (R24), auch nicht nach einer Eröffnung.
+- **Sanduhr** nur nach einem verlorenen Clubkampf (R25), weil sie nur dort etwas bringt.
+- **Klares Flüstern** zeigt zwei Züge, Flüstern drei; die Zahl steht in `karten.json`.
+- **Spürnase und Zielkompass rechnen ohne Engine.** In der App bekommt der stärkste Kandidat ein „!“; in der
+  Partie wäre das fast der beste Zug für eine Lernkarte. Beim Zielkompass kann „1 von 3“ deshalb in
+  Einzelfällen milder sein als in der App.
+- **Erkennungsbild** nennt den Plan, der **Endspielkompass** die Regeln, zu denen etwas zu sehen ist.
+- **Nach der Zweiten Chance** zählt „eine Karte je Zug“ in der zurückgeholten Stellung; nach dem neuen Zug
+  ist wieder eine Karte frei.
+- **Nach dem Neuladen** rechnet die Leiste die Anzeige der in dieser Stellung gespielten Karte neu; der
+  Spielstand merkte sich Karte, Halbzug und Werkzeug schon.
+- **Schutzengel** zeigt wie die anderen Karten mit Dauer, wie viele Züge er noch wacht.
+- **Mentor-Zug:** Ambrose nennt seinen Zug, ein goldener Pfeil zeigt ihn bis zum nächsten eigenen Zug.

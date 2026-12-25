@@ -39,7 +39,7 @@ import { t } from "../../i18n/sprache";
 import { aendere } from "../../speicher/speicher";
 import { leserAmZug } from "../../spiel/partie";
 import { ladeSpieldaten, type Gegnerdaten, type Kartendaten } from "../daten/laden";
-import { mitGespielterKarte } from "../regeln/karten";
+import { mitGespielterKarte, nurAnwesenheit } from "../regeln/karten";
 import { mitEinsatz, mitUmgeschalteterAnzeige } from "../regeln/kartendauer";
 import { lehreVorWirkung, mitErklaerterKarte, mitLanghinweis } from "../regeln/kartenlehre";
 import { remisMoeglich, spruecheErlaubt } from "../regeln/zeitkarten";
@@ -57,10 +57,12 @@ import { Zugansagen } from "./Zugansagen";
 import { wirkeKarte, type Wirkkontext } from "./kartenablauf";
 import { eigeneZuege } from "./kartenwirken";
 import { Kartenlehre } from "./Kartenlehre";
+import { Kartenzeilen } from "./Kartenzeilen";
 import { Kulisse } from "./Kulisse";
 import { Partiefaecher } from "./Partiefaecher";
 import { usePixelrahmen } from "./pixelrahmen";
-import { useKartendauer, type Kartenmarken } from "./useKartendauer";
+import { useKartendauer } from "./useKartendauer";
+import { useEinmalanzeige } from "./useEinmalanzeige";
 import { Brettzeichen } from "./Brettzeichen";
 
 /** Dialogvariable: Ambrose hat beim ersten Spruch erklärt, wo Sprüche hingehören. */
@@ -68,6 +70,12 @@ const SPRUCH_ERKLAERT = "spruchErklaert";
 
 /** Keine Markierungen (stabil, damit der Vergleich der Anzeige nicht springt). */
 const KEINE: readonly Markierung[] = [];
+
+/** Steht der Satz der Karte als Zeile der Dauer da (Kartenzeilen.tsx) statt als Meldung? */
+function mitDauerzeile(sorte: Kartensorte, ergebnis: readonly string[]): boolean {
+  const art = sorte.dauer?.art;
+  return art === "partie" || (art === "zuege" && ergebnis.length > 0);
+}
 
 /** Merkt sich im Spielstand, dass Ambrose die Sprüche erklärt hat. */
 function mitErklaerung(stand: Abenteuerstand, erklaert: boolean): Abenteuerstand {
@@ -118,19 +126,15 @@ export function KartenleisteAnzeige({
   const [sorten, setzeSorten] = useState<readonly Kartendaten[]>([]);
   const [gegnerliste, setzeGegnerliste] = useState<readonly Gegnerdaten[]>([]);
   const [laeuft, setzeLaeuft] = useState<string | null>(null);
-  const [meldung, setzeMeldung] = useState<string | null>(null);
+  // Der Satz der zuletzt gespielten Karte gilt, bis der Spieler wieder zieht (Kartenprobe
+  // 25.12.2026: „Rot mit „!“ …“ stand noch zwei Züge später da, als nichts mehr hing).
+  const [meldung, setzeMeldung] = useState<{ text: string; eigeneZuege: number } | null>(null);
   // Die offene Kartenlehre: vor der Wirkung (erstes Spielen) oder zum Nachlesen (Langdruck).
   const [lehre, setzeLehre] = useState<{
     sorte: Kartensorte;
     vorWirkung: boolean;
     werkzeug?: string;
   } | null>(null);
-  // Die Anzeige der zuletzt gespielten oder eingesetzten Karte ohne Dauer, für eine Stellung;
-  // mit Sorte und Werkzeug für die Zeichenerklärung am Brett (Brettzeichen.tsx).
-  const [einmal, setzeEinmal] = useState<{ fen: string; marken: Kartenmarken | null }>({
-    fen: "",
-    marken: null,
-  });
 
   useEffect(() => {
     let aktiv = true;
@@ -158,8 +162,16 @@ export function KartenleisteAnzeige({
     eigeneZuege: partie ? eigeneZuege(partie) : 0,
   };
   const eigene = partie?.einstellung.eigeneFarbe ?? "white";
+  /** Der Satz unter den Karten; `zuege`: eigene Züge der Partie nach der Wirkung. */
+  const melde = (text: string, zuege = lage.eigeneZuege) =>
+    setzeMeldung({ text, eigeneZuege: zuege });
   const dauer = useKartendauer(karten, decksorten, steuerung.fen, eigene, lage, angetippt);
-  const einmalig = einmal.fen === steuerung.fen ? einmal.marken : null;
+  // Die Anzeige der zuletzt gespielten oder eingesetzten Karte ohne Dauer (useEinmalanzeige.ts),
+  // mit Sorte und Werkzeug für die Zeichenerklärung am Brett (Brettzeichen.tsx).
+  const { einmalig, zeigeEinmal } = useEinmalanzeige(
+    { karten, sorten: decksorten, fen: steuerung.fen, eigene, lage },
+    (sorte, bild) => melde(meldungstext([], bild.text ? [bild.text] : [], sorte, true)),
+  );
   useBrettanzeige(
     steuerung.fen,
     [...dauer.markierungen, ...(einmalig?.markierungen ?? KEINE)],
@@ -212,20 +224,25 @@ export function KartenleisteAnzeige({
     marken: readonly Markierung[] | null,
     text: string,
     werkzeug?: string,
+    nachZug?: number,
   ) => {
     if (marken === null) return;
     const mitDauer = sorte.dauer?.art === "zuege" || sorte.dauer?.art === "partie";
     if (mitDauer) dauer.merke(sorte, { markierungen: marken, text });
-    else setzeEinmal({ fen: steuerung.fen, marken: { sorte, markierungen: marken, werkzeug } });
+    else zeigeEinmal({ sorte, markierungen: marken, werkzeug }, nachZug);
   };
 
+  // Gilt das Werkzeug hier nicht („Hier nicht: Es ist Endspiel.“), steht nur der Grund da, und die
+  // Karte bleibt ungespielt in der Hand (25.12.2026, wie der Leerfall der App).
   /** Spielt eine Karte: Wirkung ausführen, im Spielstand verbuchen, die Karte sprechen lassen. */
   const spiele = async (sorte: Kartensorte, werkzeug?: string) => {
     setzeLaeuft(sorte.kennung);
     setzeMeldung(null);
     try {
-      const { ergebnis, spruch, markierungen } = await wirkeKarte(kontext, sorte, werkzeug);
-      zeige(sorte, markierungen, ergebnis.join(" "), werkzeug);
+      const wirkung = await wirkeKarte(kontext, sorte, werkzeug);
+      const { ergebnis, spruch, markierungen } = wirkung;
+      if (wirkung.gilt === false) return melde(ergebnis.join(" "));
+      zeige(sorte, markierungen, ergebnis.join(" "), werkzeug, wirkung.eigeneZuege);
       // Beim ersten Spruch erklärt Ambrose, wo Sprüche hingehören (docs/spiel/10, S2).
       const ersterSpruch =
         sorte.spruch_art === true && stand.dialogvariablen[SPRUCH_ERKLAERT] !== true;
@@ -241,7 +258,7 @@ export function KartenleisteAnzeige({
         ),
         abenteuer: d.abenteuer
           ? mitErklaerung(
-              mitGespielterKarte(d.abenteuer, sorte, lage.halbzug, ausspielen),
+              mitGespielterKarte(d.abenteuer, sorte, wirkung.halbzug ?? lage.halbzug, ausspielen),
               ersterSpruch,
             )
           : d.abenteuer,
@@ -255,14 +272,15 @@ export function KartenleisteAnzeige({
           name: gegnerName(partie),
         },
         ambroseDa: !ambroseNichtDa(stand.dialogvariablen),
+        frei: nurAnwesenheit(karten, sorte.kennung),
         ersterSpruch,
       });
       stimmen.forEach((z) => blasen?.zeige(z));
-      // Abzählen (ganze Partie): Sein Satz steht als Zeile der Dauer da, die mit jedem Tipp wechselt.
-      const mitZeile = sorte.dauer?.art === "partie";
-      setzeMeldung(mitZeile ? null : meldungstext(stimmen, ergebnis, sorte, blasen !== null));
+      // Der Satz einer Karte mit Dauer steht als Zeile da, die mit jeder Stellung wechselt.
+      if (!mitDauerzeile(sorte, ergebnis))
+        melde(meldungstext(stimmen, ergebnis, sorte, blasen !== null), wirkung.eigeneZuege);
     } catch (fehler) {
-      if (!(fehler instanceof AuftragAbgebrochen)) setzeMeldung(t("abenteuer.karteFehler"));
+      if (!(fehler instanceof AuftragAbgebrochen)) melde(t("abenteuer.karteFehler"));
     } finally {
       setzeLaeuft(null);
     }
@@ -273,7 +291,8 @@ export function KartenleisteAnzeige({
     setzeLaeuft(sorte.kennung);
     setzeMeldung(null);
     try {
-      const { ergebnis, markierungen } = await wirkeKarte(kontext, sorte, werkzeug);
+      const { ergebnis, markierungen, gilt } = await wirkeKarte(kontext, sorte, werkzeug);
+      if (gilt === false) return melde(ergebnis.join(" "));
       zeige(sorte, markierungen, ergebnis.join(" "), werkzeug);
       await aendere((d) => ({
         ...d,
@@ -281,9 +300,9 @@ export function KartenleisteAnzeige({
           ? mitEinsatz(d.abenteuer, sorte.kennung, lage.halbzug, werkzeug)
           : d.abenteuer,
       }));
-      setzeMeldung(meldungstext([], ergebnis, sorte, blasen !== null));
+      melde(meldungstext([], ergebnis, sorte, blasen !== null));
     } catch (fehler) {
-      if (!(fehler instanceof AuftragAbgebrochen)) setzeMeldung(t("abenteuer.karteFehler"));
+      if (!(fehler instanceof AuftragAbgebrochen)) melde(t("abenteuer.karteFehler"));
     } finally {
       setzeLaeuft(null);
     }
@@ -348,13 +367,13 @@ export function KartenleisteAnzeige({
           beiEnde={(gelesen) => void beendeLehre(gelesen)}
         />
       )}
-      {meldung && <span className="abenteuer-karte-meldung">{meldung}</span>}
-      <Brettzeichen karten={amBrett} eigene={eigene} />
-      {dauer.zeile && dauer.zeile !== meldung && (
-        <span className="abenteuer-karte-meldung" data-testid="abenteuer-abzaehlen-zeile">
-          {dauer.zeile}
+      {meldung?.eigeneZuege === lage.eigeneZuege && (
+        <span className="abenteuer-karte-meldung" data-testid="abenteuer-karte-meldung">
+          {meldung.text}
         </span>
       )}
+      <Brettzeichen karten={amBrett} eigene={eigene} />
+      <Kartenzeilen zeilen={dauer.zeilen} />
     </aside>
   );
 }

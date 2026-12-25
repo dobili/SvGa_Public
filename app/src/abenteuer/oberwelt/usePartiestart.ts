@@ -26,8 +26,10 @@ import {
   kartenFuerWiedereinstieg,
   wiedereinstiegMoeglich,
 } from "./auftraege";
+import type { Partieergebniskarte } from "./Ergebniskarten";
 import type { Oberweltkern } from "./kern";
 import { partiestart } from "./partiestart";
+import { gespielteSanduhr, ohneSanduhr, sanduhrMoeglich } from "./sanduhr";
 import { kartenErlaubtIm } from "../regeln/kartenregel";
 import type { Weltdaten } from "./weltdaten";
 
@@ -60,7 +62,10 @@ export interface Partien {
   /** Nach einem Dialog: erst die Deckwahl, wenn es etwas zu wählen gibt, sonst sofort. */
   readonly waehleOderStarte: (auftrag: Partieauftrag) => void;
   readonly starteUebungspartie: () => void;
-  readonly starteWiedereinstieg: (e: Partieergebnis, k: Kipppunkt) => void;
+  /** Die Knöpfe der Ergebniskarte zum Kipppunkt (R14, R25): ohne Karte und mit Sanduhr. */
+  readonly wiedereinstieg: (
+    e: Partieergebnis,
+  ) => Pick<Parameters<typeof Partieergebniskarte>[0], "beiWiedereinstieg" | "beiSanduhr">;
   readonly schliesseErgebnis: () => void;
   readonly gibOffenePartieAuf: () => void;
   /** Ein gelesenes Partieergebnis als Quest-Ereignis, sobald die Welt da ist. */
@@ -222,6 +227,31 @@ export function usePartiestart(k: Oberweltkern): Partien {
     // Die Kampfmusik spielt die Hülle der Partie selbst (ton/usePartiemusik.ts, 10.12.2026).
     void k.dienste.schreibeStand(p.stand).then(() => k.dienste.startePartie(p.auftrag));
   };
+  /** Die Karten des Wiedereinstiegs ab dem Kipppunkt (R15). */
+  const kartenAb = (e: Partieergebnis, p: Kipppunkt) =>
+    kartenFuerWiedereinstieg(vorherigeKarten.current, e.gespielteKarten, p, sorten());
+  /** Wiedereinstieg am Kipppunkt; mit Sanduhr wird die Karte gespielt und abgezogen (R25). */
+  const starteWiedereinstieg = (e: Partieergebnis, p: Kipppunkt, mitSanduhr: boolean) => {
+    const aktuell = k.standRef.current;
+    const auftrag = k.welt && aktuell && auftragFuer(begegnungVon(e), k.welt.daten, aktuell);
+    if (!auftrag) return;
+    const karten = kartenAb(e, p);
+    if (mitSanduhr) k.merke(ohneSanduhr(aktuell));
+    schliesseErgebnis();
+    startePartie(
+      {
+        ...auftrag,
+        // Dieselbe Bedenkzeit wie in der verlorenen Partie (gewählt oder fest).
+        uhr: vorherigeKarten.current?.uhr ?? auftrag.uhr,
+        farbe: amZugIn(p.fen),
+        format: { art: "wiedereinstieg", vorherigeKennung: e.kennung },
+        startstellung: { art: "fen", fen: p.fen },
+      },
+      karten.deck,
+      mitSanduhr ? [...karten.gespielt, ...gespielteSanduhr(sorten())] : karten.gespielt,
+      karten.erneuert,
+    );
+  };
   return {
     rueckwegOffen,
     deckwahl,
@@ -250,30 +280,19 @@ export function usePartiestart(k: Oberweltkern): Partien {
       const auftrag = k.welt && begegnung && auftragFuer(begegnung, k.welt.daten, aktuell);
       if (auftrag) setzeDeckwahl(auftrag);
     },
-    starteWiedereinstieg: (e, p) => {
+    wiedereinstieg: (e) => {
+      const punkt = kipppunkt === "suche" ? null : kipppunkt;
       const aktuell = k.standRef.current;
-      const auftrag = k.welt && aktuell && auftragFuer(begegnungVon(e), k.welt.daten, aktuell);
-      if (!auftrag) return;
-      const karten = kartenFuerWiedereinstieg(
-        vorherigeKarten.current,
-        e.gespielteKarten,
-        p,
-        sorten(),
-      );
-      schliesseErgebnis();
-      startePartie(
-        {
-          ...auftrag,
-          // Dieselbe Bedenkzeit wie in der verlorenen Partie (gewählt oder fest).
-          uhr: vorherigeKarten.current?.uhr ?? auftrag.uhr,
-          farbe: amZugIn(p.fen),
-          format: { art: "wiedereinstieg", vorherigeKennung: e.kennung },
-          startstellung: { art: "fen", fen: p.fen },
-        },
-        karten.deck,
-        karten.gespielt,
-        karten.erneuert,
-      );
+      const gespielt = punkt ? kartenAb(e, punkt).gespielt : [];
+      const mitSanduhr =
+        punkt !== null &&
+        aktuell !== null &&
+        k.welt !== null &&
+        sanduhrMoeglich(begegnungVon(e), gespielt, k.welt.daten, aktuell);
+      return {
+        beiWiedereinstieg: (p) => starteWiedereinstieg(e, p, false),
+        ...(mitSanduhr ? { beiSanduhr: (p: Kipppunkt) => starteWiedereinstieg(e, p, true) } : {}),
+      };
     },
     schliesseErgebnis,
     gibOffenePartieAuf: () => {

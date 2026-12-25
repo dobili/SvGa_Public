@@ -36,6 +36,15 @@ describe("Schutzengel", () => {
     expect(schutzengelWacht(null, [])).toBe(false);
   });
 
+  it("ein zweiter Schutzengel wacht, auch wenn der erste ungenutzt ablief", () => {
+    const erster = karten(0);
+    const zweiter = { kennung: SCHUTZENGEL, stufe: "mittel" as const, halbzug: 20 };
+    const beide = { ...erster, gespielt: [...erster.gespielt, zweiter] };
+    const zwanzig = Array.from({ length: 20 }, (_, i) => i % 2 === 0);
+    expect(schutzengelWacht(erster, zwanzig)).toBe(false);
+    expect(schutzengelWacht(beide, zwanzig)).toBe(true);
+  });
+
   it("ist ohne Ambrose gesperrt", () => {
     expect(schutzengelGesperrt({ tiefpunktGesehen: true }, "x.y")).toBe(true);
     expect(schutzengelGesperrt({ tiefpunktGesehen: true, versoehnungGesehen: true }, "x.y")).toBe(

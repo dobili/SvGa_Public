@@ -12,6 +12,7 @@
 import type { Color } from "chessops/types";
 import type { Markierung } from "../../analyse/werkzeug";
 import { engine } from "../../engine/engineDienst";
+import type { Bewerter } from "../../engine/ruhe";
 import type { Partie } from "../../spiel/partie";
 import type { Kartensorte } from "../schnittstelle/karten";
 import { tSpiel } from "../texte/texte";
@@ -21,8 +22,6 @@ import { drohung, waage, werkzeugkarte, type Kartenanzeige } from "./kartenwirku
 /** Rechenzeiten der Karten in Millisekunden (R23: Fingerzeig Tiefe 12). */
 const FINGERZEIG_MS = 1500;
 const FLUESTERN_MS = 2500;
-/** So viele Kandidaten zeigt das Flüstern (wie bisher für beide Flüsterkarten). */
-const KANDIDATEN = 3;
 /** Das Werkzeug der Karte „Abzählen“ (Kapitel 1, Angreifer und Verteidiger zählen). */
 const ZAEHLWERKZEUG = "k1-zaehlen";
 
@@ -46,9 +45,16 @@ export async function fingerzeig(fen: string): Promise<Markierung[]> {
   return uci ? [{ typ: "feld", farbe: "gold", feld: uci.slice(0, 2) }] : [];
 }
 
-/** Flüstern: die besten Kandidaten als Pfeile, ohne Reihenfolge. */
-export async function fluestern(fen: string): Promise<Markierung[]> {
-  const bewertung = await engine.bewerte(fen, FLUESTERN_MS, KANDIDATEN);
+/**
+ * Flüstern: die besten `kandidaten` Züge als Pfeile, ohne Reihenfolge. Die Zahl steht in
+ * karten.json (Flüstern drei, Klares Flüstern zwei; bis 25.12.2026 zeigten beide drei).
+ */
+export async function fluestern(
+  fen: string,
+  kandidaten: number,
+  bewerter: Bewerter = engine,
+): Promise<Markierung[]> {
+  const bewertung = await bewerter.bewerte(fen, FLUESTERN_MS, kandidaten);
   return bewertung.varianten.flatMap((v) => {
     const uci = v.zuege[0];
     return uci
@@ -117,7 +123,7 @@ export async function kartenbild(
     case "fingerzeig":
       return { markierungen: await fingerzeig(fen), text: "" };
     case "fluestern":
-      return { markierungen: await fluestern(fen), text: "" };
+      return { markierungen: await fluestern(fen, wirkung.kandidaten), text: "" };
     case "gefahrenradar":
       // Nur was wirklich in Gefahr ist, mit einer Zeile dazu (gefahrenradar.ts).
       return gefahrenradar(fen, eigene);

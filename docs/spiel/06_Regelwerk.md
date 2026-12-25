@@ -232,7 +232,7 @@ Quellen der Stellungen (`Startstellung`): `abbildung` (Buchabbildung des Clubkap
   Eröffnungsprofil gibt es in der App nicht; die Partienliste genügt. Die Auswahl nach den
   Schwächen des Lesers (Fehlerdatenbank) ist nicht gebaut: Sie bräuchte eine Zuordnung von
   Fehlerarten zu Eröffnungen, die es noch nicht gibt.
-- Karten: wie das Format; Vorgaben nur bei ganzer Partie.
+- Karten: wie das Format; keine Vorgaben (R24: nur aus der Grundstellung, sonst passt die Eröffnung nicht mehr; Entscheidung vom 25.12.2026).
 
 ### Gemeinsam für R13 bis R13c
 
@@ -387,8 +387,9 @@ Daten aus `inhalte/abenteuer/karten.json`; Wirkung als Ablauf der Kartenleiste.
 - Jede Karte (jede Kopie) einmal je Partie; jede gespielte Kopie zählt für die Nadel wie eine eigene Karte (R17). Dauerhafte Karten bleiben im Besitz, Verbrauchskarten werden beim Spielen abgezogen (sofort im Spielstand, `04_Architektur.md`, Abschnitt 3, Schritt 4).
 - Karten „während“: nur wenn der Leser am Zug ist, die Partie läuft und die Engine nicht denkt (`engineDenkt`); höchstens eine Karte je eigenem Zug.
 - `zweiteChance` erst ab dem ersten eigenen Zug, nicht nach Partieende.
+- „Hier nicht“ (25.12.2026): Gilt das Werkzeug einer Karte in der Stellung nicht, sagt sie nur, warum, und bleibt in der Hand: kein Einsatz, kein Verbrauch, keine gespielte Karte, keine Folge für die Nadel, und im selben Zug darf eine andere Karte folgen. Entscheidung und Satz kommen aus der App (`ui/werkzeuge/leerfall.ts`, dazu Turmbegriffe, Elementarmatt und Erkennungsbilder ohne Treffer); ebenso „Was droht?“ im Schach. Eine echte Auskunft kostet: „keine deiner Figuren in Gefahr“, „kein Warnsignal“, „alle vier Faktoren gleich“ (`anbindung/kartenfazit.ts`).
 - Karten „vorher“: werden beim Start angewandt und tragen Halbzug 0 im `Kartenspiel`.
-- `zeitbonus` und Vorgaben nur in ganzen Partien aus der Grundstellung.
+- `zeitbonus` und Vorgaben nur in ganzen Partien aus der Grundstellung (`regeln/karten.ts`, `vorgabeMoeglich`). Sonst liegt die Vorgabe in der Deckwahl grau mit „Nur aus der Grundstellung.“; `oberwelt/partiestart.ts` ersetzt nie eine fremde Startstellung (Kartenprobe 25.12.2026).
 
 ### R24a Refresh (Wunsch des Autors, 6.12.2026)
 
@@ -404,6 +405,7 @@ Daten aus `inhalte/abenteuer/karten.json`; Wirkung als Ablauf der Kartenleiste.
 ### R25 Sanduhr
 
 - Wird beim Angebot des Wiedereinstiegs aus dem Besitz gespielt, nicht aus dem Deck. Zählt nicht als gespielte Karte (R17).
+- Gebaut am 25.12.2026 (`oberwelt/sanduhr.ts`): Knopf „Mit Sanduhr ab hier“ mit „Gold bleibt möglich“ auf der Ergebniskarte. Er steht nur nach einem verlorenen Clubkampf da, solange die Goldnadel dieses Clubs fehlt und bis zum Kipppunkt keine Karte gespielt ist, die für die Nadel zählt; sonst könnte ein Sieg kein Gold mehr geben, und die Karte wäre umsonst.
 - Der Vertrag kennt nur „vorher“ und „während“; nötig ist „nachher“ (Vorschlag V3).
 
 ### R26 Vorgaben: Feld und Spiegelung

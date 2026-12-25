@@ -28,7 +28,7 @@ function zugNummer(k: Kipppunkt): number {
 /**
  * Ergebnis der Partie, knapp (Spielhülle, docs/spiel/18, Abschnitt 4): Ausgang, die neue Nadel und
  * nach einer Niederlage Ambroses Satz zum Kipppunkt mit dem Wiedereinstieg, wo das Regelwerk ihn
- * erlaubt (R14, R15). Zahl der Züge, Karten und Momente stehen nicht mehr hier; sie lenken ab.
+ * erlaubt (R14, R15), im Clubkampf dazu mit der Karte Sanduhr (R25, „Gold bleibt möglich“). Zahl der Züge, Karten und Momente stehen nicht mehr hier; sie lenken ab.
  * Darunter kurze Hinweise zur Wertung (Wunsch des Autors, 8.12.2026): Revanche ohne Münzen, Sieg
  * mit Karte ohne Wertung, Partie gegen einen Bot der App zählt auch in der App.
  * Ist Ambrose nicht da (`ohneAmbrose`, regeln/abwesenheit.ts: Tiefpunkt, nach dem Abschied),
@@ -50,6 +50,8 @@ export function Partieergebniskarte(props: {
   /** Plan des Bildes zum Teilen nach einem gewonnenen Clubkampf; fehlt oder null: kein Knopf. */
   readonly teilbild?: Teilbildplan | null;
   readonly beiWiedereinstieg: (k: Kipppunkt) => void;
+  /** Nur im verlorenen Clubkampf mit einer Sanduhr im Besitz (sanduhr.ts); fehlt: kein Knopf. */
+  readonly beiSanduhr?: (k: Kipppunkt) => void;
   readonly beiWeiter: () => void;
 }) {
   const { ergebnis, kipppunkt } = props;
@@ -99,6 +101,17 @@ export function Partieergebniskarte(props: {
             data-testid="abenteuer-wiedereinstieg"
           >
             {tSpiel("ergebnis.nochEinmal", { zug: zugNummer(kipppunkt) })}
+          </button>
+        )}
+        {mitKipppunkt && props.beiSanduhr && (
+          <button
+            type="button"
+            className="knopf-zweit"
+            onClick={() => props.beiSanduhr?.(kipppunkt)}
+            data-testid="abenteuer-wiedereinstieg-sanduhr"
+          >
+            {tSpiel("ergebnis.mitSanduhr")}
+            <small className="abenteuer-knopfzusatz">{tSpiel("ergebnis.mitSanduhrGold")}</small>
           </button>
         )}
         <button

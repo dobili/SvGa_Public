@@ -10,6 +10,7 @@
  */
 import type { Markierung } from "../../analyse/werkzeug";
 import { AuftragAbgebrochen, engine } from "../../engine/engineDienst";
+import { sanInSprache } from "../../schach/notation";
 import { mitLaufender } from "../../speicher/partien";
 import { aendere } from "../../speicher/speicher";
 import type { Partie } from "../../spiel/partie";
@@ -20,8 +21,8 @@ import type { Gegnerdaten } from "../daten/laden";
 import { nurAnwesenheit } from "../regeln/karten";
 import type { Kartensorte } from "../schnittstelle/karten";
 import type { Partiekarten } from "../schnittstelle/spielstand";
-import { tSpiel } from "../texte/texte";
-import { kartenbild, zurueckOhneErlaubnis } from "./kartenwirken";
+import { spielsprache, tSpiel } from "../texte/texte";
+import { eigeneZuege, kartenbild, zurueckOhneErlaubnis } from "./kartenwirken";
 import { remisangebot, stellungNochGleich } from "./kartenwirkungen";
 import { spieleZeitkarte, type Spruchzeilen } from "./spruchkarte";
 
@@ -44,6 +45,18 @@ export interface Wirkergebnis {
   readonly ergebnis: readonly string[];
   readonly spruch: Spruchzeilen | null;
   readonly markierungen: readonly Markierung[] | null;
+  /**
+   * Eigene Züge der Partie nach der Wirkung, wenn die Karte sie ändert (Mentor-Zug, Zweite Chance).
+   * So lange, bis der Spieler wieder zieht, gilt der Satz der Karte.
+   */
+  readonly eigeneZuege?: number;
+  /**
+   * Halbzug der Stellung nach der Wirkung, wenn die Karte ihn ändert (Zweite Chance). „Eine Karte je
+   * Zug“ zählt dann dort, nicht im zurückgenommenen Zug, den der Spieler gerade neu macht.
+   */
+  readonly halbzug?: number;
+  /** false: Das Werkzeug gilt hier nicht; die Leiste verbucht die Karte dann nicht. */
+  readonly gilt?: false;
 }
 
 /** Ein Ergebnis ohne Anzeige am Brett. */
@@ -51,16 +64,26 @@ function nurText(ergebnis: readonly string[], spruch: Spruchzeilen | null = null
   return { ergebnis, spruch, markierungen: null };
 }
 
-/** Mentor-Zug: der beste Zug der Engine; frei in der Begegnung (R29) nur Ambroses Anwesenheit. */
+/**
+ * Mentor-Zug: der beste Zug der Engine; frei in der Begegnung (R29) nur Ambroses Anwesenheit.
+ * Ambrose nennt seinen Zug („Ich spiele Sf6+.“), und ein goldener Pfeil zeigt ihn, bis der Spieler
+ * wieder zieht: „Schau dir danach an, warum ich so zog“ ging vorher nur aus dem Gedächtnis.
+ */
 async function mentorzug(k: Wirkkontext, sorte: Kartensorte): Promise<Wirkergebnis> {
   if (nurAnwesenheit(k.karten, sorte.kennung)) return nurText([tSpiel("karte.mentorzug.erIstDa")]);
   const fen = k.steuerung.fen;
-  const bewertung = await engine.bewerte(fen, MENTOR_MS, 1);
+  const uci = (await engine.bewerte(fen, MENTOR_MS, 1)).besterZug;
   // Inzwischen gezogen: Die Karte bleibt unverbraucht in der Hand.
   if (!stellungNochGleich(k.partie, neueste(k.partie.id))) throw new AuftragAbgebrochen();
-  const san = bewertung.besterZug ? uciZuSan(fen, bewertung.besterZug) : null;
-  if (san) k.steuerung.spieleLeser(san);
-  return nurText([]);
+  const san = uci ? uciZuSan(fen, uci) : null;
+  if (!uci || !san) return nurText([]);
+  k.steuerung.spieleLeser(san);
+  return {
+    ergebnis: [tSpiel("karte.mentorzug.zug", { zug: sanInSprache(san, spielsprache()) })],
+    spruch: null,
+    markierungen: [{ typ: "pfeil", farbe: "gold", von: uci.slice(0, 2), nach: uci.slice(2, 4) }],
+    eigeneZuege: eigeneZuege(k.partie) + 1,
+  };
 }
 
 /** Remisangebot: Der Gegner nimmt an oder lehnt ab (kartenwirkungen.ts, remisangebot). */
@@ -96,14 +119,21 @@ export async function wirkeKarte(
       ergebnis: anzeige.text ? [anzeige.text] : [],
       spruch: null,
       markierungen: anzeige.markierungen,
+      ...(anzeige.gilt === false ? { gilt: false } : {}),
     };
   }
   switch (sorte.wirkung.art) {
     case "mentorzug":
       return mentorzug(k, sorte);
-    case "zweiteChance":
-      await aendere((d) => ({ ...d, spiel: mitLaufender(d.spiel, zurueckOhneErlaubnis(partie)) }));
-      return nurText([]);
+    case "zweiteChance": {
+      const zurueck = zurueckOhneErlaubnis(partie);
+      await aendere((d) => ({ ...d, spiel: mitLaufender(d.spiel, zurueck) }));
+      return {
+        ...nurText([]),
+        eigeneZuege: eigeneZuege(zurueck),
+        halbzug: zurueck.zuege.length,
+      };
+    }
     case "zeit":
     case "zeitnot": {
       const folge = spieleZeitkarte(partie, sorte, k.gegner, k.spruecheBisher);

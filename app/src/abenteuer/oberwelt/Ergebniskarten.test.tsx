@@ -7,7 +7,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { Wertungshinweis } from "../regeln/wertungshinweis";
-import type { Partieergebnis } from "../schnittstelle/partie";
+import type { Kipppunkt, Partieergebnis } from "../schnittstelle/partie";
 import type { Teilbildplan } from "../teilen/teilbildplan";
 import { Partieergebniskarte } from "./Ergebniskarten";
 
@@ -60,5 +60,29 @@ describe("Knopf „Teilen“ auf der Ergebniskarte", () => {
       mit.replace('<div class="abenteuer-ergebnis-kopf">', "").replace("</p></div>", "</p>"),
     ).toBe(ohne);
     expect(mit).toMatch(/<button[^>]*class="knopf-haupt"[^>]*>Weiter<\/button><\/div><\/section>$/);
+  });
+});
+
+describe("Wiedereinstieg mit Sanduhr (R25, Kartenprobe 25.12.2026)", () => {
+  const KIPPPUNKT = { halbzug: 26, fen: "" } as unknown as Kipppunkt;
+  const mitKnopf = (sanduhr: boolean) =>
+    renderToStaticMarkup(
+      <Partieergebniskarte
+        ergebnis={{ ausgang: "niederlage" } as unknown as Partieergebnis}
+        gegner="Coach Delgado"
+        club={null}
+        neueNadel={null}
+        kipppunkt={KIPPPUNKT}
+        beiWiedereinstieg={() => undefined}
+        {...(sanduhr ? { beiSanduhr: () => undefined } : {})}
+        beiWeiter={() => undefined}
+      />,
+    );
+
+  it("zeigt den zweiten Knopf mit „Gold bleibt möglich“ nur, wo es ihn gibt", () => {
+    expect(mitKnopf(true)).toContain("Mit Sanduhr ab hier");
+    expect(mitKnopf(true)).toContain("Gold bleibt möglich");
+    expect(mitKnopf(false)).not.toContain("Sanduhr");
+    expect(mitKnopf(false)).toContain("Noch einmal von Zug 14");
   });
 });

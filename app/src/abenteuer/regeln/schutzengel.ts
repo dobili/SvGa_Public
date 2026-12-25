@@ -44,9 +44,13 @@ export function schutzgrund(vorher: Wert, nachher: Wert, heldWeiss: boolean): Sc
   return verlust >= SCHWELLE_BAUERN ? "haengt" : null;
 }
 
-/** Der noch wache Schutzengel der Partie oder null. */
+/**
+ * Der zuletzt gespielte, noch nicht ausgelöste Schutzengel der Partie oder null. Der letzte, nicht
+ * der erste: Lief ein erster ungenutzt ab, wachte ein zweiter sonst nie.
+ */
 function wacherEngel(karten: Partiekarten | null): Kartenspiel | null {
-  return karten?.gespielt.find((k) => k.kennung === SCHUTZENGEL && k.ausgeloest !== true) ?? null;
+  const engel = karten?.gespielt.filter((k) => k.kennung === SCHUTZENGEL).at(-1);
+  return engel && engel.ausgeloest !== true ? engel : null;
 }
 
 /**

@@ -38,6 +38,7 @@ import { VariantenAbfrage } from "../ui/bildschirme/VariantenAbfrage";
 import { ANSICHT_VARIANTENKARTE, Variantenkarte } from "../ui/bildschirme/Variantenkarte";
 import { ERSTESCHRITTE } from "../training/ersteschritte/kursvorschlag";
 import { nachgeladen } from "./nachladen";
+import { ladeTeil } from "./teilladen";
 import { ANSICHT_DRUCK } from "../druck/druckwahl";
 import {
   ANSICHT_ABENTEUER,
@@ -62,20 +63,30 @@ const AbenteuerAnsicht = nachgeladen(
 async function spielbereit<P extends object>(
   bildschirm: Promise<ComponentType<P>>,
 ): Promise<ComponentType<P>> {
-  const { mitSpieltexten } = await import("../abenteuer/anbindung/Spielbereit");
+  const { mitSpieltexten } = await ladeTeil(() => import("../abenteuer/anbindung/Spielbereit"));
   return mitSpieltexten(await bildschirm);
 }
 const AufgabenAnsicht = nachgeladen(
   () =>
-    spielbereit(import("../abenteuer/anbindung/AufgabenAnsicht").then((m) => m.AufgabenAnsicht)),
+    spielbereit(
+      ladeTeil(() =>
+        import("../abenteuer/anbindung/AufgabenAnsicht").then((m) => m.AufgabenAnsicht),
+      ),
+    ),
   true,
 );
 const PartieHuelle = nachgeladen(
-  () => spielbereit(import("../abenteuer/anbindung/PartieHuelle").then((m) => m.PartieHuelle)),
+  () =>
+    spielbereit(
+      ladeTeil(() => import("../abenteuer/anbindung/PartieHuelle").then((m) => m.PartieHuelle)),
+    ),
   true,
 );
 const Besprechung = nachgeladen(
-  () => spielbereit(import("../abenteuer/anbindung/Besprechung").then((m) => m.Besprechung)),
+  () =>
+    spielbereit(
+      ladeTeil(() => import("../abenteuer/anbindung/Besprechung").then((m) => m.Besprechung)),
+    ),
   true,
 );
 

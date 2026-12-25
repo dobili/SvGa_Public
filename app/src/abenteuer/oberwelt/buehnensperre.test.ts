@@ -2,8 +2,8 @@
  * Tests für buehnensperre.ts: „Weiter“ wird je Zeile genau einmal frei, wenn alles fertig ist
  * (Vorbehalt des Verifizierers teil22: Flackern beim Einsteigen).
  */
-import { describe, expect, it } from "vitest";
-import { Buehnensperre } from "./buehnensperre";
+import { describe, expect, it, vi } from "vitest";
+import { Buehnensperre, WEG_HOECHSTENS_MS } from "./buehnensperre";
 
 /** Sperre, die jeden Wechsel mitschreibt. */
 function mitProtokoll() {
@@ -42,5 +42,21 @@ describe("Sperre von „Weiter“", () => {
     expect(wechsel).toEqual([true, false, true]);
     neu();
     expect(wechsel).toEqual([true, false, true, false]);
+  });
+
+  it("ein Weg, der nie endet, gibt „Weiter“ nach der Obergrenze frei (N78)", () => {
+    vi.useFakeTimers();
+    const warnung = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { wechsel, sperre } = mitProtokoll();
+    sperre.beginne(WEG_HOECHSTENS_MS);
+    const kurz = sperre.beginne(WEG_HOECHSTENS_MS);
+    kurz();
+    vi.advanceTimersByTime(WEG_HOECHSTENS_MS - 1);
+    expect(wechsel).toEqual([true]);
+    vi.advanceTimersByTime(1);
+    expect(wechsel).toEqual([true, false]);
+    expect(warnung).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+    warnung.mockRestore();
   });
 });

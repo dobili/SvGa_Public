@@ -17,7 +17,7 @@
  * ihrem `#gehe` hervor; am Ziel rückt ihr Auslöser mit; ein `#gehe` in einen Übergang (Name oder
  * Feld) lässt sie dort hinausgehen, statt davor stehen zu bleiben.
  * Abhängigkeiten: phaser, gefuehrterweg.ts, figurbilder.ts, figurensitz.ts, sitzrichtung.ts,
- * auftrittsbild.ts, standlage.ts, stehtiefe.ts.
+ * auftrittsbild.ts, standlage.ts, stehtiefe.ts, heldweg.ts.
  */
 import Phaser from "phaser";
 import { laufname, rennname, standbild, stelleAufKachel } from "./figurbilder";
@@ -39,6 +39,7 @@ import {
 } from "./gefuehrterweg";
 import { fusskachel } from "./heldkoerper";
 import { Heldfuehrung, zielfeldMit } from "./heldfuehrung";
+import { beginneHeldweg, laufenderHeldweg } from "./heldweg";
 import { seitenwahl } from "./vorlauf";
 import { wegpunkte } from "./wegpunkte";
 import {
@@ -203,6 +204,10 @@ export function fuehre(z: Fuehrungszugang, auftrag: Wegauftrag, platz = true): P
   // Neben einer Figur lieber seitlich als direkt darüber oder darunter (feldfrei.ts).
   const stufen = blickAuf ? seitlichGestuft(z.szene, z.held, z.kachel, wer, felder) : [felder];
   const gefunden = sichtbarZuerst([...stufen, weiter], suche, feldVerdeckt(z));
+  // Geht der Held selbst gerade, wartet die Figur, bis er da ist: Zur Seite treten bräche seinen Weg
+  // ab, er käme nie an (Fund N78, Capital Arena, 25.12.2026; heldweg.ts).
+  const heldGeht = gefunden || wer === z.held ? null : laufenderHeldweg(z.szene);
+  if (heldGeht) return heldGeht.then(() => fuehre(z, auftrag, platz));
   // Steht der Held im einzigen Durchgang, tritt er zur Seite, dann geht die Figur (ausweichweg).
   const seite = gefunden || wer === z.held || !platz ? null : seitenschritt(z, wer, auftrag, start);
   if (seite) return seite.then(() => fuehre(z, auftrag, false));
@@ -274,28 +279,31 @@ function fuehreHeld(
     const neu = wegZu(kachelVon(z.held, z.kachel), ziele(z, auftrag, frei).felder, frei);
     return neu ? punkteFuer(z, z.held, neu) : null;
   };
-  return new Promise((fertig) => {
-    const ende = () => {
-      z.setzeFuehrung(null);
-      setzeVorlauf(z.szene, null);
-      if (blick) z.blicke(blick);
-      fertig();
+  // Löst einen noch laufenden Weg ab; dessen Ende ist damit gemeldet (heldweg.ts).
+  const heldweg = beginneHeldweg(z.szene);
+  const ende = () => {
+    if (!heldweg.gilt()) return;
+    z.setzeFuehrung(null);
+    setzeVorlauf(z.szene, null);
+    if (blick) z.blicke(blick);
+    heldweg.fertig();
+  };
+  const [punkte, ziel] = [punkteFuer(z, z.held, weg), zielfeldMit(weg, blick, auftrag)];
+  const andere = () => figurenpunkte(z.szene, z.held);
+  const los = () => {
+    if (!heldweg.gilt()) return;
+    // Begleiter auf dem Weg gehen voraus und treten am Ende zur Seite (vorlauf.ts).
+    const vorlauf = {
+      punkte: [{ x: z.held.x, y: z.held.y }, ...punkte],
+      seite: seitenpunkt(z, weg),
     };
-    const [punkte, ziel] = [punkteFuer(z, z.held, weg), zielfeldMit(weg, blick, auftrag)];
-    const andere = () => figurenpunkte(z.szene, z.held);
-    const los = () => {
-      // Begleiter auf dem Weg gehen voraus und treten am Ende zur Seite (vorlauf.ts).
-      const vorlauf = {
-        punkte: [{ x: z.held.x, y: z.held.y }, ...punkte],
-        seite: seitenpunkt(z, weg),
-      };
-      setzeVorlauf(z.szene, vorlauf);
-      z.setzeFuehrung(new Heldfuehrung(punkte, ziel, ende, neuPlanen, andere));
-    };
-    const verzug = starteBahn(z.szene, z.held, punkte, HELD_TEMPO);
-    if (verzug > 0) z.szene.time.delayedCall(verzug, los);
-    else los();
-  });
+    setzeVorlauf(z.szene, vorlauf);
+    z.setzeFuehrung(new Heldfuehrung(punkte, ziel, ende, neuPlanen, andere));
+  };
+  const verzug = starteBahn(z.szene, z.held, punkte, HELD_TEMPO);
+  if (verzug > 0) z.szene.time.delayedCall(verzug, los);
+  else los();
+  return heldweg.ende;
 }
 
 /** Eine Figur geht Kachel für Kachel, mit Laufanimation, falls ihr Bogen sie hat. */

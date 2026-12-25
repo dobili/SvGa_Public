@@ -54,7 +54,7 @@ import { dialoglage, ruhig } from "./dialoglage";
 import { begleitfigur } from "./begleitkamera";
 import { fahrzeugauftrag } from "./fahrzeugauftrag";
 import { fahrzeugkamera, type Fahrzeugkamera } from "./fahrzeugkamera";
-import { Buehnensperre } from "./buehnensperre";
+import { Buehnensperre, WEG_HOECHSTENS_MS } from "./buehnensperre";
 import { brichAnkunftAb, fahrzeugfahrt, loeseAbfahrt, zeigeHeldWieder } from "./fahrzeugregie";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 
@@ -180,7 +180,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
     // Ohne Zugang (keine Szene) ging die Anweisung früher still verloren (Durchlauf eilig, 9.12.2026).
     if (!zugang) console.warn("Bühne ohne Szene, Anweisung entfällt:", tags.stelle ?? tags.gehe);
     if (!zugang || wege.length === 0) return;
-    const angekommen = sperre.beginne();
+    const angekommen = sperre.beginne(WEG_HOECHSTENS_MS);
     const fertig = Promise.all(
       wege.map((w) => (w.nebenbei ? void fuehre(zugang, w) : fuehre(zugang, w))),
     );

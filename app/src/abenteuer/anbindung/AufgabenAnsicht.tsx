@@ -27,7 +27,7 @@
  * wenn der Leser einen Hinweis geholt oder einen Fehlversuch gemacht hat, in jeder Runde; „Ich
  * komme nicht drauf“ zählt falsch. Buchrätsel werten weiter nur „richtig auf Anhieb“.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ladeZusatzaufgaben } from "../../daten/laden";
 import { ladeEndspiele, ladeFallen, ladeStrukturen, ladeTaktik } from "../../daten/trainerdaten";
 import { t } from "../../i18n/sprache";
@@ -121,6 +121,11 @@ function Runde({
     // Einmal, wenn die letzte Aufgabe beginnt.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, anzahl]);
+  // Jede Aufgabe beginnt oben: Quer rollt man zum Hinweis, und das nächste Brett stand sonst
+  // eine Reihe zu hoch (englischer Durchlauf, 25.12.2026).
+  useLayoutEffect(() => {
+    if (window.scrollY > 0) window.scrollTo(0, 0);
+  }, [index]);
   // „Ich komme nicht drauf“ (R4): Die nächste falsche Antwort ist die gezeigte Lösung.
   const loesungGezeigt = useRef(false);
   // Aufgaben mit geholtem Hinweis oder Fehlversuch: gelöst zählen sie „mit Hilfe“ (R31).

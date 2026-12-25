@@ -37,27 +37,37 @@ export function fesselndeFigur(brett: Board, feld: Square, ziel: Square): Square
 }
 
 /**
- * Die direkten Angreifer und Verteidiger eines Feldes, die an ihren König gefesselt sind und dort
- * deshalb nicht schlagen dürfen, je mit der fesselnden Figur.
+ * Alle Figuren beider Seiten, die beim Abtausch auf einem Feld zum Zug kommen können: die direkten
+ * und die, deren Linie erst frei wird, wenn davor jemand schlägt, auch durch eine gegnerische Figur.
+ */
+function moeglicheSchlaeger(brett: Board, ziel: Square): SquareSet {
+  let bekannt = SquareSet.empty();
+  for (;;) {
+    const belegung = brett.occupied.diff(bekannt);
+    const neue = (["white", "black"] as const).flatMap((farbe) =>
+      direkteAngreifer(brett, ziel, farbe, belegung, bekannt),
+    );
+    if (neue.length === 0) return bekannt;
+    bekannt = neue.reduce((menge, figur) => menge.with(figur.feld), bekannt);
+  }
+}
+
+/**
+ * Die Angreifer und Verteidiger eines Feldes, die an ihren König gefesselt sind und dort deshalb
+ * nicht schlagen dürfen, je mit der fesselnden Figur.
  *
  * Warum: Das Zählwerkzeug (k1-zaehlen) zählt sie mit, darf aber nicht behaupten, sie schlügen zurück.
+ * Das gilt auch für Figuren, die erst im Abtausch frei werden.
  * Regel: Kapitel 2, Abb. 2.25: Der Springer c3 ist an den König e1 gefesselt, 7... Sxe4 geht.
  * Eingaben: Brett, Feld. Ausgabe: gefesselte Figur → Fessler; leer ohne Fesselung.
- * Sonderfall: Figuren in einer Batterie dahinter bleiben außen vor, wie in schlagsperre.
+ * Beispiel: Abb. 3.59, a1: Der Läufer c3 deckt den Turm durch die Dame b2 hindurch, ist aber durch
+ * den Läufer b4 an den König e1 gefesselt; Dxa1 gewinnt den Turm.
  */
 export function gefesseltBeimSchlag(brett: Board, ziel: Square): ReadonlyMap<Square, Square> {
   const gefesselt = new Map<Square, Square>();
-  for (const farbe of ["white", "black"] as const) {
-    for (const { feld } of direkteAngreifer(
-      brett,
-      ziel,
-      farbe,
-      brett.occupied,
-      SquareSet.empty(),
-    )) {
-      const fessler = fesselndeFigur(brett, feld, ziel);
-      if (fessler !== null) gefesselt.set(feld, fessler);
-    }
+  for (const feld of moeglicheSchlaeger(brett, ziel)) {
+    const fessler = fesselndeFigur(brett, feld, ziel);
+    if (fessler !== null) gefesselt.set(feld, fessler);
   }
   return gefesselt;
 }

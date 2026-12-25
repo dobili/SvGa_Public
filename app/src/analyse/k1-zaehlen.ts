@@ -162,7 +162,9 @@ function listenbefund(
  * Regel: Kapitel 2, Abb. 2.25 (Springer c3 an den König e1 gefesselt, 7... Sxe4 geht); Kapitel 1,
  * Abb. 1.12 („Ein gefesselter … Verteidiger zählt weniger“).
  * Eingaben: Brett, Feld, die Rechnung ohne Fesselungen, angreifende Seite. Ausgabe: der Satz zur
- * Bilanz, bei einer Fesselung dazu, wer nicht mitschlägt. Sonderfall: leeres Feld ohne Hinweis.
+ * Bilanz, bei einer Fesselung dazu, wer nicht mitschlägt. Sonderfälle: leeres Feld ohne Hinweis;
+ * eine Figur, die nur durch eine gegnerische hindurch deckt, steht nicht in der Zählung und wird
+ * nicht genannt (Abb. 3.59, a1).
  */
 function fazitMitFesselung(
   brett: Board,
@@ -178,6 +180,8 @@ function fazitMitFesselung(
     .filter((f) => gefesselt.has(f.feld))
     .map((f) => `${figurwort(ROLLENBUCHSTABE[f.rolle])} ${feldname(f.feld)}`);
   const satz = fazitZurBilanz(abtausch(brett, ziel, gesperrt, gefesselt), seite, ziel);
+  // Eine gefesselte Figur hinter einer gegnerischen ist nicht mitgezählt; dann genügt die Bilanz.
+  if (namen.length === 0) return satz;
   return `${satz} ${t("zaehlen.gefesselt", { figuren: aufzaehlung(namen) })}`;
 }
 

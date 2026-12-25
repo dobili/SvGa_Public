@@ -2,10 +2,12 @@
   "entwurf": {
     "app": {
       "de": [
-        "Beim Abzählen von Angreifern und Verteidigern rechnen die Werkzeuge jetzt genauer, auch bei gefesselten Figuren."
+        "Beim Abzählen von Angreifern und Verteidigern rechnen die Werkzeuge jetzt genauer, auch bei gefesselten Figuren.",
+        "„Was ist neu“ erscheint nach einem Update jetzt auf jeder Hauptseite der App."
       ],
       "en": [
-        "When counting attackers and defenders, the tools are now more precise, also with pinned pieces."
+        "When counting attackers and defenders, the tools are now more precise, also with pinned pieces.",
+        "After an update, “What's new” now appears on every main page of the app."
       ]
     },
     "spiel": {
@@ -13,13 +15,21 @@
         "Die Spielkarten im Schach-Abenteuer erklären jetzt genauer, was auf dem Brett los ist, und kosten nichts, wenn sie nichts zu sagen haben.",
         "Im Menü kannst du jetzt auch eine oder zwei Stunden warten.",
         "Ziele in Häusern findest du leichter: Viele Aufgaben beginnen von selbst, sobald du durch die Tür gehst.",
-        "Vögel fliegen sauber auf, Felsränder und Porträts sind ausgebessert, und der Süden hat einen Winter ohne Schnee."
+        "Vögel fliegen sauber auf, Felsränder und Porträts sind ausgebessert, und der Süden hat einen Winter ohne Schnee.",
+        "An jeder Haltestelle und jedem Fahrplan führt „Ansehen“ jetzt zur Reise.",
+        "Das Benefiz-Simultan läuft mit drei Uhren: 15, 8 und 3 Minuten.",
+        "Starke Spieler werden schneller erkannt und bekommen stärkere Gegner; Ambrose stellt dazu eine dritte Aufgabe.",
+        "Mehrere Stellen, an denen es nicht weiterging oder der Pfeil in die Irre führte, sind behoben, darunter Werkstatt und Wüstenzug."
       ],
       "en": [
         "The cards in the chess adventure now explain more precisely what is happening on the board, and cost nothing when they have nothing to say.",
         "In the menu you can now also wait for one or two hours.",
         "Goals inside buildings are easier to find: many tasks start by themselves as soon as you walk through the door.",
-        "Birds take off cleanly, cliff edges and portraits have been touched up, and the south has a winter without snow."
+        "Birds take off cleanly, cliff edges and portraits have been touched up, and the south has a winter without snow.",
+        "At every stop and timetable, “Look” now takes you to the journey.",
+        "The charity simul now runs with three clocks: 15, 8 and 3 minutes.",
+        "Strong players are recognised sooner and get stronger opponents; Ambrose sets a third task for this.",
+        "Several places where the story got stuck or the arrow pointed the wrong way are fixed, including the workshop and the desert train."
       ]
     }
   },

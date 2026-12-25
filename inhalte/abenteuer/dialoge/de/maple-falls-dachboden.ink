@@ -470,7 +470,10 @@ Weiß ist am Zug und setzt in drei Zügen matt. Nimm dir Zeit. #sprecher:ambrose
 }
 Jemand zählt also deine Punkte. Wie hoch ist deine Wertung ungefähr? #sprecher:ambrose #stimmung:nachdenklich
 * [„Unter 1400.“]
-    ~ probeWertung = 9
+    // Es gelten die Punkte, höchstens 1400 (Fund N82, 25.12.2026): Beide Aufgaben davor löst auch ein 900er.
+    {selbsteinschaetzung >= 8:
+        ~ probeWertung = 9
+    }
     Eine ehrliche Zahl. Mit der kann ich arbeiten. #sprecher:ambrose #stimmung:laechelt
 * [„1400 bis 1700.“]
     ~ probeWertung = 10

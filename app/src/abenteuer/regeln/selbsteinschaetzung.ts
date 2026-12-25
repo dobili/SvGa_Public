@@ -76,7 +76,8 @@ export const STAERKE_JE_PUNKTE: readonly number[] = [
 
 /**
  * Startstärke nach der genannten Wertung (Index minus 9 = Zahl aus Ink), für Leser mit Wertung oder
- * Verein, die beide Aufgaben der Probe lösten (Vorschlag des App-Chats, 25.12.2026): 9 „unter 1400“,
+ * Verein, die beide Aufgaben der Probe lösten (Vorschlag des App-Chats, 25.12.2026): 9 „unter 1400“
+ * (nur bei 8 Punkten, darunter gelten die Punkte: beide Aufgaben löst oft auch ein 900er, Fund N82),
  * 10 „1400 bis 1700“, 11 mehr genannt, aber die dritte Aufgabe verfehlt, 12 „1700 bis 2000“ und
  * 13 „über 2000“, beide nur mit gelöster dritter Aufgabe. Wer es nicht weiß, behält seine Punkte.
  * Grund: Ein Spieler mit 2200 begann bei 1500 und hatte viele zu leichte Gegner; die Nennung allein

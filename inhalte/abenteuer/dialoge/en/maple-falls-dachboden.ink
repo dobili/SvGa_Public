@@ -469,7 +469,10 @@ It's White's move, and White mates in three. Take your time. #sprecher:ambrose #
 }
 So someone counts your points. Roughly how high is your rating? #sprecher:ambrose #stimmung:nachdenklich
 * [“Under 1400.”]
-    ~ probeWertung = 9
+    // Es gelten die Punkte, höchstens 1400 (Fund N82, 25.12.2026): Beide Aufgaben davor löst auch ein 900er.
+    {selbsteinschaetzung >= 8:
+        ~ probeWertung = 9
+    }
     An honest number. I can work with that. #sprecher:ambrose #stimmung:laechelt
 * [“1400 to 1700.”]
     ~ probeWertung = 10

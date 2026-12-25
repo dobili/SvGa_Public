@@ -254,6 +254,12 @@ describe("Selbsteinschätzung im ersten Gespräch mit Ambrose", () => {
       expect([0, 1, 2, 3].map((a) => start(2, a))).toEqual([1400, 1550, 1600, 1600]);
     });
 
+    it(`hebt mit „unter 1400“ niemanden über seine Punkte (${sprache}, Fund N82)`, () => {
+      // En passant ja, online mit Wertung, beide gelöst: 1 + 2 + 4 → 1300, wie bei „Weiß ich nicht“.
+      expect(gespraech(sprache, 2, 2, 1, 0).punkte).toEqual([7]);
+      expect(gespraech(sprache, 2, 2).punkte).toEqual([7]);
+    });
+
     it(`stellt die dritte Aufgabe nur mit Wertung und beiden Lösungen (${sprache})`, () => {
       // Freunde oder Computer: beide gelöst, trotzdem keine dritte; im Verein mit nur einer auch nicht.
       expect(gespraech(sprache, 1, 2).runden).not.toContain(SCHWER);

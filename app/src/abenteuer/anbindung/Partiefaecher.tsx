@@ -163,6 +163,7 @@ export function Partiefaecher({
       {gewaehlt && befund && (
         <Kartenblick
           sorte={gewaehlt}
+          frei={nurAnwesenheit(karten, gewaehlt.kennung)}
           ansicht={ansichtVon(befund)}
           grund={befund.grund}
           grundwerte={befund.werte}

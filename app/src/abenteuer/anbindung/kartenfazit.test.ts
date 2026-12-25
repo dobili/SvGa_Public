@@ -8,6 +8,9 @@ import kartendatei from "../../../../inhalte/abenteuer/karten.json";
 import type { Bewerter } from "../../engine/ruhe";
 import { abbildung } from "../../schach/buchabbildungen.testhilfe";
 import type { Kartensorte } from "../schnittstelle/karten";
+import type { Partie } from "../../spiel/partie";
+import type { Partiekarten } from "../schnittstelle/spielstand";
+import { mentoranzeige } from "./kartenablauf";
 import { stimmenDerKarte } from "./kartenstimme";
 import { fluestern } from "./kartenwirken";
 import { drohung, werkzeugkarte } from "./kartenwirkungen";
@@ -108,6 +111,26 @@ describe("Mentor-Zug", () => {
     ambroseDa: true,
     ersterSpruch: false,
   };
+
+  it("steht nach dem Neuladen wieder da, bis der Spieler selbst zieht", () => {
+    const zug = (san: string, von: "leser" | "engine") => ({ san, von });
+    const partie = (zuege: object[]) =>
+      ({ einstellung: { startFen: GRUND }, zuege }) as unknown as Partie;
+    const karten = (dazu: object = {}) =>
+      ({
+        deck: ["mentorzug"],
+        gespielt: [{ kennung: "mentorzug", stufe: "mittel", halbzug: 2, ...dazu }],
+      }) as unknown as Partiekarten;
+    const bisher = [zug("e4", "leser"), zug("e5", "engine"), zug("Nf3", "leser")];
+    const antwort = [...bisher, zug("Nc6", "engine")];
+    for (const zuege of [bisher, antwort]) {
+      const bild = mentoranzeige(partie(zuege), karten());
+      expect(bild?.markierungen).toEqual([{ typ: "pfeil", farbe: "gold", von: "g1", nach: "f3" }]);
+      expect(bild?.text).toBe("Ich spiele Sf3.");
+    }
+    expect(mentoranzeige(partie([...antwort, zug("Bb5", "leser")]), karten())).toBeNull();
+    expect(mentoranzeige(partie(antwort), karten({ frei: true }))).toBeNull();
+  });
 
   it("frei im Halbfinale (R29) spricht Ambrose keine Zugzeile, sonst eine", () => {
     expect(stimmenDerKarte({ ...lage, frei: true })).toEqual([]);

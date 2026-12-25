@@ -13,19 +13,22 @@ import { AuftragAbgebrochen, engine } from "../../engine/engineDienst";
 import { sanInSprache } from "../../schach/notation";
 import { mitLaufender } from "../../speicher/partien";
 import { aendere } from "../../speicher/speicher";
-import type { Partie } from "../../spiel/partie";
-import { uciZuSan } from "../../spiel/zuege";
+import { stellungen, type Partie } from "../../spiel/partie";
+import { sanZuUci, uciZuSan } from "../../spiel/zuege";
 import { neueste } from "../../ui/komponenten/partie/botzug";
 import type { Partiesteuerung } from "../../ui/komponenten/partie/usePartie";
 import type { Gegnerdaten } from "../daten/laden";
 import { nurAnwesenheit } from "../regeln/karten";
+import { letztesSpiel } from "../regeln/kartendauer";
 import type { Kartensorte } from "../schnittstelle/karten";
 import type { Partiekarten } from "../schnittstelle/spielstand";
 import { spielsprache, tSpiel } from "../texte/texte";
 import { eigeneZuege, kartenbild, zurueckOhneErlaubnis } from "./kartenwirken";
-import { remisangebot, stellungNochGleich } from "./kartenwirkungen";
+import { remisangebot, stellungNochGleich, type Kartenanzeige } from "./kartenwirkungen";
 import { spieleZeitkarte, type Spruchzeilen } from "./spruchkarte";
 
+/** Kennung des Mentor-Zugs in karten.json. */
+const MENTORZUG = "mentorzug";
 /** Rechenzeit des Mentor-Zuges in Millisekunden (R23: Tiefe 14). */
 const MENTOR_MS = 3000;
 
@@ -78,11 +81,36 @@ async function mentorzug(k: Wirkkontext, sorte: Kartensorte): Promise<Wirkergebn
   const san = uci ? uciZuSan(fen, uci) : null;
   if (!uci || !san) return nurText([]);
   k.steuerung.spieleLeser(san);
+  const bild = mentorbild(uci, san);
   return {
-    ergebnis: [tSpiel("karte.mentorzug.zug", { zug: sanInSprache(san, spielsprache()) })],
+    ergebnis: [bild.text],
     spruch: null,
-    markierungen: [{ typ: "pfeil", farbe: "gold", von: uci.slice(0, 2), nach: uci.slice(2, 4) }],
+    markierungen: bild.markierungen,
     eigeneZuege: eigeneZuege(k.partie) + 1,
+  };
+}
+
+/**
+ * Pfeil und Satz des Mentor-Zugs nach dem Neuladen: Der Zug steht in der Partie an dem Halbzug, in
+ * dem die Karte gespielt wurde. Null, wenn der Spieler danach selbst gezogen hat, die Karte frei war
+ * (R29, kein Zug) oder der Zug fehlt.
+ * Beispiel: im Halbzug 10 gespielt, Ambrose zog Lxc3, der Gegner antwortete → Pfeil d2–c3 und „Ich
+ * spiele Lxc3.“
+ */
+export function mentoranzeige(partie: Partie, karten: Partiekarten): Kartenanzeige | null {
+  const spiel = letztesSpiel(karten, MENTORZUG);
+  if (!spiel || spiel.frei === true) return null;
+  const zug = partie.zuege[spiel.halbzug];
+  if (!zug || partie.zuege.slice(spiel.halbzug + 1).some((z) => z.von === "leser")) return null;
+  const uci = sanZuUci(stellungen(partie)[spiel.halbzug] ?? "", zug.san);
+  return uci ? mentorbild(uci, zug.san) : null;
+}
+
+/** Was der Mentor-Zug zeigt: ein goldener Pfeil und Ambroses Satz. */
+function mentorbild(uci: string, san: string): Kartenanzeige {
+  return {
+    markierungen: [{ typ: "pfeil", farbe: "gold", von: uci.slice(0, 2), nach: uci.slice(2, 4) }],
+    text: tSpiel("karte.mentorzug.zug", { zug: sanInSprache(san, spielsprache()) }),
   };
 }
 

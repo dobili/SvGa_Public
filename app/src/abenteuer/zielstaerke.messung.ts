@@ -9,6 +9,7 @@
  * Phase, mit der Zielstärke des Laufs. Aufruf (im Ordner app/, nie zwei Läufe zugleich):
  *   ZIELSTAERKE=1500,1650,1800 ZIELSTAERKE_PARTIEN=24 npx vitest run --silent=false \
  *     --disable-console-intercept --config vitest.messung.config.ts src/abenteuer/zielstaerke.messung.ts
+ * Anderer Gegner: ZIELSTAERKE_BEGEGNUNG=desertSprings.clubkampf (ohne Versatz je Phase).
  * Ergebnis nach buch/arbeit/zielstaerke/ (nur lokal), dazu eine Zeile je Zielstärke.
  * Abhängigkeiten: begegnungsmessung.testhilfe.ts, engine/botstaerke.ts, regeln/gegnerstaerke.ts.
  */
@@ -22,7 +23,7 @@ import { nodeEngine } from "../engine/nodeEngine.testhilfe";
 import { erwartung } from "../spiel/wertung";
 import { einstellungDer, spiele, WURZEL, type Messpartie } from "./begegnungsmessung.testhilfe";
 
-const BEGEGNUNG = "ironwood.clubkampf";
+const BEGEGNUNG = process.env.ZIELSTAERKE_BEGEGNUNG ?? "ironwood.clubkampf";
 /** E des Laufs: unter 1400, damit der Vorsprung (R4a) nicht gesenkt wird. */
 const EINGANG = 1000;
 const LESER_JE_ZIEL = 4;

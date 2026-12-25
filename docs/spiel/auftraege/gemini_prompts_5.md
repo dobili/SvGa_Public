@@ -7,8 +7,8 @@ Lastkahn aus Teil 4. **Diese Liste nennt nur, was in keinem Paket steckt.** Teil
 ## So geht es (wie bei Teil 4)
 
 1. Je Prompt ein **neuer** Gemini-Chat, den gemeinsamen Kopf davor.
-2. **Jedem Prompt `ki-roh/stilvorlage.png` beilegen** (neue Fassung vom 12.11.2026: oben die Farbleiste,
-   in der Mitte ein öffentliches Vorschaubild von LimeZu als Zielstil, unten eigene Bilder im Maßstab).
+2. **Jedem Prompt `ki-roh/stilvorlage.png` beilegen** (neue Fassung vom 12.11.2026, im privaten
+   Repository).
 3. Vor dem Hochladen prüfen:
    - Gemini hat **nichts aus der Stilvorlage abgezeichnet** (Farbleiste, Lastwagen, Bagger, Tiere);
    - Hintergrund ist reines Magenta, kein Raster, keine Schrift;

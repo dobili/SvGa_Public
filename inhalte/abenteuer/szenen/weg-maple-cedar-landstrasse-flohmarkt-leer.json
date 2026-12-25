@@ -643,6 +643,196 @@
     },
     {
       "moebel": "ccMais",
+      "feld": [67, 0],
+      "versatz": [-47, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [77, 0],
+      "versatz": [-47, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [87, 0],
+      "versatz": [-47, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [56, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [58, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [60, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [62, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [66, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [68, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [70, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [72, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [76, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [78, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [80, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [82, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [86, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [88, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [90, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [92, 0],
+      "versatz": [0, 0]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [67, 1],
+      "versatz": [-47, 7]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [77, 1],
+      "versatz": [-47, 7]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [87, 1],
+      "versatz": [-47, 7]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [56, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [58, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [60, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [62, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [66, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [68, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [70, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [72, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [76, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [78, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [80, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [82, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [86, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [88, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [90, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
+      "feld": [92, 0],
+      "versatz": [0, 27]
+    },
+    {
+      "moebel": "ccMais",
       "feld": [56, 2],
       "versatz": [0, 27]
     },

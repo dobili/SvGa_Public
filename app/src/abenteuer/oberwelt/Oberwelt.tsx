@@ -83,7 +83,7 @@ export function Oberwelt() {
   const runden = useAufgabenrunde(k, partie);
   const { rundenergebnis, offeneRunde, gedaechtnis } = runden;
   const dialoge = useDialogende(k, partie, runden);
-  const { dialog, oeffneDialog, vorfuehrung, offenerLaden, abspann, reisen, setzeReisen } = dialoge;
+  const { dialog, oeffneDialog, vorfuehrung, offenerLaden, reisen, setzeReisen } = dialoge;
   // Rückmeldung nach dem Ergebnis: der Dialog, der die Folge gestartet hat (nachergebnis.ts).
   const rueck = nachErgebnis(k, oeffneDialog);
   const ortDesHelden = welt?.ort.kennung ?? null;

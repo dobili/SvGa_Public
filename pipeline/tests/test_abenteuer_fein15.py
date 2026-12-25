@@ -153,8 +153,8 @@ AUSNAHMEN_FEINER = {2.0: 109, 2.5: 183}
 # Wärterhaus im Epilog (wr12WaerterhausOffen, gleiche Dichte wie das vernagelte). Am 25.12.2026
 # kamen die größere Fabrikruine und der neue Kutter am Kanalweg dazu (Befunde des Autors: Maßstab zu klein,
 # zu grob verpixelt), dazu die neue Dorflinde von Lockport (Befund: wirkt wie ein Abziehbild).
-# Durchsicht Akt 1 (25.12.2026): zwei Häuschen und zwei Teppiche in Maple Falls, Bootsschuppen in Cedar Creek (2 Einträge),
-# zwei Brüstungen der Steinbrücke im Park.
+# Durchsicht Akt 1 (25.12.2026): zwei Häuschen und zwei Teppiche in Maple Falls, Bootsschuppen in Cedar
+# Creek (2 Einträge), zwei Brüstungen der Steinbrücke im Park.
 ANDERTHALB = 253
 
 

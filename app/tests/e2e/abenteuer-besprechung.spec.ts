@@ -250,6 +250,13 @@ test.describe("schmal quer", () => {
     expect(lage.schmal).toBeGreaterThanOrEqual(32);
     expect(lage.rollt).toBeLessThanOrEqual(0);
     expect(lage.oben).toBeGreaterThanOrEqual(0);
+    // Auch die lange Frage ist ganz zu lesen, ohne zu rollen (Fund N81).
+    const satz = page.locator(".abenteuer-besprechung-blase p").filter({ visible: true });
+    for (let i = 0; i < 4 && !(await satz.innerText()).includes("besseren Weg zeigen"); i += 1)
+      await page.getByTestId("abenteuer-besprechung-naechste").click();
+    await expect(satz).toContainText("besseren Weg zeigen");
+    expect(await satz.evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
+    if (fotos) await page.screenshot({ path: `${fotos}/besprechung-568-frage.png` });
   });
 });
 

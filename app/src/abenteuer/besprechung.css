@@ -97,6 +97,14 @@
     flex-shrink: 0;
   }
 
+  /* Die schmale Spalte bricht mehr um als hoch: sechs etwas engere Zeilen ganz, und bei noch
+     längeren Sätzen zeigt der Anschnitt der siebten, dass es weitergeht (Fund N81: „Soll ich dir den
+     besseren Weg zeigen?“ lag verdeckt, und nichts deutete darauf hin). */
+  .abenteuer-besprechung-blase p {
+    max-height: calc(6.4 * 1.25em);
+    line-height: 1.25;
+  }
+
   .abenteuer-besprechung-blase .abenteuer-dialog-portraet {
     zoom: 0.6;
   }

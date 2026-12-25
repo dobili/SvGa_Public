@@ -25,6 +25,24 @@
   },
   "versionen": [
     {
+      "version": "0.4.31",
+      "datum": "2026-12-25",
+      "app": {
+        "de": [
+          "Im Profil passen lange Namen der Extras jetzt auch auf schmalen Bildschirmen in ihre Kachel."
+        ],
+        "en": ["In the profile, long names of extras now fit their tile on narrow screens too."]
+      },
+      "spiel": {
+        "de": [
+          "Im Schach-Abenteuer blieb ein Gespräch in der Halle der Capital Arena stehen; das ist behoben, das Halbfinale beginnt wieder."
+        ],
+        "en": [
+          "In the chess adventure, a conversation in the Capital Arena hall got stuck; this is fixed, and the semi-final starts again."
+        ]
+      }
+    },
+    {
       "version": "0.4.30",
       "datum": "2026-12-25",
       "app": {

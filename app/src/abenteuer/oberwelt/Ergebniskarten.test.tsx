@@ -52,13 +52,13 @@ describe("Knopf „Teilen“ auf der Ergebniskarte", () => {
     expect(zeichne()).not.toContain("abenteuer-ergebnis-kopf");
   });
 
-  it("stellt mit Plan nur die Kopfzeile dazu; „Weiter“ bleibt letztes Kind der Karte", () => {
+  it("stellt mit Plan nur die Kopfzeile dazu; „Weiter“ bleibt letzter Knopf der Karte", () => {
     const ohne = zeichne();
     const mit = zeichne(undefined, PLAN);
     expect(mit).toContain('<div class="abenteuer-ergebnis-kopf"><p><strong>Gewonnen gegen Tom!');
     expect(
       mit.replace('<div class="abenteuer-ergebnis-kopf">', "").replace("</p></div>", "</p>"),
     ).toBe(ohne);
-    expect(mit).toMatch(/<button[^>]*class="knopf-haupt"[^>]*>Weiter<\/button><\/section>$/);
+    expect(mit).toMatch(/<button[^>]*class="knopf-haupt"[^>]*>Weiter<\/button><\/div><\/section>$/);
   });
 });

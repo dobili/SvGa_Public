@@ -15,6 +15,8 @@ import { Abbildungssuche } from "../ui/bildschirme/Abbildungssuche";
 import { ErsteSchritte } from "../ui/bildschirme/ErsteSchritte";
 import { Lernpfad } from "../ui/bildschirme/Lernpfad";
 import { Herausforderung } from "../ui/komponenten/teilen/Herausforderung";
+import { Stellungsherausforderung } from "../ui/komponenten/teilen/Stellungsherausforderung";
+import { ANSICHT_STELLUNG } from "../ui/komponenten/teilen/stellungssprung";
 import { ALBUM } from "../ui/komponenten/fundstuecke/album";
 import { Fundstueckalbum } from "../ui/komponenten/fundstuecke/Fundstueckalbum";
 import { BOTALBUM } from "../ui/komponenten/botalbum/botalbum";
@@ -91,6 +93,8 @@ export const ZUSATZANSICHTEN: readonly Zusatzansicht[] = [
   { kennung: ERSTESCHRITTE, Bildschirm: ErsteSchritte },
   // P9: geteilte Aufgabe aus einem Link (ui/komponenten/teilen/Herausforderung.tsx).
   { kennung: "herausforderung", Bildschirm: Herausforderung },
+  // Geschickte Stellung aus einem Link (25.12.2026), Wert: FEN.
+  { kennung: ANSICHT_STELLUNG, Bildschirm: Stellungsherausforderung },
   { kennung: ALBUM, Bildschirm: Fundstueckalbum },
   // Sammelalbum der Bots (6.12.2026), geöffnet aus dem Profil.
   { kennung: BOTALBUM, Bildschirm: Botalbum },

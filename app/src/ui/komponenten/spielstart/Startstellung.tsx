@@ -12,6 +12,7 @@ import { t } from "../../../i18n/sprache";
 import { spielbar } from "../../../spiel/partie";
 import { GRUNDSTELLUNG } from "../../../spiel/stellungsbau";
 import { Brett } from "../../brett/Brett";
+import { Stellungsknopf } from "../teilen/Stellungsknopf";
 import { Stellungseditor } from "./Stellungseditor";
 
 /** Die Startstellung: Grundstellung, Abbildung oder eigene FEN. */
@@ -19,10 +20,13 @@ export function Startstellung({
   fen,
   abbildung,
   setzeFen,
+  schickbar = true,
 }: {
   fen: string;
   abbildung: string | undefined;
   setzeFen: (fen: string) => void;
+  /** Knopf „Freunde herausfordern“; aus bei Probepartien, deren Stellung aus dem Buch sein kann. */
+  schickbar?: boolean;
 }) {
   const [eingabe, setzeEingabe] = useState("");
   const [editor, setzeEditor] = useState(false);
@@ -55,6 +59,8 @@ export function Startstellung({
           <button type="button" className="knopf-zweit" onClick={() => setzeEditor(true)}>
             {t("spielen.aufbauen")}
           </button>
+          {/* Eigene Stellung an Freunde schicken; Abbildungen des Buches bleiben im Buch (E7). */}
+          {schickbar && fen !== GRUNDSTELLUNG && !abbildung && <Stellungsknopf fen={fen} />}
         </>
       )}
       {!editor && (

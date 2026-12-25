@@ -136,7 +136,7 @@ function Probestart({ startFen, probe }: { startFen?: string; probe: Probeherkun
       <p className="hinweis probehinweis" data-testid="probehinweis">
         {t("varianten.probe.hinweis")}
       </p>
-      <Startstellung fen={sw.fen} abbildung={undefined} setzeFen={sw.uebernimm} />
+      <Startstellung fen={sw.fen} abbildung={undefined} setzeFen={sw.uebernimm} schickbar={false} />
       {spielbar(sw.fen) && <Schnellstart sw={sw} vorbelegt={false} probe />}
     </div>
   );

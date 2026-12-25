@@ -13,8 +13,10 @@ import { useState } from "react";
 import { useNavigation } from "../../../app/navigationsKontext";
 import type { Ansicht } from "../../../app/stapel";
 import { t } from "../../../i18n/sprache";
+import { varianteDerEinstellung } from "../../../spiel/appvariante";
 import { spielbar, type Partie } from "../../../spiel/partie";
 import { alsProbewert } from "../../../spiel/probepartie";
+import { Stellungsknopf } from "../teilen/Stellungsknopf";
 import { Blatt } from "../spielstart/Blatt";
 import { Folgenwahl } from "./Folgenwahl";
 import { useFolgenwahl, type Folgenstand } from "./folgenstand";
@@ -23,17 +25,22 @@ import { alsWert, varianteAnsicht } from "./variantenwert";
 
 const SYMBOL = 18;
 
-/** Inhalt des Blatts: Schalter (nur ausgewertet), Öffnen, Von hier spielen, eigene Varianten. */
+/**
+ * Inhalt des Blatts: Schalter (nur ausgewertet), Öffnen, Von hier spielen, Freunde herausfordern
+ * (`schickbar`: die Stellung für den Link, sonst null), eigene Varianten.
+ */
 function Gabelwahl({
   id,
   ausgewertet,
   beiOeffnen,
   beiSpielen,
+  schickbar,
 }: {
   id: string;
   ausgewertet: boolean;
   beiOeffnen: (folgen: Folgenstand) => void;
   beiSpielen: (() => void) | null;
+  schickbar: string | null;
 }) {
   // Vorab an (Rückmeldungen des Autors, 1.11.2026); abwählen geht weiter.
   const [folgen, setzeFolgen] = useFolgenwahl();
@@ -52,6 +59,7 @@ function Gabelwahl({
           <Play size={SYMBOL} aria-hidden="true" /> {t("varianten.vonHierSpielen")}
         </button>
       )}
+      {schickbar && <Stellungsknopf fen={schickbar} />}
       <Variantenzahl quelle={{ art: "partie", id }} />
     </div>
   );
@@ -88,6 +96,10 @@ export function PartieGabel({ partie, stelle, fen, ausgewertet }: Gabeleingaben)
       ausgewertet={ausgewertet}
       beiOeffnen={oeffne}
       beiSpielen={spielbar(fen) ? spiele : null}
+      // Nur gewöhnliches Schach, und keine Partie ab einer Abbildung des Buches (E7).
+      schickbar={
+        varianteDerEinstellung(partie.einstellung) || partie.einstellung.abbildung ? null : fen
+      }
     />
   );
   return (

@@ -71,4 +71,23 @@ describe("zielruhe", () => {
     expect(zielruhe(stand(3), daten, ablaeufe)).toBe(tSpiel("ruht.person", { name, um: 7 }));
     expect(zielruhe(stand(12), daten, ablaeufe)).toBeNull();
   });
+
+  it("nennt die verfolgte Quest, wenn nur ihr Ziel schläft (Céleste, N77)", () => {
+    const quest = quests.quests.find((q) => q.kennung === "portDelacroix.wiederaufbau");
+    const titel = tSpiel(quest?.titel ?? "");
+    const satz = tSpiel("ruht.quest", { titel, wann: tSpiel("ruht.morgen") });
+    const stand = (stunde: number, verfolgteQuest: string | null) =>
+      ({
+        // „Was jetzt?“ meint das Brett im Zimmer; ein Ding schläft nie.
+        dialogvariablen: { ersterAbendGesehen: true },
+        quests: [
+          { kennung: "portDelacroix.wiederaufbau", schritt: 1, angenommen: "", erledigt: null },
+        ],
+        verfolgteQuest,
+        spieluhr: stunde * MINUTEN,
+      }) as unknown as Abenteuerstand;
+    expect(zielruhe(stand(23, quest?.kennung ?? ""), daten, ablaeufe)).toBe(satz);
+    expect(zielruhe(stand(12, quest?.kennung ?? ""), daten, ablaeufe)).toBeNull();
+    expect(zielruhe(stand(23, null), daten, ablaeufe)).toBeNull();
+  });
 });

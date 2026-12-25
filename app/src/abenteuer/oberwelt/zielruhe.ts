@@ -5,35 +5,55 @@
  *
  * Beispiel: Schritt „Partie gegen Sam“, 3 Uhr → „bis zum Morgen“; Verabredung an der Stahlbrücke in
  * Ironwood, 23 Uhr → „am Abend, bis elf“ (`ruht_text` der Figur in orte.json).
- * Rolle im Gesamtbild: reine Regel für TagebuchSeiten.tsx und useWarten.tsx. Abhängigkeiten:
+ * Rolle im Gesamtbild: reine Regel für TagebuchSeiten.tsx, useWarten.tsx, useZielhinweis.ts. Abhängigkeiten:
  * regeln/nachtsheim.ts, regeln/tagesablauf.ts, regeln/spieluhr.ts, zielsuche.ts.
  */
 import type { Ortdaten, Spieldaten } from "../daten/laden";
 import { erfuellt } from "../regeln/bedingung";
 import { variablenAusBesitz } from "../regeln/dialogvariablen";
 import { geschichteRuht, hatNachtszene } from "../regeln/nachtsheim";
+import { verfolgteLaufendeQuest } from "../regeln/verfolgung";
 import { stundeJetzt } from "../regeln/spieluhr";
 import { personenDerFiguren, type Tagesablaeufe } from "../regeln/tagesablauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { fehlende, istDort } from "./wiederda";
-import { zielangaben } from "./zielsuche";
+import { verfolgtesZiel, zielangaben, type Zielangabe } from "./zielsuche";
 
 /** Der Satz für alle ohne eigenen `ruht_text`. */
 const BIS_MORGEN = "ruht.morgen";
 
 /**
- * Der Satz, wann das nächste Ziel wieder da ist, oder null, wenn es gerade da ist (oder keine Person
- * braucht, etwa das Brett im Zimmer). Ist das Ziel ein Ding, dessen Szene eine Person braucht
- * (`braucht`, Slicks Dosen), sagt er dasselbe wie das Ding selbst (wiederda.ts). Kinder gehen schon um 21 Uhr heim; das weiß erst,
- * wer die Abläufe kennt (`ablaeufe` null: noch nicht geladen, dann zählt die Ruhe der Erwachsenen).
+ * Der Satz, wann das nächste Ziel wieder da ist, oder null, wenn es gerade da ist. Schläft nur das
+ * Ziel der verfolgten Quest, nennt der Satz sie beim Titel (N77, 25.12.2026: Céleste schlief, das
+ * Tagebuch sprach nur von der Hauptquest). Beispiel: „Das Musikhaus“ um 22 Uhr → „„…“: Um diese Zeit
+ * schläft dort alles, bis zum Morgen.“
  */
 export function zielruhe(
   stand: Abenteuerstand,
   daten: Spieldaten,
   ablaeufe: Tagesablaeufe | null,
 ): string | null {
-  const ziel = zielangaben(stand, daten)[0];
+  const naechstes = ruheDesZiels(zielangaben(stand, daten)[0], stand, daten, ablaeufe);
+  if (naechstes !== null) return naechstes;
+  const wann = ruheDesZiels(verfolgtesZiel(stand, daten), stand, daten, ablaeufe);
+  const quest = daten.quests.find((q) => q.kennung === verfolgteLaufendeQuest(stand));
+  if (wann === null || !quest) return wann;
+  return tSpiel("ruht.quest", { titel: tSpiel(quest.titel), wann });
+}
+
+/**
+ * Der Satz, wann dieses eine Ziel wieder da ist, oder null, wenn es gerade da ist (oder keine Person
+ * braucht, etwa das Brett im Zimmer). Ist das Ziel ein Ding, dessen Szene eine Person braucht
+ * (`braucht`, Slicks Dosen), sagt er dasselbe wie das Ding selbst (wiederda.ts). Kinder gehen schon um 21 Uhr heim; das weiß erst,
+ * wer die Abläufe kennt (`ablaeufe` null: noch nicht geladen, dann zählt die Ruhe der Erwachsenen).
+ */
+export function ruheDesZiels(
+  ziel: Zielangabe | null | undefined,
+  stand: Abenteuerstand,
+  daten: Spieldaten,
+  ablaeufe: Tagesablaeufe | null,
+): string | null {
   const kennung = ziel?.ort ?? ziel?.karte?.split(".")[0];
   const ort = daten.orte.find((o) => o.kennung === kennung);
   if (!ort || !ziel?.objekt) return null;

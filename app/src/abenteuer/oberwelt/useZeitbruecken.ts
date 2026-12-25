@@ -9,6 +9,7 @@
  * beginnen sie neu.
  * Abhängigkeiten: kern.ts, eingang.ts, paket/paketlader.ts, ton/tonregie.ts, regeln/zeitbruecken.ts.
  */
+import { imHintergrund } from "../../app/tonruhe";
 import { useEffect, useRef, useState } from "react";
 import { liesPaketJson } from "../paket/paketlader";
 import { tonregie } from "../ton/tonregie";
@@ -130,6 +131,7 @@ export function useZeitbruecken(
   useEffect(() => {
     if (!karte || bruecken.length === 0) return;
     const takt = window.setInterval(() => {
+      if (imHintergrund()) return; // gesperrt oder andere App: keine Spielzeit, kein Gespräch
       const dialog = brueckenschritt(k, karte, bruecken, zustand.current, freiRef.current);
       if (dialog) oeffne.current(dialog);
     }, TAKT_MS);

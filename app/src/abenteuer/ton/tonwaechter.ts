@@ -74,6 +74,11 @@ export class Tonwaechter {
   /** Berührung, nach der der Tonerzeuger noch nicht lief. */
   private vergeblichSeit: number | null = null;
 
+  /** Die Seite geht in den Hintergrund: Dort steht die Uhr des Tonerzeugers gewollt; danach neu messen. */
+  ruhe(): void {
+    this.zuletzt = Number.NEGATIVE_INFINITY;
+  }
+
   /** Jede Sekunde: was jetzt zu tun ist; null heißt nichts (oder auf eine Berührung warten). */
   pruefe(l: Tonlage): Eingriff | null {
     if (l.soll !== this.soll) this.beginneNeu(l.soll);

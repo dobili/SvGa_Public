@@ -336,9 +336,8 @@ export function useWeltladen(k: Oberweltkern, a: Weltanschluss): string | null {
     // schon jetzt: Ein Handy beendet eine Seite im Hintergrund oft ohne Abbau, und der Held stand
     // danach wieder am Eingang der Karte (Spieltest „einstieg“, 15.11.2026).
     const beiSichtwechsel = () => {
-      if (document.visibilityState !== "hidden") return;
-      sichereSitzung(k, karte, begonnen, stand.begonnen);
-      begonnen = Date.now();
+      if (document.visibilityState === "hidden") sichereSitzung(k, karte, begonnen, stand.begonnen);
+      begonnen = Date.now(); // auch beim Zurückkommen: Im Hintergrund zählt keine Spielzeit
     };
     document.addEventListener("visibilitychange", beiSichtwechsel);
     // Speichern im Spielmenü: der Stand von jetzt; er wird gleich geschrieben, die Spielzeit zählt

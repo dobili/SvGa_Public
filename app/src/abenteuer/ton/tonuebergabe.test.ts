@@ -62,8 +62,10 @@ describe("haltTonWach", () => {
     seite.dispatchEvent(new Event("visibilitychange"));
     expect(resume).toHaveBeenCalledTimes(1);
     expect(nachgeladen).toHaveBeenCalledTimes(1);
+    // Im Hintergrund keine Musik für das iPhone, danach wieder (app/tonruhe.ts).
+    expect(gesetzt).toEqual(["playback", "auto", "playback"]);
     lassTonSchlafen();
-    expect(gesetzt).toEqual(["playback", "auto"]);
+    expect(gesetzt).toEqual(["playback", "auto", "playback", "auto"]);
     seite.dispatchEvent(new Event("visibilitychange"));
     seite.dispatchEvent(new Event("click"));
     expect(resume).toHaveBeenCalledTimes(1);

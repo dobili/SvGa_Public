@@ -8,11 +8,12 @@
  * nächste übernimmt ihn, ohne dass er abreißt. Geht es in die Lern-App, blendet er wie bisher gleich
  * aus.
  * Rolle im Gesamtbild: ton/useAbenteuerton.ts meldet Aufbau, Abbau und Stummschalter.
- * Abhängigkeiten: app/sichtbareAnsicht.ts, app/ton.ts, schnittstelle/modul.ts, ton/tonregie.ts,
+ * Abhängigkeiten: app/sichtbareAnsicht.ts, app/ton.ts, app/tonruhe.ts, schnittstelle/modul.ts, ton/tonregie.ts,
  * ton/tonwache.ts, ton/tonprotokoll.ts.
  */
 import { sichtbareZusatzansicht } from "../../app/sichtbareAnsicht";
-import { entsperreTon, halteTonWach, setzeTonsitzung } from "../../app/ton";
+import { entsperreTon, halteTonWach } from "../../app/ton";
+import { setzeTonsitzung } from "../../app/tonruhe";
 import { ANSICHT_ABENTEUER } from "../schnittstelle/modul";
 import { vermerke } from "./tonprotokoll";
 import { tonregie } from "./tonregie";
@@ -32,7 +33,7 @@ let frist: ReturnType<typeof setTimeout> | undefined;
 
 /**
  * Weckt den Ton beim Zurückkommen und bei jeder Berührung und meldet dem iPhone Musik (für
- * Bluetooth-Kopfhörer, app/ton.ts `setzeTonsitzung`), bis das Abenteuer stumm oder verlassen ist:
+ * Bluetooth-Kopfhörer, app/tonruhe.ts `setzeTonsitzung`), bis das Abenteuer stumm oder verlassen ist:
  * Dann läuft die eigene Musik des Spielers ungestört. Schon wach: nichts.
  * Sonderfall: Lässt der Browser den Ton ohne Berührung nicht zu (iPhone), beginnt er mit der nächsten.
  */

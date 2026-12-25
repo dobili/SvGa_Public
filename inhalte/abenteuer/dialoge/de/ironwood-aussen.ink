@@ -102,7 +102,7 @@ Grau, wie Dinge grau sind, die gearbeitet haben. #sprecher:erzaehler
 Reihenhäuser, eins am anderen, mit Treppen vor den Türen. #sprecher:erzaehler #schwenk:iw5Reihenhaus
 Über den Hallen leuchtet der Himmel orange auf. Einen Atemzug später kommt das Geräusch, ein tiefes Fauchen. #sprecher:erzaehler #klang:hochofen #licht:ironwood
 {verbotGesehen:
-    Auf den Gehwegen malen Kinder Schachbretter mit Kreide. Richtige, acht mal acht. #sprecher:erzaehler #schwenk:iw5Kreidebrett
+    Auf den Gehwegen malen Kinder Schachbretter mit Kreide. Richtige, acht mal acht. #sprecher:erzaehler #schwenk:iw25Kreidebrett
     Die können hier zählen. #sprecher:juno #stimmung:laechelt #schwenk:juno
     Ich zähl die Kreidebretter. Ironwood ist ein Brett. #sprecher:juno #stimmung:laechelt
     -> END

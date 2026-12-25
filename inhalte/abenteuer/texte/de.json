@@ -1220,7 +1220,7 @@
   "karte.erkennungsbild.erklaerung": "Steht ein bekanntes Endspielbild auf dem Brett, nenne ich es dir und den Plan, der dazugehört. Ohne Karte vergleichst du die Stellung selbst mit den Bildern, die du kennst. Drei Einsätze je Partie.",
   "karte.elementarmatt.name": "Elementarmatt",
   "karte.elementarmatt.spruch": "Ein Matt mit wenig Material ist eine kleine Kunst.",
-  "karte.elementarmatt.erklaerung": "Ich zeige dir den Kasten, also die Felder, die dem König allein noch bleiben, dazu Züge, die sofort mattsetzen, und Züge, die ihn patt setzen. Ohne Karte denkst du an die Regel: erst der König, dann die Figur. Drei Einsätze je Partie.",
+  "karte.elementarmatt.erklaerung": "Ich zeige dir den Kasten, also die Felder, die dem einzelnen König noch bleiben, dazu Züge, die sofort mattsetzen, und Züge, die ihn patt setzen. Ohne Karte denkst du an die Regel: erst der König, dann die Figur. Drei Einsätze je Partie.",
   "karte.klaresFluestern.name": "Klares Flüstern",
   "karte.klaresFluestern.spruch": "Zwei Wege, mehr nicht. Einer ist der bessere.",
   "karte.klaresFluestern.erklaerung": "Ich flüstere dir nur die zwei stärksten Züge zu, wählen musst du selbst. Ohne Karte suchst du dir selbst zwei Kandidaten und vergleichst sie.",

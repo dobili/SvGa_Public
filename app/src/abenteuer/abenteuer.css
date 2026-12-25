@@ -589,6 +589,7 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   gap: calc(var(--raster) / 2) var(--raster);
 }
 
+.abenteuer-brettzeichen .pfeillegende,
 .abenteuer-brettzeichen .abenteuer-kartenlehre-kennungen {
   color: inherit;
   font-size: inherit;

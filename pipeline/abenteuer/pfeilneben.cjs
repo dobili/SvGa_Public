@@ -9,7 +9,8 @@
 // Vorgehen: Mehrere Spieler (gründlich, eilig, launisch) spielen das Spiel in ihrer Reihenfolge. Je
 // Schritt einer Nebenquest merkt sich das Werkzeug den Stand am Anfang und danach weitere, solange der
 // Schritt offen ist (alle ABSTAND Gespräche). Mit jedem Stand spricht es das Pfeilziel an, wie
-// pfeilziel.cjs. Fund ist ein Schritt, bei dem das Gespräch in einem dieser Stände nichts voranbringt.
+// pfeilziel.cjs. Nach dem Abspann geht jeder Spieler wie die Gesamtsimulation in Nebenorte und zu
+// offenen Quests zurück. Fund ist ein Schritt, bei dem das Gespräch in einem dieser Stände nichts voranbringt.
 //
 // Aufruf aus dem Hauptordner: node pipeline/abenteuer/pfeilneben.cjs [--startwert 1]
 // [--spieler gruendlich,eilig,launisch] [--sekunden 600] [--zeige] [--quest KENNUNG]
@@ -20,7 +21,7 @@
 const fs = require("fs");
 const path = require("path");
 const { ladeWelt, neuerStand } = require("./gesamtsimulation-regeln.cjs");
-const { erkunde } = require("./gesamtsimulation.cjs");
+const { erkunde, nachholen, rueckkehr, SCHRITTE } = require("./gesamtsimulation.cjs");
 const { eiligerSpieler } = require("./ambrose-danach-eilig.cjs");
 const { launischerSpieler } = require("./ambrose-danach-launisch.cjs");
 const { pfeilziel, knotenZu, versuche, abzug } = require("./pfeilziel.cjs");
@@ -91,9 +92,22 @@ function sammle(welt, startwert, spieler, sekunden) {
   if (spieler === "eilig") eiligerSpieler(welt, st);
   if (spieler === "launisch") launischerSpieler(welt, st, startwert);
   st.vorDialog = merke;
-  erkunde(welt, st, Date.now() + sekunden * 1000, 0, merke);
+  const frist = Date.now() + sekunden * 1000;
+  erkunde(welt, st, frist, 0, merke);
+  // Danach wie die Gesamtsimulation: Nebenorte (Bayou) und offene Quests. Ohne das blieben alle
+  // Aufträge ungeprüft, die erst nach dem Abspann beginnen (Kiste sieben, der Name im Stein).
+  nachholen(welt, st, frist, SCHRITTE);
+  rueckkehr(welt, st, frist, SCHRITTE);
   const abgebrochen = [...st.meldungen].some((m) => m.startsWith("Zeitbudget"));
-  return { staende, abgebrochen };
+  // Schritte, die im selben Gespräch beginnen und enden, stehen vor keinem Gespräch an.
+  const erledigt = new Set(
+    st.staende.flatMap((q) =>
+      neben.has(q.k)
+        ? neben.get(q.k).schritte.flatMap((_, i) => (q.fertig || q.i > i ? [`${q.k}#${i}`] : []))
+        : [],
+    ),
+  );
+  return { staende, abgebrochen, erledigt };
 }
 
 /** Prüft einen Schritt mit allen gemerkten Ständen; Ausgabe: Funde je Ziel. */
@@ -125,12 +139,14 @@ function hauptprogramm(liste) {
   const nur = wert("--quest", "");
   const funde = new Map();
   const gesehen = new Set();
+  const ohneHalt = new Set();
   let alle = [];
   for (const spieler of wert("--spieler", "gruendlich,eilig,launisch").split(",")) {
     const welt = ladeWelt();
     alle = welt.quests.filter((q) => !q.haupt).flatMap((q) => q.schritte.map((_, i) => `${q.kennung}#${i}`));
-    const { staende, abgebrochen } = sammle(welt, startwert, spieler, Number(wert("--sekunden", "600")));
+    const { staende, abgebrochen, erledigt } = sammle(welt, startwert, spieler, Number(wert("--sekunden", "600")));
     console.log(`${spieler}: ${staende.size} Schritte${abgebrochen ? ", Zeitbudget erreicht (nicht zu Ende)" : ""}`);
+    for (const schluessel of erledigt) ohneHalt.add(schluessel);
     for (const [schluessel, eintrag] of staende) {
       gesehen.add(schluessel);
       if (AUSNAHMEN[schluessel] || (nur && eintrag.k !== nur)) continue;
@@ -143,7 +159,10 @@ function hauptprogramm(liste) {
   }
   const nie = alle.filter((s) => !gesehen.has(s));
   console.log(`Nebenquestschritte gesehen: ${gesehen.size} von ${alle.length}`);
-  if (nie.length) console.log(`Nie angestanden: ${nie.join(", ")}`);
+  const sofort = nie.filter((s) => ohneHalt.has(s));
+  const fehlt = nie.filter((s) => !ohneHalt.has(s));
+  if (sofort.length) console.log(`Im selben Gespräch erledigt: ${sofort.join(", ")}`);
+  if (fehlt.length) console.log(`Nie angestanden: ${fehlt.join(", ")}`);
   for (const f of funde.values()) {
     console.log(`${f.schluessel}: Pfeil auf ${f.wo} (${f.knoten}) bringt nichts voran [${f.spieler.join(", ")}]`);
     if (liste.includes("--zeige")) console.log(`    ${f.zeilen.slice(0, ZEILEN_IM_BERICHT).join("\n    ")}`);

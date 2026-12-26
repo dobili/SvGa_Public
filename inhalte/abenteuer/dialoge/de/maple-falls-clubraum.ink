@@ -18,7 +18,6 @@ EXTERNAL schreibeTagebuch(name)
 EXTERNAL gibKarte(kennung)
 
 VAR zuegeMapleFallsSamPartie = 0
-VAR zuegeMapleFallsVictor = 0
 VAR serieMapleFallsClubkampf = 0
 VAR hatKarteGefahrenradar = false
 VAR rivalin = false
@@ -671,7 +670,7 @@ Frag mich jetzt nichts. #sprecher:ambrose #stimmung:still
 ~ setzeSzene("akt1.victorNiederlage")
 Irgendwann lehnt {rv_er} sich einen Fingerbreit zurück. #sprecher:erzaehler #gehe:victorClub>held;haleClub>held
 Das genügt. #sprecher:victor #stimmung:bitter
-{zuegeMapleFallsVictor > 0 and zuegeMapleFallsVictor < 13:Das war verloren, bevor du es gemerkt hast.|Du hast in Zug zwölf verloren. Den Rest hast du nur nicht gemerkt.} #sprecher:victor #stimmung:kalt
+Du hast in Zug zwölf verloren. Den Rest hast du nur nicht gemerkt. #sprecher:victor #stimmung:kalt
 {rv_Er} räumt die Figuren ein, jede in ihr Fach. {rv_Er} gibt dir nicht die Hand. #sprecher:erzaehler
 Gut gespielt, {rivale}. Nächstes Mal schneller, ja? #sprecher:grahamHale #stimmung:nachdenklich
 Wir haben heute Abend noch einen Termin. #sprecher:grahamHale #stimmung:nachdenklich

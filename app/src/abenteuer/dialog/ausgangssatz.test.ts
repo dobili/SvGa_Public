@@ -187,7 +187,6 @@ const FAELLE: readonly Fall[] = [
 
 /** Sätze, die eine lange Partie voraussetzen: Knoten, Begegnung, Satz (de, en), kurze Zugzahl. */
 const LAENGEN: readonly (readonly [string, string, string, RegExp, RegExp, number])[] = [
-  ["maple-falls-clubraum", "victor_niederlage", "MapleFallsVictor", /Zug zwölf/, /move twelve/, 12],
   [
     "maple-falls-clubraum",
     "sam_partie_danach",

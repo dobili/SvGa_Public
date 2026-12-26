@@ -1,4 +1,6 @@
 {
+  "sc26BlockhuetteKamin": [0, 10, 120, 142],
+  "pd26HausGruenFlut": [9, 0, 113, 88],
   "cc12RoboterHalb": [1, 0, 15, 18],
   "ccSchachbrett": [0, 0, 17, 14],
   "ci8Gitter": [0, 1, 48, 32],

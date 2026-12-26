@@ -82,6 +82,11 @@ describe("Dialogvariablen aus Ergebnissen", () => {
     ).toBe(30);
   });
 
+  it("zählt eine Aufgabe vor dem ersten Zug als kurze Partie, nicht als unbekannte (N94)", () => {
+    const danach = variablenNachPartie("siliconBay.theoPartie", "niederlage", {}, 0, "aufgabe");
+    expect(danach.zuegeSiliconBayTheoPartie).toBe(1);
+  });
+
   it("merkt bestandene Runden unter dem Namen der Runde", () => {
     expect(variablenNachRunde("mapleFalls.reiheSam", true)).toEqual({
       reiheSamBestanden: true,

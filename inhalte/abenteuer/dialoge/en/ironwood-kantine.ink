@@ -19,6 +19,7 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 EXTERNAL gibKarte(kennung)
 
+VAR endeIronwoodMama = ""
 VAR serieIronwoodClubkampf = 0
 VAR zuegeIronwoodClubkampf = 0
 VAR clubkampfIronwoodAngesagt = false
@@ -456,13 +457,13 @@ She looks at the pieces, one after another, as if she had to remember their name
 ~ mamaSpielt = true
 {ausgangIronwoodMama:
 - "sieg":
-    You played it to the end. You won. #sprecher:erzaehler
+    {endeIronwoodMama == "aufgabe":Mom lays down her king.|You played it to the end.} You won. #sprecher:erzaehler
     It's the only thing that day that doesn't matter. #sprecher:erzaehler
 - "remis":
     You played it to the end. A draw. #sprecher:erzaehler
     It's the only thing that day that doesn't matter. #sprecher:erzaehler
 - else:
-    You played it to the end. Mom won. #sprecher:erzaehler
+    {endeIronwoodMama == "aufgabe":You lay down your king.|You played it to the end.} Mom won. #sprecher:erzaehler
     It's the only thing that day that doesn't matter. #sprecher:erzaehler
 }
 {turnierheftBekommen: -> heft_satz ->}

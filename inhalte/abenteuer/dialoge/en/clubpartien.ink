@@ -2,6 +2,14 @@
 
 EXTERNAL beginnePartie(begegnung)
 
+CONST KURZE_PARTIE = 15
+VAR zuegeSummitCityHaraldsenPartie = 0
+VAR zuegeSummitCityKitPartie = 0
+VAR zuegeDesertSpringsTomasPartie = 0
+VAR zuegePortDelacroixLouPartie = 0
+VAR zuegePortDelacroixRemyPartie = 0
+VAR zuegeSiliconBayNovaPartie = 0
+VAR zuegeSiliconBayTheoPartie = 0
 VAR held = "You"
 VAR ausgangSiliconBayTheoPartie = ""
 VAR ausgangSiliconBayNovaPartie = ""
@@ -27,7 +35,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
     A draw. Statistically correct, but I want a winner. #sprecher:theo #stimmung:nachdenklich
 - else:
     Theo types something in. #sprecher:erzaehler
-    Sixty-eight percent. You rushed the middlegame. #sprecher:theo #stimmung:nachdenklich
+    {zuegeSiliconBayTheoPartie > 0 and zuegeSiliconBayTheoPartie < KURZE_PARTIE:Not enough moves. I can't measure anything with that.|Sixty-eight percent. You rushed the middlegame.} #sprecher:theo #stimmung:nachdenklich
 }
 + [“One more.”]
     ~ beginnePartie("siliconBay.theoPartie")
@@ -46,7 +54,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     A draw. We saw through each other. #sprecher:nova #stimmung:laechelt
 - else:
-    You missed the third trap. Almost nobody sees that one. #sprecher:nova #stimmung:laechelt
+    {zuegeSiliconBayNovaPartie > 0 and zuegeSiliconBayNovaPartie < KURZE_PARTIE:Over already? I still had two traps left.|You missed the third trap. Almost nobody sees that one.} #sprecher:nova #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("siliconBay.novaPartie")
@@ -65,7 +73,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     A draw. Nobody got through. #sprecher:remy #stimmung:neutral
 - else:
-    My attack got through. This time. #sprecher:remy #stimmung:laechelt
+    {zuegePortDelacroixRemyPartie > 0 and zuegePortDelacroixRemyPartie < KURZE_PARTIE:That fast? I hadn't even taken a breath.|My attack got through. This time.} #sprecher:remy #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("portDelacroix.remyPartie")
@@ -84,7 +92,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     A draw. Two good bishops, neither gives way. #sprecher:lou #stimmung:laechelt
 - else:
-    Mine this time. Take a look at where your bishop was. And whether your pawns were in its way. #sprecher:lou #stimmung:nachdenklich
+    {zuegePortDelacroixLouPartie > 0 and zuegePortDelacroixLouPartie < KURZE_PARTIE:Done already? My plan was just getting started.|Mine this time. Take a look at where your bishop was. And whether your pawns were in its way.} #sprecher:lou #stimmung:nachdenklich
 }
 + [“One more.”]
     ~ beginnePartie("portDelacroix.louPartie")
@@ -103,7 +111,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     A draw. My defense holds, so does your attack. #sprecher:tomas #stimmung:laechelt
 - else:
-    If you sacrifice, you have to calculate it through. Mira always tells me that too. #sprecher:tomas #stimmung:laechelt
+    {zuegeDesertSpringsTomasPartie > 0 and zuegeDesertSpringsTomasPartie < KURZE_PARTIE:That was just the starter. The engine wasn't even running yet.|If you sacrifice, you have to calculate it through. Mira always tells me that too.} #sprecher:tomas #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("desertSprings.tomasPartie")
@@ -142,7 +150,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     A draw. Neither gets past. #sprecher:kit #stimmung:nachdenklich
 - else:
-    Mine this time. And in the endgame: count the squares before you run. #sprecher:kit #stimmung:laechelt
+    {zuegeSummitCityKitPartie > 0 and zuegeSummitCityKitPartie < KURZE_PARTIE:Mine this time. We didn't even make it to the endgame.|Mine this time. And in the endgame: count the squares before you run.} #sprecher:kit #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("summitCity.kitPartie")
@@ -161,7 +169,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     A draw. Rook endgames are always drawn, they say up here. Almost always. #sprecher:haraldsen #stimmung:laechelt
 - else:
-    Mine this time. The rook belongs behind the passed pawn, not in front of it. Again? #sprecher:haraldsen #stimmung:laechelt
+    {zuegeSummitCityHaraldsenPartie > 0 and zuegeSummitCityHaraldsenPartie < KURZE_PARTIE:Mine this time. My rooks haven't even warmed up. Again?|Mine this time. The rook belongs behind the passed pawn, not in front of it. Again?} #sprecher:haraldsen #stimmung:laechelt
 }
 + [“One more.”]
     ~ beginnePartie("summitCity.haraldsenPartie")

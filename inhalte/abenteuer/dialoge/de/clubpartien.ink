@@ -6,6 +6,14 @@
 
 EXTERNAL beginnePartie(begegnung)
 
+CONST KURZE_PARTIE = 15
+VAR zuegeSummitCityHaraldsenPartie = 0
+VAR zuegeSummitCityKitPartie = 0
+VAR zuegeDesertSpringsTomasPartie = 0
+VAR zuegePortDelacroixLouPartie = 0
+VAR zuegePortDelacroixRemyPartie = 0
+VAR zuegeSiliconBayNovaPartie = 0
+VAR zuegeSiliconBayTheoPartie = 0
 VAR held = "Du"
 VAR ausgangSiliconBayTheoPartie = ""
 VAR ausgangSiliconBayNovaPartie = ""
@@ -31,7 +39,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
     Remis. Statistisch korrekt, aber ich will einen Sieger. #sprecher:theo #stimmung:nachdenklich
 - else:
     Theo tippt etwas ein. #sprecher:erzaehler
-    Achtundsechzig Prozent. Du warst zu schnell im Mittelspiel. #sprecher:theo #stimmung:nachdenklich
+    {zuegeSiliconBayTheoPartie > 0 and zuegeSiliconBayTheoPartie < KURZE_PARTIE:Zu wenig Züge. Damit kann ich nichts messen.|Achtundsechzig Prozent. Du warst zu schnell im Mittelspiel.} #sprecher:theo #stimmung:nachdenklich
 }
 + [„Noch eine.“]
     ~ beginnePartie("siliconBay.theoPartie")
@@ -50,7 +58,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     Remis. Wir haben uns gegenseitig durchschaut. #sprecher:nova #stimmung:laechelt
 - else:
-    Die dritte Falle hast du nicht gesehen. Die sieht fast keiner. #sprecher:nova #stimmung:laechelt
+    {zuegeSiliconBayNovaPartie > 0 and zuegeSiliconBayNovaPartie < KURZE_PARTIE:Schon vorbei? Ich hatte noch zwei Fallen übrig.|Die dritte Falle hast du nicht gesehen. Die sieht fast keiner.} #sprecher:nova #stimmung:laechelt
 }
 + [„Noch eine.“]
     ~ beginnePartie("siliconBay.novaPartie")
@@ -69,7 +77,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     Remis. Keiner kam durch. #sprecher:remy #stimmung:neutral
 - else:
-    Mein Angriff kam durch. Diesmal. #sprecher:remy #stimmung:laechelt
+    {zuegePortDelacroixRemyPartie > 0 and zuegePortDelacroixRemyPartie < KURZE_PARTIE:So schnell? Ich hab noch nicht mal Luft geholt.|Mein Angriff kam durch. Diesmal.} #sprecher:remy #stimmung:laechelt
 }
 + [„Noch eine.“]
     ~ beginnePartie("portDelacroix.remyPartie")
@@ -88,7 +96,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     Remis. Zwei gute Läufer, keiner gibt nach. #sprecher:lou #stimmung:laechelt
 - else:
-    Diesmal ich. Sieh dir an, wo dein Läufer stand. Und ob ihm deine Bauern im Weg waren. #sprecher:lou #stimmung:nachdenklich
+    {zuegePortDelacroixLouPartie > 0 and zuegePortDelacroixLouPartie < KURZE_PARTIE:Schon fertig? Mein Plan fing gerade erst an.|Diesmal ich. Sieh dir an, wo dein Läufer stand. Und ob ihm deine Bauern im Weg waren.} #sprecher:lou #stimmung:nachdenklich
 }
 + [„Noch eine.“]
     ~ beginnePartie("portDelacroix.louPartie")
@@ -107,7 +115,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     Remis. Meine Verteidigung hält, dein Angriff auch. #sprecher:tomas #stimmung:laechelt
 - else:
-    Wer opfert, muss nachrechnen. Mira sagt das auch immer zu mir. #sprecher:tomas #stimmung:laechelt
+    {zuegeDesertSpringsTomasPartie > 0 and zuegeDesertSpringsTomasPartie < KURZE_PARTIE:Das war nur der Anlasser. Der Motor lief noch gar nicht.|Wer opfert, muss nachrechnen. Mira sagt das auch immer zu mir.} #sprecher:tomas #stimmung:laechelt
 }
 + [„Noch eine.“]
     ~ beginnePartie("desertSprings.tomasPartie")
@@ -146,7 +154,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     Remis. Keiner kommt vorbei. #sprecher:kit #stimmung:nachdenklich
 - else:
-    Diesmal ich. Und im Endspiel: Zähl die Felder, bevor du läufst. #sprecher:kit #stimmung:laechelt
+    {zuegeSummitCityKitPartie > 0 and zuegeSummitCityKitPartie < KURZE_PARTIE:Diesmal ich. Bis zum Endspiel sind wir gar nicht gekommen.|Diesmal ich. Und im Endspiel: Zähl die Felder, bevor du läufst.} #sprecher:kit #stimmung:laechelt
 }
 + [„Noch eine.“]
     ~ beginnePartie("summitCity.kitPartie")
@@ -165,7 +173,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
 - "remis":
     Remis. Turmendspiele sind immer remis, sagt man hier. Fast immer. #sprecher:haraldsen #stimmung:laechelt
 - else:
-    Diesmal ich. Der Turm gehört hinter den Freibauern, nicht davor. Noch mal? #sprecher:haraldsen #stimmung:laechelt
+    {zuegeSummitCityHaraldsenPartie > 0 and zuegeSummitCityHaraldsenPartie < KURZE_PARTIE:Diesmal ich. Meine Türme sind noch gar nicht warm. Noch mal?|Diesmal ich. Der Turm gehört hinter den Freibauern, nicht davor. Noch mal?} #sprecher:haraldsen #stimmung:laechelt
 }
 + [„Noch eine.“]
     ~ beginnePartie("summitCity.haraldsenPartie")

@@ -23,6 +23,7 @@ EXTERNAL setzeZustand(gegner, faktor, grund)
 
 // Partie gegen Kit nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Haraldsen nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR zuegeDesertSpringsClubkampf = 0
 VAR serieSummitCityClubkampf = 0
 VAR ausgangSummitCityHaraldsenPartie = ""
 VAR siegeSummitCityHaraldsenPartie = 0
@@ -144,9 +145,11 @@ Sieben. #sprecher:ward #stimmung:neutral
 - Wie hast du Big Joe geschlagen? #sprecher:ward #stimmung:nachdenklich
 * [„Grundreihe. Ein Springeropfer, damit der Turm hinunterkommt.“]
 - Und die kleine Castillo? #sprecher:ward #stimmung:nachdenklich
-* [„Ein Läufer, der nicht ging. Dann vierzig Züge Endspiel.“]
-- Vierzig Züge. Dann hast du schon einmal gesehen, wie es aussieht. #sprecher:ward #stimmung:nachdenklich
-Komm ans Brett. #sprecher:ward #stimmung:nachdenklich
+* {zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 30} [„Ein Läufer, der nicht ging. Danach war es schnell vorbei.“]
+    Schnell. Dann hast du noch nicht gesehen, was danach kommt. #sprecher:ward #stimmung:nachdenklich
+* {not (zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 30)} [„Ein Läufer, der nicht ging. Dann vierzig Züge Endspiel.“]
+    Vierzig Züge. Dann hast du schon einmal gesehen, wie es aussieht. #sprecher:ward #stimmung:nachdenklich
+- Komm ans Brett. #sprecher:ward #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 2): das Brett auf dem Tisch ist voll aufgebaut; Ward räumt es erst ab.
 Sie räumt das Brett ab, bis drei Figuren übrig sind. Ein weißer König, ein weißer Bauer, ein schwarzer König, sonst nichts. #sprecher:erzaehler #musik:aus #geraeusch:aus
 * [„Das ist alles?“]

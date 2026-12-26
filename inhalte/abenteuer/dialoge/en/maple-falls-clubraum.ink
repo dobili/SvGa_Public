@@ -17,6 +17,7 @@ EXTERNAL setzeSzene(kennung)
 EXTERNAL schreibeTagebuch(name)
 EXTERNAL gibKarte(kennung)
 
+VAR zuegeMapleFallsSamPartie = 0
 VAR serieMapleFallsClubkampf = 0
 VAR hatKarteGefahrenradar = false
 VAR rivalin = false
@@ -548,7 +549,7 @@ Another one? Sure. I'm warmed up. #sprecher:sam #stimmung:laechelt
 - "niederlage":
     Sam leans back and folds his arms behind his head. #sprecher:erzaehler #schwenk:sam
     See? Works. Almost always. #sprecher:sam #stimmung:lacht
-    You started well. Then you stopped counting. #sprecher:sam #stimmung:laechelt
+    {zuegeMapleFallsSamPartie > 0 and zuegeMapleFallsSamPartie < 15:That was quick. You hadn't even started counting.|You started well. Then you stopped counting.} #sprecher:sam #stimmung:laechelt
     I'm beatable today. Honestly. #sprecher:sam #stimmung:laechelt
     * [“One more.”]
         ~ beginnePartie("mapleFalls.samPartie")

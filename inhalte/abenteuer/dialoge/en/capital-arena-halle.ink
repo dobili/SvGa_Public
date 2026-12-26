@@ -26,6 +26,8 @@ EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(laden)
 
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
+VAR zuegeCapitalArenaRunde2 = 0
+VAR endeCapitalArenaRunde1 = ""
 VAR stunde = 12
 VAR angesprochen = false
 VAR finaleTischGesehen = false
@@ -695,6 +697,11 @@ The hall slowly empties. Outside, the wide steps in front of the arena are waiti
 
 === bea ===
 {gespielt(ausgangCapitalArenaRunde1):
+    {ausgangCapitalArenaRunde1 == "niederlage" and endeCapitalArenaRunde1 == "aufgabe":
+        You resigned? My little sister Mae said you never do that. #sprecher:bea #stimmung:laechelt
+        Once doesn't count. #sprecher:bea #stimmung:laechelt
+        -> END
+    }
     Well played. My little sister Mae said you never give up. #sprecher:bea #stimmung:laechelt
     It's true. #sprecher:bea #stimmung:laechelt
 - else:
@@ -706,7 +713,7 @@ The hall slowly empties. Outside, the wide steps in front of the arena are waiti
 === marcus ===
 {gespielt(ausgangCapitalArenaRunde2):
     {ausgangCapitalArenaRunde2 == "niederlage":
-        A fork, announced three moves ahead. Not loudly, but announced. #sprecher:marcus #stimmung:laechelt
+        {zuegeCapitalArenaRunde2 > 0 and zuegeCapitalArenaRunde2 < 15:That fast? I didn't even have a fork yet.|A fork, announced three moves ahead. Not loudly, but announced.} #sprecher:marcus #stimmung:laechelt
     - else:
         That quiet move. I didn't see that coming. #sprecher:marcus #stimmung:ueberrascht
         Nobody sees that coming. #sprecher:marcus #stimmung:ueberrascht
@@ -742,7 +749,7 @@ The hall slowly empties. Outside, the wide steps in front of the arena are waiti
     -> END
 }
 ~ novaNachPartieGesehen = true
-Nova looks at the position, then at the clock, then at the small object that didn't buzz once in two hours. #sprecher:erzaehler #musik:nova
+Nova looks at the position, then at the clock, then at the small object that didn't buzz once during the whole game. #sprecher:erzaehler #musik:nova
 {
 - ausgangCapitalArenaRunde3 == "remis": I didn't win. I didn't lose. #sprecher:nova #stimmung:nachdenklich #musik:nova.vollstaendig
 - ausgangCapitalArenaRunde3 == "sieg": I lost. And I know exactly where. #sprecher:nova #stimmung:nachdenklich

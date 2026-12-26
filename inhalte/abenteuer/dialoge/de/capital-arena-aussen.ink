@@ -230,7 +230,7 @@ Ich wollte eine Partie ohne Makel. Ich habe sie nicht bekommen. #sprecher:ambros
 - else:
     Die Fernpartie hatte einen Fehler darin. #sprecher:ambrose #stimmung:nachdenklich
 }
-{halbfinaleVorne:Im Halbfinale hast du gezählt, statt zu hoffen. Ohne Makel war es trotzdem nicht.|Das Halbfinale war bis zum zwanzigsten Zug ein einziges Zittern.} #sprecher:ambrose #stimmung:nachdenklich
+{halbfinaleVorne:Im Halbfinale hast du gezählt, statt zu hoffen. Ohne Makel war es trotzdem nicht.|Das Halbfinale war lange ein einziges Zittern.} #sprecher:ambrose #stimmung:nachdenklich
 * [„Tut mir leid.“]
 - Sei still. Ich bin noch nicht fertig. #sprecher:ambrose #stimmung:froh #musik:abschied
 Ich habe etwas Besseres bekommen. #sprecher:ambrose #stimmung:froh

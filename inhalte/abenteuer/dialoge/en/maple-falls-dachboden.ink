@@ -610,7 +610,7 @@ Now you know what you want to learn. #sprecher:ambrose #stimmung:laechelt
 ~ temp kurz = zuegeMapleFallsErsteLektion > 0 and zuegeMapleFallsErsteLektion < KURZE_PARTIE
 { kurz:
     That was quick. Even so, it's already getting dark outside, and crickets chirp through the window. #sprecher:erzaehler #geraeusch:grillen #uhr:abend
-    {ausgangMapleFallsErsteLektion == "sieg":I haven't been mated that fast in a long time. I forgot to ask: What's hanging?|That's how fast it can go. One question, and it would have gone differently: What's hanging?} #sprecher:ambrose #stimmung:nachdenklich
+    {ausgangMapleFallsErsteLektion == "sieg":I haven't lost that fast in a long time. I forgot to ask: What's hanging?|That's how fast it can go. One question, and it would have gone differently: What's hanging?} #sprecher:ambrose #stimmung:nachdenklich
 - else:
     It's getting dark outside, and crickets chirp through the window. You've played a long time. #sprecher:erzaehler #geraeusch:grillen #uhr:abend
     // Ohne #licht:abend (25.12.2026): Es überschrieb das Abendlicht der Uhr, und der Raum wurde heller.

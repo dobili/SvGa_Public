@@ -17,6 +17,7 @@ EXTERNAL setzeSzene(kennung)
 EXTERNAL schreibeTagebuch(name)
 EXTERNAL gibKarte(kennung)
 
+VAR zuegeMapleFallsSamPartie = 0
 VAR serieMapleFallsClubkampf = 0
 VAR hatKarteGefahrenradar = false
 VAR rivalin = false
@@ -549,7 +550,7 @@ Noch eine? Gern. Ich bin warm. #sprecher:sam #stimmung:laechelt
 - "niederlage":
     Sam lehnt sich zurück und verschränkt die Arme hinter dem Kopf. #sprecher:erzaehler #schwenk:sam
     Siehst du? Funktioniert. Fast immer. #sprecher:sam #stimmung:lacht
-    Du hast gut angefangen. Dann hast du aufgehört zu zählen. #sprecher:sam #stimmung:laechelt
+    {zuegeMapleFallsSamPartie > 0 and zuegeMapleFallsSamPartie < 15:Das ging schnell. Da hast du noch gar nicht gezählt.|Du hast gut angefangen. Dann hast du aufgehört zu zählen.} #sprecher:sam #stimmung:laechelt
     Ich bin heute zu schlagen. Ehrlich. #sprecher:sam #stimmung:laechelt
     * [„Noch einmal.“]
         ~ beginnePartie("mapleFalls.samPartie")

@@ -23,6 +23,7 @@ EXTERNAL setzeZustand(gegner, faktor, grund)
 
 // Partie gegen Kit nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Haraldsen nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+VAR zuegeDesertSpringsClubkampf = 0
 VAR serieSummitCityClubkampf = 0
 VAR ausgangSummitCityHaraldsenPartie = ""
 VAR siegeSummitCityHaraldsenPartie = 0
@@ -144,9 +145,11 @@ Seven. #sprecher:ward #stimmung:neutral
 - How did you beat Big Joe? #sprecher:ward #stimmung:nachdenklich
 * [“Back rank. A knight sacrifice so the rook could get down there.”]
 - And the little Castillo girl? #sprecher:ward #stimmung:nachdenklich
-* [“A bishop sacrifice that didn't work. Then forty moves of endgame.”]
-- Forty moves. Then you've already seen what it looks like. #sprecher:ward #stimmung:nachdenklich
-Come to the board. #sprecher:ward #stimmung:nachdenklich
+* {zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 30} [“A bishop sacrifice that didn't work. After that it was over quickly.”]
+    Quickly. Then you haven't seen what comes after. #sprecher:ward #stimmung:nachdenklich
+* {not (zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 30)} [“A bishop sacrifice that didn't work. Then forty moves of endgame.”]
+    Forty moves. Then you've already seen what it looks like. #sprecher:ward #stimmung:nachdenklich
+- Come to the board. #sprecher:ward #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 2): das Brett auf dem Tisch ist voll aufgebaut; Ward räumt es erst ab.
 She clears the board until three pieces are left. A white king, a white pawn, a black king, nothing else. #sprecher:erzaehler #musik:aus #geraeusch:aus
 * [“That's all?”]

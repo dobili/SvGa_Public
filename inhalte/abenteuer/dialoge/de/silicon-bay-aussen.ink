@@ -320,7 +320,7 @@ Und es weiß nicht einmal, dass es schön ist. Es rechnet, und die Schönheit f�
     Ein Opfer, eines Tages, das ganz dir gehört. #sprecher:ambrose #stimmung:laechelt
 - else:
     Ja. Es hat mir das Herz gebrochen, vor Freude. #sprecher:ambrose #stimmung:laechelt
-    Ein Opfer in vierzig Zügen. #sprecher:ambrose #stimmung:laechelt
+    Ein Opfer in einer ganzen Partie. #sprecher:ambrose #stimmung:laechelt
 }
 Das hier macht es in jeder. In jeder, {held}. #sprecher:ambrose #stimmung:gebannt
 Ohne zu zittern. Ohne dreimal zu zählen. #sprecher:ambrose #stimmung:gebannt

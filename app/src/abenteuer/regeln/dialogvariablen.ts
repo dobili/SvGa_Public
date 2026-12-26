@@ -62,6 +62,8 @@ function gezaehlt(bisher: Variablen, name: string, zaehlt: boolean): Variablen {
  * Mit `halbzuege` kommt die Länge dazu: `zuegeMapleFallsErsteLektion` = Züge der Partie
  * (aufgerundet), damit ein Nachgespräch nach vier Zügen nicht von „über einer Stunde“ spricht
  * (Spieltest „einstieg“, R2). Ohne Angabe fehlt die Variable (Ink: 0 = unbekannt).
+ * Mindestens 1: Wer vor dem ersten Zug aufgibt, hat eine kurze Partie gespielt, keine unbekannte
+ * (N94, 26.12.2026: Theo sprach dann vom Mittelspiel).
  * Mit `endeart` kommt die Art des Endes dazu: `endeMapleFallsErsteLektion` = „matt“, „aufgabe“,
  * „zeit“, „patt“ … (spiel/ergebnis.ts, Partieende.art), ohne Ende „“. Warum (Spieltest Akt 3 und
  * 4, 8.12.2026): Nachsätze riefen „Matt!“, auch wenn der Leser aufgegeben hatte oder die Zeit
@@ -78,7 +80,9 @@ export function variablenNachPartie(
 ): Variablen {
   const name = begegnung.split(".").map(grossAnfang).join("");
   const laenge =
-    halbzuege === undefined ? {} : { [`zuege${name}`]: Math.ceil(halbzuege / HALBZUEGE_JE_ZUG) };
+    halbzuege === undefined
+      ? {}
+      : { [`zuege${name}`]: Math.max(1, Math.ceil(halbzuege / HALBZUEGE_JE_ZUG)) };
   const ende = endeart === undefined ? {} : { [`ende${name}`]: endeart ?? "" };
   const partien = gezaehlt(bisher, `partien${name}`, ausgang !== "abgebrochen");
   // Remis gezählt wie Siege: Nach dem zweiten Remis sagt der Gegner etwas anderes (Spieltest Akt 4).

@@ -14,6 +14,7 @@
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+VAR endeGhostTownFernpartie = ""
 VAR goldmineOffen = false
 VAR rivalin = false
 VAR rivale = "Victor"
@@ -182,7 +183,7 @@ You don't know. #sprecher:erzaehler #pause:2
 {ausgangGhostTownFernpartie == "sieg":
     {rivale} looks at the board for a long time. Then {rv_er} shakes your hand. #sprecher:erzaehler
 - else:
-    There's nothing more to play for. Draw? #sprecher:victor #stimmung:laechelt
+    {endeGhostTownFernpartie == "matt":Checkmate. I looked twice before I believed it.|There's nothing more to play for. Draw?} #sprecher:victor #stimmung:laechelt
     -> verzaehlt ->
 }
 Ambrose stands beside the table and looks at the whole board. He is crying. #sprecher:erzaehler #stimmung:weintUndLaechelt #musik:aus #geist:ambrose
@@ -212,7 +213,8 @@ Stay the night. When it's dark, there are more stars over Ghost Town than houses
 
 = verzaehlt
 * [“I'm sorry.”]
-* [“It's a draw.”]
+* {endeGhostTownFernpartie == "matt"} [“I didn't see the checkmate.”]
+* {endeGhostTownFernpartie != "matt"} [“It's a draw.”]
 - {held}. #sprecher:ambrose #stimmung:nachdenklich
 ->->
 

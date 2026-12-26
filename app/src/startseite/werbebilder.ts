@@ -34,6 +34,7 @@ export const WERBEBILDER: Readonly<Record<Werbebereich, readonly string[]>> = {
  */
 export const EINZELBILDER: Readonly<Record<string, readonly string[]>> = {
   kopf: ["kopf", "titel"],
+  abenteuer: ["abenteuer", "kopf", "titel"],
   hilf: ["hilf", "gespraech"],
   kaempfe: ["kaempfe", "partie"],
   trickse: ["trickse", "partie-quer"],

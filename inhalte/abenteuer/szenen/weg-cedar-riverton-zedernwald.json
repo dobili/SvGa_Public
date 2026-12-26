@@ -6,6 +6,7 @@
   "boden": "gras",
   "wandart": "nadelstreu",
   "ufer_rund": [[74, 3, 17, 10]],
+  "boden_glatt": [[133, 14, 2, 1]],
   "boeden": {
     "e": "erde",
     "n": "nadelstreu",

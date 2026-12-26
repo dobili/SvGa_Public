@@ -250,6 +250,15 @@ export async function spielePartie(
       await tippe(lauf, weiterspielen, "Weiterspielen");
       continue;
     }
+    // Ambrose bietet in der ersten Partie an aufzugeben (Aufgabeangebot.tsx): Der eilige Spieler nimmt
+    // an, der gewöhnliche spielt zu Ende. Der Fuß ersetzt solange die Zeile „Du bist am Zug“.
+    if (lage.kennungen.includes("abenteuer-aufgabeangebot")) {
+      const wahl = lauf.eilig.an ? "Ja, das reicht" : "Nein, zu Ende spielen";
+      lauf.messung.log(`  Angebot aufzugeben: „${wahl}“`);
+      await tippe(lauf, seite.getByRole("button", { name: wahl }), wahl);
+      await seite.waitForTimeout(200);
+      continue;
+    }
     if (lage.kennungen.includes("abenteuer-erzaehlung")) {
       const erzaehlung = seite.getByTestId("abenteuer-erzaehlung");
       const text = (await erzaehlung.innerText({ timeout: 2000 }).catch(() => "")).trim();

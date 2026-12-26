@@ -12,7 +12,8 @@
  *   node ../pipeline/abenteuer/partiestaende.cjs --ziel ORDNER
  *   PARTIEN_STAENDE=ORDNER PARTIEN_ZIEL=ORDNER2 CHROMIUM_PFAD=… \
  *     npx playwright test --config playwright.durchlauf.config.ts partienlauf
- * Weiter: PARTIEN_NUR=teil,der,kennung; PARTIEN_WEGE=sieg,matt; PARTIEN_ALLE=1 (auch die übrigen
+ * Weiter: PARTIEN_GESPIELT=1 (übrige Partien wie Pflichtpartien wirklich spielen);
+ * PARTIEN_NUR=teil,der,kennung; PARTIEN_WEGE=sieg,matt; PARTIEN_ALLE=1 (auch die übrigen
  * Partien); PARTIEN_TEIL=1/3 (parallele Läufe); PARTIEN_FORMAT=quer; ein zweiter Aufruf mit demselben
  * Ziel setzt fort. Ergebnis: ORDNER2/ergebnis-<teil>.jsonl, eine Zeile je Weg, Fotos nur bei Funden.
  * Grenzen: Der Spieler rechnet mit Stockfish; ein „sieg“ kann trotzdem anders enden, das steht dann da.
@@ -38,6 +39,7 @@ const ZIEL = process.env.PARTIEN_ZIEL ?? "/tmp/partienlauf";
 const NUR = (process.env.PARTIEN_NUR ?? "").split(",").filter(Boolean);
 const WEGE = (process.env.PARTIEN_WEGE ?? "").split(",").filter(Boolean);
 const ALLE = process.env.PARTIEN_ALLE === "1";
+const GESPIELT = process.env.PARTIEN_GESPIELT === "1";
 const [TEIL, TEILE] = (process.env.PARTIEN_TEIL ?? "1/1").split("/").map(Number) as [
   number,
   number,
@@ -106,7 +108,7 @@ test("Partienlauf: Nach jeder Partie geht es weiter, wie sie auch endet", async 
   const fertig = schonGespielt();
   const offen = liste
     .filter((p) => (NUR.length > 0 ? NUR.some((n) => p.begegnung.includes(n)) : ALLE || p.haupt))
-    .flatMap((p) => wegeFuer(p).map((weg) => ({ p, weg })))
+    .flatMap((p) => wegeFuer(p, GESPIELT).map((weg) => ({ p, weg })))
     .filter(({ weg }) => WEGE.length === 0 || WEGE.includes(weg))
     .filter(({ p, weg }) => !fertig.has(`${p.begegnung}|${weg}`))
     .filter((_, i) => i % TEILE === TEIL - 1);

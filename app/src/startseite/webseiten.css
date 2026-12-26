@@ -110,12 +110,16 @@
   background: var(--navy);
 }
 
+.spielbild[data-bild="kopf"] {
+  object-position: 50% 75%;
+}
+
 .spielbild[data-bild="titel"] {
   object-position: 50% 76%;
 }
 
-.spielbild[data-bild="fluestern"] {
-  object-position: 50% 17%;
+.spielbild[data-bild="gespraech"] {
+  object-position: 50% 90%;
 }
 
 .spielbild[data-bild="partie"] {
@@ -141,6 +145,8 @@
 .startseite-kopf.spielkopf > .spielbild {
   width: calc(100% + 48px);
   max-width: none;
+  /* Quer am Handy füllte das Bild den ersten Bildschirm, Name und Satz lagen darunter (N108). */
+  max-height: 45dvh;
   margin: 0 -24px;
   border-radius: 0;
   box-shadow: none;

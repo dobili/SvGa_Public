@@ -48,6 +48,14 @@ for (const seite of [
   });
 }
 
+test("quer am Handy: Name, Satz und Knopf stehen beim Öffnen im Bild (N108)", async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText("Auf deinem Dachboden")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId("chessfare-play")).toBeInViewport({ ratio: 1 });
+});
+
 test("/app/ ohne Parameter: gleich im Abenteuer, ohne Leiste und ohne „Zurück zur App“", async ({
   page,
 }) => {

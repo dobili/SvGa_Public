@@ -34,7 +34,7 @@ export const WERBEBILDER: Readonly<Record<Werbebereich, readonly string[]>> = {
  */
 export const EINZELBILDER: Readonly<Record<string, readonly string[]>> = {
   kopf: ["kopf", "titel"],
-  hilf: ["hilf", "fluestern"],
+  hilf: ["hilf", "gespraech"],
   kaempfe: ["kaempfe", "partie"],
   trickse: ["trickse", "partie-quer"],
   reise: ["reise", "welt-quer"],
@@ -123,7 +123,7 @@ export function bilderreiheHtml(
  *
  * Eingaben: Name der Stelle (EINZELBILDER), Sprache der Seite, Prüfung „liegt die Datei in public/?“.
  * Ausgabe: <img class="spielbild" data-bild="DATEI">, das Bild der Stelle „kopf“ gleich beim Öffnen, alle
- * übrigen beim Rollen. Beispiel: („hilf“, „de“, …) → „/werbung/spiel/de/fluestern.webp“, solange
+ * übrigen beim Rollen. Beispiel: („hilf“, „de“, …) → „/werbung/spiel/de/gespraech.webp“, solange
  * hilf.webp fehlt. Ohne Alternativtext, weil Überschrift und Satz daneben dasselbe sagen.
  * Sonderfall: Eine unbekannte Stelle ist ein Fehler im Aufbau der Seite und bricht den Bau ab.
  */

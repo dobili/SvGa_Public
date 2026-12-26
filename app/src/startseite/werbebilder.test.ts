@@ -53,7 +53,7 @@ describe("spielbildHtml", () => {
   it("nimmt das eigene Bild der Stelle, sonst den vorhandenen Eindruck, sonst nichts", () => {
     expect(spielbildHtml("hilf", "de", () => true)).toContain('src="/werbung/spiel/de/hilf.webp"');
     const ohneEigenes = (pfad: string) => !pfad.includes("hilf");
-    expect(spielbildHtml("hilf", "de", ohneEigenes)).toContain('data-bild="fluestern"');
+    expect(spielbildHtml("hilf", "de", ohneEigenes)).toContain('data-bild="gespraech"');
     expect(spielbildHtml("hilf", "de", () => false)).toBe("");
   });
 

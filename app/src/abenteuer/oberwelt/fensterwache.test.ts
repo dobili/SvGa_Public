@@ -23,6 +23,7 @@ const ablaeufe = lies<Tagesablaeufe>("tagesablaeufe.json");
 interface Karteneintrag {
   kennung: string;
   datei: string;
+  innen?: boolean;
   zustaende?: Record<string, string>;
 }
 interface Ort {
@@ -171,13 +172,19 @@ const IRONWOOD_ALLTAG = {
 describe("Wohnhäuser ohne Innenraum (wohnhauslicht.json)", () => {
   const minute = (uhr: string) => Number(uhr.slice(0, 2)) * 60 + Number(uhr.slice(3));
 
-  /** Jedes Möbel der Außenkarte: [Name, „Name@x,y“] mit der linken oberen Kachel im Spiel. */
-  const haeuserIn = (ort: string): string[][] => {
-    const karte = ortVon(`${ort}.aussen`).karten.find((k) => k.kennung === `${ort}.aussen`);
-    const szene = lies<{
-      objekte: { moebel?: string; feld?: [number, number]; versatz?: [number, number] }[];
-    }>((karte?.datei ?? "").replace("karten/", "szenen/"));
-    return szene.objekte.map(({ moebel = "", feld = [0, 0], versatz = [0, 0] }) => {
+  /** Jedes Möbel der Außenkarten des Orts: [Name, „Name@x,y“], linke obere Kachel im Spiel. */
+  const haeuserIn = (kennung: string): string[][] => {
+    const ort = orte.find((o) => o.kennung === kennung);
+    if (!ort) throw new Error(`Ort ${kennung} fehlt in orte.json`);
+    const szenen = ort.karten
+      .filter((k) => !k.innen)
+      .map((k) =>
+        lies<{
+          objekte: { moebel?: string; feld?: [number, number]; versatz?: [number, number] }[];
+        }>(k.datei.replace("karten/", "szenen/")),
+      );
+    const objekte = szenen.flatMap((s) => s.objekte);
+    return objekte.map(({ moebel = "", feld = [0, 0], versatz = [0, 0] }) => {
       const [x, y] = [0, 1].map((i) => Math.floor((feld[i] ?? 0) + (versatz[i] ?? 0) / 16));
       return [moebel, `${moebel}@${x},${y}`];
     });
@@ -216,6 +223,7 @@ describe("Wohnhäuser ohne Innenraum (wohnhauslicht.json)", () => {
       const schluessel = [
         ...Object.keys((wohnhauslicht.zeiten as Record<string, object>)[ort] ?? {}),
         ...Object.keys(bewohnt[ort] ?? {}),
+        ...Object.keys((wohnhauslicht.offen as Record<string, object>)[ort] ?? {}),
       ];
       expect(new Set(schluessel).size).toBe(schluessel.length);
       for (const s of schluessel.filter((k) => !k.includes("@"))) {
@@ -259,9 +267,16 @@ describe("Wohnhäuser ohne Innenraum (wohnhauslicht.json)", () => {
       const da = inSzene(ort);
       for (const name of Object.keys(haeuser)) {
         expect(da.has(name), `${ort}: ${name}`).toBe(true);
-        expect(Object.keys(glasdaten.wohnhaeuser)).toContain(name.split("@")[0]);
+        const glas = [...Object.keys(glasdaten.wohnhaeuser), ...Object.keys(glasdaten.aussen)];
+        expect(glas).toContain(name.split("@")[0]);
       }
     }
+    for (const [ort, haeuser] of Object.entries(wohnhauslicht.offen))
+      for (const [name, grund] of Object.entries(haeuser)) {
+        expect(inSzene(ort).has(name), `${ort}: ${name}`).toBe(true);
+        expect(Object.keys(glasdaten.wohnhaeuser)).toContain(name.split("@")[0]);
+        expect(grund.length, `${ort}: ${name}`).toBeGreaterThan(10);
+      }
     for (const [ort, haeuser] of Object.entries(wohnhauslicht.dunkel))
       for (const name of Object.keys(haeuser)) {
         expect(inSzene(ort).has(name), `${ort}: ${name}`).toBe(true);

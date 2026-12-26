@@ -437,7 +437,7 @@
     },
     "gc7Leuchtturm": {
       "leuchtet": true,
-      "lichtpunkt": [56, 92],
+      "lichtpunkt": [56, 100],
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/21_Beach_Singles_16x16/21_Beach_16x16_Example_Lighthouse.png",
       "breite": 112,
       "hoehe": 256,

@@ -54,7 +54,7 @@ describe("Tönung nach der Spieluhr", () => {
 
   it("Geschichte geht vor: Dialog, Szene, Licht aus orte.json", () => {
     expect(toenungJetzt(welt(), stand(23, { "toenung.mapleFalls.aussen": "keine" }))).toBeNull();
-    expect(toenungJetzt(welt({ karte: karte("nebel") }), stand(23))).toBe("nebel");
+    expect(toenungJetzt(welt({ karte: karte("sepia") }), stand(23))).toBe("sepia");
     const ort = { karten: [{ kennung: "mapleFalls.aussen", licht: "dunst" }] };
     expect(toenungJetzt(welt({ ort }), stand(12))).toBe("dunst");
   });
@@ -82,8 +82,22 @@ describe("Tönung nach der Spieluhr", () => {
     }
   });
 
-  it("nur der Dunst weicht: anderes Licht, ein Dialog und Erinnerungen bleiben auch nachts", () => {
-    for (const fest of ["nebel", "sepia", "dunkel", "abend"])
+  // Nachtblick 26.12.2026: Steinbruch und Bayou lagen um 22 Uhr taghell im Nebel.
+  it("Nebel ist Wetter wie der Dunst: abends und nachts gilt die Uhr", () => {
+    const bayou = welt({ karte: karte("nebel"), kennung: "bayou.steg" });
+    expect([7, 12, 17, 19, 22].map((s) => toenungJetzt(bayou, stand(s)))).toEqual([
+      "nebel",
+      "nebel",
+      "nebel",
+      "abend",
+      "nacht",
+    ]);
+    const erinnert = welt({ karte: karte("nebel"), erinnerung: true });
+    expect(toenungJetzt(erinnert, stand(22))).toBe("nebel");
+  });
+
+  it("nur Dunst und Nebel weichen: anderes Licht, ein Dialog und Erinnerungen bleiben auch nachts", () => {
+    for (const fest of ["sepia", "dunkel", "abend"])
       expect(toenungJetzt(welt({ karte: karte(fest) }), stand(22))).toBe(fest);
     const gesagt = stand(22, { "toenung.mapleFalls.aussen": "dunst" });
     expect(toenungJetzt(welt(), gesagt)).toBe("dunst");

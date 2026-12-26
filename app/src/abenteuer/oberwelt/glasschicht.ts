@@ -16,6 +16,8 @@
  * die Lichtstreifen im Glas bleiben ganz schwach zu sehen. Leuchtende Scheiben sind warm gelb und
  * liegen unter dem Nachtschleier; heller macht sie ein weicher Schein darüber (lampenschein.ts),
  * der wie bei den Laternen auch auf Boden und Figuren vor dem Fenster fällt.
+ * Laternen (Nachtblick, 26.12.2026): Ihr Glas blieb nachts grau, nur der Boden darunter war hell.
+ * `lampen` nennt ihre Glasflächen; sie leuchten wie ein Fenster, sobald es dunkel ist.
  * Rolle im Gesamtbild: Teil von toenungsschicht.ts, dieselbe Stärke wie der Lampenschein
  * (lampenscheinstaerke.ts). Abhängigkeiten: Phaser, durchblickschicht.ts (gemerkte Möbelbilder),
  * lampenschein.ts.
@@ -53,6 +55,8 @@ const INNEN: Readonly<Record<string, string>> = glasdaten.innen;
 const WOHNHAEUSER = glasdaten.wohnhaeuser as unknown as Readonly<
   Record<string, Omit<Fensterhaus, "raum">>
 >;
+/** Laternen und Leuchttürme: Glas, das bei Dunkelheit immer leuchtet; den Schein gibt lichtquellen.ts. */
+const LAMPEN = glasdaten.lampen as unknown as Readonly<Record<string, readonly Glaszeile[]>>;
 const AUSSEN = glasdaten.aussen as unknown as Readonly<Record<string, Fensterhaus>>;
 /** Farbe zum Malnehmen: Himmelblau (0x96c4e8) wird Nachtblau wie im Bild „Fenster bei Nacht“. */
 const NACHTGLAS = 0x35_38_58;
@@ -67,7 +71,7 @@ const TEXTUR = "glas";
 interface Scheibe {
   readonly glas: Phaser.GameObjects.Image;
   readonly moebel: Gemerkt;
-  /** Räume hinter dem Fenster; null innen (der Himmel richtet sich nur nach der Zeit). */
+  /** Räume hinter dem Fenster; null innen und bei Laternen (nur die Zeit zählt). */
   readonly raeume: readonly string[] | null;
   readonly schein: Lampenschein | null;
   /** Nur bei diesem Rahmen des Möbelbildes zu sehen (Stufe einer Tür, tuerschicht.ts); null: immer. */
@@ -152,10 +156,12 @@ export class Glasschicht {
       this.nimmInnen(eintrag, innen);
       return;
     }
+    const lampe = LAMPEN[eintrag.moebel.name];
+    if (lampe) this.nimmLampe(eintrag, lampe);
     const eigenes = AUSSEN[eintrag.moebel.name];
     const haus = eigenes ?? WOHNHAEUSER[eintrag.moebel.name];
     if (!haus) return;
-    const raeume = eigenes ? [eigenes.raum] : hausraeume(eintrag.moebel);
+    const raeume = [...(eigenes ? [eigenes.raum] : []), ...hausraeume(eintrag.moebel)];
     const { name } = eintrag.moebel;
     const glas = this.scheibe(eintrag, name, haus.zeilen).setTint(FENSTERLICHT);
     const erstes = !this.scheiben.some((s) => s.moebel.moebel === eintrag.moebel);
@@ -165,6 +171,13 @@ export class Glasschicht {
     if (!haus.auslage) return;
     const waren = this.scheibe(eintrag, `${name}:auslage`, haus.auslage).setTint(FENSTERLICHT);
     this.scheiben.push({ glas: waren, ...lage, schein: null, voll: AUSLAGE_DECKKRAFT });
+  }
+
+  /** Das Glas einer Laterne: bei jeder Dunkelheit hell, ohne eigenen Schein. */
+  private nimmLampe(eintrag: Gemerkt, zeilen: readonly Glaszeile[]): void {
+    const glas = this.scheibe(eintrag, eintrag.moebel.name, zeilen).setTint(FENSTERLICHT);
+    const lage = { moebel: eintrag, raeume: null, rahmen: null, schein: null, voll: 1 };
+    this.scheiben.push({ glas, ...lage, staerke: 0, ziel: 0 });
   }
 
   /**

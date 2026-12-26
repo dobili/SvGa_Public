@@ -9,7 +9,8 @@
  * regeln/nachtsheim.ts), auch nicht; Statisten auch nicht. Juno und andere ohne Tagesablauf zählen nicht: Sie
  * stehen zu jeder Stunde an ihrem Platz, das Schulhaus leuchtete sonst die ganze Nacht.
  * Wohnhäuser ohne Innenraum (Auftrag 23.12.2026): Dort kennt das Spiel niemanden; ein bis zwei
- * Fenster brennen nach festen Zeiten je Haus (wohnhauslicht.json), leere Häuser bleiben dunkel.
+ * Fenster brennen nach festen Zeiten je Haus (wohnhauslicht.json), leere Häuser bleiben dunkel,
+ * Hotel, Polizeiwache und Fähre brennen die ganze Nacht (`offen`, 26.12.2026).
  * Welche Räume und Personen zu einem Haus gehören, steht in fensterglas.json (`aussen`).
  * Rolle im Gesamtbild: ergänzt das Licht (toenung.ts, `wach`) für glasschicht.ts, gerufen von
  * kern.ts und useWeltladen.ts, also bei jedem Lichtschritt der Uhr und nach Dialogen.
@@ -52,6 +53,8 @@ const BEWOHNT: Readonly<Record<string, Readonly<Record<string, Fensterraum>>>> =
   wohnhauslicht.bewohnt;
 /** Feste Zeiten der Wohnhäuser ohne Innenraum, je Ort und Möbelname. */
 const ZEITEN: Readonly<Record<string, Readonly<Record<string, Hauszeit>>>> = wohnhauslicht.zeiten;
+/** Häuser ohne Innenraum, in denen auch nachts gearbeitet wird (Hotel, Polizeiwache), mit Grund. */
+const OFFEN: Readonly<Record<string, Readonly<Record<string, string>>>> = wohnhauslicht.offen;
 /** Arten und Haltungen, in denen niemand wach ist. */
 const SCHLAF = "schlaf";
 const LIEGT = "liegt";
@@ -133,7 +136,9 @@ export function mitWache(licht: Licht, w: Wachwelt, stand: Abenteuerstand): Lich
   const raeume = RAEUME.filter((r) => r.raum.startsWith(`${w.ort.kennung}.`));
   const haeuser = Object.entries(ZEITEN[w.ort.kennung] ?? {});
   const bewohnt = Object.entries(BEWOHNT[w.ort.kennung] ?? {});
-  if (w.innen || !ablaeufe || raeume.length + haeuser.length + bewohnt.length === 0) return licht;
+  const offen = Object.keys(OFFEN[w.ort.kennung] ?? {}).map(hausraum);
+  const anzahl = raeume.length + haeuser.length + bewohnt.length + offen.length;
+  if (w.innen || !ablaeufe || anzahl === 0) return licht;
   // Mit den Werten aus dem Besitz wie die Karte selbst: Bedingungen fragen auch nach `stunde`.
   const variablen = { ...stand.dialogvariablen, ...variablenAusBesitz(stand) };
   const stunde = stundeJetzt(stand);
@@ -145,5 +150,5 @@ export function mitWache(licht: Licht, w: Wachwelt, stand: Abenteuerstand): Lich
   const hell = haeuser.filter(([, zeit]) => hausBrennt(zeit, minute)).map(([n]) => hausraum(n));
   const wach = raeume.filter(brennt).map((r) => r.raum);
   const daheim = bewohnt.filter(([, r]) => brennt(r)).map(([n]) => hausraum(n));
-  return { ...licht, wach: [...wach, ...daheim, ...hell] };
+  return { ...licht, wach: [...wach, ...daheim, ...hell, ...offen] };
 }

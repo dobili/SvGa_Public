@@ -309,7 +309,7 @@ Big Joe steht zwischen den Kartons und reißt Klebeband ab. Das Geräusch hallt 
     -> feier
 + {nadelIronwood < 3} [„Revanche um eine bessere Nadel?“]
     ~ revancheIronwood = true
-    Immer, Kumpel. Das Stahlbrett steht schon in der Garage. Für uns zwei reicht das alte Holzbrett auf dem Karton. #sprecher:bigJoe #stimmung:laechelt
+    Immer, Kumpel. Das große Stahlbrett steht schon in der Garage. Für uns zwei reicht das kleine hier. #sprecher:bigJoe #stimmung:laechelt
     ~ beginnePartie("ironwood.clubkampf")
     -> END
 + [„Bis nachher, Big Joe.“]

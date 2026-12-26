@@ -107,7 +107,7 @@ VAR amplatz = true
 {amplatz:In the gatehouse a woman keeps an eye on the screens of the gate cameras.|A woman with blond curls nods to you.} #sprecher:erzaehler
 Nele, gatekeeper. Nobody gets past here without me seeing them. #sprecher:botNele #stimmung:nachdenklich
 At the board I stand like a wall and wait for your mistake. I rarely attack. But I forgive even more rarely. #sprecher:botNele #stimmung:laechelt
-Ms. Demir and Katrin from the works sometimes drop in for a game. I hold the wall against both of them. #sprecher:botNele #stimmung:laechelt
+Mrs. Demir and Katrin from the works sometimes drop in for a game. I hold the wall against both of them. #sprecher:botNele #stimmung:laechelt
 -> bot_nele_rat ->
 -> bot_nele_angebot
 
@@ -695,7 +695,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 {amplatz:A woman in a green checked shirt puts down a wrench and grins at you.|A woman in a green checked shirt wipes her hands on a rag and grins at you.} #sprecher:erzaehler
 Katrin. I fix whatever breaks at the works. And that's a lot. #sprecher:botKatrin #stimmung:lacht
 At the board I attack with the queen out in front. I don't like sending her home. #sprecher:botKatrin #stimmung:laechelt
-If you survive my attack on your king, I get nervous. Ms. Demir says I should plan more. I say I'm a mechanic. #sprecher:botKatrin #stimmung:laechelt
+If you survive my attack on your king, I get nervous. Mrs. Demir says I should plan more. I say I'm a mechanic. #sprecher:botKatrin #stimmung:laechelt
 -> bot_katrin_rat ->
 -> bot_katrin_angebot
 
@@ -755,7 +755,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 - ausgangHerausfordererKatrin == "sieg":
     {
     - siegeHerausfordererKatrin >= 3:
-        Ms. Demir is right, I should plan. Just don't tell her. #sprecher:botKatrin #stimmung:laechelt
+        Mrs. Demir is right, I should plan. Just don't tell her. #sprecher:botKatrin #stimmung:laechelt
     - siegeHerausfordererKatrin == 2:
         Survived again! Now I'm really nervous. #sprecher:botKatrin #stimmung:ueberrascht
     - else:

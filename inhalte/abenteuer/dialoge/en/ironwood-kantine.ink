@@ -650,7 +650,7 @@ Another shift? #sprecher:hank #stimmung:neutral
 - not priyaGetroffen:
     ~ priyaGetroffen = true
     A young woman with a hard hat and a notebook waves at you. In the notebook: bridges and chess diagrams. #sprecher:erzaehler
-    {bigJoeGetroffen:I'm Priya, the one with the statics. Work-study student.|Priya. Work-study student.} #sprecher:priya #stimmung:froh
+    {bigJoeGetroffen:I'm Priya, the one with the statics. Co-op student.|Priya. Co-op student.} #sprecher:priya #stimmung:froh
     I want to build bridges someday. And skewers are like a statics calculation! #sprecher:priya #stimmung:laechelt
     {reiheHankBestanden: -> priya_reihe}
     But Hank first. Big Joe wants it that way. #sprecher:priya #stimmung:laechelt

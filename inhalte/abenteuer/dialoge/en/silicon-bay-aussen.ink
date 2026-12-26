@@ -85,7 +85,7 @@ On the bench by the fountain a woman plays chess against the machine on her tabl
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 8): der Lieferroboter ist klein und türkis und fährt über den Platz, nicht auf den Helden zu.
 - Something small and turquoise hums across the square without slowing down. #sprecher:erzaehler #klang:lieferroboter #schwenk:held
 A delivery robot. It brings food. #sprecher:juno #stimmung:ueberrascht
-* [“To whom?”]
+* [“To who?”]
 - To someone who doesn't want to go outside. #sprecher:juno #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 9): am Ankunftsfeld keine Glasscheiben im Bild, aber die Infosäule mit glattem Bildschirm.
 Ambrose turns around once on the spot. The smooth screen of the info kiosk reflects the square, but not him. #sprecher:erzaehler
@@ -324,7 +324,7 @@ This thing does it in every game. In every one, {held}. #sprecher:ambrose #stimm
 Without trembling. Without counting three times. #sprecher:ambrose #stimmung:gebannt
 Game 1851. Game 1852. #sprecher:erzaehler
 The machine never doubts. Do you see how beautiful that is? #sprecher:ambrose #stimmung:gebannt
-She plays the way I always wanted to play. The flawless game. #sprecher:ambrose #stimmung:gebannt
+It plays the way I always wanted to play. The flawless game. #sprecher:ambrose #stimmung:gebannt
 I believed it was a single thing. Something you manage once, if you have luck and courage. #sprecher:ambrose #stimmung:gebannt
 * [Get up. The floor is cold.]
 - And here it is. A thousand times over. #sprecher:ambrose #stimmung:gebannt

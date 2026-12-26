@@ -149,7 +149,7 @@ Mo holds up an instant photo: {rivale} and you at the folding table, both with c
 
 === mo_danach ===
 {abschiedGesehen:
-    {~Again next year. Different station, same chalk.|{rivale} says there'll be a next time. Because of the lemonade.|Whoever finds a wall paints a knight. That's how we find each other.} #sprecher:mo #stimmung:laechelt
+    {~Again next year. Different station, same chalk.|{rivale} says {rv_er}'ll be back. Because of the lemonade.|Whoever finds a wall paints a knight. That's how we find each other.} #sprecher:mo #stimmung:laechelt
 - else:
     {~Again next year. Different station, same chalk.|Whoever finds a wall paints a knight. That's how we find each other.} #sprecher:mo #stimmung:laechelt
 }

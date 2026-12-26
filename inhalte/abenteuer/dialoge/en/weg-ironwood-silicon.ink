@@ -123,7 +123,7 @@ On the glass bridge a woman is running in place. Her watch beeps nonstop; her ey
 Chess? Sure. #sprecher:joggerin #stimmung:laechelt
 Three minutes, plus two seconds per move. My pulse stays up. #sprecher:joggerin #stimmung:laechelt
 // Lektorat 20.11.2026: Nach der Abreise (tabletNachtGesehen) ist Juno nicht mehr dabei.
-{not tabletNachtGesehen: She's faster. You're smarter, perhaps. #sprecher:juno #stimmung:lacht}
+{not tabletNachtGesehen: She's faster. You're smarter. Maybe. #sprecher:juno #stimmung:lacht}
 -> joggerin_angebot
 
 === joggerin_angebot ===
@@ -223,13 +223,13 @@ You pocket it. You've gotten into the habit of pocketing things. #sprecher:erzae
 {einladungGesehen and not testteamBrueckeDurch and not ankunftSiliconBayGesehen: -> testteam_bruecke}
 {glasbrueckeGesehen:
     // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1 und 2): Der Held steht über das Ankunftsfeld 72,11 der Szene (zurueckRaststaette) mitten auf dem Glasdeck, nicht mehr über #stelle (10.12.2026).
-    Glass under your shoes. Twelve meters below, the highway, a river of white and red lights. #sprecher:erzaehler
+    Glass under your shoes. Forty feet below, the highway, a river of white and red lights. #sprecher:erzaehler
     -> END
 }
 ~ glasbrueckeGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 1 und 2): Ankunftsfeld 72,11 auf dem Glasdeck steht in der Szene (vorher 92,19 im Baum).
 The bridge is made of glass. The floor, the railing, everything. #sprecher:erzaehler
-Twelve meters below, the lights of the highway flow by. #sprecher:erzaehler
+Forty feet below, the lights of the highway flow by. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 3): Juno folgt als Begleiterin ein Feld neben dem Helden, sie hält sich nicht fest.
 Juno walks close beside you, on tiptoe. #sprecher:erzaehler
 How do you know this will hold? #sprecher:juno #stimmung:ueberrascht
@@ -305,11 +305,11 @@ White already has the queen out, and the chat is voting on my move. #sprecher:ki
     I switched sponsors, too. It's cookies now. #sprecher:kiki #stimmung:lacht
 - else:
     The chat cheers. Then the picture on the laptop freezes. #sprecher:erzaehler
-    On the radio mast next to the bridge a red light blinks: “Test Field Signal.” #sprecher:erzaehler
+    On the radio mast next to the bridge a red light blinks: “Signal Test Site.” #sprecher:erzaehler
     It's like this every time they run tests. Perfect Move sponsors me. #sprecher:kiki #stimmung:still
     I'd rather not ask what they're testing. #sprecher:kiki #stimmung:still
     {(not abschiedGesehen and not ambroseSchweigt()):
-        A mast that blinks when pictures drop out. Remember it. #sprecher:ambrose #stimmung:nachdenklich
+        A mast that blinks when the picture cuts out. Remember it. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
 Here, a photo of the ring light, signed. The chat liked you. #sprecher:kiki #stimmung:froh
@@ -415,7 +415,7 @@ On the billboard at the edge of the city a glass king turns, then the words appe
 {not testteamBrueckeGesehen:
     ~ testteamBrueckeGesehen = true
     At the bridgehead stands a folding table. {testteamStand >= 1:Behind it, the three from the cedar forest, in the same white vests.|Behind it, three people in white vests, each with a small silver logo.} #sprecher:erzaehler
-    Test Field Glass Bridge. Admission after one position. #sprecher:zoe #stimmung:laechelt
+    Glass Bridge Test Site. Admission after one position. #sprecher:zoe #stimmung:laechelt
     You know the first four moves. From move five on I play my own line. That's the task. #sprecher:imani #stimmung:nachdenklich
 }
 Twelve moves against Imani. Whoever stands better afterward wins. #sprecher:zoe #stimmung:laechelt

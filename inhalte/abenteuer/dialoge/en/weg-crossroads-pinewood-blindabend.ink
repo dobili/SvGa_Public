@@ -2,7 +2,7 @@
 // blindfold chess gets several opponents of different strength, not only Ambrose, and stays
 // playable after his farewell. Every second evening (dialogue variable spieleabendTag, even game
 // days, app) Greta's friends sit at the fire in front of the hut; otherwise Greta offers to wait
-// for the next games evening (weg-crossroads-pinewood.ink, greta_angebot).
+// for the next game night (weg-crossroads-pinewood.ink, greta_angebot).
 // Strength around the player's (gegner.json, staerke "aktuell" with offset), lowered because
 // blindfold is harder: Pip −400, Wendell −200, Marisol −50, Elias +50, Greta +150.
 // Encounters wegCrossroadsPinewood.blindPip … blindGreta (variante blind; the app offers "fully
@@ -33,7 +33,7 @@ VAR siegeWegCrossroadsPinewoodBlindGreta = 0
 {not amplatz: -> pip_unterwegs}
 {not blindabendGesehen:
     ~ blindabendGesehen = true
-    At the fire in front of the hut Greta's friends sit without a board, calling out moves. Games evening, every second evening. #sprecher:erzaehler
+    At the fire in front of the hut Greta's friends sit without a board, calling out moves. Game night, every other evening. #sprecher:erzaehler
 }
 A girl in a ranger cap covers her eyes and quietly counts moves. #sprecher:erzaehler
 // Namenzeit (Gesamtsimulation, 22.12.2026): Pip stellt sich nur beim ersten Gespräch vor.
@@ -76,7 +76,7 @@ A girl in a ranger cap covers her eyes and quietly counts moves. #sprecher:erzae
 === wendell ===
 {not blindabendGesehen:
     ~ blindabendGesehen = true
-    At the fire in front of the hut Greta's friends sit without a board, calling out moves. Games evening, every second evening. #sprecher:erzaehler
+    At the fire in front of the hut Greta's friends sit without a board, calling out moves. Game night, every other evening. #sprecher:erzaehler
 }
 An old man sits on the bench by the fire, a mail carrier's cap in his lap. #sprecher:erzaehler
 {~Wendell. Forty years of correspondence chess, by mail. One game took six years. Tonight it'll go faster.|I say every move twice. Knight f3. Knight f3. A habit from dictating.|Sit down. I've got time, I always have time.} #sprecher:wendell #stimmung:laechelt
@@ -114,7 +114,7 @@ An old man sits on the bench by the fire, a mail carrier's cap in his lap. #spre
 === marisol ===
 {not blindabendGesehen:
     ~ blindabendGesehen = true
-    At the fire in front of the hut Greta's friends sit without a board, calling out moves. Games evening, every second evening. #sprecher:erzaehler
+    At the fire in front of the hut Greta's friends sit without a board, calling out moves. Game night, every other evening. #sprecher:erzaehler
 }
 A woman in dusty hiking boots walks around the fire, lap after lap. #sprecher:erzaehler
 {~Marisol. Three weeks on the trail. If I sit down I fall asleep, so I play while walking.|I don't take breaks, not even between moves. Ready?|By day I count steps, in the evening moves.} #sprecher:marisol #stimmung:froh
@@ -151,7 +151,7 @@ A woman in dusty hiking boots walks around the fire, lap after lap. #sprecher:er
 === elias ===
 {not blindabendGesehen:
     ~ blindabendGesehen = true
-    At the fire in front of the hut Greta's friends sit without a board, calling out moves. Games evening, every second evening. #sprecher:erzaehler
+    At the fire in front of the hut Greta's friends sit without a board, calling out moves. Game night, every other evening. #sprecher:erzaehler
 }
 A man in a green uniform jacket stands by the fire, hands in his pockets. #sprecher:erzaehler
 {~Elias. All week I sit alone up on the fire lookout. I play against myself up there. Over.|I keep my moves short. Bishop c4. Over.|I usually beat myself. That makes me suspicious. Over.} #sprecher:elias #stimmung:nachdenklich

@@ -59,7 +59,7 @@ Please. Not yet. #sprecher:nova #stimmung:ernst
 // Nova erzählt vom Vertrag. Gutachten L2.3: Der Held antwortet mit einer Handlung, nicht mit
 // Worten; das Schweigen gilt als Versprechen (Auflösung in Akt 4).
 === schummelgeraete_nova ===
-It's in my contract. Not like that. #sprecher:nova #stimmung:bitter
+It's in my contract. Just not in those words. #sprecher:nova #stimmung:bitter
 It says: technical assistance for performance optimization. #sprecher:nova #stimmung:bitter
 I was fourteen. My parents signed it. #sprecher:nova #stimmung:bitter
 They thought it was about training plans. #sprecher:nova #stimmung:bitter
@@ -91,7 +91,7 @@ Whether that was right, you can't be sure. #sprecher:erzaehler
     The door stays shut. The little light on the card reader glows red. #sprecher:erzaehler
 - else:
     ~ angesehenHintertuer = true
-    A gray door with a card reader. The sign says “Technical – Authorized ID only.” #sprecher:erzaehler
+    A gray door with a card reader. The sign says “Equipment Room – Authorized Personnel Only.” #sprecher:erzaehler
     Locked. #sprecher:erzaehler
 }
 -> END

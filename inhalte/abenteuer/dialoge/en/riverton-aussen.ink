@@ -267,7 +267,7 @@ High school. She's never lost. #sprecher:juno #stimmung:ueberrascht
 - victorRivertonGesehen: -> victor_alltag
 }
 ~ victorRivertonGesehen = true
-Next to the stage stands {rivale}, in the same white, hands behind the back. Printed on {rv_sein} jacket: {rv_sein} name. #sprecher:erzaehler
+Next to the stage stands {rivale}, in the same white, hands clasped behind {rv_sein} back. Printed on {rv_sein} jacket: {rv_sein} name. #sprecher:erzaehler
 {rv_Er} steps up to the microphone and says three sentences. They are {rv_sein} father's sentences. #sprecher:erzaehler #gehe:victor>41,20
 Then {rv_er} comes over, not quickly. #sprecher:erzaehler #gehe:victor>held
 {held}. #sprecher:victor #stimmung:kalt

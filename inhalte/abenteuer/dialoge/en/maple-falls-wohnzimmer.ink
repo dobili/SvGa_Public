@@ -311,7 +311,7 @@ At the park, where the country road to Cedar Creek begins, Juno is waiting. #spr
 // vier Töne, abgebrochen (Klangplan `mama`). Porträt „erzählt“, dann „denkt nach“.
 ~ mamaFotoGesehen = true
 You don't say anything yet. You put the photo on the kitchen table, where the note used to lie, and go upstairs. #sprecher:erzaehler #musik:aus #geraeusch:kuehlschrank #bild:foto2001
-The next afternoon Mom comes home from the early shift. Coat still on, bag over her shoulder, have you eaten. #sprecher:erzaehler #uhr:15+1 #bild:foto2001
+The next afternoon Mom comes home from the early shift. Coat still on, bag over her shoulder, asking if you've eaten. #sprecher:erzaehler #uhr:15+1 #bild:foto2001
 Then she sees it. #sprecher:erzaehler #bild:aus
 * [“Grandma Ruth gave me this.”]
 - She feels for something to hold on to. #sprecher:erzaehler
@@ -395,7 +395,7 @@ After New Year's you all drive back home. #sprecher:erzaehler #uhr:morgen+3 #lic
 === vor_silicon_bay ===
 At home you pack your backpack for Silicon Bay. Mom already has her coat on. #sprecher:erzaehler #gehe:mutter>held
 The bus to Silicon Bay leaves from Ironwood, from the stop by the highway. #sprecher:mutter #stimmung:nachdenklich
-I have to take Grandma Ruth her cookie tin back first. I'll meet you at the stop. #sprecher:mutter #stimmung:laechelt
+I have to take Grandma Ruth's cookie tin back to her first. I'll meet you at the stop. #sprecher:mutter #stimmung:laechelt
 Take the bus by the park, through Cedar Creek and Riverton. Juno will get on along the way. #sprecher:mutter #stimmung:laechelt
 ~ siliconFahrtBesprochen = true
 -> END

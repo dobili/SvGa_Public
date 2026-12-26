@@ -191,7 +191,7 @@ You go out into the rain. #sprecher:erzaehler
 // Spieltest Akt 3 (Bündel A und C): Das Turnier dauert bis zum Abend („Wir sehen uns heute Abend“);
 // Mama kommt aus dem Notzelt und weiß es von den anderen, denn sie war nicht in der Halle.
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 43): Mama kommt jetzt wirklich vom Zelt (mamaStufen startet neben pd6Zelt); kein Kittel im Bild.
-The woman with the white hair hands you a list: the older people in the relief tent need blankets. You hand them out, camp bed by camp bed. #sprecher:erzaehler #szenenbild:brueckeNotzeltDecken #uhr:11
+The woman with the white hair hands you a list: the older people in the relief tent need blankets. You hand them out, cot by cot. #sprecher:erzaehler #szenenbild:brueckeNotzeltDecken #uhr:11
 In the afternoon Mom takes a child's temperature, and you hold the water bottle. #sprecher:erzaehler #szenenbild:brueckeNotzeltMama #uhr:15
 Evening has come. Mom comes over from the relief tent and stops close beside you. She doesn't ask anything. #sprecher:erzaehler #gehe:mamaStufen>held #uhr:abend #szenenbild:aus
 She smells of disinfectant and the sea. #sprecher:erzaehler
@@ -235,8 +235,8 @@ That's Remy. He helps in the tent every evening. During the day he stands at his
 ~ brettersammelnBegonnen = true
 // Spieltest Akt 3 (Bündel A): Das Bretter-Sammeln beginnt am Tag nach dem Turnier.
 The woman with the white hair is called Miss Odile. She's a music teacher and has run the club for thirty years. #sprecher:erzaehler
-That's enough for today. There's a camp bed free in the relief tent, next to your mom. Come and see me in the morning. #sprecher:odile #stimmung:nachdenklich
-You spend the night on a camp bed in the relief tent, next to Mom. Outside, the water is draining away. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:brueckeNotzeltNacht
+That's enough for today. There's a cot free in the relief tent, next to your mom. Come and see me in the morning. #sprecher:odile #stimmung:nachdenklich
+You spend the night on a cot in the relief tent, next to Mom. Outside, the water is draining away. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:brueckeNotzeltNacht
 The next morning the gym is empty except for the folding tables. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 Miss Odile lays your board in an empty violin case and closes the lid. #sprecher:erzaehler
 It's dry in there. Fetch it when you need it, not before. #sprecher:odile #stimmung:nachdenklich
@@ -329,7 +329,7 @@ A plan is not a sprint. I mean to play slowly. #sprecher:odile #stimmung:laechel
 You'll think nothing is happening. #sprecher:odile #stimmung:laechelt
 Something is happening the whole time. Listen to the pawns. #sprecher:odile #stimmung:laechelt
 * [Lay your hands on the table]
-- Before you begin, you hear him. From the case, three meters away. #sprecher:erzaehler
+- Before you begin, you hear him. From the case, ten feet away. #sprecher:erzaehler
 Three words. #sprecher:erzaehler
 Play your game. #sprecher:ambrose #stimmung:still
 Then he's gone, and you're alone with sixty-four squares. #sprecher:erzaehler
@@ -751,7 +751,7 @@ Listen to her, she talks fast. #sprecher:remy #stimmung:neutral
 // Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Remy muss geschlagen werden, bevor
 // der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.remy_partie_danach.
 === remy_partie ===
-{ausgangPortDelacroixRemyPartie == "": The series was one thing. Now a real game, no help from the club.|One more. I'll attack again, you know that.} #sprecher:remy #stimmung:laechelt
+{ausgangPortDelacroixRemyPartie == "": The puzzles were one thing. Now a real game, no help from the club.|One more. I'll attack again, you know that.} #sprecher:remy #stimmung:laechelt
 + [Sit down and play]
     ~ beginnePartie("portDelacroix.remyPartie")
     -> END

@@ -96,7 +96,7 @@ Ruiz, ship's cook. Two days to Port Delacroix, and nobody on board will play wit
 -> ruiz_angebot
 
 === ruiz_angebot ===
-Ten minutes each and five more seconds after every move, while the soup simmers. An endgame: you have Black, and you hold it. #sprecher:schiffskoch #stimmung:laechelt
+Ten minutes each and five more seconds after every move, while the soup simmers. An endgame: you have Black, and your job is to hold the draw. #sprecher:schiffskoch #stimmung:laechelt
 + [“Deal.”]
     ~ beginnePartie("wegSiliconDelacroix.schiffskoch")
     -> END
@@ -192,7 +192,7 @@ At the foot of the levee lies a shell with a small round hole, as if made for a 
 At the helm stands a man with a white beard and a white cap. He nods toward the cabin wall. #sprecher:erzaehler
 Fall, Amadou Fall. You want to see the board. #sprecher:kapitaen #stimmung:laechelt
 Everyone wants to see the board. #sprecher:kapitaen #stimmung:laechelt
-My predecessor left it to me, with three words: To move, win. In thirty years nobody has solved it. #sprecher:kapitaen #stimmung:nachdenklich
+My predecessor left it to me, with three words: Move and win. In thirty years nobody has solved it. #sprecher:kapitaen #stimmung:nachdenklich
 Three passengers wrote their solutions on slips of paper and tucked them into the frame. All three wrong. #sprecher:kapitaen #stimmung:lacht
 Whoever solves it gets to blow the horn once. #sprecher:kapitaen #stimmung:lacht
 -> kapitaen_angebot

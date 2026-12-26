@@ -344,7 +344,7 @@ A loose page with a hand-drawn position. Beneath it, in pencil: “The black kin
     -> END
 }
 ~ thermoskanneGefunden = true
-The lantern shines into the culvert. A toad hops away; that must have been what lives here. #sprecher:erzaehler
+The lantern shines into the culvert. A toad hops away; that must be what lives here. #sprecher:erzaehler
 On a ledge in the wall stands a dented thermos with a name on it: “G. Tolliver.” #sprecher:erzaehler
 ~ gibFund("thermoskanneGwen")
 -> END

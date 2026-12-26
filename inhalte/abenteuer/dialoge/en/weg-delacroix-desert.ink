@@ -57,12 +57,12 @@ The shadows are getting long. Off to the arch now. When the sun comes in low, it
 // Kapitel 41 (Roman): Mrs. Holloway füllt am Wanderschild ihre Flasche. Der stille Canyon und
 // Ambroses erste Sätze stehen am Anfang von mira_stein (Pflichtschritt, Gutachten M1.7).
 {hollowayGetroffen:
-    {~More water than trail.|An attacker needs more pieces at the king. And more water.} #sprecher:holloway #stimmung:laechelt
+    {~More water than trail.|An attacker needs more pieces near the king. And more water.} #sprecher:holloway #stimmung:laechelt
     -> END
 }
 ~ hollowayGetroffen = true
 A woman in a sun-visor cap and purple jacket is filling her bottle at the trail sign, from a pipe that gives a thin trickle. #sprecher:erzaehler
-Whoever attacks needs more pieces at the king than the defender has. Otherwise it's not an attack, it's a field trip. #sprecher:holloway #stimmung:laechelt
+Whoever attacks needs more pieces near the king than the defender has. Otherwise it's not an attack, it's a field trip. #sprecher:holloway #stimmung:laechelt
 Same goes for hiking. More water than trail. #sprecher:holloway #stimmung:lacht
 -> END
 
@@ -254,9 +254,9 @@ I was afraid you would do it as badly as I did. Now you can count. #sprecher:amb
 Now I'll show you. #sprecher:ambrose #stimmung:nachdenklich
 A sacrifice is not a gift and not a magic trick. It is a trade. #sprecher:ambrose #stimmung:nachdenklich
 Material for time, space, or a king out in the open. #sprecher:ambrose #stimmung:nachdenklich
-First question: how many attackers at the king, how many defenders? You need more. #sprecher:ambrose #stimmung:nachdenklich #brett:angreiferzaehlen
+First question: how many attackers around the king, how many defenders? You need more. #sprecher:ambrose #stimmung:nachdenklich #brett:angreiferzaehlen
 Second question: does the opponent have a move that holds everything? That's what you look for. #sprecher:ambrose #stimmung:nachdenklich
-For the opponent. As thoroughly as if you were sitting on the other side. #sprecher:ambrose #stimmung:nachdenklich
+Look for it on your opponent's behalf, as thoroughly as if you were sitting on the other side. #sprecher:ambrose #stimmung:nachdenklich
 * [“And if I can't find it?”]
 - Then you hope. And play it. #sprecher:ambrose #stimmung:lachtOhneSpott
 And look your opponent in the face. #sprecher:ambrose #stimmung:lachtOhneSpott

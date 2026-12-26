@@ -795,8 +795,8 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 === bot_herr_lorenz_erst ===
 ~ getroffenBotHerrLorenz = true
 An old man in rubber boots looks around searchingly, as if looking for cracks. #sprecher:erzaehler
-Lorenz. Dike keeper. I check that everything holds. #sprecher:botHerrLorenz #stimmung:laechelt
-Same at the board. Every piece safe, every pawn protected. One hole in the dike, and the sea is in. #sprecher:botHerrLorenz #stimmung:laechelt
+Lorenz. Levee keeper. I check that everything holds. #sprecher:botHerrLorenz #stimmung:laechelt
+Same at the board. Every piece safe, every pawn protected. One hole in the levee, and the sea is in. #sprecher:botHerrLorenz #stimmung:laechelt
 Nothing happens on its own with me. Whoever wants to win has to shake my calm. Nobody's managed that in a long time. #sprecher:botHerrLorenz #stimmung:laechelt
 -> bot_herr_lorenz_rat ->
 -> bot_herr_lorenz_angebot
@@ -810,7 +810,7 @@ Everything's holding. Want to test it? #sprecher:botHerrLorenz #stimmung:laechel
 {ambroseFehlt(): ->->}
 {
 - einschaetzungGrob == "leichter":
-    He holds his dike, but he never builds a new one. Attack in one spot and then in a second. #sprecher:ambrose #stimmung:nachdenklich
+    He holds his levee, but he never builds a new one. Attack in one spot and then in a second. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
     A dike reeve, like the ones who kept watch on the North Sea. He won't break on his own; stir things up and make two threats at once. #sprecher:ambrose #stimmung:nachdenklich
 - else:
@@ -859,19 +859,19 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - siegeHerausfordererHerrLorenz >= 3:
         You shake my calm again and again. Nobody's managed that in a long time. #sprecher:botHerrLorenz #stimmung:laechelt
     - siegeHerausfordererHerrLorenz == 2:
-        Another hole. I'll walk the dike again. #sprecher:botHerrLorenz #stimmung:ueberrascht
+        Another hole. I'll walk the levee again. #sprecher:botHerrLorenz #stimmung:ueberrascht
     - else:
         A hole. There was a hole, and I didn't see it. #sprecher:botHerrLorenz #stimmung:ueberrascht
     }
 - ausgangHerausfordererHerrLorenz == "niederlage":
     {
     - partienHerausfordererHerrLorenz >= siegeHerausfordererHerrLorenz + remisHerausfordererHerrLorenz + 2:
-        Held again. The dike is old, but good. #sprecher:botHerrLorenz #stimmung:lacht
+        Held again. The levee is old, but good. #sprecher:botHerrLorenz #stimmung:lacht
     - else:
         Held. As always. #sprecher:botHerrLorenz #stimmung:lacht
     }
 - ausgangHerausfordererHerrLorenz == "remis":
-    {remisHerausfordererHerrLorenz >= 2:Another draw. The dike holds, and so does the sea.|A draw. The dike holds, and so does the sea.} #sprecher:botHerrLorenz #stimmung:laechelt
+    {remisHerausfordererHerrLorenz >= 2:Another draw. The levee holds, and so does the sea.|A draw. The levee holds, and so does the sea.} #sprecher:botHerrLorenz #stimmung:laechelt
 - else:
     Fine. I'll go take a look. #sprecher:botHerrLorenz #stimmung:neutral
     -> END

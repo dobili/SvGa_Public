@@ -225,7 +225,7 @@ But less than I thought. #sprecher:ambrose #stimmung:lacht
 }
 It's enough that there are people who carry on. With pianos. #sprecher:ambrose #stimmung:laechelt #pause
 With you. #sprecher:ambrose #stimmung:froh #musik:ambrose.held
-* [Be unable to say anything]
+* [Find no words]
 - {versoehnungGesehen: -> antwort_gegeben}
 I owe you an answer. To a question. #sprecher:ambrose #stimmung:nachdenklich
 I don't have it yet. #sprecher:ambrose #stimmung:nachdenklich

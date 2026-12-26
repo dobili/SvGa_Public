@@ -105,4 +105,6 @@ function hauptprogramm(argumente) {
   );
 }
 
+module.exports = { standAlsText, wert };
+
 if (require.main === module) hauptprogramm(process.argv.slice(2));

@@ -26,6 +26,8 @@ EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(laden)
 
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
+VAR zuegeCapitalArenaRunde2 = 0
+VAR endeCapitalArenaRunde1 = ""
 VAR stunde = 12
 VAR angesprochen = false
 VAR finaleTischGesehen = false
@@ -705,6 +707,11 @@ Langsam wird die Halle leer. Draußen wartet die breite Treppe vor der Arena. #s
 
 === bea ===
 {gespielt(ausgangCapitalArenaRunde1):
+    {ausgangCapitalArenaRunde1 == "niederlage" and endeCapitalArenaRunde1 == "aufgabe":
+        Aufgegeben? Meine kleine Schwester Mae hat gesagt, das machst du nie. #sprecher:bea #stimmung:laechelt
+        Einmal zählt nicht. #sprecher:bea #stimmung:laechelt
+        -> END
+    }
     Gut gespielt. Meine kleine Schwester Mae hat gesagt, du gibst nie auf. #sprecher:bea #stimmung:laechelt
     Stimmt. #sprecher:bea #stimmung:laechelt
 - else:
@@ -716,7 +723,7 @@ Langsam wird die Halle leer. Draußen wartet die breite Treppe vor der Arena. #s
 === marcus ===
 {gespielt(ausgangCapitalArenaRunde2):
     {ausgangCapitalArenaRunde2 == "niederlage":
-        Eine Gabel, drei Züge vorher angekündigt. Nicht laut, aber angekündigt. #sprecher:marcus #stimmung:laechelt
+        {zuegeCapitalArenaRunde2 > 0 and zuegeCapitalArenaRunde2 < 15:So schnell? Ich hatte noch nicht mal eine Gabel.|Eine Gabel, drei Züge vorher angekündigt. Nicht laut, aber angekündigt.} #sprecher:marcus #stimmung:laechelt
     - else:
         Dieser stille Zug. Den hab ich nicht kommen sehen. #sprecher:marcus #stimmung:ueberrascht
         Den sieht keiner kommen. #sprecher:marcus #stimmung:ueberrascht
@@ -752,7 +759,7 @@ Langsam wird die Halle leer. Draußen wartet die breite Treppe vor der Arena. #s
     -> END
 }
 ~ novaNachPartieGesehen = true
-Nova sieht auf die Stellung, dann auf die Uhr, dann auf den kleinen Gegenstand, der in zwei Stunden kein einziges Mal gesummt hat. #sprecher:erzaehler #musik:nova
+Nova sieht auf die Stellung, dann auf die Uhr, dann auf den kleinen Gegenstand, der die ganze Partie über kein einziges Mal gesummt hat. #sprecher:erzaehler #musik:nova
 {
 - ausgangCapitalArenaRunde3 == "remis": Ich hab nicht gewonnen. Ich hab nicht verloren. #sprecher:nova #stimmung:nachdenklich #musik:nova.vollstaendig
 - ausgangCapitalArenaRunde3 == "sieg": Ich hab verloren. Und ich weiß genau, wo. #sprecher:nova #stimmung:nachdenklich

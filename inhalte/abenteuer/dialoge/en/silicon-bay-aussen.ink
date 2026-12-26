@@ -318,7 +318,7 @@ And it doesn't even know it's beautiful. It calculates, and the beauty falls out
     A sacrifice, one day, that's entirely yours. #sprecher:ambrose #stimmung:laechelt
 - else:
     Yes. It broke my heart, for joy. #sprecher:ambrose #stimmung:laechelt
-    One sacrifice in forty moves. #sprecher:ambrose #stimmung:laechelt
+    One sacrifice in a whole game. #sprecher:ambrose #stimmung:laechelt
 }
 This thing does it in every game. In every one, {held}. #sprecher:ambrose #stimmung:gebannt
 Without trembling. Without counting three times. #sprecher:ambrose #stimmung:gebannt

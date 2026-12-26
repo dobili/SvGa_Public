@@ -17,6 +17,8 @@ EXTERNAL setzeSzene(kennung)
 EXTERNAL schreibeTagebuch(name)
 EXTERNAL gibKarte(kennung)
 
+VAR zuegeMapleFallsSamPartie = 0
+VAR zuegeMapleFallsVictor = 0
 VAR serieMapleFallsClubkampf = 0
 VAR hatKarteGefahrenradar = false
 VAR rivalin = false
@@ -548,7 +550,7 @@ Another one? Sure. I'm warmed up. #sprecher:sam #stimmung:laechelt
 - "niederlage":
     Sam leans back and folds his arms behind his head. #sprecher:erzaehler #schwenk:sam
     See? Works. Almost always. #sprecher:sam #stimmung:lacht
-    You started well. Then you stopped counting. #sprecher:sam #stimmung:laechelt
+    {zuegeMapleFallsSamPartie > 0 and zuegeMapleFallsSamPartie < 15:That was quick. You hadn't even started counting.|You started well. Then you stopped counting.} #sprecher:sam #stimmung:laechelt
     I'm beatable today. Honestly. #sprecher:sam #stimmung:laechelt
     * [“One more.”]
         ~ beginnePartie("mapleFalls.samPartie")
@@ -668,7 +670,7 @@ Don't ask me anything now. #sprecher:ambrose #stimmung:still
 ~ setzeSzene("akt1.victorNiederlage")
 At some point {rivale} leans back the width of a finger. #sprecher:erzaehler #gehe:victorClub>held;haleClub>held
 That'll do. #sprecher:victor #stimmung:bitter
-You lost on move twelve. You just didn't notice the rest. #sprecher:victor #stimmung:kalt
+{zuegeMapleFallsVictor > 0 and zuegeMapleFallsVictor < 13:That was lost before you noticed.|You lost on move twelve. You just didn't notice the rest.} #sprecher:victor #stimmung:kalt
 {rivale} puts the pieces away, each in its slot. No handshake. #sprecher:erzaehler
 Well played, {rivale}. Faster next time, okay? #sprecher:grahamHale #stimmung:nachdenklich
 We have another appointment this evening. #sprecher:grahamHale #stimmung:nachdenklich

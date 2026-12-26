@@ -17,6 +17,8 @@ EXTERNAL setzeSzene(kennung)
 EXTERNAL schreibeTagebuch(name)
 EXTERNAL gibKarte(kennung)
 
+VAR zuegeMapleFallsSamPartie = 0
+VAR zuegeMapleFallsVictor = 0
 VAR serieMapleFallsClubkampf = 0
 VAR hatKarteGefahrenradar = false
 VAR rivalin = false
@@ -549,7 +551,7 @@ Noch eine? Gern. Ich bin warm. #sprecher:sam #stimmung:laechelt
 - "niederlage":
     Sam lehnt sich zurück und verschränkt die Arme hinter dem Kopf. #sprecher:erzaehler #schwenk:sam
     Siehst du? Funktioniert. Fast immer. #sprecher:sam #stimmung:lacht
-    Du hast gut angefangen. Dann hast du aufgehört zu zählen. #sprecher:sam #stimmung:laechelt
+    {zuegeMapleFallsSamPartie > 0 and zuegeMapleFallsSamPartie < 15:Das ging schnell. Da hast du noch gar nicht gezählt.|Du hast gut angefangen. Dann hast du aufgehört zu zählen.} #sprecher:sam #stimmung:laechelt
     Ich bin heute zu schlagen. Ehrlich. #sprecher:sam #stimmung:laechelt
     * [„Noch einmal.“]
         ~ beginnePartie("mapleFalls.samPartie")
@@ -669,7 +671,7 @@ Frag mich jetzt nichts. #sprecher:ambrose #stimmung:still
 ~ setzeSzene("akt1.victorNiederlage")
 Irgendwann lehnt {rv_er} sich einen Fingerbreit zurück. #sprecher:erzaehler #gehe:victorClub>held;haleClub>held
 Das genügt. #sprecher:victor #stimmung:bitter
-Du hast in Zug zwölf verloren. Den Rest hast du nur nicht gemerkt. #sprecher:victor #stimmung:kalt
+{zuegeMapleFallsVictor > 0 and zuegeMapleFallsVictor < 13:Das war verloren, bevor du es gemerkt hast.|Du hast in Zug zwölf verloren. Den Rest hast du nur nicht gemerkt.} #sprecher:victor #stimmung:kalt
 {rv_Er} räumt die Figuren ein, jede in ihr Fach. {rv_Er} gibt dir nicht die Hand. #sprecher:erzaehler
 Gut gespielt, {rivale}. Nächstes Mal schneller, ja? #sprecher:grahamHale #stimmung:nachdenklich
 Wir haben heute Abend noch einen Termin. #sprecher:grahamHale #stimmung:nachdenklich

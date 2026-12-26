@@ -354,7 +354,7 @@ Then he's gone, and you're alone with sixty-four squares. #sprecher:erzaehler
 {
 - ausgangPortDelacroixClubkampf == "sieg" and not odileHandGegeben:
     A plan. Your first. #sprecher:erzaehler
-    It was ugly and slow, and it's yours. #sprecher:erzaehler
+    {zuegePortDelacroixClubkampf > 0 and zuegePortDelacroixClubkampf < 15:It was ugly and over quickly, and it's yours.|It was ugly and slow, and it's yours.} #sprecher:erzaehler
     Miss Odile looks at it. She nods, in time with something only she can hear. #sprecher:erzaehler #musik:held.vollstaendig
     My king. Always my poor king. #sprecher:odile #stimmung:lacht
     My husband told me that for forty years. #sprecher:odile #stimmung:lacht

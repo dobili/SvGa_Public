@@ -152,16 +152,95 @@ const FAELLE: readonly Fall[] = [
     /Zeit ist um/,
     /Time's up/,
   ],
+  // Pflichtpartien (26.12.2026): Matt ist kein Remisangebot, Aufgeben kein „zu Ende gespielt“.
+  [
+    "ghost-town-saloon",
+    "victor_nach_fernpartie",
+    "GhostTownFernpartie",
+    "niederlage",
+    "matt",
+    "remisangebot",
+    /Matt\./,
+    /Checkmate\./,
+  ],
+  [
+    "ironwood-kantine",
+    "mama_nach_partie",
+    "IronwoodMama",
+    "niederlage",
+    "matt",
+    "aufgabe",
+    /zu Ende gespielt/,
+    /played it to the end/,
+  ],
+  [
+    "capital-arena-halle",
+    "bea",
+    "CapitalArenaRunde1",
+    "niederlage",
+    "matt",
+    "aufgabe",
+    /nie auf/,
+    /never give up/,
+  ],
+];
+
+/** Sätze, die eine lange Partie voraussetzen: Knoten, Begegnung, Satz (de, en), kurze Zugzahl. */
+const LAENGEN: readonly (readonly [string, string, string, RegExp, RegExp, number])[] = [
+  ["maple-falls-clubraum", "victor_niederlage", "MapleFallsVictor", /Zug zwölf/, /move twelve/, 12],
+  [
+    "maple-falls-clubraum",
+    "sam_partie_danach",
+    "MapleFallsSamPartie",
+    /gut angefangen/,
+    /started well/,
+    5,
+  ],
+  [
+    "cedar-creek-bibliothek",
+    "dex_partie_danach",
+    "CedarCreekDexPartie",
+    /Ab da/,
+    /From there on/,
+    5,
+  ],
+  ["clubpartien", "theo_partie_danach", "SiliconBayTheoPartie", /Mittelspiel/, /middlegame/, 5],
+  ["clubpartien", "nova_partie_danach", "SiliconBayNovaPartie", /dritte Falle/, /third trap/, 5],
+  ["clubpartien", "remy_partie_danach", "PortDelacroixRemyPartie", /Angriff/, /attack/, 5],
+  ["clubpartien", "lou_partie_danach", "PortDelacroixLouPartie", /Läufer/, /bishop/, 5],
+  ["clubpartien", "tomas_partie_danach", "DesertSpringsTomasPartie", /opfert/, /sacrifice/, 5],
+  [
+    "clubpartien",
+    "kit_partie_danach",
+    "SummitCityKitPartie",
+    /Zähl die Felder/,
+    /count the squares/,
+    5,
+  ],
+  [
+    "clubpartien",
+    "haraldsen_partie_danach",
+    "SummitCityHaraldsenPartie",
+    /Freibauern/,
+    /passed pawn/,
+    5,
+  ],
+  ["capital-arena-halle", "marcus", "CapitalArenaRunde2", /drei Züge/, /three moves/, 5],
 ];
 
 /** Alle Zeilen bis zur ersten Wahl. */
-function sprich(sprache: string, f: Fall, ende: string): string {
-  const [datei, knoten, name, ausgang] = f;
+function sprich(sprache: string, f: readonly string[] | Fall, ende: string, zuege = 0): string {
+  const [datei, knoten, name, ausgang] = f as Fall;
   const pfad = `../../../../inhalte/abenteuer/dialoge/${sprache}/${datei}.ink`;
   const roh = readFileSync(new URL(pfad, import.meta.url), "utf8");
   const quelle = new Compiler(roh, new CompilerOptions(null, [], true)).Compile().ToJson() ?? "";
   const wirkungen = new Proxy<Wirkungen>({} as Wirkungen, { get: () => () => undefined });
-  const variablen = { [`ausgang${name}`]: ausgang, [`ende${name}`]: ende, [`siege${name}`]: 1 };
+  const variablen = {
+    [`ausgang${name}`]: ausgang,
+    [`ende${name}`]: ende,
+    [`siege${name}`]: 1,
+    [`zuege${name}`]: zuege,
+  };
   const geschichte = new Geschichte(quelle, wirkungen, variablen, "Kim");
   geschichte.starte(knoten);
   const zeilen: string[] = [];
@@ -179,6 +258,21 @@ describe.each(FAELLE)("%s.%s", (...f) => {
     ] as const) {
       expect(sprich(sprache, f, wahr)).toMatch(satz);
       const sonst = sprich(sprache, f, anders);
+      expect(sonst).not.toMatch(satz);
+      expect(sonst.length).toBeGreaterThan(10);
+    }
+  });
+});
+
+describe.each(LAENGEN)("%s.%s nach kurzer Niederlage", (datei, knoten, name, de, en, kurz) => {
+  it("spricht nicht von einer langen Partie (de und en)", () => {
+    const f = [datei, knoten, name, "niederlage"];
+    for (const [sprache, satz] of [
+      ["de", de],
+      ["en", en],
+    ] as const) {
+      expect(sprich(sprache, f, "matt", 40)).toMatch(satz);
+      const sonst = sprich(sprache, f, "aufgabe", kurz);
       expect(sonst).not.toMatch(satz);
       expect(sonst.length).toBeGreaterThan(10);
     }

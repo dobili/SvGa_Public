@@ -15,6 +15,7 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR zuegeCedarCreekDexPartie = 0
 VAR serieCedarCreekClubkampf = 0
 VAR hatKarteFingerzeig = false
 VAR zwillingeCGesehen = false
@@ -457,7 +458,7 @@ Noch ein Versuch? Ich habe den Fehler gefunden. Bei dir, nicht bei mir. #spreche
     -> END
 - "niederlage":
     Dex tippt auf das Feld, auf dem es passiert ist. #sprecher:erzaehler #schwenk:dex
-    Da. Ab da war alles tot. #sprecher:dex #stimmung:neutral
+    {zuegeCedarCreekDexPartie > 0 and zuegeCedarCreekDexPartie < 15:Kurzschluss, gleich nach dem Einschalten.|Da. Ab da war alles tot.} #sprecher:dex #stimmung:neutral
     Noch mal? Ich lasse den Roboter zu. #sprecher:dex #stimmung:laechelt
     * [„Noch einmal.“]
         ~ beginnePartie("cedarCreek.dexPartie")

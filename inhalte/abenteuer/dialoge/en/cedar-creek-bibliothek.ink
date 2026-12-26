@@ -15,6 +15,7 @@ EXTERNAL beginnePartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
+VAR zuegeCedarCreekDexPartie = 0
 VAR serieCedarCreekClubkampf = 0
 VAR hatKarteFingerzeig = false
 VAR zwillingeCGesehen = false
@@ -446,7 +447,7 @@ Another try? I found the fault. On your side, not mine. #sprecher:dex #stimmung:
     -> END
 - "niederlage":
     Dex taps the square where it happened. #sprecher:erzaehler #schwenk:dex
-    There. From there on, everything was dead. #sprecher:dex #stimmung:neutral
+    {zuegeCedarCreekDexPartie > 0 and zuegeCedarCreekDexPartie < 15:Short circuit, right after switching on.|There. From there on, everything was dead.} #sprecher:dex #stimmung:neutral
     Again? I'll keep the robot closed. #sprecher:dex #stimmung:laechelt
     * [“One more.”]
         ~ beginnePartie("cedarCreek.dexPartie")

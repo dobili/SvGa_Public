@@ -356,7 +356,7 @@ Dann ist er fort, und du bist allein mit vierundsechzig Feldern. #sprecher:erzae
 {
 - ausgangPortDelacroixClubkampf == "sieg" and not odileHandGegeben:
     Ein Plan. Dein erster. #sprecher:erzaehler
-    Er war hässlich und langsam, und er gehört dir. #sprecher:erzaehler
+    {zuegePortDelacroixClubkampf > 0 and zuegePortDelacroixClubkampf < 15:Er war hässlich und schnell zu Ende, und er gehört dir.|Er war hässlich und langsam, und er gehört dir.} #sprecher:erzaehler
     Miss Odile sieht es an. Sie nickt, im Takt von etwas, das nur sie hört. #sprecher:erzaehler #musik:held.vollstaendig
     Mein König. Immer mein armer König. #sprecher:odile #stimmung:lacht
     Mein Mann hat mir das vierzig Jahre lang gesagt. #sprecher:odile #stimmung:lacht

@@ -14,6 +14,7 @@
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+VAR endeGhostTownFernpartie = ""
 VAR goldmineOffen = false
 VAR rivalin = false
 VAR rivale = "Victor"
@@ -185,7 +186,7 @@ Du weißt es nicht. #sprecher:erzaehler #pause:2
 {ausgangGhostTownFernpartie == "sieg":
     {rivale} sieht lange auf das Brett. Dann gibt {rv_er} dir die Hand. #sprecher:erzaehler
 - else:
-    Mehr ist hier nicht zu holen. Remis? #sprecher:victor #stimmung:laechelt
+    {endeGhostTownFernpartie == "matt":Matt. Ich hab zweimal hingesehen, bevor ich es geglaubt habe.|Mehr ist hier nicht zu holen. Remis?} #sprecher:victor #stimmung:laechelt
     -> verzaehlt ->
 }
 Ambrose steht neben dem Tisch und sieht auf das ganze Brett. Er weint. #sprecher:erzaehler #stimmung:weintUndLaechelt #musik:aus #geist:ambrose

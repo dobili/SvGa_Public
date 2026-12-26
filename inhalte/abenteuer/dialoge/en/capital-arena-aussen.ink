@@ -229,7 +229,7 @@ I wanted a flawless game. I didn't get one. #sprecher:ambrose #stimmung:nachdenk
 - else:
     The correspondence game had a mistake in it. #sprecher:ambrose #stimmung:nachdenklich
 }
-{halbfinaleVorne:In the semifinal you counted instead of hoping. It still wasn't flawless.|Until move twenty, the semifinal was one long shiver.} #sprecher:ambrose #stimmung:nachdenklich
+{halbfinaleVorne:In the semifinal you counted instead of hoping. It still wasn't flawless.|The semifinal was one long shiver.} #sprecher:ambrose #stimmung:nachdenklich
 * [“I'm sorry.”]
 - Hush. I'm not finished yet. #sprecher:ambrose #stimmung:froh #musik:abschied
 I got something better. #sprecher:ambrose #stimmung:froh

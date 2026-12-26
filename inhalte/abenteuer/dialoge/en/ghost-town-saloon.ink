@@ -213,7 +213,8 @@ Stay the night. When it's dark, there are more stars over Ghost Town than houses
 
 = verzaehlt
 * [“I'm sorry.”]
-* [“It's a draw.”]
+* {endeGhostTownFernpartie == "matt"} [“I didn't see the checkmate.”]
+* {endeGhostTownFernpartie != "matt"} [“It's a draw.”]
 - {held}. #sprecher:ambrose #stimmung:nachdenklich
 ->->
 

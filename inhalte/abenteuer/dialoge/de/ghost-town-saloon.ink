@@ -216,7 +216,8 @@ Bleibt über Nacht. Wenn es dunkel ist, stehen über Ghost Town mehr Sterne als 
 
 = verzaehlt
 * [„Es tut mir leid.“]
-* [„Sie ist remis.“]
+* {endeGhostTownFernpartie == "matt"} [„Ich hab das Matt nicht gesehen.“]
+* {endeGhostTownFernpartie != "matt"} [„Sie ist remis.“]
 - {held}. #sprecher:ambrose #stimmung:nachdenklich
 ->->
 

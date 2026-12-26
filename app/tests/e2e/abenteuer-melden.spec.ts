@@ -50,6 +50,8 @@ test("ohne Bildhäkchen: Stelle im Spiel ja, Bild nein", async ({ page }) => {
   const gesendet = await oeffneMeldefenster(page);
   const melden = page.getByTestId("abenteuer-meldefenster");
   await expect(melden.getByRole("checkbox", { name: /Bild aus dem Spiel/ })).not.toBeChecked();
+  // Es spielen auch Jüngere: Der Hinweis steht am Formular, nicht nur in der Datenschutzerklärung.
+  await expect(melden).toContainText("frag vorher deine Eltern");
   await melden.getByText("Was wird gesendet?").click();
   await expect(melden.locator(".sendeangaben")).toContainText("mapleFalls.aussen 47,22 · Akt 1");
   await melden.getByLabel(/Was ist passiert/).fill("Ich komme nicht weiter");

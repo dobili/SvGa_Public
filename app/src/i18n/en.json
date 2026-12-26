@@ -662,7 +662,7 @@
   "melden.mitSpielstelle": "Include device details and where you are in the game",
   "melden.mitBild": "Include this picture from the game",
   "melden.bildvorschau": "Preview: the picture that will be sent",
-  "melden.datenschutz": "Only what you submit is sent. Please keep personal details out of the text.",
+  "melden.datenschutz": "Only what you submit is sent. Please keep personal details such as your name, address or school out of the text. If you are under 16, ask your parents first.",
   "melden.datenschutzLink": "More in the privacy policy",
   "melden.wasGesendet": "What is sent?",
   "melden.angabe.version": "App version",

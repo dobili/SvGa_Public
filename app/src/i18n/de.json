@@ -662,7 +662,7 @@
   "melden.mitSpielstelle": "Angaben zum Gerät und zur Stelle im Spiel mitschicken",
   "melden.mitBild": "Dieses Bild aus dem Spiel mitschicken",
   "melden.bildvorschau": "Vorschau: das Bild, das mitgeht",
-  "melden.datenschutz": "Gesendet wird nur, was du abschickst. Bitte keine persönlichen Angaben in den Text.",
+  "melden.datenschutz": "Gesendet wird nur, was du abschickst. Bitte schreib keine persönlichen Angaben wie Name, Adresse oder Schule in den Text. Wenn du jünger als 16 bist, frag vorher deine Eltern.",
   "melden.datenschutzLink": "Mehr in der Datenschutzerklärung",
   "melden.wasGesendet": "Was wird gesendet?",
   "melden.angabe.version": "App-Version",

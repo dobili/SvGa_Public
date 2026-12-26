@@ -669,7 +669,7 @@ Obenauf ein Umschlag aus Ghost Town, in Bleistift. Mr. Pruitt hat dir also gesch
 ~ briefRivaleGelesen = true
 Darunter eine Karte mit einem Foto von Silicon Bay bei Nacht. Die Schrift ist klein und sehr gerade. #sprecher:erzaehler
 „Ich fahre nach Desert Springs. Der Mann im Antiquariat legt auf, wenn ich anrufe. Kommst du mit? {rivale}“ #sprecher:erzaehler
-Von {rivale}? Aus dem Finale? #sprecher:mutter #stimmung:ueberrascht
+Von {rivale}? Auf Papier? #sprecher:mutter #stimmung:ueberrascht
 Mama dreht die Karte um und wieder zurück. #sprecher:erzaehler
 Fahr ruhig hin. Wer so gerade schreibt, meint es ernst. #sprecher:mutter #stimmung:laechelt
 -> post_brief_teague

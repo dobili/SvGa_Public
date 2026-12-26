@@ -645,7 +645,7 @@ On top, an envelope from Ghost Town, in pencil. So Mr. Pruitt wrote to you befor
 ~ briefRivaleGelesen = true
 Underneath, a card with a photo of Silicon Bay at night. The handwriting is small and very straight. #sprecher:erzaehler
 “I'm going to Desert Springs. The man at the used bookstore hangs up when I call. Are you coming? {rivale}” #sprecher:erzaehler
-From {rivale}? From the final? #sprecher:mutter #stimmung:ueberrascht
+From {rivale}? On paper? #sprecher:mutter #stimmung:ueberrascht
 Mom turns the card over and back again. #sprecher:erzaehler
 Go ahead. Anyone who writes that straight means it. #sprecher:mutter #stimmung:laechelt
 -> post_brief_teague

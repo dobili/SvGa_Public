@@ -166,7 +166,7 @@ She pushes the falcon and the bison over to you. Yours come onto the board when 
 // Befund des Autors 13.12.2026 (Foto 23): Annek steht vor der Schule, nicht am Basketballplatz. Die Steintische
 // kommen erst mit dem Diplomtag (Fassung hochebene-schule-vor-diplom, 24.12.2026).
 In front of the school, a woman in a track jacket is spinning a basketball on one finger. It doesn't fall, and she acts like that's normal. #sprecher:erzaehler
-Annek Vell. Math and P.E., and bus duty on Tuesdays – looking for someone? #sprecher:annek #stimmung:laechelt
+Annek Vell. Math and P.E., summer school in July, and bus duty on Tuesdays – looking for someone? #sprecher:annek #stimmung:laechelt
 {kiraGetroffen:
     // Plausibilität Nebenquests (11.12.2026): Annek weiß von Kira, weil der Held es sagt.
     -> annek_kira_schickt

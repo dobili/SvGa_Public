@@ -587,7 +587,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
 
 === wanderer_danach ===
 {~Jede Seite hat ihren eigenen Weg genommen. Ich hätte sie festbinden sollen.|Ich sammle Stellungen, die jemand irgendwo aufgezeichnet hat. Jede hat jemandem etwas bedeutet.|Der Wind hier ist freundlicher. Er nimmt nur Hüte.} #sprecher:wanderer #stimmung:laechelt
-{wandererSeitenZurueck < 13: Dreizehn waren es, {wandererSeitenZurueck} davon habe ich wieder. Die anderen liegen an den Wegen zwischen den Städten, wo der Wind sie abgelegt hat. #sprecher:wanderer #stimmung:nachdenklich}
+{wandererSeitenZurueck < 13: Dreizehn waren es, {wandererSeitenZurueck} davon habe ich wieder. {wandererSeitenZurueck == 12:Eine liegt noch|Die anderen liegen} an den Wegen zwischen den Städten, wo der Wind sie abgelegt hat. #sprecher:wanderer #stimmung:nachdenklich}
 -> END
 
 === seite12 ===

@@ -357,20 +357,29 @@ Are you staying? It'll get late. #sprecher:bigJoe #stimmung:laechelt
     First Big Joe sends you shopping with Priya: bread, juice, streamers. At the register Priya adds faster than the register. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
     Then Hank stands on the ladder hanging garlands and grumbles at every single one. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
 }
-{kaufGesehen:Big Joe gets a ham out of the chest freezer in his garage.|Big Joe fetches a ham from the cold room.} Priya gives a speech about load-bearing structures. You all applaud. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:aus
+{kaufGesehen:
+    Big Joe gets a ham out of the chest freezer in his garage. Priya gives a speech about load-bearing structures. You all applaud. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:feierGarage
+- else:
+    Big Joe fetches a ham from the cold room. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:aus
+    Priya gives a speech about load-bearing structures. You all applaud. #sprecher:erzaehler #schwenk:priya
+}
 Hank, who usually says three words a day, tells Mom what became of everyone. In order, with years. #sprecher:erzaehler #schwenk:hank
-Laurie first came here at nine, holding her father's hand. Touched the steel board and said: It's cold. #sprecher:bigJoe #stimmung:froh #schwenk:held
+Laurie first came {kaufGesehen:to the cafeteria|here} at nine, holding her father's hand. Touched the steel board and said: It's cold. #sprecher:bigJoe #stimmung:froh #schwenk:held
 I'd already bought the trophy for 2001. Beforehand. #sprecher:bigJoe #stimmung:nachdenklich
 That's how sure I was. #sprecher:bigJoe #stimmung:nachdenklich
 Where is it? #sprecher:mutter #stimmung:ueberrascht #musik:aus
-In the cupboard. At my place. #sprecher:bigJoe #stimmung:traurig
+In the cupboard. {kaufGesehen:Over in the house.|At my place.} #sprecher:bigJoe #stimmung:traurig
 I couldn't give it back. And I couldn't put it on display either. #sprecher:bigJoe #stimmung:traurig
 Mom lays her hand on his arm. Nothing more. #sprecher:erzaehler #pause:2
 You've never seen Mom like this: red cheeks, sleeves pushed up, between Big Joe, Hank and Priya, who call her Laurie. #sprecher:erzaehler #musik:ironwood.feier
 At one o'clock Big Joe sings. At half past one Juno's eyes close. #sprecher:erzaehler #uhr:1
 // Spieltest Akt 2 (8.12.2026, Bündel A): Die Feier endet in der Nacht; Big Joes Morgen danach
 // (big_joe_clubkampf.morgen) beginnt am Morgen, nicht um halb zwei in freier Oberwelt.
-In the morning the cafeteria smells of cold coffee. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeKantineMorgen
+{kaufGesehen:
+    In the morning you all go back to the cafeteria. There are still boxes to carry. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
+- else:
+    In the morning the cafeteria smells of cold coffee. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeKantineMorgen
+}
 ~ setzeZustand("ironwood.bigJoe", 1.4, "zustand.schlechtGeschlafen")
 -> END
 

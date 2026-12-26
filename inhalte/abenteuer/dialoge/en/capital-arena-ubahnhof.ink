@@ -59,7 +59,7 @@ Somebody's waiting for you upstairs, in front of the arena. Go. The folding tabl
 === mo_tags ===
 The Night of the Chalk Knights only starts in the evening. Come back when it's dark. #sprecher:mo #stimmung:laechelt
 + [“I'll wait here until it's dark.”]
-    You sit down on the bench by the platform. Trains come and go, upstairs it grows quiet. Then someone sets up folding tables. #sprecher:erzaehler #uhr:abend #licht:abend
+    You sit down on the bench by the platform. Now and then a train rushes past without stopping. Upstairs it grows quiet. Then someone sets up folding tables. #sprecher:erzaehler #uhr:abend #licht:abend
     ~ tageszeit = "abend"
     -> mo
 + [“See you tonight, then.”]

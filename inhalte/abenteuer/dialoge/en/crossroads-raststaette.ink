@@ -242,7 +242,7 @@ What you already know: #sprecher:erzaehler
     Duck Chess, from Ray on the prairie. The wooden duck sits right on e4 and won't budge. #sprecher:erzaehler
 }
 {varianteRaeuberschachGelernt:
-    Losing Chess, {ezraGetroffen:from the campfire at the camp|from the canteen in Ironwood}. On one board there isn't a single white piece left. White won. #sprecher:erzaehler
+    Losing Chess, {ezraGetroffen:from the campfire at the camp|from the cafeteria in Ironwood}. On one board there isn't a single white piece left. White won. #sprecher:erzaehler
 }
 {varianteTandemGelernt:
     Bughouse, from the campfire at the camp. Two boards lie side by side, a small heap of captured pieces between them. #sprecher:erzaehler

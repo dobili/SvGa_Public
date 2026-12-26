@@ -362,20 +362,29 @@ Bleibst du? Wird spät. #sprecher:bigJoe #stimmung:laechelt
     Erst schickt Big Joe dich mit Priya einkaufen: Brot, Saft, Luftschlangen. Priya rechnet an der Kasse schneller als die Kasse. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
     Dann hängt Hank auf der Leiter Girlanden auf und brummt bei jeder einzelnen. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
 }
-{kaufGesehen:Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage.|Big Joe holt einen Schinken aus dem Kühlraum.} Priya hält eine Rede über Tragwerke. Ihr klatscht. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:aus
+{kaufGesehen:
+    Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage. Priya hält eine Rede über Tragwerke. Ihr klatscht. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:feierGarage
+- else:
+    Big Joe holt einen Schinken aus dem Kühlraum. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:aus
+    Priya hält eine Rede über Tragwerke. Ihr klatscht. #sprecher:erzaehler #schwenk:priya
+}
 Hank, der sonst drei Wörter am Tag sagt, erzählt Mama, was aus jedem geworden ist. Der Reihe nach, mit Jahreszahlen. #sprecher:erzaehler #schwenk:hank
-Laurie kam mit neun zum ersten Mal her, an der Hand ihres Vaters. Hat das Stahlbrett angefasst und gesagt: Das ist kalt. #sprecher:bigJoe #stimmung:froh #schwenk:held
+Laurie kam mit neun zum ersten Mal {kaufGesehen:in die Kantine|her}, an der Hand ihres Vaters. Hat das Stahlbrett angefasst und gesagt: Das ist kalt. #sprecher:bigJoe #stimmung:froh #schwenk:held
 Den Pokal von 2001 hatte ich schon gekauft. Vorher. #sprecher:bigJoe #stimmung:nachdenklich
 So sicher war ich. #sprecher:bigJoe #stimmung:nachdenklich
 Wo ist er? #sprecher:mutter #stimmung:ueberrascht #musik:aus
-Im Schrank. Bei mir zu Hause. #sprecher:bigJoe #stimmung:traurig
+Im Schrank. {kaufGesehen:Drüben im Haus.|Bei mir zu Hause.} #sprecher:bigJoe #stimmung:traurig
 Ich hab ihn nicht zurückgeben können. Und hinstellen auch nicht. #sprecher:bigJoe #stimmung:traurig
 Mama legt ihm die Hand auf den Arm. Mehr nicht. #sprecher:erzaehler #pause:2
 Du hast Mama noch nie so gesehen: rote Wangen, die Ärmel hochgeschoben, zwischen Big Joe, Hank und Priya, die sie Laurie nennen. #sprecher:erzaehler #musik:ironwood.feier
 Um eins singt Big Joe. Um halb zwei fallen Juno die Augen zu. #sprecher:erzaehler #uhr:1
 // Spieltest Akt 2 (8.12.2026, Bündel A): Die Feier endet in der Nacht; Big Joes Morgen danach
 // (big_joe_clubkampf.morgen) beginnt am Morgen, nicht um halb zwei in freier Oberwelt.
-Am Morgen riecht die Kantine nach kaltem Kaffee. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeKantineMorgen
+{kaufGesehen:
+    Am Morgen geht ihr zurück in die Kantine. Es sind noch Kartons zu tragen. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
+- else:
+    Am Morgen riecht die Kantine nach kaltem Kaffee. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeKantineMorgen
+}
 ~ setzeZustand("ironwood.bigJoe", 1.4, "zustand.schlechtGeschlafen")
 -> END
 

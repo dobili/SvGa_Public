@@ -154,7 +154,7 @@ VAR nadelSummitCity = 0
 - gespielt(ausgangCapitalArenaRunde3) and not novaNachPartieGesehen: -> nova_nach_partie
 - not vorrundeGeschafft: -> vorrunde_naechste
 - not aussageGesehen:
-    The semifinal is about to start. Before that, Dr. Lin would like to say something at the press table. #sprecher:turnierleiterin #stimmung:neutral
+    The semifinal comes next. Before that, Dr. Lin would like to say something at the press table. #sprecher:turnierleiterin #stimmung:neutral
     -> END
 - ausgangCapitalArenaHalbfinale != "sieg": -> halbfinale_angebot
 // Lektorat 19.11.2026: Nach dem Finale kündigt sie es nicht mehr an.

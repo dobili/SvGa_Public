@@ -154,7 +154,7 @@ VAR nadelSummitCity = 0
 - gespielt(ausgangCapitalArenaRunde3) and not novaNachPartieGesehen: -> nova_nach_partie
 - not vorrundeGeschafft: -> vorrunde_naechste
 - not aussageGesehen:
-    Das Halbfinale beginnt gleich. Vorher möchte Dr. Lin am Pressetisch etwas sagen. #sprecher:turnierleiterin #stimmung:neutral
+    Als Nächstes kommt das Halbfinale. Vorher möchte Dr. Lin am Pressetisch etwas sagen. #sprecher:turnierleiterin #stimmung:neutral
     -> END
 - ausgangCapitalArenaHalbfinale != "sieg": -> halbfinale_angebot
 // Lektorat 19.11.2026: Nach dem Finale kündigt sie es nicht mehr an.

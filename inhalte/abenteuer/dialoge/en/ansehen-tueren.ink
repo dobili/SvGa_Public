@@ -100,7 +100,7 @@ VAR angesehenLandstrasseHolztor = false
 
 === wohnzimmer_flurtuer ===
 {angesehenWohnzimmerFlurtuer:
-    The door stays shut. A fridge hums behind it. #sprecher:erzaehler
+    The door stays shut. There are even more boxes behind it. #sprecher:erzaehler
 - else:
     ~ angesehenWohnzimmerFlurtuer = true
     The door to the hallway. A smell of coffee comes from behind it. #sprecher:erzaehler

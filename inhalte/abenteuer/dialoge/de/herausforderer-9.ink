@@ -817,6 +817,8 @@ Mr. Pruitt schickt dich? Dann geht es um das Buch. #sprecher:botNora #stimmung:l
 Sie holt ein schweres Buch mit Ledereinband unter einer Plane hervor. Auf dem Rücken: Gästebuch, 1865 bis 1867. #sprecher:erzaehler
 Lag hinter der Wandverkleidung in Zimmer vier. Februar 1866, hier. #sprecher:botNora #stimmung:nachdenklich
 Ein Eintrag in schräger Schrift: „A. W., New Orleans, mit Brett.“ Daneben eine kleine Stellung in Tinte. #sprecher:erzaehler
+// Er starb im Zimmer über dem Laden (goldmine.logbuch, erinnerung-siedlung); der Vermerk erklärt den Eintrag im Hotel.
+Darunter hat der Wirt notiert: „Krank. Liegt jetzt drüben über dem Laden.“ #sprecher:erzaehler
 Die Tinte ist so blass, dass sie im Licht fast verschwindet. Ich halte die Seite schräg. Merk sie dir schnell. #sprecher:botNora #stimmung:nachdenklich
 -> nora_gaestebuch_runde
 

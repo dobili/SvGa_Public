@@ -93,8 +93,7 @@ Ask the lady with the book upstairs. Good manners demand it. #sprecher:ambrose #
 // im Archiv an der Treppe (cedarCreek.okaforArchiv) und kommt herüber. Die beiden Zeilen vom Weg
 // hinunter spielen beim Betreten des Archivs (eingang, Wunsch des Autors 26.11.: nichts streichen).
 Mrs. Okafor comes over from the stairs. #sprecher:erzaehler #gehe:okaforArchiv>held
-Here I am. Nineteenth century on the left, twentieth on the right. #sprecher:okafor #stimmung:laechelt
-Wherever the floor is dry. #sprecher:okafor #stimmung:laechelt
+Here I am. Nineteenth century on the left, twentieth on the right. Wherever the floor is dry. #sprecher:okafor #stimmung:laechelt
 * [Get started]
     -> ordnen_wahl
 * [Not now]
@@ -114,8 +113,7 @@ She reads out the years. “1972.” #sprecher:erzaehler
 * [Leave them lying]
 - Those are lost. You can't save everything. #sprecher:okafor #stimmung:bitter
 She says it calmly. But she picks up every single one anyway. #sprecher:erzaehler #pause:2
-The last box sits all the way at the back on a shelf. It says “1850 to 1859.” #sprecher:erzaehler
-It stayed dry. #sprecher:erzaehler
+The last box sits all the way at the back on a shelf. It says “1850 to 1859.” It stayed dry. #sprecher:erzaehler
 * [Set it carefully on the table]
 * [Carry it under the lamp]
 - -> ordnen_fertig
@@ -124,8 +122,7 @@ It stayed dry. #sprecher:erzaehler
 ~ archivGeordnet = true
 Where I come from we say: whoever only watches their own path falls into the hole beside it. #sprecher:okafor #stimmung:nachdenklich
 I read the almanac and never looked in the box next to it. #sprecher:okafor #stimmung:bitter
-I have to go up. Otherwise Prudence will close out the register wrong. #sprecher:okafor #stimmung:laechelt
-You'll find your way. #sprecher:okafor #stimmung:laechelt
+I have to go up. Otherwise Prudence will close out the register wrong. You'll find your way. #sprecher:okafor #stimmung:laechelt
 // Gehweg (gehweg.karten.test.ts, 7.12.2026): Das Ziel 10,2 lag in der Wand an der Treppe,
 // Mrs. Okafor blieb stehen. Sie geht jetzt durch den Kellerausgang hinaus (auftrittsbild.ts).
 Her steps on the wooden stairs. Then nothing. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>kellerAusgang

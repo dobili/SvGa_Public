@@ -145,7 +145,7 @@ A footnote. #sprecher:ambrose #stimmung:bitter
 {teamAngekommen: After the match we'll go down and have a look. Or right away, if you help me carry things.|After the match tomorrow we'll go down and have a look. Or today, if you help me carry things.} #sprecher:okafor #stimmung:laechelt
 * [“I'll help carry.”]
     We had water in the basement. The stairs at the back lead down. #sprecher:okafor #stimmung:nachdenklich
-    I'll be right behind you. #sprecher:okafor #stimmung:nachdenklich
+    I'll be right behind you. And after that it's Dex and Mae's turn. They test every guest here. #sprecher:okafor #stimmung:laechelt
 * [“I want to play first.”]
     First Dex, then Mae. One thing at a time; the basement will wait. #sprecher:okafor #stimmung:laechelt
 - -> END

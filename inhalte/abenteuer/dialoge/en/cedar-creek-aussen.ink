@@ -292,8 +292,7 @@ You walk to the end of the planks, the board under your arm without its towel. A
 - What I want. #sprecher:ambrose #stimmung:nachdenklich
 A fish jumps. The rings spread apart. #sprecher:erzaehler #pause:2
 One game without a flaw. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose
-He says it just like that. Not proudly. #sprecher:erzaehler
-The way you admit something. #sprecher:erzaehler
+He says it just like that. Not proudly. The way you admit something. #sprecher:erzaehler
 One. Right from beginning to end, and beautiful from beginning to end. #sprecher:ambrose #stimmung:nachdenklich
 All my life I believed you had to choose. Hale played correctly, and I played beautifully. #sprecher:ambrose #stimmung:nachdenklich
 * [Listen]
@@ -303,8 +302,7 @@ I almost had it. The one game – on this board. #sprecher:ambrose #stimmung:nac
 * {abernathyBrief} [“The correspondence game.”]
 * {not abernathyBrief} [“Which game?”]
 * [Look at the board]
-- Against him. By letter. #sprecher:ambrose #stimmung:nachdenklich
-Every move on the road for days, sometimes weeks. #sprecher:ambrose #stimmung:nachdenklich
+- Against him. By letter. Every move on the road for days, sometimes weeks. #sprecher:ambrose #stimmung:nachdenklich
 I never played so slowly. So honestly. #sprecher:ambrose #stimmung:laechelt
 All that was missing was his reply. One move. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 * [“And he never replied.”]
@@ -354,8 +352,7 @@ Up front, the coach is working something out on a score sheet. Not a chess probl
     Outside, the cedars go by, one after another. #sprecher:erzaehler
 - Two club pins. A maple leaf, a book. {sternennachtGesehen:Shooting stars: eleven.} #sprecher:juno #stimmung:laechelt
 Her phone buzzes. Her face changes. #sprecher:erzaehler #klang:handy
-My cousin. From Riverton. #sprecher:juno #stimmung:laechelt
-They've got a club in the park there, always have. It's being reorganized. #sprecher:juno #stimmung:laechelt
+My cousin. From Riverton. They've got a club in the park there, always have. It's being reorganized. #sprecher:juno #stimmung:laechelt
 A photo: a row of tables with screens, and nobody sitting at them. #sprecher:erzaehler #bild:fotoRiverton #musik:aus #klang:konzern
 Underneath: “With Perfect Move. Isn't it great?” #sprecher:erzaehler #pause:2
 // Grundsatz des Autors (11.12.2026, hauptweg.py): Akt 2 beginnt am Steg (Übergang zedernwald); das sagt Juno hier.

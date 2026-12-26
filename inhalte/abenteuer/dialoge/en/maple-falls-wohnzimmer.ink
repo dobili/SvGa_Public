@@ -492,7 +492,7 @@ At seven. Lily is waiting outside by her chalk board. #sprecher:mutter #stimmung
 {not kenntHale:
     ~ setzeSzene("akt1.dinerAbend")
 }
-I've got the day off. And the stove still isn't hooked up. #sprecher:mutter #stimmung:laechelt
+I've got the day off. And so far our stove only does pizza. #sprecher:mutter #stimmung:laechelt
 Diner? My treat. #sprecher:mutter #stimmung:froh
 * [“Fries?”]
     Fries. And maybe even a salad – maybe. #sprecher:mutter #stimmung:lacht

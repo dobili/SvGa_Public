@@ -188,7 +188,7 @@ She lays a pin on the table. A small metal maple leaf with a checkerboard patter
 === pause_vor_clubkampf ===
 ~ pauseVorClubkampfGesehen = true
 Coach Delgado looks from Sam's board to you and back again. #sprecher:erzaehler
-Two games in a row? Not in my club. #sprecher:coachDelgado #stimmung:laechelt #klang:pfiff
+First Sam, now me? Not without a break, not in my club. #sprecher:coachDelgado #stimmung:laechelt #klang:pfiff
 Five-minute break, window open, drink some water. #sprecher:coachDelgado #stimmung:laechelt
 My first county championship. Three games in one afternoon. #sprecher:coachDelgado #stimmung:nachdenklich
 I lost the third one on move eleven. #sprecher:coachDelgado #stimmung:nachdenklich

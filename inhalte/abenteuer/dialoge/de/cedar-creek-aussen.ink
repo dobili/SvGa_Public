@@ -296,8 +296,7 @@ Du gehst bis ans Ende der Bretter, das Brett ohne Handtuch unter dem Arm. Ambros
 - Was ich will. #sprecher:ambrose #stimmung:nachdenklich
 Ein Fisch springt. Die Ringe laufen auseinander. #sprecher:erzaehler #pause:2
 Eine Partie ohne Makel. #sprecher:ambrose #stimmung:nachdenklich #musik:ambrose
-Er sagt es einfach so. Nicht stolz. #sprecher:erzaehler
-Wie man etwas zugibt. #sprecher:erzaehler
+Er sagt es einfach so. Nicht stolz. Wie man etwas zugibt. #sprecher:erzaehler
 Eine. Von Anfang bis Ende richtig und von Anfang bis Ende schön. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe mein ganzes Leben geglaubt, man müsse wählen. Hale hat richtig gespielt und ich schön. #sprecher:ambrose #stimmung:nachdenklich
 * [Zuhören]
@@ -307,8 +306,7 @@ Ich hatte sie fast. Die eine Partie – auf diesem Brett. #sprecher:ambrose #sti
 * {abernathyBrief} [„Die Fernpartie.“]
 * {not abernathyBrief} [„Welche Partie?“]
 * [Auf das Brett sehen]
-- Gegen ihn. Per Brief. #sprecher:ambrose #stimmung:nachdenklich
-Jeder Zug tagelang unterwegs, manchmal Wochen. #sprecher:ambrose #stimmung:nachdenklich
+- Gegen ihn. Per Brief. Jeder Zug tagelang unterwegs, manchmal Wochen. #sprecher:ambrose #stimmung:nachdenklich
 Ich habe nie so langsam gespielt. So ehrlich. #sprecher:ambrose #stimmung:laechelt
 Es fehlte nur noch seine Antwort. Ein Zug. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 * [„Und er hat nicht geantwortet.“]
@@ -358,8 +356,7 @@ Vorn rechnet der Coach etwas auf einem Spielbericht. Keine Schachaufgabe: Zahlen
     Draußen ziehen die Zedern vorbei, eine nach der anderen. #sprecher:erzaehler
 - Zwei Clubnadeln. Ein Ahornblatt, ein Buch. {sternennachtGesehen:Sternschnuppen: elf.} #sprecher:juno #stimmung:laechelt
 Ihr Handy summt. Ihr Gesicht verändert sich. #sprecher:erzaehler #klang:handy
-Meine Cousine. Aus Riverton. #sprecher:juno #stimmung:laechelt
-Die haben da einen Club im Park, schon immer. Der wird neu aufgestellt. #sprecher:juno #stimmung:laechelt
+Meine Cousine. Aus Riverton. Die haben da einen Club im Park, schon immer. Der wird neu aufgestellt. #sprecher:juno #stimmung:laechelt
 Ein Foto: eine Reihe Tische mit Bildschirmen, an denen niemand sitzt. #sprecher:erzaehler #bild:fotoRiverton #musik:aus #klang:konzern
 Darunter: „Mit Perfect Move. Ist das nicht toll?“ #sprecher:erzaehler #pause:2
 // Grundsatz des Autors (11.12.2026, hauptweg.py): Akt 2 beginnt am Steg (Übergang zedernwald); das sagt Juno hier.

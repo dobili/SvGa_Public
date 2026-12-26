@@ -93,8 +93,7 @@ Frag oben die Dame mit dem Buch. Das gebietet der Anstand. #sprecher:ambrose #st
 // im Archiv an der Treppe (cedarCreek.okaforArchiv) und kommt herüber. Die beiden Zeilen vom Weg
 // hinunter spielen beim Betreten des Archivs (eingang, Wunsch des Autors 26.11.: nichts streichen).
 Mrs. Okafor kommt von der Treppe herüber. #sprecher:erzaehler #gehe:okaforArchiv>held
-Da bin ich. Links das neunzehnte Jahrhundert, rechts das zwanzigste. #sprecher:okafor #stimmung:laechelt
-Wo der Boden trocken ist. #sprecher:okafor #stimmung:laechelt
+Da bin ich. Links das neunzehnte Jahrhundert, rechts das zwanzigste. Wo der Boden trocken ist. #sprecher:okafor #stimmung:laechelt
 * [Anfangen]
     -> ordnen_wahl
 * [Nicht jetzt]
@@ -114,8 +113,7 @@ Sie liest die Jahreszahlen vor. „1972.“ #sprecher:erzaehler
 * [Liegen lassen]
 - Die sind verloren. Man kann nicht alles retten. #sprecher:okafor #stimmung:bitter
 Sie sagt es ruhig. Aber sie hebt trotzdem jede einzelne auf. #sprecher:erzaehler #pause:2
-Der letzte Karton steht ganz hinten auf einem Regal. Auf ihm steht „1850 bis 1859“. #sprecher:erzaehler
-Er ist trocken geblieben. #sprecher:erzaehler
+Der letzte Karton steht ganz hinten auf einem Regal. Auf ihm steht „1850 bis 1859“. Er ist trocken geblieben. #sprecher:erzaehler
 * [Vorsichtig auf den Tisch stellen]
 * [Unter die Lampe tragen]
 - -> ordnen_fertig
@@ -124,8 +122,7 @@ Er ist trocken geblieben. #sprecher:erzaehler
 ~ archivGeordnet = true
 Bei uns sagte man: Wer nur auf seinen Weg schaut, fällt in das Loch daneben. #sprecher:okafor #stimmung:nachdenklich
 Ich habe den Kalender gelesen und nie in den Karton daneben geschaut. #sprecher:okafor #stimmung:bitter
-Ich muss nach oben. Prudence schließt sonst die Kasse falsch ab. #sprecher:okafor #stimmung:laechelt
-Du findest dich zurecht. #sprecher:okafor #stimmung:laechelt
+Ich muss nach oben. Prudence schließt sonst die Kasse falsch ab. Du findest dich zurecht. #sprecher:okafor #stimmung:laechelt
 // Gehweg (gehweg.karten.test.ts, 7.12.2026): Das Ziel 10,2 lag in der Wand an der Treppe,
 // Mrs. Okafor blieb stehen. Sie geht jetzt durch den Kellerausgang hinaus (auftrittsbild.ts).
 Ihre Schritte auf der Holztreppe. Dann nichts mehr. #sprecher:erzaehler #pause:2 #gehe:okaforArchiv>kellerAusgang

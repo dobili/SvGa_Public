@@ -200,7 +200,7 @@ Not flawless. Beautiful. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.sc
 The best game I've ever played. For a whole hour I thought about nothing else, only that. #sprecher:victor #stimmung:laechelt
 {hatHalesSeite:
     With Juno's pencil {rivale} writes something beneath the page. You can't see what. #sprecher:erzaehler
-    Then {rv_er} gives it back to you. #sprecher:erzaehler
+    Then {rv_er} slides the page back to you. #sprecher:erzaehler
 - else:
     With Juno's pencil {rivale} writes something beneath the page. You can't see what. #sprecher:erzaehler
     {rv_Er} puts it back in {rv_sein} book. #sprecher:erzaehler

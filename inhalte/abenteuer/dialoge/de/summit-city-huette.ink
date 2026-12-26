@@ -308,7 +308,7 @@ Noch einmal, wenn du es weißt. Nicht vorher. #sprecher:ward #stimmung:nachdenkl
 }
 // Der Merker kommt erst ganz am Ende (ward_nadel_ende): {rivale} klatscht noch und bleibt so lange stehen.
 {ausgangSummitCityClubkampf == "remis":
-    Remis. Bis zum letzten Bauern. #sprecher:ward #stimmung:neutral
+    {zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < KURZE_WARDPARTIE:Remis. Früher, als mir lieb ist.|Remis. Bis zum letzten Bauern.} #sprecher:ward #stimmung:neutral
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 19): Ward bleibt im Sessel.
     Sie nimmt den kleinen Gipfel vom Tisch. Ein Remis genügt. #sprecher:erzaehler
     -> ward_nadel
@@ -356,6 +356,11 @@ Ich lerne noch. Stell dir das vor. #sprecher:ambrose #stimmung:lacht
 -> ward_nadel_ende
 
 === ward_kurze_partie ===
+// Beim kurzen Remis hat sich niemand verrechnet (Durchsicht der Remis-Äste, 26.12.2026).
+{ausgangSummitCityClubkampf == "remis":
+    Kurz war sie. Und Ward hat dich trotzdem nicht geschlagen. #sprecher:ambrose #stimmung:laechelt
+    -> ward_nadel_ende
+}
 Kurz war sie. Sie hat sich einmal verrechnet, und du hast es gesehen. #sprecher:ambrose #stimmung:laechelt
 Das ist nicht wenig. Gegen sie sieht man so etwas einmal im Jahr. #sprecher:ambrose #stimmung:froh
 -> ward_nadel_ende

@@ -14,6 +14,14 @@ VAR zuegePortDelacroixLouPartie = 0
 VAR zuegePortDelacroixRemyPartie = 0
 VAR zuegeSiliconBayNovaPartie = 0
 VAR zuegeSiliconBayTheoPartie = 0
+// Beim Remis sagt die Figur dazu, dass für den Clubchef nur ein Sieg zählt; nach einem früheren Sieg nicht mehr.
+VAR siegeSiliconBayNovaPartie = 0
+VAR siegePortDelacroixRemyPartie = 0
+VAR siegePortDelacroixLouPartie = 0
+VAR siegeDesertSpringsTomasPartie = 0
+VAR siegeDesertSpringsDotPartie = 0
+VAR siegeSummitCityKitPartie = 0
+VAR siegeSummitCityHaraldsenPartie = 0
 VAR held = "Du"
 VAR ausgangSiliconBayTheoPartie = ""
 VAR ausgangSiliconBayNovaPartie = ""
@@ -57,6 +65,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
     -> END
 - "remis":
     Remis. Wir haben uns gegenseitig durchschaut. #sprecher:nova #stimmung:laechelt
+    {siegeSiliconBayNovaPartie == 0: Für Dr. Lin musst du mich aber schlagen. #sprecher:nova #stimmung:laechelt}
 - else:
     {zuegeSiliconBayNovaPartie > 0 and zuegeSiliconBayNovaPartie < KURZE_PARTIE:Schon vorbei? Ich hatte noch zwei Fallen übrig.|Die dritte Falle hast du nicht gesehen. Die sieht fast keiner.} #sprecher:nova #stimmung:laechelt
 }
@@ -76,6 +85,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
     -> END
 - "remis":
     Remis. Keiner kam durch. #sprecher:remy #stimmung:neutral
+    {siegePortDelacroixRemyPartie == 0: Für die Nadel musst du mich aber schlagen. #sprecher:remy #stimmung:laechelt}
 - else:
     {zuegePortDelacroixRemyPartie > 0 and zuegePortDelacroixRemyPartie < KURZE_PARTIE:So schnell? Ich hab noch nicht mal Luft geholt.|Mein Angriff kam durch. Diesmal.} #sprecher:remy #stimmung:laechelt
 }
@@ -95,6 +105,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
     -> END
 - "remis":
     Remis. Zwei gute Läufer, keiner gibt nach. #sprecher:lou #stimmung:laechelt
+    {siegePortDelacroixLouPartie == 0: Um die Nadel spielst du erst, wenn du mich schlägst. #sprecher:lou #stimmung:laechelt}
 - else:
     {zuegePortDelacroixLouPartie > 0 and zuegePortDelacroixLouPartie < KURZE_PARTIE:Schon fertig? Mein Plan fing gerade erst an.|Diesmal ich. Sieh dir an, wo dein Läufer stand. Und ob ihm deine Bauern im Weg waren.} #sprecher:lou #stimmung:nachdenklich
 }
@@ -114,6 +125,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
     -> END
 - "remis":
     Remis. Meine Verteidigung hält, dein Angriff auch. #sprecher:tomas #stimmung:laechelt
+    {siegeDesertSpringsTomasPartie == 0: Mira will aber, dass du gewinnst. #sprecher:tomas #stimmung:laechelt}
 - else:
     {zuegeDesertSpringsTomasPartie > 0 and zuegeDesertSpringsTomasPartie < KURZE_PARTIE:Das war nur der Anlasser. Der Motor lief noch gar nicht.|Wer opfert, muss nachrechnen. Mira sagt das auch immer zu mir.} #sprecher:tomas #stimmung:laechelt
 }
@@ -134,6 +146,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
     -> END
 - "remis":
     Remis. Das ist bei mir schon viel. #sprecher:dot #stimmung:laechelt
+    {siegeDesertSpringsDotPartie == 0: Mira will trotzdem einen Sieg sehen. #sprecher:dot #stimmung:laechelt}
 - else:
     Gründlich schlägt schnell. Meistens. #sprecher:dot #stimmung:laechelt
 }
@@ -153,6 +166,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
     -> END
 - "remis":
     Remis. Keiner kommt vorbei. #sprecher:kit #stimmung:nachdenklich
+    {siegeSummitCityKitPartie == 0: Ward will aber, dass du gewinnst. #sprecher:kit #stimmung:laechelt}
 - else:
     {zuegeSummitCityKitPartie > 0 and zuegeSummitCityKitPartie < KURZE_PARTIE:Diesmal ich. Bis zum Endspiel sind wir gar nicht gekommen.|Diesmal ich. Und im Endspiel: Zähl die Felder, bevor du läufst.} #sprecher:kit #stimmung:laechelt
 }
@@ -172,6 +186,7 @@ VAR ausgangSummitCityHaraldsenPartie = ""
     -> END
 - "remis":
     Remis. Turmendspiele sind immer remis, sagt man hier. Fast immer. #sprecher:haraldsen #stimmung:laechelt
+    {siegeSummitCityHaraldsenPartie == 0: Für Ward musst du mich trotzdem schlagen. #sprecher:haraldsen #stimmung:laechelt}
 - else:
     {zuegeSummitCityHaraldsenPartie > 0 and zuegeSummitCityHaraldsenPartie < KURZE_PARTIE:Diesmal ich. Meine Türme sind noch gar nicht warm. Noch mal?|Diesmal ich. Der Turm gehört hinter den Freibauern, nicht davor. Noch mal?} #sprecher:haraldsen #stimmung:laechelt
 }

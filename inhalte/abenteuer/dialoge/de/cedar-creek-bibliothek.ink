@@ -150,7 +150,7 @@ Eine Fußnote. #sprecher:ambrose #stimmung:bitter
 {teamAngekommen: Nach dem Spiel gehen wir hinunter und sehen nach. Oder gleich, wenn du mir tragen hilfst.|Nach dem Spiel morgen gehen wir hinunter und sehen nach. Oder heute schon, wenn du mir tragen hilfst.} #sprecher:okafor #stimmung:laechelt
 * [„Ich helfe tragen.“]
     Wir hatten Wasser im Keller. Die Treppe hinten führt hinunter. #sprecher:okafor #stimmung:nachdenklich
-    Ich komme gleich nach. #sprecher:okafor #stimmung:nachdenklich
+    Ich komme gleich nach. Und danach sind Dex und Mae dran, die prüfen hier jeden Gast. #sprecher:okafor #stimmung:laechelt
 * [„Erst will ich spielen.“]
     Erst Dex, dann Mae. Eins nach dem anderen, der Keller wartet. #sprecher:okafor #stimmung:laechelt
 - -> END

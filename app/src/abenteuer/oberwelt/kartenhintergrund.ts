@@ -13,6 +13,12 @@ const DUNKLER = 0xb4b4b4;
 
 /** Name des Eckstücks in der Textur, mit dem der Rand einer Insel gekachelt wird. */
 const ECKSTUECK = "rand-ecke";
+/**
+ * Phasers Name für das ganze Bild. Er muss beim Zeichnen dastehen: Ohne Namen gilt der zuerst angelegte
+ * eigene Rahmen, und die Textur überdauert den Kartenwechsel. Beim zweiten Besuch lag deshalb nur ein
+ * Randstück da, der Rest war schwarz (Fund N86, 26.12.2026).
+ */
+const GANZES_BILD = "__BASE";
 
 /** Misst am Bild selbst, ob die Karte ringsum einfarbig endet; ohne Zeichenfläche: nein. */
 function istInsel(bild: CanvasImageSource, breite: number, hoehe: number): boolean {
@@ -55,7 +61,8 @@ function fuehreBodenFort(szene: Phaser.Scene, schluessel: string, tiefe: number)
 
 /**
  * Zeigt das Hintergrundbild einer Karte (ohne Bild zeichnen die Kacheln), draußen mit fortgeführtem
- * Boden am Rand. Beispiel: Clubraum → nur das Bild; Cedar Creek → dazu acht gespiegelte Randstücke; Fähre → ringsum Wasser.
+ * Boden am Rand. Beispiel: Clubraum → nur das Bild; Cedar Creek → dazu acht gespiegelte
+ * Randstücke; Fähre → ringsum Wasser.
  */
 export function zeigeHintergrund(
   szene: Phaser.Scene,
@@ -64,6 +71,6 @@ export function zeigeHintergrund(
 ): void {
   if (!hintergrund) return;
   const schluessel = mitAdresse("hintergrund", hintergrund);
-  szene.add.image(0, 0, schluessel).setOrigin(0, 0).setDepth(tiefe);
+  szene.add.image(0, 0, schluessel, GANZES_BILD).setOrigin(0, 0).setDepth(tiefe);
   if (!innen) fuehreBodenFort(szene, schluessel, tiefe);
 }

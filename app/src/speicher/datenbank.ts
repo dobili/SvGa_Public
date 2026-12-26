@@ -7,6 +7,7 @@
  * unter eigenem Schlüssel aufgehoben, damit nichts verloren geht. Neben „aktuell“ liegt eine
  * Schreibmarke: Jedes Schreiben setzt eine neue; so erkennt ein Tab, ob seit seinem letzten Lesen
  * ein anderer geschrieben hat (schreibeAbgeglichen, Fehlertest „zwei Tabs“, 18.11.2026).
+ * Schließt der Browser die Verbindung von sich aus, öffnet jeder Zugriff sie neu (mitVerbindung).
  * Abhängigkeiten: idb.
  */
 import { openDB, type IDBPDatabase } from "idb";
@@ -28,7 +29,8 @@ function neueMarke(): string {
 let verbindung: Promise<IDBPDatabase> | null = null;
 
 function oeffne(): Promise<IDBPDatabase> {
-  verbindung ??= openDB(DATENBANK, DATENBANK_VERSION, {
+  if (verbindung) return verbindung;
+  const neu: Promise<IDBPDatabase> = openDB(DATENBANK, DATENBANK_VERSION, {
     upgrade(datenbank) {
       if (!datenbank.objectStoreNames.contains(BEREICH)) {
         datenbank.createObjectStore(BEREICH);
@@ -36,36 +38,72 @@ function oeffne(): Promise<IDBPDatabase> {
     },
     // Löscht ein anderer Tab die Datenbank (Alle Daten löschen), gibt dieser Tab sie frei.
     blocking() {
-      void verbindung?.then((offen) => offen.close());
-      verbindung = null;
+      void neu.then((offen) => offen.close());
+      vergiss(neu);
     },
+    // Der Browser hat die Verbindung geschlossen (Platzmangel, iPhone im Hintergrund).
+    terminated: () => vergiss(neu),
   });
-  return verbindung;
+  verbindung = neu;
+  // Ein gescheitertes Öffnen gilt nur für diesen Zugriff; der nächste versucht es neu.
+  neu.catch(() => vergiss(neu));
+  return neu;
+}
+
+/** Vergisst eine Verbindung, damit der nächste Zugriff eine neue öffnet; eine jüngere bleibt. */
+function vergiss(alte: Promise<IDBPDatabase>): void {
+  if (verbindung === alte) verbindung = null;
+}
+
+/** So heißen Fehler, wenn die Verbindung weg ist: geschlossen, Server verloren (iPhone), mittendrin. */
+const VERBINDUNG_WEG = new Set(["InvalidStateError", "UnknownError", "AbortError"]);
+
+/**
+ * Führt einen Zugriff aus; ist die Verbindung weg, genau einmal neu über eine frische.
+ *
+ * Warum (Durchlauf vom 26.12.2026): Der Browser darf eine offene Verbindung jederzeit schließen. Die
+ * App behielt die tote, jedes Speichern schlug fehl, und nach dem Neuladen fehlte alles seitdem
+ * Gespielte. Im Speicher der Seite steht der Stand noch vollständig, das nächste Schreiben rettet ihn.
+ * Eingabe: der Zugriff, ein Vorgang, der ganz oder gar nicht gilt (deshalb darf er sich wiederholen).
+ * Sonderfall: Jeder andere Fehler, etwa „voll“, und der zweite Fehlschlag kommen beim Aufrufer an.
+ */
+async function mitVerbindung<T>(zugriff: (datenbank: IDBPDatabase) => Promise<T>): Promise<T> {
+  const erste = oeffne();
+  try {
+    return await zugriff(await erste);
+  } catch (fehler) {
+    if (!(fehler instanceof Error) || !VERBINDUNG_WEG.has(fehler.name)) throw fehler;
+    vergiss(erste);
+    // Nach einem Abbruch lebt die alte noch: schließen, sonst sammeln sich offene Verbindungen.
+    erste.then((alte) => alte.close()).catch(() => undefined);
+    return zugriff(await oeffne());
+  }
 }
 
 /** Liest den gespeicherten Stand; undefined beim ersten Start. */
-export async function liesRoh(): Promise<unknown> {
-  const datenbank = await oeffne();
-  return datenbank.get(BEREICH, AKTUELL);
+export function liesRoh(): Promise<unknown> {
+  return mitVerbindung((datenbank) => datenbank.get(BEREICH, AKTUELL));
 }
 
 /** Schreibt den Stand vollständig; ein Fehler kommt beim Aufrufer an (Konzept 9.4). */
-export async function schreibeRoh(daten: unknown): Promise<string> {
-  const datenbank = await oeffne();
-  const vorgang = datenbank.transaction(BEREICH, "readwrite");
-  const marke = neueMarke();
-  await Promise.all([vorgang.store.put(daten, AKTUELL), vorgang.store.put(marke, MARKE)]);
-  await vorgang.done;
-  return marke;
+export function schreibeRoh(daten: unknown): Promise<string> {
+  return mitVerbindung(async (datenbank) => {
+    const vorgang = datenbank.transaction(BEREICH, "readwrite");
+    const marke = neueMarke();
+    await Promise.all([vorgang.store.put(daten, AKTUELL), vorgang.store.put(marke, MARKE)]);
+    await vorgang.done;
+    return marke;
+  });
 }
 
 /** Liest Stand und Schreibmarke in einem Vorgang (Marke undefined: vor dem 18.11.2026 geschrieben). */
-export async function liesMitMarke(): Promise<{ roh: unknown; marke: unknown }> {
-  const datenbank = await oeffne();
-  const vorgang = datenbank.transaction(BEREICH, "readonly");
-  const [roh, marke] = await Promise.all([vorgang.store.get(AKTUELL), vorgang.store.get(MARKE)]);
-  await vorgang.done;
-  return { roh, marke };
+export function liesMitMarke(): Promise<{ roh: unknown; marke: unknown }> {
+  return mitVerbindung(async (datenbank) => {
+    const vorgang = datenbank.transaction(BEREICH, "readonly");
+    const [roh, marke] = await Promise.all([vorgang.store.get(AKTUELL), vorgang.store.get(MARKE)]);
+    await vorgang.done;
+    return { roh, marke };
+  });
 }
 
 /**
@@ -79,22 +117,23 @@ export async function liesMitMarke(): Promise<{ roh: unknown; marke: unknown }> 
  * Stand). Ausgabe: der geschriebene Stand und die neue Marke.
  * Beispiel: Marke unverändert → `neu`; fremde Marke → abgleich(fremder Stand).
  */
-export async function schreibeAbgeglichen(
+export function schreibeAbgeglichen(
   bekannt: unknown,
   neu: unknown,
   abgleich: (fremd: unknown) => unknown,
 ): Promise<{ geschrieben: unknown; marke: string }> {
-  const datenbank = await oeffne();
-  const vorgang = datenbank.transaction(BEREICH, "readwrite");
-  const [roh, marke] = await Promise.all([vorgang.store.get(AKTUELL), vorgang.store.get(MARKE)]);
-  const geschrieben = roh === undefined || marke === bekannt ? neu : abgleich(roh);
-  const neueMarkeJetzt = neueMarke();
-  await Promise.all([
-    vorgang.store.put(geschrieben, AKTUELL),
-    vorgang.store.put(neueMarkeJetzt, MARKE),
-  ]);
-  await vorgang.done;
-  return { geschrieben, marke: neueMarkeJetzt };
+  return mitVerbindung(async (datenbank) => {
+    const vorgang = datenbank.transaction(BEREICH, "readwrite");
+    const [roh, marke] = await Promise.all([vorgang.store.get(AKTUELL), vorgang.store.get(MARKE)]);
+    const geschrieben = roh === undefined || marke === bekannt ? neu : abgleich(roh);
+    const neueMarkeJetzt = neueMarke();
+    await Promise.all([
+      vorgang.store.put(geschrieben, AKTUELL),
+      vorgang.store.put(neueMarkeJetzt, MARKE),
+    ]);
+    await vorgang.done;
+    return { geschrieben, marke: neueMarkeJetzt };
+  });
 }
 
 /**
@@ -104,8 +143,9 @@ export async function schreibeAbgeglichen(
  * so erhalten und lassen sich nach dem nächsten Update von Hand wiederherstellen.
  */
 export async function hebeAuf(daten: unknown, jetzt: Date): Promise<void> {
-  const datenbank = await oeffne();
-  await datenbank.put(BEREICH, daten, `defekt-${jetzt.toISOString()}`);
+  await mitVerbindung((datenbank) =>
+    datenbank.put(BEREICH, daten, `defekt-${jetzt.toISOString()}`),
+  );
 }
 
 /** Schließt die Verbindung (Tests und Alle Daten löschen). */

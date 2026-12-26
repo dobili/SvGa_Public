@@ -267,3 +267,29 @@ test("Fehlerarten (0.2.60): eine Achse aus und eine Stufe überleben das Neulade
     .selectOption({ label: "Keine Fehler" });
   await expect(page.getByRole("tab", { name: "Fehler (0)" })).toBeVisible();
 });
+
+test("Der Browser räumt die Datenbank im Betrieb ab: Der Stand ist nach dem Neuladen noch da", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "Speicher im Betrieb löschen geht nur über CDP");
+  await page.clock.install();
+  await starteImBrowser(page);
+  await oeffneAbbildung(page, "1.26", "1.26");
+  await page.clock.runFor(VERWEILZEIT_MS);
+  // Wie bei Platzmangel: Der Browser schließt die offene Verbindung und löscht die Datenbank.
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Storage.clearDataForOrigin", {
+    origin: new URL(page.url()).origin,
+    storageTypes: "indexeddb",
+  });
+  await page.getByRole("button", { name: "Einen Halbzug vor" }).click();
+  await page.clock.runFor(VERWEILZEIT_MS);
+  await expect(page.locator(".speicher-hinweis")).toHaveCount(0);
+  await page.goBack();
+  await page.reload();
+  // Beide Abbildungen zählen: die vor dem Abräumen und die danach.
+  await expect(
+    page.locator(".kapitelliste").getByRole("button", { name: /Grundprinzipien/ }),
+  ).toContainText(/2 von \d+ Abbildungen angesehen/);
+});

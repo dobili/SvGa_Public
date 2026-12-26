@@ -30,6 +30,32 @@ test("Wurzel: Spielseite Chessfare mit Spielen, Impressum und Datenschutz", asyn
   await expect(page.getByTestId("abenteuer")).toBeVisible();
 });
 
+for (const seite of [
+  { pfad: "/", woerter: ["Hilf", "Kämpfe", "Trickse", "Reise", "Staune", "Gewinne"] },
+  { pfad: "/en/", woerter: ["Help", "Battle", "Outsmart", "Travel", "Discover", "Win"] },
+]) {
+  test(`${seite.pfad}: sechs kurze Blöcke, nichts ragt über 360 px hinaus`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto(seite.pfad);
+    const bloecke = page.getByTestId("chessfare-bloecke");
+    await expect(bloecke.getByRole("heading", { level: 2 })).toHaveText(seite.woerter);
+    await bloecke.locator("section").last().scrollIntoViewIfNeeded();
+    await page.screenshot({ path: info.outputPath("spielseite.png"), fullPage: true });
+    const breiter = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(breiter).toBeLessThanOrEqual(0);
+  });
+}
+
+test("quer am Handy: Name, Satz und Knopf stehen beim Öffnen im Bild (N108)", async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText("Auf deinem Dachboden")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId("chessfare-play")).toBeInViewport({ ratio: 1 });
+});
+
 test("/app/ ohne Parameter: gleich im Abenteuer, ohne Leiste und ohne „Zurück zur App“", async ({
   page,
 }) => {

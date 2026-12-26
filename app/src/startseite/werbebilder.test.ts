@@ -1,6 +1,6 @@
 // Tests der Sprache statischer Seiten und der Bilderreihen (src/startseite/werbebilder.ts).
 import { describe, expect, it } from "vitest";
-import { bilderreiheHtml, seitensprache, werbebildPfad } from "./werbebilder";
+import { bilderreiheHtml, seitensprache, spielbildHtml, werbebildPfad } from "./werbebilder";
 
 const text = (schluessel: string) => `Text ${schluessel}`;
 
@@ -46,5 +46,23 @@ describe("bilderreiheHtml", () => {
       () => 'A "B" <C>',
     );
     expect(html).toContain('alt="A &quot;B&quot; &lt;C&gt;"');
+  });
+});
+
+describe("spielbildHtml", () => {
+  it("nimmt das eigene Bild der Stelle, sonst den vorhandenen Eindruck, sonst nichts", () => {
+    expect(spielbildHtml("hilf", "de", () => true)).toContain('src="/werbung/spiel/de/hilf.webp"');
+    const ohneEigenes = (pfad: string) => !pfad.includes("hilf");
+    expect(spielbildHtml("hilf", "de", ohneEigenes)).toContain('data-bild="gespraech"');
+    expect(spielbildHtml("hilf", "de", () => false)).toBe("");
+  });
+
+  it("lädt nur das Bild im Kopf sofort", () => {
+    expect(spielbildHtml("kopf", "de", () => true)).not.toContain('loading="lazy"');
+    expect(spielbildHtml("reise", "de", () => true)).toContain('loading="lazy"');
+  });
+
+  it("bricht bei einer unbekannten Stelle ab", () => {
+    expect(() => spielbildHtml("nirgends", "de", () => true)).toThrow(/Unbekanntes Spielbild/);
   });
 });

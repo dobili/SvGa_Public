@@ -8,8 +8,14 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
+import {
+  EINLEITUNG_GESEHEN,
+  GRUNDSTAND,
+  liesSpeicherImBrowser,
+  starteMitStand,
+} from "./abenteuer-affe";
 import { raeumeAuf, reise } from "./abenteuer-ausdauer-ablauf";
+import { hauslauf, hausschritt } from "./abenteuer-ausdauer-haus";
 
 const FOTOS = process.env.BODEN_FOTOS;
 const STAND = {
@@ -26,6 +32,9 @@ const STAND = {
     treppeAbendGesehen: true,
   },
 };
+/** Glieder der Hauskette (abenteuer-ausdauer-haus.ts): die Treppe ins Zimmer und wieder hinunter. */
+const HINAUF = 1;
+const HINUNTER = 4;
 /** So viel mehr Schwarz darf der zweite Besuch zeigen (Figuren gehen umher). */
 const SPIELRAUM = 0.05;
 
@@ -53,20 +62,46 @@ async function schwarzanteil(seite: Page, name: string): Promise<number> {
   }, foto.toString("base64"));
 }
 
-test("Zweimal nach Cedar Creek in einer Sitzung: Der Boden ist noch da", async ({ page }) => {
+for (const [lage, width, height] of [
+  ["hoch", 390, 844],
+  ["quer", 844, 390],
+] as const)
+  test(`Zweimal nach Cedar Creek in einer Sitzung, ${lage}: Der Boden ist noch da`, async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width, height });
+    await starteMitStand(page, STAND);
+    await expect(page.locator(".abenteuer-steuerkreuz")).toBeVisible({ timeout: 30_000 });
+    const anteile: number[] = [];
+    // Zwei Städte, die Karte bietet jeweils die andere an: hin, zurück, hin.
+    for (const name of ["cedar-1", "maple-2", "cedar-2"]) {
+      await raeumeAuf(page);
+      expect(await reise(page, 0)).toBe(true);
+      await page.waitForTimeout(1000);
+      await raeumeAuf(page);
+      anteile.push(await schwarzanteil(page, `${lage}-${name}`));
+    }
+    const [erster = 0, , zweiter = 1] = anteile;
+    expect(zweiter).toBeLessThanOrEqual(erster + SPIELRAUM);
+  });
+
+test("Zweimal im Wohnzimmer: Auch drinnen ist der Boden noch da", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Die Laufhilfe braucht CDP; das gibt es nur in Chromium");
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 390, height: 844 });
-  await starteMitStand(page, STAND);
-  await expect(page.locator(".abenteuer-steuerkreuz")).toBeVisible({ timeout: 30_000 });
-  const anteile: number[] = [];
-  // Zwei Städte, die Karte bietet jeweils die andere an: hin, zurück, hin.
-  for (const name of ["cedar-1", "maple-2", "cedar-2"]) {
-    await raeumeAuf(page);
-    expect(await reise(page, 0)).toBe(true);
+  const position = { karte: "mapleFalls.wohnzimmer", x: 3, y: 5, richtung: "unten" };
+  await starteMitStand(page, { ...STAND, position });
+  const erster = await schwarzanteil(page, "innen-1");
+  const lauf = hauslauf(page, await page.context().newCDPSession(page));
+  // Die Treppe hinauf ins Zimmer und wieder hinunter.
+  for (const glied of [HINAUF, HINUNTER]) {
+    expect(await hausschritt(lauf, { glied })).toBe(true);
     await page.waitForTimeout(1000);
     await raeumeAuf(page);
-    anteile.push(await schwarzanteil(page, name));
   }
-  const [erster = 0, , zweiter = 1] = anteile;
-  expect(zweiter).toBeLessThanOrEqual(erster + SPIELRAUM);
+  expect((await page.evaluate(liesSpeicherImBrowser)).abenteuer?.position).toMatchObject({
+    karte: "mapleFalls.wohnzimmer",
+  });
+  expect(await schwarzanteil(page, "innen-2")).toBeLessThanOrEqual(erster + SPIELRAUM);
 });

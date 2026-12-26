@@ -22,9 +22,7 @@
       "blick": "unten"
     },
     "gc7Absperrbock": {
-      "quelle": "spiel/eigene/n1412/gc7Absperrbock/absperrbock_gesperrt.png",
-      "quelle_fein": "spiel/eigene/f2/n1412/gc7Absperrbock/absperrbock_gesperrt.png",
-      "fein": 2,
+      "quelle": "spiel/eigene/absperrbock_gesperrt.png",
       "sortierlinie": 24,
       "breite": 32,
       "hoehe": 32,

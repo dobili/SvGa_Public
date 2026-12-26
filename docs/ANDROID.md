@@ -183,7 +183,7 @@ danach die Einträge beider Apps.
    -Leistung (Diagnose)“, beide optional, Zweck „App-Funktionen“ (Fehler beheben), keine Analyse,
    verschlüsselt übertragen, Löschung auf Anfrage per E-Mail. Kein Konto, keine Werbung, kein
    Standort.
-8. **Store-Einträge** (fertige Texte und Bilder: `docs/STORE_AUFTRITT.md`): je App Kurzbeschreibung (80 Zeichen), Beschreibung, Symbol 512 × 512 (vorerst
+8. **Store-Einträge** (fertige Texte und Bilder: private Store-Unterlagen): je App Kurzbeschreibung (80 Zeichen), Beschreibung, Symbol 512 × 512 (vorerst
    für beide aus `app/public/symbole/`; für Chessfare besser ein eigenes), Vorstellungsgrafik
    1024 × 500, mindestens zwei Bildschirmfotos vom Handy, Kategorie (Buch-App „Lernen“, Chessfare
    „Brettspiele“), Kontakt-E-Mail.

@@ -1,6 +1,6 @@
 /**
  * Bilder für den Play Store: acht Handyfotos (1080 × 1920) mit kurzer Zeile und die
- * Vorstellungsgrafik (1024 × 500), je deutsch und englisch (docs/STORE_AUFTRITT.md).
+ * Vorstellungsgrafik (1024 × 500), je deutsch und englisch (private Store-Unterlagen).
  *
  * Aufgenommen wird die Fassung „buch“ (die App im Store hat kein Schach-Abenteuer). Google verlangt:
  * Zeile höchstens ein Fünftel des Bildes, kein „Kostenlos“, „Neu“ oder „Beste“, keine

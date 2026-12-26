@@ -3,7 +3,7 @@
  * Ambroses Fragen lag „Weiß ich nicht“ unter dem Rand, und die Frage darüber war ausgeblendet.
  * Geprüft am Regelmenü auf dem Dachboden, das fünf Antworten hat.
  */
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 
 /** Vor dem Brett auf dem Dachboden, kurz vor dem ersten Gespräch mit Ambrose. */
@@ -18,6 +18,20 @@ const VOR_AMBROSE = {
 const MENUE = 5;
 /** Kleinste Höhe, die der Daumen sicher trifft. */
 const TIPPHOEHE = 44;
+
+/**
+ * Maße des Bildpakets, das im öffentlichen Bau fehlt: das große Porträt und der dicke Pixelrahmen um
+ * Fenster und Knöpfe. Ohne sie war der Test grün, während im echten Spiel die letzte Antwort fehlte (N105).
+ */
+async function wieMitBildpaket(page: Page): Promise<void> {
+  await page.addStyleTag({
+    content: `.abenteuer-dialog { border-width: 20px !important; }
+      .abenteuer-dialog-wahlen button { border-width: 10px; }`,
+  });
+  await page
+    .locator(".abenteuer-dialog-kopf > .abenteuer-dialog-portraet")
+    .evaluate((portraet) => portraet.classList.add("abenteuer-portraet-gross"));
+}
 
 for (const [breite, hoehe] of [
   [844, 390],
@@ -42,6 +56,7 @@ for (const [breite, hoehe] of [
       expect(await antworten.count()).toBe(MENUE);
     }).toPass({ timeout: 60_000, intervals: [150] });
     await expect(antworten.last()).toBeEnabled();
+    await wieMitBildpaket(page);
     // Rollt das Fenster, verläuft die Frage ins Dunkle (rolltext.ts, data-fest).
     await expect(dialog).not.toHaveAttribute("data-fest", "ja");
     await expect(dialog.locator(".abenteuer-dialog-text")).toBeInViewport({ ratio: 0.99 });

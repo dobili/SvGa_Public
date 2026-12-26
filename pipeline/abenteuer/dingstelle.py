@@ -38,7 +38,7 @@ OFFEN: dict[str, str] = {}  # gemeldete Stellen mit Grund; seit 23.12.2026 alle 
 
 def art_des_knotens(knoten: str) -> str:
     """Art des Dings aus dem Knotennamen, wie beim Möbel. Beispiel: „fahrkartenschalter“ → „schalter“."""
-    if knoten in REISEKNOTEN:
+    if knoten.split("_")[0] in REISEKNOTEN:
         return REISE
     return art_von(knoten) or knoten.split("_")[0]
 

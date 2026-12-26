@@ -137,3 +137,22 @@ A safe. The numbers on the dial are worn. It stays shut. #sprecher:erzaehler
     A note is taped to the glass of the ticket window: “Monthly passes for all towns at the newsstand in Riverton station.” #sprecher:erzaehler
 }
 -> END
+
+// In der Bahnhofshalle von Riverton steht der Zeitungsstand im selben Raum (Durchsicht Akt 2, 26.12.2026).
+=== abfahrten_riverton ===
+{hatMonatskarte:
+    You read the departures. Your monthly pass is good for every town you've already been to. #sprecher:erzaehler
+    ~ zeigeReisen()
+- else:
+    You read the departures. With a monthly pass, you can go from here to any town you've already been to. You can buy one at the newsstand right here in the hall. #sprecher:erzaehler
+}
+-> END
+
+=== reiseschalter_riverton ===
+{hatMonatskarte:
+    The ticket window. With your monthly pass, you don't need a ticket. #sprecher:erzaehler
+    ~ zeigeReisen()
+- else:
+    A note is taped to the glass of the ticket window: “Monthly passes for all towns at the newsstand here in the hall.” #sprecher:erzaehler
+}
+-> END

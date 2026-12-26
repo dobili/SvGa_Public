@@ -268,7 +268,7 @@ Um die Nadel, Kumpel? Auf meinem Stahlbrett. #sprecher:bigJoe #stimmung:laechelt
 {clubkampfIronwoodNadel > 0:
     ~ clubkampfIronwoodNadel = nadelIronwood
     Big Joe steckt dir die bessere Nadel an. #sprecher:erzaehler #klang:fanfare
-    Eine bessere Nadel, Kumpel. {kaufGesehen:In der Garage zählt sie genauso.|Auf meinem Stahlbrett zählt jede.} #sprecher:bigJoe #stimmung:froh
+    Eine bessere Nadel, Kumpel. {kaufGesehen:Die zählt auch zwischen Umzugskartons.|Auf meinem Stahlbrett zählt jede.} #sprecher:bigJoe #stimmung:froh
     -> END
 }
 ~ clubkampfIronwoodNadel = nadelIronwood
@@ -309,7 +309,7 @@ Big Joe steht zwischen den Kartons und reißt Klebeband ab. Das Geräusch hallt 
     -> feier
 + {nadelIronwood < 3} [„Revanche um eine bessere Nadel?“]
     ~ revancheIronwood = true
-    Immer, Kumpel. Komm mit in die Garage, das Stahlbrett steht schon dort. #sprecher:bigJoe #stimmung:laechelt
+    Immer, Kumpel. Das Stahlbrett steht schon in der Garage. Für uns zwei reicht das alte Holzbrett auf dem Karton. #sprecher:bigJoe #stimmung:laechelt
     ~ beginnePartie("ironwood.clubkampf")
     -> END
 + [„Bis nachher, Big Joe.“]

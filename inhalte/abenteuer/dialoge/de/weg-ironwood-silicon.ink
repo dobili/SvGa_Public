@@ -79,7 +79,7 @@ VAR verbotsschildAmbrose = false
 === kowalczyk ===
 {not amplatz: -> kowalczyk_unterwegs}
 {kowalczykGetroffen:
-    {~In Silicon Bay parkt keiner. Da fährt alles von allein.|Erst die Figuren raus. Dann die Dame.|Ich fahr gleich weiter. Neun Stunden bis zur Küste.} #sprecher:kowalczyk #stimmung:laechelt
+    {~In Silicon Bay parkt keiner. Da fährt alles von allein.|Erst die Figuren raus. Dann die Dame.|Ich fahr gleich weiter. Neun Stunden bis in die Berge.} #sprecher:kowalczyk #stimmung:laechelt
     -> END
 }
 ~ kowalczykGetroffen = true
@@ -504,6 +504,6 @@ Stream ist aus. Der Chat schläft. Fast. #sprecher:kiki #stimmung:lacht
     Mittag. Danach fahr ich weiter. Oder auch nicht. #sprecher:kowalczyk #stimmung:laechelt
 - else:
     {kowalczykGetroffen:Kowalczyk|Eine Fernfahrerin mit Armen wie Big Joe} steht in der Waschhalle bei den Reifen und tritt prüfend gegen einen. #sprecher:erzaehler
-    Abends prüf ich die Reifen. Neun Stunden bis zur Küste, da will ich keine Überraschung. #sprecher:kowalczyk #stimmung:neutral
+    Abends prüf ich die Reifen. Neun Stunden bis in die Berge, da will ich keine Überraschung. #sprecher:kowalczyk #stimmung:neutral
 }
 -> END

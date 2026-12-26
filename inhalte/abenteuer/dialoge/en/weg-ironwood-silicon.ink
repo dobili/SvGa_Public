@@ -79,7 +79,7 @@ VAR verbotsschildAmbrose = false
 === kowalczyk ===
 {not amplatz: -> kowalczyk_unterwegs}
 {kowalczykGetroffen:
-    {~Nobody parks in Silicon Bay. Everything drives itself there.|Pieces out first. Then the queen.|I'm heading on in a minute. Nine hours to the coast.} #sprecher:kowalczyk #stimmung:laechelt
+    {~Nobody parks in Silicon Bay. Everything drives itself there.|Pieces out first. Then the queen.|I'm heading on in a minute. Nine hours to the mountains.} #sprecher:kowalczyk #stimmung:laechelt
     -> END
 }
 ~ kowalczykGetroffen = true
@@ -504,6 +504,6 @@ Stream's off. The chat's asleep. Almost. #sprecher:kiki #stimmung:lacht
     Lunch. Then I drive on. Or not. #sprecher:kowalczyk #stimmung:laechelt
 - else:
     {kowalczykGetroffen:Kowalczyk|A trucker with arms like Big Joe} is standing by the tires in the wash bay, giving one a testing kick. #sprecher:erzaehler
-    Evenings I check the tires. Nine hours to the coast, I don't want surprises. #sprecher:kowalczyk #stimmung:neutral
+    Evenings I check the tires. Nine hours to the mountains, I don't want surprises. #sprecher:kowalczyk #stimmung:neutral
 }
 -> END

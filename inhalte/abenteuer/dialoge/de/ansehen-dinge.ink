@@ -137,3 +137,22 @@ Ein Tresor. Die Zahlen am Rad sind abgegriffen. Er bleibt zu. #sprecher:erzaehle
     An der Scheibe vom Fahrkartenschalter klebt ein Zettel: „Monatskarten für alle Städte gibt es am Zeitungsstand im Bahnhof von Riverton.“ #sprecher:erzaehler
 }
 -> END
+
+// In der Bahnhofshalle von Riverton steht der Zeitungsstand im selben Raum (Durchsicht Akt 2, 26.12.2026).
+=== abfahrten_riverton ===
+{hatMonatskarte:
+    Du liest die Abfahrten. Deine Monatskarte gilt in jeder Stadt, in der du schon warst. #sprecher:erzaehler
+    ~ zeigeReisen()
+- else:
+    Du liest die Abfahrten. Mit einer Monatskarte fährst du von hier in jede Stadt, in der du schon warst. Es gibt sie am Zeitungsstand, gleich hier in der Halle. #sprecher:erzaehler
+}
+-> END
+
+=== reiseschalter_riverton ===
+{hatMonatskarte:
+    Der Fahrkartenschalter. Mit deiner Monatskarte brauchst du keine Fahrkarte. #sprecher:erzaehler
+    ~ zeigeReisen()
+- else:
+    An der Scheibe vom Fahrkartenschalter klebt ein Zettel: „Monatskarten für alle Städte gibt es am Zeitungsstand hier in der Halle.“ #sprecher:erzaehler
+}
+-> END

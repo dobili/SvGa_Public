@@ -42,13 +42,16 @@ function laengsterSatz(sprache: string): string {
 }
 
 /**
- * Wartet, bis das Dialogfenster fertig gerollt ist. Unter Last rollte es länger als eine feste Pause;
- * der nächste Tipp kam dann schon am Ende an und blätterte weiter.
+ * Führt einen Tipp aus und wartet, bis das Dialogfenster danach fertig gerollt ist. Unter Last beginnt das
+ * Rollen erst spät; wer nur auf Stillstand wartet, hält die Ruhe davor für das Ende, tippt noch einmal und
+ * blättert damit weiter (Lauf vom 26.12.2026).
  */
-async function rolltNicht(page: Page): Promise<void> {
+async function tippeUndWarte(page: Page, tippe: () => Promise<void>): Promise<void> {
   const lage = () => page.getByTestId("abenteuer-dialog").evaluate((f) => f.scrollTop);
+  const start = await lage();
+  await tippe();
+  await expect.poll(lage, { timeout: 15_000 }).toBeGreaterThan(start);
   let vorher = -1;
-  await page.waitForTimeout(300);
   await expect
     .poll(
       async () => {
@@ -112,8 +115,7 @@ for (const [breite, hoehe] of [
           path: `${process.env.ROLLTEXT_FOTOS}/${sprache}-${breite}-oben.png`,
         });
       for (let i = 0; i < TIPPS && (await mehr.count()) > 0; i++) {
-        await (i % 2 ? tippeSichtbar(text, page) : weiter.click());
-        await rolltNicht(page);
+        await tippeUndWarte(page, () => (i % 2 ? tippeSichtbar(text, page) : weiter.click()));
       }
       await expect(mehr).toHaveCount(0);
       // Noch derselbe Satz, sein Ende steht frei über „Weiter“.

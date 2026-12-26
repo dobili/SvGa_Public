@@ -24,6 +24,8 @@ EXTERNAL gibKarte(kennung)
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 // Partie gegen Tomás nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Dot nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+// Art des Endes (regeln/dialogvariablen.ts), hier nur gelesen.
+VAR endeDesertSpringsDotFernpartie = ""
 VAR serieDesertSpringsClubkampf = 0
 VAR zuegeDesertSpringsClubkampf = 0
 VAR ausgangDesertSpringsDotPartie = ""
@@ -547,7 +549,7 @@ Will you play on for her, honey? #sprecher:dot #stimmung:nachdenklich
     A draw. That's fair. #sprecher:dot #stimmung:laechelt
     We never would have agreed on who was better. #sprecher:dot #stimmung:laechelt
 - else:
-    I won, and I don't like saying it. She would have fought to the end, just like you. #sprecher:dot #stimmung:nachdenklich
+    I won, and I don't like saying it. {endeDesertSpringsDotFernpartie == "aufgabe":She always tipped over her own king too, with a kind word on the card.|She would have fought to the end, just like you.} #sprecher:dot #stimmung:nachdenklich
 }
 She runs a thread from the pin in the northeast to an empty postcard and ties it tight. #sprecher:erzaehler
 Now the game is finished. #sprecher:dot #stimmung:nachdenklich

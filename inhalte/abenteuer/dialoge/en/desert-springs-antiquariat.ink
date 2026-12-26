@@ -271,7 +271,7 @@ Again. With a ruler, like him. #sprecher:victor #stimmung:ernst
 {kisteSiebenFertig: -> END}
 ~ kisteSiebenFertig = true
 Solved. The king goes first, not the pawn. In the margin old Hale has written: Opposition. #sprecher:erzaehler #brett:opposition
-{rivale} leafs through to the last page and reads it. Then {rivale} says nothing for a long time. #sprecher:erzaehler #pause:3
+{rivale} leafs through to the last page and reads it. Then {rv_er} says nothing for a long time. #sprecher:erzaehler #pause:3
 Mr. Okoro hasn't taken his eyes off the notebook the whole time. #sprecher:erzaehler #schwenk:okoro
 Take it with you. A legacy belongs to whoever plays on. #sprecher:okoro #stimmung:laechelt
 {rivale} hugs the notebook close. “Thank you.” Nothing more comes, but it's enough. #sprecher:erzaehler

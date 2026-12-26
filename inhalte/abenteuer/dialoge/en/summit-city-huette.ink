@@ -201,8 +201,8 @@ That's why you're learning it. Not me. #sprecher:ambrose #stimmung:still
 
 === ward_victor_fort ===
 // Lektorat 27.11.2026: feste Pronomen für {rivale} (Story-Bibel 5.2a).
-{rivale} isn't back yet. You know where {rivale} ran off to. #sprecher:ward #stimmung:neutral
-We won't play without {rivale}. I want {rivale} to watch. #sprecher:ward #stimmung:nachdenklich
+{rivale} isn't back yet. You know where {rv_er} ran off to. #sprecher:ward #stimmung:neutral
+We won't play without {rv_ihn}. I want {rv_ihn} to watch. #sprecher:ward #stimmung:nachdenklich
 -> END
 
 === ward_clubkampf ===

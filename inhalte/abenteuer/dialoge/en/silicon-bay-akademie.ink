@@ -125,7 +125,7 @@ It smells of nothing. #sprecher:erzaehler #schwenk:held
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 14): Dr. Lin steht jetzt an ihrem Schreibtisch (Szene und Tagesablauf) und wendet sich dem Helden zu, statt auf ihn zuzukommen.
 The woman at the desk turns to you. She is the first person in this city to look you in the eye. On her lab coat: “Dr. E. Lin.” #sprecher:erzaehler #gehe:lin>held
 You're the kid with the four pins. {rivale} told me about you. #sprecher:lin #stimmung:froh
-Usually {rivale} never talks about anyone. #sprecher:lin #stimmung:froh
+Usually {rv_er} never talks about anyone. #sprecher:lin #stimmung:froh
 * [“Four. Five soon.”]
 - I teach children chess here. Forty a year. #sprecher:lin #stimmung:laechelt
 It used to be eight, in a basement with a space heater. #sprecher:lin #stimmung:laechelt

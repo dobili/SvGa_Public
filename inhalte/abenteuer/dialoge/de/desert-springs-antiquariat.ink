@@ -273,7 +273,7 @@ Noch mal. Mit Lineal, wie er. #sprecher:victor #stimmung:ernst
 {kisteSiebenFertig: -> END}
 ~ kisteSiebenFertig = true
 Gelöst. Der König geht vor, nicht der Bauer. Daneben hat der alte Hale an den Rand geschrieben: Opposition. #sprecher:erzaehler #brett:opposition
-{rivale} blättert bis zur letzten Seite und liest sie. Dann sagt {rivale} lange nichts. #sprecher:erzaehler #pause:3
+{rivale} blättert bis zur letzten Seite und liest sie. Dann sagt {rv_er} lange nichts. #sprecher:erzaehler #pause:3
 Mr. Okoro hat das Heft die ganze Zeit nicht aus den Augen gelassen. #sprecher:erzaehler #schwenk:okoro
 Nimm es mit. Ein Nachlass gehört dem, der weiterspielt. #sprecher:okoro #stimmung:laechelt
 {rivale} drückt das Heft an sich. „Danke.“ Mehr kommt nicht, aber es reicht. #sprecher:erzaehler

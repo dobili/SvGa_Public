@@ -1,11 +1,18 @@
 <!--
   Baustein „Einstiege“ für die Buchseiten (deutsch /, englisch /en/): die Wege in die App, damit
-  sich auch Besucher ohne Buch gleich angesprochen fühlen (Wunsch des Autors, 22.12.2026). Der
+  sich auch Besucher ohne Buch gleich angesprochen fühlen (Wunsch des Autors, 22.12.2026). Buchleser
+  sind die Hauptzielgruppe der Seite und stehen seit 26.12.2026 zuerst. Der
   Parameter „start“ überspringt die Startwahl der App (src/tour/TourAngebot.tsx).
 -->
 <section class="karte" aria-labelledby="einstiege-titel" data-testid="einstiege">
   <h2 id="einstiege-titel" class="karte-titel">{{webseite.einstieg.titel}}</h2>
   <ul class="einstiege">
+    <li>
+      <a href="/app/?start=buch">
+        <strong>{{webseite.einstieg.buch}}</strong>
+        <span>{{webseite.einstieg.buch.text}}</span>
+      </a>
+    </li>
     <li>
       <a href="/app/?start=lernen">
         <strong>{{webseite.einstieg.lernen}}</strong>
@@ -19,11 +26,5 @@
       </a>
     </li>
     <!-- teil: einstiegabenteuer -->
-    <li>
-      <a href="/app/?start=buch">
-        <strong>{{webseite.einstieg.buch}}</strong>
-        <span>{{webseite.einstieg.buch.text}}</span>
-      </a>
-    </li>
   </ul>
 </section>

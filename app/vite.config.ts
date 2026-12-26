@@ -29,7 +29,12 @@ import { pwaManifest } from "./src/pwa/manifest";
 import type { Fassung } from "./src/pwa/fassung";
 import { seiteImBau } from "./src/startseite/spielbau";
 import { teilImBau } from "./src/startseite/betateile";
-import { bilderreiheHtml, seitensprache, type Seitensprache } from "./src/startseite/werbebilder";
+import {
+  bilderreiheHtml,
+  seitensprache,
+  spielbildHtml,
+  type Seitensprache,
+} from "./src/startseite/werbebilder";
 import { startpfadPruefung } from "./src/bau/startpfad";
 import { bausteinDateiname } from "./src/bau/bausteinnamen";
 import { adminbausteine } from "./src/bau/adminbausteine";
@@ -169,7 +174,7 @@ const OEFFENTLICH = new URL("./public/", import.meta.url);
  * Warum: Regel 6 aus CLAUDE.md, alle Oberflächentexte stehen in src/i18n/de.json, auch die der
  * statischen Startseite. „<!-- teil: name -->“ wird durch src/startseite/teile/name.html ersetzt
  * (ohne dessen Kopfkommentar), „<!-- bilder: app -->“ durch die Bildschirmfotos
- * (src/startseite/werbebilder.ts), danach jedes Doppelklammer-Feld mit Schlüssel durch den Text.
+ * (src/startseite/werbebilder.ts), „<!-- spielbild: hilf -->“ durch ein großes Bild, danach jedes Doppelklammer-Feld mit Schlüssel durch den Text.
  * Seiten unter /en/ nehmen seit dem 8.12.2026 en.json (englische Buchseite und Spielseite).
  * Ein fehlender Schlüssel bricht den Build ab, damit kein Platzhalter online geht.
  */
@@ -187,14 +192,14 @@ function texteInHtml(): Plugin {
       const mitTeilen = html.replace(/<!-- teil: ([a-z]+) -->/g, (_ganz, name: string) =>
         liesTeil(name, sprache),
       );
-      const mitBildern = mitTeilen.replace(/<!-- bilder: (app|spiel) -->/g, (_ganz, bereich) =>
-        bilderreiheHtml(
-          bereich === "app" ? "app" : "spiel",
-          sprache,
-          (pfad) => existsSync(new URL(pfad, OEFFENTLICH)),
-          text,
-        ),
-      );
+      const vorhanden = (pfad: string): boolean => existsSync(new URL(pfad, OEFFENTLICH));
+      const mitBildern = mitTeilen
+        .replace(/<!-- bilder: (app|spiel) -->/g, (_ganz, bereich) =>
+          bilderreiheHtml(bereich === "app" ? "app" : "spiel", sprache, vorhanden, text),
+        )
+        .replace(/<!-- spielbild: ([a-z]+) -->/g, (_ganz, stelle: string) =>
+          spielbildHtml(stelle, sprache, vorhanden),
+        );
       return mitBildern.replace(/\{\{([\w.-]+)\}\}/g, (_ganz, schluessel: string) =>
         maskiere(text(schluessel)),
       );

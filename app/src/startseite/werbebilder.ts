@@ -27,6 +27,21 @@ export const WERBEBILDER: Readonly<Record<Werbebereich, readonly string[]>> = {
   spiel: ["titel", "welt", "gespraech", "karten", "fluestern", "partie", "karte"],
 };
 
+/**
+ * Einzelne große Bilder (26.12.2026): Name der Stelle → Dateien in der Reihenfolge der Wahl. Zuerst
+ * das eigene Bild der Stelle (3:2, ohne Schrift), sonst ein vorhandener Eindruck, von dem webseiten.css
+ * den passenden Ausschnitt zeigt. Gibt es keins, steht der Block ohne Bild da.
+ */
+export const EINZELBILDER: Readonly<Record<string, readonly string[]>> = {
+  kopf: ["kopf", "titel"],
+  hilf: ["hilf", "fluestern"],
+  kaempfe: ["kaempfe", "partie"],
+  trickse: ["trickse", "partie-quer"],
+  reise: ["reise", "welt-quer"],
+  staune: ["staune"],
+  gewinne: ["gewinne", "karte"],
+};
+
 /** Maße der Hochformat-Fotos in CSS-Pixeln (aufgenommen mit doppelter Pixeldichte). */
 const BREITE = 390;
 const HOEHE = 844;
@@ -101,4 +116,29 @@ export function bilderreiheHtml(
     `<div class="bilderreihe" data-testid="bilderreihe-${bereich}" tabindex="0" role="region" ` +
     `aria-label="${name}">${bilder.join("")}</div>`
   );
+}
+
+/**
+ * Ein großes Bild aus dem Spiel als HTML, oder "" ohne Datei.
+ *
+ * Eingaben: Name der Stelle (EINZELBILDER), Sprache der Seite, Prüfung „liegt die Datei in public/?“.
+ * Ausgabe: <img class="spielbild" data-bild="DATEI">, das Bild der Stelle „kopf“ gleich beim Öffnen, alle
+ * übrigen beim Rollen. Beispiel: („hilf“, „de“, …) → „/werbung/spiel/de/fluestern.webp“, solange
+ * hilf.webp fehlt. Ohne Alternativtext, weil Überschrift und Satz daneben dasselbe sagen.
+ * Sonderfall: Eine unbekannte Stelle ist ein Fehler im Aufbau der Seite und bricht den Bau ab.
+ */
+export function spielbildHtml(
+  stelle: string,
+  sprache: Seitensprache,
+  vorhanden: (pfad: string) => boolean,
+): string {
+  const namen = EINZELBILDER[stelle];
+  if (namen === undefined) throw new Error(`Unbekanntes Spielbild: ${stelle}`);
+  for (const name of namen) {
+    const pfad = werbebildPfad("spiel", name, sprache, vorhanden);
+    if (pfad === null) continue;
+    const laden = stelle === "kopf" ? 'fetchpriority="high"' : 'loading="lazy"';
+    return `<img class="spielbild" data-bild="${name}" src="/${pfad}" alt="" width="1200" height="800" ${laden} decoding="async" />`;
+  }
+  return "";
 }

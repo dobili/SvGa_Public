@@ -12,6 +12,11 @@ test("Startseite: Buch, Shops, Installationsteil, Fußzeile; „Im Browser verwe
   await page.goto("/");
   await expect(page).toHaveTitle(/Schach von Grund auf/);
   await expect(page.getByRole("heading", { name: "Das Buch", exact: true })).toBeVisible();
+  // Buchleser zuerst (26.12.2026): kurzer Block zum Buch oben, ohne Kaufknopf, und ihr Einstieg vorn.
+  await expect(page.getByTestId("buchkurz").getByRole("link")).toHaveAttribute("href", "#buch");
+  await expect(page.getByTestId("einstiege").getByRole("link").first()).toContainText(
+    "Ich lese das Buch",
+  );
   // Das Buch ist erschienen (17.11.2026): Shops als Links, ISBN für die Buchhandlung.
   await expect(page.getByRole("link", { name: "bei Thalia" })).toHaveAttribute(
     "href",

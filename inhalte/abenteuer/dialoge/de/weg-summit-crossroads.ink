@@ -306,12 +306,12 @@ Der Steg führt zurück, bergauf nach Summit City. #sprecher:erzaehler
 {wegSummitCrossroadsGeysirblitzBestanden: -> geysirblitz_ende}
 {geysirblitzGesehen: -> geysirblitz_angebot}
 {tageszeit == "abend" or tageszeit == "nacht":
-    Die Bänke auf der Plattform sind leer. Die Schulklasse kommt morgen früh wieder. #sprecher:erzaehler
+    Die Bänke auf der Plattform sind leer. Die Sommerklasse kommt morgen früh wieder. #sprecher:erzaehler
     -> END
 }
 ~ geysirblitzGesehen = true
 // Plausibilität Nebenquests (11.12.2026): Auf den Bänken sitzt niemand; die Klasse ist bei Lehrerin und Bus (Statisten weiter oben).
-Auf der Plattform am großen Geysir liegen Bretter auf den leeren Bänken; die Schulklasse sammelt sich gerade bei ihrer Lehrerin. Eine Rangerin steht mit der Uhr davor. #sprecher:erzaehler
+Auf der Plattform am großen Geysir liegen Bretter auf den leeren Bänken; die Sommerklasse aus der Schule sammelt sich gerade bei ihrer Lehrerin. Eine Rangerin steht mit der Uhr davor. #sprecher:erzaehler
 {not bellVorgestellt:
     ~ bellVorgestellt = true
     Ich bin Bell, die Rangerin hier. Du kommst genau richtig. #sprecher:bell #stimmung:froh

@@ -586,7 +586,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
 
 === wanderer_danach ===
 {~Every page took its own path. I should have tied them down.|I collect positions someone wrote down somewhere. Each one meant something to someone.|The wind here is friendlier. It only takes hats.} #sprecher:wanderer #stimmung:laechelt
-{wandererSeitenZurueck < 13: There were thirteen, and I have {wandererSeitenZurueck} of them back. The rest are along the roads between the towns, wherever the wind set them down. #sprecher:wanderer #stimmung:nachdenklich}
+{wandererSeitenZurueck < 13: There were thirteen, and I have {wandererSeitenZurueck} of them back. {wandererSeitenZurueck == 12:The last one is still|The rest are} along the roads between the towns, wherever the wind set {wandererSeitenZurueck == 12:it|them} down. #sprecher:wanderer #stimmung:nachdenklich}
 -> END
 
 === seite12 ===

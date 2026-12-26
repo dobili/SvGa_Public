@@ -37,6 +37,7 @@ VAR varianteDreischachGelernt = false
 VAR varianteKoenigDerHuegelGelernt = false
 VAR varianteKoenigsrennenGelernt = false
 VAR earlGetroffen = false
+VAR ezraGetroffen = false
 VAR dotKoenigsrennenErzaehlt = false
 VAR bellGetroffen = false
 VAR varianteDracheGelernt = false
@@ -241,7 +242,7 @@ Was du schon kennst: #sprecher:erzaehler
     Entenschach, von Ray in der Prärie. Die Holzente steht mitten auf e4 und rührt sich nicht. #sprecher:erzaehler
 }
 {varianteRaeuberschachGelernt:
-    Räuberschach, vom Lagerfeuer im Camp. Auf einem Brett steht keine einzige weiße Figur mehr. Weiß hat gewonnen. #sprecher:erzaehler
+    Räuberschach, {ezraGetroffen:vom Lagerfeuer im Camp|aus der Kantine in Ironwood}. Auf einem Brett steht keine einzige weiße Figur mehr. Weiß hat gewonnen. #sprecher:erzaehler
 }
 {varianteTandemGelernt:
     Tandem, vom Lagerfeuer im Camp. Zwei Bretter liegen dicht nebeneinander, dazwischen ein Häufchen geschlagener Figuren. #sprecher:erzaehler

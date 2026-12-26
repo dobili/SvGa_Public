@@ -166,7 +166,7 @@ Sie schiebt dir den Falken und den Bison hin. Deine kommen aufs Brett, wenn du s
 // Befund des Autors 13.12.2026 (Foto 23): Annek steht vor der Schule, nicht am Basketballplatz. Die Steintische
 // kommen erst mit dem Diplomtag (Fassung hochebene-schule-vor-diplom, 24.12.2026).
 Vor der Schule steht eine Frau in Trainingsjacke und lässt einen Basketball auf dem Zeigefinger kreiseln. Er fällt nicht, und sie tut so, als wäre das normal. #sprecher:erzaehler
-Annek Vell. Mathematik und Sport, und dienstags Busaufsicht – suchst du jemanden? #sprecher:annek #stimmung:laechelt
+Annek Vell. Mathematik und Sport, im Juli Sommerkurs, und dienstags Busaufsicht – suchst du jemanden? #sprecher:annek #stimmung:laechelt
 {kiraGetroffen:
     // Plausibilität Nebenquests (11.12.2026): Annek weiß von Kira, weil der Held es sagt.
     -> annek_kira_schickt

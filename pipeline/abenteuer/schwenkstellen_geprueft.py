@@ -330,7 +330,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "capital-arena-aussen:Dann lacht er, laut, von ganz",
         "crossroads-raststaette:König der Hügel, von Abe am",
         "crossroads-raststaette:Königsrennen, {earlGetroffen",
-        "crossroads-raststaette:Räuberschach, vom Lagerfeuer",
+        "crossroads-raststaette:Räuberschach, {ezraGetroffen:vom Lagerfeuer",
         "crossroads-raststaette:Tandem, vom Lagerfeuer im",
         "crossroads-raststaette:Blindschach, von Greta an der",
         "crossroads-raststaette:Neben den Regalen steht ein",

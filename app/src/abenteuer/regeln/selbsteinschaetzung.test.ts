@@ -151,9 +151,34 @@ interface Verlauf {
 /** Wahl je Schritt: fester Index (gekappt) oder eine Regel über die angebotenen Texte. */
 type Wahl = number | ((wahlen: readonly string[]) => number);
 
-/** Fester Index, aber „Ja.“ auf die Frage nach den Regeln (die alten Fragen danach). */
+/** Die richtigen Antworten auf Ambroses Wissensfragen (de, en): Bauer, Rochade, en passant. */
+const RICHTIG = [
+  [/^„Schräg nach vorn/, /^“Diagonally forward/],
+  [/^„König und Turm ziehen/, /^“King and rook move/],
+  [/eben zwei Felder zog/, /just moved two squares/],
+] as const;
+const EN_PASSANT = 2;
+
+/** Index der richtigen Antwort, wenn die Wahl eine Wissensfrage ist: [Frage, Index], sonst null. */
+function wissensfrage(wahlen: readonly string[]): readonly [number, number] | null {
+  for (const [frage, muster] of RICHTIG.entries()) {
+    const index = wahlen.findIndex((w) => muster.some((m) => m.test(w)));
+    if (index >= 0) return [frage, index];
+  }
+  return null;
+}
+
+/**
+ * Fester Index für die Gegnerfrage, dazu „Ja.“ auf die Frage nach den Regeln und richtige Antworten auf
+ * die Wissensfragen; en passant nur mit `wahl` ab 1 richtig, sonst „Weiß ich nicht.“ (letzte Antwort).
+ */
 function mitRegeln(wahl: number): Wahl {
-  return (wahlen) => (REGELN_JA.includes(wahlen[0] ?? "") ? 0 : Math.min(wahl, wahlen.length - 1));
+  return (wahlen) => {
+    if (REGELN_JA.includes(wahlen[0] ?? "")) return 0;
+    const frage = wissensfrage(wahlen);
+    if (frage) return frage[0] === EN_PASSANT && wahl === 0 ? wahlen.length - 1 : frage[1];
+    return Math.min(wahl, wahlen.length - 1);
+  };
 }
 
 /** Spielt einen Knoten mit fester Wahl (Index, gekappt) oder einer Wahlregel ab. */
@@ -293,6 +318,46 @@ describe("Selbsteinschätzung im ersten Gespräch mit Ambrose", () => {
         expect(verlauf.punkte).toEqual([]);
         expect(verlauf.runden).toEqual([]);
       }
+    });
+
+    // Falsche Antworten (Wunsch des Autors, 26.12.2026): „Ja“ allein beweist nichts, falsch zählt nie.
+    it(`bietet bei jeder Wissensfrage falsche Antworten, die richtige immer woanders (${sprache})`, () => {
+      const gesehen: number[] = [];
+      const stellen = new Set<number>();
+      spiele(dachboden(sprache), "ambrose_erwacht", (wahlen) => {
+        const frage = wissensfrage(wahlen);
+        if (!frage) return 0;
+        gesehen.push(frage[0]);
+        expect(wahlen.length).toBeGreaterThanOrEqual(4);
+        stellen.add(frage[1]);
+        expect(frage[1]).toBeLessThan(wahlen.length - 1);
+        return frage[1];
+      });
+      expect(gesehen).toEqual([0, 1, 2]);
+      expect(stellen.size).toBe(3);
+    });
+
+    it(`glaubt „Ja“ nur mit richtiger Prüffrage, sonst Regelmenü und Einsteigerstufe (${sprache})`, () => {
+      for (const falsch of [0, 2, 3]) {
+        const verlauf = spiele(dachboden(sprache), "ambrose_erwacht", (wahlen) => {
+          if (REGELN_JA.includes(wahlen[0] ?? "")) return 0;
+          return wissensfrage(wahlen) ? falsch : wahlen.length - 1; // Menü: genug, dann gleich spielen
+        });
+        expect(verlauf.einsteiger).toEqual([1]);
+        expect(verlauf.punkte).toEqual([]);
+      }
+    });
+
+    it(`gibt für falsche Antworten zu Rochade und en passant keine Punkte (${sprache})`, () => {
+      const json = dachboden(sprache);
+      const punkte = (rochade: number, enPassant: number) =>
+        spiele(json, "ambrose_erwacht", (wahlen) => {
+          const frage = wissensfrage(wahlen);
+          if (!frage) return 0;
+          return [frage[1], rochade, enPassant][frage[0]] ?? 0;
+        }).variablen.selbsteinschaetzung;
+      for (const falsch of [1, 2, 3]) expect(punkte(2, falsch)).toBe(0);
+      for (const falsch of [0, 1, 3]) expect(punkte(falsch, 0)).toBe(1);
     });
 
     it(`erklärt alle Figuren und bietet danach die Probe an (${sprache})`, () => {

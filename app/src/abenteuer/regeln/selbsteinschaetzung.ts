@@ -5,7 +5,7 @@
  * die Summe legt die Startstärke der Abenteuerwertung A fest, bevor die erste Partie gegen Ambrose
  * beginnt.
  *
- * Punkte: Frage 1 „Weißt du, was ‚en passant‘ heißt?“ 0 oder 1. Frage 2 „Gegen wen spielst du?“
+ * Punkte: Frage 1 „Was heißt ‚en passant‘?“ 0 oder 1 (falsch wie „Weiß ich nicht“). Frage 2 „Gegen wen spielst du?“
  * 0 (kaum), 1 (Freunde, Familie, Computer, Schach-AG), 2 (online mit Wertung), 3 (Verein, DWZ,
  * Turniere). Probe am Brett (Aufgabenrunden mapleFalls.ambroseMatt und
  * mapleFalls.ambroseGrundreihe, runden.json): keine gelöst 0, die erste 2, beide 4.
@@ -19,7 +19,7 @@
  * löst, bekommt eine dritte, schwere Aufgabe und nennt seine ungefähre Wertung; Ink übergibt dann
  * statt der Punkte eine der Zahlen 9 bis 13 (WERTUNGSANGABE). Alle anderen merken nichts davon.
  * Einsteiger (16.12.2026): Wer sagt, er kenne die Regeln nicht (oder nur ein bisschen), startet mit
- * 400 (oder 500) über `schaetzeEinsteiger(stufe)`; Ink ruft das statt `schaetzeStaerke`.
+ * 400 (oder 500; auch, wer „Ja“ sagt und Ambroses Prüffrage nach dem Bauern verfehlt, 26.12.2026) über `schaetzeEinsteiger(stufe)`; Ink ruft das statt `schaetzeStaerke`.
  * Sonderfälle: Eine App-Wertung geht immer vor (sie ist gemessen, die Antworten nur gesagt); nach
  * der ersten für A gezählten Partie ändert die Einschätzung nichts mehr. Eine später erstmals
  * gelesene App-Wertung überschreibt die Einschätzung (wertung.ts, mitAppWertung).

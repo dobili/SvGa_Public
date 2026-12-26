@@ -123,3 +123,33 @@ for (const format of FORMATE) {
     }
   });
 }
+
+/**
+ * Erste halbe Stunde (26.12.2026): „Leg den Daumen auf den Joystick“ blitzte vor der Einleitung auf und
+ * verschwand wieder, weil gleich das erste Gespräch begann. Der Hinweis wartet jetzt eine Sekunde
+ * freie Welt ab. Gemessen wird im Browser: vom ersten Bild mit Joystick bis zum Hinweis.
+ */
+const WARTE_MINDESTENS_MS = 900;
+
+test("In freier Welt kommt der Steuerhinweis, aber erst nach einer Sekunde", async ({ page }) => {
+  await page.addInitScript(() => {
+    const zeiten: { frei?: number; hinweis?: number } = {};
+    (window as { __hinweiszeiten?: typeof zeiten }).__hinweiszeiten = zeiten;
+    new MutationObserver(() => {
+      const da = (auswahl: string) => document.querySelector(auswahl) !== null;
+      if (da(".abenteuer-steuerkreuz")) zeiten.frei ??= performance.now();
+      if (da("[data-testid='abenteuer-steuerhinweis']")) zeiten.hinweis ??= performance.now();
+    }).observe(document, { childList: true, subtree: true });
+  });
+  const park = { karte: "mapleFalls.park", x: 25, y: 14, richtung: "oben" };
+  const variablen = { ...EINLEITUNG_GESEHEN, muenzenErklaert: true };
+  await starteMitStand(page, { ...GRUNDSTAND, position: park, dialogvariablen: variablen });
+  const zeiten = () =>
+    page.evaluate(
+      () => (window as { __hinweiszeiten?: { frei?: number; hinweis?: number } }).__hinweiszeiten,
+    );
+  await expect.poll(async () => (await zeiten())?.hinweis, { timeout: 20_000 }).toBeDefined();
+  const { frei = 0, hinweis = 0 } = (await zeiten()) ?? {};
+  expect(frei).toBeGreaterThan(0);
+  expect(hinweis - frei).toBeGreaterThan(WARTE_MINDESTENS_MS);
+});

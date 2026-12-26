@@ -4,7 +4,7 @@
  * Runde im Trainerrahmen (hier mit „Lösung zeigen“, also alles falsch), „Zurück zur Stadt“ zeigt
  * „Das reicht noch nicht“ mit dem Angebot einer leichteren Runde.
  */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { EINLEITUNG_GESEHEN } from "./abenteuer-affe";
 import { starteImBrowser } from "./hilfen";
 import { ladeAbenteuerpaket } from "./abenteuer-paket";
@@ -129,6 +129,72 @@ test("Aufgabenrunde von Sam: weitermachen, durchspielen, Ergebnis in der Stadt",
   await expect(ergebnis).toHaveCount(0);
   await expect(page.getByText("Deine Aufgabenrunde läuft noch.")).toHaveCount(0);
 });
+
+/** Kleine Handys und das iPhone 15 in Safari; auf dem großen bleiben die Knöpfe auch nach Fehlern da. */
+const GROESSEN = [
+  { width: 360, height: 640, auchNachFehler: false },
+  { width: 393, height: 659, auchNachFehler: false },
+  { width: 412, height: 839, auchNachFehler: true },
+];
+
+for (const { auchNachFehler, ...groesse } of GROESSEN)
+  test(`Aufgabe bei ${groesse.width} × ${groesse.height}: das ganze Brett und beide Hilfen im Bild`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(groesse);
+    await starteImBrowser(page);
+    await expect.poll(() => page.evaluate(schreibeStand, STAND)).toBe(true);
+    await page.reload();
+    await page.goto("/app/#abenteuer");
+    await ladeAbenteuerpaket(page);
+    await page.getByRole("button", { name: "Weitermachen" }).click({ timeout: 30_000 });
+    // Die Buchübung mit der langen Frage (vier Zeilen auf kleinen Handys).
+    await expect(page.locator(".trainer-auftrag")).toContainText("Springer auf b5", {
+      timeout: 20_000,
+    });
+    const hilfen = ["Ambrose fragen", "Ich komme nicht drauf"].map((name) =>
+      page.getByRole("button", { name }),
+    );
+    const imBild = async (was: Locator) => expect(was).toBeInViewport({ ratio: 0.99 }); // gerundete Ränder
+    await imBild(page.getByTestId("abenteuer-aufgaben").locator(".brett"));
+    for (const hilfe of hilfen) await imBild(hilfe);
+    if (!auchNachFehler) return;
+    await page.getByRole("button", { name: /^f3(,|$)/ }).click();
+    await page.getByRole("button", { name: /^e1(,|$)/ }).click();
+    await expect(page.locator(".abenteuer-raetselmeldung")).toBeVisible();
+    for (const hilfe of hilfen) await imBild(hilfe);
+  });
+
+/** Die Antwort bei „Falle oder Geschenk“ zeigt ein zweites Brett zum Vorspielen (Fund N96, 26.12.2026). */
+for (const groesse of [
+  { width: 1280, height: 800 },
+  { width: 844, height: 390 },
+  { width: 393, height: 659 },
+])
+  test(`Falle bei ${groesse.width} × ${groesse.height}: das zweite Brett passt in die Breite`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(groesse);
+    await starteImBrowser(page);
+    const falle = { ...STAND.laufendeAufgaben, buchuebungen: [], themen: ["falle"] };
+    const stand = { ...STAND, laufendeAufgaben: falle };
+    await expect.poll(() => page.evaluate(schreibeStand, stand)).toBe(true);
+    await page.reload();
+    await page.goto("/app/#abenteuer");
+    await ladeAbenteuerpaket(page);
+    await page.getByRole("button", { name: "Weitermachen" }).click({ timeout: 30_000 });
+    await page.getByRole("button", { name: "Nicht nehmen" }).click({ timeout: 20_000 });
+    const folge = page.getByTestId("falle-folge");
+    await expect(folge.locator(".brett")).toBeVisible();
+    for (const teil of [folge, folge.locator(".brett"), folge.locator(".folgespieler-knoepfe")]) {
+      const kasten = await teil.boundingBox();
+      expect((kasten?.x ?? groesse.width) + (kasten?.width ?? 0)).toBeLessThanOrEqual(
+        groesse.width,
+      );
+    }
+    const breite = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(breite).toBeLessThanOrEqual(groesse.width);
+  });
 
 test("Aufgabenrunde quer: die nächste Aufgabe beginnt oben, das Brett ist ganz zu sehen", async ({
   page,

@@ -142,3 +142,63 @@
   background: var(--spiel-navy);
   color: var(--spiel-creme);
 }
+
+/* Brett und beide Hilfeknöpfe passen aufs Handy (erste halbe Stunde, 26.12.2026): Auf dem iPhone in
+   Safari und auf kleinen Handys fehlte die unterste Brettreihe, und „Ambrose fragen“ lag unter dem
+   Rand; nach einem falschen Zug schob Ambroses Antwort beide Knöpfe auch auf großen Handys hinaus.
+   Deshalb: Knöpfe nebeneinander, Porträt in der Antwort kleiner, hoch dazu Kopf und Stand knapper. */
+.abenteuer-huelle-aufgaben .uebung-hilfe .knopfzeile > button {
+  padding-inline: var(--raster);
+  font-size: var(--groesse-klein);
+}
+
+.abenteuer-raetselmeldung {
+  padding-block: calc(var(--raster) / 2);
+}
+
+.abenteuer-raetselmeldung > .abenteuer-dialog-portraet {
+  zoom: 0.6;
+}
+
+@media (orientation: portrait) and (max-width: 599px) {
+  .abenteuer-huelle-aufgaben > .abenteuer-huelle-kopf {
+    padding-block: calc(var(--raster) / 2);
+  }
+
+  .abenteuer-huelle-aufgaben > .abenteuer-huelle-kopf > .abenteuer-dialog-portraet {
+    zoom: 0.5;
+  }
+
+  /* „Aufgabe 1 von 4“ links, die Figurenreihe rechts daneben. */
+  .abenteuer-huelle-aufgaben .trainerrunde {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--raster);
+  }
+
+  .abenteuer-huelle-aufgaben .trainerrunde > :not(.trainerrunde-kopf, .abenteuer-figurenreihe) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .abenteuer-huelle-aufgaben .abenteuer-figurenreihe {
+    justify-content: flex-end;
+  }
+
+  .abenteuer-huelle-aufgaben .trainer-aufgabe {
+    gap: var(--raster);
+  }
+}
+
+/* Safari auf dem iPhone 15 mit Leisten (393 × 659): sonst fehlten den Knöpfen unten 13 px. */
+@media (orientation: portrait) and (max-width: 599px) and (max-height: 700px) {
+  .abenteuer-huelle-aufgaben .trainerrunde,
+  .abenteuer-huelle-aufgaben .trainer-aufgabe {
+    gap: calc(var(--raster) / 2);
+  }
+
+  .abenteuer-huelle-aufgaben .trainer-auftrag {
+    padding-block: calc(var(--raster) / 2);
+    line-height: 1.25;
+  }
+}

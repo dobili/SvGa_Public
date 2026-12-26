@@ -134,6 +134,24 @@
   gap: var(--raster);
 }
 
+/* Die Folge steht schon in der Textspalte: Ihr Brett bleibt dort über den Zügen, statt sie im
+   Querformat noch einmal in Brett und Text zu teilen (breit.css, huellenlage.css). Das zweite Brett
+   ragte sonst rechts aus dem Bild (Fund N96, 26.12.2026). */
+.folgespieler.folgespieler {
+  grid-template-rows: none;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.folgespieler.folgespieler > * {
+  grid-column: 1;
+}
+
+.folgespieler.folgespieler > .brettbereich {
+  grid-row: auto;
+  position: relative;
+  top: auto;
+}
+
 .folgespieler-zuege {
   list-style: none;
   margin: 0;

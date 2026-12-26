@@ -37,7 +37,7 @@ const STAND = {
   },
 };
 const ZEILE = "Die Turnierleiterin räuspert sich";
-const DANACH = "Das Halbfinale beginnt gleich";
+const DANACH = "Das Halbfinale beginnt am Nachmittag";
 
 /**
  * Tippt im Browser jede Zeile weiter (erste Wahl, sonst „Weiter“), bis diese Zeile dasteht. Im Browser,

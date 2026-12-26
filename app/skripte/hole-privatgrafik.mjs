@@ -29,9 +29,12 @@ const REPOSITORY = "github.com/dobili/schach-abenteuer-inhalte";
 /**
  * Baut Cloudflare gerade eine Fassung, die Menschen installieren (main oder beta)? Seit dem
  * 8.12.2026 auch beta: Die Vorschau „beta“ baute ohne gültiges GRAFIK_TOKEN still mit
- * Platzhaltern, und die installierte Beta des Autors zeigte nur Farbquadrate.
+ * Platzhaltern, und die installierte Beta des Autors zeigte nur Farbquadrate. Seit dem 26.12.2026
+ * auch der Bau nur mit der App (OHNE_WEBSEITE=1), gleich auf welchem Zweig.
  */
-const LESER_APP = ["main", "beta"].includes(process.env.WORKERS_CI_BRANCH ?? "");
+const LESER_APP =
+  ["main", "beta"].includes(process.env.WORKERS_CI_BRANCH ?? "") ||
+  (process.env.OHNE_WEBSEITE === "1" && process.env.WORKERS_CI_BRANCH !== undefined);
 /**
  * Ordner des privaten Repositorys, die der Bau liest: spiel/ (Paket, Musik, Figuren), die
  * Grafikpakete, auf die die Möbel mit `quelle` zeigen (inhalte/abenteuer/moebel), und werbung/
@@ -51,7 +54,7 @@ export const ORDNER_FUER_DAS_PAKET = [
 /** Ohne Grafik weiter (Platzhalter), außer beim Bau von main und beta: dort Abbruch. */
 function ohneGrafik(grund) {
   if (LESER_APP) {
-    console.error(`Privatgrafik: ${grund}. main und beta bauen nicht mit Platzhaltern.`);
+    console.error(`Privatgrafik: ${grund}. Dieser Bau geht nicht mit Platzhaltern.`);
     process.exit(1);
   }
   console.log(`Privatgrafik: ${grund}, das Spiel nutzt die Platzhalter.`);

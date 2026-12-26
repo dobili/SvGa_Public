@@ -77,6 +77,22 @@ Im Code:
    `/app/` beginnt mit dem Titelbild von Chessfare; `/manifest.webmanifest` heißt „Chessfare“.
    Am Handy „Zum Startbildschirm“: Das Symbol ist das „C“ mit dem goldenen Bauern.
 
+## Nur die App: app.chessfare.com (26.12.2026)
+
+Die Android-Hülle (`docs/ANDROID.md`) zeigt auf eine eigene Auslieferung derselben App: Worker
+`chessfare-app` (`app/wrangler.chessfare-app.jsonc`), Adresse `app.chessfare.com`. Gründe: eigener
+Speicher, und der Zeitpunkt einer neuen Fassung lässt sich getrennt von der Webseite wählen.
+
+- Bau: `npm run build:chessfare-app` (`OHNE_WEBSEITE=1`). `/` und `/en/` führen gleich nach `/app/`
+  (`WEITER_INS_SPIEL` in `app/src/startseite/spielbau.ts`), auch offline; der Name trägt kein
+  „(Beta)“, obwohl der Bau nicht aus `main` kommt. Sonst dieselben Dateien wie die Spielseite.
+- Zweig: `chessfare-app`, bekommt nur Stände, die auf `main` abgenommen sind.
+- Cloudflare wie oben, mit anderen Werten: Project name `chessfare-app`, Production branch
+  `chessfare-app`, Build command `npm ci && npm run build:chessfare-app`, Deploy command
+  `npx wrangler deploy --config wrangler.chessfare-app.jsonc`, Custom domain `app.chessfare.com`.
+  Kein Access davor.
+- Die Spielseite `chessfare.com` und die Beta ändern sich dadurch nicht.
+
 ## Laufender Betrieb
 
 - Jeder Push auf `beta` baut die Beta und die Spielseite neu; die installierte Spielseite meldet
@@ -84,7 +100,7 @@ Im Code:
 - Kein Cron-Auslöser im Worker `chessfare`: Das tägliche Aufräumen der gemeinsamen Datenbank macht
   der Buch-Worker; ein zweiter Lauf schickte montags die Wochenübersicht doppelt.
 - `/admin` bleibt auf `schach-von-grund-auf.com/admin/`; auf der Spielseite ist es gesperrt.
-- Die Android-App Chessfare (`docs/ANDROID.md`) zeigt auf diese Adresse (`/app/`).
+- Die Android-App Chessfare (`docs/ANDROID.md`) zeigt seit dem 26.12.2026 auf `app.chessfare.com`.
   `/.well-known/assetlinks.json` kommt aus demselben `dist/` und liegt damit auf beiden Adressen.
 - Buchseiten (`/training/`, `/installieren/`, `/messplan/`) sind im Spielbau noch vorhanden, aber
   nirgends verlinkt.

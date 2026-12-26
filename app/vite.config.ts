@@ -84,9 +84,16 @@ function erzeugeTrainingsseiten(): Record<string, string> {
   return seiten;
 }
 
+/**
+ * Spielbau nur mit der App, ohne Webseite (npm run build:chessfare-app, wrangler.chessfare-app.jsonc,
+ * docs/spiel/CHESSFARE_WEB.md). Er entsteht aus einem eigenen Zweig, ist aber keine Beta.
+ */
+const OHNE_WEBSEITE = process.env.OHNE_WEBSEITE === "1";
 /** Vorschau-Build eines anderen Zweigs als main (Cloudflare Workers Builds): die Beta-Fassung. */
 const BETA =
-  typeof process.env.WORKERS_CI_BRANCH === "string" && process.env.WORKERS_CI_BRANCH !== "main";
+  !OHNE_WEBSEITE &&
+  typeof process.env.WORKERS_CI_BRANCH === "string" &&
+  process.env.WORKERS_CI_BRANCH !== "main";
 
 /**
  * Standardfassung des Baus (pwa/fassung.ts): ohne Angabe „voll“; APP_FASSUNG=spiel baut die eigene
@@ -284,7 +291,7 @@ function spielseiten(): Plugin {
     transformIndexHtml: {
       order: "pre",
       handler: (html, kontext) =>
-        seiteImBau(FASSUNG, kontext.path, html, () => readFileSync(vorlage, "utf8")),
+        seiteImBau(FASSUNG, kontext.path, html, () => readFileSync(vorlage, "utf8"), OHNE_WEBSEITE),
     },
   };
 }

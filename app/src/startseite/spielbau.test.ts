@@ -15,6 +15,7 @@ import {
   ENGLISCHE_STARTSEITE_PFAD,
   seiteImBau,
   STARTSEITE_PFAD,
+  WEITER_INS_SPIEL,
 } from "./spielbau";
 
 const lies = (pfad: string) => readFileSync(new URL(pfad, import.meta.url), "utf8");
@@ -54,6 +55,19 @@ describe("seiteImBau", () => {
   it("ändert im gewöhnlichen Bau nichts", () => {
     expect(seiteImBau("voll", STARTSEITE_PFAD, "<buch/>", vorlage)).toBe("<buch/>");
     expect(seiteImBau("buch", APPSEITE_PFAD, APPSEITE, vorlage)).toBe(APPSEITE);
+  });
+
+  it("führt im Bau ohne Webseite von / und /en/ gleich ins Spiel, die App bleibt dieselbe", () => {
+    const nurApp = (pfad: string, html: string) => seiteImBau("spiel", pfad, html, vorlage, true);
+    for (const pfad of [STARTSEITE_PFAD, ENGLISCHE_STARTSEITE_PFAD])
+      expect(nurApp(pfad, "<buch/>")).toBe(WEITER_INS_SPIEL);
+    // Kein Weg zur Webseite: Jeder Verweis führt nach /app/.
+    const ziele = [...WEITER_INS_SPIEL.matchAll(/(?:href="|url=)([^"]+)"/g)].map((m) => m[1]);
+    expect(ziele).toEqual(["/app/", "/app/"]);
+    expect(WEITER_INS_SPIEL).toContain('content="0; url=/app/"');
+    expect(nurApp(APPSEITE_PFAD, APPSEITE)).toBe(alsSpielAppseite(APPSEITE));
+    // Ohne den Schalter ändert er nichts, auch nicht am Buchbau.
+    expect(seiteImBau("voll", STARTSEITE_PFAD, "<buch/>", vorlage, true)).toBe("<buch/>");
   });
 
   it("zeigt im Spielbau unter / und /en/ die Spielseite mit Impressum und Datenschutz", () => {

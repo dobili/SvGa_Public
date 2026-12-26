@@ -14,7 +14,10 @@
  *     npx playwright test --config playwright.durchlauf.config.ts gespraechslauf
  * Weiter: GESPRAECH_NUR=teil,des,knotens (auch besuchte Knoten); GESPRAECH_ALLE=1 (auch
  * Nebengespräche); GESPRAECH_TEIL=1/3 (für parallele Läufe gegen denselben Server);
- * GESPRAECH_RUECKWAERTS=1 (letzte Antwort zuerst, andere Wege); GESPRAECH_FORMAT=quer.
+ * GESPRAECH_WEITER=1 (setzt einen abgebrochenen Lauf fort: überspringt, was in GESPRAECH_ZIEL steht;
+ * alle Teile zugleich starten);
+ * GESPRAECH_RUECKWAERTS=1 (letzte Antwort zuerst, andere Wege); GESPRAECH_FORMAT=quer;
+ * GESPRAECH_SPRACHE=en (englische Texte).
  * Ergebnis: GESPRAECH_ZIEL/ergebnis-<teil>.jsonl, eine Zeile je Gespräch, Fotos nur bei Funden (nur
  * lokal). Am Ende stehen die Funde und die Zeilen, in denen Held und Figur zugleich gehen und die der
  * Lauf nicht erreicht hat (bei GESPRAECH_TEIL zählt nur, was in allen Teilen fehlt).
@@ -22,7 +25,7 @@
  * steht wie bei einem neuen Tag. Ein Fund kann also auch an der Lage liegen: von Hand nachspielen.
  * Abhängigkeiten: gespraechslauf.ts, simstand.ts, welt.ts, e2e/abenteuer-affe.ts.
  */
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, devices, expect, test, type Browser } from "@playwright/test";
 import { starteMitStand } from "../e2e/abenteuer-affe";
@@ -30,13 +33,12 @@ import { geraet } from "../e2e/abenteuer-quer";
 import {
   doppelgaenge,
   gehknoten,
-  startNeben,
   tippeDurch,
   type Gespraech,
   type Tippergebnis,
 } from "./gespraechslauf";
-import { standAus } from "./simstand";
-import { kartenwissen, ladeSpieldaten, type Spieldaten } from "./welt";
+import { standVor } from "./gespraechsstand";
+import { ladeSpieldaten, type Spieldaten } from "./welt";
 
 const STAENDE = process.env.GESPRAECH_STAENDE ?? "";
 const ZIEL = process.env.GESPRAECH_ZIEL ?? "/tmp/gespraechslauf";
@@ -46,7 +48,9 @@ const [TEIL, TEILE] = (process.env.GESPRAECH_TEIL ?? "1/1").split("/").map(Numbe
   number,
   number,
 ];
+const WEITER = process.env.GESPRAECH_WEITER === "1";
 const QUER = process.env.GESPRAECH_FORMAT === "quer";
+const ENGLISCH = process.env.GESPRAECH_SPRACHE === "en";
 const ADRESSE = `http://localhost:${process.env.PLAYWRIGHT_PORT ?? "4183"}`;
 const GESAMT_MS = 12 * 60 * 60_000;
 const REGELN = {
@@ -55,17 +59,6 @@ const REGELN = {
   hoechstens: 6 * 60_000,
   rueckwaerts: process.env.GESPRAECH_RUECKWAERTS === "1",
 };
-/** Hinweise und Erklärungen, die ein Spieler längst weggetippt hat; offen hielten sie den Dialog an. */
-const HINWEISE_GESEHEN = {
-  hinweisSteuerkreuz: true,
-  hinweisAktion: true,
-  hinweisMenue: true,
-  hinweisTagebuch: true,
-  muenzenErklaert: true,
-  staerkeErklaert: true,
-  spruchErklaert: true,
-};
-
 /** Das Ergebnis eines Gesprächs. */
 interface Befund extends Partial<Tippergebnis> {
   readonly nr: string;
@@ -81,30 +74,23 @@ function istFund(b: Befund): boolean {
   return b.ende === "haengt" || b.ende === "zeit" || b.warnungen.length > 0 || Boolean(b.fehler);
 }
 
-/** Der Spielstand vor dem Gespräch; das Gespräch steht als offen darin und beginnt beim Laden. */
-function standVor(daten: Spieldaten, g: Gespraech) {
-  const geladen = standAus(daten, join(STAENDE, `${g.nr}.json`));
-  const stand = {
-    ...geladen,
-    dialogvariablen: { ...geladen.dialogvariablen, ...HINWEISE_GESEHEN },
-  };
-  const neben = startNeben(kartenwissen(daten, g.karte, stand), [g.knoten, ...g.besucht]);
-  const position = neben ? { ...stand.position, ...neben } : stand.position;
-  // Ein Eingangsdialog beginnt beim Betreten von selbst; als offenes Gespräch käme er zweimal.
-  const vonSelbst = daten.orte.some((o) =>
-    o.karten.some(
-      (k) =>
-        k.kennung === g.karte &&
-        (k as { eingang?: { dialog?: string } }).eingang?.dialog === g.knoten,
-    ),
-  );
-  return { ...stand, position, ...(vonSelbst ? {} : { rueckmeldungOffen: g.knoten }) };
+/** Die Nummern aller Gespräche, die ein früherer Lauf (alle Teile) schon gespielt hat. */
+function schonGespielt(): Set<string> {
+  const zeilen = readdirSync(ZIEL)
+    .filter((d) => d.startsWith("ergebnis-"))
+    .flatMap((d) => readFileSync(join(ZIEL, d), "utf8").split("\n").filter(Boolean));
+  return new Set(zeilen.map((z) => (JSON.parse(z) as Befund).nr));
 }
 
 /** Spielt ein Gespräch in einem frischen Kontext. */
 async function spiele(browser: Browser, daten: Spieldaten, g: Gespraech): Promise<Befund> {
   const format = QUER ? geraet("iPhone 15 landscape") : devices["Pixel 7"];
   const kontext = await browser.newContext({ ...format, baseURL: ADRESSE });
+  // Erst mit dem Spiel umstellen: Der Start der App (hilfen.ts) sucht deutsche Texte.
+  if (ENGLISCH)
+    await kontext.addInitScript(() => {
+      if (location.hash === "#abenteuer") localStorage.setItem("svga.sprache", "en");
+    });
   const seite = await kontext.newPage();
   const warnungen: string[] = [];
   seite.on("console", (m) => {
@@ -113,7 +99,7 @@ async function spiele(browser: Browser, daten: Spieldaten, g: Gespraech): Promis
   seite.on("pageerror", (f) => warnungen.push(`Ausnahme: ${f.message}`));
   const grund = { nr: g.nr, knoten: g.knoten, karte: g.karte, warnungen };
   try {
-    const stand = standVor(daten, g);
+    const stand = standVor(daten, STAENDE, g.nr, g);
     await starteMitStand(seite, stand);
     const ergebnis = await seite.evaluate(tippeDurch, REGELN);
     const b = { ...grund, start: `${stand.position.x},${stand.position.y}`, ...ergebnis };
@@ -138,9 +124,11 @@ test("Gesprächslauf: „Weiter“ kommt in jedem Gespräch", async () => {
     NUR.length > 0
       ? NUR.some((n) => [g.knoten, ...g.besucht].some((k) => k.includes(n)))
       : ALLE || g.haupt || g.besucht.some((k) => geht.has(k));
-  const auswahl = liste.filter(passt).filter((_, i) => i % TEILE === TEIL - 1);
+  const fertig = WEITER ? schonGespielt() : new Set<string>();
+  const offene = liste.filter((g) => passt(g) && !fertig.has(g.nr));
+  const auswahl = offene.filter((_, i) => i % TEILE === TEIL - 1);
   const datei = join(ZIEL, `ergebnis-${TEIL}.jsonl`);
-  writeFileSync(datei, "");
+  if (!WEITER) writeFileSync(datei, "");
   const pfad = process.env.CHROMIUM_PFAD;
   const browser = await chromium.launch(pfad ? { executablePath: pfad } : {});
   const funde: string[] = [];

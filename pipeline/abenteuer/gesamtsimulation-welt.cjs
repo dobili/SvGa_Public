@@ -230,4 +230,4 @@ function figurenOhneKarte(welt, ersatz) {
   return ohne;
 }
 
-module.exports = { ladeWelt, figurenOhneKarte };
+module.exports = { PFLICHT_OHNE_QUESTNAMEN, ladeWelt, figurenOhneKarte };

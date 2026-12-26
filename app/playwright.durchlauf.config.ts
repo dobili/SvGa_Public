@@ -45,6 +45,7 @@ export default defineConfig({
     "flohmarktprobe.spec.ts",
     "blickprobe.spec.ts",
     "gespraechslauf.spec.ts",
+    "partienlauf.spec.ts",
     "gespraechsprobe.spec.ts",
     "busprobe.spec.ts",
     "pflichtpartieprobe.spec.ts",

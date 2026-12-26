@@ -10507,3 +10507,17 @@ Der Autor folgt den Empfehlungen des App-Chats:
 - **In der App geändert:** Das Abzählen beachtet beim Fazit die Fesselung, starke Felder zählen nur, wenn sie frei sind,
   der Planfinder sagt im Endspiel ohne Bauernplan „Hier nicht“ und schreibt „Noch offen, wo Weiß spielt: …“; in der
   Zeichenerklärung des Erkennungsbilds heißt Rot „Knackpunkt“ statt „gefährdet“.
+
+## Nachtblick: Fenster in Akt 3 und 4, Laternen, Nebel (26.12.2026, Widerspruch genügt)
+
+Alle Außenkarten um 19 und 22 Uhr im Spiel angesehen, dazu die Winterfassungen.
+
+- **Fensterlicht überall:** Die Regel vom 23.12.2026 (bewohnte Häuser ein bis zwei Fenster, Läden nach ihren
+  Öffnungszeiten, leere Häuser dunkel) gilt jetzt auch von Silicon Bay bis zur Capital Arena; vorher endete sie in
+  Ironwood, und im Winter war es dort schon um 19 Uhr ganz dunkel. Hotel, Polizeiwache Silicon Bay, Tankstelle am
+  Highway und die Fähre brennen die ganze Nacht (`offen` in wohnhauslicht.json, mit Grund). Ghost Town und die Häuser mit
+  Flutschaden bleiben dunkel.
+- **Laternen:** Das Glas leuchtet, wenn es dunkel ist; vorher war nur der Boden darunter hell. Ebenso der große
+  Leuchtturm.
+- **Nebel ist Wetter:** Steinbruch und Bayou waren um 22 Uhr taghell. Nebel weicht jetzt wie der Dunst abends und nachts
+  der Uhr. Sepia (Staubstraße) und der Abend auf dem Jahrmarkt sind Erzählung und bleiben.

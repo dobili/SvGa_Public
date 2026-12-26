@@ -101,6 +101,21 @@ describe("Glasschicht", () => {
     expect(sichtbar()).toEqual([0, 0, 0]);
   });
 
+  it("Laternenglas leuchtet bei Dunkelheit ohne Bewohner, tagsüber nicht", () => {
+    const { schicht, scheibe } = szeneMit({ name: "mf4Laterne" });
+    schicht.zeige(1, true);
+    expect(scheibe()).toBe(1);
+    schicht.zeige(0, true);
+    expect(scheibe()).toBe(0);
+  });
+
+  it("dasselbe Bild in einem anderen Ort: Der Diner in Desert Springs richtet sich nach dem Haus", () => {
+    const { schicht, scheibe } = szeneMit({ name: "mf4Diner", x: 9 * 16, y: 6 * 16 });
+    schicht.setzeWache(["haus:mf4Diner"]);
+    schicht.zeige(1, true);
+    expect(scheibe()).toBe(1);
+  });
+
   it("zwei gleiche Häuser: Nur das auf dem genannten Feld leuchtet", () => {
     const an = (x: number, y: number) => {
       const { schicht, scheibe } = szeneMit({ name: "iw5StadthausGrau", x: x * 16, y: y * 16 });

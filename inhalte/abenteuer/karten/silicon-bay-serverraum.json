@@ -688,7 +688,7 @@
      "id": 11,
      "name": "sb12Klimageraet",
      "type": "moebel",
-     "x": 176,
+     "x": 170,
      "y": 21,
      "width": 32,
      "height": 48,
@@ -704,6 +704,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "../.#/.#"
       }
      ]
     },
@@ -836,7 +841,7 @@
      "id": 17,
      "name": "sb12TuerKartenleser",
      "type": "moebel",
-     "x": 205,
+     "x": 200,
      "y": 16,
      "width": 24,
      "height": 32,
@@ -859,8 +864,8 @@
      "id": 18,
      "name": "rq12Hinweisschild",
      "type": "moebel",
-     "x": 226,
-     "y": 28,
+     "x": 203,
+     "y": 31,
      "width": 12,
      "height": 9,
      "rotation": 0,

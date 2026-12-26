@@ -497,7 +497,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [95, 11],
+      "feld": [95, 9],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
@@ -686,7 +686,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [70, 6],
+      "feld": [70, 4],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75

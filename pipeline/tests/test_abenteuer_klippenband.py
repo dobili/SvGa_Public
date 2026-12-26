@@ -281,3 +281,17 @@ def test_kante_in_der_randspalte_findet_den_boden_darueber():
     assert _quelle(zeilen, 0, 2, REIHE_KANTE) is None
     for x in (0, 3):
         assert _quelle(randergaenzt(zeilen), x, 2, REIHE_KANTE) == (0, -1)
+
+
+def test_pflanze_auf_der_felswand_ist_ein_befund():
+    """Felsbogen (26.12.2026): Ein Kaktus steht oben oder unten, nie mitten auf der senkrechten Wand."""
+    moebel = {"probeKaktus": {"art": "pflanze", "breite": 16, "hoehe": 32}}
+    wand = [Stapel(x, 3, 6) for x in range(5)]
+
+    def funde(y: int) -> int:
+        kaktus = {"name": "probeKaktus", "x": 32, "y": y, "breite": 16, "hoehe": 32}
+        return len(kb.wandsteher([kaktus], moebel, wand))
+
+    assert funde(16) == 0  # Fuß an der Kante: steht auf der Hochfläche
+    assert funde(48) == 1  # Fuß mitten auf der Wand
+    assert funde(80) == 0  # Fuß am Boden vor der Wand

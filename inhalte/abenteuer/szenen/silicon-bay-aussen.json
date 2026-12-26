@@ -103,7 +103,7 @@
       "id": "akademie"
     },
     {
-      "moebel": "sb5SchildPerfectMove",
+      "moebel": "sb5SchildPerfectMoveBreit",
       "auf": "turm",
       "versatz": [31, -122]
     },
@@ -991,12 +991,12 @@
     {
       "moebel": "sb27DachSolar",
       "auf": "coolies",
-      "versatz": [-18, -34]
+      "versatz": [-23, -34]
     },
     {
       "moebel": "sb27DachSolar",
       "auf": "coolies",
-      "versatz": [30, -34]
+      "versatz": [25, -34]
     },
     {
       "moebel": "mf27DachLueftungsrohr",

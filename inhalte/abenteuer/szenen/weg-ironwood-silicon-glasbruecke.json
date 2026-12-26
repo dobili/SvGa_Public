@@ -9,7 +9,7 @@
     "s": "asphalt",
     "p": "platten",
     "k": "stein",
-    "e": "erde"
+    "e": "schotter"
   },
   "zustand": ["neu", "gebraucht"],
   "stil": ["modern", "klassisch", "einfach", "natur", "industrie", "laendlich"],
@@ -1300,10 +1300,10 @@
     {
       "name": "kaninchen",
       "typ": "tier",
-      "feld": [126, 22],
+      "feld": [130, 22],
       "eigenschaften": {
-        "von": "120,21",
-        "bis": "131,22",
+        "von": "128,21",
+        "bis": "131,23",
         "verhalten": "flitzen"
       }
     },

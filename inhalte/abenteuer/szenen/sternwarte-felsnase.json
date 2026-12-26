@@ -4,6 +4,7 @@
   "art": "aussen",
   "beschreibung": "Die Felsnase der Sternwarte (N5), 40 × 30 Kacheln, roter Fels mit Felskanten, Nacht als Tönung der Szene. Das Plateau springt als Nase vor: Im Westen fällt es mit einer Seitenkante ab, die mittlere Stufe läuft unter der Nase herum; im Osten endet die mittlere Stufe ebenso über dem Canyonboden. Die Felskanten springen vor und zurück. Vom Canyonboden am Südrand steigt ein schmaler Pfad aus Felsboden in zwei Kehren über Treppen auf die mittlere Stufe und weiter aufs Plateau; dort vor der höheren Felswand die weiße Sternwarte mit rostigem Kuppelspalt und Schild, Tür nach Süden, eine Bank an der Westkante mit Blick nach Westen hinunter in den Canyon, ein alter Antennenmast, Säulenkakteen auf allen Stufen.",
   "wand": "felsRot",
+  "wandart": "sandRot",
   "boden": "sandRot",
   "boeden": {
     "w": "felsbodenRot",

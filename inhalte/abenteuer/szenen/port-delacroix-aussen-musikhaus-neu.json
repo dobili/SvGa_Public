@@ -90,6 +90,11 @@
       "versatz": [0, -1]
     },
     {
+      "moebel": "pd9BordQ1",
+      "feld": [79, 18],
+      "versatz": [0, -1]
+    },
+    {
       "moebel": "pd9BordQ16",
       "feld": [6, 25],
       "versatz": [0, -1]
@@ -110,6 +115,11 @@
       "versatz": [0, -1]
     },
     {
+      "moebel": "pd9BordQ1",
+      "feld": [79, 33],
+      "versatz": [0, -1]
+    },
+    {
       "moebel": "pd9BordQ15",
       "feld": [3, 41],
       "versatz": [0, -1]
@@ -122,6 +132,11 @@
     {
       "moebel": "pd9BordQ13",
       "feld": [66, 44],
+      "versatz": [0, -1]
+    },
+    {
+      "moebel": "pd9BordQ1",
+      "feld": [79, 44],
       "versatz": [0, -1]
     },
     {
@@ -150,6 +165,11 @@
       "versatz": [0, -2]
     },
     {
+      "moebel": "pd9BordQ1",
+      "feld": [79, 20],
+      "versatz": [0, -2]
+    },
+    {
       "moebel": "pd9BordQ15",
       "feld": [3, 30],
       "versatz": [0, -2]
@@ -162,6 +182,11 @@
     {
       "moebel": "pd9BordQ13",
       "feld": [66, 35],
+      "versatz": [0, -2]
+    },
+    {
+      "moebel": "pd9BordQ1",
+      "feld": [79, 35],
       "versatz": [0, -2]
     },
     {
@@ -182,6 +207,11 @@
     {
       "moebel": "pd9BordQ13",
       "feld": [66, 46],
+      "versatz": [0, -2]
+    },
+    {
+      "moebel": "pd9BordQ1",
+      "feld": [79, 46],
       "versatz": [0, -2]
     },
     {

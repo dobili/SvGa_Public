@@ -238,7 +238,7 @@
       "stil": "modern"
     },
     "hb7Schaukel": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/13_School_Singles_16x16/ME_Singles_School_16x16_School_Yard_Toy_3.png",
+      "quelle": "spiel/eigene/schaukel_ohne_gras.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,
@@ -263,7 +263,7 @@
       "untergrund": "gras"
     },
     "hb7Spielturm": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/13_School_Singles_16x16/ME_Singles_School_16x16_School_Yard_Toy_10.png",
+      "quelle": "spiel/eigene/spielturm_ohne_gras.png",
       "breite": 64,
       "hoehe": 48,
       "kollision": true,

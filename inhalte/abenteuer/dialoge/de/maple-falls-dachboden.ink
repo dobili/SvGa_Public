@@ -256,7 +256,7 @@ Jetzt etwas Seltenes. Was heißt „en passant“? #sprecher:ambrose #stimmung:s
     ~ selbsteinschaetzung = selbsteinschaetzung + 1
     Im Vorbeigehen. Genau so hat man es mir erklärt, vor sehr langer Zeit. #sprecher:ambrose #stimmung:ueberrascht
     -> frage_gegner
-* [„Ein Bauer, der ganz hinten ankommt, wird zur Dame.“]
+* [„Ein Bauer wird ganz hinten zur Dame.“]
     Das gibt es auch, es heißt nur anders: Umwandlung. Hör zu. #sprecher:ambrose #stimmung:laechelt
 * [„Ein Schach im Vorbeiziehen.“]
     Klingt gut, ist aber etwas anderes. Hör zu. #sprecher:ambrose #stimmung:laechelt

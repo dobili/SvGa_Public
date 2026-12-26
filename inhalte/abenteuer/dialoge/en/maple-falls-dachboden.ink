@@ -255,7 +255,7 @@ Now something rare. What does “en passant” mean? #sprecher:ambrose #stimmung
     ~ selbsteinschaetzung = selbsteinschaetzung + 1
     In passing. That is exactly how it was explained to me, a very long time ago. #sprecher:ambrose #stimmung:ueberrascht
     -> frage_gegner
-* [“A pawn reaches the far end and becomes a queen.”]
+* [“A pawn becomes a queen at the far end.”]
     That exists too, under another name: promotion. Listen. #sprecher:ambrose #stimmung:laechelt
 * [“Giving check in passing.”]
     It sounds good, but it is something else. Listen. #sprecher:ambrose #stimmung:laechelt

@@ -45,7 +45,7 @@ from pipeline.abenteuer.naturkante import naturkanten, paare
 from pipeline.abenteuer.objektform import formbild, mit_deckkraft
 from pipeline.abenteuer.offenehalle import unter_dach_wie_sommer
 from pipeline.abenteuer.randspur import randhang, randluecken
-from pipeline.abenteuer.saum import belaguebergaenge
+from pipeline.abenteuer.saum import belaguebergaenge, wegwechsel
 from pipeline.abenteuer.sitzplatz import sitzmoebel
 from pipeline.abenteuer.stegkante import stegkanten
 from pipeline.abenteuer.strasse import kehrenfelder, markiere
@@ -353,9 +353,8 @@ def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
     schraege_stufen(grund, szene)  # Dammfuß schräg statt in Kachelstufen (dammschraege.py, Befund 31)
     ergaenzt = randergaenzt(raster(szene), "wandart" in szene)
     ohne_saum = grund.copy()  # für Wege an Nadelstreu (weichrand._schlicht)
-    markiere(grund, ergaenzt, szene, gezeichnet, mat["boeden"])
-    boeden = mat["boeden"]  # zuletzt die weichen Ränder (weichrand.py): über Variation und Säumen
-    weiche_raender(
+    markiere(grund, ergaenzt, szene, gezeichnet, boeden := mat["boeden"])
+    weiche_raender(  # zuletzt die weichen Ränder (weichrand.py): über Variation und Säumen
         grund,
         szene,
         gezeichnet,
@@ -367,6 +366,7 @@ def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
     # Danach, damit die neu gemalten Randfelder ihre Verzahnung mit dem Nachbarbelag behalten.
     natur = paare(szene, gezeichnet, boeden)
     belaguebergaenge(grund, gezeichnet, boeden, kehrenfelder(szene, ergaenzt), natur)
+    wegwechsel(grund, szene, gezeichnet)
     grund = jahreszeitlich(stegkanten(grund, szene, privat), szene, gezeichnet)
     return grund, schleier(vorschau(szene, privat, grund), szene.get("toenung")), gezeichnet
 

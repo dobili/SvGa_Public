@@ -287,6 +287,24 @@ def belaguebergaenge(
     return kanten
 
 
+def wegwechsel(bild, szene: dict, gezeichnet: dict) -> int:
+    """Verzahnt zwei Wegböden, wo ein Weg quer zu seiner Richtung den Belag wechselt; Zahl der Kanten.
+
+    Warum (Kartenblick 26.12.2026, Seeufer): Auf einem zwei Reihen breiten Weg malt weichrand.py jedes Feld
+    neu und nimmt damit die Naturkante zwischen Sand und Erde wieder weg; übrig blieb ein gerader Schnitt
+    über den Weg. Nur für Paare im Szenenfeld ``wegwechsel`` [Boden, der den Übergang trägt, Nachbar].
+    Beispiel: ``"wegwechsel": [["erde", "sand"]]``. Ohne das Feld bleibt jede Karte, wie sie war.
+    """
+    px, kanten = bild.load(), 0
+    paare = {tuple(paar) for paar in szene.get("wegwechsel", [])}
+    for (x, y), (art, _) in sorted(gezeichnet.items()):
+        for dx, dy in RICHTUNGEN:
+            if (art, gezeichnet.get((x + dx, y + dy), (None, None))[0]) in paare:
+                _verzahnt(px, x, y, dx, dy)
+                kanten += 1
+    return kanten
+
+
 def saumbefunde(szene: dict, zeilen: list[str], boeden: dict) -> list[str]:
     """Befunde für den Kartenbau: Böden, die mit nackter Kante an Gras grenzen (Regel 10.72).
 

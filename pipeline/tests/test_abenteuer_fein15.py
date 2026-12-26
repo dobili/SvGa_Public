@@ -158,8 +158,9 @@ AUSNAHMEN_FEINER = {2.0: 108, 2.5: 183}
 # Durchsicht Akt 1 (25.12.2026): zwei Häuschen und zwei Teppiche in Maple Falls, Bootsschuppen in Cedar
 # Creek (2 Einträge), zwei Brüstungen der Steinbrücke im Park. Durchsicht Akt 2 (25.12.2026): Granitstapel,
 # vier Pfützen, Kreidebrett Ironwood. Raststätte (Befund 25.12.2026): Schild, Schranke, Markierung.
-# Kartenblick (26.12.2026): derselbe Deckeleimer wie in Ironwood auch in der Halle der Capital Arena.
-ANDERTHALB = 263
+# Kartenblick (26.12.2026): derselbe Deckeleimer wie in Ironwood auch in der Halle der Capital Arena;
+# grünes Haus (Port Delacroix) und Blockhütte (Summit City) neu gezeichnet statt auf das 1,5-Fache vergrößert.
+ANDERTHALB = 265
 
 
 def test_ausnahmen_feiner_nur_nach_mappe3():

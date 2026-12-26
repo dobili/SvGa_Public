@@ -6,7 +6,7 @@ pytest.importorskip("PIL.Image")  # Pillow fehlt in Actions
 
 from PIL import Image  # noqa: E402
 
-from pipeline.abenteuer.saum import STEIN_DUNKEL, K, saeume, saumart, saumbefunde  # noqa: E402
+from pipeline.abenteuer.saum import STEIN_DUNKEL, K, saeume, saumart, saumbefunde, wegwechsel  # noqa: E402
 
 BOEDEN = {
     "gras": {},
@@ -96,3 +96,15 @@ def test_befund_nur_fuer_boden_ohne_rand_und_saum():
     befunde = saumbefunde(szene, ["..bb..", "..pp..", "..ee.."], BOEDEN)
     assert len(befunde) == 1 and "beton" in befunde[0]
     assert saumbefunde({**szene, "art": "innen"}, ["..bb.."], BOEDEN) == []
+
+
+def test_wegwechsel_verzahnt_nur_genannte_paare():
+    """Seeufer (Kartenblick 26.12.2026): Sand greift in die Erde, ohne Szenenfeld bleibt die Kante gerade."""
+    felder = {(0, 0): ("sand", 0), (1, 0): ("erde", 0)}
+    bild = Image.new("RGBA", (2 * K, K), GRAU)
+    bild.paste((200, 130, 80, 255), (0, 0, K, K))
+    vorher = bild.copy()
+    assert wegwechsel(bild, {}, felder) == 0 and bild.tobytes() == vorher.tobytes()
+    assert wegwechsel(bild, {"wegwechsel": [["erde", "sand"]]}, felder) == 1
+    assert bild.crop((K, 0, 2 * K, K)).tobytes() != vorher.crop((K, 0, 2 * K, K)).tobytes()
+    assert bild.crop((0, 0, K, K)).tobytes() == vorher.crop((0, 0, K, K)).tobytes()

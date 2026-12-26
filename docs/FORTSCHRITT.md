@@ -1,3 +1,11 @@
+Stand: 26.12.2026 nachts (Haupt-Chat): **0.4.31 ist auf main** (25.12. abends, Notbehebung N78: Gespräch in der Halle der
+Capital Arena blieb stehen, Akt 4 nicht beendbar; s4/n78-0430). **0.4.32 für beta.** Darin alles, was unten für 0.4.31 und
+0.4.32 genannt ist, dazu: Gesprächslauf als Pflichtlauf vor main (s4/gespraechslauf-0430), Neuigkeitenfenster auf allen fünf
+Reitern, Kürbishof im Winter mit Texten, Sprechblase quer (quer-zusammen), Kartenboden-Behebung N86 (s4/kartenboden-0432).
+Urteile alle „besser“, Gesamtblick Verifizierer 2 frei. Gewollte Kartenänderungen: privat arbeit/version-0432/gewollt.json.
+Nächste Runde: s4/quer-dialog-0433 (N83, N85, N87), N88, Nebengespräche im Gesprächslauf, weite Einträge der Gewollt-Liste
+enger fassen. main regulär frühestens 27.12.
+
 Stand: 25.12.2026 abends (Haupt-Chat): **0.4.30 ist auf main** (seit 25.12.; main höchstens alle zwei Tage).
 **0.4.31 für beta.** Darin: Spielkarten nach der Stellungnahme des App-Chats (s4/karten1 bis karten4, schluss/kartentexte),
 Warten um 1 oder 2 Stunden, Nachtpfeil, Pelikane, Stärkesatz (S4); Eingänge lösen beim Hineingehen aus, Akt-1- und

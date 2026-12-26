@@ -176,6 +176,12 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       vom Finale.
 - [ ] N3570. **App öffnen und neu laden (0.4.26, nur Beta):** Die App sollte auch bei schlechtem Netz nie mehr leer
       bleiben. Klappt das Laden nicht, erscheint ein Hinweis mit dem Knopf „Neu laden“.
+- [ ] N3586. **Hängestellen, Reisen, Simultan (0.4.32, nur Beta):** (1) Port Delacroix: Odile schickt dich weiter, Henri
+      ist mittags zu finden, Céleste sagt, wo er ist; die Werkbank beginnt beim Herantreten und erzählt mit Bildern. (2) Am
+      Zaun des Musikhauses hängt ein allgemeiner Aushang. (3) Wüstenzug: „Ansehen“ am Fahrplan startet die Fahrt; ebenso an
+      jeder Haltestelle (mit Monatskarte das Reisefenster). (4) Benefiz-Simultan: drei Uhren, 15, 8 und 3 Minuten. (5) Ambroses
+      Probe hat eine dritte Aufgabe und fragt nach deiner Wertung. (6) „Was ist neu“ erscheint auf jedem der fünf Reiter der
+      App. (7) Nach „Warten“ und beim zweiten Besuch einer Karte ist der Boden da (war kurz schwarz).
 - [ ] N3585. **Karten, Warten, Eingänge (0.4.31, nur Beta):** (1) Eine Spielkarte, die nichts zu sagen hat, sagt
       „Hier nicht“ und kostet nichts. (2) Im Menü unter Warten gibt es „1 Stunde“ und „2 Stunden“; danach steht
       niemand auf dir. (3) Hotel in Silicon Bay: Der Schritt beginnt, wenn du durch die Tür gehst. (4) Pelikane

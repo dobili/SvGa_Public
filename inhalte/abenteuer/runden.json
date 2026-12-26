@@ -172,7 +172,7 @@
       "ort": "riverton",
       "steller": "riverton.tamsin",
       "reihe": true,
-      "buchuebungen": ["ueb:taktik-a01", "ueb:droh-ignorieren"],
+      "buchuebungen": ["ueb:taktik-a01"],
       "themen": ["doppelangriff"]
     },
     {

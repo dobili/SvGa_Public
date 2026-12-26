@@ -8,10 +8,11 @@
  * Rolle im Gesamtbild: Teil von oberwelt/Oberwelt.tsx (ausgelagert, Größengrenze).
  * Abhängigkeiten: kern.ts, steuerhinweise.ts, zielsuche.ts.
  */
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { Oberweltkern } from "./kern";
 import {
   faelligerHinweis,
+  FREI_MS,
   gelesen,
   hakeAb,
   hinweisvariable,
@@ -42,6 +43,23 @@ export interface Hinweissteuerung {
 }
 
 /**
+ * Ist die Welt seit FREI_MS frei, auf derselben Karte? Beispiel: neues Spiel, die Karte steht, das erste
+ * Gespräch beginnt nach 300 ms → nie; nach dem Gespräch eine Sekunde Ruhe → ja.
+ */
+function useSeitKurzemFrei(frei: boolean, karte: string | undefined): boolean {
+  const [ruhig, setzeRuhig] = useState(false);
+  useEffect(() => {
+    if (!frei) return;
+    const uhr = window.setTimeout(() => setzeRuhig(true), FREI_MS);
+    return () => {
+      window.clearTimeout(uhr);
+      setzeRuhig(false);
+    };
+  }, [frei, karte]);
+  return frei && ruhig;
+}
+
+/**
  * Rechnet beim Zeichnen den fälligen Hinweis aus und hakt ihn im Spielstand ab, sobald er endet
  * (Tippen, Gebrauch des Elements, nach DAUER_MS).
  * Eingaben: Kern der Oberwelt, Lage (frei, Erinnerung, Aktionsknopf sichtbar).
@@ -55,7 +73,8 @@ export function useSteuerhinweis(k: Oberweltkern, weltlage: Hinweislage): Hinwei
   const daten = welt?.daten;
   const pfeilImTagebuch =
     daten !== undefined && stand !== null && stand.quests.some((q) => hatPfeil(q, daten));
-  const lage: Hinweislage = { ...weltlage, pfeilImTagebuch };
+  const frei = useSeitKurzemFrei(weltlage.frei, stand?.position.karte);
+  const lage: Hinweislage = { ...weltlage, frei, pfeilImTagebuch };
   const aktiv = stand ? faelligerHinweis(stand, lage) : null;
   const beende = (h: Steuerhinweis) => {
     const aktuell = k.standRef.current;

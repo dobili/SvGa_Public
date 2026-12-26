@@ -21,6 +21,16 @@ const RENNEN_AB_AKT = 2;
 /** In diesen Stunden ruht die Geschichte (RUHE in regeln/nachtsheim.ts). */
 const NACHTRUHE = { von: 23, bis: 7 } as const;
 
+/**
+ * Ist der Dachboden geschafft (erste Partie gegen Ambrose und das Gespräch danach)? Warum (erste halbe
+ * Stunde, 26.12.2026): Im Wohnzimmer kamen vier Hinweise direkt hintereinander, bevor es irgendetwas
+ * zu tun gab. Mama schickt den Spieler mit Worten auf den Dachboden; Pfeil und Menü braucht er erst
+ * danach. Ab Akt 2 gilt er immer als geschafft (Spielstände ohne diese Variable).
+ */
+function dachbodenGeschafft(stand: Abenteuerstand): boolean {
+  return stand.handlung.akt > 1 || stand.dialogvariablen["ersteLektionBesprochen"] === true;
+}
+
 /** Schlafen gerade die meisten? Beispiel: 23 Uhr und 3 Uhr ja, 7 Uhr und 22 Uhr nein. */
 function nachtruhe(stand: Abenteuerstand): boolean {
   const stunde = stundeJetzt(stand);
@@ -55,11 +65,11 @@ function gesehen(stand: Abenteuerstand, hinweis: Steuerhinweis): boolean {
  * Der Hinweis, der jetzt fällig ist, oder null. Nur in freier Welt; nie zwei zugleich.
  * - Steuerkreuz: sobald die Welt zum ersten Mal frei ist (nach der Einleitung im Wohnzimmer);
  * - Aktionsknopf: sobald er zum ersten Mal erscheint;
- * - Tagebuch: sobald die erste Quest im Tagebuch steht (nach der Meldung „Neu im Tagebuch“),
+ * - Tagebuch: nach dem Dachboden (dachbodenGeschafft), sobald eine Quest im Tagebuch steht,
  *   nicht in Erinnerungen und nur, solange dort eine Aufgabe mit Pfeil steht: Zwischen zwei Quests
  *   gibt es nur „Was jetzt?“, und der Hinweis schickte den Spieler zu einem Pfeil, den es nicht gab
  *   (Durchlauf 22.12.2026, nach dem Zeitsprung in den Oktober). Er kommt dann mit der nächsten;
- * - Menü: einmal, ebenfalls nicht in Erinnerungen;
+ * - Menü: einmal, ebenfalls erst nach dem Dachboden und nicht in Erinnerungen;
  * - Rennen: danach, ab Akt 2, beim ersten Mal draußen (gangart.ts);
  * - Warten: in der ersten Nachtruhe nach dem Beitritt zum Club. Seit dem Nachtleben (23.12.2026)
  *   sind nachts die meisten nicht anzutreffen, und nichts sagte, dass man vorspulen kann. In freier
@@ -76,12 +86,20 @@ export function faelligerHinweis(stand: Abenteuerstand, lage: Hinweislage): Steu
   if (lage.erinnerung || stand.quests.length === 0) return null;
   const imClub = stand.dialogvariablen["clubBeigetreten"] === true;
   if (imClub && nachtruhe(stand) && !gesehen(stand, "warten")) return "warten";
+  if (!dachbodenGeschafft(stand)) return null;
   if (lage.pfeilImTagebuch === true && !gesehen(stand, "tagebuch")) return "tagebuch";
   if (!gesehen(stand, "menue")) return "menue";
   const rennen = lage.draussen === true && stand.handlung.akt >= RENNEN_AB_AKT;
   if (rennen && !gesehen(stand, "rennen")) return "rennen";
   return null;
 }
+
+/**
+ * So lange muss die Welt frei sein, bevor ein Hinweis kommt. Warum (erste halbe Stunde, 26.12.2026):
+ * „Leg den Daumen auf den Joystick“ blitzte vor der Einleitung und vor dem Wohnzimmer kurz auf und
+ * verschwand, weil gleich ein Gespräch begann.
+ */
+export const FREI_MS = 1000;
 
 /**
  * So lange muss ein Hinweis gestanden haben, damit er als gelesen gilt, auch wenn ihn danach ein

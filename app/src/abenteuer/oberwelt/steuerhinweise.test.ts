@@ -11,7 +11,13 @@ import {
   type Hinweislage,
 } from "./steuerhinweise";
 
-const LEER = leererAbenteuerstand(new Date("2026-11-20T05:00:00Z"), "Mia", 600, false);
+/** Ein neues Spiel, vor dem Dachboden. */
+const NEU = leererAbenteuerstand(new Date("2026-11-20T05:00:00Z"), "Mia", 600, false);
+/** Dasselbe nach der ersten Partie auf dem Dachboden: Ab da gibt es Tagebuch und Menü (26.12.2026). */
+const LEER = {
+  ...NEU,
+  dialogvariablen: { ...NEU.dialogvariablen, ersteLektionBesprochen: true },
+};
 const FREI: Hinweislage = { frei: true, erinnerung: false, aktionSichtbar: false };
 /** Freie Welt, im Tagebuch eine Aufgabe mit Pfeil. */
 const MIT_PFEIL: Hinweislage = { ...FREI, pfeilImTagebuch: true };
@@ -51,6 +57,24 @@ describe("faelligerHinweis", () => {
     const mitQuest = { ...LEER, quests: [QUEST] };
     expect(folge(mitQuest, MIT_PFEIL)).toEqual(["steuerkreuz", "tagebuch", "menue"]);
     expect(folge(mitQuest, { ...MIT_PFEIL, erinnerung: true })).toEqual(["steuerkreuz"]);
+  });
+
+  it("erklärt vor dem Dachboden nur Joystick und Aktionsknopf (erste halbe Stunde, 26.12.2026)", () => {
+    const mitQuest = { ...NEU, quests: [QUEST] };
+    const amKarton = { ...MIT_PFEIL, aktionSichtbar: true };
+    expect(folge(mitQuest, amKarton)).toEqual(["steuerkreuz", "aktion"]);
+  });
+
+  it("lässt keinen Hinweis ausfallen: Nach dem Dachboden und in Akt 2 kommen alle nach", () => {
+    const vorher = hakeAb(hakeAb({ ...NEU, quests: [QUEST] }, "steuerkreuz"), "aktion");
+    const danach = {
+      ...vorher,
+      dialogvariablen: { ...vorher.dialogvariablen, ersteLektionBesprochen: true },
+    };
+    expect(folge(danach, MIT_PFEIL)).toEqual(["tagebuch", "menue"]);
+    // Ein Stand aus Akt 2 ohne diese Variable (Simulation, alte Stände) bekommt sie trotzdem.
+    const akt2 = { ...vorher, handlung: { ...vorher.handlung, akt: 2 } };
+    expect(folge(akt2, { ...MIT_PFEIL, draussen: true })).toEqual(["tagebuch", "menue", "rennen"]);
   });
 
   it("schweigt zum Pfeil, solange im Tagebuch keiner steht, und holt es nach (22.12.2026)", () => {

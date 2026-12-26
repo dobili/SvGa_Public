@@ -96,6 +96,126 @@
   text-align: center;
 }
 
+/*
+ * Große Bilder aus dem Spiel (spielbildHtml in werbebilder.ts): eigene Bilder sind 3:2. Solange statt
+ * ihrer ein vorhandener Eindruck steht, zeigt `object-position` dessen passenden Ausschnitt.
+ */
+.spielbild {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--navy);
+}
+
+.spielbild[data-bild="kopf"] {
+  object-position: 50% 75%;
+}
+
+.spielbild[data-bild="titel"] {
+  object-position: 50% 76%;
+}
+
+.spielbild[data-bild="gespraech"] {
+  object-position: 50% 90%;
+}
+
+.spielbild[data-bild="partie"] {
+  object-position: 50% 0;
+}
+
+.spielbild[data-bild="partie-quer"] {
+  object-position: 100% 50%;
+}
+
+.spielbild[data-bild="karte"] {
+  object-position: 50% 10%;
+}
+
+/* Kopf der Spielseite: das Bild randlos oben, darunter Name, Satz und Knöpfe. */
+.spielkopf {
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--raster) * 2);
+  padding-top: var(--sicher-oben);
+}
+
+.startseite-kopf.spielkopf > .spielbild {
+  width: calc(100% + 48px);
+  max-width: none;
+  /* Quer am Handy füllte das Bild den ersten Bildschirm, Name und Satz lagen darunter (N108). */
+  max-height: 45dvh;
+  margin: 0 -24px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.startseite-kopf .spielkopf-titel {
+  display: flex;
+  gap: calc(var(--raster) * 2);
+  align-items: center;
+}
+
+.spielkopf:not(:has(> .spielbild)) > .spielkopf-titel {
+  margin-top: 32px;
+}
+
+.spielkopf-satz {
+  margin: 0;
+  color: var(--creme);
+  font-size: var(--groesse-gross);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.spielkopf .startseite-aktionen {
+  flex: none;
+}
+
+/* Sechs Blöcke: ein Wort, ein Bild, ein, zwei kurze Sätze; ab 560 px zu zweit nebeneinander. */
+.spielbloecke {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 560px) {
+  .spielbloecke {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.spielblock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raster);
+}
+
+.spielblock h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.spielblock p,
+.spielzuruf {
+  margin: 0;
+  font-size: var(--groesse-gross);
+  line-height: 1.4;
+}
+
+.spielzuruf {
+  font-weight: 600;
+  text-align: center;
+}
+
+[data-testid="vorzuege-spiel"] > .spielbild {
+  margin-bottom: calc(var(--raster) * 1.5);
+}
+
 /* Download-Knopf der Spielseite Chessfare: ein Link im Stil des Hauptknopfs. */
 .chessfare-download .knopf-haupt {
   display: flex;

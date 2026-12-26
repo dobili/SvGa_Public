@@ -3,11 +3,12 @@
   Spielseite Chessfare (chessfare.com, Bau mit APP_FASSUNG=spiel). Im Spielbau ersetzt
   vite.config.ts (Plugin „spielseiten“) die Startseite des Buches unter / und /en/ durch diese
   Seite; unter /en/ setzt der Bau die englischen Texte ein (en.json), sonst die deutschen.
-  Aufbau nach Wunsch des Autors (8.12.2026): Kopf mit Logo, einem Satz und Google Play (bis zum
-  Erscheinen ein Platzhalter), Geschichte, Merkmale, Bildschirmfotos, ausführlich das Buch zum
-  Spiel mit Shops, aber ohne Link auf die Buchseite (dort gibt es die App mit dem Spiel kostenlos),
-  „Für Eltern und Lehrkräfte“, ganz unten der entfernbare Bereich zum Spielen im Browser
-  (teile/chessfaredownload.html), Fußzeile mit Impressum, Datenschutz, Lizenzen (seit 19.12.2026) und Quellcode.
+  Aufbau seit 26.12.2026: kurze Blöcke, große Bilder. Oben ein Bild aus dem Spiel und ein Satz, dann sechs
+  Blöcke mit einem Wort, einem Bild und ein, zwei kurzen Sätzen; Einzelheiten stehen weiter unten. Google
+  Play ist bis zum Erscheinen ein Platzhalter. Das Buch
+  zum Spiel mit Shops steht ohne Link auf die Buchseite (dort gibt es die App mit dem Spiel kostenlos).
+  Ganz unten der entfernbare Bereich zum Spielen im Browser (teile/chessfaredownload.html), Fußzeile
+  mit Impressum, Datenschutz, Lizenzen (seit 19.12.2026) und Quellcode.
   Stil wie die Buchseite (startseite.css über rechtliches.ts).
 -->
 <html lang="{{seite.sprache}}">
@@ -44,12 +45,13 @@
   </head>
   <body>
     <div class="startseite">
-      <header class="startseite-kopf">
-        <img src="/symbole/chessfare-192.png" alt="" width="140" height="140" />
-        <div>
+      <header class="startseite-kopf spielkopf">
+        <!-- spielbild: kopf -->
+        <div class="spielkopf-titel">
+          <img src="/symbole/chessfare-192.png" alt="" width="64" height="64" />
           <h1>{{abenteuer.titel}}</h1>
-          <p class="startseite-untertitel">{{chessfareseite.untertitel}}</p>
         </div>
+        <p class="spielkopf-satz">{{chessfareseite.untertitel}}</p>
         <nav class="startseite-aktionen" aria-label="{{startseite.aktionen}}">
           <!-- Platzhalter bis zum Erscheinen: durch einen Link auf den Eintrag bei Google Play
                ersetzen (<a class="startseite-aktion-haupt" href="…">). -->
@@ -68,25 +70,52 @@
         </nav>
       </header>
       <main class="startseite-inhalt">
-        <section class="karte" aria-labelledby="chessfare-geschichte">
-          <h2 id="chessfare-geschichte" class="karte-titel">{{chessfareseite.geschichte.titel}}</h2>
-          <p>{{chessfareseite.geschichte.text1}}</p>
-          <p>{{chessfareseite.geschichte.text2}}</p>
-        </section>
-        <section class="karte" aria-labelledby="chessfare-merkmale">
-          <h2 id="chessfare-merkmale" class="karte-titel">{{chessfareseite.merkmale.titel}}</h2>
-          <ul class="vorzuege">
-            <li>{{chessfareseite.merkmal1}}</li>
-            <li>{{chessfareseite.merkmalKarten}}</li>
-            <li>{{chessfareseite.merkmal2}}</li>
-            <li>{{chessfareseite.merkmal3}}</li>
-            <li>{{chessfareseite.merkmal4}}</li>
-            <li>{{chessfareseite.merkmal5}}</li>
-          </ul>
-        </section>
+        <div class="spielbloecke" data-testid="chessfare-bloecke">
+          <section class="karte spielblock" aria-labelledby="chessfare-hilf">
+            <!-- spielbild: hilf -->
+            <h2 id="chessfare-hilf">{{chessfareseite.hilf.titel}}</h2>
+            <p>{{chessfareseite.hilf.text}}</p>
+          </section>
+          <section class="karte spielblock" aria-labelledby="chessfare-kaempfe">
+            <!-- spielbild: kaempfe -->
+            <h2 id="chessfare-kaempfe">{{chessfareseite.kaempfe.titel}}</h2>
+            <p>{{chessfareseite.kaempfe.text}}</p>
+          </section>
+          <section class="karte spielblock" aria-labelledby="chessfare-trickse">
+            <!-- spielbild: trickse -->
+            <h2 id="chessfare-trickse">{{chessfareseite.trickse.titel}}</h2>
+            <p>{{chessfareseite.trickse.text}}</p>
+          </section>
+          <section class="karte spielblock" aria-labelledby="chessfare-reise">
+            <!-- spielbild: reise -->
+            <h2 id="chessfare-reise">{{chessfareseite.reise.titel}}</h2>
+            <p>{{chessfareseite.reise.text}}</p>
+          </section>
+          <section class="karte spielblock" aria-labelledby="chessfare-staune">
+            <!-- spielbild: staune -->
+            <h2 id="chessfare-staune">{{chessfareseite.staune.titel}}</h2>
+            <p>{{chessfareseite.staune.text}}</p>
+          </section>
+          <section class="karte spielblock" aria-labelledby="chessfare-gewinne">
+            <!-- spielbild: gewinne -->
+            <h2 id="chessfare-gewinne">{{chessfareseite.gewinne.titel}}</h2>
+            <p>{{chessfareseite.gewinne.text}}</p>
+          </section>
+        </div>
+        <p class="spielzuruf">{{chessfareseite.zuruf}}</p>
         <section class="karte" aria-labelledby="chessfare-bilder">
           <h2 id="chessfare-bilder" class="karte-titel">{{chessfareseite.bilder.titel}}</h2>
           <!-- bilder: spiel -->
+        </section>
+        <section class="karte" aria-labelledby="chessfare-eltern" data-testid="chessfare-eltern">
+          <h2 id="chessfare-eltern" class="karte-titel">{{chessfareseite.eltern.titel}}</h2>
+          <ul class="vorzuege">
+            <li>{{chessfareseite.eltern.punkt1}}</li>
+            <li>{{chessfareseite.eltern.punkt2}}</li>
+            <li>{{chessfareseite.eltern.punkt3}}</li>
+            <li>{{chessfareseite.eltern.punkt4}}</li>
+            <li>{{chessfareseite.eltern.punkt5}}</li>
+          </ul>
         </section>
         <section class="karte" aria-labelledby="chessfare-buch" data-testid="chessfare-buch">
           <h2 id="chessfare-buch" class="karte-titel">{{chessfareseite.buch.titel}}</h2>
@@ -101,24 +130,11 @@
             <p>{{chessfareseite.buch.text1}}</p>
           </div>
           <ul class="vorzuege">
-            <li>{{chessfareseite.buch.vorzug1}}</li>
             <li>{{chessfareseite.buch.vorzug2}}</li>
             <li>{{chessfareseite.buch.vorzug3}}</li>
-            <li>{{chessfareseite.buch.vorzug4}}</li>
           </ul>
-          <p>{{chessfareseite.buch.text2}}</p>
         </section>
         <!-- teil: buchkauf -->
-        <section class="karte" aria-labelledby="chessfare-eltern" data-testid="chessfare-eltern">
-          <h2 id="chessfare-eltern" class="karte-titel">{{chessfareseite.eltern.titel}}</h2>
-          <ul class="vorzuege">
-            <li>{{chessfareseite.eltern.punkt1}}</li>
-            <li>{{chessfareseite.eltern.punkt2}}</li>
-            <li>{{chessfareseite.eltern.punkt3}}</li>
-            <li>{{chessfareseite.eltern.punkt4}}</li>
-            <li>{{chessfareseite.eltern.punkt5}}</li>
-          </ul>
-        </section>
         <!-- teil: chessfaredownload -->
       </main>
       <footer class="startseite-fuss">

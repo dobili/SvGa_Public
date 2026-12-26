@@ -82,6 +82,55 @@
     margin: auto 0 0;
   }
 
+  /* Ab vier Antworten (Ambroses Wissensfragen, Regelmenü) rückt alles enger zusammen: Sonst lag die
+     letzte Antwort unter dem Rand, und die Frage darüber war ausgeblendet (26.12.2026). */
+  .abenteuer-dialog:not(.abenteuer-sprechblase):has(
+      > .abenteuer-dialog-wahlen > button:nth-child(4)
+    ) {
+    gap: calc(var(--raster) / 2);
+    padding-block: var(--raster);
+  }
+
+  .abenteuer-dialog:not(.abenteuer-sprechblase):has(
+      > .abenteuer-dialog-wahlen > button:nth-child(4)
+    )
+    > .abenteuer-dialog-kopf
+    > .abenteuer-dialog-portraet {
+    zoom: 0.5;
+  }
+
+  .abenteuer-dialog:not(.abenteuer-sprechblase):has(
+      > .abenteuer-dialog-wahlen > button:nth-child(4)
+    )
+    > .abenteuer-dialog-kopf
+    > .abenteuer-dialog-sprecher {
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .abenteuer-dialog:not(.abenteuer-sprechblase)
+    > .abenteuer-dialog-wahlen:has(> button:nth-child(4)) {
+    gap: calc(var(--raster) / 2);
+  }
+
+  .abenteuer-dialog:not(.abenteuer-sprechblase)
+    > .abenteuer-dialog-wahlen:has(> button:nth-child(4))
+    > button {
+    min-height: 44px;
+    padding-block: 2px;
+    line-height: 1.2;
+  }
+
+  /* Auf niedrigen Bildschirmen (iPhone SE quer) dazu breiter, dann bleiben die meisten Antworten
+     einzeilig. Über das Maß der Spalte, damit Brettbeispiel und Kamera mitgehen. */
+  @media (max-height: 380px) {
+    :is(.bildschirm-abenteuer, .abenteuer-momentdialog):has(
+      .abenteuer-dialog:not(.abenteuer-sprechblase) > .abenteuer-dialog-wahlen > button:nth-child(4)
+    ) {
+      --textspalte: 58vw;
+    }
+  }
+
   /* Großbild: groß in der freien Fläche neben der Spalte statt klein über dem Text. */
   .abenteuer-dialog:not(.abenteuer-sprechblase) > .abenteuer-grossansicht {
     position: fixed;

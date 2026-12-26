@@ -911,6 +911,14 @@
     "rahmen": [25, 57, 54, 87],
     "herkunft": "gemessen"
   },
+  "spiel/eigene/haus_gruen_flut.png": {
+    "rahmen": [52, 52, 70, 75],
+    "herkunft": "von Hand"
+  },
+  "spiel/eigene/blockhuette_gipfel.png": {
+    "rahmen": [26, 91, 52, 128],
+    "herkunft": "von Hand"
+  },
   "spiel/eigene/huette_maple_blau.png": {
     "rahmen": [55, 50, 74, 77],
     "herkunft": "von Hand"

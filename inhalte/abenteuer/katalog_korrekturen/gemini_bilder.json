@@ -319,6 +319,8 @@
   "spiel/eigene/kutter_kanal.png": "werkzeuge/kanalweg_2512.py",
   "spiel/eigene/linde_lockport.png": "werkzeuge/linde_tor_2512.py",
   "spiel/eigene/linde_lockport_kahl.png": "werkzeuge/linde_tor_2512.py",
+  "spiel/eigene/haus_gruen_flut.png": "werkzeuge/haeuser_2612.py",
+  "spiel/eigene/blockhuette_gipfel.png": "werkzeuge/haeuser_2612.py",
   "spiel/eigene/huette_maple_blau.png": "werkzeuge/huetten_maple_2512.py",
   "spiel/eigene/huette_maple_gruen.png": "werkzeuge/huetten_maple_2512.py",
   "spiel/eigene/bootsschuppen.png": "werkzeuge/akt1_bilder_2512.py",

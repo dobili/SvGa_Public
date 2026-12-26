@@ -12,7 +12,7 @@
   },
   "raster": [
     "##############ee##############",
-    "#.............ee.............#",
+    "#fffffffffff..ee..fffffffffff#",
     "#fffffffffff..ee..fffffffffff#",
     "#fffffffffff..ee..fffffffffff#",
     "#fffffffffff..ee..fffffffffff#",
@@ -264,6 +264,19 @@
       "kollision": false,
       "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
     },
+    { "moebel": "sx7Weizen", "feld": [29, 4], "versatz": [0, -16] },
+    { "moebel": "sx7Weizen", "feld": [29, 6], "versatz": [0, -16] },
+    { "moebel": "sx7Weizen", "feld": [29, 8], "versatz": [0, -16] },
+    { "moebel": "sx7Weizen", "feld": [29, 10], "versatz": [0, -16] },
+    { "moebel": "sx7Weizen", "feld": [29, 12], "versatz": [0, -16] },
+    { "moebel": "sx7Weizen", "feld": [29, 14], "versatz": [0, -16] },
+    { "moebel": "sx7Weizen", "feld": [29, 16], "versatz": [0, -16] },
+    { "moebel": "sx7Weizen", "feld": [29, 18], "versatz": [0, -16] },
+    { "moebel": "sx7Weizen", "feld": [29, 20], "versatz": [0, -16] },
+    { "moebel": "sx7Weizen", "feld": [29, 22], "versatz": [0, -16] },
+    { "moebel": "sx7Weizen", "feld": [29, 24], "versatz": [0, -16] },
+    { "moebel": "sx7Weizen", "feld": [29, 28], "versatz": [0, -16] },
+    { "moebel": "sx7Weizen", "feld": [29, 32], "versatz": [0, -16] },
     {
       "moebel": "sx7Weizen",
       "feld": [29, 2],
@@ -5429,7 +5442,7 @@
     {
       "moebel": "sx7Windrad",
       "feld": [25, 74],
-      "versatz": [-8, -48]
+      "versatz": [-8, 0]
     },
     {
       "moebel": "wr5Ziegelturm2",

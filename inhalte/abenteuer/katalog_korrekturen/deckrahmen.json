@@ -2452,7 +2452,7 @@
   "sx7GeysirDampf1": [12, 0, 37, 32],
   "sx7GeysirDampf2": [10, 0, 37, 32],
   "sx7GeysirDampf3": [9, 0, 37, 32],
-  "sx7Weizen": [0, 4, 16, 32],
+  "sx7Weizen": [0, 2, 16, 32],
   "sx7WeizenBreit": [0, 2, 32, 32],
   "sx7Rangerhaus": [0, 1, 96, 96],
   "sx7Sturmkeller": [0, 3, 32, 32],

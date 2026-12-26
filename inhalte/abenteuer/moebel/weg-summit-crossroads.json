@@ -80,11 +80,9 @@
       "stil": "laendlich"
     },
     "sx7Weizen": {
-      "quelle": "spiel/eigene/n1412/sx7Mais/weizen.png",
-      "quelle_fein": "spiel/eigene/f2/n1412/sx7Mais/weizen.png",
-      "fein": 2,
+      "quelle": "spiel/eigene/weizen_schmal.png",
       "sortierlinie": 24,
-      "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
+      "ohne_maske_fein": "Standardregel wie bei der breiten Garbe (unterste Kachelreihe sperrt)",
       "breite": 16,
       "hoehe": 32,
       "kollision": true,

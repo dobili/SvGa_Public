@@ -10516,7 +10516,7 @@ Alle Außenkarten um 19 und 22 Uhr im Spiel angesehen, dazu die Winterfassungen.
   Öffnungszeiten, leere Häuser dunkel) gilt jetzt auch von Silicon Bay bis zur Capital Arena; vorher endete sie in
   Ironwood, und im Winter war es dort schon um 19 Uhr ganz dunkel. Hotel, Polizeiwache Silicon Bay, Tankstelle am
   Highway und die Fähre brennen die ganze Nacht (`offen` in wohnhauslicht.json, mit Grund). Ghost Town und die Häuser mit
-  Flutschaden bleiben dunkel.
+  Flutschaden bleiben dunkel, auch das grüne Haus in Port Delacroix (Nachtrag nach der Prüfung, 26.12.2026 abends).
 - **Laternen:** Das Glas leuchtet, wenn es dunkel ist; vorher war nur der Boden darunter hell. Ebenso der große
   Leuchtturm.
 - **Nebel ist Wetter:** Steinbruch und Bayou waren um 22 Uhr taghell. Nebel weicht jetzt wie der Dunst abends und nachts

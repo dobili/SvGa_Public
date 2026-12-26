@@ -52,7 +52,6 @@
     "portDelacroix": {
       "pd01KreolhausGelb": { "aus": "21:35", "an": "06:00" },
       "pd01KreolhausBlau": { "aus": "22:15", "an": "06:25" },
-      "pd26HausGruenFlut": { "aus": "22:50", "an": "06:50" },
       "pd7Stadthaus": { "aus": "21:55", "an": "06:10" },
       "pd7Reihenhaus2": { "aus": "22:30", "an": "06:35" }
     },
@@ -126,6 +125,7 @@
     "portDelacroix": {
       "pd01KreolhausRosa": "Flutschaden: Plane auf dem Dach, Läden zu, niemand wohnt darin",
       "pd01KreolhausGruen": "Flutschaden: Plane auf dem Dach, niemand wohnt darin",
+      "pd26HausGruenFlut": "Flutschaden: Schlammrand an der Wand, niemand wohnt darin",
       "pd6Werkstatt": "Flutschaden: Plane auf dem Dach, niemand wohnt darin"
     }
   },

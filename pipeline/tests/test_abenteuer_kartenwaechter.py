@@ -10,6 +10,7 @@ from pipeline.abenteuer.kartenwaechter import (
     ist_gewollt,
     vergleiche_eintraege,
     vergleiche_karte,
+    zu_weit,
 )
 
 
@@ -76,6 +77,16 @@ def test_gewollt_gilt_nur_fuer_die_genannte_art() -> None:
     assert not ist_gewollt(a, [regel])
     assert ist_gewollt(a, [regel | {"arten": ["groesse"]}])
     assert not ist_gewollt(a, [regel | {"arten": ["groesse"], "grund": ""}])
+
+
+def test_platzhalter_fuer_alles_gilt_nicht() -> None:
+    """Zwei weite Einträge der Liste 0.4.31 winkten jedes neue Möbel und jeden Hintergrund durch."""
+    assert zu_weit("*") and zu_weit("spiel/grafik/karten/*")
+    assert not zu_weit("spiel/figuren-neu/pip/*") and not zu_weit("*kreide*")
+    neu = karte()
+    neu["layers"][1]["objects"][0]["width"] = 24
+    a = vergleiche_karte("k", karte(), neu)[0]
+    assert not ist_gewollt(a, [{"karte": "k", "teil": "*", "arten": ["groesse"], "grund": "alles"}])
 
 
 def test_katalogsperre_und_groesse_nennen_die_karten() -> None:

@@ -16,7 +16,9 @@ Verglichen wird der Arbeitsstand (auch Unversioniertes) mit BASIS, etwa ``ef220b
 Die Liste: ``[{"karte": "maple-falls-wohnzimmer", "teil": "wzStehlampe", "arten": ["sperre"],
 "grund": "…"}]``; ``karte`` ist der Dateiname ohne Endung, bei Bildern ``"bild"``, beim Katalog
 ``"katalog"``, bei Tagesabläufen ``"tagesablauf"``; Platzhalter wie
-``*`` sind erlaubt, ``arten`` ist Pflicht. Rückgabe 1, solange Befunde offen sind.
+``*`` sind erlaubt, ``arten`` ist Pflicht. Ein Eintrag für jedes Teil oder einen ganzen Bildordner
+(``*``, ``spiel/grafik/karten/*``) gilt nicht: Er winkte Fremdes durch (Befund 26.12.2026).
+Rückgabe 1, solange Befunde offen sind.
 """
 
 import argparse
@@ -38,6 +40,7 @@ MASSWORTE = ("breite", "hoehe", "massstab")
 SPERRWORTE = ("kollision", "maske", "sperr", "freigeb", "begehbar")
 TIEFENWORTE = ("tiefe", "ebene", "linie", "vorn", "teilbereich")
 BILDENDUNGEN = (".png", ".webp", ".jpg")
+KARTENBILDER = "spiel/grafik/karten"
 GLEICHZEITIG = 8
 SAMMELNAMEN = ("bild", "katalog", "tagesablauf")
 
@@ -263,10 +266,16 @@ def bildabweichungen(wurzel: Path, privat: Path, basis: str) -> list[Abweichung]
     return aus
 
 
+def zu_weit(teil: str) -> bool:
+    """Trifft der Platzhalter alles oder alle Kartenbilder? ``figuren-neu/pip/*`` bleibt erlaubt."""
+    return not teil.strip("*/") or teil == f"{KARTENBILDER}/*"
+
+
 def ist_gewollt(a: Abweichung, liste: list[dict]) -> bool:
     """Steht die Abweichung mit Karte, Teil, Art und Grund in der Liste gewollter Änderungen?"""
     return any(
         g.get("grund")
+        and not zu_weit(g["teil"])
         and fnmatchcase(a.karte, g["karte"])
         and fnmatchcase(a.teil, g["teil"])
         and a.art in g["arten"]

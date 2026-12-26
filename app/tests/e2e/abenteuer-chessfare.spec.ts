@@ -31,8 +31,28 @@ test("Wurzel: Spielseite Chessfare mit Spielen, Impressum und Datenschutz", asyn
 });
 
 for (const seite of [
-  { pfad: "/", woerter: ["Hilf", "Kämpfe", "Trickse", "Reise", "Staune", "Gewinne"] },
-  { pfad: "/en/", woerter: ["Help", "Battle", "Outsmart", "Travel", "Discover", "Win"] },
+  {
+    pfad: "/",
+    titel: [
+      "Ambrose, der Geist",
+      "Dein größter Rivale",
+      "Karten für Notfälle",
+      "Quer durchs Land",
+      "Verrücktes Schach",
+      "Das große Finale",
+    ],
+  },
+  {
+    pfad: "/en/",
+    titel: [
+      "Ambrose the Ghost",
+      "Your Biggest Rival",
+      "Cards for Emergencies",
+      "Across the Country",
+      "Crazy Chess",
+      "The Big Final",
+    ],
+  },
 ]) {
   test(`${seite.pfad}: sechs kurze Blöcke, nichts ragt über 360 px hinaus`, async ({
     page,
@@ -40,7 +60,7 @@ for (const seite of [
     await page.setViewportSize({ width: 360, height: 640 });
     await page.goto(seite.pfad);
     const bloecke = page.getByTestId("chessfare-bloecke");
-    await expect(bloecke.getByRole("heading", { level: 2 })).toHaveText(seite.woerter);
+    await expect(bloecke.getByRole("heading", { level: 2 })).toHaveText(seite.titel);
     await bloecke.locator("section").last().scrollIntoViewIfNeeded();
     await page.screenshot({ path: info.outputPath("spielseite.png"), fullPage: true });
     const breiter = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

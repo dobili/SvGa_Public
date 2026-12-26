@@ -174,7 +174,7 @@
   flex: none;
 }
 
-/* Sechs Blöcke: ein Wort, ein Bild, ein, zwei kurze Sätze; ab 560 px zu zweit nebeneinander. */
+/* Sechs Blöcke: ein Bild, eine kurze Überschrift, zwei, drei kurze Sätze; ab 560 px zu zweit nebeneinander. */
 .spielbloecke {
   display: grid;
   gap: 20px;
@@ -194,10 +194,8 @@
 
 .spielblock h2 {
   margin: 0;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .spielblock p,

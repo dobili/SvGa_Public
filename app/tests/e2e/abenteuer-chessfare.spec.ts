@@ -39,7 +39,7 @@ for (const seite of [
       "Karten für Notfälle",
       "Quer durchs Land",
       "Verrücktes Schach",
-      "Das große Finale",
+      "Von Club zu Club",
     ],
   },
   {
@@ -50,7 +50,7 @@ for (const seite of [
       "Cards for Emergencies",
       "Across the Country",
       "Crazy Chess",
-      "The Big Final",
+      "From Club to Club",
     ],
   },
 ]) {

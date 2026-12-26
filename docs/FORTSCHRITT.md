@@ -1,3 +1,5 @@
+Stand: 26.12.2026 morgens (Haupt-Chat): **0.4.33 für beta** = 0.4.32 + s4/stand-0433 (Querformat im Gespräch N83, N85, N87 bis N89; Testkorrekturen für WebKit, Bodentest mit Warten). WebKit in der CI auf 14bb66c47 ganz grün.
+
 Stand: 26.12.2026 nachts (Haupt-Chat): **0.4.31 ist auf main** (25.12. abends, Notbehebung N78: Gespräch in der Halle der
 Capital Arena blieb stehen, Akt 4 nicht beendbar; s4/n78-0430). **0.4.32 für beta.** Darin alles, was unten für 0.4.31 und
 0.4.32 genannt ist, dazu: Gesprächslauf als Pflichtlauf vor main (s4/gespraechslauf-0430), Neuigkeitenfenster auf allen fünf

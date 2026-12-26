@@ -54,6 +54,20 @@
     zoom: 0.5;
   }
 
+  /* Der Name nimmt nur den Platz neben dem Porträt. Der Zusatz „nur du hörst ihn“ steht dann darunter,
+     statt bei 568 × 320 rechts abgeschnitten zu werden (Fund N88, 26.12.2026). */
+  .abenteuer-dialog:not(.abenteuer-sprechblase)
+    > .abenteuer-dialog-kopf
+    > .abenteuer-dialog-sprecher {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .abenteuer-dialog:not(.abenteuer-sprechblase) .abenteuer-dialog-fluestern {
+    display: inline-block;
+    white-space: normal;
+  }
+
   .abenteuer-dialog:not(.abenteuer-sprechblase) > .abenteuer-dialog-text {
     flex: none;
     min-height: 0;

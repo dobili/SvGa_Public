@@ -817,6 +817,8 @@ Mr. Pruitt sent you? Then it's about the book. #sprecher:botNora #stimmung:laech
 She pulls a heavy leather-bound book out from under a tarp. On the spine: Guest Book, 1865 to 1867. #sprecher:erzaehler
 It was behind the wall paneling in room four. February 1866, here. #sprecher:botNora #stimmung:nachdenklich
 An entry in slanted handwriting: “A. W., New Orleans, with board.” Next to it, a small position in ink. #sprecher:erzaehler
+// Er starb im Zimmer über dem Laden (goldmine.logbuch, erinnerung-siedlung); der Vermerk erklärt den Eintrag im Hotel.
+Below it the innkeeper noted: “Ill. Now in bed across the way, above the store.” #sprecher:erzaehler
 The ink is so faded it almost disappears in the light. I'll hold the page at an angle. Memorize it quickly. #sprecher:botNora #stimmung:nachdenklich
 -> nora_gaestebuch_runde
 

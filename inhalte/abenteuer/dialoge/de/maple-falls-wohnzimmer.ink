@@ -506,7 +506,7 @@ Um sieben. Lily wartet draußen an ihrem Kreidebrett. #sprecher:mutter #stimmung
 {not kenntHale:
     ~ setzeSzene("akt1.dinerAbend")
 }
-Ich hab heute frei. Und der Herd ist immer noch nicht angeschlossen. #sprecher:mutter #stimmung:laechelt
+Ich hab heute frei. Und unser Herd kann bisher nur Pizza. #sprecher:mutter #stimmung:laechelt
 Diner? Ich lade dich ein. #sprecher:mutter #stimmung:froh
 * [„Pommes?“]
     Pommes. Und vielleicht sogar ein Salat – vielleicht. #sprecher:mutter #stimmung:lacht

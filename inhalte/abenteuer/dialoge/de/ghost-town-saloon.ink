@@ -203,7 +203,7 @@ Nicht makellos. Schön. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.sch
 Die beste Partie, die ich je gespielt habe. Ich hab eine Stunde lang an nichts gedacht, nur daran. #sprecher:victor #stimmung:laechelt
 {hatHalesSeite:
     {rv_Er} schreibt mit Junos Bleistift etwas unter die Seite. Du siehst nicht, was. #sprecher:erzaehler
-    Dann gibt {rv_er} sie dir zurück. #sprecher:erzaehler
+    Dann schiebt {rv_er} dir die Seite wieder hin. #sprecher:erzaehler
 - else:
     {rv_Er} schreibt mit Junos Bleistift etwas unter die Seite. Du siehst nicht, was. #sprecher:erzaehler
     {rv_Er} legt sie zurück in {rv_sein} Buch. #sprecher:erzaehler

@@ -228,7 +228,13 @@ const LAENGEN: readonly (readonly [string, string, string, RegExp, RegExp, numbe
 ];
 
 /** Alle Zeilen bis zur ersten Wahl. */
-function sprich(sprache: string, f: readonly string[] | Fall, ende: string, zuege = 0): string {
+function sprich(
+  sprache: string,
+  f: readonly string[] | Fall,
+  ende: string,
+  zuege = 0,
+  siege = 1,
+): string {
   const [datei, knoten, name, ausgang] = f as Fall;
   const pfad = `../../../../inhalte/abenteuer/dialoge/${sprache}/${datei}.ink`;
   const roh = readFileSync(new URL(pfad, import.meta.url), "utf8");
@@ -237,7 +243,7 @@ function sprich(sprache: string, f: readonly string[] | Fall, ende: string, zueg
   const variablen = {
     [`ausgang${name}`]: ausgang,
     [`ende${name}`]: ende,
-    [`siege${name}`]: 1,
+    [`siege${name}`]: siege,
     [`zuege${name}`]: zuege,
   };
   const geschichte = new Geschichte(quelle, wirkungen, variablen, "Kim");
@@ -276,4 +282,31 @@ describe.each(LAENGEN)("%s.%s nach kurzer Niederlage", (datei, knoten, name, de,
       expect(sonst.length).toBeGreaterThan(10);
     }
   });
+});
+
+// Durchsicht der Remis-Äste (26.12.2026): Ab Akt 3 zählt gegen die Rätselsteller nur ein Sieg (quests.json).
+const NUR_SIEG: readonly (readonly [string, string, RegExp, RegExp])[] = [
+  ["nova", "SiliconBayNovaPartie", /schlagen/, /beat me/],
+  ["remy", "PortDelacroixRemyPartie", /schlagen/, /beat me/],
+  ["lou", "PortDelacroixLouPartie", /schlägst/, /beat me/],
+  ["tomas", "DesertSpringsTomasPartie", /gewinnst/, /to win/],
+  ["dot", "DesertSpringsDotPartie", /einen Sieg/, /a win/],
+  ["kit", "SummitCityKitPartie", /gewinnst/, /to win/],
+  ["haraldsen", "SummitCityHaraldsenPartie", /schlagen/, /beat me/],
+];
+
+describe.each(NUR_SIEG)("%s nach einem Remis", (figur, name, de, en) => {
+  it("sagt, dass ein Sieg fehlt, außer es gab schon einen (de und en)", () => {
+    const f = ["clubpartien", `${figur}_partie_danach`, name, "remis"];
+    expect(sprich("de", f, "patt", 40, 0)).toMatch(de);
+    expect(sprich("en", f, "patt", 40, 0)).toMatch(en);
+    expect(sprich("de", f, "patt", 40, 1)).not.toMatch(de);
+    expect(sprich("en", f, "patt", 40, 1)).not.toMatch(en);
+  });
+});
+
+it("Ambrose lobt nach einem kurzen Remis gegen Ward keinen Rechenfehler von ihr", () => {
+  const f = ["summit-city-huette", "ward_kurze_partie", "SummitCityClubkampf", "remis"];
+  expect(sprich("de", f, "patt", 10)).not.toMatch(/verrechnet/);
+  expect(sprich("en", f, "patt", 10)).not.toMatch(/miscalculated/);
 });

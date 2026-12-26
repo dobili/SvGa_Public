@@ -189,7 +189,7 @@ Sie legt eine Anstecknadel auf den Tisch. Ein kleines Ahornblatt aus Metall, mit
 === pause_vor_clubkampf ===
 ~ pauseVorClubkampfGesehen = true
 Coach Delgado sieht von Sams Brett zu dir und wieder zurück. #sprecher:erzaehler
-Zwei Partien hintereinander? Nicht in meinem Club. #sprecher:coachDelgado #stimmung:laechelt #klang:pfiff
+Erst Sam, jetzt ich? Nicht ohne Pause, nicht in meinem Club. #sprecher:coachDelgado #stimmung:laechelt #klang:pfiff
 Fünf Minuten Pause, Fenster auf, Wasser trinken. #sprecher:coachDelgado #stimmung:laechelt
 Meine erste Kreismeisterschaft. Drei Partien an einem Nachmittag. #sprecher:coachDelgado #stimmung:nachdenklich
 Die dritte habe ich in Zug elf verloren. #sprecher:coachDelgado #stimmung:nachdenklich

@@ -304,7 +304,7 @@ Again, once you know. Not before. #sprecher:ward #stimmung:nachdenklich
 }
 // Der Merker kommt erst ganz am Ende (ward_nadel_ende): {rivale} klatscht noch und bleibt so lange stehen.
 {ausgangSummitCityClubkampf == "remis":
-    A draw. Down to the last pawn. #sprecher:ward #stimmung:neutral
+    {zuegeSummitCityClubkampf > 0 and zuegeSummitCityClubkampf < KURZE_WARDPARTIE:A draw. Sooner than I like.|A draw. Down to the last pawn.} #sprecher:ward #stimmung:neutral
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 19): Ward bleibt im Sessel.
     She takes the little peak from the table. A draw is enough. #sprecher:erzaehler
     -> ward_nadel
@@ -349,6 +349,11 @@ I'm still learning. Imagine that. #sprecher:ambrose #stimmung:lacht
 -> ward_nadel_ende
 
 === ward_kurze_partie ===
+// Beim kurzen Remis hat sich niemand verrechnet (Durchsicht der Remis-Äste, 26.12.2026).
+{ausgangSummitCityClubkampf == "remis":
+    It was short. And still Ward didn't beat you. #sprecher:ambrose #stimmung:laechelt
+    -> ward_nadel_ende
+}
 It was short. She miscalculated once, and you saw it. #sprecher:ambrose #stimmung:laechelt
 That is no small thing. Against her you see that once a year. #sprecher:ambrose #stimmung:froh
 -> ward_nadel_ende

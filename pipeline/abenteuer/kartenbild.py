@@ -1,9 +1,8 @@
 """Hintergrundbild und Vorschau einer gebauten Karte aus der gekauften Grafik (braucht Pillow).
 
 Warum: Wände im Stil von LimeZu sind mehr als eine Kachel: weiße Wandkrone mit dunklem Rand, darunter
-zwei Reihen Wandfläche (oben, unten mit Sockelleiste). Der Kartenbauer legt nur das Raster fest; dieses
-Skript zeichnet daraus den Hintergrund (``spiel/grafik/karten/<kennung>.png`` im privaten Repository)
-und eine Vorschau mit Möbeln und Figuren für die Bildprüfung.
+zwei Reihen Wandfläche (oben, unten mit Sockelleiste). Der Kartenbauer legt nur das Raster fest; hier
+entstehen daraus Hintergrund (``spiel/grafik/karten/<kennung>.png``, privat) und Vorschau zur Prüfung.
 Aufruf: ``python -m pipeline.abenteuer.kartenbild PRIVAT VORSCHAUORDNER inhalte/abenteuer/szenen/*.json``
 """
 
@@ -45,6 +44,7 @@ from pipeline.abenteuer.naturkante import naturkanten, paare
 from pipeline.abenteuer.objektform import formbild, mit_deckkraft
 from pipeline.abenteuer.offenehalle import unter_dach_wie_sommer
 from pipeline.abenteuer.randspur import randhang, randluecken
+from pipeline.abenteuer.randton import randton
 from pipeline.abenteuer.saum import belaguebergaenge, wegwechsel
 from pipeline.abenteuer.sitzplatz import sitzmoebel
 from pipeline.abenteuer.stegkante import stegkanten
@@ -61,8 +61,7 @@ from pipeline.abenteuer.zustaende import bildname
 
 KRONE = (246, 246, 248, 255)
 KRONENRAND = (58, 58, 80, 255)
-# Breite des dunklen Rands der Wandkrone in Pixeln.
-KRONENRAND_BREITE = 2
+KRONENRAND_BREITE = 2  # Breite des dunklen Rands der Wandkrone in Pixeln
 DUNKEL = (26, 22, 18, 255)
 
 
@@ -342,12 +341,12 @@ def jahreszeitlich(grund: Image.Image, szene: dict, gezeichnet: dict) -> Image.I
 def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
     """Hintergrund (für das Spiel), Vorschau mit Möbeln und Tönung, gezeichnete Felder (Randspur).
 
-    Gemeinsam für main und die Weltkarte (pipeline/abenteuer/weltkarte.py), die nur die Vorschau
-    braucht und nichts ins private Paket schreibt."""
+    Gemeinsam für main und die Weltkarte (weltkarte.py braucht nur die Vorschau, schreibt nichts)."""
     gezeichnet: dict = {}
     grund = hintergrund(szene, privat, gezeichnet)
     mat = lade(INHALTE / "materialien.json")
-    grund = variiere(szene, grund, gezeichnet, mat, lade_kachel(privat, mat["boegen"]))
+    kachelquelle = lade_kachel(privat, mat["boegen"])
+    grund = variiere(szene, grund, gezeichnet, mat, kachelquelle)
     grund = naturkanten(grund, szene, gezeichnet, mat["boeden"])  # Gras an Nadelstreu, Sand, Fels
     grund = veredle(szene, grund, privat)  # Felskanten als Gelände (nach der Bodenvariation)
     schraege_stufen(grund, szene)  # Dammfuß schräg statt in Kachelstufen (dammschraege.py, Befund 31)
@@ -367,6 +366,7 @@ def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
     natur = paare(szene, gezeichnet, boeden)
     belaguebergaenge(grund, gezeichnet, boeden, kehrenfelder(szene, ergaenzt), natur)
     wegwechsel(grund, szene, gezeichnet)
+    randton(grund, szene, gezeichnet, boeden, kachelquelle)
     grund = jahreszeitlich(stegkanten(grund, szene, privat), szene, gezeichnet)
     return grund, schleier(vorschau(szene, privat, grund), szene.get("toenung")), gezeichnet
 

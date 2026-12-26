@@ -49,11 +49,11 @@
     "aaaaaaaaaaaaaaaaaaaaa...................aaaaaahhhhaaaaaaaaaaaaaaaa.............aa......aaaa..........zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
     "#.........................................aaaahhhhaaaaaaaaaaaaaa...............aa........aaaaaaaaaaaaaaaaaaaaazzzzzzzzzzzzzzzzzzz...zzzzzzzzzzzzzzzppppppppppp.#",
     "#........................ddddddddd..........dd~~~~dd.........dddddddd..........aa.........aaaaaaaaaaaaaaaaaaaazzzzzzzzzzzzzzzzzzz...zzzzzzzzzzzzzzzppppppppppp.#",
-    "#d........dddddddddddddddddddddddddddd.....ddd~~~~dd.....ddddddddddddddddddaaaaaaddd........dddddddd....aaaaaazzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
-    "#ddddddddddddddddddddddddwwwwwwwwwdddddddddddd~~~~dddddddddddwwwwwwwwddddddaaaaaaddddddddddddddddddddd........zzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
-    "#dddddddddwwwwwwwwwwwwwwwwwwwwwwwwwwwwdddddwww~~~~wddddddwwwwwwwwwwwwwwwwwwwwwwwwwwwddddddddwwwwwwwwwwwd......zzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
-    "#ddwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdd......zzzzzzzzzzzzzzzzzzz.................pppppppppppp.#",
-    "#dwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwd.....zzzzzzzzzzzzzzzzzzz.................pppppppppppp.#",
+    "dd........dddddddddddddddddddddddddddd.....ddd~~~~dd.....ddddddddddddddddddaaaaaaddd........dddddddd....aaaaaazzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
+    "dddddddddddddddddddddddddwwwwwwwwwdddddddddddd~~~~dddddddddddwwwwwwwwddddddaaaaaaddddddddddddddddddddd........zzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
+    "ddddddddddwwwwwwwwwwwwwwwwwwwwwwwwwwwwdddddwww~~~~wddddddwwwwwwwwwwwwwwwwwwwwwwwwwwwddddddddwwwwwwwwwwwd......zzzzzzzzzzzzzzzzzzz........ppppppppppppppppppppp.#",
+    "dddwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdd......zzzzzzzzzzzzzzzzzzz.................pppppppppppp.#",
+    "ddwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwd.....zzzzzzzzzzzzzzzzzzz.................pppppppppppp.#",
     "#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#######################################################"
   ],
   "objekte": [
@@ -1492,7 +1492,12 @@
     [159, 4],
     [159, 17],
     [159, 18],
-    [159, 19]
+    [159, 19],
+    [0, 22],
+    [0, 23],
+    [0, 24],
+    [0, 25],
+    [0, 26]
   ],
   "verkehr": [
     {

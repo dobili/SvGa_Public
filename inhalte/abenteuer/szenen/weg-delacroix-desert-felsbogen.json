@@ -761,13 +761,13 @@
     },
     {
       "moebel": "dd6SteinFlach",
-      "feld": [72, 8],
+      "feld": [72, 5],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [82, 9],
+      "feld": [85, 5],
       "vorn": true,
       "bauteil_ok": true
     },
@@ -789,7 +789,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [89, 9],
+      "feld": [89, 6],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -832,7 +832,7 @@
     },
     {
       "moebel": "dd6SteinFlach",
-      "feld": [126, 5],
+      "feld": [126, 3],
       "vorn": true,
       "bauteil_ok": true
     },
@@ -866,13 +866,13 @@
     },
     {
       "moebel": "dd6KaktusBluehend",
-      "feld": [77, 8],
+      "feld": [77, 7],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [63, 9],
+      "feld": [61, 8],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -899,13 +899,13 @@
     },
     {
       "moebel": "dd6KaktusBluehend",
-      "feld": [121, 5],
+      "feld": [121, 1],
       "vorn": true,
       "bauteil_ok": true
     },
     {
       "moebel": "dd6KaktusKlein",
-      "feld": [59, 5],
+      "feld": [61, 4],
       "vorn": true,
       "bauteil_ok": true
     },
@@ -925,7 +925,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [69, 9],
+      "feld": [69, 8],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,
@@ -933,7 +933,7 @@
     },
     {
       "moebel": "dd6KaktusBluehend",
-      "feld": [95, 6],
+      "feld": [95, 4],
       "vorn": true,
       "bauteil_ok": true
     },
@@ -947,7 +947,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [105, 3],
+      "feld": [105, 2],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75
@@ -967,7 +967,7 @@
     },
     {
       "moebel": "wdsGeroell",
-      "feld": [117, 6],
+      "feld": [117, 4],
       "vorn": true,
       "bauteil_ok": true,
       "massstab": 0.75,

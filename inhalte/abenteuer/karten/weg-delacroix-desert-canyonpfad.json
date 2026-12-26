@@ -17344,7 +17344,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1520,
-     "y": 176,
+     "y": 144,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -17353,7 +17353,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 184
+       "value": 152
       },
       {
        "name": "kollision",
@@ -18100,7 +18100,7 @@
      "name": "wdsGeroell",
      "type": "moebel",
      "x": 1120,
-     "y": 96,
+     "y": 64,
      "width": 15,
      "height": 16,
      "rotation": 0,
@@ -18109,7 +18109,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 104
+       "value": 72
       },
       {
        "name": "kollision",

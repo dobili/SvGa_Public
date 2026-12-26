@@ -15,6 +15,9 @@ Geprüft wird je Szene mit ``"kante": "klippe"``, Band für Band (``klippenrolle
 - „deckstreifen“: Gras und Erde wechseln innerhalb eines Bands.
 - „treppe“: Links und rechts einer Treppe steht die Wand in verschiedenen Reihen; die Randkacheln
   passen dann nicht zu den Tritten.
+- „wandstand“: Eine Pflanze oder ein Stein steht mit dem Fuß mitten auf der senkrechten Felswand statt
+  oben auf der Hochfläche oder unten am Boden (Felsbogen und Canyonpfad, 26.12.2026: Beim Umlegen der
+  Felsen blieben 14 Kakteen und Steine auf der Wand stehen und schienen zu schweben).
 
 Ausnahmen mit Grund stehen in ``OFFEN``: Die Vor- und Rücksprünge kommen erst in Welle 2 in die
 Szenen (Regionspakete AP5 bis AP8); bis dahin ist das die offene Liste je Paket. Der Dauertest
@@ -28,6 +31,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from pipeline.abenteuer import deckrahmen
 from pipeline.abenteuer.bodenraster import randnachbar
 from pipeline.abenteuer.hoehen import hoehenhinweise, schleusenfelder
 from pipeline.abenteuer.kartenbau import INHALTE, platziere, raster
@@ -44,6 +48,11 @@ from pipeline.abenteuer.moebelliste import lade_moebel
 
 # Länger darf ein Wandfuß nicht in einer Reihe laufen (Abnahme AP3 im Kartenblick).
 GERADE_HOECHSTENS = 20
+# Diese Arten (Möbelkatalog) wachsen oder liegen auf dem Boden, nie auf einer senkrechten Wand.
+BODENARTEN = frozenset({"baum", "baumstumpf", "blume", "busch", "fels", "pflanze", "stein"})
+# So viele Pixel darf der Fuß über die Felskante ragen oder vor dem Wandfuß liegen (gewellter Rand).
+WANDSPIEL = 5
+KACHEL = 16
 # (Szene, Art) → Regionspaket der Welle 2 und was dort zu tun ist. Alle Einträge liegen am Raster der
 # Szene, das Welle 1 nicht anfasst (Stand 24.11.2026, erzeugt aus den Funden dieses Werkzeugs).
 OFFEN: dict[tuple[str, str], str] = {}
@@ -51,7 +60,7 @@ OFFEN: dict[tuple[str, str], str] = {}
 
 @dataclass(frozen=True)
 class Befund:
-    """Ein Fund: Szene (Dateiname ohne Endung), Art („gerade“, „ende“, „deckstreifen“, „treppe“), Text."""
+    """Ein Fund: Szene (Datei ohne Endung), Art („gerade“, „ende“, „deckstreifen“, „wandstand“ …), Text."""
 
     szene: str
     art: str
@@ -116,6 +125,25 @@ def _treppenbefunde(zeilen: list[str], strasse: set[str]) -> list[str]:
     return list(funde.values())
 
 
+def wandsteher(gesetzt: list[dict], moebel: dict, stapel: list[Stapel]) -> list[str]:
+    """Pflanzen und Steine, deren Fuß mitten auf der Felswand steht (Art „wandstand“).
+
+    Eingaben: gesetzte Möbel (``kartenbau.platziere``), Katalog, sichtbare Stapel der Szene.
+    Beispiel: Kaktus auf Feld (82, 9) im Felsbogen, Wand in den Reihen 8 bis 14 → ein Befund.
+    Sonderfall: Ein Stein, der höchstens ``WANDSPIEL`` Pixel über die Kante ragt, steht noch oben.
+    """
+    felder = {(s.x, y): s for s in stapel for y in range(s.oben, s.unten + 1)}
+    rahmen, funde = deckrahmen.lade(), []
+    for o in gesetzt:
+        if moebel[o["name"]].get("art") not in BODENARTEN:
+            continue
+        fuss = o["y"] + min(deckrahmen.rahmen_von(o["name"], moebel[o["name"]], rahmen)[3], o["hoehe"])
+        s = felder.get(((o["x"] + o["breite"] // 2) // KACHEL, (fuss - 1) // KACHEL))
+        if s and fuss - s.oben * KACHEL > WANDSPIEL and (s.unten + 1) * KACHEL - fuss > WANDSPIEL:
+            funde.append(f"{o['name']} auf Feld ({o['x'] // KACHEL}, {o['y'] // KACHEL}) steht auf der Wand")
+    return funde
+
+
 def pruefe_szene(name: str, szene: dict, moebel: dict) -> list[Befund]:
     """Alle Befunde einer Szene.
 
@@ -137,6 +165,8 @@ def pruefe_szene(name: str, szene: dict, moebel: dict) -> list[Befund]:
             stelle = f"Gras und Erde wechseln im Band ab Spalte {band[0].x}"
             befunde.append(Befund(name, "deckstreifen", stelle))
     gesetzt, _ = platziere(szene, moebel)
+    sicht = [s for b in baender(tuple(zeilen), hoehe) for s in sichtbar(szene, zeilen, b)]
+    befunde += [Befund(name, "wandstand", w) for w in wandsteher(gesetzt, moebel, sicht)]
     befunde += [Befund(name, "ende", h) for h in hoehenhinweise(szene, zeilen, schleusenfelder(gesetzt))]
     befunde += [Befund(name, "treppe", t) for t in _treppenbefunde(zeilen, strassenzeichen(szene))]
     return befunde

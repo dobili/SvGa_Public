@@ -68,7 +68,8 @@
       "sc8Hof": { "aus": "22:15", "an": "06:10" },
       "pw21BlockhuetteRot": { "aus": "22:25", "an": "06:35" },
       "pw7Campbude": { "aus": "22:40", "an": "06:00" },
-      "ld14BlockhuetteGruen@72,26": { "aus": "22:50", "an": "06:25" }
+      "ld14BlockhuetteGruen@72,26": { "aus": "22:50", "an": "06:25" },
+      "sc7Ferienhuette": { "aus": "22:20", "an": "06:30" }
     },
     "crossroads": {
       "cc4Wohnhaus": { "aus": "21:45", "an": "06:00" },
@@ -127,6 +128,9 @@
       "pd01KreolhausGruen": "Flutschaden: Plane auf dem Dach, niemand wohnt darin",
       "pd26HausGruenFlut": "Flutschaden: Schlammrand an der Wand, niemand wohnt darin",
       "pd6Werkstatt": "Flutschaden: Plane auf dem Dach, niemand wohnt darin"
+    },
+    "summitCity": {
+      "sc7FerienhuetteB": "Ferienhütte ohne Gäste: Nur die Nachbarhütte ist vermietet"
     }
   },
   "bewohnt": {
@@ -207,9 +211,6 @@
         "raum": "wegDesertSummit.hinterzimmer",
         "personen": ["mags", "ruthKeene"]
       }
-    },
-    "wegIronwoodSilicon": {
-      "ws5Rasthaus": { "raum": "wegIronwoodSilicon.rasthaus", "personen": [] }
     }
   },
   "offen": {
@@ -221,6 +222,9 @@
     "wegSiliconDelacroix": {
       "fzDeckhausGemini": "Fähre unterwegs, die Besatzung wacht",
       "sd12Kajuete": "Brücke der Fähre, die Besatzung wacht"
+    },
+    "wegIronwoodSilicon": {
+      "ws5Rasthaus": "Raststätte am Highway: Lastwagen halten auch nachts"
     }
   }
 }

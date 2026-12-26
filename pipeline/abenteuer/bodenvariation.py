@@ -226,10 +226,17 @@ def _nahtlos(teil: Image.Image, art: dict, name: str, ziele: dict, kachel_aus, r
     return gedreht(teil, r.randrange(8)) if v.get("drehen") else teil
 
 
-def _flaechig(bild: Image.Image, karte: str, name: str, art: dict, orte: dict, kachel_aus) -> Image.Image:
+def tonname(szene: dict, name: str) -> str:
+    """Boden, dessen Tonflecken ``name`` mitbenutzt: Böden in ``rand_ton`` (randton.py) teilen sich ein
+    Muster, damit an ihrem Wechsel keine gerade Tonkante steht (Canyonrand, Erde und rote Erde)."""
+    gemeinsam = szene.get("rand_ton", [])
+    return gemeinsam[0] if name in gemeinsam else name
+
+
+def _flaechig(bild: Image.Image, szene: dict, name: str, art: dict, orte: dict, kachel_aus) -> Image.Image:
     """Variation über die ganze Fläche eines Bodens: Bretterverband, Einebnen, Tonflecken, Körnung,
     Streuteile (bretterverband.py, bodenstreuung.py). ``orte`` ist Feld → Kachel dieses Bodens."""
-    v = art["variation"]
+    v, karte = art["variation"], szene["karte"]
     if v.get("verband"):
         bild = verlege(bild, set(orte), v["verband"], karte, name)
     if not any(v.get(schluessel) for schluessel in FLAECHIG):
@@ -246,7 +253,7 @@ def _flaechig(bild: Image.Image, karte: str, name: str, art: dict, orte: dict, k
     maske = bodenmaske(bild, innen, set(orte) - innen, farben)
     felder = sorted(orte)
     if v.get("wolken"):
-        wolken(bild, maske, v["wolken"], streuzufall(karte, name, "wolken"))
+        wolken(bild, maske, v["wolken"], streuzufall(karte, tonname(szene, name), "wolken"))
     koernung(bild, maske, felder, v.get("koernung", 0), (karte, name))
     streue(bild, maske, felder, teile, v.get("streu", 0) + v.get("kiesel", 0), (karte, name))
     return bild
@@ -278,7 +285,7 @@ def variiere(szene: dict, grund: Image.Image, gezeichnet: dict, materialien: dic
         if ort not in gullys and ort not in glatt and boeden.get(name, {}).get("variation"):
             je_boden.setdefault(name, {})[ort] = list(feld)
     for name in sorted(je_boden):
-        bild = _flaechig(bild, szene["karte"], name, boeden[name], je_boden[name], kachel_aus)
+        bild = _flaechig(bild, szene, name, boeden[name], je_boden[name], kachel_aus)
     return bild
 
 

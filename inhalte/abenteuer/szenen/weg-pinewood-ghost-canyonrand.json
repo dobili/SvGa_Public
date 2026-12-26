@@ -6,6 +6,7 @@
   "wand": "felsRot",
   "boden": "gras",
   "boden_glatt": [[5, 14, 5, 1], [90, 13, 2, 2], [137, 14, 5, 1]],
+  "rand_ton": ["erde", "erdeRot"],
   "boeden": {
     "e": "erde",
     "E": "erdeRot",

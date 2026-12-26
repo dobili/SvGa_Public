@@ -10521,3 +10521,7 @@ Alle Außenkarten um 19 und 22 Uhr im Spiel angesehen, dazu die Winterfassungen.
   Leuchtturm.
 - **Nebel ist Wetter:** Steinbruch und Bayou waren um 22 Uhr taghell. Nebel weicht jetzt wie der Dunst abends und nachts
   der Uhr. Sepia (Staubstraße) und der Abend auf dem Jahrmarkt sind Erzählung und bleiben.
+- **Nachtrag (26.12.2026, spät):** Die Raststätte zwischen Ironwood und Silicon Bay brennt die ganze Nacht wie die
+  Tankstelle. In Summit City ist eine der beiden Ferienhütten vermietet und abends hell, die andere bleibt dunkel; das
+  gilt das ganze Jahr, weil im Sommer Wanderer dort wohnen. Am Canyonrand reichen die Tonflecken des Wegs jetzt bis an
+  den Rand (Szenenfeld `rand_ton`, randton.py) statt als flache Bänder nur in der Mitte zu stehen.

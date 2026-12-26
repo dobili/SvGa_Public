@@ -24,6 +24,8 @@ EXTERNAL oeffneLaden(kennung)
 
 // Ortstreue (28.11.2026): Tageszeit beim Ansprechen (regeln/ortstreue.ts); Ezras Marshmallows
 // „für heute Abend“ nicht mitten in der Nacht (uhrstellen_mehr.py, zufall, 7.12.2026).
+// Art des Endes (regeln/dialogvariablen.ts), hier nur gelesen.
+VAR endePinewoodCampTandem = ""
 VAR tageszeit = "tag"
 // Von der App gesetzt; die Morgenblöcke der Tagesabläufe beginnen um 5, „tageszeit“ heißt bis 6 noch „nacht“.
 VAR stunde = 12
@@ -339,7 +341,7 @@ Noch eine Runde Tandem? Ich nehm das Brett neben dir. #sprecher:sam #stimmung:fr
     Sam springt auf und reißt die Arme hoch. Dex wird gekitzelt, weil er zu laut stöhnt. #sprecher:erzaehler
     -> tandemliste
 - "remis":
-    Patt auf einem Brett, Gelächter auf beiden. #sprecher:erzaehler
+    {endePinewoodCampTandem == "patt":Patt auf einem Brett, Gelächter auf beiden.|Remis. Keiner gibt nach, und auf beiden Brettern wird gelacht.} #sprecher:erzaehler
     -> tandemliste
 - else:
     Dex und Mae klatschen sich ab. Sam zuckt die Schultern. #sprecher:erzaehler

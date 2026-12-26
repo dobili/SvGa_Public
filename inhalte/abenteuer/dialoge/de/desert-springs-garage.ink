@@ -24,6 +24,8 @@ EXTERNAL gibKarte(kennung)
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 // Partie gegen Tomás nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Dot nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
+// Art des Endes (regeln/dialogvariablen.ts), hier nur gelesen.
+VAR endeDesertSpringsDotFernpartie = ""
 VAR serieDesertSpringsClubkampf = 0
 VAR zuegeDesertSpringsClubkampf = 0
 VAR ausgangDesertSpringsDotPartie = ""
@@ -548,7 +550,7 @@ Spielst du für sie weiter, Liebes? #sprecher:dot #stimmung:nachdenklich
     Remis. Das ist gerecht. #sprecher:dot #stimmung:laechelt
     Wir hätten uns nie geeinigt, wer besser war. #sprecher:dot #stimmung:laechelt
 - else:
-    Ich hab gewonnen, und ich sag das nicht gern. Sie hätte bis zum Schluss gekämpft, so wie du. #sprecher:dot #stimmung:nachdenklich
+    Ich hab gewonnen, und ich sag das nicht gern. {endeDesertSpringsDotFernpartie == "aufgabe":Sie hat ihren König auch immer selbst hingelegt, mit einem Gruß auf der Karte.|Sie hätte bis zum Schluss gekämpft, so wie du.} #sprecher:dot #stimmung:nachdenklich
 }
 Sie zieht einen Faden von der Nadel im Nordosten zu einer leeren Postkarte und knotet ihn fest. #sprecher:erzaehler
 Jetzt ist die Partie fertig. #sprecher:dot #stimmung:nachdenklich

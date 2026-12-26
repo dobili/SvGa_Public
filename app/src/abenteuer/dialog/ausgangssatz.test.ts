@@ -152,6 +152,27 @@ const FAELLE: readonly Fall[] = [
     /Zeit ist um/,
     /Time's up/,
   ],
+  // Nebenquests nach Niederlage und Remis (26.12.2026).
+  [
+    "desert-springs-garage",
+    "dot_nach_fernpartie",
+    "DesertSpringsDotFernpartie",
+    "niederlage",
+    "matt",
+    "aufgabe",
+    /bis zum Schluss/,
+    /to the end/,
+  ],
+  [
+    "pinewood-camp-aussen",
+    "tandem_danach",
+    "PinewoodCampTandem",
+    "remis",
+    "patt",
+    "remisangebot",
+    /Patt/,
+    /Stalemate/,
+  ],
   // Pflichtpartien (26.12.2026): Matt ist kein Remisangebot, Aufgeben kein „zu Ende gespielt“.
   [
     "ghost-town-saloon",

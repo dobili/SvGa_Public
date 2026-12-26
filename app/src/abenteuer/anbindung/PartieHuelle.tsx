@@ -53,6 +53,7 @@ import { useStaerkewechsel } from "./useStaerkewechsel";
 import { useHintergrundauswertung } from "./useHintergrundauswertung";
 import { useKurzform } from "./useKurzform";
 import { useZugerraten } from "./useZugerraten";
+import { Standzeile } from "./Standzeile";
 import { Taschenzeile } from "./Taschenzeile";
 import {
   freierLetzterZug,
@@ -282,12 +283,6 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
       {raten.zeile && (
         <BrettfreieZeile testid="abenteuer-zugerraten">{raten.zeile}</BrettfreieZeile>
       )}
-      {tasche && <Taschenzeile tasche={tasche} eigene={eigene} gegner={gegner} />}
-      {zaehler && (
-        <BrettfreieZeile testid="abenteuer-variantenzaehler">
-          {tSpiel(zaehler.text, zaehler.werte)}
-        </BrettfreieZeile>
-      )}
       {/* Brett mit der Uhr des Gegners darüber, feste Lage (huellenlage.css): hoch oben, quer links,
           so schiebt nichts, was unten erscheint, das Brett (Befund des Autors, 25.11.2026). */}
       <div className="abenteuer-partie-brett abenteuer-partie-brett-uhr">
@@ -324,6 +319,13 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
       </div>
       {/* Rechte Spalte im Querformat, im Hochformat unter dem Brett (huellenlage.css). */}
       <div className="abenteuer-partie-seite">
+        {/* Bleiben die ganze Partie stehen, deshalb hier und nicht über dem Kopf (Standzeile.tsx). */}
+        {tasche && <Taschenzeile tasche={tasche} eigene={eigene} gegner={gegner} />}
+        {zaehler && (
+          <Standzeile testid="abenteuer-variantenzaehler">
+            {tSpiel(zaehler.text, zaehler.werte)}
+          </Standzeile>
+        )}
         {/* Erzählter Einstieg der kurzen Partieformen; blockiert nichts, verschwindet beim ersten Zug. */}
         <Erzaehlvorhang begegnung={begegnung} partie={partie} />
         {partie.uhr && (

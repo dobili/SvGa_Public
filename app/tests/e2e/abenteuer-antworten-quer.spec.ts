@@ -21,6 +21,7 @@ const TIPPHOEHE = 44;
 
 for (const [breite, hoehe] of [
   [844, 390],
+  [734, 343],
   [667, 375],
 ] as const)
   test(`Fünf Antworten quer bei ${breite} × ${hoehe}: Frage und alle Antworten im Bild`, async ({

@@ -121,13 +121,52 @@
     line-height: 1.2;
   }
 
-  /* Auf niedrigen Bildschirmen (iPhone SE quer) dazu breiter, dann bleiben die meisten Antworten
-     einzeilig. Über das Maß der Spalte, damit Brettbeispiel und Kamera mitgehen. */
+  /* Rollt es trotzdem (sehr kleine Handys), bleibt die Frage klar lesbar: ohne Verlauf ins Dunkle, der
+     Pfeil steht rechts neben ihr. Dass es weitergeht, zeigt auch die angeschnittene Antwort. */
+  .abenteuer-dialog:not(.abenteuer-sprechblase, [data-fest="ja"]):has(
+      > .abenteuer-dialog-wahlen > button:nth-child(4)
+    )
+    > .abenteuer-dialog-mehr {
+    text-align: right;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  /* Auf niedrigen Bildschirmen (iPhone 15 und SE quer) dazu kleinere Schrift und schmalere Ränder. Die
+     Spalte bleibt so breit wie im übrigen Gespräch, sonst müsste die Kamera bei jeder Frage rücken
+     (Fund N103, 26.12.2026). */
   @media (max-height: 380px) {
-    :is(.bildschirm-abenteuer, .abenteuer-momentdialog):has(
-      .abenteuer-dialog:not(.abenteuer-sprechblase) > .abenteuer-dialog-wahlen > button:nth-child(4)
-    ) {
-      --textspalte: 58vw;
+    .abenteuer-dialog:not(.abenteuer-sprechblase):has(
+        > .abenteuer-dialog-wahlen > button:nth-child(4)
+      ) {
+      padding: 0 var(--raster);
+    }
+
+    .abenteuer-dialog:not(.abenteuer-sprechblase):has(
+        > .abenteuer-dialog-wahlen > button:nth-child(4)
+      )
+      > .abenteuer-dialog-text {
+      font-size: var(--groesse);
+      line-height: 1.25;
+    }
+
+    .abenteuer-dialog:not(.abenteuer-sprechblase)
+      > .abenteuer-dialog-wahlen:has(> button:nth-child(4))
+      > button {
+      padding-inline: var(--raster);
+      font-size: var(--groesse-klein);
+      line-height: 1.15;
+    }
+
+    /* Fünf Antworten (Regelmenü): noch enger, die Knöpfe bleiben 44 Pixel hoch. */
+    .abenteuer-dialog:not(.abenteuer-sprechblase):has(
+        > .abenteuer-dialog-wahlen > button:nth-child(5)
+      ),
+    .abenteuer-dialog:not(.abenteuer-sprechblase)
+      > .abenteuer-dialog-wahlen:has(> button:nth-child(5)) {
+      gap: 1px;
     }
   }
 

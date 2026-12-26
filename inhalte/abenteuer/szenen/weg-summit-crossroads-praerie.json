@@ -4,6 +4,7 @@
   "beschreibung": "Weizenfelder auf Ackerboden auf beiden Seiten bis an die Ränder, ihre Innenkante folgt dem Weg, der Erdweg schwingt in vier weiten Bögen hindurch. Am Hof ein sandiger Hofplatz mit dem Traktor von vorn zwischen dem roten Farmhaus und dem Windrad, darunter die rote Scheune mit weißem Fachwerk; vor dem Scheunentor die zweiflügelige Holzklappe des Sturmkellers im Gras mit Ray Castillo. Südlich das Silo mit Anbau, Heuhaufen, Leiterwagen und Vogelscheuche. Dichter goldener Weizen ohne Lücken. Unten die Schotterstraße mit Strommasten und einem Schild nach Crossroads.",
   "boden": "gras",
   "wandart": "gras",
+  "boden_glatt": [[15, 77, 1, 1]],
   "boeden": {
     "e": "erde",
     "s": "schotter",

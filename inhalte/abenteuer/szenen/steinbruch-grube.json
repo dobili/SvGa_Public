@@ -8,6 +8,7 @@
   "kante": "klippe",
   "fels": "granit",
   "boden": "gras",
+  "boden_glatt": [[20, 8, 5, 1]],
   "boeden": {
     "r": "gras",
     "f": "felsboden",

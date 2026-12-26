@@ -47,6 +47,15 @@ def test_kleine_flaeche_und_getrennte_flaechen_sind_keine_befunde():
     assert B.gleiche_flaechen(bild, gezeichnet, mehr_als=5 * HOCH) == []
 
 
+def test_einzelfleck_auf_dem_erdweg_ist_befund_boden_glatt_behebt_ihn():
+    weg = {(x, y): ("erde", [0, 0] if y == 1 and x in (3, 4) else [5, 5]) for x in range(8) for y in range(3)}
+    boeden = MATERIALIEN["boeden"]
+    assert B.einzelflecken({"karte": "a.b"}, weg, boeden) == [("erde", 2, (3, 1))]
+    assert B.einzelflecken({"karte": "a.b", "boden_glatt": [[3, 1, 2, 1]]}, weg, boeden) == []
+    platz = {(x, y): ("erde", [0, 0]) for x in range(BREIT) for y in range(HOCH)}
+    assert B.einzelflecken({"karte": "a.b"}, platz, boeden) == []
+
+
 def test_variation_behebt_die_glatte_flaeche():
     bild, gezeichnet = _platz()
     neu = variiere(

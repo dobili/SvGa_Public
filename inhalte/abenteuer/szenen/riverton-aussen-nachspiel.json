@@ -5,6 +5,7 @@
   "boden": "gras",
   "wandart": "hecke",
   "bruecken": ["h"],
+  "boden_glatt": [[18, 8, 1, 1]],
   "boeden": {
     "p": "pflaster",
     "s": "asphalt",

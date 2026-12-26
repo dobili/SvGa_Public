@@ -229,6 +229,17 @@ export async function gibAuf(lauf: Lauf): Promise<void> {
 }
 
 /**
+ * Ambrose bietet in der ersten Partie an aufzugeben (Aufgabeangebot.tsx): Der eilige Spieler nimmt an,
+ * der gewöhnliche spielt zu Ende. Der Fuß ersetzt solange die Zeile „Du bist am Zug“.
+ */
+export async function beantworteAufgabeangebot(lauf: Lauf): Promise<void> {
+  const wahl = lauf.eilig.an ? "Ja, das reicht" : "Nein, zu Ende spielen";
+  lauf.messung.log(`  Angebot aufzugeben: „${wahl}“`);
+  await tippe(lauf, lauf.seite.getByRole("button", { name: wahl }), wahl);
+  await lauf.seite.waitForTimeout(200);
+}
+
+/**
  * Bricht die Partie ab, wenn der schwache Spieler das vorhat: aufgeben oder die Seite neu laden.
  * Ausgabe: true, wenn etwas geschah (der Aufrufer liest die Lage neu). Sonderfall: Zeigt die App
  * nach dem Neuladen gleich wieder die Partie statt der Fortsetzungskarte, gibt er in der Partie

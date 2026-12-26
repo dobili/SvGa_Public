@@ -43,7 +43,8 @@
     {
       "moebel": "sb12Klimageraet",
       "feld": [11, 1],
-      "versatz": [0, 5]
+      "versatz": [-6, 5],
+      "maske": ["..", ".#", ".#"]
     },
     {
       "moebel": "sb12Schubladenschrank",
@@ -75,13 +76,13 @@
       "moebel": "sb12TuerKartenleser",
       "feld": [13, 1],
       "an_wand": true,
-      "versatz": [-3, 0]
+      "versatz": [-8, 0]
     },
     {
       "moebel": "rq12Hinweisschild",
-      "feld": [14, 1],
+      "feld": [12, 1],
       "an_wand": true,
-      "versatz": [2, 12]
+      "versatz": [11, 15]
     },
     {
       "moebel": "sb12ServerschrankGruen",

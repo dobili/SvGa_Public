@@ -9,6 +9,7 @@
   "fels": "stuetzmauer",
   "ufer": "stein",
   "boeden": {
+    "t": "platten",
     "p": "pflaster",
     "h": "stein",
     "b": "holzDunkel"
@@ -16,8 +17,8 @@
   "bruecken": ["b"],
   "zustand": ["neu", "gebraucht", "alt"],
   "raster": [
-    "################################pppp############################",
-    "################################pppp############################",
+    "ttttttttttttttttttttttttttttttttpppptttttttttttttttttttttttttttt",
+    "ttttttttttttttttttttttttttttttttpppptttttttttttttttttttttttttttt",
     "################################pppp############################",
     "################################pppp############################",
     "################################pppp############################",
@@ -1214,5 +1215,11 @@
   ],
   "wasserton": "meer",
   "jahreszeit": "winter_mild",
-  "sperren": [[26, 15]]
+  "sperren": [
+    [26, 15],
+    [31, 0],
+    [31, 1],
+    [36, 0],
+    [36, 1]
+  ]
 }

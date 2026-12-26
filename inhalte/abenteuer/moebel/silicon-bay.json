@@ -1324,6 +1324,21 @@
       "begehbar": true,
       "begehbar_grund": "hängt an der Wand"
     },
+    "sb5SchildPerfectMoveBreit": {
+      "quelle": "spiel/eigene/n1412/sb5SchildPerfectMove/schild_perfect_move_breit.png",
+      "quelle_fein": "spiel/eigene/f2/n1412/sb5SchildPerfectMove/schild_perfect_move_breit.png",
+      "fein": 2,
+      "breite": 88,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "neu",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand",
+      "hinweis": "volle Bildbreite: deckt die im Konzernturm gemalte Tafel ganz ab (werkzeuge/kartenblick_2612.py, 26.12.2026)"
+    },
     "sb5SchildAcademy": {
       "quelle": "spiel/eigene/schild_academy.png",
       "breite": 104,

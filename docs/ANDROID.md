@@ -6,19 +6,18 @@ Stand 3.12.2026. Aus der einen Web-App entstehen **zwei Android-Apps** im Play S
 | App                        | Paketname                         | Startadresse                                 | Inhalt                                                             |
 | -------------------------- | --------------------------------- | -------------------------------------------- | ------------------------------------------------------------------ |
 | „Schach von Grund auf“     | `com.schachvongrundauf.app`       | `schach-von-grund-auf.com/app/?fassung=buch` | die Buch-App; das Spiel ist nirgends zu sehen und nicht erreichbar |
-| „Chessfare“ (Spiel allein) | `com.schachvongrundauf.chessfare` | `chessfare.schach-von-grund-auf.com/app/`    | startet gleich im Schach-Abenteuer, ohne Leiste der Buch-App       |
+| „Chessfare“ (Spiel allein) | `com.schachvongrundauf.chessfare` | `app.chessfare.com/app/`                     | startet gleich im Schach-Abenteuer, ohne Leiste der Buch-App       |
 
 Jede Android-App ist eine schmale Hülle: Sie öffnet ihre Startadresse in Chrome im Vollbild, ohne
 Adressleiste. Alles Übrige (Offline-Betrieb über den Service Worker, Speicher, Engine, Abenteuer)
 ist die Web-App selbst. Im Browser und in der installierten PWA gilt auf schach-von-grund-auf.com
 ohne Parameter die Fassung `voll` wie bisher.
 
-Seit 3.12.2026 abends zeigt Chessfare auf die **eigene Spielseite**
-(`chessfare.schach-von-grund-auf.com`, bis der Autor eine Adresse wählt; einzige Stelle im Code:
-`SPIELDOMAIN` in `app/src/android/twabeschreibung.ts`). Sie ist ein zweiter Worker aus derselben
-Codebasis, gebaut mit `npm run build:chessfare` (`APP_FASSUNG=spiel`: dort ist `spiel` die
-Fassung ohne Parameter, Manifest und Symbole von Chessfare). So hängt die Spiel-App nicht davon
-ab, dass das Spiel auf `main` liegt. Einrichtung: `docs/spiel/CHESSFARE_WEB.md`.
+Chessfare zeigt auf eine **eigene Auslieferung ohne Webseite** (seit 26.12.2026
+`app.chessfare.com`; einzige Stelle im Code: `SPIELAPPDOMAIN` in `app/src/android/twabeschreibung.ts`).
+Sie ist ein eigener Worker aus derselben Codebasis, gebaut mit `npm run build:chessfare-app` (dort ist
+`spiel` die Fassung ohne Parameter, Manifest und Symbole von Chessfare, `/` führt gleich ins Spiel). So hängt die Spiel-App nicht davon
+ab, dass das Spiel auf `main` liegt. Einrichtung: `docs/spiel/CHESSFARE_WEB.md`, Abschnitt „Nur die App“.
 
 ### Die Fassung
 
@@ -48,7 +47,7 @@ bei zwei installierten Apps zweimal auf dem Gerät. Übertrag nur über eine Sic
 trotzdem richtig, sie schadet auf getrennten Herkünften nicht.
 
 **Links:** Jede App meldet sich für alle Adressen ihrer Domain an. Links zu
-`schach-von-grund-auf.com` öffnet die Buch-App, Links zu `chessfare.schach-von-grund-auf.com` die
+`schach-von-grund-auf.com` öffnet die Buch-App, Links zu `app.chessfare.com` die
 Spiel-App; Android fragt nicht mehr, womit er öffnen soll.
 
 ## 1. Die Wahl: Bubblewrap statt Capacitor
@@ -88,9 +87,9 @@ Festgelegt:
 - Paketnamen `com.schachvongrundauf.app` (Buch-App, der bisherige Name) und
   `com.schachvongrundauf.chessfare` (Spiel); nach der ersten Veröffentlichung nicht mehr änderbar.
 - Startadressen `https://schach-von-grund-auf.com/app/?fassung=buch` und
-  `https://chessfare.schach-von-grund-auf.com/app/`, Gültigkeitsbereich jeweils die ganze Domain
+  `https://app.chessfare.com/app/`, Gültigkeitsbereich jeweils die ganze Domain
   (Startseite, Impressum, Datenschutz bleiben in der Hülle). Die Buch-App zeigt, was auf `main`
-  ausgeliefert ist; die Spiel-App, was der Worker „chessfare“ ausliefert (vorerst der Zweig `beta`).
+  ausgeliefert ist; die Spiel-App, was der Worker „chessfare-app“ ausliefert (Zweig `chessfare-app`).
 - Name der Spiel-App „Chessfare“, Symbole aus dem Manifest der Spielseite (Monogramm „C“, Fassung
   „holz weich“, Wahl des Autors 28.11.2026); die Buch-App behält den Springer. Farben gleich.
 - Versionscode aus der App-Version: Haupt·1000000 + Neben·1000 + Fehler, also 0.3.84 → 3084,
@@ -102,7 +101,7 @@ Festgelegt:
 
 Android prüft `https://<Domain>/.well-known/assetlinks.json`, an der **Wurzel der Domain**, nicht
 unter `/app/`: für die Buch-App auf `schach-von-grund-auf.com`, für Chessfare auf
-`chessfare.schach-von-grund-auf.com`. Beide Worker liefern dasselbe `dist/` aus, also dieselbe
+`app.chessfare.com`. Beide Worker liefern dasselbe `dist/` aus, also dieselbe
 Datei mit beiden Apps; ein Eintrag für die jeweils andere App schadet nicht. Das passt: Cloudflare liefert `app/dist/` an der Wurzel aus
 (`app/wrangler.jsonc`, `assets.directory`), Vite kopiert `app/public/` samt `.well-known/` dorthin,
 und Wrangler lädt versteckte Ordner mit hoch (es lässt nur `.assetsignore`, `_headers` und
@@ -115,7 +114,7 @@ nur mit einem Fingerabdruck (`node skripte/android.mjs fingerabdruck …`). Ohne
 liefert Cloudflare unter der Adresse die Startseite aus (`not_found_handling`); Android erkennt das
 als fehlende Verknüpfung und zeigt die Adressleiste. Nach dem Eintragen prüfen:
 `https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://schach-von-grund-auf.com&relation=delegate_permission/common.handle_all_urls`
-und dasselbe mit `source.web.site=https://chessfare.schach-von-grund-auf.com`.
+und dasselbe mit `source.web.site=https://app.chessfare.com`.
 
 Fingerabdrücke von Zertifikaten sind öffentlich (jede installierte App zeigt sie) und dürfen ins
 Repository. Schlüssel, Keystores und Passwörter nie (`android/.gitignore` sperrt `*.keystore`,
@@ -205,4 +204,4 @@ Upload-Schlüssel). Installation: Zip aus Actions laden, die APK aufs Handy, öf
 Quelle zulassen“. Ein neuer Testbau ersetzt den alten erst nach dem Deinstallieren (anderer
 Schlüssel). Ohne passenden Fingerabdruck in assetlinks.json zeigt die App oben eine schmale
 Adresszeile; sonst verhält sie sich wie die spätere Store-App. Die Spiel-App braucht die Spielseite
-(chessfare.schach-von-grund-auf.com) erst eingerichtet.
+(app.chessfare.com) erst eingerichtet.

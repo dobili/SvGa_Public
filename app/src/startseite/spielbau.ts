@@ -8,6 +8,8 @@
  * „Chessfare“ und trägt dessen Symbol (Titel im Tab, Name und Symbol auf dem iPhone-Home-Bildschirm,
  * die nicht aus dem Manifest kommen). vite.config.ts wendet das als Plugin „spielseiten“ an,
  * bevor die Texte aus de.json eingesetzt werden.
+ * Der Bau nur mit der App (OHNE_WEBSEITE=1, npm run build:chessfare-app, 26.12.2026) hat gar keine
+ * Spielseite: / und /en/ führen gleich ins Spiel. Die Android-Hülle zeigt auf diese Auslieferung.
  * Abhängigkeiten: pwa/fassung.ts (Typ), pwa/manifest.ts (Name des Spiels).
  */
 import type { Fassung } from "../pwa/fassung";
@@ -72,11 +74,29 @@ export function alsSpielAppseite(html: string): string {
 }
 
 /**
+ * Die Startseite im Bau nur mit der App: leitet ohne Umweg ins Spiel. Warum als Seite und nicht im
+ * Worker: Offline beantwortet der Service Worker / selbst, der Worker sähe die Anfrage nicht.
+ */
+export const WEITER_INS_SPIEL = `<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=/app/" />
+    <title>${SPIELNAME}</title>
+  </head>
+  <body>
+    <a href="/app/">${SPIELNAME}</a>
+  </body>
+</html>
+`;
+
+/**
  * Das HTML einer Seite im Bau einer Fassung.
  *
  * Zweck: eine Stelle, die entscheidet, welche Seite im Spielbau anders aussieht.
  * Eingaben: Standardfassung des Baus, Pfad der Seite (wie Vite ihn nennt), ihr HTML und eine
- * Funktion, die die Vorlage der Spielseite liest (nur bei Bedarf).
+ * Funktion, die die Vorlage der Spielseite liest (nur bei Bedarf); `ohneWebseite`: nur die App.
  * Ausgabe: das HTML, das Vite weiterverarbeitet.
  * Beispiel: („spiel“, „/index.html“, Startseite des Buches) → Inhalt von chessfare.html; ebenso
  * „/en/index.html“, dort mit den englischen Texten (texteInHtml nimmt für /en/ en.json).
@@ -88,9 +108,11 @@ export function seiteImBau(
   pfad: string,
   html: string,
   liesSpielstartseite: () => string,
+  ohneWebseite = false,
 ): string {
   if (fassung !== "spiel") return html;
-  if (pfad === STARTSEITE_PFAD || pfad === ENGLISCHE_STARTSEITE_PFAD) return liesSpielstartseite();
+  if (pfad === STARTSEITE_PFAD || pfad === ENGLISCHE_STARTSEITE_PFAD)
+    return ohneWebseite ? WEITER_INS_SPIEL : liesSpielstartseite();
   if (pfad === APPSEITE_PFAD) return alsSpielAppseite(html);
   return alsSpielrechtsseite(pfad, html) ?? html;
 }

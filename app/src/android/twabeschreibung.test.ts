@@ -14,7 +14,7 @@ import {
   DOMAIN,
   normiereFingerabdruck,
   PAKETNAMEN,
-  SPIELDOMAIN,
+  SPIELAPPDOMAIN,
   twaBeschreibung,
   versionscode,
   type TwaBeschreibung,
@@ -111,16 +111,16 @@ describe("twaBeschreibung", () => {
     expect(beschreibung.appVersion).toBe("0.3.84");
   });
 
-  it("Spiel-App: eigenes Paket, Name des Spiels, Start auf der eigenen Spielseite", () => {
+  it("Spiel-App: eigenes Paket, Name des Spiels, Start auf der eigenen Adresse der App", () => {
     expect(spiel.packageId).toBe("com.schachvongrundauf.chessfare");
     expect(spiel.name).toBe("Chessfare");
     expect(spiel.launcherName).toBe("Chessfare");
     // Die Spielseite beginnt ohne Parameter im Spiel (Standardfassung ihres Baus).
     expect(spiel.startUrl).toBe("/app/");
-    expect(spiel.host).toBe(SPIELDOMAIN);
+    expect(spiel.host).toBe(SPIELAPPDOMAIN);
     expect(beschreibung.host).toBe(DOMAIN);
-    expect(spiel.fullScopeUrl).toBe(`https://${SPIELDOMAIN}/`);
-    expect(spiel.webManifestUrl).toBe(`https://${SPIELDOMAIN}/manifest.webmanifest`);
+    expect(spiel.fullScopeUrl).toBe(`https://${SPIELAPPDOMAIN}/`);
+    expect(spiel.webManifestUrl).toBe(`https://${SPIELAPPDOMAIN}/manifest.webmanifest`);
     expect(spiel.appVersionCode).toBe(beschreibung.appVersionCode);
   });
 

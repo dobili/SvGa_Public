@@ -130,8 +130,12 @@ describe("Karteneditor im Dashboard", () => {
     expect((await liste("")).length).toBe(2);
   });
 
-  it("beide Worker schicken /admin/* zuerst durch die Zugangsprüfung (sonst wären die Editordaten öffentlich)", () => {
-    for (const datei of ["wrangler.jsonc", "wrangler.chessfare.jsonc"]) {
+  it("alle Worker schicken /admin/* zuerst durch die Zugangsprüfung (sonst wären die Editordaten öffentlich)", () => {
+    for (const datei of [
+      "wrangler.jsonc",
+      "wrangler.chessfare.jsonc",
+      "wrangler.chessfare-app.jsonc",
+    ]) {
       const text = readFileSync(new URL(`../${datei}`, import.meta.url), "utf8");
       const zuerst = /"run_worker_first"\s*:\s*\[([^\]]*)\]/.exec(text)?.[1] ?? "";
       expect(zuerst, datei).toContain('"/admin/*"');

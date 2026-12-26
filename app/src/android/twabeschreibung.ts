@@ -3,15 +3,14 @@
 // Rolle im Gesamtbild: Im Play Store stehen zwei Apps, beide schmale Hüllen um die Web-App
 // (Entscheidungen 3.12.2026, docs/ANDROID.md): die Buch-App „Schach von Grund auf“ ohne das Spiel
 // unter https://schach-von-grund-auf.com/app/?fassung=buch und „Chessfare“, das Schach-Abenteuer
-// allein, unter der eigenen Spielseite https://chessfare.com/app/ (seit 3.12.2026 abends, Domain
-// seit 8.12.2026, docs/spiel/CHESSFARE_WEB.md; dort ist „spiel“ die Standardfassung des Baus,
-// pwa/fassung.ts). So hängt Chessfare nicht davon ab, dass das Spiel auf main liegt.
+// allein, unter https://app.chessfare.com/app/ (seit 26.12.2026, docs/spiel/CHESSFARE_WEB.md; dort
+// ist „spiel“ die Standardfassung des Baus, pwa/fassung.ts). So hängt Chessfare nicht davon ab, dass das Spiel auf main liegt.
 // Bubblewrap baut jede Hülle aus einer Projektbeschreibung, android/twa-manifest-<fassung>.json.
 // Diese Datei rechnet sie aus dem Manifest der App (src/pwa/manifest.ts) und der Version aus
 // package.json, damit Name, Farben, Symbole und Version nie von Hand nachgezogen werden müssen.
 // Dazu kommt die Datei /.well-known/assetlinks.json, mit der die Domain beide Hüllen als ihre
 // eigenen ausweist (Digital Asset Links); ohne sie zeigt Android eine Adressleiste über der App.
-// Beide Seiten liefern dasselbe dist/ aus, also auch dieselbe Datei mit beiden Apps.
+// Alle Seiten liefern diese Datei mit den Einträgen beider Apps aus.
 // Aufruf über skripte/android.mjs; der Test twabeschreibung.test.ts prüft die eingecheckten
 // Beschreibungen.
 
@@ -28,8 +27,18 @@ export const DOMAIN = "schach-von-grund-auf.com";
  */
 export const SPIELDOMAIN = "chessfare.com";
 
+/**
+ * Adresse, auf die die Android-Hülle von Chessfare zeigt (26.12.2026): dieselbe App in eigener
+ * Auslieferung ohne Webseite (Worker „chessfare-app“, wrangler.chessfare-app.jsonc), mit eigenem
+ * Speicher und eigenem Zeitpunkt der Aktualisierung. Weitergegeben wird im Spiel weiter SPIELDOMAIN.
+ */
+export const SPIELAPPDOMAIN = "app.chessfare.com";
+
 /** Domain je App. */
-export const DOMAINS: Readonly<Record<Appfassung, string>> = { buch: DOMAIN, spiel: SPIELDOMAIN };
+export const DOMAINS: Readonly<Record<Appfassung, string>> = {
+  buch: DOMAIN,
+  spiel: SPIELAPPDOMAIN,
+};
 
 /** Paketnamen im Play Store je App (pwa/fassung.ts); nach der ersten Veröffentlichung unveränderlich. */
 export { PAKETNAMEN };
@@ -164,7 +173,7 @@ function manifestDerApp(fassung: Appfassung): PwaManifest {
  * Fingerabdrücke dieser App (bleiben erhalten), auf Wunsch ein anderes Manifest (Tests).
  * Ausgabe: die Beschreibung, bereit für JSON.stringify.
  * Beispiel: („spiel“, „0.3.84“) ergibt Paket „com.schachvongrundauf.chessfare“, Host
- * „chessfare.com“, Name „Chessfare“, Startadresse „/app/“, appVersionCode 3084.
+ * „app.chessfare.com“, Name „Chessfare“, Startadresse „/app/“, appVersionCode 3084.
  * Sonderfälle: Immer das Manifest der Leserfassung, nie das der Beta. Benachrichtigungen bleiben
  * aus, weil die App keine sendet (sonst fragte Android nach einer Berechtigung, die
  * Datensicherheitsangabe im Play Store würde länger). Die Spiel-App trägt die Symbole der

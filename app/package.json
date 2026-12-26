@@ -18,6 +18,7 @@
     "pruefen": "npm run typen && npm run stil && vitest run",
     "build": "node skripte/pruefe-neuigkeiten.mjs && npm run vorbereiten && tsc --noEmit && vite build && node skripte/baue-editor.mjs && node skripte/pruefe-groesse.mjs",
     "build:chessfare": "APP_FASSUNG=spiel npm run build",
+    "build:chessfare-app": "OHNE_WEBSEITE=1 npm run build:chessfare",
     "pruefen:startpfad": "APP_FASSUNG=buch npm run build",
     "build:veroeffentlichung": "VEROEFFENTLICHUNG=1 npm run build && node skripte/pruefe-veroeffentlichung.mjs",
     "vorschau": "vite preview --port 4173 --strictPort",

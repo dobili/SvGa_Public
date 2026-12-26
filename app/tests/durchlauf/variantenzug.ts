@@ -30,6 +30,12 @@ const UCI_VARIANTE: Readonly<Record<string, string>> = {
   tandem: "crazyhouse",
   // Räuberschach (Pinewood Camp, Ezra): Schlagzwang, wer alle Figuren los ist, gewinnt.
   raeuberschach: "antichess",
+  // Eigene Regeln für Schlagen, Ziel oder Schach: Mit den Standardregeln las der Durchlauf falsche
+  // Stellungen und tippte Züge, die es nicht gibt (Partienlauf 26.12.2026).
+  atomschach: "atomic",
+  dreischach: "3check",
+  koenigDerHuegel: "kingofthehill",
+  koenigsrennen: "racingkings",
 };
 
 /** Varianten, in denen weniger eigenes Material besser ist (Räuberschach). */
@@ -152,8 +158,21 @@ function zuegeVon(brett: Brett): string[] {
     .filter((z) => z !== "" && !/^[a-h][1-8][a-h][1-8][rbn]$/.test(z));
 }
 
+/** Je Reihe, die der eigene König vor dem fremden liegt (Königsrennen); klein gegen eine Figur. */
+const JE_REIHE = 0.6;
+
+/** Vorsprung im Königsrennen, sonst 0. Ohne ihn liefen die Könige nie los, die Partie endete nicht. */
+function laufwert(variante: string, fen: string, farbe: string): number {
+  if (variante !== "racingkings") return 0;
+  const reihen = (fen.split(" ")[0] ?? "").split("/");
+  const reihe = (koenig: string) => reihen.findIndex((r) => r.includes(koenig));
+  const vorsprung = reihe("k") - reihe("K"); // Reihe 8 steht vorn in der FEN
+  return JE_REIHE * (farbe === "w" ? vorsprung : -vorsprung);
+}
+
 /** Wert nach dem Zug des Gegners aus Sicht von `farbe`: Matt, Patt, sonst Material (Räuberschach umgekehrt). */
-function blattwert(brett: Brett, farbe: string, umgekehrt: boolean): number {
+function blattwert(brett: Brett, farbe: string, variante: string): number {
+  const umgekehrt = UMGEKEHRT.has(variante);
   const amZug = brett.turn() === (farbe === "w");
   // Siege der Variante (König auf dem Hügel, drittes Schach, Explosion des Königs, Königsrennen)
   // kennt ffish selbst; ohne diese Abfrage galten sie als Remis (Variantenprobe 13.12.2026).
@@ -166,20 +185,20 @@ function blattwert(brett: Brett, farbe: string, umgekehrt: boolean): number {
     if (!brett.isCheck()) return 0;
     return amZug ? -MATT : MATT;
   }
-  const wert = material(brett.fen(), farbe);
+  const wert = material(brett.fen(), farbe) + laufwert(variante, brett.fen(), farbe);
   return umgekehrt ? -wert : wert;
 }
 
 /** Wert des eigenen Zugs: die beste Antwort des Gegners zählt (zwei Halbzüge). */
-function zugwert(brett: Brett, zug: string, farbe: string, umgekehrt: boolean): number {
+function zugwert(brett: Brett, zug: string, farbe: string, variante: string): number {
   brett.push(zug);
   try {
     const antworten = brett.isGameOver() ? [] : zuegeVon(brett);
-    if (antworten.length === 0) return blattwert(brett, farbe, umgekehrt);
+    if (antworten.length === 0) return blattwert(brett, farbe, variante);
     let schlechtester = Number.POSITIVE_INFINITY;
     for (const antwort of antworten) {
       brett.push(antwort);
-      schlechtester = Math.min(schlechtester, blattwert(brett, farbe, umgekehrt));
+      schlechtester = Math.min(schlechtester, blattwert(brett, farbe, variante));
       brett.pop();
     }
     return schlechtester;
@@ -208,9 +227,8 @@ export async function waehleVariantenzug(
       const alle = zuegeVon(brett);
       const kandidaten = alle.filter((z) => !ohne.has(z));
       const liste = kandidaten.length > 0 ? kandidaten : alle;
-      const umgekehrt = UMGEKEHRT.has(variante);
       const werte = liste.map(
-        (z) => zugwert(brett, z, farbe, umgekehrt) + (EINSETZEN.test(z) ? BONUS : 0),
+        (z) => zugwert(brett, z, farbe, variante) + (EINSETZEN.test(z) ? BONUS : 0),
       );
       const bester = Math.max(...werte);
       const gute = liste.filter((_, i) => werte[i] === bester);

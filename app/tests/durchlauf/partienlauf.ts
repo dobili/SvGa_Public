@@ -64,9 +64,14 @@ const TAKT_MS = 150;
 /** So lange darf der Ausgang bis in den Spielstand brauchen (ms). */
 const STAND_MS = 5000;
 
-/** Die Wege einer Partie: Pflichtpartien wirklich gespielt, die übrigen mit den Testknöpfen beendet. */
-export function wegeFuer(p: Partiestart): readonly Partieweg[] {
-  return p.haupt ? ["sieg", "matt", "aufgabe", "remis"] : ["kurzsieg", "kurzniederlage", "remis"];
+/**
+ * Die Wege einer Partie: Pflichtpartien wirklich gespielt, die übrigen mit den Testknöpfen beendet.
+ * `gespielt`: auch die übrigen wie Pflichtpartien.
+ */
+export function wegeFuer(p: Partiestart, gespielt = false): readonly Partieweg[] {
+  return p.haupt || gespielt
+    ? ["sieg", "matt", "aufgabe", "remis"]
+    : ["kurzsieg", "kurzniederlage", "remis"];
 }
 
 const glatt = (text: string) => text.replace(/\s+/g, " ").trim();

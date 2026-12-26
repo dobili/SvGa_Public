@@ -121,11 +121,13 @@
       "feld": [54, 1],
       "versatz": [-1, 0]
     },
+    { "moebel": "ca9BordL1", "feld": [54, 0], "versatz": [-1, 0] },
     {
       "moebel": "ca9BordL13",
       "feld": [25, 1],
       "versatz": [-2, 0]
     },
+    { "moebel": "ca9BordL1", "feld": [25, 0], "versatz": [-2, 0] },
     {
       "moebel": "ca9BordL16",
       "feld": [27, 14],

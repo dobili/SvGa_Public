@@ -4,7 +4,7 @@ Warum: Befund des Autors (12.12.2026, Tankstelle Desert Springs): Der Gehweg spr
 Kachelstufen. Ecken sind rechtwinklig oder echte Kurven.
 """
 
-from pipeline.abenteuer.strassenecke import alle_befunde, treppen
+from pipeline.abenteuer.strassenecke import alle_befunde, bordluecken, treppen
 
 
 def _szene(raster: list[str], rand: str = "p") -> dict:
@@ -27,6 +27,19 @@ def test_rechter_winkel_ist_keine_treppe():
 def test_auf_gras_zeichnet_kartenbild_rund():
     raster = ["sssssrr", "ssssssr", "sssssss", "rrrssss"]
     assert treppen(_szene(raster, "r")) == []
+
+
+def test_bordstein_reicht_bis_an_den_kartenrand():
+    """Crossroads (26.12.2026): Der Bordstein begann erst in der zweiten Spalte."""
+    moebel = {
+        "bordLang": {"quelle": "a.png", "art": "bordstein", "breite": 48, "hoehe": 6},
+        "bordKurz": {"quelle": "b.png", "art": "bordstein", "breite": 16, "hoehe": 6},
+    }
+    szene = _szene(["pppp", "ssss", "ssss"])
+    szene["objekte"] = [{"moebel": "bordLang", "feld": [1, 1]}]
+    assert bordluecken(szene, moebel) == [((0, 1), "links")]
+    szene["objekte"].append({"moebel": "bordKurz", "feld": [0, 1]})
+    assert bordluecken(szene, moebel) == []
 
 
 def test_alle_aussenkarten_ohne_treppe():

@@ -13,6 +13,9 @@ Innenecke (Einmündung); zwei oder mehr Stufen schräg hintereinander sind eine 
 Naturboden (Gras, Sand, Erde …) zählen nicht: Dort zeichnet kartenbild die Fahrbahnkante rund (Kurven
 der Bergstraße Desert–Summit, am Bild geprüft 12.12.2026); hart bleibt sie an Gehweg und Pflaster.
 
+Bordsteinende (26.12.2026, Port Delacroix, Crossroads, Capital Arena, Raststätte): Ein Bordstein, der ein
+Feld vor dem Kartenrand aufhört, lässt am Rand eine Lücke, obwohl Straße und Gehweg weiterlaufen.
+
 Aufruf: ``python -m pipeline.abenteuer.strassenecke [SZENE …]`` (Rückgabe 1 bei Befunden).
 Dauertest: ``pipeline/tests/test_abenteuer_strassenecke.py`` (Obergrenze, die nur sinkt; Ziel 0).
 """
@@ -21,12 +24,15 @@ import json
 import sys
 from pathlib import Path
 
+from pipeline.abenteuer.kartenbau import platziere
+from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.uebergangssicht import NATURBOEDEN
 from pipeline.abenteuer.verkehrsnetz import Feld, fahrbahn
 
 SZENEN = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "szenen"
 # Böden, an denen kartenbild die Fahrbahnkante rund zeichnet (Erde: Bergstraße, am Bild geprüft).
 RUNDE_KANTE = NATURBOEDEN | {"erde"}
+KACHEL = 16
 TREPPE_AB = 2  # Stufen schräg hintereinander, ab denen eine Ecke als Treppe gilt
 # Lage der Fahrbahn zur Stufe: (waagrechter Nachbar, senkrechter Nachbar); die Treppe läuft in
 # Richtung des schrägen Nachbarn weiter.
@@ -80,9 +86,35 @@ def treppen(szene: dict) -> list[tuple[Feld, int]]:
     return sorted(gefunden)
 
 
+def bordluecken(szene: dict, moebel: dict) -> list[tuple[Feld, str]]:
+    """Bordsteine, die genau ein Feld vor dem Kartenrand enden, ohne Anschlussstück im Randfeld.
+
+    Eingaben: Szene, Möbelkatalog. Ausgabe: (freies Randfeld, Rand).
+    Beispiel: Crossroads, Hauptstraße, Bordstein ab Spalte 1 → ``((0, 22), "links")``.
+    """
+    steine = [o for o in platziere(szene, moebel)[0] if moebel[o["name"]].get("art") == "bordstein"]
+    breite, hoehe = len(szene["raster"][0]) * KACHEL, len(szene["raster"]) * KACHEL
+    funde = set()
+    for quer, laenge, linie, mass, ende, raender in (
+        ("breite", "hoehe", "y", "x", breite, ("links", "rechts")),
+        ("hoehe", "breite", "x", "y", hoehe, ("oben", "unten")),
+    ):
+        reihe = [o for o in steine if o[quer] >= o[laenge]]
+        belegt = {(o[linie], o[mass]) for o in reihe} | {(o[linie], o[mass] + o[quer]) for o in reihe}
+        for o in reihe:
+            for rand, luecke, aussen in (
+                (raender[0], o[mass], 0),
+                (raender[1], ende - o[mass] - o[quer], ende),
+            ):
+                if luecke == KACHEL and (o[linie], aussen) not in belegt:
+                    feld = (0 if aussen == 0 else ende // KACHEL - 1, o[linie] // KACHEL)
+                    funde.add((feld if linie == "y" else feld[::-1], rand))
+    return sorted(funde)
+
+
 def alle_befunde(namen: list[str] | None = None) -> list[str]:
-    """Je Treppe eine Zeile „szene: Treppe ab (x, y), N Stufen“ für alle Außenkarten mit Fahrbahn."""
-    befunde = []
+    """Je Treppe eine Zeile „szene: Treppe ab (x, y), N Stufen“ je Außenkarte, dazu Bordsteinlücken."""
+    befunde, moebel = [], lade_moebel()
     for datei in sorted(SZENEN.glob("*.json")):
         if namen and datei.stem not in namen:
             continue
@@ -90,6 +122,10 @@ def alle_befunde(namen: list[str] | None = None) -> list[str]:
         if szene.get("art") != "aussen":
             continue
         befunde += [f"{datei.stem}: Treppe ab {feld}, {n} Stufen" for feld, n in treppen(szene)]
+        befunde += [
+            f"{datei.stem}: Bordstein endet ein Feld vor dem Kartenrand ({rand}), Randfeld {feld}"
+            for feld, rand in bordluecken(szene, moebel)
+        ]
     return befunde
 
 

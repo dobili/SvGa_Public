@@ -337,7 +337,7 @@
     },
     {
       "moebel": "wg4GrasB",
-      "feld": [3, 20]
+      "feld": [3, 28]
     },
     {
       "moebel": "wg4Gras",
@@ -778,6 +778,7 @@
       "feld": [1, 22],
       "bauteil_ok": true
     },
+    { "moebel": "cr9BordQ1", "feld": [0, 22], "bauteil_ok": true },
     {
       "moebel": "cr9BordQ16",
       "feld": [37, 15],
@@ -813,16 +814,19 @@
       "feld": [1, 20],
       "bauteil_ok": true
     },
+    { "moebel": "cr9BordQ1", "feld": [0, 20], "bauteil_ok": true },
     {
       "moebel": "cr9BordQ6",
       "feld": [57, 22],
       "bauteil_ok": true
     },
+    { "moebel": "cr9BordQ1", "feld": [63, 22], "bauteil_ok": true },
     {
       "moebel": "cr9BordQ9",
       "feld": [1, 26],
       "bauteil_ok": true
     },
+    { "moebel": "cr9BordQ1", "feld": [0, 26], "bauteil_ok": true },
     {
       "moebel": "cr9BordQ16",
       "feld": [16, 26],
@@ -843,6 +847,7 @@
       "feld": [53, 26],
       "bauteil_ok": true
     },
+    { "moebel": "cr9BordQ1", "feld": [63, 26], "bauteil_ok": true },
     {
       "moebel": "cr9BordQ8",
       "feld": [2, 27],

@@ -1,5 +1,34 @@
 {
-  "entwurf": null,
+  "entwurf": {
+    "app": {
+      "de": [
+        "Auf schmalen Handys passt die Knopfreihe über dem Brett jetzt ganz ins Bild.",
+        "Am Formular „Fehler melden“ steht ein kurzer Hinweis für Jüngere."
+      ],
+      "en": [
+        "On narrow phones, the row of buttons above the board now fits the screen.",
+        "The “Report a problem” form now has a short note for younger players."
+      ]
+    },
+    "spiel": {
+      "de": [
+        "Nachts leuchten jetzt in allen Orten Fenster und Laternen.",
+        "Ambrose bietet bei seinen Fragen am Anfang auch falsche Antworten an.",
+        "Im Querformat passen Frage und alle Antworten zugleich ins Bild.",
+        "Aufgaben im Abenteuer zeigen auf dem Handy das ganze Brett und beide Hilfen.",
+        "Viele Karten sind sauberer gezeichnet: Wege, Bordsteine, Felsränder und Schnee.",
+        "Etliche Sätze passen jetzt besser zu Ort, Bild und Ausgang der Partie, auch auf Englisch."
+      ],
+      "en": [
+        "At night, windows and street lamps now glow in every town.",
+        "Ambrose's opening questions now offer wrong answers too.",
+        "In landscape, the question and all answers fit the screen together.",
+        "Puzzles in the adventure show the whole board and both hints on a phone.",
+        "Many maps are drawn more cleanly: paths, kerbs, cliff edges and snow.",
+        "Many lines now fit the place, the picture and the result of the game better, in English too."
+      ]
+    }
+  },
   "versionen": [
     {
       "version": "0.4.34",

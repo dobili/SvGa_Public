@@ -61,6 +61,8 @@ const DANACH_MS = 5 * 60_000;
 /** So lange muss die Welt frei sein, bevor das Gespräch als beendet gilt (ms). */
 const FREI_MS = 4000;
 const TAKT_MS = 150;
+/** So lange darf der Ausgang bis in den Spielstand brauchen (ms). */
+const STAND_MS = 5000;
 
 /** Die Wege einer Partie: Pflichtpartien wirklich gespielt, die übrigen mit den Testknöpfen beendet. */
 export function wegeFuer(p: Partiestart): readonly Partieweg[] {
@@ -133,10 +135,17 @@ async function liesDanach(
   return { texte, frei: false };
 }
 
-/** Steht der Ausgang der Partie so im Spielstand, wie die Dialoge ihn lesen? */
-async function ausgangImStand(seite: Page, begegnung: string): Promise<unknown> {
+/**
+ * Steht der Ausgang der Partie so im Spielstand, wie die Dialoge ihn lesen? Gelesen gleich nach der
+ * Partie, vor dem Gespräch: „Noch eine.“ setzt ihn für die nächste Partie zurück (Tom, 26.12.2026).
+ */
+async function ausgangImStand(seite: Page, begegnung: string, soll?: string): Promise<unknown> {
   const name = Object.keys(variablenNachPartie(begegnung, "sieg"))[0] ?? "";
-  return ((await liesStand(seite)).dialogvariablen as Record<string, unknown>)[name];
+  const lies = async () =>
+    ((await liesStand(seite)).dialogvariablen as Record<string, unknown>)[name];
+  const ende = Date.now() + STAND_MS;
+  while ((await lies()) !== soll && Date.now() < ende) await seite.waitForTimeout(TAKT_MS);
+  return lies();
 }
 
 /** Spielt einen Weg vom Gespräch durch die Partie zurück in die Welt. */
@@ -171,14 +180,13 @@ export async function spieleWeg(
     return fertig({});
   }
   const partie = await beende(lauf, weg, g);
-  const { texte, frei } = await liesDanach(lauf, g);
   const soll = ERWARTET[weg] ?? partie?.ausgang;
+  const imStand = await ausgangImStand(seite, p.begegnung, soll);
+  const { texte, frei } = await liesDanach(lauf, g);
   if (partie?.ausgang !== soll)
     funde.push(`Ausgang ${partie?.ausgang ?? "?"} statt ${soll ?? "?"}`);
   if (!frei) funde.push("Welt nach der Partie nicht frei");
   if (texte.length === 0) funde.push("nach der Partie kein Gespräch");
-  const imStand = await ausgangImStand(seite, p.begegnung);
-  // Nimmt das Gespräch danach den Ausgang zurück (Kampf zählt nicht), steht dort etwas anderes.
   if (imStand !== soll) funde.push(`Stand: Ausgang „${String(imStand)}“ statt „${soll ?? "?"}“`);
   return fertig({ ausgang: partie?.ausgang, halbzuege: partie?.halbzuege, danach: texte });
 }

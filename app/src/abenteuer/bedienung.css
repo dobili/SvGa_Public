@@ -31,14 +31,35 @@
   /* Reihe oben links: links neben der Notch (quer) ein Raster Luft; der Menüknopf steht außerhalb
      der Welt und rechnet den sicheren Rand oben selbst dazu, alles in der Welt beginnt schon
      darunter. Unterkante der Reihe in der Welt: ein Raster, der Knopf und sein Pixelrahmen. */
+  --kopfreihe-fuge: var(--raster);
   --kopfreihe-links: calc(env(safe-area-inset-left) + var(--raster));
-  --kopfreihe-schritt: calc(var(--leistenknopf) + var(--spiel-pixel) * 2 + var(--raster));
+  --kopfreihe-schritt: calc(var(--leistenknopf) + var(--spiel-pixel) * 2 + var(--kopfreihe-fuge));
   --kopfreihe-unten: calc(var(--raster) + var(--leistenknopf) + var(--spiel-pixel) * 2);
   /* Unten ist seit 30.11.2026 keine Knopfreihe mehr: Joystick und Aktionsknopf rücken tiefer, mit
      Luft über dem Strich der Home-Leiste. */
   --kreuz-unten: calc(var(--daumen-unten) + var(--raster) * 2);
   /* Freier Rand über dem Kreuz: Dort liegen Hinweise, wenn der Held oben steht (steuerhinweis.css). */
   --ueber-kreuz: calc(var(--kreuz-unten) + var(--kreuz-hoehe) + var(--raster));
+}
+
+/* Schmale Handys: Mit Übungspartie, Reisen und Rad ist die Reihe 374 px breit, bei 360 px war der
+   Sonnenstand rechts abgeschnitten (26.12.2026). Dann rücken die Knöpfe enger zusammen, erst
+   unter 350 px werden sie auch etwas kleiner. Mit weniger Knöpfen bleibt alles, wie es ist. */
+@media (max-width: 379px) {
+  .bildschirm-abenteuer:has(.abenteuer-reisebrettknopf):has(.abenteuer-reisenknopf):has(
+      .abenteuer-radknopf
+    ) {
+    --kopfreihe-fuge: calc(var(--raster) / 2);
+  }
+}
+
+@media (max-width: 349px) {
+  .bildschirm-abenteuer:has(.abenteuer-reisebrettknopf):has(.abenteuer-reisenknopf):has(
+      .abenteuer-radknopf
+    ) {
+    --leistenknopf: 40px;
+    --kopfreihe-fuge: calc(var(--raster) / 4);
+  }
 }
 
 /* ---------- Hochformat (Vorgabe): Joystick rechts, Aktion links ---------- */
@@ -81,7 +102,7 @@
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  gap: var(--raster);
+  gap: var(--kopfreihe-fuge);
   pointer-events: none;
 }
 

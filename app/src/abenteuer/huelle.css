@@ -198,6 +198,14 @@
   color: var(--navy);
 }
 
+/* Zeile, die die ganze Partie steht (Tasche, Zähler einer Variante, anbindung/Standzeile.tsx):
+   im Fluss der Spalte, nie über dem Kopf mit Gesicht und Namen des Gegners. */
+.abenteuer-standzeile {
+  flex: none;
+  margin: calc(var(--raster) / 2) 0 0;
+  color: var(--creme);
+}
+
 /* Partiemoment (Atmosphäre T5, anbindung/Momentzeile.tsx): Sprechzeile oben über der Hülle,
    ohne das Brett zu verschieben; Tipp blendet sie aus. */
 .abenteuer-moment {

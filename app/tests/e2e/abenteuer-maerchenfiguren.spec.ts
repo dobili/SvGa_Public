@@ -109,3 +109,38 @@ for (const fall of [
     await springerMitEinsetzen(page, weiss, fall.zusatz);
   });
 }
+
+/**
+ * Die Tasche steht die ganze Partie; sie lag bei 360 px Breite dauerhaft über Gesicht und Namen des
+ * Gegners (Fund 26.12.2026). Sie berührt weder Kopf noch Brett und steht ganz im Bild.
+ */
+for (const format of [
+  { name: "hoch", viewport: { width: 360, height: 640 } },
+  { name: "quer", viewport: { width: 667, height: 375 } },
+]) {
+  test.describe(`Tasche ${format.name}`, () => {
+    test.use({ viewport: format.viewport, hasTouch: true, isMobile: true });
+
+    test("liegt nicht über dem Gegner oder dem Brett", async ({ page, browserName }, info) => {
+      test.skip(browserName !== "chromium", "Partie mit Engine nur in Chromium");
+      test.slow();
+      await page.addInitScript(() => window.localStorage.setItem("svga.safariHinweis", "aus"));
+      await starteAmTisch(page, /Drachen gegen Ambrose/);
+      await warteAufEigenenZug(page);
+      await page.screenshot({ path: info.outputPath(`tasche-${format.name}.png`) });
+      const tasche = page.getByTestId("abenteuer-tasche");
+      await expect(tasche).toBeInViewport({ ratio: 1 });
+      const t = await tasche.boundingBox();
+      for (const teil of [".abenteuer-huelle-kopf", ".abenteuer-partie-brett .brett"]) {
+        const r = await page.locator(teil).first().boundingBox();
+        if (!t || !r) throw new Error(`${teil} ohne Lage`);
+        const frei =
+          t.x >= r.x + r.width ||
+          r.x >= t.x + t.width ||
+          t.y >= r.y + r.height ||
+          r.y >= t.y + t.height;
+        expect(frei, JSON.stringify({ teil, t, r })).toBe(true);
+      }
+    });
+  });
+}

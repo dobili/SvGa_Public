@@ -131,3 +131,55 @@ for (const format of [
     });
   });
 }
+
+/**
+ * Läuft im Browser: Das Rad gibt es nur mit dem privaten Bildpaket. Fehlt es, steht an seiner Stelle
+ * ein gleich großer Knopf, damit der Test auch ohne Paket die volle Reihe misst.
+ */
+function ergaenzeRad(): void {
+  if (document.querySelector(".abenteuer-radknopf")) return;
+  const vorlage = document.querySelector(".abenteuer-reisenknopf");
+  const rad = vorlage?.cloneNode(true) as HTMLElement | undefined;
+  if (!vorlage || !rad) throw new Error("keine Vorlage für das Rad");
+  rad.className = "abenteuer-tagebuchknopf abenteuer-radknopf";
+  rad.dataset.testid = "abenteuer-radknopf";
+  vorlage.after(rad);
+}
+
+/**
+ * Schmale Handys (Fund 26.12.2026, Port Delacroix bei 360 px): Mit Übungspartie, Reisen und Rad
+ * war die Reihe 374 px breit, der Sonnenstand rechts abgeschnitten. Die ganze Reihe steht im Bild,
+ * nichts überlappt.
+ */
+for (const breite of [390, 375, 360, 320]) {
+  test.describe(`Volle Reihe bei ${breite} px Breite`, () => {
+    test.use({ viewport: { width: breite, height: 640 }, hasTouch: true, isMobile: true });
+
+    test("mit Übungspartie, Reisen und Rad ganz im Bild", async ({ page }, info) => {
+      await page.addInitScript(() => window.localStorage.setItem("svga.safariHinweis", "aus"));
+      await starteMitStand(page, {
+        ...WELT,
+        gegenstaende: [...GRUNDSTAND.gegenstaende, "fahrrad"],
+      });
+      await expect(page.getByTestId("abenteuer-reisenknopf")).toBeVisible({ timeout: 20000 });
+      await page.waitForTimeout(800);
+      await page.evaluate(ergaenzeRad);
+      await page.screenshot({ path: info.outputPath(`reihe-${breite}.png`) });
+      let ende = 0;
+      for (const kennung of [
+        "abenteuer-menueknopf",
+        "abenteuer-tagebuchknopf",
+        "abenteuer-reisebrettknopf",
+        "abenteuer-reisenknopf",
+        "abenteuer-radknopf",
+        "abenteuer-sonnenstand",
+      ]) {
+        const b = await page.getByTestId(kennung).boundingBox();
+        if (!b) throw new Error(`${kennung} ohne Lage`);
+        expect(b.x, kennung).toBeGreaterThanOrEqual(ende);
+        ende = b.x + b.width;
+        expect(ende, kennung).toBeLessThanOrEqual(breite);
+      }
+    });
+  });
+}

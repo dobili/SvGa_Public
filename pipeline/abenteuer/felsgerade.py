@@ -63,7 +63,7 @@ OBERGRENZEN: dict[str, int] = {
     "weg-maple-cedar-zedernpfad": 9,
     # Canyonwand über dem Fluss: oben der Sandsaum, unten ein Uferstreifen; Seilhaken gebunden.
     # 61 statt 52 seit dem Kartenblick (2.12.2026): neuer Wald und Kakteengruppen am Fuß (vorher 74).
-    "weg-pinewood-ghost-canyonrand": 61,
+    "weg-pinewood-ghost-canyonrand": 59,
 }
 
 

@@ -120,6 +120,11 @@
     /* Deckt auch den Innenrand der Spalte darunter: Dort lugte eine Textzeile hervor (Fund N83). */
     box-shadow: 0 var(--raster) 0 var(--navy);
   }
+
+  /* Der goldene Ring um den gewählten Zug liegt damit unter dem Schatten, nicht darin (Fund N85). */
+  .abenteuer-besprechung-momente {
+    margin-top: 4px;
+  }
 }
 
 /* Quer auf dem Handy (Fund N68, 25.12.2026, 568 × 320): Die Spalte ist schmal und niedrig. Die Blase

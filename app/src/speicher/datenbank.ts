@@ -74,6 +74,8 @@ async function mitVerbindung<T>(zugriff: (datenbank: IDBPDatabase) => Promise<T>
   } catch (fehler) {
     if (!(fehler instanceof Error) || !VERBINDUNG_WEG.has(fehler.name)) throw fehler;
     vergiss(erste);
+    // Nach einem Abbruch lebt die alte noch: schließen, sonst sammeln sich offene Verbindungen.
+    erste.then((alte) => alte.close()).catch(() => undefined);
     return zugriff(await oeffne());
   }
 }

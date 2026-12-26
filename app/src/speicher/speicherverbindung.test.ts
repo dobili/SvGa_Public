@@ -86,4 +86,16 @@ describe("Der Browser schließt die Verbindung", () => {
     expect(await speicher.aendere(mitStrenge)).toBe(false);
     expect(speicher.speicherzustand().fehler?.art).toBe("speichern");
   });
+
+  it("schließt nach einem Abbruch die alte Verbindung, statt sie offen liegen zu lassen", async () => {
+    const { offen, datenbank, speicher } = await geladen();
+    const geschlossen = vi.spyOn(IDBDatabase.prototype, "close");
+    vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementationOnce(() => {
+      throw new DOMException("abgebrochen", "AbortError");
+    });
+    expect(await speicher.aendere(mitStrenge)).toBe(true);
+    expect(offen).toHaveLength(2);
+    expect(geschlossen).toHaveBeenCalledTimes(1);
+    expect(((await datenbank.liesRoh()) as Nutzerdaten).einstellungen.strenge).toBe("streng");
+  });
 });

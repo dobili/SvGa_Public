@@ -61,6 +61,7 @@ for (const seite of [
     await page.goto(seite.pfad);
     const bloecke = page.getByTestId("chessfare-bloecke");
     await expect(bloecke.getByRole("heading", { level: 2 })).toHaveText(seite.titel);
+    await expect(page.getByText(/Heldin|heroine/)).toBeVisible();
     await bloecke.locator("section").last().scrollIntoViewIfNeeded();
     await page.screenshot({ path: info.outputPath("spielseite.png"), fullPage: true });
     const breiter = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

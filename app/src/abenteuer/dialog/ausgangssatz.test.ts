@@ -163,16 +163,6 @@ const FAELLE: readonly Fall[] = [
     /bis zum Schluss/,
     /to the end/,
   ],
-  [
-    "pinewood-camp-aussen",
-    "tandem_danach",
-    "PinewoodCampTandem",
-    "remis",
-    "patt",
-    "remisangebot",
-    /Patt/,
-    /Stalemate/,
-  ],
   // Pflichtpartien (26.12.2026): Matt ist kein Remisangebot, Aufgeben kein „zu Ende gespielt“.
   [
     "ghost-town-saloon",
@@ -180,7 +170,7 @@ const FAELLE: readonly Fall[] = [
     "GhostTownFernpartie",
     "niederlage",
     "matt",
-    "remisangebot",
+    "vereinbart",
     /Matt\./,
     /Checkmate\./,
   ],

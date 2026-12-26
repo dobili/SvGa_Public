@@ -22,8 +22,6 @@ EXTERNAL gibKarte(kennung)
 EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(kennung)
 
-// Art des Endes (regeln/dialogvariablen.ts), hier nur gelesen.
-VAR endePinewoodCampTandem = ""
 VAR tageszeit = "tag"
 // Von der App gesetzt; die Morgenblöcke der Tagesabläufe beginnen um 5, „tageszeit“ heißt bis 6 noch „nacht“.
 VAR stunde = 12
@@ -336,7 +334,7 @@ Another round of Bughouse? I'll take the board next to you. #sprecher:sam #stimm
     Sam jumps up and throws his arms in the air. Dex gets tickled for groaning too loudly. #sprecher:erzaehler
     -> tandemliste
 - "remis":
-    {endePinewoodCampTandem == "patt":Stalemate on one board, laughter on both.|A draw. Nobody gives way, and there is laughter on both boards.} #sprecher:erzaehler
+    Stalemate on one board, laughter on both. #sprecher:erzaehler
     -> tandemliste
 - else:
     Dex and Mae high-five. Sam shrugs. #sprecher:erzaehler

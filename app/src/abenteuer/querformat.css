@@ -46,6 +46,29 @@
     margin: 0;
   }
 
+  /* Mit Antworten ist das große Porträt halb so hoch: Sonst blieb für den Text darunter eine Zeile, und
+     bei Miss Odile stand dort nur „Geh zu Henri, dem“ (Fund N87, 25.12.2026). */
+  .abenteuer-dialog:not(.abenteuer-sprechblase):has(> .abenteuer-dialog-wahlen)
+    > .abenteuer-dialog-kopf
+    .abenteuer-portraet-gross {
+    zoom: 0.5;
+  }
+
+  /* Mit dem Zusatz „nur du hörst ihn“ nimmt der Name nur den Platz neben dem Porträt, und der Zusatz
+     bricht um, statt bei 568 × 320 rechts abgeschnitten zu werden (Fund N88, 26.12.2026). Andere Namen
+     rutschen wie bisher unter das Porträt, wenn sie daneben nicht passen („Empfangsroboter“, N89). */
+  .abenteuer-dialog:not(.abenteuer-sprechblase)
+    > .abenteuer-dialog-kopf
+    > .abenteuer-dialog-sprecher:has(> .abenteuer-dialog-fluestern) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .abenteuer-dialog:not(.abenteuer-sprechblase) .abenteuer-dialog-fluestern {
+    display: inline-block;
+    white-space: normal;
+  }
+
   .abenteuer-dialog:not(.abenteuer-sprechblase) > .abenteuer-dialog-text {
     flex: none;
     min-height: 0;

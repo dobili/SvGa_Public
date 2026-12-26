@@ -9,6 +9,7 @@
   "klippenhoehe": 3,
   "fels": "grau",
   "hochflaeche": "gras",
+  "boden_glatt": [[28, 9, 1, 1]],
   "boeden": {
     "p": "pflaster",
     "e": "erde",

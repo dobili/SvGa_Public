@@ -5,6 +5,7 @@
   "boden": "gras",
   "wandart": "gras",
   "ufer": "sinter",
+  "boden_glatt": [[11, 20, 4, 2]],
   "boeden": {
     "e": "erde",
     "s": "sinter",

@@ -16,6 +16,9 @@ Gemessen wird am gezeichneten Hintergrund (wie ihn das Spiel bekommt, ohne Winte
   schlug deshalb nicht an, und auf allen Waldkarten lief ein Fugengitter durch den Boden
   (Sichtprüfung 30.11.2026). Beläge mit Fugen von Natur (Pflaster, Fliesen, Dielen) stehen in
   ``FUGENBELAG`` und werden hier nicht gemessen.
+- „Einzelflecken“ (seit 26.12.2026): Erdweg, auf dem Tonflecken und Krume nur auf wenigen Feldern
+  liegen, weil ringsum Randkacheln sind. Das sah auf schmalen Wegen wie ein eckiger Flicken aus
+  (Kartenblick Akt 1, Cedar Creek und Riverton). Abhilfe: Szenenfeld ``boden_glatt``.
 Ausnahmen stehen mit Grund in ``AUSNAHMEN`` (Boden) und ``GEPRUEFT`` (Karte und Boden).
 
 Aufruf: ``python -m pipeline.abenteuer.bodenflaeche [--privat PRIVAT] [--alle] [SZENE …]``
@@ -69,6 +72,19 @@ AUSNAHMEN = {
 }
 # Einzelne Flächen (Karte, Boden), die so bleiben dürfen, mit Grund.
 GEPRUEFT: dict[tuple[str, str], str] = {}
+# Bis zu so vielen Feldern am Stück wirkt die Variation wie ein Flicken (am Bild geprüft
+# am 26.12.2026: Flicken von 1 bis 6 Feldern fielen auf, größere wirken wie ausgetretener Boden).
+FLECK_FELDER = 6
+FLECKBODEN = "erde"
+# Einzelflecken, die niemand als Flicken sieht (Karte, oberstes linkes Feld), am Bild geprüft.
+FLECK_GEPRUEFT: dict[tuple[str, tuple[int, int]], str] = {
+    ("mapleFalls.park", (10, 0)): "liegt unter der Steinbrücke",
+    ("pinewoodCamp.aussen", (44, 31)): "liegt unter dem Anfang des Stegs",
+    ("wegCedarRiverton.zedernwald", (55, 4)): "füllt den Pfad zur Bank in ganzer Breite",
+    ("wegCedarRiverton.zedernwald", (89, 14)): "liegt unter der Holzbrücke",
+    ("wegRivertonIronwood.bruecke", (10, 18)): "Ton gleicht dem Weg, kein Rand zu sehen",
+    ("wegRivertonIronwood.bruecke", (13, 148)): "Ton gleicht dem Weg, kein Rand zu sehen",
+}
 
 Feld = tuple[int, int]
 
@@ -119,6 +135,38 @@ def gleiche_flaechen(bild: Image.Image, gezeichnet: dict, mehr_als: int = GLEICH
                     rand.append(nachbar)
         if len(flaeche) > mehr_als:
             funde.append((inhalt[start][0], len(flaeche), min(flaeche, key=lambda f: (f[1], f[0]))))
+    return sorted(funde)
+
+
+def einzelflecken(szene: dict, gezeichnet: dict, boeden: dict) -> list[tuple]:
+    """Erdweg mit Variation auf höchstens ``FLECK_FELDER`` Feldern am Stück: (Boden, Zahl, erstes Feld).
+
+    Warum: Randkacheln bekommen keine Tonflecken; bleiben nur wenige Innenkacheln, sieht man ihre
+    eckigen Umrisse. Eingaben: Szene (``karte``, ``boden_glatt``), ``gezeichnet`` wie
+    ``gleiche_flaechen``, Böden aus materialien.json. Beispiel: Riverton, Weg zum Bahnsteig, Feld
+    18,8. Sonderfälle: Felder in ``boden_glatt`` zählen nicht; Ausnahmen in ``FLECK_GEPRUEFT``.
+    """
+    glatt = {
+        (x + i, y + j) for x, y, b, h in szene.get("boden_glatt", []) for i in range(b) for j in range(h)
+    }
+    offen = {
+        ort
+        for ort, (name, feld) in gezeichnet.items()
+        if name == FLECKBODEN and ort not in glatt and innenkachel(boeden[name], feld)
+    }
+    funde = []
+    while offen:
+        rand = [offen.pop()]
+        fleck = list(rand)
+        while rand:
+            x, y = rand.pop()
+            nachbarn = {(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)} & offen
+            offen -= nachbarn
+            fleck.extend(nachbarn)
+            rand.extend(nachbarn)
+        erstes = min(fleck, key=lambda f: (f[1], f[0]))
+        if len(fleck) <= FLECK_FELDER and (szene["karte"], erstes) not in FLECK_GEPRUEFT:
+            funde.append((FLECKBODEN, len(fleck), erstes))
     return sorted(funde)
 
 
@@ -223,8 +271,14 @@ def bodenbild(szene: dict, privat: Path, materialien: dict) -> tuple[Image.Image
     return grund, gezeichnet
 
 
-def pruefe_szene(name: str, szene: dict, privat: Path, materialien: dict) -> list[Befund]:
-    """Die Befunde einer Szene (Dateiname ``name``), ohne die Ausnahmen in ``GEPRUEFT``."""
+def pruefe_szene(
+    name: str, szene: dict, privat: Path, materialien: dict, im_spiel: bool = True
+) -> list[Befund]:
+    """Die Befunde einer Szene (Dateiname ``name``), ohne die Ausnahmen in ``GEPRUEFT``.
+
+    ``im_spiel`` ist falsch für frühere Kartenentwürfe in Unterordnern: Sie werden nie gezeichnet,
+    Einzelflecken darin sieht niemand.
+    """
     bild, gezeichnet = bodenbild(szene, privat, materialien)
     funde = (
         [
@@ -234,6 +288,11 @@ def pruefe_szene(name: str, szene: dict, privat: Path, materialien: dict) -> lis
         + [
             (boden, feld, f"Stoßfugen an {zahl} Stellen in {STAPEL} Reihen übereinander")
             for boden, zahl, feld in stossbefunde(bild, gezeichnet, materialien["boeden"])
+        ]
+        + [
+            (boden, feld, f"Einzelfleck aus {zahl} Feldern wirkt wie ein Flicken (boden_glatt setzen)")
+            for boden, zahl, feld in einzelflecken(szene, gezeichnet, materialien["boeden"])
+            if im_spiel
         ]
         + [
             (
@@ -261,7 +320,8 @@ def alle_befunde(privat: Path, namen: list[str] | None = None) -> dict[str, list
     """Befunde je Szene (Dateiname → Liste, auch leere), für alle oder die genannten Szenen."""
     materialien = lade(INHALTE / "materialien.json")
     return {
-        pfad.stem: pruefe_szene(pfad.stem, lade(pfad), privat, materialien) for pfad in szenendateien(namen)
+        pfad.stem: pruefe_szene(pfad.stem, lade(pfad), privat, materialien, pfad.parent == INHALTE / "szenen")
+        for pfad in szenendateien(namen)
     }
 
 

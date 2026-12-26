@@ -24,6 +24,8 @@ const STAND = {
 };
 /** So viele Tipps höchstens bis ans Ende des Satzes. */
 const TIPPS = 12;
+/** So lange nimmt eine neue Zeile keinen Tipp an (Schutz gegen Doppeltipps), mit Spielraum. */
+const TIPPSCHUTZ_MS = 600;
 
 /** Der längste gesprochene Satz einer Sprache: Textzeilen ohne Befehle, Bedingungen und Tags. */
 function laengsterSatz(sprache: string): string {
@@ -79,6 +81,17 @@ async function tippeSichtbar(text: Locator, page: Page): Promise<void> {
   await page.mouse.click((t?.x ?? 0) + (t?.width ?? 0) / 2, oben + 30);
 }
 
+/**
+ * Tippt auf die Mitte von „Weiter“ wie ein Finger. `weiter.click()` rollte das Fenster selbst ans Ende,
+ * noch vor dem Tipp: Der Test blieb grün, auch wenn das Spiel gar nicht mehr rollte (N90, 26.12.2026).
+ */
+async function tippeKnopf(knopf: Locator, page: Page): Promise<void> {
+  await page.waitForTimeout(TIPPSCHUTZ_MS);
+  const lage = await knopf.boundingBox();
+  if (!lage) throw new Error("„Weiter“ ohne Lage");
+  await page.mouse.click(lage.x + lage.width / 2, lage.y + lage.height / 2);
+}
+
 async function oeffneGespraech(page: Page): Promise<void> {
   await starteMitStand(page, STAND);
   await page.getByTestId("abenteuer-aktion").click({ timeout: 15_000 });
@@ -115,7 +128,9 @@ for (const [breite, hoehe] of [
           path: `${process.env.ROLLTEXT_FOTOS}/${sprache}-${breite}-oben.png`,
         });
       for (let i = 0; i < TIPPS && (await mehr.count()) > 0; i++) {
-        await tippeUndWarte(page, () => (i % 2 ? tippeSichtbar(text, page) : weiter.click()));
+        await tippeUndWarte(page, () =>
+          i % 2 ? tippeSichtbar(text, page) : tippeKnopf(weiter, page),
+        );
       }
       await expect(mehr).toHaveCount(0);
       // Noch derselbe Satz, sein Ende steht frei über „Weiter“.

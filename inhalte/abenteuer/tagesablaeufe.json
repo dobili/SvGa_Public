@@ -5324,6 +5324,7 @@
     "priya": {
       "ort": "ironwood",
       "kind": false,
+      "fest_wenn": "mamaSpielt und nicht feierGesehen und nicht feierAbgelehnt",
       "bloecke": [
         {
           "art": "freizeit",

@@ -308,7 +308,7 @@ Big Joe stands between the boxes, tearing off packing tape. The sound echoes thr
     -> feier
 + {nadelIronwood < 3} [“Rematch for a better pin?”]
     ~ revancheIronwood = true
-    Always, pal. The steel board's already in the garage. For the two of us, the old wooden board on this box will do. #sprecher:bigJoe #stimmung:laechelt
+    Always, pal. The big steel board's already in the garage. For the two of us, the small one here will do. #sprecher:bigJoe #stimmung:laechelt
     ~ beginnePartie("ironwood.clubkampf")
     -> END
 + [“See you later, Big Joe.”]

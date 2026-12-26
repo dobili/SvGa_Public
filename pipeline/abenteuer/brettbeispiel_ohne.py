@@ -113,7 +113,11 @@ OHNE: dict[tuple[str, str], str] = {
     # Selbsteinschätzung (7.12.2026): Ambrose fragt nur, ob {held} die Regel kennt.
     ("maple-falls-dachboden.ink", "ambrose_fragt"): NEBENBEI + " (Frage nach den Regeln, keine Erklärung)",
     ("maple-falls-dachboden.ink", "fragen_kenner"): NEBENBEI
-    + " (Frage nach Rochade und en passant; bei Nein folgt die Erklärung am Brett)",
+    + " (Prüffrage nach dem Bauern; bei falscher Antwort folgt die Erklärung am Brett)",
+    ("maple-falls-dachboden.ink", "frage_rochade"): NEBENBEI
+    + " (Frage; bei falscher Antwort folgt die Erklärung am Brett)",
+    ("maple-falls-dachboden.ink", "frage_en_passant"): NEBENBEI
+    + " (Frage; bei falscher Antwort folgt die Erklärung am Brett)",
     ("maple-falls-park.ink", "bibliothekar_brief"): NEBENBEI + " (Ambrose liest einen Brief)",
     ("maple-falls-wohnzimmer.ink", "mutter_alltag"): ZUFALL,
     ("port-delacroix-musikhaus.ink", "blaeser_alltag"): ZUFALL,

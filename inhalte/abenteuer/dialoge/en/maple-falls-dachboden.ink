@@ -179,13 +179,14 @@ You're holding the king like a soup spoon. #sprecher:ambrose #stimmung:laechelt
 // Selbsteinschätzung (Wunsch des Autors, 7.12.2026, kindgerecht seit 8.12.2026;
 // regeln/selbsteinschaetzung.ts, R2a). Seit dem 16.12.2026 (Wunsch des Autors: „Wer die Regeln nicht
 // kennt, soll trotzdem spielen können“) fragt Ambrose zuerst, ob {held} die Regeln kennt:
-// - „Ja.“ (regelnKenntnis 2): Rochade und en passant als Fragen (en passant 1 Punkt), dann die Gegner
+// - „Ja.“ (regelnKenntnis 2): Prüffrage nach dem Bauern (falsch: weiter wie „Ein bisschen“, fragen_kenner),
+//   dann Rochade (ohne Punkte) und en passant (richtig 1 Punkt), dann die Gegner
 //   (0 bis 3) und die Probe am Brett (2 je gelöster Aufgabe; Runden mapleFalls.ambroseMatt und
 //   mapleFalls.ambroseGrundreihe, danach probe_matt_danach und probe_grundreihe_danach). Die Summe (0
 //   bis 8) setzt in probe_schluss die Startstärke (schaetzeStaerke, Tabelle STAERKE_JE_PUNKTE).
 // - „Ein bisschen.“ (1) oder „Nein.“ (0): das Menü der Regeln (regeln_menue), die Probe nur als
 //   Angebot; probe_schluss setzt dann die Startstärke mit schaetzeEinsteiger (500 oder 400).
-// Wer immer die erste Antwort nimmt und die Probe verfehlt (Simulation „eilig“), bleibt bei 600.
+// Wer immer die erste Antwort nimmt (Simulation „eilig“), verfehlt die Prüffrage und startet mit 500.
 === ambrose_fragt ===
 ~ selbsteinschaetzung = 0
 ~ probeMitWertung = false
@@ -209,22 +210,63 @@ Do you know the rules? Do you know how the pieces move? #sprecher:ambrose #stimm
 Ask me whatever you want to know. I'll explain it on this board. #sprecher:ambrose #stimmung:laechelt
 -> regeln_menue
 
-// Wer die Regeln kennt: Rochade und en passant (die alte erste Frage), dann die Gegner und die Probe.
+// Wer sagt, er kenne die Regeln: drei Wissensfragen mit falschen Antworten (Wunsch des Autors, 26.12.2026:
+// „Wenn man nur das Richtige und ‚weiß nicht‘ anbietet, könnten manche auch einfach lügen“), dann die
+// Gegner und die Probe. Die Prüffrage nach dem Bauern belegt das „Ja“: Wer sie verfehlt, bekommt das Menü
+// der Regeln wie bei „Ein bisschen“ (Startstärke 500). Falsch zählt überall wie „Weiß ich nicht“ (0 Punkte).
 === fragen_kenner ===
-Do you know what castling is? #sprecher:ambrose #stimmung:streng
-* [“Yes, king and rook move together.”]
-    Once per game, and only while both are still at home. Good. #sprecher:ambrose #stimmung:laechelt
-* [“No, explain it to me.”]
-    -> regel_rochade ->
-- And do you know what “en passant” means? #sprecher:ambrose #stimmung:streng
-* [“No.”]
+Then tell me: the pawn moves straight ahead. And how does it capture? #sprecher:ambrose #stimmung:streng
+* [“Straight ahead, too.”]
+    Many people think so. At nine I thought so too. Look here. #sprecher:ambrose #stimmung:laechelt
+* [“Diagonally forward.”]
+    Diagonally forward. Anyone who knows that has lost a pawn before. #sprecher:ambrose #stimmung:laechelt
+    -> frage_rochade
+* [“In any direction, one square.”]
+    Many people think so. At nine I thought so too. Look here. #sprecher:ambrose #stimmung:laechelt
+* [“I don't know.”]
     ~ ambroseVertrauen = ambroseVertrauen + 1
-    Honest. I prefer that to a guess. Listen. #sprecher:ambrose #stimmung:laechelt
-    -> regel_en_passant ->
-* [“Yes, a pawn captures in passing.”]
+    Honest. I prefer that to a guess. Look here. #sprecher:ambrose #stimmung:laechelt
+// Vor der Erklärung gesetzt: Bricht {held} hier ab, gilt schon die Einsteigerstufe.
+- ~ regelnKenntnis = 1
+-> regel_bauer_schlagen ->
+~ regelnZurueck = "fragen"
+Go ahead, ask me more. I'll explain it on this board. #sprecher:ambrose #stimmung:laechelt
+-> regeln_menue
+
+// Die Rochade gibt keine Punkte; eine falsche Antwort bringt nur die Erklärung.
+=== frage_rochade ===
+And castling? What happens there? #sprecher:ambrose #stimmung:streng
+* [“King and queen trade places.”]
+    The queen stays where she is. She dislikes being moved about. Look here. #sprecher:ambrose #stimmung:laechelt
+* [“The rook rescues the king from check.”]
+    That would be nice. But in check is exactly when he may not castle. Look here. #sprecher:ambrose #stimmung:laechelt
+* [“King and rook move in one turn.”]
+    Once per game, and only while both are still at home. Good. #sprecher:ambrose #stimmung:laechelt
+    -> frage_en_passant
+* [“I don't know.”]
+    Honest. I prefer that to a guess. Look here. #sprecher:ambrose #stimmung:laechelt
+- -> regel_rochade ->
+-> frage_en_passant
+
+// En passant: 1 Punkt, nur für die richtige Antwort.
+=== frage_en_passant ===
+Now something rare. What does “en passant” mean? #sprecher:ambrose #stimmung:streng
+* [“A pawn captures one that just moved two squares.”]
     ~ selbsteinschaetzung = selbsteinschaetzung + 1
     In passing. That is exactly how it was explained to me, a very long time ago. #sprecher:ambrose #stimmung:ueberrascht
-- Now: whom do you play against? Without an opponent, you only learn half of it. #sprecher:ambrose #stimmung:streng
+    -> frage_gegner
+* [“A pawn reaches the far end and becomes a queen.”]
+    That exists too, under another name: promotion. Listen. #sprecher:ambrose #stimmung:laechelt
+* [“A piece gives check while it is moving past another.”]
+    It sounds good, but it is something else. Listen. #sprecher:ambrose #stimmung:laechelt
+* [“I don't know.”]
+    ~ ambroseVertrauen = ambroseVertrauen + 1
+    Honest. I prefer that to a guess. Listen. #sprecher:ambrose #stimmung:laechelt
+- -> regel_en_passant ->
+-> frage_gegner
+
+=== frage_gegner ===
+Now: whom do you play against? Without an opponent, you only learn half of it. #sprecher:ambrose #stimmung:streng
 * [“Hardly anyone.”]
     Then I shall be the first. Good enough. #sprecher:ambrose #stimmung:laechelt
 * [“Friends, family or the computer.”]
@@ -337,10 +379,15 @@ And it jumps. Whoever stands in its way, it doesn't care, it simply hops over th
 === regel_bauer ===
 The pawn moves only forward, one square. On its very first move it may also take two. #sprecher:ambrose #stimmung:laechelt #brett:regelBauer
 There. Two squares at once, but only once in its life. #sprecher:ambrose #stimmung:laechelt #brett:regelBauer.1
-It captures differently from how it moves: diagonally forward, one square. #sprecher:ambrose #stimmung:nachdenklich #brett:regelBauerSchlagen
-You see? The black pawn stood diagonally in front of it. Now it's gone. #sprecher:ambrose #stimmung:laechelt #brett:regelBauerSchlagen.1
+-> regel_bauer_schlagen ->
 And if it reaches the far end, it becomes another piece, almost always a queen. #sprecher:ambrose #stimmung:laechelt #brett:regelUmwandlung
 A pawn that makes it through becomes a queen. That is what I like about this game. #sprecher:ambrose #stimmung:stolz #brett:regelUmwandlung.1
+->->
+
+// Auch allein: Erklärung nach der Prüffrage (fragen_kenner).
+=== regel_bauer_schlagen ===
+It captures differently from how it moves: diagonally forward, one square. #sprecher:ambrose #stimmung:nachdenklich #brett:regelBauerSchlagen
+You see? The black pawn stood diagonally in front of it. Now it's gone. #sprecher:ambrose #stimmung:laechelt #brett:regelBauerSchlagen.1
 ->->
 
 === regel_ziel ===

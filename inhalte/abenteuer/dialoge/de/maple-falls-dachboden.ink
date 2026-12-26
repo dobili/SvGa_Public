@@ -180,13 +180,14 @@ Du hältst den König wie einen Suppenlöffel. #sprecher:ambrose #stimmung:laech
 // Selbsteinschätzung (Wunsch des Autors, 7.12.2026, kindgerecht seit 8.12.2026;
 // regeln/selbsteinschaetzung.ts, R2a). Seit dem 16.12.2026 (Wunsch des Autors: „Wer die Regeln nicht
 // kennt, soll trotzdem spielen können“) fragt Ambrose zuerst, ob {held} die Regeln kennt:
-// - „Ja.“ (regelnKenntnis 2): Rochade und en passant als Fragen (en passant 1 Punkt), dann die Gegner
+// - „Ja.“ (regelnKenntnis 2): Prüffrage nach dem Bauern (falsch: weiter wie „Ein bisschen“, fragen_kenner),
+//   dann Rochade (ohne Punkte) und en passant (richtig 1 Punkt), dann die Gegner
 //   (0 bis 3) und die Probe am Brett (2 je gelöster Aufgabe; Runden mapleFalls.ambroseMatt und
 //   mapleFalls.ambroseGrundreihe, danach probe_matt_danach und probe_grundreihe_danach). Die Summe (0
 //   bis 8) setzt in probe_schluss die Startstärke (schaetzeStaerke, Tabelle STAERKE_JE_PUNKTE).
 // - „Ein bisschen.“ (1) oder „Nein.“ (0): das Menü der Regeln (regeln_menue), die Probe nur als
 //   Angebot; probe_schluss setzt dann die Startstärke mit schaetzeEinsteiger (500 oder 400).
-// Wer immer die erste Antwort nimmt und die Probe verfehlt (Simulation „eilig“), bleibt bei 600.
+// Wer immer die erste Antwort nimmt (Simulation „eilig“), verfehlt die Prüffrage und startet mit 500.
 === ambrose_fragt ===
 ~ selbsteinschaetzung = 0
 ~ probeMitWertung = false
@@ -210,22 +211,63 @@ Kennst du die Regeln? Weißt du, wie die Figuren ziehen? #sprecher:ambrose #stim
 Frag mich, was du wissen willst. Ich erkläre es dir an diesem Brett. #sprecher:ambrose #stimmung:laechelt
 -> regeln_menue
 
-// Wer die Regeln kennt: Rochade und en passant (die alte erste Frage), dann die Gegner und die Probe.
+// Wer sagt, er kenne die Regeln: drei Wissensfragen mit falschen Antworten (Wunsch des Autors, 26.12.2026:
+// „Wenn man nur das Richtige und ‚weiß nicht‘ anbietet, könnten manche auch einfach lügen“), dann die
+// Gegner und die Probe. Die Prüffrage nach dem Bauern belegt das „Ja“: Wer sie verfehlt, bekommt das Menü
+// der Regeln wie bei „Ein bisschen“ (Startstärke 500). Falsch zählt überall wie „Weiß ich nicht“ (0 Punkte).
 === fragen_kenner ===
-Weißt du, was die Rochade ist? #sprecher:ambrose #stimmung:streng
-* [„Ja, König und Turm ziehen zusammen.“]
-    Einmal in der Partie, und nur, wenn beide noch zu Hause stehen. Gut. #sprecher:ambrose #stimmung:laechelt
-* [„Nein, erklär sie mir.“]
-    -> regel_rochade ->
-- Und weißt du, was „en passant“ heißt? #sprecher:ambrose #stimmung:streng
-* [„Nein.“]
+Dann sag mir: Der Bauer zieht geradeaus. Und wie schlägt er? #sprecher:ambrose #stimmung:streng
+* [„Auch geradeaus.“]
+    Das glauben viele. Mit neun habe ich es auch geglaubt. Sieh her. #sprecher:ambrose #stimmung:laechelt
+* [„Schräg nach vorn.“]
+    Schräg nach vorn. Wer das weiß, hat schon einmal einen Bauern verloren. #sprecher:ambrose #stimmung:laechelt
+    -> frage_rochade
+* [„In jede Richtung, ein Feld weit.“]
+    Das glauben viele. Mit neun habe ich es auch geglaubt. Sieh her. #sprecher:ambrose #stimmung:laechelt
+* [„Weiß ich nicht.“]
     ~ ambroseVertrauen = ambroseVertrauen + 1
-    Ehrlich. Das ist mir lieber als geraten. Hör zu. #sprecher:ambrose #stimmung:laechelt
-    -> regel_en_passant ->
-* [„Ja, ein Bauer schlägt im Vorbeigehen.“]
+    Ehrlich. Das ist mir lieber als geraten. Sieh her. #sprecher:ambrose #stimmung:laechelt
+// Vor der Erklärung gesetzt: Bricht {held} hier ab, gilt schon die Einsteigerstufe.
+- ~ regelnKenntnis = 1
+-> regel_bauer_schlagen ->
+~ regelnZurueck = "fragen"
+Frag mich ruhig noch mehr. Ich erkläre es dir an diesem Brett. #sprecher:ambrose #stimmung:laechelt
+-> regeln_menue
+
+// Die Rochade gibt keine Punkte; eine falsche Antwort bringt nur die Erklärung.
+=== frage_rochade ===
+Und die Rochade? Was geschieht da? #sprecher:ambrose #stimmung:streng
+* [„König und Dame tauschen die Plätze.“]
+    Die Dame bleibt, wo sie ist. Sie lässt sich ungern umräumen. Sieh her. #sprecher:ambrose #stimmung:laechelt
+* [„Der Turm rettet den König aus dem Schach.“]
+    Schön wäre es. Aber gerade im Schach darf er nicht rochieren. Sieh her. #sprecher:ambrose #stimmung:laechelt
+* [„König und Turm ziehen in einem Zug.“]
+    Einmal in der Partie, und nur, wenn beide noch zu Hause stehen. Gut. #sprecher:ambrose #stimmung:laechelt
+    -> frage_en_passant
+* [„Weiß ich nicht.“]
+    Ehrlich. Das ist mir lieber als geraten. Sieh her. #sprecher:ambrose #stimmung:laechelt
+- -> regel_rochade ->
+-> frage_en_passant
+
+// En passant: 1 Punkt, nur für die richtige Antwort.
+=== frage_en_passant ===
+Jetzt etwas Seltenes. Was heißt „en passant“? #sprecher:ambrose #stimmung:streng
+* [„Ein Bauer schlägt einen, der eben zwei Felder zog.“]
     ~ selbsteinschaetzung = selbsteinschaetzung + 1
     Im Vorbeigehen. Genau so hat man es mir erklärt, vor sehr langer Zeit. #sprecher:ambrose #stimmung:ueberrascht
-- Jetzt: Gegen wen spielst du? Wer nie einen Gegner hat, lernt nur die Hälfte. #sprecher:ambrose #stimmung:streng
+    -> frage_gegner
+* [„Ein Bauer, der ganz hinten ankommt, wird zur Dame.“]
+    Das gibt es auch, es heißt nur anders: Umwandlung. Hör zu. #sprecher:ambrose #stimmung:laechelt
+* [„Eine Figur gibt Schach, während sie vorbeizieht.“]
+    Klingt gut, ist aber etwas anderes. Hör zu. #sprecher:ambrose #stimmung:laechelt
+* [„Weiß ich nicht.“]
+    ~ ambroseVertrauen = ambroseVertrauen + 1
+    Ehrlich. Das ist mir lieber als geraten. Hör zu. #sprecher:ambrose #stimmung:laechelt
+- -> regel_en_passant ->
+-> frage_gegner
+
+=== frage_gegner ===
+Jetzt: Gegen wen spielst du? Wer nie einen Gegner hat, lernt nur die Hälfte. #sprecher:ambrose #stimmung:streng
 * [„Kaum gegen andere.“]
     Dann bin ich eben der Erste. Auch gut. #sprecher:ambrose #stimmung:laechelt
 * [„Gegen Freunde, Familie oder den Computer.“]
@@ -338,10 +380,15 @@ Und er springt. Wer ihm im Weg steht, ist ihm gleich, er hüpft einfach darüber
 === regel_bauer ===
 Der Bauer zieht nur nach vorn, ein Feld. Beim allerersten Zug darf er auch zwei. #sprecher:ambrose #stimmung:laechelt #brett:regelBauer
 So. Zwei Felder auf einmal, aber nur einmal im Leben. #sprecher:ambrose #stimmung:laechelt #brett:regelBauer.1
-Schlagen tut er anders, als er zieht: schräg nach vorn, ein Feld. #sprecher:ambrose #stimmung:nachdenklich #brett:regelBauerSchlagen
-Siehst du? Der schwarze Bauer stand schräg vor ihm. Jetzt ist er weg. #sprecher:ambrose #stimmung:laechelt #brett:regelBauerSchlagen.1
+-> regel_bauer_schlagen ->
 Und kommt er ganz hinten an, wird er zu einer anderen Figur, fast immer zur Dame. #sprecher:ambrose #stimmung:laechelt #brett:regelUmwandlung
 Ein Bauer, der durchkommt, wird Königin. Das gefällt mir an diesem Spiel. #sprecher:ambrose #stimmung:stolz #brett:regelUmwandlung.1
+->->
+
+// Auch allein: Erklärung nach der Prüffrage (fragen_kenner).
+=== regel_bauer_schlagen ===
+Schlagen tut er anders, als er zieht: schräg nach vorn, ein Feld. #sprecher:ambrose #stimmung:nachdenklich #brett:regelBauerSchlagen
+Siehst du? Der schwarze Bauer stand schräg vor ihm. Jetzt ist er weg. #sprecher:ambrose #stimmung:laechelt #brett:regelBauerSchlagen.1
 ->->
 
 === regel_ziel ===

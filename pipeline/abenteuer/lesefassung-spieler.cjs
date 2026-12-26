@@ -52,6 +52,12 @@ const AUFSCHUB = [
   "nichts fragen",
   "nicht hinsehen",
 ];
+/** Richtige Antworten auf Ambroses Wissensfragen (26.12.2026): Der Leser kennt die Regeln. */
+const GEWUSST = [
+  "„Schräg nach vorn.“",
+  "„König und Turm ziehen in einem Zug.“",
+  "„Ein Bauer schlägt einen, der eben zwei Felder zog.“",
+];
 const NUR_GANZ = ["nein", "gehen", "hinausgehen"];
 /** Größter Wert für den Startwert der Ink-Zufallsfolgen (wie inkjs: storySeed unter 100). */
 const INK_SAAT_GRENZE = 100;
@@ -168,6 +174,8 @@ function entscheidungen(geschafft, schreibe) {
  * „Revanche.“ und „Bis bald.“ → einmal „Revanche.“, danach „Bis bald.“.
  */
 function naechsteAntwort(merker, datei, antworten, beginn = datei) {
+  const gewusst = antworten.findIndex((text) => GEWUSST.includes(text));
+  if (gewusst >= 0) return { index: gewusst, erste: true };
   const alle = antworten.map((text, index) => ({ text, index }));
   const neu = alle.filter((a) => !merker.revanchen.has(beginn + "\n" + a.text));
   const inhaltlich = neu.filter((a) => !schiebtAuf(a.text));

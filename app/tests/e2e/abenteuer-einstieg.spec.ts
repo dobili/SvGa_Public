@@ -12,9 +12,11 @@ import {
   starteMitStand,
 } from "./abenteuer-affe";
 import { ohneMaiaImHintergrund, PAKET_FRIST_MS, startbildWeg } from "./abenteuer-paket";
+import { dauertest } from "./abenteuer-dauerprofil";
 import { ROUTE_TRIFFT_ALLES } from "./offlinehilfen";
 
 test.use(ROUTE_TRIFFT_ALLES);
+dauertest.use(ROUTE_TRIFFT_ALLES);
 
 const FOTOS = process.env.EINSTIEG_FOTOS;
 
@@ -90,35 +92,37 @@ test("Netz reißt beim Nachladen ab: Der Held bleibt, wo er ist, mit Grund; dana
   await expect(page.locator(".abenteuer-welt canvas")).toBeVisible();
 });
 
-test("Spielstand in Riverton ohne geladene Bilder: Grund und neuer Versuch statt leerer Karte", async ({
-  page,
-}) => {
-  await page.context().route(RIVERTON, (weg) => weg.abort());
-  await starteMitStand(page, STAND);
-  await page.evaluate(async () => {
-    // Nur der Spielstand zieht um; das Paket bleibt halb geladen.
-    const db = await new Promise<IDBDatabase>((ja, nein) => {
-      const anfrage = indexedDB.open("schach-von-grund-auf");
-      anfrage.onsuccess = () => ja(anfrage.result);
-      anfrage.onerror = () => nein(new Error("Speicher"));
+// Mit Profil auf der Platte: Nach dem Neuladen muss das Paket noch da sein (WebKit).
+dauertest(
+  "Spielstand in Riverton ohne geladene Bilder: Grund und neuer Versuch statt leerer Karte",
+  async ({ page }) => {
+    await page.context().route(RIVERTON, (weg) => weg.abort());
+    await starteMitStand(page, STAND);
+    await page.evaluate(async () => {
+      // Nur der Spielstand zieht um; das Paket bleibt halb geladen.
+      const db = await new Promise<IDBDatabase>((ja, nein) => {
+        const anfrage = indexedDB.open("schach-von-grund-auf");
+        anfrage.onsuccess = () => ja(anfrage.result);
+        anfrage.onerror = () => nein(new Error("Speicher"));
+      });
+      const bereich = db.transaction("nutzerdaten", "readwrite").objectStore("nutzerdaten");
+      await new Promise<void>((ja) => {
+        const lesen = bereich.get("aktuell");
+        lesen.onsuccess = () => {
+          const alt = lesen.result as { abenteuer: { position: object } };
+          alt.abenteuer.position = { karte: "riverton.aussen", x: 30, y: 20, richtung: "unten" };
+          bereich.put(alt, "aktuell").onsuccess = () => ja();
+        };
+      });
+      db.close();
     });
-    const bereich = db.transaction("nutzerdaten", "readwrite").objectStore("nutzerdaten");
-    await new Promise<void>((ja) => {
-      const lesen = bereich.get("aktuell");
-      lesen.onsuccess = () => {
-        const alt = lesen.result as { abenteuer: { position: object } };
-        alt.abenteuer.position = { karte: "riverton.aussen", x: 30, y: 20, richtung: "unten" };
-        bereich.put(alt, "aktuell").onsuccess = () => ja();
-      };
-    });
-    db.close();
-  });
-  await page.reload();
-  const fehler = page.getByTestId("abenteuer-weltfehler");
-  await expect(fehler).toContainText("gerade fehlt das Internet", { timeout: 40_000 });
-  if (FOTOS) await page.screenshot({ path: `${FOTOS}/stand-ohne-netz.png` });
-  await page.context().unroute(RIVERTON);
-  await fehler.getByRole("button", { name: "Noch einmal versuchen" }).click();
-  await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 30_000 });
-  await expect(fehler).toHaveCount(0);
-});
+    await page.reload();
+    const fehler = page.getByTestId("abenteuer-weltfehler");
+    await expect(fehler).toContainText("gerade fehlt das Internet", { timeout: 40_000 });
+    if (FOTOS) await page.screenshot({ path: `${FOTOS}/stand-ohne-netz.png` });
+    await page.context().unroute(RIVERTON);
+    await fehler.getByRole("button", { name: "Noch einmal versuchen" }).click();
+    await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 30_000 });
+    await expect(fehler).toHaveCount(0);
+  },
+);

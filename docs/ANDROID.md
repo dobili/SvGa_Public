@@ -46,6 +46,10 @@ bei zwei installierten Apps zweimal auf dem Gerät. Übertrag nur über eine Sic
 `docs/spiel/CHESSFARE_WEB.md`, Abschnitt „Speicher“). Die Fassung im Sitzungsspeicher bleibt
 trotzdem richtig, sie schadet auf getrennten Herkünften nicht.
 
+**Adresswechsel (26.12.2026):** Wer einen Testbau der Hülle auf der früheren Adresse benutzt hat,
+beginnt auf `app.chessfare.com` ohne Spielstand. Übertrag: in der alten App unter „Daten und
+Rechtliches“ eine Sicherung speichern, in der neuen einspielen.
+
 **Links:** Jede App meldet sich für alle Adressen ihrer Domain an. Links zu
 `schach-von-grund-auf.com` öffnet die Buch-App, Links zu `app.chessfare.com` die
 Spiel-App; Android fragt nicht mehr, womit er öffnen soll.

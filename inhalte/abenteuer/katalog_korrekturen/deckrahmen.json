@@ -625,7 +625,7 @@
   "ds12TuerLager": [1, 2, 23, 32],
   "ds12WeltkarteNadeln": [0, 13, 32, 32],
   "ds13Ortsschild": [0, 2, 80, 48],
-  "ds27Oelfaesser": [1, 6, 31, 32],
+  "ds27Oelfaesser": [1, 6, 31, 31],
   "ds30PickupAlt": [1, 8, 63, 48],
   "ds30VitrineBrief": [2, 2, 30, 48],
   "ds6BahnhofAlt": [0, 0, 160, 127],

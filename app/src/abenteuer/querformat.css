@@ -54,11 +54,12 @@
     zoom: 0.5;
   }
 
-  /* Der Name nimmt nur den Platz neben dem Porträt. Der Zusatz „nur du hörst ihn“ steht dann darunter,
-     statt bei 568 × 320 rechts abgeschnitten zu werden (Fund N88, 26.12.2026). */
+  /* Mit dem Zusatz „nur du hörst ihn“ nimmt der Name nur den Platz neben dem Porträt, und der Zusatz
+     bricht um, statt bei 568 × 320 rechts abgeschnitten zu werden (Fund N88, 26.12.2026). Andere Namen
+     rutschen wie bisher unter das Porträt, wenn sie daneben nicht passen („Empfangsroboter“, N89). */
   .abenteuer-dialog:not(.abenteuer-sprechblase)
     > .abenteuer-dialog-kopf
-    > .abenteuer-dialog-sprecher {
+    > .abenteuer-dialog-sprecher:has(> .abenteuer-dialog-fluestern) {
     flex: 1 1 0;
     min-width: 0;
   }

@@ -100,9 +100,9 @@ Tell the lady: bishop takes f7, check. #sprecher:ambrose #stimmung:laechelt
 = ansage
 * [“Bishop takes f7, check.”]
 - Greta opens her eyes. #sprecher:erzaehler
-But it isn't even standing … #sprecher:greta #stimmung:ueberrascht
+But it isn't even there … #sprecher:greta #stimmung:ueberrascht
 Her lips move. #sprecher:erzaehler
-Yes. It's standing there. #sprecher:greta #stimmung:laechelt
+Yes, it is. It's there. #sprecher:greta #stimmung:laechelt
 Since move three. You see well, for a first day. #sprecher:greta #stimmung:laechelt
 {abschiedGesehen: -> greta_angebot}
 * [“I've got a friend. He sees for me.”]
@@ -110,17 +110,17 @@ Since move three. You see well, for a first day. #sprecher:greta #stimmung:laech
 -> greta_angebot
 
 === greta_angebot ===
-// Blindfold chess at the hut: against Ambrose until his farewell, on games evenings against Greta and
-// her friends (weg-crossroads-pinewood-blindabend.ink, author's wish 14.12.2026). Games evening is on
+// Blindfold chess at the hut: against Ambrose until his farewell, on game nights against Greta and
+// her friends (weg-crossroads-pinewood-blindabend.ink, author's wish 14.12.2026). Game night is on
 // even game days from 18 to 23 (dialogue variables spieleabendTag and stunde, app); otherwise Greta
-// offers to wait, and the clock jumps to 19:00 of the next games evening.
+// offers to wait, and the clock jumps to 19:00 of the next game night.
 ~ temp spieleabend = spieleabendTag and stunde >= 18 and stunde < 23
 {
 - spieleabend:
-    Games evening. The others are already at the fire. Pick one, or play me. #sprecher:greta #stimmung:laechelt
+    Game night. The others are already at the fire. Pick one, or play me. #sprecher:greta #stimmung:laechelt
 - abschiedGesehen:
     Greta pours coffee. #sprecher:erzaehler
-    Every second evening we sit here at the fire and play blindfold. Join us. #sprecher:greta #stimmung:laechelt
+    Every other evening we sit here at the fire and play blindfold. Join us. #sprecher:greta #stimmung:laechelt
 - else:
     Your friend plays, doesn't he? Sit down on the bench, the two of you. You call the moves, I'll write them down. #sprecher:greta #stimmung:laechelt
 }
@@ -132,7 +132,7 @@ Since move three. You see well, for a first day. #sprecher:greta #stimmung:laech
     Greta puts down her pencil. Tonight someone else keeps score. #sprecher:erzaehler
     ~ beginnePartie("wegCrossroadsPinewood.blindGreta")
     -> END
-+ {not spieleabend} [“I'll wait for the games evening.”]
++ {not spieleabend} [“I'll wait for game night.”]
     -> greta_warten
 + [“Not now.”]
     The cabin's been standing for a hundred years. It's not going anywhere. #sprecher:greta #stimmung:laechelt
@@ -147,7 +147,7 @@ Since move three. You see well, for a first day. #sprecher:greta #stimmung:laech
 - else:
     You sleep in the hut. The next day you help Greta stack wood until evening comes. #sprecher:erzaehler #uhr:19+1 #szenenbild:brueckeGretaHolz
 }
-Greta's friends are sitting at the fire. Games evening. #sprecher:erzaehler #szenenbild:aus
+Greta's friends are sitting at the fire. Game night. #sprecher:erzaehler #szenenbild:aus
 -> END
 
 === greta_nach_partie ===

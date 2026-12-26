@@ -273,7 +273,7 @@ Up here everything's dust. #sprecher:joss #stimmung:lacht
 -> END
 
 === aushang ===
-Notes hang on the school bulletin board: “Basketball Tuesdays”, “Summer bus schedule” and “School Falcon and Bison tournament, sign up with Ms. Vell.” #sprecher:erzaehler
+Notes hang on the school bulletin board: “Basketball Tuesdays,” “Summer bus schedule,” and “School Falcon and Bison tournament, sign up with Ms. Vell.” #sprecher:erzaehler
 {annekSchachGelernt:
     Below them, brand new and in marker: “Chess club, Fridays. Beginners welcome. The teacher too.” #sprecher:erzaehler
 }
@@ -387,7 +387,7 @@ But it doesn't. #sprecher:erzaehler
 -> END
 
 === schild_schule ===
-A signpost: “School 400 m.” Someone has drawn a little bison underneath. #sprecher:erzaehler
+A signpost: “School, 1/4 mile.” Someone has drawn a little bison underneath. #sprecher:erzaehler
 -> END
 
 === bus ===

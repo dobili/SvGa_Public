@@ -55,7 +55,7 @@ Imogen Rourke, lockkeeper. First the water, then the boat. #sprecher:imogen #sti
 -> tafel_angebot
 
 === tafel_angebot ===
-The footbridge is closed, autumn maintenance. Anyone who can keep an eye on two things at once may cross with me. #sprecher:imogen #stimmung:nachdenklich
+The footbridge is closed for fall maintenance. Anyone who can keep an eye on two things at once may cross with me. #sprecher:imogen #stimmung:nachdenklich
 Here's the board. #sprecher:imogen #stimmung:nachdenklich
 + [Solve the board]
     ~ beginneAufgaben("lockport.tafelSchleuse")
@@ -91,7 +91,7 @@ First the water, then the boat. Sometimes you have to wait until the chamber is 
     The footbridge is open again. Under the planks, the water rushes through the gate. #sprecher:erzaehler
     -> END
 }
-The footbridge railing lies unscrewed on the wall. A sign: “Autumn maintenance. Crossing only with the lockkeeper.” #sprecher:erzaehler
+The footbridge railing lies unscrewed on the wall. A sign: “Fall maintenance. Crossing only with the lockkeeper.” #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Kapitän Ruben am Kai (L1, L3)
@@ -122,7 +122,7 @@ A barge that doesn't sail is a house without people. #sprecher:ruben #stimmung:l
 === kahnrennen_angebot ===
 // Prüfrunde 25.12.2026 (N36): Kähne und Kinder sind nicht im Bild; Ruben erzählt, was nachher kommt.
 Later on, the kids from the quay are racing three toy barges, made of wood. #sprecher:ruben #stimmung:laechelt
-Finn built the big one. I'm the referee. Whoever hits two barges with one move at the board gets to fire the starting signal. #sprecher:ruben #stimmung:laechelt
+Finn built the big one. I'm the referee. Whoever hits two barges with one move at the board gets to give the starting signal. #sprecher:ruben #stimmung:laechelt
 + [To the chalkboard]
     ~ beginneAufgaben("lockport.kahnrennen")
     -> END
@@ -145,7 +145,7 @@ A letter? For me? #sprecher:ruben #stimmung:ueberrascht
 ~ postErledigt = true
 ~ lastkahnFrei = true
 Ruben reads, then laughs so loud the gulls take off. #sprecher:erzaehler
-A load of steel girders. As long as Joe's in charge, the Belle sails again. #sprecher:ruben #stimmung:froh
+A load of steel girders. As long as Joe's in charge, the Belle keeps sailing. #sprecher:ruben #stimmung:froh
 {ambroseDa():
     A letter can move a whole ship. #sprecher:ambrose #stimmung:laechelt
 }

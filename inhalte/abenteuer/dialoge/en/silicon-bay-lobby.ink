@@ -78,12 +78,12 @@ Have you been to Theo yet? He measures everyone – me too. #sprecher:victor #st
 === victor_berichte ===
 // Lektorat 20.11.2026: Nach „Noch nicht“ läuft die Einleitung nicht noch einmal.
 {speicherstiftErhalten:
-    {rivale} looks at the memory stick in your hand. #sprecher:erzaehler
+    {rivale} looks at the flash drive in your hand. #sprecher:erzaehler
     Have you looked at them? #sprecher:victor #stimmung:nachdenklich
     -> wahl
 }
 ~ speicherstiftErhalten = true
-{rivale} is standing in front of you, as if {rv_er} had been waiting for a while. Then {rv_er} holds out a memory stick. #sprecher:erzaehler
+{rivale} is standing in front of you, as if {rv_er} had been waiting for a while. Then {rv_er} holds out a flash drive. #sprecher:erzaehler
 The academy's game reports. Every game from last year, training and tournament. #sprecher:victor #stimmung:nachdenklich
 Take a look at them. #sprecher:victor #stimmung:nachdenklich
 * [“Why?”]
@@ -109,7 +109,7 @@ In the late afternoon the fog lifts. Dash points at the academy and tells you wh
 In training Nova plays at seventy-four percent, every week, all year. In tournaments, ninety-eight. #sprecher:erzaehler #musik:spannung
 Maybe she's better in tournaments. Some people are. #sprecher:juno #stimmung:nachdenklich
 * [“Not like this.”]
-- Move thirty-one, a final last fall: the king one square to the side, in the middle of an attack, for no reason. #sprecher:erzaehler
+- Move thirty-one, a tournament final from last fall: the king one square to the side, in the middle of an attack, for no reason. #sprecher:erzaehler
 The only move that wins. You only see it fourteen moves later. #sprecher:erzaehler
 * [“That one's too good.”]
 - Can a move be too good? #sprecher:juno #stimmung:ueberrascht
@@ -132,7 +132,7 @@ The raw data is in the server room. Theo knows the way, ask him. #sprecher:victo
 -> END
 
 === victor_alltag ===
-{~My father asked if you're any good, and I said “yes.” He didn't ask anything else.|{ausgangSiliconBayDash != "":I watched you play Dash|I've watched you play}: you laugh while you play. I never measured that.|Look out for Nova. I don't think she has a choice.} #sprecher:victor #stimmung:laechelt
+{~My father asked if you're any good, and I said “yes.” He didn't ask anything else.|{ausgangSiliconBayDash != "":I watched you play Dash|I've watched you play}: you laugh while you play. I never measured that.|Keep an eye on Nova. I don't think she has a choice.} #sprecher:victor #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Empfangsroboter
@@ -161,7 +161,7 @@ Please smile for the camera. #sprecher:empfangsroboter #stimmung:laechelt
 // erst nach der Bergstation kommt, erkennt die Schrift und braucht die Quest nicht mehr.
 {
 - notizbuchseiteFotografiert and victorSeiteGegeben:
-    The display case “Hale – Engineers since 1850.” The page missing here, you know it now. #sprecher:erzaehler
+    The display case “Hale – Engineers since 1850.” By now you know the page that's missing here. #sprecher:erzaehler
     -> END
 - notizbuchseiteFotografiert:
     The display case “Hale – Engineers since 1850.” The notebook lies open; the page is still missing. #sprecher:erzaehler

@@ -30,7 +30,7 @@ VAR versoehnungGesehen = false
     -> END
 }
 ~ holzturmGefunden = true
-You hold the lantern up to the sticking locker. At the back, under an old helmet, lies a rook of pale wood. #sprecher:erzaehler
+You hold the lantern up to the stuck locker. At the back, under an old helmet, lies a rook of pale wood. #sprecher:erzaehler
 ~ gibFund("holzturm")
 {
 - not ambroseDa():

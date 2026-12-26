@@ -371,7 +371,7 @@ It's the only result of the last two years that belongs to me. #sprecher:nova #s
 
 === aussage_lin ===
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 37): Vor der Bühne steht kein Tisch.
-Dr. Lin holds up the folder, and with it a white cardboard box with foam hollows. #sprecher:erzaehler
+Dr. Lin holds up the folder, and with it a white cardboard box with foam cutouts. #sprecher:erzaehler
 Seventy-four percent in training. Ninety-eight in tournaments. #sprecher:lin #stimmung:nachdenklich
 For four players, over two years. #sprecher:lin #stimmung:nachdenklich
 I signed their game reports. I never looked at them as closely as I would have demanded of any student. #sprecher:lin #stimmung:bitter
@@ -440,8 +440,8 @@ Kade Sterling shakes your hand without looking at you. He isn't unfriendly. #spr
 He just isn't there. #sprecher:erzaehler #stelle:held>15,19>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 45): Kein Funkprüfer auf der Karte; die Turnierleiterin hat das Prüfgerät (runde3_vorher) und kommt an den Tisch.
 At the edge the tournament director sweeps her detector, looks at the display and shakes her head. #sprecher:erzaehler #gehe:turnierleiterin>16,20
-She's searching at the ears. Since the girl testified, the others know that's where people look. #sprecher:ambrose #stimmung:nachdenklich
-Next to your cards lies one more that you didn't put there. “Mentor Move”, with a golden border. #sprecher:erzaehler
+She's checking their ears. Since the girl testified, the others know that's where people look. #sprecher:ambrose #stimmung:nachdenklich
+Next to your cards lies one more that you didn't put there. “Mentor Move,” with a golden border. #sprecher:erzaehler
 Just once. Today. #sprecher:ambrose #stimmung:laechelt
 If you call me, I'll come. If not, I'll watch. #sprecher:ambrose #stimmung:laechelt
 Either is fine with me. #sprecher:ambrose #stimmung:laechelt
@@ -682,7 +682,7 @@ Next to her is a paler patch against the wall, slender, buttoned up high. He is 
 You can't hear him. But you know he's smiling. #sprecher:erzaehler #pause:2
 {ausgangCapitalArenaFinale == "sieg":At the award ceremony the tournament director presses a trophy into your hands that is too big.|At the award ceremony you stand next to {rivale}, with a medal heavier than it looks.} The stands are on their feet. #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,8 #szenenbild:siegerehrung
 {ausgangCapitalArenaFinale == "sieg":The state championship goes to Maple Falls. Played honestly, from the first round to the final.|{ausgangCapitalArenaFinale == "remis":A draw in the final, so you share the title. Played honestly, from the first round to the final.|Second place in the state championship. Played honestly, from the first round to the final.}} #sprecher:turnierleiterin #stimmung:laechelt
-Played in the {ligapunkte() >= 22:gold league|{ligapunkte() >= 16:silver league|bronze league}}, with {ligapunkte()} points from the clubs. #sprecher:turnierleiterin #stimmung:laechelt
+Played in the {ligapunkte() >= 22:Gold League|{ligapunkte() >= 16:Silver League|Bronze League}}, with {ligapunkte()} points from the clubs. #sprecher:turnierleiterin #stimmung:laechelt
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 55): Um die Bühne stehen keine Leute.
 Mom comes over and holds you tight, for a long time. #sprecher:erzaehler #gehe:mama>held #szenenbild:aus
 I saw every move. The back rank too. #sprecher:mutter #stimmung:froh
@@ -796,7 +796,7 @@ From the stands, Nova's parents are looking over. Her mother has her hand over h
     I resigned before we came here. The club is in a basement. #sprecher:lin #stimmung:nachdenklich
     A space heater, not a single screen. #sprecher:lin #stimmung:nachdenklich
 - else:
-    We have a folder with us. After the preliminary round, then we'll talk. #sprecher:lin #stimmung:neutral
+    We have a folder with us. After the preliminary round, we'll talk. #sprecher:lin #stimmung:neutral
 }
 -> END
 
@@ -831,7 +831,7 @@ This makes our statement twice as weighty. I'll submit it today – thank you. #
 === turniertafel ===
 {
 - abschiedGesehen:
-    The tournament board has been wiped clean. Only at the very bottom it still says, in chalk: “Honestly played.” #sprecher:erzaehler
+    The tournament board has been wiped clean. Only at the very bottom it still says, in chalk: “Played honestly.” #sprecher:erzaehler
 - vorrundeGeschafft:
     On the board your name stands in the {ausgangCapitalArenaHalbfinale == "sieg":final|semifinal}. Underneath, in chalk: “Played honestly.” #sprecher:erzaehler
 - else:

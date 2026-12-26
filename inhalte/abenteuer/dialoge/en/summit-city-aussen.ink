@@ -167,7 +167,7 @@ Before the clouds come in? #sprecher:sol #stimmung:laechelt
         A saying card from the same series as your Pointer. You say the saying yourself, that's your business, not mine. #sprecher:ambrose #stimmung:laechelt
     }
 }
-{tageszeit == "abend" or tageszeit == "nacht":Another one? There is time before it is fully dark.|Another one? The sun will hold a while longer.} #sprecher:sol #stimmung:laechelt
+{tageszeit == "abend" or tageszeit == "nacht":Another one? There's still time before it's all the way dark.|Another one? The sun will hold a while longer.} #sprecher:sol #stimmung:laechelt
 + [“Another one.”]
     ~ beginnePartie("summitCity.sol")
     -> END

@@ -68,7 +68,7 @@ VAR testteamArenaGesehen = false
 
 === ankunft_zu_fuss ===
 {ankunftCapitalArenaGesehen:
-    The path from the lake ends at the forecourt of the Capital Arena. #sprecher:erzaehler #schwenk:ca7Arena
+    The path from the lake ends at the plaza outside the Capital Arena. #sprecher:erzaehler #schwenk:ca7Arena
     -> END
 }
 {not abeGetroffen:
@@ -251,7 +251,7 @@ The sun is low. He is so transparent now that you're no longer sure you can see 
 * [“I'm going to miss you.”]
 - I should hope so. I was a footnote long enough. #sprecher:ambrose #stimmung:laechelt
 I'd like to be missed by at least one person. #sprecher:ambrose #stimmung:laechelt
-And I'll miss you. Wherever one does that, where I'm going. #sprecher:ambrose #stimmung:nachdenklich
+And I'll miss you, too. However one does such things where I'm going. #sprecher:ambrose #stimmung:nachdenklich
 He steps back and makes a small, stiff bow. Like on the first day. #sprecher:erzaehler #gehe:ambrose>zurueck
 Ambrose Whitlock, at your service. It has been an honor, {held}. #sprecher:ambrose #stimmung:laechelt
 * [“Later?”]

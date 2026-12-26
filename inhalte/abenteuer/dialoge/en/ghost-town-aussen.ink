@@ -58,7 +58,7 @@ VAR steinZeile = ""
 
 === ankunft_zu_fuss ===
 {ankunftGhostTownGesehen:
-    The dusty road ends at Ghost Town's main street. #sprecher:erzaehler
+    The dusty road ends at Ghost Town's Main Street. #sprecher:erzaehler
     -> END
 }
 // Kapitel 56 (Roman): Die Farben gehen fort (T22); Ghost Town ohne Musik (S71). Ambrose erkennt
@@ -96,7 +96,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
 - fernpartieGespielt and not lagerfeuerGesehen and not arenaGesehen:
     The road runs east toward the lake. #sprecher:erzaehler
     Camp first! Mae wrote that they're saving the campfire for us. #sprecher:juno #stimmung:froh
-    Pinewood is beyond the dust road, twenty miles west. The championship doesn't start for a few days. #sprecher:mutter #stimmung:laechelt
+    Pinewood is beyond the dirt road, twenty miles west. The championship doesn't start for a few days. #sprecher:mutter #stimmung:laechelt
 - fernpartieGespielt and not ambroseSagtEsGesehen:
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): {held} stand am Ortsausgang, nicht auf den Stufen; er geht ans Ende des Gehsteigs, wo Ambrose wartet.
     The bus doesn't leave until morning. You walk once more to the end of the boardwalk. #sprecher:erzaehler #gehe:held>46,20
@@ -188,7 +188,7 @@ You tell her. She blushes. #sprecher:erzaehler #bild:aus
 // Plausibilität (11.12.2026): {rivale} wusste von Juno, wohin ihr fahrt (Bitte an der Bergstation).
 Since Crossroads, Juno has written to {rivale} every evening about where you're going. Last night's message said: Ghost Town. #sprecher:erzaehler
 ~ grabBusGekommen = true
-A long-distance bus stops at the stop at the end of main street, where hardly anything ever stops. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle #fahrzeug:ueberlandbus>ankunft>aus:victorBus>zu:50,24
+A long-distance bus pulls up at the bus stop at the end of Main Street, where hardly anything ever stops. #sprecher:erzaehler #klang:bus #schwenk:gt7Haltestelle #fahrzeug:ueberlandbus>ankunft>aus:victorBus>zu:50,24
 {rivalin:A girl|A boy} gets off with a backpack and a small old book. {rivale}. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 // Anwesenheit (28.11.2026): {rivale} geht sichtbar in den Saloon und steht danach dort (ghostTown.victor).
 // Nebenbei (29.11.2026): Das Gespräch endet, während er geht (vorher „Weiter“ 8 s gesperrt).
@@ -249,7 +249,7 @@ He studies his hand. It's more transparent than usual. #sprecher:erzaehler
 I think I could walk a few steps farther from the board than before. I haven't tried. #sprecher:ambrose #stimmung:nachdenklich
 * [“Why not?”]
 - Because I don't know whether I would come back. And there's one more thing I want to see. #sprecher:ambrose #stimmung:nachdenklich
-He comes to stand beside you, his feet in the dust. The fourth time he stays. #sprecher:erzaehler #gehe:ambrose>46,20
+He comes to stand beside you, his feet in the dust. The fourth time, he stays. #sprecher:erzaehler #gehe:ambrose>46,20
 You've been counting. #sprecher:erzaehler
 One more game. Yours. #sprecher:ambrose #stimmung:friedlich
 Against Hale's heir. In the great hall, in front of everyone. #sprecher:ambrose #stimmung:friedlich

@@ -23,12 +23,12 @@ VAR ausgangCapitalArenaFinale = ""
 === kreide5 ===
 {
 - kreideraetselBestanden:
-    The chalk knight points at the grate. You know the password now. #sprecher:erzaehler
+    The chalk knight points at the gate. You know the password now. #sprecher:erzaehler
     -> END
 - kreide5Gefunden:
     -> kreide_raetsel
 }
-Next to the roll-down grate, someone has drawn a knight on the pavement in chalk, still fresh. Below it, a small position. #sprecher:erzaehler
+Next to the roll-down gate, someone has drawn a knight on the pavement in chalk, still fresh. Below it, a small position. #sprecher:erzaehler
 ~ kreide5Gefunden = true
 ~ kreideTreffpunkte = kreideTreffpunkte + 1
 ~ gibFund("kreide5")
@@ -39,7 +39,7 @@ Next to the roll-down grate, someone has drawn a knight on the pavement in chalk
 
 === kreide_raetsel ===
 Beneath the position it says: “Two birds, one stone. The move is the word.” #sprecher:erzaehler
-A chalk arrow points at the grate in front of the stairs to the old subway station. #sprecher:erzaehler #schwenk:ubahn
+A chalk arrow points at the gate in front of the stairs to the old subway station. #sprecher:erzaehler #schwenk:ubahn
 + [Solve the position]
     ~ beginneAufgaben("capitalArena.kreideraetsel")
     -> END
@@ -49,15 +49,15 @@ A chalk arrow points at the grate in front of the stairs to the old subway stati
 === ubahn ===
 ~ ubahnOffen = kreideraetselBestanden and ausgangCapitalArenaFinale != "" and ausgangCapitalArenaFinale != "abgebrochen"
 {kreideraetselBestanden and not ubahnOffen:
-    You say the move through the grate. Someone laughs down below: “Correct.” #sprecher:erzaehler
+    You say the move through the gate. Someone laughs down below: “Correct.” #sprecher:erzaehler
     “But Chalk Night is after the championship. You'll be in then.” #sprecher:erzaehler
     -> END
 }
 {ubahnOffen:
-    You say the move through the grate. A hand pulls the chain off, and the grate rolls up. #sprecher:erzaehler
+    You say the move through the gate. A hand pulls the chain off, and the gate rolls up. #sprecher:erzaehler
     “Welcome to the Chalk Knights.” #sprecher:erzaehler
 - else:
-    The roll-down grate is shut, with chain and lock. From below you can hear clocks clicking. #sprecher:erzaehler
+    The roll-down gate is shut, with chain and lock. From below you can hear clocks clicking. #sprecher:erzaehler
     Without the password you won't get in. #sprecher:erzaehler
 }
 -> END

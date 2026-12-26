@@ -355,7 +355,7 @@ No more glass between you. He doesn't look at you, only at the board. #sprecher:
 - else:
     {endeWegRivertonIronwoodEli == "matt" or endeWegRivertonIronwoodEli == "aufgabe":Your king is down. Eli stares at it as if he'd broken something.|Your time is up. Eli stares at the clock as if he'd broken something.} Then he looks at you for the first time. #sprecher:erzaehler
 }
-“Another one,” he says. Out loud. It's the first word you've heard from him. #sprecher:erzaehler
+“Another one,” he says. Out loud. It's the first thing you've heard him say. #sprecher:erzaehler
 He hands you a piece of chalk from the windowsill, worn and short. On the glass he writes: “For the skippers. In case one comes by and I'm not here.” #sprecher:erzaehler
 ~ gibFund("kreideFenster")
 On the note on the door, he crosses out “Really.” #sprecher:erzaehler
@@ -363,7 +363,7 @@ On the note on the door, he crosses out “Really.” #sprecher:erzaehler
 -> END
 
 === waerterhaus_alltag ===
-{~On the window of the bridge keeper's house there's a new position in chalk. Below it, in Eli's handwriting: “Barge?”|The note on the door just says “Please knock.” now. “Really” is crossed out.|A folding board leans next to the door. On the glass are two columns of moves, one in a stranger's handwriting: a skipper has come through.} #sprecher:erzaehler
+{~On the window of the bridge keeper's house there's a new position in chalk. Below it, in Eli's handwriting: “Barge?”|The note on the door now just says “Please knock.” “Really” is crossed out.|A folding board leans next to the door. On the glass are two columns of moves, one in a stranger's handwriting: a skipper has come through.} #sprecher:erzaehler
 -> END
 
 === aussicht_tal ===
@@ -403,7 +403,7 @@ On the far side of the canal, opposite the bridge, a knight is drawn in chalk on
     -> END
 }
 Rd8. The king is stuck behind his own pawns: back-rank mate. #sprecher:erzaehler
-The password is “Rd8”. #sprecher:erzaehler
+The password is “Rd8.” #sprecher:erzaehler
 At the very bottom a small arrow, and next to it: “Rest stop.” #sprecher:erzaehler
 ~ gibFund("kreide1")
 ~ kreideTreffpunkte = kreideTreffpunkte + 1

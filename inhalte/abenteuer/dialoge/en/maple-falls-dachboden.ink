@@ -789,7 +789,7 @@ I'd have told him about Morphy, and he'd have fallen asleep. #sprecher:ambrose #
 // Lektorat 19.11.2026: Am Einzugstag ist noch nichts gefunden.
 {not (gefundenPavillonspringer or gefundenZahnrad or gefundenMuschelMitLoch or gefundenLeuchtturmlinse): The windowsill is still empty. There's room here for everything you'll find.|You look at everything you've found along the way. The room tells the story of the journey.} #sprecher:erzaehler
 {gefundenPavillonspringer: In front stands the knight from the pavilion, its mane chipped. #sprecher:erzaehler}
-{gefundenZahnrad: Next to it the little cog, dark with old oil. #sprecher:erzaehler}
+{gefundenZahnrad: Next to it the little gear, dark with old oil. #sprecher:erzaehler}
 {gefundenMuschelMitLoch: The shell with the hole. If you look through it, the whole garden looks round. #sprecher:erzaehler}
 {gefundenLeuchtturmlinse: On the far right, the lens from the lighthouse. It throws a small rainbow onto the wall. #sprecher:erzaehler}
 ~ zeigeFensterbank()

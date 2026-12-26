@@ -168,7 +168,7 @@ The pin lies on the table. A little copper cactus with a single blossom. #sprech
 Cards? #sprecher:tomas #stimmung:ueberrascht #bild:aus #gehe:tomas>held
 Only if you want. Then I'll comment. #sprecher:ambrose #stimmung:nachdenklich
 But you decide. #sprecher:ambrose #stimmung:nachdenklich
-I've learned what happens when it goes the other way round. #sprecher:ambrose #stimmung:still
+I've learned what happens when it goes the other way around. #sprecher:ambrose #stimmung:still
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 33): Mira hockt am Reifenstapel, sechs Felder vom Clubtisch; auf dem Stapel liegt ein Brett.
 Mira pulls the board off the stack of tires onto her knees and is already setting up. #sprecher:erzaehler
 - (wahl)
@@ -320,7 +320,7 @@ I never showed anyone the 1858 game. They only printed the result. #sprecher:amb
 * [“He was never polite. He was insufferable.”]
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 30): Der Held stand am Reifenstapel, vier Felder vom Clubtisch; er geht an den Tisch.
 - That hits home. On the club table, between a spark plug and a cookie tin, lies the position. #sprecher:erzaehler #gehe:held>8,5 #musik:ambrose.stolpert #erinnerung #bild:stellung1858_vorher
-White stands well. The pawn you could have taken and gone home. #sprecher:erzaehler
+White stands well. There's the pawn: you could have taken it and gone home. #sprecher:erzaehler
 And next to it, the open file. #sprecher:erzaehler
 There. The rook goes there. #sprecher:ambrose #stimmung:nachdenklich
 Now you, for Black. Look for what he looked for. #sprecher:ambrose #stimmung:nachdenklich
@@ -350,7 +350,7 @@ You look at the position after the bishop move. Before he got flustered – you 
     You count again. Knight, bishop, the queen, a pawn. #sprecher:erzaehler
     Against one bishop and a distant rook. #sprecher:erzaehler
 - else:
-    You have more attackers at the king. Knight, bishop, the queen, a pawn. #sprecher:erzaehler
+    You have more attackers around the king. Knight, bishop, the queen, a pawn. #sprecher:erzaehler
     Against one bishop and a distant rook. #sprecher:erzaehler
 }
 The sacrifice was right! #sprecher:mira #stimmung:ueberrascht #musik:mira
@@ -377,7 +377,7 @@ A hundred and sixty years, and a child with cookies tells me. In passing – in 
 - That makes it worse! #sprecher:ambrose #stimmung:lacht
 Mira looks over to see whether you've both gone mad, and decides it's none of her business. #sprecher:erzaehler #musik:ambrose.rein
 When it's quiet, he says one more thing. #sprecher:erzaehler
-Hale knew. That's why he said “unnecessary”, not “wrong.” #sprecher:ambrose #stimmung:nachdenklich
+Hale knew. That's why he said “unnecessary,” not “wrong.” #sprecher:ambrose #stimmung:nachdenklich
 He was always precise with words. #sprecher:ambrose #stimmung:nachdenklich
 He knew he had won a lost game because the other man lost his nerve. That wouldn't have let me sleep either. #sprecher:ambrose #stimmung:still
 -> END
@@ -437,7 +437,7 @@ You know who you'll send it to. #sprecher:erzaehler
 ->->
 
 === tomas_alltag ===
-{~Mira has already sacrificed three queens today. Two were correct.|An engine and an attack need the same thing: every part in the right place.|When you beat Mira, she's quiet for a day. Then she talks double.} #sprecher:tomas #stimmung:laechelt
+{~Mira has already sacrificed three queens today. Two were sound.|An engine and an attack need the same thing: every part in the right place.|When you beat Mira, she's quiet for a day. Then she talks double.} #sprecher:tomas #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Dot
@@ -674,7 +674,7 @@ Mira's waiting for her club match. But first something else. #sprecher:dot #stim
 // Pflichtpartie nach der Reihe (Wunsch des Autors 14.12.2026): Dot muss geschlagen werden, bevor
 // der Clubchef spielt (quests.json, Ausgang nur Sieg). Rückmeldung in clubpartien.dot_partie_danach.
 === dot_partie ===
-{ausgangDesertSpringsDotPartie == "": Double check and discovery, nice. Now let's play for real. I'm slow, but thorough.|Another? Sit down, I've got tea.} #sprecher:dot #stimmung:laechelt
+{ausgangDesertSpringsDotPartie == "": Double check and discovered attack, nice. Now let's play for real. I'm slow, but thorough.|Another? Sit down, I've got tea.} #sprecher:dot #stimmung:laechelt
 + [Sit down and play]
     ~ beginnePartie("desertSprings.dotPartie")
     -> END

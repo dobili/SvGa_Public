@@ -26,6 +26,10 @@ REISE_ZU_DRITT = "Nur nach einer Fahrt zu dritt; dann ist sie als Begleitung dab
 # Abenteuer 6: Eli zeigt sich nur am Fenster und in der Türöffnung (waerterhaus_zettel in der Ink-Datei).
 WAERTERHAUS = "Eli ist im Wärterhaus hinter Scheibe und Tür, nicht auf der Karte; so erzählt es der Text"
 
+KLETTERINNEN = (
+    "„Wren“ ist hier Wren Okoro (Figur wren am Fuß der Wand, seit 12.12.2026 mit Bild von S3), nicht "
+    "Tobias Wren; die Prüfung ordnet den Nachnamen Tobias zu"
+)
 GEPRUEFT: dict[str, str] = {
     "genannt:eli:weg-riverton-ironwood.waerterhaus_tuer@wegRivertonIronwood.bruecke": WAERTERHAUS,
     "genannt:eli:weg-riverton-ironwood.waerterhaus_klopfen@wegRivertonIronwood.bruecke": WAERTERHAUS,
@@ -75,7 +79,18 @@ GEPRUEFT: dict[str, str] = {
     "ort:Umkleide:ironwood-aussen.edna@ironwood.aussen": (
         "Edna preist die Laterne an: Die Umkleide im Werk ist finster; kein Schauplatz"
     ),
+    "ort:Garage:ironwood-kantine.big_joe_nach_kauf@ironwood.kantine": (
+        HINWEIS + ": Big Joe erzählt von seiner Garage; gespielt wird hier, zwischen den Kartons"
+    ),
     # Akt 3
+    # „Wren“ ist hier Wren Okoro, nicht Tobias Wren (Nachname in den Spieltexten).
+    "genannt:tobias:weg-delacroix-desert.ereignis_seilschaft@wegDelacroixDesert.felsbogen": KLETTERINNEN,
+    "genannt:tobias:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": KLETTERINNEN,
+    "handelt:tobias:weg-delacroix-desert.seilschaft_ende@wegDelacroixDesert.felsbogen": KLETTERINNEN,
+    "handelt:notzeltjunge:port-delacroix-turnhalle.vorwurf_stufen@portDelacroix.aussen": (
+        "Die Zeile nennt das Notzelt, aus dem Mama kommt, nicht den Jungen aus dem Notzelt (Name "
+        "der Figur seit Befund 15, 10.12.2026)"
+    ),
     "ort:Musikhaus:desert-springs-aussen.bahnhof_ende@desertSprings.aussen": (
         "Mama erzählt Neuigkeiten aus Port Delacroix; kein Schauplatz"
     ),
@@ -129,26 +144,6 @@ GEPRUEFT: dict[str, str] = {
     )
 }
 
-# Abhilfe braucht ein Bild oder eine Karte, die es noch nicht gibt (28.11.2026).
-KLETTERINNEN = (
-    "„Wren“ ist hier Wren Okoro (Figur wren am Fuß der Wand, seit 12.12.2026 mit Bild von S3), nicht "
-    "Tobias Wren; die Prüfung ordnet den Nachnamen Tobias zu"
-)
-GARAGE = (
-    "Big Joes Garage (neuer Clubort nach dem Verkauf) hat keine Karte; Feier und Revanche nach dem "
-    "Kauf erzählen die Garage, spielen aber in der leeren Kantine (Hank und Priya sind dann fort). "
-    "Vorschlag: Karte ironwood.garage (Bauauftrag) oder Feier und Revanche zwischen den Kartons"
-)
-
-GEMELDET: dict[str, str] = {
-    # „Wren“ ist hier Wren Okoro, nicht Tobias Wren (Nachname in den Spieltexten).
-    "genannt:tobias:weg-delacroix-desert.ereignis_seilschaft@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "genannt:tobias:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "handelt:tobias:weg-delacroix-desert.seilschaft_ende@wegDelacroixDesert.felsbogen": KLETTERINNEN,
-    "ort:Garage:ironwood-kantine.big_joe_nach_kauf@ironwood.kantine": GARAGE,
-    "ort:Garage:ironwood-kantine.big_joe_nach_sieg@ironwood.kantine": GARAGE,
-    "handelt:notzeltjunge:port-delacroix-turnhalle.vorwurf_stufen@portDelacroix.aussen": (
-        "Die Zeile nennt das Notzelt, aus dem Mama kommt, nicht den Jungen aus dem Notzelt (Name "
-        "der Figur seit Befund 15, 10.12.2026)"
-    ),
-}
+# Stellen, die auf eine Entscheidung oder ein Bild warten. Seit 26.12.2026 leer: Die Revanche nach dem Kauf
+# spielt zwischen den Kartons (Akt 2), die übrigen vier waren Verwechslungen und stehen in GEPRUEFT.
+GEMELDET: dict[str, str] = {}

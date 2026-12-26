@@ -69,7 +69,7 @@ Your mother was the quietest child on the street. Except when she won. #sprecher
 Then you could hear her all the way to the factory gate. #sprecher:omaRuth #stimmung:laechelt
 Joe says in thirty years he never had another one like her. Then came the final. #sprecher:omaRuth #stimmung:nachdenklich
 She missed something, a bishop. #sprecher:omaRuth #stimmung:nachdenklich
-She came home and carried the case with the pieces down to the cellar. #sprecher:omaRuth #stimmung:traurig
+She came home and carried the case with the pieces down to the basement. #sprecher:omaRuth #stimmung:traurig
 * [“And Big Joe?”]
 - Joe waited three days, then he rang the bell. I told him she didn't want to see anyone. #sprecher:omaRuth #stimmung:bitter
 He thought he was giving her time. She thought he was disappointed. #sprecher:omaRuth #stimmung:nachdenklich

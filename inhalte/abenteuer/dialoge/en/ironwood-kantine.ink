@@ -267,7 +267,7 @@ For the pin, pal? On my steel board. #sprecher:bigJoe #stimmung:laechelt
 {clubkampfIronwoodNadel > 0:
     ~ clubkampfIronwoodNadel = nadelIronwood
     Big Joe pins the better pin on you. #sprecher:erzaehler #klang:fanfare
-    A better pin, pal. {kaufGesehen:In the garage it counts just the same.|On my steel board, every one counts.} #sprecher:bigJoe #stimmung:froh
+    A better pin, pal. {kaufGesehen:It counts between moving boxes, too.|On my steel board, every one counts.} #sprecher:bigJoe #stimmung:froh
     -> END
 }
 ~ clubkampfIronwoodNadel = nadelIronwood
@@ -308,7 +308,7 @@ Big Joe stands between the boxes, tearing off packing tape. The sound echoes thr
     -> feier
 + {nadelIronwood < 3} [“Rematch for a better pin?”]
     ~ revancheIronwood = true
-    Always, pal. Come on to the garage, the steel board's already there. #sprecher:bigJoe #stimmung:laechelt
+    Always, pal. The big steel board's already in the garage. For the two of us, the small one here will do. #sprecher:bigJoe #stimmung:laechelt
     ~ beginnePartie("ironwood.clubkampf")
     -> END
 + [“See you later, Big Joe.”]
@@ -650,7 +650,7 @@ Another shift? #sprecher:hank #stimmung:neutral
 - not priyaGetroffen:
     ~ priyaGetroffen = true
     A young woman with a hard hat and a notebook waves at you. In the notebook: bridges and chess diagrams. #sprecher:erzaehler
-    {bigJoeGetroffen:I'm Priya, the one with the statics. Work-study student.|Priya. Work-study student.} #sprecher:priya #stimmung:froh
+    {bigJoeGetroffen:I'm Priya, the one with the statics. Co-op student.|Priya. Co-op student.} #sprecher:priya #stimmung:froh
     I want to build bridges someday. And skewers are like a statics calculation! #sprecher:priya #stimmung:laechelt
     {reiheHankBestanden: -> priya_reihe}
     But Hank first. Big Joe wants it that way. #sprecher:priya #stimmung:laechelt

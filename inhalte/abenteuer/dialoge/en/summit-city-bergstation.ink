@@ -90,7 +90,7 @@ You still have my game reports. Look at them before everything else happens. #sp
 
 === victor_vorher ===
 {rivale} is standing outside at the railing of the platform, listening to something through an earpiece. Seeing you, {rivale} takes it out. #sprecher:erzaehler
-Not now. I have preparation. #sprecher:victor #stimmung:bitter
+Not now. I have to prepare. #sprecher:victor #stimmung:bitter
 My trainer says I'm not allowed to play anyone who isn't in the plan. #sprecher:victor #stimmung:bitter
 -> END
 

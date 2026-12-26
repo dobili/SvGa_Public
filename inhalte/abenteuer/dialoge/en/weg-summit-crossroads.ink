@@ -70,7 +70,7 @@ Between the steaming pools stands {bellVorgestellt:Bell|a ranger} in a wide-brim
 // (Lesefassung 18.11.2026: Sonst lief bei jeder Nachfrage der ganze Auftakt noch einmal).
 === bell_regel ===
 ~ varianteAtomschachGelernt = true
-Atomic chess. Every capture sets off an explosion: the capturing piece and all pieces around the square fly off the board, your own too, only pawns don't. #sprecher:bell #stimmung:laechelt
+Atomic Chess. Every capture sets off an explosion: the capturing piece and all pieces around the square fly off the board, your own too, only pawns don't. #sprecher:bell #stimmung:laechelt
 So you count first. Who's attacking, who's defending, what goes up in the air with it. #sprecher:bell #stimmung:nachdenklich
 ->->
 
@@ -359,7 +359,7 @@ On the info board of the ranger hut hangs an application with the Perfect Move l
     ~ bellVorgestellt = true
     A ranger in a wide-brimmed hat stops next to you. Her name tag says “Bell.” #sprecher:erzaehler
 }
-Over my dead body. And over the bisons'. #sprecher:bell #stimmung:bitter
+Over my dead body. And over the bison's. #sprecher:bell #stimmung:bitter
 {not abschiedGesehen:
     Anyone who wants to cool calculating machines with geysers needs a great many of them. #sprecher:ambrose #stimmung:laechelt
 }

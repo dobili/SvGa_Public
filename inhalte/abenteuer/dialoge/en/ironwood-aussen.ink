@@ -204,7 +204,7 @@ You can already hear the bus to Silicon Bay coming along the highway. #sprecher:
 I'm on night shift. All week. #sprecher:mutter #stimmung:nachdenklich
 Otherwise I'd come along. Juno, you keep an eye out. #sprecher:mutter #stimmung:nachdenklich
 I always keep an eye out. #sprecher:juno #stimmung:laechelt
-You lose your hat when you're wearing it. #sprecher:mutter #stimmung:lacht
+You'd lose your hat while you were wearing it. #sprecher:mutter #stimmung:lacht
 But I notice. #sprecher:juno #stimmung:laechelt
 Mom pulls you close, quick and tight. Since her game at the steel board she does that more often. #sprecher:erzaehler
 Take a good look at everything. And don't believe everything that glitters. #sprecher:mutter #stimmung:nachdenklich

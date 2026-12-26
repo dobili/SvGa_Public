@@ -523,7 +523,7 @@ The note is still on the box. Underneath, someone has taped an apple seed. #spre
 -> END
 
 === apfelstand_d ===
-The cash box is right, the note still hangs there. Next to it, a newspaper clipping in a plastic sleeve. #sprecher:erzaehler
+The cash box adds up, and the note is still there. Next to it, a newspaper clipping in a plastic sleeve. #sprecher:erzaehler
 A photo of the jogger, arms raised, a finish tape behind her. She herself isn't here today. #sprecher:erzaehler
 -> END
 
@@ -534,7 +534,7 @@ A photo of the jogger, arms raised, a finish tape behind her. She herself isn't 
 {adaGetroffen: -> ada_alltag}
 ~ adaGetroffen = true
 Next to the stall stands a woman in rubber boots, two buckets at her feet. #sprecher:erzaehler
-The cash box is almost always right. Almost. #sprecher:ada #stimmung:laechelt
+The cash box almost always adds up. Almost. #sprecher:ada #stimmung:laechelt
 She looks out at the field. #sprecher:erzaehler
 Three crows, two scarecrows. Who wins? #sprecher:ada #stimmung:laechelt #klang:kraehen
 * [“The crows. Three against two.”]
@@ -552,7 +552,7 @@ Gate shut when you leave. #sprecher:ada #stimmung:neutral
 
 === ada_alltag ===
 {
-- nadelRiverton > 0: The cash box is right. I'll leave the note up anyway. #sprecher:ada #stimmung:laechelt
+- nadelRiverton > 0: The cash box adds up. I'll leave the note up anyway. #sprecher:ada #stimmung:laechelt
 You never know. #sprecher:ada #stimmung:laechelt
 - nadelCedarCreek > 0: The note's up. Let's see who reads it. #sprecher:ada #stimmung:nachdenklich
 - else: Three crows, two scarecrows. Like I said: the crows win. #sprecher:ada #stimmung:laechelt

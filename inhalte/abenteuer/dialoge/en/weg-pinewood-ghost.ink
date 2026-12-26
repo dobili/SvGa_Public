@@ -30,7 +30,7 @@ VAR finchBauerEGezaehlt = false
 === juniper ===
 {not amplatz: -> juniper_unterwegs}
 {juniperGetroffen:
-    {~Three checks, three echoes. Then the game is over.|The rope holds. So does the board.|Beyond the dust road lies Ghost Town. Nobody lives there, almost nobody.} #sprecher:juniper #stimmung:laechelt
+    {~Three checks, three echoes. Then the game is over.|The rope holds. So does the board.|Beyond the dirt road lies Ghost Town. Nobody lives there, almost nobody.} #sprecher:juniper #stimmung:laechelt
     -> juniper_angebot
 }
 ~ juniperGetroffen = true
@@ -41,7 +41,7 @@ Whoever gives check three times wins. #sprecher:juniper #stimmung:laechelt
 With every check we shout out loud. When the third echo has died away, it's over. #sprecher:juniper #stimmung:laechelt
 They call their moves to each other and wait for the echo before the next one moves. A strange, beautiful game. #sprecher:erzaehler #geraeusch:canyonrand
 {not abschiedGesehen:
-    But Ambrose has gone quiet. He is looking east, where the dust road disappears. #sprecher:erzaehler
+    But Ambrose has gone quiet. He is looking east, where the dirt road disappears. #sprecher:erzaehler
 }
 -> juniper_angebot
 

@@ -364,7 +364,7 @@ A big billboard: “King's Diner – 2 miles.” The diner is barely two hundred
 -> END
 
 === motelschild ===
-The neon sign of the Starlight Motel hums. “VACANCY”, and the V flickers. #sprecher:erzaehler
+The neon sign of the Starlight Motel hums. “VACANCY,” and the V flickers. #sprecher:erzaehler
 -> END
 
 === aussicht ===

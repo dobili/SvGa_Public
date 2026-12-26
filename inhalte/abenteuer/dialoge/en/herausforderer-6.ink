@@ -302,7 +302,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 === bot_igor_erst ===
 ~ getroffenBotIgor = true
 A slim young man with blond hair and a turquoise shirt pulls a list from his pants pocket, counts half aloud and ticks off numbers. #sprecher:erzaehler
-Igor, harbor master. I count crates. Whatever isn't on any list belongs to me. #sprecher:botIgor #stimmung:laechelt
+Igor, harbormaster. I count crates. Whatever isn't on any list belongs to me. #sprecher:botIgor #stimmung:laechelt
 It's the same at the board. A pawn standing alone is cargo without an owner. I take it. #sprecher:botIgor #stimmung:laechelt
 My wife Miriam says I should check first whether the pawn is poisoned. Sometimes I listen to her too late. #sprecher:botIgor #stimmung:laechelt
 -> bot_igor_rat ->
@@ -711,7 +711,7 @@ Back again? Fill her up, or a game? #sprecher:botFrauWagner #stimmung:laechelt
 - einschaetzungGrob == "leichter":
     She drives straight into the endgame like a coach on a straight road. Ask her questions in the middlegame, before she can turn off. #sprecher:ambrose #stimmung:nachdenklich
 - einschaetzungGrob == "gleich":
-    A landlady with a clear head, like the postmistresses in my day. Keep your pieces; her endgame is better than yours. #sprecher:ambrose #stimmung:nachdenklich
+    An innkeeper with a clear head, like the postmistresses in my day. Keep your pieces; her endgame is better than yours. #sprecher:ambrose #stimmung:nachdenklich
 - else:
     She trades down and outcalculates you in the endgame. Learn the simple endgames first, then we'll talk again. #sprecher:ambrose #stimmung:nachdenklich
 }
@@ -793,7 +793,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 ~ getroffenBotGuenter = true
 An old man in running shoes jogs in place, eager to get going again. #sprecher:erzaehler
 Günter! Eighty years old and not one bit slower! #sprecher:botGuenter #stimmung:laechelt
-I move fast and attack. Whoever checks too long misses the streetcar. #sprecher:botGuenter #stimmung:laechelt
+I move fast and attack. Whoever thinks too long misses the streetcar. #sprecher:botGuenter #stimmung:laechelt
 My old friend Vogel sits over on Pelican Island waiting for the endgame. I don't wait for anything. #sprecher:botGuenter #stimmung:laechelt
 -> bot_guenter_rat ->
 -> bot_guenter_angebot

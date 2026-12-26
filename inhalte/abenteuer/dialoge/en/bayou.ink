@@ -43,7 +43,7 @@ VAR abschiedGesehen = false
 ~ theronGetroffen = true
 A flat airboat with a giant propeller is tied up at the dock. A man with flying goggles on his forehead waves. #sprecher:erzaehler
 Theron. I take folks through the bayou. #sprecher:theron #stimmung:laechelt
-In the mornings, when the fog is down, we play fog chess. #sprecher:theron #stimmung:laechelt
+In the mornings, when the fog is down, we play Fog Chess. #sprecher:theron #stimmung:laechelt
 -> theron_regel ->
 {not abschiedGesehen:
     Just like life: you never see the whole board. But you move anyway. #sprecher:ambrose #stimmung:friedlich
@@ -110,7 +110,7 @@ In the fog you call instead of looking. Then the others answer, and you know whe
 }
 ~ bayouNebelGesehen = true
 {tageszeit == "morgen":Thick fog lies over the water. Somewhere something splashes, somewhere a bird calls.|Shreds of the morning fog still hang between the cypresses. Somewhere something splashes, somewhere a bird calls.} #sprecher:erzaehler
-{tageszeit == "morgen":You can barely see three boat lengths. That's roughly what fog chess feels like.|In the mornings, they say here, you can barely see three boat lengths. That's roughly what fog chess feels like.} #sprecher:erzaehler
+{tageszeit == "morgen":You can barely see three boat lengths. That's roughly what Fog Chess feels like.|In the mornings, they say here, you can barely see three boat lengths. That's roughly what Fog Chess feels like.} #sprecher:erzaehler
 -> END
 
 === zurueck_delacroix ===
@@ -256,7 +256,7 @@ A little tin finch hangs from the fish trap at the dock. Stuck between the meshe
 {
 - tageszeit == "tag":
     {theronGetroffen:Theron|A man with flying goggles on his forehead} is standing at the table in the crawfish shack, peeling crawfish. #sprecher:erzaehler
-    Lunch. Peeling crawfish is like fog chess: you feel more than you see. #sprecher:theron #stimmung:laechelt
+    Lunch. Peeling crawfish is like Fog Chess: you feel more than you see. #sprecher:theron #stimmung:laechelt
 - else:
     {theronGetroffen:Theron|A man with flying goggles on his forehead} is standing at the far end of the dock, watching the evening mist. #sprecher:erzaehler
     The propeller's asleep. Tomorrow morning in the fog again. #sprecher:theron #stimmung:laechelt

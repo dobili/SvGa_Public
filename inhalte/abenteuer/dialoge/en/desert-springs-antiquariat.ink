@@ -138,7 +138,7 @@ He waited for me and I for him. And each of us thought the other was keeping sil
 * [“Like Big Joe and Mom.”]
 - Like half the world, I'm afraid. #sprecher:ambrose #stimmung:laechelt
 On the back there are four moves, neatly one below the other. #sprecher:erzaehler
-Twenty-nine to thirty-two. As a check. #sprecher:ambrose #stimmung:nachdenklich
+Twenty-nine to thirty-two. To be sure. #sprecher:ambrose #stimmung:nachdenklich
 So that we'd set up the same position when I arrived. #sprecher:ambrose #stimmung:nachdenklich
 Two envelopes on the same Tuesday. The one with the move arrived. #sprecher:ambrose #stimmung:bitter
 {umschlagGeoeffnet:The one with the invitation sat empty in a mailbag.|The invitation was never sent.} #sprecher:ambrose #stimmung:bitter

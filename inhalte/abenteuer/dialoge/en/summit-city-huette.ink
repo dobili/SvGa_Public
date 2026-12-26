@@ -374,7 +374,7 @@ That is no small thing. Against her you see that once a year. #sprecher:ambrose 
 // noch eine Weiterleitung hierher ohne Verweis, ist am 16.11.2026 entfallen.)
 === ward_bleib ===
 ~ wardBleibGesehen = true
-Stay. The dragon festival starts down in town tonight. It lasts all week. #sprecher:ward #stimmung:neutral #uhr:abend
+Stay. The Dragon Festival starts down in town tonight. It lasts all week. #sprecher:ward #stimmung:neutral #uhr:abend
 Half the town is playing with a piece that doesn't exist. #sprecher:ward #stimmung:neutral
 Big Joe called me. Said a kid was coming who counts before capturing and sacrifices anyway. #sprecher:ward #stimmung:neutral
 Said the kid was Laurie's. #sprecher:ward #stimmung:neutral
@@ -641,7 +641,7 @@ That doesn't hold. That can't possibly hold. #sprecher:ward #stimmung:nachdenkli
 - She no longer hears you. She sets up the pieces without looking. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 14): das Feuer brennt im Bild weiter; kalter Tee ohne Tassen im Bild.
 // Befund 9 des Autors (10.12.2026): Die Nacht vergeht sichtbar (Szenenbild), bevor der Morgen kommt.
-All night the fire crackles in the hearth. Ward pushes the pieces back and forth, and you fall asleep over it. #sprecher:erzaehler #szenenbild:brueckeWardKamin #licht:nacht #uhr:nacht
+All night the fire crackles in the hearth. Ward pushes the pieces back and forth, and you fall asleep watching. #sprecher:erzaehler #szenenbild:brueckeWardKamin #licht:nacht #uhr:nacht
 In the morning she's still sitting exactly the same way. She has kept the fire going all night. #sprecher:erzaehler #uhr:morgen #szenenbild:aus
 She hasn't touched her tea; it went cold long ago. #sprecher:erzaehler
 It holds. With a quiet king move – that old cable car conductor. #sprecher:ward #stimmung:lacht
@@ -655,7 +655,7 @@ It holds. With a quiet king move – that old cable car conductor. #sprecher:war
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 3): Haraldsen sitzt am Clubtisch.
     {angesprochen:An old man with a white beard, in a thick Norwegian sweater and wool cap, comes over from the board, a half-polished rook in his hand.|An old man with a white beard, in a thick Norwegian sweater and wool cap, sits at the board, polishing a rook.} #sprecher:erzaehler
     Haraldsen. I've run the cable car since it was built. #sprecher:haraldsen #stimmung:laechelt
-    And I've played rook endgames as long as I can remember. #sprecher:haraldsen #stimmung:laechelt
+    And I've played rook endgames for as long as I can remember. #sprecher:haraldsen #stimmung:laechelt
 }
 A rook behind the passed pawn. Like a cable behind the gondola. #sprecher:haraldsen #stimmung:laechelt #brett:turmhinterfreibauer
 It pushes and it holds, both at once. #sprecher:haraldsen #stimmung:laechelt

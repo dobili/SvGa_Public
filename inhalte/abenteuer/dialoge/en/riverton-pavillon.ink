@@ -169,7 +169,7 @@ Haste is his horse. Don't climb on with him. #sprecher:ambrose #stimmung:nachden
     Slick grins, crooked, with one corner of his mouth. #sprecher:erzaehler #schwenk:slick
     Okafor's spoiled you. #sprecher:slick #stimmung:lacht
     Fine. Long, then. #sprecher:slick #stimmung:laechelt
-    Something ought to stay with us, after all. #sprecher:slick #stimmung:laechelt
+    Something of this ought to last, after all. #sprecher:slick #stimmung:laechelt
 * [“Blitz. Three minutes.”]
     Brave. Or dumb. #sprecher:slick #stimmung:froh
     We'll find out. #sprecher:slick #stimmung:froh

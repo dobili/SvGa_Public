@@ -207,7 +207,7 @@ Two cliques are quiet. It's getting calmer. #sprecher:erzaehler
     ~ gibKarte("kuehlerKopf")
     The card “Cool Head” is yours now. #sprecher:erzaehler
 - else:
-    The clique is worth a hundred coins. You already have “Cool Head.” #sprecher:erzaehler
+    You get a hundred coins for beating the clique. You already have “Cool Head.” #sprecher:erzaehler
 }
 {junoDabei():
     Juno has been watching the whole time and can't hold it in any longer. #sprecher:erzaehler
@@ -236,7 +236,7 @@ Nice chess won. I'm gluing this in, with extra glitter. #sprecher:juno #stimmung
 // Plausibility act 2 (11.12.2026): Zane knows club and glitter notebook because he looks: the pin
 // on the jacket, Juno next to {held} or seen with {held} at the station earlier.
 Maple Falls, says the pin on your jacket. You're from that club. The ones with all the thinking time. #sprecher:zane #stimmung:lacht
-I'm Zane. Three minutes, not a second more. You still play with thinking time like grandpa, right? #sprecher:zane #stimmung:lacht
+I'm Zane. Three minutes, not a second more. You still play with thinking time, like somebody's grandpa, right? #sprecher:zane #stimmung:lacht
 {junoDabei():And your friend there with the glitter notebook glues the games in, right? Cute. Nice, boring, waiting-room chess.|And your friend with the glitter notebook, saw her with you earlier, glues the games in, right? Cute. Nice, boring, waiting-room chess.} #sprecher:zane #stimmung:lacht
 -> zane_gegen ->
 -> clique ->
@@ -771,7 +771,7 @@ Jojo chews and looks away. #sprecher:erzaehler
 ~ bullyMikaGetroffen = true
 ~ bullyMikaAngesprochen = bullyMikaAngesprochen + 1
 A girl with a pink streak holds her phone in your face. #sprecher:erzaehler
-Hi, chat! I'm Mika, and this here is a club kid. Let's see how long they last. #sprecher:mika #stimmung:grossspurig
+Hi, chat! I'm Mika, and this here is a chess club kid. Let's see how long they last. #sprecher:mika #stimmung:grossspurig
 -> gegenstimme ->
 {not bullyRaeGetroffen and not bullyBrickGetroffen: -> clique ->}
 -> mika_angebot
@@ -817,7 +817,7 @@ Hi, chat! I'm Mika, and this here is a club kid. Let's see how long they last. #
 }
 ~ bullyMikaSiegBesprochen = true
 Mika lowers her phone. #sprecher:erzaehler
-Okay. We'll cut that out. #sprecher:mika #stimmung:nachdenklich
+Okay. We'll edit that part out. #sprecher:mika #stimmung:nachdenklich
 -> clique_sieg ->
 -> END
 

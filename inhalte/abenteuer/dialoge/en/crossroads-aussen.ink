@@ -131,7 +131,7 @@ She moves on all three boards in a row without looking. #sprecher:erzaehler #mus
 // Prüfrunde 24.12.2026: Nach dem Finale ist die Fahrt zur Meisterschaft vorbei.
 {abschiedGesehen: -> big_joe_danach}
 Pal! #sprecher:bigJoe #stimmung:froh
-It takes Big Joe a while to get out of the bus. Then he lifts you up. #sprecher:erzaehler
+It takes Big Joe a while to get off the bus. Then he lifts you up. #sprecher:erzaehler
 Just like that, backpack and all. #sprecher:erzaehler
 Eight! I heard! #sprecher:bigJoe #stimmung:lacht
 Ward! She took me apart in sixty moves back in nineteen eighty-eight. #sprecher:bigJoe #stimmung:lacht
@@ -143,7 +143,7 @@ In my garage. Twelve guys, one space heater. #sprecher:bigJoe #stimmung:nachdenk
 The tables in the cafeteria light up, I heard. Nobody goes. #sprecher:bigJoe #stimmung:nachdenklich
 The steel board's on the workbench. And next to it, the trophy from two thousand one. #sprecher:bigJoe #stimmung:laechelt
 Your mother said it should stand where people can see it. #sprecher:bigJoe #stimmung:laechelt
-In the bus, Hank and Priya are still asleep, heads against the window. Hank snores, which for him is a speech. #sprecher:erzaehler
+On the bus, Hank and Priya are still asleep, heads against the window. Hank snores, which for him is a speech. #sprecher:erzaehler
 -> END
 
 === big_joe_danach ===

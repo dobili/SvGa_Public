@@ -487,7 +487,7 @@ Down south, where I grew up, it snowed once in ten years, and then the whole tow
 
 === blick_wegIronwoodSilicon_glasbruecke_glas ===
 {ambroseFehlt(): -> END}
-A bridge of glass. I can see between my feet, and usually I only know that from myself. #sprecher:ambrose #stimmung:ueberrascht
+A bridge of glass. I can see straight down between my feet. Usually the only thing I can see through is myself. #sprecher:ambrose #stimmung:ueberrascht
 Down there a river of wagons flows. Eight rows, and nobody greets anybody. #sprecher:ambrose #stimmung:nachdenklich
 * [Just don't look down. #gedanke]
     Excellent advice. I'll give it back to you at the next bad endgame. #sprecher:ambrose #stimmung:lacht
@@ -697,7 +697,7 @@ So time can leave something beautiful behind too. That comforts someone like me.
 === blick_sternwarte_felsnase_sterne ===
 {ambroseFehlt(): -> END}
 So much sky. In New Orleans the gas lamps swallowed half the stars at night. #sprecher:ambrose #stimmung:ueberrascht
-Up here surely none is missing at night. One wants to take off one's hat. #sprecher:ambrose #stimmung:friedlich
+Up here, I daresay, not one is missing. One wants to take off one's hat. #sprecher:ambrose #stimmung:friedlich
 * [Do you know the constellations? #gedanke]
     The Big Dipper, and two I made up myself. One was called the Hanging Bishop. #sprecher:ambrose #stimmung:lacht
 * [Does anyone play chess up there? #gedanke]
@@ -789,7 +789,7 @@ Sand below, earth already up here. We're changing seasons on foot. #sprecher:amb
     Breathe for me too. Then at least one of us has earned it. #sprecher:ambrose #stimmung:lacht
 * [It's getting cooler. #gedanke]
     Good. A cool head calculates further, they say. I never tried it. #sprecher:ambrose #stimmung:lacht
-* [What's that grid in the road? #gedanke]
+* [What's that grate in the road? #gedanke]
     A fence that lies down instead of standing. The cows don't dare cross it. I hardly dare to, either. #sprecher:ambrose #stimmung:laechelt
 - -> END
 

@@ -160,7 +160,7 @@ Before you play me, Theo and Nova will test you. That's the custom here. #sprech
 
 === lin_schweigen ===
 ~ schweigenErklaert = true
-You've passed the series. Tomorrow evening we play. #sprecher:lin #stimmung:laechelt
+You've passed the puzzles. Tomorrow evening we play. #sprecher:lin #stimmung:laechelt
 // Spieltest Akt 3 (8.12.2026, Bündel A): „Heute Abend“ und gleich danach die Partie um 9 Uhr.
 // Befund 9 des Autors (10.12.2026): Auch der Zweig mit Dashs Karte springt sonst ohne Bild in den Abend.
 // Rückfrage Hauptchat (23.12.2026): Mittags bestanden hieß „Heute Abend“, und danach begann der Vormittag

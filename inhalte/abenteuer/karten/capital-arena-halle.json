@@ -3994,19 +3994,19 @@
     },
     {
      "id": 87,
-     "name": "mf14Muelleimer",
+     "name": "ca30MuelleimerDeckel",
      "type": "moebel",
      "x": 288,
      "y": 320,
      "width": 16,
-     "height": 32,
+     "height": 16,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 344
+       "value": 328
       },
       {
        "name": "kollision",

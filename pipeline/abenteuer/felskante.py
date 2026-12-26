@@ -53,12 +53,9 @@ WANDROLLEN = frozenset({"kante", "wand", "fuss"})
 
 # Probe 10.12.2026: Der Zeichner ließ den Streifen an diesen Stellen testweise weg; alle 68 Felskarten
 # blieben pixelgleich (Felsplastik und Fuß decken ihn). Sichtbar ist dort der Umriss am Bandende.
-PIXELGLEICH = "unsichtbar: Streifen weggelassen, Bild pixelgleich (Probe 10.12.2026)"
 
 # „szene:x,y:art“ → Grund.
-GEPRUEFT: dict[str, str] = {
-    "weg-pinewood-ghost-canyonrand:142,19:vor_suedwand": PIXELGLEICH,
-}
+GEPRUEFT: dict[str, str] = {}
 
 
 @dataclass(frozen=True)

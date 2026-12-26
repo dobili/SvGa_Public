@@ -145,7 +145,9 @@ def ohne_feine_fassung() -> list[str]:
 # Dazu mit fein 2,5 die übrigen groben Bilder aus Paket B (Glastüren und helle Türen nach Süden, Nischenbank,
 # Durchreiche, Theken, Loren, Granitquader, Abhangtreppe, Gondel, Lieferroboter, Münzfernglas, Zuschauerbank,
 # Leiterwagen) und mit fein 2 der Schachautomat (Freigabe des Autors 23.12.2026, Südtüren 24.12.2026).
-AUSNAHMEN_FEINER = {2.0: 109, 2.5: 183}
+# Seit 26.12.2026 ohne Absperrbock mit gemaltem Schnee und ohne die zweite Weizenart, dazu das breite
+# Turmschild in Silicon Bay (dieselbe Zeichnung wie das schmale).
+AUSNAHMEN_FEINER = {2.0: 108, 2.5: 183}
 # Einträge mit fein 1.5 (Gebäude, Teile der Wahl „heute“ mit 1,5-Fassung; dazu die vier Hütten Summit
 # City, 12.12.2026 abends; dazu die zwei kahlen Birken am Bahndamm, 22.12.2026, und vier kahle
 # Bäume für die Schneekarten, 23.12.2026); steht fest wie oben.

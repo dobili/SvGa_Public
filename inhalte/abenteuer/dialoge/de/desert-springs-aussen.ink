@@ -369,7 +369,7 @@ Am Fahrplan: Zug nach Port Delacroix und Cedar Creek. Er fährt gleich. Wohin? #
 === fruehling ===
 ~ brueckeFruehlingGesehen = true
 Erst geht es nach Hause. Mama muss in die Klinik, du in die Schule. Der Fernbus bringt euch nach Maple Falls. #sprecher:erzaehler #szenenbild:fernbusWinter
-Im März malt ihr ein Brett aus Kreide auf den Parkweg, Lily und du. Die Laternen gehen an, und ihr lasst die Springer hüpfen, bis sie im Dunkeln verschwinden. #sprecher:erzaehler #szenenbild:brueckeKreidenacht #uhr:abend+30
+Im März malt ihr ein Brett aus Kreide auf den Parkweg, Lily und du. Die Laternen gehen an, und ihr malt Springer, bis sie im Dunkeln verschwinden. #sprecher:erzaehler #szenenbild:brueckeKreidenacht #uhr:abend+30
 Zu Ostern versteckt Big Joe Eier in Oma Ruths Garten, eins in einem leeren Schachkasten. Oma Ruth lacht, bis sie sich setzen muss. #sprecher:erzaehler #szenenbild:brueckeOsternJoe #uhr:11+30
 Am letzten Schultag hält Juno ihre Busfahrkarte hoch: Sommerferien, Desert Springs. Du hältst dein Zeugnis daneben. #sprecher:erzaehler #szenenbild:brueckeZeugnis #uhr:17+29
 Im Juni bringt dich der Fernbus zurück nach Desert Springs. Mama ist schon da. #sprecher:erzaehler #szenenbild:aus #uhr:abend+1

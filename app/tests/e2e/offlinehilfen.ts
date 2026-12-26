@@ -56,3 +56,16 @@ export function netzGesperrtFuerWorker(seite: Page): Promise<boolean> {
     }
   });
 }
+
+/**
+ * Für `test.use`, wenn eine Datei einzelne Abrufe mit `route` sperrt oder ersetzt: In WebKit ohne
+ * Service Worker. Warum (CI 26.12.2026, Lauf 51880998906): Dort holt der Service Worker die Datei
+ * selbst, an der Route vorbei. Die gesperrten Bilder kamen mit Status 200, und die Meldung ging an
+ * den Vorschau-Server (404) statt an den Ersatz. In Chromium bleibt er an, dort trifft die Route ihn.
+ */
+export const ROUTE_TRIFFT_ALLES = {
+  serviceWorkers: async (
+    { browserName }: { browserName: string },
+    setze: (wert: "allow" | "block") => Promise<void>,
+  ) => setze(browserName === "webkit" ? "block" : "allow"),
+};

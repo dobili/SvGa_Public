@@ -5,6 +5,9 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
+import { ROUTE_TRIFFT_ALLES } from "./offlinehilfen";
+
+test.use(ROUTE_TRIFFT_ALLES);
 
 const STAND = {
   ...GRUNDSTAND,

@@ -12,6 +12,9 @@ import {
   starteMitStand,
 } from "./abenteuer-affe";
 import { ohneMaiaImHintergrund, PAKET_FRIST_MS, startbildWeg } from "./abenteuer-paket";
+import { ROUTE_TRIFFT_ALLES } from "./offlinehilfen";
+
+test.use(ROUTE_TRIFFT_ALLES);
 
 const FOTOS = process.env.EINSTIEG_FOTOS;
 

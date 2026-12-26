@@ -3,6 +3,8 @@
  * des Hintergrunds überdauert den Kartenwechsel, und ohne Rahmennamen zeichnete das Spiel danach nur ein
  * Randstück; Boden, Häuser und Wege waren schwarz. Der Held reist mit der Monatskarte zweimal nach Cedar
  * Creek und kommt am selben Platz an; verglichen wird, wie viel vom Bild fast schwarz ist.
+ * Schlägt nur mit dem Spielpaket an: Ohne es zeichnen Kacheln den Boden, nicht das Bild. In der CI bewacht
+ * deshalb kartenhintergrund.test.ts denselben Fehler.
  * Mit BODEN_FOTOS=ORDNER legt der Test beide Bilder ab (nur lokal, nie ins Repository).
  */
 import { writeFileSync } from "node:fs";
@@ -32,6 +34,8 @@ const STAND = {
     treppeAbendGesehen: true,
   },
 };
+/** Spieluhr in Minuten: am ersten Tag um 10 Uhr. */
+const ZEHN_UHR = 10 * 60;
 /** Glieder der Hauskette (abenteuer-ausdauer-haus.ts): die Treppe ins Zimmer und wieder hinunter. */
 const HINAUF = 1;
 const HINUNTER = 4;
@@ -85,6 +89,21 @@ for (const [lage, width, height] of [
     const [erster = 0, , zweiter = 1] = anteile;
     expect(zweiter).toBeLessThanOrEqual(erster + SPIELRAUM);
   });
+
+test("Nach einer Stunde Warten ist der Boden noch da", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await starteMitStand(page, { ...STAND, spieluhr: ZEHN_UHR });
+  const erster = await schwarzanteil(page, "warten-1");
+  // Warten baut die Karte neu auf, mit denselben Texturen wie nach einer Reise.
+  await page.getByTestId("abenteuer-menueknopf").click();
+  await page.getByTestId("abenteuer-warten").locator('button[data-ziel="stunde"]').click();
+  await expect(page.getByTestId("abenteuer-welt")).toHaveAttribute("data-stunde", "11", {
+    timeout: 20_000,
+  });
+  await expect(page.getByTestId("abenteuer-warteblende")).toHaveCount(0, { timeout: 10_000 });
+  expect(await schwarzanteil(page, "warten-2")).toBeLessThanOrEqual(erster + SPIELRAUM);
+});
 
 test("Zweimal im Wohnzimmer: Auch drinnen ist der Boden noch da", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Die Laufhilfe braucht CDP; das gibt es nur in Chromium");

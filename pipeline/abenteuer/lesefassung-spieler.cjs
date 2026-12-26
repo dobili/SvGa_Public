@@ -55,7 +55,7 @@ const AUFSCHUB = [
 /** Richtige Antworten auf Ambroses Wissensfragen (26.12.2026): Der Leser kennt die Regeln. */
 const GEWUSST = [
   "„Schräg nach vorn.“",
-  "„König und Turm ziehen in einem Zug.“",
+  "„König und Turm ziehen zugleich.“",
   "„Ein Bauer schlägt einen, der eben zwei Felder zog.“",
 ];
 const NUR_GANZ = ["nein", "gehen", "hinausgehen"];

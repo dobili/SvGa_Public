@@ -215,7 +215,7 @@ Ask me whatever you want to know. I'll explain it on this board. #sprecher:ambro
 // Gegner und die Probe. Die Prüffrage nach dem Bauern belegt das „Ja“: Wer sie verfehlt, bekommt das Menü
 // der Regeln wie bei „Ein bisschen“ (Startstärke 500). Falsch zählt überall wie „Weiß ich nicht“ (0 Punkte).
 === fragen_kenner ===
-Then tell me: the pawn moves straight ahead. And how does it capture? #sprecher:ambrose #stimmung:streng
+Tell me: a pawn moves straight ahead. And how does it capture? #sprecher:ambrose #stimmung:streng
 * [“Straight ahead, too.”]
     Many people think so. At nine I thought so too. Look here. #sprecher:ambrose #stimmung:laechelt
 * [“Diagonally forward.”]
@@ -234,16 +234,15 @@ Go ahead, ask me more. I'll explain it on this board. #sprecher:ambrose #stimmun
 -> regeln_menue
 
 // Die Rochade gibt keine Punkte; eine falsche Antwort bringt nur die Erklärung.
-// Die richtige steht bei allen Fragen unter den ersten zwei: Quer sieht man auf kleinen Handys nur zwei (N101).
 === frage_rochade ===
-And castling? What happens there? #sprecher:ambrose #stimmung:streng
-* [“King and rook move in one turn.”]
-    Once per game, and only while both are still at home. Good. #sprecher:ambrose #stimmung:laechelt
-    -> frage_en_passant
+And what is castling? #sprecher:ambrose #stimmung:streng
 * [“King and queen trade places.”]
     The queen stays where she is. She dislikes being moved about. Look here. #sprecher:ambrose #stimmung:laechelt
-* [“The rook rescues the king from check.”]
+* [“The king escapes from check.”]
     That would be nice. But in check is exactly when he may not castle. Look here. #sprecher:ambrose #stimmung:laechelt
+* [“King and rook move together.”]
+    Once per game, and only while both are still at home. Good. #sprecher:ambrose #stimmung:laechelt
+    -> frage_en_passant
 * [“I don't know.”]
     Honest. I prefer that to a guess. Look here. #sprecher:ambrose #stimmung:laechelt
 - -> regel_rochade ->
@@ -252,13 +251,13 @@ And castling? What happens there? #sprecher:ambrose #stimmung:streng
 // En passant: 1 Punkt, nur für die richtige Antwort.
 === frage_en_passant ===
 Now something rare. What does “en passant” mean? #sprecher:ambrose #stimmung:streng
-* [“A pawn reaches the far end and becomes a queen.”]
-    That exists too, under another name: promotion. Listen. #sprecher:ambrose #stimmung:laechelt
 * [“A pawn captures one that just moved two squares.”]
     ~ selbsteinschaetzung = selbsteinschaetzung + 1
     In passing. That is exactly how it was explained to me, a very long time ago. #sprecher:ambrose #stimmung:ueberrascht
     -> frage_gegner
-* [“A piece gives check while it is moving past another.”]
+* [“A pawn becomes a queen.”]
+    That exists too, under another name: promotion. Listen. #sprecher:ambrose #stimmung:laechelt
+* [“Giving check in passing.”]
     It sounds good, but it is something else. Listen. #sprecher:ambrose #stimmung:laechelt
 * [“I don't know.”]
     ~ ambroseVertrauen = ambroseVertrauen + 1

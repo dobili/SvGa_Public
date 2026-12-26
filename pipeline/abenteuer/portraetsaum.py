@@ -7,7 +7,8 @@ Pixeln den Grünwert auf den größeren der beiden anderen Werte; Form, Deckkraf
 Pixel bleiben gleich.
 
 Grün gekleidete Figuren bleiben, wie sie sind: Eine zusammenhängende grüne Stelle zählt nur als Saum,
-wenn sie fast ganz (``SAUMANTEIL``) am Umriss liegt; eine Jacke reicht ins Innere.
+wenn sie fast ganz (``SAUMANTEIL``) am Umriss liegt (eine Jacke reicht ins Innere) und so kräftig grün ist
+wie der Malgrund (``SAUMGRUEN``; Lilys Haargummi ist matter).
 
 Aufruf: ``python -m pipeline.abenteuer.portraetsaum PRIVAT [--beheben]`` (braucht Pillow).
 Prüfung: pipeline/tests/test_abenteuer_portraetsaum.py („0 Befunde“ mit ``SVGA_PRIVAT``).
@@ -24,6 +25,9 @@ BLATT = (3 * FELD, 2 * FELD)
 # Grün gilt ab diesem Abstand und Verhältnis zum größeren der beiden anderen Farbwerte.
 ABSTAND, VERHAELTNIS = 12, 1.25
 SAUMANTEIL = 0.7
+# Ein Saumpixel mischt das reine Grün des Malgrunds: Grün ist mindestens so viel Mal größer als die anderen
+# Werte. Echte grüne Teile sind matter (Lilys Haargummi: 1,6; Saum an Ambrose und Harlan: 1,9 und mehr).
+SAUMGRUEN = 1.8
 KANTEN = ((1, 0), (-1, 0), (0, 1), (0, -1))
 RINGSUM = (*KANTEN, (1, 1), (1, -1), (-1, 1), (-1, -1))
 
@@ -58,7 +62,7 @@ def _saum_im_feld(bild: Image.Image) -> set[Punkt]:
             stapel.extend(neu)
         if len(stelle & rand) >= SAUMANTEIL * len(stelle):
             saum |= stelle & rand
-    return saum
+    return {(x, y) for x, y in saum if p[x, y][1] >= SAUMGRUEN * max(p[x, y][0], p[x, y][2])}
 
 
 def saumpixel(bild: Image.Image) -> set[Punkt]:

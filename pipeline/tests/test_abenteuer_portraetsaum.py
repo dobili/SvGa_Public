@@ -27,6 +27,13 @@ def test_nur_der_randpixel_ist_saum_die_jacke_nicht():
     assert P.saumpixel(_portraet()) == {(3, 4)}
 
 
+def test_mattes_gruen_am_umriss_bleibt():
+    # Lilys Haargummi (34, 65, 43) liegt am Umriss, ist aber kein Rest des Malgrunds.
+    bild = _portraet()
+    bild.putpixel((3, 4), (34, 65, 43, 255))
+    assert P.saumpixel(bild) == set()
+
+
 def test_entfaerben_nimmt_nur_das_gruen_des_saums():
     bild = _portraet()
     neu = P.entfaerbt(bild, P.saumpixel(bild))

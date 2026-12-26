@@ -4,7 +4,7 @@
   vite.config.ts (Plugin „spielseiten“) die Startseite des Buches unter / und /en/ durch diese
   Seite; unter /en/ setzt der Bau die englischen Texte ein (en.json), sonst die deutschen.
   Aufbau seit 26.12.2026: kurze Blöcke, große Bilder. Oben ein Bild aus dem Spiel und ein Satz, dann sechs
-  Blöcke mit einem Wort, einem Bild und ein, zwei kurzen Sätzen; Einzelheiten stehen weiter unten. Google
+  Blöcke mit einem Bild, einer kurzen Überschrift und wenigen Sätzen; Einzelheiten stehen weiter unten. Google
   Play ist bis zum Erscheinen ein Platzhalter. Das Buch
   zum Spiel mit Shops steht ohne Link auf die Buchseite (dort gibt es die App mit dem Spiel kostenlos).
   Ganz unten der entfernbare Bereich zum Spielen im Browser (teile/chessfaredownload.html), Fußzeile
@@ -70,6 +70,7 @@
         </nav>
       </header>
       <main class="startseite-inhalt">
+        <p class="spielzuruf">{{chessfareseite.heldwahl}}</p>
         <div class="spielbloecke" data-testid="chessfare-bloecke">
           <section class="karte spielblock" aria-labelledby="chessfare-hilf">
             <!-- spielbild: hilf -->

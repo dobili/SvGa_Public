@@ -72,6 +72,10 @@ GEPRUEFT: dict[str, str] = {
     "schwenk:tomas:desert-springs-garage.mira_weil_ich_kann": (
         "Die Szene gibt es erst nach der Versöhnung; ab da hält ihn fest_wenn bis zur Nadel in der Garage."
     ),
+    "schwenk:priya:ironwood-kantine.feier": (
+        "Vor dem Kauf führt nur die Einladung hierher (mamaSpielt, nicht feierGesehen, nicht "
+        "feierAbgelehnt); genau so lange hält fest_wenn sie in der Kantine (26.12.2026, um 18 Uhr angesehen)."
+    ),
     "schwenk:hank:ironwood-kantine.hank_partie_danach": (
         "Rückmeldung direkt nach der Partie gegen Hank (14.12.2026): Die Partie beginnt nur am Platz "
         "(hank_partie über den Einstieg hank, amplatz), die Rückmeldung folgt ohne Zeitsprung "

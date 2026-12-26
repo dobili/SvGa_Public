@@ -76,6 +76,8 @@ async function laufeBis(seite: Page, taste: string, ziel: string): Promise<void>
   await expect.poll(() => kachel(seite), { timeout: 2000 }).toBe(ziel);
 }
 
+/** Ambroses Regelfragen: Die erste Antwort kann falsch sein und führt dann ins Regelmenü. */
+const GEWUSST = /Schräg nach vorn|König und Turm ziehen|Ein Bauer schlägt einen/;
 test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
   // Der längste Weg der Abenteuertests (allein gut 40 s, mit dem Neuladen der Ergebniskarte, R6);
   // unter Last lief er in die 60 s.
@@ -135,8 +137,8 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
   // über dem Dialogfenster).
   await expect(page.getByTestId("abenteuer-tagebuchknopf")).not.toBeVisible();
 
-  // Immer die erste Wahl, sonst „Weiter“, bis die Partie beginnt. Seit der Selbsteinschätzung
-  // (7.12.2026, drei Fragen von Ambrose; erste Antworten → 600) einige Schritte mehr.
+  // Richtige Regelantwort (GEWUSST), sonst erste Wahl oder „Weiter“, bis die Partie beginnt. Seit
+  // der Selbsteinschätzung (7.12.2026, Fragen von Ambrose) einige Schritte mehr.
   // Seit 0.3.155 gehört eine Probe am Brett dazu (zwei Mattaufgaben als Runde): aufgeben, die
   // Runde beenden und über die Ergebniskarte zurück; danach geht der Dialog von selbst weiter.
   // Die Partie erkennt die Schleife an der Deckwahl, die nur vor der ersten Partie kommt.
@@ -168,7 +170,8 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
       await naechste.click();
       continue;
     }
-    const wahl = page.locator(".abenteuer-dialog-wahlen button").first();
+    const wahlen = page.locator(".abenteuer-dialog-wahlen button");
+    const wahl = wahlen.filter({ hasText: GEWUSST }).or(wahlen.first()).last();
     if (await wahl.isVisible()) await wahl.click();
     else {
       const weiter = page.locator(".abenteuer-dialog-weiter");

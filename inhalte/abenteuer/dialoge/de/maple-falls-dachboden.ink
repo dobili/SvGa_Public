@@ -235,15 +235,16 @@ Frag mich ruhig noch mehr. Ich erkläre es dir an diesem Brett. #sprecher:ambros
 -> regeln_menue
 
 // Die Rochade gibt keine Punkte; eine falsche Antwort bringt nur die Erklärung.
+// Die richtige steht bei allen Fragen unter den ersten zwei: Quer sieht man auf kleinen Handys nur zwei (N101).
 === frage_rochade ===
 Und die Rochade? Was geschieht da? #sprecher:ambrose #stimmung:streng
+* [„König und Turm ziehen in einem Zug.“]
+    Einmal in der Partie, und nur, wenn beide noch zu Hause stehen. Gut. #sprecher:ambrose #stimmung:laechelt
+    -> frage_en_passant
 * [„König und Dame tauschen die Plätze.“]
     Die Dame bleibt, wo sie ist. Sie lässt sich ungern umräumen. Sieh her. #sprecher:ambrose #stimmung:laechelt
 * [„Der Turm rettet den König aus dem Schach.“]
     Schön wäre es. Aber gerade im Schach darf er nicht rochieren. Sieh her. #sprecher:ambrose #stimmung:laechelt
-* [„König und Turm ziehen in einem Zug.“]
-    Einmal in der Partie, und nur, wenn beide noch zu Hause stehen. Gut. #sprecher:ambrose #stimmung:laechelt
-    -> frage_en_passant
 * [„Weiß ich nicht.“]
     Ehrlich. Das ist mir lieber als geraten. Sieh her. #sprecher:ambrose #stimmung:laechelt
 - -> regel_rochade ->
@@ -252,12 +253,12 @@ Und die Rochade? Was geschieht da? #sprecher:ambrose #stimmung:streng
 // En passant: 1 Punkt, nur für die richtige Antwort.
 === frage_en_passant ===
 Jetzt etwas Seltenes. Was heißt „en passant“? #sprecher:ambrose #stimmung:streng
+* [„Ein Bauer, der ganz hinten ankommt, wird zur Dame.“]
+    Das gibt es auch, es heißt nur anders: Umwandlung. Hör zu. #sprecher:ambrose #stimmung:laechelt
 * [„Ein Bauer schlägt einen, der eben zwei Felder zog.“]
     ~ selbsteinschaetzung = selbsteinschaetzung + 1
     Im Vorbeigehen. Genau so hat man es mir erklärt, vor sehr langer Zeit. #sprecher:ambrose #stimmung:ueberrascht
     -> frage_gegner
-* [„Ein Bauer, der ganz hinten ankommt, wird zur Dame.“]
-    Das gibt es auch, es heißt nur anders: Umwandlung. Hör zu. #sprecher:ambrose #stimmung:laechelt
 * [„Eine Figur gibt Schach, während sie vorbeizieht.“]
     Klingt gut, ist aber etwas anderes. Hör zu. #sprecher:ambrose #stimmung:laechelt
 * [„Weiß ich nicht.“]

@@ -321,7 +321,7 @@ describe("Selbsteinschätzung im ersten Gespräch mit Ambrose", () => {
     });
 
     // Falsche Antworten (Wunsch des Autors, 26.12.2026): „Ja“ allein beweist nichts, falsch zählt nie.
-    it(`bietet bei jeder Wissensfrage falsche Antworten, die richtige immer woanders (${sprache})`, () => {
+    it(`bietet bei jeder Wissensfrage falsche Antworten, die richtige wechselt die Stelle (${sprache})`, () => {
       const gesehen: number[] = [];
       const stellen = new Set<number>();
       spiele(dachboden(sprache), "ambrose_erwacht", (wahlen) => {
@@ -330,11 +330,11 @@ describe("Selbsteinschätzung im ersten Gespräch mit Ambrose", () => {
         gesehen.push(frage[0]);
         expect(wahlen.length).toBeGreaterThanOrEqual(4);
         stellen.add(frage[1]);
-        expect(frage[1]).toBeLessThan(wahlen.length - 1);
+        expect(frage[1]).toBeLessThan(2); // quer auf kleinen Handys sind nur zwei zu sehen (N101)
         return frage[1];
       });
       expect(gesehen).toEqual([0, 1, 2]);
-      expect(stellen.size).toBe(3);
+      expect(stellen.size).toBe(2);
     });
 
     it(`glaubt „Ja“ nur mit richtiger Prüffrage, sonst Regelmenü und Einsteigerstufe (${sprache})`, () => {
@@ -356,8 +356,8 @@ describe("Selbsteinschätzung im ersten Gespräch mit Ambrose", () => {
           if (!frage) return 0;
           return [frage[1], rochade, enPassant][frage[0]] ?? 0;
         }).variablen.selbsteinschaetzung;
-      for (const falsch of [1, 2, 3]) expect(punkte(2, falsch)).toBe(0);
-      for (const falsch of [0, 1, 3]) expect(punkte(falsch, 0)).toBe(1);
+      for (const falsch of [0, 2, 3]) expect(punkte(0, falsch)).toBe(0);
+      for (const falsch of [1, 2, 3]) expect(punkte(falsch, 1)).toBe(1);
     });
 
     it(`erklärt alle Figuren und bietet danach die Probe an (${sprache})`, () => {

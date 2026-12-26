@@ -13,6 +13,7 @@ import {
   GRUNDSTAND,
   liesSpeicherImBrowser,
   starteMitStand,
+  vergissNeuladeabbrueche,
 } from "./abenteuer-affe";
 import { feldDarunter } from "./abenteuer-karte";
 import { oeffneEinstellungen } from "./hilfen";
@@ -343,7 +344,7 @@ test("Karte: Mentor-Zug ausspielen und sofort selbst ziehen", async ({ page }) =
   expect(funde).toEqual([]);
 });
 
-test("Zwei Tabs mit demselben Spielstand", async ({ page, context }) => {
+test("Zwei Tabs mit demselben Spielstand", async ({ page, context, browserName }) => {
   test.setTimeout(120_000);
   const funde = beobachte(page);
   await starteMitStand(page, GRUNDSTAND);
@@ -367,6 +368,7 @@ test("Zwei Tabs mit demselben Spielstand", async ({ page, context }) => {
   const nachReise = await page.evaluate(liesSpeicherImBrowser);
   expect(nachReise.abenteuer?.laufendePartie ?? null).not.toBeNull();
   await page.reload();
+  vergissNeuladeabbrueche(funde, browserName);
   await expect(
     page.getByText("Deine Partie läuft noch.").or(page.getByTestId("partie")),
   ).toBeVisible({
@@ -375,6 +377,7 @@ test("Zwei Tabs mit demselben Spielstand", async ({ page, context }) => {
   await findeAusweg(page);
   await zweite.bringToFront();
   await zweite.reload();
+  vergissNeuladeabbrueche(funde2, browserName);
   await findeAusweg(zweite);
   const speicher = await page.evaluate(liesSpeicherImBrowser);
   expect(speicher.abenteuer).not.toBeNull();

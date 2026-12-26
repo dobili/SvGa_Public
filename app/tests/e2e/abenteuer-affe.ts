@@ -484,3 +484,15 @@ export async function findeAusweg(seite: Page, frist = 90_000): Promise<void> {
       `versucht: ${versucht.slice(-10).join(" | ")}`,
   );
 }
+
+/**
+ * Streicht nach einem Neuladen die Abrufe, die es in WebKit abgebrochen hat (Ton, der noch lud): Der
+ * Browser meldet sie als „… due to access control checks“, Chromium bleibt still. Gleich nach
+ * `reload()` aufrufen; dieselbe Meldung danach bleibt ein Fund (wie abenteuer-hintergrund.spec.ts,
+ * WEBKIT_ABGEBROCHENER_ABRUF; CI 26.12.2026, Lauf 51881156401).
+ */
+export function vergissNeuladeabbrueche(funde: string[], browserName: string): void {
+  if (browserName !== "webkit") return;
+  const bleiben = funde.filter((fund) => !/due to access control checks/.test(fund));
+  funde.splice(0, funde.length, ...bleiben);
+}

@@ -46,6 +46,14 @@
     margin: 0;
   }
 
+  /* Mit Antworten ist das große Porträt halb so hoch: Sonst blieb für den Text darunter eine Zeile, und
+     bei Miss Odile stand dort nur „Geh zu Henri, dem“ (Fund N87, 25.12.2026). */
+  .abenteuer-dialog:not(.abenteuer-sprechblase):has(> .abenteuer-dialog-wahlen)
+    > .abenteuer-dialog-kopf
+    .abenteuer-portraet-gross {
+    zoom: 0.5;
+  }
+
   .abenteuer-dialog:not(.abenteuer-sprechblase) > .abenteuer-dialog-text {
     flex: none;
     min-height: 0;

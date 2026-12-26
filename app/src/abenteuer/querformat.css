@@ -99,6 +99,15 @@
     zoom: 0.5;
   }
 
+  /* Das große Porträt des Bildpakets (96 Pixel) so klein wie der Platzhalter (N105, 26.12.2026). */
+  .abenteuer-dialog:not(.abenteuer-sprechblase):has(
+      > .abenteuer-dialog-wahlen > button:nth-child(4)
+    )
+    > .abenteuer-dialog-kopf
+    > .abenteuer-dialog-portraet.abenteuer-portraet-gross {
+    zoom: 0.25;
+  }
+
   .abenteuer-dialog:not(.abenteuer-sprechblase):has(
       > .abenteuer-dialog-wahlen > button:nth-child(4)
     )
@@ -134,13 +143,15 @@
     }
   }
 
-  /* Auf niedrigen Bildschirmen (iPhone 15 und SE quer) dazu kleinere Schrift und schmalere Ränder. Die
+  /* Auf niedrigen Bildschirmen (iPhones quer) dazu kleinere Schrift und schmalere Ränder. Die
      Spalte bleibt so breit wie im übrigen Gespräch, sonst müsste die Kamera bei jeder Frage rücken
      (Fund N103, 26.12.2026). */
-  @media (max-height: 380px) {
+  @media (max-height: 400px) {
     .abenteuer-dialog:not(.abenteuer-sprechblase):has(
         > .abenteuer-dialog-wahlen > button:nth-child(4)
       ) {
+      top: calc(var(--sicher-oben) + 2px);
+      bottom: calc(env(safe-area-inset-bottom) + 2px);
       padding: 0 var(--raster);
     }
 
@@ -156,6 +167,10 @@
       > .abenteuer-dialog-wahlen:has(> button:nth-child(4))
       > button {
       padding-inline: var(--raster);
+      /* Der Pixelrahmen des Bildpakets halb so dick, sonst kostet er je Antwort 20 Pixel (N105). */
+      border-width: 5px;
+      border-image-width: 5px;
+      padding-block: 0;
       font-size: var(--groesse-klein);
       line-height: 1.15;
     }

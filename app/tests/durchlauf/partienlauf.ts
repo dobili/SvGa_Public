@@ -105,8 +105,12 @@ async function bisZurPartie(lauf: Lauf, p: Partiestart, g: Fenstergedaechtnis): 
 async function beende(lauf: Lauf, weg: Partieweg, g: Fenstergedaechtnis) {
   const knopf = TESTKNOPF[weg];
   if (knopf) {
-    // Erzählter Einstieg oder Blindwahl können noch darüber liegen: Der Knopf wartet auf seine Zeit.
+    // Erzählter Einstieg kann noch darüber liegen: Der Knopf wartet auf seine Zeit. Blindschach
+    // fragt vorher, wie blind; der Spieler nimmt die Vorgabe.
     const test = lauf.seite.getByTestId(knopf);
+    const blindwahl = lauf.seite.getByTestId("abenteuer-blindwahl").getByRole("button").first();
+    await test.or(blindwahl).first().waitFor({ state: "visible" });
+    if (await blindwahl.isVisible()) await tippe(lauf, blindwahl, "Blindwahl");
     await test.waitFor({ state: "visible" });
     await test.click();
   }

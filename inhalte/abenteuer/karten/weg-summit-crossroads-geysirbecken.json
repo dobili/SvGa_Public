@@ -15472,8 +15472,8 @@
      "id": 10,
      "name": "spurPM5",
      "type": "ausloeser",
-     "x": 288,
-     "y": 960,
+     "x": 368,
+     "y": 992,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15483,8 +15483,8 @@
      "id": 11,
      "name": "finchBauerD",
      "type": "ausloeser",
-     "x": 240,
-     "y": 1008,
+     "x": 304,
+     "y": 992,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -18815,8 +18815,8 @@
      "id": 148,
      "name": "cr8Finkenzeichen",
      "type": "moebel",
-     "x": 240,
-     "y": 1008,
+     "x": 304,
+     "y": 992,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -18825,7 +18825,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1016
+       "value": 1000
       },
       {
        "name": "kollision",

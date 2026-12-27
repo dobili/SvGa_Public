@@ -53,6 +53,8 @@ geordnet.
   Möbel steht mit seinem Fuß auf Wand oder Wasser (Meldung des Kartenbaus für alle Szenen bei 0).
 - `stuhlblick.py`: Ein Stuhl am Tisch blickt zum Tisch, und der Katalogblick passt zur Lehne im
   Bild (`katalog_korrekturen/lehnen.json`).
+- `tafelflaeche.py` (27.12.2026): Kreide und Zettel auf einer Tafel liegen ganz auf ihrer dunklen
+  Fläche, nicht auf dem Rahmen.
 - `proportionen.py`: Möbel und Außenteile im Maß der Figur (Regel 10.93).
 - `zusammenhang.py`, `stadtgroesse.py`, `abkuerzung.py`, `varianten.py`, `fahrzeuge.py`.
 

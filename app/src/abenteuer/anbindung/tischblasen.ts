@@ -36,6 +36,10 @@ export interface Blasenzeile {
   readonly vorrang: Vorrang;
   /** Testkennung der Blase (etwa „abenteuer-moment“). */
   readonly testid: string;
+  /** Feste Dauer statt der Lesedauer (Blick zum Coach: nur ein Gesicht, kein Satz). */
+  readonly dauerMs?: number;
+  /** Was Bildschirmleser statt des leeren Texts vorlesen. */
+  readonly vorlesen?: string;
 }
 
 /** Erste Zeile jeder Lage wird gezeigt, die übrigen warten. */

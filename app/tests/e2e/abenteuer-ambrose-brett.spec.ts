@@ -1,0 +1,160 @@
+/**
+ * Ambrose am Brett (docs/spiel/29_Tischgespraech.md, Abschnitte 9 und 10): Er kommentiert die Rochade
+ * im Kopf der Partie, bei „still“ nicht; nach Rücknahme und Neuladen holt er nichts nach. Der kleine
+ * Ambrose im Fuß zeigt auf Tipp kurz sein Gesicht und fehlt, wo er selbst gegenübersitzt.
+ *
+ * Aufbau: Eine Partie vom Reisebrett wird im Speicher zu einer Partie gegen Sam umgeschrieben, kurz
+ * vor der Rochade. Der Zufall ist je Partie fest (Kennung), deshalb sucht der Test eine Kennung, bei
+ * der Ambrose spricht (regeln/tischgespraech.ts, festerZufall).
+ */
+import { expect, test, type Page } from "@playwright/test";
+import { ambrosechance } from "../../src/abenteuer/regeln/ambroseambrett";
+import { festerZufall } from "../../src/abenteuer/regeln/tischgespraech";
+import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
+
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+test.skip(({ browserName }) => browserName !== "chromium", "Partie mit Engine nur in Chromium");
+
+const STAND = {
+  ...GRUNDSTAND,
+  dialogvariablen: { ...EINLEITUNG_GESEHEN, ersteLektionBesprochen: true },
+};
+/** 1. e4 e5 2. Sf3 Sc6 3. Lc4 Lc5 4. d3 Sf6: Als Nächstes rochiert der Held. */
+const ZUEGE = "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6".split(" ");
+const ROCHADE = "ambrose:9:rochade";
+/** Eine Kennung, bei der Ambrose zur Rochade etwas sagt. */
+const KENNUNG = Array.from({ length: 200 }, (_, i) => `ambrose-am-brett-${i}`).find(
+  (k) => festerZufall(k, ROCHADE) < ambrosechance("rochade", null),
+);
+const STILLE_SEITE = "/lizenzen/gpl-3.0.txt";
+const NOTSTAND = "svga.notstand";
+const FRIST_MS = 45_000;
+/** So lange kann der Satz nach dem Zug noch kommen. */
+const SATZ_KOMMT_MS = 1500;
+
+/** Schreibt die laufende Partie um (gegen Sam, Züge, Kennung); läuft im Browser. */
+function schreibePartieImBrowser(a: {
+  id: string;
+  zuege: string[];
+  ambrose: string;
+}): Promise<boolean> {
+  return new Promise((fertig, fehler) => {
+    const anfrage = indexedDB.open("schach-von-grund-auf");
+    anfrage.onerror = () => fehler(anfrage.error);
+    anfrage.onsuccess = () => {
+      const db = anfrage.result;
+      const bereich = db.transaction("nutzerdaten", "readwrite").objectStore("nutzerdaten");
+      const lesen = bereich.get("aktuell");
+      lesen.onerror = () => fehler(lesen.error);
+      lesen.onsuccess = () => {
+        const alt = lesen.result;
+        const partie = alt?.spiel?.laufend;
+        if (!partie || !alt.abenteuer) {
+          db.close();
+          fertig(false);
+          return;
+        }
+        const kennung = "mapleFalls.samPartie#test";
+        partie.id = a.id;
+        partie.uhr = null;
+        partie.zuege = a.zuege.map((san, i) => ({
+          san,
+          von: i % 2 === 0 ? "leser" : "engine",
+          quelle: i % 2 === 0 ? "leser" : "engine",
+          fehler: null,
+          verlust: 0,
+        }));
+        Object.assign(partie.einstellung, { eigeneFarbe: "white", uhr: null, botName: "Sam" });
+        Object.assign(partie.einstellung.abenteuer, { kennung, portraet: "portraets/sam.svg" });
+        alt.abenteuer.laufendePartie = kennung;
+        alt.einstellungen = { ...alt.einstellungen, ambroseambrett: a.ambrose };
+        const schreiben = bereich.put(alt, "aktuell");
+        schreiben.onerror = () => fehler(schreiben.error);
+        schreiben.onsuccess = () => {
+          db.close();
+          fertig(true);
+        };
+      };
+    };
+  });
+}
+
+/** Beginnt eine Partie am Reisebrett (gegen Ambrose). */
+async function amReisebrett(page: Page): Promise<void> {
+  await starteMitStand(page, STAND);
+  const knopf = page.getByTestId("abenteuer-reisebrettknopf");
+  await expect(knopf).toBeVisible({ timeout: 20_000 });
+  const hinweis = page.getByTestId("abenteuer-meldung").getByRole("button", { name: "Weiter" });
+  if (await hinweis.isVisible()) await hinweis.click();
+  await knopf.click();
+  await page.getByTestId("abenteuer-deck-los").click();
+  await expect(page.getByTestId("partiestatus")).toBeVisible({ timeout: FRIST_MS });
+}
+
+/** Öffnet die laufende Partie nach dem Laden der App wieder. */
+async function oeffnePartie(page: Page): Promise<void> {
+  await page.goto("/app/#abenteuer");
+  await page.reload();
+  const weiter = page.getByRole("button", { name: "Weiterspielen" });
+  const status = page.getByTestId("partiestatus");
+  await expect(weiter.or(status)).toBeVisible({ timeout: FRIST_MS });
+  if (await weiter.isVisible()) await weiter.click();
+  await expect(status).toHaveText("Du bist am Zug.", { timeout: FRIST_MS });
+}
+
+/** In der Partie gegen Sam, kurz vor der Rochade. */
+async function gegenSam(page: Page, ambrose: string, zuege = ZUEGE): Promise<void> {
+  await amReisebrett(page);
+  const angaben = { id: KENNUNG ?? "", zuege, ambrose };
+  await page.goto(STILLE_SEITE);
+  await expect.poll(() => page.evaluate(schreibePartieImBrowser, angaben)).toBe(true);
+  await page.evaluate((merker) => localStorage.removeItem(merker), NOTSTAND);
+  await oeffnePartie(page);
+}
+
+async function rochiere(page: Page): Promise<void> {
+  await page.locator('.brett [data-feld="e1"]').click();
+  await page.locator('.brett [data-feld="g1"]').click();
+  await expect(page.locator('.brett [data-feld="g1"]')).toHaveAttribute("aria-label", /König/);
+}
+
+const satz = (page: Page) => page.getByTestId("abenteuer-tischgespraech");
+const kopf = (page: Page) => page.getByTestId("abenteuer-huelle-kopf");
+
+test("kommentiert die Rochade, und nach dem Neuladen kommt nichts nach", async ({ page }) => {
+  test.slow();
+  await gegenSam(page, "abUndZu");
+  await expect(satz(page)).toHaveCount(0);
+  await rochiere(page);
+  await expect(satz(page)).toBeVisible({ timeout: SATZ_KOMMT_MS });
+  await expect(kopf(page)).toContainText("Ambrose");
+  await oeffnePartie(page);
+  await page.waitForTimeout(SATZ_KOMMT_MS);
+  await expect(satz(page)).toHaveCount(0);
+});
+
+test("„still“: kein Kommentar, aber der kleine Ambrose bleibt", async ({ page }) => {
+  test.slow();
+  await gegenSam(page, "still");
+  await rochiere(page);
+  await page.waitForTimeout(SATZ_KOMMT_MS);
+  await expect(kopf(page)).not.toContainText("Ambrose");
+  await expect(page.getByTestId("abenteuer-coachblick")).toBeVisible();
+});
+
+test("Blick zum Coach: kurz sein Gesicht im Kopf, dann wieder der Gegner", async ({ page }) => {
+  test.slow();
+  await gegenSam(page, "abUndZu");
+  await page.getByTestId("abenteuer-coachblick").click();
+  // Nur ein Gesicht, kein Satz: Die Zeile ist leer und deshalb für Playwright nicht „sichtbar“.
+  await expect(page.getByTestId("abenteuer-coachgesicht")).toHaveCount(1);
+  // Vor dem siebten eigenen Zug ist er immer ruhig.
+  await expect(kopf(page)).toContainText("Ambrose sieht ruhig aufs Brett.");
+  await expect(page.getByTestId("abenteuer-coachgesicht")).toHaveCount(0, { timeout: 4000 });
+  await expect(kopf(page)).toContainText("Sam");
+});
+
+test("gegen Ambrose selbst sitzt kein zweiter Ambrose daneben", async ({ page }) => {
+  await amReisebrett(page);
+  await expect(page.getByTestId("abenteuer-coachblick")).toHaveCount(0);
+});

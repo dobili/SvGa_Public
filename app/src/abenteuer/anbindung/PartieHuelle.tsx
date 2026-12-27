@@ -35,6 +35,7 @@ import { nameNachGegen, tSpiel } from "../texte/texte";
 import { EigeneVariantenpartie } from "./EigeneVariantenpartie";
 import { eigenerAblauf, gezeigteFen } from "./eigenepartie";
 import { Blaettern } from "./Blaettern";
+import { Coachblick } from "./Coachblick";
 import { Duellbild } from "./Duellbild";
 import { Gegnerbild } from "./Gegnerbild";
 import { Huellenuhr as Uhr } from "./Huellenuhr";
@@ -101,6 +102,7 @@ function Spielfuss({ s, gegner, wertet }: { s: Partiesteuerung; gegner: string; 
     return <Aufgabeangebot partie={s.partie} beiNein={() => setzeAngeboten("vorbei")} />;
   return (
     <section className="abenteuer-huelle-fuss">
+      {s.partie && <Coachblick partie={s.partie} />}
       {!wertet && (
         <p role="status" data-testid="partiestatus">
           {statustext(s, gegner)}

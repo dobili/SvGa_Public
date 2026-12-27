@@ -549,7 +549,7 @@
     },
     {
       "name": "seite03",
-      "feld": [48, 23]
+      "feld": [52, 26]
     },
     {
       "name": "finchTurmB",
@@ -720,7 +720,7 @@
       "eigenschaften": {
         "von": "26,27",
         "bis": "26,27",
-        "tun": "spielt am Steintisch Falke und Bison",
+        "tun": "erklärt die Regeln von Falke und Bison",
         "wann": "kinder",
         "blick": "oben",
         "sagt": "statist.hochebene.schule.schuelerin"
@@ -733,7 +733,7 @@
       "eigenschaften": {
         "von": "26,24",
         "bis": "26,24",
-        "tun": "denkt am Steintisch über seinen nächsten Zug nach",
+        "tun": "denkt über seinen nächsten Zug nach",
         "wann": "kinder",
         "blick": "unten",
         "sagt": "statist.hochebene.schule.schueler"

@@ -186,7 +186,7 @@ Dann bist du dran. #sprecher:annek #stimmung:lacht
 // Befund des Autors (13.12.2026): Falke und Bison ist Seirawan-Schach mit der gewöhnlichen
 // Grundstellung; Annek kennt Springer und Turm seit ihrer Kindheit. Neu ist für sie das Spiel ohne Tasche.
 Ich spiele Falke und Bison, seit ich laufen kann. Aber Schach ohne Tasche? Jeder, der es mir erklären wollte, hat nach fünf Minuten von Eröffnungen geredet. #sprecher:annek #stimmung:nachdenklich
-Ihr setzt euch vor die alte Scheune, über deren Tor „Turnhalle“ steht. Du stellst die Figuren auf. Falke und Bison lässt du weg. #sprecher:erzaehler
+Ihr setzt euch vor die alte Halle, über deren Tür „Gym“ steht. Du stellst die Figuren auf. Falke und Bison lässt du weg. #sprecher:erzaehler
 * [Erklären, was ohne die Tasche anders ist]
 - Annek zieht den Springer heraus und greift sofort neben das Brett, wo sonst der Falke liegt. Da ist nichts. #sprecher:erzaehler
 Der arme Springer. Ganz allein, kein Falke, der hinter ihm hereinkommt. #sprecher:annek #stimmung:lacht
@@ -233,7 +233,7 @@ Morgen ist Diplomtag. Komm wieder vorbei, dann erkennst du den Schulhof nicht wi
 {not amplatz: -> joss_unterwegs}
 {jossGetroffen: -> joss_alltag}
 ~ jossGetroffen = true
-Neben der Schule steht eine offene Werkstatt. Unter dem Schulbus schauen zwei Stiefel hervor. #sprecher:erzaehler
+Neben der Schule steht eine alte Werkstatt. Unter dem Schulbus davor klappert es. #sprecher:erzaehler
 Moment! #sprecher:joss #stimmung:ueberrascht
 Ein Mann rollt auf einem Brett hervor, Öl an der Stirn. #sprecher:erzaehler
 Joss Vell. Ich halte den Bus am Leben, die Traktoren und die Heizung der Schule. #sprecher:joss #stimmung:laechelt
@@ -376,7 +376,7 @@ Mit Bleistift darunter: „Ein Bauer verschenkt, damit die Figuren schneller ins
     In der Kiste liegen nur Bälle und Seilchen. #sprecher:erzaehler
     -> END
 }
-Auf der Kiste mit den Sportgeräten ist ein Fink aus Kreide gemalt. Zwischen den Bällen liegt ein weißer Turm aus Buchsbaum. #sprecher:erzaehler
+Vor den Kisten ist ein Fink aus Kreide auf das Pflaster gemalt. Zwischen den Kisten liegt ein weißer Turm aus Buchsbaum. #sprecher:erzaehler
 ~ finchTurmBGezaehlt = true
 ~ finchFiguren = finchFiguren + 1
 ~ gibFund("finchTurmB")
@@ -388,7 +388,7 @@ Tut es aber nicht. #sprecher:erzaehler
 -> END
 
 === schild_schule ===
-Ein Wegweiser: „Schule 400 m“. Jemand hat einen kleinen Bison darunter gemalt. #sprecher:erzaehler
+Auf einem Aushang steht: „Schule 400 m“. Jemand hat einen kleinen Bison darunter gemalt. #sprecher:erzaehler
 -> END
 
 === bus ===
@@ -399,7 +399,7 @@ Der gelbe Schulbus. Auf der Rückbank liegt ein vergessenes Taschenschach. #spre
 // Ereignisfolge (Wunsch des Autors, 8.12.2026): Der Schulhof wird über Nacht umgebaut. Die Fassung
 // gilt erst beim nächsten Betreten (orte.json `fassung_beim_betreten`); dieser Eingang erzählt es.
 === diplomtag_aufgebaut ===
-Über Nacht haben sie den Schulhof umgebaut: eine Tribüne aus Brettern, Steintische mit Brettern, Wimpel zwischen den Laternen. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeSchulhofNacht
+Über Nacht haben sie den Schulhof umgebaut: eine Tribüne aus Brettern, Steintische mit Brettern. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeSchulhofNacht
 Kira kommt über den Hof gerannt, einen Stapel gemalter Diplome in den Händen. #sprecher:erzaehler #szenenbild:aus #schwenk:30,28 #gehe:kiraSchule>30,28>rennt
 ~ diplomtagAufgebaut = true
 -> END

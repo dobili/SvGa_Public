@@ -186,7 +186,7 @@ Then it's your turn. #sprecher:annek #stimmung:lacht
 // Befund des Autors (13.12.2026): Falke und Bison ist Seirawan-Schach mit der gewöhnlichen
 // Grundstellung; Annek kennt Springer und Turm seit ihrer Kindheit. Neu ist für sie das Spiel ohne Tasche.
 I've played Falcon and Bison since I could walk. But chess with nothing in hand? Everyone who tried to explain it started talking about openings after five minutes. #sprecher:annek #stimmung:nachdenklich
-You sit down in front of the old barn with “Gym” over its door. You set up the pieces and leave out the falcon and the bison. #sprecher:erzaehler
+You sit down in front of the old hall with “Gym” over its door. You set up the pieces and leave out the falcon and the bison. #sprecher:erzaehler
 * [Explain what changes without the extra pieces]
 - Annek picks up the knight and at once reaches beside the board, where the falcon usually lies. Nothing there. #sprecher:erzaehler
 Poor knight. All alone, no falcon coming in behind it. #sprecher:annek #stimmung:lacht
@@ -233,7 +233,7 @@ Tomorrow is Diploma Day. Come by again, you won't recognize the schoolyard. #spr
 {not amplatz: -> joss_unterwegs}
 {jossGetroffen: -> joss_alltag}
 ~ jossGetroffen = true
-Next to the school is an open workshop. Two boots stick out from under the school bus. #sprecher:erzaehler
+Next to the school is an old workshop. Something clatters under the school bus out front. #sprecher:erzaehler
 Just a sec! #sprecher:joss #stimmung:ueberrascht
 A man rolls out on a creeper, oil on his forehead. #sprecher:erzaehler
 Joss Vell. I keep the bus alive, the tractors and the school's heating. #sprecher:joss #stimmung:laechelt
@@ -375,7 +375,7 @@ Underneath, in pencil: “A pawn given away so the pieces come into play faster.
     There are only balls and jump ropes in the box. #sprecher:erzaehler
     -> END
 }
-A chalk finch is drawn on the sports equipment box. Among the balls lies a white boxwood rook. #sprecher:erzaehler
+A chalk finch is drawn on the pavement in front of the crates. Between the crates lies a white boxwood rook. #sprecher:erzaehler
 ~ finchTurmBGezaehlt = true
 ~ finchFiguren = finchFiguren + 1
 ~ gibFund("finchTurmB")
@@ -387,7 +387,7 @@ But it doesn't. #sprecher:erzaehler
 -> END
 
 === schild_schule ===
-A signpost: “School, 1/4 mile.” Someone has drawn a little bison underneath. #sprecher:erzaehler
+A notice says: “School, 1/4 mile.” Someone has drawn a little bison underneath. #sprecher:erzaehler
 -> END
 
 === bus ===
@@ -398,7 +398,7 @@ The yellow school bus. A forgotten pocket chess set lies on the back seat. #spre
 // Ereignisfolge (Wunsch des Autors, 8.12.2026): Der Schulhof wird über Nacht umgebaut. Die Fassung
 // gilt erst beim nächsten Betreten (orte.json `fassung_beim_betreten`); dieser Eingang erzählt es.
 === diplomtag_aufgebaut ===
-Overnight they have rebuilt the schoolyard: a grandstand of planks, stone tables with boards, pennants between the lamps. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeSchulhofNacht
+Overnight they have rebuilt the schoolyard: a grandstand of planks, stone tables with boards. #sprecher:erzaehler #uhr:morgen #szenenbild:brueckeSchulhofNacht
 Kira comes running across the yard, a stack of painted diplomas in her hands. #sprecher:erzaehler #szenenbild:aus #schwenk:30,28 #gehe:kiraSchule>30,28>rennt
 ~ diplomtagAufgebaut = true
 -> END

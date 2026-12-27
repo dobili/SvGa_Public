@@ -149,7 +149,7 @@ test("Blick zum Coach: kurz sein Gesicht im Kopf, dann wieder der Gegner", async
   // Nur ein Gesicht, kein Satz: Die Zeile ist leer und deshalb für Playwright nicht „sichtbar“.
   await expect(page.getByTestId("abenteuer-coachgesicht")).toHaveCount(1);
   // Vor dem siebten eigenen Zug ist er immer ruhig.
-  await expect(kopf(page)).toContainText("Ambrose sieht ruhig aufs Brett.");
+  await expect(kopf(page).locator(".abenteuer-sprechkopf-vorlesen")).toHaveText(/^Ambrose\s*$/);
   await expect(page.getByTestId("abenteuer-coachgesicht")).toHaveCount(0, { timeout: 4000 });
   await expect(kopf(page)).toContainText("Sam");
 });

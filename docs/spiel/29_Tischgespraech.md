@@ -289,5 +289,6 @@ ist ruhig, andere Gesichter zeigt er nie.
   verriete das Gesicht den Zug, der gerade kippte, und ersetzte die Karte „Waage“. Wurde die Waage in
   dieser Stellung befragt, bleibt er ruhig.
 - Die Werte kommen aus der Hintergrundauswertung, nur lesend; fehlt einer, bleibt das Gesicht.
+- Bildschirmleser hören dasselbe, was zu sehen ist: „Ambrose“, „Ambrose lächelt“, „Ambrose denkt nach“.
 - Er fehlt, wo er nicht kommentiert (Abschnitt 9), und in allen Varianten; „still“ lässt ihn stehen.
 - **Code:** `regeln/coachblick.ts`, `anbindung/Coachblick.tsx`, `anbindung/coachgesicht.ts`.

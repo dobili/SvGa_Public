@@ -154,9 +154,7 @@
     },
     {
       "moebel": "wds6Warnschild",
-      "feld": [32, 117],
-      "zuschnitt": [0, 0, 0, 3],
-      "versatz": [0, 3]
+      "feld": [32, 116]
     },
     {
       "moebel": "wds6Quelle",

@@ -147,13 +147,13 @@ Der Fensterplatz gehört ab heute dir. #sprecher:earl #stimmung:laechelt
 
 === tafel ===
 {wegDesertSummitTafelBestanden:
-    Auf der Tafel neben der Kasse steht mit Kreide: „Gelöst. Kaffee geht aufs Haus.“ #sprecher:erzaehler
+    Auf der Tafel neben dem Diner steht mit Kreide: „Gelöst. Kaffee geht aufs Haus.“ #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegDesertSummitTafelVersucht: Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler}
-Neben der Kasse hängt eine Tafel: „Drei Endspiele. Wer alle löst, kriegt den Kaffee umsonst.“ #sprecher:erzaehler
+Neben dem Diner steht eine Tafel: „Drei Endspiele. Wer alle löst, kriegt den Kaffee umsonst.“ #sprecher:erzaehler
 {not abschiedGesehen:
     Nur Könige und Bauern. So wenig Holz, und kein Zug ist leicht. #sprecher:ambrose #stimmung:nachdenklich
 }
@@ -167,11 +167,11 @@ Neben der Kasse hängt eine Tafel: „Drei Endspiele. Wer alle löst, kriegt den
 
 === fund_neon ===
 {neonGefunden:
-    Hinter dem Diner liegen leere Kisten und ein alter Reifen. #sprecher:erzaehler
+    Hinter dem Diner liegt nur noch roter Staub. #sprecher:erzaehler
     -> END
 }
 ~ neonGefunden = true
-Hinter dem Diner, zwischen leeren Kisten, liegt ein gebogenes Glasrohr in Form eines „K“. #sprecher:erzaehler
+Hinter dem Diner, im roten Staub, liegt ein gebogenes Glasrohr in Form eines „K“. #sprecher:erzaehler
 // Earl lehnt vorn an der Wand des Diners (Szene); er kommt um die Ecke nach hinten (Sichtprüfung
 // 28.11.2026: Vorher sah er „aus der Hintertür“, stand aber 21 Felder weit auf dem Fernfahrerplatz).
 {earlGetroffen:Earl|Ein Mann mit Kappe} kommt mit seinem Kaffeebecher um die Ecke des Diners. #sprecher:erzaehler #gehe:earl>held
@@ -267,11 +267,11 @@ Mein Laster steht oben in der Haltebucht an der Bergstraße. Schau ihn dir an, w
 
 === kreide3 ===
 {kreide3Gezaehlt:
-    Der Springer aus Kreide ist noch da, an der Außenwand neben dem Eingang. #sprecher:erzaehler
+    Der Springer aus Kreide ist noch da, auf dem Gehweg neben dem Diner. #sprecher:erzaehler
     -> END
 }
 // Diner mit Gastraum (S1, 12.12.2026): Die schmale Tür zum Schachzimmer liegt jetzt drinnen in der Seitenwand des Gastraums.
-An der Außenwand des Diners, neben dem Eingang, ist ein Springer aus Kreide gemalt. #sprecher:erzaehler
+Auf dem Gehweg neben dem Diner ist ein Springer aus Kreide gemalt. #sprecher:erzaehler
 Darunter, ganz klein: „Drinnen, an der schmalen Tür: dreimal klopfen.“ #sprecher:erzaehler
 Ganz unten ein kleiner Pfeil, daneben: „Holzfäller“. #sprecher:erzaehler
 ~ kreide3Gezaehlt = true
@@ -301,7 +301,7 @@ Im Blumenkasten am Motel steckt ein kleiner Fink aus Blech. Zwischen den Blumen 
     Auf dem Parkplatz liegt nur noch Staub. #sprecher:erzaehler
     -> END
 }
-Unter einem Reifen des Lasters klemmt eine lose Seite mit einem einzigen Schachdiagramm. #sprecher:erzaehler
+Zwischen alten Reifen am Straßenrand klemmt eine lose Seite mit einem einzigen Schachdiagramm. #sprecher:erzaehler
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
 Mit Bleistift darunter: „Erst der König, dann der Bauer.“ #sprecher:erzaehler #brett:fund.seite08
 ~ seite08Gezaehlt = true
@@ -362,7 +362,7 @@ Meinen richtigen Namen kennt hier hinten keiner. Den brauche ich auch nicht. #sp
 // ---------------------------------------------------------------- Ansehen
 
 === reklame ===
-Eine große Reklametafel: „King's Diner – 2 Meilen“. Bis zum Diner sind es kaum zweihundert Schritte. #sprecher:erzaehler
+Eine große Reklametafel: „Are you … hungry?“, daneben ein riesiger Burger. Bis zum Diner sind es kaum zweihundert Schritte. #sprecher:erzaehler
 -> END
 
 === motelschild ===
@@ -374,7 +374,7 @@ Von der Rastbank sieht man nach Norden die ersten Berge, blau im Dunst. Dort obe
 -> END
 
 === aussicht_berg ===
-Unter der Bank fällt der Hang steil ab. Weit unten liegt die Wüste, flach wie ein leeres Brett. #sprecher:erzaehler
+Hinter der Straße fällt der Hang steil ab. Weit unten liegt die Wüste, flach wie ein leeres Brett. #sprecher:erzaehler
 -> END
 
 === wegweiser_hochebene ===
@@ -387,10 +387,10 @@ Aus dem Fels rinnt kaltes Wasser in einen Steintrog. Du trinkst ein paar Schluck
 
 === spur_pm4 ===
 {spurPM4Gezaehlt:
-    Der Sattelzug steht noch in der Haltebucht. Die Kisten summen. #sprecher:erzaehler
+    Der Lastwagen steht noch in der Haltebucht. Die Kisten summen. #sprecher:erzaehler
     -> END
 }
-In der Haltebucht steht ein blauer Sattelzug. Auf den Kisten klebt das Logo von Perfect Move, versiegelt, Ziel „Gebirge“. #sprecher:erzaehler
+In der Haltebucht steht ein Lastwagen. Daneben stehen Kisten von Perfect Move, Ziel „Gebirge“. #sprecher:erzaehler
 Wenn man das Ohr an eine Kiste hält, summt sie. Unter dem Scheibenwischer steckt ein Frachtbrief. #sprecher:erzaehler
 ~ spurPM4Gezaehlt = true
 ~ spurenPM = spurenPM + 1
@@ -449,7 +449,7 @@ Zeig, dass er reicht. #sprecher:zoe #stimmung:laechelt
     {ausgangWegDesertSummitTestteam == "remis":Der Bauer mehr hat nicht von allein gewonnen.|Du hast getauscht, was dir nützte, und behalten, was dir schadete.} #sprecher:erzaehler
 }
 {not wegDesertSummitTafelBestanden:
-    Im Diner hängt neben der Kasse eine Tafel mit drei Endspielen. Danach weißt du eher, was du tauschen darfst. #sprecher:erzaehler
+    Neben dem Diner steht eine Tafel mit drei Endspielen. Danach weißt du eher, was du tauschen darfst. #sprecher:erzaehler
 }
 + [„Noch einmal.“]
     -> testteam_gitter_partie
@@ -497,7 +497,7 @@ Der bringen wir unsere Protokolle. #sprecher:imani #stimmung:nachdenklich
     Earl steht im Gastraum bei den Hockern und isst im Stehen ein Sandwich. #sprecher:erzaehler
     Mittag. Die Könige können warten. #sprecher:earl #stimmung:laechelt
 - else:
-    Earl sitzt auf der Gartenbank vor dem Diner, die Kappe tief im Gesicht, den Kaffeebecher zwischen den Händen. #sprecher:erzaehler
+    Earl sitzt auf der Gartenbank an der Straße, die Kappe tief im Gesicht, den Kaffeebecher zwischen den Händen. #sprecher:erzaehler
     Pause. Die Könige da drinnen schieben sich auch ohne mich. #sprecher:earl #stimmung:laechelt
 }
 -> END
@@ -507,7 +507,7 @@ Der bringen wir unsere Protokolle. #sprecher:imani #stimmung:nachdenklich
 === mags_unterwegs ===
 {
 - tageszeit == "morgen":
-    {magsGetroffen:Mags|Eine Frau mit Kreide an den Fingern} steht vor dem Diner an der Gartenbank und dehnt die Finger. #sprecher:erzaehler
+    {magsGetroffen:Mags|Eine Frau mit Kreide an den Fingern} steht an der Gartenbank an der Straße und dehnt die Finger. #sprecher:erzaehler
     Kreidespringer schlafen lang. Ab neun im Hinterzimmer. #sprecher:mags #stimmung:laechelt
 - else:
     {magsGetroffen:Mags|Eine Frau mit Kreide an den Fingern} steht im Gastraum an der Theke und isst Pommes. #sprecher:erzaehler
@@ -523,7 +523,7 @@ Der bringen wir unsere Protokolle. #sprecher:imani #stimmung:nachdenklich
     {ruthGetroffen:Mama Bear|Eine Fernfahrerin mit Funkgerät am Gürtel} steht im Gastraum an der Theke und trinkt Earls Kaffee. #sprecher:erzaehler
     Mama Bear macht Pause. Danach wieder hinten am Funk. #sprecher:ruthKeene #stimmung:lacht
 - else:
-    {ruthGetroffen:Mama Bear|Eine Fernfahrerin mit Funkgerät am Gürtel} sitzt auf der Gartenbank vor dem Diner und hört dem Rauschen im Funkgerät zu. #sprecher:erzaehler
+    {ruthGetroffen:Mama Bear|Eine Fernfahrerin mit Funkgerät am Gürtel} sitzt auf der Gartenbank an der Straße und hört dem Rauschen im Funkgerät zu. #sprecher:erzaehler
     Feierabend am Funk. Mama Bear, Ende. #sprecher:ruthKeene #stimmung:lacht
 }
 -> END

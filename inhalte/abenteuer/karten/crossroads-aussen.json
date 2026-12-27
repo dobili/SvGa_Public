@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 282,
+ "nextobjectid": 283,
  "layers": [
   {
    "id": 1,
@@ -15622,8 +15622,8 @@
      "id": 271,
      "name": "cc3ZaunEnde",
      "type": "moebel",
-     "x": 944,
-     "y": 342,
+     "x": 936,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15632,7 +15632,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 350
+       "value": 344
       },
       {
        "name": "kollision",
@@ -15645,8 +15645,8 @@
      "id": 272,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 960,
-     "y": 342,
+     "x": 952,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15655,7 +15655,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 350
+       "value": 344
       },
       {
        "name": "kollision",
@@ -15668,8 +15668,8 @@
      "id": 273,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 976,
-     "y": 342,
+     "x": 968,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15678,7 +15678,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 350
+       "value": 344
       },
       {
        "name": "kollision",
@@ -15691,8 +15691,8 @@
      "id": 274,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 992,
-     "y": 342,
+     "x": 984,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15701,7 +15701,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 350
+       "value": 344
       },
       {
        "name": "kollision",
@@ -15714,8 +15714,8 @@
      "id": 275,
      "name": "ccZaun",
      "type": "moebel",
-     "x": 1008,
-     "y": 342,
+     "x": 1000,
+     "y": 336,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -15724,7 +15724,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 350
+       "value": 344
       },
       {
        "name": "kollision",
@@ -15735,6 +15735,29 @@
     },
     {
      "id": 276,
+     "name": "ccZaun",
+     "type": "moebel",
+     "x": 1008,
+     "y": 336,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 344
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 277,
      "name": "cc3ZaunEnde",
      "type": "moebel",
      "x": 944,
@@ -15757,7 +15780,7 @@
      ]
     },
     {
-     "id": 277,
+     "id": 278,
      "name": "ccZaun",
      "type": "moebel",
      "x": 960,
@@ -15780,7 +15803,7 @@
      ]
     },
     {
-     "id": 278,
+     "id": 279,
      "name": "ccZaun",
      "type": "moebel",
      "x": 976,
@@ -15803,7 +15826,7 @@
      ]
     },
     {
-     "id": 279,
+     "id": 280,
      "name": "ccZaun",
      "type": "moebel",
      "x": 992,
@@ -15826,7 +15849,7 @@
      ]
     },
     {
-     "id": 280,
+     "id": 281,
      "name": "ccZaun",
      "type": "moebel",
      "x": 1008,
@@ -15861,7 +15884,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 281,
+     "id": 282,
      "name": "fernbusFahrt",
      "type": "verkehr",
      "x": -64,

@@ -1175,27 +1175,31 @@
     {
       "moebel": "cc3ZaunEnde",
       "feld": [59, 21],
-      "versatz": [0, 6]
+      "versatz": [-8, 0]
     },
     {
       "moebel": "ccZaun",
       "feld": [60, 21],
-      "versatz": [0, 6]
+      "versatz": [-8, 0]
     },
     {
       "moebel": "ccZaun",
       "feld": [61, 21],
-      "versatz": [0, 6]
+      "versatz": [-8, 0]
     },
     {
       "moebel": "ccZaun",
       "feld": [62, 21],
-      "versatz": [0, 6]
+      "versatz": [-8, 0]
     },
     {
       "moebel": "ccZaun",
       "feld": [63, 21],
-      "versatz": [0, 6]
+      "versatz": [-8, 0]
+    },
+    {
+      "moebel": "ccZaun",
+      "feld": [63, 21]
     },
     {
       "moebel": "cc3ZaunEnde",

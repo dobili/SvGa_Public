@@ -517,7 +517,7 @@ Eine Frau mit Brille und rotem Haarband klopft den Staub von ihrem Helm. #sprech
 Melek. Ich fahre, und ich greife an. Beides am liebsten auf freier Strecke. #sprecher:botMelek #stimmung:laechelt
 Ich bin auf großer Tour durchs Land. Hier mache ich Rast, bis der Motor abgekühlt ist. #sprecher:botMelek #stimmung:laechelt
 Sobald eine Linie offen ist, bin ich durch. Turm, Dame, egal, Hauptsache vorwärts. #sprecher:botMelek #stimmung:laechelt
-Mein Mut ist gerechnet. Gegen eine ruhige Verteidigung muss ich mich trotzdem anstrengen. #sprecher:botMelek #stimmung:laechelt
+Ich weiß vorher, wo ich bremsen muss. Gegen eine ruhige Verteidigung muss ich mich trotzdem anstrengen. #sprecher:botMelek #stimmung:laechelt
 -> bot_melek_rat ->
 -> bot_melek_angebot
 

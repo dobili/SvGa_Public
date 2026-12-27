@@ -511,7 +511,7 @@ Juno schreibt es ins Tagebuch. Mit Glitzer. #sprecher:erzaehler #gehe:junoClub>h
 === coach_sam_partie_offen ===
 Die Aufgaben sitzen. Aber Sam will dich erst am Brett sehen, eine echte Partie. #sprecher:coachDelgado #stimmung:laechelt
 Erstes Brett prüft viertes Brett. So war das schon immer. #sprecher:coachDelgado #stimmung:laechelt
-Sam sitzt schon an seinem Brett beim Fenster und stellt die Figuren auf. #sprecher:erzaehler #gehe:held>sam
+Sam sitzt schon an seinem Brett und stellt die Figuren auf. #sprecher:erzaehler #gehe:held>sam
 -> sam
 
 === sam_partie ===
@@ -741,7 +741,7 @@ Dein Handy summt. Mama: „Coach Delgado hat angerufen. Komm heim, ich bin im Wo
 {not reiheJunoBestanden: -> juno}
 {reiheJunoFehlerfrei:Alles richtig! Sogar mein Matt in eins.|Geschafft! Du kannst meine Schrift lesen. Das kann nicht mal ich.} #sprecher:juno #stimmung:froh
 Das bekommt einen Stern mit Glitzer. #sprecher:juno #stimmung:froh
-{samPartieGeschafft():Jetzt fehlt nur noch der Coach. Die Clubnadel gibt es nur gegen sie.|Jetzt will Sam noch eine echte Partie gegen dich, an seinem Brett beim Fenster. Danach der Coach.} #sprecher:juno #stimmung:laechelt
+{samPartieGeschafft():Jetzt fehlt nur noch der Coach. Die Clubnadel gibt es nur gegen sie.|Jetzt will Sam noch eine echte Partie gegen dich, an seinem Brett vorne links. Danach der Coach.} #sprecher:juno #stimmung:laechelt
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Sam, sonst wie bisher.

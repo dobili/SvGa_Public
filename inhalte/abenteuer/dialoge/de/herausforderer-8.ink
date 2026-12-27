@@ -794,7 +794,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_wgm_tanaka_erst ===
 ~ getroffenBotWgmTanaka = true
-Eine Frau mit Kreide an den Händen schaut nach oben, als suchte sie eine Linie zum Klettern. #sprecher:erzaehler
+Eine Frau mit rauen Fingerkuppen schaut nach oben, als suchte sie eine Linie zum Klettern. #sprecher:erzaehler
 Tanaka. Ich klettere, und ich opfere. Beides fühlt sich gleich an: ein Griff ins Leere, und dann hält es doch. #sprecher:botWgmTanaka #stimmung:laechelt
 Ich bin zum Klettern an der Küste. Heute ist Ruhetag, da schaue ich mir die Stadt an. #sprecher:botWgmTanaka #stimmung:laechelt
 Am Brett gebe ich Figuren her, damit die Stellung aufreißt. Meistens ist es korrekt. #sprecher:botWgmTanaka #stimmung:laechelt

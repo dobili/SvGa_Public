@@ -368,7 +368,7 @@ A laptop among the wood shavings. On the screen, audio tracks in colorful stripe
 === celeste_unterwegs ===
 {
 - tageszeit == "morgen":
-    Céleste is standing in the coffee shop, headphones round her neck, waiting for a hot chocolate. #sprecher:erzaehler
+    Céleste is standing in the coffee shop, headphones around her neck, waiting for a hot chocolate. #sprecher:erzaehler
     My laptop's charging in the workshop. I'm charging here. #sprecher:celeste #stimmung:laechelt
 - else:
     Céleste is sitting outside on the bench by the tracks, headphones on her head, her skateboard under her feet. #sprecher:erzaehler

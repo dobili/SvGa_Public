@@ -528,7 +528,7 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
 === ezra_unterwegs ===
 {
 - tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
-    {ezraGetroffen:Ezra|A young man with a whistle round his neck} is standing outside the cabin with the chimney, drinking cocoa from a tin mug. #sprecher:erzaehler
+    {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing outside the cabin with the chimney, drinking cocoa from a tin mug. #sprecher:erzaehler
     Cocoa first, then whistle. Things start at eight. #sprecher:ezra #stimmung:froh
 - else:
     {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing at the picnic table, handing sandwiches to a line of hungry kids. #sprecher:erzaehler

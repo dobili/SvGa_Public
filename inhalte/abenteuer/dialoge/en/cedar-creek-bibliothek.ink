@@ -120,7 +120,7 @@ There are pencil notes in the margins. I never found out whose. Read them too. #
 
 === okafor_archiv_bitte ===
 ~ ordnenAngeboten = true
-One more request. Down in the archive there are the wet boxes, and I can't manage them alone. #sprecher:okafor #stimmung:nachdenklich
+One more request. The wet boxes are still down in the archive, and I can't manage them alone. #sprecher:okafor #stimmung:nachdenklich
 -> END
 
 === okafor_erstes_treffen ===
@@ -154,7 +154,7 @@ Where did you get this? #sprecher:okafor #stimmung:ueberrascht
 * [“It was in a box.”]
 - I see. #sprecher:okafor #stimmung:nachdenklich #musik:karte
 She hands the board back to you, with both hands. Then she takes off her glasses and polishes them. #sprecher:erzaehler
-She doesn't ask any more. #sprecher:erzaehler
+She doesn't ask anymore. #sprecher:erzaehler
 Some things you tell when you're ready. #sprecher:okafor #stimmung:laechelt
 Six words. #sprecher:ambrose #stimmung:bitter #pause
 A footnote. #sprecher:ambrose #stimmung:bitter

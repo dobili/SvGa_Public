@@ -404,7 +404,7 @@ Here they make something you can touch. Towns like this play honest chess. #spre
 
 === blick_ironwood_kantine_suppe ===
 {ambroseFehlt(): -> END}
-A chess club in a canteen. Soup on the left, boards on the right. That's how paradise must be furnished. #sprecher:ambrose #stimmung:froh
+A chess club in a cafeteria. Soup on the left, boards on the right. That's how paradise must be furnished. #sprecher:ambrose #stimmung:froh
 In New Orleans, chess came with nothing but coffee and hard biscuits. #sprecher:ambrose #stimmung:nachdenklich
 * [The soup smells good. #gedanke]
     Then eat before you play. An empty stomach sacrifices too early. #sprecher:ambrose #stimmung:laechelt
@@ -786,7 +786,7 @@ The road winds upward like a knight in no hurry. #sprecher:ambrose #stimmung:lae
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 42): Am Blickpunkt weder Kakteen noch Kiefern: Felsstufe und Erde.
 Sand below, earth already up here. We're changing seasons on foot. #sprecher:ambrose #stimmung:friedlich
 * [I'm running out of breath. #gedanke]
-    Breathe for me too. Then at least one of us has earned it. #sprecher:ambrose #stimmung:lacht
+    Breathe for me too. Then at least one of us gets something out of this good air. #sprecher:ambrose #stimmung:lacht
 * [It's getting cooler. #gedanke]
     Good. A cool head calculates further, they say. I never tried it. #sprecher:ambrose #stimmung:lacht
 * [What's that grate in the road? #gedanke]

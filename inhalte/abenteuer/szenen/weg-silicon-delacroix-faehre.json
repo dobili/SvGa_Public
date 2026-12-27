@@ -83,11 +83,11 @@
     "~~~~~~~dddddddddddddddd~~~~~~~",
     "~~~~~~~dddddddddddddddd~~~~~~~",
     "~~~~~~~dddddddddddddddd~~~~~~~",
-    "~~~~~~~~dddddddddddddd~~~~~~~~",
     "~~~~~~~~~dddddddddddd~~~~~~~~~",
     "~~~~~~~~~~dddddddddd~~~~~~~~~~",
-    "~~~~~~~~~~~~ddddddd~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~dd~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~dddddddd~~~~~~~~~~~",
+    "~~~~~~~~~~~~~dddd~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   ],
   "objekte": [
@@ -879,13 +879,6 @@
       "massstab": 0.7
     },
     {
-      "moebel": "pd7Finkenzeichen",
-      "feld": [9, 40],
-      "versatz": [-4, 4],
-      "vorn": true,
-      "runde7": true
-    },
-    {
       "moebel": "fzDeckbank",
       "feld": [17, 42]
     },
@@ -1129,11 +1122,16 @@
     },
     {
       "moebel": "ld5Rettungsring",
-      "feld": [8, 17]
+      "feld": [8, 17],
+      "versatz": [-12, 0],
+      "kollision": false,
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Reling"
     },
     {
       "moebel": "ld5Rettungsring",
-      "feld": [21, 17]
+      "feld": [21, 17],
+      "versatz": [14, 0]
     },
     {
       "moebel": "fzRettungsboot",
@@ -1147,11 +1145,16 @@
     },
     {
       "moebel": "ld5Rettungsring",
-      "feld": [8, 40]
+      "feld": [8, 40],
+      "versatz": [-12, 0],
+      "kollision": false,
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Reling"
     },
     {
       "moebel": "ld5Rettungsring",
-      "feld": [21, 40]
+      "feld": [21, 40],
+      "versatz": [14, 0]
     },
     {
       "moebel": "fzDeckbank",
@@ -1192,7 +1195,8 @@
     },
     {
       "moebel": "ld5Rettungsring",
-      "feld": [21, 63]
+      "feld": [21, 63],
+      "versatz": [14, 0]
     },
     {
       "moebel": "cc5Poller",
@@ -1254,19 +1258,29 @@
     },
     {
       "moebel": "ld5Rettungsring",
-      "feld": [8, 49]
+      "feld": [8, 49],
+      "versatz": [-12, 0],
+      "kollision": false,
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Reling"
     },
     {
       "moebel": "ld5Rettungsring",
-      "feld": [21, 49]
+      "feld": [21, 49],
+      "versatz": [14, 0]
     },
     {
       "moebel": "ld5Rettungsring",
-      "feld": [8, 55]
+      "feld": [8, 55],
+      "versatz": [-12, 0],
+      "kollision": false,
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Reling"
     },
     {
       "moebel": "ld5Rettungsring",
-      "feld": [21, 55]
+      "feld": [21, 55],
+      "versatz": [14, 0]
     },
     {
       "moebel": "sb27Signalmast",
@@ -1290,7 +1304,8 @@
     },
     {
       "moebel": "fzWestenkiste",
-      "feld": [9, 36]
+      "feld": [9, 36],
+      "id": "westenkiste"
     },
     {
       "moebel": "fzFeuerloescher",
@@ -1329,6 +1344,20 @@
     {
       "moebel": "fzDeckbankLaengsR",
       "feld": [20, 20]
+    },
+    {
+      "moebel": "sd12BrettGerahmtLeer",
+      "feld": [12, 65],
+      "versatz": [7, 0],
+      "vorn": true,
+      "ebene": 21,
+      "wenn": "kapitaensproblemGeloest"
+    },
+    {
+      "moebel": "pd7Finkenzeichen",
+      "versatz": [8, 8],
+      "runde7": true,
+      "auf": "westenkiste"
     }
   ],
   "ausloeser": [
@@ -1365,7 +1394,7 @@
     },
     {
       "name": "finchTurmA",
-      "feld": [9, 40]
+      "feld": [10, 38]
     },
     {
       "name": "relingBug",

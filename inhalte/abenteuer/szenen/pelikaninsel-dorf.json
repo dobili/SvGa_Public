@@ -366,6 +366,12 @@
       "moebel": "n4GangwayHolz",
       "feld": [23, 5],
       "versatz": [8, 0]
+    },
+    {
+      "moebel": "n4LeuchtfeuerLicht",
+      "feld": [6, 17],
+      "versatz": [18, 18],
+      "wenn": "leuchtfeuerAn"
     }
   ],
   "ausloeser": [

@@ -376,10 +376,10 @@ Underneath, in pencil: “The bishop on b5 asks, the pawn on a6 asks back.” #s
 
 === finch_turm_a ===
 {finchTurmAGefunden:
-    Only the life rings are left in the box. #sprecher:erzaehler
+    Only the life jackets are left in the chest. #sprecher:erzaehler
     -> END
 }
-A little tin finch is stuck to the life-ring box. Behind the lid lies a white boxwood rook. #sprecher:erzaehler
+A little tin finch is stuck to the life-jacket chest. Under the lid lies a white boxwood rook. #sprecher:erzaehler
 A square is burned into the bottom of the rook. #sprecher:erzaehler
 ~ finchTurmAGefunden = true
 ~ finchFiguren = finchFiguren + 1

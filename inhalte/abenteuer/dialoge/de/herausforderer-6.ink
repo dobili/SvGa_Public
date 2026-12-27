@@ -399,7 +399,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_herr_vogel_erst ===
 ~ getroffenBotHerrVogel = true
-{amplatz:Ein alter Herr mit Fernglas und Notizbuch steht in seinem Pfahlhaus und zählt durchs Fenster die Pelikane auf den Pfählen.|Ein alter Herr mit Fernglas und Notizbuch zählt Pelikane und schreibt jede Zahl auf.} #sprecher:erzaehler
+{amplatz:Ein alter Herr mit Fernglas und Notizbuch steht in seinem Pfahlhaus und zählt durchs Fenster die Pelikane auf dem Steg.|Ein alter Herr mit Fernglas und Notizbuch zählt Pelikane und schreibt jede Zahl auf.} #sprecher:erzaehler
 Vogel heiße ich, und Pelikane zähle ich. Passt fast, nicht wahr? #sprecher:botHerrVogel #stimmung:laechelt
 Am Brett tausche ich ab, bis nur noch wenige Figuren übrig sind. Dann wird es ruhig, wie auf dieser Insel. #sprecher:botHerrVogel #stimmung:laechelt
 In der Eröffnung bin ich zu schlagen, das gebe ich zu. Mein alter Freund Günter läuft drüben in der Stadt und greift jeden an. Ich warte lieber. #sprecher:botHerrVogel #stimmung:laechelt

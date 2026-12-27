@@ -107,7 +107,7 @@ Nets hang on the rack to dry. One has a hole in it the size of a fist. #sprecher
 
 === leuchtfeuer_auftrag ===
 ~ leuchtfeuerAuftrag = true
-The beacon on the rocky point is dark. The battery is missing from the box. #sprecher:erzaehler
+The beacon is dark. The battery is missing from the box. #sprecher:erzaehler
 It's been out since the autumn storm. You can only get the battery over in Silicon Bay. #sprecher:delphine #stimmung:nachdenklich
 // Plausibilität Nebenquests (11.12.2026): Delphine bittet darum, die Fischerkasse zahlt (Münzen der Quest).
 When the winter wind blows, the fishermen have to come home in the dark. Will you bring one? Whoever gets it going again gets the fishermen's reward money; it's in the box under the light. #sprecher:delphine #stimmung:nachdenklich
@@ -126,10 +126,10 @@ When the winter wind blows, the fishermen have to come home in the dark. Will yo
 
 === finch_bauer_h ===
 {finchBauerHGezaehlt:
-    Under the finch sign there's only sand now. #sprecher:erzaehler
+    Under the finch sign there's only the empty gap now. #sprecher:erzaehler
     -> END
 }
-A little tin finch hangs from a post. Below it, stuck in the sand, is a white boxwood pawn. #sprecher:erzaehler
+A little tin finch hangs from a post. Below it, stuck in a gap between the planks, is a white boxwood pawn. #sprecher:erzaehler
 ~ finchBauerHGezaehlt = true
 ~ finchFiguren = finchFiguren + 1
 ~ gibFund("finchBauerH")

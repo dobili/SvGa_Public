@@ -107,7 +107,7 @@ Netze hängen zum Trocknen am Gestell. In einem ist ein Loch, groß wie eine Fau
 
 === leuchtfeuer_auftrag ===
 ~ leuchtfeuerAuftrag = true
-Das Leuchtfeuer auf der Felsspitze ist dunkel. Im Kasten fehlt die Batterie. #sprecher:erzaehler
+Das Leuchtfeuer ist dunkel. Im Kasten fehlt die Batterie. #sprecher:erzaehler
 Seit dem Herbststurm ist es aus. Die Batterie gibt es nur drüben in Silicon Bay. #sprecher:delphine #stimmung:nachdenklich
 // Plausibilität Nebenquests (11.12.2026): Delphine bittet darum, die Fischerkasse zahlt (Münzen der Quest).
 Bei Winterwind fahren die Fischer sonst im Dunkeln heim. Bringst du eine mit? Wer es wieder anmacht, bekommt die Fischerkasse, sie liegt im Kasten unter dem Feuer. #sprecher:delphine #stimmung:nachdenklich
@@ -126,10 +126,10 @@ Bei Winterwind fahren die Fischer sonst im Dunkeln heim. Bringst du eine mit? We
 
 === finch_bauer_h ===
 {finchBauerHGezaehlt:
-    Unter dem Finkenzeichen ist nur noch Sand. #sprecher:erzaehler
+    Unter dem Finkenzeichen ist nur noch die leere Ritze. #sprecher:erzaehler
     -> END
 }
-An einem Pfahl hängt ein kleiner Fink aus Blech. Darunter im Sand steckt ein weißer Bauer aus Buchsbaum. #sprecher:erzaehler
+An einem Pfahl hängt ein kleiner Fink aus Blech. Darunter, in einer Ritze zwischen den Bohlen, steckt ein weißer Bauer aus Buchsbaum. #sprecher:erzaehler
 ~ finchBauerHGezaehlt = true
 ~ finchFiguren = finchFiguren + 1
 ~ gibFund("finchBauerH")

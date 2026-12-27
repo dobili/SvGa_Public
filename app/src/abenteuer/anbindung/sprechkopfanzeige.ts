@@ -109,14 +109,41 @@ export function seitendauer(text: string, seiten: number): number {
   return Math.max(SEITE_MINDESTENS_MS, lesedauer(text) / Math.max(1, seiten));
 }
 
+/** Spricht Ambrose als Geist einen Satz? Der stumme Blick zum Coach zählt nicht: Er bleibt still. */
+export function geistSpricht(zeile: Blasenzeile | null): boolean {
+  return zeile !== null && zeile.geist && zeile.text !== "";
+}
+
+/** Sein Satz läuft Buchstabe für Buchstabe ein: je Zeichen und höchstens so lange (ms). */
+const EINLAUF_JE_ZEICHEN_MS = 22;
+const EINLAUF_HOECHSTENS_MS = 1500;
+
+/** Wie lange der Satz einläuft. Beispiel: 40 Zeichen → 0,88 Sekunden. */
+export function einlaufdauer(text: string): number {
+  return Math.min(EINLAUF_HOECHSTENS_MS, text.length * EINLAUF_JE_ZEICHEN_MS);
+}
+
+/**
+ * Wie lange die gezeigte Seite steht: eine feste Dauer, sonst die Lesedauer; bei Ambrose dazu die Zeit,
+ * in der sein Satz einläuft, und mindestens GEIST_MINDESTENS_MS (Wunsch des Autors, 27.12.2026).
+ */
+export function zeilendauer(zeile: Blasenzeile, seiten: number): number {
+  const lesen = zeile.dauerMs ?? seitendauer(zeile.text, seiten);
+  if (!geistSpricht(zeile)) return lesen;
+  return Math.max(GEIST_MINDESTENS_MS, lesen + einlaufdauer(zeile.text));
+}
+
 /** So lange (ms) muss eine Zeile stehen, bevor ein Zug des Helden sie wegnimmt. */
 export const ZUG_NIMMT_AB_MS = 2000;
+/** Ambroses Satz bleibt länger: Er kommt selten, und wer schnell zieht, übersah ihn. */
+export const GEIST_MINDESTENS_MS = 4000;
 
 /**
  * Nimmt der Zug des Helden die gezeigte Zeile weg? Erst nach ZUG_NIMMT_AB_MS: Ambroses Satz zum
  * eigenen Zug kommt mit dem Zug selbst und soll nicht sofort verschwinden.
  * Beispiel: Zeile steht seit 4 s, der Held zieht → weg; seit 0,3 s → bleibt.
+ * Sonderfall: Ambroses Satz (geist) erst nach GEIST_MINDESTENS_MS.
  */
-export function zugNimmtWeg(gezeigtSeitMs: number): boolean {
-  return gezeigtSeitMs >= ZUG_NIMMT_AB_MS;
+export function zugNimmtWeg(gezeigtSeitMs: number, geist = false): boolean {
+  return gezeigtSeitMs >= (geist ? GEIST_MINDESTENS_MS : ZUG_NIMMT_AB_MS);
 }

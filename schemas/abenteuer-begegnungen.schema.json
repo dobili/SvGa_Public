@@ -267,10 +267,6 @@
             "tandem"
           ]
         },
-        "lehrpartie": {
-          "description": "Nur mit variante (Fairy-Stockfish): Lehrpartie der ersten Begegnung (Idee des Autors, 27.12.2026). Der Gegner schont den Leser und lässt die Partie langsam zu ihm kippen (app/src/spiel/varianten/lehrpartie.ts), unabhängig von Profil und Wertung. Keine Wertung, keine Münzen, kein Eintrag im Protokoll, keine Freigabe der Variante; danach- und Ausgangsvariablen wie sonst",
-          "const": true
-        },
         "startnummer": {
           "description": "Nur mit variante schach960: feste Startstellung (Zählung nach Scharnagl, 518 = Grundstellung); fehlt sie, wird jede Partie neu ausgelost",
           "type": "integer",

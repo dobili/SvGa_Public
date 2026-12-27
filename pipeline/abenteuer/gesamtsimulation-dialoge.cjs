@@ -51,12 +51,17 @@ function geschichte(welt, st, datei) {
       name,
       (...werte) => {
         if (!st.vorschau) return f(...werte);
-        if (name === "beginnePartie") st.vorschau.partie = werte[0];
+        if (name === "beginnePartie" || name === "beginneLehrpartie") st.vorschau.partie = werte[0];
       },
       false,
     );
   binde("beginnePartie", (b) => {
     st.folgen.partie = b;
+  });
+  // Lehrpartie einer Variante (App regeln/lehrpartie.ts): dieselbe Begegnung, zählt für nichts.
+  binde("beginneLehrpartie", (b) => {
+    st.folgen.partie = b;
+    st.folgen.lehrpartie = true;
   });
   binde("beginneAufgaben", (r) => {
     st.folgen.runde = r;

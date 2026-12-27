@@ -17,6 +17,7 @@ import { startFen960, zufallsnummer960 } from "../../schach/chess960";
 import { varianteVon } from "../varianten/alle";
 import type { Begegnungsdaten, Gegnerdaten, Spieldaten } from "../daten/laden";
 import { motivanzahl, schwierigkeitAus, schwierigkeitDesVersuchs } from "../regeln/aufgaben";
+import { istLehrpartie } from "../regeln/lehrpartie";
 import { freieRevanche } from "../regeln/freiestart";
 import { staerkeDesHerausforderers } from "../regeln/herausforderer";
 import { gegnerVon } from "../../engine/gegner";
@@ -212,7 +213,6 @@ export function auftragFuer(
     ...(b.freieKarten ? { freieKarten: b.freieKarten } : {}),
     ...(b.abgelenktAb ? { abgelenktAb: b.abgelenktAb } : {}),
     ...(b.variante ? { variante: b.variante } : {}),
-    ...(b.lehrpartie ? { lehrpartie: true as const } : {}),
     ...(b.kandidaten ? { kandidaten: b.kandidaten } : {}),
     ...(b.kulisse ? { kulisse: b.kulisse } : {}),
     ...(b.buchbruch
@@ -244,8 +244,7 @@ export function wiedereinstiegMoeglich(
 ): boolean {
   if (ergebnis.ausgang !== "niederlage") return false;
   const b = daten.begegnungen.find((x) => x.kennung === begegnung);
-  // Eine Lehrpartie kann man einfach noch einmal beginnen.
-  if (!b || b.format.art !== "partie" || b.lehrpartie) return false;
+  if (!b || b.format.art !== "partie" || istLehrpartie(ergebnis.kennung)) return false;
   if (stand.partiekarten?.wiedereinstieg) return false;
   return !stand.protokoll.some(
     (p) => p.wiedereinstieg && p.ergebnis.kennung.split("#")[0] === begegnung,

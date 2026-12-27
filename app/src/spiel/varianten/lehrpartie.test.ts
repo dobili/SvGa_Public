@@ -3,9 +3,8 @@
  * Anfang nichts ein und lässt sich am Ende mattsetzen.
  */
 import { describe, expect, it, vi } from "vitest";
-import { readFileSync } from "node:fs";
 import { neueste, schreibe } from "../../ui/komponenten/partie/botzug";
-import { brauchtVariantenbot, variantenBotzug } from "../../ui/komponenten/partie/variantenbotzug";
+import { variantenBotzug } from "../../ui/komponenten/partie/variantenbotzug";
 import type { Partie } from "../partie";
 import { LEHRSUCHE, lehrziel, waehleLehrzug } from "./lehrpartie";
 import { meldeVariantenengineAn, type Variantenanfrage } from "./variantenengine";
@@ -89,14 +88,5 @@ describe("Lehrpartie in der App", () => {
     expect(san).toBe("Nc6");
     expect(anfrage.staerke?.tiefe).toBe(LEHRSUCHE.tiefe);
     expect((await zugDesBots(false))[0]).toBe("gxh5");
-  });
-
-  it("nur Begegnungen mit dem Variantenbot dürfen Lehrpartien sein", () => {
-    const pfad = new URL("../../../../inhalte/abenteuer/begegnungen.json", import.meta.url);
-    const { begegnungen } = JSON.parse(readFileSync(pfad, "utf8")) as {
-      begegnungen: { kennung: string; variante?: string; lehrpartie?: true }[];
-    };
-    const falsch = begegnungen.filter((b) => b.lehrpartie && !brauchtVariantenbot(b.variante));
-    expect(falsch.map((b) => b.kennung)).toEqual([]);
   });
 });

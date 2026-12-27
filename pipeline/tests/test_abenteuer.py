@@ -260,7 +260,7 @@ def test_querverweise_stimmen():
                 fehler.append(f"{quest['kennung']}: Begegnung {ereignis['begegnung']} fehlt")
     for ink in sorted((INHALTE / "dialoge" / "de").glob("*.ink")):
         quelle = ink.read_text("utf-8")
-        for aufruf in re.findall(r'^\s*~\s*beginnePartie\("([^"]+)"\)', quelle, re.M):
+        for aufruf in re.findall(r'^\s*~\s*beginne(?:Partie|Lehrpartie)\("([^"]+)"\)', quelle, re.M):
             if aufruf not in begegnungen:
                 fehler.append(f"{ink.name}: Begegnung {aufruf} fehlt")
         for laden in re.findall(r'^\s*~\s*oeffneLaden\("([^"]+)"\)', quelle, re.M):

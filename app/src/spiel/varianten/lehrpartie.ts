@@ -9,6 +9,7 @@
  * den Verlust. Große Fehler des Lesers straft er nicht, denn das führte vom Plan weg.
  * Es gilt für alle Varianten gleich, weil die Bewertung der Engine deren Regeln schon enthält
  * (im Räuberschach heißt „Leser im Vorteil“, dass er seine Figuren loswird).
+ * Aus Ink gestartet mit `beginneLehrpartie` (abenteuer/regeln/lehrpartie.ts).
  * Abhängigkeiten: variantenstaerke.ts (inBauern), variantenengine.ts (Kandidaten der Engine).
  */
 import type { Variantenkandidat } from "./variantenengine";

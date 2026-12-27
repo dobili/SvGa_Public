@@ -26,8 +26,20 @@ const AUSGAENGE = ["abgebrochen", "niederlage", "remis", "sieg"];
 // beim Wählen schon Merker (buckSpielt), die erst Partie und Rückmeldung zurücksetzen.
 const SIEGE_OHNE_QUEST = 3;
 
+/**
+ * Lehrpartie wie die App (regeln/lehrpartie.ts): gewonnen, nur zwei Variablen, keine Quest, keine
+ * Münzen, keine Zähler.
+ */
+function spieleLehrpartie(welt, st, b) {
+  if (!welt.begegnungen.has(b)) st.meldungen.add(`Begegnung fehlt: ${b}`);
+  st.vars.lehrpartieGespielt = true;
+  st.vars.lehrpartieAusgang = "sieg";
+  return "sieg";
+}
+
 function spielePartie(welt, st, b) {
   if (!welt.begegnungen.has(b)) st.meldungen.add(`Begegnung fehlt: ${b}`);
+  if (st.vars.lehrpartieGespielt) st.vars.lehrpartieGespielt = false;
   const n = (st.partien[b] = (st.partien[b] || 0) + 1);
   // Folge der Partien mit Karte (farbzaehlung.cjs: Anteil Weiß je Akt, 10.12.2026).
   (st.partienfolge = st.partienfolge || []).push({ begegnung: b, karte: st.karte });
@@ -187,9 +199,9 @@ function spieleFolge(welt, st, f) {
     return { art: "lebendschach", kennung: f.lebendschach, ausgang: "gewonnen" };
   if (f.partie)
     return {
-      art: "partie",
+      art: f.lehrpartie ? "lehrpartie" : "partie",
       kennung: f.partie,
-      ausgang: spielePartie(welt, st, f.partie),
+      ausgang: (f.lehrpartie ? spieleLehrpartie : spielePartie)(welt, st, f.partie),
     };
   return null;
 }
@@ -201,7 +213,7 @@ function rueckmeldeknoten(welt, f, ergebnis) {
   const danach =
     ergebnis.art === "runde"
       ? welt.rundenDanach[ergebnis.kennung]
-      : ergebnis.art === "partie"
+      : ergebnis.art === "partie" || ergebnis.art === "lehrpartie"
         ? welt.begegnungDanach[ergebnis.kennung]
         : null;
   return danach || f.knoten || null;

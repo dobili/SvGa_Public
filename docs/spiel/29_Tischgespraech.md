@@ -287,7 +287,7 @@ geschehen ist, entfällt er. Deshalb gibt es hier keine Bewertung der Engine (St
   Sprechblase daraus hervor und läuft ein, der kleine Ambrose im Fuß schwebt kurz auf und ab, dazu
   leise der Glockenton `sternschnuppe`. Er steht mindestens vier Sekunden, auch wenn der Held schnell
   zieht. Das gilt für jeden seiner Sätze im Kopf der Partie, nie für den stummen Blick (Abschnitt 10).
-  Mit „Bewegung reduzieren“ bleiben Einblenden und Schimmer. Stil in `geistauftritt.css`.
+  Mit „Bewegung reduzieren“ stehen Blase und Aura sofort ruhig da. Stil in `geistauftritt.css`.
 - **Code:** `regeln/ambroseambrett.ts` (Auslöser, Orte), `regeln/tischgespraech.ts` (Plan),
   `anbindung/useAmbroselage.ts`, `anbindung/Tischgespraech.tsx`.
 - **Noch nicht:** Patzer nach der Strafe und starke Züge des Gegners (Stufe B, mit Engine, erst nach

@@ -180,13 +180,17 @@ for (const [name, viewport] of [
   });
 }
 
-test("„Bewegung reduzieren“: nur Einblenden und Schimmer", async ({ page }) => {
+test("„Bewegung reduzieren“: Blase und Aura stehen sofort ruhig da", async ({ page }) => {
   test.slow();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await gegenSam(page, "abUndZu");
   await rochiere(page);
   await expect(kopf(page)).toHaveAttribute("data-auftritt", "geist", { timeout: SATZ_KOMMT_MS });
-  for (const name of await bewegungen(page)) expect(name).toMatch(/-(einblenden|schimmer)$/);
+  expect(await bewegungen(page)).toEqual([]);
+  const aura = await kopf(page)
+    .locator(".abenteuer-sprechkopf-bild")
+    .evaluate((e) => getComputedStyle(e, "::before").opacity);
+  expect(aura).toBe("0.6");
 });
 
 test("„still“: kein Kommentar, aber der kleine Ambrose bleibt", async ({ page }) => {

@@ -4,7 +4,7 @@
  * und der kleine Ambrose im Fuß (anbindung/Coachblick.tsx) schwebt dazu kurz auf und ab.
  *
  * Bewegt werden nur Deckkraft und Lage, damit das Brett auf dem Handy flüssig bleibt. Der stumme
- * Blick zum Coach bekommt nichts davon. Mit „Bewegung reduzieren“ bleiben Einblenden und Schimmer.
+ * Blick zum Coach bekommt nichts davon. Mit „Bewegung reduzieren“ steht alles sofort ruhig da.
  */
 .abenteuer-sprechkopf {
   /* Geistgrau-blau wie seine Figur auf der Karte (regeln/geist.ts, GEIST_TOENUNG #dce8ff). */
@@ -136,21 +136,15 @@
   }
 }
 
-@keyframes abenteuer-geist-einblenden {
-  from {
-    opacity: 0;
-  }
-}
-
+/* Die App schaltet hier alle Bewegungen ab (ui/stil/basis.css): Blase und Aura stehen sofort ruhig da,
+   die Aura so hell wie der Schimmer sonst (N121). */
 @media (prefers-reduced-motion: reduce) {
   .abenteuer-sprechkopf[data-auftritt="geist"] .abenteuer-sprechkopf-bild::before {
-    animation: abenteuer-geist-schimmer 3s ease-in-out infinite;
+    opacity: 0.6;
+    animation: none;
   }
 
-  .abenteuer-sprechkopf[data-auftritt="geist"] .abenteuer-sprechkopf-rechts {
-    animation: abenteuer-geist-einblenden 0.4s ease-out;
-  }
-
+  .abenteuer-sprechkopf[data-auftritt="geist"] .abenteuer-sprechkopf-rechts,
   .abenteuer-geistsatz,
   .abenteuer-coachblick[data-spricht] .abenteuer-dialog-portraet {
     animation: none;

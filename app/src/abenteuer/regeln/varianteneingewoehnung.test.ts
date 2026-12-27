@@ -1,5 +1,5 @@
 /**
- * Tests der Eingewöhnung in Märchenvarianten (varianteneingewoehnung.ts).
+ * Tests der Eingewöhnung in Varianten (varianteneingewoehnung.ts).
  */
 import { describe, expect, it } from "vitest";
 import type { Protokolleintrag } from "../schnittstelle/spielstand";
@@ -34,8 +34,14 @@ describe("eingewoehnungsabschlag", () => {
     );
   });
 
-  it("lässt Schach und Regelvarianten ohne Abschlag", () => {
+  it("gilt auch für die Regelvarianten, die man schon in Akt 1 trifft", () => {
+    for (const v of ["koenigsrennen", "raeuberschach", "atomschach", "dreischach"] as const)
+      expect(eingewoehnungsabschlag(v, [], varianteDer), v).toBe(EINGEWOEHNUNG_ABSCHLAG);
+  });
+
+  it("lässt Schach, Schach960, Blindschach und die Ente ohne Abschlag", () => {
     expect(eingewoehnungsabschlag(undefined, [], varianteDer)).toBe(0);
-    expect(eingewoehnungsabschlag("dreischach", [], varianteDer)).toBe(0);
+    for (const v of ["schach960", "blind", "ente"] as const)
+      expect(eingewoehnungsabschlag(v, [], varianteDer), v).toBe(0);
   });
 });

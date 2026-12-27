@@ -63,7 +63,7 @@ Die Schatten werden lang. Jetzt zum Bogen. Wenn die Sonne flach kommt, ist er am
     -> END
 }
 ~ hollowayGetroffen = true
-Eine Frau mit Sonnenschild-Mütze und violetter Jacke füllt am Wanderschild ihre Flasche an einem Rohr, aus dem ein dünner Strahl kommt. #sprecher:erzaehler
+Eine Frau mit Sonnenschild-Mütze und violetter Jacke steht am Wanderschild und trinkt einen langen Schluck aus ihrer Flasche. #sprecher:erzaehler
 Wer angreift, braucht mehr Figuren am König als der Verteidiger. Sonst ist es kein Angriff, sondern ein Ausflug. #sprecher:holloway #stimmung:laechelt
 Gilt auch fürs Wandern. Mehr Wasser als Weg. #sprecher:holloway #stimmung:lacht
 -> END

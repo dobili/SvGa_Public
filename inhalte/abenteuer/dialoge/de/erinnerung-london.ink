@@ -73,7 +73,7 @@ Du stehst in einer Straße. Alles ist braun und golden, wie eine alte Fotografie
 Du siehst auf Hände hinunter, die nicht deine sind. Schmal, mit Tintenflecken, die Stiefel drücken. #sprecher:erzaehler #pause
 {not abschiedGesehen:
     Der Strand. So heißt die Straße. #sprecher:ambrose #stimmung:jung
-    Dort, das Haus mit dem Schild. Geh hinein. #sprecher:ambrose #stimmung:jung
+    Dort, das Haus mit der Tasse auf dem Schild. Geh hinein. #sprecher:ambrose #stimmung:jung
     Die Stimme kommt aus dir. #sprecher:erzaehler
 }
 * [Hineingehen]

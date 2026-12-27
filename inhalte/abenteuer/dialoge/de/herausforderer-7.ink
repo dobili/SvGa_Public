@@ -107,7 +107,7 @@ VAR amplatz = true
 
 === bot_herr_kuehn_erst ===
 ~ getroffenBotHerrKuehn = true
-Ein Mann mit einem Bleistift hinter dem Ohr beugt sich über einen Bauplan. #sprecher:erzaehler
+Ein Mann mit einem Bleistift hinter dem Ohr beugt sich über eine alte Karte. #sprecher:erzaehler
 Kühn, Architekt. Ich baue Häuser, Zug um Zug. #sprecher:botHerrKuehn #stimmung:laechelt
 Jede Figur bekommt ihr bestes Feld, wie jedes Zimmer sein Fenster. Ich plane gern weit voraus. #sprecher:botHerrKuehn #stimmung:laechelt
 Nur wenn es kracht, schaue ich manchmal zu spät hin. Meine Tochter Fiona sagt, ich übersehe Taktik wie Risse im Putz. #sprecher:botHerrKuehn #stimmung:laechelt

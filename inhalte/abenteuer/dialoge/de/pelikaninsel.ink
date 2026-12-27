@@ -69,7 +69,7 @@ Netze hängen zum Trocknen am Gestell. In einem ist ein Loch, groß wie eine Fau
 === coral ===
 {not amplatz: -> coral_unterwegs}
 {coralGetroffen and muschelGeschenkt:
-    Ich hab schon siebzehn Muscheln. Die achtzehnte ist eine Dame, die versteckt sich. #sprecher:coral #stimmung:laechelt
+    Ich hab schon vierundzwanzig Muscheln. Noch acht, dann hab ich ein ganzes Schachspiel. #sprecher:coral #stimmung:laechelt
     -> END
 }
 ~ coralGetroffen = true

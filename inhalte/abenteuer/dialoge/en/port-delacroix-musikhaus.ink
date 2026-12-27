@@ -12,7 +12,15 @@
 
 EXTERNAL gibFund(kennung)
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreSchach960Offen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR wetter = ""
 VAR tageszeit = "tag"
 VAR set1GelobtGesehen = false
@@ -116,6 +124,9 @@ You gathered the boards. The first one is yours. #sprecher:odile #stimmung:laech
 
 === blaeser_regel ===
 ~ blaeserGetroffen = true
+{not varianteSchach960Gelernt:
+    ~ lehreSchach960Offen = true
+}
 ~ varianteSchach960Gelernt = true
 A brass player is polishing her trombone and grins at you. #sprecher:erzaehler
 Mabel. Trombone, second row, and chess on Tuesdays. #sprecher:blaeser #stimmung:froh
@@ -137,6 +148,7 @@ First set. I roll the back rank, you find yourself a plan – easy does it, just
 A set lasts one tune. Ten minutes on the clock each, plus five seconds per move. #sprecher:blaeser #stimmung:lacht
 Then the band plays the next one. #sprecher:blaeser #stimmung:lacht
 + [“Let's play.”]
+    {lehreSchach960Offen: -> lehre_mabel}
     ~ beginnePartie("portDelacroix.schach960Set1")
     -> END
 + [“Not now.”]
@@ -180,7 +192,7 @@ She hands you a crumpled sheet: next to every song a number between 0 and 959, t
 {not abschiedGesehen:
     In my city, with shuffled pieces and a trombone. I never would have thought I'd like it. #sprecher:ambrose #stimmung:froh
 }
--> END
+-> blaeser_alltag
 
 === blaeser_alltag ===
 {~Today the king is on b1, yesterday on g1. Who knows where it'll be tomorrow.|Learning by heart is like reading sheet music. Nice, but it's not music yet.|Remy wants to announce Chess960 on the trumpet. I said no.} #sprecher:blaeser #stimmung:laechelt
@@ -209,6 +221,7 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
 === set1_danach ===
+{lehrpartieGespielt: -> lehre_mabel_danach}
 {ausgangPortDelacroixSchach960Set1:
 - "sieg": -> blaeser
 - "remis":
@@ -298,3 +311,33 @@ Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tagesz
     At night I practice in my head. Nobody tells me off there. #sprecher:blaeser #stimmung:lacht
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_mabel ===
+Before the first set, there's a sound check. I'll play off-key, and it doesn't count. #sprecher:blaeser #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreSchach960Offen = false
+    ~ beginneLehrpartie("portDelacroix.schach960Set1")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreSchach960Offen = false
+    ~ beginnePartie("portDelacroix.schach960Set1")
+    -> END
+
+=== lehre_mabel_danach ===
+{lehrpartieAusgang:
+- "sieg": You're in tune! Sound check passed. #sprecher:blaeser #stimmung:froh
+- "remis": A draw in the sound check. We're starting to sound alike. #sprecher:blaeser #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreSchach960Offen = true
+    No problem. The practice game isn't going anywhere. #sprecher:blaeser #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Sound check cut short. Happens to every band.|I played off-key and still hit it. First, find a spot where your king is safe.} #sprecher:blaeser #stimmung:nachdenklich
+}
+Ready for one that counts? #sprecher:blaeser #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("portDelacroix.schach960Set1")
+    -> END
++ [“Not now.”]
+    -> END

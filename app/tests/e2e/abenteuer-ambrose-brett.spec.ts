@@ -138,6 +138,57 @@ test("kommentiert die Rochade, und nach dem Neuladen kommt nichts nach", async (
   await expect(satz(page)).toHaveCount(0);
 });
 
+/** Laufende Bewegungen im Kopf und im Fuß (Namen der Keyframes). */
+const bewegungen = (page: Page) =>
+  page.evaluate(() =>
+    document
+      .getAnimations()
+      .map((a) => (a instanceof CSSAnimation ? a.animationName : ""))
+      .filter((n) => n.startsWith("abenteuer-geist")),
+  );
+
+for (const [name, viewport] of [
+  ["hoch", { width: 390, height: 844 }],
+  ["kleines Handy", { width: 320, height: 568 }],
+  ["quer", { width: 844, height: 390 }],
+] as const) {
+  test(`${name}: Ambrose tritt auf, ohne das Brett zu verschieben oder zu verdecken`, async ({
+    page,
+  }) => {
+    test.slow();
+    await page.setViewportSize(viewport);
+    await gegenSam(page, "abUndZu");
+    const brett = page.locator(".brett").first();
+    const vorher = await brett.boundingBox();
+    await rochiere(page);
+    await expect(kopf(page)).toHaveAttribute("data-auftritt", "geist", { timeout: SATZ_KOMMT_MS });
+    expect(await bewegungen(page)).toContain("abenteuer-geist-wabern");
+    await expect(page.getByTestId("abenteuer-coachblick")).toHaveAttribute("data-spricht", "true");
+    // Der Satz ist fertig eingelaufen: Er steht ganz in der Blase, die Blase ganz im Kopf.
+    await page.waitForTimeout(SATZ_KOMMT_MS);
+    const kasten = (e: Element) => e.getBoundingClientRect().toJSON() as DOMRect;
+    const lage = {
+      kopf: await kopf(page).evaluate(kasten),
+      blase: await kopf(page).locator(".abenteuer-sprechkopf-rechts").evaluate(kasten),
+      text: await kopf(page).locator(".abenteuer-sprechkopf-text").evaluate(kasten),
+    };
+    expect(lage.blase.top).toBeGreaterThanOrEqual(lage.kopf.top);
+    expect(lage.blase.bottom).toBeLessThanOrEqual(lage.kopf.bottom);
+    expect(lage.text.bottom).toBeLessThanOrEqual(lage.blase.bottom);
+    expect(await brett.boundingBox()).toEqual(vorher);
+    await expect(kopf(page)).not.toHaveAttribute("data-auftritt", "geist", { timeout: 15_000 });
+  });
+}
+
+test("„Bewegung reduzieren“: nur Einblenden und Schimmer", async ({ page }) => {
+  test.slow();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await gegenSam(page, "abUndZu");
+  await rochiere(page);
+  await expect(kopf(page)).toHaveAttribute("data-auftritt", "geist", { timeout: SATZ_KOMMT_MS });
+  for (const name of await bewegungen(page)) expect(name).toMatch(/-(einblenden|schimmer)$/);
+});
+
 test("„still“: kein Kommentar, aber der kleine Ambrose bleibt", async ({ page }) => {
   test.slow();
   await gegenSam(page, "still");

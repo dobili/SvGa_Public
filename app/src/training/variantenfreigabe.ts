@@ -63,12 +63,12 @@ export const APPVARIANTEN: readonly Appvariantenangabe[] = [
   {
     kennung: "raeuberschach",
     ziel: { art: "meisterschaft", stufe: "silber", anzahl: 1, praefix: "falle" },
-    ersteBegegnung: "pinewoodCamp.raeuberschach",
+    ersteBegegnung: "cedarCreek.raeuberschach",
   },
   {
     kennung: "atomschach",
     ziel: { art: "meisterschaft", stufe: "silber", anzahl: 1, praefix: "taktik" },
-    ersteBegegnung: "siliconBay.atomschach",
+    ersteBegegnung: "cedarCreek.atomschach",
   },
   {
     kennung: "koenigDerHuegel",
@@ -83,7 +83,7 @@ export const APPVARIANTEN: readonly Appvariantenangabe[] = [
   {
     kennung: "drache",
     ziel: { art: "abzeichen", kennung: "siegGegenStaerkeren" },
-    ersteBegegnung: "summitCity.drachenfest",
+    ersteBegegnung: "wegMapleCedar.drache",
   },
 ];
 

@@ -216,7 +216,11 @@ function useEngineZug(partie: Partie | null, fen: string, amZugEngine: boolean) 
             id,
             fen,
             variante,
-            { elo: elo ?? stufe(stufennummer).wertung, stufe: stufennummer },
+            {
+              elo: elo ?? stufe(stufennummer).wertung,
+              stufe: stufennummer,
+              lehrpartie: jetzige.einstellung.abenteuer?.lehrpartie === true,
+            },
             laeuft,
           );
         }

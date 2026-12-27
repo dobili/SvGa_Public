@@ -663,7 +663,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
     - siegeHerausfordererFrauProfReich >= 3:
         I have to change my model. Because of you. #sprecher:botFrauProfReich #stimmung:laechelt
     - siegeHerausfordererFrauProfReich == 2:
-        Another deviation. That's no measurement error any more. #sprecher:botFrauProfReich #stimmung:ueberrascht
+        Another deviation. That's no measurement error anymore. #sprecher:botFrauProfReich #stimmung:ueberrascht
     - else:
         Interesting. A deviation from the calculation. I'll note it down. #sprecher:botFrauProfReich #stimmung:ueberrascht
     }
@@ -794,7 +794,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_wgm_tanaka_erst ===
 ~ getroffenBotWgmTanaka = true
-A woman with chalk on her hands looks upward as if searching for a line to climb. #sprecher:erzaehler
+A woman with rough fingertips looks upward as if searching for a line to climb. #sprecher:erzaehler
 Tanaka. I climb, and I sacrifice. Both feel the same: a grab at nothing, and then it holds after all. #sprecher:botWgmTanaka #stimmung:laechelt
 I'm here to climb on the coast. Today is a rest day, so I'm looking around the city. #sprecher:botWgmTanaka #stimmung:laechelt
 At the board I give up pieces so the position cracks open. Usually it's sound. #sprecher:botWgmTanaka #stimmung:laechelt

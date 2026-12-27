@@ -4,7 +4,8 @@
  * der Kopf der Partie etwa zwei Sekunden sein Gesicht, danach wieder den Gegner.
  *
  * Rolle im Gesamtbild: Teil des Fußes in PartieHuelle.tsx. Er selbst ist immer ruhig: Ein ständig
- * sichtbares Gesicht würde zur Bewertungsanzeige. Welches Gesicht, sagt anbindung/coachgesicht.ts. Kein Klang, keine Bewegung, kein Hinweis auf einen Wechsel.
+ * sichtbares Gesicht würde zur Bewertungsanzeige. Welches Gesicht, sagt anbindung/coachgesicht.ts. Kein Klang, keine
+ * Bewegung, kein Hinweis auf einen Wechsel. Nur wenn er im Kopf etwas sagt, schwebt er kurz auf und ab.
  * Sonderfälle: Spricht gerade jemand, tut der Tipp nichts. Wo Ambrose nicht daneben sitzt und in
  * Varianten fehlt der Knopf ganz; die Einstellung „still“ lässt ihn stehen, er schweigt nur.
  * Abhängigkeiten: anbindung/coachgesicht.ts, anbindung/useAmbroselage.ts, anbindung/tischsprecher.ts.
@@ -16,6 +17,8 @@ import { tSpiel } from "../texte/texte";
 import "./coachblick.css";
 import { gesichtZur } from "./coachgesicht";
 import { useAbenteuerstand } from "./dienste";
+import { geistSpricht } from "./sprechkopfanzeige";
+import { ersteZeile } from "./tischblasen";
 import { useTischblasen } from "./tischkontext";
 import { ambrosezeile } from "./tischsprecher";
 import { useAmbroseDaneben } from "./useAmbroselage";
@@ -51,6 +54,7 @@ export function Coachblick({ partie }: { readonly partie: Partie }) {
       type="button"
       className="abenteuer-coachblick"
       data-testid="abenteuer-coachblick"
+      data-spricht={geistSpricht(ersteZeile(blasen.stand)) || undefined}
       aria-label={tSpiel("huelle.coachblick")}
       onClick={siehHin}
     >

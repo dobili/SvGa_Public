@@ -41,14 +41,13 @@ GEPRUEFT: dict[tuple[str, str, tuple[int, int]], str] = {
     ("weg-riverton-ironwood-1", "wr14ZaunSenkrecht", (9, 116)): "Eingang des Gartens am Erdweg (8, 117)",
 }
 # Noch offen (Vorschlag an den Hauptchat, 27.12.2026); die Liste wird nur kürzer.
-_FREI = "Tor quer über der Straße ohne Zaun links und rechts, der Held geht außen herum"
-_BAU = "Bauzaun am Deich endet frei in der Wiese"
+# Seit 27.12.2026 schließt der Zaun an beiden Pfosten an; ein Tor quer zur Straße hat sie oben und unten,
+# diese Prüfung sieht nur nach links und rechts.
+_FREI = "Tor quer über der Straße, der Zaun schließt oben und unten an seine Pfosten an"
 OFFEN: dict[tuple[str, str, tuple[int, int]], str] = {
     ("crossroads-aussen", "cr7ViehgatterQuer", (58, 22)): _FREI,
     ("crossroads-aussen-gatter-offen", "cr7GatterFluegelAuf", (58, 22)): _FREI,
     ("crossroads-aussen-gatter-offen", "cr7GatterFluegelAuf", (58, 25)): _FREI,
-    ("weg-silicon-delacroix-deich", "sd6Bauzaun", (184, 20)): _BAU,
-    ("weg-silicon-delacroix-deich", "sd6Bauzaun", (214, 20)): _BAU,
 }
 
 Rechteck = tuple[float, float, float, float]

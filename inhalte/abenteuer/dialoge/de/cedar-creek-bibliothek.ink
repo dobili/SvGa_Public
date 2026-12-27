@@ -12,8 +12,17 @@
 // sternennachtGesehen setzt cedar-creek-aussen.ink.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreAtomschachOffen = false
+VAR lehreRaeuberschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
 VAR zuegeCedarCreekDexPartie = 0
 VAR serieCedarCreekClubkampf = 0
@@ -27,6 +36,14 @@ VAR archivGeordnet = false
 VAR ordnenAngeboten = false
 VAR erzaehlung1858Gesehen = false
 VAR dexGetroffen = false
+// Atomschach bei Dex (Wunsch des Autors, 27.12.2026: Varianten schon in Akt 1). atomVonDex lesen Silicon
+// Bay (Theo), der Weg zum Geysir (Bell) und Crossroads: Dort kennt {held} es dann schon.
+VAR varianteAtomschachGelernt = false
+VAR atomVonDex = false
+VAR raeuberVonZwillingen = false
+VAR nadelMapleFalls = 0
+VAR ausgangCedarCreekAtomschach = ""
+VAR endeCedarCreekAtomschach = ""
 VAR maeGetroffen = false
 VAR maeEingeladen = false
 VAR sternennachtGesehen = false
@@ -412,7 +429,81 @@ Matt in eins. Such. #sprecher:dex #stimmung:laechelt
 
 === dex_alltag ===
 {~Der Roboter kann jetzt einen Bauern schieben, genau einen. Dann fällt er um.|Matt in eins ist wie ein Schalter. An, aus, fertig.|Oma sagt, du hast Geduld. Das sagt sie fast nie.} #sprecher:dex #stimmung:laechelt
+-> dex_atom_wahl
+
+// ---------------------------------------------------------------- Atomschach mit Dex
+// Wunsch des Autors (27.12.2026): eine Variante, in der es kracht, schon in Akt 1 und freiwillig. Dex sieht
+// überall Kurzschlüsse; seine Oma hat die Regel vom Geysir mitgebracht (Bell, Akt 4). Erst nach der ersten
+// Clubnadel und nach seinen Aufgaben. Begegnung cedarCreek.atomschach.
+
+=== dex_atom_wahl ===
+{nadelMapleFalls < 1: -> END}
+{atomVonDex: -> dex_atom_wieder}
+Willst du was sehen, das kracht? Leise natürlich. Wegen Oma. #sprecher:dex #stimmung:laechelt
++ [„Zeig mal.“]
+    -> dex_atom_erstmals
++ [„Nicht jetzt.“]
+    -> END
+
+=== dex_atom_wieder ===
++ [„Eine Partie Atomschach?“]
+    -> dex_atom_partie
++ [„Erklär mir Atomschach noch einmal.“]
+    -> dex_atom_regel ->
+    -> END
++ [„Bis später.“]
+    -> END
+
+=== dex_atom_regel ===
+Atomschach. Jeder Schlag ist ein Kurzschluss: Wer schlägt, fliegt mit raus, und alles rundherum auch. Nur Bauern daneben bleiben stehen. #sprecher:dex #stimmung:laechelt #brett:atomschach
+Nimmt der Springer hier, fliegt der König mit. Dann ist Schluss. #sprecher:dex #stimmung:lacht #brett:atomschach
+Deine eigenen fliegen auch. Also erst zählen, dann schlagen. #sprecher:dex #stimmung:nachdenklich
+->->
+
+=== dex_atom_erstmals ===
+{not varianteAtomschachGelernt:
+    ~ lehreAtomschachOffen = true
+}
+~ varianteAtomschachGelernt = true
+~ atomVonDex = true
+-> dex_atom_regel ->
+Oma hat das von einem Ausflug zum Geysir. Da oben spielt es eine Rangerin. #sprecher:dex #stimmung:neutral
+{ambroseDa():
+    Zu meiner Zeit flog auf dem Brett nichts in die Luft. Höchstens der Tee. #sprecher:ambrose #stimmung:lacht
+}
+Eine Partie? #sprecher:dex #stimmung:laechelt
++ [„Lass es krachen.“]
+    -> dex_atom_partie
++ [„Nicht jetzt.“]
+    Ich löte so lange. #sprecher:dex #stimmung:neutral
+    -> END
+
+=== dex_atom_partie ===
+{lehreAtomschachOffen: -> lehre_dex}
+~ beginnePartie("cedarCreek.atomschach")
+Dex zieht die Schutzbrille über die Augen. Sicher ist sicher. #sprecher:erzaehler #schwenk:dex
 -> END
+
+=== dex_atom_danach ===
+{lehrpartieGespielt: -> lehre_dex_danach}
+{ausgangCedarCreekAtomschach:
+- "sieg":
+    {endeCedarCreekAtomschach == "variante":Bumm, und mein König ist weg. Sauberer Kurzschluss.|Gewonnen, und mein König ist nicht einmal geflogen. Das geht also auch.} #sprecher:dex #stimmung:ueberrascht
+- "remis":
+    Remis. Beide Sicherungen halten. #sprecher:dex #stimmung:nachdenklich
+- "abgebrochen":
+    Strom weg? Wir spielen weiter, wenn du Zeit hast. #sprecher:dex #stimmung:neutral
+- else:
+    {endeCedarCreekAtomschach == "variante":Dein König stand zu nah dran. Kurzschluss.|{endeCedarCreekAtomschach == "aufgabe":Stecker gezogen? Dein König stand noch.|Diesmal ich, und dein König ist nicht einmal geflogen.}} #sprecher:dex #stimmung:laechelt
+}
+Noch eine? #sprecher:dex #stimmung:laechelt
++ [„Noch eine.“]
+    -> dex_atom_partie
++ [„Erklär's mir noch einmal.“]
+    -> dex_atom_regel ->
+    -> END
++ [„Nicht jetzt.“]
+    -> END
 
 // Partie gegen Dex bestanden: einmal gewonnen oder remis (zählt wie bei den Clubpartien).
 === function dexPartieGeschafft() ===
@@ -553,13 +644,24 @@ Dex kommt, Juno kommt, Mrs. Okafor passt auf. Kommst du auch? #sprecher:mae #sti
 - nadelRiverton > 0: -> zwillinge_c
 - else:
     Die Zwillinge flüstern um die Wette, wer leiser flüstern kann. Keiner gibt auf. #sprecher:erzaehler
-    -> END
+    -> zwillinge_drinnen_wahl
 }
+
+// Räuberschach drinnen (27.12.2026): Wer es draußen von ihnen gelernt hat, darf hier weiterspielen.
+=== zwillinge_drinnen_wahl ===
+{not raeuberVonZwillingen: -> END}
+Räuberschach? Verlieren geht auch leise. #sprecher:ivy #stimmung:laechelt
++ [„Eine Runde.“]
+    {lehreRaeuberschachOffen: -> lehre_zwillinge}
+    ~ beginnePartie("cedarCreek.raeuberschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
 
 === zwillinge_c ===
 {zwillingeCGesehen:
     Die Zwillinge spielen am langen Tisch und sehen nicht auf. Auf der Strichliste steht noch immer 14 zu 14. #sprecher:erzaehler
-    -> END
+    -> zwillinge_drinnen_wahl
 }
 ~ zwillingeCGesehen = true
 Am Tresen hängt eine Strichliste in Miss Ashbys Schrift: Ivy 14, Jonah 14. #sprecher:erzaehler
@@ -568,12 +670,12 @@ Keiner sagt, wer gewinnt. #sprecher:erzaehler
 {ambroseDa():
     Vierzehn zu vierzehn. Die gerechteste Zahl, die es gibt, und die langweiligste. #sprecher:ambrose #stimmung:lacht
 }
--> END
+-> zwillinge_drinnen_wahl
 
 === zwillinge_d ===
 Jonah sitzt im Club am Brett, gegen Dex. Ivy sitzt daneben und liest. #sprecher:erzaehler
 Wir streiten nicht mehr. Es ist furchtbar. #sprecher:ivy #stimmung:bitter
--> END
+-> zwillinge_drinnen_wahl
 
 // ================================================================ Runde 11: Roman, Kapitel 15
 // Zwei geführte Momente mitten im Clubkampf (Technik T11 von mittel-2; begegnungen.json,
@@ -631,7 +733,7 @@ Vergib mir. Zähl. #sprecher:ambrose #stimmung:bitter #klang:aha
 {not reiheDexBestanden: -> dex}
 {reiheDexFehlerfrei:Alle Kurzschlüsse gefunden. Der Roboter schafft das noch nicht.|Kurzschlüsse gefunden. Der Roboter schafft das noch nicht.} #sprecher:dex #stimmung:laechelt
 Mae wartet mit ihren Mattbildern. Die mit den Namen. #sprecher:dex #stimmung:neutral
--> END
+-> dex_atom_wahl
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Mae, dann weiter wie bisher (Einladung zum Steg).
 === mae_reihe_danach ===
@@ -723,3 +825,44 @@ Deine Nadel ist noch bei Mrs. Okafor. Hol sie dir ab. #sprecher:erzaehler
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_zwillinge ===
+Beim ersten Mal verlier ich extra langsam. Damit du siehst, wie es geht. Das kommt nicht auf die Liste. #sprecher:ivy #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginneLehrpartie("cedarCreek.raeuberschach")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginnePartie("cedarCreek.raeuberschach")
+    -> END
+
+=== lehre_dex ===
+Beim ersten Mal drehe ich den Strom runter. Ein Probelauf. Der zählt nicht. #sprecher:dex #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreAtomschachOffen = false
+    ~ beginneLehrpartie("cedarCreek.atomschach")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreAtomschachOffen = false
+    ~ beginnePartie("cedarCreek.atomschach")
+    -> END
+
+=== lehre_dex_danach ===
+{lehrpartieAusgang:
+- "sieg": Probelauf bestanden. #sprecher:dex #stimmung:froh
+- "remis": Probelauf unentschieden. Auch ein Ergebnis. #sprecher:dex #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreAtomschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:dex #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Probelauf abgebrochen. Macht nichts, dafür ist er da.|Und das bei wenig Strom. Zähl vorher, was mitfliegt.} #sprecher:dex #stimmung:nachdenklich
+}
+Jetzt aber richtig? #sprecher:dex #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("cedarCreek.atomschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

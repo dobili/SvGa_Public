@@ -12,6 +12,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ladeSpieldaten } from "../daten/laden";
 import { uebungspartie } from "../regeln/abwesenheit";
+import { istLehrpartie } from "../regeln/lehrpartie";
 import { standNachPartie } from "../regeln/rueckweg";
 import { wertungshinweise } from "../regeln/wertungshinweis";
 import { gegnerDerRevanche } from "../regeln/revanche";
@@ -304,6 +305,8 @@ export function usePartiestart(k: Oberweltkern): Partien {
       const e = offenesErgebnis.current;
       if (!e) return;
       offenesErgebnis.current = null;
+      // Eine Lehrpartie bringt keine Quest voran (regeln/lehrpartie.ts).
+      if (istLehrpartie(e.kennung)) return;
       const ausgang = e.ausgang === "abgebrochen" ? "niederlage" : e.ausgang;
       k.melde({ art: "partie", begegnung: begegnungVon(e), ausgang: [ausgang] }, w);
     },

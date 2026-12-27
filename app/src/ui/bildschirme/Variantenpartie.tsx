@@ -43,6 +43,7 @@ import { usePartie, type Partiesteuerung } from "../komponenten/partie/usePartie
 import { useLeserzug } from "../komponenten/partie/useLeserzug";
 import { useVariantenbereit } from "../komponenten/partie/useVariantenbereit";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
+import { endeschluessel } from "../../spiel/varianten/variantenende";
 import { variantenname, variantentext } from "../komponenten/spielstart/varianten/variantentexte";
 import { Regelerklaerung } from "../komponenten/spielstart/varianten/Regelerklaerung";
 import { Partie } from "./Partie";
@@ -85,7 +86,7 @@ function Abschluss({ partie }: { partie: Partiedaten }) {
   const { navigiere } = useNavigation();
   const ende = partie.ende;
   if (!ende) return null;
-  const grund = "grund" in ende ? variantentext(ende.grund) : "";
+  const grund = variantentext(endeschluessel(partie) ?? "");
   return (
     <section className="karte" data-testid="variantenergebnis" data-tour="variantenpartie-ergebnis">
       {grund && <p className="variantenpartie-zeile">{grund}</p>}

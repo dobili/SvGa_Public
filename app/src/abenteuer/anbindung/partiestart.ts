@@ -181,6 +181,7 @@ export function partieeinstellungAus(
       zaehltFuerApp: auftrag.zaehltFuerApp,
       ...(auftrag.abgelenktAb ? { abgelenktAb: auftrag.abgelenktAb } : {}),
       ...(auftrag.variante ? { variante: auftrag.variante } : {}),
+      ...(auftrag.lehrpartie ? { lehrpartie: true as const } : {}),
       ...(auftrag.kandidaten ? { kandidaten: auftrag.kandidaten } : {}),
       ...(auftrag.kulisse ? { kulisse: auftrag.kulisse } : {}),
       ...(auftrag.buchbruch ? { buchbruch: auftrag.buchbruch } : {}),

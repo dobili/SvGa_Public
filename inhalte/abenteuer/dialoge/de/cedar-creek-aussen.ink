@@ -15,11 +15,19 @@
 // maeEingeladen setzt cedar-creek-bibliothek.ink; die übrigen setzt diese Datei.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 EXTERNAL reise(karte, ausloeser)
 EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(laden)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreRaeuberschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Wer mit {held} geht (regeln/gefolge.ts); die Heimfahrt im Bus beendet Junos Begleitung.
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
@@ -28,6 +36,13 @@ VAR ketteringBGesehen = false
 VAR zwillingeStreitOffen = false
 VAR zwillingeAGesehen = false
 VAR zwillingeBGesehen = false
+// Räuberschach mit den Zwillingen (Wunsch des Autors, 27.12.2026: Varianten schon in Akt 1).
+// raeuberVonZwillingen lesen Ironwood (Priya) und Crossroads: Dort kennt {held} es dann schon.
+VAR varianteRaeuberschachGelernt = false
+VAR raeuberVonZwillingen = false
+VAR nadelMapleFalls = 0
+VAR ausgangCedarCreekRaeuberschach = ""
+VAR endeCedarCreekRaeuberschach = ""
 VAR arenaGesehen = false
 VAR begleiter = ""
 VAR rivalin = false
@@ -850,7 +865,7 @@ Du guckst nie! #sprecher:ivy #stimmung:lacht
 {zwillingeAGesehen:
     Die Zwillinge halten sich wieder die Türme hin. Keiner hat gezogen. #sprecher:erzaehler
     Er guckt immer noch. #sprecher:ivy #stimmung:lacht
-    -> END
+    -> zwillinge_klappbrett
 }
 ~ zwillingeAGesehen = true
 // Gutachten K1 (Nachtrag): Der Streit steht schon in zwillinge_streit; hier eine neue Runde.
@@ -862,21 +877,101 @@ Dann ziehst du ja nie! #sprecher:ivy #stimmung:lacht
     Dann wieder auf sich. #sprecher:erzaehler
 * [Leise vorbeigehen]
     Als du vorbeigehst, verstummen sie und sehen dir nach. #sprecher:erzaehler
+    Zwei Türme und kein Brett. Daraus wird nie ein Ende. #sprecher:ambrose #stimmung:lacht
+    -> END
 - Zwei Türme und kein Brett. Daraus wird nie ein Ende. #sprecher:ambrose #stimmung:lacht
--> END
+-> zwillinge_klappbrett
 
 === zwillinge_b ===
 {zwillingeBGesehen:
     Ivy malt einen Strich auf den Zettel. Jonah malt daneben auch einen. #sprecher:erzaehler
     Dreizehn zu dreizehn, sagt Miss Ashby. Die kann zählen. #sprecher:ivy #stimmung:lacht
-    -> END
+    -> zwillinge_klappbrett
 }
 ~ zwillingeBGesehen = true
 Die Zwillinge stehen wieder auf dem Gehweg. Ivy hat jetzt einen Zettel mit Strichen dabei. #sprecher:erzaehler
 Miss Ashby aus der Bibliothek führt die Liste. Sie ist die Schiedsrichterin, die Liste hängt am Tresen. #sprecher:ivy #stimmung:laechelt
 Dreizehn zu zwölf. Für mich. #sprecher:jonah #stimmung:laechelt
 Für mich! #sprecher:ivy #stimmung:bitter
+-> zwillinge_klappbrett
+
+// ---------------------------------------------------------------- Räuberschach mit den Zwillingen
+// Wunsch des Autors (27.12.2026): Die Varianten begegnen einem schon in Akt 1, freiwillig. Die beiden
+// kennen es wie Priya aus dem Ferienlager Pinewood; zu ihrem Streit passt das Spiel, in dem gewinnt,
+// wer alles verliert. Nur an ihrem Platz auf dem Gehweg. Begegnung cedarCreek.raeuberschach.
+
+=== zwillinge_klappbrett ===
+// Erst nach der ersten Clubnadel: Wer gewöhnliche Partien kennt, versteht, was hier andersherum ist.
+{nadelMapleFalls < 1: -> END}
+{raeuberVonZwillingen: -> zwillinge_raeuber_wieder}
+Jonah holt ein kleines Klappbrett hervor. #sprecher:erzaehler #schwenk:jonah
+Es gibt ein Spiel, da streiten wir nie. Da gewinnt, wer alles verliert. #sprecher:jonah #stimmung:laechelt
++ [„Wie geht das?“]
+    -> zwillinge_raeuber_erstmals
++ [„Nicht jetzt.“]
+    -> END
+
+=== zwillinge_raeuber_wieder ===
+Räuberschach? Ich verlier bestimmt wieder zuerst. Also gewinn ich. #sprecher:ivy #stimmung:lacht
++ [„Eine Runde.“]
+    -> zwillinge_raeuber
++ [„Erklärt's mir noch einmal.“]
+    -> zwillinge_raeuber_regel ->
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== zwillinge_raeuber_regel ===
+Räuberschach. Hier gilt das Gegenteil von sonst: Wer zuerst keine Figur mehr hat, gewinnt. Und wenn du schlagen kannst, musst du. #sprecher:ivy #stimmung:froh #brett:raeuberschach
+Der Läufer hier muss den Bauern nehmen, ob er will oder nicht. #sprecher:jonah #stimmung:laechelt #brett:raeuberschach
+Schach gibt es nicht. Den König darfst du auch verschenken. #sprecher:ivy #stimmung:lacht
+->->
+
+=== zwillinge_raeuber_erstmals ===
+{not varianteRaeuberschachGelernt:
+    ~ lehreRaeuberschachOffen = true
+}
+~ varianteRaeuberschachGelernt = true
+~ raeuberVonZwillingen = true
+-> zwillinge_raeuber_regel ->
+Das haben wir aus dem Ferienlager in Pinewood. #sprecher:jonah #stimmung:laechelt
+{ambroseDa():
+    Alles verschenken, um zu gewinnen. Zu meiner Zeit hieß das Leichtsinn. #sprecher:ambrose #stimmung:lacht
+}
+Spiel gegen mich! Jonah guckt, ob ich schummle. #sprecher:ivy #stimmung:froh
++ [„Eine Runde.“]
+    -> zwillinge_raeuber
++ [„Nicht jetzt.“]
+    Dann üben wir so lange verlieren. #sprecher:ivy #stimmung:lacht
+    -> END
+
+=== zwillinge_raeuber ===
+{lehreRaeuberschachOffen: -> lehre_zwillinge}
+~ beginnePartie("cedarCreek.raeuberschach")
+Jonah klappt das Brett auf. Ivy zählt die Figuren, zur Sicherheit zweimal. #sprecher:erzaehler #schwenk:jonah
 -> END
+
+=== zwillinge_raeuber_danach ===
+{lehrpartieGespielt: -> lehre_zwillinge_danach}
+{ausgangCedarCreekRaeuberschach:
+- "sieg":
+    Du hast alles verloren. Also gewonnen! #sprecher:ivy #stimmung:ueberrascht
+    Kein Strich für Ivy. #sprecher:jonah #stimmung:lacht
+- "remis":
+    Unentschieden. Keiner hat richtig verloren. #sprecher:jonah #stimmung:nachdenklich
+- "abgebrochen":
+    Wir spielen weiter, wenn du Zeit hast. #sprecher:ivy #stimmung:laechelt
+- else:
+    {endeCedarCreekRaeuberschach != "aufgabe":Alles weg! Ich hab gewonnen, und Jonah hat die ganze Zeit geguckt.|Aufgeben? Das ist nicht dasselbe wie verlieren!} #sprecher:ivy #stimmung:lacht
+}
+Noch eine? #sprecher:ivy #stimmung:laechelt
++ [„Noch eine.“]
+    -> zwillinge_raeuber
++ [„Erklärt's mir noch einmal.“]
+    -> zwillinge_raeuber_regel ->
+    -> END
++ [„Nicht jetzt.“]
+    -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt zwillinge zu manchen Stunden
 // woanders hin (Ivy auf der Bank am Bach, Jonah daneben, nicht vor der Bibliothek);
@@ -906,3 +1001,33 @@ Die Fische haben jetzt Pause. Ich auch. #sprecher:rosa #stimmung:laechelt
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_zwillinge ===
+Beim ersten Mal verlier ich extra langsam. Damit du siehst, wie es geht. Das kommt nicht auf die Liste. #sprecher:ivy #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginneLehrpartie("cedarCreek.raeuberschach")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginnePartie("cedarCreek.raeuberschach")
+    -> END
+
+=== lehre_zwillinge_danach ===
+{lehrpartieAusgang:
+- "sieg": Gewonnen! Genau so geht das. #sprecher:ivy #stimmung:froh
+- "remis": Unentschieden. Das üben wir noch. #sprecher:ivy #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreRaeuberschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:ivy #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Schon aufhören? Ich hatte noch gar nicht richtig verloren.|Oh. Ich wollte langsam verlieren. Jetzt hab ich gewonnen, aus Versehen.} #sprecher:ivy #stimmung:nachdenklich
+}
+Bereit für eine, die zählt? #sprecher:ivy #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("cedarCreek.raeuberschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

@@ -15,10 +15,18 @@
 // diese Datei.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 EXTERNAL gibKarte(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreRaeuberschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR endeIronwoodMama = ""
 VAR serieIronwoodClubkampf = 0
 VAR zuegeIronwoodClubkampf = 0
@@ -46,6 +54,8 @@ VAR reihePriyaBestanden = false
 VAR reihePriyaFehlerfrei = false
 // Räuberschach mit Priya (Varianten in Akt 2, 12.12.2026); die Hülle setzt den Ausgang.
 VAR varianteRaeuberschachGelernt = false
+// Aus cedar-creek-aussen.ink (27.12.2026): Die Zwillinge haben es {held} schon beigebracht.
+VAR raeuberVonZwillingen = false
 VAR ausgangIronwoodRaeuberschach = ""
 VAR endeIronwoodRaeuberschach = ""
 VAR turnierErklaert = false
@@ -699,11 +709,21 @@ Spieße und scheinbarer Schutz. Bereit für ein bisschen Statik? #sprecher:priya
 + {not varianteRaeuberschachGelernt} [„Was ist Räuberschach?“]
     -> priya_raeuberschach_erstmals
 + {varianteRaeuberschachGelernt} [„Eine Runde Räuberschach?“]
+    {raeuberVonZwillingen and ausgangIronwoodRaeuberschach == "": -> priya_kennt_zwillinge}
     -> priya_raeuber
 + [„Bis später.“]
     -> END
 
+=== priya_kennt_zwillinge ===
+Das kennst du? Von wem? #sprecher:priya #stimmung:ueberrascht
+* [„Von Zwillingen in Cedar Creek.“]
+- Dann waren die auch im Ferienlager in Pinewood. Ezra, der Betreuer, verschenkt dort seine Dame im zweiten Zug. Mit Absicht. #sprecher:priya #stimmung:lacht
+-> priya_raeuber
+
 === priya_raeuberschach_regel ===
+{not varianteRaeuberschachGelernt:
+    ~ lehreRaeuberschachOffen = true
+}
 ~ varianteRaeuberschachGelernt = true
 Räuberschach. Wer zuerst alle seine Figuren los ist, gewinnt. Und Schlagen ist Pflicht: Kannst du schlagen, musst du. #sprecher:priya #stimmung:froh #brett:raeuberschach
 Der König ist eine ganz normale Figur. Schach gibt es nicht, und er darf auch geschlagen werden. #sprecher:priya #stimmung:laechelt
@@ -723,11 +743,13 @@ Eine Runde? #sprecher:priya #stimmung:laechelt
     -> END
 
 === priya_raeuber ===
+{lehreRaeuberschachOffen: -> lehre_priya}
 ~ beginnePartie("ironwood.raeuberschach")
 Priya klappt ihr Notizbuch zu und schiebt ihre Figuren nach vorn, als könnte sie sie nicht schnell genug loswerden. #sprecher:erzaehler #schwenk:priya
 -> END
 
 === priya_raeuberschach_danach ===
+{lehrpartieGespielt: -> lehre_priya_danach}
 {ausgangIronwoodRaeuberschach:
 - "sieg":
     Alle weg! Du hast besser verschenkt als ich. #sprecher:priya #stimmung:lacht
@@ -846,3 +868,33 @@ Feierabend. Die Statik rechnet trotzdem weiter, im Kopf. #sprecher:priya #stimmu
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_priya ===
+Beim ersten Mal baue ich mit weichem Beton. Zum Lernen, das zählt nicht. #sprecher:priya #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginneLehrpartie("ironwood.raeuberschach")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginnePartie("ironwood.raeuberschach")
+    -> END
+
+=== lehre_priya_danach ===
+{lehrpartieAusgang:
+- "sieg": Gewonnen! Die Statik hast du verstanden. #sprecher:priya #stimmung:froh
+- "remis": Unentschieden. Das Fundament steht schon mal. #sprecher:priya #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreRaeuberschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:priya #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Baustopp? In Ordnung. Der Beton ist ja noch weich.|Jetzt habe ich trotz weichem Beton gewonnen. Schau, was du schlagen musst, bevor du ziehst.} #sprecher:priya #stimmung:nachdenklich
+}
+Und jetzt eine richtige? #sprecher:priya #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("ironwood.raeuberschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

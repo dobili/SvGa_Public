@@ -17,7 +17,7 @@ import { standNachRunde, type Rundenrueckweg } from "../regeln/rueckweg";
 import { laufendesSimultan, nachSimultanpartie, starteSimultan } from "../regeln/simultan";
 import type { Aufgabenauftrag } from "../schnittstelle/aufgaben";
 import type { Partieergebnis } from "../schnittstelle/partie";
-import { tSpiel } from "../texte/texte";
+import { spielsprache, tSpiel } from "../texte/texte";
 import { tonregie } from "../ton/tonregie";
 import { auftragFuer, auftragFuerRunde } from "./auftraege";
 import type { Oberweltkern } from "./kern";
@@ -135,7 +135,9 @@ function simultan(k: Oberweltkern, partie: Partien) {
         if (auftrag) partie.startePartie(auftrag, []);
         if (r.ende?.bestanden) k.melde({ art: "aufgaben", runde: eintrag.kennung });
         if (r.ende) {
-          const werte = { punkte: r.ende.punkte, bretter: eintrag.begegnungen.length };
+          // Halbe Punkte nach Sprache: „1,5“ im Deutschen, “1.5” im Englischen.
+          const punkte = r.ende.punkte.toLocaleString(spielsprache());
+          const werte = { punkte, bretter: eintrag.begegnungen.length };
           k.setzeMeldung(tSpiel("oberwelt.simultan.ende", werte));
           beiEnde();
         }

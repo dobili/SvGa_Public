@@ -17,10 +17,18 @@
 // weg-delacroix-desert.ink; die übrigen setzt diese Datei.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreKoenigsrennenOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 // Partie gegen Tomás nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Dot nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
@@ -534,6 +542,10 @@ Will you play on for her, honey? #sprecher:dot #stimmung:nachdenklich
     }
     ~ beginnePartie("desertSprings.dotFernpartie")
     -> END
++ {dotKoenigsrennenErzaehlt} [“I'd rather play Racing Kings.”]
+    {lehreKoenigsrennenOffen: -> lehre_dot}
+    ~ beginnePartie("desertSprings.koenigsrennen")
+    -> END
 + [“Not now.”]
     That position has waited for years. One more day won't matter. #sprecher:dot #stimmung:nachdenklich
     -> END
@@ -573,6 +585,9 @@ Dot puts the letter down and sets two kings on a little board on the counter. #s
     Do you know Racing Kings, honey? The truckers play it at the diner on the road to Summit City. Earl taught me once while I was waiting for my tires. #sprecher:dot #stimmung:laechelt
     Both kings run to the last rank, and giving check is forbidden. Whoever gets there first wins. #sprecher:dot #stimmung:laechelt
 }
+{not varianteKoenigsrennenGelernt:
+    ~ lehreKoenigsrennenOffen = true
+}
 ~ varianteKoenigsrennenGelernt = true
 At Earl's the loser pays for the coffee. With me, only your pride. #sprecher:dot #stimmung:lacht
 {not abschiedGesehen:
@@ -583,17 +598,19 @@ At Earl's the loser pays for the coffee. With me, only your pride. #sprecher:dot
 === dot_koenigsrennen_angebot ===
 + [“A game of Racing Kings.”]
     Dot straightens her curlers and turns the board toward you. #sprecher:erzaehler #schwenk:dot
+    {lehreKoenigsrennenOffen: -> lehre_dot}
     ~ beginnePartie("desertSprings.koenigsrennen")
     -> END
 + [“See you later.”]
     -> END
 
 === dot_koenigsrennen_danach ===
+{lehrpartieGespielt: -> lehre_dot_danach}
 {ausgangDesertSpringsKoenigsrennen:
 - "sieg":
     First to the top. Earl would buy you a coffee for that, honey. #sprecher:dot #stimmung:froh
 - "remis":
-    Both at the top at once. I'll write that to Earl on a postcard. #sprecher:dot #stimmung:lacht
+    {endeDesertSpringsKoenigsrennen == "varianteRemis":Both at the top at once.|A draw, honey.} I'll write that to Earl on a postcard. #sprecher:dot #stimmung:lacht
 - else:
     {endeDesertSpringsKoenigsrennen != "aufgabe":My king was faster. In a race every step counts, honey.|Stopped in the middle of the race, honey? Earl does that sometimes, too.} #sprecher:dot #stimmung:laechelt
 }
@@ -698,3 +715,33 @@ Mira's waiting for her club match. But first something else. #sprecher:dot #stim
     I don't write moves in the evening, honey. In the evening I think them. Tomorrow morning in the garage. #sprecher:dot #stimmung:laechelt
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_dot ===
+The first time, I'll let my king dawdle, honey. It doesn't count. It's just for learning. #sprecher:dot #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreKoenigsrennenOffen = false
+    ~ beginneLehrpartie("desertSprings.koenigsrennen")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreKoenigsrennenOffen = false
+    ~ beginnePartie("desertSprings.koenigsrennen")
+    -> END
+
+=== lehre_dot_danach ===
+{lehrpartieAusgang:
+- "sieg": You're at the top. Now you know the way, honey. #sprecher:dot #stimmung:froh
+- "remis": A draw. And I was dawdling, honest. #sprecher:dot #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreKoenigsrennenOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:dot #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Tired already, honey? My king had only just started walking.|Oh dear. And I was dawdling so much.} #sprecher:dot #stimmung:nachdenklich
+}
+Ready for one that counts? #sprecher:dot #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("desertSprings.koenigsrennen")
+    -> END
++ [“Not now.”]
+    -> END

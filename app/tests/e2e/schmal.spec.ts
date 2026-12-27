@@ -184,12 +184,16 @@ for (const schrift of ["100", "150"])
     // Die Startkarte jedes Trainers.
     await starteImBrowser(page);
     await bereich(page, "Training");
-    const trainer = await page
-      .locator('[data-testid^="trainer-"]')
-      .evaluateAll((e) => [...new Set(e.map((x) => x.getAttribute("data-testid") ?? ""))]);
+    // Die Liste lädt nach; ohne Warten war sie in WebKit manchmal noch leer.
+    const kacheln = page.locator('[data-testid^="trainer-"]');
+    await expect.poll(() => kacheln.count()).toBeGreaterThan(5);
+    const trainer = await kacheln.evaluateAll((e) => [
+      ...new Set(e.map((x) => x.getAttribute("data-testid") ?? "")),
+    ]);
     expect(trainer.length).toBeGreaterThan(5);
     for (const kennung of trainer) {
       await bereich(page, "Training");
+      await expect(page.getByTestId(kennung).first()).toBeVisible();
       const knopf = page.getByTestId(kennung).first().getByRole("button");
       if ((await knopf.count()) === 0) continue;
       await knopf.first().click();

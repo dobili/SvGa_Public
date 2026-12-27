@@ -14,14 +14,26 @@
  * nach. Höhe fest (huelle.css, Sprechkopf): Ein langer Satz bricht um und blättert in Seiten weiter
  * (Tipp oder Zeit), statt den Kopf zu vergrößern; das Brett bleibt stehen. Bildschirmleser lesen
  * jeden Satz über eine aria-live-Region vor.
- * Abhängigkeiten: anbindung/sprechkopfanzeige.ts, anbindung/tischblasen.ts, anbindung/tischkontext.ts,
+ * Ambrose tritt auf (Wunsch des Autors, 27.12.2026: Sein Satz war leicht zu übersehen): Geistaura um
+ * das Porträt, sein Satz in einer Sprechblase, die davon aufgeht, dazu ein leiser Ton. Alles nur
+ * Stil (geistauftritt.css), der Text steht sofort ganz im Dokument.
+ * Abhängigkeiten: anbindung/sprechkopfanzeige.ts, ton/geisterton.ts, anbindung/tischblasen.ts, anbindung/tischkontext.ts,
  * dialog/Portraet.tsx, texte/texte.ts.
  */
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import "../sprechkopf.css";
+import "../geistauftritt.css";
 import { Portraet } from "../dialog/Portraet";
 import { tSpiel } from "../texte/texte";
-import { kopfanzeige, seitendauer, zugNimmtWeg, type Kopfanzeige } from "./sprechkopfanzeige";
+import { spieleGeisterton } from "../ton/geisterton";
+import {
+  einlaufdauer,
+  geistSpricht,
+  kopfanzeige,
+  zeilendauer,
+  zugNimmtWeg,
+  type Kopfanzeige,
+} from "./sprechkopfanzeige";
 import { ersteZeile, type Blasenzeile } from "./tischblasen";
 import { useTischblasen } from "./tischkontext";
 
@@ -61,17 +73,32 @@ function useZeilenzeit(
   useEffect(() => {
     if (!zeile) return;
     const seiten = feld.current ? seitenzahl(feld.current) : 1;
-    const uhr = window.setTimeout(weiter, zeile.dauerMs ?? seitendauer(zeile.text, seiten));
+    const uhr = window.setTimeout(weiter, zeilendauer(zeile, seiten));
     return () => window.clearTimeout(uhr);
     // Neu je Zeile und je Seite; `weiter` ist bei jedem Zeichnen neu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zeile?.schluessel, seite]);
   useEffect(() => {
-    if (zeile && zugNimmtWeg(Date.now() - seit.current)) schliesse(zeile);
+    if (zeile && zugNimmtWeg(Date.now() - seit.current, geistSpricht(zeile))) schliesse(zeile);
     // Nur beim Zug des Helden.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zugzahl]);
   return weiter;
+}
+
+/** Der leise Ton zu Ambroses Auftritt, einmal je Auftritt, nicht je Satz. */
+function useGeisterton(auftritt: boolean): void {
+  useEffect(() => {
+    if (auftritt) spieleGeisterton();
+  }, [auftritt]);
+}
+
+/** Zeit und Schritte, in denen Ambroses Satz einläuft (geistauftritt.css). */
+function einlauf(text: string): CSSProperties {
+  return {
+    animationDuration: `${einlaufdauer(text)}ms`,
+    animationTimingFunction: `steps(${text.length})`,
+  };
 }
 
 /** Das Porträt im Kopf; der Schlüssel je Sprecher lässt es beim Wechsel sanft einblenden. */
@@ -115,12 +142,15 @@ export function Sprechkopf({
   const weiter = useZeilenzeit(zeile, zugzahl, feld, (z) =>
     steuerung?.schliesse(z.lage, z.schluessel),
   );
+  const auftritt = geistSpricht(zeile);
+  useGeisterton(auftritt);
   return (
     <header
       className="abenteuer-huelle-kopf abenteuer-sprechkopf"
       data-testid="abenteuer-huelle-kopf"
       data-art={anzeige.art}
       data-bild={anzeige.bild}
+      data-auftritt={auftritt ? "geist" : undefined}
     >
       <Kopfbild anzeige={anzeige} text={anzeige.text} />
       <div className="abenteuer-sprechkopf-rechts">
@@ -141,7 +171,13 @@ export function Sprechkopf({
                 {zeile.vorlesen ?? tSpiel("huelle.sprecherSagt", { name: anzeige.name })}{" "}
               </span>
               <span ref={feld} className="abenteuer-sprechkopf-text">
-                {zeile.text}
+                {auftritt ? (
+                  <span className="abenteuer-geistsatz" style={einlauf(zeile.text)}>
+                    {zeile.text}
+                  </span>
+                ) : (
+                  zeile.text
+                )}
               </span>
             </button>
           )}

@@ -33,6 +33,7 @@ import { nachStoryPartie } from "./wertung";
 import { mitAnfangspartie } from "./anfangsurteil";
 import { gegnerDerRevanche, standNachRevanche } from "./revanche";
 import { mitFreierVariante, varianteDerBegegnung } from "./freievarianten";
+import { istLehrpartie, lehrrueckweg, ohneLehrvariablen } from "./lehrpartie";
 
 /** Ein Club mit geänderten Feldern; fehlt er noch, entsteht er leer. */
 function mitClub(
@@ -72,6 +73,7 @@ export interface Partierueckweg {
  * einer Begegnung `ausgangTagesgegner` und beim ersten Sieg des Tages den Preis; `zufall` wählt ihn.
  * Die Spieluhr rückt um die Dauer der Partie vor (spieluhrNachPartie), außer beim Abbruch. Ein
  * Sieg in einer Variante gibt sie für die App frei (regeln/freievarianten.ts).
+ * Sonderfall Lehrpartie (regeln/lehrpartie.ts): nur ihre drei Dialogvariablen und die Uhr.
  */
 export function standNachPartie(
   stand: Abenteuerstand,
@@ -79,9 +81,21 @@ export function standNachPartie(
   daten: Spieldaten,
   zufall: () => number = Math.random,
 ): Partierueckweg {
+  if (istLehrpartie(ergebnis.kennung))
+    return mitUhr(stand, ergebnis, lehrrueckweg(stand, ergebnis));
   const ohne = rueckwegOhneUhr(stand, ergebnis, daten, zufall);
   const variante = varianteDerBegegnung(daten, ohne.begegnung);
-  const r = { ...ohne, stand: mitFreierVariante(ohne.stand, variante, ergebnis.ausgang) };
+  const gespielt = mitFreierVariante(ohne.stand, variante, ergebnis.ausgang);
+  const r = { ...ohne, stand: ohneLehrvariablen(gespielt) };
+  return mitUhr(stand, ergebnis, r);
+}
+
+/** Der Rückweg mit der Spieluhr nach der Partie; nach einem Abbruch steht sie still. */
+function mitUhr(
+  stand: Abenteuerstand,
+  ergebnis: Partieergebnis,
+  r: Partierueckweg,
+): Partierueckweg {
   if (ergebnis.ausgang === "abgebrochen") return r;
   const spieluhr = spieluhrNachPartie(spielminuteJetzt(stand), ergebnis.halbzuege);
   return { ...r, stand: { ...r.stand, spieluhr } };
@@ -291,7 +305,8 @@ export function standNachRunde(
 
 /**
  * Münzen für eine beendete Partie (G1): der erste Sieg gegen einen Straßengegner
- * (strassensiegMuenzen; Revanchen keine, 8.12.2026), der erste Sieg gegen einen Bot der App und
+ * (strassensiegMuenzen; Revanchen keine, 8.12.2026; einmal im gewöhnlichen Schach und einmal in
+ * einer Variante), der erste Sieg gegen einen Bot der App und
  * die erste Nadel eines Clubs. Beispiel: erster Sieg gegen Dash → Münzen des Straßensiegs; gegen
  * einen Bully nichts einzeln, aber einmal die Münzen des Bullysiegs, wenn die drei seiner Clique
  * geschlagen sind (gruppenMuenzen, 14.12.2026), beim Abschluss aller Cliquen mit „Kühler Kopf“ im
@@ -305,9 +320,15 @@ function verdienteMuenzen(
   ersteNadel: boolean,
 ): number {
   const profil = daten.gegner.find((g) => g.kennung === gegner);
+  // Partie und Variante zählen getrennt (27.12.2026): Wer Jo im Königsrennen schlägt, bekommt für den
+  // ersten Sieg im gewöhnlichen Schach trotzdem Münzen, und umgekehrt.
+  const istVariante = (kennung: string) =>
+    varianteDerBegegnung(daten, kennung.split("#")[0] ?? "") !== null;
+  const variante = istVariante(ergebnis.kennung);
+  const gleicheArt = stand.protokoll.filter((e) => istVariante(e.ergebnis.kennung) === variante);
   const strasse =
     profil?.rolle === "strasse" && ergebnis.ausgang === "sieg" && gegner && !(gegner in BULLIES)
-      ? strassensiegMuenzen(stand.protokoll, gegner, profil.flaggen === true)
+      ? strassensiegMuenzen(gleicheArt, gegner, profil.flaggen === true)
       : 0;
   // Bots der App (regeln/herausforderer.ts): der erste Sieg je Bot nach seiner Gruppe.
   const bot = gegner ? herausfordererMuenzen(stand.protokoll, gegner, ergebnis.ausgang) : 0;

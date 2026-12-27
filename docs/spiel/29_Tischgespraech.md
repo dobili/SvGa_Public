@@ -57,10 +57,14 @@ Ordnung, wer wo spricht.
 | `gibtSchach`                  | der Gegner gibt Schach                                   |
 | `rochade`                     | der Held rochiert                                        |
 | `umwandlung`                  | eine Seite wandelt um                                    |
-| `vorne`                       | der Held liegt erstmals mit drei Bauerneinheiten vorn    |
-| `hinten`                      | der Held liegt erstmals mit drei Bauerneinheiten zurück  |
+| `vorne`                       | der Held liegt erstmals drei Bauerneinheiten vorn, \*    |
+| `hinten`                      | der Held liegt erstmals drei Bauerneinheiten zurück, \*  |
 | `zeitnot`                     | die Uhr des Helden fällt unter 30 Sekunden (nur mit Uhr) |
 | `sieg`, `remis`, `niederlage` | Ende der Partie, auf der Ergebnisseite der Hülle         |
+
+\* Erst, wenn der Unterschied zwei Halbzüge später noch besteht (27.12.2026): Mitten im Abtausch
+fehlt einer Seite immer etwas. Dieselbe Regel gilt für `materialMinus3` und `materialPlus1` der
+Partiemomente (`regeln/partiemomente.ts`, `unterschiedHaelt`).
 
 **Ereignisse der Rätsel:** `richtig`, `falsch`, `hinweis` (Ambrose gefragt), `serie` (drei
 richtig hintereinander), `letzte` (vor der letzten Aufgabe der Runde).

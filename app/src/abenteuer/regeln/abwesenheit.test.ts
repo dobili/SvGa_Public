@@ -80,7 +80,7 @@ describe("Was die Hülle ohne Ambrose tut (Tiefpunkt und nach dem Abschied gleic
   });
 
   it("lässt Ambrose am Brett schweigen: Der Plan des Tischgesprächs hat keine Zeile von ihm", () => {
-    // Der Held verliert im 3. Halbzug die Dame: Ereignis „hinten“, sonst mit Ambroses Zeile.
+    // Der Held verliert im 4. Halbzug die Dame, zwei Halbzüge später zählt es: Ereignis „hinten“, sonst mit Ambroses Zeile.
     const verlauf = {
       fens: [
         "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
@@ -88,8 +88,10 @@ describe("Was die Hülle ohne Ambrose tut (Tiefpunkt und nach dem Abschied gleic
         "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
         "rnbqkbnr/pppp1ppp/8/4p2Q/3P4/8/PPP1PPPP/RNB1KBNR b KQkq - 1 2",
         "rnb1kbnr/pppp1ppp/8/4p2q/3P4/8/PPP1PPPP/RNB1KBNR w KQkq - 0 3",
+        "rnb1kbnr/pppp1ppp/8/4p2q/3P4/2N5/PPP1PPPP/R1B1KBNR b KQkq - 1 3",
+        "r1b1kbnr/pppp1ppp/2n5/4p2q/3P4/2N5/PPP1PPPP/R1B1KBNR w KQkq - 2 4",
       ],
-      vomHelden: [true, false, true, false],
+      vomHelden: [true, false, true, false, true, false],
       held: "white" as const,
     };
     const da = !schutzengelGesperrt(VERSOEHNT, "mapleFalls.clubkampf");

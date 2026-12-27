@@ -225,83 +225,25 @@
     },
     {
       "moebel": "sd6Bauzaun",
-      "feld": [184, 20],
+      "feld": [196, 22],
       "bauteil_ok": true
     },
     {
       "moebel": "sd6Bauzaun",
-      "feld": [186, 20],
+      "feld": [198, 22],
       "bauteil_ok": true
     },
     {
-      "moebel": "sd6Bauzaun",
-      "feld": [188, 20],
-      "bauteil_ok": true
+      "moebel": "wg4BuschKlein",
+      "feld": [195, 22]
     },
     {
-      "moebel": "sd6Bauzaun",
-      "feld": [190, 20],
-      "bauteil_ok": true
+      "moebel": "wg4BuschKlein",
+      "feld": [200, 22]
     },
     {
-      "moebel": "sd6Bauzaun",
-      "feld": [192, 20],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "sd6Bauzaun",
-      "feld": [194, 20],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "sd6Bauzaun",
-      "feld": [196, 20],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "sd6Bauzaun",
-      "feld": [198, 20],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "sd6Bauzaun",
-      "feld": [200, 20],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "sd6Bauzaun",
-      "feld": [202, 20],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "sd6Bauzaun",
-      "feld": [204, 20],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "sd6Bauzaun",
-      "feld": [206, 20],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "sd6Bauzaun",
-      "feld": [208, 20],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "sd6Bauzaun",
-      "feld": [210, 20],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "sd6Bauzaun",
-      "feld": [212, 20],
-      "bauteil_ok": true
-    },
-    {
-      "moebel": "sd6Bauzaun",
-      "feld": [214, 20],
-      "bauteil_ok": true
+      "moebel": "wg4BuschKlein",
+      "feld": [201, 22]
     },
     {
       "moebel": "by9HuetteKrebs",

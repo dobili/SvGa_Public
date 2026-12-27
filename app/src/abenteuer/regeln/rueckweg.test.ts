@@ -4,6 +4,7 @@ import type { Spieldaten } from "../daten/laden";
 import { leererAbenteuerstand } from "./spielstand";
 import { standNachPartie, standNachRunde } from "./rueckweg";
 import type { Partieergebnis } from "../schnittstelle/partie";
+import type { Abenteuerstand } from "../schnittstelle/spielstand";
 
 const DATEN = {
   gegner: [],
@@ -143,5 +144,54 @@ describe("standNachRunde", () => {
     // Eine Probe (`einmal`) misst ehrlich: kein Notausgang.
     const probe = { ...auftrag(runde), versuch: 4, einmal: true };
     expect(standNachRunde(STAND, probe, mitHilfe, DATEN).bestanden).toBe(false);
+  });
+});
+
+describe("Münzen für Partie und Variante", () => {
+  const JO = "mapleFalls.skaterJo";
+  const daten = {
+    ...DATEN,
+    gegner: [{ kennung: JO, rolle: "strasse" }],
+    begegnungen: [
+      { kennung: "mapleFalls.skaterJo", gegner: JO },
+      { kennung: "mapleFalls.koenigsrennen", gegner: JO, variante: "koenigsrennen" },
+      { kennung: "mapleFalls.joAtom", gegner: JO, variante: "atomschach" },
+    ],
+  } as unknown as Spieldaten;
+  /** Spielt die Siege nacheinander; Münzen nach jedem. */
+  const muenzenNach = (kennungen: readonly string[]) => {
+    let stand: Abenteuerstand = { ...STAND, muenzen: 0 };
+    return kennungen.map((kennung, i) => {
+      stand = standNachPartie(
+        stand,
+        { ...ergebnis("sieg"), kennung: `${kennung}#${i}` },
+        daten,
+      ).stand;
+      return stand.muenzen;
+    });
+  };
+
+  it("zahlt je einmal, gleich in welcher Reihenfolge", () => {
+    const [partie, rennen, atom] = [JO, "mapleFalls.koenigsrennen", "mapleFalls.joAtom"] as const;
+    expect(muenzenNach([rennen, partie, partie, rennen])).toEqual([10, 20, 20, 20]);
+    expect(muenzenNach([partie, rennen, partie])).toEqual([10, 20, 20]);
+    // Eine zweite Variante gegen dieselbe Person bringt nichts mehr.
+    expect(muenzenNach([rennen, atom])).toEqual([10, 10]);
+  });
+
+  it("zählt Partien aus Begegnungen, die es nicht mehr gibt, als gewöhnliches Schach", () => {
+    const alt = standNachPartie(
+      { ...STAND, muenzen: 0 },
+      { ...ergebnis("sieg"), kennung: `${JO}#0` },
+      daten,
+    ).stand;
+    const protokoll = alt.protokoll.map((e) => ({
+      ...e,
+      ergebnis: { ...e.ergebnis, kennung: "mapleFalls.frueher#0" },
+    }));
+    const nach = (kennung: string) =>
+      standNachPartie({ ...alt, protokoll }, { ...ergebnis("sieg"), kennung }, daten).stand.muenzen;
+    expect(nach(`${JO}#1`)).toBe(alt.muenzen);
+    expect(nach("mapleFalls.koenigsrennen#1")).toBe(alt.muenzen + 10);
   });
 });

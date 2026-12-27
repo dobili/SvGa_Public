@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 200,
+ "nextobjectid": 202,
  "layers": [
   {
    "id": 1,
@@ -11721,6 +11721,52 @@
        "value": true
       }
      ]
+    },
+    {
+     "id": 195,
+     "name": "wdsPoolKakteen",
+     "type": "moebel",
+     "x": 112,
+     "y": 528,
+     "width": 96,
+     "height": 64,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 584
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 196,
+     "name": "ds12Fernschachbrief",
+     "type": "moebel",
+     "x": 187,
+     "y": 492,
+     "width": 10,
+     "height": 7,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 496.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
     }
    ]
   },
@@ -11735,7 +11781,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 195,
+     "id": 197,
      "name": "zurTankstelle",
      "type": "verkehr",
      "x": -64,
@@ -11768,7 +11814,7 @@
      ]
     },
     {
-     "id": 196,
+     "id": 198,
      "name": "vonDerTankstelle",
      "type": "verkehr",
      "x": 624,
@@ -11801,7 +11847,7 @@
      ]
     },
     {
-     "id": 197,
+     "id": 199,
      "name": "wuestenzugEinfahrt",
      "type": "verkehr",
      "x": 1008,
@@ -11839,7 +11885,7 @@
      ]
     },
     {
-     "id": 198,
+     "id": 200,
      "name": "morgenzug",
      "type": "verkehr",
      "x": 1008,
@@ -11877,7 +11923,7 @@
      ]
     },
     {
-     "id": 199,
+     "id": 201,
      "name": "highwayFahrt",
      "type": "verkehr",
      "x": -64,

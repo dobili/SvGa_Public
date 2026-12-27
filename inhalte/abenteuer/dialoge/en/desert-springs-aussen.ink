@@ -218,7 +218,7 @@ A draw! Filling up isn't enough, you've got to drive off too. One more? #spreche
 {
 - nadelDesertSprings > 0 and not abendMotelGesehen: -> abend_motel
 - else:
-    {~The neon sign of the Spring Motel hums. Two letters are missing.|In front of the motel stands a deck chair. On the table next to it, a correspondence chess letter with stamps from all over the world.} #sprecher:erzaehler
+    {~The neon sign of the Spring Motel hums. The yellow arrow flickers.|In front of the motel stands a deck chair. On the table next to it, a correspondence chess letter with stamps from all over the world.} #sprecher:erzaehler
     -> END
 }
 

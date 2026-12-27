@@ -212,6 +212,7 @@ export function auftragFuer(
     ...(b.freieKarten ? { freieKarten: b.freieKarten } : {}),
     ...(b.abgelenktAb ? { abgelenktAb: b.abgelenktAb } : {}),
     ...(b.variante ? { variante: b.variante } : {}),
+    ...(b.lehrpartie ? { lehrpartie: true as const } : {}),
     ...(b.kandidaten ? { kandidaten: b.kandidaten } : {}),
     ...(b.kulisse ? { kulisse: b.kulisse } : {}),
     ...(b.buchbruch
@@ -243,7 +244,8 @@ export function wiedereinstiegMoeglich(
 ): boolean {
   if (ergebnis.ausgang !== "niederlage") return false;
   const b = daten.begegnungen.find((x) => x.kennung === begegnung);
-  if (!b || b.format.art !== "partie") return false;
+  // Eine Lehrpartie kann man einfach noch einmal beginnen.
+  if (!b || b.format.art !== "partie" || b.lehrpartie) return false;
   if (stand.partiekarten?.wiedereinstieg) return false;
   return !stand.protokoll.some(
     (p) => p.wiedereinstieg && p.ergebnis.kennung.split("#")[0] === begegnung,

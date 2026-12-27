@@ -135,6 +135,8 @@ export interface Partieauftrag {
    * oder App.
    */
   readonly variante?: Variantenkennung;
+  /** Lehrpartie einer Variante: Der Gegner schont den Leser (spiel/varianten/lehrpartie.ts). */
+  readonly lehrpartie?: true;
   /** Kandidatenwahl: erster Zug des Gegners zufällig aus diesen (spiel/vorgabezug.ts). */
   readonly kandidaten?: readonly string[];
   /** Buch und Bruch: Linie des Gegners, danach diese Stufe (spiel/vorgabezug.ts). */

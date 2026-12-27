@@ -165,6 +165,7 @@ describe("Partieformen der Runde 6", () => {
       {
         ...AUFTRAG,
         variante: "gehoer",
+        lehrpartie: true,
         kandidaten: ["e5", "f6", "Nf6"],
         buchbruch: { linie: ["e4", "e5"], stufe: 2 },
         kulisse: "wegCrossroadsPinewood.riesenbaeume",
@@ -173,6 +174,7 @@ describe("Partieformen der Runde 6", () => {
     );
     expect(e.abenteuer).toMatchObject({
       variante: "gehoer",
+      lehrpartie: true,
       kandidaten: ["e5", "f6", "Nf6"],
       buchbruch: { linie: ["e4", "e5"], stufe: 2 },
       kulisse: "wegCrossroadsPinewood.riesenbaeume",

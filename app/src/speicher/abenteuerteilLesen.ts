@@ -62,6 +62,7 @@ function formteil(roh: Record<string, unknown>): Partial<Abenteuerteil> {
   // Variante, Unbekanntes fällt weg.
   if (typeof roh.variante === "string" && bekannteVariante(roh.variante))
     teil.variante = roh.variante;
+  if (roh.lehrpartie === true) teil.lehrpartie = true;
   const kandidaten = textliste(roh.kandidaten);
   if (kandidaten) teil.kandidaten = kandidaten;
   const buchbruch = buchbruchAus(roh.buchbruch);

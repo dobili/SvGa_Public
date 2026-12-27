@@ -72,6 +72,10 @@ export interface Partierueckweg {
  * einer Begegnung `ausgangTagesgegner` und beim ersten Sieg des Tages den Preis; `zufall` wählt ihn.
  * Die Spieluhr rückt um die Dauer der Partie vor (spieluhrNachPartie), außer beim Abbruch. Ein
  * Sieg in einer Variante gibt sie für die App frei (regeln/freievarianten.ts).
+ * Sonderfall Lehrpartie: Der Gegner hat den Leser geschont. Sie setzt nur die Dialogvariablen und
+ * die Uhr, ohne Münzen, Freigabe und Protokoll. Warum auch kein Protokoll: Sonst wären die Münzen
+ * des ersten echten Siegs gegen diese Person verbraucht, und eine der fünf Partien der
+ * Eingewöhnung (varianteneingewoehnung.ts) auch.
  */
 export function standNachPartie(
   stand: Abenteuerstand,
@@ -80,8 +84,11 @@ export function standNachPartie(
   zufall: () => number = Math.random,
 ): Partierueckweg {
   const ohne = rueckwegOhneUhr(stand, ergebnis, daten, zufall);
+  const lehre = daten.begegnungen.some((b) => b.kennung === ohne.begegnung && b.lehrpartie);
   const variante = varianteDerBegegnung(daten, ohne.begegnung);
-  const r = { ...ohne, stand: mitFreierVariante(ohne.stand, variante, ergebnis.ausgang) };
+  const r = lehre
+    ? { ...ohne, stand: { ...ohne.stand, muenzen: stand.muenzen, protokoll: stand.protokoll } }
+    : { ...ohne, stand: mitFreierVariante(ohne.stand, variante, ergebnis.ausgang) };
   if (ergebnis.ausgang === "abgebrochen") return r;
   const spieluhr = spieluhrNachPartie(spielminuteJetzt(stand), ergebnis.halbzuege);
   return { ...r, stand: { ...r.stand, spieluhr } };

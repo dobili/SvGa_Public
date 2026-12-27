@@ -67,11 +67,13 @@ describe("Freigabe der Varianten", () => {
   it("die erste Begegnung gibt es im Spiel, mit dieser Variante, und ihr Ort hat einen Namen", () => {
     const pfad = resolve(__dirname, "../../../inhalte/abenteuer/begegnungen.json");
     const { begegnungen } = JSON.parse(readFileSync(pfad, "utf8")) as {
-      begegnungen: { kennung: string; variante?: string }[];
+      begegnungen: { kennung: string; variante?: string; lehrpartie?: true }[];
     };
     for (const v of APPVARIANTEN.filter((a) => a.ziel !== null)) {
       const b = begegnungen.find((x) => x.kennung === v.ersteBegegnung);
       expect(b?.variante, v.kennung).toBe(v.kennung);
+      // Eine Lehrpartie gibt nichts frei, der Hinweis darf nicht auf sie zeigen.
+      expect(b?.lehrpartie, v.kennung).toBeUndefined();
       expect(variantenort(v.ersteBegegnung ?? ""), v.kennung).not.toBe("");
     }
   });

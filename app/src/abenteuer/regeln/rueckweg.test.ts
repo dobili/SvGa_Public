@@ -48,6 +48,41 @@ const STAND = {
   partiekarten: { deck: [], gespielt: [], wiedereinstieg: false, letzterHalbzug: null },
 };
 
+describe("standNachPartie: Lehrpartie einer Variante", () => {
+  const daten = (lehrpartie: boolean) =>
+    ({
+      ...DATEN,
+      gegner: [{ kennung: "mapleFalls.skaterJo", rolle: "strasse" }],
+      begegnungen: [
+        {
+          kennung: "mapleFalls.clubkampf",
+          gegner: "mapleFalls.skaterJo",
+          variante: "koenigsrennen",
+          ...(lehrpartie ? { lehrpartie: true } : {}),
+        },
+      ],
+      orte: [],
+    }) as unknown as Spieldaten;
+
+  it("setzt Dialogvariablen und beendet die Partie, ohne Münzen, Freigabe und Protokoll", () => {
+    const { stand } = standNachPartie(STAND, ergebnis("sieg"), daten(true));
+    expect(stand.dialogvariablen.ausgangMapleFallsClubkampf).toBe("sieg");
+    expect(stand.laufendePartie).toBeNull();
+    expect(stand.muenzen).toBe(STAND.muenzen);
+    expect(stand.wertung).toBe(STAND.wertung);
+    expect(stand.protokoll).toEqual(STAND.protokoll);
+    expect(stand.freieVarianten).toBeUndefined();
+  });
+
+  it("der erste echte Sieg danach bringt Münzen und gibt die Variante frei", () => {
+    const nachLehre = standNachPartie(STAND, ergebnis("sieg"), daten(true)).stand;
+    const { stand } = standNachPartie(nachLehre, ergebnis("sieg"), daten(false));
+    expect(stand.muenzen).toBeGreaterThan(STAND.muenzen);
+    expect(stand.freieVarianten).toEqual(["koenigsrennen"]);
+    expect(stand.protokoll).toHaveLength(1);
+  });
+});
+
 describe("standNachPartie", () => {
   it("stellt die Spieluhr um die Dauer der Partie weiter, beim Abbruch nicht", () => {
     const vorher = STAND.spieluhr ?? 8 * 60;

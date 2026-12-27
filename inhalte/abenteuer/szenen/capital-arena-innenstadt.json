@@ -697,6 +697,16 @@
     {
       "moebel": "ca7Blumenbeet",
       "feld": [48, 21]
+    },
+    {
+      "moebel": "ca27Baumscheibe",
+      "feld": [28, 53],
+      "versatz": [-4, 12]
+    },
+    {
+      "moebel": "ca27Baumscheibe",
+      "feld": [50, 53],
+      "versatz": [-4, 12]
     }
   ],
   "ausloeser": [

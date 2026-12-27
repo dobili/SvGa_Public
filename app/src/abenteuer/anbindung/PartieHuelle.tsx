@@ -34,6 +34,7 @@ import { useZurWelt } from "./zurWelt";
 import { nameNachGegen, tSpiel } from "../texte/texte";
 import { EigeneVariantenpartie } from "./EigeneVariantenpartie";
 import { eigenerAblauf, gezeigteFen } from "./eigenepartie";
+import { Duellbild } from "./Duellbild";
 import { Gegnerbild } from "./Gegnerbild";
 import { Huellenuhr as Uhr } from "./Huellenuhr";
 import { useVorauszug } from "./useVorauszug";
@@ -391,6 +392,7 @@ export function PartieHuelle({ wert }: { readonly wert: string | null }) {
           </>
         )}
         {partie && bereit === "bereit" && (blind.wahl ?? <BereitesSpielfeld id={partie.id} />)}
+        {partie && <Duellbild key={partie.id} partie={partie} />}
       </Huelle>
     </TischblasenRahmen>
   );

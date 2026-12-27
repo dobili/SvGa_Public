@@ -405,6 +405,8 @@
   "huelle.gegnerUeberlegt": "{gegner} überlegt …",
   "huelle.gegner": "Gegner",
   "huelle.du": "Du",
+  "huelle.duellbild": "{held} gegen {gegner}. Tippen überspringt.",
+  "huelle.duellGegen": "gegen",
   "huelle.aufgeben": "Aufgeben",
   "huelle.momentSchliessen": "Ausblenden",
   "huelle.sprecherSagt": "{name}:",

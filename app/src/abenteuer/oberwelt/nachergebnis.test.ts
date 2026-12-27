@@ -69,6 +69,12 @@ describe("Rückmeldung nach dem Ergebnis", () => {
       dialogvariablen: { lehrpartieGespielt: true, lehrpartieAusgang: "abgebrochen" },
     });
 
+    // Ohne `danach` (Blindschach bei Greta und am Varianten-Tisch) spricht, wer sie begonnen hat.
+    const ohne = kern(stand);
+    const greta = vi.fn();
+    nachErgebnis(ohne.k, greta).brichPartieAb("wegCrossroadsPinewood.blindschach#lehre-x");
+    expect(greta).toHaveBeenCalledWith(stand.nachErgebnis);
+
     const normal = kern(stand);
     nachErgebnis(normal.k, oeffne).brichPartieAb("wegMapleCedar.drache#x");
     expect(oeffne).toHaveBeenCalledTimes(1);

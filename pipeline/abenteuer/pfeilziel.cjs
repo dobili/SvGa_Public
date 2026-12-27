@@ -130,7 +130,7 @@ function knotenZu(welt, z) {
 
 /** Löst das Gespräch das Ereignis des Schritts aus? */
 function loestAus(folgen, e) {
-  if (e.art === "partie") return folgen.partie === e.begegnung;
+  if (e.art === "partie") return folgen.partie === e.begegnung && !folgen.lehrpartie;
   // Simultan und Gedächtnisstellung zählen als Runde (partieformen.json, 25.12.2026).
   if (e.art === "aufgaben") return folgen.runde === e.runde || folgen.partieform === e.runde;
   // Ein Dialogschritt nach einer Partie oder Runde (Vorrunde, dann „vorrunde_geschafft“): Startet

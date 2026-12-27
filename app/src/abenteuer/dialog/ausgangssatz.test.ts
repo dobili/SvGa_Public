@@ -23,6 +23,36 @@ type Fall = readonly [
 ];
 const FAELLE: readonly Fall[] = [
   [
+    "cedar-creek-bibliothek",
+    "dex_atom_danach",
+    "CedarCreekAtomschach",
+    "niederlage",
+    "variante",
+    "matt",
+    /zu nah dran/,
+    /too close/,
+  ],
+  [
+    "weg-maple-cedar",
+    "drache_danach",
+    "WegMapleCedarDrache",
+    "niederlage",
+    "matt",
+    "aufgabe",
+    /war mein Drache stärker/,
+    /my dragon was stronger/,
+  ],
+  [
+    "cedar-creek-aussen",
+    "zwillinge_raeuber_danach",
+    "CedarCreekRaeuberschach",
+    "niederlage",
+    "variante",
+    "aufgabe",
+    /Alles weg/,
+    /All gone/,
+  ],
+  [
     "maple-falls-park",
     "jo_koenigsrennen_danach",
     "MapleFallsKoenigsrennen",
@@ -80,7 +110,7 @@ const FAELLE: readonly Fall[] = [
     "variante",
     "matt",
     /alles fliegt/,
-    /everything flies/,
+    /everything blows up/,
   ],
   [
     "weg-summit-crossroads",
@@ -90,7 +120,7 @@ const FAELLE: readonly Fall[] = [
     "variante",
     "aufgabe",
     /alles fliegt/,
-    /everything flies/,
+    /everything blows up/,
   ],
   [
     "weg-ghost-capital",

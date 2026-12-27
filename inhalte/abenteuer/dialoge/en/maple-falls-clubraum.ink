@@ -510,7 +510,7 @@ Juno writes it in the journal. With glitter. #sprecher:erzaehler #gehe:junoClub>
 === coach_sam_partie_offen ===
 The puzzles are done. But Sam wants to see you at the board first, a real game. #sprecher:coachDelgado #stimmung:laechelt
 First board tests fourth board. It's always been that way. #sprecher:coachDelgado #stimmung:laechelt
-Sam is already at his board by the window, setting up the pieces. #sprecher:erzaehler #gehe:held>sam
+Sam is already at his board, setting up the pieces. #sprecher:erzaehler #gehe:held>sam
 -> sam
 
 === sam_partie ===
@@ -740,7 +740,7 @@ Your phone buzzes. Mom: “Coach Delgado called. Come home, I'm in the living ro
 {not reiheJunoBestanden: -> juno}
 {reiheJunoFehlerfrei:All correct! Even my mate in one.|Done! You can read my handwriting. Not even I can do that.} #sprecher:juno #stimmung:froh
 That gets a star with glitter. #sprecher:juno #stimmung:froh
-{samPartieGeschafft():Now there's just the coach. You only get the club pin against her.|Now Sam wants a real game against you, at his board by the window. Then the coach.} #sprecher:juno #stimmung:laechelt
+{samPartieGeschafft():Now there's just the coach. You only get the club pin against her.|Now Sam wants a real game against you, at his board, front left. Then the coach.} #sprecher:juno #stimmung:laechelt
 -> END
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Sam, sonst wie bisher.

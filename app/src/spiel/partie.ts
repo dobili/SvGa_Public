@@ -158,6 +158,8 @@ export interface Partieeinstellung {
     readonly staerkeWechsel?: readonly number[];
     /** Schachvariante einer Begegnung (spiel/varianten/variante.ts; „blind“ blendet Figuren aus). */
     readonly variante?: Variantenkennung;
+    /** Lehrpartie einer Variante: Der Gegner schont den Leser (spiel/varianten/lehrpartie.ts). */
+    readonly lehrpartie?: true;
     /** Kandidatenwahl für den ersten Zug des Gegners (spiel/vorgabezug.ts, Stream auf Weg 4). */
     readonly kandidaten?: readonly string[];
     /** Buch und Bruch (spiel/vorgabezug.ts, Z-1 auf Weg 10): Linie, danach schwache Stufe. */

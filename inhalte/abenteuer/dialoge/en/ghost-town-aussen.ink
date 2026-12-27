@@ -226,7 +226,7 @@ I'll be in the saloon. #sprecher:victor #stimmung:nachdenklich
 // Anwesenheit (28.11.2026): Der Abend spielt draußen; Juno ist als Begleiterin beim Helden, {rivale}
 // und Mr. Pruitt sind im Saloon.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (Begleiter lassen sich per #gehe nicht schicken; Logikfall notiert).
-The day in Ghost Town starts at the cemetery. Juno draws the wooden crosses, one after the other. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9
+In the morning you walk to the cemetery. Juno draws the wooden crosses, one after the other. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9
 In the old smithy Mr. Pruitt holds a glowing horseshoe, and you strike it with the hammer. #sprecher:erzaehler #szenenbild:brueckeGhostSchmiede #uhr:12
 In the afternoon the heat shimmers over the boardwalk. Juno glues slips of paper into the journal. #sprecher:erzaehler #szenenbild:brueckeGhostGehsteig #uhr:15
 It smells of beans from the saloon; Mr. Pruitt is cooking. Next to you, Juno is gluing a whole game into the journal; inside, {rivale} said you're not allowed to do that. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
@@ -249,7 +249,7 @@ He studies his hand. It's more transparent than usual. #sprecher:erzaehler
 I think I could walk a few steps farther from the board than before. I haven't tried. #sprecher:ambrose #stimmung:nachdenklich
 * [“Why not?”]
 - Because I don't know whether I would come back. And there's one more thing I want to see. #sprecher:ambrose #stimmung:nachdenklich
-He comes to stand beside you, his feet in the dust. The fourth time, he stays. #sprecher:erzaehler #gehe:ambrose>46,20
+He comes to stand beside you, his feet in the dust. Three times before, he walked away again. This time he stays. #sprecher:erzaehler #gehe:ambrose>46,20
 You've been counting. #sprecher:erzaehler
 One more game. Yours. #sprecher:ambrose #stimmung:friedlich
 Against Hale's heir. In the great hall, in front of everyone. #sprecher:ambrose #stimmung:friedlich

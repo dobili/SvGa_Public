@@ -22,6 +22,7 @@ import type { Partieauftrag } from "../schnittstelle/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 import { fundmeldungsbild } from "./fundanzeige";
+import { alsLehrpartie } from "../regeln/lehrpartie";
 import { auftragFuer } from "./auftraege";
 import { auftragDesTages } from "./tagespartie";
 import { toenungsvariable, type Licht } from "./toenung";
@@ -144,6 +145,11 @@ export function dialogwirkungen(k: Wirkungskontext): Wirkungen {
     },
     beginnePartie: (begegnung) => {
       if (k.welt) m().auftrag.current = auftragFuer(begegnung, k.welt.daten, k.stand());
+    },
+    // Erste Begegnung mit einer Variante: dieselbe Partie, der Gegner schont (regeln/lehrpartie.ts).
+    beginneLehrpartie: (begegnung) => {
+      const auftrag = k.welt && auftragFuer(begegnung, k.welt.daten, k.stand());
+      if (auftrag) m().auftrag.current = alsLehrpartie(auftrag);
     },
     // Gegner des Tages nach dem Abspann (regeln/tagesgegner.ts): keine Begegnung der Spieldaten.
     beginneTagespartie: () => {

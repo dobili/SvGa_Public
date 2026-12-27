@@ -107,3 +107,14 @@ def test_zielpunkte_muessen_erreichbar_sein():
         "Zielpunkt e2 erreicht keine Figur",
         "Zielpunkt d8 erreicht keine Figur",
     ]
+
+
+def test_drache_zieht_wie_dame_und_springt_wie_springer():
+    """Der Drache (27.12.2026): Punkte auf den Damenzügen, Gold auf den Sprüngen."""
+    assert pruefe_beispiel(_beispiel("drache")) == []
+    ohne_sprung = _beispiel("drache")
+    ohne_sprung["bilder"][0]["felder"].pop()
+    assert any("Springersprünge" in x for x in pruefe_beispiel(ohne_sprung))
+    kurz = _beispiel("drache")
+    kurz["bilder"][0]["ziele"].remove("d8")
+    assert any("Damenzüge" in x for x in pruefe_beispiel(kurz))

@@ -1224,6 +1224,7 @@
     },
     {
       "kennung": "crossroads.schach960",
+      "danach": "crossroads-raststaette.tisch_nach_partie",
       "gegner": "mapleFalls.ambrose",
       "farbe": "zufall",
       "format": {
@@ -1238,6 +1239,7 @@
     },
     {
       "kennung": "wegDesertSummit.funkschach",
+      "danach": "weg-desert-summit.funkschach_danach",
       "gegner": "wegDesertSummit.mamaBear",
       "farbe": "zufall",
       "format": {
@@ -1866,6 +1868,39 @@
       "kartenErlaubt": false,
       "zaehltFuerApp": false,
       "variante": "koenigsrennen"
+    },
+    {
+      "kennung": "wegMapleCedar.drache",
+      "danach": "weg-maple-cedar.drache_danach",
+      "gegner": "wegMapleCedar.odette",
+      "farbe": "zufall",
+      "format": { "art": "partie" },
+      "startstellung": { "art": "grundstellung" },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "drache"
+    },
+    {
+      "kennung": "cedarCreek.atomschach",
+      "danach": "cedar-creek-bibliothek.dex_atom_danach",
+      "gegner": "cedarCreek.dexAtomschach",
+      "farbe": "zufall",
+      "format": { "art": "partie" },
+      "startstellung": { "art": "grundstellung" },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "atomschach"
+    },
+    {
+      "kennung": "cedarCreek.raeuberschach",
+      "danach": "cedar-creek-aussen.zwillinge_raeuber_danach",
+      "gegner": "cedarCreek.ivy",
+      "farbe": "zufall",
+      "format": { "art": "partie" },
+      "startstellung": { "art": "grundstellung" },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "raeuberschach"
     },
     {
       "kennung": "crossroads.koenigsrennen",

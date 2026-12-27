@@ -38,7 +38,7 @@ const ZEILEN_AB = 3;
 const SCHRITTE_JE_GESPRAECH = 60;
 /** Folgen, die während des Gesprächs sofort wirken; alle anderen kommen erst am Ende. */
 const SOFORT = new Set(["gibFund", "gibKarte", "zahle", "setzeZustand", "schalteSteckbrief", "schreibeTagebuch"]);
-const FOLGEN = [...SOFORT, "beginnePartie", "beginneTagespartie", "beginneAufgaben", "beginneLebendschach",
+const FOLGEN = [...SOFORT, "beginnePartie", "beginneLehrpartie", "beginneTagespartie", "beginneAufgaben", "beginneLebendschach",
   "beginneGedaechtnis", "beginneSimultan", "reise", "oeffneLaden", "zeigeAbspann", "zeigeFensterbank", "zeigeReisen",
   "zeigeVorfuehrung"];
 const STUMM = ["setzeSzene", "setzeToenung", "schaetzeStaerke", "schaetzeEinsteiger"];

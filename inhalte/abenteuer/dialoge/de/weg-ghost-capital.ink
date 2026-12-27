@@ -16,8 +16,16 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginneSimultan(kennung)
 EXTERNAL zeigeVorfuehrung(kennung)
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreKoenigDerHuegelOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR wegGhostCapitalTafelBestanden = false
 VAR wegGhostCapitalSimultanBestanden = false
 VAR ausgangWegGhostCapitalSimultan5 = ""
@@ -112,6 +120,9 @@ VAR tageszeit = "tag"
     -> abe_angebot
 }
 ~ abeGetroffen = true
+{not varianteKoenigDerHuegelGelernt:
+    ~ lehreKoenigDerHuegelOffen = true
+}
 ~ varianteKoenigDerHuegelGelernt = true
 // Roman Kapitel 60: König der Hügel; Ambrose: „Wie wir alle.“ Es klingt nicht traurig.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 12): Abe hält im Bild ein Fernrohr, das Netz hängt am Gestell, der Turm ist rot mit weißem Band.
@@ -134,6 +145,7 @@ Die Kapitäne haben das hier gespielt, wenn sie auf besseres Wetter gewartet hab
 + [Eine Partie spielen]
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 12): Das Brett liegt im Bild schon auf der Kiste.
     Abe klappt das Fernrohr zusammen und rückt das Brett auf der Kiste zurecht. #sprecher:erzaehler
+    {lehreKoenigDerHuegelOffen: -> lehre_abe}
     ~ beginnePartie("wegGhostCapital.koenigDerHuegel")
     -> END
 + [„Ein andermal.“]
@@ -141,6 +153,7 @@ Die Kapitäne haben das hier gespielt, wenn sie auf besseres Wetter gewartet hab
     -> END
 
 === abe_koenigderhuegel_danach ===
+{lehrpartieGespielt: -> lehre_abe_danach}
 {ausgangWegGhostCapitalKoenigDerHuegel:
 - "sieg":
     {endeWegGhostCapitalKoenigDerHuegel == "matt":Matt statt Hafen. Auch so kommt man bei dem Wetter heim. Respekt.|Im Hafen. Bei dem Wetter, Respekt.} #sprecher:abe #stimmung:froh
@@ -149,7 +162,7 @@ Die Kapitäne haben das hier gespielt, wenn sie auf besseres Wetter gewartet hab
         Er reißt eine Seite aus seinem Logbuch und schreibt etwas darauf. {endeWegGhostCapitalKoenigDerHuegel == "matt":„Heute ging ein König im Sturm unter.“|„Heute kam der König in den Hafen.“} #sprecher:erzaehler
         ~ gibFund("logbuchSeite")
     }
-    -> END
+    -> abe_angebot
 - "remis":
     Keiner im Hafen. Dann wartet ihr beide auf besseres Wetter. #sprecher:abe #stimmung:laechelt
     -> abe_angebot
@@ -638,3 +651,33 @@ Ein kleines Fährterminal mit einem Fahrplan unter Glas. Die Fähre fährt zweim
 {abeGetroffen:Abe|Ein alter Mann in Wärterjacke} steht am Seeufer und sieht zum Leuchtturm hinüber, die Hände auf dem Rücken. #sprecher:erzaehler
 Mittag. Um zwei bin ich wieder am Turm. #sprecher:abe #stimmung:laechelt
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_abe ===
+Die erste Fahrt machen wir bei ruhiger See. Ich lasse dir Platz, und sie zählt nicht. #sprecher:abe #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreKoenigDerHuegelOffen = false
+    ~ beginneLehrpartie("wegGhostCapital.koenigDerHuegel")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreKoenigDerHuegelOffen = false
+    ~ beginnePartie("wegGhostCapital.koenigDerHuegel")
+    -> END
+
+=== lehre_abe_danach ===
+{lehrpartieAusgang:
+- "sieg": Angekommen. Jetzt kennst du die Einfahrt. #sprecher:abe #stimmung:froh
+- "remis": Remis bei ruhiger See. Das ist auch gut für die Nerven. #sprecher:abe #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreKoenigDerHuegelOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:abe #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Umgedreht? Ein kluger Kapitän weiß, wann er wartet.|Bei ruhiger See gekentert, das passiert. Halte die Mitte im Auge.} #sprecher:abe #stimmung:nachdenklich
+}
+Jetzt aber richtig? #sprecher:abe #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("wegGhostCapital.koenigDerHuegel")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

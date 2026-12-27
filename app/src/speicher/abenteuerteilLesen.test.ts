@@ -12,6 +12,7 @@ describe("abenteuerteil", () => {
       zaehltFuerApp: false,
       zeitnotBis: 20,
       variante: "gehoer",
+      lehrpartie: true,
       kandidaten: ["g6", "d6"],
       buchbruch: { linie: ["e4", "e5"], stufe: 2 },
       kulisse: "wegCrossroadsPinewood.riesenbaeume",

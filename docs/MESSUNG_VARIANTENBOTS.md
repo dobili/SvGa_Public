@@ -152,3 +152,23 @@ Skala des Hügels. Messung wie oben, Leiter `N100` bis `N2400`, 16 Partien je Pa
   den ersten fünf Partien denselben Abschlag von 150 Elo wie Drache sowie Falke und Bison.
 - **Gegenprobe:** 128 weitere Partien mit der neuen Skala. Ziel 400, 500, 600, 700, 900 und 1100 ergaben
   339, 464, 557, 771, 877 und 1029.
+
+## Nachtrag 27.12.2026: Lehrpartie der ersten Begegnung
+
+Idee des Autors: Bei der ersten Begegnung mit einer Variante schont die Figur den Leser. Eine sehr
+niedrige Elo taugt dafür nicht, denn dort zieht der Bot fast nur zufällig. Der Lehrgegner
+(`app/src/spiel/varianten/lehrpartie.ts`) wählt stattdessen Züge, mit denen die Stellung nach Plan zum
+Leser kippt: bis Halbzug 8 ausgeglichen, bei 30 vier Bauern im Nachteil, ab 60 ganz verloren.
+
+| Variante        | gegen V400 (Sieg / Remis / Niederlage des Schülers) | gegen V600 |
+| --------------- | --------------------------------------------------- | ---------- |
+| Atomschach      | 15 / 1 / 0                                          | 16 / 0 / 0 |
+| Räuberschach    | 22 / 0 / 2                                          | 23 / 0 / 1 |
+| Drache          | 9 / 7 / 0                                           | 16 / 0 / 0 |
+| Königsrennen    | 3 / 13 / 0                                          | 11 / 5 / 0 |
+| Falke und Bison | 5 / 11 / 0                                          | 15 / 1 / 0 |
+
+- V400 zieht selbst fast zufällig. Die Remis entstehen, weil dieser Schüler weder mattsetzt noch
+  ins Ziel läuft (Abbruch nach 300 Halbzügen), nicht weil der Lehrgegner sich wehrt.
+- Suchtiefe 6, höchstens etwa 30 ms je Zug. Mit Tiefe 2 gewann der Lehrgegner im Räuberschach noch
+  12 von 48 Partien (Schlagzwang), mit Tiefe 6 noch 5 von 96.

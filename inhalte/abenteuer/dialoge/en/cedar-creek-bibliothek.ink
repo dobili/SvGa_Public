@@ -12,8 +12,17 @@
 // sternennachtGesehen setzt cedar-creek-aussen.ink.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreAtomschachOffen = false
+VAR lehreRaeuberschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
 VAR zuegeCedarCreekDexPartie = 0
 VAR serieCedarCreekClubkampf = 0
@@ -27,6 +36,14 @@ VAR archivGeordnet = false
 VAR ordnenAngeboten = false
 VAR erzaehlung1858Gesehen = false
 VAR dexGetroffen = false
+// Atomschach bei Dex (Wunsch des Autors, 27.12.2026: Varianten schon in Akt 1). atomVonDex lesen Silicon
+// Bay (Theo), der Weg zum Geysir (Bell) und Crossroads: Dort kennt {held} es dann schon.
+VAR varianteAtomschachGelernt = false
+VAR atomVonDex = false
+VAR raeuberVonZwillingen = false
+VAR nadelMapleFalls = 0
+VAR ausgangCedarCreekAtomschach = ""
+VAR endeCedarCreekAtomschach = ""
 VAR maeGetroffen = false
 VAR maeEingeladen = false
 VAR sternennachtGesehen = false
@@ -104,7 +121,7 @@ There are pencil notes in the margins. I never found out whose. Read them too. #
 
 === okafor_archiv_bitte ===
 ~ ordnenAngeboten = true
-One more request. Down in the archive there are the wet boxes, and I can't manage them alone. #sprecher:okafor #stimmung:nachdenklich
+One more request. The wet boxes are still down in the archive, and I can't manage them alone. #sprecher:okafor #stimmung:nachdenklich
 -> END
 
 === okafor_erstes_treffen ===
@@ -138,7 +155,7 @@ Where did you get this? #sprecher:okafor #stimmung:ueberrascht
 * [“It was in a box.”]
 - I see. #sprecher:okafor #stimmung:nachdenklich #musik:karte
 She hands the board back to you, with both hands. Then she takes off her glasses and polishes them. #sprecher:erzaehler
-She doesn't ask any more. #sprecher:erzaehler
+She doesn't ask anymore. #sprecher:erzaehler
 Some things you tell when you're ready. #sprecher:okafor #stimmung:laechelt
 Six words. #sprecher:ambrose #stimmung:bitter #pause
 A footnote. #sprecher:ambrose #stimmung:bitter
@@ -401,7 +418,81 @@ Mate in one. Find it. #sprecher:dex #stimmung:laechelt
 
 === dex_alltag ===
 {~The robot can push a pawn now, exactly one. Then it falls over.|Mate in one is like a switch. On, off, done.|Grandma says you've got patience. She almost never says that.} #sprecher:dex #stimmung:laechelt
+-> dex_atom_wahl
+
+// ---------------------------------------------------------------- Atomschach mit Dex
+// Wunsch des Autors (27.12.2026): eine Variante, in der es kracht, schon in Akt 1 und freiwillig. Dex sieht
+// überall Kurzschlüsse; seine Oma hat die Regel vom Geysir mitgebracht (Bell, Akt 4). Erst nach der ersten
+// Clubnadel und nach seinen Aufgaben. Begegnung cedarCreek.atomschach.
+
+=== dex_atom_wahl ===
+{nadelMapleFalls < 1: -> END}
+{atomVonDex: -> dex_atom_wieder}
+Want to see something go boom? Quietly, of course. Because of Grandma. #sprecher:dex #stimmung:laechelt
++ [“Show me.”]
+    -> dex_atom_erstmals
++ [“Not now.”]
+    -> END
+
+=== dex_atom_wieder ===
++ [“A game of Atomic Chess?”]
+    -> dex_atom_partie
++ [“Explain Atomic Chess again.”]
+    -> dex_atom_regel ->
+    -> END
++ [“See you later.”]
+    -> END
+
+=== dex_atom_regel ===
+Atomic Chess. Every capture is a short circuit: The piece that captures blows up too, and so does everything around it. Only the pawns next to it survive. #sprecher:dex #stimmung:laechelt #brett:atomschach
+If the knight captures here, the king goes with it. Then it's over. #sprecher:dex #stimmung:lacht #brett:atomschach
+Your own pieces blow up too. So count first, then capture. #sprecher:dex #stimmung:nachdenklich
+->->
+
+=== dex_atom_erstmals ===
+{not varianteAtomschachGelernt:
+    ~ lehreAtomschachOffen = true
+}
+~ varianteAtomschachGelernt = true
+~ atomVonDex = true
+-> dex_atom_regel ->
+Grandma brought it back from a trip to the geyser. A ranger plays it up there. #sprecher:dex #stimmung:neutral
+{ambroseDa():
+    In my day nothing on the board blew up. Only the tea, now and then. #sprecher:ambrose #stimmung:lacht
+}
+A game? #sprecher:dex #stimmung:laechelt
++ [“Let's make it go boom.”]
+    -> dex_atom_partie
++ [“Not now.”]
+    I'll solder in the meantime. #sprecher:dex #stimmung:neutral
+    -> END
+
+=== dex_atom_partie ===
+{lehreAtomschachOffen: -> lehre_dex}
+~ beginnePartie("cedarCreek.atomschach")
+Dex pulls the safety goggles down over his eyes. Better safe than sorry. #sprecher:erzaehler #schwenk:dex
 -> END
+
+=== dex_atom_danach ===
+{lehrpartieGespielt: -> lehre_dex_danach}
+{ausgangCedarCreekAtomschach:
+- "sieg":
+    {endeCedarCreekAtomschach == "variante":Boom, and my king is gone. A clean short circuit.|You won, and my king didn't even blow up. So that works too.} #sprecher:dex #stimmung:ueberrascht
+- "remis":
+    A draw. Both fuses held. #sprecher:dex #stimmung:nachdenklich
+- "abgebrochen":
+    Power out? We can finish when you have time. #sprecher:dex #stimmung:neutral
+- else:
+    {endeCedarCreekAtomschach == "variante":Your king stood too close. Short circuit.|{endeCedarCreekAtomschach == "aufgabe":Pulled the plug? Your king was still standing.|I won this time, and your king didn't even blow up.}} #sprecher:dex #stimmung:laechelt
+}
+Another one? #sprecher:dex #stimmung:laechelt
++ [“Another one.”]
+    -> dex_atom_partie
++ [“Explain it again.”]
+    -> dex_atom_regel ->
+    -> END
++ [“Not now.”]
+    -> END
 
 // Partie gegen Dex bestanden: einmal gewonnen oder remis (zählt wie bei den Clubpartien).
 === function dexPartieGeschafft() ===
@@ -542,13 +633,24 @@ Dex is coming, Juno's coming, Mrs. Okafor is keeping an eye on us. Are you comin
 - nadelRiverton > 0: -> zwillinge_c
 - else:
     The twins are having a contest to see who can whisper more quietly. Neither gives in. #sprecher:erzaehler
-    -> END
+    -> zwillinge_drinnen_wahl
 }
+
+// Räuberschach drinnen (27.12.2026): Wer es draußen von ihnen gelernt hat, darf hier weiterspielen.
+=== zwillinge_drinnen_wahl ===
+{not raeuberVonZwillingen: -> END}
+Losing Chess? You can lose quietly too. #sprecher:ivy #stimmung:laechelt
++ [“One game.”]
+    {lehreRaeuberschachOffen: -> lehre_zwillinge}
+    ~ beginnePartie("cedarCreek.raeuberschach")
+    -> END
++ [“Not now.”]
+    -> END
 
 === zwillinge_c ===
 {zwillingeCGesehen:
     The twins are playing at the long table and don't look up. The tally sheet still says 14 to 14. #sprecher:erzaehler
-    -> END
+    -> zwillinge_drinnen_wahl
 }
 ~ zwillingeCGesehen = true
 A tally sheet in Miss Ashby's handwriting hangs at the desk: Ivy 14, Jonah 14. #sprecher:erzaehler
@@ -557,12 +659,12 @@ Neither says who's winning. #sprecher:erzaehler
 {ambroseDa():
     Fourteen to fourteen. The fairest score there is, and the most boring. #sprecher:ambrose #stimmung:lacht
 }
--> END
+-> zwillinge_drinnen_wahl
 
 === zwillinge_d ===
 Jonah sits at a board in the club, playing Dex. Ivy sits beside him, reading. #sprecher:erzaehler
 We don't fight anymore. It's terrible. #sprecher:ivy #stimmung:bitter
--> END
+-> zwillinge_drinnen_wahl
 
 // ================================================================ Runde 11: Roman, Kapitel 15
 // Zwei geführte Momente mitten im Clubkampf (Technik T11 von mittel-2; begegnungen.json,
@@ -620,7 +722,7 @@ Forgive me. Count. #sprecher:ambrose #stimmung:bitter #klang:aha
 {not reiheDexBestanden: -> dex}
 {reiheDexFehlerfrei:Found every short circuit. The robot can't do that yet.|Short circuits found. The robot can't do that yet.} #sprecher:dex #stimmung:laechelt
 Mae's waiting with her mating patterns. The ones with names. #sprecher:dex #stimmung:neutral
--> END
+-> dex_atom_wahl
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Mae, dann weiter wie bisher (Einladung zum Steg).
 === mae_reihe_danach ===
@@ -711,3 +813,44 @@ Your pin is still with Mrs. Okafor. Go and get it. #sprecher:erzaehler
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_zwillinge ===
+The first time, I'll lose extra slowly. So you can see how it works. It won't go on the list. #sprecher:ivy #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginneLehrpartie("cedarCreek.raeuberschach")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginnePartie("cedarCreek.raeuberschach")
+    -> END
+
+=== lehre_dex ===
+The first time, I'll turn the power down. A test run. It doesn't count. #sprecher:dex #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreAtomschachOffen = false
+    ~ beginneLehrpartie("cedarCreek.atomschach")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreAtomschachOffen = false
+    ~ beginnePartie("cedarCreek.atomschach")
+    -> END
+
+=== lehre_dex_danach ===
+{lehrpartieAusgang:
+- "sieg": Test run passed. #sprecher:dex #stimmung:froh
+- "remis": Test run ends in a draw. That's a result too. #sprecher:dex #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreAtomschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:dex #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Test run stopped. That's okay, that's what it's for.|And that was on low power. Before you capture, count what blows up with it.} #sprecher:dex #stimmung:nachdenklich
+}
+Now for real? #sprecher:dex #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("cedarCreek.atomschach")
+    -> END
++ [“Not now.”]
+    -> END

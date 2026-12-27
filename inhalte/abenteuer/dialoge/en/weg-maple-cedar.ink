@@ -21,9 +21,17 @@
 // fundFormular, rast, fundMuenzen, schildCedar; Figuren wanderer und gegnerin.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreDracheOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 VAR stunde = 12
 VAR begleiter = ""
@@ -56,6 +64,13 @@ VAR wegMapleCedarFinchFallenBestanden = false
 VAR odetteGetroffen = false
 VAR endeAkt3Gesehen = false
 VAR odetteAmSee = false
+// Der Drache vom Flohmarkt (Wunsch des Autors, 27.12.2026: Varianten schon in Akt 1). dracheVonOdette
+// lesen Summit City und Crossroads: Dort kennt {held} die Regel dann schon.
+VAR varianteDracheGelernt = false
+VAR dracheVonOdette = false
+VAR ausgangWegMapleCedarDrache = ""
+VAR endeWegMapleCedarDrache = ""
+VAR partienWegMapleCedarDrache = 0
 VAR flohmarktKarteErhalten = false
 VAR seite00Gefunden = false
 VAR finchBauerAGefunden = false
@@ -354,9 +369,15 @@ Mate in one. Looks like stalemate, but it isn't. #sprecher:odette #stimmung:laec
 I've got three of them, each one meaner than the last. #sprecher:odette #stimmung:lacht
 // Dialogprüfung, 17.11.2026: Auf dem ersten Weg schweigt Ambrose bis zur Fährstelle.
 {faehrsteinGesehen and ambroseDa(): Puzzles like these used to run in the newspapers. Beautiful and mean. #sprecher:ambrose #stimmung:laechelt}
+// Vor jeder Auswahl, solange der Drache neu ist: auch wer Odette aus einem alten Spielstand kennt, sieht ihn.
+{not varianteDracheGelernt: A small chess piece with wings sits on her knee. #sprecher:erzaehler}
 * [Solve the traps]
     ~ beginneAufgaben("wegMapleCedar.finchFallen")
     -> END
++ {not varianteDracheGelernt} [“Is that a dragon?”]
+    -> drache_erstmals
++ {varianteDracheGelernt} [“A game with the dragon?”]
+    -> drache_partie
 * [Not now]
     I'll be here for a while. The traps aren't going anywhere. #sprecher:odette #stimmung:laechelt
     -> END
@@ -377,8 +398,72 @@ Wherever one lies, I've painted a finch. And take the booklet with you, three pu
 === flohmarkt_spaeter ===
 Have you seen a finch yet? The pieces never lie without a sign. #sprecher:odette #stimmung:laechelt
 Odette tapes a box shut. #sprecher:erzaehler
+{not varianteDracheGelernt: A small chess piece with wings stands on the box. #sprecher:erzaehler}
 We'll meet again. I drive farther than you think. #sprecher:odette #stimmung:laechelt
++ {not varianteDracheGelernt} [“Is that a dragon?”]
+    -> drache_erstmals
++ {varianteDracheGelernt} [“A game with the dragon?”]
+    -> drache_partie
++ [“Goodbye.”]
+    -> END
+
+// ---------------------------------------------------------------- Der Drache vom Flohmarkt
+// Wunsch des Autors (27.12.2026): Die Varianten begegnen einem schon in Akt 1, freiwillig. Odette hat
+// den Drachen vom Drachenfest in Summit City (Akt 4) mitgebracht; dort heißt es dann „Das kenne ich!“
+// (summit-city-aussen.drachenfest_regel). Begegnung wegMapleCedar.drache, die Variablen setzt die Hülle.
+// Ambrose schweigt auf dem ersten Weg bis zum Stein der Fährstelle; solange staunt Juno.
+
+=== drache_regel ===
+It moves like a queen and jumps like a knight. All in one piece. #sprecher:odette #stimmung:laechelt #brett:drache
+It starts next to the board. When a piece from your back row moves for the first time, you can put the dragon on the square it just left. #sprecher:odette #stimmung:laechelt
+We each get one. Checkmate is checkmate, same as always. #sprecher:odette #stimmung:laechelt
+->->
+
+=== drache_erstmals ===
+Odette holds the piece out to you, green and a little worn. #sprecher:erzaehler
+A dragon, yes. From the Dragon Festival in Summit City, way up in the mountains. #sprecher:odette #stimmung:froh
+{not varianteDracheGelernt:
+    ~ lehreDracheOffen = true
+}
+~ varianteDracheGelernt = true
+~ dracheVonOdette = true
+-> drache_regel ->
+{begleiter == "juno": A queen that can jump? That is so unfair. I want one too. #sprecher:juno #stimmung:lacht}
+{faehrsteinGesehen and ambroseDa(): In my day there were no dragons on the board. I would have liked one. #sprecher:ambrose #stimmung:lacht}
+Up there they play it once a year. With me, it's every day. A game? #sprecher:odette #stimmung:lacht
++ [“Bring on the dragon.”]
+    -> drache_partie
++ [“Not now.”]
+    The dragon can wait. It's made of wood. #sprecher:odette #stimmung:laechelt
+    -> END
+
+=== drache_partie ===
+{lehreDracheOffen: -> lehre_odette}
+~ beginnePartie("wegMapleCedar.drache")
+Odette puts one dragon next to your pieces and one next to hers. #sprecher:erzaehler
 -> END
+
+=== drache_danach ===
+{lehrpartieGespielt: -> lehre_odette_danach}
+{ausgangWegMapleCedarDrache:
+- "sieg":
+    You won, and against a dragon. Not many people can say that. #sprecher:odette #stimmung:lacht
+- "remis":
+    A draw. Two dragons, and neither one got its fill. #sprecher:odette #stimmung:laechelt
+- "abgebrochen":
+    We can finish when you have time. Dragons live a long time. #sprecher:odette #stimmung:laechelt
+- else:
+    {endeWegMapleCedarDrache != "aufgabe":This time my dragon was stronger. Keep yours away from the pawns, they'll trap it.|Giving up? The dragon might still have helped you.} #sprecher:odette #stimmung:laechelt
+}
+{partienWegMapleCedarDrache == 1 and ausgangWegMapleCedarDrache != "abgebrochen": If you ever get to Summit City, tell them you already know the dragon. #sprecher:odette #stimmung:froh}
+Another one? #sprecher:odette #stimmung:laechelt
++ [“Another one.”]
+    -> drache_partie
++ [“Explain it again.”]
+    -> drache_regel ->
+    -> END
++ [“Not now.”]
+    -> END
 
 // ---------------------------------------------------------------- Runde 6: Sammelstellen
 
@@ -682,3 +767,33 @@ He nods to you. The puzzle board hangs in its box next to the town sign. #sprech
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_odette ===
+The first time, I'll let my dragon stay half asleep. It's just for learning, so it doesn't count yet. #sprecher:odette #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreDracheOffen = false
+    ~ beginneLehrpartie("wegMapleCedar.drache")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreDracheOffen = false
+    ~ beginnePartie("wegMapleCedar.drache")
+    -> END
+
+=== lehre_odette_danach ===
+{lehrpartieAusgang:
+- "sieg": See? Now you know all the places it can reach. #sprecher:odette #stimmung:froh
+- "remis": A draw. My dragon mostly snored. #sprecher:odette #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreDracheOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:odette #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Had enough already? My dragon is still asleep.|It went sleepwalking. It does that sometimes.} #sprecher:odette #stimmung:nachdenklich
+}
+And now a real one? #sprecher:odette #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegMapleCedar.drache")
+    -> END
++ [“Not now.”]
+    -> END

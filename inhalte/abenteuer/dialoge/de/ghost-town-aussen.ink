@@ -234,7 +234,7 @@ Ich bin im Saloon. #sprecher:victor #stimmung:nachdenklich
 // und Mr. Pruitt sind im Saloon.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (seit 0.3.178 gehen Begleiter mit #gehe, siehe die Zeile „Draußen liegt Mondlicht“).
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
-Der Tag in Ghost Town beginnt am Friedhof. Juno zeichnet die Holzkreuze ab, eins nach dem anderen. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9
+Am Vormittag geht ihr zum Friedhof. Juno zeichnet die Holzkreuze ab, eins nach dem anderen. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9
 In der alten Schmiede hält Mr. Pruitt ein glühendes Hufeisen, und du schlägst mit dem Hammer zu. #sprecher:erzaehler #szenenbild:brueckeGhostSchmiede #uhr:12
 Am Nachmittag flimmert die Hitze über dem Gehsteig. Juno klebt Zettel ins Tagebuch. #sprecher:erzaehler #szenenbild:brueckeGhostGehsteig #uhr:15
 Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt neben dir eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
@@ -257,7 +257,7 @@ Er betrachtet seine Hand. Sie ist durchsichtiger als sonst. #sprecher:erzaehler
 Ich könnte, glaube ich, ein paar Schritte weiter vom Brett weggehen als bisher. Ich habe es nicht versucht. #sprecher:ambrose #stimmung:nachdenklich
 * [„Warum nicht?“]
 - Weil ich nicht weiß, ob ich dann zurückkäme. Und es gibt noch etwas, das ich sehen will. #sprecher:ambrose #stimmung:nachdenklich
-Er stellt sich neben dich, die Füße im Staub. Das vierte Mal bleibt er. #sprecher:erzaehler #gehe:ambrose>46,20
+Er stellt sich neben dich, die Füße im Staub. Dreimal ist er sonst wieder gegangen. Diesmal bleibt er. #sprecher:erzaehler #gehe:ambrose>46,20
 Du hast mitgezählt. #sprecher:erzaehler
 Noch eine Partie. Deine. #sprecher:ambrose #stimmung:friedlich
 Gegen {rv_ihn}. In der großen Halle, vor allen Leuten. #sprecher:ambrose #stimmung:friedlich

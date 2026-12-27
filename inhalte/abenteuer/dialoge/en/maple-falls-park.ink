@@ -12,10 +12,18 @@
 
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL reise(karte, ausloeser)
 EXTERNAL oeffneLaden(laden)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreKoenigsrennenOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 VAR endeAkt1Gesehen = false
 // Aus cedar-creek-bibliothek.ink: die Nacht vor dem Auswärtsspiel, danach ist Samstag.
@@ -194,7 +202,7 @@ On the bench lies a small green board with magnetic pieces. Next to it, a slip o
 ~ joGetroffen = true
 On the edge of the half-pipe lies a board so scratched you can only guess where the dark squares are. The pieces are already set up, in the middle of a position. #sprecher:erzaehler
 Jo. I play for lemonade. #sprecher:skaterJo #stimmung:laechelt
-And afterward I'll show you Racing Kings. I picked it up at the truck stop in Crossroads. #sprecher:skaterJo #stimmung:froh
+Or I'll show you Racing Kings. I picked it up at the truck stop in Crossroads. #sprecher:skaterJo #stimmung:froh
 -> jo_angebot
 
 === jo_angebot ===
@@ -204,6 +212,11 @@ Five minutes. One game. #sprecher:skaterJo #stimmung:laechelt
 {siegeMapleFallsSkaterJo >= 1: Loser buys the lemonade. #sprecher:skaterJo #stimmung:laechelt|You've got the better position. Loser buys the lemonade. #sprecher:skaterJo #stimmung:laechelt}
 * [“Deal.”]
     -> jo_duell
+// Wunsch des Autors (27.12.2026): Königsrennen gleich beim Kennenlernen, nicht erst nach dem Duell.
++ {not varianteKoenigsrennenGelernt} [“Show me Racing Kings.”]
+    -> jo_koenigsrennen_erstmals
++ {varianteKoenigsrennenGelernt} [“A race?”]
+    -> jo_rennen
 * [“Another time.”]
     I'm here. Always. #sprecher:skaterJo #stimmung:laechelt
     -> END
@@ -276,6 +289,9 @@ A draw! That doesn't count – another one? #sprecher:skaterJo #stimmung:laechel
 // Begegnung mapleFalls.koenigsrennen; ausgangMapleFallsKoenigsrennen setzt die Hülle.
 
 === jo_koenigsrennen_regel ===
+{not varianteKoenigsrennenGelernt:
+    ~ lehreKoenigsrennenOffen = true
+}
 ~ varianteKoenigsrennenGelernt = true
 Racing Kings. All the pieces start at the bottom on the first two ranks, the kings on the outside edges. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
 Whoever gets their king to the last rank first wins. If White gets there first, Black gets one more move, and if Black makes it too, it's a draw. Giving check isn't allowed. #sprecher:skaterJo #stimmung:laechelt
@@ -295,16 +311,18 @@ Shall we race? #sprecher:skaterJo #stimmung:laechelt
     -> END
 
 === jo_rennen ===
+{lehreKoenigsrennenOffen: -> lehre_jo}
 ~ beginnePartie("mapleFalls.koenigsrennen")
 Jo sets up the pieces in two rows, black on the left, white on the right. #sprecher:erzaehler
 -> END
 
 === jo_koenigsrennen_danach ===
+{lehrpartieGespielt: -> lehre_jo_danach}
 {ausgangMapleFallsKoenigsrennen:
 - "sieg":
     First to the top! Okay, you're faster than my skateboard. #sprecher:skaterJo #stimmung:lacht
 - "remis":
-    Both at the top at once. A draw, just like the truck drivers. #sprecher:skaterJo #stimmung:froh
+    {endeMapleFallsKoenigsrennen == "varianteRemis":Both at the top at once. A draw, just like the truck drivers.|A draw. Nobody made it to the top, but nobody lost either.} #sprecher:skaterJo #stimmung:froh
 - "abgebrochen":
     The race isn't going anywhere. #sprecher:skaterJo #stimmung:laechelt
 - else:
@@ -316,7 +334,9 @@ Another race? #sprecher:skaterJo #stimmung:laechelt
 + [“Explain it again.”]
     -> jo_koenigsrennen_regel ->
     -> END
-+ [“Later.”]
++ {ausgangMapleFallsSkaterJo == ""} [“Now for lemonade.”]
+    -> jo_duell
++ [“In a bit.”]
     -> END
 
 // ---------------------------------------------------------------- Limo für Jo (Bibel, Szene 10a)
@@ -547,3 +567,33 @@ Reading is a kind of searching too. Just sitting down. #sprecher:abernathy #stim
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_jo ===
+The first time, I ride with the brakes on. It doesn't count. It's just for learning. #sprecher:skaterJo #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreKoenigsrennenOffen = false
+    ~ beginneLehrpartie("mapleFalls.koenigsrennen")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreKoenigsrennenOffen = false
+    ~ beginnePartie("mapleFalls.koenigsrennen")
+    -> END
+
+=== lehre_jo_danach ===
+{lehrpartieAusgang:
+- "sieg": You made it! See, you've got to run, not capture. #sprecher:skaterJo #stimmung:froh
+- "remis": A draw. Pretty close for a practice run. #sprecher:skaterJo #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreKoenigsrennenOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:skaterJo #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Off the board already? The way to the top will still be there.|Oops. And I was braking. Just start running, and you'll get there.} #sprecher:skaterJo #stimmung:nachdenklich
+}
+Now for real? #sprecher:skaterJo #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("mapleFalls.koenigsrennen")
+    -> END
++ [“Not now.”]
+    -> END

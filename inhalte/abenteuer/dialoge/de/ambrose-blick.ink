@@ -789,7 +789,7 @@ Die Straße windet sich hinauf wie ein Springer, der es nicht eilig hat. #sprech
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 42): Am Blickpunkt weder Kakteen noch Kiefern: Felsstufe und Erde.
 Unten Sand, hier schon Erde. Wir wechseln die Jahreszeit zu Fuß. #sprecher:ambrose #stimmung:friedlich
 * [Mir geht die Puste aus. #gedanke]
-    Atme für mich mit. Dann hat es wenigstens einer von uns verdient. #sprecher:ambrose #stimmung:lacht
+    Atme für mich mit. Dann hat wenigstens einer von uns etwas von der guten Luft. #sprecher:ambrose #stimmung:lacht
 * [Es wird kühler. #gedanke]
     Gut so. Ein kühler Kopf rechnet weiter, heißt es. Ich habe es nie ausprobiert. #sprecher:ambrose #stimmung:lacht
 * [Was ist das Gitter in der Straße? #gedanke]

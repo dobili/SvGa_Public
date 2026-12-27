@@ -17,10 +17,18 @@
 // weg-delacroix-desert.ink; die übrigen setzt diese Datei.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreKoenigsrennenOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 // Partie gegen Tomás nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Dot nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
@@ -535,6 +543,10 @@ Spielst du für sie weiter, Liebes? #sprecher:dot #stimmung:nachdenklich
     }
     ~ beginnePartie("desertSprings.dotFernpartie")
     -> END
++ {dotKoenigsrennenErzaehlt} [„Lieber ein Königsrennen.“]
+    {lehreKoenigsrennenOffen: -> lehre_dot}
+    ~ beginnePartie("desertSprings.koenigsrennen")
+    -> END
 + [„Nicht jetzt.“]
     Die Stellung wartet seit Jahren. Auf einen Tag mehr kommt es nicht an. #sprecher:dot #stimmung:nachdenklich
     -> END
@@ -577,6 +589,9 @@ Dot legt den Brief weg und stellt zwei Könige auf ein kleines Brett auf der The
     Kennst du Königsrennen, Liebes? Das spielen die Fernfahrer im Diner an der Straße nach Summit City. Earl hat es mir beigebracht, als ich einmal auf meinen Reifen gewartet habe. #sprecher:dot #stimmung:laechelt
     Beide Könige laufen bis zur letzten Reihe, und Schach geben ist verboten. Wer zuerst ankommt, gewinnt. #sprecher:dot #stimmung:laechelt
 }
+{not varianteKoenigsrennenGelernt:
+    ~ lehreKoenigsrennenOffen = true
+}
 ~ varianteKoenigsrennenGelernt = true
 Bei Earl zahlt der Verlierer den Kaffee. Bei mir nur die Ehre. #sprecher:dot #stimmung:lacht
 {not abschiedGesehen:
@@ -587,17 +602,19 @@ Bei Earl zahlt der Verlierer den Kaffee. Bei mir nur die Ehre. #sprecher:dot #st
 === dot_koenigsrennen_angebot ===
 + [„Ein Königsrennen.“]
     Dot schiebt die Lockenwickler zurecht und dreht das Brett zu dir. #sprecher:erzaehler #schwenk:dot
+    {lehreKoenigsrennenOffen: -> lehre_dot}
     ~ beginnePartie("desertSprings.koenigsrennen")
     -> END
 + [„Bis später.“]
     -> END
 
 === dot_koenigsrennen_danach ===
+{lehrpartieGespielt: -> lehre_dot_danach}
 {ausgangDesertSpringsKoenigsrennen:
 - "sieg":
     Erster oben. Earl würde dir dafür einen Kaffee ausgeben, Liebes. #sprecher:dot #stimmung:froh
 - "remis":
-    Beide zugleich oben. Das schreibe ich Earl auf eine Postkarte. #sprecher:dot #stimmung:lacht
+    {endeDesertSpringsKoenigsrennen == "varianteRemis":Beide zugleich oben.|Unentschieden, Liebes.} Das schreibe ich Earl auf eine Postkarte. #sprecher:dot #stimmung:lacht
 - else:
     {endeDesertSpringsKoenigsrennen != "aufgabe":Mein König war schneller. Im Rennen zählt jeder Schritt, Liebes.|Mitten im Rennen stehen geblieben, Liebes? Das macht Earl auch manchmal.} #sprecher:dot #stimmung:laechelt
 }
@@ -702,3 +719,33 @@ Mira wartet auf ihren Clubkampf. Aber vorher noch etwas anderes. #sprecher:dot #
     Abends schreibe ich keine Züge, Liebes. Abends denke ich sie. Morgen früh in der Garage. #sprecher:dot #stimmung:laechelt
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_dot ===
+Beim ersten Mal lasse ich meinen König bummeln, Liebes. Es zählt nicht, es ist zum Lernen. #sprecher:dot #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreKoenigsrennenOffen = false
+    ~ beginneLehrpartie("desertSprings.koenigsrennen")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreKoenigsrennenOffen = false
+    ~ beginnePartie("desertSprings.koenigsrennen")
+    -> END
+
+=== lehre_dot_danach ===
+{lehrpartieAusgang:
+- "sieg": Oben bist du. Jetzt kennst du den Weg, Liebes. #sprecher:dot #stimmung:froh
+- "remis": Unentschieden. Und ich habe gebummelt, ehrlich. #sprecher:dot #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreKoenigsrennenOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:dot #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Schon müde, Liebes? Mein König war gerade erst losgelaufen.|Ach je. Dabei habe ich so gebummelt.} #sprecher:dot #stimmung:nachdenklich
+}
+Bereit für eine, die zählt? #sprecher:dot #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("desertSprings.koenigsrennen")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

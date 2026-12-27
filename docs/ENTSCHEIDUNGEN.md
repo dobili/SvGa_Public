@@ -10525,3 +10525,19 @@ Alle Außenkarten um 19 und 22 Uhr im Spiel angesehen, dazu die Winterfassungen.
   Tankstelle. In Summit City ist eine der beiden Ferienhütten vermietet und abends hell, die andere bleibt dunkel; das
   gilt das ganze Jahr, weil im Sommer Wanderer dort wohnen. Am Canyonrand reichen die Tonflecken des Wegs jetzt bis an
   den Rand (Szenenfeld `rand_ton`, randton.py) statt als flache Bänder nur in der Mitte zu stehen.
+
+## Varianten schon in Akt 1 und überall wiederholbar (27.12.2026)
+
+- **Wunsch des Autors:** Wer mit den Varianten wirbt, soll sie schon in Akt 1 treffen: neben dem Königsrennen Drache,
+  Atomschach und Räuberschach, alles freiwillig. Königsrennen bietet Jo gleich beim Kennenlernen an, den Drachen hat
+  Odette auf dem Flohmarkt an der Landstraße, Atomschach zeigt Dex in der Bibliothek, Räuberschach die Zwillinge davor.
+  Atom- und Räuberschach erst nach der ersten Clubnadel: Wer gewöhnliche Partien kennt, versteht das Gegenteil.
+- **Später nicht mehr neu erklärt:** Drachenfest (das Mädchen erzählt dann nur die Sage), Priya, Ezra, Theo und Bell
+  erkennen an, von wem man die Regel hat. Alte Spielstände bleiben, wie sie waren.
+- **Wiederholbar:** Nach jeder Variantenpartie bietet dieselbe Figur gleich noch eine an, auch nach einem Sieg
+  (vorher hörten sieben Figuren dann auf, das Funkschach ging nur einmal). Dauertest über alle Begegnungen mit
+  `variante`: app/src/abenteuer/dialog/varianten-wiederholbar.test.ts.
+- **Lehrpartie (Wunsch des Autors, 27.12.2026):** Beim allerersten Mal je Variante, im ganzen Spiel einmal, bietet die
+  Figur eine Lehrpartie an und spielt bewusst schwach. Sie zählt nicht, gibt keine Münzen und schaltet nichts frei
+  (app/src/abenteuer/regeln/lehrpartie.ts). Wer vor dieser Version eine Variante gelernt hat, bekommt kein Angebot.
+  Dauertest: app/src/abenteuer/dialog/lehrpartie-dialoge.test.ts.

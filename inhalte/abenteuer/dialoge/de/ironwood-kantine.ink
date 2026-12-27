@@ -883,13 +883,13 @@ Beim ersten Mal baue ich mit weichem Beton. Zum Lernen, das zählt nicht. #sprec
 
 === lehre_priya_danach ===
 {lehrpartieAusgang:
-- "sieg": Alles los! Die Statik hast du verstanden. #sprecher:priya #stimmung:froh
+- "sieg": Gewonnen! Die Statik hast du verstanden. #sprecher:priya #stimmung:froh
 - "remis": Unentschieden. Das Fundament steht schon mal. #sprecher:priya #stimmung:laechelt
 - "abgebrochen":
     ~ lehreRaeuberschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:priya #stimmung:laechelt
     -> END
-- else: Jetzt bin ich trotz weichem Beton zuerst fertig. Schau, was du schlagen musst, bevor du ziehst. #sprecher:priya #stimmung:nachdenklich
+- else: Jetzt habe ich trotz weichem Beton gewonnen. Schau, was du schlagen musst, bevor du ziehst. #sprecher:priya #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:priya #stimmung:laechelt
 + [„Jetzt richtig.“]

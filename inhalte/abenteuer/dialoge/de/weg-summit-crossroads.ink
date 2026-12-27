@@ -481,7 +481,7 @@ Die erste Tour ist immer eine Führung. Ich passe auf, dass du dich nicht verbr�
 
 === lehre_bell_danach ===
 {lehrpartieAusgang:
-- "sieg": Bumm! Führung beendet, alle Besucher heil. #sprecher:bell #stimmung:froh
+- "sieg": Führung beendet, alle Besucher heil. #sprecher:bell #stimmung:froh
 - "remis": Remis. Der Geysir ist enttäuscht, ich nicht. #sprecher:bell #stimmung:laechelt
 - "abgebrochen":
     ~ lehreAtomschachOffen = true

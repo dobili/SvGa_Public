@@ -40,7 +40,9 @@ const { Story } = require(path.join(inkjs, "engine", "Story"));
 const quelle = fs.readFileSync(datei, "utf8");
 const json = new Compiler(quelle, new CompilerOptions(null, [], true)).Compile().ToJson();
 const story = new Story(json);
-for (const name of ["beginneAufgaben", "beginneSimultan", "zeigeVorfuehrung", "beginnePartie", "beginneLehrpartie", "gibFund"])
+const befehle = ["beginneAufgaben", "beginneSimultan", "zeigeVorfuehrung", "beginnePartie",
+  "beginneLehrpartie", "gibFund"];
+for (const name of befehle)
   story.BindExternalFunction(name, () => null);
 for (const [k, v] of Object.entries(JSON.parse(variablenJson))) story.variablesState.$(k, v);
 story.ChoosePathString("odette");

@@ -876,13 +876,13 @@ The first time, I'll build with soft concrete. Just for learning, it doesn't cou
 
 === lehre_priya_danach ===
 {lehrpartieAusgang:
-- "sieg": All gone! You've got the statics down. #sprecher:priya #stimmung:froh
+- "sieg": You won! You've got the statics down. #sprecher:priya #stimmung:froh
 - "remis": A draw. The foundation's in place, at least. #sprecher:priya #stimmung:laechelt
 - "abgebrochen":
     ~ lehreRaeuberschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:priya #stimmung:laechelt
     -> END
-- else: I finished first, even with soft concrete. Look at what you'll have to capture before you move. #sprecher:priya #stimmung:nachdenklich
+- else: I won, even with soft concrete. Look at what you'll have to capture before you move. #sprecher:priya #stimmung:nachdenklich
 }
 And now a real one? #sprecher:priya #stimmung:laechelt
 + [“For real this time.”]

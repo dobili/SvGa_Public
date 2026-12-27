@@ -1001,7 +1001,7 @@ The first time, I'll lose extra slowly. So you can see how it works. It won't go
 
 === lehre_zwillinge_danach ===
 {lehrpartieAusgang:
-- "sieg": All gone! That's exactly how it works. #sprecher:ivy #stimmung:froh
+- "sieg": You won! That's exactly how it works. #sprecher:ivy #stimmung:froh
 - "remis": A draw. We'll practice that some more. #sprecher:ivy #stimmung:laechelt
 - "abgebrochen":
     ~ lehreRaeuberschachOffen = true

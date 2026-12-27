@@ -321,7 +321,7 @@ Jo sets up the pieces in two rows, black on the left, white on the right. #sprec
 - "sieg":
     First to the top! Okay, you're faster than my skateboard. #sprecher:skaterJo #stimmung:lacht
 - "remis":
-    Both at the top at once. A draw, just like the truck drivers. #sprecher:skaterJo #stimmung:froh
+    {endeMapleFallsKoenigsrennen == "varianteRemis":Both at the top at once. A draw, just like the truck drivers.|A draw. Nobody made it to the top, but nobody lost either.} #sprecher:skaterJo #stimmung:froh
 - "abgebrochen":
     The race isn't going anywhere. #sprecher:skaterJo #stimmung:laechelt
 - else:
@@ -583,12 +583,12 @@ First time, I ride with the brakes on. It doesn't count, it's just for learning.
 === lehre_jo_danach ===
 {lehrpartieAusgang:
 - "sieg": You made it! See, you've got to run, not capture. #sprecher:skaterJo #stimmung:froh
-- "remis": Both at the top. Pretty close for a practice run. #sprecher:skaterJo #stimmung:laechelt
+- "remis": A draw. Pretty close for a practice run. #sprecher:skaterJo #stimmung:laechelt
 - "abgebrochen":
     ~ lehreKoenigsrennenOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:skaterJo #stimmung:laechelt
     -> END
-- else: Oops. And I was braking. Your king got too curious along the way. #sprecher:skaterJo #stimmung:nachdenklich
+- else: Oops. And I was braking. Just start running, then it'll work. #sprecher:skaterJo #stimmung:nachdenklich
 }
 Now for real? #sprecher:skaterJo #stimmung:laechelt
 + [“For real this time.”]

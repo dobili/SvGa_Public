@@ -609,7 +609,7 @@ At Earl's the loser pays for the coffee. With me, only your pride. #sprecher:dot
 - "sieg":
     First to the top. Earl would buy you a coffee for that, honey. #sprecher:dot #stimmung:froh
 - "remis":
-    Both at the top at once. I'll write that to Earl on a postcard. #sprecher:dot #stimmung:lacht
+    {endeDesertSpringsKoenigsrennen == "varianteRemis":Both at the top at once.|A draw, honey.} I'll write that to Earl on a postcard. #sprecher:dot #stimmung:lacht
 - else:
     {endeDesertSpringsKoenigsrennen != "aufgabe":My king was faster. In a race every step counts, honey.|Stopped in the middle of the race, honey? Earl does that sometimes, too.} #sprecher:dot #stimmung:laechelt
 }
@@ -731,12 +731,12 @@ The first time, I'll let my king dawdle, honey. It doesn't count, it's just for 
 === lehre_dot_danach ===
 {lehrpartieAusgang:
 - "sieg": You're at the top. Now you know the way, honey. #sprecher:dot #stimmung:froh
-- "remis": Both at the top. And I was dawdling, honest. #sprecher:dot #stimmung:laechelt
+- "remis": A draw. And I was dawdling, honest. #sprecher:dot #stimmung:laechelt
 - "abgebrochen":
     ~ lehreKoenigsrennenOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:dot #stimmung:laechelt
     -> END
-- else: Oh dear. My king dawdles faster than I thought. #sprecher:dot #stimmung:nachdenklich
+- else: Oh dear. And I was dawdling so much. #sprecher:dot #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:dot #stimmung:laechelt
 + [“For real this time.”]

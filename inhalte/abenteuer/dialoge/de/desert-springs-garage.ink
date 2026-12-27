@@ -613,7 +613,7 @@ Bei Earl zahlt der Verlierer den Kaffee. Bei mir nur die Ehre. #sprecher:dot #st
 - "sieg":
     Erster oben. Earl würde dir dafür einen Kaffee ausgeben, Liebes. #sprecher:dot #stimmung:froh
 - "remis":
-    Beide zugleich oben. Das schreibe ich Earl auf eine Postkarte. #sprecher:dot #stimmung:lacht
+    {endeDesertSpringsKoenigsrennen == "varianteRemis":Beide zugleich oben.|Unentschieden, Liebes.} Das schreibe ich Earl auf eine Postkarte. #sprecher:dot #stimmung:lacht
 - else:
     {endeDesertSpringsKoenigsrennen != "aufgabe":Mein König war schneller. Im Rennen zählt jeder Schritt, Liebes.|Mitten im Rennen stehen geblieben, Liebes? Das macht Earl auch manchmal.} #sprecher:dot #stimmung:laechelt
 }
@@ -735,12 +735,12 @@ Beim ersten Mal lasse ich meinen König bummeln, Liebes. Es zählt nicht, es ist
 === lehre_dot_danach ===
 {lehrpartieAusgang:
 - "sieg": Oben bist du. Jetzt kennst du den Weg, Liebes. #sprecher:dot #stimmung:froh
-- "remis": Zugleich oben. Und ich habe gebummelt, ehrlich. #sprecher:dot #stimmung:laechelt
+- "remis": Unentschieden. Und ich habe gebummelt, ehrlich. #sprecher:dot #stimmung:laechelt
 - "abgebrochen":
     ~ lehreKoenigsrennenOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:dot #stimmung:laechelt
     -> END
-- else: Ach je. Mein König bummelt schneller, als ich dachte. #sprecher:dot #stimmung:nachdenklich
+- else: Ach je. Dabei habe ich so gebummelt. #sprecher:dot #stimmung:nachdenklich
 }
 Bereit für eine, die zählt? #sprecher:dot #stimmung:laechelt
 + [„Jetzt richtig.“]

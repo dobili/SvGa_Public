@@ -1016,7 +1016,7 @@ Beim ersten Mal verlier ich extra langsam. Damit du siehst, wie es geht. Das kom
 
 === lehre_zwillinge_danach ===
 {lehrpartieAusgang:
-- "sieg": Alles weg! Genau so geht das. #sprecher:ivy #stimmung:froh
+- "sieg": Gewonnen! Genau so geht das. #sprecher:ivy #stimmung:froh
 - "remis": Unentschieden. Das üben wir noch. #sprecher:ivy #stimmung:laechelt
 - "abgebrochen":
     ~ lehreRaeuberschachOffen = true

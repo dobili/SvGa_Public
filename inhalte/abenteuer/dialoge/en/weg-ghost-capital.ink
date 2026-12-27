@@ -665,7 +665,7 @@ We'll make the first trip in calm seas. I'll leave you room, and it doesn't coun
 
 === lehre_abe_danach ===
 {lehrpartieAusgang:
-- "sieg": In harbor. Now you know the way in. #sprecher:abe #stimmung:froh
+- "sieg": You made it. Now you know the way in. #sprecher:abe #stimmung:froh
 - "remis": A draw in calm seas. That's good for the nerves too. #sprecher:abe #stimmung:laechelt
 - "abgebrochen":
     ~ lehreKoenigDerHuegelOffen = true

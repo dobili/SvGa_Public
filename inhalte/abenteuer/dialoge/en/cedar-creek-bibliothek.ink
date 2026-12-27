@@ -476,13 +476,13 @@ Dex pulls the safety goggles down over his eyes. Better safe than sorry. #sprech
 {lehrpartieGespielt: -> lehre_dex_danach}
 {ausgangCedarCreekAtomschach:
 - "sieg":
-    {endeCedarCreekAtomschach == "variante":Boom, and my king is gone. A clean short circuit.|You won, and without any boom at all. So that works too.} #sprecher:dex #stimmung:ueberrascht
+    {endeCedarCreekAtomschach == "variante":Boom, and my king is gone. A clean short circuit.|You won, and my king didn't even blow up. So that works too.} #sprecher:dex #stimmung:ueberrascht
 - "remis":
     A draw. Both fuses held. #sprecher:dex #stimmung:nachdenklich
 - "abgebrochen":
     Power out? We'll keep playing when you have time. #sprecher:dex #stimmung:neutral
 - else:
-    {endeCedarCreekAtomschach == "variante":Your king stood too close. Short circuit.|My game this time, and nobody blew up.} #sprecher:dex #stimmung:laechelt
+    {endeCedarCreekAtomschach == "variante":Your king stood too close. Short circuit.|{endeCedarCreekAtomschach == "aufgabe":Pulled the plug? Your king was still standing.|My game this time, and your king didn't even blow up.}} #sprecher:dex #stimmung:laechelt
 }
 Another one? #sprecher:dex #stimmung:laechelt
 + [“Another one.”]
@@ -839,13 +839,13 @@ The first time, I'll turn the power down. A test run. It doesn't count. #spreche
 
 === lehre_dex_danach ===
 {lehrpartieAusgang:
-- "sieg": Boom. Test run passed. #sprecher:dex #stimmung:froh
-- "remis": Test run without a boom. That's a result too. #sprecher:dex #stimmung:laechelt
+- "sieg": Test run passed. #sprecher:dex #stimmung:froh
+- "remis": Test run ends in a draw. That's a result too. #sprecher:dex #stimmung:laechelt
 - "abgebrochen":
     ~ lehreAtomschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:dex #stimmung:laechelt
     -> END
-- else: Low power, and still a short circuit. Count what blows up with it first. #sprecher:dex #stimmung:nachdenklich
+- else: And that was on low power. Count what blows up with it first. #sprecher:dex #stimmung:nachdenklich
 }
 Now for real? #sprecher:dex #stimmung:laechelt
 + [“For real this time.”]

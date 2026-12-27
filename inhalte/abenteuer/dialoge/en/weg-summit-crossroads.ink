@@ -480,7 +480,7 @@ The first tour is always a guided one. I'll make sure you don't get scalded, and
 
 === lehre_bell_danach ===
 {lehrpartieAusgang:
-- "sieg": Boom! Tour over, all visitors in one piece. #sprecher:bell #stimmung:froh
+- "sieg": Tour over, all visitors in one piece. #sprecher:bell #stimmung:froh
 - "remis": A draw. The geyser's disappointed, I'm not. #sprecher:bell #stimmung:laechelt
 - "abgebrochen":
     ~ lehreAtomschachOffen = true

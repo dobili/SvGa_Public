@@ -572,13 +572,13 @@ Neue im Camp bekommen eine Proberunde! Ich verliere so schlecht ich kann, und si
 
 === lehre_ezra_danach ===
 {lehrpartieAusgang:
-- "sieg": Alles weg! Du gehörst jetzt zum Camp. #sprecher:ezra #stimmung:froh
+- "sieg": Gewonnen! Du gehörst jetzt zum Camp. #sprecher:ezra #stimmung:froh
 - "remis": Unentschieden in der Proberunde. Kitzeln entfällt. #sprecher:ezra #stimmung:laechelt
 - "abgebrochen":
     ~ lehreRaeuberschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:ezra #stimmung:laechelt
     -> END
-- else: Hoppla, ich bin alles losgeworden. Schau, was du schlagen musst, bevor du ziehst. #sprecher:ezra #stimmung:nachdenklich
+- else: Hoppla, gewinnen wollte ich gar nicht. Schau, was du schlagen musst, bevor du ziehst. #sprecher:ezra #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:ezra #stimmung:laechelt
 + [„Jetzt richtig.“]

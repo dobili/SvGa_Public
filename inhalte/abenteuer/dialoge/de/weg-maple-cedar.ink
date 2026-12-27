@@ -363,7 +363,6 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
 ~ odetteGetroffen = true
 Auf den Tischen liegen Lampen, Kisten und ein Fahrrad ohne Kette. Vor dem Wohnmobil sitzt eine alte Dame auf einem Campingstuhl und lacht. #sprecher:erzaehler #gehe:held>odette
 Odette Finch. Problemhefte, fünfzig Cent das Stück. #sprecher:odette #stimmung:laechelt
-Auf ihrem Knie sitzt eine kleine Schachfigur mit Flügeln. #sprecher:erzaehler
 Aber erst stelle ich dir eine Falle. #sprecher:odette #stimmung:laechelt
 -> flohmarkt_angebot
 
@@ -372,6 +371,8 @@ Matt in einem Zug. Sieht aus wie Patt, ist es aber nicht. #sprecher:odette #stim
 Drei Stück hab ich, eine gemeiner als die andere. #sprecher:odette #stimmung:lacht
 // Dialogprüfung, 17.11.2026: Auf dem ersten Weg schweigt Ambrose bis zur Fährstelle.
 {faehrsteinGesehen and ambroseDa(): Solche Aufgaben standen früher in den Zeitungen. Schön und gemein. #sprecher:ambrose #stimmung:laechelt}
+// Vor jeder Auswahl, solange der Drache neu ist: auch wer Odette aus einem alten Spielstand kennt, sieht ihn.
+{not varianteDracheGelernt: Auf ihrem Knie sitzt eine kleine Schachfigur mit Flügeln. #sprecher:erzaehler}
 * [Die Fallen lösen]
     ~ beginneAufgaben("wegMapleCedar.finchFallen")
     -> END
@@ -399,6 +400,7 @@ Wo eine liegt, hab ich einen Finken hingemalt. Und das Heft nimmst du mit, drei 
 === flohmarkt_spaeter ===
 Hast du schon einen Finken gesehen? Die Figuren liegen nie ohne Zeichen. #sprecher:odette #stimmung:laechelt
 Odette klebt einen Karton zu. #sprecher:erzaehler
+{not varianteDracheGelernt: Auf dem Karton steht eine kleine Schachfigur mit Flügeln. #sprecher:erzaehler}
 Wir sehen uns wieder. Ich fahre weiter, als du denkst. #sprecher:odette #stimmung:laechelt
 + {not varianteDracheGelernt} [„Ist das ein Drache?“]
     -> drache_erstmals

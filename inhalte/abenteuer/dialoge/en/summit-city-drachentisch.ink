@@ -141,7 +141,7 @@ Ines. All day I take people up and down. In the evening I want someone else to d
         Again. I should play more and ride the gondola less. #sprecher:inesHarrow #stimmung:lacht
     }
 - "remis":
-    A draw. We reached the top at the same time. #sprecher:inesHarrow #stimmung:laechelt
+    A draw. The gondola is hanging right in the middle. #sprecher:inesHarrow #stimmung:laechelt
 - else:
     Ines stands and buttons her jacket. #sprecher:erzaehler
     You were one move late. In a gondola that's a whole ride. #sprecher:inesHarrow #stimmung:laechelt

@@ -666,7 +666,7 @@ Die erste Fahrt machen wir bei ruhiger See. Ich lasse dir Platz, und sie zählt 
 
 === lehre_abe_danach ===
 {lehrpartieAusgang:
-- "sieg": Im Hafen. Jetzt kennst du die Einfahrt. #sprecher:abe #stimmung:froh
+- "sieg": Angekommen. Jetzt kennst du die Einfahrt. #sprecher:abe #stimmung:froh
 - "remis": Remis bei ruhiger See. Das ist auch gut für die Nerven. #sprecher:abe #stimmung:laechelt
 - "abgebrochen":
     ~ lehreKoenigDerHuegelOffen = true

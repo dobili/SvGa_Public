@@ -325,7 +325,7 @@ Jo stellt die Figuren in zwei Reihen auf, links die schwarzen, rechts die weiße
 - "sieg":
     Erster oben! Okay, du bist schneller als mein Skateboard. #sprecher:skaterJo #stimmung:lacht
 - "remis":
-    Beide gleichzeitig oben. Unentschieden, wie bei den Fernfahrern. #sprecher:skaterJo #stimmung:froh
+    {endeMapleFallsKoenigsrennen == "varianteRemis":Beide gleichzeitig oben. Unentschieden, wie bei den Fernfahrern.|Unentschieden. Oben ist keiner, aber verloren hat auch keiner.} #sprecher:skaterJo #stimmung:froh
 - "abgebrochen":
     Das Rennen läuft nicht weg. #sprecher:skaterJo #stimmung:laechelt
 - else:
@@ -587,12 +587,12 @@ Beim ersten Mal fahr ich mit angezogener Bremse. Zählt nicht, ist zum Lernen. #
 === lehre_jo_danach ===
 {lehrpartieAusgang:
 - "sieg": Oben! Siehst du, laufen musst du, nicht schlagen. #sprecher:skaterJo #stimmung:froh
-- "remis": Beide oben. Für eine Lehrfahrt ziemlich eng. #sprecher:skaterJo #stimmung:laechelt
+- "remis": Unentschieden. Für eine Lehrfahrt ziemlich eng. #sprecher:skaterJo #stimmung:laechelt
 - "abgebrochen":
     ~ lehreKoenigsrennenOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:skaterJo #stimmung:laechelt
     -> END
-- else: Ups. Ich hab sogar gebremst. Dein König war unterwegs zu neugierig. #sprecher:skaterJo #stimmung:nachdenklich
+- else: Ups. Und ich hab sogar gebremst. Lauf einfach los, dann klappt es. #sprecher:skaterJo #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:skaterJo #stimmung:laechelt
 + [„Jetzt richtig.“]

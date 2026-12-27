@@ -567,13 +567,13 @@ New campers get a practice round! I'll lose as badly as I can, and it doesn't co
 
 === lehre_ezra_danach ===
 {lehrpartieAusgang:
-- "sieg": All gone! You're one of the campers now. #sprecher:ezra #stimmung:froh
+- "sieg": You won! You're one of the campers now. #sprecher:ezra #stimmung:froh
 - "remis": A draw in the practice round. No tickling. #sprecher:ezra #stimmung:laechelt
 - "abgebrochen":
     ~ lehreRaeuberschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:ezra #stimmung:laechelt
     -> END
-- else: Whoops, I got rid of everything. Look at what you'll have to capture before you move. #sprecher:ezra #stimmung:nachdenklich
+- else: Whoops, I wasn't trying to win. Look at what you'll have to capture before you move. #sprecher:ezra #stimmung:nachdenklich
 }
 Now for real? #sprecher:ezra #stimmung:laechelt
 + [“For real this time.”]

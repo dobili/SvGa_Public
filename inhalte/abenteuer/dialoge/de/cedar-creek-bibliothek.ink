@@ -487,13 +487,13 @@ Dex zieht die Schutzbrille über die Augen. Sicher ist sicher. #sprecher:erzaehl
 {lehrpartieGespielt: -> lehre_dex_danach}
 {ausgangCedarCreekAtomschach:
 - "sieg":
-    {endeCedarCreekAtomschach == "variante":Bumm, und mein König ist weg. Sauberer Kurzschluss.|Gewonnen, und ganz ohne Knall. Das geht also auch.} #sprecher:dex #stimmung:ueberrascht
+    {endeCedarCreekAtomschach == "variante":Bumm, und mein König ist weg. Sauberer Kurzschluss.|Gewonnen, und mein König ist nicht einmal geflogen. Das geht also auch.} #sprecher:dex #stimmung:ueberrascht
 - "remis":
     Remis. Beide Sicherungen halten. #sprecher:dex #stimmung:nachdenklich
 - "abgebrochen":
     Strom weg? Wir spielen weiter, wenn du Zeit hast. #sprecher:dex #stimmung:neutral
 - else:
-    {endeCedarCreekAtomschach == "variante":Dein König stand zu nah dran. Kurzschluss.|Diesmal ich, und keiner ist geflogen.} #sprecher:dex #stimmung:laechelt
+    {endeCedarCreekAtomschach == "variante":Dein König stand zu nah dran. Kurzschluss.|{endeCedarCreekAtomschach == "aufgabe":Stecker gezogen? Dein König stand noch.|Diesmal ich, und dein König ist nicht einmal geflogen.}} #sprecher:dex #stimmung:laechelt
 }
 Noch eine? #sprecher:dex #stimmung:laechelt
 + [„Noch eine.“]
@@ -851,13 +851,13 @@ Beim ersten Mal drehe ich den Strom runter. Ein Probelauf. Der zählt nicht. #sp
 
 === lehre_dex_danach ===
 {lehrpartieAusgang:
-- "sieg": Bumm. Probelauf bestanden. #sprecher:dex #stimmung:froh
-- "remis": Probelauf ohne Knall. Auch ein Ergebnis. #sprecher:dex #stimmung:laechelt
+- "sieg": Probelauf bestanden. #sprecher:dex #stimmung:froh
+- "remis": Probelauf unentschieden. Auch ein Ergebnis. #sprecher:dex #stimmung:laechelt
 - "abgebrochen":
     ~ lehreAtomschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:dex #stimmung:laechelt
     -> END
-- else: Bei wenig Strom, und trotzdem ein Kurzschluss. Zähl vorher, was mitfliegt. #sprecher:dex #stimmung:nachdenklich
+- else: Und das bei wenig Strom. Zähl vorher, was mitfliegt. #sprecher:dex #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:dex #stimmung:laechelt
 + [„Jetzt richtig.“]

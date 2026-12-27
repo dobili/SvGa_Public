@@ -10,6 +10,7 @@ EXTERNAL beginneLehrpartie(begegnung)
 VAR lehreFalkeUndBisonOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "You"
 VAR rafeGetroffen = false
 VAR nitaGetroffen = false
@@ -155,7 +156,7 @@ I know what the first time feels like. Let's play one just to learn. I'll hold b
     ~ lehreFalkeUndBisonOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:rafeVell #stimmung:laechelt
     -> END
-- else: Honest, I was holding back. Watch out for the jumps. #sprecher:rafeVell #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Gave up? I used to do that too. Three times a day.|Honest, I was holding back. Watch out for the jumps.} #sprecher:rafeVell #stimmung:nachdenklich
 }
 Now for real? #sprecher:rafeVell #stimmung:laechelt
 + [“For real this time.”]
@@ -172,7 +173,7 @@ Now for real? #sprecher:rafeVell #stimmung:laechelt
     ~ lehreFalkeUndBisonOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:joss #stimmung:laechelt
     -> END
-- else: Stalled. Happens to everyone while breaking in. #sprecher:joss #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Engine off. No problem, it'll start again.|Stalled. Happens to everyone while breaking in.} #sprecher:joss #stimmung:nachdenklich
 }
 And now a real one? #sprecher:joss #stimmung:laechelt
 + [“For real this time.”]
@@ -200,7 +201,7 @@ You go easy on someone who's learning. Once. It doesn't count. #sprecher:nitaVel
     ~ lehreFalkeUndBisonOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:nitaVell #stimmung:laechelt
     -> END
-- else: And I even went easy on you. Look at where my pieces jump. #sprecher:nitaVell #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":You got up too soon. Next time, stay in your seat.|And I even went easy on you. Look at where my pieces jump.} #sprecher:nitaVell #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:nitaVell #stimmung:laechelt
 + [“For real this time.”]

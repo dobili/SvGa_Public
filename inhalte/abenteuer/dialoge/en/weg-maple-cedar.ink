@@ -31,6 +31,7 @@ EXTERNAL gibFund(kennung)
 VAR lehreDracheOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 VAR stunde = 12
 VAR begleiter = ""
@@ -788,7 +789,7 @@ The first time, I'll let my dragon stay half asleep. It's just for learning, so 
     ~ lehreDracheOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:odette #stimmung:laechelt
     -> END
-- else: It went sleepwalking. It does that sometimes. #sprecher:odette #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Had enough already? My dragon is still asleep.|It went sleepwalking. It does that sometimes.} #sprecher:odette #stimmung:nachdenklich
 }
 And now a real one? #sprecher:odette #stimmung:laechelt
 + [“For real this time.”]

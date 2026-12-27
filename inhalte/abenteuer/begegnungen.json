@@ -1224,6 +1224,7 @@
     },
     {
       "kennung": "crossroads.schach960",
+      "danach": "crossroads-raststaette.tisch_nach_partie",
       "gegner": "mapleFalls.ambrose",
       "farbe": "zufall",
       "format": {

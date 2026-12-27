@@ -20,6 +20,7 @@ EXTERNAL beginneLehrpartie(begegnung)
 VAR lehreSchach960Offen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR wetter = ""
 VAR tageszeit = "tag"
 VAR set1GelobtGesehen = false
@@ -327,7 +328,7 @@ Vor dem ersten Set gibt es einen Soundcheck. Ich spiele schief, und er zählt ni
     ~ lehreSchach960Offen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:blaeser #stimmung:laechelt
     -> END
-- else: Schief gespielt und trotzdem getroffen. Schau zuerst, wo dein König sicher steht. #sprecher:blaeser #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Soundcheck abgebrochen. Das passiert jeder Band.|Schief gespielt und trotzdem getroffen. Schau zuerst, wo dein König sicher steht.} #sprecher:blaeser #stimmung:nachdenklich
 }
 Bereit für eine, die zählt? #sprecher:blaeser #stimmung:laechelt
 + [„Jetzt richtig.“]

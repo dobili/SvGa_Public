@@ -28,6 +28,7 @@ EXTERNAL gibKarte(kennung)
 VAR lehreKoenigsrennenOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 // Partie gegen Tomás nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Dot nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
@@ -736,7 +737,7 @@ The first time, I'll let my king dawdle, honey. It doesn't count. It's just for 
     ~ lehreKoenigsrennenOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:dot #stimmung:laechelt
     -> END
-- else: Oh dear. And I was dawdling so much. #sprecher:dot #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Tired already, honey? My king had only just started walking.|Oh dear. And I was dawdling so much.} #sprecher:dot #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:dot #stimmung:laechelt
 + [“For real this time.”]

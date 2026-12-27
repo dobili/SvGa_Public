@@ -38,6 +38,7 @@ VAR lehreSchach960Offen = false
 VAR lehreTandemOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 // Setzt die Hülle nach der Blindpartie mit Wendell (14.12.2026).
 VAR ausgangCrossroadsBlindWendell = ""
@@ -237,7 +238,10 @@ I think I'll go. #sprecher:theo #stimmung:laechelt
 // ---------------------------------------------------------------- Varianten-Tisch
 
 === varianten_tisch ===
-{tischPartie != "": -> tisch_nach_partie}
+// Nur die Blindpartie hat kein `danach` in begegnungen.json (Greta spielt sie auch); alle anderen kommen von
+// selbst nach tisch_nach_partie. Verlassen und aufgegeben: Der Tisch beginnt von vorn (N120, 27.12.2026).
+{tischPartie == "blindschach" and (lehrpartieGespielt or (ausgangWegCrossroadsPinewoodBlindschach != "" and ausgangWegCrossroadsPinewoodBlindschach != "abgebrochen")): -> tisch_nach_partie}
+~ tischPartie = ""
 On a long table lie boards of every size, boxes of strange pieces, a wooden duck, a glass dragon. #sprecher:erzaehler
 A sign: “Variants table. Anything goes, except normal chess.” #sprecher:erzaehler
 {not (varianteDreischachGelernt or varianteKoenigDerHuegelGelernt or varianteKoenigsrennenGelernt or varianteDracheGelernt or varianteAtomschachGelernt or varianteEntenschachGelernt or varianteBlindschachGelernt or varianteRaeuberschachGelernt or varianteTandemGelernt or varianteFalkeUndBisonGelernt or varianteSchach960Gelernt or varianteNebelschachGelernt):
@@ -506,7 +510,7 @@ A practice letter first. A practice letter. I'll write simple moves, and it does
     ~ lehreBlindschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:wendell #stimmung:laechelt
     -> END
-- else: A slip of the pen. It happens to everyone with their first letter. #sprecher:wendell #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Return to sender. Return to sender. That's all right.|A slip of the pen. It happens to everyone with their first letter.} #sprecher:wendell #stimmung:nachdenklich
 }
 Now for real? #sprecher:wendell #stimmung:laechelt
 + [“For real this time.”]
@@ -527,15 +531,31 @@ A practice game first? Then I'll play like it's my first day, and it doesn't cou
     -> END
 
 === lehre_tisch_danach ===
-~ tischPartie = ""
 {lehrpartieAusgang:
 - "sieg": A win. See, new rules don't bite. #sprecher:ambrose #stimmung:froh
 - "remis": A draw. That's a lot for the first day with a new rule. #sprecher:ambrose #stimmung:laechelt
 - "abgebrochen":
+    // Das Angebot kommt wieder, für genau die Variante, die abgebrochen wurde.
+    {tischPartie:
+    - "blindschach": ~ lehreBlindschachOffen = true
+    - "schach960": ~ lehreSchach960Offen = true
+    - "dreischach": ~ lehreDreischachOffen = true
+    - "atomschach": ~ lehreAtomschachOffen = true
+    - "koenigDerHuegel": ~ lehreKoenigDerHuegelOffen = true
+    - "koenigsrennen": ~ lehreKoenigsrennenOffen = true
+    - "raeuberschach": ~ lehreRaeuberschachOffen = true
+    - "nebelschach": ~ lehreNebelschachOffen = true
+    - "entenschach": ~ lehreEntenschachOffen = true
+    - "falkeUndBison": ~ lehreFalkeUndBisonOffen = true
+    - "drache": ~ lehreDracheOffen = true
+    - "tandem": ~ lehreTandemOffen = true
+    }
+    ~ tischPartie = ""
     No problem. The table isn't going anywhere. #sprecher:ambrose #stimmung:laechelt
     -> END
-- else: A loss. That's allowed when you're learning. That's what the first one is for. #sprecher:ambrose #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Had enough already? On my first day it took me longer to see that.|A loss. That's allowed when you're learning. That's what the first one is for.} #sprecher:ambrose #stimmung:nachdenklich
 }
+~ tischPartie = ""
 Now for real? #sprecher:ambrose #stimmung:laechelt
 + [“For real this time.”]
     -> tisch_wahl

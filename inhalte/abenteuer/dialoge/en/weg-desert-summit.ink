@@ -30,6 +30,7 @@ VAR lehreFunkschachOffen = false
 VAR lehreKoenigsrennenOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 VAR wegDesertSummitTafelBestanden = false
 VAR earlGetroffen = false
@@ -594,7 +595,7 @@ I'll drive the first round in first gear. Doesn't count, and nobody owes a coffe
     ~ lehreKoenigsrennenOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:earl #stimmung:laechelt
     -> END
-- else: Whoops. Downhill, it even rolls in first gear. #sprecher:earl #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Pulled over? That's fine too. It's a long road.|Whoops. Downhill, it even rolls in first gear.} #sprecher:earl #stimmung:nachdenklich
 }
 Now for real? #sprecher:earl #stimmung:laechelt
 + [“For real this time.”]
@@ -622,7 +623,7 @@ Radio check first, Junior. I'll take it easy, and it doesn't count. #sprecher:ma
     ~ lehreFunkschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:mamaBear #stimmung:laechelt
     -> END
-- else: Must have been some static. Repeat my moves to yourself once, and they'll stick. #sprecher:mamaBear #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Radio silence already? I'll stay on the channel.|Must have been some static. Repeat my moves to yourself once, and they'll stick.} #sprecher:mamaBear #stimmung:nachdenklich
 }
 And now a real one? #sprecher:mamaBear #stimmung:laechelt
 + [“For real this time.”]

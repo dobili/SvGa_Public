@@ -30,6 +30,7 @@ EXTERNAL gibKarte(kennung)
 VAR lehreAtomschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Partie gegen Theo nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Nova nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 VAR serieSiliconBayClubkampf = 0
@@ -604,7 +605,7 @@ Statistically, everyone loses their first game. So I'll play the first one badly
     ~ lehreAtomschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:theo #stimmung:laechelt
     -> END
-- else: That wasn't planned. Before you capture, count everything that blows up with it. #sprecher:theo #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":You gave up. I don't have a column for that in the spreadsheet yet.|That wasn't planned. Before you capture, count everything that blows up with it.} #sprecher:theo #stimmung:nachdenklich
 }
 Now for real? #sprecher:theo #stimmung:laechelt
 + [“For real this time.”]

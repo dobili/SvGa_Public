@@ -26,6 +26,7 @@ VAR lehreAtomschachOffen = false
 VAR lehreEntenschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Plausibilität Nebenquests (11.12.2026): Ray sitzt abends und nachts am Geysir (Tagesablauf); der Sturm kommt einmal.
 VAR arenaGesehen = false
 VAR sturmErlebt = false
@@ -486,7 +487,7 @@ The first tour is always a guided one. I'll make sure you don't get burned, and 
     ~ lehreAtomschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:bell #stimmung:laechelt
     -> END
-- else: You slipped off the boardwalk. Before you capture, count what blows up with it. #sprecher:bell #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Tour cut short. That's allowed. The geyser will go off again later.|You slipped off the boardwalk. Before you capture, count what blows up with it.} #sprecher:bell #stimmung:nachdenklich
 }
 And now a real one? #sprecher:bell #stimmung:laechelt
 + [“For real this time.”]
@@ -514,7 +515,7 @@ The first time, it's only a breeze. I'll play whichever way the wind blows, and 
     ~ lehreEntenschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:rayCastillo #stimmung:laechelt
     -> END
-- else: The breeze blew you over. Put the duck where I want to go. #sprecher:rayCastillo #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Back to the cellar already? In this little breeze? All right then.|The breeze blew you over. Put the duck where I want to go.} #sprecher:rayCastillo #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:rayCastillo #stimmung:laechelt
 + [“For real this time.”]

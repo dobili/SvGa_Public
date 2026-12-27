@@ -17,6 +17,7 @@ EXTERNAL beginneLehrpartie(begegnung)
 VAR lehreBlindschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 VAR blindabendGesehen = false
 VAR pipKennengelernt = false
@@ -251,7 +252,7 @@ One for practice first? I won't think too hard, and it doesn't count. #sprecher:
     ~ lehreBlindschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:pip #stimmung:laechelt
     -> END
-- else: Oh, I won. I wasn't even thinking hard. #sprecher:pip #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Did you forget where everything is? That always happens to me too.|Oh, I won. I wasn't even thinking hard.} #sprecher:pip #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:pip #stimmung:laechelt
 + [“For real this time.”]
@@ -279,7 +280,7 @@ A practice letter first. A practice letter. I'll write simple moves, and it does
     ~ lehreBlindschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:wendell #stimmung:laechelt
     -> END
-- else: A slip of the pen. It happens to everyone with their first letter. #sprecher:wendell #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Return to sender. Return to sender. That's all right.|A slip of the pen. It happens to everyone with their first letter.} #sprecher:wendell #stimmung:nachdenklich
 }
 Now for real? #sprecher:wendell #stimmung:laechelt
 + [“For real this time.”]
@@ -307,7 +308,7 @@ An easy stretch to warm up. I'll walk slowly, and it doesn't count. #sprecher:ma
     ~ lehreBlindschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:marisol #stimmung:laechelt
     -> END
-- else: You got lost. Stop after every move and look around. That helps. #sprecher:marisol #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":A break? Smart hikers take them. I don't, but smart ones do.|You got lost. Stop after every move and look around. That helps.} #sprecher:marisol #stimmung:nachdenklich
 }
 And now a real one? #sprecher:marisol #stimmung:laechelt
 + [“For real this time.”]
@@ -335,7 +336,7 @@ A drill first. Not the real thing, doesn't count. Over. #sprecher:elias #stimmun
     ~ lehreBlindschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:elias #stimmung:laechelt
     -> END
-- else: Drill complete. Visibility was poor. It happens. Over. #sprecher:elias #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Drill called off. Understood. Over.|Drill complete. Visibility was poor. It happens. Over.} #sprecher:elias #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:elias #stimmung:laechelt
 + [“For real this time.”]
@@ -352,7 +353,7 @@ Ready for one that counts? #sprecher:elias #stimmung:laechelt
     ~ lehreBlindschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:greta #stimmung:laechelt
     -> END
-- else: It gets dark quickly on the first day. By the third, it doesn't. #sprecher:greta #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Eyes open again? That's enough for the first day.|It gets dark quickly on the first day. By the third, it doesn't.} #sprecher:greta #stimmung:nachdenklich
 }
 And now a real one? #sprecher:greta #stimmung:laechelt
 + [“For real this time.”]

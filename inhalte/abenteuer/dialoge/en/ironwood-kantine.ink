@@ -26,6 +26,7 @@ EXTERNAL gibKarte(kennung)
 VAR lehreRaeuberschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR endeIronwoodMama = ""
 VAR serieIronwoodClubkampf = 0
 VAR zuegeIronwoodClubkampf = 0
@@ -882,7 +883,7 @@ The first time, I build with soft concrete. It's just for learning, so it doesn'
     ~ lehreRaeuberschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:priya #stimmung:laechelt
     -> END
-- else: I won, even with soft concrete. Before you move, check what you'll have to capture. #sprecher:priya #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":You stopped building? All right. The concrete is still soft anyway.|I won, even with soft concrete. Before you move, check what you'll have to capture.} #sprecher:priya #stimmung:nachdenklich
 }
 And now a real one? #sprecher:priya #stimmung:laechelt
 + [“For real this time.”]

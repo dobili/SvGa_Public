@@ -25,6 +25,7 @@ EXTERNAL gibFund(kennung)
 VAR lehreKoenigDerHuegelOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR wegGhostCapitalTafelBestanden = false
 VAR wegGhostCapitalSimultanBestanden = false
 VAR ausgangWegGhostCapitalSimultan5 = ""
@@ -671,7 +672,7 @@ We'll make the first trip in calm seas. I'll leave you room, and it doesn't coun
     ~ lehreKoenigDerHuegelOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:abe #stimmung:laechelt
     -> END
-- else: Capsized in calm seas. It happens. Keep an eye on the center. #sprecher:abe #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Turned around? A smart captain knows when to wait.|Capsized in calm seas. It happens. Keep an eye on the center.} #sprecher:abe #stimmung:nachdenklich
 }
 Now for real? #sprecher:abe #stimmung:laechelt
 + [“For real this time.”]

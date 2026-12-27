@@ -30,6 +30,7 @@ VAR lehreFunkschachOffen = false
 VAR lehreKoenigsrennenOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 VAR wegDesertSummitTafelBestanden = false
 VAR earlGetroffen = false
@@ -596,7 +597,7 @@ Die erste Runde fahr ich im ersten Gang. Zählt nicht, kostet keinen Kaffee. #sp
     ~ lehreKoenigsrennenOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:earl #stimmung:laechelt
     -> END
-- else: Hoppla. Bergab rollt er auch im ersten Gang. #sprecher:earl #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Rechts rangefahren? Auch gut. Die Straße ist lang.|Hoppla. Bergab rollt er auch im ersten Gang.} #sprecher:earl #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:earl #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -624,7 +625,7 @@ Erst eine Funkprobe, Junior. Ich zieh gemütlich, und sie zählt nicht. #spreche
     ~ lehreFunkschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:mamaBear #stimmung:laechelt
     -> END
-- else: Da hat es wohl gerauscht. Sprich dir meine Züge einmal nach, dann sitzen sie. #sprecher:mamaBear #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Schon Funkstille? Ich bleib auf dem Kanal.|Da hat es wohl gerauscht. Sprich dir meine Züge einmal nach, dann sitzen sie.} #sprecher:mamaBear #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:mamaBear #stimmung:laechelt
 + [„Jetzt richtig.“]

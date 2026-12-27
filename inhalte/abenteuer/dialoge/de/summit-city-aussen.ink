@@ -32,6 +32,7 @@ EXTERNAL gibFund(kennung)
 VAR lehreDracheOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Stunde der Spieluhr (App, 0 bis 23): wer nachts da ist (S2, 23.12.2026).
 VAR finaleBesprochen = false
 VAR saison = ""
@@ -476,7 +477,7 @@ Beim ersten Mal gehen wir den leichten Weg. Ich sichere dich, und es zählt nich
     ~ lehreDracheOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:sol #stimmung:laechelt
     -> END
-- else: Auch der leichte Weg hat Steine. Hol den Drachen nicht zu früh. #sprecher:sol #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Umgekehrt. Das ist am Berg nie falsch.|Auch der leichte Weg hat Steine. Hol den Drachen nicht zu früh.} #sprecher:sol #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:sol #stimmung:laechelt
 + [„Jetzt richtig.“]

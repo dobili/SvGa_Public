@@ -25,6 +25,7 @@ EXTERNAL beginneLehrpartie(begegnung)
 VAR lehreBlindschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 VAR blindabendGesehen = false
 VAR pipKennengelernt = false
@@ -259,7 +260,7 @@ Erst eine zum Üben? Ich denk dabei nicht so doll nach, und sie zählt nicht. #s
     ~ lehreBlindschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:pip #stimmung:laechelt
     -> END
-- else: Oh, gewonnen. Ich hab gar nicht doll nachgedacht. #sprecher:pip #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Hast du vergessen, wo alles steht? Passiert mir auch immer.|Oh, gewonnen. Ich hab gar nicht doll nachgedacht.} #sprecher:pip #stimmung:nachdenklich
 }
 Bereit für eine, die zählt? #sprecher:pip #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -287,7 +288,7 @@ Erst ein Probebrief. Ein Probebrief. Ich schreibe einfache Züge, und er zählt 
     ~ lehreBlindschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:wendell #stimmung:laechelt
     -> END
-- else: Verschrieben. Das geht allen so, beim ersten Brief. #sprecher:wendell #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Zurück an den Absender. Zurück an den Absender. Das macht nichts.|Verschrieben. Das geht allen so, beim ersten Brief.} #sprecher:wendell #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:wendell #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -315,7 +316,7 @@ Zum Einlaufen eine leichte Etappe. Ich geh langsam, und sie zählt nicht. #sprec
     ~ lehreBlindschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:marisol #stimmung:laechelt
     -> END
-- else: Verlaufen. Nach jedem Zug kurz stehen bleiben und umsehen, das hilft. #sprecher:marisol #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Pause? Kluge Wanderer machen welche. Ich nicht, aber kluge.|Verlaufen. Nach jedem Zug kurz stehen bleiben und umsehen, das hilft.} #sprecher:marisol #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:marisol #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -343,7 +344,7 @@ Erst eine Übung. Kein Ernstfall, zählt nicht. Ende. #sprecher:elias #stimmung:
     ~ lehreBlindschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:elias #stimmung:laechelt
     -> END
-- else: Übung beendet. Sicht war schlecht, kommt vor. Ende. #sprecher:elias #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Übung abgebrochen. Verstanden. Ende.|Übung beendet. Sicht war schlecht, kommt vor. Ende.} #sprecher:elias #stimmung:nachdenklich
 }
 Bereit für eine, die zählt? #sprecher:elias #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -360,7 +361,7 @@ Bereit für eine, die zählt? #sprecher:elias #stimmung:laechelt
     ~ lehreBlindschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:greta #stimmung:laechelt
     -> END
-- else: Am ersten Tag wird es schnell dunkel. Am dritten nicht mehr. #sprecher:greta #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Augen wieder auf? Das reicht für den ersten Tag.|Am ersten Tag wird es schnell dunkel. Am dritten nicht mehr.} #sprecher:greta #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:greta #stimmung:laechelt
 + [„Jetzt richtig.“]

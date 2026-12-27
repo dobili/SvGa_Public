@@ -163,7 +163,6 @@ describe.each(NACHHER)("%s.%s", (datei, knoten) => {
 // weil die Lehrpartie `ausgang…` nicht setzt. Ohne `danach` öffnet die App den Dialog, der sie begann.
 const OHNE_DANACH: Readonly<Record<string, string>> = {
   "wegCrossroadsPinewood.blindschach": "weg-crossroads-pinewood.greta",
-  "crossroads.schach960": "crossroads-raststaette.tisch_nach_partie",
 };
 
 it.each([...new Set(ALLE.map((a) => a.kennung))])(
@@ -188,6 +187,55 @@ it.each([...new Set(ALLE.map((a) => a.kennung))])(
     }
   },
 );
+
+// Verifizierer und App-Chat, 27.12.2026 (N119, N120): Aufgeben und Abbrechen.
+describe.each(NACHHER)("%s.%s nach Aufgabe und Abbruch", (datei, knoten) => {
+  it.each(["de", "en"])(
+    "eigener Satz nach der Aufgabe, nach dem Abbruch kommt das Angebot wieder (%s)",
+    (s) => {
+      const satz = (ende: string) => {
+        const v = {
+          lehrpartieGespielt: true,
+          lehrpartieAusgang: "niederlage",
+          lehrpartieEnde: ende,
+        };
+        const g = geschichte(s, datei, v, []);
+        g.starte(knoten);
+        return bisWahl(g).zeilen[0] ?? "";
+      };
+      expect(satz("aufgabe")).not.toBe(satz("matt"));
+      const ab = {
+        lehrpartieGespielt: true,
+        lehrpartieAusgang: "abgebrochen",
+        tischPartie: "drache",
+      };
+      const g = geschichte(s, datei, ab, []);
+      g.starte(knoten);
+      expect(bisWahl(g).wahlen).toEqual([]);
+      const offen = Object.entries(g.variablen()).filter(
+        ([k, w]) => /^lehre\w+Offen$/.test(k) && w,
+      );
+      expect(offen).toHaveLength(1);
+    },
+  );
+});
+
+it("Varianten-Tisch: Wer eine Partie verlässt und aufgibt, beginnt von vorn", () => {
+  for (const tischPartie of ["atomschach", "blindschach"]) {
+    const v = { varianteAtomschachGelernt: true, tischPartie };
+    const g = geschichte("de", "crossroads-raststaette", v, []);
+    g.starte("varianten_tisch");
+    expect(bisWahl(g).zeilen.join(" ")).toMatch(/Was du schon kennst/);
+    expect(g.variablen()["tischPartie"]).toBe("");
+  }
+});
+
+it("Varianten-Tisch: Nach der blinden Lehrpartie öffnet sich der Tisch und erkennt sie", () => {
+  const v = { lehrpartieGespielt: true, lehrpartieAusgang: "sieg", tischPartie: "blindschach" };
+  const g = geschichte("de", "crossroads-raststaette", v, []);
+  g.starte("varianten_tisch");
+  expect(bisWahl(g).zeilen[0]).toMatch(/neue Regeln beißen nicht/);
+});
 
 it("Varianten-Tisch: beim ersten Mal das Angebot, mit altem Spielstand gleich die Partie", () => {
   const partie = (offen: Dialogvariablen) => {

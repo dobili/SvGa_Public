@@ -20,6 +20,7 @@ EXTERNAL gibFund(kennung)
 VAR lehreNebelschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Plausibilität Nebenquests (11.12.2026): Nebel nur morgens (Theron: „Morgens, wenn der Nebel liegt“); die App setzt tageszeit.
 VAR tageszeit = "tag"
 // Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
@@ -312,7 +313,7 @@ Die erste Partie ist eine Probefahrt. Ich steuere mit halbem Auge, und sie zähl
     ~ lehreNebelschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:theron #stimmung:laechelt
     -> END
-- else: Da war doch einer im Schilf. Schau, von wo dein König zu treffen ist. #sprecher:theron #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Umgekehrt? Kein Problem. Der Bayou läuft nicht weg.|Da war doch einer im Schilf. Schau, von wo dein König zu treffen ist.} #sprecher:theron #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:theron #stimmung:laechelt
 + [„Jetzt richtig.“]

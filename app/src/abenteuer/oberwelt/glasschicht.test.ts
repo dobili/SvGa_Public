@@ -13,7 +13,7 @@ vi.mock("phaser", () => ({
 }));
 const gemerkte = vi.hoisted(() => ({ liste: [] as unknown[] }));
 vi.mock("./durchblickschicht", () => ({
-  durchblickDer: () => ({ gemerkte: () => gemerkte.liste }),
+  durchblickDer: () => ({ gemerkte: () => gemerkte.liste, begleite: () => undefined }),
 }));
 vi.mock("./vordergrund", () => ({ moebelbilderDerArt: () => [] }));
 

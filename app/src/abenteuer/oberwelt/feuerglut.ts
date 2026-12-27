@@ -113,6 +113,7 @@ export class Feuerglut {
       .setScale(1 / fein)
       .setDepth(tiefe)
       .setAlpha(0);
+    durchblickDer(this.szene)?.begleite(glut);
     this.feuer.push({ moebel: eintrag, bereich, fein, leinwand, bild: glut, stand: "" });
   }
 

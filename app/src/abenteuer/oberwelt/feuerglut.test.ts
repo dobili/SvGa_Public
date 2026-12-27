@@ -31,7 +31,7 @@ const phaser = vi.hoisted(() => {
 vi.mock("phaser", () => ({ default: phaser }));
 const gemerkte = vi.hoisted(() => ({ liste: [] as unknown[] }));
 vi.mock("./durchblickschicht", () => ({
-  durchblickDer: () => ({ gemerkte: () => gemerkte.liste }),
+  durchblickDer: () => ({ gemerkte: () => gemerkte.liste, begleite: () => undefined }),
 }));
 vi.mock("./lampenschein", () => ({ UMBLENDEN_MS: 2000 }));
 

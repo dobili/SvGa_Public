@@ -8,7 +8,7 @@
  * Wie: Zu jedem Möbel, dessen Glas in fensterglas.json steht (Zeilen aus Spalten, gemessen am
  * Bild), ein Bild mit nur diesen Pixeln, deckungsgleich mit dem Möbel und in der Zeichenfolge
  * direkt darüber, in derselben Tiefe: Figuren davor bleiben davor, das Möbelbild bleibt
- * unverändert. Blendet der Durchblick das Möbel, blendet die Scheibe mit. Tagsüber hat die Scheibe
+ * unverändert. Öffnet der Durchblick ein Loch im Möbel, hat die Scheibe dasselbe. Tagsüber hat die Scheibe
  * Deckkraft 0 und wird nicht gezeichnet.
  * Dasselbe gilt für freien Himmel auf einer Innenkarte: Wolkenmeer und Gipfel vor der Plattform der
  * Bergstation blieben nachts taghell neben dunklen Fenstern (23.12.2026); die Halle bleibt hell.
@@ -234,6 +234,7 @@ export class Glasschicht {
       glas.setCrop(x / fein, y / fein, breite / fein, hoehe / fein);
     }
     this.szene.children.moveAbove(glas, bild);
+    durchblickDer(this.szene)?.begleite(glas);
     return glas;
   }
 

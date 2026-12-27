@@ -84,18 +84,9 @@ MIT_BEET: dict[str, str] = {
     "cc8HeckeSenkrecht": "geschnittene Hecke mit eigenem Fuß, säumt den Weg",
 }
 # (Szene, Möbel, Feld) → Grund: noch offen, die Liste wird nur kürzer.
-OFFEN: dict[tuple[str, str, tuple[int, int]], str] = {
-    (
-        "capital-arena-innenstadt",
-        "ntLaubbaum",
-        (27, 51),
-    ): "Straßenbaum ohne Baumscheibe: Vorschlag 27.12.2026",
-    (
-        "capital-arena-innenstadt",
-        "ntLaubbaum",
-        (49, 51),
-    ): "Straßenbaum ohne Baumscheibe: Vorschlag 27.12.2026",
-}
+OFFEN: dict[tuple[str, str, tuple[int, int]], str] = {}
+# Flache Bilder, die einem Baum im Belag sein Erdreich geben (liegen unter dem Stamm).
+BAUMSCHEIBEN = {"ca27Baumscheibe"}
 
 
 def boden_an(szene: dict, zeilen: list[str], x: int, y: int) -> str | None:
@@ -155,6 +146,19 @@ def pruefe_szene(name: str, szene: dict, katalog: dict, rahmen: dict) -> list[st
     return befunde
 
 
+def auf_baumscheibe(gesetzt: list[dict], x: int, y: int) -> bool:
+    """Liegt die Mitte der Kachel auf einer Baumscheibe der Szene?
+
+    Beispiel: Straßenbaum der Innenstadt auf (27, 51), Stamm auf (28, 54) → True seit 27.12.2026.
+    """
+    mx, my = x * K + K // 2, y * K + K // 2
+    return any(
+        s["x"] <= mx < s["x"] + s["breite"] and s["y"] <= my < s["y"] + s["hoehe"]
+        for s in gesetzt
+        if s["name"] in BAUMSCHEIBEN
+    )
+
+
 def pflanzen_auf_pflaster(name: str, szene: dict, katalog: dict, rahmen: dict) -> list[str]:
     """Pflanzen ohne Beet, deren Fuß auf gebautem Belag steht (nur außen).
 
@@ -176,7 +180,11 @@ def pflanzen_auf_pflaster(name: str, szene: dict, katalog: dict, rahmen: dict) -
             continue
         kacheln = fusskacheln(s, angabe, rahmen_von(s["name"], angabe, rahmen))
         felder = [(x, y) for x, y in kacheln if 0 <= y < len(zeilen) and 0 <= x < len(zeilen[0])]
-        belag = [(x, y) for x, y in felder if boden_an(szene, zeilen, x, y) in BELAG]
+        belag = [
+            (x, y)
+            for x, y in felder
+            if boden_an(szene, zeilen, x, y) in BELAG and not auf_baumscheibe(gesetzt, x, y)
+        ]
         erlaubt = 0 if zart else len(felder) / 2
         if len(belag) > erlaubt:
             befunde.append(f"{s['name']} auf {feld} wächst aus dem Belag bei {belag[0]}")

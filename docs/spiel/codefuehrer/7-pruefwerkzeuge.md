@@ -76,6 +76,9 @@ Seit Ende November prüfen eigene Werkzeuge, ob Außenkarten wie Landschaft wirk
   `felskante.py` (Seitenwände der Felsen brechen nicht ab und stehen nicht als einzelne Spalte),
   `windbaeume.py` (12.12.2026: vom Wind gekrümmte Bäume einer Karte neigen sich alle in dieselbe
   Richtung, Katalogfeld `wind`).
+- Seit 27.12.2026: `zaunende.py` (jedes Zaunende schließt an Rand, Fels, Wasser, Tor oder Möbel an),
+  `untergrund.py` meldet auch Pflanzen, die aus Pflaster oder Asphalt wachsen (erlaubt mit Beet,
+  Kübel oder Baumscheibe), `tierbild.py` (kein Tier steht als flaches Möbelbild in der Karte).
 - Verkehr und Gleise (`verkehrsweg.py`, `verkehrsbreite.py`, `strassenecke.py`, `fahrbahn.py`,
   `gleisnaht.py`, `gleishoehe.py`, `tunnelportal.py`, `reisestelle.py`): Codeführer „Verkehr und
   Fahrzeuge“.
@@ -100,6 +103,9 @@ Seit Ende November prüfen eigene Werkzeuge, ob Außenkarten wie Landschaft wirk
   Tagesablauf oder nach `#gehe`/`#stelle`. `ansprechfeld.py`: Jede sitzende Figur hat ein Feld, von
   dem der Held sie anspricht.
 - `portraetfigur.py`: Ein Statist mit eigenem Porträt braucht eine eigene Figur.
+- `fahrzeugsperre.py` (27.12.2026): Zwischen Dachkante und Sperre eines Fahrzeugs bleiben höchstens
+  20 Pixel frei, sonst stünde der Held im Laderaum. Ältere Prüfungen fragten nur, ob der Fuß
+  überhaupt sperrt.
 - Kollision und Zeichentiefe der Bilder: Codeführer „Kollision und Tiefe“.
 
 ## Texte und Dialoge

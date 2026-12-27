@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 177,
+ "nextobjectid": 179,
  "layers": [
   {
    "id": 1,
@@ -18508,6 +18508,52 @@
        "value": true
       }
      ]
+    },
+    {
+     "id": 175,
+     "name": "ca27Baumscheibe",
+     "type": "moebel",
+     "x": 444,
+     "y": 860,
+     "width": 40,
+     "height": 20,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 176,
+     "name": "ca27Baumscheibe",
+     "type": "moebel",
+     "x": 796,
+     "y": 860,
+     "width": 40,
+     "height": 20,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
     }
    ]
   },
@@ -18522,7 +18568,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 175,
+     "id": 177,
      "name": "innenstadtstrasse",
      "type": "verkehr",
      "x": -64,
@@ -18565,7 +18611,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 178,
      "name": "innenstadtBusse",
      "type": "verkehr",
      "x": 1328,

@@ -76,7 +76,7 @@ Räuberschach 455 ms, in Atom 230 ms.
   **Je Variante** bildet `VARIANTENSKALEN` die Ziel-Elo auf eine Leiterstufe ab, aus der
   gemessenen Leiter (`N100` bis `N2400`). Dieselbe Leiterstufe ist in Drei-Schach und Atom viel
   stärker (ein Schach, eine Explosion entscheidet sofort), im Räuberschach schwächer (Schlagzwang;
-  auch Zufall verliert dort langsam). Rennen (ungemessen) nimmt die Skala des Hügels, die dem
+  auch Zufall verliert dort langsam). Rennen (damals ungemessen, seit 27.12.2026 eigene Skala, unten) nahm die Skala des Hügels, die dem
   Schach am nächsten kommt; Falke und Bison und Drache sind seit 13.12.2026 gemessen (unten). Rechenzeit 1 500 ms als Notanker (vorher 600 ms).
 - **Ente, Tandem, Nebel** (`abenteuer/varianten/botwahl.ts`, `STAFFEL_SONDERFORMEN`): je Elo Zahl
   der Varianten, Spielraum, Suchtiefe (neu, über den Zugbewerter an Fairy-Stockfish bzw. die
@@ -125,3 +125,50 @@ Messlauf lädt für `drache` den eigenen Abschnitt der variants.ini.
   anfangs schwächer, als seine Abenteuerwertung sagt. Dafür spielt der Gegner in den ersten fünf
   Partien je Märchenvariante 150 Elo schwächer (`abenteuer/regeln/varianteneingewoehnung.ts`), und
   die Versätze der acht Gegner liegen unsymmetrisch bei −300, −100 (−50), 0, +100.
+
+## Nachtrag 27.12.2026: Königsrennen
+
+Anlass: Varianten kommen schon in Akt 1 vor, Skater Jo spielt Königsrennen. Es nahm bis dahin die
+Skala des Hügels. Messung wie oben, Leiter `N100` bis `N2400`, 16 Partien je Paarung (18 Paarungen,
+288 Partien), Schiedsrichter Tiefe 8.
+
+| Stufe | Hügel (Annahme) | Königsrennen (`racingkings`) |
+| ----- | --------------- | ---------------------------- |
+| N100  | etwa 440        | 498                          |
+| N300  | 513             | 509                          |
+| N500  | etwa 660        | 480                          |
+| N700  | etwa 810        | 524                          |
+| N900  | 961             | 794                          |
+| N1100 | 1144            | 913                          |
+| N1300 | 1257            | 1176                         |
+| N1600 | 1446            | 1355                         |
+| N2000 | 1702            | 1894                         |
+| N2400 | 2041            | 2199                         |
+
+- **Unten fast Zufall:** `N100` bis `N700` liegen dicht beieinander, die Partien dauern im Mittel 160
+  bis 240 Halbzüge. Nichts verliert sofort, und ohne Vorausschau läuft kein König zielstrebig.
+- **In der Mitte zu schwach:** Ein Gegner mit Ziel 800 spielte bisher wie etwa 520. Jetzt eigene Skala.
+- **Eingewöhnung für alle Regelvarianten:** Drei-Schach, Atom, Hügel, Rennen und Räuber bekommen in
+  den ersten fünf Partien denselben Abschlag von 150 Elo wie Drache sowie Falke und Bison.
+- **Gegenprobe:** 128 weitere Partien mit der neuen Skala. Ziel 400, 500, 600, 700, 900 und 1100 ergaben
+  339, 464, 557, 771, 877 und 1029.
+
+## Nachtrag 27.12.2026: Lehrpartie der ersten Begegnung
+
+Idee des Autors: Bei der ersten Begegnung mit einer Variante schont die Figur den Leser. Eine sehr
+niedrige Elo taugt dafür nicht, denn dort zieht der Bot fast nur zufällig. Der Lehrgegner
+(`app/src/spiel/varianten/lehrpartie.ts`) wählt stattdessen Züge, mit denen die Stellung nach Plan zum
+Leser kippt: bis Halbzug 8 ausgeglichen, bei 30 vier Bauern im Nachteil, ab 60 ganz verloren.
+
+| Variante        | gegen V400 (Sieg / Remis / Niederlage des Schülers) | gegen V600 |
+| --------------- | --------------------------------------------------- | ---------- |
+| Atomschach      | 15 / 1 / 0                                          | 16 / 0 / 0 |
+| Räuberschach    | 22 / 0 / 2                                          | 23 / 0 / 1 |
+| Drache          | 9 / 7 / 0                                           | 16 / 0 / 0 |
+| Königsrennen    | 3 / 13 / 0                                          | 11 / 5 / 0 |
+| Falke und Bison | 5 / 11 / 0                                          | 15 / 1 / 0 |
+
+- V400 zieht selbst fast zufällig. Die Remis entstehen, weil dieser Schüler weder mattsetzt noch
+  ins Ziel läuft (Abbruch nach 300 Halbzügen), nicht weil der Lehrgegner sich wehrt.
+- Suchtiefe 6, höchstens etwa 30 ms je Zug. Mit Tiefe 2 gewann der Lehrgegner im Räuberschach noch
+  12 von 48 Partien (Schlagzwang), mit Tiefe 6 noch 5 von 96.

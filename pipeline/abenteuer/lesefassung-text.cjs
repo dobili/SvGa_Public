@@ -97,7 +97,7 @@ function zeileAlsText(n, zeile) {
 /** Was nach dem Dialog geschah: Partie, Aufgaben, Laden, Abspann, je eine Zeile in eckigen Klammern. */
 function folgeAlsText(n, folge) {
   const erneut = folge.erneut ? ", erneut" : "";
-  if (folge.art === "partie") {
+  if (folge.art === "partie" || folge.art === "lehrpartie") {
     const { form, wer } = n.partie(folge.begegnung);
     return `[${form} gegen ${wer}${erneut} – Ausgang: ${AUSGANG[folge.ausgang]}]`;
   }

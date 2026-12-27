@@ -57,8 +57,8 @@ export const GRUNDLEITER: readonly Leiterpunkt[] = [
  * der Abstand zum Zufallsspieler (etwa 380) in Partien der Bots. Dieselbe Leiterstufe ist in
  * Drei-Schach und Atom viel stärker (ein Schach oder eine Explosion entscheidet sofort), im
  * Räuberschach schwächer (Schlagzwang, auch Zufall verliert langsamer). Falke und Bison
- * („seirawan“) und Drache sind seit 13.12.2026 gemessen. Unbekannte Varianten (Rennen) nehmen die
- * Tabelle des Hügels, die dem Schach am nächsten kommt.
+ * („seirawan“) und Drache sind seit 13.12.2026 gemessen, das Königsrennen („racingkings“) seit
+ * 27.12.2026. Unbekannte Varianten nehmen die Tabelle des Hügels, die dem Schach am nächsten kommt.
  */
 export const VARIANTENSKALEN: Readonly<
   Record<string, readonly (readonly [ziel: number, grund: number])[]>
@@ -143,6 +143,21 @@ export const VARIANTENSKALEN: Readonly<
     [1051, 1600],
     [1256, 2000],
     [1505, 2400],
+    [3000, 3000],
+  ],
+  // Königsrennen: gemessen am 27.12.2026 (16 Partien je Paarung). Bis Stufe 700 kaum besser als
+  // Zufall, weil nichts sofort verliert (N100 bis N500 liegen im Rauschen bei 480 bis 510 und
+  // stehen als ein Punkt); erst mit etwas Vorausschau läuft der König zielstrebig.
+  racingkings: [
+    [380, 0],
+    [490, 300],
+    [540, 700],
+    [794, 900],
+    [913, 1100],
+    [1176, 1300],
+    [1355, 1600],
+    [1894, 2000],
+    [2199, 2400],
     [3000, 3000],
   ],
 };

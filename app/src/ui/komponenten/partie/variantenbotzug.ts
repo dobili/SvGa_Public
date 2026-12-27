@@ -18,6 +18,7 @@ import { mitUhrverzug } from "../../../spiel/ablauf";
 import { zieheBotMitUhr } from "../../../spiel/botzeit";
 import { aktuelleFen, type Partiezug } from "../../../spiel/partie";
 import { varianteVon } from "../../../spiel/varianten/alle";
+import { LEHRSUCHE, waehleLehrzug } from "../../../spiel/varianten/lehrpartie";
 import type { Variantendefinition } from "../../../spiel/varianten/variante";
 import { meldeVariantenengineAn, variantenengine } from "../../../spiel/varianten/variantenengine";
 import {
@@ -75,12 +76,26 @@ export function vorlaeufigerZug(
   return wahl[Math.floor(zufall() * wahl.length)]?.uci ?? null;
 }
 
+/** Wie der Variantenbot spielt: Elo, Stufe des Zugs, dazu ob er in einer Lehrpartie schont. */
+interface Variantenstaerke {
+  readonly elo: number;
+  readonly stufe: Stufennummer;
+  readonly lehrpartie?: boolean;
+}
+
 /** Der Zug: über die Variantenengine, wenn sie da ist, sonst vom vorläufigen Gegner. */
-async function waehleZug(v: Variantendefinition, fen: string, elo: number): Promise<string | null> {
+async function waehleZug(
+  v: Variantendefinition,
+  fen: string,
+  staerke: Variantenstaerke,
+  halbzug: number,
+): Promise<string | null> {
   const engine = variantenengine();
   if (engine) {
     try {
-      const grund = variantengrundschicht(elo, v.engine.uciVariante);
+      const grund = staerke.lehrpartie
+        ? LEHRSUCHE
+        : variantengrundschicht(staerke.elo, v.engine.uciVariante);
       const kandidaten = await engine.analysiere({
         fen,
         engine: v.engine,
@@ -88,7 +103,10 @@ async function waehleZug(v: Variantendefinition, fen: string, elo: number): Prom
         kandidaten: grund.breite,
         staerke: { tiefe: grund.tiefe },
       });
-      const zug = waehleVariantenzug(kandidaten, grund, Math.random);
+      const zug =
+        "tau" in grund
+          ? waehleVariantenzug(kandidaten, grund, Math.random)
+          : waehleLehrzug(kandidaten, halbzug, Math.random);
       // Nur einen Zug nehmen, den auch die Regelschicht kennt (Schreibweise wie chessops).
       if (zug && v.regeln.ziehe(fen, zug)) return zug;
     } catch (fehler) {
@@ -102,20 +120,20 @@ async function waehleZug(v: Variantendefinition, fen: string, elo: number): Prom
 /**
  * Lässt den Bot in einer Variantenpartie ziehen und schreibt den Zug mit Uhr in den Speicher.
  * `staerke`: Elo auf der Skala der Variante (Variantengegner der App, sonst die Wertung der Stufe)
- * und die Stufe, die der Zug trägt.
+ * und die Stufe, die der Zug trägt; in einer Lehrpartie zählt die Elo nicht.
  * Sonderfall: Hat sich die Stellung inzwischen geändert (Leser hat zurückgenommen), verfällt er.
  */
 export async function variantenBotzug(
   id: string,
   fen: string,
   variante: string,
-  staerke: { readonly elo: number; readonly stufe: Stufennummer },
+  staerke: Variantenstaerke,
   laeuft: () => boolean,
 ): Promise<void> {
   const v = varianteVon(variante);
   if (!v) throw new Error(`Variante ${variante} ist nicht angemeldet`);
   const start = Date.now();
-  const uci = await waehleZug(v, fen, staerke.elo);
+  const uci = await waehleZug(v, fen, staerke, neueste(id)?.zuege.length ?? 0);
   const jetzt = neueste(id);
   if (!laeuft() || !jetzt || aktuelleFen(jetzt) !== fen) return;
   const san = uci ? uciZuSan(fen, uci, variante) : null;

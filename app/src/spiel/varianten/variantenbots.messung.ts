@@ -16,6 +16,7 @@
  * Auswertung: MESSUNG_AUSWERTUNG=1 MESSUNG_ORDNER=… (gleicher Befehl) schreibt tabelle.md.
  * Spieler: Z Zufall, A<elo> alte Formel (Skill Level, bis 0.3.97), N<stufe> Stufe der Grundleiter,
  * V<elo> neue Formel der App (Ziel-Elo der Variante),
+ * L Lehrgegner der ersten Begegnung (lehrpartie.ts, 27.12.2026),
  * EA<elo> alter Entenbot, EN<elo> neuer Entenbot.
  * Abhängigkeiten: engine/fairyEngine.ts, fairyKnoten.testhilfe.ts, ffish-es6, variantenstaerke.ts,
  * abenteuer/varianten/botwahl.ts.
@@ -41,6 +42,7 @@ import { fairyZugbewerter } from "../../abenteuer/varianten/zugbewerter";
 import { ladeFairy, type Fairy } from "../../abenteuer/varianten/fairyKnoten.testhilfe";
 import { FairyEngine, type Fairyworker } from "../../engine/fairyEngine";
 import { DRACHE_INI } from "./maerchenfiguren";
+import { LEHRSUCHE, waehleLehrzug } from "./lehrpartie";
 import type { Engineangabe } from "./variante";
 import { meldeVariantenengineAn, type Variantenkandidat } from "./variantenengine";
 import {
@@ -108,7 +110,7 @@ function knotenworker(): Fairyworker {
 
 interface Spieler {
   readonly name: string;
-  zug(fen: string, legal: readonly string[]): Promise<string>;
+  zug(fen: string, legal: readonly string[], halbzug: number): Promise<string>;
 }
 
 const zufallsZug = (legal: readonly string[]): string =>
@@ -120,6 +122,21 @@ function spieler(name: string, engine: FairyEngine, angabe: Engineangabe): Spiel
   const nimm = (zug: string | undefined, legal: readonly string[]) =>
     zug && legal.includes(zug) ? zug : zufallsZug(legal);
   if (name === "Z") return { name, zug: (_, legal) => Promise.resolve(zufallsZug(legal)) };
+  if (name === "L") {
+    return {
+      name,
+      async zug(fen, legal, halbzug) {
+        const k = await engine.analysiere({
+          fen,
+          engine: angabe,
+          ms: NEU_MS,
+          kandidaten: LEHRSUCHE.breite,
+          staerke: { tiefe: LEHRSUCHE.tiefe },
+        });
+        return nimm(waehleLehrzug(k, halbzug, Math.random) ?? undefined, legal);
+      },
+    };
+  }
   if (name.startsWith("EA")) {
     const stil = botstilFuer(elo);
     return {
@@ -204,7 +221,7 @@ async function partie(
     const seite = halbzug % 2;
     const legal = brett.legalMoves().split(" ").filter(Boolean);
     const start = Date.now();
-    const zug = await (seite === 0 ? weiss : schwarz).zug(brett.fen(), legal);
+    const zug = await (seite === 0 ? weiss : schwarz).zug(brett.fen(), legal, halbzug);
     const b = bilanz[seite] as Zugbilanz;
     b.ms += Date.now() - start;
     brett.push(zug);

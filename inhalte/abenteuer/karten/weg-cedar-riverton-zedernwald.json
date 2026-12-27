@@ -14587,8 +14587,8 @@
      "id": 84,
      "name": "wc5Kegelbaum",
      "type": "moebel",
-     "x": 1216,
-     "y": 12,
+     "x": 1152,
+     "y": 0,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -14597,7 +14597,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 68
+       "value": 56
       },
       {
        "name": "kollision",
@@ -23567,7 +23567,7 @@
      "id": 464,
      "name": "wc5Gras",
      "type": "moebel",
-     "x": 896,
+     "x": 928,
      "y": 80,
      "width": 16,
      "height": 16,
@@ -24234,8 +24234,8 @@
      "id": 493,
      "name": "wc5Kegelbaum",
      "type": "moebel",
-     "x": 608,
-     "y": 8,
+     "x": 528,
+     "y": 0,
      "width": 32,
      "height": 64,
      "rotation": 0,
@@ -24244,7 +24244,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 64
+       "value": 56
       },
       {
        "name": "kollision",

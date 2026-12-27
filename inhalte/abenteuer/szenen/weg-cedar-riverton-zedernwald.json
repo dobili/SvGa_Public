@@ -321,8 +321,8 @@
     },
     {
       "moebel": "wc5Kegelbaum",
-      "feld": [76, 0],
-      "versatz": [0, 12]
+      "feld": [72, 0],
+      "versatz": [0, 0]
     },
     {
       "moebel": "wc5Kegelbaum",
@@ -1946,7 +1946,7 @@
     },
     {
       "moebel": "wc5Gras",
-      "feld": [56, 5]
+      "feld": [58, 5]
     },
     {
       "moebel": "wc5Gras",
@@ -2062,8 +2062,8 @@
     },
     {
       "moebel": "wc5Kegelbaum",
-      "feld": [38, 0],
-      "versatz": [0, 8]
+      "feld": [33, 0],
+      "versatz": [0, 0]
     },
     {
       "moebel": "wc5Kegelbaum",

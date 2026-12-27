@@ -98,13 +98,13 @@ Everybody knows that. Until they attack. #sprecher:fenwick #stimmung:laechelt
 
 === tafel ===
 {wegCedarRivertonTafelBestanden:
-    On the board at the signpost, in chalk: “Solved! Safe travels.” #sprecher:erzaehler
+    On the wooden board, in chalk: “Solved! Safe travels.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegCedarRivertonTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
-On the signpost “Riverton, 3 miles” hangs a wooden board with three diagrams: “One move, two attacks. Can you find them?” #sprecher:erzaehler
+Just before the signpost “Riverton, 3 miles” stands a wooden board. Three diagrams are carved into the planks: “One move, two attacks. Can you find them?” #sprecher:erzaehler
 {ambroseDa():
     Double attacks. One move, two targets. #sprecher:ambrose #stimmung:nachdenklich
 }
@@ -242,10 +242,10 @@ Something glints under a fern by the creek: a stone arrowhead, as sharp as the d
 
 === fund_holzspringer ===
 {holzspringerGefunden:
-    The hollow log is empty. Only a beetle lives in it now. #sprecher:erzaehler
+    The crack in the stump is empty. Only a beetle lives in it now. #sprecher:erzaehler
     -> END
 }
-In a hollow log lies a knight of pale wood, worn smooth by hands. #sprecher:erzaehler
+In a crack in the old stump lies a knight of pale wood, worn smooth by hands. #sprecher:erzaehler
 ~ gibFund("holzspringer")
 A square is burned into the base, and next to it a tiny finch. #sprecher:erzaehler
 ~ holzspringerGefunden = true
@@ -377,7 +377,7 @@ On a ledge in the wall stands a dented thermos with a name on it: “G. Tolliver
 }
 {not testteamWaldGesehen:
     ~ testteamWaldGesehen = true
-    A folding table stands across the path. Behind it, three people in white vests, each with a small silver logo. #sprecher:erzaehler
+    A folding table stands by the path. Around it, three people in white vests, each with a small silver logo. #sprecher:erzaehler
     Perfect Move test team. We're collecting data points. #sprecher:zoe #stimmung:laechelt
     Anyone who wants to get past plays a position. #sprecher:zoe #stimmung:laechelt
     The tablet only watches. I play myself – mostly. #sprecher:benji #stimmung:lacht
@@ -403,7 +403,7 @@ One more data point. Thank you. #sprecher:zoe #stimmung:laechelt
     He captured without looking. So did you. #sprecher:erzaehler
 }
 {not wegCedarRivertonTafelBestanden:
-    At the signpost hangs a board with three puzzles. After those you'll spot this kind of thing faster. #sprecher:erzaehler
+    Before the signpost stands a board with three puzzles. After those you'll spot this kind of thing faster. #sprecher:erzaehler
 }
 + [“Once more.”]
     -> testteam_wald_partie
@@ -417,7 +417,7 @@ Three data points from the same person. The program doesn't want more than that 
 -> testteam_wald_offen
 
 === testteam_wald_durch ===
-Benji pushes the table aside. #sprecher:erzaehler
+Benji steps aside. #sprecher:erzaehler
 That was me. Not the tablet. #sprecher:benji #stimmung:lacht
 Write that down too, Zoe. #sprecher:benji #stimmung:lacht
 -> testteam_wald_offen

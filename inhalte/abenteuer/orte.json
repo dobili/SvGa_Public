@@ -2420,7 +2420,8 @@
           "innen": false,
           "musik": "musik/weg.fahrrad.m4a",
           "zustaende": {
-            "nadelIronwood >= 1": "karten/weg-riverton-ironwood-2-ohne-tische.json"
+            "nadelIronwood >= 1": "karten/weg-riverton-ironwood-2-ohne-tische.json",
+            "nadelDesertSprings >= 1": "karten/weg-riverton-ironwood-2.json"
           }
         },
         {

@@ -36,7 +36,7 @@ VAR tageszeit = "tag"
     -> ngata_angebot
 }
 ~ ngataGetroffen = true
-A woman with headphones sits at the desk. Numbers and letters crackle out of the radio. #sprecher:erzaehler
+A woman with headphones stands at the desk. Numbers and letters crackle out of the radio. #sprecher:erzaehler
 Dr. Ngata. I play by radio every night, with people on the other side of the Earth. #sprecher:ngata #stimmung:laechelt
 Their stars are different; the moves are the same. #sprecher:ngata #stimmung:laechelt
 -> ngata_angebot
@@ -102,7 +102,7 @@ A little finch is drawn in chalk on the floor. Beneath it, behind a crate of pho
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === lucia_unterwegs ===
 Lucía sits outside on a bench on the rocky ledge, the star chart on her knees, the pencil behind her ear. #sprecher:erzaehler
-{tageszeit == "nacht": Do you see it? Two stars up, one to the side. You see it best from out here.|When it's dark, I'll show you the Knight in the sky. Two up, one to the side.} #sprecher:lucia #stimmung:laechelt
+Do you see the Knight? Two stars up, one to the side. You see it best from out here. #sprecher:lucia #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt ngata zu manchen Stunden
@@ -113,7 +113,7 @@ Lucía sits outside on a bench on the rocky ledge, the star chart on her knees, 
 {
 - tageszeit == "tag":
     Dr. Ngata is standing outside on the rocky point by a flat stone, eating a sandwich, the radio on her belt. #sprecher:erzaehler
-    Lunch. Chile only calls when it's dark. At one I'm back in the dome. #sprecher:ngata #stimmung:laechelt
+    Break. Chile calls later. I'll be back in the dome in a minute. #sprecher:ngata #stimmung:laechelt
 - else:
     Dr. Ngata sits outside on the bench by the rocky ledge, the radio turned down low in her lap. #sprecher:erzaehler
     Chile will check in later. Until then, the sky belongs to us. #sprecher:ngata #stimmung:laechelt

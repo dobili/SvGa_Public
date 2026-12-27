@@ -52,7 +52,7 @@ Stell ihn irgendwo hin, wo gespielt wird. #sprecher:slick #stimmung:nachdenklich
 // Gutachten K2.3: kein Spruch-Tutorial an der stillsten Stelle. Die Grübelfalle gibt nach dem Roman
 // erst Rosie in Silicon Bay (Mr. Odums Karte, Kapitel 31).
 Er ist kalt und schwer. #sprecher:erzaehler #pause:2
-Vor dem Pavillon steht schon ein Absperrbock. Daneben stapeln sie Kisten. #sprecher:slick #stimmung:bitter
+Vor dem Pavillon steht schon ein Absperrbock. Drinnen stapeln sie Kisten. #sprecher:slick #stimmung:bitter
 * [Hinausgehen]
 // Stundenbrücke H7 (Zeitbrücken, 9.12.2026): Zwischen dem Abschied im Wohnwagen (nachmittags) und
 // dem Fluss am Abend liegen Stunden. Slick bittet {held}, beim Einpacken der Dosenpokale zu helfen.
@@ -67,7 +67,7 @@ Als die letzte Dose im Karton liegt, ist es draußen dunkel. Slick klebt den Kar
 // Kapitel 22, Schluss: draußen am Fluss. Ambrose will zum ersten Mal wirklich eine Antwort.
 === slick_fluss ===
 // Gutachten K2.4 und K2.5: drei Schläge mit Stille; Ambrose antwortet in keinem Zweig.
-Draußen läuft der Fluss schwarz unter der Brücke. Oben im Park leuchtet es, jetzt an zwölf Stellen. #sprecher:erzaehler #musik:aus #geraeusch:fluss #uhr:abend
+Vor dem Fenster läuft der Fluss schwarz vorbei. Oben im Park leuchtet es, jetzt an zwölf Stellen. #sprecher:erzaehler #musik:aus #geraeusch:fluss #uhr:abend
 Slick ist im Recht. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 Er ist im Recht, und es ist ein Unrecht, und ich würde dem Stadtrat gern etwas sagen, das man vor Kindern nicht sagt. #sprecher:ambrose #stimmung:bitter
 Und die Tische spielen trotzdem besser als er. #sprecher:ambrose #stimmung:nachdenklich

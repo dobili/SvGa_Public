@@ -102,7 +102,7 @@ VAR versoehnungGesehen = false
 // Kauf klappern keine Figuren mehr an den langen Tischen. Das Bild vom Glas bleibt dem ersten Treffen.
 {
 - kaufGesehen:
-    Above the chess corner, where the trophies used to stand, hangs the white logo. Boxes are stacked by the door. #sprecher:erzaehler
+    Above the chess corner, where the trophies used to stand, hangs the Perfect Move sign now. Boxes are stacked by the door. #sprecher:erzaehler
 // Lektorat 19.11.2026: Vor dem ersten Treffen fällt sein Name nicht, und am Morgen nach der Feier
 // baut er nicht behutsam auf, er hält sich am Kaffee fest.
 - not bigJoeGetroffen or (feierGesehen and not morgenNachFeier):
@@ -766,7 +766,7 @@ Another one? #sprecher:priya #stimmung:laechelt
 
 === pokalregal ===
 {kaufGesehen:
-    The shelf is empty. The trophies are in Big Joe's van. #sprecher:erzaehler
+    The shelf is empty. The trophies are in Big Joe's garage. #sprecher:erzaehler
     Only the brass plate is still there: 2001. #sprecher:erzaehler
     -> END
 }
@@ -836,7 +836,7 @@ And after that I'll show you Losing Chess. I brought it back from summer camp in
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === big_joe_unterwegs ===
 Big Joe sits outside on a bench in front of the flowerbed, jacket open, a thermos between his boots. #sprecher:erzaehler
-Shift's over. The cafeteria gets me back later. #sprecher:bigJoe #stimmung:laechelt
+Shift's over. {kaufGesehen:Later I've still got some tidying up to do.|The cafeteria gets me back later.} #sprecher:bigJoe #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt hank zu manchen Stunden

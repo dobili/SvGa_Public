@@ -36,7 +36,7 @@ VAR tageszeit = "tag"
     -> ngata_angebot
 }
 ~ ngataGetroffen = true
-Am Schreibtisch sitzt eine Frau mit Kopfhörern. Aus dem Funkgerät kommen Zahlen und Buchstaben. #sprecher:erzaehler
+Am Schreibtisch steht eine Frau mit Kopfhörern. Aus dem Funkgerät kommen Zahlen und Buchstaben. #sprecher:erzaehler
 Dr. Ngata. Ich spiele jede Nacht per Funk, mit Leuten auf der anderen Seite der Erde. #sprecher:ngata #stimmung:laechelt
 Ihre Sterne sind andere, die Züge sind dieselben. #sprecher:ngata #stimmung:laechelt
 -> ngata_angebot
@@ -102,7 +102,7 @@ Auf dem Boden ist ein kleiner Fink aus Kreide gemalt. Darunter, hinter einer Kis
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === lucia_unterwegs ===
 Lucía sitzt draußen auf der Felsnase auf einer Bank, die Sternkarte auf den Knien, den Bleistift hinter dem Ohr. #sprecher:erzaehler
-{tageszeit == "nacht": Siehst du ihn? Zwei Sterne nach oben, einer zur Seite. Von hier draußen sieht man ihn am besten.|Wenn es dunkel ist, zeige ich dir den Springer am Himmel. Zwei nach oben, einer zur Seite.} #sprecher:lucia #stimmung:laechelt
+Siehst du den Springer? Zwei Sterne nach oben, einer zur Seite. Von hier draußen sieht man ihn am besten. #sprecher:lucia #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt ngata zu manchen Stunden
@@ -113,7 +113,7 @@ Lucía sitzt draußen auf der Felsnase auf einer Bank, die Sternkarte auf den Kn
 {
 - tageszeit == "tag":
     Dr. Ngata steht draußen an der Felsnase bei einem flachen Stein und isst ein Brot, das Funkgerät am Gürtel. #sprecher:erzaehler
-    Mittag. Chile funkt erst, wenn es dunkel ist. Um eins bin ich wieder in der Kuppel. #sprecher:ngata #stimmung:laechelt
+    Pause. Chile funkt erst später. Gleich bin ich wieder in der Kuppel. #sprecher:ngata #stimmung:laechelt
 - else:
     Dr. Ngata sitzt draußen auf der Bank an der Felsnase, das Funkgerät leise gestellt auf dem Schoß. #sprecher:erzaehler
     Chile meldet sich später. Bis dahin gehört der Himmel uns. #sprecher:ngata #stimmung:laechelt

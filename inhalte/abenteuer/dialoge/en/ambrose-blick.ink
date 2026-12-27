@@ -34,6 +34,7 @@
 // Winter im Süden (S3, 25.12.2026): vom Kauf des Werks bis zur Nadel in Desert Springs, hier nur gelesen.
 VAR kaufGesehen = false
 VAR nadelDesertSprings = 0
+VAR rivertonMontagGesehen = false
 VAR held = "Du"
 // Aus maple-falls-dachboden.ink: Erst nach der ersten Lektion ist Ambrose erwacht. Hier nur gelesen.
 VAR ersteLektionBesprochen = false
@@ -299,7 +300,8 @@ And there are still newspapers. Printed, on paper. I'm touched. #sprecher:ambros
 - -> END
 
 === blick_riverton_pavillon_bodenbrett ===
-{ambroseFehlt(): -> END}
+// Nach dem Montag liegt das Bodenbrett unter dem Teppich von Perfect Move.
+{ambroseFehlt() or rivertonMontagGesehen: -> END}
 A pavilion by the river with a chessboard set into the floor. Whoever built this had their heart in the right place. #sprecher:ambrose #stimmung:froh
 The wind blows through. Back then the gentlemen would have put their hats on their notes. #sprecher:ambrose #stimmung:laechelt
 * [People have played here for decades. #gedanke]
@@ -397,7 +399,7 @@ A town of iron and soot, and it isn't ashamed of it. I respect that. #sprecher:a
 Here they make something you can touch. Towns like this play honest chess. #sprecher:ambrose #stimmung:laechelt
 * [How would you know? #gedanke]
     Whoever bends steel all day makes no moves out of vanity in the evening. He's too tired for that. #sprecher:ambrose #stimmung:lacht
-* [That crane is taller than any church. #gedanke]
+* [Those smokestacks are taller than any church. #gedanke]
     In my day the church was always the tallest. Now it's work. A sermon of its own. #sprecher:ambrose #stimmung:nachdenklich
 * [I don't feel quite right here. #gedanke]
     I know. We go one move at a time, {held}. As always. #sprecher:ambrose #stimmung:laechelt
@@ -1342,10 +1344,10 @@ The telegraph without a wire. I don't understand it, but I tip my hat. #sprecher
 
 === blick_steinbruch_grube_bagger ===
 {ambroseFehlt(): -> END}
-An iron arm with a hand as big as a rowboat. In an hour it lifts what took us thirty men and a week. #sprecher:ambrose #stimmung:ueberrascht
-I hope the thirty men now have time for something nicer. #sprecher:ambrose #stimmung:nachdenklich
-* [Someone sits inside and steers. #gedanke]
-    One man who replaces thirty, and he sits while doing it. I don't know whether I envy him or pity him. #sprecher:ambrose #stimmung:nachdenklich
+An iron arm with a hand as big as a rowboat. In an hour it lifted what took us thirty men and a week. #sprecher:ambrose #stimmung:ueberrascht
+I hope the thirty men had time for something nicer after that. #sprecher:ambrose #stimmung:nachdenklich
+* [Someone sat inside and steered. #gedanke]
+    One man who replaced thirty, and he sat while doing it. I don't know whether I envy him or pity him. #sprecher:ambrose #stimmung:nachdenklich
 * [It looks like an animal. #gedanke]
     Like an iron heron searching the mud for something. Only less graceful. #sprecher:ambrose #stimmung:lacht
 - -> END

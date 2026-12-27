@@ -34,6 +34,7 @@
 // Winter im Süden (S3, 25.12.2026): vom Kauf des Werks bis zur Nadel in Desert Springs, hier nur gelesen.
 VAR kaufGesehen = false
 VAR nadelDesertSprings = 0
+VAR rivertonMontagGesehen = false
 VAR held = "Du"
 // Aus maple-falls-dachboden.ink: Erst nach der ersten Lektion ist Ambrose erwacht. Hier nur gelesen.
 VAR ersteLektionBesprochen = false
@@ -299,7 +300,8 @@ Und Zeitungen gibt es noch. Gedruckt, auf Papier. Ich bin gerührt. #sprecher:am
 - -> END
 
 === blick_riverton_pavillon_bodenbrett ===
-{ambroseFehlt(): -> END}
+// Nach dem Montag liegt das Bodenbrett unter dem Teppich von Perfect Move.
+{ambroseFehlt() or rivertonMontagGesehen: -> END}
 Ein Pavillon am Fluss mit einem Schachbrett im Boden. Wer das gebaut hat, hatte das Herz am rechten Fleck. #sprecher:ambrose #stimmung:froh
 Der Wind zieht durch. Bei uns hätten die Herren ihre Hüte auf die Notizzettel gelegt. #sprecher:ambrose #stimmung:laechelt
 * [Hier wird seit Jahrzehnten gespielt. #gedanke]
@@ -399,7 +401,7 @@ Eine Stadt aus Eisen und Ruß, und sie schämt sich nicht dafür. Das achte ich.
 Hier wird etwas hergestellt, das man anfassen kann. Solche Städte spielen ehrliches Schach. #sprecher:ambrose #stimmung:laechelt
 * [Woher willst du das wissen? #gedanke]
     Wer den ganzen Tag Stahl biegt, macht am Abend keine Züge aus Eitelkeit. Dafür ist er zu müde. #sprecher:ambrose #stimmung:lacht
-* [Der Kran ist höher als jede Kirche. #gedanke]
+* [Die Schlote sind höher als jede Kirche. #gedanke]
     Zu meiner Zeit war die Kirche immer das Höchste. Jetzt ist es die Arbeit. Auch eine Predigt. #sprecher:ambrose #stimmung:nachdenklich
 * [Mir ist nicht ganz wohl hier. #gedanke]
     Ich weiß. Wir gehen einen Zug nach dem anderen, {held}. So wie immer. #sprecher:ambrose #stimmung:laechelt
@@ -1344,10 +1346,10 @@ Der Telegraf ohne Draht. Ich verstehe ihn nicht, aber ich ziehe den Hut. #sprech
 
 === blick_steinbruch_grube_bagger ===
 {ambroseFehlt(): -> END}
-Ein eiserner Arm mit einer Hand, so groß wie ein Ruderboot. Er hebt in einer Stunde, wofür wir dreißig Männer und eine Woche brauchten. #sprecher:ambrose #stimmung:ueberrascht
-Ich hoffe, die dreißig Männer haben jetzt Zeit für etwas Schöneres. #sprecher:ambrose #stimmung:nachdenklich
-* [Einer sitzt drin und lenkt. #gedanke]
-    Ein Mann, der dreißig ersetzt, und er sitzt dabei. Ich weiß nicht, ob ich ihn beneide oder bedaure. #sprecher:ambrose #stimmung:nachdenklich
+Ein eiserner Arm mit einer Hand, so groß wie ein Ruderboot. Er hob in einer Stunde, wofür wir dreißig Männer und eine Woche brauchten. #sprecher:ambrose #stimmung:ueberrascht
+Ich hoffe, die dreißig Männer hatten danach Zeit für etwas Schöneres. #sprecher:ambrose #stimmung:nachdenklich
+* [Da saß einer drin und lenkte. #gedanke]
+    Ein Mann, der dreißig ersetzte, und er saß dabei. Ich weiß nicht, ob ich ihn beneide oder bedaure. #sprecher:ambrose #stimmung:nachdenklich
 * [Er sieht aus wie ein Tier. #gedanke]
     Wie ein eiserner Reiher, der im Schlamm nach etwas sucht. Nur weniger anmutig. #sprecher:ambrose #stimmung:lacht
 - -> END

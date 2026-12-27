@@ -48,7 +48,7 @@ AUFRUF = re.compile(r"(beginnePartie|beginneAufgaben|reise)\(\s*\"([^\"]+)\"")
 GEPRUEFT: dict[str, str] = {
     "riverton.flashbackLondon": "Die Quest beginnt beim Glockenschlag (uhr_schlag, 13.12.2026); Ambrose "
     "sagt dort selbst „Komm. Ich zeige es dir.“ und die Wahl „Mitgehen“ führt sofort nach London.",
-    "lockport.taue": "Henrik nennt das Ziel: „Das Boot liegt am Kai neben dem Bootsschuppen.“",
+    "lockport.taue": "Henrik: „Das Boot liegt oberhalb der Schleuse am Kai, vor dem Werftschuppen.“",
     "wegRivertonIronwood.postTamsin": "Tamsins Karte nennt „das Wärterhaus an der Brücke nach "
     "Ironwood“; der Kartenname dafür ist „Eisenbrücke“.",
     # Fundquests (Entscheidung des Hauptchats 9.12.2026): Das Tagebuch erzählt die Vermutung des

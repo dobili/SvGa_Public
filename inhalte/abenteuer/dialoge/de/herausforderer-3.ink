@@ -28,6 +28,7 @@ VAR tiefpunktGesehen = false
 VAR versoehnungGesehen = false
 VAR abschiedGesehen = false
 VAR rivertonMontagGesehen = false
+VAR ausgangCapitalArenaFinale = ""
 // Die App setzt beim Ansprechen eines Bots (regeln/herausforderer.ts, herausfordererVariablen).
 VAR einschaetzung = "ebenbuertig"
 VAR einschaetzungGrob = "gleich"
@@ -695,7 +696,8 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 {amplatz:Eine Dame mit offenem weißem Haar in dunkelroter Bluse dreht sich vom Pavillon zu dir um, als hätte sie eben ein Gemälde betrachtet.|Eine Dame mit offenem weißem Haar in dunkelroter Bluse sitzt da und sieht zu dir auf, als hätte sie eben ein Gemälde betrachtet.} #sprecher:erzaehler
 // Spieltest P6 Akt 2 (8.12.2026): Nach dem Montag stehen Bildschirmtische im Pavillon; sie schwärmt
 // dann von dem, was war.
-{rivertonMontagGesehen:Albrecht, angenehm. Er war so hübsch, der Pavillon. Jetzt leuchtet er nur noch.|Albrecht, angenehm. Ist er nicht hübsch, der Pavillon?} #sprecher:botFrauAlbrecht #stimmung:laechelt
+~ temp nachFinale = not (ausgangCapitalArenaFinale == "")
+{nachFinale:Albrecht, angenehm. Ist er nicht hübsch, der Pavillon? Fast wieder wie früher.|{rivertonMontagGesehen:Albrecht, angenehm. Er war so hübsch, der Pavillon. Jetzt leuchtet er nur noch.|Albrecht, angenehm. Ist er nicht hübsch, der Pavillon?}} #sprecher:botFrauAlbrecht #stimmung:laechelt
 Beim Schach suche ich auch das Hübsche. Den Zug, der nach etwas aussieht. #sprecher:botFrauAlbrecht #stimmung:laechelt
 Der einfache Zug wäre oft besser gewesen, sagt meine Schülerin Ella. Aber er ist so einfach. #sprecher:botFrauAlbrecht #stimmung:laechelt
 -> bot_frau_albrecht_rat ->

@@ -141,26 +141,6 @@
     },
     { "moebel": "ca9BordQ1", "feld": [79, 36], "versatz": [0, -2] },
     {
-      "moebel": "ca9BordL3",
-      "feld": [26, 33],
-      "versatz": [-1, 0]
-    },
-    {
-      "moebel": "ca9BordL3",
-      "feld": [56, 33],
-      "versatz": [-1, 0]
-    },
-    {
-      "moebel": "ca9BordL3",
-      "feld": [24, 33],
-      "versatz": [-2, 0]
-    },
-    {
-      "moebel": "ca9BordL3",
-      "feld": [54, 33],
-      "versatz": [-2, 0]
-    },
-    {
       "moebel": "ca9UbahnSchacht",
       "feld": [37, 42],
       "versatz": [8, 0]

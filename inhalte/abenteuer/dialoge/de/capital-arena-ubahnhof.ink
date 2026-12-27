@@ -60,7 +60,7 @@ Oben vor der Arena wartet jemand auf dich. Geh. Die Klapptische laufen nicht weg
 // Gesamtsimulation (12.12.2026): Ohne Ausweg blieb die Kreidenacht tagsüber zu; jetzt kann {held} warten.
 Die Nacht der Kreidespringer fängt erst am Abend an. Komm wieder, wenn es dunkel ist. #sprecher:mo #stimmung:laechelt
 + [„Ich warte hier, bis es dunkel ist.“]
-    Du setzt dich auf die Bank am Bahnsteig. Ab und zu rauscht ein Zug vorbei, ohne zu halten. Oben wird es still. Dann stellt jemand Klapptische auf. #sprecher:erzaehler #uhr:abend #licht:abend
+    Du setzt dich auf die Bank am Bahnsteig. Ab und zu rauscht hinter der Wand ein Zug vorbei. Oben wird es still. Dann stellt jemand Klapptische auf. #sprecher:erzaehler #uhr:abend #licht:abend
     ~ tageszeit = "abend"
     -> mo
 + [„Dann bis heute Abend.“]
@@ -68,7 +68,7 @@ Die Nacht der Kreidespringer fängt erst am Abend an. Komm wieder, wenn es dunke
 
 === mo_erstes ===
 ~ moGetroffen = true
-Eine Frau mit Kreide an den Fingern steht auf einer Bank und klatscht in die Hände. #sprecher:erzaehler
+Eine Frau mit Kreide an den Fingern steht mitten auf dem Bahnsteig und klatscht in die Hände. #sprecher:erzaehler
 Mo. Willkommen in der Nacht der Kreidespringer. #sprecher:mo #stimmung:laechelt
 Drei Runden Blitz, drei Minuten, zwei Sekunden Zuschlag. Gewinnen ist schön, mitspielen ist Pflicht. #sprecher:mo #stimmung:laechelt
 Alle sind hier: die von der Brücke, von der Raststätte, aus dem Diner, aus den Wäldern. #sprecher:mo #stimmung:laechelt

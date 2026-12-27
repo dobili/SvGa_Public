@@ -3741,9 +3741,9 @@
      "name": "ci8GraffitiSchrift",
      "type": "moebel",
      "x": 32,
-     "y": 14,
-     "width": 80,
-     "height": 48,
+     "y": 16,
+     "width": 60,
+     "height": 36,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -3756,6 +3756,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
       }
      ]
     },
@@ -3810,9 +3815,9 @@
      "name": "ci8GraffitiBlume",
      "type": "moebel",
      "x": 448,
-     "y": 11,
-     "width": 48,
-     "height": 48,
+     "y": 14,
+     "width": 36,
+     "height": 36,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -3825,6 +3830,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.75
       }
      ]
     },

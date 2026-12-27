@@ -26,6 +26,7 @@ VAR lehreAtomschachOffen = false
 VAR lehreEntenschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Plausibilität Nebenquests (11.12.2026): Ray sitzt abends und nachts am Geysir (Tagesablauf); der Sturm kommt einmal.
 VAR arenaGesehen = false
 VAR sturmErlebt = false
@@ -487,7 +488,7 @@ Die erste Tour ist immer eine Führung. Ich passe auf, dass du dich nicht verbr�
     ~ lehreAtomschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:bell #stimmung:laechelt
     -> END
-- else: Vom Steg gerutscht. Zähl vorher, was mitfliegt. #sprecher:bell #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Führung abgebrochen. Das ist erlaubt, der Geysir bricht nachher wieder aus.|Vom Steg gerutscht. Zähl vorher, was mitfliegt.} #sprecher:bell #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:bell #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -515,7 +516,7 @@ Beim ersten Mal ist es nur ein Lüftchen. Ich spiele, wie der Wind weht, und es 
     ~ lehreEntenschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:rayCastillo #stimmung:laechelt
     -> END
-- else: Das Lüftchen hat dich umgeweht. Stell die Ente dorthin, wo ich hinwill. #sprecher:rayCastillo #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Schon zurück in den Keller? Bei dem Lüftchen? Na gut.|Das Lüftchen hat dich umgeweht. Stell die Ente dorthin, wo ich hinwill.} #sprecher:rayCastillo #stimmung:nachdenklich
 }
 Bereit für eine, die zählt? #sprecher:rayCastillo #stimmung:laechelt
 + [„Jetzt richtig.“]

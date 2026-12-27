@@ -78,7 +78,7 @@ describe("Lehrpartie: Auftrag", () => {
 describe("Lehrpartie: Rückweg", () => {
   const lehre = alsLehrpartie(auftrag(DRACHENFEST)).kennung;
 
-  it("setzt nur ihre zwei Variablen: keine Münzen, kein Protokoll, keine Freigabe, keine Quest", () => {
+  it("setzt nur ihre drei Variablen: keine Münzen, kein Protokoll, keine Freigabe, keine Quest", () => {
     const { stand, begegnung } = standNachPartie(
       { ...STAND, laufendePartie: lehre },
       ergebnis(lehre),
@@ -89,6 +89,7 @@ describe("Lehrpartie: Rückweg", () => {
       ...STAND.dialogvariablen,
       lehrpartieGespielt: true,
       lehrpartieAusgang: "sieg",
+      lehrpartieEnde: "",
     });
     expect(stand.laufendePartie).toBeNull();
     expect(stand.muenzen).toBe(STAND.muenzen);
@@ -106,6 +107,15 @@ describe("Lehrpartie: Rückweg", () => {
     expect(stand.dialogvariablen.lehrpartieGespielt).toBe(false);
     expect(stand.freieVarianten).toEqual(["drache"]);
     expect(stand.protokoll).toHaveLength(1);
+  });
+
+  it("nennt das Aufgeben, damit die Figur es anspricht", () => {
+    const e = {
+      ...ergebnis(lehre, "niederlage"),
+      ende: { art: "aufgabe", sieger: "black" } as const,
+    };
+    const { stand } = standNachPartie(STAND, e, DATEN);
+    expect(stand.dialogvariablen.lehrpartieEnde).toBe("aufgabe");
   });
 
   it("bietet nach einer Niederlage keinen Wiedereinstieg an", () => {

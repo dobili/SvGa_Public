@@ -24,6 +24,7 @@ EXTERNAL beginneLehrpartie(begegnung)
 VAR lehreFalkeUndBisonOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 VAR rafeGetroffen = false
 VAR nitaGetroffen = false
@@ -170,7 +171,7 @@ Ich weiß, wie sich das erste Mal anfühlt. Eine zum Lernen, ich halt mich zurü
     ~ lehreFalkeUndBisonOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:rafeVell #stimmung:laechelt
     -> END
-- else: Echt, ich hab mich zurückgehalten. Pass auf die Sprünge auf. #sprecher:rafeVell #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Aufgegeben? Hab ich damals auch. Dreimal am Tag.|Echt, ich hab mich zurückgehalten. Pass auf die Sprünge auf.} #sprecher:rafeVell #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:rafeVell #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -187,7 +188,7 @@ Jetzt aber richtig? #sprecher:rafeVell #stimmung:laechelt
     ~ lehreFalkeUndBisonOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:joss #stimmung:laechelt
     -> END
-- else: Abgewürgt. Passiert jedem beim Einfahren. #sprecher:joss #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Motor aus. Kein Problem, der springt wieder an.|Abgewürgt. Passiert jedem beim Einfahren.} #sprecher:joss #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:joss #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -215,7 +216,7 @@ Wer lernt, den schont man. Einmal. Es zählt nicht. #sprecher:nitaVell #stimmung
     ~ lehreFalkeUndBisonOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:nitaVell #stimmung:laechelt
     -> END
-- else: Sogar geschont. Sieh dir an, wohin meine Figuren springen. #sprecher:nitaVell #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Zu früh aufgestanden. Beim nächsten Mal bleibst du sitzen.|Sogar geschont. Sieh dir an, wohin meine Figuren springen.} #sprecher:nitaVell #stimmung:nachdenklich
 }
 Bereit für eine, die zählt? #sprecher:nitaVell #stimmung:laechelt
 + [„Jetzt richtig.“]

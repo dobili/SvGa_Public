@@ -26,6 +26,7 @@ EXTERNAL gibFund(kennung)
 VAR lehreBlindschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR gretaLehre = false
 VAR held = "Du"
 VAR buchseiten = 0
@@ -408,7 +409,7 @@ A practice game first? Then I'll play like it's my first day, and it doesn't cou
     ~ lehreBlindschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:ambrose #stimmung:laechelt
     -> END
-- else: You lost. That's allowed when you're learning. That's what the first one is for. #sprecher:ambrose #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Had enough already? On my first day it took me longer to see that.|You lost. That's allowed when you're learning. That's what the first one is for.} #sprecher:ambrose #stimmung:nachdenklich
 }
 Now for real? #sprecher:ambrose #stimmung:laechelt
 + [“For real this time.”]

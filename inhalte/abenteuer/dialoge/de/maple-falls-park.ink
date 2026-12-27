@@ -23,6 +23,7 @@ EXTERNAL gibFund(kennung)
 VAR lehreKoenigsrennenOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 VAR endeAkt1Gesehen = false
 // Aus cedar-creek-bibliothek.ink: die Nacht vor dem Auswärtsspiel, danach ist Samstag.
@@ -592,7 +593,7 @@ Beim ersten Mal fahr ich mit angezogener Bremse. Zählt nicht, ist zum Lernen. #
     ~ lehreKoenigsrennenOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:skaterJo #stimmung:laechelt
     -> END
-- else: Ups. Und ich hab sogar gebremst. Lauf einfach los, dann klappt es. #sprecher:skaterJo #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Schon abgestiegen? Der Weg nach oben bleibt da.|Ups. Und ich hab sogar gebremst. Lauf einfach los, dann klappt es.} #sprecher:skaterJo #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:skaterJo #stimmung:laechelt
 + [„Jetzt richtig.“]

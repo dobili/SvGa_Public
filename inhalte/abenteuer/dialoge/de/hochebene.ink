@@ -32,6 +32,7 @@ EXTERNAL beginneLehrpartie(begegnung)
 VAR lehreFalkeUndBisonOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 VAR kiraGetroffen = false
 VAR annekGetroffen = false
@@ -471,7 +472,7 @@ Erst eine zum Lernen? Dann bleibt mein Falke brav, und es zählt nicht. #spreche
     ~ lehreFalkeUndBisonOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:kira #stimmung:laechelt
     -> END
-- else: Er war fast brav. Setz deinen Falken früher ein, dann hast du ihn, wenn du ihn brauchst. #sprecher:kira #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Schon genug? Der Falke ist noch gar nicht richtig geflogen.|Er war fast brav. Setz deinen Falken früher ein, dann hast du ihn, wenn du ihn brauchst.} #sprecher:kira #stimmung:nachdenklich
 }
 Bereit für eine, die zählt? #sprecher:kira #stimmung:laechelt
 + [„Jetzt richtig.“]

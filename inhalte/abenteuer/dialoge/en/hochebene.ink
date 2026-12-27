@@ -32,6 +32,7 @@ EXTERNAL beginneLehrpartie(begegnung)
 VAR lehreFalkeUndBisonOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 VAR kiraGetroffen = false
 VAR annekGetroffen = false
@@ -470,7 +471,7 @@ A practice game first? Then my falcon will behave, and it doesn't count. #sprech
     ~ lehreFalkeUndBisonOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:kira #stimmung:laechelt
     -> END
-- else: It almost behaved. Bring your falcon in earlier, then you'll have it when you need it. #sprecher:kira #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Had enough already? The falcon hasn't really flown yet.|It almost behaved. Bring your falcon in earlier, then you'll have it when you need it.} #sprecher:kira #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:kira #stimmung:laechelt
 + [“For real this time.”]

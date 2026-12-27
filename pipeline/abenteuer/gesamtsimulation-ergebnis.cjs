@@ -34,6 +34,7 @@ function spieleLehrpartie(welt, st, b) {
   if (!welt.begegnungen.has(b)) st.meldungen.add(`Begegnung fehlt: ${b}`);
   st.vars.lehrpartieGespielt = true;
   st.vars.lehrpartieAusgang = "sieg";
+  st.vars.lehrpartieEnde = "variante";
   return "sieg";
 }
 

@@ -24,6 +24,7 @@ EXTERNAL beginneLehrpartie(begegnung)
 VAR lehreDracheOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 VAR tillyGetroffen = false
 // Aus weg-maple-cedar.ink: Wer den Drachen von Odette kennt, hörte von Tilly nur die Sage (27.12.2026).
@@ -203,7 +204,7 @@ Ines. Ich fahre den ganzen Tag Leute rauf und runter. Abends will ich, dass sich
     ~ lehreDracheOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:sol #stimmung:laechelt
     -> END
-- else: Auch der leichte Weg hat Steine. Hol den Drachen nicht zu früh. #sprecher:sol #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Umgekehrt. Das ist am Berg nie falsch.|Auch der leichte Weg hat Steine. Hol den Drachen nicht zu früh.} #sprecher:sol #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:sol #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -231,7 +232,7 @@ Du bist neu, da darf man nicht gleich gewinnen wollen. Also ich. Wir üben, das 
     ~ lehreDracheOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:tilly #stimmung:laechelt
     -> END
-- else: Ich wollte gar nicht gewinnen! Ehrlich! #sprecher:tilly #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Du hörst auf? Aber ich war doch extra lieb!|Ich wollte gar nicht gewinnen! Ehrlich!} #sprecher:tilly #stimmung:nachdenklich
 }
 Bereit für eine, die zählt? #sprecher:tilly #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -259,7 +260,7 @@ Den ersten Tag im Stollen geht keiner allein. Ich gehe langsam voraus, und es z�
     ~ lehreDracheOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:emmettBramwell #stimmung:laechelt
     -> END
-- else: Falsch abgebogen. Beim nächsten Mal kennst du den Gang. #sprecher:emmettBramwell #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Wieder ans Licht? Auch gut. Der Stollen bleibt da.|Falsch abgebogen. Beim nächsten Mal kennst du den Gang.} #sprecher:emmettBramwell #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:emmettBramwell #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -287,7 +288,7 @@ Die erste Fahrt ist frei. Ich fahre langsam, und sie zählt nicht. #sprecher:ine
     ~ lehreDracheOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:inesHarrow #stimmung:laechelt
     -> END
-- else: Unten geblieben, dabei fuhr ich langsam. Halt deinen Drachen bereit. #sprecher:inesHarrow #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Vorzeitig ausgestiegen? Das geht nur auf der Übungsfahrt.|Unten geblieben, dabei fuhr ich langsam. Halt deinen Drachen bereit.} #sprecher:inesHarrow #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:inesHarrow #stimmung:laechelt
 + [„Jetzt richtig.“]

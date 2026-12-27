@@ -32,6 +32,7 @@ EXTERNAL gibFund(kennung)
 VAR lehreDracheOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Stunde der Spieluhr (App, 0 bis 23): wer nachts da ist (S2, 23.12.2026).
 VAR finaleBesprochen = false
 VAR saison = ""
@@ -476,7 +477,7 @@ The first time, we'll take the easy trail. I'll hold the rope, and it doesn't co
     ~ lehreDracheOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:sol #stimmung:laechelt
     -> END
-- else: Even the easy trail has rocks. Don't bring the dragon out too early. #sprecher:sol #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":You turned back. On a mountain, that's never wrong.|Even the easy trail has rocks. Don't bring the dragon out too early.} #sprecher:sol #stimmung:nachdenklich
 }
 Now for real? #sprecher:sol #stimmung:laechelt
 + [“For real this time.”]

@@ -25,6 +25,7 @@ EXTERNAL gibFund(kennung)
 VAR lehreKoenigDerHuegelOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR wegGhostCapitalTafelBestanden = false
 VAR wegGhostCapitalSimultanBestanden = false
 VAR ausgangWegGhostCapitalSimultan5 = ""
@@ -672,7 +673,7 @@ Die erste Fahrt machen wir bei ruhiger See. Ich lasse dir Platz, und sie zählt 
     ~ lehreKoenigDerHuegelOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:abe #stimmung:laechelt
     -> END
-- else: Bei ruhiger See gekentert, das passiert. Halte die Mitte im Auge. #sprecher:abe #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Umgedreht? Ein kluger Kapitän weiß, wann er wartet.|Bei ruhiger See gekentert, das passiert. Halte die Mitte im Auge.} #sprecher:abe #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:abe #stimmung:laechelt
 + [„Jetzt richtig.“]

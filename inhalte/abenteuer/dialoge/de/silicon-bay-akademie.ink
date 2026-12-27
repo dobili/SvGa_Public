@@ -30,6 +30,7 @@ EXTERNAL gibKarte(kennung)
 VAR lehreAtomschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Partie gegen Theo nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Nova nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 VAR serieSiliconBayClubkampf = 0
@@ -609,7 +610,7 @@ Statistisch verliert jeder die erste Partie. Also spiele ich bei der ersten schw
     ~ lehreAtomschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:theo #stimmung:laechelt
     -> END
-- else: Das war nicht geplant. Zähl vor dem Schlagen, was alles mitfliegt. #sprecher:theo #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Aufgegeben. Dazu habe ich noch keine Spalte in der Tabelle.|Das war nicht geplant. Zähl vor dem Schlagen, was alles mitfliegt.} #sprecher:theo #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:theo #stimmung:laechelt
 + [„Jetzt richtig.“]

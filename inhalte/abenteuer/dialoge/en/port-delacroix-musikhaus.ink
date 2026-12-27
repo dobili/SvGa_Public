@@ -20,6 +20,7 @@ EXTERNAL beginneLehrpartie(begegnung)
 VAR lehreSchach960Offen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR wetter = ""
 VAR tageszeit = "tag"
 VAR set1GelobtGesehen = false
@@ -324,7 +325,7 @@ Before the first set, there's a sound check. I'll play off-key, and it doesn't c
     ~ lehreSchach960Offen = true
     No problem. The practice game isn't going anywhere. #sprecher:blaeser #stimmung:laechelt
     -> END
-- else: I played off-key and still hit it. First, find a spot where your king is safe. #sprecher:blaeser #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Sound check cut short. Happens to every band.|I played off-key and still hit it. First, find a spot where your king is safe.} #sprecher:blaeser #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:blaeser #stimmung:laechelt
 + [“For real this time.”]

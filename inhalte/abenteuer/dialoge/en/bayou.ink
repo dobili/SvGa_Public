@@ -20,6 +20,7 @@ EXTERNAL gibFund(kennung)
 VAR lehreNebelschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Plausibilität Nebenquests (11.12.2026): Nebel nur morgens (Theron: „Morgens, wenn der Nebel liegt“); die App setzt tageszeit.
 VAR tageszeit = "tag"
 // Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
@@ -312,7 +313,7 @@ The first game is a test ride. I'll steer with one eye closed, and it doesn't co
     ~ lehreNebelschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:theron #stimmung:laechelt
     -> END
-- else: There was someone in the reeds after all. Keep an eye on where your king can be hit from. #sprecher:theron #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Turned back? No problem. The bayou isn't going anywhere.|There was someone in the reeds after all. Keep an eye on where your king can be hit from.} #sprecher:theron #stimmung:nachdenklich
 }
 And now a real one? #sprecher:theron #stimmung:laechelt
 + [“For real this time.”]

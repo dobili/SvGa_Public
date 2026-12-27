@@ -25,7 +25,6 @@ const VARIANTEN = DATEN.begegnungen.filter((b) => b.variante);
 /** Ohne `danach`: der Dialog, den man danach wieder anspricht. */
 const WIEDER: Readonly<Record<string, string>> = {
   "wegCrossroadsPinewood.blindschach": "weg-crossroads-pinewood.greta",
-  "crossroads.schach960": "crossroads-raststaette.varianten_tisch",
 };
 /** So tief sucht die Probe durch die Antworten (Tisch: „Noch eine.“, dann die Variante). */
 const TIEFE = 4;

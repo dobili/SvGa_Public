@@ -5,6 +5,7 @@ VAR lehreRaeuberschachOffen = false
 VAR lehreTandemOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR fernpartieGespielt = false
 // Ort: Pinewood Camp am See im Red-Giants-Nationalpark (Akt 4): Hütten, Lagerfeuerplatz, Kanus,
 // Kiosk (Story-Bibel 27.3, Weltbeschreibung 5.12, O3).
@@ -573,7 +574,7 @@ New campers get a practice round! I'll lose as badly as I can, and it doesn't co
     ~ lehreRaeuberschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:ezra #stimmung:laechelt
     -> END
-- else: Whoops, I wasn't trying to win. Before you move, check what you'll have to capture. #sprecher:ezra #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Giving up? It's allowed in the practice round. Just for today.|Whoops, I wasn't trying to win. Before you move, check what you'll have to capture.} #sprecher:ezra #stimmung:nachdenklich
 }
 Now for real? #sprecher:ezra #stimmung:laechelt
 + [“For real this time.”]
@@ -601,7 +602,7 @@ A practice round first? Everybody takes it easy, and nobody keeps score. #sprech
     ~ lehreTandemOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:sam #stimmung:laechelt
     -> END
-- else: We lost, and that was just the warm-up. Pass me knights. They can jump in anywhere. #sprecher:sam #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":We're stopping? Too bad, I was just getting warmed up.|We lost, and that was just the warm-up. Pass me knights. They can jump in anywhere.} #sprecher:sam #stimmung:nachdenklich
 }
 And now a real one? #sprecher:sam #stimmung:laechelt
 + [“For real this time.”]

@@ -23,6 +23,7 @@ EXTERNAL gibFund(kennung)
 VAR lehreKoenigsrennenOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 VAR endeAkt1Gesehen = false
 // Aus cedar-creek-bibliothek.ink: die Nacht vor dem Auswärtsspiel, danach ist Samstag.
@@ -588,7 +589,7 @@ The first time, I ride with the brakes on. It doesn't count. It's just for learn
     ~ lehreKoenigsrennenOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:skaterJo #stimmung:laechelt
     -> END
-- else: Oops. And I was braking. Just start running, and you'll get there. #sprecher:skaterJo #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Off the board already? The way to the top will still be there.|Oops. And I was braking. Just start running, and you'll get there.} #sprecher:skaterJo #stimmung:nachdenklich
 }
 Now for real? #sprecher:skaterJo #stimmung:laechelt
 + [“For real this time.”]

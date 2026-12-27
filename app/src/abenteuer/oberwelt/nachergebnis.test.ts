@@ -50,6 +50,37 @@ describe("Rückmeldung nach dem Ergebnis", () => {
     expect(geschrieben.at(-1)?.rueckmeldungOffen).toBe(LEKTION);
   });
 
+  // N119 (27.12.2026): Nach „Aufgeben und hierbleiben“ bot Odette die Lehrpartie nie wieder an.
+  it("nach einer abgebrochenen Lehrpartie spricht die Figur, sonst nicht", () => {
+    const danach = "weg-maple-cedar.drache_danach";
+    const stand = {
+      nachErgebnis: "weg-maple-cedar.ereignis_flohmarkt",
+      laufendePartie: "wegMapleCedar.drache#lehre-x",
+      dialogvariablen: {},
+    };
+    const { k, geschrieben } = kern(stand);
+    const daten = { begegnungen: [{ kennung: "wegMapleCedar.drache", danach }] };
+    Object.assign(k, { welt: { daten } });
+    const oeffne = vi.fn();
+    nachErgebnis(k, oeffne).brichPartieAb("wegMapleCedar.drache#lehre-x");
+    expect(oeffne).toHaveBeenCalledWith(danach);
+    expect(geschrieben.at(-1)).toMatchObject({
+      laufendePartie: null,
+      dialogvariablen: { lehrpartieGespielt: true, lehrpartieAusgang: "abgebrochen" },
+    });
+
+    // Ohne `danach` (Blindschach bei Greta und am Varianten-Tisch) spricht, wer sie begonnen hat.
+    const ohne = kern(stand);
+    const greta = vi.fn();
+    nachErgebnis(ohne.k, greta).brichPartieAb("wegCrossroadsPinewood.blindschach#lehre-x");
+    expect(greta).toHaveBeenCalledWith(stand.nachErgebnis);
+
+    const normal = kern(stand);
+    nachErgebnis(normal.k, oeffne).brichPartieAb("wegMapleCedar.drache#x");
+    expect(oeffne).toHaveBeenCalledTimes(1);
+    expect(normal.geschrieben.at(-1)?.nachErgebnis).toBeNull();
+  });
+
   it("vergiss öffnet nichts", () => {
     const { k } = kern({ nachErgebnis: LEKTION });
     const oeffne = vi.fn();

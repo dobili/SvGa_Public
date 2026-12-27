@@ -16,6 +16,7 @@ EXTERNAL beginneAufgaben(runde)
 VAR lehreDreischachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR wegPinewoodGhostTafelBestanden = false
 VAR juniperGetroffen = false
 VAR varianteDreischachGelernt = false
@@ -275,7 +276,7 @@ Beim ersten Mal klettern wir am Seil. Ich halte dich, und es zählt nicht. #spre
     ~ lehreDreischachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:juniper #stimmung:laechelt
     -> END
-- else: Abgerutscht, aber das Seil hält. Achte auf deinen König, jedes Schach zählt. #sprecher:juniper #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Schon wieder unten? Gut so. Man muss nicht jedes Mal bis nach oben.|Abgerutscht, aber das Seil hält. Achte auf deinen König, jedes Schach zählt.} #sprecher:juniper #stimmung:nachdenklich
 }
 Bereit für eine, die zählt? #sprecher:juniper #stimmung:laechelt
 + [„Jetzt richtig.“]

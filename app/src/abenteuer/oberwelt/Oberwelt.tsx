@@ -257,7 +257,7 @@ export function Oberwelt() {
           }
           beiAbbruch={() => {
             partie.brichDeckwahlAb();
-            rueck.vergiss();
+            rueck.brichPartieAb(deckwahl.kennung);
           }}
         />
       )}
@@ -373,27 +373,25 @@ export function Oberwelt() {
           }}
         />
       )}
-      {rundenergebnis && (
+      {rundenergebnis && welt && (
         <Rundenergebniskarte
           ergebnis={rundenergebnis}
-          club={tSpiel(welt?.ort.club?.name ?? "club.mapleFalls.name")}
+          club={tSpiel(welt.ort.club?.name ?? "club.mapleFalls.name")}
           beiNochmal={runden.starteRunde}
           beiWeiter={() => {
             runden.schliesseRundenergebnis();
             // Rückmeldung: runden.json `danach`, sonst der Dialog, der die Runde gestartet hat.
-            const r = welt?.daten.runden.find((x) => x.kennung === rundenergebnis.auftrag.runde);
+            const r = welt.daten.runden.find((x) => x.kennung === rundenergebnis.auftrag.runde);
             rueck.reagiere(r?.danach);
           }}
         />
       )}
       {vorstellung.fenster}
       <Erfolgsmelder stand={stand} daten={welt?.daten ?? null} frei={weltFrei} />
-      <Fortsetzungen
-        dienste={dienste}
-        runden={runden}
-        partie={partie}
-        beiAufgeben={rueck.vergiss}
-      />
+      {/* Erst mit der Welt: „Aufgeben“ braucht ihre Daten für die Rückmeldung (`danach`, N119). */}
+      {(welt || fehler) && (
+        <Fortsetzungen dienste={dienste} runden={runden} partie={partie} rueck={rueck} />
+      )}
     </div>
   );
 }

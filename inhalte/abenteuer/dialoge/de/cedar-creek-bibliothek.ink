@@ -22,6 +22,7 @@ VAR lehreAtomschachOffen = false
 VAR lehreRaeuberschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
 VAR zuegeCedarCreekDexPartie = 0
 VAR serieCedarCreekClubkampf = 0
@@ -857,7 +858,7 @@ Beim ersten Mal drehe ich den Strom runter. Ein Probelauf. Der zählt nicht. #sp
     ~ lehreAtomschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:dex #stimmung:laechelt
     -> END
-- else: Und das bei wenig Strom. Zähl vorher, was mitfliegt. #sprecher:dex #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Probelauf abgebrochen. Macht nichts, dafür ist er da.|Und das bei wenig Strom. Zähl vorher, was mitfliegt.} #sprecher:dex #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:dex #stimmung:laechelt
 + [„Jetzt richtig.“]

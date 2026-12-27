@@ -26,6 +26,7 @@ EXTERNAL gibFund(kennung)
 VAR lehreBlindschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR gretaLehre = false
 VAR held = "Du"
 VAR buchseiten = 0
@@ -411,7 +412,7 @@ Erst eine zum Lernen? Dann spiele ich wie an meinem ersten Tag, und sie zählt n
     ~ lehreBlindschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:ambrose #stimmung:laechelt
     -> END
-- else: Verloren. Beim Lernen darf man das, dafür ist die erste da. #sprecher:ambrose #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Schon genug? An meinem ersten Tag habe ich länger gebraucht, um das einzusehen.|Verloren. Beim Lernen darf man das, dafür ist die erste da.} #sprecher:ambrose #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:ambrose #stimmung:laechelt
 + [„Jetzt richtig.“]

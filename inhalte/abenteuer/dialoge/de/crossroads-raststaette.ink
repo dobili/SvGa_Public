@@ -38,6 +38,7 @@ VAR lehreSchach960Offen = false
 VAR lehreTandemOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 // Setzt die Hülle nach der Blindpartie mit Wendell (14.12.2026).
 VAR ausgangCrossroadsBlindWendell = ""
@@ -237,7 +238,11 @@ Ich glaub, ich geh hin. #sprecher:theo #stimmung:laechelt
 // ---------------------------------------------------------------- Varianten-Tisch
 
 === varianten_tisch ===
-{tischPartie != "": -> tisch_nach_partie}
+// Nur die Blindpartie hat kein `danach` in begegnungen.json (Greta spielt sie auch); alle anderen kommen von
+// selbst nach tisch_nach_partie. Verlassen und aufgegeben: Der Tisch beginnt von vorn (N120, 27.12.2026).
+~ temp blindGespielt = ausgangWegCrossroadsPinewoodBlindschach != "" and ausgangWegCrossroadsPinewoodBlindschach != "abgebrochen"
+{tischPartie == "blindschach" and (blindGespielt or lehrpartieGespielt): -> tisch_nach_partie}
+~ tischPartie = ""
 An einem langen Tisch liegen Bretter in allen Größen, Kisten mit seltsamen Figuren, eine Holzente, ein Drache aus Glas. #sprecher:erzaehler
 Ein Schild: „Varianten-Tisch. Alles erlaubt, nur kein normales Schach.“ #sprecher:erzaehler
 {not (varianteDreischachGelernt or varianteKoenigDerHuegelGelernt or varianteKoenigsrennenGelernt or varianteDracheGelernt or varianteAtomschachGelernt or varianteEntenschachGelernt or varianteBlindschachGelernt or varianteRaeuberschachGelernt or varianteTandemGelernt or varianteFalkeUndBisonGelernt or varianteSchach960Gelernt or varianteNebelschachGelernt):
@@ -507,7 +512,7 @@ Erst ein Probebrief. Ein Probebrief. Ich schreibe einfache Züge, und er zählt 
     ~ lehreBlindschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:wendell #stimmung:laechelt
     -> END
-- else: Verschrieben. Das geht allen so, beim ersten Brief. #sprecher:wendell #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Zurück an den Absender. Zurück an den Absender. Das macht nichts.|Verschrieben. Das geht allen so, beim ersten Brief.} #sprecher:wendell #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:wendell #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -528,15 +533,31 @@ Erst eine zum Lernen? Dann spiele ich wie an meinem ersten Tag, und sie zählt n
     -> END
 
 === lehre_tisch_danach ===
-~ tischPartie = ""
 {lehrpartieAusgang:
 - "sieg": Gewonnen. Siehst du, neue Regeln beißen nicht. #sprecher:ambrose #stimmung:froh
 - "remis": Remis. Für den ersten Tag mit einer neuen Regel ist das viel. #sprecher:ambrose #stimmung:laechelt
 - "abgebrochen":
+    // Das Angebot kommt wieder, für genau die Variante, die abgebrochen wurde.
+    {tischPartie:
+    - "blindschach": ~ lehreBlindschachOffen = true
+    - "schach960": ~ lehreSchach960Offen = true
+    - "dreischach": ~ lehreDreischachOffen = true
+    - "atomschach": ~ lehreAtomschachOffen = true
+    - "koenigDerHuegel": ~ lehreKoenigDerHuegelOffen = true
+    - "koenigsrennen": ~ lehreKoenigsrennenOffen = true
+    - "raeuberschach": ~ lehreRaeuberschachOffen = true
+    - "nebelschach": ~ lehreNebelschachOffen = true
+    - "entenschach": ~ lehreEntenschachOffen = true
+    - "falkeUndBison": ~ lehreFalkeUndBisonOffen = true
+    - "drache": ~ lehreDracheOffen = true
+    - "tandem": ~ lehreTandemOffen = true
+    }
+    ~ tischPartie = ""
     Kein Problem. Der Tisch läuft nicht weg. #sprecher:ambrose #stimmung:laechelt
     -> END
-- else: Verloren. Beim Lernen darf man das, dafür ist die erste da. #sprecher:ambrose #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Schon genug? An meinem ersten Tag habe ich länger gebraucht, um das einzusehen.|Verloren. Beim Lernen darf man das, dafür ist die erste da.} #sprecher:ambrose #stimmung:nachdenklich
 }
+~ tischPartie = ""
 Jetzt aber richtig? #sprecher:ambrose #stimmung:laechelt
 + [„Jetzt richtig.“]
     -> tisch_wahl

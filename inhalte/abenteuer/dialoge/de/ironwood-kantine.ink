@@ -26,6 +26,7 @@ EXTERNAL gibKarte(kennung)
 VAR lehreRaeuberschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR endeIronwoodMama = ""
 VAR serieIronwoodClubkampf = 0
 VAR zuegeIronwoodClubkampf = 0
@@ -889,7 +890,7 @@ Beim ersten Mal baue ich mit weichem Beton. Zum Lernen, das zählt nicht. #sprec
     ~ lehreRaeuberschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:priya #stimmung:laechelt
     -> END
-- else: Jetzt habe ich trotz weichem Beton gewonnen. Schau, was du schlagen musst, bevor du ziehst. #sprecher:priya #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Baustopp? In Ordnung. Der Beton ist ja noch weich.|Jetzt habe ich trotz weichem Beton gewonnen. Schau, was du schlagen musst, bevor du ziehst.} #sprecher:priya #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:priya #stimmung:laechelt
 + [„Jetzt richtig.“]

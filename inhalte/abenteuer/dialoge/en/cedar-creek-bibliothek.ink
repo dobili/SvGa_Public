@@ -22,6 +22,7 @@ VAR lehreAtomschachOffen = false
 VAR lehreRaeuberschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
 VAR zuegeCedarCreekDexPartie = 0
 VAR serieCedarCreekClubkampf = 0
@@ -845,7 +846,7 @@ The first time, I'll turn the power down. A test run. It doesn't count. #spreche
     ~ lehreAtomschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:dex #stimmung:laechelt
     -> END
-- else: And that was on low power. Before you capture, count what blows up with it. #sprecher:dex #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Test run stopped. That's okay, that's what it's for.|And that was on low power. Before you capture, count what blows up with it.} #sprecher:dex #stimmung:nachdenklich
 }
 Now for real? #sprecher:dex #stimmung:laechelt
 + [“For real this time.”]

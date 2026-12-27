@@ -16,6 +16,7 @@ EXTERNAL beginneAufgaben(runde)
 VAR lehreDreischachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR wegPinewoodGhostTafelBestanden = false
 VAR juniperGetroffen = false
 VAR varianteDreischachGelernt = false
@@ -275,7 +276,7 @@ The first time, we climb with a rope. I've got you, and it doesn't count. #sprec
     ~ lehreDreischachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:juniper #stimmung:laechelt
     -> END
-- else: You slipped, but the rope holds. Watch your king. Every check counts. #sprecher:juniper #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Back down already? Good. You don't have to go all the way up every time.|You slipped, but the rope holds. Watch your king. Every check counts.} #sprecher:juniper #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:juniper #stimmung:laechelt
 + [“For real this time.”]

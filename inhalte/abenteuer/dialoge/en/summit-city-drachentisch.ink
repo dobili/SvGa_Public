@@ -10,6 +10,7 @@ EXTERNAL beginneLehrpartie(begegnung)
 VAR lehreDracheOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "You"
 VAR tillyGetroffen = false
 // Aus weg-maple-cedar.ink: Wer den Drachen von Odette kennt, hörte von Tilly nur die Sage (27.12.2026).
@@ -186,7 +187,7 @@ Ines. All day I take people up and down. In the evening I want someone else to d
     ~ lehreDracheOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:sol #stimmung:laechelt
     -> END
-- else: Even the easy trail has rocks. Don't bring the dragon out too early. #sprecher:sol #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":You turned back. On a mountain, that's never wrong.|Even the easy trail has rocks. Don't bring the dragon out too early.} #sprecher:sol #stimmung:nachdenklich
 }
 And now a real one? #sprecher:sol #stimmung:laechelt
 + [“For real this time.”]
@@ -214,7 +215,7 @@ You're new, so I'm not allowed to try to win right away. We'll just practice, an
     ~ lehreDracheOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:tilly #stimmung:laechelt
     -> END
-- else: I wasn't even trying to win! Honest! #sprecher:tilly #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":You're stopping? But I was being extra nice!|I wasn't even trying to win! Honest!} #sprecher:tilly #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:tilly #stimmung:laechelt
 + [“For real this time.”]
@@ -242,7 +243,7 @@ Nobody goes into the mine alone on their first day. I'll walk ahead slowly, and 
     ~ lehreDracheOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:emmettBramwell #stimmung:laechelt
     -> END
-- else: Wrong turn. Next time you'll know the tunnel. #sprecher:emmettBramwell #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Back to the daylight? That's fine too. The mine will still be there.|Wrong turn. Next time you'll know the tunnel.} #sprecher:emmettBramwell #stimmung:nachdenklich
 }
 Now for real? #sprecher:emmettBramwell #stimmung:laechelt
 + [“For real this time.”]
@@ -270,7 +271,7 @@ The first ride is free. I'll go slowly, and it doesn't count. #sprecher:inesHarr
     ~ lehreDracheOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:inesHarrow #stimmung:laechelt
     -> END
-- else: You stayed at the bottom, and I was going slowly. Keep your dragon ready. #sprecher:inesHarrow #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Getting off early? You can only do that on the practice ride.|You stayed at the bottom, and I was going slowly. Keep your dragon ready.} #sprecher:inesHarrow #stimmung:nachdenklich
 }
 And now a real one? #sprecher:inesHarrow #stimmung:laechelt
 + [“For real this time.”]

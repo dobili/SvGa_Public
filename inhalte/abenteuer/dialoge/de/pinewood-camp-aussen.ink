@@ -5,6 +5,7 @@ VAR lehreRaeuberschachOffen = false
 VAR lehreTandemOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR fernpartieGespielt = false
 // Ort: Pinewood Camp am See im Red-Giants-Nationalpark (Akt 4): Hütten, Lagerfeuerplatz, Kanus,
 // Kiosk (Story-Bibel 27.3, Weltbeschreibung 5.12, O3).
@@ -578,7 +579,7 @@ Neue im Camp bekommen eine Proberunde! Ich verliere so schlecht ich kann, und si
     ~ lehreRaeuberschachOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:ezra #stimmung:laechelt
     -> END
-- else: Hoppla, gewinnen wollte ich gar nicht. Schau, was du schlagen musst, bevor du ziehst. #sprecher:ezra #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Aufgegeben? In der Proberunde ist das erlaubt. Nur heute.|Hoppla, gewinnen wollte ich gar nicht. Schau, was du schlagen musst, bevor du ziehst.} #sprecher:ezra #stimmung:nachdenklich
 }
 Jetzt aber richtig? #sprecher:ezra #stimmung:laechelt
 + [„Jetzt richtig.“]
@@ -606,7 +607,7 @@ Erst eine Proberunde? Alle spielen gemütlich, und keiner schreibt mit. #spreche
     ~ lehreTandemOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:sam #stimmung:laechelt
     -> END
-- else: Verloren, und das war nur zum Warmwerden. Gib mir Springer, die springen überall rein. #sprecher:sam #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Wir hören auf? Schade, ich war gerade warmgespielt.|Verloren, und das war nur zum Warmwerden. Gib mir Springer, die springen überall rein.} #sprecher:sam #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:sam #stimmung:laechelt
 + [„Jetzt richtig.“]

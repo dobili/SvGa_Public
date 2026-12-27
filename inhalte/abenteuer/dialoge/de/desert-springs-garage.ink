@@ -28,6 +28,7 @@ EXTERNAL gibKarte(kennung)
 VAR lehreKoenigsrennenOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Die Figur hat den Helden angesprochen, nicht umgekehrt (App: regeln/ansprechen.ts, 25.11.2026).
 // Partie gegen Tomás nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Dot nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
@@ -740,7 +741,7 @@ Beim ersten Mal lasse ich meinen König bummeln, Liebes. Es zählt nicht, es ist
     ~ lehreKoenigsrennenOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:dot #stimmung:laechelt
     -> END
-- else: Ach je. Dabei habe ich so gebummelt. #sprecher:dot #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Schon müde, Liebes? Mein König war gerade erst losgelaufen.|Ach je. Dabei habe ich so gebummelt.} #sprecher:dot #stimmung:nachdenklich
 }
 Bereit für eine, die zählt? #sprecher:dot #stimmung:laechelt
 + [„Jetzt richtig.“]

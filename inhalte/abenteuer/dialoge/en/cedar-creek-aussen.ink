@@ -27,6 +27,7 @@ EXTERNAL oeffneLaden(laden)
 VAR lehreRaeuberschachOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Wer mit {held} geht (regeln/gefolge.ts); die Heimfahrt im Bus beendet Junos Begleitung.
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
@@ -1007,7 +1008,7 @@ The first time, I'll lose extra slowly. So you can see how it works. It won't go
     ~ lehreRaeuberschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:ivy #stimmung:laechelt
     -> END
-- else: Oh. I was trying to lose slowly. And then I won by accident. #sprecher:ivy #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Stopping already? I hadn't even finished losing yet.|Oh. I was trying to lose slowly. And then I won by accident.} #sprecher:ivy #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:ivy #stimmung:laechelt
 + [“For real this time.”]

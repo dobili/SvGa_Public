@@ -31,6 +31,7 @@ EXTERNAL gibFund(kennung)
 VAR lehreDracheOffen = false
 VAR lehrpartieGespielt = false
 VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 VAR stunde = 12
 VAR begleiter = ""
@@ -792,7 +793,7 @@ Beim ersten Mal lasse ich meinen Drachen halb schlafen. Zum Lernen, das zählt n
     ~ lehreDracheOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:odette #stimmung:laechelt
     -> END
-- else: Er ist im Schlaf gewandert. Das macht er manchmal. #sprecher:odette #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Schon genug? Mein Drache schläft noch.|Er ist im Schlaf gewandert. Das macht er manchmal.} #sprecher:odette #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:odette #stimmung:laechelt
 + [„Jetzt richtig.“]

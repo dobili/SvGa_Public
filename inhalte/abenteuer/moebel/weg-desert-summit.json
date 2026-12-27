@@ -196,16 +196,15 @@
       "untergrund": "gras"
     },
     "wds6Warnschild": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Sign_5.png",
+      "quelle": "spiel/eigene/warnschild_kurve.png",
       "breite": 16,
       "hoehe": 32,
       "kollision": true,
       "art": "schild",
       "blick": "unten",
       "zustand": "gebraucht",
-      "stil": "natur",
-      "maske_fein": ["....", "....", "....", "....", "....", "....", "####", "###."],
-      "untergrund": "gras"
+      "stil": "modern",
+      "maske_fein": ["....", "....", "....", "....", "....", "....", ".##.", ".##."]
     },
     "wds6Holzstapel": {
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Trunk_Load_Big_Vertical_16x16.png",
@@ -227,11 +226,21 @@
       ]
     },
     "wds6Quelle": {
-      "quelle": "spiel/eigene/pfuetze_fels_gross.png",
+      "quelle": "spiel/eigene/quelle_steintrog.png",
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
-      "ebene": "boden",
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "..########..",
+        ".##########.",
+        ".##########.",
+        ".##########."
+      ],
+      "sortierlinie": 1,
       "art": "wasser",
       "zustand": "alt",
       "stil": "natur"

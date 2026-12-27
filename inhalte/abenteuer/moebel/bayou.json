@@ -1,5 +1,18 @@
 {
   "moebel": {
+    "by27RuderbootSumpf": {
+      "quelle": "spiel/eigene/ruderboot_sumpf.png",
+      "lauf": "waagrecht",
+      "breite": 80,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "boot",
+      "blick": "links",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "begehbar": true,
+      "begehbar_grund": "liegt im Wasser, dort läuft niemand"
+    },
     "by6StegQuer2": {
       "quelle": "spiel/eigene/bruecke_fuss_quer_2.png",
       "lauf": "waagrecht",

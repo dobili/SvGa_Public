@@ -24,7 +24,7 @@
     "gc7Absperrbock": {
       "quelle": "spiel/eigene/absperrbock_gesperrt.png",
       "sortierlinie": 24,
-      "breite": 32,
+      "breite": 36,
       "hoehe": 32,
       "kollision": true,
       "art": "zaun",

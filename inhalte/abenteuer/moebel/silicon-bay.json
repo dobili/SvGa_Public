@@ -1513,7 +1513,7 @@
       "lauf": "waagrecht",
       "verbund": "gleis",
       "varianten": {
-        "senkrecht": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Rail_Modular_Vertical.png"
+        "senkrecht": "spiel/eigene/gleis_senkrecht_sauber.png"
       },
       "breite": 16,
       "hoehe": 32,
@@ -1530,7 +1530,7 @@
       "lauf": "waagrecht",
       "verbund": "gleis",
       "varianten": {
-        "senkrecht": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Rail_Modular_Vertical.png"
+        "senkrecht": "spiel/eigene/gleis_senkrecht_sauber.png"
       },
       "breite": 16,
       "hoehe": 32,
@@ -2131,8 +2131,19 @@
         "########"
       ]
     },
+    "sb27TreppeStein": {
+      "ebene": "boden",
+      "quelle": "spiel/eigene/treppe_stein.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": false,
+      "richtung": "hoch",
+      "art": "treppe",
+      "zustand": "gebraucht",
+      "stil": "klassisch"
+    },
     "sb5VitrineHale": {
-      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/22_Museum_Black_Shadow_Singles_16x16/Museum_Black_Shadow_Singles_137.png",
+      "quelle": "spiel/eigene/vitrine_hale.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

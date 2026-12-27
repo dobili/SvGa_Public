@@ -682,7 +682,7 @@
       "lauf": "waagrecht",
       "verbund": "gleis",
       "varianten": {
-        "senkrecht": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Rail_Modular_Vertical.png"
+        "senkrecht": "spiel/eigene/gleis_senkrecht_sauber.png"
       },
       "breite": 16,
       "hoehe": 32,
@@ -1460,7 +1460,7 @@
       "stil": "industrie"
     },
     "wc14GleisSenkrecht": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Brown_Rail_Modular_Vertical.png",
+      "quelle": "spiel/eigene/gleis_senkrecht_sauber.png",
       "lauf": "senkrecht",
       "verbund": "gleis",
       "varianten": {
@@ -1475,7 +1475,7 @@
       "stil": "industrie"
     },
     "wc14BahnsteigTreppe": {
-      "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Stairs_1.png",
+      "quelle": "spiel/eigene/treppe_stein.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": false,

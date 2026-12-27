@@ -45,6 +45,7 @@ VAR varianteDracheGelernt = false
 VAR dracheVonOdette = false
 VAR drachenschuppeGefunden = false
 VAR raeuberVonZwillingen = false
+VAR atomVonDex = false
 VAR varianteAtomschachGelernt = false
 VAR varianteEntenschachGelernt = false
 VAR varianteBlindschachGelernt = false
@@ -240,7 +241,7 @@ What you already know: #sprecher:erzaehler
     Chess with the Dragon, {dracheVonOdette and not drachenschuppeGefunden:from Odette's yard sale|from the festival in Summit City}. The glass dragon waits beside the board for its moment. #sprecher:erzaehler
 }
 {varianteAtomschachGelernt:
-    Atomic Chess, {bellGetroffen:from Bell at the geyser|from the academy in Silicon Bay}. One board is already missing half its center. #sprecher:erzaehler
+    Atomic Chess, {bellGetroffen:from Bell at the geyser|{atomVonDex:from Dex in Cedar Creek|from the academy in Silicon Bay}}. One board is already missing half its center. #sprecher:erzaehler
 }
 {varianteEntenschachGelernt:
     Duck Chess, from Ray on the prairie. The wooden duck sits right on e4 and won't budge. #sprecher:erzaehler
@@ -263,6 +264,10 @@ What you already know: #sprecher:erzaehler
 {varianteSchach960Gelernt:
     Chess960, from Mabel at the music hall. A die lies beside the board, and the back rank is all jumbled. #sprecher:erzaehler
 }
+-> tisch_wahl
+
+// Die Auswahl allein: auch gleich nach einer Partie, ohne den Auftakt noch einmal (27.12.2026).
+=== tisch_wahl ===
 // Der Tisch ist Kulisse: Die Sätze zeigen, was dort gespielt wird, ohne ein Versprechen an den
 // Spieler („Kommt bald“). Spielbar gegen Ambrose: Blindschach, Schach960 und seit 26.11.2026 die
 // Regelvarianten Drei-Schach, Atomschach, König der Hügel, Königsrennen und Räuberschach, dazu
@@ -365,8 +370,7 @@ What you already know: #sprecher:erzaehler
     - "remis": A draw. Slick will claim he won. Let him. #sprecher:ambrose #stimmung:laechelt
     - else: Lost, and that's on me. I brooded over my board too long. #sprecher:ambrose #stimmung:nachdenklich
     }
-    The table will still be here when you feel like another. #sprecher:ambrose #stimmung:laechelt
-    -> END
+    -> tisch_nochmal
 }
 {regelvariante:
     {ausgang:
@@ -374,16 +378,21 @@ What you already know: #sprecher:erzaehler
     - "remis": A draw. New rules, old man, young opponent. That's fair. #sprecher:ambrose #stimmung:laechelt
     - else: New rules, old habits. You played as if it were ordinary chess. #sprecher:ambrose #stimmung:nachdenklich
     }
-    The table will still be here when you feel like another. #sprecher:ambrose #stimmung:laechelt
-    -> END
+    -> tisch_nochmal
 }
 {ausgang:
 - "sieg": {blind:Beaten, and neither of us saw the board. You carried it in your head.|The pieces stood in strange places, and you still found a plan.} #sprecher:ambrose #stimmung:froh
 - "remis": {blind:A draw in the dark. That's more than most manage in the light.|A draw. An old man relearns, and you learn along with him.} #sprecher:ambrose #stimmung:laechelt
 - else: {blind:In your head a piece slips easily. Quietly recite the position to yourself after every move.|Strange back rank, strange plans. First see where your king will be safe.} #sprecher:ambrose #stimmung:nachdenklich
 }
-The table will still be here when you feel like another. #sprecher:ambrose #stimmung:laechelt
--> END
+-> tisch_nochmal
+
+=== tisch_nochmal ===
+Another one? The table isn't going anywhere. #sprecher:ambrose #stimmung:laechelt
++ [“Another one.”]
+    -> tisch_wahl
++ [“That's enough for today.”]
+    -> END
 
 // ---------------------------------------------------------------- Fund
 

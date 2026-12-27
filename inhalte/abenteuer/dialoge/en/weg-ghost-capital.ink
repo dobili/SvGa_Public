@@ -149,7 +149,7 @@ The captains played it here while they waited for better weather. The king has t
         He tears a page out of his logbook and writes something on it: {endeWegGhostCapitalKoenigDerHuegel == "matt":“Today a king went down in the storm.”|“Today the king came into harbor.”} #sprecher:erzaehler
         ~ gibFund("logbuchSeite")
     }
-    -> END
+    -> abe_angebot
 - "remis":
     Nobody in harbor. Then you'll both wait for better weather. #sprecher:abe #stimmung:laechelt
     -> abe_angebot

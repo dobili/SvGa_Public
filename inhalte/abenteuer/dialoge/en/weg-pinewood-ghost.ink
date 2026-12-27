@@ -64,7 +64,7 @@ A game? The board's down on the ledge, and the echo is free. #sprecher:juniper #
         Here, my old carabiner. Three notches, one for each echo. #sprecher:juniper #stimmung:froh
         ~ gibFund("echoKarabiner")
     }
-    -> END
+    -> juniper_angebot
 - "remis":
     No third echo, for either of us. The canyon is disappointed. #sprecher:juniper #stimmung:laechelt
     -> juniper_angebot

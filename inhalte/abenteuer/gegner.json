@@ -280,12 +280,22 @@
       ]
     },
     {
+      "kennung": "cedarCreek.dexAtomschach",
+      "name": "figur.dex.name",
+      "rolle": "story",
+      "portraet": "portraets/dex.svg",
+      "staerke": { "art": "aktuell", "versatz": -180 },
+      "stil": "angreifer",
+      "eroeffnung": { "art": "frei" },
+      "steckbrief": [{ "art": "stil", "wert": "angreifer" }]
+    },
+    {
       "kennung": "cedarCreek.ivy",
       "name": "figur.ivy.name",
       "rolle": "story",
       "temperament": "frech",
       "portraet": "portraets/ivy.svg",
-      "staerke": { "art": "aktuell", "versatz": -250 },
+      "staerke": { "art": "aktuell", "versatz": -180 },
       "stil": "angreifer",
       "eroeffnung": { "art": "frei" },
       "steckbrief": [{ "art": "stil", "wert": "angreifer" }]
@@ -1904,6 +1914,17 @@
           "wert": "verteidiger"
         }
       ]
+    },
+    {
+      "kennung": "wegMapleCedar.odette",
+      "name": "figur.odette.name",
+      "rolle": "story",
+      "temperament": "verschmitzt",
+      "portraet": "portraets/odette.svg",
+      "staerke": { "art": "aktuell", "versatz": -150 },
+      "stil": "taktiker",
+      "eroeffnung": { "art": "frei" },
+      "steckbrief": [{ "art": "stil", "wert": "taktiker" }]
     },
     {
       "kennung": "wegGhostCapital.odette",

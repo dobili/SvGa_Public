@@ -85,23 +85,26 @@ Schach gibt es nicht, weil du den Angreifer oft gar nicht siehst. Wer den König
     -> nebelhorn
 - else:
     Mein König stand die ganze Zeit hinter dem Schilf. Du hast ihn nie gesehen. #sprecher:theron #stimmung:lacht
-    Noch eine Partie? {tageszeit == "morgen":Der Nebel bleibt noch eine Weile.|Den Nebel denken wir uns wieder dazu.} #sprecher:theron #stimmung:laechelt
-    + [„Noch einmal.“]
-        ~ beginnePartie("bayou.nebelschach")
-        -> END
-    + [„Nicht jetzt.“]
-        -> END
+    -> nochmal
 }
 
 = nebelhorn
-{nebelhornGeschenkt: -> END}
+{nebelhornGeschenkt: -> nochmal}
 ~ nebelhornGeschenkt = true
 // Plausibilität (11.12.2026): Theron hat ein neues Horn; das alte gibt er nach der Nebelpartie her.
 Er reicht dir ein verbeultes Horn vom Luftboot. #sprecher:erzaehler
 Das alte. Am Boot hängt seit dem Sommer ein neues, das hier klingt schief. Wer im Nebel so spielt wie du, soll eins haben. #sprecher:theron #stimmung:laechelt
 Im Nebel ruft man, statt zu sehen. Dann antworten die anderen, und du weißt, wo sie sind. #sprecher:theron #stimmung:laechelt
 ~ gibFund("nebelhorn")
--> END
+-> nochmal
+
+= nochmal
+Noch eine Partie? {tageszeit == "morgen":Der Nebel bleibt noch eine Weile.|Den Nebel denken wir uns wieder dazu.} #sprecher:theron #stimmung:laechelt
++ [„Noch einmal.“]
+    ~ beginnePartie("bayou.nebelschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
 
 === nebel ===
 {bayouNebelGesehen:

@@ -117,16 +117,21 @@ It's very good. I just wanted to tell you. #sprecher:ambrose #stimmung:friedlich
 ~ ezraGetroffen = true
 In front of you stands a young man with a guitar on his back and a whistle around his neck. #sprecher:erzaehler
 {lebendschachBelohnt:There you are! Our king from the woods.|Ezra, I'm the counselor here. You're the chess kid everyone's talking about?} Tonight there's {lagerfeuerGesehen:another|a} campfire. #sprecher:ezra #stimmung:froh
--> ezra_regeln
+-> ezra_regeln(varianteRaeuberschachGelernt)
 
-=== ezra_regeln ===
+// `kennt`: {held} hat Räuberschach schon gelernt (Zwillinge in Cedar Creek, Priya); dann nur ein Satz.
+=== ezra_regeln(kennt) ===
 ~ varianteRaeuberschachGelernt = true
 ~ varianteTandemGelernt = true
 Ezra has a guitar that's missing two strings. #sprecher:erzaehler
 Bughouse! Two against two! #sprecher:ezra #stimmung:lacht
 Whatever your partner captures goes into your hand, and you can drop it on the board! Anyone who talks gets tickled! #sprecher:ezra #stimmung:lacht
-And Losing Chess: whoever loses everything wins. Capturing is compulsory. #sprecher:ezra #stimmung:laechelt
-The first one with no pieces left is the winner. #sprecher:ezra #stimmung:laechelt
+{kennt:
+    And Losing Chess! You know it already, I can tell. Everyone who's been here takes it home. #sprecher:ezra #stimmung:lacht
+- else:
+    And Losing Chess: whoever loses everything wins. Capturing is compulsory. #sprecher:ezra #stimmung:laechelt
+    The first one with no pieces left is the winner. #sprecher:ezra #stimmung:laechelt
+}
 -> ezra_angebot
 
 // Räuberschach wirklich spielen (Auftrag des Hauptchats, 26.11.2026); Tandem folgt (mittel-4).
@@ -148,7 +153,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
         He presses a wooden pawn from the campfire box into your hand. One side is scorched black. #sprecher:erzaehler
         ~ gibFund("raeuberHolzfigur")
     }
-    -> END
+    -> ezra_angebot
 - "remis":
     A draw in Losing Chess. That's rare. I'll write that down. #sprecher:ezra #stimmung:laechelt
     -> ezra_angebot
@@ -166,7 +171,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
     ~ beginnePartie("pinewoodCamp.raeuberschach")
     -> END
 + [“Explain the campfire rules to me again.”]
-    -> ezra_regeln
+    -> ezra_regeln(false)
 + [“See you later.”]
     -> END
 
@@ -338,21 +343,24 @@ Another round of Bughouse? I'll take the board next to you. #sprecher:sam #stimm
     -> tandemliste
 - else:
     Dex and Mae high-five. Sam shrugs. #sprecher:erzaehler
-    Rematch? I just need one knight, then the board's ours. #sprecher:sam #stimmung:lacht
-    + [“Rematch!”]
-        ~ beginnePartie("pinewoodCamp.tandem")
-        -> END
-    + [“Tomorrow.”]
-        -> END
+    -> nochmal
 }
 
 = tandemliste
-{tandemlisteGeschenkt: -> END}
+{tandemlisteGeschenkt: -> nochmal}
 ~ tandemlisteGeschenkt = true
 Ezra tears a sheet from his notepad and presses it into your hand: lines for wins, circles for tickles. #sprecher:erzaehler
 The circles win. Always. #sprecher:ezra #stimmung:lacht
 ~ gibFund("tandemliste")
--> END
+-> nochmal
+
+= nochmal
+Another round? I just need one knight, then the board's ours. #sprecher:sam #stimmung:lacht
++ [“Another one!”]
+    ~ beginnePartie("pinewoodCamp.tandem")
+    -> END
++ [“Tomorrow.”]
+    -> END
 
 // ---------------------------------------------------------------- Hollis im Wald (Szene 96)
 

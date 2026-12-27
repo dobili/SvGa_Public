@@ -168,6 +168,8 @@ Am Feuer sitzen Gretas Freunde. Spieleabend. #sprecher:erzaehler #szenenbild:aus
 + {not abschiedGesehen} [Noch eine Partie blind]
     ~ beginnePartie("wegCrossroadsPinewood.blindschach")
     -> END
++ {abschiedGesehen or (spieleabendTag and stunde >= 18 and stunde < 23)} [„Spielst du blind gegen mich?“]
+    -> greta_angebot
 + [„Ich wandere weiter.“]
     Gute Wanderung. Die Bären sind satt um diese Zeit – meistens. #sprecher:greta #stimmung:lacht
     -> END

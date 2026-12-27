@@ -49,6 +49,9 @@ VAR held = "Du"
 VAR linGetroffen = false
 VAR theoGetroffen = false
 VAR varianteAtomschachGelernt = false
+// Aus cedar-creek-bibliothek.ink (27.12.2026): Dex hat es {held} schon beigebracht.
+VAR atomVonDex = false
+VAR theoAtomErzaehlt = false
 VAR ausgangSiliconBayAtomschach = ""
 VAR endeSiliconBayAtomschach = ""
 VAR novaGetroffen = false
@@ -375,10 +378,20 @@ Die Rohdaten liegen unten im Serverraum. Da schließt keiner ab, hier wird ja al
 // Frühe Varianten (Wunsch des Autors, 12.12.2026): Theo hat Atomschach von einer Klassenfahrt zum Geysir
 // mitgebracht (Bell, Weg Summit–Crossroads, Akt 4); dort bleibt alles wie bisher.
 {not varianteAtomschachGelernt: -> theo_atomschach}
+{atomVonDex and not theoAtomErzaehlt: -> theo_atom_kennt}
 {~Du hast deine Genauigkeit um zwei Prozent gesteigert. Nicht schlecht für einen Menschen.|Ich glaube Zahlen, aber ich glaube auch dir. Komisch, oder?|ZERO hat heute wieder gegen sich selbst gewonnen. Ist das ein Sieg?} #sprecher:theo #stimmung:laechelt
 -> theo_atomschach_angebot
 
+=== theo_atom_kennt ===
+~ theoAtomErzaehlt = true
+Theo dreht sich auf seinem Stuhl zu dir um. Auf dem Bildschirm explodiert ein Schachbrett in kleinen Quadraten. #sprecher:erzaehler #schwenk:theo
+Das ist Atomschach. Kennst du bestimmt nicht. #sprecher:theo #stimmung:froh
+* [„Doch. Von Dex in Cedar Creek.“]
+- Dann weißt du ja, dass man vorher zählt. Ich hab jede Explosion in einer Tabelle nachgerechnet. Gegen Bell oben am Geysir verliere ich trotzdem. #sprecher:theo #stimmung:ueberrascht
+-> theo_atomschach_angebot
+
 === theo_atomschach ===
+~ theoAtomErzaehlt = true
 ~ varianteAtomschachGelernt = true
 Theo dreht sich auf seinem Stuhl zu dir um. Auf dem Bildschirm explodiert ein Schachbrett in kleinen Quadraten. #sprecher:erzaehler #schwenk:theo
 Das ist Atomschach. Hab ich auf der Klassenfahrt gelernt, oben am Geysir, von einer Rangerin namens Bell. #sprecher:theo #stimmung:froh

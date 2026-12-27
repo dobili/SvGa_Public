@@ -32,6 +32,7 @@ VAR zwillingeBGesehen = false
 // raeuberVonZwillingen lesen Ironwood (Priya) und Crossroads: Dort kennt {held} es dann schon.
 VAR varianteRaeuberschachGelernt = false
 VAR raeuberVonZwillingen = false
+VAR nadelMapleFalls = 0
 VAR ausgangCedarCreekRaeuberschach = ""
 VAR endeCedarCreekRaeuberschach = ""
 VAR arenaGesehen = false
@@ -892,6 +893,8 @@ Für mich! #sprecher:ivy #stimmung:bitter
 // wer alles verliert. Nur an ihrem Platz auf dem Gehweg. Begegnung cedarCreek.raeuberschach.
 
 === zwillinge_klappbrett ===
+// Erst nach der ersten Clubnadel: Wer gewöhnliche Partien kennt, versteht, was hier andersherum ist.
+{nadelMapleFalls < 1: -> END}
 {raeuberVonZwillingen:
     Räuberschach? Ich verlier bestimmt wieder zuerst. Also gewinn ich. #sprecher:ivy #stimmung:lacht
     + [„Eine Runde.“]
@@ -910,7 +913,7 @@ Es gibt ein Spiel, da streiten wir nie. Da gewinnt, wer alles verliert. #spreche
     -> END
 
 === zwillinge_raeuber_regel ===
-Räuberschach. Wer zuerst keine Figur mehr hat, gewinnt. Und wenn du schlagen kannst, musst du. #sprecher:ivy #stimmung:froh #brett:raeuberschach
+Räuberschach. Hier gilt das Gegenteil von sonst: Wer zuerst keine Figur mehr hat, gewinnt. Und wenn du schlagen kannst, musst du. #sprecher:ivy #stimmung:froh #brett:raeuberschach
 Der Läufer hier muss den Bauern nehmen, ob er will oder nicht. #sprecher:jonah #stimmung:laechelt #brett:raeuberschach
 Schach gibt es nicht. Den König darfst du auch verschenken. #sprecher:ivy #stimmung:lacht
 ->->

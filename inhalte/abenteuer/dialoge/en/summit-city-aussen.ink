@@ -267,18 +267,19 @@ In the evening the lanterns glow over the market square. Around the dragon fount
 
 === drachenfest_regel ===
 ~ drachenregelBrunnen = true
-A girl explains the rule to you without asking whether you want to hear it. #sprecher:erzaehler
 {dracheVonOdette: -> drachenfest_kenne_ich}
+A girl explains the rule to you without asking whether you want to hear it. #sprecher:erzaehler
+Once a year, everyone here plays with the dragon. The dragon moves like a queen and jumps like a knight. #sprecher:erzaehler #brett:drache
 -> drachenfest_sage
 
+// Vom Flohmarkt schon bekannt (27.12.2026): Das Mädchen erzählt die Sage, die Regel sitzt.
 === drachenfest_kenne_ich ===
-* [“I know this one! From Odette.”]
-- “The one with the RV?” The girl's eyes go wide. “She takes a dragon home every year.” #sprecher:erzaehler
-Then she explains it all to you again anyway. #sprecher:erzaehler
+A girl holds a wooden dragon out to you and takes a breath to explain everything. #sprecher:erzaehler
+* [“I know that one! From Odette.”]
+- “The one with the RV?” The girl's eyes go wide. “She takes one home every year. But you don't know the legend!” #sprecher:erzaehler
 -> drachenfest_sage
 
 === drachenfest_sage ===
-Once a year, everyone here plays with the dragon. The dragon moves like a queen and jumps like a knight. #sprecher:erzaehler #brett:drache
 The legend says it led the miners out of the tunnel. That's why it's allowed to do everything. #sprecher:erzaehler
 {not abschiedGesehen:
     A piece that's allowed to do everything. And nobody here thinks that's unfair. #sprecher:ambrose #stimmung:lacht

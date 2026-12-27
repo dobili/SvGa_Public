@@ -120,16 +120,21 @@ Es ist sehr gut. Ich wollte es dir nur sagen. #sprecher:ambrose #stimmung:friedl
 ~ ezraGetroffen = true
 Vor dir steht ein junger Mann mit einer Gitarre auf dem Rücken und einer Pfeife um den Hals. #sprecher:erzaehler
 {lebendschachBelohnt:Da bist du ja! Unser König aus dem Wald.|Ezra, ich bin hier der Betreuer. Du bist das Schachkind, von dem alle reden?} Heute Abend ist {lagerfeuerGesehen:wieder }Lagerfeuer. #sprecher:ezra #stimmung:froh
--> ezra_regeln
+-> ezra_regeln(varianteRaeuberschachGelernt)
 
-=== ezra_regeln ===
+// `kennt`: {held} hat Räuberschach schon gelernt (Zwillinge in Cedar Creek, Priya); dann nur ein Satz.
+=== ezra_regeln(kennt) ===
 ~ varianteRaeuberschachGelernt = true
 ~ varianteTandemGelernt = true
 Ezra hat eine Gitarre, auf der zwei Saiten fehlen. #sprecher:erzaehler
 Tandem! Zwei gegen zwei! #sprecher:ezra #stimmung:lacht
 Was dein Partner schlägt, kriegst du in die Hand und darfst es einsetzen! Wer redet, wird gekitzelt! #sprecher:ezra #stimmung:lacht
-Und Räuberschach: Wer alles verliert, gewinnt. Schlagen ist Pflicht. #sprecher:ezra #stimmung:laechelt
-Wer als Erster keine Figur mehr hat, ist Sieger. #sprecher:ezra #stimmung:laechelt
+{kennt:
+    Und Räuberschach! Das kennst du schon, das sehe ich dir an. Wer hier war, nimmt es mit nach Hause. #sprecher:ezra #stimmung:lacht
+- else:
+    Und Räuberschach: Wer alles verliert, gewinnt. Schlagen ist Pflicht. #sprecher:ezra #stimmung:laechelt
+    Wer als Erster keine Figur mehr hat, ist Sieger. #sprecher:ezra #stimmung:laechelt
+}
 -> ezra_angebot
 
 // Räuberschach wirklich spielen (Auftrag des Hauptchats, 26.11.2026); Tandem folgt (mittel-4).
@@ -151,7 +156,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
         Er drückt dir einen Holzbauern aus der Lagerfeuerkiste in die Hand. Eine Seite ist schwarz. #sprecher:erzaehler
         ~ gibFund("raeuberHolzfigur")
     }
-    -> END
+    -> ezra_angebot
 - "remis":
     Unentschieden im Räuberschach. Das gibt's selten. Das schreib ich mir auf. #sprecher:ezra #stimmung:laechelt
     -> ezra_angebot
@@ -169,7 +174,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
     ~ beginnePartie("pinewoodCamp.raeuberschach")
     -> END
 + [„Erklär mir die Regeln vom Lagerfeuer noch einmal.“]
-    -> ezra_regeln
+    -> ezra_regeln(false)
 + [„Bis nachher.“]
     -> END
 
@@ -343,21 +348,24 @@ Noch eine Runde Tandem? Ich nehm das Brett neben dir. #sprecher:sam #stimmung:fr
     -> tandemliste
 - else:
     Dex und Mae klatschen sich ab. Sam zuckt die Schultern. #sprecher:erzaehler
-    Revanche? Ich brauch nur einen Springer, dann gehört das Brett uns. #sprecher:sam #stimmung:lacht
-    + [„Revanche!“]
-        ~ beginnePartie("pinewoodCamp.tandem")
-        -> END
-    + [„Morgen.“]
-        -> END
+    -> nochmal
 }
 
 = tandemliste
-{tandemlisteGeschenkt: -> END}
+{tandemlisteGeschenkt: -> nochmal}
 ~ tandemlisteGeschenkt = true
 Ezra reißt ein Blatt aus seinem Notizblock und drückt es dir in die Hand: Striche für Siege, Kringel fürs Kitzeln. #sprecher:erzaehler
 Die Kringel gewinnen. Immer. #sprecher:ezra #stimmung:lacht
 ~ gibFund("tandemliste")
--> END
+-> nochmal
+
+= nochmal
+Noch eine Runde? Ich brauch nur einen Springer, dann gehört das Brett uns. #sprecher:sam #stimmung:lacht
++ [„Noch eine!“]
+    ~ beginnePartie("pinewoodCamp.tandem")
+    -> END
++ [„Morgen.“]
+    -> END
 
 // ---------------------------------------------------------------- Hollis im Wald (Szene 96)
 

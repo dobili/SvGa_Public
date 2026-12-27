@@ -375,6 +375,26 @@
       ]
     },
     {
+      "kennung": "atomschach",
+      "konzept": "Atomschach",
+      "konzeptEn": "Atomic Chess",
+      "fen": "rnbqkbnr/1ppp1ppp/p7/4p1N1/8/8/PPPPPPPP/RNBQKB1R w KQkq - 0 3",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [{ "von": "g5", "nach": "f7", "farbe": "rot" }],
+          "felder": [
+            { "feld": "f7", "farbe": "rot" },
+            { "feld": "e8", "farbe": "rot" },
+            { "feld": "f8", "farbe": "rot" },
+            { "feld": "g8", "farbe": "rot" }
+          ]
+        }
+      ],
+      "pruefung": [{ "art": "legal", "bild": 0 }]
+    },
+    {
       "kennung": "drache",
       "konzept": "Drache",
       "konzeptEn": "Dragon",

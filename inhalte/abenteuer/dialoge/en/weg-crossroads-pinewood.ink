@@ -167,6 +167,8 @@ Greta's friends are sitting at the fire. Game night. #sprecher:erzaehler #szenen
 + {not abschiedGesehen} [Another blindfold game]
     ~ beginnePartie("wegCrossroadsPinewood.blindschach")
     -> END
++ {abschiedGesehen or (spieleabendTag and stunde >= 18 and stunde < 23)} [“Will you play me blindfolded?”]
+    -> greta_angebot
 + [“I'll hike on.”]
     Happy hiking. The bears are full this time of year – mostly. #sprecher:greta #stimmung:lacht
     -> END

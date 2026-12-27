@@ -23,6 +23,16 @@ type Fall = readonly [
 ];
 const FAELLE: readonly Fall[] = [
   [
+    "cedar-creek-bibliothek",
+    "dex_atom_danach",
+    "CedarCreekAtomschach",
+    "niederlage",
+    "variante",
+    "matt",
+    /zu nah dran/,
+    /too close/,
+  ],
+  [
     "weg-maple-cedar",
     "drache_danach",
     "WegMapleCedarDrache",

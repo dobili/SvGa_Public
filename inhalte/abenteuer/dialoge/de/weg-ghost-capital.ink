@@ -149,7 +149,7 @@ Die Kapitäne haben das hier gespielt, wenn sie auf besseres Wetter gewartet hab
         Er reißt eine Seite aus seinem Logbuch und schreibt etwas darauf. {endeWegGhostCapitalKoenigDerHuegel == "matt":„Heute ging ein König im Sturm unter.“|„Heute kam der König in den Hafen.“} #sprecher:erzaehler
         ~ gibFund("logbuchSeite")
     }
-    -> END
+    -> abe_angebot
 - "remis":
     Keiner im Hafen. Dann wartet ihr beide auf besseres Wetter. #sprecher:abe #stimmung:laechelt
     -> abe_angebot

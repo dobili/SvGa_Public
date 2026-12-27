@@ -1238,6 +1238,7 @@
     },
     {
       "kennung": "wegDesertSummit.funkschach",
+      "danach": "weg-desert-summit.funkschach_danach",
       "gegner": "wegDesertSummit.mamaBear",
       "farbe": "zufall",
       "format": {
@@ -1870,13 +1871,24 @@
     {
       "kennung": "wegMapleCedar.drache",
       "danach": "weg-maple-cedar.drache_danach",
-      "gegner": "wegGhostCapital.odette",
+      "gegner": "wegMapleCedar.odette",
       "farbe": "zufall",
       "format": { "art": "partie" },
       "startstellung": { "art": "grundstellung" },
       "kartenErlaubt": false,
       "zaehltFuerApp": false,
       "variante": "drache"
+    },
+    {
+      "kennung": "cedarCreek.atomschach",
+      "danach": "cedar-creek-bibliothek.dex_atom_danach",
+      "gegner": "cedarCreek.dexAtomschach",
+      "farbe": "zufall",
+      "format": { "art": "partie" },
+      "startstellung": { "art": "grundstellung" },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "atomschach"
     },
     {
       "kennung": "cedarCreek.raeuberschach",

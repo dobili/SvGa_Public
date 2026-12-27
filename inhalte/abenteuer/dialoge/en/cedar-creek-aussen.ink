@@ -32,6 +32,7 @@ VAR zwillingeBGesehen = false
 // raeuberVonZwillingen lesen Ironwood (Priya) und Crossroads: Dort kennt {held} es dann schon.
 VAR varianteRaeuberschachGelernt = false
 VAR raeuberVonZwillingen = false
+VAR nadelMapleFalls = 0
 VAR ausgangCedarCreekRaeuberschach = ""
 VAR endeCedarCreekRaeuberschach = ""
 VAR arenaGesehen = false
@@ -877,6 +878,8 @@ For me! #sprecher:ivy #stimmung:bitter
 // wer alles verliert. Nur an ihrem Platz auf dem Gehweg. Begegnung cedarCreek.raeuberschach.
 
 === zwillinge_klappbrett ===
+// Erst nach der ersten Clubnadel: Wer gewöhnliche Partien kennt, versteht, was hier andersherum ist.
+{nadelMapleFalls < 1: -> END}
 {raeuberVonZwillingen:
     Losing Chess? I bet I'll lose first again. So I win. #sprecher:ivy #stimmung:lacht
     + [“One game.”]
@@ -895,7 +898,7 @@ There's one game we never fight about. You win by losing everything. #sprecher:j
     -> END
 
 === zwillinge_raeuber_regel ===
-Losing Chess. Whoever runs out of pieces first wins. And if you can capture, you have to. #sprecher:ivy #stimmung:froh #brett:raeuberschach
+Losing Chess. Everything is the other way around: Whoever runs out of pieces first wins. And if you can capture, you have to. #sprecher:ivy #stimmung:froh #brett:raeuberschach
 This bishop has to take the pawn, whether it wants to or not. #sprecher:jonah #stimmung:laechelt #brett:raeuberschach
 There's no check. You can give away your king too. #sprecher:ivy #stimmung:lacht
 ->->

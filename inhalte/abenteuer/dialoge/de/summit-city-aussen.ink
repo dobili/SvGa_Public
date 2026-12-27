@@ -267,18 +267,19 @@ Am Abend leuchten die Laternen über dem Marktplatz. Rund um den Drachenbrunnen 
 
 === drachenfest_regel ===
 ~ drachenregelBrunnen = true
-Ein Mädchen erklärt dir die Regel, ohne zu fragen, ob du sie hören willst. #sprecher:erzaehler
 {dracheVonOdette: -> drachenfest_kenne_ich}
+Ein Mädchen erklärt dir die Regel, ohne zu fragen, ob du sie hören willst. #sprecher:erzaehler
+Einmal im Jahr spielt hier jeder mit dem Drachen. Der Drache zieht wie eine Dame und springt wie ein Springer. #sprecher:erzaehler #brett:drache
 -> drachenfest_sage
 
+// Vom Flohmarkt schon bekannt (27.12.2026): Das Mädchen erzählt die Sage, die Regel sitzt.
 === drachenfest_kenne_ich ===
-* [„Das kenne ich! Von Odette.“]
-- „Die mit dem Wohnmobil?“ Das Mädchen macht große Augen. „Die nimmt jedes Jahr einen Drachen mit.“ #sprecher:erzaehler
-Dann erklärt sie dir trotzdem alles noch einmal. #sprecher:erzaehler
+Ein Mädchen hält dir einen Drachen aus Holz hin und holt Luft, um dir alles zu erklären. #sprecher:erzaehler
+* [„Den kenne ich! Von Odette.“]
+- „Die mit dem Wohnmobil?“ Das Mädchen macht große Augen. „Die nimmt jedes Jahr einen mit. Aber die Sage kennst du nicht!“ #sprecher:erzaehler
 -> drachenfest_sage
 
 === drachenfest_sage ===
-Einmal im Jahr spielt hier jeder mit dem Drachen. Der Drache zieht wie eine Dame und springt wie ein Springer. #sprecher:erzaehler #brett:drache
 Die Sage sagt, er hat die Bergleute aus dem Stollen geführt. Deshalb darf er alles. #sprecher:erzaehler
 {not abschiedGesehen:
     Eine Figur, die alles darf. Und keiner hier findet das ungerecht. #sprecher:ambrose #stimmung:lacht

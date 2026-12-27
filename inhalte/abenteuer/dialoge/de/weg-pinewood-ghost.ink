@@ -64,7 +64,7 @@ Eine Partie? Das Brett steht unten am Vorsprung, das Echo ist umsonst. #sprecher
         Hier, mein alter Karabiner. Drei Kerben, für jedes Echo eine. #sprecher:juniper #stimmung:froh
         ~ gibFund("echoKarabiner")
     }
-    -> END
+    -> juniper_angebot
 - "remis":
     Kein drittes Echo, für keinen. Der Canyon ist enttäuscht. #sprecher:juniper #stimmung:laechelt
     -> juniper_angebot

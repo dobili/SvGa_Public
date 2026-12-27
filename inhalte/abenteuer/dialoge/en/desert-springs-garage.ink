@@ -534,6 +534,9 @@ Will you play on for her, honey? #sprecher:dot #stimmung:nachdenklich
     }
     ~ beginnePartie("desertSprings.dotFernpartie")
     -> END
++ {dotKoenigsrennenErzaehlt} [“I'd rather race kings.”]
+    ~ beginnePartie("desertSprings.koenigsrennen")
+    -> END
 + [“Not now.”]
     That position has waited for years. One more day won't matter. #sprecher:dot #stimmung:nachdenklich
     -> END

@@ -535,6 +535,9 @@ Spielst du für sie weiter, Liebes? #sprecher:dot #stimmung:nachdenklich
     }
     ~ beginnePartie("desertSprings.dotFernpartie")
     -> END
++ {dotKoenigsrennenErzaehlt} [„Lieber ein Königsrennen.“]
+    ~ beginnePartie("desertSprings.koenigsrennen")
+    -> END
 + [„Nicht jetzt.“]
     Die Stellung wartet seit Jahren. Auf einen Tag mehr kommt es nicht an. #sprecher:dot #stimmung:nachdenklich
     -> END

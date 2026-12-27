@@ -1,6 +1,6 @@
 /**
  * Varianten schon in Akt 1 (Wunsch des Autors, 27.12.2026), an den echten Dialogen: Odette bringt den
- * Drachen bei, die Zwillinge das Räuberschach, Jo das Königsrennen gleich beim Kennenlernen. Wer sie
+ * Drachen bei, die Zwillinge das Räuberschach, Dex das Atomschach, Jo das Königsrennen gleich beim Kennenlernen. Wer sie
  * kennt, verliert später nichts: Das Drachenfest in Summit City und Priya in Ironwood erkennen es an.
  * Warum: Vorher übersprang ein gelernter Drache die Szene des Mädchens am Brunnen, und Tilly sagt
  * danach „das Mädchen, das dir die Regel erklärt hat“.
@@ -69,10 +69,35 @@ describe("Varianten in Akt 1", () => {
   it.each(SPRACHEN)("die Zwillinge bieten Räuberschach nur an ihrem Platz an (%s)", (sprache) => {
     const datei = "cedar-creek-aussen";
     const fragt = [/Wer hat|who won/, /Wie geht|How does/];
-    const { text } = sprich(sprache, datei, "zwillinge", { amplatz: true }, fragt);
+    const { text } = sprich(
+      sprache,
+      datei,
+      "zwillinge",
+      { amplatz: true, nadelMapleFalls: 1 },
+      fragt,
+    );
     expect(text).toMatch(/keine Figur mehr hat, gewinnt|out of pieces first wins/);
     const weg = sprich(sprache, datei, "zwillinge", { amplatz: false });
     expect(weg.wahlen).toEqual([]);
+  });
+});
+
+describe("Räuberschach und Atomschach erst nach der ersten Clubnadel", () => {
+  const dex = { dexGetroffen: true, reiheDexBestanden: true };
+  it.each(SPRACHEN)("Dex lässt es erst dann krachen (%s)", (sprache) => {
+    const ohne = sprich(sprache, "cedar-creek-bibliothek", "dex", dex);
+    expect(ohne.wahlen).toEqual([]);
+    const mit = sprich(sprache, "cedar-creek-bibliothek", "dex", { ...dex, nadelMapleFalls: 1 }, [
+      /Zeig mal|Show me/,
+    ]);
+    expect(mit.text).toMatch(/fliegt der König mit|the king goes with it/);
+  });
+
+  it.each(SPRACHEN)("die Zwillinge holen vorher kein Brett heraus (%s)", (sprache) => {
+    const { text } = sprich(sprache, "cedar-creek-aussen", "zwillinge", { amplatz: true }, [
+      /Wer hat|who won/,
+    ]);
+    expect(text).not.toMatch(/Klappbrett|folding board/);
   });
 });
 
@@ -81,13 +106,17 @@ describe("wer sie aus Akt 1 kennt, wird erkannt", () => {
   const brunnen = (sprache: string, v: Dialogvariablen, a: readonly RegExp[] = []) =>
     sprich(sprache, "summit-city-aussen", "drachenfest", { ankunftSummitGesehen: true, ...v }, a);
 
-  it.each(SPRACHEN)("das Mädchen am Brunnen erklärt die Regel trotzdem einmal (%s)", (sprache) => {
-    const { text } = brunnen(sprache, VOM_FLOHMARKT, [/Odette/]);
-    expect(text).toMatch(/Wohnmobil|RV/);
-    expect(text).toMatch(/zieht wie eine Dame|moves like a queen/);
-    const danach = brunnen(sprache, { ...VOM_FLOHMARKT, drachenregelBrunnen: true });
-    expect(danach.text).not.toMatch(/zieht wie eine Dame|moves like a queen/);
-  });
+  it.each(SPRACHEN)(
+    "das Mädchen am Brunnen erzählt dann die Sage statt der Regel (%s)",
+    (sprache) => {
+      const { text } = brunnen(sprache, VOM_FLOHMARKT, [/Odette/]);
+      expect(text).toMatch(/Wohnmobil|RV/);
+      expect(text).toMatch(/Die Sage sagt|The legend says/);
+      expect(text).not.toMatch(/zieht wie eine Dame|moves like a queen/);
+      const danach = brunnen(sprache, { ...VOM_FLOHMARKT, drachenregelBrunnen: true });
+      expect(danach.text).not.toMatch(/Die Sage sagt|The legend says/);
+    },
+  );
 
   it.each(SPRACHEN)(
     "ohne Odette und in alten Spielständen bleibt es, wie es war (%s)",
@@ -112,5 +141,20 @@ describe("wer sie aus Akt 1 kennt, wird erkannt", () => {
     expect(neu.wahlen.join(" ")).toMatch(/Zwillingen|twins/);
     const wieder = priya({ raeuberVonZwillingen: true, ausgangIronwoodRaeuberschach: "sieg" });
     expect(wieder.wahlen).toEqual([]);
+  });
+
+  it.each(SPRACHEN)("Theo und Bell wissen von Dex (%s)", (sprache) => {
+    const dex = { varianteAtomschachGelernt: true, atomVonDex: true };
+    const theo = sprich(sprache, "silicon-bay-akademie", "theo_alltag", dex);
+    expect(theo.wahlen.join(" ")).toMatch(/Dex/);
+    const bell = sprich(sprache, "weg-summit-crossroads", "bell_regel_erstmals", dex);
+    expect(bell.text).toMatch(/Dex/);
+    expect(bell.text).not.toMatch(/Theo/);
+  });
+
+  it.each(SPRACHEN)("Ezra erklärt Räuberschach nur, wem es neu ist (%s)", (sprache) => {
+    const ezra = (v: Dialogvariablen) => sprich(sprache, "pinewood-camp-aussen", "ezra", v).text;
+    expect(ezra({ varianteRaeuberschachGelernt: true })).not.toMatch(/Pflicht|compulsory/);
+    expect(ezra({})).toMatch(/Pflicht|compulsory/);
   });
 });

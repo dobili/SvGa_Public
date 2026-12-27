@@ -5,6 +5,8 @@ EXTERNAL beginnePartie(begegnung)
 
 VAR held = "You"
 VAR tillyGetroffen = false
+// Aus weg-maple-cedar.ink: Wer den Drachen von Odette kennt, hörte von Tilly nur die Sage (27.12.2026).
+VAR dracheVonOdette = false
 VAR emmettGetroffen = false
 VAR inesGetroffen = false
 // Setzt die Hülle nach den Partien (R42).
@@ -23,8 +25,8 @@ VAR abschiedGesehen = false
 === tilly ===
 {tillyGetroffen: -> tilly_angebot}
 ~ tillyGetroffen = true
-A girl in rubber boots kneels on the bench at the dragon table. She's the girl who explained the rule to you. #sprecher:erzaehler
-I'm Tilly. I explained the dragon to you, so now you have to play me. #sprecher:tilly #stimmung:froh
+A girl in rubber boots kneels on the bench at the dragon table. She's the girl who {dracheVonOdette:told you the legend|explained the rule to you}. #sprecher:erzaehler
+I'm Tilly. I {dracheVonOdette:told you about the dragon|explained the dragon to you}, so now you have to play me. #sprecher:tilly #stimmung:froh
 -> tilly_angebot
 
 === tilly_angebot ===

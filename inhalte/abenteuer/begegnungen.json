@@ -1868,6 +1868,28 @@
       "variante": "koenigsrennen"
     },
     {
+      "kennung": "wegMapleCedar.drache",
+      "danach": "weg-maple-cedar.drache_danach",
+      "gegner": "wegGhostCapital.odette",
+      "farbe": "zufall",
+      "format": { "art": "partie" },
+      "startstellung": { "art": "grundstellung" },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "drache"
+    },
+    {
+      "kennung": "cedarCreek.raeuberschach",
+      "danach": "cedar-creek-aussen.zwillinge_raeuber_danach",
+      "gegner": "cedarCreek.ivy",
+      "farbe": "zufall",
+      "format": { "art": "partie" },
+      "startstellung": { "art": "grundstellung" },
+      "kartenErlaubt": false,
+      "zaehltFuerApp": false,
+      "variante": "raeuberschach"
+    },
+    {
       "kennung": "crossroads.koenigsrennen",
       "gegner": "mapleFalls.ambrose",
       "farbe": "zufall",

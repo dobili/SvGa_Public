@@ -375,6 +375,59 @@
       ]
     },
     {
+      "kennung": "drache",
+      "konzept": "Drache",
+      "konzeptEn": "Dragon",
+      "fen": "k7/8/8/8/3D4/8/8/7K w - - 0 1",
+      "zuege": [],
+      "bilder": [
+        {
+          "nach": 0,
+          "pfeile": [],
+          "felder": [
+            { "feld": "b3", "farbe": "gold" },
+            { "feld": "b5", "farbe": "gold" },
+            { "feld": "c2", "farbe": "gold" },
+            { "feld": "c6", "farbe": "gold" },
+            { "feld": "e2", "farbe": "gold" },
+            { "feld": "e6", "farbe": "gold" },
+            { "feld": "f3", "farbe": "gold" },
+            { "feld": "f5", "farbe": "gold" }
+          ],
+          "ziele": [
+            "a1",
+            "d1",
+            "g1",
+            "b2",
+            "d2",
+            "f2",
+            "c3",
+            "d3",
+            "e3",
+            "a4",
+            "b4",
+            "c4",
+            "e4",
+            "f4",
+            "g4",
+            "h4",
+            "c5",
+            "d5",
+            "e5",
+            "b6",
+            "d6",
+            "f6",
+            "a7",
+            "d7",
+            "g7",
+            "d8",
+            "h8"
+          ]
+        }
+      ],
+      "pruefung": [{ "art": "drache", "bild": 0, "feld": "d4" }]
+    },
+    {
       "kennung": "raeuberschach",
       "konzept": "Räuberschach",
       "konzeptEn": "Losing Chess",

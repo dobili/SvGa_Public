@@ -53,6 +53,10 @@ VAR nadelSummitCity = 0
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
 VAR varianteDracheGelernt = false
+// Wer den Drachen schon vom Flohmarkt kennt (Akt 1, weg-maple-cedar.drache_erstmals, 27.12.2026), bekommt
+// das Fest trotzdem ganz: Das Mädchen am Brunnen erklärt die Regel einmal (drachenregelBrunnen).
+VAR dracheVonOdette = false
+VAR drachenregelBrunnen = false
 VAR drachenschuppeGefunden = false
 // Aus summit-city-huette.ink: Nach dem Fest bietet Sol die Drachenpartie auf dem Gipfelfelsen an (13.12.2026).
 VAR drachenfestVorbei = false
@@ -242,7 +246,7 @@ A draw. The pawn didn't make it to the top. #sprecher:sol #stimmung:laechelt
 // Vor dem vierten Abend (Ward: „Unten ist heute das Drachenfest“) wird das Fest erst vorbereitet;
 // das Mädchen erklärt den Drachen schon hier (Lektorat Akt 4, Frage 3).
 === drachenfest_vorbereitung ===
-{varianteDracheGelernt:
+{drachenregelErzaehlt():
     The lanterns are already hanging over the market square. The festival is still a few days off. #sprecher:erzaehler
     -> END
 }
@@ -252,13 +256,29 @@ At the dragon fountain, men are stacking picnic tables, two boys are hanging lan
 
 === drachenfest_erstes_mal ===
 In the evening the lanterns glow over the market square. Around the dragon fountain, twenty boards stand on picnic tables. #sprecher:erzaehler #uhr:abend
-{varianteDracheGelernt: -> drachenfest_schuppe}
+{drachenregelErzaehlt(): -> drachenfest_schuppe}
 ~ varianteDracheGelernt = true
 -> drachenfest_regel
 
+// Hat das Mädchen am Brunnen die Regel schon erklärt? Alte Spielstände kennen drachenregelBrunnen noch
+// nicht; dort heißt „gelernt, aber nicht von Odette“ dasselbe.
+=== function drachenregelErzaehlt() ===
+~ return drachenregelBrunnen or (varianteDracheGelernt and not dracheVonOdette)
+
 === drachenfest_regel ===
+~ drachenregelBrunnen = true
 A girl explains the rule to you without asking whether you want to hear it. #sprecher:erzaehler
-Once a year, everyone here plays with the dragon. The dragon moves like a queen and jumps like a knight. #sprecher:erzaehler
+{dracheVonOdette: -> drachenfest_kenne_ich}
+-> drachenfest_sage
+
+=== drachenfest_kenne_ich ===
+* [“I know this one! From Odette.”]
+- “The one with the RV?” The girl's eyes go wide. “She takes a dragon home every year.” #sprecher:erzaehler
+Then she explains it all to you again anyway. #sprecher:erzaehler
+-> drachenfest_sage
+
+=== drachenfest_sage ===
+Once a year, everyone here plays with the dragon. The dragon moves like a queen and jumps like a knight. #sprecher:erzaehler #brett:drache
 The legend says it led the miners out of the tunnel. That's why it's allowed to do everything. #sprecher:erzaehler
 {not abschiedGesehen:
     A piece that's allowed to do everything. And nobody here thinks that's unfair. #sprecher:ambrose #stimmung:lacht

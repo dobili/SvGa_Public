@@ -280,6 +280,17 @@
       ]
     },
     {
+      "kennung": "cedarCreek.ivy",
+      "name": "figur.ivy.name",
+      "rolle": "story",
+      "temperament": "frech",
+      "portraet": "portraets/ivy.svg",
+      "staerke": { "art": "aktuell", "versatz": -250 },
+      "stil": "angreifer",
+      "eroeffnung": { "art": "frei" },
+      "steckbrief": [{ "art": "stil", "wert": "angreifer" }]
+    },
+    {
       "kennung": "cedarCreek.rosa",
       "name": "figur.rosa.name",
       "rolle": "strasse",

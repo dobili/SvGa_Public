@@ -41,6 +41,10 @@ VAR ezraGetroffen = false
 VAR dotKoenigsrennenErzaehlt = false
 VAR bellGetroffen = false
 VAR varianteDracheGelernt = false
+// Wo {held} Drachen und Räuberschach gelernt hat, wenn schon in Akt 1 (27.12.2026); nur gelesen.
+VAR dracheVonOdette = false
+VAR drachenschuppeGefunden = false
+VAR raeuberVonZwillingen = false
 VAR varianteAtomschachGelernt = false
 VAR varianteEntenschachGelernt = false
 VAR varianteBlindschachGelernt = false
@@ -233,7 +237,7 @@ Was du schon kennst: #sprecher:erzaehler
     Königsrennen, {earlGetroffen:von Earl am Diner|{dotKoenigsrennenErzaehlt:aus Dots Garage in Desert Springs|aus dem Park in Maple Falls}}. Beide Könige stehen unten am Brett und wollen nach ganz oben. #sprecher:erzaehler
 }
 {varianteDracheGelernt:
-    Schach mit dem Drachen, vom Fest in Summit City. Der Glasdrache wartet neben dem Brett auf seinen Einsatz. #sprecher:erzaehler
+    Schach mit dem Drachen, {dracheVonOdette and not drachenschuppeGefunden:von Odettes Flohmarkt|vom Fest in Summit City}. Der Glasdrache wartet neben dem Brett auf seinen Einsatz. #sprecher:erzaehler
 }
 {varianteAtomschachGelernt:
     Atomschach, {bellGetroffen:von Bell am Geysir|aus der Akademie in Silicon Bay}. Auf einem Brett fehlt schon die halbe Mitte. #sprecher:erzaehler
@@ -242,7 +246,7 @@ Was du schon kennst: #sprecher:erzaehler
     Entenschach, von Ray in der Prärie. Die Holzente steht mitten auf e4 und rührt sich nicht. #sprecher:erzaehler
 }
 {varianteRaeuberschachGelernt:
-    Räuberschach, {ezraGetroffen:vom Lagerfeuer im Camp|aus der Kantine in Ironwood}. Auf einem Brett steht keine einzige weiße Figur mehr. Weiß hat gewonnen. #sprecher:erzaehler
+    Räuberschach, {ezraGetroffen:vom Lagerfeuer im Camp|{raeuberVonZwillingen:von den Zwillingen in Cedar Creek|aus der Kantine in Ironwood}}. Auf einem Brett steht keine einzige weiße Figur mehr. Weiß hat gewonnen. #sprecher:erzaehler
 }
 {varianteTandemGelernt:
     Tandem, vom Lagerfeuer im Camp. Zwei Bretter liegen dicht nebeneinander, dazwischen ein Häufchen geschlagener Figuren. #sprecher:erzaehler
@@ -317,7 +321,7 @@ Was du schon kennst: #sprecher:erzaehler
     ~ beginnePartie("crossroads.falkeUndBison")
     -> END
 + {varianteDracheGelernt and not abschiedGesehen} [Schach mit dem Drachen gegen Ambrose]
-    Der Glasdrache. Hol ihn nicht zu früh, sagt Sol. Ich sage: Hol ihn überhaupt, sonst holt ihn der andere. #sprecher:ambrose #stimmung:lacht
+    Der Glasdrache. Hol ihn nicht zu früh, {drachenschuppeGefunden:sagt Sol|sagen die Leute}. Ich sage: Hol ihn überhaupt, sonst holt ihn der andere. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "drache"
     ~ beginnePartie("crossroads.drache")
     -> END

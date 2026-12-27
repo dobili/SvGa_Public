@@ -41,6 +41,10 @@ VAR ezraGetroffen = false
 VAR dotKoenigsrennenErzaehlt = false
 VAR bellGetroffen = false
 VAR varianteDracheGelernt = false
+// Wo {held} Drachen und Räuberschach gelernt hat, wenn schon in Akt 1 (27.12.2026); nur gelesen.
+VAR dracheVonOdette = false
+VAR drachenschuppeGefunden = false
+VAR raeuberVonZwillingen = false
 VAR varianteAtomschachGelernt = false
 VAR varianteEntenschachGelernt = false
 VAR varianteBlindschachGelernt = false
@@ -233,7 +237,7 @@ What you already know: #sprecher:erzaehler
     Racing Kings, {earlGetroffen:from Earl at the diner|{dotKoenigsrennenErzaehlt:from Dot's garage in Desert Springs|from the park in Maple Falls}}. Both kings stand at the bottom of the board, and they want to get all the way up. #sprecher:erzaehler
 }
 {varianteDracheGelernt:
-    Chess with the Dragon, from the festival in Summit City. The glass dragon waits beside the board for its moment. #sprecher:erzaehler
+    Chess with the Dragon, {dracheVonOdette and not drachenschuppeGefunden:from Odette's yard sale|from the festival in Summit City}. The glass dragon waits beside the board for its moment. #sprecher:erzaehler
 }
 {varianteAtomschachGelernt:
     Atomic Chess, {bellGetroffen:from Bell at the geyser|from the academy in Silicon Bay}. One board is already missing half its center. #sprecher:erzaehler
@@ -242,7 +246,7 @@ What you already know: #sprecher:erzaehler
     Duck Chess, from Ray on the prairie. The wooden duck sits right on e4 and won't budge. #sprecher:erzaehler
 }
 {varianteRaeuberschachGelernt:
-    Losing Chess, {ezraGetroffen:from the campfire at the camp|from the cafeteria in Ironwood}. On one board there isn't a single white piece left. White won. #sprecher:erzaehler
+    Losing Chess, {ezraGetroffen:from the campfire at the camp|{raeuberVonZwillingen:from the twins in Cedar Creek|from the cafeteria in Ironwood}}. On one board there isn't a single white piece left. White won. #sprecher:erzaehler
 }
 {varianteTandemGelernt:
     Bughouse, from the campfire at the camp. Two boards lie side by side, a small heap of captured pieces between them. #sprecher:erzaehler
@@ -317,7 +321,7 @@ What you already know: #sprecher:erzaehler
     ~ beginnePartie("crossroads.falkeUndBison")
     -> END
 + {varianteDracheGelernt and not abschiedGesehen} [Chess with the Dragon against Ambrose]
-    The glass dragon. Don't bring it out too early, says Sol. I say: bring it out at all, or the other side will. #sprecher:ambrose #stimmung:lacht
+    The glass dragon. Don't bring it out too early, {drachenschuppeGefunden:says Sol|people say}. I say: bring it out at all, or the other side will. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "drache"
     ~ beginnePartie("crossroads.drache")
     -> END

@@ -71,13 +71,13 @@ richtig hintereinander), `letzte` (vor der letzten Aufgabe der Runde).
 
 **Häufigkeit:** Je Ereignis spricht jemand mit Wahrscheinlichkeit 35 Prozent; danach mindestens vier
 Halbzüge Pause; höchstens sechs Zeilen je Partie. Bei Rätseln höchstens eine Zeile je Aufgabe.
-Ende der Partie und `hinten` sprechen immer. Der Zufall ist je Partie fest (Kennung der Partie als
+Das Ende der Partie spricht immer, `hinten` auch, nur nicht in der Pause nach einer anderen Zeile. Der Zufall ist je Partie fest (Kennung der Partie als
 Startwert), damit Neuladen nichts ändert.
 
-**Wer antwortet:** Der Gegner spricht zu seinen Ereignissen. Ambrose spricht unten nur zu
-`hinten`, `zeitnot`, `falsch` (zweites Mal in Folge) und `hinweis`, und nie, wenn er im Kapitel
-fehlt (`regeln/abwesenheit.ts`). Ambrose verrät nie einen Zug; er erinnert an Werkzeuge des Spiels
-(„Zähl die Angreifer.“, „Was droht er?“).
+**Wer antwortet:** Der Gegner spricht zu seinen Ereignissen, in der Partie selten Ambrose
+(Abschnitt 9); zu einem Ereignis spricht nur einer. In den Rätseln spricht Ambrose unten zu `falsch`
+(zweites Mal in Folge) und `hinweis`, und nie, wenn er im Kapitel fehlt (`regeln/abwesenheit.ts`).
+Ambrose verrät nie einen Zug; in den Rätseln erinnert er an Werkzeuge des Spiels.
 
 ## 4. Charakter
 
@@ -103,7 +103,8 @@ während der Partie und beim ersten falschen Versuch, am Ende ist auch er fair.
 - Eigene Zeilen einer Figur gehen vor: `tisch.figur.<kennung>.<ereignis>.<n>`. So bekommen die
   wichtigen Figuren (Skater Jo, Slick, Big Joe, Mira, Victor) ihre eigene Stimme, ohne dass jede
   Begegnung Momente schreiben muss.
-- Ambroses Zeilen: `tisch.ambrose.<ereignis>.<n>`.
+- Ambroses Zeilen: in den Rätseln `tisch.ambrose.<ereignis>.<n>`, in der Partie
+  `tisch.ambrose.<auslöser>.akt<a>.<n>` (Abschnitt 9).
 - Texte, die der Autor absegnen soll, gelten nach Regel 9 vorerst als abgesegnet.
 
 ## 6. Karten sprechen (Wunsch des Autors, 14.11.2026)
@@ -233,3 +234,43 @@ Gebaut, Widerspruch genügt:
 Offen: Rätselzeilen für die fünf Figuren selbst (sie sprechen in Rätseln mit ihrem Temperament),
 Zeilen für die Vorgabekarten und die Farbwahl, und ob die untere Blase auf kleinen Handys die
 Kartenleiste zu lange verdeckt (Tipp blendet sie aus).
+
+## 9. Ambrose am Brett (27.12.2026)
+
+Ambrose sagt ab und zu etwas zur laufenden Partie, höchstens zweimal, oft gar nicht. Leitsatz: **Kein
+Satz darf ein Tipp sein.** Weiß der Leser danach etwas über die Stellung, das nicht schon sichtbar
+geschehen ist, entfällt er. Deshalb gibt es hier keine Bewertung der Engine (Stufe A).
+
+| Auslöser        | Wann                                                                          | Chance |
+| --------------- | ----------------------------------------------------------------------------- | -----: |
+| `siegInSicht`   | mindestens ein Turm mehr, seit vier Halbzügen                                 |   25 % |
+| `hinten`        | drei Bauerneinheiten zurück, zwei Halbzüge später noch                        |   25 % |
+| `vorne`         | drei Bauerneinheiten vorn, zwei Halbzüge später noch                          |   25 % |
+| `umwandlung`    | der Held wandelt um                                                           |   25 % |
+| `damentausch`   | beide Damen fallen direkt nacheinander                                        |   25 % |
+| `spaeteRochade` | der Held rochiert ab dem 15. eigenen Zug                                      |   25 % |
+| `rochade`       | der Held rochiert früher                                                      |   25 % |
+| `endspiel`      | die Phase hält seit sechs Halbzügen (Kapitel 11)                              |   30 % |
+| `mittelspiel`   | die Phase hält seit sechs Halbzügen                                           |   30 % |
+| `eroeffnung`    | die Partie verlässt die Theorie; genannt wird nur die Familie, bis 30 Zeichen |   25 % |
+| `langePartie`   | nach dem 50. Zug                                                              |   25 % |
+| `zeitnot`       | die Uhr des Helden fällt unter 30 Sekunden                                    |   25 % |
+
+- **Häufigkeit:** höchstens zwei je Partie, mindestens zehn Halbzüge Abstand, vier zu jeder anderen
+  Zeile, sechs Zeilen am Tisch insgesamt, frühestens ab Halbzug 8 (außer `eroeffnung`), im Endspiel
+  halb so oft. Der Zufall ist je Partie fest und gilt auch bei erfüllter Bedingung: Sein Schweigen
+  verrät nichts. An 108 bekannten Partien, je Seite 20-mal: 38 % ganz ohne ihn, 47 % ein Satz,
+  16 % zwei.
+- **Verfall:** Ein Satz gehört zu seinem Halbzug. Steht schon eine Zeile da, wurde in den letzten zwei
+  Halbzügen eine Karte gespielt oder wacht der Schutzengel, entfällt er. Rücknahme nimmt ihn weg,
+  nach Rücknahme und Neuladen kommt nichts nach.
+- **Wo nicht** (`ambroseSitztDaneben`): vor der ersten Lektion, im Tiefpunkt, nach dem Abschied, im
+  Halbfinale und Finale, gegen Clubchefs und ihn selbst, in Begegnungen mit geschriebenen Momenten,
+  in kurzen Partieformen. In Varianten nur Rochade, Umwandlung, Damentausch, lange Partie, Zeitnot.
+- **Sätze** je Akt; nach der Versöhnung bis zum nächsten Ort noch die aus Akt 2 (`satzakt`).
+- **Einstellung** im Spielmenü „Ambrose am Brett“: ab und zu (Vorgabe) oder still. Still gilt auch für
+  die Zeit-Hinweise (`Zeithinweis.tsx`), nicht für geschriebene Momente, Karten und Rätsel.
+- **Code:** `regeln/ambroseambrett.ts` (Auslöser, Orte), `regeln/tischgespraech.ts` (Plan),
+  `anbindung/useAmbroselage.ts`, `anbindung/Tischgespraech.tsx`.
+- **Noch nicht:** Patzer nach der Strafe und starke Züge des Gegners (Stufe B, mit Engine, erst nach
+  einem Messlauf), Fehlermuster vor und nach der Partie.

@@ -1,7 +1,7 @@
 /**
  * Das Tischgespräch in der Partie (docs/spiel/29_Tischgespraech.md, Abschnitte 3 und 4): Der
- * Gegner sagt ab und zu etwas zu dem, was am Brett geschieht, je nach Temperament; Ambrose spricht
- * unten zum Rückstand und zur Zeitnot. Dazu sprechen die Karten, die schon vor der Partie gespielt
+ * Gegner sagt ab und zu etwas zu dem, was am Brett geschieht, je nach Temperament; Ambrose, wo er
+ * daneben sitzt, selten auch (Abschnitt 9, Einstellung „Ambrose am Brett“). Dazu sprechen die Karten, die schon vor der Partie gespielt
  * wurden (Schmeichelei), und das Ende der Partie.
  *
  * Rolle im Gesamtbild: Teil der Spielhülle (anbindung/PartieHuelle.tsx), zeichnet selbst nichts;
@@ -9,21 +9,25 @@
  * geschriebenen Moment und jedem Spruch. Wer wann spricht, sagt regeln/tischgespraech.ts aus dem
  * Verlauf und der Kennung der Partie; was er sagt, anbindung/tischtexte.ts.
  * Grundsatz: Nur, was in dieser Sitzung geschieht, wird besprochen; eine alte Partie aus „Meine
- * Partien“ bleibt still. Ambrose fehlt, wo regeln/abwesenheit.ts es sagt, und im Finale.
- * Abhängigkeiten: regeln/tischgespraech.ts, regeln/schutzengel.ts, anbindung/tischtexte.ts,
+ * Partien“ bleibt still. Jede Zeile gehört zu ihrem Halbzug: Was dann nicht gesagt wird (Karte
+ * gespielt, Zeile steht schon da), verfällt und kommt auch nach Rücknahme oder Neuladen nicht.
+ * Abhängigkeiten: regeln/tischgespraech.ts, regeln/ambroseambrett.ts, anbindung/useAmbroselage.ts,
+ * anbindung/tischtexte.ts,
  * anbindung/tischsprecher.ts, anbindung/spruchkarte.ts, anbindung/partieergebnis.ts.
  */
 import { useEffect, useMemo, useRef } from "react";
+import { useEinstellungen } from "../../app/einstellungen";
+import { useTheorie } from "../../ui/komponenten/rueckblick/useTheorie";
 import { stellungen, varianteDer, type Partie } from "../../spiel/partie";
-import { restzeit } from "../../spiel/uhr";
 import type { Gegnerdaten } from "../daten/laden";
-import { schutzengelGesperrt } from "../regeln/schutzengel";
+import type { Partiekarten } from "../schnittstelle/spielstand";
+import { kartenGehenVor, satzakt } from "../regeln/ambroseambrett";
 import { kenntSchach } from "../regeln/tischereignisse";
 import {
   temperamentVon,
   tischplan,
   type Temperament,
-  zufallSprichtBei,
+  type Tischangaben,
   type Tischzeile,
 } from "../regeln/tischgespraech";
 import { useAbenteuerstand } from "./dienste";
@@ -35,54 +39,65 @@ import { warVorauszug } from "./vorauszugsprotokoll";
 import type { Zugmerkmal } from "../regeln/partiemomente";
 import type { Vorrang } from "./tischblasen";
 import { ambrosezeile, gegnerzeile, heldenzeile } from "./tischsprecher";
-import { ambrosetext, tischtext, type Stimme } from "./tischtexte";
+import { ambrosekommentar, tischtext, type Stimme } from "./tischtexte";
+import { inZeitnot, zeitnotNach } from "./zeitnot";
+import { useAmbroseDaneben, useAmbroselage } from "./useAmbroselage";
 import { useGegnerliste } from "./useGegnerliste";
 
-/** Unter so viel Restzeit (ms) ist der Held in Zeitnot (Abschnitt 3). */
-const ZEITNOT_MS = 30_000;
 /** Temperament, wenn die Partie keinen Gegner aus gegner.json hat. */
 const OHNE_PROFIL: Stimme = { kennung: "", temperament: "herzlich" };
 const SCHMEICHELEI = "schmeichelei";
 
+const TESTID = "abenteuer-tischgespraech";
+
 /** Schon gesagte Zeilen je Partie in dieser Sitzung (Neuladen wiederholt nichts Gezeigtes). */
 const gesagt = new Set<string>();
 
-/** Wer am Tisch sitzt: Stimme, Porträt, Name, ob Ambrose da ist. */
+/** Was Ambroses Kommentar braucht; fehlt, wenn er schweigt. */
+interface Ambrosestimme {
+  readonly akt: number;
+  readonly eroeffnung: string | null;
+  readonly karten: Partiekarten | null;
+}
+
+/** Wer am Tisch sitzt: Stimme, Porträt, Name, Ambrose. */
 interface Tischrunde {
   readonly partie: Partie;
   readonly stimme: Stimme;
   readonly gegner: Gegnerdaten | undefined;
   readonly sprecher: string | null;
   readonly name: string;
-  readonly ambroseDa: boolean;
+  readonly ambrose: Ambrosestimme | null;
   readonly blasen: Blasensteuerung;
 }
 
-/** Sagt eine Zeile des Gegners oder Ambroses, höchstens einmal je Schlüssel und Sitzung. */
+/** Eine Zeile des Gegners, höchstens einmal je Schlüssel und Sitzung. */
 function sage(
   runde: Tischrunde,
-  wer: "gegner" | "ambrose",
   ereignis: string,
   angaben: { schluessel: string; nutzung: number; vorrang: Vorrang },
 ): void {
-  if (gesagt.has(angaben.schluessel) || (wer === "ambrose" && !runde.ambroseDa)) return;
-  const id = runde.partie.id;
-  const text =
-    wer === "ambrose"
-      ? ambrosetext(ereignis, angaben.nutzung, id)
-      : tischtext(runde.stimme, ereignis, angaben.nutzung, id);
+  if (gesagt.has(angaben.schluessel)) return;
+  const text = tischtext(runde.stimme, ereignis, angaben.nutzung, runde.partie.id);
   if (!text) return;
   gesagt.add(angaben.schluessel);
-  const zeile = {
-    schluessel: angaben.schluessel,
-    vorrang: angaben.vorrang,
-    testid: "abenteuer-tischgespraech",
-  };
-  runde.blasen.zeige(
-    wer === "ambrose"
-      ? ambrosezeile(text, zeile)
-      : gegnerzeile(text, runde.sprecher, runde.name, zeile),
-  );
+  const zeile = { ...angaben, testid: TESTID };
+  runde.blasen.zeige(gegnerzeile(text, runde.sprecher, runde.name, zeile));
+}
+
+/**
+ * Ambroses Kommentar, wenn gerade nichts vorgeht: keine Karte, keine andere Zeile. Er wartet nie in
+ * der Schlange, sonst käme er zu einem Zug, der längst vorbei ist.
+ */
+function sageAlsAmbrose(runde: Tischrunde, ausloeser: string, schluessel: string): void {
+  const { ambrose, blasen, partie } = runde;
+  if (!ambrose || gesagt.has(schluessel) || blasen.stand.reihe.length > 0) return;
+  const vomHelden = partie.zuege.map((z) => z.von === "leser");
+  if (kartenGehenVor(ambrose.karten, vomHelden)) return;
+  const text = ambrosekommentar(ausloeser, ambrose.akt, partie.id, ambrose.eroeffnung);
+  if (!text) return;
+  gesagt.add(schluessel);
+  blasen.zeige(ambrosezeile(text, { schluessel, vorrang: "tisch", testid: TESTID }));
 }
 
 /** Wie oft dieselbe Stimme vorher im Plan zum selben Ereignis sprach. */
@@ -93,35 +108,24 @@ function nutzungIm(plan: readonly Tischzeile[], zeile: Tischzeile): number {
   ).length;
 }
 
-/** Spricht zu den Zeilen des Plans, die genau mit dem letzten Halbzug fällig werden. */
-function sprichZumHalbzug(runde: Tischrunde, plan: readonly Tischzeile[], ab: number): void {
-  const letzter = runde.partie.zuege.length;
-  if (letzter <= ab || runde.partie.ende) return;
-  for (const zeile of plan.filter((z) => z.halbzug === letzter)) {
-    sage(runde, zeile.sprecher, zeile.ereignis, {
-      schluessel: `${runde.partie.id}:${letzter}:${zeile.sprecher}`,
-      nutzung: nutzungIm(plan, zeile),
-      vorrang: "tisch",
-    });
-  }
+/** Schlüssel einer Zeile des Plans: je Halbzug und Sprecher, die Zeitnot einmal je Partie. */
+function schluesselVon(id: string, zeile: Tischzeile): string {
+  const wann = zeile.ereignis === "zeitnot" ? "zeitnot" : zeile.halbzug;
+  return `${id}:${wann}:${zeile.sprecher}`;
 }
 
-/** Zeitnot: Ambrose immer, der Gegner mit der Wahrscheinlichkeit des Tischs. */
-function sprichZurZeitnot(runde: Tischrunde, jetztMs: number): void {
-  const p = runde.partie;
-  if (!p.uhr || p.ende || restzeit(p.uhr, p.einstellung.eigeneFarbe, jetztMs) >= ZEITNOT_MS) return;
-  const basis = `${p.id}:zeitnot`;
-  sage(runde, "ambrose", "zeitnot", {
-    schluessel: `${basis}:ambrose`,
-    nutzung: 0,
-    vorrang: "tisch",
-  });
-  if (zufallSprichtBei(p.id, "zeitnot")) {
-    sage(runde, "gegner", "zeitnot", {
-      schluessel: `${basis}:gegner`,
-      nutzung: 0,
-      vorrang: "tisch",
-    });
+/** Spricht die Zeilen des Plans, die jetzt fällig sind: zum letzten Halbzug oder zur Zeitnot. */
+function sprich(runde: Tischrunde, plan: readonly Tischzeile[], zurZeitnot: boolean): void {
+  const letzter = runde.partie.zuege.length;
+  if (runde.partie.ende) return;
+  for (const zeile of plan) {
+    if (zeile.halbzug !== letzter || (zeile.ereignis === "zeitnot") !== zurZeitnot) continue;
+    const schluessel = schluesselVon(runde.partie.id, zeile);
+    if (zeile.sprecher === "ambrose") sageAlsAmbrose(runde, zeile.ereignis, schluessel);
+    else {
+      const nutzung = nutzungIm(plan, zeile);
+      sage(runde, zeile.ereignis, { schluessel, nutzung, vorrang: "tisch" });
+    }
   }
 }
 
@@ -133,7 +137,7 @@ function sprichZumEnde(runde: Tischrunde, liefSchon: boolean): void {
   const aufZeit = runde.partie.ende?.art === "zeit" && ausgang === "niederlage";
   const ereignis =
     aufZeit && tischtext(runde.stimme, "zeitsieg", 0, runde.partie.id) ? "zeitsieg" : ausgang;
-  sage(runde, "gegner", ereignis, {
+  sage(runde, ereignis, {
     schluessel: `${runde.partie.id}:ende`,
     nutzung: 0,
     vorrang: "geschrieben",
@@ -168,7 +172,8 @@ function merkmaleDer(partie: Partie, temperament: Temperament): (Zugmerkmal | un
 }
 
 /** Der Plan der Partie aus dem Verlauf (fester Zufall je Partie). */
-function usePlan(partie: Partie, ambroseDa: boolean, temperament: Temperament) {
+function usePlan(partie: Partie, temperament: Temperament, angaben: Tischangaben) {
+  const { ambrose, zeitnotNach: nach } = angaben;
   return useMemo((): readonly Tischzeile[] => {
     const verlauf = {
       fens: stellungen(partie),
@@ -179,8 +184,33 @@ function usePlan(partie: Partie, ambroseDa: boolean, temperament: Temperament) {
       fallensteller: temperament === "grossspurig",
       ohneSchach: !kenntSchach(varianteDer(partie)),
     };
-    return tischplan(verlauf, partie.id, ambroseDa);
-  }, [partie, ambroseDa, temperament]);
+    return tischplan(verlauf, partie.id, { ambrose, zeitnotNach: nach });
+  }, [partie, temperament, ambrose, nach]);
+}
+
+/** Nimmt der Held einen Zug zurück, geht auch Ambroses Satz dazu. */
+function useRuecknahme(partie: Partie, blasen: Blasensteuerung | null): void {
+  const halbzuege = partie.zuege.length;
+  const vorher = useRef(halbzuege);
+  useEffect(() => {
+    const zurueck = halbzuege < vorher.current;
+    vorher.current = halbzuege;
+    const zeile = blasen?.stand.unten[0];
+    if (zurueck && zeile?.testid === TESTID) blasen?.schliesse("unten", zeile.schluessel);
+    // Nur, wenn sich die Zahl der Halbzüge ändert.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [halbzuege]);
+}
+
+/** Ambroses Stimme und Lage, wenn er in dieser Partie kommentiert (Einstellung, Ort, Gegner). */
+function useAmbrose(partie: Partie) {
+  const stand = useAbenteuerstand();
+  const { ambroseambrett } = useEinstellungen();
+  const daneben = useAmbroseDaneben(partie);
+  const lage = useAmbroselage(partie, daneben && ambroseambrett !== "still", useTheorie());
+  const stimme: Ambrosestimme | null = stand &&
+    lage && { akt: satzakt(stand), eroeffnung: lage.eroeffnung, karten: stand.partiekarten };
+  return { lage, stimme };
 }
 
 /**
@@ -201,35 +231,39 @@ export function Tischgespraech({
   const blasen = useTischblasen();
   const gegnerliste = useGegnerliste();
   const gegner = gegnerliste.liste.find((g) => g.kennung === gegnerkennung);
-  const begegnung = partie.einstellung.abenteuer?.kennung ?? "";
-  const ambroseDa = !schutzengelGesperrt(stand?.dialogvariablen ?? {}, begegnung);
+  const ambrose = useAmbrose(partie);
   const stimme = gegner
     ? { kennung: gegner.kennung, temperament: temperamentVon(gegner) }
     : OHNE_PROFIL;
-  const plan = usePlan(partie, ambroseDa, stimme.temperament);
+  const zeitnot = inZeitnot(partie, jetztMs);
+  const plan = usePlan(partie, stimme.temperament, {
+    ambrose: ambrose.lage,
+    zeitnotNach: zeitnotNach(partie, zeitnot),
+  });
   // Was vor dem Öffnen schon gespielt war, wird nicht mehr besprochen.
   const anfang = useRef({ halbzug: partie.zuege.length, lief: partie.ende === null });
+  // Bis zu diesem Halbzug ist alles gesagt oder verfallen.
+  const erledigt = useRef(partie.zuege.length);
   const runde: Tischrunde | null = blasen && {
     partie,
     stimme,
     gegner,
     sprecher: sprecherAusPfad(partie.einstellung.abenteuer?.portraet),
     name: gegnerName(partie),
-    ambroseDa,
+    ambrose: ambrose.stimme,
     blasen,
   };
-  const uhr = partie.uhr;
-  const zeitnot =
-    uhr !== null && restzeit(uhr, partie.einstellung.eigeneFarbe, jetztMs) < ZEITNOT_MS;
   useEffect(() => {
     if (!runde || !gegnerliste.geladen) return;
     if (anfang.current.halbzug === 0)
       sprichZurSchmeichelei(runde, stand?.partiekarten?.gespielt ?? []);
-    sprichZumHalbzug(runde, plan, anfang.current.halbzug);
-    if (zeitnot) sprichZurZeitnot(runde, jetztMs);
+    if (partie.zuege.length > erledigt.current) sprich(runde, plan, false);
+    erledigt.current = partie.zuege.length;
+    if (zeitnot) sprich(runde, plan, true);
     if (partie.ende) sprichZumEnde(runde, anfang.current.lief);
     // Neu nur bei neuem Halbzug, neuem Ende, geladenem Gegner oder beginnender Zeitnot.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plan, partie.ende, gegnerliste.geladen, zeitnot, blasen !== null]);
+  useRuecknahme(partie, blasen);
   return null;
 }

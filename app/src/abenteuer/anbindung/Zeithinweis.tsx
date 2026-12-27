@@ -9,7 +9,7 @@
  * folgen die Bedenkzeit je Zug und mit regeln/zeithinweis.ts der Hinweis. Gemessen wird nur in
  * dieser Sitzung (nach dem Neuladen beginnt die Messung neu, ohne Speicher).
  * Nur in ganzen Partien, nicht in kurzen Formen (Stellungsduell). Ambrose schweigt, wo er nicht da ist (wie im Tischgespräch: regeln/schutzengel.ts,
- * schutzengelGesperrt), vor der ersten Clubnadel, gegen sich selbst am Reisebrett und in Zeitnot
+ * schutzengelGesperrt), bei der Einstellung „Ambrose am Brett: still“, vor der ersten Clubnadel, gegen sich selbst am Reisebrett und in Zeitnot
  * unter 30 Sekunden (dann spricht schon das Tischgespräch). Am Ende einer Schnellschach-Partie
  * mit Zeitwahl, die nach der genutzten Zeit als Blitz zählt, sagt er das einmal
  * (regeln/zeitklassenwertung.ts; so wird sie auch gewertet).
@@ -17,6 +17,7 @@
  * regeln/abwesenheit.ts, anbindung/tischsprecher.ts, spiel/partie.ts.
  */
 import { useEffect, useRef } from "react";
+import { useEinstellungen } from "../../app/einstellungen";
 import { stellungen, type Partie } from "../../spiel/partie";
 import { UEBUNGSPARTIE_AMBROSE } from "../regeln/abwesenheit";
 import { schutzengelGesperrt } from "../regeln/schutzengel";
@@ -173,7 +174,9 @@ export function Zeithinweis({ partie }: { readonly partie: Partie }) {
   const begegnung = partie.einstellung.abenteuer?.kennung ?? "";
   // Nur ganze Partien: In einer kurzen Form (zehn Züge bis zur Wertung) käme der Hinweis
   // frühestens mit dem letzten Zug und gleich danach der Ausklang (Test, 19.11.2026).
+  const { ambroseambrett } = useEinstellungen();
   const aktiv =
+    ambroseambrett !== "still" &&
     partie.einstellung.uhr !== null &&
     !partie.einstellung.abenteuer?.kurzform &&
     begegnung !== UEBUNGSPARTIE_AMBROSE &&

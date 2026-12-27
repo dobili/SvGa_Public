@@ -7,7 +7,8 @@ import { describe, expect, it } from "vitest";
 import begegnungsdatei from "../../../../inhalte/abenteuer/begegnungen.json";
 import { mentorzugGesperrt } from "./karten";
 import { schutzengelGesperrt } from "./schutzengel";
-import { raetselsprecher, tischplan } from "./tischgespraech";
+import { ambroseSitztDaneben } from "./ambroseambrett";
+import { raetselsprecher } from "./tischgespraech";
 import {
   ambroseNichtDa,
   ambroseSprichtJetzt,
@@ -79,25 +80,17 @@ describe("Was die Hülle ohne Ambrose tut (Tiefpunkt und nach dem Abschied gleic
     expect(schutzengelGesperrt(VERSOEHNT, "mapleFalls.clubkampf")).toBe(false);
   });
 
-  it("lässt Ambrose am Brett schweigen: Der Plan des Tischgesprächs hat keine Zeile von ihm", () => {
-    // Der Held verliert im 4. Halbzug die Dame, zwei Halbzüge später zählt es: Ereignis „hinten“, sonst mit Ambroses Zeile.
-    const verlauf = {
-      fens: [
-        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-        "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
-        "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
-        "rnbqkbnr/pppp1ppp/8/4p2Q/3P4/8/PPP1PPPP/RNB1KBNR b KQkq - 1 2",
-        "rnb1kbnr/pppp1ppp/8/4p2q/3P4/8/PPP1PPPP/RNB1KBNR w KQkq - 0 3",
-        "rnb1kbnr/pppp1ppp/8/4p2q/3P4/2N5/PPP1PPPP/R1B1KBNR b KQkq - 1 3",
-        "r1b1kbnr/pppp1ppp/2n5/4p2q/3P4/2N5/PPP1PPPP/R1B1KBNR w KQkq - 2 4",
-      ],
-      vomHelden: [true, false, true, false, true, false],
-      held: "white" as const,
-    };
-    const da = !schutzengelGesperrt(VERSOEHNT, "mapleFalls.clubkampf");
-    const weg = !schutzengelGesperrt(ABSCHIED, "mapleFalls.clubkampf");
-    expect(tischplan(verlauf, "p1", da).some((z) => z.sprecher === "ambrose")).toBe(true);
-    expect(tischplan(verlauf, "p1", weg).some((z) => z.sprecher === "ambrose")).toBe(false);
+  it("lässt Ambrose am Brett schweigen, wenn er nicht da ist", () => {
+    const daneben = (variablen: Record<string, boolean>) =>
+      ambroseSitztDaneben({
+        variablen: { ersteLektionBesprochen: true, ...variablen },
+        begegnung: { kennung: "mapleFalls.jo" },
+        rolle: "strasse",
+        kurzform: false,
+      });
+    expect(daneben(VERSOEHNT)).toBe(true);
+    expect(daneben(TIEFPUNKT)).toBe(false);
+    expect(daneben(ABSCHIED)).toBe(false);
   });
 
   it("lässt in den Rätseln nur sprechen, wer da ist", () => {

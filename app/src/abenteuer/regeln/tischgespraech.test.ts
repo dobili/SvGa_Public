@@ -151,8 +151,8 @@ describe("Plan des Tischgesprächs", () => {
   it("ist fest je Partie und hält Pause und Höchstzahl ein", () => {
     const zuege = ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6", "Bxc6", "dxc6", "O-O", "f6"];
     const v = verlaufAus(zuege);
-    const a = tischplan(v, "partie-1", true);
-    expect(tischplan(v, "partie-1", true)).toEqual(a);
+    const a = tischplan(v, "partie-1");
+    expect(tischplan(v, "partie-1")).toEqual(a);
     const halbzuege = a.filter((z) => z.sprecher === "gegner").map((z) => z.halbzug);
     halbzuege.slice(1).forEach((h, i) => {
       expect(h - (halbzuege[i] ?? 0)).toBeGreaterThan(TISCHREGELN.pauseHalbzuege);
@@ -160,12 +160,14 @@ describe("Plan des Tischgesprächs", () => {
     expect(halbzuege.length).toBeLessThanOrEqual(TISCHREGELN.hoechstens);
   });
 
-  it("spricht beim Rückstand immer, Ambrose nur, wenn er da ist", () => {
+  it("spricht beim Rückstand immer, nur nicht gleich nach einer anderen Zeile", () => {
     const v = verlaufAus(["e4", "e5", "Nf3", "Qf6", "Ng5", "Qxg5", "d3", "Qf6"]);
-    const mit = tischplan(v, "x", true).filter((z) => z.halbzug === 8);
-    expect(mit.map((z) => z.sprecher)).toEqual(["gegner", "ambrose"]);
-    const ohne = tischplan(v, "x", false).filter((z) => z.halbzug === 8);
-    expect(ohne.map((z) => z.sprecher)).toEqual(["gegner"]);
+    for (let i = 0; i < 40; i++) {
+      const plan = tischplan(v, `p${i}`);
+      const pause = plan.some((z) => z.halbzug >= 4 && z.halbzug < 8);
+      const hinten = plan.filter((z) => z.halbzug === 8).map((z) => z.ereignis);
+      expect(hinten, `p${i}`).toEqual(pause ? [] : ["hinten"]);
+    }
   });
 });
 

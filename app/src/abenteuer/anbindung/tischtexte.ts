@@ -7,7 +7,8 @@
  * - `tisch.<temperament>.<ereignis>.<n>`, Stimmung unter `….stimmung`;
  * - eigene Zeilen einer Figur gehen vor: `tisch.figur.<ort>.<name>.<ereignis>.<n>` (eine bestimmte
  *   Begegnung, etwa Victor im Finale), sonst `tisch.figur.<name>.<ereignis>.<n>`;
- * - Ambrose: `tisch.ambrose.<ereignis>.<n>`;
+ * - Ambrose in den Rätseln: `tisch.ambrose.<ereignis>.<n>`; in der Partie je Akt
+ *   `tisch.ambrose.<ausloeser>.akt<a>.<n>` (`ambrosekommentar`);
  * - Karten: `spruch.<karte>.<n>`, `spruch.konter.<name|temperament>.<n>`,
  *   `spruch.immun.<temperament>.<n>`, `karte.<karte>.zeile.<n>`, `schutzengel.<grund>[.<n>]`.
  * Gezogen wird ohne Wiederholung in einer Partie, mit festem Zufall je Partie.
@@ -114,6 +115,29 @@ export function ambrosetext(
   const schluessel = zieheAus([gruppe], nutzung, partiekennung);
   if (!schluessel) return null;
   return { text: tSpiel(schluessel), stimmung: stimmungDerGruppe(gruppe) };
+}
+
+/** Längster Name einer Eröffnung, der noch in seine Zeile passt (Zeichen). */
+export const EROEFFNUNGSNAME_HOECHSTENS = 30;
+
+/**
+ * Ambroses Kommentar in der Partie (docs/spiel/29, Abschnitt 9), in der Stimme des Akts.
+ * Beispiel: („rochade“, 1, „p1“) → eine der sechs Zeilen aus Akt 1.
+ * Sonderfälle: „eroeffnung“ braucht den Namen; ist er zu lang oder fehlt er, null.
+ */
+export function ambrosekommentar(
+  ausloeser: string,
+  akt: number,
+  partiekennung: string,
+  eroeffnung: string | null,
+): Tischtext | null {
+  const name = eroeffnung ?? "";
+  if (ausloeser === "eroeffnung" && (!name || name.length > EROEFFNUNGSNAME_HOECHSTENS))
+    return null;
+  const gruppe = `tisch.ambrose.${ausloeser}`;
+  const schluessel = zieheAus([`${gruppe}.akt${akt}`], 0, partiekennung);
+  if (!schluessel) return null;
+  return { text: tSpiel(schluessel, { eroeffnung: name }), stimmung: stimmungDerGruppe(gruppe) };
 }
 
 /** Kurzname einer Gegnerkennung („cedarCreek.rosa“ → „rosa“). */

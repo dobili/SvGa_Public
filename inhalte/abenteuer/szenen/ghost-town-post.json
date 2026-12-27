@@ -62,12 +62,12 @@
     {
       "moebel": "gt14Waage",
       "auf": "schalter",
-      "versatz": [-24, -9]
+      "versatz": [-24, -6]
     },
     {
       "moebel": "es7Petroleumlampe",
       "auf": "schalter",
-      "versatz": [24, -9]
+      "versatz": [24, -6]
     },
     {
       "moebel": "ds6KisteBriefe",

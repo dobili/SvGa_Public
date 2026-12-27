@@ -3,9 +3,12 @@
  * 14.12.2026): immer frei, App-Ziel, Schach-Abenteuer, gesperrt, und dass jede Variante bekannt ist
  * und ihr Ziel auf ein vorhandenes Abzeichen oder einen vorhandenen Trainer zeigt.
  */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { varianteVon } from "../spiel/varianten/alle";
 import { ABZEICHEN } from "../ui/komponenten/fortschritt/abzeichen";
+import { variantenort } from "../ui/komponenten/spielstart/varianten/variantentexte";
 import type { Extralage } from "./extras";
 import { TRAINER } from "./trainer";
 import {
@@ -40,11 +43,37 @@ describe("Freigabe der Varianten", () => {
     expect(freigabeweg(angabe("dreischach"), lage, new Set())).toBe("ziel");
   });
 
-  it("drei Taktikthemen in Gold schalten Atomschach frei, zwei nicht", () => {
-    const zwei = { ...LEER, themenstufen: { "taktik:gabel": "gold", "taktik:spiess": "gold" } } as const;
-    const drei = { ...zwei, themenstufen: { ...zwei.themenstufen, "taktik:fesselung": "gold" } } as const;
-    expect(freigabeweg(angabe("atomschach"), zwei, new Set())).toBe("gesperrt");
-    expect(freigabeweg(angabe("atomschach"), drei, new Set())).toBe("ziel");
+  it("ein Taktikthema in Silber schaltet Atomschach frei, Bronze oder eine Falle nicht", () => {
+    const mit = (themenstufen: Extralage["themenstufen"]) =>
+      freigabeweg(angabe("atomschach"), { ...LEER, themenstufen }, new Set());
+    expect(mit({ "taktik:gabel": "bronze", "falle:koeder": "gold" })).toBe("gesperrt");
+    expect(mit({ "taktik:gabel": "silber" })).toBe("ziel");
+  });
+
+  it("wer die alten Ziele in Gold hatte, behält Atomschach und Räuberschach", () => {
+    const gold: Extralage = {
+      ...LEER,
+      themenstufen: {
+        "taktik:gabel": "gold",
+        "taktik:spiess": "gold",
+        "taktik:fesselung": "gold",
+        "falle:koeder": "gold",
+      },
+    };
+    expect(freigabeweg(angabe("atomschach"), gold, new Set())).toBe("ziel");
+    expect(freigabeweg(angabe("raeuberschach"), gold, new Set())).toBe("ziel");
+  });
+
+  it("die erste Begegnung gibt es im Spiel, mit dieser Variante, und ihr Ort hat einen Namen", () => {
+    const pfad = resolve(__dirname, "../../../inhalte/abenteuer/begegnungen.json");
+    const { begegnungen } = JSON.parse(readFileSync(pfad, "utf8")) as {
+      begegnungen: { kennung: string; variante?: string }[];
+    };
+    for (const v of APPVARIANTEN.filter((a) => a.ziel !== null)) {
+      const b = begegnungen.find((x) => x.kennung === v.ersteBegegnung);
+      expect(b?.variante, v.kennung).toBe(v.kennung);
+      expect(variantenort(v.ersteBegegnung ?? ""), v.kennung).not.toBe("");
+    }
   });
 
   it("das Spiel schaltet frei: Spiegel und freieVarianten aller Spielstände, nicht „gelernt“", () => {

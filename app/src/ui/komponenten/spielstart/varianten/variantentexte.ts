@@ -38,3 +38,11 @@ export function variantentext(
 export function variantenerklaerung(kennung: string): string {
   return textOder(`spielvarianten.erklaerung.${kennung}`, "");
 }
+
+/**
+ * Der Ort einer Begegnung des Schach-Abenteuers für den Hinweis bei gesperrten Varianten.
+ * Beispiel: "mapleFalls.koenigsrennen" → „Maple Falls“; unbekannter Ort → leer.
+ */
+export function variantenort(begegnung: string): string {
+  return textOder(`spielvarianten.ort.${begegnung.split(".")[0] ?? ""}`, "");
+}

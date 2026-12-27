@@ -31,8 +31,8 @@ const HOECHSTER_TAU_FAKTOR = 2;
 
 /** Ohne Zufallsanteil, nur der Kern. */
 const nurKern = (tau: number) => ({ tau, zufallsanteil: 0 });
-/** Die gemessenen Varianten und eine ohne eigene Skala (Rennen). */
-const VARIANTEN = [...Object.keys(VARIANTENSKALEN), "racingkings"];
+/** Die gemessenen Varianten und eine ohne eigene Skala (nimmt die des Hügels). */
+const VARIANTEN = [...Object.keys(VARIANTENSKALEN), "ohneSkala"];
 
 describe("Grundschicht der Variantenbots", () => {
   it("je Variante: mehr Elo heißt nie flacher, nie breiter, nie mehr Zufall", () => {

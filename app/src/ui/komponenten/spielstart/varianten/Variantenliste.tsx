@@ -12,7 +12,7 @@ import { t } from "../../../../i18n/sprache";
 import { mitSpiel } from "../../../../pwa/fassung";
 import { bedingungstext } from "../../extras/extratexte";
 import type { Variantenfreigabe } from "./useVariantenfreigabe";
-import { variantenname, variantenregel } from "./variantentexte";
+import { variantenname, variantenort, variantenregel } from "./variantentexte";
 
 /** Größe des Schlosses (Bildpunkte). */
 const SCHLOSS = 16;
@@ -34,10 +34,10 @@ function Freigabezeile({ f }: { f: Variantenfreigabe }) {
       {t("spielvarianten.soFrei", { bedingung: bedingungstext(ziel) })}
       {/* Eigene Zeile: Der zweite Weg ist ein eigener Satz (Prüfung 18.12.2026: „„Erstes Matt“
           Oder im …“ stand groß mitten im Satz). */}
-      {mitSpiel() && (
+      {mitSpiel() && f.angabe.ersteBegegnung && (
         <>
           <br />
-          {t("spielvarianten.soFreiSpiel")}
+          {t("spielvarianten.soFreiSpiel", { ort: variantenort(f.angabe.ersteBegegnung ?? "") })}
         </>
       )}
     </span>

@@ -91,6 +91,9 @@ VAR kaffeehausGesehen = false
 // der Tisch gestartet hat; die Ausgänge setzt die Hülle (regeln/dialogvariablen.ts).
 VAR tischPartie = ""
 VAR ausgangWegCrossroadsPinewoodBlindschach = ""
+VAR partienWegCrossroadsPinewoodBlindschach = 0
+// Zu Ende gespielte Blindpartien beim Start am Tisch: Ein Abbruch schreibt keinen Ausgang (N122).
+VAR tischBlindVorher = 0
 VAR ausgangCrossroadsSchach960 = ""
 VAR ausgangCrossroadsDreischach = ""
 VAR ausgangCrossroadsAtomschach = ""
@@ -240,7 +243,7 @@ I think I'll go. #sprecher:theo #stimmung:laechelt
 === varianten_tisch ===
 // Nur die Blindpartie hat kein `danach` in begegnungen.json (Greta spielt sie auch); alle anderen kommen von
 // selbst nach tisch_nach_partie. Verlassen und aufgegeben: Der Tisch beginnt von vorn (N120, 27.12.2026).
-~ temp blindGespielt = ausgangWegCrossroadsPinewoodBlindschach != "" and ausgangWegCrossroadsPinewoodBlindschach != "abgebrochen"
+~ temp blindGespielt = partienWegCrossroadsPinewoodBlindschach > tischBlindVorher
 {tischPartie == "blindschach" and (blindGespielt or lehrpartieGespielt): -> tisch_nach_partie}
 ~ tischPartie = ""
 On a long table lie boards of every size, boxes of strange pieces, a wooden duck, a glass dragon. #sprecher:erzaehler
@@ -301,6 +304,8 @@ What you already know: #sprecher:erzaehler
 + {varianteBlindschachGelernt and not abschiedGesehen} [Blindfold chess against Ambrose]
     Twelve years of letters, {held}. I see the board better with my eyes closed than open. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "blindschach"
+    ~ tischBlindVorher = partienWegCrossroadsPinewoodBlindschach
+    ~ lehrpartieGespielt = false
     {lehreBlindschachOffen: -> lehre_tisch("wegCrossroadsPinewood.blindschach", lehreBlindschachOffen)}
     ~ beginnePartie("wegCrossroadsPinewood.blindschach")
     -> END

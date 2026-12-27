@@ -73,7 +73,7 @@ export interface Partierueckweg {
  * einer Begegnung `ausgangTagesgegner` und beim ersten Sieg des Tages den Preis; `zufall` wählt ihn.
  * Die Spieluhr rückt um die Dauer der Partie vor (spieluhrNachPartie), außer beim Abbruch. Ein
  * Sieg in einer Variante gibt sie für die App frei (regeln/freievarianten.ts).
- * Sonderfall Lehrpartie (regeln/lehrpartie.ts): nur ihre zwei Dialogvariablen und die Uhr.
+ * Sonderfall Lehrpartie (regeln/lehrpartie.ts): nur ihre drei Dialogvariablen und die Uhr.
  */
 export function standNachPartie(
   stand: Abenteuerstand,

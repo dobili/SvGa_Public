@@ -5,7 +5,8 @@
  * Ink ruft `beginneLehrpartie("cedarCreek.atomschach")` statt `beginnePartie(…)`: dieselbe
  * Begegnung, dasselbe Brett, aber ein Gegner, der die Partie zum Leser kippen lässt
  * (spiel/varianten/lehrpartie.ts). Danach läuft der gewohnte `danach`-Knoten; er erkennt sie an
- * `lehrpartieGespielt` und liest den Ausgang aus `lehrpartieAusgang`.
+ * `lehrpartieGespielt` und liest den Ausgang aus `lehrpartieAusgang`, die Art des Endes aus
+ * `lehrpartieEnde` (nach dem Aufgeben passt „Er ist im Schlaf gewandert“ nicht).
  *
  * Warum eigene Variablen statt `ausgang…`: Quests gelten als erledigt, sobald die Ausgangsvariable
  * passt (regeln/quests.ts); das Drachenfest wäre sonst mit einer geschenkten Partie gewonnen.
@@ -21,6 +22,8 @@ import { gerechneteStaerke } from "./gegnerstaerke";
 export const LEHRPARTIE_GESPIELT = "lehrpartieGespielt";
 /** Ink-Variable: ihr Ausgang („sieg“, „remis“, „niederlage“, „abgebrochen“). */
 export const LEHRPARTIE_AUSGANG = "lehrpartieAusgang";
+/** Ink-Variable: Art des Endes wie `ende…` („matt“, „aufgabe“, „patt“, „variante“ …), sonst leer. */
+export const LEHRPARTIE_ENDE = "lehrpartieEnde";
 
 /** Zeichen in der Kennung des Versuchs, nach dem „#“: „cedarCreek.atomschach#lehre-m3k9“. */
 const ZEICHEN = "#lehre-";
@@ -58,7 +61,7 @@ export function alsLehrpartie(auftrag: Partieauftrag): Partieauftrag {
   };
 }
 
-/** Der Rückweg einer Lehrpartie: Partie beendet, zwei Variablen für den Dialog, sonst nichts. */
+/** Der Rückweg einer Lehrpartie: Partie beendet, drei Variablen für den Dialog, sonst nichts. */
 export function lehrrueckweg(
   stand: Abenteuerstand,
   ergebnis: Partieergebnis,
@@ -75,6 +78,7 @@ export function lehrrueckweg(
         ...stand.dialogvariablen,
         [LEHRPARTIE_GESPIELT]: true,
         [LEHRPARTIE_AUSGANG]: ergebnis.ausgang,
+        [LEHRPARTIE_ENDE]: ergebnis.ende?.art ?? "",
       },
     },
   };

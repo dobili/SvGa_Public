@@ -86,9 +86,10 @@
       "id": "t2"
     },
     {
-      "moebel": "mf12BrettRadiergummi",
+      "moebel": "mf2SchachbrettFiguren",
       "auf": "t2",
-      "versatz": [0, 3]
+      "versatz": [0, 2],
+      "massstab": 0.7
     },
     {
       "moebel": "mf8SchulstuhlRechts",

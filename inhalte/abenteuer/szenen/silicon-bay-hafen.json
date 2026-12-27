@@ -559,22 +559,22 @@
       "wenn": "nicht nadelSiliconBay"
     },
     {
-      "moebel": "ca9Treppe",
+      "moebel": "sb27TreppeStein",
       "feld": [32, 1],
       "bauteil_ok": true
     },
     {
-      "moebel": "ca9Treppe",
+      "moebel": "sb27TreppeStein",
       "feld": [34, 1],
       "bauteil_ok": true
     },
     {
-      "moebel": "ca9Treppe",
+      "moebel": "sb27TreppeStein",
       "feld": [32, 4],
       "bauteil_ok": true
     },
     {
-      "moebel": "ca9Treppe",
+      "moebel": "sb27TreppeStein",
       "feld": [34, 4],
       "bauteil_ok": true
     },
@@ -1025,6 +1025,21 @@
       "feld": [35, 32],
       "bauteil_ok": true,
       "wenn": "nadelSiliconBay"
+    },
+    {
+      "moebel": "sb8Kaimauer",
+      "feld": [50, 31],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "sb8Kaimauer",
+      "feld": [51, 31],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "sb8Kaimauer",
+      "feld": [63, 31],
+      "bauteil_ok": true
     }
   ],
   "ausloeser": [

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 228,
+ "nextobjectid": 231,
  "layers": [
   {
    "id": 1,
@@ -10659,7 +10659,7 @@
     },
     {
      "id": 131,
-     "name": "ca9Treppe",
+     "name": "sb27TreppeStein",
      "type": "moebel",
      "x": 512,
      "y": 16,
@@ -10682,7 +10682,7 @@
     },
     {
      "id": 132,
-     "name": "ca9Treppe",
+     "name": "sb27TreppeStein",
      "type": "moebel",
      "x": 544,
      "y": 16,
@@ -10705,7 +10705,7 @@
     },
     {
      "id": 133,
-     "name": "ca9Treppe",
+     "name": "sb27TreppeStein",
      "type": "moebel",
      "x": 512,
      "y": 64,
@@ -10728,7 +10728,7 @@
     },
     {
      "id": 134,
-     "name": "ca9Treppe",
+     "name": "sb27TreppeStein",
      "type": "moebel",
      "x": 544,
      "y": 64,
@@ -12920,6 +12920,75 @@
        "name": "wenn",
        "type": "string",
        "value": "nadelSiliconBay"
+      }
+     ]
+    },
+    {
+     "id": 228,
+     "name": "sb8Kaimauer",
+     "type": "moebel",
+     "x": 800,
+     "y": 496,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 229,
+     "name": "sb8Kaimauer",
+     "type": "moebel",
+     "x": 816,
+     "y": 496,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 230,
+     "name": "sb8Kaimauer",
+     "type": "moebel",
+     "x": 1008,
+     "y": 496,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
       }
      ]
     }

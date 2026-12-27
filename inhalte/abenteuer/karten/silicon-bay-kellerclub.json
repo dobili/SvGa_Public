@@ -1165,12 +1165,12 @@
     },
     {
      "id": 24,
-     "name": "mf12BrettRadiergummi",
+     "name": "mf2SchachbrettFiguren",
      "type": "moebel",
-     "x": 122,
-     "y": 125,
-     "width": 12,
-     "height": 9,
+     "x": 121,
+     "y": 123,
+     "width": 13,
+     "height": 10,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -1183,6 +1183,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.7
       }
      ]
     },

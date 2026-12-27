@@ -917,12 +917,8 @@
     {
       "moebel": "ca7BankGarten",
       "feld": [10, 65],
-      "maske_fein": [
-        "............",
-        "............",
-        "############",
-        "############"
-      ]
+      "maske_fein": ["............", "............", "############", "############"],
+      "id": "dashbank"
     },
     {
       "moebel": "ntKahlCamp1",
@@ -1102,6 +1098,11 @@
     {
       "moebel": "sb8Markt1",
       "feld": [60, 23]
+    },
+    {
+      "moebel": "mf3BrettKleinFiguren",
+      "auf": "dashbank",
+      "versatz": [-14, 2]
     }
   ],
   "ausloeser": [
@@ -1362,7 +1363,8 @@
         "von": "30,58",
         "bis": "30,58",
         "sitzt": "rechts",
-        "sagt": "statist.siliconBay.aussen.tabletleserin"
+        "sagt": "statist.siliconBay.aussen.tabletleserin",
+        "bild": "statist.studentin"
       }
     },
     {

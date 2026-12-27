@@ -31,7 +31,7 @@
 import { FUSSFLAECHE } from "./heldkoerper";
 import type { Moebel } from "./moebel";
 import type { Moebelform } from "./moebelform";
-import { fusslinieVorn } from "./sitzkante";
+import { fusslinieVorn, imSessel, SESSELLEHNE } from "./sitzkante";
 import { blickrichtung } from "./sitzrichtung";
 import type { Richtung } from "./szene";
 import { tischbaenke } from "./tischbank";
@@ -60,6 +60,7 @@ export const SITZ_TIEFENABSTAND = 0.004;
  * - Wer zum Betrachter schaut (Stuhl, Hocker, Bank von vorn), sitzt mit dem Knie an der vorderen
  *   Sitzkante, die Unterschenkel hängen davor (sitzkante.ts, Befund des Autors 8.12.2026; vorher
  *   ein fester Anteil über der Unterkante, die Figur saß dadurch wie auf der Lehne).
+ * - Sessel von der Seite mit `sitzkante` im Katalog: imSessel in sitzkante.ts.
  */
 const LEHNENANTEIL = 0.3;
 /** Breite eines Platzes auf einer langen Bank in Pixeln: eine Sitzende (12) und 2 Pixel Luft. */
@@ -292,9 +293,11 @@ export function sitzlage(
   const einzeln = sitz.breite <= kachel || sitz.einzeln === true;
   // Bänke von der Seite: ohne Lehne; Stühle und Sessel (einzeln) bleiben auf der sichtbaren Mitte.
   const lehnenblick = sitz.einzeln === true ? undefined : sitz.blick;
-  const waagerecht = einzeln
-    ? sitzmitte(s, lehnenblick) - mitte
-    : bankplatz(s, sitz.blick, mitte + rasterrest(sitz.x, kachel)) - mitte;
+  const waagerecht = imSessel(sitz)
+    ? sitzmitte(s, sitz.blick, SESSELLEHNE) - mitte
+    : einzeln
+      ? sitzmitte(s, lehnenblick) - mitte
+      : bankplatz(s, sitz.blick, mitte + rasterrest(sitz.x, kachel)) - mitte;
   const senkrecht = sitzhoehe(sitz, s, fuss, kachel, richtung) - fuss;
   // Ein flacher Hocker (ohne Kollision, Tiefe der Bodenebene) trägt die Sitzende nicht unter alle
   // Figuren: Dann zählt ihre Kachel wie bei Stehenden (Mrs. Albescu, Sichtprüfung 30.11.2026).
@@ -305,8 +308,8 @@ export function sitzlage(
 }
 
 /** Waagerechte Mitte der Sitzfläche: seitlich gesehen ohne die Lehne hinter dem Rücken. */
-function sitzmitte(s: Umriss, blick: Richtung | undefined): number {
-  const lehne = blick === "links" || blick === "rechts" ? s.breite * LEHNENANTEIL : 0;
+function sitzmitte(s: Umriss, blick: Richtung | undefined, anteil = LEHNENANTEIL): number {
+  const lehne = blick === "links" || blick === "rechts" ? s.breite * anteil : 0;
   const links = blick === "rechts" ? s.x + lehne : s.x;
   return links + (s.breite - lehne) / 2;
 }
@@ -345,7 +348,8 @@ function sitzhoehe(
   if (sitz.hoehe <= 2 * kachel) {
     // Schmale Sitze (eine Kachel: Stuhl, Hocker); ein Sessel zeigt seine Sitzfläche ohnehin.
     // Zum Betrachter: Knie an der vorderen Sitzkante (sitzkante.ts, Befund 8.12.2026).
-    if ((richtung ?? sitz.blick) === "unten") return fusslinieVorn(s, sitz.sitzkante);
+    if ((richtung ?? sitz.blick) === "unten" || imSessel(sitz))
+      return fusslinieVorn(s, sitz.sitzkante);
     return s.y + s.hoehe;
   }
   const roh = fuss + rasterrest(sitz.y, kachel);

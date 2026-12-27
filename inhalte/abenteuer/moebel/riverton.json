@@ -2309,7 +2309,9 @@
         "...#####",
         "...#####",
         "...#####"
-      ]
+      ],
+      "sitzkante": 0.67,
+      "vordergrund": {"seite": 0.67}
     },
     "rv5GleisGrau": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Grey_Rail_Modular_Horizontal.png",

@@ -43,3 +43,28 @@ export function fusslinieVorn(s: Sichtbar, sitzkante: number | undefined): numbe
   const kante = s.y + Math.round(s.hoehe * anteil);
   return Math.min(kante + KNIE_UEBER_FUSS, s.y + s.hoehe + FUSS_UNTER_MOEBEL);
 }
+
+/** Anteil der sichtbaren Breite, den die Rückenlehne eines Sessels von der Seite einnimmt. */
+export const SESSELLEHNE = 0.42;
+
+/** Was imSessel vom Sitzmöbel braucht (Sitzmoebel in sitzplatz.ts). */
+interface Seitensitz {
+  readonly einzeln?: boolean;
+  readonly blick?: string;
+  readonly sitzkante?: number;
+}
+
+/**
+ * Sessel von der Seite, dessen `sitzkante` der Katalog kennt: hier die Oberkante der vorderen
+ * Armlehne. Dann liegt das Knie an ihr (fusslinieVorn), die Figur rückt vor die dicke Rückenlehne
+ * (SESSELLEHNE), und der Vordergrund (Katalog `vordergrund.seite`, gleiche Kante) legt die Armlehne
+ * vor ihre Beine.
+ * Warum (Befund des Autors, 27.12.2026, Hütte in Summit City): Die Mutter stand mit den Füßen an der
+ * Unterkante des Ohrensessels und saß dadurch wie auf der vorderen Armlehne, Ward gegenüber ebenso.
+ * Beispiel: sc27OhrensesselBlickRechts, sichtbar 4 bis 31, Sitzkante 0,67 → Armlehne ab Zeile 22,
+ * Füße auf 27. Schulstuhl von der Seite (ohne `sitzkante`) → false.
+ */
+export function imSessel(sitz: Seitensitz): boolean {
+  const seitlich = sitz.blick === "links" || sitz.blick === "rechts";
+  return sitz.einzeln === true && seitlich && sitz.sitzkante !== undefined;
+}

@@ -64,7 +64,7 @@ export function alsLehrpartie(auftrag: Partieauftrag): Partieauftrag {
 /** Der Rückweg einer Lehrpartie: Partie beendet, drei Variablen für den Dialog, sonst nichts. */
 export function lehrrueckweg(
   stand: Abenteuerstand,
-  ergebnis: Partieergebnis,
+  ergebnis: Pick<Partieergebnis, "kennung" | "ausgang" | "ende">,
 ): { readonly stand: Abenteuerstand; readonly nadel: null; readonly begegnung: string } {
   return {
     begegnung: ergebnis.kennung.split("#")[0] ?? "",
@@ -82,6 +82,16 @@ export function lehrrueckweg(
       },
     },
   };
+}
+
+/**
+ * Die Lehrpartie wurde nicht zu Ende gespielt: Kartenfenster geschlossen oder über „Zurück“
+ * verlassen und „Aufgeben und hierbleiben“ gewählt. Der Dialog bietet sie dann wieder an
+ * („abgebrochen“); wer in der Partie aufgibt, hat sie dagegen verloren (`lehrpartieEnde` „aufgabe“).
+ * Beispiel: lehrabbruch(stand, "wegMapleCedar.drache#lehre-m3k9") → lehrpartieAusgang „abgebrochen“.
+ */
+export function lehrabbruch(stand: Abenteuerstand, kennung: string): Abenteuerstand {
+  return lehrrueckweg(stand, { kennung, ausgang: "abgebrochen", ende: null }).stand;
 }
 
 /** Nach einer gewöhnlichen Partie gilt die letzte nicht mehr als Lehrpartie. */

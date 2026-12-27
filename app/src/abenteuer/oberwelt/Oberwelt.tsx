@@ -257,7 +257,7 @@ export function Oberwelt() {
           }
           beiAbbruch={() => {
             partie.brichDeckwahlAb();
-            rueck.vergiss();
+            rueck.brichPartieAb(deckwahl.kennung);
           }}
         />
       )}
@@ -388,12 +388,7 @@ export function Oberwelt() {
       )}
       {vorstellung.fenster}
       <Erfolgsmelder stand={stand} daten={welt?.daten ?? null} frei={weltFrei} />
-      <Fortsetzungen
-        dienste={dienste}
-        runden={runden}
-        partie={partie}
-        beiAufgeben={rueck.vergiss}
-      />
+      <Fortsetzungen dienste={dienste} runden={runden} partie={partie} rueck={rueck} />
     </div>
   );
 }

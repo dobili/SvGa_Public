@@ -52,11 +52,21 @@ function gleicheKennung(a: string, b: string): boolean {
  * Beispiele: keine Zeile → Gegner, Name, Ort (art „ort“). Coach Delgado sagt „Gut gesehen.“ →
  * sein Porträt in der Stimmung der Zeile. Ambrose flüstert → Ambroses Porträt, leicht
  * durchsichtig, Name „Ambrose“. Erzähler „Delgado trommelt mit den Fingern.“ → Delgado, kursiv.
- * Sonderfälle: Held (ohne Sprecher, mit Namen) → kein Porträt; Gegner ohne Porträt → ohne Bild.
+ * Sonderfälle: Zeile `ohneGegner` („Neben dem Brett ist es still.“) → nur der Text; Held (ohne Sprecher, mit Namen) → kein Porträt; Gegner ohne Porträt → ohne Bild.
  */
 export function kopfanzeige(gegner: Kopfgegner, zeile: Blasenzeile | null): Kopfanzeige {
   const grund = { sprecher: gegner.sprecher, stimmung: null, geist: false, name: gegner.name };
   if (!zeile) return { ...grund, art: "ort", bild: gegner.sprecher ? "gegner" : "ohne", text: "" };
+  if (zeile.ohneGegner) {
+    return {
+      ...grund,
+      art: "erzaehlung",
+      bild: "ohne",
+      sprecher: null,
+      name: "",
+      text: zeile.text,
+    };
+  }
   if (!zeile.sprecher && !zeile.name) {
     return {
       ...grund,

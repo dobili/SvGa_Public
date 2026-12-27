@@ -18,9 +18,12 @@
   opacity: 0.75;
 }
 
-/* Der Status bleibt links, direkt neben ihm. */
+/* Der Status bleibt links, direkt neben ihm. Quer auf kleinen Handys bricht er selbst um, statt
+   „Aufgeben“ in eine zweite Zeile zu schieben (Verifizierer, 27.12.2026). */
 .abenteuer-coachblick + p {
-  margin-right: auto;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
 }
 
 /* „Neben dem Brett ist es still.“ (Brettstille.tsx) über dem Status, sein Platz daneben bleibt leer. */
@@ -36,4 +39,9 @@
 .abenteuer-brettstille {
   font-size: var(--groesse-klein, 14px);
   font-style: italic;
+}
+
+/* Solange der Platz gesucht wird, unsichtbar: Sonst blitzte sie im Fuß auf und spränge in den Kopf. */
+.abenteuer-fussmitte[data-platz="sucht"] .abenteuer-brettstille {
+  visibility: hidden;
 }

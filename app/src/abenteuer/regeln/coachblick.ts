@@ -5,7 +5,7 @@
  * Rolle im Gesamtbild: reine Regeln ohne React. anbindung/Coachblick.tsx zeichnet den kleinen
  * Ambrose im Fuß und zeigt das Gesicht im Kopf der Partie.
  * Warum so träge: Ein Gesicht, das sofort reagiert, verriete den Zug, der gerade kippte. Mit drei
- * eigenen Zügen Fenster geschah das in 36 nachgespielten Seiten nie. Und es sagt nur, was der Leser
+ * eigenen Zügen Fenster geschah das in 36 nachgespielten Seiten fast nie (einmal). Und es sagt nur, was der Leser
  * selbst zählen kann: ohne sichtbaren Materialunterschied bleibt es ruhig, sonst wäre es eine
  * kostenlose Karte „Waage“.
  * Buchbezug: Kapitel 1, Faustwerte der Figuren.

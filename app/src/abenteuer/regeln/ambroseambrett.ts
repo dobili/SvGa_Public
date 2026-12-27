@@ -12,6 +12,7 @@
  * regeln/schutzengel.ts, regeln/zeithinweis.ts.
  */
 import type { Phase } from "../../schach/phase";
+import { gegner } from "../../schach/stellung";
 import type { Begegnungsdaten } from "../daten/laden";
 import type { Gegnerrolle } from "../schnittstelle/gegnerprofil";
 import type { Partiekarten, Abenteuerstand } from "../schnittstelle/spielstand";
@@ -135,6 +136,18 @@ function siegInSicht(verlauf: Partieverlauf, h: number): boolean {
   return true;
 }
 
+/**
+ * Wie viele Steine (ohne König) hat der Held nach Halbzug `h` mehr als der Gegner?
+ * Warum: Ambroses Sätze zählen Köpfe („Drüben sind es mehr.“), die Regel Bauerneinheiten. Bei Dame
+ * gegen Turm und Bauer widersprächen sie sich.
+ */
+function mehrSteine(verlauf: Partieverlauf, h: number): number {
+  const brett = stellungspaar(verlauf, h)?.nach.brett;
+  if (!brett) return 0;
+  const steine = (farbe: "white" | "black") => brett[farbe].diff(brett.king).size();
+  return steine(verlauf.held) - steine(gegner(verlauf.held));
+}
+
 /** Trifft der Auslöser auf Halbzug `h` zu? */
 export function ausgeloest(
   ausloeser: Brettausloeser,
@@ -145,8 +158,9 @@ export function ausgeloest(
   if (!lage.gewoehnlich && !IN_VARIANTEN.has(ausloeser)) return false;
   switch (ausloeser) {
     case "hinten":
+      return trifftZu(ausloeser, verlauf, h) && mehrSteine(verlauf, h) < 0;
     case "vorne":
-      return trifftZu(ausloeser, verlauf, h);
+      return trifftZu(ausloeser, verlauf, h) && mehrSteine(verlauf, h) > 0;
     case "spaeteRochade":
     case "rochade":
       return trifftZu("rochade", verlauf, h) && (ausloeser === "rochade" || istSpaet(verlauf, h));

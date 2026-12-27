@@ -13,6 +13,7 @@ import {
 } from "./ambroseambrett";
 import type { Partieverlauf } from "./partiemomente";
 import { leererAbenteuerstand } from "./spielstand";
+import { trifftZu } from "./tischereignisse";
 import { tischplan, TISCHREGELN } from "./tischgespraech";
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -68,6 +69,37 @@ describe("Auslöser", () => {
     const start = "7k/P7/8/8/8/8/p7/7K w - - 0 1";
     expect(alle(verlauf("a8=Q+ Kg7", "white", start))[0]).toBe("1 umwandlung");
     expect(alle(verlauf("Kg2 a1=Q", "white", start))).toEqual([]);
+  });
+
+  it("nennt nur die Umwandlung zur Dame, im Atomschach keinen verschwundenen Bauern", () => {
+    const start = "1n5k/P7/8/8/8/8/8/7K w - - 0 1";
+    expect(alle(verlauf("a8=N Kg7", "white", start))).toEqual([]);
+    expect(alle(verlauf("axb8=Q+ Kg7", "white", start))[0]).toBe("1 umwandlung");
+    // 1. e4 d5 2. exd5: Beide Bauern sind weg, auch der schlagende.
+    const atom: Partieverlauf = {
+      fens: [
+        "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "rnbqkbnr/ppp1pppp/8/8/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+      ],
+      vomHelden: [true],
+      held: "white",
+    };
+    expect(alle(atom, { gewoehnlich: false })).toEqual([]);
+    expect(trifftZu("umwandlung", atom, 1)).toBe(false);
+  });
+
+  it("zählt für Vorsprung und Rückstand auch die Steine", () => {
+    // Weiß nimmt die Dame und verliert dafür den Turm: vorn an Wert, aber nicht an Zahl.
+    const start = "3q3k/2p5/8/8/8/8/8/3R3K w - - 0 1";
+    const v = verlauf("Rxd8+ Kg7 Kg2 Kf6", "white", start);
+    expect(trifftZu("vorne", v, 3)).toBe(true);
+    expect(alle(v)).not.toContain("3 vorne");
+  });
+
+  it("im Räuberschach spricht niemand zu Vorsprung und Rückstand", () => {
+    const v = verlauf("e4 e5 Nf3 Qf6 Ng5 Qxg5 d3 Qf6 a3 a6");
+    expect(trifftZu("hinten", v, 8)).toBe(true);
+    expect(trifftZu("hinten", { ...v, ohneSchach: true }, 8)).toBe(false);
   });
 
   it("wartet bei Vorsprung und Rückstand den Abtausch ab", () => {

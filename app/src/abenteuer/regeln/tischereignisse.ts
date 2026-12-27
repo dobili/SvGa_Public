@@ -87,17 +87,24 @@ function rochiert(vor: Stellung, nach: Stellung, farbe: Color): boolean {
   );
 }
 
-/** Verschwand ein Bauer der ziehenden Seite? Das geht nur durch Umwandlung. */
-function wandeltUm(vor: Stellung, nach: Stellung, farbe: Color): boolean {
-  return nach.brett.pieces(farbe, "pawn").size() < vor.brett.pieces(farbe, "pawn").size();
+/**
+ * Wurde ein Bauer der ziehenden Seite zur Dame? Ein Bauer weniger und eine Dame mehr.
+ * Warum beides: Im Atomschach verschwindet auch der schlagende Bauer, und die Sätze zur Umwandlung
+ * sprechen von der Dame; ein neuer Springer oder Turm bleibt deshalb ohne Satz.
+ */
+function wirdDame(vor: Stellung, nach: Stellung, farbe: Color): boolean {
+  const zahl = (s: Stellung, rolle: "pawn" | "queen") => s.brett.pieces(farbe, rolle).size();
+  return zahl(nach, "pawn") < zahl(vor, "pawn") && zahl(nach, "queen") > zahl(vor, "queen");
 }
 
 /**
  * Hält mit Halbzug `h` zum ersten Mal in der Partie ein so großer Vorsprung (oder Rückstand) des
  * Helden? Erst zwei Halbzüge nach dem Schlag, damit kein Abtausch zählt (partiemomente.ts,
- * unterschiedHaelt). Sonderfall: Beginnt die Partie schon so, zählt es nie.
+ * unterschiedHaelt). Sonderfälle: Beginnt die Partie schon so, zählt es nie; im Räuberschach auch
+ * nicht, dort ist weniger Material gut.
  */
 function erstmals(verlauf: Partieverlauf, h: number, richtung: 1 | -1): boolean {
+  if (verlauf.ohneSchach === true) return false;
   if (richtung * (bilanzen(verlauf)[0] ?? 0) >= VORSPRUNG) return false;
   const haelt = (i: number) => unterschiedHaelt(verlauf, i, { ab: VORSPRUNG, richtung });
   if (!haelt(h)) return false;
@@ -139,7 +146,7 @@ export function trifftZu(ereignis: Partieereignis, verlauf: Partieverlauf, h: nu
     case "vorne":
       return erstmals(verlauf, h, 1);
     case "umwandlung":
-      return wandeltUm(s.vor, s.nach, ziehend);
+      return wirdDame(s.vor, s.nach, ziehend);
     case "schlaegtFigur":
       return !heldZog && verlust(s.vor, s.nach, verlauf.held) >= LEICHTFIGUR;
     case "verliertFigur":

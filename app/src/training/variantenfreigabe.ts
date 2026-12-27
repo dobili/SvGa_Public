@@ -24,17 +24,28 @@ export interface Appvariantenangabe {
   readonly kennung: string;
   /** Ziel der App, das sie freischaltet; null: immer frei. */
   readonly ziel: Bedingung | null;
+  /**
+   * Wo der Leser ihr im Schach-Abenteuer zuerst begegnet (Kennung in inhalte/abenteuer/
+   * begegnungen.json): nur der Hinweis in der Liste. Frei macht ein Sieg in jeder Begegnung mit
+   * dieser Variante. Fehlt bei immer freien Varianten.
+   */
+  readonly ersteBegegnung?: string;
 }
 
 /**
  * Die Varianten der App in der Reihenfolge der Liste, leichte Ziele zuerst. Begründungen:
  * - Drei-Schach: dreht sich ums Schachgeben; wer einmal mattgesetzt hat, kennt die Jagd auf den König.
- * - König der Hügel: Der König will ins Zentrum, wie im Endspiel (ein Endspielthema in Gold).
  * - Königsrennen: Wettlauf zur letzten Reihe wie ein Bauer, der umwandelt (Abzeichen Umwandlung).
- * - Räuberschach: Schlagzwang heißt Köder legen; wer Fallen kennt (Thema Fallen in Gold), sieht sie.
- * - Atomschach: Jeder Schlag ist eine kleine Kombination (drei Taktikthemen in Gold).
+ * - Räuberschach: Schlagzwang heißt Köder legen; wer Fallen kennt (Thema Fallen in Silber), sieht sie.
+ * - Atomschach: Jeder Schlag ist eine kleine Kombination (ein Taktikthema in Silber).
+ * - König der Hügel: Der König will ins Zentrum, wie im Endspiel (ein Endspielthema in Gold).
  * - Falke und Bison: neue Figuren verlangen sichere Grundlagen (drei Kapiteltests bestanden).
  * - Drache: der stärkste Gegner zuletzt, für alle, die schon einmal einen Stärkeren besiegt haben.
+ *
+ * Räuberschach und Atomschach verlangten bis 27.12.2026 Gold (Atomschach in drei Themen). Seit man
+ * ihnen im Abenteuer schon in Akt 1 begegnet (Wunsch des Autors, 27.12.2026), sollen auch die
+ * App-Ziele so früh erreichbar sein. Nur gesenkt, nie getauscht: Wer das alte Ziel erreicht hatte,
+ * erfüllt das neue auch, niemand verliert eine Variante.
  */
 export const APPVARIANTEN: readonly Appvariantenangabe[] = [
   { kennung: "blind", ziel: null },
@@ -42,30 +53,37 @@ export const APPVARIANTEN: readonly Appvariantenangabe[] = [
   {
     kennung: "dreischach",
     ziel: { art: "abzeichen", kennung: "erstesMatt" },
-  },
-  {
-    kennung: "koenigDerHuegel",
-    ziel: { art: "meisterschaft", stufe: "gold", anzahl: 1, praefix: "endspiel" },
+    ersteBegegnung: "wegPinewoodGhost.dreischach",
   },
   {
     kennung: "koenigsrennen",
     ziel: { art: "abzeichen", kennung: "umwandlung" },
+    ersteBegegnung: "mapleFalls.koenigsrennen",
   },
   {
     kennung: "raeuberschach",
-    ziel: { art: "meisterschaft", stufe: "gold", anzahl: 1, praefix: "falle" },
+    ziel: { art: "meisterschaft", stufe: "silber", anzahl: 1, praefix: "falle" },
+    ersteBegegnung: "pinewoodCamp.raeuberschach",
   },
   {
     kennung: "atomschach",
-    ziel: { art: "meisterschaft", stufe: "gold", anzahl: 3, praefix: "taktik" },
+    ziel: { art: "meisterschaft", stufe: "silber", anzahl: 1, praefix: "taktik" },
+    ersteBegegnung: "siliconBay.atomschach",
+  },
+  {
+    kennung: "koenigDerHuegel",
+    ziel: { art: "meisterschaft", stufe: "gold", anzahl: 1, praefix: "endspiel" },
+    ersteBegegnung: "wegGhostCapital.koenigDerHuegel",
   },
   {
     kennung: "falkeUndBison",
     ziel: { art: "kapiteltests", anzahl: 3 },
+    ersteBegegnung: "hochebene.falkeUndBison",
   },
   {
     kennung: "drache",
     ziel: { art: "abzeichen", kennung: "siegGegenStaerkeren" },
+    ersteBegegnung: "summitCity.drachenfest",
   },
 ];
 

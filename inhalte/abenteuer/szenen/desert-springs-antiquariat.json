@@ -108,7 +108,7 @@
       "moebel": "cc4Leselampe",
       "feld": [0, 0],
       "auf": "lesetisch",
-      "versatz": [10, 4]
+      "versatz": [5, 4]
     },
     {
       "moebel": "cc4StuhlVorn",

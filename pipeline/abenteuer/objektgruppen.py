@@ -25,6 +25,9 @@ Befunde je Paar (Feld der Auflage, beide Katalognamen):
    aber unter der Auflage, deren Bild ihr Bild schneidet: Die Auflage deckt den Kopf der Figur.
    ``verdeckt``: Die Auflage hat eine kleinere Zeichentiefe als die Unterlage und liegt unter ihr.
 
+3. ``rand``, ``flach``, ``gross`` (objektgruppen_rand.py, 27.12.2026): seitlich über die Tischreihe
+   hinaus, flache Dinge über Hinter- oder Vorderkante, Deko höher als die halbe Figur.
+
 Behoben wird allgemein (heldtiefe.auflagetiefe, Kartenbau) oder an der Stelle (``versatz``); was
 stimmt, steht mit Grund in ``GEPRUEFT``. Aufruf: ``python -m pipeline.abenteuer.objektgruppen
 [--alle]``. Dauertest mit Obergrenze, die nur sinkt (pipeline/tests/test_abenteuer_objektgruppen.py).
@@ -32,7 +35,6 @@ stimmt, steht mit Grund in ``GEPRUEFT``. Aufruf: ``python -m pipeline.abenteuer.
 
 import argparse
 import json
-import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -45,7 +47,8 @@ from pipeline.abenteuer.kartenbau import platziere, raster
 from pipeline.abenteuer.kollisionfein import ZP, sperrzellen, stueckzellen, zellen_im_rechteck
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.objektform import hat_form
-from pipeline.abenteuer.objektgruppen_spuele import daneben, ist_eingelassen, ohne_auf, zu_hoch
+from pipeline.abenteuer.objektgruppen_rand import randbefunde, reihe
+from pipeline.abenteuer.objektgruppen_spuele import daneben, ohne_auf, zu_hoch
 
 WURZEL = Path(__file__).resolve().parents[2]
 SZENEN = WURZEL / "inhalte" / "abenteuer" / "szenen"
@@ -53,7 +56,7 @@ PLATTEN = WURZEL / "inhalte" / "abenteuer" / "katalog_korrekturen" / "platten.js
 # Arten, auf denen etwas stehen kann (Möbel mit Platte oder Sitzfläche).
 UNTERLAGEN = {
     "tisch", "schreibtisch", "tresen", "theke", "schrank", "regal", "kommode", "vitrine",
-    "buecherregal", "kuechenzeile", "stand", "fensterbank", "kiste", "bank", "bett", "karton",
+    "buecherregal", "kuechenzeile", "stand", "fensterbank", "kiste", "bank", "bett", "karton", "fels",
 }  # fmt: skip
 # Arten, die frei gesetzt als Auflage zählen (ohne Art: alte Einträge, meist Kleinkram).
 AUFLAGEN = {
@@ -65,21 +68,22 @@ INNEN = {"regal", "buecherregal", "vitrine"}
 # Auflagen, die an der Unterlage hängen statt auf ihr zu stehen (Schild am Kiosk).
 HAENGEND = {"schild"}
 UEBERDECKUNG = 0.7  # Anteil der deckenden Fläche der Auflage in der Unterlage (frei gesetzt)
-SPIEL = 2  # so viele Pixel Fuß unter der Vorderkante fallen nicht auf (Schatten, Rand)
+SPIEL = 1  # (bis 27.12.2026: 2) so viele Pixel Fuß unter der Vorderkante fallen nicht auf (Schatten, Rand)
 ABTASTUNG = 2  # Schritt der Figurenstellen vor der Unterlage (Pixel)
 
-LUFT = 2  # so weit hinter der Vorderkante (bzw. vor der Hinterkante) setzt ``--beheben`` den Fuß
-
 # (Szenenanfang, Auflage, Unterlage, Befundart) → Grund. Nur mit Grund und nach Ansicht am Bild.
+_KISTE = "Das Brett ist größer als der Kistendeckel und liegt als Spielplatte darüber"
 GEPRUEFT: dict[tuple[str, str, str, str], str] = {
-    ("crossroads-raststaette", "rq12AufstellerSchild", "cr7LangtischR", "daneben"): (
-        "Endstück eines dreiteiligen Langtischs (deckend nur 7 px breit); das Schild steht über der Naht "
-        "zum Mittelstück auf dem Tisch (B25, 18.12.2026)"
+    ("cedar-creek-aussen", "ccSchachbrettKlein", "wc5Kiste", "flach"): _KISTE,
+    ("weg-cedar-riverton-bahndamm", "ccSchachbrettKlein", "wc5Kiste", "flach"): _KISTE,
+    ("weg-ghost-capital-leuchtturm", "ccSchachbrettKlein", "gc7LinsenKiste", "flach"): _KISTE,
+    ("cedar-creek-archiv", "cc12Programmheft", "mf14SchreibtischLeer", "flach"): (
+        "Stapel Hefte, der an der Hinterkante steht; der Fuß steht auf der Platte"
+    ),
+    ("maple-falls-dachboden", "mf12BrettDecke", "mf7Rundtisch", "flach"): (
+        "Ein Tuch über dem Brett, es fällt hinten über die Tischkante"
     ),
 }
-# Stellen, die ``--beheben`` nicht anfasst (Szenenanfang, Auflage). Leer seit 9.12.2026: Die Spüle
-# der Raststätte Crossroads steht mit ``auf`` auf dem Stahltisch (objektgruppen_spuele, „ohne_auf“).
-NICHT_BEHEBEN: set[tuple[str, str]] = set()
 
 Rechteck = tuple[float, float, float, float]
 
@@ -215,80 +219,6 @@ def fussbefunde(paar: Paar, katalog: dict, rahmen: dict, platten: dict) -> list[
     return []
 
 
-def verschiebung(paar: Paar, katalog: dict, rahmen: dict, platten: dict) -> int:
-    """Pixel, um die ``--beheben`` die Auflage senkrecht schiebt (0: nichts zu tun).
-
-    Beispiel: Kasse mit Fuß 7 px unter der Vorderkante der Theke → −9 (Fuß ``LUFT`` px dahinter).
-    """
-    angabe = katalog[paar.unterlage["name"]]
-    platte = platte_in_welt(paar.unterlage, angabe, platten)
-    if platte is None or paar.frei:
-        return 0
-    fuss = deckend(paar.auflage, katalog, rahmen)[3]
-    if ist_eingelassen(paar.auflage["name"], katalog[paar.auflage["name"]]):
-        return round(platte[1] - fuss)  # Becken bis an die Vorderkante (objektgruppen_spuele)
-    if fuss > platte[1] + SPIEL:
-        return round(platte[1] - LUFT - fuss)
-    if fuss < platte[0]:
-        return round(min(platte[0] + LUFT, platte[1]) - fuss)
-    return 0
-
-
-def behebe() -> int:
-    """Schiebt hängende und schwebende Auflagen ``auf`` einer Unterlage auf die Platte (``versatz``).
-
-    Nur Paare mit ``auf`` (frei gesetzte bleiben Befund) und ohne GEPRUEFT oder NICHT_BEHEBEN.
-    Ausgabe: Zahl geänderter Einträge. Die Szenen behalten ihren Stil (editorrueck.als_text).
-    """
-    katalog, rahmen, platten = lade_moebel(), lade_rahmen(), lade_platten()
-    zahl = 0
-    for pfad in sorted(SZENEN.glob("*.json")):
-        alt = pfad.read_text(encoding="utf-8")
-        szene, neu = json.loads(alt), alt
-        for paar in paare_der_szene(pfad.stem, szene, katalog, rahmen):
-            weg = any(pfad.stem.startswith(s) and paar.auflage["name"] == a for s, a in NICHT_BEHEBEN)
-            arten = [art for art, _ in fussbefunde(paar, katalog, rahmen, platten)]
-            b = Befund(
-                pfad.stem, arten[0] if arten else "", paar.auflage["name"], paar.unterlage["name"], None, ""
-            )
-            schub = verschiebung(paar, katalog, rahmen, platten)
-            if schub and not weg and not geprueft(b):
-                eintrag = szene["objekte"][paar.nummer]
-                dx, dy = eintrag.get("versatz", [0, 0])
-                eintrag["versatz"] = [dx, dy + schub]
-                neu = setze_versatz(neu, szene["objekte"], paar.nummer)
-                zahl += 1
-        if neu != alt:
-            if json.loads(neu) != szene:  # bricht ab, statt eine falsche Datei zu schreiben
-                raise ValueError(f"{pfad.name}: Versatz nicht eindeutig zu setzen")
-            pfad.write_text(neu, encoding="utf-8")
-    return zahl
-
-
-def setze_versatz(text: str, objekte: list[dict], nummer: int) -> str:
-    """Setzt im Dateitext den ``versatz`` des Eintrags ``objekte[nummer]`` (nur diese Textstelle).
-
-    Warum: Szenen sind teils von Hand, teils mit Prettier formatiert; neu schreiben änderte viele
-    Zeilen ohne Grund. Der Eintrag wird über das k-te ``"moebel": "NAME"`` gefunden (k = wie viele
-    Einträge davor dasselbe Möbel haben). Ohne Versatz kommt er hinter die Zeile mit ``auf``.
-    """
-    eintrag = objekte[nummer]
-    k = sum(1 for e in objekte[:nummer] if e.get("moebel") == eintrag["moebel"])
-    treffer = list(re.finditer(r'"moebel": "' + re.escape(eintrag["moebel"]) + '"', text))
-    anfang = treffer[k].start()
-    ende = text.index("}", anfang)
-    stueck = text[anfang:ende]
-    dx, dy = eintrag["versatz"]
-    if '"versatz"' in stueck:
-        stueck = re.sub(r'"versatz": \[[^\]]*\]', f'"versatz": [{dx}, {dy}]', stueck)
-    else:
-        zeile = re.search(r'\n([ ]*)"auf": "[^"]*"', stueck)
-        trenner = ",\n" + zeile.group(1) if zeile else ", "
-        stelle = zeile.end() if zeile else re.search(r'"auf": "[^"]*"', stueck).end()
-        stueck = stueck[:stelle] + f'{trenner}"versatz": [{dx}, {dy}]' + stueck[stelle:]
-    return text[:anfang] + stueck + text[ende:]
-
-
 def _frei(zellen: set, x: float, y: float) -> bool:
     """Ob der Fußkörper einer Figur mit Punkt (x, y) auf freien Zellen steht."""
     breite = 2 * KOERPER_HALB
@@ -334,6 +264,18 @@ def tiefenbefunde(paar: Paar, katalog: dict, rahmen: dict, gesperrt: set) -> lis
     return []
 
 
+def rand_des_paars(
+    paar: Paar, katalog: dict, rahmen: dict, platten: dict, tische: list[Rechteck]
+) -> list[tuple[str, str]]:
+    """Befund 3: Rand, flache Dinge und Größe (objektgruppen_rand.py), nicht für Fächer."""
+    unterlage, name = katalog[paar.unterlage["name"]], paar.auflage["name"]
+    if unterlage.get("art") in INNEN:
+        return []
+    kanten = reihe(deckend(paar.unterlage, katalog, rahmen), tische)
+    platte = platte_in_welt(paar.unterlage, unterlage, platten)
+    return randbefunde(name, katalog[name], deckend(paar.auflage, katalog, rahmen), kanten, platte)
+
+
 def geprueft(b: Befund) -> bool:
     """Steht der Befund mit Grund in GEPRUEFT?"""
     return any(
@@ -348,9 +290,11 @@ def pruefe_szene(name: str, szene: dict, katalog: dict, rahmen: dict, platten: d
         return []
     gesetzt, _ = platziere(szene, katalog)
     gesperrt = sperrzellen(raster(szene), gesetzt, szene)
+    tische = [deckend(s, katalog, rahmen) for s in gesetzt if ist_unterlage(katalog[s["name"]])]
     befunde = []
     for paar in paare:
         roh = fussbefunde(paar, katalog, rahmen, platten) + tiefenbefunde(paar, katalog, rahmen, gesperrt)
+        roh += rand_des_paars(paar, katalog, rahmen, platten, tische)
         roh += daneben(deckend(paar.auflage, katalog, rahmen), deckend(paar.unterlage, katalog, rahmen))
         if paar.frei:
             auflage = paar.auflage["name"]
@@ -387,6 +331,8 @@ def main() -> int:
     teile.add_argument("--beheben", action="store_true", help="Auflagen auf die Platte schieben")
     args = teile.parse_args()
     if args.beheben:
+        from pipeline.abenteuer.objektgruppen_beheben import behebe
+
         print(f"{behebe()} Auflagen verschoben")
     befunde = pruefe()
     for b in befunde if args.alle else befunde[:60]:

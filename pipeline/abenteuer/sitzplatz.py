@@ -56,6 +56,7 @@ def sichtbarer_umriss(bild) -> tuple[int, int, int, int] | None:
 
 # Sitzfläche ohne Lehne und Armlehnen (wie sitzplatz.ts, Befund 25.11.2026 abends, Park Maple Falls).
 LEHNENANTEIL = 0.3
+SESSELLEHNE = 0.42  # Rückenlehne eines Sessels von der Seite (Befund 27.12.2026, wie sitzplatz.ts)
 PLATZBREITE = 14  # Breite eines Platzes auf einer langen Bank in Pixeln: Sitzende (12) und Luft
 ARMLEHNE_OBEN, ARMLEHNE_UNTEN = 1.5 * K, 0.375 * K
 # Knie an der Sitzkante (Befund des Autors 8.12.2026, sitzkante.ts): Das Knie eines Sitzbilds liegt
@@ -145,8 +146,11 @@ def sitzlage(sitz: dict, feld: tuple[int, int], richtung: str | None = None) -> 
     lehne = sb * LEHNENANTEIL if blick in ("links", "rechts") and not sitz.get("einzeln") else 0
     links = sx + (lehne if blick == "rechts" else 0)
     wunsch = mitte + _rasterrest(sitz["x"])
+    if sessel := im_sessel(sitz):
+        lehne = sb * SESSELLEHNE
+        links = sx + (lehne if blick == "rechts" else 0)
     waagerecht = links + (sb - lehne) / 2 - mitte if einzeln else bankplatz((sx, sb), blick, wunsch) - mitte
-    if sitz["hoehe"] <= 2 * K and (richtung or blick) == "unten":
+    if sitz["hoehe"] <= 2 * K and ((richtung or blick) == "unten" or sessel):
         # Knie an der vorderen Sitzkante (Befund des Autors 8.12.2026, sitzkante.ts).
         senkrecht = fusslinie_vorn(sy, sh, sitz.get("sitzkante")) - fuss
     elif sitz["hoehe"] <= 2 * K:
@@ -157,6 +161,15 @@ def sitzlage(sitz: dict, feld: tuple[int, int], richtung: str | None = None) -> 
     # Flacher Hocker (Tiefe der Bodenebene): die Kachel der Sitzenden zählt (wie sitzplatz.ts).
     grund = feld[1] * K + K / 2 if sitz["tiefe"] <= BODENTIEFE else sitz["tiefe"]
     return _begrenzt(waagerecht), _begrenzt(senkrecht), grund + SITZ_TIEFENABSTAND
+
+
+def im_sessel(sitz: dict) -> bool:
+    """Sessel von der Seite mit bekannter Sitzkante (Oberkante der vorderen Armlehne)?
+
+    Beispiel: Wards Ohrensessel (Blick links, ``sitzkante`` 0,67) → True: Knie an der Armlehne,
+    Rücken vor der Lehne (Befund des Autors 27.12.2026); Schulstuhl von der Seite → False.
+    """
+    return bool(sitz.get("einzeln")) and sitz.get("blick") in ("links", "rechts") and "sitzkante" in sitz
 
 
 def fusslinie_vorn(sy: float, sh: float, sitzkante: float | None) -> float:

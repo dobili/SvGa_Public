@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 366,
+ "nextobjectid": 369,
  "layers": [
   {
    "id": 1,
@@ -25257,6 +25257,52 @@
      "name": "wds21Weidezaun",
      "type": "moebel",
      "x": 544,
+     "y": 1744,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1768
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 356,
+     "name": "wds21Weidezaun",
+     "type": "moebel",
+     "x": 544,
+     "y": 1776,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1800
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 357,
+     "name": "wds21Weidezaun",
+     "type": "moebel",
+     "x": 544,
      "y": 1808,
      "width": 16,
      "height": 32,
@@ -25276,7 +25322,7 @@
      ]
     },
     {
-     "id": 356,
+     "id": 358,
      "name": "wds21Weidezaun",
      "type": "moebel",
      "x": 544,
@@ -25299,7 +25345,7 @@
      ]
     },
     {
-     "id": 357,
+     "id": 359,
      "name": "wds21Weidezaun",
      "type": "moebel",
      "x": 544,
@@ -25322,7 +25368,7 @@
      ]
     },
     {
-     "id": 358,
+     "id": 360,
      "name": "wds21Weidezaun",
      "type": "moebel",
      "x": 544,
@@ -25345,7 +25391,7 @@
      ]
     },
     {
-     "id": 359,
+     "id": 361,
      "name": "wds21Weidezaun",
      "type": "moebel",
      "x": 544,
@@ -25368,10 +25414,33 @@
      ]
     },
     {
-     "id": 360,
-     "name": "cr7GatterFluegelAuf",
+     "id": 362,
+     "name": "wds21Weidezaun",
      "type": "moebel",
      "x": 544,
+     "y": 2048,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2072
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 363,
+     "name": "cr7GatterFluegelAuf",
+     "type": "moebel",
+     "x": 537,
      "y": 1904,
      "width": 48,
      "height": 16,
@@ -25391,11 +25460,11 @@
      ]
     },
     {
-     "id": 361,
+     "id": 364,
      "name": "cr7GatterFluegelAuf",
      "type": "moebel",
-     "x": 544,
-     "y": 1968,
+     "x": 537,
+     "y": 1970,
      "width": 48,
      "height": 16,
      "rotation": 0,
@@ -25404,7 +25473,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1976
+       "value": 1978
       },
       {
        "name": "kollision",
@@ -25414,7 +25483,7 @@
      ]
     },
     {
-     "id": 362,
+     "id": 365,
      "name": "mf12FahrradSteht",
      "type": "moebel",
      "x": 388,
@@ -25437,7 +25506,7 @@
      ]
     },
     {
-     "id": 363,
+     "id": 366,
      "name": "mf12FahrradSteht",
      "type": "moebel",
      "x": 356,
@@ -25472,7 +25541,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 364,
+     "id": 367,
      "name": "serpentine",
      "type": "verkehr",
      "x": 288,
@@ -25515,7 +25584,7 @@
      ]
     },
     {
-     "id": 365,
+     "id": 368,
      "name": "serpentineBus",
      "type": "verkehr",
      "x": 288,

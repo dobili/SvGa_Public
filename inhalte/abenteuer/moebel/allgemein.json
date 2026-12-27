@@ -54,13 +54,15 @@
       "blick": "links",
       "zustand": "alt",
       "stil": "rustikal",
+      "sortierlinie": 40,
+      "beschreibung": "Verbeulter alter Pick-up voller Antennen: zwei Stäbe auf dem Dach, Schüssel und Mast auf der Ladefläche (flach auf pickup_alt.png gemalt, werkzeuge/schilder_0912.py, 9.12.2026; weg-summit-crossroads.ink ray)",
       "maske_fein": [
         "................",
         "................",
         "................",
         "................",
         "................",
-        "................",
+        ".............#..",
         "################",
         "################",
         "################",
@@ -68,8 +70,7 @@
         ".##############.",
         "..###.....###..."
       ],
-      "sortierlinie": 40,
-      "beschreibung": "Verbeulter alter Pick-up voller Antennen: zwei Stäbe auf dem Dach, Schüssel und Mast auf der Ladefläche (flach auf pickup_alt.png gemalt, werkzeuge/schilder_0912.py, 9.12.2026; weg-summit-crossroads.ink ray)"
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "rq12NamensschildTisch": {
       "quelle": "spiel/eigene/n1412/rq12NamensschildTisch/tischkarte.png",
@@ -694,12 +695,12 @@
         "............",
         "............",
         "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
+        "..########..",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
         ".##########.",
         ".##########.",
         ".##########.",
@@ -717,7 +718,8 @@
         ".##########.",
         ".##########.",
         "..########.."
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "fz11BusAuf": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Bus_Up_4.png",
@@ -734,13 +736,13 @@
         "............",
         "............",
         "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
+        "...######...",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
         ".##########.",
         ".##########.",
         ".##########.",
@@ -758,7 +760,8 @@
         ".##########.",
         "..########..",
         "............"
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "fz11SchulbusRechts": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Bus_Right_1.png",
@@ -775,8 +778,8 @@
         "............................",
         "............................",
         "............................",
-        "............................",
-        "............................",
+        "..#######################...",
+        ".#########################..",
         "############################",
         "############################",
         "############################",
@@ -787,7 +790,8 @@
         "############################",
         ".##########################.",
         "......####...........###...."
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "fz11SchulbusAb": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Bus_Down_1.png",
@@ -805,12 +809,12 @@
         "............",
         "............",
         "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
+        "..########..",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        ".##########.",
         ".##########.",
         ".##########.",
         ".##########.",
@@ -828,7 +832,8 @@
         ".##########.",
         ".##########.",
         "..########.."
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "fz11SchulbusAuf": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Bus_Up_1.png",
@@ -867,10 +872,10 @@
         "................",
         "................",
         "................",
-        "................",
-        "................",
-        "................",
-        "................",
+        "....########....",
+        "....########....",
+        "....########....",
+        "...##########...",
         ".##############.",
         ".##############.",
         ".##############.",
@@ -885,7 +890,8 @@
         "......####......",
         "......####......",
         "................"
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "fz11TraktorHinten": {
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Tractor_Back_Side_16x16.png",
@@ -903,10 +909,10 @@
         "................",
         "................",
         "................",
-        "................",
-        "................",
-        "................",
-        "................",
+        "......#####.....",
+        ".....######.....",
+        "...##########...",
+        "...##########...",
         "...##########...",
         "...##########...",
         "...##########...",
@@ -921,7 +927,8 @@
         "..###.#####.##..",
         "...#............",
         "................"
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "fz11WohnmobilAb": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Camper_Down_1.png",
@@ -939,11 +946,11 @@
         "........",
         "........",
         "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
+        ".######.",
+        "########",
+        "########",
+        "########",
+        "########",
         "########",
         "########",
         "########",
@@ -958,7 +965,8 @@
         "########",
         "########",
         "########"
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "fz11WohnmobilAuf": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Camper_Up_1.png",
@@ -1030,8 +1038,8 @@
         "............................................",
         "............................................",
         "............................................",
-        "............................................",
-        "............................................",
+        ".##############################.............",
+        "################################............",
         "###########################################.",
         "###########################################.",
         "###########################################.",
@@ -1044,7 +1052,8 @@
         "...#############................##########..",
         "....##..###..##..................###..###...",
         "............................................"
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "fz12SattelzugVorn": {
       "quelle": "spiel/eigene/sattelzug_vorn.png",
@@ -1061,18 +1070,18 @@
         "............",
         "............",
         "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
         "############",
         "############",
         "############",
@@ -1097,7 +1106,8 @@
         "############",
         "############",
         "############"
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "fz12SattelzugHinten": {
       "quelle": "spiel/eigene/sattelzug_hinten.png",
@@ -1114,18 +1124,18 @@
         "............",
         "............",
         "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
+        "...######...",
+        "...######...",
+        "...######...",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
         "############",
         "############",
         "############",
@@ -1150,7 +1160,8 @@
         "############",
         "############",
         "############"
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "fz12SattelzugLinks": {
       "quelle": "spiel/eigene/sattelzug_links.png",
@@ -1188,16 +1199,16 @@
         "............",
         "............",
         "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
+        "..########..",
+        ".##########.",
+        ".##########.",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
         "############",
         "############",
         "############",
@@ -1220,7 +1231,8 @@
         "############",
         "############",
         ".##########."
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "fz12LieferwagenVorn": {
       "quelle": "spiel/eigene/lieferwagen_vorn.png",
@@ -1281,9 +1293,9 @@
         "............................",
         "............................",
         "............................",
-        "............................",
-        "............................",
-        "............................",
+        "..#.........................",
+        ".###........................",
+        ".###.......#................",
         "####........################",
         "####........################",
         "####.........###############",
@@ -1298,7 +1310,7 @@
         "...........################.",
         "............................"
       ],
-      "maske_fein_von_hand": "Annäherung 22.12.2026 (annaeherung.py, Befund des Autors Stehlampe): Die Sperre endete über dem Fuß, der Held stand von unten auf dem Bild; jetzt bis zum Fuß"
+      "maske_fein_von_hand": "Annäherung 22.12.2026 (annaeherung.py, Befund des Autors Stehlampe): Die Sperre endete über dem Fuß, der Held stand von unten auf dem Bild; jetzt bis zum Fuß; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "fz12BaggerRechts": {
       "quelle": "spiel/eigene/bagger_rechts.png",

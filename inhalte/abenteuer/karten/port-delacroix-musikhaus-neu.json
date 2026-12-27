@@ -1036,9 +1036,9 @@
      "name": "pd6SchildMusikhaus",
      "type": "moebel",
      "x": 128,
-     "y": 48,
+     "y": 32,
      "width": 96,
-     "height": 24,
+     "height": 21,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -1050,7 +1050,22 @@
       {
        "name": "kollision",
        "type": "bool",
-       "value": false
+       "value": true
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "0,3,0,0"
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "....../######"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......................../......................../......................../......................../########################/########################/......................../........................"
       }
      ]
     },
@@ -1059,7 +1074,7 @@
      "name": "pd6Leiter",
      "type": "moebel",
      "x": 112,
-     "y": 48,
+     "y": 22,
      "width": 16,
      "height": 48,
      "rotation": 0,
@@ -1068,7 +1083,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 62
       },
       {
        "name": "kollision",

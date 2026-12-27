@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 336,
+ "nextobjectid": 337,
  "layers": [
   {
    "id": 1,
@@ -736,8 +736,8 @@
     1,
     1,
     1,
-    1,
-    1,
+    4,
+    4,
     1,
     1,
     1,
@@ -15780,7 +15780,7 @@
      "id": 163,
      "name": "rv12LaternePlakat",
      "type": "moebel",
-     "x": 540,
+     "x": 543,
      "y": 720,
      "width": 16,
      "height": 64,
@@ -18965,7 +18965,7 @@
      "type": "moebel",
      "x": 624,
      "y": 864,
-     "width": 26,
+     "width": 29,
      "height": 26,
      "rotation": 0,
      "visible": true,
@@ -19630,7 +19630,7 @@
      "name": "mf27DachLuke",
      "type": "moebel",
      "x": 146,
-     "y": 456,
+     "y": 468,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -19653,7 +19653,7 @@
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
      "x": 176,
-     "y": 458,
+     "y": 472,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -19767,8 +19767,8 @@
      "id": 322,
      "name": "mf27DachKlimageraet",
      "type": "moebel",
-     "x": 146,
-     "y": 774,
+     "x": 152,
+     "y": 782,
      "width": 32,
      "height": 16,
      "rotation": 0,
@@ -19790,8 +19790,8 @@
      "id": 323,
      "name": "mf27DachLueftungsrohr",
      "type": "moebel",
-     "x": 184,
-     "y": 766,
+     "x": 180,
+     "y": 780,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -20043,6 +20043,29 @@
        "value": false
       }
      ]
+    },
+    {
+     "id": 334,
+     "name": "cr9BordL1",
+     "type": "moebel",
+     "x": 800,
+     "y": 416,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
     }
    ]
   },
@@ -20057,7 +20080,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 334,
+     "id": 335,
      "name": "hauptstrasse",
      "type": "verkehr",
      "x": -64,
@@ -20100,7 +20123,7 @@
      ]
     },
     {
-     "id": 335,
+     "id": 336,
      "name": "hauptstrasseBusse",
      "type": "verkehr",
      "x": 1200,

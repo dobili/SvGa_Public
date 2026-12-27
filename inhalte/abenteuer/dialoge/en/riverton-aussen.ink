@@ -69,6 +69,8 @@ VAR amplatz = true
 VAR wetter = ""
 VAR ablauf = "szene"
 VAR ausgangCapitalArenaFinale = ""
+// Im letzten Sommerteil von Akt 3 (Fassung riverton-aussen-unterschriften) sind die Bildschirme aus (27.12.2026).
+VAR nadelDesertSprings = 0
 VAR tiefpunktGesehen = false
 VAR ambroseSprichtWieder = false
 VAR versoehnungGesehen = false
@@ -287,7 +289,7 @@ They don't make mistakes. That's the point. #sprecher:victor #stimmung:bitter
 - -> END
 
 === victor_alltag ===
-{rivale} stands under the banner, tapping on a tablet. Once {rv_er} glances over at the pavilion, then quickly away again. #sprecher:erzaehler
+{rivale} stands next to the stage, tapping on a tablet. Once {rv_er} glances over at the pavilion, then quickly away again. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Gegenstände
@@ -301,9 +303,13 @@ They don't make mistakes. That's the point. #sprecher:victor #stimmung:bitter
 - ausgangCapitalArenaFinale != "":
     Wooden tables stand on the lawn now, a board with pieces on each. No cables, no screens. #sprecher:erzaehler
     -> END
+- nadelDesertSprings >= 1:
+    The screens on the lawn are dark. Nobody is sitting at them. #sprecher:erzaehler
+    ~ bildschirmtischeGesehen = true
+    -> END
 - bildschirmtischeGesehen: -> bildschirmtische_wieder
 }
-Tables with screens stand on the lawn, {wetter == "schnee":in the driving snow|in the rain}.{nadelIronwood >= 1: One of the screens is shattered.} #sprecher:erzaehler #musik:konzern.flaeche
+Tables with screens stand on the lawn, {wetter == "schnee":in the driving snow|in the rain}.{nadelIronwood >= 1: Two of the screens are shattered.} #sprecher:erzaehler #musik:konzern.flaeche
 Games are running on {nadelIronwood >= 1:the others|all of them}. {tamsinEliErzaehlt:Hardly anybody|Nobody} is sitting in front of them. #sprecher:erzaehler
 The pieces move by themselves, like water running down a slope. #sprecher:erzaehler
 * [“Ambrose?”]
@@ -318,7 +324,7 @@ He says it loudly, in his old voice. But he keeps watching. #sprecher:erzaehler
 -> END
 
 === bildschirmtische_wieder ===
-Games run on every screen, move after move, without a pause. #sprecher:erzaehler #musik:konzern.flaeche
+Games run on {nadelIronwood >= 1:the unbroken screens|every screen}, move after move, without a pause. #sprecher:erzaehler #musik:konzern.flaeche
 {ambroseDa():
     Ambrose watches. For a long time. #sprecher:erzaehler #geist:ambrose
 }
@@ -379,7 +385,7 @@ A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport �
 
 === anleger_fahrt ===
 {lastkahnFrei:
-    The Belle lies at the landing. Captain Ruben stands on the quay next to the barge and raises a hand. #sprecher:erzaehler
+    The Belle lies at the landing. Captain Ruben sits on the quay next to the barge and raises a hand. #sprecher:erzaehler
     The trip costs 5 coins. #sprecher:ruben #stimmung:laechelt
     * {muenzen >= 5} [Take the Ashford Belle to Lockport (5 coins)]
         ~ zahle(5)

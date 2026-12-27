@@ -1,3 +1,14 @@
+Stand: 27.12.2026 morgens (Haupt-Chat): **0.4.34 ist auf main** (27.12. nachts, 74d9846c3, CI ganz grün). **0.4.36 auf beta**
+(6f7996385). 0.4.35: neue Startseiten (s4/startseiten-0435: Spielseite mit Kopfbild und sechs Blöcken, Buchseite mit kurzem
+Buchblock zuerst), Ambroses Fragen mit falschen Antworten (s2/ambrosefragen-0435), Antworten quer, schmale Handys (360 px),
+Hinweis am Meldeformular, Nachtlicht in allen Orten (s3/nachtlicht-0435), feinere Porträts von Held und Heldin in Figurenwahl,
+Hauptmenü und Profil (nur Bilder im Paket). 0.4.36: Duellbild vor jeder Partie aus der Grundstellung (s4/duellbild-0436,
+anbindung/Duellbild.tsx; beide Porträts gleich fein, sonst keine Karte; der Gegner zieht erst danach). Geprüft: voller Lauf,
+drei Simulationen, Kartenwächter 0 nicht gewollt, Abenteuer-Oberfläche mit Bildpaket, Spieler-Durchlauf 25 Minuten.
+Bekannt: Der Tempotest abenteuer-zeitlupe schwankt lokal unter Last (86 bis 101 %), in der CI grün; „Zwei Tabs mit demselben
+Spielstand“ lief in der CI einmal in die Zeitgrenze und bestand in der Wiederholung, Ursache offen.
+Nächster Schritt: Prüfplan Schritt 3 (Akte 2 bis 4) fortsetzen; nächster regulärer Schub auf main frühestens 29.12.
+
 Stand: 26.12.2026 morgens (Haupt-Chat): **0.4.33 für beta** = 0.4.32 + s4/stand-0433 (Querformat im Gespräch N83, N85, N87 bis N89; Testkorrekturen für WebKit, Bodentest mit Warten). WebKit in der CI auf 14bb66c47 ganz grün.
 
 Stand: 26.12.2026 nachts (Haupt-Chat): **0.4.31 ist auf main** (25.12. abends, Notbehebung N78: Gespräch in der Halle der

@@ -236,17 +236,17 @@ Mit Bleistift darunter: „Zwei Bauern hintereinander auf der c-Linie?“ #sprec
 
 === finch_bauer_c ===
 {finchBauerCGefunden:
-    Die Reuse ist leer bis auf Schlamm. #sprecher:erzaehler
+    Unter dem Fink ist nur noch Schlamm. #sprecher:erzaehler
     -> END
 }
-An der Reuse am Steg hängt ein kleiner Fink aus Blech. Zwischen den Maschen steckt ein weißer Bauer aus Buchsbaum. #sprecher:erzaehler
+Am Steg hängt ein kleiner Fink aus Blech. Zwischen den Bohlen steckt ein weißer Bauer aus Buchsbaum. #sprecher:erzaehler
 ~ finchBauerCGefunden = true
 ~ finchFiguren = finchFiguren + 1
 ~ gibFund("finchBauerC")
 {abschiedGesehen:
     Unter dem Bauern ist ein Feld eingebrannt. #sprecher:erzaehler
 - else:
-    Unter dem Bauern ist ein Feld eingebrannt. Wer versteckt Schachfiguren in Fischreusen? #sprecher:ambrose #stimmung:ueberrascht
+    Unter dem Bauern ist ein Feld eingebrannt. Wer versteckt Schachfiguren in einem Steg? #sprecher:ambrose #stimmung:ueberrascht
 }
 -> END
 

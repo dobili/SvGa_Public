@@ -66,7 +66,7 @@ Kuchen, Kürbisse, Apfelsaft. Und wer stehen bleibt, bekommt eine Geschichte gra
 -> END
 
 === vogelscheuche ===
-Die Vogelscheuche trägt ein Schild um den Hals: „Morphy“. Die Krähen sitzen trotzdem auf ihrem Hut. #sprecher:erzaehler
+Die Vogelscheuche trägt Zylinder und eine karierte Weste. Auf dem Hof heißt sie Morphy. Die Krähen sitzen lieber nebenan im Kürbisfeld. #sprecher:erzaehler
 -> END
 
 === kuerbiswaage ===

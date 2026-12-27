@@ -82,6 +82,46 @@ describe("Varianten in Akt 1", () => {
   });
 });
 
+// Verifizierer, 27.12.2026 (N116 bis N118): Sätze, die auch nach Aufgabe, Matt und Patt stimmen.
+describe("Sätze passen zum Ende der Partie", () => {
+  const danach = (l: string, datei: string, knoten: string, v: Dialogvariablen) =>
+    sprich(l, datei, knoten, v).text;
+
+  it.each(SPRACHEN)("Dex behauptet nach Aufgabe oder Matt nichts über Explosionen (%s)", (l) => {
+    for (const ausgang of ["sieg", "niederlage"])
+      for (const ende of ["aufgabe", "matt"]) {
+        const v = { ausgangCedarCreekAtomschach: ausgang, endeCedarCreekAtomschach: ende };
+        const text = danach(l, "cedar-creek-bibliothek", "dex_atom_danach", v);
+        expect(text).not.toMatch(/ohne Knall|keiner ist geflogen|any boom|nobody blew up/);
+        if (ausgang === "niederlage" && ende === "aufgabe") expect(text).toMatch(/Stecker|plug/);
+      }
+  });
+
+  it.each(SPRACHEN)("beide Könige oben nur, wenn sie es waren (%s)", (l) => {
+    for (const [datei, knoten, name] of [
+      ["maple-falls-park", "jo_koenigsrennen_danach", "MapleFallsKoenigsrennen"],
+      ["weg-desert-summit", "earl_koenigsrennen_danach", "WegDesertSummitKoenigsrennen"],
+      ["desert-springs-garage", "dot_koenigsrennen_danach", "DesertSpringsKoenigsrennen"],
+    ] as const) {
+      const text = (ende: string) =>
+        danach(l, datei, knoten, { [`ausgang${name}`]: "remis", [`ende${name}`]: ende });
+      expect(text("varianteRemis")).toMatch(/oben|at the top/);
+      expect(text("patt")).not.toMatch(/gleichzeitig oben|zugleich oben|at the top/);
+    }
+  });
+
+  it.each(SPRACHEN)("Odettes Drache ist auch in alten Spielständen zu sehen (%s)", (l) => {
+    for (const alt of ["odetteGetroffen", "flohmarktKarteErhalten"]) {
+      const v = { nadelMapleFalls: 1, [alt]: true };
+      expect(danach(l, "weg-maple-cedar", "ereignis_flohmarkt", v)).toMatch(/Flügeln|wings/);
+      const kennt = { ...v, varianteDracheGelernt: true };
+      expect(danach(l, "weg-maple-cedar", "ereignis_flohmarkt", kennt)).not.toMatch(
+        /Flügeln|wings/,
+      );
+    }
+  });
+});
+
 describe("Räuberschach und Atomschach erst nach der ersten Clubnadel", () => {
   const dex = { dexGetroffen: true, reiheDexBestanden: true };
   it.each(SPRACHEN)("Dex lässt es erst dann krachen (%s)", (sprache) => {

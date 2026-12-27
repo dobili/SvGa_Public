@@ -100,7 +100,7 @@ Siehst du? Laufen, nicht schlagen. Der Fensterplatz ist gerade frei. Rennen wir?
     }
     -> earl_nochmal
 - "remis":
-    Beide Könige gleichzeitig oben. Dann zahlt jeder seinen Kaffee selbst. #sprecher:earl #stimmung:laechelt
+    {endeWegDesertSummitKoenigsrennen == "varianteRemis":Beide Könige gleichzeitig oben.|Unentschieden, keiner kam durch.} Dann zahlt jeder seinen Kaffee selbst. #sprecher:earl #stimmung:laechelt
     -> earl_nochmal
 - else:
     {endeWegDesertSummitKoenigsrennen != "aufgabe":Mein König war schneller. Du hast unterwegs zu viel geschlagen.|Rechts rangefahren? Auf der Strecke gibt man nicht auf.} #sprecher:earl #stimmung:lacht

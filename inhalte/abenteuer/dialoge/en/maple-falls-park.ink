@@ -309,7 +309,7 @@ Jo sets up the pieces in two rows, black on the left, white on the right. #sprec
 - "sieg":
     First to the top! Okay, you're faster than my skateboard. #sprecher:skaterJo #stimmung:lacht
 - "remis":
-    Both at the top at once. A draw, just like the truck drivers. #sprecher:skaterJo #stimmung:froh
+    {endeMapleFallsKoenigsrennen == "varianteRemis":Both at the top at once. A draw, just like the truck drivers.|A draw. Nobody made it to the top, but nobody lost either.} #sprecher:skaterJo #stimmung:froh
 - "abgebrochen":
     The race isn't going anywhere. #sprecher:skaterJo #stimmung:laechelt
 - else:

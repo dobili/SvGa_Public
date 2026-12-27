@@ -143,7 +143,7 @@ Ines. Ich fahre den ganzen Tag Leute rauf und runter. Abends will ich, dass sich
         Schon wieder. Ich sollte mehr spielen und weniger Gondel fahren. #sprecher:inesHarrow #stimmung:lacht
     }
 - "remis":
-    Remis. Wir sind gleichzeitig oben angekommen. #sprecher:inesHarrow #stimmung:laechelt
+    Remis. Die Gondel hängt genau in der Mitte. #sprecher:inesHarrow #stimmung:laechelt
 - else:
     Ines steht auf und knöpft die Jacke zu. #sprecher:erzaehler
     Du warst einen Zug zu spät. In der Gondel ist das eine ganze Fahrt. #sprecher:inesHarrow #stimmung:laechelt

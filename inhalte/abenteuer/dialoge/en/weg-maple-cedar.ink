@@ -353,7 +353,6 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
 ~ odetteGetroffen = true
 Lamps, crates and a bicycle without a chain lie on the tables. In front of the RV an old lady sits on a camping chair and laughs. #sprecher:erzaehler #gehe:held>odette
 Odette Finch. Problem booklets, fifty cents apiece. #sprecher:odette #stimmung:laechelt
-On her knee sits a small chess piece with wings. #sprecher:erzaehler
 But first I'll set you a trap. #sprecher:odette #stimmung:laechelt
 -> flohmarkt_angebot
 
@@ -362,6 +361,8 @@ Mate in one. Looks like stalemate, but it isn't. #sprecher:odette #stimmung:laec
 I've got three of them, each one meaner than the last. #sprecher:odette #stimmung:lacht
 // Dialogprüfung, 17.11.2026: Auf dem ersten Weg schweigt Ambrose bis zur Fährstelle.
 {faehrsteinGesehen and ambroseDa(): Puzzles like these used to run in the newspapers. Beautiful and mean. #sprecher:ambrose #stimmung:laechelt}
+// Vor jeder Auswahl, solange der Drache neu ist: auch wer Odette aus einem alten Spielstand kennt, sieht ihn.
+{not varianteDracheGelernt: On her knee sits a small chess piece with wings. #sprecher:erzaehler}
 * [Solve the traps]
     ~ beginneAufgaben("wegMapleCedar.finchFallen")
     -> END
@@ -389,6 +390,7 @@ Wherever one lies, I've painted a finch. And take the booklet with you, three pu
 === flohmarkt_spaeter ===
 Have you seen a finch yet? The pieces never lie without a sign. #sprecher:odette #stimmung:laechelt
 Odette tapes a box shut. #sprecher:erzaehler
+{not varianteDracheGelernt: On the box stands a small chess piece with wings. #sprecher:erzaehler}
 We'll meet again. I drive farther than you think. #sprecher:odette #stimmung:laechelt
 + {not varianteDracheGelernt} [“Is that a dragon?”]
     -> drache_erstmals

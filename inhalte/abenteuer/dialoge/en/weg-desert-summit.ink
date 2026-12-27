@@ -99,7 +99,7 @@ See? Run, don't capture. The window seat's free right now. Shall we race? #sprec
     }
     -> earl_nochmal
 - "remis":
-    Both kings at the top at the same time. Then everybody pays for their own coffee. #sprecher:earl #stimmung:laechelt
+    {endeWegDesertSummitKoenigsrennen == "varianteRemis":Both kings at the top at the same time.|A draw, nobody got through.} Then everybody pays for their own coffee. #sprecher:earl #stimmung:laechelt
     -> earl_nochmal
 - else:
     {endeWegDesertSummitKoenigsrennen != "aufgabe":My king was faster. You captured too much along the way.|Pulled over? You don't give up on the road.} #sprecher:earl #stimmung:lacht

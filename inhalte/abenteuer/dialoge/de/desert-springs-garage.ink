@@ -600,7 +600,7 @@ Bei Earl zahlt der Verlierer den Kaffee. Bei mir nur die Ehre. #sprecher:dot #st
 - "sieg":
     Erster oben. Earl würde dir dafür einen Kaffee ausgeben, Liebes. #sprecher:dot #stimmung:froh
 - "remis":
-    Beide zugleich oben. Das schreibe ich Earl auf eine Postkarte. #sprecher:dot #stimmung:lacht
+    {endeDesertSpringsKoenigsrennen == "varianteRemis":Beide zugleich oben.|Unentschieden, Liebes.} Das schreibe ich Earl auf eine Postkarte. #sprecher:dot #stimmung:lacht
 - else:
     {endeDesertSpringsKoenigsrennen != "aufgabe":Mein König war schneller. Im Rennen zählt jeder Schritt, Liebes.|Mitten im Rennen stehen geblieben, Liebes? Das macht Earl auch manchmal.} #sprecher:dot #stimmung:laechelt
 }

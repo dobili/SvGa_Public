@@ -474,13 +474,13 @@ Dex zieht die Schutzbrille über die Augen. Sicher ist sicher. #sprecher:erzaehl
 === dex_atom_danach ===
 {ausgangCedarCreekAtomschach:
 - "sieg":
-    {endeCedarCreekAtomschach == "variante":Bumm, und mein König ist weg. Sauberer Kurzschluss.|Gewonnen, und ganz ohne Knall. Das geht also auch.} #sprecher:dex #stimmung:ueberrascht
+    {endeCedarCreekAtomschach == "variante":Bumm, und mein König ist weg. Sauberer Kurzschluss.|Gewonnen, und mein König ist nicht einmal geflogen. Das geht also auch.} #sprecher:dex #stimmung:ueberrascht
 - "remis":
     Remis. Beide Sicherungen halten. #sprecher:dex #stimmung:nachdenklich
 - "abgebrochen":
     Strom weg? Wir spielen weiter, wenn du Zeit hast. #sprecher:dex #stimmung:neutral
 - else:
-    {endeCedarCreekAtomschach == "variante":Dein König stand zu nah dran. Kurzschluss.|Diesmal ich, und keiner ist geflogen.} #sprecher:dex #stimmung:laechelt
+    {endeCedarCreekAtomschach == "variante":Dein König stand zu nah dran. Kurzschluss.|{endeCedarCreekAtomschach == "aufgabe":Stecker gezogen? Dein König stand noch.|Diesmal ich, und dein König ist nicht einmal geflogen.}} #sprecher:dex #stimmung:laechelt
 }
 Noch eine? #sprecher:dex #stimmung:laechelt
 + [„Noch eine.“]

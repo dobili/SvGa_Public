@@ -596,7 +596,7 @@ At Earl's the loser pays for the coffee. With me, only your pride. #sprecher:dot
 - "sieg":
     First to the top. Earl would buy you a coffee for that, honey. #sprecher:dot #stimmung:froh
 - "remis":
-    Both at the top at once. I'll write that to Earl on a postcard. #sprecher:dot #stimmung:lacht
+    {endeDesertSpringsKoenigsrennen == "varianteRemis":Both at the top at once.|A draw, honey.} I'll write that to Earl on a postcard. #sprecher:dot #stimmung:lacht
 - else:
     {endeDesertSpringsKoenigsrennen != "aufgabe":My king was faster. In a race every step counts, honey.|Stopped in the middle of the race, honey? Earl does that sometimes, too.} #sprecher:dot #stimmung:laechelt
 }

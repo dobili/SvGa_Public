@@ -417,7 +417,7 @@ Ich hab jede Explosion in einer Tabelle nachgerechnet. Trotzdem verliere ich geg
 - "remis":
     Remis. Beide Könige noch da, das passiert im Atomschach fast nie. #sprecher:theo #stimmung:laechelt
 - else:
-    {endeSiliconBayAtomschach == "variante":Ein Schlag zu früh, und alles fliegt. Das steht jetzt auch in meiner Tabelle.|Diesmal ich, ganz ohne Knall. Das steht jetzt auch in meiner Tabelle.} #sprecher:theo #stimmung:laechelt
+    {endeSiliconBayAtomschach == "variante":Ein Schlag zu früh, und alles fliegt. Das steht jetzt auch in meiner Tabelle.|Diesmal ich, und dein König ist nicht einmal geflogen. Das steht jetzt auch in meiner Tabelle.} #sprecher:theo #stimmung:laechelt
 }
 -> theo_atomschach_angebot
 

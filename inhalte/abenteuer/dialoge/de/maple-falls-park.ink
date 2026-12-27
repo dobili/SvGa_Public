@@ -313,7 +313,7 @@ Jo stellt die Figuren in zwei Reihen auf, links die schwarzen, rechts die weiße
 - "sieg":
     Erster oben! Okay, du bist schneller als mein Skateboard. #sprecher:skaterJo #stimmung:lacht
 - "remis":
-    Beide gleichzeitig oben. Unentschieden, wie bei den Fernfahrern. #sprecher:skaterJo #stimmung:froh
+    {endeMapleFallsKoenigsrennen == "varianteRemis":Beide gleichzeitig oben. Unentschieden, wie bei den Fernfahrern.|Unentschieden. Oben ist keiner, aber verloren hat auch keiner.} #sprecher:skaterJo #stimmung:froh
 - "abgebrochen":
     Das Rennen läuft nicht weg. #sprecher:skaterJo #stimmung:laechelt
 - else:

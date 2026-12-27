@@ -258,8 +258,8 @@
         "................................",
         "................................",
         "................................",
-        "................................",
-        "................................",
+        "..##################............",
+        "..####################..........",
         ".###########################....",
         ".###########################....",
         ".###########################....",
@@ -269,7 +269,8 @@
         ".###############################",
         ".##########################.###.",
         "..#..####.............###......."
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "sb5Bildschirmtisch": {
       "quelle": "modern-office/Modern Office Singles/Modern_Office_Singles_320.png",
@@ -6003,7 +6004,9 @@
         "#####...",
         "#####...",
         "#####..."
-      ]
+      ],
+      "sitzkante": 0.67,
+      "vordergrund": {"seite": 0.67}
     },
     "sb17SesselWeissLinks": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_210.png",
@@ -6023,7 +6026,9 @@
         "...#####",
         "...#####",
         "...#####"
-      ]
+      ],
+      "sitzkante": 0.67,
+      "vordergrund": {"seite": 0.67}
     },
     "sb27Serverschrank": {
       "quelle": "spiel/eigene/serverschrank.png",

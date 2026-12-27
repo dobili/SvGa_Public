@@ -1553,6 +1553,12 @@ Dachboden liegt unter dem Helden, wenn er sie betritt. Erweitert 10.88, ersetzt 
 - **Sitzmöbel:** Sitzfläche und Beine sperren ganz (ab 3 Pixeln unter der hinteren Sitzkante), die
   Lehne nicht; Sortierlinie in der Mitte der Sperre (so liegen Stuhl und Tisch nebeneinander nicht
   über Kreuz).
+- **Sessel von der Seite (Befund des Autors, 27.12.2026):** `sitzkante` und `vordergrund.seite`
+  nennen die Oberkante der vorderen Armlehne. Das Knie der Sitzenden liegt an ihr, der Rücken vor
+  der Lehne, die Armlehne vor den Beinen (`sitzkante.ts`, Prüfung `stationslage`).
+- **Fahrzeuge (Befund des Autors, 27.12.2026):** Die Sperre reicht bis 16 Pixel unter die Dachkante
+  (je Spalte nach der Kontur). Sonst verschwindet eine Figur ganz hinter dem Aufbau, er wird
+  durchscheinend, und sie steht scheinbar im Laderaum (Prüfung `fahrzeugsperre`).
 - **Von Hand** (`katalog_korrekturen/kontur_hand.json`, Rechtecke in Pixeln mit Grund): Gebäude mit
   Vortreppe oder Veranda, Sockel. Mit `szenen` gilt die Sperre nur an der Stelle in diesen Szenen
   (`maske_fein` am Objekt), wenn dasselbe Bild anderswo anders steht. Optional `sortierlinie` und

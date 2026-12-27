@@ -4066,9 +4066,9 @@
         "............................",
         "............................",
         "............................",
-        "............................",
-        "............................",
-        "............................",
+        "..#.........................",
+        ".###........................",
+        ".###.......#................",
         "####........################",
         "####........################",
         "####.........###############",
@@ -4083,7 +4083,7 @@
         "...........################.",
         "............................"
       ],
-      "maske_fein_von_hand": "Annäherung 22.12.2026 (annaeherung.py, Befund des Autors Stehlampe): Die Sperre endete über dem Fuß, der Held stand von unten auf dem Bild; jetzt bis zum Fuß"
+      "maske_fein_von_hand": "Annäherung 22.12.2026 (annaeherung.py, Befund des Autors Stehlampe): Die Sperre endete über dem Fuß, der Held stand von unten auf dem Bild; jetzt bis zum Fuß; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "pd12Lastwagen": {
       "quelle": "spiel/eigene/lastwagen_vorn.png",
@@ -4099,16 +4099,16 @@
         "............",
         "............",
         "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
+        "###########.",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
         "############",
         "############",
         "############",
@@ -4131,7 +4131,8 @@
         "###########.",
         "###########.",
         ".##########."
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "pdPfuetze1": {
       "quelle": "spiel/eigene/pfuetze_1.png",

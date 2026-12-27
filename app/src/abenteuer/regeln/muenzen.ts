@@ -107,6 +107,7 @@ export function bezahle(stand: Abenteuerstand, preis: number): Abenteuerstand {
  * die Revanche zählt weiter für die Spielstärke, das sagt die Ergebniskarte
  * (regeln/wertungshinweis.ts). Die Wirtschaft reicht trotzdem für alle Käufe (Gesamtsimulation
  * 8.12.2026, ENTSCHEIDUNGEN).
+ * `protokoll`: nur Partien derselben Art, also gewöhnliches Schach oder Varianten (regeln/rueckweg.ts).
  * Beispiel: Jo noch nie besiegt → 10; Jo gestern besiegt → 0; Zane (Bully) zum ersten Mal → 40.
  */
 export function strassensiegMuenzen(

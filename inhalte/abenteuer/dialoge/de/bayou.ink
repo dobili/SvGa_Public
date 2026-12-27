@@ -11,8 +11,16 @@
 // diese Datei.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreNebelschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Plausibilität Nebenquests (11.12.2026): Nebel nur morgens (Theron: „Morgens, wenn der Nebel liegt“); die App setzt tageszeit.
 VAR tageszeit = "tag"
 // Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
@@ -53,6 +61,9 @@ Morgens, wenn der Nebel liegt, spielen wir Nebelschach. #sprecher:theron #stimmu
 
 // Die Regel allein (als Tunnel), auch zum Nachfragen.
 === theron_regel ===
+{not varianteNebelschachGelernt:
+    ~ lehreNebelschachOffen = true
+}
 ~ varianteNebelschachGelernt = true
 Du siehst nur die Felder, die deine Figuren erreichen. Den Rest verschluckt der Nebel. #sprecher:theron #stimmung:neutral
 Schach gibt es nicht, weil du den Angreifer oft gar nicht siehst. Wer den König schlägt, gewinnt. #sprecher:theron #stimmung:laechelt
@@ -61,6 +72,7 @@ Schach gibt es nicht, weil du den Angreifer oft gar nicht siehst. Wer den König
 === theron_angebot ===
 {tageszeit == "morgen":Der Nebel liegt noch. Eine Partie, bevor er sich hebt?|Der Nebel ist weg. Macht nichts: Ich sag dir nur, was deine Figuren sehen. Eine Partie?} #sprecher:theron #stimmung:laechelt
 + [„Spielen wir im Nebel.“]
+    {lehreNebelschachOffen: -> lehre_theron}
     ~ beginnePartie("bayou.nebelschach")
     -> END
 + [„Erklär es mir noch einmal.“]
@@ -76,6 +88,7 @@ Schach gibt es nicht, weil du den Angreifer oft gar nicht siehst. Wer den König
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
 === nebel_danach ===
+{lehrpartieGespielt: -> lehre_theron_danach}
 {ausgangBayouNebelschach:
 - "sieg":
     Der Nebel hebt sich, und dein Zug steht da, wo ich ihn nicht gesehen habe. Gut gespielt. #sprecher:theron #stimmung:froh
@@ -85,23 +98,26 @@ Schach gibt es nicht, weil du den Angreifer oft gar nicht siehst. Wer den König
     -> nebelhorn
 - else:
     Mein König stand die ganze Zeit hinter dem Schilf. Du hast ihn nie gesehen. #sprecher:theron #stimmung:lacht
-    Noch eine Partie? {tageszeit == "morgen":Der Nebel bleibt noch eine Weile.|Den Nebel denken wir uns wieder dazu.} #sprecher:theron #stimmung:laechelt
-    + [„Noch einmal.“]
-        ~ beginnePartie("bayou.nebelschach")
-        -> END
-    + [„Nicht jetzt.“]
-        -> END
+    -> nochmal
 }
 
 = nebelhorn
-{nebelhornGeschenkt: -> END}
+{nebelhornGeschenkt: -> nochmal}
 ~ nebelhornGeschenkt = true
 // Plausibilität (11.12.2026): Theron hat ein neues Horn; das alte gibt er nach der Nebelpartie her.
 Er reicht dir ein verbeultes Horn vom Luftboot. #sprecher:erzaehler
 Das alte. Am Boot hängt seit dem Sommer ein neues, das hier klingt schief. Wer im Nebel so spielt wie du, soll eins haben. #sprecher:theron #stimmung:laechelt
 Im Nebel ruft man, statt zu sehen. Dann antworten die anderen, und du weißt, wo sie sind. #sprecher:theron #stimmung:laechelt
 ~ gibFund("nebelhorn")
--> END
+-> nochmal
+
+= nochmal
+Noch eine Partie? {tageszeit == "morgen":Der Nebel bleibt noch eine Weile.|Den Nebel denken wir uns wieder dazu.} #sprecher:theron #stimmung:laechelt
++ [„Noch einmal.“]
+    ~ beginnePartie("bayou.nebelschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
 
 === nebel ===
 {bayouNebelGesehen:
@@ -275,3 +291,33 @@ Am Steg hängt ein kleiner Fink aus Blech. Zwischen den Bohlen steckt ein weiße
     Mittag. Danach wieder am Hausboot. #sprecher:pepe #stimmung:bitter
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_theron ===
+Die erste Partie ist eine Probefahrt. Ich steuere mit halbem Auge, und sie zählt nicht. #sprecher:theron #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreNebelschachOffen = false
+    ~ beginneLehrpartie("bayou.nebelschach")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreNebelschachOffen = false
+    ~ beginnePartie("bayou.nebelschach")
+    -> END
+
+=== lehre_theron_danach ===
+{lehrpartieAusgang:
+- "sieg": Gut durchgekommen. Jetzt weißt du, wie es sich im Nebel fährt. #sprecher:theron #stimmung:froh
+- "remis": Remis. Keiner ist auf Grund gelaufen. #sprecher:theron #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreNebelschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:theron #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Umgekehrt? Kein Problem. Der Bayou läuft nicht weg.|Da war doch einer im Schilf. Schau, von wo dein König zu treffen ist.} #sprecher:theron #stimmung:nachdenklich
+}
+Und jetzt eine richtige? #sprecher:theron #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("bayou.nebelschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

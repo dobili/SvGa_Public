@@ -7,6 +7,7 @@
  */
 import type { Appdienste } from "../schnittstelle/modul";
 import { Fortsetzungskarte } from "./Ergebniskarten";
+import type { NachErgebnis } from "./nachergebnis";
 import type { Runden } from "./useAufgabenrunde";
 import type { Partien } from "./usePartiestart";
 
@@ -20,12 +21,16 @@ export function Fortsetzungen(props: {
   readonly dienste: Appdienste;
   readonly runden: Runden;
   readonly partie: Partien;
-  /** Aufgegeben: Die Rückmeldung nach dem Ergebnis entfällt (nachergebnis.ts, vergiss). */
-  readonly beiAufgeben: () => void;
+  /** Aufgegeben: Die Rückmeldung entfällt, außer nach einer Lehrpartie (nachergebnis.ts). */
+  readonly rueck: Pick<NachErgebnis, "vergiss" | "brichPartieAb">;
 }) {
-  const { dienste, runden, partie, beiAufgeben } = props;
+  const { dienste, runden, partie, rueck } = props;
   const { offeneRunde } = runden;
   const { offenePartie } = partie;
+  const gibPartieAuf = (kennung: string) => {
+    partie.gibOffenePartieAuf();
+    rueck.brichPartieAb(kennung);
+  };
   return (
     <>
       {offeneRunde && (
@@ -36,7 +41,7 @@ export function Fortsetzungen(props: {
           beiWeiter={() => void dienste.starteAufgaben(offeneRunde)}
           beiAbbrechen={() => {
             runden.brichRundeAb();
-            beiAufgeben();
+            rueck.vergiss();
           }}
         />
       )}
@@ -48,12 +53,9 @@ export function Fortsetzungen(props: {
           beiWeiter={() => {
             // Kennt die App die Partie nicht mehr (Affentest, 14.11.2026), räumt die Karte auf,
             // statt einen toten Knopf zu zeigen; die Begegnung lässt sich neu beginnen.
-            if (!dienste.zeigePartie(offenePartie)) partie.gibOffenePartieAuf();
+            if (!dienste.zeigePartie(offenePartie)) gibPartieAuf(offenePartie);
           }}
-          beiAbbrechen={() => {
-            partie.gibOffenePartieAuf();
-            beiAufgeben();
-          }}
+          beiAbbrechen={() => gibPartieAuf(offenePartie)}
         />
       )}
     </>

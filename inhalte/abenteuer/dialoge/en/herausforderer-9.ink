@@ -517,7 +517,7 @@ A woman with glasses and a red hairband knocks the dust off her helmet. #spreche
 Melek. I ride, and I attack. Both best on an open road. #sprecher:botMelek #stimmung:laechelt
 I'm on a long tour across the country. I'm resting here until the engine has cooled down. #sprecher:botMelek #stimmung:laechelt
 As soon as a file is open, I'm through. Rook, queen, doesn't matter, as long as it's forward. #sprecher:botMelek #stimmung:laechelt
-My courage is calculated. Against a calm defense I still have to work hard. #sprecher:botMelek #stimmung:laechelt
+I know in advance where to brake. Against a calm defense I still have to work hard. #sprecher:botMelek #stimmung:laechelt
 -> bot_melek_rat ->
 -> bot_melek_angebot
 

@@ -16,8 +16,16 @@ EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginneSimultan(kennung)
 EXTERNAL zeigeVorfuehrung(kennung)
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreKoenigDerHuegelOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR wegGhostCapitalTafelBestanden = false
 VAR wegGhostCapitalSimultanBestanden = false
 VAR ausgangWegGhostCapitalSimultan5 = ""
@@ -112,6 +120,9 @@ VAR tageszeit = "tag"
     -> abe_angebot
 }
 ~ abeGetroffen = true
+{not varianteKoenigDerHuegelGelernt:
+    ~ lehreKoenigDerHuegelOffen = true
+}
 ~ varianteKoenigDerHuegelGelernt = true
 // Roman Kapitel 60: König der Hügel; Ambrose: „Wie wir alle.“ Es klingt nicht traurig.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 12): Abe hält im Bild ein Fernrohr, das Netz hängt am Gestell, der Turm ist rot mit weißem Band.
@@ -134,6 +145,7 @@ The captains played it here while they waited for better weather. The king has t
 + [Play a game]
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 12): Das Brett liegt im Bild schon auf der Kiste.
     Abe folds up the spyglass and straightens the board on the crate. #sprecher:erzaehler
+    {lehreKoenigDerHuegelOffen: -> lehre_abe}
     ~ beginnePartie("wegGhostCapital.koenigDerHuegel")
     -> END
 + [“Another time.”]
@@ -141,6 +153,7 @@ The captains played it here while they waited for better weather. The king has t
     -> END
 
 === abe_koenigderhuegel_danach ===
+{lehrpartieGespielt: -> lehre_abe_danach}
 {ausgangWegGhostCapitalKoenigDerHuegel:
 - "sieg":
     {endeWegGhostCapitalKoenigDerHuegel == "matt":Mate instead of harbor. That gets you home in this weather too. Respect.|In harbor. In this weather, respect.} #sprecher:abe #stimmung:froh
@@ -149,7 +162,7 @@ The captains played it here while they waited for better weather. The king has t
         He tears a page out of his logbook and writes something on it: {endeWegGhostCapitalKoenigDerHuegel == "matt":“Today a king went down in the storm.”|“Today the king came into harbor.”} #sprecher:erzaehler
         ~ gibFund("logbuchSeite")
     }
-    -> END
+    -> abe_angebot
 - "remis":
     Nobody in harbor. Then you'll both wait for better weather. #sprecher:abe #stimmung:laechelt
     -> abe_angebot
@@ -637,3 +650,33 @@ A small ferry terminal with a timetable under glass. The ferry crosses the lake 
 {abeGetroffen:Abe|An old man in a keeper's jacket} is standing on the lakeshore, looking across at the lighthouse, hands behind his back. #sprecher:erzaehler
 Lunch. At two I'm back at the tower. #sprecher:abe #stimmung:laechelt
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_abe ===
+We'll make the first trip in calm seas. I'll leave you room, and it doesn't count. #sprecher:abe #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreKoenigDerHuegelOffen = false
+    ~ beginneLehrpartie("wegGhostCapital.koenigDerHuegel")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreKoenigDerHuegelOffen = false
+    ~ beginnePartie("wegGhostCapital.koenigDerHuegel")
+    -> END
+
+=== lehre_abe_danach ===
+{lehrpartieAusgang:
+- "sieg": You made it. Now you know the way in. #sprecher:abe #stimmung:froh
+- "remis": A draw in calm seas. That's good for the nerves too. #sprecher:abe #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreKoenigDerHuegelOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:abe #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Turned around? A smart captain knows when to wait.|Capsized in calm seas. It happens. Keep an eye on the center.} #sprecher:abe #stimmung:nachdenklich
+}
+Now for real? #sprecher:abe #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegGhostCapital.koenigDerHuegel")
+    -> END
++ [“Not now.”]
+    -> END

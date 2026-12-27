@@ -10,6 +10,13 @@
 
 EXTERNAL beginneAufgaben(runde)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreDreischachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR wegPinewoodGhostTafelBestanden = false
 VAR juniperGetroffen = false
 VAR varianteDreischachGelernt = false
@@ -34,6 +41,9 @@ VAR finchBauerEGezaehlt = false
     -> juniper_angebot
 }
 ~ juniperGetroffen = true
+{not varianteDreischachGelernt:
+    ~ lehreDreischachOffen = true
+}
 ~ varianteDreischachGelernt = true
 Am Canyonrand steht eine Frau mit Kletterhelm und winkt. Sie zeigt hinunter in die Schlucht. #sprecher:erzaehler
 Juniper. Wir Kletterer spielen hier Drei-Schach. #sprecher:juniper #stimmung:laechelt
@@ -49,6 +59,7 @@ Sie rufen sich die Züge zu und warten auf das Echo, bevor die Nächste zieht. E
 === juniper_angebot ===
 Eine Partie? Das Brett steht unten am Vorsprung, das Echo ist umsonst. #sprecher:juniper #stimmung:laechelt
 + [„Spielen wir.“]
+    {lehreDreischachOffen: -> lehre_juniper}
     ~ beginnePartie("wegPinewoodGhost.dreischach")
     -> END
 + [„Ein andermal.“]
@@ -56,6 +67,7 @@ Eine Partie? Das Brett steht unten am Vorsprung, das Echo ist umsonst. #sprecher
     -> END
 
 === juniper_dreischach_danach ===
+{lehrpartieGespielt: -> lehre_juniper_danach}
 {ausgangWegPinewoodGhostDreischach:
 - "sieg":
     Drei Echos für dich! Das hört man bis Ghost Town. #sprecher:juniper #stimmung:froh
@@ -64,7 +76,7 @@ Eine Partie? Das Brett steht unten am Vorsprung, das Echo ist umsonst. #sprecher
         Hier, mein alter Karabiner. Drei Kerben, für jedes Echo eine. #sprecher:juniper #stimmung:froh
         ~ gibFund("echoKarabiner")
     }
-    -> END
+    -> juniper_angebot
 - "remis":
     Kein drittes Echo, für keinen. Der Canyon ist enttäuscht. #sprecher:juniper #stimmung:laechelt
     -> juniper_angebot
@@ -100,6 +112,7 @@ VAR spurenPM = 0
 VAR finchFiguren = 0
 VAR buchseiten = 0
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL gibFund(kennung)
 VAR held = "Du"
 VAR ambroseSprichtWieder = false
@@ -241,3 +254,33 @@ Ein Autowrack, blass vom Sand. Im Handschuhfach liegt eine Straßenkarte von 198
     Feierabend für das Seil. Das Echo arbeitet weiter. #sprecher:juniper #stimmung:lacht
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_juniper ===
+Beim ersten Mal klettern wir am Seil. Ich halte dich, und es zählt nicht. #sprecher:juniper #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreDreischachOffen = false
+    ~ beginneLehrpartie("wegPinewoodGhost.dreischach")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreDreischachOffen = false
+    ~ beginnePartie("wegPinewoodGhost.dreischach")
+    -> END
+
+=== lehre_juniper_danach ===
+{lehrpartieAusgang:
+- "sieg": Oben! Und ich musste das Seil kaum halten. #sprecher:juniper #stimmung:froh
+- "remis": Remis am Seil. Keiner ist abgestürzt. #sprecher:juniper #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreDreischachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:juniper #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Schon wieder unten? Gut so. Man muss nicht jedes Mal bis nach oben.|Abgerutscht, aber das Seil hält. Achte auf deinen König, jedes Schach zählt.} #sprecher:juniper #stimmung:nachdenklich
+}
+Bereit für eine, die zählt? #sprecher:juniper #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("wegPinewoodGhost.dreischach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

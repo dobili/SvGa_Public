@@ -23,6 +23,14 @@
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreFunkschachOffen = false
+VAR lehreKoenigsrennenOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 VAR wegDesertSummitTafelBestanden = false
 VAR earlGetroffen = false
@@ -58,6 +66,9 @@ Durchs Fenster des Diners sieht man Fernfahrer Könige über Bretter schieben. D
 // Die Regel allein (als Tunnel): Beim Nachfragen kommt nur sie, ohne Ambrose und Vorführung
 // (Lesefassung 18.11.2026: Sonst lief bei jeder Nachfrage der ganze Auftakt noch einmal).
 === earl_regel ===
+{not varianteKoenigsrennenGelernt:
+    ~ lehreKoenigsrennenOffen = true
+}
 ~ varianteKoenigsrennenGelernt = true
 Das hier ist Königsrennen. Beide Könige laufen bis zur letzten Reihe, und Schach geben ist verboten. #sprecher:earl #stimmung:laechelt
 Wer zuerst ankommt, zahlt nicht. Und wer unterwegs nur schlagen will, zahlt meistens. #sprecher:earl #stimmung:laechelt
@@ -83,6 +94,7 @@ Wer zuerst ankommt, zahlt nicht. Und wer unterwegs nur schlagen will, zahlt meis
 Am Fenstertisch rennen zwei Fahrer los. Der eine schiebt seinen König stur nach vorn, der andere schlägt unterwegs einen Läufer und zahlt den Kaffee. #sprecher:erzaehler
 Siehst du? Laufen, nicht schlagen. Der Fensterplatz ist gerade frei. Rennen wir? #sprecher:earl #stimmung:laechelt
 + [„Rennen wir.“]
+    {lehreKoenigsrennenOffen: -> lehre_earl}
     ~ beginnePartie("wegDesertSummit.koenigsrennen")
     -> END
 + [„Ein andermal.“]
@@ -90,6 +102,7 @@ Siehst du? Laufen, nicht schlagen. Der Fensterplatz ist gerade frei. Rennen wir?
     -> END
 
 === earl_koenigsrennen_danach ===
+{lehrpartieGespielt: -> lehre_earl_danach}
 {ausgangWegDesertSummitKoenigsrennen:
 - "sieg":
     Erster an der Ziellinie. Dann zahl ich wohl. #sprecher:earl #stimmung:lacht
@@ -98,9 +111,9 @@ Siehst du? Laufen, nicht schlagen. Der Fensterplatz ist gerade frei. Rennen wir?
         Er schreibt quer über seine Rechnung „Der Sieger zahlt nicht“ und schiebt sie dir hin. #sprecher:erzaehler
         ~ gibFund("dinerRechnung")
     }
-    -> END
+    -> earl_nochmal
 - "remis":
-    Beide Könige gleichzeitig oben. Dann zahlt jeder seinen Kaffee selbst. #sprecher:earl #stimmung:laechelt
+    {endeWegDesertSummitKoenigsrennen == "varianteRemis":Beide Könige gleichzeitig oben.|Unentschieden, keiner kam durch.} Dann zahlt jeder seinen Kaffee selbst. #sprecher:earl #stimmung:laechelt
     -> earl_nochmal
 - else:
     {endeWegDesertSummitKoenigsrennen != "aufgabe":Mein König war schneller. Du hast unterwegs zu viel geschlagen.|Rechts rangefahren? Auf der Strecke gibt man nicht auf.} #sprecher:earl #stimmung:lacht
@@ -122,6 +135,7 @@ Noch ein Rennen? #sprecher:earl #stimmung:laechelt
 + {neonGefunden and not neonRepariert} [„Ich hab dein K gefunden.“]
     -> earl_k
 + [„Ein Königsrennen?“]
+    {lehreKoenigsrennenOffen: -> lehre_earl}
     ~ beginnePartie("wegDesertSummit.koenigsrennen")
     -> END
 + [„Erklär mir das Königsrennen noch einmal.“]
@@ -192,9 +206,11 @@ VAR kreideTreffpunkte = 0
 VAR finchFiguren = 0
 VAR buchseiten = 0
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 VAR ambroseSprichtWieder = false
 VAR funkschachBegonnen = false
 VAR funkschachFertig = false
+VAR stunde = 12
 VAR ausgangWegDesertSummitFunkschach = ""
 VAR gefundenKreide3 = false
 VAR hinterzimmerOffen = false
@@ -231,6 +247,13 @@ VAR tageszeit = "tag"
 // Brett. Danach erzählt sie von ihrer summenden Fracht (Spur P4 am Sattelzug auf der Bergstraße).
 
 === ereignis_funkschach ===
+// Wiederholbar (Wunsch des Autors, 27.12.2026): Tagsüber sitzt Mama Bear am Funk in der Haltebucht, ab 18
+// Uhr selbst im Diner (tagesablaeufe.json); dann vertröstet sie auf morgen.
+{funkschachFertig and stunde >= 8 and stunde < 18:
+    Aus dem Funkgerät rauscht es. #sprecher:erzaehler
+    {held} Junior, bist du da? Ich hab Pause und das Brett auf dem Schoß. #sprecher:mamaBear #stimmung:laechelt
+    -> funkschach_nochmal
+}
 {funkschachFertig:
     Aus dem Funkgerät rauscht es. #sprecher:erzaehler
     {held} Junior, bist du da? Wir spielen morgen wieder. #sprecher:mamaBear #stimmung:laechelt
@@ -242,6 +265,7 @@ VAR tageszeit = "tag"
 
 === funkschach_start ===
 ~ funkschachBegonnen = true
+~ lehreFunkschachOffen = true
 Im Fenster des Diners steht ein altes CB-Funkgerät. Aus dem Lautsprecher kommen Buchstaben und Zahlen: „Echo vier, Echo zwei.“ #sprecher:erzaehler
 {not earlGetroffen:Ein Mann mit Kappe|Earl} kommt von der Ecke des Diners herüber und stellt seinen Kaffeebecher ab. #sprecher:erzaehler #gehe:earl>held
 // Plausibilität Nebenquests (11.12.2026): Kein Wochentag im Spiel; das Turnier läuft zur Kaffeepause.
@@ -251,8 +275,32 @@ Das ist das Funkturnier der Fernfahrer, jeden Tag zur Kaffeepause, zwischen der 
 === funkschach_partie ===
 Hier Mama Bear, Pause oben in der Haltebucht. Ich sag dir meine Züge an, du hörst gut hin. #sprecher:mamaBear #stimmung:laechelt
 {earlGetroffen:Earl|Der Mann mit der Kappe} stellt ein Brett neben das Funkgerät. Was aus dem Lautsprecher kommt, setzt er für Mama Bear aufs Brett. #sprecher:erzaehler
+{lehreFunkschachOffen: -> lehre_funk}
 ~ beginnePartie("wegDesertSummit.funkschach")
 -> END
+
+=== funkschach_nochmal ===
++ [„Noch eine Partie über Funk.“]
+    ~ beginnePartie("wegDesertSummit.funkschach")
+    -> END
++ [„Ende.“]
+    -> END
+
+// Nach der Partie (begegnungen.json `danach`).
+=== funkschach_danach ===
+{lehrpartieGespielt: -> lehre_funk_danach}
+{ausgangWegDesertSummitFunkschach == "" or ausgangWegDesertSummitFunkschach == "abgebrochen":
+    Funkloch? Ich bleib auf dem Kanal. #sprecher:mamaBear #stimmung:laechelt
+    -> END
+}
+{not funkschachFertig: -> funkschach_ende}
+{ausgangWegDesertSummitFunkschach:
+- "sieg": Du hörst besser als mein Funkgerät. Punkt für dich, Junior. #sprecher:mamaBear #stimmung:lacht
+- "remis": Remis. Da oben hupt gerade einer für uns beide. #sprecher:mamaBear #stimmung:laechelt
+- else: Der Punkt fährt mit mir den Berg hoch, Junior. #sprecher:mamaBear #stimmung:lacht
+}
+Noch eine? #sprecher:mamaBear #stimmung:laechelt
+-> funkschach_nochmal
 
 === funkschach_ende ===
 {funkschachFertig: -> END}
@@ -527,3 +575,61 @@ Der bringen wir unsere Protokolle. #sprecher:imani #stimmung:nachdenklich
     Feierabend am Funk. Mama Bear, Ende. #sprecher:ruthKeene #stimmung:lacht
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_earl ===
+Die erste Runde fahr ich im ersten Gang. Zählt nicht, kostet keinen Kaffee. #sprecher:earl #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreKoenigsrennenOffen = false
+    ~ beginneLehrpartie("wegDesertSummit.koenigsrennen")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreKoenigsrennenOffen = false
+    ~ beginnePartie("wegDesertSummit.koenigsrennen")
+    -> END
+
+=== lehre_earl_danach ===
+{lehrpartieAusgang:
+- "sieg": Angekommen. Jetzt kennst du die Strecke. #sprecher:earl #stimmung:froh
+- "remis": Unentschieden, und ich war im ersten Gang. #sprecher:earl #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreKoenigsrennenOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:earl #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Rechts rangefahren? Auch gut. Die Straße ist lang.|Hoppla. Bergab rollt er auch im ersten Gang.} #sprecher:earl #stimmung:nachdenklich
+}
+Jetzt aber richtig? #sprecher:earl #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("wegDesertSummit.koenigsrennen")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_funk ===
+Erst eine Funkprobe, Junior. Ich zieh gemütlich, und sie zählt nicht. #sprecher:mamaBear #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreFunkschachOffen = false
+    ~ beginneLehrpartie("wegDesertSummit.funkschach")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreFunkschachOffen = false
+    ~ beginnePartie("wegDesertSummit.funkschach")
+    -> END
+
+=== lehre_funk_danach ===
+{lehrpartieAusgang:
+- "sieg": Ich hör dich laut und deutlich. Funkprobe bestanden. #sprecher:mamaBear #stimmung:froh
+- "remis": Remis in der Funkprobe. Der Empfang ist gut. #sprecher:mamaBear #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreFunkschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:mamaBear #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Schon Funkstille? Ich bleib auf dem Kanal.|Da hat es wohl gerauscht. Sprich dir meine Züge einmal nach, dann sitzen sie.} #sprecher:mamaBear #stimmung:nachdenklich
+}
+Und jetzt eine richtige? #sprecher:mamaBear #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("wegDesertSummit.funkschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

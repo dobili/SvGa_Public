@@ -16,8 +16,17 @@
 
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreAtomschachOffen = false
+VAR lehreEntenschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Plausibilität Nebenquests (11.12.2026): Ray sitzt abends und nachts am Geysir (Tagesablauf); der Sturm kommt einmal.
 VAR arenaGesehen = false
 VAR sturmErlebt = false
@@ -30,6 +39,8 @@ VAR wegSummitCrossroadsTafelBestanden = false
 VAR bellGetroffen = false
 VAR rayCastilloGetroffen = false
 VAR varianteAtomschachGelernt = false
+// Aus cedar-creek-bibliothek.ink (27.12.2026): Dex hat es {held} schon in Akt 1 beigebracht.
+VAR atomVonDex = false
 VAR geysirSinterGegeben = false
 VAR ausgangWegSummitCrossroadsAtomschach = ""
 VAR endeWegSummitCrossroadsAtomschach = ""
@@ -69,6 +80,9 @@ Zwischen den dampfenden Becken steht {bellVorgestellt:Bell|eine Rangerin} mit br
 // Die Regel allein (als Tunnel): Beim Nachfragen kommt nur sie, ohne Ambrose und Vorführung
 // (Lesefassung 18.11.2026: Sonst lief bei jeder Nachfrage der ganze Auftakt noch einmal).
 === bell_regel ===
+{not varianteAtomschachGelernt:
+    ~ lehreAtomschachOffen = true
+}
 ~ varianteAtomschachGelernt = true
 Atomschach. Wer schlägt, löst eine Explosion aus: Die schlagende Figur und alle Figuren rund um das Feld fliegen vom Brett, eigene auch, nur Bauern nicht. #sprecher:bell #stimmung:laechelt
 Also zählst du vorher. Wer greift an, wer verteidigt, was fliegt mit in die Luft. #sprecher:bell #stimmung:nachdenklich
@@ -85,6 +99,10 @@ Also zählst du vorher. Wer greift an, wer verteidigt, was fliegt mit in die Luf
 -> bell_angebot
 
 === bell_kennt ===
+{atomVonDex:
+    Atomschach kennst du schon? Von Dex aus Cedar Creek? Seine Oma stand hier mit einem Notizbuch und hat jede Explosion mitgeschrieben. #sprecher:bell #stimmung:lacht
+    -> bell_angebot
+}
 Atomschach kennst du schon? Dann hast du Theo getroffen, den Jungen aus Silicon Bay mit der Tabelle. Seine Klasse war im Frühjahr hier. #sprecher:bell #stimmung:lacht
 -> bell_angebot
 
@@ -93,6 +111,7 @@ Atomschach kennst du schon? Dann hast du Theo getroffen, den Jungen aus Silicon 
 Bell zieht mit der Stiefelspitze ein Brett in den Sinter. Ein Läufer schlägt auf e5, und sie wischt mit dem Fuß die halbe Mitte weg. #sprecher:erzaehler
 So sieht das aus. Das Brett aus der Station hab ich dabei. Eine Partie, bevor Old Patience kommt? #sprecher:bell #stimmung:froh
 + [„Spielen wir.“]
+    {lehreAtomschachOffen: -> lehre_bell}
     ~ beginnePartie("wegSummitCrossroads.atomschach")
     -> END
 + [„Ein andermal.“]
@@ -100,6 +119,7 @@ So sieht das aus. Das Brett aus der Station hab ich dabei. Eine Partie, bevor Ol
     -> END
 
 === bell_atomschach_danach ===
+{lehrpartieGespielt: -> lehre_bell_danach}
 {ausgangWegSummitCrossroadsAtomschach:
 - "sieg":
     Bumm! Und weg ist mein König. Du hast vorher gezählt, das hab ich gesehen. #sprecher:bell #stimmung:lacht
@@ -109,7 +129,7 @@ So sieht das aus. Das Brett aus der Station hab ich dabei. Eine Partie, bevor Ol
         Der ist vom Rand des Beckens. Noch warm. Für dich. #sprecher:bell #stimmung:froh
         ~ gibFund("geysirSinter")
     }
-    -> END
+    -> bell_nochmal
 - "remis":
     Unentschieden. Old Patience auch: Heute bricht sie zweimal halb aus. #sprecher:bell #stimmung:laechelt
     -> bell_nochmal
@@ -131,6 +151,7 @@ Noch eine? #sprecher:bell #stimmung:froh
 === bell_alltag ===
 {~Der Geysir hält sich an die Uhr. Ich stelle meine danach.|Bleib auf den Stegen. Der Boden hier ist dünn wie ein Versprechen.|Die Bisons gehören hierher. Wir sind nur zu Besuch.} #sprecher:bell #stimmung:laechelt
 + [„Eine Partie Atomschach?“]
+    {lehreAtomschachOffen: -> lehre_bell}
     ~ beginnePartie("wegSummitCrossroads.atomschach")
     -> END
 + [„Erklär mir das Atomschach noch einmal.“]
@@ -157,6 +178,9 @@ Wenn der Sturm kommt, gehen wir in den Keller. Und im Keller spielen wir Entensc
 // Die Regel allein (als Tunnel): Beim Nachfragen kommt nur sie, ohne Ambrose und Vorführung
 // (Lesefassung 18.11.2026: Sonst lief bei jeder Nachfrage der ganze Auftakt noch einmal).
 === ray_regel ===
+{not varianteEntenschachGelernt:
+    ~ lehreEntenschachOffen = true
+}
 ~ varianteEntenschachGelernt = true
 Nach jedem Zug setzt du eine Ente auf ein leeres Feld. Die Ente gehört keinem. #sprecher:rayCastillo #stimmung:laechelt
 Keiner darf durch sie hindurch, keiner darf sie schlagen. #sprecher:rayCastillo #stimmung:laechelt
@@ -176,6 +200,7 @@ Wir nennen sie den Twister. Sie steht immer genau da, wo du hinwolltest. #sprech
 ~ sturmErlebt = true
 + [„Spielen wir mit dem Twister.“]
     Unten ein Tisch, ein Brett und eine Holzente. Über euch heult der Wind. #sprecher:erzaehler
+    {lehreEntenschachOffen: -> lehre_ray}
     ~ beginnePartie("wegSummitCrossroads.entenschach")
     -> END
 + [„Nicht jetzt.“]
@@ -194,6 +219,7 @@ Wir nennen sie den Twister. Sie steht immer genau da, wo du hinwolltest. #sprech
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
 === ray_danach ===
+{lehrpartieGespielt: -> lehre_ray_danach}
 {ausgangWegSummitCrossroadsEntenschach:
 - "sieg":
     Du hast den Twister besser gesetzt als ich. Das schafft nicht jeder. #sprecher:rayCastillo #stimmung:froh
@@ -203,21 +229,24 @@ Wir nennen sie den Twister. Sie steht immer genau da, wo du hinwolltest. #sprech
     -> holzente
 - else:
     Die Ente stand genau da, wo du hinwolltest. Hab ich doch gesagt. #sprecher:rayCastillo #stimmung:lacht
-    Noch eine? Der Wind legt sich so schnell nicht. #sprecher:rayCastillo #stimmung:laechelt
-    + [„Noch einmal.“]
-        ~ beginnePartie("wegSummitCrossroads.entenschach")
-        -> END
-    + [„Nicht jetzt.“]
-        -> END
+    -> nochmal
 }
 
 = holzente
-{holzenteGeschenkt: -> END}
+{holzenteGeschenkt: -> nochmal}
 ~ holzenteGeschenkt = true
 Ray drückt dir die Holzente in die Hand. #sprecher:erzaehler
 Sie hat drei Tornados überstanden. Nimm sie mit. Ich schnitze mir eine neue. #sprecher:rayCastillo #stimmung:laechelt
 ~ gibFund("holzente")
--> END
+-> nochmal
+
+= nochmal
+Noch eine? Der Wind legt sich so schnell nicht. #sprecher:rayCastillo #stimmung:laechelt
++ [„Noch einmal.“]
+    ~ beginnePartie("wegSummitCrossroads.entenschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
 
 // ---------------------------------------------------------------- Rätseltafel
 
@@ -437,3 +466,61 @@ Der nächste Ausbruch kommt bestimmt. Dann versuchen wir es noch einmal. #sprech
     Ausbrüche aufschreiben, jeden Tag. Tagsüber bin ich bei den großen Becken. #sprecher:bell #stimmung:froh
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_bell ===
+Die erste Tour ist immer eine Führung. Ich passe auf, dass du dich nicht verbrühst, und sie zählt nicht. #sprecher:bell #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreAtomschachOffen = false
+    ~ beginneLehrpartie("wegSummitCrossroads.atomschach")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreAtomschachOffen = false
+    ~ beginnePartie("wegSummitCrossroads.atomschach")
+    -> END
+
+=== lehre_bell_danach ===
+{lehrpartieAusgang:
+- "sieg": Führung beendet, alle Besucher heil. #sprecher:bell #stimmung:froh
+- "remis": Remis. Der Geysir ist enttäuscht, ich nicht. #sprecher:bell #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreAtomschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:bell #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Führung abgebrochen. Das ist erlaubt, der Geysir bricht nachher wieder aus.|Vom Steg gerutscht. Zähl vorher, was mitfliegt.} #sprecher:bell #stimmung:nachdenklich
+}
+Und jetzt eine richtige? #sprecher:bell #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("wegSummitCrossroads.atomschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_ray ===
+Beim ersten Mal ist es nur ein Lüftchen. Ich spiele, wie der Wind weht, und es zählt nicht. #sprecher:rayCastillo #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreEntenschachOffen = false
+    ~ beginneLehrpartie("wegSummitCrossroads.entenschach")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreEntenschachOffen = false
+    ~ beginnePartie("wegSummitCrossroads.entenschach")
+    -> END
+
+=== lehre_ray_danach ===
+{lehrpartieAusgang:
+- "sieg": Durchgekommen! Du hast die Ente gut geparkt. #sprecher:rayCastillo #stimmung:froh
+- "remis": Remis. Die Ente ist zufrieden. #sprecher:rayCastillo #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreEntenschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:rayCastillo #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Schon zurück in den Keller? Bei dem Lüftchen? Na gut.|Das Lüftchen hat dich umgeweht. Stell die Ente dorthin, wo ich hinwill.} #sprecher:rayCastillo #stimmung:nachdenklich
+}
+Bereit für eine, die zählt? #sprecher:rayCastillo #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("wegSummitCrossroads.entenschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

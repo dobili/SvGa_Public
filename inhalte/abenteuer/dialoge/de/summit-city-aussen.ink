@@ -22,9 +22,17 @@
 // setzt diese Datei. Die Drachenschuppe kommt über gibFund; Ink merkt sie sich selbst.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreDracheOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Stunde der Spieluhr (App, 0 bis 23): wer nachts da ist (S2, 23.12.2026).
 VAR finaleBesprochen = false
 VAR saison = ""
@@ -53,6 +61,10 @@ VAR nadelSummitCity = 0
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
 VAR varianteDracheGelernt = false
+// Wer den Drachen schon vom Flohmarkt kennt (Akt 1, weg-maple-cedar.drache_erstmals, 27.12.2026), bekommt
+// das Fest trotzdem ganz: Das Mädchen am Brunnen erklärt die Regel einmal (drachenregelBrunnen).
+VAR dracheVonOdette = false
+VAR drachenregelBrunnen = false
 VAR drachenschuppeGefunden = false
 // Aus summit-city-huette.ink: Nach dem Fest bietet Sol die Drachenpartie auf dem Gipfelfelsen an (13.12.2026).
 VAR drachenfestVorbei = false
@@ -148,6 +160,7 @@ Bevor die Wolken kommen? #sprecher:sol #stimmung:laechelt
 + {drachenfestVorbei} [„Eine mit dem Drachen.“]
     Sol zieht den Drachen aus der Jackentasche. #sprecher:erzaehler
     Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
+    {lehreDracheOffen: -> lehre_solfels}
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [„Nicht jetzt.“]
@@ -174,6 +187,7 @@ Bevor die Wolken kommen? #sprecher:sol #stimmung:laechelt
 + {drachenfestVorbei} [„Eine mit dem Drachen.“]
     Sol zieht den Drachen aus der Jackentasche. #sprecher:erzaehler
     Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
+    {lehreDracheOffen: -> lehre_solfels}
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [„Ich steige ab.“]
@@ -189,6 +203,7 @@ Gewitter. Ich hab dich gewarnt. #sprecher:sol #stimmung:lacht
 + {drachenfestVorbei} [„Eine mit dem Drachen.“]
     Sol zieht den Drachen aus der Jackentasche. #sprecher:erzaehler
     Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
+    {lehreDracheOffen: -> lehre_solfels}
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [„Nicht jetzt.“]
@@ -206,6 +221,7 @@ Remis. Der Bauer ist nicht oben angekommen. #sprecher:sol #stimmung:laechelt
 + {drachenfestVorbei} [„Eine mit dem Drachen.“]
     Sol zieht den Drachen aus der Jackentasche. #sprecher:erzaehler
     Den hab ich seit dem Fest immer dabei. #sprecher:sol #stimmung:lacht
+    {lehreDracheOffen: -> lehre_solfels}
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [„Nicht jetzt.“]
@@ -242,9 +258,12 @@ Remis. Der Bauer ist nicht oben angekommen. #sprecher:sol #stimmung:laechelt
 // Vor dem vierten Abend (Ward: „Unten ist heute das Drachenfest“) wird das Fest erst vorbereitet;
 // das Mädchen erklärt den Drachen schon hier (Lektorat Akt 4, Frage 3).
 === drachenfest_vorbereitung ===
-{varianteDracheGelernt:
+{drachenregelErzaehlt():
     Über dem Marktplatz hängen schon die Wimpel. Bis zum Fest sind es noch ein paar Tage. #sprecher:erzaehler
     -> END
+}
+{not varianteDracheGelernt:
+    ~ lehreDracheOffen = true
 }
 ~ varianteDracheGelernt = true
 Am Drachenbrunnen stapeln Männer Bierbänke, über dem Platz hängen schon die Wimpel. Bald ist Drachenfest. #sprecher:erzaehler
@@ -252,13 +271,33 @@ Am Drachenbrunnen stapeln Männer Bierbänke, über dem Platz hängen schon die 
 
 === drachenfest_erstes_mal ===
 Am Abend leuchten die Laternen über dem Marktplatz. Rund um den Drachenbrunnen stehen zwanzig Bretter auf Bierbänken. #sprecher:erzaehler #uhr:abend
-{varianteDracheGelernt: -> drachenfest_schuppe}
+{drachenregelErzaehlt(): -> drachenfest_schuppe}
+{not varianteDracheGelernt:
+    ~ lehreDracheOffen = true
+}
 ~ varianteDracheGelernt = true
 -> drachenfest_regel
 
+// Hat das Mädchen am Brunnen die Regel schon erklärt? Alte Spielstände kennen drachenregelBrunnen noch
+// nicht; dort heißt „gelernt, aber nicht von Odette“ dasselbe.
+=== function drachenregelErzaehlt() ===
+~ return drachenregelBrunnen or (varianteDracheGelernt and not dracheVonOdette)
+
 === drachenfest_regel ===
+~ drachenregelBrunnen = true
+{dracheVonOdette: -> drachenfest_kenne_ich}
 Ein Mädchen erklärt dir die Regel, ohne zu fragen, ob du sie hören willst. #sprecher:erzaehler
-Einmal im Jahr spielt hier jeder mit dem Drachen. Der Drache zieht wie eine Dame und springt wie ein Springer. #sprecher:erzaehler
+Einmal im Jahr spielt hier jeder mit dem Drachen. Der Drache zieht wie eine Dame und springt wie ein Springer. #sprecher:erzaehler #brett:drache
+-> drachenfest_sage
+
+// Vom Flohmarkt schon bekannt (27.12.2026): Das Mädchen erzählt die Sage, die Regel sitzt.
+=== drachenfest_kenne_ich ===
+Ein Mädchen hält dir einen Drachen aus Holz hin und holt Luft, um dir alles zu erklären. #sprecher:erzaehler
+* [„Den kenne ich! Von Odette.“]
+- „Die mit dem Wohnmobil?“ Das Mädchen macht große Augen. „Die nimmt jedes Jahr einen mit. Aber die Sage kennst du nicht!“ #sprecher:erzaehler
+-> drachenfest_sage
+
+=== drachenfest_sage ===
 Die Sage sagt, er hat die Bergleute aus dem Stollen geführt. Deshalb darf er alles. #sprecher:erzaehler
 {not abschiedGesehen:
     Eine Figur, die alles darf. Und keiner hier findet das ungerecht. #sprecher:ambrose #stimmung:lacht
@@ -293,6 +332,7 @@ Der Drache kommt aufs Brett, wenn eine Figur von der Grundreihe zum ersten Mal z
     ~ gibFund("drachenschuppe")
 }
 + [Hinsetzen und spielen]
+    {lehreDracheOffen: -> lehre_sol}
     ~ beginnePartie("summitCity.drachenfest")
     -> END
 + [„Später.“]
@@ -301,6 +341,7 @@ Der Drache kommt aufs Brett, wenn eine Figur von der Grundreihe zum ersten Mal z
 
 // Nach der Partie am Drachenfest (Begegnung summitCity.drachenfest, „danach“).
 === drachenfest_danach ===
+{lehrpartieGespielt: -> lehre_sol_danach}
 {ausgangSummitCityDrachenfest:
 - "sieg":
     Sol lacht und schiebt dir ihren Drachen über den Tisch. Die Kinder am Nebentisch klatschen. #sprecher:erzaehler
@@ -326,6 +367,7 @@ Der Drache kommt aufs Brett, wenn eine Figur von der Grundreihe zum ersten Mal z
 Sol schiebt den Drachen neben dem Brett zurecht. Der Platz gegenüber ist noch frei. #sprecher:erzaehler
 Noch eine mit dem Drachen? Die Bretter stehen bis Mitternacht. #sprecher:sol #stimmung:laechelt
 + [Hinsetzen und spielen]
+    {lehreDracheOffen: -> lehre_sol}
     ~ beginnePartie("summitCity.drachenfest")
     -> END
 + [„Später.“]
@@ -413,3 +455,44 @@ VAR wetter = ""
     Der Gipfel steht morgen auch noch. #sprecher:sol #stimmung:laechelt
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_sol ===
+Beim ersten Mal gehen wir den leichten Weg. Ich sichere dich, und es zählt nicht. #sprecher:sol #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreDracheOffen = false
+    ~ beginneLehrpartie("summitCity.drachenfest")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreDracheOffen = false
+    ~ beginnePartie("summitCity.drachenfest")
+    -> END
+
+=== lehre_sol_danach ===
+{lehrpartieAusgang:
+- "sieg": Oben angekommen. Der Drache mag dich. #sprecher:sol #stimmung:froh
+- "remis": Remis auf dem leichten Weg. Der steile kommt noch. #sprecher:sol #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreDracheOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:sol #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Umgekehrt. Das ist am Berg nie falsch.|Auch der leichte Weg hat Steine. Hol den Drachen nicht zu früh.} #sprecher:sol #stimmung:nachdenklich
+}
+Jetzt aber richtig? #sprecher:sol #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("summitCity.drachenfest")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_solfels ===
+Beim ersten Mal gehen wir den leichten Weg. Ich sichere dich, und es zählt nicht. #sprecher:sol #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreDracheOffen = false
+    ~ beginneLehrpartie("summitCity.dracheSol")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreDracheOffen = false
+    ~ beginnePartie("summitCity.dracheSol")
+    -> END

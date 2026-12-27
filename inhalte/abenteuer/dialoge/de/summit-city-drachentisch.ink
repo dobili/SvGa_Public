@@ -16,9 +16,19 @@
 // ersten Sieg eine eigene Zeile.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreDracheOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 VAR tillyGetroffen = false
+// Aus weg-maple-cedar.ink: Wer den Drachen von Odette kennt, hörte von Tilly nur die Sage (27.12.2026).
+VAR dracheVonOdette = false
 VAR emmettGetroffen = false
 VAR inesGetroffen = false
 // Setzt die Hülle nach den Partien (R42).
@@ -38,19 +48,21 @@ VAR abschiedGesehen = false
 === tilly ===
 {tillyGetroffen: -> tilly_angebot}
 ~ tillyGetroffen = true
-Am Drachentisch kniet ein Mädchen in Gummistiefeln auf der Bank. Es ist das Mädchen, das dir die Regel erklärt hat. #sprecher:erzaehler
-Ich bin Tilly. Ich hab dir den Drachen erklärt, also musst du jetzt gegen mich spielen. #sprecher:tilly #stimmung:froh
+Am Drachentisch kniet ein Mädchen in Gummistiefeln auf der Bank. Es ist das Mädchen, das dir {dracheVonOdette:die Sage erzählt|die Regel erklärt} hat. #sprecher:erzaehler
+Ich bin Tilly. Ich hab dir {dracheVonOdette:vom Drachen erzählt|den Drachen erklärt}, also musst du jetzt gegen mich spielen. #sprecher:tilly #stimmung:froh
 -> tilly_angebot
 
 === tilly_angebot ===
 {~Ich hol den Drachen immer gleich. Wozu warten?|Mein Bruder sagt, ich spiele zu wild. Mein Bruder verliert immer.|Wenn ich gewinne, darf ich die Schuppe halten.} #sprecher:tilly #stimmung:laechelt
 + [Hinsetzen und spielen]
+    {lehreDracheOffen: -> lehre_tilly}
     ~ beginnePartie("summitCity.dracheTilly")
     -> END
 + [„Später.“]
     -> END
 
 === tilly_danach ===
+{lehrpartieGespielt: -> lehre_tilly_danach}
 {ausgangSummitCityDracheTilly:
 - "sieg":
     {siegeSummitCityDracheTilly == 1:
@@ -88,12 +100,14 @@ Aber die Geschichte erzählen wir trotzdem. Er hat die Leute aus dem Berg gefüh
 === emmett_angebot ===
 {~Eine Partie? Ich spiele langsam. Wer im Stollen eilt, findet den Ausgang nicht.|Den Drachen hole ich spät. Dann weiß ich, wo er hin muss.|Setz dich. Die Bank hält uns beide.} #sprecher:emmettBramwell #stimmung:laechelt
 + [Hinsetzen und spielen]
+    {lehreDracheOffen: -> lehre_emmett}
     ~ beginnePartie("summitCity.dracheEmmett")
     -> END
 + [„Später.“]
     -> END
 
 === emmett_danach ===
+{lehrpartieGespielt: -> lehre_emmett_danach}
 {ausgangSummitCityDracheEmmett:
 - "sieg":
     {siegeSummitCityDracheEmmett == 1:
@@ -126,12 +140,14 @@ Ines. Ich fahre den ganzen Tag Leute rauf und runter. Abends will ich, dass sich
 === ines_angebot ===
 {~Eine Partie bis zur letzten Gondel?|Ich spiele schnell. Die Gondel wartet auch nicht.|Sol hat gesagt, du bist gut. Sol sagt das selten.} #sprecher:inesHarrow #stimmung:neutral
 + [Hinsetzen und spielen]
+    {lehreDracheOffen: -> lehre_ines}
     ~ beginnePartie("summitCity.dracheInes")
     -> END
 + [„Später.“]
     -> END
 
 === ines_danach ===
+{lehrpartieGespielt: -> lehre_ines_danach}
 {ausgangSummitCityDracheInes:
 - "sieg":
     {siegeSummitCityDracheInes == 1:
@@ -141,7 +157,7 @@ Ines. Ich fahre den ganzen Tag Leute rauf und runter. Abends will ich, dass sich
         Schon wieder. Ich sollte mehr spielen und weniger Gondel fahren. #sprecher:inesHarrow #stimmung:lacht
     }
 - "remis":
-    Remis. Wir sind gleichzeitig oben angekommen. #sprecher:inesHarrow #stimmung:laechelt
+    Remis. Die Gondel hängt genau in der Mitte. #sprecher:inesHarrow #stimmung:laechelt
 - else:
     Ines steht auf und knöpft die Jacke zu. #sprecher:erzaehler
     Du warst einen Zug zu spät. In der Gondel ist das eine ganze Fahrt. #sprecher:inesHarrow #stimmung:laechelt
@@ -157,6 +173,7 @@ Ines. Ich fahre den ganzen Tag Leute rauf und runter. Abends will ich, dass sich
 // Nach dem Fest steht Sol wieder auf dem Gipfelfelsen und bietet die Drachenpartie dort an
 // (summit-city-aussen.ink, Wahl mit drachenfestVorbei; Begegnung summitCity.dracheSol).
 === sol_danach ===
+{lehrpartieGespielt: -> lehre_solfels_danach}
 {ausgangSummitCityDracheSol:
 - "sieg":
     {siegeSummitCityDracheSol == 1:
@@ -175,4 +192,107 @@ Ines. Ich fahre den ganzen Tag Leute rauf und runter. Abends will ich, dass sich
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [„Danke, Sol.“]
+    -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_solfels_danach ===
+{lehrpartieAusgang:
+- "sieg": Oben angekommen. Der Drache mag dich. #sprecher:sol #stimmung:froh
+- "remis": Remis auf dem leichten Weg. Der steile kommt noch. #sprecher:sol #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreDracheOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:sol #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Umgekehrt. Das ist am Berg nie falsch.|Auch der leichte Weg hat Steine. Hol den Drachen nicht zu früh.} #sprecher:sol #stimmung:nachdenklich
+}
+Und jetzt eine richtige? #sprecher:sol #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("summitCity.dracheSol")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_tilly ===
+Du bist neu, da darf man nicht gleich gewinnen wollen. Also ich. Wir üben, das zählt nicht. #sprecher:tilly #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreDracheOffen = false
+    ~ beginneLehrpartie("summitCity.dracheTilly")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreDracheOffen = false
+    ~ beginnePartie("summitCity.dracheTilly")
+    -> END
+
+=== lehre_tilly_danach ===
+{lehrpartieAusgang:
+- "sieg": Geübt! Und du hast gewonnen. Das hab ich dir beigebracht. #sprecher:tilly #stimmung:froh
+- "remis": Remis beim Üben. Bringt das auch Glück? #sprecher:tilly #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreDracheOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:tilly #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Du hörst auf? Aber ich war doch extra lieb!|Ich wollte gar nicht gewinnen! Ehrlich!} #sprecher:tilly #stimmung:nachdenklich
+}
+Bereit für eine, die zählt? #sprecher:tilly #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("summitCity.dracheTilly")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_emmett ===
+Den ersten Tag im Stollen geht keiner allein. Ich gehe langsam voraus, und es zählt nicht. #sprecher:emmettBramwell #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreDracheOffen = false
+    ~ beginneLehrpartie("summitCity.dracheEmmett")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreDracheOffen = false
+    ~ beginnePartie("summitCity.dracheEmmett")
+    -> END
+
+=== lehre_emmett_danach ===
+{lehrpartieAusgang:
+- "sieg": Du hast den Ausgang gefunden. Gut gemacht. #sprecher:emmettBramwell #stimmung:froh
+- "remis": Remis. Beide wieder am Tageslicht. #sprecher:emmettBramwell #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreDracheOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:emmettBramwell #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Wieder ans Licht? Auch gut. Der Stollen bleibt da.|Falsch abgebogen. Beim nächsten Mal kennst du den Gang.} #sprecher:emmettBramwell #stimmung:nachdenklich
+}
+Jetzt aber richtig? #sprecher:emmettBramwell #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("summitCity.dracheEmmett")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_ines ===
+Die erste Fahrt ist frei. Ich fahre langsam, und sie zählt nicht. #sprecher:inesHarrow #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreDracheOffen = false
+    ~ beginneLehrpartie("summitCity.dracheInes")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreDracheOffen = false
+    ~ beginnePartie("summitCity.dracheInes")
+    -> END
+
+=== lehre_ines_danach ===
+{lehrpartieAusgang:
+- "sieg": Oben. Bitte aussteigen, gut gefahren. #sprecher:inesHarrow #stimmung:froh
+- "remis": Remis. Halbe Strecke, schöne Aussicht. #sprecher:inesHarrow #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreDracheOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:inesHarrow #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Vorzeitig ausgestiegen? Das geht nur auf der Übungsfahrt.|Unten geblieben, dabei fuhr ich langsam. Halt deinen Drachen bereit.} #sprecher:inesHarrow #stimmung:nachdenklich
+}
+Und jetzt eine richtige? #sprecher:inesHarrow #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("summitCity.dracheInes")
+    -> END
++ [„Nicht jetzt.“]
     -> END

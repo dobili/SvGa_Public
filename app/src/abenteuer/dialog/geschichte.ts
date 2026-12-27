@@ -24,6 +24,8 @@ export interface Wirkungen {
   readonly gibKarte: (kennung: string) => void;
   readonly setzeSzene: (kennung: string) => void;
   readonly beginnePartie: (begegnung: string) => void;
+  /** Dieselbe Begegnung als Lehrpartie: Der Gegner schont den Leser (regeln/lehrpartie.ts). */
+  readonly beginneLehrpartie?: (begegnung: string) => void;
   /** Partie gegen den Gegner des Tages (regeln/tagesgegner.ts), sobald der Dialog zu ist. */
   readonly beginneTagespartie?: () => void;
   readonly beginneAufgaben: (runde: string) => void;
@@ -145,6 +147,11 @@ export class Geschichte {
     this.story.BindExternalFunction(
       "beginnePartie",
       (k: string) => wirkungen.beginnePartie(k),
+      false,
+    );
+    this.story.BindExternalFunction(
+      "beginneLehrpartie",
+      (k: string) => wirkungen.beginneLehrpartie?.(k),
       false,
     );
     this.story.BindExternalFunction(

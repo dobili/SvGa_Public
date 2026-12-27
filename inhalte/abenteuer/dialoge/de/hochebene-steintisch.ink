@@ -16,7 +16,15 @@
 // nur beim ersten Sieg eine eigene Zeile.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreFalkeUndBisonOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 VAR rafeGetroffen = false
 VAR nitaGetroffen = false
@@ -43,12 +51,14 @@ Rafe. Ich bin der Cousin, der ein Jahr gebraucht hat. Das erzählt sie jedem. #s
 === rafe_angebot ===
 {~Eine schnelle? Ich hab nur Zeit, bis meine Mutter anruft.|Ich setz den Bison diesmal später ein. Vielleicht.|Wer verliert, räumt die Figuren weg.} #sprecher:rafeVell #stimmung:laechelt
 + [Hinsetzen und spielen]
+    {lehreFalkeUndBisonOffen: -> lehre_rafe}
     ~ beginnePartie("hochebene.falkeRafe")
     -> END
 + [„Später.“]
     -> END
 
 === rafe_danach ===
+{lehrpartieGespielt: -> lehre_rafe_danach}
 {ausgangHochebeneFalkeRafe:
 - "sieg":
     {siegeHochebeneFalkeRafe == 1:
@@ -73,6 +83,7 @@ Rafe. Ich bin der Cousin, der ein Jahr gebraucht hat. Das erzählt sie jedem. #s
 
 // Einstieg am Tisch: hochebene.joss_unterwegs (die Uhr stellt Joss hin, sein Dialog bleibt hochebene.joss).
 === joss_danach ===
+{lehrpartieGespielt: -> lehre_joss_danach}
 {ausgangHochebeneFalkeJoss:
 - "sieg":
     {siegeHochebeneFalkeJoss == 1:
@@ -109,12 +120,14 @@ Bei mir fängt man ihn nicht. Bei mir verliert man ihn höchstens. #sprecher:nit
 === nita_angebot ===
 {~Setz dich. Ich habe Zeit. Die anderen haben es immer eilig.|Meine Mutter hat die Falken geschnitzt. Gespielt hat sie besser, als sie geschnitzt hat.|Eine Partie. Und nicht so laut wie Rafe.} #sprecher:nitaVell #stimmung:neutral
 + [Hinsetzen und spielen]
+    {lehreFalkeUndBisonOffen: -> lehre_nita}
     ~ beginnePartie("hochebene.falkeNita")
     -> END
 + [„Später.“]
     -> END
 
 === nita_danach ===
+{lehrpartieGespielt: -> lehre_nita_danach}
 {ausgangHochebeneFalkeNita:
 - "sieg":
     {siegeHochebeneFalkeNita == 1:
@@ -135,4 +148,79 @@ Bei mir fängt man ihn nicht. Bei mir verliert man ihn höchstens. #sprecher:nit
     ~ beginnePartie("hochebene.falkeNita")
     -> END
 + [„Danke, Nita.“]
+    -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_rafe ===
+Ich weiß, wie sich das erste Mal anfühlt. Eine zum Lernen, ich halt mich zurück. Zählt nicht. #sprecher:rafeVell #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreFalkeUndBisonOffen = false
+    ~ beginneLehrpartie("hochebene.falkeRafe")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreFalkeUndBisonOffen = false
+    ~ beginnePartie("hochebene.falkeRafe")
+    -> END
+
+=== lehre_rafe_danach ===
+{lehrpartieAusgang:
+- "sieg": Ging schneller als bei mir damals. #sprecher:rafeVell #stimmung:froh
+- "remis": Remis. Reicht zum Üben. #sprecher:rafeVell #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreFalkeUndBisonOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:rafeVell #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Aufgegeben? Hab ich damals auch. Dreimal am Tag.|Echt, ich hab mich zurückgehalten. Pass auf die Sprünge auf.} #sprecher:rafeVell #stimmung:nachdenklich
+}
+Jetzt aber richtig? #sprecher:rafeVell #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("hochebene.falkeRafe")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_joss_danach ===
+{lehrpartieAusgang:
+- "sieg": Läuft rund. Eingefahren. #sprecher:joss #stimmung:froh
+- "remis": Remis. Kein Öl verloren, das ist gut. #sprecher:joss #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreFalkeUndBisonOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:joss #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Motor aus. Kein Problem, der springt wieder an.|Abgewürgt. Passiert jedem beim Einfahren.} #sprecher:joss #stimmung:nachdenklich
+}
+Und jetzt eine richtige? #sprecher:joss #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("hochebene.falkeJoss")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_nita ===
+Wer lernt, den schont man. Einmal. Es zählt nicht. #sprecher:nitaVell #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreFalkeUndBisonOffen = false
+    ~ beginneLehrpartie("hochebene.falkeNita")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreFalkeUndBisonOffen = false
+    ~ beginnePartie("hochebene.falkeNita")
+    -> END
+
+=== lehre_nita_danach ===
+{lehrpartieAusgang:
+- "sieg": Ordentlich. Geschont habe ich dich trotzdem. #sprecher:nitaVell #stimmung:froh
+- "remis": Remis. Für den Anfang. #sprecher:nitaVell #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreFalkeUndBisonOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:nitaVell #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Zu früh aufgestanden. Beim nächsten Mal bleibst du sitzen.|Sogar geschont. Sieh dir an, wohin meine Figuren springen.} #sprecher:nitaVell #stimmung:nachdenklich
+}
+Bereit für eine, die zählt? #sprecher:nitaVell #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("hochebene.falkeNita")
+    -> END
++ [„Nicht jetzt.“]
     -> END

@@ -69,7 +69,7 @@ Nets hang on the rack to dry. One has a hole in it the size of a fist. #sprecher
 === coral ===
 {not amplatz: -> coral_unterwegs}
 {coralGetroffen and muschelGeschenkt:
-    I've got seventeen shells already. The eighteenth is a queen, and she's hiding. #sprecher:coral #stimmung:laechelt
+    I've got twenty-four shells already. Eight more and I'll have a whole chess set. #sprecher:coral #stimmung:laechelt
     -> END
 }
 ~ coralGetroffen = true

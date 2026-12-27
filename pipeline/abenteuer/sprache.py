@@ -102,6 +102,7 @@ def ink_text(zeile: str) -> list[str]:
     if not s or s.startswith(OHNE_TEXT):
         return []
     s = re.sub(r"(?<!:)//.*$", "", s)
+    s = re.sub(r"->\s*\w+\([^)]*\)", "", s)  # Verzweigung mit Angaben: -> lehre_tisch("crossroads.drache", …)
     s = UMLEITUNG.sub("", s)
     s = FALL.sub("", s)
     s = re.sub(r"^[*+\-\s]+(\(\w+\))?\s*", "", s)

@@ -14,11 +14,20 @@
 // die Hülle (R42); die übrigen setzt diese Datei.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 // Lebendschach auf der Lichtung (S4, inhalte/abenteuer/lebendschach.json, Eintrag „lichtung“).
 EXTERNAL beginneLebendschach(kennung)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreBlindschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
+VAR gretaLehre = false
 VAR held = "Du"
 VAR buchseiten = 0
 VAR kreideTreffpunkte = 0
@@ -54,6 +63,7 @@ VAR ablauf = "szene"
 
 === greta ===
 {not amplatz: -> greta_unterwegs}
+{gretaLehre and lehrpartieGespielt: -> lehre_ambrose_danach}
 {
 - not gretaGetroffen: -> greta_erstes_treffen
 - ausgangWegCrossroadsPinewoodBlindschach == "sieg" or ausgangWegCrossroadsPinewoodBlindschach == "remis" or ausgangWegCrossroadsPinewoodBlindschach == "niederlage": -> greta_nach_partie
@@ -64,6 +74,9 @@ VAR ablauf = "szene"
 // Kapitel 54 (Roman): Blindschach auf der Bank; Ambrose sieht für {held}. Klang: nur Stimmen, die
 // Züge sagen; Ambroses Thema ohne Begleitung.
 ~ gretaGetroffen = true
+{not varianteBlindschachGelernt:
+    ~ lehreBlindschachOffen = true
+}
 ~ varianteBlindschachGelernt = true
 A woman stands in front of a log cabin. Hikers are resting inside. They have no board, but they're playing. #sprecher:erzaehler #musik:aus
 Knight f3. #sprecher:greta #stimmung:nachdenklich
@@ -126,10 +139,12 @@ Since move three. You see well, for a first day. #sprecher:greta #stimmung:laech
 }
 + {not abschiedGesehen} [Blindfold chess against Ambrose]
     The pieces vanish. Only the moves remain. #sprecher:erzaehler
+    {lehreBlindschachOffen: -> lehre_ambrose}
     ~ beginnePartie("wegCrossroadsPinewood.blindschach")
     -> END
 + {spieleabend} [Play Greta blindfold]
     Greta puts down her pencil. Tonight someone else keeps score. #sprecher:erzaehler
+    {lehreBlindschachOffen: -> lehre_gretablind}
     ~ beginnePartie("wegCrossroadsPinewood.blindGreta")
     -> END
 + {not spieleabend} [“I'll wait for game night.”]
@@ -165,8 +180,11 @@ Greta's friends are sitting at the fire. Game night. #sprecher:erzaehler #szenen
     }
 }
 + {not abschiedGesehen} [Another blindfold game]
+    {lehreBlindschachOffen: -> lehre_ambrose}
     ~ beginnePartie("wegCrossroadsPinewood.blindschach")
     -> END
++ {abschiedGesehen or (spieleabendTag and stunde >= 18 and stunde < 23)} [“Will you play me blindfolded?”]
+    -> greta_angebot
 + [“I'll hike on.”]
     Happy hiking. The bears are full this time of year – mostly. #sprecher:greta #stimmung:lacht
     -> END
@@ -356,3 +374,46 @@ Let me know when you want to be king again. #sprecher:ezra #stimmung:lacht
     Sit down. At a fire you sit, nobody stands. #sprecher:greta #stimmung:laechelt
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_gretablind ===
+On the first day, you don't see a thing. So let's start with a practice game. I'll make it easy, and it doesn't count. #sprecher:greta #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreBlindschachOffen = false
+    ~ beginneLehrpartie("wegCrossroadsPinewood.blindGreta")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreBlindschachOffen = false
+    ~ beginnePartie("wegCrossroadsPinewood.blindGreta")
+    -> END
+
+=== lehre_ambrose ===
+A practice game first? Then I'll play like it's my first day, and it doesn't count. #sprecher:ambrose #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreBlindschachOffen = false
+    ~ gretaLehre = true
+    ~ beginneLehrpartie("wegCrossroadsPinewood.blindschach")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreBlindschachOffen = false
+    ~ beginnePartie("wegCrossroadsPinewood.blindschach")
+    -> END
+
+=== lehre_ambrose_danach ===
+~ gretaLehre = false
+{lehrpartieAusgang:
+- "sieg": You won. See, new rules don't bite. #sprecher:ambrose #stimmung:froh
+- "remis": A draw. That's a lot for the first day with a new rule. #sprecher:ambrose #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreBlindschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:ambrose #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Had enough already? On my first day it took me longer to see that.|You lost. That's allowed when you're learning. That's what the first one is for.} #sprecher:ambrose #stimmung:nachdenklich
+}
+Now for real? #sprecher:ambrose #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegCrossroadsPinewood.blindschach")
+    -> END
++ [“Not now.”]
+    -> END

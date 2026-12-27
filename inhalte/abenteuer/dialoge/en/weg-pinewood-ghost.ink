@@ -10,6 +10,13 @@
 
 EXTERNAL beginneAufgaben(runde)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreDreischachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR wegPinewoodGhostTafelBestanden = false
 VAR juniperGetroffen = false
 VAR varianteDreischachGelernt = false
@@ -34,6 +41,9 @@ VAR finchBauerEGezaehlt = false
     -> juniper_angebot
 }
 ~ juniperGetroffen = true
+{not varianteDreischachGelernt:
+    ~ lehreDreischachOffen = true
+}
 ~ varianteDreischachGelernt = true
 On the canyon rim stands a woman in a climbing helmet, waving. She points down into the gorge. #sprecher:erzaehler
 Juniper. We climbers play Three-Check here. #sprecher:juniper #stimmung:laechelt
@@ -49,6 +59,7 @@ They call their moves to each other and wait for the echo before the next one mo
 === juniper_angebot ===
 A game? The board's down on the ledge, and the echo is free. #sprecher:juniper #stimmung:laechelt
 + [“Let's play.”]
+    {lehreDreischachOffen: -> lehre_juniper}
     ~ beginnePartie("wegPinewoodGhost.dreischach")
     -> END
 + [“Another time.”]
@@ -56,6 +67,7 @@ A game? The board's down on the ledge, and the echo is free. #sprecher:juniper #
     -> END
 
 === juniper_dreischach_danach ===
+{lehrpartieGespielt: -> lehre_juniper_danach}
 {ausgangWegPinewoodGhostDreischach:
 - "sieg":
     Three echoes for you! They'll hear that all the way to Ghost Town. #sprecher:juniper #stimmung:froh
@@ -64,7 +76,7 @@ A game? The board's down on the ledge, and the echo is free. #sprecher:juniper #
         Here, my old carabiner. Three notches, one for each echo. #sprecher:juniper #stimmung:froh
         ~ gibFund("echoKarabiner")
     }
-    -> END
+    -> juniper_angebot
 - "remis":
     No third echo, for either of us. The canyon is disappointed. #sprecher:juniper #stimmung:laechelt
     -> juniper_angebot
@@ -100,6 +112,7 @@ VAR spurenPM = 0
 VAR finchFiguren = 0
 VAR buchseiten = 0
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL gibFund(kennung)
 VAR held = "Du"
 VAR ambroseSprichtWieder = false
@@ -241,3 +254,33 @@ A car wreck, pale with sand. In the glove compartment lies a road map from 1989.
     Quitting time for the rope. The echo keeps working. #sprecher:juniper #stimmung:lacht
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_juniper ===
+The first time, we climb with a rope. I've got you, and it doesn't count. #sprecher:juniper #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreDreischachOffen = false
+    ~ beginneLehrpartie("wegPinewoodGhost.dreischach")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreDreischachOffen = false
+    ~ beginnePartie("wegPinewoodGhost.dreischach")
+    -> END
+
+=== lehre_juniper_danach ===
+{lehrpartieAusgang:
+- "sieg": You're up! And I hardly had to hold the rope. #sprecher:juniper #stimmung:froh
+- "remis": A draw on the rope. Nobody fell. #sprecher:juniper #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreDreischachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:juniper #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Back down already? Good. You don't have to go all the way up every time.|You slipped, but the rope holds. Watch your king. Every check counts.} #sprecher:juniper #stimmung:nachdenklich
+}
+Ready for one that counts? #sprecher:juniper #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegPinewoodGhost.dreischach")
+    -> END
++ [“Not now.”]
+    -> END

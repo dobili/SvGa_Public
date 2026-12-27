@@ -11,8 +11,16 @@
 // diese Datei.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreNebelschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Plausibilität Nebenquests (11.12.2026): Nebel nur morgens (Theron: „Morgens, wenn der Nebel liegt“); die App setzt tageszeit.
 VAR tageszeit = "tag"
 // Tagesablauf mit Leben (16.12.2026): Die App setzt beim Ansprechen amplatz und tageszeit (regeln/ortstreue.ts).
@@ -53,6 +61,9 @@ In the mornings, when the fog is down, we play Fog Chess. #sprecher:theron #stim
 
 // Die Regel allein (als Tunnel), auch zum Nachfragen.
 === theron_regel ===
+{not varianteNebelschachGelernt:
+    ~ lehreNebelschachOffen = true
+}
 ~ varianteNebelschachGelernt = true
 You only see the squares your pieces can reach. The fog swallows the rest. #sprecher:theron #stimmung:neutral
 There's no check, because half the time you can't even see the attacker. Whoever captures the king wins. #sprecher:theron #stimmung:laechelt
@@ -61,6 +72,7 @@ There's no check, because half the time you can't even see the attacker. Whoever
 === theron_angebot ===
 {tageszeit == "morgen":The fog's still down. One game before it lifts?|The fog's gone. Doesn't matter: I'll only tell you what your pieces can see. One game?} #sprecher:theron #stimmung:laechelt
 + [“Let's play in the fog.”]
+    {lehreNebelschachOffen: -> lehre_theron}
     ~ beginnePartie("bayou.nebelschach")
     -> END
 + [“Explain it to me again.”]
@@ -76,6 +88,7 @@ There's no check, because half the time you can't even see the attacker. Whoever
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
 === nebel_danach ===
+{lehrpartieGespielt: -> lehre_theron_danach}
 {ausgangBayouNebelschach:
 - "sieg":
     The fog lifts, and there's your move, right where I didn't see it. Well played. #sprecher:theron #stimmung:froh
@@ -85,23 +98,26 @@ There's no check, because half the time you can't even see the attacker. Whoever
     -> nebelhorn
 - else:
     My king was behind the reeds the whole time. You never saw him. #sprecher:theron #stimmung:lacht
-    Another game? {tageszeit == "morgen":The fog will hang around a while yet.|We'll imagine the fog again.} #sprecher:theron #stimmung:laechelt
-    + [“One more.”]
-        ~ beginnePartie("bayou.nebelschach")
-        -> END
-    + [“Not now.”]
-        -> END
+    -> nochmal
 }
 
 = nebelhorn
-{nebelhornGeschenkt: -> END}
+{nebelhornGeschenkt: -> nochmal}
 ~ nebelhornGeschenkt = true
 // Plausibilität (11.12.2026): Theron hat ein neues Horn; das alte gibt er nach der Nebelpartie her.
 He hands you a dented horn from the airboat. #sprecher:erzaehler
 The old one. There's been a new one on the boat since summer, this one sounds off. Anyone who plays in the fog like you should have one. #sprecher:theron #stimmung:laechelt
 In the fog you call instead of looking. Then the others answer, and you know where they are. #sprecher:theron #stimmung:laechelt
 ~ gibFund("nebelhorn")
--> END
+-> nochmal
+
+= nochmal
+Another game? {tageszeit == "morgen":The fog will hang around a while yet.|We'll imagine the fog again.} #sprecher:theron #stimmung:laechelt
++ [“One more.”]
+    ~ beginnePartie("bayou.nebelschach")
+    -> END
++ [“Not now.”]
+    -> END
 
 === nebel ===
 {bayouNebelGesehen:
@@ -275,3 +291,33 @@ A little tin finch hangs from the dock. Stuck between the planks is a white boxw
     Lunch. Then back to the houseboat. #sprecher:pepe #stimmung:bitter
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_theron ===
+The first game is a test ride. I'll steer with one eye closed, and it doesn't count. #sprecher:theron #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreNebelschachOffen = false
+    ~ beginneLehrpartie("bayou.nebelschach")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreNebelschachOffen = false
+    ~ beginnePartie("bayou.nebelschach")
+    -> END
+
+=== lehre_theron_danach ===
+{lehrpartieAusgang:
+- "sieg": You made it through. Now you know what it's like to steer in the fog. #sprecher:theron #stimmung:froh
+- "remis": A draw. Nobody ran aground. #sprecher:theron #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreNebelschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:theron #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Turned back? No problem. The bayou isn't going anywhere.|There was someone in the reeds after all. Keep an eye on where your king can be hit from.} #sprecher:theron #stimmung:nachdenklich
+}
+And now a real one? #sprecher:theron #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("bayou.nebelschach")
+    -> END
++ [“Not now.”]
+    -> END

@@ -1,3 +1,11 @@
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreRaeuberschachOffen = false
+VAR lehreTandemOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR fernpartieGespielt = false
 // Ort: Pinewood Camp am See im Red-Giants-Nationalpark (Akt 4): Hütten, Lagerfeuerplatz, Kanus,
 // Kiosk (Story-Bibel 27.3, Weltbeschreibung 5.12, O3).
@@ -17,6 +25,7 @@ VAR fernpartieGespielt = false
 // Der Marshmallow-Stock kommt über gibFund; Ink merkt ihn sich selbst (stockGefunden).
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibKarte(kennung)
 EXTERNAL gibFund(kennung)
@@ -117,22 +126,34 @@ It's very good. I just wanted to tell you. #sprecher:ambrose #stimmung:friedlich
 ~ ezraGetroffen = true
 In front of you stands a young man with a guitar on his back and a whistle around his neck. #sprecher:erzaehler
 {lebendschachBelohnt:There you are! Our king from the woods.|Ezra, I'm the counselor here. You're the chess kid everyone's talking about?} Tonight there's {lagerfeuerGesehen:another|a} campfire. #sprecher:ezra #stimmung:froh
--> ezra_regeln
+-> ezra_regeln(varianteRaeuberschachGelernt)
 
-=== ezra_regeln ===
+// `kennt`: {held} hat Räuberschach schon gelernt (Zwillinge in Cedar Creek, Priya); dann nur ein Satz.
+=== ezra_regeln(kennt) ===
+{not varianteRaeuberschachGelernt:
+    ~ lehreRaeuberschachOffen = true
+}
 ~ varianteRaeuberschachGelernt = true
+{not varianteTandemGelernt:
+    ~ lehreTandemOffen = true
+}
 ~ varianteTandemGelernt = true
 Ezra has a guitar that's missing two strings. #sprecher:erzaehler
 Bughouse! Two against two! #sprecher:ezra #stimmung:lacht
 Whatever your partner captures goes into your hand, and you can drop it on the board! Anyone who talks gets tickled! #sprecher:ezra #stimmung:lacht
-And Losing Chess: whoever loses everything wins. Capturing is compulsory. #sprecher:ezra #stimmung:laechelt
-The first one with no pieces left is the winner. #sprecher:ezra #stimmung:laechelt
+{kennt:
+    And Losing Chess! You know it already, I can tell. Everyone who's been here takes it home. #sprecher:ezra #stimmung:lacht
+- else:
+    And Losing Chess: whoever loses everything wins. Capturing is compulsory. #sprecher:ezra #stimmung:laechelt
+    The first one with no pieces left is the winner. #sprecher:ezra #stimmung:laechelt
+}
 -> ezra_angebot
 
 // Räuberschach wirklich spielen (Auftrag des Hauptchats, 26.11.2026); Tandem folgt (mittel-4).
 === ezra_angebot ===
 I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmung:froh
 + [“Bring it on.”]
+    {lehreRaeuberschachOffen: -> lehre_ezra}
     ~ beginnePartie("pinewoodCamp.raeuberschach")
     -> END
 + [“Tonight.”]
@@ -140,6 +161,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
     -> END
 
 === ezra_raeuberschach_danach ===
+{lehrpartieGespielt: -> lehre_ezra_danach}
 {ausgangPinewoodCampRaeuberschach:
 - "sieg":
     Lost everything and won! That's how it's done. #sprecher:ezra #stimmung:lacht
@@ -148,7 +170,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
         He presses a wooden pawn from the campfire box into your hand. One side is scorched black. #sprecher:erzaehler
         ~ gibFund("raeuberHolzfigur")
     }
-    -> END
+    -> ezra_angebot
 - "remis":
     A draw in Losing Chess. That's rare. I'll write that down. #sprecher:ezra #stimmung:laechelt
     -> ezra_angebot
@@ -163,10 +185,11 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 + {lagerfeuerGesehen} [“Shall we play Bughouse?”]
     -> tandem_angebot
 + [“A round of Losing Chess?”]
+    {lehreRaeuberschachOffen: -> lehre_ezra}
     ~ beginnePartie("pinewoodCamp.raeuberschach")
     -> END
 + [“Explain the campfire rules to me again.”]
-    -> ezra_regeln
+    -> ezra_regeln(false)
 + [“See you later.”]
     -> END
 
@@ -216,7 +239,13 @@ As you paddle back, the light turns golden. From the shore comes the smell of wo
 // Wahnsinn, Räuberschach (held.rueckwaerts), dann der Steg mit dem Nachtstück, zum zweiten Mal.
 ~ lagerfeuerGesehen = true
 {not varianteTandemGelernt:
+    {not varianteRaeuberschachGelernt:
+        ~ lehreRaeuberschachOffen = true
+    }
     ~ varianteRaeuberschachGelernt = true
+    {not varianteTandemGelernt:
+        ~ lehreTandemOffen = true
+    }
     ~ varianteTandemGelernt = true
 }
 // Kapitel 55 wird erzählt (Lou gewinnt das Räuberschach). Selbst spielen geht bei Ezra
@@ -321,6 +350,7 @@ Another round of Bughouse? I'll take the board next to you. #sprecher:sam #stimm
 }
 + [“Let's go, two against two!”]
     Ezra blows his whistle. What you capture goes to Sam; what he captures, you can drop. #sprecher:erzaehler
+    {lehreTandemOffen: -> lehre_tandem}
     ~ beginnePartie("pinewoodCamp.tandem")
     -> END
 + [“Later.”]
@@ -329,6 +359,7 @@ Another round of Bughouse? I'll take the board next to you. #sprecher:sam #stimm
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
 === tandem_danach ===
+{lehrpartieGespielt: -> lehre_tandem_danach}
 {ausgangPinewoodCampTandem:
 - "sieg":
     Sam jumps up and throws his arms in the air. Dex gets tickled for groaning too loudly. #sprecher:erzaehler
@@ -338,21 +369,24 @@ Another round of Bughouse? I'll take the board next to you. #sprecher:sam #stimm
     -> tandemliste
 - else:
     Dex and Mae high-five. Sam shrugs. #sprecher:erzaehler
-    Rematch? I just need one knight, then the board's ours. #sprecher:sam #stimmung:lacht
-    + [“Rematch!”]
-        ~ beginnePartie("pinewoodCamp.tandem")
-        -> END
-    + [“Tomorrow.”]
-        -> END
+    -> nochmal
 }
 
 = tandemliste
-{tandemlisteGeschenkt: -> END}
+{tandemlisteGeschenkt: -> nochmal}
 ~ tandemlisteGeschenkt = true
 Ezra tears a sheet from his notepad and presses it into your hand: lines for wins, circles for tickles. #sprecher:erzaehler
 The circles win. Always. #sprecher:ezra #stimmung:lacht
 ~ gibFund("tandemliste")
--> END
+-> nochmal
+
+= nochmal
+Another round? I just need one knight, then the board's ours. #sprecher:sam #stimmung:lacht
++ [“Another one!”]
+    ~ beginnePartie("pinewoodCamp.tandem")
+    -> END
++ [“Tomorrow.”]
+    -> END
 
 // ---------------------------------------------------------------- Hollis im Wald (Szene 96)
 
@@ -495,7 +529,7 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
 === ezra_unterwegs ===
 {
 - tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
-    {ezraGetroffen:Ezra|A young man with a whistle round his neck} is standing outside the cabin with the chimney, drinking cocoa from a tin mug. #sprecher:erzaehler
+    {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing outside the cabin with the chimney, drinking cocoa from a tin mug. #sprecher:erzaehler
     Cocoa first, then whistle. Things start at eight. #sprecher:ezra #stimmung:froh
 - else:
     {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing by the benches, handing sandwiches to a line of hungry kids. #sprecher:erzaehler
@@ -518,3 +552,61 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
     Evenings I don't play. Evenings I listen to the forest. Tomorrow under the trees. #sprecher:hollis #stimmung:nachdenklich
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_ezra ===
+New campers get a practice round! I'll lose as badly as I can, and it doesn't count. #sprecher:ezra #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginneLehrpartie("pinewoodCamp.raeuberschach")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginnePartie("pinewoodCamp.raeuberschach")
+    -> END
+
+=== lehre_ezra_danach ===
+{lehrpartieAusgang:
+- "sieg": You won! You're one of the campers now. #sprecher:ezra #stimmung:froh
+- "remis": A draw in the practice round. No tickling. #sprecher:ezra #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreRaeuberschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:ezra #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Giving up? It's allowed in the practice round. Just for today.|Whoops, I wasn't trying to win. Before you move, check what you'll have to capture.} #sprecher:ezra #stimmung:nachdenklich
+}
+Now for real? #sprecher:ezra #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("pinewoodCamp.raeuberschach")
+    -> END
++ [“Not now.”]
+    -> END
+
+=== lehre_tandem ===
+A practice round first? Everybody takes it easy, and nobody keeps score. #sprecher:sam #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreTandemOffen = false
+    ~ beginneLehrpartie("pinewoodCamp.tandem")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreTandemOffen = false
+    ~ beginnePartie("pinewoodCamp.tandem")
+    -> END
+
+=== lehre_tandem_danach ===
+{lehrpartieAusgang:
+- "sieg": We won! You passed me exactly the right pieces. #sprecher:sam #stimmung:froh
+- "remis": A draw. That's enough of a warm-up. #sprecher:sam #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreTandemOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:sam #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":We're stopping? Too bad, I was just getting warmed up.|We lost, and that was just the warm-up. Pass me knights. They can jump in anywhere.} #sprecher:sam #stimmung:nachdenklich
+}
+And now a real one? #sprecher:sam #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("pinewoodCamp.tandem")
+    -> END
++ [“Not now.”]
+    -> END

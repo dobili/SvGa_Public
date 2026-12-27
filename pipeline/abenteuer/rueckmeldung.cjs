@@ -27,9 +27,10 @@ const fs = require("fs");
 const path = require("path");
 
 const DIALOGE = path.join(__dirname, "..", "..", "inhalte", "abenteuer", "dialoge", "de");
-const START = /~\s*(beginnePartie|beginneAufgaben|beginneSimultan|beginneGedaechtnis)\("([^"]+)"\)/g;
+const START = /~\s*(beginnePartie|beginneLehrpartie|beginneAufgaben|beginneSimultan|beginneGedaechtnis)\("([^"]+)"\)/g;
 const ART_DES_AUFRUFS = {
   beginnePartie: "partie",
+  beginneLehrpartie: "lehrpartie",
   beginneAufgaben: "runde",
   beginneSimultan: "partieform",
   beginneGedaechtnis: "partieform",
@@ -44,6 +45,7 @@ const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1);
  * siegeMapleFallsErsteLektion, partienMapleFallsErsteLektion, zuegeMapleFallsErsteLektion.
  */
 function ergebnisvariablen(art, kennung) {
+  if (art === "lehrpartie") return ["lehrpartieGespielt", "lehrpartieAusgang"];
   const teile = kennung.split(".");
   if (art === "partie") {
     const name = teile.map(gross).join("");
@@ -108,7 +110,7 @@ function passtZumAusgang(bedingung, variablen, ausgang) {
   const verneint = new RegExp(`\\bnot\\s+${v}\\b`).test(bedingung);
   // „…Versucht“ gilt nach jeder gespielten Runde, bestanden oder nicht.
   // „partien…“ zählt jede gespielte Partie, gleich wie sie ausging.
-  if (v.endsWith("Versucht") || v.startsWith("partien")) return !verneint;
+  if (v.endsWith("Versucht") || v.startsWith("partien") || v === "lehrpartieGespielt") return !verneint;
   if (ausgang === "bestanden") return !verneint;
   if (ausgang === "nicht bestanden") return verneint;
   if (v.startsWith("siege")) return ausgang === "sieg" && !verneint;

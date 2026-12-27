@@ -16,8 +16,17 @@
 
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreAtomschachOffen = false
+VAR lehreEntenschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 // Plausibilität Nebenquests (11.12.2026): Ray sitzt abends und nachts am Geysir (Tagesablauf); der Sturm kommt einmal.
 VAR arenaGesehen = false
 VAR sturmErlebt = false
@@ -30,6 +39,8 @@ VAR wegSummitCrossroadsTafelBestanden = false
 VAR bellGetroffen = false
 VAR rayCastilloGetroffen = false
 VAR varianteAtomschachGelernt = false
+// Aus cedar-creek-bibliothek.ink (27.12.2026): Dex hat es {held} schon in Akt 1 beigebracht.
+VAR atomVonDex = false
 VAR geysirSinterGegeben = false
 VAR ausgangWegSummitCrossroadsAtomschach = ""
 VAR endeWegSummitCrossroadsAtomschach = ""
@@ -69,6 +80,9 @@ Between the steaming pools stands {bellVorgestellt:Bell|a ranger} in a wide-brim
 // Die Regel allein (als Tunnel): Beim Nachfragen kommt nur sie, ohne Ambrose und Vorführung
 // (Lesefassung 18.11.2026: Sonst lief bei jeder Nachfrage der ganze Auftakt noch einmal).
 === bell_regel ===
+{not varianteAtomschachGelernt:
+    ~ lehreAtomschachOffen = true
+}
 ~ varianteAtomschachGelernt = true
 Atomic Chess. Every capture sets off an explosion: the capturing piece and all pieces around the square fly off the board, your own too, only pawns don't. #sprecher:bell #stimmung:laechelt
 So you count first. Who's attacking, who's defending, what goes up in the air with it. #sprecher:bell #stimmung:nachdenklich
@@ -84,6 +98,10 @@ So you count first. Who's attacking, who's defending, what goes up in the air wi
 -> bell_angebot
 
 === bell_kennt ===
+{atomVonDex:
+    You already know Atomic Chess? From Dex in Cedar Creek? His grandma stood right here with a notebook and wrote down every explosion. #sprecher:bell #stimmung:lacht
+    -> bell_angebot
+}
 You already know Atomic Chess? Then you've met Theo, the boy from Silicon Bay with the spreadsheet. His class was here in the spring. #sprecher:bell #stimmung:lacht
 -> bell_angebot
 
@@ -92,6 +110,7 @@ You already know Atomic Chess? Then you've met Theo, the boy from Silicon Bay wi
 Bell draws a board in the sinter with the toe of her boot. A bishop captures on e5, and she wipes half the center away with her foot. #sprecher:erzaehler
 That's what it looks like. I brought the board from the station. One game before Old Patience comes? #sprecher:bell #stimmung:froh
 + [“Let's play.”]
+    {lehreAtomschachOffen: -> lehre_bell}
     ~ beginnePartie("wegSummitCrossroads.atomschach")
     -> END
 + [“Another time.”]
@@ -99,6 +118,7 @@ That's what it looks like. I brought the board from the station. One game before
     -> END
 
 === bell_atomschach_danach ===
+{lehrpartieGespielt: -> lehre_bell_danach}
 {ausgangWegSummitCrossroadsAtomschach:
 - "sieg":
     Boom! And my king is gone. You counted first, I saw that. #sprecher:bell #stimmung:lacht
@@ -108,12 +128,12 @@ That's what it looks like. I brought the board from the station. One game before
         That's from the edge of the pool. Still warm. For you. #sprecher:bell #stimmung:froh
         ~ gibFund("geysirSinter")
     }
-    -> END
+    -> bell_nochmal
 - "remis":
     A draw. Old Patience too: today she's erupting halfway, twice. #sprecher:bell #stimmung:laechelt
     -> bell_nochmal
 - else:
-    {endeWegSummitCrossroadsAtomschach == "variante":Your king stood next to the wrong square. One capture, and everything flies.|My game this time, and no king went flying.} #sprecher:bell #stimmung:lacht
+    {endeWegSummitCrossroadsAtomschach == "variante":Your king stood next to the wrong square. One capture, and everything blows up.|My game this time, and no king went flying.} #sprecher:bell #stimmung:lacht
     -> bell_nochmal
 }
 -> END
@@ -130,6 +150,7 @@ Another one? #sprecher:bell #stimmung:froh
 === bell_alltag ===
 {~The geyser keeps to the clock. I set mine by it.|Stay on the boardwalks. The ground here is thin as a promise.|The bison belong here. We're just visiting.} #sprecher:bell #stimmung:laechelt
 + [“A game of Atomic Chess?”]
+    {lehreAtomschachOffen: -> lehre_bell}
     ~ beginnePartie("wegSummitCrossroads.atomschach")
     -> END
 + [“Explain Atomic Chess to me again.”]
@@ -156,6 +177,9 @@ When the storm comes, we go down to the cellar. And in the cellar we play Duck C
 // Die Regel allein (als Tunnel): Beim Nachfragen kommt nur sie, ohne Ambrose und Vorführung
 // (Lesefassung 18.11.2026: Sonst lief bei jeder Nachfrage der ganze Auftakt noch einmal).
 === ray_regel ===
+{not varianteEntenschachGelernt:
+    ~ lehreEntenschachOffen = true
+}
 ~ varianteEntenschachGelernt = true
 After every move you put a duck on an empty square. The duck belongs to nobody. #sprecher:rayCastillo #stimmung:laechelt
 Nobody can pass through it, nobody can capture it. #sprecher:rayCastillo #stimmung:laechelt
@@ -175,6 +199,7 @@ We call it the Twister. It always stands exactly where you wanted to go. #sprech
 ~ sturmErlebt = true
 + [“Let's play with the Twister.”]
     Downstairs: a table, a board and a wooden duck. Above you the wind howls. #sprecher:erzaehler
+    {lehreEntenschachOffen: -> lehre_ray}
     ~ beginnePartie("wegSummitCrossroads.entenschach")
     -> END
 + [“Not now.”]
@@ -193,6 +218,7 @@ We call it the Twister. It always stands exactly where you wanted to go. #sprech
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
 === ray_danach ===
+{lehrpartieGespielt: -> lehre_ray_danach}
 {ausgangWegSummitCrossroadsEntenschach:
 - "sieg":
     You placed the Twister better than I did. Not everyone manages that. #sprecher:rayCastillo #stimmung:froh
@@ -202,21 +228,24 @@ We call it the Twister. It always stands exactly where you wanted to go. #sprech
     -> holzente
 - else:
     The duck stood exactly where you wanted to go. Told you so. #sprecher:rayCastillo #stimmung:lacht
-    Another one? The wind won't die down that fast. #sprecher:rayCastillo #stimmung:laechelt
-    + [“Once more.”]
-        ~ beginnePartie("wegSummitCrossroads.entenschach")
-        -> END
-    + [“Not now.”]
-        -> END
+    -> nochmal
 }
 
 = holzente
-{holzenteGeschenkt: -> END}
+{holzenteGeschenkt: -> nochmal}
 ~ holzenteGeschenkt = true
 Ray presses the wooden duck into your hand. #sprecher:erzaehler
 It's survived three tornadoes. Take it. I'll carve myself a new one. #sprecher:rayCastillo #stimmung:laechelt
 ~ gibFund("holzente")
--> END
+-> nochmal
+
+= nochmal
+Another one? The wind won't die down that fast. #sprecher:rayCastillo #stimmung:laechelt
++ [“Once more.”]
+    ~ beginnePartie("wegSummitCrossroads.entenschach")
+    -> END
++ [“Not now.”]
+    -> END
 
 // ---------------------------------------------------------------- Rätseltafel
 
@@ -436,3 +465,61 @@ The next eruption's sure to come. Then we'll try again. #sprecher:bell #stimmung
     Logging eruptions, every day. In the daytime I'm by the big pools. #sprecher:bell #stimmung:froh
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_bell ===
+The first tour is always a guided one. I'll make sure you don't get burned, and it doesn't count. #sprecher:bell #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreAtomschachOffen = false
+    ~ beginneLehrpartie("wegSummitCrossroads.atomschach")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreAtomschachOffen = false
+    ~ beginnePartie("wegSummitCrossroads.atomschach")
+    -> END
+
+=== lehre_bell_danach ===
+{lehrpartieAusgang:
+- "sieg": Tour over, all visitors in one piece. #sprecher:bell #stimmung:froh
+- "remis": A draw. The geyser's disappointed, I'm not. #sprecher:bell #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreAtomschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:bell #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Tour cut short. That's allowed. The geyser will go off again later.|You slipped off the boardwalk. Before you capture, count what blows up with it.} #sprecher:bell #stimmung:nachdenklich
+}
+And now a real one? #sprecher:bell #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegSummitCrossroads.atomschach")
+    -> END
++ [“Not now.”]
+    -> END
+
+=== lehre_ray ===
+The first time, it's only a breeze. I'll play whichever way the wind blows, and it doesn't count. #sprecher:rayCastillo #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreEntenschachOffen = false
+    ~ beginneLehrpartie("wegSummitCrossroads.entenschach")
+    -> END
++ [“Straight to the real thing.”]
+    ~ lehreEntenschachOffen = false
+    ~ beginnePartie("wegSummitCrossroads.entenschach")
+    -> END
+
+=== lehre_ray_danach ===
+{lehrpartieAusgang:
+- "sieg": You made it through! You parked the duck well. #sprecher:rayCastillo #stimmung:froh
+- "remis": A draw. The duck is satisfied. #sprecher:rayCastillo #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreEntenschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:rayCastillo #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Back to the cellar already? In this little breeze? All right then.|The breeze blew you over. Put the duck where I want to go.} #sprecher:rayCastillo #stimmung:nachdenklich
+}
+Ready for one that counts? #sprecher:rayCastillo #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegSummitCrossroads.entenschach")
+    -> END
++ [“Not now.”]
+    -> END

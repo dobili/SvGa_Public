@@ -3,7 +3,17 @@
  * (tischblasen.ts, ersteZeile) und die Wahl von Porträt, Name und Text (sprechkopfanzeige.ts).
  */
 import { describe, expect, it } from "vitest";
-import { kopfanzeige, seitendauer, zugNimmtWeg, ZUG_NIMMT_AB_MS } from "./sprechkopfanzeige";
+import {
+  einlaufdauer,
+  geistSpricht,
+  GEIST_MINDESTENS_MS,
+  kopfanzeige,
+  seitendauer,
+  zeilendauer,
+  zugNimmtWeg,
+  ZUG_NIMMT_AB_MS,
+} from "./sprechkopfanzeige";
+import { ambrosezeile, gegnerzeile } from "./tischsprecher";
 import {
   ersteZeile,
   LEERE_BLASEN,
@@ -152,5 +162,35 @@ describe("Zeit im Sprechkopf", () => {
   it("nimmt einen Satz erst nach kurzer Zeit mit dem Zug weg", () => {
     expect(zugNimmtWeg(300)).toBe(false);
     expect(zugNimmtWeg(ZUG_NIMMT_AB_MS)).toBe(true);
+  });
+});
+
+describe("Ambroses Auftritt", () => {
+  const angaben = { schluessel: "a", vorrang: "tisch" as const, testid: "t" };
+  const von = (text: string) => ambrosezeile({ text, stimmung: null }, angaben);
+
+  it("gilt für seinen Satz, nicht für den stummen Blick und nicht für andere", () => {
+    expect(geistSpricht(von("Ruhig, mein Lehrling."))).toBe(true);
+    expect(geistSpricht(von(""))).toBe(false);
+    expect(geistSpricht(gegnerzeile({ text: "Oha.", stimmung: null }, "sam", "Sam", angaben))).toBe(
+      false,
+    );
+    expect(geistSpricht(null)).toBe(false);
+  });
+
+  it("sein Satz steht auch kurz mindestens vier Sekunden, dazu die Zeit zum Einlaufen", () => {
+    expect(zeilendauer(von("Ah."), 1)).toBe(GEIST_MINDESTENS_MS);
+    const satz = "x".repeat(60);
+    expect(zeilendauer(von(satz), 1)).toBe(lesedauer(satz) + einlaufdauer(satz));
+    expect(einlaufdauer("x".repeat(500))).toBe(1500);
+  });
+
+  it("der Blick zum Coach behält seine feste Dauer", () => {
+    expect(zeilendauer({ ...von(""), dauerMs: 2000 }, 1)).toBe(2000);
+  });
+
+  it("ein schneller Zug nimmt seinen Satz nicht weg", () => {
+    expect(zugNimmtWeg(ZUG_NIMMT_AB_MS, true)).toBe(false);
+    expect(zugNimmtWeg(GEIST_MINDESTENS_MS, true)).toBe(true);
   });
 });

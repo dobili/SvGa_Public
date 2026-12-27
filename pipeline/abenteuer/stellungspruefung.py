@@ -85,6 +85,10 @@ def alle_fen(daten: object, pfad: str = "") -> list[tuple[str, str]]:
 
 def pruefe_fen(stelle: str, fen: str) -> list[Befund]:
     """Ist die FEN lesbar und legal? Ausgabe: je Fehler ein Befund (Statusflags von python-chess)."""
+    # Brettbeispiel mit Drachen (D/d, app/src/spiel/varianten/maerchenfiguren.ts): geprüft mit einer Dame an
+    # seiner Stelle; seine Züge prüft brettbeispiel_pruefung.pruefe_drache.
+    figuren, *rest = fen.split(" ")
+    fen = " ".join([figuren.replace("D", "Q").replace("d", "q"), *rest])
     try:
         brett = chess.Board(fen)
     except ValueError as fehler:

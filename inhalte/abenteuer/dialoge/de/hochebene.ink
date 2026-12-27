@@ -24,7 +24,15 @@
 
 EXTERNAL gibFund(kennung)
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreFalkeUndBisonOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
+VAR lehrpartieEnde = ""
 VAR held = "Du"
 VAR kiraGetroffen = false
 VAR annekGetroffen = false
@@ -61,6 +69,9 @@ VAR finchTurmBGezaehlt = false
 
 === kira_regel ===
 ~ kiraGetroffen = true
+{not varianteFalkeUndBisonGelernt:
+    ~ lehreFalkeUndBisonOffen = true
+}
 ~ varianteFalkeUndBisonGelernt = true
 Am Fuß der Felstürme steht ein flacher Steintisch. Ein Mädchen in Jeansjacke, einen Basketball unter dem Arm, stellt Figuren auf ein abgegriffenes Brett. #sprecher:erzaehler
 Die kennst du nicht. Das hier ist fast Schach, nur besser. #sprecher:kira #stimmung:froh
@@ -118,11 +129,13 @@ Aber er zieht trotzdem. #sprecher:kira #stimmung:laechelt
 === kira_angebot ===
 Mit Uhr? Heute ohne. Die Uhr ist für Leute, die es eilig haben. #sprecher:kira #stimmung:froh
 Sie schiebt dir den Falken und den Bison hin. Deine kommen aufs Brett, wenn du sie einsetzt. #sprecher:erzaehler
+{lehreFalkeUndBisonOffen: -> lehre_kira}
 ~ beginnePartie("hochebene.falkeUndBison")
 -> END
 
 // Nach der Partie gegen Kira (Begegnung hochebene.falkeUndBison, „danach“).
 === kira_danach ===
+{lehrpartieGespielt: -> lehre_kira_danach}
 {ausgangHochebeneFalkeUndBison:
 - "sieg":
     // Lektorat 27.11.2026: Der Erzählsatz stand in Kiras Sprechzeile.
@@ -223,6 +236,7 @@ Morgen ist Diplomtag. Komm wieder vorbei, dann erkennst du den Schulhof nicht wi
 }
 {~Ich spiele wie ich schraube: langsam, und hinterher hält es.|Der Bison ist ein Traktor. Man muss ihn nur in den richtigen Gang bringen.|Eine Partie, dann muss ich noch nach dem Schulbus sehen.} #sprecher:joss #stimmung:laechelt
 + [Hinsetzen und spielen]
+    {lehreFalkeUndBisonOffen: -> lehre_joss}
     ~ beginnePartie("hochebene.falkeJoss")
     -> END
 + [„Später.“]
@@ -436,3 +450,44 @@ Kira kommt über den Hof gerannt, einen Stapel gemalter Diplome in den Händen. 
 {jossGetroffen:Joss|Ein Mann mit Öl an der Stirn} steht bei den Felstürmen an einem roten Stein und isst ein Brot aus der Papiertüte. #sprecher:erzaehler
 Mittag. Der Bus kann eine Stunde ohne mich. Danach wieder in der Werkstatt an der Schule. #sprecher:joss #stimmung:laechelt
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_kira ===
+Erst eine zum Lernen? Dann bleibt mein Falke brav, und es zählt nicht. #sprecher:kira #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreFalkeUndBisonOffen = false
+    ~ beginneLehrpartie("hochebene.falkeUndBison")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreFalkeUndBisonOffen = false
+    ~ beginnePartie("hochebene.falkeUndBison")
+    -> END
+
+=== lehre_kira_danach ===
+{lehrpartieAusgang:
+- "sieg": Du hast beide gut eingesetzt. Sag es nicht meinem Cousin. #sprecher:kira #stimmung:froh
+- "remis": Remis. Dafür hat mein Cousin Monate gebraucht. #sprecher:kira #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreFalkeUndBisonOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:kira #stimmung:laechelt
+    -> END
+- else: {lehrpartieEnde == "aufgabe":Schon genug? Der Falke ist noch gar nicht richtig geflogen.|Er war fast brav. Setz deinen Falken früher ein, dann hast du ihn, wenn du ihn brauchst.} #sprecher:kira #stimmung:nachdenklich
+}
+Bereit für eine, die zählt? #sprecher:kira #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("hochebene.falkeUndBison")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_joss ===
+Einen neuen Motor fährt man erst ein. Eine langsame Partie, die zählt nicht. #sprecher:joss #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreFalkeUndBisonOffen = false
+    ~ beginneLehrpartie("hochebene.falkeJoss")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreFalkeUndBisonOffen = false
+    ~ beginnePartie("hochebene.falkeJoss")
+    -> END

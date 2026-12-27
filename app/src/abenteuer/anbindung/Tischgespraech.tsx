@@ -30,7 +30,7 @@ import {
   type Tischangaben,
   type Tischzeile,
 } from "../regeln/tischgespraech";
-import { useAbenteuerstand } from "./dienste";
+import { merkeSatz, useAbenteuerstand } from "./dienste";
 import { gegnerName, sprecherAusPfad } from "./huellentexte";
 import { ausgangAus } from "./partieergebnis";
 import { spruchzeilen } from "./spruchkarte";
@@ -58,6 +58,8 @@ interface Ambrosestimme {
   readonly akt: number;
   readonly eroeffnung: string | null;
   readonly karten: Partiekarten | null;
+  /** Schlüssel der zuletzt gesagten Sätze (regeln/satzgedaechtnis.ts). */
+  readonly gemerkt: readonly string[];
 }
 
 /** Wer am Tisch sitzt: Stimme, Porträt, Name, Ambrose. */
@@ -94,10 +96,13 @@ function sageAlsAmbrose(runde: Tischrunde, ausloeser: string, schluessel: string
   if (!ambrose || gesagt.has(schluessel) || blasen.stand.reihe.length > 0) return;
   const vomHelden = partie.zuege.map((z) => z.von === "leser");
   if (kartenGehenVor(ambrose.karten, vomHelden)) return;
-  const text = ambrosekommentar(ausloeser, ambrose.akt, partie.id, ambrose.eroeffnung);
-  if (!text) return;
+  const { akt, eroeffnung, gemerkt } = ambrose;
+  const satz = ambrosekommentar(ausloeser, akt, partie.id, eroeffnung, gemerkt);
+  if (!satz) return;
   gesagt.add(schluessel);
-  blasen.zeige(ambrosezeile(text, { schluessel, vorrang: "tisch", testid: TESTID }));
+  void merkeSatz(satz.schluessel);
+  const { text, stimmung } = satz;
+  blasen.zeige(ambrosezeile({ text, stimmung }, { schluessel, vorrang: "tisch", testid: TESTID }));
 }
 
 /** Wie oft dieselbe Stimme vorher im Plan zum selben Ereignis sprach. */
@@ -209,7 +214,12 @@ function useAmbrose(partie: Partie) {
   const daneben = useAmbroseDaneben(partie);
   const lage = useAmbroselage(partie, daneben && ambroseambrett !== "still", useTheorie());
   const stimme: Ambrosestimme | null = stand &&
-    lage && { akt: satzakt(stand), eroeffnung: lage.eroeffnung, karten: stand.partiekarten };
+    lage && {
+      akt: satzakt(stand),
+      eroeffnung: lage.eroeffnung,
+      karten: stand.partiekarten,
+      gemerkt: stand.gezeigteSaetze ?? [],
+    };
   return { lage, stimme };
 }
 

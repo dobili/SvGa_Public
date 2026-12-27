@@ -66,6 +66,17 @@ describe("Texte des Tischgesprächs", () => {
     }
   });
 
+  it("Ambrose wiederholt keinen Satz, solange es in der Gruppe andere gibt", () => {
+    const gemerkt: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      const satz = ambrosekommentar("rochade", 1, `partie-${i}`, null, gemerkt);
+      gemerkt.push(satz?.schluessel ?? "");
+    }
+    expect(new Set(gemerkt).size).toBe(6);
+    // Alle sechs waren dran: Jetzt kommt der älteste.
+    expect(ambrosekommentar("rochade", 1, "p", null, gemerkt)?.schluessel).toBe(gemerkt[0]);
+  });
+
   it("Ambrose nennt eine Eröffnung nur mit kurzem Namen", () => {
     expect(ambrosekommentar("eroeffnung", 1, "p", "Spanische Partie")?.text).toMatch(
       /^Spanische Partie\. /,

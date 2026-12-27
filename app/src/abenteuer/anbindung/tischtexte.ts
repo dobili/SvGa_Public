@@ -12,8 +12,10 @@
  * - Karten: `spruch.<karte>.<n>`, `spruch.konter.<name|temperament>.<n>`,
  *   `spruch.immun.<temperament>.<n>`, `karte.<karte>.zeile.<n>`, `schutzengel.<grund>[.<n>]`.
  * Gezogen wird ohne Wiederholung in einer Partie, mit festem Zufall je Partie.
- * Abhängigkeiten: texte/texte.ts, regeln/tischgespraech.ts.
+ * Ambroses Kommentare wiederholen sich auch über Partien hinweg erst spät (regeln/satzgedaechtnis.ts).
+ * Abhängigkeiten: texte/texte.ts, regeln/tischgespraech.ts, regeln/satzgedaechtnis.ts.
  */
+import { frischerSatz } from "../regeln/satzgedaechtnis";
 import { zeilennummer, type Temperament } from "../regeln/tischgespraech";
 import { hatSpieltext, tSpiel } from "../texte/texte";
 
@@ -122,7 +124,8 @@ export const EROEFFNUNGSNAME_HOECHSTENS = 30;
 
 /**
  * Ambroses Kommentar in der Partie (docs/spiel/29, Abschnitt 9), in der Stimme des Akts.
- * Beispiel: („rochade“, 1, „p1“) → eine der sechs Zeilen aus Akt 1.
+ * `gemerkt`: Schlüssel der zuletzt gesagten Sätze; sie kommen erst wieder, wenn alle dran waren.
+ * Beispiel: („rochade“, 1, „p1“) → eine der sechs Zeilen aus Akt 1, mit ihrem Schlüssel.
  * Sonderfälle: „eroeffnung“ braucht den Namen; ist er zu lang oder fehlt er, null.
  */
 export function ambrosekommentar(
@@ -130,14 +133,21 @@ export function ambrosekommentar(
   akt: number,
   partiekennung: string,
   eroeffnung: string | null,
-): Tischtext | null {
+  gemerkt: readonly string[] = [],
+): (Tischtext & { readonly schluessel: string }) | null {
   const name = eroeffnung ?? "";
   if (ausloeser === "eroeffnung" && (!name || name.length > EROEFFNUNGSNAME_HOECHSTENS))
     return null;
   const gruppe = `tisch.ambrose.${ausloeser}`;
-  const schluessel = zieheAus([`${gruppe}.akt${akt}`], 0, partiekennung);
+  const vorrat = [`${gruppe}.akt${akt}`];
+  // Alle Sätze in der Reihenfolge dieser Partie, dann der erste, der nicht gerade erst dran war.
+  const reihe = vorrat
+    .flatMap(varianten)
+    .flatMap((_, nutzung) => zieheAus(vorrat, nutzung, partiekennung) ?? []);
+  const schluessel = frischerSatz(reihe, gemerkt);
   if (!schluessel) return null;
-  return { text: tSpiel(schluessel, { eroeffnung: name }), stimmung: stimmungDerGruppe(gruppe) };
+  const text = tSpiel(schluessel, { eroeffnung: name });
+  return { schluessel, text, stimmung: stimmungDerGruppe(gruppe) };
 }
 
 /** Kurzname einer Gegnerkennung („cedarCreek.rosa“ → „rosa“). */

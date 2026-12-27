@@ -8,7 +8,10 @@
   "kante": "klippe",
   "fels": "granit",
   "boden": "gras",
-  "boden_glatt": [[20, 8, 5, 1]],
+  "boden_glatt": [
+    [57, 7, 4, 4],
+    [20, 8, 5, 1]
+  ],
   "boeden": {
     "r": "gras",
     "f": "felsboden",
@@ -305,7 +308,7 @@
     },
     {
       "moebel": "ds8Finkenzeichen",
-      "feld": [56, 26],
+      "feld": [56, 27],
       "vorn": true
     },
     {
@@ -1224,6 +1227,16 @@
     {
       "moebel": "cc4Gleis",
       "feld": [69, 0],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "st27TreppeStein",
+      "feld": [57, 11],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "st27TreppeStein",
+      "feld": [59, 11],
       "bauteil_ok": true
     }
   ],

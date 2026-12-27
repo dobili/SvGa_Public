@@ -170,12 +170,14 @@
     {
       "moebel": "n7Grubenlampe",
       "feld": [19, 2],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, -12]
     },
     {
       "moebel": "n7Grubenlampe",
       "feld": [8, 3],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [0, -12]
     },
     {
       "moebel": "n7Grubenlampe",

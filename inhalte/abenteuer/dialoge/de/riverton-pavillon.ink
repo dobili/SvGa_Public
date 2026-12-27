@@ -290,14 +290,14 @@ Am Montag, nach der Schule, fahrt ihr noch einmal hin. Juno hat gesagt, man müs
 {rivertonMontagErlebt: -> slick}
 ~ rivertonMontagErlebt = true
 Im Pavillon stehen Bildschirmtische. Sechs Stück, links und rechts je drei, weiß. #sprecher:erzaehler #szenenbild:aus #musik:konzern.flaeche #gehe:held>slick
-Am Rand stehen Kisten mit dem Logo von Perfect Move. #sprecher:erzaehler
+Am Rand stehen Kisten von Perfect Move. #sprecher:erzaehler
 Die Steintische sind weg. #sprecher:erzaehler #pause:2
 Slick steht in der Mitte, die Kuriertasche über der Schulter. Darin steckt die Steinplatte mit der Mulde. Ohne das Reden sieht er jünger aus. #sprecher:erzaehler #schwenk:slick
 Die haben sie mir gelassen. Einer von den Arbeitern hat weggeguckt. #sprecher:slick #stimmung:laechelt
 * [Warten]
 - Er zieht den Riemen fest. #sprecher:erzaehler
 Dann spielen wir eben auf der Treppe unter der alten Steinbrücke. Da hat man ein Dach. #sprecher:slick #stimmung:laechelt
-Mein Wohnwagen steht gleich daneben. #sprecher:slick #stimmung:laechelt
+Mein Wohnwagen steht nicht weit davon. #sprecher:slick #stimmung:laechelt
 -> slick_alltag_wahl
 
 === slick_alltag_wahl ===
@@ -522,7 +522,7 @@ Noch eine Runde auf der Linie? #sprecher:ray #stimmung:laechelt
 
 === gedenktafel ===
 {odumGedenktafelGesehen:
-    Jemand hat frische Blumen unter die Tafel gelegt. Daneben steht ein Bauer aus Holz. #sprecher:erzaehler
+    Das Messing glänzt an den Rändern. Dort haben viele Hände darübergestrichen. #sprecher:erzaehler
     -> END
 }
 ~ odumGedenktafelGesehen = true

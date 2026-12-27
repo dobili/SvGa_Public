@@ -17,6 +17,7 @@ from pathlib import Path
 
 from pipeline.abenteuer.deckrahmen import lade as lade_rahmen
 from pipeline.abenteuer.deckrahmen import rahmen_von
+from pipeline.abenteuer.kartenbau import platziere
 from pipeline.abenteuer.moebelliste import lade_moebel
 from pipeline.abenteuer.objektzuschnitt import zuschnitt_von
 
@@ -26,34 +27,38 @@ FLAECHE = {"mf2Tafel": (4, 11, 28, 25)}
 TAFEL = re.compile(r"tafel", re.I)
 
 
-def zeichnung(objekt: dict, angabe: dict, rahmen: dict) -> tuple[int, int, int, int]:
-    """Deckendes Rechteck der Auflage relativ zur Tafel.
+def zeichnung(stueck: dict, tafel: dict, angabe: dict, rahmen: dict) -> tuple[float, float, float, float]:
+    """Deckendes Rechteck der Auflage relativ zur Tafel, beide wie im Kartenbau gesetzt.
 
-    Beispiel: Kreidespringer 16 × 16, Zuschnitt [0, 1, 0, 2], versatz [8, 11] → (9, 11, 22, 24).
+    Warum über ``platziere``: ``auf`` setzt die Auflage mittig auf die Tafel, der ``versatz`` zählt von
+    dort und nicht von der Ecke. Beispiel: Kreidespringer im Hinterzimmer, Zuschnitt [0, 1, 0, 2] →
+    (9, 11, 22, 24).
     """
-    x0, y0, x1, y1 = rahmen_von(objekt["moebel"], angabe, rahmen)
-    links, oben, rechts, unten = zuschnitt_von(objekt) or (0, 0, 0, 0)
+    x0, y0, x1, y1 = rahmen_von(stueck["name"], angabe, rahmen)
+    links, oben, rechts, unten = zuschnitt_von(stueck) or (0, 0, 0, 0)
     x0, y0 = max(x0, links) - links, max(y0, oben) - oben
     x1 = min(x1, angabe["breite"] - rechts) - links
     y1 = min(y1, angabe["hoehe"] - unten) - oben
-    dx, dy = objekt.get("versatz", [0, 0])
+    dx, dy = stueck["x"] - tafel["x"], stueck["y"] - tafel["y"]
     return x0 + dx, y0 + dy, x1 + dx, y1 + dy
 
 
 def pruefe_szene(szene: dict, katalog: dict, rahmen: dict) -> list[str]:
     """Zeichnungen, die über die dunkle Fläche ihrer Tafel ragen."""
-    nach_id = {o["id"]: o for o in szene.get("objekte", []) if "id" in o}
+    auf = {o.get("id", f"{o['moebel']}@{i}"): o.get("auf") for i, o in enumerate(szene.get("objekte", []))}
+    gesetzt, _ = platziere(szene, katalog)
+    nach_id = {s["id"]: s for s in gesetzt}
     befunde = []
-    for o in szene.get("objekte", []):
-        tafel = nach_id.get(o.get("auf"))
-        if not tafel or not TAFEL.search(tafel["moebel"]):
+    for s in gesetzt:
+        tafel = nach_id.get(auf.get(s["id"]))
+        if not tafel or not TAFEL.search(tafel["name"]):
             continue
-        flaeche = FLAECHE.get(tafel["moebel"])
-        x0, y0, x1, y1 = zeichnung(o, katalog[o["moebel"]], rahmen)
+        flaeche = FLAECHE.get(tafel["name"])
+        x0, y0, x1, y1 = zeichnung(s, tafel, katalog[s["name"]], rahmen)
         if flaeche is None:
-            befunde.append(f"{o['moebel']} auf {tafel['moebel']}: Fläche der Tafel fehlt in FLAECHE")
+            befunde.append(f"{s['name']} auf {tafel['name']}: Fläche der Tafel fehlt in FLAECHE")
         elif x0 < flaeche[0] or y0 < flaeche[1] or x1 > flaeche[2] or y1 > flaeche[3]:
-            befunde.append(f"{o['moebel']} auf {tafel['moebel']}: {(x0, y0, x1, y1)} ragt über {flaeche}")
+            befunde.append(f"{s['name']} auf {tafel['name']}: {(x0, y0, x1, y1)} ragt über {flaeche}")
     return befunde
 
 

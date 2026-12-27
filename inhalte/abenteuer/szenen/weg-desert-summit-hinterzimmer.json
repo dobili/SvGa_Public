@@ -27,7 +27,7 @@
       "moebel": "cr8Kreidespringer",
       "feld": [0, 0],
       "auf": "tafel",
-      "versatz": [8, 11],
+      "versatz": [0, 5],
       "zuschnitt": [0, 1, 0, 2],
       "hinweis": "ganz auf der dunklen Fläche der Tafel (Befund des Autors 27.12.2026: die Standfläche lag auf dem Rahmen); die unterste Kreidelinie ist weggeschnitten, weil die Fläche nur 14 Pixel hoch ist"
     },

@@ -1,5 +1,19 @@
 {
   "moebel": {
+    "cr27SchildDarlene": {
+      "quelle": "spiel/eigene/schild_darlene_dach.png",
+      "breite": 80,
+      "kollision": false,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "leuchtet": true,
+      "begehbar": true,
+      "begehbar_grund": "steht auf dem Dach",
+      "beschreibung": "Dachschild „DARLENE'S“ wie auf dem Ankunftsbild schild_darlene_speisewagen (Befund 10 des Autors, 27.12.2026; von Hand gezeichnet, werkzeuge/befunde_2712.py)",
+      "hoehe": 21
+    },
     "cr7GatterFluegelAuf": {
       "quelle": "spiel/eigene/viehgatter_fluegel_auf.png",
       "breite": 48,

@@ -1,5 +1,28 @@
 {
   "moebel": {
+    "pw27SchildCamp": {
+      "quelle": "spiel/eigene/schild_camp.png",
+      "breite": 64,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "natur",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "...#........#...",
+        "...#........#..."
+      ],
+      "maske_fein_von_hand": "nur die beiden Pfosten sperren, das Brett verdeckt",
+      "sortierlinie": 30,
+      "beschreibung": "Eingangsschild „PINEWOOD CAMP“ aus einem halben Baumstamm wie auf dem Ankunftsbild schild_camp und im Text (27.12.2026; von Hand gezeichnet, werkzeuge/befunde_2712.py)"
+    },
     "cp14KanuKieloben": {
       "quelle": "spiel/eigene/kanu_kieloben.png",
       "quelle_fein": "spiel/eigene/f15/kanu_kieloben.png",

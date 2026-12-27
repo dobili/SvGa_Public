@@ -4,9 +4,10 @@
  *
  * Rolle im Gesamtbild: Reine Funktionen für anbindung/Huelle.tsx und anbindung/PartieHuelle.tsx,
  * getrennt von den Komponenten, damit sie ohne Oberfläche prüfbar sind (huellentexte.test.ts).
- * Abhängigkeiten: spiel/partie.ts (Typ), ui/komponenten/partie/usePartie.ts (Typ), texte/texte.ts.
+ * Abhängigkeiten: spiel/partie.ts (Typ), spiel/varianten/variantenende.ts, ui/komponenten/partie/usePartie.ts (Typ), texte/texte.ts.
  */
 import type { Partie } from "../../spiel/partie";
+import { endeschluessel } from "../../spiel/varianten/variantenende";
 import type { Partiesteuerung } from "../../ui/komponenten/partie/usePartie";
 import { tSpiel } from "../texte/texte";
 
@@ -50,7 +51,8 @@ export function statustext(
 export function endgrund(partie: Partie, gegner: string): string | null {
   const ende = partie.ende;
   // Varianten sagen ihr Ende selbst („Dreimal Schach!“, „Der König steht auf dem Hügel.“).
-  if (ende?.art === "variante" || ende?.art === "varianteRemis") return tSpiel(ende.grund);
+  const variante = endeschluessel(partie);
+  if (variante) return tSpiel(variante, { gegner });
   if (!ende || !("sieger" in ende)) return null;
   const wer = ende.sieger === partie.einstellung.eigeneFarbe ? "du" : "gegner";
   return tSpiel(`huelle.ende.${ende.art}.${wer}`, { gegner });

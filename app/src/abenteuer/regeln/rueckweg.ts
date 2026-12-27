@@ -291,7 +291,8 @@ export function standNachRunde(
 
 /**
  * Münzen für eine beendete Partie (G1): der erste Sieg gegen einen Straßengegner
- * (strassensiegMuenzen; Revanchen keine, 8.12.2026), der erste Sieg gegen einen Bot der App und
+ * (strassensiegMuenzen; Revanchen keine, 8.12.2026; einmal im gewöhnlichen Schach und einmal in
+ * einer Variante), der erste Sieg gegen einen Bot der App und
  * die erste Nadel eines Clubs. Beispiel: erster Sieg gegen Dash → Münzen des Straßensiegs; gegen
  * einen Bully nichts einzeln, aber einmal die Münzen des Bullysiegs, wenn die drei seiner Clique
  * geschlagen sind (gruppenMuenzen, 14.12.2026), beim Abschluss aller Cliquen mit „Kühler Kopf“ im
@@ -305,9 +306,15 @@ function verdienteMuenzen(
   ersteNadel: boolean,
 ): number {
   const profil = daten.gegner.find((g) => g.kennung === gegner);
+  // Partie und Variante zählen getrennt (27.12.2026): Wer Jo im Königsrennen schlägt, bekommt für den
+  // ersten Sieg im gewöhnlichen Schach trotzdem Münzen, und umgekehrt.
+  const istVariante = (kennung: string) =>
+    varianteDerBegegnung(daten, kennung.split("#")[0] ?? "") !== null;
+  const variante = istVariante(ergebnis.kennung);
+  const gleicheArt = stand.protokoll.filter((e) => istVariante(e.ergebnis.kennung) === variante);
   const strasse =
     profil?.rolle === "strasse" && ergebnis.ausgang === "sieg" && gegner && !(gegner in BULLIES)
-      ? strassensiegMuenzen(stand.protokoll, gegner, profil.flaggen === true)
+      ? strassensiegMuenzen(gleicheArt, gegner, profil.flaggen === true)
       : 0;
   // Bots der App (regeln/herausforderer.ts): der erste Sieg je Bot nach seiner Gruppe.
   const bot = gegner ? herausfordererMuenzen(stand.protokoll, gegner, ergebnis.ausgang) : 0;

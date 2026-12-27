@@ -26,6 +26,9 @@ Prüfarten (Feld ``pruefung`` je Beispiel, ``bild`` = Index in ``bilder``):
 - ``vorgabe``: Die Stellung ist die Grundstellung ohne die Figur auf ``feld`` (Vorgabekarten, R26).
 - ``material``: Materialunterschied Weiß minus Schwarz in Bauerneinheiten (1, 3, 3, 5, 9) ist
   ``differenz`` (Waage, Remisangebot: „ein Bauer mehr“).
+- ``drache`` (27.12.2026): Der Drache (FEN-Buchstabe D, app/src/spiel/varianten/maerchenfiguren.ts) auf
+  ``feld``: Die Zielpunkte sind genau seine Damenzüge, die goldenen Felder genau die Springersprünge.
+  python-chess kennt ihn nicht; für die Grundprüfungen steht eine Dame an seiner Stelle.
 Grundprüfungen für jedes Beispiel: FEN gültig, Züge legal, jeder Pfeil im Bild beginnt auf einer
 Figur und ist ein Angriff oder Zug dieser Figur, oder er setzt einen Pfeil fort (Linie dahinter).
 Ausgenommen sind graue Hilfslinien und der Weg eines Bauern geradeaus nach vorn. Jeder Zielpunkt
@@ -58,10 +61,16 @@ def ziel_befunde(brett: chess.Board, ziele: list[str]) -> list[str]:
     return [f"Zielpunkt {f} erreicht keine Figur" for f in ziele if f not in moeglich]
 
 
+def hat_art(beispiel: dict, art: str) -> bool:
+    return any(p["art"] == art for p in beispiel["pruefung"])
+
+
 def stellung(beispiel: dict, nach: int) -> chess.Board:
     """Die Stellung nach ``nach`` Zügen des Beispiels (Schach960, wenn die Prüfung es verlangt)."""
-    neun60 = any(p["art"] == "start960" for p in beispiel["pruefung"])
-    brett = chess.Board(beispiel["fen"], chess960=neun60)
+    figuren, *rest = beispiel["fen"].split(" ")
+    if hat_art(beispiel, "drache"):
+        figuren = figuren.replace("D", "Q").replace("d", "q")
+    brett = chess.Board(" ".join([figuren, *rest]), chess960=hat_art(beispiel, "start960"))
     for zug in beispiel["zuege"][:nach]:
         brett.push_san(zug)
     return brett
@@ -216,6 +225,20 @@ def pruefe_turm_hinter_freibauer(brett: chess.Board, p: dict) -> list[str]:
     return befunde
 
 
+def pruefe_drache(brett: chess.Board, p: dict, bild: dict) -> list[str]:
+    """Der Drache zieht wie eine Dame (Punkte) und springt wie ein Springer (goldene Felder)."""
+    von = feld(p["feld"])
+    figur = brett.piece_at(von)
+    if figur is None or figur.piece_type != chess.QUEEN:
+        return [f"Drache: kein Drache auf {p['feld']}"]
+    befunde = []
+    if {feld(z) for z in bild.get("ziele", [])} != set(brett.attacks(von)):
+        befunde.append("Drache: Zielpunkte sind nicht genau die Damenzüge")
+    if {feld(x["feld"]) for x in bild["felder"]} != set(chess.SquareSet(chess.BB_KNIGHT_ATTACKS[von])):
+        befunde.append("Drache: goldene Felder sind nicht genau die Springersprünge")
+    return befunde
+
+
 def pruefe_start960(brett: chess.Board) -> list[str]:
     """Gültige Schach960-Grundstellung: Läufer auf verschiedenen Farben, König zwischen den Türmen."""
     return [] if brett.chess960_pos() is not None else ["Schach960: keine gültige Grundstellung"]
@@ -277,6 +300,7 @@ def pruefe_art(beispiel: dict, p: dict) -> list[str]:
         "matt": lambda: [] if brett.is_checkmate() else ["Matt: Die Stellung ist kein Matt"],
         "schach": lambda: [] if brett.is_check() and not brett.is_checkmate() else ["Schach: kein Schach"],
         "patt": lambda: [] if brett.is_stalemate() else ["Patt: Die Stellung ist kein Patt"],
+        "drache": lambda: pruefe_drache(brett, p, bild),
         "start960": lambda: pruefe_start960(brett),
         "aus_grundstellung": lambda: pruefe_aus_grundstellung(beispiel, p),
         "kandidaten": lambda: pruefe_kandidaten(brett, p, bild),
@@ -297,8 +321,7 @@ def pruefe_beispiel(beispiel: dict) -> list[str]:
     except ValueError as fehler:
         return [f"{k}: Stellung oder Zug ungültig ({fehler})"]
     befunde = []
-    neun60 = any(p["art"] == "start960" for p in beispiel["pruefung"])
-    brett = chess.Board(beispiel["fen"], chess960=neun60)
+    brett = stellung(beispiel, 0)
     if brett.status() != chess.STATUS_VALID:
         befunde.append(f"Stellung nicht legal ({brett.status()!r})")
     for i, bild in enumerate(beispiel["bilder"]):

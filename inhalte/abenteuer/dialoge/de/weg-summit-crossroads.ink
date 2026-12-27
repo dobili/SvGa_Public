@@ -30,6 +30,8 @@ VAR wegSummitCrossroadsTafelBestanden = false
 VAR bellGetroffen = false
 VAR rayCastilloGetroffen = false
 VAR varianteAtomschachGelernt = false
+// Aus cedar-creek-bibliothek.ink (27.12.2026): Dex hat es {held} schon in Akt 1 beigebracht.
+VAR atomVonDex = false
 VAR geysirSinterGegeben = false
 VAR ausgangWegSummitCrossroadsAtomschach = ""
 VAR endeWegSummitCrossroadsAtomschach = ""
@@ -85,6 +87,10 @@ Also zählst du vorher. Wer greift an, wer verteidigt, was fliegt mit in die Luf
 -> bell_angebot
 
 === bell_kennt ===
+{atomVonDex:
+    Atomschach kennst du schon? Von Dex aus Cedar Creek? Seine Oma stand hier mit einem Notizbuch und hat jede Explosion mitgeschrieben. #sprecher:bell #stimmung:lacht
+    -> bell_angebot
+}
 Atomschach kennst du schon? Dann hast du Theo getroffen, den Jungen aus Silicon Bay mit der Tabelle. Seine Klasse war im Frühjahr hier. #sprecher:bell #stimmung:lacht
 -> bell_angebot
 
@@ -109,7 +115,7 @@ So sieht das aus. Das Brett aus der Station hab ich dabei. Eine Partie, bevor Ol
         Der ist vom Rand des Beckens. Noch warm. Für dich. #sprecher:bell #stimmung:froh
         ~ gibFund("geysirSinter")
     }
-    -> END
+    -> bell_nochmal
 - "remis":
     Unentschieden. Old Patience auch: Heute bricht sie zweimal halb aus. #sprecher:bell #stimmung:laechelt
     -> bell_nochmal
@@ -203,21 +209,24 @@ Wir nennen sie den Twister. Sie steht immer genau da, wo du hinwolltest. #sprech
     -> holzente
 - else:
     Die Ente stand genau da, wo du hinwolltest. Hab ich doch gesagt. #sprecher:rayCastillo #stimmung:lacht
-    Noch eine? Der Wind legt sich so schnell nicht. #sprecher:rayCastillo #stimmung:laechelt
-    + [„Noch einmal.“]
-        ~ beginnePartie("wegSummitCrossroads.entenschach")
-        -> END
-    + [„Nicht jetzt.“]
-        -> END
+    -> nochmal
 }
 
 = holzente
-{holzenteGeschenkt: -> END}
+{holzenteGeschenkt: -> nochmal}
 ~ holzenteGeschenkt = true
 Ray drückt dir die Holzente in die Hand. #sprecher:erzaehler
 Sie hat drei Tornados überstanden. Nimm sie mit. Ich schnitze mir eine neue. #sprecher:rayCastillo #stimmung:laechelt
 ~ gibFund("holzente")
--> END
+-> nochmal
+
+= nochmal
+Noch eine? Der Wind legt sich so schnell nicht. #sprecher:rayCastillo #stimmung:laechelt
++ [„Noch einmal.“]
+    ~ beginnePartie("wegSummitCrossroads.entenschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
 
 // ---------------------------------------------------------------- Rätseltafel
 

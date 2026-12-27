@@ -172,7 +172,7 @@ She hands you a crumpled sheet: next to every song a number between 0 and 959, t
 {not abschiedGesehen:
     In my city, with shuffled pieces and a trombone. I never would have thought I'd like it. #sprecher:ambrose #stimmung:froh
 }
--> END
+-> blaeser_alltag
 
 === blaeser_alltag ===
 {~Today the king is on b1, yesterday on g1. Who knows where it'll be tomorrow.|Learning by heart is like reading sheet music. Nice, but it's not music yet.|Remy wants to announce Chess960 on the trumpet. I said no.} #sprecher:blaeser #stimmung:laechelt

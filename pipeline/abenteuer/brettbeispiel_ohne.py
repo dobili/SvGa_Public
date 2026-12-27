@@ -131,7 +131,6 @@ OHNE: dict[tuple[str, str], str] = {
     ("port-delacroix-musikhaus.ink", "set3_danach"): NEBENBEI,
     ("port-delacroix-turnhalle.ink", "odile_nach_partie"): NEBENBEI + " (Rückblick)",
     ("riverton-pavillon.ink", "ray_mulde"): VERGLEICH + " (zwei Briefe; Gabel im Pavillon gezeigt)",
-    ("summit-city-aussen.ink", "drachenfest_regel"): VARIANTE + " (Drache)",
     ("summit-city-bergstation.ink", "victor_gabel"): PARTIE,
     (
         "summit-city-huette.ink",

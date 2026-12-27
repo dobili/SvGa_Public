@@ -175,7 +175,7 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
 {not abschiedGesehen:
     In meiner Stadt, mit gemischten Figuren und einer Posaune. Ich hätte nie gedacht, dass mir das gefällt. #sprecher:ambrose #stimmung:froh
 }
--> END
+-> blaeser_alltag
 
 === blaeser_alltag ===
 {~Heute steht der König auf b1, gestern auf g1. Wer weiß, wo er morgen steht.|Auswendig lernen ist wie Noten ablesen. Schön, aber noch keine Musik.|Remy will Schach960 mit der Trompete ansagen. Ich hab Nein gesagt.} #sprecher:blaeser #stimmung:laechelt

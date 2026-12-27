@@ -194,7 +194,7 @@ On the bench lies a small green board with magnetic pieces. Next to it, a slip o
 ~ joGetroffen = true
 On the edge of the half-pipe lies a board so scratched you can only guess where the dark squares are. The pieces are already set up, in the middle of a position. #sprecher:erzaehler
 Jo. I play for lemonade. #sprecher:skaterJo #stimmung:laechelt
-And afterward I'll show you Racing Kings. I picked it up at the truck stop in Crossroads. #sprecher:skaterJo #stimmung:froh
+Or I'll show you Racing Kings. I picked it up at the truck stop in Crossroads. #sprecher:skaterJo #stimmung:froh
 -> jo_angebot
 
 === jo_angebot ===
@@ -204,6 +204,11 @@ Five minutes. One game. #sprecher:skaterJo #stimmung:laechelt
 {siegeMapleFallsSkaterJo >= 1: Loser buys the lemonade. #sprecher:skaterJo #stimmung:laechelt|You've got the better position. Loser buys the lemonade. #sprecher:skaterJo #stimmung:laechelt}
 * [“Deal.”]
     -> jo_duell
+// Wunsch des Autors (27.12.2026): Königsrennen gleich beim Kennenlernen, nicht erst nach dem Duell.
++ {not varianteKoenigsrennenGelernt} [“Show me Racing Kings.”]
+    -> jo_koenigsrennen_erstmals
++ {varianteKoenigsrennenGelernt} [“A race?”]
+    -> jo_rennen
 * [“Another time.”]
     I'm here. Always. #sprecher:skaterJo #stimmung:laechelt
     -> END
@@ -316,7 +321,9 @@ Another race? #sprecher:skaterJo #stimmung:laechelt
 + [“Explain it again.”]
     -> jo_koenigsrennen_regel ->
     -> END
-+ [“Later.”]
++ {ausgangMapleFallsSkaterJo == ""} [“Now for lemonade.”]
+    -> jo_duell
++ [“In a bit.”]
     -> END
 
 // ---------------------------------------------------------------- Limo für Jo (Bibel, Szene 10a)

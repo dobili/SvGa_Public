@@ -49,6 +49,9 @@ VAR held = "Du"
 VAR linGetroffen = false
 VAR theoGetroffen = false
 VAR varianteAtomschachGelernt = false
+// Aus cedar-creek-bibliothek.ink (27.12.2026): Dex hat es {held} schon beigebracht.
+VAR atomVonDex = false
+VAR theoAtomErzaehlt = false
 VAR ausgangSiliconBayAtomschach = ""
 VAR endeSiliconBayAtomschach = ""
 VAR novaGetroffen = false
@@ -372,10 +375,20 @@ The raw data is downstairs in the server room. Nobody locks it, everything here 
 
 === theo_alltag ===
 {not varianteAtomschachGelernt: -> theo_atomschach}
+{atomVonDex and not theoAtomErzaehlt: -> theo_atom_kennt}
 {~You've increased your accuracy by two percent. Not bad for a human.|I believe in numbers, but I believe you too. Weird, right?|ZERO beat itself again today. Is that a win?} #sprecher:theo #stimmung:laechelt
 -> theo_atomschach_angebot
 
+=== theo_atom_kennt ===
+~ theoAtomErzaehlt = true
+Theo turns around on his chair to face you. On the screen a chessboard explodes into little squares. #sprecher:erzaehler #schwenk:theo
+That's Atomic Chess. I bet you don't know it. #sprecher:theo #stimmung:froh
+* [“I do. From Dex in Cedar Creek.”]
+- Then you know you have to count first. I've calculated every explosion in a spreadsheet. I still lose to Bell, up at the geyser. #sprecher:theo #stimmung:ueberrascht
+-> theo_atomschach_angebot
+
 === theo_atomschach ===
+~ theoAtomErzaehlt = true
 ~ varianteAtomschachGelernt = true
 Theo turns around on his chair. On the screen a chessboard explodes into little squares. #sprecher:erzaehler #schwenk:theo
 This is Atomic Chess. I learned it on the class trip, up at the geyser, from a ranger called Bell. #sprecher:theo #stimmung:froh

@@ -30,6 +30,8 @@ VAR wegSummitCrossroadsTafelBestanden = false
 VAR bellGetroffen = false
 VAR rayCastilloGetroffen = false
 VAR varianteAtomschachGelernt = false
+// Aus cedar-creek-bibliothek.ink (27.12.2026): Dex hat es {held} schon in Akt 1 beigebracht.
+VAR atomVonDex = false
 VAR geysirSinterGegeben = false
 VAR ausgangWegSummitCrossroadsAtomschach = ""
 VAR endeWegSummitCrossroadsAtomschach = ""
@@ -84,6 +86,10 @@ So you count first. Who's attacking, who's defending, what goes up in the air wi
 -> bell_angebot
 
 === bell_kennt ===
+{atomVonDex:
+    You already know Atomic Chess? From Dex in Cedar Creek? His grandma stood right here with a notebook and wrote down every explosion. #sprecher:bell #stimmung:lacht
+    -> bell_angebot
+}
 You already know Atomic Chess? Then you've met Theo, the boy from Silicon Bay with the spreadsheet. His class was here in the spring. #sprecher:bell #stimmung:lacht
 -> bell_angebot
 
@@ -108,7 +114,7 @@ That's what it looks like. I brought the board from the station. One game before
         That's from the edge of the pool. Still warm. For you. #sprecher:bell #stimmung:froh
         ~ gibFund("geysirSinter")
     }
-    -> END
+    -> bell_nochmal
 - "remis":
     A draw. Old Patience too: today she's erupting halfway, twice. #sprecher:bell #stimmung:laechelt
     -> bell_nochmal
@@ -202,21 +208,24 @@ We call it the Twister. It always stands exactly where you wanted to go. #sprech
     -> holzente
 - else:
     The duck stood exactly where you wanted to go. Told you so. #sprecher:rayCastillo #stimmung:lacht
-    Another one? The wind won't die down that fast. #sprecher:rayCastillo #stimmung:laechelt
-    + [“Once more.”]
-        ~ beginnePartie("wegSummitCrossroads.entenschach")
-        -> END
-    + [“Not now.”]
-        -> END
+    -> nochmal
 }
 
 = holzente
-{holzenteGeschenkt: -> END}
+{holzenteGeschenkt: -> nochmal}
 ~ holzenteGeschenkt = true
 Ray presses the wooden duck into your hand. #sprecher:erzaehler
 It's survived three tornadoes. Take it. I'll carve myself a new one. #sprecher:rayCastillo #stimmung:laechelt
 ~ gibFund("holzente")
--> END
+-> nochmal
+
+= nochmal
+Another one? The wind won't die down that fast. #sprecher:rayCastillo #stimmung:laechelt
++ [“Once more.”]
+    ~ beginnePartie("wegSummitCrossroads.entenschach")
+    -> END
++ [“Not now.”]
+    -> END
 
 // ---------------------------------------------------------------- Rätseltafel
 

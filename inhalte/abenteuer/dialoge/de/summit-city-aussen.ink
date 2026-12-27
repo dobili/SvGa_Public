@@ -53,6 +53,10 @@ VAR nadelSummitCity = 0
 VAR victorKriseGesehen = false
 VAR victorSeiteGegeben = false
 VAR varianteDracheGelernt = false
+// Wer den Drachen schon vom Flohmarkt kennt (Akt 1, weg-maple-cedar.drache_erstmals, 27.12.2026), bekommt
+// das Fest trotzdem ganz: Das Mädchen am Brunnen erklärt die Regel einmal (drachenregelBrunnen).
+VAR dracheVonOdette = false
+VAR drachenregelBrunnen = false
 VAR drachenschuppeGefunden = false
 // Aus summit-city-huette.ink: Nach dem Fest bietet Sol die Drachenpartie auf dem Gipfelfelsen an (13.12.2026).
 VAR drachenfestVorbei = false
@@ -242,7 +246,7 @@ Remis. Der Bauer ist nicht oben angekommen. #sprecher:sol #stimmung:laechelt
 // Vor dem vierten Abend (Ward: „Unten ist heute das Drachenfest“) wird das Fest erst vorbereitet;
 // das Mädchen erklärt den Drachen schon hier (Lektorat Akt 4, Frage 3).
 === drachenfest_vorbereitung ===
-{varianteDracheGelernt:
+{drachenregelErzaehlt():
     Über dem Marktplatz hängen schon die Laternen. Bis zum Fest sind es noch ein paar Tage. #sprecher:erzaehler
     -> END
 }
@@ -252,13 +256,30 @@ Am Drachenbrunnen stapeln Männer Bierbänke, zwei Jungen hängen Laternen auf. 
 
 === drachenfest_erstes_mal ===
 Am Abend leuchten die Laternen über dem Marktplatz. Rund um den Drachenbrunnen stehen zwanzig Bretter auf Bierbänken. #sprecher:erzaehler #uhr:abend
-{varianteDracheGelernt: -> drachenfest_schuppe}
+{drachenregelErzaehlt(): -> drachenfest_schuppe}
 ~ varianteDracheGelernt = true
 -> drachenfest_regel
 
+// Hat das Mädchen am Brunnen die Regel schon erklärt? Alte Spielstände kennen drachenregelBrunnen noch
+// nicht; dort heißt „gelernt, aber nicht von Odette“ dasselbe.
+=== function drachenregelErzaehlt() ===
+~ return drachenregelBrunnen or (varianteDracheGelernt and not dracheVonOdette)
+
 === drachenfest_regel ===
+~ drachenregelBrunnen = true
+{dracheVonOdette: -> drachenfest_kenne_ich}
 Ein Mädchen erklärt dir die Regel, ohne zu fragen, ob du sie hören willst. #sprecher:erzaehler
-Einmal im Jahr spielt hier jeder mit dem Drachen. Der Drache zieht wie eine Dame und springt wie ein Springer. #sprecher:erzaehler
+Einmal im Jahr spielt hier jeder mit dem Drachen. Der Drache zieht wie eine Dame und springt wie ein Springer. #sprecher:erzaehler #brett:drache
+-> drachenfest_sage
+
+// Vom Flohmarkt schon bekannt (27.12.2026): Das Mädchen erzählt die Sage, die Regel sitzt.
+=== drachenfest_kenne_ich ===
+Ein Mädchen hält dir einen Drachen aus Holz hin und holt Luft, um dir alles zu erklären. #sprecher:erzaehler
+* [„Den kenne ich! Von Odette.“]
+- „Die mit dem Wohnmobil?“ Das Mädchen macht große Augen. „Die nimmt jedes Jahr einen mit. Aber die Sage kennst du nicht!“ #sprecher:erzaehler
+-> drachenfest_sage
+
+=== drachenfest_sage ===
 Die Sage sagt, er hat die Bergleute aus dem Stollen geführt. Deshalb darf er alles. #sprecher:erzaehler
 {not abschiedGesehen:
     Eine Figur, die alles darf. Und keiner hier findet das ungerecht. #sprecher:ambrose #stimmung:lacht

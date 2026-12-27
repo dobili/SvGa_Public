@@ -19,6 +19,8 @@ EXTERNAL beginnePartie(begegnung)
 
 VAR held = "Du"
 VAR tillyGetroffen = false
+// Aus weg-maple-cedar.ink: Wer den Drachen von Odette kennt, hörte von Tilly nur die Sage (27.12.2026).
+VAR dracheVonOdette = false
 VAR emmettGetroffen = false
 VAR inesGetroffen = false
 // Setzt die Hülle nach den Partien (R42).
@@ -38,8 +40,8 @@ VAR abschiedGesehen = false
 === tilly ===
 {tillyGetroffen: -> tilly_angebot}
 ~ tillyGetroffen = true
-Am Drachentisch kniet ein Mädchen in Gummistiefeln auf der Bank. Es ist das Mädchen, das dir die Regel erklärt hat. #sprecher:erzaehler
-Ich bin Tilly. Ich hab dir den Drachen erklärt, also musst du jetzt gegen mich spielen. #sprecher:tilly #stimmung:froh
+Am Drachentisch kniet ein Mädchen in Gummistiefeln auf der Bank. Es ist das Mädchen, das dir {dracheVonOdette:die Sage erzählt|die Regel erklärt} hat. #sprecher:erzaehler
+Ich bin Tilly. Ich hab dir {dracheVonOdette:vom Drachen erzählt|den Drachen erklärt}, also musst du jetzt gegen mich spielen. #sprecher:tilly #stimmung:froh
 -> tilly_angebot
 
 === tilly_angebot ===

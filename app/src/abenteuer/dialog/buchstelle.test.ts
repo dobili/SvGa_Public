@@ -21,7 +21,7 @@ const GLOSSAR = lies<Glossar>("../../../public/daten/de/a1/glossar.json");
 const BEGRIFFE = new Set(GLOSSAR.eintraege.map((e) => e.begriff));
 /** Beispiele, zu denen das Buch nichts hat (kein Glossareintrag, keine Abbildung): kein Knopf. */
 // Ohne Buchstelle: Springerfarbe (Merkregel), Gästebuch (Gedächtnisstellung im Nachspiel),
-// Königsrennen und Räuberschach (Schachvarianten, die das Buch nicht behandelt; Jo in Akt 1, Priya
+// Königsrennen, Räuber-, Atomschach und Drache (Varianten, die das Buch nicht behandelt; Akt 1, Priya
 // in Akt 2, 12.12.2026).
 // Gangarten der Figuren aus Ambroses Regelerklärung (16.12.2026): Das Glossar hat keinen Eintrag
 // für König, Dame usw., und die Abbildungen 0.4 bis 0.9 zeigen sie ohne Könige (keine legale
@@ -32,6 +32,8 @@ const OHNE_BUCH = [
   "gaestebuch",
   "koenigsrennen",
   "raeuberschach",
+  "atomschach",
+  "drache",
   "regelKoenig",
   "regelDame",
   "regelTurm",

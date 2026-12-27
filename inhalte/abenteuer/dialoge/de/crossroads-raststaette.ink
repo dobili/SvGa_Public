@@ -41,6 +41,11 @@ VAR ezraGetroffen = false
 VAR dotKoenigsrennenErzaehlt = false
 VAR bellGetroffen = false
 VAR varianteDracheGelernt = false
+// Wo {held} Drachen und Räuberschach gelernt hat, wenn schon in Akt 1 (27.12.2026); nur gelesen.
+VAR dracheVonOdette = false
+VAR drachenschuppeGefunden = false
+VAR raeuberVonZwillingen = false
+VAR atomVonDex = false
 VAR varianteAtomschachGelernt = false
 VAR varianteEntenschachGelernt = false
 VAR varianteBlindschachGelernt = false
@@ -233,16 +238,16 @@ Was du schon kennst: #sprecher:erzaehler
     Königsrennen, {earlGetroffen:von Earl am Diner|{dotKoenigsrennenErzaehlt:aus Dots Garage in Desert Springs|aus dem Park in Maple Falls}}. Beide Könige stehen unten am Brett und wollen nach ganz oben. #sprecher:erzaehler
 }
 {varianteDracheGelernt:
-    Schach mit dem Drachen, vom Fest in Summit City. Der Glasdrache wartet neben dem Brett auf seinen Einsatz. #sprecher:erzaehler
+    Schach mit dem Drachen, {dracheVonOdette and not drachenschuppeGefunden:von Odettes Flohmarkt|vom Fest in Summit City}. Der Glasdrache wartet neben dem Brett auf seinen Einsatz. #sprecher:erzaehler
 }
 {varianteAtomschachGelernt:
-    Atomschach, {bellGetroffen:von Bell am Geysir|aus der Akademie in Silicon Bay}. Auf einem Brett fehlt schon die halbe Mitte. #sprecher:erzaehler
+    Atomschach, {bellGetroffen:von Bell am Geysir|{atomVonDex:von Dex in Cedar Creek|aus der Akademie in Silicon Bay}}. Auf einem Brett fehlt schon die halbe Mitte. #sprecher:erzaehler
 }
 {varianteEntenschachGelernt:
     Entenschach, von Ray in der Prärie. Die Holzente steht mitten auf e4 und rührt sich nicht. #sprecher:erzaehler
 }
 {varianteRaeuberschachGelernt:
-    Räuberschach, {ezraGetroffen:vom Lagerfeuer im Camp|aus der Kantine in Ironwood}. Auf einem Brett steht keine einzige weiße Figur mehr. Weiß hat gewonnen. #sprecher:erzaehler
+    Räuberschach, {ezraGetroffen:vom Lagerfeuer im Camp|{raeuberVonZwillingen:von den Zwillingen in Cedar Creek|aus der Kantine in Ironwood}}. Auf einem Brett steht keine einzige weiße Figur mehr. Weiß hat gewonnen. #sprecher:erzaehler
 }
 {varianteTandemGelernt:
     Tandem, vom Lagerfeuer im Camp. Zwei Bretter liegen dicht nebeneinander, dazwischen ein Häufchen geschlagener Figuren. #sprecher:erzaehler
@@ -259,6 +264,10 @@ Was du schon kennst: #sprecher:erzaehler
 {varianteSchach960Gelernt:
     Schach960, von Mabel am Musikhaus. Neben dem Brett liegt ein Würfel, und die Grundreihe steht kreuz und quer. #sprecher:erzaehler
 }
+-> tisch_wahl
+
+// Die Auswahl allein: auch gleich nach einer Partie, ohne den Auftakt noch einmal (27.12.2026).
+=== tisch_wahl ===
 // Der Tisch ist Kulisse: Die Sätze zeigen, was dort gespielt wird, ohne ein Versprechen an den
 // Spieler („Kommt bald“). Spielbar gegen Ambrose: Blindschach, Schach960 und seit 26.11.2026 die
 // Regelvarianten Drei-Schach, Atomschach, König der Hügel, Königsrennen und Räuberschach, dazu
@@ -317,7 +326,7 @@ Was du schon kennst: #sprecher:erzaehler
     ~ beginnePartie("crossroads.falkeUndBison")
     -> END
 + {varianteDracheGelernt and not abschiedGesehen} [Schach mit dem Drachen gegen Ambrose]
-    Der Glasdrache. Hol ihn nicht zu früh, sagt Sol. Ich sage: Hol ihn überhaupt, sonst holt ihn der andere. #sprecher:ambrose #stimmung:lacht
+    Der Glasdrache. Hol ihn nicht zu früh, {drachenschuppeGefunden:sagt Sol|sagen die Leute}. Ich sage: Hol ihn überhaupt, sonst holt ihn der andere. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "drache"
     ~ beginnePartie("crossroads.drache")
     -> END
@@ -361,8 +370,7 @@ Was du schon kennst: #sprecher:erzaehler
     - "remis": Unentschieden. Slick wird behaupten, er hätte gewonnen. Lass ihn. #sprecher:ambrose #stimmung:laechelt
     - else: Verloren, und das geht auf mich. Ich habe zu lange über meinem Brett gebrütet. #sprecher:ambrose #stimmung:nachdenklich
     }
-    Der Tisch steht noch da, wenn du wieder magst. #sprecher:ambrose #stimmung:laechelt
-    -> END
+    -> tisch_nochmal
 }
 {regelvariante:
     {ausgang:
@@ -370,16 +378,21 @@ Was du schon kennst: #sprecher:erzaehler
     - "remis": Remis. Neue Regeln, ein alter Mann und du. Das ist gerecht. #sprecher:ambrose #stimmung:laechelt
     - else: Neue Regeln, alte Gewohnheiten. Du hast gespielt, als wäre es gewöhnliches Schach. #sprecher:ambrose #stimmung:nachdenklich
     }
-    Der Tisch steht noch da, wenn du wieder magst. #sprecher:ambrose #stimmung:laechelt
-    -> END
+    -> tisch_nochmal
 }
 {ausgang:
 - "sieg": {blind:Geschlagen, und keiner von uns hat das Brett gesehen. Du hast es im Kopf getragen.|Die Figuren standen fremd, und du hast trotzdem einen Plan gefunden.} #sprecher:ambrose #stimmung:froh
 - "remis": {blind:Remis im Dunkeln. Das ist mehr, als die meisten im Hellen schaffen.|Remis. Ein alter Mann lernt um, und du lernst mit.} #sprecher:ambrose #stimmung:laechelt
 - else: {blind:Im Kopf verrutscht eine Figur leicht. Sag dir die Stellung leise vor, nach jedem Zug.|Fremde Grundreihe, fremde Pläne. Sieh zuerst, wo dein König sicher wird.} #sprecher:ambrose #stimmung:nachdenklich
 }
-Der Tisch steht noch da, wenn du wieder magst. #sprecher:ambrose #stimmung:laechelt
--> END
+-> tisch_nochmal
+
+=== tisch_nochmal ===
+Noch eine? Der Tisch läuft nicht weg. #sprecher:ambrose #stimmung:laechelt
++ [„Noch eine.“]
+    -> tisch_wahl
++ [„Für heute reicht es.“]
+    -> END
 
 // ---------------------------------------------------------------- Fund
 

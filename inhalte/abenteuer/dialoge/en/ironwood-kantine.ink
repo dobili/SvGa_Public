@@ -45,6 +45,8 @@ VAR reihePriyaBestanden = false
 VAR reihePriyaFehlerfrei = false
 // Räuberschach mit Priya (Varianten in Akt 2, 12.12.2026); die Hülle setzt den Ausgang.
 VAR varianteRaeuberschachGelernt = false
+// Aus cedar-creek-aussen.ink (27.12.2026): Die Zwillinge haben es {held} schon beigebracht.
+VAR raeuberVonZwillingen = false
 VAR ausgangIronwoodRaeuberschach = ""
 VAR endeIronwoodRaeuberschach = ""
 VAR turnierErklaert = false
@@ -692,9 +694,16 @@ Skewers and false protection. Ready for a little statics? #sprecher:priya #stimm
 + {not varianteRaeuberschachGelernt} [“What's Losing Chess?”]
     -> priya_raeuberschach_erstmals
 + {varianteRaeuberschachGelernt} [“A game of Losing Chess?”]
+    {raeuberVonZwillingen and ausgangIronwoodRaeuberschach == "": -> priya_kennt_zwillinge}
     -> priya_raeuber
 + [“See you later.”]
     -> END
+
+=== priya_kennt_zwillinge ===
+You know it? Who from? #sprecher:priya #stimmung:ueberrascht
+* [“From twins in Cedar Creek.”]
+- Then they were at summer camp in Pinewood too. Ezra, the counselor, gives away his queen there on the second move. On purpose. #sprecher:priya #stimmung:lacht
+-> priya_raeuber
 
 === priya_raeuberschach_regel ===
 ~ varianteRaeuberschachGelernt = true

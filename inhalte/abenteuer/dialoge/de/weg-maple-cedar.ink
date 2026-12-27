@@ -56,6 +56,13 @@ VAR wegMapleCedarFinchFallenBestanden = false
 VAR odetteGetroffen = false
 VAR endeAkt3Gesehen = false
 VAR odetteAmSee = false
+// Der Drache vom Flohmarkt (Wunsch des Autors, 27.12.2026: Varianten schon in Akt 1). dracheVonOdette
+// lesen Summit City und Crossroads: Dort kennt {held} die Regel dann schon.
+VAR varianteDracheGelernt = false
+VAR dracheVonOdette = false
+VAR ausgangWegMapleCedarDrache = ""
+VAR endeWegMapleCedarDrache = ""
+VAR partienWegMapleCedarDrache = 0
 VAR flohmarktKarteErhalten = false
 VAR seite00Gefunden = false
 VAR finchBauerAGefunden = false
@@ -349,6 +356,7 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
 ~ odetteGetroffen = true
 Auf den Tischen liegen Lampen, Kisten und ein Fahrrad ohne Kette. Vor dem Wohnmobil sitzt eine alte Dame auf einem Campingstuhl und lacht. #sprecher:erzaehler #gehe:held>odette
 Odette Finch. Problemhefte, fünfzig Cent das Stück. #sprecher:odette #stimmung:laechelt
+Auf ihrem Knie sitzt eine kleine Schachfigur mit Flügeln. #sprecher:erzaehler
 Aber erst stelle ich dir eine Falle. #sprecher:odette #stimmung:laechelt
 -> flohmarkt_angebot
 
@@ -360,6 +368,10 @@ Drei Stück hab ich, eine gemeiner als die andere. #sprecher:odette #stimmung:la
 * [Die Fallen lösen]
     ~ beginneAufgaben("wegMapleCedar.finchFallen")
     -> END
++ {not varianteDracheGelernt} [„Ist das ein Drache?“]
+    -> drache_erstmals
++ {varianteDracheGelernt} [„Eine Partie mit dem Drachen?“]
+    -> drache_partie
 * [Nicht jetzt]
     Ich bin noch eine Weile hier. Die Fallen laufen nicht weg. #sprecher:odette #stimmung:laechelt
     -> END
@@ -381,7 +393,65 @@ Wo eine liegt, hab ich einen Finken hingemalt. Und das Heft nimmst du mit, drei 
 Hast du schon einen Finken gesehen? Die Figuren liegen nie ohne Zeichen. #sprecher:odette #stimmung:laechelt
 Odette klebt einen Karton zu. #sprecher:erzaehler
 Wir sehen uns wieder. Ich fahre weiter, als du denkst. #sprecher:odette #stimmung:laechelt
++ {not varianteDracheGelernt} [„Ist das ein Drache?“]
+    -> drache_erstmals
++ {varianteDracheGelernt} [„Eine Partie mit dem Drachen?“]
+    -> drache_partie
++ [„Auf Wiedersehen.“]
+    -> END
+
+// ---------------------------------------------------------------- Der Drache vom Flohmarkt
+// Wunsch des Autors (27.12.2026): Die Varianten begegnen einem schon in Akt 1, freiwillig. Odette hat
+// den Drachen vom Drachenfest in Summit City (Akt 4) mitgebracht; dort heißt es dann „Das kenne ich!“
+// (summit-city-aussen.drachenfest_regel). Begegnung wegMapleCedar.drache, die Variablen setzt die Hülle.
+// Ambrose schweigt auf dem ersten Weg bis zum Stein der Fährstelle; solange staunt Juno.
+
+=== drache_regel ===
+Er zieht wie eine Dame und springt wie ein Springer. Alles in einer Figur. #sprecher:odette #stimmung:laechelt #brett:drache
+Am Anfang steht er neben dem Brett. Zieht eine Figur aus deiner hintersten Reihe zum ersten Mal, darfst du ihn auf ihr altes Feld stellen. #sprecher:odette #stimmung:laechelt
+Jeder hat einen. Matt ist matt, wie immer. #sprecher:odette #stimmung:laechelt
+->->
+
+=== drache_erstmals ===
+Odette hält dir die Figur hin, grün und ein bisschen abgewetzt. #sprecher:erzaehler
+Ein Drache, ja. Vom Drachenfest in Summit City, ganz oben in den Bergen. #sprecher:odette #stimmung:froh
+~ varianteDracheGelernt = true
+~ dracheVonOdette = true
+-> drache_regel ->
+{begleiter == "juno": Eine Dame, die springen kann? Das ist so unfair. Ich will auch einen. #sprecher:juno #stimmung:lacht}
+{faehrsteinGesehen and ambroseDa(): Zu meiner Zeit gab es keine Drachen auf dem Brett. Ich hätte einen genommen. #sprecher:ambrose #stimmung:lacht}
+Dort oben spielt man das einmal im Jahr. Bei mir jeden Tag. Eine Partie? #sprecher:odette #stimmung:lacht
++ [„Her mit dem Drachen.“]
+    -> drache_partie
++ [„Nicht jetzt.“]
+    Der Drache hat Zeit. Er ist aus Holz. #sprecher:odette #stimmung:laechelt
+    -> END
+
+=== drache_partie ===
+~ beginnePartie("wegMapleCedar.drache")
+Odette stellt einen Drachen neben deine Figuren und einen neben ihre. #sprecher:erzaehler
 -> END
+
+=== drache_danach ===
+{ausgangWegMapleCedarDrache:
+- "sieg":
+    Gewonnen, und gegen einen Drachen. Das können nicht viele von sich sagen. #sprecher:odette #stimmung:lacht
+- "remis":
+    Remis. Zwei Drachen, und keiner ist satt geworden. #sprecher:odette #stimmung:laechelt
+- "abgebrochen":
+    Wir spielen weiter, wenn du Zeit hast. Drachen werden alt. #sprecher:odette #stimmung:laechelt
+- else:
+    {endeWegMapleCedarDrache != "aufgabe":Diesmal war mein Drache stärker. Halt deinen von den Bauern fern, die fangen ihn.|Aufgegeben? Der Drache hätte dir vielleicht noch geholfen.} #sprecher:odette #stimmung:laechelt
+}
+{partienWegMapleCedarDrache == 1 and ausgangWegMapleCedarDrache != "abgebrochen": Wenn du je nach Summit City kommst, sag ihnen, du kennst den Drachen schon. #sprecher:odette #stimmung:froh}
+Noch eine? #sprecher:odette #stimmung:laechelt
++ [„Noch eine.“]
+    -> drache_partie
++ [„Erklär's mir noch einmal.“]
+    -> drache_regel ->
+    -> END
++ [„Nicht jetzt.“]
+    -> END
 
 // ---------------------------------------------------------------- Runde 6: Sammelstellen
 

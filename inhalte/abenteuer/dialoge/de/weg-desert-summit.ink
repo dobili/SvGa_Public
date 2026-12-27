@@ -98,7 +98,7 @@ Siehst du? Laufen, nicht schlagen. Der Fensterplatz ist gerade frei. Rennen wir?
         Er schreibt quer über seine Rechnung „Der Sieger zahlt nicht“ und schiebt sie dir hin. #sprecher:erzaehler
         ~ gibFund("dinerRechnung")
     }
-    -> END
+    -> earl_nochmal
 - "remis":
     Beide Könige gleichzeitig oben. Dann zahlt jeder seinen Kaffee selbst. #sprecher:earl #stimmung:laechelt
     -> earl_nochmal
@@ -195,6 +195,7 @@ EXTERNAL beginnePartie(begegnung)
 VAR ambroseSprichtWieder = false
 VAR funkschachBegonnen = false
 VAR funkschachFertig = false
+VAR stunde = 12
 VAR ausgangWegDesertSummitFunkschach = ""
 VAR gefundenKreide3 = false
 VAR hinterzimmerOffen = false
@@ -231,6 +232,13 @@ VAR tageszeit = "tag"
 // Brett. Danach erzählt sie von ihrer summenden Fracht (Spur P4 am Sattelzug auf der Bergstraße).
 
 === ereignis_funkschach ===
+// Wiederholbar (Wunsch des Autors, 27.12.2026): Tagsüber sitzt Mama Bear am Funk in der Haltebucht, ab 18
+// Uhr selbst im Diner (tagesablaeufe.json); dann vertröstet sie auf morgen.
+{funkschachFertig and stunde >= 8 and stunde < 18:
+    Aus dem Funkgerät rauscht es. #sprecher:erzaehler
+    {held} Junior, bist du da? Ich hab Pause und das Brett auf dem Schoß. #sprecher:mamaBear #stimmung:laechelt
+    -> funkschach_nochmal
+}
 {funkschachFertig:
     Aus dem Funkgerät rauscht es. #sprecher:erzaehler
     {held} Junior, bist du da? Wir spielen morgen wieder. #sprecher:mamaBear #stimmung:laechelt
@@ -253,6 +261,28 @@ Hier Mama Bear, Pause oben in der Haltebucht. Ich sag dir meine Züge an, du hö
 {earlGetroffen:Earl|Der Mann mit der Kappe} stellt ein Brett neben das Funkgerät. Was aus dem Lautsprecher kommt, setzt er für Mama Bear aufs Brett. #sprecher:erzaehler
 ~ beginnePartie("wegDesertSummit.funkschach")
 -> END
+
+=== funkschach_nochmal ===
++ [„Noch eine Partie über Funk.“]
+    ~ beginnePartie("wegDesertSummit.funkschach")
+    -> END
++ [„Ende.“]
+    -> END
+
+// Nach der Partie (begegnungen.json `danach`).
+=== funkschach_danach ===
+{ausgangWegDesertSummitFunkschach == "" or ausgangWegDesertSummitFunkschach == "abgebrochen":
+    Funkloch? Ich bleib auf dem Kanal. #sprecher:mamaBear #stimmung:laechelt
+    -> END
+}
+{not funkschachFertig: -> funkschach_ende}
+{ausgangWegDesertSummitFunkschach:
+- "sieg": Du hörst besser als mein Funkgerät. Punkt für dich, Junior. #sprecher:mamaBear #stimmung:lacht
+- "remis": Remis. Da oben hupt gerade einer für uns beide. #sprecher:mamaBear #stimmung:laechelt
+- else: Der Punkt fährt mit mir den Berg hoch, Junior. #sprecher:mamaBear #stimmung:lacht
+}
+Noch eine? #sprecher:mamaBear #stimmung:laechelt
+-> funkschach_nochmal
 
 === funkschach_ende ===
 {funkschachFertig: -> END}

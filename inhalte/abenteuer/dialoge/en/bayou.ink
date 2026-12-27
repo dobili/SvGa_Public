@@ -85,23 +85,26 @@ There's no check, because half the time you can't even see the attacker. Whoever
     -> nebelhorn
 - else:
     My king was behind the reeds the whole time. You never saw him. #sprecher:theron #stimmung:lacht
-    Another game? {tageszeit == "morgen":The fog will hang around a while yet.|We'll imagine the fog again.} #sprecher:theron #stimmung:laechelt
-    + [“One more.”]
-        ~ beginnePartie("bayou.nebelschach")
-        -> END
-    + [“Not now.”]
-        -> END
+    -> nochmal
 }
 
 = nebelhorn
-{nebelhornGeschenkt: -> END}
+{nebelhornGeschenkt: -> nochmal}
 ~ nebelhornGeschenkt = true
 // Plausibilität (11.12.2026): Theron hat ein neues Horn; das alte gibt er nach der Nebelpartie her.
 He hands you a dented horn from the airboat. #sprecher:erzaehler
 The old one. There's been a new one on the boat since summer, this one sounds off. Anyone who plays in the fog like you should have one. #sprecher:theron #stimmung:laechelt
 In the fog you call instead of looking. Then the others answer, and you know where they are. #sprecher:theron #stimmung:laechelt
 ~ gibFund("nebelhorn")
--> END
+-> nochmal
+
+= nochmal
+Another game? {tageszeit == "morgen":The fog will hang around a while yet.|We'll imagine the fog again.} #sprecher:theron #stimmung:laechelt
++ [“One more.”]
+    ~ beginnePartie("bayou.nebelschach")
+    -> END
++ [“Not now.”]
+    -> END
 
 === nebel ===
 {bayouNebelGesehen:

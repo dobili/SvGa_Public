@@ -196,7 +196,7 @@ Auf der Bank liegt ein kleines grünes Brett mit Magnetfiguren. Daneben ein Zett
 ~ joGetroffen = true
 Auf der Kante der Halfpipe liegt ein Brett, so zerkratzt, dass man die dunklen Felder nur noch erraten kann. Die Figuren stehen schon, mitten in einer Stellung. #sprecher:erzaehler
 Jo. Ich spiele um Limo. #sprecher:skaterJo #stimmung:laechelt
-Und danach zeig ich dir Königsrennen. Hab ich von der Raststätte in Crossroads mitgebracht. #sprecher:skaterJo #stimmung:froh
+Oder ich zeig dir Königsrennen. Hab ich von der Raststätte in Crossroads mitgebracht. #sprecher:skaterJo #stimmung:froh
 -> jo_angebot
 
 === jo_angebot ===
@@ -206,6 +206,11 @@ Fünf Minuten. Eine Partie. #sprecher:skaterJo #stimmung:laechelt
 {siegeMapleFallsSkaterJo >= 1: Wer verliert, holt Limo. #sprecher:skaterJo #stimmung:laechelt|Du stehst besser. Wer verliert, holt Limo. #sprecher:skaterJo #stimmung:laechelt}
 * [„Abgemacht.“]
     -> jo_duell
+// Wunsch des Autors (27.12.2026): Königsrennen gleich beim Kennenlernen, nicht erst nach dem Duell.
++ {not varianteKoenigsrennenGelernt} [„Zeig mir Königsrennen.“]
+    -> jo_koenigsrennen_erstmals
++ {varianteKoenigsrennenGelernt} [„Ein Königsrennen?“]
+    -> jo_rennen
 * [„Ein andermal.“]
     Ich bin hier. Immer. #sprecher:skaterJo #stimmung:laechelt
     -> END
@@ -320,7 +325,9 @@ Noch ein Rennen? #sprecher:skaterJo #stimmung:laechelt
 + [„Erklär's mir noch einmal.“]
     -> jo_koenigsrennen_regel ->
     -> END
-+ [„Später.“]
++ {ausgangMapleFallsSkaterJo == ""} [„Jetzt um Limo.“]
+    -> jo_duell
++ [„Gleich.“]
     -> END
 
 // ---------------------------------------------------------------- Limo für Jo (Bibel, Szene 10a)

@@ -97,7 +97,7 @@ See? Run, don't capture. The window seat's free right now. Shall we race? #sprec
         He writes “The winner doesn't pay” across his bill and pushes it over to you. #sprecher:erzaehler
         ~ gibFund("dinerRechnung")
     }
-    -> END
+    -> earl_nochmal
 - "remis":
     Both kings at the top at the same time. Then everybody pays for their own coffee. #sprecher:earl #stimmung:laechelt
     -> earl_nochmal
@@ -194,6 +194,7 @@ EXTERNAL beginnePartie(begegnung)
 VAR ambroseSprichtWieder = false
 VAR funkschachBegonnen = false
 VAR funkschachFertig = false
+VAR stunde = 12
 VAR ausgangWegDesertSummitFunkschach = ""
 VAR gefundenKreide3 = false
 VAR hinterzimmerOffen = false
@@ -230,6 +231,13 @@ VAR tageszeit = "tag"
 // Brett. Danach erzählt sie von ihrer summenden Fracht (Spur P4 am Sattelzug auf der Bergstraße).
 
 === ereignis_funkschach ===
+// Wiederholbar (Wunsch des Autors, 27.12.2026): Tagsüber sitzt Mama Bear am Funk in der Haltebucht, ab 18
+// Uhr selbst im Diner (tagesablaeufe.json); dann vertröstet sie auf morgen.
+{funkschachFertig and stunde >= 8 and stunde < 18:
+    The radio crackles. #sprecher:erzaehler
+    {held} Junior, you there? I'm on break with the board on my lap. #sprecher:mamaBear #stimmung:laechelt
+    -> funkschach_nochmal
+}
 {funkschachFertig:
     The radio crackles. #sprecher:erzaehler
     {held} Junior, you there? We're playing again tomorrow. #sprecher:mamaBear #stimmung:laechelt
@@ -252,6 +260,28 @@ Mama Bear here, on break up at the pull-out. I'll call out my moves, you listen 
 {earlGetroffen:Earl|The man in the cap} sets a board next to the radio. Whatever comes out of the speaker, he plays on the board for Mama Bear. #sprecher:erzaehler
 ~ beginnePartie("wegDesertSummit.funkschach")
 -> END
+
+=== funkschach_nochmal ===
++ [“Another game over the radio.”]
+    ~ beginnePartie("wegDesertSummit.funkschach")
+    -> END
++ [“Over and out.”]
+    -> END
+
+// Nach der Partie (begegnungen.json `danach`).
+=== funkschach_danach ===
+{ausgangWegDesertSummitFunkschach == "" or ausgangWegDesertSummitFunkschach == "abgebrochen":
+    Dead spot? I'll stay on this channel. #sprecher:mamaBear #stimmung:laechelt
+    -> END
+}
+{not funkschachFertig: -> funkschach_ende}
+{ausgangWegDesertSummitFunkschach:
+- "sieg": You hear better than my radio does. Point for you, Junior. #sprecher:mamaBear #stimmung:lacht
+- "remis": A draw. Somebody up here just honked for both of us. #sprecher:mamaBear #stimmung:laechelt
+- else: That point's riding up the mountain with me, Junior. #sprecher:mamaBear #stimmung:lacht
+}
+Another one? #sprecher:mamaBear #stimmung:laechelt
+-> funkschach_nochmal
 
 === funkschach_ende ===
 {funkschachFertig: -> END}

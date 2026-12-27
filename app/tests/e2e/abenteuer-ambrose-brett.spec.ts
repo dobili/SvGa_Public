@@ -187,6 +187,9 @@ test("nach dem Abschied steht einmal „Neben dem Brett ist es still.“", async
   await amReisebrett(page, { ...STAND, dialogvariablen });
   const stille = page.getByTestId("abenteuer-brettstille");
   await expect(stille).toHaveText("Neben dem Brett ist es still.");
+  // Unsichtbar sucht sie erst ihren Platz; gemerkt wird sie, wenn sie zu sehen ist.
+  await expect(stille).toBeVisible();
+  await page.waitForTimeout(SATZ_KOMMT_MS);
   // Im Fuß, nicht im Kopf: Dort stünde sie unter Junos Namen.
   await expect(kopf(page)).not.toContainText("still");
   await expect(page.getByTestId("abenteuer-coachblick")).toHaveCount(0);

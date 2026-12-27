@@ -418,19 +418,20 @@ Mate in one. Find it. #sprecher:dex #stimmung:laechelt
 
 === dex_atom_wahl ===
 {nadelMapleFalls < 1: -> END}
-{atomVonDex:
-    + [“A game of Atomic Chess?”]
-        -> dex_atom_partie
-    + [“Explain Atomic Chess again.”]
-        -> dex_atom_regel ->
-        -> END
-    + [“See you later.”]
-        -> END
-}
+{atomVonDex: -> dex_atom_wieder}
 Want to see something go boom? Quietly, of course. Because of Grandma. #sprecher:dex #stimmung:laechelt
 + [“Show me.”]
     -> dex_atom_erstmals
 + [“Not now.”]
+    -> END
+
+=== dex_atom_wieder ===
++ [“A game of Atomic Chess?”]
+    -> dex_atom_partie
++ [“Explain Atomic Chess again.”]
+    -> dex_atom_regel ->
+    -> END
++ [“See you later.”]
     -> END
 
 === dex_atom_regel ===
@@ -456,7 +457,7 @@ A game? #sprecher:dex #stimmung:laechelt
 
 === dex_atom_partie ===
 ~ beginnePartie("cedarCreek.atomschach")
-Dex pulls the safety goggles down over his eyes. Better safe than sorry. #sprecher:erzaehler
+Dex pulls the safety goggles down over his eyes. Better safe than sorry. #sprecher:erzaehler #schwenk:dex
 -> END
 
 === dex_atom_danach ===

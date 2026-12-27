@@ -429,19 +429,20 @@ Matt in eins. Such. #sprecher:dex #stimmung:laechelt
 
 === dex_atom_wahl ===
 {nadelMapleFalls < 1: -> END}
-{atomVonDex:
-    + [„Eine Partie Atomschach?“]
-        -> dex_atom_partie
-    + [„Erklär mir Atomschach noch einmal.“]
-        -> dex_atom_regel ->
-        -> END
-    + [„Bis später.“]
-        -> END
-}
+{atomVonDex: -> dex_atom_wieder}
 Willst du was sehen, das kracht? Leise natürlich. Wegen Oma. #sprecher:dex #stimmung:laechelt
 + [„Zeig mal.“]
     -> dex_atom_erstmals
 + [„Nicht jetzt.“]
+    -> END
+
+=== dex_atom_wieder ===
++ [„Eine Partie Atomschach?“]
+    -> dex_atom_partie
++ [„Erklär mir Atomschach noch einmal.“]
+    -> dex_atom_regel ->
+    -> END
++ [„Bis später.“]
     -> END
 
 === dex_atom_regel ===
@@ -467,7 +468,7 @@ Eine Partie? #sprecher:dex #stimmung:laechelt
 
 === dex_atom_partie ===
 ~ beginnePartie("cedarCreek.atomschach")
-Dex zieht die Schutzbrille über die Augen. Sicher ist sicher. #sprecher:erzaehler
+Dex zieht die Schutzbrille über die Augen. Sicher ist sicher. #sprecher:erzaehler #schwenk:dex
 -> END
 
 === dex_atom_danach ===

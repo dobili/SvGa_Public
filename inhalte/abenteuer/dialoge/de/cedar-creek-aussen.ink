@@ -895,20 +895,21 @@ Für mich! #sprecher:ivy #stimmung:bitter
 === zwillinge_klappbrett ===
 // Erst nach der ersten Clubnadel: Wer gewöhnliche Partien kennt, versteht, was hier andersherum ist.
 {nadelMapleFalls < 1: -> END}
-{raeuberVonZwillingen:
-    Räuberschach? Ich verlier bestimmt wieder zuerst. Also gewinn ich. #sprecher:ivy #stimmung:lacht
-    + [„Eine Runde.“]
-        -> zwillinge_raeuber
-    + [„Erklärt's mir noch einmal.“]
-        -> zwillinge_raeuber_regel ->
-        -> END
-    + [„Nicht jetzt.“]
-        -> END
-}
-Jonah zieht ein kleines Klappbrett aus der Jacke. #sprecher:erzaehler
+{raeuberVonZwillingen: -> zwillinge_raeuber_wieder}
+Jonah holt ein kleines Klappbrett hervor. #sprecher:erzaehler #schwenk:jonah
 Es gibt ein Spiel, da streiten wir nie. Da gewinnt, wer alles verliert. #sprecher:jonah #stimmung:laechelt
 + [„Wie geht das?“]
     -> zwillinge_raeuber_erstmals
++ [„Nicht jetzt.“]
+    -> END
+
+=== zwillinge_raeuber_wieder ===
+Räuberschach? Ich verlier bestimmt wieder zuerst. Also gewinn ich. #sprecher:ivy #stimmung:lacht
++ [„Eine Runde.“]
+    -> zwillinge_raeuber
++ [„Erklärt's mir noch einmal.“]
+    -> zwillinge_raeuber_regel ->
+    -> END
 + [„Nicht jetzt.“]
     -> END
 
@@ -935,7 +936,7 @@ Spiel gegen mich! Jonah guckt, ob ich schummle. #sprecher:ivy #stimmung:froh
 
 === zwillinge_raeuber ===
 ~ beginnePartie("cedarCreek.raeuberschach")
-Jonah klappt das Brett auf. Ivy zählt die Figuren, zur Sicherheit zweimal. #sprecher:erzaehler
+Jonah klappt das Brett auf. Ivy zählt die Figuren, zur Sicherheit zweimal. #sprecher:erzaehler #schwenk:jonah
 -> END
 
 === zwillinge_raeuber_danach ===

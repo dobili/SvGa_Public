@@ -880,20 +880,21 @@ For me! #sprecher:ivy #stimmung:bitter
 === zwillinge_klappbrett ===
 // Erst nach der ersten Clubnadel: Wer gewöhnliche Partien kennt, versteht, was hier andersherum ist.
 {nadelMapleFalls < 1: -> END}
-{raeuberVonZwillingen:
-    Losing Chess? I bet I'll lose first again. So I win. #sprecher:ivy #stimmung:lacht
-    + [“One game.”]
-        -> zwillinge_raeuber
-    + [“Explain it again.”]
-        -> zwillinge_raeuber_regel ->
-        -> END
-    + [“Not now.”]
-        -> END
-}
-Jonah pulls a small folding board out of his jacket. #sprecher:erzaehler
+{raeuberVonZwillingen: -> zwillinge_raeuber_wieder}
+Jonah brings out a small folding board. #sprecher:erzaehler #schwenk:jonah
 There's one game we never fight about. You win by losing everything. #sprecher:jonah #stimmung:laechelt
 + [“How does it work?”]
     -> zwillinge_raeuber_erstmals
++ [“Not now.”]
+    -> END
+
+=== zwillinge_raeuber_wieder ===
+Losing Chess? I bet I'll lose first again. So I win. #sprecher:ivy #stimmung:lacht
++ [“One game.”]
+    -> zwillinge_raeuber
++ [“Explain it again.”]
+    -> zwillinge_raeuber_regel ->
+    -> END
 + [“Not now.”]
     -> END
 
@@ -920,7 +921,7 @@ Play me! Jonah will watch to see if I cheat. #sprecher:ivy #stimmung:froh
 
 === zwillinge_raeuber ===
 ~ beginnePartie("cedarCreek.raeuberschach")
-Jonah unfolds the board. Ivy counts the pieces, twice to be safe. #sprecher:erzaehler
+Jonah unfolds the board. Ivy counts the pieces, twice to be safe. #sprecher:erzaehler #schwenk:jonah
 -> END
 
 === zwillinge_raeuber_danach ===

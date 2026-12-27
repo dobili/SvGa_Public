@@ -606,25 +606,25 @@ das Bild (Zaun, Kurs), es sagt aber weniger genau, was gemeint ist.
 
 ## 6. Blick zum Coach: Ambroses Gesicht neben dem Brett
 
-Idee des Autors: Ein Blick auf Ambrose zeigt, wie es steht. **Vorsicht:** Folgt sein Gesicht der Bewertung der Engine, ist es
-der stärkste Tipp im ganzen Spiel. Wechselt es nach einem ruhigen Zug, weiß der Spieler: Da war etwas. Das würde
-auch die Karten „Waage“ und „Was droht?“ entwerten. Vorschlag deshalb: **nur aus dem Material** (wie Vorsprung und
-Rückstand), träge, Wechsel frühestens nach vier Halbzügen. Dann zeigt es Gefühl, keine Analyse.
+Idee des Autors: Ein Blick auf Ambrose zeigt, wie es steht. Entscheidung des Hauptchats vom 27.12.2026, nach einer Messung
+des App-Chats: Der Spieler tippt ihn an. Das Gesicht wechselt nur, wenn **beides** zusammenkommt: Die Bewertung ist über drei
+Stellungen stabil, und das Material weicht in dieselbe Richtung um mindestens eine Bauerneinheit ab. Frühestens nach dem
+sechsten eigenen Zug. So sagt es nichts, was man nicht selbst zählen kann, die Karte „Waage“ behält ihren Wert, und in
+der Messung wechselte es nie direkt nach dem kippenden Zug.
 
-| Zustand                                   | Gesicht        | Warum                                                    |
-| ----------------------------------------- | -------------- | -------------------------------------------------------- |
-| ausgeglichen, Beginn der Partie           | `neutral`      | aufmerksam, sagt nichts                                  |
-| stabil vorn                               | `laechelt`     | zufrieden, nicht triumphierend                           |
-| stabil hinten                             | `nachdenklich` | Hand am Kinn: Er arbeitet mit und gibt nicht auf         |
-| wechselhaft (zweimal gekippt in 12 Zügen) | `nachdenklich` | gespannt; das vorhandene Bild „gebannt“ wäre noch besser |
-| Sieg oder aufgegangenes Opfer, nur kurz   | `lacht`        | Augenblick, kein Dauerzustand                            |
-| starker Zug des Gegners, nur mit Satz     | `ueberrascht`  | als Dauergesicht wirkt es wie Alarm                      |
-| nie neben dem Brett                       | `bitter`       | sieht bei Ambrose traurig aus und entmutigt              |
+| Zustand       | Gesicht        | Warum                                            |
+| ------------- | -------------- | ------------------------------------------------ |
+| ausgeglichen  | `neutral`      | aufmerksam, sagt nichts                          |
+| wechselhaft   | `neutral`      | jedes andere Gesicht verriete, dass etwas kippte |
+| stabil vorn   | `laechelt`     | zufrieden, nicht triumphierend                   |
+| stabil hinten | `nachdenklich` | Hand am Kinn: Er arbeitet mit und gibt nicht auf |
 
-Für „besorgt, aber aufmunternd“ fehlt ein Gesicht. `nachdenklich` geht; schöner wäre ein siebtes Bild mit leicht gehobenen
-Brauen und kleinem Lächeln (Bildwunsch für S3, nicht nötig für den Anfang). **Bildunterschriften: keine.** Sie würden
-das Gefühl zum Urteil machen. Für Vorleser genügt der Alternativtext „Ambrose“, ohne Zustand, sonst bekämen nur sie eine
-Bewertung vorgelesen. Er schaut nicht zu, wenn er abwesend ist; der Platz bleibt dann leer.
+Während der Partie nie: `lacht` (verriete den nahen Sieg), `ueberrascht` (wirkt wie Alarm) und `bitter` (sieht bei Ambrose
+traurig aus und entmutigt). Das gilt für den Blick; die Sprechblase wählt ihr Gesicht nach der Stimmung des Satzes.
+
+**Bildunterschriften: keine.** Sie würden das Gefühl zum Urteil machen. Der Alternativtext für Vorleser ist noch offen: Wer
+das Bild nicht sieht, soll beim Antippen dasselbe erfahren wie alle anderen, etwa „Ambrose lächelt“ oder „Ambrose denkt
+nach“, aber nicht mehr. Ist Ambrose abwesend, bleibt der Platz leer.
 
 ## 7. Noch nicht im Spiel
 
@@ -904,7 +904,6 @@ Stimmung: `laechelt`
 ## 8. Offen im Ton
 
 - **`patzer`, Akt 4:** „Atme. Ich bin neben dir.“ bleibt (Hauptchat), als Echo auf die Partie gegen Mira.
-- **`hinten`, Akt 3:** „Du seufzt, ich fluche. Innerlich. Auf Französisch.“ passt zu New Orleans; Fluchen in einem Spiel für
-  Kinder ab 10 bitte einmal bewusst entscheiden.
+- **`hinten`, Akt 3:** „Du seufzt, ich fluche. Innerlich. Auf Französisch.“ bleibt (Hauptchat).
 - **`dameFrueh`:** Nur richtig, wenn die Dame danach wirklich gejagt wurde. Eine frühe Dame kann gut sein.
 - **Englisch:** von mir geschrieben, von niemandem mit Englisch als Muttersprache gelesen.

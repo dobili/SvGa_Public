@@ -4,7 +4,8 @@ aufrechte Gegenstände sperren ihren Fuß. Kleine Kunstdaten für die Regeln, da
 Obergrenzen, die nur sinken dürfen (Ziel 0). Ohne private Bilder (gespeicherte Zahlen)."""
 
 from pipeline.abenteuer import aufrecht, objektgruppen
-from pipeline.abenteuer.objektgruppen import Paar, fussbefunde, setze_versatz
+from pipeline.abenteuer.objektgruppen import Paar, fussbefunde
+from pipeline.abenteuer.objektgruppen_beheben import setze_versatz
 from pipeline.abenteuer.objektgruppen_spuele import ohne_auf
 
 # Befundart → höchstens so viele (Stand 3.12.2026). Vorher: 64 „vorn“ (Auflage deckte den Kopf einer

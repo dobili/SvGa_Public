@@ -71,10 +71,10 @@
       "id": "tisch"
     },
     {
-      "moebel": "mf3BrettKlein",
+      "moebel": "hb27Ritzbrett",
       "feld": [0, 0],
       "auf": "tisch",
-      "versatz": [10, 2]
+      "versatz": [0, -2]
     },
     {
       "moebel": "hb7Felsbogen",
@@ -155,16 +155,6 @@
     {
       "moebel": "wds6KaktusKlein",
       "feld": [76, 3]
-    },
-    {
-      "moebel": "tier12SchimmelGrast",
-      "feld": [66, 16],
-      "massstab": 0.7
-    },
-    {
-      "moebel": "tier12PferdGrast",
-      "feld": [60, 18],
-      "massstab": 0.7
     },
     {
       "moebel": "hb9ZaunTopLeft",
@@ -449,6 +439,26 @@
         "von": "63,19",
         "bis": "67,19",
         "verhalten": "ausweichen"
+      }
+    },
+    {
+      "name": "pferd2",
+      "typ": "tier",
+      "feld": [60, 18],
+      "eigenschaften": {
+        "von": "59,18",
+        "bis": "61,18",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "wildpferd",
+      "typ": "tier",
+      "feld": [66, 16],
+      "eigenschaften": {
+        "von": "64,16",
+        "bis": "67,16",
+        "verhalten": "grasen"
       }
     },
     {

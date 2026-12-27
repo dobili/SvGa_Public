@@ -1755,6 +1755,14 @@
     },
     {
       "moebel": "wds21Weidezaun",
+      "feld": [34, 109]
+    },
+    {
+      "moebel": "wds21Weidezaun",
+      "feld": [34, 111]
+    },
+    {
+      "moebel": "wds21Weidezaun",
       "feld": [34, 113]
     },
     {
@@ -1774,12 +1782,18 @@
       "feld": [34, 126]
     },
     {
-      "moebel": "cr7GatterFluegelAuf",
-      "feld": [34, 119]
+      "moebel": "wds21Weidezaun",
+      "feld": [34, 128]
     },
     {
       "moebel": "cr7GatterFluegelAuf",
-      "feld": [34, 123]
+      "feld": [34, 119],
+      "versatz": [-7, 0]
+    },
+    {
+      "moebel": "cr7GatterFluegelAuf",
+      "feld": [34, 123],
+      "versatz": [-7, 2]
     },
     {
       "moebel": "mf12FahrradSteht",

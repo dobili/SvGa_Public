@@ -9,6 +9,8 @@ Rechnung wie die App (sitzplatz.py wie sitzplatz.ts, heldtiefe.py wie heldtiefe.
 1. Sitzen (``ueberstand``, ``hoehe``): Die Sitzende rückt auf ihr Sitzmöbel (sitzplatz.sitzlage).
    Ihr Bild (SITZ_HALB je Seite, SITZ_HOEHE hoch) muss waagerecht in der sichtbaren Sitzfläche
    liegen (ohne die Lehne einer seitlich gesehenen Bank), die Füße zwischen Ober- und Unterkante.
+   Ein Sessel von der Seite (``armlehne``, Befund des Autors 27.12.2026) nennt im Katalog die
+   Oberkante seiner vorderen Armlehne (``sitzkante``, ``vordergrund.seite``); das Knie liegt an ihr.
 2. Zeichentiefe (``verdeckt``, ``darueber``, ``widerspruch``): Ein Bild mit Sperre, das die Figur
    schneidet, liegt über ihr nur, wenn sie dahinter steht (heldtiefe.steht_dahinter), und unter
    ihr nur, wenn sie davor oder daneben steht. Stehende zeichnet die App seit 1.12.2026 nach der
@@ -38,7 +40,14 @@ from pipeline.abenteuer.engstelle import KOERPER_HALB, KOERPER_OBEN, KOERPER_UNT
 from pipeline.abenteuer.heldtiefe import heldbild, heldtiefe, schneiden, steht_dahinter, tiefenmoebel
 from pipeline.abenteuer.kartenbau import INHALTE
 from pipeline.abenteuer.kollisionfein import ZP, sperrzellen
-from pipeline.abenteuer.sitzplatz import FUSS_UNTER_MOEBEL, LEHNENANTEIL, K, finde_sitz, sitzlage
+from pipeline.abenteuer.sitzplatz import (
+    FUSS_UNTER_MOEBEL,
+    KNIE_UEBER_FUSS,
+    LEHNENANTEIL,
+    K,
+    finde_sitz,
+    sitzlage,
+)
 from pipeline.abenteuer.stationslage_geprueft import GEPRUEFT
 from pipeline.abenteuer.stationslage_sitze import sitzmoebel_der_karte
 from pipeline.abenteuer.stationslage_verborgen import verborgen
@@ -151,6 +160,23 @@ def inkstationen(grund: dict[str, dict]) -> list[Station]:
     return gefunden
 
 
+def armlehne(fuss: float, sitz: dict) -> list[tuple[str, str]]:
+    """Sitzt jemand in einem seitlich gesehenen Sessel auf dem Polster statt auf der Armlehne?
+
+    Beispiel: Ohrensessel sichtbar 84 bis 111 ohne ``sitzkante``, Füße 111 → „armlehne“ (Mutter in
+    der Hütte, 27.12.2026); mit ``sitzkante`` 0,67 (Armlehne ab 102) und Füßen 107 → kein Befund.
+    """
+    if not sitz.get("sessel") or sitz.get("blick") not in ("links", "rechts"):
+        return []
+    if "sitzkante" not in sitz:
+        return [("armlehne", f"{sitz['name']}: Oberkante der vorderen Armlehne (sitzkante) fehlt im Katalog")]
+    _, sy, _, sh = sitz["sichtbar"] or (sitz["x"], sitz["y"], sitz["breite"], sitz["hoehe"])
+    knie = fuss - KNIE_UEBER_FUSS - (sy + sh * sitz["sitzkante"])
+    if knie > 1 + RUNDUNG:
+        return [("armlehne", f"sitzt {knie:.0f} px zu tief, wie auf der Armlehne von {sitz['name']}")]
+    return []
+
+
 def ueberstand(lage: tuple[float, float], sitz: dict) -> list[tuple[str, str]]:
     """Befunde zur Lage einer Sitzenden auf der sichtbaren Sitzfläche ihres Möbels.
 
@@ -164,7 +190,7 @@ def ueberstand(lage: tuple[float, float], sitz: dict) -> list[tuple[str, str]]:
     lehne = sb * LEHNENANTEIL if seitlich else 0  # Stühle und Sessel: ganze Breite (sitzplatz.py)
     links = sx + (lehne if blick == "rechts" else 0)
     rechts = sx + sb - (lehne if blick == "links" else 0)
-    befunde = []
+    befunde = armlehne(fuss, sitz)
     for seite, mass in (("links", links - (mitte - SITZ_HALB)), ("rechts", mitte + SITZ_HALB - rechts)):
         if mass > UEBERSTAND_ERLAUBT and (rechts - links) >= 2 * SITZ_HALB:
             befunde.append(("ueberstand", f"steht {mass:.0f} px {seite} über {sitz['name']}"))

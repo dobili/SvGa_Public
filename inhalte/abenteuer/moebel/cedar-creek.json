@@ -2448,7 +2448,9 @@
         "#####...",
         ".####...",
         "....#..."
-      ]
+      ],
+      "sitzkante": 0.67,
+      "vordergrund": {"seite": 0.67}
     },
     "cc6SesselLinks": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_210.png",
@@ -2468,7 +2470,9 @@
         "...#####",
         "...####.",
         "...#...."
-      ]
+      ],
+      "sitzkante": 0.67,
+      "vordergrund": {"seite": 0.67}
     },
     "cc6SesselVorn": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_202.png",
@@ -4074,7 +4078,9 @@
         "...#...."
       ],
       "hinweis": "roter Ohrensessel, Blick nach links, für die Leseecke am Ende des Flurs der Bibliothek (Kartenblick B8)",
-      "sortierlinie": 24
+      "sortierlinie": 24,
+      "sitzkante": 0.67,
+      "vordergrund": {"seite": 0.67}
     },
     "cc01WohnhausGiebel": {
       "quelle": "spiel/eigene/wohnhaus_giebel_gruen.png",

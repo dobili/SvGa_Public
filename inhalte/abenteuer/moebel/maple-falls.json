@@ -4694,7 +4694,9 @@
         "#####...",
         "#####...",
         "#####..."
-      ]
+      ],
+      "sitzkante": 0.67,
+      "vordergrund": {"seite": 0.67}
     },
     "mf7SesselWeissLinks": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/14_Basement_Singles/Basement_Singles_210.png",
@@ -4714,7 +4716,9 @@
         "...#####",
         "...#####",
         "...#####"
-      ]
+      ],
+      "sitzkante": 0.67,
+      "vordergrund": {"seite": 0.67}
     },
     "mf7TeppichQuadrat": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/4_Bedroom_Black_Shadow_SIngles_16x16/Bedroom_Black_Shadow_Singles_251.png",

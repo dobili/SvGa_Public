@@ -9251,6 +9251,62 @@
     },
     {
      "id": 13,
+     "name": "pferd2",
+     "type": "tier",
+     "x": 960,
+     "y": 288,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "von",
+       "type": "string",
+       "value": "59,18"
+      },
+      {
+       "name": "bis",
+       "type": "string",
+       "value": "61,18"
+      },
+      {
+       "name": "verhalten",
+       "type": "string",
+       "value": "grasen"
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "name": "wildpferd",
+     "type": "tier",
+     "x": 1056,
+     "y": 256,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "von",
+       "type": "string",
+       "value": "64,16"
+      },
+      {
+       "name": "bis",
+       "type": "string",
+       "value": "67,16"
+      },
+      {
+       "name": "verhalten",
+       "type": "string",
+       "value": "grasen"
+      }
+     ]
+    },
+    {
+     "id": 15,
      "name": "eidechse",
      "type": "tier",
      "x": 480,
@@ -9278,7 +9334,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 16,
      "name": "wanderer",
      "type": "statist",
      "x": 1344,
@@ -9316,7 +9372,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 17,
      "name": "kletterer",
      "type": "statist",
      "x": 1392,
@@ -9354,7 +9410,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 18,
      "name": "bisonforscherin",
      "type": "statist",
      "x": 1152,
@@ -9392,7 +9448,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 19,
      "name": "lehrerImUrlaub",
      "type": "statist",
      "x": 320,
@@ -9430,7 +9486,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 20,
      "name": "fotografin",
      "type": "statist",
      "x": 1392,
@@ -9463,7 +9519,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 21,
      "name": "bisons",
      "type": "tier",
      "x": 1232,
@@ -9491,7 +9547,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 22,
      "name": "falke",
      "type": "tier",
      "x": 480,
@@ -9519,7 +9575,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 23,
      "name": "murmeltier",
      "type": "tier",
      "x": 832,
@@ -9547,7 +9603,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 24,
      "name": "praeriehunde",
      "type": "tier",
      "x": 960,
@@ -9575,7 +9631,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 25,
      "name": "hase",
      "type": "tier",
      "x": 1280,
@@ -9603,7 +9659,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 26,
      "name": "schmetterlinge",
      "type": "tier",
      "x": 160,
@@ -9631,7 +9687,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 27,
      "name": "hb7Felsturm",
      "type": "moebel",
      "x": 1376,
@@ -9654,7 +9710,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 28,
      "name": "hb7FelsturmBreit",
      "type": "moebel",
      "x": 1408,
@@ -9677,7 +9733,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 29,
      "name": "hb7Heu",
      "type": "moebel",
      "x": 960,
@@ -9700,7 +9756,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 30,
      "name": "hb7Heu",
      "type": "moebel",
      "x": 1056,
@@ -9723,7 +9779,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 31,
      "name": "ntWuestenstrauch",
      "type": "moebel",
      "x": 672,
@@ -9746,7 +9802,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 32,
      "name": "wds6SteinRot",
      "type": "moebel",
      "x": 656,
@@ -9769,13 +9825,13 @@
      ]
     },
     {
-     "id": 31,
-     "name": "mf3BrettKlein",
+     "id": 33,
+     "name": "hb27Ritzbrett",
      "type": "moebel",
-     "x": 684,
-     "y": 220,
-     "width": 12,
-     "height": 9,
+     "x": 668,
+     "y": 215,
+     "width": 24,
+     "height": 10,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -9792,7 +9848,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 34,
      "name": "hb7Felsbogen",
      "type": "moebel",
      "x": 416,
@@ -9815,7 +9871,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 35,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 320,
@@ -9838,7 +9894,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 36,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 112,
@@ -9861,7 +9917,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 37,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 1280,
@@ -9884,7 +9940,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 38,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 512,
@@ -9907,7 +9963,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 39,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 304,
@@ -9930,7 +9986,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 40,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 160,
@@ -9953,7 +10009,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 41,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 208,
@@ -9976,7 +10032,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 42,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 1200,
@@ -9999,7 +10055,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 43,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 1472,
@@ -10022,7 +10078,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 44,
      "name": "wds6SteinRot",
      "type": "moebel",
      "x": 160,
@@ -10045,7 +10101,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 45,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 784,
@@ -10068,7 +10124,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 46,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 1264,
@@ -10091,7 +10147,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 47,
      "name": "wds6KaktusBluehend",
      "type": "moebel",
      "x": 784,
@@ -10114,7 +10170,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 48,
      "name": "wds6SteinRot",
      "type": "moebel",
      "x": 848,
@@ -10137,7 +10193,7 @@
      ]
     },
     {
-     "id": 47,
+     "id": 49,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 224,
@@ -10160,7 +10216,7 @@
      ]
     },
     {
-     "id": 48,
+     "id": 50,
      "name": "wds6SteinRot",
      "type": "moebel",
      "x": 352,
@@ -10183,7 +10239,7 @@
      ]
     },
     {
-     "id": 49,
+     "id": 51,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 896,
@@ -10206,7 +10262,7 @@
      ]
     },
     {
-     "id": 50,
+     "id": 52,
      "name": "wds6SteinRot",
      "type": "moebel",
      "x": 1120,
@@ -10229,7 +10285,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 53,
      "name": "wds6KaktusKlein",
      "type": "moebel",
      "x": 1216,
@@ -10248,82 +10304,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      }
-     ]
-    },
-    {
-     "id": 52,
-     "name": "tier12SchimmelGrast",
-     "type": "moebel",
-     "x": 1056,
-     "y": 256,
-     "width": 28,
-     "height": 28,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 276
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.7
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "../##"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "......../......../......../......../#####.../##..#.../......../........"
-      }
-     ]
-    },
-    {
-     "id": 53,
-     "name": "tier12PferdGrast",
-     "type": "moebel",
-     "x": 960,
-     "y": 288,
-     "width": 28,
-     "height": 28,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 308
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.7
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "../##"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "......../......../......../......../#####.../##..#.../......../........"
       }
      ]
     },

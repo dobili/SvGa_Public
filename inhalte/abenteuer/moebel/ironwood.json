@@ -1502,8 +1502,8 @@
         "........",
         "........",
         "........",
-        "........",
-        "........",
+        "..####..",
+        ".######.",
         "########",
         "########",
         "########",
@@ -1513,7 +1513,8 @@
         "########",
         "########",
         ".######."
-      ]
+      ],
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "iw5AutoB": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Car_Down_4.png",
@@ -3052,15 +3053,17 @@
       "blick": "unten",
       "zustand": "neu",
       "stil": "modern",
+      "sortierlinie": 76,
+      "beschreibung": "Graham Hales schwarzer Wagen (LimeZu Car_Down_7 schwarz lackiert, flach 8.12.2026, werkzeuge/schluss_flach_0812.py; Ironwood, Spieltest Akt 2 abends, 028)",
       "maske_fein": [
         "............",
         "............",
         "............",
         "............",
         "............",
-        "............",
-        "............",
-        "............",
+        "....###.....",
+        "...######...",
+        "..#######...",
         "..########..",
         "..########..",
         "..########..",
@@ -3074,8 +3077,7 @@
         "..########..",
         "....####...."
       ],
-      "sortierlinie": 76,
-      "beschreibung": "Graham Hales schwarzer Wagen (LimeZu Car_Down_7 schwarz lackiert, flach 8.12.2026, werkzeuge/schluss_flach_0812.py; Ironwood, Spieltest Akt 2 abends, 028)"
+      "maske_fein_von_hand": "Fuß nach feinmasken.py; seit 27.12.2026 sperrt auch der Aufbau ab 16 px unter der Dachkante (fahrzeugsperre.py)"
     },
     "iw33GleisbrueckeKanal": {
       "quelle": "spiel/eigene/gleisbruecke_kanal.png",

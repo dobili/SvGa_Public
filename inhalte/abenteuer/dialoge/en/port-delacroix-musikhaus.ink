@@ -68,7 +68,6 @@ Up on the roof, the workers are hammering. #sprecher:erzaehler
 -> END
 
 === schild_aufhaengen ===
-~ musikhausOffen = true
 The roof is new. Tables stand in the hall, on each one a board from somewhere in town. #sprecher:erzaehler
 In the corner, Henri's piano gleams. Instruments hang on the wall again, guitars and a violin, and the crates are unpacked. #sprecher:erzaehler
 The sign leans against the north wall, a stepladder beside it. Miss Odile, Remy, Lou and Henri gather around you. #sprecher:erzaehler #gehe:odile>held;remy>held;lou>held;henri>held
@@ -82,6 +81,9 @@ You gathered the boards. The first one is yours. #sprecher:odile #stimmung:laech
 {not abschiedGesehen:
     My father tuned pianos for this house. Now someone plays here again. #sprecher:ambrose #stimmung:froh
 }
+// Befund des Autors (27.12.2026): Das Schild blieb am Boden liegen. Die Variable steht jetzt am Ende, damit sich
+// die Karte gleich nach dem Gespräch neu aufstellt und das Schild an der Wand hängt.
+~ musikhausOffen = true
 -> END
 
 === schild_offen ===
@@ -95,7 +97,13 @@ You gathered the boards. The first one is yours. #sprecher:odile #stimmung:laech
 {
 - not musikhausOffen:
     // Plausibilität Nebenquests (11.12.2026): Mabel steht draußen auf der Straße (Szene port-delacroix-aussen), nicht in der Ruine.
-    A brass player practices in front of the construction fence, her music stand battered. Inside they are still building; chess comes back once the music hall is open again. #sprecher:erzaehler
+    {simultanGedankt and nadelDesertSprings > 0:
+        // Befund des Autors (27.12.2026): Sobald der Saal fertig ist, steht auch außen das hergerichtete Haus ohne Bauzaun
+        // (Fassung port-delacroix-aussen-musikhaus-neu.json); das Schild fehlt noch, bis der Held es aufhängt.
+        In front of the freshly painted music hall a brass player practices, her music stand battered. Inside, the sign still has to go up; chess comes back once the music hall is open again. #sprecher:erzaehler
+    - else:
+        A brass player practices in front of the construction fence, her music stand battered. Inside they are still building; chess comes back once the music hall is open again. #sprecher:erzaehler
+    }
     Then we play Chess960. The pieces stand differently every time, like a new piece of music. Come back when we open. #sprecher:blaeser #stimmung:froh #brett:schach960
     -> END
 - not blaeserGetroffen: -> blaeser_regel

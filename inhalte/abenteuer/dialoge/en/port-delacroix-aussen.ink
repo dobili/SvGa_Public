@@ -45,6 +45,9 @@ VAR ausgangPortDelacroixBatiste = ""
 VAR arceneauxGetroffen = false
 VAR nadelPortDelacroix = 0
 VAR musikhausOffen = false
+// Aus port-delacroix-turnhalle.ink und desert-springs: Saal fertig, Schild noch nicht aufgehängt. Hier nur gelesen.
+VAR simultanGedankt = false
+VAR nadelDesertSprings = 0
 VAR bayouOffen = false
 VAR hatGummistiefel = false
 VAR nadelSummitCity = 0
@@ -425,6 +428,10 @@ I've got cards too. The proceeds go to the music hall. #sprecher:arceneaux #stim
 {
 - musikhausOffen:
     The construction fence is gone. A new sign hangs on the music hall, and someone is playing inside. #sprecher:erzaehler #schwenk:44,35
+- simultanGedankt and nadelDesertSprings > 0:
+    // Befund des Autors (27.12.2026): Sobald der Saal fertig ist, steht auch außen das hergerichtete Haus ohne Bauzaun
+    // (Fassung port-delacroix-aussen-musikhaus-neu.json); das Schild fehlt noch, bis der Held es aufhängt.
+    The construction fence is gone. The roof is new and the windows are whole again. Only the sign is still missing. #sprecher:erzaehler #schwenk:44,35
 - angesehenBauzaun:
     {tageszeit == "nacht":Behind the construction fence it's quiet. The hammering starts again tomorrow.|Behind the construction fence someone is hammering. The music hall is coming back.} #sprecher:erzaehler
 - else:

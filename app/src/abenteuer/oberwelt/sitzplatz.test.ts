@@ -260,6 +260,32 @@ describe("Einzelsitz breiter als eine Kachel (Wards Ohrensessel, Verdeckungsfoto
   });
 });
 
+describe("Sessel von der Seite (Befund des Autors 27.12.2026, Hütte Summit City)", () => {
+  // Dieselben Zahlen wie test_abenteuer_stationslage.py.
+  const sessel = {
+    name: "sc27OhrensesselBlickRechts",
+    x: 96,
+    y: 80,
+    breite: 32,
+    hoehe: 32,
+    tiefe: 104,
+    einzeln: true,
+    blick: "rechts",
+    sichtbar: { x: 98, y: 84, breite: 19, hoehe: 27 },
+  } as const;
+
+  it("Knie an der Armlehne, Rücken vor der Lehne", () => {
+    expect(sitzlage({ ...sessel, sitzkante: 0.67 }, { x: 6, y: 6 }, K, "rechts")).toMatchObject({
+      dx: 7,
+      dy: -5,
+    });
+  });
+
+  it("ohne Sitzkante im Katalog wie bisher (Schulstuhl von der Seite)", () => {
+    expect(sitzlage(sessel, { x: 6, y: 6 }, K, "rechts")).toMatchObject({ dx: 4, dy: -1 });
+  });
+});
+
 describe("Sitzen am Boden (Lily auf dem Bordstein)", () => {
   it("ohne Sitzmöbel: keine Lage auf einem Möbel, dafür BODENSITZ ohne Verschiebung", () => {
     expect(sitzlageAuf([], { x: 14, y: 24 }, 16)).toBeNull();

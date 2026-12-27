@@ -67,7 +67,9 @@
         "#####...",
         ".####...",
         "....#..."
-      ]
+      ],
+      "sitzkante": 0.67,
+      "vordergrund": {"seite": 0.67}
     },
     "sc15OhrensesselBlickLinks": {
       "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Black_Shadow_Singles/14_Basement_Black_Shadow_Singles_16x16/Basement_Shadow_Singles_213.png",
@@ -91,7 +93,9 @@
         "...#####",
         "...####.",
         "...#...."
-      ]
+      ],
+      "sitzkante": 0.67,
+      "vordergrund": {"seite": 0.67}
     },
     "scFelsGross": {
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Rock_Big_16x16.png",
@@ -1565,7 +1569,9 @@
         "unten": "spiel/eigene/ohrensessel_gruen_unten.png"
       },
       "hinweis": "Ohrensessel dunkelgrün statt bonbonrosa (Kartenblick K4) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
-      "sortierlinie": 24
+      "sortierlinie": 24,
+      "sitzkante": 0.67,
+      "vordergrund": {"seite": 0.67}
     },
     "sc27OhrensesselBlickLinks": {
       "quelle": "spiel/eigene/ohrensessel_gruen_links.png",
@@ -1591,7 +1597,9 @@
         "unten": "spiel/eigene/ohrensessel_gruen_unten.png"
       },
       "hinweis": "Ohrensessel dunkelgrün statt bonbonrosa (Kartenblick K4) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
-      "sortierlinie": 24
+      "sortierlinie": 24,
+      "sitzkante": 0.67,
+      "vordergrund": {"seite": 0.67}
     },
     "sc01Stadel": {
       "quelle": "spiel/eigene/stadel.png",

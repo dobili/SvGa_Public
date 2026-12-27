@@ -10,6 +10,8 @@ export interface Einmalklang {
   readonly versatz: number;
   /** Anteil der Lautstärke, 0 bis 1. */
   readonly pegel: number;
+  /** Sekunden zum Einblenden; 0 für einen Klang, dessen Anschlag zu hören sein soll. */
+  readonly einblenden?: number;
 }
 
 /** Einblenden (Sekunden), damit es mitten in der Datei nicht knackt. */
@@ -22,8 +24,10 @@ export function klangziel(ctx: BaseAudioContext, ziel: AudioNode, wie?: Einmalkl
   if (!wie) return ziel;
   const regler = ctx.createGain();
   const jetzt = ctx.currentTime;
-  regler.gain.setValueAtTime(STILLE, jetzt);
-  regler.gain.exponentialRampToValueAtTime(Math.max(STILLE, wie.pegel), jetzt + BEGINN_S);
+  const einblenden = wie.einblenden ?? BEGINN_S;
+  const pegel = Math.max(STILLE, wie.pegel);
+  regler.gain.setValueAtTime(einblenden > 0 ? STILLE : pegel, jetzt);
+  if (einblenden > 0) regler.gain.exponentialRampToValueAtTime(pegel, jetzt + einblenden);
   regler.connect(ziel);
   return regler;
 }

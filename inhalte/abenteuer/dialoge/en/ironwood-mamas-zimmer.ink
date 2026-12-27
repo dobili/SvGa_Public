@@ -127,7 +127,7 @@ What else. #sprecher:ambrose #stimmung:laechelt
     -> END
 }
 ~ medailleGesehen = true
-A medal hangs on the wall from a blue ribbon. Silver. #sprecher:erzaehler
+A medal hangs on the wardrobe from a blue ribbon. Silver. #sprecher:erzaehler
 {ambroseDa():
     Silver. A defeat you hang on the wall is a brave one. #sprecher:ambrose #stimmung:laechelt
 }

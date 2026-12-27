@@ -31,13 +31,15 @@
       "moebel": "iw9FotoBahnhofA",
       "feld": [7, 1],
       "an_wand": true,
-      "versatz": [8, 4]
+      "versatz": [8, 4],
+      "massstab": 0.85
     },
     {
       "moebel": "rv5Bahnhofsuhr",
       "feld": [9, 1],
       "an_wand": true,
-      "versatz": [8, 5]
+      "versatz": [8, 4],
+      "massstab": 0.85
     },
     {
       "moebel": "cc4Fahrplan",
@@ -91,19 +93,22 @@
       "moebel": "iw9FotoBrueckeA",
       "feld": [15, 1],
       "an_wand": true,
-      "versatz": [0, 4]
+      "versatz": [0, 4],
+      "massstab": 0.85
     },
     {
       "moebel": "iw9FotoWerkA",
       "feld": [17, 1],
       "an_wand": true,
-      "versatz": [0, 4]
+      "versatz": [0, 4],
+      "massstab": 0.85
     },
     {
       "moebel": "iw9FotoArbeiterA",
       "feld": [19, 1],
       "an_wand": true,
-      "versatz": [0, 4]
+      "versatz": [0, 4],
+      "massstab": 0.85
     },
     {
       "moebel": "iw8Infotafel",

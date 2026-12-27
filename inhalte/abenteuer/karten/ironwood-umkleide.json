@@ -777,7 +777,7 @@
      "name": "mf5Handwaschbecken",
      "type": "moebel",
      "x": 112,
-     "y": 48,
+     "y": 43,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -786,7 +786,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 56
+       "value": 51
       },
       {
        "name": "kollision",

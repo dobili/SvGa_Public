@@ -93,7 +93,7 @@ VAR arenaGesehen = false
 Ihr schlaft eine Nacht unter den Riesenbäumen. #sprecher:erzaehler #uhr:nacht #szenenbild:sternenhimmel
 Das Camp liegt zwischen den Bäumen. Zelte in einer Reihe, Blockhütten, in der Mitte der Feuerplatz. #sprecher:erzaehler #musik:pinewood #geraeusch:camp #schwenk:pwZeltGruen #uhr:tag+1 #szenenbild:aus
 Unten liegt der See, mit Stegen und einem Boot. #sprecher:erzaehler #schwenk:pw7Bootssteg3
-Ein Schild aus einem halben Baumstamm: „Pinewood Camp. Schach, Schwimmen, Schlafen. In dieser Reihenfolge.“ #sprecher:erzaehler #bild:schild_camp
+Ein Schild aus einem halben Baumstamm: „Pinewood Camp. Schach, Schwimmen, Schlafen. In dieser Reihenfolge.“ #sprecher:erzaehler #bild:schild_camp #schwenk:pw27SchildCamp
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 32): im Bild sind nur wenige Kinder.
 Kinder aus dem ganzen Staat sind hier. Ein paar davon kennst du. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Die Marshmallow-Maschine steht jetzt auf der Karte (rq12MarshmallowMaschine, 30,17).

@@ -562,6 +562,11 @@
     {
       "moebel": "cp14KanuKieloben",
       "feld": [40, 31]
+    },
+    {
+      "moebel": "pw27SchildCamp",
+      "feld": [30, 11],
+      "hinweis": "am Weg zum Feuerplatz (Ankunftsbild schild_camp)"
     }
   ],
   "ausloeser": [

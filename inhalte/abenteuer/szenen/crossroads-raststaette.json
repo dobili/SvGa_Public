@@ -201,26 +201,29 @@
     },
     {
       "moebel": "rq12AufstellerSchild",
-      "auf": "vtR",
-      "versatz": [0, -4]
+      "auf": "vtM2",
+      "versatz": [4, -6]
     },
     {
       "moebel": "cr12Glasdrache",
       "feld": [0, 0],
       "auf": "vtL",
-      "versatz": [10, -3]
+      "versatz": [13, -6],
+      "massstab": 0.7
     },
     {
       "moebel": "ccSchachbrettKlein",
       "feld": [0, 0],
       "auf": "vtM1",
-      "versatz": [-8, -5]
+      "versatz": [-7, -6],
+      "massstab": 0.8
     },
     {
       "moebel": "cr12KisteMaerchenfiguren",
       "feld": [0, 0],
-      "auf": "vtM2",
-      "versatz": [0, -4]
+      "auf": "vtM1",
+      "versatz": [6, -6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv9Figurentruhe",
@@ -306,12 +309,13 @@
     {
       "moebel": "cr12Reisebrett",
       "auf": "vtL",
-      "versatz": [-3, -6]
+      "versatz": [2, -6]
     },
     {
       "moebel": "cr12Holzente",
       "auf": "vtM0",
-      "versatz": [-3, -4]
+      "versatz": [-1, -6],
+      "massstab": 0.75
     },
     {
       "moebel": "cr12Postkartenwand",

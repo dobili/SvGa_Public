@@ -3,11 +3,12 @@
  * echten Spieltexte: genug Varianten je Gruppe, eigene Zeilen vor dem Temperament.
  */
 import { describe, expect, it } from "vitest";
+import { AMBROSEAUSLOESER } from "../regeln/ambroseambrett";
 import { TEMPERAMENTE } from "../regeln/tischgespraech";
 import { tSpiel } from "../texte/texte";
 import { spruchzeilen } from "./spruchkarte";
 import { schutzengeltext } from "./tischsprecher";
-import { ambrosetext, tischtext, varianten } from "./tischtexte";
+import { ambrosekommentar, ambrosetext, tischtext, varianten } from "./tischtexte";
 import type { Gegnerdaten } from "../daten/laden";
 
 const PARTIE = ["beginn", "schlaegtFigur", "verliertFigur", "schach", "gibtSchach", "rochade"];
@@ -45,10 +46,43 @@ describe("Texte des Tischgesprächs", () => {
     );
   });
 
-  it("Ambrose hat Zeilen zu Rückstand, Zeitnot, Fehler und Hinweis", () => {
-    for (const e of ["hinten", "zeitnot", "falsch", "hinweis"]) {
+  it("Ambrose hat in den Rätseln Zeilen zu Fehler und Hinweis", () => {
+    for (const e of ["falsch", "hinweis"]) {
       expect(ambrosetext(e, 0, "p")?.text.length).toBeGreaterThan(0);
     }
+  });
+
+  it("Ambrose hat in der Partie je Auslöser und Akt mindestens sechs Sätze und eine Stimmung", () => {
+    for (const a of AMBROSEAUSLOESER) {
+      for (const akt of [1, 2, 3, 4]) {
+        const gruppe = `tisch.ambrose.${a}.akt${akt}`;
+        expect(varianten(gruppe).length, gruppe).toBeGreaterThanOrEqual(6);
+        const kommentar = ambrosekommentar(a, akt, "p", "Spanische Partie");
+        expect(kommentar?.stimmung, gruppe).not.toBeNull();
+        expect(kommentar?.text, gruppe).not.toContain("{");
+      }
+      // Die alten Zeilen ohne Akt enthielten Tipps („Was hängt drüben?“).
+      expect(varianten(`tisch.ambrose.${a}`), a).toEqual([]);
+    }
+  });
+
+  it("Ambrose wiederholt keinen Satz, solange es in der Gruppe andere gibt", () => {
+    const gemerkt: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      const satz = ambrosekommentar("rochade", 1, `partie-${i}`, null, gemerkt);
+      gemerkt.push(satz?.schluessel ?? "");
+    }
+    expect(new Set(gemerkt).size).toBe(6);
+    // Alle sechs waren dran: Jetzt kommt der älteste.
+    expect(ambrosekommentar("rochade", 1, "p", null, gemerkt)?.schluessel).toBe(gemerkt[0]);
+  });
+
+  it("Ambrose nennt eine Eröffnung nur mit kurzem Namen", () => {
+    expect(ambrosekommentar("eroeffnung", 1, "p", "Spanische Partie")?.text).toMatch(
+      /^Spanische Partie\. /,
+    );
+    expect(ambrosekommentar("eroeffnung", 1, "p", null)).toBeNull();
+    expect(ambrosekommentar("eroeffnung", 1, "p", "x".repeat(31))).toBeNull();
   });
 });
 

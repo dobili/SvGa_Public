@@ -1,5 +1,17 @@
 {
   "moebel": {
+    "hb27Ritzbrett": {
+      "quelle": "spiel/eigene/ritzbrett.png",
+      "breite": 24,
+      "hoehe": 10,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "liegt nur auf dem Felsentisch",
+      "beschreibung": "In den Fels geritztes Schachbrett, halb verwittert, für den roten Felsentisch wds6SteinRot (Befund 9 des Autors, 27.12.2026; von Hand gezeichnet, werkzeuge/befunde_2712.py)"
+    },
     "heSchulbus": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/10_Vehicles_Singles_16x16/ME_Singles_Vehicles_16x16_Bus_Left_1.png",
       "lauf": "waagrecht",

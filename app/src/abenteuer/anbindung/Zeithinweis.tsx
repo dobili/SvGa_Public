@@ -12,13 +12,15 @@
  * schutzengelGesperrt), vor der ersten Clubnadel, gegen sich selbst am Reisebrett und in Zeitnot
  * unter 30 Sekunden (dann spricht schon das Tischgespräch). Am Ende einer Schnellschach-Partie
  * mit Zeitwahl, die nach der genutzten Zeit als Blitz zählt, sagt er das einmal
- * (regeln/zeitklassenwertung.ts; so wird sie auch gewertet).
+ * (regeln/zeitklassenwertung.ts; so wird sie auch gewertet). Die Einstellung „Ambrose am Brett: still“
+ * schaltet nur die Hinweise im Lauf der Partie ab: Der Satz am Ende erklärt die Wertung.
  * Abhängigkeiten: regeln/zeithinweis.ts, regeln/zeithinweis-lage.ts, regeln/schutzengel.ts,
  * regeln/abwesenheit.ts, anbindung/tischsprecher.ts, spiel/partie.ts.
  */
 import { useEffect, useRef } from "react";
+import { useEinstellungen } from "../../app/einstellungen";
 import { stellungen, type Partie } from "../../spiel/partie";
-import { UEBUNGSPARTIE_AMBROSE } from "../regeln/abwesenheit";
+import { ambroseSpieltSelbst } from "../regeln/abwesenheit";
 import { schutzengelGesperrt } from "../regeln/schutzengel";
 import {
   genutztAusRestzeiten,
@@ -35,6 +37,7 @@ import { wertungstempo } from "../../spiel/elomodell";
 import { uhrbilanzAus } from "./partieergebnis";
 import { tSpiel } from "../texte/texte";
 import { useAbenteuerstand } from "./dienste";
+import { useBegegnung } from "./useBegegnung";
 import { useTischblasen } from "./tischkontext";
 import { ambrosezeile } from "./tischsprecher";
 
@@ -171,12 +174,14 @@ export function Zeithinweis({ partie }: { readonly partie: Partie }) {
   const messung = useRef<Messung | null>(null);
   const variablen = stand?.dialogvariablen ?? {};
   const begegnung = partie.einstellung.abenteuer?.kennung ?? "";
+  const gegner = useBegegnung(begegnung)?.gegner ?? "";
   // Nur ganze Partien: In einer kurzen Form (zehn Züge bis zur Wertung) käme der Hinweis
   // frühestens mit dem letzten Zug und gleich danach der Ausklang (Test, 19.11.2026).
+  const { ambroseambrett } = useEinstellungen();
   const aktiv =
     partie.einstellung.uhr !== null &&
     !partie.einstellung.abenteuer?.kurzform &&
-    begegnung !== UEBUNGSPARTIE_AMBROSE &&
+    !ambroseSpieltSelbst(gegner) &&
     zeithinweiseFreigeschaltet(variablen) &&
     !schutzengelGesperrt(variablen, begegnung) &&
     !ambroseSchweigtAmBrett(begegnung);
@@ -192,7 +197,7 @@ export function Zeithinweis({ partie }: { readonly partie: Partie }) {
     if (zuege <= m.abZug + m.echteWahl.length) return;
     nimmZugAuf(m, partie, rest);
     const art = faelligerHinweis(m, partie, rest);
-    if (!art) return;
+    if (!art || ambroseambrett === "still") return;
     const satz = zeithinweisSatz(partie.id, m.bisherige);
     m.letzterHinweis = zuege;
     m.bisherige += 1;

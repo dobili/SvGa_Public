@@ -12,7 +12,13 @@
  */
 import type { Color } from "chessops/types";
 import { gegner, type Stellung } from "../../schach/stellung";
-import { material, materialbilanz, stellungspaar, type Partieverlauf } from "./partiemomente";
+import {
+  bilanzen,
+  material,
+  stellungspaar,
+  unterschiedHaelt,
+  type Partieverlauf,
+} from "./partiemomente";
 
 /** Ereignisse der Partie, nach Wichtigkeit geordnet (das erste zutreffende zählt je Halbzug). */
 export const PARTIEEREIGNISSE = [
@@ -61,9 +67,10 @@ const ROCHADEWEITE = 2;
 const LINIEN = 8;
 /**
  * Bis zu diesem Halbzug gilt ein Rückstand gegen einen Fallensteller als Eröffnungsfalle: zehn Züge
- * je Seite, so lang wie die üblichen Fallen (Stafford, Englund, Wayward Queen, Halloween).
+ * je Seite, so lang wie die üblichen Fallen (Stafford, Englund, Wayward Queen, Halloween), und zwei
+ * Halbzüge, bis der Rückstand zählt.
  */
-const FALLE_BIS_HALBZUG = 20;
+const FALLE_BIS_HALBZUG = 22;
 
 /** Wie viel Material verlor `farbe` mit dem Halbzug (Bauerneinheiten)? */
 function verlust(vor: Stellung, nach: Stellung, farbe: Color): number {
@@ -80,21 +87,29 @@ function rochiert(vor: Stellung, nach: Stellung, farbe: Color): boolean {
   );
 }
 
-/** Verschwand ein Bauer der ziehenden Seite? Das geht nur durch Umwandlung. */
-function wandeltUm(vor: Stellung, nach: Stellung, farbe: Color): boolean {
-  return nach.brett.pieces(farbe, "pawn").size() < vor.brett.pieces(farbe, "pawn").size();
+/**
+ * Wurde ein Bauer der ziehenden Seite zur Dame? Ein Bauer weniger und eine Dame mehr.
+ * Warum beides: Im Atomschach verschwindet auch der schlagende Bauer, und die Sätze zur Umwandlung
+ * sprechen von der Dame; ein neuer Springer oder Turm bleibt deshalb ohne Satz.
+ */
+function wirdDame(vor: Stellung, nach: Stellung, farbe: Color): boolean {
+  const zahl = (s: Stellung, rolle: "pawn" | "queen") => s.brett.pieces(farbe, rolle).size();
+  return zahl(nach, "pawn") < zahl(vor, "pawn") && zahl(nach, "queen") > zahl(vor, "queen");
 }
 
-/** Liegt der Held mit Halbzug `h` zum ersten Mal in der Partie so weit vorn (oder hinten)? */
+/**
+ * Hält mit Halbzug `h` zum ersten Mal in der Partie ein so großer Vorsprung (oder Rückstand) des
+ * Helden? Erst zwei Halbzüge nach dem Schlag, damit kein Abtausch zählt (partiemomente.ts,
+ * unterschiedHaelt). Sonderfälle: Beginnt die Partie schon so, zählt es nie; im Räuberschach auch
+ * nicht, dort ist weniger Material gut.
+ */
 function erstmals(verlauf: Partieverlauf, h: number, richtung: 1 | -1): boolean {
-  for (let i = 0; i <= h; i++) {
-    const s = stellungspaar(verlauf, Math.max(i, 1));
-    if (!s) return false;
-    const stellung = i === 0 ? s.vor : s.nach;
-    const ueber = richtung * materialbilanz(stellung, verlauf.held) >= VORSPRUNG;
-    if (ueber) return i === h;
-  }
-  return false;
+  if (verlauf.ohneSchach === true) return false;
+  if (richtung * (bilanzen(verlauf)[0] ?? 0) >= VORSPRUNG) return false;
+  const haelt = (i: number) => unterschiedHaelt(verlauf, i, { ab: VORSPRUNG, richtung });
+  if (!haelt(h)) return false;
+  for (let i = 1; i < h; i++) if (haelt(i)) return false;
+  return true;
 }
 
 /**
@@ -131,7 +146,7 @@ export function trifftZu(ereignis: Partieereignis, verlauf: Partieverlauf, h: nu
     case "vorne":
       return erstmals(verlauf, h, 1);
     case "umwandlung":
-      return wandeltUm(s.vor, s.nach, ziehend);
+      return wirdDame(s.vor, s.nach, ziehend);
     case "schlaegtFigur":
       return !heldZog && verlust(s.vor, s.nach, verlauf.held) >= LEICHTFIGUR;
     case "verliertFigur":
@@ -155,7 +170,7 @@ export function trifftZu(ereignis: Partieereignis, verlauf: Partieverlauf, h: nu
  * Das wichtigste Ereignis des Halbzugs `h` (1-basiert) oder null.
  *
  * Warum nur eines: Je Halbzug spricht höchstens eine Figur; die Ordnung in PARTIEEREIGNISSE sagt,
- * was zählt (ein Rückstand ist wichtiger als das Schach, mit dem er entstand).
+ * was zählt (ein Rückstand ist wichtiger als ein Schach).
  * Beispiel: Der Gegner schlägt mit Sxe5 einen Springer → „schlaegtFigur“; der Held rochiert kurz →
  * „rochade“. Sonderfall: Gegner der Bilanz ist immer der Held (`vorne`: der Held liegt vorn). Gegen
  * einen Fallensteller wird ein Rückstand in den ersten zehn Zügen, den sein Zug bringt, zu „falle“.

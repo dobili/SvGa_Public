@@ -13,6 +13,9 @@ einem anderen Teil) zählen nicht, ebenso Teile, deren Fuß ein ``zuschnitt`` un
 Messen: ``python -m pipeline.abenteuer.untergrund --messen PRIVAT`` setzt ``untergrund`` im Katalog
 aus der Farbe der unteren zwei Bildreihen (mindestens ``ANTEIL`` der Bildpunkte grün oder blau, über
 mindestens ``BREIT`` der Bildbreite); Fehlgriffe stehen mit Grund in ``KEIN_FUSS``.
+Dazu (Befund des Autors, 27.12.2026, Summit City: blaue Wildblumen halb auf dem Pflasterweg): Pflanzen
+ohne eigenes Beet wachsen nicht aus Pflaster, Platten oder Asphalt (``pflanzen_auf_pflaster``). Blumen
+und Gras dürfen den Belag mit keiner Kachel berühren, Büsche und Bäume nicht mehrheitlich.
 Aufruf: ``python -m pipeline.abenteuer.untergrund [--alle]``. Dauertest mit Obergrenze in
 ``pipeline/tests/test_abenteuer_querschnitt.py`` (Ziel 0). Ausnahmen mit Grund in ``AUSNAHMEN``.
 """
@@ -20,6 +23,7 @@ Aufruf: ``python -m pipeline.abenteuer.untergrund [--alle]``. Dauertest mit Ober
 import argparse
 import colorsys
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -61,6 +65,37 @@ KLASSE = {
 }  # fmt: skip
 # (Szenenanfang, Möbel) → Grund.
 AUSNAHMEN: dict[tuple[str, str], str] = {}
+
+# Pflanzen auf gebautem Belag: Arten, Beläge und Bilder, die ihr Beet mitbringen (am Bild angesehen).
+ZARTE_PFLANZEN = {"blume", "gras"}
+ZARTER_NAME = re.compile(r"blume|gras(?!insel)|farn|kraut", re.I)  # viele Büschel tragen die Art „deko“
+TOPF = re.compile(r"kuebel|beet|topf|kasten|vase|strauss|kranz", re.I)
+PFLANZEN = ZARTE_PFLANZEN | {"pflanze", "busch", "baum", "farn", "schilf"}
+BELAG = {
+    "pflaster", "pflasterWeich", "pflasterNass", "asphalt", "asphaltMitte", "asphaltMitteSenkrecht",
+    "platten", "stein", "landstrasse",
+}  # fmt: skip
+MIT_BEET: dict[str, str] = {
+    "lpLinde": "Baumscheibe mit Steinrand im Bild",
+    "ntKahlLinde": "Baumscheibe mit Steinrand im Bild",
+    "ntKahlCity9": "eingefasstes Beet im Bild",
+    "ntKahlCity14": "eingefasstes Beet im Bild",
+    "cc4Hecke": "geschnittene Hecke mit eigenem Fuß, säumt den Weg",
+    "cc8HeckeSenkrecht": "geschnittene Hecke mit eigenem Fuß, säumt den Weg",
+}
+# (Szene, Möbel, Feld) → Grund: noch offen, die Liste wird nur kürzer.
+OFFEN: dict[tuple[str, str, tuple[int, int]], str] = {
+    (
+        "capital-arena-innenstadt",
+        "ntLaubbaum",
+        (27, 51),
+    ): "Straßenbaum ohne Baumscheibe: Vorschlag 27.12.2026",
+    (
+        "capital-arena-innenstadt",
+        "ntLaubbaum",
+        (49, 51),
+    ): "Straßenbaum ohne Baumscheibe: Vorschlag 27.12.2026",
+}
 
 
 def boden_an(szene: dict, zeilen: list[str], x: int, y: int) -> str | None:
@@ -120,12 +155,41 @@ def pruefe_szene(name: str, szene: dict, katalog: dict, rahmen: dict) -> list[st
     return befunde
 
 
+def pflanzen_auf_pflaster(name: str, szene: dict, katalog: dict, rahmen: dict) -> list[str]:
+    """Pflanzen ohne Beet, deren Fuß auf gebautem Belag steht (nur außen).
+
+    Beispiel: wg4Wildblumen auf (44, 20), halb auf dem Pflasterweg zur Talstation → Befund.
+    """
+    if szene.get("art") != "aussen":
+        return []
+    zeilen, befunde = raster(szene), []
+    gesetzt, _ = platziere(szene, katalog)
+    auf = {o.get("id", f"{o['moebel']}@{i}") for i, o in enumerate(szene.get("objekte", [])) if o.get("auf")}
+    for s in gesetzt:
+        angabe, feld = katalog[s["name"]], (s["x"] // K, s["y"] // K)
+        zart = angabe.get("art") in ZARTE_PFLANZEN or bool(ZARTER_NAME.search(s["name"]))
+        if not zart and angabe.get("art") not in PFLANZEN:
+            continue
+        if s["name"] in MIT_BEET or TOPF.search(s["name"]) or s["id"] in auf:
+            continue
+        if (name, s["name"], feld) in OFFEN:
+            continue
+        kacheln = fusskacheln(s, angabe, rahmen_von(s["name"], angabe, rahmen))
+        felder = [(x, y) for x, y in kacheln if 0 <= y < len(zeilen) and 0 <= x < len(zeilen[0])]
+        belag = [(x, y) for x, y in felder if boden_an(szene, zeilen, x, y) in BELAG]
+        erlaubt = 0 if zart else len(felder) / 2
+        if len(belag) > erlaubt:
+            befunde.append(f"{s['name']} auf {feld} wächst aus dem Belag bei {belag[0]}")
+    return befunde
+
+
 def pruefe() -> list[str]:
     """Alle Befunde, je Zeile „Szene: Befund“."""
     katalog, rahmen, befunde = lade_moebel(), lade_rahmen(), []
     for pfad in sorted(SZENEN.glob("*.json")):
         szene = json.loads(pfad.read_text(encoding="utf-8"))
         befunde += [f"{pfad.stem}: {b}" for b in pruefe_szene(pfad.stem, szene, katalog, rahmen)]
+        befunde += [f"{pfad.stem}: {b}" for b in pflanzen_auf_pflaster(pfad.stem, szene, katalog, rahmen)]
     return befunde
 
 

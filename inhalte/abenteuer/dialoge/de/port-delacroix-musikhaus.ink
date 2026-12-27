@@ -76,7 +76,6 @@ Oben auf dem Dach hämmern die Handwerker. #sprecher:erzaehler
 -> END
 
 === schild_aufhaengen ===
-~ musikhausOffen = true
 Das Dach ist neu. Im Saal stehen Tische, auf jedem eines der Bretter aus der Stadt. #sprecher:erzaehler
 In der Ecke glänzt Henris Klavier. An der Wand hängen wieder Instrumente, Gitarren und eine Geige, die Kisten sind ausgepackt. #sprecher:erzaehler
 // Befund des Autors (12.12.2026): Tür, Leiter und „Jemand“ waren auf der Karte nicht zu sehen. Schild und
@@ -92,6 +91,9 @@ Du hast die Bretter gesammelt. Das erste gehört dir. #sprecher:odile #stimmung:
 {not abschiedGesehen:
     Mein Vater hat für dieses Haus Klaviere gestimmt. Jetzt spielt hier wieder jemand. #sprecher:ambrose #stimmung:froh
 }
+// Befund des Autors (27.12.2026): Das Schild blieb am Boden liegen. Die Variable steht jetzt am Ende, damit sich
+// die Karte gleich nach dem Gespräch neu aufstellt und das Schild an der Wand hängt.
+~ musikhausOffen = true
 -> END
 
 === schild_offen ===
@@ -105,7 +107,13 @@ Du hast die Bretter gesammelt. Das erste gehört dir. #sprecher:odile #stimmung:
 {
 - not musikhausOffen:
     // Plausibilität Nebenquests (11.12.2026): Mabel steht draußen auf der Straße (Szene port-delacroix-aussen), nicht in der Ruine.
-    Vor dem Bauzaun übt eine Bläserin, ihr Notenpult ist verbeult. Drinnen wird noch gebaut; Schach gibt es erst, wenn das Musikhaus wieder offen ist. #sprecher:erzaehler
+    {simultanGedankt and nadelDesertSprings > 0:
+        // Befund des Autors (27.12.2026): Sobald der Saal fertig ist, steht auch außen das hergerichtete Haus ohne Bauzaun
+        // (Fassung port-delacroix-aussen-musikhaus-neu.json); das Schild fehlt noch, bis der Held es aufhängt.
+        Vor dem frisch gestrichenen Musikhaus übt eine Bläserin, ihr Notenpult ist verbeult. Drinnen fehlt noch das Schild; Schach gibt es erst, wenn das Musikhaus wieder offen ist. #sprecher:erzaehler
+    - else:
+        Vor dem Bauzaun übt eine Bläserin, ihr Notenpult ist verbeult. Drinnen wird noch gebaut; Schach gibt es erst, wenn das Musikhaus wieder offen ist. #sprecher:erzaehler
+    }
     // Frühe Varianten (Wunsch des Autors, 12.12.2026): Die Variante hat schon vor der Eröffnung einen Namen.
     Wir spielen dann Schach960. Die Figuren stehen jedes Mal anders, wie ein neues Stück. Komm wieder, wenn wir aufmachen. #sprecher:blaeser #stimmung:froh #brett:schach960
     -> END

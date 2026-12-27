@@ -9,8 +9,18 @@
  * nach dem Neuladen ist der Plan derselbe, ohne Speicher.
  * Leitsatz 5 (docs/spiel/19): kein Spott bei Niederlage oder nicht geschafftem Rätsel; dafür
  * sorgen die Texte, die Regeln legen nur fest, wer wann spricht.
- * Abhängigkeiten: regeln/tischereignisse.ts, regeln/partiemomente.ts (Typ des Verlaufs).
+ * Ambroses Kommentare (Abschnitt 9) stehen im selben Plan: Zu einem Ereignis spricht nur einer, er
+ * oder der Gegner (regeln/ambroseambrett.ts sagt, worüber er sprechen könnte).
+ * Abhängigkeiten: regeln/tischereignisse.ts, regeln/ambroseambrett.ts, regeln/partiemomente.ts (Typ
+ * des Verlaufs).
  */
+import {
+  ambrosechance,
+  AMBROSEREGELN,
+  brettausloeser,
+  type Ambroseausloeser,
+  type Ambroselage,
+} from "./ambroseambrett";
 import type { Gegnerrolle } from "../schnittstelle/gegnerprofil";
 import type { Partieverlauf } from "./partiemomente";
 import { tischereignis, type Partieereignis, type Tischereignis } from "./tischereignisse";
@@ -66,9 +76,6 @@ export const TISCHREGELN = {
 /** Diese Ereignisse sprechen immer: der Rückstand und das Ende der Partie. */
 const IMMER: ReadonlySet<Tischereignis> = new Set(["hinten", "sieg", "remis", "niederlage"]);
 
-/** Zu diesen Ereignissen spricht Ambrose unten (Abschnitt 3, „Wer antwortet“). */
-const AMBROSE_SPRICHT: ReadonlySet<Tischereignis> = new Set(["hinten", "zeitnot", "hinweis"]);
-
 const FNV_START = 2166136261;
 const FNV_FAKTOR = 16777619;
 const ZWEI_HOCH_32 = 4294967296;
@@ -96,48 +103,96 @@ export function festerZufall(kennung: string, teil: string): number {
 }
 
 /** Eine gesprochene Zeile im Plan der Partie. */
-export interface Tischzeile {
-  readonly halbzug: number;
-  readonly ereignis: Partieereignis;
-  readonly sprecher: "gegner" | "ambrose";
+export type Tischzeile = { readonly halbzug: number } & (
+  | { readonly sprecher: "gegner"; readonly ereignis: Partieereignis | "zeitnot" }
+  | { readonly sprecher: "ambrose"; readonly ereignis: Ambroseausloeser }
+);
+
+/** Was der Plan außer dem Verlauf braucht. */
+export interface Tischangaben {
+  /** Lage für Ambroses Kommentare; fehlt oder null: Er schweigt. */
+  readonly ambrose?: Ambroselage | null;
+  /** Nach diesem Halbzug fiel die Uhr des Helden in die Zeitnot; fehlt oder null: nie. */
+  readonly zeitnotNach?: number | null;
+}
+
+/** Der Plan im Aufbau: was gesprochen wurde und wann zuletzt. */
+class Plan {
+  readonly zeilen: Tischzeile[] = [];
+  private zuletzt = -Infinity;
+  private gezaehlt = 0;
+
+  constructor(
+    private readonly kennung: string,
+    private readonly lage: Ambroselage | null,
+  ) {}
+
+  /** Ist die Pause nach der letzten Zeile vorbei? */
+  private ruhig(h: number): boolean {
+    return h - this.zuletzt > TISCHREGELN.pauseHalbzuege;
+  }
+
+  private sprich(zeile: Tischzeile, zaehlt = true): void {
+    this.zeilen.push(zeile);
+    this.zuletzt = zeile.halbzug;
+    if (zaehlt) this.gezaehlt++;
+  }
+
+  /** Ambrose versucht es; true, wenn er spricht (dann schweigt der Gegner). */
+  ambrose(ereignis: Ambroseausloeser | null, h: number): boolean {
+    if (!ereignis || !this.lage || !this.ruhig(h)) return false;
+    if (this.gezaehlt >= TISCHREGELN.hoechstens) return false;
+    if (h < AMBROSEREGELN.abHalbzug && ereignis !== "eroeffnung") return false;
+    const seine = this.zeilen.filter((z) => z.sprecher === "ambrose");
+    if (seine.length >= AMBROSEREGELN.hoechstens) return false;
+    const letzte = seine.at(-1)?.halbzug ?? -Infinity;
+    if (h - letzte < AMBROSEREGELN.abstandHalbzuege) return false;
+    const chance = ambrosechance(ereignis, this.lage.phasen[h] ?? null);
+    if (festerZufall(this.kennung, `ambrose:${h}:${ereignis}`) >= chance) return false;
+    this.sprich({ halbzug: h, sprecher: "ambrose", ereignis });
+    return true;
+  }
+
+  /** Der Gegner spricht zu einem Ereignis des Halbzugs, wenn Pause, Höchstzahl und Zufall passen. */
+  gegner(ereignis: Partieereignis | null, h: number): void {
+    if (!ereignis || !this.ruhig(h)) return;
+    const immer = IMMER.has(ereignis);
+    const darf =
+      this.gezaehlt < TISCHREGELN.hoechstens &&
+      festerZufall(this.kennung, `${h}:${ereignis}`) < TISCHREGELN.chance;
+    if (immer || darf) this.sprich({ halbzug: h, sprecher: "gegner", ereignis }, !immer);
+  }
+
+  /** Zeitnot des Helden: Ambrose oder, wie bisher ohne Pause, der Gegner. */
+  zeitnot(h: number): void {
+    if (this.ambrose("zeitnot", h) || !zufallSprichtBei(this.kennung, "zeitnot")) return;
+    this.sprich({ halbzug: h, sprecher: "gegner", ereignis: "zeitnot" }, false);
+  }
 }
 
 /**
  * Alle Zeilen, die im bisherigen Verlauf gesprochen haben, in der Reihenfolge der Halbzüge.
  *
- * Eingaben: Verlauf, Kennung der Partie (Startwert des Zufalls), ob Ambrose da ist.
- * Ausgabe: je gesprochenem Ereignis eine Zeile des Gegners, bei `hinten` dazu eine Ambroses.
+ * Eingaben: Verlauf, Kennung der Partie (Startwert des Zufalls), Ambroses Lage und Zeitnot.
+ * Ausgabe: je Ereignis höchstens eine Zeile, von Ambrose oder vom Gegner.
  * Beispiel: Der Gegner schlägt im 9. Halbzug einen Läufer, der Zufall sagt ja → Zeile des Gegners
  * bei Halbzug 9; bis Halbzug 13 schweigt der Tisch danach.
- * Sonderfälle: `hinten` spricht immer, auch in der Pause und über der Höchstzahl.
+ * Sonderfälle: `hinten` spricht immer, auch über der Höchstzahl, nur nicht in der Pause: Der Schlag
+ * zwei Halbzüge davor hat dann schon jemand kommentiert.
  */
 export function tischplan(
   verlauf: Partieverlauf,
   kennung: string,
-  ambroseDa: boolean,
+  angaben: Tischangaben = {},
 ): readonly Tischzeile[] {
-  const plan: Tischzeile[] = [];
-  let zuletzt = -Infinity;
-  let gezaehlt = 0;
+  const lage = angaben.ambrose ?? null;
+  const plan = new Plan(kennung, lage);
   for (let h = 1; h <= verlauf.vomHelden.length; h++) {
-    const ereignis = tischereignis(verlauf, h);
-    if (!ereignis) continue;
-    const immer = IMMER.has(ereignis);
-    if (!immer && !spricht(kennung, `${h}:${ereignis}`, h - zuletzt, gezaehlt)) continue;
-    plan.push({ halbzug: h, ereignis, sprecher: "gegner" });
-    if (ambroseDa && AMBROSE_SPRICHT.has(ereignis)) {
-      plan.push({ halbzug: h, ereignis, sprecher: "ambrose" });
-    }
-    zuletzt = h;
-    if (!immer) gezaehlt++;
+    const ausloeser = lage && brettausloeser(verlauf, h, lage);
+    if (!plan.ambrose(ausloeser, h)) plan.gegner(tischereignis(verlauf, h), h);
+    if (angaben.zeitnotNach === h) plan.zeitnot(h);
   }
-  return plan;
-}
-
-/** Spricht jemand? Pause und Höchstzahl, dann der feste Zufall. */
-function spricht(kennung: string, teil: string, abstand: number, gezaehlt: number): boolean {
-  if (abstand <= TISCHREGELN.pauseHalbzuege || gezaehlt >= TISCHREGELN.hoechstens) return false;
-  return festerZufall(kennung, teil) < TISCHREGELN.chance;
+  return plan.zeilen;
 }
 
 /**
@@ -146,11 +201,6 @@ function spricht(kennung: string, teil: string, abstand: number, gezaehlt: numbe
  */
 export function zufallSprichtBei(kennung: string, teil: string): boolean {
   return festerZufall(kennung, teil) < TISCHREGELN.chance;
-}
-
-/** Spricht Ambrose zu diesem Ereignis unten? (Ohne `falsch`: das zählt erst beim zweiten Mal.) */
-export function ambroseSprichtZu(ereignis: Tischereignis): boolean {
-  return AMBROSE_SPRICHT.has(ereignis);
 }
 
 /** Ab so vielen falschen Antworten in Folge spricht Ambrose (Abschnitt 3). */

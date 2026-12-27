@@ -19,6 +19,9 @@ export const FASSUNGEN: readonly string[] = [
   "muede",
   // Ambrose starrt gebannt auf den Bildschirm des Konzerns (Gemini-Einzelporträt, 14.11.2026).
   "gebannt",
+  // Nur Ambroses Gesicht beim Blick zum Coach (anbindung/Coachblick.tsx), deutlicher als im Gespräch.
+  "blickLaechelt",
+  "blickBesorgt",
 ];
 
 /** camelCase als kebab-case: „lachtOhneSpott“ → „lacht-ohne-spott“. */

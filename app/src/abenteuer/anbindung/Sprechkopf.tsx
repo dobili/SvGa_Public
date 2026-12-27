@@ -61,7 +61,7 @@ function useZeilenzeit(
   useEffect(() => {
     if (!zeile) return;
     const seiten = feld.current ? seitenzahl(feld.current) : 1;
-    const uhr = window.setTimeout(weiter, seitendauer(zeile.text, seiten));
+    const uhr = window.setTimeout(weiter, zeile.dauerMs ?? seitendauer(zeile.text, seiten));
     return () => window.clearTimeout(uhr);
     // Neu je Zeile und je Seite; `weiter` ist bei jedem Zeichnen neu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -138,7 +138,7 @@ export function Sprechkopf({
               onClick={weiter}
             >
               <span className="abenteuer-sprechkopf-vorlesen">
-                {tSpiel("huelle.sprecherSagt", { name: anzeige.name })}{" "}
+                {zeile.vorlesen ?? tSpiel("huelle.sprecherSagt", { name: anzeige.name })}{" "}
               </span>
               <span ref={feld} className="abenteuer-sprechkopf-text">
                 {zeile.text}

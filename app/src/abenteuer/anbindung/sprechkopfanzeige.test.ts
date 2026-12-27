@@ -100,6 +100,27 @@ describe("Porträtwahl im Sprechkopf", () => {
     });
   });
 
+  it("zeigt „Neben dem Brett ist es still.“ ohne Porträt und Namen des Gegners", () => {
+    const zeile = {
+      schluessel: "s",
+      lage: "unten",
+      sprecher: null,
+      name: null,
+      text: "Neben dem Brett ist es still.",
+      stimmung: null,
+      geist: false,
+      vorrang: "geschrieben",
+      testid: "t",
+      ohneGegner: true,
+    } as const;
+    expect(kopfanzeige({ sprecher: "juno", name: "Juno" }, zeile)).toMatchObject({
+      bild: "ohne",
+      sprecher: null,
+      name: "",
+      art: "erzaehlung",
+    });
+  });
+
   it("zeigt bei Erzählzeilen den Gegner, als Erzählung", () => {
     const z = zeile({ schluessel: "e", text: "Delgado trommelt mit den Fingern." });
     expect(kopfanzeige(DELGADO, z)).toMatchObject({

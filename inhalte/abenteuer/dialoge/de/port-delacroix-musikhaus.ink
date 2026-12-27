@@ -44,8 +44,8 @@ VAR amplatz = true
 }
 
 === schild_ruine ===
-Durch das Loch im Dach tropft es. An der Wand lehnt das Schild vom Eingang, die Buchstaben halb abgeblättert. #sprecher:erzaehler
-„Maison de Musique. Club d'Échecs, depuis 1889.“ Darunter Schlamm, bis auf Kniehöhe. #sprecher:erzaehler
+Durch das Loch im Dach tropft es. Zwischen den Brettern am Boden liegt das Schild vom Eingang, die Buchstaben halb abgeblättert. #sprecher:erzaehler
+„Maison de Musique. Club d'Échecs, depuis 1889.“ Daneben steht noch das Wasser vom Sturm. #sprecher:erzaehler
 -> END
 
 === schild_baustelle ===

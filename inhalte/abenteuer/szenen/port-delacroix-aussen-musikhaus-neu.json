@@ -584,7 +584,7 @@
     {
       "moebel": "pd6PlaneDach",
       "auf": "h1",
-      "versatz": [30, -62]
+      "versatz": [16, -46]
     },
     {
       "moebel": "pd6Werkstatt",
@@ -638,7 +638,7 @@
     {
       "moebel": "pd6PlaneDachKlein",
       "auf": "h3",
-      "versatz": [0, -16]
+      "versatz": [0, -9]
     },
     {
       "moebel": "pd01KreolhausGelb",

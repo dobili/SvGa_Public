@@ -220,7 +220,8 @@
       "moebel": "pd27Instrumentenwand",
       "feld": [16, 1],
       "an_wand": true,
-      "versatz": [0, 4]
+      "versatz": [0, 3],
+      "massstab": 0.85
     },
     {
       "moebel": "cc4Hocker",

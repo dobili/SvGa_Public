@@ -44,8 +44,8 @@ VAR amplatz = true
 }
 
 === schild_ruine ===
-It drips through the hole in the roof. The sign from the entrance leans against the wall, its letters half peeled away. #sprecher:erzaehler
-“Maison de Musique. Club d'Échecs, depuis 1889.” Below it, mud up to knee height. #sprecher:erzaehler
+It drips through the hole in the roof. The sign from the entrance lies among the planks on the floor, its letters half peeled away. #sprecher:erzaehler
+“Maison de Musique. Club d'Échecs, depuis 1889.” Next to it, water still stands from the storm. #sprecher:erzaehler
 -> END
 
 === schild_baustelle ===

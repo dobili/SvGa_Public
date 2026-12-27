@@ -12,11 +12,13 @@
  * schutzengelGesperrt), vor der ersten Clubnadel, gegen sich selbst am Reisebrett und in Zeitnot
  * unter 30 Sekunden (dann spricht schon das Tischgespräch). Am Ende einer Schnellschach-Partie
  * mit Zeitwahl, die nach der genutzten Zeit als Blitz zählt, sagt er das einmal
- * (regeln/zeitklassenwertung.ts; so wird sie auch gewertet).
+ * (regeln/zeitklassenwertung.ts; so wird sie auch gewertet). Die Einstellung „Ambrose am Brett: still“
+ * schaltet nur die Hinweise im Lauf der Partie ab: Der Satz am Ende erklärt die Wertung.
  * Abhängigkeiten: regeln/zeithinweis.ts, regeln/zeithinweis-lage.ts, regeln/schutzengel.ts,
  * regeln/abwesenheit.ts, anbindung/tischsprecher.ts, spiel/partie.ts.
  */
 import { useEffect, useRef } from "react";
+import { useEinstellungen } from "../../app/einstellungen";
 import { stellungen, type Partie } from "../../spiel/partie";
 import { UEBUNGSPARTIE_AMBROSE } from "../regeln/abwesenheit";
 import { schutzengelGesperrt } from "../regeln/schutzengel";
@@ -173,6 +175,7 @@ export function Zeithinweis({ partie }: { readonly partie: Partie }) {
   const begegnung = partie.einstellung.abenteuer?.kennung ?? "";
   // Nur ganze Partien: In einer kurzen Form (zehn Züge bis zur Wertung) käme der Hinweis
   // frühestens mit dem letzten Zug und gleich danach der Ausklang (Test, 19.11.2026).
+  const { ambroseambrett } = useEinstellungen();
   const aktiv =
     partie.einstellung.uhr !== null &&
     !partie.einstellung.abenteuer?.kurzform &&
@@ -192,7 +195,7 @@ export function Zeithinweis({ partie }: { readonly partie: Partie }) {
     if (zuege <= m.abZug + m.echteWahl.length) return;
     nimmZugAuf(m, partie, rest);
     const art = faelligerHinweis(m, partie, rest);
-    if (!art) return;
+    if (!art || ambroseambrett === "still") return;
     const satz = zeithinweisSatz(partie.id, m.bisherige);
     m.letzterHinweis = zuege;
     m.bisherige += 1;

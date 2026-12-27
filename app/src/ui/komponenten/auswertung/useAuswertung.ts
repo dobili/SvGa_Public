@@ -157,6 +157,16 @@ function speicherDer(id: string): Map<string, Stellungswert> {
 }
 
 /**
+ * Der schon gerechnete Wert einer Stellung der laufenden Partie (Sicht von Weiß, Bauerneinheiten),
+ * sonst null. Nur lesend: Es rechnet nichts und legt nichts an. Für Ambroses Gesicht im
+ * Schach-Abenteuer (abenteuer/anbindung/Coachblick.tsx); die App selbst zeigt während der Partie
+ * weiter nichts davon.
+ */
+export function bekannterWert(id: string, fen: string): number | null {
+  return zwischenspeicher.get(id)?.get(fen)?.wert ?? null;
+}
+
+/**
  * Das Ergebnis einer Stellung: aus dem Zwischenspeicher, aus einer schon laufenden Rechnung
  * (auch einer früheren Runde) oder neu gerechnet. Jedes Ergebnis kommt in den Zwischenspeicher,
  * auch wenn die Runde, die es angestoßen hat, inzwischen beendet ist.

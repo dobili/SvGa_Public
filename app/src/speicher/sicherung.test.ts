@@ -43,6 +43,7 @@ describe("Rundreise", () => {
         abenteuerton: { musik: 30, geraeusche: 50, stumm: true, untertitel: true },
         abenteuersteuerkreuz: "links",
         abenteuersteuerkreuzquer: "rechts",
+        ambroseambrett: "still",
         sicherungserinnerung: "nie",
       },
       lernstand: { 1: [0, 2] },

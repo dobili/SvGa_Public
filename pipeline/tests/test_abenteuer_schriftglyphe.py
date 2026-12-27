@@ -3,7 +3,8 @@
 Warum: Das Z von Pixelify Sans sah aus wie die 2 („2oe“ statt „Zoe“, 18.11.2026). Die Tests halten
 fest, dass die Schrift im Repository das ersetzte Z trägt, dass es sich deutlich von der 2
 unterscheidet und dass sonst nichts an der Glyphe (Breite, Ränder) anders ist. Ebenso die
-Ziffern 5 (sah auf der Schachuhr aus wie eine 8), 7 (wie eine 1) und 2 (klein wie eine 8; 24.12.2026).
+Ziffern 5 (sah auf der Schachuhr aus wie eine 8), 7 (wie eine 1) und 2 (klein wie eine 8; 24.12.2026) und die
+Ligaturen „fi“, „fl“, „ff“ (sahen aus wie ein A; 27.12.2026).
 
 Aufruf: ``python -m pytest pipeline/tests/test_abenteuer_schriftglyphe.py``
 """
@@ -24,6 +25,8 @@ from pipeline.abenteuer.schriftglyphe import (  # noqa: E402
     ZIFFERN,
     ersetze_z,
     ersetze_ziffer,
+    ligaturregeln,
+    ohne_ligaturen,
     pixelumriss,
     umriss,
     z_umriss,
@@ -107,6 +110,20 @@ def test_neue_ziffern_gleichen_keiner_anderen(schrift, ziffer):
     for andere in [n for z, n in NAMEN.items() if z != ziffer]:
         anders = sum(a != b for a, b in zip(neu, pixelbild(schrift, andere), strict=True))
         assert anders >= MINDESTENS_ANDERE_PIXEL, andere
+
+
+def test_schrift_zieht_fi_und_fl_nicht_zusammen(schrift):
+    # „final“ las sich „Anal“, „Netze flicken“ „Netze Aicken“ (27.12.2026).
+    assert ligaturregeln(schrift) == []
+    assert ohne_ligaturen(schrift) is False
+
+
+def test_ohne_ligaturen_leert_die_regel():
+    schrift = TTFont(SCHRIFT)
+    merkmal = next(m for m in schrift["GSUB"].table.FeatureList.FeatureRecord if m.FeatureTag == "liga")
+    merkmal.Feature.LookupListIndex = [8]
+    assert ohne_ligaturen(schrift) is True
+    assert ligaturregeln(schrift) == []
 
 
 def test_pixelumriss_kennt_das_z_und_lehnt_loecher_ab():

@@ -9,9 +9,11 @@
  * auslöst. Weil das allein aus dem Partieverlauf folgt, braucht es keinen Speicher: Nach dem
  * Neuladen kommt ein schon gezeigter Moment nicht wieder.
  * Merkmale gelten für den letzten Halbzug (Flanke, nicht Zustand): `materialMinus3` löst aus, wenn
- * der Held mit diesem Halbzug auf drei Bauerneinheiten Rückstand fällt, nicht bei jedem Zug danach;
- * `materialPlus1` umgekehrt, wenn der Held erstmals vorn liegt (der Gegner hat geopfert oder
+ * der Held auf drei Bauerneinheiten Rückstand gefallen ist, nicht bei jedem Zug danach;
+ * `materialPlus1` umgekehrt, wenn der Held vorn liegt (der Gegner hat geopfert oder
  * etwas hängen lassen; Spieltest Akt 3, 8.12.2026: Ambrose sprach von Miras Opfer ohne Opfer).
+ * Beide erst, wenn der Unterschied zwei Halbzüge später noch besteht (`unterschiedHaelt`, Befund
+ * 27.12.2026): Mitten im Abtausch fehlt immer etwas, bis zurückgeschlagen ist.
  * Geführte Momente (T11): `koeder` und `turmopfer` gelten vor dem Zug des Helden
  * (regeln/gelegenheiten.ts); `uhrUnter` vergleicht die Uhr des Helden. Weil die Uhr nicht im
  * Verlauf steht, merkt sich die Anzeige solche Momente selbst (anbindung/Momentzeile.tsx).
@@ -124,6 +126,49 @@ export function stellungspaar(
   return vor && nach ? { vor, nach } : null;
 }
 
+/** So viele Halbzüge muss ein Materialunterschied bestehen: Zug und Antwort. */
+const BESTAND_HALBZUEGE = 2;
+
+/** Gerechnete Bilanzen je Verlauf, damit nicht jede Frage alle Steine neu zählt. */
+const gerechnet = new WeakMap<readonly string[], Map<Color, readonly number[]>>();
+
+/** Die Materialbilanz des Helden je Stellung (0: vor dem ersten Halbzug); unlesbar: 0. */
+export function bilanzen(verlauf: Partieverlauf): readonly number[] {
+  const jeFarbe = gerechnet.get(verlauf.fens) ?? new Map<Color, readonly number[]>();
+  gerechnet.set(verlauf.fens, jeFarbe);
+  let liste = jeFarbe.get(verlauf.held);
+  if (!liste) {
+    liste = stellungenVon(verlauf).map((s) => (s ? materialbilanz(s, verlauf.held) : 0));
+    jeFarbe.set(verlauf.held, liste);
+  }
+  return liste;
+}
+
+/**
+ * Besteht mit Halbzug `h` ein Materialunterschied, der `bestand` Halbzüge vorher entstand, seitdem
+ * ohne Unterbrechung? Regel: Kapitel 1, Faustwerte der Figuren.
+ *
+ * Warum warten: Nach jedem Schlag fehlt einer Seite etwas, bis sie zurückschlägt. Von 403
+ * Rückständen in 270 Testpartien waren 238 nach zwei Halbzügen wieder weg (27.12.2026).
+ * Eingaben: Schwelle in Bauerneinheiten, Richtung (1: Held vorn, −1: Held hinten).
+ * Beispiel: 1. e4 e5 2. Sf3 Sc6 3. Lb5 a6 4. Lxc6 dxc6 → nie; stellt Weiß mit 3. Sg5 Dxg5 den
+ * Springer ein, gilt der Rückstand ab dem 8. Halbzug.
+ * Sonderfall: Ein Unterschied der Startstellung entstand nicht in der Partie → nein.
+ */
+export function unterschiedHaelt(
+  verlauf: Partieverlauf,
+  h: number,
+  angaben: { readonly ab: number; readonly richtung: 1 | -1; readonly bestand?: number },
+): boolean {
+  const entstanden = h - (angaben.bestand ?? BESTAND_HALBZUEGE);
+  if (entstanden < 1) return false;
+  const liste = bilanzen(verlauf);
+  const ueber = (i: number) => angaben.richtung * (liste[i] ?? 0) >= angaben.ab;
+  if (ueber(entstanden - 1)) return false;
+  for (let i = entstanden; i <= h; i++) if (!ueber(i)) return false;
+  return true;
+}
+
 /**
  * Trifft das Merkmal auf Halbzug `h` zu?
  *
@@ -138,18 +183,10 @@ export function merkmalTrifft(merkmal: string, verlauf: Partieverlauf, h: number
   if (merkmal === "schachGegen") return !heldZog && schach;
   if (merkmal === "schachGegeben") return heldZog && schach;
   if (merkmal === "damenTausch") return damen(s.vor) > 0 && damen(s.nach) === 0;
-  if (merkmal === "materialMinus3") {
-    return (
-      materialbilanz(s.vor, verlauf.held) > -RUECKSTAND &&
-      materialbilanz(s.nach, verlauf.held) <= -RUECKSTAND
-    );
-  }
-  if (merkmal === "materialPlus1") {
-    return (
-      materialbilanz(s.vor, verlauf.held) < VORSPRUNG &&
-      materialbilanz(s.nach, verlauf.held) >= VORSPRUNG
-    );
-  }
+  if (merkmal === "materialMinus3")
+    return unterschiedHaelt(verlauf, h, { ab: RUECKSTAND, richtung: -1 });
+  if (merkmal === "materialPlus1")
+    return unterschiedHaelt(verlauf, h, { ab: VORSPRUNG, richtung: 1 });
   // Opposition und Gabel (regeln/stellungsmerkmale.ts) entstehen mit diesem Halbzug.
   // Ohne Zusatz für beide Seiten; „…Gegeben“ nur nach einem Zug des Helden, „…Gegen“ nur nach
   // einem Zug des Gegners (wie schachGegeben und schachGegen).

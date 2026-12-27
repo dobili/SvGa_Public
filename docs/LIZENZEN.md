@@ -55,7 +55,8 @@
 - **Pixelify Sans, geändertes Z (seit 18.11.2026):** In der Schrift ist das große Z wie die 2
   gezeichnet („2oe“ statt „Zoe“ im Namensschild des Schach-Abenteuers). Die Datei in
   `app/src/abenteuer/schrift/` trägt deshalb ein neu gezeichnetes Z im Raster der Schrift
-  (`pipeline/abenteuer/schriftglyphe.py`, Dauertest dazu); alles andere ist unverändert. Die OFL 1.1
+  (`pipeline/abenteuer/schriftglyphe.py`, Dauertest dazu), seit 24.12.2026 auch die Ziffern 2, 5 und 7;
+  seit 27.12.2026 zieht sie „fi“, „fl“ und „ff“ nicht mehr zusammen (sah aus wie ein A). Die OFL 1.1
   erlaubt Änderungen, die Schrift nennt keinen geschützten Namen („Reserved Font Name“), also bleibt
   der Name; Urheberzeile und Lizenztext bleiben, wie sie sind.
 

@@ -39,13 +39,18 @@ describe("merkmalTrifft", () => {
   });
 
   it("erkennt, wenn der Gegner Material hergibt (materialPlus1, Spieltest Akt 3)", () => {
-    // Lettisches Gambit: 1.e4 e5 2.Sf3 f5 3.exf5 – der Held liegt mit dem 5. Halbzug vorn.
-    const v = verlauf(["e4", "e5", "Nf3", "f5", "exf5"]);
-    expect(merkmalTrifft("materialPlus1", v, 5)).toBe(true);
-    expect(merkmalTrifft("materialPlus1", v, 4)).toBe(false);
+    // Lettisches Gambit: 1.e4 e5 2.Sf3 f5 3.exf5: Der Bauer fehlt auch zwei Halbzüge später noch.
+    const v = verlauf(["e4", "e5", "Nf3", "f5", "exf5", "Nc6", "Nc3", "Nf6"]);
+    expect(merkmalTrifft("materialPlus1", v, 5)).toBe(false);
+    expect(merkmalTrifft("materialPlus1", v, 7)).toBe(true);
     // Danach nur noch auf der Flanke: Bleibt der Vorsprung, löst es nicht wieder aus.
-    const weiter = verlauf(["e4", "e5", "Nf3", "f5", "exf5", "Nc6", "Nc3"]);
-    expect(merkmalTrifft("materialPlus1", weiter, 7)).toBe(false);
+    expect(merkmalTrifft("materialPlus1", v, 8)).toBe(false);
+  });
+
+  it("hält einen Tausch nicht für ein Opfer (materialPlus1, Befund 27.12.2026)", () => {
+    // 1.e4 d5 2.exd5 Dxd5: Der Bauer kommt sofort zurück; „Sie opfert“ wäre hier falsch.
+    const v = verlauf(["e4", "d5", "exd5", "Qxd5", "Nc3", "Qa5"]);
+    for (let h = 1; h <= 6; h++) expect(merkmalTrifft("materialPlus1", v, h), `${h}`).toBe(false);
   });
 
   it("erkennt geschlagene Figuren des Helden", () => {
@@ -65,9 +70,10 @@ describe("merkmalTrifft", () => {
   });
 
   it("löst Materialrückstand nur beim Hineinfallen aus", () => {
-    const v = verlauf([...VERLUST, "a3", "e6"]);
-    expect(merkmalTrifft("materialMinus3", v, 6)).toBe(true);
-    expect(merkmalTrifft("materialMinus3", v, 8)).toBe(false);
+    const v = verlauf([...VERLUST, "a3", "e6", "b3", "a6"]);
+    expect(merkmalTrifft("materialMinus3", v, 6)).toBe(false);
+    expect(merkmalTrifft("materialMinus3", v, 8)).toBe(true);
+    expect(merkmalTrifft("materialMinus3", v, 10)).toBe(false);
     expect(merkmalTrifft("unbekannt", v, 6)).toBe(false);
   });
 });

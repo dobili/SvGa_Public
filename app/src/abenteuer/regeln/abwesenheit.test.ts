@@ -7,8 +7,11 @@ import { describe, expect, it } from "vitest";
 import begegnungsdatei from "../../../../inhalte/abenteuer/begegnungen.json";
 import { mentorzugGesperrt } from "./karten";
 import { schutzengelGesperrt } from "./schutzengel";
-import { raetselsprecher, tischplan } from "./tischgespraech";
+import { ambroseSitztDaneben } from "./ambroseambrett";
+import { raetselsprecher } from "./tischgespraech";
 import {
+  BRETTSTILLE_GEZEIGT,
+  brettstilleFaellig,
   ambroseNichtDa,
   ambroseSprichtJetzt,
   ambroseVerabschiedet,
@@ -79,23 +82,17 @@ describe("Was die Hülle ohne Ambrose tut (Tiefpunkt und nach dem Abschied gleic
     expect(schutzengelGesperrt(VERSOEHNT, "mapleFalls.clubkampf")).toBe(false);
   });
 
-  it("lässt Ambrose am Brett schweigen: Der Plan des Tischgesprächs hat keine Zeile von ihm", () => {
-    // Der Held verliert im 3. Halbzug die Dame: Ereignis „hinten“, sonst mit Ambroses Zeile.
-    const verlauf = {
-      fens: [
-        "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-        "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
-        "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
-        "rnbqkbnr/pppp1ppp/8/4p2Q/3P4/8/PPP1PPPP/RNB1KBNR b KQkq - 1 2",
-        "rnb1kbnr/pppp1ppp/8/4p2q/3P4/8/PPP1PPPP/RNB1KBNR w KQkq - 0 3",
-      ],
-      vomHelden: [true, false, true, false],
-      held: "white" as const,
-    };
-    const da = !schutzengelGesperrt(VERSOEHNT, "mapleFalls.clubkampf");
-    const weg = !schutzengelGesperrt(ABSCHIED, "mapleFalls.clubkampf");
-    expect(tischplan(verlauf, "p1", da).some((z) => z.sprecher === "ambrose")).toBe(true);
-    expect(tischplan(verlauf, "p1", weg).some((z) => z.sprecher === "ambrose")).toBe(false);
+  it("lässt Ambrose am Brett schweigen, wenn er nicht da ist", () => {
+    const daneben = (variablen: Record<string, boolean>) =>
+      ambroseSitztDaneben({
+        variablen: { ersteLektionBesprochen: true, ...variablen },
+        begegnung: { kennung: "mapleFalls.jo", gegner: "mapleFalls.jo" },
+        rolle: "strasse",
+        kurzform: false,
+      });
+    expect(daneben(VERSOEHNT)).toBe(true);
+    expect(daneben(TIEFPUNKT)).toBe(false);
+    expect(daneben(ABSCHIED)).toBe(false);
   });
 
   it("lässt in den Rätseln nur sprechen, wer da ist", () => {
@@ -163,5 +160,14 @@ describe("Ist der Geist zu sehen, wenn Ambrose spricht?", () => {
     expect(geistUnsichtbar({ ...TIEFPUNKT, ambroseSprichtWieder: true })).toBe(false);
     expect(geistUnsichtbar(VERSOEHNT)).toBe(false);
     expect(geistUnsichtbar({ ...ABSCHIED, ambroseSprichtWieder: true })).toBe(true);
+  });
+});
+
+describe("Neben dem Brett ist es still", () => {
+  it("einmal nach dem Abschied, nicht vorher und nicht im Tiefpunkt", () => {
+    expect(brettstilleFaellig({})).toBe(false);
+    expect(brettstilleFaellig(TIEFPUNKT)).toBe(false);
+    expect(brettstilleFaellig(ABSCHIED)).toBe(true);
+    expect(brettstilleFaellig({ ...ABSCHIED, [BRETTSTILLE_GEZEIGT]: true })).toBe(false);
   });
 });

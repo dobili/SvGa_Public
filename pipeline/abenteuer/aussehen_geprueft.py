@@ -51,6 +51,15 @@ GEPRUEFT: dict[str, str] = {
     "ambrose:stiefel:texte.besprechung.ambrose.anekdote.endspiel.1": (
         "Bild für den König im Endspiel, der hinausgeht; Ambrose selbst ist nicht gemeint"
     ),
+    # Ambrose am Brett (27.12.2026): Redensarten und Vergleiche, er trägt weder Hut noch Bart.
+    "ambrose:hut:texte.tisch.ambrose.siegInSicht.akt2.6": "Redensart („Halt den Hut fest“)",
+    "ambrose:hut:texte.tisch.ambrose.umwandlung.akt2.3": (
+        "Vergleich für den umgewandelten Bauern: einer, der mit neuem Hut vom Dampfer steigt"
+    ),
+    "ambrose:hut:texte.tisch.ambrose.eroeffnung.akt2.6": "Vergleich für einen schönen Namen",
+    "ambrose:bart:texte.tisch.ambrose.langePartie.akt3.1": (
+        "Redensart für langes Warten: Der Bart wächst erst noch"
+    ),
 }
 
 OFFEN: dict[str, str] = {}  # gemeldete Abweichungen mit Grund; seit 23.12.2026 alle behoben

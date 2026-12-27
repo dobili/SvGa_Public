@@ -41,6 +41,7 @@ describe("Format 0: Merker der Versionen 0.2.x", () => {
       abenteuerton: STANDARD_ABENTEUERTON,
       abenteuersteuerkreuz: "rechts",
       abenteuersteuerkreuzquer: "links",
+      ambroseambrett: "abUndZu",
       sicherungserinnerung: "vierWochen",
     });
     expect(ergebnis.daten.lernstand).toEqual({ 1: [0, 3], 8: [] });
@@ -118,6 +119,7 @@ describe("Format 1", () => {
           abenteuerton: STANDARD_ABENTEUERTON,
           abenteuersteuerkreuz: "rechts",
           abenteuersteuerkreuzquer: "links",
+          ambroseambrett: "abUndZu",
           sicherungserinnerung: "vierWochen",
         },
         // Beantwortete Warum-Fragen fehlen in Format 1 und lesen sich leer.
@@ -429,6 +431,12 @@ describe("Format 8 (Varianten)", () => {
       "rechts",
     );
     expect(quer({ abenteuersteuerkreuzquer: "oben" })).toBe("links");
+  });
+
+  it("liest „Ambrose am Brett“; alte Stände und Unbekanntes heißen ab und zu", () => {
+    expect(einstellungenAus({}).ambroseambrett).toBe("abUndZu");
+    expect(einstellungenAus({ ambroseambrett: "still" }).ambroseambrett).toBe("still");
+    expect(einstellungenAus({ ambroseambrett: "laut" }).ambroseambrett).toBe("abUndZu");
   });
 
   it("liest den Abstand der Sicherungserinnerung; fehlend oder unbekannt heißt vier Wochen", () => {

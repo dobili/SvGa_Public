@@ -87,6 +87,8 @@ export interface Einstellungen {
    * bisher: Sonst spränge der Joystick quer bei allen, die hochkant rechts spielen.
    */
   readonly abenteuersteuerkreuzquer: Steuerkreuzseite;
+  /** Kommentiert Ambrose im Abenteuer die laufende Partie (seit 27.12.2026, docs/spiel/29)? */
+  readonly ambroseambrett: Ambroseambrett;
   /**
    * Abstand der Erinnerung an die Datensicherung (seit 6.12.2026, speicher/sicherung.ts). Ältere
    * Stände ohne diesen Eintrag lesen sich als „vierWochen“ (Konzept 9.4).
@@ -106,6 +108,8 @@ export type Sicherungserinnerung = (typeof SICHERUNGSERINNERUNGEN)[number];
  * anderen Seite (Hochformat der Oberwelt, docs/spiel/30_Bedienung_und_Brettstile.md, Abschnitt 2).
  */
 export type Steuerkreuzseite = "rechts" | "links";
+/** Ambrose am Brett: selten ein Kommentar oder keiner. */
+export type Ambroseambrett = "abUndZu" | "still";
 
 /** Maia an oder aus (wirkt nur mit geladenem Paket). */
 export type Maiaschalter = "an" | "aus";
@@ -161,6 +165,7 @@ export const STANDARD_EINSTELLUNGEN: Einstellungen = {
   abenteuerton: STANDARD_ABENTEUERTON,
   abenteuersteuerkreuz: "rechts",
   abenteuersteuerkreuzquer: "links",
+  ambroseambrett: "abUndZu",
   sicherungserinnerung: "vierWochen",
 };
 
@@ -187,6 +192,7 @@ export function einstellungenAus(roh: unknown): Einstellungen {
     abenteuerton: abenteuertonAus(roh.abenteuerton),
     abenteuersteuerkreuz: roh.abenteuersteuerkreuz === "links" ? "links" : "rechts",
     abenteuersteuerkreuzquer: roh.abenteuersteuerkreuzquer === "rechts" ? "rechts" : "links",
+    ambroseambrett: roh.ambroseambrett === "still" ? "still" : "abUndZu",
     sicherungserinnerung:
       SICHERUNGSERINNERUNGEN.find((wert) => wert === roh.sicherungserinnerung) ??
       STANDARD_EINSTELLUNGEN.sicherungserinnerung,

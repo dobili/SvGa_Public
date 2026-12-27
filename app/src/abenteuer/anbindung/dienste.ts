@@ -18,6 +18,7 @@ import { aendere, speicherzustand, useSpeicher } from "../../speicher/speicher";
 import { kannWeichen, stelleZurueck } from "../../speicher/zurueckstellen";
 import { neuePartie, type Partie } from "../../spiel/partie";
 import { varianteVon } from "../varianten/alle";
+import { mitSatz } from "../regeln/satzgedaechtnis";
 import { mitVorgabe } from "../regeln/zeitkarten";
 import { variantenengine } from "../../spiel/varianten/variantenengine";
 import { aktuelleWertung, kennzahlenquelle, verlaufDerZeitklasse } from "../../spiel/wertung";
@@ -71,6 +72,11 @@ export function schreibeDialogvariablen(
   return aendere((d) =>
     d.abenteuer ? { ...d, abenteuer: { ...d.abenteuer, dialogvariablen: variablen } } : d,
   );
+}
+
+/** Merkt sich im Spielstand, dass Ambrose diesen Satz gesagt hat (regeln/satzgedaechtnis.ts). */
+export function merkeSatz(schluessel: string): Promise<boolean> {
+  return aendere((d) => (d.abenteuer ? { ...d, abenteuer: mitSatz(d.abenteuer, schluessel) } : d));
 }
 
 /** Der Spielstand reaktiv für die Oberfläche der Hülle. */

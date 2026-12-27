@@ -1,0 +1,47 @@
+/*
+ * Der kleine Ambrose im Fuß der Partie (Coachblick.tsx): sein Porträt in halber Größe, leicht
+ * durchsichtig wie im Kopf der Partie. Groß genug für den Daumen, ohne den Fuß höher zu machen.
+ */
+.abenteuer-coachblick {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.abenteuer-coachblick .abenteuer-dialog-portraet {
+  zoom: 0.5;
+  opacity: 0.75;
+}
+
+/* Der Status bleibt links, direkt neben ihm. Quer auf kleinen Handys bricht er selbst um, statt
+   „Aufgeben“ in eine zweite Zeile zu schieben (Verifizierer, 27.12.2026). */
+.abenteuer-coachblick + p {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+/* „Neben dem Brett ist es still.“ (Brettstille.tsx) über dem Status, sein Platz daneben bleibt leer. */
+.abenteuer-fussmitte {
+  flex: 1;
+  min-width: 0;
+}
+
+.abenteuer-fussmitte[data-leerer-platz="true"] {
+  padding-left: calc(48px + var(--raster));
+}
+
+.abenteuer-brettstille {
+  font-size: var(--groesse-klein, 14px);
+  font-style: italic;
+}
+
+/* Solange der Platz gesucht wird, unsichtbar: Sonst blitzte sie im Fuß auf und spränge in den Kopf. */
+.abenteuer-fussmitte[data-platz="sucht"] .abenteuer-brettstille {
+  visibility: hidden;
+}

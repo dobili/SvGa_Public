@@ -1,15 +1,16 @@
 /**
  * Der untere Teil des Spielmenüs: Tageszeit und Warten (Spieluhr, Wunsch des Autors, 22.11.2026),
- * dann Seite des Steuerkreuzes und Ton.
+ * dann Seite des Steuerkreuzes, Ambrose am Brett und Ton.
  *
  * Warum eine eigene Datei: AbenteuerAnsicht.tsx ist an der Größengrenze. Das Warten selbst macht
  * die Oberwelt (oberwelt/useWarten.tsx); das Menü kennt sie nur über oberwelt/wartewunsch.ts.
  * Warten geht nur in freier Welt; sonst sind die Knöpfe gesperrt und ein Satz sagt warum.
- * Abhängigkeiten: Steuerkreuzwahl.tsx, Tonregler.tsx, oberwelt/wartewunsch.ts, regeln/spieluhr.ts.
+ * Abhängigkeiten: Steuerkreuzwahl.tsx, Ambrosewahl.tsx, Tonregler.tsx, oberwelt/wartewunsch.ts, regeln/spieluhr.ts.
  */
 import { phase } from "../regeln/spieluhr";
 import { tSpiel } from "../texte/texte";
 import { useWartelage, warte, WARTEZIELE } from "../oberwelt/wartewunsch";
+import { Ambrosewahl } from "./Ambrosewahl";
 import { Steuerkreuzwahl } from "./Steuerkreuzwahl";
 import { Tonregler } from "./Tonregler";
 import { Tageszeit } from "./Tageszeit";
@@ -55,6 +56,7 @@ export function Menueeinstellungen({ beiSchliessen }: { readonly beiSchliessen: 
         </section>
       )}
       <Steuerkreuzwahl />
+      <Ambrosewahl />
       <Tonregler />
     </>
   );

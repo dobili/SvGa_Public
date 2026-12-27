@@ -1,4 +1,4 @@
-"""Glyphen „Z“ und „5“ der Pixelschrift Pixelify Sans durch eindeutige ersetzen.
+"""Glyphen der Pixelschrift Pixelify Sans durch eindeutige ersetzen, Ligaturen herausnehmen.
 
 Warum: In Pixelify Sans ist das große Z wie die Ziffer 2 gezeichnet (Haken oben links, Querstrich
 in der Mitte); der Umriss unterscheidet sich von der 2 nur in zwei Ecken. Im Namensschild des
@@ -19,10 +19,15 @@ Die 7 und die 2 (24.12.2026): Die 7 war eine 1 mit etwas längerem Haken („in 
 Zügen“), die 2 klein fast eine 8 („28“ wie „88“). Die neue 7 hat den vollen Balken und einen schrägen
 Strich, die neue 2 den runden Kopf, die Schräge und den vollen Fuß (``ZIFFERN``).
 
+Die Ligaturen (Fund vom 27.12.2026): Die Schrift zog „fi“, „fl“ und „ff“ zu einem Zeichen zusammen,
+das wie ein A aussieht („final“ las sich „Anal“, „Netze flicken“ „Netze Aicken“). Die Regel „liga“ ist
+deshalb leer. Warum in der Schrift und nicht im CSS: So gilt es überall, auch im gezeichneten
+Teilbild (Canvas), das keine Schalter für Ligaturen kennt.
+
 Rolle im Gesamtbild: einmaliges Werkzeug für ``app/src/abenteuer/schrift/``; die geänderte Datei
 liegt im Repository. Nach einem Tausch der Schriftdatei (neue Fassung von Fontsource) erneut laufen
 lassen; der Dauertest ``pipeline/tests/test_abenteuer_schriftglyphe.py`` meldet ein Z, das wieder
-wie die 2 aussieht, und eine 2, 5 oder 7, die einer anderen Ziffer gleicht.
+wie die 2 aussieht, eine 2, 5 oder 7, die einer anderen Ziffer gleicht, und zurückgekehrte Ligaturen.
 Abhängigkeiten: fonttools, brotli (woff2).
 Aufruf: ``python -m pipeline.abenteuer.schriftglyphe`` (ändert die Datei, wenn nötig).
 """
@@ -195,16 +200,37 @@ def ersetze_ziffer(schrift: TTFont, ziffer: str) -> bool:
     return ersetze(schrift, schrift.getBestCmap()[ord(ziffer)], pixelumriss(ZIFFERN[ziffer]))
 
 
+def ligaturregeln(schrift: TTFont) -> list[int]:
+    """Nummern der Regeln, die der Browser von selbst als Ligatur anwendet (Merkmal „liga“)."""
+    merkmale = schrift["GSUB"].table.FeatureList.FeatureRecord
+    return [n for m in merkmale if m.FeatureTag == "liga" for n in m.Feature.LookupListIndex]
+
+
+def ohne_ligaturen(schrift: TTFont) -> bool:
+    """Leert das Merkmal „liga“. Ausgabe: wahr, wenn sich die Schrift geändert hat.
+
+    Beispiel: „final“ bleibt f, i, n, a, l. Brüche („1/2“) hängen an „frac“ und bleiben.
+    """
+    if not ligaturregeln(schrift):
+        return False
+    for merkmal in schrift["GSUB"].table.FeatureList.FeatureRecord:
+        if merkmal.FeatureTag == "liga":
+            merkmal.Feature.LookupListIndex = []
+            merkmal.Feature.LookupCount = 0
+    return True
+
+
 def haupt() -> int:
-    """Liest die Schrift des Spiels, ersetzt Z, 2, 5 und 7 und schreibt sie zurück."""
+    """Liest die Schrift des Spiels, ersetzt Z, 2, 5 und 7, leert die Ligaturen und schreibt sie zurück."""
     schrift = TTFont(SCHRIFT)
     geaendert = ["Z"] if ersetze_z(schrift) else []
     geaendert += [z for z in ZIFFERN if ersetze_ziffer(schrift, z)]
+    geaendert += ["Ligaturen"] if ohne_ligaturen(schrift) else []
     if not geaendert:
-        print("Z, 2, 5 und 7 sind schon ersetzt.")
+        print("Z, 2, 5 und 7 sind schon ersetzt, Ligaturen sind keine da.")
         return 0
     schrift.save(SCHRIFT)
-    print(f"{', '.join(geaendert)} ersetzt in {SCHRIFT}")
+    print(f"Geändert: {', '.join(geaendert)} in {SCHRIFT}")
     return 0
 
 

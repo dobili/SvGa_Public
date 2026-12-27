@@ -288,6 +288,8 @@ export interface Abenteuerstand {
   readonly farbbilanz?: number;
   /** Betretene Karten je Fassung; Vorstellungen laufen dort nicht wieder (regeln/vorstellungen.ts). */
   readonly vorstellungen?: readonly string[];
+  /** Ambroses letzte Sätze am Brett (regeln/satzgedaechtnis.ts); fehlt: keine. */
+  readonly gezeigteSaetze?: readonly string[];
   /** Stand je gespielter Runde (bestanden, Versuche), Grundlage für Clubstand.aufgabenreihe. */
   readonly runden: readonly Rundenstand[];
   /** Globale Ink-Variablen (über alle Szenen), etwa „ambroseVertrauen“: 3. */
@@ -384,9 +386,7 @@ export function heldfigurAus(roh: unknown): Heldfigur {
  * Wo das Abenteuer beginnt: vor dem Haus an der Birch Lane in Maple Falls, Blick zur Haustür.
  * Gleich dem Auslöser „start“ der Karte (Szene maple-falls-aussen.json); ein Test in
  * pipeline/tests/test_abenteuer_karten.py hält beide gleich, weil Umbauten der Karte die Stelle
- * sonst unbemerkt in ein Möbel legen können. Seit der Einleitung (Wunsch des Autors, 19.11.2026)
- * läuft hier von selbst die Einleitung (orte.json, Feld „eingang“), danach geht es mit Mama ins
- * Wohnzimmer und von dort auf den Dachboden; vorher begann das Spiel auf dem Dachboden auf (2, 9).
+ * sonst unbemerkt in ein Möbel legen können. Hier läuft von selbst die Einleitung (orte.json, „eingang“).
  */
 export const STARTPOSITION: Weltposition = {
   karte: "mapleFalls.aussen",

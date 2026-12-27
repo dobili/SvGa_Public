@@ -1,0 +1,39 @@
+"""Dauertest: Ambroses Sätze am Brett verraten nichts (pipeline/abenteuer/ambrosesaetze.py)."""
+
+import pytest
+
+from pipeline.abenteuer.ambrosesaetze import befunde, lade, pruefe_satz
+
+BRETT = "tisch.ambrose.patzer.akt1.1"
+
+
+def test_keine_befunde():
+    texte = lade()
+    assert len(texte["de"]) > 0
+    assert befunde(texte) == []
+
+
+@pytest.mark.parametrize(
+    ("satz", "art"),
+    [
+        ("Pass auf, da droht etwas.", "verboten"),
+        ("Das Feld e5 ist schwach.", "verboten"),
+        ("Du hättest rochieren sollen.", "verboten"),
+        ("Das erkläre ich dir später.", "verboten"),
+        ("Schade um den Springer.", "figur"),
+        ("Das ist ein sehr langer Satz, der auf keinem Handy in eine Zeile passt.", "zu_lang"),
+    ],
+)
+def test_erkennt_verbotenes(satz, art):
+    assert art in pruefe_satz("de", BRETT, satz)
+
+
+def test_figur_ist_bei_sichtbarem_erlaubt():
+    assert pruefe_satz("de", "tisch.ambrose.umwandlung.akt1.1", "Ein Bauer wird Dame.") == []
+
+
+def test_doppelt_und_ohne_uebersetzung():
+    zwei = {BRETT: "Autsch.", "tisch.ambrose.patzer.akt1.2": "Autsch."}
+    funde = befunde({"de": zwei, "en": {BRETT: "Ouch."}})
+    assert sum(f.startswith("doppelt") for f in funde) == 2
+    assert funde[-1] == "ohne_uebersetzung: tisch.ambrose.patzer.akt1.2"

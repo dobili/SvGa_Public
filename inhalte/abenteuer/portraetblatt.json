@@ -35,6 +35,8 @@
     "echtesLaecheln": "laechelt",
     "weintUndLaechelt": "laechelt",
     "denktNach": "nachdenklich",
+    "blickLaechelt": "laechelt",
+    "blickBesorgt": "nachdenklich",
     "hatIhnGesehen": "ueberrascht",
     "jung": "neutral",
     "alt": "nachdenklich",

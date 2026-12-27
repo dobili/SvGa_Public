@@ -18,9 +18,10 @@
  * Spielstand merkt die geöffnete Rückmeldung (`rueckmeldungOffen`) bis zum Ende des Gesprächs
  * (useDialogende.ts); nach dem Neuladen öffnet die Oberwelt sie wieder (useOffeneRueckmeldung).
  * Vorher war sie danach fort, etwa Victors „Das ist falsch.“ nach der Auswertung in Silicon Bay.
- * Abhängigkeiten: React, schnittstelle/spielstand.ts, kern.ts.
+ * Abhängigkeiten: React, schnittstelle/spielstand.ts, regeln/lehrpartie.ts, kern.ts.
  */
 import { useEffect, useRef } from "react";
+import { istLehrpartie, lehrabbruch } from "../regeln/lehrpartie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import type { Oberweltkern } from "./kern";
 import { beimLaden } from "./offenesgespraech";
@@ -57,8 +58,13 @@ export interface NachErgebnis {
    * die Rückmeldung als offen, bis das Gespräch endet.
    */
   readonly reagiere: (danach?: string) => void;
-  /** Vergisst den gemerkten Dialog (Abbruch: Deckwahl, offene Partie oder Runde aufgegeben). */
+  /** Vergisst den gemerkten Dialog (Abbruch einer Runde). */
   readonly vergiss: () => void;
+  /**
+   * Partie nicht zu Ende gespielt (Deckwahl geschlossen, offene Partie aufgegeben): vergisst den
+   * Dialog. Nur nach einer Lehrpartie spricht die Figur, sonst käme ihr Angebot nie wieder (N119).
+   */
+  readonly brichPartieAb: (kennung: string) => void;
 }
 
 /** Rückmeldung über den Kern der Oberwelt; `oeffneDialog` öffnet einen Ink-Knoten. */
@@ -70,15 +76,23 @@ export function nachErgebnis(
     const aktuell = k.standRef.current;
     if (aktuell?.nachErgebnis) k.schreibe({ ...aktuell, nachErgebnis: null });
   };
+  const reagiere = (danach?: string) => {
+    const aktuell = k.standRef.current;
+    if (!aktuell) return;
+    const verweis = rueckmeldedialog(aktuell, danach);
+    k.schreibe({ ...aktuell, nachErgebnis: null, rueckmeldungOffen: verweis });
+    if (verweis) oeffneDialog(verweis);
+  };
   return {
-    reagiere: (danach) => {
-      const aktuell = k.standRef.current;
-      if (!aktuell) return;
-      const verweis = rueckmeldedialog(aktuell, danach);
-      k.schreibe({ ...aktuell, nachErgebnis: null, rueckmeldungOffen: verweis });
-      if (verweis) oeffneDialog(verweis);
-    },
+    reagiere,
     vergiss,
+    brichPartieAb: (kennung) => {
+      const aktuell = k.standRef.current;
+      if (!aktuell || !istLehrpartie(kennung)) return vergiss();
+      k.schreibe(lehrabbruch(aktuell, kennung));
+      const begegnung = kennung.split("#")[0];
+      reagiere(k.welt?.daten.begegnungen.find((b) => b.kennung === begegnung)?.danach);
+    },
   };
 }
 

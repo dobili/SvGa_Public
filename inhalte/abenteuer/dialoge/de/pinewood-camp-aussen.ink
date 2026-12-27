@@ -607,7 +607,7 @@ Erst eine Proberunde? Alle spielen gemütlich, und keiner schreibt mit. #spreche
     ~ lehreTandemOffen = true
     Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:sam #stimmung:laechelt
     -> END
-- else: {lehrpartieEnde == "aufgabe":Wir hören auf? Schade, mein Springer war gerade warm.|Verloren, und das war nur zum Warmwerden. Gib mir Springer, die springen überall rein.} #sprecher:sam #stimmung:nachdenklich
+- else: {lehrpartieEnde == "aufgabe":Wir hören auf? Schade, ich war gerade warmgespielt.|Verloren, und das war nur zum Warmwerden. Gib mir Springer, die springen überall rein.} #sprecher:sam #stimmung:nachdenklich
 }
 Und jetzt eine richtige? #sprecher:sam #stimmung:laechelt
 + [„Jetzt richtig.“]

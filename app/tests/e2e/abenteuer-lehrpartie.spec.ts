@@ -94,6 +94,28 @@ test("über „Zurück“ verlassen und hierbleiben: Dex bietet die Lehrpartie w
   await nimmLehrpartie(page);
 });
 
+// Die Karte „Partie läuft noch“ stand vor der Welt da: Wer schnell tippte, bekam Dex' Begrüßung
+// statt der Rückmeldung, und das Angebot war fort (27.12.2026). Hier drückt die Seite selbst den
+// Knopf in dem Augenblick, in dem er erscheint.
+test("sofort „Aufgeben und hierbleiben“: Die Rückmeldung kommt trotzdem", async ({ page }) => {
+  await nimmLehrpartie(page);
+  await beginne(page);
+  await page.evaluate(() => {
+    const waechter = new MutationObserver(() => {
+      const knopf = [...document.querySelectorAll("button")].find(
+        (b) => b.textContent === "Aufgeben und hierbleiben",
+      );
+      if (!knopf) return;
+      waechter.disconnect();
+      knopf.click();
+    });
+    waechter.observe(document.body, { childList: true, subtree: true });
+  });
+  await page.goBack();
+  await erwarteNeuesAngebot(page);
+  await nimmLehrpartie(page);
+});
+
 test("Kartenfenster vor der Lehrpartie schließen: Dex bietet sie wieder an", async ({ page }) => {
   await nimmLehrpartie(page);
   await page.getByTestId("abenteuer-deck-zurueck").click();

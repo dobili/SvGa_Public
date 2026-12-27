@@ -240,7 +240,8 @@ I think I'll go. #sprecher:theo #stimmung:laechelt
 === varianten_tisch ===
 // Nur die Blindpartie hat kein `danach` in begegnungen.json (Greta spielt sie auch); alle anderen kommen von
 // selbst nach tisch_nach_partie. Verlassen und aufgegeben: Der Tisch beginnt von vorn (N120, 27.12.2026).
-{tischPartie == "blindschach" and (lehrpartieGespielt or (ausgangWegCrossroadsPinewoodBlindschach != "" and ausgangWegCrossroadsPinewoodBlindschach != "abgebrochen")): -> tisch_nach_partie}
+~ temp blindGespielt = ausgangWegCrossroadsPinewoodBlindschach != "" and ausgangWegCrossroadsPinewoodBlindschach != "abgebrochen"
+{tischPartie == "blindschach" and (blindGespielt or lehrpartieGespielt): -> tisch_nach_partie}
 ~ tischPartie = ""
 On a long table lie boards of every size, boxes of strange pieces, a wooden duck, a glass dragon. #sprecher:erzaehler
 A sign: “Variants table. Anything goes, except normal chess.” #sprecher:erzaehler

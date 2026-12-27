@@ -136,8 +136,14 @@ export function zeithinweiseFreigeschaltet(
   );
 }
 
-/** Das Halbfinale: Ambrose verspricht, nur zu kommen, wenn {held} ihn ruft. */
-const HALBFINALE = "capitalArena.halbfinale";
+/**
+ * Das Halbfinale: Ambrose verspricht, nur zu kommen, wenn {held} ihn ruft. Und seine Erinnerung an
+ * 1858: Dort spielt der Held als Ambrose, ein heiterer Satz daneben bräche die ernste Szene.
+ */
+const OHNE_KOMMENTAR: readonly string[] = [
+  "capitalArena.halbfinale",
+  "desertSprings.erinnerung1858",
+];
 
 /**
  * Schweigt Ambrose hier von sich aus? Im Halbfinale sagt er vorher: „Wenn du mich rufst, komme
@@ -147,7 +153,7 @@ const HALBFINALE = "capitalArena.halbfinale";
  * Beispiel: „capitalArena.halbfinale“ → true; „ironwood.clubkampf“ → false.
  */
 export function ambroseSchweigtAmBrett(begegnung: string): boolean {
-  return (begegnung.split("#")[0] ?? "") === HALBFINALE;
+  return OHNE_KOMMENTAR.includes(begegnung.split("#")[0] ?? "");
 }
 
 /** So viele Sätze gibt es je Art (Texte `tisch.ambrose.<art>.<1 bis 4>` in texte/de.json). */

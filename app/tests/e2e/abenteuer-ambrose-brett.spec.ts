@@ -80,13 +80,18 @@ function schreibePartieImBrowser(a: {
 }
 
 /** Beginnt eine Partie am Reisebrett (gegen Ambrose). */
-async function amReisebrett(page: Page, stand = STAND): Promise<void> {
+async function amReisebrett(
+  page: Page,
+  stand = STAND,
+  deck: readonly string[] = [],
+): Promise<void> {
   await starteMitStand(page, stand);
   const knopf = page.getByTestId("abenteuer-reisebrettknopf");
   await expect(knopf).toBeVisible({ timeout: 20_000 });
   const hinweis = page.getByTestId("abenteuer-meldung").getByRole("button", { name: "Weiter" });
   if (await hinweis.isVisible()) await hinweis.click();
   await knopf.click();
+  for (const karte of deck) await page.getByTestId(`abenteuer-deckkarte-${karte}`).click();
   await page.getByTestId("abenteuer-deck-los").click();
   await expect(page.getByTestId("partiestatus")).toBeVisible({ timeout: FRIST_MS });
 }
@@ -159,12 +164,32 @@ test("gegen Ambrose selbst sitzt kein zweiter Ambrose daneben", async ({ page })
   await expect(page.getByTestId("abenteuer-coachblick")).toHaveCount(0);
 });
 
+const DECK = ["abzaehlen", "waage", "gefahrenradar", "wasDroht", "auszeit"];
+
+test("kleines Handy mit Karten: Die Stille-Zeile steht im Kopf, ohne den Gegner", async ({
+  page,
+}) => {
+  // Der Fuß liegt dort unter dem Rand; ungesehen verfiele die Zeile, die es nur einmal gibt.
+  test.slow();
+  await page.setViewportSize({ width: 320, height: 568 });
+  const karten = DECK.map((kennung) => ({ kennung, anzahl: 1, erhalten: "2026-11-13T10:00:00Z" }));
+  const dialogvariablen = { ...STAND.dialogvariablen, abschiedGesehen: true };
+  const stand = { ...STAND, karten, dialogvariablen };
+  await amReisebrett(page, stand, DECK);
+  await expect(page.getByTestId("abenteuer-brettstille-kopf")).toContainText("Neben dem Brett");
+  await expect(kopf(page)).not.toContainText("Juno");
+  await expect(kopf(page)).toContainText("Juno", { timeout: 10_000 });
+});
+
 test("nach dem Abschied steht einmal „Neben dem Brett ist es still.“", async ({ page }) => {
   test.slow();
   const dialogvariablen = { ...STAND.dialogvariablen, abschiedGesehen: true };
   await amReisebrett(page, { ...STAND, dialogvariablen });
   const stille = page.getByTestId("abenteuer-brettstille");
   await expect(stille).toHaveText("Neben dem Brett ist es still.");
+  // Unsichtbar sucht sie erst ihren Platz; gemerkt wird sie, wenn sie zu sehen ist.
+  await expect(stille).toBeVisible();
+  await page.waitForTimeout(SATZ_KOMMT_MS);
   // Im Fuß, nicht im Kopf: Dort stünde sie unter Junos Namen.
   await expect(kopf(page)).not.toContainText("still");
   await expect(page.getByTestId("abenteuer-coachblick")).toHaveCount(0);

@@ -86,7 +86,7 @@ describe("Was die Hülle ohne Ambrose tut (Tiefpunkt und nach dem Abschied gleic
     const daneben = (variablen: Record<string, boolean>) =>
       ambroseSitztDaneben({
         variablen: { ersteLektionBesprochen: true, ...variablen },
-        begegnung: { kennung: "mapleFalls.jo" },
+        begegnung: { kennung: "mapleFalls.jo", gegner: "mapleFalls.jo" },
         rolle: "strasse",
         kurzform: false,
       });

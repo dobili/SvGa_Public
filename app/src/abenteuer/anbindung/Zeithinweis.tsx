@@ -20,7 +20,7 @@
 import { useEffect, useRef } from "react";
 import { useEinstellungen } from "../../app/einstellungen";
 import { stellungen, type Partie } from "../../spiel/partie";
-import { UEBUNGSPARTIE_AMBROSE } from "../regeln/abwesenheit";
+import { ambroseSpieltSelbst } from "../regeln/abwesenheit";
 import { schutzengelGesperrt } from "../regeln/schutzengel";
 import {
   genutztAusRestzeiten,
@@ -37,6 +37,7 @@ import { wertungstempo } from "../../spiel/elomodell";
 import { uhrbilanzAus } from "./partieergebnis";
 import { tSpiel } from "../texte/texte";
 import { useAbenteuerstand } from "./dienste";
+import { useBegegnung } from "./useBegegnung";
 import { useTischblasen } from "./tischkontext";
 import { ambrosezeile } from "./tischsprecher";
 
@@ -173,13 +174,14 @@ export function Zeithinweis({ partie }: { readonly partie: Partie }) {
   const messung = useRef<Messung | null>(null);
   const variablen = stand?.dialogvariablen ?? {};
   const begegnung = partie.einstellung.abenteuer?.kennung ?? "";
+  const gegner = useBegegnung(begegnung)?.gegner ?? "";
   // Nur ganze Partien: In einer kurzen Form (zehn Züge bis zur Wertung) käme der Hinweis
   // frühestens mit dem letzten Zug und gleich danach der Ausklang (Test, 19.11.2026).
   const { ambroseambrett } = useEinstellungen();
   const aktiv =
     partie.einstellung.uhr !== null &&
     !partie.einstellung.abenteuer?.kurzform &&
-    begegnung !== UEBUNGSPARTIE_AMBROSE &&
+    !ambroseSpieltSelbst(gegner) &&
     zeithinweiseFreigeschaltet(variablen) &&
     !schutzengelGesperrt(variablen, begegnung) &&
     !ambroseSchweigtAmBrett(begegnung);

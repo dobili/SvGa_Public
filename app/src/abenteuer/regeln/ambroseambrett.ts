@@ -16,7 +16,7 @@ import { gegner } from "../../schach/stellung";
 import type { Begegnungsdaten } from "../daten/laden";
 import type { Gegnerrolle } from "../schnittstelle/gegnerprofil";
 import type { Partiekarten, Abenteuerstand } from "../schnittstelle/spielstand";
-import { ambroseSprichtJetzt, UEBUNGSPARTIE_AMBROSE } from "./abwesenheit";
+import { ambroseSpieltSelbst, ambroseSprichtJetzt } from "./abwesenheit";
 import { bilanzen, stellungspaar, unterschiedHaelt, type Partieverlauf } from "./partiemomente";
 import { schutzengelGesperrt, schutzengelWacht } from "./schutzengel";
 import { trifftZu } from "./tischereignisse";
@@ -203,7 +203,7 @@ export function ambrosechance(ausloeser: Ambroseausloeser, phase: Phase | null):
 export interface Brettlage {
   readonly variablen: Abenteuerstand["dialogvariablen"];
   /** Begegnung der Partie; null, solange sie lädt oder unbekannt ist. */
-  readonly begegnung: Pick<Begegnungsdaten, "kennung" | "momente"> | null;
+  readonly begegnung: Pick<Begegnungsdaten, "kennung" | "gegner" | "momente"> | null;
   /** Rolle des Gegners; null ohne Profil. */
   readonly rolle: Gegnerrolle | null;
   /** Stellungsduell, Vorteil oder Endspiel (R13 bis R13b)? */
@@ -214,7 +214,7 @@ export interface Brettlage {
  * Sitzt Ambrose in dieser Partie daneben, ohne dass die Geschichte etwas anderes sagt?
  *
  * Nein, wo er nicht da ist (vor der ersten Lektion, Tiefpunkt, nach dem Abschied, Finale), im
- * Halbfinale (er verspricht zu schweigen), gegen Clubchefs (die Prüfung gehört dem Helden), in
+ * Halbfinale (er verspricht zu schweigen), in seiner Erinnerung von 1858, gegen Clubchefs (die Prüfung gehört dem Helden), in
  * Begegnungen mit geschriebenen Momenten (die haben ihre eigene Stimme), in kurzen Partieformen
  * und wenn er selbst gegenübersitzt.
  * Beispiel: Partie gegen Skater Jo in Akt 1 → ja; Clubkampf gegen Coach Delgado → nein.
@@ -222,8 +222,7 @@ export interface Brettlage {
 export function ambroseSitztDaneben(lage: Brettlage): boolean {
   const { variablen, begegnung, rolle } = lage;
   if (!begegnung || rolle === null || rolle === "clubchef" || lage.kurzform) return false;
-  if ((begegnung.momente?.length ?? 0) > 0 || begegnung.kennung === UEBUNGSPARTIE_AMBROSE)
-    return false;
+  if ((begegnung.momente?.length ?? 0) > 0 || ambroseSpieltSelbst(begegnung.gegner)) return false;
   return (
     ambroseSprichtJetzt(variablen) &&
     !schutzengelGesperrt(variablen, begegnung.kennung) &&

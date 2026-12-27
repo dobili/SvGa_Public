@@ -273,12 +273,15 @@ geschehen ist, entfällt er. Deshalb gibt es hier keine Bewertung der Engine (St
   Wertung erklärt, und nicht für geschriebene Momente, Karten und Rätsel.
 - **Wiederholung:** Der Spielstand merkt sich die letzten 30 Sätze (`regeln/satzgedaechtnis.ts`); ein
   gemerkter kommt erst wieder, wenn alle anderen seiner Gruppe dran waren.
+- **Er schweigt auch**, wo er selbst gegenübersitzt (Reisebrett, Blindschach, Tische in Crossroads) und
+  in seiner Erinnerung von 1858, in der der Held als Ambrose spielt.
 - **Vorsprung und Rückstand** nur, wenn auch die Zahl der Steine in dieselbe Richtung zeigt: Seine
   Sätze zählen Köpfe. Umwandlung zählt nur zur Dame, weil die Sätze sie nennen. Im Räuberschach
   sagt auch der Gegner nichts zu Vorsprung und Rückstand.
 - **Nach dem Abschied** (Entscheidung des Autors, 27.12.2026): In der ersten Partie steht einmal
   „Neben dem Brett ist es still.“ im Fuß neben seinem leeren Platz, danach nie wieder (`Brettstille.tsx`; Merker
-  `brettstilleGezeigt` bei den Dialogvariablen). Niemand übernimmt seinen Platz.
+  `brettstilleGezeigt` bei den Dialogvariablen). Liegt der Fuß auf einem kleinen Handy unter dem Rand oder
+  ist er zu schmal, steht sie im Kopf, dann ohne Porträt und Namen des Gegners. Niemand übernimmt seinen Platz.
 - **Code:** `regeln/ambroseambrett.ts` (Auslöser, Orte), `regeln/tischgespraech.ts` (Plan),
   `anbindung/useAmbroselage.ts`, `anbindung/Tischgespraech.tsx`.
 - **Noch nicht:** Patzer nach der Strafe und starke Züge des Gegners (Stufe B, mit Engine, erst nach

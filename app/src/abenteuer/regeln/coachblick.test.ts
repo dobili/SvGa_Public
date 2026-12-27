@@ -16,9 +16,9 @@ describe("Ambroses Gesicht", () => {
     expect(nach(mit(3, 80, 74, 90))).toBeNull();
   });
 
-  it("grübelt nach drei schlechten Stellungen mit weniger Material", () => {
+  it("schaut besorgt nach drei schlechten Stellungen mit weniger Material", () => {
     expect(nach(mit(-3, 20, 20))).toBeNull();
-    expect(nach(mit(-3, 25, 20, 10))).toBe("nachdenklich");
+    expect(nach(mit(-3, 25, 20, 10))).toBe("besorgt");
     expect(nach(mit(-3, 20, 26, 10))).toBeNull();
   });
 
@@ -35,7 +35,7 @@ describe("Ambroses Gesicht", () => {
     expect(nach(froh, mit(3, 60, 60, 67))).toBe("laechelt");
     expect(nach(froh, mit(3, 60, 60, 60))).toBeNull();
     const besorgt = mit(-3, 20, 20, 20);
-    expect(nach(besorgt, mit(-3, 40, 40))).toBe("nachdenklich");
+    expect(nach(besorgt, mit(-3, 40, 40))).toBe("besorgt");
     expect(nach(besorgt, mit(-3, 40, 40, 40))).toBeNull();
   });
 

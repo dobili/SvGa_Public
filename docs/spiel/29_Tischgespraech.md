@@ -287,17 +287,19 @@ geschehen ist, entfällt er. Deshalb gibt es hier keine Bewertung der Engine (St
 ## 10. Blick zum Coach (27.12.2026)
 
 Im Fuß der Partie sitzt klein und immer ruhig Ambrose. Ein Tipp heißt, zu ihm hinüberzusehen: Der
-Kopf der Partie zeigt zwei Sekunden sein Gesicht, dann wieder den Gegner. Er lächelt, grübelt oder
-ist ruhig, andere Gesichter zeigt er nie.
+Kopf der Partie zeigt zwei Sekunden sein Gesicht, dann wieder den Gegner. Er lächelt, schaut besorgt
+oder ist ruhig, andere Gesichter zeigt er nie.
 
 - **Lächelt:** in den letzten drei Stellungen mit dem Helden am Zug je mindestens 75 % Gewinnchance und
-  mindestens eine Bauerneinheit mehr. **Grübelt:** je höchstens 25 % und eine Bauerneinheit weniger.
+  mindestens eine Bauerneinheit mehr. **Besorgt:** je höchstens 25 % und eine Bauerneinheit weniger.
 - **Wieder ruhig:** alle drei unter 67 % (über 33 %), sofort, wenn die drei beide Seiten der 50 %
   enthalten, oder wenn der Unterschied am Brett drei Stellungen lang nicht mehr zu sehen ist.
 - Frühestens nach dem sechsten eigenen Zug, nur nach der Antwort des Gegners. Warum so träge: Sonst
   verriete das Gesicht den Zug, der gerade kippte, und ersetzte die Karte „Waage“. Wurde die Waage in
   dieser Stellung befragt, bleibt er ruhig.
+- Eigene Porträts nur für den Blick (`ambrose-blick-laechelt.png`, `ambrose-blick-besorgt.png`); fehlen
+  sie im Paket, gelten „lächelt“ und „nachdenklich“ vom Blatt.
 - Die Werte kommen aus der Hintergrundauswertung, nur lesend; fehlt einer, bleibt das Gesicht.
-- Bildschirmleser hören dasselbe, was zu sehen ist: „Ambrose“, „Ambrose lächelt“, „Ambrose denkt nach“.
+- Bildschirmleser hören dasselbe, was zu sehen ist: „Ambrose“, „Ambrose lächelt“, „Ambrose schaut besorgt“.
 - Er fehlt, wo er nicht kommentiert (Abschnitt 9), und in allen Varianten; „still“ lässt ihn stehen.
 - **Code:** `regeln/coachblick.ts`, `anbindung/Coachblick.tsx`, `anbindung/coachgesicht.ts`.

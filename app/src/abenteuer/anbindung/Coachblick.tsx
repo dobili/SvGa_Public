@@ -23,6 +23,9 @@ import { useAmbroseDaneben } from "./useAmbroselage";
 /** So lange zeigt der Kopf sein Gesicht. */
 const BLICK_MS = 2000;
 
+/** Eigene Porträts nur für diesen Blick; fehlt eines im Paket, gilt das Feld vom Blatt. */
+const STIMMUNG = { laechelt: "blickLaechelt", besorgt: "blickBesorgt" } as const;
+
 /** Der Knopf im Fuß; nichts, wo Ambrose nicht daneben sitzt. */
 export function Coachblick({ partie }: { readonly partie: Partie }) {
   const blasen = useTischblasen();
@@ -32,7 +35,7 @@ export function Coachblick({ partie }: { readonly partie: Partie }) {
   const siehHin = () => {
     if (blasen.stand.reihe.length > 0) return;
     const gesicht = gesichtZur(partie, karten);
-    const text = { text: "", stimmung: gesicht };
+    const text = { text: "", stimmung: gesicht && STIMMUNG[gesicht] };
     blasen.zeige({
       ...ambrosezeile(text, {
         schluessel: `${partie.id}:blick:${partie.zuege.length}`,

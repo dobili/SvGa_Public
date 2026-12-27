@@ -29,7 +29,7 @@ export const COACHREGELN = {
 } as const;
 
 /** Gesicht als Stimmung des Porträts; null ist das ruhige Gesicht. Andere zeigt er nie. */
-export type Coachgesicht = "laechelt" | "nachdenklich" | null;
+export type Coachgesicht = "laechelt" | "besorgt" | null;
 
 /** Eine Stellung, in der der Held am Zug war. */
 export interface Coachstellung {
@@ -48,7 +48,7 @@ function naechstes(
   const alle = (pruefe: (s: { chance: number; bilanz: number }) => boolean) =>
     fenster.every(pruefe);
   if (alle((s) => s.chance >= r.zufriedenAb && s.bilanz >= r.material)) return "laechelt";
-  if (alle((s) => s.chance <= r.besorgtBis && s.bilanz <= -r.material)) return "nachdenklich";
+  if (alle((s) => s.chance <= r.besorgtBis && s.bilanz <= -r.material)) return "besorgt";
   const beideSeiten =
     fenster.some((s) => s.chance > r.ausgeglichen) &&
     fenster.some((s) => s.chance < r.ausgeglichen);

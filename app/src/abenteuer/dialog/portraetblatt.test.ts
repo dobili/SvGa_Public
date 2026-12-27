@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import aufbauDatei from "../../../../inhalte/abenteuer/portraetblatt.json";
 import { blattfeld, blattpfad, type Blattaufbau } from "./portraetblatt";
-import { FASSUNGEN } from "./portraetpfad";
+import { FASSUNGEN, portraetpfad } from "./portraetpfad";
 
 const AUFBAU = aufbauDatei as unknown as Blattaufbau;
 
@@ -25,6 +25,13 @@ describe("Porträtblatt", () => {
   it("zeigt „alt“ als nachdenkliches Feld desselben Gesichts (Befund des Autors 25.12.2026)", () => {
     expect(blattfeld(AUFBAU, "alt", "ambrose")).toEqual({ spalte: 2, zeile: 0 });
     expect(FASSUNGEN).not.toContain("alt");
+  });
+
+  it("Blick zum Coach: eigenes Bild, sonst das bisherige Gesicht vom Blatt (27.12.2026)", () => {
+    expect(portraetpfad("ambrose", "blickBesorgt")).toBe("portraets/ambrose-blick-besorgt.svg");
+    expect(portraetpfad("ambrose", "blickLaechelt")).toBe("portraets/ambrose-blick-laechelt.svg");
+    expect(blattfeld(AUFBAU, "blickLaechelt", "ambrose")).toEqual({ spalte: 1, zeile: 0 });
+    expect(blattfeld(AUFBAU, "blickBesorgt", "ambrose")).toEqual({ spalte: 2, zeile: 0 });
   });
 
   it("bildet den Pfad des Blatts", () => {

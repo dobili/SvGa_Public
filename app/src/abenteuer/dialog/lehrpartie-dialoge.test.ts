@@ -15,12 +15,11 @@ const lies = (pfad: string) => readFileSync(new URL(INHALTE + pfad, import.meta.
 interface Begegnung {
   readonly kennung: string;
   readonly variante?: string;
+  readonly danach?: string;
 }
-const VARIANTEN = (
-  JSON.parse(lies("begegnungen.json")) as { begegnungen: readonly Begegnung[] }
-).begegnungen
-  .filter((b) => b.variante)
-  .map((b) => b.kennung);
+const BEGEGNUNGEN = (JSON.parse(lies("begegnungen.json")) as { begegnungen: readonly Begegnung[] })
+  .begegnungen;
+const VARIANTEN = BEGEGNUNGEN.filter((b) => b.variante).map((b) => b.kennung);
 /** Mabels zweites und drittes Set folgen immer auf das erste: Dort gibt es kein erstes Mal mehr. */
 const NIE_ZUERST = ["portDelacroix.schach960Set2", "portDelacroix.schach960Set3"];
 /** Alle Begegnungen am Varianten-Tisch gehen über einen Knoten mit der Kennung als Angabe. */
@@ -159,6 +158,36 @@ describe.each(NACHHER)("%s.%s", (datei, knoten) => {
     expect(saetze.size).toBe(3);
   });
 });
+
+// App-Chat, 27.12.2026: Ohne diese Abfrage sagte Earl nach einem Sieg des Lesers „Mein König war schneller“,
+// weil die Lehrpartie `ausgang…` nicht setzt. Ohne `danach` öffnet die App den Dialog, der sie begann.
+const OHNE_DANACH: Readonly<Record<string, string>> = {
+  "wegCrossroadsPinewood.blindschach": "weg-crossroads-pinewood.greta",
+  "crossroads.schach960": "crossroads-raststaette.tisch_nach_partie",
+};
+
+it.each([...new Set(ALLE.map((a) => a.kennung))])(
+  "%s: der Knoten nach der Partie erkennt die Lehrpartie",
+  (kennung) => {
+    const danach = BEGEGNUNGEN.find((b) => b.kennung === kennung)?.danach ?? OHNE_DANACH[kennung];
+    const [datei = "", knoten = ""] = (danach ?? "").split(".");
+    for (const sprache of ["de", "en"]) {
+      const v = {
+        amplatz: true,
+        gretaLehre: true,
+        lehrpartieGespielt: true,
+        tischPartie: "drache",
+      };
+      const erste = (start: string) => {
+        const g = geschichte(sprache, datei, { ...v, lehrpartieAusgang: "sieg" }, []);
+        g.starte(start);
+        return bisWahl(g).zeilen[0] ?? "";
+      };
+      const lehre = NACHHER.filter(([d]) => d === datei).map(([, k]) => erste(k));
+      expect(lehre).toContain(erste(knoten));
+    }
+  },
+);
 
 it("Varianten-Tisch: beim ersten Mal das Angebot, mit altem Spielstand gleich die Partie", () => {
   const partie = (offen: Dialogvariablen) => {

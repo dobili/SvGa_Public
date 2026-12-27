@@ -83,7 +83,7 @@ VAR verbotsschildAmbrose = false
     -> END
 }
 ~ kowalczykGetroffen = true
-Eine Fernfahrerin mit Armen wie Big Joe steht am Kaffeeautomaten und nickt zur Blechtafel mit den Fallen hinüber. #sprecher:erzaehler #schwenk:wsrTafel
+Eine Fernfahrerin mit Armen wie Big Joe steht auf dem Parkplatz und nickt zum Anschlagkasten mit den Fallen hinüber. #sprecher:erzaehler #schwenk:wsrTafel
 Erst die Figuren raus. Dann die Dame. #sprecher:kowalczyk #stimmung:neutral #schwenk:held
 Ich fahr seit dreißig Jahren. Erst laden, dann fahren – ist dasselbe. #sprecher:kowalczyk #stimmung:laechelt
 Sie heißt Kowalczyk. Du fragst nicht, ob sie mit jemandem verwandt ist. #sprecher:erzaehler
@@ -93,13 +93,13 @@ Sie heißt Kowalczyk. Du fragst nicht, ob sie mit jemandem verwandt ist. #sprech
 
 === tafel ===
 {wegIronwoodSiliconTafelBestanden:
-    Auf der Tafel am Automaten steht in Filzstift: „Gelöst. Kaffee ist trotzdem kaputt.“ #sprecher:erzaehler
+    Im Anschlagkasten steht in Filzstift: „Gelöst. Kaffee ist trotzdem kaputt.“ #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegIronwoodSiliconTafelVersucht: Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler}
-Am Kaffeeautomaten hängt eine Blechtafel mit Magnetfiguren, wie am Ortsausgang von Maple Falls: „Wer hier hängt, verliert.“ #sprecher:erzaehler
+Am Parkplatz steht ein Anschlagkasten. Zwischen den Zetteln hängen Schachaufgaben wie am Ortsausgang von Maple Falls: „Wer hier hängt, verliert.“ #sprecher:erzaehler
 + [Die Aufgaben lösen]
     ~ beginneAufgaben("wegIronwoodSilicon.tafel")
     -> END
@@ -198,7 +198,7 @@ Auf dem Boden glänzt ein Anstecker: „ZERO – Spiel wie die Zukunft.“ #spre
     Auf dem Glas ist nichts mehr. Unter dir fließen die Lichter der Autobahn. #sprecher:erzaehler
     -> END
 }
-In der Mitte der Brücke liegt etwas auf dem Glas. Klein, hautfarben, wie ein Kieselstein, ein Ohrstöpsel. #sprecher:erzaehler
+Unter einer Bank auf der Brücke liegt etwas auf dem Glas. Klein, hautfarben, wie ein Kieselstein, ein Ohrstöpsel. #sprecher:erzaehler
 Er ist schwerer, als er sein sollte. An einer Seite ist ein winziges Loch, darin glänzt etwas Metallenes. #sprecher:erzaehler
 {
 - aussageGesehen:
@@ -327,7 +327,7 @@ Hier, ein Foto vom Ringlicht, signiert. Der Chat mochte dich. #sprecher:kiki #st
     Der Kreidespringer am Container ist ein wenig verwischt. Das Wort darunter auch. #sprecher:erzaehler
     -> END
 }
-An der Wand des Containers hinter dem Rasthaus ist ein Springer aus Kreide gemalt. #sprecher:erzaehler
+An der Wand des Containers neben dem Rasthaus ist ein Springer aus Kreide gemalt. #sprecher:erzaehler
 Darunter, ganz klein: „K2. Wer das Wort kennt, spielt mit.“ #sprecher:erzaehler
 Ganz unten ein kleiner Pfeil, daneben: „Diner“. #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):
@@ -377,7 +377,7 @@ Neben dem Mauthäuschen ist die Schranke unten. Ein Schild sagt es noch einmal: 
 -> END
 
 === schild_smart_city ===
-Am Fuß der Rampe steht ein Schild: „Ab hier: Smart City. Bitte Sensoren nicht verdecken.“ #sprecher:erzaehler
+Hinter der Rampe steht ein Schild: „Ab hier: Smart City. Bitte Sensoren nicht verdecken.“ #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):
     Welche Sensoren? Ich sehe nur Glas. #sprecher:ambrose #stimmung:nachdenklich
     Schönes Glas, das gebe ich zu. #sprecher:ambrose #stimmung:nachdenklich
@@ -414,7 +414,7 @@ Auf der Werbetafel am Stadtrand dreht sich ein gläserner König, dann erscheint
 }
 {not testteamBrueckeGesehen:
     ~ testteamBrueckeGesehen = true
-    Am Brückenkopf steht ein Klapptisch. {testteamStand >= 1:Dahinter die drei aus dem Zedernwald, in denselben weißen Westen.|Dahinter drei in weißen Westen, auf jeder ein kleines silbernes Logo.} #sprecher:erzaehler
+    Am Weg steht ein Klapptisch. {testteamStand >= 1:Um ihn herum die drei aus dem Zedernwald, in denselben weißen Westen.|Um ihn herum drei in weißen Westen, auf jeder ein kleines silbernes Logo.} #sprecher:erzaehler
     Testfeld Glasbrücke. Zutritt nach einer Stellung. #sprecher:zoe #stimmung:laechelt
     Die ersten vier Züge kennst du. Ab dem fünften spiele ich meine eigene Variante. Das ist die Aufgabe. #sprecher:imani #stimmung:nachdenklich
 }
@@ -439,7 +439,7 @@ Datenpunkt 19870. Danke. #sprecher:zoe #stimmung:laechelt
     Fremd war nur der Name. Die Figuren waren dieselben. #sprecher:erzaehler
 }
 {not wegIronwoodSiliconTafelBestanden:
-    Am Kaffeeautomaten hängt eine Blechtafel mit Aufgaben. Wer sie löst, sieht schneller, was hängt. #sprecher:erzaehler
+    Am Parkplatz steht ein Anschlagkasten mit Aufgaben. Wer sie löst, sieht schneller, was hängt. #sprecher:erzaehler
 }
 + [„Noch einmal.“]
     -> testteam_bruecke_partie

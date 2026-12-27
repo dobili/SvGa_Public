@@ -83,7 +83,7 @@ VAR verbotsschildAmbrose = false
     -> END
 }
 ~ kowalczykGetroffen = true
-A trucker with arms like Big Joe's stands at the coffee machine and nods over at the tin board with the traps. #sprecher:erzaehler #schwenk:wsrTafel
+A trucker with arms like Big Joe's stands in the parking lot and nods over at the notice board with the traps. #sprecher:erzaehler #schwenk:wsrTafel
 Pieces out first. Then the queen. #sprecher:kowalczyk #stimmung:neutral #schwenk:held
 I've been driving for thirty years. Load first, then drive – same thing. #sprecher:kowalczyk #stimmung:laechelt
 Her name is Kowalczyk. You don't ask whether she's related to anyone. #sprecher:erzaehler
@@ -93,13 +93,13 @@ Her name is Kowalczyk. You don't ask whether she's related to anyone. #sprecher:
 
 === tafel ===
 {wegIronwoodSiliconTafelBestanden:
-    On the board by the machine, in marker: “Solved. Coffee's still broken.” #sprecher:erzaehler
+    On the notice board, in marker: “Solved. Coffee's still broken.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegIronwoodSiliconTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
-A tin board with magnetic pieces hangs on the coffee machine, like the one at the edge of Maple Falls: “Whoever hangs here, loses.” #sprecher:erzaehler
+A notice board stands by the parking lot. Between the slips of paper hang chess puzzles, like at the edge of Maple Falls: “Whoever hangs here, loses.” #sprecher:erzaehler
 + [Solve the puzzles]
     ~ beginneAufgaben("wegIronwoodSilicon.tafel")
     -> END
@@ -198,7 +198,7 @@ A button glints on the floor: “ZERO – Play like the future.” #sprecher:erz
     There's nothing on the glass anymore. Below you the lights of the highway flow by. #sprecher:erzaehler
     -> END
 }
-In the middle of the bridge something lies on the glass. Small, skin-colored, like a pebble: an earbud. #sprecher:erzaehler
+Under a bench on the bridge something lies on the glass. Small, skin-colored, like a pebble: an earbud. #sprecher:erzaehler
 It's heavier than it should be. On one side there's a tiny hole, and something metallic gleams inside. #sprecher:erzaehler
 {
 - aussageGesehen:
@@ -327,7 +327,7 @@ Here, a photo of the ring light, signed. The chat liked you. #sprecher:kiki #sti
     The chalk knight on the container is a little smudged. So is the word underneath. #sprecher:erzaehler
     -> END
 }
-On the wall of the container behind the rest stop, a knight is drawn in chalk. #sprecher:erzaehler
+On the wall of the container next to the rest stop, a knight is drawn in chalk. #sprecher:erzaehler
 Underneath, very small: “K2. If you know the word, you're in.” #sprecher:erzaehler
 At the very bottom a small arrow, and next to it: “Diner.” #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):
@@ -377,7 +377,7 @@ The barrier next to the toll booth is down. A sign says it once more: no pedestr
 -> END
 
 === schild_smart_city ===
-At the foot of the ramp stands a sign: “Smart City begins here. Please do not cover the sensors.” #sprecher:erzaehler
+Past the ramp stands a sign: “Smart City begins here. Please do not cover the sensors.” #sprecher:erzaehler
 {(not abschiedGesehen and not ambroseSchweigt()):
     What sensors? All I see is glass. #sprecher:ambrose #stimmung:nachdenklich
     Beautiful glass, I'll grant you. #sprecher:ambrose #stimmung:nachdenklich
@@ -414,7 +414,7 @@ On the billboard at the edge of the city a glass king turns, then the words appe
 }
 {not testteamBrueckeGesehen:
     ~ testteamBrueckeGesehen = true
-    At the bridgehead stands a folding table. {testteamStand >= 1:Behind it, the three from the cedar forest, in the same white vests.|Behind it, three people in white vests, each with a small silver logo.} #sprecher:erzaehler
+    By the path stands a folding table. {testteamStand >= 1:Around it, the three from the cedar forest, in the same white vests.|Around it, three people in white vests, each with a small silver logo.} #sprecher:erzaehler
     Glass Bridge Test Site. Admission after one position. #sprecher:zoe #stimmung:laechelt
     You know the first four moves. From move five on I play my own line. That's the task. #sprecher:imani #stimmung:nachdenklich
 }
@@ -439,7 +439,7 @@ Data point 19870. Thank you. #sprecher:zoe #stimmung:laechelt
     Only the name was unfamiliar. The pieces were the same. #sprecher:erzaehler
 }
 {not wegIronwoodSiliconTafelBestanden:
-    A tin board with puzzles hangs on the coffee machine. Whoever solves them sees faster what's hanging. #sprecher:erzaehler
+    A notice board with puzzles stands by the parking lot. Whoever solves them sees faster what's hanging. #sprecher:erzaehler
 }
 + [“Once more.”]
     -> testteam_bruecke_partie

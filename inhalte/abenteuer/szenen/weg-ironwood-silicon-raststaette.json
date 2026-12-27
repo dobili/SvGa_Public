@@ -600,7 +600,7 @@
     },
     {
       "moebel": "ws5Strandgras",
-      "feld": [8, 13]
+      "feld": [10, 13]
     },
     {
       "moebel": "ws5Jungtrieb",
@@ -694,7 +694,7 @@
       "moebel": "sb8Kreidespringer",
       "feld": [129, 9],
       "vorn": true,
-      "versatz": [0, 0]
+      "versatz": [0, 9]
     },
     {
       "moebel": "sb8Finkenzeichen",
@@ -1469,13 +1469,13 @@
       }
     },
     {
-      "name": "imbissverkaeufer",
+      "name": "imbisskunde",
       "typ": "statist",
       "feld": [146, 15],
       "eigenschaften": {
         "von": "146,15",
         "bis": "146,15",
-        "tun": "reicht Kaffee und Würstchen aus der Klappe",
+        "tun": "wartet vor der Klappe auf sein Würstchen",
         "wann": "tag",
         "blick": "oben"
       }

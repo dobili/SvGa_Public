@@ -31,6 +31,7 @@ from typing import TYPE_CHECKING
 
 from pipeline.abenteuer.baumkrone import ist_herbstbaum, ist_warm
 from pipeline.abenteuer.kartentiled import JAHRESZEITEN
+from pipeline.abenteuer.wintersorte import sorte
 
 if TYPE_CHECKING:
     # Pillow nur für die Bildfunktionen: jahreszeit.py braucht hier bloß Konstanten, und die CI
@@ -238,25 +239,6 @@ def gedaempft(breite: int, hoehe: int, pixel: list) -> list:
     return [(*winterlaub(*p[:3]), p[3]) if p[3] and _laub(*p[:3])[0] else p for p in pixel]
 
 
-HECKE = re.compile(r"hecke|busch", re.I)
-# Gezeichnete Grashänge (Möbel der Art „boden“) färben sich wie das Gras um sie (Bahndamm, 22.12.2026)
-HANG = re.compile(r"boeschung", re.I)
-NADEL = re.compile(r"nadel|kiefer|tanne|zeder|fichte|zypresse|pinie|kegelbaum|mammut", re.I)
-
-
-def sorte(name: str, art: str | None) -> str:
-    """Wie ein Möbel im Winter gefärbt wird: laubbaum, nadelbaum, busch, pflanze, haus oder sonst.
-    Beispiel: (``pw7Tanne``, baum) → nadelbaum; (``wg4Laubbaum``, baum) → laubbaum;
-    (``wc9BoeschungNord``, boden) → pflanze: Der Grashang blieb sommergrün im fahlen Gras."""
-    if art == "baum":
-        return "nadelbaum" if NADEL.search(name) else "laubbaum"
-    if art in ("busch", "hecke") or HECKE.search(name):
-        return "busch"
-    if art == "pflanze" or HANG.search(name):
-        return "pflanze"
-    return "haus" if art in ("gebaeude", "haus") else "sonst"
-
-
 def faerbe(wie: str, zeit: str, breite: int, hoehe: int, pixel: list, dach: Dach = None) -> list:
     """Ein Möbelbild (zeilenweise RGBA) für die Jahreszeit nach seiner ``sorte``."""
     if zeit == "herbst":
@@ -269,6 +251,8 @@ def faerbe(wie: str, zeit: str, breite: int, hoehe: int, pixel: list, dach: Dach
         if wie in ("laubbaum", "pflanze", "kahl"):
             return [(*fahlfarbe(*p[:3]), p[3]) if p[3] else p for p in pixel]
         return gedaempft(breite, hoehe, pixel) if wie == "busch" else list(pixel)
+    if wie == "schild":
+        return list(pixel)
     if wie == "haus":
         return dachschnee(breite, hoehe, pixel, dach)
     from pipeline.abenteuer.schneeflaechen import heckenschnee, kahlschnee  # nutzt diese Datei
@@ -353,7 +337,10 @@ def ist_winter(szene: dict) -> bool:
 
 # Blumen und Pilze bleiben beim Umfärben bunt; in Winterszenen (mit und ohne Schnee) kommen sie weg.
 # Dazu Löwenzahn und reife Kürbisse, Korn und Mais im Feld (geerntet); Kürbisware im Korb bleibt.
-BLUEHT = re.compile(r"blume|pilz(?!kiosk)|loewenzahn|^n1Kuerbis$|KuerbisFeld$|^ccKorn$|^(cc|n\d)Mais", re.I)
+BLUEHT = re.compile(
+    r"blume|pilz(?!kiosk)|loewenzahn|^(n1|wr5)Kuerbis$|KuerbisFeld$|^ccKorn$|^(cc|n\d|wr8)Mais",
+    re.I,
+)
 
 
 # Pfützen sind offenes Wasser; im Schnee gehören sie weg (Durchsicht Riverton 6.12.2026, Vorplatz und

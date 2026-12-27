@@ -35,7 +35,8 @@ import { umrissBewahrt, type Winterangaben } from "./winterumriss";
 export type Jahreszeit = "winter" | "winter_mild" | "herbst";
 
 /** Wie ein Möbel umgefärbt wird. */
-export type Sorte = "laubbaum" | "nadelbaum" | "busch" | "pflanze" | "kahl" | "haus" | "sonst";
+export type Sorte =
+  "laubbaum" | "nadelbaum" | "busch" | "pflanze" | "kahl" | "haus" | "schild" | "sonst";
 
 const KANAELE = 4;
 const GRUEN = [0.17, 0.45] as const;
@@ -49,6 +50,8 @@ const FAHL_STROH = [
 const HECKE = /hecke|busch/i;
 /** Gezeichnete Grashänge (Art „boden“) färben sich wie das Gras um sie (winter.py, HANG). */
 const HANG = /boeschung/i;
+/** Schilder mit Schrift bleiben ohne Schnee lesbar (winter.py, SCHILD). */
+const SCHILD = /absperrbock|haltestelle/i;
 const NADEL = /nadel|kiefer|tanne|zeder|fichte|zypresse|pinie|kegelbaum|mammut/i;
 
 /**
@@ -152,6 +155,7 @@ export function sorte(name: string, art: string | undefined): Sorte {
   if (art === "baum") return NADEL.test(name) ? "nadelbaum" : "laubbaum";
   if (art === "busch" || art === "hecke" || HECKE.test(name)) return "busch";
   if (art === "pflanze" || HANG.test(name)) return "pflanze";
+  if (SCHILD.test(name)) return "schild";
   return art === "gebaeude" || art === "haus" ? "haus" : "sonst";
 }
 
@@ -224,6 +228,7 @@ export function faerbeDaten(
 ): void {
   const { dach, umriss = false, fein = 1 } = zusatz;
   if (zeit === "winter") {
+    if (sorte_ === "schild") return;
     if (sorte_ === "haus") {
       const alt = umriss ? Uint8ClampedArray.from(d) : null;
       dachschnee(d, breite, hoehe, dach, fein);

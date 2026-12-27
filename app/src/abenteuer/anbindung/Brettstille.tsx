@@ -1,42 +1,57 @@
 /**
  * „Neben dem Brett ist es still.“ (Entscheidung des Autors, 27.12.2026; docs/spiel/
- * 29_Tischgespraech.md, Abschnitt 9): In der ersten Partie nach Ambroses Abschied steht einmal
- * diese Erzählzeile, danach nie wieder.
+ * 29_Tischgespraech.md, Abschnitt 9): In der ersten Partie nach Ambroses Abschied steht diese Zeile
+ * einmal im Fuß, neben dem leeren Platz, an dem sonst der kleine Ambrose sitzt. Danach nie wieder.
  *
- * Rolle im Gesamtbild: Teil der Spielhülle (anbindung/PartieHuelle.tsx), zeichnet selbst nichts; die
- * Zeile geht in die gemeinsame Sprechblase. Wann sie fällig ist, sagt regeln/abwesenheit.ts; der
- * Merker liegt bei den Dialogvariablen im Spielstand, wie die anderen Einmalhinweise.
- * Abhängigkeiten: regeln/abwesenheit.ts, anbindung/tischsprecher.ts, anbindung/dienste.ts.
+ * Rolle im Gesamtbild: umschließt den Status im Fuß der Partie (anbindung/PartieHuelle.tsx). Nicht im
+ * Kopf: Dort stünde sie unter Namen und Porträt des Gegners, als sagte er sie. Wann sie fällig ist,
+ * sagt regeln/abwesenheit.ts; der Merker liegt bei den Dialogvariablen im Spielstand.
+ * Abhängigkeiten: regeln/abwesenheit.ts, anbindung/dienste.ts, anbindung/tischblasen.ts (Lesedauer).
  */
-import { useEffect } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Partie } from "../../spiel/partie";
-import { BRETTSTILLE_GEZEIGT, brettstilleFaellig } from "../regeln/abwesenheit";
+import {
+  ambroseVerabschiedet,
+  BRETTSTILLE_GEZEIGT,
+  brettstilleFaellig,
+} from "../regeln/abwesenheit";
 import { tSpiel } from "../texte/texte";
 import { schreibeDialogvariablen, useAbenteuerstand } from "./dienste";
-import { useTischblasen } from "./tischkontext";
-import { erzaehlzeile } from "./tischsprecher";
+import { lesedauer } from "./tischblasen";
+import "./coachblick.css";
 
 /**
- * Zeigt und merkt die Zeile, sobald das Brett frei ist. Eingaben: Partie; `verdeckt`: Das Duellbild
- * liegt noch darüber (die Lesedauer liefe sonst ungesehen ab). Sonderfall: beendete Partie → nichts.
+ * Der Status (`children`), davor beim ersten Mal die Zeile. Eingaben: Partie; `verdeckt`: Das
+ * Duellbild liegt noch darüber (die Lesedauer liefe sonst ungesehen ab).
+ * Sie steht mindestens ihre Lesedauer und bis zum nächsten Zug; der Platz daneben bleibt leer.
+ * Sonderfälle: vor dem Abschied nur der Status; beendete Partie → keine Zeile.
  */
-export function Brettstille({ partie, verdeckt }: { partie: Partie; verdeckt: boolean }) {
+export function Brettstille(werte: { partie: Partie; verdeckt: boolean; children: ReactNode }) {
+  const { partie, verdeckt, children } = werte;
   const stand = useAbenteuerstand();
-  const blasen = useTischblasen();
-  const faellig =
-    stand !== null && !partie.ende && !verdeckt && brettstilleFaellig(stand.dialogvariablen);
+  const zuege = partie.zuege.length;
+  // Zahl der Halbzüge, als die Zeile kam; null: Sie kam in dieser Partie nicht.
+  const [seit, setzeSeit] = useState<number | null>(null);
+  const [gelesen, setzeGelesen] = useState(false);
+  const variablen = stand?.dialogvariablen ?? {};
+  if (seit === null && !verdeckt && !partie.ende && brettstilleFaellig(variablen)) setzeSeit(zuege);
+  const text = tSpiel("huelle.brettstille");
   useEffect(() => {
-    if (!faellig || !blasen) return;
-    blasen.zeige(
-      erzaehlzeile(tSpiel("huelle.brettstille"), {
-        schluessel: `${partie.id}:brettstille`,
-        vorrang: "geschrieben",
-        testid: "abenteuer-brettstille",
-      }),
-    );
-    void schreibeDialogvariablen({ ...stand.dialogvariablen, [BRETTSTILLE_GEZEIGT]: true });
-    // Einmal, sobald sie fällig ist; Stand und Blasen sind bei jedem Zeichnen neu.
+    if (seit === null) return;
+    void schreibeDialogvariablen({ ...variablen, [BRETTSTILLE_GEZEIGT]: true });
+    const wecker = window.setTimeout(() => setzeGelesen(true), lesedauer(text));
+    return () => window.clearTimeout(wecker);
+    // Einmal, wenn sie kommt; die Variablen sind bei jedem Zeichnen neu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [faellig, blasen !== null]);
-  return null;
+  }, [seit]);
+  if (!ambroseVerabschiedet(variablen)) return children;
+  const sichtbar = seit !== null && !(gelesen && zuege > seit);
+  return (
+    <div className="abenteuer-fussmitte" data-leerer-platz={seit !== null}>
+      <p className="abenteuer-brettstille" role="status" data-testid="abenteuer-brettstille">
+        {sichtbar ? text : ""}
+      </p>
+      {children}
+    </div>
+  );
 }

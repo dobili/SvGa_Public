@@ -22,3 +22,18 @@
 .abenteuer-coachblick + p {
   margin-right: auto;
 }
+
+/* „Neben dem Brett ist es still.“ (Brettstille.tsx) über dem Status, sein Platz daneben bleibt leer. */
+.abenteuer-fussmitte {
+  flex: 1;
+  min-width: 0;
+}
+
+.abenteuer-fussmitte[data-leerer-platz="true"] {
+  padding-left: calc(48px + var(--raster));
+}
+
+.abenteuer-brettstille {
+  font-size: var(--groesse-klein, 14px);
+  font-style: italic;
+}

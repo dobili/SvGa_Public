@@ -269,9 +269,15 @@ geschehen ist, entfällt er. Deshalb gibt es hier keine Bewertung der Engine (St
   in kurzen Partieformen. In Varianten nur Rochade, Umwandlung, Damentausch, lange Partie, Zeitnot.
 - **Sätze** je Akt; nach der Versöhnung bis zum nächsten Ort noch die aus Akt 2 (`satzakt`).
 - **Einstellung** im Spielmenü „Ambrose am Brett“: ab und zu (Vorgabe) oder still. Still gilt auch für
-  die Zeit-Hinweise (`Zeithinweis.tsx`), nicht für geschriebene Momente, Karten und Rätsel.
-- **Nach dem Abschied** (Entscheidung des Autors, 27.12.2026): In der ersten Partie steht einmal die
-  Erzählzeile „Neben dem Brett ist es still.“, danach nie wieder (`Brettstille.tsx`; Merker
+  die Zeit-Hinweise im Lauf der Partie (`Zeithinweis.tsx`), nicht für ihren Satz am Ende, der die
+  Wertung erklärt, und nicht für geschriebene Momente, Karten und Rätsel.
+- **Wiederholung:** Der Spielstand merkt sich die letzten 30 Sätze (`regeln/satzgedaechtnis.ts`); ein
+  gemerkter kommt erst wieder, wenn alle anderen seiner Gruppe dran waren.
+- **Vorsprung und Rückstand** nur, wenn auch die Zahl der Steine in dieselbe Richtung zeigt: Seine
+  Sätze zählen Köpfe. Umwandlung zählt nur zur Dame, weil die Sätze sie nennen. Im Räuberschach
+  sagt auch der Gegner nichts zu Vorsprung und Rückstand.
+- **Nach dem Abschied** (Entscheidung des Autors, 27.12.2026): In der ersten Partie steht einmal
+  „Neben dem Brett ist es still.“ im Fuß neben seinem leeren Platz, danach nie wieder (`Brettstille.tsx`; Merker
   `brettstilleGezeigt` bei den Dialogvariablen). Niemand übernimmt seinen Platz.
 - **Code:** `regeln/ambroseambrett.ts` (Auslöser, Orte), `regeln/tischgespraech.ts` (Plan),
   `anbindung/useAmbroselage.ts`, `anbindung/Tischgespraech.tsx`.

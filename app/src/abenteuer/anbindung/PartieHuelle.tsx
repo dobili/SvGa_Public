@@ -87,7 +87,13 @@ function gegenfarbe(farbe: Farbe): Farbe {
  * Fuß während der Partie: Status und „Aufgeben“ mit einer Nachfrage. Während der Wertung einer
  * kurzen Partieform (`wertet`) schweigt der Status: „Du bist am Zug.“ stimmte dann nicht.
  */
-function Spielfuss({ s, gegner, wertet }: { s: Partiesteuerung; gegner: string; wertet: boolean }) {
+function Spielfuss(werte: {
+  s: Partiesteuerung;
+  gegner: string;
+  wertet: boolean;
+  verdeckt: boolean;
+}) {
+  const { s, gegner, wertet, verdeckt } = werte;
   const [frage, setzeFrage] = useState(false);
   // Ambrose bietet in der ersten Partie einmal an aufzugeben; ein Zug auf dem Brett lehnt auch ab.
   const angebot = s.partie !== null && bietetAufgabeAn(s.partie);
@@ -104,10 +110,14 @@ function Spielfuss({ s, gegner, wertet }: { s: Partiesteuerung; gegner: string; 
   return (
     <section className="abenteuer-huelle-fuss">
       {s.partie && <Coachblick partie={s.partie} />}
-      {!wertet && (
-        <p role="status" data-testid="partiestatus">
-          {statustext(s, gegner)}
-        </p>
+      {s.partie && (
+        <Brettstille partie={s.partie} verdeckt={verdeckt}>
+          {!wertet && (
+            <p role="status" data-testid="partiestatus">
+              {statustext(s, gegner)}
+            </p>
+          )}
+        </Brettstille>
       )}
       <button
         type="button"
@@ -152,7 +162,7 @@ function EigenesSpielfeld(werte: {
         <p className="fehlertext">{tSpiel("huelle.varianteFehlt")}</p>
       )}
       <div className="abenteuer-partie-seite">
-        <Spielfuss s={werte.s} gegner={werte.gegner} wertet />
+        <Spielfuss s={werte.s} gegner={werte.gegner} wertet verdeckt={false} />
         <Testleiste id={werte.partie.id} />
       </div>
     </>
@@ -317,7 +327,11 @@ function Spielfeld({ s, partie, duell }: { s: Partiesteuerung; partie: Partie; d
         {partie.ende && anzahl > 0 && (
           <Blaettern stelle={gezeigt} anzahl={anzahl} setze={setzeStelle} />
         )}
-        {partie.ende ? <Weiterknopf /> : <Spielfuss s={s} gegner={gegner} wertet={wertet} />}
+        {partie.ende ? (
+          <Weiterknopf />
+        ) : (
+          <Spielfuss s={s} gegner={gegner} wertet={wertet} verdeckt={duell} />
+        )}
         {!partie.ende && <Testleiste id={partie.id} />}
       </div>
     </>
@@ -336,7 +350,6 @@ function BereitesSpielfeld({ gespeichert }: { readonly gespeichert: Partie }) {
   return (
     <>
       <Spielfeld s={s} partie={s.partie} duell={offen} />
-      <Brettstille partie={s.partie} verdeckt={offen} />
       {offen && <Duellbild partie={s.partie} beiEnde={() => setzeDuell(false)} />}
     </>
   );

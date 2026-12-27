@@ -34,6 +34,7 @@ import { useZurWelt } from "./zurWelt";
 import { nameNachGegen, tSpiel } from "../texte/texte";
 import { EigeneVariantenpartie } from "./EigeneVariantenpartie";
 import { eigenerAblauf, gezeigteFen } from "./eigenepartie";
+import { Blaettern } from "./Blaettern";
 import { Duellbild } from "./Duellbild";
 import { Gegnerbild } from "./Gegnerbild";
 import { Huellenuhr as Uhr } from "./Huellenuhr";
@@ -65,6 +66,7 @@ import {
 import { Aufgabeangebot } from "./Aufgabeangebot";
 import { Aufgabefrage } from "./Aufgabefrage";
 import { useKurzsperre } from "./useKurzsperre";
+import { zeigtDuellbild } from "../regeln/duellbild";
 import { bietetAufgabeAn } from "../regeln/aufgabeangebot";
 import { useVariantenbereit } from "../../ui/komponenten/partie/useVariantenbereit";
 import { Testleiste } from "./Testleiste";
@@ -131,43 +133,6 @@ function Weiterknopf() {
   );
 }
 
-/** Blätterknöpfe der beendeten Partie: ein Halbzug zurück oder vor, dazwischen der Stand. */
-function Blaettern({
-  stelle,
-  anzahl,
-  setze,
-}: {
-  stelle: number;
-  anzahl: number;
-  setze: (stelle: number) => void;
-}) {
-  return (
-    <div className="abenteuer-huelle-blaettern" data-testid="abenteuer-partie-blaettern">
-      <button
-        type="button"
-        className="chip"
-        disabled={stelle === 0}
-        aria-label={tSpiel("huelle.zugZurueck")}
-        data-testid="abenteuer-partie-zurueck"
-        onClick={() => setze(stelle - 1)}
-      >
-        ◀
-      </button>
-      <span role="status">{tSpiel("huelle.nachspielStand", { zug: stelle, anzahl })}</span>
-      <button
-        type="button"
-        className="chip"
-        disabled={stelle >= anzahl}
-        aria-label={tSpiel("huelle.zugVor")}
-        data-testid="abenteuer-partie-vor"
-        onClick={() => setze(stelle + 1)}
-      >
-        ▶
-      </button>
-    </div>
-  );
-}
-
 /** Eigene Variantenpartie (EigeneVariantenpartie.tsx) mit Aufgeben; ohne Komponente ein Hinweis. */
 function EigenesSpielfeld(werte: {
   s: Partiesteuerung;
@@ -191,7 +156,7 @@ function EigenesSpielfeld(werte: {
 }
 
 /** Brett, Uhren, Kartenleiste und Fuß einer geladenen Partie. */
-function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
+function Spielfeld({ s, partie, duell }: { s: Partiesteuerung; partie: Partie; duell: boolean }) {
   // Markierungen der Karten (Fingerzeig, Gefahrenradar) gelten nur für die Stellung, in der sie kamen.
   const [hinweis, setzeHinweis] = useState<{ fen: string; marken: readonly Markierung[] }>({
     fen: "",
@@ -258,6 +223,7 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
   if (!stellung.ok) return <p className="fehlertext">{stellung.fehler}</p>;
   // Tandem, Ente, Nebel: Die Komponente der Variante spielt; nach dem Ende das Brett mit Ergebnis.
   const eigen = partie.ende ? null : eigenerAblauf(partie);
+  if (eigen && duell) return null; // ihr Bot zieht sonst schon unter dem Duellbild
   if (eigen) return <EigenesSpielfeld s={s} partie={partie} gegner={gegner} da={eigen} />;
   // Steht die Wertung einer kurzen Form an, ist das Brett zu: kein Zug über die Abmachung hinaus.
   const wertet = kurz?.gesperrt ?? false;
@@ -353,10 +319,21 @@ function Spielfeld({ s, partie }: { s: Partiesteuerung; partie: Partie }) {
   );
 }
 
-/** Das Spielfeld, sobald die Regeln geladen sind: erst hier rechnet usePartie die Stellung. */
-function BereitesSpielfeld({ id }: { readonly id: string }) {
-  const s = usePartie(id);
-  return s.partie ? <Spielfeld s={s} partie={s.partie} /> : null;
+/**
+ * Das Spielfeld, sobald die Regeln geladen sind: erst hier rechnet usePartie die Stellung. Solange das
+ * Duellbild offen ist, zieht der Gegner nicht: Sonst liefe mit Schwarz schon die Uhr des Lesers (R37).
+ */
+function BereitesSpielfeld({ gespeichert }: { readonly gespeichert: Partie }) {
+  const [duell, setzeDuell] = useState(() => zeigtDuellbild(gespeichert));
+  const offen = duell && gespeichert.zuege.length === 0;
+  const s = usePartie(gespeichert.id, offen);
+  if (!s.partie) return null;
+  return (
+    <>
+      <Spielfeld s={s} partie={s.partie} duell={offen} />
+      {offen && <Duellbild partie={s.partie} beiEnde={() => setzeDuell(false)} />}
+    </>
+  );
 }
 /** Die Zusatzansicht; `wert` ist die Id der Partie in der App. */
 export function PartieHuelle({ wert }: { readonly wert: string | null }) {
@@ -391,8 +368,9 @@ export function PartieHuelle({ wert }: { readonly wert: string | null }) {
             <Weiterknopf />
           </>
         )}
-        {partie && bereit === "bereit" && (blind.wahl ?? <BereitesSpielfeld id={partie.id} />)}
-        {partie && <Duellbild key={partie.id} partie={partie} />}
+        {partie &&
+          bereit === "bereit" &&
+          (blind.wahl ?? <BereitesSpielfeld key={partie.id} gespeichert={partie} />)}
       </Huelle>
     </TischblasenRahmen>
   );

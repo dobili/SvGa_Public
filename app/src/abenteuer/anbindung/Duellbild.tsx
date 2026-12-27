@@ -3,20 +3,17 @@
  * Grundstellung (regeln/duellbild.ts).
  *
  * Rolle im Gesamtbild: Liegt in der Spielhülle (PartieHuelle.tsx) über Kopf und Brett und geht nach gut
- * einer Sekunde von selbst, bei einem Tipp oder einer Taste sofort. Die Partie darunter läuft wie
- * immer; die Karte ändert weder Dialog noch Spielstand.
- * Warum die Entscheidung einmal beim Aufbau fällt: Zieht der Gegner schon darunter, bleibt die Karte
- * trotzdem stehen, und nach dem ersten Zug kommt sie beim Neuladen nicht wieder.
+ * einer Sekunde von selbst, bei einem Tipp oder einer Taste sofort. Bis dahin zieht der Gegner nicht
+ * und keine Uhr läuft (usePartie, `gegnerWartet`); Dialog und Spielstand ändert die Karte nicht.
  * Sonderfälle: Fehlt ein Porträt (Bau ohne Bilderpaket) oder lädt es nicht rechtzeitig, erscheint
  * nichts; bis dahin ist das Brett frei.
  * Aussehen: duellbild.css, hoch übereinander, quer nebeneinander.
  * Abhängigkeiten: regeln/duellbild.ts, anbindung/duellportraets.ts, anbindung/dienste.ts, texte/texte.ts.
  */
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import type { Partie } from "../../spiel/partie";
 import { blattfeld } from "../dialog/portraetblatt";
 import type { Bild } from "../dialog/portraetsuche";
-import { zeigtDuellbild } from "../regeln/duellbild";
 import { ERSATZFIGUR } from "../regeln/heldfigur";
 import type { Heldfigur } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
@@ -107,11 +104,10 @@ function Karte(werte: { sprecher: string; gegner: string; beiEnde: () => void })
   );
 }
 
-/** Das Duellbild zur Partie, oder nichts. Beispiel: Clubkampf gegen Coach Delgado. */
-export function Duellbild({ partie }: { readonly partie: Partie }) {
-  const [offen, setzeOffen] = useState(() => zeigtDuellbild(partie));
-  const beiEnde = useCallback(() => setzeOffen(false), []);
-  const sprecher = sprecherAusPfad(partie.einstellung.abenteuer?.portraet);
-  if (!offen || !sprecher) return null;
-  return <Karte sprecher={sprecher} gegner={gegnerName(partie)} beiEnde={beiEnde} />;
+/** Das Duellbild zur Partie; `beiEnde` gibt das Brett frei. Beispiel: Clubkampf gegen Coach Delgado. */
+export function Duellbild(werte: { readonly partie: Partie; readonly beiEnde: () => void }) {
+  const sprecher = sprecherAusPfad(werte.partie.einstellung.abenteuer?.portraet) ?? "";
+  // Fest für die Lebensdauer der Karte: Ein neuer Render der Hülle darf ihre Uhr nicht neu stellen.
+  const [beiEnde] = useState(() => werte.beiEnde);
+  return <Karte sprecher={sprecher} gegner={gegnerName(werte.partie)} beiEnde={beiEnde} />;
 }

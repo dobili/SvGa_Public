@@ -42,12 +42,12 @@ function ausGrundstellung(partie: Partie): boolean {
  *
  * Beispiel: Clubkampf gegen Coach Delgado, Revanche oder Straßenspieler vor dem ersten Zug → ja;
  * Stellungsduell aus einer Abbildung → nein.
- * Sonderfälle: Nach dem ersten Zug (Neuladen mitten in der Partie), nach dem Ende und bei
- * gewöhnlichen Partien der App nein.
+ * Sonderfälle: Nach dem ersten Zug (Neuladen mitten in der Partie), nach dem Ende, ohne
+ * Porträt des Gegners und bei gewöhnlichen Partien der App nein.
  */
 export function zeigtDuellbild(partie: Partie): boolean {
   const a = partie.einstellung.abenteuer;
-  if (!a || partie.zuege.length > 0 || partie.ende) return false;
+  if (!a?.portraet || partie.zuege.length > 0 || partie.ende) return false;
   if (a.kurzform || a.vorspiel || a.vorgeschichte) return false;
   return ausGrundstellung(partie);
 }

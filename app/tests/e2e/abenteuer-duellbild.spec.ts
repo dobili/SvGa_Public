@@ -63,8 +63,8 @@ async function mitBildern(page: Page, bestand: Bestand): Promise<void> {
   }
 }
 
-/** Spricht Coach Delgado an und beginnt die Partie. */
-async function beginne(page: Page): Promise<void> {
+/** Spricht Coach Delgado an und beginnt die Partie, auf Wunsch mit Uhr („blitz“). */
+async function beginne(page: Page, zeit: string | null = null): Promise<void> {
   await page.getByTestId("abenteuer-aktion").click();
   const deckwahl = page.getByTestId("abenteuer-deckwahl");
   for (let i = 0; i < 40 && !(await deckwahl.isVisible()); i++) {
@@ -74,6 +74,7 @@ async function beginne(page: Page): Promise<void> {
     else if (await weiter.isVisible()) await weiter.click();
     else await page.waitForTimeout(100);
   }
+  if (zeit) await page.getByTestId(`abenteuer-zeit-${zeit}`).click();
   await page.getByTestId("abenteuer-deck-los").click();
 }
 
@@ -124,6 +125,34 @@ test("Tippen überspringt das Duellbild, ohne auf dem Brett zu landen", async ({
   // Kein Feld ist gewählt; der Schalter der Koordinaten am Brett trägt auch aria-pressed.
   const gewaehlt = page.locator(".abenteuer-partie-brett .brett [aria-pressed='true']");
   expect(await gewaehlt.evaluateAll((l) => l.map((e) => e.getAttribute("aria-label")))).toEqual([]);
+  await partieBedienbar(page);
+});
+
+/**
+ * Läuft im Browser: wartet, bis die Karte weg ist, und meldet, ob bis dahin eine Uhr lief. Das Bild
+ * danach zählt mit: Ein Zug des Gegners nimmt die Karte weg, dann läuft in diesem Bild schon die Uhr.
+ */
+async function liefEineUhr(): Promise<boolean> {
+  const laeuft = () => document.querySelector('[data-testid^="uhr-"][data-laeuft="true"]') !== null;
+  let lief = false;
+  while (document.querySelector('[data-testid="abenteuer-duellbild"]')) {
+    lief ||= laeuft();
+    await new Promise((weiter) => requestAnimationFrame(weiter));
+  }
+  return lief || laeuft();
+}
+
+test("mit Schwarz und Uhr zieht der Gegner erst nach dem Duellbild", async ({ page }) => {
+  test.slow();
+  await mitBildern(page, "fein");
+  // Bisher viel öfter Weiß: Der Ausgleich gibt sicher Schwarz (regeln/farbausgleich.ts).
+  await starteMitStand(page, { ...STAND, farbbilanz: 9 });
+  await beginne(page, "blitz");
+  await expect(duellbild(page)).toBeVisible({ timeout: FRIST_MS });
+  expect(await page.evaluate(liefEineUhr)).toBe(false);
+  await expect(page.getByTestId("uhr-black")).toHaveAttribute("data-laeuft", "true", {
+    timeout: FRIST_MS,
+  });
   await partieBedienbar(page);
 });
 

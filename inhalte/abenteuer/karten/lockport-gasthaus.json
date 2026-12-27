@@ -1382,12 +1382,12 @@
     },
     {
      "id": 18,
-     "name": "ldBild",
+     "name": "ld27FotoHochwasser",
      "type": "moebel",
      "x": 272,
-     "y": 61,
-     "width": 32,
-     "height": 32,
+     "y": 66,
+     "width": 29,
+     "height": 29,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -1400,6 +1400,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.9
       }
      ]
     },

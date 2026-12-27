@@ -243,11 +243,11 @@ A draw. The pawn didn't make it to the top. #sprecher:sol #stimmung:laechelt
 // das Mädchen erklärt den Drachen schon hier (Lektorat Akt 4, Frage 3).
 === drachenfest_vorbereitung ===
 {varianteDracheGelernt:
-    The lanterns are already hanging over the market square. The festival is still a few days off. #sprecher:erzaehler
+    The pennants are already hanging over the market square. The festival is still a few days off. #sprecher:erzaehler
     -> END
 }
 ~ varianteDracheGelernt = true
-At the dragon fountain, men are stacking picnic tables, two boys are hanging lanterns. The Dragon Festival is coming soon. #sprecher:erzaehler
+At the dragon fountain, men are stacking picnic tables, and the pennants are already up over the square. The Dragon Festival is coming soon. #sprecher:erzaehler
 -> drachenfest_regel
 
 === drachenfest_erstes_mal ===
@@ -264,7 +264,7 @@ The legend says it led the miners out of the tunnel. That's why it's allowed to 
     A piece that's allowed to do everything. And nobody here thinks that's unfair. #sprecher:ambrose #stimmung:lacht
 }
 {wardBleibGesehen: -> drachenfest_schuppe}
-The girl points at the lanterns. On festival night the whole town plays, she says, and then you'll be part of it. #sprecher:erzaehler
+The girl points at the pennants. On festival night the whole town plays, she says, and then you'll be part of it. #sprecher:erzaehler
 -> END
 
 === drachenfest_schuppe ===
@@ -332,7 +332,7 @@ Another one with the dragon? The boards stay out until midnight. #sprecher:sol #
     -> END
 
 === drachenfest_alltag ===
-{~A forgotten piece with wings lies by the dragon fountain.|A marmot sits on the rim of the fountain, whistling.|The lanterns from the festival are still up. At the fountain, a father is explaining the dragon to his son.} #sprecher:erzaehler
+{~A forgotten piece with wings lies by the dragon fountain.|A marmot sits on the rim of the fountain, whistling.|The pennants from the festival are still up. At the fountain, a father is explaining the dragon to his son.} #sprecher:erzaehler
 + {stunde >= 10 and stunde < 21 and not (saison == "winter" and abschiedGesehen and solKarteGegeben)} [Play a game with the dragon at the festival table]
     -> drachenfest_angebot
 + [Move on]
@@ -378,7 +378,7 @@ VAR amplatz = true
 VAR wetter = ""
 
 === plakat ===
-{finaleBesprochen:The poster for the final is still up in the square. Below “We're going!” someone has added, also in pencil: “We were there.”|A poster on the square: “State Championship – Final at the Capital Arena.” Underneath, someone has written in pencil: “We're going!”} #sprecher:erzaehler
+{finaleBesprochen:The poster for the final is still up at the edge of town. Below “We're going!” someone has added, also in pencil: “We were there.”|A poster at the edge of town: “State Championship – Final at the Capital Arena.” Underneath, someone has written in pencil: “We're going!”} #sprecher:erzaehler
 -> END
 
 === fernrohr ===

@@ -243,11 +243,11 @@ Remis. Der Bauer ist nicht oben angekommen. #sprecher:sol #stimmung:laechelt
 // das Mädchen erklärt den Drachen schon hier (Lektorat Akt 4, Frage 3).
 === drachenfest_vorbereitung ===
 {varianteDracheGelernt:
-    Über dem Marktplatz hängen schon die Laternen. Bis zum Fest sind es noch ein paar Tage. #sprecher:erzaehler
+    Über dem Marktplatz hängen schon die Wimpel. Bis zum Fest sind es noch ein paar Tage. #sprecher:erzaehler
     -> END
 }
 ~ varianteDracheGelernt = true
-Am Drachenbrunnen stapeln Männer Bierbänke, zwei Jungen hängen Laternen auf. Bald ist Drachenfest. #sprecher:erzaehler
+Am Drachenbrunnen stapeln Männer Bierbänke, über dem Platz hängen schon die Wimpel. Bald ist Drachenfest. #sprecher:erzaehler
 -> drachenfest_regel
 
 === drachenfest_erstes_mal ===
@@ -264,7 +264,7 @@ Die Sage sagt, er hat die Bergleute aus dem Stollen geführt. Deshalb darf er al
     Eine Figur, die alles darf. Und keiner hier findet das ungerecht. #sprecher:ambrose #stimmung:lacht
 }
 {wardBleibGesehen: -> drachenfest_schuppe}
-Das Mädchen zeigt auf die Laternen. Am Festabend spielt die ganze Stadt, sagt sie, dann bist du dabei. #sprecher:erzaehler
+Das Mädchen zeigt auf die Wimpel. Am Festabend spielt die ganze Stadt, sagt sie, dann bist du dabei. #sprecher:erzaehler
 -> END
 
 === drachenfest_schuppe ===
@@ -332,7 +332,7 @@ Noch eine mit dem Drachen? Die Bretter stehen bis Mitternacht. #sprecher:sol #st
     -> END
 
 === drachenfest_alltag ===
-{~Am Drachenbrunnen liegt eine vergessene Figur mit Flügeln.|Ein Murmeltier sitzt auf dem Brunnenrand und pfeift.|Die Laternen vom Fest hängen noch. Am Brunnen erklärt ein Vater seinem Sohn den Drachen.} #sprecher:erzaehler
+{~Am Drachenbrunnen liegt eine vergessene Figur mit Flügeln.|Ein Murmeltier sitzt auf dem Brunnenrand und pfeift.|Die Wimpel vom Fest hängen noch. Am Brunnen erklärt ein Vater seinem Sohn den Drachen.} #sprecher:erzaehler
 + {stunde >= 10 and stunde < 21 and not (saison == "winter" and abschiedGesehen and solKarteGegeben)} [Am Festtisch eine Partie mit dem Drachen spielen]
     -> drachenfest_angebot
 + [Weitergehen]
@@ -378,7 +378,7 @@ VAR amplatz = true
 VAR wetter = ""
 
 === plakat ===
-{finaleBesprochen:Auf dem Platz hängt noch das Plakat vom Finale. Unter „Wir fahren hin!“ steht jetzt, auch mit Bleistift: „Wir waren da.“|Ein Plakat am Platz: „Landesmeisterschaft – Finale in der Capital Arena“. Darunter hat jemand mit Bleistift geschrieben: „Wir fahren hin!“} #sprecher:erzaehler
+{finaleBesprochen:An der Ortseinfahrt steht noch das Plakat vom Finale. Unter „Wir fahren hin!“ steht jetzt, auch mit Bleistift: „Wir waren da.“|Ein Plakat an der Ortseinfahrt: „Landesmeisterschaft – Finale in der Capital Arena“. Darunter hat jemand mit Bleistift geschrieben: „Wir fahren hin!“} #sprecher:erzaehler
 -> END
 
 === fernrohr ===

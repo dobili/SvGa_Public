@@ -458,7 +458,7 @@ Ward hat das Heft vor Jahren im Antiquariat in Desert Springs gekauft. Der Zette
 }
 * [Hinaussehen]
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 5): Hinaussehen: der Held geht ans neue Fenster in der Nordwand.
-- {victorKriseGesehen or drachenfestVorbei:Unten im Tal hängen noch die Laternen vom Fest.|Unten im Tal steigt ein Feuerwerk auf, grün, in der Form von etwas mit Flügeln.} #sprecher:erzaehler #gehe:held>4,2
+- {victorKriseGesehen or drachenfestVorbei:Unten auf dem Platz hängen noch die Wimpel vom Fest.|Unten im Tal steigt ein Feuerwerk auf, grün, in der Form von etwas mit Flügeln.} #sprecher:erzaehler #gehe:held>4,2
 {not abschiedGesehen and not victorKriseGesehen:
     Ein Drache auf dem Brett. Dame und Springer in einer Figur. #sprecher:ambrose #stimmung:lacht
     Zu meiner Zeit hätte man mich dafür aus dem Kaffeehaus geworfen. Herrlich. #sprecher:ambrose #stimmung:lacht
@@ -706,7 +706,7 @@ Ein leerer Haken an der Wand. Was hier einmal hing, hat Ward abgenommen. #sprech
 -> END
 
 === teekanne ===
-Auf dem runden Tisch steht eine Teekanne, noch warm. Daneben ein Brett, auf dem eine Partie wartet. #sprecher:erzaehler
+Auf dem runden Tisch steht ein Brett, auf dem eine Partie wartet. Die Teekanne auf der Kommode ist noch warm. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)
 

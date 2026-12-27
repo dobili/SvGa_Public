@@ -19,10 +19,17 @@
 // silicon-bay-serverraum.ink, zeroTabletGeschenkt merkt Theos Geschenk. clubkampfSiliconBayBesprochen und clubkampfSiliconBayNadel wie in Riverton.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreAtomschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 // Partie gegen Theo nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Nova nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 VAR serieSiliconBayClubkampf = 0
@@ -389,6 +396,9 @@ That's Atomic Chess. I bet you don't know it. #sprecher:theo #stimmung:froh
 
 === theo_atomschach ===
 ~ theoAtomErzaehlt = true
+{not varianteAtomschachGelernt:
+    ~ lehreAtomschachOffen = true
+}
 ~ varianteAtomschachGelernt = true
 Theo turns around on his chair. On the screen a chessboard explodes into little squares. #sprecher:erzaehler #schwenk:theo
 This is Atomic Chess. I learned it on the class trip, up at the geyser, from a ranger called Bell. #sprecher:theo #stimmung:froh
@@ -402,12 +412,14 @@ I worked out every explosion in a spreadsheet. I still lose to Bell. #sprecher:t
 === theo_atomschach_angebot ===
 + [“A game of Atomic Chess.”]
     He pushes the keyboard aside and pulls a board out from under the desk. #sprecher:erzaehler
+    {lehreAtomschachOffen: -> lehre_theo}
     ~ beginnePartie("siliconBay.atomschach")
     -> END
 + [“See you later.”]
     -> END
 
 === theo_atomschach_danach ===
+{lehrpartieGespielt: -> lehre_theo_danach}
 {ausgangSiliconBayAtomschach:
 - "sieg":
     You counted first. My spreadsheet says that was the only way. #sprecher:theo #stimmung:froh
@@ -570,3 +582,33 @@ Not yet. Please. #sprecher:nova #stimmung:ernst
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_theo ===
+Statistically, everyone loses their first game. So I'll play the first one badly. It won't go in the spreadsheet. #sprecher:theo #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreAtomschachOffen = false
+    ~ beginneLehrpartie("siliconBay.atomschach")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreAtomschachOffen = false
+    ~ beginnePartie("siliconBay.atomschach")
+    -> END
+
+=== lehre_theo_danach ===
+{lehrpartieAusgang:
+- "sieg": You counted. The spreadsheet would be happy if I were allowed to enter it. #sprecher:theo #stimmung:froh
+- "remis": A draw at half power. Interesting. #sprecher:theo #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreAtomschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:theo #stimmung:laechelt
+    -> END
+- else: That wasn't planned. Before you capture, count everything that blows up with it. #sprecher:theo #stimmung:nachdenklich
+}
+Now for real? #sprecher:theo #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("siliconBay.atomschach")
+    -> END
++ [“Not now.”]
+    -> END

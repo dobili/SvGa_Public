@@ -107,6 +107,9 @@ GEPRUEFT: dict[str, str] = {
         "Funkschach: Mama Bear spricht über Funk aus der Haltebucht oben, Earl setzt ihre Züge; "
         "eine gehörte Stimme aus dem Lautsprecher"
     ),
+    "sprecher:mamaBear:weg-desert-summit.lehre_funk@wegDesertSummit.diner": (
+        "Funkschach: Mama Bear bietet die Lehrpartie über Funk an (siehe funkschach_partie)"
+    ),
     "sprecher:mamaBear:weg-desert-summit.funkschach_ende@wegDesertSummit.diner": (
         "Funkschach: Mama Bear spricht nach der Partie weiter über Funk (siehe funkschach_partie)"
     ),

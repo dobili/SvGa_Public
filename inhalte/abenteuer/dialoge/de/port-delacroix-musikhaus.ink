@@ -12,7 +12,14 @@
 
 EXTERNAL gibFund(kennung)
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreSchach960Offen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 VAR wetter = ""
 VAR tageszeit = "tag"
 VAR set1GelobtGesehen = false
@@ -111,6 +118,9 @@ Du hast die Bretter gesammelt. Das erste gehört dir. #sprecher:odile #stimmung:
 
 === blaeser_regel ===
 ~ blaeserGetroffen = true
+{not varianteSchach960Gelernt:
+    ~ lehreSchach960Offen = true
+}
 ~ varianteSchach960Gelernt = true
 Eine Bläserin putzt ihre Posaune und lacht dich an. #sprecher:erzaehler
 Mabel. Posaune, zweite Reihe, und dienstags Schach. #sprecher:blaeser #stimmung:froh
@@ -132,6 +142,7 @@ Erstes Set. Ich würfle die Grundreihe aus, du suchst dir einen Plan – locker,
 Ein Set dauert ein Stück. Zehn Minuten auf der Uhr für jeden, fünf Sekunden dazu für jeden Zug. #sprecher:blaeser #stimmung:lacht
 Dann spielt die Band das nächste. #sprecher:blaeser #stimmung:lacht
 + [„Spielen wir.“]
+    {lehreSchach960Offen: -> lehre_mabel}
     ~ beginnePartie("portDelacroix.schach960Set1")
     -> END
 + [„Nicht jetzt.“]
@@ -204,6 +215,7 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
 
 // Rückmeldung nach der Partie (begegnungen.json `danach`; Wunsch des Autors, 19.11.2026).
 === set1_danach ===
+{lehrpartieGespielt: -> lehre_mabel_danach}
 {ausgangPortDelacroixSchach960Set1:
 - "sieg": -> blaeser
 - "remis":
@@ -293,3 +305,33 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
     Nachts übe ich im Kopf. Da schimpft keiner. #sprecher:blaeser #stimmung:lacht
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_mabel ===
+Vor dem ersten Set gibt es einen Soundcheck. Ich spiele schief, und er zählt nicht. #sprecher:blaeser #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreSchach960Offen = false
+    ~ beginneLehrpartie("portDelacroix.schach960Set1")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreSchach960Offen = false
+    ~ beginnePartie("portDelacroix.schach960Set1")
+    -> END
+
+=== lehre_mabel_danach ===
+{lehrpartieAusgang:
+- "sieg": Der Ton sitzt! Soundcheck bestanden. #sprecher:blaeser #stimmung:froh
+- "remis": Remis im Soundcheck. Wir klingen schon ähnlich. #sprecher:blaeser #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreSchach960Offen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:blaeser #stimmung:laechelt
+    -> END
+- else: Schief gespielt und trotzdem getroffen. Schau zuerst, wo dein König sicher steht. #sprecher:blaeser #stimmung:nachdenklich
+}
+Bereit für eine, die zählt? #sprecher:blaeser #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("portDelacroix.schach960Set1")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

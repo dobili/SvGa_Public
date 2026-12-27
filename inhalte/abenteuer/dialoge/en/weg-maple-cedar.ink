@@ -21,9 +21,16 @@
 // fundFormular, rast, fundMuenzen, schildCedar; Figuren wanderer und gegnerin.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreDracheOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 VAR stunde = 12
 VAR begleiter = ""
@@ -412,6 +419,9 @@ We each get one. Checkmate is checkmate, same as always. #sprecher:odette #stimm
 === drache_erstmals ===
 Odette holds the piece out to you, green and a little worn. #sprecher:erzaehler
 A dragon, yes. From the Dragon Festival in Summit City, way up in the mountains. #sprecher:odette #stimmung:froh
+{not varianteDracheGelernt:
+    ~ lehreDracheOffen = true
+}
 ~ varianteDracheGelernt = true
 ~ dracheVonOdette = true
 -> drache_regel ->
@@ -425,11 +435,13 @@ Up there they play it once a year. With me, every day. A game? #sprecher:odette 
     -> END
 
 === drache_partie ===
+{lehreDracheOffen: -> lehre_odette}
 ~ beginnePartie("wegMapleCedar.drache")
 Odette puts one dragon next to your pieces and one next to hers. #sprecher:erzaehler
 -> END
 
 === drache_danach ===
+{lehrpartieGespielt: -> lehre_odette_danach}
 {ausgangWegMapleCedarDrache:
 - "sieg":
     You won, and against a dragon. Not many people can say that. #sprecher:odette #stimmung:lacht
@@ -752,3 +764,33 @@ He nods to you. The puzzle board hangs in its box next to the town sign. #sprech
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_odette ===
+The first time, I'll let my dragon stay half asleep. Just for learning, it doesn't count yet. #sprecher:odette #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreDracheOffen = false
+    ~ beginneLehrpartie("wegMapleCedar.drache")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreDracheOffen = false
+    ~ beginnePartie("wegMapleCedar.drache")
+    -> END
+
+=== lehre_odette_danach ===
+{lehrpartieAusgang:
+- "sieg": See? Now you know all the places it can reach. #sprecher:odette #stimmung:froh
+- "remis": A draw. My dragon mostly snored. #sprecher:odette #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreDracheOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:odette #stimmung:laechelt
+    -> END
+- else: It went sleepwalking. It does that sometimes. #sprecher:odette #stimmung:nachdenklich
+}
+And now a real one? #sprecher:odette #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegMapleCedar.drache")
+    -> END
++ [“Not now.”]
+    -> END

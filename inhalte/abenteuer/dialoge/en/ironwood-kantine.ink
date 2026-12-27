@@ -15,10 +15,17 @@
 // diese Datei.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 EXTERNAL gibKarte(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreRaeuberschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 VAR endeIronwoodMama = ""
 VAR serieIronwoodClubkampf = 0
 VAR zuegeIronwoodClubkampf = 0
@@ -706,6 +713,9 @@ You know it? Who from? #sprecher:priya #stimmung:ueberrascht
 -> priya_raeuber
 
 === priya_raeuberschach_regel ===
+{not varianteRaeuberschachGelernt:
+    ~ lehreRaeuberschachOffen = true
+}
 ~ varianteRaeuberschachGelernt = true
 Losing Chess. Whoever gets rid of all their pieces first wins. And capturing is compulsory: if you can capture, you must. #sprecher:priya #stimmung:froh #brett:raeuberschach
 The king is just an ordinary piece. There's no check, and it can be captured too. #sprecher:priya #stimmung:laechelt
@@ -725,11 +735,13 @@ One game? #sprecher:priya #stimmung:laechelt
     -> END
 
 === priya_raeuber ===
+{lehreRaeuberschachOffen: -> lehre_priya}
 ~ beginnePartie("ironwood.raeuberschach")
 Priya closes her notebook and pushes her pieces forward as if she can't get rid of them fast enough. #sprecher:erzaehler #schwenk:priya
 -> END
 
 === priya_raeuberschach_danach ===
+{lehrpartieGespielt: -> lehre_priya_danach}
 {ausgangIronwoodRaeuberschach:
 - "sieg":
     All gone! You gave yours away better than I did. #sprecher:priya #stimmung:lacht
@@ -848,3 +860,33 @@ Off work. The statics keep calculating anyway, in my head. #sprecher:priya #stim
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_priya ===
+The first time, I'll build with soft concrete. Just for learning, it doesn't count. #sprecher:priya #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginneLehrpartie("ironwood.raeuberschach")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginnePartie("ironwood.raeuberschach")
+    -> END
+
+=== lehre_priya_danach ===
+{lehrpartieAusgang:
+- "sieg": All gone! You've got the statics down. #sprecher:priya #stimmung:froh
+- "remis": A draw. The foundation's in place, at least. #sprecher:priya #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreRaeuberschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:priya #stimmung:laechelt
+    -> END
+- else: I finished first, even with soft concrete. Look at what you'll have to capture before you move. #sprecher:priya #stimmung:nachdenklich
+}
+And now a real one? #sprecher:priya #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("ironwood.raeuberschach")
+    -> END
++ [“Not now.”]
+    -> END

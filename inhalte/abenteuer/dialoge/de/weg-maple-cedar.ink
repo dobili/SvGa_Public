@@ -21,9 +21,16 @@
 // fundFormular, rast, fundMuenzen, schildCedar; Figuren wanderer und gegnerin.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreDracheOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 VAR stunde = 12
 VAR begleiter = ""
@@ -415,6 +422,9 @@ Jeder hat einen. Matt ist matt, wie immer. #sprecher:odette #stimmung:laechelt
 === drache_erstmals ===
 Odette hält dir die Figur hin, grün und ein bisschen abgewetzt. #sprecher:erzaehler
 Ein Drache, ja. Vom Drachenfest in Summit City, ganz oben in den Bergen. #sprecher:odette #stimmung:froh
+{not varianteDracheGelernt:
+    ~ lehreDracheOffen = true
+}
 ~ varianteDracheGelernt = true
 ~ dracheVonOdette = true
 -> drache_regel ->
@@ -428,11 +438,13 @@ Dort oben spielt man das einmal im Jahr. Bei mir jeden Tag. Eine Partie? #sprech
     -> END
 
 === drache_partie ===
+{lehreDracheOffen: -> lehre_odette}
 ~ beginnePartie("wegMapleCedar.drache")
 Odette stellt einen Drachen neben deine Figuren und einen neben ihre. #sprecher:erzaehler
 -> END
 
 === drache_danach ===
+{lehrpartieGespielt: -> lehre_odette_danach}
 {ausgangWegMapleCedarDrache:
 - "sieg":
     Gewonnen, und gegen einen Drachen. Das können nicht viele von sich sagen. #sprecher:odette #stimmung:lacht
@@ -756,3 +768,33 @@ Er nickt dir zu. Die Rätseltafel hängt in ihrem Kasten neben dem Ortsschild. #
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_odette ===
+Beim ersten Mal lasse ich meinen Drachen halb schlafen. Zum Lernen, das zählt noch nicht. #sprecher:odette #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreDracheOffen = false
+    ~ beginneLehrpartie("wegMapleCedar.drache")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreDracheOffen = false
+    ~ beginnePartie("wegMapleCedar.drache")
+    -> END
+
+=== lehre_odette_danach ===
+{lehrpartieAusgang:
+- "sieg": Siehst du? Jetzt weißt du, wo er überall hinkommt. #sprecher:odette #stimmung:froh
+- "remis": Remis. Mein Drache hat fast nur geschnarcht. #sprecher:odette #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreDracheOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:odette #stimmung:laechelt
+    -> END
+- else: Er ist im Schlaf gewandert. Das macht er manchmal. #sprecher:odette #stimmung:nachdenklich
+}
+Und jetzt eine richtige? #sprecher:odette #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("wegMapleCedar.drache")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

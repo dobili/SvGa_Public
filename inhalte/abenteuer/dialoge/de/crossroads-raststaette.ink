@@ -17,9 +17,27 @@
 // novaHilfeZugesagt sind für die Dialoge der Capital Arena gedacht (Szene 103).
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL oeffneLaden(kennung)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreAtomschachOffen = false
+VAR lehreBlindschachOffen = false
+VAR lehreDracheOffen = false
+VAR lehreDreischachOffen = false
+VAR lehreEntenschachOffen = false
+VAR lehreFalkeUndBisonOffen = false
+VAR lehreKoenigDerHuegelOffen = false
+VAR lehreKoenigsrennenOffen = false
+VAR lehreNebelschachOffen = false
+VAR lehreRaeuberschachOffen = false
+VAR lehreSchach960Offen = false
+VAR lehreTandemOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 VAR held = "Du"
 // Setzt die Hülle nach der Blindpartie mit Wendell (14.12.2026).
 VAR ausgangCrossroadsBlindWendell = ""
@@ -278,61 +296,73 @@ Was du schon kennst: #sprecher:erzaehler
 + {varianteBlindschachGelernt and not abschiedGesehen} [Blindschach gegen Ambrose]
     Zwölf Jahre Briefe, {held}. Ich sehe das Brett mit geschlossenen Augen besser als mit offenen. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "blindschach"
+    {lehreBlindschachOffen: -> lehre_tisch("wegCrossroadsPinewood.blindschach", lehreBlindschachOffen)}
     ~ beginnePartie("wegCrossroadsPinewood.blindschach")
     -> END
 + {varianteSchach960Gelernt and not abschiedGesehen} [Schach960 gegen Ambrose]
     Gemischte Figuren. Mal sehen, ob ein alter Mann noch umlernen kann. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "schach960"
+    {lehreSchach960Offen: -> lehre_tisch("crossroads.schach960", lehreSchach960Offen)}
     ~ beginnePartie("crossroads.schach960")
     -> END
 + {varianteDreischachGelernt and not abschiedGesehen} [Drei-Schach gegen Ambrose]
     Dreimal Schach, und ich bin raus. Früher hätte ich das für einen Vorteil gehalten. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "dreischach"
+    {lehreDreischachOffen: -> lehre_tisch("crossroads.dreischach", lehreDreischachOffen)}
     ~ beginnePartie("crossroads.dreischach")
     -> END
 + {varianteAtomschachGelernt and not abschiedGesehen} [Atomschach gegen Ambrose]
     Wer schlägt, fliegt mit. Ich zähle vorher, versprochen. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "atomschach"
+    {lehreAtomschachOffen: -> lehre_tisch("crossroads.atomschach", lehreAtomschachOffen)}
     ~ beginnePartie("crossroads.atomschach")
     -> END
 + {varianteKoenigDerHuegelGelernt and not abschiedGesehen} [König der Hügel gegen Ambrose]
     Der König in die Mitte. Meiner kennt den Weg. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "koenigDerHuegel"
+    {lehreKoenigDerHuegelOffen: -> lehre_tisch("crossroads.koenigDerHuegel", lehreKoenigDerHuegelOffen)}
     ~ beginnePartie("crossroads.koenigDerHuegel")
     -> END
 + {varianteKoenigsrennenGelernt and not abschiedGesehen} [Königsrennen gegen Ambrose]
     Ein Rennen? Mit meinen Beinen? Nun gut, die Figuren laufen. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "koenigsrennen"
+    {lehreKoenigsrennenOffen: -> lehre_tisch("crossroads.koenigsrennen", lehreKoenigsrennenOffen)}
     ~ beginnePartie("crossroads.koenigsrennen")
     -> END
 + {varianteRaeuberschachGelernt and not abschiedGesehen} [Räuberschach gegen Ambrose]
     Alles verschenken. Darin war ich nie gut, {held}. Zeig es mir. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "raeuberschach"
+    {lehreRaeuberschachOffen: -> lehre_tisch("crossroads.raeuberschach", lehreRaeuberschachOffen)}
     ~ beginnePartie("crossroads.raeuberschach")
     -> END
 + {varianteNebelschachGelernt and not abschiedGesehen} [Nebelschach gegen Ambrose]
     Ich habe mein halbes Leben im Nebel gespielt, {held}. Das hier ist wenigstens ehrlich. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "nebelschach"
+    {lehreNebelschachOffen: -> lehre_tisch("crossroads.nebelschach", lehreNebelschachOffen)}
     ~ beginnePartie("crossroads.nebelschach")
     -> END
 + {varianteEntenschachGelernt and not abschiedGesehen} [Entenschach gegen Ambrose]
     Eine Ente. Auf meinem Brett. Nun gut, ich habe schon Seltsameres verloren. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "entenschach"
+    {lehreEntenschachOffen: -> lehre_tisch("crossroads.entenschach", lehreEntenschachOffen)}
     ~ beginnePartie("crossroads.entenschach")
     -> END
 + {varianteFalkeUndBisonGelernt and not abschiedGesehen} [Falke und Bison gegen Ambrose]
     Kiras Spiel. Der Falke springt, der Bison läuft wie ein Turm. Mal sehen, wer seine zuerst einsetzt. #sprecher:ambrose #stimmung:laechelt
     ~ tischPartie = "falkeUndBison"
+    {lehreFalkeUndBisonOffen: -> lehre_tisch("crossroads.falkeUndBison", lehreFalkeUndBisonOffen)}
     ~ beginnePartie("crossroads.falkeUndBison")
     -> END
 + {varianteDracheGelernt and not abschiedGesehen} [Schach mit dem Drachen gegen Ambrose]
     Der Glasdrache. Hol ihn nicht zu früh, {drachenschuppeGefunden:sagt Sol|sagen die Leute}. Ich sage: Hol ihn überhaupt, sonst holt ihn der andere. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "drache"
+    {lehreDracheOffen: -> lehre_tisch("crossroads.drache", lehreDracheOffen)}
     ~ beginnePartie("crossroads.drache")
     -> END
 + {varianteTandemGelernt and not abschiedGesehen} [Tandem mit Ambrose gegen Slick]
     Ich bin dein Partner. Gib mir einen Springer, und ich gebe dir die Welt. #sprecher:ambrose #stimmung:lacht
     ~ tischPartie = "tandem"
+    {lehreTandemOffen: -> lehre_tisch("crossroads.tandem", lehreTandemOffen)}
     ~ beginnePartie("crossroads.tandem")
     -> END
 + [Nur schauen]
@@ -341,6 +371,7 @@ Was du schon kennst: #sprecher:erzaehler
 // Nach der Partie am Tisch: Ambrose zum Ausgang, dann ist der Tisch wieder Kulisse. Die Partien
 // gibt es nur vor dem Abschied; der Erzähler steht für den Fall dahinter.
 === tisch_nach_partie ===
+{lehrpartieGespielt: -> lehre_tisch_danach}
 ~ temp blind = tischPartie == "blindschach"
 ~ temp regelvariante = tischPartie != "blindschach" and tischPartie != "schach960"
 ~ temp ausgang = ausgangCrossroadsSchach960
@@ -419,12 +450,14 @@ Neben den Regalen steht ein Drehständer mit Postkarten. Auf einer sind alle St�
 Am Variantentisch steht Wendell vom Spieleabend an der Hütte und wartet auf einen Gegner. #sprecher:erzaehler
 {~Du hast hier früher immer allein gespielt, mit geschlossenen Augen. Jetzt hast du einen Gegner. Einen Gegner.|Blind? Blind. Ich sag jeden Zug zweimal, du weißt ja.|Setz dich. Der Kaffee hier ist schlechter als bei Greta, aber er ist heiß.} #sprecher:wendell #stimmung:laechelt
 + [Blind gegen Wendell spielen]
+    {lehreBlindschachOffen: -> lehre_wendelltisch}
     ~ beginnePartie("crossroads.blindWendell")
     -> END
 + [„Später.“]
     -> END
 
 === wendell_tisch_danach ===
+{lehrpartieGespielt: -> lehre_wendelltisch_danach}
 {ausgangCrossroadsBlindWendell:
 - "sieg": Gewonnen. Gewonnen. Das erzähle ich Greta am nächsten Spieleabend. #sprecher:wendell #stimmung:lacht
 - "remis": Remis. Remis. Wir schreiben es auf eine Serviette und unterschreiben beide. #sprecher:wendell #stimmung:laechelt
@@ -452,3 +485,60 @@ Am Variantentisch steht Wendell vom Spieleabend an der Hütte und wartet auf ein
     Feierabend. Der Laden ist zu, morgen um sieben wieder. #sprecher:darlene #stimmung:laechelt
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_wendelltisch ===
+Erst ein Probebrief. Ein Probebrief. Ich schreibe einfache Züge, und er zählt nicht. #sprecher:wendell #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreBlindschachOffen = false
+    ~ beginneLehrpartie("crossroads.blindWendell")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreBlindschachOffen = false
+    ~ beginnePartie("crossroads.blindWendell")
+    -> END
+
+=== lehre_wendelltisch_danach ===
+{lehrpartieAusgang:
+- "sieg": Angekommen. Angekommen. Kein Zug ging verloren. #sprecher:wendell #stimmung:froh
+- "remis": Remis im Probebrief. Das Porto war es wert. #sprecher:wendell #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreBlindschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:wendell #stimmung:laechelt
+    -> END
+- else: Verschrieben. Das geht allen so, beim ersten Brief. #sprecher:wendell #stimmung:nachdenklich
+}
+Jetzt aber richtig? #sprecher:wendell #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("crossroads.blindWendell")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_tisch(kennung, ref offen) ===
+Erst eine zum Lernen? Dann spiele ich wie an meinem ersten Tag, und sie zählt nicht. #sprecher:ambrose #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ offen = false
+    ~ beginneLehrpartie(kennung)
+    -> END
++ [„Gleich richtig.“]
+    ~ offen = false
+    ~ beginnePartie(kennung)
+    -> END
+
+=== lehre_tisch_danach ===
+~ tischPartie = ""
+{lehrpartieAusgang:
+- "sieg": Gewonnen. Siehst du, neue Regeln beißen nicht. #sprecher:ambrose #stimmung:froh
+- "remis": Remis. Für den ersten Tag mit einer neuen Regel ist das viel. #sprecher:ambrose #stimmung:laechelt
+- "abgebrochen":
+    Kein Problem. Der Tisch läuft nicht weg. #sprecher:ambrose #stimmung:laechelt
+    -> END
+- else: Verloren. Beim Lernen darf man das, dafür ist die erste da. #sprecher:ambrose #stimmung:nachdenklich
+}
+Jetzt aber richtig? #sprecher:ambrose #stimmung:laechelt
++ [„Jetzt richtig.“]
+    -> tisch_wahl
++ [„Nicht jetzt.“]
+    -> END

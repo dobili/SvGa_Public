@@ -12,8 +12,16 @@
 // sternennachtGesehen setzt cedar-creek-aussen.ink.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreAtomschachOffen = false
+VAR lehreRaeuberschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
 VAR zuegeCedarCreekDexPartie = 0
 VAR serieCedarCreekClubkampf = 0
@@ -441,6 +449,9 @@ Your own pieces blow up too. So count first, then capture. #sprecher:dex #stimmu
 ->->
 
 === dex_atom_erstmals ===
+{not varianteAtomschachGelernt:
+    ~ lehreAtomschachOffen = true
+}
 ~ varianteAtomschachGelernt = true
 ~ atomVonDex = true
 -> dex_atom_regel ->
@@ -456,11 +467,13 @@ A game? #sprecher:dex #stimmung:laechelt
     -> END
 
 === dex_atom_partie ===
+{lehreAtomschachOffen: -> lehre_dex}
 ~ beginnePartie("cedarCreek.atomschach")
 Dex pulls the safety goggles down over his eyes. Better safe than sorry. #sprecher:erzaehler #schwenk:dex
 -> END
 
 === dex_atom_danach ===
+{lehrpartieGespielt: -> lehre_dex_danach}
 {ausgangCedarCreekAtomschach:
 - "sieg":
     {endeCedarCreekAtomschach == "variante":Boom, and my king is gone. A clean short circuit.|You won, and without any boom at all. So that works too.} #sprecher:dex #stimmung:ueberrascht
@@ -627,6 +640,7 @@ Dex is coming, Juno's coming, Mrs. Okafor is keeping an eye on us. Are you comin
 {not raeuberVonZwillingen: -> END}
 Losing Chess? You can lose quietly too. #sprecher:ivy #stimmung:laechelt
 + [“One game.”]
+    {lehreRaeuberschachOffen: -> lehre_zwillinge}
     ~ beginnePartie("cedarCreek.raeuberschach")
     -> END
 + [“Not now.”]
@@ -798,3 +812,44 @@ Your pin is still with Mrs. Okafor. Go and get it. #sprecher:erzaehler
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_zwillinge ===
+The first time, I'll lose extra slowly. So you can see how it works. It won't go on the list. #sprecher:ivy #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginneLehrpartie("cedarCreek.raeuberschach")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginnePartie("cedarCreek.raeuberschach")
+    -> END
+
+=== lehre_dex ===
+The first time, I'll turn the power down. A test run. It doesn't count. #sprecher:dex #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreAtomschachOffen = false
+    ~ beginneLehrpartie("cedarCreek.atomschach")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreAtomschachOffen = false
+    ~ beginnePartie("cedarCreek.atomschach")
+    -> END
+
+=== lehre_dex_danach ===
+{lehrpartieAusgang:
+- "sieg": Boom. Test run passed. #sprecher:dex #stimmung:froh
+- "remis": Test run without a boom. That's a result too. #sprecher:dex #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreAtomschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:dex #stimmung:laechelt
+    -> END
+- else: Low power, and still a short circuit. Count what blows up with it first. #sprecher:dex #stimmung:nachdenklich
+}
+Now for real? #sprecher:dex #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("cedarCreek.atomschach")
+    -> END
++ [“Not now.”]
+    -> END

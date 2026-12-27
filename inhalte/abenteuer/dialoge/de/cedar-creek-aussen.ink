@@ -15,11 +15,18 @@
 // maeEingeladen setzt cedar-creek-bibliothek.ink; die übrigen setzt diese Datei.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL setzeZustand(gegner, faktor, grund)
 EXTERNAL reise(karte, ausloeser)
 EXTERNAL gibFund(kennung)
 EXTERNAL oeffneLaden(laden)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreRaeuberschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 // Wer mit {held} geht (regeln/gefolge.ts); die Heimfahrt im Bus beendet Junos Begleitung.
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 // Erstszene erlebt: Beim nächsten Ansprechen genügt ein kurzer Satz (wiederholszene.cjs, 22.12.2026).
@@ -920,6 +927,9 @@ Schach gibt es nicht. Den König darfst du auch verschenken. #sprecher:ivy #stim
 ->->
 
 === zwillinge_raeuber_erstmals ===
+{not varianteRaeuberschachGelernt:
+    ~ lehreRaeuberschachOffen = true
+}
 ~ varianteRaeuberschachGelernt = true
 ~ raeuberVonZwillingen = true
 -> zwillinge_raeuber_regel ->
@@ -935,11 +945,13 @@ Spiel gegen mich! Jonah guckt, ob ich schummle. #sprecher:ivy #stimmung:froh
     -> END
 
 === zwillinge_raeuber ===
+{lehreRaeuberschachOffen: -> lehre_zwillinge}
 ~ beginnePartie("cedarCreek.raeuberschach")
 Jonah klappt das Brett auf. Ivy zählt die Figuren, zur Sicherheit zweimal. #sprecher:erzaehler #schwenk:jonah
 -> END
 
 === zwillinge_raeuber_danach ===
+{lehrpartieGespielt: -> lehre_zwillinge_danach}
 {ausgangCedarCreekRaeuberschach:
 - "sieg":
     Du hast alles verloren. Also gewonnen! #sprecher:ivy #stimmung:ueberrascht
@@ -988,3 +1000,33 @@ Die Fische haben jetzt Pause. Ich auch. #sprecher:rosa #stimmung:laechelt
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_zwillinge ===
+Beim ersten Mal verlier ich extra langsam. Damit du siehst, wie es geht. Das kommt nicht auf die Liste. #sprecher:ivy #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginneLehrpartie("cedarCreek.raeuberschach")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreRaeuberschachOffen = false
+    ~ beginnePartie("cedarCreek.raeuberschach")
+    -> END
+
+=== lehre_zwillinge_danach ===
+{lehrpartieAusgang:
+- "sieg": Alles weg! Genau so geht das. #sprecher:ivy #stimmung:froh
+- "remis": Unentschieden. Das üben wir noch. #sprecher:ivy #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreRaeuberschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:ivy #stimmung:laechelt
+    -> END
+- else: Oh. Ich wollte langsam verlieren. Jetzt hab ich gewonnen, aus Versehen. #sprecher:ivy #stimmung:nachdenklich
+}
+Bereit für eine, die zählt? #sprecher:ivy #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("cedarCreek.raeuberschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

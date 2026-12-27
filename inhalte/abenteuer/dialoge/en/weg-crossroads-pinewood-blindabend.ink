@@ -9,7 +9,14 @@
 // blind" or "draught pieces" before each game). No coins, only a line of its own for the first win.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreBlindschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 VAR held = "Du"
 VAR blindabendGesehen = false
 VAR pipKennengelernt = false
@@ -44,12 +51,14 @@ A girl in a ranger cap covers her eyes and quietly counts moves. #sprecher:erzae
     I'm Pip. I almost always know where my rook is. #sprecher:pip #stimmung:froh
 }
 + [Play Pip blindfold]
+    {lehreBlindschachOffen: -> lehre_pip}
     ~ beginnePartie("wegCrossroadsPinewood.blindPip")
     -> END
 + [“Later.”]
     -> END
 
 === pip_danach ===
+{lehrpartieGespielt: -> lehre_pip_danach}
 {ausgangWegCrossroadsPinewoodBlindPip:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindPip == 1:
@@ -81,12 +90,14 @@ A girl in a ranger cap covers her eyes and quietly counts moves. #sprecher:erzae
 An old man sits on the bench by the fire, a mail carrier's cap in his lap. #sprecher:erzaehler
 {~Wendell. Forty years of correspondence chess, by mail. One game took six years. Tonight it'll go faster.|I say every move twice. Knight f3. Knight f3. A habit from dictating.|Sit down. I've got time, I always have time.} #sprecher:wendell #stimmung:laechelt
 + [Play Wendell blindfold]
+    {lehreBlindschachOffen: -> lehre_wendell}
     ~ beginnePartie("wegCrossroadsPinewood.blindWendell")
     -> END
 + [“Later.”]
     -> END
 
 === wendell_danach ===
+{lehrpartieGespielt: -> lehre_wendell_danach}
 {ausgangWegCrossroadsPinewoodBlindWendell:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindWendell == 1:
@@ -119,12 +130,14 @@ An old man sits on the bench by the fire, a mail carrier's cap in his lap. #spre
 A woman in dusty hiking boots walks around the fire, lap after lap. #sprecher:erzaehler
 {~Marisol. Three weeks on the trail. If I sit down I fall asleep, so I play while walking.|I don't take breaks, not even between moves. Ready?|By day I count steps, in the evening moves.} #sprecher:marisol #stimmung:froh
 + [Play Marisol blindfold]
+    {lehreBlindschachOffen: -> lehre_marisol}
     ~ beginnePartie("wegCrossroadsPinewood.blindMarisol")
     -> END
 + [“Later.”]
     -> END
 
 === marisol_danach ===
+{lehrpartieGespielt: -> lehre_marisol_danach}
 {ausgangWegCrossroadsPinewoodBlindMarisol:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindMarisol == 1:
@@ -156,12 +169,14 @@ A woman in dusty hiking boots walks around the fire, lap after lap. #sprecher:er
 A man in a green uniform jacket stands by the fire, hands in his pockets. #sprecher:erzaehler
 {~Elias. All week I sit alone up on the fire lookout. I play against myself up there. Over.|I keep my moves short. Bishop c4. Over.|I usually beat myself. That makes me suspicious. Over.} #sprecher:elias #stimmung:nachdenklich
 + [Play Elias blindfold]
+    {lehreBlindschachOffen: -> lehre_elias}
     ~ beginnePartie("wegCrossroadsPinewood.blindElias")
     -> END
 + [“Later.”]
     -> END
 
 === elias_danach ===
+{lehrpartieGespielt: -> lehre_elias_danach}
 {ausgangWegCrossroadsPinewoodBlindElias:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindElias == 1:
@@ -186,6 +201,7 @@ A man in a green uniform jacket stands by the fire, hands in his pockets. #sprec
 // ---------------------------------------------------------------- Greta (offer in weg-crossroads-pinewood.ink)
 
 === greta_danach ===
+{lehrpartieGespielt: -> lehre_gretablind_danach}
 {ausgangWegCrossroadsPinewoodBlindGreta:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindGreta == 1:
@@ -213,3 +229,134 @@ A man in a green uniform jacket stands by the fire, hands in his pockets. #sprec
 Pip is standing under a giant tree, head tipped back to see the top. #sprecher:erzaehler
 It's older than all the chess books put together. I'll be back at the huts later. #sprecher:pip #stimmung:froh
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_pip ===
+One for practice first? I won't think too hard, and it doesn't count. #sprecher:pip #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreBlindschachOffen = false
+    ~ beginneLehrpartie("wegCrossroadsPinewood.blindPip")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreBlindschachOffen = false
+    ~ beginnePartie("wegCrossroadsPinewood.blindPip")
+    -> END
+
+=== lehre_pip_danach ===
+{lehrpartieAusgang:
+- "sieg": You kept it all in your head! Almost all of it, right? #sprecher:pip #stimmung:froh
+- "remis": A draw in practice. My rook's still standing! #sprecher:pip #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreBlindschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:pip #stimmung:laechelt
+    -> END
+- else: Oh, I won. I wasn't even thinking hard. #sprecher:pip #stimmung:nachdenklich
+}
+Ready for one that counts? #sprecher:pip #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegCrossroadsPinewood.blindPip")
+    -> END
++ [“Not now.”]
+    -> END
+
+=== lehre_wendell ===
+A practice letter first. A practice letter. I'll write simple moves, and it doesn't count. #sprecher:wendell #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreBlindschachOffen = false
+    ~ beginneLehrpartie("wegCrossroadsPinewood.blindWendell")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreBlindschachOffen = false
+    ~ beginnePartie("wegCrossroadsPinewood.blindWendell")
+    -> END
+
+=== lehre_wendell_danach ===
+{lehrpartieAusgang:
+- "sieg": Delivered. Delivered. Not one move got lost. #sprecher:wendell #stimmung:froh
+- "remis": A draw in the practice letter. It was worth the postage. #sprecher:wendell #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreBlindschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:wendell #stimmung:laechelt
+    -> END
+- else: A slip of the pen. It happens to everyone with their first letter. #sprecher:wendell #stimmung:nachdenklich
+}
+Now for real? #sprecher:wendell #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegCrossroadsPinewood.blindWendell")
+    -> END
++ [“Not now.”]
+    -> END
+
+=== lehre_marisol ===
+An easy stretch to warm up. I'll walk slowly, and it doesn't count. #sprecher:marisol #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreBlindschachOffen = false
+    ~ beginneLehrpartie("wegCrossroadsPinewood.blindMarisol")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreBlindschachOffen = false
+    ~ beginnePartie("wegCrossroadsPinewood.blindMarisol")
+    -> END
+
+=== lehre_marisol_danach ===
+{lehrpartieAusgang:
+- "sieg": You arrived without a map. Impressive. #sprecher:marisol #stimmung:froh
+- "remis": A draw. Same pace, I like that. #sprecher:marisol #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreBlindschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:marisol #stimmung:laechelt
+    -> END
+- else: You got lost. Stop after every move and look around, that helps. #sprecher:marisol #stimmung:nachdenklich
+}
+And now a real one? #sprecher:marisol #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegCrossroadsPinewood.blindMarisol")
+    -> END
++ [“Not now.”]
+    -> END
+
+=== lehre_elias ===
+A drill first. Not the real thing, doesn't count. Over. #sprecher:elias #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreBlindschachOffen = false
+    ~ beginneLehrpartie("wegCrossroadsPinewood.blindElias")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreBlindschachOffen = false
+    ~ beginnePartie("wegCrossroadsPinewood.blindElias")
+    -> END
+
+=== lehre_elias_danach ===
+{lehrpartieAusgang:
+- "sieg": Drill complete. All reported, all correct. Over. #sprecher:elias #stimmung:froh
+- "remis": Drill complete, a draw. Over. #sprecher:elias #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreBlindschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:elias #stimmung:laechelt
+    -> END
+- else: Drill complete. Visibility was poor, it happens. Over. #sprecher:elias #stimmung:nachdenklich
+}
+Ready for one that counts? #sprecher:elias #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegCrossroadsPinewood.blindElias")
+    -> END
++ [“Not now.”]
+    -> END
+
+=== lehre_gretablind_danach ===
+{lehrpartieAusgang:
+- "sieg": See, it works. No wood needed. #sprecher:greta #stimmung:froh
+- "remis": A draw, on the first day. That calls for coffee. #sprecher:greta #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreBlindschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:greta #stimmung:laechelt
+    -> END
+- else: It gets dark quickly on the first day. By the third, it doesn't. #sprecher:greta #stimmung:nachdenklich
+}
+And now a real one? #sprecher:greta #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegCrossroadsPinewood.blindGreta")
+    -> END
++ [“Not now.”]
+    -> END

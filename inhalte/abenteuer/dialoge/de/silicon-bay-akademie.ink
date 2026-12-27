@@ -19,10 +19,17 @@
 // silicon-bay-serverraum.ink, zeroTabletGeschenkt merkt Theos Geschenk. clubkampfSiliconBayBesprochen und clubkampfSiliconBayNadel wie in Riverton.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 EXTERNAL gibKarte(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreAtomschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 // Partie gegen Theo nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Nova nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 VAR serieSiliconBayClubkampf = 0
@@ -392,6 +399,9 @@ Das ist Atomschach. Kennst du bestimmt nicht. #sprecher:theo #stimmung:froh
 
 === theo_atomschach ===
 ~ theoAtomErzaehlt = true
+{not varianteAtomschachGelernt:
+    ~ lehreAtomschachOffen = true
+}
 ~ varianteAtomschachGelernt = true
 Theo dreht sich auf seinem Stuhl zu dir um. Auf dem Bildschirm explodiert ein Schachbrett in kleinen Quadraten. #sprecher:erzaehler #schwenk:theo
 Das ist Atomschach. Hab ich auf der Klassenfahrt gelernt, oben am Geysir, von einer Rangerin namens Bell. #sprecher:theo #stimmung:froh
@@ -405,12 +415,14 @@ Ich hab jede Explosion in einer Tabelle nachgerechnet. Trotzdem verliere ich geg
 === theo_atomschach_angebot ===
 + [„Eine Partie Atomschach.“]
     Er schiebt die Tastatur weg und holt ein Brett unter dem Tisch hervor. #sprecher:erzaehler
+    {lehreAtomschachOffen: -> lehre_theo}
     ~ beginnePartie("siliconBay.atomschach")
     -> END
 + [„Bis später.“]
     -> END
 
 === theo_atomschach_danach ===
+{lehrpartieGespielt: -> lehre_theo_danach}
 {ausgangSiliconBayAtomschach:
 - "sieg":
     Du hast vorher gezählt. Meine Tabelle sagt, das war der einzige Weg. #sprecher:theo #stimmung:froh
@@ -575,3 +587,33 @@ Noch nicht. Bitte. #sprecher:nova #stimmung:ernst
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_theo ===
+Statistisch verliert jeder die erste Partie. Also spiele ich bei der ersten schwach. Sie kommt nicht in die Tabelle. #sprecher:theo #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreAtomschachOffen = false
+    ~ beginneLehrpartie("siliconBay.atomschach")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreAtomschachOffen = false
+    ~ beginnePartie("siliconBay.atomschach")
+    -> END
+
+=== lehre_theo_danach ===
+{lehrpartieAusgang:
+- "sieg": Du hast gezählt. Die Tabelle würde sich freuen, wenn ich sie eintragen dürfte. #sprecher:theo #stimmung:froh
+- "remis": Remis bei halber Leistung. Interessant. #sprecher:theo #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreAtomschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:theo #stimmung:laechelt
+    -> END
+- else: Das war nicht geplant. Zähl vor dem Schlagen, was alles mitfliegt. #sprecher:theo #stimmung:nachdenklich
+}
+Jetzt aber richtig? #sprecher:theo #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("siliconBay.atomschach")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

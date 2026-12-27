@@ -10537,3 +10537,7 @@ Alle Außenkarten um 19 und 22 Uhr im Spiel angesehen, dazu die Winterfassungen.
 - **Wiederholbar:** Nach jeder Variantenpartie bietet dieselbe Figur gleich noch eine an, auch nach einem Sieg
   (vorher hörten sieben Figuren dann auf, das Funkschach ging nur einmal). Dauertest über alle Begegnungen mit
   `variante`: app/src/abenteuer/dialog/varianten-wiederholbar.test.ts.
+- **Lehrpartie (Wunsch des Autors, 27.12.2026):** Beim allerersten Mal je Variante, im ganzen Spiel einmal, bietet die
+  Figur eine Lehrpartie an und spielt bewusst schwach. Sie zählt nicht, gibt keine Münzen und schaltet nichts frei
+  (app/src/abenteuer/regeln/lehrpartie.ts). Wer vor dieser Version eine Variante gelernt hat, bekommt kein Angebot.
+  Dauertest: app/src/abenteuer/dialog/lehrpartie-dialoge.test.ts.

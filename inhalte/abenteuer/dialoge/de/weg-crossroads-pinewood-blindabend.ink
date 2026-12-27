@@ -17,7 +17,14 @@
 // (regeln/dialogvariablen.ts). Keine Münzen (Wirtschaft), nur beim ersten Sieg eine eigene Zeile.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreBlindschachOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 VAR held = "Du"
 VAR blindabendGesehen = false
 VAR pipKennengelernt = false
@@ -52,12 +59,14 @@ Ein Mädchen mit Ranger-Mütze hält sich die Augen zu und zählt leise Züge. #
     Ich bin Pip. Ich weiß fast immer, wo mein Turm steht. #sprecher:pip #stimmung:froh
 }
 + [Blind gegen Pip spielen]
+    {lehreBlindschachOffen: -> lehre_pip}
     ~ beginnePartie("wegCrossroadsPinewood.blindPip")
     -> END
 + [„Später.“]
     -> END
 
 === pip_danach ===
+{lehrpartieGespielt: -> lehre_pip_danach}
 {ausgangWegCrossroadsPinewoodBlindPip:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindPip == 1:
@@ -89,12 +98,14 @@ Ein Mädchen mit Ranger-Mütze hält sich die Augen zu und zählt leise Züge. #
 Ein alter Mann sitzt auf der Bank am Feuer, eine Postmütze im Schoß. #sprecher:erzaehler
 {~Wendell. Vierzig Jahre Fernschach, per Post. Eine Partie hat sechs Jahre gedauert. Heute geht es schneller.|Ich sage jeden Zug zweimal. Springer f3. Springer f3. Gewohnheit vom Diktieren.|Setz dich. Ich hab Zeit, ich hab immer Zeit.} #sprecher:wendell #stimmung:laechelt
 + [Blind gegen Wendell spielen]
+    {lehreBlindschachOffen: -> lehre_wendell}
     ~ beginnePartie("wegCrossroadsPinewood.blindWendell")
     -> END
 + [„Später.“]
     -> END
 
 === wendell_danach ===
+{lehrpartieGespielt: -> lehre_wendell_danach}
 {ausgangWegCrossroadsPinewoodBlindWendell:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindWendell == 1:
@@ -127,12 +138,14 @@ Ein alter Mann sitzt auf der Bank am Feuer, eine Postmütze im Schoß. #sprecher
 Eine Frau mit staubigen Wanderstiefeln geht um das Feuer, Runde um Runde. #sprecher:erzaehler
 {~Marisol. Drei Wochen auf dem Trail. Wenn ich sitze, schlafe ich ein, also spiele ich im Gehen.|Ich mach keine Pausen, auch nicht zwischen den Zügen. Bereit?|Am Tag zähle ich Schritte, am Abend Züge.} #sprecher:marisol #stimmung:froh
 + [Blind gegen Marisol spielen]
+    {lehreBlindschachOffen: -> lehre_marisol}
     ~ beginnePartie("wegCrossroadsPinewood.blindMarisol")
     -> END
 + [„Später.“]
     -> END
 
 === marisol_danach ===
+{lehrpartieGespielt: -> lehre_marisol_danach}
 {ausgangWegCrossroadsPinewoodBlindMarisol:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindMarisol == 1:
@@ -164,12 +177,14 @@ Eine Frau mit staubigen Wanderstiefeln geht um das Feuer, Runde um Runde. #sprec
 Ein Mann in grüner Uniformjacke steht am Feuer, die Hände in den Taschen. #sprecher:erzaehler
 {~Elias. Ich sitze die Woche über allein auf dem Feuerwachturm. Da spiele ich gegen mich selbst. Ende.|Ich sage meine Züge kurz. Läufer c4. Ende.|Ich gewinne meistens gegen mich. Das macht misstrauisch. Ende.} #sprecher:elias #stimmung:nachdenklich
 + [Blind gegen Elias spielen]
+    {lehreBlindschachOffen: -> lehre_elias}
     ~ beginnePartie("wegCrossroadsPinewood.blindElias")
     -> END
 + [„Später.“]
     -> END
 
 === elias_danach ===
+{lehrpartieGespielt: -> lehre_elias_danach}
 {ausgangWegCrossroadsPinewoodBlindElias:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindElias == 1:
@@ -194,6 +209,7 @@ Ein Mann in grüner Uniformjacke steht am Feuer, die Hände in den Taschen. #spr
 // ---------------------------------------------------------------- Greta (Angebot in weg-crossroads-pinewood.ink)
 
 === greta_danach ===
+{lehrpartieGespielt: -> lehre_gretablind_danach}
 {ausgangWegCrossroadsPinewoodBlindGreta:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindGreta == 1:
@@ -221,3 +237,134 @@ Ein Mann in grüner Uniformjacke steht am Feuer, die Hände in den Taschen. #spr
 Pip steht unter einem Riesenbaum und legt den Kopf in den Nacken, um die Spitze zu sehen. #sprecher:erzaehler
 Der ist älter als alle Schachbücher zusammen. Nachher bin ich wieder bei den Hütten. #sprecher:pip #stimmung:froh
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_pip ===
+Erst eine zum Üben? Ich denk dabei nicht so doll nach, und sie zählt nicht. #sprecher:pip #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreBlindschachOffen = false
+    ~ beginneLehrpartie("wegCrossroadsPinewood.blindPip")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreBlindschachOffen = false
+    ~ beginnePartie("wegCrossroadsPinewood.blindPip")
+    -> END
+
+=== lehre_pip_danach ===
+{lehrpartieAusgang:
+- "sieg": Du hast alles im Kopf behalten! Fast alles, oder? #sprecher:pip #stimmung:froh
+- "remis": Remis beim Üben. Mein Turm steht noch! #sprecher:pip #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreBlindschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:pip #stimmung:laechelt
+    -> END
+- else: Oh, gewonnen. Ich hab gar nicht doll nachgedacht. #sprecher:pip #stimmung:nachdenklich
+}
+Bereit für eine, die zählt? #sprecher:pip #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("wegCrossroadsPinewood.blindPip")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_wendell ===
+Erst ein Probebrief. Ein Probebrief. Ich schreibe einfache Züge, und er zählt nicht. #sprecher:wendell #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreBlindschachOffen = false
+    ~ beginneLehrpartie("wegCrossroadsPinewood.blindWendell")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreBlindschachOffen = false
+    ~ beginnePartie("wegCrossroadsPinewood.blindWendell")
+    -> END
+
+=== lehre_wendell_danach ===
+{lehrpartieAusgang:
+- "sieg": Angekommen. Angekommen. Kein Zug ging verloren. #sprecher:wendell #stimmung:froh
+- "remis": Remis im Probebrief. Das Porto war es wert. #sprecher:wendell #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreBlindschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:wendell #stimmung:laechelt
+    -> END
+- else: Verschrieben. Das geht allen so, beim ersten Brief. #sprecher:wendell #stimmung:nachdenklich
+}
+Jetzt aber richtig? #sprecher:wendell #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("wegCrossroadsPinewood.blindWendell")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_marisol ===
+Zum Einlaufen eine leichte Etappe. Ich geh langsam, und sie zählt nicht. #sprecher:marisol #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreBlindschachOffen = false
+    ~ beginneLehrpartie("wegCrossroadsPinewood.blindMarisol")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreBlindschachOffen = false
+    ~ beginnePartie("wegCrossroadsPinewood.blindMarisol")
+    -> END
+
+=== lehre_marisol_danach ===
+{lehrpartieAusgang:
+- "sieg": Angekommen, ohne Karte. Stark. #sprecher:marisol #stimmung:froh
+- "remis": Remis. Gleiches Tempo, das gefällt mir. #sprecher:marisol #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreBlindschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:marisol #stimmung:laechelt
+    -> END
+- else: Verlaufen. Nach jedem Zug kurz stehen bleiben und umsehen, das hilft. #sprecher:marisol #stimmung:nachdenklich
+}
+Und jetzt eine richtige? #sprecher:marisol #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("wegCrossroadsPinewood.blindMarisol")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_elias ===
+Erst eine Übung. Kein Ernstfall, zählt nicht. Ende. #sprecher:elias #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreBlindschachOffen = false
+    ~ beginneLehrpartie("wegCrossroadsPinewood.blindElias")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreBlindschachOffen = false
+    ~ beginnePartie("wegCrossroadsPinewood.blindElias")
+    -> END
+
+=== lehre_elias_danach ===
+{lehrpartieAusgang:
+- "sieg": Übung beendet. Alles gemeldet, alles richtig. Ende. #sprecher:elias #stimmung:froh
+- "remis": Übung beendet, Remis. Ende. #sprecher:elias #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreBlindschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:elias #stimmung:laechelt
+    -> END
+- else: Übung beendet. Sicht war schlecht, kommt vor. Ende. #sprecher:elias #stimmung:nachdenklich
+}
+Bereit für eine, die zählt? #sprecher:elias #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("wegCrossroadsPinewood.blindElias")
+    -> END
++ [„Nicht jetzt.“]
+    -> END
+
+=== lehre_gretablind_danach ===
+{lehrpartieAusgang:
+- "sieg": Siehst du, es geht. Ganz ohne Holz. #sprecher:greta #stimmung:froh
+- "remis": Remis, am ersten Tag. Darauf einen Kaffee. #sprecher:greta #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreBlindschachOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:greta #stimmung:laechelt
+    -> END
+- else: Am ersten Tag wird es schnell dunkel. Am dritten nicht mehr. #sprecher:greta #stimmung:nachdenklich
+}
+Und jetzt eine richtige? #sprecher:greta #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("wegCrossroadsPinewood.blindGreta")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

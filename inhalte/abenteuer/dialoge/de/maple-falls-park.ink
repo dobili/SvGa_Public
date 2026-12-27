@@ -12,10 +12,17 @@
 
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL reise(karte, ausloeser)
 EXTERNAL oeffneLaden(laden)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreKoenigsrennenOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 // Nur gelesen: wer gerade mit {held} geht (orte.json `begleiter`).
 VAR endeAkt1Gesehen = false
 // Aus cedar-creek-bibliothek.ink: die Nacht vor dem Auswärtsspiel, danach ist Samstag.
@@ -285,6 +292,9 @@ Unentschieden! Das zählt nicht – noch eine? #sprecher:skaterJo #stimmung:laec
 // Begegnung mapleFalls.koenigsrennen; ausgangMapleFallsKoenigsrennen setzt die Hülle.
 
 === jo_koenigsrennen_regel ===
+{not varianteKoenigsrennenGelernt:
+    ~ lehreKoenigsrennenOffen = true
+}
 ~ varianteKoenigsrennenGelernt = true
 Königsrennen. Alle Figuren stehen unten auf den ersten zwei Reihen, die Könige ganz außen. #sprecher:skaterJo #stimmung:froh #brett:koenigsrennen
 Wer seinen König zuerst auf die letzte Reihe bringt, gewinnt. Ist Weiß zuerst da, darf Schwarz noch einen Zug, und kommt er auch an, ist es remis. Schach geben ist verboten. #sprecher:skaterJo #stimmung:laechelt
@@ -304,11 +314,13 @@ Rennen wir? #sprecher:skaterJo #stimmung:laechelt
     -> END
 
 === jo_rennen ===
+{lehreKoenigsrennenOffen: -> lehre_jo}
 ~ beginnePartie("mapleFalls.koenigsrennen")
 Jo stellt die Figuren in zwei Reihen auf, links die schwarzen, rechts die weißen. #sprecher:erzaehler
 -> END
 
 === jo_koenigsrennen_danach ===
+{lehrpartieGespielt: -> lehre_jo_danach}
 {ausgangMapleFallsKoenigsrennen:
 - "sieg":
     Erster oben! Okay, du bist schneller als mein Skateboard. #sprecher:skaterJo #stimmung:lacht
@@ -558,3 +570,33 @@ Lesen ist auch eine Art zu suchen. Nur im Sitzen. #sprecher:abernathy #stimmung:
 // und seinem ersten Satz danach (regeln/abwesenheit.ts, ambroseSprichtJetzt; Prüfung ambrose-stille.cjs).
 === function ambroseDa() ===
 ~ return not abschiedGesehen and (not tiefpunktGesehen or ambroseSprichtWieder or versoehnungGesehen)
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_jo ===
+Beim ersten Mal fahr ich mit angezogener Bremse. Zählt nicht, ist zum Lernen. #sprecher:skaterJo #stimmung:laechelt
++ [„Eine Lehrpartie.“]
+    ~ lehreKoenigsrennenOffen = false
+    ~ beginneLehrpartie("mapleFalls.koenigsrennen")
+    -> END
++ [„Gleich richtig.“]
+    ~ lehreKoenigsrennenOffen = false
+    ~ beginnePartie("mapleFalls.koenigsrennen")
+    -> END
+
+=== lehre_jo_danach ===
+{lehrpartieAusgang:
+- "sieg": Oben! Siehst du, laufen musst du, nicht schlagen. #sprecher:skaterJo #stimmung:froh
+- "remis": Beide oben. Für eine Lehrfahrt ziemlich eng. #sprecher:skaterJo #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreKoenigsrennenOffen = true
+    Kein Problem. Die Lehrpartie läuft nicht weg. #sprecher:skaterJo #stimmung:laechelt
+    -> END
+- else: Ups. Ich hab sogar gebremst. Dein König war unterwegs zu neugierig. #sprecher:skaterJo #stimmung:nachdenklich
+}
+Jetzt aber richtig? #sprecher:skaterJo #stimmung:laechelt
++ [„Jetzt richtig.“]
+    ~ beginnePartie("mapleFalls.koenigsrennen")
+    -> END
++ [„Nicht jetzt.“]
+    -> END

@@ -23,6 +23,13 @@
 EXTERNAL beginneAufgaben(runde)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreFunkschachOffen = false
+VAR lehreKoenigsrennenOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 VAR held = "Du"
 VAR wegDesertSummitTafelBestanden = false
 VAR earlGetroffen = false
@@ -58,6 +65,9 @@ Through the diner window you can see truckers pushing kings across boards. Outsi
 // Die Regel allein (als Tunnel): Beim Nachfragen kommt nur sie, ohne Ambrose und Vorführung
 // (Lesefassung 18.11.2026: Sonst lief bei jeder Nachfrage der ganze Auftakt noch einmal).
 === earl_regel ===
+{not varianteKoenigsrennenGelernt:
+    ~ lehreKoenigsrennenOffen = true
+}
 ~ varianteKoenigsrennenGelernt = true
 This here's Racing Kings. Both kings run for the last rank, and giving check is forbidden. #sprecher:earl #stimmung:laechelt
 First one there doesn't pay. And whoever only wants to capture along the way usually pays. #sprecher:earl #stimmung:laechelt
@@ -82,6 +92,7 @@ First one there doesn't pay. And whoever only wants to capture along the way usu
 At the window table two drivers set off. One stubbornly pushes his king forward, the other captures a bishop along the way and pays for the coffee. #sprecher:erzaehler
 See? Run, don't capture. The window seat's free right now. Shall we race? #sprecher:earl #stimmung:laechelt
 + [“Let's race.”]
+    {lehreKoenigsrennenOffen: -> lehre_earl}
     ~ beginnePartie("wegDesertSummit.koenigsrennen")
     -> END
 + [“Another time.”]
@@ -89,6 +100,7 @@ See? Run, don't capture. The window seat's free right now. Shall we race? #sprec
     -> END
 
 === earl_koenigsrennen_danach ===
+{lehrpartieGespielt: -> lehre_earl_danach}
 {ausgangWegDesertSummitKoenigsrennen:
 - "sieg":
     First across the finish line. Guess I'm paying, then. #sprecher:earl #stimmung:lacht
@@ -121,6 +133,7 @@ Another race? #sprecher:earl #stimmung:laechelt
 + {neonGefunden and not neonRepariert} [“I found your K.”]
     -> earl_k
 + [“Racing Kings?”]
+    {lehreKoenigsrennenOffen: -> lehre_earl}
     ~ beginnePartie("wegDesertSummit.koenigsrennen")
     -> END
 + [“Explain Racing Kings to me again.”]
@@ -191,6 +204,7 @@ VAR kreideTreffpunkte = 0
 VAR finchFiguren = 0
 VAR buchseiten = 0
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 VAR ambroseSprichtWieder = false
 VAR funkschachBegonnen = false
 VAR funkschachFertig = false
@@ -249,6 +263,7 @@ VAR tageszeit = "tag"
 
 === funkschach_start ===
 ~ funkschachBegonnen = true
+~ lehreFunkschachOffen = true
 An old CB radio sits in the diner window. Letters and numbers come out of the speaker: “Echo four, echo two.” #sprecher:erzaehler
 {not earlGetroffen:A man in a cap|Earl} comes over from the corner of the diner and sets down his coffee mug. #sprecher:erzaehler #gehe:earl>held
 // Plausibilität Nebenquests (11.12.2026): Kein Wochentag im Spiel; das Turnier läuft zur Kaffeepause.
@@ -258,6 +273,7 @@ That's the truckers' radio tournament, every day at coffee break, between the de
 === funkschach_partie ===
 Mama Bear here, on break up at the pull-out. I'll call out my moves, you listen close. #sprecher:mamaBear #stimmung:laechelt
 {earlGetroffen:Earl|The man in the cap} sets a board next to the radio. Whatever comes out of the speaker, he plays on the board for Mama Bear. #sprecher:erzaehler
+{lehreFunkschachOffen: -> lehre_funk}
 ~ beginnePartie("wegDesertSummit.funkschach")
 -> END
 
@@ -270,6 +286,7 @@ Mama Bear here, on break up at the pull-out. I'll call out my moves, you listen 
 
 // Nach der Partie (begegnungen.json `danach`).
 === funkschach_danach ===
+{lehrpartieGespielt: -> lehre_funk_danach}
 {ausgangWegDesertSummitFunkschach == "" or ausgangWegDesertSummitFunkschach == "abgebrochen":
     Dead spot? I'll stay on this channel. #sprecher:mamaBear #stimmung:laechelt
     -> END
@@ -555,3 +572,61 @@ We're taking our logs to her. #sprecher:imani #stimmung:nachdenklich
     Off the air for today. Mama Bear, out. #sprecher:ruthKeene #stimmung:lacht
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_earl ===
+I'll drive the first round in first gear. Doesn't count, and nobody owes a coffee. #sprecher:earl #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreKoenigsrennenOffen = false
+    ~ beginneLehrpartie("wegDesertSummit.koenigsrennen")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreKoenigsrennenOffen = false
+    ~ beginnePartie("wegDesertSummit.koenigsrennen")
+    -> END
+
+=== lehre_earl_danach ===
+{lehrpartieAusgang:
+- "sieg": You made it. Now you know the route. #sprecher:earl #stimmung:froh
+- "remis": Both at the top, and I was in first gear. #sprecher:earl #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreKoenigsrennenOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:earl #stimmung:laechelt
+    -> END
+- else: Whoops. Downhill it rolls in first gear too. #sprecher:earl #stimmung:nachdenklich
+}
+Now for real? #sprecher:earl #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegDesertSummit.koenigsrennen")
+    -> END
++ [“Not now.”]
+    -> END
+
+=== lehre_funk ===
+Radio check first, Junior. I'll take it easy, and it doesn't count. #sprecher:mamaBear #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreFunkschachOffen = false
+    ~ beginneLehrpartie("wegDesertSummit.funkschach")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreFunkschachOffen = false
+    ~ beginnePartie("wegDesertSummit.funkschach")
+    -> END
+
+=== lehre_funk_danach ===
+{lehrpartieAusgang:
+- "sieg": I hear you loud and clear. Radio check passed. #sprecher:mamaBear #stimmung:froh
+- "remis": A draw in the radio check. Reception's good. #sprecher:mamaBear #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreFunkschachOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:mamaBear #stimmung:laechelt
+    -> END
+- else: Must have been some static. Say my moves back to yourself once, then they'll stick. #sprecher:mamaBear #stimmung:nachdenklich
+}
+And now a real one? #sprecher:mamaBear #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("wegDesertSummit.funkschach")
+    -> END
++ [“Not now.”]
+    -> END

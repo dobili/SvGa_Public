@@ -24,7 +24,14 @@
 
 EXTERNAL gibFund(kennung)
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreFalkeUndBisonOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 VAR held = "Du"
 VAR kiraGetroffen = false
 VAR annekGetroffen = false
@@ -61,6 +68,9 @@ VAR finchTurmBGezaehlt = false
 
 === kira_regel ===
 ~ kiraGetroffen = true
+{not varianteFalkeUndBisonGelernt:
+    ~ lehreFalkeUndBisonOffen = true
+}
 ~ varianteFalkeUndBisonGelernt = true
 At the foot of the rock towers stands a flat stone table. A girl in a denim jacket with a basketball under her arm is setting up pieces on a worn board. #sprecher:erzaehler
 You don't know these. This is almost chess, only better. #sprecher:kira #stimmung:froh
@@ -118,11 +128,13 @@ But it still moves. #sprecher:kira #stimmung:laechelt
 === kira_angebot ===
 With a clock? Not today. Clocks are for people in a hurry. #sprecher:kira #stimmung:froh
 She pushes the falcon and the bison over to you. Yours come onto the board when you bring them in. #sprecher:erzaehler
+{lehreFalkeUndBisonOffen: -> lehre_kira}
 ~ beginnePartie("hochebene.falkeUndBison")
 -> END
 
 // Nach der Partie gegen Kira (Begegnung hochebene.falkeUndBison, „danach“).
 === kira_danach ===
+{lehrpartieGespielt: -> lehre_kira_danach}
 {ausgangHochebeneFalkeUndBison:
 - "sieg":
     // Lektorat 27.11.2026: Der Erzählsatz stand in Kiras Sprechzeile.
@@ -223,6 +235,7 @@ Tomorrow is Diploma Day. Come by again, you won't recognize the schoolyard. #spr
 }
 {~I play the way I fix things: slowly, and afterward it holds.|The bison is a tractor. You just have to get it into the right gear.|One game, then I still have to check on the school bus.} #sprecher:joss #stimmung:laechelt
 + [Sit down and play]
+    {lehreFalkeUndBisonOffen: -> lehre_joss}
     ~ beginnePartie("hochebene.falkeJoss")
     -> END
 + [“Later.”]
@@ -435,3 +448,44 @@ Kira comes running across the yard, a stack of painted diplomas in her hands. #s
 {jossGetroffen:Joss|A man with oil on his forehead} is standing by a red stone at the rock towers, eating a sandwich out of its paper. #sprecher:erzaehler
 Lunch. The bus can manage an hour without me. Then back to the workshop by the school. #sprecher:joss #stimmung:laechelt
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_kira ===
+One for learning first? Then my falcon will behave, and it doesn't count. #sprecher:kira #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreFalkeUndBisonOffen = false
+    ~ beginneLehrpartie("hochebene.falkeUndBison")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreFalkeUndBisonOffen = false
+    ~ beginnePartie("hochebene.falkeUndBison")
+    -> END
+
+=== lehre_kira_danach ===
+{lehrpartieAusgang:
+- "sieg": You used both of them well. Don't tell my cousin. #sprecher:kira #stimmung:froh
+- "remis": A draw. That took my cousin months. #sprecher:kira #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreFalkeUndBisonOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:kira #stimmung:laechelt
+    -> END
+- else: It almost behaved. Bring your falcon in earlier, then you'll have it when you need it. #sprecher:kira #stimmung:nachdenklich
+}
+Ready for one that counts? #sprecher:kira #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("hochebene.falkeUndBison")
+    -> END
++ [“Not now.”]
+    -> END
+
+=== lehre_joss ===
+You break in a new engine first. One slow game, it doesn't count. #sprecher:joss #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreFalkeUndBisonOffen = false
+    ~ beginneLehrpartie("hochebene.falkeJoss")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreFalkeUndBisonOffen = false
+    ~ beginnePartie("hochebene.falkeJoss")
+    -> END

@@ -22,9 +22,16 @@
 // setzt diese Datei. Die Drachenschuppe kommt über gibFund; Ink merkt sie sich selbst.
 
 EXTERNAL beginnePartie(begegnung)
+EXTERNAL beginneLehrpartie(begegnung)
 EXTERNAL gibKarte(kennung)
 EXTERNAL gibFund(kennung)
 
+// Lehrpartie (Wunsch des Autors, 27.12.2026): Beim ersten Mal je Variante, im ganzen Spiel einmal, schont
+// die Figur {held}. lehre…Offen setzt der Dialog, der die Regel lehrt; alte Spielstände bekommen kein
+// Angebot. lehrpartieGespielt und lehrpartieAusgang setzt die Hülle (app/src/abenteuer/regeln/lehrpartie.ts).
+VAR lehreDracheOffen = false
+VAR lehrpartieGespielt = false
+VAR lehrpartieAusgang = ""
 // Stunde der Spieluhr (App, 0 bis 23): wer nachts da ist (S2, 23.12.2026).
 VAR finaleBesprochen = false
 VAR saison = ""
@@ -152,6 +159,7 @@ Before the clouds come in? #sprecher:sol #stimmung:laechelt
 + {drachenfestVorbei} [“One with the dragon.”]
     Sol pulls the dragon out of her jacket pocket. #sprecher:erzaehler
     I've carried it since the festival. #sprecher:sol #stimmung:lacht
+    {lehreDracheOffen: -> lehre_solfels}
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [“Not now.”]
@@ -178,6 +186,7 @@ Before the clouds come in? #sprecher:sol #stimmung:laechelt
 + {drachenfestVorbei} [“One with the dragon.”]
     Sol pulls the dragon out of her jacket pocket. #sprecher:erzaehler
     I've carried it since the festival. #sprecher:sol #stimmung:lacht
+    {lehreDracheOffen: -> lehre_solfels}
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [“I'm heading down.”]
@@ -193,6 +202,7 @@ Thunderstorm. I warned you. #sprecher:sol #stimmung:lacht
 + {drachenfestVorbei} [“One with the dragon.”]
     Sol pulls the dragon out of her jacket pocket. #sprecher:erzaehler
     I've carried it since the festival. #sprecher:sol #stimmung:lacht
+    {lehreDracheOffen: -> lehre_solfels}
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [“Not now.”]
@@ -210,6 +220,7 @@ A draw. The pawn didn't make it to the top. #sprecher:sol #stimmung:laechelt
 + {drachenfestVorbei} [“One with the dragon.”]
     Sol pulls the dragon out of her jacket pocket. #sprecher:erzaehler
     I've carried it since the festival. #sprecher:sol #stimmung:lacht
+    {lehreDracheOffen: -> lehre_solfels}
     ~ beginnePartie("summitCity.dracheSol")
     -> END
 + [“Not now.”]
@@ -250,6 +261,9 @@ A draw. The pawn didn't make it to the top. #sprecher:sol #stimmung:laechelt
     The lanterns are already hanging over the market square. The festival is still a few days off. #sprecher:erzaehler
     -> END
 }
+{not varianteDracheGelernt:
+    ~ lehreDracheOffen = true
+}
 ~ varianteDracheGelernt = true
 At the dragon fountain, men are stacking picnic tables, two boys are hanging lanterns. The Dragon Festival is coming soon. #sprecher:erzaehler
 -> drachenfest_regel
@@ -257,6 +271,9 @@ At the dragon fountain, men are stacking picnic tables, two boys are hanging lan
 === drachenfest_erstes_mal ===
 In the evening the lanterns glow over the market square. Around the dragon fountain, twenty boards stand on picnic tables. #sprecher:erzaehler #uhr:abend
 {drachenregelErzaehlt(): -> drachenfest_schuppe}
+{not varianteDracheGelernt:
+    ~ lehreDracheOffen = true
+}
 ~ varianteDracheGelernt = true
 -> drachenfest_regel
 
@@ -314,6 +331,7 @@ The dragon comes onto the board when a piece moves off the back rank for the fir
     ~ gibFund("drachenschuppe")
 }
 + [Sit down and play]
+    {lehreDracheOffen: -> lehre_sol}
     ~ beginnePartie("summitCity.drachenfest")
     -> END
 + [“Later.”]
@@ -322,6 +340,7 @@ The dragon comes onto the board when a piece moves off the back rank for the fir
 
 // Nach der Partie am Drachenfest (Begegnung summitCity.drachenfest, „danach“).
 === drachenfest_danach ===
+{lehrpartieGespielt: -> lehre_sol_danach}
 {ausgangSummitCityDrachenfest:
 - "sieg":
     Sol laughs and slides her dragon across the table to you. The kids at the next table applaud. #sprecher:erzaehler
@@ -347,6 +366,7 @@ The dragon comes onto the board when a piece moves off the back rank for the fir
 Sol straightens the dragon beside the board. The seat across from her is still free. #sprecher:erzaehler
 Another one with the dragon? The boards stay out until midnight. #sprecher:sol #stimmung:laechelt
 + [Sit down and play]
+    {lehreDracheOffen: -> lehre_sol}
     ~ beginnePartie("summitCity.drachenfest")
     -> END
 + [“Later.”]
@@ -434,3 +454,44 @@ VAR wetter = ""
     The summit will still be there tomorrow. #sprecher:sol #stimmung:laechelt
 }
 -> END
+
+// ---------------------------------------------------------------- Lehrpartie
+
+=== lehre_sol ===
+The first time, we'll take the easy trail. I'll belay you, and it doesn't count. #sprecher:sol #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreDracheOffen = false
+    ~ beginneLehrpartie("summitCity.drachenfest")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreDracheOffen = false
+    ~ beginnePartie("summitCity.drachenfest")
+    -> END
+
+=== lehre_sol_danach ===
+{lehrpartieAusgang:
+- "sieg": You reached the top. The dragon likes you. #sprecher:sol #stimmung:froh
+- "remis": A draw on the easy trail. The steep one's still ahead. #sprecher:sol #stimmung:laechelt
+- "abgebrochen":
+    ~ lehreDracheOffen = true
+    No problem. The practice game isn't going anywhere. #sprecher:sol #stimmung:laechelt
+    -> END
+- else: Even the easy trail has rocks. Don't bring the dragon out too early. #sprecher:sol #stimmung:nachdenklich
+}
+Now for real? #sprecher:sol #stimmung:laechelt
++ [“For real this time.”]
+    ~ beginnePartie("summitCity.drachenfest")
+    -> END
++ [“Not now.”]
+    -> END
+
+=== lehre_solfels ===
+The first time, we'll take the easy trail. I'll belay you, and it doesn't count. #sprecher:sol #stimmung:laechelt
++ [“A practice game.”]
+    ~ lehreDracheOffen = false
+    ~ beginneLehrpartie("summitCity.dracheSol")
+    -> END
++ [“The real thing right away.”]
+    ~ lehreDracheOffen = false
+    ~ beginnePartie("summitCity.dracheSol")
+    -> END

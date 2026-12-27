@@ -47,6 +47,7 @@ VAR abschiedGesehen = false
 VAR erzaehlung1858Gesehen = false
 // Aus port-delacroix-aussen.ink: Das Musikhaus ist wieder aufgebaut. Hier nur gelesen.
 VAR musikhausOffen = false
+VAR simultanGedankt = false
 // Plausibilität (11.12.2026): Ambrose nennt Pruitt erst, wenn man ihn kennt (setzt ghost-town-aussen.ink).
 VAR pruittGetroffen = false
 
@@ -624,7 +625,7 @@ The houses are different. But the street still bends in the same place, as if it
 
 === blick_portDelacroix_musikhaus_klavier ===
 {ambroseFehlt(): -> END}
-{musikhausOffen:
+{musikhausOffen or (simultanGedankt and nadelDesertSprings > 0):
     New floorboards, a new roof, and it smells of paint instead of rain. The house has a voice again. #sprecher:ambrose #stimmung:froh
 - else:
     Rain on the floorboards, and the piano under a tarp like a sick animal. But it's still standing. #sprecher:ambrose #stimmung:traurig

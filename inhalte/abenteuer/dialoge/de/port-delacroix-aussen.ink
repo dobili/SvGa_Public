@@ -45,6 +45,9 @@ VAR ausgangPortDelacroixBatiste = ""
 VAR arceneauxGetroffen = false
 VAR nadelPortDelacroix = 0
 VAR musikhausOffen = false
+// Aus port-delacroix-turnhalle.ink und desert-springs: Saal fertig, Schild noch nicht aufgehängt. Hier nur gelesen.
+VAR simultanGedankt = false
+VAR nadelDesertSprings = 0
 VAR bayouOffen = false
 VAR hatGummistiefel = false
 VAR nadelSummitCity = 0
@@ -428,6 +431,10 @@ Karten hab ich auch. Der Erlös geht ins Musikhaus. #sprecher:arceneaux #stimmun
 {
 - musikhausOffen:
     Der Bauzaun ist weg. Am Musikhaus hängt ein neues Schild, und drinnen spielt jemand. #sprecher:erzaehler #schwenk:44,35
+- simultanGedankt and nadelDesertSprings > 0:
+    // Befund des Autors (27.12.2026): Sobald der Saal fertig ist, steht auch außen das hergerichtete Haus ohne Bauzaun
+    // (Fassung port-delacroix-aussen-musikhaus-neu.json); das Schild fehlt noch, bis der Held es aufhängt.
+    Der Bauzaun ist weg. Das Dach ist neu gedeckt, die Fenster sind heil. Nur das Schild fehlt noch. #sprecher:erzaehler #schwenk:44,35
 - angesehenBauzaun:
     {tageszeit == "nacht":Hinter dem Bauzaun ist es still. Morgen wird weitergehämmert.|Hinter dem Bauzaun hämmert jemand. Das Musikhaus wird wieder.} #sprecher:erzaehler
 - else:

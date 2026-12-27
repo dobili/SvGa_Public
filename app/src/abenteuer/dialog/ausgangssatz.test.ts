@@ -110,7 +110,7 @@ const FAELLE: readonly Fall[] = [
     "variante",
     "matt",
     /alles fliegt/,
-    /everything flies/,
+    /everything blows up/,
   ],
   [
     "weg-summit-crossroads",
@@ -120,7 +120,7 @@ const FAELLE: readonly Fall[] = [
     "variante",
     "aufgabe",
     /alles fliegt/,
-    /everything flies/,
+    /everything blows up/,
   ],
   [
     "weg-ghost-capital",

@@ -292,7 +292,7 @@ Once a year, everyone here plays with the dragon. The dragon moves like a queen 
 // Vom Flohmarkt schon bekannt (27.12.2026): Das Mädchen erzählt die Sage, die Regel sitzt.
 === drachenfest_kenne_ich ===
 A girl holds a wooden dragon out to you and takes a breath to explain everything. #sprecher:erzaehler
-* [“I know that one! From Odette.”]
+* [“I know that one! Odette showed me.”]
 - “The one with the RV?” The girl's eyes go wide. “She takes one home every year. But you don't know the legend!” #sprecher:erzaehler
 -> drachenfest_sage
 
@@ -458,12 +458,12 @@ VAR wetter = ""
 // ---------------------------------------------------------------- Lehrpartie
 
 === lehre_sol ===
-The first time, we'll take the easy trail. I'll belay you, and it doesn't count. #sprecher:sol #stimmung:laechelt
+The first time, we'll take the easy trail. I'll hold the rope, and it doesn't count. #sprecher:sol #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreDracheOffen = false
     ~ beginneLehrpartie("summitCity.drachenfest")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreDracheOffen = false
     ~ beginnePartie("summitCity.drachenfest")
     -> END
@@ -486,12 +486,12 @@ Now for real? #sprecher:sol #stimmung:laechelt
     -> END
 
 === lehre_solfels ===
-The first time, we'll take the easy trail. I'll belay you, and it doesn't count. #sprecher:sol #stimmung:laechelt
+The first time, we'll take the easy trail. I'll hold the rope, and it doesn't count. #sprecher:sol #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreDracheOffen = false
     ~ beginneLehrpartie("summitCity.dracheSol")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreDracheOffen = false
     ~ beginnePartie("summitCity.dracheSol")
     -> END

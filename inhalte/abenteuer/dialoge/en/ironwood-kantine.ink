@@ -707,8 +707,8 @@ Skewers and false protection. Ready for a little statics? #sprecher:priya #stimm
     -> END
 
 === priya_kennt_zwillinge ===
-You know it? Who from? #sprecher:priya #stimmung:ueberrascht
-* [“From twins in Cedar Creek.”]
+You know it? Who taught you? #sprecher:priya #stimmung:ueberrascht
+* [“Some twins in Cedar Creek.”]
 - Then they were at summer camp in Pinewood too. Ezra, the counselor, gives away his queen there on the second move. On purpose. #sprecher:priya #stimmung:lacht
 -> priya_raeuber
 
@@ -864,12 +864,12 @@ Off work. The statics keep calculating anyway, in my head. #sprecher:priya #stim
 // ---------------------------------------------------------------- Lehrpartie
 
 === lehre_priya ===
-The first time, I'll build with soft concrete. Just for learning, it doesn't count. #sprecher:priya #stimmung:laechelt
+The first time, I build with soft concrete. It's just for learning, so it doesn't count. #sprecher:priya #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreRaeuberschachOffen = false
     ~ beginneLehrpartie("ironwood.raeuberschach")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreRaeuberschachOffen = false
     ~ beginnePartie("ironwood.raeuberschach")
     -> END
@@ -882,7 +882,7 @@ The first time, I'll build with soft concrete. Just for learning, it doesn't cou
     ~ lehreRaeuberschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:priya #stimmung:laechelt
     -> END
-- else: I won, even with soft concrete. Look at what you'll have to capture before you move. #sprecher:priya #stimmung:nachdenklich
+- else: I won, even with soft concrete. Before you move, check what you'll have to capture. #sprecher:priya #stimmung:nachdenklich
 }
 And now a real one? #sprecher:priya #stimmung:laechelt
 + [“For real this time.”]

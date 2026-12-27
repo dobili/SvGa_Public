@@ -390,7 +390,7 @@ The raw data is downstairs in the server room. Nobody locks it, everything here 
 ~ theoAtomErzaehlt = true
 Theo turns around on his chair to face you. On the screen a chessboard explodes into little squares. #sprecher:erzaehler #schwenk:theo
 That's Atomic Chess. I bet you don't know it. #sprecher:theo #stimmung:froh
-* [“I do. From Dex in Cedar Creek.”]
+* [“I do. Dex in Cedar Creek showed me.”]
 - Then you know you have to count first. I've calculated every explosion in a spreadsheet. I still lose to Bell, up at the geyser. #sprecher:theo #stimmung:ueberrascht
 -> theo_atomschach_angebot
 
@@ -426,7 +426,7 @@ I worked out every explosion in a spreadsheet. I still lose to Bell. #sprecher:t
 - "remis":
     A draw. Both kings still there, that almost never happens in Atomic Chess. #sprecher:theo #stimmung:laechelt
 - else:
-    {endeSiliconBayAtomschach == "variante":One capture too early, and everything flies. That's in my spreadsheet now too.|This time it's me, and your king didn't even blow up. That's in my spreadsheet now too.} #sprecher:theo #stimmung:laechelt
+    {endeSiliconBayAtomschach == "variante":One capture too early, and everything blows up. That's in my spreadsheet now too.|I won this time, and your king didn't even blow up. That's in my spreadsheet now too.} #sprecher:theo #stimmung:laechelt
 }
 -> theo_atomschach_angebot
 
@@ -591,14 +591,14 @@ Statistically, everyone loses their first game. So I'll play the first one badly
     ~ lehreAtomschachOffen = false
     ~ beginneLehrpartie("siliconBay.atomschach")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreAtomschachOffen = false
     ~ beginnePartie("siliconBay.atomschach")
     -> END
 
 === lehre_theo_danach ===
 {lehrpartieAusgang:
-- "sieg": You counted. The spreadsheet would be happy if I were allowed to enter it. #sprecher:theo #stimmung:froh
+- "sieg": You counted. The spreadsheet would love this one, if I were allowed to put it in. #sprecher:theo #stimmung:froh
 - "remis": A draw at half power. Interesting. #sprecher:theo #stimmung:laechelt
 - "abgebrochen":
     ~ lehreAtomschachOffen = true

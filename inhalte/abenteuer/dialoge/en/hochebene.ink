@@ -452,12 +452,12 @@ Lunch. The bus can manage an hour without me. Then back to the workshop by the s
 // ---------------------------------------------------------------- Lehrpartie
 
 === lehre_kira ===
-One for learning first? Then my falcon will behave, and it doesn't count. #sprecher:kira #stimmung:laechelt
+A practice game first? Then my falcon will behave, and it doesn't count. #sprecher:kira #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreFalkeUndBisonOffen = false
     ~ beginneLehrpartie("hochebene.falkeUndBison")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreFalkeUndBisonOffen = false
     ~ beginnePartie("hochebene.falkeUndBison")
     -> END
@@ -480,12 +480,12 @@ Ready for one that counts? #sprecher:kira #stimmung:laechelt
     -> END
 
 === lehre_joss ===
-You break in a new engine first. One slow game, it doesn't count. #sprecher:joss #stimmung:laechelt
+When an engine is new, you break it in. Just one slow game, and it doesn't count. #sprecher:joss #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreFalkeUndBisonOffen = false
     ~ beginneLehrpartie("hochebene.falkeJoss")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreFalkeUndBisonOffen = false
     ~ beginnePartie("hochebene.falkeJoss")
     -> END

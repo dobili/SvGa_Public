@@ -493,7 +493,7 @@ A practice letter first. A practice letter. I'll write simple moves, and it does
     ~ lehreBlindschachOffen = false
     ~ beginneLehrpartie("crossroads.blindWendell")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreBlindschachOffen = false
     ~ beginnePartie("crossroads.blindWendell")
     -> END
@@ -516,12 +516,12 @@ Now for real? #sprecher:wendell #stimmung:laechelt
     -> END
 
 === lehre_tisch(kennung, ref offen) ===
-One for learning first? Then I'll play like it's my first day, and it doesn't count. #sprecher:ambrose #stimmung:laechelt
+A practice game first? Then I'll play like it's my first day, and it doesn't count. #sprecher:ambrose #stimmung:laechelt
 + [“A practice game.”]
     ~ offen = false
     ~ beginneLehrpartie(kennung)
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ offen = false
     ~ beginnePartie(kennung)
     -> END
@@ -529,12 +529,12 @@ One for learning first? Then I'll play like it's my first day, and it doesn't co
 === lehre_tisch_danach ===
 ~ tischPartie = ""
 {lehrpartieAusgang:
-- "sieg": Won. See, new rules don't bite. #sprecher:ambrose #stimmung:froh
+- "sieg": A win. See, new rules don't bite. #sprecher:ambrose #stimmung:froh
 - "remis": A draw. That's a lot for the first day with a new rule. #sprecher:ambrose #stimmung:laechelt
 - "abgebrochen":
     No problem. The table isn't going anywhere. #sprecher:ambrose #stimmung:laechelt
     -> END
-- else: Lost. That's allowed when you're learning, that's what the first one is for. #sprecher:ambrose #stimmung:nachdenklich
+- else: A loss. That's allowed when you're learning. That's what the first one is for. #sprecher:ambrose #stimmung:nachdenklich
 }
 Now for real? #sprecher:ambrose #stimmung:laechelt
 + [“For real this time.”]

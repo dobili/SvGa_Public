@@ -658,7 +658,7 @@ We'll make the first trip in calm seas. I'll leave you room, and it doesn't coun
     ~ lehreKoenigDerHuegelOffen = false
     ~ beginneLehrpartie("wegGhostCapital.koenigDerHuegel")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreKoenigDerHuegelOffen = false
     ~ beginnePartie("wegGhostCapital.koenigDerHuegel")
     -> END
@@ -671,7 +671,7 @@ We'll make the first trip in calm seas. I'll leave you room, and it doesn't coun
     ~ lehreKoenigDerHuegelOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:abe #stimmung:laechelt
     -> END
-- else: Capsized in calm seas, it happens. Keep an eye on the center. #sprecher:abe #stimmung:nachdenklich
+- else: Capsized in calm seas. It happens. Keep an eye on the center. #sprecher:abe #stimmung:nachdenklich
 }
 Now for real? #sprecher:abe #stimmung:laechelt
 + [“For real this time.”]

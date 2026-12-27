@@ -377,24 +377,24 @@ Let me know when you want to be king again. #sprecher:ezra #stimmung:lacht
 // ---------------------------------------------------------------- Lehrpartie
 
 === lehre_gretablind ===
-On the first day, you see nothing. So one for practice first, I'll make it easy. It doesn't count. #sprecher:greta #stimmung:laechelt
+On the first day, you don't see a thing. So let's start with a practice game. I'll make it easy, and it doesn't count. #sprecher:greta #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreBlindschachOffen = false
     ~ beginneLehrpartie("wegCrossroadsPinewood.blindGreta")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreBlindschachOffen = false
     ~ beginnePartie("wegCrossroadsPinewood.blindGreta")
     -> END
 
 === lehre_ambrose ===
-One for learning first? Then I'll play like it's my first day, and it doesn't count. #sprecher:ambrose #stimmung:laechelt
+A practice game first? Then I'll play like it's my first day, and it doesn't count. #sprecher:ambrose #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreBlindschachOffen = false
     ~ gretaLehre = true
     ~ beginneLehrpartie("wegCrossroadsPinewood.blindschach")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreBlindschachOffen = false
     ~ beginnePartie("wegCrossroadsPinewood.blindschach")
     -> END
@@ -408,7 +408,7 @@ One for learning first? Then I'll play like it's my first day, and it doesn't co
     ~ lehreBlindschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:ambrose #stimmung:laechelt
     -> END
-- else: You lost. That's allowed when you're learning, that's what the first one is for. #sprecher:ambrose #stimmung:nachdenklich
+- else: You lost. That's allowed when you're learning. That's what the first one is for. #sprecher:ambrose #stimmung:nachdenklich
 }
 Now for real? #sprecher:ambrose #stimmung:laechelt
 + [“For real this time.”]

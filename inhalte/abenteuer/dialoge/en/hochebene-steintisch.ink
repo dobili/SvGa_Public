@@ -137,12 +137,12 @@ Nobody traps mine. At most you lose it. #sprecher:nitaVell #stimmung:laechelt
 // ---------------------------------------------------------------- Lehrpartie
 
 === lehre_rafe ===
-I know what the first time feels like. One for learning, I'll hold back. Doesn't count. #sprecher:rafeVell #stimmung:laechelt
+I know what the first time feels like. Let's play one just to learn. I'll hold back, and it doesn't count. #sprecher:rafeVell #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreFalkeUndBisonOffen = false
     ~ beginneLehrpartie("hochebene.falkeRafe")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreFalkeUndBisonOffen = false
     ~ beginnePartie("hochebene.falkeRafe")
     -> END
@@ -167,7 +167,7 @@ Now for real? #sprecher:rafeVell #stimmung:laechelt
 === lehre_joss_danach ===
 {lehrpartieAusgang:
 - "sieg": Running smoothly. All broken in. #sprecher:joss #stimmung:froh
-- "remis": A draw. No oil lost, that's good. #sprecher:joss #stimmung:laechelt
+- "remis": A draw. We didn't lose any oil, so that's good. #sprecher:joss #stimmung:laechelt
 - "abgebrochen":
     ~ lehreFalkeUndBisonOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:joss #stimmung:laechelt
@@ -187,7 +187,7 @@ You go easy on someone who's learning. Once. It doesn't count. #sprecher:nitaVel
     ~ lehreFalkeUndBisonOffen = false
     ~ beginneLehrpartie("hochebene.falkeNita")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreFalkeUndBisonOffen = false
     ~ beginnePartie("hochebene.falkeNita")
     -> END
@@ -195,12 +195,12 @@ You go easy on someone who's learning. Once. It doesn't count. #sprecher:nitaVel
 === lehre_nita_danach ===
 {lehrpartieAusgang:
 - "sieg": Decent. I did go easy on you, though. #sprecher:nitaVell #stimmung:froh
-- "remis": A draw. For a start. #sprecher:nitaVell #stimmung:laechelt
+- "remis": A draw. Not bad for a start. #sprecher:nitaVell #stimmung:laechelt
 - "abgebrochen":
     ~ lehreFalkeUndBisonOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:nitaVell #stimmung:laechelt
     -> END
-- else: Even while going easy. Look at where my pieces jump. #sprecher:nitaVell #stimmung:nachdenklich
+- else: And I even went easy on you. Look at where my pieces jump. #sprecher:nitaVell #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:nitaVell #stimmung:laechelt
 + [“For real this time.”]

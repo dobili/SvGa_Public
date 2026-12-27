@@ -238,7 +238,7 @@ One for practice first? I won't think too hard, and it doesn't count. #sprecher:
     ~ lehreBlindschachOffen = false
     ~ beginneLehrpartie("wegCrossroadsPinewood.blindPip")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreBlindschachOffen = false
     ~ beginnePartie("wegCrossroadsPinewood.blindPip")
     -> END
@@ -266,7 +266,7 @@ A practice letter first. A practice letter. I'll write simple moves, and it does
     ~ lehreBlindschachOffen = false
     ~ beginneLehrpartie("wegCrossroadsPinewood.blindWendell")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreBlindschachOffen = false
     ~ beginnePartie("wegCrossroadsPinewood.blindWendell")
     -> END
@@ -294,7 +294,7 @@ An easy stretch to warm up. I'll walk slowly, and it doesn't count. #sprecher:ma
     ~ lehreBlindschachOffen = false
     ~ beginneLehrpartie("wegCrossroadsPinewood.blindMarisol")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreBlindschachOffen = false
     ~ beginnePartie("wegCrossroadsPinewood.blindMarisol")
     -> END
@@ -307,7 +307,7 @@ An easy stretch to warm up. I'll walk slowly, and it doesn't count. #sprecher:ma
     ~ lehreBlindschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:marisol #stimmung:laechelt
     -> END
-- else: You got lost. Stop after every move and look around, that helps. #sprecher:marisol #stimmung:nachdenklich
+- else: You got lost. Stop after every move and look around. That helps. #sprecher:marisol #stimmung:nachdenklich
 }
 And now a real one? #sprecher:marisol #stimmung:laechelt
 + [“For real this time.”]
@@ -322,7 +322,7 @@ A drill first. Not the real thing, doesn't count. Over. #sprecher:elias #stimmun
     ~ lehreBlindschachOffen = false
     ~ beginneLehrpartie("wegCrossroadsPinewood.blindElias")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreBlindschachOffen = false
     ~ beginnePartie("wegCrossroadsPinewood.blindElias")
     -> END
@@ -335,7 +335,7 @@ A drill first. Not the real thing, doesn't count. Over. #sprecher:elias #stimmun
     ~ lehreBlindschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:elias #stimmung:laechelt
     -> END
-- else: Drill complete. Visibility was poor, it happens. Over. #sprecher:elias #stimmung:nachdenklich
+- else: Drill complete. Visibility was poor. It happens. Over. #sprecher:elias #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:elias #stimmung:laechelt
 + [“For real this time.”]

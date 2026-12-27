@@ -294,12 +294,12 @@ A little tin finch hangs from the fish trap at the dock. Stuck between the meshe
 // ---------------------------------------------------------------- Lehrpartie
 
 === lehre_theron ===
-The first game is a trial ride. I'll steer with half an eye, and it doesn't count. #sprecher:theron #stimmung:laechelt
+The first game is a test ride. I'll steer with one eye closed, and it doesn't count. #sprecher:theron #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreNebelschachOffen = false
     ~ beginneLehrpartie("bayou.nebelschach")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreNebelschachOffen = false
     ~ beginnePartie("bayou.nebelschach")
     -> END
@@ -312,7 +312,7 @@ The first game is a trial ride. I'll steer with half an eye, and it doesn't coun
     ~ lehreNebelschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:theron #stimmung:laechelt
     -> END
-- else: There was someone in the reeds after all. Watch where your king can be hit from. #sprecher:theron #stimmung:nachdenklich
+- else: There was someone in the reeds after all. Keep an eye on where your king can be hit from. #sprecher:theron #stimmung:nachdenklich
 }
 And now a real one? #sprecher:theron #stimmung:laechelt
 + [“For real this time.”]

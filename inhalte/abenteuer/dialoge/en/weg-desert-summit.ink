@@ -111,7 +111,7 @@ See? Run, don't capture. The window seat's free right now. Shall we race? #sprec
     }
     -> earl_nochmal
 - "remis":
-    {endeWegDesertSummitKoenigsrennen == "varianteRemis":Both kings at the top at the same time.|A draw, nobody got through.} Then everybody pays for their own coffee. #sprecher:earl #stimmung:laechelt
+    {endeWegDesertSummitKoenigsrennen == "varianteRemis":Both kings at the top at the same time.|A draw. Nobody got through.} Then everybody pays for their own coffee. #sprecher:earl #stimmung:laechelt
     -> earl_nochmal
 - else:
     {endeWegDesertSummitKoenigsrennen != "aufgabe":My king was faster. You captured too much along the way.|Pulled over? You don't give up on the road.} #sprecher:earl #stimmung:lacht
@@ -581,7 +581,7 @@ I'll drive the first round in first gear. Doesn't count, and nobody owes a coffe
     ~ lehreKoenigsrennenOffen = false
     ~ beginneLehrpartie("wegDesertSummit.koenigsrennen")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreKoenigsrennenOffen = false
     ~ beginnePartie("wegDesertSummit.koenigsrennen")
     -> END
@@ -594,7 +594,7 @@ I'll drive the first round in first gear. Doesn't count, and nobody owes a coffe
     ~ lehreKoenigsrennenOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:earl #stimmung:laechelt
     -> END
-- else: Whoops. Downhill it rolls in first gear too. #sprecher:earl #stimmung:nachdenklich
+- else: Whoops. Downhill, it even rolls in first gear. #sprecher:earl #stimmung:nachdenklich
 }
 Now for real? #sprecher:earl #stimmung:laechelt
 + [“For real this time.”]
@@ -609,7 +609,7 @@ Radio check first, Junior. I'll take it easy, and it doesn't count. #sprecher:ma
     ~ lehreFunkschachOffen = false
     ~ beginneLehrpartie("wegDesertSummit.funkschach")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreFunkschachOffen = false
     ~ beginnePartie("wegDesertSummit.funkschach")
     -> END
@@ -622,7 +622,7 @@ Radio check first, Junior. I'll take it easy, and it doesn't count. #sprecher:ma
     ~ lehreFunkschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:mamaBear #stimmung:laechelt
     -> END
-- else: Must have been some static. Say my moves back to yourself once, then they'll stick. #sprecher:mamaBear #stimmung:nachdenklich
+- else: Must have been some static. Repeat my moves to yourself once, and they'll stick. #sprecher:mamaBear #stimmung:nachdenklich
 }
 And now a real one? #sprecher:mamaBear #stimmung:laechelt
 + [“For real this time.”]

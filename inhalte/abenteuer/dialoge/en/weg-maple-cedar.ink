@@ -369,7 +369,7 @@ I've got three of them, each one meaner than the last. #sprecher:odette #stimmun
 // Dialogprüfung, 17.11.2026: Auf dem ersten Weg schweigt Ambrose bis zur Fährstelle.
 {faehrsteinGesehen and ambroseDa(): Puzzles like these used to run in the newspapers. Beautiful and mean. #sprecher:ambrose #stimmung:laechelt}
 // Vor jeder Auswahl, solange der Drache neu ist: auch wer Odette aus einem alten Spielstand kennt, sieht ihn.
-{not varianteDracheGelernt: On her knee sits a small chess piece with wings. #sprecher:erzaehler}
+{not varianteDracheGelernt: A small chess piece with wings sits on her knee. #sprecher:erzaehler}
 * [Solve the traps]
     ~ beginneAufgaben("wegMapleCedar.finchFallen")
     -> END
@@ -397,7 +397,7 @@ Wherever one lies, I've painted a finch. And take the booklet with you, three pu
 === flohmarkt_spaeter ===
 Have you seen a finch yet? The pieces never lie without a sign. #sprecher:odette #stimmung:laechelt
 Odette tapes a box shut. #sprecher:erzaehler
-{not varianteDracheGelernt: On the box stands a small chess piece with wings. #sprecher:erzaehler}
+{not varianteDracheGelernt: A small chess piece with wings stands on the box. #sprecher:erzaehler}
 We'll meet again. I drive farther than you think. #sprecher:odette #stimmung:laechelt
 + {not varianteDracheGelernt} [“Is that a dragon?”]
     -> drache_erstmals
@@ -414,7 +414,7 @@ We'll meet again. I drive farther than you think. #sprecher:odette #stimmung:lae
 
 === drache_regel ===
 It moves like a queen and jumps like a knight. All in one piece. #sprecher:odette #stimmung:laechelt #brett:drache
-It starts next to the board. When a piece from your back row moves for the first time, you may put the dragon on the square it left. #sprecher:odette #stimmung:laechelt
+It starts next to the board. When a piece from your back row moves for the first time, you can put the dragon on the square it just left. #sprecher:odette #stimmung:laechelt
 We each get one. Checkmate is checkmate, same as always. #sprecher:odette #stimmung:laechelt
 ->->
 
@@ -428,12 +428,12 @@ A dragon, yes. From the Dragon Festival in Summit City, way up in the mountains.
 ~ dracheVonOdette = true
 -> drache_regel ->
 {begleiter == "juno": A queen that can jump? That is so unfair. I want one too. #sprecher:juno #stimmung:lacht}
-{faehrsteinGesehen and ambroseDa(): In my day there were no dragons on the board. I would have taken one. #sprecher:ambrose #stimmung:lacht}
-Up there they play it once a year. With me, every day. A game? #sprecher:odette #stimmung:lacht
+{faehrsteinGesehen and ambroseDa(): In my day there were no dragons on the board. I would have liked one. #sprecher:ambrose #stimmung:lacht}
+Up there they play it once a year. With me, it's every day. A game? #sprecher:odette #stimmung:lacht
 + [“Bring on the dragon.”]
     -> drache_partie
 + [“Not now.”]
-    The dragon has time. It's made of wood. #sprecher:odette #stimmung:laechelt
+    The dragon can wait. It's made of wood. #sprecher:odette #stimmung:laechelt
     -> END
 
 === drache_partie ===
@@ -450,7 +450,7 @@ Odette puts one dragon next to your pieces and one next to hers. #sprecher:erzae
 - "remis":
     A draw. Two dragons, and neither one got its fill. #sprecher:odette #stimmung:laechelt
 - "abgebrochen":
-    We'll keep playing when you have time. Dragons live long. #sprecher:odette #stimmung:laechelt
+    We can finish when you have time. Dragons live a long time. #sprecher:odette #stimmung:laechelt
 - else:
     {endeWegMapleCedarDrache != "aufgabe":This time my dragon was stronger. Keep yours away from the pawns, they'll trap it.|Giving up? The dragon might still have helped you.} #sprecher:odette #stimmung:laechelt
 }
@@ -770,12 +770,12 @@ He nods to you. The puzzle board hangs in its box next to the town sign. #sprech
 // ---------------------------------------------------------------- Lehrpartie
 
 === lehre_odette ===
-The first time, I'll let my dragon stay half asleep. Just for learning, it doesn't count yet. #sprecher:odette #stimmung:laechelt
+The first time, I'll let my dragon stay half asleep. It's just for learning, so it doesn't count yet. #sprecher:odette #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreDracheOffen = false
     ~ beginneLehrpartie("wegMapleCedar.drache")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreDracheOffen = false
     ~ beginnePartie("wegMapleCedar.drache")
     -> END

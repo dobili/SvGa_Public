@@ -906,7 +906,7 @@ Losing Chess? I bet I'll lose first again. So I win. #sprecher:ivy #stimmung:lac
     -> END
 
 === zwillinge_raeuber_regel ===
-Losing Chess. Everything is the other way around: Whoever runs out of pieces first wins. And if you can capture, you have to. #sprecher:ivy #stimmung:froh #brett:raeuberschach
+Losing Chess. Everything is backward here: Whoever runs out of pieces first wins. And if you can capture, you have to. #sprecher:ivy #stimmung:froh #brett:raeuberschach
 This bishop has to take the pawn, whether it wants to or not. #sprecher:jonah #stimmung:laechelt #brett:raeuberschach
 There's no check. You can give away your king too. #sprecher:ivy #stimmung:lacht
 ->->
@@ -944,7 +944,7 @@ Jonah unfolds the board. Ivy counts the pieces, twice to be safe. #sprecher:erza
 - "remis":
     A draw. Nobody lost properly. #sprecher:jonah #stimmung:nachdenklich
 - "abgebrochen":
-    We'll keep playing when you have time. #sprecher:ivy #stimmung:laechelt
+    We can finish when you have time. #sprecher:ivy #stimmung:laechelt
 - else:
     {endeCedarCreekRaeuberschach != "aufgabe":All gone! I won, and Jonah watched the whole time.|Giving up? That's not the same as losing!} #sprecher:ivy #stimmung:lacht
 }
@@ -994,7 +994,7 @@ The first time, I'll lose extra slowly. So you can see how it works. It won't go
     ~ lehreRaeuberschachOffen = false
     ~ beginneLehrpartie("cedarCreek.raeuberschach")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreRaeuberschachOffen = false
     ~ beginnePartie("cedarCreek.raeuberschach")
     -> END
@@ -1007,7 +1007,7 @@ The first time, I'll lose extra slowly. So you can see how it works. It won't go
     ~ lehreRaeuberschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:ivy #stimmung:laechelt
     -> END
-- else: Oh. I was trying to lose slowly. Now I won, by accident. #sprecher:ivy #stimmung:nachdenklich
+- else: Oh. I was trying to lose slowly. And then I won by accident. #sprecher:ivy #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:ivy #stimmung:laechelt
 + [“For real this time.”]

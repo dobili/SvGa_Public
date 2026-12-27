@@ -262,7 +262,7 @@ The first time, we climb with a rope. I've got you, and it doesn't count. #sprec
     ~ lehreDreischachOffen = false
     ~ beginneLehrpartie("wegPinewoodGhost.dreischach")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreDreischachOffen = false
     ~ beginnePartie("wegPinewoodGhost.dreischach")
     -> END
@@ -275,7 +275,7 @@ The first time, we climb with a rope. I've got you, and it doesn't count. #sprec
     ~ lehreDreischachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:juniper #stimmung:laechelt
     -> END
-- else: You slipped, but the rope holds. Watch your king, every check counts. #sprecher:juniper #stimmung:nachdenklich
+- else: You slipped, but the rope holds. Watch your king. Every check counts. #sprecher:juniper #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:juniper #stimmung:laechelt
 + [“For real this time.”]

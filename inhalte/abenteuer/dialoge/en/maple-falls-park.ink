@@ -570,12 +570,12 @@ Reading is a kind of searching too. Just sitting down. #sprecher:abernathy #stim
 // ---------------------------------------------------------------- Lehrpartie
 
 === lehre_jo ===
-First time, I ride with the brakes on. It doesn't count, it's just for learning. #sprecher:skaterJo #stimmung:laechelt
+The first time, I ride with the brakes on. It doesn't count. It's just for learning. #sprecher:skaterJo #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreKoenigsrennenOffen = false
     ~ beginneLehrpartie("mapleFalls.koenigsrennen")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreKoenigsrennenOffen = false
     ~ beginnePartie("mapleFalls.koenigsrennen")
     -> END
@@ -588,7 +588,7 @@ First time, I ride with the brakes on. It doesn't count, it's just for learning.
     ~ lehreKoenigsrennenOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:skaterJo #stimmung:laechelt
     -> END
-- else: Oops. And I was braking. Just start running, then it'll work. #sprecher:skaterJo #stimmung:nachdenklich
+- else: Oops. And I was braking. Just start running, and you'll get there. #sprecher:skaterJo #stimmung:nachdenklich
 }
 Now for real? #sprecher:skaterJo #stimmung:laechelt
 + [“For real this time.”]

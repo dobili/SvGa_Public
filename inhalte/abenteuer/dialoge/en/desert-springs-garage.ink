@@ -541,7 +541,7 @@ Will you play on for her, honey? #sprecher:dot #stimmung:nachdenklich
     }
     ~ beginnePartie("desertSprings.dotFernpartie")
     -> END
-+ {dotKoenigsrennenErzaehlt} [“I'd rather race kings.”]
++ {dotKoenigsrennenErzaehlt} [“I'd rather play Racing Kings.”]
     {lehreKoenigsrennenOffen: -> lehre_dot}
     ~ beginnePartie("desertSprings.koenigsrennen")
     -> END
@@ -718,12 +718,12 @@ Mira's waiting for her club match. But first something else. #sprecher:dot #stim
 // ---------------------------------------------------------------- Lehrpartie
 
 === lehre_dot ===
-The first time, I'll let my king dawdle, honey. It doesn't count, it's just for learning. #sprecher:dot #stimmung:laechelt
+The first time, I'll let my king dawdle, honey. It doesn't count. It's just for learning. #sprecher:dot #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreKoenigsrennenOffen = false
     ~ beginneLehrpartie("desertSprings.koenigsrennen")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreKoenigsrennenOffen = false
     ~ beginnePartie("desertSprings.koenigsrennen")
     -> END

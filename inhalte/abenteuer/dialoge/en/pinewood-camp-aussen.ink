@@ -560,7 +560,7 @@ New campers get a practice round! I'll lose as badly as I can, and it doesn't co
     ~ lehreRaeuberschachOffen = false
     ~ beginneLehrpartie("pinewoodCamp.raeuberschach")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreRaeuberschachOffen = false
     ~ beginnePartie("pinewoodCamp.raeuberschach")
     -> END
@@ -573,7 +573,7 @@ New campers get a practice round! I'll lose as badly as I can, and it doesn't co
     ~ lehreRaeuberschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:ezra #stimmung:laechelt
     -> END
-- else: Whoops, I wasn't trying to win. Look at what you'll have to capture before you move. #sprecher:ezra #stimmung:nachdenklich
+- else: Whoops, I wasn't trying to win. Before you move, check what you'll have to capture. #sprecher:ezra #stimmung:nachdenklich
 }
 Now for real? #sprecher:ezra #stimmung:laechelt
 + [“For real this time.”]
@@ -588,20 +588,20 @@ A practice round first? Everybody takes it easy, and nobody keeps score. #sprech
     ~ lehreTandemOffen = false
     ~ beginneLehrpartie("pinewoodCamp.tandem")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreTandemOffen = false
     ~ beginnePartie("pinewoodCamp.tandem")
     -> END
 
 === lehre_tandem_danach ===
 {lehrpartieAusgang:
-- "sieg": We won! You passed me exactly the right things. #sprecher:sam #stimmung:froh
+- "sieg": We won! You passed me exactly the right pieces. #sprecher:sam #stimmung:froh
 - "remis": A draw. That's enough of a warm-up. #sprecher:sam #stimmung:laechelt
 - "abgebrochen":
     ~ lehreTandemOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:sam #stimmung:laechelt
     -> END
-- else: We lost, and that was just the warm-up. Pass me knights, they jump in anywhere. #sprecher:sam #stimmung:nachdenklich
+- else: We lost, and that was just the warm-up. Pass me knights. They can jump in anywhere. #sprecher:sam #stimmung:nachdenklich
 }
 And now a real one? #sprecher:sam #stimmung:laechelt
 + [“For real this time.”]

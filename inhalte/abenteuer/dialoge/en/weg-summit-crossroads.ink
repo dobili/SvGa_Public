@@ -132,7 +132,7 @@ That's what it looks like. I brought the board from the station. One game before
     A draw. Old Patience too: today she's erupting halfway, twice. #sprecher:bell #stimmung:laechelt
     -> bell_nochmal
 - else:
-    {endeWegSummitCrossroadsAtomschach == "variante":Your king stood next to the wrong square. One capture, and everything flies.|My game this time, and no king went flying.} #sprecher:bell #stimmung:lacht
+    {endeWegSummitCrossroadsAtomschach == "variante":Your king stood next to the wrong square. One capture, and everything blows up.|My game this time, and no king went flying.} #sprecher:bell #stimmung:lacht
     -> bell_nochmal
 }
 -> END
@@ -468,12 +468,12 @@ The next eruption's sure to come. Then we'll try again. #sprecher:bell #stimmung
 // ---------------------------------------------------------------- Lehrpartie
 
 === lehre_bell ===
-The first tour is always a guided one. I'll make sure you don't get scalded, and it doesn't count. #sprecher:bell #stimmung:laechelt
+The first tour is always a guided one. I'll make sure you don't get burned, and it doesn't count. #sprecher:bell #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreAtomschachOffen = false
     ~ beginneLehrpartie("wegSummitCrossroads.atomschach")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreAtomschachOffen = false
     ~ beginnePartie("wegSummitCrossroads.atomschach")
     -> END
@@ -486,7 +486,7 @@ The first tour is always a guided one. I'll make sure you don't get scalded, and
     ~ lehreAtomschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:bell #stimmung:laechelt
     -> END
-- else: Slipped off the boardwalk. Count what blows up with it first. #sprecher:bell #stimmung:nachdenklich
+- else: You slipped off the boardwalk. Before you capture, count what blows up with it. #sprecher:bell #stimmung:nachdenklich
 }
 And now a real one? #sprecher:bell #stimmung:laechelt
 + [“For real this time.”]
@@ -501,7 +501,7 @@ The first time, it's only a breeze. I'll play whichever way the wind blows, and 
     ~ lehreEntenschachOffen = false
     ~ beginneLehrpartie("wegSummitCrossroads.entenschach")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreEntenschachOffen = false
     ~ beginnePartie("wegSummitCrossroads.entenschach")
     -> END

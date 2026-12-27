@@ -443,7 +443,7 @@ Want to see something go boom? Quietly, of course. Because of Grandma. #sprecher
     -> END
 
 === dex_atom_regel ===
-Atomic Chess. Every capture is a short circuit: The piece that captures blows up too, and so does everything around it. Only pawns next to it stay standing. #sprecher:dex #stimmung:laechelt #brett:atomschach
+Atomic Chess. Every capture is a short circuit: The piece that captures blows up too, and so does everything around it. Only the pawns next to it survive. #sprecher:dex #stimmung:laechelt #brett:atomschach
 If the knight captures here, the king goes with it. Then it's over. #sprecher:dex #stimmung:lacht #brett:atomschach
 Your own pieces blow up too. So count first, then capture. #sprecher:dex #stimmung:nachdenklich
 ->->
@@ -480,9 +480,9 @@ Dex pulls the safety goggles down over his eyes. Better safe than sorry. #sprech
 - "remis":
     A draw. Both fuses held. #sprecher:dex #stimmung:nachdenklich
 - "abgebrochen":
-    Power out? We'll keep playing when you have time. #sprecher:dex #stimmung:neutral
+    Power out? We can finish when you have time. #sprecher:dex #stimmung:neutral
 - else:
-    {endeCedarCreekAtomschach == "variante":Your king stood too close. Short circuit.|{endeCedarCreekAtomschach == "aufgabe":Pulled the plug? Your king was still standing.|My game this time, and your king didn't even blow up.}} #sprecher:dex #stimmung:laechelt
+    {endeCedarCreekAtomschach == "variante":Your king stood too close. Short circuit.|{endeCedarCreekAtomschach == "aufgabe":Pulled the plug? Your king was still standing.|I won this time, and your king didn't even blow up.}} #sprecher:dex #stimmung:laechelt
 }
 Another one? #sprecher:dex #stimmung:laechelt
 + [“Another one.”]
@@ -821,7 +821,7 @@ The first time, I'll lose extra slowly. So you can see how it works. It won't go
     ~ lehreRaeuberschachOffen = false
     ~ beginneLehrpartie("cedarCreek.raeuberschach")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreRaeuberschachOffen = false
     ~ beginnePartie("cedarCreek.raeuberschach")
     -> END
@@ -832,7 +832,7 @@ The first time, I'll turn the power down. A test run. It doesn't count. #spreche
     ~ lehreAtomschachOffen = false
     ~ beginneLehrpartie("cedarCreek.atomschach")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreAtomschachOffen = false
     ~ beginnePartie("cedarCreek.atomschach")
     -> END
@@ -845,7 +845,7 @@ The first time, I'll turn the power down. A test run. It doesn't count. #spreche
     ~ lehreAtomschachOffen = true
     No problem. The practice game isn't going anywhere. #sprecher:dex #stimmung:laechelt
     -> END
-- else: And that was on low power. Count what blows up with it first. #sprecher:dex #stimmung:nachdenklich
+- else: And that was on low power. Before you capture, count what blows up with it. #sprecher:dex #stimmung:nachdenklich
 }
 Now for real? #sprecher:dex #stimmung:laechelt
 + [“For real this time.”]

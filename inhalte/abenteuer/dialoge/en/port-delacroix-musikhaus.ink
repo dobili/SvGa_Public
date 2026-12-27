@@ -311,7 +311,7 @@ Before the first set, there's a sound check. I'll play off-key, and it doesn't c
     ~ lehreSchach960Offen = false
     ~ beginneLehrpartie("portDelacroix.schach960Set1")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreSchach960Offen = false
     ~ beginnePartie("portDelacroix.schach960Set1")
     -> END
@@ -324,7 +324,7 @@ Before the first set, there's a sound check. I'll play off-key, and it doesn't c
     ~ lehreSchach960Offen = true
     No problem. The practice game isn't going anywhere. #sprecher:blaeser #stimmung:laechelt
     -> END
-- else: I played off-key and still hit it. First look for where your king is safe. #sprecher:blaeser #stimmung:nachdenklich
+- else: I played off-key and still hit it. First, find a spot where your king is safe. #sprecher:blaeser #stimmung:nachdenklich
 }
 Ready for one that counts? #sprecher:blaeser #stimmung:laechelt
 + [“For real this time.”]

@@ -196,12 +196,12 @@ And now a real one? #sprecher:sol #stimmung:laechelt
     -> END
 
 === lehre_tilly ===
-You're new, so I'm not allowed to try to win right away. We'll practice, it doesn't count. #sprecher:tilly #stimmung:laechelt
+You're new, so I'm not allowed to try to win right away. We'll just practice, and it doesn't count. #sprecher:tilly #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreDracheOffen = false
     ~ beginneLehrpartie("summitCity.dracheTilly")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreDracheOffen = false
     ~ beginnePartie("summitCity.dracheTilly")
     -> END
@@ -224,12 +224,12 @@ Ready for one that counts? #sprecher:tilly #stimmung:laechelt
     -> END
 
 === lehre_emmett ===
-Nobody goes into the mine alone on the first day. I'll walk ahead slowly, and it doesn't count. #sprecher:emmettBramwell #stimmung:laechelt
+Nobody goes into the mine alone on their first day. I'll walk ahead slowly, and it doesn't count. #sprecher:emmettBramwell #stimmung:laechelt
 + [“A practice game.”]
     ~ lehreDracheOffen = false
     ~ beginneLehrpartie("summitCity.dracheEmmett")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreDracheOffen = false
     ~ beginnePartie("summitCity.dracheEmmett")
     -> END
@@ -257,14 +257,14 @@ The first ride is free. I'll go slowly, and it doesn't count. #sprecher:inesHarr
     ~ lehreDracheOffen = false
     ~ beginneLehrpartie("summitCity.dracheInes")
     -> END
-+ [“The real thing right away.”]
++ [“Straight to the real thing.”]
     ~ lehreDracheOffen = false
     ~ beginnePartie("summitCity.dracheInes")
     -> END
 
 === lehre_ines_danach ===
 {lehrpartieAusgang:
-- "sieg": We're at the top. Please step out, nice ride. #sprecher:inesHarrow #stimmung:froh
+- "sieg": We're at the top. Please step out. Nice ride! #sprecher:inesHarrow #stimmung:froh
 - "remis": A draw. Halfway up, nice view. #sprecher:inesHarrow #stimmung:laechelt
 - "abgebrochen":
     ~ lehreDracheOffen = true

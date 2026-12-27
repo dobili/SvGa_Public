@@ -17,7 +17,7 @@
 import { Chess } from "chessops/chess";
 import { parseFen } from "chessops/fen";
 import { spielerDesProzesses, stellungNach } from "../e2e/abenteuer-zugwahl";
-import { tippe, type Lauf } from "./eingabe";
+import { siehtDuellbild, tippe, type Lauf } from "./eingabe";
 import { bedieneDialog, bedieneUpdate, type Fenstergedaechtnis } from "./fenster";
 import { liesLage, liesSpeicher, type Partielage } from "./lage";
 import type { Partiemessung } from "./messung";
@@ -214,7 +214,7 @@ export async function spielePartie(
   while (Date.now() < lauf.frist) {
     const lage = await liesLage(seite);
     if (lage.bild !== "partie") break;
-    if (await bedieneUpdate(lauf, lage)) continue;
+    if ((await bedieneUpdate(lauf, lage)) || (await siehtDuellbild(seite))) continue;
     const p = (await liesSpeicher(seite)).partie;
     if (p) partie = p;
     // Tandem: Die Züge stehen erst nach dem Ende im Speicher, der Bildschirm zeigt den Fortgang.

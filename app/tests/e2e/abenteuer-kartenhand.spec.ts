@@ -74,6 +74,19 @@ async function oeffneDeckwahl(seite: Page): Promise<void> {
   await expect(seite.getByTestId("abenteuer-deckwahl")).toBeVisible();
 }
 
+/** So lange kann das Duellbild nach dem Aufbau der Partie noch erscheinen (Ladefrist, mit Luft). */
+const DUELLBILD_KOMMT_MS = 1500;
+
+/**
+ * Wartet das Duellbild ab (anbindung/Duellbild.tsx; nur mit Bilderpaket): Diese Tests tippen auf
+ * Bildschirmpunkte, und der erste Tipp übersprang sonst nur das Bild.
+ */
+async function warteDuellbildAb(seite: Page): Promise<void> {
+  const bild = seite.getByTestId("abenteuer-duellbild");
+  await bild.waitFor({ state: "visible", timeout: DUELLBILD_KOMMT_MS }).catch(() => undefined);
+  await expect(bild).toHaveCount(0);
+}
+
 /** In die Partie mit `anzahl` Karten auf der Hand. */
 async function partieMitHand(seite: Page, anzahl: number): Promise<void> {
   await oeffneDeckwahl(seite);
@@ -94,6 +107,7 @@ async function partieMitHand(seite: Page, anzahl: number): Promise<void> {
   await expect(weiter.or(leiste)).toBeVisible({ timeout: 30000 });
   if (await weiter.isVisible()) await weiter.click();
   await expect(seite.locator(".abenteuer-faecher li")).toHaveCount(anzahl, { timeout: 30000 });
+  await warteDuellbildAb(seite);
 }
 
 /** Fotos hell und dunkel (nur mit KARTENHAND_FOTOS). */

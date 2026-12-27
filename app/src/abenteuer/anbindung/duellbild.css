@@ -1,0 +1,140 @@
+/*
+ * Duellbild vor dem Brett (Duellbild.tsx): eine ruhige Karte in Navy und Gold wie die Rahmen des
+ * Spiels, das abgedunkelte Brett dahinter. Hoch steht der Gegner oben und der Held unten wie am
+ * Brett, quer der Held links. Die Porträts sind 64er-Bilder in ganzen Vielfachen oder feine Bilder.
+ */
+.duellbild {
+  --duell-dauer: 1400ms;
+  --duell-blende: 180ms;
+  --duell-portraet: 192px;
+
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: rgb(11 20 36 / 72%);
+  cursor: pointer;
+}
+
+.duellbild-karte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--raster) * 1.5);
+  padding: calc(var(--raster) * 2) calc(var(--raster) * 3);
+  background: var(--spiel-navy);
+  color: var(--spiel-creme);
+  font-family: var(--spiel-pixelschrift);
+  box-shadow:
+    0 0 0 var(--spiel-pixel) var(--spiel-navy-tief),
+    0 0 0 calc(var(--spiel-pixel) * 2) var(--spiel-gold),
+    0 8px 24px rgb(0 0 0 / 35%);
+}
+
+.duellbild-seite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--raster) / 2);
+}
+
+.duellbild-portraet {
+  width: var(--duell-portraet);
+  height: var(--duell-portraet);
+  background-color: var(--spiel-blau-tief);
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 var(--spiel-pixel) var(--spiel-gold-tief);
+  image-rendering: pixelated;
+}
+
+/* Die feinen Bilder sind größer als der Rahmen und werden verkleinert: weich, nicht gerastert. */
+.duellbild[data-fein="ja"] .duellbild-portraet {
+  image-rendering: auto;
+}
+
+.duellbild-name {
+  max-width: calc(var(--duell-portraet) + var(--raster) * 4);
+  margin-top: var(--spiel-pixel);
+  overflow: hidden;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.duellbild-gegen {
+  color: var(--spiel-gold);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+@media (orientation: landscape) {
+  .duellbild-karte {
+    flex-direction: row-reverse;
+    gap: calc(var(--raster) * 2.5);
+  }
+}
+
+@media (min-width: 700px) and (min-height: 700px) {
+  .duellbild {
+    --duell-portraet: 256px;
+  }
+}
+
+@media (max-height: 540px) and (orientation: portrait), (max-height: 280px) {
+  .duellbild {
+    --duell-portraet: 128px;
+  }
+}
+
+/* Ruhig: Die Karte blendet auf, die Porträts rücken von ihrer Seite ein kleines Stück herein. */
+@media (prefers-reduced-motion: no-preference) {
+  .duellbild {
+    animation:
+      duellbild-da var(--duell-blende) ease-out,
+      duellbild-weg var(--duell-blende) ease-in calc(var(--duell-dauer) - var(--duell-blende))
+        forwards;
+  }
+
+  .duellbild-seite {
+    --herein: 0, -20px;
+
+    animation: duellbild-herein 260ms ease-out;
+  }
+
+  .duellbild-held {
+    --herein: 0, 20px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (orientation: landscape) {
+  .duellbild-seite {
+    --herein: 20px, 0;
+  }
+
+  .duellbild-held {
+    --herein: -20px, 0;
+  }
+}
+
+@keyframes duellbild-da {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes duellbild-weg {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes duellbild-herein {
+  from {
+    transform: translate(var(--herein));
+  }
+}

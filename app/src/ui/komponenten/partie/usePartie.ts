@@ -300,8 +300,10 @@ function useUhr(id: string, laeuft: boolean, geladen: boolean): number {
  *
  * Beispiel: usePartie("p-…") auf dem Partie-Bildschirm; spieleLeser("e4") zieht, danach
  * antwortet die Engine von selbst.
+ * `gegnerWartet`: Der Gegner zieht noch nicht, etwa solange das Duellbild des Schach-Abenteuers über
+ * dem Brett liegt (abenteuer/anbindung/Duellbild.tsx).
  */
-export function usePartie(id: string): Partiesteuerung {
+export function usePartie(id: string, gegnerWartet = false): Partiesteuerung {
   const geladen = useSpeicher((z) => z.geladen);
   const partie = useSpeicher((z) => findePartie(z.daten.spiel, id));
   const fen = partie ? aktuelleFen(partie) : "";
@@ -310,7 +312,7 @@ export function usePartie(id: string): Partiesteuerung {
     partie.ende === null &&
     partie.einstellung.gegner === "engine" &&
     amZug(partie) !== partie.einstellung.eigeneFarbe;
-  const fehler = useEngineZug(partie, fen, amZugEngine);
+  const fehler = useEngineZug(partie, fen, amZugEngine && !gegnerWartet);
   const jetztMs = useUhr(id, Boolean(partie?.uhr?.laeuft) && !partie?.ende, geladen);
   return {
     partie,

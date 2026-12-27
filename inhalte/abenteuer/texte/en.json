@@ -405,6 +405,8 @@
   "huelle.gegnerUeberlegt": "{gegner} is thinking …",
   "huelle.gegner": "Opponent",
   "huelle.du": "You",
+  "huelle.duellbild": "{held} versus {gegner}. Tap to skip.",
+  "huelle.duellGegen": "versus",
   "huelle.aufgeben": "Resign",
   "huelle.momentSchliessen": "Hide",
   "huelle.sprecherSagt": "{name}:",

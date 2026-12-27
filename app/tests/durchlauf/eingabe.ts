@@ -98,6 +98,19 @@ async function freieMitte(
     .catch(() => null);
 }
 
+/** So oft sieht der Durchlauf nach, ob das Duellbild weg ist. */
+const DUELLBILD_TAKT_MS = 150;
+
+/** Steht das Duellbild (anbindung/Duellbild.tsx) über dem Brett? Dann kurz ansehen; es geht von selbst. */
+export async function siehtDuellbild(seite: Page): Promise<boolean> {
+  const da = await seite
+    .getByTestId("abenteuer-duellbild")
+    .isVisible()
+    .catch(() => false);
+  if (da) await seite.waitForTimeout(DUELLBILD_TAKT_MS);
+  return da;
+}
+
 /** Tippt mit dem Finger auf einen Bildschirmpunkt. */
 export async function tippePunkt(lauf: Lauf, x: number, y: number): Promise<void> {
   await lauf.seite.touchscreen.tap(x, y);

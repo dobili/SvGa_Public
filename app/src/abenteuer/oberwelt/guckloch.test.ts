@@ -43,13 +43,13 @@ describe("Lochschicht", () => {
     return { schicht, stand };
   }
 
-  it("alles vor der Figur im Kreis bekommt das Loch, dahinter und weit weg nichts", () => {
-    const [haus, krone, dahinter, weit] = [bild(360), bild(300), bild(10), bild(360)];
+  it("Bilder vor der Figur bekommen das Loch, was dahinter oder ganz woanders liegt, nicht", () => {
+    const [haus, krone, dahinter] = [bild(360), bild(300), bild(10)];
+    // Fern, aber in der Tiefe zwischen Krone und Haus: derselbe Zeichner, damit kein Zug mehr nötig ist.
+    const [dazwischen, weiterVorn] = [bild(330), bild(400)];
     const bilder = [
-      { bild: haus, grenzen: nah },
-      { bild: krone, grenzen: nah },
-      { bild: dahinter, grenzen: nah },
-      { bild: weit, grenzen: fern },
+      ...[haus, krone, dahinter].map((b) => ({ bild: b, grenzen: nah })),
+      ...[dazwischen, weiterVorn].map((b) => ({ bild: b, grenzen: fern })),
     ];
     const { schicht, stand } = aufbau();
     schicht.schritt(1000, [held], () => bilder);
@@ -57,41 +57,33 @@ describe("Lochschicht", () => {
     expect([...stand.anzahl]).toEqual([
       [haus, 1],
       [krone, 1],
+      [dazwischen, 1],
     ]);
     schicht.schritt(100, [], () => bilder);
     expect(stand.loecher[0]?.offen).toBeCloseTo(0.6);
     schicht.schritt(1000, [], () => bilder);
-    expect([...stand.anzahl.values()]).toEqual([0, 0]);
+    expect([...stand.anzahl.values()]).toEqual([0, 0, 0]);
     // Nur beim Öffnen und beim Schließen bekommt ein Bild einen anderen Zeichner.
-    expect(stand.rufe).toBe(4);
+    expect(stand.rufe).toBe(6);
   });
 
-  it("jedes Bild bekommt nur die Löcher der Figuren, vor denen es liegt", () => {
+  it("mit Begleitung haben alle Bilder denselben Zeichner mit allen Löchern", () => {
     const [vorn, zwischen] = [bild(360), bild(60)];
-    const bilder = [
-      { bild: vorn, grenzen: nah },
-      { bild: zwischen, grenzen: nah },
-    ];
+    const bilder = [vorn, zwischen].map((b) => ({ bild: b, grenzen: nah }));
     const { schicht, stand } = aufbau();
     const juno = { ...held, name: "gefolge:juno", tiefe: 80 };
     schicht.schritt(1000, [juno, held], () => bilder);
-    expect(stand.anzahl.get(vorn)).toBe(2);
-    expect(stand.anzahl.get(zwischen)).toBe(1);
-    // Zeichner 1 malt das Loch der flacheren Figur.
-    expect(stand.loecher.map((l) => (l as { tiefe?: number }).tiefe)).toEqual([50, 80]);
+    expect([...stand.anzahl.values()]).toEqual([2, 2]);
+    expect(stand.loecher).toHaveLength(2);
   });
 
-  it("geht die Figur weiter, wandert das Loch vom ersten Bild zum zweiten", () => {
-    const [erstes, zweites] = [bild(360), bild(360)];
-    const bilder = [
-      { bild: erstes, grenzen: nah },
-      { bild: zweites, grenzen: fern },
-    ];
+  it("geht die Figur weiter, wandert das Loch mit, ohne die Bilder umzustellen", () => {
+    const bilder = [bild(360), bild(300)].map((b) => ({ bild: b, grenzen: nah }));
     const { schicht, stand } = aufbau();
     schicht.schritt(1000, [held], () => bilder);
-    schicht.schritt(16, [{ ...held, rechteck: { ...rechteck, x: 440 } }], () => bilder);
-    expect(stand.anzahl.get(erstes)).toBe(0);
-    expect(stand.anzahl.get(zweites)).toBe(1);
+    schicht.schritt(16, [{ ...held, rechteck: { ...rechteck, x: 140 } }], () => bilder);
+    expect(stand.loecher).toMatchObject([{ x: 147, y: 220.5, offen: 1 }]);
+    expect(stand.rufe).toBe(2);
   });
 
   it("ohne verdeckte Figur liest sie die Bilder gar nicht", () => {

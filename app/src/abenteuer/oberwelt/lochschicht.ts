@@ -1,9 +1,11 @@
 /**
  * Die Gucklöcher einer Szene (guckloch.ts): je verdeckter Figur eines, weich geöffnet, mitgeführt und
- * wieder geschlossen. Jedes Bild vor der Figur, das der Kreis berührt, wird an der Stelle durchsichtig.
+ * wieder geschlossen. Jedes Bild vor der Figur wird an der Stelle durchsichtig.
  *
- * Warum nur Bilder, die der Kreis berührt: Eine Karte hat hunderte Möbelbilder, der Held steht hinter
- * wenigen. Alle anderen zeichnet Phaser weiter in einem Zug.
+ * Warum auch Bilder, die kein Kreis berührt: Was in der Tiefe zwischen dem ersten und dem letzten
+ * berührten Bild liegt, malt derselbe Zeichner mit allen offenen Löchern. Mit und ohne Loch im
+ * Wechsel brauchte eine Baumgruppe 87 statt 17 Züge der Grafikkarte und lief langsamer (Messung vom
+ * 27.12.2026). Alles davor und danach zeichnet Phaser wie immer.
  * Rolle im Gesamtbild: durchblickschicht.ts ruft je Bild `schritt`.
  * Abhängigkeiten: Phaser (Typen), durchblick.ts, guckloch.ts, gucklochzeichner.ts.
  */
@@ -41,6 +43,22 @@ export function oeffnungSchritt(offen: number, ziel: 0 | 1, deltaMs: number): nu
   return ziel === 1 ? Math.min(1, offen + schritt) : Math.max(0, offen - schritt);
 }
 
+/** Tiefe des ersten und des letzten Bildes, das ein Loch berührt; [∞, −∞], wenn es keines gibt. */
+function tiefenstueck(
+  bilder: readonly Lochbild[],
+  loecher: readonly Stand[],
+): readonly [number, number] {
+  let von = Infinity;
+  let bis = -Infinity;
+  for (const { bild, grenzen } of bilder) {
+    const trifft = (l: Stand) => bild.depth > l.tiefe && lochBeruehrt(grenzen, l.x, l.y);
+    if (!loecher.some(trifft)) continue;
+    von = Math.min(von, bild.depth);
+    bis = Math.max(bis, bild.depth);
+  }
+  return [von, bis];
+}
+
 /** Alle Löcher einer Szene. */
 export class Lochschicht {
   private readonly staende = new Map<string, Stand>();
@@ -53,19 +71,17 @@ export class Lochschicht {
   schritt(deltaMs: number, figuren: readonly Lochfigur[], bilder: () => readonly Lochbild[]): void {
     if (this.staende.size === 0 && !figuren.some((f) => f.verdeckt)) return;
     this.fuehre(deltaMs, figuren);
-    // Die flachste Figur zuerst: Was vor der k-ten liegt, liegt auch vor allen davor.
-    const loecher = [...this.staende.values()].sort((a, b) => a.tiefe - b.tiefe);
+    const loecher = [...this.staende.values()].slice(0, LOECHER_HOECHSTENS);
     this.zeichner.setze(loecher);
     if (loecher.length === 0) {
       for (const bild of this.offene.keys()) this.male(bild, 0);
       return;
     }
-    for (const { bild, grenzen } of bilder()) {
-      const davor = loecher
-        .slice(0, LOECHER_HOECHSTENS)
-        .filter((l) => bild.active && bild.depth > l.tiefe);
-      const trifft = davor.some((l) => lochBeruehrt(grenzen, l.x, l.y));
-      this.male(bild, trifft ? davor.length : 0);
+    const alle = bilder();
+    const [von, bis] = tiefenstueck(alle, loecher);
+    for (const { bild } of alle) {
+      const drin = bild.active && bild.depth >= von && bild.depth <= bis;
+      this.male(bild, drin ? loecher.length : 0);
     }
   }
 

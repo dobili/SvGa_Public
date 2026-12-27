@@ -19,8 +19,8 @@ type Zeichnerknoten = Phaser.Renderer.WebGL.RenderNodes.BatchHandlerQuad;
 
 /** Rolle eines Bildes in Phaser: wer seine Vierecke sammelt und zeichnet. */
 const ROLLE = "BatchHandler";
-/** So viele Vierecke sammelt ein Zeichner, bevor er malt; vor einer Figur liegen selten mehr. */
-const BILDER_JE_ZUG = 64;
+/** So viele Vierecke sammelt ein Zeichner, bevor er malt: reichlich für alles vor einer Figur. */
+const BILDER_JE_ZUG = 512;
 
 /**
  * Zusatz zum Shader von Phaser für `anzahl` Löcher (nicht mehr, als offen sind: Der Shader rechnet
@@ -33,19 +33,16 @@ const lochzusatz = (anzahl: number) => ({
     vertexProcess: "outOrt = inPosition;",
     fragmentHeader: `
 uniform vec4 uLoch[${String(anzahl)}];
-uniform float uOffen[${String(anzahl)}];
+uniform float uTiefe[${String(anzahl)}];
 float lochdeckkraft ()
 {
     float deckkraft = 1.0;
     for (int i = 0; i < ${String(anzahl)}; i++)
     {
-        // Weit weg vom Loch nichts rechnen: Vor einer Figur liegen im Wald viele große Bilder.
-        vec2 weite = abs(outOrt - uLoch[i].xy);
-        if (max(weite.x, weite.y) < uLoch[i].w)
-        {
-            float weg = smoothstep(uLoch[i].z, uLoch[i].w, length(weite));
-            deckkraft = min(deckkraft, 1.0 - uOffen[i] * (1.0 - weg) * ${(1 - LOCH_DECKKRAFT).toFixed(3)});
-        }
+        // Ohne Wurzel und Verzweigung: Im Wald liegt vor der Figur viel übereinander.
+        vec2 weite = outOrt - uLoch[i].xy;
+        float weg = clamp(dot(weite, weite) * uLoch[i].z - uLoch[i].w, 0.0, 1.0);
+        deckkraft = min(deckkraft, 1.0 - uTiefe[i] + uTiefe[i] * weg);
     }
     return deckkraft;
 }`,
@@ -53,30 +50,36 @@ float lochdeckkraft ()
   },
 });
 
-/** Ein leeres Loch: füllt ungenutzte Plätze (Radien verschieden, smoothstep braucht das). */
-const LEER = [0, 0, 0, 1];
+/** Ein leeres Loch: füllt ungenutzte Plätze. */
+const LEER = [0, 0, 0, 0];
+
+/**
+ * Steigung und Beginn des weichen Rands über dem Quadrat des Abstands (Bildpunkte): 0 bis INNEN,
+ * 1 ab AUSSEN. Das Quadrat spart im Shader die Wurzel, und der Rand wird nach außen hin weicher.
+ */
+export function randverlauf(massstab: number): [number, number] {
+  const [innen, aussen] = [(INNEN * massstab) ** 2, (AUSSEN * massstab) ** 2];
+  return [1 / (aussen - innen), innen / (aussen - innen)];
+}
 
 /** Zeichnet die Szene mit WebGL? Nur dann gibt es Gucklöcher. */
 export function kannGucklocher(szene: Phaser.Scene): boolean {
   return szene.game.renderer.type === Phaser.WEBGL;
 }
 
-/**
- * Die Zeichner einer Szene. Je Zahl der Löcher einer: Zeichner k malt die ersten k Löcher, denn ein
- * Bild bekommt nur die der Figuren, vor denen es liegt (nach Tiefe geordnet, lochschicht.ts).
- */
+/** Die Zeichner einer Szene, je Zahl der offenen Löcher einer (der Shader rechnet nur so viele). */
 export class Gucklochzeichner {
   private loecher: readonly Loch[] = [];
   private readonly knoten = new Map<number, Zeichnerknoten>();
 
   constructor(private readonly renderer: Renderer) {}
 
-  /** Die offenen Löcher in Weltpixeln, die der flachsten Figur zuerst. */
+  /** Die offenen Löcher in Weltpixeln. */
   setze(loecher: readonly Loch[]): void {
     this.loecher = loecher.slice(0, LOECHER_HOECHSTENS);
   }
 
-  /** Malt das Bild ab jetzt mit den ersten `anzahl` Löchern; 0: wieder ganz deckend wie gewöhnlich. */
+  /** Malt das Bild ab jetzt mit `anzahl` Löchern; 0: wieder ganz deckend wie gewöhnlich. */
   male(bild: Phaser.GameObjects.Image, anzahl: number): void {
     bild.setRenderNodeRole(ROLLE, anzahl > 0 ? this.zeichner(anzahl) : null);
   }
@@ -110,12 +113,12 @@ function neuerZeichner(
       const lagen = plaetze.flatMap((l) => {
         if (!l) return LEER;
         const { x, y } = matrix.transformPoint(l.x, l.y);
-        return [x, y, INNEN * matrix.scaleX, AUSSEN * matrix.scaleX];
+        return [x, y, ...randverlauf(matrix.scaleX)];
       });
       this.programManager.setUniform("uLoch[0]", lagen);
       this.programManager.setUniform(
-        "uOffen[0]",
-        plaetze.map((l) => l?.offen ?? 0),
+        "uTiefe[0]",
+        plaetze.map((l) => (l?.offen ?? 0) * (1 - LOCH_DECKKRAFT)),
       );
     }
   }

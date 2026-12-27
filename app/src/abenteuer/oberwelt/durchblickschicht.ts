@@ -161,6 +161,7 @@ export class Durchblick {
   /** Figuren (Name, „held“), die im letzten Bild verdeckt waren. */
   private readonly verdeckte = new Set<string>();
   private readonly auflagen: Phaser.GameObjects.Image[] = [];
+  private lochliste: readonly Lochbild[] = [];
   private readonly rahmen = new WeakMap<Phaser.GameObjects.Image, Rechteck>();
   /** Null ohne WebGL (dann blenden die Bilder ganz). */
   private readonly loecher: Lochschicht | null;
@@ -264,11 +265,14 @@ export class Durchblick {
   }
 
   /** Alles, was ein Loch bekommen kann: Möbelbilder und was auf ihnen liegt (`begleite`). */
-  private lochbilder(): Lochbild[] {
-    return [...this.bilder.map((b) => b.bild), ...this.auflagen].map((bild) => ({
-      bild,
-      grenzen: this.grenzen(bild),
-    }));
+  private lochbilder(): readonly Lochbild[] {
+    // Möbel und Auflagen kommen nur beim Aufbau der Karte dazu; je Rahmen eine neue Liste bremste.
+    if (this.lochliste.length !== this.bilder.length + this.auflagen.length)
+      this.lochliste = [...this.bilder.map((b) => b.bild), ...this.auflagen].map((bild) => ({
+        bild,
+        grenzen: this.grenzen(bild),
+      }));
+    return this.lochliste;
   }
 
   /** Ohne WebGL gibt es keine Löcher: Was eine Figur verdeckt, blendet ganz. */

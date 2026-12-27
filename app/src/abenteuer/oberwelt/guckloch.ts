@@ -14,7 +14,6 @@
  * Abhängigkeiten: durchblick.ts (Rechteck).
  */
 import type { Rechteck } from "./durchblick";
-
 /** Bis zu diesem Abstand von der Körpermitte gilt die volle Durchsicht (Weltpixel). */
 export const INNEN = 14;
 /** Ab diesem Abstand ist das Bild wieder ganz deckend (Weltpixel). */

@@ -10525,3 +10525,17 @@ Alle Außenkarten um 19 und 22 Uhr im Spiel angesehen, dazu die Winterfassungen.
   Tankstelle. In Summit City ist eine der beiden Ferienhütten vermietet und abends hell, die andere bleibt dunkel; das
   gilt das ganze Jahr, weil im Sommer Wanderer dort wohnen. Am Canyonrand reichen die Tonflecken des Wegs jetzt bis an
   den Rand (Szenenfeld `rand_ton`, randton.py) statt als flache Bänder nur in der Mitte zu stehen.
+
+## Guckloch für alles, was eine Figur verdeckt (27.12.2026, Wunsch des Autors)
+
+Die Probe am roten Haus und an der Bäckerei gefiel. Jetzt gilt sie überall: Steht der Held hinter etwas, bleibt das
+Bild deckend, und nur ein weicher, runder Bereich um ihn wird durchsichtig.
+
+- **Regel:** Das Loch gehört der Figur, nicht dem Bild. Alles vor ihr bekommt es an derselben Stelle. Eine Liste der
+  Häuser oder eine Mindestgröße gibt es nicht, auch Baumgruppen, Felsbögen, Karussell und Möbel zählen.
+- **Für wen:** den Helden, die Sprechenden und wer mit ihm geht (Juno, Mama, Ambrose). Verdeckt ist, wen die Bilder
+  davor zusammen verdecken; ein Fachwerk aus dünnen Streben zählt mit seinen Streben.
+- **Bleibt:** Bank und Bett decken Sitzende und Liegende mit Absicht. Ohne WebGL blendet das ganze Bild wie früher.
+- **Tempo:** Gemalt wird das Loch beim gewöhnlichen Zeichnen (`oberwelt/gucklochzeichner.ts`), nicht als Filter: Der
+  bremste den Bahnhof Riverton aus. Alle Bilder in der Tiefe zwischen dem ersten und dem letzten berührten malt
+  derselbe Zeichner; im Wechsel brauchte eine Baumgruppe 87 statt 17 Züge der Grafikkarte.

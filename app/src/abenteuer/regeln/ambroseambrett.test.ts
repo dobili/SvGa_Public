@@ -1,5 +1,6 @@
 /** Tests für Ambrose am Brett (docs/spiel/29, Abschnitt 9): Auslöser, Häufigkeit, wo er schweigt. */
 import { describe, expect, it } from "vitest";
+import begegnungsdatei from "../../../../inhalte/abenteuer/begegnungen.json";
 import type { Phase } from "../../schach/phase";
 import { fenNach } from "../../spiel/zuege";
 import {
@@ -185,7 +186,7 @@ describe("Häufigkeit", () => {
 describe("Wo er daneben sitzt", () => {
   const JO = {
     variablen: { ersteLektionBesprochen: true },
-    begegnung: { kennung: "mapleFalls.jo" },
+    begegnung: { kennung: "mapleFalls.jo", gegner: "mapleFalls.jo" },
     rolle: "strasse",
     kurzform: false,
   } as const;
@@ -195,15 +196,27 @@ describe("Wo er daneben sitzt", () => {
     ["vor der ersten Lektion", { variablen: {} }],
     ["im Tiefpunkt", { variablen: { ...JO.variablen, tiefpunktGesehen: true } }],
     ["nach dem Abschied", { variablen: { ...JO.variablen, abschiedGesehen: true } }],
-    ["im Finale", { begegnung: { kennung: "capitalArena.finale" } }],
-    ["im Halbfinale", { begegnung: { kennung: "capitalArena.halbfinale" } }],
-    ["gegen sich selbst", { begegnung: { kennung: "reisebrett.ambrose" } }],
+    ["im Finale", { begegnung: { ...JO.begegnung, kennung: "capitalArena.finale" } }],
+    ["im Halbfinale", { begegnung: { ...JO.begegnung, kennung: "capitalArena.halbfinale" } }],
+    [
+      "in seiner Erinnerung von 1858",
+      { begegnung: { ...JO.begegnung, kennung: "desertSprings.erinnerung1858" } },
+    ],
     ["bei geschriebenen Momenten", { begegnung: { ...JO.begegnung, momente: [moment] } }],
     ["gegen Clubchefs", { rolle: "clubchef" as const }],
     ["in kurzen Partieformen", { kurzform: true }],
     ["solange die Begegnung lädt", { begegnung: null }],
   ])("nicht %s", (_, anders) => {
     expect(ambroseSitztDaneben({ ...JO, ...anders })).toBe(false);
+  });
+
+  it("nicht, wo er selbst gegenübersitzt: Reisebrett, Blindschach, Tische in Crossroads", () => {
+    const seine = begegnungsdatei.begegnungen.filter((b) => b.gegner === "mapleFalls.ambrose");
+    expect(seine.length).toBeGreaterThan(10);
+    for (const { kennung, gegner } of seine) {
+      const lage = { ...JO, begegnung: { kennung, gegner } };
+      expect(ambroseSitztDaneben(lage), kennung).toBe(false);
+    }
   });
 
   it("neben einer gewöhnlichen Partie", () => {

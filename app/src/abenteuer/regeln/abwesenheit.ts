@@ -35,6 +35,16 @@ const AMBROSES_WIRKUNGEN: readonly string[] = [
 export const UEBUNGSPARTIE_AMBROSE = "reisebrett.ambrose";
 export const UEBUNGSPARTIE_JUNO = "reisebrett.juno";
 
+/**
+ * Sitzt Ambrose selbst gegenüber? Dann gibt es keinen zweiten, der daneben kommentiert.
+ * Warum nach dem Gegner und nicht nach der Begegnung: Außer am Reisebrett spielt er im Blindschach
+ * am Weg nach Pinewood und an den Tischen in Crossroads (begegnungen.json).
+ * Beispiel: „mapleFalls.ambrose“ → ja; „mapleFalls.sam“ → nein.
+ */
+export function ambroseSpieltSelbst(gegner: string): boolean {
+  return gegner.split(".").at(-1) === AMBROSE;
+}
+
 /** Teilregel Tiefpunkt (R29): tiefpunktGesehen ohne versoehnungGesehen. */
 function imTiefpunkt(variablen: Abenteuerstand["dialogvariablen"]): boolean {
   return variablen.tiefpunktGesehen === true && variablen.versoehnungGesehen !== true;

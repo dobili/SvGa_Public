@@ -59,10 +59,7 @@ function geschichte(welt, st, datei) {
     st.folgen.partie = b;
   });
   // Lehrpartie einer Variante (App regeln/lehrpartie.ts): dieselbe Begegnung, zählt für nichts.
-  binde("beginneLehrpartie", (b) => {
-    st.folgen.partie = b;
-    st.folgen.lehrpartie = true;
-  });
+  binde("beginneLehrpartie", (b) => Object.assign(st.folgen, { partie: b, lehrpartie: true }));
   binde("beginneAufgaben", (r) => {
     st.folgen.runde = r;
   });

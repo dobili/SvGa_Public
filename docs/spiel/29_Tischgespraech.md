@@ -270,6 +270,9 @@ geschehen ist, entfällt er. Deshalb gibt es hier keine Bewertung der Engine (St
 - **Sätze** je Akt; nach der Versöhnung bis zum nächsten Ort noch die aus Akt 2 (`satzakt`).
 - **Einstellung** im Spielmenü „Ambrose am Brett“: ab und zu (Vorgabe) oder still. Still gilt auch für
   die Zeit-Hinweise (`Zeithinweis.tsx`), nicht für geschriebene Momente, Karten und Rätsel.
+- **Nach dem Abschied** (Entscheidung des Autors, 27.12.2026): In der ersten Partie steht einmal die
+  Erzählzeile „Neben dem Brett ist es still.“, danach nie wieder (`Brettstille.tsx`; Merker
+  `brettstilleGezeigt` bei den Dialogvariablen). Niemand übernimmt seinen Platz.
 - **Code:** `regeln/ambroseambrett.ts` (Auslöser, Orte), `regeln/tischgespraech.ts` (Plan),
   `anbindung/useAmbroselage.ts`, `anbindung/Tischgespraech.tsx`.
 - **Noch nicht:** Patzer nach der Strafe und starke Züge des Gegners (Stufe B, mit Engine, erst nach

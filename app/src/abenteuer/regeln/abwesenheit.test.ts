@@ -10,6 +10,8 @@ import { schutzengelGesperrt } from "./schutzengel";
 import { ambroseSitztDaneben } from "./ambroseambrett";
 import { raetselsprecher } from "./tischgespraech";
 import {
+  BRETTSTILLE_GEZEIGT,
+  brettstilleFaellig,
   ambroseNichtDa,
   ambroseSprichtJetzt,
   ambroseVerabschiedet,
@@ -158,5 +160,14 @@ describe("Ist der Geist zu sehen, wenn Ambrose spricht?", () => {
     expect(geistUnsichtbar({ ...TIEFPUNKT, ambroseSprichtWieder: true })).toBe(false);
     expect(geistUnsichtbar(VERSOEHNT)).toBe(false);
     expect(geistUnsichtbar({ ...ABSCHIED, ambroseSprichtWieder: true })).toBe(true);
+  });
+});
+
+describe("Neben dem Brett ist es still", () => {
+  it("einmal nach dem Abschied, nicht vorher und nicht im Tiefpunkt", () => {
+    expect(brettstilleFaellig({})).toBe(false);
+    expect(brettstilleFaellig(TIEFPUNKT)).toBe(false);
+    expect(brettstilleFaellig(ABSCHIED)).toBe(true);
+    expect(brettstilleFaellig({ ...ABSCHIED, [BRETTSTILLE_GEZEIGT]: true })).toBe(false);
   });
 });

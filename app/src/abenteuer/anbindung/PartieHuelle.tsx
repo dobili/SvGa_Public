@@ -47,6 +47,7 @@ import { Momentzeile } from "./Momentzeile";
 import { useVorspiel } from "./useVorspiel";
 import { Schutzengelzeile } from "./Schutzengelzeile";
 import { BrettfreieZeile, TischblasenRahmen } from "./Tischblase";
+import { Brettstille } from "./Brettstille";
 import { Tischgespraech } from "./Tischgespraech";
 import { Zeithinweis } from "./Zeithinweis";
 import { useBegegnung } from "./useBegegnung";
@@ -335,6 +336,7 @@ function BereitesSpielfeld({ gespeichert }: { readonly gespeichert: Partie }) {
   return (
     <>
       <Spielfeld s={s} partie={s.partie} duell={offen} />
+      <Brettstille partie={s.partie} verdeckt={offen} />
       {offen && <Duellbild partie={s.partie} beiEnde={() => setzeDuell(false)} />}
     </>
   );

@@ -80,8 +80,8 @@ function schreibePartieImBrowser(a: {
 }
 
 /** Beginnt eine Partie am Reisebrett (gegen Ambrose). */
-async function amReisebrett(page: Page): Promise<void> {
-  await starteMitStand(page, STAND);
+async function amReisebrett(page: Page, stand = STAND): Promise<void> {
+  await starteMitStand(page, stand);
   const knopf = page.getByTestId("abenteuer-reisebrettknopf");
   await expect(knopf).toBeVisible({ timeout: 20_000 });
   const hinweis = page.getByTestId("abenteuer-meldung").getByRole("button", { name: "Weiter" });
@@ -157,4 +157,19 @@ test("Blick zum Coach: kurz sein Gesicht im Kopf, dann wieder der Gegner", async
 test("gegen Ambrose selbst sitzt kein zweiter Ambrose daneben", async ({ page }) => {
   await amReisebrett(page);
   await expect(page.getByTestId("abenteuer-coachblick")).toHaveCount(0);
+});
+
+test("nach dem Abschied steht einmal „Neben dem Brett ist es still.“", async ({ page }) => {
+  test.slow();
+  const dialogvariablen = { ...STAND.dialogvariablen, abschiedGesehen: true };
+  await amReisebrett(page, { ...STAND, dialogvariablen });
+  const stille = page.getByTestId("abenteuer-brettstille");
+  await expect(stille).toHaveText("Neben dem Brett ist es still.");
+  await expect(kopf(page)).toHaveAttribute("data-art", "erzaehlung");
+  await expect(stille).toHaveCount(0, { timeout: 8000 });
+  await expect(page.getByTestId("abenteuer-coachblick")).toHaveCount(0);
+  // Der Merker steht im Spielstand: Nach dem Neuladen kommt sie nicht wieder.
+  await oeffnePartie(page);
+  await page.waitForTimeout(SATZ_KOMMT_MS);
+  await expect(stille).toHaveCount(0);
 });

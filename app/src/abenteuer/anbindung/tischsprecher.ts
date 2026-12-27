@@ -45,6 +45,11 @@ export function heldenzeile(text: string, angaben: Zeilenangaben): Blasenzeile {
   return { ...angaben, text, stimmung: null, lage: "unten", sprecher: null, name, geist: false };
 }
 
+/** Eine Erzählzeile unten, ohne Sprecher und Namen (kursiv im Kopf, vorgelesen ohne „Sam:“). */
+export function erzaehlzeile(text: string, angaben: Zeilenangaben): Blasenzeile {
+  return { ...heldenzeile(text, angaben), name: null, vorlesen: "" };
+}
+
 /** Stimmung des Porträts, wenn der Schutzengel aufhält (Abschnitt 6). */
 const ENGELSTIMMUNG: Readonly<Record<Schutzgrund, string>> = {
   haengt: "ernst",

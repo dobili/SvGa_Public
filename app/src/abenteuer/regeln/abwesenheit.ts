@@ -52,6 +52,19 @@ export function ambroseVerabschiedet(variablen: Abenteuerstand["dialogvariablen"
   return variablen.abschiedGesehen === true;
 }
 
+/** Dialogvariable: Die Zeile „Neben dem Brett ist es still.“ stand schon einmal da. */
+export const BRETTSTILLE_GEZEIGT = "brettstilleGezeigt";
+
+/**
+ * Steht in dieser Partie „Neben dem Brett ist es still.“? Nur einmal, in der ersten Partie nach
+ * dem Abschied (Entscheidung des Autors, 27.12.2026); danach übernimmt niemand seinen Platz.
+ * Beispiel: abschiedGesehen → ja; danach mit BRETTSTILLE_GEZEIGT → nein. Sonderfall: In älteren
+ * Ständen fehlt der Merker, dort gilt die nächste Partie als die erste. Im Tiefpunkt → nein.
+ */
+export function brettstilleFaellig(variablen: Abenteuerstand["dialogvariablen"]): boolean {
+  return ambroseVerabschiedet(variablen) && variablen[BRETTSTILLE_GEZEIGT] !== true;
+}
+
 /**
  * Ist Ambrose gerade nicht da? Die eine Regel der Hülle für alles, was von ihm kommt: seine vier
  * Karten, seine Zeilen am Brett und in den Rätseln, sein Name an Hinweis und Kipppunkt, seine

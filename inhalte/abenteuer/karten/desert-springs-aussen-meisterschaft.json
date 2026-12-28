@@ -12039,7 +12039,7 @@
   {
    "name": "zustand_der_karte",
    "type": "string",
-   "value": "highwayAufbruchGesehen"
+   "value": "highwayAufbruchGesehen und nicht abschiedGesehen"
   },
   {
    "name": "sperren",

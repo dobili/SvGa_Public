@@ -26335,7 +26335,7 @@
   {
    "name": "zustand_der_karte",
    "type": "string",
-   "value": "nadelIronwood >= 1"
+   "value": "nadelIronwood >= 1 und nadelDesertSprings < 1"
   },
   {
    "name": "wasserton",

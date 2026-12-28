@@ -93,6 +93,19 @@ def test_bauhelm_nur_bei_bauarbeit():
                 assert W.regel_fuer(a.name, a.tun, a.rolle)["rolle"] == "bau", a.name
 
 
+def test_radlerbild_nur_bei_der_rolle_rad():
+    # Befund des Autors, 28.12.2026: Joggerin, Paddlerin und Gäste der Kantine trugen einen Fahrradhelm.
+    helm = {"statist.radler", "statist.radlerin"}
+    for regel in W.ROLLEN["regeln"]:
+        if regel["rolle"] != "rad":
+            assert not helm & set(regel["typen"] + regel["ausweich"]), regel["rolle"]
+    for name, szene in R.lade_szenen().items():
+        angaben = W.angaben_der_szene(szene)
+        for a, bild in zip(angaben, W.waehle(angaben), strict=True):
+            if W.kennbild(bild) in helm:
+                assert W.regel_fuer(a.name, a.tun, a.rolle)["rolle"] == "rad", (name, a.name, bild)
+
+
 def test_erinnerungskarten_nur_historisch():
     szene = {
         "karte": "erinnerungLondon.strand",

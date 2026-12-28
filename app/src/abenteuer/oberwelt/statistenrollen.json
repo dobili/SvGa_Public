@@ -517,7 +517,7 @@
     },
     {
       "rolle": "rad",
-      "zweck": "Radfahrer in Radkleidung mit Helm, neben dem Rad aus dem Katalog (Mappe 19, 1.12.2026).",
+      "zweck": "Radfahrer in Radkleidung mit Helm, neben dem Rad aus dem Katalog (Mappe 19, 1.12.2026). Die beiden Bilder stehen nur hier, damit niemand ohne Rad einen Helm trägt (Befund des Autors 28.12.2026).",
       "typen": ["statist.radlerin", "statist.radler"],
       "ausweich": ["statist.sportler", "statist.wanderer"],
       "namen": ["radfahrer", "radfahrerin", "radler", "radlerin"],
@@ -667,7 +667,7 @@
       "rolle": "sport",
       "zweck": "Sportkleidung.",
       "typen": ["statist.sportler"],
-      "ausweich": ["statist.radlerin", "statist.jugend", "statist.studentin"],
+      "ausweich": ["statist.frau", "statist.studentin", "statist.jugend"],
       "namen": ["jogger", "schwimmerin", "paddlerin"],
       "tun": []
     },
@@ -693,9 +693,7 @@
         "statist.tourist",
         "statist.handwerker",
         "statist.gaertnerin",
-        "statist.sportler",
-        "statist.radler",
-        "statist.radlerin"
+        "statist.sportler"
       ],
       "namen": [
         "kinderwagen",

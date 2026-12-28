@@ -2994,6 +2994,11 @@
      "visible": true,
      "properties": [
       {
+       "name": "rolle",
+       "type": "string",
+       "value": "service"
+      },
+      {
        "name": "tun",
        "type": "string",
        "value": "isst Eintopf und hört zu"
@@ -3021,6 +3026,11 @@
      "rotation": 0,
      "visible": true,
      "properties": [
+      {
+       "name": "rolle",
+       "type": "string",
+       "value": "service"
+      },
       {
        "name": "tun",
        "type": "string",

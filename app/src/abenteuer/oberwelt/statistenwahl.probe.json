@@ -615,9 +615,9 @@
           "y": 14,
           "tun": "isst Eintopf und hört zu",
           "bild": null,
-          "rolle": null,
+          "rolle": "service",
           "sitzt": true,
-          "erwartet": "statist.radler"
+          "erwartet": "statist.baeckerin"
         },
         {
           "name": "feiergast12",
@@ -625,9 +625,9 @@
           "y": 17,
           "tun": "klopft auf den Tisch",
           "bild": null,
-          "rolle": null,
+          "rolle": "service",
           "sitzt": true,
-          "erwartet": "statist.radlerin"
+          "erwartet": "statist.service"
         }
       ]
     },
@@ -1057,7 +1057,7 @@
           "bild": null,
           "rolle": null,
           "sitzt": false,
-          "erwartet": "statist.radlerin"
+          "erwartet": "statist.frau"
         },
         {
           "name": "sprayer",

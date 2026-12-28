@@ -1278,6 +1278,7 @@
       "typ": "statist",
       "feld": [23, 14],
       "eigenschaften": {
+        "rolle": "service",
         "tun": "isst Eintopf und hört zu",
         "wann": "abend",
         "sitzt": "unten"
@@ -1288,6 +1289,7 @@
       "typ": "statist",
       "feld": [13, 17],
       "eigenschaften": {
+        "rolle": "service",
         "tun": "klopft auf den Tisch",
         "wann": "abend",
         "sitzt": "oben"

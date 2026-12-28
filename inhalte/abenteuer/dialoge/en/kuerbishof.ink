@@ -66,7 +66,7 @@ Pie, pumpkins, apple cider. And anyone who stops for a while gets a story for fr
 -> END
 
 === vogelscheuche ===
-The scarecrow wears a sign around its neck: “Morphy.” The crows sit on its hat anyway. #sprecher:erzaehler
+The scarecrow wears a top hat and a checkered vest. On the farm they call it Morphy. The crows would rather sit in the pumpkin patch next door. #sprecher:erzaehler
 -> END
 
 === kuerbiswaage ===

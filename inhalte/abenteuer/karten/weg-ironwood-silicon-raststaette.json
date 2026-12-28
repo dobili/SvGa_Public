@@ -14048,7 +14048,7 @@
     },
     {
      "id": 30,
-     "name": "imbissverkaeufer",
+     "name": "imbisskunde",
      "type": "statist",
      "x": 2336,
      "y": 240,
@@ -14070,7 +14070,7 @@
       {
        "name": "tun",
        "type": "string",
-       "value": "reicht Kaffee und Würstchen aus der Klappe"
+       "value": "wartet vor der Klappe auf sein Würstchen"
       },
       {
        "name": "wann",
@@ -16574,7 +16574,7 @@
      "id": 138,
      "name": "ws5Strandgras",
      "type": "moebel",
-     "x": 128,
+     "x": 160,
      "y": 208,
      "width": 32,
      "height": 32,
@@ -17104,7 +17104,7 @@
      "name": "sb8Kreidespringer",
      "type": "moebel",
      "x": 2064,
-     "y": 144,
+     "y": 153,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -17113,7 +17113,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 152
+       "value": 161
       },
       {
        "name": "kollision",

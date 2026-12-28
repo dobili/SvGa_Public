@@ -62,7 +62,7 @@ geordnet.
 
 Seit Ende November prüfen eigene Werkzeuge, ob Außenkarten wie Landschaft wirken:
 
-- `natur.py`: Nadelbäume, wo Nadelwald oder Gebirge ist, Pflanzen passend zum Klima.
+- `natur.py`: Nadelbäume, wo Nadelwald oder Gebirge ist, kein Baum mit dem Stamm im Wasser, Pflanzen passend zum Klima.
 - `jahreszeit.py`: Jahreszeit passt zum Ort und springt an Kartengrenzen nicht.
 - `felsgerade.py`, `klippenband.py`: Felswände laufen nicht zu lange gerade und wirken wie Gelände.
 - `waldrand.py`: kein Rasen, der offen ins Leere läuft; Felder reichen bis zum Rand.

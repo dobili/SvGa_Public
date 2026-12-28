@@ -22,7 +22,7 @@ At the foot of the rock face someone has drawn a finch in chalk. In a crack belo
 -> END
 
 === graffiti ===
-A spray-painted wolf on the rock face, a crown beside it. Someone was here long before you came. #sprecher:erzaehler
+A spray-painted crown on the rock face. Someone was here long before you came. #sprecher:erzaehler
 -> END
 
 === bagger ===

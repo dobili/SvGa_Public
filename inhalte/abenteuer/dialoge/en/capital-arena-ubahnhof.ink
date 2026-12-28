@@ -59,7 +59,7 @@ Somebody's waiting for you upstairs, in front of the arena. Go. The folding tabl
 === mo_tags ===
 The Night of the Chalk Knights only starts in the evening. Come back when it's dark. #sprecher:mo #stimmung:laechelt
 + [“I'll wait here until it's dark.”]
-    You sit down on the bench by the platform. Now and then a train rushes past without stopping. Upstairs it grows quiet. Then someone sets up folding tables. #sprecher:erzaehler #uhr:abend #licht:abend
+    You sit down on the bench by the platform. Now and then a train rushes past behind the wall. Upstairs it grows quiet. Then someone sets up folding tables. #sprecher:erzaehler #uhr:abend #licht:abend
     ~ tageszeit = "abend"
     -> mo
 + [“See you tonight, then.”]
@@ -67,7 +67,7 @@ The Night of the Chalk Knights only starts in the evening. Come back when it's d
 
 === mo_erstes ===
 ~ moGetroffen = true
-A woman with chalk on her fingers stands on a bench and claps her hands. #sprecher:erzaehler
+A woman with chalk on her fingers stands in the middle of the platform and claps her hands. #sprecher:erzaehler
 Mo. Welcome to the Night of the Chalk Knights. #sprecher:mo #stimmung:laechelt
 Three rounds of blitz, three minutes, two-second increment. Winning is nice, playing is mandatory. #sprecher:mo #stimmung:laechelt
 Everyone's here: the folks from the bridge, from the rest stop, from the diner, from the woods. #sprecher:mo #stimmung:laechelt

@@ -581,9 +581,22 @@
       "begehbar": true,
       "begehbar_grund": "liegt im Wasser, dort läuft niemand"
     },
-    "n4Leuchtfeuer": {
+    "n4LeuchtfeuerLicht": {
+      "quelle": "spiel/eigene/n1412/n4Leuchtfeuer/leuchtfeuer_licht.png",
+      "breite": 16,
+      "hoehe": 10,
+      "kollision": false,
       "leuchtet": true,
-      "lichtpunkt": [24, 19],
+      "lichtpunkt": [6, 1],
+      "art": "deko",
+      "stil": "maritim",
+      "zustand": "neu",
+      "blick": "unten",
+      "begehbar": true,
+      "begehbar_grund": "liegt oben in der Laterne des Leuchtfeuers",
+      "beschreibung": "Helles Glas über der dunklen Laterne von n4Leuchtfeuer, sobald das Feuer brennt (Kartenblick 27.12.2026)"
+    },
+    "n4Leuchtfeuer": {
       "quelle": "spiel/eigene/n1412/n4Leuchtfeuer/leuchtfeuer.png",
       "quelle_fein": "spiel/eigene/f2/n1412/n4Leuchtfeuer/leuchtfeuer.png",
       "fein": 2,

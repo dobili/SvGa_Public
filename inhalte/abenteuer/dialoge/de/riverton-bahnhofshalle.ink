@@ -91,7 +91,7 @@ Jetzt stimmt sie. Und eine Minute schenke ich dir dazu, für den Tag, an dem du 
     Er zieht sie nicht auf. #sprecher:erzaehler
     Setz dich. Hier tickt nichts. #sprecher:harlan #stimmung:laechelt
 - else:
-    Auf der Bank unter der Uhr steht ein zweites Brett, die Figuren mitten in einer Partie. #sprecher:erzaehler
+    Mr. Harlan hat ein kleines Steckschach in der Hand, die Figuren mitten in einer Partie. #sprecher:erzaehler
     Tamsin kommt nach der Schule. Wir spielen ohne Uhr, und sie zählt nicht. #sprecher:harlan #stimmung:laechelt
     Sie ist die Erste seit Jahren, die wartet, bis ich ziehe. #sprecher:harlan #stimmung:laechelt
 }

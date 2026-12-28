@@ -98,13 +98,13 @@ Das weiß jeder. Bis er angreift. #sprecher:fenwick #stimmung:laechelt
 
 === tafel ===
 {wegCedarRivertonTafelBestanden:
-    Auf der Tafel am Wegweiser steht in Kreide: „Gelöst! Gute Reise.“ #sprecher:erzaehler
+    Auf der Holztafel steht in Kreide: „Gelöst! Gute Reise.“ #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegCedarRivertonTafelVersucht: Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler}
-Am Wegweiser „Riverton, 3 Meilen“ hängt eine Holztafel mit drei Diagrammen: „Ein Zug, zwei Angriffe. Findest du sie?“ #sprecher:erzaehler
+Kurz vor dem Wegweiser „Riverton, 3 Meilen“ steht eine Holztafel. In die Bretter sind drei Diagramme geritzt: „Ein Zug, zwei Angriffe. Findest du sie?“ #sprecher:erzaehler
 {ambroseDa():
     Doppelangriffe. Ein Zug, zwei Ziele. #sprecher:ambrose #stimmung:nachdenklich
 }
@@ -242,10 +242,10 @@ Unter einem Farn am Bach glänzt etwas: eine Pfeilspitze aus Stein, scharf wie a
 
 === fund_holzspringer ===
 {holzspringerGefunden:
-    Der hohle Baumstamm ist leer. Nur ein Käfer wohnt noch darin. #sprecher:erzaehler
+    Der Spalt im Baumstumpf ist leer. Nur ein Käfer wohnt noch darin. #sprecher:erzaehler
     -> END
 }
-In einem hohlen Baumstamm liegt ein Springer aus hellem Holz, glatt gegriffen. #sprecher:erzaehler
+In einem Spalt im alten Baumstumpf liegt ein Springer aus hellem Holz, glatt gegriffen. #sprecher:erzaehler
 ~ gibFund("holzspringer")
 Unter dem Fuß ist ein Feld eingebrannt, daneben ein winziger Fink. #sprecher:erzaehler
 ~ holzspringerGefunden = true
@@ -377,7 +377,7 @@ Auf einem Mauervorsprung steht eine verbeulte Thermoskanne mit Namen: „G. Toll
 }
 {not testteamWaldGesehen:
     ~ testteamWaldGesehen = true
-    Quer über dem Weg steht ein Klapptisch. Dahinter drei in weißen Westen, auf jeder ein kleines silbernes Logo. #sprecher:erzaehler
+    Am Weg steht ein Klapptisch. Um ihn herum drei in weißen Westen, auf jeder ein kleines silbernes Logo. #sprecher:erzaehler
     Testteam Perfect Move. Wir sammeln Datenpunkte. #sprecher:zoe #stimmung:laechelt
     Wer vorbei will, spielt eine Stellung. #sprecher:zoe #stimmung:laechelt
     Das Tablet schaut nur zu. Ich spiele selber – meistens. #sprecher:benji #stimmung:lacht
@@ -403,7 +403,7 @@ Noch ein Datenpunkt. Danke. #sprecher:zoe #stimmung:laechelt
     Er hat geschlagen, ohne zu schauen. Du auch. #sprecher:erzaehler
 }
 {not wegCedarRivertonTafelBestanden:
-    Am Wegweiser hängt eine Tafel mit drei Aufgaben. Danach siehst du so etwas schneller. #sprecher:erzaehler
+    Vor dem Wegweiser steht eine Tafel mit drei Aufgaben. Danach siehst du so etwas schneller. #sprecher:erzaehler
 }
 + [„Noch einmal.“]
     -> testteam_wald_partie
@@ -417,7 +417,7 @@ Drei Datenpunkte von derselben Person. Mehr will das Programm nicht – geh durc
 -> testteam_wald_offen
 
 === testteam_wald_durch ===
-Benji schiebt den Tisch zur Seite. #sprecher:erzaehler
+Benji tritt zur Seite. #sprecher:erzaehler
 Das war ich. Nicht das Tablet. #sprecher:benji #stimmung:lacht
 Schreib das dazu, Zoe. #sprecher:benji #stimmung:lacht
 -> testteam_wald_offen

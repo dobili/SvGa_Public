@@ -13246,7 +13246,7 @@
      "name": "fz11WohnmobilAb",
      "type": "moebel",
      "x": 1312,
-     "y": 128,
+     "y": 160,
      "width": 32,
      "height": 96,
      "rotation": 0,
@@ -13255,7 +13255,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 216
+       "value": 248
       },
       {
        "name": "kollision",

@@ -276,7 +276,8 @@
     {
       "moebel": "mf14Kaffeetasse",
       "auf": "nova",
-      "versatz": [-4, -2]
+      "versatz": [-4, 5],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8GlastuerSued",

@@ -45,7 +45,7 @@ VAR finchBauerEGezaehlt = false
     ~ lehreDreischachOffen = true
 }
 ~ varianteDreischachGelernt = true
-On the canyon rim stands a woman in a climbing helmet, waving. Down on a rock ledge there's a board. #sprecher:erzaehler
+On the canyon rim stands a woman in a climbing helmet, waving. She points down into the gorge. #sprecher:erzaehler
 Juniper. We climbers play Three-Check here. #sprecher:juniper #stimmung:laechelt
 Whoever gives check three times wins. #sprecher:juniper #stimmung:laechelt
 With every check we shout out loud. When the third echo has died away, it's over. #sprecher:juniper #stimmung:laechelt
@@ -96,7 +96,7 @@ A game? The board's down on the ledge, and the echo is free. #sprecher:juniper #
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegPinewoodGhostTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
-A board with three diagrams hangs on a post at the canyon rim: “A check with consequences. Can you find it?” #sprecher:erzaehler
+A board with three diagrams stands by the path above the canyon: “A check with consequences. Can you find it?” #sprecher:erzaehler
 + [Solve the puzzles]
     ~ beginneAufgaben("wegPinewoodGhost.tafel")
     -> END
@@ -206,10 +206,10 @@ A nameplate is stuck to the door: “Prototype Z-1, Perfect Move Test Lab. Do no
 
 === seite11 ===
 {seite11Gezaehlt:
-    Only dust lies in the oil-change pit now. #sprecher:erzaehler
+    Only dust lies in front of the gas pumps now. #sprecher:erzaehler
     -> END
 }
-In the old oil-change pit lies a loose page, barely oily and with a single chess diagram. #sprecher:erzaehler
+In the dust in front of the gas pumps lies a loose page, barely oily and with a single chess diagram. #sprecher:erzaehler
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
 Underneath, in pencil: “White has developed everything. Black has counted pawns.” #sprecher:erzaehler #brett:fund.seite11
 ~ seite11Gezaehlt = true
@@ -233,7 +233,7 @@ A climbing wall with two routes juts out over the edge. The holds are colorful, 
 -> END
 
 === wagen ===
-A car wreck, red with rust and sand. In the glove compartment lies a road map from 1962. #sprecher:erzaehler
+A car wreck, pale with sand. In the glove compartment lies a road map from 1989. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)
 

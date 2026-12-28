@@ -45,7 +45,7 @@ VAR finchBauerEGezaehlt = false
     ~ lehreDreischachOffen = true
 }
 ~ varianteDreischachGelernt = true
-Am Canyonrand steht eine Frau mit Kletterhelm und winkt. Unten auf einem Felsvorsprung steht ein Brett. #sprecher:erzaehler
+Am Canyonrand steht eine Frau mit Kletterhelm und winkt. Sie zeigt hinunter in die Schlucht. #sprecher:erzaehler
 Juniper. Wir Kletterer spielen hier Drei-Schach. #sprecher:juniper #stimmung:laechelt
 Wer dreimal Schach gibt, gewinnt. #sprecher:juniper #stimmung:laechelt
 Bei jedem Schach rufen wir laut. Wenn das dritte Echo verklungen ist, ist Schluss. #sprecher:juniper #stimmung:laechelt
@@ -96,7 +96,7 @@ Eine Partie? Das Brett steht unten am Vorsprung, das Echo ist umsonst. #sprecher
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegPinewoodGhostTafelVersucht: Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler}
-An einem Pfosten am Canyonrand hängt eine Tafel mit drei Diagrammen: „Ein Schach mit Folgen. Findest du es?“ #sprecher:erzaehler
+Am Weg über dem Canyon steht eine Tafel mit drei Diagrammen: „Ein Schach mit Folgen. Findest du es?“ #sprecher:erzaehler
 + [Die Aufgaben lösen]
     ~ beginneAufgaben("wegPinewoodGhost.tafel")
     -> END
@@ -206,10 +206,10 @@ An der Tür klebt ein Typenschild: „Prototyp Z-1, Testlabor Perfect Move. Nich
 
 === seite11 ===
 {seite11Gezaehlt:
-    Im Ölwechsel-Graben liegt nur noch Staub. #sprecher:erzaehler
+    Vor den Zapfsäulen liegt nur noch Staub. #sprecher:erzaehler
     -> END
 }
-Im alten Ölwechsel-Graben liegt eine lose Seite, kaum ölig und mit einem einzigen Schachdiagramm. #sprecher:erzaehler
+Im Staub vor den Zapfsäulen liegt eine lose Seite, kaum ölig und mit einem einzigen Schachdiagramm. #sprecher:erzaehler
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
 Mit Bleistift darunter: „Weiß hat alles entwickelt. Schwarz hat Bauern gezählt.“ #sprecher:erzaehler #brett:fund.seite11
 ~ seite11Gezaehlt = true
@@ -233,7 +233,7 @@ Eine Kletterwand mit zwei Routen ragt über die Kante. Die Griffe sind bunt, die
 -> END
 
 === wagen ===
-Ein Autowrack, rot vom Rost und vom Sand. Im Handschuhfach liegt eine Straßenkarte von 1962. #sprecher:erzaehler
+Ein Autowrack, blass vom Sand. Im Handschuhfach liegt eine Straßenkarte von 1989. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)
 

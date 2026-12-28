@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 230,
+ "nextobjectid": 231,
  "layers": [
   {
    "id": 1,
@@ -11188,7 +11188,7 @@
      "name": "kameramann",
      "type": "statist",
      "x": 1088,
-     "y": 208,
+     "y": 160,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -11207,12 +11207,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "68,13"
+       "value": "68,10"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "76,13"
+       "value": "76,10"
       },
       {
        "name": "sagt",
@@ -12974,7 +12974,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 106
+       "value": 1
       },
       {
        "name": "kollision",
@@ -12997,7 +12997,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 138
+       "value": 1
       },
       {
        "name": "kollision",
@@ -16023,6 +16023,34 @@
        "value": true
       }
      ]
+    },
+    {
+     "id": 221,
+     "name": "wsgGel3",
+     "type": "moebel",
+     "x": 1136,
+     "y": 64,
+     "width": 11,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 72
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "0,0,37,0"
+      }
+     ]
     }
    ]
   },
@@ -16037,7 +16065,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 221,
+     "id": 222,
      "name": "autobahnSued1",
      "type": "verkehr",
      "x": 896,
@@ -16070,7 +16098,7 @@
      ]
     },
     {
-     "id": 222,
+     "id": 223,
      "name": "autobahnSued2",
      "type": "verkehr",
      "x": 944,
@@ -16103,7 +16131,7 @@
      ]
     },
     {
-     "id": 223,
+     "id": 224,
      "name": "autobahnSued3",
      "type": "verkehr",
      "x": 992,
@@ -16136,7 +16164,7 @@
      ]
     },
     {
-     "id": 224,
+     "id": 225,
      "name": "autobahnSuedBusse",
      "type": "verkehr",
      "x": 1040,
@@ -16174,7 +16202,7 @@
      ]
     },
     {
-     "id": 225,
+     "id": 226,
      "name": "autobahnNord1",
      "type": "verkehr",
      "x": 1120,
@@ -16207,7 +16235,7 @@
      ]
     },
     {
-     "id": 226,
+     "id": 227,
      "name": "autobahnNord2",
      "type": "verkehr",
      "x": 1168,
@@ -16240,7 +16268,7 @@
      ]
     },
     {
-     "id": 227,
+     "id": 228,
      "name": "autobahnNord3",
      "type": "verkehr",
      "x": 1216,
@@ -16273,7 +16301,7 @@
      ]
     },
     {
-     "id": 228,
+     "id": 229,
      "name": "ausfahrtOst",
      "type": "verkehr",
      "x": 1264,
@@ -16306,7 +16334,7 @@
      ]
     },
     {
-     "id": 229,
+     "id": 230,
      "name": "auffahrtNord",
      "type": "verkehr",
      "x": 2304,

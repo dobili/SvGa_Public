@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 276,
+ "nextobjectid": 278,
  "layers": [
   {
    "id": 1,
@@ -12387,7 +12387,7 @@
      "name": "ds8Finkenzeichen",
      "type": "moebel",
      "x": 896,
-     "y": 416,
+     "y": 432,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -12396,7 +12396,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 424
+       "value": 440
       },
       {
        "name": "kollision",
@@ -17092,6 +17092,52 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "id": 276,
+     "name": "st27TreppeStein",
+     "type": "moebel",
+     "x": 912,
+     "y": 176,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 277,
+     "name": "st27TreppeStein",
+     "type": "moebel",
+     "x": 944,
+     "y": 176,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
       }
      ]
     }

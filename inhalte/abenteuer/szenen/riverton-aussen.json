@@ -25,7 +25,7 @@
     "#.................eeggggggggggggggggggggggggggggggggg..................#",
     "#................eeeggggggggggggggggggggggggggggggggg..................#",
     "eeeeeeeeeeeeeeeeeeee.....gggggggggggggggggggggg........................#",
-    "eeeeeeeeeeeeeeeeeeee.....gggggggggggggggggggggg........................#",
+    "eeeeeeeeeeeeeeeeeeee.....gggggggggggggggggggggg.................ee.....#",
     "#..............ee........gggggggggggggggggggggg.................ee.....#",
     "#..............ee........gggggggggggggggggggggg.................ee.....#",
     "#..............ee........gggggggggggggggggggggg.................ee.....#",
@@ -556,7 +556,7 @@
       "moebel": "rv12LaternePlakat",
       "feld": [33, 45],
       "vorn": true,
-      "versatz": [12, 0]
+      "versatz": [15, 0]
     },
     {
       "moebel": "rv12LaternePlakat",
@@ -1416,12 +1416,12 @@
     {
       "moebel": "mf27DachLuke",
       "auf": "handyladen",
-      "versatz": [-14, -52]
+      "versatz": [-14, -40]
     },
     {
       "moebel": "mf27DachLueftungsrohr",
       "auf": "handyladen",
-      "versatz": [16, -50]
+      "versatz": [16, -36]
     },
     {
       "moebel": "mf27DachKlimageraet",
@@ -1446,12 +1446,12 @@
     {
       "moebel": "mf27DachKlimageraet",
       "auf": "werkstatt",
-      "versatz": [-14, -26]
+      "versatz": [-8, -18]
     },
     {
       "moebel": "mf27DachLueftungsrohr",
       "auf": "werkstatt",
-      "versatz": [16, -34]
+      "versatz": [12, -20]
     },
     {
       "moebel": "mf4Busch",
@@ -1516,6 +1516,11 @@
       "moebel": "rv12Skateboard",
       "feld": [53, 33],
       "versatz": [2, 8]
+    },
+    {
+      "moebel": "cr9BordL1",
+      "feld": [50, 26],
+      "bauteil_ok": true
     }
   ],
   "ausloeser": [

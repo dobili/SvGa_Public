@@ -582,14 +582,12 @@
     {
       "moebel": "wsgPfeiler",
       "feld": [67, 6],
-      "versatz": [8, 0],
-      "vorn": true
+      "versatz": [8, 0]
     },
     {
       "moebel": "wsgPfeiler",
       "feld": [67, 8],
-      "versatz": [8, 0],
-      "vorn": true
+      "versatz": [8, 0]
     },
     {
       "moebel": "wsgPlatte",
@@ -1141,6 +1139,14 @@
     {
       "moebel": "wsgLieferroboter",
       "feld": [28, 12]
+    },
+    {
+      "moebel": "wsgGel3",
+      "feld": [71, 4],
+      "zuschnitt": [0, 0, 37, 0],
+      "kollision": false,
+      "begehbar": true,
+      "begehbar_grund": "Lückenstück am Eck, die Kante sperrt schon das Geländer daneben"
     }
   ],
   "ausloeser": [
@@ -1224,12 +1230,12 @@
     {
       "name": "kameramann",
       "typ": "statist",
-      "feld": [68, 13],
+      "feld": [68, 10],
       "eigenschaften": {
         "tun": "sucht auf der Brücke den besten Platz für ein Stativ",
         "wann": "tag",
-        "von": "68,13",
-        "bis": "76,13",
+        "von": "68,10",
+        "bis": "76,10",
         "sagt": "statist.wegIronwoodSilicon.glasbruecke.kameramann"
       }
     },

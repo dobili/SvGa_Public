@@ -28,7 +28,8 @@
       "moebel": "pd27Instrumentenwand",
       "feld": [3, 1],
       "an_wand": true,
-      "versatz": [0, 4]
+      "versatz": [0, 3],
+      "massstab": 0.85
     },
     {
       "moebel": "pd6Fenster",

@@ -881,6 +881,14 @@
     {
       "moebel": "cc4Fahrplan",
       "feld": [29, 6]
+    },
+    {
+      "moebel": "wdsPoolKakteen",
+      "feld": [7, 33]
+    },
+    {
+      "moebel": "ds12Fernschachbrief",
+      "auf": "motelTisch"
     }
   ],
   "ausloeser": [

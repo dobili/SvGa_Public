@@ -37,7 +37,7 @@ VAR kellerFallenFehlerfrei = false
 // Held bleibt auf der Straße. Danach beim ersten Mal ein Satz zur Treppe, dann der Wechsel.
 === tuer ===
 {not epilogGesehen:
-    Die Tür des leeren Ladens ist abgeschlossen. Im Schaufenster hängt das Plakat „Bald geöffnet“. #sprecher:erzaehler
+    Die Tür des leeren Ladens ist abgeschlossen. Neben dem Schaufenster steht eine Tafel: „Bald“. #sprecher:erzaehler
     -> END
 }
 {kellerclubBetreten: -> END}

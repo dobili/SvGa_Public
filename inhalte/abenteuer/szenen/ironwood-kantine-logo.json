@@ -126,7 +126,8 @@
       "moebel": "iw10Kasse",
       "feld": [6, 0],
       "auf": "ausgabe",
-      "versatz": [60, -6]
+      "versatz": [60, -6],
+      "massstab": 0.7
     },
     {
       "moebel": "ca7Muelleimer",
@@ -170,7 +171,8 @@
       "moebel": "rv5Bahnhofsuhr",
       "feld": [21, 1],
       "an_wand": true,
-      "versatz": [0, 5]
+      "versatz": [0, 4],
+      "massstab": 0.85
     },
     {
       "moebel": "cc4Fenster",

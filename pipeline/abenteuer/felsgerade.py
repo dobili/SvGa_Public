@@ -57,8 +57,8 @@ OBERGRENZEN: dict[str, int] = {
     # Wand an der Bergstraße: Die Straße läuft direkt an Fuß und Kante entlang.
     "weg-desert-summit-bergstrasse": 33,
     # Nordkante hinter der Neonreklame (an die Wand gebunden), Aussicht und Testteam am Felsriegel.
-    "weg-desert-summit-diner": 29,
-    "weg-desert-summit-diner-neon": 29,
+    "weg-desert-summit-diner": 28,
+    "weg-desert-summit-diner-neon": 28,
     # Rand der Senke am Ostende (Rastplatz und Pfad lassen eine Spalte weniger Spiel).
     "weg-maple-cedar-zedernpfad": 9,
     # Canyonwand über dem Fluss: oben der Sandsaum, unten ein Uferstreifen; Seilhaken gebunden.

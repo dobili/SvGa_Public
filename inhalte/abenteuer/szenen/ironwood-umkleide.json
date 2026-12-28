@@ -51,7 +51,8 @@
     },
     {
       "moebel": "mf5Handwaschbecken",
-      "feld": [7, 3]
+      "feld": [7, 3],
+      "versatz": [0, -5]
     },
     {
       "moebel": "iw30DuschkabinenVorhang",

@@ -704,6 +704,17 @@
       "begehbar": true,
       "begehbar_grund": "hängt über Kopfhöhe"
     },
+    "sc27TreppeStein": {
+      "ebene": "boden",
+      "quelle": "spiel/eigene/treppe_stein.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": false,
+      "richtung": "hoch",
+      "art": "treppe",
+      "zustand": "gebraucht",
+      "stil": "klassisch"
+    },
     "sc7Wimpel6": {
       "quelle": "spiel/eigene/wimpelkette_laengs_6.png",
       "breite": 96,

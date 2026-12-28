@@ -193,13 +193,13 @@ Greta's friends are sitting at the fire. Game night. #sprecher:erzaehler #szenen
 
 === tafel ===
 {wegCrossroadsPinewoodTafelBestanden:
-    On the cabin wall, written in charcoal: “Solved. Keep it up, hiker.” #sprecher:erzaehler
+    On the wooden board, written in charcoal: “Solved. Keep it up, hiker.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegCrossroadsPinewoodTafelVersucht: Your marks from the last attempt are still on the slate. It isn't fully solved. #sprecher:erzaehler}
-A slate hangs on the cabin wall: “Three positions. Calculate first, then move. Like hiking.” #sprecher:erzaehler
+A wooden board stands by the path: “Three positions. Calculate first, then move. Like hiking.” #sprecher:erzaehler
 {not abschiedGesehen:
     Two moves ahead. What does he answer, what do I play then? #sprecher:ambrose #stimmung:nachdenklich
     Calculate it to the end, {held}. #sprecher:ambrose #stimmung:nachdenklich
@@ -339,10 +339,10 @@ A square is burned into her base. #sprecher:erzaehler
 
 === kreide4 ===
 {kreide4Gefunden:
-    The chalk knight on the cabin is still there. Someone has gone over it again. #sprecher:erzaehler
+    The chalk knight on the stone slab is still there. Someone has gone over it again. #sprecher:erzaehler
     -> END
 }
-A chalk knight is drawn on the wall of the lumberjack's cabin. Underneath, small: “K4. If you know the word, you're in.” #sprecher:erzaehler
+A chalk knight is drawn on the stone slab in front of the lumberjack's cabin. Underneath, small: “K4. If you know the word, you're in.” #sprecher:erzaehler
 At the very bottom a small arrow, and next to it: “Capital.” #sprecher:erzaehler
 {not abschiedGesehen:
     That knight again. It travels faster than we do. #sprecher:ambrose #stimmung:laechelt

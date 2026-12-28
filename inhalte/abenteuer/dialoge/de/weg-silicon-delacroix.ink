@@ -376,10 +376,10 @@ Mit Bleistift darunter: „Der Läufer auf b5 fragt, der Bauer auf a6 fragt zur�
 
 === finch_turm_a ===
 {finchTurmAGefunden:
-    Im Kasten liegen nur noch die Rettungsringe. #sprecher:erzaehler
+    In der Kiste liegen nur noch die Rettungswesten. #sprecher:erzaehler
     -> END
 }
-Am Kasten der Rettungsringe klebt ein kleiner Fink aus Blech. Hinter dem Deckel liegt ein weißer Turm aus Buchsbaum. #sprecher:erzaehler
+An der Kiste mit den Rettungswesten klebt ein kleiner Fink aus Blech. Unter dem Deckel liegt ein weißer Turm aus Buchsbaum. #sprecher:erzaehler
 Unter dem Turm ist ein Feld eingebrannt. #sprecher:erzaehler
 ~ finchTurmAGefunden = true
 ~ finchFiguren = finchFiguren + 1

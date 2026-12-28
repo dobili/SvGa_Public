@@ -176,13 +176,13 @@ The captains played it here while they waited for better weather. The king has t
 
 === tafel ===
 {wegGhostCapitalTafelBestanden:
-    Someone has drawn a lighthouse in chalk on the board at the pier. Below it: “Solved.” #sprecher:erzaehler
+    Someone has drawn a lighthouse in chalk on the board by the shore path. Below it: “Solved.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegGhostCapitalTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
-A board with three diagrams hangs at the pier: “In the endgame the king is a piece. Bring it forward!” #sprecher:erzaehler
+A board with three diagrams stands by the shore path: “In the endgame the king is a piece. Bring it forward!” #sprecher:erzaehler
 + [Solve the puzzles]
     ~ beginneAufgaben("wegGhostCapital.tafel")
     -> END
@@ -194,7 +194,7 @@ A board with three diagrams hangs at the pier: “In the endgame the king is a p
     The stand in the keeper's house is empty. #sprecher:erzaehler
     -> END
 }
-In the keeper's house an old lens of thick glass stands on a stand, as big as a plate. #sprecher:erzaehler
+In the keeper's house an old lens of thick glass stands on a stand, almost as big as a child. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     A man with a netting needle stands in the doorway and comes in. #sprecher:erzaehler #gehe:abeWaerterhaus>held
@@ -320,7 +320,7 @@ At the foot of the lighthouse stands a sign: “July 20. World Chess Day at the 
 === odette_erstes ===
 ~ odetteGetroffen = true
 ~ odetteAmSee = true
-In front of the RV an old lady sits in a folding chair and laughs when she sees you. #sprecher:erzaehler
+Next to the bench stands an old lady who laughs when she sees you. #sprecher:erzaehler
 Odette Finch. My RV is called Gambit, and I'm waiting here for someone to find my pieces. #sprecher:odette #stimmung:laechelt
 -> odette_hinweis
 

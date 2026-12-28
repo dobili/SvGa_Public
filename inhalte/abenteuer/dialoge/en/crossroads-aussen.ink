@@ -79,7 +79,7 @@ Mae wrote: she and Dex are at Pinewood Camp, up the long-distance trail into the
 }
 // Kapitel 53 (Roman): Slick redet langsamer und lässt Platz zwischen den Sätzen.
 ~ slickCrossroadsGetroffen = true
-On the diner steps, someone is sitting and talking at three kids with a folding board. Thinner now, more tanned. #sprecher:erzaehler
+In front of the diner, someone is sitting on the asphalt, talking at a girl. Thinner now, more tanned. #sprecher:erzaehler
 … and I say, walls are for people who are scared of weather … #sprecher:slick #stimmung:lacht
 He sees you and waves with both arms without getting up. #sprecher:erzaehler
 Maple Falls! #sprecher:slick #stimmung:froh
@@ -111,7 +111,7 @@ You nod. The knight belongs on the stone. #sprecher:erzaehler
     -> END
 }
 ~ miraCrossroadsGetroffen = true
-Mira sits cross-legged on the curb, three boards in front of her, playing against herself. A different opening on every board. #sprecher:erzaehler #musik:mira
+Mira sits cross-legged next to the curb, three boards beside her, playing against herself. A different opening on every board. #sprecher:erzaehler #musik:mira
 You. Again. #sprecher:mira #stimmung:ernst
 Now. #sprecher:mira #stimmung:ernst
 * [“After we eat.”]
@@ -160,7 +160,7 @@ Your mother said it should stand where people can see it. #sprecher:bigJoe #stim
 === rosie ===
 {not rosieCrossroadsGetroffen:
     ~ rosieCrossroadsGetroffen = true
-    Next to the diner, a dented turquoise truck is steaming. Rosie waves a spatula. #sprecher:erzaehler
+    In the parking lot, a dented red-and-white food truck is steaming. Rosie waves a spatula. #sprecher:erzaehler
     From the cab you can hear Dash and Buck arguing. Neither listens to the other, and both sound happy. #sprecher:erzaehler
     Where there are chess players, there's hunger. I learned that in Silicon Bay. #sprecher:rosie #stimmung:froh
 - else:
@@ -178,10 +178,10 @@ Your mother said it should stand where people can see it. #sprecher:bigJoe #stim
     -> END
 }
 ~ coachCrossroadsGetroffen = true
-Someone whistles in front of the diner. Two fingers. #sprecher:erzaehler #klang:pfiff
+Someone whistles in the parking lot. Two fingers. #sprecher:erzaehler #klang:pfiff
 You know that whistle. #sprecher:erzaehler
-Coach Delgado is counting heads next to a school bus. Sam, two younger kids. #sprecher:erzaehler
-And a seventeen-year-old with a bike on the roof rack, pretending she's not with them. #sprecher:erzaehler
+Coach Delgado is counting heads in front of a school bus. Sam, two younger kids, all behind the windows already. #sprecher:erzaehler
+And a seventeen-year-old in the last row, pretending she's not with them. #sprecher:erzaehler
 Carla's playing board three. She said just this once. #sprecher:juno #stimmung:froh
 She said it three times. #sprecher:juno #stimmung:froh
 Board four! You're on a poster! #sprecher:coachDelgado #stimmung:lacht

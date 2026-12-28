@@ -218,7 +218,7 @@ Unentschieden! Volltanken reicht nicht, du musst auch losfahren – noch mal? #s
 {
 - nadelDesertSprings > 0 and not abendMotelGesehen: -> abend_motel
 - else:
-    {~Am Motel „Zur Quelle“ summt die Leuchtschrift. Zwei Buchstaben fehlen.|Vor dem Motel steht ein Liegestuhl. Auf dem Tisch daneben ein Fernschachbrief mit Briefmarken aus aller Welt.} #sprecher:erzaehler
+    {~Am Motel „Zur Quelle“ summt die Leuchtschrift. Der gelbe Pfeil flackert.|Vor dem Motel steht ein Liegestuhl. Auf dem Tisch daneben ein Fernschachbrief mit Briefmarken aus aller Welt.} #sprecher:erzaehler
     -> END
 }
 

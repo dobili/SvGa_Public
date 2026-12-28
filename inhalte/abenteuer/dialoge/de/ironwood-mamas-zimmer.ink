@@ -130,7 +130,7 @@ Was sonst. #sprecher:ambrose #stimmung:laechelt
     -> END
 }
 ~ medailleGesehen = true
-An der Wand hängt eine Medaille an einem blauen Band. Silber. #sprecher:erzaehler
+Am Schrank hängt eine Medaille an einem blauen Band. Silber. #sprecher:erzaehler
 {ambroseDa():
     Silber. Eine Niederlage, die man aufhängt, ist eine mutige. #sprecher:ambrose #stimmung:laechelt
 }

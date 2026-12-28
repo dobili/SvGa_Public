@@ -14,6 +14,8 @@ Regeln (nur Außenkarten):
 - ``kegel``: gekaufte Kegelbäume (runde Kegel ohne Zweigspitzen, ``KEGEL``) in Nadelwald, Gebirge
   und am Waldrand; sie wirken wie Büsche, Ersatz sind die Gemini-Nadelbäume (``natur.json``, Einträge
   mit ``flora``).
+- ``imwasser``: Der Stamm eines Baums steht auf einem Wasserfeld (Kartenblick 27.12.2026, zwei Fichten
+  im Bach des Zedernwalds); Sumpfbäume dürfen das.
 Art einer Pflanze: Katalogfeld ``flora`` (nadelbaum, laubbaum, sumpfbaum, palme, kaktus, totholz),
 sonst aus dem Namen (``art_von``). Landschaft: ``LANDSCHAFT`` je Karte, sonst je Ort.
 Aufruf: ``python -m pipeline.abenteuer.natur [--alle] [--bericht ORDNER] [--messen PRIVAT]``;
@@ -84,6 +86,7 @@ NAMENSARTEN = [
 KEGEL = re.compile(r"Camping_16x16_Tree_(182|206|230)|City_Props_16x16_Tree_5\.", re.I)
 # (Szenenanfang, Möbel) → Grund.
 AUSNAHMEN: dict[tuple[str, str], str] = {}
+WASSER, STAMMHOEHE = "~", 5  # Rasterzeichen; so viele Pixel über der Bildunterkante steht der Stamm
 FUSSREIHEN, GRUEN_ANTEIL, GRUEN_BREIT = 3, 0.5, 0.45
 GRUEN_VON, GRUEN_BIS, HELL_AB, SATT_AB, DECKEND_AB = 65, 170, 0.22, 0.15, 40
 PFLANZENARTEN = {"baum", "busch", "pflanze", "blume", "hecke", "stein", "fels"}
@@ -130,6 +133,13 @@ def fussboden(szene: dict, zeilen: list[str], stueck: dict, angabe: dict, rahmen
     return klassen.most_common(1)[0][0]
 
 
+def im_wasser(zeilen: list[str], stueck: dict) -> bool:
+    """Ob die Mitte des Stamms auf Wasser steht. Beispiel: Fichte [38, 0] im Zedernwald (alt) → True."""
+    x = int(stueck["x"] + stueck["breite"] / 2) // 16
+    y = int(stueck["y"] + stueck["hoehe"] - STAMMHOEHE) // 16
+    return 0 <= y < len(zeilen) and 0 <= x < len(zeilen[y]) and zeilen[y][x] == WASSER
+
+
 def gewaechse(szene: dict, katalog: dict, rahmen: dict) -> list[dict]:
     """Alle Gewächse der Szene: Name, Pflanzenart, Feld, Grasfuß, Boden unter dem Fuß."""
     zeilen = raster(szene)
@@ -143,12 +153,13 @@ def gewaechse(szene: dict, katalog: dict, rahmen: dict) -> list[dict]:
         boden = None if s["id"] in ohne else fussboden(szene, zeilen, s, angabe, rahmen)
         feld = (int(s["x"]) // 16, int(s["y"] + s["hoehe"] - 1) // 16)
         liste.append({"name": s["name"], "art": art, "feld": feld, "gras": grasfuss(angabe), "boden": boden,
+                      "wasser": im_wasser(zeilen, s),
                       "kegel": bool(KEGEL.search(angabe.get("quelle", "")))})  # fmt: skip
     return liste
 
 
 def pruefe_szene(name: str, szene: dict, katalog: dict, rahmen: dict) -> list[str]:
-    """Befunde einer Außenkarte (graskreis, klima, kegel, nadelanteil)."""
+    """Befunde einer Außenkarte (graskreis, klima, imwasser, kegel, nadelanteil)."""
     if szene.get("art") != "aussen":
         return []
     land = landschaft(szene["karte"])
@@ -161,6 +172,8 @@ def pruefe_szene(name: str, szene: dict, katalog: dict, rahmen: dict) -> list[st
             befunde.append(f"graskreis: {g['name']} steht mit Graskreis auf {g['boden']} bei {g['feld']}")
         if g["art"] in verboten:
             befunde.append(f"klima: {g['name']} ({g['art']}) gehört nicht in {land} bei {g['feld']}")
+        if g["wasser"] and g["art"] in ("nadelbaum", "laubbaum"):
+            befunde.append(f"imwasser: {g['name']} steht mit dem Stamm im Wasser bei {g['feld']}")
         if g["kegel"] and mindestens > 0:
             befunde.append(
                 f"kegel: {g['name']} ist ein gekaufter Kegelbaum (wirkt wie ein Busch) bei {g['feld']}"

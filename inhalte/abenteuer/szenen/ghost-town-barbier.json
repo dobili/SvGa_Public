@@ -92,7 +92,8 @@
     {
       "moebel": "gt7Bild",
       "feld": [6, 1],
-      "an_wand": true
+      "an_wand": true,
+      "versatz": [-5, 0]
     },
     {
       "moebel": "gt14Spinnennetz",

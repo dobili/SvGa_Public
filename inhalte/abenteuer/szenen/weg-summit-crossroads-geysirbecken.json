@@ -696,7 +696,7 @@
     },
     {
       "moebel": "cr8Finkenzeichen",
-      "feld": [15, 63],
+      "feld": [19, 62],
       "vorn": true,
       "versatz": [0, 0]
     },
@@ -1501,11 +1501,11 @@
     },
     {
       "name": "spurPM5",
-      "feld": [18, 60]
+      "feld": [23, 62]
     },
     {
       "name": "finchBauerD",
-      "feld": [15, 63]
+      "feld": [19, 62]
     },
     {
       "name": "geysirAusbruch",

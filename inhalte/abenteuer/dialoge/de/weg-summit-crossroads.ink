@@ -252,13 +252,13 @@ Noch eine? Der Wind legt sich so schnell nicht. #sprecher:rayCastillo #stimmung:
 
 === tafel ===
 {wegSummitCrossroadsTafelBestanden:
-    Auf der Tafel am Steg steht: „Gelöst. Erst zählen, dann schlagen.“ #sprecher:erzaehler
+    Auf der Tafel am Rangerhaus steht: „Gelöst. Erst zählen, dann schlagen.“ #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegSummitCrossroadsTafelVersucht: Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler}
-Am Holzsteg hängt eine Tafel der Ranger: „Vorher zählen. Drei Stellungen, bevor der Geysir kommt.“ #sprecher:erzaehler
+Neben dem Rangerhaus steht eine Tafel: „Vorher zählen. Drei Stellungen, bevor der Geysir kommt.“ #sprecher:erzaehler
 {not abschiedGesehen:
     Die Ranger fragen, was ich dich auf dem Dachboden gefragt habe. Du brauchst mich dafür nicht mehr. #sprecher:ambrose #stimmung:nachdenklich
 }
@@ -272,10 +272,10 @@ Am Holzsteg hängt eine Tafel der Ranger: „Vorher zählen. Drei Stellungen, be
 
 === bisons ===
 {bisonsGewartet:
-    Die Bisons grasen jetzt neben dem Steg. Einer hebt den Kopf und kaut weiter. #sprecher:erzaehler
+    Die Bisons stehen noch neben dem Steg. Einer hebt den Kopf und kaut weiter. #sprecher:erzaehler
     -> END
 }
-Mitten auf dem Steg stehen drei Bisons. Sie sehen dich an. #sprecher:erzaehler
+Dicht am Steg stehen drei Bisons. Sie sehen dich an. #sprecher:erzaehler
 Sie gehen nicht weg. #sprecher:erzaehler
 + [Warten]
     ~ bisonsGewartet = true
@@ -292,11 +292,11 @@ Sie gehen nicht weg. #sprecher:erzaehler
 
 === fund_bisonhaar ===
 {bisonhaarGefunden:
-    Am Zaun hängt nur noch Dampf. #sprecher:erzaehler
+    Im Gras liegt nichts mehr. #sprecher:erzaehler
     -> END
 }
 ~ bisonhaarGefunden = true
-Am Zaun hängt ein dickes Büschel braunes Fell. #sprecher:erzaehler
+Im Gras neben dem Weg liegt ein dickes Büschel braunes Fell. #sprecher:erzaehler
 {not abschiedGesehen:
     Ein Tier, das niemandem ausweicht. Das nenne ich Haltung. #sprecher:ambrose #stimmung:laechelt
 }
@@ -308,10 +308,10 @@ Am Zaun hängt ein dickes Büschel braunes Fell. #sprecher:erzaehler
 === sturmkeller ===
 {varianteEntenschachGelernt:
     {tageszeit == "abend" or tageszeit == "nacht":
-        Die Klappe zum Sturmkeller steht offen. Unten ist es dunkel, der Keller ist leer. Abends spielt man drüben am Geysir. #sprecher:erzaehler
+        Die Klappe zum Sturmkeller ist nicht verriegelt. Unten ist es dunkel, der Keller ist leer. Abends spielt man drüben am Geysir. #sprecher:erzaehler
         -> END
     }
-    Die Klappe zum Sturmkeller steht offen. Unten ein Tisch, ein Brett und eine Holzente. #sprecher:erzaehler
+    Die Klappe zum Sturmkeller ist nicht verriegelt. Unten ein Tisch, ein Brett und eine Holzente. #sprecher:erzaehler
     + [Hinuntersteigen und mit Ray spielen]
         -> ray_angebot
     + [Weitergehen]
@@ -340,7 +340,7 @@ Der Steg führt zurück, bergauf nach Summit City. #sprecher:erzaehler
 }
 ~ geysirblitzGesehen = true
 // Plausibilität Nebenquests (11.12.2026): Auf den Bänken sitzt niemand; die Klasse ist bei Lehrerin und Bus (Statisten weiter oben).
-Auf der Plattform am großen Geysir liegen Bretter auf den leeren Bänken; die Sommerklasse aus der Schule sammelt sich gerade bei ihrer Lehrerin. Eine Rangerin steht mit der Uhr davor. #sprecher:erzaehler
+Auf der Plattform am großen Geysir sind die Bänke leer; die Sommerklasse aus der Schule ist schon auf dem Weg zum Bus. Eine Rangerin steht mit der Uhr davor. #sprecher:erzaehler
 {not bellVorgestellt:
     ~ bellVorgestellt = true
     Ich bin Bell, die Rangerin hier. Du kommst genau richtig. #sprecher:bell #stimmung:froh
@@ -384,7 +384,7 @@ Bell steckt dir ein Abzeichen aus Messing an die Jacke. #sprecher:erzaehler
     Am Infobrett hängt der Antrag noch. Jemand hat einen Bison daneben gemalt. #sprecher:erzaehler
     -> END
 }
-Am Infobrett des Rangerhäuschens hängt ein Antrag mit dem Logo von Perfect Move: „Kühlung für Rechenzentrum Summit. Entnahme von Geysirwasser.“ Quer darüber steht in roter Schrift: „Abgelehnt.“ #sprecher:erzaehler
+Am Infobrett neben dem Steg hängt ein Antrag mit dem Logo von Perfect Move: „Kühlung für Rechenzentrum Summit. Entnahme von Geysirwasser.“ Quer darüber steht in roter Schrift: „Abgelehnt.“ #sprecher:erzaehler
 {not bellVorgestellt:
     ~ bellVorgestellt = true
     Neben dir bleibt eine Rangerin mit breitem Hut stehen. Auf ihrem Namensschild steht „Bell“. #sprecher:erzaehler
@@ -403,7 +403,7 @@ Am Infobrett des Rangerhäuschens hängt ein Antrag mit dem Logo von Perfect Mov
     Unter dem Steg ist nur noch warmer Sinter. #sprecher:erzaehler
     -> END
 }
-Am Pfosten des Stegs ist ein Fink aus Kreide gemalt. Darunter, im Schatten der Bohlen, liegt ein weißer Bauer aus Buchsbaum. #sprecher:erzaehler
+Auf den Bohlen des Stegs ist ein Fink aus Kreide gemalt. Darunter, im Schatten, liegt ein weißer Bauer aus Buchsbaum. #sprecher:erzaehler
 Unter seinem Fuß ist ein Feld eingebrannt. #sprecher:erzaehler
 ~ finchBauerDGefunden = true
 ~ finchFiguren = finchFiguren + 1

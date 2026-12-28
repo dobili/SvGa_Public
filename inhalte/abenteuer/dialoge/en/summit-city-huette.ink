@@ -451,7 +451,7 @@ Ward bought the notebook years ago at the used bookstore in Desert Springs. The 
 }
 * [Look outside]
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 5): Hinaussehen: der Held geht ans neue Fenster in der Nordwand.
-- {victorKriseGesehen or drachenfestVorbei:Down in the valley the lanterns from the festival are still hanging.|Down in the valley fireworks rise, green, in the shape of something with wings.} #sprecher:erzaehler #gehe:held>4,2
+- {victorKriseGesehen or drachenfestVorbei:Down on the square the pennants from the festival are still hanging.|Down in the valley fireworks rise, green, in the shape of something with wings.} #sprecher:erzaehler #gehe:held>4,2
 {not abschiedGesehen and not victorKriseGesehen:
     A dragon on the board. Queen and knight in one piece. #sprecher:ambrose #stimmung:lacht
     In my day they would have thrown me out of the coffeehouse for that. Marvelous. #sprecher:ambrose #stimmung:lacht
@@ -695,7 +695,7 @@ An empty hook on the wall. Whatever once hung here, Ward has taken down. #sprech
 -> END
 
 === teekanne ===
-On the round table stands a teapot, still warm. Next to it a board on which a game is waiting. #sprecher:erzaehler
+On the round table stands a board on which a game is waiting. The teapot on the dresser is still warm. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)
 

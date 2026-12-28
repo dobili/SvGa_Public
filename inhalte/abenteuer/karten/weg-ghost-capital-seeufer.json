@@ -14725,15 +14725,15 @@
      "type": "moebel",
      "x": 48,
      "y": 224,
-     "width": 27,
-     "height": 27,
+     "width": 29,
+     "height": 26,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 243
+       "value": 242
       },
       {
        "name": "kollision",
@@ -14743,7 +14743,7 @@
       {
        "name": "massstab",
        "type": "float",
-       "value": 0.85
+       "value": 0.8
       },
       {
        "name": "maske",
@@ -14753,7 +14753,7 @@
       {
        "name": "maske_fein",
        "type": "string",
-       "value": "......../......../......../..###.../..###.#./##...#../##...#../........"
+       "value": "......../......../......../..###.../..###.../##...#../......../........"
       }
      ]
     },

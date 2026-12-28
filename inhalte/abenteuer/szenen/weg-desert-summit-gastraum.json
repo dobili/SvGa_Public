@@ -111,7 +111,11 @@
     {
       "moebel": "mf5Hocker",
       "feld": [9, 5],
-      "versatz": [-32, 3]
+      "versatz": [-32, 3],
+      "figur_davor": {
+        "feld": [7, 6],
+        "hinweis": "Der Fernfahrer sitzt auf dem Hocker, die Beine des Hockers gehören unter ihn (Kartenblick 27.12.2026)"
+      }
     },
     {
       "moebel": "mf14TellerPfannkuchen",

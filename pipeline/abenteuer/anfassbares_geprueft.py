@@ -7,7 +7,11 @@ _FEST = (
     "Drachenfest: zwanzig Bretter auf Bierbänken rund um den Brunnen (Text 096); gespielt wird an Sols "
     "Drachentisch (Figur solFest), die übrigen Bretter sind Kulisse des Fests"
 )
+_MIRA = "Miras drei Bretter neben ihr am Bordstein; sie spielt daran, angesprochen wird Mira (27.12.2026)"
 GEPRUEFT: dict[str, str] = {
+    "crossroads.aussen ccSchachbrettKlein 33,28": _MIRA,
+    "crossroads.aussen ccSchachbrettKlein 33,29": _MIRA,
+    "crossroads.aussen ccSchachbrettKlein 33,30": _MIRA,
     "jahrmarkt.festplatz n6Schachautomat 20,14": (
         "Der Schachautomat hat seinen eigenen Dialog-Auslöser schachautomat vor dem Tresen (20, 17), "
         "außerhalb des Suchfensters; der Getränkeautomaten-Auslöser dingAutomat1 passte nicht zum Bild "
@@ -75,6 +79,9 @@ GEPRUEFT: dict[str, str] = {
     # Vorderkante der Theke, eine Reihe unter dem Suchfenster.
     "ironwood.kantine iw10Kasse 7,5": (
         "Der Ansehen-Auslöser dingKasse1 liegt an der Vorderkante der Ausgabe (8, 8), direkt vor der Kasse"
+    ),
+    "siliconBay.kellerclub mf2SchachbrettFiguren 7,7": (
+        "Novas Brett: Gespielt wird über Nova, die davor sitzt; angesprochen wird sie (27.12.2026)."
     ),
     "siliconBay.eisenwaren rv5Kasse 5,4": (
         "Man spricht den alten Herrn an der Theke an: Auslöser eisenwaren davor (6, 7)"

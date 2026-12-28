@@ -91,7 +91,7 @@ An den Hauswänden läuft in Hüfthöhe ein blasser brauner Rand entlang, von Ha
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 31): die Ruine hat ein eingebrochenes Dach mit Planen und vernagelte Fenster.
 Weiter vorn am Kai steht ein Haus mit eingebrochenem Dach, Planen darüber, die Fenster vernagelt. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): Die Ruine (pd18MusikhausRuine, S3) hat kein Schild mehr, nur zwei Schrauben; das Schild lehnt drinnen (port-delacroix-musikhaus.ink).
-Über dem Eingang stecken nur noch zwei krumme Schrauben. Das Schild ist abgefallen; drinnen lehnt es an der Wand. #sprecher:erzaehler
+Über dem Eingang stecken nur noch zwei krumme Schrauben. Das Schild ist abgefallen; drinnen liegt es zwischen den Brettern. #sprecher:erzaehler
 Das Musikhaus. Mein Vater hat die Orgel darin gestimmt. #sprecher:ambrose #stimmung:fern
 Ich habe unter der Empore gesessen und gewartet, bis er fertig war. #sprecher:ambrose #stimmung:fern
 * [Warten]
@@ -416,7 +416,7 @@ Karten hab ich auch. Der Erlös geht ins Musikhaus. #sprecher:arceneaux #stimmun
 ~ bayouOffen = musikhausOffen and (hatGummistiefel or nadelSummitCity > 0)
 {
 - not musikhausOffen:
-    Am Kai liegt ein Luftboot unter einer Plane. Auf einem Zettel: „Bayoufahrten und Nebelschach im Morgennebel, wenn das Musikhaus wieder offen ist.“ Darunter ein gemalter Propeller. #sprecher:erzaehler
+    Am Weg in den Bayou steckt ein Zettel an einem Baum: „Bayoufahrten und Nebelschach im Morgennebel, wenn das Musikhaus wieder offen ist.“ Darunter ein gemalter Propeller. #sprecher:erzaehler
 - not bayouOffen:
     Der Marschpfad steht unter Wasser. Ohne Gummistiefel kommst du hier nicht weiter. #sprecher:erzaehler
 - else:

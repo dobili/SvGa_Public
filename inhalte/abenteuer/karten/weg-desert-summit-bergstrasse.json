@@ -16187,26 +16187,21 @@
      "name": "wds6Warnschild",
      "type": "moebel",
      "x": 512,
-     "y": 1875,
+     "y": 1856,
      "width": 16,
-     "height": 29,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1896
+       "value": 1880
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "zuschnitt",
-       "type": "string",
-       "value": "0,0,0,3"
       }
      ]
     },
@@ -16224,7 +16219,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 1
+       "value": 1400
       },
       {
        "name": "kollision",

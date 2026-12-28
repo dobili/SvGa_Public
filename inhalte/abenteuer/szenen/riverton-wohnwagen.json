@@ -27,20 +27,23 @@
     {
       "moebel": "rv30PokalDoseRot",
       "auf": "bord",
-      "versatz": [-13, -3],
-      "wenn": "nicht dosenEingepackt"
+      "versatz": [-14, -3],
+      "wenn": "nicht dosenEingepackt",
+      "massstab": 0.8
     },
     {
       "moebel": "rv30PokalDoseBlau",
       "auf": "bord",
-      "versatz": [2, -3],
-      "wenn": "nicht dosenEingepackt"
+      "versatz": [-2, -3],
+      "wenn": "nicht dosenEingepackt",
+      "massstab": 0.8
     },
     {
       "moebel": "rv30PokalDoseGruen",
       "auf": "bord",
-      "versatz": [11, -3],
-      "wenn": "nicht dosenEingepackt"
+      "versatz": [9, -3],
+      "wenn": "nicht dosenEingepackt",
+      "massstab": 0.8
     },
     {
       "moebel": "rv37KartonOffen",

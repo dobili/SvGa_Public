@@ -9,7 +9,7 @@ Lesetext übersetzt), daran ändert die Regel nichts.
 Die Regel im Einzelnen:
 - Englisch (NAMEN): Ortsschilder, Bahnhofsnamen, Laden-, Firmen- und Gebäudeschilder, Werbung und
   Alltagsschilder der Welt („FOR SALE“, „VACANCY“). Port Delacroix darf französisch heißen, wie im
-  Dialog („MUSIQUE“, „DEPUIS 1889“), London 1851 ist englisch.
+  Dialog („MAISON DE MUSIQUE“, „CLUB D'ÉCHECS 1889“), London 1851 ist englisch.
 - Deutsch (HINWEISE): Sperren („GESPERRT“), Plakate zu Ereignissen der Geschichte (Meisterschaft,
   Flohmarkt, Diplomtag, Ankündigung „BALD“), Lehrsätze („ERST ZÄHLEN“), der Fahrplan und Wegweiser
   zu einem Questziel („ZUR SCHLEUSE“).
@@ -50,7 +50,7 @@ NAMEN = frozenset(
         "KIOSK", "LANE", "LAUNDROMAT", "LIVERY", "LODGE", "LONG", "MAISON DE", "MAPLE FALLS",
         "MISTAKES", "MOTEL",
         "MOVE", "MUSEUM",
-        "MUSIC", "MUSIQUE", "WHITLOCK-DUVAL", "1826", "ROSIES",
+        "MUSIC", "MUSIQUE", "MAISON DE MUSIQUE", "CLUB D'ÉCHECS 1889", "WHITLOCK-DUVAL", "1826", "ROSIES",
         "DARLENE'S", "ING'S",
         "CAFETERIA", "IN THE FORMER", "NO MORE", "NOW HERE", "OBSERVATORY", "OFFICE", "OPENING JANUARY",
         "OUTFITTERS", "PERFECT", "PERFECT MOVE",

@@ -107,7 +107,7 @@ VAR amplatz = true
 
 === bot_herr_kuehn_erst ===
 ~ getroffenBotHerrKuehn = true
-A man with a pencil behind his ear is bent over a blueprint. #sprecher:erzaehler
+A man with a pencil behind his ear is bent over an old map. #sprecher:erzaehler
 Kühn, architect. I build houses, move by move. #sprecher:botHerrKuehn #stimmung:laechelt
 Every piece gets its best square, like every room gets its window. I like to plan far ahead. #sprecher:botHerrKuehn #stimmung:laechelt
 Only when something cracks do I sometimes look too late. My daughter Fiona says I miss tactics like cracks in the plaster. #sprecher:botHerrKuehn #stimmung:laechelt

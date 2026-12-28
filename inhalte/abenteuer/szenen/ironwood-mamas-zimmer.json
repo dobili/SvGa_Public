@@ -113,11 +113,12 @@
       "feld": [10, 1],
       "an_wand": true,
       "id": "rahmen2001",
-      "versatz": [0, 4]
+      "versatz": [0, -3]
     },
     {
       "moebel": "mf2Kleiderschrank",
-      "feld": [11, 1]
+      "feld": [11, 1],
+      "id": "kleiderschrank"
     },
     {
       "moebel": "mf14SchreibtischLeer",
@@ -157,6 +158,11 @@
     {
       "moebel": "iw17Garderobenschrank",
       "feld": [1, 7]
+    },
+    {
+      "moebel": "iw27Medaille",
+      "versatz": [4, 6],
+      "auf": "kleiderschrank"
     }
   ],
   "ausloeser": [
@@ -173,7 +179,7 @@
     },
     {
       "name": "medaille",
-      "feld": [10, 9]
+      "feld": [12, 4]
     },
     {
       "name": "partieformular2001",

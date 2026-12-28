@@ -38,7 +38,7 @@
     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#",
-    "#.........aaaaaa..................aa...........................#",
+    "#.........aaaaaa.................aaaa..........................#",
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......aa...........................#",
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......kk...........................#",
     "#.aaaaaaaaaaaaaaaaaaaaaaaaa.......kk...........................#",
@@ -1222,6 +1222,18 @@
       "moebel": "ccZaun",
       "feld": [63, 26],
       "versatz": [0, 2]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "feld": [33, 30]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "feld": [33, 28]
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "feld": [33, 29]
     }
   ],
   "ausloeser": [

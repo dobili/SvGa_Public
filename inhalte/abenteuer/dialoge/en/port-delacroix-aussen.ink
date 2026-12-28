@@ -91,7 +91,7 @@ Along the walls of the houses, at hip height, runs a faded brown mark, from hous
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 31): die Ruine hat ein eingebrochenes Dach mit Planen und vernagelte Fenster.
 Further along the quay stands a house with a caved-in roof, tarps over it, the windows boarded up. #sprecher:erzaehler #schwenk:pd18MusikhausRuine
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 32): das Schild „MAISON DE MUSIQUE“ hängt im Bild über der Tür (Bildwunsch: Ruine ohne Schild, dann der alte Satz).
-Above the entrance only two bent screws are left. The sign has fallen off; inside, it leans against the wall. #sprecher:erzaehler
+Above the entrance only two bent screws are left. The sign has fallen off; inside, it lies among the planks. #sprecher:erzaehler
 The music hall. My father tuned the organ in there. #sprecher:ambrose #stimmung:fern
 I used to sit under the gallery and wait until he was finished. #sprecher:ambrose #stimmung:fern
 * [Wait]
@@ -413,7 +413,7 @@ I've got cards too. The proceeds go to the music hall. #sprecher:arceneaux #stim
 ~ bayouOffen = musikhausOffen and (hatGummistiefel or nadelSummitCity > 0)
 {
 - not musikhausOffen:
-    An airboat lies under a tarp at the quay. A note says: “Bayou trips and Fog Chess in the morning mist, once the music hall is open again.” Below it, a little painted propeller. #sprecher:erzaehler
+    On the path into the bayou a note is stuck to a tree: “Bayou trips and Fog Chess in the morning mist, once the music hall is open again.” Below it, a little painted propeller. #sprecher:erzaehler
 - not bayouOffen:
     The marsh path is under water. Without rubber boots you won't get any further. #sprecher:erzaehler
 - else:

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 188,
+ "nextobjectid": 189,
  "layers": [
   {
    "id": 1,
@@ -17382,7 +17382,7 @@
     },
     {
      "id": 132,
-     "name": "mf12Zebrastreifen",
+     "name": "ca10Zebrastreifen",
      "type": "moebel",
      "x": 608,
      "y": 576,
@@ -17405,7 +17405,7 @@
     },
     {
      "id": 133,
-     "name": "mf12Zebrastreifen",
+     "name": "ca10Zebrastreifen",
      "type": "moebel",
      "x": 640,
      "y": 576,
@@ -18636,6 +18636,29 @@
        "value": true
       }
      ]
+    },
+    {
+     "id": 186,
+     "name": "ca10Zebrastreifen",
+     "type": "moebel",
+     "x": 624,
+     "y": 576,
+     "width": 32,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
     }
    ]
   },
@@ -18650,7 +18673,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 186,
+     "id": 187,
      "name": "arenastrasse",
      "type": "verkehr",
      "x": -64,
@@ -18693,7 +18716,7 @@
      ]
     },
     {
-     "id": 187,
+     "id": 188,
      "name": "arenastrasseBusse",
      "type": "verkehr",
      "x": 1328,

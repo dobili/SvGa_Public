@@ -663,9 +663,9 @@
      "name": "pd27Instrumentenwand",
      "type": "moebel",
      "x": 48,
-     "y": 20,
-     "width": 48,
-     "height": 32,
+     "y": 19,
+     "width": 41,
+     "height": 27,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -678,6 +678,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.85
       }
      ]
     },

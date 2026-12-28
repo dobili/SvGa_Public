@@ -207,7 +207,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 === lagerfeuer ===
 {
 - not ankunftCampGesehen:
-    A ring of stones with last night's embers inside. #sprecher:erzaehler
+    A ring of stones with a fire burning inside. #sprecher:erzaehler
     -> END
 - not lagerfeuerGesehen and not brueckeKanuGesehen: -> kanu_bitte
 - not lagerfeuerGesehen: -> lagerfeuer_abend
@@ -216,7 +216,7 @@ I've got a board in my backpack. Losing Chess, right now? #sprecher:ezra #stimmu
 
 === kanu_bitte ===
 ~ brueckeKanuGebeten = true
-A ring of stones with last night's embers inside. It's a long time until tonight. #sprecher:erzaehler
+A ring of stones with a small fire burning inside. It's a long time until tonight. #sprecher:erzaehler
 Dex leaves the board on the folding table and comes over to you. #sprecher:erzaehler #gehe:dex>held
 The fire's still a while off. Come out on the water, we've got a free canoe. Down by the canoes on the shore. #sprecher:dex #stimmung:froh
 -> END
@@ -333,7 +333,7 @@ You make a wish and know it won't come true. That's all right. #sprecher:erzaehl
 -> END
 
 === lagerfeuer_alltag ===
-{~The fire has burned down. A charred marshmallow lies in the embers.|Two boards are still set up by the fire. On one lies a pile of captured pieces for Bughouse.|{tageszeit == "nacht":The North Star stands above the lake. It always stays put.|Down by the lake, a paddle knocks against a canoe.}} #sprecher:erzaehler
+{~The fire crackles. A charred marshmallow lies at the edge.|Two boards are still set up by the fire. On one lies a pile of captured pieces for Bughouse.|{tageszeit == "nacht":The North Star stands above the lake. It always stays put.|Down by the lake, a paddle knocks against a canoe.}} #sprecher:erzaehler
 -> tandem_angebot
 
 === tandem_angebot ===
@@ -402,8 +402,8 @@ Another round? I just need one knight, then the board's ours. #sprecher:sam #sti
 
 === hollis_erstes_treffen ===
 ~ hollisGetroffen = true
-Under one of the giant trees stands a ranger in a broad green hat. The board sits on a root. #sprecher:erzaehler
-Above you a woodpecker is at work. #sprecher:erzaehler
+Among the firs stands a ranger in a broad green hat, a board under her arm. #sprecher:erzaehler
+Somewhere above you a woodpecker is at work. #sprecher:erzaehler
 Hollis. I only play outdoors. #sprecher:hollis #stimmung:laechelt
 I can't think indoors. #sprecher:hollis #stimmung:laechelt
 -> hollis_angebot
@@ -487,7 +487,7 @@ Want to see it? Watch for what Slick doesn't see. #sprecher:tamsin #stimmung:nac
 === kiosk ===
 {not kioskGesehen:
     ~ kioskGesehen = true
-    At the camp kiosk hang life vests, flashlights and a sign: “Lemonade 5, marshmallows 5. Nothing for bears.” #sprecher:erzaehler
+    The camp kiosk has rolls, an old scale and a note: “Lemonade 5, marshmallows 5. Nothing for bears.” #sprecher:erzaehler
 - else:
     The camp kiosk. Ezra has hung up a note: “At the lake. Money in the tin.” #sprecher:erzaehler
 }
@@ -532,7 +532,7 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
     {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing outside the cabin with the chimney, drinking cocoa from a tin mug. #sprecher:erzaehler
     Cocoa first, then whistle. Things start at eight. #sprecher:ezra #stimmung:froh
 - else:
-    {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing at the picnic table, handing sandwiches to a line of hungry kids. #sprecher:erzaehler
+    {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing by the benches, handing sandwiches to a line of hungry kids. #sprecher:erzaehler
     Lunch! At one we carry on, canoes and Losing Chess. #sprecher:ezra #stimmung:froh
 }
 -> END
@@ -543,7 +543,7 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
 {
 - tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {hollisGetroffen:Hollis|A ranger in a broad hat} is standing outside the green cabin, lacing up her boots. #sprecher:erzaehler
-    From eight I'm under the giant trees. The board waits on its root. #sprecher:hollis #stimmung:laechelt
+    From eight I'm over there among the firs. I'll bring the board. #sprecher:hollis #stimmung:laechelt
 - tageszeit == "tag":
     {hollisGetroffen:Hollis|A ranger in a broad hat} is standing by a camping chair eating an apple. #sprecher:erzaehler
     Lunch. Then back outside to the board. I only play outdoors. #sprecher:hollis #stimmung:laechelt

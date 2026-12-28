@@ -7386,8 +7386,8 @@
      "id": 10,
      "name": "seite03",
      "type": "ausloeser",
-     "x": 768,
-     "y": 368,
+     "x": 832,
+     "y": 416,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -7879,7 +7879,7 @@
       {
        "name": "tun",
        "type": "string",
-       "value": "spielt am Steintisch Falke und Bison"
+       "value": "erklärt die Regeln von Falke und Bison"
       },
       {
        "name": "wann",
@@ -7922,7 +7922,7 @@
       {
        "name": "tun",
        "type": "string",
-       "value": "denkt am Steintisch über seinen nächsten Zug nach"
+       "value": "denkt über seinen nächsten Zug nach"
       },
       {
        "name": "wann",

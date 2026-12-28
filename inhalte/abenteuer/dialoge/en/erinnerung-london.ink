@@ -73,7 +73,7 @@ You are standing in a street. Everything is brown and golden, like an old photog
 You look down at hands that aren't yours. Slender, ink-stained; the boots pinch. #sprecher:erzaehler #pause
 {not abschiedGesehen:
     The Strand. That's the name of this street. #sprecher:ambrose #stimmung:jung
-    There, the house with the sign. Go in. #sprecher:ambrose #stimmung:jung
+    There, the house with the cup on its sign. Go in. #sprecher:ambrose #stimmung:jung
     The voice comes from inside you. #sprecher:erzaehler
 }
 * [Go inside]

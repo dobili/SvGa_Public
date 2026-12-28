@@ -45,10 +45,11 @@
       "feld": [15, 4]
     },
     {
-      "moebel": "ldBild",
+      "moebel": "ld27FotoHochwasser",
       "feld": [17, 4],
       "an_wand": true,
-      "versatz": [0, -3]
+      "versatz": [0, 2],
+      "massstab": 0.9
     },
     {
       "moebel": "ld5Flaschenregal",

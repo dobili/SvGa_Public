@@ -79,7 +79,7 @@ Mae hat geschrieben: Sie und Dex sind im Pinewood Camp, den Fernwanderweg hoch i
 }
 // Kapitel 53 (Roman): Slick redet langsamer und lässt Platz zwischen den Sätzen.
 ~ slickCrossroadsGetroffen = true
-Auf den Stufen vor dem Speisewagen sitzt jemand und redet auf drei Kinder mit einem Klappbrett ein. Dünner geworden, brauner. #sprecher:erzaehler
+Vor dem Speisewagen sitzt jemand auf dem Asphalt und redet auf ein Mädchen ein. Dünner geworden, brauner. #sprecher:erzaehler
 … und ich sag, Wände sind was für Leute, die Angst vor Wetter haben … #sprecher:slick #stimmung:lacht
 Er sieht dich und winkt mit beiden Armen, ohne aufzustehen. #sprecher:erzaehler
 Maple Falls! #sprecher:slick #stimmung:froh
@@ -111,7 +111,7 @@ Du nickst. Der Springer gehört auf den Stein. #sprecher:erzaehler
     -> END
 }
 ~ miraCrossroadsGetroffen = true
-Mira sitzt im Schneidersitz auf der Bordsteinkante, drei Bretter vor sich, und spielt gegen sich selbst. An jedem Brett eine andere Eröffnung. #sprecher:erzaehler #musik:mira
+Mira sitzt im Schneidersitz neben der Bordsteinkante, drei Bretter neben sich, und spielt gegen sich selbst. An jedem Brett eine andere Eröffnung. #sprecher:erzaehler #musik:mira
 Du. Noch mal. #sprecher:mira #stimmung:ernst
 Jetzt. #sprecher:mira #stimmung:ernst
 * [„Nach dem Essen.“]
@@ -160,7 +160,7 @@ Deine Mutter hat gesagt, er soll stehen, wo man ihn sieht. #sprecher:bigJoe #sti
 === rosie ===
 {not rosieCrossroadsGetroffen:
     ~ rosieCrossroadsGetroffen = true
-    Neben dem Speisewagen dampft ein türkisfarbener Lastwagen mit Beulen. Rosie winkt mit einem Pfannenwender. #sprecher:erzaehler
+    Auf dem Parkplatz dampft ein rot-weißer Imbisswagen mit Beulen. Rosie winkt mit einem Pfannenwender. #sprecher:erzaehler
     Aus dem Führerhaus hört man Dash und Buck streiten. Keiner hört dem anderen zu, und beide klingen glücklich. #sprecher:erzaehler
     Wo Schachspieler sind, ist Hunger. Das hab ich in Silicon Bay gelernt. #sprecher:rosie #stimmung:froh
 - else:
@@ -178,10 +178,10 @@ Deine Mutter hat gesagt, er soll stehen, wo man ihn sieht. #sprecher:bigJoe #sti
     -> END
 }
 ~ coachCrossroadsGetroffen = true
-Vor dem Speisewagen pfeift jemand. Auf zwei Fingern. #sprecher:erzaehler #klang:pfiff
+Auf dem Parkplatz pfeift jemand. Auf zwei Fingern. #sprecher:erzaehler #klang:pfiff
 Du kennst den Pfiff. #sprecher:erzaehler
-Coach Delgado zählt neben einem Schulbus Köpfe. Sam, zwei Jüngere. #sprecher:erzaehler
-Und eine Siebzehnjährige mit Fahrrad auf dem Dachträger, die so tut, als gehöre sie nicht dazu. #sprecher:erzaehler
+Coach Delgado zählt vor einem Schulbus Köpfe. Sam, zwei Jüngere, alle schon hinter den Scheiben. #sprecher:erzaehler
+Und eine Siebzehnjährige in der letzten Reihe, die so tut, als gehöre sie nicht dazu. #sprecher:erzaehler
 Carla spielt Brett drei. Sie hat gesagt, nur dieses eine Mal. #sprecher:juno #stimmung:froh
 Sie hat es dreimal gesagt. #sprecher:juno #stimmung:froh
 Viertes Brett! Du stehst auf einem Plakat! #sprecher:coachDelgado #stimmung:lacht

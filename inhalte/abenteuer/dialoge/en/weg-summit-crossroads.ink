@@ -251,13 +251,13 @@ Another one? The wind won't die down that fast. #sprecher:rayCastillo #stimmung:
 
 === tafel ===
 {wegSummitCrossroadsTafelBestanden:
-    The board at the boardwalk says: “Solved. Count first, then capture.” #sprecher:erzaehler
+    The board by the ranger station says: “Solved. Count first, then capture.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegSummitCrossroadsTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
-A rangers' board hangs on the wooden boardwalk: “Count first. Three positions before the geyser comes.” #sprecher:erzaehler
+A board stands next to the ranger station: “Count first. Three positions before the geyser comes.” #sprecher:erzaehler
 {not abschiedGesehen:
     The rangers ask what I asked you in the attic. You don't need me for that anymore. #sprecher:ambrose #stimmung:nachdenklich
 }
@@ -271,10 +271,10 @@ A rangers' board hangs on the wooden boardwalk: “Count first. Three positions 
 
 === bisons ===
 {bisonsGewartet:
-    The bison are grazing next to the boardwalk now. One lifts its head and keeps chewing. #sprecher:erzaehler
+    The bison are still standing next to the boardwalk. One lifts its head and keeps chewing. #sprecher:erzaehler
     -> END
 }
-Three bison stand in the middle of the boardwalk. They look at you. #sprecher:erzaehler
+Three bison stand close to the boardwalk. They look at you. #sprecher:erzaehler
 They don't move. #sprecher:erzaehler
 + [Wait]
     ~ bisonsGewartet = true
@@ -291,11 +291,11 @@ They don't move. #sprecher:erzaehler
 
 === fund_bisonhaar ===
 {bisonhaarGefunden:
-    Only steam hangs at the fence now. #sprecher:erzaehler
+    Nothing is left in the grass. #sprecher:erzaehler
     -> END
 }
 ~ bisonhaarGefunden = true
-A thick tuft of brown fur hangs on the fence. #sprecher:erzaehler
+A thick tuft of brown fur lies in the grass by the path. #sprecher:erzaehler
 {not abschiedGesehen:
     An animal that gets out of nobody's way. That's what I call bearing. #sprecher:ambrose #stimmung:laechelt
 }
@@ -307,10 +307,10 @@ A thick tuft of brown fur hangs on the fence. #sprecher:erzaehler
 === sturmkeller ===
 {varianteEntenschachGelernt:
     {tageszeit == "abend" or tageszeit == "nacht":
-        The storm cellar hatch is open. It's dark downstairs, the cellar is empty. In the evenings people play over by the geyser. #sprecher:erzaehler
+        The storm cellar hatch is unlocked. It's dark downstairs, the cellar is empty. In the evenings people play over by the geyser. #sprecher:erzaehler
         -> END
     }
-    The storm cellar hatch is open. Downstairs: a table, a board and a wooden duck. #sprecher:erzaehler
+    The storm cellar hatch is unlocked. Downstairs: a table, a board and a wooden duck. #sprecher:erzaehler
     + [Climb down and play with Ray]
         -> ray_angebot
     + [Walk on]
@@ -339,7 +339,7 @@ The boardwalk leads back, uphill to Summit City. #sprecher:erzaehler
 }
 ~ geysirblitzGesehen = true
 // Plausibilität Nebenquests (11.12.2026): Auf den Bänken sitzt niemand; die Klasse ist bei Lehrerin und Bus (Statisten weiter oben).
-On the platform at the big geyser, boards lie on the empty benches; the summer school class is gathering around its teacher. A ranger stands in front of them with a watch. #sprecher:erzaehler
+On the platform at the big geyser, the benches are empty; the summer school class is already on its way to the bus. A ranger stands in front of them with a watch. #sprecher:erzaehler
 {not bellVorgestellt:
     ~ bellVorgestellt = true
     I'm Bell, the ranger here. You're just in time. #sprecher:bell #stimmung:froh
@@ -402,7 +402,7 @@ Over my dead body. And over the bison's. #sprecher:bell #stimmung:bitter
     Only warm sinter lies under the boardwalk now. #sprecher:erzaehler
     -> END
 }
-A chalk finch is drawn on the post of the boardwalk. Below it, in the shadow of the planks, lies a white boxwood pawn. #sprecher:erzaehler
+A chalk finch is drawn on the planks of the boardwalk. Below it, in the shadow, lies a white boxwood pawn. #sprecher:erzaehler
 A square is burned into the underside of its base. #sprecher:erzaehler
 ~ finchBauerDGefunden = true
 ~ finchFiguren = finchFiguren + 1

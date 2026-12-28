@@ -210,7 +210,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 === lagerfeuer ===
 {
 - not ankunftCampGesehen:
-    Ein Kreis aus Steinen, darin Glut vom Vorabend. #sprecher:erzaehler
+    Ein Kreis aus Steinen, darin brennt ein Feuer. #sprecher:erzaehler
     -> END
 - not lagerfeuerGesehen and not brueckeKanuGesehen: -> kanu_bitte
 - not lagerfeuerGesehen: -> lagerfeuer_abend
@@ -221,7 +221,7 @@ Ich hab ein Brett im Rucksack. Räuberschach, jetzt gleich? #sprecher:ezra #stim
 // vergehen Stunden; Dex und Mae nehmen {held} im Kanu mit (Bitte am Feuerplatz, Fahrt an den Kanus).
 === kanu_bitte ===
 ~ brueckeKanuGebeten = true
-Ein Kreis aus Steinen, darin Glut vom Vorabend. Bis heute Abend ist es noch lang. #sprecher:erzaehler
+Ein Kreis aus Steinen, darin brennt ein kleines Feuer. Bis heute Abend ist es noch lang. #sprecher:erzaehler
 Dex lässt das Brett am Klapptisch stehen und kommt zu dir. #sprecher:erzaehler #gehe:dex>held
 Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. Bei den Kanus am Ufer. #sprecher:dex #stimmung:froh
 -> END
@@ -338,7 +338,7 @@ Du wünschst dir etwas und weißt, dass es nicht in Erfüllung geht. Das ist in 
 -> END
 
 === lagerfeuer_alltag ===
-{~Das Feuer ist heruntergebrannt. In der Glut liegt ein verkohlter Marshmallow.|Am Feuerplatz stehen noch zwei Bretter. Auf einem liegt ein Stapel geschlagener Figuren für das Tandem.|{tageszeit == "nacht":Über dem See steht der Polarstern. Er bleibt immer da.|Vom See her klopft ein Paddel gegen ein Kanu.}} #sprecher:erzaehler
+{~Das Feuer knistert. Am Rand liegt ein verkohlter Marshmallow.|Am Feuerplatz stehen noch zwei Bretter. Auf einem liegt ein Stapel geschlagener Figuren für das Tandem.|{tageszeit == "nacht":Über dem See steht der Polarstern. Er bleibt immer da.|Vom See her klopft ein Paddel gegen ein Kanu.}} #sprecher:erzaehler
 -> tandem_angebot
 
 === tandem_angebot ===
@@ -407,8 +407,8 @@ Noch eine Runde? Ich brauch nur einen Springer, dann gehört das Brett uns. #spr
 
 === hollis_erstes_treffen ===
 ~ hollisGetroffen = true
-Unter einem der Riesenbäume steht eine Rangerin mit breitem grünem Hut. Das Brett steht auf einer Wurzel. #sprecher:erzaehler
-Über euch arbeitet ein Specht. #sprecher:erzaehler
+Zwischen den Tannen steht eine Rangerin mit breitem grünem Hut. Unter dem Arm trägt sie ein Brett. #sprecher:erzaehler
+Irgendwo über euch arbeitet ein Specht. #sprecher:erzaehler
 Hollis. Ich spiele nur draußen. #sprecher:hollis #stimmung:laechelt
 Drinnen kann ich nicht denken. #sprecher:hollis #stimmung:laechelt
 -> hollis_angebot
@@ -492,7 +492,7 @@ Willst du sie sehen? Achte darauf, was Slick nicht sieht. #sprecher:tamsin #stim
 === kiosk ===
 {not kioskGesehen:
     ~ kioskGesehen = true
-    Am Kiosk des Camps hängen Schwimmwesten, Taschenlampen und ein Schild: „Limo 5, Marshmallows 5. Für Bären nichts.“ #sprecher:erzaehler
+    Am Kiosk des Camps gibt es Brötchen, eine alte Waage und einen Zettel: „Limo 5, Marshmallows 5. Für Bären nichts.“ #sprecher:erzaehler
 - else:
     Der Kiosk des Camps. Ezra hat einen Zettel hingehängt: „Bin am See. Geld in die Dose.“ #sprecher:erzaehler
 }
@@ -537,7 +537,7 @@ Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbre
     {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht vor der Blockhütte mit dem Kamin und trinkt Kakao aus einem Blechbecher. #sprecher:erzaehler
     Erst Kakao, dann Pfeife. Um acht geht's los am Platz. #sprecher:ezra #stimmung:froh
 - else:
-    {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht am Picknicktisch und verteilt Brote an eine Reihe hungriger Kinder. #sprecher:erzaehler
+    {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht an den Bänken und verteilt Brote an eine Reihe hungriger Kinder. #sprecher:erzaehler
     Mittag! Um eins geht's weiter, Kanu und Räuberschach. #sprecher:ezra #stimmung:froh
 }
 -> END
@@ -548,7 +548,7 @@ Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbre
 {
 - tageszeit == "morgen" or (tageszeit == "nacht" and stunde < 8):
     {hollisGetroffen:Hollis|Eine Rangerin mit breitem Hut} steht vor der grünen Blockhütte und schnürt ihre Stiefel. #sprecher:erzaehler
-    Ab acht bin ich unter den Riesenbäumen. Das Brett wartet auf seiner Wurzel. #sprecher:hollis #stimmung:laechelt
+    Ab acht bin ich drüben zwischen den Tannen. Das Brett bringe ich mit. #sprecher:hollis #stimmung:laechelt
 - tageszeit == "tag":
     {hollisGetroffen:Hollis|Eine Rangerin mit breitem Hut} steht bei einem Campingstuhl und isst einen Apfel. #sprecher:erzaehler
     Mittag. Danach wieder draußen am Brett. Ich spiele nur draußen. #sprecher:hollis #stimmung:laechelt

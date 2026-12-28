@@ -289,14 +289,14 @@ On Monday, after school, you go there once more. Juno said you had to see it. #s
 {rivertonMontagErlebt: -> slick}
 ~ rivertonMontagErlebt = true
 There are screen tables in the pavilion. Six of them, three on each side, white. #sprecher:erzaehler #szenenbild:aus #musik:konzern.flaeche #gehe:held>slick
-Crates with the Perfect Move logo stand along the edge. #sprecher:erzaehler
+Perfect Move crates stand along the edge. #sprecher:erzaehler
 The stone tables are gone. #sprecher:erzaehler #pause:2
 Slick stands in the middle, the courier bag over his shoulder. The stone slab with the hollow is inside it. Without the talking he looks younger. #sprecher:erzaehler #schwenk:slick
 They let me have that. One of the workers looked the other way. #sprecher:slick #stimmung:laechelt
 * [Wait]
 - He pulls the strap tight. #sprecher:erzaehler
 Then we'll just play on the stairs under the old stone bridge. You've got a roof there. #sprecher:slick #stimmung:laechelt
-My trailer's right next to it. #sprecher:slick #stimmung:laechelt
+My trailer isn't far from it. #sprecher:slick #stimmung:laechelt
 -> slick_alltag_wahl
 
 === slick_alltag_wahl ===
@@ -519,7 +519,7 @@ Another trip down the line? #sprecher:ray #stimmung:laechelt
 
 === gedenktafel ===
 {odumGedenktafelGesehen:
-    Someone has laid fresh flowers under the plaque. Next to them stands a wooden pawn. #sprecher:erzaehler
+    The brass shines at the edges, where many hands have brushed over it. #sprecher:erzaehler
     -> END
 }
 ~ odumGedenktafelGesehen = true

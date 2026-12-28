@@ -61,7 +61,7 @@ The shadows are getting long. Off to the arch now. When the sun comes in low, it
     -> END
 }
 ~ hollowayGetroffen = true
-A woman in a sun-visor cap and purple jacket is filling her bottle at the trail sign, from a pipe that gives a thin trickle. #sprecher:erzaehler
+A woman in a sun-visor cap and purple jacket stands at the trail sign, taking a long drink from her bottle. #sprecher:erzaehler
 Whoever attacks needs more pieces near the king than the defender has. Otherwise it's not an attack, it's a field trip. #sprecher:holloway #stimmung:laechelt
 Same goes for hiking. More water than trail. #sprecher:holloway #stimmung:lacht
 -> END

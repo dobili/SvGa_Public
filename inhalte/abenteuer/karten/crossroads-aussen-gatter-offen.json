@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 280,
+ "nextobjectid": 283,
  "layers": [
   {
    "id": 1,
@@ -1721,10 +1721,10 @@
     1,
     1,
     1,
-    1,
     4,
     4,
-    1,
+    4,
+    4,
     1,
     1,
     1,
@@ -15786,6 +15786,75 @@
        "value": true
       }
      ]
+    },
+    {
+     "id": 279,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 528,
+     "y": 480,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 481
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 280,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 528,
+     "y": 448,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 449
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 281,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 528,
+     "y": 464,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 465
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
     }
    ]
   },
@@ -15800,7 +15869,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 279,
+     "id": 282,
      "name": "fernbusFahrt",
      "type": "verkehr",
      "x": -64,

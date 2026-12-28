@@ -421,11 +421,11 @@
       "feld": [76, 16]
     },
     {
-      "moebel": "mf12Zebrastreifen",
+      "moebel": "ca10Zebrastreifen",
       "feld": [38, 36]
     },
     {
-      "moebel": "mf12Zebrastreifen",
+      "moebel": "ca10Zebrastreifen",
       "feld": [40, 36]
     },
     {
@@ -677,6 +677,10 @@
       "moebel": "ds30PickupAlt",
       "feld": [54, 40],
       "bauteil_ok": true
+    },
+    {
+      "moebel": "ca10Zebrastreifen",
+      "feld": [39, 36]
     }
   ],
   "ausloeser": [

@@ -176,13 +176,13 @@ Die Kapitäne haben das hier gespielt, wenn sie auf besseres Wetter gewartet hab
 
 === tafel ===
 {wegGhostCapitalTafelBestanden:
-    Auf der Tafel am Steg hat jemand mit Kreide einen Leuchtturm gemalt. Darunter: „Gelöst“. #sprecher:erzaehler
+    Auf der Tafel am Uferweg hat jemand mit Kreide einen Leuchtturm gemalt. Darunter: „Gelöst“. #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegGhostCapitalTafelVersucht: Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler}
-Am Steg hängt eine Tafel mit drei Diagrammen: „Im Endspiel ist der König eine Figur. Bring ihn nach vorn!“ #sprecher:erzaehler
+Am Uferweg steht eine Tafel mit drei Diagrammen: „Im Endspiel ist der König eine Figur. Bring ihn nach vorn!“ #sprecher:erzaehler
 + [Die Aufgaben lösen]
     ~ beginneAufgaben("wegGhostCapital.tafel")
     -> END
@@ -194,7 +194,7 @@ Am Steg hängt eine Tafel mit drei Diagrammen: „Im Endspiel ist der König ein
     Der Ständer im Wärterhaus ist leer. #sprecher:erzaehler
     -> END
 }
-Im Wärterhaus steht eine alte Linse aus dickem Glas auf einem Ständer, so groß wie ein Teller. #sprecher:erzaehler
+Im Wärterhaus steht eine alte Linse aus dickem Glas auf einem Ständer, fast so groß wie ein Kind. #sprecher:erzaehler
 {not abeVorgestellt:
     ~ abeVorgestellt = true
     Ein Mann mit Netznadel steht in der Tür und kommt herein. #sprecher:erzaehler #gehe:abeWaerterhaus>held
@@ -321,7 +321,7 @@ Am Fuß des Leuchtturms steht ein Aufsteller: „20. Juli. Weltschachtag am Seeu
 === odette_erstes ===
 ~ odetteGetroffen = true
 ~ odetteAmSee = true
-Vor dem Wohnmobil sitzt eine alte Dame in einem Klappstuhl und lacht, als sie dich sieht. #sprecher:erzaehler
+Neben der Bank steht eine alte Dame und lacht, als sie dich sieht. #sprecher:erzaehler
 Odette Finch. Mein Wohnmobil heißt Gambit, und ich warte hier auf jemanden, der meine Figuren findet. #sprecher:odette #stimmung:laechelt
 -> odette_hinweis
 

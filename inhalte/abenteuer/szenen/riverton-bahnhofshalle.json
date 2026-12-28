@@ -40,7 +40,8 @@
       "moebel": "rv5Bahnhofsuhr",
       "feld": [12, 1],
       "an_wand": true,
-      "versatz": [0, 5]
+      "versatz": [0, 4],
+      "massstab": 0.85
     },
     {
       "moebel": "rv9Abfahrtsmonitor",
@@ -172,7 +173,7 @@
       "moebel": "rv9Bogenfenster",
       "feld": [9, 1],
       "an_wand": true,
-      "versatz": [0, 4]
+      "versatz": [0, 3]
     },
     {
       "moebel": "rv8Zweierbank",

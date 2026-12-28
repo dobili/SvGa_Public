@@ -1084,6 +1084,18 @@
       "begehbar_grund": "liegt flach im Sand",
       "beschreibung": "Muschel im Sand am Deich (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Fund muschelMitLoch, Spieltest Akt 3, 175)"
     },
+    "sd12BrettGerahmtLeer": {
+      "quelle": "spiel/eigene/n1412/sd12BrettGerahmt/brett_gerahmt_leer.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "bild",
+      "zustand": "gebraucht",
+      "stil": "einfach",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Kajütenwand",
+      "beschreibung": "Gerahmtes Brett an der Kajüte der Fähre, nachdem der Kapitän die Zettel abgenommen hat (Kartenblick 27.12.2026)"
+    },
     "sd12BrettGerahmt": {
       "quelle": "spiel/eigene/n1412/sd12BrettGerahmt/brett_gerahmt_zettel.png",
       "quelle_fein": "spiel/eigene/f25/n1412/sd12BrettGerahmt/brett_gerahmt_zettel.png",

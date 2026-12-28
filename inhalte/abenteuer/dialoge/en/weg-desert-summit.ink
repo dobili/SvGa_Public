@@ -160,13 +160,13 @@ The window seat is yours from today on. #sprecher:earl #stimmung:laechelt
 
 === tafel ===
 {wegDesertSummitTafelBestanden:
-    On the board next to the register it says in chalk: “Solved. Coffee's on the house.” #sprecher:erzaehler
+    On the board next to the diner it says in chalk: “Solved. Coffee's on the house.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegDesertSummitTafelVersucht: Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler}
-A board hangs next to the register: “Three endgames. Solve them all and the coffee's free.” #sprecher:erzaehler
+A board stands next to the diner: “Three endgames. Solve them all and the coffee's free.” #sprecher:erzaehler
 {not abschiedGesehen:
     Only kings and pawns. So little wood, and not one move is easy. #sprecher:ambrose #stimmung:nachdenklich
 }
@@ -180,11 +180,11 @@ A board hangs next to the register: “Three endgames. Solve them all and the co
 
 === fund_neon ===
 {neonGefunden:
-    Empty crates and an old tire lie behind the diner. #sprecher:erzaehler
+    Nothing but red dust behind the diner now. #sprecher:erzaehler
     -> END
 }
 ~ neonGefunden = true
-Behind the diner, among empty crates, lies a bent glass tube in the shape of a “K.” #sprecher:erzaehler
+Behind the diner, in the red dust, lies a bent glass tube in the shape of a “K.” #sprecher:erzaehler
 // Earl lehnt vorn an der Wand des Diners (Szene); er kommt um die Ecke nach hinten (Sichtprüfung
 // 28.11.2026: Vorher sah er „aus der Hintertür“, stand aber 21 Felder weit auf dem Fernfahrerplatz).
 {earlGetroffen:Earl|A man in a cap} comes around the corner of the diner with his coffee mug. #sprecher:erzaehler #gehe:earl>held
@@ -314,10 +314,10 @@ My rig's up at the pull-out on the mountain road. Have a look at it when you pas
 
 === kreide3 ===
 {kreide3Gezaehlt:
-    The chalk knight is still there, on the outside wall next to the entrance. #sprecher:erzaehler
+    The chalk knight is still there, on the sidewalk next to the diner. #sprecher:erzaehler
     -> END
 }
-A chalk knight is drawn on the outside wall of the diner, next to the entrance. #sprecher:erzaehler
+A chalk knight is drawn on the sidewalk next to the diner. #sprecher:erzaehler
 Below it, very small: “Inside, at the narrow door: knock three times.” #sprecher:erzaehler
 At the very bottom a small arrow, and next to it: “Lumberjacks.” #sprecher:erzaehler
 ~ kreide3Gezaehlt = true
@@ -347,7 +347,7 @@ A little tin finch is stuck in the flower box at the motel. Among the flowers li
     Only dust lies in the parking lot now. #sprecher:erzaehler
     -> END
 }
-A loose page with a single chess diagram is stuck under one of the truck's tires. #sprecher:erzaehler
+A loose page with a single chess diagram is stuck between some old tires by the road. #sprecher:erzaehler
 // Buchseiten (19.12.2026): eigener Bleistiftvermerk zur Stellung der Seite, kein Buchzitat.
 Underneath, in pencil: “King first, then the pawn.” #sprecher:erzaehler #brett:fund.seite08
 ~ seite08Gezaehlt = true
@@ -408,7 +408,7 @@ Nobody back here knows my real name. I don't need it, either. #sprecher:ruthKeen
 // ---------------------------------------------------------------- Ansehen
 
 === reklame ===
-A big billboard: “King's Diner – 2 miles.” The diner is barely two hundred steps away. #sprecher:erzaehler
+A big billboard: “Are you … hungry?” Next to it, a giant burger. The diner is barely two hundred steps away. #sprecher:erzaehler
 -> END
 
 === motelschild ===
@@ -420,7 +420,7 @@ From the rest bench you can see the first mountains to the north, blue in the ha
 -> END
 
 === aussicht_berg ===
-Below the bench the slope drops steeply. Far below lies the desert, flat as an empty board. #sprecher:erzaehler
+Past the road the slope drops steeply. Far below lies the desert, flat as an empty board. #sprecher:erzaehler
 -> END
 
 === wegweiser_hochebene ===
@@ -433,10 +433,10 @@ Cold water trickles from the rock into a stone trough. You take a few sips. #spr
 
 === spur_pm4 ===
 {spurPM4Gezaehlt:
-    The semi is still in the pull-out. The crates hum. #sprecher:erzaehler
+    The truck is still in the pull-out. The crates hum. #sprecher:erzaehler
     -> END
 }
-A blue semi stands in the pull-out. The crates carry the Perfect Move logo, sealed, destination “Mountains.” #sprecher:erzaehler
+A truck stands in the pull-out. Next to it are Perfect Move crates, destination “Mountains.” #sprecher:erzaehler
 If you put your ear to a crate, it hums. A waybill is tucked under the windshield wiper. #sprecher:erzaehler
 ~ spurPM4Gezaehlt = true
 ~ spurenPM = spurenPM + 1
@@ -495,7 +495,7 @@ Show that it's enough. #sprecher:zoe #stimmung:laechelt
     {ausgangWegDesertSummitTestteam == "remis":The extra pawn didn't win by itself.|You traded what helped you and kept what hurt you.} #sprecher:erzaehler
 }
 {not wegDesertSummitTafelBestanden:
-    In the diner, next to the register, hangs a board with three endgames. Afterward you'll know better what you can trade. #sprecher:erzaehler
+    Next to the diner stands a board with three endgames. Afterward you'll know better what you can trade. #sprecher:erzaehler
 }
 + [“Once more.”]
     -> testteam_gitter_partie
@@ -543,7 +543,7 @@ We're taking our logs to her. #sprecher:imani #stimmung:nachdenklich
     Earl is standing by the stools in the dining room, eating a sandwich on his feet. #sprecher:erzaehler
     Lunch. The kings can wait. #sprecher:earl #stimmung:laechelt
 - else:
-    Earl sits on the garden bench in front of the diner, cap pulled low over his face, coffee mug between his hands. #sprecher:erzaehler
+    Earl sits on the garden bench by the road, cap pulled low over his face, coffee mug between his hands. #sprecher:erzaehler
     Break. The kings in there push themselves without me. #sprecher:earl #stimmung:laechelt
 }
 -> END
@@ -553,7 +553,7 @@ We're taking our logs to her. #sprecher:imani #stimmung:nachdenklich
 === mags_unterwegs ===
 {
 - tageszeit == "morgen":
-    {magsGetroffen:Mags|A woman with chalk on her fingers} is standing at the garden bench outside the diner, stretching her fingers. #sprecher:erzaehler
+    {magsGetroffen:Mags|A woman with chalk on her fingers} is standing at the garden bench by the road, stretching her fingers. #sprecher:erzaehler
     Chalk Knights sleep late. From nine in the back room. #sprecher:mags #stimmung:laechelt
 - else:
     {magsGetroffen:Mags|A woman with chalk on her fingers} is standing at the counter in the dining room, eating fries. #sprecher:erzaehler
@@ -569,7 +569,7 @@ We're taking our logs to her. #sprecher:imani #stimmung:nachdenklich
     {ruthGetroffen:Mama Bear|A trucker with a radio on her belt} is standing at the counter in the dining room, drinking Earl's coffee. #sprecher:erzaehler
     Mama Bear's taking a break. Then back to the radio. #sprecher:ruthKeene #stimmung:lacht
 - else:
-    {ruthGetroffen:Mama Bear|A trucker with a radio on her belt} is sitting on the garden bench outside the diner, listening to the hiss of the radio. #sprecher:erzaehler
+    {ruthGetroffen:Mama Bear|A trucker with a radio on her belt} is sitting on the garden bench by the road, listening to the hiss of the radio. #sprecher:erzaehler
     Off the air for today. Mama Bear, out. #sprecher:ruthKeene #stimmung:lacht
 }
 -> END

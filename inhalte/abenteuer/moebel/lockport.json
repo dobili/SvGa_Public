@@ -1,5 +1,28 @@
 {
   "moebel": {
+    "ld27FotoHochwasser": {
+      "quelle": "spiel/eigene/foto_hochwasser.png",
+      "breite": 32,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "bild",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand"
+    },
+    "ld27TaueRuderboot": {
+      "quelle": "spiel/eigene/taue_ruderboot.png",
+      "breite": 104,
+      "hoehe": 64,
+      "kollision": false,
+      "ebene": "boden",
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "begehbar": true,
+      "begehbar_grund": "Taue liegen flach zwischen Boot, Steg und Kai"
+    },
     "ld18GelaenderLiegend": {
       "quelle": "spiel/eigene/gelaender_liegend.png",
       "breite": 32,

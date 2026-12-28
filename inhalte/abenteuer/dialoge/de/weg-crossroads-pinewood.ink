@@ -194,13 +194,13 @@ Am Feuer sitzen Gretas Freunde. Spieleabend. #sprecher:erzaehler #szenenbild:aus
 
 === tafel ===
 {wegCrossroadsPinewoodTafelBestanden:
-    An der Hüttenwand steht mit Kohle: „Gelöst. Weiter so, Wanderer.“ #sprecher:erzaehler
+    Auf der Holztafel steht mit Kohle: „Gelöst. Weiter so, Wanderer.“ #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
 // wortgleich neu an).
 {wegCrossroadsPinewoodTafelVersucht: Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler}
-An der Hüttenwand hängt eine Schiefertafel: „Drei Stellungen. Erst rechnen, dann ziehen. Wie beim Wandern.“ #sprecher:erzaehler
+Am Weg steht eine Holztafel: „Drei Stellungen. Erst rechnen, dann ziehen. Wie beim Wandern.“ #sprecher:erzaehler
 {not abschiedGesehen:
     Zwei Züge im Voraus. Was antwortet er, was ziehe ich dann? #sprecher:ambrose #stimmung:nachdenklich
     Rechne es zu Ende, {held}. #sprecher:ambrose #stimmung:nachdenklich
@@ -342,10 +342,10 @@ Unter ihrem Fuß ist ein Feld eingebrannt. #sprecher:erzaehler
 
 === kreide4 ===
 {kreide4Gefunden:
-    Der Kreidespringer an der Hütte ist noch da. Jemand hat ihn nachgezogen. #sprecher:erzaehler
+    Der Kreidespringer auf der Steinplatte ist noch da. Jemand hat ihn nachgezogen. #sprecher:erzaehler
     -> END
 }
-An der Wand der Holzfällerhütte ist ein Springer aus Kreide gemalt. Darunter, klein: „K4. Wer das Wort kennt, spielt mit.“ #sprecher:erzaehler
+Auf der Steinplatte vor der Holzfällerhütte ist ein Springer aus Kreide gemalt. Darunter, klein: „K4. Wer das Wort kennt, spielt mit.“ #sprecher:erzaehler
 Ganz unten ein kleiner Pfeil, daneben: „Capital“. #sprecher:erzaehler
 {not abschiedGesehen:
     Wieder dieser Springer. Er reist schneller als wir. #sprecher:ambrose #stimmung:laechelt

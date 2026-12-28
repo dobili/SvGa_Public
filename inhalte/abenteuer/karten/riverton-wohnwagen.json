@@ -548,9 +548,9 @@
      "name": "rv30PokalDoseRot",
      "type": "moebel",
      "x": 15,
-     "y": 30,
-     "width": 16,
-     "height": 16,
+     "y": 33,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -563,6 +563,21 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": ".##./.##./.#../...."
       },
       {
        "name": "wenn",
@@ -575,10 +590,10 @@
      "id": 9,
      "name": "rv30PokalDoseBlau",
      "type": "moebel",
-     "x": 30,
-     "y": 30,
-     "width": 16,
-     "height": 16,
+     "x": 27,
+     "y": 33,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -591,6 +606,21 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": ".##./.##./.#../...."
       },
       {
        "name": "wenn",
@@ -603,10 +633,10 @@
      "id": 10,
      "name": "rv30PokalDoseGruen",
      "type": "moebel",
-     "x": 39,
-     "y": 30,
-     "width": 16,
-     "height": 16,
+     "x": 38,
+     "y": 33,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -619,6 +649,21 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": ".##./.##./.#../...."
       },
       {
        "name": "wenn",

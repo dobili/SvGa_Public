@@ -252,17 +252,17 @@ Underneath, in pencil: “Two pawns one behind the other on the c-file?” #spre
 
 === finch_bauer_c ===
 {finchBauerCGefunden:
-    The fish trap is empty except for mud. #sprecher:erzaehler
+    Only mud is left under the finch. #sprecher:erzaehler
     -> END
 }
-A little tin finch hangs from the fish trap at the dock. Stuck between the meshes is a white boxwood pawn. #sprecher:erzaehler
+A little tin finch hangs from the dock. Stuck between the planks is a white boxwood pawn. #sprecher:erzaehler
 ~ finchBauerCGefunden = true
 ~ finchFiguren = finchFiguren + 1
 ~ gibFund("finchBauerC")
 {abschiedGesehen:
     A square is burned into the base of the pawn. #sprecher:erzaehler
 - else:
-    A square is burned into the base of the pawn. Who hides chess pieces in fish traps? #sprecher:ambrose #stimmung:ueberrascht
+    A square is burned into the base of the pawn. Who hides chess pieces in a dock? #sprecher:ambrose #stimmung:ueberrascht
 }
 -> END
 

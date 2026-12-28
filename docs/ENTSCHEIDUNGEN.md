@@ -10555,3 +10555,14 @@ Bild deckend, und nur ein weicher, runder Bereich um ihn wird durchsichtig.
 - **Tempo:** Der gewöhnliche Zeichner von Phaser malt das Loch mit (`oberwelt/gucklochzeichner.ts`), jedes Bild trägt
   nur die Zahl seiner Löcher. Ein Filter bremste den Bahnhof Riverton aus, ein eigener Zeichner die Baumgruppen (87
   statt 17 Züge der Grafikkarte).
+
+## Das Buch als Preis nach dem Finale (28.12.2026, Wunsch des Autors)
+
+Jeder, der das Spiel durchspielt, bekommt das Buch zu sehen. Vorher zeigte es nur, wer alle dreizehn Seiten fand.
+
+- **Preis:** Die Turnierleiterin überreicht es bei der Siegerehrung, bei Sieg, Remis und Niederlage. Das eigene
+  Szenenbild `buchpreis` zeigt sie damit auf der Bühne. Der Text nennt weiter keinen Titel.
+- **Wanderer:** Die Seiten stammen aus seinem eigenen Exemplar. Sind alle zurück, lässt er es vom Helden signieren und
+  schenkt ihm die dreizehn Stellungen abgezeichnet (Fund `buchVonGrundAuf`, unverändert mit „Manuskript“).
+- **Alte Spielstände:** Wer die Siegerehrung schon hatte, bekommt das Buch von der Turnierleiterin nachgereicht. Hat der
+  Wanderer es damals verschenkt (`buchGeschenkt` ohne `buchSigniert`), gibt es kein zweites.

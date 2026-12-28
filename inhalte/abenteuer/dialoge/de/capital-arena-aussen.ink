@@ -46,10 +46,13 @@ VAR ankunftCapitalArenaGesehen = false
 VAR arenaGesehen = false
 VAR ausgangCapitalArenaFinale = ""
 VAR abschiedGesehen = false
+VAR weltschachtagErledigt = false
 VAR novaHilfeZugesagt = false
 VAR angesehenFahnen = false
 VAR wandererSeitenZurueck = 0
 VAR buchGeschenkt = false
+VAR buchSigniert = false
+VAR preisbuchErhalten = false
 VAR wandererCapitalGetroffen = false
 // Aus capital-arena-halle.ink und weg-ghost-capital.ink (nur gelesen).
 VAR zugerratenTurm = false
@@ -87,7 +90,8 @@ Deines hat noch immer Ketchup am Kinn. #sprecher:erzaehler
 Auf dem Platz stehen Busse. Der graue mit den Rostflecken, daneben ein Pick-up mit einem Zahnstocher am Rückspiegel. #sprecher:erzaehler #schwenk:cr12WerksbusRost
 Ein Kleinbus mit „RIVERTON“ aus Klebeband. #sprecher:erzaehler #schwenk:ca12KleinbusRiverton
 Ein türkisfarbener Lastwagen, aus dem es dampft. #sprecher:erzaehler #schwenk:sbFoodtruck
-Sie sind alle gekommen. #sprecher:mutter #stimmung:ueberrascht
+// Befund des Autors (28.12.2026): Nach dem Weltschachtag am See hat man einige von ihnen gerade erst getroffen.
+{weltschachtagErledigt:Da sind sie wieder. Und all die anderen auch.|Sie sind alle gekommen.} #sprecher:mutter #stimmung:ueberrascht #schwenk:coachDelgadoTreppe
 * [Zur Treppe sehen]
 - Coach Delgado zählt Köpfe. Mrs. Okafor sehr aufrecht neben Mr. Boateng mit seinem besten Hut. #sprecher:erzaehler #schwenk:coachDelgadoTreppe
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 17 bis 19): Slick ohne Kinder, Dot steht im Bild neben Slick, Lin trägt im Bild den Kittel; Mira und Tomás stehen neben Lou (Schwenk auf Lou zeigt alle fünf).
@@ -288,34 +292,37 @@ Zwei Fahnen vor der Freitreppe, darauf ein König und die Jahreszahl der ersten 
 -> END
 
 // ---------------------------------------------------------------- Der Wanderer (Buchseiten, 15, 1.2)
-// Nach dem Finale schenkt er {held} die gebundene Sammlung alter Schachblätter („Sammlung des
-// Wanderers“, Dokument 15, Teil J), wenn alle dreizehn Blätter zurück sind
+// Nach dem Finale lässt er sich sein Buch von {held} signieren, wenn alle dreizehn Seiten zurück sind
 // (wandererSeitenZurueck setzt weg-ghost-capital.ink).
 
 === wanderer ===
 {
 - buchGeschenkt:
-    {~Ich sammle weiter. Der Wind hilft mir dabei, ob ich will oder nicht.|Wenn du nicht weiterweißt: Geh ein Stück. Unterwegs fällt einem das meiste ein.|Ich laufe jetzt nach Hause. Ohne Wind, hoffe ich.} #sprecher:wanderer #stimmung:laechelt
+    {~Ich lese wieder von vorn. Und bei Wind mache ich das Buch zu.|Wenn du nicht weiterweißt: Geh ein Stück. Unterwegs fällt einem das meiste ein.|Ich laufe jetzt nach Hause. Ohne Wind, hoffe ich.} #sprecher:wanderer #stimmung:laechelt
 - finaleGespielt() and wandererSeitenZurueck >= 13:
     -> wanderer_buch
 - wandererSeitenZurueck >= 13:
-    Alle dreizehn Blätter sind beim Buchbinder. Spiel dein Finale, dann sehen wir uns hier. #sprecher:wanderer #stimmung:laechelt
+    Alle dreizehn Seiten sind beim Buchbinder. Spiel dein Finale, dann sehen wir uns hier. #sprecher:wanderer #stimmung:laechelt
 - else:
     ~ wandererCapitalGetroffen = true
-    {not wandererGetroffen: Ein Mann mit gelbem Rucksack steht am Rand des Platzes. Er sammelt alte Blätter mit Stellungen, sagt er, und der Wind hat ihm dreizehn genommen. #sprecher:erzaehler}
-    Der Buchbinder ist gleich um die Ecke. Aber ohne die fehlenden Blätter will ich da nicht hinein. #sprecher:wanderer #stimmung:nachdenklich
+    {not wandererGetroffen: Ein Mann mit gelbem Rucksack steht am Rand des Platzes. Aus seinem alten Schachbuch, sagt er, hat der Wind ihm dreizehn Seiten genommen. #sprecher:erzaehler}
+    Der Buchbinder ist gleich um die Ecke. Aber ohne die fehlenden Seiten will ich da nicht hinein. #sprecher:wanderer #stimmung:nachdenklich
 }
 -> END
 
 === wanderer_buch ===
 ~ buchGeschenkt = true
-// Buchseiten (19.12.2026, Auftrag des Autors): Das Szenenbild sammlungWanderer (S3) zeigt das Buch mit
-// einem Bild auf dem Deckel, die einzige bewusste Referenz aufs Buch; der Text nennt keinen Titel.
-Der Mann mit dem gelben Rucksack hält ein frisch gebundenes Buch in den Händen. Auf dem Deckel ein Bild, bunt und neu, ganz anders als die alten Blätter darin. #sprecher:erzaehler #szenenbild:sammlungWanderer
-// Plausibilität Nebenquests (11.12.2026): Er verschenkt nicht seine Sammlung, sondern das zweite Exemplar.
-Ich hab sie zweimal binden lassen, beim Buchbinder hier in der Stadt. Eins für mich, eins für dich. Du hast sie gefunden. #sprecher:wanderer #stimmung:laechelt
-Graues Leinen wollte ich nicht. Die Blätter waren lange genug unterwegs, die sollen jetzt etwas Schönes anhaben. #sprecher:wanderer #stimmung:laechelt
-Für dich. Dreizehn Blätter haben gefehlt, und jedes hast du einmal in der Hand gehabt. #sprecher:wanderer #stimmung:laechelt
+~ buchSigniert = true
+// Wunsch des Autors (28.12.2026): Es ist sein eigenes Exemplar des Buches, das {held} als Preis bekam; die
+// dreizehn Seiten sind wieder eingebunden, und er lässt es signieren. Das Szenenbild sammlungWanderer (S3)
+// zeigt das Buch; der Text nennt keinen Titel. Der Fund ist ein Bündel mit den abgezeichneten Stellungen.
+Der Mann mit dem gelben Rucksack hält ein frisch gebundenes Buch in den Händen{preisbuchErhalten:. Es ist das gleiche, das du nach dem Finale bekommen hast}. #sprecher:erzaehler #szenenbild:sammlungWanderer
+Sieh nur, sie sind alle wieder drin! Einen neuen Deckel hat der Buchbinder auch gemacht. #sprecher:wanderer #stimmung:froh
+Dreizehn Seiten, und jede hast du einmal in der Hand gehabt. Danke! #sprecher:wanderer #stimmung:froh
+Schreibst du mir deinen Namen hinein? Ohne dich wäre es nie wieder ganz geworden. #sprecher:wanderer #stimmung:laechelt
+* [Das Buch signieren]
+- Du schreibst deinen Namen auf die erste Seite. Er pustet, bis die Tinte trocken ist. #sprecher:erzaehler
+Und das hier ist für dich. Die dreizehn Stellungen, von mir abgezeichnet. #sprecher:wanderer #stimmung:laechelt #szenenbild:aus
 ~ gibFund("buchVonGrundAuf")
 {not abschiedGesehen:
     Stellungen, die jemand aufgehoben hat. Das kenne ich. #sprecher:ambrose #stimmung:froh

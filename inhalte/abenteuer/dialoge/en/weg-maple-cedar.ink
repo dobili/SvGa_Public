@@ -477,7 +477,7 @@ A sheet of paper is stuck in the grass by the roadside, a little damp. #sprecher
 // loses Blatt mit einer Stellung. Die Sammlung „buchseiten“ bleibt als Zähler bestehen.
 A loose page with a drawn position. Someone has written “White to move” underneath in pencil. #sprecher:erzaehler #brett:fund.seite00
 // Plausibilität Nebenquests (11.12.2026): Der Sammler stempelt jede Seite mit einer festen Anschrift, bevor er sie verliert.
-In the margin, a small stamp: “Collection W. Finder, please bring to the lighthouse on the Great Lakes.” #sprecher:erzaehler
+In the margin, a small stamp: “Finder, please bring to the lighthouse on the Great Lakes.” #sprecher:erzaehler
 ~ seite00Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite00")

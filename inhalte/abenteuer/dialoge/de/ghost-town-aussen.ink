@@ -289,7 +289,7 @@ Und dass du danach den besten Zug deines Lebens spielst. #sprecher:ambrose #stim
 - Es ist der schönste, den ich habe. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.held.gespraech #stelle:juno>37,20 #stelle:mutter>36,20
 // Befund des Autors (28.12.2026): Juno und Mama gingen vorher in den Saloon und standen danach plötzlich wieder da.
 // Das #stelle versetzt sie noch unsichtbar an den Bildrand: Von der Tür (22,20) wären es 25 Felder.
-Auf dem Gehsteig knarren Schritte. Juno und Mama kommen aus dem Saloon zurück. #sprecher:erzaehler #gehe:juno>46,21;mutter>45,21
+Vom Saloon her nähern sich Schritte. Juno und Mama kommen zurück. #sprecher:erzaehler #gehe:juno>46,21;mutter>45,21
 Wir haben dir Bohnen aufgehoben. #sprecher:juno #stimmung:laechelt
 -> END
 

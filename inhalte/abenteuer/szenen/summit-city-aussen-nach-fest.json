@@ -201,7 +201,7 @@
     {
       "moebel": "sc18PlakatSchneeturnier",
       "feld": [45, 53],
-      "wenn": "(saison == \"winter\" und abschiedGesehen)"
+      "wenn": "saison == \"winter\" und abschiedGesehen"
     },
     {
       "moebel": "wds6Bank",

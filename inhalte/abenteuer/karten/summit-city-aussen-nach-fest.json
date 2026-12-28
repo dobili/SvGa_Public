@@ -16172,7 +16172,7 @@
       {
        "name": "wenn",
        "type": "string",
-       "value": "(saison == \"winter\" und abschiedGesehen)"
+       "value": "saison == \"winter\" und abschiedGesehen"
       }
      ]
     },

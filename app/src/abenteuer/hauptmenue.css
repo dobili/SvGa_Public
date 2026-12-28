@@ -71,20 +71,25 @@
 
 /* Fortsetzen: Figur links, drei Zeilen rechts. */
 .abenteuer-fortsetzen {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--raster) * 1.5);
   padding: var(--raster) calc(var(--raster) * 2);
   text-align: left;
 }
 
+/* Eigenes Element statt des Knopfs selbst: Quer (im Raster) gab Safari einem umbrechenden Knopf nur
+   seine Mindesthöhe, der Text ragte heraus (WebKit-Lauf, 28.12.2026). */
+.abenteuer-fortsetzen-inhalt {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--raster) * 1.5);
+}
+
 /* Mit großer Schrift auf schmalen Handys rückt der Text unter das Porträt, statt aus dem Knopf zu
    ragen: Er bricht um, sobald sein längstes Wort daneben keinen Platz hat. */
-.abenteuer-fortsetzen {
+.abenteuer-fortsetzen-inhalt {
   flex-wrap: wrap;
 }
 
-.abenteuer-fortsetzen > .abenteuer-platz-text {
+.abenteuer-fortsetzen-inhalt > .abenteuer-platz-text {
   flex: 1 1 0;
   min-width: min-content;
 }

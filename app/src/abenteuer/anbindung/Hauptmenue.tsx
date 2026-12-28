@@ -299,11 +299,13 @@ export function Hauptmenue({
           data-testid="abenteuer-fortsetzen"
           onClick={() => wege.beiFortsetzen(erster.kennung)}
         >
-          <Heldbild stand={erster.stand} bilder={bilder} massstab={FIGUR_GROSS} />
-          <span className="abenteuer-platz-text">
-            <strong>{t("abenteuer.hauptmenue.fortsetzen")}</strong>
-            <span>{erster.stand.held.name}</span>
-            <span>{platzzeile(erster.stand)}</span>
+          <span className="abenteuer-fortsetzen-inhalt">
+            <Heldbild stand={erster.stand} bilder={bilder} massstab={FIGUR_GROSS} />
+            <span className="abenteuer-platz-text">
+              <strong>{t("abenteuer.hauptmenue.fortsetzen")}</strong>
+              <span>{erster.stand.held.name}</span>
+              <span>{platzzeile(erster.stand)}</span>
+            </span>
           </span>
         </button>
       )}

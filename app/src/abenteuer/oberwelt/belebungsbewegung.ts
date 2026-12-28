@@ -13,7 +13,7 @@ import { RUHENDE_SCHEU, fliehtInRuhe, type Tierangabe } from "./scheutiere";
 import { auffliegen, fliegtAuf, type Flug } from "./auffliegen";
 import { versperrt, VERSCHEUCH_TEMPO } from "./tierweg";
 import { fortGeht, pauseNachAnkunft, umkehrziel, wegziel, type Wegstand } from "./laufweg";
-import { FAHRTEMPO, radvorlauf, spurwechsel } from "./statistenradgang";
+import { FAHRTEMPO, heldlage, radflaeche, radvorlauf, spurwechsel } from "./statistenradgang";
 import { GEGEN } from "./gegenrichtung";
 import { FUSSFLAECHE, KOERPER_BREITE, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
 
@@ -222,7 +222,7 @@ function angesprochen(b: Bewegung, u: Umgebung): boolean {
  * Statist schon ZUHOEREN_HOECHSTENS zu, läuft er weiter: Er versperrt nie auf Dauer den Weg.
  */
 function hoertZu(b: Bewegung, v: Belebung, dt: number, u: Umgebung): boolean {
-  if (v.typ !== "statist" || !angesprochen(b, u)) {
+  if (v.typ !== "statist" || (v.rad === "faehrt" && !v.sagt) || !angesprochen(b, u)) {
     b.hoertZu = 0;
     b.schaut = null;
     return false;
@@ -282,9 +282,8 @@ export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void
   if (fliegtAuf(v) && auffliegen(b, dt, u, v.verhalten === "fliegen")) return; // auffliegen.ts, B22
   if (v.typ === "tier" && v.verhalten === "folgen") folge(b, v, u);
   else scheue(b, v, g, u);
-  // Auch mitten im Gehen: Lief ein Statist beim Ansprechen schon, ging er weiter, und seine
-  // Sprechblase schloss sich mitten im Satz (Statist im Bergladen, 20.11.2026; auf langsamen
-  // Geräten öfter, weil ein Bild dort weiter rückt). Auf der Flucht hört niemand zu.
+  // Auch mitten im Gehen: Sonst ging er weiter, und seine Sprechblase schloss sich mitten im Satz
+  // (Statist im Bergladen, 20.11.2026). Auf der Flucht hört niemand zu.
   if (!b.flieht && hoertZu(b, v, dt, u)) return;
   if (fortGeht(b, v.weg, dt)) return; // „durch“: fort, bis die Figur am Anfang wiederkommt
   if (!b.ziel) {
@@ -294,12 +293,13 @@ export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void
     if (!b.ziel) b.pause = zufallspause(g, u.zufall);
     return;
   }
-  // Statisten warten kurz, ob der Held Platz macht, und kehren dann um; sonst stünden beide im
-  // engen Gang für immer (Wunsch des Autors, 10.11.2026: niemand versperrt den Weg auf Dauer).
-  // Tiere am Boden laufen nicht auf Menschen, Tiere oder Sitze (tierweg.ts, Befund 25.11.2026).
-  if ((v.typ === "statist" && heldImWeg(b, u, radvorlauf(v, b))) || versperrt(b, v, u)) {
+  // Statisten warten kurz auf den Helden und kehren dann um, sonst stünden beide im engen Gang für
+  // immer (10.11.2026); Radler: heldlage. Tiere meiden Menschen, Tiere, Sitze (tierweg.ts).
+  const imWeg = v.typ === "statist" && heldImWeg(b, u, radvorlauf(v, b));
+  const lage = heldlage(v, !sperreAn(u.held, b.x, b.y, radflaeche(v, b, FUSSSTREIFEN, 1)), imWeg);
+  if (lage !== "vorbei" && (imWeg || versperrt(b, v, u))) {
     b.wartet += dt;
-    if (b.wartet >= WARTEN_HOECHSTENS) {
+    if (b.wartet >= WARTEN_HOECHSTENS && lage !== "halten") {
       b.wartet = 0;
       [b.flieht, b.verscheucht] = [false, false];
       b.ziel = umkehrziel(b, v);

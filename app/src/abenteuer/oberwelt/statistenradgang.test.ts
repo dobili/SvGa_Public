@@ -67,6 +67,29 @@ describe("Bewegung mit Rad", () => {
     expect(vorderrad).toBeLessThanOrEqual(6 - 6 / 16);
   });
 
+  it("hält auf der Straße vor dem Helden, wendet nicht und fährt weiter, sobald er weg ist", () => {
+    const v = radler("faehrt", { weg: "0,5 40,5", wegart: "durch" });
+    const b = neueBewegung(v.feld);
+    for (let t = 0; t < 30; t += 0.05) schritt(b, v, 0.05, { ...frei, held: { x: 6, y: 5 } });
+    expect(b.richtung).toBe("rechts");
+    expect(b.x).toBeGreaterThan(3);
+    expect(b.x + radvorlauf(v, b)).toBeLessThanOrEqual(6 - 6 / 16);
+    for (let t = 0; t < 2; t += 0.05) schritt(b, v, 0.05, frei);
+    expect(b.x).toBeGreaterThan(8);
+  });
+
+  it("steht der Held schon auf ihm, fährt er einfach weiter (Landstraße, V1)", () => {
+    const v = radler("faehrt", { weg: "0,5 40,5", wegart: "durch" });
+    for (const x of [0, 0.4, 1]) {
+      const held = { x, y: 5 };
+      const b = neueBewegung(v.feld);
+      const belegt = (fx: number, fy: number) => fx === Math.round(x) && fy === 5;
+      const u = { ...frei, held, belegt, heldBlick: "unten" as const, heldGeht: false };
+      for (let t = 0; t < 4; t += 0.05) schritt(b, v, 0.05, u);
+      expect(b.x, `Held bei ${String(x)}`).toBeGreaterThan(4);
+    }
+  });
+
   it("fährt nicht durch Leute, Fußgänger gehen aneinander vorbei", () => {
     const belegt = (x: number, y: number) => x === 6 && y === 5;
     let weitester = 0;

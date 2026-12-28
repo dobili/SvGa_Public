@@ -275,7 +275,8 @@
           "name": "figur.carla.name",
           "sprite": "figuren/carla.png",
           "dialog": "maple-falls-aussen.carla",
-          "wenn": "nicht endeAkt1Gesehen"
+          "wenn": "nicht endeAkt1Gesehen",
+          "uhr": true
         },
         {
           "kennung": "mapleFalls.carlaSchule",
@@ -1890,6 +1891,7 @@
           "sprite": "figuren/tamsin.png",
           "dialog": "riverton-pavillon.tamsin",
           "wenn": "nicht slickAbschiedGesehen oder nicht slickBeobachtenBestanden",
+          "uhr": true,
           "gegner": "riverton.tamsin"
         },
         {
@@ -1962,6 +1964,7 @@
           "sprite": "figuren/albescu.png",
           "dialog": "riverton-aussen.albescu",
           "wenn": "nicht schuppenOffen oder fahrradErhalten",
+          "uhr": true,
           "auftritt": {
             "von": "schuppenTuer"
           }
@@ -3026,6 +3029,7 @@
           "sprite": "figuren/big-joe.png",
           "dialog": "ironwood-kantine.big_joe",
           "wenn": "nicht endeAkt3Gesehen oder (mamaSpielt und nicht feierGesehen)",
+          "uhr": true,
           "gegner": "ironwood.bigJoe"
         },
         {
@@ -3045,6 +3049,7 @@
           "sprite": "figuren/hank.png",
           "dialog": "ironwood-kantine.hank",
           "wenn": "nicht kaufGesehen",
+          "uhr": true,
           "gegner": "ironwood.hank"
         },
         {
@@ -3064,6 +3069,7 @@
           "sprite": "figuren/priya.png",
           "dialog": "ironwood-kantine.priya",
           "wenn": "nicht kaufGesehen",
+          "uhr": true,
           "gegner": "ironwood.priya"
         },
         {
@@ -3145,7 +3151,8 @@
           "name": "figur.grahamHale.name",
           "sprite": "figuren/graham-hale.png",
           "dialog": "ironwood-aussen.graham_hale",
-          "wenn": "nadelIronwood > 0 und (nicht arenaGesehen oder nicht kaufGesehen oder abschiedGesehen)"
+          "wenn": "nadelIronwood > 0 und (nicht arenaGesehen oder nicht kaufGesehen oder abschiedGesehen)",
+          "uhr": true
         },
         {
           "kennung": "ironwood.botKatrin",
@@ -5935,7 +5942,8 @@
           "sprite": "figuren/mira.png",
           "dialog": "desert-springs-garage.mira",
           "gegner": "desertSprings.mira",
-          "wenn": "versoehnungGesehen"
+          "wenn": "versoehnungGesehen",
+          "uhr": true
         },
         {
           "kennung": "desertSprings.mamaZug",
@@ -6543,7 +6551,8 @@
           "name": "figur.kira.name",
           "sprite": "figuren/kira.png",
           "dialog": "hochebene.kira",
-          "wenn": "nicht (diplomtagAufgebaut und nicht diplomFertig)"
+          "wenn": "nicht (diplomtagAufgebaut und nicht diplomFertig)",
+          "uhr": true
         },
         {
           "kennung": "hochebene.annek",
@@ -6816,7 +6825,8 @@
           "sprite": "figuren/kit.png",
           "dialog": "summit-city-huette.kit",
           "gegner": "summitCity.kit",
-          "wenn": "nicht (saison == \"winter\" und abschiedGesehen und reiheKitBestanden und lernkarteEndspielkompass)"
+          "wenn": "nicht (saison == \"winter\" und abschiedGesehen und reiheKitBestanden und lernkarteEndspielkompass)",
+          "uhr": true
         },
         {
           "kennung": "summitCity.haraldsen",
@@ -6824,7 +6834,8 @@
           "sprite": "figuren/haraldsen.png",
           "dialog": "summit-city-huette.haraldsen",
           "gegner": "summitCity.haraldsen",
-          "wenn": "nicht (saison == \"winter\" und abschiedGesehen und reiheHaraldsenBestanden und lernkarteTurmregel)"
+          "wenn": "nicht (saison == \"winter\" und abschiedGesehen und reiheHaraldsenBestanden und lernkarteTurmregel)",
+          "uhr": true
         },
         {
           "kennung": "summitCity.sol",
@@ -6886,7 +6897,8 @@
           "name": "figur.botDoktorFalk.name",
           "sprite": "figuren/bot-doktor-falk.png",
           "dialog": "herausforderer-8.bot_doktor_falk",
-          "wenn": "nicht victorKriseGesehen oder wardLaurieGesagt"
+          "wenn": "nicht victorKriseGesehen oder wardLaurieGesagt",
+          "uhr": true
         },
         {
           "kennung": "summitCity.botGmNovak",
@@ -8031,7 +8043,8 @@
           "name": "figur.ezra.name",
           "sprite": "figuren/ezra.png",
           "dialog": "pinewood-camp-aussen.ezra",
-          "wenn": "lebendschachBelohnt oder nicht lebendschachGesehen"
+          "wenn": "lebendschachBelohnt oder nicht lebendschachGesehen",
+          "uhr": true
         },
         {
           "kennung": "pinewoodCamp.hollis",
@@ -8388,6 +8401,7 @@
           "sprite": "figuren/pruitt.png",
           "dialog": "ghost-town-aussen.pruitt",
           "wenn": "(grabGesehen und nicht gaestebuchGesehen) oder steinSchildGesehen",
+          "uhr": true,
           "nachtszene": "(grabGesehen und nicht abzeichenGefunden) oder (kerzeGesehen und nicht fernpartieGespielt)"
         },
         {
@@ -9399,6 +9413,7 @@
           "dialog": "bullies.kip",
           "gegner": "capitalArena.bullyKip",
           "wenn": "arenaGesehen und nicht finaleBesprochen",
+          "uhr": true,
           "nachtszene": "nicht (bullyKipBesiegt und bullyTreyBesiegt und bullySloaneBesiegt)",
           "anspricht": "bullyKipAngesprochen < 2 und nicht bullyKipGespielt"
         },
@@ -9409,6 +9424,7 @@
           "dialog": "bullies.trey",
           "gegner": "capitalArena.bullyTrey",
           "wenn": "arenaGesehen und nicht finaleBesprochen",
+          "uhr": true,
           "nachtszene": "nicht (bullyKipBesiegt und bullyTreyBesiegt und bullySloaneBesiegt)",
           "anspricht": "nicht bullyTreyBesiegt und bullyTreyAngesprochen < 3 und vorrundeGeschafft >= 0"
         },
@@ -9419,6 +9435,7 @@
           "dialog": "bullies.sloane",
           "gegner": "capitalArena.bullySloane",
           "wenn": "arenaGesehen und nicht finaleBesprochen",
+          "uhr": true,
           "nachtszene": "nicht (bullyKipBesiegt und bullyTreyBesiegt und bullySloaneBesiegt)",
           "anspricht": "nicht bullySloaneBesiegt und bullySloaneAngesprochen < 3 und vorrundeGeschafft >= 0"
         }

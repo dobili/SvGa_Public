@@ -83,6 +83,14 @@ DINGWOERTER = (
         _m(r"\bauf (?:der|einer|seiner|ihrer) (?:Bank|Parkbank)\b"),
         dinge=_m(r"Bank|Bench|Sofa|Couch", re.I),
     ),
+    # N128 (28.12.2026): Sol stand im Bergladen „an einer Bierbank“, Abe im Wärterhaus „am Seeufer“.
+    Ortswort("bierbank", _m(r"\b(?:an|auf) (?:der|einer) Bierbank\b"), dinge=_m(r"Bierbank", re.I)),
+    Ortswort(
+        "seeufer",
+        _m(r"\b(?:am|ans|vom) (?:See|Seeufer|Flussufer|Teich|Strand)\b"),
+        frozenset({"wegGhostCapital.seeufer"}),
+        dinge=_m(r"Boden wasser|Wasser|Ufer|Strand", re.I),
+    ),
     # Ein Text für mehrere Plätze (Probelauf 22.12.2026): Dunmore saß mittags am Bahnsteig und erzählte
     # von der Stammbank an der Wiese, Nia auf dem Zedernpfad von der Bank am Flussweg.
     Ortswort("stammbank", _m(r"\bStammbank\b"), dinge=_m(r"Stammbank")),

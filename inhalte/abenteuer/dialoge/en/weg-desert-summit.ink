@@ -252,7 +252,7 @@ VAR tageszeit = "tag"
 // Uhr selbst im Diner (tagesablaeufe.json); dann vertröstet sie auf morgen.
 {funkschachFertig and stunde >= 8 and stunde < 18:
     The radio crackles. #sprecher:erzaehler
-    {held} Junior, you there? I'm on break with the board on my lap. #sprecher:mamaBear #stimmung:laechelt
+    {held} Junior, you there? Today I'm calling from the back room. The board's already set up. #sprecher:mamaBear #stimmung:laechelt
     -> funkschach_nochmal
 }
 {funkschachFertig:
@@ -274,7 +274,7 @@ That's the truckers' radio tournament, every day at coffee break, between the de
 -> funkschach_partie
 
 === funkschach_partie ===
-Mama Bear here, {funkschachFertig:today from the back room|on break up at the pull-out}. I'll call out my moves, you listen close. #sprecher:mamaBear #stimmung:laechelt
+Mama Bear here, on break up at the pull-out. I'll call out my moves, you listen close. #sprecher:mamaBear #stimmung:laechelt
 {earlGetroffen:Earl|The man in the cap} holds a board next to the radio. Whatever comes out of the speaker, he plays on the board for Mama Bear. #sprecher:erzaehler
 {lehreFunkschachOffen: -> lehre_funk}
 ~ beginnePartie("wegDesertSummit.funkschach")

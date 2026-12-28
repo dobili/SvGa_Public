@@ -9,6 +9,8 @@
  * Ohne private Grafik legt die App keine Tiere an (weltdaten.ts, belebungsbilderFuer); in GitHub
  * Actions fehlt das Bild der Katze, dort werden die Tests übersprungen (sie scheiterten dort seit
  * dem 25.11.2026 mit leerem Aktionsknopf).
+ * Die Lage des zweiten Knopfs („Verscheuchen“ neben „Ansehen“) prüft ein Test ohne Tier: Er stellt
+ * einen zweiten Knopf neben den ersten und läuft deshalb überall.
  * Abhängigkeiten: abenteuer-affe.ts (Spielstand).
  */
 import { existsSync } from "node:fs";
@@ -77,3 +79,40 @@ test("ohne Verscheuchen kommt der Held nicht an der Katze vorbei", async ({
   expect(stand.x).toBe(KATZE.x);
   expect(stand.y).toBeLessThanOrEqual(KATZE.y);
 });
+
+/** Zeigt beide Knöpfe, als stünde ein Tier vor einer Sache, und misst sie. */
+function messeBeideKnoepfe(seite: Page): Promise<{ erster: DOMRect; zweiter: DOMRect }> {
+  return seite.getByTestId("abenteuer-aktion").evaluate((knopf: HTMLElement) => {
+    const zweiter = knopf.cloneNode(true) as HTMLElement;
+    zweiter.classList.add("abenteuer-aktion-zweite");
+    knopf.after(zweiter);
+    for (const k of [knopf, zweiter]) {
+      k.hidden = false;
+      k.textContent = "Verscheuchen";
+    }
+    return {
+      erster: knopf.getBoundingClientRect().toJSON() as DOMRect,
+      zweiter: zweiter.getBoundingClientRect().toJSON() as DOMRect,
+    };
+  });
+}
+
+for (const [name, viewport, seite] of [
+  ["hoch", { width: 390, height: 844 }, "links"],
+  ["quer", { width: 844, height: 390 }, "links"],
+  ["quer, Joystick rechts", { width: 844, height: 390 }, "rechts"],
+  ["kleines Handy quer", { width: 667, height: 375 }, "links"],
+] as const) {
+  test(`${name}: „Verscheuchen“ steht über dem Aktionsknopf, nicht darauf`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await starteMitStand(page, { ...GRUNDSTAND, dialogvariablen: { ...EINLEITUNG_GESEHEN } });
+    await page
+      .locator(".bildschirm-abenteuer")
+      .evaluate((e, wert) => e.setAttribute("data-steuerkreuz-quer", wert), seite);
+    const { erster, zweiter } = await messeBeideKnoepfe(page);
+    expect(erster.height).toBeGreaterThan(0);
+    expect(zweiter.bottom).toBeLessThan(erster.top);
+    expect(zweiter.top).toBeGreaterThan(0);
+    expect(Math.abs(zweiter.left - erster.left)).toBeLessThan(1);
+  });
+}

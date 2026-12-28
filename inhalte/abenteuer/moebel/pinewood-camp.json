@@ -48,8 +48,8 @@
       "sortierlinie": 23
     },
     "cp14KanuKreide": {
-      "quelle": "spiel/eigene/kanu_kieloben_kreide.png",
-      "quelle_fein": "spiel/eigene/f15/kanu_kieloben_kreide.png",
+      "quelle": "spiel/eigene/kanu_kreidebrett.png",
+      "quelle_fein": "spiel/eigene/f15/kanu_kreidebrett.png",
       "fein": 1.5,
       "breite": 56,
       "hoehe": 24,
@@ -57,18 +57,18 @@
       "art": "boot",
       "zustand": "gebraucht",
       "stil": "natur",
-      "hinweis": "grünes Kanu kieloben am Ufer mit Kreideschachbrett auf dem Kiel (Befund 12 des Autors 14.12.2026, Kanufahrt im Pinewood Camp: „Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbrett gemalt.“; Gemini J21/J22, werkzeuge/jahrmarkt_ersatz.py)",
+      "hinweis": "grünes Kanu aufrecht am Ufer, innen auf dem Boden ein Schachbrett aus Kreide (Befund des Autors 28.12.2026: „Das Kreidebrett ist laut Geschichte auf der Innenseite des Kanu.“; werkzeuge/kanu_kreidebrett_2812.py)",
       "maske_fein": [
-        "................",
-        "................",
+        "....######......",
+        "..##########....",
         "##############..",
         "##############..",
         "##############..",
-        "##############..",
+        "..##########....",
         "................",
         "................"
       ],
-      "maske_fein_von_hand": "Rumpf kieloben auf dem Boden (14.12.2026): ganze Länge ab Zeile 8 gesperrt; Bild vergrößert angesehen",
+      "maske_fein_von_hand": "Kanu aufrecht (28.12.2026): die ganze Öffnung samt Bordwand sperrt, niemand steht darin; am vergrößerten Bild geprüft",
       "sortierlinie": 23
     },
     "pwZelt": {

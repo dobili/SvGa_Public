@@ -78,7 +78,8 @@
     },
     {
       "moebel": "by6Luftboot",
-      "feld": [18, 26]
+      "feld": [18, 26],
+      "id": "luftboot"
     },
     {
       "moebel": "by27RuderbootSumpf",
@@ -332,12 +333,12 @@
     },
     {
       "moebel": "pd7Blechkiste",
-      "feld": [18, 14],
+      "feld": [10, 12],
       "runde7": true
     },
     {
       "moebel": "pd7Finkenzeichen",
-      "feld": [10, 13],
+      "feld": [11, 13],
       "versatz": [0, 3],
       "vorn": true,
       "runde7": true
@@ -567,15 +568,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "rustikal",
-    "natur",
-    "einfach",
-    "laendlich",
-    "klassisch",
-    "landhaus",
-    "maritim"
-  ],
+  "stil": ["rustikal", "natur", "einfach", "laendlich", "klassisch", "landhaus", "maritim"],
   "datei": "karten/bayou-steg.json",
   "toenung": "nebel",
   "ufer": "moor",

@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 293,
+ "nextobjectid": 294,
  "layers": [
   {
    "id": 1,
@@ -20464,6 +20464,34 @@
        "value": true
       }
      ]
+    },
+    {
+     "id": 291,
+     "name": "st5Handkarren",
+     "type": "moebel",
+     "x": 368,
+     "y": 384,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 408
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "brettersammelnBegonnen und nicht leimAuftrag"
+      }
+     ]
     }
    ]
   },
@@ -20478,7 +20506,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 291,
+     "id": 292,
      "name": "zumHafen",
      "type": "verkehr",
      "x": -64,
@@ -20516,7 +20544,7 @@
      ]
     },
     {
-     "id": 292,
+     "id": 293,
      "name": "wuestenzugFahrt",
      "type": "verkehr",
      "x": 16,

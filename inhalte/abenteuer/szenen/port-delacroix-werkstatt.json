@@ -57,7 +57,8 @@
     },
     {
       "moebel": "pd6KlavierPlane",
-      "feld": [3, 3]
+      "feld": [3, 3],
+      "wenn": "nicht musikhausOffen"
     },
     {
       "moebel": "pd6Fluegel",

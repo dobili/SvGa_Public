@@ -323,7 +323,6 @@ Nicht ganz. Ein Vorteil ist wie ein Fisch an der Angel: Man muss ihn noch an Lan
 -> weltschachtag_angebot
 
 === weltschachtag_abschluss ===
-~ weltschachtagErledigt = true
 Fünf Bretter, fünf Hände über dem Tisch. Alle klatschen, auch die, die verloren haben. #sprecher:erzaehler
 Und jetzt die Partie gegen die Welt. Ich spiele gegen alle hier, jeder stimmt über den nächsten Zug ab. #sprecher:abe #stimmung:laechelt #schwenk:abeUfer
 Du darfst einmal vorschlagen. #sprecher:abe #stimmung:laechelt
@@ -342,6 +341,8 @@ Und ein Foto für dich, damit du den Tag nicht vergisst. #sprecher:abe #stimmung
 {not abschiedGesehen:
     So viele Menschen an einem Brett. So war es früher am Kai, an den Fässern. #sprecher:ambrose #stimmung:friedlich
 }
+// Erst am Schluss: Dann gehen Abe und die fünf Gegner; wer vorher neu lädt, bekommt den Abschluss noch einmal.
+~ weltschachtagErledigt = true
 -> END
 
 === weltschachtag_danach ===

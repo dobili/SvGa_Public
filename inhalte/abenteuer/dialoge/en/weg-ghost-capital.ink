@@ -322,7 +322,6 @@ Not quite. An advantage is like a fish on the line: you still have to land it �
 -> weltschachtag_angebot
 
 === weltschachtag_abschluss ===
-~ weltschachtagErledigt = true
 Five boards, five hands over the table. Everyone applauds, even those who lost. #sprecher:erzaehler
 And now the game against the world. I play against everyone here, and everyone votes on the next move. #sprecher:abe #stimmung:laechelt #schwenk:abeUfer
 You get to make one suggestion. #sprecher:abe #stimmung:laechelt
@@ -341,6 +340,8 @@ And a photo for you, so you won't forget the day. #sprecher:abe #stimmung:laeche
 {not abschiedGesehen:
     So many people at one board. That's how it used to be on the quay, at the barrels. #sprecher:ambrose #stimmung:friedlich
 }
+// Erst am Schluss: Dann gehen Abe und die fünf Gegner; wer vorher neu lädt, bekommt den Abschluss noch einmal.
+~ weltschachtagErledigt = true
 -> END
 
 === weltschachtag_danach ===

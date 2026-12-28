@@ -240,7 +240,7 @@ Der Weg führt zurück nach Westen, nach Ghost Town. #sprecher:erzaehler
 - weltschachtagBegonnen: -> weltschachtag_angebot
 }
 ~ weltschachtagBegonnen = true
-Am Ufer steht eine Bühne mit zwei Fahnen, schwarz und weiß. Davor eine lange Tafel mit fünf Brettern. Die Gegner warten im Schatten der Bühne und setzen sich, sobald du anfängst; die meisten von ihnen kennst du. #sprecher:erzaehler
+Am Ufer steht eine Bühne mit zwei Fahnen, schwarz und weiß. Davor eine lange Tafel mit fünf Brettern. Die fünf Gegner sitzen schon; die meisten von ihnen kennst du. #sprecher:erzaehler
 // Plausibilität Nebenquests (11.12.2026): Grund, warum die Gegner aus fünf Städten am See sitzen.
 {abschiedGesehen:Sie waren alle bei der Meisterschaft in der Capital Arena und bleiben noch ein paar Tage am See.|Sie sind alle unterwegs zur Meisterschaft in der Capital Arena.} Die Sonderfähre zum Weltschachtag hat sie hier abgesetzt. #sprecher:erzaehler
 {not abeVorgestellt:
@@ -252,22 +252,80 @@ Fünf Bretter, fünf Gegner, und du gehst von Brett zu Brett. Wie die großen Me
 An jedem Brett steht schon eine Stellung, in der du besser stehst. Jetzt musst du es nur noch nach Hause bringen. #sprecher:abe #stimmung:laechelt
 -> weltschachtag_angebot
 
+// Die fünf Gegner an der langen Tafel (Befund des Autors, 28.12.2026: dort saßen Fremde). Jeder sitzt an
+// dem Brett, an dem man gegen ihn spielt (simultan1 bis simultan5 von links nach rechts). Wer zuerst
+// jemanden an der Tafel anspricht, wird zu Abe geschickt; danach beginnt das Simultan auch hier.
+=== tafel_slick ===
+{
+- wegGhostCapitalSimultanBestanden: -> weltschachtag_abschluss
+- ausgangWegGhostCapitalSimultan5 != "" and ausgangWegGhostCapitalSimultan5 != "abgebrochen": -> tafel_nochmal
+}
+Fünf Bretter auf einmal? Dann wirst du an meinem müde sein. #sprecher:slick #stimmung:laechelt
+-> tafel_weiter
+
+=== tafel_big_joe ===
+{
+- wegGhostCapitalSimultanBestanden: -> weltschachtag_abschluss
+- ausgangWegGhostCapitalSimultan5 != "" and ausgangWegGhostCapitalSimultan5 != "abgebrochen": -> tafel_nochmal
+}
+Du läufst, ich sitze. So gefällt mir Schach. #sprecher:bigJoe #stimmung:laechelt
+-> tafel_weiter
+
+=== tafel_okafor ===
+{
+- wegGhostCapitalSimultanBestanden: -> weltschachtag_abschluss
+- ausgangWegGhostCapitalSimultan5 != "" and ausgangWegGhostCapitalSimultan5 != "abgebrochen": -> tafel_nochmal
+}
+An meinem Brett hast du Schwarz. Lass dir Zeit, hier flüstert nur der See. #sprecher:okafor #stimmung:laechelt
+-> tafel_weiter
+
+=== tafel_celeste ===
+{
+- wegGhostCapitalSimultanBestanden: -> weltschachtag_abschluss
+- ausgangWegGhostCapitalSimultan5 != "" and ausgangWegGhostCapitalSimultan5 != "abgebrochen": -> tafel_nochmal
+}
+Heute ohne Laptop. Nur das Brett und die Wellen. #sprecher:celeste #stimmung:laechelt
+-> tafel_weiter
+
+=== tafel_hollis ===
+{
+- wegGhostCapitalSimultanBestanden: -> weltschachtag_abschluss
+- ausgangWegGhostCapitalSimultan5 != "" and ausgangWegGhostCapitalSimultan5 != "abgebrochen": -> tafel_nochmal
+}
+Ich spiele nur draußen. Hier passt alles. #sprecher:hollis #stimmung:laechelt
+-> tafel_weiter
+
+=== tafel_nochmal ===
+Das reicht noch nicht, drei Punkte müssen es sein. Die Bretter sind schon wieder aufgestellt. #sprecher:erzaehler
+-> tafel_weiter
+
+=== tafel_weiter ===
+{not weltschachtagBegonnen:
+    Vorn an der Bühne steht der Schiedsrichter. Erst mit ihm geht es los. #sprecher:erzaehler
+    -> END
+}
++ [Das Simultan beginnen]
+    ~ beginneSimultan("wegGhostCapital.simultan")
+    -> END
++ [Noch nicht]
+    -> END
+
 === weltschachtag_angebot ===
 + [Das Simultan beginnen]
     ~ beginneSimultan("wegGhostCapital.simultan")
     -> END
 + [„Gleich. Erst ein Eis.“]
-    Das Eis schmilzt, die Bretter nicht. Wir warten. #sprecher:abe #stimmung:laechelt
+    Das Eis schmilzt, die Bretter nicht. Wir warten. #sprecher:abe #stimmung:laechelt #schwenk:abeUfer
     -> END
 
 === weltschachtag_nochmal ===
-Nicht ganz. Ein Vorteil ist wie ein Fisch an der Angel: Man muss ihn noch an Land ziehen – noch eine Runde? #sprecher:abe #stimmung:laechelt
+Nicht ganz. Ein Vorteil ist wie ein Fisch an der Angel: Man muss ihn noch an Land ziehen – noch eine Runde? #sprecher:abe #stimmung:laechelt #schwenk:abeUfer
 -> weltschachtag_angebot
 
 === weltschachtag_abschluss ===
 ~ weltschachtagErledigt = true
 Fünf Bretter, fünf Hände über dem Tisch. Alle klatschen, auch die, die verloren haben. #sprecher:erzaehler
-Und jetzt die Partie gegen die Welt. Ich spiele gegen alle hier, jeder stimmt über den nächsten Zug ab. #sprecher:abe #stimmung:laechelt
+Und jetzt die Partie gegen die Welt. Ich spiele gegen alle hier, jeder stimmt über den nächsten Zug ab. #sprecher:abe #stimmung:laechelt #schwenk:abeUfer
 Du darfst einmal vorschlagen. #sprecher:abe #stimmung:laechelt
 + [Den Springer ins Zentrum vorschlagen]
     -> weltschachtag_funk
@@ -278,7 +336,7 @@ Du darfst einmal vorschlagen. #sprecher:abe #stimmung:laechelt
 ~ abeFunkpartie = true
 Das Publikum hebt die Hände. Dein Zug gewinnt die Abstimmung. #sprecher:erzaehler
 Abe kratzt sich am Kopf und lächelt. #sprecher:erzaehler
-Gut gestimmt. Das geht ins Logbuch. #sprecher:abe #stimmung:laechelt
+Gut gestimmt. Das geht ins Logbuch. #sprecher:abe #stimmung:laechelt #schwenk:abeUfer
 Und ein Foto für dich, damit du den Tag nicht vergisst. #sprecher:abe #stimmung:laechelt
 ~ gibFund("fotoWeltschachtag")
 {not abschiedGesehen:

@@ -13,15 +13,23 @@ der Bäckerei bis zur Tür), Ghost Town (Gasse am Friedhofszaun bis zur Tür des
 bis zum Abzweig der Hütte), Summit City (Wege an Bergwacht und Stadel nicht mehr in den Wald).
 
 Dauertest (pipeline/tests/test_abenteuer_treppenrand.py): kein Hinweis ohne Eintrag, kein Eintrag
-ohne Hinweis, Zahl der Hinweise höchstens ``OBERGRENZE`` (darf nur sinken).
+ohne Hinweis, Zahl der Hinweise höchstens ``OBERGRENZE`` (darf nur sinken). Fassungen (``zustaende``
+in orte.json) sind Kopien ihrer Grundkarte: Eine dort geprüfte Stelle zählt auf der Kopie nicht noch
+einmal, wenn Feld und Befund gleich sind; jede andere Stelle der Kopie zählt voll (28.12.2026).
 """
+
+import json
+from pathlib import Path
+
+ORTE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer" / "orte.json"
 
 Feld = tuple[int, int]
 
-# Höchstzahl der Stichweg-Hinweise über alle Szenen (Stand 22.12.2026: 47); darf nur sinken.
+# Höchstzahl der Stichweg-Hinweise über alle Szenen (Stand 28.12.2026: 28, vorher 47
+# mit Kopien); darf nur sinken.
 # Geprüft 12.12.2026: Alle sind gewollter Bestand, jeder hat unten in GEPRUEFT ein Ziel (Tür, Tor,
-# Zaunlücke, Mündung); die Zahl zählt jede Fassung einer Karte mit. Kein offener Fehler.
-OBERGRENZE = 47
+# Zaunlücke, Mündung). Kein offener Fehler.
+OBERGRENZE = 28
 
 # Szenen einer Karte, die dasselbe Raster haben (Fassungen), teilen sich einen Eintrag.
 CEDAR = ("cedar-creek-aussen", "cedar-creek-aussen-samstag")
@@ -47,14 +55,17 @@ GEPRUEFT: dict[tuple[tuple[str, ...], Feld], str] = {
     (GHOST, (4, 12)): "Hauptgasse endet am Abzweig zur Tür der Hütte (gekürzt 4.12.2026)",
     (GHOST, (44, 30)): "Weg führt durch das Friedhofstor hinein (verlängert 6.12.2026)",
     (GHOST, (54, 12)): "Hauptgasse endet unter dem Windrad am Wasserturm",
-    (("kuerbishof-hof",), (41, 19)): "Weg endet an der Zaunlücke zum Kürbisfeld",
+    (("kuerbishof-hof", "kuerbishof-hof-winter"), (41, 19)): "Weg endet an der Zaunlücke zum Kürbisfeld",
     (LOCKPORT, (7, 46)): "Weg endet vor der Tür der Bäckerei (gekürzt 4.12.2026)",
     (LOCKPORT, (68, 45)): "Weg endet an der Tür des Schuppens",
     (("maple-falls-aussen",), (55, 31)): "Weg vom Gehsteig endet an der Lücke im Spielplatzzaun",
     (("maple-falls-park",), (5, 8)): "Weg endet an der Absperrung vor der kaputten Brücke (Geschichte)",
     (("pinewood-camp-aussen",), (35, 21)): "Weg endet am Fahnenmast neben dem Stand",
     (RIVERTON, (47, 53)): "Weg am Pavillon mündet seitlich in das Pflaster am Südrand",
-    (("summit-city-aussen",), (74, 33)): "Weg endet an der Steinstufe der Bergwacht (gekürzt 4.12.2026)",
+    (
+        ("summit-city-aussen", "summit-city-aussen-nach-fest"),
+        (74, 33),
+    ): "Weg endet an der Steinstufe der Bergwacht (gekürzt 4.12.2026)",
     (("weg-cedar-riverton-bahndamm",), (64, 11)): "Weg endet am Tunnelportal unter dem Bahndamm",
     (("weg-cedar-riverton-bahndamm",), (97, 26)): "Feldweg zwischen Scheune und Sonnenblumenfeld",
     (("weg-crossroads-pinewood-riesenbaeume",), (18, 92)): "Abzweig endet am Riesenschachbrett",
@@ -86,3 +97,17 @@ def geprueft(szene: str, feld: Feld) -> bool:
 def alle_stellen() -> set[tuple[str, Feld]]:
     """Alle eingetragenen (Szene, Feld), je Fassung einzeln; für die Prüfung veralteter Einträge."""
     return {(szene, stelle) for szenen, stelle in GEPRUEFT for szene in szenen}
+
+
+def grundkarten() -> dict[str, str]:
+    """Szenenname jeder Fassung → Szenenname ihrer Grundkarte (aus orte.json).
+
+    Beispiel: "kuerbishof-hof-winter" → "kuerbishof-hof".
+    """
+    orte = json.loads(ORTE.read_text(encoding="utf-8"))["orte"]
+    karten = [karte for ort in orte for karte in ort["karten"]]
+    return {
+        Path(fassung).stem: Path(karte["datei"]).stem
+        for karte in karten
+        for fassung in karte.get("zustaende", {}).values()
+    }

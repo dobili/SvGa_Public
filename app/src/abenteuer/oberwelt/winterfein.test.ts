@@ -13,8 +13,9 @@ const FEIN = 1.5;
 const FLAECHE = FEIN * FEIN;
 const SPIELRAUM = 0.2;
 const KANAELE = 4;
-/** Schnee: fast weiß (schneeton in winter.ts). */
+/** Schnee: fast weiß (schneeton in winter.ts) oder der bläuliche Schatten der Kappe (kappenton.ts). */
 const SCHNEE_AB = 200;
+const SCHATTEN = [170, 188, 214] as const;
 type Farbe = readonly [number, number, number];
 
 interface Bild {
@@ -53,7 +54,8 @@ function schnee(b: Bild): number {
   let zahl = 0;
   for (let i = 0; i < b.daten.length; i += KANAELE) {
     const [r = 0, g = 0, bl = 0, a = 0] = b.daten.subarray(i, i + KANAELE);
-    if (a > 0 && Math.min(r, g, bl) >= SCHNEE_AB) zahl++;
+    const schatten = r === SCHATTEN[0] && g === SCHATTEN[1] && bl === SCHATTEN[2];
+    if (a > 0 && (schatten || Math.min(r, g, bl) >= SCHNEE_AB)) zahl++;
   }
   return zahl;
 }

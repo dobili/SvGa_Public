@@ -237,7 +237,7 @@ export function faerbeDaten(
       kahlschnee(d, breite, hoehe);
     } else {
       const lang = Math.max(hoehe, breite) >= HECKE_STRECKUNG * Math.min(hoehe, breite);
-      faerbeMoebelDaten(d, breite, hoehe, sorte_ === "busch" && lang, fein);
+      faerbeMoebelDaten(d, breite, hoehe, sorte_ === "busch" && lang, fein, sorte_ !== "sonst");
     }
     return;
   }

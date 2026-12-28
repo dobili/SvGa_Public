@@ -109,14 +109,14 @@ const KAPPEN = {
     [20, 50, 25, 255],
     [0, 0, 0, 0],
     [60, 120, 200, 255],
-    [222, 221, 219, 255],
+    [250, 252, 255, 255],
     [20, 50, 25, 255],
     [0, 0, 0, 0],
-    [222, 221, 219, 255],
-    [222, 221, 219, 255],
+    [214, 226, 241, 255],
+    [214, 226, 241, 255],
     [0, 0, 0, 0],
-    [222, 221, 219, 255],
-    [250, 250, 250, 255],
+    [170, 188, 214, 255],
+    [170, 188, 214, 255],
     [0, 0, 0, 0],
     [59, 91, 54, 255],
     [84, 122, 75, 255],
@@ -147,6 +147,15 @@ describe("faerbeMoebelDaten", () => {
     const daten = new Uint8ClampedArray(KAPPEN.ein.flat());
     faerbeMoebelDaten(daten, KAPPEN.breite, KAPPEN.hoehe);
     expect([...daten]).toEqual(KAPPEN.aus.flat());
+  });
+
+  it("Gelbgrünes an Brücken und Ständen trägt Bodenschnee ohne blauen Schatten", () => {
+    // Mittelstreifen der Stahlbrücke (28.12.2026): Die Kappe der Büsche gab ihm eine blaue Kante.
+    const streifen = [220, 230, 120, 255];
+    const daten = new Uint8ClampedArray([...streifen, ...streifen]);
+    faerbeMoebelDaten(daten, 1, 2, false, 1, false);
+    const boden = [...winterfarbe(220, 230, 120, false), 255];
+    expect([...daten]).toEqual([...boden, ...boden]);
   });
 });
 

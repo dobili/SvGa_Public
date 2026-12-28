@@ -105,13 +105,25 @@ def winterlaub(r: int, g: int, b: int) -> tuple[int, int, int]:
     return tuple(_runde((c * (1 - LAUB_GRAU) + grau * LAUB_GRAU) * LAUB_DUNKEL) for c in (r, g, b))
 
 
-def schneekappen(breite: int, hoehe: int, pixel: list[tuple[int, int, int, int]]) -> list:
+# Kappe: reinweiß, die beiden untersten Reihen bläulich im Schatten (Kartenblick 28.12.2026: In der Farbe
+# des Schneebodens verschwamm sie mit ihm, übrig blieb ein gestrichelter Rand). Wie kappenton.ts.
+KAPPE_WEISS, KAPPE_HALB, KAPPE_SCHATTEN = (250, 252, 255), (214, 226, 241), (170, 188, 214)
+
+
+def kappenton(reihe: int, kappe: int) -> tuple[int, int, int]:
+    """Farbe der ``reihe`` (ab 0, von oben) einer Schneekappe aus ``kappe`` Reihen; oben immer weiß.
+    Beispiel: Kappe 4 → weiß, weiß, Halbschatten, Schatten; Kappe 2 → weiß, Schatten."""
+    rest = kappe - reihe
+    return KAPPE_WEISS if reihe == 0 or rest > 2 else KAPPE_HALB if rest == 2 else KAPPE_SCHATTEN
+
+
+def schneekappen(breite: int, hoehe: int, pixel: list, pflanze: bool = True) -> list:
     """Möbel im Winter: je Spalte bekommt die oberste Laubstrecke oben eine Schneekappe (35 %,
     mindestens 2 Pixel), darunter und in tieferen Strecken Wintergrün; dunkle Ränder bleiben;
-    alles andere wie ``winterfarbe`` ohne Wasser (Stamm graubraun). ``pixel`` zeilenweise RGBA,
-    Ergebnis ebenso.
+    alles andere wie ``winterfarbe`` ohne Wasser. ``pixel`` zeilenweise RGBA, Ergebnis ebenso. Nur
+    Pflanzen tragen die weiße Kappe, Gelbgrünes an Brücken und Ständen (``pflanze=False``) Bodenschnee.
     Herbstbäume (mehr Rot, Orange, Gelb als Grün) bekommen die Kappe auf ihr warmes Laub.
-    Beispiel: eine Spalte aus 10 hellgrünen Pixeln → 4 Schnee, 6 Wintergrün.
+    Beispiel: eine Spalte aus 10 hellgrünen Pixeln → 4 Schnee (die beiden unteren im Schatten), 6 Wintergrün.
     """
     herbst = ist_herbstbaum(pixel)
     neu = list(pixel)
@@ -136,8 +148,8 @@ def schneekappen(breite: int, hoehe: int, pixel: list[tuple[int, int, int, int]]
                 r, g, b, a = pixel[yy * breite + x]
                 if _laub(r, g, b, herbst)[1]:
                     continue
-                farbe = _schneeton(r, g, b) if t < kappe else winterlaub(r, g, b)
-                neu[yy * breite + x] = (*farbe, a)
+                schnee = kappenton(t, kappe) if pflanze else _schneeton(r, g, b)
+                neu[yy * breite + x] = (*(schnee if t < kappe else winterlaub(r, g, b)), a)
             y = ende
     return neu
 
@@ -261,7 +273,7 @@ def faerbe(wie: str, zeit: str, breite: int, hoehe: int, pixel: list, dach: Dach
         return kahlschnee(breite, hoehe, pixel)
     if wie == "busch" and max(hoehe, breite) >= HECKE_STRECKUNG * min(hoehe, breite):
         return heckenschnee(breite, hoehe, pixel)
-    return schneekappen(breite, hoehe, pixel)
+    return schneekappen(breite, hoehe, pixel, wie != "sonst")
 
 
 def winterliche_moebel(

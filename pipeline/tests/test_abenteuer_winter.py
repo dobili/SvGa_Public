@@ -39,16 +39,26 @@ def test_blumen_und_pilze_in_winterszenen():
 
 def test_baeume_bekommen_schneekappen_statt_schneebaellen():
     """Regel 10.67: dunkler Rand und 10 hellgrüne Pixel (Strecke 11, Kappe 4): Rand bleibt, 3 Schnee,
-    7 Wintergrün."""
-    from pipeline.abenteuer.winter import schneekappen, winterlaub
+    7 Wintergrün. Die Kappe ist weiß, unten bläulich im Schatten (28.12.2026)."""
+    from pipeline.abenteuer.winter import KAPPE_HALB, KAPPE_SCHATTEN, KAPPE_WEISS, schneekappen, winterlaub
 
     rand, hell = (20, 50, 25, 255), (90, 170, 70, 255)
     aus = schneekappen(1, 11, [rand] + [hell] * 10)
     assert aus[0] == rand
-    schnee = (*winterfarbe(*hell[:3]), 255)
+    weiss, halb, schatten = ((*f, 255) for f in (KAPPE_WEISS, KAPPE_HALB, KAPPE_SCHATTEN))
     gruen = (*winterlaub(*hell[:3]), 255)
-    assert aus[1:] == [schnee] * 3 + [gruen] * 7
-    assert schneekappen(1, 10, [hell] * 10) == [schnee] * 4 + [gruen] * 6
+    assert aus[1:] == [weiss, halb, schatten] + [gruen] * 7
+    assert schneekappen(1, 10, [hell] * 10) == [weiss, weiss, halb, schatten] + [gruen] * 6
+
+
+def test_nur_pflanzen_tragen_die_weisse_kappe():
+    """Mittelstreifen der Stahlbrücke (28.12.2026): gelbgrün, aber keine Pflanze, also Bodenschnee."""
+    from pipeline.abenteuer.winter import faerbe, winterfarbe
+
+    streifen = (220, 230, 120, 255)
+    boden = (*winterfarbe(*streifen[:3], wasser=False), 255)
+    assert faerbe("sonst", "winter", 1, 2, [streifen] * 2) == [boden] * 2
+    assert faerbe("busch", "winter", 2, 2, [streifen] * 4) != [boden] * 4
 
 
 # Winter ohne Schnee, Herbst, Dachschnee (RO53.5, 24.11.2026). Die Prüfsummen stehen gleich in

@@ -16,8 +16,9 @@
  * und färbt die Phaser-Texturen um.
  */
 import { istHerbstbaum, istWarm } from "./baumkrone";
+import { type Kappenfarbe, kappenton } from "./kappenton";
 
-type Farbe = readonly [number, number, number];
+export type Farbe = readonly [number, number, number];
 
 const VOLL = 255;
 const SECHSTEL = 6;
@@ -142,6 +143,7 @@ function faerbeStrecke(
   oben: number,
   ende: number,
   kappe: number,
+  ton: Kappenfarbe,
   herbst: boolean,
 ): void {
   for (let y = oben; y < ende; y++) {
@@ -149,7 +151,7 @@ function faerbeStrecke(
     const [r, g, b] = [daten[i] ?? 0, daten[i + 1] ?? 0, daten[i + 2] ?? 0];
     if (laub(r, g, b, herbst).rand) continue;
     [daten[i], daten[i + 1], daten[i + 2]] =
-      y - oben < kappe ? schneeton(r, g, b) : winterlaub(r, g, b);
+      y - oben < kappe ? ton(y - oben, kappe, [r, g, b]) : winterlaub(r, g, b);
   }
 }
 
@@ -159,6 +161,7 @@ function faerbeStrecke(
  * alles andere wie `winterfarbe` ohne Wasser. Herbstbäume tragen die Kappe auf ihrem warmen Laub.
  * Beispiel: 10 hellgrüne Pixel → 4 Schnee, 6 Wintergrün. `hecke` (lange Hecke Nord-Süd): stattdessen
  * `heckenschnee`. `fein`: Bild in feiner Auflösung, die Mindestkappe zählt in Spielpixeln.
+ * Nur eine `pflanze` trägt die weiße Kappe, Gelbgrünes an Brücken und Ständen Bodenschnee.
  */
 export function faerbeMoebelDaten(
   daten: Uint8ClampedArray,
@@ -166,11 +169,10 @@ export function faerbeMoebelDaten(
   hoehe: number,
   hecke = false,
   fein = 1,
+  pflanze = true,
 ): void {
-  if (hecke) {
-    heckenschnee(daten, breite, hoehe, fein);
-    return;
-  }
+  if (hecke) return heckenschnee(daten, breite, hoehe, fein);
+  const ton: Kappenfarbe = pflanze ? kappenton(inTextur(1, fein)) : (_y, _k, c) => schneeton(...c);
   const mindestens = inTextur(KAPPE_MINDESTENS, fein);
   const herbst = istHerbstbaum(daten);
   for (let x = 0; x < breite; x++) {
@@ -187,7 +189,7 @@ export function faerbeMoebelDaten(
       let ende = y;
       while (ende < hoehe && istLaub(daten, index(ende), herbst)) ende++;
       const kappe = erste ? Math.max(mindestens, Math.ceil((ende - y) * KAPPE_ANTEIL)) : 0;
-      faerbeStrecke(daten, index, y, ende, kappe, herbst);
+      faerbeStrecke(daten, index, y, ende, kappe, ton, herbst);
       erste = false;
       y = ende;
     }

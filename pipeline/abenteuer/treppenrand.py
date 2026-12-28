@@ -267,6 +267,25 @@ def stichwegbilanz(hinweise: list[str]) -> tuple[list[str], list[tuple[str, Feld
     return offen, sorted(alle_stellen() - gemeldet)
 
 
+def zaehlende(hinweise: list[str], grundkarte: dict[str, str]) -> list[str]:
+    """Hinweise, die gegen die Obergrenze zählen: ohne Wiederholungen auf Fassungen einer Karte.
+
+    Warum: Eine Fassung ist eine Kopie der Grundkarte; ihr geprüftes Wegende ist kein neuer Fund.
+    Eingaben: Hinweise, Fassung → Grundkarte (``grundkarten``). Ausgabe: die zählenden Hinweise.
+    Beispiel: Zaunlücke (41, 19) auf „kuerbishof-hof“ zählt, dieselbe auf „kuerbishof-hof-winter“ nicht.
+    Sonderfall: Ein anderes Feld oder ein anderer Befund auf der Kopie zählt voll.
+    """
+    bekannt = set(hinweise)
+
+    def wiederholt(hinweis: str) -> bool:
+        szene, feld = stelle(hinweis)
+        grund = grundkarte.get(szene)
+        gleich = f"{grund}{hinweis.removeprefix(szene)}"
+        return grund is not None and gleich in bekannt and geprueft(grund, feld)
+
+    return [h for h in hinweise if not wiederholt(h)]
+
+
 def befunde(name: str, szene: dict, boeden: dict) -> list[str]:
     """Alle Befunde einer Szene (Kacheltreppen, Belag an Belag, Erdzacken); nur Außenkarten.
 

@@ -131,7 +131,7 @@ She moves on all three boards in a row without looking. #sprecher:erzaehler #mus
 // Prüfrunde 24.12.2026: Nach dem Finale ist die Fahrt zur Meisterschaft vorbei.
 {abschiedGesehen: -> big_joe_danach}
 Pal! #sprecher:bigJoe #stimmung:froh
-It takes Big Joe a while to get off the bus. Then he lifts you up. #sprecher:erzaehler
+Big Joe stomps around the bus. Then he lifts you up. #sprecher:erzaehler
 Just like that, backpack and all. #sprecher:erzaehler
 Eight! I heard! #sprecher:bigJoe #stimmung:lacht
 Ward! She took me apart in sixty moves back in nineteen eighty-eight. #sprecher:bigJoe #stimmung:lacht
@@ -160,7 +160,7 @@ Your mother said it should stand where people can see it. #sprecher:bigJoe #stim
 === rosie ===
 {not rosieCrossroadsGetroffen:
     ~ rosieCrossroadsGetroffen = true
-    In the parking lot, a dented red-and-white food truck is steaming. Rosie waves a spatula. #sprecher:erzaehler
+    In the parking lot, a dented turquoise truck is steaming. Rosie waves a spatula. #sprecher:erzaehler
     From the cab you can hear Dash and Buck arguing. Neither listens to the other, and both sound happy. #sprecher:erzaehler
     Where there are chess players, there's hunger. I learned that in Silicon Bay. #sprecher:rosie #stimmung:froh
 - else:

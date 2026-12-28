@@ -50,6 +50,7 @@ OBERGRENZEN: dict[str, int] = {
     "sternwarte-felsnase": 25,
     # Gipfelwand hinter den Häusern am Plateau (Häuser und Wege decken den Fuß).
     "summit-city-aussen": 10,
+    "summit-city-aussen-nach-fest": 10,
     # Gleisende mit Prellböcken am Fuß der Ostwand (Bahnhof im Canyon).
     "weg-delacroix-desert-canyonpfad": 14,
     # Bahneinschnitt: Die Wände tragen das Gleis (gerade wie gebaut), nur die Zähne sind geglättet.

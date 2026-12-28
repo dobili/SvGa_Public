@@ -1,0 +1,1092 @@
+{
+  "karte": "capitalArena.aussen",
+  "datei": "karten/capital-arena-aussen-danach.json",
+  "zustand_der_karte": "epilogHinauf",
+  "art": "aussen",
+  "musikquellen": ["strassenmusiker"],
+  "boden": "gras",
+  "wandart": "hecke",
+  "boeden": {
+    "p": "pflaster",
+    "k": "sand",
+    "s": "asphalt",
+    "t": "stein",
+    "l": "platten"
+  },
+  "beschreibung": "Zustand: nach dem Abschied (abschiedGesehen): Der Platz gehört wieder der Stadt. Busse, Imbisswagen und Turniergäste sind fort, die Fahnen hängen noch. Grundkarte: Die Capital Arena an einem langen Sommerabend (Szenen 103 und 109), mitten in der Stadt. Der historische Prachtbau mit Kuppeln und Glasdach steht in der Mitte, eine breite Freitreppe führt zum Eingang; dort oben sitzt {held} nach dem Finale. Links und rechts der Treppe wehen Fahnen, auf dem gepflasterten Vorplatz plätschert ein Brunnen in der Achse der Treppe, links ein Hotdog-Wagen, rechts ein Limonadenwagen, Bänke und Laternen. Links der Arena zwei Häuserreihen an einer Querstraße: Post, Kaufhaus, Wohnhäuser, dahinter die Feuerwache und ein Hochhaus; rechts eine Wache, ein Kaufhaus, Wohnhaus und Laden, dahinter das große Polizeirevier. Südlich des Platzes eine Reihe Läden, Märkte, Eisenwarenhandlungen und Stadthäuser mit zwei Gassen hinunter zur Fußgängerstraße am Südrand. Am Westrand kommt der Weg vom Leuchtturm an. Ein Zebrastreifen führt in der Achse von Brunnen und Freitreppe über die Straße, ein Polizist regelt dort den Verkehr; am Limonadenwagen steht die Verkäuferin (Gutachten 15.11.2026). Vor der Fassade liegt ein Plattenvorplatz mit zwei Rasenfeldern neben der Freitreppe; zwischen Treppe und Fahrbahn läuft ein Gehweg. Erster Eindruck (27.11.2026): Über dem Säulenportal hängt das blaue Banner der Landesmeisterschaft. Hinter der Arena stehen Nadelbäume in Reihe, auf den Flachdächern der Läden Klimageräte, Luken, Lüftungen, Solarmodule und Pflanzkästen. Der Hotdog-Karren steht von vorn mit rot-weißem Schirm wie der Limonadenkarren gegenüber. Vor dem Hochhaus und dem Revier Bänke und Baumscheiben.",
+  "raster": [
+    "################################################################################",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllll.............................lllllllllllllllllllllllll#",
+    "#pppppppppppppppppppppppppp.........................ppppppppppppppppppppppppppp#",
+    "#pppppppppppppppppppppppppp.........................ppppppppppppppppppppppppppp#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp.........................pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpp..........lllll..........pplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpplllllllllllllllllllllllllpplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllll..ppll.....lllllllllll.....llpplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllppll.....lllllllllll.....llpplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllppll.....lllllllllll.....llpplllllllllllllllllllllllll#",
+    "#llllllllllllllllllllllllpplllllllllllllllllllllllllpplllllllllllllllllllllllll#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
+    "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
+    "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
+    "#pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp#",
+    "#lllllllllllllllllllppllllllllllllllllllllllllllllllllllllpplllllllllllllllllll#",
+    "#lllllllllllllllllllppllllllllllllllllllllllllllllllllllllpplllllllllllllllllll#",
+    "#lllllllllllllllllllppllllllllllllllllllllllllllllllllllllpplllllllllllllllllll#",
+    "#lllllllllllllllllllppllllllllllllllllllllllllllllllllllllpplllllllllllllllllll#",
+    "#lllllllllllllllllllppllllllllllllllllllllllllllllllllllllpplllllllllllllllllll#",
+    "#lllllllllllllllllllppllllllllllllllllllllllllllllllllllllpplllllllllllllllllll#",
+    "#lllllllllllllllllllppllllllllllllllllllllllllllllllllllllpplllllllllllllllllll#",
+    "#lllllllllllllllllllppllllllllllllllllllllllllllllllllllllpplllllllllllllllllll#",
+    "#lllllllllllllllllllppllllllllllllllllllllllllllllllllllllpplllllllllllllllllll#",
+    "#lllllllllllllllllllppllllllllllllllllllllllllllllllllllllpplllllllllllllllllll#",
+    "#ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+    "#ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+    "################################################################################"
+  ],
+  "objekte": [
+    {
+      "moebel": "ca9BordQ2",
+      "feld": [25, 14],
+      "versatz": [0, -1]
+    },
+    {
+      "moebel": "ca9BordQ2",
+      "feld": [52, 14],
+      "versatz": [0, -1]
+    },
+    {
+      "moebel": "ca9BordQ16",
+      "feld": [27, 36],
+      "versatz": [0, -1]
+    },
+    {
+      "moebel": "ca9BordQ9",
+      "feld": [43, 36],
+      "versatz": [0, -1]
+    },
+    {
+      "moebel": "ca9BordL16",
+      "feld": [25, 16],
+      "versatz": [-1, 0]
+    },
+    {
+      "moebel": "ca9BordL4",
+      "feld": [25, 32],
+      "versatz": [-1, 0]
+    },
+    {
+      "moebel": "ca9BordL16",
+      "feld": [52, 14],
+      "versatz": [-1, 0]
+    },
+    {
+      "moebel": "ca9BordL6",
+      "feld": [52, 30],
+      "versatz": [-1, 0]
+    },
+    {
+      "moebel": "ca9BordL13",
+      "feld": [54, 1],
+      "versatz": [-1, 0]
+    },
+    { "moebel": "ca9BordL1", "feld": [54, 0], "versatz": [-1, 0] },
+    {
+      "moebel": "ca9BordL13",
+      "feld": [25, 1],
+      "versatz": [-2, 0]
+    },
+    { "moebel": "ca9BordL1", "feld": [25, 0], "versatz": [-2, 0] },
+    {
+      "moebel": "ca9BordL16",
+      "feld": [27, 14],
+      "versatz": [-2, 0]
+    },
+    {
+      "moebel": "ca9BordL6",
+      "feld": [27, 30],
+      "versatz": [-2, 0]
+    },
+    {
+      "moebel": "ca7Arena",
+      "feld": [27, 1],
+      "id": "arena"
+    },
+    {
+      "moebel": "ca7Fahne",
+      "feld": [30, 38]
+    },
+    {
+      "moebel": "ca7Fahne",
+      "feld": [46, 38]
+    },
+    {
+      "moebel": "ca7Brunnen",
+      "feld": [37, 39]
+    },
+    {
+      "moebel": "ca27Hotdogkarren",
+      "feld": [6, 40]
+    },
+    {
+      "moebel": "ca7Bank",
+      "feld": [21, 44],
+      "versatz": [6, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "ca7Bank",
+      "feld": [54, 44],
+      "versatz": [6, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "ca7Laterne",
+      "feld": [20, 39]
+    },
+    {
+      "moebel": "ca7Laterne",
+      "feld": [58, 39]
+    },
+    {
+      "moebel": "ca7Laterne",
+      "feld": [35, 41]
+    },
+    {
+      "moebel": "ca7Laterne",
+      "feld": [43, 41]
+    },
+    {
+      "moebel": "ca7Nadelbaum",
+      "feld": [23, 29]
+    },
+    {
+      "moebel": "ca7Blumenbeet",
+      "feld": [22, 34]
+    },
+    {
+      "moebel": "ca7Blumenbeet",
+      "feld": [76, 34]
+    },
+    {
+      "moebel": "ca10Post",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "ca8Kaufhaus1",
+      "feld": [9, 2],
+      "id": "kaufhausNW"
+    },
+    {
+      "moebel": "ca8Wohnhaus9",
+      "feld": [16, 2]
+    },
+    {
+      "moebel": "ca8Reihenhaus2",
+      "feld": [22, 2]
+    },
+    {
+      "moebel": "ca10Feuerwache",
+      "feld": [1, 19]
+    },
+    {
+      "moebel": "ca8Hochhaus",
+      "feld": [17, 17]
+    },
+    {
+      "moebel": "ca8Wohnhaus9B",
+      "feld": [54, 2]
+    },
+    {
+      "moebel": "ca8Kaufhaus3",
+      "feld": [61, 2],
+      "id": "kaufhausNO"
+    },
+    {
+      "moebel": "ca8Wohnhaus5_2",
+      "feld": [68, 3]
+    },
+    {
+      "moebel": "ca8Laden1",
+      "feld": [74, 6],
+      "id": "ladenNO"
+    },
+    {
+      "moebel": "ca10Polizei",
+      "feld": [54, 16]
+    },
+    {
+      "moebel": "ca8Reihenhaus3",
+      "feld": [75, 22]
+    },
+    {
+      "moebel": "ca8Markt2",
+      "feld": [1, 48],
+      "id": "marktCoffee"
+    },
+    {
+      "moebel": "ca8Eisenwaren",
+      "feld": [9, 46],
+      "massstab": 1.25,
+      "id": "eisenwaren",
+      "maske_fein": [
+        "........................................",
+        "........................................",
+        "........................................",
+        "........................................",
+        "........................................",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "########################################",
+        "###############...............#########.",
+        "###############...............#########.",
+        "#####.........................#########.",
+        "........................................",
+        "........................................",
+        "........................................"
+      ]
+    },
+    {
+      "moebel": "ca8Markt6",
+      "feld": [21, 48],
+      "id": "marktApotheke"
+    },
+    {
+      "moebel": "ca8Stadthaus45",
+      "feld": [28, 47]
+    },
+    {
+      "moebel": "ca8Laden2",
+      "feld": [45, 49],
+      "id": "ladenMode"
+    },
+    {
+      "moebel": "ca10Cafe",
+      "feld": [34, 46],
+      "massstab": 1.25,
+      "id": "cafe",
+      "maske_fein": [
+        "........................................",
+        "........................................",
+        "........................................",
+        "........................................",
+        "........................................",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".######################################.",
+        ".#####.......................##########.",
+        "........................................",
+        "........................................",
+        "........................................"
+      ]
+    },
+    {
+      "moebel": "ca8Markt9",
+      "feld": [50, 48],
+      "id": "marktSpiel"
+    },
+    {
+      "moebel": "ca8Stadthaus44",
+      "feld": [60, 49]
+    },
+    {
+      "moebel": "ca8Markt11",
+      "feld": [66, 48],
+      "id": "marktBuch"
+    },
+    {
+      "moebel": "ca8Laden5",
+      "feld": [73, 49],
+      "id": "ladenMusik"
+    },
+    {
+      "moebel": "ca9BeetBaum",
+      "feld": [76, 2]
+    },
+    {
+      "moebel": "ca9BeetZypresse",
+      "feld": [4, 16]
+    },
+    {
+      "moebel": "ca9BeetBaum",
+      "feld": [12, 16]
+    },
+    {
+      "moebel": "ca9BeetZypresse",
+      "feld": [76, 16]
+    },
+    {
+      "moebel": "ca10Zebrastreifen",
+      "feld": [38, 36]
+    },
+    {
+      "moebel": "ca10Zebrastreifen",
+      "feld": [40, 36]
+    },
+    {
+      "moebel": "ca7Blumenbeet",
+      "feld": [30, 32]
+    },
+    {
+      "moebel": "ca7Blumenbeet",
+      "feld": [46, 32]
+    },
+    {
+      "moebel": "sb27DachSolar",
+      "auf": "kaufhausNW",
+      "versatz": [-22, -69]
+    },
+    {
+      "moebel": "sb27DachSolar",
+      "auf": "kaufhausNW",
+      "versatz": [24, -69]
+    },
+    {
+      "moebel": "mf27DachKlimageraet",
+      "auf": "kaufhausNW",
+      "versatz": [-26, -45]
+    },
+    {
+      "moebel": "mf27DachLuke",
+      "auf": "kaufhausNW",
+      "versatz": [32, -43]
+    },
+    {
+      "moebel": "sb27DachLueftung",
+      "auf": "kaufhausNO",
+      "versatz": [-18, -65]
+    },
+    {
+      "moebel": "mf27DachKlimageraet",
+      "auf": "kaufhausNO",
+      "versatz": [26, -79]
+    },
+    {
+      "moebel": "mf27DachLueftungsrohr",
+      "auf": "kaufhausNO",
+      "versatz": [-18, -43]
+    },
+    {
+      "moebel": "mf27DachLuke",
+      "auf": "kaufhausNO",
+      "versatz": [32, -47]
+    },
+    {
+      "moebel": "mf27DachKlimageraet",
+      "auf": "ladenNO",
+      "versatz": [-12, -42]
+    },
+    {
+      "moebel": "mf27DachLuke",
+      "auf": "ladenNO",
+      "versatz": [20, -40]
+    },
+    {
+      "moebel": "mf27DachLueftungsrohr",
+      "auf": "ladenNO",
+      "versatz": [8, -14]
+    },
+    {
+      "moebel": "sb27DachPflanzkaesten",
+      "auf": "marktCoffee",
+      "versatz": [-20, -54]
+    },
+    {
+      "moebel": "sb27DachPflanzkaesten",
+      "auf": "marktCoffee",
+      "versatz": [-20, -34]
+    },
+    {
+      "moebel": "mf27DachKlimageraet",
+      "auf": "marktCoffee",
+      "versatz": [26, -50]
+    },
+    {
+      "moebel": "mf27DachLuke",
+      "auf": "marktCoffee",
+      "versatz": [32, -22]
+    },
+    {
+      "moebel": "sb27DachLueftung",
+      "auf": "eisenwaren",
+      "versatz": [-36, -56]
+    },
+    {
+      "moebel": "mf27DachKlimageraet",
+      "auf": "eisenwaren",
+      "versatz": [33, -67]
+    },
+    {
+      "moebel": "mf27DachLueftungsrohr",
+      "auf": "eisenwaren",
+      "versatz": [3, -37]
+    },
+    {
+      "moebel": "mf27DachLuke",
+      "auf": "eisenwaren",
+      "versatz": [48, -35]
+    },
+    {
+      "moebel": "sb27DachSolar",
+      "auf": "marktApotheke",
+      "versatz": [-22, -40]
+    },
+    {
+      "moebel": "sb27DachSolar",
+      "auf": "marktApotheke",
+      "versatz": [24, -40]
+    },
+    {
+      "moebel": "mf27DachLuke",
+      "auf": "marktApotheke",
+      "versatz": [-18, -20]
+    },
+    {
+      "moebel": "sb27DachPflanzkaesten",
+      "auf": "cafe",
+      "versatz": [-41, -72]
+    },
+    {
+      "moebel": "sb27DachPflanzkaesten",
+      "auf": "cafe",
+      "versatz": [26, -72]
+    },
+    {
+      "moebel": "mf27DachLuke",
+      "auf": "cafe",
+      "versatz": [-47, -30]
+    },
+    {
+      "moebel": "mf27DachKlimageraet",
+      "auf": "cafe",
+      "versatz": [36, -32]
+    },
+    {
+      "moebel": "sb27DachPflanzkaesten",
+      "auf": "ladenMode",
+      "versatz": [-2, -42]
+    },
+    {
+      "moebel": "mf27DachKlimageraet",
+      "auf": "ladenMode",
+      "versatz": [0, -16]
+    },
+    {
+      "moebel": "sb27DachLueftung",
+      "auf": "marktSpiel",
+      "versatz": [-20, -38]
+    },
+    {
+      "moebel": "mf27DachLueftungsrohr",
+      "auf": "marktSpiel",
+      "versatz": [22, -52]
+    },
+    {
+      "moebel": "mf27DachKlimageraet",
+      "auf": "marktSpiel",
+      "versatz": [20, -22]
+    },
+    {
+      "moebel": "mf27DachKlimageraet",
+      "auf": "marktBuch",
+      "versatz": [-26, -54]
+    },
+    {
+      "moebel": "mf27DachKlimageraet",
+      "auf": "marktBuch",
+      "versatz": [20, -54]
+    },
+    {
+      "moebel": "mf27DachLuke",
+      "auf": "marktBuch",
+      "versatz": [-12, -22]
+    },
+    {
+      "moebel": "mf27DachLueftungsrohr",
+      "auf": "marktBuch",
+      "versatz": [38, -20]
+    },
+    {
+      "moebel": "sb27DachSolar",
+      "auf": "ladenMusik",
+      "versatz": [-2, -30]
+    },
+    {
+      "moebel": "mf27DachLuke",
+      "auf": "ladenMusik",
+      "versatz": [24, -14]
+    },
+    {
+      "moebel": "ca7Nadelbaum",
+      "feld": [25, 2]
+    },
+    {
+      "moebel": "ca7Nadelbaum",
+      "feld": [25, 6]
+    },
+    {
+      "moebel": "ca7Nadelbaum",
+      "feld": [25, 10]
+    },
+    {
+      "moebel": "ca7Nadelbaum",
+      "feld": [52, 2]
+    },
+    {
+      "moebel": "ca7Nadelbaum",
+      "feld": [52, 6]
+    },
+    {
+      "moebel": "ca7Nadelbaum",
+      "feld": [52, 10]
+    },
+    {
+      "moebel": "ca9BeetBaum",
+      "feld": [71, 32]
+    },
+    {
+      "moebel": "ca7Bank",
+      "feld": [73, 33],
+      "versatz": [6, 8],
+      "massstab": 0.75
+    },
+    {
+      "moebel": "ca12BandGesichter",
+      "auf": "arena",
+      "versatz": [0, 26]
+    },
+    {
+      "moebel": "ca10Zebrastreifen",
+      "feld": [39, 36]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "cafeTuer",
+      "feld": [35, 57],
+      "eigenschaften": {
+        "ankunft": "35,58",
+        "blick": "unten"
+      }
+    },
+    {
+      "name": "feuerwacheTuer",
+      "feld": [3, 32]
+    },
+    {
+      "name": "feuerwacheTuer",
+      "feld": [4, 32]
+    },
+    {
+      "name": "polizeiTuer",
+      "feld": [57, 31]
+    },
+    {
+      "name": "postTuer",
+      "feld": [3, 14]
+    },
+    {
+      "name": "postTuer",
+      "feld": [4, 14]
+    },
+    {
+      "name": "postTuer",
+      "feld": [5, 14]
+    },
+    {
+      "name": "postTuer",
+      "feld": [6, 14]
+    },
+    {
+      "name": "cafeTuer",
+      "feld": [36, 57],
+      "eigenschaften": {
+        "ankunft": "35,58",
+        "blick": "unten"
+      }
+    },
+    {
+      "name": "stadthausTuer",
+      "feld": [30, 57]
+    },
+    {
+      "name": "start",
+      "feld": [1, 40],
+      "eigenschaften": {
+        "richtung": "rechts"
+      }
+    },
+    {
+      "name": "wegGhost",
+      "feld": [0, 40]
+    },
+    {
+      "name": "wegGhost",
+      "feld": [0, 41]
+    },
+    {
+      "name": "halleTuer",
+      "feld": [37, 29]
+    },
+    {
+      "name": "halleTuer",
+      "feld": [38, 29]
+    },
+    {
+      "name": "halleTuer",
+      "feld": [39, 29]
+    },
+    {
+      "name": "halleTuer",
+      "feld": [40, 29]
+    },
+    {
+      "name": "halleTuer",
+      "feld": [41, 29]
+    },
+    {
+      "name": "treppe",
+      "feld": [39, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "treppe",
+      "feld": [38, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "treppe",
+      "feld": [40, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "treppe",
+      "feld": [36, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "treppe",
+      "feld": [37, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "treppe",
+      "feld": [41, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "treppe",
+      "feld": [42, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "innenstadt",
+      "feld": [79, 57]
+    },
+    {
+      "name": "innenstadt",
+      "feld": [79, 58]
+    },
+    {
+      "name": "fahnen",
+      "feld": [33, 44]
+    },
+    {
+      "name": "innenstadtStrasse",
+      "feld": [79, 36]
+    },
+    {
+      "name": "innenstadtStrasse",
+      "feld": [79, 37]
+    },
+    {
+      "name": "innenstadtStrasse",
+      "feld": [79, 38]
+    }
+  ],
+  "figuren": [
+    { "name": "kip", "feld": [48, 35], "blick": "rechts" },
+    { "name": "trey", "feld": [49, 35], "blick": "rechts" },
+    { "name": "sloane", "feld": [50, 35], "blick": "oben" },
+    {
+      "name": "wanderer",
+      "feld": [16, 43]
+    },
+    {
+      "name": "testteamZoe",
+      "feld": [66, 42]
+    },
+    {
+      "name": "testteamBenji",
+      "feld": [67, 43]
+    },
+    {
+      "name": "testteamImani",
+      "feld": [68, 42]
+    },
+    {
+      "name": "junoAbschied",
+      "feld": [42, 35],
+      "blick": "links"
+    }
+  ],
+  "belebung": [
+    {
+      "name": "kindA",
+      "typ": "statist",
+      "feld": [37, 40],
+      "eigenschaften": {
+        "von": "37,40",
+        "bis": "41,40",
+        "tun": "rennt zwischen den Fahnenmasten herum",
+        "verhalten": "rennen",
+        "bild": "statist-02"
+      }
+    },
+    {
+      "name": "kindB",
+      "typ": "statist",
+      "feld": [35, 41],
+      "eigenschaften": {
+        "von": "35,41",
+        "bis": "45,41",
+        "tun": "rennt hinter kindA her, zwischen den Fahnenmasten",
+        "verhalten": "rennen",
+        "bild": "statist-05"
+      }
+    },
+    {
+      "name": "tourist",
+      "typ": "statist",
+      "feld": [11, 44],
+      "eigenschaften": {
+        "von": "11,44",
+        "bis": "11,44",
+        "tun": "hält einen Stadtplan verkehrt herum",
+        "wann": "tag",
+        "sagt": "statist.capitalArena.aussen.tourist"
+      }
+    },
+    {
+      "name": "rentnerin",
+      "typ": "statist",
+      "feld": [21, 44],
+      "eigenschaften": {
+        "von": "21,44",
+        "bis": "21,44",
+        "tun": "sitzt mit Sonnenhut im Schatten",
+        "wann": "tag",
+        "sagt": "statist.capitalArena.aussen.rentnerin",
+        "sitzt": "unten"
+      }
+    },
+    {
+      "name": "student",
+      "typ": "statist",
+      "feld": [57, 46],
+      "eigenschaften": {
+        "von": "57,46",
+        "bis": "57,46",
+        "tun": "liest im Stehen ein dickes Buch",
+        "wann": "tag",
+        "sagt": "statist.capitalArena.aussen.student"
+      }
+    },
+    {
+      "name": "strassenmusiker",
+      "typ": "statist",
+      "feld": [40, 58],
+      "eigenschaften": {
+        "von": "40,58",
+        "bis": "40,58",
+        "tun": "spielt Saxofon für Kleingeld",
+        "wann": "abend",
+        "sagt": "statist.capitalArena.aussen.strassenmusiker"
+      }
+    },
+    {
+      "name": "schachlehrer",
+      "typ": "statist",
+      "feld": [36, 42],
+      "eigenschaften": {
+        "von": "36,42",
+        "bis": "36,42",
+        "tun": "sitzt mit einem Taschenschach auf dem Brunnenrand",
+        "wann": "abend",
+        "zeigt": "immergruenePartie",
+        "sagt": "statist.capitalArena.aussen.schachlehrer",
+        "zustand": "sitzboden",
+        "sitzt": "unten"
+      }
+    },
+    {
+      "name": "vater",
+      "typ": "statist",
+      "feld": [66, 45],
+      "eigenschaften": {
+        "von": "66,45",
+        "bis": "66,45",
+        "tun": "erklärt seiner Tochter die Freitreppe",
+        "wann": "tag",
+        "sagt": "statist.capitalArena.aussen.vater"
+      }
+    },
+    {
+      "name": "schuelerin",
+      "typ": "statist",
+      "feld": [30, 58],
+      "eigenschaften": {
+        "von": "26,58",
+        "bis": "34,58",
+        "tun": "balanciert auf dem Bordstein, Eis in der Hand",
+        "wann": "kinder",
+        "sagt": "statist.capitalArena.aussen.schuelerin"
+      }
+    },
+    {
+      "name": "tauben",
+      "typ": "tier",
+      "feld": [44, 44],
+      "eigenschaften": {
+        "von": "38,43",
+        "bis": "54,45",
+        "verhalten": "fliegen"
+      }
+    },
+    {
+      "name": "spatzen",
+      "typ": "tier",
+      "feld": [14, 38],
+      "eigenschaften": {
+        "von": "10,37",
+        "bis": "18,39",
+        "verhalten": "fliegen"
+      }
+    },
+    {
+      "name": "hund",
+      "typ": "tier",
+      "feld": [24, 57],
+      "eigenschaften": {
+        "von": "19,57",
+        "bis": "30,57",
+        "verhalten": "folgen"
+      }
+    },
+    {
+      "name": "katze",
+      "typ": "tier",
+      "feld": [76, 57],
+      "eigenschaften": {
+        "von": "76,57",
+        "bis": "76,57",
+        "verhalten": "schlafen"
+      }
+    },
+    {
+      "name": "eichhoernchen",
+      "typ": "tier",
+      "feld": [63, 43],
+      "eigenschaften": {
+        "von": "62,43",
+        "bis": "66,44",
+        "verhalten": "flitzen"
+      }
+    },
+    {
+      "name": "amseln",
+      "typ": "tier",
+      "feld": [66, 40],
+      "eigenschaften": {
+        "von": "60,38",
+        "bis": "72,42",
+        "verhalten": "fliegen"
+      }
+    },
+    {
+      "name": "hotdogverkaeufer",
+      "typ": "statist",
+      "feld": [9, 41],
+      "eigenschaften": {
+        "von": "9,41",
+        "bis": "9,41",
+        "tun": "verkauft Hotdogs unter der Markise",
+        "wann": "tag",
+        "blick": "links"
+      }
+    },
+    {
+      "name": "spaziergaengerin",
+      "typ": "statist",
+      "feld": [52, 45],
+      "eigenschaften": {
+        "von": "52,45",
+        "bis": "56,45",
+        "tun": "schlendert über den leeren Platz",
+        "wann": "tag"
+      }
+    },
+    {
+      "name": "feierabend",
+      "typ": "statist",
+      "feld": [28, 40],
+      "eigenschaften": {
+        "von": "28,40",
+        "bis": "32,40",
+        "tun": "geht mit einer Tasche nach Hause",
+        "wann": "immer"
+      }
+    }
+  ],
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": ["klassisch", "modern", "natur", "rustikal"],
+  "markierung": ["s"],
+  "sperren": [
+    [0, 36],
+    [0, 37],
+    [0, 38]
+  ],
+  "verkehr": [
+    {
+      "name": "arenastrasse",
+      "art": "auto",
+      "route": [
+        [-4, 38],
+        [83, 38]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "stadt",
+      "gegen": 2,
+      "bilder": ["pkw_blue", "pkw_green", "pkw_green_2", "pkw_grey", "pkw_orange", "pkw_red"],
+      "takt": [20, 60]
+    },
+    {
+      "name": "arenastrasseBusse",
+      "art": "bus",
+      "route": [
+        [83, 36],
+        [-4, 36]
+      ],
+      "enden": ["rand", "rand"],
+      "dichte": "stadt",
+      "bilder": ["bus_1", "bus_4", "bus_5"],
+      "takt": [90, 180]
+    }
+  ]
+}

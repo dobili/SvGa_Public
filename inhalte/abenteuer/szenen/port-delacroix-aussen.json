@@ -1116,6 +1116,11 @@
     {
       "moebel": "cc4Fahrplan",
       "feld": [3, 20]
+    },
+    {
+      "moebel": "st5Handkarren",
+      "feld": [23, 24],
+      "wenn": "brettersammelnBegonnen und nicht leimAuftrag"
     }
   ],
   "ausloeser": [

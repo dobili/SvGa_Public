@@ -180,7 +180,7 @@ Bevor die Wolken kommen? #sprecher:sol #stimmung:laechelt
         Eine Spruchkarte aus derselben Serie wie dein Fingerzeig. Den Spruch sagst du selbst, das ist deine Sache, nicht meine. #sprecher:ambrose #stimmung:laechelt
     }
 }
-{tageszeit == "abend" or tageszeit == "nacht":Noch eine? Bis es ganz dunkel ist, reicht es.|Noch eine? Die Sonne hält noch eine Weile.} #sprecher:sol #stimmung:laechelt
+{tageszeit == "abend" or tageszeit == "nacht":Noch eine? Bis es ganz dunkel ist, reicht es.|{wetter == "schnee":Noch eine? Bis der nächste Schauer kommt, reicht es.|Noch eine? Die Sonne hält noch eine Weile.}} #sprecher:sol #stimmung:laechelt
 + [„Noch eine.“]
     ~ beginnePartie("summitCity.sol")
     -> END
@@ -374,8 +374,8 @@ Noch eine mit dem Drachen? Die Bretter stehen bis Mitternacht. #sprecher:sol #st
     -> END
 
 === drachenfest_alltag ===
-{~Am Drachenbrunnen liegt eine vergessene Figur mit Flügeln.|Ein Murmeltier sitzt auf dem Brunnenrand und pfeift.|Die Wimpel vom Fest hängen noch. Am Brunnen erklärt ein Vater seinem Sohn den Drachen.} #sprecher:erzaehler
-+ {stunde >= 10 and stunde < 21 and not (saison == "winter" and abschiedGesehen and solKarteGegeben)} [Am Festtisch eine Partie mit dem Drachen spielen]
+{~Am Drachenbrunnen liegt eine vergessene Figur mit Flügeln.|{wetter == "schnee":Auf dem Brunnenrand liegt Schnee. Der Drache trägt eine weiße Mütze.|Irgendwo hinter dem Brunnen pfeift ein Murmeltier.}|Die Wimpel vom Fest hängen noch. Der Drache am Brunnen sieht aus, als hätte er gewonnen.} #sprecher:erzaehler
++ {stunde >= 10 and stunde < 21 and (stunde >= 18 or not drachenfestVorbei) and not (saison == "winter" and abschiedGesehen and solKarteGegeben)} [Am Festtisch eine Partie mit dem Drachen spielen]
     -> drachenfest_angebot
 + [Weitergehen]
     -> END
@@ -389,7 +389,7 @@ Die Bergstraße windet sich hinunter, Richtung Wüste. #sprecher:erzaehler
 === weg_hochebene ===
 // Seit dem 15.11.2026 beginnt der Weg zur Hochebene am Westrand der Alm statt an der Bergstraße
 // (Weltpuzzle: der Abzweig kreuzte sonst den Weg zu den Geysiren).
-Am Westrand der Alm wird das Pflaster zu Schotter. Ein Schild: „Hochebene. Schule und Werkstatt, 3 Meilen.“ #sprecher:erzaehler #schwenk:schildSchule
+Am Westrand der Alm wird das Pflaster zu Schotter. Von hier geht es auf die Hochebene, zur Schule und zur Werkstatt. #sprecher:erzaehler
 Rote Felstürme, und darüber kreisen Falken. #sprecher:erzaehler
 -> END
 

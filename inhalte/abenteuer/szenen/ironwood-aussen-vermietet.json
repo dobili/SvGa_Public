@@ -132,10 +132,6 @@
       "id": "hausRuth"
     },
     {
-      "moebel": "iw25Kreidebrett",
-      "feld": [31, 15]
-    },
-    {
       "moebel": "mf4Strassenbaum",
       "feld": [39, 22],
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
@@ -1967,10 +1963,6 @@
       "feld": [20, 28]
     },
     {
-      "name": "kreidebrett",
-      "feld": [30, 15]
-    },
-    {
       "name": "steinbruch",
       "feld": [79, 57]
     },
@@ -2087,17 +2079,6 @@
         "von": "52,18",
         "bis": "52,18",
         "verhalten": "sitzen"
-      }
-    },
-    {
-      "name": "kreidekinder",
-      "typ": "statist",
-      "feld": [32, 15],
-      "eigenschaften": {
-        "von": "31,15",
-        "bis": "35,15",
-        "tun": "malen mit Kreide auf den Gehweg",
-        "wann": "kinder"
       }
     },
     {

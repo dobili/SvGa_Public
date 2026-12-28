@@ -861,12 +861,8 @@
     {
       "name": "waescherin",
       "typ": "statist",
-      "feld": [26, 10],
-      "eigenschaften": {
-        "tun": "hängt im Nebel Wäsche auf",
-        "wann": "morgen",
-        "sagt": "statist.lockport.aussen.waescherin"
-      }
+      "feld": [17, 39],
+      "eigenschaften": {"tun": "hängt im Nebel Wäsche auf", "wann": "morgen", "sagt": "statist.lockport.aussen.waescherin"}
     },
     {
       "name": "bootsbauer",

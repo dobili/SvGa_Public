@@ -2044,7 +2044,7 @@
   "ufer": "stein",
   "kante": "klippe",
   "hochflaeche": "gras",
-  "zustand_der_karte": "nadelIronwood >= 1",
+  "zustand_der_karte": "nadelIronwood >= 1 und nadelDesertSprings < 1",
   "fels": "stuetzmauer",
   "wasserton": "kanal"
 }

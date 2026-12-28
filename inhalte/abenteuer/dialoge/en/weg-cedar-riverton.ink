@@ -129,7 +129,7 @@ Just before the signpost “Riverton, 3 miles” stands a wooden board. Three di
 === quinn_erstes_treffen ===
 ~ quinnGetroffen = true
 {not gueterzugGesehen: -> gueterzug ->}
-Beside the tracks stands a man in uniform. In front of him, on a crate, a board and a clock with two faces. #sprecher:erzaehler
+Beside the tracks stands a man in uniform. In front of him, on a crate, a board; in his hand, a clock with two faces. #sprecher:erzaehler
 Break time. Twenty minutes, then the eleven-oh-seven comes through – who's up? #sprecher:schaffner #stimmung:laechelt
 {junoDabei():
     Me! #sprecher:juno #stimmung:froh
@@ -198,7 +198,7 @@ I never understood what it was good for. #sprecher:schaffner #stimmung:nachdenkl
     ~ spruchkarteErklaert = true
     A saying card from the same series as your Pointer. You say the saying yourself; that's your business, not mine. #sprecher:ambrose #stimmung:laechelt
 }
-In the distance three bridges stand over a wide river. The sky above them hangs gray and heavy. #sprecher:erzaehler #klang:donner_fern
+In the distance lies a city. The sky above it hangs gray and heavy. #sprecher:erzaehler #klang:donner_fern
 Riverton. Take an umbrella. #sprecher:schaffner #stimmung:laechelt
 You don't have one. #sprecher:erzaehler
 -> END
@@ -377,7 +377,7 @@ On a ledge in the wall stands a dented thermos with a name on it: “G. Tolliver
 }
 {not testteamWaldGesehen:
     ~ testteamWaldGesehen = true
-    A folding table stands by the path. Around it, three people in white vests, each with a small silver logo. #sprecher:erzaehler
+    A folding table stands by the path. Three teenagers are waiting there, each wearing a small silver badge. #sprecher:erzaehler
     Perfect Move test team. We're collecting data points. #sprecher:zoe #stimmung:laechelt
     Anyone who wants to get past plays a position. #sprecher:zoe #stimmung:laechelt
     The tablet only watches. I play myself – mostly. #sprecher:benji #stimmung:lacht

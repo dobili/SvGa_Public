@@ -86,7 +86,7 @@ Dann kam immer ein Buch dazwischen. #sprecher:okoro #stimmung:laechelt
 }
 Warte. Ich hole dir die Kiste herauf. #sprecher:okoro #stimmung:neutral
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe; seit der Theke mit Klappe (S3) bleibt Okoro dahinter, die Luke liegt hinter dem Schalter.
-Er klappt hinter dem Schalter eine Bodenluke auf und holt eine staubige Kiste herauf. #sprecher:erzaehler
+Er geht zur Bodenluke in der linken Ecke, klappt sie auf und holt eine staubige Kiste herauf. #sprecher:erzaehler
 Er stellt sie auf den Schalter. In der Kiste Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel
 Die Schrift darauf ist schräg und ungeduldig. Meine. #sprecher:ambrose #stimmung:still #bild:aus
 Er hat sie aufgehoben. Jeden. #sprecher:ambrose #stimmung:still
@@ -161,14 +161,14 @@ Das ist ein Antiquariat. #sprecher:okoro #stimmung:laechelt
 
 === okoro_alltag ===
 {abschiedGesehen and briefGelesen and not leihgabeErzaehlt: -> okoro_leihgabe}
-{~Eine Fahrkarte von 1923, ein Kochbuch ohne Umschlag. Alles hat seinen Preis, nur nicht die Geschichten.|{briefGelesen:Der Sextant aus dem Keller steht jetzt im Schaufenster.|Unten im Keller stehen Kisten von der Bahn. Pläne, Rechnungen, ein Sextant.}|Lies langsam. Bücher laufen nicht weg.} #sprecher:okoro #stimmung:laechelt
+{~Eine Fahrkarte von 1923, ein Kochbuch ohne Umschlag. Alles hat seinen Preis, nur nicht die Geschichten.|{briefGelesen:Der Sextant aus dem Keller ist verkauft. An eine Frau, die noch nie das Meer gesehen hat.|Unten im Keller stehen Kisten von der Bahn. Pläne, Rechnungen, ein Sextant.}|Lies langsam. Bücher laufen nicht weg.} #sprecher:okoro #stimmung:laechelt
 -> okoro_laden
 
 // Leihgabe (Befund X3 „Wechsel ohne Text“, 12.12.2026): Nach dem Finale steht Hales Brief in einer Vitrine
 // (Kartenfassung desert-springs-antiquariat-leihgabe); Okoro erzählt es einmal.
 === okoro_leihgabe ===
 ~ leihgabeErzaehlt = true
-{angesprochen:Okoro nickt zur neuen Vitrine neben dem Lesetisch hinüber.|Neben dem Lesetisch steht eine neue Vitrine.} Darin liegt Hales Brief von 1866, aufgeschlagen unter Glas. #sprecher:erzaehler #schwenk:11,3
+{angesprochen:Okoro nickt zur neuen Vitrine unter der Bahnhofsuhr hinüber.|Unter der Bahnhofsuhr steht eine neue Vitrine.} Darin liegt Hales Brief von 1866, aufgeschlagen unter Glas. #sprecher:erzaehler #schwenk:11,3
 Den Brief habe ich ausgestellt, als Leihgabe. Die Leute sollen ihn lesen können, nicht nur ich. #sprecher:okoro #stimmung:laechelt #schwenk:held
 -> okoro_laden
 

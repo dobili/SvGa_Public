@@ -1,5 +1,17 @@
 {
   "moebel": {
+    "ws28LoseSeite": {
+      "quelle": "spiel/eigene/lose_seite.png",
+      "breite": 10,
+      "hoehe": 8,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "liegt am Boden, dünnes Blatt",
+      "beschreibung": "Loses Blatt mit einem Schachdiagramm (28.12.2026)"
+    },
     "sx7Windrad": {
       "quelle": "spiel/eigene/windrad_farm.png",
       "quelle_fein": "spiel/eigene/f15/windrad_farm.png",

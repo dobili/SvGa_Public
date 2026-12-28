@@ -59,7 +59,7 @@ VAR spurPM4Gezaehlt = false
 === diner_ankunft ===
 {earlGetroffen: -> END}
 ~ earlGetroffen = true
-Durchs Fenster des Diners sieht man Fernfahrer Könige über Bretter schieben. Draußen an der Wand lehnt ein Mann mit Kappe und Kaffeebecher und dreht sich nach dir um. #sprecher:erzaehler
+Aus dem Diner hört man Könige über Bretter rutschen. Draußen an der Wand lehnt ein Mann mit Kappe und Kaffeebecher und dreht sich nach dir um. #sprecher:erzaehler
 {neonGefunden or funkschachBegonnen:Wir kennen uns ja schon, nur meinen Namen hab ich nie gesagt. Earl. Ich fahr seit dreißig Jahren diese Straße.|Na, auch auf dem Weg nach oben? Ich bin Earl, ich fahr seit dreißig Jahren diese Straße.} #sprecher:earl #stimmung:froh
 -> earl_regel_erstmals
 
@@ -91,7 +91,7 @@ Wer zuerst ankommt, zahlt nicht. Und wer unterwegs nur schlagen will, zahlt meis
 
 === earl_angebot ===
 // Königsrennen wirklich spielen (Auftrag des Hauptchats, 26.11.2026; vorher nur eine Vertröstung).
-Am Fenstertisch rennen zwei Fahrer los. Der eine schiebt seinen König stur nach vorn, der andere schlägt unterwegs einen Läufer und zahlt den Kaffee. #sprecher:erzaehler
+Drinnen rennen zwei Fahrer los. Der eine schiebt seinen König stur nach vorn, der andere schlägt unterwegs einen Läufer und zahlt den Kaffee. #sprecher:erzaehler
 Siehst du? Laufen, nicht schlagen. Der Fensterplatz ist gerade frei. Rennen wir? #sprecher:earl #stimmung:laechelt
 + [„Rennen wir.“]
     {lehreKoenigsrennenOffen: -> lehre_earl}
@@ -149,7 +149,7 @@ Noch ein Rennen? #sprecher:earl #stimmung:laechelt
 ~ neonRepariert = true
 Earl dreht das gebogene Glasrohr in der Hand. Dann holt er eine Leiter aus dem Lastwagen. #sprecher:erzaehler
 Ich hab gesagt, nimm's mit. Und du bringst es mir zurück. #sprecher:earl #stimmung:froh
-Ein Klicken, ein Summen. Über der Tür leuchtet es rosa: „KING'S DINER“. #sprecher:erzaehler
+Ein Klicken, ein Summen. Über der Tür leuchtet es wieder ganz: „KING'S DINER“, rosa und blau. #sprecher:erzaehler
 {not abschiedGesehen:
     Seit neunundachtzig. Und niemand hat es vermisst. #sprecher:ambrose #stimmung:nachdenklich
     Ich kenne das Gefühl. #sprecher:ambrose #stimmung:nachdenklich
@@ -247,7 +247,9 @@ VAR tageszeit = "tag"
 // Brett. Danach erzählt sie von ihrer summenden Fracht (Spur P4 am Sattelzug auf der Bergstraße).
 
 === ereignis_funkschach ===
-// Wiederholbar (Wunsch des Autors, 27.12.2026): Tagsüber sitzt Mama Bear am Funk in der Haltebucht, ab 18
+// Mama Bear ist erst nach der ersten Funkpartie im Diner (orte.json, funkschachFertig, 28.12.2026), vorher
+// sprach sie aus der Haltebucht und stand zugleich im Hinterzimmer.
+// Wiederholbar (Wunsch des Autors, 27.12.2026): Tagsüber funkt Mama Bear, ab 18
 // Uhr selbst im Diner (tagesablaeufe.json); dann vertröstet sie auf morgen.
 {funkschachFertig and stunde >= 8 and stunde < 18:
     Aus dem Funkgerät rauscht es. #sprecher:erzaehler
@@ -273,8 +275,8 @@ Das ist das Funkturnier der Fernfahrer, jeden Tag zur Kaffeepause, zwischen der 
 -> funkschach_partie
 
 === funkschach_partie ===
-Hier Mama Bear, Pause oben in der Haltebucht. Ich sag dir meine Züge an, du hörst gut hin. #sprecher:mamaBear #stimmung:laechelt
-{earlGetroffen:Earl|Der Mann mit der Kappe} stellt ein Brett neben das Funkgerät. Was aus dem Lautsprecher kommt, setzt er für Mama Bear aufs Brett. #sprecher:erzaehler
+Hier Mama Bear, {funkschachFertig:heute aus dem Hinterzimmer|Pause oben in der Haltebucht}. Ich sag dir meine Züge an, du hörst gut hin. #sprecher:mamaBear #stimmung:laechelt
+{earlGetroffen:Earl|Der Mann mit der Kappe} hält ein Brett neben das Funkgerät. Was aus dem Lautsprecher kommt, setzt er für Mama Bear aufs Brett. #sprecher:erzaehler
 {lehreFunkschachOffen: -> lehre_funk}
 ~ beginnePartie("wegDesertSummit.funkschach")
 -> END
@@ -569,7 +571,7 @@ Der bringen wir unsere Protokolle. #sprecher:imani #stimmung:nachdenklich
 {
 - tageszeit == "morgen" or tageszeit == "tag":
     {ruthGetroffen:Mama Bear|Eine Fernfahrerin mit Funkgerät am Gürtel} steht im Gastraum an der Theke und trinkt Earls Kaffee. #sprecher:erzaehler
-    Mama Bear macht Pause. Danach wieder hinten am Funk. #sprecher:ruthKeene #stimmung:lacht
+    Mama Bear macht Pause. Danach wieder hinten am Brett. #sprecher:ruthKeene #stimmung:lacht
 - else:
     {ruthGetroffen:Mama Bear|Eine Fernfahrerin mit Funkgerät am Gürtel} sitzt auf der Gartenbank an der Straße und hört dem Rauschen im Funkgerät zu. #sprecher:erzaehler
     Feierabend am Funk. Mama Bear, Ende. #sprecher:ruthKeene #stimmung:lacht

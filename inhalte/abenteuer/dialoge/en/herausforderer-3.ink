@@ -28,6 +28,7 @@ VAR tiefpunktGesehen = false
 VAR versoehnungGesehen = false
 VAR abschiedGesehen = false
 VAR rivertonMontagGesehen = false
+VAR ausgangCapitalArenaFinale = ""
 // Die App setzt beim Ansprechen eines Bots (regeln/herausforderer.ts, herausfordererVariablen).
 VAR einschaetzung = "ebenbuertig"
 VAR einschaetzungGrob = "gleich"
@@ -695,7 +696,8 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 {amplatz:A lady with loose white hair in a dark red blouse turns from the pavilion to you, as if she had just been studying a painting.|A lady with loose white hair in a dark red blouse sits there and looks up at you, as if she had just been studying a painting.} #sprecher:erzaehler
 // Spieltest P6 Akt 2 (8.12.2026): Nach dem Montag stehen Bildschirmtische im Pavillon; sie schwärmt
 // dann von dem, was war.
-{rivertonMontagGesehen:Albrecht, pleased to meet you. It was so pretty, the pavilion. Now it only glows.|Albrecht, pleased to meet you. Isn't it pretty, the pavilion?} #sprecher:botFrauAlbrecht #stimmung:laechelt
+~ temp nachFinale = not (ausgangCapitalArenaFinale == "")
+{nachFinale:Albrecht, pleased to meet you. Isn't it pretty, the pavilion? Almost the way it used to be.|{rivertonMontagGesehen:Albrecht, pleased to meet you. It was so pretty, the pavilion. Now it only glows.|Albrecht, pleased to meet you. Isn't it pretty, the pavilion?}} #sprecher:botFrauAlbrecht #stimmung:laechelt
 At chess I look for the pretty things too. The move that looks like something. #sprecher:botFrauAlbrecht #stimmung:laechelt
 The simple move would often have been better, says my pupil Ella. But it's so simple. #sprecher:botFrauAlbrecht #stimmung:laechelt
 -> bot_frau_albrecht_rat ->

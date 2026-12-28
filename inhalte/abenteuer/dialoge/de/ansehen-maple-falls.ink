@@ -36,6 +36,8 @@ VAR lilyGeholfen = false
 VAR lilyKreideGesehen = false
 VAR angesehenBildschirmPult = false
 VAR nadelCedarCreek = 0
+VAR endeAkt3Gesehen = false
+VAR ausgangCapitalArenaFinale = ""
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -172,6 +174,10 @@ VAR versoehnungGesehen = false
 // ---------------------------------------------------------------- Clubraum
 
 === pokalvitrine ===
+{ausgangCapitalArenaFinale == "sieg":
+    Der freie Platz in der Vitrine wartet noch. Auf dem Zettel in Coach Delgados Schrift steht jetzt: „Pokal beim Gravieren“. #sprecher:erzaehler
+    -> END
+}
 {angesehenPokalvitrine:
     Ein Platz in der Vitrine ist leer. Daneben klebt ein Zettel in Coach Delgados Schrift: „Reserviert“. #sprecher:erzaehler
 - else:
@@ -208,6 +214,8 @@ VAR versoehnungGesehen = false
 // stehen (Zustandsfassung des Clubraums, Karten). Der Konzern ist verlockend, nicht böse.
 === bildschirm_pult ===
 {
+- endeAkt3Gesehen:
+    Hier stand der Bildschirm. Jetzt ist neben dem Pult wieder Platz. #sprecher:erzaehler
 - nadelCedarCreek > 0:
     Jemand hat den Bildschirm wieder eingeschaltet. Die Figuren ziehen von selbst. #sprecher:erzaehler
     Niemand sieht hin. Fast niemand. #sprecher:erzaehler

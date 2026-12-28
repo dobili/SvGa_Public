@@ -29,6 +29,7 @@ VAR zeitnotTrickErhalten = false
 // Kapitel 24 (Roman): Noors Wandbild wächst mit der Nadel von Ironwood (Hülle setzt nadelIronwood);
 // {held} spricht Ambrose erst nach dem Archiv aus, Kapitel 24 liegt danach.
 VAR nadelIronwood = 0
+VAR nadelDesertSprings = 0
 VAR noorGetroffen = false
 VAR held = ""
 // Runde 6: Ereignis „Brückenbauern“ (Dokument 15, 2.3) und Sammelstränge. gefunden<Fund> setzt die
@@ -130,7 +131,7 @@ The rook gets ultramarine. Grandpa would have said: too colorful. #sprecher:noor
 {wegRivertonIronwoodTafelVersucht:
     Your marks from the last attempt are still on the board. It isn't fully solved. #sprecher:erzaehler
 - else:
-    A tin puzzle board hangs at an old stop where the bus no longer comes: “What's pinned down can't get away.” #sprecher:erzaehler
+    A tin puzzle board stands at an old stop where the bus no longer comes: “What's pinned down can't get away.” #sprecher:erzaehler
 }
 {ambroseDa():
     Pinned down. A harsh word for a piece that's only being loyal. #sprecher:ambrose #stimmung:laechelt
@@ -145,11 +146,11 @@ The rook gets ultramarine. Grandpa would have said: too colorful. #sprecher:noor
 
 === fund_zahnrad ===
 {zahnradGefunden:
-    Behind the fence stands the empty factory. Nobody is inside. #sprecher:erzaehler #schwenk:wr12Fabrikruine
+    Behind the fence stands the empty factory. Nobody is inside. #sprecher:erzaehler #schwenk:wr33Fabrikruine
     -> END
 }
 ~ zahnradGefunden = true
-A factory of red brick, and nobody inside. Windows without glass. #sprecher:erzaehler #schwenk:wr12Fabrikruine
+A factory of red brick, and nobody inside. Windows without glass. #sprecher:erzaehler #schwenk:wr33Fabrikruine
 A tree is growing out of the chimney. #sprecher:erzaehler
 By the fence lies a gear wheel as big as a hand. #sprecher:erzaehler #schwenk:held
 ~ gibFund("zahnrad")
@@ -367,8 +368,8 @@ On the note on the door, he crosses out “Really.” #sprecher:erzaehler
 -> END
 
 === aussicht_tal ===
-Below you the canal runs wide and slow to the south. #sprecher:erzaehler
-Ironwood lies beyond the haze. Now and then a deep roar comes from there. #sprecher:erzaehler
+Below you the canal drifts past, wide and slow. #sprecher:erzaehler
+To the south, beyond the haze, lies Ironwood. Now and then a deep roar comes from there. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Ereignis „Die Brückenbauern“
@@ -379,7 +380,7 @@ Ironwood lies beyond the haze. Now and then a deep roar comes from there. #sprec
 {gefundenKreide1:
     -> kreidespringer_geloest
 }
-On the far side of the canal, opposite the bridge, a knight is drawn in chalk on the pavement. Beneath it, smaller: #sprecher:erzaehler
+On the quay, opposite the bridge, a knight is drawn in chalk on the pavement. Beneath it, smaller: #sprecher:erzaehler
 “White: King g1, Rook d1. Black: King g8, pawns f7, g7 and h7.” #sprecher:erzaehler
 “White to move. One move, and it's over.” #sprecher:erzaehler
 “The move is the password.” #sprecher:erzaehler
@@ -415,10 +416,10 @@ At the very bottom a small arrow, and next to it: “Rest stop.” #sprecher:erz
 {gefundenKreide1 == false:
     // Spieltest P6 Akt 2 (8.12.2026): Nach der Nadel in Ironwood sind die Klapptische weggeräumt
     // (Fassung ohne-tische, orte.json); Dime spielt dann im Stehen.
-    {nadelIronwood >= 1:Under the bridge stands a man in a flat cap. He has packed the folding tables away for the winter, but not the talking.|Under the bridge stand three folding tables. A man in a flat cap is talking without pausing for breath.} #sprecher:erzaehler
+    {nadelIronwood >= 1 and nadelDesertSprings < 1:On the quay by the bridge stands a man in a flat cap. He has packed the folding tables away for the winter, but not the talking.|On the quay by the bridge stand three folding tables. A man in a flat cap is talking without pausing for breath.} #sprecher:erzaehler
     Ten cents a game, three minutes, two seconds added, and I pick the opening. But first the password. #sprecher:dime #stimmung:laechelt
     // Plausibility act 2 (11.12.2026): the chalk knight (kreide1) is on the pavement opposite, not on the pillar.
-    The password's over there on the pavement, across from the bridge, if you look properly. Most people don't look properly. #sprecher:dime #stimmung:laechelt
+    The password's over there on the pavement, if you look properly. Most people don't look properly. #sprecher:dime #stimmung:laechelt
     -> END
 }
 {dimeSpielt and ausgangWegRivertonIronwoodDime != "":
@@ -426,12 +427,12 @@ At the very bottom a small arrow, and next to it: “Rest stop.” #sprecher:erz
 }
 // Lektorat 19.11.2026: Nach „Nicht jetzt“ stellt er sich nicht noch einmal vor.
 {dimeGetroffen:
-    There you are again. The clock's still set. #sprecher:dime #stimmung:laechelt
+    There you are again. {nadelIronwood >= 1 and nadelDesertSprings < 1:I've got the clock in my pocket.|The clock's still set.} #sprecher:dime #stimmung:laechelt
     -> spielen
 }
 ~ dimeGetroffen = true
 “Rd8”? Correct. #sprecher:dime #stimmung:lacht
-{nadelIronwood >= 1:Come here.|Sit down.} #sprecher:dime #stimmung:lacht
+{nadelIronwood >= 1 and nadelDesertSprings < 1:Come here.|Sit down.} #sprecher:dime #stimmung:lacht
 I'm Dime, like the coin, and I never lose. #sprecher:dime #stimmung:lacht
 Almost never. All right, sometimes. I like to exaggerate. #sprecher:dime #stimmung:lacht
 {gefundenSpurPM1:
@@ -519,7 +520,7 @@ A little tin finch hangs at the foot of the bridge. Beneath it, in the gap betwe
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dale_unterwegs ===
-{hierKarte == "wegRivertonIronwood.scheune": Mr. Dale stands in the barn by the straw bales, chewing a blade of grass.|{ablauf == "nacht": Mr. Dale sits under the streetlamp at the bus stop, chewing a blade of grass, as if waiting for a bus that no longer comes.|Mr. Dale sits on a bench under a poplar by the canal, chewing a blade of grass.}} #sprecher:erzaehler
+{hierKarte == "wegRivertonIronwood.scheune": Mr. Dale stands in the barn by the hay, chewing a blade of grass.|{ablauf == "nacht": Mr. Dale sits under the streetlamp at the bus stop, chewing a blade of grass, as if waiting for a bus that no longer comes.|Mr. Dale sits on a bench by a birch at the canal, chewing a blade of grass.}} #sprecher:erzaehler
 {wetter == "schnee":The patch is sleeping under the snow. In spring it grows again, even when I'm not looking.|The patch grows even when I'm not looking. So they say.} #sprecher:dale #stimmung:nachdenklich
 -> END
 
@@ -529,13 +530,13 @@ A little tin finch hangs at the foot of the bridge. Beneath it, in the gap betwe
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === brueckenbauern_unterwegs ===
 Dime sits on the bench at the canal bus stop, flat cap pulled low, talking to a pigeon. #sprecher:erzaehler
-The tables under the bridge are closed for the day. I'm not; I'm still talking. #sprecher:dime #stimmung:lacht
+{nadelIronwood >= 1 and nadelDesertSprings < 1:The tables are packed away. I'm not; I'm still talking.|The tables by the bridge are closed for the day. I'm not; I'm still talking.} #sprecher:dime #stimmung:lacht
 -> END
 
 === brueckenbauern_feierabend ===
 // Strenge Nachprüfung Akt 2 (8.12.2026): Der Auslöser unter der Brücke läuft auch, wenn Dime nach
 // seinem Tagesablauf am Kanalweg sitzt (ab 18 Uhr). Dann ist er hier nicht.
-Nobody is under the bridge. In the evening Dime sits by the canal path, talking to the pigeons. #sprecher:erzaehler
+Nobody is on the quay. In the evening Dime sits by the canal path, talking to the pigeons. #sprecher:erzaehler
 -> END
 
 // Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix

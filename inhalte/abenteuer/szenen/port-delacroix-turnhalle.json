@@ -342,6 +342,30 @@
     {
       "moebel": "pd27Feldlinien",
       "feld": [1, 3]
+    },
+    {
+      "moebel": "mf12Geigenkasten",
+      "versatz": [-8, 3],
+      "wenn": "brettersammelnBegonnen und nicht leimAuftrag",
+      "feld": [16, 4]
+    },
+    {
+      "moebel": "rv28Schachuhr",
+      "auf": "t3_10",
+      "versatz": [10, 4],
+      "wenn": "simultanAngeboten"
+    },
+    {
+      "moebel": "rv28Schachuhr",
+      "auf": "t7_10",
+      "versatz": [10, 4],
+      "wenn": "simultanAngeboten"
+    },
+    {
+      "moebel": "rv28Schachuhr",
+      "auf": "t7_6",
+      "versatz": [10, 4],
+      "wenn": "simultanAngeboten"
     }
   ],
   "ausloeser": [

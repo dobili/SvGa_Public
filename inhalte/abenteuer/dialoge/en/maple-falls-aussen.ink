@@ -683,7 +683,7 @@ The horse is at home. It has to sleep. #sprecher:lily #stimmung:laechelt
 
 === lily_was_haengt ===
 ~ wasHaengtBegonnen = true
-Lily stands in front of her chalk board, chalk in hand. This time it has eight by eight squares, drawn with a ruler. #sprecher:erzaehler
+Lily crouches in front of her chalk board, chalk in hand. Eight by eight squares, she explains; the rest you have to imagine. #sprecher:erzaehler
 There you are! I rang your bell twice. #sprecher:lily #stimmung:froh
 Caleb's coming on Saturday. My cousin. He still says girls can only do the horse. #sprecher:lily #stimmung:nachdenklich
 I know all the pieces now. But stuff still keeps getting taken from me, and I only notice after. #sprecher:lily #stimmung:nachdenklich

@@ -26,10 +26,25 @@ _NACH_NACHT = (
     "Bedingung verlangt „nicht nachtImLesesaal“ oder „nicht teamAngekommen“;"
     " das Team kommt erst nach der Nacht im Lesesaal"
 )
+_DANACH = "Nach der Meisterschaft sind Turnier und Gäste abgereist (Fassung ab dem Epilog, 28.12.2026)"
+_ARENA_AUSSEN = """bigJoe boateng coachDelgado dot lin lou mira odile okafor remy slick tomas ward""".split()
+_ARENA_HALLE = """bigJoeHalle grahamHale juno mama miraHalle slickHalle tamsinHalle wardHalle
+    spielerA spielerB spielerC spielerD spielerE spielerF""".split()
 _KAUF = "Bedingung „nicht kaufGesehen“: Die Szene vor dem Kauf ist vorbei"
 
 # (Karte, Bedingung der Fassung, Figur) → Grund, warum die Figur dort fehlen darf.
 GEPRUEFT = {
+    **{
+        ("capitalArena.aussen", "epilogHinauf", name): _DANACH
+        for name in (*(f"{n}Treppe" for n in _ARENA_AUSSEN), "grahamAbschied", "victorAbschied")
+    },
+    **{("capitalArena.halle", "epilogHinauf", name): _DANACH for name in _ARENA_HALLE},
+    **{
+        ("riverton.pavillon", 'nicht ausgangCapitalArenaFinale == ""', name): (
+            "Slick und Ray sind im Trainingszentrum, das Fest am Montag ist lange vorbei"
+        )
+        for name in ("albescuPavillon", "harlanPavillon", "popsPavillon", "ray", "slick")
+    },
     **{
         ("wegMapleCedar.landstrasse", fassung, "odette"): (
             "Odette sitzt nur bei geöffnetem Flohmarkt (nadelMapleFalls >= 1); die leeren Fassungen "
@@ -37,7 +52,7 @@ GEPRUEFT = {
         )
         for fassung in ("nadelMapleFalls < 1", "wegMapleCedarTafelBestanden und nadelMapleFalls < 1")
     },
-    ("desertSprings.aussen", "highwayAufbruchGesehen", "mamaZug"): (
+    ("desertSprings.aussen", "highwayAufbruchGesehen und nicht abschiedGesehen", "mamaZug"): (
         "Mama kommt nur bis endeAkt3Gesehen mit dem Zug; die Sommerfassung folgt erst nach dem Highway"
     ),
     **{

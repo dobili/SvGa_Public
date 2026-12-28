@@ -430,6 +430,12 @@
     {
       "moebel": "rv12TvKamera",
       "feld": [1, 8]
+    },
+    {
+      "moebel": "sb28Hinweisschild",
+      "feld": [11, 1],
+      "an_wand": true,
+      "versatz": [3, 12]
     }
   ],
   "ausloeser": [

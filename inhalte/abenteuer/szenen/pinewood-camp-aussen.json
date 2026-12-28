@@ -175,14 +175,11 @@
       "feld": [33, 41]
     },
     {
-      "moebel": "wg4Busch",
-      "feld": [29, 38]
-    },
-    {
       "moebel": "cc7Picknicktisch",
       "feld": [26, 28],
       "versatz": [5, 10],
-      "massstab": 0.7
+      "massstab": 0.7,
+      "id": "raeubertisch"
     },
     {
       "moebel": "cc7Picknicktisch",
@@ -567,6 +564,23 @@
       "moebel": "pw27SchildCamp",
       "feld": [30, 11],
       "hinweis": "am Weg zum Feuerplatz (Ankunftsbild schild_camp)"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "raeubertisch",
+      "versatz": [0, -2]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [31, 36]
+    },
+    {
+      "moebel": "pw7Tanne",
+      "feld": [29, 37]
+    },
+    {
+      "moebel": "rv5Holzscheite",
+      "feld": [21, 14]
     }
   ],
   "ausloeser": [

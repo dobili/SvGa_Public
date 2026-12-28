@@ -73,7 +73,7 @@ VAR finchTurmBGezaehlt = false
     ~ lehreFalkeUndBisonOffen = true
 }
 ~ varianteFalkeUndBisonGelernt = true
-Am Fuß der Felstürme steht ein flacher Steintisch. Ein Mädchen in Jeansjacke, einen Basketball unter dem Arm, stellt Figuren auf ein abgegriffenes Brett. #sprecher:erzaehler
+Am Fuß der Felstürme steht ein flacher Steintisch. Ein Mädchen in Jeansjacke, einen Basketball unter dem Arm, stellt Figuren auf die eingeritzten Felder. #sprecher:erzaehler
 Die kennst du nicht. Das hier ist fast Schach, nur besser. #sprecher:kira #stimmung:froh
 Ich bin Kira. Der Bus fährt in einer halben Stunde, das reicht für eine Erklärung. #sprecher:kira #stimmung:laechelt
 * [„Was sind das für Figuren?“]

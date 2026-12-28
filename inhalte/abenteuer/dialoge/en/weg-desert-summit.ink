@@ -59,7 +59,7 @@ VAR spurPM4Gezaehlt = false
 === diner_ankunft ===
 {earlGetroffen: -> END}
 ~ earlGetroffen = true
-Through the diner window you can see truckers pushing kings across boards. Outside, a man in a cap with a coffee mug leans against the wall and turns toward you. #sprecher:erzaehler
+From inside the diner you hear kings sliding across boards. Outside, a man in a cap with a coffee mug leans against the wall and turns toward you. #sprecher:erzaehler
 {neonGefunden or funkschachBegonnen:We've met already, I just never said my name. Earl. Been driving this road for thirty years.|Well, headed up the mountain too? I'm Earl, been driving this road for thirty years.} #sprecher:earl #stimmung:froh
 -> earl_regel_erstmals
 
@@ -90,7 +90,7 @@ First one there doesn't pay. And whoever only wants to capture along the way usu
 
 === earl_angebot ===
 // Königsrennen wirklich spielen (Auftrag des Hauptchats, 26.11.2026; vorher nur eine Vertröstung).
-At the window table two drivers set off. One stubbornly pushes his king forward, the other captures a bishop along the way and pays for the coffee. #sprecher:erzaehler
+Inside, two drivers set off. One stubbornly pushes his king forward, the other captures a bishop along the way and pays for the coffee. #sprecher:erzaehler
 See? Run, don't capture. The window seat's free right now. Shall we race? #sprecher:earl #stimmung:laechelt
 + [“Let's race.”]
     {lehreKoenigsrennenOffen: -> lehre_earl}
@@ -148,7 +148,7 @@ Another race? #sprecher:earl #stimmung:laechelt
 ~ neonRepariert = true
 Earl turns the bent glass tube in his hand. Then he gets a ladder out of the truck. #sprecher:erzaehler
 I said take it with you. And you bring it back to me. #sprecher:earl #stimmung:froh
-A click, a hum. Above the door it glows pink: “KING'S DINER.” #sprecher:erzaehler
+A click, a hum. Above the door it glows complete again: “KING'S DINER,” pink and blue. #sprecher:erzaehler
 {not abschiedGesehen:
     Since eighty-nine. And nobody missed it. #sprecher:ambrose #stimmung:nachdenklich
     I know the feeling. #sprecher:ambrose #stimmung:nachdenklich
@@ -246,7 +246,9 @@ VAR tageszeit = "tag"
 // Brett. Danach erzählt sie von ihrer summenden Fracht (Spur P4 am Sattelzug auf der Bergstraße).
 
 === ereignis_funkschach ===
-// Wiederholbar (Wunsch des Autors, 27.12.2026): Tagsüber sitzt Mama Bear am Funk in der Haltebucht, ab 18
+// Mama Bear ist erst nach der ersten Funkpartie im Diner (orte.json, funkschachFertig, 28.12.2026), vorher
+// sprach sie aus der Haltebucht und stand zugleich im Hinterzimmer.
+// Wiederholbar (Wunsch des Autors, 27.12.2026): Tagsüber funkt Mama Bear, ab 18
 // Uhr selbst im Diner (tagesablaeufe.json); dann vertröstet sie auf morgen.
 {funkschachFertig and stunde >= 8 and stunde < 18:
     The radio crackles. #sprecher:erzaehler
@@ -272,8 +274,8 @@ That's the truckers' radio tournament, every day at coffee break, between the de
 -> funkschach_partie
 
 === funkschach_partie ===
-Mama Bear here, on break up at the pull-out. I'll call out my moves, you listen close. #sprecher:mamaBear #stimmung:laechelt
-{earlGetroffen:Earl|The man in the cap} sets a board next to the radio. Whatever comes out of the speaker, he plays on the board for Mama Bear. #sprecher:erzaehler
+Mama Bear here, {funkschachFertig:today from the back room|on break up at the pull-out}. I'll call out my moves, you listen close. #sprecher:mamaBear #stimmung:laechelt
+{earlGetroffen:Earl|The man in the cap} holds a board next to the radio. Whatever comes out of the speaker, he plays on the board for Mama Bear. #sprecher:erzaehler
 {lehreFunkschachOffen: -> lehre_funk}
 ~ beginnePartie("wegDesertSummit.funkschach")
 -> END
@@ -567,7 +569,7 @@ We're taking our logs to her. #sprecher:imani #stimmung:nachdenklich
 {
 - tageszeit == "morgen" or tageszeit == "tag":
     {ruthGetroffen:Mama Bear|A trucker with a radio on her belt} is standing at the counter in the dining room, drinking Earl's coffee. #sprecher:erzaehler
-    Mama Bear's taking a break. Then back to the radio. #sprecher:ruthKeene #stimmung:lacht
+    Mama Bear's taking a break. Then back to the board in the back. #sprecher:ruthKeene #stimmung:lacht
 - else:
     {ruthGetroffen:Mama Bear|A trucker with a radio on her belt} is sitting on the garden bench by the road, listening to the hiss of the radio. #sprecher:erzaehler
     Off the air for today. Mama Bear, out. #sprecher:ruthKeene #stimmung:lacht

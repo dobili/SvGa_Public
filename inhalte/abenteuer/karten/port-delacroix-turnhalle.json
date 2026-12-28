@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 84,
+ "nextobjectid": 88,
  "layers": [
   {
    "id": 1,
@@ -2978,6 +2978,118 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    },
+    {
+     "id": 84,
+     "name": "mf12Geigenkasten",
+     "type": "moebel",
+     "x": 248,
+     "y": 67,
+     "width": 24,
+     "height": 10,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "brettersammelnBegonnen und nicht leimAuftrag"
+      }
+     ]
+    },
+    {
+     "id": 85,
+     "name": "rv28Schachuhr",
+     "type": "moebel",
+     "x": 62,
+     "y": 177,
+     "width": 8,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 184.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "simultanAngeboten"
+      }
+     ]
+    },
+    {
+     "id": 86,
+     "name": "rv28Schachuhr",
+     "type": "moebel",
+     "x": 126,
+     "y": 177,
+     "width": 8,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 184.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "simultanAngeboten"
+      }
+     ]
+    },
+    {
+     "id": 87,
+     "name": "rv28Schachuhr",
+     "type": "moebel",
+     "x": 126,
+     "y": 113,
+     "width": 8,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 120.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "simultanAngeboten"
       }
      ]
     }

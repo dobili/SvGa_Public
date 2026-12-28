@@ -28,7 +28,7 @@ VAR abschiedGesehen = false
 === rafe ===
 {rafeGetroffen: -> rafe_angebot}
 ~ rafeGetroffen = true
-A boy in a hoodie leans against the stone table, headphones around his neck. #sprecher:erzaehler
+A boy in a hoodie slouches in a camping chair by the stone table, headphones around his neck. #sprecher:erzaehler
 So it's you. Kira said you know the falcon now. #sprecher:rafeVell #stimmung:neutral
 Rafe. I'm the cousin who needed a year. She tells everyone. #sprecher:rafeVell #stimmung:lacht
 -> rafe_angebot

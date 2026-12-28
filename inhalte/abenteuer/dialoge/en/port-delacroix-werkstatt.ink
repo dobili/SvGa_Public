@@ -161,11 +161,11 @@ You can't help laughing. {versoehnungGesehen:Ambrose too.|It's the first time si
 === celeste_angebot ===
 // Lektorat 20.11.2026: Nach „Noch nicht“ läuft die Einleitung nicht noch einmal.
 {celesteAngebotGesehen:
-    Céleste has already pulled the stool up to the workbench. #sprecher:erzaehler
+    Céleste is already waiting at the table next to the laptop. #sprecher:erzaehler
     -> wahl
 }
 ~ celesteAngebotGesehen = true
-Céleste looks at the stool. {abschiedGesehen:You opened Juno's travel board|You opened the violin case} without noticing. #sprecher:erzaehler
+Céleste looks at your hands. {abschiedGesehen:You opened Juno's travel board|You opened the violin case} without noticing. #sprecher:erzaehler
 {not abschiedGesehen:That looks cool. That's really old. #sprecher:celeste #stimmung:ueberrascht}
 Can I? #sprecher:celeste #stimmung:ueberrascht
 {not abschiedGesehen:She runs a finger over the letters on the edge: A. W. 1857. She has his chin, and his hands. #sprecher:erzaehler}
@@ -345,7 +345,7 @@ And her daughter's daughter. Down to an old woman who dusted it for sixty years.
 - fotoAmbroseGesehen:
     The oval photo: a young man in a high-collared coat, a chessboard in front of him. He can hardly wait for the sitting still to be over. #sprecher:erzaehler
 - angesehenFotoWand:
-    The photo hangs crooked. {henriGetroffen:Henri surely knows who's in it.|The piano maker surely knows who's in it.} #sprecher:erzaehler
+    The photo is faded. {henriGetroffen:Henri surely knows who's in it.|The piano maker surely knows who's in it.} #sprecher:erzaehler
 - else:
     ~ angesehenFotoWand = true
     On the wall hangs an old photo in an oval frame, brown and faded. {henriGetroffen:Henri surely knows who's in it.|The piano maker surely knows who's in it.} #sprecher:erzaehler

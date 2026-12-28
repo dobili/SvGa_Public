@@ -7464,8 +7464,8 @@
      "id": 98,
      "name": "pd7Blechkiste",
      "type": "moebel",
-     "x": 288,
-     "y": 224,
+     "x": 160,
+     "y": 192,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -7474,7 +7474,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 232
+       "value": 200
       },
       {
        "name": "kollision",
@@ -7487,7 +7487,7 @@
      "id": 99,
      "name": "pd7Finkenzeichen",
      "type": "moebel",
-     "x": 160,
+     "x": 176,
      "y": 211,
      "width": 16,
      "height": 16,

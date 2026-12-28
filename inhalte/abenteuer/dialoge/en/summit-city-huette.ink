@@ -479,7 +479,7 @@ Before you play on: one week up here. Wood, endgames, air. #sprecher:ward #stimm
 The next morning there's snow outside the hut, in the middle of July. Ward chops wood, and you stack the logs. She doesn't count and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Evenings by the fire: king and pawn against king, again and again, until you see the squares before you count them. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
 A few days later you climb on snowshoes toward the mountain station. High up on the rock hangs the cable car, tiny. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
-In the evening, Ward stands the snowshoes by the stove. Someone's coming tomorrow, she says. Nothing more. #sprecher:erzaehler #szenenbild:aus #uhr:abend
+In the evening, Ward stands the snowshoes by the fireplace in the cabin. Someone's coming tomorrow, she says. Nothing more. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 
 === victor_krise ===
@@ -687,7 +687,7 @@ A thermometer hangs on the wall. Nothing else, no trophies. #sprecher:erzaehler
 -> END
 
 === kaminfeuer ===
-{~The fire crackles. Next to it, firewood is stacked up to the ceiling.|On the mantelpiece lies a stack of score sheets, weighed down with a stone.|In July there's a fire burning here. It's the only decoration Ward allows.} #sprecher:erzaehler
+{~The fire crackles. Next to it, firewood is stacked up to the ceiling.|On the mantelpiece lies a stack of score sheets, weighed down with a stone.|Even in summer there's a fire burning here. It's the only decoration Ward allows.} #sprecher:erzaehler
 -> END
 
 === foto ===

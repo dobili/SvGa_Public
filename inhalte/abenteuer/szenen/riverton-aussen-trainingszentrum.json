@@ -1522,6 +1522,16 @@
       "moebel": "cr9BordL1",
       "feld": [50, 26],
       "bauteil_ok": true
+    },
+    {
+      "moebel": "rv12TvKamera",
+      "feld": [36, 21],
+      "wenn": "nicht novaGesehen"
+    },
+    {
+      "moebel": "rv12TvKamera",
+      "feld": [43, 21],
+      "wenn": "nicht novaGesehen"
     }
   ],
   "ausloeser": [

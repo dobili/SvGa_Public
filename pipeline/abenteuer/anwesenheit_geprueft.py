@@ -100,9 +100,6 @@ GEPRUEFT: dict[str, str] = {
     "ort:Musikhaus:port-delacroix-aussen.ankunft_zu_fuss@portDelacroix.aussen": (
         "Ambrose sieht von außen auf die Ruine des Musikhauses (#schwenk:pd18MusikhausRuine)"
     ),
-    "ort:Musikhaus:port-delacroix-aussen.bauzaun@portDelacroix.aussen": (
-        "Blick von außen auf das Musikhaus am Bauzaun; drinnen spielt jemand (gehört)"
-    ),
     "sprecher:mamaBear:weg-desert-summit.funkschach_partie@wegDesertSummit.diner": (
         "Funkschach: Mama Bear spricht über Funk aus der Haltebucht oben, Earl setzt ihre Züge; "
         "eine gehörte Stimme aus dem Lautsprecher"

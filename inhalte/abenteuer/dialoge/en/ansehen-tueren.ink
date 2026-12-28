@@ -28,10 +28,10 @@ VAR angesehenLandstrasseHolztor = false
 
 === raststaette_kuechentuer ===
 {angesehenRaststaetteKuechentuer:
-    The door stays shut. Inside, a pan clatters. #sprecher:erzaehler
+    The door stays shut. Inside, a can rattles. #sprecher:erzaehler
 - else:
     ~ angesehenRaststaetteKuechentuer = true
-    The kitchen door. Through the gap comes a smell of frying fat and coffee. #sprecher:erzaehler
+    The pantry door. Through the gap comes a smell of flour and coffee. #sprecher:erzaehler
 }
 -> END
 

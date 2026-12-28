@@ -846,6 +846,12 @@
       "feld": [144, 15],
       "versatz": [2, 4],
       "wenn": "nicht spurPM3Gefunden"
+    },
+    {
+      "moebel": "pd6ZettelBauzaun",
+      "feld": [157, 19],
+      "versatz": [10, 3],
+      "ebene": 340
     }
   ],
   "ausloeser": [
@@ -1049,18 +1055,34 @@
         "bis": "216,24",
         "verhalten": "ausweichen"
       }
+    },
+    {
+      "name": "sandsacktraegerin",
+      "typ": "statist",
+      "feld": [58, 5],
+      "eigenschaften": {
+        "von": "58,5",
+        "bis": "58,5",
+        "tun": "legt Sandsäcke auf den Stapel",
+        "wann": "tag",
+        "rolle": "werk"
+      }
+    },
+    {
+      "name": "sandsacktraeger",
+      "typ": "statist",
+      "feld": [56, 6],
+      "eigenschaften": {
+        "von": "56,6",
+        "bis": "56,6",
+        "tun": "reicht Sandsäcke weiter",
+        "wann": "tag",
+        "rolle": "werk"
+      }
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "einfach",
-    "modern",
-    "rustikal",
-    "klassisch",
-    "natur",
-    "laendlich",
-    "landhaus"
-  ],
+  "stil": ["einfach", "modern", "rustikal", "klassisch", "natur", "laendlich", "landhaus"],
   "datei": "karten/weg-silicon-delacroix-deich.json",
   "kante": "klippe",
   "fels": "gras",

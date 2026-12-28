@@ -29,7 +29,7 @@ VAR kerzeRichtig = 0
 // wartet unten und ist nicht zu sehen.
 === gideon ===
 {kerzeGesehen:
-    Gideon holds the board on his knees. He doesn't touch the pieces. #sprecher:erzaehler
+    Gideon stands at the table, looking at the board. He doesn't touch the pieces. #sprecher:erzaehler
     -> END
 }
 -> kerze
@@ -56,7 +56,7 @@ Mister? #sprecher:gideon #stimmung:ueberrascht
 In the doorway stands a big man in a leather apron with arms like beams. He carries a bowl as if it were made of glass. #sprecher:erzaehler #gehe:gideon>6,8
 Gideon. Set it down. #sprecher:ambrose #stimmung:jung
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 2): Gideon blieb die ganze Erinnerung in der Tür; jetzt kommt er ans Bett (Stuhl und Tischchen daneben).
-Sit. Look here. #sprecher:ambrose #stimmung:jung #gehe:gideon>3,5
+Come here. Look. #sprecher:ambrose #stimmung:jung #gehe:gideon>3,5
 I'll show you how the game got here. Only the last moves – guess along. #sprecher:ambrose #stimmung:jung
 -> zug37
 

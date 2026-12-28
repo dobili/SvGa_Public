@@ -116,7 +116,7 @@ VAR tageszeit = "tag"
 === abe ===
 {not amplatz: -> abe_unterwegs}
 {abeGetroffen:
-    {~Bei Sturm suchen die Kapitäne das Licht. Bei dir ist es die Mitte.|Der Turm ist hundert Jahre alt, die Stufen auch. Ich zähle sie jeden Tag.|Viel Glück in der Arena. Bring den König in den Hafen.} #sprecher:abe #stimmung:laechelt
+    {~Bei Sturm suchen die Kapitäne das Licht. Bei dir ist es die Mitte.|Der Turm ist hundert Jahre alt, die Stufen auch. Ich zähle sie jeden Tag.|{abschiedGesehen:Ich hab es im Radio gehört. Dein König war im Hafen.|Viel Glück in der Arena. Bring den König in den Hafen.}} #sprecher:abe #stimmung:laechelt
     -> abe_angebot
 }
 ~ abeGetroffen = true
@@ -191,7 +191,7 @@ Am Uferweg steht eine Tafel mit drei Diagrammen: „Im Endspiel ist der König e
 
 === fund_linse ===
 {linseGefunden:
-    Der Ständer im Wärterhaus ist leer. #sprecher:erzaehler
+    Wo die Linse stand, ist nur noch ein heller Fleck im Staub. #sprecher:erzaehler
     -> END
 }
 Im Wärterhaus steht eine alte Linse aus dickem Glas auf einem Ständer, fast so groß wie ein Kind. #sprecher:erzaehler
@@ -286,7 +286,7 @@ Und ein Foto für dich, damit du den Tag nicht vergisst. #sprecher:abe #stimmung
 -> END
 
 === weltschachtag_danach ===
-{~Die Bühne wird abgebaut, die Bretter bleiben bis zum Abend.|Am Eiswagen gibt es heute Sorte „Rochade“: Vanille mit Schokoladenkern.|Abe funkt die Partie gegen die Welt noch über das ganze Land.} #sprecher:erzaehler
+{~Die Bühne steht noch, und die Bretter bleiben bis zum Abend.|Am Eiswagen gibt es heute Sorte „Rochade“: Vanille mit Schokoladenkern.|Abe funkt die Partie gegen die Welt noch über das ganze Land.} #sprecher:erzaehler
 -> END
 
 === plakat_weltschachtag ===
@@ -634,13 +634,13 @@ Ein kleines Fährterminal mit einem Fahrplan unter Glas. Die Fähre fährt zweim
 === odette_unterwegs ===
 {
 - tageszeit == "morgen":
-    Odette Finch steht am Seeufer, die Hosenbeine hochgekrempelt, und lockt mit Brotkrumen einen Fink. #sprecher:erzaehler
+    Odette Finch steht am Seeufer, die Hosenbeine hochgekrempelt, und wirft Brotkrumen für die Finken ins Gras. #sprecher:erzaehler
     Morgens kommen die Finken zuerst. Um neun bin ich am Leuchtturm. #sprecher:odette #stimmung:laechelt
 - tageszeit == "tag":
-    Odette Finch steht an einem flachen Felsen und isst ein Butterbrot. Ein Fink pickt die Krümel. #sprecher:erzaehler
-    Mittag. Der Fink und ich teilen. #sprecher:odette #stimmung:laechelt
+    Odette Finch steht an einem flachen Felsen und isst ein Butterbrot. Die Krümel lässt sie für die Finken liegen. #sprecher:erzaehler
+    Mittag. Die Finken und ich teilen. #sprecher:odette #stimmung:laechelt
 - else:
-    Odette Finch sitzt auf einer Bank am Seeufer, eine Decke über den Knien, und streut Brotkrumen ins Gras. Ein Fink wartet schon. #sprecher:erzaehler
+    Odette Finch sitzt auf einer Bank am Seeufer, eine Decke über den Knien, und streut Brotkrumen ins Gras. Für morgen früh. #sprecher:erzaehler
     Setz dich ruhig. Der See ist groß genug für zwei. #sprecher:odette #stimmung:laechelt
 }
 -> END

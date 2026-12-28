@@ -2142,6 +2142,18 @@
       "zustand": "gebraucht",
       "stil": "klassisch"
     },
+    "sb28Hinweisschild": {
+      "quelle": "spiel/eigene/hinweisschild.png",
+      "breite": 12,
+      "hoehe": 9,
+      "kollision": false,
+      "art": "schild",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "hängt an Zaun, Gatter oder Tür, nur Bild",
+      "beschreibung": "Weißes Blechschild mit rotem Rand und angedeuteten Zeilen (Hinweise wie „Betreten verboten“, „Privatweg“, „Lager“) (flach gezeichnet, werkzeuge/schilder_0912.py, 9.12.2026; textgegenstand)"
+    },
     "sb5VitrineHale": {
       "quelle": "spiel/eigene/vitrine_hale.png",
       "breite": 32,

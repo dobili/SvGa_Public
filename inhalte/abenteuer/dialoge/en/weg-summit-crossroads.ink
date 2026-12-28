@@ -195,7 +195,7 @@ We call it the Twister. It always stands exactly where you wanted to go. #sprech
 -> ray_angebot
 
 === ray_angebot ===
-{sturmErlebt:The wind still hasn't let up. Another one down in the cellar?|The sky's turning green. Into the cellar!} #sprecher:rayCastillo #stimmung:lacht
+{sturmErlebt:The wind still hasn't let up. Another one down in the cellar?|Smell that rain? There's a storm coming. Into the cellar!} #sprecher:rayCastillo #stimmung:lacht
 ~ sturmErlebt = true
 + [“Let's play with the Twister.”]
     Downstairs: a table, a board and a wooden duck. Above you the wind howls. #sprecher:erzaehler
@@ -334,12 +334,12 @@ The boardwalk leads back, uphill to Summit City. #sprecher:erzaehler
 {wegSummitCrossroadsGeysirblitzBestanden: -> geysirblitz_ende}
 {geysirblitzGesehen: -> geysirblitz_angebot}
 {tageszeit == "abend" or tageszeit == "nacht":
-    The benches on the platform are empty. The summer school class comes back tomorrow morning. #sprecher:erzaehler
+    The benches on the platform are empty. The school class comes back tomorrow morning. #sprecher:erzaehler
     -> END
 }
 ~ geysirblitzGesehen = true
 // Plausibilität Nebenquests (11.12.2026): Auf den Bänken sitzt niemand; die Klasse ist bei Lehrerin und Bus (Statisten weiter oben).
-On the platform at the big geyser, the benches are empty; the summer school class is already on its way to the bus. A ranger stands in front of them with a watch. #sprecher:erzaehler
+On the platform at the big geyser, the benches are empty; the school class is already on its way to the bus. A ranger stands in front of them with a watch. #sprecher:erzaehler
 {not bellVorgestellt:
     ~ bellVorgestellt = true
     I'm Bell, the ranger here. You're just in time. #sprecher:bell #stimmung:froh

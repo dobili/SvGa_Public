@@ -1,0 +1,1552 @@
+{
+  "karte": "summitCity.aussen",
+  "datei": "karten/summit-city-aussen-nach-fest.json",
+  "zustand_der_karte": "ankunftCrossroadsGesehen",
+  "art": "aussen",
+  "beschreibung": "Zustand: nach dem Abschied von Summit City (abschiedSummitGesehen): Das Drachenfest ist vorbei, die Wimpel sind abgenommen, am Platz ist Alltag. Grundkarte: Summit City im Sommer: eine Bergstadt auf einer Alm, im Norden die Gipfelwand als Felswand mit Kante. Die Bergstraße kommt am Südrand an und führt als Pflasterweg zum Marktplatz mit dem Drachenbrunnen, auf dem das Sommerfest vorbereitet wird. Links und rechts vom Brunnen je ein Tisch mit Drachenbrett; am rechten steht ein Klapphocker, auf dem Sol ab dem Festabend sitzt. Im Westen Wards Hütte, eine schlichte Blockhütte mit gemauertem Kamin, und der Bergladen in einer Blockhütte mit grünem Dach und dem Holzschild „OUTFITTERS“ am Giebel, darüber die Gipfelfelsen mit einer in den Fels geschlagenen Treppe, auf denen Sol steht. Im Nordosten die Talstation der Seilbahn, das Seil läuft über den Mast bis in die Gipfelwand. Ein Erdweg führt vom Platz nach Südosten zu Weg 8 und zum Geysirbecken. Ferienhütten als Blockhütten mit Schindel-, Grün- und Schieferdach, Schutzhütte (Blockhütte mit offener Tür) und Bergwacht (Blockhütte mit grünem Dach, am Giebel das Holzschild „BERGWACHT“ mit rotem Kreuz), zwischen den Häusern Pinien, Wacholder, Felsbrocken und Blumen, Murmeltiere und Ziegen. Gepflasterter Marktplatz mit zwei Ständen und Wimpeln, Ferienhütten am Hüttenweg im Westen und Osten, Holzhacker bei den Westhütten, Blumen und eine Bank im Osten. Westen und Osten säumt Pinienwald; die Bergstraße kommt als Asphalt am Südrand an, im Süden verbindet eine Gasse Hof, Schuppen, Hütte und Kiosk (ein Marktstand mit Lagerschuppen, am Querbalken das Holzschild „KIOSK“). Erster Eindruck (27.11.2026): Die Wimpelketten hängen quer über dem Platz zwischen den Laternen; am Nordrand des Platzes steht eine kleine Festbühne im Aufbau mit Leiter und Brettern, davor zwei Biertische mit Bank. Auf der Alm wachsen Wildblumen statt Blumenkästen, zwischen den Gipfelfelsen flache Latschenkiefern.",
+  "wand": "fels",
+  "boden": "gras",
+  "boeden": {
+    "p": "pflaster",
+    "f": "felsboden",
+    "e": "erde",
+    "k": "schotter",
+    "s": "asphalt"
+  },
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": ["natur", "klassisch", "modern", "rustikal", "laendlich"],
+  "raster": [
+    "################################################################################",
+    "################################################################################",
+    "################################################################################",
+    "################################################################################",
+    "################################################################################",
+    "##############fffff#########...########....#################################...#",
+    "##ff###f#ff##ffffffffff##f#..........#........#######.......###########.###....#",
+    "##fff#fffffffffffffffffff#......................#####........###.........#.....#",
+    "##fffffffffffffffffffffff#.......................###..........#................#",
+    "##fffffffffffffffffffffff#........................#............................#",
+    "##fffffffffffffffffffffff#.....................................................#",
+    "##fffffffffffffffffffffff#.....................................................#",
+    "##ffffffffffffffffffff#ff#.....................................................#",
+    "####fff###ff#####ffff#####.....................................................#",
+    "#####f####ff######ff######.....................................................#",
+    "##########ff##########.###.....................................................#",
+    "#...###..........####......................pp..................................#",
+    "#....#............##.......................pp..................................#",
+    "#..........................................pp..................................#",
+    "#.............................pp...........pp..................................#",
+    "#.............................pp...........pp.....................pp...........#",
+    "#.............................pp...........pp.....................pp...........#",
+    "#.........................ppppppppppppppppppppppppppppppppppppppppppppppppp....#",
+    "#.........................ppppppppppppppppppppppppppppppppppppppppppppppppp....#",
+    "#....................pp...............................pp.......................#",
+    "#....................pp...............................pp.......................#",
+    "#.......ppp..........pp...............................pp.......................#",
+    "#.......ppp..........pp...............................pp.......................#",
+    "#.......pp...........pp...pppppppppppppppppppppppppppppp.......................#",
+    "#.......pppppppppppppppppppppppppppppppppppppppppppppppp.......................#",
+    "#.......ppppppppppppppppppppppppppppppppppppppp................................#",
+    "#.........................ppppppppppppppppppppp..........................pp....#",
+    "#.........................ppppppppppppppppppppp.................p........pp....#",
+    "#.........................pppppppppppppppppppppeeeeeeeeeeeeeeeeeeeeeeeeeeee....#",
+    "#.........................pppppppppppppppppppppeeeeeeeeeeeeeeeeeeeeeeeeeeee....#",
+    "#.........................ppppppppppppppppppppp.........ee.....................#",
+    "#.........................ppppppppppppppppppppp.........ee.....................#",
+    "#....................p....ppppppppppppppppppppp.........ee.....................#",
+    "#....................p....ppppppppppppppppppppp.........ee.....................#",
+    "kkkkppppppppppppppppppppppppppppppppppppppppppp.........ee.....................#",
+    "kkkkppppppppppppppppppppppppppppppppppppppppppp.........ee.....................#",
+    "#.................................ppp...................ee.....................#",
+    "#.................................ppp...................ee.....................#",
+    "#.................................ppp...................ee.....................#",
+    "#.................................ppp...................ee.....................#",
+    "#.......ee......ee................ppp...................ee.....................#",
+    "#....eeeeeeeeeeeeeeeeeeeeeeeeeeeeepppeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee......#",
+    "#....eeeeeeeeeeeeeeeeeeeeeeeeeeeeepppeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee......#",
+    "#....ee...........................ppp...................ee.....................#",
+    "#....ee...........................ppp...................ee.....................#",
+    "#....ee...........................ppp...................ee.....................#",
+    "#....ee...........................ppp...................ee.....................#",
+    "#....ee...........................ppp...................ee.....................#",
+    "#....ee...........................ppp...................ee.....................#",
+    "#....ee...........................pppppppp..............ee.....................#",
+    "#....ee...........................pppppsss..............ee....p................#",
+    "#....ee...........................pppppsss.......ee.....ee...pp........ee......#",
+    "#....ee.............eeeeeeeeeeeeeeeeeeesss.......eeeeeeeeeeeeeeeeeeeeeeeeee....#",
+    "#....ee.............eeeeeeeeeeeeeeeeeeesss.......eeeeeeeeeeeeeeeeeeeeeeeeee....#",
+    "#####ee################################sss######################################"
+  ],
+  "objekte": [
+    {
+      "moebel": "sc7Talstation",
+      "feld": [51, 14]
+    },
+    {
+      "moebel": "sc7Mast",
+      "feld": [54, 7]
+    },
+    {
+      "moebel": "sc7Seil",
+      "feld": [54, 6]
+    },
+    {
+      "moebel": "sc7Seil",
+      "feld": [54, 5]
+    },
+    {
+      "moebel": "sc26BlockhuetteKamin",
+      "feld": [7, 17]
+    },
+    {
+      "moebel": "ld14BlockhuetteGruen",
+      "feld": [20, 18],
+      "massstab": 1.25,
+      "id": "bergladen",
+      "maske_fein": [
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        "............................",
+        ".....###############........",
+        "..####################......",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        ".#######################....",
+        "............##########......",
+        "............##########......"
+      ]
+    },
+    {
+      "moebel": "sc17SchildBergladen",
+      "feld": [0, 0],
+      "auf": "bergladen",
+      "versatz": [0, 10]
+    },
+    {
+      "moebel": "sc7Brunnen",
+      "feld": [34, 30]
+    },
+    {
+      "moebel": "wds6Holzstapel",
+      "feld": [14, 24]
+    },
+    {
+      "moebel": "wg6StandGross",
+      "feld": [27, 35]
+    },
+    {
+      "moebel": "wg4Marktstand",
+      "feld": [42, 35]
+    },
+    {
+      "moebel": "parkbank",
+      "feld": [32, 38]
+    },
+    {
+      "moebel": "parkbank",
+      "feld": [40, 38]
+    },
+    {
+      "moebel": "laterne",
+      "feld": [27, 28]
+    },
+    {
+      "moebel": "laterne",
+      "feld": [45, 28]
+    },
+    {
+      "moebel": "laterne",
+      "feld": [36, 18]
+    },
+    {
+      "moebel": "laterne",
+      "feld": [60, 18]
+    },
+    {
+      "moebel": "laterne",
+      "feld": [12, 35]
+    },
+    {
+      "moebel": "laterne",
+      "feld": [37, 48]
+    },
+    {
+      "moebel": "sc12PlakatGesichter",
+      "feld": [42, 53]
+    },
+    {
+      "moebel": "sc18PlakatSchneeturnier",
+      "feld": [45, 53],
+      "wenn": "saison == \"winter\" und abschiedGesehen"
+    },
+    {
+      "moebel": "wds6Bank",
+      "feld": [38, 50]
+    },
+    {
+      "moebel": "wds6Ortsschild",
+      "feld": [32, 50]
+    },
+    {
+      "moebel": "wds6Wegweiser",
+      "feld": [58, 31]
+    },
+    {
+      "moebel": "sc7FerienhuetteB",
+      "feld": [6, 41]
+    },
+    {
+      "moebel": "sc7Ferienhuette",
+      "feld": [14, 41]
+    },
+    {
+      "moebel": "pw7Campbude",
+      "feld": [22, 41]
+    },
+    {
+      "moebel": "gcFaehrhausHolz",
+      "feld": [47, 40]
+    },
+    {
+      "moebel": "cp8Schuppen",
+      "feld": [60, 40]
+    },
+    {
+      "moebel": "sc7Hackklotz",
+      "feld": [12, 49]
+    },
+    {
+      "moebel": "wds6Holzstapel",
+      "feld": [15, 49]
+    },
+    {
+      "moebel": "ntWildblumenGelb",
+      "feld": [61, 37]
+    },
+    {
+      "moebel": "wg4Wildblumen",
+      "feld": [63, 37]
+    },
+    {
+      "moebel": "wds6Bank",
+      "feld": [61, 38]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [13, 36]
+    },
+    {
+      "moebel": "wds6Kegelbaum",
+      "feld": [41, 49]
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [34, 25]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [59, 7]
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [50, 9]
+    },
+    {
+      "moebel": "sc8ChaletBlau",
+      "feld": [64, 7]
+    },
+    {
+      "moebel": "sc8ChaletBraun",
+      "feld": [28, 6]
+    },
+    {
+      "moebel": "sc8HofBreit",
+      "feld": [19, 48]
+    },
+    {
+      "moebel": "pw21BlockhuetteRot",
+      "feld": [63, 26]
+    },
+    {
+      "moebel": "sc8Stadel",
+      "feld": [68, 36]
+    },
+    {
+      "moebel": "sc01Stadel",
+      "feld": [60, 50]
+    },
+    {
+      "moebel": "wg6StandGross",
+      "feld": [70, 52],
+      "id": "kioskStand"
+    },
+    {
+      "moebel": "pw17SchildKiosk",
+      "feld": [0, 0],
+      "auf": "kioskStand",
+      "versatz": [0, -25]
+    },
+    {
+      "moebel": "rv5Schuppen",
+      "feld": [66, 52]
+    },
+    {
+      "moebel": "sc8Hof",
+      "feld": [38, 6]
+    },
+    {
+      "moebel": "cr8Holzfaellerhuette",
+      "feld": [19, 33]
+    },
+    {
+      "moebel": "cc27SchuppenRot",
+      "feld": [48, 52]
+    },
+    {
+      "moebel": "sc8Stall",
+      "feld": [2, 31]
+    },
+    {
+      "moebel": "ld14BlockhuetteGruen",
+      "feld": [72, 26],
+      "id": "bergwacht"
+    },
+    {
+      "moebel": "sc17SchildBergwacht",
+      "feld": [0, 0],
+      "auf": "bergwacht",
+      "versatz": [0, 10]
+    },
+    {
+      "moebel": "sc7Seil",
+      "feld": [54, 3],
+      "vorn": true
+    },
+    {
+      "moebel": "sc7Seil",
+      "feld": [54, 4],
+      "vorn": true
+    },
+    {
+      "moebel": "sc7Seil",
+      "feld": [54, 2]
+    },
+    {
+      "moebel": "sc7Seil",
+      "feld": [54, 1]
+    },
+    {
+      "moebel": "sc7Seil",
+      "feld": [54, 0]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [31, 41]
+    },
+    {
+      "moebel": "ntWildblumenGelb",
+      "feld": [15, 20]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [50, 35]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [44, 56]
+    },
+    {
+      "moebel": "wg4Wildblumen",
+      "feld": [53, 44]
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [53, 35]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [28, 41]
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [18, 25]
+    },
+    {
+      "moebel": "wg4Wildblumen",
+      "feld": [11, 57]
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [47, 30]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [48, 24]
+    },
+    {
+      "moebel": "wg4Wildblumen",
+      "feld": [49, 36]
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [3, 50]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [30, 54]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [9, 53]
+    },
+    {
+      "moebel": "wc5Wildblumen",
+      "feld": [54, 39]
+    },
+    {
+      "moebel": "wg4Wildblumen",
+      "feld": [16, 55]
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [57, 10]
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [38, 18]
+    },
+    {
+      "moebel": "ntWildblumenGelb",
+      "feld": [3, 55]
+    },
+    {
+      "moebel": "wds6Pinie",
+      "feld": [44, 40],
+      "versatz": [-8, 0]
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [47, 12]
+    },
+    {
+      "moebel": "wg4Wildblumen",
+      "feld": [3, 17]
+    },
+    {
+      "moebel": "wg4Wildblumen",
+      "feld": [31, 44]
+    },
+    {
+      "moebel": "wc5Wildblumen",
+      "feld": [47, 38]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [13, 32]
+    },
+    {
+      "moebel": "wg4Wildblumen",
+      "feld": [45, 20]
+    },
+    {
+      "moebel": "wg4Wildblumen",
+      "feld": [2, 19]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [38, 42]
+    },
+    {
+      "moebel": "ntWildblumenGelb",
+      "feld": [56, 27]
+    },
+    {
+      "moebel": "ntWildblumenGelb",
+      "feld": [54, 41]
+    },
+    {
+      "moebel": "scFelsGross",
+      "feld": [3, 10]
+    },
+    {
+      "moebel": "scFelsMittel",
+      "feld": [12, 10]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [20, 6]
+    },
+    {
+      "moebel": "scFelsGross",
+      "feld": [9, 6]
+    },
+    {
+      "moebel": "scFelsGross",
+      "feld": [6, 8]
+    },
+    {
+      "moebel": "scFelsMittel",
+      "feld": [16, 8]
+    },
+    {
+      "moebel": "scFelsGross",
+      "feld": [19, 10]
+    },
+    {
+      "moebel": "scFelsMittel",
+      "feld": [22, 7]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [14, 11]
+    },
+    {
+      "moebel": "sc17Drachenbrett",
+      "feld": [28, 31],
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "########",
+        "########",
+        "##....##"
+      ]
+    },
+    {
+      "moebel": "gc10Hocker",
+      "feld": [28, 33]
+    },
+    {
+      "moebel": "sc17Drachenbrett",
+      "feld": [40, 31]
+    },
+    {
+      "moebel": "ri8Klapphocker",
+      "feld": [39, 32]
+    },
+    {
+      "moebel": "gc10Hocker",
+      "feld": [40, 33]
+    },
+    {
+      "moebel": "sc27Festbuehne",
+      "feld": [37, 24]
+    },
+    {
+      "moebel": "sc27Bierbank",
+      "feld": [30, 26],
+      "id": "bierbank30"
+    },
+    {
+      "moebel": "sc27Bierbank",
+      "feld": [42, 26],
+      "id": "bierbank42"
+    },
+    {
+      "moebel": "sc27Latschenkiefer",
+      "feld": [2, 7]
+    },
+    {
+      "moebel": "sc27Latschenkiefer",
+      "feld": [11, 7]
+    },
+    {
+      "moebel": "sc27Latschenkiefer",
+      "feld": [15, 5]
+    },
+    {
+      "moebel": "sc27Latschenkiefer",
+      "feld": [22, 10]
+    },
+    {
+      "moebel": "sc30Muenzfernrohr",
+      "feld": [18, 6]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [8, 11]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [17, 17]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [77, 2],
+      "versatz": [3, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [74, 4],
+      "versatz": [7, 1]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [75, 1],
+      "versatz": [12, 12]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [73, 6],
+      "versatz": [11, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Kegelbaum",
+      "feld": [77, 4],
+      "versatz": [14, 1]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [76, 4],
+      "versatz": [1, 2]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [72, 4],
+      "versatz": [4, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Kegelbaum",
+      "feld": [74, 5],
+      "versatz": [7, 13]
+    },
+    {
+      "moebel": "wds6Kegelbaum",
+      "feld": [77, 6],
+      "versatz": [12, 2]
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [75, 8],
+      "versatz": [4, 7]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [75, 8],
+      "versatz": [6, 11]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [73, 9],
+      "versatz": [12, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [76, 9],
+      "versatz": [3, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Kegelbaum",
+      "feld": [72, 9],
+      "versatz": [1, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [75, 11],
+      "versatz": [4, 4]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [76, 11],
+      "versatz": [2, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [73, 8],
+      "versatz": [0, 12]
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [77, 13],
+      "versatz": [8, 1]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [75, 13],
+      "versatz": [9, 3]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [74, 13],
+      "versatz": [5, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Pinie",
+      "feld": [76, 14],
+      "versatz": [15, 2]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [75, 15],
+      "versatz": [14, 5]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [73, 14],
+      "versatz": [3, 10]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [75, 15],
+      "versatz": [11, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Kegelbaum",
+      "feld": [74, 16],
+      "versatz": [2, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [76, 17],
+      "versatz": [3, 11],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [76, 19],
+      "versatz": [14, 4]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [76, 21],
+      "versatz": [7, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [74, 21],
+      "versatz": [2, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [76, 21],
+      "versatz": [12, 13]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [77, 24],
+      "versatz": [14, 5]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [75, 22],
+      "versatz": [2, 11]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [77, 23],
+      "versatz": [7, 13]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [74, 24],
+      "versatz": [5, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [77, 27],
+      "versatz": [9, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [77, 28],
+      "versatz": [6, 4]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [77, 29],
+      "versatz": [14, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [75, 31],
+      "versatz": [4, 3]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [76, 30],
+      "versatz": [9, 1]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [75, 32],
+      "versatz": [3, 4]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [75, 34],
+      "versatz": [4, 7]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [77, 34],
+      "versatz": [8, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Pinie",
+      "feld": [77, 35],
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "wds6Pinie",
+      "feld": [75, 35],
+      "versatz": [11, 5]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [77, 37],
+      "versatz": [11, 1],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [76, 39],
+      "versatz": [0, 1]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [76, 40],
+      "versatz": [5, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Pinie",
+      "feld": [76, 42],
+      "versatz": [11, 2]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [77, 43],
+      "versatz": [0, 8],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [75, 44],
+      "versatz": [10, 6]
+    },
+    {
+      "moebel": "wds6Pinie",
+      "feld": [72, 45],
+      "versatz": [13, 0]
+    },
+    {
+      "moebel": "wds6Kegelbaum",
+      "feld": [75, 46],
+      "versatz": [4, 4]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [73, 48],
+      "versatz": [13, 0],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [75, 49],
+      "versatz": [2, 7]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [77, 48],
+      "versatz": [6, 11]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [75, 49],
+      "versatz": [15, 0]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [73, 47],
+      "versatz": [12, 6]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [76, 50],
+      "versatz": [3, 1]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [74, 47],
+      "versatz": [2, 15],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Kegelbaum",
+      "feld": [76, 51],
+      "versatz": [15, 0]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [77, 52],
+      "versatz": [12, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [76, 53],
+      "versatz": [7, 4],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [77, 55],
+      "versatz": [5, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [74, 53],
+      "versatz": [12, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [2, 14],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [2, 19],
+      "versatz": [1, 13]
+    },
+    {
+      "moebel": "scFelsKlein",
+      "feld": [1, 22],
+      "versatz": [15, 9]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [2, 22],
+      "versatz": [4, 7],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [1, 22],
+      "versatz": [12, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [1, 26],
+      "versatz": [5, 1]
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [1, 23],
+      "versatz": [9, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Kegelbaum",
+      "feld": [3, 25],
+      "versatz": [12, 10],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [2, 26],
+      "versatz": [10, 13]
+    },
+    {
+      "moebel": "wds6Wacholder",
+      "feld": [2, 29],
+      "versatz": [1, 4]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [2, 28],
+      "versatz": [0, 1]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [0, 30],
+      "versatz": [12, 9]
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [1, 39],
+      "versatz": [4, 5],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Kegelbaum",
+      "feld": [1, 41],
+      "versatz": [6, 13],
+      "spiegeln": true
+    },
+    {
+      "moebel": "wds6Kegelbaum",
+      "feld": [1, 43],
+      "versatz": [14, 2]
+    },
+    {
+      "moebel": "ntKiefer",
+      "feld": [1, 44],
+      "versatz": [1, 3]
+    },
+    {
+      "moebel": "wds6PinieB",
+      "feld": [1, 47],
+      "versatz": [9, 9],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichte",
+      "feld": [1, 50],
+      "versatz": [11, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ntFichteGross",
+      "feld": [0, 53],
+      "versatz": [0, 2],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ws5AutoBlau",
+      "feld": [7, 54],
+      "wenn": "nadelSummitCity und nicht abschiedSummitGesehen"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "feld": [11, 10],
+      "versatz": [2, 4],
+      "kollision": false,
+      "begehbar_grund": "Brett liegt flach am Boden vor Sol"
+    },
+    {
+      "moebel": "sc12Schachuhr",
+      "feld": [10, 10],
+      "versatz": [10, 6]
+    },
+    {
+      "moebel": "sc16Schneekuppe",
+      "feld": [0, 0]
+    },
+    {
+      "moebel": "ri8Klapphocker",
+      "feld": [30, 32]
+    },
+    {
+      "moebel": "ri8Klapphocker",
+      "feld": [27, 32]
+    },
+    {
+      "moebel": "ri8Klapphocker",
+      "feld": [28, 30],
+      "versatz": [0, 3]
+    },
+    {
+      "moebel": "sc27TreppeStein",
+      "feld": [10, 13],
+      "bauteil_ok": true
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "ferienhuetteBTuer",
+      "feld": [8, 45],
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
+    },
+    {
+      "name": "ferienhuetteTuer",
+      "feld": [16, 45],
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
+    },
+    {
+      "name": "holzhuetteTuer",
+      "feld": [21, 38],
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
+    },
+    {
+      "name": "stadelTuer",
+      "feld": [62, 56],
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
+    },
+    {
+      "name": "bergladenTuer",
+      "feld": [21, 24]
+    },
+    {
+      "name": "seilbahnTal",
+      "feld": [54, 22]
+    },
+    {
+      "name": "seilbahnTal",
+      "feld": [55, 22]
+    },
+    {
+      "name": "drachenbrunnen",
+      "feld": [35, 35]
+    },
+    {
+      "name": "plakat",
+      "feld": [42, 56]
+    },
+    {
+      "name": "schneeturnierPlakat",
+      "feld": [45, 56]
+    },
+    {
+      "name": "fernrohr",
+      "feld": [18, 8]
+    },
+    {
+      "name": "huetteTuer",
+      "feld": [8, 26],
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
+    },
+    {
+      "name": "huetteTuer",
+      "feld": [9, 26],
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
+    },
+    {
+      "name": "huetteTuer",
+      "feld": [10, 26],
+      "eigenschaften": {
+        "durchgang": "oben"
+      }
+    },
+    {
+      "name": "wegDesert",
+      "feld": [39, 59]
+    },
+    {
+      "name": "wegDesert",
+      "feld": [40, 59]
+    },
+    {
+      "name": "wegDesert",
+      "feld": [41, 59]
+    },
+    {
+      "name": "start",
+      "feld": [40, 58],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "wegCrossroads",
+      "feld": [5, 59]
+    },
+    {
+      "name": "wegCrossroads",
+      "feld": [6, 59]
+    },
+    {
+      "name": "hochebene",
+      "feld": [0, 39]
+    },
+    {
+      "name": "hochebene",
+      "feld": [0, 40]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botOpaWalter",
+      "feld": [41, 42]
+    },
+    {
+      "name": "sol",
+      "feld": [12, 9]
+    },
+    {
+      "name": "solFest",
+      "feld": [39, 32],
+      "sitzt": "rechts"
+    },
+    {
+      "name": "victorAnkunft",
+      "feld": [52, 23],
+      "blick": "oben"
+    },
+    {
+      "name": "tilly",
+      "feld": [30, 32],
+      "sitzt": "links",
+      "zustand": "sitzstuhl"
+    },
+    {
+      "name": "emmettBramwell",
+      "feld": [27, 32],
+      "sitzt": "rechts",
+      "zustand": "sitzstuhl"
+    },
+    {
+      "name": "inesHarrow",
+      "feld": [28, 30],
+      "sitzt": "unten",
+      "zustand": "sitzstuhl"
+    }
+  ],
+  "belebung": [
+    {
+      "name": "seilbahnwaerter",
+      "typ": "statist",
+      "feld": [56, 25],
+      "eigenschaften": {
+        "von": "56,25",
+        "bis": "56,25",
+        "tun": "prüft das Seil",
+        "wann": "tag",
+        "sagt": "statist.summitCity.aussen.seilbahnwaerter"
+      }
+    },
+    {
+      "name": "kinder",
+      "typ": "statist",
+      "feld": [38, 32],
+      "eigenschaften": {
+        "von": "38,32",
+        "bis": "38,32",
+        "tun": "klettern am Brunnen",
+        "wann": "kinder",
+        "sagt": "statist.summitCity.aussen.kinder"
+      }
+    },
+    {
+      "name": "marktfrau",
+      "typ": "statist",
+      "feld": [32, 36],
+      "eigenschaften": {
+        "von": "32,36",
+        "bis": "32,36",
+        "tun": "verkauft an ihrem Stand Käse und Honig",
+        "wann": "tag",
+        "sagt": "statist.summitCity.aussen.marktfrauDanach",
+        "blick": "links"
+      }
+    },
+    {
+      "name": "brieftraeger",
+      "typ": "statist",
+      "feld": [66, 23],
+      "eigenschaften": {
+        "von": "66,23",
+        "bis": "56,23",
+        "tun": "bringt Pakete zur Post",
+        "wann": "arbeit",
+        "sagt": "statist.summitCity.aussen.brieftraeger"
+      }
+    },
+    {
+      "name": "bergfuehrerin",
+      "typ": "statist",
+      "feld": [52, 30],
+      "eigenschaften": {
+        "von": "52,30",
+        "bis": "52,30",
+        "tun": "erklärt Touristen den Weg zum Gipfel",
+        "wann": "arbeit",
+        "sagt": "statist.summitCity.aussen.bergfuehrerin"
+      }
+    },
+    {
+      "name": "rentner",
+      "typ": "statist",
+      "feld": [32, 38],
+      "eigenschaften": {
+        "von": "40,38",
+        "bis": "40,38",
+        "tun": "sitzt auf der Bank am Platz",
+        "wann": "tag",
+        "sagt": "statist.summitCity.aussen.rentner",
+        "sitzt": "unten"
+      }
+    },
+    {
+      "name": "festwirt",
+      "typ": "statist",
+      "feld": [43, 30],
+      "eigenschaften": {
+        "von": "43,30",
+        "bis": "43,30",
+        "tun": "fegt den Platz",
+        "wann": "abend",
+        "sagt": "statist.summitCity.aussen.festwirtDanach"
+      }
+    },
+    {
+      "name": "wanderer",
+      "typ": "statist",
+      "feld": [35, 45],
+      "eigenschaften": {
+        "von": "35,45",
+        "bis": "35,45",
+        "tun": "rastet am Weg",
+        "wann": "tag"
+      }
+    },
+    {
+      "name": "holzhacker",
+      "typ": "statist",
+      "feld": [14, 50],
+      "eigenschaften": {
+        "von": "14,50",
+        "bis": "14,50",
+        "tun": "hackt Holz",
+        "wann": "tag"
+      }
+    },
+    {
+      "name": "touristen",
+      "typ": "statist",
+      "feld": [60, 36],
+      "eigenschaften": {
+        "von": "60,36",
+        "bis": "60,36",
+        "tun": "fotografieren die Berge",
+        "wann": "tag"
+      }
+    },
+    {
+      "name": "blitzspieler",
+      "typ": "statist",
+      "feld": [31, 33],
+      "eigenschaften": {
+        "von": "31,33",
+        "bis": "31,33",
+        "tun": "wartet am großen Brett auf einen Gegner",
+        "wann": "tag",
+        "sagt": "statist.summitCity.aussen.blitzspielerDanach",
+        "zeigt": "schirowLh3"
+      }
+    },
+    {
+      "name": "gaertnerin",
+      "typ": "statist",
+      "feld": [14, 17],
+      "eigenschaften": {
+        "von": "14,17",
+        "bis": "14,17",
+        "tun": "gießt die Blumenkästen",
+        "wann": "morgen",
+        "blick": "links"
+      }
+    },
+    {
+      "name": "radfahrer",
+      "typ": "statist",
+      "feld": [60, 23],
+      "eigenschaften": {
+        "von": "60,23",
+        "bis": "74,23",
+        "tun": "schiebt sein Rad den Berg hinauf",
+        "wann": "tag"
+      }
+    },
+    {
+      "name": "murmeltier",
+      "typ": "tier",
+      "feld": [44, 18],
+      "eigenschaften": {
+        "von": "44,18",
+        "bis": "47,18",
+        "verhalten": "ausweichen"
+      }
+    },
+    {
+      "name": "ziegen",
+      "typ": "tier",
+      "feld": [8, 51],
+      "eigenschaften": {
+        "von": "8,51",
+        "bis": "11,51",
+        "verhalten": "liegen"
+      }
+    },
+    {
+      "name": "kuh",
+      "typ": "tier",
+      "feld": [66, 37],
+      "eigenschaften": {
+        "von": "66,37",
+        "bis": "66,37",
+        "verhalten": "liegen"
+      }
+    },
+    {
+      "name": "hund",
+      "typ": "tier",
+      "feld": [36, 35],
+      "eigenschaften": {
+        "von": "36,35",
+        "bis": "36,35",
+        "verhalten": "folgen"
+      }
+    },
+    {
+      "name": "adler",
+      "typ": "tier",
+      "feld": [37, 17],
+      "eigenschaften": {
+        "von": "37,17",
+        "bis": "50,17",
+        "verhalten": "fliegen"
+      }
+    },
+    {
+      "name": "katze",
+      "typ": "tier",
+      "feld": [11, 26],
+      "eigenschaften": {
+        "von": "11,26",
+        "bis": "11,26",
+        "verhalten": "schlafen"
+      }
+    },
+    {
+      "name": "drachenspielerin",
+      "typ": "statist",
+      "feld": [28, 33],
+      "eigenschaften": {
+        "von": "28,33",
+        "bis": "28,33",
+        "tun": "spielt eine Partie ohne Drachen",
+        "wann": "tag",
+        "blick": "oben",
+        "sitzt": "oben",
+        "sagt": "statist.summitCity.aussen.drachenspielerinDanach"
+      }
+    },
+    {
+      "name": "drachenspieler",
+      "typ": "statist",
+      "feld": [40, 33],
+      "eigenschaften": {
+        "von": "40,33",
+        "bis": "40,33",
+        "tun": "spielt eine Partie ohne Drachen",
+        "wann": "tag",
+        "blick": "oben",
+        "sitzt": "oben",
+        "sagt": "statist.summitCity.aussen.drachenspielerDanach"
+      }
+    }
+  ],
+  "kante": "klippe",
+  "wandart": "gras",
+  "hochflaeche": "gras",
+  "markierung": ["s"],
+  "klippenhoehe": 6,
+  "fels": "grau",
+  "sperren": [
+    [25, 6],
+    [64, 7],
+    [65, 7],
+    [65, 8],
+    [66, 7],
+    [67, 7],
+    [68, 7],
+    [69, 7],
+    [70, 7],
+    [71, 6],
+    [71, 7],
+    [71, 8],
+    [72, 7],
+    [72, 8],
+    [72, 9],
+    [72, 10],
+    [72, 11],
+    [72, 12],
+    [73, 8],
+    [73, 9],
+    [73, 10],
+    [73, 11],
+    [73, 12],
+    [74, 7],
+    [74, 8],
+    [74, 9],
+    [74, 10],
+    [74, 11],
+    [75, 7],
+    [75, 8],
+    [75, 9],
+    [75, 10],
+    [75, 11],
+    [76, 5],
+    [76, 6],
+    [76, 7],
+    [76, 8],
+    [76, 9],
+    [76, 16],
+    [76, 17],
+    [77, 5],
+    [77, 6],
+    [77, 7],
+    [77, 8],
+    [77, 16],
+    [77, 17],
+    [77, 26],
+    [77, 27],
+    [77, 28],
+    [77, 29],
+    [77, 30],
+    [77, 31],
+    [78, 5],
+    [78, 7],
+    [78, 15],
+    [78, 16],
+    [78, 17],
+    [78, 26],
+    [78, 27],
+    [78, 28],
+    [78, 29],
+    [78, 30],
+    [78, 31]
+  ],
+  "sperren_fein": [[77, 15, "...#...#########"]]
+}

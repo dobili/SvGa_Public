@@ -69,7 +69,8 @@
     {
       "moebel": "cc12BuchOffen",
       "auf": "rezeption",
-      "versatz": [-24, -9]
+      "versatz": [-24, -9],
+      "wenn": "nicht gaestebuchGesehen"
     },
     {
       "moebel": "es7Petroleumlampe",

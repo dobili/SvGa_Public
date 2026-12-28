@@ -86,7 +86,7 @@ Then a book always got in the way. #sprecher:okoro #stimmung:laechelt
 }
 Wait. I'll bring it up for you. #sprecher:okoro #stimmung:neutral
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe, aber eine Bodenluke hinten im Laden; der Satz mit der Kiste war kaputt.
-Behind the counter he opens a floor hatch and brings up a dusty crate. #sprecher:erzaehler
+He goes to the floor hatch in the left corner, opens it and brings up a dusty crate. #sprecher:erzaehler
 He sets it on the counter. In the crate, letters, bundled with string, one bundle per year: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel
 The handwriting on them is slanted and impatient. Mine. #sprecher:ambrose #stimmung:still #bild:aus
 He kept them. Every one. #sprecher:ambrose #stimmung:still
@@ -161,12 +161,12 @@ That's what a used bookstore is. #sprecher:okoro #stimmung:laechelt
 
 === okoro_alltag ===
 {abschiedGesehen and briefGelesen and not leihgabeErzaehlt: -> okoro_leihgabe}
-{~A train ticket from 1923, a cookbook without a cover. Everything has its price, except the stories.|{briefGelesen:The sextant from the cellar is in the shop window now.|Down in the cellar there are crates from the railroad. Plans, invoices, a sextant.}|Read slowly. Books don't run away.} #sprecher:okoro #stimmung:laechelt
+{~A train ticket from 1923, a cookbook without a cover. Everything has its price, except the stories.|{briefGelesen:The sextant from the cellar is sold. To a woman who has never seen the sea.|Down in the cellar there are crates from the railroad. Plans, invoices, a sextant.}|Read slowly. Books don't run away.} #sprecher:okoro #stimmung:laechelt
 -> okoro_laden
 
 === okoro_leihgabe ===
 ~ leihgabeErzaehlt = true
-{angesprochen:Okoro nods over at the new display case next to the reading table.|Next to the reading table stands a new display case.} Inside lies Hale's letter from 1866, open under glass. #sprecher:erzaehler #schwenk:11,3
+{angesprochen:Okoro nods over at the new display case under the station clock.|Under the station clock stands a new display case.} Inside lies Hale's letter from 1866, open under glass. #sprecher:erzaehler #schwenk:11,3
 I've put the letter on display, on loan. People should be able to read it, not just me. #sprecher:okoro #stimmung:laechelt #schwenk:held
 -> okoro_laden
 

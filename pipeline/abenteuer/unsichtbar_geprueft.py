@@ -8,7 +8,10 @@ Schluessel = tuple[str, str, tuple[int, int]]
 
 GEPRUEFT: dict[Schluessel, str] = {
     ("port-delacroix-turnhalle", "pd6Ball", (20, 13)): "der Ball ist unter die Bank gerollt",
-    ("summit-city-aussen", "scFelsKlein", (1, 22)): "kleiner Fels im Wald, ohne Art im Katalog",
+    **{
+        (szene, "scFelsKlein", (1, 22)): "kleiner Fels im Wald, ohne Art im Katalog"
+        for szene in ("summit-city-aussen", "summit-city-aussen-nach-fest")
+    },
 }
 
 OFFEN: dict[Schluessel, str] = {}

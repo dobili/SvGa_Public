@@ -97,7 +97,8 @@
     },
     {
       "moebel": "rv5Kuriertasche",
-      "feld": [12, 5]
+      "feld": [12, 5],
+      "wenn": "slickAbschiedGesehen"
     },
     {
       "moebel": "mf12NischenbankRechts",

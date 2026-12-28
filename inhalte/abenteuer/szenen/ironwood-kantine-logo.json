@@ -372,7 +372,8 @@
     },
     {
       "moebel": "cc4KisteLeer",
-      "feld": [30, 6]
+      "feld": [30, 6],
+      "id": "bigjoekiste"
     },
     {
       "moebel": "caKisten",
@@ -446,6 +447,11 @@
       "moebel": "iw18StuehleHochgestellt",
       "feld": [0, 0],
       "auf": "lang15_14"
+    },
+    {
+      "moebel": "cc4Brett",
+      "auf": "bigjoekiste",
+      "versatz": [0, -1]
     }
   ],
   "ausloeser": [

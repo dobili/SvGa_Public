@@ -57,7 +57,7 @@ Durch das Loch im Dach tropft es. Zwischen den Brettern am Boden liegt das Schil
 -> END
 
 === schild_baustelle ===
-Handwerker decken das Dach. Das Schild lehnt noch an der Wand und wartet. #sprecher:erzaehler
+Irgendwo über dir hämmern Handwerker. Das Schild liegt noch zwischen den Brettern und wartet. #sprecher:erzaehler
 -> END
 
 // Befund 14 des Autors (10.12.2026): Der Zettel lag mitten im Raum; er hängt jetzt außen am Bauzaun
@@ -72,7 +72,7 @@ Am Bauzaun neben dem Eingang klebt ein Zettel in Miss Odiles Handschrift. #sprec
 - else:
     Bis dahin bist du aus der Wüste zurück. #sprecher:erzaehler
 }
-Oben auf dem Dach hämmern die Handwerker. #sprecher:erzaehler
+Irgendwo hinter der Plane hämmert jemand. #sprecher:erzaehler
 -> END
 
 === schild_aufhaengen ===
@@ -97,6 +97,10 @@ Du hast die Bretter gesammelt. Das erste gehört dir. #sprecher:odile #stimmung:
 -> END
 
 === schild_offen ===
+{tageszeit != "abend":
+    An der Nordwand hängt das Schild. Der Saal wartet auf den Abend, dann wird hier gespielt. #sprecher:erzaehler
+    -> END
+}
 {~An der Nordwand hängt das Schild. Im Saal klappern Figuren, Remy spielt leise Trompete dazu.|Lou räumt das Regal an der Wand ein. Remy übt zwischen den Tischen.|Miss Odile singt beim Aufräumen. Im Takt der Figuren.} #sprecher:erzaehler
 -> END
 
@@ -214,11 +218,11 @@ Sie gibt dir ein zerknittertes Blatt: neben jedem Lied eine Nummer zwischen 0 un
     -> END
 }
 {angesehenLochImDach:
-    {tageszeit == "nacht" or tageszeit == "abend" or wetter == "regen":Durch das Loch im Dach sieht man dunklen Himmel über den nassen Dielen.|Durch das Loch im Dach fällt Licht auf die nassen Dielen.} #sprecher:erzaehler
+    Durch das Loch im Dach tropft es auf die nassen Dielen. #sprecher:erzaehler
     -> END
 }
 ~ angesehenLochImDach = true
-Über dir ein Loch im Dach, so groß wie ein Tisch. {tageszeit == "nacht" or tageszeit == "abend" or wetter == "regen":Durch das Loch sieht man dunklen Himmel. Es tropft in eine Pfütze auf den Dielen.|Ein Lichtstreifen fällt auf die Dielen, mitten in eine Pfütze.} #sprecher:erzaehler
+Über dir ein Loch im Dach, so groß wie ein Tisch. Es tropft in eine Pfütze auf den Dielen. #sprecher:erzaehler
 {ambroseSprichtWieder and not abschiedGesehen: Früher hat hier jemand Trompete gespielt, bis die Fenster zitterten. Jetzt zittert nur das Wasser. #sprecher:ambrose #stimmung:fern}
 -> END
 

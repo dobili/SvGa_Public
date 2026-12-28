@@ -90,6 +90,7 @@
   "ca28Tribuene": [0, 0, 128, 96],
   "ca28TribueneJubel": [0, 0, 128, 96],
   "ca28TribueneLeer": [0, 3, 128, 96],
+  "ca28TurniertafelLeer": [6, 10, 58, 44],
   "ca30MuelleimerDeckel": [4, 1, 12, 16],
   "ci8GelaenderKurz": [0, 0, 16, 16],
   "ca27Bierkastenhocker": [1, 2, 15, 16],

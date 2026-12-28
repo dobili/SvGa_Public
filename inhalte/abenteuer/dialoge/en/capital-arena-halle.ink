@@ -179,7 +179,7 @@ VAR nadelSummitCity = 0
 }
 {
 - not gespielt(ausgangCapitalArenaRunde1) or (alleGespielt() and ausgangCapitalArenaRunde1 != "sieg"):
-    Round one against Bea Lindqvist, table two. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
+    Round one against Bea Lindqvist, table five. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
     {not alleGespielt(): They're playing at three more tables too. Quiet, please. #sprecher:turnierleiterin #stimmung:neutral}
     Bea is Mae's big sister. She learned from Mrs. Okafor. #sprecher:erzaehler #gehe:held>12,16;bea>15,17
     She waits, and wants a draw from anyone who gets impatient. #sprecher:erzaehler #stelle:held>12,16>sitzt:rechts
@@ -196,7 +196,7 @@ VAR nadelSummitCity = 0
     Table one. Sinclair against … #sprecher:turnierleiterin #stimmung:ernst #musik:aus #gehe:held>7,13>nebenbei;turnierleiterin>8,14>nebenbei
     -> runde3_vorher
 - else:
-    Round four against Tobias Wren, table six, with a fixed clock: five minutes for the whole game, plus three seconds for every move. #sprecher:turnierleiterin #stimmung:neutral
+    Round four against Tobias Wren, table nine, with a fixed clock: five minutes for the whole game, plus three seconds for every move. #sprecher:turnierleiterin #stimmung:neutral
     {not alleGespielt(): The other three tables are playing their last round too. #sprecher:turnierleiterin #stimmung:neutral}
     He plays as if the house were on fire. You treat the clock like a piece you mustn't forget. #sprecher:erzaehler #gehe:held>17,19;tobias>20,20
     But it isn't the king. You don't have to save it at any cost. #sprecher:erzaehler #stelle:held>17,19>sitzt:rechts
@@ -324,7 +324,7 @@ Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachde
 // Plausibilität (11.12.2026): Juno nennt, woran sie Kade als Perfect-Move-Spieler erkennt (weiße Jacke mit Zeichen).
 White jacket, the logo on the sleeve. He's one of them. He won all four, none of them longer than an hour. #sprecher:juno #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Kade war nicht im Bild.
-At table two a boy in white is putting away his pieces. He holds his head perfectly straight. #sprecher:erzaehler #schwenk:kade
+At table eight a boy in white is putting away his pieces. He holds his head perfectly straight. #sprecher:erzaehler #schwenk:kade
 -> END
 
 // ---------------------------------------------------------------- Die Aussage (Szene 105)
@@ -410,7 +410,7 @@ Then Big Joe, down by the stands, with hands like shovels. #sprecher:erzaehler #
 In the stands, eight clubs are on their feet. Nova searches, and she finds her parents – they're standing too. #sprecher:erzaehler #pause:2 #szenenbild:arenaAchtClubsStehenPullover
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
 The tournament director clears her throat. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,16>nebenbei;victor>16,7>nebenbei;nova>10,13>nebenbei #szenenbild:aus
-The semifinal starts this afternoon. Kade Sterling, table two. #sprecher:turnierleiterin #stimmung:neutral
+The semifinal starts this afternoon. Kade Sterling, table eight. #sprecher:turnierleiterin #stimmung:neutral
 // Spieltest Akt 4 (242): Lin, {rivale} und Nova standen danach vor der Turnierleiterin und
 // fingen das Ansprechen ab; der Fortgang klemmte. Sie gehen zurück, das Halbfinale schließt an.
 -> halbfinale_angebot
@@ -437,7 +437,7 @@ The semifinal starts this afternoon. Kade Sterling, table two. #sprecher:turnier
 === halbfinale_vorher ===
 ~ halbfinaleVorherGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 44): Kade spielt an Tisch zwei (wie Zeile 306 und 375), nicht an Tisch fünf.
-In the afternoon the tournament director calls the semifinal: table two. #sprecher:erzaehler #uhr:15 #gehe:held>15,19
+In the afternoon the tournament director calls the semifinal: table eight. #sprecher:erzaehler #uhr:15 #gehe:held>15,19
 Kade Sterling shakes your hand without looking at you. He isn't unfriendly. #sprecher:erzaehler
 He just isn't there. #sprecher:erzaehler #stelle:held>15,19>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 45): Kein Funkprüfer auf der Karte; die Turnierleiterin hat das Prüfgerät (runde3_vorher) und kommt an den Tisch.
@@ -552,7 +552,7 @@ And not even that one alone. #sprecher:ambrose #stimmung:lacht
 === victor ===
 {
 - ausgangCapitalArenaHalbfinale != "sieg":
-    {~I left my device at home. For good.|See you in the final. Hopefully.|My father's sitting up there. He isn't waving.} #sprecher:victor #stimmung:laechelt
+    {~I left my device at home. For good.|See you in the final. Hopefully.|My father's standing over by the fan shop. He isn't waving.} #sprecher:victor #stimmung:laechelt
     -> END
 - not vorDemFinaleGesehen: -> vor_dem_finale
 - ausgangCapitalArenaFinale == "" or ausgangCapitalArenaFinale == "abgebrochen": -> finale_angebot
@@ -783,13 +783,13 @@ From the stands, Nova's parents are looking over. Her mother has her hand over h
 {
 - ausgangCapitalArenaHalbfinale == "sieg" and not halbfinaleDanachGesehen: -> halbfinale_danach
 - ausgangCapitalArenaHalbfinale == "sieg":
-    Kade is sitting with Nova. She's setting up a position for him. #sprecher:erzaehler
+    Kade is brooding over a position. Nobody is whispering in his ear. #sprecher:erzaehler
     He's looking at it. #sprecher:erzaehler
 - vorrundeGeschafft:
     Kade Sterling looks at a point over your shoulder. He isn't unfriendly. #sprecher:erzaehler
     He just isn't there. #sprecher:erzaehler
 - else:
-    A boy in white sits at the edge, both hands on the table. He holds his head perfectly straight. #sprecher:erzaehler
+    A boy in white sits alone at the board, both hands on the table. He holds his head perfectly straight. #sprecher:erzaehler
 }
 -> END
 

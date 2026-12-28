@@ -2250,7 +2250,8 @@
     },
     {
       "moebel": "wc8StellwerkBank",
-      "feld": [38, 4]
+      "feld": [38, 4],
+      "id": "marianbank"
     },
     {
       "moebel": "wc5Birke",
@@ -2966,6 +2967,18 @@
       "feld": [2, 14],
       "versatz": [5, -1],
       "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ccSchachbrettKlein",
+      "auf": "marianbank",
+      "versatz": [8, 1]
+    },
+    {
+      "moebel": "pd6ZettelBauzaun",
+      "feld": [40, 4],
+      "versatz": [3, 6],
+      "ebene": 130,
+      "wenn": "zugpartieErledigt"
     }
   ],
   "ausloeser": [

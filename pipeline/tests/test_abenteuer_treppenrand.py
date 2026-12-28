@@ -97,7 +97,21 @@ def test_stichwege_geprueft_und_unter_der_obergrenze():
     offen, veraltet = T.stichwegbilanz(hinweise)
     assert offen == [], "Sackgasse beheben oder mit Grund in treppenrand_stichwege.py eintragen"
     assert veraltet == [], "behobene Stellen aus treppenrand_stichwege.py streichen"
-    assert len(hinweise) <= S.OBERGRENZE
+    assert len(T.zaehlende(hinweise, S.grundkarten())) <= S.OBERGRENZE
+
+
+def test_kopie_einer_karte_zaehlt_nur_neue_stellen():
+    # Entscheidung des Hauptchats 28.12.2026: Kopien heben die Zahl nicht, neue Stellen darauf schon.
+    kopie = {"kuerbishof-hof-winter": "kuerbishof-hof"}
+    ende = "Weg „{}“ endet bei ({}, 19) ohne Ziel (Kappe im Rasen)"
+    grund = f"kuerbishof-hof: {ende.format('e', 41)}"
+    gleich = f"kuerbishof-hof-winter: {ende.format('e', 41)}"
+    neues_feld = f"kuerbishof-hof-winter: {ende.format('e', 30)}"
+    anderer_weg = f"kuerbishof-hof-winter: {ende.format('p', 41)}"
+    assert T.zaehlende([grund, gleich, neues_feld, anderer_weg], kopie) == [grund, neues_feld, anderer_weg]
+    assert T.zaehlende([gleich], kopie) == [gleich]  # auf der Grundkarte gibt es die Stelle nicht
+    ungeprueft = [f"{szene}: {ende.format('e', 30)}" for szene in ("kuerbishof-hof", "kuerbishof-hof-winter")]
+    assert T.zaehlende(ungeprueft, kopie) == ungeprueft
 
 
 def test_stelle_eines_hinweises():

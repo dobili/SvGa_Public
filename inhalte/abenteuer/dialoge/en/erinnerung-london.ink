@@ -57,7 +57,7 @@ The whole world is coming to London, for the Great Exhibition! And for the chess
 -> END
 
 === droschke ===
-A hansom cab waits at the curb; the horse snorts in the cold air. The driver is asleep under his hat. #sprecher:erzaehler
+A hansom cab waits at the curb; the horse snorts in the cold air. The driver shifts from one foot to the other. #sprecher:erzaehler
 {not abschiedGesehen:
     My father always took a cab. I preferred to walk; you see more that way. #sprecher:ambrose #stimmung:jung
 }
@@ -84,9 +84,9 @@ You look down at hands that aren't yours. Slender, ink-stained; the boots pinch.
 ~ londonInnenGesehen = true
 The door is heavy. Behind it, it's warm and crowded, many voices all speaking in hushed tones. #sprecher:erzaehler #musik:ambrose.london #geraeusch:kaffeehaus
 Newspapers on wooden poles. Coffee in thick cups. #sprecher:erzaehler
-Men with sideburns bent over boards, and behind them onlookers, three rows deep. #sprecher:erzaehler
+Men with sideburns bent over boards, and around the middle table stand onlookers. #sprecher:erzaehler
 {not abschiedGesehen:
-    Back then I went in because it was raining. My father told me not to stay long. #sprecher:ambrose #stimmung:jung
+    Back then I went in because I was cold. My father told me not to stay long. #sprecher:ambrose #stimmung:jung
     I stayed a long time. #sprecher:ambrose #stimmung:jung
 }
 -> END
@@ -116,7 +116,7 @@ An elderly gentleman holds a newspaper as big as a tablecloth and doesn't look u
 // Lektorat Akt 2 (17.11.2026): Aufgebaut wird erst, wenn das Schlussbild an der Uhr erzählt ist;
 // sonst stünden die Figuren schon wieder, bevor das Matt fällt.
 {flashbackLondonBestanden and londonSchlussGesehen:
-    At the middle table they are setting up the pieces again. Nobody speaks. #sprecher:erzaehler
+    At the middle table the tall man is setting up the pieces again. Nobody speaks. #sprecher:erzaehler
     Everyone knows what they have seen. #sprecher:erzaehler
     -> END
 }

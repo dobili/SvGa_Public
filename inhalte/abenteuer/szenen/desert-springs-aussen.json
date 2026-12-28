@@ -745,7 +745,7 @@
       "feld": [1, 20],
       "bauteil_ok": true,
       "id": "dotsAuto",
-      "wenn": "endeAkt3Gesehen"
+      "wenn": "endeAkt3Gesehen und nicht brueckeFruehlingGesehen"
     },
     {
       "moebel": "bqParkbank",

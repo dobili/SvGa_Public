@@ -40,6 +40,7 @@ VAR harlanOhneUhrGesagt = false
 VAR popsOdumErzaehlt = false
 VAR nadelRiverton = 0
 VAR nadelIronwood = 0
+VAR nadelDesertSprings = 0
 VAR endeAkt3Gesehen = false
 VAR londonNachgespraechGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
@@ -199,12 +200,12 @@ Unentschieden. Der Zug ist pünktlich, aber nicht schneller – noch einmal? #sp
     {nadelRiverton == 0:
         {~Ein Kiosk ist eine Bibliothek, die man essen kann. Willst du ein Sandwich?|Taschenschach seit dreißig Jahren. Die Bildschirme da draußen verkaufen sich besser, noch.|Slick kauft jeden Morgen eine Limo, heute zwei. Er ist nervös.} #sprecher:pops #stimmung:laechelt
     - else:
-        {~Ein Kiosk ist eine Bibliothek, die man essen kann. Willst du ein Sandwich?|Taschenschach seit dreißig Jahren. Die Bildschirme da draußen verkaufen sich besser, noch.} #sprecher:pops #stimmung:laechelt
+        {~Ein Kiosk ist eine Bibliothek, die man essen kann. Willst du ein Sandwich?|Taschenschach seit dreißig Jahren. {nadelDesertSprings >= 1:Hält länger als jeder Bildschirm.|Die Bildschirme da draußen verkaufen sich besser, noch.}} #sprecher:pops #stimmung:laechelt
     }
     -> pops_laden
 }
 ~ popsGetroffen = true
-Ein runder, freundlicher Mann hinter einem Zeitungsstand. Neben den Zeitungen hängt eine Reihe Taschenschachspiele, in allen Farben. #sprecher:erzaehler
+Ein runder, freundlicher Mann hinter einem Zeitungsstand. Unter dem Tresen holt er ein Kästchen mit Taschenschachspielen hervor, in allen Farben. #sprecher:erzaehler
 Pops. Zeitungen, Limo, Taschenschach – seit dreißig Jahren. #sprecher:pops #stimmung:laechelt
 Ein Kiosk ist eine Bibliothek, die man essen kann. Schau dich um. #sprecher:pops #stimmung:laechelt
 Für Münzen gibt es hier Karten für unterwegs. #sprecher:pops #stimmung:laechelt
@@ -275,7 +276,7 @@ Am Abend lauft ihr noch an der Promenade entlang und dann zurück zum Bahnhof. #
 Euer Zug ist weg. Der nächste fährt in fünfzig Minuten. #sprecher:erzaehler #szenenbild:aus
 // Prüfrunde 25.12.2026 (N37): Juno hat kein Schlafbild; sie sitzt müde auf der Bank.
 Juno sitzt auf der Bank, das Tagebuch auf dem Schoß. Sie kann die Augen kaum noch offen halten. #sprecher:erzaehler
-Durch die hohen Fenster leuchten die sechs Tische im Park, weiß und still. #sprecher:erzaehler
+{nadelDesertSprings >= 1:Hinter den hohen Fenstern liegt der Park im Dunkeln.|Durch die hohen Fenster leuchten die Tische im Park, weiß und still.} #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) erzählt Ambrose nicht mehr; die Uhr führt allein nach London.
 {not ambroseDa(): -> uhr_schlag}
 Ich war auch einmal jung. Das ist lange her. #sprecher:ambrose #stimmung:laechelt
@@ -332,7 +333,7 @@ Deine Hände sind deine. #sprecher:erzaehler
 Sie nennen sie die Unsterbliche. Heute noch, nehme ich an. #sprecher:ambrose #stimmung:nachdenklich
 * [„Ja.“]
 * [Nicken]
-- Er ist lange still. Draußen, hinter den Fenstern, leuchten die Tische. #sprecher:erzaehler #pause:2
+- Er ist lange still. Draußen, hinter den Fenstern, {nadelDesertSprings >= 1:liegt der Park im Dunkeln|leuchten die Tische}. #sprecher:erzaehler #pause:2
 Diese Maschinen. Sie würden das nie spielen. #sprecher:ambrose #stimmung:nachdenklich
 Zwei Türme und die Dame. Sie würden ausrechnen, dass es anders sicherer ist. #sprecher:ambrose #stimmung:nachdenklich
 Oder doch? #sprecher:ambrose #stimmung:fern #musik:ambrose.zweifel #pause:2
@@ -350,7 +351,7 @@ Du bist so still. Ist was? #sprecher:juno #stimmung:nachdenklich
 // ---------------------------------------------------------------- Zeitungsstand und Funde
 
 === zeitungsstand ===
-Zeitungen aus drei Bundesstaaten, ein Ständer mit Limonade, ganz oben ein Regal mit Taschenschachspielen. #sprecher:erzaehler
+Zeitungen aus drei Bundesstaaten, Süßigkeiten in Gläsern und, wenn man fragt, Taschenschachspiele. #sprecher:erzaehler
 {abschiedGesehen:In der Lokalzeitung steht groß: „Perfect Move muss Meisterschaft abgeben“. Die Schachspalte ist wieder größer geworden.|In der Lokalzeitung steht groß: „Perfect Move übernimmt Parkclub“. Die Schachspalte ist kleiner geworden.} #sprecher:erzaehler
 -> END
 

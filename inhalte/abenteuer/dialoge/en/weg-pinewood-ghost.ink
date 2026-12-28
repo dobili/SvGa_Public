@@ -165,7 +165,7 @@ Chalked on the gas station door: “A ghost plays chess here at night. Do not di
 === greifarm_start ===
 ~ z1Gesehen = true
 In front of a table with a board stands a robotic arm bearing the Perfect Move logo. A cable runs up to the solar panel. #sprecher:erzaehler
-Its little screen glows: “Prototype Z-1. Ready. White begins.” #sprecher:erzaehler
+Letters glow on its base: “Prototype Z-1. Ready. White begins.” #sprecher:erzaehler
 Below it a clock starts up: five minutes per side, three seconds per move. A machine doesn't like to wait. #sprecher:erzaehler
 -> greifarm_angebot
 

@@ -215,7 +215,7 @@ The Belle's about to cast off. 5 coins a trip. Where to? #sprecher:ruben #stimmu
     -> END
 * {muenzen >= 5} [To Ironwood (5 coins)]
     ~ zahle(5)
-    The barge follows the canal east until the smokestacks of the works appear. #sprecher:erzaehler #szenenbild:kahnWerk
+    The barge follows the canal south until the smokestacks of the works appear. #sprecher:erzaehler #szenenbild:kahnWerk
     ~ reise("ironwood.aussen", "anleger")
     -> END
 * [Stay here]

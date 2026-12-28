@@ -317,7 +317,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_ole_erst ===
 ~ getroffenBotOle = true
-A man with wet pant legs carries a paddle over his shoulder. #sprecher:erzaehler
+A man with wet pant legs is looking after his boat. #sprecher:erzaehler
 Ole! Usually I rent out canoes at Pinewood Camp. Off season I take guests through the canals of Port Delacroix. A game comes free with it. #sprecher:botOle #stimmung:laechelt
 I go forward and attack the king. Not wildly, precisely. Like paddling: every stroke lands. #sprecher:botOle #stimmung:laechelt
 My courage is calculated, not guessed. #sprecher:botOle #stimmung:laechelt
@@ -612,7 +612,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_arjun_erst ===
 ~ getroffenBotArjun = true
-A young man with a brown bun and big glasses, in a green checked shirt, taps a quick rhythm {amplatz:on the counter|in the air} with his finger. #sprecher:erzaehler
+A young man with a brown bun and big glasses, in a green checked shirt, taps a quick rhythm {amplatz:on the desk|in the air} with his finger. #sprecher:erzaehler
 Arjun. I do radio. Short, long, short. I play correspondence games with people I've never seen. #sprecher:botArjun #stimmung:laechelt
 I calculate tactics like a machine. Almost never a mistake. #sprecher:botArjun #stimmung:laechelt
 My only weakness: I like it when things get sharp. Then sometimes I calculate one move too far. #sprecher:botArjun #stimmung:laechelt

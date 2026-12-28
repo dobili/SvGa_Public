@@ -202,7 +202,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_lars_erst ===
 ~ getroffenBotLars = true
-{amplatz:Ein Mann in Arbeitsjacke klopft sich Steinstaub von den Ärmeln und nickt dir zu.|Ein Mann in Arbeitsjacke klopft sich Steinstaub von den Ärmeln und sieht zu dir herüber.} #sprecher:erzaehler
+{amplatz:Ein Mann klopft sich Steinstaub von den Ärmeln und nickt dir zu.|Ein Mann klopft sich Steinstaub von den Ärmeln und sieht zu dir herüber.} #sprecher:erzaehler
 Lars, Vorarbeiter. Ich passe hier auf, dass jeder Stein dahin fällt, wo er soll. #sprecher:botLars #stimmung:laechelt
 Am Brett bin ich ausgeglichen und geduldig. Ich mache keine großen Pläne und keine großen Fehler. #sprecher:botLars #stimmung:nachdenklich
 Mein Zwillingsbruder Holger hat die Scheune am Kanalweg. Ich bin eine Minute älter. Das sage ich ihm jedes Mal. #sprecher:botLars #stimmung:lacht

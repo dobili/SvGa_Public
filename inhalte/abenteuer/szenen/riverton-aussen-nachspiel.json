@@ -527,15 +527,6 @@
       "feld": [47, 16]
     },
     {
-      "moebel": "ca7Buehne",
-      "feld": [37, 18],
-      "id": "podium"
-    },
-    {
-      "moebel": "ca7Mikrofon2",
-      "feld": [40, 18]
-    },
-    {
       "moebel": "mf4Laterne",
       "feld": [30, 18]
     },
@@ -1685,11 +1676,6 @@
       "name": "albescu",
       "feld": [12, 53],
       "sitzt": "unten"
-    },
-    {
-      "name": "nova",
-      "feld": [39, 20],
-      "blick": "unten"
     },
     {
       "name": "victor",

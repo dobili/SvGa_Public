@@ -52,6 +52,7 @@ GEPRUEFT: dict[str, str] = {
     "cedar-creek-aussen:bus_zurueck:Du steigst ein": EINSTIEG,
     "cedar-creek-aussen:bus_zurueck:Ihr steigt ein": EINSTIEG,
     "desert-springs-aussen:bahnhof_fahrten:Du steigst ein": EINSTIEG,
+    "weg-desert-summit:earl_angebot:Drinnen rennen zwei Fahrer los": "Vor dem Diner zu hören.",
     "ironwood-aussen:bus_silicon_bay_einsteigen:Du steigst mit Juno ein": EINSTIEG,
     "ironwood-aussen:bus_silicon_bay_wieder:Ihr steigt ein": EINSTIEG,
     "ironwood-aussen:bus_silicon_bay_wieder:Du steigst ein": EINSTIEG,

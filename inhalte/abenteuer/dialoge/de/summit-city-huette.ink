@@ -489,7 +489,7 @@ Bevor du weiterspielst: eine Woche hier oben. Holz, Endspiele, Luft. #sprecher:w
 Am nächsten Morgen liegt Schnee vor der Hütte, mitten im Juli. Ward hackt Holz, und du stapelst die Scheite. Sie zählt nicht mit und weiß trotzdem, wie viele es sind. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Abends am Kamin: König und Bauer gegen König, immer wieder, bis du die Felder siehst, bevor du sie zählst. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
 Ein paar Tage später steigt ihr auf Schneeschuhen Richtung Bergstation. Hoch oben am Fels hängt die Seilbahn, winzig klein. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
-Am Abend stellt Ward die Schneeschuhe an den Ofen. Morgen kommt jemand, sagt sie. Mehr nicht. #sprecher:erzaehler #szenenbild:aus #uhr:abend
+Am Abend stellt Ward die Schneeschuhe in der Hütte an den Kamin. Morgen kommt jemand, sagt sie. Mehr nicht. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 
 === victor_krise ===
@@ -698,7 +698,7 @@ An der Wand hängt ein Thermometer. Sonst nichts, keine Pokale. #sprecher:erzaeh
 -> END
 
 === kaminfeuer ===
-{~Das Feuer knackt. Daneben stapelt sich Holz bis unter die Decke.|Auf dem Kaminsims liegt ein Stapel Partieformulare, mit einem Stein beschwert.|Im Juli brennt hier ein Feuer. Es ist das Einzige, das Ward schmückt.} #sprecher:erzaehler
+{~Das Feuer knackt. Daneben stapelt sich Holz bis unter die Decke.|Auf dem Kaminsims liegt ein Stapel Partieformulare, mit einem Stein beschwert.|Selbst im Sommer brennt hier ein Feuer. Es ist das Einzige, das Ward schmückt.} #sprecher:erzaehler
 -> END
 
 === foto ===

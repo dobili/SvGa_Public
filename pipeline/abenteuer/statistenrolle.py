@@ -10,7 +10,7 @@ Befunde, je Szene (jede Fassung für sich):
 - ``rolle`` nennt keine Regel aus ``statistenrollen.json``.
 - Ein von Hand gesetztes ``bild`` gehört einer benannten Figur (Befund B10, 18.12.2026:
   Passantin mit dem Bild der Mutter; ``hauptfiguren.py``), außer der Statist ist sie selbst
-  (sein Name beginnt mit ihrem, etwa „slickAufDerBank“).
+  (sein Name beginnt mit ihrem).
 - Ein von Hand gesetztes ``bild`` aus dem Vorrat passt nicht zur Regel des Statisten (weder unter
   ``typen`` noch unter ``ausweich``). Bilder eigener Figuren („otis“) sind immer recht.
 - Der Bauhelm (``BAUHELM``) steht bei jemandem, dessen Regel nicht ``bau`` ist.
@@ -115,7 +115,7 @@ def _benannte() -> frozenset[str]:
 def _rollenbefunde(a: W.Angabe, bild: str) -> list[str]:
     """Befunde eines Statisten für sich: unbekannte Rolle, falsches Bild von Hand, Bauhelm, Figur."""
     befunde = []
-    # Die Figur selbst als Statist (Juno auf dem Jahrmarkt, „slickAufDerBank“) ist dieselbe Person.
+    # Die Figur selbst als Statist (Juno auf dem Jahrmarkt) ist dieselbe Person.
     if W.kennbild(bild) in _benannte() and not a.name.lower().startswith(W.kennbild(bild).lower()):
         befunde.append(f"{a.name}: Bild „{bild}“ gehört einer benannten Figur (B10); bild streichen")
     if a.rolle and a.rolle not in W.REGELN:

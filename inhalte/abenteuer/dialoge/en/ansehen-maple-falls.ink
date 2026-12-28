@@ -36,6 +36,8 @@ VAR lilyGeholfen = false
 VAR lilyKreideGesehen = false
 VAR angesehenBildschirmPult = false
 VAR nadelCedarCreek = 0
+VAR endeAkt3Gesehen = false
+VAR ausgangCapitalArenaFinale = ""
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
@@ -172,6 +174,10 @@ VAR versoehnungGesehen = false
 // ---------------------------------------------------------------- Clubraum
 
 === pokalvitrine ===
+{ausgangCapitalArenaFinale == "sieg":
+    The free spot in the trophy case is still waiting. The note in Coach Delgado's handwriting now says: “Trophy being engraved.” #sprecher:erzaehler
+    -> END
+}
 {angesehenPokalvitrine:
     One spot in the trophy case is empty. Next to it, a note in Coach Delgado's handwriting: “Reserved.” #sprecher:erzaehler
 - else:
@@ -208,6 +214,8 @@ VAR versoehnungGesehen = false
 // stehen (Zustandsfassung des Clubraums, Karten). Der Konzern ist verlockend, nicht böse.
 === bildschirm_pult ===
 {
+- endeAkt3Gesehen:
+    This is where the screen stood. Now there is room next to the desk again. #sprecher:erzaehler
 - nadelCedarCreek > 0:
     Someone has switched the screen back on. The pieces move by themselves. #sprecher:erzaehler
     Nobody is watching. Almost nobody. #sprecher:erzaehler

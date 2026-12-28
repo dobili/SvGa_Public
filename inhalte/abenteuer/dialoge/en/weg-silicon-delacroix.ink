@@ -211,7 +211,7 @@ Whoever solves it gets to blow the horn once. #sprecher:kapitaen #stimmung:lacht
 
 === kapitaen_horn ===
 Thirty years. #sprecher:kapitaen #stimmung:nachdenklich
-He points to the cord above the helm. #sprecher:erzaehler
+He points to the cord next to the bell. #sprecher:erzaehler
 Pull. Hard. #sprecher:kapitaen #stimmung:laechelt
 A deep note rolls across the water. On a fishing boat far off, someone waves back. #sprecher:erzaehler
 ~ gibFund("kapitaensmuetze")

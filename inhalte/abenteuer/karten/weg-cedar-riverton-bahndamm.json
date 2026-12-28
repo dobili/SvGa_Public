@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 664,
+ "nextobjectid": 666,
  "layers": [
   {
    "id": 1,
@@ -31244,6 +31244,57 @@
        "value": "(kaufGesehen und nadelDesertSprings < 1)"
       }
      ]
+    },
+    {
+     "id": 662,
+     "name": "ccSchachbrettKlein",
+     "type": "moebel",
+     "x": 626,
+     "y": 65,
+     "width": 12,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 74.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 663,
+     "name": "pd6ZettelBauzaun",
+     "type": "moebel",
+     "x": 643,
+     "y": 70,
+     "width": 10,
+     "height": 12,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 131
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "zugpartieErledigt"
+      }
+     ]
     }
    ]
   },
@@ -31258,7 +31309,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 662,
+     "id": 664,
      "name": "gueterzug",
      "type": "verkehr",
      "x": -576,
@@ -31306,7 +31357,7 @@
      ]
     },
     {
-     "id": 663,
+     "id": 665,
      "name": "zugImTakt",
      "type": "verkehr",
      "x": -576,

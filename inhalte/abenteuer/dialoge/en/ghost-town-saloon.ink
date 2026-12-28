@@ -260,7 +260,7 @@ You can't sleep. #sprecher:erzaehler
 ~ gibFund("postreiterabzeichen")
 He carried my letter. #sprecher:ambrose #stimmung:fern #pause
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 49 (006-023)): Die Schwingtür ist vom Tresen aus nicht im Bild.
-Across the street, on the other side, is the store. At the back of it a staircase leads up to the room. #sprecher:erzaehler
+A few houses down, next to the smithy, is the store. At the back of it a staircase leads up to the room. #sprecher:erzaehler
 Three hundred and twelve roses. On one wall. #sprecher:ambrose #stimmung:still #bild:aus
 I never got past the other one. #sprecher:ambrose #stimmung:still
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 51 (006-023)): Im Saloon kein Fenster mit Mondlicht, aber die Laterne auf der Theke.

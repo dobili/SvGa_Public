@@ -1,5 +1,17 @@
 {
   "moebel": {
+    "gt28BlumeGelb": {
+      "quelle": "spiel/eigene/blume_gelb_grab.png",
+      "breite": 5,
+      "hoehe": 6,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "liegt auf dem Grabstein",
+      "beschreibung": "Gelbe Blume auf dem Stein ohne Namen, gelegt nach dem ersten Besuch (28.12.2026)"
+    },
     "gtKreuz": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/19_Graveyard_Singles_16x16/ME_Singles_Graveyard_16x16_Brown_Cross_1.png",
       "breite": 32,

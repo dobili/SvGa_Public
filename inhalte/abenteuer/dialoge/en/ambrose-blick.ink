@@ -34,6 +34,7 @@
 // Winter im Süden (S3, 25.12.2026): vom Kauf des Werks bis zur Nadel in Desert Springs, hier nur gelesen.
 VAR kaufGesehen = false
 VAR nadelDesertSprings = 0
+VAR rivertonMontagGesehen = false
 VAR held = "Du"
 // Aus maple-falls-dachboden.ink: Erst nach der ersten Lektion ist Ambrose erwacht. Hier nur gelesen.
 VAR ersteLektionBesprochen = false
@@ -299,7 +300,8 @@ And there are still newspapers. Printed, on paper. I'm touched. #sprecher:ambros
 - -> END
 
 === blick_riverton_pavillon_bodenbrett ===
-{ambroseFehlt(): -> END}
+// Nach dem Montag liegt das Bodenbrett unter dem Teppich von Perfect Move.
+{ambroseFehlt() or rivertonMontagGesehen: -> END}
 A pavilion by the river with a chessboard set into the floor. Whoever built this had their heart in the right place. #sprecher:ambrose #stimmung:froh
 The wind blows through. Back then the gentlemen would have put their hats on their notes. #sprecher:ambrose #stimmung:laechelt
 * [People have played here for decades. #gedanke]
@@ -397,7 +399,7 @@ A town of iron and soot, and it isn't ashamed of it. I respect that. #sprecher:a
 Here they make something you can touch. Towns like this play honest chess. #sprecher:ambrose #stimmung:laechelt
 * [How would you know? #gedanke]
     Whoever bends steel all day makes no moves out of vanity in the evening. He's too tired for that. #sprecher:ambrose #stimmung:lacht
-* [That crane is taller than any church. #gedanke]
+* [Those smokestacks are taller than any church. #gedanke]
     In my day the church was always the tallest. Now it's work. A sermon of its own. #sprecher:ambrose #stimmung:nachdenklich
 * [I don't feel quite right here. #gedanke]
     I know. We go one move at a time, {held}. As always. #sprecher:ambrose #stimmung:laechelt
@@ -590,7 +592,7 @@ They haven't changed. The same dignity, the same bad temper. #sprecher:ambrose #
 === blick_wegSiliconDelacroix_faehre_schornstein ===
 {ambroseFehlt(): -> END}
 A ship! Planks under your feet, wind in your face. Truly, I have missed this. #sprecher:ambrose #stimmung:laechelt
-The smokestack barely smokes, and no wheel turns anywhere. She moves as if by a ghostly hand, and it wasn't me. #sprecher:ambrose #stimmung:lacht
+No sail, no smoke, and no wheel turns anywhere. She moves as if by a ghostly hand, and it wasn't me. #sprecher:ambrose #stimmung:lacht
 * [Do you get seasick? #gedanke]
     Never used to. And now I lack the stomach for it, which simplifies matters. #sprecher:ambrose #stimmung:lacht
 * [It has an engine. #gedanke]
@@ -745,7 +747,7 @@ Just smell. Leather, glue and dust: that's what a thought smells like that someo
 
 === blick_desertSprings_garage_reifenstapel ===
 {ambroseFehlt(): -> END}
-A chess club between oil drums and a wagon without wheels. I've played in grander places. #sprecher:ambrose #stimmung:lacht
+A chess club between oil drums and a wagon that won't go. I've played in grander places. #sprecher:ambrose #stimmung:lacht
 But rarely more honest ones. Whoever trains on a stack of tires means it. #sprecher:ambrose #stimmung:laechelt
 * [Chess works anywhere. #gedanke]
     Anywhere two people and a board have room. The rest we only talked ourselves into. #sprecher:ambrose #stimmung:friedlich
@@ -790,8 +792,8 @@ Sand below, earth already up here. We're changing seasons on foot. #sprecher:amb
     Breathe for me too. Then at least one of us gets something out of this good air. #sprecher:ambrose #stimmung:lacht
 * [It's getting cooler. #gedanke]
     Good. A cool head calculates further, they say. I never tried it. #sprecher:ambrose #stimmung:lacht
-* [What's that grate in the road? #gedanke]
-    A fence that lies down instead of standing. The cows don't dare cross it. I hardly dare to, either. #sprecher:ambrose #stimmung:laechelt
+* [What is the gate by the road for? #gedanke]
+    For cows, and it's wide open. Either they are very polite, or they left long ago. #sprecher:ambrose #stimmung:laechelt
 - -> END
 
 === blick_hochebene_felsentuerme_pferde ===
@@ -832,7 +834,7 @@ And there a room hangs from a wire and rides up the mountain. I see it and don't
 
 === blick_summitCity_bergladen_seile ===
 {ambroseFehlt(): -> END}
-Ropes, hooks, lanterns. The people here gear up for a mountain the way we gear up for a tournament. #sprecher:ambrose #stimmung:laechelt
+Ropes, hooks, helmets. The people here gear up for a mountain the way we gear up for a tournament. #sprecher:ambrose #stimmung:laechelt
 Except the mountain never resigns. An unpleasant opponent. #sprecher:ambrose #stimmung:nachdenklich
 * [The mountain doesn't make mistakes either. #gedanke]
     Then it's a poor teacher. From the flawless you only learn to marvel. #sprecher:ambrose #stimmung:nachdenklich
@@ -985,8 +987,8 @@ Telegraph poles. Well, well, a piece of my world that's still standing. #spreche
 Over wires like these, news ran faster than any horse. We thought it was magic. #sprecher:ambrose #stimmung:nachdenklich
 * [Today that works without wires. #gedanke]
     I know, I know. The telegraph without a wire. Leave an old man his poles. #sprecher:ambrose #stimmung:lacht
-* [There's an old covered wagon. #gedanke]
-    In one of those you went west, week after week. Every wheel was a prayer. #sprecher:ambrose #stimmung:nachdenklich
+* [How did people travel back then? #gedanke]
+    In a covered wagon, west, week after week. Every wheel was a prayer. #sprecher:ambrose #stimmung:nachdenklich
 * [You're quieter than usual. #gedanke]
     This road seems familiar to me, {held}. Leave me alone with it for a moment. #sprecher:ambrose #stimmung:still
 - -> END
@@ -1127,7 +1129,7 @@ Over there they're selling souvenirs of a tournament that isn't even over. You a
 
 === blick_bayou_steg_zypressen ===
 {ambroseFehlt(): -> END}
-Cypresses knee-deep in water, water lilies, and somewhere something croaks, offended. The bayou. #sprecher:ambrose #stimmung:friedlich
+Cypresses with beards of moss, water lilies, and somewhere something croaks, offended. The bayou. #sprecher:ambrose #stimmung:friedlich
 As a boy I was forbidden to come here. So I came every week. #sprecher:ambrose #stimmung:lacht
 * [Are there alligators here? #gedanke]
     Certainly. They lie there like logs and wait. Nobody plays more patiently than they do. #sprecher:ambrose #stimmung:laechelt
@@ -1263,7 +1265,7 @@ The alligators must be very offended. #sprecher:ambrose #stimmung:lacht
 A room that climbs the stairs so you don't have to. And it plays music too, in case you're afraid. #sprecher:ambrose #stimmung:ueberrascht
 * [Are you afraid? #gedanke]
     I'm a ghost in a moving cupboard. The question is who's afraid of whom. #sprecher:ambrose #stimmung:lacht
-* [Eight floors in ten seconds. #gedanke]
+* [Forty floors in ten seconds. #gedanke]
     Nobody rose that fast in my day, not even in rank. And there was no music either. #sprecher:ambrose #stimmung:lacht
 - -> END
 
@@ -1342,10 +1344,10 @@ The telegraph without a wire. I don't understand it, but I tip my hat. #sprecher
 
 === blick_steinbruch_grube_bagger ===
 {ambroseFehlt(): -> END}
-An iron arm with a hand as big as a rowboat. In an hour it lifts what took us thirty men and a week. #sprecher:ambrose #stimmung:ueberrascht
-I hope the thirty men now have time for something nicer. #sprecher:ambrose #stimmung:nachdenklich
-* [Someone sits inside and steers. #gedanke]
-    One man who replaces thirty, and he sits while doing it. I don't know whether I envy him or pity him. #sprecher:ambrose #stimmung:nachdenklich
+An iron arm with a hand as big as a rowboat. In an hour it lifted what took us thirty men and a week. #sprecher:ambrose #stimmung:ueberrascht
+I hope the thirty men had time for something nicer after that. #sprecher:ambrose #stimmung:nachdenklich
+* [Someone sat inside and steered. #gedanke]
+    One man who replaced thirty, and he sat while doing it. I don't know whether I envy him or pity him. #sprecher:ambrose #stimmung:nachdenklich
 * [It looks like an animal. #gedanke]
     Like an iron heron searching the mud for something. Only less graceful. #sprecher:ambrose #stimmung:lacht
 - -> END
@@ -1518,8 +1520,8 @@ Back home the horse went into the stable and the guest to the table. Here both s
     A short word for a long house. It fits. #sprecher:ambrose #stimmung:laechelt
 * [Nobody here knows anybody. #gedanke]
     On the road that's a mercy. People tell each other more when they'll never meet again. #sprecher:ambrose #stimmung:nachdenklich
-* [The doors all look the same. #gedanke]
-    Then remember the number. I once woke up in the wrong room, and the gentleman there was not pleased. #sprecher:ambrose #stimmung:lacht
+* [Every door is a different color. #gedanke]
+    Then remember yours. I once woke up in the wrong room, and the gentleman there was not pleased. #sprecher:ambrose #stimmung:lacht
 - -> END
 
 === blick_jahrmarkt_festplatz_karussell ===

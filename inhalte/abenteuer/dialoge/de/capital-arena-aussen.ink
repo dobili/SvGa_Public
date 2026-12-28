@@ -322,7 +322,7 @@ Dreizehn Seiten, und jede hast du einmal in der Hand gehabt. Danke! #sprecher:wa
 Schreibst du mir deinen Namen hinein? Ohne dich wäre es nie wieder ganz geworden. #sprecher:wanderer #stimmung:laechelt
 * [Das Buch signieren]
 - Du schreibst deinen Namen auf die erste Seite. Er pustet, bis die Tinte trocken ist. #sprecher:erzaehler
-Und das hier ist für dich. Die dreizehn Stellungen, von mir abgezeichnet. #sprecher:wanderer #stimmung:laechelt
+Und das hier ist für dich. Die dreizehn Stellungen, von mir abgezeichnet. #sprecher:wanderer #stimmung:laechelt #szenenbild:aus
 ~ gibFund("buchVonGrundAuf")
 {not abschiedGesehen:
     Stellungen, die jemand aufgehoben hat. Das kenne ich. #sprecher:ambrose #stimmung:froh

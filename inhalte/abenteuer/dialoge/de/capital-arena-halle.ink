@@ -716,7 +716,7 @@ Langsam wird die Halle leer. Draußen wartet die breite Treppe vor der Arena. #s
 // buchpreis (S3) zeigt die Turnierleiterin mit dem Buch auf der Bühne.
 === preisbuch ===
 ~ preisbuchErhalten = true
-Und noch etwas. Dieses Buch bekommt, wer im Finale gespielt hat. #sprecher:turnierleiterin #stimmung:laechelt #gehe:turnierleiterin>held
+{not finaleBesprochen:Und noch etwas. }Dieses Buch bekommt, wer im Finale gespielt hat. #sprecher:turnierleiterin #stimmung:laechelt #gehe:turnierleiterin>held
 Sie hält dir ein Buch hin. Auf dem Deckel leuchtet ein Springer, und das Papier riecht neu. #sprecher:erzaehler #szenenbild:buchpreis
 Es fängt ganz vorn an, beim ersten Zug. Das lesen auch Meister noch. #sprecher:turnierleiterin #stimmung:laechelt
 ->->

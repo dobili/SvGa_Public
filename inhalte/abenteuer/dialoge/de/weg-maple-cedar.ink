@@ -480,7 +480,7 @@ Im Gras am Straßenrand steckt ein Blatt Papier, ein bisschen feucht. #sprecher:
 // loses Blatt mit einer Stellung. Die Sammlung „buchseiten“ bleibt als Zähler bestehen.
 Eine lose Seite mit einer gezeichneten Stellung. Jemand hat mit Bleistift „Weiß zieht“ darunter geschrieben. #sprecher:erzaehler #brett:fund.seite00
 // Plausibilität Nebenquests (11.12.2026): Der Sammler stempelt jede Seite mit einer festen Anschrift, bevor er sie verliert.
-Am Rand ein kleiner Stempel: „Sammlung W. Finder bitte zum Leuchtturm an den Großen Seen.“ #sprecher:erzaehler
+Am Rand ein kleiner Stempel: „Finder bitte zum Leuchtturm an den Großen Seen.“ #sprecher:erzaehler
 ~ seite00Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite00")

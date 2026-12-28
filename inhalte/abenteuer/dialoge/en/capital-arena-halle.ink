@@ -705,7 +705,7 @@ The hall slowly empties. Outside, the wide steps in front of the arena are waiti
 // buchpreis (S3) zeigt die Turnierleiterin mit dem Buch auf der Bühne.
 === preisbuch ===
 ~ preisbuchErhalten = true
-And one more thing. This book goes to everyone who played in the final. #sprecher:turnierleiterin #stimmung:laechelt #gehe:turnierleiterin>held
+{not finaleBesprochen:And one more thing. }This book goes to everyone who played in the final. #sprecher:turnierleiterin #stimmung:laechelt #gehe:turnierleiterin>held
 She holds out a book to you. A knight glows on the cover, and the paper smells new. #sprecher:erzaehler #szenenbild:buchpreis
 It starts at the very beginning, with the first move. Even champions still read that. #sprecher:turnierleiterin #stimmung:laechelt
 ->->

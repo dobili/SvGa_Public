@@ -320,7 +320,7 @@ Thirteen pages, and you've held every one of them in your hands. Thank you! #spr
 Would you write your name in it for me? Without you it would never have been whole again. #sprecher:wanderer #stimmung:laechelt
 * [Sign the book]
 - You write your name on the first page. He blows on it until the ink is dry. #sprecher:erzaehler
-And this is for you. The thirteen positions, copied by me. #sprecher:wanderer #stimmung:laechelt
+And this is for you. The thirteen positions, copied by me. #sprecher:wanderer #stimmung:laechelt #szenenbild:aus
 ~ gibFund("buchVonGrundAuf")
 {not abschiedGesehen:
     Positions that someone kept. I know that feeling. #sprecher:ambrose #stimmung:froh

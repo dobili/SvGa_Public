@@ -44,6 +44,14 @@
       "ebene": 4
     },
     {
+      "moebel": "mf43Zettel",
+      "feld": [7, 10],
+      "vorn": true,
+      "ebene": 4,
+      "versatz": [9, 3],
+      "wenn": "nadelCedarCreek > 0"
+    },
+    {
       "moebel": "cc4RegalB",
       "feld": [11, 1],
       "versatz": [0, 3]

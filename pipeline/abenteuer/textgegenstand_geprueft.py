@@ -95,6 +95,15 @@ GEPRUEFT: dict[str, str] = {
     "fehlt_auf_karte:schild:herausforderer-9.nora_gaestebuch_ende@ghostTown.hotel": (
         "„Das reicht für ein Schild“: das Schild entsteht erst am Grab (ghost-town-aussen, grab)"
     ),
+    "handlung_ort:caleb:tisch:maple-falls-aussen.lily_samstag@mapleFalls.aussen": (
+        "Caleb und Lily spielen auf dem Kreidebrett am Gehweg, er steht direkt daneben"
+    ),
+    "handlung_ort:caleb:tisch:maple-falls-aussen.lily_samstag_ende@mapleFalls.aussen": (
+        "Caleb und Lily spielen auf dem Kreidebrett am Gehweg, er steht direkt daneben"
+    ),
+    "handlung_ort:ivy:tresen:cedar-creek-aussen.zwillinge_b@cedarCreek.aussen": (
+        "Ivy erzählt vom Tresen der Bibliothek; auf der Wiese steht nur der Basartisch mit der Kasse"
+    ),
     "handlung_ort:kira:tisch:hochebene.kira_vorfuehren@hochebene.felsentuerme": (
         "Kira zeigt eine kurze Partie im Gespräch (Brettbeispiel), kein Tisch nötig"
     ),

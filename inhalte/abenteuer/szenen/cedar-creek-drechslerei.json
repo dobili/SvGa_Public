@@ -149,7 +149,14 @@
     {
       "moebel": "cc5Leiste",
       "auf": "bock1",
-      "versatz": [0, 5]
+      "versatz": [0, 5],
+      "wenn": "nicht (nadelIronwood > 0)"
+    },
+    {
+      "moebel": "cc43Springerpaar",
+      "auf": "bock1",
+      "versatz": [8, -6],
+      "wenn": "nadelIronwood > 0"
     },
     {
       "moebel": "cc27SpaeneMittel",

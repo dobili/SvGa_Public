@@ -183,11 +183,11 @@ At noon half the campus stands in line, laptops under their arms. Rosie hands ou
 In the evening the academy is almost empty. Dr. Lin is waiting at her desk. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 -> lin_clubkampf
 === lin_nacht ===
-That's enough for today. You sleep at the academy's hotel, on the twelfth floor. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:hotelzimmerAbend
+That's enough for today. You sleep at the academy's hotel, on the fourth floor. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:hotelzimmerAbend
 ->->
 
 === lin_schweigen_hm ===
-In the evening the academy is almost empty. In the dark window pane you try something out. A face, a “Hm.” #sprecher:erzaehler #uhr:abend #szenenbild:aus
+In the evening the academy is almost empty. In the dark glass wall you try something out. A face, a “Hm.” #sprecher:erzaehler #uhr:abend #szenenbild:aus
 No. #sprecher:ambrose #stimmung:streng
 * [“With Dash it …”]
 // Lektorat 19.11.2026: Die Zeit-Hinweise laufen auch im Clubkampf; Ambrose flüstert nur über die Uhr.
@@ -270,7 +270,7 @@ She reaches under the desk and presses a switch. The hum in the whole building s
 I've never looked at my class's game reports that closely. #sprecher:lin #stimmung:ernst
 * [Stay silent]
 - {ohrempfaengerGefunden:You promised. But she saw your look. And she's a teacher.|She looks at you as if waiting for something. You don't know what.} #sprecher:erzaehler
-{not tabletNachtGesehen: It's gotten dark outside. Your room on the twelfth floor of the academy hotel is waiting. #sprecher:erzaehler #uhr:abend}
+{not tabletNachtGesehen: It's gotten dark outside. Your room on the fourth floor of the academy hotel is waiting. #sprecher:erzaehler #uhr:abend}
 -> END
 
 === lin_alltag ===
@@ -378,7 +378,7 @@ Opening principles. I want to see whether you know them or just use them. #sprec
 // Plausibilität Nebenquests (11.12.2026): Theo weiß nur von den Berichten, wenn der Held sagt, dass {rivale} ihn schickt (victorFalschGesagt, silicon-bay-lobby).
 * [“{rivale} sent me. Where's the raw data?”]
 - Theo glances around. Then he lowers his voice. #sprecher:erzaehler
-The raw data is downstairs in the server room. Nobody locks it, everything here is on camera anyway. #sprecher:theo #stimmung:nachdenklich
+The raw data is in the server room at the back. Nobody locks it, everything here is on camera anyway. #sprecher:theo #stimmung:nachdenklich
 -> END
 
 === theo_alltag ===
@@ -495,7 +495,7 @@ Not yet. Please. #sprecher:nova #stimmung:ernst
     The door to the server room is open a crack. Cold air drifts out. #sprecher:erzaehler
 - else:
     The door says “Server Room – Staff Only.” It isn't locked. #sprecher:erzaehler
-    You have no business down there. Not yet. #sprecher:erzaehler
+    You have no business in there. Not yet. #sprecher:erzaehler
 }
 -> END
 
@@ -555,7 +555,7 @@ Not yet. Please. #sprecher:nova #stimmung:ernst
     Too many to count. I'm eating it anyway. #sprecher:theo #stimmung:nachdenklich
 - else:
     Theo sits on a bench at the harbor, counting the bollards. Twice. #sprecher:erzaehler
-    Seven. Both times. That calms me down. #sprecher:theo #stimmung:nachdenklich
+    Five. Both times. That calms me down. #sprecher:theo #stimmung:nachdenklich
 }
 -> END
 

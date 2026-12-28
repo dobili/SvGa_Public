@@ -107,7 +107,7 @@ I wasn't sure that was the same thing. #sprecher:victor #stimmung:nachdenklich
 // Victor zählt auf, weil Zahlen das Einzige sind, worüber er ohne Mühe redet (Kapitel 31).
 === ankunft_rundgang ===
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 11): niemand geht, Victor zeigt nur (die englische Fassung sagte schon „shows you around“).
-{rivale} points across the campus. Forty floors, the academy on the second, the server hall underground. #sprecher:erzaehler
+{rivale} points across the campus. Forty floors, the academy next to it, the server hall behind that. #sprecher:erzaehler
 Cooled with seawater. #sprecher:victor #stimmung:stolz
 {rivale} isn't showing off. Numbers are the only thing {rv_er} can talk about without effort. #sprecher:erzaehler
 Do you live here? #sprecher:juno #stimmung:ueberrascht
@@ -276,7 +276,7 @@ I sell cards too. On paper, not on a screen. #sprecher:rosie #stimmung:laechelt
 === hotel ===
 {
 - nadelSiliconBay == 0:
-    The academy's hotel. Your room is on the twelfth floor. #sprecher:erzaehler
+    The academy's hotel. Your room is on the fourth floor. #sprecher:erzaehler
     But first, the academy is waiting. #sprecher:erzaehler
     -> END
 - tabletNachtGesehen:
@@ -284,7 +284,7 @@ I sell cards too. On paper, not on a screen. #sprecher:rosie #stimmung:laechelt
     -> END
 }
 // Seit man in die Tür hineinläuft, fehlte der Weg ins Bett (N74, 25.12.2026).
-In the evening you take the elevator to the twelfth floor, lie down, and fall asleep at once. #sprecher:erzaehler #szenenbild:hotelzimmerAbend #uhr:nacht
+In the evening you take the elevator to the fourth floor, lie down, and fall asleep at once. #sprecher:erzaehler #szenenbild:hotelzimmerAbend #uhr:nacht
 -> hotel_nacht
 
 === hotel_nacht ===
@@ -455,13 +455,13 @@ He pulls a heavy boat battery out from under the counter. #sprecher:erzaehler
 === dash_unterwegs ===
 {
 - tageszeit == "morgen":
-    Dash stands at the harbor, the delivery bike against a bollard, watching the fishermen unload. #sprecher:erzaehler
+    Dash stands at the harbor, his hands in his pockets, watching the fishermen unload. #sprecher:erzaehler
     My shift starts soon. Some fresh air first. #sprecher:dash #stimmung:lacht
 - tageszeit == "tag":
     Dash stands in the shade in the old town, drinking from a water bottle. #sprecher:erzaehler
     Lunch break. The bike's waiting at the food truck. #sprecher:dash #stimmung:lacht
 - tageszeit == "abend":
-    Dash sits on a bench further down the street, the delivery bike leaning against it, counting his tips. #sprecher:erzaehler
+    Dash sits on a bench on the campus, counting his tips. #sprecher:erzaehler
     Shift's over. Rosie's burritos taste good after work too. #sprecher:dash #stimmung:lacht
 - else:
     Dash stands at the harbor, watching the lights on the water. #sprecher:erzaehler

@@ -99,6 +99,7 @@ VAR clubkampfPortDelacroixGewertet = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR hierKarte = ""
 VAR tageszeit = "tag"
 VAR reiheLouFehlerfrei = false
 
@@ -106,7 +107,7 @@ VAR reiheLouFehlerfrei = false
 
 === vorwurf ===
 ~ tiefpunktGesehen = true
-Das Turnier ist in der Turnhalle der Schule. Unter dem Basketballkorb stehen Klapptische, die Bretter passen nicht zusammen. #sprecher:erzaehler
+Das Turnier ist in der Turnhalle der Schule. Unter dem Basketballkorb stehen Klapptische, auf jedem ein gerettetes Brett. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 36): der Held ist schon durch die Tür herein und steht beim Schiedsrichtertisch.
 Als du hereingekommen bist, ist es einen Moment leiser geworden. Du bist fremd hier, mit fünf Nadeln, eine aus Glas. #sprecher:erzaehler
 Die aus Glas, woher hast du die? #sprecher:remy #stimmung:bitter #gehe:remy>held
@@ -215,6 +216,7 @@ Das ist Remy. Er hilft jeden Abend im Zelt. Tagsüber steht er in der Turnhalle 
         ~ neueNiederlage = true
     }
 }
+{hierKarte == "portDelacroix.musikhaus": -> odile_musikhaus}
 {not amplatz: -> odile_unterwegs}
 {
 - not tiefpunktGesehen: -> vorwurf
@@ -318,13 +320,13 @@ Den Geigenkasten gibt sie dir mit. #sprecher:erzaehler
 }
 // Lektorat 20.11.2026: Nach „Noch nicht“ läuft die Einleitung nicht noch einmal.
 {odileClubkampfEingeleitet:
-    Miss Odile stellt die Figuren wieder auf. Der Geigenkasten steht geschlossen auf dem Schiedsrichtertisch. #sprecher:erzaehler
+    Miss Odile stellt die Figuren wieder auf. Der Geigenkasten steht geschlossen neben dem Schiedsrichtertisch. #sprecher:erzaehler
     -> odile_clubkampf_wahl
 }
 ~ odileClubkampfEingeleitet = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 47): abends sind wenige Leute in der Halle, niemand kommt herein.
-Es ist Abend. Ein paar Leute sind {musikhausOffen:ins Musikhaus|in die Turnhalle} gekommen, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus #uhr:abend
-Du stellst den Geigenkasten auf den Schiedsrichtertisch, geschlossen. Deine Karten liegen daneben, mit dem Bild nach unten. #sprecher:erzaehler #gehe:odile>15,6
+Es ist Abend. Ein paar Leute sind in die Turnhalle gekommen, um zu sehen, wer da in einen Rucksack flüstert. #sprecher:erzaehler #musik:aus #uhr:abend
+Du stellst den Geigenkasten neben den Schiedsrichtertisch, geschlossen. Deine Karten liegen auf dem Tisch, mit dem Bild nach unten. #sprecher:erzaehler #gehe:odile>15,6
 // Spieltest 9.12.2026 (Nr. 48): Miss Odile und der Held sitzen am Tisch bei der Spendenkasse (#stelle … >sitzt).
 Miss Odile setzt sich dir gegenüber an den Tisch, in einem Kleid mit kleinen Notenschlüsseln. #sprecher:erzaehler #stelle:odile>14,6>sitzt:unten #schwenk:odile
 Ein Plan ist kein Sprint. Ich will langsam spielen. #sprecher:odile #stimmung:laechelt #stelle:held>14,8>sitzt:oben
@@ -553,6 +555,7 @@ Du siehst ihn an. Der Deckel steht offen. #sprecher:erzaehler
 // ---------------------------------------------------------------- Remy
 
 === remy ===
+{hierKarte == "portDelacroix.musikhaus": -> remy_versoehnt}
 {not amplatz: -> remy_unterwegs}
 {
 - not tiefpunktGesehen: -> vorwurf
@@ -586,7 +589,7 @@ Erst zu Miss Odile. Sie hat dein Brett. #sprecher:remy #stimmung:bitter
 === remy_versoehnt ===
 // Nach der Eröffnung (musikhausOffen) redet Remy nicht mehr von ihr (Ansprechprobe, 19.11.2026).
 {musikhausOffen:
-    {~Mein Stück von der Eröffnung wird nie ganz fertig. Ich spiele es jeden Dienstag ein bisschen anders.|Du hast das Schild gerade aufgehängt, ich habe nachgemessen. Gerade genug.|Drinnen klingt die Trompete besser als in der Turnhalle. Das Holz singt mit.} #sprecher:remy #stimmung:laechelt
+    {~Mein Stück von der Eröffnung wird nie ganz fertig. Ich spiele es jeden Dienstag ein bisschen anders.|Du hast das Schild gerade aufgehängt, ich habe nachgemessen. Gerade genug.|Im Musikhaus klingt die Trompete besser als in der Turnhalle. Das Holz singt mit.} #sprecher:remy #stimmung:laechelt
     -> END
 }
 {~Willst du hören, was ich zur Eröffnung des Musikhauses spiele? Es ist noch nicht fertig.|Du spielst wie jemand, der was verloren hat. Ich weiß, wie das ist: Der Sturm hat meine Trompete auch fast genommen.|Komm zur Eröffnung. Ich spiele, du hängst das Schild auf.} #sprecher:remy #stimmung:laechelt
@@ -595,6 +598,7 @@ Erst zu Miss Odile. Sie hat dein Brett. #sprecher:remy #stimmung:bitter
 // ---------------------------------------------------------------- Lou
 
 === lou ===
+{hierKarte == "portDelacroix.musikhaus": -> lou_alltag}
 {not amplatz: -> lou_unterwegs}
 {
 - not tiefpunktGesehen: -> vorwurf
@@ -657,6 +661,10 @@ Läufer sind wichtig für Pläne. #sprecher:lou #stimmung:laechelt
 // ---------------------------------------------------------------- Ansehen (Runde 6)
 
 === spendenkasse ===
+{musikhausOffen:
+    Der Korb ist leer. Auf dem Zettel steht jetzt: „Danke.“ #sprecher:erzaehler
+    -> END
+}
 {angesehenSpendenkasse:
     Im Korb liegt mehr als vorher. Jemand hat einen Zettel dazugelegt: „Für neue Bretter.“ #sprecher:erzaehler
     -> END
@@ -739,7 +747,7 @@ Hör ihr zu, sie redet schnell. #sprecher:remy #stimmung:neutral
 === remy_unterwegs ===
 {
 - tageszeit == "morgen":
-    Remy steht draußen vor der Turnhalle, die Trompete im Kasten zu seinen Füßen, und wartet. #sprecher:erzaehler
+    Remy steht draußen beim Gebäckstand, die Trompete im Kasten zu seinen Füßen, und wartet. #sprecher:erzaehler
     Zu früh. Die Halle ist noch zu. #sprecher:remy #stimmung:bitter
 - tageszeit == "tag":
     {simultanGedankt:Remy steht im Kaffeeladen, isst ein Sandwich und hebt kurz die Hand.|Remy steht im Kaffeeladen und isst ein Sandwich, ohne dich anzusehen.} #sprecher:erzaehler
@@ -769,6 +777,13 @@ Hör ihr zu, sie redet schnell. #sprecher:remy #stimmung:neutral
     -> END
 + [„Später.“]
     -> END
+
+// Nach der Eröffnung verbringen Odile, Remy und Lou den Abend im Musikhaus (tagesablaeufe.json, 28.12.2026):
+// Vorher war der Saal leer, obwohl der Text dort Figuren und Trompete hörte.
+=== odile_musikhaus ===
+Miss Odile steht zwischen den Tischen und schließt kurz die Augen. #sprecher:erzaehler
+{~Hör mal. Figuren und eine Trompete. So hat dieses Haus immer geklungen.|Abends gehört der Saal allen. Tagsüber findest du mich in der Turnhalle, da sind die Kinder.} #sprecher:odile #stimmung:laechelt
+-> END
 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).

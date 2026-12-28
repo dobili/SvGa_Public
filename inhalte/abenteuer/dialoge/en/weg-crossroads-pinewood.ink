@@ -135,7 +135,7 @@ Since move three. You see well, for a first day. #sprecher:greta #stimmung:laech
     Greta pours coffee. #sprecher:erzaehler
     Every other evening we sit here at the fire and play blindfold. Join us. #sprecher:greta #stimmung:laechelt
 - else:
-    Your friend plays, doesn't he? Sit down on the bench, the two of you. You call the moves, I'll write them down. #sprecher:greta #stimmung:laechelt
+    Your friend plays, doesn't he? Sit down on the step, the two of you. You call the moves, I'll write them down. #sprecher:greta #stimmung:laechelt
 }
 + {not abschiedGesehen} [Blindfold chess against Ambrose]
     The pieces vanish. Only the moves remain. #sprecher:erzaehler
@@ -299,7 +299,7 @@ That was good. The kids want a photo with you. #sprecher:ezra #stimmung:froh
 
 === lebendschach_danach ===
 // Lektorat 19.11.2026: Ezra ist inzwischen im Camp; auf der Lichtung erzählen die Kinder.
-{~A few kids are practicing in the clearing. One shouts: “When will you be our king again?”|The black king is well again and shouts: “Thanks for filling in for me!”|A cardboard sign hangs at the clearing: “Summer festival! Living chess for everyone.”} #sprecher:erzaehler
+{~A few kids are practicing in the clearing. One shouts: “When will you be our king again?”|The black king is well again and shouts: “Thanks for filling in for me!”|A kid runs through the rows, shouting: “Summer festival! Living chess for everyone!”} #sprecher:erzaehler
 -> END
 
 === seite10 ===

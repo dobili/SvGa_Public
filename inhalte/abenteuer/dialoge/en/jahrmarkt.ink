@@ -80,11 +80,11 @@ Tell Darlene the cotton candy's on the house. And there's something in it for yo
 // ---------------------------------------------------------------- Ansehen
 
 === riesenrad ===
-{~The Ferris wheel turns slowly. From the very top you can see the crossroads and the prairie all the way to the horizon.|A gondola rocks in the wind. A couple sits inside, sharing a cotton candy.|In the evening the spokes of the Ferris wheel glow in every color.} #sprecher:erzaehler
+{~The Ferris wheel turns slowly. From the very top you can see the crossroads and the prairie all the way to the horizon.|A gondola rocks in the wind. A couple sits inside, sharing a cotton candy.|In the evening the strings of lights around the Ferris wheel glow in every color.} #sprecher:erzaehler
 -> END
 
 === losbude ===
-{~At the raffle booth Buster calls out: “Every ticket wins! Almost every one!”|On the raffle booth's shelf, plush bison sit next to a chessboard with glitter pieces.|Buster counts out tickets and loses count every single time.} #sprecher:erzaehler
+{~At the raffle booth Buster calls out: “Every ticket wins! Almost every one!”|On the raffle booth's shelf, a plush bear sits next to a golden trophy.|Buster counts out tickets and loses count every single time.} #sprecher:erzaehler
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt dolores zu manchen Stunden

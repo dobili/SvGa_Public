@@ -43,7 +43,7 @@ VAR abschiedGesehen = false
 === rafe ===
 {rafeGetroffen: -> rafe_angebot}
 ~ rafeGetroffen = true
-Ein Junge in Kapuzenpulli lehnt am Steintisch, die Kopfhörer um den Hals. #sprecher:erzaehler
+Ein Junge in Kapuzenpulli hängt im Campingstuhl am Steintisch, die Kopfhörer um den Hals. #sprecher:erzaehler
 Du bist das also. Kira hat erzählt, dass du den Falken jetzt kennst. #sprecher:rafeVell #stimmung:neutral
 Rafe. Ich bin der Cousin, der ein Jahr gebraucht hat. Das erzählt sie jedem. #sprecher:rafeVell #stimmung:lacht
 -> rafe_angebot

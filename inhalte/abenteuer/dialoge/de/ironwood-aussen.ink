@@ -99,7 +99,7 @@ VAR versoehnungGesehen = false
 // einem langsamen Schlag, dazu das Fauchen des Hochofens in Abständen; Lichtwechsel orange.
 Ironwood ist grau. Nicht hässlich. #sprecher:erzaehler #musik:ironwood
 Grau, wie Dinge grau sind, die gearbeitet haben. #sprecher:erzaehler
-Reihenhäuser, eins am anderen, mit Treppen vor den Türen. #sprecher:erzaehler #schwenk:iw5Reihenhaus
+Reihenhäuser, eins neben dem anderen, braun und schmal. #sprecher:erzaehler #schwenk:iw5Reihenhaus
 Über den Hallen leuchtet der Himmel orange auf. Einen Atemzug später kommt das Geräusch, ein tiefes Fauchen. #sprecher:erzaehler #klang:hochofen #licht:ironwood
 {verbotGesehen:
     Auf den Gehwegen malen Kinder Schachbretter mit Kreide. Richtige, acht mal acht. #sprecher:erzaehler #schwenk:iw25Kreidebrett
@@ -345,7 +345,7 @@ Was du hier kaufst, hält. #sprecher:edna #stimmung:stolz
     Ein Rad hast du schon. Aber eine Laterne für dunkle Ecken? #sprecher:edna #stimmung:neutral
     Die Umkleide im Werk ist finster. #sprecher:edna #stimmung:neutral
 - else:
-    Im Fenster steht ein Rad für alle, die keins haben. Und Laternen für dunkle Ecken. #sprecher:edna #stimmung:neutral
+    Im Laden steht ein Rad für alle, die keins haben. Und Laternen für dunkle Ecken. #sprecher:edna #stimmung:neutral
 }
 // Plausibilität Akt 2 (11.12.2026): Anlass für den Holzturm im Spind (ironwood-umkleide.schliessfach).
 Einer von der Frühschicht hat was aus Holz in seinem Spind in der Umkleide liegen lassen. Wollte mit einer Laterne wiederkommen. Kam nie. #sprecher:edna #stimmung:nachdenklich
@@ -386,14 +386,14 @@ Heute Abend, habe ich gesagt. #sprecher:victor #stimmung:nachdenklich
 // Zeitbrücke B1 (9.12.2026): wie bei {rivale} erst die Studientage, der Kauf kommt nach Joes Anruf.
 - nadelIronwood > 0 and not studientageGesehen: -> studientage_einladung
 - not kaufGesehen:
-    Graham Hale telefoniert am Werkstor, den Rücken zum Platz. #sprecher:erzaehler
+    Graham Hale telefoniert am Rand des Marktplatzes, den Rücken zu den Leuten. #sprecher:erzaehler
     -> END
 - abschiedGesehen:
-    Graham Hale telefoniert am Werkstor. #sprecher:erzaehler
+    Graham Hale telefoniert am Rand des Marktplatzes. #sprecher:erzaehler
     „Nein, heute Abend nicht. Heute Abend spiele ich Schach.“ #sprecher:erzaehler
     -> END
 - kaufGesehen:
-    Graham Hale telefoniert am Werkstor. #sprecher:erzaehler
+    Graham Hale telefoniert am Rand des Marktplatzes. #sprecher:erzaehler
     „Ja, unterschrieben. Ja, ab Montag.“ #sprecher:erzaehler
     -> END
 - else:
@@ -408,8 +408,8 @@ Heute Abend, habe ich gesagt. #sprecher:victor #stimmung:nachdenklich
 // Hank, Priya und Mama sichtbar aus der Tür kommen (ironwood.bigJoeKauf usw., auftritt.wartet).
 // Zeitbrücke B1: Die neun Tage sind schon vergangen (Studientage, Joes Anruf); Mama hat {held}
 // hergefahren. Ohne mamaSpielt bleibt sie im Wagen (ironwood.mamaKauf erscheint nicht).
-Mama hat dich hergefahren. {mamaSpielt:Sie ist gleich hineingegangen, zu Big Joe.|Sie wartet draußen vor dem Tor.} #sprecher:erzaehler #musik:aus #stelle:held>65,22
-Hinter dem Tor stehen mehr Leute als bei einem Schichtwechsel. #sprecher:erzaehler #stelle:victor>66,23
+Mama hat dich hergefahren. {mamaSpielt:Sie ist gleich hineingegangen, zu Big Joe.|Sie parkt noch den Wagen.} #sprecher:erzaehler #musik:aus #stelle:held>65,22
+Hinter dem Tor stehen Leute beisammen, wie bei einem Schichtwechsel. #sprecher:erzaehler #stelle:victor>66,23
 Niemand redet laut. #sprecher:erzaehler #stelle:grahamHale>66,21
 Am Werkstor hängt ein neues Schild, weiß und glänzend: „Perfect Move Trainingszentrum Ironwood. Eröffnung im Januar.“ #sprecher:erzaehler #musik:aus #bild:{imDunkeln():schild_werkstor_abend|schild_werkstor}
 Darunter, kleiner: „In den Räumen der ehemaligen Werkskantine.“ #sprecher:erzaehler #bild:{imDunkeln():schild_werkstor_abend|schild_werkstor}
@@ -602,7 +602,7 @@ Nach kurzem Überlegen ein Fragezeichen dahinter. Mit Glitzer. #sprecher:erzaehl
 // ---------------------------------------------------------------- Gegenstände
 
 === eisenwarenfenster ===
-Im Fenster des Eisenwarenladens: Schrauben in Gläsern, drei Laternen, eine Fahrradkette und ein handgeschriebenes Schild „Das hält“. #sprecher:erzaehler
+Durchs Fenster des Eisenwarenladens siehst du Schrauben in Gläsern, drei Laternen, eine Fahrradkette und ein handgeschriebenes Schild „Das hält“. #sprecher:erzaehler
 -> END
 
 === kreidebrett ===

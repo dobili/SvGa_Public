@@ -57,7 +57,7 @@ Die ganze Welt kommt nach London, zur großen Ausstellung! Und zum Schachturnier
 -> END
 
 === droschke ===
-Eine Droschke wartet am Straßenrand, das Pferd schnaubt in der kalten Luft. Der Kutscher schläft unter seinem Hut. #sprecher:erzaehler
+Eine Droschke wartet am Straßenrand, das Pferd schnaubt in der kalten Luft. Der Kutscher tritt von einem Fuß auf den anderen. #sprecher:erzaehler
 {not abschiedGesehen:
     Mein Vater nahm immer die Droschke. Ich ging lieber zu Fuß, da sieht man mehr. #sprecher:ambrose #stimmung:jung
 }
@@ -84,9 +84,9 @@ Du siehst auf Hände hinunter, die nicht deine sind. Schmal, mit Tintenflecken, 
 ~ londonInnenGesehen = true
 Die Tür ist schwer. Dahinter ist es warm und voll, viele Stimmen, die alle halblaut sprechen. #sprecher:erzaehler #musik:ambrose.london #geraeusch:kaffeehaus
 Zeitungen an Holzstangen. Kaffee in dicken Tassen. #sprecher:erzaehler
-Männer mit Backenbärten über Brettern, und hinter ihnen Zuschauer, drei Reihen tief. #sprecher:erzaehler
+Männer mit Backenbärten über Brettern, und um den Tisch in der Mitte stehen Zuschauer. #sprecher:erzaehler
 {not abschiedGesehen:
-    Ich bin damals hineingegangen, weil es regnete. Mein Vater sagte, ich solle nicht lange bleiben. #sprecher:ambrose #stimmung:jung
+    Ich bin damals hineingegangen, weil mir kalt war. Mein Vater sagte, ich solle nicht lange bleiben. #sprecher:ambrose #stimmung:jung
     Ich bin lange geblieben. #sprecher:ambrose #stimmung:jung
 }
 -> END
@@ -116,7 +116,7 @@ Ein älterer Herr hält eine Zeitung so groß wie ein Tischtuch und sieht nicht 
 // Lektorat Akt 2 (17.11.2026): Aufgebaut wird erst, wenn das Schlussbild an der Uhr erzählt ist;
 // sonst stünden die Figuren schon wieder, bevor das Matt fällt.
 {flashbackLondonBestanden and londonSchlussGesehen:
-    Am Tisch in der Mitte stellen sie die Figuren wieder auf. Niemand redet. #sprecher:erzaehler
+    Am Tisch in der Mitte stellt der große Mann die Figuren wieder auf. Niemand redet. #sprecher:erzaehler
     Alle wissen, was sie gesehen haben. #sprecher:erzaehler
     -> END
 }

@@ -195,7 +195,7 @@ A button glints on the floor: “ZERO – Play like the future.” #sprecher:erz
 // Kapitel 30: Der Stöpsel liegt in der Mitte der Brücke; der Held steckt ihn ein, ohne zu wissen,
 // warum. Ambrose sagt nichts dazu (er freut sich auf die Stadt).
 {ohrstoepselGefunden:
-    There's nothing on the glass anymore. Below you the lights of the highway flow by. #sprecher:erzaehler
+    There's nothing under the bench anymore, only glass. #sprecher:erzaehler
     -> END
 }
 Under a bench on the bridge something lies on the glass. Small, skin-colored, like a pebble: an earbud. #sprecher:erzaehler
@@ -414,7 +414,7 @@ On the billboard at the edge of the city a glass king turns, then the words appe
 }
 {not testteamBrueckeGesehen:
     ~ testteamBrueckeGesehen = true
-    By the path stands a folding table. {testteamStand >= 1:Around it, the three from the cedar forest, in the same white vests.|Around it, three people in white vests, each with a small silver logo.} #sprecher:erzaehler
+    By the path stands a folding table. {testteamStand >= 1:Around it, the three from the cedar forest, wearing the same silver badges.|Around it, three teenagers, each wearing a small silver badge.} #sprecher:erzaehler
     Glass Bridge Test Site. Admission after one position. #sprecher:zoe #stimmung:laechelt
     You know the first four moves. From move five on I play my own line. That's the task. #sprecher:imani #stimmung:nachdenklich
 }
@@ -488,7 +488,7 @@ Warm up again, then we'll go live. I'm here till my battery dies. #sprecher:kiki
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === kiki_unterwegs ===
-{ablauf == "nacht": Kiki sits on a bench outside the rest stop, headphones on, scrolling through the comments.|Kiki sits on a bench by the glass bridge, the ring light folded up beside her, drinking a soda.} #sprecher:erzaehler
+{ablauf == "nacht": Kiki sits on a bench outside the rest stop, headphones on, scrolling through the comments.|Kiki sits on a bench by the glass bridge, her headphones around her neck, drinking a soda.} #sprecher:erzaehler
 Stream's off. The chat's asleep. Almost. #sprecher:kiki #stimmung:lacht
 -> END
 

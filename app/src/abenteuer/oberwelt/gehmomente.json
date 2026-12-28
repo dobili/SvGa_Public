@@ -812,7 +812,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 447,
+      "zeile": 448,
       "knoten": "halbfinale_vorher",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -835,7 +835,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 447,
+      "zeile": 448,
       "knoten": "halbfinale_vorher",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -848,7 +848,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 451,
+      "zeile": 452,
       "knoten": "halbfinale_vorher",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -861,7 +861,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 451,
+      "zeile": 452,
       "knoten": "halbfinale_vorher",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -874,7 +874,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 531,
+      "zeile": 532,
       "knoten": "halbfinale_danach",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -897,7 +897,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 531,
+      "zeile": 532,
       "knoten": "halbfinale_danach",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -920,7 +920,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 586,
+      "zeile": 587,
       "knoten": "vor_dem_finale",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -943,7 +943,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 586,
+      "zeile": 587,
       "knoten": "vor_dem_finale",
       "karte": "capitalArena.halle",
       "nr": 1,
@@ -961,7 +961,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 608,
+      "zeile": 609,
       "knoten": "vor_dem_finale_mama",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -974,7 +974,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 636,
+      "zeile": 637,
       "knoten": "finale_angebot",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -997,7 +997,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 636,
+      "zeile": 637,
       "knoten": "finale_angebot",
       "karte": "capitalArena.halle",
       "nr": 1,
@@ -1015,7 +1015,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 640,
+      "zeile": 641,
       "knoten": "finale_angebot",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -1033,7 +1033,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 643,
+      "zeile": 644,
       "knoten": "finale_angebot",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -1061,7 +1061,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 646,
+      "zeile": 647,
       "knoten": "finale_angebot",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -1079,7 +1079,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 646,
+      "zeile": 647,
       "knoten": "finale_angebot",
       "karte": "capitalArena.halle",
       "nr": 1,
@@ -1097,7 +1097,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 650,
+      "zeile": 651,
       "knoten": "finale_angebot",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -1110,7 +1110,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 652,
+      "zeile": 653,
       "knoten": "finale_angebot",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -1123,7 +1123,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 655,
+      "zeile": 656,
       "knoten": "finale_angebot",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -1136,7 +1136,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 685,
+      "zeile": 686,
       "knoten": "finale_lauf",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -1154,7 +1154,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 689,
+      "zeile": 690,
       "knoten": "finale_lauf",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -1172,7 +1172,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 695,
+      "zeile": 696,
       "knoten": "finale_lauf",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -1196,7 +1196,7 @@
     },
     {
       "datei": "capital-arena-halle",
-      "zeile": 699,
+      "zeile": 700,
       "knoten": "finale_lauf",
       "karte": "capitalArena.halle",
       "nr": 0,
@@ -6344,7 +6344,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 112,
+      "zeile": 113,
       "knoten": "vorwurf",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6362,7 +6362,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 112,
+      "zeile": 113,
       "knoten": "vorwurf",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6380,7 +6380,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 112,
+      "zeile": 113,
       "knoten": "vorwurf",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6398,7 +6398,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 112,
+      "zeile": 113,
       "knoten": "vorwurf",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6416,7 +6416,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 112,
+      "zeile": 113,
       "knoten": "vorwurf",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6434,7 +6434,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 112,
+      "zeile": 113,
       "knoten": "vorwurf",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6452,7 +6452,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 141,
+      "zeile": 142,
       "knoten": "vorwurf_zug",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6465,7 +6465,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 141,
+      "zeile": 142,
       "knoten": "vorwurf_zug",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6478,7 +6478,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 175,
+      "zeile": 176,
       "knoten": "vorwurf_ende",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6491,7 +6491,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 175,
+      "zeile": 176,
       "knoten": "vorwurf_ende",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6504,7 +6504,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 197,
+      "zeile": 198,
       "knoten": "vorwurf_stufen",
       "karte": "portDelacroix.aussen",
       "nr": 0,
@@ -6522,7 +6522,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 197,
+      "zeile": 198,
       "knoten": "vorwurf_stufen",
       "karte": "portDelacroix.aussen",
       "nr": 0,
@@ -6540,7 +6540,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 327,
+      "zeile": 329,
       "knoten": "odile_clubkampf",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6558,7 +6558,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 327,
+      "zeile": 329,
       "knoten": "odile_clubkampf",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6576,7 +6576,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 427,
+      "zeile": 429,
       "knoten": "odile_hand",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6594,7 +6594,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 427,
+      "zeile": 429,
       "knoten": "odile_hand",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6612,7 +6612,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 434,
+      "zeile": 436,
       "knoten": "odile_hand",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6630,7 +6630,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 434,
+      "zeile": 436,
       "knoten": "odile_hand",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6648,7 +6648,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 469,
+      "zeile": 471,
       "knoten": "simultan_runde",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6671,7 +6671,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 469,
+      "zeile": 471,
       "knoten": "simultan_runde",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6694,7 +6694,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 470,
+      "zeile": 472,
       "knoten": "simultan_runde",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6715,7 +6715,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 470,
+      "zeile": 472,
       "knoten": "simultan_runde",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6738,7 +6738,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 471,
+      "zeile": 473,
       "knoten": "simultan_runde",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6759,7 +6759,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 471,
+      "zeile": 473,
       "knoten": "simultan_runde",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6780,7 +6780,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 536,
+      "zeile": 538,
       "knoten": "odile_nach_simultan",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6803,7 +6803,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 536,
+      "zeile": 538,
       "knoten": "odile_nach_simultan",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6826,7 +6826,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 543,
+      "zeile": 545,
       "knoten": "odile_nach_simultan",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6844,7 +6844,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 543,
+      "zeile": 545,
       "knoten": "odile_nach_simultan",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6860,7 +6860,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 544,
+      "zeile": 546,
       "knoten": "odile_nach_simultan",
       "karte": "portDelacroix.musikhaus",
       "nr": 0,
@@ -6878,7 +6878,7 @@
     },
     {
       "datei": "port-delacroix-turnhalle",
-      "zeile": 544,
+      "zeile": 546,
       "knoten": "odile_nach_simultan",
       "karte": "portDelacroix.turnhalle",
       "nr": 0,
@@ -6966,7 +6966,7 @@
     },
     {
       "datei": "riverton-bahnhofshalle",
-      "zeile": 344,
+      "zeile": 345,
       "knoten": "london_nachgespraech",
       "karte": "riverton.bahnhofshalle",
       "nr": 0,

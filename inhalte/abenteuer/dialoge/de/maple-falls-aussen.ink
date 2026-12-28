@@ -695,7 +695,7 @@ Das Pferd ist zu Hause. Es muss schlafen. #sprecher:lily #stimmung:laechelt
 
 === lily_was_haengt ===
 ~ wasHaengtBegonnen = true
-Lily steht vor ihrem Kreidebrett, die Kreide in der Hand. Diesmal hat es acht mal acht Felder, mit dem Lineal gezogen. #sprecher:erzaehler
+Lily hockt vor ihrem Kreidebrett, die Kreide in der Hand. Acht mal acht Felder, erklärt sie, den Rest musst du dir denken. #sprecher:erzaehler
 Da bist du ja! Ich hab zweimal bei euch geklingelt. #sprecher:lily #stimmung:froh
 Caleb kommt am Samstag. Mein Cousin. Der sagt immer noch, Mädchen können nur das Pferd. #sprecher:lily #stimmung:nachdenklich
 Ich kann jetzt alle Figuren. Aber mir wird trotzdem immer was weggenommen, und ich merk es erst hinterher. #sprecher:lily #stimmung:nachdenklich

@@ -237,6 +237,43 @@ it("Varianten-Tisch: Nach der blinden Lehrpartie öffnet sich der Tisch und erke
   expect(bisWahl(g).zeilen[0]).toMatch(/neue Regeln beißen nicht/);
 });
 
+// N122 (27.12.2026): Ein Abbruch schreibt keinen Ausgang; der Tisch sprach dann über die Partie davor.
+it("Varianten-Tisch: blind gespielt, noch einmal begonnen und verlassen: Er beginnt von vorn", () => {
+  const davor: Dialogvariablen[] = [
+    { ausgangWegCrossroadsPinewoodBlindschach: "sieg" },
+    { lehrpartieGespielt: true, lehrpartieAusgang: "niederlage", lehrpartieEnde: "aufgabe" },
+  ];
+  for (const sprache of ["de", "en"] as const)
+    for (const alt of davor) {
+      const v = {
+        varianteBlindschachGelernt: true,
+        partienWegCrossroadsPinewoodBlindschach: 1,
+        ...alt,
+      };
+      const start = geschichte(sprache, "crossroads-raststaette", v, []);
+      start.starte("tisch_wahl");
+      start.waehle(bisWahl(start).wahlen.findIndex((w) => /Blindschach|Blindfold/.test(w)));
+      bisWahl(start);
+      const danach = (mehr: Dialogvariablen) => {
+        const g = geschichte(
+          sprache,
+          "crossroads-raststaette",
+          { ...start.variablen(), ...mehr },
+          [],
+        );
+        g.starte("varianten_tisch");
+        return bisWahl(g).zeilen.join(" ");
+      };
+      const vonVorn = /Was du schon kennst|you already know/;
+      expect(danach({})).toMatch(vonVorn);
+      const gespielt = {
+        partienWegCrossroadsPinewoodBlindschach: 2,
+        ausgangWegCrossroadsPinewoodBlindschach: "sieg",
+      };
+      expect(danach(gespielt)).not.toMatch(vonVorn);
+    }
+});
+
 it("Varianten-Tisch: beim ersten Mal das Angebot, mit altem Spielstand gleich die Partie", () => {
   const partie = (offen: Dialogvariablen) => {
     const rufe: string[] = [];

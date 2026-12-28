@@ -131,7 +131,7 @@ Sie zieht an allen drei Brettern hintereinander, ohne hinzusehen. #sprecher:erza
 // Prüfrunde 24.12.2026: Nach dem Finale ist die Fahrt zur Meisterschaft vorbei.
 {abschiedGesehen: -> big_joe_danach}
 Kumpel! #sprecher:bigJoe #stimmung:froh
-Big Joe braucht eine Weile, bis er ausgestiegen ist. Dann hebt er dich hoch. #sprecher:erzaehler
+Big Joe stapft um den Bus herum. Dann hebt er dich hoch. #sprecher:erzaehler
 Einfach so, mit dem Rucksack. #sprecher:erzaehler
 Acht! Hab ich gehört! #sprecher:bigJoe #stimmung:lacht
 Die Ward! Die hat mich neunzehnachtundachtzig in sechzig Zügen zerlegt. #sprecher:bigJoe #stimmung:lacht

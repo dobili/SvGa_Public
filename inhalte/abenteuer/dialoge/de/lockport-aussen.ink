@@ -215,7 +215,7 @@ Die Belle legt gleich ab. 5 Münzen die Fahrt. Wohin? #sprecher:ruben #stimmung:
     -> END
 * {muenzen >= 5} [Nach Ironwood (5 Münzen)]
     ~ zahle(5)
-    Der Kahn folgt dem Kanal nach Osten, bis die Schlote des Werks auftauchen. #sprecher:erzaehler #szenenbild:kahnWerk
+    Der Kahn folgt dem Kanal nach Süden, bis die Schlote des Werks auftauchen. #sprecher:erzaehler #szenenbild:kahnWerk
     ~ reise("ironwood.aussen", "anleger")
     -> END
 * [Hierbleiben]

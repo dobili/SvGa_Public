@@ -156,3 +156,12 @@ A safe. The numbers on the dial are worn. It stays shut. #sprecher:erzaehler
     A note is taped to the glass of the ticket window: “Monthly passes for all towns at the newsstand here in the hall.” #sprecher:erzaehler
 }
 -> END
+
+// Ghost Town ist seit 1873 verlassen: eigene Sätze für die alte Kasse und Arjuns Funkgerät (28.12.2026).
+=== kasse_alt ===
+{~An old cash register. The drawer is stuck, and there's only dust inside.|The keys of the register are so stiff that you need both thumbs.} #sprecher:erzaehler
+-> END
+
+=== radio_alt ===
+{~An old radio set. It hisses, then it beeps short, long, short.|The radio set hums softly. A little lamp glows.} #sprecher:erzaehler
+-> END

@@ -48,7 +48,7 @@ GEPRUEFT: dict[str, str] = {
         "Noors Wandbild am Kanalweg wächst mit der Nadel von Ironwood; weg-riverton-ironwood.ink "
         "erzählt es (Kapitel 24, nadelIronwood > 0)."
     ),
-    "wegRivertonIronwood.bruecke [nadelIronwood >= 1] klapptisch": (
+    "wegRivertonIronwood.bruecke [nadelIronwood >= 1 und nadelDesertSprings < 1] klapptisch": (
         "Dime unter der Brücke erzählt es: „Die Klapptische hat er für den Winter weggeräumt“ "
         "(Spieltest P6 Akt 2, 8.12.2026)."
     ),

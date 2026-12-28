@@ -136,7 +136,7 @@ Seit dem dritten Zug. Du siehst gut, für den ersten Tag. #sprecher:greta #stimm
     Greta schenkt Kaffee ein. #sprecher:erzaehler
     Jeden zweiten Abend sitzen wir hier am Feuer und spielen blind. Komm dazu. #sprecher:greta #stimmung:laechelt
 - else:
-    Dein Freund spielt doch, oder? Setzt euch auf die Bank. Ihr sagt die Züge, ich schreib mit. #sprecher:greta #stimmung:laechelt
+    Dein Freund spielt doch, oder? Setzt euch auf die Stufe. Ihr sagt die Züge, ich schreib mit. #sprecher:greta #stimmung:laechelt
 }
 + {not abschiedGesehen} [Blindschach gegen Ambrose]
     Die Figuren verschwinden. Nur die Züge bleiben. #sprecher:erzaehler
@@ -302,7 +302,7 @@ Das war gut. Die Kinder wollen ein Foto mit dir. #sprecher:ezra #stimmung:froh
 
 === lebendschach_danach ===
 // Lektorat 19.11.2026: Ezra ist inzwischen im Camp; auf der Lichtung erzählen die Kinder.
-{~Auf der Lichtung üben ein paar Kinder. Eins ruft: „Wann bist du wieder unser König?“|Der schwarze König ist wieder gesund und ruft: „Danke, dass du für mich eingesprungen bist!“|An der Lichtung hängt ein Pappschild: „Sommerfest! Lebendschach für alle.“} #sprecher:erzaehler
+{~Auf der Lichtung üben ein paar Kinder. Eins ruft: „Wann bist du wieder unser König?“|Der schwarze König ist wieder gesund und ruft: „Danke, dass du für mich eingesprungen bist!“|Ein Kind läuft durch die Reihen und ruft: „Sommerfest! Lebendschach für alle!“} #sprecher:erzaehler
 -> END
 
 === seite10 ===

@@ -103,7 +103,7 @@ VAR versoehnungGesehen = false
 // Kauf klappern keine Figuren mehr an den langen Tischen. Das Bild vom Glas bleibt dem ersten Treffen.
 {
 - kaufGesehen:
-    Über der Schachecke, wo die Pokale standen, hängt das weiße Logo. An der Tür stapeln sich Kartons. #sprecher:erzaehler
+    Über der Schachecke, wo die Pokale standen, hängt jetzt das Schild von Perfect Move. An der Tür stapeln sich Kartons. #sprecher:erzaehler
 // Lektorat 19.11.2026: Vor dem ersten Treffen fällt sein Name nicht, und am Morgen nach der Feier
 // baut er nicht behutsam auf, er hält sich am Kaffee fest.
 - not bigJoeGetroffen or (feierGesehen and not morgenNachFeier):
@@ -371,7 +371,7 @@ Bleibst du? Wird spät. #sprecher:bigJoe #stimmung:laechelt
 // feiert ihr in Big Joes Garage, dann ohne die Kantinenbilder.
 {not kaufGesehen:
     Erst schickt Big Joe dich mit Priya einkaufen: Brot, Saft, Luftschlangen. Priya rechnet an der Kasse schneller als die Kasse. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
-    Dann hängt Hank auf der Leiter Girlanden auf und brummt bei jeder einzelnen. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
+    Dann hängt Hank auf der Leiter Girlanden auf und brummt bei jeder einzelnen. Als die dritte wieder herunterfällt, gibt er es auf. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
 }
 {kaufGesehen:
     Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage. Priya hält eine Rede über Tragwerke. Ihr klatscht. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:feierGarage
@@ -773,7 +773,7 @@ Noch eine? #sprecher:priya #stimmung:laechelt
 
 === pokalregal ===
 {kaufGesehen:
-    Das Regal ist leer. Die Pokale sind in Big Joes Lieferwagen. #sprecher:erzaehler
+    Das Regal ist leer. Die Pokale stehen in Big Joes Garage. #sprecher:erzaehler
     Nur das Messingschild hängt noch: 2001. #sprecher:erzaehler
     -> END
 }
@@ -843,7 +843,7 @@ Und danach zeig ich dir Räuberschach. Hab ich aus dem Ferienlager in Pinewood m
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === big_joe_unterwegs ===
 Big Joe sitzt draußen auf einer Bank vor dem Blumenbeet, die Jacke offen, eine Thermoskanne zwischen den Stiefeln. #sprecher:erzaehler
-Schicht ist vorbei. Die Kantine kriegt mich nachher wieder. #sprecher:bigJoe #stimmung:laechelt
+Schicht ist vorbei. {kaufGesehen:Nachher räume ich noch auf.|Die Kantine kriegt mich nachher wieder.} #sprecher:bigJoe #stimmung:laechelt
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt hank zu manchen Stunden

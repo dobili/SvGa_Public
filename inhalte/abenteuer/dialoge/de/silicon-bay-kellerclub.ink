@@ -65,7 +65,7 @@ Die Ladentür ist offen. Der Laden ist so leer wie immer, aber hinter dem Tresen
 Ein niedriger Keller mit gekalkten Wänden. In der Ecke brummt ein Heizlüfter und riecht nach warmem Staub. #sprecher:erzaehler
 {stunde == 7:An den runden Tischen sitzen erst Theo und Nova vor ihren Brettern.|An vier runden Tischen sitzen Kinder vor ihren Brettern.} Keine Uhr, kein Bildschirm, nur das Klacken der Figuren. #sprecher:erzaehler
 Du bist gekommen. Theo hat behauptet, du kommst. Er hat es ausgerechnet. #sprecher:lin #stimmung:laechelt
-{stunde == 7:Eigentlich sind es acht. Die anderen kommen nach dem Frühstück.|Eigentlich sind es acht. Zwei haben heute Schnupfen.} #sprecher:lin #stimmung:laechelt
+{stunde == 7:Eigentlich sind es acht. Die anderen kommen nach dem Frühstück.|Eigentlich sind es acht. Einer hat heute Schnupfen.} #sprecher:lin #stimmung:laechelt
 Hier gibt es nur eine Regel für Gäste: Erst wirst du hereingelegt. Die Kinder lieben Fallen. #sprecher:lin #stimmung:laechelt
 Theo hat drei vorbereitet. Er sitzt vorn links. #sprecher:lin #stimmung:neutral
 -> END

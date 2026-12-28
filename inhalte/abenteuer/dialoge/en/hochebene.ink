@@ -73,7 +73,7 @@ VAR finchTurmBGezaehlt = false
     ~ lehreFalkeUndBisonOffen = true
 }
 ~ varianteFalkeUndBisonGelernt = true
-At the foot of the rock towers stands a flat stone table. A girl in a denim jacket with a basketball under her arm is setting up pieces on a worn board. #sprecher:erzaehler
+At the foot of the rock towers stands a flat stone table. A girl in a denim jacket with a basketball under her arm is setting up pieces on the squares carved into it. #sprecher:erzaehler
 You don't know these. This is almost chess, only better. #sprecher:kira #stimmung:froh
 I'm Kira. The bus leaves in half an hour, that's enough for one explanation. #sprecher:kira #stimmung:laechelt
 * [“What kind of pieces are those?”]

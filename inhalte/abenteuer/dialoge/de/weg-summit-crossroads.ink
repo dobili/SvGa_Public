@@ -196,7 +196,7 @@ Wir nennen sie den Twister. Sie steht immer genau da, wo du hinwolltest. #sprech
 -> ray_angebot
 
 === ray_angebot ===
-{sturmErlebt:Der Wind lässt noch nicht nach. Noch eine unten im Keller?|Der Himmel wird grün. Ab in den Keller!} #sprecher:rayCastillo #stimmung:lacht
+{sturmErlebt:Der Wind lässt noch nicht nach. Noch eine unten im Keller?|Riechst du den Regen? Gleich kommt Sturm. Ab in den Keller!} #sprecher:rayCastillo #stimmung:lacht
 ~ sturmErlebt = true
 + [„Spielen wir mit dem Twister.“]
     Unten ein Tisch, ein Brett und eine Holzente. Über euch heult der Wind. #sprecher:erzaehler
@@ -335,12 +335,12 @@ Der Steg führt zurück, bergauf nach Summit City. #sprecher:erzaehler
 {wegSummitCrossroadsGeysirblitzBestanden: -> geysirblitz_ende}
 {geysirblitzGesehen: -> geysirblitz_angebot}
 {tageszeit == "abend" or tageszeit == "nacht":
-    Die Bänke auf der Plattform sind leer. Die Sommerklasse kommt morgen früh wieder. #sprecher:erzaehler
+    Die Bänke auf der Plattform sind leer. Die Klasse kommt morgen früh wieder. #sprecher:erzaehler
     -> END
 }
 ~ geysirblitzGesehen = true
 // Plausibilität Nebenquests (11.12.2026): Auf den Bänken sitzt niemand; die Klasse ist bei Lehrerin und Bus (Statisten weiter oben).
-Auf der Plattform am großen Geysir sind die Bänke leer; die Sommerklasse aus der Schule ist schon auf dem Weg zum Bus. Eine Rangerin steht mit der Uhr davor. #sprecher:erzaehler
+Auf der Plattform am großen Geysir sind die Bänke leer; die Klasse aus der Schule ist schon auf dem Weg zum Bus. Eine Rangerin steht mit der Uhr davor. #sprecher:erzaehler
 {not bellVorgestellt:
     ~ bellVorgestellt = true
     Ich bin Bell, die Rangerin hier. Du kommst genau richtig. #sprecher:bell #stimmung:froh

@@ -27,7 +27,7 @@ VAR lorenVersucht = false
 - not grabGesehen:
     The mine entrance is boarded up. A plank reads: “No trespassing. Pruitt.” #sprecher:erzaehler
 - else:
-    Behind the boards it is pitch dark. Nobody goes in here without a light. #sprecher:erzaehler
+    Behind the boards it is dark; only far at the back something glows. Nobody goes in here without a light of their own. #sprecher:erzaehler
 }
 -> END
 
@@ -35,7 +35,7 @@ VAR lorenVersucht = false
 // läuft auch vor dem vernagelten Stollen). Vorher verlangte sie ein Logbuch, von dem niemand sprach.
 === eingang_offen ===
 ~ goldmineOffen = true
-The boards in front of the mine entrance are only leaning there now. You push them aside. The lantern throws a circle of light onto the rock. #sprecher:erzaehler
+The boards in front of the mine entrance are only leaning there now. You push them aside. The lantern throws a circle of light onto the rock. Farther back a few miner's lamps are burning. #sprecher:erzaehler
 // Plausibilität (11.12.2026): Pruitt hat die Bretter für euch gelockert, weil ihr am Grab nach dem Fremden gefragt habt;
 // der Zettel sagt, warum im Grubenlogbuch etwas über ihn steht.
 {not logbuchGefunden: A note in Pruitt's handwriting is tucked into the first beam: “For the ones with the lantern. Gideon is in the mine's logbook, and so is your stranger. It's in the chamber at the back. No farther than the chamber! You can keep the old miner's lamp. Pruitt.” #sprecher:erzaehler}
@@ -43,14 +43,14 @@ The boards in front of the mine entrance are only leaning there now. You push th
 
 === logbuch ===
 {logbuchGefunden:
-    The table drawer is still stuck open. It's empty. #sprecher:erzaehler
+    The compartment under the tabletop is still open. It's empty. #sprecher:erzaehler
     -> END
 }
 -> logbuch_gefunden
 
 === logbuch_gefunden ===
 ~ logbuchGefunden = true
-The table drawer sticks, then it gives. Inside lies a logbook, its pages warped by water. The last entry is from 1866. #sprecher:erzaehler
+A compartment under the tabletop sticks, then it gives. Inside lies a logbook, its pages warped by water. The last entry is from 1866. #sprecher:erzaehler
 “February 1866. Gideon the blacksmith fetches two candles for the sick stranger above the store. The stranger is still writing a letter, he says.” #sprecher:erzaehler
 ~ gibFund("logbuch1866")
 Under it lies an old miner's lamp. #sprecher:erzaehler
@@ -64,11 +64,11 @@ Under it lies an old miner's lamp. #sprecher:erzaehler
 
 === lore ===
 {lorenBestanden:
-    The mine cart stands back on its track. Under the chalk marks, in Pruitt's hand: rook behind the passed pawn. #sprecher:erzaehler
+    The mine cart stands quietly on its track. Under the chalk marks, in Pruitt's hand: rook behind the passed pawn. #sprecher:erzaehler
     -> END
 }
 {lorenVersucht:
-    The mine cart still sits crooked on the track. You've smudged a few chalk marks, but the endgames aren't solved. #sprecher:erzaehler
+    The mine cart sits on its track. You've smudged a few chalk marks, but the endgames aren't solved. #sprecher:erzaehler
 - else:
     // Plausibilität Nebenquests (11.12.2026): Die Kreidestriche stammen aus Pruitts Jahren als Goldsucher; den Satz liest man darunter.
     A mine cart on the track. On the ties, chalk marks from Mr. Pruitt's years as a prospector: lots of little endgames. #sprecher:erzaehler
@@ -86,7 +86,7 @@ Under it lies an old miner's lamp. #sprecher:erzaehler
 }
 ~ goldaderGefunden = true
 // Plausibilität Nebenquests (11.12.2026): Pruitt hat dreißig Jahre gesucht; das Korn hat er selbst für die Laternenträger hingelegt.
-A thin gold vein glitters in the rock face. Below it a gold nugget lies on a slip of paper: “My first and only, after thirty years. For you. P.” #sprecher:erzaehler
+A gold vein glitters in the rock face. Below it a gold nugget lies on a slip of paper: “My first and only, after thirty years. For you. P.” #sprecher:erzaehler
 ~ gibFund("goldkorn")
 -> END
 // <<< Runde 6 (mittel-4)

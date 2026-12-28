@@ -48,14 +48,14 @@ VAR versoehnungGesehen = false
 {epilogGesehen and not saeckeFertig: -> saecke}
 {saeckeFertig: -> saecke_danach}
 {teagueGetroffen:
-    {~I set the grandfather clock every day. It runs slow every day.|Joe has been playing the Queen's Gambit for forty years. Don't tell him I told you.|You don't break a seal. You solve it.} #sprecher:teague #stimmung:laechelt
+    {~I set the station clock every day. It runs slow every day.|Joe has been playing the Queen's Gambit for forty years. Don't tell him I told you.|You don't break a seal. You solve it.} #sprecher:teague #stimmung:laechelt
     -> END
 }
 ~ teagueGetroffen = true
 // Kapitel 26 (Roman): Mr. Teague führt durch den Schalterraum, als wäre es ein Schloss.
-Above the door, a hand-painted sign: “Local History Museum. Open when Mr. Teague is here.” #sprecher:erzaehler #geraeusch:standuhr
+A hand-painted sign hangs on the door: “Open when Mr. Teague is here.” #sprecher:erzaehler #geraeusch:standuhr
 Mr. Teague is here. Eighty, so thin that his vest hangs off him. #sprecher:erzaehler
-Timetables from 1890. A lineman's lamp. And a grandfather clock that I set every day. #sprecher:teague #stimmung:laechelt
+Timetables from 1890. A lineman's lamp. And a station clock that I set every day. #sprecher:teague #stimmung:laechelt
 It runs slow every day. #sprecher:teague #stimmung:laechelt
 And that, over there in the corner, is my sorrow. #sprecher:teague #stimmung:nachdenklich
 -> END
@@ -70,7 +70,7 @@ And that, over there in the corner, is my sorrow. #sprecher:teague #stimmung:nac
     -> END
 - siegelStellungBestanden: -> postsack_offen
 }
-Sacks of gray canvas, stiff with age, each one sealed with a lump of wax. #sprecher:erzaehler
+Sacks of canvas, stiff with age, piled on top of each other, each one sealed with a lump of wax. #sprecher:erzaehler
 {not teagueGetroffen:
     A very old man in a vest comes over. He looks after the museum. #sprecher:erzaehler #gehe:teague>held
 }
@@ -187,7 +187,7 @@ Longer. #sprecher:ambrose #stimmung:still
 
 === fund_glasfunke ===
 {glasfunkeGefunden:
-    There's nothing on top of the display case anymore. Inside, only old tickets. #sprecher:erzaehler
+    There's nothing on top of the display case anymore. Inside, only old glass. #sprecher:erzaehler
     -> END
 }
 // Plausibility act 2 (11.12.2026): a keeper gives nothing away from the collection; the splinter
@@ -304,7 +304,7 @@ We'll keep that one. For the next child. #sprecher:teague #stimmung:laechelt
 -> END
 
 === saecke_danach ===
-{~The thank-you letter hangs straight. I check it every morning, right after the grandfather clock.|I'm not opening the third sack. It's waiting for someone who doesn't know yet that they're coming.|Mrs. Calloway wrote to me. She loses more slowly now, she says.} #sprecher:teague #stimmung:laechelt
+{~The thank-you letter hangs straight. I check it every morning, right after the clock.|I'm not opening the third sack. It's waiting for someone who doesn't know yet that they're coming.|Mrs. Calloway wrote to me. She loses more slowly now, she says.} #sprecher:teague #stimmung:laechelt
 -> END
 
 // Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix

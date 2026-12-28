@@ -19,7 +19,7 @@ VAR versoehnungGesehen = false
 === schliessfach ===
 {
 - holzturmGefunden:
-    Das Schließfach steht offen und ist leer, bis auf einen vergessenen Helm. #sprecher:erzaehler
+    Das Schließfach ist leer, bis auf einen vergessenen Helm. #sprecher:erzaehler
     -> END
 - not hatLaterne:
     Ein Schließfach ohne Namen, die Tür klemmt. Dahinter ist es stockdunkel. #sprecher:erzaehler

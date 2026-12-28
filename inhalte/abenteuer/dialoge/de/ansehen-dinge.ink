@@ -156,3 +156,12 @@ Ein Tresor. Die Zahlen am Rad sind abgegriffen. Er bleibt zu. #sprecher:erzaehle
     An der Scheibe vom Fahrkartenschalter klebt ein Zettel: „Monatskarten für alle Städte gibt es am Zeitungsstand hier in der Halle.“ #sprecher:erzaehler
 }
 -> END
+
+// Ghost Town ist seit 1873 verlassen: eigene Sätze für die alte Kasse und Arjuns Funkgerät (28.12.2026).
+=== kasse_alt ===
+{~Eine alte Kasse. Die Schublade klemmt, darin liegt nur Staub.|Die Tasten der Kasse sind so schwer, dass du beide Daumen brauchst.} #sprecher:erzaehler
+-> END
+
+=== radio_alt ===
+{~Ein altes Funkgerät. Es rauscht, dann piept es kurz, lang, kurz.|Das Funkgerät summt leise. Eine kleine Lampe glimmt.} #sprecher:erzaehler
+-> END

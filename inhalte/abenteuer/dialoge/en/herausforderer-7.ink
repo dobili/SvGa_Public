@@ -794,7 +794,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_herr_lorenz_erst ===
 ~ getroffenBotHerrLorenz = true
-An old man in rubber boots looks around searchingly, as if looking for cracks. #sprecher:erzaehler
+An old man with a white beard looks around searchingly, as if looking for cracks. #sprecher:erzaehler
 Lorenz. Levee keeper. I check that everything holds. #sprecher:botHerrLorenz #stimmung:laechelt
 Same at the board. Every piece safe, every pawn protected. One hole in the levee, and the sea is in. #sprecher:botHerrLorenz #stimmung:laechelt
 Nothing happens on its own with me. Whoever wants to win has to shake my calm. Nobody's managed that in a long time. #sprecher:botHerrLorenz #stimmung:laechelt

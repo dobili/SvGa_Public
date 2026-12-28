@@ -107,7 +107,7 @@ Ich war nicht sicher, ob das dasselbe ist. #sprecher:victor #stimmung:nachdenkli
 // Victor zählt auf, weil Zahlen das Einzige sind, worüber er ohne Mühe redet (Kapitel 31).
 === ankunft_rundgang ===
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 11): niemand geht, Victor zeigt nur (die englische Fassung sagte schon „shows you around“).
-{rv_Er} zeigt über den Campus. Vierzig Stockwerke, die Akademie im zweiten, die Serverhalle unter der Erde. #sprecher:erzaehler
+{rv_Er} zeigt über den Campus. Vierzig Stockwerke, daneben die Akademie, dahinter die Serverhalle. #sprecher:erzaehler
 Gekühlt mit Meerwasser. #sprecher:victor #stimmung:stolz
 {rv_Er} gibt nicht an. Zahlen sind das Einzige, worüber {rv_er} ohne Mühe reden kann. #sprecher:erzaehler
 Wohnst du hier? #sprecher:juno #stimmung:ueberrascht
@@ -278,7 +278,7 @@ Karten verkauf ich auch. Auf Papier, nicht auf dem Bildschirm. #sprecher:rosie #
 === hotel ===
 {
 - nadelSiliconBay == 0:
-    Das Hotel der Akademie. Dein Zimmer ist im zwölften Stock. #sprecher:erzaehler
+    Das Hotel der Akademie. Dein Zimmer ist im vierten Stock. #sprecher:erzaehler
     Aber erst wartet die Akademie. #sprecher:erzaehler
     -> END
 - tabletNachtGesehen:
@@ -286,7 +286,7 @@ Karten verkauf ich auch. Auf Papier, nicht auf dem Bildschirm. #sprecher:rosie #
     -> END
 }
 // Seit man in die Tür hineinläuft, fehlte der Weg ins Bett (N74, 25.12.2026).
-Am Abend fährst du in den zwölften Stock, legst dich hin und schläfst sofort ein. #sprecher:erzaehler #szenenbild:hotelzimmerAbend #uhr:nacht
+Am Abend fährst du in den vierten Stock, legst dich hin und schläfst sofort ein. #sprecher:erzaehler #szenenbild:hotelzimmerAbend #uhr:nacht
 -> hotel_nacht
 
 === hotel_nacht ===
@@ -459,13 +459,13 @@ Er zieht unter der Theke eine schwere Bootsbatterie hervor. #sprecher:erzaehler
 === dash_unterwegs ===
 {
 - tageszeit == "morgen":
-    Dash steht am Hafen, das Lieferrad am Poller, und sieht den Fischern beim Ausladen zu. #sprecher:erzaehler
+    Dash steht am Hafen, die Hände in den Taschen, und sieht den Fischern beim Ausladen zu. #sprecher:erzaehler
     Gleich fängt die Schicht an. Erst noch frische Luft. #sprecher:dash #stimmung:lacht
 - tageszeit == "tag":
     Dash steht in der Altstadt im Schatten und trinkt aus einer Wasserflasche. #sprecher:erzaehler
     Mittagspause. Das Rad wartet am Foodtruck. #sprecher:dash #stimmung:lacht
 - tageszeit == "abend":
-    Dash sitzt auf einer Bank weiter unten an der Straße, das Lieferrad angelehnt, und zählt sein Trinkgeld. #sprecher:erzaehler
+    Dash sitzt auf einer Bank auf dem Campus und zählt sein Trinkgeld. #sprecher:erzaehler
     Schicht vorbei. Rosies Burritos schmecken auch nach Feierabend. #sprecher:dash #stimmung:lacht
 - else:
     Dash steht am Hafen und sieht den Lichtern auf dem Wasser zu. #sprecher:erzaehler

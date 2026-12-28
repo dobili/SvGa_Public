@@ -431,12 +431,12 @@ Dots Auto lassen wir hinter dem Diner stehen, da holt sie es wieder ab. Den Berg
 {
 - tageszeit == "morgen":
     {buckGetroffen:Buck|Ein Mann mit Zahnstocher} steht an der Tankstelle bei den Zapfsäulen und sieht den Zahlen zu. #sprecher:erzaehler
-    Erst Sprit, dann Schach. Ab neun steht das Brett auf der Haube. #sprecher:buck #stimmung:laechelt
+    Erst Sprit, dann Schach. Ab neun spiele ich. #sprecher:buck #stimmung:laechelt
 - tageszeit == "tag":
     {buckGetroffen:Buck|Ein Mann mit Zahnstocher} steht im Laden der Tankstelle vor dem Kühlschrank und hält sich eine kalte Flasche in den Nacken. #sprecher:erzaehler
-    Mittagshitze. Um eins steht das Brett wieder draußen. #sprecher:buck #stimmung:lacht
+    Mittagshitze. Um eins spiele ich wieder draußen. #sprecher:buck #stimmung:lacht
 - else:
     {buckGetroffen:Buck|Ein Mann mit Zahnstocher} steht vor dem Diner und kaut auf seinem Zahnstocher. #sprecher:erzaehler
-    Feierabend. Das Brett schläft im Pick-up. Morgen um neun wieder. #sprecher:buck #stimmung:laechelt
+    Feierabend. Das Brett bleibt auf der Haube, hier klaut keiner. Morgen um neun wieder. #sprecher:buck #stimmung:laechelt
 }
 -> END

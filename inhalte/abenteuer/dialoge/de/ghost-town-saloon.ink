@@ -264,7 +264,7 @@ Du kannst nicht schlafen. #sprecher:erzaehler
 ~ gibFund("postreiterabzeichen")
 Er hat meinen Brief getragen. #sprecher:ambrose #stimmung:fern #pause
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 49 (006-023)): Die Schwingtür ist vom Tresen aus nicht im Bild.
-Gegenüber, auf der anderen Seite der Straße, liegt der Laden. Hinten darin führt eine Treppe hinauf zu dem Zimmer. #sprecher:erzaehler
+Ein paar Häuser weiter, neben der Schmiede, liegt der Laden. Hinten darin führt eine Treppe hinauf zu dem Zimmer. #sprecher:erzaehler
 Dreihundertzwölf Rosen. Auf einer Wand. #sprecher:ambrose #stimmung:still #bild:aus
 Ich bin nie über die andere hinausgekommen. #sprecher:ambrose #stimmung:still
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 51 (006-023)): Im Saloon kein Fenster mit Mondlicht, aber die Laterne auf der Theke.

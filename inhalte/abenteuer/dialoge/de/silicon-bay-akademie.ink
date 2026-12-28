@@ -184,11 +184,11 @@ Mittags steht der halbe Campus in der Schlange, Laptops unter dem Arm. Rosie rei
 Am Abend ist die Akademie fast leer. Dr. Lin wartet an ihrem Schreibtisch. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 -> lin_clubkampf
 === lin_nacht ===
-Für heute reicht es. Du schläfst im Hotel der Akademie, im zwölften Stock. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:hotelzimmerAbend
+Für heute reicht es. Du schläfst im Hotel der Akademie, im vierten Stock. #sprecher:erzaehler #licht:nacht #uhr:nacht #szenenbild:hotelzimmerAbend
 ->->
 
 === lin_schweigen_hm ===
-Am Abend ist die Akademie fast leer. In der dunklen Fensterscheibe probierst du etwas aus. Ein Gesicht, ein „Hm“. #sprecher:erzaehler #uhr:abend #szenenbild:aus
+Am Abend ist die Akademie fast leer. In der dunklen Glaswand probierst du etwas aus. Ein Gesicht, ein „Hm“. #sprecher:erzaehler #uhr:abend #szenenbild:aus
 Nein. #sprecher:ambrose #stimmung:streng
 * [„Bei Dash hat es …“]
 // Lektorat 19.11.2026: Die Zeit-Hinweise laufen auch im Clubkampf; Ambrose flüstert nur über die Uhr.
@@ -271,7 +271,7 @@ Sie greift unter den Schreibtisch und drückt einen Schalter. Das Summen im ganz
 Ich habe die Spielberichte meiner Klasse nie so genau angesehen. #sprecher:lin #stimmung:ernst
 * [Schweigen]
 - {ohrempfaengerGefunden:Du hast es versprochen. Aber sie hat deinen Blick gesehen. Und sie ist eine Lehrerin.|Sie sieht dich an, als warte sie auf etwas. Du weißt nicht, worauf.} #sprecher:erzaehler
-{not tabletNachtGesehen: Draußen ist es dunkel geworden. Im Hotel der Akademie wartet dein Zimmer im zwölften Stock. #sprecher:erzaehler #uhr:abend}
+{not tabletNachtGesehen: Draußen ist es dunkel geworden. Im Hotel der Akademie wartet dein Zimmer im vierten Stock. #sprecher:erzaehler #uhr:abend}
 -> END
 
 === lin_alltag ===
@@ -379,7 +379,7 @@ Eröffnungsgrundsätze. Ich will sehen, ob du sie kennst oder nur benutzt. #spre
 // Plausibilität Nebenquests (11.12.2026): Theo weiß nur von den Berichten, wenn der Held sagt, dass {rivale} ihn schickt (victorFalschGesagt, silicon-bay-lobby).
 * [„{rivale} schickt mich. Wo liegen die Rohdaten?“]
 - Theo sieht sich kurz um. Dann senkt er die Stimme. #sprecher:erzaehler
-Die Rohdaten liegen unten im Serverraum. Da schließt keiner ab, hier wird ja alles gefilmt. #sprecher:theo #stimmung:nachdenklich
+Die Rohdaten liegen hinten im Serverraum. Da schließt keiner ab, hier wird ja alles gefilmt. #sprecher:theo #stimmung:nachdenklich
 -> END
 
 === theo_alltag ===
@@ -498,7 +498,7 @@ Noch nicht. Bitte. #sprecher:nova #stimmung:ernst
     Die Tür zum Serverraum steht einen Spalt offen. Kalte Luft weht heraus. #sprecher:erzaehler
 - else:
     Auf der Tür steht „Serverraum – nur Personal“. Sie ist nicht abgeschlossen. #sprecher:erzaehler
-    Du hast dort unten nichts zu suchen. Noch nicht. #sprecher:erzaehler
+    Du hast dort nichts zu suchen. Noch nicht. #sprecher:erzaehler
 }
 -> END
 
@@ -560,7 +560,7 @@ Noch nicht. Bitte. #sprecher:nova #stimmung:ernst
     Zu viele zum Zählen. Ich esse sie trotzdem. #sprecher:theo #stimmung:nachdenklich
 - else:
     Theo sitzt auf einer Bank am Hafen und zählt die Poller. Zweimal. #sprecher:erzaehler
-    Sieben. Beide Male. Das beruhigt mich. #sprecher:theo #stimmung:nachdenklich
+    Fünf. Beide Male. Das beruhigt mich. #sprecher:theo #stimmung:nachdenklich
 }
 -> END
 

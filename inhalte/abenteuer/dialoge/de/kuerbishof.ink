@@ -21,7 +21,7 @@ VAR amplatz = true
 
 === walt ===
 {waltGetroffen:
-    {kaufGesehen and nadelDesertSprings < 1:Das Herbstfest ist vorbei. Jetzt hat der Acker Pause, und ich auch ein bisschen.|Das Herbstfest ist in zwei Wochen. Bis dahin muss jeder Kürbis rund sein.} #sprecher:walt #stimmung:nachdenklich
+    {kaufGesehen and nadelDesertSprings < 1:Das Herbstfest ist vorbei. Jetzt hat der Acker Pause, und ich auch ein bisschen.|{nadelDesertSprings >= 1:Bis zum nächsten Herbstfest ist es noch hin.|Das Herbstfest ist in zwei Wochen.} Bis dahin muss jeder Kürbis rund sein.} #sprecher:walt #stimmung:nachdenklich
     -> END
 }
 ~ waltGetroffen = true

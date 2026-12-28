@@ -2413,7 +2413,7 @@
           "innen": false,
           "musik": "musik/weg.fahrrad.m4a",
           "zustaende": {
-            "nadelIronwood >= 1": "karten/weg-riverton-ironwood-2-ohne-tische.json"
+            "nadelIronwood >= 1 und nadelDesertSprings < 1": "karten/weg-riverton-ironwood-2-ohne-tische.json"
           }
         },
         {
@@ -5896,7 +5896,7 @@
           ],
           "datei": "karten/desert-springs-aussen.json",
           "zustaende": {
-            "highwayAufbruchGesehen": "karten/desert-springs-aussen-meisterschaft.json"
+            "highwayAufbruchGesehen und nicht abschiedGesehen": "karten/desert-springs-aussen-meisterschaft.json"
           },
           "name": "ort.desertSprings.aussen",
           "innen": false,
@@ -8616,13 +8616,13 @@
           "name": "dingKasse1",
           "karte": "ghostTown.laden",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.kasse"
+          "dialog": "ansehen-dinge.kasse_alt"
         },
         {
           "name": "dingRadio1",
           "karte": "ghostTown.post",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.radio"
+          "dialog": "ansehen-dinge.radio_alt"
         },
         {
           "name": "dingKlavier1",

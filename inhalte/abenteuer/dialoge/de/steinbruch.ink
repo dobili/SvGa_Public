@@ -26,7 +26,7 @@ Eine Krone aus Sprühfarbe an der Felswand. Jemand war hier, lange bevor du kams
 -> END
 
 === bagger ===
-Ein alter Bagger, die Schaufel im Schotter. Seit Jahren hat ihn niemand bewegt. #sprecher:erzaehler
+Ein gelber Bagger, die Schaufel im Schotter. Lange hat ihn niemand bewegt. #sprecher:erzaehler
 Auf dem Sitz liegt ein Vogelnest. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)

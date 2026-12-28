@@ -60,7 +60,7 @@ Oben vor der Arena wartet jemand auf dich. Geh. Die Klapptische laufen nicht weg
 // Gesamtsimulation (12.12.2026): Ohne Ausweg blieb die Kreidenacht tagsüber zu; jetzt kann {held} warten.
 Die Nacht der Kreidespringer fängt erst am Abend an. Komm wieder, wenn es dunkel ist. #sprecher:mo #stimmung:laechelt
 + [„Ich warte hier, bis es dunkel ist.“]
-    Du setzt dich auf die Bank am Bahnsteig. Ab und zu rauscht hinter der Wand ein Zug vorbei. Oben wird es still. Dann stellt jemand Klapptische auf. #sprecher:erzaehler #uhr:abend #licht:abend
+    Du setzt dich auf die Bank am Bahnsteig. Ab und zu rauscht hinter der Wand ein Zug vorbei. Oben wird es still. Dann füllt sich der Bahnsteig, und jemand stellt die Uhren. #sprecher:erzaehler #uhr:abend #licht:abend
     ~ tageszeit = "abend"
     -> mo
 + [„Dann bis heute Abend.“]

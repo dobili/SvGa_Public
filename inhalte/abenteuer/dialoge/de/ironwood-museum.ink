@@ -48,14 +48,14 @@ VAR versoehnungGesehen = false
 {epilogGesehen and not saeckeFertig: -> saecke}
 {saeckeFertig: -> saecke_danach}
 {teagueGetroffen:
-    {~Die Standuhr stelle ich jeden Tag. Sie geht jeden Tag nach.|Joe spielt seit vierzig Jahren das Damengambit. Sag ihm nicht, dass ich das verraten habe.|Ein Siegel bricht man nicht. Man löst es.} #sprecher:teague #stimmung:laechelt
+    {~Die Bahnhofsuhr stelle ich jeden Tag. Sie geht jeden Tag nach.|Joe spielt seit vierzig Jahren das Damengambit. Sag ihm nicht, dass ich das verraten habe.|Ein Siegel bricht man nicht. Man löst es.} #sprecher:teague #stimmung:laechelt
     -> END
 }
 ~ teagueGetroffen = true
 // Kapitel 26 (Roman): Mr. Teague führt durch den Schalterraum, als wäre es ein Schloss.
-Über der Tür ein handgemaltes Schild: „Heimatmuseum. Geöffnet, wenn Mr. Teague da ist.“ #sprecher:erzaehler #geraeusch:standuhr
+An der Tür hängt ein handgemaltes Schild: „Geöffnet, wenn Mr. Teague da ist.“ #sprecher:erzaehler #geraeusch:standuhr
 Mr. Teague ist da. Achtzig, so dünn, dass die Weste um ihn herum steht. #sprecher:erzaehler
-Fahrpläne von 1890. Die Lampe eines Streckenwärters. Und eine Standuhr, die ich jeden Tag stelle. #sprecher:teague #stimmung:laechelt
+Fahrpläne von 1890. Die Lampe eines Streckenwärters. Und eine Bahnhofsuhr, die ich jeden Tag stelle. #sprecher:teague #stimmung:laechelt
 Sie geht jeden Tag nach. #sprecher:teague #stimmung:laechelt
 Und das dort in der Ecke ist mein Kummer. #sprecher:teague #stimmung:nachdenklich
 -> END
@@ -70,7 +70,7 @@ Und das dort in der Ecke ist mein Kummer. #sprecher:teague #stimmung:nachdenklic
     -> END
 - siegelStellungBestanden: -> postsack_offen
 }
-Säcke aus grauem Segeltuch, steif vom Alter, jeder mit einem Klumpen Wachs versiegelt. #sprecher:erzaehler
+Säcke aus Segeltuch, steif vom Alter, übereinandergelegt, jeder mit einem Klumpen Wachs versiegelt. #sprecher:erzaehler
 {not teagueGetroffen:
     Ein sehr alter Mann in einer Weste kommt herüber. Er hütet das Museum. #sprecher:erzaehler #gehe:teague>held
 }
@@ -187,7 +187,7 @@ Länger. #sprecher:ambrose #stimmung:still
 
 === fund_glasfunke ===
 {glasfunkeGefunden:
-    Auf dem Schaukasten liegt nichts mehr. Drinnen nur alte Fahrkarten. #sprecher:erzaehler
+    Auf dem Schaukasten liegt nichts mehr. Drinnen nur altes Glas. #sprecher:erzaehler
     -> END
 }
 // Plausibilität Akt 2 (11.12.2026): Ein Wärter verschenkt nichts aus der Sammlung; der Splitter
@@ -304,7 +304,7 @@ Den heben wir auf. Für das nächste Kind. #sprecher:teague #stimmung:laechelt
 -> END
 
 === saecke_danach ===
-{~Das Dankschreiben hängt gerade. Ich prüfe es jeden Morgen, gleich nach der Standuhr.|Den dritten Sack mache ich nicht auf. Der wartet auf jemanden, der noch nicht weiß, dass er kommt.|Mrs. Calloway hat mir geschrieben. Sie verliert jetzt langsamer, sagt sie.} #sprecher:teague #stimmung:laechelt
+{~Das Dankschreiben hängt gerade. Ich prüfe es jeden Morgen, gleich nach der Uhr.|Den dritten Sack mache ich nicht auf. Der wartet auf jemanden, der noch nicht weiß, dass er kommt.|Mrs. Calloway hat mir geschrieben. Sie verliert jetzt langsamer, sagt sie.} #sprecher:teague #stimmung:laechelt
 -> END
 
 // Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix

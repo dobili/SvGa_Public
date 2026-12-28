@@ -65,7 +65,7 @@ The shop door is open. The shop is as empty as ever, but behind the counter a st
 A low basement with whitewashed walls. In the corner a space heater hums and smells of warm dust. #sprecher:erzaehler
 {stunde == 7:At the round tables, only Theo and Nova sit in front of their boards so far.|At four round tables, kids sit in front of their boards.} No clock, no screen, just the clack of the pieces. #sprecher:erzaehler
 You came. Theo said you would. He calculated it. #sprecher:lin #stimmung:laechelt
-{stunde == 7:There are eight of them, really. The others come after breakfast.|There are eight of them, really. Two have a cold today.} #sprecher:lin #stimmung:laechelt
+{stunde == 7:There are eight of them, really. The others come after breakfast.|There are eight of them, really. One has a cold today.} #sprecher:lin #stimmung:laechelt
 There's only one rule for guests here: first, you get tricked. The kids love traps. #sprecher:lin #stimmung:laechelt
 Theo has prepared three. He's sitting at the front on the left. #sprecher:lin #stimmung:neutral
 -> END

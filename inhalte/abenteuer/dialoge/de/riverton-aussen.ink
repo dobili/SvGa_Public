@@ -90,7 +90,7 @@ Der Feldweg neben den Gleisen endet an einem Bahnhof aus rotem Backstein. Es beg
 ~ ankunftRivertonGesehen = true
 // Ab hier regelt orte.json (riverton.begleiter), wo Juno mitgeht; in Maple Falls ist sie wieder zu Hause.
 ~ begleiter = ""
-Riverton riecht nach Regen auf Stein. Hinter dem Park Reihenhäuser aus Backstein, rot und rußig. #sprecher:erzaehler #schwenk:rv01ReihenhausZiegel
+Riverton riecht nach Regen auf Stein. An der Straße schmale Reihenhäuser, eins aus Backstein, rot und rußig. #sprecher:erzaehler #schwenk:rv01ReihenhausZiegel
 Irgendwo hupt ein Bus. Jemand ruft über die Straße nach einem Earl. #sprecher:erzaehler
 Aus zwei Fenstern kommen zwei Musiken und streiten sich. #sprecher:erzaehler
 Hier bin ich geboren. Also fast. #sprecher:juno #stimmung:froh #schwenk:held
@@ -162,7 +162,7 @@ Zurück auf den Feldweg am Bahndamm. Der Zug wäre schneller, aber der Weg ist s
 {schuppenOffen:
     Die Schuppentür quietscht in den Angeln. #sprecher:erzaehler
 - else:
-    Ein Holzschuppen hinter der geschlossenen Werkstatt. Ein rostiges Vorhängeschloss hält die Tür zu. #sprecher:erzaehler
+    Ein Holzschuppen neben der geschlossenen Werkstatt. Die Tür ist abgeschlossen. #sprecher:erzaehler
 }
 -> END
 
@@ -182,12 +182,12 @@ Zurück auf den Feldweg am Bahndamm. Der Zug wäre schneller, aber der Weg ist s
 // Kapitel 20: Der Wandel trifft nicht nur das Schach (Räder kommen jetzt im Karton aus dem
 // Handyladen); ihr Mann lebt nicht mehr. Juno fragt, weil sie mit jedem redet.
 ~ albescuGetroffen = true
-Hinter dem Park eine Werkstatt mit heruntergelassenem Rollladen: „Albescu. Fahrräder. Reparatur am selben Tag.“ Die Buchstaben blättern ab. #sprecher:erzaehler
+Hinter dem Park eine Werkstatt, der Rollladen halb heruntergelassen. „Albescu Bikes“ steht über der Tür. #sprecher:erzaehler
 Davor sitzt eine Frau auf einem Hocker, den Besen an die Knie gelehnt, und sieht {wetter == "schnee":dem Schnee|dem Laub} zu, {wetter == "schnee":den|das} der Wind über den Platz treibt. #sprecher:erzaehler
 Juno fragt nach dem Weg zu einem Laden, den sie gar nicht sucht. Die Frau stützt das Kinn auf den Besenstiel. #sprecher:erzaehler
 Im Frühjahr hab ich zugemacht. Die Leute bestellen ihre Räder jetzt im Handyladen. #sprecher:albescu #stimmung:bitter
 Man tippt eine Zahl ein, und nach drei Tagen kommt ein Karton. #sprecher:albescu #stimmung:bitter
-Im Schuppen hinten steht noch alles, wie mein Mann es gelassen hat. Ich komm nicht hinein. #sprecher:albescu #stimmung:bitter
+Im Schuppen nebenan steht noch alles, wie mein Mann es gelassen hat. Ich komm nicht hinein. #sprecher:albescu #stimmung:bitter
 * [„Warum nicht?“]
 * [Zuhören]
 - Der Schlüssel. Er hatte ihn immer an der Angelweste. #sprecher:albescu #stimmung:nachdenklich
@@ -223,7 +223,7 @@ Mrs. Albescu geht voraus in den Schuppen. #sprecher:erzaehler #gehe:albescu>schu
 {
 - endeAkt3Gesehen:
     Mrs. Albescu winkt mit einem Schraubenschlüssel. #sprecher:erzaehler
-    Ich habe ein Schild gemalt: „Reparatur am selben Tag“. Es trocknet noch. #sprecher:albescu #stimmung:froh
+    Drinnen trocknet mein neues Schild: „Reparatur am selben Tag“. #sprecher:albescu #stimmung:froh
     Die Kette springt? Komm her. #sprecher:albescu #stimmung:froh
 - nadelIronwood > 0:
     Vor der Werkstatt steht ein Rad auf dem Kopf. Mrs. Albescu sitzt auf einem Hocker davor und dreht an der Kette. #sprecher:erzaehler
@@ -339,7 +339,7 @@ Er sagt es laut, mit seiner alten Stimme. Aber er sieht weiter hin. #sprecher:er
 ~ eliGesehen = true
 {
 - endeAkt3Gesehen:
-    Eli spielt heute am Holztisch bei der Brücke. {ausgangCapitalArenaFinale == "":Gestern saß er am Bildschirm, beides ist recht.|Den Bildschirm vermisst er nicht.} #sprecher:erzaehler
+    Eli spielt heute am Holztisch bei der Brücke. {ausgangCapitalArenaFinale == "" and nadelDesertSprings < 1:Gestern saß er am Bildschirm, beides ist recht.|Den Bildschirm vermisst er nicht.} #sprecher:erzaehler
 - nadelIronwood > 0:
     Eli sitzt am Rand bei der Brücke und schaut zum Brett auf dem Holztisch hinüber. Er sagt nichts. #sprecher:erzaehler
     Er geht auch nicht. #sprecher:erzaehler
@@ -400,7 +400,7 @@ Am Anleger hängt ein Blechschild: „Lastkahn Ashford Belle: Riverton – Lockp
     * [Hierbleiben]
         -> END
 - else:
-    Am Anleger liegt ein Boot, aber niemand ist an Bord. Niemand hat eine Ansage gemacht. #sprecher:erzaehler
+    Der Anleger ist leer. Niemand hat eine Ansage gemacht. #sprecher:erzaehler
     -> END
 }
 

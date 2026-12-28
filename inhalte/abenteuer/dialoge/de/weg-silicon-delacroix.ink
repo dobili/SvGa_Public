@@ -211,7 +211,7 @@ Wer es löst, darf einmal das Horn blasen. #sprecher:kapitaen #stimmung:lacht
 
 === kapitaen_horn ===
 Dreißig Jahre. #sprecher:kapitaen #stimmung:nachdenklich
-Er zeigt auf die Kordel über dem Steuer. #sprecher:erzaehler
+Er zeigt auf die Kordel neben der Glocke. #sprecher:erzaehler
 Zieh. Kräftig. #sprecher:kapitaen #stimmung:laechelt
 Ein tiefer Ton rollt über das Wasser. Auf einem Fischerboot in der Ferne winkt jemand zurück. #sprecher:erzaehler
 ~ gibFund("kapitaensmuetze")

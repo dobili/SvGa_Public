@@ -124,7 +124,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
     -> END
 }
 ~ pruittGetroffen = true
-Something beeps. From behind the saloon comes an old man in a wide-brimmed hat, sweeping a device on a pole over the ground. #sprecher:erzaehler #klang:metalldetektor
+Something beeps. Next to the covered wagon an old man in a wide-brimmed hat is sweeping a device on a pole over the ground. #sprecher:erzaehler #klang:metalldetektor
 Horseshoe nail. The forty-third this week. #sprecher:pruitt #stimmung:laechelt
 Visitors! Haven't had any since April. #sprecher:pruitt #stimmung:froh
 Pruitt. I'm the population. #sprecher:pruitt #stimmung:froh
@@ -200,7 +200,7 @@ A long-distance bus pulls up at the bus stop at the end of Main Street, where ha
 // Closing of the grave sequence (urgent finding 15.12.2026): dialogue of the waiting figure
 // ghostTown.victorBus and target of the stone once the bus has come. Never restarts the sequence.
 ~ grabBusGekommen = true
-{rivale} is waiting at the fence, with a backpack and a small old book, and raises a hand, a little stiffly, like someone still practicing how to wave. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
+{rivale} is waiting at the bus stop, with a backpack and a small old book, and raises a hand, a little stiffly, like someone still practicing how to wave. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 I'll be in the saloon. #sprecher:victor #stimmung:nachdenklich
 {rivale} heads into the saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei #schwenk:held
 ~ grabGesehen = true

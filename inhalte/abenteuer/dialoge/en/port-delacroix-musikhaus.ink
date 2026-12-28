@@ -57,7 +57,7 @@ It drips through the hole in the roof. The sign from the entrance lies among the
 -> END
 
 === schild_baustelle ===
-Workers are putting on a new roof. The sign still leans against the wall, waiting. #sprecher:erzaehler
+Somewhere above you workers are hammering. The sign still lies among the boards, waiting. #sprecher:erzaehler
 -> END
 
 // Befund 14 des Autors (10.12.2026): Der Zettel lag mitten im Raum; er hängt jetzt außen am Bauzaun
@@ -72,7 +72,7 @@ On the construction fence next to the entrance, a note in Miss Odile's handwriti
 - else:
     You'll be back from the desert by then. #sprecher:erzaehler
 }
-Up on the roof, the workers are hammering. #sprecher:erzaehler
+Somewhere behind the tarp, someone is hammering. #sprecher:erzaehler
 -> END
 
 === schild_aufhaengen ===
@@ -95,6 +95,10 @@ You gathered the boards. The first one is yours. #sprecher:odile #stimmung:laech
 -> END
 
 === schild_offen ===
+{tageszeit != "abend":
+    The sign hangs on the north wall. The hall is waiting for the evening, when people come to play. #sprecher:erzaehler
+    -> END
+}
 {~The sign hangs on the north wall. Pieces clatter in the hall, and Remy plays the trumpet softly along.|Lou is filling the shelf by the wall. Remy practices between the tables.|Miss Odile sings while she tidies up. In time with the pieces.} #sprecher:erzaehler
 -> END
 
@@ -211,11 +215,11 @@ She hands you a crumpled sheet: next to every song a number between 0 and 959, t
     -> END
 }
 {angesehenLochImDach:
-    {tageszeit == "nacht" or tageszeit == "abend" or wetter == "regen":Through the hole in the roof you see dark sky above the wet floorboards.|Light falls through the hole in the roof onto the wet floorboards.} #sprecher:erzaehler
+    Water drips through the hole in the roof onto the wet floorboards. #sprecher:erzaehler
     -> END
 }
 ~ angesehenLochImDach = true
-Above you, a hole in the roof as big as a table. {tageszeit == "nacht" or tageszeit == "abend" or wetter == "regen":Through the hole you see dark sky. It drips into a puddle on the floorboards.|A strip of light falls on the floorboards, right into a puddle.} #sprecher:erzaehler
+Above you, a hole in the roof as big as a table. It drips into a puddle on the floorboards. #sprecher:erzaehler
 {ambroseSprichtWieder and not abschiedGesehen: Once someone played the trumpet here until the windows shook. Now only the water trembles. #sprecher:ambrose #stimmung:fern}
 -> END
 

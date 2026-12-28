@@ -95,7 +95,7 @@ A sign made from half a tree trunk: “Pinewood Camp. Chess, Swimming, Sleeping.
 Kids from all over the state are here. You know a few of them. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): die Marshmallow-Maschine gibt es nicht im Bild.
 Dex points at his machine, which turns marshmallows by itself. It almost works. #sprecher:erzaehler #schwenk:rq12MarshmallowMaschine
-Mae has brought her telescope. Lou has shells in her hair and a plan. #sprecher:erzaehler #schwenk:mae
+Mae has brought her star chart. Lou has shells in her hair and a plan. #sprecher:erzaehler #schwenk:mae
 They've all known each other for a week. Mae explained the stars to everyone. #sprecher:juno #stimmung:froh
 I need a second journal. #sprecher:juno #stimmung:froh
 -> END
@@ -343,7 +343,7 @@ You make a wish and know it won't come true. That's all right. #sprecher:erzaehl
     It's quiet by the fire. Dex and Mae are still asleep; Bughouse will have to wait. #sprecher:erzaehler
     -> END
 }
-Sam waves a knight. Dex and Mae are already sitting at the second board. #sprecher:erzaehler #gehe:sam>held
+Sam waves a knight. Dex and Mae are already signed up; only you two are missing. #sprecher:erzaehler #gehe:sam>held
 Another round of Bughouse? I'll take the board next to you. #sprecher:sam #stimmung:froh
 {not abschiedGesehen:
     Give Sam what he needs. Bughouse is won as a pair. #sprecher:ambrose #stimmung:laechelt
@@ -489,7 +489,7 @@ Want to see it? Watch for what Slick doesn't see. #sprecher:tamsin #stimmung:nac
     ~ kioskGesehen = true
     The camp kiosk has rolls, an old scale and a note: “Lemonade 5, marshmallows 5. Nothing for bears.” #sprecher:erzaehler
 - else:
-    The camp kiosk. Ezra has hung up a note: “At the lake. Money in the tin.” #sprecher:erzaehler
+    The camp kiosk. A note hangs from the awning: “Money in the tin, please.” #sprecher:erzaehler
 }
 ~ oeffneLaden("pinewoodCamp.kiosk")
 -> END

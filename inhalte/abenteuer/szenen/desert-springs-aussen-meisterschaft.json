@@ -1238,7 +1238,7 @@
     "laendlich",
     "rustikal"
   ],
-  "zustand_der_karte": "highwayAufbruchGesehen",
+  "zustand_der_karte": "highwayAufbruchGesehen und nicht abschiedGesehen",
   "sperren": [
     [12, 16],
     [0, 5],

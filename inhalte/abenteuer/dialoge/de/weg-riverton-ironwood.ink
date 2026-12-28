@@ -29,6 +29,7 @@ VAR zeitnotTrickErhalten = false
 // Kapitel 24 (Roman): Noors Wandbild wächst mit der Nadel von Ironwood (Hülle setzt nadelIronwood);
 // {held} spricht Ambrose erst nach dem Archiv aus, Kapitel 24 liegt danach.
 VAR nadelIronwood = 0
+VAR nadelDesertSprings = 0
 VAR noorGetroffen = false
 VAR held = ""
 // Runde 6: Ereignis „Brückenbauern“ (Dokument 15, 2.3) und Sammelstränge. gefunden<Fund> setzt die
@@ -130,7 +131,7 @@ Der Turm kriegt Ultramarin. Opa hätte gesagt: zu bunt. #sprecher:noor #stimmung
 {wegRivertonIronwoodTafelVersucht:
     Auf der Tafel stehen noch deine Striche vom letzten Versuch. Ganz gelöst ist sie nicht. #sprecher:erzaehler
 - else:
-    An einer alten Haltestelle, an der kein Bus mehr hält, hängt eine Rätseltafel aus Blech: „Was festgenagelt ist, kann nicht weg.“ #sprecher:erzaehler
+    An einer alten Haltestelle, an der kein Bus mehr hält, steht eine Rätseltafel aus Blech: „Was festgenagelt ist, kann nicht weg.“ #sprecher:erzaehler
 }
 {ambroseDa():
     Festgenagelt. Ein hartes Wort für eine Figur, die nur treu ist. #sprecher:ambrose #stimmung:laechelt
@@ -145,11 +146,11 @@ Der Turm kriegt Ultramarin. Opa hätte gesagt: zu bunt. #sprecher:noor #stimmung
 
 === fund_zahnrad ===
 {zahnradGefunden:
-    Hinter dem Zaun steht die leere Fabrik. Niemand ist darin. #sprecher:erzaehler #schwenk:wr12Fabrikruine
+    Hinter dem Zaun steht die leere Fabrik. Niemand ist darin. #sprecher:erzaehler #schwenk:wr33Fabrikruine
     -> END
 }
 ~ zahnradGefunden = true
-Eine Fabrik aus rotem Stein, und niemand ist darin. Fenster ohne Glas. #sprecher:erzaehler #schwenk:wr12Fabrikruine
+Eine Fabrik aus rotem Stein, und niemand ist darin. Fenster ohne Glas. #sprecher:erzaehler #schwenk:wr33Fabrikruine
 Aus dem Schornstein wächst ein Baum. #sprecher:erzaehler
 Am Zaun liegt ein Zahnrad, so groß wie eine Hand. #sprecher:erzaehler #schwenk:held
 ~ gibFund("zahnrad")
@@ -367,8 +368,8 @@ Auf dem Zettel an der Tür streicht er „Wirklich“ durch. #sprecher:erzaehler
 -> END
 
 === aussicht_tal ===
-Unter dir zieht der Kanal breit und langsam nach Süden. #sprecher:erzaehler
-Ironwood liegt hinter dem Dunst. Von dort kommt ab und zu ein tiefes Fauchen. #sprecher:erzaehler
+Unter dir zieht der Kanal breit und langsam vorbei. #sprecher:erzaehler
+Im Süden, hinter dem Dunst, liegt Ironwood. Von dort kommt ab und zu ein tiefes Fauchen. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Ereignis „Die Brückenbauern“
@@ -380,7 +381,7 @@ Ironwood liegt hinter dem Dunst. Von dort kommt ab und zu ein tiefes Fauchen. #s
     -> kreidespringer_geloest
 }
 // Befund des Autors 15 (9.12.2026): Der Springer liegt auf der anderen Kanalseite, gegenüber der Brücke.
-Auf der anderen Kanalseite, gegenüber der Brücke, ist ein Springer aus Kreide aufs Pflaster gezeichnet. Darunter, kleiner: #sprecher:erzaehler
+Auf dem Kai, gegenüber der Brücke, ist ein Springer aus Kreide aufs Pflaster gezeichnet. Darunter, kleiner: #sprecher:erzaehler
 „Weiß: König g1, Turm d1. Schwarz: König g8, Bauern f7, g7 und h7.“ #sprecher:erzaehler
 „Weiß am Zug. Ein Zug, und es ist vorbei.“ #sprecher:erzaehler
 „Der Zug ist das Wort.“ #sprecher:erzaehler
@@ -416,10 +417,10 @@ Ganz unten ein kleiner Pfeil, daneben: „Raststätte“. #sprecher:erzaehler
 {gefundenKreide1 == false:
     // Spieltest P6 Akt 2 (8.12.2026): Nach der Nadel in Ironwood sind die Klapptische weggeräumt
     // (Fassung ohne-tische, orte.json); Dime spielt dann im Stehen.
-    {nadelIronwood >= 1:Unter der Brücke steht ein Mann mit Schiebermütze. Die Klapptische hat er für den Winter weggeräumt, das Reden nicht.|Unter der Brücke stehen drei Klapptische. Ein Mann mit Schiebermütze redet, ohne Luft zu holen.} #sprecher:erzaehler
+    {nadelIronwood >= 1 and nadelDesertSprings < 1:Am Kai bei der Brücke steht ein Mann mit Schiebermütze. Die Klapptische hat er für den Winter weggeräumt, das Reden nicht.|Am Kai bei der Brücke stehen drei Klapptische. Ein Mann mit Schiebermütze redet, ohne Luft zu holen.} #sprecher:erzaehler
     Zehn Cent die Partie, drei Minuten, zwei Sekunden dazu, und die Eröffnung such ich aus. Aber erst das Wort. #sprecher:dime #stimmung:laechelt
     // Plausibilität Akt 2 (11.12.2026): Der Kreidespringer (kreide1) ist auf dem Pflaster gegenüber, nicht am Pfeiler.
-    Das Wort steht drüben auf dem Pflaster, gegenüber der Brücke, wenn man richtig hinschaut. Die meisten schauen nicht richtig. #sprecher:dime #stimmung:laechelt
+    Das Wort steht da drüben auf dem Pflaster, wenn man richtig hinschaut. Die meisten schauen nicht richtig. #sprecher:dime #stimmung:laechelt
     -> END
 }
 {dimeSpielt and ausgangWegRivertonIronwoodDime != "":
@@ -427,12 +428,12 @@ Ganz unten ein kleiner Pfeil, daneben: „Raststätte“. #sprecher:erzaehler
 }
 // Lektorat 19.11.2026: Nach „Nicht jetzt“ stellt er sich nicht noch einmal vor.
 {dimeGetroffen:
-    Da bist du ja wieder. Die Uhr steht noch. #sprecher:dime #stimmung:laechelt
+    Da bist du ja wieder. {nadelIronwood >= 1 and nadelDesertSprings < 1:Die Uhr hab ich in der Tasche.|Die Uhr steht noch.} #sprecher:dime #stimmung:laechelt
     -> spielen
 }
 ~ dimeGetroffen = true
 „Td8“? Richtig. #sprecher:dime #stimmung:lacht
-{nadelIronwood >= 1:Komm her.|Setz dich.} #sprecher:dime #stimmung:lacht
+{nadelIronwood >= 1 and nadelDesertSprings < 1:Komm her.|Setz dich.} #sprecher:dime #stimmung:lacht
 Ich bin Dime, wie die Münze, und ich verliere nie. #sprecher:dime #stimmung:lacht
 Fast nie. Na gut, manchmal. Ich übertreibe gern. #sprecher:dime #stimmung:lacht
 {gefundenSpurPM1:
@@ -516,11 +517,11 @@ Am Brückenfuß hängt ein kleiner Fink aus Blech. Darunter, im Spalt zwischen z
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt dale zu manchen Stunden
-// woanders hin (Bank unter einer Pappel am Kanal, nachts unter der Laterne an der Haltestelle);
+// woanders hin (Bank bei einer Birke am Kanal, nachts unter der Laterne an der Haltestelle);
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dale_unterwegs ===
-{hierKarte == "wegRivertonIronwood.scheune": Mr. Dale steht in der Scheune bei den Strohballen und kaut einen Halm.|{ablauf == "nacht": Mr. Dale sitzt unter der Laterne an der Haltestelle und kaut einen Halm, als wartete er auf einen Bus, der nicht mehr kommt.|Mr. Dale sitzt auf einer Bank unter einer Pappel am Kanal und kaut einen Halm.}} #sprecher:erzaehler
+{hierKarte == "wegRivertonIronwood.scheune": Mr. Dale steht in der Scheune beim Heu und kaut einen Halm.|{ablauf == "nacht": Mr. Dale sitzt unter der Laterne an der Haltestelle und kaut einen Halm, als wartete er auf einen Bus, der nicht mehr kommt.|Mr. Dale sitzt auf einer Bank bei einer Birke am Kanal und kaut einen Halm.}} #sprecher:erzaehler
 {wetter == "schnee":Unter dem Schnee schläft das Beet. Im Frühjahr wächst es wieder, auch wenn ich nicht hinsehe.|Das Beet wächst auch, wenn ich nicht hinsehe. Sagt man.} #sprecher:dale #stimmung:nachdenklich
 -> END
 
@@ -530,13 +531,13 @@ Am Brückenfuß hängt ein kleiner Fink aus Blech. Darunter, im Spalt zwischen z
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === brueckenbauern_unterwegs ===
 Dime sitzt auf der Bank an der Haltestelle am Kanal, die Schiebermütze tief in der Stirn, und redet mit einer Taube. #sprecher:erzaehler
-Die Tische unter der Brücke haben Feierabend. Ich nicht, ich rede noch. #sprecher:dime #stimmung:lacht
+{nadelIronwood >= 1 and nadelDesertSprings < 1:Die Tische sind weggeräumt. Ich nicht, ich rede noch.|Die Tische an der Brücke haben Feierabend. Ich nicht, ich rede noch.} #sprecher:dime #stimmung:lacht
 -> END
 
 === brueckenbauern_feierabend ===
 // Strenge Nachprüfung Akt 2 (8.12.2026): Der Auslöser unter der Brücke läuft auch, wenn Dime nach
 // seinem Tagesablauf am Kanalweg sitzt (ab 18 Uhr). Dann ist er hier nicht.
-Unter der Brücke ist niemand. Abends sitzt Dime am Kanalweg und redet mit den Tauben. #sprecher:erzaehler
+Am Kai ist niemand. Abends sitzt Dime am Kanalweg und redet mit den Tauben. #sprecher:erzaehler
 -> END
 
 // Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix

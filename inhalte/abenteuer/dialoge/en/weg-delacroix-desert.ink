@@ -78,7 +78,7 @@ It's pleasant. #sprecher:ambrose #stimmung:still
 
 === tafel ===
 {wegDelacroixDesertTafelBestanden:
-    Someone has drawn a little cactus in chalk on the trail sign. Below it: “Solved.” #sprecher:erzaehler
+    Under the chalk cactus on the trail sign it now says: “Solved.” #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
@@ -102,7 +102,7 @@ On the timetable: desert train to Port Delacroix. The next train takes you back 
 // Kapitel 41 (Roman): Mira spielt gegen sich selbst und opfert die Dame. Ambrose merkt, wie er
 // klingt (wie vor dem Tablet), und entschuldigt sich. Musik: Miras Motiv; Echo auf den Stimmen.
 {miraSteinGesehen:
-    The flat stone is empty. In the dust you can still see the imprint of a board. #sprecher:erzaehler
+    The flat stone is empty. Mira took her board with her. #sprecher:erzaehler
     -> END
 }
 ~ miraSteinGesehen = true
@@ -164,11 +164,11 @@ She tucks the board under her arm and runs off barefoot across the hot sand. #sp
     The wind whistles through the rock arch. Farther down the canyon stands the old railroad bridge. #sprecher:erzaehler
     -> END
 - not miraSteinGesehen:
-    The rock arch casts a short shadow. It's still early in the day. #sprecher:erzaehler
+    The rock arch stands there in silence. A gate without a wall. #sprecher:erzaehler
     Farther back in the canyon, chess pieces clatter. #sprecher:erzaehler
     -> END
 - not brueckeHollowayGesehen:
-    The rock arch casts a short shadow. It only glows in the evening, Mrs. Holloway said. #sprecher:erzaehler
+    The rock arch stands there in silence. It needs a low sun to glow. #sprecher:erzaehler
     Until then she needs help, back on the canyon path. #sprecher:erzaehler
     -> END
 }
@@ -310,7 +310,7 @@ Between two stones lies a lizard skin, thin as paper and completely whole. #spre
 {nietenCanyonGefunden: -> nieten_ambrose}
 ~ nietenCanyonGefunden = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 12): Die Brücke liegt nicht unter dem Bogen und überspannt einen Einschnitt, keine Schlucht.
-A bridge crosses a cut in the rock. Black iron, nothing but triangles. #sprecher:erzaehler #schwenk:dd6Bruecke1879
+A bridge crosses a cut in the rock. Red iron, nothing but triangles. #sprecher:erzaehler #schwenk:dd6Bruecke1879
 On every rivet, small and neat: J. H. #sprecher:erzaehler #bild:platte_1879
 On the pier, cast into a plate: 1879. #sprecher:erzaehler
 ~ gibFund("nietenCanyonbruecke")
@@ -442,7 +442,7 @@ A square is burned into its base. #sprecher:erzaehler
     ~ sternwarteOffen = true
     The lantern reveals the narrow path through the scree. Up on the rocky outcrop a white dome shimmers. #sprecher:erzaehler
 - not versoehnungGesehen:
-    Scree lies across the path leading up. With the quarrel on your mind, you don't want to climb here. #sprecher:erzaehler
+    Scree lies on the path leading up. With the quarrel on your mind, you don't want to climb here. #sprecher:erzaehler
 - else:
     The path to the outcrop climbs steeply through the scree, and it will be night up there. Without a light for the way back it's too dangerous. #sprecher:erzaehler
 }

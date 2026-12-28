@@ -43,7 +43,7 @@ My rowboat has to come ashore for the winter. But it hangs on four ropes, and if
 === henrik_tipp ===
 See the pin in the middle? That one holds up all the others. #sprecher:henrik #stimmung:laechelt
 If it falls, they all fall. #sprecher:henrik #stimmung:laechelt
-The boat is at the quay next to the boathouse. #sprecher:henrik #stimmung:laechelt
+The boat is at the quay above the lock, in front of the shipyard shed. #sprecher:henrik #stimmung:laechelt
 -> END
 
 === henrik_wartet ===

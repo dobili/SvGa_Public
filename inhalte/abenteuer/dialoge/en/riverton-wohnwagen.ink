@@ -52,7 +52,7 @@ Put it somewhere people play. #sprecher:slick #stimmung:nachdenklich
 // Gutachten K2.3: kein Spruch-Tutorial an der stillsten Stelle. Die Grübelfalle gibt nach dem Roman
 // erst Rosie in Silicon Bay (Mr. Odums Karte, Kapitel 31).
 It's cold and heavy. #sprecher:erzaehler #pause:2
-There's already a barrier in front of the pavilion. They're stacking crates beside it. #sprecher:slick #stimmung:bitter
+There's already a barrier in front of the pavilion. Inside they're stacking crates. #sprecher:slick #stimmung:bitter
 * [Go outside]
 - Wait. Help me pack the cans. They're coming with me, wherever I go. #sprecher:slick #stimmung:nachdenklich
 // Probelauf act 2 (23.12.2026): the box stands in the room, Slick and the hero on either side of it;
@@ -65,7 +65,7 @@ By the time the last can is in the box, it's dark outside. Slick tapes the box s
 // Kapitel 22, Schluss: draußen am Fluss. Ambrose will zum ersten Mal wirklich eine Antwort.
 === slick_fluss ===
 // Gutachten K2.4 und K2.5: drei Schläge mit Stille; Ambrose antwortet in keinem Zweig.
-Outside, the river runs black under the bridge. Up in the park the lights are on, in twelve places now. #sprecher:erzaehler #musik:aus #geraeusch:fluss #uhr:abend
+Outside the window the river runs past, black. Up in the park the lights are on, in twelve places now. #sprecher:erzaehler #musik:aus #geraeusch:fluss #uhr:abend
 Slick is right. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 He's right, and it's a wrong, and I'd like to tell the city council something you don't say in front of children. #sprecher:ambrose #stimmung:bitter
 And still the tables play better than he does. #sprecher:ambrose #stimmung:nachdenklich

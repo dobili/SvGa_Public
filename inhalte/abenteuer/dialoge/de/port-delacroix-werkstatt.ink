@@ -161,11 +161,11 @@ Du musst lachen. {versoehnungGesehen:Ambrose auch.|Es ist das erste Mal seit der
 === celeste_angebot ===
 // Lektorat 20.11.2026: Nach „Noch nicht“ läuft die Einleitung nicht noch einmal.
 {celesteAngebotGesehen:
-    Céleste hat den Hocker schon an die Werkbank gezogen. #sprecher:erzaehler
+    Céleste wartet schon am Tisch neben dem Laptop. #sprecher:erzaehler
     -> wahl
 }
 ~ celesteAngebotGesehen = true
-Céleste sieht auf den Hocker. {abschiedGesehen:Du hast Junos Reisebrett aufgeklappt|Du hast den Geigenkasten aufgemacht}, ohne es zu merken. #sprecher:erzaehler
+Céleste sieht auf deine Hände. {abschiedGesehen:Du hast Junos Reisebrett aufgeklappt|Du hast den Geigenkasten aufgemacht}, ohne es zu merken. #sprecher:erzaehler
 {not abschiedGesehen:Das sieht cool aus. Das ist ja richtig alt. #sprecher:celeste #stimmung:ueberrascht}
 Darf ich? #sprecher:celeste #stimmung:ueberrascht
 {not abschiedGesehen:Sie fährt mit dem Finger über die Buchstaben am Rand: A. W. 1857. Sie hat sein Kinn, und die Hände. #sprecher:erzaehler}
@@ -345,7 +345,7 @@ Und deren Tochter. Bis zu einer alten Frau, die es sechzig Jahre abgestaubt hat.
 - fotoAmbroseGesehen:
     Das ovale Foto: ein junger Mann im Rock mit hohem Kragen, vor ihm ein Schachbrett. Er kann es kaum erwarten, dass das Stillsitzen vorbei ist. #sprecher:erzaehler
 - angesehenFotoWand:
-    Das Foto hängt schief. {henriGetroffen:Henri weiß sicher, wer darauf ist.|Der Klavierbauer weiß sicher, wer darauf ist.} #sprecher:erzaehler
+    Das Foto ist blass. {henriGetroffen:Henri weiß sicher, wer darauf ist.|Der Klavierbauer weiß sicher, wer darauf ist.} #sprecher:erzaehler
 - else:
     ~ angesehenFotoWand = true
     An der Wand hängt ein altes Foto in einem ovalen Rahmen, braun und blass. {henriGetroffen:Henri weiß sicher, wer darauf ist.|Der Klavierbauer weiß sicher, wer darauf ist.} #sprecher:erzaehler

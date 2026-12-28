@@ -31,7 +31,7 @@ from typing import TYPE_CHECKING
 
 from pipeline.abenteuer.baumkrone import ist_herbstbaum, ist_warm
 from pipeline.abenteuer.kartentiled import JAHRESZEITEN
-from pipeline.abenteuer.wintersorte import sorte
+from pipeline.abenteuer.wintersorte import nadelgruen, sorte
 
 if TYPE_CHECKING:
     # Pillow nur für die Bildfunktionen: jahreszeit.py braucht hier bloß Konstanten, und die CI
@@ -273,6 +273,7 @@ def faerbe(wie: str, zeit: str, breite: int, hoehe: int, pixel: list, dach: Dach
         return kahlschnee(breite, hoehe, pixel)
     if wie == "busch" and max(hoehe, breite) >= HECKE_STRECKUNG * min(hoehe, breite):
         return heckenschnee(breite, hoehe, pixel)
+    pixel = nadelgruen(pixel) if wie == "nadelbaum" else pixel
     return schneekappen(breite, hoehe, pixel, wie != "sonst")
 
 

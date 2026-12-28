@@ -5,6 +5,8 @@ Name. Dieselbe Regel steht in ``app/src/abenteuer/oberwelt/jahreszeitfarben.ts``
 beide. Aus ``winter.py`` herausgelöst am 27.12.2026 (Dateien unter 400 Zeilen).
 """
 
+import colorsys
+import math
 import re
 
 HECKE = re.compile(r"hecke|busch", re.I)
@@ -28,3 +30,22 @@ def sorte(name: str, art: str | None) -> str:
     if SCHILD.search(name):
         return "schild"
     return "haus" if art in ("gebaeude", "haus") else "sonst"
+
+
+# Farbtöne gelbgrüner Nadeln: Der Stamm liegt darunter, darüber gilt es schon als Grün. Wie nadelgruen.ts.
+NADEL_AB, NADEL_BIS, NADEL_SAETTIGUNG = 0.115, 0.17, 0.15
+ROT_ANTEIL = 0.95  # Rot danach am Farbumfang: Farbton 0,175, Helligkeit und Sättigung bleiben
+
+
+def nadelgruen(pixel: list) -> list:
+    """Gelbgrüne Nadeln eines Nadelbaums vor der Winterfärbung ins Grüne rücken.
+    Warum: Die Färbung hielt die Kiefer in Riverton für Rinde und bleichte sie aus (28.12.2026).
+    Beispiel: (170, 150, 60) → (165, 170, 60)."""
+    neu = []
+    for r, g, b, a in pixel:
+        h, _, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+        if a and NADEL_AB < h <= NADEL_BIS and s > NADEL_SAETTIGUNG:
+            hell = max(r, g)
+            r, g = math.floor(b + (hell - b) * ROT_ANTEIL + 0.5), hell
+        neu.append((r, g, b, a))
+    return neu

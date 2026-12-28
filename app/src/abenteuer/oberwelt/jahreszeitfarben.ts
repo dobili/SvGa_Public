@@ -18,6 +18,7 @@ import type Phaser from "phaser";
 import { kronenmaske } from "./baumkrone";
 import type { Teilchenart } from "./teilchen";
 import { toeneWasserDaten, wassertonDer } from "./wasserpalette";
+import { nadelgruen } from "./nadelgruen";
 import {
   type Dachangabe,
   dachschnee,
@@ -237,6 +238,7 @@ export function faerbeDaten(
       kahlschnee(d, breite, hoehe);
     } else {
       const lang = Math.max(hoehe, breite) >= HECKE_STRECKUNG * Math.min(hoehe, breite);
+      if (sorte_ === "nadelbaum") nadelgruen(d);
       faerbeMoebelDaten(d, breite, hoehe, sorte_ === "busch" && lang, fein, sorte_ !== "sonst");
     }
     return;

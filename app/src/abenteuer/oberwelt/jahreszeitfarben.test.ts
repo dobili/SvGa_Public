@@ -13,6 +13,7 @@ import {
   jahreszeitDer,
   sorte,
 } from "./jahreszeitfarben";
+import { nadelgruen } from "./nadelgruen";
 import { dachende, dachschnee } from "./winter";
 
 const BREITE = 24;
@@ -168,5 +169,14 @@ describe("Offene Halle im Schnee (Pavillon Riverton, 22.12.2026)", () => {
     expect([...bild.slice(4, 8)]).toEqual(metall);
     expect([...bild.slice(8, 12)]).toEqual(holz);
     expect([...bild.slice(12)]).toEqual([0, 0, 0, 0]);
+  });
+});
+
+describe("nadelgruen", () => {
+  it("gelbgrüne Nadeln werden Wintergrün statt beige, der Stamm bleibt braun", () => {
+    // Kiefer in Riverton (28.12.2026); dieselben Werte prüft test_abenteuer_winter.py.
+    const daten = new Uint8ClampedArray([170, 150, 60, 255, 130, 90, 60, 255]);
+    nadelgruen(daten);
+    expect([...daten]).toEqual([165, 170, 60, 255, 130, 90, 60, 255]);
   });
 });

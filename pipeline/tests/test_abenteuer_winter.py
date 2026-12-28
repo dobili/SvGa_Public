@@ -373,3 +373,14 @@ def test_kahler_baum_im_schnee_wie_in_der_app():
     assert faerbe("kahl", "winter_mild", breite, hoehe, pixel) == faerbe(
         "pflanze", "winter_mild", breite, hoehe, pixel
     )
+
+
+def test_gelbgruene_nadeln_werden_wintergruen_statt_beige():
+    """Kiefer in Riverton (28.12.2026): Nadeln sind keine Rinde, der Stamm bleibt braun."""
+    from pipeline.abenteuer.winter import KAPPE_WEISS, faerbe, winterlaub
+    from pipeline.abenteuer.wintersorte import nadelgruen
+
+    nadel, stamm = (170, 150, 60, 255), (130, 90, 60, 255)
+    assert nadelgruen([nadel, stamm]) == [(165, 170, 60, 255), stamm]
+    baum = faerbe("nadelbaum", "winter", 1, 10, [nadel] * 10)
+    assert baum[0] == (*KAPPE_WEISS, 255) and baum[9] == (*winterlaub(165, 170, 60), 255)

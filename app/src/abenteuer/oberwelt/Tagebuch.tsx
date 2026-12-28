@@ -147,6 +147,7 @@ export function Tagebuch({
               id={seitenId(seite)}
               role="tabpanel"
               aria-labelledby={reiterId(seite)}
+              tabIndex={0} // Tastatur: Das Blatt lässt sich auch ohne Knopf darin rollen (axe).
               className="abenteuer-buch-seite"
               hidden={seite !== offen}
               data-testid={`abenteuer-tagebuch-seite-${seite}`}

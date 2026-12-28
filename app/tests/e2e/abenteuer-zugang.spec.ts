@@ -78,7 +78,13 @@ function unsichtbareKnoepfe(mindestens: number): string[] {
     // Brett, ein leeres Feld bleibt leer. Ihre Namen prüft axe.
     if (/^[a-h][1-8](,|$)/.test(name)) continue;
     const text = (knopf.innerText || "").trim();
-    const bild = knopf.querySelector("svg, img, canvas") || stil.backgroundImage !== "none";
+    // Pixelsymbole der Menüs (ui/Symbol.tsx) sind Ausschnitte eines Bogens als Hintergrundbild.
+    const symbol = [...knopf.querySelectorAll(".spielsymbol")].some(
+      (e) =>
+        getComputedStyle(e).backgroundImage.includes("url(") && e.getBoundingClientRect().width > 0,
+    );
+    const bild =
+      symbol || knopf.querySelector("svg, img, canvas") || stil.backgroundImage !== "none";
     if (!text && !bild) {
       funde.push(`leerer Knopf: ${name || knopf.className}`);
       continue;

@@ -220,6 +220,11 @@
   font-size: var(--groesse-klein, 0.9rem);
 }
 
+.abenteuer-buch-seite:focus-visible {
+  outline: 2px solid var(--spiel-gold-tief);
+  outline-offset: 2px;
+}
+
 /* Titel der aufgeschlagenen Seite mit dem Symbol ihres Lesezeichens. */
 .abenteuer-buch-seitentitel {
   display: flex;

@@ -14,6 +14,7 @@
  */
 import { liesPaketJson, paketdateiAlsAdresseOderNull } from "../paket/paketlader";
 import type { Achtrichtung } from "./achtrichtung";
+import { statistenbild, type Belebung } from "./belebung";
 import { bogennameDerAdresse } from "./figurbogen";
 
 /** Rahmen der Radbilder (Breite und Höhe). */
@@ -108,4 +109,23 @@ export async function radbilderFuer(
     held: await radbildZu(held),
     begleiter: Object.fromEntries(paare.filter((p): p is readonly [string, Radbild] => !!p[1])),
   };
+}
+
+/** Radbögen der Radfahrer: Pfad ihres Gehbogens („figuren/statist.radler.png“) → Radbogen. */
+export type Statistenraeder = Readonly<Record<string, Radbild>>;
+
+/**
+ * Die Radbögen aller Statisten mit `rad`; wer keinen hat, fehlt und geht zu Fuß. Eingaben: die
+ * Belebung der Karte und ihre Bilder (Pfad → Adresse des Gehbogens).
+ */
+export async function statistenraederFuer(
+  eintraege: readonly Belebung[],
+  bilder: Readonly<Record<string, string>>,
+  bildZu: (gehbogen: string | undefined) => Promise<Radbild | null> = radbildZu,
+): Promise<Statistenraeder> {
+  const pfade = new Set(eintraege.filter((v) => v.rad).map(statistenbild));
+  const paare = await Promise.all(
+    [...pfade].map(async (pfad) => [pfad, await bildZu(bilder[pfad])] as const),
+  );
+  return Object.fromEntries(paare.filter((p): p is readonly [string, Radbild] => p[1] !== null));
 }

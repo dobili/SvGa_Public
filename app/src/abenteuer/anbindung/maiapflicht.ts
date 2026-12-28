@@ -26,7 +26,8 @@ import {
   pruefeMaia,
   type Ladefortschritt,
 } from "../../app/maiapaket";
-import { mitZeitlimit } from "../paket/ladehilfen";
+import { speicherVoll } from "../../app/datenfluss";
+import { Fortschrittsverteiler, mitZeitlimit } from "../paket/ladehilfen";
 import { SERVER_ZEITLIMIT_MS } from "../paket/paketserver";
 import type { Paketzustand } from "../schnittstelle/paket";
 
@@ -89,31 +90,58 @@ export function maiaImHintergrundAus(): boolean {
   return Reflect.get(window, TESTSCHALTER_OHNE_MAIA) === true;
 }
 
-/** Der laufende Ladevorgang von Maia, damit es nicht doppelt lädt. */
-let maiaVorgang: Promise<boolean> | null = null;
+/** Der laufende Ladevorgang von Maia mit seinem Fortschritt, damit es nicht doppelt lädt. */
+let maiaVorgang: {
+  readonly ergebnis: Promise<boolean>;
+  readonly verteiler: Fortschrittsverteiler;
+} | null = null;
+
+/** War beim letzten Laden von Maia der Speicher voll? Neue Versuche kosteten nur Daten. */
+let ohnePlatz = false;
+
+/** Passte Maia beim letzten Versuch nicht mehr auf das Gerät? */
+export function maiaOhnePlatz(): boolean {
+  return ohnePlatz;
+}
+
+/** Ein hängender Vorgang zählt nicht mehr; der nächste Aufruf beginnt neu (aktton.ts). */
+export function vergissMaiaVorgang(): void {
+  maiaVorgang = null;
+}
 
 /**
  * Lädt Maia im Hintergrund, falls es fehlt und Netz da ist (einmal zugleich).
  * Ausgabe: true, wenn Maia danach auf dem Gerät liegt. Netzfehler ergeben false; Geladenes bleibt
- * im Cache, der nächste Aufruf macht weiter.
+ * im Cache, der nächste Aufruf macht weiter. Läuft es schon, hört `fortschritt` ab jetzt mit.
  */
 export function ladeMaiaImHintergrund(
   fortschritt: Ladefortschritt,
   maia: Maiazugriff = MAIA_DER_APP,
 ): Promise<boolean> {
-  maiaVorgang ??= (async () => {
-    if (await maia.geladen()) return true;
-    if (!maia.online()) return false;
-    try {
-      await maia.lade(fortschritt);
-      await maia.melde();
-      return true;
-    } catch (fehler: unknown) {
-      console.warn("Maia nicht nachgeladen", fehler);
-      return false;
-    }
-  })().finally(() => {
-    maiaVorgang = null;
-  });
-  return maiaVorgang;
+  if (!maiaVorgang) {
+    const verteiler = new Fortschrittsverteiler();
+    const dieser = { ergebnis: ladeEinmal(maia, verteiler.melde), verteiler };
+    maiaVorgang = dieser;
+    void dieser.ergebnis.finally(() => {
+      if (maiaVorgang === dieser) maiaVorgang = null;
+    });
+  }
+  maiaVorgang.verteiler.hoere(fortschritt);
+  return maiaVorgang.ergebnis;
+}
+
+/** Ein Ladevorgang von Maia; wirft nie. */
+async function ladeEinmal(maia: Maiazugriff, fortschritt: Ladefortschritt): Promise<boolean> {
+  ohnePlatz = false;
+  if (await maia.geladen()) return true;
+  if (!maia.online()) return false;
+  try {
+    await maia.lade(fortschritt);
+    await maia.melde();
+    return true;
+  } catch (fehler: unknown) {
+    ohnePlatz = speicherVoll(fehler);
+    console.warn("Maia nicht nachgeladen", fehler);
+    return false;
+  }
 }

@@ -77,6 +77,60 @@ export function bisZumFehler(fortschritt: (geladen: number, gesamt: number) => v
 }
 
 /**
+ * Fortschritt eines Ladevorgangs für mehrere Zuhörer. Warum (Befund des Autors, 28.12.2026, „0 %“
+ * blieb stehen): Das Spiel startet das Nachladen kurz nacheinander zweimal (erst ohne, dann mit
+ * Spielstand). Der zweite Lauf hängte sich an den laufenden Vorgang, bekam dessen Fortschritt aber
+ * nie, und die Anzeige stand bei 0 %, bis alles geladen war. Wer später zuhört, bekommt gleich den
+ * letzten Stand. Beispiel: melde(10, 100); hoere(f) → f(10, 100); melde(20, 100) → f(20, 100).
+ */
+export class Fortschrittsverteiler {
+  private readonly hoerer = new Set<(geladen: number, gesamt: number) => void>();
+  private letzter: readonly [number, number] | null = null;
+
+  readonly melde = (geladen: number, gesamt: number): void => {
+    this.letzter = [geladen, gesamt];
+    for (const h of this.hoerer) h(geladen, gesamt);
+  };
+
+  hoere(h: (geladen: number, gesamt: number) => void): void {
+    this.hoerer.add(h);
+    if (this.letzter) h(...this.letzter);
+  }
+}
+
+/** So oft sieht die Wache nach (ms). Gezählt werden Takte: Zeit im Hintergrund zählt nicht mit. */
+const WACHTAKT_MS = 5_000;
+
+/**
+ * Wartet auf `arbeit`, höchstens bis sich `stand` für `fristMs` nicht mehr ändert. Ausgabe: true,
+ * wenn sie fertig wurde, false bei Stillstand (sie läuft weiter, ihr Ergebnis zählt nur noch für sie).
+ * Warum: Abrufe haben ein Zeitlimit (app/datenfluss.ts), der Speicher des Browsers nicht; auf dem
+ * iPhone kommt nach einer Pause im Hintergrund manchmal keine Antwort mehr.
+ */
+export async function bisStillstand(
+  arbeit: Promise<void>,
+  stand: () => number,
+  fristMs: number,
+): Promise<boolean> {
+  let uhr: ReturnType<typeof setInterval> | undefined;
+  const stillstand = new Promise<false>((haengt) => {
+    let zuletzt = stand();
+    let stillMs = 0;
+    uhr = setInterval(() => {
+      const jetzt = stand();
+      stillMs = jetzt === zuletzt ? stillMs + WACHTAKT_MS : 0;
+      zuletzt = jetzt;
+      if (stillMs >= fristMs) haengt(false);
+    }, WACHTAKT_MS);
+  });
+  try {
+    return await Promise.race([arbeit.then(() => true as const), stillstand]);
+  } finally {
+    clearInterval(uhr);
+  }
+}
+
+/**
  * So viele Dateien lädt das Paket gleichzeitig, je nach Protokoll des Servers.
  * Warum (Auftrag „Größe und Startzeit“, 20.11.2026): Das Grundpaket hat rund 900 Dateien, die
  * Hälfte unter 2 KB; bei Mobilfunk-Laufzeit von 60 bis 100 ms kosteten sechs zugleich allein 9 bis

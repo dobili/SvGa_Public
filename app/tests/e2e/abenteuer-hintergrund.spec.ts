@@ -26,6 +26,9 @@ import { MAIA_LAUFZEIT } from "../../src/daten/generiert/maialaufzeit";
 /** So oft fragt der Test den Ladestand ab, um „lädt“ nicht zu verpassen (ms). */
 const ABFRAGE_MS = 20;
 
+/** Prozentzahl, die nur mit dem Fortschritt von Maia zu erreichen ist (Geräusche: etwa ein Viertel). */
+const MITTENDRIN = 50;
+
 /** Satz im Spielmenü, wenn alles auf dem Gerät liegt (de.json, abenteuer.ladestand.vollstaendig). */
 const SPIEL_GELADEN = "Spiel geladen. Musik kommt beim ersten Hören dazu.";
 
@@ -78,6 +81,15 @@ function ladeverlauf(seite: Page): Promise<string[]> {
     const verlauf: unknown = Reflect.get(window, "__tonverlauf");
     return Array.isArray(verlauf) ? verlauf.map(String) : [];
   });
+}
+
+/** Die Prozentzahl der Zeile über dem Spiel (anbindung/Ladestand.tsx), ohne Zeile −1. */
+async function prozent(seite: Page): Promise<number> {
+  const text = await seite
+    .getByTestId("abenteuer-ladestand")
+    .textContent({ timeout: 500 })
+    .catch(() => null);
+  return Number(/(\d+) %/.exec(text ?? "")?.[1] ?? -1);
 }
 
 /** Öffnet das Spielmenü und prüft den Satz zum Ladestand. */
@@ -154,4 +166,40 @@ test("Maia im Hintergrund: Neuladen mitten im Laden, keine losen Fehler, danach 
     WEBKIT_ABBRUCH.test(fund) || (nummer < beimNeuladen && WEBKIT_ABGEBROCHENER_ABRUF.test(fund));
   const lose = browserName === "webkit" ? funde.filter((f, i) => !erwartet(f, i)) : funde;
   expect(lose).toEqual([]);
+});
+
+test("Maia im Hintergrund: Neues Spiel mitten im Laden, die Anzeige bleibt nicht bei 0 %", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "Gedrosseltes Netz über das Protokoll von Chromium");
+  test.slow();
+  test.info().setTimeout(test.info().timeout + PAKET_FRIST_MS);
+  // Erster Besuch: Spielpaket laden, Maia lädt danach langsam im Hintergrund.
+  await starteImBrowser(page, { weitermachen: true });
+  await page.goto("/app/#abenteuer");
+  await ohneHauptmenue(page);
+  const laden = page.getByTestId("abenteuer-start").getByTestId("abenteuer-laden");
+  await startbildWeg(page, laden);
+  await laden.click();
+  const netz = await page.context().newCDPSession(page);
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.dataset.abenteuerTon ?? ""), {
+      timeout: PAKET_FRIST_MS,
+      intervals: [ABFRAGE_MS],
+    })
+    .toBe("laedt");
+  await netz.send("Network.enable");
+  await netz.send("Network.emulateNetworkConditions", {
+    offline: false,
+    latency: 20,
+    downloadThroughput: 2_000_000,
+    uploadThroughput: 1_000_000,
+  });
+  await expect.poll(() => prozent(page), { timeout: 60_000 }).toBeGreaterThan(0);
+  // Jetzt beginnt das Spiel: Mit der gewählten Figur startet das Nachladen ein zweites Mal.
+  await page.getByTestId("abenteuer-spielen").click();
+  await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 60_000 });
+  // Vorher blieb die Zahl nach den Geräuschen stehen (0 bis 25 %), bis Maia ganz da war.
+  await expect.poll(() => prozent(page), { timeout: 90_000 }).toBeGreaterThan(MITTENDRIN);
 });

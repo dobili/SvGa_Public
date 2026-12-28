@@ -106,6 +106,8 @@ Seit Ende November prüfen eigene Werkzeuge, ob Außenkarten wie Landschaft wirk
   dem der Held sie anspricht.
 - `feuersperre.py` (28.12.2026): Feuerstellen, Öfen, Brunnen, Tränken und Geysire sperren ihren ganzen
   Grundriss, keine stehende Figur ist darin. Der Grundriss steht je Bild in der Tabelle `GRUNDRISSE`.
+- `ausloeserort.py` (28.12.2026): Wo „Ansehen“ oder „Sprechen“ erscheint, steht höchstens ein Feld weiter
+  auch das Ding. Die offenen Stellen stehen unter einer Obergrenze, die nur sinkt.
 - `portraetfigur.py`: Ein Statist mit eigenem Porträt braucht eine eigene Figur.
 - `fahrzeugsperre.py` (27.12.2026): Zwischen Dachkante und Sperre eines Fahrzeugs bleiben höchstens
   20 Pixel frei, sonst stünde der Held im Laderaum. Ältere Prüfungen fragten nur, ob der Fuß

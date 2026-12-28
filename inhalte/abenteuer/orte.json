@@ -8290,7 +8290,8 @@
           "name": "greifarm",
           "karte": "wegPinewoodGhost.tankstelle",
           "art": "dialog",
-          "dialog": "weg-pinewood-ghost.greifarm"
+          "dialog": "weg-pinewood-ghost.greifarm",
+          "aktion": "sprechen"
         },
         {
           "name": "finchBauerE",

@@ -2584,7 +2584,7 @@
   {
    "name": "zustand_der_karte",
    "type": "string",
-   "value": "nadelMapleFalls >= 1 und dinerAbendGesehen"
+   "value": "nadelMapleFalls >= 1 und dinerAbendErlebt"
   },
   {
    "name": "sperren",

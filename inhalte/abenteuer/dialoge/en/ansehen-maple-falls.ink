@@ -63,9 +63,9 @@ VAR versoehnungGesehen = false
     {ersteLektionBesprochen:
         ~ angesehenPizzakarton = true
     }
-    {ersteLektionBesprochen:An empty pizza box on the floor. One slice is missing, and nobody admits to it.|A pizza box on the floor, still closed. It already smells of cheese.} #sprecher:erzaehler
+    {ersteLektionBesprochen:The pizza box on the floor is still warm. One slice is already missing, and nobody admits to it.|A pizza box on the floor, still closed. It already smells of cheese.} #sprecher:erzaehler
     {ersteLektionBesprochen and ambroseDa():
-        In my day we ate off plates. And we put them away afterward. #sprecher:ambrose #stimmung:nachdenklich
+        In my day we ate off plates. And at a table. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
 -> END
@@ -90,7 +90,7 @@ VAR versoehnungGesehen = false
 === kreidebrett ===
 {
 - lilyGeholfen:
-    Next to the chalk board someone has drawn an L, then another and another, all the way to the corner. White, black, white, black. #sprecher:erzaehler
+    Next to the chalk board someone has drawn an L, in orange so it stands out. #sprecher:erzaehler
     {not angesehenKreidebrett and ambroseDa() and not lilyKreideGesehen:
         ~ angesehenKreidebrett = true
         Nine squares in a row. She'll notice when she's ready. #sprecher:ambrose #stimmung:lacht
@@ -175,14 +175,14 @@ VAR versoehnungGesehen = false
 
 === pokalvitrine ===
 {ausgangCapitalArenaFinale == "sieg":
-    The free spot in the trophy case is still waiting. The note in Coach Delgado's handwriting now says: “Trophy being engraved.” #sprecher:erzaehler
+    The trophy case is still waiting. The note in Coach Delgado's handwriting now says: “Trophy being engraved.” #sprecher:erzaehler
     -> END
 }
 {angesehenPokalvitrine:
-    One spot in the trophy case is empty. Next to it, a note in Coach Delgado's handwriting: “Reserved.” #sprecher:erzaehler
+    Behind the glass everything is still empty. A note in Coach Delgado's handwriting: “Reserved.” #sprecher:erzaehler
 - else:
     ~ angesehenPokalvitrine = true
-    The trophy case holds two trophies, both from 1994, engraved “County Chess Champions, Maple Falls School.” #sprecher:erzaehler
+    On top of the trophy case stand two trophies, both from 1994, engraved “County Chess Champions, Maple Falls School.” #sprecher:erzaehler
 }
 -> END
 
@@ -200,10 +200,10 @@ VAR versoehnungGesehen = false
 
 === plakat_zaehlen ===
 {angesehenPlakatZaehlen:
-    At the bottom of the poster, in small letters: Count first, then capture. #sprecher:erzaehler
+    White, arrow, black. Count first, then capture, is probably what it means. #sprecher:erzaehler
 - else:
     ~ angesehenPlakatZaehlen = true
-    A hand-painted poster in big letters: COUNT FIRST. Below it, someone has drawn a whistle in marker. #sprecher:erzaehler
+    A hand-painted poster in big letters: COUNT FIRST. Below it a white box and a black box, with an arrow between them. #sprecher:erzaehler
     {ambroseDa():
         I have no objection to this poster. For once. #sprecher:ambrose #stimmung:laechelt
     }

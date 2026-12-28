@@ -43,7 +43,7 @@ EINZELN: dict[str, str] = {
     "ironwood-aussen:Über den Hallen leuchtet der Himmel orange auf": "Die Hallen des Werks liegen "
     "außerhalb der Karte; das Leuchten zeigt die Tönung (#licht:ironwood).",
     "maple-falls-wohnzimmer:Mama fragt nicht, wie es dir geht": "Die Kamera steht seit zwei Zeilen bei Mama.",
-    "cedar-creek-aussen:Der Flussweg endet an der Bushaltestelle von Cedar Creek": "Kurze Zeile vor "
+    "cedar-creek-aussen:Der Flussweg endet. Vor dir liegt die Hauptstraße": "Kurze Zeile vor "
     "dem Wechsel; die Ankunft selbst läuft als Eingang von Cedar Creek (mittel-4, 25.11.2026).",
     "cedar-creek-aussen:Gegenüber der Bibliothek, auf dem Gehweg, stehen zwei Kinder": "Gemeint sind die "
     "Zwillinge, nicht die Bibliothek; der Held steht höchstens 4 Felder neben ihnen (23.12.2026).",
@@ -132,7 +132,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "cedar-creek-aussen:Rosa klappt das Magnetbrett auf", "cedar-creek-aussen:Das Plakat hängt über",
         "cedar-creek-aussen:Die Haltestelle von Cedar", "cedar-creek-aussen:Mr. Kettering sieht hinüber",
         "cedar-creek-bibliothek:Mrs. Okafor sieht das",
-        "cedar-creek-bibliothek:Jonah sitzt im Club am Brett,",
+        "maple-falls-clubraum:Coach Delgado sucht ein Brett",
         "cedar-creek-drechslerei:Mr. Dunmore sieht den kleinen",
         "cedar-creek-waschsalon:Mr. Boateng nickt, zieht das",
         "cedar-creek-waschsalon:Du stellst den Rucksack auf", "crossroads-aussen:Slick dreht ihn in den",
@@ -161,13 +161,13 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "ironwood-museum:An der Tür hängt ein", "ironwood-museum:Mr. Teague ist da. Achtzig,",
         "ironwood-museum:Die Postsäcke liegen in der",
         "ironwood-museum:Mr. Teague sieht dich über", "lockport-aussen:Ein Tau nach dem anderen, und",
-        "lockport-aussen:Henriks Boot liegt kieloben", "maple-falls-aussen:Juno steht neben einem grünen",
+        "lockport-aussen:Henriks Boot liegt kieloben", "maple-falls-aussen:Juno steht neben ihrem grünen",
         "maple-falls-aussen:Lily sieht dich an, als", "maple-falls-aussen:Auf dem zweiten Stuhl sitzt",
         "maple-falls-aussen:Owen dreht die Karten um.", "maple-falls-clubraum:Coach Delgado sieht von Sams",
-        "maple-falls-clubraum:Sam liegt mit dem Kopf auf", "maple-falls-clubraum:Sam schiebt dir eine Karte",
+        "maple-falls-clubraum:Sam starrt auf das Brett", "maple-falls-clubraum:Sam schiebt dir eine Karte",
         "maple-falls-clubraum:Coach Delgado dreht ihn", "maple-falls-diner:{dinerAbendErlebt:Hector",
         "maple-falls-diner:Ein Gast kommt herein. Hector", "maple-falls-diner:Hector wischt die Theke. Er",
-        "maple-falls-park:Auf der Kante der Halfpipe", "maple-falls-park:Rot-weißes Absperrband vor",
+        "maple-falls-park:Auf der Kante der Halfpipe", "maple-falls-park:Eine rot-weiße Absperrung vor",
         "maple-falls-wohnzimmer:Du stellst dich mit dem Brett",
         "maple-falls-wohnzimmer:Mama lacht. Für einen Moment",
         "maple-falls-wohnzimmer:Am nächsten Nachmittag kommt Mama",
@@ -228,7 +228,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     "gespraech": (
         # Spieltest 8.12.2026 abends: Text an das Bild angepasst, Gesprächspartner im Bild.
         "ironwood-aussen:Ihr spielt Partie um Partie.", "ironwood-aussen:Als die Lampen am Gleis",
-        "maple-falls-aussen:Lily hat ein neues Kreidebrett", "maple-falls-aussen:Ihr spielt mit dem",
+        "maple-falls-aussen:Lily hat ihr Kreidebrett neu", "maple-falls-aussen:Ihr spielt mit dem",
         # Clubkampf (Befund B7, 18.12.2026): Moment mitten in der Partie, Okafor sitzt am Brett gegenüber.
         "cedar-creek-bibliothek:Mrs. Okafor lehnt sich zurück", "maple-falls-aussen:Owen legt drei Karten",
         "cedar-creek-bibliothek:Mrs. Okafor zeigt dir die Nadel", "maple-falls-park:Du reichst Jo die kalte",
@@ -252,7 +252,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-garage:In der Garage ist es still.",
         "desert-springs-garage:Mira zieht die Hand zurück", "ironwood-kantine:Am Tisch am Fenster ist ein",
         "ironwood-kantine:Big Joe hat die Augen", "ironwood-kantine:{feierGesehen:Big Joe reibt",
-        "maple-falls-aussen:Auf dem zweiten Stuhl liegt", "maple-falls-aussen:Carla klingelt zweimal,",
+        "maple-falls-aussen:Der zweite Stuhl ist immer", "maple-falls-aussen:Carla klingelt zweimal,",
         "maple-falls-aussen:Das Fahrrad steht fertig am", "maple-falls-aussen:Mrs. Calloway hebt eine",
         "maple-falls-aussen:Lily schiebt das Plastikpferd", "pinewood-camp-aussen:Er drückt dir einen",
         "pinewood-camp-aussen:Sam springt auf und reißt die",
@@ -350,7 +350,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     "raum": (
         "port-delacroix-turnhalle:Am nächsten Morgen ist die Halle",
         "weg-silicon-delacroix:Die Fähre legt ab. Mama",
-        "maple-falls-diner:„Schachabend im Diner. Wer", "maple-falls-diner:Am Abend ist das Diner voll",
+        "maple-falls-diner:„Schachabend im Diner. Wer", "maple-falls-diner:Am Abend ist Schachabend im",
         "weg-ironwood-silicon:Glas unter den Schuhen. Zwölf", "weg-ironwood-silicon:Die Brücke ist aus Glas.",
         "capital-arena-halle:In der Halle hält jemand die", "capital-arena-halle:Ein Raunen geht durch die",
         "capital-arena-halle:{endeCapitalArenaFinale == \"matt\":Matt.",
@@ -389,7 +389,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     ),
     "gesperrt": (
         "capital-arena-innenstadt:Das Rollgitter ist zu", "lockport-aussen:Das Geländer des Stegs liegt",
-        "maple-falls-park:Hinter der Brücke liegt eine",
+        "maple-falls-park:Ein Stück hinter der Brücke,",
         "riverton-aussen:Ein Wohnwagen am Fluss. Die", "riverton-aussen:Slick ist noch drüben im",
         "riverton-aussen:Ein Holzschuppen neben der", "silicon-bay-aussen:Am Kai liegt eine Fähre nach",
         "weg-desert-summit:Hinter der Tankstelle stehen",

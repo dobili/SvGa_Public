@@ -235,7 +235,7 @@ Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. Bei
 ~ brueckeKanuGesehen = true
 Dex und Mae schieben das Kanu mit dem Kreidebrett ins Wasser. Du kletterst in die Mitte. #sprecher:erzaehler #uhr:14 #szenenbild:brueckeKanuAblegen
 Unter dem Kanu ziehen Fische vorbei. Ihr zählt sie und kommt jedes Mal auf eine andere Zahl. #sprecher:erzaehler #szenenbild:brueckeKanuFische
-Auf der Insel esst ihr Brote und spielt auf dem Kreidebrett am Kanu eine Partie, bis die Wellen die Figuren umwerfen. #sprecher:erzaehler #uhr:16 #szenenbild:brueckeKanuInsel
+Auf der Insel esst ihr Brote und spielt auf dem Kreidebrett im Kanu eine Partie, bis die Wellen die Figuren umwerfen. #sprecher:erzaehler #uhr:16 #szenenbild:brueckeKanuInsel
 Als ihr zurückpaddelt, wird das Licht golden. Vom Ufer her riecht es nach Holzfeuer. #sprecher:erzaehler #uhr:abend #szenenbild:brueckeKanuRueckfahrt
 -> END
 
@@ -525,7 +525,7 @@ Der Steg ragt in den See. Das Wasser ist so klar, dass man die Fische zählen k�
 === kanus ===
 // Pfeilziel (10.12.2026): Die Kanus nehmen {held} auch ohne Bitte am Feuerplatz mit; Dex lädt dann hier ein.
 {ankunftCampGesehen and not brueckeKanuGesehen and not lagerfeuerGesehen: -> kanu_fahrt}
-Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbrett gemalt. #sprecher:erzaehler
+Zwei Kanus liegen am Ufer, das rote kieloben. In das grüne hat jemand mit Kreide ein Schachbrett gemalt, innen auf den Boden. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)
 
@@ -537,7 +537,7 @@ Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbre
     {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht vor der Blockhütte mit dem Kamin und trinkt Kakao aus einem Blechbecher. #sprecher:erzaehler
     Erst Kakao, dann Pfeife. Um acht geht's los am Platz. #sprecher:ezra #stimmung:froh
 - else:
-    {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht an den Bänken und verteilt Brote an eine Reihe hungriger Kinder. #sprecher:erzaehler
+    {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht an den Bänken und packt Brote für die Kinder aus. #sprecher:erzaehler
     Mittag! Um eins geht's weiter, Kanu und Räuberschach. #sprecher:ezra #stimmung:froh
 }
 -> END

@@ -43,7 +43,7 @@ Their stars are different; the moves are the same. #sprecher:ngata #stimmung:lae
 
 === ngata_angebot ===
 {sterneBestanden: -> END}
-I've collected a few mating patterns, for long nights. Want to solve them? #sprecher:ngata #stimmung:laechelt
+I've collected a few checkmate patterns, for long nights. Want to solve them? #sprecher:ngata #stimmung:laechelt
 + [“Yes, show me.”]
     ~ beginneAufgaben("sternwarte.sterne")
     -> END

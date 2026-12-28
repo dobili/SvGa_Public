@@ -780,7 +780,7 @@ Listen to her, she talks fast. #sprecher:remy #stimmung:neutral
 // Vorher war der Saal leer, obwohl der Text dort Figuren und Trompete hörte.
 === odile_musikhaus ===
 Miss Odile stands between the tables and closes her eyes for a moment. #sprecher:erzaehler
-{~Listen. Pieces and a trumpet. That's how this house has always sounded.|In the evening the hall belongs to everyone. During the day you'll find me in the gym, with the kids.} #sprecher:odile #stimmung:laechelt
+{~Listen. Pieces and a trumpet. That's how this house has always sounded.|In the evening the hall belongs to everyone. During the day I'm in the gym, with the kids.} #sprecher:odile #stimmung:laechelt
 -> END
 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf

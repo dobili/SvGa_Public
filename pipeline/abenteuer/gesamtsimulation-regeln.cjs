@@ -7,7 +7,7 @@ const path = require("path");
 
 const HAUPT = path.resolve(__dirname, "..", "..");
 const APP = path.join(HAUPT, "app", "node_modules", "inkjs");
-const { erfuellt } = require("./bedingung.cjs");
+const { erfuellt, namenIn } = require("./bedingung.cjs");
 const {
   KEIN_FORTSCHRITT,
   nachUhr,
@@ -187,13 +187,28 @@ function storniere(st, stellen = []) {
 }
 
 /**
+ * Nur die Variablen, die in der Bedingung vorkommen, mit denselben Werten wie der ganze Stand samt
+ * Besitz. Warum: Je Bedingung den ganzen Stand zu kopieren (rund tausend Variablen) kostete 70 % der
+ * Rechenzeit; doppelt-lauf.cjs lief nachts ins Zeitlimit und galt als „Abspann: NEIN“ (28.12.2026).
+ * Beispiel: „nadelRiverton > 0 und nicht hatLaterne“ → { nadelRiverton: 1, hatLaterne: undefined }.
+ */
+function genannte(st, wenn) {
+  const eigene = namenIn(wenn).some((n) => n.startsWith("hat"))
+    ? besitzvariablen(st)
+    : standvariablen(st);
+  return Object.fromEntries(
+    namenIn(wenn).map((n) => [n, n in eigene ? eigene[n] : st.vars[n]]),
+  );
+}
+
+/**
  * Ob `wenn` (Bedingung, bedingung.cjs) gilt; Besitz zählt mit wie in der App.
  * Mit `merker` (Map, nur solange sich der Stand nicht ändert, etwa in einer Wegsuche) werden die
  * Variablen einmal zusammengesetzt und die Antworten gemerkt: Das sparte die meiste Rechenzeit.
  */
 function gilt(st, wenn, merker = null) {
   if (!wenn) return true;
-  if (!merker) return erfuellt(wenn, { ...st.vars, ...besitzvariablen(st) });
+  if (!merker) return erfuellt(wenn, genannte(st, wenn));
   if (!merker.has(wenn)) {
     if (!merker.variablen)
       merker.variablen = { ...st.vars, ...besitzvariablen(st) };
@@ -217,10 +232,15 @@ function stehtZumGespraech(st, figur) {
   return true;
 }
 
+/** Was der Stand selbst ergibt, ohne Dinge und Karten: Münzen, Ort und Uhr. */
+function standvariablen(st) {
+  // hierKarte: die Karte unter dem Helden, wie variablenAusBesitz in der App (Ward auf der Bank).
+  return { muenzen: st.muenzen, hierKarte: st.karte, ...uhrvariablen(st) };
+}
+
 /** Variablen aus dem Besitz, beim Öffnen jedes Dialogs neu (regeln/dialogvariablen.ts). */
 function besitzvariablen(st) {
-  // hierKarte: die Karte unter dem Helden, wie variablenAusBesitz in der App (Ward auf der Bank).
-  const v = { muenzen: st.muenzen, hierKarte: st.karte, ...uhrvariablen(st) };
+  const v = standvariablen(st);
   for (const g of st.besitz) v["hat" + gross(g)] = true;
   for (const [k, n] of Object.entries(st.karten))
     v["hatKarte" + gross(k)] = n > 0;

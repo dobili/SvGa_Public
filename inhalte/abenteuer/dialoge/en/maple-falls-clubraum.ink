@@ -109,7 +109,7 @@ VAR versoehnungGesehen = false
 // Eingang des Clubraums (orte.json) beim ersten Betreten nach dem Schulvormittag: Der Held sieht den Raum
 // zum ersten Mal, Juno kommt zu ihm, danach der Coach (Befund des Autors, 23.12.2026).
 === raum_zwoelf ===
-Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #gehe:held>15,11>nebenbei;junoClub>held>nebenbei
+Room 12, ground floor, a view of the flagpole. Six round tables on a red carpet, a board on each one. #sprecher:erzaehler #gehe:held>15,11>nebenbei;junoClub>held>nebenbei
 Trophies from 1994, a poster: COUNT FIRST. #sprecher:erzaehler #schwenk:plakatZaehlen
 ~ raumZwoelfGesehen = true
 // Verifizierer, Teil 115: An der Tür standen alle drei hochkant unter dem Dialogfeld; der Held geht in den Gang.
@@ -126,7 +126,7 @@ Trophies from 1994, a poster: COUNT FIRST. #sprecher:erzaehler #schwenk:plakatZa
     ~ schulVormittagGesehen = true
     In math Juno slides you a note: a chessboard drawn in squares, underneath “Room 12! After the last period!!” #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
     At recess she shows you the way. Twice, in case you forget. #sprecher:erzaehler
-    After the last period: Room 12, ground floor, a view of the flagpole. The desks are pushed together into four islands. #sprecher:erzaehler #klang:schulglocke #uhr:14 #szenenbild:aus
+    After the last period: Room 12, ground floor, a view of the flagpole. Six round tables on a red carpet, a board on each one. #sprecher:erzaehler #klang:schulglocke #uhr:14 #szenenbild:aus
 }
 Line up! Juno, who have you brought me? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen #gehe:coachDelgado>held
 A fourth board, Coach. #sprecher:juno #stimmung:froh #gehe:junoClub>held>nebenbei
@@ -141,7 +141,7 @@ You win the pin against me. #sprecher:coachDelgado #stimmung:laechelt
 * [“What do I have to do?”]
     First the puzzles from Sam and Juno. Then a game against Sam, then one against me. #sprecher:coachDelgado #stimmung:neutral
 - That's the law here, and I'm the police. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
-In the middle of the room a boy sits at a board, his feet up on the chair opposite. He's been listening the whole time without looking over. That's Sam. #sprecher:erzaehler #schwenk:sam
+On the left by the window a boy sits at a board, leaning way back. He's been listening the whole time without looking over. That's Sam. #sprecher:erzaehler #schwenk:sam
 // Lektorat 19.11.2026: Wer das Brett schon angesehen hat (ansehen-maple-falls), liest es nicht zweimal.
 {angesehenBrettOhneDame:The eraser is still standing on d8. #sprecher:erzaehler}
 {not angesehenBrettOhneDame:One of the boards is missing its black queen. An eraser stands in her place. #sprecher:erzaehler}
@@ -167,8 +167,8 @@ She wrote the puzzles down herself. #sprecher:coachDelgado #stimmung:laechelt
 {gespieltSamRevanche() and ausgangMapleFallsClubkampf == "" and not pauseVorClubkampfGesehen: -> pause_vor_clubkampf}
 // Szene 11 nach dem Roman, Kapitel 8, und der Dialogprüfung (VM57 bis VM60). Stimmung:
 // Herzklopfen, das erste echte. Klang: Clubkampf-Thema mit Schlagwerk; die Pfeife liegt auf dem Pult.
-Today one desk is cleared for the match. The room goes quiet. #sprecher:erzaehler #musik:mapleFalls.clubkampf
-The whistle lies on the teacher's desk. #sprecher:erzaehler
+Coach Delgado picks out a board for the two of you. The room goes quiet. #sprecher:erzaehler #musik:mapleFalls.clubkampf
+She puts the whistle in her pocket. #sprecher:erzaehler
 The puzzles are done, and you held your own at Sam's board. Then it's time: you against me, for the club pin. #sprecher:coachDelgado #stimmung:nachdenklich
 One game. I play the way I play; I won't give you anything. #sprecher:coachDelgado #stimmung:nachdenklich
 If you lose, you come back, as often as you like. #sprecher:coachDelgado #stimmung:nachdenklich
@@ -326,7 +326,7 @@ Again? I've got time, and cookies. #sprecher:coachDelgado #stimmung:laechelt
 // Laternen gehen an.
 // Mr. Pratt an der Tür des Clubraums, wenn man ihn vor dem Coach anspricht (mapleFalls.prattClub).
 === pratt_club ===
-The janitor wipes the frame of the trophy case and nods at you. The coach first, his look says. #sprecher:erzaehler
+The janitor wipes the door frame and nods at you. The coach first, his look says. #sprecher:erzaehler
 -> END
 
 === pratt_und_heimweg ===
@@ -385,7 +385,7 @@ I'll tell you where it was good and where it wasn't. Nothing more, for now. #spr
 // Sams Aufgaben erst nach dem ersten Treffen mit dem Coach: Die Quest „Das vierte Brett“ beginnt dort
 // und wartet zuerst auf Sams Reihe; vorher bestanden, hing sie für immer (Chaos-Prüfung, 14.11.2026).
 === sam_vor_dem_coach ===
-In the middle of the room a boy sits at a board, his feet up on the chair opposite, not looking up. #sprecher:erzaehler #schwenk:sam
+On the left by the window a boy sits at a board, not looking up. #sprecher:erzaehler #schwenk:sam
 Coach first. No lineup, no puzzles. #sprecher:sam #stimmung:laechelt
 -> END
 
@@ -416,7 +416,7 @@ Go on, take it. #sprecher:sam #stimmung:laechelt
 === sam_klagt ===
 // Szene 9 nach dem Roman, Kapitel 6, und der Dialogprüfung (VM48 bis VM51).
 ~ samKlagt = true
-Sam has his head down on the table. #sprecher:erzaehler
+Sam is staring at the board as if it had insulted him. #sprecher:erzaehler
 The boss lady got trapped. Again. #sprecher:sam #stimmung:bitter
 That doesn't count, that was bad luck! #sprecher:sam #stimmung:bitter
 How many times was it bad luck? I've got eleven. #sprecher:juno #stimmung:laechelt #gehe:junoClub>held
@@ -515,7 +515,7 @@ Sam is already at his board, setting up the pieces. #sprecher:erzaehler #gehe:he
 
 === sam_partie ===
 {ausgangMapleFallsSamPartie == "niederlage": -> sam_partie_wieder}
-Sam takes his feet off the chair across from him and pushes it toward you with his shoe. #sprecher:erzaehler #schwenk:sam
+Sam points with his chin at the empty chair across from him. #sprecher:erzaehler #schwenk:sam
 Puzzles are puzzles. Nobody sits across from you. #sprecher:sam #stimmung:laechelt
 Whoever wants the coach plays me first. First board. #sprecher:sam #stimmung:laechelt
 * [“Sit down.”]
@@ -618,7 +618,7 @@ And a mate in one, I found that one myself. #sprecher:juno #stimmung:laechelt
 // durch die Tür hinaus (#gehe:…>schule, oberwelt/auftrittsbild.ts).
 A black car pulls up in front of the school. A man gets out, a phone at his ear, a second one in his hand. #sprecher:erzaehler #pause #musik:aus #klang:wagen
 Then he's standing in the doorway and comes in, {rivalin:a girl|a boy} behind him. #sprecher:erzaehler #gehe:haleClub>18,5;victorClub>9,3
-Coach Delgado has zipped her track jacket all the way up. #sprecher:erzaehler #schwenk:coachDelgado
+Coach Delgado crosses her arms. #sprecher:erzaehler #schwenk:coachDelgado
 The man shakes everyone's hand, yours too. He has a friendly, tired face. #sprecher:erzaehler #gehe:haleClub>held
 // Plausibilität Akt 1 (11.12.2026): Kim nennt ihn im Diner „Graham Hale“; hier hört {held} den Namen.
 Graham Hale. Pleased to meet you. #sprecher:grahamHale #stimmung:laechelt
@@ -697,7 +697,7 @@ Luck. That happens once. #sprecher:victor #stimmung:kalt
 // Roman, Kapitel 9 (neu): Der Bildschirm bleibt im Clubraum stehen; Coach Delgado ist verlockt,
 // nicht böse (docs/spiel/19, Abschnitt 3). Ihre Entscheidung fällt in Akt 2. Klang: Konzernmotiv
 // (ein kalter Ton), dann Stille. Danach still wie auf dem Dachboden im Roman: nur Wind.
-Hale's brochure lies on the desk. A screen on it, and the line: “Arrives next week. Free of charge.” #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
+Hale's brochure lies on the desk. A screen on it, and the line: “Arrives first thing tomorrow. Free of charge.” #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
 Coach Delgado turns it face down. She stands in front of it for a while. #sprecher:erzaehler #pause
 Costs nothing at first. #sprecher:coachDelgado #stimmung:ernst
 She says it to nobody. #sprecher:erzaehler
@@ -728,7 +728,7 @@ In your own handwriting, without glitter. #sprecher:erzaehler #klang:tagebuch #s
 ~ schreibeTagebuch("besserWerden")
 -> besprechung_ankuendigen ->
 // Grundsatz des Autors (11.12.2026, hauptweg.py): Der nächste Schritt (Mama, Aufbruch) steht im Text.
-Your phone buzzes. Mom: “Coach Delgado called. Come home, I'm in the living room.” #sprecher:erzaehler #klang:handy
+Your phone buzzes. Mom: “Coach Delgado called. Come home, I'm in the kitchen.” #sprecher:erzaehler #klang:handy
 -> END
 
 === victor_weg ===

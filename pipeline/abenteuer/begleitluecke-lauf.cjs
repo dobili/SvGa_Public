@@ -75,6 +75,21 @@ function stehtHier(welt, st, karte, wer) {
   return sprecherDer(welt, st, karte, objekteJetzt(welt, st, karte), true).has(wer);
 }
 
+/** Der Stand mit eigenen Kopien aller Sammlungen (Objekte, Listen, Mengen), auch der inneren. */
+function eigeneSammlungen(st) {
+  return Object.fromEntries(
+    Object.entries(st).map(([name, wert]) => [name, wert === st.leser ? wert : kopie(wert)]),
+  );
+}
+
+/** Tiefe Kopie aus Mengen, Listen und einfachen Objekten; Funktionen und andere Klassen bleiben. */
+function kopie(wert) {
+  if (wert instanceof Set) return new Set(wert);
+  if (Array.isArray(wert)) return wert.map(kopie);
+  if (wert === null || typeof wert !== "object" || Object.getPrototypeOf(wert) !== Object.prototype) return wert;
+  return Object.fromEntries(Object.entries(wert).map(([name, w]) => [name, kopie(w)]));
+}
+
 /**
  * Eine Probebühne: eigene Welt und ein eigener Stand, auf dem Übergangsdialoge laufen, ohne den
  * Spielverlauf zu ändern. Die Geschichten einer Welt sind fest an einen Stand gebunden
@@ -91,14 +106,13 @@ function probebuehne() {
     waehle: (antworten) => Math.floor(zufall(buehne.st) * antworten.length),
     ende() {},
   };
-  /** Stellt die Bühne auf den Stand `st` und die Karte, mit leeren Zeilen. */
+  /**
+   * Stellt die Bühne auf den Stand `st` und die Karte, mit leeren Zeilen. Alle Sammlungen sind Kopien
+   * (28.12.2026): Partien, Runden und besuchte Orte waren geteilt, jede Probe veränderte den Spielverlauf.
+   */
   buehne.stelle = (st, karte) => {
     Object.assign(buehne.st, {
-      ...st,
-      vars: { ...st.vars },
-      karten: { ...st.karten },
-      besitz: new Set(st.besitz),
-      gesehen: new Set(st.gesehen),
+      ...eigeneSammlungen(st),
       meldungen: new Set(),
       zeitachse: [],
       folgen: {},
@@ -159,20 +173,38 @@ function pruefeUebergang(buehne, st, karte, a) {
     }));
 }
 
-/** Alle Übergänge, die im Stand `st` zu Fuß erreichbar und offen sind (Breitensuche). */
-function offeneUebergaenge(welt, st) {
+/**
+ * Der Stand, mit dem der Held über den Übergang `a` ankommt: nach dessen Dialog und dem Eingang der
+ * Zielkarte. Beispiel: vom Deich nach Port Delacroix → ankunftPortDelacroixGesehen. Bringt der Dialog
+ * ihn selbst fort (Reise), kommt er auf diesem Weg nicht an: der Stand bleibt.
+ */
+function standNachAnkunft(buehne, st, karte, a) {
+  buehne.stelle(st, karte);
+  if (a.dialog && dialog(buehne.welt, buehne.st, a.dialog).reise) return st;
+  buehne.st.karte = a.ziel.karte;
+  const willkommen = eingang(buehne.welt, buehne.st, a.ziel.karte);
+  if (willkommen) dialog(buehne.welt, buehne.st, willkommen);
+  return { ...st, vars: { ...buehne.st.vars } };
+}
+
+/**
+ * Alle Übergänge, die im Stand `st` zu Fuß erreichbar und offen sind (Breitensuche), je mit dem Stand,
+ * den der Held dort hat. Mit `buehne` spielt der Weg dorthin seine Dialoge mit (28.12.2026: Die Prüfung
+ * ging vom Deich nach Port Delacroix und zurück, ohne anzukommen, und vermisste Mama, die dort bleibt).
+ */
+function offeneUebergaenge(welt, st, buehne = null) {
   const gesehen = new Set([st.karte]);
-  const reihe = [st.karte];
+  const reihe = [[st.karte, st]];
   const liste = [];
   while (reihe.length) {
-    const karte = reihe.shift();
+    const [karte, dort] = reihe.shift();
     for (const a of SCHRITTE.wegeVon(welt, karte)) {
       const ziel = welt.karteZuOrt[a.ziel.karte];
-      if (!ziel || ziel.art === "erinnerung" || !gilt(st, a.wenn)) continue;
-      liste.push([karte, a]);
+      if (!ziel || ziel.art === "erinnerung" || !gilt(dort, a.wenn)) continue;
+      liste.push([karte, a, dort]);
       if (gesehen.has(a.ziel.karte)) continue;
       gesehen.add(a.ziel.karte);
-      reihe.push(a.ziel.karte);
+      reihe.push([a.ziel.karte, buehne ? standNachAnkunft(buehne, dort, karte, a) : st]);
     }
   }
   return liste;
@@ -224,8 +256,19 @@ function imOrt(welt, st, karte) {
   return new Set(Object.keys(NAMEN).filter((wer) => karten.some((k) => stehtHier(welt, st, k, wer))));
 }
 
+/**
+ * Was der Held nach einer Reise bei der Ankunft liest (Eingang der Zielkarte), auf der Probebühne.
+ * Beispiel: Ironwood, Kantine → „… mit dem Wagen, Juno auf der Rückbank“: Damit ist Juno genannt.
+ */
+function ankunftszeilen(buehne, st, karte) {
+  buehne.stelle(st, karte);
+  const willkommen = eingang(buehne.welt, buehne.st, karte);
+  if (willkommen) dialog(buehne.welt, buehne.st, willkommen);
+  return buehne.zeilen;
+}
+
 /** Der Mitleser des Spielverlaufs: Wechsel im Gespräch und „wartet“ während des Mitgehens. */
-function mitleser(welt, st, namen, funde) {
+function mitleser(welt, st, namen, funde, buehne) {
   const ziele = zielkarten(welt);
   let offen = null;
   return {
@@ -257,6 +300,7 @@ function mitleser(welt, st, namen, funde) {
       if (!offen) return;
       const bild = kurzbild(st, namen);
       const nach = begleiter(welt, st, folgen?.reise ? folgen.reise.karte : offen.karte);
+      const ankunft = folgen?.reise ? ankunftszeilen(buehne, st, folgen.reise.karte) : [];
       if (folgen?.reise)
         for (const f of reisefunde({
           vor: offen.mit,
@@ -264,7 +308,7 @@ function mitleser(welt, st, namen, funde) {
           dort: imOrt(welt, st, folgen.reise.karte),
           zeilen: offen.zeilen,
           drin: offen.drin || null,
-        }))
+        }).filter((x) => x.art !== "dazu" || !nennt(ankunft, x.wer)))
           merke(
             funde,
             {
@@ -303,21 +347,19 @@ function lauf(startwert, sekunden, funde, abgelaufen = []) {
   const welt = ladeWelt();
   const st = neuerStand(startwert);
   const namen = merker(welt);
-  st.leser = mitleser(welt, st, namen, funde);
-  const staende = new Set();
   const buehne = probebuehne();
+  st.leser = mitleser(welt, st, namen, funde, buehne);
+  const staende = new Set();
   const pruefe = () => {
     const bild = kurzbild(st, namen);
     if (staende.has(bild)) return false;
     staende.add(bild);
-    const offen = offeneUebergaenge(welt, st);
+    const offen = offeneUebergaenge(welt, st, buehne);
     const bekannt = new Set(offen.map(([, a]) => a));
     const licht = mitLaterne(st);
-    const dunkel = offeneUebergaenge(welt, licht).filter(([, a]) => !bekannt.has(a));
-    for (const [karte, a] of offen)
-      for (const f of pruefeUebergang(buehne, st, karte, a)) merke(funde, f, bild);
-    for (const [karte, a] of dunkel)
-      for (const f of pruefeUebergang(buehne, licht, karte, a)) merke(funde, f, bild);
+    const dunkel = offeneUebergaenge(welt, licht, buehne).filter(([, a]) => !bekannt.has(a));
+    for (const [karte, a, dort] of [...offen, ...dunkel])
+      for (const f of pruefeUebergang(buehne, dort, karte, a)) merke(funde, f, bild);
     return false; // weiterspielen
   };
   const frist = Date.now() + sekunden * MILLISEKUNDEN;
@@ -355,4 +397,4 @@ function hauptprogramm(liste) {
 
 if (require.main === module) process.exitCode = hauptprogramm(process.argv.slice(2));
 
-module.exports = { wechsel, nennt, einsteigende, bleibtHier, merker, mitLaterne, herkunft, offeneUebergaenge, probebuehne, pruefeUebergang, schonErzaehlt, lauf, WARTET };
+module.exports = { eigeneSammlungen, wechsel, nennt, einsteigende, bleibtHier, merker, mitLaterne, herkunft, offeneUebergaenge, probebuehne, pruefeUebergang, schonErzaehlt, lauf, WARTET };

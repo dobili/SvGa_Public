@@ -8,7 +8,8 @@
  * Jetzt geht ein Begleiter den Weg wie eine Figur (Kachelweg, Laufbild, Blick am Ziel) und bleibt
  * danach dort stehen („gehalten“): Die Folgeschicht lässt ihn in Ruhe, bis das Gespräch endet
  * (gibBegleiterFrei, aus stehAuf in fuehrungsschicht.ts). Geht er in einen Übergang, blendet er aus
- * und am Gesprächsende wieder ein, wenn er dann noch Begleiter ist.
+ * und am Gesprächsende wieder ein, wenn er dann noch Begleiter ist. Holt ihn ein späteres `#gehe`
+ * desselben Gesprächs zurück, tritt er sichtbar aus der Tür (Ghost Town, Befund des Autors 28.12.2026).
  * Abhängigkeiten: Phaser, fuehrungsschicht.ts (Zugang, freiFuer, ziele), gefuehrterweg.ts,
  * figurbilder.ts, geistfigur.ts, heldkoerper.ts, standlage.ts, stehtiefe.ts, wegregister.ts.
  */
@@ -35,6 +36,12 @@ const GEIST = "begleiter:";
 const MS_JE_KACHEL = 260;
 /** Ausblenden in einem Übergang (ms). */
 const AUSBLENDEN_MS = 400;
+
+/** War der Begleiter hinausgegangen (unsichtbar im Übergang), tritt er zum neuen Weg wieder hervor. */
+function trittHervor(z: Fuehrungszugang, sprite: Phaser.GameObjects.Sprite): void {
+  if (!sprite.name.startsWith(GEFOLGE) || sprite.alpha > 0) return;
+  z.szene.tweens.add({ targets: sprite, alpha: 1, duration: AUSBLENDEN_MS });
+}
 
 /**
  * Der Sprite eines Begleiters: „gefolge:NAME“ oder ein Geist ohne Körper mit diesem Namen (Ambrose
@@ -121,6 +128,7 @@ export function fuehreBegleiter(z: Fuehrungszugang, auftrag: Wegauftrag): Promis
   const blick = blickAuf ? blickZu(ende, blickAuf) : null;
   const gibFrei = reserviere(z.szene, sprite, ende);
   const hinaus = istAusgang(z, auftrag.ziel);
+  if (!hinaus) trittHervor(z, sprite);
   return new Promise<void>((fertig) => {
     let vorher: Feld = start;
     const schritte = weg.map((f) => {

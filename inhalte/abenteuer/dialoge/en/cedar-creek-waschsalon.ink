@@ -62,7 +62,7 @@ The machine's almost done. Are you? #sprecher:boateng #stimmung:laechelt
 === trockner ===
 {
 - not boatengGetroffen:
-    A board is taped to one of the dryers. Next to it, a note: “Please report to the boss.” #sprecher:erzaehler
+    A board is taped to one of the dryers. Next to it, a note: “Please ask the owner.” #sprecher:erzaehler
     -> END
 - trocknerStellungBestanden:
     A new position is already taped to the dryer. For next week. #sprecher:erzaehler
@@ -94,7 +94,7 @@ Until someone attacked too soon. #sprecher:boateng #stimmung:froh
     He smooths out the packing tape. #sprecher:erzaehler #pause:2
 * [Don't ask]
     He smooths out the packing tape and takes his time. #sprecher:erzaehler #pause:2
-- She puts books on shelves. Across the street. #sprecher:boateng #stimmung:laechelt
+- She puts books on shelves. Next door. #sprecher:boateng #stimmung:laechelt
 // Steckbrief von Mrs. Okafor, Zeile 3 (Freitext steckbrief.okafor.lagos, gegner.json).
 ~ schalteSteckbrief("cedarCreek.okafor", 3)
 -> END

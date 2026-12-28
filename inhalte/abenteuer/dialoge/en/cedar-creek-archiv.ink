@@ -93,7 +93,7 @@ Ask the lady with the book upstairs. Good manners demand it. #sprecher:ambrose #
 // im Archiv an der Treppe (cedarCreek.okaforArchiv) und kommt herüber. Die beiden Zeilen vom Weg
 // hinunter spielen beim Betreten des Archivs (eingang, Wunsch des Autors 26.11.: nichts streichen).
 Mrs. Okafor comes over from the stairs. #sprecher:erzaehler #gehe:okaforArchiv>held
-Here I am. Nineteenth century on the left, twentieth on the right. Wherever the floor is dry. #sprecher:okafor #stimmung:laechelt
+Here I am. All the decades in order, the early ones in the top row, the late ones in the bottom row. Just where the floor is dry. #sprecher:okafor #stimmung:laechelt
 * [Get started]
     -> ordnen_wahl
 * [Not now]
@@ -102,10 +102,10 @@ Here I am. Nineteenth century on the left, twentieth on the right. Wherever the 
     -> END
 
 === ordnen_wahl ===
-She reads out the years. “1972.” #sprecher:erzaehler
-* [To the left]
-    No. To the right. #sprecher:okafor #stimmung:laechelt
-* [To the right]
+She reads out the years. “1830.” #sprecher:erzaehler
+* [Bottom row]
+    No. The top one. #sprecher:okafor #stimmung:laechelt
+* [Top row]
     Good. #sprecher:okafor #stimmung:laechelt
 - One box is so soaked that the bottom gives way. Newspapers slide out, brown and soft as autumn leaves. #sprecher:erzaehler
 * [Pick them up]
@@ -113,9 +113,9 @@ She reads out the years. “1972.” #sprecher:erzaehler
 * [Leave them lying]
 - Those are lost. You can't save everything. #sprecher:okafor #stimmung:bitter
 She says it calmly. But she picks up every single one anyway. #sprecher:erzaehler #pause:2
-The last box sits all the way at the back on a shelf. It says “1850 to 1859.” It stayed dry. #sprecher:erzaehler
-* [Set it carefully on the table]
-* [Carry it under the lamp]
+The last box stands at the left end of the bottom row. It says “1850.” It stayed dry. #sprecher:erzaehler
+* [Wipe off the dust]
+* [Look inside, carefully]
 - -> ordnen_fertig
 
 === ordnen_fertig ===
@@ -136,15 +136,15 @@ Her steps on the wooden stairs. Then nothing. #sprecher:erzaehler #pause:2 #gehe
 === karton_1858 ===
 // Plausibilität Akt 1 (11.12.2026): woher eine Zeitung aus New Orleans in einen Keller in Cedar Creek kommt.
 Below the years on the lid, smaller: “Estate of a collector. Chess papers from the South.” #sprecher:erzaehler
-In the box lies a newspaper. Four pages, thin, the print so small it swims before your eyes. #sprecher:erzaehler
-“Crescent City Herald.” A date in October 1858. At the very bottom of the box lies a booklet. #sprecher:erzaehler
+In the box lies an old newspaper, the print so small it swims before your eyes. #sprecher:erzaehler
+“Crescent City Herald.” A date in October 1858. At the very bottom of the box lies a booklet. You put it on the reading table. #sprecher:erzaehler
 -> erzaehlung_1858
 
 === erzaehlung_1858 ===
 // Gutachten K1.8: Hale und die Treppe stehen im Stamm; die Wahlen sind nur Einwürfe.
 ~ erzaehlung1858Gesehen = true
 On the third page, between an advertisement for ship passages and the price of cotton, there's a paragraph. #sprecher:erzaehler
-“Mr. Hale, engineer, defeats Mr. Whitlock in match, four to three.” #sprecher:erzaehler #bild:zeitung1858 #klang:zeitung
+“Mr. Hale, engineer, defeats Mr. Whitlock in their match, four to three.” #sprecher:erzaehler #bild:zeitung1858 #klang:zeitung
 “Mr. Whitlock's sacrifice in the final game will long be discussed. Mr. Hale called it ‘remarkably unnecessary.’” #sprecher:erzaehler #musik:aus #pause:3
 You read it twice. #sprecher:erzaehler
 Put it away. #sprecher:ambrose #stimmung:bitter #pause:2
@@ -164,7 +164,7 @@ That was the misfortune. #sprecher:ambrose #stimmung:bitter
 An engineer, a bridge builder from the North. He played the way you build a bridge. #sprecher:ambrose #stimmung:nachdenklich
 Each stone on top of the last. Nothing superfluous, nothing beautiful. #sprecher:ambrose #stimmung:bitter
 I found him unbearable. #sprecher:ambrose #stimmung:bitter
-In the seventh game I stood to win. A child could have won it. #sprecher:ambrose #stimmung:nachdenklich
+In the seventh game I had a winning position. A child could have won it. #sprecher:ambrose #stimmung:nachdenklich
 Take a pawn and go home. #sprecher:ambrose #stimmung:nachdenklich
 But I saw a sacrifice. A rook, right into the middle of his position. #sprecher:ambrose #stimmung:nachdenklich
 I didn't even know whether it was sound. #sprecher:ambrose #stimmung:nachdenklich
@@ -231,7 +231,7 @@ He wrote back. One word. #sprecher:ambrose #stimmung:bitter
 -> END
 
 === erinnerung ===
-“First American Chess Congress. New York, 1857.” A program booklet with an eagle on the cover. #sprecher:erzaehler #bild:erinnerungNewYork
+“First American Chess Congress. New York, 1857.” A booklet about the congress, with an eagle on the cover. #sprecher:erzaehler #bild:erinnerungNewYork
 {not ambroseDa(): -> allein}
 Ambrose makes a sound you've never heard from him. #sprecher:erzaehler
 I was there. I stood in the third row. #sprecher:ambrose #stimmung:stolz #musik:ambrose.walzer
@@ -257,16 +257,16 @@ Inside is a game, move by move: Paulsen against Morphy. #sprecher:erzaehler
 
 === programmheft_danach ===
 {not erinnerungNewYorkBestanden:
-    The program booklet lies open. The moves are waiting. #sprecher:erzaehler
+    The booklet lies open. The moves are waiting. #sprecher:erzaehler
     -> END
 }
 {newYorkBesprochen:
-    The program booklet. Its corners are soft from handling. #sprecher:erzaehler
+    The booklet from the congress. Its corners are soft from handling. #sprecher:erzaehler
     -> END
 }
 ~ newYorkBesprochen = true
 {not ambroseDa():
-    Morphy sacrifices the queen, and you forget to breathe. You put the booklet back in the box. #sprecher:erzaehler #musik:aus
+    Morphy sacrifices the queen, and you forget to breathe. You put the booklet back on the reading table. #sprecher:erzaehler #musik:aus
     -> END
 }
 He sacrificed his queen, and I forgot to breathe. Three hundred people, and you could have heard a pin drop. #sprecher:ambrose #stimmung:stolz #musik:aus #pause:2
@@ -292,7 +292,7 @@ That is chess. Not all this counting. #sprecher:ambrose #stimmung:laechelt
 {ambroseNenntNamen: -> END}
 ~ ambroseNenntNamen = true
 Above you the clock strikes. You don't count. #sprecher:erzaehler #klang:turmuhr #musik:aus
-You put the program back, the newspaper on top. #sprecher:erzaehler
+You put the booklet back on the reading table and the newspaper in the box. #sprecher:erzaehler
 As you go to close the lid, he says: #sprecher:erzaehler
 {held}. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 // Nach Akt 1 nennt er den Namen auch anderswo (riverton-aussen; Prüfrunde 25.12.2026, N38).

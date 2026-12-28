@@ -119,7 +119,7 @@ Morning! I'll explain everything tomorrow! #sprecher:juno #stimmung:froh
 ~ junoGetroffen = true
 // Er wendet sich ihr zu (25.12.2026): Nach „Du drehst dich um“ stand der Held das ganze Gespräch mit dem
 // Rücken zu Juno; neben ihr geht er mit #gehe:held>juno nicht mehr, er sieht sie nur an.
-{angesprochen:A girl in a yellow jacket, her braid over one shoulder, comes over to you from the bus stop, a notebook held shut with a rubber band under her arm. Her whole face lights up.|At the bus stop stands a girl in a yellow jacket, her braid over one shoulder, with a notebook held shut with a rubber band. Her whole face lights up.} #sprecher:erzaehler #gehe:held>juno
+{angesprochen:A girl in a yellow jacket, her ponytail over one shoulder, comes over to you from the bus stop, a notebook held shut with a rubber band under her arm. Her whole face lights up.|At the bus stop stands a girl in a yellow jacket, her ponytail over one shoulder, with a notebook held shut with a rubber band. Her whole face lights up.} #sprecher:erzaehler #gehe:held>juno
 You're the kid from the Whitlock house! #sprecher:juno #stimmung:froh #schwenk:juno
 Juno Martínez. Two houses down, the one with the red roof. #sprecher:juno #stimmung:laechelt
 Everyone's talking about you. #sprecher:juno #stimmung:laechelt
@@ -201,7 +201,7 @@ Early on Saturday a bicycle bell rings. Juno already has her backpack on. #sprec
     ~ junoFahrradGesehen = true
     // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
     // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes.
-    Juno is standing next to a green bike she borrowed from the neighbor, one hand on the bell{fahrradErhalten:. Your red bike is still behind the house}. #sprecher:erzaehler #klang:fahrradklingel
+    Juno is standing next to her green bike, one hand on the bell{fahrradErhalten:. Your red bike is still behind the house}. #sprecher:erzaehler #klang:fahrradklingel
     I'm not even asking. I'm just coming along. #sprecher:juno #stimmung:froh
     {fahrradErhalten:First we ride our bikes to Cedar Creek, that's where the railroad starts.|The bus takes us to Cedar Creek, that's where the railroad starts.} Then the train to Riverton, bikes are allowed. From there it's along the canal all the way to Ironwood. #sprecher:juno #stimmung:froh
 }
@@ -265,7 +265,7 @@ Room 12, ground floor! Coach Delgado doesn't bite – mostly. #sprecher:juno #st
 
 === lily_kreide_neu ===
 ~ lilyKreideGesehen = true
-Lily has drawn a new chalk board on the sidewalk, bigger than the old one, with eight squares in every row. #sprecher:erzaehler
+Lily has redrawn her chalk board, this time with eight squares in every row. #sprecher:erzaehler
 Your mom said you have until seven. That's enough for three games. #sprecher:lily #stimmung:froh
 * [“Let's go.”]
 - You play with the plastic horse and pebbles instead of pawns. Lily loses the first, wins the second and doesn't want the third, because right now it's such a nice tie. #sprecher:erzaehler
@@ -392,7 +392,7 @@ That's bad for the back. #sprecher:calloway #stimmung:nachdenklich
 Every Sunday she plays chess. Against people she has never seen. #sprecher:calloway #stimmung:laechelt
 By mail. One move, one stamp. #sprecher:calloway #stimmung:laechelt
 She says “plays.” Not “played.” #sprecher:erzaehler #pause
-Nobody ever opened the boxes in the attic. Not even her. #sprecher:calloway #stimmung:nachdenklich
+Nobody has opened the crates in the attic for years. Not even her. #sprecher:calloway #stimmung:nachdenklich
 Then she blinks, as if coming back from far away, and smiles. #sprecher:erzaehler
 You'll be late for school, child. #sprecher:calloway #stimmung:froh
 // Roman: Ambrose schweigt, bis sie außer Hörweite sind.
@@ -415,7 +415,7 @@ You'll be late for school, child. #sprecher:calloway #stimmung:froh
     -> END
 }
 ~ callowayBGesehen = true
-There's a deck of cards on the second chair now. Mrs. Calloway shuffles it without looking. #sprecher:erzaehler
+The second chair is still empty. Mrs. Calloway is shuffling a deck of cards now, without looking. #sprecher:erzaehler
 I hear you took a pin off the teacher. #sprecher:calloway #stimmung:laechelt
 * [“It was close.”]
     Close is good. Close means both sides tried. #sprecher:calloway #stimmung:laechelt
@@ -434,7 +434,7 @@ People who know how to lose. Then she would not have liked me. #sprecher:ambrose
     -> END
 }
 ~ callowayCGesehen = true
-On the second chair sits a boy in a bike helmet, holding five cards like a fan. Owen Fisk from across the street. #sprecher:erzaehler
+On the second chair sits a boy in a red T-shirt, holding five cards like a fan. Owen Fisk from across the street. #sprecher:erzaehler
 I'm teaching him rummy. He's teaching me how to turn up the volume on a phone. #sprecher:calloway #stimmung:froh
 Margaret never played cards. She thought cards were luck, and luck was too loud for her. #sprecher:calloway #stimmung:nachdenklich
 She says “played.” Not “plays” anymore. #sprecher:erzaehler #pause
@@ -461,11 +461,11 @@ The knight, the boy says, always jumps onto the other color. Is that true? #spre
         Then he got it from Lily. And Lily got it from you. #sprecher:calloway #stimmung:froh
         That's how it goes around here. #sprecher:calloway #stimmung:froh
     - else:
-        Then he got it from Lily next door. She knows everything about horses. #sprecher:calloway #stimmung:froh
+        Then he got it from Lily across the street. She knows everything about horses. #sprecher:calloway #stimmung:froh
     }
 * [“Who taught him that?”]
-    {lilyGeholfen:Lily next door. And she says she got it from you.|Lily next door. She knows everything about horses.} #sprecher:calloway #stimmung:froh
-- Since sixty-four I've lived next to a chessboard. Now I'm starting. #sprecher:calloway #stimmung:laechelt
+    {lilyGeholfen:Lily from across the street. And she says she got it from you.|Lily from across the street. She knows everything about horses.} #sprecher:calloway #stimmung:froh
+- Since sixty-four I've lived across from a chessboard. Now I'm starting. #sprecher:calloway #stimmung:laechelt
 Margaret would have laughed. She laughed a lot. #sprecher:calloway #stimmung:laechelt
 Hardly anyone knows that. #sprecher:calloway #stimmung:laechelt
 {ambroseDa():
@@ -494,7 +494,7 @@ Hardly anyone knows that. #sprecher:calloway #stimmung:laechelt
     -> END
 }
 ~ carlaAGesehen = true
-In front of the house with the red roof a girl, {junoGetroffen:older than Juno|a few years older than you}, kneels, tinkering with a bike. #sprecher:erzaehler #schwenk:carla
+In front of the house with the red roof stands a girl, {junoGetroffen:older than Juno|a few years older than you}, next to a bike turned upside down. #sprecher:erzaehler #schwenk:carla
 {junoGetroffen:
     You're Juno's new fourth board? Good luck. #sprecher:carla #stimmung:laechelt
     She'll talk until you drop. #sprecher:carla #stimmung:laechelt
@@ -516,14 +516,14 @@ In front of the house with the red roof a girl, {junoGetroffen:older than Juno|a
     -> END
 }
 ~ carlaBGesehen = true
-The bike stands finished by the fence. Carla is just pushing it out onto the street. #sprecher:erzaehler
+The bike stands finished by the fence. Carla wipes her hands clean. #sprecher:erzaehler
 So? How was the club match? #sprecher:carla #stimmung:laechelt
 * {ausgangMapleFallsClubkampf != "remis"} [“Won. Against the coach.”]
     Really? Against Delgado? #sprecher:carla #stimmung:ueberrascht
 * [“Close.”]
     Against Delgado it's always close. #sprecher:carla #stimmung:laechelt
 - Italian, right? Bishop to c4, and then she just waits for her attack. #sprecher:carla #stimmung:nachdenklich
-She realizes what she just said and gets on the bike. #sprecher:erzaehler
+She realizes what she just said and turns to her bike. #sprecher:erzaehler
 She knows the opening. And the coach. #sprecher:ambrose #stimmung:nachdenklich
 One does not forget what one has loved. #sprecher:ambrose #stimmung:nachdenklich
 -> END
@@ -531,12 +531,12 @@ One does not forget what one has loved. #sprecher:ambrose #stimmung:nachdenklich
 // Stufe C (nach Akt 1): Sie steht von außen am Fenster des Clubraums und schaut zu. Sie geht,
 // wenn man sie anspricht.
 === carla_c ===
-Carla is standing at the club room window, looking in. Inside, two sixth-graders are playing. #sprecher:erzaehler #schwenk:carlaSchule
+Carla is standing in front of the school, looking over at the club room window. Inside, two sixth-graders are playing. #sprecher:erzaehler #schwenk:carlaSchule
 * [“Don't you want to come in?”]
-    Just looking. I gotta go. #sprecher:carla #stimmung:nachdenklich
+    Just looking. I gotta go in a minute anyway. #sprecher:carla #stimmung:nachdenklich
 * [Stand next to her and watch]
-    You watch together. Then she says, “The little one's hanging his bishop.” And leaves. #sprecher:erzaehler
-- Her handprint stays on the window. #sprecher:erzaehler
+    You watch together. Then she says, “The little one's hanging his bishop.” #sprecher:erzaehler
+- Her eyes stay on the window. #sprecher:erzaehler
 -> END
 
 // Stufe D (nach Akt 2): Sie sitzt im Clubraum am Brett mit der fehlenden Dame und bringt Jüngeren
@@ -591,7 +591,7 @@ Does it hop straight now or crooked? Show me again, okay? #sprecher:lily #stimmu
 // schon durch die ganze Stadt läuft (Schule, Juno, Weg nach Cedar Creek).
 ~ einleitungGesehen = true
 Late August. Three days of packing, one long day in the car. #sprecher:erzaehler #bild:einzug_fahrt #musik:aus
-Past the Maple Falls town sign, water is rushing somewhere. #sprecher:erzaehler
+Past the Maple Falls town sign, water is rushing somewhere. #sprecher:erzaehler #bild:einzug_fahrt
 Birch Lane. An old wooden house with a porch, a maple in front whose leaves are already red at the edges. #sprecher:erzaehler #bild:einzug_haus #schwenk:haustuer
 The moving truck stands at the curb with its tailgate open. #sprecher:erzaehler #bild:einzug_haus #schwenk:fz11LkwRechts
 Mom turns off the engine. Then the two of you stand in front of the house. #sprecher:erzaehler #bild:aus #schwenk:held
@@ -603,7 +603,7 @@ And an attic as big as our whole old kitchen. #sprecher:mutter #stimmung:laechel
 * [“Are we staying this time?”]
     This time we're staying. The house is ours now. #sprecher:mutter #stimmung:laechelt
 The bank sees it a little differently. #sprecher:mutter #stimmung:laechelt
-- The movers carry the sofa inside, crooked, like everything today. #sprecher:erzaehler #bild:einzug_sofa
+- The movers carry the sofa inside, lopsided, like everything today. #sprecher:erzaehler #bild:einzug_sofa
 Grab a box, any box. We'll go in together. #sprecher:mutter #stimmung:muede
 -> einleitung_hinein
 
@@ -634,7 +634,7 @@ On the porch you sit all day. In the evening you sit somewhere else, or you turn
 -> calloway
 
 === owen_unterwegs ===
-Owen, the boy from across the street, sits on a bench in the park, his bike helmet on, fanning out five cards. #sprecher:erzaehler
+Owen, the boy from across the street, sits on a bench in the park, fanning out five cards. #sprecher:erzaehler
 He sees you and quickly turns them the right way around. #sprecher:erzaehler
 -> END
 
@@ -648,7 +648,7 @@ Tomorrow at four again. Count first, then capture. I say it so often I could say
 -> END
 
 === carla_unterwegs ===
-{ablauf == "nacht": Carla sits in a booth at the diner, a milkshake in front of her, drawing gears on a napkin.|Carla sits on the park bench at the bus stop, her bike leaning beside her, turning a pedal.} #sprecher:erzaehler
+{ablauf == "nacht": Carla sits in a booth at the diner, a milkshake in front of her, drawing gears on a napkin.|Carla sits on the park bench at the bus stop, wiping the oil off her fingers with a rag.} #sprecher:erzaehler
 Quitting time for the bike. Not quite for me. #sprecher:carla #stimmung:laechelt
 -> END
 

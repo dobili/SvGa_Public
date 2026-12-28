@@ -7,15 +7,20 @@ sichtbar: allgemein durch den nächsten Übergang (app/src/abenteuer/regeln/auft
 ``#gehe`` der Erzählzeile. Ziel und Stand: 0 Befunde.
 """
 
+from types import SimpleNamespace
+
 from pipeline.abenteuer.auftritt import (
+    Fund,
     Kartenlage,
     _ausgangsart,
+    _gehe_auftraege,
     befunde,
     funde,
     gesetzte_variablen,
     kann_kommen,
 )
 from pipeline.abenteuer.auftritt_geprueft import GEPRUEFT
+from pipeline.abenteuer.auftritt_vorbei import begleiter_fort
 
 
 def test_keine_befunde():
@@ -149,3 +154,19 @@ def test_rufname_und_unbekannte():
     ]
     gast = "Ein Gast kommt herein. Hector dreht sich um. #sprecher:erzaehler"
     assert kommt(gast, "Kaffee? #sprecher:hector") == []
+
+
+def test_begleitung_kommt_sichtbar_zurueck():
+    """Ghost Town (Befund des Autors 28.12.2026): Juno ging in den Saloon und stand plötzlich wieder da."""
+    lage = Kartenlage({"saloonTuer": {(5, 5)}}, set())
+
+    def fort(*texte: str) -> list:
+        zeilen = [SimpleNamespace(text=t, knoten="nacht", nummer=i) for i, t in enumerate(texte)]
+        einstieg = SimpleNamespace(dialog="ghost-town-aussen.nacht", karte="k", zeilen=zeilen)
+        einstieg.danach = lambda z: zeilen[z.nummer + 1 :]
+        return begleiter_fort(einstieg, lage, {"juno"}, _ausgangsart, _gehe_auftraege, Fund)
+
+    geht, bleibt = "Mondlicht. #gehe:juno>saloonTuer>nebenbei", "Setz dich. #sprecher:ambrose"
+    assert [f.pruefung for f in fort(geht, bleibt)] == ["begleiter_poppt"]
+    assert fort(geht, bleibt, "Die Tür knarrt. #gehe:juno>held") == []
+    assert fort(geht, '~ reise("a.b", "c")') == []

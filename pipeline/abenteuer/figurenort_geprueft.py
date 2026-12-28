@@ -19,12 +19,6 @@ GEPRUEFT: dict[str, str] = {
         "nicht abschiedGesehen); danach reist die Szene auf den Dachboden"
     ),
     # Prüfung „ort“
-    "ort:wegMapleCedar.tessa:weg-maple-cedar.tessa_b": (
-        "Der Steg am Flussweg ist ihr Laufziel („Bis zum Steg!“), nicht der Ort des Gesprächs."
-    ),
-    "ort:wegMapleCedar.tessaZedern:weg-maple-cedar.tessa_b": (
-        "Wie bei tessa: Der Steg am Flussweg ist ihr Laufziel, nicht der Ort des Gesprächs."
-    ),
     # Prüfung „abschied“
     "abschied:desertSprings.botFrauSommer:desert-springs-aussen.highway_aufbruch": (
         "Gefunden ist die Jahreszeit („Es ist Sommer“), nicht die Läuferin Frau Sommer (Bot-Welle 5); "

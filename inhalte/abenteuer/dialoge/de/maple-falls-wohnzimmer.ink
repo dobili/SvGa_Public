@@ -169,7 +169,7 @@ Die Schule ist die Straße runter. Frag im Clubraum nach Coach Delgado und dem S
 ~ treppeAbendGesehen = true
 Du kommst mit dem alten Brett die Treppe herunter. Auf der neunten Stufe knarrt es. #sprecher:erzaehler #klang:knarren
 Die hat schon geknarrt, als das Haus neu war. #sprecher:ambrose #stimmung:laechelt
-Unten im Wohnzimmer steht Mama zwischen den Kartons und sucht die Schrauben für einen Tisch. #sprecher:erzaehler #schwenk:mutter
+Unten in der Küche steht Mama zwischen den Kartons und sucht die Schrauben für einen Tisch. #sprecher:erzaehler #schwenk:mutter
 -> END
 
 === ankunft ===
@@ -190,7 +190,7 @@ Man gewöhnt sich dran, sagt die Maklerin. Nach einer Woche hört man ihn nicht 
     Ich auch. #sprecher:mutter #stimmung:bitter #pause
 - Mama fragt nicht, wie es dir geht. Dafür bist du ihr dankbar. #sprecher:erzaehler
 Sie schiebt dir mit dem Fuß noch eine Kiste hin. Aus Holz, nicht aus Pappe. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held
-Auf dem Deckel, in steiler, altmodischer Schrift: „Whitlock – nicht wegwerfen.“ #sprecher:erzaehler
+Auf dem Deckel, in steiler, altmodischer Schrift: „Whitlock – nicht wegwerfen.“ #sprecher:erzaehler #bild:kiste_whitlock
 Stand im Flur. Von der Vorbesitzerin. Sie hat hier gewohnt, seit … immer, glaube ich. #sprecher:mutter #stimmung:nachdenklich #bild:aus
 Der Dachboden ist noch voll von ihren Sachen. Deshalb war das Haus so günstig, und alles da oben gehört jetzt uns. #sprecher:mutter #stimmung:nachdenklich
 * [„Und was machen wir damit?“]
@@ -221,7 +221,7 @@ Etwas darin verrutscht, als du sie anhebst. Ein leises hölzernes Klacken, wie K
 // sich ohne Worte; „Weiß steht besser“ (Entscheidung 13.11.2026, roman/akt1_befunde.md, 7).
 // Klang: Bei Mamas Satz setzt die Musik zwei Sekunden aus. Porträt „ertappt“ fehlt noch als Tag.
 // Das Herunterkommen über die knarrende Treppe steht seit dem 19.11.2026 in treppe_abend (Eingang).
-Du stellst dich mit dem Brett neben sie. Mama reißt das flache Paket mit dem Tisch auf und sucht weiter. #sprecher:erzaehler
+Du stellst dich mit dem Brett neben sie. Mama reißt den Karton mit dem Tisch auf und sucht weiter. #sprecher:erzaehler
 Ihr Blick fällt auf das Brett. Sie sieht nicht dich an, sondern die Stellung. #sprecher:erzaehler #pause:2
 Weiß steht besser. #sprecher:mutter #stimmung:nachdenklich #pause:2 #musik:aus
 Dann hört sie, was sie gesagt hat. Ihr Gesicht macht zu, wie eine Tür, die jemand leise schließt. #sprecher:erzaehler #musik:karte
@@ -321,7 +321,7 @@ Am nächsten Nachmittag kommt Mama von der Frühschicht. Mantel noch an, Tasche 
 Dann sieht sie es. #sprecher:erzaehler #bild:aus
 * [„Das hat mir Oma Ruth gegeben.“]
 - Sie sucht mit einer Hand nach Halt. #sprecher:erzaehler
-Der nächste Stuhl ist zu weit weg. Sie bleibt stehen. #sprecher:erzaehler #pause:2
+Den Stuhl neben sich sieht sie nicht. Sie bleibt stehen. #sprecher:erzaehler #pause:2
 {held}. Du warst in Ironwood, bei Oma Ruth. #sprecher:mutter #stimmung:verschlossen
 * [„Und bei Big Joe. Er lässt grüßen.“]
 - Und es tut ihm leid. Das sagst du auch. #sprecher:erzaehler
@@ -536,7 +536,7 @@ Setz dich, Spatz. Die Pommes kommen gleich. #sprecher:mutter #stimmung:laechelt
 -> diner_abend
 
 === diner_abend ===
-Das Diner an der Hauptstraße ist lang und schmal wie ein Eisenbahnwagen. Rote Bänke, eine Theke aus Blech. #sprecher:erzaehler #musik:diner #geraeusch:diner_kueche #klang:tuerglocke #schwenk:hector
+Das Diner an der Hauptstraße ist klein und hell. Rote Bänke, rote Hocker, eine lange rote Theke. #sprecher:erzaehler #musik:diner #geraeusch:diner_kueche #klang:tuerglocke #schwenk:hector
 Es riecht nach Zwiebeln und Kaffee. Aus der Musikbox kommt leise ein altes Lied. #sprecher:erzaehler #gehe:held>mutterDiner
 Bestellung läuft! #sprecher:hector #stimmung:froh
 {hectorGetroffen:Hector ruft es in die Küche, obwohl außer ihm niemand in der Küche ist.|Er ruft es in die Küche, obwohl außer ihm niemand in der Küche ist. Auf seiner Schürze steht „Hector“.} #sprecher:erzaehler #schwenk:hector
@@ -575,7 +575,7 @@ Hat er nicht komisch gefunden. #sprecher:hector #stimmung:laechelt #musik:diner
     Hale. Merk ich mir. Hat nicht mal Trinkgeld gegeben. #sprecher:hector #stimmung:bitter
 * [Nichts sagen]
 - Gibt es hier Ketchup? #sprecher:mutter #stimmung:laechelt
-Draußen ist es dunkel geworden. Hinter dem Fenster die Hauptstraße, die einzige Ampel, dahinter schwarze Bäume. #sprecher:erzaehler
+Draußen ist es dunkel geworden. Hinter dem Fenster die Hauptstraße, eine Reihe Laternen, dahinter schwarze Bäume. #sprecher:erzaehler
 Es ist ein guter Abend. Du merkst es erst, als er fast vorbei ist. #sprecher:erzaehler
 Du hast den ganzen Tag nicht an die alte Wohnung gedacht. #sprecher:erzaehler #musik:karte #geraeusch:aus
 ~ dinerAbendErlebt = true
@@ -607,7 +607,7 @@ Du fährst nach Riverton, du läufst durch Wälder, ich sage zu allem Ja. Dieses
 // Spieltest 0.3.181 (S5, Bericht Akt 2 Nr. 15): Mama stand noch in der Tür, als der Wagen schon fuhr;
 // jetzt geht sie mit ihrem letzten Satz, die nächste Zeile wartet, bis sie hinaus ist.
 Frag nicht. Bitte, nicht heute. #sprecher:mutter #stimmung:verschlossen #gehe:mutter>haustuer
-Dann ist sie an der Tür, und die Tür ist zu. Der Wagen springt an und rollt die Einfahrt hinunter – Nachtschicht. #sprecher:erzaehler #klang:wagen
+Dann ist sie an der Tür, und die Tür ist zu. Der Wagen springt an und rollt die Straße hinunter – Nachtschicht. #sprecher:erzaehler #klang:wagen
 Deine Mutter hat Angst. Vor einer Stadt, das ist selten. #sprecher:ambrose #stimmung:nachdenklich #musik:mapleFalls.klavier
 Vor Menschen hat man Angst, vor Schulden, vor dem Zahnarzt. Aber vor einer Stadt. #sprecher:ambrose #stimmung:nachdenklich
 // Lektorat 27.11.2026: Mama sagt „Nicht Ironwood.“, nicht „nicht zum Turnier“. Die Unterscheidung
@@ -739,7 +739,7 @@ Der Rest ist Werbung. #sprecher:erzaehler
 // Nachspiel S5 (8.12.2026, Bündel C): Nach dem Epilog war Lily eben auf dem Dachboden; dann
 // klingelt sie nicht mehr „dringend“, sondern kommt wieder.
 {epilogGesehen: -> post_rest_lily_war_da}
-Ach, und Lily von nebenan hat zweimal geklingelt. Sie wollte nicht sagen, warum. Nur, dass es eilt. #sprecher:mutter #stimmung:laechelt
+Ach, und Lily von gegenüber hat zweimal geklingelt. Sie wollte nicht sagen, warum. Nur, dass es eilt. #sprecher:mutter #stimmung:laechelt
 * [„Ich geh gleich rüber.“]
     Sie malt bestimmt wieder vor dem Haus auf den Gehweg. #sprecher:mutter #stimmung:laechelt
 * [Die Briefe einstecken]

@@ -507,7 +507,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     ~ wandererSeite00Gelesen = true
     {
     - kommentiert < WANDERER_KOMMENTARE:
-        Die aus dem Graben an der Landstraße. Sie ist mir als erste davongeflogen, gleich hinter Maple Falls. #sprecher:wanderer #stimmung:laechelt
+        Die aus dem Gras an der Landstraße. Sie ist mir als erste davongeflogen, gleich hinter Maple Falls. #sprecher:wanderer #stimmung:laechelt
         Noch steht alles an seinem Platz. Von hier aus ist jede Partie möglich. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite00
         ~ kommentiert = kommentiert + 1
     - else:

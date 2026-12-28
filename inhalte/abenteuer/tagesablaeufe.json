@@ -505,6 +505,12 @@
     "bigJoe": {
       "ort": "ironwood",
       "kind": false,
+      "fest_auf": [
+        {
+          "wenn": "besuchtWegGhostCapital und nicht weltschachtagErledigt und (nicht mamaSpielt oder feierGesehen)",
+          "karte": "wegGhostCapital.seeufer"
+        }
+      ],
       "bloecke": [
         {
           "art": "freizeit",
@@ -1955,7 +1961,7 @@
       "fest_wenn": "nicht celesteNachPartieGesehen",
       "fest_auf": [
         {
-          "wenn": "besuchtWegGhostCapital und nicht weltschachtagErledigt und celesteNachPartieGesehen",
+          "wenn": "besuchtWegGhostCapital und nicht weltschachtagErledigt",
           "karte": "wegGhostCapital.seeufer"
         }
       ],
@@ -4923,6 +4929,10 @@
         {
           "wenn": "maeEingeladen und nicht sternennachtGesehen und nicht nachtImLesesaal und nadelCedarCreek == 0",
           "karte": "cedarCreek.aussen"
+        },
+        {
+          "wenn": "besuchtWegGhostCapital und nicht weltschachtagErledigt",
+          "karte": "wegGhostCapital.seeufer"
         }
       ]
     },
@@ -6046,6 +6056,10 @@
         {
           "wenn": "rivertonMontagErlebt und nicht slickAbschiedGesehen",
           "karte": "riverton.wohnwagen"
+        },
+        {
+          "wenn": "besuchtWegGhostCapital und nicht weltschachtagErledigt",
+          "karte": "wegGhostCapital.seeufer"
         }
       ]
     },

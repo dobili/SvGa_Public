@@ -18,6 +18,11 @@ import { rueckblick } from "../regeln/rueckblick";
 import { verfolgteLaufendeQuest } from "../regeln/verfolgung";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import { Symbol } from "../ui/Symbol";
+import { spielminuteJetzt } from "../regeln/spieluhr";
+import { Aufgabenkarte } from "./Aufgabenkarte";
+import { Buchtitel } from "./Buchtitel";
+import { Himmelsbild } from "./Sonnenstand";
 import { FinchKarte } from "./FinchKarte";
 import { notizen } from "./notizbuch";
 import { gegnerakten } from "./steckbrieftext";
@@ -59,20 +64,51 @@ export function AufgabenSeite({
   const questdaten = (kennung: string) => daten.quests.find((q) => q.kennung === kennung);
   const verfolgt = verfolgteLaufendeQuest(stand);
   const ruht = zielruhe(stand, daten, geladeneAblaeufe());
+  const haupt = (kennung: string) => questdaten(kennung)?.haupt === true;
+  const karte = (q: Abenteuerstand["quests"][number]) => {
+    const quest = questdaten(q.kennung);
+    const schritt = quest ? naechsterSchritt(quest, q, stand.dialogvariablen) : null;
+    const titel = tSpiel(quest?.titel ?? q.kennung);
+    return (
+      <Aufgabenkarte
+        key={q.kennung}
+        symbol="aufgaben"
+        ziel={haupt(q.kennung)}
+        titel={titel}
+        text={schritt && tSpiel(schritt)}
+        pfeil={
+          hatPfeil(q, daten) && (
+            <Zielpfeilknopf
+              titel={titel}
+              an={verfolgt === q.kennung}
+              kennung={q.kennung}
+              beiKlick={() => beiZielpfeil(q.kennung)}
+            />
+          )
+        }
+      />
+    );
+  };
   return (
     <>
-      <h3>{tSpiel("tagebuch.laufend")}</h3>
-      {!laufend.some((q) => questdaten(q.kennung)?.haupt === true) && (
-        <Leerlauf
-          variablen={stand.dialogvariablen}
-          quests={stand.quests}
-          leer={laufend.length === 0}
-        />
-      )}
-      {ruht && (
-        <p data-testid="abenteuer-ziel-ruht">{tSpiel("tagebuch.zielRuht", { wann: ruht })}</p>
-      )}
-      <ul>
+      {/* Das Wichtigste zuerst: „Was jetzt?“, die Hauptquest, dann der Rest (28.12.2026). */}
+      <ul className="abenteuer-aufgaben">
+        {!laufend.some((q) => haupt(q.kennung)) && (
+          <Leerlauf
+            variablen={stand.dialogvariablen}
+            quests={stand.quests}
+            leer={laufend.length === 0}
+          />
+        )}
+        {laufend.filter((q) => haupt(q.kennung)).map(karte)}
+        {ruht && (
+          <li className="abenteuer-aufgabe" data-testid="abenteuer-ziel-ruht">
+            <Himmelsbild spielminute={spielminuteJetzt(stand)} />
+            <div className="abenteuer-aufgabe-text">
+              <p>{tSpiel("tagebuch.zielRuht", { wann: ruht })}</p>
+            </div>
+          </li>
+        )}
         <Tagesraetselzeile stand={stand} beiLoesen={beiTagesraetsel} />
         <Tagesgegnerzeile
           stand={stand}
@@ -86,35 +122,17 @@ export function AufgabenSeite({
             />
           )}
         />
-        {laufend.map((q) => {
-          const quest = questdaten(q.kennung);
-          const schritt = quest ? naechsterSchritt(quest, q, stand.dialogvariablen) : null;
-          const titel = tSpiel(quest?.titel ?? q.kennung);
-          return (
-            <li key={q.kennung}>
-              {hatPfeil(q, daten) && (
-                <Zielpfeilknopf
-                  titel={titel}
-                  an={verfolgt === q.kennung}
-                  kennung={q.kennung}
-                  beiKlick={() => beiZielpfeil(q.kennung)}
-                />
-              )}
-              <strong>{titel}</strong>
-              {schritt && <span> – {tSpiel(schritt)}</span>}
-            </li>
-          );
-        })}
+        {laufend.filter((q) => !haupt(q.kennung)).map(karte)}
       </ul>
       {erledigt.length > 0 && (
-        <>
-          <h3>{tSpiel("tagebuch.erledigt")}</h3>
+        <details className="abenteuer-buch-klappe" data-testid="abenteuer-buch-erledigt">
+          <summary>{tSpiel("tagebuch.erledigtAnzahl", { anzahl: erledigt.length })}</summary>
           <ul className="abenteuer-buch-erledigt">
             {erledigt.map((q) => (
               <li key={q.kennung}>{tSpiel(questdaten(q.kennung)?.titel ?? q.kennung)}</li>
             ))}
           </ul>
-        </>
+        </details>
       )}
     </>
   );
@@ -146,8 +164,10 @@ export function ClubsSeite({ stand, daten }: Seitendaten) {
           {mitNadel.map((c) => {
             const ort = daten.orte.find((o) => o.kennung === c.kennung);
             return (
-              <li key={c.kennung}>
-                {tSpiel(ort?.club?.name ?? c.kennung)}: {tSpiel(`nadel.${c.nadel ?? "bronze"}`)}
+              <li key={c.kennung} className="abenteuer-buchzeile">
+                <Symbol name="clubs" />
+                <strong>{tSpiel(ort?.club?.name ?? c.kennung)}</strong>
+                <span>{tSpiel(`nadel.${c.nadel ?? "bronze"}`)}</span>
               </li>
             );
           })}
@@ -162,7 +182,10 @@ export function ClubsSeite({ stand, daten }: Seitendaten) {
 export function KartenSeite({ stand, daten }: Seitendaten) {
   return (
     <>
-      <h3>{tSpiel("tagebuch.karten")}</h3>
+      <Buchtitel
+        titel={tSpiel("tagebuch.karten")}
+        erklaerung={tSpiel("tagebuch.muenzenErklaerung")}
+      />
       {stand.karten.length === 0 ? (
         <p>{tSpiel("tagebuch.keineKarten")}</p>
       ) : (
@@ -170,15 +193,15 @@ export function KartenSeite({ stand, daten }: Seitendaten) {
           {stand.karten.map((k) => {
             const sorte = daten.karten.find((s) => s.kennung === k.kennung);
             return (
-              <li key={k.kennung}>
-                {tSpiel(sorte?.name ?? k.kennung)}
-                {k.anzahl > 1 && ` × ${k.anzahl}`}
+              <li key={k.kennung} className="abenteuer-buchzeile">
+                <Symbol name="karten" />
+                <strong>{tSpiel(sorte?.name ?? k.kennung)}</strong>
+                {k.anzahl > 1 && <span>{`× ${k.anzahl}`}</span>}
               </li>
             );
           })}
         </ul>
       )}
-      <p className="hinweis">{tSpiel("tagebuch.muenzenErklaerung")}</p>
     </>
   );
 }
@@ -236,7 +259,7 @@ export function FundeSeite({ stand, daten }: Seitendaten) {
             return (
               <li key={f.kennung}>
                 <strong>{tSpiel(fund?.name ?? f.kennung)}</strong>
-                {fund && <> – {tSpiel(fund.text)}</>}
+                {fund && <p>{tSpiel(fund.text)}</p>}
               </li>
             );
           })}
@@ -275,11 +298,16 @@ function Leerlauf({
   readonly leer: boolean;
 }) {
   const hinweis = wasJetzt(variablen, quests);
-  if (!hinweis) return leer ? <p>{tSpiel("tagebuch.nichtsOffen")}</p> : null;
+  if (!hinweis)
+    return leer ? <Aufgabenkarte symbol="funde" titel={tSpiel("tagebuch.nichtsOffen")} /> : null;
   return (
-    <p data-testid="abenteuer-was-jetzt">
-      <strong>{tSpiel("tagebuch.wasJetzt")}</strong> {tSpiel(hinweis)}
-    </p>
+    <Aufgabenkarte
+      symbol="wegweiser"
+      ziel
+      titel={tSpiel("tagebuch.wasJetzt")}
+      text={tSpiel(hinweis)}
+      testid="abenteuer-was-jetzt"
+    />
   );
 }
 
@@ -336,7 +364,7 @@ function Zielpfeilknopf({
       data-testid={`abenteuer-zielpfeil-${kennung}`}
       onClick={beiKlick}
     >
-      <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+      <svg viewBox="0 0 12 12" width="18" height="18" aria-hidden="true">
         <polygon points="1,2 11,2 6,11" />
       </svg>
     </button>

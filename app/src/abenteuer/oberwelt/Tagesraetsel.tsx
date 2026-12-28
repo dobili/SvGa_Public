@@ -16,6 +16,7 @@ import { serieHeute, tagesraetselFrei, tagesraetselOffen } from "../regeln/tages
 import type { Tagesraetselergebnis } from "../schnittstelle/aufgaben";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import { Aufgabenkarte } from "./Aufgabenkarte";
 
 /** Ambrose erscheint in Sprechblasen als Geist (wie in der Rätselansicht). */
 const AMBROSE = "ambrose";
@@ -45,24 +46,29 @@ export function Tagesraetselzeile({
   const offen = tagesraetselOffen(stand.dialogvariablen, tag);
   const serie = serietext(serieHeute(stand.dialogvariablen, tag));
   return (
-    <li data-testid="abenteuer-tagesraetsel">
-      <strong>{tSpiel("tagebuch.tagesraetsel.titel")}</strong>
-      <span>
-        {" – "}
-        {tSpiel(offen ? "tagebuch.tagesraetsel.offen" : "tagebuch.tagesraetsel.erledigt")}
-        {serie && ` ${serie}`}
-      </span>
-      {offen && (
-        <button
-          type="button"
-          className="knopf-zweit"
-          data-testid="abenteuer-tagesraetsel-loesen"
-          onClick={beiLoesen}
-        >
-          {tSpiel("tagebuch.tagesraetsel.loesen")}
-        </button>
-      )}
-    </li>
+    <Aufgabenkarte
+      symbol="partien"
+      titel={tSpiel("tagebuch.tagesraetsel.titel")}
+      testid="abenteuer-tagesraetsel"
+      text={
+        <>
+          {tSpiel(offen ? "tagebuch.tagesraetsel.offen" : "tagebuch.tagesraetsel.erledigt")}
+          {serie && ` ${serie}`}
+        </>
+      }
+      knopf={
+        offen && (
+          <button
+            type="button"
+            className="knopf-zweit"
+            data-testid="abenteuer-tagesraetsel-loesen"
+            onClick={beiLoesen}
+          >
+            {tSpiel("tagebuch.tagesraetsel.loesen")}
+          </button>
+        )
+      }
+    />
   );
 }
 

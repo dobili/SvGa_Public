@@ -284,7 +284,7 @@
   "tagebuch.wasJetzt.ghostTown": "Als Nächstes Ghost Town. Von Pinewood führt die Staubstraße dorthin, von Crossroads die Alte Minenstraße hinter dem Viehgatter.",
   "tagebuch.wasJetzt.capitalArena": "Die Landesmeisterschaft wartet in der Capital Arena. Von Ghost Town geht es zum Seeufer und am Leuchtturm vorbei in die Hauptstadt.",
   "tagebuch.wasJetzt.capitalArenaLeuchtturm": "Die Landesmeisterschaft wartet in der Capital Arena. Von Ghost Town geht es zum Seeufer. Sprich zuerst mit dem Mann am Leuchtturm, dann ist der Weg frei.",
-  "tagebuch.erledigt": "Erledigt",
+  "tagebuch.erledigtAnzahl": "Erledigt ({anzahl})",
   "tagebuch.karten": "Meine Hilfskarten",
   "tagebuch.keineKarten": "Noch keine. Ambrose hat welche.",
   "tagebuch.schliessen": "Schließen",

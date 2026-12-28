@@ -16,6 +16,7 @@ import {
 } from "../regeln/staerkeverlauf";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import { Buchtitel } from "./Buchtitel";
 import "./staerkekarte.css";
 
 /** Der Name eines Gegners aus den Spieldaten, oder null. */
@@ -37,7 +38,7 @@ export function Staerkekarte({
   const ende = punkte.at(-1);
   return (
     <section className="abenteuer-staerke" data-testid="abenteuer-staerke">
-      <h3>{tSpiel("staerke.titel")}</h3>
+      <Buchtitel titel={tSpiel("staerke.titel")} erklaerung={tSpiel("staerke.erklaerung")} />
       {!s || !ende ? (
         <p>{tSpiel("staerke.zuFrueh", { anzahl: MINDESTPARTIEN })}</p>
       ) : (
@@ -57,7 +58,6 @@ export function Staerkekarte({
           )}
         </>
       )}
-      <p className="hinweis">{tSpiel("staerke.erklaerung")}</p>
     </section>
   );
 }

@@ -1325,10 +1325,11 @@
     {
       "name": "kinder",
       "typ": "statist",
-      "feld": [50, 30],
+      "feld": [53, 28],
       "eigenschaften": {
-        "von": "50,30",
-        "bis": "50,30",
+        "blick": "oben",
+        "von": "53,28",
+        "bis": "53,28",
         "tun": "leuchten mit Taschenlampen in den Stollenmund",
         "sagt": "statist.steinbruch.grube.kinder",
         "wann": "kinder"

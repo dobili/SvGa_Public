@@ -163,7 +163,7 @@
     {
       "name": "lucia",
       "feld": [4, 10],
-      "blick": "links"
+      "blick": "oben"
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],

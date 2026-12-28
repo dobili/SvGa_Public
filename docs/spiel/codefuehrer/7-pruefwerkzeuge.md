@@ -104,6 +104,8 @@ Seit Ende November prüfen eigene Werkzeuge, ob Außenkarten wie Landschaft wirk
 - `feldbelegung.py` (8.12.2026): nie zwei Figuren auf einem Feld, auch nicht zur selben Stunde nach
   Tagesablauf oder nach `#gehe`/`#stelle`. `ansprechfeld.py`: Jede sitzende Figur hat ein Feld, von
   dem der Held sie anspricht.
+- `feuersperre.py` (28.12.2026): Feuerstellen, Öfen, Brunnen, Tränken und Geysire sperren ihren ganzen
+  Grundriss, keine stehende Figur ist darin. Der Grundriss steht je Bild in der Tabelle `GRUNDRISSE`.
 - `portraetfigur.py`: Ein Statist mit eigenem Porträt braucht eine eigene Figur.
 - `fahrzeugsperre.py` (27.12.2026): Zwischen Dachkante und Sperre eines Fahrzeugs bleiben höchstens
   20 Pixel frei, sonst stünde der Held im Laderaum. Ältere Prüfungen fragten nur, ob der Fuß

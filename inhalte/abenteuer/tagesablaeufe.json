@@ -10450,7 +10450,7 @@
           "von": 18,
           "bis": 23,
           "karte": "wegCrossroadsPinewood.huetten",
-          "feld": [61, 25],
+          "feld": [62, 25],
           "tut": "steht",
           "blick": "links",
           "wenn": "spieleabendTag"

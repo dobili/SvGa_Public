@@ -1204,11 +1204,6 @@
       "moebel": "ri8Klapphocker",
       "feld": [28, 30],
       "versatz": [0, 3]
-    },
-    {
-      "moebel": "sc27TreppeStein",
-      "feld": [10, 13],
-      "bauteil_ok": true
     }
   ],
   "ausloeser": [

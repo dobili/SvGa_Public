@@ -6,8 +6,8 @@
       "statisten": [
         {
           "name": "kindA",
-          "x": 37,
-          "y": 40,
+          "x": 41,
+          "y": 39,
           "tun": "rennt zwischen den Fahnenmasten herum",
           "bild": "statist-02",
           "rolle": null,
@@ -16,8 +16,8 @@
         },
         {
           "name": "kindB",
-          "x": 35,
-          "y": 41,
+          "x": 36,
+          "y": 44,
           "tun": "rennt hinter kindA her, zwischen den Fahnenmasten",
           "bild": "statist-05",
           "rolle": null,

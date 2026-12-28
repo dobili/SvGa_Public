@@ -1734,12 +1734,12 @@
     },
     {
      "id": 39,
-     "name": "pd27Instrumentenwand",
+     "name": "pd43Musikwand",
      "type": "moebel",
      "x": 256,
-     "y": 19,
-     "width": 41,
-     "height": 27,
+     "y": 23,
+     "width": 48,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -1752,11 +1752,6 @@
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.85
       }
      ]
     },

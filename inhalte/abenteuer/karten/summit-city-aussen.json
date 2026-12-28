@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 281,
+ "nextobjectid": 280,
  "layers": [
   {
    "id": 1,
@@ -21577,29 +21577,6 @@
      "y": 483,
      "width": 16,
      "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 280,
-     "name": "sc27TreppeStein",
-     "type": "moebel",
-     "x": 160,
-     "y": 208,
-     "width": 32,
-     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [

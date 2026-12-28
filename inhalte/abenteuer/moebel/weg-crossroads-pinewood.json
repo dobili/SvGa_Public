@@ -226,19 +226,20 @@
       "zustand": "gebraucht",
       "stil": "natur",
       "maske_fein": [
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
-        "............",
+        ".##########.",
         "############",
         "############",
-        "##..####..##",
-        "...######...",
-        "..########..",
-        "...######..."
-      ]
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############",
+        "############"
+      ],
+      "maske_fein_von_hand": "Steinring, Stämme und der Platz dazwischen sperren ganz, wie pw7Feuerstelle (gleiches Bild; feuersperre.py, Befund des Autors 28.12.2026: Der Held stand im Feuer); vorher sperrte nur die untere Hälfte"
     }
   }
 }

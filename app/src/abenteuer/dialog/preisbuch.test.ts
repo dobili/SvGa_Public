@@ -41,7 +41,10 @@ describe.each(SPRACHEN)("Das Buch als Preis (%s)", (sprache) => {
   it.each(["sieg", "remis", "niederlage"])("Siegerehrung nach %s zeigt das Buch", (ausgang) => {
     const v = { ausgangCapitalArenaFinale: ausgang };
     const { bilder } = spiele(sprache, "capital-arena-halle", "finale_lauf", v);
-    expect(bilder.filter((b) => b === "preisbuch")).toHaveLength(1);
+    // Ein Szenenbild bleibt über mehrere Zeilen stehen; gezählt wird, wie oft es neu erscheint.
+    const neu = bilder.filter((b, i) => b === "buchpreis" && bilder[i - 1] !== b);
+    expect(neu).toHaveLength(1);
+    expect(bilder.at(-1)).not.toBe("buchpreis");
   });
 
   const beiDerLeiterin = (mehr: Dialogvariablen) =>
@@ -50,7 +53,7 @@ describe.each(SPRACHEN)("Das Buch als Preis (%s)", (sprache) => {
       ...GESPIELT,
       finaleBesprochen: true,
       ...mehr,
-    }).bilder.includes("preisbuch");
+    }).bilder.includes("buchpreis");
 
   it("alter Spielstand: Die Turnierleiterin reicht es nach, aber nie doppelt", () => {
     expect(beiDerLeiterin({})).toBe(true);

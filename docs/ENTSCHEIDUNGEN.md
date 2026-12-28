@@ -10560,9 +10560,8 @@ Bild deckend, und nur ein weicher, runder Bereich um ihn wird durchsichtig.
 
 Jeder, der das Spiel durchspielt, bekommt das Buch zu sehen. Vorher zeigte es nur, wer alle dreizehn Seiten fand.
 
-- **Preis:** Die Turnierleiterin überreicht es bei der Siegerehrung, bei Sieg, Remis und Niederlage. Das Bild
-  `preisbuch` ist der Ausschnitt mit dem Buch aus `sammlungWanderer`: Dort steht der Wanderer draußen vor der Arena,
-  das passte nicht in die Halle. Der Text nennt weiter keinen Titel.
+- **Preis:** Die Turnierleiterin überreicht es bei der Siegerehrung, bei Sieg, Remis und Niederlage. Das eigene
+  Szenenbild `buchpreis` zeigt sie damit auf der Bühne. Der Text nennt weiter keinen Titel.
 - **Wanderer:** Die Seiten stammen aus seinem eigenen Exemplar. Sind alle zurück, lässt er es vom Helden signieren und
   schenkt ihm die dreizehn Stellungen abgezeichnet (Fund `buchVonGrundAuf`, unverändert mit „Manuskript“).
 - **Alte Spielstände:** Wer die Siegerehrung schon hatte, bekommt das Buch von der Turnierleiterin nachgereicht. Hat der

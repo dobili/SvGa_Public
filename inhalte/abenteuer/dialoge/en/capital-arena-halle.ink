@@ -701,12 +701,12 @@ The hall slowly empties. Outside, the wide steps in front of the arena are waiti
 -> END
 
 // Wunsch des Autors (28.12.2026): Jeder, der das Spiel durchspielt, bekommt das Buch zu sehen, auf jedem
-// Ausgang des Finales. Einzige bewusste Referenz aufs Buch; der Text nennt keinen Titel. Das Bild preisbuch ist
-// der Ausschnitt mit dem Buch aus sammlungWanderer (dort steht der Wanderer draußen auf dem Platz).
+// Ausgang des Finales. Einzige bewusste Referenz aufs Buch; der Text nennt keinen Titel. Das Szenenbild
+// buchpreis (S3) zeigt die Turnierleiterin mit dem Buch auf der Bühne.
 === preisbuch ===
 ~ preisbuchErhalten = true
 And one more thing. This book goes to everyone who played in the final. #sprecher:turnierleiterin #stimmung:laechelt #gehe:turnierleiterin>held
-She holds out a book to you. A knight glows on the cover, and the paper smells new. #sprecher:erzaehler #bild:preisbuch
+She holds out a book to you. A knight glows on the cover, and the paper smells new. #sprecher:erzaehler #szenenbild:buchpreis
 It starts at the very beginning, with the first move. Even champions still read that. #sprecher:turnierleiterin #stimmung:laechelt
 ->->
 

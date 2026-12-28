@@ -87,8 +87,8 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       sagt: ein altes Lederbuch über Schach, Besitzer unbekannt, es fehlen Seiten. Hast du schon
       lose Seiten gefunden, sagt Ambrose einmal etwas dazu. Ist die Verbindung leise genug?
 - [ ] N3510. **Das Buch als Preis (28.12.2026, Schach-Abenteuer, dein Wunsch):** Bei der Siegerehrung
-      gibt dir die Turnierleiterin ein Buch, egal wie das Finale ausging; ein Bild zeigt es groß mit
-      deinem Cover. Der Text nennt keinen Titel. Wer das Finale schon hinter sich hat, bekommt es,
+      gibt dir die Turnierleiterin ein Buch, egal wie das Finale ausging; ein Bild zeigt sie mit dem
+      Buch auf der Bühne. Der Text nennt keinen Titel. Wer das Finale schon hinter sich hat, bekommt es,
       wenn er sie in der Halle anspricht. Hast du dem Wanderer alle dreizehn Seiten gebracht, zeigt
       er dir vor der Arena sein eigenes, neu gebundenes Exemplar, und du signierst es. Passt das?
 - [ ] N3511. **Autos in echter Größe (19.12.2026, Schach-Abenteuer, deine Wahl):** Fahrende Autos,

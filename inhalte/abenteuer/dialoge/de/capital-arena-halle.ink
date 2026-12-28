@@ -712,12 +712,12 @@ Langsam wird die Halle leer. Draußen wartet die breite Treppe vor der Arena. #s
 -> END
 
 // Wunsch des Autors (28.12.2026): Jeder, der das Spiel durchspielt, bekommt das Buch zu sehen, auf jedem
-// Ausgang des Finales. Einzige bewusste Referenz aufs Buch; der Text nennt keinen Titel. Das Bild preisbuch ist
-// der Ausschnitt mit dem Buch aus sammlungWanderer (dort steht der Wanderer draußen auf dem Platz).
+// Ausgang des Finales. Einzige bewusste Referenz aufs Buch; der Text nennt keinen Titel. Das Szenenbild
+// buchpreis (S3) zeigt die Turnierleiterin mit dem Buch auf der Bühne.
 === preisbuch ===
 ~ preisbuchErhalten = true
 Und noch etwas. Dieses Buch bekommt, wer im Finale gespielt hat. #sprecher:turnierleiterin #stimmung:laechelt #gehe:turnierleiterin>held
-Sie hält dir ein Buch hin. Auf dem Deckel leuchtet ein Springer, und das Papier riecht neu. #sprecher:erzaehler #bild:preisbuch
+Sie hält dir ein Buch hin. Auf dem Deckel leuchtet ein Springer, und das Papier riecht neu. #sprecher:erzaehler #szenenbild:buchpreis
 Es fängt ganz vorn an, beim ersten Zug. Das lesen auch Meister noch. #sprecher:turnierleiterin #stimmung:laechelt
 ->->
 

@@ -142,7 +142,13 @@
     },
     {
       "moebel": "sc7Brunnen",
-      "feld": [34, 30]
+      "feld": [34, 30],
+      "wenn": "nicht (saison == \"winter\" und abschiedGesehen)"
+    },
+    {
+      "moebel": "sc28BrunnenWinter",
+      "feld": [34, 30],
+      "wenn": "(saison == \"winter\" und abschiedGesehen)"
     },
     {
       "moebel": "wds6Holzstapel",
@@ -195,7 +201,7 @@
     {
       "moebel": "sc18PlakatSchneeturnier",
       "feld": [45, 53],
-      "wenn": "saison == \"winter\" und abschiedGesehen"
+      "wenn": "(saison == \"winter\" und abschiedGesehen)"
     },
     {
       "moebel": "wds6Bank",

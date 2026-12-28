@@ -17512,12 +17512,12 @@
     },
     {
      "id": 105,
-     "name": "sb5Infosaeule",
+     "name": "sb27Infostele",
      "type": "moebel",
      "x": 1056,
-     "y": 464,
+     "y": 448,
      "width": 16,
-     "height": 32,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [

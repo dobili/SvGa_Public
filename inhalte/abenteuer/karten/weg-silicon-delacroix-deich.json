@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 216,
+ "nextobjectid": 219,
  "layers": [
   {
    "id": 1,
@@ -20429,6 +20429,82 @@
     },
     {
      "id": 26,
+     "name": "sandsacktraegerin",
+     "type": "statist",
+     "x": 928,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "von",
+       "type": "string",
+       "value": "58,5"
+      },
+      {
+       "name": "bis",
+       "type": "string",
+       "value": "58,5"
+      },
+      {
+       "name": "tun",
+       "type": "string",
+       "value": "legt Sandsäcke auf den Stapel"
+      },
+      {
+       "name": "wann",
+       "type": "string",
+       "value": "tag"
+      },
+      {
+       "name": "rolle",
+       "type": "string",
+       "value": "werk"
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "name": "sandsacktraeger",
+     "type": "statist",
+     "x": 896,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "von",
+       "type": "string",
+       "value": "56,6"
+      },
+      {
+       "name": "bis",
+       "type": "string",
+       "value": "56,6"
+      },
+      {
+       "name": "tun",
+       "type": "string",
+       "value": "reicht Sandsäcke weiter"
+      },
+      {
+       "name": "wann",
+       "type": "string",
+       "value": "tag"
+      },
+      {
+       "name": "rolle",
+       "type": "string",
+       "value": "werk"
+      }
+     ]
+    },
+    {
+     "id": 28,
      "name": "sd6SteglLaengs4",
      "type": "moebel",
      "x": 160,
@@ -20451,7 +20527,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 29,
      "name": "caFischerboot",
      "type": "moebel",
      "x": 208,
@@ -20474,7 +20550,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 30,
      "name": "ld5Ruderboot",
      "type": "moebel",
      "x": 64,
@@ -20497,7 +20573,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 31,
      "name": "dz10Boje",
      "type": "moebel",
      "x": 304,
@@ -20520,7 +20596,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 32,
      "name": "dz10Boje",
      "type": "moebel",
      "x": 416,
@@ -20543,7 +20619,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 33,
      "name": "dz10Boje",
      "type": "moebel",
      "x": 704,
@@ -20566,7 +20642,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 34,
      "name": "dz10Boje",
      "type": "moebel",
      "x": 912,
@@ -20589,56 +20665,10 @@
      ]
     },
     {
-     "id": 33,
-     "name": "dz10Boje",
-     "type": "moebel",
-     "x": 1008,
-     "y": 16,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 34,
-     "name": "dz10Boje",
-     "type": "moebel",
-     "x": 1408,
-     "y": 16,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
      "id": 35,
      "name": "dz10Boje",
      "type": "moebel",
-     "x": 1776,
+     "x": 1008,
      "y": 16,
      "width": 16,
      "height": 16,
@@ -20661,8 +20691,8 @@
      "id": 36,
      "name": "dz10Boje",
      "type": "moebel",
-     "x": 1904,
-     "y": 32,
+     "x": 1408,
+     "y": 16,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -20684,7 +20714,7 @@
      "id": 37,
      "name": "dz10Boje",
      "type": "moebel",
-     "x": 2272,
+     "x": 1776,
      "y": 16,
      "width": 16,
      "height": 16,
@@ -20707,8 +20737,8 @@
      "id": 38,
      "name": "dz10Boje",
      "type": "moebel",
-     "x": 2624,
-     "y": 16,
+     "x": 1904,
+     "y": 32,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -20730,7 +20760,7 @@
      "id": 39,
      "name": "dz10Boje",
      "type": "moebel",
-     "x": 2768,
+     "x": 2272,
      "y": 16,
      "width": 16,
      "height": 16,
@@ -20753,6 +20783,52 @@
      "id": 40,
      "name": "dz10Boje",
      "type": "moebel",
+     "x": 2624,
+     "y": 16,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 41,
+     "name": "dz10Boje",
+     "type": "moebel",
+     "x": 2768,
+     "y": 16,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 42,
+     "name": "dz10Boje",
+     "type": "moebel",
      "x": 3152,
      "y": 48,
      "width": 16,
@@ -20773,7 +20849,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 43,
      "name": "dz10Pfahl",
      "type": "moebel",
      "x": 256,
@@ -20796,7 +20872,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 44,
      "name": "dz10Pfahl",
      "type": "moebel",
      "x": 384,
@@ -20819,7 +20895,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 45,
      "name": "dz10Pfahl",
      "type": "moebel",
      "x": 1072,
@@ -20842,7 +20918,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 46,
      "name": "dz10Pfahl",
      "type": "moebel",
      "x": 1600,
@@ -20865,7 +20941,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 47,
      "name": "dz10Pfahl",
      "type": "moebel",
      "x": 2336,
@@ -20888,7 +20964,7 @@
      ]
     },
     {
-     "id": 46,
+     "id": 48,
      "name": "dz10Pfahl",
      "type": "moebel",
      "x": 2880,
@@ -20911,56 +20987,10 @@
      ]
     },
     {
-     "id": 47,
-     "name": "iwFass",
-     "type": "moebel",
-     "x": 576,
-     "y": 112,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 48,
-     "name": "ld5Seil",
-     "type": "moebel",
-     "x": 640,
-     "y": 112,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
      "id": 49,
      "name": "iwFass",
      "type": "moebel",
-     "x": 736,
+     "x": 576,
      "y": 112,
      "width": 16,
      "height": 16,
@@ -20983,7 +21013,7 @@
      "id": 50,
      "name": "ld5Seil",
      "type": "moebel",
-     "x": 1344,
+     "x": 640,
      "y": 112,
      "width": 16,
      "height": 16,
@@ -21006,7 +21036,7 @@
      "id": 51,
      "name": "iwFass",
      "type": "moebel",
-     "x": 1920,
+     "x": 736,
      "y": 112,
      "width": 16,
      "height": 16,
@@ -21027,6 +21057,52 @@
     },
     {
      "id": 52,
+     "name": "ld5Seil",
+     "type": "moebel",
+     "x": 1344,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 53,
+     "name": "iwFass",
+     "type": "moebel",
+     "x": 1920,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 120
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 54,
      "name": "sd6Sandsack",
      "type": "moebel",
      "x": 896,
@@ -21049,7 +21125,7 @@
      ]
     },
     {
-     "id": 53,
+     "id": 55,
      "name": "sd6Sandsack",
      "type": "moebel",
      "x": 928,
@@ -21072,7 +21148,7 @@
      ]
     },
     {
-     "id": 54,
+     "id": 56,
      "name": "sd6Sandsack",
      "type": "moebel",
      "x": 992,
@@ -21095,7 +21171,7 @@
      ]
     },
     {
-     "id": 55,
+     "id": 57,
      "name": "sd6Sandsack",
      "type": "moebel",
      "x": 1024,
@@ -21118,7 +21194,7 @@
      ]
     },
     {
-     "id": 56,
+     "id": 58,
      "name": "sd6SandsackStapel",
      "type": "moebel",
      "x": 960,
@@ -21141,7 +21217,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 59,
      "name": "sd6SandsackHaufen",
      "type": "moebel",
      "x": 1056,
@@ -21164,7 +21240,7 @@
      ]
     },
     {
-     "id": 58,
+     "id": 60,
      "name": "sd6Sandsack",
      "type": "moebel",
      "x": 1056,
@@ -21187,7 +21263,7 @@
      ]
     },
     {
-     "id": 59,
+     "id": 61,
      "name": "sd01Pumpenhaus",
      "type": "moebel",
      "x": 2464,
@@ -21210,7 +21286,7 @@
      ]
     },
     {
-     "id": 60,
+     "id": 62,
      "name": "pwZelt",
      "type": "moebel",
      "x": 2976,
@@ -21233,7 +21309,7 @@
      ]
     },
     {
-     "id": 61,
+     "id": 63,
      "name": "pwZeltGruen",
      "type": "moebel",
      "x": 3136,
@@ -21256,7 +21332,7 @@
      ]
     },
     {
-     "id": 62,
+     "id": 64,
      "name": "pwZelt",
      "type": "moebel",
      "x": 3296,
@@ -21279,7 +21355,7 @@
      ]
     },
     {
-     "id": 63,
+     "id": 65,
      "name": "sd6Bauzaun",
      "type": "moebel",
      "x": 3136,
@@ -21302,7 +21378,7 @@
      ]
     },
     {
-     "id": 64,
+     "id": 66,
      "name": "sd6Bauzaun",
      "type": "moebel",
      "x": 3168,
@@ -21325,7 +21401,7 @@
      ]
     },
     {
-     "id": 65,
+     "id": 67,
      "name": "wg4BuschKlein",
      "type": "moebel",
      "x": 3120,
@@ -21348,7 +21424,7 @@
      ]
     },
     {
-     "id": 66,
+     "id": 68,
      "name": "wg4BuschKlein",
      "type": "moebel",
      "x": 3200,
@@ -21371,7 +21447,7 @@
      ]
     },
     {
-     "id": 67,
+     "id": 69,
      "name": "wg4BuschKlein",
      "type": "moebel",
      "x": 3216,
@@ -21394,7 +21470,7 @@
      ]
     },
     {
-     "id": 68,
+     "id": 70,
      "name": "by9HuetteKrebs",
      "type": "moebel",
      "x": 3040,
@@ -21417,7 +21493,7 @@
      ]
     },
     {
-     "id": 69,
+     "id": 71,
      "name": "by9HuetteTheron",
      "type": "moebel",
      "x": 3232,
@@ -21440,7 +21516,7 @@
      ]
     },
     {
-     "id": 70,
+     "id": 72,
      "name": "sd6SchildPortDelacroix",
      "type": "moebel",
      "x": 3360,
@@ -21463,7 +21539,7 @@
      ]
     },
     {
-     "id": 71,
+     "id": 73,
      "name": "sd6Zypresse",
      "type": "moebel",
      "x": 2640,
@@ -21486,7 +21562,7 @@
      ]
     },
     {
-     "id": 72,
+     "id": 74,
      "name": "ntKahlCamp145",
      "type": "moebel",
      "x": 1088,
@@ -21509,7 +21585,7 @@
      ]
     },
     {
-     "id": 73,
+     "id": 75,
      "name": "ntKahlCamp145",
      "type": "moebel",
      "x": 2640,
@@ -21532,7 +21608,7 @@
      ]
     },
     {
-     "id": 74,
+     "id": 76,
      "name": "ntKahlCamp145",
      "type": "moebel",
      "x": 80,
@@ -21555,7 +21631,7 @@
      ]
     },
     {
-     "id": 75,
+     "id": 77,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 144,
@@ -21578,7 +21654,7 @@
      ]
     },
     {
-     "id": 76,
+     "id": 78,
      "name": "ntKahlCamp145",
      "type": "moebel",
      "x": 1648,
@@ -21601,7 +21677,7 @@
      ]
     },
     {
-     "id": 77,
+     "id": 79,
      "name": "ntKahlCamp1",
      "type": "moebel",
      "x": 1088,
@@ -21624,7 +21700,7 @@
      ]
     },
     {
-     "id": 78,
+     "id": 80,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 1792,
@@ -21647,7 +21723,7 @@
      ]
     },
     {
-     "id": 79,
+     "id": 81,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 2208,
@@ -21670,7 +21746,7 @@
      ]
     },
     {
-     "id": 80,
+     "id": 82,
      "name": "ntKahlCamp1",
      "type": "moebel",
      "x": 1408,
@@ -21693,7 +21769,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 83,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 2352,
@@ -21716,7 +21792,7 @@
      ]
     },
     {
-     "id": 82,
+     "id": 84,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 2336,
@@ -21739,7 +21815,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 85,
      "name": "ntKahlCamp1",
      "type": "moebel",
      "x": 2624,
@@ -21762,7 +21838,7 @@
      ]
     },
     {
-     "id": 84,
+     "id": 86,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 528,
@@ -21785,7 +21861,7 @@
      ]
     },
     {
-     "id": 85,
+     "id": 87,
      "name": "ntKahlCamp145",
      "type": "moebel",
      "x": 640,
@@ -21808,7 +21884,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 88,
      "name": "sd6Zypresse",
      "type": "moebel",
      "x": 208,
@@ -21831,7 +21907,7 @@
      ]
     },
     {
-     "id": 87,
+     "id": 89,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 2096,
@@ -21854,7 +21930,7 @@
      ]
     },
     {
-     "id": 88,
+     "id": 90,
      "name": "sd6Zypresse",
      "type": "moebel",
      "x": 1296,
@@ -21877,7 +21953,7 @@
      ]
     },
     {
-     "id": 89,
+     "id": 91,
      "name": "sd6Zypresse",
      "type": "moebel",
      "x": 464,
@@ -21900,7 +21976,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 92,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 1312,
@@ -21923,7 +21999,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 93,
      "name": "ntKahlCamp1",
      "type": "moebel",
      "x": 1568,
@@ -21946,7 +22022,7 @@
      ]
     },
     {
-     "id": 92,
+     "id": 94,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 1808,
@@ -21969,7 +22045,7 @@
      ]
     },
     {
-     "id": 93,
+     "id": 95,
      "name": "ntKahlCamp145",
      "type": "moebel",
      "x": 1472,
@@ -21992,7 +22068,7 @@
      ]
     },
     {
-     "id": 94,
+     "id": 96,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 2032,
@@ -22015,7 +22091,7 @@
      ]
     },
     {
-     "id": 95,
+     "id": 97,
      "name": "sd6Zypresse",
      "type": "moebel",
      "x": 2800,
@@ -22038,7 +22114,7 @@
      ]
     },
     {
-     "id": 96,
+     "id": 98,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 1536,
@@ -22061,7 +22137,7 @@
      ]
     },
     {
-     "id": 97,
+     "id": 99,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 1008,
@@ -22084,7 +22160,7 @@
      ]
     },
     {
-     "id": 98,
+     "id": 100,
      "name": "ntKahlCamp1",
      "type": "moebel",
      "x": 2880,
@@ -22107,7 +22183,7 @@
      ]
     },
     {
-     "id": 99,
+     "id": 101,
      "name": "sd6Zypresse",
      "type": "moebel",
      "x": 448,
@@ -22130,7 +22206,7 @@
      ]
     },
     {
-     "id": 100,
+     "id": 102,
      "name": "ntKahlCamp37",
      "type": "moebel",
      "x": 2784,
@@ -22153,56 +22229,10 @@
      ]
     },
     {
-     "id": 101,
-     "name": "wg4Gras",
-     "type": "moebel",
-     "x": 1408,
-     "y": 272,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 102,
-     "name": "sd6Schilf",
-     "type": "moebel",
-     "x": 3248,
-     "y": 224,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 1
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
      "id": 103,
      "name": "wg4Gras",
      "type": "moebel",
-     "x": 2192,
+     "x": 1408,
      "y": 272,
      "width": 16,
      "height": 16,
@@ -22225,6 +22255,52 @@
      "id": 104,
      "name": "sd6Schilf",
      "type": "moebel",
+     "x": 3248,
+     "y": 224,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 105,
+     "name": "wg4Gras",
+     "type": "moebel",
+     "x": 2192,
+     "y": 272,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 106,
+     "name": "sd6Schilf",
+     "type": "moebel",
      "x": 1216,
      "y": 432,
      "width": 16,
@@ -22245,7 +22321,7 @@
      ]
     },
     {
-     "id": 105,
+     "id": 107,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 1920,
@@ -22268,7 +22344,7 @@
      ]
     },
     {
-     "id": 106,
+     "id": 108,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 2352,
@@ -22291,7 +22367,7 @@
      ]
     },
     {
-     "id": 107,
+     "id": 109,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 1712,
@@ -22314,7 +22390,7 @@
      ]
     },
     {
-     "id": 108,
+     "id": 110,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 48,
@@ -22337,7 +22413,7 @@
      ]
     },
     {
-     "id": 109,
+     "id": 111,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 2256,
@@ -22360,7 +22436,7 @@
      ]
     },
     {
-     "id": 110,
+     "id": 112,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 304,
@@ -22383,7 +22459,7 @@
      ]
     },
     {
-     "id": 111,
+     "id": 113,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 3344,
@@ -22406,7 +22482,7 @@
      ]
     },
     {
-     "id": 112,
+     "id": 114,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 160,
@@ -22429,7 +22505,7 @@
      ]
     },
     {
-     "id": 113,
+     "id": 115,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 1792,
@@ -22452,7 +22528,7 @@
      ]
     },
     {
-     "id": 114,
+     "id": 116,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 2000,
@@ -22475,7 +22551,7 @@
      ]
     },
     {
-     "id": 115,
+     "id": 117,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 2736,
@@ -22498,7 +22574,7 @@
      ]
     },
     {
-     "id": 116,
+     "id": 118,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 544,
@@ -22521,7 +22597,7 @@
      ]
     },
     {
-     "id": 117,
+     "id": 119,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 928,
@@ -22544,7 +22620,7 @@
      ]
     },
     {
-     "id": 118,
+     "id": 120,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 2176,
@@ -22567,7 +22643,7 @@
      ]
     },
     {
-     "id": 119,
+     "id": 121,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 1008,
@@ -22590,7 +22666,7 @@
      ]
     },
     {
-     "id": 120,
+     "id": 122,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 3392,
@@ -22613,7 +22689,7 @@
      ]
     },
     {
-     "id": 121,
+     "id": 123,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 2592,
@@ -22636,7 +22712,7 @@
      ]
     },
     {
-     "id": 122,
+     "id": 124,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 3120,
@@ -22659,7 +22735,7 @@
      ]
     },
     {
-     "id": 123,
+     "id": 125,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 3200,
@@ -22682,7 +22758,7 @@
      ]
     },
     {
-     "id": 124,
+     "id": 126,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 528,
@@ -22705,7 +22781,7 @@
      ]
     },
     {
-     "id": 125,
+     "id": 127,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 2000,
@@ -22728,7 +22804,7 @@
      ]
     },
     {
-     "id": 126,
+     "id": 128,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 800,
@@ -22751,7 +22827,7 @@
      ]
     },
     {
-     "id": 127,
+     "id": 129,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 2624,
@@ -22774,7 +22850,7 @@
      ]
     },
     {
-     "id": 128,
+     "id": 130,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 2592,
@@ -22797,7 +22873,7 @@
      ]
     },
     {
-     "id": 129,
+     "id": 131,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 1024,
@@ -22820,7 +22896,7 @@
      ]
     },
     {
-     "id": 130,
+     "id": 132,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 944,
@@ -22843,7 +22919,7 @@
      ]
     },
     {
-     "id": 131,
+     "id": 133,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 2256,
@@ -22866,7 +22942,7 @@
      ]
     },
     {
-     "id": 132,
+     "id": 134,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 1920,
@@ -22889,7 +22965,7 @@
      ]
     },
     {
-     "id": 133,
+     "id": 135,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 2752,
@@ -22912,7 +22988,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 136,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 3344,
@@ -22935,7 +23011,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 137,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 608,
@@ -22958,7 +23034,7 @@
      ]
     },
     {
-     "id": 136,
+     "id": 138,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 208,
@@ -22981,7 +23057,7 @@
      ]
     },
     {
-     "id": 137,
+     "id": 139,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 2336,
@@ -23004,7 +23080,7 @@
      ]
     },
     {
-     "id": 138,
+     "id": 140,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 3488,
@@ -23027,7 +23103,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 141,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 3168,
@@ -23050,7 +23126,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 142,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 2288,
@@ -23073,7 +23149,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 143,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 2368,
@@ -23096,7 +23172,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 144,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 1008,
@@ -23119,7 +23195,7 @@
      ]
     },
     {
-     "id": 143,
+     "id": 145,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 2304,
@@ -23142,7 +23218,7 @@
      ]
     },
     {
-     "id": 144,
+     "id": 146,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 416,
@@ -23165,7 +23241,7 @@
      ]
     },
     {
-     "id": 145,
+     "id": 147,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 2368,
@@ -23188,7 +23264,7 @@
      ]
     },
     {
-     "id": 146,
+     "id": 148,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 1120,
@@ -23211,7 +23287,7 @@
      ]
     },
     {
-     "id": 147,
+     "id": 149,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 2320,
@@ -23234,7 +23310,7 @@
      ]
     },
     {
-     "id": 148,
+     "id": 150,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 1984,
@@ -23257,7 +23333,7 @@
      ]
     },
     {
-     "id": 149,
+     "id": 151,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 736,
@@ -23280,7 +23356,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 152,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 2000,
@@ -23303,7 +23379,7 @@
      ]
     },
     {
-     "id": 151,
+     "id": 153,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 3232,
@@ -23326,7 +23402,7 @@
      ]
     },
     {
-     "id": 152,
+     "id": 154,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 960,
@@ -23349,7 +23425,7 @@
      ]
     },
     {
-     "id": 153,
+     "id": 155,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 784,
@@ -23372,7 +23448,7 @@
      ]
     },
     {
-     "id": 154,
+     "id": 156,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 720,
@@ -23395,7 +23471,7 @@
      ]
     },
     {
-     "id": 155,
+     "id": 157,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 768,
@@ -23418,7 +23494,7 @@
      ]
     },
     {
-     "id": 156,
+     "id": 158,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 3008,
@@ -23441,7 +23517,7 @@
      ]
     },
     {
-     "id": 157,
+     "id": 159,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 400,
@@ -23464,7 +23540,7 @@
      ]
     },
     {
-     "id": 158,
+     "id": 160,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 336,
@@ -23487,7 +23563,7 @@
      ]
     },
     {
-     "id": 159,
+     "id": 161,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 512,
@@ -23510,7 +23586,7 @@
      ]
     },
     {
-     "id": 160,
+     "id": 162,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 2752,
@@ -23533,7 +23609,7 @@
      ]
     },
     {
-     "id": 161,
+     "id": 163,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 1824,
@@ -23556,7 +23632,7 @@
      ]
     },
     {
-     "id": 162,
+     "id": 164,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 416,
@@ -23579,7 +23655,7 @@
      ]
     },
     {
-     "id": 163,
+     "id": 165,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 1232,
@@ -23602,7 +23678,7 @@
      ]
     },
     {
-     "id": 164,
+     "id": 166,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 3120,
@@ -23625,7 +23701,7 @@
      ]
     },
     {
-     "id": 165,
+     "id": 167,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 1536,
@@ -23648,7 +23724,7 @@
      ]
     },
     {
-     "id": 166,
+     "id": 168,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 464,
@@ -23671,7 +23747,7 @@
      ]
     },
     {
-     "id": 167,
+     "id": 169,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 2912,
@@ -23694,7 +23770,7 @@
      ]
     },
     {
-     "id": 168,
+     "id": 170,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 2960,
@@ -23717,7 +23793,7 @@
      ]
     },
     {
-     "id": 169,
+     "id": 171,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 432,
@@ -23740,7 +23816,7 @@
      ]
     },
     {
-     "id": 170,
+     "id": 172,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 1600,
@@ -23763,7 +23839,7 @@
      ]
     },
     {
-     "id": 171,
+     "id": 173,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 192,
@@ -23786,7 +23862,7 @@
      ]
     },
     {
-     "id": 172,
+     "id": 174,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 1392,
@@ -23809,7 +23885,7 @@
      ]
     },
     {
-     "id": 173,
+     "id": 175,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 2176,
@@ -23832,7 +23908,7 @@
      ]
     },
     {
-     "id": 174,
+     "id": 176,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 1136,
@@ -23855,7 +23931,7 @@
      ]
     },
     {
-     "id": 175,
+     "id": 177,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 2880,
@@ -23878,7 +23954,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 178,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 3376,
@@ -23901,7 +23977,7 @@
      ]
     },
     {
-     "id": 177,
+     "id": 179,
      "name": "wg4Gras",
      "type": "moebel",
      "x": 3472,
@@ -23924,7 +24000,7 @@
      ]
     },
     {
-     "id": 178,
+     "id": 180,
      "name": "sd6Schilf",
      "type": "moebel",
      "x": 3360,
@@ -23947,7 +24023,7 @@
      ]
     },
     {
-     "id": 179,
+     "id": 181,
      "name": "sd6SchilfBreit",
      "type": "moebel",
      "x": 2288,
@@ -23970,7 +24046,7 @@
      ]
     },
     {
-     "id": 180,
+     "id": 182,
      "name": "cc3Busch",
      "type": "moebel",
      "x": 2752,
@@ -23993,7 +24069,7 @@
      ]
     },
     {
-     "id": 181,
+     "id": 183,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 464,
@@ -24016,7 +24092,7 @@
      ]
     },
     {
-     "id": 182,
+     "id": 184,
      "name": "wg4BuschKlein",
      "type": "moebel",
      "x": 736,
@@ -24039,7 +24115,7 @@
      ]
     },
     {
-     "id": 183,
+     "id": 185,
      "name": "wg4BuschKlein",
      "type": "moebel",
      "x": 832,
@@ -24062,7 +24138,7 @@
      ]
     },
     {
-     "id": 184,
+     "id": 186,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 176,
@@ -24085,7 +24161,7 @@
      ]
     },
     {
-     "id": 185,
+     "id": 187,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 576,
@@ -24108,7 +24184,7 @@
      ]
     },
     {
-     "id": 186,
+     "id": 188,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 2592,
@@ -24131,7 +24207,7 @@
      ]
     },
     {
-     "id": 187,
+     "id": 189,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 1504,
@@ -24154,7 +24230,7 @@
      ]
     },
     {
-     "id": 188,
+     "id": 190,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 1408,
@@ -24177,7 +24253,7 @@
      ]
     },
     {
-     "id": 189,
+     "id": 191,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 3456,
@@ -24200,7 +24276,7 @@
      ]
     },
     {
-     "id": 190,
+     "id": 192,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 2992,
@@ -24223,7 +24299,7 @@
      ]
     },
     {
-     "id": 191,
+     "id": 193,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 288,
@@ -24246,7 +24322,7 @@
      ]
     },
     {
-     "id": 192,
+     "id": 194,
      "name": "wg4BuschKlein",
      "type": "moebel",
      "x": 2880,
@@ -24269,7 +24345,7 @@
      ]
     },
     {
-     "id": 193,
+     "id": 195,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 1696,
@@ -24292,7 +24368,7 @@
      ]
     },
     {
-     "id": 194,
+     "id": 196,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 2912,
@@ -24315,7 +24391,7 @@
      ]
     },
     {
-     "id": 195,
+     "id": 197,
      "name": "wg4BuschKlein",
      "type": "moebel",
      "x": 2064,
@@ -24338,7 +24414,7 @@
      ]
     },
     {
-     "id": 196,
+     "id": 198,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 2672,
@@ -24361,7 +24437,7 @@
      ]
     },
     {
-     "id": 197,
+     "id": 199,
      "name": "cc3Busch",
      "type": "moebel",
      "x": 112,
@@ -24384,7 +24460,7 @@
      ]
     },
     {
-     "id": 198,
+     "id": 200,
      "name": "wg4BuschKlein",
      "type": "moebel",
      "x": 3120,
@@ -24407,7 +24483,7 @@
      ]
     },
     {
-     "id": 199,
+     "id": 201,
      "name": "wg4BuschKlein",
      "type": "moebel",
      "x": 768,
@@ -24430,7 +24506,7 @@
      ]
     },
     {
-     "id": 200,
+     "id": 202,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 32,
@@ -24453,7 +24529,7 @@
      ]
     },
     {
-     "id": 201,
+     "id": 203,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 672,
@@ -24476,7 +24552,7 @@
      ]
     },
     {
-     "id": 202,
+     "id": 204,
      "name": "wg4Busch",
      "type": "moebel",
      "x": 720,
@@ -24499,7 +24575,7 @@
      ]
     },
     {
-     "id": 203,
+     "id": 205,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 2624,
@@ -24522,7 +24598,7 @@
      ]
     },
     {
-     "id": 204,
+     "id": 206,
      "name": "wg4BuschKlein",
      "type": "moebel",
      "x": 160,
@@ -24545,7 +24621,7 @@
      ]
     },
     {
-     "id": 205,
+     "id": 207,
      "name": "wg4BuschKlein",
      "type": "moebel",
      "x": 2048,
@@ -24568,7 +24644,7 @@
      ]
     },
     {
-     "id": 206,
+     "id": 208,
      "name": "wg4BuschB",
      "type": "moebel",
      "x": 1008,
@@ -24591,7 +24667,7 @@
      ]
     },
     {
-     "id": 207,
+     "id": 209,
      "name": "wg4BuschKlein",
      "type": "moebel",
      "x": 1968,
@@ -24614,7 +24690,7 @@
      ]
     },
     {
-     "id": 208,
+     "id": 210,
      "name": "cc3Busch",
      "type": "moebel",
      "x": 528,
@@ -24637,7 +24713,7 @@
      ]
     },
     {
-     "id": 209,
+     "id": 211,
      "name": "dz12Lieferwagen",
      "type": "moebel",
      "x": 2224,
@@ -24660,7 +24736,7 @@
      ]
     },
     {
-     "id": 210,
+     "id": 212,
      "name": "pd6SandsaeckeHaufen",
      "type": "moebel",
      "x": 2320,
@@ -24683,7 +24759,7 @@
      ]
     },
     {
-     "id": 211,
+     "id": 213,
      "name": "pd6SandsaeckeReihe",
      "type": "moebel",
      "x": 2112,
@@ -24706,7 +24782,7 @@
      ]
     },
     {
-     "id": 212,
+     "id": 214,
      "name": "pdEimer",
      "type": "moebel",
      "x": 480,
@@ -24729,7 +24805,7 @@
      ]
     },
     {
-     "id": 213,
+     "id": 215,
      "name": "wg4Baumstammbank",
      "type": "moebel",
      "x": 1712,
@@ -24752,7 +24828,7 @@
      ]
     },
     {
-     "id": 214,
+     "id": 216,
      "name": "sd12Muschel",
      "type": "moebel",
      "x": 1700,
@@ -24780,7 +24856,7 @@
      ]
     },
     {
-     "id": 215,
+     "id": 217,
      "name": "sd12MappeGras",
      "type": "moebel",
      "x": 2306,
@@ -24804,6 +24880,29 @@
        "name": "wenn",
        "type": "string",
        "value": "nicht spurPM3Gefunden"
+      }
+     ]
+    },
+    {
+     "id": 218,
+     "name": "pd6ZettelBauzaun",
+     "type": "moebel",
+     "x": 2522,
+     "y": 307,
+     "width": 10,
+     "height": 12,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 341
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
       }
      ]
     }

@@ -5,9 +5,12 @@
  */
 import type { Locator } from "@playwright/test";
 
+/** Wörter, die bei 320 px und Schrift 150 % in keine Zeile passen und getrennt werden dürfen. */
+const ZU_LANG = ["Landesmeisterschaft", "Kartensammlung"];
+
 /** Befunde in Worten; leer, wenn alles passt. Beispiel: „bricht: Geräusche“. */
 export function textfehler(fenster: Locator): Promise<string[]> {
-  return fenster.evaluate((wurzel) => {
+  return fenster.evaluate((wurzel, zuLang) => {
     const SPIEL = 2; // Pixel, um die sich Zeilenkästen berühren dürfen
     const funde: string[] = [];
     const rand = wurzel.getBoundingClientRect();
@@ -30,10 +33,8 @@ export function textfehler(fenster: Locator): Promise<string[]> {
         const teile = [...bereich.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
         const [erster] = teile;
         if (!erster) continue;
-        // Ein Wort, das breiter ist als sein Kasten, darf getrennt werden („Landesmeisterschaft“).
-        const wortbreite = teile.reduce((summe, r) => summe + r.width, 0);
-        const passt = wortbreite <= eltern.getBoundingClientRect().width;
-        if (passt && teile.some((r) => Math.abs(r.top - erster.top) > SPIEL))
+        const darf = zuLang.some((w) => m[0].startsWith(w));
+        if (!darf && teile.some((r) => Math.abs(r.top - erster.top) > SPIEL))
           funde.push(`bricht: ${m[0]}`);
         if (erster.right > rand.right || erster.left < rand.left) funde.push(`ragt: ${m[0]}`);
         kaesten.push({ text: m[0], knoten: k, r: erster });
@@ -48,5 +49,5 @@ export function textfehler(fenster: Locator): Promise<string[]> {
           funde.push(`übereinander: ${a.text} / ${b.text}`);
       }
     return [...new Set(funde)];
-  });
+  }, ZU_LANG);
 }

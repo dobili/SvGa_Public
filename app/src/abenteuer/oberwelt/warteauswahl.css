@@ -74,6 +74,11 @@
   .abenteuer-himmel {
     display: none;
   }
+
+  /* Weniger Luft oben: Bei normaler Schrift steht die erste Reihe der Ziele ganz im Bild. */
+  .bildschirm-abenteuer .abenteuer-warteauswahl {
+    padding-top: var(--raster);
+  }
 }
 
 /* Quer die Ziele zu dritt. */

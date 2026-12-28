@@ -321,6 +321,18 @@
         "tun": "wartet mit der Kelle auf den nächsten Zug",
         "sagt": "statist.riverton.bahnhofshalle.schaffnerin"
       }
+    },
+    {
+      "name": "slickAufDerBank",
+      "typ": "statist",
+      "feld": [3, 12],
+      "eigenschaften": {
+        "bild": "slick",
+        "sitzt": "unten",
+        "wann": "nacht",
+        "tun": "Slick sitzt auf der Bank und spielt Blitz gegen sich selbst",
+        "sagt": "statist.riverton.bahnhofshalle.slickAufDerBank"
+      }
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],

@@ -6004,7 +6004,13 @@
           "bis": 23,
           "karte": "riverton.bahnhofshalle",
           "feld": [5, 11],
-          "tut": "sitzt"
+          "tut": "sitzt",
+          "wenn": "nadelIronwood < 1 oder nadelDesertSprings >= 1"
+        },
+        {
+          "art": "zuhause",
+          "von": 21,
+          "bis": 23
         },
         {
           "art": "schlaf",

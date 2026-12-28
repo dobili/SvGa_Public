@@ -596,7 +596,8 @@ var KE_APP = (() => {
       ...hatForm(form) ? { form } : {},
       ...typeof tiefe === "number" ? { tiefe } : {},
       ...typeof kollision === "boolean" ? { kollision } : {},
-      ...deckkraft < 1 ? { deckkraft } : {}
+      ...deckkraft < 1 ? { deckkraft } : {},
+      ...eigen("verborgen") === true ? { verborgen: true } : {}
     };
   }
 

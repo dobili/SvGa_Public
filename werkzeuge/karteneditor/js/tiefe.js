@@ -192,6 +192,7 @@
     const deckkraft = KE.deckkraftVon(e);
     if (deckkraft !== 100) props.push(eig("deckkraft", deckkraft));
     if (wenn) props.push(eig("wenn", wenn));
+    if (wenn && e.sofort) props.push(eig("sofort", true)); // erscheint im Gespräch (sofortmoebel.ts)
     return { name: s.kennung, x: s.x, y: s.y, properties: props };
   };
 

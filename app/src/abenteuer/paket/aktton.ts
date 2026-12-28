@@ -22,12 +22,17 @@
  * Fehlt danach etwas, versucht nachversuch.ts es von selbst wieder (23.12.2026); vorher brach die
  * erste fehlende Datei das Nachladen ab, bis man die Seite neu lud.
  * „Vollständig“ verlangt seit dem 23.12.2026 auch den Code des Spiels (spielcode.ts).
- * Abhängigkeiten: paket/paketlader.ts, paket/spielcode.ts, paket/nachversuch.ts, anbindung/maiapflicht.ts,
+ * „Lädt“ endet immer (Befund des Autors, 28.12.2026, 0 % und 100 % blieben stehen): Ein zweiter Lauf
+ * bekommt den Fortschritt des laufenden Vorgangs (Fortschrittsverteiler), auf den Service Worker wartet
+ * die Anzeige nur CODE_FRIST_MS, und ohne jeden Fortschritt gibt der Lauf nach STILL_FRIST_MS auf;
+ * nachversuch.ts versucht es dann neu.
+ * Abhängigkeiten: paket/paketlader.ts, paket/ladehilfen.ts, paket/spielcode.ts, paket/nachversuch.ts, anbindung/maiapflicht.ts,
  * regeln/heldfigur.ts.
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { beiPaketAenderung, fehlendeDateien, ladeNach, paketDa } from "./paketlader";
 import { speicherVoll } from "../../app/datenfluss";
+import { bisStillstand, Fortschrittsverteiler, mitZeitlimit } from "./ladehilfen";
 import { sichereSpielcode } from "./spielcode";
 import { versucheSpaeter } from "./nachversuch";
 import { gehoertZurFigur, heldfigurJetzt } from "../regeln/heldfigur";
@@ -37,11 +42,18 @@ import {
   ladeMaiaImHintergrund,
   MAIA_DER_APP,
   maiaImHintergrundAus,
+  maiaOhnePlatz,
+  vergissMaiaVorgang,
   type Maiazugriff,
 } from "../anbindung/maiapflicht";
 
 /** Erster Akt, dessen Ton nachgeladen wird (seit 15.11.2026 auch Akt 1). */
 export const ERSTER_NACHLADEAKT = 1;
+
+/** So lange steht „lädt“ noch, wenn nur das Programm vom Service Worker fehlt (ms). */
+export const CODE_FRIST_MS = 15_000;
+/** So lange darf sich beim Laden gar nichts tun, bis der Lauf aufgibt (ms). */
+export const STILL_FRIST_MS = 60_000;
 
 /** Stand des Nachladens für die Anzeige. */
 export type Tonladestand =
@@ -98,8 +110,14 @@ function nachStart(datei: Paketdatei): boolean {
   return datei.hintergrund === true || datei.spaeter === true;
 }
 
-/** Laufende Ladevorgänge je Akt, damit ein Akt nicht doppelt lädt. */
-const laufend = new Map<number, Promise<boolean>>();
+/** Ein laufender Ladevorgang mit seinem Fortschritt für alle, die auf ihn warten. */
+interface Tonvorgang {
+  readonly ergebnis: Promise<boolean>;
+  readonly verteiler: Fortschrittsverteiler;
+}
+
+/** Laufende Ladevorgänge je Akt und Figur, damit ein Akt nicht doppelt lädt. */
+const laufend = new Map<string, Tonvorgang>();
 
 /** War beim letzten Nachladen der Speicher voll? Dann kein neuer Versuch, er kostete nur Daten. */
 let ohnePlatz = false;
@@ -118,11 +136,13 @@ export function ladeAktton(
   figur: Heldfigur | null = heldfigurJetzt(),
 ): Promise<boolean> {
   if (akt < ERSTER_NACHLADEAKT) return Promise.resolve(true);
-  let vorgang = laufend.get(akt);
+  const schluessel = `${akt}|${figur ?? ""}`;
+  let vorgang = laufend.get(schluessel);
   if (!vorgang) {
-    vorgang = ladeNach(
+    const verteiler = new Fortschrittsverteiler();
+    const ergebnis = ladeNach(
       (d) => (d.akt === akt || nachStart(d)) && !istMusik(d) && gehoertZurFigur(d, figur),
-      fortschritt,
+      verteiler.melde,
       true,
     ).catch((fehler: unknown) => {
       ohnePlatz = speicherVoll(fehler);
@@ -130,13 +150,15 @@ export function ladeAktton(
       console.warn(`Ton von Akt ${akt} nicht geladen`, fehler);
       return false;
     });
-    const dieser = vorgang;
-    laufend.set(akt, dieser);
-    void dieser.then((ok) => {
-      if (!ok && laufend.get(akt) === dieser) laufend.delete(akt);
+    const dieser = { ergebnis, verteiler };
+    vorgang = dieser;
+    laufend.set(schluessel, dieser);
+    void ergebnis.then((ok) => {
+      if (!ok && laufend.get(schluessel) === dieser) laufend.delete(schluessel);
     });
   }
-  return vorgang;
+  vorgang.verteiler.hoere(fortschritt);
+  return vorgang.ergebnis;
 }
 
 /**
@@ -157,9 +179,45 @@ export async function ladeTonImHintergrund(
   const setze = (neu: Tonladestand) => {
     if (dieser === laeufe) setzeStand(neu);
   };
+  let bytes = 0;
+  const merkeBytes = (neu: number) => (bytes = neu);
+  const lauf = laufeDurch({
+    akt,
+    figur,
+    maia,
+    leise,
+    setze,
+    merkeBytes,
+    gilt: () => dieser === laeufe,
+  });
+  if (await bisStillstand(lauf, () => bytes, STILL_FRIST_MS)) return;
+  console.warn("Nachladen steht still, neuer Versuch später");
+  if (dieser !== laeufe) return;
+  laufend.clear();
+  vergissMaiaVorgang();
+  setze({ art: "unvollstaendig" });
+}
+
+/** Was ein Lauf braucht: Eingaben von ladeTonImHintergrund, Stand und Bytes nach außen. */
+interface Lauf {
+  readonly akt: number;
+  readonly figur: Heldfigur | null;
+  readonly maia: Maiazugriff;
+  readonly leise: boolean;
+  readonly setze: (neu: Tonladestand) => void;
+  readonly merkeBytes: (bytes: number) => void;
+  /** Ist er noch der jüngste Lauf? */
+  readonly gilt: () => boolean;
+}
+
+/** Ein Lauf von Anfang bis Ende (ohne Wache). */
+async function laufeDurch(l: Lauf): Promise<void> {
+  const { akt, figur, maia, leise, setze } = l;
   const fehlend = await fehlendeDateien(zumAkt(akt, figur));
   // Ohne Paket (Startkarte vor dem ersten Laden) lädt auch Maia nicht.
   if (!(await paketDa())) return;
+  // Inzwischen begann ein neuer Lauf (Spielstand geladen, neues Paket): Der lädt dasselbe.
+  if (!l.gilt()) return;
   // Oberflächentests schalten Maia hier ab (maiaImHintergrundAus); das Spiel lädt es immer.
   const mitMaia = !maiaImHintergrundAus();
   const fehltMaia = mitMaia && maia.online() && !(await maia.geladen());
@@ -168,6 +226,7 @@ export async function ladeTonImHintergrund(
   const frisch = fehlend.length > 0 || fehltMaia;
   let tonGeladen = 0;
   const melde = (maiaGeladen: number) => {
+    l.merkeBytes(tonGeladen + maiaGeladen);
     if (frisch && (!leise || tonGeladen + maiaGeladen > 0)) {
       const gesamt = Math.max(1, tonBytes + maiaBytes);
       setze({ art: "laedt", geladen: tonGeladen + maiaGeladen, gesamt });
@@ -190,8 +249,14 @@ export async function ladeTonImHintergrund(
     return;
   }
   const rest = await fehlendeDateien(zumAkt(akt, figur));
-  const voll = (await code) && rest.length === 0 && (maiaOk || !maia.online());
-  setze(voll ? { art: "vollstaendig", frisch } : { art: "unvollstaendig" });
+  const voll = rest.length === 0 && (maiaOk || !maia.online());
+  // Der Service Worker antwortet nicht immer (iPhone nach einer Pause, hängende Aktualisierung).
+  const codeDa = await mitZeitlimit(code, CODE_FRIST_MS).catch(() => null);
+  setze(voll && codeDa ? { art: "vollstaendig", frisch } : { art: "unvollstaendig" });
+  if (!voll || codeDa !== null) return;
+  void code.then((da) => {
+    if (da) setze({ art: "vollstaendig", frisch: false });
+  });
 }
 
 /** Alles außerhalb des Grundpakets, ohne die Szenenbilder der anderen Figur. */
@@ -214,7 +279,7 @@ export async function fehlendeAktbytes(): Promise<number> {
 
 /** Ist nichts mehr nachzuholen (alles da) oder hilft kein neuer Versuch (Speicher voll)? */
 function erledigt(): boolean {
-  return stand.art !== "unvollstaendig" || ohnePlatz;
+  return stand.art !== "unvollstaendig" || ohnePlatz || maiaOhnePlatz();
 }
 
 /** Holt Fehlendes später nach, bis alles da ist oder `ende` abbricht (nachversuch.ts). */

@@ -8,7 +8,20 @@ _FEST = (
     "Drachentisch (Figur solFest), die übrigen Bretter sind Kulisse des Fests"
 )
 _MIRA = "Miras drei Bretter neben ihr am Bordstein; sie spielt daran, angesprochen wird Mira (27.12.2026)"
+_UHR = "Schachuhren auf den Steintischen (28.12.2026); gespielt wird über die Leute dort"
 GEPRUEFT: dict[str, str] = {
+    "pinewoodCamp.aussen ccSchachbrettKlein 26,28": (
+        "Räuberschach der Kinder am Picknicktisch; angesprochen werden die beiden (28.12.2026)."
+    ),
+    "riverton.pavillon rv28Schachuhr 4,8": _UHR,
+    "portDelacroix.turnhalle rv28Schachuhr 3,11": _UHR,
+    "portDelacroix.turnhalle rv28Schachuhr 7,11": _UHR,
+    "portDelacroix.turnhalle rv28Schachuhr 7,7": _UHR,
+    "riverton.pavillon rv28Schachuhr 20,8": _UHR,
+    "riverton.pavillon rv28Schachuhr 4,16": _UHR,
+    "wegCedarRiverton.bahndamm ccSchachbrettKlein 39,4": (
+        "Marian Shaws Brett neben ihr auf der Bank; angesprochen wird sie (28.12.2026)."
+    ),
     "crossroads.aussen ccSchachbrettKlein 33,28": _MIRA,
     "crossroads.aussen ccSchachbrettKlein 33,29": _MIRA,
     "crossroads.aussen ccSchachbrettKlein 33,30": _MIRA,

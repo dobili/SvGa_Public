@@ -40,6 +40,10 @@ GEPRUEFT: dict[str, str] = {
         "Holztor am Kürbishof: Der Dialog am Gatter erzählt es („Das Gatter steht einen Spalt "
         "offen“), sobald die Tafel am Ortsausgang gelöst ist."
     ),
+    "ironwood.kantine [nadelSiliconBay >= 1] bildschirm": (
+        "Der Dialog zum Kauf kündigt es an („Eröffnung im Januar“), Big Joe erzählt in Crossroads davon "
+        "(„Die Tische in der Kantine leuchten“)."
+    ),
     "wegRivertonIronwood.kanalweg [nadelIronwood >= 1] graffiti": (
         "Noors Wandbild am Kanalweg wächst mit der Nadel von Ironwood; weg-riverton-ironwood.ink "
         "erzählt es (Kapitel 24, nadelIronwood > 0)."

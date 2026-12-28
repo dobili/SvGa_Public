@@ -5,6 +5,8 @@
  * Riverton, Bäume im Wald davor verschwanden mitten im Bild bis zum Neuladen. Der Rückruf las das
  * Delta an der falschen Stelle, die Deckkraft wurde NaN.
  */
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("phaser", () => {
@@ -22,7 +24,7 @@ vi.mock("phaser", () => {
 
 import type Phaser from "phaser";
 import { DURCHSICHT } from "./durchblick";
-import { darfBlenden, Durchblick, richteDurchblickEin } from "./durchblickschicht";
+import { darfBlenden, durchblickDer, richteDurchblickEin } from "./durchblickschicht";
 import type { Moebel } from "./moebel";
 import Phaser_ from "phaser";
 
@@ -41,11 +43,36 @@ function ereignisse() {
   };
 }
 
-/** Eine Laterne, die den Helden verdeckt (die Prüfung selbst ist ersetzt). */
-function laterne() {
+const loecher = vi.hoisted(() => ({ jeBild: new Map<object, number>(), webgl: true }));
+vi.mock("./gucklochzeichner", () => ({
+  kannGucklocher: () => loecher.webgl,
+  Gucklochzeichner: class {
+    setze(): void {
+      // Was gezeichnet wird, misst tests/e2e/abenteuer-guckloch.spec.ts.
+    }
+    male(bild: object, anzahl: number): void {
+      loecher.jeBild.set(bild, anzahl);
+    }
+  },
+}));
+// Jedes Bild deckt ganz; der sichtbare Umriss ist der Rahmen.
+vi.mock("./sitzumriss", () => ({
+  sichtbarImSprite: () => null,
+  pixelDesRahmens: (r: { cutWidth: number; cutHeight: number }) =>
+    new Uint8Array(r.cutWidth * r.cutHeight * 4).fill(255),
+}));
+
+/** Ein Möbelbild mit linker oberer Ecke (x, y), das alles unter sich deckt. */
+function moebelbild(x: number, y: number, breite: number, hoehe: number, depth = 500) {
   let alpha = 1;
   const bild = {
     active: true,
+    visible: true,
+    depth,
+    ...{ x, y, originX: 0, originY: 0, scaleX: 1, scaleY: 1, rotation: 0, flipX: false },
+    texture: { key: `t${breite}x${hoehe}` },
+    frame: { name: "r", cutWidth: breite, cutHeight: hoehe },
+    getBounds: () => ({ x, y, width: breite, height: hoehe }),
     get alpha() {
       return alpha;
     },
@@ -56,71 +83,120 @@ function laterne() {
   return bild as unknown as Phaser.GameObjects.Image;
 }
 
-const loecher = vi.hoisted(() => ({ letzte: [] as readonly { offen: number }[] }));
-vi.mock("./gucklochfilter", () => ({
-  legeGucklochAn: () => ({
-    setze: (l: readonly { offen: number }[]) => {
-      loecher.letzte = l;
-    },
-  }),
-}));
-vi.mock("./sitzumriss", () => ({ sichtbarImSprite: () => null, pixelDesRahmens: () => null }));
+/** Eine Figur mit linker oberer Ecke (x, y), 16 × 32, hinter den Möbeln. */
+function figur(x: number, y: number, name = "") {
+  const sprite = new Phaser_.GameObjects.Sprite({} as never, 0, 0, "");
+  const lage = { wo: x };
+  const getBounds = () => ({ x: lage.wo, y, width: 16, height: 32 });
+  const alles = { name, active: true, visible: true, alpha: 1, depth: 1, getBounds };
+  return { sprite: Object.assign(sprite, alles), geh: (nach: number) => (lage.wo = nach) };
+}
 
-describe("richteDurchblickEin", () => {
-  it("blendet mit dem Delta, das Phaser nach jedem update mitgibt, und nie auf NaN", () => {
-    const events = ereignisse();
-    const szene = {
-      events,
-      children: { getByName: () => null },
-    } as unknown as Phaser.Scene;
-    const held = { active: true } as unknown as Phaser.GameObjects.Sprite;
-    const verdeckt = vi
-      .spyOn(Durchblick.prototype as unknown as { verdeckt: () => boolean }, "verdeckt")
-      .mockReturnValue(true);
-    const merke = richteDurchblickEin(szene, held);
-    const bild = laterne();
-    merke({ name: "rvLaterne", angabe: {} } as unknown as Moebel, bild);
-    const [ZEIT, DELTA, BILDER] = [1000, 16, 30];
+/** Szene mit Möbeln; `lauf` rechnet ein paar Bilder so, wie Phaser POST_UPDATE ruft. */
+function szeneMit(sprites: readonly Phaser.GameObjects.Sprite[], held: Phaser.GameObjects.Sprite) {
+  const events = ereignisse();
+  const szene = {
+    events,
+    game: { renderer: null },
+    children: {
+      list: sprites,
+      getByName: (n: string) => sprites.find((s) => s.name === n) ?? null,
+    },
+  } as unknown as Phaser.Scene;
+  const merke = richteDurchblickEin(szene, held);
+  const stelle = (name: string, bild: Phaser.GameObjects.Image) =>
+    merke({ name, angabe: {} } as unknown as Moebel, bild);
+  const [ZEIT, DELTA, BILDER] = [1000, 16, 30];
+  const lauf = () => {
     for (let i = 0; i < BILDER; i += 1) events.emit("postupdate", ZEIT + i * DELTA, DELTA);
-    expect(bild.alpha).toBe(DURCHSICHT);
-    verdeckt.mockReturnValue(false);
-    for (let i = 0; i < BILDER; i += 1) events.emit("postupdate", ZEIT + i * DELTA, DELTA);
+  };
+  return { szene, stelle, lauf };
+}
+
+describe("Gucklöcher statt ganzer Bilder (Wunsch des Autors, 22.12. und 27.12.2026)", () => {
+  it.each([
+    ["Haus", 384, 368],
+    ["Baumkrone", 48, 64],
+    ["Laterne", 16, 48],
+  ])("%s bleibt deckend und bekommt ein Loch, solange der Held dahinter steht", (name, b, h) => {
+    loecher.webgl = true;
+    const held = figur(0, 8);
+    const { stelle, lauf } = szeneMit([], held.sprite);
+    const bild = moebelbild(0, 0, b, h);
+    stelle(name, bild);
+    lauf();
     expect(bild.alpha).toBe(1);
-    verdeckt.mockRestore();
+    expect(loecher.jeBild.get(bild)).toBe(1);
+    held.geh(1000);
+    lauf();
+    expect(bild.alpha).toBe(1);
+    expect(loecher.jeBild.get(bild)).toBe(0);
+  });
+
+  it("wer mitgeht oder spricht, hat ein eigenes Loch, auch wenn der Held heraustritt", () => {
+    loecher.webgl = true;
+    const [held, juno, sam] = [figur(0, 8), figur(40, 8, "gefolge:juno"), figur(80, 8, "sam")];
+    const { szene, stelle, lauf } = szeneMit([juno.sprite, sam.sprite], held.sprite);
+    const bild = moebelbild(0, 0, 200, 100);
+    stelle("haus", bild);
+    lauf();
+    expect(loecher.jeBild.get(bild)).toBe(2);
+    durchblickDer(szene)?.beteilige("sam");
+    lauf();
+    expect(loecher.jeBild.get(bild)).toBe(3);
+    held.geh(1000);
+    lauf();
+    expect(loecher.jeBild.get(bild)).toBe(2);
+    durchblickDer(szene)?.entlasse();
+    lauf();
+    expect(loecher.jeBild.get(bild)).toBe(1);
+  });
+
+  it("zwischen zwei Kronen öffnet es sich in beiden; die leuchtende Scheibe hat dasselbe Loch", () => {
+    loecher.webgl = true;
+    const { szene, stelle, lauf } = szeneMit([], figur(40, 8).sprite);
+    const [links, rechts] = [moebelbild(0, 0, 48, 64), moebelbild(48, 0, 48, 64)];
+    const scheibe = moebelbild(0, 0, 48, 64);
+    stelle("krone", links);
+    stelle("krone", rechts);
+    durchblickDer(szene)?.begleite(scheibe);
+    lauf();
+    for (const b of [links, rechts, scheibe]) expect(loecher.jeBild.get(b)).toBe(1);
+  });
+
+  it("ohne WebGL blendet das ganze Bild, mit dem Delta von Phaser und nie auf NaN", () => {
+    loecher.webgl = false;
+    const held = figur(0, 8);
+    const { stelle, lauf } = szeneMit([], held.sprite);
+    const bild = moebelbild(0, 0, 16, 48);
+    stelle("rvLaterne", bild);
+    lauf();
+    expect(bild.alpha).toBe(DURCHSICHT);
+    held.geh(1000);
+    lauf();
+    expect(bild.alpha).toBe(1);
   });
 });
 
-describe("Haus mit Guckloch (guckloch.ts, 22.12.2026)", () => {
-  it("bleibt deckend; wer mit dem Helden geht, bekommt ein eigenes Loch, solange er verdeckt ist", () => {
-    const juno = Object.assign(new Phaser_.GameObjects.Sprite({} as never, 0, 0, ""), {
-      name: "gefolge:juno",
+/** Arten im Möbelkatalog, hinter denen eine Figur verschwinden kann. */
+const GROSSE_ARTEN = [
+  ...["gebaeude", "gebaeude_teil", "haus", "baum", "fahrzeug", "bruecke", "stand", "zelt"],
+  ...["kiosk", "fels", "tribuene", "mauer", "boot", "regal", "schrank", "buecherregal"],
+];
+
+describe("Möbelkatalog", () => {
+  it("jedes Gebäude, jeder Baum und jedes hohe Möbel bekommt ein Loch, keins ist ausgenommen", () => {
+    const ordner = join(import.meta.dirname, "../../../../inhalte/abenteuer/moebel");
+    const eintraege = readdirSync(ordner).flatMap((datei) => {
+      const d = JSON.parse(readFileSync(join(ordner, datei), "utf8")) as {
+        moebel?: Record<string, { art?: string }>;
+      };
+      return Object.entries(d.moebel ?? {});
     });
-    const szene = { children: { list: [juno], getByName: () => null } } as unknown as Phaser.Scene;
-    const durchblick = new Durchblick(szene);
-    const verdeckt = vi
-      .spyOn(Durchblick.prototype as unknown as { verdeckt: () => boolean }, "verdeckt")
-      .mockReturnValue(true);
-    const bild = Object.assign(laterne(), {
-      depth: 500,
-      frame: { cutWidth: 16, cutHeight: 32 },
-    });
-    durchblick.merke({ name: "rv8Baeckerei", angabe: {} } as unknown as Moebel, bild);
-    const held = {
-      depth: 1,
-      getBounds: () => ({ x: 0, y: 0, width: 16, height: 32 }),
-    } as unknown as Phaser.GameObjects.Sprite;
-    Object.assign(juno, held);
-    durchblick.schritt(1000, held);
-    expect(bild.alpha).toBe(1);
-    expect(loecher.letzte).toHaveLength(2);
-    // Der Held tritt heraus, Juno steht noch dahinter: Ihr Loch bleibt offen.
-    verdeckt.mockImplementation(((_teil: unknown, figur: unknown) => figur === juno) as never);
-    durchblick.schritt(1000, held);
-    expect(loecher.letzte).toHaveLength(1);
-    verdeckt.mockReturnValue(false);
-    durchblick.schritt(1000, held);
-    expect(loecher.letzte).toHaveLength(0);
-    verdeckt.mockRestore();
+    const grosse = eintraege.filter(([, a]) => GROSSE_ARTEN.includes(a.art ?? ""));
+    expect(grosse.length).toBeGreaterThan(700);
+    const ohne = grosse.filter(([name, angabe]) => !darfBlenden({ name, angabe } as Moebel));
+    expect(ohne.map(([name]) => name)).toEqual([]);
   });
 });
 

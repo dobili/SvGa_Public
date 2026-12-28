@@ -1,6 +1,7 @@
 /**
- * Durchblick (Spieltest P6, Akt 1 aus Kindersicht, Bündel 2): Kronen und hohe Vordergrundbilder,
- * die den Helden oder eine sprechende Figur verdecken, werden halb durchsichtig.
+ * Durchblick (Spieltest P6, Akt 1 aus Kindersicht, Bündel 2): Wo Häuser, Kronen und hohe
+ * Vordergrundbilder den Helden oder eine sprechende Figur verdecken, werden sie rund um sie
+ * durchsichtig (guckloch.ts, seit 27.12.2026 für alle Bilder; ohne WebGL blendet das ganze Bild).
  *
  * Warum: Die Zeichentiefe legt den Helden mit Absicht unter eine Baumkrone (heldtiefe.ts, Bäume
  * behalten die einfache Regel) und hinter Mast und Brett eines Basketballkorbs. Das ist räumlich
@@ -9,8 +10,8 @@
  * Draufsicht: Was die Figur verdeckt, wird durchscheinend; die Tiefe bleibt, wie sie ist.
  *
  * Regel: Gezählt werden nur deckende Pixel des Bildes (Deckkraft ab 40, wie sitzumriss.ts), nicht
- * sein Rahmen: Die Figur gilt als verdeckt, wenn das Bild über ihr liegt (größere Zeichentiefe) und
- * mindestens die Hälfte ihrer oberen Hälfte (Kopf und Rumpf) oder 60 % der ganzen Figur deckt. Ein
+ * sein Rahmen: Die Figur gilt als verdeckt, wenn die Bilder über ihr (größere Zeichentiefe) zusammen
+ * mindestens die Hälfte ihrer oberen Hälfte (Kopf und Rumpf) oder 60 % der ganzen Figur decken. Ein
  * Zaun vor den Beinen bleibt also deckend, eine Krone über dem Kopf nicht. Damit es an der Grenze
  * nicht flackert, endet „verdeckt“ erst NACHLASS darunter, und die Deckkraft ändert sich weich.
  *
@@ -54,7 +55,13 @@ export interface Deckmaske {
   readonly deckt: Uint8Array;
 }
 
-/** Wie viel von der Figur ein Bild deckt: ganz und in der oberen Hälfte (je 0 bis 1). */
+/** Ein Bild vor der Figur: wo es liegt und welche Pixel decken. */
+export interface Deckbild {
+  readonly lage: Bildlage;
+  readonly maske: Deckmaske;
+}
+
+/** Wie viel von der Figur die Bilder davor decken: ganz und in der oberen Hälfte (je 0 bis 1). */
 export interface Deckanteile {
   readonly ganz: number;
   readonly oben: number;
@@ -109,17 +116,20 @@ export function bildpixel(lage: Bildlage, wx: number, wy: number): { x: number; 
 }
 
 /**
- * Wie viel der Figur (sichtbares Rechteck in Weltpixeln) die deckenden Pixel des Bildes zudecken,
- * gezählt an Prüfpunkten im Abstand PRUEFSCHRITT. Ohne Fläche: 0.
+ * Wie viel der Figur (sichtbares Rechteck in Weltpixeln) die deckenden Pixel der Bilder zusammen
+ * zudecken, gezählt an Prüfpunkten im Abstand PRUEFSCHRITT. Ohne Fläche: 0.
+ * Warum zusammen: Zwischen zwei Baumkronen, die je die Hälfte decken, ist die Figur ganz verdeckt.
  * Beispiel: Baumkrone deckt die oberen 12 von 21 Pixeln → oben 1, ganz etwa 0,57.
  */
-export function deckanteile(lage: Bildlage, maske: Deckmaske, figur: Rechteck): Deckanteile {
+export function deckanteile(bilder: readonly Deckbild[], figur: Rechteck): Deckanteile {
   const mitte = figur.y + figur.hoehe / 2;
   let [ganz, gedeckt, oben, obenGedeckt] = [0, 0, 0, 0];
   for (let y = figur.y + PRUEFSCHRITT / 2; y < figur.y + figur.hoehe; y += PRUEFSCHRITT) {
     for (let x = figur.x + PRUEFSCHRITT / 2; x < figur.x + figur.breite; x += PRUEFSCHRITT) {
-      const p = bildpixel(lage, x, y);
-      const deckt = p !== null && maske.deckt[p.y * maske.breite + p.x] === 1;
+      const deckt = bilder.some(({ lage, maske }) => {
+        const p = bildpixel(lage, x, y);
+        return p !== null && maske.deckt[p.y * maske.breite + p.x] === 1;
+      });
       ganz += 1;
       if (deckt) gedeckt += 1;
       if (y >= mitte) continue;

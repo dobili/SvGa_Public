@@ -84,19 +84,19 @@ describe("deckanteile und istVerdeckt", () => {
 
   it("Held unter der Krone (Spieltest P6, Ronja): Kopf und Rumpf gedeckt", () => {
     const held = { x: 2, y: 12, breite: 14, hoehe: 21 };
-    const anteile = deckanteile(baum, BAUM, held);
+    const anteile = deckanteile([{ lage: baum, maske: BAUM }], held);
     expect(anteile.oben).toBe(1);
     expect(istVerdeckt(anteile, false)).toBe(true);
   });
 
   it("Held neben dem Stamm unter der Krone, nur die Füße frei: verdeckt", () => {
     const held = { x: 20, y: 20, breite: 14, hoehe: 21 };
-    expect(istVerdeckt(deckanteile(baum, BAUM, held), false)).toBe(true);
+    expect(istVerdeckt(deckanteile([{ lage: baum, maske: BAUM }], held), false)).toBe(true);
   });
 
   it("Held hinter dem Stamm, Krone weit über ihm: nur der Stamm, nicht verdeckt", () => {
     const held = { x: 9, y: 34, breite: 14, hoehe: 14 };
-    const anteile = deckanteile(baum, BAUM, held);
+    const anteile = deckanteile([{ lage: baum, maske: BAUM }], held);
     expect(anteile.ganz).toBeGreaterThan(0);
     expect(istVerdeckt(anteile, false)).toBe(false);
   });
@@ -104,7 +104,7 @@ describe("deckanteile und istVerdeckt", () => {
   it("Zaun vor den Beinen bleibt deckend (untere Hälfte, unter 60 %)", () => {
     const zaun = maske(Array.from({ length: 10 }, () => "#".repeat(32)));
     const held = { x: 4, y: -11, breite: 14, hoehe: 21 };
-    const anteile = deckanteile(lage(0, 0, 32, 10), zaun, held);
+    const anteile = deckanteile([{ lage: lage(0, 0, 32, 10), maske: zaun }], held);
     expect(anteile.oben).toBe(0);
     expect(istVerdeckt(anteile, false)).toBe(false);
   });
@@ -116,11 +116,22 @@ describe("deckanteile und istVerdeckt", () => {
     expect(istVerdeckt({ ganz: 0.3, oben: 0.3 }, true)).toBe(false);
   });
 
+  it("zwischen zwei Bildern, die je die Hälfte decken, ist die Figur verdeckt (Baumgruppe)", () => {
+    const wand = maske(Array.from({ length: 32 }, () => "#".repeat(16)));
+    const held = { x: 9, y: 4, breite: 14, hoehe: 20 };
+    const links = { lage: lage(0, 0, 16, 32), maske: wand };
+    const rechts = { lage: lage(16, 0, 16, 32), maske: wand };
+    expect(deckanteile([links], held).ganz).toBeLessThan(0.6);
+    expect(deckanteile([links, rechts], held)).toEqual({ ganz: 1, oben: 1 });
+  });
+
   it("ohne Fläche: nichts gedeckt", () => {
-    expect(deckanteile(baum, BAUM, { x: 0, y: 0, breite: 0, hoehe: 0 })).toEqual({
-      ganz: 0,
-      oben: 0,
-    });
+    expect(deckanteile([{ lage: baum, maske: BAUM }], { x: 0, y: 0, breite: 0, hoehe: 0 })).toEqual(
+      {
+        ganz: 0,
+        oben: 0,
+      },
+    );
   });
 });
 

@@ -1,19 +1,18 @@
 /**
- * Durchblick in der Szene (durchblick.ts): Möbelbilder, die über dem Helden oder einer Figur des
- * laufenden Gesprächs liegen und sie verdecken (Baumkrone, Mast und Brett des Basketballkorbs,
- * Teleskop), blenden weich auf DURCHSICHT ihrer Deckkraft und danach zurück. Die Zeichentiefe
- * bleibt, wie sie ist; Kollision und Sperren ändern sich nicht.
+ * Durchblick in der Szene (durchblick.ts): Wo Möbelbilder den Helden, eine Figur des laufenden
+ * Gesprächs oder Mitgehende verdecken (Haus, Baumkrone, Mast des Basketballkorbs, Teleskop), öffnet
+ * sich um sie ein weiches rundes Loch (guckloch.ts) und schließt danach wieder. Die Zeichentiefe
+ * bleibt, wie sie ist; Kollision und Sperren ändern sich nicht. Ohne WebGL blenden die Bilder ganz.
  *
  * Warum: Spieltest P6 (Akt 1 aus Kindersicht, Bündel 2): Im Gespräch war der Held oft nicht zu
  * sehen (unter der Krone neben Ronja und Luis, in der Tanne bei Lotte, im Ständer des Korbs).
- * Sitz- und Liegemöbel blenden nicht: Ihr Vordergrund deckt Sitzende mit Absicht (vordergrund.ts),
+ * Sitz- und Liegemöbel zählen nicht: Ihr Vordergrund deckt Sitzende mit Absicht (vordergrund.ts),
  * und eine Bank, in der eine Figur verschwände, meiden die Zielfelder (fuehrungsschicht.ts).
  * Gemessen wird je Rahmen einmal (deckende Pixel, sitzumriss.ts); je Bild prüft die Schicht nur
  * Bilder über der Figur, deren Rahmen sie schneidet: wenige Dutzend Punkte je Bild.
- * Häuser der Probe (guckloch.ts, 22.12.2026) blenden nicht ganz, sondern öffnen ein Loch.
  * Rolle im Gesamtbild: szene.ts legt die Schicht an (richteDurchblickEin, Bilder aus
  * stelleMoebelAuf), sie prüft nach jedem update; useBuehne.ts nennt die Sprecher des Gesprächs (`beteilige`, `entlasse`).
- * Abhängigkeiten: Phaser, durchblick.ts, gucklochhaus.ts, heldtiefe.ts, sitzumriss.ts, vordergrund.ts.
+ * Abhängigkeiten: Phaser, durchblick.ts, lochschicht.ts, gucklochzeichner.ts, heldtiefe.ts, sitzumriss.ts, vordergrund.ts.
  */
 import Phaser from "phaser";
 import {
@@ -26,12 +25,13 @@ import {
   ueberlappen,
   ZIEL_ANTEIL,
   type Bildlage,
+  type Deckbild,
   type Deckmaske,
   type Rechteck,
 } from "./durchblick";
 import { heldtiefe, sichtbaresHeldbild, type Tiefenmoebel } from "./heldtiefe";
-import { GUCKLOCH_HAEUSER } from "./guckloch";
-import { Gucklochhaus, type Lochfigur } from "./gucklochhaus";
+import { Gucklochzeichner, kannGucklocher } from "./gucklochzeichner";
+import { Lochschicht, type Lochbild, type Lochfigur } from "./lochschicht";
 import type { Moebel } from "./moebel";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 import type { Feld } from "./gefuehrterweg";
@@ -62,13 +62,8 @@ export interface Gemerkt {
   readonly grund: number;
 }
 
-/** Ein Möbelbild, das blenden darf. */
-interface Blendbild extends Gemerkt {
-  /** Figuren (Name, „held“), die es im letzten Bild verdeckte. */
-  readonly verdeckt: Set<string>;
-  /** Haus mit Guckloch (guckloch.ts): bleibt deckend, nur um die Figur entsteht ein Loch. */
-  readonly haus?: Gucklochhaus;
-}
+/** Ein Möbelbild, das durchsichtig werden darf. */
+type Blendbild = Gemerkt;
 
 /** Gemessene Deckmasken je „Textur|Rahmen“, jede einmal. */
 const masken = new Map<string, Deckmaske | null>();
@@ -146,7 +141,7 @@ export function decktPunkt(
 }
 
 /**
- * Darf das Möbel blenden? Nicht Sitz- und Liegemöbel (ihr Vordergrund deckt mit Absicht) und keine
+ * Darf das Möbel durchsichtig werden? Nicht Sitz- und Liegemöbel (ihr Vordergrund deckt mit Absicht) und keine
  * Lichtkegel: Der Durchblick zog sie nachts auf volle Deckkraft zurück, auf dem Dachboden lag um
  * 23 Uhr Sonnenlicht (Befund 22.12.2026). Sie sind so zart, dass sie niemanden verdecken.
  */
@@ -155,7 +150,7 @@ export function darfBlenden(m: Pick<Moebel, "name" | "angabe">): boolean {
   return !(art in VORGABE_AB) && art !== LICHTKEGEL && art !== "bett" && !BETT.test(m.name);
 }
 
-/** Durchblick einer Szene: Bilder merken, je Bild prüfen und blenden. */
+/** Durchblick einer Szene: Bilder merken, je Bild prüfen, Löcher führen. */
 export class Durchblick {
   private readonly bilder: Blendbild[] = [];
   /** Sitz- und Liegemöbel: blenden nicht, zählen aber für Zielfelder (`verdecktAuf`). */
@@ -163,9 +158,21 @@ export class Durchblick {
   /** Alle Möbelbilder nach Ort (punktVerdeckt); entsteht beim ersten Fragen, Möbel stehen fest. */
   private raster: Map<string, Moebelteil[]> | null = null;
   private readonly beteiligte = new Set<string>();
-  private readonly haeuser = new Map<Moebel, Gucklochhaus>();
+  /** Figuren (Name, „held“), die im letzten Bild verdeckt waren. */
+  private readonly verdeckte = new Set<string>();
+  private readonly auflagen: Phaser.GameObjects.Image[] = [];
+  private lochliste: readonly Lochbild[] = [];
+  private readonly rahmen = new WeakMap<Phaser.GameObjects.Image, Rechteck>();
+  /** Null ohne WebGL (dann blenden die Bilder ganz). */
+  private readonly loecher: Lochschicht | null;
 
-  constructor(private readonly szene: Phaser.Scene) {}
+  constructor(private readonly szene: Phaser.Scene) {
+    this.loecher = kannGucklocher(szene)
+      ? new Lochschicht(
+          new Gucklochzeichner(szene.game.renderer as Phaser.Renderer.WebGL.WebGLRenderer),
+        )
+      : null;
+  }
 
   /** Rückruf für stelleMoebelAuf (moebel.ts): jedes Bild und Bildteil mit seinem Zuschnitt. */
   merke(m: Moebel, bild: Phaser.GameObjects.Image, zuschnitt?: Rechteck): void {
@@ -173,10 +180,7 @@ export class Durchblick {
       this.sitzbilder.push({ bild, ...(zuschnitt ? { zuschnitt } : {}) });
       return;
     }
-    const haus = this.hausFuer(m, bild);
-    const grund = m.deckkraft ?? 1;
-    const verdeckt = new Set<string>();
-    this.bilder.push({ moebel: m, bild, zuschnitt, grund, verdeckt, ...(haus ? { haus } : {}) });
+    this.bilder.push({ moebel: m, bild, zuschnitt, grund: m.deckkraft ?? 1 });
   }
 
   /** Alle gemerkten Bilder und Bildteile der Karte mit ihrem Möbel (glasschicht.ts). */
@@ -184,13 +188,9 @@ export class Durchblick {
     return this.bilder;
   }
 
-  /** Das Haus mit Guckloch zu einem Möbel der Probe, sonst undefined (blendet dann ganz). */
-  private hausFuer(m: Moebel, bild: Phaser.GameObjects.Image): Gucklochhaus | undefined {
-    if (!GUCKLOCH_HAEUSER.has(m.name)) return undefined;
-    const haus = this.haeuser.get(m) ?? new Gucklochhaus((b) => lageVon(b, undefined));
-    if (!haus.nimm(bild)) return undefined;
-    this.haeuser.set(m, haus);
-    return haus;
+  /** Ein Bild, das auf einem Möbel liegt (leuchtende Scheibe, Glut): Es bekommt dieselben Löcher. */
+  begleite(auflage: Phaser.GameObjects.Image): void {
+    this.auflagen.push(auflage);
   }
 
   /** Eine Figur spricht im Gespräch (`#sprecher`, Name des Sprites): Sie darf nicht verdeckt sein. */
@@ -203,68 +203,96 @@ export class Durchblick {
     this.beteiligte.clear();
   }
 
-  /** Jedes Bild (nach update der Szene, richteDurchblickEin): Verdeckung prüfen, Deckkraft einen Schritt zum Ziel. */
+  /** Jedes Bild (nach update der Szene, richteDurchblickEin): Verdeckung prüfen, Löcher führen. */
   schritt(deltaMs: number, held: Phaser.GameObjects.Sprite): void {
-    const figuren = [{ name: "held", sprite: held }, ...this.figurenImGespraech()];
-    for (const eintrag of this.bilder) {
-      if (!eintrag.bild.active) continue;
-      for (const { name, sprite } of figuren) {
-        const vorher = eintrag.verdeckt.has(name);
-        if (this.verdeckt(eintrag, sprite, vorher)) eintrag.verdeckt.add(name);
-        else eintrag.verdeckt.delete(name);
-      }
-      if (eintrag.haus) continue;
-      const ziel = eintrag.verdeckt.size > 0 ? eintrag.grund * DURCHSICHT : eintrag.grund;
-      if (eintrag.bild.alpha !== ziel) {
-        eintrag.bild.setAlpha(deckkraftSchritt(eintrag.bild.alpha, ziel, deltaMs));
-      }
-    }
-    if (this.haeuser.size === 0) return;
-    const mitgehend = this.mitgehende();
-    for (const haus of this.haeuser.values()) this.schrittHaus(haus, deltaMs, figuren, mitgehend);
+    const davor = new Set<Blendbild>();
+    const figuren = this.figuren(held).map((f) => this.pruefe(f, davor));
+    if (this.loecher) this.loecher.schritt(deltaMs, figuren, () => this.lochbilder());
+    else this.blendeGanz(deltaMs, davor);
+  }
+
+  /** Held, Sprechende und wer mit dem Helden geht (Juno, Mama, Ambrose), jeder einmal. */
+  private figuren(held: Phaser.GameObjects.Sprite): Figur[] {
+    const alle = [
+      { name: "held", sprite: held },
+      ...this.figurenImGespraech(),
+      ...this.mitgehende(),
+    ];
+    return alle.filter((f, i) => alle.findIndex((g) => g.sprite === f.sprite) === i);
   }
 
   /**
-   * Löcher eines Hauses: Held, Sprechende und wer mit dem Helden geht, jeder, solange er selbst
-   * verdeckt ist. Bis zur Nachprüfung (22.12.2026) schloss sich Junos Loch, sobald der Held
-   * heraustrat; blieb sie dahinter stehen, ragte nur ihr Kopf über die Dachkante.
+   * Ist die Figur verdeckt? Alle Bilder vor ihr zählen zusammen; verdecken sie sie, kommen sie in
+   * `davor` (für das Blenden ohne WebGL). Jede Figur für sich: Tritt der Held heraus und Juno steht
+   * noch dahinter, bleibt ihr Loch offen (Nachprüfung 22.12.2026).
    */
-  private schrittHaus(
-    haus: Gucklochhaus,
-    deltaMs: number,
-    figuren: readonly Figur[],
-    mitgehend: readonly Figur[],
-  ): void {
-    const teile = this.bilder.filter((b) => b.haus === haus && b.bild.active);
-    for (const { name, sprite } of mitgehend) {
-      for (const teil of teile) {
-        if (this.verdeckt(teil, sprite, teil.verdeckt.has(name))) teil.verdeckt.add(name);
-        else teil.verdeckt.delete(name);
+  private pruefe({ name, sprite }: Figur, davor: Set<Blendbild>): Lochfigur {
+    const rechteck = sichtbaresHeldbild(sprite, sichtbarImSprite(sprite));
+    const zuSehen = sprite.visible && sprite.alpha > 0;
+    const bilder = zuSehen ? this.bilderVor(sprite.depth, rechteck) : [];
+    const anteile = deckanteile(
+      bilder.map((b) => b.deckbild),
+      rechteck,
+    );
+    const verdeckt = bilder.length > 0 && istVerdeckt(anteile, this.verdeckte.has(name));
+    if (verdeckt) this.verdeckte.add(name);
+    else this.verdeckte.delete(name);
+    if (verdeckt) for (const { eintrag } of bilder) davor.add(eintrag);
+    return { name, rechteck, tiefe: sprite.depth, verdeckt };
+  }
+
+  /** Bilder, die über dieser Tiefe liegen und das Rechteck schneiden, mit ihren deckenden Pixeln. */
+  private bilderVor(
+    tiefe: number,
+    rechteck: Rechteck,
+  ): { eintrag: Blendbild; deckbild: Deckbild }[] {
+    return this.bilder.flatMap((eintrag) => {
+      const { bild, zuschnitt } = eintrag;
+      if (!bild.active || !bild.visible || bild.depth <= tiefe) return [];
+      if (!ueberlappen(this.grenzen(bild), rechteck)) return [];
+      const maske = maskeVon(bild);
+      return maske ? [{ eintrag, deckbild: { lage: lageVon(bild, zuschnitt), maske } }] : [];
+    });
+  }
+
+  /** Rahmen eines Möbelbildes, einmal gemessen: Möbel stehen fest. */
+  private grenzen(bild: Phaser.GameObjects.Image): Rechteck {
+    const bekannt = this.rahmen.get(bild);
+    if (bekannt) return bekannt;
+    const neu = grenzenVon(bild);
+    this.rahmen.set(bild, neu);
+    return neu;
+  }
+
+  /** Alles, was ein Loch bekommen kann: Möbelbilder und was auf ihnen liegt (`begleite`). */
+  private lochbilder(): readonly Lochbild[] {
+    // Möbel und Auflagen kommen nur beim Aufbau der Karte dazu; je Rahmen eine neue Liste bremste.
+    if (this.lochliste.length !== this.bilder.length + this.auflagen.length)
+      this.lochliste = [...this.bilder.map((b) => b.bild), ...this.auflagen].map((bild) => ({
+        bild,
+        grenzen: this.grenzen(bild),
+      }));
+    return this.lochliste;
+  }
+
+  /** Ohne WebGL gibt es keine Löcher: Was eine Figur verdeckt, blendet ganz. */
+  private blendeGanz(deltaMs: number, davor: ReadonlySet<Blendbild>): void {
+    for (const eintrag of this.bilder) {
+      const { bild, grund } = eintrag;
+      const ziel = davor.has(eintrag) ? grund * DURCHSICHT : grund;
+      if (bild.active && bild.alpha !== ziel) {
+        bild.setAlpha(deckkraftSchritt(bild.alpha, ziel, deltaMs));
       }
     }
-    haus.schritt(
-      deltaMs,
-      [...figuren, ...mitgehend].map((f) => this.lochfigur(haus, f)),
-    );
   }
 
   /** Juno, Mama und Ambrose neben dem Helden (gefolgeschicht.ts, begleiterschicht.ts). */
   private mitgehende(): Figur[] {
     return this.szene.children.list.flatMap((kind) =>
-      kind instanceof Phaser.GameObjects.Sprite && MITGEHEND.test(kind.name)
+      MITGEHEND.test(kind.name) && kind instanceof Phaser.GameObjects.Sprite
         ? [{ name: kind.name, sprite: kind }]
         : [],
     );
-  }
-
-  /** Lage einer Figur fürs Guckloch; verdeckt, wenn irgendein Teil des Hauses sie verdeckt. */
-  private lochfigur(haus: Gucklochhaus, { name, sprite }: Figur): Lochfigur {
-    return {
-      name,
-      rechteck: sichtbaresHeldbild(sprite, sichtbarImSprite(sprite)),
-      tiefe: sprite.depth,
-      verdeckt: this.bilder.some((b) => b.haus === haus && b.verdeckt.has(name)),
-    };
   }
 
   /**
@@ -286,7 +314,8 @@ export class Durchblick {
       if (bild.depth <= tiefe || !ueberlappen(grenzenVon(bild), figur)) return false;
       const maske = maskeVon(bild);
       return (
-        maske !== null && deckanteile(lageVon(bild, zuschnitt), maske, figur).ganz >= ZIEL_ANTEIL
+        maske !== null &&
+        deckanteile([{ lage: lageVon(bild, zuschnitt), maske }], figur).ganz >= ZIEL_ANTEIL
       );
     });
   }
@@ -308,17 +337,6 @@ export class Durchblick {
       if (sprite instanceof Phaser.GameObjects.Sprite) liste.push({ name, sprite });
     }
     return liste;
-  }
-
-  /** Verdeckt das Bild die Figur? Nur über ihr, nur sichtbare Figuren, nur deckende Pixel. */
-  private verdeckt(eintrag: Blendbild, figur: Phaser.GameObjects.Sprite, vorher: boolean): boolean {
-    const { bild, zuschnitt } = eintrag;
-    if (!figur.visible || figur.alpha === 0 || bild.depth <= figur.depth) return false;
-    const rechteck = sichtbaresHeldbild(figur, sichtbarImSprite(figur));
-    if (!ueberlappen(grenzenVon(bild), rechteck)) return false;
-    const maske = maskeVon(bild);
-    if (!maske) return false;
-    return istVerdeckt(deckanteile(lageVon(bild, zuschnitt), maske, rechteck), vorher);
   }
 }
 

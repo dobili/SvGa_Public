@@ -66,8 +66,9 @@ Statisten und Tieren, eingebettet in einen React-Rahmen. Der Code liegt in
   (`#schwenk:ZIEL`); `begleitkamera.ts` begleitet eine Figur, die im Gespräch läuft, damit das
   Warten auf sie nicht wie ein Hänger wirkt.
 - `weltmassstab.ts`: Maßstab auf dem Bildschirm (Karte dreifach, Figuren zweifach).
-- `durchblick.ts`, `durchblickschicht.ts`: Kronen und hohe Vordergrundbilder, die den Helden oder
-  eine sprechende Figur verdecken, werden weich halb durchsichtig; Tiefe und Kollision bleiben.
+- `durchblick.ts`, `durchblickschicht.ts`: finden, wer hinter Bildern verdeckt ist (Held, Sprechende,
+  Begleiter). `guckloch.ts`, `lochschicht.ts`, `gucklochzeichner.ts`: Um ihn wird alles davor in
+  einem weichen Kreis durchsichtig; Tiefe und Kollision bleiben.
 - `toenung.ts` und `toenungsschicht.ts`, `teilchen.ts` und `teilchenbahn.ts`, `schneefall.ts`,
   `winter.ts`, `jahreszeitfarben.ts`, `baumkrone.ts`: Licht, Teilchen und Winter ohne eigene
   Schneebilder. `uhrtoenung.ts`, `tageslicht.ts`, `lichtquellen.ts`, `lampenschein.ts`: Licht nach

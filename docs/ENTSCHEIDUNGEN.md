@@ -10541,3 +10541,17 @@ Alle Außenkarten um 19 und 22 Uhr im Spiel angesehen, dazu die Winterfassungen.
   Figur eine Lehrpartie an und spielt bewusst schwach. Sie zählt nicht, gibt keine Münzen und schaltet nichts frei
   (app/src/abenteuer/regeln/lehrpartie.ts). Wer vor dieser Version eine Variante gelernt hat, bekommt kein Angebot.
   Dauertest: app/src/abenteuer/dialog/lehrpartie-dialoge.test.ts.
+
+## Guckloch für alles, was eine Figur verdeckt (27.12.2026, Wunsch des Autors)
+
+Die Probe am roten Haus und an der Bäckerei gefiel. Jetzt gilt sie überall: Steht der Held hinter etwas, bleibt das
+Bild deckend, und nur ein weicher, runder Bereich um ihn wird durchsichtig.
+
+- **Regel:** Das Loch gehört der Figur, nicht dem Bild. Alles vor ihr bekommt es an derselben Stelle. Eine Liste der
+  Häuser oder eine Mindestgröße gibt es nicht, auch Baumgruppen, Felsbögen, Karussell und Möbel zählen.
+- **Für wen:** den Helden, die Sprechenden und wer mit ihm geht (Juno, Mama, Ambrose). Verdeckt ist, wen die Bilder
+  davor zusammen verdecken; ein Fachwerk aus dünnen Streben zählt mit seinen Streben.
+- **Bleibt:** Bank und Bett decken Sitzende und Liegende mit Absicht. Ohne WebGL blendet das ganze Bild wie früher.
+- **Tempo:** Der gewöhnliche Zeichner von Phaser malt das Loch mit (`oberwelt/gucklochzeichner.ts`), jedes Bild trägt
+  nur die Zahl seiner Löcher. Ein Filter bremste den Bahnhof Riverton aus, ein eigener Zeichner die Baumgruppen (87
+  statt 17 Züge der Grafikkarte).

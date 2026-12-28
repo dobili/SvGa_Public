@@ -9,14 +9,14 @@
  */
 import type { Standbildindex } from "./figurzustand";
 import type { Weltposition } from "../schnittstelle/spielstand";
-import type { Belebungsbilder } from "./belebungsschicht";
+import type { Belebungsbilder } from "./belebungsbilder";
 import type { Heldhaelfte } from "./heldhaelfte";
 import type { Moebel } from "./moebel";
 import type { Jahreszeit } from "./jahreszeitfarben";
 import type { Teilchenart } from "./teilchen";
 import type { Szenenauftritt } from "./auftrittsschicht";
 import type { Licht } from "./toenung";
-import type { Radbilder } from "./radbogen";
+import type { Radbilder, Statistenraeder } from "./radbogen";
 
 /** Ein Auslöser, auf dem der Held steht oder den er ansieht: Name und Art aus der Tiled-Datei. */
 export interface Ausloesertreffer {
@@ -86,6 +86,7 @@ export interface Szenendaten {
   readonly innen?: boolean;
   /** Bögen der Statisten und Tiere (belebungsschicht.ts), Pfad im Paket → Adresse. */
   readonly belebungsbilder?: Belebungsbilder;
+  readonly statistenraeder?: Statistenraeder; // Radbögen der Radfahrer (statistenrad.ts)
   readonly stunde?: number; // Stunde der Spieluhr für die Statisten (`wann`); sonst die Uhr des Geräts
   readonly licht?: Licht; // Tönung der Karte und Schleier (toenung.ts, tageslicht.ts)
   readonly laterne?: boolean; // Der Held trägt eine Laterne (Lichtkreis bei „dunkel“)

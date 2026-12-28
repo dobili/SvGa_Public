@@ -5,8 +5,7 @@
  * Rolle im Gesamtbild: Reine Logik für belebungsschicht.ts. Jeder Statist und jedes Tier hat einen
  * Zustand `Bewegung`; `schritt` rückt ihn weiter, Laufwege erst waagerecht, dann senkrecht. Regeln:
  * Dokument 16, Abschnitt 5.1 (Tiere), Auftrag Runde 7 (Statisten laufen mit Pausen von und bis).
- * Beispiel: Eine Taube mit „ausweichen“ läuft langsam zwischen von und bis; kommt der Held näher als
- * drei Kacheln, läuft sie zwei Kacheln von ihm weg, wenn dort frei ist.
+ * Beispiel: Eine Taube mit „ausweichen“ läuft vor dem Helden zwei Kacheln weg, wenn dort frei ist.
  */
 import type { Richtung } from "./szene";
 import type { Belebung, Feld, Tierverhalten } from "./belebung";
@@ -14,6 +13,7 @@ import { RUHENDE_SCHEU, fliehtInRuhe, type Tierangabe } from "./scheutiere";
 import { auffliegen, fliegtAuf, type Flug } from "./auffliegen";
 import { versperrt, VERSCHEUCH_TEMPO } from "./tierweg";
 import { fortGeht, pauseNachAnkunft, umkehrziel, wegziel, type Wegstand } from "./laufweg";
+import { FAHRTEMPO, radvorlauf, spurwechsel } from "./statistenradgang";
 import { GEGEN } from "./gegenrichtung";
 import { FUSSFLAECHE, KOERPER_BREITE, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
 
@@ -77,8 +77,9 @@ interface Gangart {
 }
 
 const STEHT: Gangart = { tempo: 0, pause: [3, 8], scheu: 0, flucht: 0, fluchttempo: 0 };
-const GANGARTEN: Readonly<Record<Tierverhalten | "statist", Gangart>> = {
+const GANGARTEN: Readonly<Record<Tierverhalten | "statist" | "radler", Gangart>> = {
   statist: { tempo: 1.5, pause: [2, 6], scheu: 0, flucht: 0, fluchttempo: 0 },
+  radler: { tempo: FAHRTEMPO, pause: [2, 5], scheu: 0, flucht: 0, fluchttempo: 0 },
   sitzen: STEHT,
   schlafen: STEHT,
   ausweichen: { tempo: 0.8, pause: [2, 5], scheu: 3, flucht: 2, fluchttempo: 2.5 },
@@ -104,6 +105,7 @@ const ANGEKOMMEN = 0.02;
 /** Die Gangart eines Statisten oder Tiers; ruhende Tiere scheuer Arten fliehen (scheutiere.ts). */
 export function gangartVon(b: Tierangabe): Gangart {
   // Statisten gehen, außer sie rennen (Kinder zwischen den Fahnenmasten, 21.11.2026).
+  if (b.rad === "faehrt") return GANGARTEN.radler; // wer schiebt, geht im Gehtempo
   if (b.typ === "statist") return b.verhalten === "rennen" ? GANGARTEN.rennen : GANGARTEN.statist;
   const g = GANGARTEN[b.verhalten];
   return fliehtInRuhe(b) ? { ...g, ...RUHENDE_SCHEU } : g;
@@ -186,13 +188,13 @@ const UMDREHEN = 0.01;
  * Held dicht hinter einem Statisten vorbei; der soll dann weitergehen und nur vor den Füßen warten.
  * Beispiel: Statist auf (5, 6) nach oben, Held auf (5, 5) → wartet; Held auf (6, 5) → geht weiter.
  */
-export function heldImWeg(b: Bewegung, u: Pick<Umgebung, "held">): boolean {
-  const vor = VOR[b.richtung];
+export function heldImWeg(b: Bewegung, u: Pick<Umgebung, "held">, vorlauf = 0): boolean {
+  const [vor, weite] = [VOR[b.richtung], IM_WEG + vorlauf]; // vorlauf: Vorderrad (statistenrad.ts)
   const gestreckt: Sperrflaeche = {
-    x: FUSSSTREIFEN.x + Math.min(0, vor.x * IM_WEG),
-    y: FUSSSTREIFEN.y + Math.min(0, vor.y * IM_WEG),
-    breite: FUSSSTREIFEN.breite + Math.abs(vor.x * IM_WEG),
-    hoehe: FUSSSTREIFEN.hoehe + Math.abs(vor.y * IM_WEG),
+    x: FUSSSTREIFEN.x + Math.min(0, vor.x * weite),
+    y: FUSSSTREIFEN.y + Math.min(0, vor.y * weite),
+    breite: FUSSSTREIFEN.breite + Math.abs(vor.x * weite),
+    hoehe: FUSSSTREIFEN.hoehe + Math.abs(vor.y * weite),
   };
   return !sperreAn(u.held, b.x, b.y, gestreckt);
 }
@@ -235,13 +237,13 @@ function hoertZu(b: Bewegung, v: Belebung, dt: number, u: Umgebung): boolean {
 // zum Helden, hielt das Feld für besetzt und stand 2,5 Sekunden im Weg (Herdenprobe 22.12.2026).
 const KORREKTUR = 0.1;
 
-/** Rückt auf das Ziel zu, erst waagerecht, dann senkrecht; true, wenn es angekommen ist. */
-function geheZu(b: Bewegung, ziel: Feld, weite: number): boolean {
+/** Rückt auf das Ziel zu, erst waagerecht, dann senkrecht (`ruhig`: ohne Drehung); true: da. */
+function geheZu(b: Bewegung, ziel: Feld, weite: number, ruhig = false): boolean {
   const achse = Math.abs(ziel.x - b.x) > ANGEKOMMEN ? "x" : "y";
   const rest = ziel[achse] - b[achse];
   const schritt = Math.sign(rest) * Math.min(Math.abs(rest), weite);
   b[achse] += schritt;
-  if (Math.abs(rest) > KORREKTUR) {
+  if (Math.abs(rest) > KORREKTUR && !(ruhig && achse === "y")) {
     if (achse === "x") b.richtung = schritt > 0 ? "rechts" : "links";
     else b.richtung = schritt > 0 ? "unten" : "oben";
   }
@@ -295,7 +297,7 @@ export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void
   // Statisten warten kurz, ob der Held Platz macht, und kehren dann um; sonst stünden beide im
   // engen Gang für immer (Wunsch des Autors, 10.11.2026: niemand versperrt den Weg auf Dauer).
   // Tiere am Boden laufen nicht auf Menschen, Tiere oder Sitze (tierweg.ts, Befund 25.11.2026).
-  if ((v.typ === "statist" && heldImWeg(b, u)) || versperrt(b, v, u)) {
+  if ((v.typ === "statist" && heldImWeg(b, u, radvorlauf(v, b))) || versperrt(b, v, u)) {
     b.wartet += dt;
     if (b.wartet >= WARTEN_HOECHSTENS) {
       b.wartet = 0;
@@ -309,7 +311,7 @@ export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void
   b.wartet = 0;
   const vorher = { x: b.x, y: b.y };
   const eile = b.verscheucht ? VERSCHEUCH_TEMPO : b.flieht ? g.fluchttempo : g.tempo;
-  const angekommen = geheZu(b, b.ziel, eile * dt);
+  const angekommen = geheZu(b, b.ziel, eile * dt, spurwechsel(v, b));
   if (v.verhalten === "folgen") b.gefolgt += abstand(vorher, b);
   if (!angekommen) return;
   const weg = b.flieht || b.verscheucht ? undefined : v.weg; // nach der Flucht: Zufallspause

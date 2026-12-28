@@ -16,7 +16,7 @@ import { tierartVon } from "./tiere";
 
 /** Was Gangart und Scheu von einer Belebung brauchen (Name und Bild bestimmen die Art). */
 export type Tierangabe = Pick<Belebung, "typ" | "verhalten"> &
-  Partial<Pick<Belebung, "name" | "bild">>;
+  Partial<Pick<Belebung, "name" | "bild" | "rad">>;
 
 /** Arten, die auch in Ruhe fliehen (tierarten.json, `scheu`). */
 const SCHEUE_ARTEN: ReadonlySet<string> = new Set(tierarten.scheu);

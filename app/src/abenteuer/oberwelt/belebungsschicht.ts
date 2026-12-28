@@ -33,7 +33,11 @@ import {
   type Bewegung,
   type Umgebung,
 } from "./belebungsbewegung";
-import { erzeugeLaufanimationen, fussUrsprungY, ladeFigurbogen, standbild } from "./figurbilder";
+import { statistenbogen, tierbogen } from "./belebungsbilder";
+import { richteStatistRadEin, zeigeStatistRad } from "./statistenrad";
+import { ohneRad, radflaeche } from "./statistenradgang";
+import type { Radindex, Statistenraeder } from "./radbogen";
+import { erzeugeLaufanimationen, fussUrsprungY, standbild } from "./figurbilder";
 import {
   gangfaktor,
   mitSchwimmbildern,
@@ -66,9 +70,6 @@ function massstabFuer(art: string, vorgabe: number): number {
   return typeof wert === "number" ? wert : vorgabe;
 }
 
-/** Bilder der Belebung im Paket: Pfad („figuren/statist-07.png“, „tiere/taube.png“) → Adresse. */
-export type Belebungsbilder = Readonly<Record<string, string>>;
-
 /** Ruhende Tiere blicken zur Seite: Ihr Vordergrund ist der Teil unter der Sitzfläche. */
 const TIERBLICK = "links";
 
@@ -79,6 +80,8 @@ interface Darsteller {
   readonly sprite: Phaser.GameObjects.Sprite;
   /** Schlüssel des Bogens im Spielformat; null beim Platzhalter (ein Bild, keine Laufbilder). */
   readonly bogen: string | null;
+  /** Radbogen eines Radfahrers (statistenrad.ts); fehlt er, geht er zu Fuß. */
+  readonly rad?: Radindex;
   /** Unsichtbare Sperrfläche eines Statisten (nur im Stehen an). */
   readonly sperre: Phaser.GameObjects.Rectangle | null;
   /** Verschiebung des Bildes einer Sitzenden aufs Möbel (figurensitz.ts), für ihre Sperrfläche. */
@@ -96,36 +99,6 @@ const FLUGTIEFE = 100000;
 /** Ein Schritt höchstens so lang (Sekunden), damit ein Ruckler niemanden durch Wände trägt. */
 const LAENGSTER_SCHRITT = 0.1;
 const MS_JE_S = 1000;
-
-/** Texturschlüssel und Paketpfade der Bögen („statist:figuren/statist-07.png“, „tier:taube“). */
-const statistenbogen = (pfad: string): string => `statist:${pfad}`;
-const tierbogen = (art: string): string => `tier:${art}`;
-const tierpfad = (art: string): string => `tiere/${art}.png`;
-
-/** Lädt die Bögen der Belebung (in preload der Szene). */
-export function ladeBelebungsbilder(
-  szene: Phaser.Scene,
-  eintraege: readonly Belebung[],
-  bilder: Belebungsbilder,
-): void {
-  for (const v of eintraege) {
-    if (v.typ === "statist") {
-      const pfad = statistenbild(v);
-      const adresse = bilder[pfad];
-      // Auch schon geladene Bögen: der Texturspeicher überspringt sie (texturanbindung.ts).
-      if (adresse) ladeFigurbogen(szene, statistenbogen(pfad), adresse);
-      continue;
-    }
-    const art = tierartVon(v.name, v.bild);
-    const adresse = art ? bilder[tierpfad(art)] : undefined;
-    const masse = art ? TIERBILDER[art] : undefined;
-    if (!art || !adresse || !masse) continue;
-    szene.load.spritesheet(tierbogen(art), adresse, {
-      frameWidth: masse.breite,
-      frameHeight: masse.hoehe,
-    });
-  }
-}
 
 /** Ereignis des Spiels: die Namen der aufgestellten Statisten (nach der Stunde der Spieluhr). */
 export const BELEBUNG_EREIGNIS = "belebung";
@@ -149,6 +122,7 @@ export class Belebungsschicht {
     platzhalter: string,
     private readonly lagen: Aufstellungslagen = { sitze: [], tiefen: [] }, // Sitze, Möbeltiefen
     private readonly frei?: Freiabfrage,
+    private readonly raeder: Statistenraeder = {},
   ) {
     const aufgestellt: string[] = [];
     for (const v of eintraege) {
@@ -161,8 +135,11 @@ export class Belebungsschicht {
     szene.game.events.emit(BELEBUNG_EREIGNIS, aufgestellt);
   }
 
-  private stelleStatistAuf(v: Belebung, platzhalter: string): void {
-    const bogen = statistenbogen(statistenbild(v));
+  private stelleStatistAuf(eintrag: Belebung, platzhalter: string): void {
+    const pfad = statistenbild(eintrag);
+    const bogen = statistenbogen(pfad);
+    const rad = eintrag.rad ? richteStatistRadEin(this.szene, bogen, this.raeder[pfad]) : null;
+    const v: Belebung = rad ? eintrag : ohneRad(eintrag);
     const eigen = this.szene.textures.exists(bogen);
     const sprite = this.szene.add.sprite(0, 0, eigen ? bogen : platzhalter, 0);
     if (eigen) {
@@ -179,6 +156,7 @@ export class Belebungsschicht {
     this.fuegeHinzu(v, sprite, eigen ? bogen : null, sperre, {
       ...(sitz ? { tiefe: sitz.tiefe } : {}),
       ...(versatz ? { versatz } : {}),
+      ...(rad ? { rad } : {}),
     });
   }
 
@@ -258,20 +236,11 @@ export class Belebungsschicht {
       readonly tiefe?: number;
       readonly versatz?: { readonly dx: number; readonly dy: number };
       readonly tier?: Tierbild;
+      readonly rad?: Radindex;
     } = {},
   ): void {
-    const { tiefe, versatz, tier } = extra;
     const b = neueBewegung(v.feld, v.blick);
-    const d: Darsteller = {
-      v,
-      b,
-      sprite,
-      bogen,
-      sperre,
-      ...(tiefe === undefined ? {} : { tiefe }),
-      ...(tier ? { tier } : {}),
-      ...(versatz ? { versatz } : {}),
-    };
+    const d: Darsteller = { v, b, sprite, bogen, sperre, ...extra };
     this.darsteller.push(d);
     this.zeige(d);
   }
@@ -342,6 +311,10 @@ export class Belebungsschicht {
     const fliegt = d.v.verhalten === "fliegen" || d.b.fliegt === true; // auch aufgeflogen
     d.sprite.setDepth(fliegt ? FLUGTIEFE : (d.tiefe ?? statistentiefe(d, this.lagen.tiefen, k)));
     if (!d.bogen) return;
+    if (d.rad && d.v.rad) {
+      const rad = { art: d.v.rad, index: d.rad };
+      return zeigeStatistRad(d.sprite, d.bogen, rad, d.b, steht(d.b), k);
+    }
     // „rennen“ (Kinder an den Fahnen) rennt auch im Bild, Schwimmbilder schwimmen (tiere.ts).
     const schwimmt = d.tier !== undefined && mitSchwimmbildern(d.tier, d.v.verhalten);
     const flug = fliegt && d.tier?.flugreihe != null; // eigene Flugreihe (Gans, S3)
@@ -385,7 +358,8 @@ export class Belebungsschicht {
     const k = this.kachel;
     // In einer Enge (heldkoerper.ts, inDerEnge) sperrt sie ihre ganze Kachel, sonst den Fußstreifen.
     const eng = this.frei ? inDerEnge(this.frei, Math.round(d.b.x), Math.round(d.b.y)) : false;
-    const f = koerperflaeche(d.v, d.b, sitzsperre(d.versatz?.dx ?? 0, d.versatz?.dy ?? 0, !eng));
+    const fuss = sitzsperre(d.versatz?.dx ?? 0, d.versatz?.dy ?? 0, !eng);
+    const f = radflaeche(d.v, d.b, koerperflaeche(d.v, d.b, fuss));
     const inKacheln = { x: f.x / k, y: f.y / k, breite: f.breite / k, hoehe: f.hoehe / k };
     const an = sperreAn(held, d.b.x, d.b.y, inKacheln) && !sperreAus(d.v, d.b); // eingeklemmt, im Flug
     const { x: mx, y: my } = statistenpunkt(d, this.lagen.punkt, k); // wie das Bild (zeige)

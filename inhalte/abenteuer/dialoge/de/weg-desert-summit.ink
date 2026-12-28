@@ -253,7 +253,7 @@ VAR tageszeit = "tag"
 // Uhr selbst im Diner (tagesablaeufe.json); dann vertröstet sie auf morgen.
 {funkschachFertig and stunde >= 8 and stunde < 18:
     Aus dem Funkgerät rauscht es. #sprecher:erzaehler
-    {held} Junior, bist du da? Ich hab Pause und das Brett auf dem Schoß. #sprecher:mamaBear #stimmung:laechelt
+    {held} Junior, bist du da? Heute funke ich aus dem Hinterzimmer. Das Brett ist schon aufgebaut. #sprecher:mamaBear #stimmung:laechelt
     -> funkschach_nochmal
 }
 {funkschachFertig:
@@ -275,7 +275,7 @@ Das ist das Funkturnier der Fernfahrer, jeden Tag zur Kaffeepause, zwischen der 
 -> funkschach_partie
 
 === funkschach_partie ===
-Hier Mama Bear, {funkschachFertig:heute aus dem Hinterzimmer|Pause oben in der Haltebucht}. Ich sag dir meine Züge an, du hörst gut hin. #sprecher:mamaBear #stimmung:laechelt
+Hier Mama Bear, Pause oben in der Haltebucht. Ich sag dir meine Züge an, du hörst gut hin. #sprecher:mamaBear #stimmung:laechelt
 {earlGetroffen:Earl|Der Mann mit der Kappe} hält ein Brett neben das Funkgerät. Was aus dem Lautsprecher kommt, setzt er für Mama Bear aufs Brett. #sprecher:erzaehler
 {lehreFunkschachOffen: -> lehre_funk}
 ~ beginnePartie("wegDesertSummit.funkschach")

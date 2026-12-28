@@ -109,6 +109,7 @@ VAR wegGhostCapitalTafelVersucht = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR hierKarte = ""
 VAR tageszeit = "tag"
 
 // ---------------------------------------------------------------- Abe am Leuchtturm
@@ -647,6 +648,11 @@ A small ferry terminal with a timetable under glass. The ferry crosses the lake 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).
 === abe_unterwegs ===
+{hierKarte == "wegGhostCapital.waerterhaus":
+    {abeGetroffen:Abe|An old man in a keeper's jacket} is standing at the table in the keeper's house, buttoning his jacket. #sprecher:erzaehler
+    Mats had the night, I've got the day. At ten I'll be at the tower. #sprecher:abe #stimmung:laechelt
+    -> END
+}
 {abeGetroffen:Abe|An old man in a keeper's jacket} is standing on the lakeshore, looking across at the lighthouse, hands behind his back. #sprecher:erzaehler
 Lunch. At two I'm back at the tower. #sprecher:abe #stimmung:laechelt
 -> END

@@ -739,7 +739,7 @@ Der Rest ist Werbung. #sprecher:erzaehler
 // Nachspiel S5 (8.12.2026, Bündel C): Nach dem Epilog war Lily eben auf dem Dachboden; dann
 // klingelt sie nicht mehr „dringend“, sondern kommt wieder.
 {epilogGesehen: -> post_rest_lily_war_da}
-Ach, und Lily von nebenan hat zweimal geklingelt. Sie wollte nicht sagen, warum. Nur, dass es eilt. #sprecher:mutter #stimmung:laechelt
+Ach, und Lily von gegenüber hat zweimal geklingelt. Sie wollte nicht sagen, warum. Nur, dass es eilt. #sprecher:mutter #stimmung:laechelt
 * [„Ich geh gleich rüber.“]
     Sie malt bestimmt wieder vor dem Haus auf den Gehweg. #sprecher:mutter #stimmung:laechelt
 * [Die Briefe einstecken]

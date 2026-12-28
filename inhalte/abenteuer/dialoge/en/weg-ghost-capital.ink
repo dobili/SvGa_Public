@@ -447,7 +447,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     ~ wandererSeite00Gelesen = true
     {
     - kommentiert < WANDERER_KOMMENTARE:
-        The one from the ditch by the country road. It was the first to fly off, just past Maple Falls. #sprecher:wanderer #stimmung:laechelt
+        The one from the grass by the country road. It was the first to fly off, just past Maple Falls. #sprecher:wanderer #stimmung:laechelt
         Everything is still in its place. From here, every game is possible. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite00
         ~ kommentiert = kommentiert + 1
     - else:

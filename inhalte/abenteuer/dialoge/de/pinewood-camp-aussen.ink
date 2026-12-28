@@ -235,7 +235,7 @@ Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. Bei
 ~ brueckeKanuGesehen = true
 Dex und Mae schieben das Kanu mit dem Kreidebrett ins Wasser. Du kletterst in die Mitte. #sprecher:erzaehler #uhr:14 #szenenbild:brueckeKanuAblegen
 Unter dem Kanu ziehen Fische vorbei. Ihr z채hlt sie und kommt jedes Mal auf eine andere Zahl. #sprecher:erzaehler #szenenbild:brueckeKanuFische
-Auf der Insel esst ihr Brote und spielt auf dem Kreidebrett am Kanu eine Partie, bis die Wellen die Figuren umwerfen. #sprecher:erzaehler #uhr:16 #szenenbild:brueckeKanuInsel
+Auf der Insel esst ihr Brote und spielt auf dem Kreidebrett im Kanu eine Partie, bis die Wellen die Figuren umwerfen. #sprecher:erzaehler #uhr:16 #szenenbild:brueckeKanuInsel
 Als ihr zur체ckpaddelt, wird das Licht golden. Vom Ufer her riecht es nach Holzfeuer. #sprecher:erzaehler #uhr:abend #szenenbild:brueckeKanuRueckfahrt
 -> END
 
@@ -525,7 +525,7 @@ Der Steg ragt in den See. Das Wasser ist so klar, dass man die Fische z채hlen k�
 === kanus ===
 // Pfeilziel (10.12.2026): Die Kanus nehmen {held} auch ohne Bitte am Feuerplatz mit; Dex l채dt dann hier ein.
 {ankunftCampGesehen and not brueckeKanuGesehen and not lagerfeuerGesehen: -> kanu_fahrt}
-Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbrett gemalt. #sprecher:erzaehler
+Zwei Kanus liegen am Ufer, das rote kieloben. In das gr체ne hat jemand mit Kreide ein Schachbrett gemalt, innen auf den Boden. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)
 

@@ -533,10 +533,10 @@ One does not forget what one has loved. #sprecher:ambrose #stimmung:nachdenklich
 === carla_c ===
 Carla is standing in front of the school, looking over at the club room window. Inside, two sixth-graders are playing. #sprecher:erzaehler #schwenk:carlaSchule
 * [“Don't you want to come in?”]
-    Just looking. I gotta go. #sprecher:carla #stimmung:nachdenklich
+    Just looking. I gotta go in a minute anyway. #sprecher:carla #stimmung:nachdenklich
 * [Stand next to her and watch]
-    You watch together. Then she says, “The little one's hanging his bishop.” And leaves. #sprecher:erzaehler
-- At the street she turns around one more time. #sprecher:erzaehler
+    You watch together. Then she says, “The little one's hanging his bishop.” #sprecher:erzaehler
+- Her eyes stay on the window. #sprecher:erzaehler
 -> END
 
 // Stufe D (nach Akt 2): Sie sitzt im Clubraum am Brett mit der fehlenden Dame und bringt Jüngeren

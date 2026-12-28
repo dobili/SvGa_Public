@@ -194,7 +194,7 @@ Among the books lie an old chess clock, a well-thumbed chess book and a small wo
 // wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
 Ambrose stops and looks across at the dock. He says nothing. #sprecher:erzaehler #schwenk:47,14 #geist:ambrose #pause:2
-Down in the library archive, the box with the years 1850 to 1859 is still waiting. That first, you think. Then the dock. #sprecher:erzaehler #schwenk:held
+Down in the library archive, the box marked “1850” is still waiting. That first, you think. Then the dock. #sprecher:erzaehler #schwenk:held
 -> END
 
 // Befund des Autors 30.11.2026: Im Vorbeigehen beginnt der Abend am Steg von selbst; wer nur zu Rosa

@@ -715,7 +715,7 @@ The rest is junk mail. #sprecher:erzaehler
 // Nachspiel S5 (8.12.2026, Bündel C): Nach dem Epilog war Lily eben auf dem Dachboden; dann
 // klingelt sie nicht mehr „dringend“, sondern kommt wieder.
 {epilogGesehen: -> post_rest_lily_war_da}
-Oh, and Lily from next door rang the bell twice. She wouldn't say why. Just that it's urgent. #sprecher:mutter #stimmung:laechelt
+Oh, and Lily from across the street rang the bell twice. She wouldn't say why. Just that it's urgent. #sprecher:mutter #stimmung:laechelt
 * [“I'll go over right away.”]
     She's probably drawing on the sidewalk in front of the house again. #sprecher:mutter #stimmung:laechelt
 * [Put the letters in your pocket]

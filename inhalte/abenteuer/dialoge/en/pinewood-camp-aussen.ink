@@ -230,7 +230,7 @@ The fire's still a while off. Come out on the water, we've got a free canoe. Dow
 ~ brueckeKanuGesehen = true
 Dex and Mae push the canoe with the chalk board into the water. You climb into the middle. #sprecher:erzaehler #uhr:14 #szenenbild:brueckeKanuAblegen
 Fish glide past under the canoe. You count them and get a different number every time. #sprecher:erzaehler #szenenbild:brueckeKanuFische
-On the island you eat sandwiches and play a game on the chalk board on the canoe until the waves knock the pieces over. #sprecher:erzaehler #uhr:16 #szenenbild:brueckeKanuInsel
+On the island you eat sandwiches and play a game on the chalk board in the canoe until the waves knock the pieces over. #sprecher:erzaehler #uhr:16 #szenenbild:brueckeKanuInsel
 As you paddle back, the light turns golden. From the shore comes the smell of wood smoke. #sprecher:erzaehler #uhr:abend #szenenbild:brueckeKanuRueckfahrt
 -> END
 
@@ -520,7 +520,7 @@ The dock juts out into the lake. The water is so clear you could count the fish.
 === kanus ===
 // Pfeilziel (10.12.2026): Die Kanus nehmen {held} auch ohne Bitte am Feuerplatz mit; Dex lädt dann hier ein.
 {ankunftCampGesehen and not brueckeKanuGesehen and not lagerfeuerGesehen: -> kanu_fahrt}
-Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in chalk. #sprecher:erzaehler
+Two canoes lie on the shore, the red one upside down. Inside the green one, someone has drawn a chessboard on the bottom in chalk. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)
 

@@ -261,7 +261,7 @@ Inside is a game, move by move: Paulsen against Morphy. #sprecher:erzaehler
     -> END
 }
 {newYorkBesprochen:
-    The program booklet. Its corners are soft from handling. #sprecher:erzaehler
+    The booklet from the congress. Its corners are soft from handling. #sprecher:erzaehler
     -> END
 }
 ~ newYorkBesprochen = true

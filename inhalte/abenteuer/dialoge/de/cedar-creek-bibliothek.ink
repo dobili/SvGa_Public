@@ -377,7 +377,7 @@ Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #spreche
 === okafor_alltag ===
 {
 - not erzaehlung1858Gesehen:
-    Der Karton mit den Jahren 1850 bis 1859 steht unten im Archiv. Schau ruhig hinein. #sprecher:okafor #stimmung:neutral
+    Der Karton mit der Aufschrift „1850“ steht unten im Archiv. Schau ruhig hinein. #sprecher:okafor #stimmung:neutral
 - abschiedGesehen:
     {~Deine Partien aus der Arena liegen jetzt vorn im Ordner.|Wer ehrlich spielt, kann jeden Zug erklären. Erklär mir einen, ich habe Zeit.|Hier steht immer noch kein Bildschirm. Und dein Stuhl steht noch da, wo er stand.} #sprecher:okafor #stimmung:laechelt
 - tiefpunktGesehen:

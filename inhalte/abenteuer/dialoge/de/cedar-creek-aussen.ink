@@ -195,7 +195,7 @@ Zwischen den Büchern liegen eine alte Schachuhr, ein abgegriffenes Schachbuch u
 // wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
 Ambrose bleibt stehen und sieht hinüber zum Steg. Er sagt nichts. #sprecher:erzaehler #schwenk:47,14 #geist:ambrose #pause:2
-Unten im Archiv der Bibliothek steht noch der Karton mit den Jahren 1850 bis 1859. Erst der, denkst du. Dann der Steg. #sprecher:erzaehler #schwenk:held
+Unten im Archiv der Bibliothek steht noch der Karton „1850“. Erst der, denkst du. Dann der Steg. #sprecher:erzaehler #schwenk:held
 -> END
 
 // Befund des Autors 30.11.2026: Im Vorbeigehen beginnt der Abend am Steg von selbst; wer nur zu Rosa

@@ -261,7 +261,7 @@ Darin steht eine Partie, Zug für Zug: Paulsen gegen Morphy. #sprecher:erzaehler
     -> END
 }
 {newYorkBesprochen:
-    Das Programmheft. Die Ecken sind weich vom Anfassen. #sprecher:erzaehler
+    Das Heft vom Kongress. Die Ecken sind weich vom Anfassen. #sprecher:erzaehler
     -> END
 }
 ~ newYorkBesprochen = true

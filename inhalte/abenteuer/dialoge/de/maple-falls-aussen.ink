@@ -545,10 +545,10 @@ Man vergisst nicht, was man geliebt hat. #sprecher:ambrose #stimmung:nachdenklic
 === carla_c ===
 Vor der Schule steht Carla und sieht zum Fenster des Clubraums hinüber. Drinnen spielen zwei Kinder aus der Sechsten. #sprecher:erzaehler #schwenk:carlaSchule
 * [„Willst du nicht reinkommen?“]
-    Nur geguckt. Ich muss los. #sprecher:carla #stimmung:nachdenklich
+    Nur geguckt. Ich muss eh gleich los. #sprecher:carla #stimmung:nachdenklich
 * [Neben sie stellen und mitschauen]
-    Ihr schaut zusammen zu. Dann sagt sie: „Der Kleine stellt seinen Läufer ein.“ Und geht. #sprecher:erzaehler
-- An der Straße dreht sie sich noch einmal um. #sprecher:erzaehler
+    Ihr schaut zusammen zu. Dann sagt sie: „Der Kleine stellt seinen Läufer ein.“ #sprecher:erzaehler
+- Ihr Blick bleibt am Fenster hängen. #sprecher:erzaehler
 -> END
 
 // Stufe D (nach Akt 2): Sie sitzt im Clubraum am Brett mit der fehlenden Dame und bringt Jüngeren

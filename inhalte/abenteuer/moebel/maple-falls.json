@@ -7757,6 +7757,20 @@
       "sortierlinie": 8,
       "hinweis": "Steinbrücke der Parkstraße (Durchsicht Akt 1, 25.12.2026, mit KI erstellt): südliche Brüstung mit Bogen zum Fluss"
     },
+    "mf12BrettDecke": {
+      "quelle": "spiel/eigene/n1412/mf12BrettDecke/brett_decke.png",
+      "quelle_fein": "spiel/eigene/f25/n1412/mf12BrettDecke/brett_decke.png",
+      "fein": 2.5,
+      "breite": 22,
+      "hoehe": 14,
+      "kollision": true,
+      "sortierlinie": 1,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "hinweis": "seit 28.12.2026 nicht mehr auf der Karte (mf43BrettZugedeckt); das alte Brett unter der staubfreien Decke (Roman Kap. 2), mit Brettstirn, überhängendem Tuch und Schatten (Kartennotiz 15.11.2026: „flach wie Abziehbild“); Bild aus bildwuensche/brett_decke.py",
+      "maske_fein": ["####", "####", "####", "###."]
+    },
     "mf43AltesBrett": {
       "quelle": "spiel/eigene/akt1/altes_brett.png",
       "breite": 18,
@@ -7766,6 +7780,7 @@
       "zustand": "alt",
       "stil": "klassisch",
       "maske_fein": ["####....", "####....", "####....", "####...."],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
       "sortierlinie": 1,
       "hinweis": "das alte Brett der Whitlocks mit der abgebrochenen Stellung: braune Felder, dunkle Ecken (Zimmer, Dachboden)"
     },
@@ -7778,6 +7793,7 @@
       "zustand": "alt",
       "stil": "klassisch",
       "maske_fein": ["###.", "###.", "....", "...."],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
       "sortierlinie": 1,
       "hinweis": "das alte Brett, klein für den Schreibtisch"
     },
@@ -7789,7 +7805,8 @@
       "art": "deko",
       "zustand": "alt",
       "stil": "klassisch",
-      "maske_fein": ["####....", "#####...", "####....", "........"],
+      "maske_fein": ["####....", "####....", "####....", "........"],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
       "sortierlinie": 1,
       "hinweis": "das alte Brett ganz unter der staubfreien Decke, bis brettBeruehrt; so breit wie mf43AltesBrett, das es im Gespräch deckt"
     },
@@ -7814,6 +7831,7 @@
       "zustand": "alt",
       "stil": "klassisch",
       "maske_fein": ["######..", "######..", "######..", "######..", "######..", "........", "........", "........"],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
       "sortierlinie": 17,
       "hinweis": "geschlossene Holzkiste mit beschriftetem Deckel „Whitlock – nicht wegwerfen“"
     },
@@ -7826,6 +7844,7 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "maske_fein": ["............", "............", "############", "############", "############", "############", "############", ".#........#."],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
       "sortierlinie": 28,
       "blick": "oben",
       "hinweis": "Dreisitzer von hinten, wie in den Einzugsbildern; blickt zum Fernseher"
@@ -7839,6 +7858,7 @@
       "zustand": "alt",
       "stil": "klassisch",
       "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", "....", "...."],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
       "sortierlinie": 30,
       "blick": "unten",
       "hinweis": "Standspiegel mit Sprung quer über das Glas"
@@ -7851,7 +7871,8 @@
       "art": "deko",
       "zustand": "alt",
       "stil": "klassisch",
-      "maske_fein": ["....", "....", "....", "....", "....", "....", "....", ".##.", "####", "####", "####", ".##."],
+      "maske_fein": ["....", "....", "....", "....", "....", "....", "....", "....", "####", "####", "####", ".##."],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
       "sortierlinie": 46,
       "hinweis": "Stapel vergilbter Zeitungen von 1961"
     },
@@ -7864,6 +7885,7 @@
       "zustand": "gebraucht",
       "stil": "modern",
       "maske_fein": ["............................", "............................", "............................", "............................", ".....##################.....", "....###################.....", "...####################.....", ".######################.....", "#######################.....", "#######################.....", "#######################.....", "#########################...", "##########################..", "..#######......###.....####.", "...##..........###......##..", "............................"],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
       "sortierlinie": 58,
       "blick": "links",
       "hinweis": "Umzugswagen der ersten Szene mit offener Klappe und Rampe, wie in den Einzugsbildern"
@@ -7939,6 +7961,7 @@
       "zustand": "gebraucht",
       "stil": "modern",
       "maske_fein": ["................", "................", "................", "................", "................", "................", "################", "################", "################", "################", ".##############.", "...#.......##..."],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
       "sortierlinie": 44,
       "lauf": "waagrecht",
       "blick": "links",
@@ -7953,6 +7976,7 @@
       "zustand": "alt",
       "stil": "klassisch",
       "maske_fein": ["....", "####", "####", "####", "####", "....", "....", "...."],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
       "sortierlinie": 20,
       "hinweis": "alter hoher Karton, auf den Umriss geschnitten (Dachboden, Archiv)"
     }

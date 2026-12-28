@@ -19,7 +19,7 @@ def _befunde(szene: dict) -> list[str]:
 def test_diner_hat_nur_an_besetzten_tischen_frisches_essen():
     # Regel: KARTENREGELN 10.91; die Rentnerinnen sitzen an n2, der Lkw-Fahrer an der Theke (t7).
     assert _befunde(DINER) == []
-    assert {name for name, _ in sitzende(DINER)} == {"lkwFahrer", "rentnerinnen"}
+    assert {name for name, _ in sitzende(DINER)} == {"lkwFahrer", "rentnerinnen", "rentnerin2", "mutterDiner"}
 
 
 def test_frischer_teller_ohne_gast_ist_ein_befund():

@@ -4171,6 +4171,7 @@
       "zustand": "neu",
       "stil": "modern",
       "maske_fein": ["........", "........", "........", "........", "........", "........", "........", "........", "........", ".#....#.", ".#....#.", ".#....#."],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
       "sortierlinie": 46,
       "blick": "unten",
       "hinweis": "glänzendes Plakat von Perfect Move mit einem Kind, das in einen Bildschirm lächelt"
@@ -4195,7 +4196,8 @@
       "art": "schild",
       "zustand": "gebraucht",
       "stil": "einfach",
-      "maske_fein": ["........", "........", "#####...", "........"],
+      "maske_fein": ["........", "........", "........", "######.."],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
       "sortierlinie": 14,
       "blick": "unten",
       "hinweis": "Pappschild am Basartisch der Bibliothek"

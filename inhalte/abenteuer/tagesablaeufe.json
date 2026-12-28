@@ -1626,7 +1626,7 @@
           "von": 7,
           "bis": 11,
           "karte": "wegMapleCedar.flussweg",
-          "feld": [92, 21],
+          "feld": [92, 20],
           "tut": "steht"
         },
         {
@@ -1642,7 +1642,7 @@
           "von": 14,
           "bis": 18,
           "karte": "wegMapleCedar.flussweg",
-          "feld": [92, 21],
+          "feld": [92, 20],
           "tut": "steht"
         },
         {
@@ -1856,6 +1856,10 @@
         }
       ],
       "nachtmensch": "nachtschwaermer"
+    },
+    "caleb": {
+      "orte": ["mapleFalls"],
+      "folgt_geschichte": true
     },
     "calloway": {
       "ort": "mapleFalls",
@@ -4097,6 +4101,10 @@
       "fest_auf": [
         {
           "wenn": "dinerLilyOffen und nicht dinerLos und nicht lilyKreideGesehen und nicht mamaSpielt und stunde >= 7 und stunde < 18",
+          "karte": "mapleFalls.aussen"
+        },
+        {
+          "wenn": "samstagLilyGesehen und nicht wasHaengtFertig",
           "karte": "mapleFalls.aussen"
         }
       ],

@@ -1595,7 +1595,7 @@
   "figuren": [
     {
       "name": "botRonja",
-      "feld": [92, 21],
+      "feld": [92, 20],
       "blick": "unten"
     },
     {

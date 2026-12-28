@@ -44,7 +44,7 @@ NAMEN = frozenset(
         "COFFEE", "COFFEE HOUSE",
         "COMING SOON", "CROSSROADS", "DELI", "DEPOT", "DEPT STORE", "DEPUIS 1889", "DESERT",
         "DESERT SPRINGS", "DINER", "ELECTRONICS", "FAIR", "FAN SHOP", "FASHION", "FERRY", "FISH",
-        "FISH HALL", "FLOWERS", "FOR", "GALLERY", "GAS", "GELATO", "GOLD", "GROUND UP", "GYM",
+        "FISH HALL", "FLOWERS", "FOR", "GALLERY", "GAMBIT", "GAS", "GELATO", "GOLD", "GROUND UP", "GYM",
         "HARBOR MASTER", "HARDWARE",
         "HATS", "HITLOCK", "HOME", "HOTEL", "HOTEL BAYVIEW", "ICE", "IRONWOOD", "KING", "KING'S",
         "KIOSK", "LANE", "LAUNDROMAT", "LIVERY", "LODGE", "LONG", "MAISON DE", "MAPLE FALLS",
@@ -65,6 +65,7 @@ NAMEN = frozenset(
 )  # fmt: skip
 # Deutsche Hinweise des Spiels, je mit Grund.
 HINWEISE = {
+    "BASAR": "Pappschild am Basartisch der Bibliothek Cedar Creek, wie der Text ihn nennt",
     "GESPERRT": "Sperre, die der Spieler verstehen muss",
     "ALLE WEGE.": "Werbespruch auf Darlenes Dachschild, wie der Text ihn sagt (Szenenbild, Crossroads)",
     "ALLE SPIELE.": "Werbespruch auf Darlenes Dachschild, wie der Text ihn sagt (Szenenbild, Crossroads)",

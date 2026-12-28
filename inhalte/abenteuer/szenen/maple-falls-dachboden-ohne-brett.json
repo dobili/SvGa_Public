@@ -98,8 +98,9 @@
       "auf": "truhe2"
     },
     {
-      "moebel": "mf12KartonAltHoch",
-      "feld": [1, 4]
+      "moebel": "mf43KartonAlt",
+      "feld": [1, 4],
+      "versatz": [0, 11]
     },
     {
       "moebel": "mf43Zeitungen1961",

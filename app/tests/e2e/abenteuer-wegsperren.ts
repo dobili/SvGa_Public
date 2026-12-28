@@ -159,7 +159,7 @@ export const SPERREN = {
     // Mamas Weihnachtsanruf schon gehört: Er klingelt sonst nach einer Minute freiem Spiel.
     voraussetzung: { einladungGesehen: true, weihnachtenGesehen: true },
     stamm: "testteamBruecke",
-    erste: "Am Brückenkopf",
+    erste: "Am Weg steht ein Klapptisch",
     angebot: "Zwölf Züge gegen Imani",
     spaeter: "Sie hält auch noch morgen.",
     meldungen: ["Neu im Tagebuch: Die Stadt aus Glas"],

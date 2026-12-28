@@ -33,4 +33,13 @@ describe("sofortmoebel", () => {
     zeigeSofortmoebel(szene, "ds28Kellerkiste");
     expect([kiste, blatt, kasse].map((b) => b.sichtbar)).toEqual([true, false, true]);
   });
+
+  it("zeigt mit Komma getrennt mehrere Dinge zugleich (altes Brett und Decke)", () => {
+    const [brett, decke] = [bild(), bild()];
+    versteckeSofortmoebel({ name: "mf43AltesBrett", verborgen: true }, alsBild(brett));
+    versteckeSofortmoebel({ name: "mf43DeckeBeiseite", verborgen: true }, alsBild(decke));
+    const szene = { children: { list: [brett, decke] } } as unknown as Phaser.Scene;
+    zeigeSofortmoebel(szene, "mf43AltesBrett,mf43DeckeBeiseite");
+    expect([brett, decke].map((b) => b.sichtbar)).toEqual([true, true]);
+  });
 });

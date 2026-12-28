@@ -198,10 +198,9 @@
       "versatz": [0, 3]
     },
     {
-      "moebel": "mf14Muelleimer",
-      "feld": [12, 4],
-      "versatz": [7, -30],
-      "maske": ["#", "."]
+      "moebel": "ca30MuelleimerDeckel",
+      "feld": [12, 3],
+      "versatz": [7, -4]
     },
     {
       "moebel": "wzPflanze",

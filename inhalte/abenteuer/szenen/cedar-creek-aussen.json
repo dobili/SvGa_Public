@@ -727,6 +727,8 @@
     {
       "moebel": "cc5StegPfaehle",
       "feld": [50, 16],
+      "zuschnitt": [4, 0, 0, 0],
+      "versatz": [4, 0],
       "bauteil_ok": true
     },
     {

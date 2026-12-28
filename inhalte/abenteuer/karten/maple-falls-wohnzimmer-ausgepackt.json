@@ -1764,19 +1764,19 @@
     },
     {
      "id": 41,
-     "name": "mf14Muelleimer",
+     "name": "ca30MuelleimerDeckel",
      "type": "moebel",
      "x": 199,
-     "y": 34,
+     "y": 44,
      "width": 16,
-     "height": 32,
+     "height": 16,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 58
+       "value": 52
       },
       {
        "name": "kollision",
@@ -1786,12 +1786,12 @@
       {
        "name": "maske",
        "type": "string",
-       "value": "#/."
+       "value": "#"
       },
       {
        "name": "maske_fein",
        "type": "string",
-       "value": "####/####/####/##../..../..../..../...."
+       "value": "..../..../.#../.##."
       }
      ]
     },

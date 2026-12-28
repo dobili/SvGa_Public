@@ -13234,9 +13234,9 @@
      "id": 186,
      "name": "cc5StegPfaehle",
      "type": "moebel",
-     "x": 800,
+     "x": 804,
      "y": 256,
-     "width": 32,
+     "width": 28,
      "height": 16,
      "rotation": 0,
      "visible": true,
@@ -13250,6 +13250,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "4,0,0,0"
       }
      ]
     },

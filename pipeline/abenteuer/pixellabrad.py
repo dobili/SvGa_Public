@@ -56,6 +56,10 @@ RADZUSTAENDE: tuple[tuple[str, str], ...] = (
     ("pushing a small", "radaufsteigen"),
     ("pushing bicycle", "radaufsteigen"),
 )
+# Rahmen des Radbogens und die Zeile, auf der dort die Reifen stehen (figurrad.mjs RAD_FUSSZEILE).
+LEINWAND = 48
+REIFEN = 46
+RUMPF = (0.5, 0.75)  # Anteil der Bildhöhe, in dem eine Zeile entfallen darf (unter dem Kopf)
 RICHTUNGEN = ("south", "north", "east", "west", "north-east", "north-west", "south-west", "south-east")
 BILD = re.compile(r"frame_\d+\.png$")
 
@@ -151,6 +155,49 @@ def spiegele_osten(zustand: Path) -> int:
     return len(paare)
 
 
+def _ohne_zeile(bild):
+    """Das Bild ohne die Zeile im Rumpf, die ihrer Nachbarzeile am ähnlichsten ist (fällt nicht auf)."""
+    from PIL import Image, ImageChops, ImageStat
+
+    def abstand(y: int) -> float:
+        oben, unten = (bild.crop((0, z, bild.width, z + 1)) for z in (y, y + 1))
+        return sum(ImageStat.Stat(ImageChops.difference(oben, unten)).sum)
+
+    y = min(range(int(bild.height * RUMPF[0]), int(bild.height * RUMPF[1])), key=abstand)
+    aus = Image.new("RGBA", (bild.width, bild.height - 1))
+    aus.paste(bild.crop((0, 0, bild.width, y)), (0, 0))
+    aus.paste(bild.crop((0, y + 1, bild.width, bild.height)), (0, y))
+    return aus
+
+
+def auf_leinwand(ordner: Path) -> int:
+    """Bringt eine Bildfolge mit größerer Leinwand auf LEINWAND, die Reifen auf die Zeile REIFEN.
+
+    Warum: PixelLab liefert manche Animation auf 68 × 68; der Radbogen (figurrad.mjs) nimmt die unteren
+    48 Zeilen und schnitt dem Radfahrer den Helm ab (28.12.2026). Alle Bilder der Folge rücken gleich,
+    damit das Auf und Ab bleibt; ist eines höher als der Platz, verliert es unauffällige Rumpfzeilen.
+    Ausgabe: Zahl der geänderten Bilder. Beispiel: Fahren nach Süden, 9 Bilder 68 × 68 → 9.
+    """
+    from PIL import Image
+
+    pfade = sorted(ordner.glob("*.png"))
+    bilder = [Image.open(p).convert("RGBA") for p in pfade]
+    if not bilder or bilder[0].height <= LEINWAND:
+        return 0
+    rahmen = [b.getchannel("A").getbbox() for b in bilder]
+    boden = max(r[3] for r in rahmen)
+    links = (bilder[0].width - LEINWAND) // 2
+    for pfad, bild, (_, oben, _, unten) in zip(pfade, bilder, rahmen, strict=True):
+        figur = bild.crop((links, oben, links + LEINWAND, unten))
+        platz = REIFEN + 1 - (boden - unten)
+        while figur.height > platz:
+            figur = _ohne_zeile(figur)
+        aus = Image.new("RGBA", (LEINWAND, LEINWAND))
+        aus.paste(figur, (0, platz - figur.height))
+        aus.save(pfad)
+    return len(bilder)
+
+
 def uebernimm_figur(privat: Path, figur: str) -> dict[str, dict[str, int]] | None:
     """Übernimmt die Radzustände einer Figur aus RADEXPORTE; None ohne Eintrag, Export oder Ordner."""
     quelle = RADEXPORTE.get(figur)
@@ -160,6 +207,8 @@ def uebernimm_figur(privat: Path, figur: str) -> dict[str, dict[str, int]] | Non
     with zipfile.ZipFile(privat / quelle) as archiv:
         zahlen = uebernimm(archiv, ziel)
     if figur in SCHIEBEN_GESPIEGELT:
+        for ordner in ziel.glob("zustaende/rad*/animations/*"):
+            auf_leinwand(ordner)
         spiegele_osten(ziel / "zustaende" / "radaufsteigen")
     return zahlen
 

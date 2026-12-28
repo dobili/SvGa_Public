@@ -64,7 +64,6 @@ GEPRUEFT: dict[str, str] = {
     "riverton.wohnwagen:dosentrophaeen": "Regal im Wohnwagen, die Innentür steht daneben",
     "wegDesertSummit.diner:ereignisFunkschach": "Funkgerät am Diner; hinein geht es durch die Tür daneben",
     "wegDesertSummit.diner:tafel": "Aushang am Diner; hinein geht es durch die Tür daneben",
-    "wegPinewoodGhost.tankstelle:greifarm": "Automat im Raum; die Fußmatte gehört zur Ausgangstür",
     "wegSiliconDelacroix.faehre:tafel": "Tafel an der Wand des Deckhauses",
 }
 

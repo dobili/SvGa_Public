@@ -232,11 +232,10 @@
       "deckkraft": 75
     },
     {
-      "moebel": "pd27Instrumentenwand",
+      "moebel": "pd43Instrumente",
       "feld": [16, 1],
       "an_wand": true,
-      "versatz": [0, 3],
-      "massstab": 0.85
+      "versatz": [0, 7]
     },
     {
       "moebel": "cc4Hocker",

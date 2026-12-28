@@ -1,16 +1,5 @@
 {
   "moebel": {
-    "st27TreppeStein": {
-      "ebene": "boden",
-      "quelle": "spiel/eigene/treppe_stein.png",
-      "breite": 32,
-      "hoehe": 48,
-      "kollision": false,
-      "richtung": "hoch",
-      "art": "treppe",
-      "zustand": "gebraucht",
-      "stil": "klassisch"
-    },
     "st8Tuerstock": {
       "quelle": "spiel/eigene/tuerstock_2.png",
       "breite": 32,

@@ -163,6 +163,13 @@
       "moebel": "iw27Medaille",
       "versatz": [4, 6],
       "auf": "kleiderschrank"
+    },
+    {
+      "moebel": "cc4FotoRahmen",
+      "feld": [6, 1],
+      "an_wand": true,
+      "versatz": [-2, 6],
+      "wenn": "nicht fotoGefunden"
     }
   ],
   "ausloeser": [

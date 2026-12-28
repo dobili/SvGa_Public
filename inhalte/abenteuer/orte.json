@@ -8896,7 +8896,7 @@
           "name": "ereignisWeltschachtag",
           "karte": "wegGhostCapital.seeufer",
           "art": "dialog",
-          "dialog": "weg-ghost-capital.ereignis_weltschachtag",
+          "dialog": "weg-ghost-capital.weltschachtag_danach",
           "wenn": "weltschachtagErledigt"
         },
         {

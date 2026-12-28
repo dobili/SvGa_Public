@@ -552,7 +552,8 @@
     {
       "moebel": "gt13SteinOhneNamen",
       "feld": [49, 32],
-      "versatz": [8, 0]
+      "versatz": [8, 0],
+      "id": "steinohnenamen"
     },
     {
       "moebel": "gtSteinSchild",
@@ -575,6 +576,12 @@
     {
       "moebel": "gt12AmbossHufeisen",
       "feld": [11, 21]
+    },
+    {
+      "moebel": "gt28BlumeGelb",
+      "auf": "steinohnenamen",
+      "versatz": [0, 6],
+      "wenn": "grabGesehen"
     }
   ],
   "ausloeser": [

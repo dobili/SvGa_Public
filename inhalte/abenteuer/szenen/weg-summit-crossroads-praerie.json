@@ -8533,6 +8533,12 @@
     {
       "moebel": "sx7WeizenBreit",
       "feld": [27, 164]
+    },
+    {
+      "moebel": "ws28LoseSeite",
+      "feld": [22, 95],
+      "versatz": [0, 2],
+      "wenn": "nicht seite09Gefunden"
     }
   ],
   "ausloeser": [

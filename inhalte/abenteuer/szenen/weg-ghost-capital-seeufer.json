@@ -2501,6 +2501,12 @@
     {
       "moebel": "gc7Bank",
       "feld": [124, 14]
+    },
+    {
+      "moebel": "gc7Absperrbock",
+      "feld": [147, 16],
+      "massstab": 0.8,
+      "wenn": "novaBitteGehoert und nicht fernpartieGespielt"
     }
   ],
   "ausloeser": [
@@ -2629,32 +2635,20 @@
     {
       "name": "ente1",
       "typ": "tier",
-      "feld": [40, 3],
-      "eigenschaften": {
-        "von": "34,3",
-        "bis": "46,3",
-        "verhalten": "schwimmen"
-      }
+      "feld": [34, 3],
+      "eigenschaften": { "von": "34,3", "bis": "42,3", "verhalten": "schwimmen" }
     },
     {
       "name": "ente2",
       "typ": "tier",
-      "feld": [36, 2],
-      "eigenschaften": {
-        "von": "36,2",
-        "bis": "44,2",
-        "verhalten": "schwimmen"
-      }
+      "feld": [36, 3],
+      "eigenschaften": { "von": "36,3", "bis": "44,3", "verhalten": "schwimmen" }
     },
     {
       "name": "ente3",
       "typ": "tier",
-      "feld": [42, 1],
-      "eigenschaften": {
-        "von": "42,1",
-        "bis": "33,1",
-        "verhalten": "schwimmen"
-      }
+      "feld": [38, 3],
+      "eigenschaften": { "von": "38,3", "bis": "46,3", "verhalten": "schwimmen" }
     },
     {
       "name": "ente4",

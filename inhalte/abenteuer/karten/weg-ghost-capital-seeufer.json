@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 504,
+ "nextobjectid": 505,
  "layers": [
   {
    "id": 1,
@@ -13921,7 +13921,7 @@
      "id": 18,
      "name": "ente1",
      "type": "tier",
-     "x": 640,
+     "x": 544,
      "y": 48,
      "width": 16,
      "height": 16,
@@ -13936,7 +13936,7 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "46,3"
+       "value": "42,3"
       },
       {
        "name": "verhalten",
@@ -13950,7 +13950,7 @@
      "name": "ente2",
      "type": "tier",
      "x": 576,
-     "y": 32,
+     "y": 48,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -13959,12 +13959,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "36,2"
+       "value": "36,3"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "44,2"
+       "value": "44,3"
       },
       {
        "name": "verhalten",
@@ -13977,8 +13977,8 @@
      "id": 20,
      "name": "ente3",
      "type": "tier",
-     "x": 672,
-     "y": 16,
+     "x": 608,
+     "y": 48,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -13987,12 +13987,12 @@
       {
        "name": "von",
        "type": "string",
-       "value": "42,1"
+       "value": "38,3"
       },
       {
        "name": "bis",
        "type": "string",
-       "value": "33,1"
+       "value": "46,3"
       },
       {
        "name": "verhalten",
@@ -27592,6 +27592,49 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "id": 504,
+     "name": "gc7Absperrbock",
+     "type": "moebel",
+     "x": 2352,
+     "y": 256,
+     "width": 29,
+     "height": 26,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 274
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "##/##"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "......../......../......../..###.../..###.../##...#../......../........"
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "novaBitteGehoert und nicht fernpartieGespielt"
       }
      ]
     }

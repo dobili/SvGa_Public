@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 151,
+ "nextobjectid": 152,
  "layers": [
   {
    "id": 1,
@@ -9935,6 +9935,34 @@
        "value": true
       }
      ]
+    },
+    {
+     "id": 149,
+     "name": "gt28BlumeGelb",
+     "type": "moebel",
+     "x": 805,
+     "y": 531,
+     "width": 5,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 536.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "grabGesehen"
+      }
+     ]
     }
    ]
   },
@@ -9949,7 +9977,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 149,
+     "id": 150,
      "name": "ueberlandbus",
      "type": "verkehr",
      "x": -64,
@@ -9987,7 +10015,7 @@
      ]
     },
     {
-     "id": 150,
+     "id": 151,
      "name": "grosseSeen",
      "type": "verkehr",
      "x": -64,

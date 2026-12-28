@@ -178,7 +178,7 @@
     {
       "moebel": "gt10Abzeichen",
       "feld": [7, 4],
-      "wenn": "nicht abzeichenGefunden"
+      "wenn": "grabGesehen und nicht abzeichenGefunden"
     },
     {
       "moebel": "gt7Laterne",

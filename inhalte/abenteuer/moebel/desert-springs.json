@@ -789,7 +789,7 @@
       "zustand": "gebraucht",
       "stil": "klassisch",
       "sortierlinie": 9,
-      "maske_fein": ["####.", "####.", "####."],
+      "maske_fein": ["####....", "####....", "####....", "........"],
       "beschreibung": "Kiste mit gebündelten Briefen aus dem Keller, steht auf Mr. Okoros Tresen (selbst gezeichnet, werkzeuge/kleine_dinge_2812.py, 28.12.2026, Text gegen Bild)"
     },
     "ds28BlattSiegel": {

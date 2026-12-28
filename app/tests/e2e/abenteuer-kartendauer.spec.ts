@@ -366,7 +366,9 @@ test("Neuladen, Schutzengel, Zweite Chance und Mentor-Zug (Kartenprobe 25.12.202
     .poll(
       async () =>
         (await engel.getAttribute("data-ansicht")) === "rueckseite" ||
-        (await rest.textContent()) === "4 Züge",
+        // Klappt die Karte zwischen den beiden Abfragen um, gibt es den Rest nicht mehr: nicht darauf
+        // warten, sonst hängt die Abfrage bis zum Ende der Frist (Actions, 28.12.2026).
+        (await rest.textContent({ timeout: 500 }).catch(() => null)) === "4 Züge",
       { timeout: ENGINE_FRIST },
     )
     .toBe(true);

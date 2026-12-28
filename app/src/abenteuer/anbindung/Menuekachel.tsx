@@ -7,7 +7,7 @@
  * die Ordnung sind die Einstellungen der App (ui/komponenten/einstellungen/Einstellungszeile.tsx).
  * Abhängigkeiten: i18n, ui/Symbol.tsx.
  */
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, type ReactElement, type ReactNode } from "react";
 import { t } from "../../i18n/sprache";
 import { Symbol, type Symbolname } from "../ui/Symbol";
 
@@ -19,7 +19,8 @@ export function Menuekachel({
   gesperrt = false,
   beiKlick,
 }: {
-  readonly symbol: Symbolname;
+  /** Name eines Symbols oder ein fertiges Bild (Ortszeichen im Reisefenster). */
+  readonly symbol: Symbolname | ReactElement;
   readonly text: string;
   readonly testid?: string;
   readonly gesperrt?: boolean;
@@ -34,7 +35,7 @@ export function Menuekachel({
       onClick={beiKlick}
     >
       <span className="abenteuer-kachel-inhalt">
-        <Symbol name={symbol} />
+        {typeof symbol === "string" ? <Symbol name={symbol} /> : symbol}
         <span>{text}</span>
       </span>
     </button>

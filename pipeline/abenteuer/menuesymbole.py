@@ -8,8 +8,9 @@ Außenlinie (ein Punkt) zieht ``kontur`` für alle gleich, so haben alle dieselb
 
 Ausgabe: ein Bogen ``app/src/abenteuer/ui/menuesymbole.png`` (eine Reihe je acht Symbole) und die
 Liste der Namen ``menuesymbole.json``; die App zeigt sie mit ``ui/Symbol.tsx`` in ganzen Vielfachen.
-Aufruf: ``python -m pipeline.abenteuer.menuesymbole [--blatt ZIEL.png]`` (Blatt: Übersicht für den
-Autor). Eigene Zeichnung, keine gekaufte Grafik. Abhängigkeiten: Pillow.
+Aufruf: ``python -m pipeline.abenteuer.menuesymbole [--blatt ZIEL.png] [--orte ZIEL.png]``
+(Übersichten für den Autor: alle Symbole, nur die Ortszeichen). Eigene Zeichnung, keine
+gekaufte Grafik. Abhängigkeiten: Pillow.
 """
 
 import json
@@ -20,8 +21,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from pipeline.abenteuer.menuesymbolbilder import CREME, LINIE, Stift
-from pipeline.abenteuer.menuesymbole_tagebuch import SYMBOLE
+from pipeline.abenteuer.menuesymbole_orte import ORTSZEICHEN
+from pipeline.abenteuer.menuesymbole_tagebuch import SYMBOLE as MENUESYMBOLE
 
+SYMBOLE = (*MENUESYMBOLE, *ORTSZEICHEN)
 GROESSE = 32
 JE_REIHE = 8
 ZIEL = Path("app/src/abenteuer/ui")
@@ -61,14 +64,14 @@ def bogen() -> Image.Image:
     return blatt
 
 
-def uebersicht(ziel: Path) -> None:
+def uebersicht(ziel: Path, symbole: tuple[Callable[[Stift], None], ...] = SYMBOLE) -> None:
     """Blatt für den Autor: jedes Symbol in Originalgröße und vierfach, mit Namen, hell und dunkel."""
     breite, hoehe, mal = 210, 190, 4
-    reihen = -(-len(SYMBOLE) // JE_REIHE)
+    reihen = -(-len(symbole) // JE_REIHE)
     blatt = Image.new("RGB", (JE_REIHE * breite, reihen * hoehe), CREME)
     stift = ImageDraw.Draw(blatt)
     schrift = ImageFont.load_default(16)
-    for i, symbol in enumerate(SYMBOLE):
+    for i, symbol in enumerate(symbole):
         x, y = i % JE_REIHE * breite, i // JE_REIHE * hoehe
         bild = zeichne(symbol)
         gross = bild.resize((GROESSE * mal, GROESSE * mal), Image.Resampling.NEAREST)
@@ -88,6 +91,8 @@ def main(argumente: list[str]) -> int:
     (ZIEL / "menuesymbole.json").write_text(json.dumps(namen, indent=2) + "\n", encoding="utf-8")
     if "--blatt" in argumente:
         uebersicht(Path(argumente[argumente.index("--blatt") + 1]))
+    if "--orte" in argumente:
+        uebersicht(Path(argumente[argumente.index("--orte") + 1]), ORTSZEICHEN)
     print(f"{len(namen)} Symbole")
     return 0
 

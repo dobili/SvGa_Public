@@ -11,6 +11,7 @@ import { useZurueckSchliesst } from "../../app/blattstapel";
 import { Menuekachel } from "../anbindung/Menuekachel";
 import type { Reiseziel } from "./reiseziele";
 import { tSpiel } from "../texte/texte";
+import { Ortszeichen } from "../ui/Symbol";
 import { Buchtitel } from "./Buchtitel";
 import "../spielmenue.css";
 import "../tagebuchkarten.css";
@@ -44,7 +45,7 @@ export function Reisen({
           {ziele.map((z) => (
             <Menuekachel
               key={z.ort.kennung}
-              symbol="wegweiser"
+              symbol={<Ortszeichen ort={z.ort.kennung} />}
               text={tSpiel(z.ort.name)}
               beiKlick={() => beiWahl(z.karte)}
             />

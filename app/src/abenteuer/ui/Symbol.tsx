@@ -53,9 +53,30 @@ export type Symbolname =
   | "notizen"
   | "partien"
   | "joysticklinksquer"
-  | "joystickrechtsquer";
+  | "joystickrechtsquer"
+  | "mapleFalls"
+  | "cedarCreek"
+  | "riverton"
+  | "lockport"
+  | "ironwood"
+  | "siliconBay"
+  | "portDelacroix"
+  | "desertSprings"
+  | "summitCity"
+  | "crossroads"
+  | "pinewoodCamp"
+  | "ghostTown"
+  | "capitalArena";
 
 const JE_REIHE = 8;
+
+/**
+ * Das Wahrzeichen einer Stadt (Kennung aus orte.json) oder der Wegweiser, wenn sie noch keins hat.
+ * Beispiel: „mapleFalls“ → Ahornblatt. Warum: Rückmeldung des Autors zum Reisefenster, 28.12.2026.
+ */
+export function Ortszeichen({ ort }: { readonly ort: string }) {
+  return <Symbol name={namen.includes(ort) ? (ort as Symbolname) : "wegweiser"} />;
+}
 
 /** Das Symbol; `mal` vergrößert es ganzzahlig (1 = 32 px). */
 export function Symbol({ name, mal = 1 }: { readonly name: Symbolname; readonly mal?: 1 | 2 }) {

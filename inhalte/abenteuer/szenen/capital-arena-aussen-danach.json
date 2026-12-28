@@ -850,10 +850,10 @@
     {
       "name": "kindA",
       "typ": "statist",
-      "feld": [37, 40],
+      "feld": [42, 39],
       "eigenschaften": {
-        "von": "37,40",
-        "bis": "41,40",
+        "von": "42,39",
+        "bis": "42,43",
         "tun": "rennt zwischen den Fahnenmasten herum",
         "verhalten": "rennen",
         "bild": "statist-02"
@@ -862,10 +862,10 @@
     {
       "name": "kindB",
       "typ": "statist",
-      "feld": [35, 41],
+      "feld": [36, 44],
       "eigenschaften": {
-        "von": "35,41",
-        "bis": "45,41",
+        "von": "36,44",
+        "bis": "42,44",
         "tun": "rennt hinter kindA her, zwischen den Fahnenmasten",
         "verhalten": "rennen",
         "bild": "statist-05"

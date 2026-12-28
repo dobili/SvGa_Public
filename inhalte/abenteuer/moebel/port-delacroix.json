@@ -4917,7 +4917,7 @@
       "begehbar_grund": "Regenfäden in der Luft über der Pfütze",
       "beschreibung": "Regen fällt durch das Loch im Dach in eine Pfütze (flach gezeichnet 8.12.2026, werkzeuge/schluss_flach_0812.py; Musikhaus-Ruine, Spieltest Akt 3, 259)"
     },
-    "pd43Instrumente": {
+    "pd43Musikwand": {
       "quelle": "spiel/eigene/instrumentenwand_pixel.png",
       "breite": 48,
       "hoehe": 32,

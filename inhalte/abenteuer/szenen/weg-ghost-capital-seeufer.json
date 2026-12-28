@@ -2560,6 +2560,36 @@
       "name": "abeUfer",
       "feld": [141, 12],
       "blick": "unten"
+    },
+    {
+      "name": "slickUfer",
+      "feld": [135, 15],
+      "sitzt": "oben",
+      "zustand": "sitzstuhl"
+    },
+    {
+      "name": "bigJoeUfer",
+      "feld": [137, 15],
+      "sitzt": "oben",
+      "zustand": "sitzstuhl"
+    },
+    {
+      "name": "okaforUfer",
+      "feld": [139, 15],
+      "sitzt": "oben",
+      "zustand": "sitzstuhl"
+    },
+    {
+      "name": "celesteUfer",
+      "feld": [141, 15],
+      "sitzt": "oben",
+      "zustand": "sitzstuhl"
+    },
+    {
+      "name": "hollisUfer",
+      "feld": [143, 15],
+      "sitzt": "oben",
+      "zustand": "sitzstuhl"
     }
   ],
   "belebung": [
@@ -2737,69 +2767,28 @@
     {
       "name": "schachspielerin",
       "typ": "statist",
-      "feld": [135, 15],
+      "feld": [131, 14],
       "eigenschaften": {
-        "von": "135,15",
-        "bis": "135,15",
-        "tun": "sitzt am Klapptisch und spielt Blitz",
+        "von": "131,14",
+        "bis": "131,14",
+        "tun": "sieht beim Simultan zu",
         "wann": "tag",
         "bild": "statist-11",
-        "blick": "oben",
-        "sitzt": "oben",
+        "blick": "rechts",
         "sagt": "statist.wegGhostCapital.seeufer.schachspielerin"
       }
     },
     {
       "name": "schachspieler",
       "typ": "statist",
-      "feld": [139, 15],
+      "feld": [148, 13],
       "eigenschaften": {
-        "von": "139,15",
-        "bis": "139,15",
-        "tun": "sitzt am Klapptisch und grübelt",
+        "von": "148,13",
+        "bis": "148,13",
+        "tun": "sieht beim Simultan zu und grübelt",
         "wann": "tag",
-        "blick": "oben",
-        "sitzt": "oben",
+        "blick": "links",
         "sagt": "statist.wegGhostCapital.seeufer.schachspieler"
-      }
-    },
-    {
-      "name": "simultanspieler1",
-      "typ": "statist",
-      "feld": [137, 15],
-      "eigenschaften": {
-        "von": "137,15",
-        "bis": "137,15",
-        "tun": "sitzt am Simultanbrett und wartet auf den nächsten Zug",
-        "wann": "tag",
-        "blick": "oben",
-        "sitzt": "oben"
-      }
-    },
-    {
-      "name": "simultanspieler2",
-      "typ": "statist",
-      "feld": [141, 15],
-      "eigenschaften": {
-        "von": "141,15",
-        "bis": "141,15",
-        "tun": "sitzt am Simultanbrett und wartet auf den nächsten Zug",
-        "wann": "tag",
-        "blick": "oben",
-        "sitzt": "oben"
-      }
-    },
-    {
-      "name": "simultanspieler3",
-      "typ": "statist",
-      "feld": [143, 15],
-      "eigenschaften": {
-        "von": "143,15",
-        "bis": "143,15",
-        "tun": "sitzt am Simultanbrett und wartet auf den nächsten Zug",
-        "wann": "tag",
-        "blick": "oben",
-        "sitzt": "oben"
       }
     },
     {

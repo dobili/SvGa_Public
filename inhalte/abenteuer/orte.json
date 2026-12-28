@@ -8758,6 +8758,41 @@
           "wenn": "nicht weltschachtagErledigt"
         },
         {
+          "kennung": "wegGhostCapital.slickUfer",
+          "name": "figur.slick.name",
+          "sprite": "figuren/slick.png",
+          "dialog": "weg-ghost-capital.tafel_slick",
+          "wenn": "nicht weltschachtagErledigt"
+        },
+        {
+          "kennung": "wegGhostCapital.bigJoeUfer",
+          "name": "figur.bigJoe.name",
+          "sprite": "figuren/big-joe.png",
+          "dialog": "weg-ghost-capital.tafel_big_joe",
+          "wenn": "nicht weltschachtagErledigt"
+        },
+        {
+          "kennung": "wegGhostCapital.okaforUfer",
+          "name": "figur.okafor.name",
+          "sprite": "figuren/okafor.png",
+          "dialog": "weg-ghost-capital.tafel_okafor",
+          "wenn": "nicht weltschachtagErledigt"
+        },
+        {
+          "kennung": "wegGhostCapital.celesteUfer",
+          "name": "figur.celeste.name",
+          "sprite": "figuren/celeste.png",
+          "dialog": "weg-ghost-capital.tafel_celeste",
+          "wenn": "nicht weltschachtagErledigt"
+        },
+        {
+          "kennung": "wegGhostCapital.hollisUfer",
+          "name": "figur.hollis.name",
+          "sprite": "figuren/hollis.png",
+          "dialog": "weg-ghost-capital.tafel_hollis",
+          "wenn": "nicht weltschachtagErledigt"
+        },
+        {
           "kennung": "wegGhostCapital.abe",
           "name": "figur.abe.name",
           "sprite": "figuren/abe.png",
@@ -8862,8 +8897,7 @@
           "karte": "wegGhostCapital.seeufer",
           "art": "dialog",
           "dialog": "weg-ghost-capital.ereignis_weltschachtag",
-          "braucht": "abeUfer",
-          "braucht_wenn": "nicht weltschachtagErledigt"
+          "wenn": "weltschachtagErledigt"
         },
         {
           "name": "seite12",

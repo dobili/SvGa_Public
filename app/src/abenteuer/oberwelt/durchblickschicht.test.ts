@@ -152,6 +152,25 @@ describe("Gucklöcher statt ganzer Bilder (Wunsch des Autors, 22.12. und 27.12.2
     expect(loecher.jeBild.get(bild)).toBe(1);
   });
 
+  it("ist im Gespräch nur die Sprechende verdeckt, öffnet sich allein ihr Loch", () => {
+    loecher.webgl = true;
+    const [held, okafor] = [figur(1000, 8), figur(0, 8, "okafor")];
+    const { szene, stelle, lauf } = szeneMit([okafor.sprite], held.sprite);
+    const [haus, beimHelden] = [moebelbild(0, 0, 200, 100), moebelbild(1100, 0, 48, 64)];
+    stelle("haus", haus);
+    stelle("krone", beimHelden);
+    lauf();
+    // Vor dem Gespräch zählt sie nicht: Wer nur dasteht, darf hinter dem Haus verschwinden.
+    expect(loecher.jeBild.get(haus) ?? 0).toBe(0);
+    durchblickDer(szene)?.beteilige("okafor");
+    lauf();
+    expect(loecher.jeBild.get(haus)).toBe(1);
+    expect(loecher.jeBild.get(beimHelden)).toBe(0);
+    durchblickDer(szene)?.entlasse();
+    lauf();
+    expect(loecher.jeBild.get(haus)).toBe(0);
+  });
+
   it("zwischen zwei Kronen öffnet es sich in beiden; die leuchtende Scheibe hat dasselbe Loch", () => {
     loecher.webgl = true;
     const { szene, stelle, lauf } = szeneMit([], figur(40, 8).sprite);

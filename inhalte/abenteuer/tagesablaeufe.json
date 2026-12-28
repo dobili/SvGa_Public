@@ -4281,7 +4281,8 @@
           "bis": 10,
           "karte": "sternwarte.kuppel",
           "feld": [4, 10],
-          "tut": "steht"
+          "tut": "steht",
+          "blick": "oben"
         },
         {
           "art": "arbeit",
@@ -4289,7 +4290,8 @@
           "bis": 18,
           "karte": "sternwarte.kuppel",
           "feld": [4, 10],
-          "tut": "steht"
+          "tut": "steht",
+          "blick": "oben"
         },
         {
           "art": "freizeit",

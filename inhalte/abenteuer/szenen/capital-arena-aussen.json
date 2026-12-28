@@ -958,10 +958,10 @@
     {
       "name": "kindA",
       "typ": "statist",
-      "feld": [42, 39],
+      "feld": [41, 39],
       "eigenschaften": {
-        "von": "42,39",
-        "bis": "42,43",
+        "von": "41,39",
+        "bis": "41,43",
         "tun": "rennt zwischen den Fahnenmasten herum",
         "verhalten": "rennen",
         "bild": "statist-02"

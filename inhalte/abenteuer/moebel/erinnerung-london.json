@@ -295,7 +295,7 @@
       "fein": 2.5,
       "sortierlinie": 24,
       "ohne_maske_fein": "Standardregel wie vor der Neuzeichnung (unterste Kachelreihe sperrt); Fuß des neuen Bilds gleich, Prüfung S3 14.12.2026",
-      "sitzkante": 0.93,
+      "sitzkante": 0.75,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,

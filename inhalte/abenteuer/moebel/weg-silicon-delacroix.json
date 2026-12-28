@@ -656,7 +656,7 @@
     },
     "fz9Bank": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png",
-      "sitzkante": 0.85,
+      "sitzkante": 0.77,
       "breite": 48,
       "hoehe": 32,
       "kollision": true,
@@ -1132,7 +1132,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "bank",
-      "sitzkante": 0.92,
+      "sitzkante": 0.7,
       "zustand": "gebraucht",
       "stil": "modern",
       "blick": "unten",

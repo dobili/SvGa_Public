@@ -18,10 +18,11 @@
  * der App (--flaeche), schreiben aber fest in Navy; im Dunkelmodus wurde die Fläche dunkelblau, die
  * Zeitwahl der Deckwahl stand mit 1,1:1 auf ihrem Grund, Hinweise und Namensfeld unter 4,5:1.
  * Das Spiel hat eine eigene, helle Farbwelt; hier gelten deshalb die hellen Werte der App fest.
- * Geprüft hell und dunkel in tests/e2e/abenteuer-zugang.spec.ts.
+ * Seit 28.12.2026 auch Meldungen, Vorführung und Gedächtnisstellung: „Schwarz am Zug“ war fast weiß.
+ * Geprüft hell und dunkel in tests/e2e/abenteuer-zugang.spec.ts und abenteuer-brettabstand.spec.ts.
  */
 :is(.bildschirm-abenteuer, .abenteuer-huelle)
-  :is(.abenteuer-menue, .abenteuer-karte, .abenteuer-namensfeld) {
+  :is(.abenteuer-menue, .abenteuer-karte, .abenteuer-namensfeld, .abenteuer-ergebnis) {
   --flaeche: var(--spiel-weiss);
   --grund: var(--spiel-creme);
   --text: var(--spiel-navy);

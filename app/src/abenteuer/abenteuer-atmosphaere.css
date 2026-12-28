@@ -171,6 +171,11 @@ body.abenteuer-mit-kulisse {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
+/* Der Pixelrahmen ragt elf Pixel über das Brett hinaus (brett/brettstil.css): Platz bis zum Text. */
+.abenteuer-grossansicht.abenteuer-brettbeispiel {
+  margin-bottom: calc(var(--raster) * 2.5);
+}
+
 /* Brettbeispiel über der Zeile (dialog/Brettbeispiel.tsx): klein genug, dass Text und Wahlen
    hochkant darunter Platz haben, groß genug für Pfeile auf dem Handy. */
 .abenteuer-brettbeispiel .brett {

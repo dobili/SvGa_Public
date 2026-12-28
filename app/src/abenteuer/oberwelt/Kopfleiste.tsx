@@ -11,24 +11,26 @@
  * Jeder Knopf zeigt nur sein Zeichen; der Name bleibt sein zugänglicher Name
  * (aria-label) und steht als verborgener Text im Knopf. Die Münzen stehen oben, aber nur,
  * wenn sich ihre Zahl ändert, und im Laden (Muenzanzeige.tsx, Wunsch des Autors, 20.11.2026).
- * Abhängigkeiten: texte/texte.ts, oberwelt/Muenzanzeige.tsx, oberwelt/Sonnenstand.tsx.
+ * Symbole statt Emojis seit dem 28.12.2026 (ui/Symbol.tsx): Die Fahrkarte war winzig, das Rad blass.
+ * Abhängigkeiten: ui/Symbol.tsx, texte/texte.ts, oberwelt/Muenzanzeige.tsx, oberwelt/Sonnenstand.tsx.
  */
 import { spielminuteJetzt } from "../regeln/spieluhr";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import { Symbol, type Symbolname } from "../ui/Symbol";
 import { Muenzanzeige } from "./Muenzanzeige";
 import { Radknopf } from "./Radknopf";
 import { Sonnenstand } from "./Sonnenstand";
 
-/** Ein Knopf der Leiste: Zeichen (sichtbar) und Name (zugänglicher Name). */
+/** Ein Knopf der Leiste: Symbol (sichtbar) und Name (zugänglicher Name). */
 function Leistenknopf({
-  zeichen,
+  symbol,
   text,
   testid,
   zusatz = "",
   beiKlick,
 }: {
-  readonly zeichen: string;
+  readonly symbol: Symbolname;
   readonly text: string;
   readonly testid: string;
   readonly zusatz?: string;
@@ -42,8 +44,8 @@ function Leistenknopf({
       onClick={beiKlick}
       data-testid={testid}
     >
-      <span className="abenteuer-leiste-zeichen" aria-hidden="true">
-        {zeichen}
+      <span className="abenteuer-leiste-zeichen">
+        <Symbol name={symbol} />
       </span>
       <span className="abenteuer-leiste-text" aria-hidden="true">
         {text}
@@ -58,6 +60,8 @@ export function Kopfleiste(props: {
   /** Im Laden bleibt die Münzanzeige stehen (Wunsch des Autors, 20.11.2026). */
   readonly imLaden: boolean;
   readonly beiTagebuch: () => void;
+  /** Der Sonnenstand öffnet das Zeitfenster mit „Warten …“ (useWarten.tsx). */
+  readonly beiUhr: () => void;
   /** Der Tagebuchknopf pulsiert einmal (Hinweis zur Steuerung, Steuerhinweis.tsx). */
   readonly tagebuchPuls?: boolean;
   /** Rückruf fürs Reisebrett, oder null, wenn der Knopf fehlt. */
@@ -69,7 +73,7 @@ export function Kopfleiste(props: {
     <>
       <nav className="abenteuer-leiste" aria-label={tSpiel("oberwelt.leiste")}>
         <Leistenknopf
-          zeichen="📖"
+          symbol="tagebuch"
           text={tSpiel("tagebuch.knopf")}
           testid="abenteuer-tagebuchknopf"
           zusatz={props.tagebuchPuls ? "abenteuer-tagebuchknopf-puls" : ""}
@@ -77,7 +81,7 @@ export function Kopfleiste(props: {
         />
         {props.beiReisebrett && (
           <Leistenknopf
-            zeichen="♞"
+            symbol="springer"
             text={tSpiel("reisebrett.knopf")}
             testid="abenteuer-reisebrettknopf"
             zusatz="abenteuer-reisebrettknopf"
@@ -86,7 +90,7 @@ export function Kopfleiste(props: {
         )}
         {props.beiReisen && (
           <Leistenknopf
-            zeichen="🎫"
+            symbol="fahrkarte"
             text={tSpiel("reisen.knopf")}
             testid="abenteuer-reisenknopf"
             zusatz="abenteuer-reisenknopf"
@@ -94,7 +98,7 @@ export function Kopfleiste(props: {
           />
         )}
         <Radknopf />
-        <Sonnenstand spielminute={spielminuteJetzt(props.stand)} />
+        <Sonnenstand spielminute={spielminuteJetzt(props.stand)} beiKlick={props.beiUhr} />
       </nav>
       <Muenzanzeige muenzen={props.stand.muenzen} immer={props.imLaden} />
     </>

@@ -92,6 +92,7 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
   await expect(page.getByTestId("abenteuer-menue").getByTestId("abenteuer-name")).toHaveCount(0);
   // Musik und Geräusche (T1, T2): Regler und Stummschalter; stumm sperrt die Regler. Es gibt noch
   // keine Tondatei, das Spiel läuft trotzdem (fehlende Dateien bleiben still).
+  await page.getByTestId("abenteuer-menue-einstellungen").click();
   const ton = page.getByTestId("abenteuer-ton");
   await expect(ton.getByTestId("abenteuer-ton-musik")).toHaveValue("60");
   await ton.getByTestId("abenteuer-ton-stumm").check();
@@ -109,6 +110,7 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
     "Spiel geladen. Musik kommt beim ersten Hören dazu.",
     { timeout: PAKET_FRIST_MS },
   );
+  await page.getByTestId("abenteuer-menue-zurueck").click();
   await page.getByRole("button", { name: "Weiterspielen" }).click();
   await expect(page.locator(".abenteuer-welt canvas")).toBeVisible({ timeout: 30000 });
   await page.waitForTimeout(800);

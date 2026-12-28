@@ -109,7 +109,7 @@ export async function reise(seite: Page, nummer: number): Promise<boolean> {
   const knopf = seite.getByTestId("abenteuer-reisenknopf");
   if (!(await knopf.isVisible().catch(() => false))) return false;
   await knopf.click();
-  const ziele = seite.getByTestId("abenteuer-reisen").locator(".abenteuer-karte");
+  const ziele = seite.getByTestId("abenteuer-reisen").locator(".abenteuer-kachel");
   await expect(ziele.first()).toBeVisible();
   const anzahl = await ziele.count();
   await ziele.nth(nummer % anzahl).click();

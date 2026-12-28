@@ -5,12 +5,13 @@
  * den Einstellungen der App (Feld abenteuerton) und gehen mit der Datensicherung mit. Ist der
  * allgemeine Ton der App aus, sagt ein Hinweis, dass die Regler erst damit wirken. Dazu der
  * Schalter „Geräusche als Text“ (ton/untertitel.ts); er wirkt auch bei ausgeschaltetem Ton.
- * Abhängigkeiten: app/einstellungen.ts, i18n.
+ * Abhängigkeiten: app/einstellungen.ts, i18n, Menuekachel.tsx.
  */
 import { aendereEinstellungen, useEinstellungen } from "../../app/einstellungen";
 import { t } from "../../i18n/sprache";
 import { Aktton } from "./Aktton";
 import { Ladestandzeile } from "./Ladestand";
+import { Menuezeile, Schalter } from "./Menuekachel";
 
 /** Schrittweite der Regler in Prozent. */
 const SCHRITT = 10;
@@ -22,10 +23,11 @@ export function Tonregler() {
   const setze = (teil: Partial<typeof abenteuerton>) =>
     aendereEinstellungen({ abenteuerton: { ...abenteuerton, ...teil } });
   const regler = (art: "musik" | "geraeusche") => (
-    <label className="abenteuer-tonregler">
-      {t(`abenteuer.ton.${art}`)}
+    <Menuezeile symbol={art} name={t(`abenteuer.ton.${art}`)}>
       <input
         type="range"
+        className="abenteuer-lautstaerke"
+        aria-label={t(`abenteuer.ton.${art}`)}
         min={0}
         max={HOECHSTENS}
         step={SCHRITT}
@@ -34,33 +36,34 @@ export function Tonregler() {
         data-testid={`abenteuer-ton-${art}`}
         onChange={(e) => setze({ [art]: Number(e.target.value) })}
       />
-    </label>
+    </Menuezeile>
   );
   return (
-    <fieldset className="abenteuer-ton" data-testid="abenteuer-ton">
-      <legend>{t("abenteuer.ton.titel")}</legend>
+    <section
+      className="abenteuer-ton-zeilen"
+      aria-label={t("abenteuer.ton.titel")}
+      data-testid="abenteuer-ton"
+    >
+      <Menuezeile symbol={abenteuerton.stumm ? "stumm" : "ton"} name={t("abenteuer.ton.stumm")}>
+        <Schalter
+          name={t("abenteuer.ton.stumm")}
+          an={abenteuerton.stumm}
+          testid="abenteuer-ton-stumm"
+          beiWechsel={(stumm) => setze({ stumm })}
+        />
+      </Menuezeile>
       {regler("musik")}
       {regler("geraeusche")}
-      <label className="abenteuer-tonregler">
-        <input
-          type="checkbox"
-          checked={abenteuerton.stumm}
-          data-testid="abenteuer-ton-stumm"
-          onChange={(e) => setze({ stumm: e.target.checked })}
+      <Menuezeile symbol="untertitel" name={t("abenteuer.ton.untertitel")}>
+        <Schalter
+          name={t("abenteuer.ton.untertitel")}
+          an={abenteuerton.untertitel}
+          testid="abenteuer-ton-untertitel"
+          beiWechsel={(untertitel) => setze({ untertitel })}
         />
-        {t("abenteuer.ton.stumm")}
-      </label>
-      <label className="abenteuer-tonregler">
-        <input
-          type="checkbox"
-          checked={abenteuerton.untertitel}
-          data-testid="abenteuer-ton-untertitel"
-          onChange={(e) => setze({ untertitel: e.target.checked })}
-        />
-        {t("abenteuer.ton.untertitel")}
-      </label>
+      </Menuezeile>
       <Ladestandzeile />
       <Aktton />
-    </fieldset>
+    </section>
   );
 }

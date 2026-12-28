@@ -104,8 +104,9 @@
   justify-content: center;
   min-width: 32px;
   max-width: 44px;
-  height: 44px;
-  padding: 6px 0 0;
+  height: 46px;
+  padding: 3px 0 0;
+  overflow: hidden;
   border: 0;
   border-radius: 3px 3px 0 0;
   background: var(--band);
@@ -213,14 +214,20 @@
   border-bottom: 2px dashed var(--spiel-pergament-tief);
 }
 
-.abenteuer-buch-kopf h2 {
-  margin: 0;
-}
-
 .abenteuer-buch-kopf .abenteuer-tagebuch-uhr,
 .abenteuer-buch-kopf .abenteuer-tagebuch-muenzen {
   margin: 0;
   font-size: var(--groesse-klein, 0.9rem);
+}
+
+/* Große Schrift am schmalen Handy: „Tag 1, tagsüber, 14 Uhr“ darf umbrechen. */
+.abenteuer-buch-kopf .abenteuer-tageszeit {
+  white-space: normal;
+}
+
+.abenteuer-buch-seite:focus-visible {
+  outline: 2px solid var(--spiel-gold-tief);
+  outline-offset: 2px;
 }
 
 /* Titel der aufgeschlagenen Seite mit dem Symbol ihres Lesezeichens. */
@@ -237,9 +244,18 @@
   margin-top: 0;
 }
 
-/* Erledigtes leiser, wie abgehakt. */
-.abenteuer-buch-erledigt li {
-  color: var(--spiel-text-leise);
+/* Kopf: kleines Himmelsbild vor Tag und Uhrzeit (Sonnenstand.tsx). */
+.abenteuer-tagebuch-uhr {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--raster) / 2);
+}
+
+.abenteuer-tagebuch-uhr svg,
+.abenteuer-aufgabe > svg {
+  flex: none;
+  width: 32px;
+  box-shadow: 0 0 0 1px var(--spiel-navy-tief);
 }
 
 /* „Schließen“ unter dem Blatt, auf dem Leder: Es steht ohnehin fest (nur das Blatt rollt), die
@@ -255,8 +271,6 @@
     inset 0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-kante);
 }
 
-/* Quer auf dem Handy steht das Buch in voller Höhe (querformat.css setzt oben und unten); die feste
-   Höhe gilt dort nicht. Lesezeichen etwas niedriger, damit das Blatt mehr Platz hat. */
 /* Sehr schmale Handys (320 px): Neun Lesezeichen mit 32 px passen nicht nebeneinander, das erste
    ragte ganz aus dem Bild (Befund 24.12.2026). Hier rücken sie zusammen, mindestens 24 px breit. */
 @media (max-width: 359px) {
@@ -270,13 +284,20 @@
   }
 }
 
+/* Quer auf dem Handy steht das Buch in voller Höhe (querformat.css setzt oben und unten); die feste
+   Höhe gilt dort nicht. Lesezeichen etwas niedriger, damit das Blatt mehr Platz hat. */
 @media (orientation: landscape) and (max-height: 600px) {
   .bildschirm-abenteuer .abenteuer-buch {
     height: auto;
   }
 
+  .abenteuer-buch-reiter {
+    margin-bottom: -2px;
+  }
+
   .abenteuer-buch-band {
     height: 36px;
-    padding-top: 4px;
+    padding-top: 2px;
+    transform: translateY(4px);
   }
 }

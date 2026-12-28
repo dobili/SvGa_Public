@@ -3,8 +3,9 @@
  * Pixelbild einer Landschaft, über der Sonne oder Mond ihre Bahn ziehen; keine Ziffern. Seit dem
  * Abend desselben Tages (Wunsch des Autors: „grafisch schöner, realistischer“) mit Himmelsverlauf,
  * Wolken, Hügeln, Tannen und Häuschen, Sonne mit Glanz und Mond mit Phase (sonnenbild.ts).
- * Antippen zeigt kurz die Tageszeit in Worten und was die Leute gerade tun („Später Nachmittag:
- * Viele machen jetzt Feierabend.“); derselbe Satz ist der zugängliche Name.
+ * Antippen öffnet das Zeitfenster: großes Bild, Tageszeit in Worten, was die Leute gerade tun, und
+ * Warten (Wunsch des Autors, 28.12.2026: „Die Optionen zum warten passen übrigens besser zur
+ * Sonnenstandsanzeige als in das Einstellungsmenü“; Warteauswahl.tsx). Bis dahin stand hier eine Blase.
  *
  * Lage: In der Reihe oben links nach Menü und Tagebuch (Wunsch des Autors, 30.11.2026: „alles
  * immer links oben“; Kopfleiste.tsx, bedienung.css). Im Dialog (auch bei Szenenbildern) blendet
@@ -16,13 +17,11 @@
  * Rolle im Gesamtbild: Teil der Kopfleiste (Kopfleiste.tsx); Rahmen in sonnenstand.css.
  * Abhängigkeiten: sonnenstand.ts, sonnenbild.ts.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import "./sonnenstand.css";
 import { BILD_BREITE, BILD_HOEHE, sonnenbild, streifen, type Sonnenbild } from "./sonnenbild";
 import { cssFarbe, sonnenlage, tageszeitInWorten } from "./sonnenstand";
 
-/** So lange steht die Blase nach dem Antippen (ms). */
-const BLASE_MS = 4000;
 /** So viele Spielminuten gilt ein Bild (die Sonne braucht gut eine halbe Stunde je Bildpunkt). */
 const BILDSCHRITT_MINUTEN = 5;
 /** Sternfarbe. */
@@ -63,17 +62,22 @@ function Fenster({ bild }: { readonly bild: Sonnenbild }) {
   );
 }
 
-/** Anzeige zur Spielminute; Antippen zeigt die Blase für einige Sekunden. */
-export function Sonnenstand({ spielminute }: { readonly spielminute: number }) {
-  const [blase, setzeBlase] = useState(false);
-  useEffect(() => {
-    if (!blase) return;
-    const zeit = window.setTimeout(() => setzeBlase(false), BLASE_MS);
-    return () => window.clearTimeout(zeit);
-  }, [blase]);
+/** Das Himmelsbild zu einer Spielminute (Kopfleiste, Zeitfenster und seine Knöpfe, Warteauswahl.tsx). */
+export function Himmelsbild({ spielminute }: { readonly spielminute: number }) {
   const schritt = Math.floor(spielminute / BILDSCHRITT_MINUTEN) * BILDSCHRITT_MINUTEN;
-  const lage = useMemo(() => sonnenlage(schritt), [schritt]);
-  const bild = useMemo(() => sonnenbild(lage), [lage]);
+  const bild = useMemo(() => sonnenbild(sonnenlage(schritt)), [schritt]);
+  return <Fenster bild={bild} />;
+}
+
+/** Anzeige zur Spielminute; Antippen öffnet das Zeitfenster (`beiKlick`, useWarten.tsx). */
+export function Sonnenstand({
+  spielminute,
+  beiKlick,
+}: {
+  readonly spielminute: number;
+  readonly beiKlick: () => void;
+}) {
+  const lage = sonnenlage(spielminute);
   return (
     <div
       className="abenteuer-sonnenstand"
@@ -84,16 +88,12 @@ export function Sonnenstand({ spielminute }: { readonly spielminute: number }) {
         type="button"
         className="abenteuer-sonnenstand-knopf"
         aria-label={tageszeitInWorten(lage, "uhr.sonnenstand")}
-        onClick={() => setzeBlase((offen) => !offen)}
+        aria-haspopup="dialog"
+        onClick={beiKlick}
         data-testid="abenteuer-sonnenstand"
       >
-        <Fenster bild={bild} />
+        <Himmelsbild spielminute={spielminute} />
       </button>
-      {blase && (
-        <p className="abenteuer-sonnenstand-blase" role="status">
-          {tageszeitInWorten(lage, "uhr.sonnenstand.blase")}
-        </p>
-      )}
     </div>
   );
 }

@@ -98,8 +98,12 @@
 }
 
 /* Fahrradknopf: seit 9.12.2026 als Symbol oben in der Leiste (Kopfleiste.tsx, Radknopf.tsx);
-   zu Fuß ist das Symbol blass. */
-.abenteuer-radknopf[data-faehrt="nein"] .abenteuer-leiste-zeichen {
+   beim Fahren ist der Knopf golden (seit 28.12.2026; vorher war das Symbol zu Fuß blass und kaum zu
+   erkennen), blass nur, wenn es gerade nicht geht. */
+.abenteuer-radknopf[data-faehrt="ja"] {
+  --knopf-grund: var(--spiel-gold);
+}
+.abenteuer-radknopf[data-gesperrt="ja"] .abenteuer-leiste-zeichen {
   opacity: 0.45;
 }
 

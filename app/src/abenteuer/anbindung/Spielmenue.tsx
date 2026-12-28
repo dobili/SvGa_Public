@@ -12,19 +12,30 @@
  * (DatenUndRechtliches.tsx, 3.12.2026). Nach dem Abspann steht hier auch „Neues Spiel+“ (zweiter
  * Durchlauf, NeuesSpielPlus.tsx, 5.12.2026), damit der Weg aus dem Nachspiel nicht erst übers
  * Hauptmenü gesucht werden muss.
+ * Aufbau seit dem 28.12.2026 (Wunsch des Autors: weniger Text, mehr Symbole; Richtung B): eine Seite mit
+ * Kacheln ohne Rollen, dazu die Unterseiten „Einstellungen“ und „Hilfe“ (Kartenanfang, Problem melden,
+ * Rechtliches). Erklärsätze stehen hinter ⓘ, Sperrgründe nur, wenn etwas gesperrt ist.
  * Abhängigkeiten: app/blattstapel.ts (Zurück-Taste schließt das Menü), i18n,
- * Menueeinstellungen.tsx, Sicherungsknopf.tsx, NeuesSpielPlus.tsx, Paketloeschknopf.tsx.
+ * Menuekachel.tsx, Menueeinstellungen.tsx, Sicherungsknopf.tsx, NeuesSpielPlus.tsx.
  */
+import { useState } from "react";
 import { useZurueckSchliesst } from "../../app/blattstapel";
 import { t } from "../../i18n/sprache";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import type { Spielpluswahl } from "../regeln/durchlauf";
 import { zumKartenanfang } from "../oberwelt/kartenanfang";
+import { Symbol } from "../ui/Symbol";
+import { Infoknopf, Menuekachel } from "./Menuekachel";
 import { Menueeinstellungen } from "./Menueeinstellungen";
 import { NeuesSpielPlus } from "./NeuesSpielPlus";
-import { Paketloeschknopf } from "./Paketloeschknopf";
 import { Sicherungsknopf } from "./Sicherungsknopf";
 import type { Sicherungsergebnis } from "./useSpeicherplaetze";
+import "../spielmenue.css";
+
+/** Startseite mit Kacheln oder eine Unterseite. */
+type Menueseite = "start" | "einstellungen" | "hilfe";
+
+const INFO_ID = "abenteuer-menue-info";
 
 /**
  * Name und Figur als Satz: „Du spielst als Kim (Heldin). …“. Ältere Stände ohne Wahl zeigen den
@@ -36,7 +47,7 @@ function wahlsatz(stand: Abenteuerstand): string {
   return t("abenteuer.wahlAnzeige", { name: stand.held.name, figur: t(figur) });
 }
 
-/** Das Spielmenü: Rückweg in die App (oder Daten und Rechtliches), Name und Figur (nur Ansicht), Speichern, Laden, Hauptmenü, Warten, Steuerkreuz, Ton, Paket löschen. */
+/** Das Spielmenü: Weiterspielen, Speichern, Laden, Einstellungen, Hilfe, Hauptmenü, Rückweg in die App. */
 export function Spielmenue({
   stand,
   beiSchliessen,
@@ -68,63 +79,123 @@ export function Spielmenue({
   beiNeuesSpielPlus?: (stand: Abenteuerstand, wahl: Spielpluswahl) => void;
   beiLoeschen: () => void;
 }) {
+  const [seite, setzeSeite] = useState<Menueseite>("start");
+  const [info, setzeInfo] = useState(false);
+  const zurStartseite = () => setzeSeite("start");
+  // Die Zurück-Taste schließt das Menü, auf einer Unterseite nur diese.
   useZurueckSchliesst(true, beiSchliessen);
+  useZurueckSchliesst(seite !== "start", zurStartseite);
+  if (seite !== "start")
+    return (
+      <section
+        key={seite}
+        className="abenteuer-menue abenteuer-pause"
+        role="dialog"
+        aria-label={t(`abenteuer.menue.${seite}`)}
+        data-testid="abenteuer-menue"
+        data-seite={seite}
+      >
+        <header className="abenteuer-pause-kopf">
+          <button
+            type="button"
+            className="abenteuer-infoknopf"
+            aria-label={t("abenteuer.menue.zurueck")}
+            data-testid="abenteuer-menue-zurueck"
+            onClick={zurStartseite}
+          >
+            <Symbol name="zurueck" />
+          </button>
+          <h2>{t(`abenteuer.menue.${seite}`)}</h2>
+        </header>
+        {seite === "einstellungen" ? (
+          <Menueeinstellungen beiLoeschen={beiLoeschen} />
+        ) : (
+          <div className="abenteuer-kacheln">
+            {stand !== null && <Kartenanfangsknopf beiSchliessen={beiSchliessen} />}
+            {beiMelden && (
+              <Menuekachel
+                symbol="melden"
+                text={t("abenteuer.beta.melden")}
+                testid="abenteuer-menue-melden"
+                beiKlick={beiMelden}
+              />
+            )}
+            {beiRechtliches && (
+              <Menuekachel
+                symbol="recht"
+                text={t("abenteuer.rechtliches.titel")}
+                testid="abenteuer-menue-rechtliches"
+                beiKlick={beiRechtliches}
+              />
+            )}
+          </div>
+        )}
+      </section>
+    );
   return (
     <section
-      className="abenteuer-menue"
+      className="abenteuer-menue abenteuer-pause"
       role="dialog"
       aria-label={t("abenteuer.menue")}
       data-testid="abenteuer-menue"
+      data-seite="start"
     >
-      <h2>{t("abenteuer.menue")}</h2>
-      <p>{t("abenteuer.menueSpeichern")}</p>
+      <header className="abenteuer-pause-kopf">
+        <h2>{stand?.held.name ?? t("abenteuer.menue")}</h2>
+        <Infoknopf
+          name={t("abenteuer.menue")}
+          offen={info}
+          steuert={INFO_ID}
+          beiKlick={() => setzeInfo(!info)}
+        />
+      </header>
+      <div id={INFO_ID} className="abenteuer-menuezeile-info" hidden={!info}>
+        <p>{t("abenteuer.menueSpeichern")}</p>
+        {stand !== null && (
+          <>
+            <p>{t("abenteuer.sichern.erklaerung")}</p>
+            <p data-testid="abenteuer-wahlanzeige">{wahlsatz(stand)}</p>
+          </>
+        )}
+      </div>
       {/* „Weiterspielen“ oben als Hauptknopf, „Zurück zur App“ ganz unten (Wunsch des Autors,
           6.12.2026: die beiden Plätze getauscht). */}
-      <button type="button" className="knopf-haupt" onClick={beiSchliessen}>
-        {t("abenteuer.menueSchliessen")}
+      <button type="button" className="knopf-haupt abenteuer-weiterspielen" onClick={beiSchliessen}>
+        <span className="abenteuer-weiterspielen-inhalt">
+          <Symbol name="weiter" />
+          {t("abenteuer.menueSchliessen")}
+        </span>
       </button>
-      {stand !== null && (
-        <>
-          <p data-testid="abenteuer-wahlanzeige">{wahlsatz(stand)}</p>
+      <div className="abenteuer-kacheln">
+        {stand !== null && (
           <Sicherungsknopf stand={stand} beiSpeichern={beiSpeichern} beiLaden={beiLaden} />
-          <button
-            type="button"
-            className="knopf-zweit"
-            data-testid="abenteuer-zum-hauptmenue"
-            onClick={beiHauptmenue}
-          >
-            {t("abenteuer.hauptmenue")}
-          </button>
-          {beiNeuesSpielPlus && <NeuesSpielPlus stand={stand} beiStart={beiNeuesSpielPlus} />}
-          <Kartenanfangsknopf beiSchliessen={beiSchliessen} />
-        </>
-      )}
-      <Menueeinstellungen beiSchliessen={beiSchliessen} />
-      {beiMelden && (
-        <button
-          type="button"
-          className="knopf-zweit"
-          data-testid="abenteuer-menue-melden"
-          onClick={beiMelden}
-        >
-          {t("abenteuer.beta.melden")}
-        </button>
-      )}
-      {beiRechtliches && (
-        <button
-          type="button"
-          className="knopf-zweit"
-          data-testid="abenteuer-menue-rechtliches"
-          onClick={beiRechtliches}
-        >
-          {t("abenteuer.rechtliches.titel")}
-        </button>
-      )}
-      <Paketloeschknopf beiLoeschen={beiLoeschen} />
-      {beiZurueck && (
-        <button type="button" className="knopf-zweit" onClick={beiZurueck}>
-          {t("abenteuer.zurueckZurApp")}
-        </button>
+        )}
+        <Menuekachel
+          symbol="einstellungen"
+          text={t("abenteuer.menue.einstellungen")}
+          testid="abenteuer-menue-einstellungen"
+          beiKlick={() => setzeSeite("einstellungen")}
+        />
+        <Menuekachel
+          symbol="hilfe"
+          text={t("abenteuer.menue.hilfe")}
+          testid="abenteuer-menue-hilfe"
+          beiKlick={() => setzeSeite("hilfe")}
+        />
+        {stand !== null && (
+          <Menuekachel
+            symbol="haus"
+            text={t("abenteuer.hauptmenue")}
+            testid="abenteuer-zum-hauptmenue"
+            beiKlick={beiHauptmenue}
+          />
+        )}
+        {beiZurueck && (
+          <Menuekachel symbol="tuer" text={t("abenteuer.zurueckZurApp")} beiKlick={beiZurueck} />
+        )}
+      </div>
+      {stand !== null && beiNeuesSpielPlus && (
+        <NeuesSpielPlus stand={stand} beiStart={beiNeuesSpielPlus} />
       )}
     </section>
   );
@@ -137,15 +208,13 @@ export function Spielmenue({
  */
 function Kartenanfangsknopf({ beiSchliessen }: { readonly beiSchliessen: () => void }) {
   return (
-    <button
-      type="button"
-      className="knopf-zweit"
-      data-testid="abenteuer-kartenanfang"
-      onClick={() => {
+    <Menuekachel
+      symbol="wegweiser"
+      text={t("abenteuer.kartenanfang")}
+      testid="abenteuer-kartenanfang"
+      beiKlick={() => {
         if (zumKartenanfang()) beiSchliessen();
       }}
-    >
-      {t("abenteuer.kartenanfang")}
-    </button>
+    />
   );
 }

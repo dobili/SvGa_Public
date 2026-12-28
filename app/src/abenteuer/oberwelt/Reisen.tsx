@@ -8,8 +8,13 @@
  * Abhängigkeiten: daten/laden.ts, texte/texte.ts, app/blattstapel.ts.
  */
 import { useZurueckSchliesst } from "../../app/blattstapel";
+import { Menuekachel } from "../anbindung/Menuekachel";
 import type { Reiseziel } from "./reiseziele";
 import { tSpiel } from "../texte/texte";
+import { Ortszeichen } from "../ui/Symbol";
+import { Buchtitel } from "./Buchtitel";
+import "../spielmenue.css";
+import "../tagebuchkarten.css";
 
 export function Reisen({
   ziele,
@@ -28,21 +33,22 @@ export function Reisen({
       aria-label={tSpiel("reisen.titel")}
       data-testid="abenteuer-reisen"
     >
-      <h2>{tSpiel("reisen.titel")}</h2>
-      <p>{tSpiel("reisen.hinweis")}</p>
+      <Buchtitel
+        symbol="fahrkarte"
+        titel={tSpiel("reisen.titel")}
+        erklaerung={tSpiel("reisen.hinweis")}
+      />
       {ziele.length === 0 ? (
         <p>{tSpiel("reisen.keine")}</p>
       ) : (
-        <div className="abenteuer-deck">
+        <div className="abenteuer-kacheln">
           {ziele.map((z) => (
-            <button
+            <Menuekachel
               key={z.ort.kennung}
-              type="button"
-              className="abenteuer-karte"
-              onClick={() => beiWahl(z.karte)}
-            >
-              {tSpiel(z.ort.name)}
-            </button>
+              symbol={<Ortszeichen ort={z.ort.kennung} />}
+              text={tSpiel(z.ort.name)}
+              beiKlick={() => beiWahl(z.karte)}
+            />
           ))}
         </div>
       )}

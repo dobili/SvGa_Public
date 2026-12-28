@@ -1,10 +1,9 @@
 /**
- * Verbindung zwischen Spielmenü und Oberwelt fürs Warten (Spieluhr, Wunsch des Autors, 22.11.2026).
+ * Warteziele und die Meldung der Oberwelt, ob die Welt gerade frei ist (Spieluhr, 22.11.2026).
  *
  * Warum ein eigener kleiner Speicher: Das Spielmenü liegt in der Hülle (anbindung/), die Oberwelt
- * darunter; beide kennen einander nicht. Die Oberwelt meldet hier, ob Warten gerade geht (freie
- * Welt) und wie spät es ist, und nimmt Wünsche entgegen (useWarten.tsx). Das Menü liest die Lage
- * und schickt den Wunsch (anbindung/Wartefeld.tsx).
+ * darunter; beide kennen einander nicht. „Speichern“ im Menü (Sicherungsknopf.tsx) geht nur in freier
+ * Welt und liest das hier. Gewartet wird seit dem 28.12.2026 im Zeitfenster (Warteauswahl.tsx).
  * Rolle im Gesamtbild: Bindeglied ohne React-Kontext. Abhängigkeiten: React (useSyncExternalStore).
  */
 import { useSyncExternalStore } from "react";
@@ -21,40 +20,19 @@ export const WARTEZIELE: readonly Warteziel[] = [
   "nacht",
 ];
 
-/** Was das Menü wissen muss: ob Warten geht und die Uhrzeit für die Anzeige. */
+/** Ist die Welt frei (kein Gespräch, kein Fenster)? */
 export interface Wartelage {
   readonly moeglich: boolean;
-  readonly stunde: number;
-  readonly tag: number;
-  /** Satz, wann das nächste Ziel wieder da ist, wenn es gerade schläft (zielruhe.ts). */
-  readonly ruht: string | null;
 }
 
 let lage: Wartelage | null = null;
-let ausfuehren: ((ziel: Warteziel) => void) | null = null;
 const zuhoerer = new Set<() => void>();
 
-/** Die Oberwelt meldet ihre Lage (null: keine Oberwelt) und wie sie wartet. */
-export function meldeWartelage(
-  neu: Wartelage | null,
-  wie: ((ziel: Warteziel) => void) | null,
-): void {
-  ausfuehren = wie;
-  if (
-    neu?.moeglich === lage?.moeglich &&
-    neu?.stunde === lage?.stunde &&
-    neu?.tag === lage?.tag &&
-    neu?.ruht === lage?.ruht
-  ) {
-    return;
-  }
+/** Die Oberwelt meldet ihre Lage (null: keine Oberwelt). */
+export function meldeWartelage(neu: Wartelage | null): void {
+  if (neu?.moeglich === lage?.moeglich) return;
   lage = neu;
   for (const z of zuhoerer) z();
-}
-
-/** Das Menü wartet bis zum Ziel (nur wenn es gerade geht). */
-export function warte(ziel: Warteziel): void {
-  if (lage?.moeglich) ausfuehren?.(ziel);
 }
 
 /** Die aktuelle Lage für React. */

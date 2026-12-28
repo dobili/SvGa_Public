@@ -1,63 +1,22 @@
 /**
- * Der untere Teil des Spielmenüs: Tageszeit und Warten (Spieluhr, Wunsch des Autors, 22.11.2026),
- * dann Seite des Steuerkreuzes, Ambrose am Brett und Ton.
- *
- * Warum eine eigene Datei: AbenteuerAnsicht.tsx ist an der Größengrenze. Das Warten selbst macht
- * die Oberwelt (oberwelt/useWarten.tsx); das Menü kennt sie nur über oberwelt/wartewunsch.ts.
- * Warten geht nur in freier Welt; sonst sind die Knöpfe gesperrt und ein Satz sagt warum.
- * Abhängigkeiten: Steuerkreuzwahl.tsx, Ambrosewahl.tsx, Tonregler.tsx, oberwelt/wartewunsch.ts, regeln/spieluhr.ts.
+ * Einstellungen im Spielmenü als Zeilen: Ton, Joystick je Lage des Handys, Ambrose am Brett und ganz am
+ * Ende „Spielpaket löschen“ mit Rückfrage (Wunsch des Autors, 28.12.2026).
+ * Tageszeit und Warten stehen im Zeitfenster des Sonnenstands (oberwelt/Warteauswahl.tsx).
+ * Abhängigkeiten: Tonregler.tsx, Steuerkreuzwahl.tsx, Ambrosewahl.tsx, Paketloeschknopf.tsx.
  */
-import { phase } from "../regeln/spieluhr";
-import { tSpiel } from "../texte/texte";
-import { useWartelage, warte, WARTEZIELE } from "../oberwelt/wartewunsch";
 import { Ambrosewahl } from "./Ambrosewahl";
+import { Paketloeschknopf } from "./Paketloeschknopf";
 import { Steuerkreuzwahl } from "./Steuerkreuzwahl";
 import { Tonregler } from "./Tonregler";
-import { Tageszeit } from "./Tageszeit";
 
-/** Tageszeit mit Warten, Steuerkreuz und Ton; `beiSchliessen` schließt das Menü nach dem Warten. */
-export function Menueeinstellungen({ beiSchliessen }: { readonly beiSchliessen: () => void }) {
-  const lage = useWartelage();
+/** Alle Einstellungen des Spiels; `beiLoeschen` löscht das Spielpaket vom Gerät. */
+export function Menueeinstellungen({ beiLoeschen }: { readonly beiLoeschen: () => void }) {
   return (
     <>
-      {lage && (
-        <section className="abenteuer-warten" data-testid="abenteuer-warten">
-          {/* Uhrzeit und „Warten …“ getrennt (Selbstprüfung 5.12.2026: liefen ineinander). */}
-          <p className="abenteuer-wartezeit">
-            <Tageszeit stunde={lage.stunde} tag={lage.tag} />
-          </p>
-          <h3>{tSpiel("warten.titel")}</h3>
-          {lage.ruht && (
-            <p className="abenteuer-hinweistext" data-testid="abenteuer-warten-ruht">
-              {lage.ruht}
-            </p>
-          )}
-          <div className="abenteuer-wartezeile">
-            {WARTEZIELE.map((z) => (
-              <button
-                key={z}
-                type="button"
-                className="knopf-zweit"
-                disabled={!lage.moeglich}
-                data-ziel={z}
-                onClick={() => {
-                  warte(z);
-                  beiSchliessen();
-                }}
-              >
-                {tSpiel(`warten.bis.${z}`)}
-              </button>
-            ))}
-          </div>
-          {!lage.moeglich && <p className="abenteuer-hinweistext">{tSpiel("warten.nichtJetzt")}</p>}
-          <span hidden data-testid="abenteuer-phase">
-            {phase(lage.stunde)}
-          </span>
-        </section>
-      )}
+      <Tonregler />
       <Steuerkreuzwahl />
       <Ambrosewahl />
-      <Tonregler />
+      <Paketloeschknopf beiLoeschen={beiLoeschen} />
     </>
   );
 }

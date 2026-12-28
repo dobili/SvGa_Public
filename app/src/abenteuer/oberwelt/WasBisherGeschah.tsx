@@ -20,18 +20,22 @@ export function WasBisherGeschah({ stand }: { readonly stand: Abenteuerstand }) 
     <div data-testid="abenteuer-rueckblick">
       <h3>{tSpiel("tagebuch.bisher")}</h3>
       {eintraege.map((e) => (
-        <p key={e.akt} data-testid={`abenteuer-rueckblick-akt${e.akt}`}>
-          <strong>
+        <details
+          key={e.akt}
+          className="abenteuer-buch-klappe"
+          open={e === eintraege.at(-1)}
+          data-testid={`abenteuer-rueckblick-akt${e.akt}`}
+        >
+          <summary>
             {tSpiel(
               e.abgeschlossen
                 ? "rueckblick.ueberschrift.abgeschlossen"
                 : "rueckblick.ueberschrift.laufend",
               { akt: e.akt },
             )}
-          </strong>
-          <br />
-          {e.saetze.map((s) => tSpiel(s)).join(" ")}
-        </p>
+          </summary>
+          <p>{e.saetze.map((s) => tSpiel(s)).join(" ")}</p>
+        </details>
       ))}
     </div>
   );

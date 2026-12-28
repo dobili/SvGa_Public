@@ -34,7 +34,9 @@ const ueberlappt = (a: Kasten, b: Kasten) =>
 
 async function waehle(page: Page, kennung: string): Promise<void> {
   await page.getByTestId("abenteuer-menueknopf").click();
+  await page.getByTestId("abenteuer-menue-einstellungen").click();
   await page.getByTestId(kennung).check();
+  await page.getByTestId("abenteuer-menue-zurueck").click();
   await page.getByRole("button", { name: "Weiterspielen" }).click();
 }
 

@@ -1,0 +1,146 @@
+/*
+ * Inhalt der Tagebuchseiten: Aufgabenkarten, Listen, Klappen (Wunsch des Autors, 28.12.2026: mehr
+ * Symbole, weniger Text am Stück). Das Buch selbst (Einband, Lesezeichen, Blatt) steht in
+ * tagebuch.css. Gehört zu oberwelt/TagebuchSeiten.tsx und Aufgabenkarte.tsx.
+ */
+
+/* Aufgaben als Karten (Aufgabenkarte.tsx, 28.12.2026): Symbol oder Zielpfeil, Titel, Text, Knopf. */
+.abenteuer-buch-seite > .abenteuer-aufgaben {
+  display: grid;
+  gap: var(--raster);
+  margin: var(--raster) 0 calc(var(--raster) * 1.5);
+  padding: 0;
+  list-style: none;
+}
+
+.abenteuer-aufgabe {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: calc(var(--raster) / 2) var(--raster);
+  padding: var(--raster) var(--raster) var(--raster) calc(var(--raster) / 2);
+  background: rgb(255 255 255 / 55%);
+  box-shadow: 0 0 0 1px var(--spiel-pergament-tief);
+}
+
+.abenteuer-aufgabe > :is(.spielsymbol, svg) {
+  justify-self: center;
+}
+
+.abenteuer-aufgabe[data-ziel="ja"] {
+  background: #fff6d6;
+  box-shadow: 0 0 0 var(--spiel-pixel) var(--spiel-gold);
+}
+
+/* Hochkant steht der Text unter Symbol und Titel über die ganze Breite: weniger Zeilen. */
+.abenteuer-aufgabe-text {
+  display: contents;
+}
+
+.abenteuer-aufgabe-text > strong {
+  grid-column: 2 / -1;
+  align-self: center;
+}
+
+.abenteuer-aufgabe-text > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-left: var(--raster);
+}
+
+@media (min-width: 560px) {
+  .abenteuer-aufgabe-text {
+    display: block;
+    grid-column: 2 / -1;
+    align-self: center;
+  }
+
+  .abenteuer-aufgabe-text > p {
+    padding-left: 0;
+  }
+}
+
+/* Der Knopf („Lösen“) unter dem Text, rechts: So bleibt der Text breit. */
+.abenteuer-aufgabe > .knopf-zweit {
+  grid-column: 2 / -1;
+  justify-self: end;
+}
+
+.abenteuer-aufgabe > .abenteuer-zielpfeilknopf {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+
+/* Listen im Buch ohne Punkte, mit Linie zwischen den Einträgen. */
+.abenteuer-buch-seite > ul:not([class]) {
+  margin: 0 0 calc(var(--raster) * 1.5);
+  padding: 0;
+  list-style: none;
+}
+
+.abenteuer-buch-seite > ul:not([class]) > li {
+  padding: var(--raster) 0;
+  border-bottom: 1px solid var(--spiel-pergament-tief);
+}
+
+.abenteuer-buch-seite li > p {
+  margin: 2px 0 0;
+}
+
+.abenteuer-buchzeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--raster);
+}
+
+.abenteuer-buchzeile > strong {
+  flex: 1 1 min-content;
+  min-width: min-content;
+}
+
+.abenteuer-buchzeile > strong + span {
+  margin-left: auto;
+}
+
+/* Klappen: Erledigtes und frühere Akte. */
+.abenteuer-buch-klappe {
+  margin: 0 0 var(--raster);
+}
+
+.abenteuer-buch-klappe > summary {
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.abenteuer-buch-klappe > summary:focus-visible {
+  outline: var(--spiel-pixel) solid var(--spiel-gold-tief);
+}
+
+.abenteuer-buch-klappe > :is(p, ul) {
+  margin-top: 0;
+}
+
+/* Erledigtes leiser, wie abgehakt. */
+.abenteuer-buch-erledigt li {
+  color: var(--spiel-text-leise);
+}
+
+/* Titel mit ⓘ (Buchtitel.tsx). */
+.abenteuer-buch-infotitel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--raster) / 2);
+}
+
+.abenteuer-buch-infotitel > :is(h2, h3) {
+  margin: 0;
+}
+
+/* Der Titel eines Fensters bricht um, bevor das ⓘ in die nächste Zeile rutscht. */
+.abenteuer-buch-infotitel > h2 {
+  flex: 1 1 min-content;
+  min-width: min-content;
+}

@@ -96,7 +96,7 @@ test("Nach einer Stunde Warten ist der Boden noch da", async ({ page }) => {
   await starteMitStand(page, { ...STAND, spieluhr: ZEHN_UHR });
   const erster = await schwarzanteil(page, "warten-1");
   // Warten baut die Karte neu auf, mit denselben Texturen wie nach einer Reise.
-  await page.getByTestId("abenteuer-menueknopf").click();
+  await page.getByTestId("abenteuer-sonnenstand").click();
   await page.getByTestId("abenteuer-warten").locator('button[data-ziel="stunde"]').click();
   await expect(page.getByTestId("abenteuer-welt")).toHaveAttribute("data-stunde", "11", {
     timeout: 20_000,

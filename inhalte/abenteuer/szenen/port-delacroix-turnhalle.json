@@ -256,8 +256,14 @@
       "zu": "t21_10"
     },
     {
-      "moebel": "pd6KorbLeer",
-      "feld": [14, 3]
+      "moebel": "pd28SpendenkorbMuenzen",
+      "feld": [14, 3],
+      "wenn": "nicht (musikhausOffen)"
+    },
+    {
+      "moebel": "pd28SpendenkorbLeer",
+      "feld": [14, 3],
+      "wenn": "(musikhausOffen)"
     },
     {
       "moebel": "pd6TurnmatteLinks",

@@ -130,6 +130,13 @@
       "versatz": [22, -9]
     },
     {
+      "moebel": "ds28Kellerkiste",
+      "feld": [0, 0],
+      "auf": "tresen",
+      "versatz": [-21, -8],
+      "wenn": "kisteSiebenOben"
+    },
+    {
       "moebel": "iw9VitrineFahrkarten",
       "feld": [17, 8]
     },

@@ -78,6 +78,18 @@
       ],
       "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
     },
+    "es28BriefOffen": {
+      "quelle": "spiel/eigene/brief_aufgerissen.png",
+      "breite": 5,
+      "hoehe": 6,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "begehbar": true,
+      "begehbar_grund": "liegt nur auf einem Tisch oder Tresen, der selbst sperrt",
+      "beschreibung": "Aufgerissener Brief von 1866 neben dem Brett (selbst gezeichnet, werkzeuge/kleine_dinge_2812.py, 28.12.2026, Text gegen Bild)"
+    },
     "es7Brett": {
       "quelle": "spiel/eigene/n1412/_gemeinsam/schachbrett_klein_figuren.png",
       "quelle_fein": "spiel/eigene/f25/n1412/_gemeinsam/schachbrett_klein_figuren.png",

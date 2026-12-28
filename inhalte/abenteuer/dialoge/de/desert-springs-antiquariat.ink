@@ -30,6 +30,9 @@ VAR angesprochen = false
 VAR held = "Du"
 // Gutachten M1.10: Wer „Nicht jetzt“ wählt, hört die Kellerszene nicht noch einmal.
 VAR kisteGesehen = false
+// Die Kisten stehen von da an im Bild auf dem Tresen (Text gegen Bild, 28.12.2026).
+VAR kisteOben = false
+VAR kisteSiebenOben = false
 // Nach dem Abspann, Abenteuer 3 „Kiste sieben“ (Abschnitt am Ende der Datei).
 VAR epilogGesehen = false
 VAR kisteBegonnen = false
@@ -87,6 +90,7 @@ Dann kam immer ein Buch dazwischen. #sprecher:okoro #stimmung:laechelt
 Warte. Ich hole dir die Kiste herauf. #sprecher:okoro #stimmung:neutral
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe; seit der Theke mit Klappe (S3) bleibt Okoro dahinter, die Luke liegt hinter dem Schalter.
 Er geht zur Bodenluke in der linken Ecke, klappt sie auf und holt eine staubige Kiste herauf. #sprecher:erzaehler
+~ kisteOben = true
 Er stellt sie auf den Schalter. In der Kiste Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel
 Die Schrift darauf ist schräg und ungeduldig. Meine. #sprecher:ambrose #stimmung:still #bild:aus
 Er hat sie aufgehoben. Jeden. #sprecher:ambrose #stimmung:still
@@ -240,6 +244,7 @@ Kiste sieben. Das Heft liegt noch da. #sprecher:victor #stimmung:ernst
 -> kiste_keller_wahl
 
 === kiste_keller ===
+~ kisteSiebenOben = true
 Mr. Okoro stellt die siebte Kiste auf den Tresen. Sie ist die schwerste von allen. #sprecher:erzaehler #schwenk:okoro
 Obenauf liegt ein Heft mit Leineneinband: Brückenrechnungen, Lastfälle, Nieten. Dazwischen Endspielstudien, sauber wie mit dem Lineal gezogen. #sprecher:erzaehler
 Auf einer Seite steht eine Studie ohne Lösung. Nur ein Satz darunter: „Wer am Zug ist, gewinnt. Für den, der nach mir kommt.“ #sprecher:erzaehler

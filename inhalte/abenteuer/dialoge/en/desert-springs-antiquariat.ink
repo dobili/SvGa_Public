@@ -30,6 +30,9 @@ VAR angesprochen = false
 VAR held = "Du"
 // Gutachten M1.10: Wer „Nicht jetzt“ wählt, hört die Kellerszene nicht noch einmal.
 VAR kisteGesehen = false
+// Die Kisten stehen von da an im Bild auf dem Tresen (Text gegen Bild, 28.12.2026).
+VAR kisteOben = false
+VAR kisteSiebenOben = false
 // Nach dem Abspann, Abenteuer 3 „Kiste sieben“ (Abschnitt am Ende der Datei).
 VAR epilogGesehen = false
 VAR kisteBegonnen = false
@@ -87,6 +90,7 @@ Then a book always got in the way. #sprecher:okoro #stimmung:laechelt
 Wait. I'll bring it up for you. #sprecher:okoro #stimmung:neutral
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe, aber eine Bodenluke hinten im Laden; der Satz mit der Kiste war kaputt.
 He goes to the floor hatch in the left corner, opens it and brings up a dusty crate. #sprecher:erzaehler
+~ kisteOben = true
 He sets it on the counter. In the crate, letters, bundled with string, one bundle per year: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel
 The handwriting on them is slanted and impatient. Mine. #sprecher:ambrose #stimmung:still #bild:aus
 He kept them. Every one. #sprecher:ambrose #stimmung:still
@@ -238,6 +242,7 @@ Crate seven. The notebook is still there. #sprecher:victor #stimmung:ernst
 -> kiste_keller_wahl
 
 === kiste_keller ===
+~ kisteSiebenOben = true
 Mr. Okoro sets the seventh crate on the counter. It is the heaviest of them all. #sprecher:erzaehler #schwenk:okoro
 On top lies a cloth-bound notebook: bridge calculations, load cases, rivets. In between, endgame studies, neat as if drawn with a ruler. #sprecher:erzaehler
 On one page there is a study with no solution. Just one sentence beneath it: “Whoever is to move, wins. For whoever comes after me.” #sprecher:erzaehler

@@ -492,6 +492,30 @@
       "begehbar": true,
       "begehbar_grund": "liegt flach am Boden"
     },
+    "pd28SpendenkorbMuenzen": {
+      "quelle": "spiel/eigene/spendenkorb_muenzen.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "kiste",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "sortierlinie": 13,
+      "maske_fein": [".##.", "####", "####", "####"],
+      "beschreibung": "Spendenkorb mit Zettel, darin Münzen, ein Knopf und eine Busfahrkarte (selbst gezeichnet, werkzeuge/kleine_dinge_2812.py, 28.12.2026, Text gegen Bild)"
+    },
+    "pd28SpendenkorbLeer": {
+      "quelle": "spiel/eigene/spendenkorb_leer.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "kiste",
+      "zustand": "gebraucht",
+      "stil": "rustikal",
+      "sortierlinie": 13,
+      "maske_fein": [".##.", "####", "####", "####"],
+      "beschreibung": "Spendenkorb mit Zettel, leer (selbst gezeichnet, werkzeuge/kleine_dinge_2812.py, 28.12.2026, Text gegen Bild)"
+    },
     "pd6KorbLeer": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Basket_1.png",
       "breite": 16,
@@ -4867,8 +4891,8 @@
       "sortierlinie": 30
     },
     "pd12FotoOval": {
-      "quelle": "spiel/eigene/ovales_foto.png",
-      "quelle_fein": "spiel/eigene/f2/ovales_foto.png",
+      "quelle": "spiel/eigene/ovales_foto_brett.png",
+      "quelle_fein": "spiel/eigene/f2/ovales_foto_brett.png",
       "fein": 2,
       "breite": 16,
       "hoehe": 24,
@@ -4879,7 +4903,7 @@
       "blick": "unten",
       "begehbar": true,
       "begehbar_grund": "hängt an der Wand",
-      "beschreibung": "Altes Foto im ovalen Rahmen: junger Mann mit hohem Kragen vor einem Schachbrett (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Henris Werkstatt, Spieltest Akt 3, 253 und 257)"
+      "beschreibung": "Altes Foto im ovalen Rahmen: junger Mann mit hohem Kragen vor einem Schachbrett (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Henris Werkstatt, Spieltest Akt 3, 253 und 257; Schachbrett seit 28.12.2026, werkzeuge/kleine_dinge_2812.py)"
     },
     "pd12RegenDachloch": {
       "quelle": "spiel/eigene/regen_dachloch.png",

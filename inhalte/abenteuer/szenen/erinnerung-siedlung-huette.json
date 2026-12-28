@@ -37,10 +37,17 @@
       "zu": "tisch"
     },
     {
+      "moebel": "es28BriefOffen",
+      "feld": [0, 0],
+      "auf": "tisch",
+      "versatz": [-6, 1],
+      "wenn": "nicht kerzeGesehen"
+    },
+    {
       "moebel": "es7Brett",
       "feld": [0, 0],
       "auf": "tisch",
-      "versatz": [0, 2]
+      "versatz": [2, 2]
     },
     {
       "moebel": "es7Kerze",

@@ -769,6 +769,41 @@
       "ebene": "boden",
       "beschreibung": "Geschlossene Bodenluke aus dunklen Brettern mit Eisenring, ein Teppich halb darübergeschoben (Gemini 8.12.2026, werkzeuge/gemini_textbild_0812.py, Spieltest Akt 2 bis 4, Antiquariat, Szene 333/340)"
     },
+    "ds28DosenPokal": {
+      "quelle": "spiel/eigene/dosenpokal_klein.png",
+      "breite": 16,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "maske_fein": [".##.", ".###", ".##.", ".##."],
+      "beschreibung": "Tomas' kleiner Pokal aus einer Limonadendose, mit Draht und Blech, silbern und gold (selbst gezeichnet, werkzeuge/kleine_dinge_2812.py, 28.12.2026, Text gegen Bild)"
+    },
+    "ds28Kellerkiste": {
+      "quelle": "spiel/eigene/kiste_briefe_klein.png",
+      "breite": 18,
+      "hoehe": 11,
+      "kollision": true,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "sortierlinie": 9,
+      "maske_fein": ["####.", "####.", "####."],
+      "beschreibung": "Kiste mit gebündelten Briefen aus dem Keller, steht auf Mr. Okoros Tresen (selbst gezeichnet, werkzeuge/kleine_dinge_2812.py, 28.12.2026, Text gegen Bild)"
+    },
+    "ds28BlattSiegel": {
+      "quelle": "spiel/eigene/blatt_siegel.png",
+      "breite": 10,
+      "hoehe": 6,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "liegt nur auf einem Tisch oder Tresen, der selbst sperrt",
+      "beschreibung": "Gefaltetes Blatt mit rotem Wachssiegel auf Mr. Okoros Tresen (selbst gezeichnet, werkzeuge/kleine_dinge_2812.py, 28.12.2026, Text gegen Bild)"
+    },
     "ds12Fernschachbrief": {
       "quelle": "spiel/eigene/fernschachbrief.png",
       "breite": 10,

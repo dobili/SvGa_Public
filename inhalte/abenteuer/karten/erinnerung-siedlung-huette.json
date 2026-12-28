@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 21,
+ "nextobjectid": 22,
  "layers": [
   {
    "id": 1,
@@ -584,9 +584,37 @@
     },
     {
      "id": 11,
+     "name": "es28BriefOffen",
+     "type": "moebel",
+     "x": 87,
+     "y": 78,
+     "width": 5,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 80.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht kerzeGesehen"
+      }
+     ]
+    },
+    {
+     "id": 12,
      "name": "es7Brett",
      "type": "moebel",
-     "x": 90,
+     "x": 92,
      "y": 76,
      "width": 12,
      "height": 9,
@@ -606,7 +634,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "es7Kerze",
      "type": "moebel",
      "x": 96,
@@ -629,7 +657,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "es7Ofen",
      "type": "moebel",
      "x": 144,
@@ -652,7 +680,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "es9FensterNacht",
      "type": "moebel",
      "x": 96,
@@ -675,7 +703,7 @@
      ]
     },
     {
-     "id": 15,
+     "id": 16,
      "name": "es7Fussmatte",
      "type": "moebel",
      "x": 96,
@@ -698,7 +726,7 @@
      ]
     },
     {
-     "id": 16,
+     "id": 17,
      "name": "es7Tuer",
      "type": "moebel",
      "x": 96,
@@ -726,7 +754,7 @@
      ]
     },
     {
-     "id": 17,
+     "id": 18,
      "name": "mf2Kleiderschrank",
      "type": "moebel",
      "x": 64,
@@ -749,7 +777,7 @@
      ]
     },
     {
-     "id": 18,
+     "id": 19,
      "name": "mf4Kommode",
      "type": "moebel",
      "x": 112,
@@ -772,7 +800,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 20,
      "name": "es7Fass",
      "type": "moebel",
      "x": 160,
@@ -795,7 +823,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 21,
      "name": "es7Kiste",
      "type": "moebel",
      "x": 16,

@@ -29,7 +29,7 @@
 
 .abenteuer-wartezeile {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6em), 1fr));
   gap: var(--raster);
   margin: var(--raster) 0;
 }
@@ -79,7 +79,7 @@
 /* Quer die Ziele zu dritt. */
 @media (orientation: landscape) and (max-height: 600px) {
   .abenteuer-wartezeile {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(max(6em, 30%), 1fr));
   }
 
   .bildschirm-abenteuer .abenteuer-wartezeile > button:is(.knopf-haupt, .knopf-zweit) {

@@ -90,13 +90,18 @@
 
 .abenteuer-buchzeile {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--raster);
 }
 
 .abenteuer-buchzeile > strong {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 min-content;
+  min-width: min-content;
+}
+
+.abenteuer-buchzeile > strong + span {
+  margin-left: auto;
 }
 
 /* Klappen: Erledigtes und frühere Akte. */
@@ -125,10 +130,17 @@
 /* Titel mit ⓘ (Buchtitel.tsx). */
 .abenteuer-buch-infotitel {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: calc(var(--raster) / 2);
 }
 
 .abenteuer-buch-infotitel > :is(h2, h3) {
   margin: 0;
+}
+
+/* Der Titel eines Fensters bricht um, bevor das ⓘ in die nächste Zeile rutscht. */
+.abenteuer-buch-infotitel > h2 {
+  flex: 1 1 min-content;
+  min-width: min-content;
 }

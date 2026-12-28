@@ -7,6 +7,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
+import { textfehler } from "./abenteuer-textlage";
 
 const STAND = {
   ...GRUNDSTAND,
@@ -20,6 +21,7 @@ const STAND = {
 const FORMATE = [
   [320, 568],
   [390, 844],
+  [568, 320],
   [844, 390],
 ] as const;
 const TIPPFLAECHE = 44;
@@ -38,6 +40,7 @@ const rollt = (seite: Page) =>
 
 for (const [sprache, schrift] of [
   ["de", "100"],
+  ["de", "150"],
   ["en", "150"],
 ] as const)
   test(`Kacheln passen und sind groß genug: ${sprache}, Schrift ${schrift} %`, async ({ page }) => {
@@ -55,10 +58,11 @@ for (const [sprache, schrift] of [
       for (const [width, height] of FORMATE) {
         await page.setViewportSize({ width, height });
         await page.waitForTimeout(200);
-        const name = `${seite}_${sprache}_${String(width)}x${String(height)}`;
+        const name = `${seite}_${sprache}${schrift}_${String(width)}x${String(height)}`;
         await foto(page, name);
         const [hoehe = 0, breite = 0] = await rollt(page);
         expect(breite, name).toBeLessThanOrEqual(0);
+        expect(await textfehler(menue), name).toEqual([]);
         if (seite !== "einstellungen" && schrift === "100")
           expect(hoehe, `${name} rollt`).toBeLessThanOrEqual(0);
         for (const b of await menue.locator("button:visible, input:visible").all())

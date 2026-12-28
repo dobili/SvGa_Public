@@ -9,6 +9,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { TAGEBUCHSEITEN } from "../../src/abenteuer/oberwelt/tagebuchseiten";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
+import { textfehler } from "./abenteuer-textlage";
 
 const texte = JSON.parse(
   readFileSync(new URL("../../../inhalte/abenteuer/texte/de.json", import.meta.url), "utf-8"),
@@ -24,6 +25,12 @@ const quest = (kennung: string, erledigt = false) => ({
 });
 const STAND = {
   ...GRUNDSTAND,
+  clubs: ["mapleFalls", "cedarCreek"].map((kennung) => ({
+    kennung,
+    nadel: "silber" as const,
+    aufgabenreihe: true,
+    versuche: 1,
+  })),
   quests: [quest(NEBEN), quest(HAUPT), quest("mapleFalls.samsDame", true)],
   dialogvariablen: {
     ...EINLEITUNG_GESEHEN,
@@ -59,6 +66,7 @@ const bandfehler = (seite: Page) =>
 
 for (const [sprache, schrift] of [
   ["de", "100"],
+  ["de", "150"],
   ["en", "150"],
 ] as const)
   test(`Tagebuch passt in jedes Format: ${sprache}, Schrift ${schrift} %`, async ({ page }) => {
@@ -78,10 +86,11 @@ for (const [sprache, schrift] of [
         const blatt = page.getByTestId(`abenteuer-tagebuch-seite-${name}`);
         await expect(blatt).toBeVisible();
         await page.waitForTimeout(150); // das Band gleitet 0,12 s
-        const wo = `${name}_${sprache}_${String(width)}x${String(height)}`;
+        const wo = `${name}_${sprache}${schrift}_${String(width)}x${String(height)}`;
         if (process.env.TAGEBUCH_FOTOS)
           await page.screenshot({ path: `${process.env.TAGEBUCH_FOTOS}/${wo}.png` });
         expect(await bandfehler(page), wo).toEqual([]);
+        expect(await textfehler(blatt), wo).toEqual([]);
         const rolle = page.locator(".abenteuer-buch-rolle");
         expect(await rolle.evaluate((e) => e.scrollWidth - e.clientWidth), wo).toBeLessThanOrEqual(
           0,
@@ -127,10 +136,26 @@ test("Reisen: Ziele als Kacheln mit Symbol, Erklärung nach dem Tipp auf ⓘ", a
   await page.getByTestId("abenteuer-reisenknopf").click({ timeout: 40_000 });
   const fenster = page.getByTestId("abenteuer-reisen");
   await expect(fenster.locator(".abenteuer-kachel")).toHaveCount(3);
+  // Jede Stadt mit ihrem eigenen Zeichen (Rückmeldung des Autors, 28.12.2026).
+  const zeichen = await fenster
+    .locator(".abenteuer-kachel .spielsymbol")
+    .evaluateAll((s) => s.map((e) => e.getAttribute("data-symbol")));
+  expect(zeichen).toEqual(["cedarCreek", "riverton", "ironwood"]);
   const satz = fenster.getByText(texte["reisen.hinweis"] ?? "", { exact: true });
   await expect(satz).toBeHidden();
   if (process.env.TAGEBUCH_FOTOS)
     await page.screenshot({ path: `${process.env.TAGEBUCH_FOTOS}/reisen.png` });
+  for (const [width, height] of FORMATE) {
+    await page.setViewportSize({ width, height });
+    for (const groesse of ["100%", "150%"]) {
+      await page.evaluate((g) => (document.documentElement.style.fontSize = g), groesse);
+      await page.waitForTimeout(200);
+      const wo = `reisen_${groesse}_${String(width)}x${String(height)}`;
+      if (process.env.TAGEBUCH_FOTOS)
+        await page.screenshot({ path: `${process.env.TAGEBUCH_FOTOS}/${wo}.png` });
+      expect(await textfehler(fenster), wo).toEqual([]);
+    }
+  }
   await fenster.getByRole("button", { name: /^Erklärung/ }).click();
   await expect(satz).toBeVisible();
   await page.goBack();

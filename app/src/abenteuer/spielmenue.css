@@ -33,7 +33,8 @@
 
 .abenteuer-kacheln {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* So viele Spalten, wie ganze Wörter Platz haben: große Schrift am schmalen Handy nur eine. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.8em), 1fr));
   gap: var(--raster);
 }
 
@@ -46,7 +47,7 @@
   display: grid;
   justify-items: center;
   gap: calc(var(--raster) / 2);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .abenteuer-kachel:disabled .spielsymbol {
@@ -73,9 +74,9 @@
 
 /* Eine Zeile: Symbol, Name, ⓘ, Bedienteil; darunter die aufgeklappte Erklärung. */
 .abenteuer-menuezeile {
-  display: grid;
+  display: flex;
   flex-shrink: 0;
-  grid-template-columns: 32px minmax(0, 1fr) auto auto;
+  flex-wrap: wrap; /* passt das Bedienteil nicht neben das längste Wort, steht es darunter */
   align-items: center;
   gap: calc(var(--raster) / 2) var(--raster);
   min-width: 0;
@@ -88,14 +89,14 @@
 }
 
 .abenteuer-menuezeile-name {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  flex: 1 1 min-content;
+  min-width: min-content;
   font-weight: 600;
   text-align: left;
 }
 
 .abenteuer-menuezeile-info {
-  grid-column: 1 / -1;
+  flex: 1 1 100%;
   margin: 0;
   padding: var(--raster);
   background: var(--spiel-pergament);
@@ -136,9 +137,10 @@
 
 /* Lautstärke: gefüllter Balken mit eckigem Griff. */
 .abenteuer-lautstaerke {
-  width: clamp(5.5rem, 33vw, 14rem);
+  flex: 0 1 clamp(5.5rem, 33vw, 14rem);
+  min-width: 5.5rem;
+  margin-left: auto;
   height: 44px;
-  margin: 0;
   accent-color: var(--spiel-gold);
   cursor: pointer;
 }
@@ -188,14 +190,10 @@
 }
 
 /* Joystick links oder rechts als Handybild; die Wahl hat einen goldenen Rahmen und einen Haken. */
-.abenteuer-joystickwahl {
-  display: flex;
-}
-
 .abenteuer-joystickwahl legend {
   float: left;
   flex: 1 1 6em;
-  min-width: 0;
+  min-width: min-content;
   padding: 0;
   font-weight: 600;
 }
@@ -240,7 +238,7 @@
   }
 
   .abenteuer-kacheln {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(9.2em, 30%), 1fr));
   }
 
   .bildschirm-abenteuer .abenteuer-kachel {
@@ -257,5 +255,20 @@
 
   .abenteuer-weiterspielen {
     min-height: 48px;
+  }
+}
+
+/* Sehr flach (568 × 320): kleinste Tippfläche, damit beide Kachelreihen ohne Rollen im Bild stehen. */
+@media (orientation: landscape) and (max-height: 340px) {
+  .bildschirm-abenteuer .abenteuer-pause {
+    inset-block-start: var(--raster);
+    max-height: calc(var(--welt-hoehe) - var(--raster) * 2);
+    gap: 4px;
+    padding-block: var(--raster);
+  }
+
+  .bildschirm-abenteuer .abenteuer-kachel,
+  .bildschirm-abenteuer .abenteuer-weiterspielen {
+    min-height: 44px;
   }
 }

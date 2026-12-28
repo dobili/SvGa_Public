@@ -220,6 +220,11 @@
   font-size: var(--groesse-klein, 0.9rem);
 }
 
+/* Große Schrift am schmalen Handy: „Tag 1, tagsüber, 14 Uhr“ darf umbrechen. */
+.abenteuer-buch-kopf .abenteuer-tageszeit {
+  white-space: normal;
+}
+
 .abenteuer-buch-seite:focus-visible {
   outline: 2px solid var(--spiel-gold-tief);
   outline-offset: 2px;

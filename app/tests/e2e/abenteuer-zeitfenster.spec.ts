@@ -6,6 +6,7 @@
  */
 import { expect, test } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
+import { textfehler } from "./abenteuer-textlage";
 
 const STAND = {
   ...GRUNDSTAND,
@@ -27,6 +28,7 @@ const TIPPFLAECHE = 44;
 
 for (const [sprache, schrift] of [
   ["de", "100"],
+  ["de", "150"],
   ["en", "150"],
 ] as const)
   test(`Zeitfenster passt und ist bedienbar: ${sprache}, Schrift ${schrift} %`, async ({
@@ -45,7 +47,7 @@ for (const [sprache, schrift] of [
     for (const [width, height] of FORMATE) {
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(200);
-      const name = `${sprache}_${String(width)}×${String(height)}`;
+      const name = `${sprache}${schrift}_${String(width)}×${String(height)}`;
       const rahmen = await fenster.boundingBox();
       if (!rahmen) throw new Error("Fenster ohne Lage");
       expect(rahmen.x, name).toBeGreaterThanOrEqual(0);
@@ -57,6 +59,7 @@ for (const [sprache, schrift] of [
         expect((await knopf.boundingBox())?.height ?? 0, name).toBeGreaterThanOrEqual(TIPPFLAECHE);
       if (process.env.ZEIT_FOTOS)
         await page.screenshot({ path: `${process.env.ZEIT_FOTOS}/${name}.png` });
+      expect(await textfehler(fenster), name).toEqual([]);
     }
     await page.goBack();
     await expect(fenster).toHaveCount(0);

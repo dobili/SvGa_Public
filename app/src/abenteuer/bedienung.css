@@ -38,6 +38,8 @@
   /* Unten ist seit 30.11.2026 keine Knopfreihe mehr: Joystick und Aktionsknopf rücken tiefer, mit
      Luft über dem Strich der Home-Leiste. */
   --kreuz-unten: calc(var(--daumen-unten) + var(--raster) * 2);
+  /* Der Aktionsknopf auf halber Höhe des Joysticks; quer in der Ecke. Der zweite steht darüber. */
+  --aktion-unten: calc(var(--kreuz-unten) + (var(--kreuz-hoehe) - var(--aktion-groesse)) / 2);
   /* Freier Rand über dem Kreuz: Dort liegen Hinweise, wenn der Held oben steht (steuerhinweis.css). */
   --ueber-kreuz: calc(var(--kreuz-unten) + var(--kreuz-hoehe) + var(--raster));
 }
@@ -70,7 +72,7 @@
 
 .abenteuer-aktion {
   left: var(--daumen-rand);
-  bottom: calc(var(--kreuz-unten) + (var(--kreuz-hoehe) - var(--aktion-groesse)) / 2);
+  bottom: var(--aktion-unten);
 }
 
 [data-steuerkreuz="links"] .abenteuer-steuerkreuz {
@@ -85,10 +87,7 @@
 
 /* Zweite Wahl (Verscheuchen neben einem Gespräch, useVerscheuchen.ts): über dem Aktionsknopf. */
 .abenteuer-aktion.abenteuer-aktion-zweite {
-  bottom: calc(
-    var(--kreuz-unten) + (var(--kreuz-hoehe) - var(--aktion-groesse)) / 2 + var(--aktion-groesse) +
-      var(--raster)
-  );
+  bottom: calc(var(--aktion-unten) + var(--aktion-groesse) + var(--raster));
 }
 
 /* Die Reihe oben links (Wunsch des Autors, 30.11.2026): rechts neben dem Menüknopf, der außerhalb
@@ -275,6 +274,7 @@
   .bildschirm-abenteuer {
     --daumen-links: calc(env(safe-area-inset-left) + var(--daumen-rand));
     --daumen-rechts: calc(env(safe-area-inset-right) + var(--daumen-rand));
+    --aktion-unten: var(--daumen-unten);
     /* Unten zwischen Kreuz und Aktionsknopf frei (auf beiden Seiten gleich viel): Breite für Hinweise dort. */
     --zwischen-den-daumen: calc(
       100% - (var(--daumen-rand) + var(--kreuz-hoehe) + var(--raster)) * 2
@@ -290,7 +290,6 @@
   .bildschirm-abenteuer .abenteuer-aktion {
     left: auto;
     right: var(--daumen-rechts);
-    bottom: var(--daumen-unten);
   }
 
   .bildschirm-abenteuer[data-steuerkreuz-quer="rechts"] .abenteuer-steuerkreuz {

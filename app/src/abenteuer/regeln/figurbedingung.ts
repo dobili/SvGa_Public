@@ -86,6 +86,16 @@ function steht(
   return wenn === undefined || erfuellt(wenn, variablen);
 }
 
+/**
+ * Möbel mit `sofort` (oberwelt/sofortmoebel.ts), deren Bedingung noch nicht gilt, bleiben mit der
+ * Eigenschaft `verborgen` auf der Karte; der Dialog zeigt sie mit `#moebel:NAME`. Alles andere fehlt.
+ */
+function verborgenOderFort(o: Kartenobjekt): Kartenobjekt[] {
+  const sofort = o.type === "moebel" && o.properties?.some((e) => e.name === "sofort");
+  if (!sofort) return [];
+  return [{ ...o, properties: [...(o.properties ?? []), { name: "verborgen", value: true }] }];
+}
+
 /** Wert der Eigenschaft `steht` nach der Bedingung: „true“ oder leer. */
 function stehtWert(wert: unknown, variablen: Readonly<Record<string, unknown>>): string {
   return typeof wert === "string" && wert !== "" && erfuellt(wert, variablen) ? "true" : "";
@@ -135,7 +145,14 @@ export function ohneFigurenNachBedingung<T extends object>(
   const fehlt = ebenen.some((e) => e.objects?.some((o) => !steht(o, bedingungZu, variablen)));
   if (!fehlt) return karte;
   const gefiltert = ebenen.map((e) =>
-    e.objects ? { ...e, objects: e.objects.filter((o) => steht(o, bedingungZu, variablen)) } : e,
+    e.objects
+      ? {
+          ...e,
+          objects: e.objects.flatMap((o) =>
+            steht(o, bedingungZu, variablen) ? [o] : verborgenOderFort(o),
+          ),
+        }
+      : e,
   );
   return { ...karte, layers: gefiltert };
 }

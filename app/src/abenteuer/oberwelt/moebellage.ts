@@ -36,5 +36,6 @@ export function moebellage<T extends Formbare>(name: string, roh: T, o: Moebelob
     ...(typeof tiefe === "number" ? { tiefe } : {}),
     ...(typeof kollision === "boolean" ? { kollision } : {}),
     ...(deckkraft < 1 ? { deckkraft } : {}),
+    ...(eigen("verborgen") === true ? { verborgen: true } : {}),
   };
 }

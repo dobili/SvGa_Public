@@ -159,7 +159,7 @@ def platziere(szene: dict, moebel: dict) -> tuple[list[dict], list[str]]:
         # erbt dessen Bedingung (Calloways Tisch mit Brett). Die App zeigt sie nur, wenn sie gilt.
         wenn = eintrag.get("wenn") or (nach_id.get(eintrag.get("auf", ""), {}).get("wenn"))
         if wenn:
-            stueck["wenn"] = wenn
+            stueck |= {"wenn": wenn, "sofort": eintrag.get("sofort", False)}
         nach_id[stueck["id"]] = stueck
         gesetzt.append(stueck)
     lege_bodenteile(gesetzt, moebel)  # Bodenkacheln über einer Treppe (bodenteile.py)

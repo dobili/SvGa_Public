@@ -91,10 +91,10 @@ Warte. Ich hole dir die Kiste herauf. #sprecher:okoro #stimmung:neutral
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe; seit der Theke mit Klappe (S3) bleibt Okoro dahinter, die Luke liegt hinter dem Schalter.
 Er geht zur Bodenluke in der linken Ecke, klappt sie auf und holt eine staubige Kiste herauf. #sprecher:erzaehler
 ~ kisteOben = true
-Er stellt sie auf den Schalter. In der Kiste Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel
+Er stellt sie auf den Schalter. In der Kiste Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel #moebel:ds28Kellerkiste
 Die Schrift darauf ist schräg und ungeduldig. Meine. #sprecher:ambrose #stimmung:still #bild:aus
 Er hat sie aufgehoben. Jeden. #sprecher:ambrose #stimmung:still
-Unter dem Bündel 1866 liegt ein einzelnes Blatt, zweimal gefaltet, mit Wachs verschlossen. Ins Wachs ist eine Stellung gedrückt. #sprecher:erzaehler
+Unter dem Bündel 1866 liegt ein einzelnes Blatt, zweimal gefaltet, mit Wachs verschlossen. Ins Wachs ist eine Stellung gedrückt. #sprecher:erzaehler #moebel:ds28BlattSiegel
 // Lektorat 1.12.2026: Postsack und leerer Umschlag kennt nur, wer das Siegel in Ironwood gelöst hat
 // (Nebenquest ironwood.postsack).
 {umschlagGeoeffnet:Wieder eine Fesselung. Eine andere, schwerer.|Eine Fesselung, und keine leichte.} #sprecher:erzaehler
@@ -245,7 +245,7 @@ Kiste sieben. Das Heft liegt noch da. #sprecher:victor #stimmung:ernst
 
 === kiste_keller ===
 ~ kisteSiebenOben = true
-Mr. Okoro stellt die siebte Kiste auf den Tresen. Sie ist die schwerste von allen. #sprecher:erzaehler #schwenk:okoro
+Mr. Okoro stellt die siebte Kiste auf den Tresen. Sie ist die schwerste von allen. #sprecher:erzaehler #schwenk:okoro #moebel:ds28Kellerkiste
 Obenauf liegt ein Heft mit Leineneinband: Brückenrechnungen, Lastfälle, Nieten. Dazwischen Endspielstudien, sauber wie mit dem Lineal gezogen. #sprecher:erzaehler
 Auf einer Seite steht eine Studie ohne Lösung. Nur ein Satz darunter: „Wer am Zug ist, gewinnt. Für den, der nach mir kommt.“ #sprecher:erzaehler
 {rivale} schiebt dir das Heft hin. #sprecher:erzaehler

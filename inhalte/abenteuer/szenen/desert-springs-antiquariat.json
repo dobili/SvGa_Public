@@ -138,14 +138,16 @@
       "feld": [0, 0],
       "auf": "tresen",
       "versatz": [-21, -8],
-      "wenn": "kisteOben oder kisteGesehen"
+      "wenn": "kisteOben oder kisteGesehen",
+      "sofort": true
     },
     {
       "moebel": "ds28BlattSiegel",
       "feld": [0, 0],
       "auf": "tresen",
       "versatz": [-6, -7],
-      "wenn": "(kisteOben oder kisteGesehen) und nicht briefGelesen"
+      "wenn": "(kisteOben oder kisteGesehen) und nicht briefGelesen",
+      "sofort": true
     },
     {
       "moebel": "iw9VitrineFahrkarten",

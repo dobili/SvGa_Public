@@ -17,11 +17,13 @@
  * `#fahrzeug:ROUTE>ankunft|abfahrt` (12.12.2026, fahrzeugregie.ts) lässt ein Fahrzeug ankommen
  * oder abfahren, mit Figuren, die aus- oder einsteigen; der Dialog wartet auf Ankunft und
  * Einsteigen, die Abfahrt kommt mit der nächsten Zeile oder dem Dialogende (loeseAbfahrt).
+ * `#moebel:NAME` zeigt ein vorbereitetes Ding mit der Zeile, die es nennt (sofortmoebel.ts).
  * Abhängigkeiten: kern.ts, buehne.ts, figurblende.ts, gefuehrterweg.ts, fuehrungsschicht.ts,
  * begleiterschicht.ts, schwenkschicht.ts, regeln/begleiter.ts.
  */
 import { useEffect, useRef, useState } from "react";
 import { durchblickDer } from "./durchblickschicht";
+import { zeigeSofortmoebel } from "./sofortmoebel";
 import { fuehre } from "./fuehrungsschicht";
 import { wennSzeneBereit } from "./szenebereit";
 import { stehAuf, stelle } from "./stellschicht";
@@ -288,6 +290,7 @@ export function useBuehne(k: Oberweltkern): Buehne {
     begleite(tags);
     gehe(tags);
     fahre(tags.fahrzeug, tags.schwenk);
+    zeigeSofortmoebel(szene, tags.moebel);
     stelleUhr(tags.uhr);
     // Licht folgt der neuen Uhr gleich, nicht erst am Ende des Gesprächs (Spieltest Akt 2,
     // 8.12.2026 abends, Bündel I: nach dem Sprung auf 9 Uhr war die Haltestelle noch dunkel).

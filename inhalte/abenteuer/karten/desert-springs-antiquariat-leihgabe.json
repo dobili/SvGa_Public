@@ -1625,6 +1625,11 @@
        "name": "wenn",
        "type": "string",
        "value": "kisteSiebenOben"
+      },
+      {
+       "name": "sofort",
+       "type": "bool",
+       "value": true
       }
      ]
     },

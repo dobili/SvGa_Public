@@ -128,6 +128,7 @@ export interface Moebel {
   readonly kollision?: boolean;
   /** Deckkraft 0,25 bis 1 (Karteneditor 1.5, Eigenschaft `deckkraft`); fehlt bei voller Deckkraft. */
   readonly deckkraft?: number;
+  readonly verborgen?: boolean; // erscheint erst mit `#moebel:NAME` (sofortmoebel.ts)
   /** Tür, die sich öffnet: Bilder von zu bis offen (tuerschicht.ts). */
   readonly tuerbilder?: Tuerbilder;
 }

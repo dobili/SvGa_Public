@@ -134,7 +134,8 @@
       "feld": [0, 0],
       "auf": "tresen",
       "versatz": [-21, -8],
-      "wenn": "kisteSiebenOben"
+      "wenn": "kisteSiebenOben",
+      "sofort": true
     },
     {
       "moebel": "iw9VitrineFahrkarten",

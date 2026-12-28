@@ -7,6 +7,7 @@
  * Rolle im Gesamtbild: Hilfe für szene.ts beim Aufbau; gemessen wird je Rahmen einmal.
  * Abhängigkeiten: Phaser, moebel.ts (rahmenname), sitzplatz.ts.
  */
+import { versteckeSofortmoebel } from "./sofortmoebel";
 import type Phaser from "phaser";
 import { feinheit, inSpielpixeln } from "./feinbild";
 import { rahmenname, type Moebel } from "./moebel";
@@ -105,7 +106,8 @@ export function sichtbarImRahmen(szene: Phaser.Scene, m: Moebel): Umriss | null 
 export function moebelbildMerker(
   szene: Phaser.Scene,
 ): (m: Moebel, bild: Phaser.GameObjects.Image) => void {
-  return (m, bild) =>
+  return (m, bild) => {
+    versteckeSofortmoebel(m, bild);
     merkeMoebelbild(szene, moebelschluessel(m.name, m.x, m.y), {
       bild,
       name: m.name,
@@ -116,6 +118,7 @@ export function moebelbildMerker(
       unterkante: () => unterkanteImRahmen(szene, m),
       fein: feinheit(m.angabe),
     });
+  };
 }
 
 export function sichtbarMesser(szene: Phaser.Scene): (m: Moebel) => Umriss | null {

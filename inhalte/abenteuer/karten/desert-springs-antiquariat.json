@@ -1648,6 +1648,11 @@
        "name": "wenn",
        "type": "string",
        "value": "kisteOben oder kisteGesehen"
+      },
+      {
+       "name": "sofort",
+       "type": "bool",
+       "value": true
       }
      ]
     },
@@ -1676,6 +1681,11 @@
        "name": "wenn",
        "type": "string",
        "value": "(kisteOben oder kisteGesehen) und nicht briefGelesen"
+      },
+      {
+       "name": "sofort",
+       "type": "bool",
+       "value": true
       }
      ]
     },

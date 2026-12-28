@@ -212,6 +212,8 @@ def tiled(szene: dict, zeilen: list[str], gesetzt: list[dict], vorlage: dict) ->
             eig.append({"name": "deckkraft", "type": "int", "value": s["deckkraft"]})
         if "wenn" in s:
             eig.append({"name": "wenn", "type": "string", "value": s["wenn"]})
+        if s.get("sofort"):  # erscheint im Gespräch mit #moebel:NAME (App: oberwelt/sofortmoebel.ts)
+            eig.append({"name": "sofort", "type": "bool", "value": True})
         objekt(s["name"], "moebel", s["x"], s["y"], s["breite"], s["hoehe"], eig)
     leer = [0] * (breite * hoehe)
     ebenen = [("boden", boden), ("waende", waende), ("objekte", leer)]

@@ -67,6 +67,24 @@ describe("bedingte Möbel", () => {
     expect(namenDerMoebel(ergebnis)).toEqual(["ccStuhl"]);
   });
 
+  it("behält ein Möbel mit sofort verborgen, bis die Bedingung gilt (Okoros Kiste)", () => {
+    const kiste = {
+      name: "ds28Kellerkiste",
+      type: "moebel",
+      properties: [
+        { name: "wenn", value: "kisteOben" },
+        { name: "sofort", value: true },
+      ],
+    };
+    const karte = { layers: [{ type: "objectgroup", objects: [kiste] }] };
+    const vorher = ohneFigurenNachBedingung(karte, () => undefined, {});
+    expect(vorher.layers[0]?.objects[0]?.properties).toContainEqual({
+      name: "verborgen",
+      value: true,
+    });
+    expect(ohneFigurenNachBedingung(karte, () => undefined, { kisteOben: true })).toBe(karte);
+  });
+
   it("lässt es stehen, wenn die Bedingung gilt", () => {
     const ergebnis = ohneFigurenNachBedingung(mitMoebel, () => undefined, { lilyGeholfen: true });
     expect(ergebnis).toBe(mitMoebel);

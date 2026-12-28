@@ -705,11 +705,7 @@
         "mitglieder": ["mapleFalls.sam"],
         "aufgaben": {
           "minuten": 12,
-          "buchuebungen": [
-            "ueb:droh-ignorieren",
-            "ueb:zaehlen-vorstoss",
-            "ueb:angriff-zaehlen"
-          ],
+          "buchuebungen": ["ueb:droh-ignorieren", "ueb:zaehlen-vorstoss", "ueb:angriff-zaehlen"],
           "themen": ["zaehlen", "haengend", "matt1"]
         }
       }
@@ -1819,7 +1815,8 @@
           },
           "zustaende": {
             "rivertonMontagGesehen": "karten/riverton-pavillon-montag.json",
-            "slickAbschiedGesehen": "karten/riverton-pavillon-perfect-move.json"
+            "slickAbschiedGesehen": "karten/riverton-pavillon-perfect-move.json",
+            "nicht ausgangCapitalArenaFinale == \"\"": "karten/riverton-pavillon-nachspiel.json"
           },
           "jahreszeit_zustaende": {
             "kaufGesehen und nadelDesertSprings < 1": "winter"
@@ -2370,11 +2367,7 @@
         "mitglieder": ["riverton.tamsin", "riverton.ray"],
         "aufgaben": {
           "minuten": 15,
-          "buchuebungen": [
-            "ueb:taktik-a01",
-            "ueb:taktik-a06",
-            "ueb:k2-zweispringer-la4"
-          ],
+          "buchuebungen": ["ueb:taktik-a01", "ueb:taktik-a06", "ueb:k2-zweispringer-la4"],
           "themen": ["doppelangriff"]
         }
       }
@@ -2950,7 +2943,8 @@
           "innen": true,
           "musik": "musik/ironwood.kantine.m4a",
           "zustaende": {
-            "kaufGesehen": "karten/ironwood-kantine-logo.json"
+            "kaufGesehen": "karten/ironwood-kantine-logo.json",
+            "nadelSiliconBay >= 1": "karten/ironwood-kantine-bildschirme.json"
           },
           "eingang": {
             "dialog": "ironwood-kantine.mama_ankunft",
@@ -5193,9 +5187,7 @@
             "simultanGedankt und nadelDesertSprings > 0": "karten/port-delacroix-musikhaus-neu.json",
             "musikhausOffen": "karten/port-delacroix-musikhaus-offen.json"
           },
-          "fassung_beim_betreten": [
-            "simultanGedankt und nadelDesertSprings > 0"
-          ]
+          "fassung_beim_betreten": ["simultanGedankt und nadelDesertSprings > 0"]
         },
         {
           "kennung": "portDelacroix.villa",
@@ -6739,6 +6731,9 @@
           "kennung": "summitCity.aussen",
           "geraeusch": "klang/summit.m4a",
           "datei": "karten/summit-city-aussen.json",
+          "zustaende": {
+            "ankunftCrossroadsGesehen": "karten/summit-city-aussen-nach-fest.json"
+          },
           "name": "ort.summitCity.aussen",
           "innen": false,
           "musik": "musik/summit-city.m4a",
@@ -8925,6 +8920,9 @@
             }
           ],
           "datei": "karten/capital-arena-aussen.json",
+          "zustaende": {
+            "epilogHinauf": "karten/capital-arena-aussen-danach.json"
+          },
           "name": "ort.capitalArena.aussen",
           "innen": false,
           "musik": "musik/arena.m4a"
@@ -8946,6 +8944,9 @@
         {
           "kennung": "capitalArena.halle",
           "datei": "karten/capital-arena-halle.json",
+          "zustaende": {
+            "epilogHinauf": "karten/capital-arena-halle-danach.json"
+          },
           "name": "ort.capitalArena.halle",
           "innen": true,
           "eingang": {
@@ -9869,6 +9870,9 @@
         {
           "kennung": "kuerbishof.hof",
           "datei": "karten/kuerbishof-hof.json",
+          "zustaende": {
+            "kaufGesehen und nadelDesertSprings < 1": "karten/kuerbishof-hof-winter.json"
+          },
           "name": "ort.kuerbishof.hof",
           "jahreszeit_zustaende": {
             "kaufGesehen und nadelDesertSprings < 1": "winter_mild"

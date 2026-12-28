@@ -1,0 +1,428 @@
+{
+  "karte": "capitalArena.halle",
+  "datei": "karten/capital-arena-halle-danach.json",
+  "zustand_der_karte": "epilogHinauf",
+  "art": "innen",
+  "beschreibung": "Zustand: nach dem Abschied (abschiedGesehen): Das Turnier ist vorbei. Die Tribünen sind leer, die Bildschirme aus, die Turniertafel ist abgewischt; nur wenige sind noch da. Grundkarte: Variante C: Die Turnierhalle mit hellen Wänden und dunklem Holzboden, festlich. Oben das Banner und die Bühne mit dem Finaltisch, links und rechts davon je eine Holztribüne an der Nordwand; die Turniertafel hängt an der Nordwand über dem Saal. Neun Tische mit Brett in drei Reihen füllen die Mitte. Links der Pressetisch, rechts der Fanshop, Pflanzen in den Ecken und vor dem Ausgang, ein Mülleimer neben der Tür. Am Fanshop steht ein Verkäufer. Erster Eindruck (27.11.2026): Auf den vier Tribünen sitzen Zuschauer, zwei mit Schals in Marine und Gold; eine rote Samtkordel an Messingpfosten trennt sie vom Spielfeld. Die Turniertafel ist groß, mit Paarungen in Kreide. Der Fanshop ist ein Holztresen vor einer Warenwand mit Trikots; der Reporter steht am Pressetisch, neben der Tür ein kleiner Papierkorb und eine Pflanze.",
+  "wand": "creme",
+  "boden": "holzDunkel",
+  "raster": [
+    "##############################",
+    "##############################",
+    "##############################",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "#............................#",
+    "###############...############"
+  ],
+  "objekte": [
+    {
+      "moebel": "ca7Fenster",
+      "feld": [2, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "ca7Fenster",
+      "feld": [26, 1],
+      "an_wand": true
+    },
+    {
+      "moebel": "ca7Banner",
+      "feld": [12, 1],
+      "an_wand": true,
+      "versatz": [0, 4]
+    },
+    {
+      "moebel": "ca12BuehneTief",
+      "feld": [12, 6]
+    },
+    {
+      "moebel": "ca7Tisch",
+      "feld": [14, 6],
+      "id": "fin"
+    },
+    {
+      "moebel": "ca7Brett",
+      "auf": "fin",
+      "versatz": [0, 2]
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [13, 6],
+      "zu": "fin"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [16, 6],
+      "zu": "fin"
+    },
+    {
+      "moebel": "ca28TribueneLeer",
+      "feld": [1, 3]
+    },
+    {
+      "moebel": "ca28TribueneLeer",
+      "feld": [21, 3],
+      "spiegeln": true
+    },
+    {
+      "moebel": "ca8KlapptischBrett",
+      "feld": [8, 12],
+      "id": "r8_9"
+    },
+    {
+      "moebel": "rq12NamensschildTisch",
+      "auf": "r8_9",
+      "versatz": [10, 2]
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [7, 12],
+      "zu": "r8_9"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [10, 12],
+      "zu": "r8_9"
+    },
+    {
+      "moebel": "ca8KlapptischBrett",
+      "feld": [13, 12],
+      "id": "r13_9"
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [12, 12],
+      "zu": "r13_9"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [15, 12],
+      "zu": "r13_9"
+    },
+    {
+      "moebel": "ca8KlapptischBrett",
+      "feld": [18, 12],
+      "id": "r18_9"
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [17, 12],
+      "zu": "r18_9"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [20, 12],
+      "zu": "r18_9"
+    },
+    {
+      "moebel": "ca8KlapptischBrett",
+      "feld": [8, 15],
+      "id": "r8_12"
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [7, 15],
+      "zu": "r8_12"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [10, 15],
+      "zu": "r8_12"
+    },
+    {
+      "moebel": "ca8KlapptischBrett",
+      "feld": [13, 15],
+      "id": "r13_12"
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [12, 15],
+      "zu": "r13_12"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [15, 15],
+      "zu": "r13_12"
+    },
+    {
+      "moebel": "ca8KlapptischBrett",
+      "feld": [18, 15],
+      "id": "r18_12"
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [17, 15],
+      "zu": "r18_12"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [20, 15],
+      "zu": "r18_12"
+    },
+    {
+      "moebel": "ca8KlapptischBrett",
+      "feld": [8, 18],
+      "id": "r8_15"
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [7, 18],
+      "zu": "r8_15"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [10, 18],
+      "zu": "r8_15"
+    },
+    {
+      "moebel": "ca8KlapptischBrett",
+      "feld": [13, 18],
+      "id": "r13_15"
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [12, 18],
+      "zu": "r13_15"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [15, 18],
+      "zu": "r13_15"
+    },
+    {
+      "moebel": "ca8KlapptischBrett",
+      "feld": [18, 18],
+      "id": "r18_15"
+    },
+    {
+      "moebel": "ca7StuhlRechts",
+      "feld": [17, 18],
+      "zu": "r18_15"
+    },
+    {
+      "moebel": "ca7StuhlLinks",
+      "feld": [20, 18],
+      "zu": "r18_15"
+    },
+    {
+      "moebel": "ca7Pressetisch",
+      "feld": [1, 14]
+    },
+    {
+      "moebel": "ca27FanshopTresen",
+      "feld": [24, 13]
+    },
+    {
+      "moebel": "ca7Pflanzekl",
+      "feld": [1, 19]
+    },
+    {
+      "moebel": "ca7Pflanzekl",
+      "feld": [14, 20]
+    },
+    {
+      "moebel": "ca7Fussmatte",
+      "feld": [15, 21],
+      "versatz": [0, 8],
+      "ebene": -2
+    },
+    {
+      "moebel": "caGlastuerDreifach",
+      "feld": [15, 22],
+      "an_wand": true,
+      "deckkraft": 75
+    },
+    {
+      "moebel": "ca28TurniertafelLeer",
+      "feld": [19, 0],
+      "an_wand": true,
+      "versatz": [0, 11],
+      "massstab": 0.85
+    },
+    {
+      "moebel": "ca7Pflanzekl",
+      "feld": [25, 20]
+    },
+    {
+      "moebel": "ca7Pflanzekl",
+      "feld": [28, 19]
+    },
+    {
+      "moebel": "ca30MuelleimerDeckel",
+      "feld": [18, 20]
+    },
+    {
+      "moebel": "ca7Pflanze",
+      "feld": [1, 10]
+    },
+    {
+      "moebel": "ca7Pflanze",
+      "feld": [27, 10]
+    },
+    {
+      "moebel": "ca7Fussmatte",
+      "feld": [16, 21],
+      "versatz": [0, 8],
+      "ebene": -2
+    },
+    {
+      "moebel": "ca7Fussmatte",
+      "feld": [17, 21],
+      "versatz": [0, 8],
+      "ebene": -2
+    },
+    {
+      "moebel": "ca27Kordel",
+      "feld": [2, 9]
+    },
+    {
+      "moebel": "ca27Kordel",
+      "feld": [22, 9]
+    },
+    {
+      "moebel": "ca12Scheinwerfer",
+      "feld": [11, 6]
+    },
+    {
+      "moebel": "ca12Scheinwerfer",
+      "feld": [18, 6]
+    },
+    {
+      "moebel": "ca12WandbildschirmAus",
+      "feld": [5, 0],
+      "an_wand": true,
+      "versatz": [0, 11]
+    },
+    {
+      "moebel": "ca12WandbildschirmAus",
+      "feld": [8, 0],
+      "an_wand": true,
+      "versatz": [0, 11]
+    },
+    {
+      "moebel": "ca12WandbildschirmAus",
+      "feld": [23, 0],
+      "an_wand": true,
+      "versatz": [0, 11]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [15, 21],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "halleAusgang",
+      "feld": [15, 22]
+    },
+    {
+      "name": "turniertafel",
+      "feld": [19, 6],
+      "auf_moebel": true
+    },
+    {
+      "name": "pressetisch",
+      "feld": [2, 15],
+      "auf_moebel": true
+    },
+    {
+      "name": "pressetisch",
+      "feld": [2, 16]
+    },
+    {
+      "name": "pressetisch",
+      "feld": [2, 17]
+    },
+    {
+      "name": "fanshop",
+      "feld": [25, 16],
+      "auf_moebel": true
+    },
+    {
+      "name": "banner",
+      "feld": [16, 8]
+    },
+    {
+      "name": "halleAusgang",
+      "feld": [16, 22]
+    },
+    {
+      "name": "halleAusgang",
+      "feld": [17, 22]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "victor",
+      "feld": [16, 7],
+      "sitzt": "links"
+    },
+    {
+      "name": "turnierleiterin",
+      "feld": [11, 10]
+    },
+    {
+      "name": "nova",
+      "feld": [10, 13],
+      "sitzt": "links"
+    },
+    {
+      "name": "bea",
+      "feld": [16, 16]
+    },
+    {
+      "name": "marcus",
+      "feld": [6, 15]
+    },
+    {
+      "name": "tobias",
+      "feld": [21, 17]
+    },
+    {
+      "name": "kade",
+      "feld": [12, 19],
+      "sitzt": "rechts"
+    },
+    {
+      "name": "lin",
+      "feld": [1, 16],
+      "blick": "oben"
+    }
+  ],
+  "belebung": [
+    {
+      "name": "ordner",
+      "typ": "statist",
+      "feld": [25, 9],
+      "eigenschaften": {
+        "von": "25,9",
+        "bis": "25,9",
+        "tun": "steht mit Weste an der Wand und passt auf",
+        "wann": "immer",
+        "sagt": "statist.capitalArena.halle.ordner"
+      }
+    }
+  ],
+  "zustand": ["neu", "gebraucht"],
+  "stil": ["klassisch", "modern"]
+}

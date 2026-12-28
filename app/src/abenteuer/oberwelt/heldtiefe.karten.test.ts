@@ -7,6 +7,8 @@
  * dem einen und neben dem anderen (Ende einer Zaunreihe), oder hinter einem kleinen Möbel und
  * zugleich neben einem großen mit größerer Tiefe (hinter dem Kaktus neben dem Saloon). Ihre Zahl
  * je Karte steht in heldtiefe.obergrenzen.json und darf nur sinken (Ziel 0).
+ * Kopien mit dem Wert ihrer Grundkarte (Hauptchat 28.12.2026): capital-arena-aussen-danach ist eine
+ * Kopie von capital-arena-aussen, kuerbishof-hof-winter eine Kopie von kuerbishof-hof.
  * Warum noch nicht 0 (Durchsicht 12.12.2026, 881 Stellen auf 38 Karten): Die Regel der App kann sie
  * nicht lösen, weil eine Figur nur eine Tiefe hat; dort bleibt der Fußpunkt wie vor der Regel. Lösen
  * lässt es sich nur im Katalog, indem das große Bild in Teilbereiche mit eigener Linie zerlegt wird

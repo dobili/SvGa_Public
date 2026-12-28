@@ -36,6 +36,8 @@ const GEPRUEFT: Readonly<Record<string, string>> = {
   "crossroads-aussen: rind4: fahrbahn": RINDER_AUF_DER_STRASSE,
   "hochebene-felsentuerme: pferd: kopf": "steht vor dem Heuhaufen und frisst davon",
   "kuerbishof-hof: wildpferd2: kopf": "läuft vor dem Busch vorbei und verdeckt ihn",
+  "kuerbishof-hof-winter: wildpferd2: kopf":
+    "Kopie von kuerbishof-hof: läuft vor dem Busch vorbei und verdeckt ihn",
   "weg-cedar-riverton-zedernwald: hirsch: kopf": "liegt vor dem Stamm der Zeder",
 };
 /** Bekannt, noch nicht behoben; darf nur kürzer werden. */

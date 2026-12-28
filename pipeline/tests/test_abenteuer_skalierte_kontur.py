@@ -10,6 +10,7 @@ Kleine Kunstdaten und die Karten des Repositorys, ohne private Bilder.
 """
 
 import json
+import re
 from pathlib import Path
 
 from pipeline.abenteuer.objektform import geformt
@@ -92,4 +93,4 @@ def test_dauertest_sperre_skalierter_moebel_endet_am_bild():
                 if wert is not None and wert[0] >= ZELLE:
                     raus.append(f"{datei.stem}: {o['name']} ({o['x']}, {o['y']})")
     assert len(raus) <= OBERGRENZE, raus
-    assert all(r.startswith("summit-city-aussen: ld14Blockhuette") for r in raus), raus
+    assert all(re.match(r"summit-city-aussen(-nach-fest)?: ld14Blockhuette", r) for r in raus), raus

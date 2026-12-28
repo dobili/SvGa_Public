@@ -1,0 +1,1762 @@
+{
+  "karte": "kuerbishof.hof",
+  "datei": "karten/kuerbishof-hof-winter.json",
+  "zustand_der_karte": "kaufGesehen und nadelDesertSprings < 1",
+  "art": "aussen",
+  "beschreibung": "Zustand: Januar (kaufGesehen und nadelDesertSprings < 1): Die Ernte ist vorbei, Erntehelfer, Pflückerin und Traktorfahrer sind fort. Grundkarte: Ein breites Bauernhaus und die Scheune zwischen Maisirrgarten und Kürbisfeld. Der Irrgarten links hat Gänge zwischen hohem Mais, der Eingang liegt am Hofweg, in der Mitte steht die Vogelscheuche „Morphy“; rechts das Kürbisfeld, ein großes Beet mit dunkler Ackererde und Holzrahmen, die Kürbisse in Reihen darin, mit der zweiten Vogelscheuche. Der Mais steht auf durchgehendem Ackerboden ohne Rahmen. Der Zaun vor dem Kürbisfeld hat an allen vier Enden einen Pfosten. Viele Heuballen, Sonnenblumen am Hofweg, am Hofladen eine Verkäuferin mit Kürbiskisten, Apfelbäume auf der Wiese und hinter dem Haus, links unten die Kuhweide mit Zaun und Gatter. Der Traktor steht vor der Scheune. Zwischen den Obstbäumen hinter Haus und Scheune dreht sich ein Windrad (Ortsblatt). Kartengutachten Akt 1: Oma Miller verkauft selbst am Hofladen; links daneben die Kiste mit Kürbissen und ganz links die Kürbiswaage, eine kleine Marktwaage (Auslöser kuerbiswaage); die Kürbisse auf dem Feld sperren, man geht zwischen den Reihen; der Hofweg läuft links und rechts frei aus der Karte; der Stichweg führt zur Haustür; die Pferde laufen unter dem Apfelbaum durch; die Lücke oben im Irrgarten ist geschlossen. Kartenblick Welle 2 (24.11.2026): Zwischen Haus, Scheune und Hofweg liegt der festgefahrene Hofplatz aus Erde, auf dem der Traktor steht; unter dem Maisfeld läuft ein Feldrain aus Erde bis zum Westrand. Beide Felder enden eine Kachel vor dem Kartenrand (Prüfung waldrand). Auf Hofplatz und Kuhweide steht kein Streugut; die gelben Blumen sind ausgedünnt und mit weißen Blumen und Gras gemischt.",
+  "boden": "gras",
+  "wandart": "gras",
+  "boeden": {
+    "e": "erde",
+    "f": "erde",
+    "a": "acker"
+  },
+  "zustand": ["neu", "gebraucht", "alt"],
+  "stil": ["laendlich", "landhaus", "rustikal", "klassisch", "einfach", "natur", "modern"],
+  "raster": [
+    "################################################",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#aaaaaaaaaaaaa.................................#",
+    "#fffffffffeefffffffffffffffffffffff......ee....#",
+    "#fffffffffeefffffffffffffffffffffff......ee....#",
+    "#.........eefffffffffffffffffffffffff....ee....#",
+    "#.........eefffffffffffffffffffffffff....ee....#",
+    "#.........eefffffffffffffffffffffffff....ee....#",
+    "#.........eefffffffffffffffffffffffff....ee....#",
+    "#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee#",
+    "#eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee#",
+    "#......................ee......................#",
+    "#......................ee......................#",
+    "#......................ee......................#",
+    "#......................ee......................#",
+    "#......................ee......................#",
+    "#......................ee......................#",
+    "#######################ee#######################"
+  ],
+  "objekte": [
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 0],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 1],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 2],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 3],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 4],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 5],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 6],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 7],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 8],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 9],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 10],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 11],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 12],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 13],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 14],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 15],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 16],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [0, 17],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "n12AckerKuerbis",
+      "feld": [37, 0]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 1]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [2, 1]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 1]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 1]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [5, 1]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [6, 1]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [8, 1]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [9, 1]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [10, 1]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 1]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [12, 1]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 1]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 2]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 2]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 3]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 3]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 3]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [5, 3]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [6, 3]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [7, 3]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [8, 3]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [9, 3]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [10, 3]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 3]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 3]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 4]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 4]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 4]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [10, 4]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 4]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 4]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 5]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 5]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 5]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [10, 5]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 5]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 5]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 6]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 6]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 6]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [10, 6]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 6]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 6]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 7]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 7]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 7]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [10, 7]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 7]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 7]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 8]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 8]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 8]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [10, 8]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 8]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 8]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 9]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 9]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 9]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [5, 9]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [6, 9]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [7, 9]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [8, 9]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 9]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 10]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 10]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 10]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [5, 10]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [6, 10]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [7, 10]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [8, 10]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [9, 10]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [10, 10]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 10]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [12, 10]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 10]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 11]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 11]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 11]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [6, 11]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [7, 11]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [8, 11]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [9, 11]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [10, 11]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 11]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [12, 11]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 11]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 12]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 12]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 12]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [6, 12]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [7, 12]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [8, 12]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [9, 12]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [10, 12]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 12]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [12, 12]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 12]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 13]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 13]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 13]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [6, 13]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [7, 13]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [8, 13]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [9, 13]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [10, 13]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 13]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [12, 13]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 13]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 14]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 14]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [12, 14]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 14]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 15]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [2, 15]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 15]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 15]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [5, 15]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [6, 15]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [7, 15]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [8, 15]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [9, 15]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 15]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [12, 15]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 15]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 16]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [2, 16]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 16]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 16]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [5, 16]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [6, 16]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [7, 16]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [8, 16]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [9, 16]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 16]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [12, 16]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 16]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [1, 17]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [2, 17]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [3, 17]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [4, 17]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [5, 17]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [6, 17]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [7, 17]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [8, 17]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [9, 17]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [11, 17]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [12, 17]
+    },
+    {
+      "moebel": "n9MaisWand",
+      "feld": [13, 17]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [38, 1]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [39, 1]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [40, 1]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [41, 1]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [42, 1]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [43, 1]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [44, 1]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [45, 1]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [46, 1]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [38, 3]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [39, 3]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [43, 3]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [44, 3]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [45, 3]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [46, 3]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [38, 5]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [39, 5]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [44, 5]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [45, 5]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [46, 5]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [38, 7]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [39, 7]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [44, 7]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [45, 7]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [46, 7]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [38, 9]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [39, 9]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [40, 9]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [41, 9]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [42, 9]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [43, 9]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [44, 9]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [45, 9]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [46, 9]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [38, 11]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [39, 11]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [40, 11]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [41, 11]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [42, 11]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [43, 11]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [44, 11]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [45, 11]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [46, 11]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [38, 13]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [39, 13]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [40, 13]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [41, 13]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [42, 13]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [43, 13]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [44, 13]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [45, 13]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [46, 13]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [38, 15]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [39, 15]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [40, 15]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [41, 15]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [42, 15]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [43, 15]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [44, 15]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [45, 15]
+    },
+    {
+      "moebel": "kh12KuerbisFeld",
+      "feld": [46, 15]
+    },
+    {
+      "moebel": "khStoppeln",
+      "feld": [0, 1],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "khRanken",
+      "feld": [38, 2],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "n1Vogelscheuche",
+      "feld": [41, 5]
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [37, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [38, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [39, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunEndeLinks",
+      "feld": [40, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunEndeRechts",
+      "feld": [43, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [44, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [45, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1HofhausB",
+      "feld": [15, 10]
+    },
+    {
+      "moebel": "n1Scheune",
+      "feld": [27, 9]
+    },
+    {
+      "moebel": "n1Laden",
+      "feld": [4, 21]
+    },
+    {
+      "moebel": "n1KuerbisKiste",
+      "feld": [2, 23]
+    },
+    {
+      "moebel": "n1KuerbisKiste",
+      "feld": [7, 23]
+    },
+    {
+      "moebel": "n1Schild",
+      "feld": [14, 17]
+    },
+    {
+      "moebel": "n1Heu",
+      "feld": [35, 22],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "n1Heu",
+      "feld": [25, 23],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "n1Heu",
+      "feld": [15, 22],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "n10Traenke",
+      "feld": [37, 22]
+    },
+    {
+      "moebel": "n1Apfelbaum",
+      "feld": [35, 27],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [35, 28],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "n1Apfelbaum",
+      "feld": [40, 28],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [40, 29],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "n1Apfelbaum",
+      "feld": [14, 27],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [14, 28],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "n1Sonnenblume",
+      "feld": [9, 21]
+    },
+    {
+      "moebel": "n1Sonnenblume",
+      "feld": [38, 20]
+    },
+    {
+      "moebel": "n1Apfelbaum",
+      "feld": [15, 2],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [15, 3],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "n1Apfelbaum",
+      "feld": [19, 2],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [19, 3],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "n1Apfelbaum",
+      "feld": [27, 1],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [27, 2],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "n1Apfelbaum",
+      "feld": [31, 2],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlCamp37",
+      "feld": [31, 3],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "n1Holzstapel",
+      "feld": [25, 14]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [17, 28]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [13, 31]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [26, 30]
+    },
+    {
+      "moebel": "n1Blume",
+      "feld": [15, 30]
+    },
+    {
+      "moebel": "n1BlumeW",
+      "feld": [38, 20]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [39, 31]
+    },
+    {
+      "moebel": "n1BlumeW",
+      "feld": [27, 28]
+    },
+    {
+      "moebel": "n1Busch",
+      "feld": [18, 29]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [18, 28]
+    },
+    {
+      "moebel": "n1Blume",
+      "feld": [35, 20]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [30, 28]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [20, 29]
+    },
+    {
+      "moebel": "n1BlumeW",
+      "feld": [20, 28]
+    },
+    {
+      "moebel": "n1Busch",
+      "feld": [31, 29]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [28, 28]
+    },
+    {
+      "moebel": "n1Blume",
+      "feld": [19, 28]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [8, 22]
+    },
+    {
+      "moebel": "n1Busch",
+      "feld": [33, 28]
+    },
+    {
+      "moebel": "n1BlumeW",
+      "feld": [1, 31]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [39, 30]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [45, 21]
+    },
+    {
+      "moebel": "n1Busch",
+      "feld": [2, 21]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [30, 29]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [31, 31]
+    },
+    {
+      "moebel": "n1Blume",
+      "feld": [29, 29]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [39, 29]
+    },
+    {
+      "moebel": "n1BlumeW",
+      "feld": [27, 31]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [45, 29]
+    },
+    {
+      "moebel": "n1BlumeW",
+      "feld": [44, 31]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [8, 21]
+    },
+    {
+      "moebel": "n1BlumeW",
+      "feld": [16, 31]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [29, 28]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [34, 30]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [13, 28]
+    },
+    {
+      "moebel": "n1Blume",
+      "feld": [28, 31]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [30, 31]
+    },
+    {
+      "moebel": "n1BlumeW",
+      "feld": [26, 28]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [1, 21]
+    },
+    {
+      "moebel": "n1Blume",
+      "feld": [15, 28]
+    },
+    {
+      "moebel": "n1BlumeW",
+      "feld": [21, 28]
+    },
+    {
+      "moebel": "n1BlumeW",
+      "feld": [26, 29]
+    },
+    {
+      "moebel": "n1BlumeW",
+      "feld": [28, 30]
+    },
+    {
+      "moebel": "n1Gras",
+      "feld": [14, 31]
+    },
+    {
+      "moebel": "n9VogelscheucheMorphy",
+      "feld": [6, 5],
+      "id": "morphy"
+    },
+    {
+      "moebel": "wc5ZaunOL",
+      "feld": [2, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunOM",
+      "feld": [3, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunOM",
+      "feld": [4, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunOM",
+      "feld": [5, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunOM",
+      "feld": [8, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunOM",
+      "feld": [9, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunOM",
+      "feld": [10, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunOM",
+      "feld": [11, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Tor1",
+      "feld": [6, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5Tor2",
+      "feld": [7, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunOR",
+      "feld": [12, 27],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunML",
+      "feld": [2, 28],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunML",
+      "feld": [2, 29],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunML",
+      "feld": [2, 30],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunML",
+      "feld": [2, 31],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunMR",
+      "feld": [12, 28],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunMR",
+      "feld": [12, 29],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunMR",
+      "feld": [12, 30],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "wc5ZaunMR",
+      "feld": [12, 31],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunEndeRechts",
+      "feld": [2, 32],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [3, 32],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [4, 32],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [5, 32],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [6, 32],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [7, 32],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [8, 32],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [9, 32],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [10, 32],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunM",
+      "feld": [11, 32],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunEndeLinks",
+      "feld": [12, 32],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1Heu",
+      "feld": [7, 20],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "n1Heu",
+      "feld": [13, 20],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "fz11TraktorVorn",
+      "feld": [31, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunEndeRechts",
+      "feld": [36, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "n1ZaunEndeLinks",
+      "feld": [46, 19],
+      "bauteil_ok": true
+    },
+    {
+      "moebel": "kh12Windrad",
+      "feld": [24, 0],
+      "versatz": [-16, 0]
+    },
+    {
+      "moebel": "n1Mais",
+      "feld": [7, 1]
+    },
+    {
+      "moebel": "kh20Kuerbiswaage",
+      "feld": [1, 23]
+    }
+  ],
+  "ausloeser": [
+    {
+      "name": "start",
+      "feld": [23, 32],
+      "eigenschaften": {
+        "richtung": "oben"
+      }
+    },
+    {
+      "name": "zurueckLandstrasse",
+      "feld": [23, 33]
+    },
+    {
+      "name": "zurueckLandstrasse",
+      "feld": [24, 33]
+    },
+    {
+      "name": "irrgarten",
+      "feld": [11, 19]
+    },
+    {
+      "name": "vogelscheuche",
+      "feld": [7, 9]
+    },
+    {
+      "name": "kuerbiswaage",
+      "feld": [2, 25]
+    }
+  ],
+  "figuren": [
+    {
+      "name": "botHerrKrause",
+      "feld": [42, 27]
+    },
+    {
+      "name": "botOnkelBernd",
+      "feld": [21, 23]
+    },
+    {
+      "name": "walt",
+      "feld": [41, 23]
+    },
+    {
+      "name": "clover",
+      "feld": [10, 22]
+    },
+    {
+      "name": "omaMiller",
+      "feld": [5, 25]
+    }
+  ],
+  "belebung": [
+    {
+      "name": "katze",
+      "typ": "tier",
+      "feld": [19, 19],
+      "eigenschaften": {
+        "verhalten": "sitzen"
+      }
+    },
+    {
+      "name": "kraehen",
+      "typ": "tier",
+      "feld": [41, 5],
+      "eigenschaften": {
+        "verhalten": "fliegen"
+      }
+    },
+    {
+      "name": "pferdefrau",
+      "typ": "statist",
+      "feld": [9, 26],
+      "eigenschaften": {
+        "von": "9,26",
+        "bis": "9,26",
+        "tun": "lehnt am Weidezaun",
+        "wann": "tag",
+        "sagt": "statist.kuerbishof.hof.pferdefrau"
+      }
+    },
+    {
+      "name": "kuh1",
+      "typ": "tier",
+      "feld": [4, 29],
+      "eigenschaften": {
+        "von": "4,29",
+        "bis": "4,29",
+        "verhalten": "liegen"
+      }
+    },
+    {
+      "name": "kuh2",
+      "typ": "tier",
+      "feld": [7, 31],
+      "eigenschaften": {
+        "von": "7,31",
+        "bis": "7,31",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "kuh3",
+      "typ": "tier",
+      "feld": [10, 29],
+      "eigenschaften": {
+        "von": "10,29",
+        "bis": "10,29",
+        "verhalten": "liegen"
+      }
+    },
+    {
+      "name": "wildpferd1",
+      "typ": "tier",
+      "feld": [15, 27],
+      "eigenschaften": {
+        "von": "15,27",
+        "bis": "21,27",
+        "verhalten": "rennen"
+      }
+    },
+    {
+      "name": "wildpferd2",
+      "typ": "tier",
+      "feld": [18, 31],
+      "eigenschaften": {
+        "von": "18,31",
+        "bis": "22,31",
+        "verhalten": "rennen"
+      }
+    },
+    {
+      "name": "wildpferd3",
+      "typ": "tier",
+      "feld": [25, 28],
+      "eigenschaften": {
+        "von": "25,28",
+        "bis": "31,28",
+        "verhalten": "rennen"
+      }
+    },
+    {
+      "name": "huhn1",
+      "typ": "tier",
+      "feld": [19, 10],
+      "eigenschaften": {
+        "von": "19,10",
+        "bis": "23,9",
+        "verhalten": "ausweichen"
+      }
+    },
+    {
+      "name": "huhn2",
+      "typ": "tier",
+      "feld": [22, 8],
+      "eigenschaften": {
+        "von": "22,8",
+        "bis": "22,8",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "huhn3",
+      "typ": "tier",
+      "feld": [16, 10],
+      "eigenschaften": {
+        "von": "16,10",
+        "bis": "16,10",
+        "verhalten": "grasen"
+      }
+    },
+    {
+      "name": "schwein",
+      "typ": "tier",
+      "feld": [38, 23],
+      "eigenschaften": {
+        "von": "38,23",
+        "bis": "40,23",
+        "verhalten": "schlafen"
+      }
+    },
+    {
+      "name": "erntehelfer",
+      "typ": "statist",
+      "feld": [41, 19],
+      "eigenschaften": {
+        "von": "41,19",
+        "bis": "41,19",
+        "tun": "fegt welkes Laub vom Hofplatz",
+        "wann": "arbeit",
+        "sagt": "statist.kuerbishof.hof.erntehelferWinter"
+      }
+    },
+    {
+      "name": "apfelpflueckerin",
+      "typ": "statist",
+      "feld": [35, 31],
+      "eigenschaften": {
+        "von": "35,31",
+        "bis": "35,31",
+        "tun": "schneidet die kahlen Apfelbäume",
+        "wann": "tag",
+        "sagt": "statist.kuerbishof.hof.apfelschnittWinter",
+        "bild": "statist.service"
+      }
+    },
+    {
+      "name": "traktorfahrer",
+      "typ": "statist",
+      "feld": [35, 24],
+      "eigenschaften": {
+        "von": "35,24",
+        "bis": "35,24",
+        "tun": "wechselt am Traktor das Öl",
+        "wann": "arbeit",
+        "sagt": "statist.kuerbishof.hof.traktorfahrerWinter",
+        "blick": "links",
+        "rolle": "fahrer"
+      }
+    }
+  ],
+  "sperren": [[5, 24]]
+}

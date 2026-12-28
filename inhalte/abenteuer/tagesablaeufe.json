@@ -5951,7 +5951,7 @@
           "karte": "riverton.aussen",
           "feld": [17, 18],
           "tut": "sitzt",
-          "wenn": "slickAbschiedGesehen"
+          "wenn": "slickAbschiedGesehen oder nicht ausgangCapitalArenaFinale == \"\""
         },
         {
           "art": "arbeit",
@@ -6155,32 +6155,17 @@
     },
     "testteamBenji": {
       "kind": true,
-      "orte": [
-        "capitalArena",
-        "wegCedarRiverton",
-        "wegDesertSummit",
-        "wegIronwoodSilicon"
-      ],
+      "orte": ["capitalArena", "wegCedarRiverton", "wegDesertSummit", "wegIronwoodSilicon"],
       "folgt_geschichte": true
     },
     "testteamImani": {
       "kind": true,
-      "orte": [
-        "capitalArena",
-        "wegCedarRiverton",
-        "wegDesertSummit",
-        "wegIronwoodSilicon"
-      ],
+      "orte": ["capitalArena", "wegCedarRiverton", "wegDesertSummit", "wegIronwoodSilicon"],
       "folgt_geschichte": true
     },
     "testteamZoe": {
       "kind": true,
-      "orte": [
-        "capitalArena",
-        "wegCedarRiverton",
-        "wegDesertSummit",
-        "wegIronwoodSilicon"
-      ],
+      "orte": ["capitalArena", "wegCedarRiverton", "wegDesertSummit", "wegIronwoodSilicon"],
       "folgt_geschichte": true,
       "questorte": [
         "wegCedarRiverton.zedernwald",

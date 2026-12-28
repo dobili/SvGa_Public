@@ -34,6 +34,10 @@ GLAS_VERDACHT, BRUESTUNG_VERDACHT = 0.25, 22
 # (Szene ohne Fassungszusatz oder ganze Szene, Auslöser) → Grund. Von Claude am Bild geprüft.
 GEPRUEFT: dict[tuple[str, str], str] = {
     ("capital-arena-aussen", "halleTuer"): "Glasfront mit Doppeltüren bis zum Vorplatz, Oberlicht darüber",
+    (
+        "capital-arena-aussen-danach",
+        "halleTuer",
+    ): "Glasfront mit Doppeltüren bis zum Vorplatz, Oberlicht darüber",
     ("weg-desert-summit-diner", "dinerTuer"): "Diner-Tür mit Glasfeldern, zwei Stufen davor",
     ("weg-desert-summit-diner-neon", "dinerTuer"): "wie weg-desert-summit-diner",
     ("silicon-bay-altstadt", "plattenladenTuer"): "grüne Holztür mit Glasfeld oben, Schaufenster daneben",

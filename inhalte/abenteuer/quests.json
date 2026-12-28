@@ -4173,7 +4173,7 @@
           },
           "ziel": {
             "karte": "wegGhostCapital.seeufer",
-            "objekt": "ereignisWeltschachtag"
+            "objekt": "abeUfer"
           }
         },
         {
@@ -4184,7 +4184,7 @@
           },
           "ziel": {
             "karte": "wegGhostCapital.seeufer",
-            "objekt": "ereignisWeltschachtag"
+            "objekt": "abeUfer"
           },
           "wirkungen": [
             {

@@ -123,7 +123,7 @@ export function naechstesFeld(b: Bewegung): Feld | null {
  */
 export function versperrt(
   b: Bewegung,
-  v: Pick<Belebung, "typ" | "verhalten">,
+  v: Pick<Belebung, "typ" | "verhalten" | "rad">,
   u: Umgebung,
 ): boolean {
   const feld = naechstesFeld(b);
@@ -133,6 +133,8 @@ export function versperrt(
   // Vor einem Fahrzeug warten alle, die gehen, auch Statisten (Befund des Autors 19.12.2026).
   const amWasserOderInDerLuft = v.verhalten === "fliegen" || v.verhalten === "schwimmen";
   if (!amWasserOderInDerLuft && u.verkehr?.(feld.x, feld.y) === true) return true;
+  // Ein Radfahrer fährt nicht durch Leute (28.12.2026); Statisten zu Fuß gehen aneinander vorbei.
+  if (v.rad && u.belegt?.(feld.x, feld.y) === true) return true;
   if (!amBoden(v)) return false;
   return !u.frei(feld.x, feld.y) || u.belegt?.(feld.x, feld.y) === true;
 }

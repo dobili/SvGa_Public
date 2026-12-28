@@ -1842,6 +1842,7 @@
       "typ": "statist",
       "feld": [80, 13],
       "eigenschaften": {
+        "rad": "schiebt",
         "von": "71,17",
         "bis": "91,18",
         "tun": "schiebt ihr Rad und macht Pause",

@@ -1953,6 +1953,12 @@
       "kind": true,
       "questorte": ["portDelacroix.werkstatt"],
       "fest_wenn": "nicht celesteNachPartieGesehen",
+      "fest_auf": [
+        {
+          "wenn": "besuchtWegGhostCapital und nicht weltschachtagErledigt und celesteNachPartieGesehen",
+          "karte": "wegGhostCapital.seeufer"
+        }
+      ],
       "bloecke": [
         {
           "art": "freizeit",
@@ -3402,6 +3408,12 @@
     "hollis": {
       "ort": "pinewoodCamp",
       "kind": false,
+      "fest_auf": [
+        {
+          "wenn": "besuchtWegGhostCapital und nicht weltschachtagErledigt",
+          "karte": "wegGhostCapital.seeufer"
+        }
+      ],
       "bloecke": [
         {
           "art": "freizeit",

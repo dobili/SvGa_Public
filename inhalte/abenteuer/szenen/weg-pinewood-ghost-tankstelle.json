@@ -112,7 +112,11 @@
     },
     {
       "name": "greifarm",
-      "feld": [7, 7]
+      "feld": [3, 6]
+    },
+    {
+      "name": "greifarm",
+      "feld": [5, 6]
     },
     {
       "name": "dingKasse1",

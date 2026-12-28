@@ -20859,6 +20859,11 @@
      "visible": true,
      "properties": [
       {
+       "name": "rad",
+       "type": "string",
+       "value": "faehrt"
+      },
+      {
        "name": "von",
        "type": "string",
        "value": "18,2"

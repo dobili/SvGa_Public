@@ -16217,6 +16217,11 @@
      "visible": true,
      "properties": [
       {
+       "name": "rad",
+       "type": "string",
+       "value": "schiebt"
+      },
+      {
        "name": "tun",
        "type": "string",
        "value": "schiebt das Rad den Damm entlang"

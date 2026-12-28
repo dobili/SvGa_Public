@@ -15697,6 +15697,11 @@
      "visible": true,
      "properties": [
       {
+       "name": "rad",
+       "type": "string",
+       "value": "schiebt"
+      },
+      {
        "name": "tun",
        "type": "string",
        "value": "schiebt ihr Rad gegen den Wind"

@@ -22,6 +22,7 @@ import { liesBelebung, statistenbild, statistenportraet, statistensatz } from ".
 import type { SprechblasenInhalt } from "./Sprechblase";
 import { ohneAbwesende } from "../regeln/abwesenheit";
 import { dingbedingungen, ohneFigurenNachBedingung } from "../regeln/figurbedingung";
+import { statistenraederFuer, type Statistenraeder } from "./radbogen";
 import { anwesende } from "./statistenzeiten";
 import { mitBraucht } from "../regeln/brauchtfigur";
 import { wennMitVorbei } from "../regeln/vorbeilauf";
@@ -95,6 +96,8 @@ export interface Weltdaten {
   readonly jahreszeit: Jahreszeit | null;
   /** Bögen der Statisten und Tiere dieser Karte, Pfad im Paket → Adresse (nur vorhandene). */
   readonly belebungsbilder: Readonly<Record<string, string>>;
+  /** Radbögen der Radfahrer (belebungsbilder.ts). */
+  readonly statistenraeder: Statistenraeder;
   /** Begleiter, die dem Helden folgen (regeln/gefolge.ts); in Erinnerungen keine. */
   readonly begleiter: readonly string[];
   /** Auftritte (regeln/auftritt.ts): Wartende, nur zum Hinausgehen Behaltene, Übergang je Figur. */
@@ -278,6 +281,7 @@ export async function ladeWelt(
     moebel,
     hintergrund,
     belebungsbilder,
+    statistenraeder: await statistenraederFuer(liesBelebung(karte), belebungsbilder),
     zustand: fassung.zustand,
     jahreszeit: jahreszeitDer(karte),
     auftritt: weltauftritt(figurennamen(karte), (n) => figurZu(fund.ort, n)?.auftritt, {

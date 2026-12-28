@@ -1,4 +1,4 @@
-"""Befehl: Fahrradbilder von Held, Heldin und Juno aus PixelLab übernehmen.
+"""Befehl: Fahrradbilder von Held, Heldin, Juno und den Radfahrern der Karten aus PixelLab übernehmen.
 
 Warum: Wer das Fahrrad hat (Quest riverton.schuppen), fährt draußen schneller; ein Rad war bisher
 nicht zu sehen (Aufgabe des Autors, 9.12.2026: PixelLab-Mappe Fahrrad, Leinwand 48 × 48). Der Autor
@@ -8,6 +8,10 @@ wie auf 32 × 32, nur die Leinwand ist größer):
 - „standing still on th…“: auf dem Rad stehen, nur Standbilder in acht Richtungen,
 - „pushing a small …“: Aufsteigen, Standbilder in acht Richtungen und eine Animation in vier
   (Süd, Nord, Ost, West, je 9 Bilder).
+Seit dem 28.12.2026 haben auch die beiden Radfahrer der Karten (statist.radler, statist.radlerin) ihr
+Rad im Bild; „pushing …“ ist bei ihnen das Schieben (Dauerschleife) und zugleich das Aufsteigen.
+Nach Osten verdeckte das Rad dort die Beine (es sah nach Fahren aus): SCHIEBEN_GESPIEGELT nimmt für
+Osten das Spiegelbild von Westen.
 Die Exporte liegen im privaten Repository unter ``ki-roh/<figur>_rad_09-12.zip`` (Tabelle
 RADEXPORTE). Dieses Werkzeug legt sie wie die übrigen Zustände ab (zustaende/sitzstuhl usw.,
 figurenzustaende.mjs, docs/spiel/24_Figuren_und_Portraets.md, Punkt 6):
@@ -40,13 +44,22 @@ RADEXPORTE: dict[str, str] = {
     "held-0": "ki-roh/held_rad_09-12.zip",
     "heldin-0": "ki-roh/heldin_rad_09-12.zip",
     "juno": "ki-roh/juno_rad_09-12.zip",
+    "statist.radler": "ki-roh/radler_28-12/radler.zip",
+    "statist.radlerin": "ki-roh/radler_28-12/radlerin.zip",
 }
+# Figuren, deren Schieben nach Osten das Spiegelbild von Westen ist.
+SCHIEBEN_GESPIEGELT = frozenset({"statist.radler", "statist.radlerin"})
 # Anfang des Zustandsnamens in PixelLab → Ordner unter zustaende/.
 RADZUSTAENDE: tuple[tuple[str, str], ...] = (
     ("sitting on a small", "radfahren"),
     ("standing still on", "radstehen"),
     ("pushing a small", "radaufsteigen"),
+    ("pushing bicycle", "radaufsteigen"),
 )
+# Rahmen des Radbogens und die Zeile, auf der dort die Reifen stehen (figurrad.mjs RAD_FUSSZEILE).
+LEINWAND = 48
+REIFEN = 46
+RUMPF = (0.5, 0.75)  # Anteil der Bildhöhe, in dem eine Zeile entfallen darf (unter dem Kopf)
 RICHTUNGEN = ("south", "north", "east", "west", "north-east", "north-west", "south-west", "south-east")
 BILD = re.compile(r"frame_\d+\.png$")
 
@@ -125,6 +138,66 @@ def uebernimm(archiv: zipfile.ZipFile, figur: Path) -> dict[str, dict[str, int]]
     }
 
 
+def spiegele_osten(zustand: Path) -> int:
+    """Ersetzt in einem Zustandsordner die Bilder nach Osten durch das Spiegelbild von Westen.
+
+    Ausgabe: Zahl der gespiegelten Bilder. Beispiel: Schieben des Radlers, 1 Standbild + 9 Bilder → 10.
+    """
+    from PIL import Image, ImageOps  # nur hier: Tests ohne Bilder brauchen Pillow nicht
+
+    paare = [(zustand / "rotations" / "west.png", zustand / "rotations" / "east.png")]
+    paare += [
+        (p, zustand / "animations" / "east" / p.name) for p in (zustand / "animations" / "west").glob("*.png")
+    ]
+    for quelle, ziel in paare:
+        with Image.open(quelle) as bild:
+            ImageOps.mirror(bild.convert("RGBA")).save(ziel)
+    return len(paare)
+
+
+def _ohne_zeile(bild):
+    """Das Bild ohne die Zeile im Rumpf, die ihrer Nachbarzeile am ähnlichsten ist (fällt nicht auf)."""
+    from PIL import Image, ImageChops, ImageStat
+
+    def abstand(y: int) -> float:
+        oben, unten = (bild.crop((0, z, bild.width, z + 1)) for z in (y, y + 1))
+        return sum(ImageStat.Stat(ImageChops.difference(oben, unten)).sum)
+
+    y = min(range(int(bild.height * RUMPF[0]), int(bild.height * RUMPF[1])), key=abstand)
+    aus = Image.new("RGBA", (bild.width, bild.height - 1))
+    aus.paste(bild.crop((0, 0, bild.width, y)), (0, 0))
+    aus.paste(bild.crop((0, y + 1, bild.width, bild.height)), (0, y))
+    return aus
+
+
+def auf_leinwand(ordner: Path) -> int:
+    """Bringt eine Bildfolge mit größerer Leinwand auf LEINWAND, die Reifen auf die Zeile REIFEN.
+
+    Warum: PixelLab liefert manche Animation auf 68 × 68; der Radbogen (figurrad.mjs) nimmt die unteren
+    48 Zeilen und schnitt dem Radfahrer den Helm ab (28.12.2026). Alle Bilder der Folge rücken gleich,
+    damit das Auf und Ab bleibt; ist eines höher als der Platz, verliert es unauffällige Rumpfzeilen.
+    Ausgabe: Zahl der geänderten Bilder. Beispiel: Fahren nach Süden, 9 Bilder 68 × 68 → 9.
+    """
+    from PIL import Image
+
+    pfade = sorted(ordner.glob("*.png"))
+    bilder = [Image.open(p).convert("RGBA") for p in pfade]
+    if not bilder or bilder[0].height <= LEINWAND:
+        return 0
+    rahmen = [b.getchannel("A").getbbox() for b in bilder]
+    boden = max(r[3] for r in rahmen)
+    links = (bilder[0].width - LEINWAND) // 2
+    for pfad, bild, (_, oben, _, unten) in zip(pfade, bilder, rahmen, strict=True):
+        figur = bild.crop((links, oben, links + LEINWAND, unten))
+        platz = REIFEN + 1 - (boden - unten)
+        while figur.height > platz:
+            figur = _ohne_zeile(figur)
+        aus = Image.new("RGBA", (LEINWAND, LEINWAND))
+        aus.paste(figur, (0, platz - figur.height))
+        aus.save(pfad)
+    return len(bilder)
+
+
 def uebernimm_figur(privat: Path, figur: str) -> dict[str, dict[str, int]] | None:
     """Übernimmt die Radzustände einer Figur aus RADEXPORTE; None ohne Eintrag, Export oder Ordner."""
     quelle = RADEXPORTE.get(figur)
@@ -132,15 +205,21 @@ def uebernimm_figur(privat: Path, figur: str) -> dict[str, dict[str, int]] | Non
     if quelle is None or not (privat / quelle).exists() or not ziel.exists():
         return None
     with zipfile.ZipFile(privat / quelle) as archiv:
-        return uebernimm(archiv, ziel)
+        zahlen = uebernimm(archiv, ziel)
+    if figur in SCHIEBEN_GESPIEGELT:
+        for ordner in ziel.glob("zustaende/rad*/animations/*"):
+            auf_leinwand(ordner)
+        spiegele_osten(ziel / "zustaende" / "radaufsteigen")
+    return zahlen
 
 
 def main() -> None:
     """Übernimmt die Radzustände aller Figuren aus RADEXPORTE und nennt die Zahlen."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("privat", type=Path, help="privates Repository (schach-abenteuer-inhalte)")
+    parser.add_argument("--nur", nargs="*", default=list(RADEXPORTE), help="nur diese Figuren")
     args = parser.parse_args()
-    for figur in RADEXPORTE:
+    for figur in args.nur:
         print(figur, uebernimm_figur(args.privat, figur) or "kein Export")
 
 

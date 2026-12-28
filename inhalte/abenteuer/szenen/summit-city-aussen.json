@@ -1508,6 +1508,7 @@
       "typ": "statist",
       "feld": [60, 23],
       "eigenschaften": {
+        "rad": "schiebt",
         "von": "60,23",
         "bis": "74,23",
         "tun": "schiebt sein Rad den Berg hinauf",

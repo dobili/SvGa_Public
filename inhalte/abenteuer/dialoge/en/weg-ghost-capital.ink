@@ -239,7 +239,7 @@ The path leads back west, to Ghost Town. #sprecher:erzaehler
 - weltschachtagBegonnen: -> weltschachtag_angebot
 }
 ~ weltschachtagBegonnen = true
-On the shore stands a stage with two flags, black and white. In front of it a long table with five boards. The opponents wait in the shade of the stage and sit down as soon as you begin; you know most of them. #sprecher:erzaehler
+On the shore stands a stage with two flags, black and white. In front of it a long table with five boards. The five opponents are already seated; you know most of them. #sprecher:erzaehler
 // Plausibilität Nebenquests (11.12.2026): Grund, warum die Gegner aus fünf Städten am See sitzen.
 {abschiedGesehen:They were all at the championship at the Capital Arena and are staying by the lake for a few more days.|They are all on their way to the championship at the Capital Arena.} The special ferry for World Chess Day dropped them off here. #sprecher:erzaehler
 {not abeVorgestellt:
@@ -251,22 +251,79 @@ Five boards, five opponents, and you go from board to board. Like the great mast
 There's already a position on every board where you're better. Now you just have to bring it home. #sprecher:abe #stimmung:laechelt
 -> weltschachtag_angebot
 
+// Die fünf Gegner an der langen Tafel (Befund des Autors, 28.12.2026: dort saßen Fremde). Jeder sitzt an
+// dem Brett, an dem man gegen ihn spielt (simultan1 bis simultan5 von links nach rechts). Wer zuerst
+// jemanden an der Tafel anspricht, wird zu Abe geschickt; danach beginnt das Simultan auch hier.
+=== tafel_slick ===
+{
+- wegGhostCapitalSimultanBestanden: -> weltschachtag_abschluss
+- ausgangWegGhostCapitalSimultan5 != "" and ausgangWegGhostCapitalSimultan5 != "abgebrochen": -> tafel_nochmal
+}
+Five boards at once? Then you'll be tired by the time you get to mine. #sprecher:slick #stimmung:laechelt
+-> tafel_weiter
+
+=== tafel_big_joe ===
+{
+- wegGhostCapitalSimultanBestanden: -> weltschachtag_abschluss
+- ausgangWegGhostCapitalSimultan5 != "" and ausgangWegGhostCapitalSimultan5 != "abgebrochen": -> tafel_nochmal
+}
+You walk, I sit. That's how I like chess. #sprecher:bigJoe #stimmung:laechelt
+-> tafel_weiter
+
+=== tafel_okafor ===
+{
+- wegGhostCapitalSimultanBestanden: -> weltschachtag_abschluss
+- ausgangWegGhostCapitalSimultan5 != "" and ausgangWegGhostCapitalSimultan5 != "abgebrochen": -> tafel_nochmal
+}
+On my board you have Black. Take your time, only the lake whispers here. #sprecher:okafor #stimmung:laechelt
+-> tafel_weiter
+
+=== tafel_celeste ===
+{
+- wegGhostCapitalSimultanBestanden: -> weltschachtag_abschluss
+- ausgangWegGhostCapitalSimultan5 != "" and ausgangWegGhostCapitalSimultan5 != "abgebrochen": -> tafel_nochmal
+}
+No laptop today. Just the board and the waves. #sprecher:celeste #stimmung:laechelt
+-> tafel_weiter
+
+=== tafel_hollis ===
+{
+- wegGhostCapitalSimultanBestanden: -> weltschachtag_abschluss
+- ausgangWegGhostCapitalSimultan5 != "" and ausgangWegGhostCapitalSimultan5 != "abgebrochen": -> tafel_nochmal
+}
+I only play outdoors. This is just right. #sprecher:hollis #stimmung:laechelt
+-> tafel_weiter
+
+=== tafel_nochmal ===
+Not enough yet, you need three points. The boards are already set up again. #sprecher:erzaehler
+-> tafel_weiter
+
+=== tafel_weiter ===
+{not weltschachtagBegonnen:
+    The arbiter stands up front by the stage. It only starts with him. #sprecher:erzaehler
+    -> END
+}
++ [Start the simul]
+    ~ beginneSimultan("wegGhostCapital.simultan")
+    -> END
++ [Not yet]
+    -> END
+
 === weltschachtag_angebot ===
 + [Start the simul]
     ~ beginneSimultan("wegGhostCapital.simultan")
     -> END
 + [“In a moment. Ice cream first.”]
-    The ice cream melts, the boards don't. We'll wait. #sprecher:abe #stimmung:laechelt
+    The ice cream melts, the boards don't. We'll wait. #sprecher:abe #stimmung:laechelt #schwenk:abeUfer
     -> END
 
 === weltschachtag_nochmal ===
-Not quite. An advantage is like a fish on the line: you still have to land it – another round? #sprecher:abe #stimmung:laechelt
+Not quite. An advantage is like a fish on the line: you still have to land it – another round? #sprecher:abe #stimmung:laechelt #schwenk:abeUfer
 -> weltschachtag_angebot
 
 === weltschachtag_abschluss ===
-~ weltschachtagErledigt = true
 Five boards, five hands over the table. Everyone applauds, even those who lost. #sprecher:erzaehler
-And now the game against the world. I play against everyone here, and everyone votes on the next move. #sprecher:abe #stimmung:laechelt
+And now the game against the world. I play against everyone here, and everyone votes on the next move. #sprecher:abe #stimmung:laechelt #schwenk:abeUfer
 You get to make one suggestion. #sprecher:abe #stimmung:laechelt
 + [Suggest the knight to the center]
     -> weltschachtag_funk
@@ -277,12 +334,14 @@ You get to make one suggestion. #sprecher:abe #stimmung:laechelt
 ~ abeFunkpartie = true
 The audience raises their hands. Your move wins the vote. #sprecher:erzaehler
 Abe scratches his head and smiles. #sprecher:erzaehler
-Good vote. That goes in the logbook. #sprecher:abe #stimmung:laechelt
+Good vote. That goes in the logbook. #sprecher:abe #stimmung:laechelt #schwenk:abeUfer
 And a photo for you, so you won't forget the day. #sprecher:abe #stimmung:laechelt
 ~ gibFund("fotoWeltschachtag")
 {not abschiedGesehen:
     So many people at one board. That's how it used to be on the quay, at the barrels. #sprecher:ambrose #stimmung:friedlich
 }
+// Erst am Schluss: Dann gehen Abe und die fünf Gegner; wer vorher neu lädt, bekommt den Abschluss noch einmal.
+~ weltschachtagErledigt = true
 -> END
 
 === weltschachtag_danach ===

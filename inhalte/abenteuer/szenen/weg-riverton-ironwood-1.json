@@ -2411,6 +2411,7 @@
       "typ": "statist",
       "feld": [18, 2],
       "eigenschaften": {
+        "rad": "faehrt",
         "von": "18,2",
         "bis": "18,188",
         "weg": "18,2 18,188",

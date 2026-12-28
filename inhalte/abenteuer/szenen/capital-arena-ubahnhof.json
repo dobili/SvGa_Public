@@ -337,7 +337,8 @@
     },
     {
       "moebel": "ca25KreidespringerHell",
-      "feld": [8, 14]
+      "feld": [8, 14],
+      "wenn": "nicht kreidenachtErledigt"
     },
     {
       "moebel": "ca9Treppe",
@@ -398,6 +399,12 @@
       "moebel": "cc4GleisRand",
       "feld": [1, 4],
       "bauteil_ok": true
+    },
+    {
+      "moebel": "ca25KreidespringerHell",
+      "feld": [8, 14],
+      "wenn": "kreidenachtErledigt",
+      "deckkraft": 25
     }
   ],
   "ausloeser": [

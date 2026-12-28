@@ -278,7 +278,8 @@
     },
     {
       "moebel": "ci8Gitter",
-      "feld": [39, 45]
+      "feld": [39, 45],
+      "wenn": "nicht ubahnOffen"
     },
     {
       "moebel": "ci8Kreidespringer",

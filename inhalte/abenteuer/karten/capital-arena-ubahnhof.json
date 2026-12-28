@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 87,
+ "nextobjectid": 88,
  "layers": [
   {
    "id": 1,
@@ -3927,6 +3927,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht kreidenachtErledigt"
       }
      ]
     },
@@ -4249,6 +4254,39 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      }
+     ]
+    },
+    {
+     "id": 87,
+     "name": "ca25KreidespringerHell",
+     "type": "moebel",
+     "x": 128,
+     "y": 224,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "deckkraft",
+       "type": "int",
+       "value": 25
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "kreidenachtErledigt"
       }
      ]
     }

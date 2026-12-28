@@ -719,7 +719,7 @@
       "moebel": "bqParkbank",
       "feld": [80, 22],
       "id": "bankAussicht",
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {

@@ -75,8 +75,6 @@
   text-align: left;
 }
 
-/* Eigenes Element statt des Knopfs selbst: Quer (im Raster) gab Safari einem umbrechenden Knopf nur
-   seine Mindesthöhe, der Text ragte heraus (WebKit-Lauf, 28.12.2026). */
 .abenteuer-fortsetzen-inhalt {
   display: flex;
   align-items: center;
@@ -233,6 +231,10 @@
     /* „safe“: Ist die Knopfspalte höher als der Bildschirm, beginnt sie oben, statt oben über den
        Rand zu ragen, wohin man nicht rollen kann (quer lag „Fortsetzen“ halb über dem oberen
        Rand, Durchsicht der Oberflächen 6.12.2026). */
+    /* Zeilen so hoch wie ihr Inhalt: Mit „auto“ zählt für die Zeile nur die Mindesthöhe des Knopfs
+       (44 px); war der Bildschirm zu flach (568 × 320), wuchs sie in Safari nicht darüber hinaus, und
+       der Text von „Fortsetzen“ ragte heraus (WebKit-Lauf in Actions, 28.12.2026). */
+    grid-auto-rows: max-content;
     align-content: safe center;
     column-gap: calc(var(--raster) * 3);
     width: min(100%, 52rem);
@@ -269,6 +271,27 @@
     display: grid;
     padding: var(--spiel-pixel);
     grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  }
+}
+
+/* Kleinstes Handy quer (568 × 320): Text und Porträt passen nur mit kleinerem Rand und kleinerer
+   Schrift nebeneinander. */
+@media (orientation: landscape) and (max-height: 340px) {
+  .abenteuer-fortsetzen {
+    padding-inline: var(--raster);
+  }
+
+  .abenteuer-fortsetzen-inhalt {
+    flex-wrap: nowrap;
+    gap: var(--raster);
+  }
+
+  .abenteuer-fortsetzen-inhalt > .abenteuer-platz-text {
+    min-width: 0;
+  }
+
+  .abenteuer-fortsetzen strong {
+    font-size: 1em;
   }
 }
 

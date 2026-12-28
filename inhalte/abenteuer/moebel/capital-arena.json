@@ -6070,6 +6070,33 @@
       "maske_fein_von_hand": "Kollision und Tiefe neuer Bilder (katalogeinstellung.py, 2.12.2026): Absperrung sperrt durchgehend, die Kordel zwischen den Pfosten ist nicht durchlässig",
       "sortierlinie": 26
     },
+    "ca28TurniertafelLeer": {
+      "quelle": "spiel/eigene/turniertafel_leer.png",
+      "breite": 64,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "tafel",
+      "zustand": "neu",
+      "stil": "klassisch",
+      "blick": "unten",
+      "blickziel": true,
+      "hinweis": "die Turniertafel nach dem Abschied: abgewischt, unten eine Kreidezeile (28.12.2026)",
+      "maske_fein": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".##############.",
+        ".##############.",
+        ".##############.",
+        ".##############.",
+        ".##############.",
+        "................"
+      ],
+      "sortierlinie": 40
+    },
     "ca27TurniertafelGross": {
       "quelle": "spiel/eigene/turniertafel_gross.png",
       "quelle_fein": "spiel/eigene/f15/turniertafel_gross.png",

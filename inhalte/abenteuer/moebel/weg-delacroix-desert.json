@@ -1,5 +1,17 @@
 {
   "moebel": {
+    "dd28Kreidestrich": {
+      "quelle": "spiel/eigene/kreidestrich.png",
+      "breite": 4,
+      "hoehe": 9,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "Farbe an der Felswand",
+      "beschreibung": "Weißer Strich am Fels, Wegmarke von Mrs. Holloway (28.12.2026)"
+    },
     "dd6Kaktus": {
       "quelle": "modern-farm/Single_Files_16x16/Crops_16x16/Crop_Prickly_Pear_Ripe_16x16.png",
       "breite": 16,
@@ -72,10 +84,10 @@
       "maske": [".....", ".....", ".....", ".....", ".....", "..#..", "..#.."],
       "sortierlinie": 104,
       "teilbereiche": [
-        {"rechteck": [18, 32, 62, 70], "sortierlinie": 99},
-        {"rechteck": [4, 70, 76, 82], "sortierlinie": 99},
-        {"rechteck": [4, 36, 18, 70], "sortierlinie": 99},
-        {"rechteck": [62, 36, 76, 70], "sortierlinie": 99}
+        { "rechteck": [18, 32, 62, 70], "sortierlinie": 99 },
+        { "rechteck": [4, 70, 76, 82], "sortierlinie": 99 },
+        { "rechteck": [4, 36, 18, 70], "sortierlinie": 99 },
+        { "rechteck": [62, 36, 76, 70], "sortierlinie": 99 }
       ]
     },
     "dd6WasserturmB": {
@@ -373,7 +385,7 @@
       "maske": ["......", "######", "######", "######", "######", "......"],
       "sortierlinie": 74,
       "boden_bereiche": [[8, 80, 88, 82]],
-      "teilbereiche": [{"rechteck": [86, 76, 96, 94], "sortierlinie": 86}],
+      "teilbereiche": [{ "rechteck": [86, 76, 96, 94], "sortierlinie": 86 }],
       "maske_fein": [
         "........................",
         "........................",

@@ -148,8 +148,8 @@
       "passt": ["bart", "haar", "hemd", "hose"]
     },
     "bot-igor": {
-      "beschreibung": "blondes Haar, türkises Hemd; nur die Figur trägt einen Hut",
-      "passt": ["haar", "hemd"]
+      "beschreibung": "brauner Hut mit türkisem Band, braunes Haar, türkises Hemd",
+      "passt": ["haar", "hemd", "hut"]
     },
     "bot-im-kraft": {
       "beschreibung": "rotes Haar, Brille, rotes Karohemd",

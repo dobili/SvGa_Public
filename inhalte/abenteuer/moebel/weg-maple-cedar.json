@@ -1724,14 +1724,14 @@
     "wg43Angel": {
       "quelle": "spiel/eigene/akt1/angel_wasser.png",
       "breite": 30,
-      "hoehe": 46,
+      "hoehe": 50,
       "kollision": false,
       "art": "deko",
       "zustand": "gebraucht",
       "stil": "natur",
       "begehbar": true,
-      "begehbar_grund": "Rute und Schnur in der Luft, die Pose treibt im Wasser",
-      "hinweis": "Ronjas Angel, Griff in der Hand, Pose im Wasser"
+      "begehbar_grund": "Rute in einer Astgabel, die Pose treibt im Wasser",
+      "hinweis": "Ronjas Angel in einer Astgabel am Ufer, Pose im Wasser"
     }
   }
 }

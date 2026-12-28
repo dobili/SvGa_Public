@@ -2,30 +2,30 @@
   "entwurf": {
     "app": {
       "de": [
-        "Auf schmalen Handys passt die Knopfreihe über dem Brett jetzt ganz ins Bild.",
-        "Am Formular „Fehler melden“ steht ein kurzer Hinweis für Jüngere."
+        "Auf schmalen Handys passt die Knopfreihe über dem Brett jetzt ganz ins Bild, und längere Texte bleiben im Knopf."
       ],
       "en": [
-        "On narrow phones, the row of buttons above the board now fits the screen.",
-        "The “Report a problem” form now has a short note for younger players."
+        "On narrow phones, the row of buttons above the board now fits the screen, and longer labels stay inside their buttons."
       ]
     },
     "spiel": {
       "de": [
-        "Nachts leuchten jetzt in allen Orten Fenster und Laternen.",
-        "Schon im ersten Akt triffst du auf vier Schachvarianten; beim ersten Mal bietet dir die Figur eine Lehrpartie an.",
-        "Vor jeder Partie aus der Grundstellung zeigt eine kurze Karte dich und deinen Gegner.",
-        "Ambrose sagt während der Partie ab und zu einen kurzen Satz; in den Einstellungen bleibt er auf Wunsch still.",
-        "Stehst du hinter einem Haus oder Baum, wird nur noch ein Fenster um dich herum durchsichtig; viele Karten zeigen jetzt genau das, was der Text erzählt.",
-        "Tippe den kleinen Ambrose unter dem Brett an, und sein Gesicht zeigt, wie die Partie für dich läuft."
+        "Die Menüs im Spiel sind neu: weniger Text, eigene Pixelsymbole, und Warten findest du jetzt mit einem Tipp auf das Himmelsbild.",
+        "Nach dem Finale überreicht dir die Turnierleiterin ein Buch als Preis; der Wanderer bittet dich, sein Exemplar zu signieren.",
+        "Radfahrer sind jetzt wirklich mit dem Rad unterwegs: Sie fahren, schieben oder stehen daneben.",
+        "Schon im ersten Akt triffst du auf vier Schachvarianten, und beim ersten Mal bietet dir die Figur eine Lehrpartie an.",
+        "Ambrose sagt während der Partie ab und zu einen kurzen Satz; tippst du ihn unter dem Brett an, zeigt sein Gesicht, wie es für dich läuft.",
+        "Nachts leuchten in allen Orten Fenster und Laternen, und hinter Häusern und Bäumen wird nur noch ein Fenster um dich herum durchsichtig.",
+        "Beim Simultan am See sitzen dir alte Bekannte gegenüber, und beim Lebendschach warten Juno und Mama am Brettrand."
       ],
       "en": [
-        "At night, windows and street lamps now glow in every town.",
+        "The in-game menus are new: less text, their own pixel icons, and waiting is now a tap on the sky picture.",
+        "After the final, the tournament director hands you a book as your prize; the wanderer asks you to sign his copy.",
+        "Cyclists now really travel by bike: they ride, push it or stand beside it.",
         "You now meet four chess variants in Act 1, and the first time each character offers you a practice game.",
-        "Before every game from the starting position, a short card shows you and your opponent.",
-        "Ambrose now says a short line now and then during a game; in the settings you can keep him quiet.",
-        "When you stand behind a house or tree, only a window around you turns see-through; many maps now show exactly what the text describes.",
-        "Tap the small Ambrose below the board and his face shows how the game is going for you."
+        "Ambrose says a short line now and then during a game; tap him below the board and his face shows how it is going for you.",
+        "At night, windows and street lamps glow in every town, and behind houses and trees only a window around you turns see-through.",
+        "At the simul by the lake you face old acquaintances, and in living chess Juno and Mum wait at the edge of the board."
       ]
     }
   },

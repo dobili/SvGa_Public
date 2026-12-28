@@ -35,6 +35,7 @@
 /* Hochkant steht der Text unter Symbol und Titel über die ganze Breite: weniger Zeilen. */
 .abenteuer-aufgabe-text {
   display: contents;
+  overflow-wrap: break-word;
 }
 
 .abenteuer-aufgabe-text > strong {

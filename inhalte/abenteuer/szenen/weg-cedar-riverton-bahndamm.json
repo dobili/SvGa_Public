@@ -2977,7 +2977,7 @@
       "moebel": "pd6ZettelBauzaun",
       "feld": [40, 4],
       "versatz": [3, 6],
-      "vorn": true,
+      "ebene": 130,
       "wenn": "zugpartieErledigt"
     }
   ],

@@ -92,9 +92,15 @@ for (const sprache of ["de", "en"])
       const menue = page.getByTestId("abenteuer-menue");
       await expect(menue).toBeVisible();
       const funde = await messeAlle(page, "Spielmenü");
+      await menue.getByTestId("abenteuer-menue-hilfe").click();
+      funde.push(...(await messeAlle(page, "Hilfe")));
+      await menue.getByTestId("abenteuer-menue-zurueck").click();
+      await menue.getByTestId("abenteuer-menue-einstellungen").click();
+      funde.push(...(await messeAlle(page, "Einstellungen")));
       // Die Rückfrage des ersten Tipps steht im selben Knopf.
       await menue.getByTestId("abenteuer-paket-loeschen").click();
-      funde.push(...(await messeAlle(page, "Spielmenü mit Rückfrage")));
+      funde.push(...(await messeAlle(page, "Einstellungen mit Rückfrage")));
+      await menue.getByTestId("abenteuer-menue-zurueck").click();
       await page.getByTestId("abenteuer-zum-hauptmenue").click();
       await expect(page.getByTestId("abenteuer-hauptmenue")).toBeVisible();
       funde.push(...(await messeAlle(page, "Hauptmenü")));

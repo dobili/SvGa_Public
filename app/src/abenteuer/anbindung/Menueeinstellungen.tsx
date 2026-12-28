@@ -1,19 +1,22 @@
 /**
- * Einstellungen im Spielmenü: Seite des Steuerkreuzes, Ambrose am Brett und Ton. Tageszeit und Warten
- * stehen seit dem 28.12.2026 im Zeitfenster des Sonnenstands (oberwelt/Warteauswahl.tsx).
- * Abhängigkeiten: Steuerkreuzwahl.tsx, Ambrosewahl.tsx, Tonregler.tsx.
+ * Einstellungen im Spielmenü als Zeilen: Ton, Joystick je Lage des Handys, Ambrose am Brett und ganz am
+ * Ende „Spielpaket löschen“ mit Rückfrage (Wunsch des Autors, 28.12.2026).
+ * Tageszeit und Warten stehen im Zeitfenster des Sonnenstands (oberwelt/Warteauswahl.tsx).
+ * Abhängigkeiten: Tonregler.tsx, Steuerkreuzwahl.tsx, Ambrosewahl.tsx, Paketloeschknopf.tsx.
  */
 import { Ambrosewahl } from "./Ambrosewahl";
+import { Paketloeschknopf } from "./Paketloeschknopf";
 import { Steuerkreuzwahl } from "./Steuerkreuzwahl";
 import { Tonregler } from "./Tonregler";
 
-/** Steuerkreuz, Ambrose am Brett und Ton. */
-export function Menueeinstellungen() {
+/** Alle Einstellungen des Spiels; `beiLoeschen` löscht das Spielpaket vom Gerät. */
+export function Menueeinstellungen({ beiLoeschen }: { readonly beiLoeschen: () => void }) {
   return (
     <>
+      <Tonregler />
       <Steuerkreuzwahl />
       <Ambrosewahl />
-      <Tonregler />
+      <Paketloeschknopf beiLoeschen={beiLoeschen} />
     </>
   );
 }

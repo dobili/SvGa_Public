@@ -9,13 +9,14 @@
  * „Gespeichert“ ist eine Statusmeldung für Bildschirmleser; fiel die älteste Sicherung weg, sagt
  * sie auch das. „Laden“ öffnet die Ladeliste des Hauptmenüs mit allen Sicherungen.
  * Abhängigkeiten: i18n, oberwelt/wartewunsch.ts (freie Welt), oberwelt/sicherungswunsch.ts,
- * useSpeicherplaetze.ts (Typ des Ergebnisses), sicherungen.ts.
+ * useSpeicherplaetze.ts (Typ des Ergebnisses), sicherungen.ts, Menuekachel.tsx.
  */
 import { useState } from "react";
 import { t } from "../../i18n/sprache";
 import { standZumSichern } from "../oberwelt/sicherungswunsch";
 import { useWartelage } from "../oberwelt/wartewunsch";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { Menuekachel } from "./Menuekachel";
 import { sicherbar, SICHERUNGEN_HOECHSTENS } from "./sicherungen";
 import type { Sicherungsergebnis } from "./useSpeicherplaetze";
 
@@ -61,31 +62,24 @@ export function Sicherungsknopf({
     );
   };
   return (
-    <section className="abenteuer-sichern" data-testid="abenteuer-sichern">
-      <p className="abenteuer-hinweistext">{t("abenteuer.sichern.erklaerung")}</p>
-      <div className="abenteuer-sichern-knoepfe">
-        <button
-          type="button"
-          className="knopf-zweit"
-          data-testid="abenteuer-speichern"
-          disabled={!moeglich}
-          onClick={speichere}
-        >
-          {t("abenteuer.sichern.speichern")}
-        </button>
-        <button
-          type="button"
-          className="knopf-zweit"
-          data-testid="abenteuer-menue-laden"
-          onClick={beiLaden}
-        >
-          {t("abenteuer.sichern.laden")}
-        </button>
-      </div>
-      {!moeglich && <p className="abenteuer-hinweistext">{t("abenteuer.sichern.nichtJetzt")}</p>}
-      <p role="status" data-testid="abenteuer-sichern-status">
-        {meldetext(meldung)}
+    <>
+      <Menuekachel
+        symbol="speichern"
+        text={t("abenteuer.sichern.speichern")}
+        testid="abenteuer-speichern"
+        gesperrt={!moeglich}
+        beiKlick={speichere}
+      />
+      <Menuekachel
+        symbol="laden"
+        text={t("abenteuer.sichern.laden")}
+        testid="abenteuer-menue-laden"
+        beiKlick={beiLaden}
+      />
+      {/* Nur wenn gesperrt oder nach dem Tipp steht hier etwas (Wunsch des Autors, 28.12.2026). */}
+      <p role="status" className="abenteuer-kachelsatz" data-testid="abenteuer-sichern-status">
+        {moeglich ? meldetext(meldung) : t("abenteuer.sichern.nichtJetzt")}
       </p>
-    </section>
+    </>
   );
 }

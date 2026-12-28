@@ -4,10 +4,11 @@
  *
  * Rolle im Gesamtbild: Teil der Tonregler (anbindung/Tonregler.tsx). Das Laden selbst macht
  * paket/aktton.ts.
- * Abhängigkeiten: paket/aktton.ts, i18n.
+ * Abhängigkeiten: paket/aktton.ts, i18n, ui/Symbol.tsx.
  */
 import { useEffect, useState } from "react";
 import { t, zahlText } from "../../i18n/sprache";
+import { Symbol } from "../ui/Symbol";
 import { fehlendeAktbytes, ladeAlleAkte } from "../paket/aktton";
 
 const BYTES_JE_MB = 1024 * 1024;
@@ -64,10 +65,19 @@ export function Aktton() {
     );
   }
   return (
-    <button type="button" className="knopf-zweit" data-testid="abenteuer-ton-akte" onClick={lade}>
-      {stand.art === "fehler"
-        ? t("abenteuer.ton.aktFehler")
-        : t("abenteuer.ton.aktLaden", { mb: mb(stand.bytes) })}
+    <button
+      type="button"
+      className="abenteuer-menuezeile abenteuer-menuezeile-knopf"
+      data-testid="abenteuer-ton-akte"
+      onClick={lade}
+    >
+      <Symbol name="herunterladen" />
+      <span className="abenteuer-menuezeile-name">
+        {stand.art === "fehler" ? t("abenteuer.ton.aktFehler") : t("abenteuer.ton.aktLaden")}
+      </span>
+      {stand.art === "fehlt" && (
+        <small>{t("abenteuer.ton.aktGroesse", { mb: mb(stand.bytes) })}</small>
+      )}
     </button>
   );
 }

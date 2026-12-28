@@ -83,7 +83,9 @@ function ladeverlauf(seite: Page): Promise<string[]> {
 /** Öffnet das Spielmenü und prüft den Satz zum Ladestand. */
 async function menueSagtGeladen(seite: Page): Promise<void> {
   await seite.getByTestId("abenteuer-menueknopf").click();
+  await seite.getByTestId("abenteuer-menue-einstellungen").click();
   await expect(seite.getByTestId("abenteuer-ladestand-menue")).toHaveText(SPIEL_GELADEN);
+  await seite.getByTestId("abenteuer-menue-zurueck").click();
   await seite.getByRole("button", { name: "Weiterspielen" }).click();
 }
 

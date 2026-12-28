@@ -62,6 +62,7 @@ test("Fassung „spiel“: „Daten und Rechtliches“ im Spielmenü, Zurück f�
   await starteImBrowser(page);
   await page.goto("/app/?fassung=spiel");
   await oeffneSpielmenue(page);
+  await page.getByTestId("abenteuer-menue-hilfe").click();
   await page.getByTestId("abenteuer-menue-rechtliches").click();
   const fenster = page.getByTestId("abenteuer-rechtliches");
   await expect(fenster).toBeVisible();
@@ -123,10 +124,12 @@ test("Fassung „voll“: kein Eintrag „Daten und Rechtliches“", async ({ pa
   await starteImBrowser(page);
   await page.goto("/app/?fassung=voll#abenteuer");
   await oeffneSpielmenue(page);
-  await expect(page.getByTestId("abenteuer-menue-rechtliches")).toHaveCount(0);
   await expect(
     page.getByTestId("abenteuer-menue").getByRole("button", { name: "Zurück zur App" }),
   ).toBeVisible();
+  await page.getByTestId("abenteuer-menue-hilfe").click();
+  await expect(page.getByTestId("abenteuer-menue-melden")).toBeVisible();
+  await expect(page.getByTestId("abenteuer-menue-rechtliches")).toHaveCount(0);
 });
 
 /** Schrift der Überschrift und Grund des ersten Fensters auf dem offenen Bildschirm der App. */
@@ -151,6 +154,7 @@ for (const schema of ["light", "dark"] as const) {
     await page.goto("/app/?fassung=spiel");
     await expect(page.locator("html")).toHaveAttribute("data-app-fassung", "spiel");
     await oeffneSpielmenue(page);
+    await page.getByTestId("abenteuer-menue-hilfe").click();
     await page.getByTestId("abenteuer-menue-rechtliches").click();
     const fenster = page.getByTestId("abenteuer-rechtliches");
     await fenster.getByRole("button", { name: "Lizenzen" }).click();

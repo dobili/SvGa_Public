@@ -26,6 +26,7 @@ async function oeffneMeldefenster(page: Page): Promise<Gesendet[]> {
   });
   await starteMitStand(page, STAND);
   await page.getByTestId("abenteuer-menueknopf").click();
+  await page.getByTestId("abenteuer-menue-hilfe").click();
   await page.getByTestId("abenteuer-menue-melden").click();
   await expect(page.getByTestId("melden-bild")).toBeVisible();
   return gesendet;

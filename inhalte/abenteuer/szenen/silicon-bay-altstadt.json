@@ -994,19 +994,19 @@
     {
       "moebel": "bqParkbank",
       "feld": [14, 51],
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {
       "moebel": "bqParkbank",
       "feld": [32, 51],
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {
       "moebel": "bqParkbank",
       "feld": [44, 51],
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {

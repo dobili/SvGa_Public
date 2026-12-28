@@ -4,6 +4,10 @@
  * Held das Zielfeld betritt. Bleibt er auf einem falschen Feld stehen, korrigiert ihn sein
  * Feldherr freundlich, er steht wieder auf seinem Feld, und das Zielfeld ist markiert. Nach dem
  * letzten Zug räumt der Ablauf ab und öffnet den Schlussdialog.
+ * Seit dem 28.12.2026 (Wunsch des Autors) warten Juno und Mama neben dem Brett
+ * (lebendschachbegleiter.ts), und der Held geht dort langsamer (lebendschachgang.ts). Sucht er lange,
+ * wird das Zielfeld auch ohne Fehler markiert. Stand er schon bei der Ansage neben seinem Feld,
+ * zählt das nicht als falsches Feld.
  *
  * Rolle im Gesamtbild: Zustandsmaschine ohne React; useLebendschach.tsx ruft `takt` in einem
  * ruhigen Takt, solange die Welt frei ist (kein Dialog). Der Stand (Halbzug) liegt im Spielstand
@@ -26,12 +30,20 @@ import { sprechansage } from "../../schach/sprechansage";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
 import type { Lebendbilder } from "./lebendschachbilder";
 import { Lebendschachschicht, type Kinderbilder } from "./lebendschachschicht";
+import { holeZurueck, loese, schickeAnDenRand } from "./lebendschachbegleiter";
+import { Brettgang, type Bremse } from "./lebendschachgang";
 import { stelle } from "./stellschicht";
 
 /** So lange steht eine Ansage, bevor ein Kind losgeht (ms). */
 const ANSAGE_MS = 1_200;
-/** So lange muss der Held auf einem falschen Feld stehen, bis die Korrektur kommt (ms). */
-const STILL_MS = 700;
+/**
+ * So lange muss der Held auf einem falschen Feld wirklich stehen, bis die Korrektur kommt (ms). Bis
+ * zum 28.12.2026 zählte schon das Durchgehen (700 ms); auf dem Weg um die Ecke (g8, h8, h7) reicht
+ * das mit dem langsameren Tempo nicht.
+ */
+const STILL_MS = 1_000;
+/** Sucht der Held so lange (ms), wird sein Zielfeld markiert. */
+const SUCHE_MS = 5_000;
 /** So weit neben dem Brett geht ein geschlagener Held (Felder). */
 const HELD_RAND = 2;
 
@@ -49,6 +61,8 @@ export interface Laufumgebung {
   readonly a: Auffuehrung;
   readonly zugang: Fuehrungszugang;
   readonly bilder: Kinderbilder;
+  /** Gangart der Szene: auf dem Brett langsamer (lebendschachgang.ts). */
+  readonly gangart: Bremse;
   /** Eigene Bögen je Figur und die Überlagerung des Helden (lebendschachbilder.ts). */
   readonly eigene?: Lebendbilder;
   readonly schreibeHalbzug: (halbzug: number) => void;
@@ -64,8 +78,12 @@ export class Lebendschachlauf {
   private readonly schicht: Lebendschachschicht;
   private angesagt = 0;
   private beschaeftigt = false;
-  private still: { quadrat: string; seit: number } | null = null;
+  private still: { ort: string; seit: number } | null = null;
   private vorbei = false;
+  private readonly gang: Brettgang;
+  /** Feld des Helden bei der Ansage: Dort steht er nicht „falsch“. */
+  private beginn: string | null = null;
+  private hilfe = false;
 
   constructor(
     private readonly u: Laufumgebung,
@@ -81,10 +99,13 @@ export class Lebendschachlauf {
     const held = figuren.find((f) => f.held);
     if (held)
       stelle(u.zugang, { wer: "held", feld: feldAufKarte(u.a, held.quadrat), liegt: false });
+    this.gang = new Brettgang(u.zugang, u.a, u.gangart, this.schicht.zeigeStandfeld);
+    schickeAnDenRand(u.zugang, u.a, this.ablauf);
     // Prüfhaken (tests/e2e/abenteuer-lebendschach.spec.ts): Halbzug und Feld des Helden.
     (globalThis as { __lebendschach?: () => object }).__lebendschach = () => ({
       halbzug: this.halbzug,
       held: this.heldfeld(),
+      px: { x: u.zugang.held.x, y: u.zugang.held.y },
     });
   }
 
@@ -116,6 +137,8 @@ export class Lebendschachlauf {
     if (!z) return this.schluss();
     if (!this.angesagt) {
       this.angesagt = jetzt;
+      this.beginn = quadratAuf(this.u.a, this.heldfeld());
+      this.hilfe = false;
       this.u.zeige({ farbe: z.farbe, zug: sprechansage(z.san), held: z.heldZieht, falsch: null });
       return;
     }
@@ -144,12 +167,17 @@ export class Lebendschachlauf {
   private pruefeHeld(z: Halbzug, jetzt: number): void {
     const quadrat = quadratAuf(this.u.a, this.heldfeld());
     if (quadrat === z.nach) return this.fuehreAus(() => this.heldZog(z));
-    if (quadrat === null || quadrat === z.von) return void (this.still = null);
-    if (this.still?.quadrat !== quadrat) return void (this.still = { quadrat, seit: jetzt });
+    if (!this.hilfe && jetzt - this.angesagt >= SUCHE_MS) this.zeigeZiel(z);
+    if (quadrat === null || quadrat === z.von || quadrat === this.beginn)
+      return void (this.still = null);
+    const { x, y } = this.u.zugang.held;
+    const ort = `${x},${y}`; // auf den Punkt genau: Wer noch geht, steht nicht
+    if (this.still?.ort !== ort) return void (this.still = { ort, seit: jetzt });
     if (jetzt - this.still.seit < STILL_MS) return;
     this.still = null;
     stelle(this.u.zugang, { wer: "held", feld: feldAufKarte(this.u.a, z.von), liegt: false });
-    this.schicht.markiere(z.nach);
+    this.beginn = z.von;
+    this.zeigeZiel(z);
     this.u.zeige({
       ...{ farbe: z.farbe, zug: sprechansage(z.san), held: true },
       falsch: { ist: quadrat, ziel: z.nach },
@@ -157,7 +185,14 @@ export class Lebendschachlauf {
     if (this.u.a.falsch) this.u.oeffneDialog(this.u.a.falsch);
   }
 
+  /** Markiert das Zielfeld, bis der Held dort ist. */
+  private zeigeZiel(z: Halbzug): void {
+    this.hilfe = true;
+    this.schicht.markiere(z.nach);
+  }
+
   private async heldZog(z: Halbzug): Promise<void> {
+    this.gang.halte(feldAufKarte(this.u.a, z.nach), feldAufKarte(this.u.a, z.von));
     this.schicht.markiere(null);
     await this.schicht.ziehe(z);
     this.weiter();
@@ -174,6 +209,7 @@ export class Lebendschachlauf {
 
   /** Letzter Zug gespielt: abräumen, Stand zurücksetzen, Schlussdialog. */
   private schluss(): void {
+    holeZurueck(this.u.zugang);
     this.raeumeAb();
     this.u.beende();
     this.u.oeffneDialog(this.u.a.ende);
@@ -183,6 +219,8 @@ export class Lebendschachlauf {
   raeumeAb(): void {
     this.vorbei = true;
     delete (globalThis as { __lebendschach?: unknown }).__lebendschach;
+    loese(this.u.zugang);
+    this.gang.entferne();
     this.schicht.entferne();
     this.u.zeige(null);
   }

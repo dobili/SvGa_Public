@@ -48,7 +48,6 @@ import type { Fuehrungszugang, Heldfuehrung } from "./fuehrungsschicht";
 import { Gangartsteuerung } from "./gangart";
 import { Heldbild } from "./heldbild";
 import { ladeRadboegen } from "./radbild";
-import { radfaktor } from "./radfahrt";
 import { EINGABEPAUSE_MS, gegenrichtung, pausenschritt } from "./eingabepause";
 import { baueSperrkarte, LEERE_SPERRKARTE, type Sperrkarte } from "./sperrkarte";
 import { stelleAuf } from "./standlage";
@@ -355,7 +354,7 @@ export class Oberweltszene extends Phaser.Scene {
 
   /** Tempofaktor: auf dem Rad nach dem Ausschlag (radfahrt.ts), zu Fuß gehen/rennen (gangart.ts). */
   private tempofaktor(): number {
-    if (this.heldbild?.faehrt()) return radfaktor(this.gangart.rennt(), this.daten.tempofaktor);
+    if (this.heldbild?.faehrt()) return this.gangart.fahrfaktor(this.daten.tempofaktor);
     return this.gangart.faktor();
   }
 

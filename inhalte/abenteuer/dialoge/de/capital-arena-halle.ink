@@ -179,7 +179,7 @@ VAR nadelSummitCity = 0
 }
 {
 - not gespielt(ausgangCapitalArenaRunde1) or (alleGespielt() and ausgangCapitalArenaRunde1 != "sieg"):
-    Runde eins gegen Bea Lindqvist, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
+    Runde eins gegen Bea Lindqvist, Tisch fünf. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
     {not alleGespielt(): An drei weiteren Tischen wird auch gespielt. Bitte leise. #sprecher:turnierleiterin #stimmung:neutral}
     // Spieltest 0.3.181 (S5, Punkt 7): Bea, Marcus und Tobias haben noch kein Stuhlbild (PixelLab-Mappe);
     // bis dahin stehen sie vor ihrem Stuhl statt darauf (wie ohnesitzbild.json im Tagesablauf; daneben
@@ -199,7 +199,7 @@ VAR nadelSummitCity = 0
     Tisch eins. Sinclair gegen … #sprecher:turnierleiterin #stimmung:ernst #musik:aus #gehe:held>7,13>nebenbei;turnierleiterin>8,14>nebenbei
     -> runde3_vorher
 - else:
-    Runde vier gegen Tobias Wren, Tisch sechs, mit fester Uhr: fünf Minuten für die ganze Partie, dazu drei Sekunden bei jedem Zug. #sprecher:turnierleiterin #stimmung:neutral
+    Runde vier gegen Tobias Wren, Tisch neun, mit fester Uhr: fünf Minuten für die ganze Partie, dazu drei Sekunden bei jedem Zug. #sprecher:turnierleiterin #stimmung:neutral
     {not alleGespielt(): Die drei anderen Tische spielen auch ihre letzte Runde. #sprecher:turnierleiterin #stimmung:neutral}
     Er spielt, als würde das Haus brennen. Du behandelst die Uhr wie eine Figur, die du nicht vergisst. #sprecher:erzaehler #gehe:held>17,19;tobias>20,20
     Aber sie ist nicht der König. Du musst sie nicht um jeden Preis retten. #sprecher:erzaehler #stelle:held>17,19>sitzt:rechts
@@ -329,7 +329,7 @@ Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nach
 // Plausibilität (11.12.2026): Juno nennt, woran sie Kade als Perfect-Move-Spieler erkennt (weiße Jacke mit Zeichen).
 Weiße Jacke, das Zeichen auf dem Ärmel. Der ist von denen. Er hat alle vier gewonnen, keine länger als eine Stunde. #sprecher:juno #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Kade war nicht im Bild.
-An Tisch zwei räumt ein Junge in Weiß seine Figuren ein. Er hält den Kopf ganz gerade. #sprecher:erzaehler #schwenk:kade
+An Tisch acht räumt ein Junge in Weiß seine Figuren ein. Er hält den Kopf ganz gerade. #sprecher:erzaehler #schwenk:kade
 -> END
 
 // ---------------------------------------------------------------- Die Aussage (Szene 105)
@@ -415,7 +415,7 @@ Dann Big Joe, vorn an der Tribüne, mit Händen wie Schaufeln. #sprecher:erzaehl
 Auf den Tribünen stehen acht Clubs. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2 #szenenbild:arenaAchtClubsStehenPullover
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
 Die Turnierleiterin räuspert sich. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,16>nebenbei;victor>16,7>nebenbei;nova>10,13>nebenbei #szenenbild:aus
-Das Halbfinale beginnt am Nachmittag. Kade Sterling, Tisch zwei. #sprecher:turnierleiterin #stimmung:neutral
+Das Halbfinale beginnt am Nachmittag. Kade Sterling, Tisch acht. #sprecher:turnierleiterin #stimmung:neutral
 // Spieltest Akt 4 (242): Lin, {rivale} und Nova standen danach vor der Turnierleiterin und
 // fingen das Ansprechen ab; der Fortgang klemmte. Sie gehen zurück, das Halbfinale schließt an.
 -> halbfinale_angebot
@@ -430,7 +430,7 @@ Das Halbfinale beginnt am Nachmittag. Kade Sterling, Tisch zwei. #sprecher:turni
 - ausgangCapitalArenaHalbfinale == "niederlage":
     Verloren. Aber das Turnier erlaubt eine Wiederholungspartie. #sprecher:turnierleiterin #stimmung:nachdenklich
     // Nach der vierten Niederlage spielt Kade schwächer (R9a, regeln/pflichtnachlass.ts); ohne Gerät passt das zur Geschichte.
-    // Nur 7 bis 18 Uhr: Danach sitzt er nach seinem Tagesablauf nicht mehr an Tisch zwei.
+    // Nur 7 bis 18 Uhr: Danach sitzt er nach seinem Tagesablauf nicht mehr an Tisch acht.
     { halbfinaleNiederlagen >= 4 and stunde >= 7 and stunde < 18:
         Kade setzt sich und sieht lange auf das Brett, als müsste er es erst wieder lernen. #sprecher:erzaehler #schwenk:kade
     }
@@ -443,8 +443,9 @@ Das Halbfinale beginnt am Nachmittag. Kade Sterling, Tisch zwei. #sprecher:turni
 // Roman Kapitel 63, vor der Partie: Kade ist nicht da; die vierte Karte mit goldenem Rand.
 === halbfinale_vorher ===
 ~ halbfinaleVorherGesehen = true
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 44): Kade spielt an Tisch zwei (wie Zeile 306 und 375), nicht an Tisch fünf.
-Am Nachmittag ruft die Turnierleiterin das Halbfinale aus: Tisch zwei. #sprecher:erzaehler #uhr:15 #gehe:held>15,19
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 44): Kade spielt überall am selben Tisch. Nummern nach
+// der Karte, reihenweise gezählt: Nova 1, Marcus 4, Bea 5, Kade 8, Tobias 9 (28.12.2026).
+Am Nachmittag ruft die Turnierleiterin das Halbfinale aus: Tisch acht. #sprecher:erzaehler #uhr:15 #gehe:held>15,19
 Kade Sterling gibt dir die Hand, ohne dich anzusehen. Er ist nicht unfreundlich. #sprecher:erzaehler
 Er ist nicht da. #sprecher:erzaehler #stelle:held>15,19>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 45): Kein Funkprüfer auf der Karte; die Turnierleiterin hat das Prüfgerät (runde3_vorher) und kommt an den Tisch.
@@ -561,7 +562,7 @@ Und den nicht einmal allein. #sprecher:ambrose #stimmung:lacht
 === victor ===
 {
 - ausgangCapitalArenaHalbfinale != "sieg":
-    {~Ich hab mein Gerät zu Hause gelassen. Für immer.|Wir sehen uns im Finale. Hoffentlich.|Mein Vater sitzt da oben. Er winkt nicht.} #sprecher:victor #stimmung:laechelt
+    {~Ich hab mein Gerät zu Hause gelassen. Für immer.|Wir sehen uns im Finale. Hoffentlich.|Mein Vater steht drüben am Fanshop. Er winkt nicht.} #sprecher:victor #stimmung:laechelt
     -> END
 - not vorDemFinaleGesehen: -> vor_dem_finale
 - ausgangCapitalArenaFinale == "" or ausgangCapitalArenaFinale == "abgebrochen": -> finale_angebot
@@ -793,13 +794,13 @@ Von der Tribüne sehen Novas Eltern herüber. Die Mutter hat die Hand vor dem Mu
 {
 - ausgangCapitalArenaHalbfinale == "sieg" and not halbfinaleDanachGesehen: -> halbfinale_danach
 - ausgangCapitalArenaHalbfinale == "sieg":
-    Kade sitzt bei Nova. Sie stellt ihm eine Stellung auf. #sprecher:erzaehler
+    Kade brütet über einer Stellung. Niemand flüstert ihm etwas ins Ohr. #sprecher:erzaehler
     Er sieht hin. #sprecher:erzaehler
 - vorrundeGeschafft:
     Kade Sterling sieht auf einen Punkt über deiner Schulter. Er ist nicht unfreundlich. #sprecher:erzaehler
     Er ist nicht da. #sprecher:erzaehler
 - else:
-    Ein Junge in Weiß sitzt am Rand, beide Hände auf dem Tisch. Er hält den Kopf ganz gerade. #sprecher:erzaehler
+    Ein Junge in Weiß sitzt allein am Brett, beide Hände auf dem Tisch. Er hält den Kopf ganz gerade. #sprecher:erzaehler
 }
 -> END
 

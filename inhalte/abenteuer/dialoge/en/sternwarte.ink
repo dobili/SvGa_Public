@@ -80,7 +80,7 @@ From the bench you can look far down into the canyon. The path below is just a d
 -> END
 
 === antennenmast ===
-An old antenna mast, tied down with wire. It hums softly in the wind. #sprecher:erzaehler
+An old power pole. Someone has tied an antenna to the top with wire. It hums softly in the wind. #sprecher:erzaehler
 From here Dr. Ngata's radio reaches around the world. #sprecher:erzaehler
 -> END
 
@@ -89,7 +89,7 @@ From here Dr. Ngata's radio reaches around the world. #sprecher:erzaehler
     Under the finch sign there's only dust now. #sprecher:erzaehler
     -> END
 }
-A little finch is drawn in chalk on the floor. Beneath it, behind a crate of photographic plates, stands a white boxwood pawn. #sprecher:erzaehler
+A little finch is drawn in chalk on the floor. Beneath it stands a white boxwood pawn. #sprecher:erzaehler
 ~ finchBauerGGezaehlt = true
 ~ finchFiguren = finchFiguren + 1
 ~ gibFund("finchBauerG")

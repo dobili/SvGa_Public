@@ -19,7 +19,7 @@ VAR versoehnungGesehen = false
 === schliessfach ===
 {
 - holzturmGefunden:
-    The locker stands open and empty, except for a forgotten helmet. #sprecher:erzaehler
+    The locker is empty, except for a forgotten helmet. #sprecher:erzaehler
     -> END
 - not hatLaterne:
     A locker with no name on it, the door sticks. Behind it, pitch darkness. #sprecher:erzaehler

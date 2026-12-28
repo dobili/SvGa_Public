@@ -427,7 +427,7 @@ I've got cards too. The proceeds go to the music hall. #sprecher:arceneaux #stim
 === bauzaun ===
 {
 - musikhausOffen:
-    The construction fence is gone. A new sign hangs on the music hall, and someone is playing inside. #sprecher:erzaehler #schwenk:44,35
+    The construction fence is gone. Above the door hangs a sign like the one inside, freshly painted, and the door stands open. #sprecher:erzaehler #schwenk:44,35
 - simultanGedankt and nadelDesertSprings > 0:
     // Befund des Autors (27.12.2026): Sobald der Saal fertig ist, steht auch außen das hergerichtete Haus ohne Bauzaun
     // (Fassung port-delacroix-aussen-musikhaus-neu.json); das Schild fehlt noch, bis der Held es aufhängt.

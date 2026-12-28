@@ -80,7 +80,7 @@ Es ist angenehm. #sprecher:ambrose #stimmung:still
 
 === tafel ===
 {wegDelacroixDesertTafelBestanden:
-    Auf dem Wanderschild hat jemand mit Kreide einen kleinen Kaktus gemalt. Darunter: „Gelöst“. #sprecher:erzaehler
+    Unter dem Kreidekaktus auf dem Wanderschild steht jetzt: „Gelöst“. #sprecher:erzaehler
     -> END
 }
 // Nach einem Fehlversuch (Rückmeldung nach dem Ergebnis, 19.11.2026; vorher bot sich die Tafel
@@ -104,7 +104,7 @@ Am Fahrplan: Wüstenzug nach Port Delacroix. Der nächste Zug nimmt {reisenZuDri
 // Kapitel 41 (Roman): Mira spielt gegen sich selbst und opfert die Dame. Ambrose merkt, wie er
 // klingt (wie vor dem Tablet), und entschuldigt sich. Musik: Miras Motiv; Echo auf den Stimmen.
 {miraSteinGesehen:
-    Der flache Stein ist leer. Im Staub sieht man noch die Abdrücke eines Bretts. #sprecher:erzaehler
+    Der flache Stein ist leer. Mira hat ihr Brett mitgenommen. #sprecher:erzaehler
     -> END
 }
 ~ miraSteinGesehen = true
@@ -167,11 +167,11 @@ Sie klemmt das Brett unter den Arm und läuft barfuß über den heißen Sand dav
     Durch den Felsbogen pfeift der Wind. Weiter unten im Canyon steht die alte Eisenbahnbrücke. #sprecher:erzaehler
     -> END
 - not miraSteinGesehen:
-    Der Felsbogen wirft einen kurzen Schatten. Es ist noch früh am Tag. #sprecher:erzaehler
+    Der Felsbogen steht still da. Ein Tor ohne Mauer. #sprecher:erzaehler
     Hinten im Canyon klappern Figuren. #sprecher:erzaehler
     -> END
 - not brueckeHollowayGesehen:
-    Der Felsbogen wirft einen kurzen Schatten. Er leuchtet erst am Abend, hat Mrs. Holloway gesagt. #sprecher:erzaehler
+    Der Felsbogen steht still da. Zum Leuchten fehlt ihm die tiefe Sonne. #sprecher:erzaehler
     Bis dahin braucht sie Hilfe, hinten am Canyonpfad. #sprecher:erzaehler
     -> END
 }
@@ -313,7 +313,7 @@ Zwischen zwei Steinen liegt eine Eidechsenhaut, dünn wie Papier und ganz heil. 
 {nietenCanyonGefunden: -> nieten_ambrose}
 ~ nietenCanyonGefunden = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 12): Die Brücke liegt nicht unter dem Bogen und überspannt einen Einschnitt, keine Schlucht.
-Eine Brücke führt über einen Einschnitt im Fels. Schwarzes Eisen, lauter Dreiecke. #sprecher:erzaehler #schwenk:dd6Bruecke1879
+Eine Brücke führt über einen Einschnitt im Fels. Rotes Eisen, lauter Dreiecke. #sprecher:erzaehler #schwenk:dd6Bruecke1879
 Auf jeder Niete, klein und sauber: J. H. #sprecher:erzaehler #bild:platte_1879
 Am Pfeiler, eingegossen in eine Platte: 1879. #sprecher:erzaehler
 ~ gibFund("nietenCanyonbruecke")
@@ -445,7 +445,7 @@ Unter seinem Fuß ist ein Feld eingebrannt. #sprecher:erzaehler
     ~ sternwarteOffen = true
     Die Laterne zeigt den schmalen Pfad zwischen dem Geröll. Oben auf der Felsnase schimmert eine weiße Kuppel. #sprecher:erzaehler
 - not versoehnungGesehen:
-    Geröll liegt quer über dem Pfad nach oben. Mit dem Streit im Kopf willst du hier nicht klettern. #sprecher:erzaehler
+    Geröll liegt auf dem Pfad nach oben. Mit dem Streit im Kopf willst du hier nicht klettern. #sprecher:erzaehler
 - else:
     Der Pfad zur Felsnase führt steil zwischen Geröll hinauf, und oben wird es Nacht. Ohne Licht für den Rückweg ist das zu gefährlich. #sprecher:erzaehler
 }

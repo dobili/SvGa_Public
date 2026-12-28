@@ -794,7 +794,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_herr_lorenz_erst ===
 ~ getroffenBotHerrLorenz = true
-Ein alter Mann in Gummistiefeln schaut prüfend um sich, als suche er Risse. #sprecher:erzaehler
+Ein alter Mann mit weißem Bart schaut prüfend um sich, als suche er Risse. #sprecher:erzaehler
 Lorenz. Deichwärter. Ich sehe nach, ob alles hält. #sprecher:botHerrLorenz #stimmung:laechelt
 Am Brett genauso. Jede Figur sicher, jeder Bauer gedeckt. Ein Loch im Deich, und das Meer ist drin. #sprecher:botHerrLorenz #stimmung:laechelt
 Von selbst passiert bei mir nichts. Wer gewinnen will, muss mich aus der Ruhe bringen. Das hat lange keiner geschafft. #sprecher:botHerrLorenz #stimmung:laechelt

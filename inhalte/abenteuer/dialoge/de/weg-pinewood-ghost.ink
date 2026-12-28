@@ -165,7 +165,7 @@ An der Tür der Tankstelle steht in Kreide: „Hier spielt nachts ein Gespenst S
 === greifarm_start ===
 ~ z1Gesehen = true
 Vor einem Tisch mit Brett steht ein Greifarm mit dem Logo von Perfect Move. Ein Kabel führt hinauf zum Solarpaneel. #sprecher:erzaehler
-Auf seinem kleinen Bildschirm leuchtet: „Prototyp Z-1. Bereit. Weiß beginnt.“ #sprecher:erzaehler
+An seinem Sockel leuchtet eine Schrift: „Prototyp Z-1. Bereit. Weiß beginnt.“ #sprecher:erzaehler
 Darunter springt eine Uhr an: fünf Minuten für jede Seite, drei Sekunden je Zug. Eine Maschine wartet nicht gern. #sprecher:erzaehler
 -> greifarm_angebot
 

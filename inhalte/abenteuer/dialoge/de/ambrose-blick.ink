@@ -594,7 +594,7 @@ Sie haben sich nicht verändert. Dieselbe Würde, dieselbe schlechte Laune. #spr
 === blick_wegSiliconDelacroix_faehre_schornstein ===
 {ambroseFehlt(): -> END}
 Ein Schiff! Planken unter den Füßen, Wind von vorn. Fürwahr, das habe ich vermisst. #sprecher:ambrose #stimmung:laechelt
-Der Schornstein raucht kaum, und nirgends dreht sich ein Rad. Sie fährt wie von Geisterhand, und ich war es nicht. #sprecher:ambrose #stimmung:lacht
+Kein Segel, kein Rauch, und nirgends dreht sich ein Rad. Sie fährt wie von Geisterhand, und ich war es nicht. #sprecher:ambrose #stimmung:lacht
 * [Wirst du seekrank? #gedanke]
     Früher nie. Und jetzt fehlt mir der Magen dafür, was die Sache vereinfacht. #sprecher:ambrose #stimmung:lacht
 * [Sie hat einen Motor. #gedanke]
@@ -749,7 +749,7 @@ Riech nur. Leder, Leim und Staub: So riecht ein Gedanke, den jemand aufgehoben h
 
 === blick_desertSprings_garage_reifenstapel ===
 {ambroseFehlt(): -> END}
-Ein Schachclub zwischen Ölfässern und einem Wagen ohne Räder. Ich habe schon vornehmer gespielt. #sprecher:ambrose #stimmung:lacht
+Ein Schachclub zwischen Ölfässern und einem Wagen, der nicht fährt. Ich habe schon vornehmer gespielt. #sprecher:ambrose #stimmung:lacht
 Aber selten ehrlicher. Wer auf einem Reifenstapel trainiert, meint es ernst. #sprecher:ambrose #stimmung:laechelt
 * [Schach geht überall. #gedanke]
     Überall, wo zwei Leute und ein Brett Platz haben. Den Rest haben wir uns nur eingeredet. #sprecher:ambrose #stimmung:friedlich
@@ -794,8 +794,8 @@ Unten Sand, hier schon Erde. Wir wechseln die Jahreszeit zu Fuß. #sprecher:ambr
     Atme für mich mit. Dann hat wenigstens einer von uns etwas von der guten Luft. #sprecher:ambrose #stimmung:lacht
 * [Es wird kühler. #gedanke]
     Gut so. Ein kühler Kopf rechnet weiter, heißt es. Ich habe es nie ausprobiert. #sprecher:ambrose #stimmung:lacht
-* [Was ist das Gitter in der Straße? #gedanke]
-    Ein Zaun, der liegt, statt zu stehen. Die Kühe trauen sich nicht hinüber. Ich übrigens auch kaum. #sprecher:ambrose #stimmung:laechelt
+* [Wozu ist das Tor an der Straße? #gedanke]
+    Für Kühe, und es steht offen. Entweder sind sie sehr höflich, oder sie sind längst fort. #sprecher:ambrose #stimmung:laechelt
 - -> END
 
 === blick_hochebene_felsentuerme_pferde ===
@@ -836,7 +836,7 @@ Und dort hängt ein Zimmer an einem Draht und fährt den Berg hinauf. Ich sehe e
 
 === blick_summitCity_bergladen_seile ===
 {ambroseFehlt(): -> END}
-Seile, Haken, Laternen. Die Leute hier rüsten sich für einen Berg wie wir uns für ein Turnier. #sprecher:ambrose #stimmung:laechelt
+Seile, Haken, Helme. Die Leute hier rüsten sich für einen Berg wie wir uns für ein Turnier. #sprecher:ambrose #stimmung:laechelt
 Nur dass der Berg nie aufgibt. Ein unangenehmer Gegner. #sprecher:ambrose #stimmung:nachdenklich
 * [Der Berg macht auch keine Fehler. #gedanke]
     Dann ist er ein schlechter Lehrer. Von Fehlerlosen lernt man nur das Staunen. #sprecher:ambrose #stimmung:nachdenklich
@@ -989,8 +989,8 @@ Telegrafenmasten. Sieh an, ein Stück von meiner Welt, das stehen geblieben ist.
 Über solche Drähte liefen Nachrichten schneller als jedes Pferd. Wir hielten es für Zauberei. #sprecher:ambrose #stimmung:nachdenklich
 * [Heute geht das ohne Draht. #gedanke]
     Ich weiß, ich weiß. Der Telegraf ohne Draht. Lass einem alten Mann seine Masten. #sprecher:ambrose #stimmung:lacht
-* [Da liegt ein alter Planwagen. #gedanke]
-    Mit so einem zog man nach Westen, Woche um Woche. Jedes Rad war ein Gebet. #sprecher:ambrose #stimmung:nachdenklich
+* [Wie ist man damals gereist? #gedanke]
+    Im Planwagen, nach Westen, Woche um Woche. Jedes Rad war ein Gebet. #sprecher:ambrose #stimmung:nachdenklich
 * [Du bist stiller als sonst. #gedanke]
     Die Straße kommt mir bekannt vor, {held}. Lass mich einen Augenblick mit ihr allein. #sprecher:ambrose #stimmung:still
 - -> END
@@ -1131,7 +1131,7 @@ Dort drüben verkaufen sie Andenken an ein Turnier, das noch gar nicht vorbei is
 
 === blick_bayou_steg_zypressen ===
 {ambroseFehlt(): -> END}
-Zypressen bis zu den Knien im Wasser, Seerosen, und irgendwo quakt etwas Beleidigtes. Der Bayou. #sprecher:ambrose #stimmung:friedlich
+Zypressen mit Bärten aus Moos, Seerosen, und irgendwo quakt etwas Beleidigtes. Der Bayou. #sprecher:ambrose #stimmung:friedlich
 Als Junge hat man mir verboten herzukommen. Also kam ich jede Woche. #sprecher:ambrose #stimmung:lacht
 * [Gibt es hier Alligatoren? #gedanke]
     Gewiss. Sie liegen da wie Baumstämme und warten. Niemand spielt geduldiger als sie. #sprecher:ambrose #stimmung:laechelt
@@ -1267,7 +1267,7 @@ Die Alligatoren müssen sehr beleidigt sein. #sprecher:ambrose #stimmung:lacht
 Ein Zimmer, das die Treppe steigt, damit man selbst es nicht muss. Und es spielt Musik dazu, falls man sich fürchtet. #sprecher:ambrose #stimmung:ueberrascht
 * [Fürchtest du dich? #gedanke]
     Ich bin ein Geist in einem fahrenden Schrank. Die Frage ist, wer sich vor wem fürchtet. #sprecher:ambrose #stimmung:lacht
-* [Acht Stockwerke in zehn Sekunden. #gedanke]
+* [Vierzig Stockwerke in zehn Sekunden. #gedanke]
     So schnell ist bei uns niemand aufgestiegen, nicht einmal im Rang. Und Musik gab es auch keine. #sprecher:ambrose #stimmung:lacht
 - -> END
 
@@ -1522,8 +1522,8 @@ Bei uns kam das Pferd in den Stall und der Gast an den Tisch. Hier schlafen beid
     Ein kurzes Wort für ein langes Haus. Es passt. #sprecher:ambrose #stimmung:laechelt
 * [Hier kennt keiner den anderen. #gedanke]
     An der Straße ist das eine Gnade. Man erzählt sich mehr, wenn man sich nie wiedersieht. #sprecher:ambrose #stimmung:nachdenklich
-* [Die Türen sehen alle gleich aus. #gedanke]
-    Dann merk dir die Nummer. Ich bin einmal im falschen Zimmer aufgewacht, und es war dem Herrn dort nicht recht. #sprecher:ambrose #stimmung:lacht
+* [Jede Tür hat eine andere Farbe. #gedanke]
+    Dann merk dir deine. Ich bin einmal im falschen Zimmer aufgewacht, und es war dem Herrn dort nicht recht. #sprecher:ambrose #stimmung:lacht
 - -> END
 
 === blick_jahrmarkt_festplatz_karussell ===

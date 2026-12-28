@@ -195,7 +195,7 @@ Auf dem Boden glänzt ein Anstecker: „ZERO – Spiel wie die Zukunft.“ #spre
 // Kapitel 30: Der Stöpsel liegt in der Mitte der Brücke; der Held steckt ihn ein, ohne zu wissen,
 // warum. Ambrose sagt nichts dazu (er freut sich auf die Stadt).
 {ohrstoepselGefunden:
-    Auf dem Glas ist nichts mehr. Unter dir fließen die Lichter der Autobahn. #sprecher:erzaehler
+    Unter der Bank ist nichts mehr, nur Glas. #sprecher:erzaehler
     -> END
 }
 Unter einer Bank auf der Brücke liegt etwas auf dem Glas. Klein, hautfarben, wie ein Kieselstein, ein Ohrstöpsel. #sprecher:erzaehler
@@ -414,7 +414,7 @@ Auf der Werbetafel am Stadtrand dreht sich ein gläserner König, dann erscheint
 }
 {not testteamBrueckeGesehen:
     ~ testteamBrueckeGesehen = true
-    Am Weg steht ein Klapptisch. {testteamStand >= 1:Um ihn herum die drei aus dem Zedernwald, in denselben weißen Westen.|Um ihn herum drei in weißen Westen, auf jeder ein kleines silbernes Logo.} #sprecher:erzaehler
+    Am Weg steht ein Klapptisch. {testteamStand >= 1:Um ihn herum die drei aus dem Zedernwald, mit denselben silbernen Abzeichen.|Um ihn herum drei Jugendliche, jeder mit einem kleinen silbernen Abzeichen.} #sprecher:erzaehler
     Testfeld Glasbrücke. Zutritt nach einer Stellung. #sprecher:zoe #stimmung:laechelt
     Die ersten vier Züge kennst du. Ab dem fünften spiele ich meine eigene Variante. Das ist die Aufgabe. #sprecher:imani #stimmung:nachdenklich
 }
@@ -488,7 +488,7 @@ Wärm dich noch mal auf, dann gehen wir live. Ich bin hier, bis der Akku leer is
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === kiki_unterwegs ===
-{ablauf == "nacht": Kiki sitzt vor der Raststätte auf einer Bank, die Kopfhörer auf den Ohren, und scrollt durch die Kommentare.|Kiki sitzt auf einer Bank an der Glasbrücke, das Ringlicht zusammengeklappt neben sich, und trinkt eine Limo.} #sprecher:erzaehler
+{ablauf == "nacht": Kiki sitzt vor der Raststätte auf einer Bank, die Kopfhörer auf den Ohren, und scrollt durch die Kommentare.|Kiki sitzt auf einer Bank an der Glasbrücke, die Kopfhörer um den Hals, und trinkt eine Limo.} #sprecher:erzaehler
 Stream ist aus. Der Chat schläft. Fast. #sprecher:kiki #stimmung:lacht
 -> END
 

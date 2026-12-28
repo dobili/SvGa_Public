@@ -90,7 +90,7 @@ The dirt road beside the tracks ends at a red-brick station. It starts to rain. 
 ~ ankunftRivertonGesehen = true
 // Ab hier regelt orte.json (riverton.begleiter), wo Juno mitgeht; in Maple Falls ist sie wieder zu Hause.
 ~ begleiter = ""
-Riverton smells of rain on stone. Beyond the park, brick row houses, red and sooty. #sprecher:erzaehler #schwenk:rv01ReihenhausZiegel
+Riverton smells of rain on stone. Along the street, narrow row houses, one of them brick, red and sooty. #sprecher:erzaehler #schwenk:rv01ReihenhausZiegel
 Somewhere a bus honks. Someone shouts across the street for an Earl. #sprecher:erzaehler
 Two kinds of music come out of two windows and argue. #sprecher:erzaehler
 I was born here. Well, almost. #sprecher:juno #stimmung:froh #schwenk:held
@@ -162,7 +162,7 @@ Back onto the dirt road along the railroad embankment. The train would be faster
 {schuppenOffen:
     The shed door squeaks on its hinges. #sprecher:erzaehler
 - else:
-    A wooden shed behind the closed workshop. A rusty padlock keeps the door shut. #sprecher:erzaehler
+    A wooden shed next to the closed workshop. The door is locked. #sprecher:erzaehler
 }
 -> END
 
@@ -182,12 +182,12 @@ Back onto the dirt road along the railroad embankment. The train would be faster
 // Kapitel 20: Der Wandel trifft nicht nur das Schach (Räder kommen jetzt im Karton aus dem
 // Handyladen); ihr Mann lebt nicht mehr. Juno fragt, weil sie mit jedem redet.
 ~ albescuGetroffen = true
-Behind the park, a workshop with its shutter pulled down: “Albescu. Bicycles. Same-day repair.” The letters are peeling. #sprecher:erzaehler
+Behind the park, a workshop with its shutter half down. “Albescu Bikes,” it says above the door. #sprecher:erzaehler
 In front of it a woman sits on a stool, her broom leaning against her knees, watching the wind push {wetter == "schnee":the snow|the leaves} across the square. #sprecher:erzaehler
 Juno asks the way to a shop she isn't even looking for. The woman rests her chin on the broom handle. #sprecher:erzaehler
 I closed in the spring. People order their bikes at the phone store now. #sprecher:albescu #stimmung:bitter
 You type in a number, and three days later a box shows up. #sprecher:albescu #stimmung:bitter
-Out back in the shed, everything is still the way my husband left it. I can't get in. #sprecher:albescu #stimmung:bitter
+Next door in the shed, everything is still the way my husband left it. I can't get in. #sprecher:albescu #stimmung:bitter
 * [“Why not?”]
 * [Listen]
 - The key. He always kept it on his fishing vest. #sprecher:albescu #stimmung:nachdenklich
@@ -223,7 +223,7 @@ Mrs. Albescu goes ahead into the shed. #sprecher:erzaehler #gehe:albescu>schuppe
 {
 - endeAkt3Gesehen:
     Mrs. Albescu waves a wrench. #sprecher:erzaehler
-    I painted a sign: “Same-day repair.” It's still drying. #sprecher:albescu #stimmung:froh
+    My new sign is drying inside: “Same-day repair.” #sprecher:albescu #stimmung:froh
     Chain slipping? Come here. #sprecher:albescu #stimmung:froh
 - nadelIronwood > 0:
     In front of the workshop a bike stands upside down. Mrs. Albescu sits on a stool in front of it, turning the chain. #sprecher:erzaehler
@@ -339,7 +339,7 @@ Games run on {nadelIronwood >= 1:the unbroken screens|every screen}, move after 
 ~ eliGesehen = true
 {
 - endeAkt3Gesehen:
-    Today Eli is playing at the wooden table by the bridge. {ausgangCapitalArenaFinale == "":Yesterday he sat at the screen; both are fine.|He doesn't miss the screen.} #sprecher:erzaehler
+    Today Eli is playing at the wooden table by the bridge. {ausgangCapitalArenaFinale == "" and nadelDesertSprings < 1:Yesterday he sat at the screen; both are fine.|He doesn't miss the screen.} #sprecher:erzaehler
 - nadelIronwood > 0:
     Eli sits off to the side by the bridge, looking over at the board on the wooden table. He says nothing. #sprecher:erzaehler
     He doesn't leave, either. #sprecher:erzaehler
@@ -400,7 +400,7 @@ A tin sign hangs at the landing: “Barge Ashford Belle: Riverton – Lockport �
     * [Stay here]
         -> END
 - else:
-    A boat is tied up at the landing, but nobody is on board. Nobody has announced anything. #sprecher:erzaehler
+    The landing is empty. Nobody has announced anything. #sprecher:erzaehler
     -> END
 }
 

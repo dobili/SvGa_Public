@@ -180,7 +180,7 @@ Before the clouds come in? #sprecher:sol #stimmung:laechelt
         A saying card from the same series as your Pointer. You say the saying yourself, that's your business, not mine. #sprecher:ambrose #stimmung:laechelt
     }
 }
-{tageszeit == "abend" or tageszeit == "nacht":Another one? There's still time before it's all the way dark.|Another one? The sun will hold a while longer.} #sprecher:sol #stimmung:laechelt
+{tageszeit == "abend" or tageszeit == "nacht":Another one? There's still time before it's all the way dark.|{wetter == "schnee":Another one? There's time before the next flurry.|Another one? The sun will hold a while longer.}} #sprecher:sol #stimmung:laechelt
 + [“Another one.”]
     ~ beginnePartie("summitCity.sol")
     -> END
@@ -374,8 +374,8 @@ Another one with the dragon? The boards stay out until midnight. #sprecher:sol #
     -> END
 
 === drachenfest_alltag ===
-{~A forgotten piece with wings lies by the dragon fountain.|A marmot sits on the rim of the fountain, whistling.|The pennants from the festival are still up. At the fountain, a father is explaining the dragon to his son.} #sprecher:erzaehler
-+ {stunde >= 10 and stunde < 21 and not (saison == "winter" and abschiedGesehen and solKarteGegeben)} [Play a game with the dragon at the festival table]
+{~A forgotten piece with wings lies by the dragon fountain.|{wetter == "schnee":Snow lies on the rim of the fountain. The dragon is wearing a white cap.|A marmot sits on the rim of the fountain, whistling.}|The pennants from the festival are still up. At the fountain, a father is explaining the dragon to his son.} #sprecher:erzaehler
++ {stunde >= 10 and stunde < 21 and (stunde >= 18 or not drachenfestVorbei) and not (saison == "winter" and abschiedGesehen and solKarteGegeben)} [Play a game with the dragon at the festival table]
     -> drachenfest_angebot
 + [Move on]
     -> END
@@ -389,7 +389,7 @@ The mountain road winds down toward the desert. #sprecher:erzaehler
 === weg_hochebene ===
 // Seit dem 15.11.2026 beginnt der Weg zur Hochebene am Westrand der Alm statt an der Bergstraße
 // (Weltpuzzle: der Abzweig kreuzte sonst den Weg zu den Geysiren).
-At the western edge of the alpine meadow the paving turns to gravel. A sign: “High Plateau. School and Workshop, 3 miles.” #sprecher:erzaehler #schwenk:schildSchule
+At the western edge of the alpine meadow the paving turns to gravel. From here the way leads up to the high plateau, to the school and the workshop. #sprecher:erzaehler
 Red rock towers, and falcons circling above them. #sprecher:erzaehler
 -> END
 

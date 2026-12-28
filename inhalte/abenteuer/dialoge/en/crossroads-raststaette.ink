@@ -207,7 +207,7 @@ Your phone buzzes. Mae: “Up the long-distance trail to the shelter hut, from t
 // Kapitel 53, Schluss: erst, wenn {held} draußen alle gesprochen hat.
 === kaffeehaus ===
 ~ kaffeehausGesehen = true
-It turns into a long evening, at a table made of four tables, among people from eight towns. You know every one of them. #sprecher:erzaehler #musik:crossroads #geraeusch:kaffeehaus
+It turns into a long evening, at the long variants table, among people from eight towns. You know every one of them. #sprecher:erzaehler #musik:crossroads #geraeusch:kaffeehaus
 You know how each of them plays. What each one overlooks. #sprecher:erzaehler
 What each one can do that you never will. #sprecher:erzaehler
 {not lagerfeuerGesehen: In between, your phone buzzes. Mae: “The firewood is ready. When are you coming to camp?” #sprecher:erzaehler #klang:handy}

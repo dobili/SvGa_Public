@@ -98,7 +98,7 @@ Ein Schild aus einem halben Baumstamm: „Pinewood Camp. Schach, Schwimmen, Schl
 Kinder aus dem ganzen Staat sind hier. Ein paar davon kennst du. #sprecher:erzaehler #bild:aus
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Die Marshmallow-Maschine steht jetzt auf der Karte (rq12MarshmallowMaschine, 30,17).
 Dex zeigt auf seine Maschine, die Marshmallows von selbst dreht. Sie funktioniert fast. #sprecher:erzaehler #schwenk:rq12MarshmallowMaschine
-Mae hat ihr Teleskop dabei. Lou hat Muscheln im Haar und einen Plan. #sprecher:erzaehler #schwenk:mae
+Mae hat ihre Sternkarte dabei. Lou hat Muscheln im Haar und einen Plan. #sprecher:erzaehler #schwenk:mae
 Die kennen sich alle seit einer Woche. Mae hat allen die Sterne erklärt. #sprecher:juno #stimmung:froh
 Ich brauch ein zweites Tagebuch. #sprecher:juno #stimmung:froh
 -> END
@@ -348,7 +348,7 @@ Du wünschst dir etwas und weißt, dass es nicht in Erfüllung geht. Das ist in 
     Am Feuer ist es still. Dex und Mae schlafen noch, das Tandem muss warten. #sprecher:erzaehler
     -> END
 }
-Sam winkt mit einem Springer. Dex und Mae sitzen schon am zweiten Brett. #sprecher:erzaehler #gehe:sam>held
+Sam winkt mit einem Springer. Dex und Mae sind schon eingeteilt, fehlt nur noch ihr. #sprecher:erzaehler #gehe:sam>held
 Noch eine Runde Tandem? Ich nehm das Brett neben dir. #sprecher:sam #stimmung:froh
 {not abschiedGesehen:
     Gib Sam, was er braucht. Tandem gewinnt man zu zweit. #sprecher:ambrose #stimmung:laechelt
@@ -494,7 +494,7 @@ Willst du sie sehen? Achte darauf, was Slick nicht sieht. #sprecher:tamsin #stim
     ~ kioskGesehen = true
     Am Kiosk des Camps gibt es Brötchen, eine alte Waage und einen Zettel: „Limo 5, Marshmallows 5. Für Bären nichts.“ #sprecher:erzaehler
 - else:
-    Der Kiosk des Camps. Ezra hat einen Zettel hingehängt: „Bin am See. Geld in die Dose.“ #sprecher:erzaehler
+    Der Kiosk des Camps. An der Markise hängt ein Zettel: „Geld in die Dose, bitte.“ #sprecher:erzaehler
 }
 ~ oeffneLaden("pinewoodCamp.kiosk")
 -> END

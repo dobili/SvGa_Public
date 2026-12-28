@@ -127,7 +127,7 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
     -> END
 }
 ~ pruittGetroffen = true
-Etwas piept. Hinter dem Saloon kommt ein alter Mann mit breitem Hut hervor und schwenkt ein Gerät an einer Stange über den Boden. #sprecher:erzaehler #klang:metalldetektor
+Etwas piept. Neben dem Planwagen schwenkt ein alter Mann mit breitem Hut ein Gerät an einer Stange über den Boden. #sprecher:erzaehler #klang:metalldetektor
 Hufnagel. Der dreiundvierzigste diese Woche. #sprecher:pruitt #stimmung:laechelt
 Besuch! Ich hab seit April keinen gehabt. #sprecher:pruitt #stimmung:froh
 Pruitt. Ich bin die Einwohnerzahl. #sprecher:pruitt #stimmung:froh
@@ -206,7 +206,7 @@ Ein Überlandbus hält an der Haltestelle am Ende der Hauptstraße, an der sonst
 // Abschluss der Grabsequenz (Eilbefund 15.12.2026): Dialog der wartenden Figur ghostTown.victorBus und
 // Ziel des Steins, sobald der Bus da war. Startet die Sequenz nie neu; setzt grabGesehen am Ende.
 ~ grabBusGekommen = true
-Am Zaun wartet {rivale}, mit Rucksack und einem kleinen alten Buch. {rv_Er} hebt die Hand, ein wenig steif, wie jemand, der das Winken noch übt. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
+An der Haltestelle wartet {rivale}, mit Rucksack und einem kleinen alten Buch. {rv_Er} hebt die Hand, ein wenig steif, wie jemand, der das Winken noch übt. #sprecher:erzaehler #gehe:victorBus>50,23 #schwenk:victorBus
 Ich bin im Saloon. #sprecher:victor #stimmung:nachdenklich
 {rv_Er} geht in den Saloon. #sprecher:erzaehler #gehe:victorBus>saloonTuer>nebenbei #schwenk:held
 ~ grabGesehen = true

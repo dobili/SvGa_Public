@@ -55,7 +55,10 @@ ORTE: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bist die Akademie\b"), "siliconBay.akademie"),
     (re.compile(r"\bim Saloon\b|\bhat Mr\. Pruitt den Saloon\b"), "ghostTown.saloon"),
     (re.compile(r"\bdraußen am Brunnen\b"), "siliconBay.aussen"),
-    (re.compile(r"\bvor der Hütte\b|\bstellt Ward die Schneeschuhe an den Ofen\b"), "summitCity.huette"),
+    (
+        re.compile(r"\bvor der Hütte\b|\bstellt Ward die Schneeschuhe in der Hütte an den Kamin\b"),
+        "summitCity.huette",
+    ),
     (re.compile(r"\bstehst du wieder am Bahnhof\b"), "desertSprings.aussen"),
     (re.compile(r"\bDas Camp liegt zwischen den Bäumen\b"), "pinewoodCamp.aussen"),
     *(

@@ -317,7 +317,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_ole_erst ===
 ~ getroffenBotOle = true
-Ein Mann mit nassen Hosenbeinen trägt ein Paddel über der Schulter. #sprecher:erzaehler
+Ein Mann mit nassen Hosenbeinen sieht nach seinem Boot. #sprecher:erzaehler
 Ole! Sonst verleihe ich Kanus im Pinewood Camp. Außerhalb der Saison fahre ich Gäste durch die Kanäle von Port Delacroix. Eine Partie gibt es gratis dazu. #sprecher:botOle #stimmung:laechelt
 Ich gehe nach vorn und greife den König an. Nicht wild, genau. Wie beim Paddeln: Jeder Schlag sitzt. #sprecher:botOle #stimmung:laechelt
 Mein Mut ist gerechnet, nicht geraten. #sprecher:botOle #stimmung:laechelt
@@ -612,7 +612,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_arjun_erst ===
 ~ getroffenBotArjun = true
-Ein junger Mann mit braunem Dutt und großer Brille im grünen Karohemd tippt mit dem Finger einen schnellen Takt {amplatz:auf die Theke|in die Luft}. #sprecher:erzaehler
+Ein junger Mann mit braunem Dutt und großer Brille im grünen Karohemd tippt mit dem Finger einen schnellen Takt {amplatz:auf den Schreibtisch|in die Luft}. #sprecher:erzaehler
 Arjun. Ich funke. Kurz, lang, kurz. Ich spiele Fernpartien mit Leuten, die ich nie gesehen habe. #sprecher:botArjun #stimmung:laechelt
 Ich rechne Taktik wie eine Maschine. Fast nie ein Fehler. #sprecher:botArjun #stimmung:laechelt
 Meine einzige Schwäche: Ich mag es, wenn es scharf wird. Dann rechne ich manchmal einen Zug zu weit. #sprecher:botArjun #stimmung:laechelt

@@ -424,12 +424,12 @@ We'll leave Dot's car behind the diner, she'll pick it up there. We're walking u
 {
 - tageszeit == "morgen":
     {buckGetroffen:Buck|A man with a toothpick} is standing by the pumps at the gas station, watching the numbers. #sprecher:erzaehler
-    Gas first, then chess. From nine the board's on the hood. #sprecher:buck #stimmung:laechelt
+    Gas first, then chess. From nine I play. #sprecher:buck #stimmung:laechelt
 - tageszeit == "tag":
     {buckGetroffen:Buck|A man with a toothpick} is standing at the fridge in the gas station shop, holding a cold bottle to the back of his neck. #sprecher:erzaehler
-    Midday heat. At one the board's back outside. #sprecher:buck #stimmung:lacht
+    Midday heat. At one I'm playing outside again. #sprecher:buck #stimmung:lacht
 - else:
     {buckGetroffen:Buck|A man with a toothpick} is standing outside the diner, chewing on his toothpick. #sprecher:erzaehler
-    Done for the day. The board sleeps in the pickup. Tomorrow at nine again. #sprecher:buck #stimmung:laechelt
+    Done for the day. The board stays on the hood, nobody steals here. Tomorrow at nine again. #sprecher:buck #stimmung:laechelt
 }
 -> END

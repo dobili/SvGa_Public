@@ -202,7 +202,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has rarely be
 
 === bot_lars_erst ===
 ~ getroffenBotLars = true
-{amplatz:A man in a work jacket brushes stone dust off his sleeves and nods to you.|A man in a work jacket brushes stone dust off his sleeves and looks over at you.} #sprecher:erzaehler
+{amplatz:A man brushes stone dust off his sleeves and nods to you.|A man brushes stone dust off his sleeves and looks over at you.} #sprecher:erzaehler
 Lars, foreman. I make sure every stone falls where it should. #sprecher:botLars #stimmung:laechelt
 At the board I'm balanced and patient. I make no big plans and no big mistakes. #sprecher:botLars #stimmung:nachdenklich
 My twin brother Holger has the barn on the canal path. I'm one minute older. I tell him so every time. #sprecher:botLars #stimmung:lacht

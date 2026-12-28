@@ -1814,7 +1814,7 @@
           "von": 8,
           "bis": 9,
           "karte": "desertSprings.aussen",
-          "feld": [36, 7],
+          "feld": [43, 18],
           "tut": "steht"
         },
         {
@@ -2527,7 +2527,7 @@
           "von": 7,
           "bis": 8,
           "karte": "desertSprings.aussen",
-          "feld": [2, 17],
+          "feld": [6, 21],
           "tut": "steht"
         },
         {
@@ -3199,7 +3199,7 @@
           "von": 5,
           "bis": 9,
           "karte": "summitCity.bergladen",
-          "feld": [9, 5],
+          "feld": [2, 6],
           "tut": "steht"
         },
         {
@@ -3958,7 +3958,7 @@
           "von": 12,
           "bis": 13,
           "karte": "hochebene.schule",
-          "feld": [8, 29],
+          "feld": [32, 29],
           "tut": "steht"
         },
         {
@@ -4232,6 +4232,15 @@
         }
       ],
       "bloecke": [
+        {
+          "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "portDelacroix.musikhaus",
+          "feld": [6, 9],
+          "tut": "steht",
+          "wenn": "musikhausOffen und nadelPortDelacroix >= 1"
+        },
         {
           "art": "arbeit",
           "von": 7,
@@ -4761,6 +4770,15 @@
       "bloecke": [
         {
           "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "portDelacroix.musikhaus",
+          "feld": [11, 5],
+          "tut": "steht",
+          "wenn": "musikhausOffen und nadelPortDelacroix >= 1"
+        },
+        {
+          "art": "freizeit",
           "von": 7,
           "bis": 9,
           "karte": "portDelacroix.kaffeeladen",
@@ -4897,7 +4915,7 @@
           "von": 7,
           "bis": 9,
           "karte": "desertSprings.aussen",
-          "feld": [45, 19],
+          "feld": [51, 32],
           "tut": "steht"
         },
         {
@@ -5503,6 +5521,15 @@
       "bloecke": [
         {
           "art": "freizeit",
+          "von": 18,
+          "bis": 21,
+          "karte": "portDelacroix.musikhaus",
+          "feld": [12, 9],
+          "tut": "steht",
+          "wenn": "musikhausOffen und nadelPortDelacroix >= 1"
+        },
+        {
+          "art": "freizeit",
           "von": 7,
           "bis": 8,
           "karte": "portDelacroix.aussen",
@@ -6012,7 +6039,7 @@
           "von": 8,
           "bis": 10,
           "karte": "summitCity.bergladen",
-          "feld": [11, 7],
+          "feld": [5, 4],
           "tut": "steht"
         },
         {
@@ -6540,7 +6567,7 @@
           "von": 8,
           "bis": 9,
           "karte": "summitCity.bergladen",
-          "feld": [2, 8],
+          "feld": [6, 7],
           "tut": "steht"
         },
         {

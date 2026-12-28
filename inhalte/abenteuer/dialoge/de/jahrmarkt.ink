@@ -80,11 +80,11 @@ Sag Darlene, die Zuckerwatte geht aufs Haus. Und für dich ist auch was drin. #s
 // ---------------------------------------------------------------- Ansehen
 
 === riesenrad ===
-{~Das Riesenrad dreht sich langsam. Von ganz oben sieht man die Kreuzung und die Prärie bis zum Horizont.|Eine Gondel schaukelt im Wind. Darin sitzt ein Paar und teilt sich eine Zuckerwatte.|Am Abend leuchten die Speichen des Riesenrads in allen Farben.} #sprecher:erzaehler
+{~Das Riesenrad dreht sich langsam. Von ganz oben sieht man die Kreuzung und die Prärie bis zum Horizont.|Eine Gondel schaukelt im Wind. Darin sitzt ein Paar und teilt sich eine Zuckerwatte.|Am Abend leuchten die Lichterketten rund um das Riesenrad in allen Farben.} #sprecher:erzaehler
 -> END
 
 === losbude ===
-{~An der Losbude ruft Buster: „Jedes Los gewinnt! Fast jedes!“|Im Regal der Losbude sitzen Plüschbisons neben einem Schachbrett mit Glitzerfiguren.|Buster zählt Lose ab und verliert jedes Mal beim Zählen den Faden.} #sprecher:erzaehler
+{~An der Losbude ruft Buster: „Jedes Los gewinnt! Fast jedes!“|Im Regal der Losbude sitzt ein Plüschbär neben einem goldenen Pokal.|Buster zählt Lose ab und verliert jedes Mal beim Zählen den Faden.} #sprecher:erzaehler
 -> END
 
 // Ortstreue (Befund des Autors, 28.11.2026): Der Tagesablauf stellt dolores zu manchen Stunden

@@ -99,6 +99,7 @@ VAR clubkampfPortDelacroixGewertet = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR hierKarte = ""
 VAR tageszeit = "tag"
 VAR reiheLouFehlerfrei = false
 
@@ -106,7 +107,7 @@ VAR reiheLouFehlerfrei = false
 
 === vorwurf ===
 ~ tiefpunktGesehen = true
-The tournament is in the school gym. Folding tables stand under the basketball hoop; the boards don't match. #sprecher:erzaehler
+The tournament is in the school gym. Folding tables stand under the basketball hoop, a rescued board on each one. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 36): der Held ist schon durch die Tür herein und steht beim Schiedsrichtertisch.
 When you came in, it got quieter for a moment. You're a stranger here, with five pins, one of them glass. #sprecher:erzaehler
 The glass one, where did you get that? #sprecher:remy #stimmung:bitter #gehe:remy>held
@@ -214,6 +215,7 @@ That's Remy. He helps in the tent every evening. During the day he stands at his
         ~ neueNiederlage = true
     }
 }
+{hierKarte == "portDelacroix.musikhaus": -> odile_musikhaus}
 {not amplatz: -> odile_unterwegs}
 {
 - not tiefpunktGesehen: -> vorwurf
@@ -316,13 +318,13 @@ She sends the violin case along with you. #sprecher:erzaehler
 }
 // Lektorat 20.11.2026: Nach „Noch nicht“ läuft die Einleitung nicht noch einmal.
 {odileClubkampfEingeleitet:
-    Miss Odile sets up the pieces again. The violin case stands closed on the arbiter's table. #sprecher:erzaehler
+    Miss Odile sets up the pieces again. The violin case stands closed next to the arbiter's table. #sprecher:erzaehler
     -> odile_clubkampf_wahl
 }
 ~ odileClubkampfEingeleitet = true
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 47): abends sind wenige Leute in der Halle, niemand kommt herein.
-It's evening. A few people have come into {musikhausOffen:the music hall|the gym} to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus #uhr:abend
-You set the violin case on the arbiter's table, closed. Your cards lie next to it, face down. #sprecher:erzaehler #gehe:odile>15,6
+It's evening. A few people have come into the gym to see who it is that whispers into a backpack. #sprecher:erzaehler #musik:aus #uhr:abend
+You set the violin case next to the arbiter's table, closed. Your cards lie on the table, face down. #sprecher:erzaehler #gehe:odile>15,6
 // Spieltest 9.12.2026 (Nr. 48): Miss Odile und der Held sitzen am Tisch bei der Spendenkasse (#stelle … >sitzt).
 Miss Odile sits down across the table from you, in a dress with little treble clefs. #sprecher:erzaehler #stelle:odile>14,6>sitzt:unten #schwenk:odile
 A plan is not a sprint. I mean to play slowly. #sprecher:odile #stimmung:laechelt #stelle:held>14,8>sitzt:oben
@@ -551,6 +553,7 @@ You look at it. The lid is open. #sprecher:erzaehler
 // ---------------------------------------------------------------- Remy
 
 === remy ===
+{hierKarte == "portDelacroix.musikhaus": -> remy_versoehnt}
 {not amplatz: -> remy_unterwegs}
 {
 - not tiefpunktGesehen: -> vorwurf
@@ -584,7 +587,7 @@ Miss Odile first. She has your board. #sprecher:remy #stimmung:bitter
 === remy_versoehnt ===
 // Nach der Eröffnung (musikhausOffen) redet Remy nicht mehr von ihr (Ansprechprobe, 19.11.2026).
 {musikhausOffen:
-    {~My piece from the opening is never quite finished. I play it a little differently every Tuesday.|You hung the sign straight, I measured. Straight enough.|The trumpet sounds better in here than in the gym. The wood sings along.} #sprecher:remy #stimmung:laechelt
+    {~My piece from the opening is never quite finished. I play it a little differently every Tuesday.|You hung the sign straight, I measured. Straight enough.|The trumpet sounds better in the music hall than in the gym. The wood sings along.} #sprecher:remy #stimmung:laechelt
     -> END
 }
 {~Want to hear what I'm playing at the opening of the music hall? It's not finished yet.|You play like someone who's lost something. I know what that's like: the storm nearly took my trumpet too.|Come to the opening. I'll play, you hang the sign.} #sprecher:remy #stimmung:laechelt
@@ -593,6 +596,7 @@ Miss Odile first. She has your board. #sprecher:remy #stimmung:bitter
 // ---------------------------------------------------------------- Lou
 
 === lou ===
+{hierKarte == "portDelacroix.musikhaus": -> lou_alltag}
 {not amplatz: -> lou_unterwegs}
 {
 - not tiefpunktGesehen: -> vorwurf
@@ -655,6 +659,10 @@ Bishops are important for plans. #sprecher:lou #stimmung:laechelt
 // ---------------------------------------------------------------- Ansehen (Runde 6)
 
 === spendenkasse ===
+{musikhausOffen:
+    The basket is empty. The note now says: “Thank you.” #sprecher:erzaehler
+    -> END
+}
 {angesehenSpendenkasse:
     There is more in the basket than before. Someone has added a note: “For new boards.” #sprecher:erzaehler
     -> END
@@ -737,7 +745,7 @@ Listen to her, she talks fast. #sprecher:remy #stimmung:neutral
 === remy_unterwegs ===
 {
 - tageszeit == "morgen":
-    Remy is standing outside the gym, the trumpet in its case at his feet, waiting. #sprecher:erzaehler
+    Remy is standing outside by the pastry stand, the trumpet in its case at his feet, waiting. #sprecher:erzaehler
     Too early. The gym's still locked. #sprecher:remy #stimmung:bitter
 - tageszeit == "tag":
     {simultanGedankt:Remy is standing in the coffee shop, eating a sandwich, and raises a hand.|Remy is standing in the coffee shop eating a sandwich, not looking at you.} #sprecher:erzaehler
@@ -767,6 +775,13 @@ Listen to her, she talks fast. #sprecher:remy #stimmung:neutral
     -> END
 + [“Later.”]
     -> END
+
+// Nach der Eröffnung verbringen Odile, Remy und Lou den Abend im Musikhaus (tagesablaeufe.json, 28.12.2026):
+// Vorher war der Saal leer, obwohl der Text dort Figuren und Trompete hörte.
+=== odile_musikhaus ===
+Miss Odile stands between the tables and closes her eyes for a moment. #sprecher:erzaehler
+{~Listen. Pieces and a trumpet. That's how this house has always sounded.|In the evening the hall belongs to everyone. During the day you'll find me in the gym, with the kids.} #sprecher:odile #stimmung:laechelt
+-> END
 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf
 // (inhalte/abenteuer/tagesablaeufe.json, Prüfung pipeline/abenteuer/ortstreue.py).

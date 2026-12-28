@@ -116,7 +116,7 @@ VAR tageszeit = "tag"
 === abe ===
 {not amplatz: -> abe_unterwegs}
 {abeGetroffen:
-    {~In a storm the captains look for the light. For you it's the center.|The tower is a hundred years old, and so are the steps. I count them every day.|Good luck in the Arena. Bring the king into harbor.} #sprecher:abe #stimmung:laechelt
+    {~In a storm the captains look for the light. For you it's the center.|The tower is a hundred years old, and so are the steps. I count them every day.|{abschiedGesehen:I heard it on the radio. Your king was in the harbor.|Good luck in the Arena. Bring the king into harbor.}} #sprecher:abe #stimmung:laechelt
     -> abe_angebot
 }
 ~ abeGetroffen = true
@@ -191,7 +191,7 @@ A board with three diagrams stands by the shore path: “In the endgame the king
 
 === fund_linse ===
 {linseGefunden:
-    The stand in the keeper's house is empty. #sprecher:erzaehler
+    Where the lens stood there is only a pale patch in the dust. #sprecher:erzaehler
     -> END
 }
 In the keeper's house an old lens of thick glass stands on a stand, almost as big as a child. #sprecher:erzaehler
@@ -285,7 +285,7 @@ And a photo for you, so you won't forget the day. #sprecher:abe #stimmung:laeche
 -> END
 
 === weltschachtag_danach ===
-{~The stage is being taken down; the boards stay until evening.|The ice cream truck has a “Castling” flavor today: vanilla with a chocolate core.|Abe is still radioing the game against the world across the whole country.} #sprecher:erzaehler
+{~The stage is still up, and the boards stay until evening.|The ice cream truck has a “Castling” flavor today: vanilla with a chocolate core.|Abe is still radioing the game against the world across the whole country.} #sprecher:erzaehler
 -> END
 
 === plakat_weltschachtag ===
@@ -633,13 +633,13 @@ A small ferry terminal with a timetable under glass. The ferry crosses the lake 
 === odette_unterwegs ===
 {
 - tageszeit == "morgen":
-    Odette Finch is standing on the lakeshore, pant legs rolled up, coaxing a finch with breadcrumbs. #sprecher:erzaehler
+    Odette Finch is standing on the lakeshore, pant legs rolled up, throwing breadcrumbs into the grass for the finches. #sprecher:erzaehler
     Mornings the finches come first. At nine I'm at the lighthouse. #sprecher:odette #stimmung:laechelt
 - tageszeit == "tag":
-    Odette Finch is standing by a flat rock eating a sandwich. A finch pecks at the crumbs. #sprecher:erzaehler
-    Lunch. The finch and I share. #sprecher:odette #stimmung:laechelt
+    Odette Finch is standing by a flat rock eating a sandwich. She leaves the crumbs for the finches. #sprecher:erzaehler
+    Lunch. The finches and I share. #sprecher:odette #stimmung:laechelt
 - else:
-    Odette Finch sits on a bench by the lake, a blanket over her knees, scattering breadcrumbs in the grass. A finch is already waiting. #sprecher:erzaehler
+    Odette Finch sits on a bench by the lake, a blanket over her knees, scattering breadcrumbs in the grass. For tomorrow morning. #sprecher:erzaehler
     Have a seat. The lake is big enough for two. #sprecher:odette #stimmung:laechelt
 }
 -> END

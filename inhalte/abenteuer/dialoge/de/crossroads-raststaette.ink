@@ -207,7 +207,7 @@ Dein Telefon summt. Mae: „Den Fernwanderweg hoch bis zur Schutzhütte, von da 
 // Kapitel 53, Schluss: erst, wenn {held} draußen alle gesprochen hat.
 === kaffeehaus ===
 ~ kaffeehausGesehen = true
-Es wird ein langer Abend, an einem Tisch aus vier Tischen, zwischen Menschen aus acht Städten. Du kennst jeden. #sprecher:erzaehler #musik:crossroads #geraeusch:kaffeehaus
+Es wird ein langer Abend, am langen Varianten-Tisch, zwischen Menschen aus acht Städten. Du kennst jeden. #sprecher:erzaehler #musik:crossroads #geraeusch:kaffeehaus
 Du weißt, wie jeder von ihnen spielt. Was jeder übersieht. #sprecher:erzaehler
 Was jeder kann, das du nie können wirst. #sprecher:erzaehler
 {not lagerfeuerGesehen: Zwischendurch summt dein Telefon. Mae: „Das Holz fürs Feuer liegt schon. Wann kommt ihr ins Camp?“ #sprecher:erzaehler #klang:handy}

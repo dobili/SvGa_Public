@@ -129,7 +129,7 @@ Kurz vor dem Wegweiser „Riverton, 3 Meilen“ steht eine Holztafel. In die Bre
 === quinn_erstes_treffen ===
 ~ quinnGetroffen = true
 {not gueterzugGesehen: -> gueterzug ->}
-Neben den Gleisen steht ein Mann in Uniform. Vor ihm auf einer Kiste ein Brett und eine Uhr mit zwei Zifferblättern. #sprecher:erzaehler
+Neben den Gleisen steht ein Mann in Uniform. Vor ihm auf einer Kiste ein Brett, in seiner Hand eine Uhr mit zwei Zifferblättern. #sprecher:erzaehler
 Pause. Zwanzig Minuten, dann kommt der Elfuhrsieben – wer will? #sprecher:schaffner #stimmung:laechelt
 {junoDabei():
     Ich! #sprecher:juno #stimmung:froh
@@ -198,7 +198,7 @@ Ich hab nie verstanden, wofür sie gut ist. #sprecher:schaffner #stimmung:nachde
     ~ spruchkarteErklaert = true
     Eine Spruchkarte aus derselben Serie wie dein Fingerzeig. Den Spruch sagst du selbst, das ist deine Sache, nicht meine. #sprecher:ambrose #stimmung:laechelt
 }
-In der Ferne stehen drei Brücken über einem breiten Fluss. Der Himmel darüber hängt grau und schwer. #sprecher:erzaehler #klang:donner_fern
+In der Ferne liegt eine Stadt. Der Himmel darüber hängt grau und schwer. #sprecher:erzaehler #klang:donner_fern
 Riverton. Nehmt einen Schirm. #sprecher:schaffner #stimmung:laechelt
 Ihr habt keinen. #sprecher:erzaehler
 -> END
@@ -377,7 +377,7 @@ Auf einem Mauervorsprung steht eine verbeulte Thermoskanne mit Namen: „G. Toll
 }
 {not testteamWaldGesehen:
     ~ testteamWaldGesehen = true
-    Am Weg steht ein Klapptisch. Um ihn herum drei in weißen Westen, auf jeder ein kleines silbernes Logo. #sprecher:erzaehler
+    Am Weg steht ein Klapptisch. Um ihn herum drei Jugendliche, jeder mit einem kleinen silbernen Abzeichen. #sprecher:erzaehler
     Testteam Perfect Move. Wir sammeln Datenpunkte. #sprecher:zoe #stimmung:laechelt
     Wer vorbei will, spielt eine Stellung. #sprecher:zoe #stimmung:laechelt
     Das Tablet schaut nur zu. Ich spiele selber – meistens. #sprecher:benji #stimmung:lacht

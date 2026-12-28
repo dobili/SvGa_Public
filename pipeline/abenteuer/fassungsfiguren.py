@@ -37,7 +37,7 @@ GEPRUEFT = {
         )
         for fassung in ("nadelMapleFalls < 1", "wegMapleCedarTafelBestanden und nadelMapleFalls < 1")
     },
-    ("desertSprings.aussen", "highwayAufbruchGesehen", "mamaZug"): (
+    ("desertSprings.aussen", "highwayAufbruchGesehen und nicht abschiedGesehen", "mamaZug"): (
         "Mama kommt nur bis endeAkt3Gesehen mit dem Zug; die Sommerfassung folgt erst nach dem Highway"
     ),
     **{

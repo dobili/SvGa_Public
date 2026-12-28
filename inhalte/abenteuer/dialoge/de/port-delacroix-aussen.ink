@@ -430,7 +430,7 @@ Karten hab ich auch. Der Erlös geht ins Musikhaus. #sprecher:arceneaux #stimmun
 === bauzaun ===
 {
 - musikhausOffen:
-    Der Bauzaun ist weg. Am Musikhaus hängt ein neues Schild, und drinnen spielt jemand. #sprecher:erzaehler #schwenk:44,35
+    Der Bauzaun ist weg. Über der Tür hängt ein Schild wie drinnen, frisch gemalt, und die Tür steht offen. #sprecher:erzaehler #schwenk:44,35
 - simultanGedankt and nadelDesertSprings > 0:
     // Befund des Autors (27.12.2026): Sobald der Saal fertig ist, steht auch außen das hergerichtete Haus ohne Bauzaun
     // (Fassung port-delacroix-aussen-musikhaus-neu.json); das Schild fehlt noch, bis der Held es aufhängt.

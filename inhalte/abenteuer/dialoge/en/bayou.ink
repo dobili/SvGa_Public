@@ -70,7 +70,7 @@ There's no check, because half the time you can't even see the attacker. Whoever
 ->->
 
 === theron_angebot ===
-{tageszeit == "morgen":The fog's still down. One game before it lifts?|The fog's gone. Doesn't matter: I'll only tell you what your pieces can see. One game?} #sprecher:theron #stimmung:laechelt
+{tageszeit == "morgen":The fog's still down. One game before it lifts?|The fog's gotten thin. Doesn't matter: I'll only tell you what your pieces can see. One game?} #sprecher:theron #stimmung:laechelt
 + [“Let's play in the fog.”]
     {lehreNebelschachOffen: -> lehre_theron}
     ~ beginnePartie("bayou.nebelschach")
@@ -121,7 +121,7 @@ Another game? {tageszeit == "morgen":The fog will hang around a while yet.|We'll
 
 === nebel ===
 {bayouNebelGesehen:
-    The fog has lifted. The water glitters between the cypresses. #sprecher:erzaehler
+    The fog has thinned. The water shimmers between the cypresses. #sprecher:erzaehler
     -> END
 }
 ~ bayouNebelGesehen = true
@@ -130,7 +130,7 @@ Another game? {tageszeit == "morgen":The fog will hang around a while yet.|We'll
 -> END
 
 === zurueck_delacroix ===
-The airboat takes you back to the quay at Port Delacroix. #sprecher:erzaehler
+The marsh path leads back to Port Delacroix. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Die Kiste im Hausboot (Runde 6)

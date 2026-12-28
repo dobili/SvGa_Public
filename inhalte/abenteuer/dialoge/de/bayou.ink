@@ -70,7 +70,7 @@ Schach gibt es nicht, weil du den Angreifer oft gar nicht siehst. Wer den König
 ->->
 
 === theron_angebot ===
-{tageszeit == "morgen":Der Nebel liegt noch. Eine Partie, bevor er sich hebt?|Der Nebel ist weg. Macht nichts: Ich sag dir nur, was deine Figuren sehen. Eine Partie?} #sprecher:theron #stimmung:laechelt
+{tageszeit == "morgen":Der Nebel liegt noch. Eine Partie, bevor er sich hebt?|Der Nebel ist dünn geworden. Macht nichts: Ich sag dir nur, was deine Figuren sehen. Eine Partie?} #sprecher:theron #stimmung:laechelt
 + [„Spielen wir im Nebel.“]
     {lehreNebelschachOffen: -> lehre_theron}
     ~ beginnePartie("bayou.nebelschach")
@@ -121,7 +121,7 @@ Noch eine Partie? {tageszeit == "morgen":Der Nebel bleibt noch eine Weile.|Den N
 
 === nebel ===
 {bayouNebelGesehen:
-    Der Nebel hat sich gehoben. Zwischen den Zypressen glitzert das Wasser. #sprecher:erzaehler
+    Der Nebel ist dünner geworden. Zwischen den Zypressen schimmert das Wasser. #sprecher:erzaehler
     -> END
 }
 ~ bayouNebelGesehen = true
@@ -130,7 +130,7 @@ Noch eine Partie? {tageszeit == "morgen":Der Nebel bleibt noch eine Weile.|Den N
 -> END
 
 === zurueck_delacroix ===
-Das Luftboot bringt dich zurück zum Kai von Port Delacroix. #sprecher:erzaehler
+Der Marschpfad führt zurück nach Port Delacroix. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Die Kiste im Hausboot (Runde 6)

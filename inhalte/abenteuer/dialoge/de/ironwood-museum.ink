@@ -70,7 +70,7 @@ Und das dort in der Ecke ist mein Kummer. #sprecher:teague #stimmung:nachdenklic
     -> END
 - siegelStellungBestanden: -> postsack_offen
 }
-Säcke aus grauem Segeltuch, steif vom Alter, jeder mit einem Klumpen Wachs versiegelt. #sprecher:erzaehler
+Säcke aus Segeltuch, steif vom Alter, übereinandergelegt, jeder mit einem Klumpen Wachs versiegelt. #sprecher:erzaehler
 {not teagueGetroffen:
     Ein sehr alter Mann in einer Weste kommt herüber. Er hütet das Museum. #sprecher:erzaehler #gehe:teague>held
 }

@@ -366,7 +366,7 @@ Are you staying? It'll get late. #sprecher:bigJoe #stimmung:laechelt
 ~ feierGesehen = true
 {not kaufGesehen:
     First Big Joe sends you shopping with Priya: bread, juice, streamers. At the register Priya adds faster than the register. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
-    Then Hank stands on the ladder hanging garlands and grumbles at every single one. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
+    Then Hank stands on the ladder hanging garlands and grumbles at every single one. When the third one falls down again, he gives up. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
 }
 {kaufGesehen:
     Big Joe gets a ham out of the chest freezer in his garage. Priya gives a speech about load-bearing structures. You all applaud. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:feierGarage

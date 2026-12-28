@@ -70,7 +70,7 @@ And that, over there in the corner, is my sorrow. #sprecher:teague #stimmung:nac
     -> END
 - siegelStellungBestanden: -> postsack_offen
 }
-Sacks of gray canvas, stiff with age, each one sealed with a lump of wax. #sprecher:erzaehler
+Sacks of canvas, stiff with age, piled on top of each other, each one sealed with a lump of wax. #sprecher:erzaehler
 {not teagueGetroffen:
     A very old man in a vest comes over. He looks after the museum. #sprecher:erzaehler #gehe:teague>held
 }

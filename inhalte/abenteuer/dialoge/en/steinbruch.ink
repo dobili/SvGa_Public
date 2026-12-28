@@ -26,7 +26,7 @@ A spray-painted crown on the rock face. Someone was here long before you came. #
 -> END
 
 === bagger ===
-An old excavator, its bucket resting in the gravel. Nobody has moved it in years. #sprecher:erzaehler
+A yellow excavator, its bucket resting in the gravel. Nobody has moved it in a long time. #sprecher:erzaehler
 A bird's nest sits on the seat. #sprecher:erzaehler
 -> END
 // <<< Runde 6 (mittel-4)

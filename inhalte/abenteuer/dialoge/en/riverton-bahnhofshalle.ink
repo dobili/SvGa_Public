@@ -40,6 +40,7 @@ VAR harlanOhneUhrGesagt = false
 VAR popsOdumErzaehlt = false
 VAR nadelRiverton = 0
 VAR nadelIronwood = 0
+VAR nadelDesertSprings = 0
 VAR endeAkt3Gesehen = false
 VAR londonNachgespraechGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
@@ -199,12 +200,12 @@ A draw. The train is on time, but no faster. One more? #sprecher:harlan #stimmun
     {nadelRiverton == 0:
         {~A newsstand is a library you can eat. Want a sandwich?|Pocket chess sets for thirty years. Those screens out there sell better, for now.|Slick buys a soda every morning; today he bought two. He's nervous.} #sprecher:pops #stimmung:laechelt
     - else:
-        {~A newsstand is a library you can eat. Want a sandwich?|Pocket chess sets for thirty years. Those screens out there sell better, for now.} #sprecher:pops #stimmung:laechelt
+        {~A newsstand is a library you can eat. Want a sandwich?|Pocket chess sets for thirty years. {nadelDesertSprings >= 1:They outlast any screen.|Those screens out there sell better, for now.}} #sprecher:pops #stimmung:laechelt
     }
     -> pops_laden
 }
 ~ popsGetroffen = true
-A round, friendly man behind a newsstand. Next to the newspapers hangs a row of pocket chess sets, in every color. #sprecher:erzaehler
+A round, friendly man behind a newsstand. From under the counter he brings out a box of pocket chess sets, in every color. #sprecher:erzaehler
 Pops. Newspapers, soda, pocket chess – for thirty years. #sprecher:pops #stimmung:laechelt
 A newsstand is a library you can eat. Have a look around. #sprecher:pops #stimmung:laechelt
 For coins you can get cards for the road here. #sprecher:pops #stimmung:laechelt
@@ -273,7 +274,7 @@ In the evening you take one more walk along the promenade and then head back to 
 Your train is gone. The next one leaves in fifty minutes. #sprecher:erzaehler #szenenbild:aus
 // Prüfrunde 25.12.2026 (N37): Juno hat kein Schlafbild; sie sitzt müde auf der Bank.
 Juno sits on the bench, the journal on her lap. She can hardly keep her eyes open. #sprecher:erzaehler
-Through the tall windows the six tables in the park glow, white and still. #sprecher:erzaehler
+{nadelDesertSprings >= 1:Beyond the tall windows the park lies in darkness.|Through the tall windows the tables in the park glow, white and still.} #sprecher:erzaehler
 // Nach dem Abschied (abschiedGesehen) erzählt Ambrose nicht mehr; die Uhr führt allein nach London.
 {not ambroseDa(): -> uhr_schlag}
 I was young once too. That was a long time ago. #sprecher:ambrose #stimmung:laechelt
@@ -329,7 +330,7 @@ Your hands are your own. #sprecher:erzaehler
 They call it the Immortal Game. Still today, I suppose. #sprecher:ambrose #stimmung:nachdenklich
 * [“Yes.”]
 * [Nod]
-- He is quiet for a long time. Outside, beyond the windows, the tables glow. #sprecher:erzaehler #pause:2
+- He is quiet for a long time. Outside, beyond the windows, {nadelDesertSprings >= 1:the park lies in darkness|the tables glow}. #sprecher:erzaehler #pause:2
 These machines. They would never play that. #sprecher:ambrose #stimmung:nachdenklich
 Both rooks and the queen. They would calculate that something else is safer. #sprecher:ambrose #stimmung:nachdenklich
 Or would they? #sprecher:ambrose #stimmung:fern #musik:ambrose.zweifel #pause:2
@@ -347,7 +348,7 @@ You're so quiet. Something wrong? #sprecher:juno #stimmung:nachdenklich
 // ---------------------------------------------------------------- Zeitungsstand und Funde
 
 === zeitungsstand ===
-Newspapers from three states, a rack of lemonade, and right at the top a shelf of pocket chess sets. #sprecher:erzaehler
+Newspapers from three states, candy in jars and, if you ask, pocket chess sets. #sprecher:erzaehler
 {abschiedGesehen:The local paper's headline reads: “Perfect Move Stripped of Championship.” The chess column has gotten bigger again.|The local paper's headline reads: “Perfect Move Takes Over Park Club.” The chess column has gotten smaller.} #sprecher:erzaehler
 -> END
 

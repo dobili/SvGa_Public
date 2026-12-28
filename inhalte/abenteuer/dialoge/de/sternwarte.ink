@@ -80,7 +80,7 @@ Von der Bank sieht man tief hinunter in den Canyon. Der Pfad unten ist nur noch 
 -> END
 
 === antennenmast ===
-Ein alter Antennenmast, festgebunden mit Draht. Er summt leise im Wind. #sprecher:erzaehler
+Ein alter Strommast. Oben hat jemand mit Draht eine Antenne festgebunden. Er summt leise im Wind. #sprecher:erzaehler
 Von hier geht Dr. Ngatas Funk um die Welt. #sprecher:erzaehler
 -> END
 
@@ -89,7 +89,7 @@ Von hier geht Dr. Ngatas Funk um die Welt. #sprecher:erzaehler
     Unter dem Finkenzeichen liegt nur noch Staub. #sprecher:erzaehler
     -> END
 }
-Auf dem Boden ist ein kleiner Fink aus Kreide gemalt. Darunter, hinter einer Kiste mit Fotoplatten, steht ein weißer Bauer aus Buchsbaum. #sprecher:erzaehler
+Auf dem Boden ist ein kleiner Fink aus Kreide gemalt. Darunter steht ein weißer Bauer aus Buchsbaum. #sprecher:erzaehler
 ~ finchBauerGGezaehlt = true
 ~ finchFiguren = finchFiguren + 1
 ~ gibFund("finchBauerG")

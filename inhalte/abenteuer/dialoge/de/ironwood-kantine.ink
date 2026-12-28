@@ -371,7 +371,7 @@ Bleibst du? Wird spät. #sprecher:bigJoe #stimmung:laechelt
 // feiert ihr in Big Joes Garage, dann ohne die Kantinenbilder.
 {not kaufGesehen:
     Erst schickt Big Joe dich mit Priya einkaufen: Brot, Saft, Luftschlangen. Priya rechnet an der Kasse schneller als die Kasse. #sprecher:erzaehler #szenenbild:brueckeFeierEinkauf
-    Dann hängt Hank auf der Leiter Girlanden auf und brummt bei jeder einzelnen. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
+    Dann hängt Hank auf der Leiter Girlanden auf und brummt bei jeder einzelnen. Als die dritte wieder herunterfällt, gibt er es auf. #sprecher:erzaehler #szenenbild:brueckeFeierGirlanden
 }
 {kaufGesehen:
     Big Joe holt einen Schinken aus der Kühltruhe in seiner Garage. Priya hält eine Rede über Tragwerke. Ihr klatscht. #sprecher:erzaehler #musik:ironwood.feier #uhr:abend #szenenbild:feierGarage

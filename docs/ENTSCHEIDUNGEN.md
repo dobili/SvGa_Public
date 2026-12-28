@@ -10552,6 +10552,6 @@ Bild deckend, und nur ein weicher, runder Bereich um ihn wird durchsichtig.
 - **Für wen:** den Helden, die Sprechenden und wer mit ihm geht (Juno, Mama, Ambrose). Verdeckt ist, wen die Bilder
   davor zusammen verdecken; ein Fachwerk aus dünnen Streben zählt mit seinen Streben.
 - **Bleibt:** Bank und Bett decken Sitzende und Liegende mit Absicht. Ohne WebGL blendet das ganze Bild wie früher.
-- **Tempo:** Gemalt wird das Loch beim gewöhnlichen Zeichnen (`oberwelt/gucklochzeichner.ts`), nicht als Filter: Der
-  bremste den Bahnhof Riverton aus. Alle Bilder in der Tiefe zwischen dem ersten und dem letzten berührten malt
-  derselbe Zeichner; im Wechsel brauchte eine Baumgruppe 87 statt 17 Züge der Grafikkarte.
+- **Tempo:** Der gewöhnliche Zeichner von Phaser malt das Loch mit (`oberwelt/gucklochzeichner.ts`), jedes Bild trägt
+  nur die Zahl seiner Löcher. Ein Filter bremste den Bahnhof Riverton aus, ein eigener Zeichner die Baumgruppen (87
+  statt 17 Züge der Grafikkarte).

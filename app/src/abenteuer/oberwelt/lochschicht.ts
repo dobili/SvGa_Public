@@ -2,10 +2,6 @@
  * Die Gucklöcher einer Szene (guckloch.ts): je verdeckter Figur eines, weich geöffnet, mitgeführt und
  * wieder geschlossen. Jedes Bild vor der Figur wird an der Stelle durchsichtig.
  *
- * Warum auch Bilder, die kein Kreis berührt: Was in der Tiefe zwischen dem ersten und dem letzten
- * berührten Bild liegt, malt derselbe Zeichner mit allen offenen Löchern. Mit und ohne Loch im
- * Wechsel brauchte eine Baumgruppe 87 statt 17 Züge der Grafikkarte und lief langsamer (Messung vom
- * 27.12.2026). Alles davor und danach zeichnet Phaser wie immer.
  * Rolle im Gesamtbild: durchblickschicht.ts ruft je Bild `schritt`.
  * Abhängigkeiten: Phaser (Typen), durchblick.ts, guckloch.ts, gucklochzeichner.ts.
  */
@@ -43,27 +39,28 @@ export function oeffnungSchritt(offen: number, ziel: 0 | 1, deltaMs: number): nu
   return ziel === 1 ? Math.min(1, offen + schritt) : Math.max(0, offen - schritt);
 }
 
-/** Tiefe des ersten und des letzten Bildes, das ein Loch berührt; [∞, −∞], wenn es keines gibt. */
-function tiefenstueck(
-  bilder: readonly Lochbild[],
+/**
+ * Wie viele der nach Tiefe geordneten Löcher das Bild bekommt: alle der Figuren, vor denen es liegt,
+ * oder 0, wenn keines davon es berührt (dann rechnet die Grafikkarte dort nichts).
+ */
+function loecherVor(
+  bild: Phaser.GameObjects.Image,
+  grenzen: Rechteck,
   loecher: readonly Stand[],
-): readonly [number, number] {
-  let von = Infinity;
-  let bis = -Infinity;
-  for (const { bild, grenzen } of bilder) {
-    const trifft = (l: Stand) => bild.depth > l.tiefe && lochBeruehrt(grenzen, l.x, l.y);
-    if (!loecher.some(trifft)) continue;
-    von = Math.min(von, bild.depth);
-    bis = Math.max(bis, bild.depth);
+): number {
+  let trifft = false;
+  let davor = 0;
+  for (const l of loecher) {
+    if (bild.depth <= l.tiefe) break;
+    davor++;
+    trifft ||= lochBeruehrt(grenzen, l.x, l.y);
   }
-  return [von, bis];
+  return trifft ? davor : 0;
 }
 
 /** Alle Löcher einer Szene. */
 export class Lochschicht {
   private readonly staende = new Map<string, Stand>();
-  /** Bilder, die gerade ein Loch haben, mit der Zahl ihrer Löcher. */
-  private readonly offene = new Map<Phaser.GameObjects.Image, number>();
 
   constructor(private readonly zeichner: Pick<Gucklochzeichner, "setze" | "male">) {}
 
@@ -71,18 +68,13 @@ export class Lochschicht {
   schritt(deltaMs: number, figuren: readonly Lochfigur[], bilder: () => readonly Lochbild[]): void {
     if (this.staende.size === 0 && !figuren.some((f) => f.verdeckt)) return;
     this.fuehre(deltaMs, figuren);
-    const loecher = [...this.staende.values()].slice(0, LOECHER_HOECHSTENS);
+    // Die flachste Figur zuerst: Was vor der k-ten liegt, liegt auch vor allen davor.
+    const loecher = [...this.staende.values()]
+      .sort((a, b) => a.tiefe - b.tiefe)
+      .slice(0, LOECHER_HOECHSTENS);
     this.zeichner.setze(loecher);
-    if (loecher.length === 0) {
-      for (const bild of this.offene.keys()) this.male(bild, 0);
-      return;
-    }
-    const alle = bilder();
-    const [von, bis] = tiefenstueck(alle, loecher);
-    for (const { bild } of alle) {
-      const drin = bild.active && bild.depth >= von && bild.depth <= bis;
-      this.male(bild, drin ? loecher.length : 0);
-    }
+    for (const { bild, grenzen } of bilder())
+      if (bild.active) this.zeichner.male(bild, loecherVor(bild, grenzen, loecher));
   }
 
   /** Mitte und Öffnung je Figur; geschlossene Löcher verschwinden. */
@@ -98,13 +90,5 @@ export class Lochschicht {
       stand.offen = oeffnungSchritt(stand.offen, offen ? 1 : 0, deltaMs);
       if (stand.offen === 0) this.staende.delete(name);
     }
-  }
-
-  /** Gibt dem Bild so viele Löcher, wenn es nicht schon so gezeichnet wird. */
-  private male(bild: Phaser.GameObjects.Image, anzahl: number): void {
-    if ((this.offene.get(bild) ?? 0) === anzahl) return;
-    if (anzahl > 0) this.offene.set(bild, anzahl);
-    else this.offene.delete(bild);
-    if (bild.active) this.zeichner.male(bild, anzahl);
   }
 }

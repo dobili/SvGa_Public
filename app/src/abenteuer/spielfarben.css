@@ -85,6 +85,12 @@
   image-rendering: pixelated;
 }
 
+/* Luft über und unter dem Text, wenn er umbricht; eine Zeile bleibt so hoch wie die Tippfläche. */
+:is(.bildschirm-abenteuer, .abenteuer-huelle)
+  :is(.knopf-haupt, .knopf-zweit, .knopf-gefahr, .knopf-link) {
+  padding-block: calc(var(--raster) / 2);
+}
+
 /* Hauptknopf: Gold auf Navy. */
 :is(.bildschirm-abenteuer, .abenteuer-huelle) .knopf-haupt {
   --knopf-grund: var(--spiel-gold);

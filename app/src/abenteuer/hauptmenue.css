@@ -78,6 +78,17 @@
   text-align: left;
 }
 
+/* Mit großer Schrift auf schmalen Handys rückt der Text unter das Porträt, statt aus dem Knopf zu
+   ragen: Er bricht um, sobald sein längstes Wort daneben keinen Platz hat. */
+.abenteuer-fortsetzen {
+  flex-wrap: wrap;
+}
+
+.abenteuer-fortsetzen > .abenteuer-platz-text {
+  flex: 1 1 0;
+  min-width: min-content;
+}
+
 .abenteuer-fortsetzen strong {
   font-family: var(--spiel-pixelschrift);
   font-size: 1.3em;

@@ -262,7 +262,7 @@ details.karte:not([open]) {
 
 .knopf-haupt {
   min-height: 48px;
-  padding: 0 calc(var(--raster) * 2.5);
+  padding: calc(var(--raster) / 2) calc(var(--raster) * 2.5);
   border: none;
   border-radius: var(--radius);
   background: var(--navy);
@@ -286,7 +286,7 @@ details.karte:not([open]) {
 
 .knopf-zweit {
   min-height: var(--tippflaeche);
-  padding: 0 calc(var(--raster) * 2);
+  padding: calc(var(--raster) / 2) calc(var(--raster) * 2);
   border: 1px solid var(--linie-stark);
   border-radius: var(--radius);
   background: var(--flaeche);

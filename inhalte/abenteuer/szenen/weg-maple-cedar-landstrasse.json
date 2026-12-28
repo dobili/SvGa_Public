@@ -4242,6 +4242,17 @@
       "versatz": [0, 12]
     },
     {
+      "moebel": "mf43Zettel",
+      "auf": "stand",
+      "versatz": [-21, -12]
+    },
+    {
+      "moebel": "mf43Zettel",
+      "auf": "stand",
+      "versatz": [-21, -3],
+      "wenn": "nadelIronwood > 0"
+    },
+    {
       "moebel": "ccKorn",
       "feld": [34, 4],
       "versatz": [-24, 64]
@@ -4797,12 +4808,13 @@
       "moebel": "pw30Campingstuhl",
       "feld": [87, 21],
       "versatz": [2, 6],
-      "massstab": 0.8
+      "massstab": 0.8,
+      "wenn": "nicht odetteAmSee und nicht (nadelPinewood > 0 und flohmarktKarteErhalten)"
     },
     {
-      "moebel": "mf8Wohnmobil",
+      "moebel": "mf43Wohnmobil",
       "feld": [88, 19],
-      "bauteil_ok": true
+      "wenn": "nicht odetteAmSee und nicht (nadelPinewood > 0 und flohmarktKarteErhalten)"
     },
     {
       "moebel": "ccKorn",

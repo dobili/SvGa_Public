@@ -1,52 +1,53 @@
-"""Figuren, die ein dauerhaftes `wenn` rund um die Uhr festhält (Fund 23.12.2026, Zane und Rae).
+"""Figuren kommen an den Stationen ihres Tagesablaufs an (Funde 23.12.2026 Zane und Rae, N127 28.12.2026).
 
-Zweck: Eine Figur mit erfülltem `wenn` bleibt an ihrem Szenenplatz (tagesablauf.ts, Regel 1), außer
-sie trägt `uhr: true`. Hat sie einen Tagesablauf auf mehreren Karten, wirkt der dann nie: Zane stand
-auch um 14 Uhr in der Bahnhofshalle, obwohl ihn die Uhr vor den Handyladen stellt.
-Rolle: Dauertest über orte.json und tagesablaeufe.json; OFFEN wird nur kürzer (Auftrag Nachtleben).
+Zweck: Dauertest zu pipeline/abenteuer/uhrhalt.py. Vorher stand hier eine offene Liste von 15 Figuren,
+die ein dauerhaftes ``wenn`` am Szenenplatz hielt; seit dem 28.12.2026 folgen alle der Uhr.
+Rolle: über orte.json und tagesablaeufe.json; neue Ausnahmen nur mit Grund in ``GEPRUEFT``.
 """
 
-import json
-from pathlib import Path
-
-INHALTE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
-
-# Noch nicht je Figur entschieden, ob die Geschichte sie halten soll (Auftrag Nachtleben).
-OFFEN = {
-    "riverton.tamsin",
-    "riverton.albescu",
-    "ironwood.bigJoe",
-    "ironwood.hank",
-    "ironwood.priya",
-    "ironwood.grahamHale",
-    "desertSprings.mira",
-    "hochebene.kira",
-    "summitCity.kit",
-    "summitCity.haraldsen",
-    "summitCity.botDoktorFalk",
-    "ghostTown.pruitt",
-    "capitalArena.kip",
-    "capitalArena.trey",
-    "capitalArena.sloane",
-}
+from pipeline.abenteuer.uhrhalt import GEPRUEFT, dauerhaft, festgehalten, funde, verdeckt
 
 
-def _gehaltene() -> set[str]:
-    """Kennungen mit `wenn` ohne `uhr`, deren Tagesablauf im Heimatort mehrere Karten nennt."""
-    orte = json.loads((INHALTE / "orte.json").read_text(encoding="utf-8"))["orte"]
-    ablaeufe = json.loads((INHALTE / "tagesablaeufe.json").read_text(encoding="utf-8"))["figuren"]
-    gefunden = set()
-    for ort in orte:
-        for figur in ort.get("figuren", []):
-            ablauf = ablaeufe.get(figur["kennung"].split(".", 1)[1], {})
-            if ablauf.get("ort") != ort["kennung"] or ablauf.get("folgt_geschichte"):
-                continue
-            karten = {b["karte"] for b in ablauf.get("bloecke", []) if b.get("karte")}
-            if "wenn" in figur and not figur.get("uhr") and len(karten) > 1:
-                gefunden.add(figur["kennung"])
-    return gefunden
+def test_jede_station_ist_erreichbar():
+    """Neue Figuren mit ``wenn`` brauchen ``uhr: true`` (und bei Bedarf ``fest_wenn``)."""
+    assert sorted(funde() - set(GEPRUEFT)) == []
 
 
-def test_kein_neues_dauerhaftes_festhalten():
-    """Neue Figuren brauchen `uhr: true` (und bei Bedarf `fest_wenn`); Erledigtes fällt aus OFFEN."""
-    assert _gehaltene() == OFFEN
+def test_keine_veraltete_ausnahme():
+    """Jede Ausnahme trifft noch einen Befund."""
+    assert sorted(set(GEPRUEFT) - funde()) == []
+
+
+def _ort(**figur) -> list[dict]:
+    return [{"kennung": "o", "figuren": [{"kennung": "o.a", **figur}]}]
+
+
+def test_festgehalten_erkennt_haraldsen():
+    """Der Fall N127: ``wenn`` ohne ``uhr`` und zwei Plätze; mit ``uhr`` oder einem Platz kein Befund."""
+    block = {"von": 5, "bis": 9, "karte": "o.laden", "feld": [2, 6]}
+    zwei = {"a": {"ort": "o", "bloecke": [block, {**block, "von": 9, "bis": 16, "feld": [5, 5]}]}}
+    assert festgehalten(_ort(wenn="x"), zwei) == {"festgehalten:o.a"}
+    assert festgehalten(_ort(wenn="x", uhr=True), zwei) == set()
+    assert festgehalten(_ort(wenn="x"), {"a": {"ort": "o", "bloecke": [block]}}) == set()
+
+
+def test_zweite_figur_haelt_fuer_immer():
+    """Wie Carla im Clubraum: ``wenn`` ohne Ende hält die Person, ein endliches nicht."""
+    block = {"von": 5, "bis": 9, "karte": "o.laden", "feld": [2, 6]}
+    ablauf = {"a": {"ort": "o", "bloecke": [block, {**block, "feld": [5, 5]}]}}
+
+    def orte(**zweite) -> list[dict]:
+        erste = {"kennung": "o.a", "sprite": "a.png"}
+        return [{"kennung": "o", "figuren": [erste, {"kennung": "o.aClub", "sprite": "a.png", **zweite}]}]
+
+    assert dauerhaft(orte(wenn="nadel > 0"), ablauf) == {"dauerhaft:o.aClub"}
+    assert dauerhaft(orte(wenn="x oder nicht y"), ablauf) == {"dauerhaft:o.aClub"}
+    assert dauerhaft(orte(wenn="nadel > 0 und nicht fest"), ablauf) == set()
+    assert dauerhaft(orte(wenn="nadel > 0", uhr=True), ablauf) == set()
+
+
+def test_verdeckter_block():
+    """Ein Block hinter einem gleich langen ohne ``wenn`` kommt nie dran; hinter einem mit ``wenn`` schon."""
+    a, b = {"von": 18, "bis": 21}, {"von": 19, "bis": 21}
+    assert verdeckt({"x": {"bloecke": [a, b]}}) == {"verdeckt:x:19-21"}
+    assert verdeckt({"x": {"bloecke": [{**a, "wenn": "y"}, b]}}) == set()

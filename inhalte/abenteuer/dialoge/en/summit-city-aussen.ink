@@ -374,7 +374,7 @@ Another one with the dragon? The boards stay out until midnight. #sprecher:sol #
     -> END
 
 === drachenfest_alltag ===
-{~A forgotten piece with wings lies by the dragon fountain.|{wetter == "schnee":Snow lies on the rim of the fountain. The dragon is wearing a white cap.|Somewhere behind the fountain a marmot whistles.}|The pennants from the festival are still up. The dragon on the fountain looks as if it had won.} #sprecher:erzaehler
+{~The market square is quiet again. Only the dragon on the fountain holds its position.|{wetter == "schnee":Snow lies on the rim of the fountain. The dragon is wearing a white cap.|Somewhere behind the fountain a marmot whistles.}|The pennants from the festival are still up. The dragon on the fountain looks as if it had won.} #sprecher:erzaehler
 + {stunde >= 10 and stunde < 21 and (stunde >= 18 or not drachenfestVorbei) and not (saison == "winter" and abschiedGesehen and solKarteGegeben)} [Play a game with the dragon at the festival table]
     -> drachenfest_angebot
 + [Move on]
@@ -416,6 +416,7 @@ VAR ambroseSprichtWieder = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR hierKarte = ""
 // Wetter der Außenkarte (oberwelt/kartenjahreszeit.ts): nach dem Abschied im Winter liegt Schnee.
 VAR wetter = ""
 
@@ -444,7 +445,7 @@ VAR wetter = ""
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === sol_unterwegs ===
 {
-- tageszeit == "morgen":
+- hierKarte == "summitCity.bergladen":
     Sol is standing in the mountain shop at the rack of ropes, checking a carabiner. #sprecher:erzaehler
     New rope? No. The old one still holds. At ten I'm on the rock. #sprecher:sol #stimmung:laechelt
 - tageszeit == "tag":

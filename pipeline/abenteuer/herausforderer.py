@@ -190,7 +190,11 @@ def pruefe_bot(e: dict, s: dict, daten: dict, app: dict) -> list[str]:
         befunde.append(f"{k}: Begegnung fehlt oder weicht ab")
     # Eine Bedingung `wenn` darf dazukommen (Dr. Falk verlässt die Bergstation, solange {rivale}
     # dort allein sein will, Spieltest S5 9.12.2026); alles andere muss passen.
-    ohne_wenn = [{k: v for k, v in f.items() if k != "wenn"} for f in daten["figuren"].get(s["ort"], [])]
+    # Mit `wenn` gehört `uhr` dazu, sonst käme er nie an die Plätze seines Tages (uhrhalt.py, N127).
+    ohne_wenn = [
+        {k: v for k, v in f.items() if k != "wenn" and not (k == "uhr" and "wenn" in f)}
+        for f in daten["figuren"].get(s["ort"], [])
+    ]
     if s["figur"] not in ohne_wenn:
         befunde.append(f"{k}: Figur in orte.json fehlt oder weicht ab")
     schluessel, name = s["name"]

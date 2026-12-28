@@ -60,14 +60,9 @@
       "feld": [6, 4]
     },
     {
-      "moebel": "mf4SesselHinten",
+      "moebel": "mf43Sofa",
       "feld": [6, 6],
-      "zu": "tvboard"
-    },
-    {
-      "moebel": "mf4SesselHinten",
-      "feld": [8, 6],
-      "zu": "tvboard"
+      "versatz": [8, 0]
     },
     {
       "moebel": "wzStehlampe",
@@ -104,7 +99,8 @@
     {
       "moebel": "wzKuehlschrank",
       "feld": [18, 1],
-      "maske": [".", "#", "."]
+      "maske": [".", "#", "."],
+      "id": "kuehlschrank"
     },
     {
       "moebel": "mf7TeppichRund",
@@ -234,6 +230,24 @@
       "moebel": "mf12Postbuendel",
       "auf": "esstisch",
       "wenn": "epilogGesehen und nicht postGesehen"
+    },
+    {
+      "moebel": "mf43Zettel",
+      "auf": "kuehlschrank",
+      "versatz": [-3, -6],
+      "wenn": "endeAkt3Gesehen"
+    },
+    {
+      "moebel": "mf43Zettel",
+      "auf": "kuehlschrank",
+      "versatz": [3, -5],
+      "wenn": "endeAkt3Gesehen"
+    },
+    {
+      "moebel": "mf43Heft",
+      "auf": "esstisch",
+      "versatz": [-9, 2],
+      "wenn": "mamaSpielt und nicht einladungGesehen"
     }
   ],
   "ausloeser": [

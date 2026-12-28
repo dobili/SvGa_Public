@@ -102,23 +102,32 @@
       "feld": [1, 4]
     },
     {
-      "moebel": "mf2Zeitungsstapel",
-      "feld": [3, 2],
-      "maske": ["..", "..", "#."]
+      "moebel": "mf43Zeitungen1961",
+      "feld": [3, 2]
     },
     {
       "moebel": "mf12Hutschachtel",
       "feld": [5, 9]
     },
     {
-      "moebel": "mf2Standspiegel",
+      "moebel": "mf43SpiegelSprung",
       "feld": [1, 2],
       "id": "spiegel"
     },
     {
-      "moebel": "cc4KisteLeer",
+      "moebel": "mf43KisteWhitlock",
       "feld": [5, 3],
       "id": "kisteWhitlock"
+    },
+    {
+      "moebel": "mf43KartonAlt",
+      "feld": [4, 3],
+      "versatz": [0, -4]
+    },
+    {
+      "moebel": "mf43KartonAlt",
+      "feld": [4, 4],
+      "versatz": [0, 2]
     },
     {
       "moebel": "mf12SchaukelstuhlVorn",
@@ -199,10 +208,9 @@
       "versatz": [0, -16]
     },
     {
-      "moebel": "mf2SchachbrettFiguren",
+      "moebel": "mf43AltesBrett",
       "auf": "tisch",
-      "versatz": [0, 3],
-      "massstab": 0.8,
+      "versatz": [0, 5],
       "wenn": "epilogHinauf"
     },
     {

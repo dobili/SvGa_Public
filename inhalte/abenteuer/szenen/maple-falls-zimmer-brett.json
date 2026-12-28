@@ -74,7 +74,8 @@
     },
     {
       "moebel": "mf4KartonStapel",
-      "feld": [7, 9]
+      "feld": [7, 9],
+      "wenn": "nicht nachtImLesesaal"
     },
     {
       "moebel": "mf4Karton",
@@ -82,14 +83,15 @@
     },
     {
       "moebel": "mf4KartonBreit",
-      "feld": [9, 9]
+      "feld": [9, 9],
+      "wenn": "nicht nachtImLesesaal"
     },
     {
       "moebel": "wzPflanze",
       "feld": [14, 9]
     },
     {
-      "moebel": "mf3BrettKlein",
+      "moebel": "mf43AltesBrettKlein",
       "auf": "schreibtisch",
       "wenn": "nicht epilogHinauf"
     },
@@ -99,7 +101,8 @@
     },
     {
       "moebel": "mf4KartonStapel",
-      "feld": [10, 9]
+      "feld": [10, 9],
+      "wenn": "nicht nachtImLesesaal"
     },
     {
       "moebel": "bkDielen",

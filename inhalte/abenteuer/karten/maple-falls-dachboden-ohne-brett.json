@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 45,
+ "nextobjectid": 47,
  "layers": [
   {
    "id": 1,
@@ -994,11 +994,11 @@
     },
     {
      "id": 25,
-     "name": "mf2Zeitungsstapel",
+     "name": "mf43Zeitungen1961",
      "type": "moebel",
      "x": 48,
      "y": 32,
-     "width": 32,
+     "width": 16,
      "height": 48,
      "rotation": 0,
      "visible": true,
@@ -1012,11 +1012,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "../../#."
       }
      ]
     },
@@ -1045,7 +1040,7 @@
     },
     {
      "id": 27,
-     "name": "mf2Standspiegel",
+     "name": "mf43SpiegelSprung",
      "type": "moebel",
      "x": 16,
      "y": 32,
@@ -1068,19 +1063,19 @@
     },
     {
      "id": 28,
-     "name": "cc4KisteLeer",
+     "name": "mf43KisteWhitlock",
      "type": "moebel",
      "x": 80,
      "y": 48,
-     "width": 32,
-     "height": 32,
+     "width": 24,
+     "height": 18,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 72
+       "value": 58
       },
       {
        "name": "kollision",
@@ -1091,6 +1086,52 @@
     },
     {
      "id": 29,
+     "name": "mf43KartonAlt",
+     "type": "moebel",
+     "x": 64,
+     "y": 44,
+     "width": 16,
+     "height": 21,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 57
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "name": "mf43KartonAlt",
+     "type": "moebel",
+     "x": 64,
+     "y": 66,
+     "width": 16,
+     "height": 21,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 79
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 31,
      "name": "mf12SchaukelstuhlVorn",
      "type": "moebel",
      "x": 178,
@@ -1113,7 +1154,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 32,
      "name": "mf15GelaenderEckeLinks",
      "type": "moebel",
      "x": 16,
@@ -1136,7 +1177,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 33,
      "name": "sd6RelingCObenRechts",
      "type": "moebel",
      "x": 32,
@@ -1159,7 +1200,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 34,
      "name": "sd6RelingCSeiteRechts",
      "type": "moebel",
      "x": 32,
@@ -1192,7 +1233,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 35,
      "name": "sd6RelingCSeiteRechts",
      "type": "moebel",
      "x": 32,
@@ -1225,7 +1266,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 36,
      "name": "bkDielen",
      "type": "moebel",
      "x": 16,
@@ -1248,7 +1289,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 37,
      "name": "bkDielen",
      "type": "moebel",
      "x": 32,
@@ -1271,7 +1312,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 38,
      "name": "mf15GelaenderPfostenRechts",
      "type": "moebel",
      "x": 43,
@@ -1304,7 +1345,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 39,
      "name": "sd6RelingCOben",
      "type": "moebel",
      "x": 23,
@@ -1327,7 +1368,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 40,
      "name": "treppeZumBetrachter",
      "type": "moebel",
      "x": 16,
@@ -1360,7 +1401,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 41,
      "name": "rv8Koffer",
      "type": "moebel",
      "x": 160,
@@ -1383,7 +1424,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 42,
      "name": "gt14Spinnennetz",
      "type": "moebel",
      "x": 16,
@@ -1406,7 +1447,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 43,
      "name": "rv8Truhe",
      "type": "moebel",
      "x": 112,
@@ -1429,7 +1470,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 44,
      "name": "mf12KartonAltHoch",
      "type": "moebel",
      "x": 176,
@@ -1452,13 +1493,13 @@
      ]
     },
     {
-     "id": 43,
-     "name": "mf2SchachbrettFiguren",
+     "id": 45,
+     "name": "mf43AltesBrett",
      "type": "moebel",
-     "x": 121,
-     "y": 91,
-     "width": 14,
-     "height": 11,
+     "x": 119,
+     "y": 90,
+     "width": 18,
+     "height": 14,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -1473,11 +1514,6 @@
        "value": false
       },
       {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.8
-      },
-      {
        "name": "wenn",
        "type": "string",
        "value": "epilogHinauf"
@@ -1485,7 +1521,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 46,
      "name": "mf12Geigenkasten",
      "type": "moebel",
      "x": 64,

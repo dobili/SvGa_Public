@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 44,
+ "nextobjectid": 43,
  "layers": [
   {
    "id": 1,
@@ -1144,11 +1144,11 @@
     },
     {
      "id": 16,
-     "name": "mf4SesselHinten",
+     "name": "mf43Sofa",
      "type": "moebel",
-     "x": 96,
+     "x": 104,
      "y": 96,
-     "width": 32,
+     "width": 48,
      "height": 32,
      "rotation": 0,
      "visible": true,
@@ -1167,29 +1167,6 @@
     },
     {
      "id": 17,
-     "name": "mf4SesselHinten",
-     "type": "moebel",
-     "x": 128,
-     "y": 96,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 120
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 18,
      "name": "wzStehlampe",
      "type": "moebel",
      "x": 80,
@@ -1212,7 +1189,7 @@
      ]
     },
     {
-     "id": 19,
+     "id": 18,
      "name": "mf4KartonStapel",
      "type": "moebel",
      "x": 16,
@@ -1245,7 +1222,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 19,
      "name": "mf4KartonBreit",
      "type": "moebel",
      "x": 32,
@@ -1268,7 +1245,7 @@
      ]
     },
     {
-     "id": 21,
+     "id": 20,
      "name": "wzPflanze",
      "type": "moebel",
      "x": 14,
@@ -1291,7 +1268,7 @@
      ]
     },
     {
-     "id": 22,
+     "id": 21,
      "name": "wzFenster",
      "type": "moebel",
      "x": 224,
@@ -1314,7 +1291,7 @@
      ]
     },
     {
-     "id": 23,
+     "id": 22,
      "name": "wzArbeitsplatte",
      "type": "moebel",
      "x": 211,
@@ -1347,7 +1324,7 @@
      ]
     },
     {
-     "id": 24,
+     "id": 23,
      "name": "wzSpuelenschrank",
      "type": "moebel",
      "x": 240,
@@ -1380,7 +1357,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 24,
      "name": "wzHerd",
      "type": "moebel",
      "x": 272,
@@ -1403,7 +1380,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 25,
      "name": "wzKuehlschrank",
      "type": "moebel",
      "x": 288,
@@ -1426,7 +1403,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 26,
      "name": "mf4KartonBreit",
      "type": "moebel",
      "x": 192,
@@ -1449,7 +1426,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 27,
      "name": "mf4KartonStapel",
      "type": "moebel",
      "x": 192,
@@ -1472,7 +1449,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 28,
      "name": "mf4Palme",
      "type": "moebel",
      "x": 272,
@@ -1495,7 +1472,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 29,
      "name": "mf4Karton",
      "type": "moebel",
      "x": 128,
@@ -1528,7 +1505,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 30,
      "name": "mf12Pizzakarton",
      "type": "moebel",
      "x": 112,
@@ -1551,7 +1528,7 @@
      ]
     },
     {
-     "id": 32,
+     "id": 31,
      "name": "mf4KartonStapel",
      "type": "moebel",
      "x": 144,
@@ -1584,7 +1561,7 @@
      ]
     },
     {
-     "id": 33,
+     "id": 32,
      "name": "mf4KartonBreit",
      "type": "moebel",
      "x": 160,
@@ -1617,7 +1594,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 33,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 80,
@@ -1640,7 +1617,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 34,
      "name": "mf4RegalSchmal",
      "type": "moebel",
      "x": 144,
@@ -1663,7 +1640,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 35,
      "name": "mf4FernseherStand",
      "type": "moebel",
      "x": 112,
@@ -1686,7 +1663,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 36,
      "name": "mf5TuerSuedHolz",
      "type": "moebel",
      "x": 80,
@@ -1714,7 +1691,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 37,
      "name": "mf4KartonBreit",
      "type": "moebel",
      "x": 48,
@@ -1737,7 +1714,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 38,
      "name": "mf4KartonBreit",
      "type": "moebel",
      "x": 224,
@@ -1760,7 +1737,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 39,
      "name": "mf3StuhlHellLinks",
      "type": "moebel",
      "x": 288,
@@ -1783,7 +1760,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 40,
      "name": "mf4KartonStapel",
      "type": "moebel",
      "x": 272,
@@ -1806,7 +1783,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 41,
      "name": "bkHolzHell",
      "type": "moebel",
      "x": 32,
@@ -1834,7 +1811,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 42,
      "name": "bkHolzHell",
      "type": "moebel",
      "x": 16,

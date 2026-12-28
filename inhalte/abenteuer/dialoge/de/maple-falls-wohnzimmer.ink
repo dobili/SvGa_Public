@@ -190,7 +190,7 @@ Man gewöhnt sich dran, sagt die Maklerin. Nach einer Woche hört man ihn nicht 
     Ich auch. #sprecher:mutter #stimmung:bitter #pause
 - Mama fragt nicht, wie es dir geht. Dafür bist du ihr dankbar. #sprecher:erzaehler
 Sie schiebt dir mit dem Fuß noch eine Kiste hin. Aus Holz, nicht aus Pappe. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held
-Auf dem Deckel, in steiler, altmodischer Schrift: „Whitlock – nicht wegwerfen.“ #sprecher:erzaehler #bild:kiste_whitlock
+Auf dem Deckel, in steiler, altmodischer Schrift: „Whitlock – nicht wegwerfen.“ #sprecher:erzaehler
 Stand im Flur. Von der Vorbesitzerin. Sie hat hier gewohnt, seit … immer, glaube ich. #sprecher:mutter #stimmung:nachdenklich #bild:aus
 Der Dachboden ist noch voll von ihren Sachen. Deshalb war das Haus so günstig, und alles da oben gehört jetzt uns. #sprecher:mutter #stimmung:nachdenklich
 * [„Und was machen wir damit?“]

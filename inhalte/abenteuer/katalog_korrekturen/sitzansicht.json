@@ -1,5 +1,5 @@
 {
-  "bqParkbank": ["spiel/eigene/parkbank_lesbar.png", "vorn"],
+  "bqParkbank": ["spiel/eigene/parkbank_breit.png", "vorn"],
   "ca27Bierkastenhocker": ["spiel/eigene/bierkasten_hocker.png", "ohne"],
   "ca7Bank": [
     "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/3_City_Props_Singles_16x16/ME_Singles_City_Props_16x16_Bench_2.png",

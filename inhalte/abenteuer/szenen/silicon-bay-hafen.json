@@ -215,13 +215,13 @@
     {
       "moebel": "bqParkbank",
       "feld": [30, 27],
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {
       "moebel": "bqParkbank",
       "feld": [38, 27],
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {
@@ -559,22 +559,22 @@
       "wenn": "nicht nadelSiliconBay"
     },
     {
-      "moebel": "sb27TreppeStein",
+      "moebel": "ca9Treppe",
       "feld": [32, 1],
       "bauteil_ok": true
     },
     {
-      "moebel": "sb27TreppeStein",
+      "moebel": "ca9Treppe",
       "feld": [34, 1],
       "bauteil_ok": true
     },
     {
-      "moebel": "sb27TreppeStein",
+      "moebel": "ca9Treppe",
       "feld": [32, 4],
       "bauteil_ok": true
     },
     {
-      "moebel": "sb27TreppeStein",
+      "moebel": "ca9Treppe",
       "feld": [34, 4],
       "bauteil_ok": true
     },
@@ -934,13 +934,13 @@
     {
       "moebel": "bqParkbank",
       "feld": [22, 27],
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {
       "moebel": "bqParkbank",
       "feld": [14, 27],
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {

@@ -68,7 +68,7 @@
     {
       "moebel": "bqParkbank",
       "feld": [59, 22],
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {
@@ -1209,7 +1209,7 @@
     {
       "moebel": "bqParkbank",
       "feld": [63, 26],
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {

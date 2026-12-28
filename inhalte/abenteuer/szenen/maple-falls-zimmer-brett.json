@@ -90,7 +90,8 @@
     },
     {
       "moebel": "mf3BrettKlein",
-      "auf": "schreibtisch"
+      "auf": "schreibtisch",
+      "wenn": "nicht epilogHinauf"
     },
     {
       "moebel": "mf2Kleiderschrank",

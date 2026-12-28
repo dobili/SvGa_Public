@@ -850,7 +850,8 @@
     {
       "moebel": "mf13BildschirmPult",
       "feld": [16, 4],
-      "id": "bildschirm"
+      "id": "bildschirm",
+      "wenn": "nicht endeAkt3Gesehen"
     },
     {
       "moebel": "mfc8RegalNiedrig",

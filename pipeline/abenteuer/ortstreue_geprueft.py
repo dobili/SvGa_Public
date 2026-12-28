@@ -118,17 +118,4 @@ GEPRUEFT: dict[str, str] = {
     "schwenk:hector:maple-falls-diner.pacht_sets_geloest": (
         "Folgt auf pacht_sets_danach (Die Pacht, 5.12.2026), gleiche Lage: Hector im Diner, ohne Zeitsprung."
     ),
-    # Ortstreue der Tätigkeit (13.12.2026, S1): carla_a (Fahrrad vor Junos Haus) erreicht nur die
-    # Figur mapleFalls.carla (vor endeAkt1Gesehen), die am Haus neben dem Fahrrad steht. carlaSchule
-    # (endeAkt1Gesehen) und carlaClub (nadelIronwood > 0) führt der Einstieg carla zu carla_c/carla_d.
-    "taetigkeit:carlaSchule:maple-falls-aussen.carla_a": (
-        "Unerreichbar: carlaSchule gibt es erst ab endeAkt1Gesehen, dann führt carla nach carla_c."
-    ),
-    "taetigkeit:carlaClub:maple-falls-aussen.carla_a": (
-        "Unerreichbar: carlaClub gibt es erst ab nadelIronwood > 0, dann führt carla nach carla_d."
-    ),
-    "taetigkeit:skaterJo:maple-falls-park.skater_jo_unterwegs": (
-        "Jo schraubt an der Achse seines eigenen Boards auf den Knien, kein Werkstattmöbel nötig; bis "
-        "19.12.2026 zählte der feste Schulbus daneben als Fahrzeug (festesverkehrsmittel.py)."
-    ),
 }

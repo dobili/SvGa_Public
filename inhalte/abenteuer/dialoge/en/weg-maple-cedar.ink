@@ -109,7 +109,7 @@ VAR versoehnungGesehen = false
 // Erster Blick: aus der VAR, nicht aus dem Besuchszähler; die App beginnt jeden Dialog als neue
 // Geschichte, „tafel == 1“ galt deshalb immer (python -m pipeline.abenteuer.inkbesuche, 17.11.2026).
 {not tafelGesehen: Behind the park the town simply stops. A sign: “Maple Falls, pop. 2,140.” #sprecher:erzaehler}
-Next to the town sign stands a little wooden box with a roof, a board with magnetic pieces inside: “Puzzle at the edge of town. Solve it and you may leave. If you don't, you may leave anyway.” #sprecher:erzaehler
+Below the town sign stands a metal board with magnetic pieces: “Puzzle at the edge of town. Solve it and you may leave. If you don't, you may leave anyway.” #sprecher:erzaehler
 {not tafelGesehen and junoDabei():
     Mr. Pratt does that. A new one every month – nobody knows why. #sprecher:juno #stimmung:froh
 }
@@ -144,7 +144,7 @@ Next to the town sign stands a little wooden box with a roof, a board with magne
 // (Weitergehen, nach der Runde oder beim Blick auf die gelöste Tafel); merkt es in junoWegErzaehlt.
 === juno_weg ===
 ~ junoWegErzaehlt = true
-The country road runs between fields, straight as if drawn with a ruler. The sky is very big. #sprecher:erzaehler
+The country road winds along between the fields and the river. The sky is very big. #sprecher:erzaehler
 My sister Carla was on the team for three years. Then came the car. #sprecher:juno #stimmung:nachdenklich
 Now she acts like she was never interested. #sprecher:juno #stimmung:nachdenklich
 Nobody from Maple Falls has ever beaten Mrs. Okafor. #sprecher:juno #stimmung:nachdenklich
@@ -312,7 +312,7 @@ A small wooden box sits under the big tree. Coins jingle inside. #sprecher:erzae
 === schild_cedar ===
 // VC19, VC20: Gründungsjahr statt Witz; die Uhr spricht. Am Ende des Flusswegs stehen die Zedern.
 ~ schildCedarGesehen = true
-It gets quiet here. Further ahead, where the trail begins, the first cedars stand. {junoDabei():Even Juno talks more quietly.} #sprecher:erzaehler
+It gets quiet here. The first cedars stand beside the road. {junoDabei():Even Juno talks more quietly.} #sprecher:erzaehler
 A wooden sign: “Cedar Creek. Founded 1851.” #sprecher:erzaehler
 From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. #sprecher:erzaehler #klang:turmuhr
 -> END
@@ -329,12 +329,12 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
     ~ gatterOffenGesehen = true
     // Plausibilität Akt 1 (11.12.2026): Walt wusste von der Tafel, ohne dass es ihm jemand sagte.
     // Jetzt hängt sein Zettel auch hier, und er fragt.
-    The gate stands ajar. A note on the post: “Whoever solved the board at the edge of town may help.” #sprecher:erzaehler
-    Behind it a man in an orange cap waves. “About the note? Solved the board?” You nod. “Then come on in, gate shut.” #sprecher:erzaehler
+    The dirt road leads up to the farm. Up among the pumpkins a man in an orange cap waves. #sprecher:erzaehler
+    “Here about the note on the gate?” he calls. “Solved the puzzles?” You nod. “Then come on up!” #sprecher:erzaehler
     -> END
 - else:
     The gate is shut. A note on the post: “Cows got loose. Out looking. W. Miller.” #sprecher:erzaehler
-    Below it, smaller: “Whoever solved the board at the edge of town may help.” #sprecher:erzaehler
+    Below it, smaller: “If you've solved the puzzles at the edge of town, you may help.” #sprecher:erzaehler
     -> END
 }
 
@@ -359,7 +359,7 @@ From far ahead, beyond the trees, a clock strikes, slowly, stroke after stroke. 
 {wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
 {odetteGetroffen: -> flohmarkt_angebot}
 ~ odetteGetroffen = true
-Lamps, crates and a bicycle without a chain lie on the tables. In front of the RV an old lady sits on a camping chair and laughs. #sprecher:erzaehler #gehe:held>odette
+Lamps, crates and a bicycle without a chain lie on the tables. Next to the RV an old lady sits on a camping chair and laughs. #sprecher:erzaehler #gehe:held>odette
 Odette Finch. Problem booklets, fifty cents apiece. #sprecher:odette #stimmung:laechelt
 But first I'll set you a trap. #sprecher:odette #stimmung:laechelt
 -> flohmarkt_angebot
@@ -386,8 +386,8 @@ I've got three of them, each one meaner than the last. #sprecher:odette #stimmun
 ~ flohmarktKarteErhalten = true
 Odette claps her hands. #sprecher:erzaehler
 All three! Then you're just right for my last big puzzle. #sprecher:odette #stimmung:froh
-She gives you a chart with sixteen empty boxes. #sprecher:erzaehler
-Sixteen white boxwood pieces. Fifteen lie hidden along the paths, and each one has its square written underneath. #sprecher:odette #stimmung:laechelt
+She gives you a map with sixteen empty boxes. #sprecher:erzaehler
+Sixteen white boxwood pieces. Fifteen lie hidden along the paths, and each one has its square burned underneath. #sprecher:odette #stimmung:laechelt
 I'll keep the king until you have them all. #sprecher:odette #stimmung:laechelt
 ~ gibFund("finchKarte")
 Wherever one lies, I've painted a finch. And take the booklet with you, three puzzles for the road. #sprecher:odette #stimmung:laechelt
@@ -469,10 +469,10 @@ Another one? #sprecher:odette #stimmung:laechelt
 
 === seite00 ===
 {seite00Gefunden:
-    Only leaves lie in the ditch now. #sprecher:erzaehler
+    There's nothing left in the grass. #sprecher:erzaehler
     -> END
 }
-A sheet of paper is stuck in the ditch next to the farm, damp with dew. #sprecher:erzaehler
+A sheet of paper is stuck in the grass by the roadside, a little damp. #sprecher:erzaehler
 // Runde 11: Kein Buchverweis (Entscheidung vom 10.11.2026, Befund in 22_Dialogpruefung.md); ein
 // loses Blatt mit einer Stellung. Die Sammlung „buchseiten“ bleibt als Zähler bestehen.
 A loose page with a drawn position. Someone has written “White to move” underneath in pencil. #sprecher:erzaehler #brett:fund.seite00
@@ -584,8 +584,8 @@ I'm heading home. See you later! #sprecher:juno #stimmung:froh
 }
 
 === apfelstand_a ===
-A market stall with a striped roof: apples and a tin box with a slot. Nobody's selling. #sprecher:erzaehler
-A note on the stall says: “Apples 1 dollar. Syrup 4. Please be honest.” #sprecher:erzaehler
+A market stall with a striped roof: apples and a tin box with a slot. Nobody sells here; you pay on your own. #sprecher:erzaehler
+A note on the stall says: “Apples $1. Syrup $4. Please be honest.” #sprecher:erzaehler
 Juno puts a dollar in the box and takes two apples. She gives you one. #sprecher:erzaehler
 // Spieltest 8.12.2026 abends (Akt 1, Szene 029): Der Stand sprang hier in Adas Dialog, auch wenn
 // Ada nach ihrem Tagesablauf auf der Bank am Wegrand saß (außer Bild). Ada spricht man jetzt selbst an.
@@ -626,7 +626,7 @@ Three crows, two scarecrows. Who wins? #sprecher:ada #stimmung:laechelt #klang:k
     She looks at you, properly, for the first time. #sprecher:erzaehler
     They teach counting in school these days, huh? #sprecher:ada #stimmung:lacht
 * [“The scarecrows. They don't run away.”]
-    Running away they don't. But it's three against two. #sprecher:ada #stimmung:laechelt
+    True, they won't run away. But it's three against two. #sprecher:ada #stimmung:laechelt
 - She takes the lid off the box, counts with moving lips and sighs. #sprecher:erzaehler #klang:kasse_muenzen
 Six missing again this week. I won't ask who. #sprecher:ada #stimmung:nachdenklich
 I'll just write a note. #sprecher:ada #stimmung:nachdenklich
@@ -712,7 +712,7 @@ And off she runs again. #sprecher:erzaehler #gehe:tessa>zurueckPark>rennt>nebenb
 The jogger comes toward you along the river, without panting this time. #sprecher:erzaehler #gehe:tessaFluss>held>rennt
 To the dock! All the way! #sprecher:joggerin #stimmung:froh
 More tomorrow! #sprecher:joggerin #stimmung:froh
-She runs on. Her water bottle stands at the dock, like a marker. #sprecher:erzaehler #gehe:tessaFluss>zurueckLandstrasse>rennt>nebenbei
+She runs on and doesn't look back. #sprecher:erzaehler #gehe:tessaFluss>zurueckLandstrasse>rennt>nebenbei
 -> END
 
 === tessa_c ===
@@ -759,8 +759,8 @@ The buckets are empty. You never know what'll come in next. #sprecher:ada #stimm
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === tafel_unterwegs ===
-Mr. Pratt, the janitor, sits on a bench by the river path, wiping chalk off his fingers. #sprecher:erzaehler
-He nods to you. The puzzle board hangs in its box next to the town sign. #sprecher:erzaehler
+Mr. Pratt, the janitor, sits on a bench by the river path, sorting little magnetic pieces into a tin. #sprecher:erzaehler
+He nods to you. You'll find his puzzle board below the town sign. #sprecher:erzaehler
 -> END
 
 // Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix

@@ -114,12 +114,17 @@ def ziel_mit_ding(welt: Welt, schritt: dict) -> Ziel:
     return ziel
 
 
+# Karten mit mehreren Zimmern: weitere Zimmernamen, die den Weg genauso weisen. Mama steht im
+# „Wohnzimmer“ hinten in der Küche; ein Text, der nur das Wohnzimmer nennt, passte nicht zum Bild.
+ZIMMER = {"mapleFalls.wohnzimmer": {"Küche"}}
+
+
 def ortsnamen(welt: Welt, ziel: Ziel) -> set[str]:
     """Namen, die den Ort des Ziels angeben: Raum oder Karte, bei Außenkarten auch der Ort, dazu ein
     Ding als Ziel (``ziel_mit_ding``)."""
     namen: set[str] = set(getattr(ziel, "dinge", set()))
     for karte in ziel.karten:
-        namen |= welt.raumnamen(karte)
+        namen |= welt.raumnamen(karte) | ZIMMER.get(karte, set())
         if karte.endswith(".aussen"):
             namen.add(welt.name(f"ort.{karte.split('.')[0]}.name"))
     return {n for n in namen if n}

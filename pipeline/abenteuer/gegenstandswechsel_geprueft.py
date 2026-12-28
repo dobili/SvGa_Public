@@ -33,12 +33,12 @@ GEPRUEFT: dict[str, str] = {
         " leere Stände)."
     ),
     "wegMapleCedar.landstrasse [wegMapleCedarTafelBestanden] holztor": (
-        "Holztor am Kürbishof: Der Dialog am Gatter erzählt es („Das Gatter steht einen Spalt "
-        "offen“), sobald die Tafel am Ortsausgang gelöst ist."
+        "Holztor am Kürbishof: Der Zettel am Gatter kündigt es an, und Walt ruft {held} herein "
+        "(gatter_s1), sobald die Tafel am Ortsausgang gelöst ist."
     ),
     "wegMapleCedar.landstrasse [wegMapleCedarTafelBestanden und nadelMapleFalls < 1] holztor": (
-        "Holztor am Kürbishof: Der Dialog am Gatter erzählt es („Das Gatter steht einen Spalt "
-        "offen“), sobald die Tafel am Ortsausgang gelöst ist."
+        "Holztor am Kürbishof: Der Zettel am Gatter kündigt es an, und Walt ruft {held} herein "
+        "(gatter_s1), sobald die Tafel am Ortsausgang gelöst ist."
     ),
     "ironwood.kantine [nadelSiliconBay >= 1] bildschirm": (
         "Der Dialog zum Kauf kündigt es an („Eröffnung im Januar“), Big Joe erzählt in Crossroads davon "

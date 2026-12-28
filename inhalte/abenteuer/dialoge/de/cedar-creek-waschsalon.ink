@@ -94,7 +94,7 @@ Bis einer zu früh angegriffen hat. #sprecher:boateng #stimmung:froh
     Er streicht das Paketband glatt. #sprecher:erzaehler #pause:2
 * [Nichts fragen]
     Er streicht das Paketband glatt und lässt sich Zeit. #sprecher:erzaehler #pause:2
-- Sie stellt Bücher ins Regal. Gegenüber. #sprecher:boateng #stimmung:laechelt
+- Sie stellt Bücher ins Regal. Nebenan. #sprecher:boateng #stimmung:laechelt
 // Steckbrief von Mrs. Okafor, Zeile 3 (Freitext steckbrief.okafor.lagos, gegner.json).
 ~ schalteSteckbrief("cedarCreek.okafor", 3)
 -> END

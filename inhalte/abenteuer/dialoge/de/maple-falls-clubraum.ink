@@ -110,7 +110,7 @@ VAR versoehnungGesehen = false
 // Eingang des Clubraums (orte.json) beim ersten Betreten nach dem Schulvormittag: Der Held sieht den Raum
 // zum ersten Mal, Juno kommt zu ihm, danach der Coach (Befund des Autors, 23.12.2026).
 === raum_zwoelf ===
-Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #gehe:held>15,11>nebenbei;junoClub>held>nebenbei
+Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Sechs runde Tische auf einem roten Teppich, auf jedem ein Brett. #sprecher:erzaehler #gehe:held>15,11>nebenbei;junoClub>held>nebenbei
 Pokale von 1994, ein Plakat: ERST ZÄHLEN. #sprecher:erzaehler #schwenk:plakatZaehlen
 ~ raumZwoelfGesehen = true
 // Verifizierer, Teil 115: An der Tür standen alle drei hochkant unter dem Dialogfeld; der Held geht in den Gang.
@@ -127,7 +127,7 @@ Pokale von 1994, ein Plakat: ERST ZÄHLEN. #sprecher:erzaehler #schwenk:plakatZa
     ~ schulVormittagGesehen = true
     In Mathe schiebt dir Juno einen Zettel zu: ein Schachbrett aus Kästchen, darunter „Raum 12! Nach der letzten Stunde!!“. #sprecher:erzaehler #szenenbild:brueckeSchulVormittag
     In der großen Pause zeigt sie dir den Weg. Zweimal, falls du ihn vergisst. #sprecher:erzaehler
-    Nach der letzten Stunde: Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Die Tische sind zu vier Inseln zusammengeschoben. #sprecher:erzaehler #klang:schulglocke #uhr:14 #szenenbild:aus
+    Nach der letzten Stunde: Raum 12, Erdgeschoss, Blick auf den Fahnenmast. Sechs runde Tische auf einem roten Teppich, auf jedem ein Brett. #sprecher:erzaehler #klang:schulglocke #uhr:14 #szenenbild:aus
 }
 Aufstellung! Juno, wen bringst du mir da? #sprecher:coachDelgado #stimmung:laechelt #klang:klatschen #gehe:coachDelgado>held
 Ein viertes Brett, Coach. #sprecher:juno #stimmung:froh #gehe:junoClub>held>nebenbei
@@ -142,7 +142,7 @@ Die Nadel holt man gegen mich. #sprecher:coachDelgado #stimmung:laechelt
 * [„Was muss ich tun?“]
     Erst die Aufgaben von Sam und Juno. Dann eine Partie gegen Sam, dann eine gegen mich. #sprecher:coachDelgado #stimmung:neutral
 - Das ist hier Gesetz, und ich bin die Polizei. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
-Mitten im Raum sitzt ein Junge an einem Brett, die Füße auf dem Stuhl gegenüber. Er hat die ganze Zeit zugehört, ohne herzusehen. Das ist Sam. #sprecher:erzaehler #schwenk:sam
+Links am Fenster sitzt ein Junge an einem Brett, weit zurückgelehnt. Er hat die ganze Zeit zugehört, ohne herzusehen. Das ist Sam. #sprecher:erzaehler #schwenk:sam
 // Lektorat 19.11.2026: Wer das Brett schon angesehen hat (ansehen-maple-falls), liest es nicht zweimal.
 {angesehenBrettOhneDame:Der Radiergummi steht noch auf d8. #sprecher:erzaehler}
 {not angesehenBrettOhneDame:Auf einem der Bretter fehlt die schwarze Dame. An ihrer Stelle steht ein Radiergummi. #sprecher:erzaehler}
@@ -168,8 +168,8 @@ Sie hat die Aufgaben selbst aufgeschrieben. #sprecher:coachDelgado #stimmung:lae
 {gespieltSamRevanche() and ausgangMapleFallsClubkampf == "" and not pauseVorClubkampfGesehen: -> pause_vor_clubkampf}
 // Szene 11 nach dem Roman, Kapitel 8, und der Dialogprüfung (VM57 bis VM60). Stimmung:
 // Herzklopfen, das erste echte. Klang: Clubkampf-Thema mit Schlagwerk; die Pfeife liegt auf dem Pult.
-Heute ist ein Tisch für den Clubkampf freigeräumt. Im Raum wird es still. #sprecher:erzaehler #musik:mapleFalls.clubkampf
-Die Pfeife liegt auf dem Pult. #sprecher:erzaehler
+Coach Delgado sucht ein Brett für euch aus. Im Raum wird es still. #sprecher:erzaehler #musik:mapleFalls.clubkampf
+Die Pfeife steckt sie ein. #sprecher:erzaehler
 Die Aufgaben sind erledigt, und an Sams Brett hast du bestanden. Dann ist es so weit: du gegen mich, um die Clubnadel. #sprecher:coachDelgado #stimmung:nachdenklich
 Eine Partie. Ich spiele, wie ich spiele, ich schenke dir nichts. #sprecher:coachDelgado #stimmung:nachdenklich
 Wenn du verlierst, kommst du wieder, so oft du willst. #sprecher:coachDelgado #stimmung:nachdenklich
@@ -327,7 +327,7 @@ Noch einmal? Ich habe Zeit, und Kekse. #sprecher:coachDelgado #stimmung:laechelt
 // Laternen gehen an.
 // Mr. Pratt an der Tür des Clubraums, wenn man ihn vor dem Coach anspricht (mapleFalls.prattClub).
 === pratt_club ===
-Der Hausmeister wischt über den Rahmen der Vitrine und nickt dir zu. Erst der Coach, sagt sein Blick. #sprecher:erzaehler
+Der Hausmeister wischt über den Türrahmen und nickt dir zu. Erst der Coach, sagt sein Blick. #sprecher:erzaehler
 -> END
 
 === pratt_und_heimweg ===
@@ -386,7 +386,7 @@ Ich sage dir, wo es gut war und wo nicht. Mehr nicht, fürs Erste. #sprecher:amb
 // Sams Aufgaben erst nach dem ersten Treffen mit dem Coach: Die Quest „Das vierte Brett“ beginnt dort
 // und wartet zuerst auf Sams Reihe; vorher bestanden, hing sie für immer (Chaos-Prüfung, 14.11.2026).
 === sam_vor_dem_coach ===
-Mitten im Raum sitzt ein Junge an einem Brett, die Füße auf dem Stuhl gegenüber, und sieht nicht hoch. #sprecher:erzaehler #schwenk:sam
+Links am Fenster sitzt ein Junge an einem Brett und sieht nicht hoch. #sprecher:erzaehler #schwenk:sam
 Erst zum Coach. Ohne Aufstellung keine Aufgaben. #sprecher:sam #stimmung:laechelt
 -> END
 
@@ -417,7 +417,7 @@ Na los, nimm sie. #sprecher:sam #stimmung:laechelt
 === sam_klagt ===
 // Szene 9 nach dem Roman, Kapitel 6, und der Dialogprüfung (VM48 bis VM51).
 ~ samKlagt = true
-Sam liegt mit dem Kopf auf dem Tisch. #sprecher:erzaehler
+Sam starrt auf das Brett, als hätte es ihn beleidigt. #sprecher:erzaehler
 Die Chefin wurde gefangen. Schon wieder. #sprecher:sam #stimmung:bitter
 Das zählt nicht, das war Pech! #sprecher:sam #stimmung:bitter
 Wie oft war es Pech? Ich hab elfmal. #sprecher:juno #stimmung:laechelt #gehe:junoClub>held
@@ -516,7 +516,7 @@ Sam sitzt schon an seinem Brett und stellt die Figuren auf. #sprecher:erzaehler 
 
 === sam_partie ===
 {ausgangMapleFallsSamPartie == "niederlage": -> sam_partie_wieder}
-Sam nimmt die Füße vom Stuhl gegenüber und schiebt ihn dir mit dem Schuh hin. #sprecher:erzaehler #schwenk:sam
+Sam zeigt mit dem Kinn auf den leeren Stuhl gegenüber. #sprecher:erzaehler #schwenk:sam
 Aufgaben sind Aufgaben. Da sitzt keiner gegenüber. #sprecher:sam #stimmung:laechelt
 Wer zum Coach will, spielt erst gegen mich. Erstes Brett. #sprecher:sam #stimmung:laechelt
 * [„Setz dich.“]
@@ -619,7 +619,7 @@ Und ein Matt in eins, das hab ich selbst gefunden. #sprecher:juno #stimmung:laec
 // durch die Tür hinaus (#gehe:…>schule, oberwelt/auftrittsbild.ts).
 Ein schwarzer Wagen hält vor der Schule. Ein Mann steigt aus, ein Telefon am Ohr, ein zweites in der Hand. #sprecher:erzaehler #pause #musik:aus #klang:wagen
 Dann steht er in der Tür und kommt herein, hinter ihm {rivalin:ein Mädchen|ein Junge}. #sprecher:erzaehler #gehe:haleClub>18,5;victorClub>9,3
-Coach Delgado hat die Trainingsjacke bis oben zugezogen. #sprecher:erzaehler #schwenk:coachDelgado
+Coach Delgado verschränkt die Arme. #sprecher:erzaehler #schwenk:coachDelgado
 Der Mann gibt jedem die Hand, auch dir. Er hat ein freundliches, müdes Gesicht. #sprecher:erzaehler #gehe:haleClub>held
 // Plausibilität Akt 1 (11.12.2026): Kim nennt ihn im Diner „Graham Hale“; hier hört {held} den Namen.
 Graham Hale. Freut mich. #sprecher:grahamHale #stimmung:laechelt
@@ -693,12 +693,12 @@ Glück. Das passiert einmal. #sprecher:victor #stimmung:kalt
 
 === victor_ambrose ===
 // ereignisfolge (8.12.2026): Die Fassung „bildschirm“ gilt erst beim nächsten Betreten (orte.json
-// fassung_beim_betreten); in dieser Szene liegt nur Hales Prospekt auf dem Pult.
+// fassung_beim_betreten, seit 28.12.2026 an kenntHale: Die Rückkehr von der Partie baut die Karte neu auf); in dieser Szene liegt nur Hales Prospekt auf dem Pult.
 ~ kenntHale = true
 // Roman, Kapitel 9 (neu): Der Bildschirm bleibt im Clubraum stehen; Coach Delgado ist verlockt,
 // nicht böse (docs/spiel/19, Abschnitt 3). Ihre Entscheidung fällt in Akt 2. Klang: Konzernmotiv
 // (ein kalter Ton), dann Stille. Danach still wie auf dem Dachboden im Roman: nur Wind.
-Auf dem Pult liegt Hales Prospekt. Ein Bildschirm darauf, und der Satz: „Kommt nächste Woche. Kostenlos.“ #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
+Auf dem Pult liegt Hales Prospekt. Ein Bildschirm darauf, und der Satz: „Kommt gleich morgen. Kostenlos.“ #sprecher:erzaehler #klang:konzern #schwenk:coachDelgado
 Coach Delgado dreht ihn um. Sie steht eine Weile davor. #sprecher:erzaehler #pause
 Kostet zunächst nichts. #sprecher:coachDelgado #stimmung:ernst
 Sie sagt es zu niemandem. #sprecher:erzaehler
@@ -729,7 +729,7 @@ In deiner eigenen Schrift, ohne Glitzer. #sprecher:erzaehler #klang:tagebuch #sc
 ~ schreibeTagebuch("besserWerden")
 -> besprechung_ankuendigen ->
 // Grundsatz des Autors (11.12.2026, hauptweg.py): Der nächste Schritt (Mama, Aufbruch) steht im Text.
-Dein Handy summt. Mama: „Coach Delgado hat angerufen. Komm heim, ich bin im Wohnzimmer.“ #sprecher:erzaehler #klang:handy
+Dein Handy summt. Mama: „Coach Delgado hat angerufen. Komm heim, ich bin in der Küche.“ #sprecher:erzaehler #klang:handy
 -> END
 
 === victor_weg ===

@@ -52,13 +52,6 @@ GEPRUEFT: dict[str, str] = {
     "ort:Dachboden:maple-falls-wohnzimmer.ankunft@mapleFalls.wohnzimmer": (
         "Mama erzählt vom Dachboden oben; die Szene spielt im Wohnzimmer, kein Schauplatzwechsel"
     ),
-    "ort:Steg:weg-maple-cedar.tessa_b@wegMapleCedar.landstrasse": (
-        "tessa_b spielt nur bei Tessa am Flussweg (tessaFluss, wenn nadelCedarCreek > 0); die "
-        "statische Prüfung sieht den Dialog auch bei den Tessas der anderen Karten"
-    ),
-    "ort:Steg:weg-maple-cedar.tessa_b@wegMapleCedar.zedernpfad": (
-        "tessa_b spielt nur bei Tessa am Flussweg (tessaFluss); siehe Landstraße"
-    ),
     # Akt 2
     "genannt:slick:riverton-aussen.wohnwagen_zu@riverton.aussen": (
         "Der Satz sagt, dass Slick nicht hier ist, sondern im Pavillon"

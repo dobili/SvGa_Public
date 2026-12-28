@@ -89,9 +89,9 @@
           "musik": "musik/maple-falls.club.m4a",
           "zustaende": {
             "nadelMapleFalls >= 1": "karten/maple-falls-clubraum-pokal.json",
-            "victorGesehen": "karten/maple-falls-clubraum-bildschirm.json"
+            "kenntHale": "karten/maple-falls-clubraum-bildschirm.json"
           },
-          "fassung_beim_betreten": ["victorGesehen"]
+          "fassung_beim_betreten": ["kenntHale"]
         },
         {
           "kennung": "mapleFalls.park",
@@ -127,7 +127,7 @@
             }
           ],
           "zustaende": {
-            "nadelMapleFalls >= 1 und dinerAbendGesehen": "karten/maple-falls-diner-tischset.json"
+            "nadelMapleFalls >= 1 und dinerAbendErlebt": "karten/maple-falls-diner-tischset.json"
           },
           "musik": "musik/diner.m4a"
         }
@@ -618,7 +618,8 @@
           "name": "dingSchachbrett1",
           "karte": "mapleFalls.aussen",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.schachbrett_leer"
+          "dialog": "ansehen-dinge.schachbrett_leer",
+          "wenn": "nadelIronwood > 0"
         },
         {
           "name": "dingGlobus1",
@@ -1254,7 +1255,8 @@
           "name": "dingFernglas1",
           "karte": "cedarCreek.aussen",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.fernglas"
+          "dialog": "ansehen-dinge.fernglas",
+          "wenn": "maeEingeladen und nicht sternennachtGesehen und nadelCedarCreek == 0"
         },
         {
           "name": "dingBriefkasten1",
@@ -1272,7 +1274,7 @@
           "name": "dingAutomat1",
           "karte": "cedarCreek.waschsalon",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.automat"
+          "dialog": "ansehen-cedar-creek.automat"
         }
       ],
       "club": {
@@ -1581,13 +1583,13 @@
           "name": "holztor",
           "karte": "wegMapleCedar.landstrasse",
           "art": "gegenstand",
-          "dialog": "ansehen-tueren.landstrasse_holztor"
+          "dialog": "weg-maple-cedar.gatter_s1"
         },
         {
           "name": "dingKasse1",
           "karte": "wegMapleCedar.landstrasse",
           "art": "gegenstand",
-          "dialog": "ansehen-dinge.kasse"
+          "dialog": "weg-maple-cedar.apfelstand"
         }
       ]
     },

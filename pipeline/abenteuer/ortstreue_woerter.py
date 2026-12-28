@@ -93,7 +93,7 @@ DINGWOERTER = (
     ),
     # Ein Text für mehrere Plätze (Probelauf 22.12.2026): Dunmore saß mittags am Bahnsteig und erzählte
     # von der Stammbank an der Wiese, Nia auf dem Zedernpfad von der Bank am Flussweg.
-    Ortswort("stammbank", _m(r"\bStammbank\b"), dinge=_m(r"Stammbank")),
+    Ortswort("stammbank", _m(r"\bStammbank\b|\bder Baumstammbank\b(?! am Gleis)"), dinge=_m(r"Stammbank")),
     Ortswort("bahnsteig", _m(r"\b(?:am|auf dem) Bahnsteig\b"), dinge=_m(r"Bahnsteig|Gleis|Bahnhof", re.I)),
     Ortswort("flussweg", _m(r"\bam Flussweg\b"), frozenset({"wegMapleCedar.flussweg"})),
     Ortswort("stellwerk", _m(r"\bam Stellwerk\b"), dinge=_m(r"Stellwerk", re.I)),

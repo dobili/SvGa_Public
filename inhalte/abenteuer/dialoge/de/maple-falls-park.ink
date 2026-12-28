@@ -97,7 +97,7 @@ VAR ambroseSprichtWieder = false
 // {held} (Entscheidung mittel-1: ein Schulkind; das „Sie“ klang fremd). Park: Rollen auf Beton,
 // Enten, der Wasserfall lauter als in der Stadt.
 ~ abernathyGetroffen = true
-Von hier sieht man den Wasserfall zum ersten Mal richtig, ein weißes Band zwischen den Bäumen. #sprecher:erzaehler #schwenk:mf12WasserfallBand
+Von hier sieht man den Wasserfall zum ersten Mal richtig, ein weißes Band in der grauen Felswand. #sprecher:erzaehler #schwenk:mf12WasserfallBand
 Auf der Nachbarbank klopft ein sehr alter Mann seine Taschen ab. Neben ihm eine Thermoskanne. #sprecher:erzaehler #schwenk:abernathy
 Ich hatte doch … nein, das ist meine Brille. Das Brett, das Brett! #sprecher:abernathy #stimmung:ueberrascht
 Abernathy, sehr erfreut. Früher Bibliothekar, heute Sucher von Dingen. #sprecher:abernathy #stimmung:laechelt
@@ -403,7 +403,7 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
     Heute ist Freitag. Zurück geht es wieder zu Fuß, am Fluss entlang. #sprecher:erzaehler
     -> END
 - else:
-    Der Bus nach Cedar Creek biegt gerade um die Ecke zur Haltestelle. Der Fahrer nickt dir zu. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+    Der Bus nach Cedar Creek kommt gerade die Straße herunter und hält. Der Fahrer nickt dir zu. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle #fahrzeug:bus>ankunft
 }
 * [Einsteigen]
     {
@@ -490,7 +490,7 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
 // selbst erneuert; dann Aussicht auf den Wasserfall und die Initialen im Geländer (Album).
 === steg ===
 {nadelMapleFalls < 1:
-    Rot-weißes Absperrband vor dem Steg. Ein Schild der Stadt: „Steg morsch, wird erneuert.“ #sprecher:erzaehler
+    Eine rot-weiße Absperrung vor dem Steg. „GESPERRT“, steht auf dem Schild der Stadt, und klein darunter: „Steg morsch, wird erneuert.“ #sprecher:erzaehler
     Darunter hat jemand mit Kuli geschrieben: „Die Stadt hat kein Geld.“ #sprecher:erzaehler
     -> END
 }
@@ -498,12 +498,12 @@ Sie lacht, kurz und rau, und wirft dir die leere Flasche zu. #sprecher:erzaehler
     -> steg_aussicht
 }
 ~ stegNeuGesehen = true
-Das Absperrband ist weg. Die Bretter sind neu und riechen nach Harz. #sprecher:erzaehler
+Die Absperrung ist weg. Die Bretter sind neu und riechen nach Harz, nur das Geländer ist noch das alte. #sprecher:erzaehler
 Am Pfosten ein Zettel: „Für Pokale baue ich alles. Pratt.“ #sprecher:erzaehler
 -> steg_aussicht
 
 === steg_aussicht ===
-Vom Ende des Stegs sieht man den kleinen Wasserfall hinter den Ahornbäumen. #sprecher:erzaehler #schwenk:mf12WasserfallBand
+Vom Ende des Stegs sieht man den kleinen Wasserfall, weiß zwischen den grauen Felsen. #sprecher:erzaehler #schwenk:mf12WasserfallBand
 {initialenGefunden:
     -> END
 }
@@ -527,7 +527,7 @@ Ins Geländer hat jemand Buchstaben geritzt: „M. W. + E. C. 1952“. #sprecher
     }
     -> END
 - else:
-    Hinter der Brücke liegt eine umgestürzte Zeder quer über dem Pfad. Von hier kommst du nicht weiter. #sprecher:erzaehler
+    Ein Stück hinter der Brücke, zwischen den ersten Bäumen, liegt eine umgestürzte Zeder quer über dem Pfad. Da kommst du nicht weiter. #sprecher:erzaehler
     Den Stamm muss jemand mit Seil und Flaschenzug wegziehen. Vielleicht braucht in Cedar Creek jemand Holz. #sprecher:erzaehler
     -> END
 }
@@ -554,7 +554,7 @@ Ins Geländer hat jemand Buchstaben geritzt: „M. W. + E. C. 1952“. #sprecher
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === bibliothekar_unterwegs ===
-{ablauf == "nacht": Im Diner sitzt Mr. Abernathy an einem runden Tisch und liest in einem Buch ohne Umschlag.|Mr. Abernathy sitzt auf einer Bank im Park, die Thermoskanne neben sich, und liest.} #sprecher:erzaehler
+{ablauf == "nacht": Im Diner sitzt Mr. Abernathy an einem runden Tisch und liest in einem Buch ohne Umschlag.|Mr. Abernathy sitzt auf einer Bank im Park und liest. Seine Thermoskanne hat er wieder vergessen.} #sprecher:erzaehler
 Lesen ist auch eine Art zu suchen. Nur im Sitzen. #sprecher:abernathy #stimmung:laechelt
 -> END
 
@@ -563,7 +563,7 @@ Lesen ist auch eine Art zu suchen. Nur im Sitzen. #sprecher:abernathy #stimmung:
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === skater_jo_unterwegs ===
-{hierKarte == "mapleFalls.diner": Jo sitzt im Diner, das Board unter dem Stuhl, und isst Pommes, eine nach der anderen.|Jo sitzt auf einer Bank am Rand des Parks, das Board quer über den Knien, und schraubt an einer Achse.} #sprecher:erzaehler
+{hierKarte == "mapleFalls.diner": Jo sitzt im Diner, das Board unter dem Stuhl, und isst Pommes, eine nach der anderen.|Jo sitzt auf der langen Bank im Park und dreht eine Rolle zwischen den Fingern.} #sprecher:erzaehler
 {tageszeit == "tag":Mittagspause für die Rollen. Gleich geht es weiter.|Feierabend für die Rollen.} #sprecher:skaterJo #stimmung:laechelt
 -> END
 

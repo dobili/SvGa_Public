@@ -166,7 +166,7 @@ The school's just down the street. Ask for Coach Delgado and the chess team in t
 ~ treppeAbendGesehen = true
 You come down the stairs with the old board. The ninth step creaks. #sprecher:erzaehler #klang:knarren
 That one creaked when the house was new. #sprecher:ambrose #stimmung:laechelt
-Down in the living room Mom stands between the boxes, looking for the screws for a table. #sprecher:erzaehler #schwenk:mutter
+Down in the kitchen Mom stands between the boxes, looking for the screws for a table. #sprecher:erzaehler #schwenk:mutter
 -> END
 
 === ankunft ===
@@ -187,7 +187,7 @@ You get used to it, the realtor says. After a week you don't hear it anymore. #s
     Me too. #sprecher:mutter #stimmung:bitter #pause
 - Mom doesn't ask how you're doing. You're grateful to her for that. #sprecher:erzaehler
 She nudges one more crate toward you with her foot. Wood, not cardboard. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held
-On the lid, in steep, old-fashioned handwriting: “Whitlock – do not throw away.” #sprecher:erzaehler
+On the lid, in steep, old-fashioned handwriting: “Whitlock – do not throw away.” #sprecher:erzaehler #bild:kiste_whitlock
 It was in the hall. The previous owner's. She lived here since … forever, I think. #sprecher:mutter #stimmung:nachdenklich #bild:aus
 The attic is still full of her things. That's why the house was so cheap, and everything up there belongs to us now. #sprecher:mutter #stimmung:nachdenklich
 * [“And what do we do with it?”]
@@ -218,7 +218,7 @@ Something inside slides as you lift it. A soft wooden clack, like bowling pins k
 // sich ohne Worte; „Weiß steht besser“ (Entscheidung 13.11.2026, roman/akt1_befunde.md, 7).
 // Klang: Bei Mamas Satz setzt die Musik zwei Sekunden aus. Porträt „ertappt“ fehlt noch als Tag.
 // Das Herunterkommen über die knarrende Treppe steht seit dem 19.11.2026 in treppe_abend (Eingang).
-You stand next to her with the board. Mom tears open the flat box with the table and keeps searching. #sprecher:erzaehler
+You stand next to her with the board. Mom tears open the box with the table and keeps searching. #sprecher:erzaehler
 Her eyes fall on the board. She isn't looking at you, but at the position. #sprecher:erzaehler #pause:2
 White is better. #sprecher:mutter #stimmung:nachdenklich #pause:2 #musik:aus
 Then she hears what she said. Her face closes, like a door someone shuts quietly. #sprecher:erzaehler #musik:karte
@@ -315,7 +315,7 @@ The next afternoon Mom comes home from the early shift. Coat still on, bag over 
 Then she sees it. #sprecher:erzaehler #bild:aus
 * [“Grandma Ruth gave me this.”]
 - She feels for something to hold on to. #sprecher:erzaehler
-The nearest chair is too far away. She stays standing. #sprecher:erzaehler #pause:2
+She doesn't see the chair beside her. She stays standing. #sprecher:erzaehler #pause:2
 {held}. You were in Ironwood, at Grandma Ruth's. #sprecher:mutter #stimmung:verschlossen
 * [“And at Big Joe's. He says hi.”]
 - And that he's sorry. You say that too. #sprecher:erzaehler
@@ -518,7 +518,7 @@ Sit down, sweetheart. The fries are coming. #sprecher:mutter #stimmung:laechelt
 -> diner_abend
 
 === diner_abend ===
-The diner on Main Street is long and narrow like a railroad car. Red booths, a tin counter. #sprecher:erzaehler #musik:diner #geraeusch:diner_kueche #klang:tuerglocke #schwenk:hector
+The diner on Main Street is small and bright. Red booths, red stools, a long red counter. #sprecher:erzaehler #musik:diner #geraeusch:diner_kueche #klang:tuerglocke #schwenk:hector
 It smells of onions and coffee. An old song plays softly from the jukebox. #sprecher:erzaehler #gehe:held>mutterDiner
 Order in! #sprecher:hector #stimmung:froh
 {hectorGetroffen:Hector calls it into the kitchen, even though there's nobody in the kitchen but him.|He calls it into the kitchen, even though there's nobody in the kitchen but him. His apron says “Hector.”} #sprecher:erzaehler #schwenk:hector
@@ -556,7 +556,7 @@ He didn't think it was funny. #sprecher:hector #stimmung:laechelt #musik:diner
     Hale. I'll remember that. Didn't even leave a tip. #sprecher:hector #stimmung:bitter
 * [Say nothing]
 - Is there ketchup here? #sprecher:mutter #stimmung:laechelt
-Outside it has gotten dark. Beyond the window, Main Street, the only traffic light, black trees behind it. #sprecher:erzaehler
+Outside it has gotten dark. Beyond the window, Main Street, a row of streetlights, black trees behind them. #sprecher:erzaehler
 It's a good evening. You only notice when it's almost over. #sprecher:erzaehler
 You haven't thought about the old apartment all day. #sprecher:erzaehler #musik:karte #geraeusch:aus
 ~ dinerAbendErlebt = true
@@ -586,7 +586,7 @@ Not Ironwood. #sprecher:mutter #stimmung:verschlossen
 - She puts the flyer down, writing side down. #sprecher:erzaehler
 You go to Riverton, you walk through forests, I say yes to everything. This one time I'm saying no. #sprecher:mutter #stimmung:bitter
 Don't ask. Please, not today. #sprecher:mutter #stimmung:verschlossen #gehe:mutter>haustuer
-Then she's at the door, and the door is shut. The car starts and rolls down the driveway – night shift. #sprecher:erzaehler #klang:wagen
+Then she's at the door, and the door is shut. The car starts and rolls down the street – night shift. #sprecher:erzaehler #klang:wagen
 Your mother is afraid. Of a town, which is rare. #sprecher:ambrose #stimmung:nachdenklich #musik:mapleFalls.klavier
 People are afraid of other people, of debts, of the dentist. But of a town. #sprecher:ambrose #stimmung:nachdenklich
 // Lektorat 27.11.2026: Mama sagt „Nicht Ironwood.“, nicht „nicht zum Turnier“. Die Unterscheidung

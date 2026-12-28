@@ -172,7 +172,7 @@ A footnote. #sprecher:ambrose #stimmung:bitter
 - not reiheDexBestanden: Start with Dex. Then Mae. #sprecher:okafor #stimmung:neutral
 One thing at a time. #sprecher:okafor #stimmung:neutral
 - else: You've done Dex. Now Mae. #sprecher:okafor #stimmung:laechelt
-She knows more mating patterns than I do. #sprecher:okafor #stimmung:laechelt
+She knows more checkmate patterns than I do. #sprecher:okafor #stimmung:laechelt
 }
 {not archivGeordnet:
     And down in the basement the wet boxes are waiting, if you like. #sprecher:okafor #stimmung:laechelt
@@ -212,7 +212,7 @@ Two sleeping bags lie in front of the chess table, a green one and a gray one. #
 Juno is yawning before you've got your shoes off. #sprecher:erzaehler #schwenk:held
 Moonlight falls through the tall windows. Juno is already asleep in the green sleeping bag, one hand on the pillow. #sprecher:erzaehler #szenenbild:lesesaalNacht
 Above you the clock in the little tower ticks. Then you hear nothing more. #sprecher:erzaehler #pause:2
-In the morning, light falls through the tall windows. Outside, a bus honks. #sprecher:erzaehler #szenenbild:aus #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
+In the morning, light comes in. Outside, a bus honks. #sprecher:erzaehler #szenenbild:aus #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
 The team! #sprecher:juno #stimmung:froh
 -> END
 
@@ -572,7 +572,7 @@ After that I'll tell you something. About tonight. #sprecher:mae #stimmung:froh
 === mae_erstes_treffen ===
 ~ maeGetroffen = true
 A girl with a telescope badge and a notebook full of drawings waves at you. #sprecher:erzaehler
-I'm Mae! I know all the mating patterns – all of them by name. #sprecher:mae #stimmung:froh
+I'm Mae! I know all the checkmate patterns – all of them by name. #sprecher:mae #stimmung:froh
 Anastasia! That's a mate with a name. #sprecher:mae #stimmung:laechelt #brett:anastasia.1
 It sounds like a princess, but it's mean. #sprecher:mae #stimmung:lacht
 {reiheDexBestanden: -> mae_reihe}
@@ -662,7 +662,7 @@ Neither says who's winning. #sprecher:erzaehler
 -> zwillinge_drinnen_wahl
 
 === zwillinge_d ===
-Jonah sits at a board in the club, playing Dex. Ivy sits beside him, reading. #sprecher:erzaehler
+Jonah sits at a board on the long table. Ivy sits at the other one, reading. #sprecher:erzaehler
 We don't fight anymore. It's terrible. #sprecher:ivy #stimmung:bitter
 -> zwillinge_drinnen_wahl
 
@@ -721,7 +721,7 @@ Forgive me. Count. #sprecher:ambrose #stimmung:bitter #klang:aha
 === dex_reihe_danach ===
 {not reiheDexBestanden: -> dex}
 {reiheDexFehlerfrei:Found every short circuit. The robot can't do that yet.|Short circuits found. The robot can't do that yet.} #sprecher:dex #stimmung:laechelt
-Mae's waiting with her mating patterns. The ones with names. #sprecher:dex #stimmung:neutral
+Mae's waiting with her checkmate patterns. The ones with names. #sprecher:dex #stimmung:neutral
 -> dex_atom_wahl
 
 // Rückmeldung nach der Runde (runden.json `danach`; Wunsch des Autors, 19.11.2026): bestanden ein Satz von Mae, dann weiter wie bisher (Einladung zum Steg).
@@ -805,7 +805,7 @@ Your pin is still with Mrs. Okafor. Go and get it. #sprecher:erzaehler
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === okafor_unterwegs ===
-{ablauf == "nacht": Mrs. Okafor is still sitting outside on her usual bench, her book closed, looking up at the dark windows of the library.|Mrs. Okafor sits outside on a bench, a book in her lap, and only briefly looks up.} #sprecher:erzaehler
+{ablauf == "nacht": Mrs. Okafor is still sitting outside on the log bench, her book closed, looking up at the dark windows of the library.|Mrs. Okafor sits outside on a bench, a book in her lap, and only briefly looks up.} #sprecher:erzaehler
 {ablauf == "nacht":The books are already asleep. I never quite am.|Inside, anyone can find me. Out here, only those who are looking.} #sprecher:okafor #stimmung:laechelt
 -> END
 

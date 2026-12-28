@@ -532,7 +532,7 @@ Two canoes lie keel-up on the shore. Someone has drawn a chessboard on one in ch
     {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing outside the cabin with the chimney, drinking cocoa from a tin mug. #sprecher:erzaehler
     Cocoa first, then whistle. Things start at eight. #sprecher:ezra #stimmung:froh
 - else:
-    {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing by the benches, handing sandwiches to a line of hungry kids. #sprecher:erzaehler
+    {ezraGetroffen:Ezra|A young man with a whistle around his neck} is standing by the benches, unpacking sandwiches for the kids. #sprecher:erzaehler
     Lunch! At one we carry on, canoes and Losing Chess. #sprecher:ezra #stimmung:froh
 }
 -> END

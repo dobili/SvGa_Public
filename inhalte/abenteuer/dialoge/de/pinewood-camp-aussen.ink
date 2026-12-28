@@ -537,7 +537,7 @@ Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbre
     {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht vor der Blockhütte mit dem Kamin und trinkt Kakao aus einem Blechbecher. #sprecher:erzaehler
     Erst Kakao, dann Pfeife. Um acht geht's los am Platz. #sprecher:ezra #stimmung:froh
 - else:
-    {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht an den Bänken und verteilt Brote an eine Reihe hungriger Kinder. #sprecher:erzaehler
+    {ezraGetroffen:Ezra|Ein junger Mann mit Pfeife um den Hals} steht an den Bänken und packt Brote für die Kinder aus. #sprecher:erzaehler
     Mittag! Um eins geht's weiter, Kanu und Räuberschach. #sprecher:ezra #stimmung:froh
 }
 -> END

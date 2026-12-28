@@ -121,7 +121,7 @@ All that's missing is the smoke, the coffee and three gentlemen who know everyth
 
 === blick_mapleFalls_diner_theke ===
 {ambroseFehlt(): -> END}
-A dining car without rails. It just stands there and goes nowhere. #sprecher:ambrose #stimmung:ueberrascht
+An inn where nearly everything is red. And nobody minds. #sprecher:ambrose #stimmung:ueberrascht
 And they refill the coffee without being asked. This century has its good sides too. #sprecher:ambrose #stimmung:laechelt
 * [But you can't drink anything. #gedanke]
     Dear me, no. But I like watching others enjoy it. #sprecher:ambrose #stimmung:laechelt
@@ -1156,9 +1156,9 @@ The coachman sits up front on the left behind glass. At least he doesn't freeze.
 
 === blick_mapleFalls_aussen_lastwagen ===
 {ambroseFehlt(): -> END}
-So this is where the wagon stood that brought you here. Ten wheels, you say? In my day a rich man had four, and two of them squeaked. #sprecher:ambrose #stimmung:ueberrascht
+So this is where the wagon stood that brought your things here. Four wheels and not a single horse, you say? In my day a rich man had four wheels too, and two of them squeaked. #sprecher:ambrose #stimmung:ueberrascht
 * [All our things were in it. #gedanke]
-    A whole life on ten wheels. And nothing broke? Then I respect the driver. #sprecher:ambrose #stimmung:laechelt
+    A whole life on four wheels. And nothing broke? Then I respect the driver. #sprecher:ambrose #stimmung:laechelt
 * [That was a small one. #gedanke]
     A small one! Dear me. Then I'd rather not meet the big one. #sprecher:ambrose #stimmung:lacht
 - -> END
@@ -1410,7 +1410,7 @@ I had to walk to the post office for every letter. And then again, to see whethe
 
 === blick_mapleFalls_aussen_spielplatz ===
 {ambroseFehlt(): -> END}
-A frame just for children to climb on. And a slide made of tin. #sprecher:ambrose #stimmung:ueberrascht
+A frame just for children to climb on. And a slide, blue as a stream running around a bend. #sprecher:ambrose #stimmung:ueberrascht
 We had trees and roofs for that, and afterward there was trouble. #sprecher:ambrose #stimmung:lacht
 * [Did you fall off often? #gedanke]
     Twice. After the second time I decided to learn chess instead. #sprecher:ambrose #stimmung:lacht

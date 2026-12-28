@@ -31,9 +31,7 @@ GEPRUEFT: dict[str, str] = {
     ),
     "dolores:hut:jahrmarkt.dolores_erstes_treffen": "Der Zylinder gehört der Puppe im Holzkasten",
     "dolores:mantel:jahrmarkt.dolores_erstes_treffen": "Der rote Mantel gehört der Puppe im Holzkasten",
-    "calloway:helm:maple-falls-aussen.calloway_c": (
-        "Der Fahrradhelm gehört Owen, der auf dem zweiten Stuhl sitzt"
-    ),
+    "calloway:hemd:maple-falls-aussen.calloway_c": "Das rote T-Shirt trägt Owen auf dem zweiten Stuhl",
     "lily:muetze:maple-falls-aussen.lily_samstag": "Caleb steht daneben, sein Porträt zeigt die Kappe",
     "odile:rucksack:port-delacroix-turnhalle.odile_clubkampf": "Der Rucksack gehört dem Helden",
     "henri:rock:port-delacroix-werkstatt.henri_foto": (

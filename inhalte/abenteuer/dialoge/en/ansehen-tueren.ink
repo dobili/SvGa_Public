@@ -15,7 +15,6 @@ VAR angesehenSchleuseStemmtor = false
 VAR angesehenWohnzimmerFlurtuer = false
 VAR angesehenBergstationPlattformtuer = false
 VAR angesehenBibliothekSeiteneingang = false
-VAR angesehenLandstrasseHolztor = false
 
 === motel_tuer ===
 {angesehenMotelTuer:
@@ -122,15 +121,6 @@ VAR angesehenLandstrasseHolztor = false
 - else:
     ~ angesehenBibliothekSeiteneingang = true
     The library's side entrance. A sign: “Deliveries only.” #sprecher:erzaehler
-}
--> END
-
-=== landstrasse_holztor ===
-{angesehenLandstrasseHolztor:
-    The gate stays shut. {kaufGesehen and nadelDesertSprings < 1:The wind moves over the stubble.|The corn rustles in the wind.} #sprecher:erzaehler
-- else:
-    ~ angesehenLandstrasseHolztor = true
-    A wooden gate tied shut with wire. {kaufGesehen and nadelDesertSprings < 1:Behind it lies a field of stubble.|Corn stands behind it.} #sprecher:erzaehler
 }
 -> END
 

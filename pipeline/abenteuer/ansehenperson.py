@@ -48,6 +48,7 @@ GEPRUEFT: dict[tuple[str, str, str], str] = {
     ("cedarCreek.waschsalon", "automat", "boateng"): (
         "Der Automat ist ein Ding; Mr. Boateng wird nur zitiert („das Denkmal“)."
     ),
+    ("cedarCreek.waschsalon", "dingAutomat1", "boateng"): "Derselbe Automat, derselbe Text (automat).",
     ("mapleFalls.clubraum", "bildschirmPult", "coachDelgado"): (
         "Der Bildschirm ist ein Ding; der Coach wird nur erwähnt."
     ),

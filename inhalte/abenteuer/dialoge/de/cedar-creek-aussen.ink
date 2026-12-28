@@ -240,7 +240,7 @@ Da bist du ja! Gleich geht es los! #sprecher:mae #stimmung:froh
 // bittet {held}, ihr beim Einstellen des Fernrohrs zu helfen, hier am Steg.
 Hilfst du mir beim Einstellen? Erst den Mond, dann warten wir, bis es richtig dunkel ist. #sprecher:mae #stimmung:froh
 Ihr sucht den Mond, dann den Abendstern, dann Saturn, der in diesem Fernrohr aussieht wie ein Knopf mit Hut. Mrs. Okafor schenkt zweimal Kakao aus der Thermoskanne nach. #sprecher:erzaehler
-Mae hat das Fernrohr ausgerichtet, das größer ist als sie selbst. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>maeSteg #schwenk:held
+Mae hat das Fernrohr ausgerichtet, das größer ist als sie selbst. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>45,16 #schwenk:held
 Dex hat eine rote Lampe gebastelt, „damit die Augen sich nicht erschrecken“. Alle paar Minuten geht sie aus. #sprecher:erzaehler
 Die da ist Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt
 Und das ist der Große Wagen, und das … #sprecher:mae #stimmung:laechelt
@@ -250,10 +250,10 @@ Doch. Sonst weiß man nicht, was man sieht. #sprecher:mae #stimmung:laechelt
     Das Brett steckt in deinem Rucksack, in sein Handtuch gewickelt. Du legst die Hand darauf. #sprecher:erzaehler
     -> sterne_ambrose ->
 * [Nach oben sehen]
-    Über den Zedern kommen mehr Sterne heraus, als du je gesehen hast. #sprecher:erzaehler #bild:sternenhimmel
+    Über den Zedern kommen mehr Sterne heraus, als du je gesehen hast. #sprecher:erzaehler
 - Da! #sprecher:mae #stimmung:froh
 Das war ein Flugzeug. #sprecher:dex #stimmung:laechelt
-Dann ein Strich über den Himmel, hell und schon vorbei. #sprecher:erzaehler #klang:sternschnuppe #pause
+Dann ein Strich über den Himmel, hell und schon vorbei. #sprecher:erzaehler #bild:sternenhimmel #klang:sternschnuppe #pause
 Hast du dir was gewünscht? #sprecher:juno #stimmung:laechelt #musik:nachtstueck
 * [Nicken]
 * [Nach oben sehen]
@@ -385,7 +385,7 @@ Später, denkst du. Aber nicht mehr lange. #sprecher:erzaehler
 // Junos Frage und dem Aufbruch; ihr Bild (Schultor) steht dabei zuletzt.
 Seit dem Clubkampf sind Wochen vergangen. Auf Mrs. Calloways Veranda stehen jetzt Kürbisse. Sie verliert jeden Nachmittag gegen einen Achtjährigen und freut sich darüber. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
 Im Clubraum hat der Regen ans Fenster getrommelt, Woche um Woche. Coach Delgado hat Sam und Juno über die Schulter gesehen, Partie um Partie. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
-Juno hat dir jeden Morgen schon vom Tor aus zugewinkt. Von Riverton hat sie seitdem nicht aufgehört zu reden. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+Juno hat dir jeden Morgen schon vor der Schule zugewinkt. Von Riverton hat sie seitdem nicht aufgehört zu reden. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 Es ist Oktober geworden. Juno kommt mit gepacktem Rucksack auf dich zu. #sprecher:erzaehler #uhr:morgen #licht:tag
 Der Waldweg nach Riverton fängt am Steg in Cedar Creek an. #sprecher:juno #stimmung:nachdenklich
 Ich will das sehen, bevor alles umgebaut ist. #sprecher:juno #stimmung:nachdenklich
@@ -551,7 +551,7 @@ Ein leises Klicken, wie ein Fingernagel auf Glas. #sprecher:erzaehler
 * [Leise weitergehen]
     {rv_Er} sieht nicht auf. Klick. #sprecher:erzaehler #klang:tablet
     -> END
-- Auf dem Brett geht es sehr schnell und sehr genau. {rv_Er} verliert. #sprecher:erzaehler
+- Auf dem Bildschirm geht es sehr schnell und sehr genau. {rv_Er} verliert. #sprecher:erzaehler
 Langsam, Zug um Zug, gegen etwas, das nie zögert. #sprecher:erzaehler
 * [„Gewinnst du manchmal?“]
     Remis. Einmal im Monat. #sprecher:victor #stimmung:kalt
@@ -593,7 +593,7 @@ Erst als {rv_er} wieder auf das Tablet sieht, hörst du Ambrose wieder. #spreche
 === zug_riverton ===
 Am Fahrplan: Cedar Creek bis Riverton. Der nächste Zug kommt gleich. #sprecher:erzaehler
 * [Nach Riverton fahren]
-    {junoDabei():Ihr steigt|Du steigst} ein, und der Zug ruckelt los. Draußen ziehen Zedern, der Bahndamm und Felder vorbei. #sprecher:erzaehler #szenenbild:zugRegen
+    {junoDabei():Ihr steigt|Du steigst} ein, und der Zug ruckelt los. Unterwegs fängt es an zu regnen. Draußen ziehen Zedern, der Bahndamm und Felder vorbei. #sprecher:erzaehler #szenenbild:zugRegen
     ~ reise("riverton.aussen", "bahnhof")
     -> END
 * [Noch bleiben]
@@ -659,7 +659,7 @@ Auf dem Fahrplan steht Maple Falls. Der Bus kommt, sobald jemand mitwill. #sprec
 // erzählte schon die Zwillinge auf der Bibliothekstreppe. Jetzt spielt sie beim Betreten von Cedar
 // Creek (Eingang der Karte cedarCreek.aussen, orte.json), wo die Zwillinge stehen.
 === ankunft_zu_fuss ===
-Der Flussweg endet an der Bushaltestelle von Cedar Creek. #sprecher:erzaehler
+Der Flussweg endet. Vor dir liegt die Hauptstraße von Cedar Creek. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Zedernpfad nach Maple Falls
@@ -777,8 +777,8 @@ Der Coach und Sam gehen voraus zur Bibliothek. #sprecher:erzaehler #gehe:coachCe
 // Stammbank am Platz und liest nachmittags eine Viertelstunde Zeitung in der Bibliothek. Seine
 // Story-Momente (Team kommt, Brief) halten ihn mit fest_wenn an der Haltestelle.
 === kettering_unterwegs ===
-{hierKarte == "cedarCreek.bibliothek":Mr. Kettering steht im Lesesaal und liest die Zeitung von hinten nach vorn.|Mr. Kettering steht neben der Bank am Platz und isst ein Brot aus Butterbrotpapier.} #sprecher:erzaehler
-{hierKarte == "cedarCreek.bibliothek":Zehn Minuten Zeitung. Die Strecke kenne ich auswendig, die Nachrichten nicht.|Mittagspause. Der Bus wartet, der kann das.} #sprecher:kettering #stimmung:laechelt
+{hierKarte == "cedarCreek.bibliothek":Mr. Kettering steht im Lesesaal und liest die Zeitung von hinten nach vorn.|Mr. Kettering steht neben der Baumstammbank auf der Wiese und isst ein Brot aus Butterbrotpapier.} #sprecher:erzaehler
+{hierKarte == "cedarCreek.bibliothek":Zehn Minuten Zeitung. Die Strecke kenne ich auswendig, die Nachrichten nicht.|Mittagspause. Auch ein Busfahrer muss mal essen.} #sprecher:kettering #stimmung:laechelt
 -> END
 
 === kettering_brief ===
@@ -794,7 +794,7 @@ Sag dem Mann im Museum, die Linie fährt noch. #sprecher:kettering #stimmung:lae
 
 === kettering_a ===
 {ketteringAGesehen:
-    Na, viertes Brett? Der Bus wartet, ich auch. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
+    Na, viertes Brett? Ich stehe hier, falls du was brauchst. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
 - else:
     ~ ketteringAGesehen = true
     Der Busfahrer streicht sich über den grauen Schnurrbart. #sprecher:erzaehler #gehe:held>kettering
@@ -820,7 +820,7 @@ Ich fahr sie jedenfalls, solange sie mich lassen. #sprecher:kettering #stimmung:
 
 === kettering_c ===
 An der Haltestelle hängt ein neuer Fahrplan. Die Spalten sind kürzer als früher. #sprecher:erzaehler #gehe:held>kettering
-Mr. Kettering sieht hinüber und sagt nichts. Er nickt dir zu und lässt den Motor an. #sprecher:erzaehler
+Mr. Kettering sieht hinüber und sagt nichts. Er nickt dir zu und steckt die Hände in die Taschen. #sprecher:erzaehler
 -> bus_zurueck.wahl
 
 === kettering_d ===
@@ -851,7 +851,7 @@ Einunddreißig Jahre. Und ein paar Monate, wer zählt mit? #sprecher:kettering #
 // Erste Begegnung, im Vorbeigehen gegenüber der Bibliothek (bis zum 23.12.2026 Teil der Ankunft).
 === zwillinge_streit ===
 ~ zwillingeStreitOffen = false
-Gegenüber der Bibliothek, auf dem Gehweg, stehen zwei Kinder, die gleich aussehen, mit Figuren in den Händen und ohne Brett. #sprecher:erzaehler
+Gegenüber der Bibliothek, auf dem Gehweg, stehen zwei Kinder mit demselben Gesicht, Figuren in den Händen und kein Brett dabei. #sprecher:erzaehler
 Ich hab gewonnen! #sprecher:ivy #stimmung:laechelt
 Du hast den Turm bewegt, als ich nicht geguckt hab! #sprecher:jonah #stimmung:bitter
 Du guckst nie! #sprecher:ivy #stimmung:lacht

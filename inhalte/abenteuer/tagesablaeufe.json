@@ -546,7 +546,7 @@
         }
       ],
       "questorte": ["ironwood.kantine"],
-      "fest_wenn": "nicht mamaInKantine"
+      "fest_wenn": "nicht mamaInKantine oder nicht feierGesehen"
     },
     "blaeser": {
       "ort": "portDelacroix",
@@ -2944,6 +2944,7 @@
     "grahamHale": {
       "ort": "ironwood",
       "kind": false,
+      "fest_wenn": "nicht kaufGesehen",
       "bloecke": [
         {
           "art": "freizeit",

@@ -222,7 +222,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "silicon-bay-akademie:{angesprochen:Vom Ringlicht",
         "silicon-bay-akademie:Nova sieht dich an und dann", "silicon-bay-aussen:Dash kauft dir den Burrito",
         "silicon-bay-aussen:{rivale} sieht zurück zur", "summit-city-aussen:Ein Brunnen mit einem",
-        "summit-city-aussen:Sol drückt dir eine Schuppe", "summit-city-aussen:{~Am Drachenbrunnen liegt",
+        "summit-city-aussen:Sol drückt dir eine Schuppe", "summit-city-aussen:{~Der Marktplatz ist",
         "summit-city-aussen:{finaleBesprochen:An der", "summit-city-huette:Mama und Ward sehen einander",
     ),
     "gespraech": (

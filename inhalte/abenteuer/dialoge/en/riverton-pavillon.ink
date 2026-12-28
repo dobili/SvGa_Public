@@ -588,7 +588,7 @@ Did you see? He only looks forward. #sprecher:tamsin #stimmung:nachdenklich
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === slick_unterwegs ===
-{ablauf == "nacht": In the station hall Slick sits on a bench, his backpack for a pillow, playing blitz against himself.|Slick sits on a bench by the fountain, turning a lemonade can in his hand.} #sprecher:erzaehler
+{ablauf == "nacht": In the station hall Slick sits on a bench, his backpack beside him on the floor, playing blitz against himself in his head.|Slick sits on a bench by the fountain, turning a lemonade can in his hand.} #sprecher:erzaehler
 // Spieltest P6 Akt 2 (8.12.2026): Nach dem Clubkampf sagt er, wo es weitergeht.
 {rivertonMontagGesehen:No pavilion, no games for now. Blitz is back on the stairs under the stone bridge.|{~Blitz later. Right now it's break time, even for me.|Even I have to catch my breath sometimes. Rarely, but it happens.}} #sprecher:slick #stimmung:lacht
 -> END

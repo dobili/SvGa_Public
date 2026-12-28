@@ -374,7 +374,7 @@ Noch eine mit dem Drachen? Die Bretter stehen bis Mitternacht. #sprecher:sol #st
     -> END
 
 === drachenfest_alltag ===
-{~Am Drachenbrunnen liegt eine vergessene Figur mit Flügeln.|{wetter == "schnee":Auf dem Brunnenrand liegt Schnee. Der Drache trägt eine weiße Mütze.|Irgendwo hinter dem Brunnen pfeift ein Murmeltier.}|Die Wimpel vom Fest hängen noch. Der Drache am Brunnen sieht aus, als hätte er gewonnen.} #sprecher:erzaehler
+{~Der Marktplatz ist wieder ruhig. Nur der Drache am Brunnen hält die Stellung.|{wetter == "schnee":Auf dem Brunnenrand liegt Schnee. Der Drache trägt eine weiße Mütze.|Irgendwo hinter dem Brunnen pfeift ein Murmeltier.}|Die Wimpel vom Fest hängen noch. Der Drache am Brunnen sieht aus, als hätte er gewonnen.} #sprecher:erzaehler
 + {stunde >= 10 and stunde < 21 and (stunde >= 18 or not drachenfestVorbei) and not (saison == "winter" and abschiedGesehen and solKarteGegeben)} [Am Festtisch eine Partie mit dem Drachen spielen]
     -> drachenfest_angebot
 + [Weitergehen]
@@ -416,6 +416,7 @@ VAR ambroseSprichtWieder = false
 // Ortstreue (28.11.2026): Die App setzt beim Ansprechen, ob die Figur an ihrem Szenenplatz steht
 // (amplatz), nach welchem Block ihres Tagesablaufs (ablauf) und zu welcher Tageszeit (tageszeit).
 VAR amplatz = true
+VAR hierKarte = ""
 // Wetter der Außenkarte (oberwelt/kartenjahreszeit.ts): nach dem Abschied im Winter liegt Schnee.
 VAR wetter = ""
 
@@ -444,7 +445,7 @@ VAR wetter = ""
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === sol_unterwegs ===
 {
-- tageszeit == "morgen":
+- hierKarte == "summitCity.bergladen":
     Sol steht im Bergladen vor dem Regal mit den Seilen und prüft einen Karabiner. #sprecher:erzaehler
     Neues Seil? Nein. Das alte hält noch. Um zehn bin ich am Fels. #sprecher:sol #stimmung:laechelt
 - tageszeit == "tag":

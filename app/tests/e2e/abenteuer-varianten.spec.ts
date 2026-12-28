@@ -23,6 +23,8 @@ const MINUTEN_JE_STUNDE = 60;
  * spielt um 10 Uhr.
  */
 const JUNIPER_AM_CANYON = 10 * MINUTEN_JE_STUNDE;
+/** Ezra steht um 10 Uhr am Feuerplatz (tagesablaeufe.json); vor der Ankunft gilt dort der Stand von 12 Uhr. */
+const EZRA_AM_FEUERPLATZ = 10 * MINUTEN_JE_STUNDE;
 
 interface Fall {
   readonly variante: string;
@@ -85,7 +87,8 @@ const FAELLE: readonly Fall[] = [
     variante: "raeuberschach",
     begegnung: "pinewoodCamp.raeuberschach",
     position: { karte: "pinewoodCamp.aussen", x: 24, y: 17, richtung: "oben" },
-    variablen: { ezraGetroffen: true },
+    variablen: { ankunftCampGesehen: true, ezraGetroffen: true },
+    spieluhr: EZRA_AM_FEUERPLATZ,
     wahl: "„Eine Runde Räuberschach?“",
     fen: "8/8/8/8/1k6/8/P7/8 w - - 0 1",
     zug: "a2a3",

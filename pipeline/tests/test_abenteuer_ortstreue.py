@@ -6,7 +6,7 @@ Fluss. Jeder Fund ist behoben oder steht mit Grund in ``ortstreue_geprueft.GEPRU
 """
 
 from pipeline.abenteuer.inkfluss import lies
-from pipeline.abenteuer.ortstreue import DATEN, Dialoge, _gespraech, funde, lade_welt
+from pipeline.abenteuer.ortstreue import DATEN, Dialoge, _gespraech, funde, lade_welt, ortsfunde
 from pipeline.abenteuer.ortstreue_geprueft import GEPRUEFT
 from pipeline.abenteuer.ortstreue_ink import entscheide, fassung, gesagte_zeilen
 
@@ -114,3 +114,17 @@ def test_taetigkeit_braucht_ihr_ding_am_platz():
     assert zeilenfunde(zeile, "hochebene.schule", szene, welt.katalog, [28, 29]) == ["basketball"]
     assert zeilenfunde(zeile, "hochebene.schule", szene, welt.katalog, [46, 6]) == []
     assert taetigkeiten_der_zeile("Er schraubt eine Thermoskanne auf.") == []
+
+
+def test_bierbank_und_seeufer_gelten_nur_am_ort():
+    """N128 (28.12.2026): Sol stand im Bergladen „an einer Bierbank“, Abe im Wärterhaus „am Seeufer“."""
+    welt = lade_welt()
+    faelle = [
+        ("Sol steht an einer Bierbank und isst ein Brot.", "summitCity.bergladen", [5, 4], ["bierbank"]),
+        ("Sol steht an einer Bierbank und isst ein Brot.", "summitCity.aussen", [29, 25], []),
+        ("Abe steht am Seeufer.", "wegGhostCapital.waerterhaus", [7, 5], ["seeufer"]),
+        ("Abe steht am Seeufer.", "wegGhostCapital.seeufer", [13, 10], []),
+    ]
+    for text, karte, feld, soll in faelle:
+        szene = welt.szenen[karte][0]
+        assert ortsfunde(text, True, karte, szene, welt, feld) == soll, (text, karte)

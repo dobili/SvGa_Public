@@ -15355,6 +15355,11 @@
      "visible": true,
      "properties": [
       {
+       "name": "rad",
+       "type": "string",
+       "value": "schiebt"
+      },
+      {
        "name": "von",
        "type": "string",
        "value": "60,23"

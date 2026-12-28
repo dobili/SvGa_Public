@@ -8666,6 +8666,7 @@
       "typ": "statist",
       "feld": [9, 50],
       "eigenschaften": {
+        "rad": "schiebt",
         "tun": "schiebt ihr Rad gegen den Wind",
         "wann": "tag",
         "von": "10,39",

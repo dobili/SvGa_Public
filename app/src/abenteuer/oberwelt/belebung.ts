@@ -21,6 +21,7 @@ import {
 } from "./figurzustand";
 import { blickrichtung, sitzrichtung } from "./sitzrichtung";
 import { kennbild, waehleStatistenbilder, type Statistenangabe } from "./statistenwahl";
+import { liesRad, type Statistenrad } from "./statistenradgang";
 import type { Richtung } from "./szene";
 
 // Der Streuwert wohnt seit dem 24.11.2026 bei der Bildwahl; tiere.ts und rundenaufgaben.ts holen ihn hier.
@@ -80,6 +81,8 @@ export interface Belebung {
   readonly blick?: Richtung;
   /** Zustand eines Statisten an dieser Stelle (Karteneditor 1.9, figurzustand.ts). */
   readonly haltung?: Menschenzustand;
+  /** Der Statist fährt oder schiebt ein Rad (Eigenschaft `rad`, statistenrad.ts). */
+  readonly rad?: Statistenrad;
   /** Weiteres Standbild eines Statisten (Kennung, figurzustand.ts). */
   readonly standbild?: string;
   /** Laufweg mit mehreren Punkten (laufweg.ts, `weg`, `wegart`, `halt`); fehlt: von ↔ bis. */
@@ -154,6 +157,7 @@ function alsBelebung(o: Tiledobjekt): Belebung | null {
     sitzt !== null || haltung === "liegt" || (tierzustand && tierzustand !== "schwimmen");
   // Mehrpunktweg nur für Statisten (Freigabe 20.12.2026); von und bis sind dann erster und letzter Punkt.
   const weg = o.type === "statist" && !bleibt ? wegAus(o) : null;
+  const rad = o.type === "statist" && !bleibt ? liesRad(eigenschaft(o, "rad")) : null;
   return {
     name: o.name,
     typ: o.type,
@@ -170,6 +174,7 @@ function alsBelebung(o: Tiledobjekt): Belebung | null {
     ...(blick ? { blick } : {}),
     ...(haltung ? { haltung } : {}),
     ...(standbild ? { standbild } : {}),
+    ...(rad ? { rad } : {}),
     ...(weg ? { weg } : {}),
     ...(o.type === "tier" && eigenschaft(o, "revier") === "ja" ? { revier: true } : {}),
   };

@@ -10099,12 +10099,17 @@
      "name": "radfahrer",
      "type": "statist",
      "x": 16,
-     "y": 320,
+     "y": 352,
      "width": 16,
      "height": 16,
      "rotation": 0,
      "visible": true,
      "properties": [
+      {
+       "name": "rad",
+       "type": "string",
+       "value": "faehrt"
+      },
       {
        "name": "tun",
        "type": "string",
@@ -10118,7 +10123,7 @@
       {
        "name": "von",
        "type": "string",
-       "value": "1,20"
+       "value": "1,22"
       },
       {
        "name": "bis",
@@ -10128,7 +10133,7 @@
       {
        "name": "weg",
        "type": "string",
-       "value": "1,20 49,20 49,8 58,8"
+       "value": "1,22 49,22 49,8 58,8"
       },
       {
        "name": "wegart",

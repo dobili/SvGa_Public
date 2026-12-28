@@ -133,6 +133,9 @@ def messe_figur(ordner: Path) -> dict[str, dict[str, float]]:
     ergebnis: dict[str, dict[str, float]] = {}
     for richtung in RICHTUNGEN:
         stehend = ordner / "rotations" / f"{richtung}.png"
+        # Statisten haben nur vier Standbilder: ihre Schrägen zeigt die App nicht.
+        if not stehend.exists():
+            continue
         stand = _zeilen(stehend)
         auf = scheitelhoehen(folge(ordner, "radaufsteigen", richtung))
         werte: dict[str, float] = {}

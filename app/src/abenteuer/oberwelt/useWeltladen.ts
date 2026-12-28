@@ -201,6 +201,7 @@ function starteSpiel(
       moebel: w.moebel,
       hintergrund: w.hintergrund,
       belebungsbilder: w.belebungsbilder,
+      statistenraeder: w.statistenraeder,
       licht,
       // Statisten nach der Spieluhr (regeln/spieluhr.ts), nur beim Aufbau der Karte; auf derselben
       // Karte nach der Stunde des letzten Aufbaus (regeln/auftritt.ts, aufstellungsstunde).

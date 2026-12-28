@@ -1,8 +1,7 @@
 /**
  * Die Phaser-Szene der Oberwelt: Tiled-Karte, Held, Kollision, Auslöser, Belebung und Verkehr.
  * Rolle im Gesamtbild: Phaser zeichnet nur Karte und Figuren (Entscheidung C4), der Rest ist React
- * (Oberwelt.tsx). Nach oben der `Melder` (Auslöser betreten, verlassen, Position), nach unten
- * `setzeSteuerung` (Joystick, acht Richtungen, heldsteuerung.ts) und `laufenErlaubt` (Dialog).
+ * (Oberwelt.tsx). Nach oben der `Melder`, nach unten `setzeSteuerung` und `laufenErlaubt` (Dialog).
  * Kacheln 16 px (inhalte/abenteuer/README.md), Faktor ZOOM, Figuren mit 2/3 (weltmassstab.ts).
  * Abhängigkeiten: phaser (MIT, docs/spiel/LIZENZEN.md), schnittstelle/spielstand.ts (Weltposition).
  */
@@ -57,7 +56,8 @@ import { Toenungsschicht } from "./toenungsschicht";
 import { lichtquellenAus } from "./lichtquellen";
 import { faerbeJahreszeitlich, mitSchnee } from "./jahreszeitfarben";
 import { liesBelebung, type Belebung, type Feld } from "./belebung";
-import { Belebungsschicht, ladeBelebungsbilder } from "./belebungsschicht";
+import { ladeBelebungsbilder } from "./belebungsbilder";
+import { Belebungsschicht } from "./belebungsschicht";
 import { Verkehrsschicht } from "./verkehrsschicht";
 import { aufgestellteFiguren, richteAuftritteEin, type Auftrittsschicht } from "./auftrittsschicht";
 import type { Szenendaten } from "./szenentypen";
@@ -126,7 +126,7 @@ export class Oberweltszene extends Phaser.Scene {
     ladeRadboegen(this, this.daten.heldfigur ? HELDFIGUR : null, this.daten.rad); // nach den Gehbögen
     ladeMoebelbilder(this, this.daten.moebel ?? []);
     this.belebung = liesBelebung(this.daten.karte);
-    ladeBelebungsbilder(this, this.belebung, this.daten.belebungsbilder ?? {});
+    ladeBelebungsbilder(this, this.belebung, this.daten);
     const hintergrund = this.daten.hintergrund;
     if (hintergrund) this.load.image(mitAdresse("hintergrund", hintergrund), hintergrund);
   }
@@ -194,7 +194,7 @@ export class Oberweltszene extends Phaser.Scene {
     this.ausloeser = sperrkarte.durchgaenge(this.ausloeser, this.daten.uebergaenge ?? []);
     const stunde = this.daten.stunde ?? new Date().getHours();
     const angaben = [this.belebung, KACHEL, stunde, "figur", lagen, this.sperren.kachel] as const;
-    const schicht = new Belebungsschicht(this, ...angaben);
+    const schicht = new Belebungsschicht(this, ...angaben, this.daten.statistenraeder);
     this.physics.add.collider(held, schicht.sperren());
     this.belebungsschicht = schicht;
     this.verkehr = new Verkehrsschicht(this, tiledkarte, liste, KACHEL, held, this.sperren);

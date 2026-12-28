@@ -507,7 +507,7 @@
     {
       "moebel": "bqParkbank",
       "feld": [12, 37],
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {
@@ -1604,7 +1604,7 @@
     {
       "moebel": "bqParkbank",
       "feld": [14, 164],
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {
@@ -2647,6 +2647,7 @@
       "typ": "statist",
       "feld": [18, 2],
       "eigenschaften": {
+        "rad": "faehrt",
         "von": "18,2",
         "bis": "18,188",
         "weg": "18,2 18,188",

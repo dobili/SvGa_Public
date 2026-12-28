@@ -1474,13 +1474,14 @@
     {
       "name": "radfahrer",
       "typ": "statist",
-      "feld": [1, 20],
+      "feld": [1, 22],
       "eigenschaften": {
+        "rad": "faehrt",
         "tun": "fährt mit dem Rad durch den Ort",
         "wann": "tag",
-        "von": "1,20",
+        "von": "1,22",
         "bis": "58,8",
-        "weg": "1,20 49,20 49,8 58,8",
+        "weg": "1,22 49,22 49,8 58,8",
         "wegart": "durch"
       }
     },

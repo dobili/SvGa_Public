@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 209,
+ "nextobjectid": 208,
  "layers": [
   {
    "id": 1,
@@ -4819,7 +4819,7 @@
     },
     {
      "id": 163,
-     "name": "mf14SchreibtischLeer",
+     "name": "mfc9Lehrertisch",
      "type": "moebel",
      "x": 200,
      "y": 64,
@@ -5754,29 +5754,6 @@
     },
     {
      "id": 203,
-     "name": "mfc8Pokal",
-     "type": "moebel",
-     "x": 208,
-     "y": 67,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "float",
-       "value": 80.001
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 204,
      "name": "mf13SpindeGrau",
      "type": "moebel",
      "x": 320,
@@ -5799,7 +5776,7 @@
      ]
     },
     {
-     "id": 205,
+     "id": 204,
      "name": "mf13SpindeGrau",
      "type": "moebel",
      "x": 352,
@@ -5822,7 +5799,7 @@
      ]
     },
     {
-     "id": 206,
+     "id": 205,
      "name": "mfc8RegalNiedrig",
      "type": "moebel",
      "x": 32,
@@ -5845,7 +5822,7 @@
      ]
     },
     {
-     "id": 207,
+     "id": 206,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 208,
@@ -5868,7 +5845,7 @@
      ]
     },
     {
-     "id": 208,
+     "id": 207,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 224,

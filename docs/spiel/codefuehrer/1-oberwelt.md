@@ -141,6 +141,9 @@ Die Pipeline prüft das mit `konturkollision_tiefe.py` (siehe Codeführer „Kol
   rückt, hängt von den Bildern ab).
 - `moebel.ts`, `moebelform.ts`, `moebelzuschnitt.ts`: Möbel aus dem Katalog mit Drehung,
   Spiegelung, Maßstab und Zuschnitt aus dem Karteneditor.
+- `sofortmoebel.ts`: Dinge, die mitten im Gespräch erscheinen (`#moebel:NAME`). Solange ihre Bedingung
+  nicht gilt, lässt `regeln/figurbedingung.ts` sie mit `verborgen` auf der Karte, statt sie
+  wegzulassen; ihr Bild ist versteckt.
 - **Tiere** (`tierarten.json`): `scheu` (Arten, die auch im Sitzen weichen, `scheutiere.ts`),
   `auffliegen` (Landvögel fliegen auf, landen weiter weg und kehren heim, `auffliegen.ts`),
   `natuerlich` (erlaubte Verhalten je Tiergruppe: Kuh, Reh, Hirsch und Ziege liegen mit eigenem

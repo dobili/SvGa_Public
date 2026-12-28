@@ -56,6 +56,15 @@ Seit dem 7.12.2026 dazu:
 - **Uhr:** `#uhr:ZIEL+N` stellt auf ZIEL am N-ten Tag danach. `#klang:turmuhr` ohne Zahl schlägt
   so oft, wie die Spieluhr zeigt (`ton/glockenschlag.ts`).
 
+Seit dem 28.12.2026 dazu:
+
+- **Dinge:** `#moebel:NAME` zeigt ein Möbel zusammen mit der Zeile, die es nennt („Er stellt sie auf
+  den Schalter“). Ohne das Tag erscheinen Möbel mit `wenn` erst nach dem Gespräch. In der Szene
+  bekommt der Eintrag zu `wenn` noch `sofort: true`; den Stand danach trägt die Variable, die der
+  Dialog setzt. Nur für Dinge auf einem Tisch oder Tresen, der selbst sperrt: Ihre eigene Sperre gilt
+  schon, solange sie verborgen sind. Code: `oberwelt/sofortmoebel.ts`, Beispiel
+  `desertSprings.antiquariat`.
+
 ## Platzhalter
 
 `{held}` steht für den Namen des Helden, `{rivale}` für Victor oder Victoria, dazu Platzhalter für

@@ -58,6 +58,8 @@ export function Kopfleiste(props: {
   /** Im Laden bleibt die Münzanzeige stehen (Wunsch des Autors, 20.11.2026). */
   readonly imLaden: boolean;
   readonly beiTagebuch: () => void;
+  /** Der Sonnenstand öffnet das Zeitfenster mit „Warten …“ (useWarten.tsx). */
+  readonly beiUhr: () => void;
   /** Der Tagebuchknopf pulsiert einmal (Hinweis zur Steuerung, Steuerhinweis.tsx). */
   readonly tagebuchPuls?: boolean;
   /** Rückruf fürs Reisebrett, oder null, wenn der Knopf fehlt. */
@@ -94,7 +96,7 @@ export function Kopfleiste(props: {
           />
         )}
         <Radknopf />
-        <Sonnenstand spielminute={spielminuteJetzt(props.stand)} />
+        <Sonnenstand spielminute={spielminuteJetzt(props.stand)} beiKlick={props.beiUhr} />
       </nav>
       <Muenzanzeige muenzen={props.stand.muenzen} immer={props.imLaden} />
     </>

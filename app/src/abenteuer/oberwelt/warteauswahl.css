@@ -1,0 +1,88 @@
+/*
+ * Zeitfenster (oberwelt/Warteauswahl.tsx, Wunsch des Autors, 28.12.2026): oben der Himmel von jetzt als
+ * Fensterbild, darunter Uhrzeit und Satz, dann sechs Knöpfe mit dem Himmel nach dem Warten.
+ */
+.abenteuer-warteauswahl {
+  z-index: 4;
+  text-align: center;
+}
+
+.abenteuer-himmel svg,
+.abenteuer-warteziel svg {
+  display: block;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 1px var(--spiel-navy-tief);
+}
+
+.abenteuer-himmel svg {
+  width: min(100%, 12rem);
+  margin: 0 auto;
+}
+
+.abenteuer-warteauswahl :is(h2, h3, p) {
+  margin: var(--raster) 0 0;
+}
+
+.abenteuer-warteauswahl h2 {
+  font-size: 1.1rem;
+}
+
+.abenteuer-wartezeile {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--raster);
+  margin: var(--raster) 0;
+}
+
+.abenteuer-warteziel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--raster) / 2) var(--raster);
+}
+
+.abenteuer-warteziel svg {
+  flex: none;
+  width: 48px;
+}
+
+.abenteuer-wartezeile > button:disabled svg {
+  opacity: 0.5;
+}
+
+/* Knappe Höhe (quer, kleine Handys): Himmel links, Uhrzeit und Satz rechts daneben. */
+@media (max-height: 620px) {
+  .abenteuer-warteauswahl .abenteuer-himmel {
+    float: left;
+    width: 5rem;
+    margin-right: calc(var(--raster) * 1.5);
+  }
+
+  .abenteuer-warteauswahl :is(h2, p) {
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .abenteuer-warteauswahl :is(h3, .abenteuer-wartezeile) {
+    clear: both;
+  }
+}
+
+/* Sehr flach (568 × 320): Dasselbe Bild steht gleich darüber in der Leiste. */
+@media (max-height: 340px) {
+  .abenteuer-himmel {
+    display: none;
+  }
+}
+
+/* Quer die Ziele zu dritt. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .abenteuer-wartezeile {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bildschirm-abenteuer .abenteuer-wartezeile > button:is(.knopf-haupt, .knopf-zweit) {
+    padding-inline: calc(var(--raster) / 2);
+  }
+}

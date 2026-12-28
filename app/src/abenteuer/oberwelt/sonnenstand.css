@@ -17,12 +17,6 @@
   );
 }
 
-/* Ohne eigene Lage: Die Blase richtet sich nach der Reihe (bedienung.css), nicht nach dem Bild,
-   damit sie auch mit vier Knöpfen davor nicht über den rechten Rand ragt. */
-.abenteuer-sonnenstand {
-  position: static;
-}
-
 .abenteuer-sonnenstand-knopf {
   --knopf-rand: var(--spiel-gold-tief);
   --knopf-kante: var(--spiel-pergament-tief);
@@ -92,28 +86,6 @@
   .abenteuer-sonnenstand-knopf:active {
     transform: none;
   }
-}
-
-/* Die Blase nach dem Antippen: Navy auf Creme wie die Meldungen, unter der Reihe an ihrem Anfang. */
-.abenteuer-sonnenstand-blase {
-  position: absolute;
-  top: calc(100% + var(--raster));
-  left: 0;
-  width: max-content;
-  max-width: min(16rem, calc(100vw - var(--raster) * 12));
-  margin: 0;
-  padding: var(--raster) calc(var(--raster) * 1.5);
-  background: var(--spiel-creme);
-  color: var(--spiel-navy);
-  box-shadow:
-    0 calc(var(--spiel-pixel) * -1) 0 0 var(--spiel-gold-tief),
-    0 var(--spiel-pixel) 0 0 var(--spiel-gold-tief),
-    calc(var(--spiel-pixel) * -1) 0 0 0 var(--spiel-gold-tief),
-    var(--spiel-pixel) 0 0 0 var(--spiel-gold-tief);
-  font-size: 0.9rem;
-  line-height: 1.3;
-  /* Darunter kann ein Fenster oder der Joystick liegen: Die Blase fängt keine Finger ab. */
-  pointer-events: none;
 }
 
 /* Im Dialog (auch mit Szenenbild) aus. */

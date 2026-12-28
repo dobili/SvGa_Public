@@ -57,13 +57,17 @@ describe("Sonnenstand", () => {
   });
 
   it("zeigt keine Ziffern, nennt die Tageszeit in Worten als zugänglichen Namen", () => {
-    const html = renderToStaticMarkup(<Sonnenstand spielminute={um(17)} />);
+    const html = renderToStaticMarkup(
+      <Sonnenstand spielminute={um(17)} beiKlick={() => undefined} />,
+    );
     expect(html).toContain(
       'aria-label="Tageszeit: Später Nachmittag. Viele machen jetzt Feierabend."',
     );
     expect(html).toContain('data-koerper="sonne"');
     expect(html.replace(/<[^>]*>/g, "")).not.toMatch(/\d/);
-    const nachts = renderToStaticMarkup(<Sonnenstand spielminute={um(23)} />);
+    const nachts = renderToStaticMarkup(
+      <Sonnenstand spielminute={um(23)} beiKlick={() => undefined} />,
+    );
     expect(nachts).toContain('data-koerper="mond"');
     expect(nachts).toContain("Tageszeit: Nacht.");
   });

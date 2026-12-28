@@ -36,7 +36,7 @@ function wahlsatz(stand: Abenteuerstand): string {
   return t("abenteuer.wahlAnzeige", { name: stand.held.name, figur: t(figur) });
 }
 
-/** Das Spielmenü: Rückweg in die App (oder Daten und Rechtliches), Name und Figur (nur Ansicht), Speichern, Laden, Hauptmenü, Warten, Steuerkreuz, Ton, Paket löschen. */
+/** Das Spielmenü: Rückweg in die App (oder Daten und Rechtliches), Name und Figur (nur Ansicht), Speichern, Laden, Hauptmenü, Steuerkreuz, Ton, Paket löschen. */
 export function Spielmenue({
   stand,
   beiSchliessen,
@@ -99,7 +99,7 @@ export function Spielmenue({
           <Kartenanfangsknopf beiSchliessen={beiSchliessen} />
         </>
       )}
-      <Menueeinstellungen beiSchliessen={beiSchliessen} />
+      <Menueeinstellungen />
       {beiMelden && (
         <button
           type="button"

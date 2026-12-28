@@ -63,7 +63,7 @@ export function Sicherungsknopf({
   return (
     <section className="abenteuer-sichern" data-testid="abenteuer-sichern">
       <p className="abenteuer-hinweistext">{t("abenteuer.sichern.erklaerung")}</p>
-      <div className="abenteuer-wartezeile">
+      <div className="abenteuer-sichern-knoepfe">
         <button
           type="button"
           className="knopf-zweit"

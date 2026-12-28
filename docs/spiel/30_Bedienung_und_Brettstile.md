@@ -189,7 +189,7 @@ Wunsch des Autors: Kinder sollen die Nacht erleben, ohne nachts spielen zu müss
   weich überblendet beim Stundenwechsel. Dialog, Licht aus orte.json und Tönung der Szene gehen
   vor (`oberwelt/uhrtoenung.ts`).
 - **Statisten:** `wann` nach der Spieluhr, nur beim Aufbau einer Karte.
-- **Warten:** Spielmenü „Warten …“ eine oder zwei Stunden (Wunsch des Autors, 25.12.2026) oder bis
+- **Warten:** Zeitfenster des Sonnenstands (seit 28.12.2026, Wunsch des Autors, vorher im Spielmenü) „Warten …“ eine oder zwei Stunden (Wunsch des Autors, 25.12.2026) oder bis
   Morgen (7), Mittag (12), Abend (19), Nacht (22), nur in freier Welt; an einer Bank „Ausruhen“ mit
   derselben Wahl, am Bett im Zimmer des Helden „Schlafen bis morgen“. Kurze Abblende, dann wird die
   Karte neu aufgestellt. Kommt dabei eine Figur genau auf das Feld des Helden, rückt er einen

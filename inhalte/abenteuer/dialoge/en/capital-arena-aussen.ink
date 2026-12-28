@@ -46,6 +46,7 @@ VAR ankunftCapitalArenaGesehen = false
 VAR arenaGesehen = false
 VAR ausgangCapitalArenaFinale = ""
 VAR abschiedGesehen = false
+VAR weltschachtagErledigt = false
 VAR novaHilfeZugesagt = false
 VAR angesehenFahnen = false
 VAR wandererSeitenZurueck = 0
@@ -87,7 +88,7 @@ Yours still has ketchup on the chin. #sprecher:erzaehler
 Buses are parked on the square. The gray one with the rust spots, and next to it a pickup with a toothpick hanging from the rearview mirror. #sprecher:erzaehler #schwenk:cr12WerksbusRost
 A minibus with “RIVERTON” spelled out in tape. #sprecher:erzaehler #schwenk:ca12KleinbusRiverton
 A turquoise truck with steam rising from it. #sprecher:erzaehler #schwenk:sbFoodtruck
-They all came. #sprecher:mutter #stimmung:ueberrascht
+{weltschachtagErledigt:There they are again. And all the others, too.|They all came.} #sprecher:mutter #stimmung:ueberrascht
 * [Look at the steps]
 - Coach Delgado is counting heads. Mrs. Okafor, very upright, next to Mr. Boateng in his best hat. #sprecher:erzaehler #schwenk:coachDelgadoTreppe
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 17 bis 19): Slick ohne Kinder, Dot steht im Bild neben Slick, Lin trägt im Bild den Kittel; Mira und Tomás stehen neben Lou (Schwenk auf Lou zeigt alle fünf).

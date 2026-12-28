@@ -46,6 +46,7 @@ VAR ankunftCapitalArenaGesehen = false
 VAR arenaGesehen = false
 VAR ausgangCapitalArenaFinale = ""
 VAR abschiedGesehen = false
+VAR weltschachtagErledigt = false
 VAR novaHilfeZugesagt = false
 VAR angesehenFahnen = false
 VAR wandererSeitenZurueck = 0
@@ -87,7 +88,8 @@ Deines hat noch immer Ketchup am Kinn. #sprecher:erzaehler
 Auf dem Platz stehen Busse. Der graue mit den Rostflecken, daneben ein Pick-up mit einem Zahnstocher am Rückspiegel. #sprecher:erzaehler #schwenk:cr12WerksbusRost
 Ein Kleinbus mit „RIVERTON“ aus Klebeband. #sprecher:erzaehler #schwenk:ca12KleinbusRiverton
 Ein türkisfarbener Lastwagen, aus dem es dampft. #sprecher:erzaehler #schwenk:sbFoodtruck
-Sie sind alle gekommen. #sprecher:mutter #stimmung:ueberrascht
+// Befund des Autors (28.12.2026): Nach dem Weltschachtag am See hat man einige von ihnen gerade erst getroffen.
+{weltschachtagErledigt:Da sind sie wieder. Und all die anderen auch.|Sie sind alle gekommen.} #sprecher:mutter #stimmung:ueberrascht
 * [Zur Treppe sehen]
 - Coach Delgado zählt Köpfe. Mrs. Okafor sehr aufrecht neben Mr. Boateng mit seinem besten Hut. #sprecher:erzaehler #schwenk:coachDelgadoTreppe
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 17 bis 19): Slick ohne Kinder, Dot steht im Bild neben Slick, Lin trägt im Bild den Kittel; Mira und Tomás stehen neben Lou (Schwenk auf Lou zeigt alle fünf).

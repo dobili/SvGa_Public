@@ -278,7 +278,7 @@ That in the final at the Capital Arena you make a mistake, a small one, and noti
 And that afterward you play the best move of your life. #sprecher:ambrose #stimmung:laechelt
 * [“That's a mean wish.”]
 - It's the loveliest one I have. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.held.gespraech #stelle:juno>37,20 #stelle:mutter>36,20
-Footsteps creak on the boardwalk. Juno and Mom are coming back from the saloon. #sprecher:erzaehler #gehe:juno>46,21;mutter>45,21
+Footsteps come closer from the saloon. Juno and Mom are back. #sprecher:erzaehler #gehe:juno>46,21;mutter>45,21
 We saved you some beans. #sprecher:juno #stimmung:laechelt
 -> END
 

@@ -396,6 +396,12 @@
       "moebel": "mf16TellerBenutzt",
       "auf": "g2",
       "versatz": [-5, 6]
+    },
+    {
+      "moebel": "mf12Tischsets",
+      "auf": "n1",
+      "versatz": [0, 2],
+      "wenn": "dinerLos und nicht dinerAbendErlebt"
     }
   ],
   "ausloeser": [
@@ -432,8 +438,8 @@
     },
     {
       "name": "mutterDiner",
-      "feld": [10, 6],
-      "blick": "links"
+      "feld": [11, 3],
+      "sitzt": "rechts"
     }
   ],
   "belebung": [
@@ -469,6 +475,17 @@
         "wann": "tag",
         "sagt": "statist.mapleFalls.diner.rentnerinnen",
         "sitzt": "links"
+      }
+    },
+    {
+      "name": "rentnerin2",
+      "typ": "statist",
+      "feld": [11, 7],
+      "eigenschaften": {
+        "tun": "sitzen in der Nische und teilen sich ein Stück Apfelkuchen",
+        "wann": "tag",
+        "sagt": "statist.mapleFalls.diner.rentnerinnen",
+        "sitzt": "rechts"
       }
     }
   ],

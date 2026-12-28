@@ -1626,7 +1626,7 @@
           "von": 7,
           "bis": 11,
           "karte": "wegMapleCedar.flussweg",
-          "feld": [92, 20],
+          "feld": [92, 21],
           "tut": "steht"
         },
         {
@@ -1642,7 +1642,7 @@
           "von": 14,
           "bis": 18,
           "karte": "wegMapleCedar.flussweg",
-          "feld": [92, 20],
+          "feld": [92, 21],
           "tut": "steht"
         },
         {
@@ -5946,7 +5946,7 @@
           "von": 21,
           "bis": 4,
           "karte": "mapleFalls.diner",
-          "feld": [11, 7],
+          "feld": [11, 9],
           "tut": "sitzt"
         }
       ],

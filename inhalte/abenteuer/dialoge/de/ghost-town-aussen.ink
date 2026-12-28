@@ -286,7 +286,11 @@ Ich habe mir auch etwas gewünscht. Ich bin tot, mir kann nichts mehr misslingen
 Dass du im Finale in der Capital Arena einen Fehler machst, einen kleinen, den du merkst. #sprecher:ambrose #stimmung:laechelt
 Und dass du danach den besten Zug deines Lebens spielst. #sprecher:ambrose #stimmung:laechelt
 * [„Das ist ein gemeiner Wunsch.“]
-- Es ist der schönste, den ich habe. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.held.gespraech
+- Es ist der schönste, den ich habe. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.held.gespraech #stelle:juno>37,20 #stelle:mutter>36,20
+// Befund des Autors (28.12.2026): Juno und Mama gingen vorher in den Saloon und standen danach plötzlich wieder da.
+// Das #stelle versetzt sie noch unsichtbar an den Bildrand: Von der Tür (22,20) wären es 25 Felder.
+Auf dem Gehsteig knarren Schritte. Juno und Mama kommen aus dem Saloon zurück. #sprecher:erzaehler #gehe:juno>46,21;mutter>45,21
+Wir haben dir Bohnen aufgehoben. #sprecher:juno #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Ansehen (Runde 6)

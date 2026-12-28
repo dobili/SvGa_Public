@@ -414,7 +414,7 @@ On the billboard at the edge of the city a glass king turns, then the words appe
 }
 {not testteamBrueckeGesehen:
     ~ testteamBrueckeGesehen = true
-    By the path stands a folding table. {testteamStand >= 1:Around it, the three from the cedar forest, wearing the same silver badges.|Around it, three teenagers, each wearing a small silver badge.} #sprecher:erzaehler
+    By the path stands a folding table. {testteamStand >= 1:The three from the cedar forest are waiting there, wearing the same silver badges.|Three teenagers are waiting there, each wearing a small silver badge.} #sprecher:erzaehler
     Glass Bridge Test Site. Admission after one position. #sprecher:zoe #stimmung:laechelt
     You know the first four moves. From move five on I play my own line. That's the task. #sprecher:imani #stimmung:nachdenklich
 }

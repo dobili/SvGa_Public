@@ -215,7 +215,7 @@ VAR versoehnungGesehen = false
 === bildschirm_pult ===
 {
 - endeAkt3Gesehen:
-    This is where the screen stood. A pale square is still on the floor. #sprecher:erzaehler
+    This is where the screen stood. Now there is room next to the desk again. #sprecher:erzaehler
 - nadelCedarCreek > 0:
     Someone has switched the screen back on. The pieces move by themselves. #sprecher:erzaehler
     Nobody is watching. Almost nobody. #sprecher:erzaehler

@@ -66,7 +66,7 @@ And that, over there in the corner, is my sorrow. #sprecher:teague #stimmung:nac
     Two sacks have been unsealed and neatly tied shut again. The third still bears its seal. #sprecher:erzaehler
     -> END
 - umschlagGeoeffnet:
-    The mailbags lie in the corner. One is open; Mr. Teague has carefully tied it shut again. #sprecher:erzaehler
+    The mailbags lie in the corner. You opened one; Mr. Teague has carefully tied it shut again. #sprecher:erzaehler
     -> END
 - siegelStellungBestanden: -> postsack_offen
 }

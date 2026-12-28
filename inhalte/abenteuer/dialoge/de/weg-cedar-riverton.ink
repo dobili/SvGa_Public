@@ -377,7 +377,7 @@ Auf einem Mauervorsprung steht eine verbeulte Thermoskanne mit Namen: „G. Toll
 }
 {not testteamWaldGesehen:
     ~ testteamWaldGesehen = true
-    Am Weg steht ein Klapptisch. Um ihn herum drei Jugendliche, jeder mit einem kleinen silbernen Abzeichen. #sprecher:erzaehler
+    Am Weg steht ein Klapptisch. Drei Jugendliche warten dort, jeder mit einem kleinen silbernen Abzeichen. #sprecher:erzaehler
     Testteam Perfect Move. Wir sammeln Datenpunkte. #sprecher:zoe #stimmung:laechelt
     Wer vorbei will, spielt eine Stellung. #sprecher:zoe #stimmung:laechelt
     Das Tablet schaut nur zu. Ich spiele selber – meistens. #sprecher:benji #stimmung:lacht

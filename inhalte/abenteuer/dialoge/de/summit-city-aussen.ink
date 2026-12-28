@@ -374,7 +374,7 @@ Noch eine mit dem Drachen? Die Bretter stehen bis Mitternacht. #sprecher:sol #st
     -> END
 
 === drachenfest_alltag ===
-{~Am Drachenbrunnen liegt eine vergessene Figur mit Flügeln.|{wetter == "schnee":Auf dem Brunnenrand liegt Schnee. Der Drache trägt eine weiße Mütze.|Ein Murmeltier sitzt auf dem Brunnenrand und pfeift.}|Die Wimpel vom Fest hängen noch. Am Brunnen erklärt ein Vater seinem Sohn den Drachen.} #sprecher:erzaehler
+{~Am Drachenbrunnen liegt eine vergessene Figur mit Flügeln.|{wetter == "schnee":Auf dem Brunnenrand liegt Schnee. Der Drache trägt eine weiße Mütze.|Irgendwo hinter dem Brunnen pfeift ein Murmeltier.}|Die Wimpel vom Fest hängen noch. Der Drache am Brunnen sieht aus, als hätte er gewonnen.} #sprecher:erzaehler
 + {stunde >= 10 and stunde < 21 and (stunde >= 18 or not drachenfestVorbei) and not (saison == "winter" and abschiedGesehen and solKarteGegeben)} [Am Festtisch eine Partie mit dem Drachen spielen]
     -> drachenfest_angebot
 + [Weitergehen]

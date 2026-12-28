@@ -374,7 +374,7 @@ Another one with the dragon? The boards stay out until midnight. #sprecher:sol #
     -> END
 
 === drachenfest_alltag ===
-{~A forgotten piece with wings lies by the dragon fountain.|{wetter == "schnee":Snow lies on the rim of the fountain. The dragon is wearing a white cap.|A marmot sits on the rim of the fountain, whistling.}|The pennants from the festival are still up. At the fountain, a father is explaining the dragon to his son.} #sprecher:erzaehler
+{~A forgotten piece with wings lies by the dragon fountain.|{wetter == "schnee":Snow lies on the rim of the fountain. The dragon is wearing a white cap.|Somewhere behind the fountain a marmot whistles.}|The pennants from the festival are still up. The dragon on the fountain looks as if it had won.} #sprecher:erzaehler
 + {stunde >= 10 and stunde < 21 and (stunde >= 18 or not drachenfestVorbei) and not (saison == "winter" and abschiedGesehen and solKarteGegeben)} [Play a game with the dragon at the festival table]
     -> drachenfest_angebot
 + [Move on]

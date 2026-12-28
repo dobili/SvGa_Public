@@ -377,7 +377,7 @@ On a ledge in the wall stands a dented thermos with a name on it: “G. Tolliver
 }
 {not testteamWaldGesehen:
     ~ testteamWaldGesehen = true
-    A folding table stands by the path. Around it, three teenagers, each wearing a small silver badge. #sprecher:erzaehler
+    A folding table stands by the path. Three teenagers are waiting there, each wearing a small silver badge. #sprecher:erzaehler
     Perfect Move test team. We're collecting data points. #sprecher:zoe #stimmung:laechelt
     Anyone who wants to get past plays a position. #sprecher:zoe #stimmung:laechelt
     The tablet only watches. I play myself – mostly. #sprecher:benji #stimmung:lacht

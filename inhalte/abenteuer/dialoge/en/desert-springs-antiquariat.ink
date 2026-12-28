@@ -86,7 +86,7 @@ Then a book always got in the way. #sprecher:okoro #stimmung:laechelt
 }
 Wait. I'll bring it up for you. #sprecher:okoro #stimmung:neutral
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe, aber eine Bodenluke hinten im Laden; der Satz mit der Kiste war kaputt.
-He goes to the floor hatch at the back left, opens it and brings up a dusty crate. #sprecher:erzaehler
+He goes to the floor hatch in the left corner, opens it and brings up a dusty crate. #sprecher:erzaehler
 He sets it on the counter. In the crate, letters, bundled with string, one bundle per year: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel
 The handwriting on them is slanted and impatient. Mine. #sprecher:ambrose #stimmung:still #bild:aus
 He kept them. Every one. #sprecher:ambrose #stimmung:still

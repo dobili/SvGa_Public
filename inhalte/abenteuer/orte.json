@@ -6240,7 +6240,9 @@
           "kennung": "wegDesertSummit.ruthKeene",
           "name": "figur.ruthKeene.name",
           "sprite": "figuren/ruth-keene.png",
-          "dialog": "weg-desert-summit.ruth_keene"
+          "dialog": "weg-desert-summit.ruth_keene",
+          "wenn": "funkschachFertig",
+          "uhr": true
         },
         {
           "kennung": "wegDesertSummit.testteamZoe",

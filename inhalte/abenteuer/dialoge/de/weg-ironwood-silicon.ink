@@ -414,7 +414,7 @@ Auf der Werbetafel am Stadtrand dreht sich ein gläserner König, dann erscheint
 }
 {not testteamBrueckeGesehen:
     ~ testteamBrueckeGesehen = true
-    Am Weg steht ein Klapptisch. {testteamStand >= 1:Um ihn herum die drei aus dem Zedernwald, mit denselben silbernen Abzeichen.|Um ihn herum drei Jugendliche, jeder mit einem kleinen silbernen Abzeichen.} #sprecher:erzaehler
+    Am Weg steht ein Klapptisch. {testteamStand >= 1:Dort warten die drei aus dem Zedernwald, mit denselben silbernen Abzeichen.|Drei Jugendliche warten dort, jeder mit einem kleinen silbernen Abzeichen.} #sprecher:erzaehler
     Testfeld Glasbrücke. Zutritt nach einer Stellung. #sprecher:zoe #stimmung:laechelt
     Die ersten vier Züge kennst du. Ab dem fünften spiele ich meine eigene Variante. Das ist die Aufgabe. #sprecher:imani #stimmung:nachdenklich
 }

@@ -86,7 +86,7 @@ Dann kam immer ein Buch dazwischen. #sprecher:okoro #stimmung:laechelt
 }
 Warte. Ich hole dir die Kiste herauf. #sprecher:okoro #stimmung:neutral
 // Spieltest 9.12.2026 (streng-0175-akt3, Nr. 25, 26): Keine Kellertreppe; seit der Theke mit Klappe (S3) bleibt Okoro dahinter, die Luke liegt hinter dem Schalter.
-Er geht zur Bodenluke hinten links, klappt sie auf und holt eine staubige Kiste herauf. #sprecher:erzaehler
+Er geht zur Bodenluke in der linken Ecke, klappt sie auf und holt eine staubige Kiste herauf. #sprecher:erzaehler
 Er stellt sie auf den Schalter. In der Kiste Briefe, gebündelt mit Schnur, jedes Bündel ein Jahr: 1863, 1864, 1865 … #sprecher:erzaehler #bild:briefbuendel
 Die Schrift darauf ist schräg und ungeduldig. Meine. #sprecher:ambrose #stimmung:still #bild:aus
 Er hat sie aufgehoben. Jeden. #sprecher:ambrose #stimmung:still

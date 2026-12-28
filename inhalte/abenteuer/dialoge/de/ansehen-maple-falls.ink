@@ -215,7 +215,7 @@ VAR versoehnungGesehen = false
 === bildschirm_pult ===
 {
 - endeAkt3Gesehen:
-    Hier stand der Bildschirm. Auf dem Boden ist noch ein helles Viereck. #sprecher:erzaehler
+    Hier stand der Bildschirm. Jetzt ist neben dem Pult wieder Platz. #sprecher:erzaehler
 - nadelCedarCreek > 0:
     Jemand hat den Bildschirm wieder eingeschaltet. Die Figuren ziehen von selbst. #sprecher:erzaehler
     Niemand sieht hin. Fast niemand. #sprecher:erzaehler

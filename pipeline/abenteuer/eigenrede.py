@@ -48,7 +48,7 @@ GEPRUEFT: dict[str, str] = {
     "en/herausforderer-10.botOpaWalter: Walter! Grandpa Walter to": "Stellt sich vor.",
     "en/herausforderer-8.botDoktorFalk: Falk. Doctor and mountain": "Stellt sich vor (Name und Beruf).",
     "en/lockport-aussen.ruben: Ruben Castellano. Captain of": "Stellt sich vor (Name und Amt).",
-    "en/weg-desert-summit.mamaBear: Mama Bear here, on": "Meldet sich am Funk mit ihrem Rufnamen.",
+    "en/weg-desert-summit.mamaBear: Mama Bear here, {funkschachFertig:today": "Meldet sich am Funk mit ihrem Rufnamen.",
 }
 
 

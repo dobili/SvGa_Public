@@ -247,7 +247,9 @@ VAR tageszeit = "tag"
 // Brett. Danach erzählt sie von ihrer summenden Fracht (Spur P4 am Sattelzug auf der Bergstraße).
 
 === ereignis_funkschach ===
-// Wiederholbar (Wunsch des Autors, 27.12.2026): Tagsüber sitzt Mama Bear am Funk in der Haltebucht, ab 18
+// Mama Bear ist erst nach der ersten Funkpartie im Diner (orte.json, funkschachFertig, 28.12.2026), vorher
+// sprach sie aus der Haltebucht und stand zugleich im Hinterzimmer.
+// Wiederholbar (Wunsch des Autors, 27.12.2026): Tagsüber funkt Mama Bear, ab 18
 // Uhr selbst im Diner (tagesablaeufe.json); dann vertröstet sie auf morgen.
 {funkschachFertig and stunde >= 8 and stunde < 18:
     Aus dem Funkgerät rauscht es. #sprecher:erzaehler
@@ -273,7 +275,7 @@ Das ist das Funkturnier der Fernfahrer, jeden Tag zur Kaffeepause, zwischen der 
 -> funkschach_partie
 
 === funkschach_partie ===
-Hier Mama Bear, Pause oben in der Haltebucht. Ich sag dir meine Züge an, du hörst gut hin. #sprecher:mamaBear #stimmung:laechelt
+Hier Mama Bear, {funkschachFertig:heute aus dem Hinterzimmer|Pause oben in der Haltebucht}. Ich sag dir meine Züge an, du hörst gut hin. #sprecher:mamaBear #stimmung:laechelt
 {earlGetroffen:Earl|Der Mann mit der Kappe} hält ein Brett neben das Funkgerät. Was aus dem Lautsprecher kommt, setzt er für Mama Bear aufs Brett. #sprecher:erzaehler
 {lehreFunkschachOffen: -> lehre_funk}
 ~ beginnePartie("wegDesertSummit.funkschach")

@@ -160,7 +160,7 @@ Your mother said it should stand where people can see it. #sprecher:bigJoe #stim
 === rosie ===
 {not rosieCrossroadsGetroffen:
     ~ rosieCrossroadsGetroffen = true
-    In the parking lot, a dented red-and-white food truck is steaming. Rosie waves a spatula. #sprecher:erzaehler
+    In the parking lot, a dented turquoise truck is steaming. Rosie waves a spatula. #sprecher:erzaehler
     From the cab you can hear Dash and Buck arguing. Neither listens to the other, and both sound happy. #sprecher:erzaehler
     Where there are chess players, there's hunger. I learned that in Silicon Bay. #sprecher:rosie #stimmung:froh
 - else:

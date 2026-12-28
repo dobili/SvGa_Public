@@ -985,7 +985,8 @@
       "moebel": "cr12WerksbusRost",
       "feld": [12, 28],
       "bauteil_ok": true,
-      "versatz": [8, 0]
+      "versatz": [8, 0],
+      "wenn": "nicht abschiedGesehen"
     },
     {
       "moebel": "ws5AutoBlau",
@@ -1046,8 +1047,8 @@
       "bauteil_ok": true
     },
     {
-      "moebel": "cr10HotdogwagenVorn",
-      "feld": [20, 28],
+      "moebel": "sbFoodtruck",
+      "feld": [4, 39],
       "bauteil_ok": true
     },
     {
@@ -1095,7 +1096,8 @@
     {
       "moebel": "fz11SchulbusAb",
       "feld": [23, 28],
-      "bauteil_ok": true
+      "bauteil_ok": true,
+      "wenn": "nicht abschiedGesehen"
     },
     {
       "moebel": "sb27DachSolar",
@@ -1237,6 +1239,11 @@
     {
       "moebel": "ccSchachbrettKlein",
       "feld": [33, 29]
+    },
+    {
+      "moebel": "iw25Kreidebrett",
+      "feld": [21, 28],
+      "versatz": [-6, 0]
     }
   ],
   "ausloeser": [
@@ -1320,7 +1327,7 @@
   "figuren": [
     {
       "name": "rosie",
-      "feld": [19, 34]
+      "feld": [13, 43]
     },
     {
       "name": "bigJoe",
@@ -1616,8 +1623,6 @@
   ],
   "datei": "karten/crossroads-aussen.json",
   "sperren": [
-    [22, 32],
-    [22, 33],
     [0, 22],
     [0, 23],
     [0, 24],

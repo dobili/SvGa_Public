@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 286,
+ "nextobjectid": 287,
  "layers": [
   {
    "id": 1,
@@ -5179,6 +5179,48 @@
     0,
     0,
     0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
     2,
     0,
     0,
@@ -5202,48 +5244,6 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    2,
-    2,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    2,
     0,
     0,
     0,
@@ -9486,8 +9486,8 @@
      "id": 17,
      "name": "rosie",
      "type": "figur",
-     "x": 304,
-     "y": 544,
+     "x": 208,
+     "y": 688,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -14764,6 +14764,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht abschiedGesehen"
       }
      ]
     },
@@ -15022,19 +15027,19 @@
     },
     {
      "id": 245,
-     "name": "cr10HotdogwagenVorn",
+     "name": "sbFoodtruck",
      "type": "moebel",
-     "x": 320,
-     "y": 448,
-     "width": 48,
-     "height": 96,
+     "x": 64,
+     "y": 624,
+     "width": 128,
+     "height": 80,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 536
+       "value": 696
       },
       {
        "name": "kollision",
@@ -15270,6 +15275,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht abschiedGesehen"
       }
      ]
     },
@@ -15939,6 +15949,29 @@
        "value": true
       }
      ]
+    },
+    {
+     "id": 285,
+     "name": "iw25Kreidebrett",
+     "type": "moebel",
+     "x": 330,
+     "y": 448,
+     "width": 24,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
     }
    ]
   },
@@ -15953,7 +15986,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 285,
+     "id": 286,
      "name": "fernbusFahrt",
      "type": "verkehr",
      "x": -64,
@@ -16069,7 +16102,7 @@
   {
    "name": "sperren",
    "type": "string",
-   "value": "0,22;0,23;0,24;0,25;22,32;22,33"
+   "value": "0,22;0,23;0,24;0,25"
   }
  ]
 }

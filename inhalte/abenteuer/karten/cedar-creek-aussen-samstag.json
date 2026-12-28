@@ -10016,6 +10016,11 @@
      "visible": true,
      "properties": [
       {
+       "name": "rad",
+       "type": "string",
+       "value": "faehrt"
+      },
+      {
        "name": "tun",
        "type": "string",
        "value": "fährt mit dem Rad durch den Ort"

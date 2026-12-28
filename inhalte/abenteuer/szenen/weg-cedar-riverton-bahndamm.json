@@ -3176,6 +3176,7 @@
       "typ": "statist",
       "feld": [52, 14],
       "eigenschaften": {
+        "rad": "schiebt",
         "tun": "schiebt das Rad den Damm entlang",
         "wann": "morgen",
         "sagt": "statist.wegCedarRiverton.bahndamm.radlerin",

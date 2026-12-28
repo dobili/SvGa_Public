@@ -1451,6 +1451,7 @@
       "typ": "statist",
       "feld": [1, 20],
       "eigenschaften": {
+        "rad": "faehrt",
         "tun": "fährt mit dem Rad durch den Ort",
         "wann": "tag",
         "von": "1,20",

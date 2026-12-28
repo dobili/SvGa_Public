@@ -24,6 +24,7 @@ const RICHTUNGSTASTEN: Readonly<Record<Hauptrichtung, readonly string[]>> = {
   links: ["ArrowLeft", "KeyA"],
   rechts: ["ArrowRight", "KeyD"],
 };
+const HAUPTRICHTUNGEN: readonly Hauptrichtung[] = ["oben", "unten", "links", "rechts"];
 /** Die Umschalttasten (Rennen, gangart.ts). */
 const UMSCHALT = ["ShiftLeft", "ShiftRight"];
 
@@ -75,6 +76,11 @@ export function gehaltenerJoystick(): {
   readonly rennen: boolean;
 } {
   return joystick;
+}
+
+/** Drückt der Spieler gerade irgendeine Richtung (Daumen oder Taste)? */
+export function richtungGedrueckt(): boolean {
+  return joystick.eingabe !== null || HAUPTRICHTUNGEN.some(richtungGehalten);
 }
 
 /** Nur für Tests: alles vergessen. */

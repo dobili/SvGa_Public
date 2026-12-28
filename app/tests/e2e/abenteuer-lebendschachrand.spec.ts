@@ -104,9 +104,9 @@ for (const [name, viewport] of [
       });
       expect(tempo).toBeGreaterThan(0);
       expect(tempo).toBeLessThan(GEHTEMPO * 0.85);
-      // Auf dem Zielfeld drückt der Daumen noch eine Weile weiter: Er bleibt dort stehen.
+      // Auf dem Zielfeld drückt der Daumen noch zwei Sekunden weiter: Er bleibt dort stehen.
       await bisFeld(page, (f) => f.x === H7.x && f.y === H7.y);
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(2000);
       await los();
       await expect
         .poll(async () => (await probe(page))?.px, { timeout: 3000 })

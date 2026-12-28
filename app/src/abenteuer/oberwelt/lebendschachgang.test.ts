@@ -1,7 +1,7 @@
 /** Tests des Gehens auf dem Rasenbrett (lebendschachgang.ts, gangart.ts Bremse, begleiterweg.ts WARTET). */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Gangartsteuerung } from "./gangart";
-import { merkeJoystickRennen, vergissEingaben } from "./gehalteneeingabe";
+import { merkeJoystick, merkeJoystickRennen, vergissEingaben } from "./gehalteneeingabe";
 import { BRETT_TEMPO, Feldhalt, HALT_MS, rueckeZu } from "./lebendschachgang";
 
 vi.mock("phaser", () => ({ default: { Scenes: { Events: { UPDATE: "update" } } } }));
@@ -54,5 +54,17 @@ describe("Halt auf dem Zielfeld", () => {
     expect(held.x).toBe(8);
     expect(los).toHaveBeenCalledOnce();
     expect(zeit - angekommen).toBeGreaterThanOrEqual(HALT_MS);
+  });
+
+  it("hält, solange der Daumen drückt (Fund N139)", () => {
+    const held = { x: 8, y: 0, setPosition: () => undefined };
+    const los = vi.fn();
+    const halt = new Feldhalt({ x: 8, y: 0 }, { x: 0, y: 0 }, "rechts", los);
+    merkeJoystick({ richtung: "unten", blick: "unten" });
+    for (let i = 0; i < 100; i++) expect(halt.schritt(held, NORMALTEMPO, 20)).toBeNull();
+    expect(los).not.toHaveBeenCalled();
+    merkeJoystick(null);
+    halt.schritt(held, NORMALTEMPO, 20);
+    expect(los).toHaveBeenCalledOnce();
   });
 });

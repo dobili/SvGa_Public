@@ -5,10 +5,10 @@
  *   Sonst rannte er mit vollem Ausschlag sofort los, wenn er am Rand (h7) knapp zu weit ging.
  * - Lässt der Spieler los, rückt der Held sanft auf die Feldmitte: Man sieht, wo er steht.
  * - Das Feld unter ihm hat einen dünnen hellen Rahmen (lebendschachschicht.ts, zeigeStandfeld).
- * - Betritt er sein Zielfeld, geht er bis zur Mitte und hält kurz an (Feldhalt), auch wenn der Daumen
- *   noch drückt. Vorher lief er oft ein Feld zu weit und bekam beim nächsten Zug die Korrektur.
+ * - Betritt er sein Zielfeld, geht er bis zur Mitte und hält an (Feldhalt), bis der Daumen loslässt,
+ *   mindestens aber HALT_MS (Fund N139: Wer länger drückte, stand ein Feld weiter). Vorher lief er oft ein Feld zu weit und bekam beim nächsten Zug die Korrektur.
  * Rolle im Gesamtbild: lebendschachlauf.ts legt den Gang an und räumt ihn ab.
- * Abhängigkeiten: Phaser, fuehrungsschicht.ts, heldfuehrung.ts, heldkoerper.ts, standlage.ts,
+ * Abhängigkeiten: Phaser, fuehrungsschicht.ts, gehalteneeingabe.ts, heldfuehrung.ts, heldkoerper.ts, standlage.ts,
  * regeln/lebendschachwarten.ts (aufDemBrett).
  */
 import Phaser from "phaser";
@@ -17,6 +17,7 @@ import { aufDemBrett } from "../regeln/lebendschachwarten";
 import { blickZu } from "./gefuehrterweg";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 import { Heldfuehrung, type Fuehrungsschritt, type Gefuehrter } from "./heldfuehrung";
+import { richtungGedrueckt } from "./gehalteneeingabe";
 import { fusskachel } from "./heldkoerper";
 import { punktAuf } from "./standlage";
 
@@ -26,7 +27,7 @@ export const BRETT_TEMPO = 0.6;
 const BREMSRAND = 1;
 /** So schnell rückt er nach dem Loslassen zur Feldmitte (Kartenpixel je Sekunde). */
 const EINRAST_TEMPO = 40;
-/** So lange hält er auf seinem Zielfeld an (ms). */
+/** So lange hält er auf seinem Zielfeld mindestens an (ms); danach, bis der Spieler loslässt. */
 export const HALT_MS = 450;
 const MS_JE_SEKUNDE = 1000;
 
@@ -40,7 +41,7 @@ export function rueckeZu(ist: number, soll: number, weite: number): number {
   return ist + Math.sign(soll - ist) * Math.min(Math.abs(soll - ist), weite);
 }
 
-/** Führung auf die Mitte eines Felds mit kurzem Halt danach. */
+/** Führung auf die Mitte eines Felds mit Halt danach, bis der Spieler loslässt. */
 export class Feldhalt extends Heldfuehrung {
   private rest = HALT_MS;
   private da = false;
@@ -51,6 +52,7 @@ export class Feldhalt extends Heldfuehrung {
     feld: Kartenfeld,
     blick: Fuehrungsschritt["blick"],
     private readonly los: () => void,
+    private readonly gedrueckt: () => boolean = richtungGedrueckt,
   ) {
     super([{ ...punkt, blick }], { ...feld, blick }, () => undefined);
   }
@@ -62,7 +64,7 @@ export class Feldhalt extends Heldfuehrung {
       return schritt;
     }
     this.rest -= deltaMs;
-    if (this.rest <= 0) this.los();
+    if (this.rest <= 0 && !this.gedrueckt()) this.los();
     return null;
   }
 }

@@ -64,4 +64,20 @@ def test_legt_drei_radzustaende_wie_die_uebrigen_zustaende_ab(tmp_path):
 def test_ohne_export_oder_figur_geschieht_nichts(tmp_path):
     assert R.uebernimm_figur(tmp_path, "held-0") is None
     assert R.uebernimm_figur(tmp_path, "abe") is None
-    assert set(R.RADEXPORTE) == {"held-0", "heldin-0", "juno"}
+    assert set(R.RADEXPORTE) == {"held-0", "heldin-0", "juno", "statist.radler", "statist.radlerin"}
+
+
+def test_schieben_nach_osten_ist_das_spiegelbild_von_westen(tmp_path):
+    # Radfahrer der Karten (28.12.2026): Nach Osten verdeckte das Rad die Beine.
+    from PIL import Image
+
+    zustand = tmp_path / "radaufsteigen"
+    for ordner in ("rotations", "animations/west", "animations/east"):
+        (zustand / ordner).mkdir(parents=True)
+    west = Image.new("RGBA", (4, 1))
+    west.putpixel((0, 0), (255, 0, 0, 255))
+    for ziel in ("rotations/west.png", "rotations/east.png", "animations/west/frame_000.png"):
+        west.save(zustand / ziel)
+    assert R.spiegele_osten(zustand) == 2
+    for ziel in ("rotations/east.png", "animations/east/frame_000.png"):
+        assert Image.open(zustand / ziel).getpixel((3, 0)) == (255, 0, 0, 255)

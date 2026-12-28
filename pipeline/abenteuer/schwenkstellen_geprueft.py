@@ -164,7 +164,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "lockport-aussen:Henriks Boot liegt kieloben", "maple-falls-aussen:Juno steht neben ihrem grünen",
         "maple-falls-aussen:Lily sieht dich an, als", "maple-falls-aussen:Auf dem zweiten Stuhl sitzt",
         "maple-falls-aussen:Owen dreht die Karten um.", "maple-falls-clubraum:Coach Delgado sieht von Sams",
-        "maple-falls-clubraum:Sam starrt auf das Brett, als", "maple-falls-clubraum:Sam schiebt dir eine Karte",
+        "maple-falls-clubraum:Sam starrt auf das Brett", "maple-falls-clubraum:Sam schiebt dir eine Karte",
         "maple-falls-clubraum:Coach Delgado dreht ihn", "maple-falls-diner:{dinerAbendErlebt:Hector",
         "maple-falls-diner:Ein Gast kommt herein. Hector", "maple-falls-diner:Hector wischt die Theke. Er",
         "maple-falls-park:Auf der Kante der Halfpipe", "maple-falls-park:Eine rot-weiße Absperrung vor",
@@ -350,7 +350,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
     "raum": (
         "port-delacroix-turnhalle:Am nächsten Morgen ist die Halle",
         "weg-silicon-delacroix:Die Fähre legt ab. Mama",
-        "maple-falls-diner:„Schachabend im Diner. Wer", "maple-falls-diner:Am Abend ist das Diner voll",
+        "maple-falls-diner:„Schachabend im Diner. Wer", "maple-falls-diner:Am Abend ist Schachabend im",
         "weg-ironwood-silicon:Glas unter den Schuhen. Zwölf", "weg-ironwood-silicon:Die Brücke ist aus Glas.",
         "capital-arena-halle:In der Halle hält jemand die", "capital-arena-halle:Ein Raunen geht durch die",
         "capital-arena-halle:{endeCapitalArenaFinale == \"matt\":Matt.",

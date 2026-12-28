@@ -301,7 +301,7 @@ Zahlen höre ich keine, nur ob es leicht wird oder schwer. Mein Ohr hat sich dar
 
 === bot_igor_erst ===
 ~ getroffenBotIgor = true
-Ein schlanker junger Mann mit blondem Haar und türkisem Hemd zieht eine Liste aus der Hosentasche, zählt halblaut vor sich hin und hakt Zahlen ab. #sprecher:erzaehler
+Ein schlanker junger Mann mit braunem Hut und türkisem Hemd zieht eine Liste aus der Hosentasche, zählt halblaut vor sich hin und hakt Zahlen ab. #sprecher:erzaehler
 Igor, Hafenmeister. Ich zähle Kisten. Was auf keiner Liste steht, gehört mir. #sprecher:botIgor #stimmung:laechelt
 Am Brett ist es genauso. Ein Bauer, der allein steht, ist Fracht ohne Besitzer. Ich nehme ihn. #sprecher:botIgor #stimmung:laechelt
 Meine Frau Miriam sagt, ich soll erst schauen, ob der Bauer vergiftet ist. Manchmal höre ich zu spät auf sie. #sprecher:botIgor #stimmung:laechelt

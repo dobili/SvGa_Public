@@ -301,7 +301,7 @@ I don't hear numbers, only whether it will be easy or hard. My ear has seldom be
 
 === bot_igor_erst ===
 ~ getroffenBotIgor = true
-A slim young man with blond hair and a turquoise shirt pulls a list from his pants pocket, counts half aloud and ticks off numbers. #sprecher:erzaehler
+A slim young man with a brown hat and a turquoise shirt pulls a list from his pants pocket, counts half aloud and ticks off numbers. #sprecher:erzaehler
 Igor, harbormaster. I count crates. Whatever isn't on any list belongs to me. #sprecher:botIgor #stimmung:laechelt
 It's the same at the board. A pawn standing alone is cargo without an owner. I take it. #sprecher:botIgor #stimmung:laechelt
 My wife Miriam says I should check first whether the pawn is poisoned. Sometimes I listen to her too late. #sprecher:botIgor #stimmung:laechelt

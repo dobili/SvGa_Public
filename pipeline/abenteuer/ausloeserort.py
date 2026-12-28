@@ -24,8 +24,8 @@ import json
 import re
 from pathlib import Path
 
-from pipeline.abenteuer.kartenbau import K, platziere, raster
 from pipeline.abenteuer.ausrichtung import GESPERRT
+from pipeline.abenteuer.kartenbau import K, platziere, raster
 from pipeline.abenteuer.moebelliste import lade_moebel
 
 INHALTE = Path(__file__).resolve().parents[2] / "inhalte" / "abenteuer"
@@ -105,7 +105,7 @@ def pruefe_szene(name: str, szene: dict, katalog: dict, gesucht: set[tuple[str, 
         ort = f"{name}: {ausloeser} auf {plaetze[0]}"
         dinge = gleichnamige(ausloeser, szene, gesetzt)
         if dinge:
-            weite, ding = min(((abstand(f, s), s["name"]) for f in plaetze for s in dinge))
+            weite, ding = min((abstand(f, s), s["name"]) for f in plaetze for s in dinge)
             if weite > UMKREIS:
                 befunde.append(f"{ort} abseits, {weite} Felder von {ding}")
         elif all(_ist_leer(f, szene, gesetzt, zeilen) for f in plaetze):

@@ -22,6 +22,7 @@ import {
   type Kartenfeld,
   type Steinfigur,
 } from "../regeln/lebendschach";
+import { abgangsseite } from "../regeln/lebendschachwarten";
 import { erzeugeLaufanimationen, fussUrsprungY, laufname, standbild } from "./figurbilder";
 import { standbildrahmen } from "./figurzustand";
 import { blickZu } from "./gefuehrterweg";
@@ -38,7 +39,13 @@ const PROTEST_MS = 900;
 const AUSBLENDEN_MS = 400;
 /** Marke auf dem Zielfeld: helles Gold, halb durchsichtig. */
 const MARKE_FARBE = 0xf2d16b;
-const MARKE_DECKKRAFT = 0.35;
+const MARKE_DECKKRAFT = 0.45;
+/** Rahmenstärke der Marke (Kartenpixel) und ihr ruhiges Pulsen (Deckkraft, ms). */
+const MARKE_RAHMEN = 2;
+const MARKE_PULS = 0.65;
+const MARKE_PULS_MS = 600;
+/** Rahmen des Felds, auf dem der Held steht: weiß, dünn. */
+const STANDFELD = { farbe: 0xffffff, deckkraft: 0.7 } as const;
 /** Die Überlagerung liegt knapp über dem Helden. */
 const UEBER_TIEFE = 0.01;
 /** Name der Sprites (Prüfungen im Browser, e2e). */
@@ -125,9 +132,11 @@ export class Lebendschachschicht {
     const s = this.sprites.get(id);
     if (!s) return;
     const x = Math.floor(s.x / this.kachel);
-    const links = Math.min(this.a.a1.x, this.a.h8.x) - RAND_ABSTAND;
-    const rechts = Math.max(this.a.a1.x, this.a.h8.x) + RAND_ABSTAND;
-    const ziel = { x: x - links < rechts - x ? links : rechts, y: Math.floor(s.y / this.kachel) };
+    const rand =
+      abgangsseite(this.a, x) === "links"
+        ? Math.min(this.a.a1.x, this.a.h8.x) - RAND_ABSTAND
+        : Math.max(this.a.a1.x, this.a.h8.x) + RAND_ABSTAND;
+    const ziel = { x: rand, y: Math.floor(s.y / this.kachel) };
     await this.protestiere(s);
     await this.gehe(id, ziel);
     await new Promise((fertig) =>
@@ -152,10 +161,11 @@ export class Lebendschachschicht {
   private marke: Phaser.GameObjects.Rectangle | null = null;
 
   /**
-   * Markiert das Zielfeld des Helden (nach einem falschen Feld, als Hilfe); null nimmt die Marke weg.
-   * Beispiel: markiere("g5") → ein heller Rahmen auf g5.
+   * Markiert das Zielfeld des Helden (nach einem falschen Feld oder langem Suchen, als Hilfe); null nimmt die Marke weg.
+   * Beispiel: markiere("g5") → ein heller, ruhig pulsender Rahmen auf g5.
    */
   markiere(quadrat: string | null): void {
+    if (this.marke) this.szene.tweens.killTweensOf(this.marke);
     this.marke?.destroy();
     this.marke = null;
     if (!quadrat) return;
@@ -169,10 +179,33 @@ export class Lebendschachschicht {
       MARKE_DECKKRAFT,
     );
     this.marke
-      .setStrokeStyle(1, MARKE_FARBE)
+      .setStrokeStyle(MARKE_RAHMEN, MARKE_FARBE)
       .setDepth(p.y - this.kachel)
       .setName(`${LEBENDSCHACH_PRAEFIX}marke`);
+    this.szene.tweens.add({
+      targets: this.marke,
+      alpha: MARKE_PULS,
+      duration: MARKE_PULS_MS,
+      yoyo: true,
+      repeat: -1,
+    });
   }
+
+  private standfeld: Phaser.GameObjects.Rectangle | null = null;
+
+  /** Dünner Rahmen um das Feld unter dem Helden; null nimmt ihn weg (lebendschachgang.ts). */
+  readonly zeigeStandfeld = (f: Kartenfeld | null): void => {
+    if (!f) return void this.standfeld?.setVisible(false);
+    const k = this.kachel;
+    const p = punkt(f, k);
+    this.standfeld ??= this.szene.add
+      .rectangle(p.x, p.y, k - 1, k - 1)
+      .setStrokeStyle(1, STANDFELD.farbe, STANDFELD.deckkraft);
+    this.standfeld
+      .setPosition(p.x, p.y)
+      .setDepth(p.y - k)
+      .setVisible(true);
+  };
 
   /** Ist dieses Kind (Kennung) noch auf dem Brett? (Geschlagener Held: kein Sprite.) */
   hat(id: number): boolean {
@@ -217,5 +250,7 @@ export class Lebendschachschicht {
     for (const s of this.sprites.values()) s.destroy();
     this.sprites.clear();
     this.markiere(null);
+    this.standfeld?.destroy();
+    this.standfeld = null;
   }
 }

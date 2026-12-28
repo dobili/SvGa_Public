@@ -81,6 +81,7 @@ function baueLauf(
   return new Lebendschachlauf(
     {
       ...{ a, zugang, zeige: aus.zeige, oeffneDialog: aus.oeffneDialog, eigene },
+      gangart: szene.gangart,
       bilder: { w: kinder.w.map((x) => x.bogen), b: kinder.b.map((x) => x.bogen) },
       schreibeHalbzug: (h) => schreibe(a.kennung, h),
       beende: () => {
@@ -162,7 +163,12 @@ export function useLebendschach(
   }, [karte, daten]);
   const element =
     laeuft && ansage ? (
-      <div className="abenteuer-lebendschach" role="status" data-testid="abenteuer-lebendschach">
+      <div
+        className="abenteuer-lebendschach"
+        role="status"
+        data-testid="abenteuer-lebendschach"
+        data-ruht={frei ? undefined : ""}
+      >
         <p>
           {tSpiel("lebendschach.ansage", {
             name: ansage.name,

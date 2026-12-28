@@ -28,6 +28,11 @@ import { reserviere } from "./wegregister";
 
 /** Datenschlüssel am Sprite: Der Begleiter steht, wo ein Weg des Dialogs ihn hingestellt hat. */
 export const GEHALTEN = "gehalten";
+/**
+ * Datenschlüssel: Der Begleiter wartet an einem Platz, auch über Gespräche hinweg (Lebendschach,
+ * lebendschachbegleiter.ts); gibBegleiterFrei lässt ihn dort.
+ */
+export const WARTET = "wartet";
 /** Vorsilbe der Begleiter, die dem Helden folgen (gefolgeschicht.ts). */
 const GEFOLGE = "gefolge:";
 /** Vorsilbe des Geists neben dem Helden (begleiterschicht.ts). */
@@ -125,7 +130,8 @@ export function fuehreBegleiter(z: Fuehrungszugang, auftrag: Wegauftrag): Promis
   if (weg.length > 0) stehtAuf(sprite);
   const ende = weg.at(-1) ?? start;
   const bogen = bogenVon(z, sprite, auftrag.wer);
-  const blick = blickAuf ? blickZu(ende, blickAuf) : null;
+  const amZiel = "feld" in auftrag.ziel ? (auftrag.ziel.blick ?? null) : null;
+  const blick = blickAuf ? blickZu(ende, blickAuf) : amZiel;
   const gibFrei = reserviere(z.szene, sprite, ende);
   const hinaus = istAusgang(z, auftrag.ziel);
   if (!hinaus) trittHervor(z, sprite);
@@ -210,6 +216,7 @@ function stehtAuf(sprite: Phaser.GameObjects.Sprite): void {
 export function gibBegleiterFrei(z: Fuehrungszugang): void {
   for (const kind of z.szene.children.list) {
     if (!(kind instanceof Phaser.GameObjects.Sprite) || kind.getData(GEHALTEN) !== true) continue;
+    if (kind.getData(WARTET) === true) continue;
     kind.setData(GEHALTEN, false);
     stehtAuf(kind);
     if (kind.name.startsWith(GEFOLGE)) kind.setAlpha(1);

@@ -1005,6 +1005,12 @@
       "moebel": "mf12FahrradSteht",
       "feld": [18, 21],
       "versatz": [15, -2]
+    },
+    {
+      "moebel": "ws28LoseSeite",
+      "feld": [93, 21],
+      "versatz": [3, 2],
+      "wenn": "nicht seite06Gezaehlt"
     }
   ],
   "ausloeser": [

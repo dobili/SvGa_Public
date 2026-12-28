@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 195,
+ "nextobjectid": 196,
  "layers": [
   {
    "id": 1,
@@ -17452,6 +17452,34 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "id": 195,
+     "name": "ws28LoseSeite",
+     "type": "moebel",
+     "x": 1491,
+     "y": 338,
+     "width": 10,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht seite06Gezaehlt"
       }
      ]
     }

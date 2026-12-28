@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 157,
+ "nextobjectid": 166,
  "layers": [
   {
    "id": 1,
@@ -18436,6 +18436,258 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "id": 157,
+     "name": "dd28Kreidestrich",
+     "type": "moebel",
+     "x": 166,
+     "y": 216,
+     "width": 4,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "brueckeHollowayGesehen"
+      }
+     ]
+    },
+    {
+     "id": 158,
+     "name": "dd28Kreidestrich",
+     "type": "moebel",
+     "x": 415,
+     "y": 172,
+     "width": 4,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "brueckeHollowayGesehen"
+      }
+     ]
+    },
+    {
+     "id": 159,
+     "name": "dd28Kreidestrich",
+     "type": "moebel",
+     "x": 580,
+     "y": 240,
+     "width": 4,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "brueckeHollowayGesehen"
+      }
+     ]
+    },
+    {
+     "id": 160,
+     "name": "dd28Kreidestrich",
+     "type": "moebel",
+     "x": 928,
+     "y": 190,
+     "width": 4,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "brueckeHollowayGesehen"
+      }
+     ]
+    },
+    {
+     "id": 161,
+     "name": "dd28Kreidestrich",
+     "type": "moebel",
+     "x": 1210,
+     "y": 140,
+     "width": 4,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "brueckeHollowayGesehen"
+      }
+     ]
+    },
+    {
+     "id": 162,
+     "name": "dd28Kreidestrich",
+     "type": "moebel",
+     "x": 1410,
+     "y": 250,
+     "width": 4,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "brueckeHollowayGesehen"
+      }
+     ]
+    },
+    {
+     "id": 163,
+     "name": "dd28Kreidestrich",
+     "type": "moebel",
+     "x": 1593,
+     "y": 232,
+     "width": 4,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "brueckeHollowayGesehen"
+      }
+     ]
+    },
+    {
+     "id": 164,
+     "name": "dd28Kreidestrich",
+     "type": "moebel",
+     "x": 1743,
+     "y": 160,
+     "width": 4,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "brueckeHollowayGesehen"
+      }
+     ]
+    },
+    {
+     "id": 165,
+     "name": "dd28Kreidestrich",
+     "type": "moebel",
+     "x": 1992,
+     "y": 160,
+     "width": 4,
+     "height": 9,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "brueckeHollowayGesehen"
       }
      ]
     }

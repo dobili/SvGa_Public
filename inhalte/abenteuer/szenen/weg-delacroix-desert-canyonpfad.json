@@ -766,6 +766,60 @@
     {
       "moebel": "cc4Fahrplan",
       "feld": [155, 8]
+    },
+    {
+      "moebel": "dd28Kreidestrich",
+      "feld": [10, 13],
+      "versatz": [6, 8],
+      "wenn": "brueckeHollowayGesehen"
+    },
+    {
+      "moebel": "dd28Kreidestrich",
+      "feld": [25, 10],
+      "versatz": [15, 12],
+      "wenn": "brueckeHollowayGesehen"
+    },
+    {
+      "moebel": "dd28Kreidestrich",
+      "feld": [36, 15],
+      "versatz": [4, 0],
+      "wenn": "brueckeHollowayGesehen"
+    },
+    {
+      "moebel": "dd28Kreidestrich",
+      "feld": [58, 11],
+      "versatz": [0, 14],
+      "wenn": "brueckeHollowayGesehen"
+    },
+    {
+      "moebel": "dd28Kreidestrich",
+      "feld": [75, 8],
+      "versatz": [10, 12],
+      "wenn": "brueckeHollowayGesehen"
+    },
+    {
+      "moebel": "dd28Kreidestrich",
+      "feld": [88, 15],
+      "versatz": [2, 10],
+      "wenn": "brueckeHollowayGesehen"
+    },
+    {
+      "moebel": "dd28Kreidestrich",
+      "feld": [99, 14],
+      "versatz": [9, 8],
+      "wenn": "brueckeHollowayGesehen"
+    },
+    {
+      "moebel": "dd28Kreidestrich",
+      "feld": [108, 10],
+      "versatz": [15, 0],
+      "wenn": "brueckeHollowayGesehen"
+    },
+    {
+      "moebel": "dd28Kreidestrich",
+      "feld": [124, 10],
+      "versatz": [8, 0],
+      "wenn": "brueckeHollowayGesehen"
     }
   ],
   "ausloeser": [
@@ -955,14 +1009,7 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": [
-    "natur",
-    "einfach",
-    "industrie",
-    "klassisch",
-    "laendlich",
-    "landhaus"
-  ],
+  "stil": ["natur", "einfach", "industrie", "klassisch", "laendlich", "landhaus"],
   "kante": "klippe",
   "fels": "canyon",
   "sperren": [

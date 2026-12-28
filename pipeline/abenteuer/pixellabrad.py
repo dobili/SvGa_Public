@@ -1,4 +1,4 @@
-"""Befehl: Fahrradbilder von Held, Heldin und Juno aus PixelLab übernehmen.
+"""Befehl: Fahrradbilder von Held, Heldin, Juno und den Radfahrern der Karten aus PixelLab übernehmen.
 
 Warum: Wer das Fahrrad hat (Quest riverton.schuppen), fährt draußen schneller; ein Rad war bisher
 nicht zu sehen (Aufgabe des Autors, 9.12.2026: PixelLab-Mappe Fahrrad, Leinwand 48 × 48). Der Autor
@@ -8,6 +8,10 @@ wie auf 32 × 32, nur die Leinwand ist größer):
 - „standing still on th…“: auf dem Rad stehen, nur Standbilder in acht Richtungen,
 - „pushing a small …“: Aufsteigen, Standbilder in acht Richtungen und eine Animation in vier
   (Süd, Nord, Ost, West, je 9 Bilder).
+Seit dem 28.12.2026 haben auch die beiden Radfahrer der Karten (statist.radler, statist.radlerin) ihr
+Rad im Bild; „pushing …“ ist bei ihnen das Schieben (Dauerschleife) und zugleich das Aufsteigen.
+Nach Osten verdeckte das Rad dort die Beine (es sah nach Fahren aus): SCHIEBEN_GESPIEGELT nimmt für
+Osten das Spiegelbild von Westen.
 Die Exporte liegen im privaten Repository unter ``ki-roh/<figur>_rad_09-12.zip`` (Tabelle
 RADEXPORTE). Dieses Werkzeug legt sie wie die übrigen Zustände ab (zustaende/sitzstuhl usw.,
 figurenzustaende.mjs, docs/spiel/24_Figuren_und_Portraets.md, Punkt 6):
@@ -40,12 +44,17 @@ RADEXPORTE: dict[str, str] = {
     "held-0": "ki-roh/held_rad_09-12.zip",
     "heldin-0": "ki-roh/heldin_rad_09-12.zip",
     "juno": "ki-roh/juno_rad_09-12.zip",
+    "statist.radler": "ki-roh/radler_28-12/radler.zip",
+    "statist.radlerin": "ki-roh/radler_28-12/radlerin.zip",
 }
+# Figuren, deren Schieben nach Osten das Spiegelbild von Westen ist.
+SCHIEBEN_GESPIEGELT = frozenset({"statist.radler", "statist.radlerin"})
 # Anfang des Zustandsnamens in PixelLab → Ordner unter zustaende/.
 RADZUSTAENDE: tuple[tuple[str, str], ...] = (
     ("sitting on a small", "radfahren"),
     ("standing still on", "radstehen"),
     ("pushing a small", "radaufsteigen"),
+    ("pushing bicycle", "radaufsteigen"),
 )
 RICHTUNGEN = ("south", "north", "east", "west", "north-east", "north-west", "south-west", "south-east")
 BILD = re.compile(r"frame_\d+\.png$")
@@ -125,6 +134,23 @@ def uebernimm(archiv: zipfile.ZipFile, figur: Path) -> dict[str, dict[str, int]]
     }
 
 
+def spiegele_osten(zustand: Path) -> int:
+    """Ersetzt in einem Zustandsordner die Bilder nach Osten durch das Spiegelbild von Westen.
+
+    Ausgabe: Zahl der gespiegelten Bilder. Beispiel: Schieben des Radlers, 1 Standbild + 9 Bilder → 10.
+    """
+    from PIL import Image, ImageOps  # nur hier: Tests ohne Bilder brauchen Pillow nicht
+
+    paare = [(zustand / "rotations" / "west.png", zustand / "rotations" / "east.png")]
+    paare += [
+        (p, zustand / "animations" / "east" / p.name) for p in (zustand / "animations" / "west").glob("*.png")
+    ]
+    for quelle, ziel in paare:
+        with Image.open(quelle) as bild:
+            ImageOps.mirror(bild.convert("RGBA")).save(ziel)
+    return len(paare)
+
+
 def uebernimm_figur(privat: Path, figur: str) -> dict[str, dict[str, int]] | None:
     """Übernimmt die Radzustände einer Figur aus RADEXPORTE; None ohne Eintrag, Export oder Ordner."""
     quelle = RADEXPORTE.get(figur)
@@ -132,15 +158,19 @@ def uebernimm_figur(privat: Path, figur: str) -> dict[str, dict[str, int]] | Non
     if quelle is None or not (privat / quelle).exists() or not ziel.exists():
         return None
     with zipfile.ZipFile(privat / quelle) as archiv:
-        return uebernimm(archiv, ziel)
+        zahlen = uebernimm(archiv, ziel)
+    if figur in SCHIEBEN_GESPIEGELT:
+        spiegele_osten(ziel / "zustaende" / "radaufsteigen")
+    return zahlen
 
 
 def main() -> None:
     """Übernimmt die Radzustände aller Figuren aus RADEXPORTE und nennt die Zahlen."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("privat", type=Path, help="privates Repository (schach-abenteuer-inhalte)")
+    parser.add_argument("--nur", nargs="*", default=list(RADEXPORTE), help="nur diese Figuren")
     args = parser.parse_args()
-    for figur in RADEXPORTE:
+    for figur in args.nur:
         print(figur, uebernimm_figur(args.privat, figur) or "kein Export")
 
 

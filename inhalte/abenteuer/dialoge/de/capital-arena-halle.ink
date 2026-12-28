@@ -63,6 +63,11 @@ VAR bildschirmeAus = false
 VAR publikumSteht = false
 VAR vorDemFinaleGesehen = false
 VAR finaleBesprochen = false
+// Buch als Preis (Wunsch des Autors, 28.12.2026). buchGeschenkt ohne buchSigniert: Spielstand von vorher, der
+// Wanderer hat das Buch damals selbst verschenkt; dann gibt es kein zweites.
+VAR preisbuchErhalten = false
+VAR buchGeschenkt = false
+VAR buchSigniert = false
 VAR angesehenBanner = false
 VAR spurenPM = 0
 VAR mappeGezeigt = false
@@ -160,6 +165,7 @@ VAR nadelSummitCity = 0
     -> END
 - ausgangCapitalArenaHalbfinale != "sieg": -> halbfinale_angebot
 // Lektorat 19.11.2026: Nach dem Finale kündigt sie es nicht mehr an.
+- finaleBesprochen and not preisbuchErhalten and (buchSigniert or not buchGeschenkt): -> preisbuch_nachgereicht
 - gespielt(ausgangCapitalArenaFinale):
     Das Turnier ist gespielt. Die Tafel bleibt bis morgen hängen. #sprecher:turnierleiterin #stimmung:laechelt
     -> END
@@ -696,12 +702,29 @@ Du kannst ihn nicht hören. Aber du weißt, dass er lächelt. #sprecher:erzaehle
 {ausgangCapitalArenaFinale == "sieg":Bei der Siegerehrung drückt dir die Turnierleiterin einen Pokal in die Hände, der zu groß ist.|Bei der Siegerehrung stehst du neben {rivale}, mit einer Medaille, die schwerer ist, als sie aussieht.} Die Tribünen stehen. #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,8 #szenenbild:siegerehrung
 {ausgangCapitalArenaFinale == "sieg":Die Landesmeisterschaft geht nach Maple Falls. Ehrlich gespielt, von der ersten Runde bis zum Finale.|{ausgangCapitalArenaFinale == "remis":Remis im Finale, also teilt ihr euch den Titel. Ehrlich gespielt, von der ersten Runde bis zum Finale.|Zweiter Platz der Landesmeisterschaft. Ehrlich gespielt, von der ersten Runde bis zum Finale.}} #sprecher:turnierleiterin #stimmung:laechelt
 Gespielt in der {ligapunkte() >= 22:Gold-Liga|{ligapunkte() >= 16:Silber-Liga|Bronze-Liga}}, mit {ligapunkte()} Punkten aus den Clubs. #sprecher:turnierleiterin #stimmung:laechelt
+-> preisbuch ->
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 55): Um die Bühne stehen keine Leute.
 Mama kommt herüber und hält dich fest, lange. #sprecher:erzaehler #gehe:mama>held #szenenbild:aus
 Ich hab jeden Zug gesehen. Die Grundreihe auch. #sprecher:mutter #stimmung:froh
 // Wohin danach (Wunsch des Autors, 19.11.2026): der Abschied auf der Treppe vor der Arena.
 Langsam wird die Halle leer. Draußen wartet die breite Treppe vor der Arena. #sprecher:erzaehler
 ~ finaleBesprochen = true
+-> END
+
+// Wunsch des Autors (28.12.2026): Jeder, der das Spiel durchspielt, bekommt das Buch zu sehen, auf jedem
+// Ausgang des Finales. Einzige bewusste Referenz aufs Buch; der Text nennt keinen Titel. Das Bild preisbuch ist
+// der Ausschnitt mit dem Buch aus sammlungWanderer (dort steht der Wanderer draußen auf dem Platz).
+=== preisbuch ===
+~ preisbuchErhalten = true
+Und noch etwas. Dieses Buch bekommt, wer im Finale gespielt hat. #sprecher:turnierleiterin #stimmung:laechelt #gehe:turnierleiterin>held
+Sie hält dir ein Buch hin. Auf dem Deckel leuchtet ein Springer, und das Papier riecht neu. #sprecher:erzaehler #bild:preisbuch
+Es fängt ganz vorn an, beim ersten Zug. Das lesen auch Meister noch. #sprecher:turnierleiterin #stimmung:laechelt
+->->
+
+=== preisbuch_nachgereicht ===
+// Spielstände, in denen die Siegerehrung schon vor dem 28.12.2026 war.
+Gut, dass du noch einmal kommst. Dein Preis liegt noch hier. #sprecher:turnierleiterin #stimmung:laechelt
+-> preisbuch ->
 -> END
 
 // ---------------------------------------------------------------- Die Gegner der Vorrunde

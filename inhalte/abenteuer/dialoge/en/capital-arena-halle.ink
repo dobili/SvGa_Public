@@ -63,6 +63,11 @@ VAR bildschirmeAus = false
 VAR publikumSteht = false
 VAR vorDemFinaleGesehen = false
 VAR finaleBesprochen = false
+// Buch als Preis (Wunsch des Autors, 28.12.2026). buchGeschenkt ohne buchSigniert: Spielstand von vorher, der
+// Wanderer hat das Buch damals selbst verschenkt; dann gibt es kein zweites.
+VAR preisbuchErhalten = false
+VAR buchGeschenkt = false
+VAR buchSigniert = false
 VAR angesehenBanner = false
 VAR spurenPM = 0
 VAR mappeGezeigt = false
@@ -160,6 +165,7 @@ VAR nadelSummitCity = 0
     -> END
 - ausgangCapitalArenaHalbfinale != "sieg": -> halbfinale_angebot
 // Lektorat 19.11.2026: Nach dem Finale kündigt sie es nicht mehr an.
+- finaleBesprochen and not preisbuchErhalten and (buchSigniert or not buchGeschenkt): -> preisbuch_nachgereicht
 - gespielt(ausgangCapitalArenaFinale):
     The tournament has been played. The board stays up until tomorrow. #sprecher:turnierleiterin #stimmung:laechelt
     -> END
@@ -685,12 +691,29 @@ You can't hear him. But you know he's smiling. #sprecher:erzaehler #pause:2
 {ausgangCapitalArenaFinale == "sieg":At the award ceremony the tournament director presses a trophy into your hands that is too big.|At the award ceremony you stand next to {rivale}, with a medal heavier than it looks.} The stands are on their feet. #sprecher:erzaehler #schwenk:held #gehe:turnierleiterin>14,8 #szenenbild:siegerehrung
 {ausgangCapitalArenaFinale == "sieg":The state championship goes to Maple Falls. Played honestly, from the first round to the final.|{ausgangCapitalArenaFinale == "remis":A draw in the final, so you share the title. Played honestly, from the first round to the final.|Second place in the state championship. Played honestly, from the first round to the final.}} #sprecher:turnierleiterin #stimmung:laechelt
 Played in the {ligapunkte() >= 22:Gold League|{ligapunkte() >= 16:Silver League|Bronze League}}, with {ligapunkte()} points from the clubs. #sprecher:turnierleiterin #stimmung:laechelt
+-> preisbuch ->
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 55): Um die Bühne stehen keine Leute.
 Mom comes over and holds you tight, for a long time. #sprecher:erzaehler #gehe:mama>held #szenenbild:aus
 I saw every move. The back rank too. #sprecher:mutter #stimmung:froh
 // Wohin danach (Wunsch des Autors, 19.11.2026): der Abschied auf der Treppe vor der Arena.
 The hall slowly empties. Outside, the wide steps in front of the arena are waiting. #sprecher:erzaehler
 ~ finaleBesprochen = true
+-> END
+
+// Wunsch des Autors (28.12.2026): Jeder, der das Spiel durchspielt, bekommt das Buch zu sehen, auf jedem
+// Ausgang des Finales. Einzige bewusste Referenz aufs Buch; der Text nennt keinen Titel. Das Bild preisbuch ist
+// der Ausschnitt mit dem Buch aus sammlungWanderer (dort steht der Wanderer draußen auf dem Platz).
+=== preisbuch ===
+~ preisbuchErhalten = true
+And one more thing. This book goes to everyone who played in the final. #sprecher:turnierleiterin #stimmung:laechelt #gehe:turnierleiterin>held
+She holds out a book to you. A knight glows on the cover, and the paper smells new. #sprecher:erzaehler #bild:preisbuch
+It starts at the very beginning, with the first move. Even champions still read that. #sprecher:turnierleiterin #stimmung:laechelt
+->->
+
+=== preisbuch_nachgereicht ===
+// Spielstände, in denen die Siegerehrung schon vor dem 28.12.2026 war.
+Good thing you came by again. Your prize is still here. #sprecher:turnierleiterin #stimmung:laechelt
+-> preisbuch ->
 -> END
 
 // ---------------------------------------------------------------- Die Gegner der Vorrunde

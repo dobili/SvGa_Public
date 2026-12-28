@@ -86,9 +86,11 @@ der Kreuzung in Crossroads; im Tagebuch steht die laufende Quest.
       Idee):** Rechts neben dem Empfang steht eine schmale Glasvitrine. „Ansehen“ zeigt ein Bild und
       sagt: ein altes Lederbuch über Schach, Besitzer unbekannt, es fehlen Seiten. Hast du schon
       lose Seiten gefunden, sagt Ambrose einmal etwas dazu. Ist die Verbindung leise genug?
-- [ ] N3510. **Die Sammlung des Wanderers im Finale (19.12.2026, Schach-Abenteuer, deine Idee):**
-      Nach dem Finale überreicht der Wanderer das gebundene Buch; ein Bild zeigt es mit deinem Cover
-      auf dem Deckel. Der Text nennt keinen Titel. Passt das?
+- [ ] N3510. **Das Buch als Preis (28.12.2026, Schach-Abenteuer, dein Wunsch):** Bei der Siegerehrung
+      gibt dir die Turnierleiterin ein Buch, egal wie das Finale ausging; ein Bild zeigt es groß mit
+      deinem Cover. Der Text nennt keinen Titel. Wer das Finale schon hinter sich hat, bekommt es,
+      wenn er sie in der Halle anspricht. Hast du dem Wanderer alle dreizehn Seiten gebracht, zeigt
+      er dir vor der Arena sein eigenes, neu gebundenes Exemplar, und du signierst es. Passt das?
 - [ ] N3511. **Autos in echter Größe (19.12.2026, Schach-Abenteuer, deine Wahl):** Fahrende Autos,
       Pickups und Wohnmobile sind jetzt so groß wie echt (ein Auto etwa zweieinhalb Figuren lang) und
       ragen auf engen Straßen etwas über die Spur. Geh in Maple Falls und auf der Landstraße nach

@@ -51,6 +51,8 @@ VAR novaHilfeZugesagt = false
 VAR angesehenFahnen = false
 VAR wandererSeitenZurueck = 0
 VAR buchGeschenkt = false
+VAR buchSigniert = false
+VAR preisbuchErhalten = false
 VAR wandererCapitalGetroffen = false
 // Aus capital-arena-halle.ink und weg-ghost-capital.ink (nur gelesen).
 VAR zugerratenTurm = false
@@ -88,7 +90,7 @@ Yours still has ketchup on the chin. #sprecher:erzaehler
 Buses are parked on the square. The gray one with the rust spots, and next to it a pickup with a toothpick hanging from the rearview mirror. #sprecher:erzaehler #schwenk:cr12WerksbusRost
 A minibus with “RIVERTON” spelled out in tape. #sprecher:erzaehler #schwenk:ca12KleinbusRiverton
 A turquoise truck with steam rising from it. #sprecher:erzaehler #schwenk:sbFoodtruck
-{weltschachtagErledigt:There they are again. And all the others, too.|They all came.} #sprecher:mutter #stimmung:ueberrascht
+{weltschachtagErledigt:There they are again. And all the others, too.|They all came.} #sprecher:mutter #stimmung:ueberrascht #schwenk:coachDelgadoTreppe
 * [Look at the steps]
 - Coach Delgado is counting heads. Mrs. Okafor, very upright, next to Mr. Boateng in his best hat. #sprecher:erzaehler #schwenk:coachDelgadoTreppe
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 17 bis 19): Slick ohne Kinder, Dot steht im Bild neben Slick, Lin trägt im Bild den Kittel; Mira und Tomás stehen neben Lou (Schwenk auf Lou zeigt alle fünf).
@@ -288,34 +290,37 @@ Two flags in front of the grand staircase, each with a king and the year of the 
 -> END
 
 // ---------------------------------------------------------------- Der Wanderer (Buchseiten, 15, 1.2)
-// Nach dem Finale schenkt er {held} die gebundene Sammlung alter Schachblätter („Sammlung des
-// Wanderers“, Dokument 15, Teil J), wenn alle dreizehn Blätter zurück sind
+// Nach dem Finale lässt er sich sein Buch von {held} signieren, wenn alle dreizehn Seiten zurück sind
 // (wandererSeitenZurueck setzt weg-ghost-capital.ink).
 
 === wanderer ===
 {
 - buchGeschenkt:
-    {~I keep collecting. The wind helps me, whether I like it or not.|When you're stuck: walk a little. Most things come to you on the way.|I'm walking home now. Without wind, I hope.} #sprecher:wanderer #stimmung:laechelt
+    {~I'm reading it again from the start. And when it's windy, I close the book.|When you're stuck: walk a little. Most things come to you on the way.|I'm walking home now. Without wind, I hope.} #sprecher:wanderer #stimmung:laechelt
 - finaleGespielt() and wandererSeitenZurueck >= 13:
     -> wanderer_buch
 - wandererSeitenZurueck >= 13:
-    All thirteen sheets are at the bookbinder's. Play your final, then we'll meet here. #sprecher:wanderer #stimmung:laechelt
+    All thirteen pages are at the bookbinder's. Play your final, then we'll meet here. #sprecher:wanderer #stimmung:laechelt
 - else:
     ~ wandererCapitalGetroffen = true
-    {not wandererGetroffen: A man with a yellow backpack is standing at the edge of the square. He collects old sheets with chess positions, he says, and the wind took thirteen of them. #sprecher:erzaehler}
-    The bookbinder is just around the corner. But without the missing sheets I don't want to go in. #sprecher:wanderer #stimmung:nachdenklich
+    {not wandererGetroffen: A man with a yellow backpack is standing at the edge of the square. The wind, he says, took thirteen pages out of his old chess book. #sprecher:erzaehler}
+    The bookbinder is just around the corner. But without the missing pages I don't want to go in. #sprecher:wanderer #stimmung:nachdenklich
 }
 -> END
 
 === wanderer_buch ===
 ~ buchGeschenkt = true
-// Book pages (19.12.2026, author's request): the scene image sammlungWanderer (S3) shows the book with
-// a picture on the cover, the only deliberate reference to the book; the text names no title.
-The man with the yellow backpack is holding a freshly bound book. On the cover is a picture, bright and new, quite unlike the old sheets inside. #sprecher:erzaehler #szenenbild:sammlungWanderer
-// Plausibilität Nebenquests (11.12.2026): Er verschenkt nicht seine Sammlung, sondern das zweite Exemplar.
-I had it bound twice, at the bookbinder's here in the city. One for me, one for whoever found them. #sprecher:wanderer #stimmung:laechelt
-I didn't want gray linen. Those sheets were on the road long enough; now they deserve something nice to wear. #sprecher:wanderer #stimmung:laechelt
-For you. Thirteen sheets were missing, and you've held every one of them in your hands. #sprecher:wanderer #stimmung:laechelt
+~ buchSigniert = true
+// Wunsch des Autors (28.12.2026): Es ist sein eigenes Exemplar des Buches, das {held} als Preis bekam; die
+// dreizehn Seiten sind wieder eingebunden, und er lässt es signieren. Das Szenenbild sammlungWanderer (S3)
+// zeigt das Buch; der Text nennt keinen Titel. Der Fund ist ein Bündel mit den abgezeichneten Stellungen.
+The man with the yellow backpack is holding a freshly bound book{preisbuchErhalten:. It's the same one you got after the final}. #sprecher:erzaehler #szenenbild:sammlungWanderer
+Look, they're all back in! The bookbinder made a new cover, too. #sprecher:wanderer #stimmung:froh
+Thirteen pages, and you've held every one of them in your hands. Thank you! #sprecher:wanderer #stimmung:froh
+Would you write your name in it for me? Without you it would never have been whole again. #sprecher:wanderer #stimmung:laechelt
+* [Sign the book]
+- You write your name on the first page. He blows on it until the ink is dry. #sprecher:erzaehler
+And this is for you. The thirteen positions, copied by me. #sprecher:wanderer #stimmung:laechelt
 ~ gibFund("buchVonGrundAuf")
 {not abschiedGesehen:
     Positions that someone kept. I know that feeling. #sprecher:ambrose #stimmung:froh

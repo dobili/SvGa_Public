@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 337,
+ "nextobjectid": 340,
  "layers": [
   {
    "id": 1,
@@ -20066,6 +20066,90 @@
        "value": false
       }
      ]
+    },
+    {
+     "id": 335,
+     "name": "rv12TvKamera",
+     "type": "moebel",
+     "x": 576,
+     "y": 336,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 360
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht novaGesehen"
+      }
+     ]
+    },
+    {
+     "id": 336,
+     "name": "rv12TvKamera",
+     "type": "moebel",
+     "x": 688,
+     "y": 336,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 360
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht novaGesehen"
+      }
+     ]
+    },
+    {
+     "id": 337,
+     "name": "mf12FahrradKopfueber",
+     "type": "moebel",
+     "x": 208,
+     "y": 864,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 872
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "schuppenOffen"
+      }
+     ]
     }
    ]
   },
@@ -20080,7 +20164,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 335,
+     "id": 338,
      "name": "hauptstrasse",
      "type": "verkehr",
      "x": -64,
@@ -20123,7 +20207,7 @@
      ]
     },
     {
-     "id": 336,
+     "id": 339,
      "name": "hauptstrasseBusse",
      "type": "verkehr",
      "x": 1200,

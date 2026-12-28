@@ -680,6 +680,21 @@
     {
       "moebel": "wzPflanze",
       "feld": [23, 16]
+    },
+    {
+      "moebel": "rv28Schachuhr",
+      "auf": "t1",
+      "versatz": [-5, -1]
+    },
+    {
+      "moebel": "rv28Schachuhr",
+      "auf": "t2",
+      "versatz": [-5, -1]
+    },
+    {
+      "moebel": "rv28Schachuhr",
+      "auf": "t5",
+      "versatz": [-5, -1]
     }
   ],
   "ausloeser": [

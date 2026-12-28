@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 342,
+ "nextobjectid": 344,
  "layers": [
   {
    "id": 1,
@@ -20159,6 +20159,62 @@
        "value": false
       }
      ]
+    },
+    {
+     "id": 340,
+     "name": "rv12TvKamera",
+     "type": "moebel",
+     "x": 576,
+     "y": 336,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 360
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht novaGesehen"
+      }
+     ]
+    },
+    {
+     "id": 341,
+     "name": "rv12TvKamera",
+     "type": "moebel",
+     "x": 688,
+     "y": 336,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 360
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht novaGesehen"
+      }
+     ]
     }
    ]
   },
@@ -20173,7 +20229,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 340,
+     "id": 342,
      "name": "hauptstrasse",
      "type": "verkehr",
      "x": -64,
@@ -20216,7 +20272,7 @@
      ]
     },
     {
-     "id": 341,
+     "id": 343,
      "name": "hauptstrasseBusse",
      "type": "verkehr",
      "x": 1200,

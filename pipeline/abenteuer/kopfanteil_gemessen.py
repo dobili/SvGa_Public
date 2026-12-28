@@ -218,6 +218,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str]] = {
     "oma-ruth": (2, 15, 29, "alt"),
     "otis": (1, 16, 30, "erwachsen"),
     "owen": (5, 15, 26, "kind"),
+    "caleb": (5, 15, 26, "kind"),  # umgezeichnet aus owen (28.12.2026)
     "patel": (1, 15, 30, "erwachsen"),
     "pepe": (3, 17, 30, "alt"),
     "pip": (1, 14, 30, "kind"),  # Blindschach 14.12.2026

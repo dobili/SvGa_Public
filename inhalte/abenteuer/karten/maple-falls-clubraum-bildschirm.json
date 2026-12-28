@@ -1561,7 +1561,7 @@
       {
        "name": "bild",
        "type": "string",
-       "value": "statist-14"
+       "value": "statist.jugend"
       },
       {
        "name": "sitzt",
@@ -4906,7 +4906,7 @@
     },
     {
      "id": 166,
-     "name": "mf14SchreibtischLeer",
+     "name": "mfc9Lehrertisch",
      "type": "moebel",
      "x": 200,
      "y": 64,
@@ -5841,29 +5841,6 @@
     },
     {
      "id": 206,
-     "name": "mfc8Pokal",
-     "type": "moebel",
-     "x": 208,
-     "y": 67,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "float",
-       "value": 80.001
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      }
-     ]
-    },
-    {
-     "id": 207,
      "name": "mf13SpindeGrau",
      "type": "moebel",
      "x": 320,
@@ -5886,7 +5863,7 @@
      ]
     },
     {
-     "id": 208,
+     "id": 207,
      "name": "mf13SpindeGrau",
      "type": "moebel",
      "x": 352,
@@ -5909,7 +5886,7 @@
      ]
     },
     {
-     "id": 209,
+     "id": 208,
      "name": "mf13BildschirmPult",
      "type": "moebel",
      "x": 256,
@@ -5933,6 +5910,34 @@
        "name": "wenn",
        "type": "string",
        "value": "nicht endeAkt3Gesehen"
+      }
+     ]
+    },
+    {
+     "id": 209,
+     "name": "mf43BildschirmAn",
+     "type": "moebel",
+     "x": 259,
+     "y": 68,
+     "width": 6,
+     "height": 4,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 88.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht endeAkt3Gesehen und nadelCedarCreek > 0"
       }
      ]
     },

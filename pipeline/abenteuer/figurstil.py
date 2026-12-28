@@ -82,6 +82,7 @@ GEMESSEN: dict[str, tuple[int, int, int, str | None]] = {
     "oma-miller": (2, 15, 29, None),
     "otis": (1, 16, 30, None),
     "owen": (5, 15, 26, None),
+    "caleb": (5, 15, 26, None),  # umgezeichnet aus owen (28.12.2026)
     "patel": (1, 15, 30, None),
     "pratt": (1, 16, 30, None),
     "rosa": (2, 16, 30, None),

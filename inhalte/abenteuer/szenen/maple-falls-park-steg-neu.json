@@ -213,9 +213,8 @@
       "feld": [26, 28]
     },
     {
-      "moebel": "mf3BrettKlein",
+      "moebel": "mf3BrettKleinFiguren",
       "auf": "bankPlatz",
-      "massstab": 0.75,
       "versatz": [2, 0],
       "wenn": "nicht parkbankRaetselBestanden"
     },
@@ -294,10 +293,9 @@
       "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
     },
     {
-      "moebel": "mf9StegNeu",
+      "moebel": "mf43StegGelaender",
       "feld": [5, 2],
-      "id": "stegS5",
-      "ebene": 1
+      "id": "stegS5"
     },
     {
       "moebel": "mf12WasserfallBand",
@@ -306,13 +304,13 @@
     {
       "moebel": "mf12HalfpipeHolz",
       "feld": [17, 22],
-      "versatz": [8, 0]
+      "versatz": [8, 0],
+      "id": "halfpipe"
     },
     {
       "moebel": "mf3BrettKleinFiguren",
-      "feld": [17, 24],
-      "versatz": [8, 6],
-      "vorn": true
+      "auf": "halfpipe",
+      "versatz": [-26, -13]
     },
     {
       "moebel": "mf4BaumRot",
@@ -354,6 +352,12 @@
     {
       "moebel": "cc4Fahrplan",
       "feld": [28, 19]
+    },
+    {
+      "moebel": "mf43Zettel",
+      "auf": "bankPlatz",
+      "versatz": [2, 10],
+      "wenn": "nicht parkbankRaetselBestanden"
     }
   ],
   "ausloeser": [

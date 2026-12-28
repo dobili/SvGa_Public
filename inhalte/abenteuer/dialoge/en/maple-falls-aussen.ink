@@ -750,7 +750,6 @@ Caleb sets up a position he copied out of a book. Your move. Eight moves. #sprec
 // Rückmeldung nach dem Duell (begegnungen.json `danach`): Jeder Ausgang führt weiter; danach Lily gegen
 // Caleb, erzählt. {held} sieht zu und sagt nichts.
 === lily_samstag_ende ===
-~ wasHaengtFertig = true
 {
 - ausgangMapleFallsCaleb == "sieg":
     Caleb stares at the board. “That was luck.” Lily giggles behind her hand. #sprecher:erzaehler
@@ -769,6 +768,8 @@ She presses a piece of chalk into your hand. #sprecher:erzaehler
 For your board. So you don't forget who taught you. #sprecher:lily #stimmung:laechelt
 ~ gibFund("kreideLily")
 ~ schreibeTagebuch("wasHaengt")
+// Erst jetzt: Mit der Variable geht Caleb von der Karte (orte.json).
+~ wasHaengtFertig = true
 -> END
 
 === lily_nachspiel_alltag ===

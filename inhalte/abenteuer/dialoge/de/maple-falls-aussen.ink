@@ -762,7 +762,6 @@ Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du bist a
 // Rückmeldung nach dem Duell (begegnungen.json `danach`): Jeder Ausgang führt weiter; danach Lily gegen
 // Caleb, erzählt. {held} sieht zu und sagt nichts.
 === lily_samstag_ende ===
-~ wasHaengtFertig = true
 {
 - ausgangMapleFallsCaleb == "sieg":
     Caleb starrt auf das Brett. „Das war Glück.“ Lily kichert hinter vorgehaltener Hand. #sprecher:erzaehler
@@ -781,6 +780,8 @@ Sie drückt dir ein Stück Kreide in die Hand. #sprecher:erzaehler
 Für dein Brett. Damit du nicht vergisst, wer's dir beigebracht hat. #sprecher:lily #stimmung:laechelt
 ~ gibFund("kreideLily")
 ~ schreibeTagebuch("wasHaengt")
+// Erst jetzt: Mit der Variable geht Caleb von der Karte (orte.json).
+~ wasHaengtFertig = true
 -> END
 
 === lily_nachspiel_alltag ===

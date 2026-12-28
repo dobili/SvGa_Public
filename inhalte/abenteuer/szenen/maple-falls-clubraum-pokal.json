@@ -605,7 +605,7 @@
       "versatz": [0, -2]
     },
     {
-      "moebel": "mf14SchreibtischLeer",
+      "moebel": "mfc9Lehrertisch",
       "feld": [12, 4],
       "id": "pult",
       "versatz": [8, 0]
@@ -835,11 +835,6 @@
       "deckkraft": 75
     },
     {
-      "moebel": "mfc8Pokal",
-      "auf": "pult",
-      "versatz": [0, 0]
-    },
-    {
       "moebel": "mf13SpindeGrau",
       "feld": [20, 3]
     },
@@ -982,7 +977,7 @@
         "tun": "sitzt am Brett und spielt eine Übungspartie",
         "wann": "tag",
         "sagt": "statist.mapleFalls.clubraum.clubmitglied",
-        "bild": "statist-14",
+        "bild": "statist.jugend",
         "sitzt": "rechts"
       }
     },

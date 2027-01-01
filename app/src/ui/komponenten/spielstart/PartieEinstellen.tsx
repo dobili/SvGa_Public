@@ -20,6 +20,7 @@ import { MitInfoblase } from "../bausteine/Infoblase";
 import { Titelsymbol } from "../bausteine/Titelsymbol";
 import { Blatt } from "./Blatt";
 import { Eroeffnungsteil } from "./BotEroeffnungVorrang";
+import { Gegnerteil, Gegnerzeile } from "./Gegnerteil";
 import { HilfenWahl, WertungsWahl } from "./HilfenWahl";
 import { GRUNDSTELLUNG, wertbar, wirdGewertet } from "./spielwahl";
 import { uhrStellen, uhrstelle } from "./uhrwahl";
@@ -40,13 +41,23 @@ function useEroeffnungKurz(gewaehlt: string | null): string {
 }
 
 /** Farbe, Bedenkzeit, Wertung und Spielhilfen; unten die Zeile zur Eröffnung (oder nichts). */
-function Grundteil({ sw, zurEroeffnung }: { sw: Spielwahl; zurEroeffnung: (() => void) | null }) {
+function Grundteil({
+  sw,
+  zurEroeffnung,
+  zumGegner,
+}: {
+  sw: Spielwahl;
+  zurEroeffnung: (() => void) | null;
+  /** Nur auf „Freie Partie“: Zeile „Gegner ›“ (die anderen Seiten sind selbst die Gegnerwahl). */
+  zumGegner: (() => void) | null;
+}) {
   const { wahl, fen, mit } = sw;
   const v = wahl.vorlieben;
   const gewertet = wirdGewertet(fen, v);
   const eroeffnung = useEroeffnungKurz(wahl.eroeffnung);
   return (
     <div className="partieeinstellungen" data-tour="spielen-einstellungen">
+      {zumGegner && <Gegnerzeile sw={sw} beiTipp={zumGegner} />}
       {v.gegner === "engine" && (
         <Auswahl
           name={t("spielen.seite")}
@@ -113,6 +124,19 @@ function Grundteil({ sw, zurEroeffnung }: { sw: Spielwahl; zurEroeffnung: (() =>
   );
 }
 
+/** Die Gegnerwahl im Blatt, mit „Zurück“ zu den übrigen Einstellungen. */
+function Gegnerblatt({ sw, zurueck }: { sw: Spielwahl; zurueck: () => void }) {
+  return (
+    <div className="blatt-eroeffnung">
+      <button type="button" className="knopf-flach" onClick={zurueck}>
+        <ChevronLeft size={PFEIL} aria-hidden="true" />
+        {t("spielenneu.einstellen.zurueck")}
+      </button>
+      <Gegnerteil sw={sw} fertig={zurueck} />
+    </div>
+  );
+}
+
 /** Die Eröffnungswahl im Blatt, mit „Zurück“ zu den übrigen Einstellungen. */
 function Eroeffnungsblatt({ sw, zurueck }: { sw: Spielwahl; zurueck: () => void }) {
   const eigene = useSpeicher((z) => z.daten.spiel.eigeneGegner);
@@ -148,15 +172,19 @@ export function PartieEinstellen({
   sw,
   offen,
   schliessen,
+  mitGegner = false,
 }: {
   sw: Spielwahl;
   offen: boolean;
   schliessen: () => void;
+  /** Zeile „Gegner ›“ zeigen (Freie Partie). */
+  mitGegner?: boolean;
 }) {
-  const [eroeffnung, setzeEroeffnung] = useState(false);
+  const [teil, setzeTeil] = useState<"grund" | "eroeffnung" | "gegner">("grund");
+  const zurueck = () => setzeTeil("grund");
   const mitEroeffnung = sw.fen === GRUNDSTELLUNG && sw.wahl.vorlieben.gegner === "engine";
   const zu = () => {
-    setzeEroeffnung(false);
+    zurueck();
     schliessen();
   };
   return (
@@ -166,10 +194,16 @@ export function PartieEinstellen({
       schliessen={zu}
       testid="partie-einstellen"
       kinder={
-        eroeffnung && mitEroeffnung ? (
-          <Eroeffnungsblatt sw={sw} zurueck={() => setzeEroeffnung(false)} />
+        teil === "gegner" && mitGegner ? (
+          <Gegnerblatt sw={sw} zurueck={zurueck} />
+        ) : teil === "eroeffnung" && mitEroeffnung ? (
+          <Eroeffnungsblatt sw={sw} zurueck={zurueck} />
         ) : (
-          <Grundteil sw={sw} zurEroeffnung={mitEroeffnung ? () => setzeEroeffnung(true) : null} />
+          <Grundteil
+            sw={sw}
+            zurEroeffnung={mitEroeffnung ? () => setzeTeil("eroeffnung") : null}
+            zumGegner={mitGegner ? () => setzeTeil("gegner") : null}
+          />
         )
       }
     />

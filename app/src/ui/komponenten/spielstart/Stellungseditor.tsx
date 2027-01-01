@@ -5,7 +5,7 @@
  * Rolle im Gesamtbild: Zwei Arten des Aufbaus. „Züge spielen“: Figur und Zielfeld antippen, die
  * Züge folgen den Regeln (schach/weiterspielen.ts), Umwandlung mit Nachfrage. „Figuren setzen“:
  * unten einen Stein wählen und Felder antippen; ein zweiter Tipp entfernt ihn; beliebig viele
- * Steine, auch außerhalb der Regeln (spiel/stellungsbau.ts); dazu die Seite am Zug. Ob sich aus
+ * Steine, auch mehr als in einer Partie möglich (spiel/stellungsbau.ts); dazu die Seite am Zug. Ob sich aus
  * der Stellung eine Partie spielen lässt, prüft spiel/partie.ts (spielbar); erst dann lässt sie
  * sich übernehmen.
  * Abhängigkeiten: spiel/stellungsbau.ts, schach/weiterspielen.ts, spiel/partie.ts, Brett, Figur,

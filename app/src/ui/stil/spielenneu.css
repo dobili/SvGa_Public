@@ -418,3 +418,13 @@
 .zuletzt-zeile .ergebnismarke {
   flex: none;
 }
+
+/* Zeile „Gegner ›“ auf „Freie Partie“ und im Blatt (Wunsch des Autors, 1.1.2027). */
+.gegnerzeile {
+  margin-top: 12px;
+}
+
+.gegnerteil {
+  display: grid;
+  gap: 16px;
+}

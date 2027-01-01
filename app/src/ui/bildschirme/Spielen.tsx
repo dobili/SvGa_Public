@@ -28,6 +28,7 @@ import { TourKnopf } from "../../tour/TourKnopf";
 import { Kopfzeile } from "../komponenten/rahmen/Kopfzeile";
 import { Rivalenkarte } from "../komponenten/rivale/Rivalenkarte";
 import { TurnierkarteDesMonats } from "../komponenten/turnier/Turnierkarte";
+import { Ersatzhinweis } from "../komponenten/spielstart/Ersatzhinweis";
 import { LaufendeKarte } from "../komponenten/spielstart/LaufendeKarte";
 import { PartieEinstellen } from "../komponenten/spielstart/PartieEinstellen";
 import { spielseite, SPIELSEITEN } from "../komponenten/spielstart/spielseiten";
@@ -137,6 +138,7 @@ function Probestart({ startFen, probe }: { startFen?: string; probe: Probeherkun
         {t("varianten.probe.hinweis")}
       </p>
       <Startstellung fen={sw.fen} abbildung={undefined} setzeFen={sw.uebernimm} schickbar={false} />
+      <Ersatzhinweis fen={sw.fen} />
       {spielbar(sw.fen) && <Schnellstart sw={sw} vorbelegt={false} probe />}
     </div>
   );
@@ -162,6 +164,7 @@ function Startseite(p: { startFen?: string; abbildung?: string; vorbelegt: boole
       <Probekarte />
       {/* DS51: Aus einer Abbildung oder eigenen Stellung ist die Stellung die Hauptsache. */}
       {!ausGrund && <Startstellung fen={sw.fen} abbildung={sw.abbildung} setzeFen={sw.uebernimm} />}
+      <Ersatzhinweis fen={sw.fen} />
       {spielbar(sw.fen) ? (
         <Schnellstart sw={sw} vorbelegt={p.vorbelegt} />
       ) : (
@@ -171,9 +174,12 @@ function Startseite(p: { startFen?: string; abbildung?: string; vorbelegt: boole
       {!spiel.laufend && ausGrund && <Rivalenkarte />}
       {/* Monatsturnier (6.12.2026): Stand und nächste Partie, sobald der Leser angemeldet ist. */}
       {ausGrund && <TurnierkarteDesMonats />}
-      {/* Schach-Abenteuer (docs/spiel): Einstieg ins Spiel als letzte Kachel, nur aus der
-          Grundstellung sinnvoll; die Buch-App ohne Spiel (Android, pwa/fassung.ts) zeigt ihn nicht. */}
-      <Spielkacheln sw={sw}>{ausGrund && mitSpiel() && <Abenteuerkarte />}</Spielkacheln>
+      {/* Schach-Abenteuer (docs/spiel): Einstieg ins Spiel als letzte Kachel nur in einer
+          Fassung ohne den Reiter „Abenteuer“ unten; mit ihm wäre sie doppelt (Wunsch des Autors,
+          1.1.2027). Nur aus der Grundstellung sinnvoll; die Buch-App ohne Spiel (Android, pwa/fassung.ts) zeigt ihn nicht. */}
+      <Spielkacheln sw={sw}>
+        {ausGrund && __ABENTEUERREITER_VERBORGEN__ && mitSpiel() && <Abenteuerkarte />}
+      </Spielkacheln>
       <ZuletztGespielt />
     </div>
   );

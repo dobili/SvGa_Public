@@ -11,11 +11,13 @@
  * der Dienst die Engine neu und lehnt den Auftrag als abgebrochen ab; die Aufrufer versuchen es
  * dann wie nach jeder Unterbrechung noch einmal (Fehlerbericht des Autors: Auswertung startete
  * nach einer Partie nicht).
- * Abhängigkeiten: uci.ts, stockfishlesbar.ts. Die Verbindung zur Engine ist austauschbar (Kanal), damit Tests die
+ * Stellungen mit mehr Figuren, als durch Umwandlung entstehen können, rechnet seit dem 1.1.2027
+ * eine Ersatzengine (Fairy-Stockfish): Stockfish 19 lehnt sie ab und beendet sich.
+ * Abhängigkeiten: uci.ts, stockfishlesbar.ts, workerkanal.ts. Die Verbindung zur Engine ist austauschbar (Kanal), damit Tests die
  * Engine auch unter Node starten können.
  */
 import { brauchtChess960 } from "../schach/chess960";
-import { stockfishKannLesen } from "./stockfishlesbar";
+import { stockfishKannLesen, stockfishNimmtSteine } from "./stockfishlesbar";
 import {
   leseBesterZug,
   leseInfozeile,
@@ -24,6 +26,7 @@ import {
   type Variante,
   type Zeilenspeicher,
 } from "./uci";
+import { fairyKanal, stockfishKanal } from "./workerkanal";
 
 /** Verbindung zur Engine: Befehle senden, Zeilen empfangen. */
 export interface Kanal {
@@ -137,7 +140,13 @@ export class EngineDienst {
   private offene = 0;
   private wartendeZeilen: ((zeile: string) => boolean)[] = [];
 
-  constructor(private readonly oeffneKanal: () => Kanal) {}
+  private ersatz: EngineDienst | null = null;
+
+  /** `oeffneErsatz`: Kanal zur Engine für unmögliche Stellungen; ohne ihn rechnet immer diese. */
+  constructor(
+    private readonly oeffneKanal: () => Kanal,
+    private readonly oeffneErsatz?: () => Kanal,
+  ) {}
 
   /**
    * Startet die Engine einmalig (Konzept 8.1, „starte“).
@@ -239,6 +248,8 @@ export class EngineDienst {
    * eine Variante; so bewerten die Fehlerprofile (engine/fehlersuche.ts) gezielt Fehlerzüge.
    * Sonderfall: Eine FEN mit Taschen oder Märchenfiguren (Drache, Seirawan, Crazyhouse) geht nicht
    * an die Engine; der Auftrag wird mit StellungUnlesbar abgelehnt, die Engine läuft weiter.
+   * Sonderfall: Acht Damen neben acht Bauern rechnet die Ersatzengine; sind genug Figuren
+   * geschlagen, übernimmt wieder Stockfish.
    */
   bewerte(
     fen: string,
@@ -251,9 +262,12 @@ export class EngineDienst {
     if (!stockfishKannLesen(fen)) {
       return Promise.reject(new StellungUnlesbar(fen));
     }
-    this.neuesterAuftrag += 1;
+    this.veralte();
     const nummer = this.neuesterAuftrag;
-    this.stoppe();
+    if (this.oeffneErsatz && !stockfishNimmtSteine(fen)) {
+      this.ersatz ??= new EngineDienst(this.oeffneErsatz);
+      return this.ersatz.bewerte(fen, rechenzeitMs, varianten, staerke, nurZuege);
+    }
     this.offene += 1;
     const ergebnis = this.kette
       .then(async () => {
@@ -279,7 +293,14 @@ export class EngineDienst {
    * Auftrag des Lesers (Hinweis, Werkzeug, Zug der Engine) verdrängt.
    */
   beschaeftigt(): boolean {
-    return this.auftrag !== null || this.offene > 0;
+    return this.auftrag !== null || this.offene > 0 || (this.ersatz?.beschaeftigt() ?? false);
+  }
+
+  /** Ein neuer Auftrag kommt: Den laufenden abbrechen, noch wartende entfallen lassen. */
+  private veralte(): void {
+    this.neuesterAuftrag += 1;
+    this.stoppe();
+    this.ersatz?.veralte();
   }
 
   /** Schickt einen Auftrag an die Engine; erfüllt bei „bestmove“. */
@@ -352,39 +373,21 @@ export class EngineDienst {
       this.auftrag.abgebrochen = true;
       this.kanal?.senden("stop");
     }
+    this.ersatz?.stoppe();
   }
 
   /** Beendet die Engine ganz, etwa in Tests. */
   beendeEngine(): void {
     this.stoppe();
+    this.ersatz?.beendeEngine();
     this.kanal?.beenden();
     this.kanal = null;
     this.bereit = null;
   }
 }
 
-/** Adresse der Engine-Datei; die WASM-Datei liegt daneben (siehe skripte/kopiere-engine.mjs). */
-const ENGINE_ADRESSE = "/engine/stockfish-19-lite-single.js";
-
-/** Öffnet die Engine im Browser als Web Worker. */
-function workerKanal(): Kanal {
-  const worker = new Worker(ENGINE_ADRESSE);
-  return {
-    senden: (befehl) => worker.postMessage(befehl),
-    beiZeile: (empfaenger) => {
-      worker.onmessage = (ereignis: MessageEvent<unknown>) => {
-        if (typeof ereignis.data === "string") empfaenger(ereignis.data);
-      };
-      worker.onerror = (ereignis) => {
-        console.error("Engine-Fehler:", ereignis.message);
-      };
-    },
-    beenden: () => worker.terminate(),
-  };
-}
-
 /** Der Engine-Dienst der App. Startet die Engine erst beim ersten Auftrag. */
-export const engine = new EngineDienst(workerKanal);
+export const engine = new EngineDienst(stockfishKanal, fairyKanal);
 
 /**
  * Eine zweite Engine nur für die Auswertung der Partie (seit 0.3.40, Wunsch des Autors: Rechnungen
@@ -394,4 +397,4 @@ export const engine = new EngineDienst(workerKanal);
  * rechnet sie auf einem anderen Kern weiter. Kosten: ein zweiter Worker mit eigener Hashtabelle,
  * gestartet erst beim ersten Auftrag der Auswertung.
  */
-export const auswertungsEngine = new EngineDienst(workerKanal);
+export const auswertungsEngine = new EngineDienst(stockfishKanal, fairyKanal);

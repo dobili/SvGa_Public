@@ -77,6 +77,7 @@ export function Unterseite({
   art,
   moeglich,
   kinder,
+  mitGegner = false,
 }: {
   titel: string;
   kennung: string;
@@ -84,6 +85,8 @@ export function Unterseite({
   art: Startgegner;
   moeglich: boolean;
   kinder: ReactNode;
+  /** Zeile „Gegner ›“ im Blatt „Partie einstellen“ (Freie Partie). */
+  mitGegner?: boolean;
 }) {
   const [blatt, setzeBlatt] = useState(false);
   return (
@@ -94,7 +97,12 @@ export function Unterseite({
       <Kopfzeile titel={titel} zurueckText={t("spielenneu.zurueck")} />
       {kinder}
       <Leiste sw={sw} art={art} moeglich={moeglich} beiZeile={() => setzeBlatt(true)} />
-      <PartieEinstellen sw={sw} offen={blatt} schliessen={() => setzeBlatt(false)} />
+      <PartieEinstellen
+        sw={sw}
+        offen={blatt}
+        schliessen={() => setzeBlatt(false)}
+        mitGegner={mitGegner}
+      />
     </div>
   );
 }

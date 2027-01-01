@@ -3,8 +3,11 @@
  * auf Unterseiten; neue Seiten beginnen oben, „Zurück“ findet die alte Stelle; die Suche über die
  * Bildunterschriften; der Weg von der Taktikwertung zum Trainer (die Rechnung prüft taktikwertung.test.ts).
  */
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { oeffneProfil, oeffneProfilseite, starteImBrowser } from "./hilfen";
+
+const BILDER = process.env.FILTER_BILDER ?? "test-results/bilder";
 
 const leiste = (page: Page, name: string) =>
   page
@@ -71,6 +74,46 @@ test("Freie Partie: „Mensch“ vorgewählt, mit eigener Stellung spielt wieder
   await expect(schalter).not.toBeChecked();
   await schalter.click();
   await expect(schalter).toBeChecked();
+});
+
+test("Freie Partie: Gegner nach dem Aufbauen wechseln, die Stellung bleibt", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await starteImBrowser(page);
+  await leiste(page, "Spielen").click();
+  await expect(page.getByTestId("spielkachel-frei")).toBeVisible();
+  // Das Spiel steht unten in der Leiste; die Kachel dazu wäre doppelt (Wunsch des Autors, 1.1.2027).
+  await expect(page.getByTestId("abenteuer-karte-knopf")).toHaveCount(0);
+  await page.getByTestId("spielkachel-frei").click();
+  await page.getByText("Eigene Stellung eingeben (FEN)").click();
+  await page.getByLabel("Stellung als FEN").fill("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1");
+  await page.getByRole("button", { name: "Stellung übernehmen" }).click();
+
+  // Über die Zeile auf der Seite: erst die eigene Stufe, dann ein Bot.
+  await page.getByTestId("gegnerzeile").click();
+  const wahl = page.getByTestId("gegnerwahl");
+  await wahl.getByRole("radio", { name: "Eigene Stufe", exact: true }).click();
+  await page.screenshot({ path: `${BILDER}/gegnerwahl-stufe.png` });
+  const pruefung = await new AxeBuilder({ page }).include('[data-testid="gegnerwahl"]').analyze();
+  expect(pruefung.violations.map((v) => v.id)).toEqual([]);
+  await wahl.getByRole("button", { name: "Fertig" }).click();
+  await expect(page.getByTestId("startleiste")).toContainText("Eigene Stufe");
+
+  // Über „Partie einstellen“ (Tipp auf die Leiste unten), wo der Autor sie gesucht hat.
+  await page.getByTestId("startleiste").getByRole("button").first().click();
+  const blatt = page.getByTestId("partie-einstellen");
+  await blatt.getByTestId("gegnerzeile").click();
+  await blatt.getByRole("radio", { name: "Bots", exact: true }).click();
+  await blatt.locator("summary").filter({ hasText: "Stufe 3" }).click();
+  await blatt.locator(".gegnerstufe[open] .gegnerkachel").first().click();
+  await expect(blatt.getByTestId("gegnerzeile")).not.toContainText("Eigene Stufe");
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("startleiste")).not.toContainText("Eigene Stufe");
+  await expect(page.locator(".startbrett")).toBeVisible();
+  await page.screenshot({ path: `${BILDER}/freie-partie-gegner.png` });
+  await page.getByTestId("startleiste").getByRole("button").last().click();
+  await expect(page.getByTestId("partie")).toBeVisible();
+  // Dieselbe Stellung: zwei Könige und ein Bauer.
+  await expect(page.getByTestId("partie").getByRole("img").first()).toBeVisible();
 });
 
 test("Suche in den Bildunterschriften: Treffer, Nummer, nichts gefunden", async ({ page }) => {

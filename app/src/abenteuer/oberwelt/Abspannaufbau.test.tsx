@@ -11,10 +11,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import orte from "../../../../inhalte/abenteuer/orte.json";
 import type { Spieldaten } from "../daten/laden";
-import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { leererAbenteuerstand } from "../regeln/spielstand";
 import { Abspann } from "./Abspann";
 
-const STAND = { held: { name: "Kim", figur: "held-0" } } as unknown as Abenteuerstand;
+const STAND = leererAbenteuerstand(new Date("2026-12-01T12:00:00.000Z"), "Kim", 600, true);
 
 describe("Abspann: Aufbau des Fensters", () => {
   it("Figuren und Mitwirkende im Rollbereich, „Schließen“ im Fuß", () => {
@@ -28,6 +28,12 @@ describe("Abspann: Aufbau des Fensters", () => {
     const inhalt = html.indexOf('class="abenteuer-menue-inhalt"');
     const fuss = html.indexOf('class="abenteuer-menue-fuss"');
     expect(inhalt).toBeGreaterThan(0);
+    // Zuerst der Glückwunsch (1.1.2027, Punkt 22), ganz unten „Ende“.
+    expect(html).toContain("Kim");
+    expect(html.indexOf("abenteuer-geschafft")).toBeLessThan(
+      html.indexOf("abenteuer-abspann-figuren"),
+    );
+    expect(html.indexOf("abenteuer-abspann-ende")).toBeLessThan(fuss);
     expect(html.indexOf("abenteuer-abspann-figuren")).toBeGreaterThan(inhalt);
     expect(fuss).toBeGreaterThan(html.indexOf("abenteuer-abspann-figuren"));
     expect(html.slice(fuss)).toMatch(

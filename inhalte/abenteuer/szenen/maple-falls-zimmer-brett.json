@@ -74,15 +74,18 @@
     },
     {
       "moebel": "mf4KartonStapel",
-      "feld": [7, 9]
+      "feld": [7, 9],
+      "wenn": "nicht abschiedGesehen"
     },
     {
       "moebel": "mf4Karton",
-      "feld": [8, 9]
+      "feld": [8, 9],
+      "wenn": "nicht abschiedGesehen"
     },
     {
       "moebel": "mf4KartonBreit",
-      "feld": [9, 9]
+      "feld": [9, 9],
+      "wenn": "nicht abschiedGesehen"
     },
     {
       "moebel": "wzPflanze",
@@ -99,7 +102,8 @@
     },
     {
       "moebel": "mf4KartonStapel",
-      "feld": [10, 9]
+      "feld": [10, 9],
+      "wenn": "nicht abschiedGesehen"
     },
     {
       "moebel": "bkDielen",

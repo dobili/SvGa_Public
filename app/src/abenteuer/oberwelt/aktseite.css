@@ -86,3 +86,46 @@
 .abenteuer-abspann button:disabled {
   pointer-events: none;
 }
+
+/* „Geschafft!“ über dem Abspann (Abspann.tsx): Schlussbild, Glückwunsch, Zahlen des ganzen Spiels. */
+.abenteuer-geschafft {
+  max-width: 30em;
+  margin: 0 auto calc(var(--raster) * 4);
+  text-align: center;
+}
+
+.abenteuer-geschafft img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: calc(var(--raster) * 2);
+}
+
+.abenteuer-geschafft dl {
+  margin: calc(var(--raster) * 2) 0 0;
+  text-align: start;
+}
+
+.abenteuer-geschafft dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: calc(var(--raster) * 2);
+  padding-block: calc(var(--raster) / 2);
+}
+
+.abenteuer-geschafft dd {
+  margin: 0 0 0 auto;
+  font-weight: 600;
+}
+
+.abenteuer-abspann-ende {
+  margin: calc(var(--raster) * 4) 0 calc(var(--raster) * 2);
+  font-size: 1.4em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.abenteuer-geschafft h2 {
+  font-size: 2em;
+}

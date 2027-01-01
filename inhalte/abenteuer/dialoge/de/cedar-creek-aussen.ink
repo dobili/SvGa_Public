@@ -376,6 +376,7 @@ Ein Foto: eine Reihe Tische mit Bildschirmen, an denen niemand sitzt. #sprecher:
 Darunter: „Mit Perfect Move. Ist das nicht toll?“ #sprecher:erzaehler #pause:2
 // Grundsatz des Autors (11.12.2026, hauptweg.py): Akt 2 beginnt am Steg (Übergang zedernwald); das sagt Juno hier.
 Riverton liegt hinter dem Zedernwald. Da gehen wir hin. #sprecher:juno #stimmung:nachdenklich
+Mama erlaubt es erst in den Herbstferien. Bis dahin üben wir. #sprecher:juno #stimmung:laechelt
 Im Rucksack liegt das Brett. Schwarz ist am Zug. #sprecher:erzaehler
 Später, denkst du. Aber nicht mehr lange. #sprecher:erzaehler
 // Zeitereignisse (Befund des Autors 20.12.2026): Die Wochen bis Oktober vergehen hier, nach der

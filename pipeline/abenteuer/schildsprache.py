@@ -65,6 +65,9 @@ NAMEN = frozenset(
 )  # fmt: skip
 # Deutsche Hinweise des Spiels, je mit Grund.
 HINWEISE = {
+    "WILLKOMMEN": "Bettlaken am Haus beim Heimkommen (Szenenbild, Fassung je Sprache)",
+    "DAHEIM": "Bettlaken am Haus beim Heimkommen (Szenenbild, Fassung je Sprache)",
+    "WELCOME": "Bettlaken am Haus, englische Fassung desselben Bilds",
     "GESPERRT": "Sperre, die der Spieler verstehen muss",
     "ALLE WEGE.": "Werbespruch auf Darlenes Dachschild, wie der Text ihn sagt (Szenenbild, Crossroads)",
     "ALLE SPIELE.": "Werbespruch auf Darlenes Dachschild, wie der Text ihn sagt (Szenenbild, Crossroads)",

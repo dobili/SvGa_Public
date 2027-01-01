@@ -645,7 +645,7 @@ Bis Samstag ist noch Zeit. Juno weiß bestimmt, wie man nach Ironwood kommt. #sp
 // Einstiegs: mapleFalls.post.
 === post_nach_epilog ===
 ~ postGesehen = true
-Mama hat einen Stapel Post auf den Tisch gelegt, mit einem Gummiband zusammengehalten. Briefe, Karten, ein Prospekt vom Baumarkt in Riverton. #sprecher:erzaehler
+Mama nimmt einen Stapel Post vom Tisch, mit einem Gummiband zusammengehalten, und hält ihn dir hin. Briefe, Karten, ein Prospekt vom Baumarkt in Riverton. #sprecher:erzaehler #szenenbild:mamaPost #stelle:held>17,8
 Ein Jahr Post. Ich hab nichts aufgemacht. Ist alles für dich. #sprecher:mutter #stimmung:laechelt
 Ich wusste nicht, was davon wichtig ist. Bei dir weiß man das ja nie. #sprecher:mutter #stimmung:lacht
 * [Das Gummiband abziehen]
@@ -654,7 +654,7 @@ Ich wusste nicht, was davon wichtig ist. Bei dir weiß man das ja nie. #sprecher
 === post_brief_pruitt ===
 {steinAuftragGesehen: -> post_brief_pruitt_bekannt}
 ~ briefPruittGelesen = true
-Obenauf ein Umschlag mit Bleistiftschrift. Die Briefmarke klebt schief, als Absender steht nur: Ghost Town. #sprecher:erzaehler
+Obenauf ein Umschlag mit Bleistiftschrift. Die Briefmarke klebt schief, als Absender steht nur: Ghost Town. #sprecher:erzaehler #szenenbild:aus
 Von Mr. Pruitt? Dem mit den Bohnen? Juno hat ihm unsere Adresse dagelassen. #sprecher:mutter #stimmung:ueberrascht
 Ein Bogen, eine Zeile: „Ich bin die Einwohnerzahl. Ich brauche einen Namen. Pruitt.“ #sprecher:erzaehler
 // Plausibilität Nebenquests (11.12.2026): Die Post kommt nach dem Epilog; Mama war mit in Ghost Town und kennt Pruitt. Die Adresse hat Juno ihm dagelassen.
@@ -662,7 +662,7 @@ Für den Stein am Zaun, nehme ich an. Fahr hin, wenn du kannst. #sprecher:mutter
 -> post_brief_rivale
 
 === post_brief_pruitt_bekannt ===
-Obenauf ein Umschlag aus Ghost Town, in Bleistift. Mr. Pruitt hat dir also geschrieben, bevor du hingefahren bist. #sprecher:erzaehler
+Obenauf ein Umschlag aus Ghost Town, in Bleistift. Mr. Pruitt hat dir also geschrieben, bevor du hingefahren bist. #sprecher:erzaehler #szenenbild:aus
 -> post_brief_rivale
 
 === post_brief_rivale ===
@@ -753,4 +753,5 @@ Und Lily fragt, ob morgen wieder Schach ist. Sie hat schon ihren Stuhl ans Fenst
     Dann sag ich ihr Bescheid. #sprecher:mutter #stimmung:laechelt
 * [Die Briefe einstecken]
     Du steckst die Briefe ein. Die Karte von {rivale} legst du obenauf. #sprecher:erzaehler
-- -> END
+- Und jetzt raus mit dir. Da draußen warten sie schon. #sprecher:mutter #stimmung:lacht
+-> END

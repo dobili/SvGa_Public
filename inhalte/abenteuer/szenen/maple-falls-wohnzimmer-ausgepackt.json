@@ -114,7 +114,8 @@
     {
       "moebel": "mf4KartonBreit",
       "feld": [12, 9],
-      "id": "kartonKuecheBox"
+      "id": "kartonKuecheBox",
+      "wenn": "nicht abschiedGesehen"
     },
     {
       "moebel": "mf4Palme",

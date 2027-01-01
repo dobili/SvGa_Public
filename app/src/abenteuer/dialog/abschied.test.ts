@@ -1,9 +1,9 @@
 /**
  * Ambroses Abschied auf der Treppe (inhalte/abenteuer/dialoge/de/capital-arena-aussen.ink) übersteht
- * ein Neuladen mitten in der Szene: `abschiedGesehen` steht erst am Ende, beim Abspann.
+ * ein Neuladen mitten in der Szene: `abschiedGesehen` steht erst am Ende, vor den Bildern der Heimkehr.
  *
  * Warum: Die App sichert die Dialogvariablen bei jedem neuen Knoten (oberwelt/useDialogende.ts,
- * sichereVariablen), Abspann und Reise auf den Dachboden kommen erst am Ende des Gesprächs. Stand der
+ * sichereVariablen), die Reise nach Hause kommt erst am Ende des Gesprächs. Stand der
  * Schalter am Anfang, fand ein Spieler, der mitten im Abschied die App schloss, danach nur noch
  * „Auf der Treppe … still geworden“, ohne Abspann und Epilog (schwacher Spieler im Spieler-Durchlauf,
  * 19.11.2026). Der Questschritt hängt deshalb auch an `abschied_ende`.
@@ -29,11 +29,11 @@ const MAX_SCHRITTE = 80;
 const MITTE = "Ich muss dir etwas sagen";
 
 describe("Abschied auf der Treppe", () => {
-  it("setzt abschiedGesehen erst am Ende, beim Abspann", () => {
-    let abspann = false;
+  it("setzt abschiedGesehen erst am Ende und führt nach Hause, der Abspann wartet bis nach dem Epilog", () => {
+    const gerufen: string[] = [];
     const wirkungen = new Proxy<Wirkungen>({} as Wirkungen, {
       get: (_ziel, name) => () => {
-        if (name === "zeigeAbspann") abspann = true;
+        gerufen.push(String(name));
       },
     });
     const geschichte = new Geschichte(JSON_TEXT, wirkungen, {}, "Kim");
@@ -48,7 +48,8 @@ describe("Abschied auf der Treppe", () => {
       if (schritt.art === "wahl") geschichte.waehle(0);
     }
     expect(inDerMitte).toBe(false);
-    expect(abspann).toBe(true);
+    expect(gerufen).toContain("reise");
+    expect(gerufen).not.toContain("zeigeAbspann");
     expect(geschichte.variablen().abschiedGesehen).toBe(true);
   });
 

@@ -15,6 +15,7 @@
 EXTERNAL reise(karte, ausloeser)
 EXTERNAL gibKarte(kennung)
 EXTERNAL setzeSzene(kennung)
+EXTERNAL zeigeAbspann()
 EXTERNAL beginnePartie(begegnung)
 EXTERNAL zeigeFensterbank()
 EXTERNAL schaetzeStaerke(punkte)
@@ -32,6 +33,16 @@ VAR epilogHinauf = false
 // Herbst nach „Ein Jahr später“ (Hauptchat 8.12.2026): schaltet die Jahreszeit „herbst“ für Maple Falls
 // (orte.json jahreszeit_zustaende, kartenjahreszeit.ts); bleibt gesetzt.
 VAR epilogHerbst = false
+VAR rivale = "Victor"
+VAR rivalin = false
+VAR rv_er = "er"
+VAR rv_Er = "Er"
+VAR rv_ihn = "ihn"
+VAR rv_Ihn = "Ihn"
+VAR rv_ihm = "ihm"
+VAR rv_Ihm = "Ihm"
+VAR rv_sein = "sein"
+VAR rv_Sein = "Sein"
 VAR abschiedGesehen = false
 // Aus riverton-aussen.ink (ambrose_rat); hier nur gelesen.
 VAR ankunftRivertonGesehen = false
@@ -619,7 +630,10 @@ Well? The pieces are set up, and I have time – too much of it. #sprecher:ambro
 - abschiedGesehen:
     // Nach dem Epilog spricht niemand mehr aus dem Brett (Entscheidung Q21-5).
     The room is quiet. Outside, the waterfall rushes. #sprecher:erzaehler
-    -> END
+    + [Think back to the night after the final]
+        -> rueckschau
+    + [Move on]
+        -> END
 - not ambroseErwachtGesehen: -> ambrose_erwacht
 // Zwischen Tiefpunkt und Versöhnung schweigt er auch hier (22.12.2026, ambrose-stille.cjs).
 - not ambroseDa():
@@ -852,6 +866,8 @@ I'd have told him about Morphy, and he'd have fallen asleep. #sprecher:ambrose #
 // Szenenbilder (Wunsch des Autors 30.11.2026): Die Montage zeigt je Abschnitt ihren Ort (Birch Lane
 // im Herbst, die Veranda, der Keller in Silicon Bay) statt des stehenden Zimmers; endet mit dem Dialog.
 ~ epilogHerbst = true
+// Wunsch des Autors (1.1.2027, Punkt 22): Läuft beim Heimkommen von selbst (Eingang des Zimmers).
+{ausgangCapitalArenaFinale == "sieg":The trophy stands in Room Twelve now.|Your medal hangs in Room Twelve now.} Every Friday there's practice, and every week somebody new turns up. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeClubraum #uhr:17+7
 In autumn the maples on Birch Lane turn red again. At the edges first. #sprecher:erzaehler #musik:mapleFalls.herbst #szenenbild:epilogHerbst #uhr:15+1
 You can still hear the waterfall. #sprecher:erzaehler
 On her porch, Mrs. Calloway loses to an eight-year-old every afternoon. In Room Twelve, Carla teaches the new kids to count. #sprecher:erzaehler #szenenbild:epilogVeranda
@@ -903,9 +919,26 @@ Light falls through the round window. The dust hangs in the air like something t
 // Spieler-Durchlauf 19.11.2026: „#sprecher:held“ zeigte im Dialog den Schlüssel „figur.held.name“
 // statt eines Namens ({held} hat weder Namenseintrag noch Porträt). Der Satz bleibt der letzte des
 // Spiels, als gesprochene Zeile ohne Namensfeld.
-- “What's hanging?” #sprecher:erzaehler #musik:schlussklang #pause:4
+- “What's hanging?” #sprecher:erzaehler #musik:schlussklang #szenenbild:epilogLily #pause:4
 ~ epilogGesehen = true
 ~ setzeSzene("akt5.postGame")
+// Erst jetzt ist das Spiel geschafft: Glückwunsch und Abspann (oberwelt/Abspann.tsx), danach unten bei Mama
+// mit der Post (zeitbruecken.json, postStapel).
+~ zeigeAbspann()
+~ reise("mapleFalls.wohnzimmer", "start")
+-> END
+
+// Wer das Ende noch einmal sehen will oder es vor dem 1.1.2027 ohne diese Bilder erlebt hat: am Brett auf dem
+// Schreibtisch. Die ersten Zeilen sind dieselben wie in capital-arena-aussen.abschied_ende.
+=== rueckschau ===
+Down on the square the string lights come on, and somebody calls your name. Then everybody does. #sprecher:erzaehler #musik:ironwood.feier #szenenbild:endeFeier
+Big Joe is at the grill, Slick is talking, and there's a board on every table. #sprecher:erzaehler
+Way in the back, {rivale} is playing blitz against Graham Hale. Neither of them is writing anything down. #sprecher:erzaehler
+On the night bus Juno falls asleep on your shoulder. You hold the old board on your lap until it gets light outside. #sprecher:erzaehler #musik:mama.ruhig #szenenbild:endeHeimfahrt
+In the morning a bedsheet hangs on your house on Birch Lane: “Welcome home!” Half the street is standing in the yard. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeZuhause
+{ausgangCapitalArenaFinale == "sieg":The trophy stands in Room Twelve now.|Your medal hangs in Room Twelve now.} Every Friday there's practice, and every week somebody new turns up. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeClubraum
+“What's hanging?” #sprecher:erzaehler #musik:schlussklang #szenenbild:epilogLily #pause:4
+~ zeigeAbspann()
 -> END
 
 // Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix

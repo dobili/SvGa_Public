@@ -515,6 +515,11 @@
   animation: abenteuer-ortsschild 2.8s ease-out forwards;
 }
 
+/* Über einem Szenenbild stünde der falsche Ort: „Dein Zimmer“ über dem Clubraum (Ende nach dem Finale). */
+.bildschirm-abenteuer:has(.abenteuer-szenenbild[data-zustand="an"]) .abenteuer-ortsschild {
+  visibility: hidden;
+}
+
 @keyframes abenteuer-ortsschild {
   0% {
     opacity: 0;

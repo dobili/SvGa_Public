@@ -3,7 +3,7 @@
 //
 // Szenen der Bibel (Abschnitt 29): Ankunft vom Leuchtturm (Ende von Szene 102), 103 Die Capital
 // Arena (beim ersten Betreten der Halle: Juno liest die Liga vor, Dr. Lin und Nova gehen zur
-// Turnierleitung), 109 Abschied (nach dem Finale auf der Treppe, danach zeigeAbspann()).
+// Turnierleitung), 109 Abschied (nach dem Finale auf der Treppe, danach Feier und Heimkehr als Bilder).
 // Einstiege wie in orte.json: ankunft_zu_fuss, mama, juno, weg_ghost, halle_betreten, treppe,
 // testteam (Auflösung der Wegsperren, 32_Wegsperren.md).
 //
@@ -12,7 +12,6 @@
 // die Hülle (R42), novaHilfeZugesagt crossroads-raststaette.ink; die übrigen setzt diese Datei.
 
 EXTERNAL gibFund(kennung)
-EXTERNAL zeigeAbspann()
 EXTERNAL reise(karte, ausloeser)
 
 // Nur beim ersten Mal erzählt, danach bleiben Juno und Mama ohne Zeile, die den Spieler anhält
@@ -274,9 +273,15 @@ Jemand stellt sich neben dich. Juno, mit ihren zwei Tagebüchern. #sprecher:erza
 Das obere ist aufgeschlagen, bei der Seite mit dem Glitzerrahmen. #sprecher:erzaehler
 Sie hält dir den Stift hin. Du überlegst lange. #sprecher:erzaehler
 Dann schreibst du, in deiner eigenen Schrift: Er ist angekommen. #sprecher:erzaehler #pause:2
-~ zeigeAbspann()
-// Nachspiel S5 (8.12.2026, Bündel A): Nach dem Abspann ins Zimmer, wo das Brett den Epilog beginnt
-// (Zielhinweis mapleFalls.epilog); vorher landete der Held auf dem Dachboden, wo Lily schon wartete.
+// Wunsch des Autors (1.1.2027, Punkt 22): Der Abspann kommt erst ganz am Ende (maple-falls-dachboden.
+// epilog_lily). Hier folgen Feier, Heimfahrt und Ankunft als Bilder, dann geht es zu Hause weiter
+// (orte.json, Eingang von mapleFalls.zimmer: maple-falls-dachboden.epilog). Dieselben Zeilen stehen in
+// maple-falls-dachboden.rueckschau (eigene Ink-Datei, Test dialog/endebilder.test.ts).
+Unten auf dem Platz gehen die Lichterketten an, und jemand ruft deinen Namen. Dann rufen ihn alle. #sprecher:erzaehler #musik:ironwood.feier #szenenbild:endeFeier
+Big Joe grillt, Slick redet, und auf jedem Tisch steht ein Brett. #sprecher:erzaehler
+Ganz hinten spielt {rivale} Blitz gegen Graham Hale. Keiner von beiden schreibt mit. #sprecher:erzaehler
+Im Nachtbus schläft Juno an deiner Schulter ein. Du hältst das alte Brett auf dem Schoß, bis es draußen hell wird. #sprecher:erzaehler #musik:mama.ruhig #szenenbild:endeHeimfahrt #uhr:nacht
+Am Morgen hängt in der Birch Lane ein Bettlaken an eurem Haus: „Willkommen daheim!“ Die halbe Straße steht im Garten. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeZuhause #uhr:morgen+1
 ~ reise("mapleFalls.zimmer", "start")
 -> END
 

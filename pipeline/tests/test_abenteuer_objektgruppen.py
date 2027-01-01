@@ -103,3 +103,14 @@ def test_auflage_neben_der_unterlage():
 
     assert [a for a, _ in daneben((57, 310, 72, 325), (67, 304, 109, 352))] == ["daneben"]
     assert daneben((94, 310, 105, 326), (67, 304, 109, 352)) == []
+
+
+def test_tisch_sperrt_auf_seiner_ganzen_breite():
+    """Befund 28 des Autors, 1.1.2027: In der Hütte sperrte nur die Mitte des Schachtischs."""
+    stueck = {"x": 0, "y": 0, "breite": 48, "hoehe": 32}
+    angabe, rahmen = {"breite": 48, "hoehe": 32}, (12, 0, 36, 26)
+    mitte = {(x, y) for x in (4, 5, 6) for y in (4, 5)}
+    ganz = {(x, y) for x in range(3, 9) for y in range(6)}
+    assert aufrecht.tischbreite(stueck, angabe, rahmen, mitte) < aufrecht.TISCHBREITE
+    assert aufrecht.tischbreite(stueck, angabe, rahmen, ganz) == 1
+    assert aufrecht.ist_tisch("mf2Schachtisch", {}) and not aufrecht.ist_tisch("n4Fischerboot", {})

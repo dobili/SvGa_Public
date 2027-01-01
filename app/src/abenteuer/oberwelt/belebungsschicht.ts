@@ -22,6 +22,7 @@ import { koerperflaeche, sperrtInSchar } from "./grosstiere";
 import { inDerEnge } from "./heldkoerper";
 import { scharplaetze, type Freiabfrage } from "./scharwahl";
 import Phaser from "phaser";
+import { gefolgefelder } from "./verkehrsbelegung";
 import { aufSpur } from "./verkehrsruecksicht";
 import { passtZurStunde, statistenbild, type Belebung, type Feld } from "./belebung";
 import {
@@ -284,7 +285,15 @@ export class Belebungsschicht {
     const k = this.kachel;
     const belegt = this.tierweg.belegt(held); // Tiere meiden Menschen, Tiere, Sitze (tierweg.ts)
     const tierfrei = (x: number, y: number) => frei(x, y) && !belegt(x, y);
-    const umgebung: Umgebung = { held, frei: tierfrei, belegt, zufall: Math.random, ...blick };
+    const gefolge = gefolgefelder(this.szene, k);
+    const umgebung: Umgebung = {
+      held,
+      gefolge,
+      frei: tierfrei,
+      belegt,
+      zufall: Math.random,
+      ...blick,
+    };
     for (const d of this.darsteller) {
       const px = d.b.x * k;
       const py = d.b.y * k;

@@ -76,6 +76,18 @@ export function verkehrsbelegung(
 }
 
 /**
+ * Die Felder der sichtbaren Begleiter (`gefolge:…`) in Kacheln, wie das des Helden (die Mitte ist
+ * ganzzahlig). Radfahrer halten vor ihnen (statistenradgang.ts, radlage).
+ */
+export function gefolgefelder(szene: Phaser.Scene, kachel: number): Feld[] {
+  return szene.children.list.flatMap((kind) =>
+    kind instanceof Phaser.GameObjects.Sprite && kind.name.startsWith(GEFOLGE) && kind.visible
+      ? [{ x: kind.x / kachel - 1 / 2, y: kind.y / kachel - 1 / 2 }]
+      : [],
+  );
+}
+
+/**
  * Fußstreifen aller benannten, sichtbaren Figuren der Szene (auch Begleiter `gefolge:…`, ohne den
  * Geist), wie in `verkehrsbelegung`: Kein Fahrzeug fährt mit seinem Grundriss in sie hinein
  * (fahrzeugkoerper.ts, Befund des Autors 21.12.2026: Juno stand im fahrenden Bus). Der Held zählt

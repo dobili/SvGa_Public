@@ -13,7 +13,7 @@ import { RUHENDE_SCHEU, fliehtInRuhe, type Tierangabe } from "./scheutiere";
 import { auffliegen, fliegtAuf, type Flug } from "./auffliegen";
 import { versperrt, VERSCHEUCH_TEMPO } from "./tierweg";
 import { fortGeht, pauseNachAnkunft, umkehrziel, wegziel, type Wegstand } from "./laufweg";
-import { FAHRTEMPO, heldlage, radflaeche, radvorlauf, spurwechsel } from "./statistenradgang";
+import { FAHRTEMPO, haeltAn, radlage, spurwechsel } from "./statistenradgang";
 import { GEGEN } from "./gegenrichtung";
 import { FUSSFLAECHE, KOERPER_BREITE, KOERPER_OBEN, KOERPER_UNTEN } from "./heldkoerper";
 
@@ -50,6 +50,8 @@ export interface Bewegung extends Flug, Wegstand {
 export interface Umgebung {
   /** Position des Helden in Kacheln. */
   readonly held: Feld;
+  /** Begleiter: Radfahrer halten auch vor ihnen. */
+  readonly gefolge?: readonly Feld[];
   /** Ist diese Kachel begehbar (keine Wand, kein Möbel, in der Karte)? */
   readonly frei: (x: number, y: number) => boolean;
   /** Zufallszahl in [0, 1). */
@@ -188,8 +190,8 @@ const UMDREHEN = 0.01;
  * Held dicht hinter einem Statisten vorbei; der soll dann weitergehen und nur vor den Füßen warten.
  * Beispiel: Statist auf (5, 6) nach oben, Held auf (5, 5) → wartet; Held auf (6, 5) → geht weiter.
  */
-export function heldImWeg(b: Bewegung, u: Pick<Umgebung, "held">, vorlauf = 0): boolean {
-  const [vor, weite] = [VOR[b.richtung], IM_WEG + vorlauf]; // vorlauf: Vorderrad (statistenrad.ts)
+export function heldImWeg(b: Bewegung, u: Pick<Umgebung, "held">): boolean {
+  const [vor, weite] = [VOR[b.richtung], IM_WEG];
   const gestreckt: Sperrflaeche = {
     x: FUSSSTREIFEN.x + Math.min(0, vor.x * weite),
     y: FUSSSTREIFEN.y + Math.min(0, vor.y * weite),
@@ -294,12 +296,12 @@ export function schritt(b: Bewegung, v: Belebung, dt: number, u: Umgebung): void
     return;
   }
   // Statisten warten kurz auf den Helden und kehren dann um, sonst stünden beide im engen Gang für
-  // immer (10.11.2026); Radler: heldlage. Tiere meiden Menschen, Tiere, Sitze (tierweg.ts).
-  const imWeg = v.typ === "statist" && heldImWeg(b, u, radvorlauf(v, b));
-  const lage = heldlage(v, !sperreAn(u.held, b.x, b.y, radflaeche(v, b, FUSSSTREIFEN, 1)), imWeg);
-  if (lage !== "vorbei" && (imWeg || versperrt(b, v, u))) {
+  // immer (10.11.2026); Radler: radlage. Tiere meiden Menschen, Tiere, Sitze (tierweg.ts).
+  const rad = radlage(v, b, [u.held, ...(u.gefolge ?? [])]);
+  const imWeg = rad ? haeltAn(rad) : v.typ === "statist" && heldImWeg(b, u);
+  if (rad !== "vorbei" && (imWeg || versperrt(b, v, u))) {
     b.wartet += dt;
-    if (b.wartet >= WARTEN_HOECHSTENS && lage !== "halten") {
+    if (b.wartet >= WARTEN_HOECHSTENS && rad !== "halten") {
       b.wartet = 0;
       [b.flieht, b.verscheucht] = [false, false];
       b.ziel = umkehrziel(b, v);
@@ -336,8 +338,7 @@ export function haeltAuf(v: Belebung): boolean {
   if (v.typ === "statist") return true;
   // Folgende Tiere (Hund) seit 25.11.2026 auch: Sie weichen nach einer Sekunde Drängen aus oder
   // lassen sich verscheuchen (tierweg.ts) und sperren den Helden so nie in einer Sackgasse ein.
-  // Vögel seit dem 25.11.2026 abends auch: im Sitzen wie Tiere am Boden, im Flug ist ihre Sperre
-  // aus (tierweg.ts, sperreAus).
+  // Vögel auch: im Sitzen wie Tiere am Boden, im Flug ist ihre Sperre aus (sperreAus).
   return v.verhalten !== "schwimmen";
 }
 
@@ -346,8 +347,7 @@ const KACHELPIXEL = 16;
 /** Breite des Heldenkörpers in Kacheln: 12 von 16 Pixeln (heldkoerper.ts). */
 export const HELDKOERPER = KOERPER_BREITE / KACHELPIXEL;
 /** Ober- und Unterkante des Fußkörpers unter dem Punkt des Helden, in Kacheln (heldkoerper.ts). */
-const FUSS_OBEN = KOERPER_OBEN / KACHELPIXEL;
-const FUSS_UNTEN = KOERPER_UNTEN / KACHELPIXEL;
+const [FUSS_OBEN, FUSS_UNTEN] = [KOERPER_OBEN / KACHELPIXEL, KOERPER_UNTEN / KACHELPIXEL];
 /** So viel Überlappung in Kacheln (ein halbes Pixel) gilt noch als bloßes Anstoßen. */
 const ANSTOSS = 1 / 32;
 

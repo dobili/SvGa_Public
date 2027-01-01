@@ -18,7 +18,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { tippe, type Lauf } from "./eingabe";
+import { siehtDuellbild, tippe, type Lauf } from "./eingabe";
 import type { Knopf } from "./lage";
 
 /** Ist der schwache Spieler eingeschaltet? */
@@ -222,10 +222,31 @@ export function eigeneZuege(p: Partieblick): number {
   return ichBeginne ? Math.ceil(p.zuege.length / 2) : Math.floor(p.zuege.length / 2);
 }
 
-/** Tippt „Aufgeben“ in der Partie und bestätigt. */
-export async function gibAuf(lauf: Lauf): Promise<void> {
-  await tippe(lauf, lauf.seite.getByTestId("abenteuer-partie-aufgeben"), "Aufgeben");
-  await tippe(lauf, lauf.seite.getByRole("button", { name: "Ja, aufgeben" }), "Ja, aufgeben");
+/** So lange darf es dauern, bis „Aufgeben“ antwortet (ms). */
+const AUFGEBEN_MS = 20_000;
+const AUFGEBEN_TAKT_MS = 300;
+
+/**
+ * Tippt „Aufgeben“ in der Partie und bestätigt. Am Anfang der Partie liegen kurz das Duellbild und
+ * vielleicht eine Erzählung darüber; ein Mensch wartet sie ab oder tippt „Weiter“. Ein einziger
+ * Versuch ging dort ins Leere, und der Partienlauf spielte zu Ende (1.1.2027).
+ * Ausgabe: ob die Nachfrage kam und bestätigt ist.
+ */
+export async function gibAuf(lauf: Lauf): Promise<boolean> {
+  const { seite } = lauf;
+  const ja = seite.getByRole("button", { name: "Ja, aufgeben" });
+  const ende = Date.now() + AUFGEBEN_MS;
+  while (Date.now() < ende) {
+    if (await ja.isVisible().catch(() => false)) {
+      if (await tippe(lauf, ja, "Ja, aufgeben")) return true;
+    } else if (!(await siehtDuellbild(seite))) {
+      await tippe(lauf, seite.getByTestId("abenteuer-erzaehlung-weiter"), "Erzählung „Weiter“");
+      await tippe(lauf, seite.getByTestId("abenteuer-partie-aufgeben"), "Aufgeben");
+    }
+    await seite.waitForTimeout(AUFGEBEN_TAKT_MS);
+  }
+  lauf.messung.fund("aufgeben", "„Aufgeben“ antwortet nicht");
+  return false;
 }
 
 /**

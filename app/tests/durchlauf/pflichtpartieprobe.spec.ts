@@ -105,7 +105,7 @@ test("Pflichtpartie: nach Matt, Aufgeben, Verlassen und Neuladen immer wieder sp
   const { lauf, browser } = probe;
   const wege: readonly (readonly [string, () => Promise<void>])[] = [
     ["matt", () => verliere(lauf)],
-    ["aufgeben", () => gibAuf(lauf)],
+    ["aufgeben", () => gibAuf(lauf).then(() => undefined)],
     ["verlassen", () => verlasse(lauf)],
     [
       "neuladen",

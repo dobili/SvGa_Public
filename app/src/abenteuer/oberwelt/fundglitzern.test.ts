@@ -4,7 +4,8 @@
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { glitzerfelder } from "./fundglitzern";
+import { glitzerfelder, glitzertiefe } from "./fundglitzern";
+import type { Moebel } from "./moebel";
 
 const INHALTE = new URL("../../../../inhalte/abenteuer/", import.meta.url);
 const lies = (pfad: string): string => readFileSync(new URL(pfad, INHALTE), "utf8");
@@ -81,6 +82,19 @@ describe("Glitzern auf Fundstellen ohne Bild", () => {
     expect(glitzerfelder("weg.a", angaben, objekte, new Set())).toEqual([{ x: 87, y: 17 }]);
     expect(glitzerfelder("weg.a", angaben, objekte, new Set(["seite00"]))).toEqual([]);
     expect(glitzerfelder("weg.b", angaben, objekte, new Set())).toEqual([]);
+  });
+
+  it("liegt über dem Möbel, das die Stelle bedeckt, sonst wie eine Figur auf dem Feld", () => {
+    const tanne = {
+      name: "pw7TanneHoch",
+      x: 464,
+      y: 880,
+      angabe: { breite: 48, hoehe: 112 },
+    } as unknown as Moebel;
+    const feld = { x: 30, y: 58 };
+    expect(glitzertiefe(feld, [], 16)).toBe(943);
+    expect(glitzertiefe(feld, [tanne], 16)).toBe(985);
+    expect(glitzertiefe({ x: 10, y: 58 }, [tanne], 16)).toBe(943);
   });
 
   it("jede Angabe nennt einen Fund, den ihr Dialog gibt, und steht auf einer Karte", () => {

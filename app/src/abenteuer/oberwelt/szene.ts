@@ -386,9 +386,9 @@ export class Oberweltszene extends Phaser.Scene {
         typ: "statist" as const,
       })),
     ];
-    // Regel in ausloeserebene.ts (nur bei Änderung, davor/darauf getrennt), dort mitgeprüft.
     const held = { ...this.position(), geht: this.geht };
-    const schritt = meldeschritt(this.meldezustand, alle, held, this.sperren.kachel);
+    const { kachel, wand } = this.sperren;
+    const schritt = meldeschritt(this.meldezustand, alle, held, kachel, wand);
     this.meldezustand = schritt.zustand;
     if (schritt.meldung !== undefined) this.daten.melder.beiAusloeser(schritt.meldung);
   }

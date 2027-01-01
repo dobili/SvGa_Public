@@ -29,6 +29,8 @@ export interface Gehbereich {
   readonly felder: readonly Feld[];
   /** Wie `sperren.kachel` der Szene: weder Wand noch Möbel (Figuren zählen nicht). */
   readonly frei: (x: number, y: number) => boolean;
+  /** Wie `sperren.wand` der Szene: gesperrte Kachelebenen ohne Möbel. */
+  readonly wand: (x: number, y: number) => boolean;
 }
 
 /**
@@ -54,7 +56,9 @@ export function gehbereich(
   ]);
   const nummern = erreichbareKacheln(raster, lagenAuf(raster, um), Number.POSITIVE_INFINITY);
   const gesperrt = sperrkacheln(karte, moebel, kachel, false);
+  const waende = sperrkacheln(karte, {}, kachel, false);
   return {
+    wand: (x, y) => waende.has(`${x},${y}`),
     felder: [...nummern].map((n) => ({ x: n % karte.width, y: Math.floor(n / karte.width) })),
     frei: (x, y) =>
       x >= 0 && y >= 0 && x < karte.width && y < karte.height && !gesperrt.has(`${x},${y}`),
@@ -65,7 +69,8 @@ export function gehbereich(
 export function ansprechbar(bereich: Gehbereich, ziel: Ausloeser): boolean {
   return bereich.felder.some((f) =>
     RICHTUNGEN.some(
-      (richtung) => triffAusloeser([ziel], { ...f, richtung }, bereich.frei).treffer !== null,
+      (richtung) =>
+        triffAusloeser([ziel], { ...f, richtung }, bereich.frei, bereich.wand).treffer !== null,
     ),
   );
 }

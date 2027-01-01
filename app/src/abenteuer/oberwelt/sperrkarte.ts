@@ -23,6 +23,8 @@ const ZELLEN = 4;
 export interface Sperrkarte {
   readonly kachel: (x: number, y: number) => boolean;
   readonly zelle: (x: number, y: number) => boolean;
+  /** Ist die Kachel eine Wand (Kachelebene)? Darüber spricht der Held niemanden an. */
+  readonly wand: (x: number, y: number) => boolean;
   /**
    * Standkacheln des Helden mit Schritten und Standpunkt (standlage.ts): Auf einem Steg zwischen
    * Geländern ist die Kachel mit einer Geländerzelle für `kachel` gesperrt, für `stand` nicht.
@@ -40,6 +42,7 @@ export interface Sperrkarte {
 export const LEERE_SPERRKARTE: Sperrkarte = {
   kachel: () => false,
   zelle: () => true,
+  wand: () => false,
   stand: () => false,
   durchgaenge: (alle) => [...alle],
 };
@@ -78,6 +81,8 @@ export function baueSperrkarte(
     sperreKoerper(gesperrt, k, kachel);
     sperreKoerper(zellen, k, kachel / ZELLEN);
   }
+  const waende = new Set<string>();
+  for (const ebene of feste) ebene.forEachTile((k) => k.collides && waende.add(`${k.x},${k.y}`));
   const { width: breite, height: hoehe } = karte;
   const innen = (x: number, y: number, n: number) =>
     x >= 0 && y >= 0 && x < breite * n && y < hoehe * n;
@@ -87,6 +92,7 @@ export function baueSperrkarte(
   return {
     kachel: kachelFrei,
     zelle,
+    wand: (x, y) => waende.has(`${x},${y}`),
     stand: mitSchritt((x, y) => innen(x, y, 1) && lagen.kachel(x, y), lagen.schritt, lagen.punkt),
     durchgaenge: (alle, uebergaenge) =>
       mitDurchgang(alle, kachelFrei, uebergaenge, (von, d) => gehtDurch(lagen, von, d)),

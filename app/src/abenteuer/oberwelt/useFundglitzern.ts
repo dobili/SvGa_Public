@@ -9,7 +9,7 @@
 import { useEffect } from "react";
 import { liesAusloeser } from "./ausloeserebene";
 import type { Tiledkarte } from "./begehbar";
-import { glitzerfelder, zeigeGlitzern } from "./fundglitzern";
+import { glitzerfelder, glitzertiefe, zeigeGlitzern } from "./fundglitzern";
 import { szeneAus, type Oberweltkern } from "./kern";
 
 const KACHEL = 16;
@@ -28,7 +28,7 @@ export function useFundglitzern(k: Oberweltkern): void {
       welt.ort.ausloeser ?? [],
       liesAusloeser(objekte, KACHEL),
       new Set(funde.split(",")),
-    );
+    ).map((f) => ({ ...f, tiefe: glitzertiefe(f, welt.moebel, KACHEL) }));
     let uhr: ReturnType<typeof setTimeout> | undefined;
     const gib = (versuch: number) => {
       const szene = szeneAus(k.spiel);

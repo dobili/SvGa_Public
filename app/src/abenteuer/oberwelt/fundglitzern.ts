@@ -8,17 +8,21 @@
  * Rolle im Gesamtbild: reine Regel `glitzerfelder` und das Zeichnen mit Phaser-Grafik, ohne Bild;
  * useFundglitzern.ts verbindet beides mit Karte und Spielstand.
  * Wer weniger Bewegung wünscht (prefers-reduced-motion), sieht den Stern ruhig und blass.
- * Abhängigkeiten: Phaser (nur Typen), ausloeserebene.ts, teilchen.ts (wenigerBewegung).
+ * Abhängigkeiten: Phaser (nur Typen), ausloeserebene.ts, teilchen.ts (wenigerBewegung), zeichentiefe.ts.
  * Beispiel: Landstraße, Seite 0 noch nicht gefunden → Stern auf (87, 17).
  */
 import type Phaser from "phaser";
 import type { Ausloeser } from "./ausloeserebene";
+import type { Moebel } from "./moebel";
 import { wenigerBewegung } from "./teilchen";
+import { istHaengeteil, moebeltiefe } from "./zeichentiefe";
 
 /** Ein Feld in Kachelkoordinaten. */
 export interface Glitzerfeld {
   readonly x: number;
   readonly y: number;
+  /** Zeichentiefe; fehlt sie, wie eine Figur auf diesem Feld (glitzertiefe). */
+  readonly tiefe?: number;
 }
 
 /** Ein Auslöser aus orte.json, soweit diese Regel ihn liest. */
@@ -60,6 +64,25 @@ export function glitzerfelder(
   });
 }
 
+/** Tiefe einer Figur auf dem Feld: Wer davor steht, verdeckt den Stern. */
+const figurtiefe = (f: Glitzerfeld, kachel: number): number => (f.y + 1) * kachel - 1;
+
+/**
+ * Die Tiefe des Sterns: über jedem Möbel, dessen Bild ihn bedeckt. Warum (Prüfung V2, 1.1.2027): Die
+ * Pfeilspitze liegt hinter dem Wegweiser, Finchs Dame hinter der Tanne; der Stern war dort unsichtbar.
+ * Hängeteile (Banner) bleiben darüber. Beispiel: Tanne bis y 992 über dem Feld (30, 58) → 993.
+ */
+export function glitzertiefe(f: Glitzerfeld, moebel: readonly Moebel[], kachel: number): number {
+  const mx = (f.x + 0.5) * kachel;
+  const my = (f.y + 0.5) * kachel;
+  const davor = moebel
+    .filter((m) => !istHaengeteil(m.name))
+    .filter((m) => mx >= m.x && mx < m.x + m.angabe.breite)
+    .filter((m) => my >= m.y && my < m.y + m.angabe.hoehe)
+    .map((m) => moebeltiefe(m, kachel) + 1);
+  return Math.max(figurtiefe(f, kachel), ...davor);
+}
+
 /** Was in einer Szene glitzert; die Felder überleben einen Neustart der Szene (`create`). */
 interface Glitzerlage {
   felder: readonly Glitzerfeld[];
@@ -93,8 +116,7 @@ function zeichne(szene: Phaser.Scene, lage: Glitzerlage, kachel: number): void {
       stern(szene, mx + ZWEITER.x, my + ZWEITER.y, ARM_KLEIN),
     ];
     paar.forEach((g, i) => {
-      // Tiefe wie eine Figur auf diesem Feld: Wer davor steht, verdeckt den Stern.
-      g.setDepth((f.y + 1) * kachel - 1).setAlpha(ruhig ? DECKUNG_RUHIG : 0);
+      g.setDepth(f.tiefe ?? figurtiefe(f, kachel)).setAlpha(ruhig ? DECKUNG_RUHIG : 0);
       if (ruhig) return;
       szene.tweens.add({
         targets: g,

@@ -1,9 +1,9 @@
 /** Tests für ausloeserebene.ts: Auslöser aus der Tiled-Ebene lesen und den Treffer finden. */
 import { describe, expect, it } from "vitest";
+import { ansprechfelder } from "./ansprechweite";
 import {
   MELDE_START,
   RUHEBILDER,
-  ansprechfelder,
   liesAusloeser,
   meldeschritt,
   mitDurchgang,
@@ -263,6 +263,11 @@ describe("triffAusloeser über den Tisch (Befund 1.1.2027, alte Dame im Diner)",
     expect(ansprechfelder(dame, tisch)).toContainEqual({ x: 11, y: 8 });
     const herr: Ausloeser = { ...dame, name: "herr", y: 8 };
     expect(triffAusloeser([dame, herr], ecke, tisch).treffer).toBe(herr);
+  });
+
+  it("nicht durch eine Wand", () => {
+    const wand = (x: number) => x === 12;
+    expect(triffAusloeser([dame], held, nische, wand).treffer).toBeNull();
   });
 
   it("nicht über freien Boden und nicht, wer steht", () => {

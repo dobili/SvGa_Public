@@ -20,6 +20,7 @@
  * Bedingung `hinein` in orte.json (useAusloeser.ts). Anders als `durchgang` bleibt es ein Ding:
  * „Ansehen“ gibt es weiter, auch aus dem Umkreis.
  */
+import { KACHEL_VOR, THEKENWEITE, TISCHWEITE } from "./ansprechweite";
 import { liesFigurversatz, type Bildversatz } from "./figurversatz";
 import { blickrichtung, sitzrichtung } from "./sitzrichtung";
 import { liesMenschenzustand, liesStandbild, type Menschenzustand } from "./figurzustand";
@@ -101,19 +102,6 @@ export function liesAusloeser(objekte: readonly Tiledobjekt[], kachel: number): 
     });
 }
 
-/** So viele Felder weit spricht der Held jemanden über eine Theke an. */
-const THEKENWEITE = 2;
-/** So viele Felder weit Sitzende: Bank, Tisch (zwei Felder), Platz dahinter. */
-const TISCHWEITE = 4;
-
-/** Versatz der Kachel vor dem Helden je Blickrichtung. */
-const KACHEL_VOR: Readonly<Record<string, { readonly x: number; readonly y: number }>> = {
-  oben: { x: 0, y: -1 },
-  unten: { x: 0, y: 1 },
-  links: { x: -1, y: 0 },
-  rechts: { x: 1, y: 0 },
-};
-
 /**
  * Ergänzt an jedem Übergang (Namen in `uebergaenge`) ohne eigene Angabe die Richtungen des Durchgangs: alle Richtungen, in
  * denen das Nachbarfeld fest gesperrt ist (Wand, Gebäude, Kartenrand; `frei` kennt keine Figuren
@@ -166,55 +154,19 @@ export function triffAusloeser(
   alle: readonly Ausloeser[],
   held: { readonly x: number; readonly y: number; readonly richtung: string },
   frei?: (x: number, y: number) => boolean,
+  wand?: (x: number, y: number) => boolean,
 ): { readonly treffer: Ausloeser | null; readonly darauf: Ausloeser | null } {
   const vorne = KACHEL_VOR[held.richtung] ?? { x: 0, y: 0 };
   const darauf = mitVorrang(alle.filter((a) => a.x === held.x && a.y === held.y));
   const davor =
     mitVorrang(alle.filter((a) => a.x === held.x + vorne.x && a.y === held.y + vorne.y)) ??
     ueberTheke(alle, held, vorne, frei) ??
-    (darauf ? null : (dingInDerNaehe(alle, held, vorne) ?? ueberDenTisch(alle, held, vorne, frei)));
+    (darauf
+      ? null
+      : (dingInDerNaehe(alle, held, vorne) ?? ueberDenTisch(alle, held, vorne, frei, wand)));
   // Ein Ding unter den Füßen (kein Durchgang) tritt hinter die Figur zurück, die man ansieht.
   const figurVorne = davor?.typ === "figur" && darauf?.typ === "ausloeser" && !darauf.durchgang;
   return { treffer: figurVorne ? davor : (darauf ?? davor), darauf };
-}
-
-/**
- * Die Felder, von denen aus der Held ein Ziel anspricht oder ansieht: die vier Nachbarn (bei einem
- * Ding alle acht, seit dem Umkreis vom 10.12.2026), bei einer
- * Figur oder einem Statisten dazu die Felder zwei weiter, wenn dazwischen gesperrt ist (über die
- * Theke, wie triffAusloeser). Warum: Prüfungen der Erreichbarkeit (uebergangslauf.test.ts) sollen
- * dieselbe Regel nutzen wie das Spiel. Beispiel: Okoro (16, 6), Theke (16, 7) → auch (16, 8).
- * Sitzende erreicht er bis TISCHWEITE Felder über gesperrte Felder (ueberDenTisch).
- */
-export function ansprechfelder(
-  ziel: Pick<Ausloeser, "x" | "y" | "typ" | "sitzt">,
-  frei: (x: number, y: number) => boolean,
-): { readonly x: number; readonly y: number }[] {
-  const richtungen = Object.values(KACHEL_VOR);
-  const nah = richtungen.map((r) => ({ x: ziel.x + r.x, y: ziel.y + r.y }));
-  // Dinge auch schräg (Umkreis, dingInDerNaehe): von allen acht Nachbarfeldern.
-  const schraeg = [-1, 1].flatMap((dx) =>
-    [-1, 1].map((dy) => ({ x: ziel.x + dx, y: ziel.y + dy })),
-  );
-  if (ziel.typ === "ausloeser") return [...nah, ...schraeg];
-  const weit = ziel.sitzt ? TISCHWEITE : THEKENWEITE;
-  const fern = richtungen.flatMap((r) =>
-    (ziel.sitzt ? [0, -1, 1] : [0]).flatMap((seite) => {
-      const felder: { x: number; y: number }[] = [];
-      const feld = (n: number) => ({
-        x: ziel.x + n * r.x + seite * r.y,
-        y: ziel.y + n * r.y + seite * r.x,
-      });
-      for (let n = 1; n < weit; n++) {
-        const { x, y } = feld(n);
-        const koerper = ziel.sitzt !== undefined && x === ziel.x && y === ziel.y - 1;
-        if (frei(x, y) && !koerper) break;
-        felder.push(feld(n + 1));
-      }
-      return felder;
-    }),
-  );
-  return [...nah, ...fern];
 }
 
 /**
@@ -253,7 +205,7 @@ function dingInDerNaehe(
  * Eine sitzende Person bis TISCHWEITE Felder vor dem Helden, wenn alles dazwischen gesperrt ist
  * (Bank und Tisch einer Sitznische): erst geradeaus, sonst ein Feld daneben, weil man in einer
  * Nische an der Tischecke zum Stehen kommt. Das Feld über einer Sitzenden zählt als gesperrt, weil
- * ihr Körper es sperrt (mittenkacheln.ts, figurenzellen). Gilt zuletzt: Alles Nähere geht vor.
+ * ihr Körper es sperrt (figurenzellen), eine Wand nie als Tisch. Gilt zuletzt: Näheres geht vor.
  * Warum (Befund des Autors, 1.1.2027, Diner): Die alte Dame hinter Bank und Tisch war nicht mehr
  * anzusprechen. Beispiel: Held (10, 7) oder (11, 8) nach rechts, Dame (14, 7).
  */
@@ -262,6 +214,7 @@ function ueberDenTisch(
   held: { readonly x: number; readonly y: number },
   vorne: { readonly x: number; readonly y: number },
   frei?: (x: number, y: number) => boolean,
+  wand?: (x: number, y: number) => boolean,
 ): Ausloeser | null {
   if (!frei || (vorne.x === 0 && vorne.y === 0)) return null;
   const sitzende = alle.filter((a) => a.sitzt && a.typ !== "ausloeser");
@@ -269,7 +222,8 @@ function ueberDenTisch(
     for (let n = seite === 0 ? 1 : THEKENWEITE; n <= TISCHWEITE; n++) {
       const davor = { x: held.x + (n - 1) * vorne.x, y: held.y + (n - 1) * vorne.y };
       const koerper = sitzende.some((a) => a.x === davor.x && a.y - 1 === davor.y);
-      if (n > 1 && frei(davor.x, davor.y) && !koerper) break;
+      const zu = wand?.(davor.x, davor.y) !== true && (!frei(davor.x, davor.y) || koerper);
+      if (n > 1 && !zu) break;
       const x = davor.x + vorne.x + seite * vorne.y;
       const y = davor.y + vorne.y + seite * vorne.x;
       const dort = mitVorrang(sitzende.filter((a) => a.x === x && a.y === y));
@@ -366,8 +320,9 @@ export function meldeschritt(
     readonly geht?: boolean;
   },
   frei?: (x: number, y: number) => boolean,
+  wand?: (x: number, y: number) => boolean,
 ): { readonly zustand: Meldezustand; readonly meldung?: Meldung } {
-  const { treffer, darauf } = triffAusloeser(alle, held, frei);
+  const { treffer, darauf } = triffAusloeser(alle, held, frei, wand);
   // Ankunft auf einem Übergang (enger Steg): Er schweigt, bis der Held ihn verlassen hat. Nur
   // Übergänge (mit Durchgang) lösen beim Betreten etwas aus; andere Auslöser bieten den
   // Aktionsknopf an und melden sich gleich (Odettes Flohmarkt nach einer abgebrochenen Runde:

@@ -227,6 +227,7 @@
 }
 
 .abenteuer-fundtexte > li {
+  overflow-wrap: break-word; /* „Postreiterabzeichen“ in großer Schrift bei 320 px */
   padding: var(--raster) 0;
   border-bottom: 1px solid var(--spiel-pergament-tief);
 }

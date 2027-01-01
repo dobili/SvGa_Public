@@ -162,8 +162,10 @@
   list-style: none;
 }
 
+/* Mit großer Schrift am schmalen Handy rückt „Revanche“ unter Bild und Namen (N165, 1.1.2027). */
 .abenteuer-galeriekarte {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--raster);
   min-height: 56px;
@@ -204,9 +206,10 @@
 
 .abenteuer-galerietext {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 4em;
   flex-direction: column;
   min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .abenteuer-galeriebilanz {
@@ -216,8 +219,9 @@
 }
 
 .abenteuer-galeriekarte > button {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   min-height: 44px;
+  margin-left: auto;
 }
 
 /* Noch nicht getroffen: Schattenriss, Name „???“. */

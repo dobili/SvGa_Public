@@ -6,7 +6,7 @@
  */
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { TAGEBUCHSEITEN } from "../../src/abenteuer/oberwelt/tagebuchseiten";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 import { textfehler } from "./abenteuer-textlage";
@@ -64,6 +64,51 @@ const bandfehler = (seite: Page) =>
     });
   }, VERDECKT);
 
+const FUNDE = (
+  JSON.parse(
+    readFileSync(new URL("../../../inhalte/abenteuer/funde.json", import.meta.url), "utf8"),
+  ) as { funde: { kennung: string }[] }
+).funde;
+
+/** Gegen jeden Gegner eine Partie: Die Galerie zeigt alle Namen mit Bilanz und „Revanche“. */
+const PROTOKOLL = (
+  JSON.parse(
+    readFileSync(new URL("../../../inhalte/abenteuer/gegner.json", import.meta.url), "utf8"),
+  ) as { gegner: { kennung: string }[] }
+).gegner.map(({ kennung }) => ({
+  ergebnis: {
+    kennung,
+    appPartieId: kennung,
+    ausgang: "sieg",
+    ende: null,
+    halbzuege: 40,
+    momente: [],
+    pgn: "",
+    sekunden: 600,
+    gespielteKarten: [],
+    ruecknahmen: 0,
+    kipppunkt: null,
+    genauigkeit: null,
+    geschaetzteStaerke: null,
+    beendet: "2026-12-28T10:00:00.000Z",
+  },
+  ort: "mapleFalls",
+  gegner: kennung,
+}));
+
+/** Sichtbare Elemente, die rechts oder links aus dem rollenden Blatt ragen. */
+const ragtHeraus = (blatt: Locator) =>
+  blatt.evaluate((wurzel) => {
+    const rand = wurzel.getBoundingClientRect();
+    return [...wurzel.querySelectorAll("*")]
+      .filter((e) => !e.closest("svg") && !e.closest("[aria-hidden=true]"))
+      .filter((e) => {
+        const r = e.getBoundingClientRect();
+        return r.width > 0 && (r.right > rand.right + 1 || r.left < rand.left - 1);
+      })
+      .map((e) => `${e.className || e.tagName}: ${(e.textContent ?? "").slice(0, 40)}`);
+  });
+
 for (const [sprache, schrift] of [
   ["de", "100"],
   ["de", "150"],
@@ -101,6 +146,45 @@ for (const [sprache, schrift] of [
       .include("[data-testid=abenteuer-tagebuch]")
       .analyze();
     expect(befund.violations.map((v) => `${v.id}: ${v.nodes[0]?.html ?? ""}`)).toEqual([]);
+  });
+
+// Befunde N158, N164, N165 (1.1.2027): Der Stand oben hat keine Funde und nichts war aufgeklappt.
+for (const schrift of ["100", "150"] as const)
+  test(`Volles Tagebuch aufgeklappt: nichts ragt aus dem Blatt, Schrift ${schrift} %`, async ({
+    page,
+  }) => {
+    test.slow();
+    await page.addInitScript((g) => localStorage.setItem("svga.schriftgroesse", g), schrift);
+    const gefunden = "2026-12-28T10:00:00.000Z";
+    await starteMitStand(page, {
+      ...STAND,
+      funde: FUNDE.map(({ kennung }) => ({ kennung, gefunden })),
+      dialogvariablen: { ...STAND.dialogvariablen, finchKarte: true },
+      gegenstaende: [...GRUNDSTAND.gegenstaende, "notizbuch"],
+      protokoll: PROTOKOLL,
+      besuchteOrte: ["mapleFalls", "cedarCreek", "riverton", "ironwood"],
+    });
+    await page.getByTestId("abenteuer-tagebuchknopf").click({ timeout: 40_000 });
+    for (const [width, height] of [
+      [320, 568],
+      [390, 844],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      for (const name of TAGEBUCHSEITEN) {
+        await page.getByTestId(`abenteuer-tagebuch-reiter-${name}`).click();
+        const blatt = page.getByTestId(`abenteuer-tagebuch-seite-${name}`);
+        await blatt.evaluate((b) => b.querySelectorAll("details").forEach((d) => (d.open = true)));
+        await page.waitForTimeout(500); // Bilder und Bretter der geöffneten Orte
+        const wo = `${name}, ${schrift} %, ${String(width)} px`;
+        if (process.env.TAGEBUCH_FOTOS)
+          await blatt.screenshot({
+            path: `${process.env.TAGEBUCH_FOTOS}/voll_${name}_${schrift}_${String(width)}.png`,
+          });
+        expect(await ragtHeraus(blatt), wo).toEqual([]);
+        if (name === "gegner")
+          expect(await blatt.getByRole("button", { name: /Revanche/ }).count()).toBeGreaterThan(50);
+      }
+    }
   });
 
 test("Aufgaben: Hauptquest zuerst, Text vollständig, Erledigtes und ⓘ klappen auf", async ({

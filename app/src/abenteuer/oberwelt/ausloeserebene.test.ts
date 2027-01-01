@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   MELDE_START,
   RUHEBILDER,
+  ansprechfelder,
   liesAusloeser,
   meldeschritt,
   mitDurchgang,
@@ -240,5 +241,52 @@ describe("triffAusloeser im Umkreis (Befund 37, 10.12.2026: Ansehen am Kai)", ()
   it("wer auf einem Ding steht, trifft das, nicht eines daneben", () => {
     const darunter: Ausloeser = { name: "matte", x: 5, y: 5, typ: "ausloeser" };
     expect(triffAusloeser([schiff, darunter], held).treffer).toBe(darunter);
+  });
+});
+
+describe("triffAusloeser über den Tisch (Befund 1.1.2027, alte Dame im Diner)", () => {
+  // Sitznische: Bank 11, Tisch 12 und 13, Dame auf der Bank 14; davor ist frei.
+  const nische = (x: number) => x < 11;
+  const dame: Ausloeser = { name: "rentnerinnen", x: 14, y: 7, typ: "statist", sitzt: "links" };
+  const held = { x: 10, y: 7, richtung: "rechts" };
+
+  it("trifft Sitzende hinter Bank und Tisch, aber nicht weiter", () => {
+    expect(triffAusloeser([dame], held, nische).treffer).toBe(dame);
+    expect(triffAusloeser([dame], { ...held, x: 9 }, nische).treffer).toBeNull();
+    expect(triffAusloeser([dame], { ...held, richtung: "oben" }, nische).treffer).toBeNull();
+  });
+
+  it("trifft sie auch von der Tischecke, ein Feld daneben; geradeaus geht vor", () => {
+    const ecke = { x: 11, y: 8, richtung: "rechts" };
+    const tisch = (x: number, y: number) => x < 12 || (x === 14 && y === 8);
+    expect(triffAusloeser([dame], ecke, tisch).treffer).toBe(dame);
+    expect(ansprechfelder(dame, tisch)).toContainEqual({ x: 11, y: 8 });
+    const herr: Ausloeser = { ...dame, name: "herr", y: 8 };
+    expect(triffAusloeser([dame, herr], ecke, tisch).treffer).toBe(herr);
+  });
+
+  it("nicht über freien Boden und nicht, wer steht", () => {
+    const luecke = (x: number) => x < 11 || x === 12;
+    expect(triffAusloeser([dame], held, luecke).treffer).toBeNull();
+    const stehend: Ausloeser = { name: "rentnerinnen", x: 14, y: 7, typ: "statist" };
+    expect(triffAusloeser([stehend], held, nische).treffer).toBeNull();
+  });
+
+  it("trifft Sitzende von oben über ihren eigenen Körper hinweg", () => {
+    const kind: Ausloeser = { name: "kind", x: 1, y: 11, typ: "statist", sitzt: "rechts" };
+    const treffer = triffAusloeser([kind], { x: 1, y: 9, richtung: "unten" }, () => true);
+    expect(treffer.treffer).toBe(kind);
+  });
+
+  it("Näheres geht vor: Ding daneben und Ding unter den Füßen", () => {
+    const teller: Ausloeser = { name: "teller", x: 11, y: 6, typ: "ausloeser" };
+    expect(triffAusloeser([dame, teller], held, nische).treffer).toBe(teller);
+    const matte: Ausloeser = { name: "matte", x: 10, y: 7, typ: "ausloeser" };
+    expect(triffAusloeser([dame, matte], held, nische).treffer).toBe(matte);
+  });
+
+  it("ansprechfelder nennt dieselben Felder", () => {
+    expect(ansprechfelder(dame, nische)).toContainEqual({ x: 10, y: 7 });
+    expect(ansprechfelder(dame, nische)).not.toContainEqual({ x: 9, y: 7 });
   });
 });

@@ -8,6 +8,7 @@
  * Bildausschnitts steht.
  * Abhängigkeiten: Phaser, figurbilder.ts, figurensitz.ts, sitzplatz.ts, stehtiefe.ts.
  */
+import type { Ausloeser } from "./ausloeserebene";
 import { legeHin, sitzlageMitZustand, type Aufstellungslagen } from "./figurenaufstellung";
 import { statistenpunkt, statistentiefe } from "./stehtiefe";
 import { haltungAus, standbildrahmen } from "./figurzustand";
@@ -260,10 +261,15 @@ export class Belebungsschicht {
   }
 
   /** Ansprechbare Statisten (mit `sagt`) und ihre Kachel gerade jetzt. */
-  ansprechbare(): { readonly name: string; readonly x: number; readonly y: number }[] {
+  ansprechbare(): Pick<Ausloeser, "name" | "x" | "y" | "sitzt">[] {
     return this.darsteller
       .filter((d) => d.v.typ === "statist" && d.v.sagt)
-      .map((d) => ({ name: d.v.name, x: Math.round(d.b.x), y: Math.round(d.b.y) }));
+      .map(({ v, b }) => ({
+        name: v.name,
+        x: Math.round(b.x),
+        y: Math.round(b.y),
+        ...(v.sitzt ? { sitzt: v.sitzt } : {}),
+      }));
   }
 
   /** Ein Bild weiter: bewegt, was nah am Bildausschnitt ist, und schaltet die Sperren. */

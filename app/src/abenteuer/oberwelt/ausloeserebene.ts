@@ -101,6 +101,11 @@ export function liesAusloeser(objekte: readonly Tiledobjekt[], kachel: number): 
     });
 }
 
+/** So viele Felder weit spricht der Held jemanden über eine Theke an. */
+const THEKENWEITE = 2;
+/** So viele Felder weit Sitzende: Bank, Tisch (zwei Felder), Platz dahinter. */
+const TISCHWEITE = 4;
+
 /** Versatz der Kachel vor dem Helden je Blickrichtung. */
 const KACHEL_VOR: Readonly<Record<string, { readonly x: number; readonly y: number }>> = {
   oben: { x: 0, y: -1 },
@@ -155,6 +160,7 @@ export function mitDurchgang(
  * Figur oder einen Statisten zwei Felder weit. Vorher kam man nur von der Seite an Hector
  * heran und lief dafür hinter die Theke. Beispiel: Held (6, 5) nach oben, Theke (6, 4), Hector
  * (6, 3) → Treffer Hector.
+ * Sitzende auch über den Tisch: ueberDenTisch.
  */
 export function triffAusloeser(
   alle: readonly Ausloeser[],
@@ -166,7 +172,7 @@ export function triffAusloeser(
   const davor =
     mitVorrang(alle.filter((a) => a.x === held.x + vorne.x && a.y === held.y + vorne.y)) ??
     ueberTheke(alle, held, vorne, frei) ??
-    (darauf ? null : dingInDerNaehe(alle, held, vorne));
+    (darauf ? null : (dingInDerNaehe(alle, held, vorne) ?? ueberDenTisch(alle, held, vorne, frei)));
   // Ein Ding unter den Füßen (kein Durchgang) tritt hinter die Figur zurück, die man ansieht.
   const figurVorne = davor?.typ === "figur" && darauf?.typ === "ausloeser" && !darauf.durchgang;
   return { treffer: figurVorne ? davor : (darauf ?? davor), darauf };
@@ -178,9 +184,10 @@ export function triffAusloeser(
  * Figur oder einem Statisten dazu die Felder zwei weiter, wenn dazwischen gesperrt ist (über die
  * Theke, wie triffAusloeser). Warum: Prüfungen der Erreichbarkeit (uebergangslauf.test.ts) sollen
  * dieselbe Regel nutzen wie das Spiel. Beispiel: Okoro (16, 6), Theke (16, 7) → auch (16, 8).
+ * Sitzende erreicht er bis TISCHWEITE Felder über gesperrte Felder (ueberDenTisch).
  */
 export function ansprechfelder(
-  ziel: Pick<Ausloeser, "x" | "y" | "typ">,
+  ziel: Pick<Ausloeser, "x" | "y" | "typ" | "sitzt">,
   frei: (x: number, y: number) => boolean,
 ): { readonly x: number; readonly y: number }[] {
   const richtungen = Object.values(KACHEL_VOR);
@@ -190,8 +197,24 @@ export function ansprechfelder(
     [-1, 1].map((dy) => ({ x: ziel.x + dx, y: ziel.y + dy })),
   );
   if (ziel.typ === "ausloeser") return [...nah, ...schraeg];
-  const zu = richtungen.filter((r) => !frei(ziel.x + r.x, ziel.y + r.y));
-  return [...nah, ...zu.map((r) => ({ x: ziel.x + 2 * r.x, y: ziel.y + 2 * r.y }))];
+  const weit = ziel.sitzt ? TISCHWEITE : THEKENWEITE;
+  const fern = richtungen.flatMap((r) =>
+    (ziel.sitzt ? [0, -1, 1] : [0]).flatMap((seite) => {
+      const felder: { x: number; y: number }[] = [];
+      const feld = (n: number) => ({
+        x: ziel.x + n * r.x + seite * r.y,
+        y: ziel.y + n * r.y + seite * r.x,
+      });
+      for (let n = 1; n < weit; n++) {
+        const { x, y } = feld(n);
+        const koerper = ziel.sitzt !== undefined && x === ziel.x && y === ziel.y - 1;
+        if (frei(x, y) && !koerper) break;
+        felder.push(feld(n + 1));
+      }
+      return felder;
+    }),
+  );
+  return [...nah, ...fern];
 }
 
 /**
@@ -226,6 +249,36 @@ function dingInDerNaehe(
   return null;
 }
 
+/**
+ * Eine sitzende Person bis TISCHWEITE Felder vor dem Helden, wenn alles dazwischen gesperrt ist
+ * (Bank und Tisch einer Sitznische): erst geradeaus, sonst ein Feld daneben, weil man in einer
+ * Nische an der Tischecke zum Stehen kommt. Das Feld über einer Sitzenden zählt als gesperrt, weil
+ * ihr Körper es sperrt (mittenkacheln.ts, figurenzellen). Gilt zuletzt: Alles Nähere geht vor.
+ * Warum (Befund des Autors, 1.1.2027, Diner): Die alte Dame hinter Bank und Tisch war nicht mehr
+ * anzusprechen. Beispiel: Held (10, 7) oder (11, 8) nach rechts, Dame (14, 7).
+ */
+function ueberDenTisch(
+  alle: readonly Ausloeser[],
+  held: { readonly x: number; readonly y: number },
+  vorne: { readonly x: number; readonly y: number },
+  frei?: (x: number, y: number) => boolean,
+): Ausloeser | null {
+  if (!frei || (vorne.x === 0 && vorne.y === 0)) return null;
+  const sitzende = alle.filter((a) => a.sitzt && a.typ !== "ausloeser");
+  for (const seite of [0, -1, 1]) {
+    for (let n = seite === 0 ? 1 : THEKENWEITE; n <= TISCHWEITE; n++) {
+      const davor = { x: held.x + (n - 1) * vorne.x, y: held.y + (n - 1) * vorne.y };
+      const koerper = sitzende.some((a) => a.x === davor.x && a.y - 1 === davor.y);
+      if (n > 1 && frei(davor.x, davor.y) && !koerper) break;
+      const x = davor.x + vorne.x + seite * vorne.y;
+      const y = davor.y + vorne.y + seite * vorne.x;
+      const dort = mitVorrang(sitzende.filter((a) => a.x === x && a.y === y));
+      if (dort) return dort;
+    }
+  }
+  return null;
+}
+
 /** Figur oder Statist zwei Felder vor dem Helden, wenn das Feld dazwischen gesperrt ist. */
 function ueberTheke(
   alle: readonly Ausloeser[],
@@ -235,8 +288,8 @@ function ueberTheke(
 ): Ausloeser | null {
   if (!frei || (vorne.x === 0 && vorne.y === 0)) return null;
   if (frei(held.x + vorne.x, held.y + vorne.y)) return null;
-  const x = held.x + 2 * vorne.x;
-  const y = held.y + 2 * vorne.y;
+  const x = held.x + THEKENWEITE * vorne.x;
+  const y = held.y + THEKENWEITE * vorne.y;
   const dort = alle.filter((a) => a.x === x && a.y === y && a.typ !== "ausloeser");
   return mitVorrang(dort);
 }

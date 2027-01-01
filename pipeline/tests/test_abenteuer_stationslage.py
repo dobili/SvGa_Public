@@ -1,9 +1,15 @@
 """Dauertest Lage der Figuren an ihren Stationen (pipeline/abenteuer/stationslage.py, Befund 1.12.2026)."""
 
+import os
+from pathlib import Path
+
+import pytest
+
 from pipeline.abenteuer.heldtiefe import Tiefenmoebel
 from pipeline.abenteuer.sitzplatz import bankplatz, sitzlage
 from pipeline.abenteuer.stationslage import Karte, Station, ablaufstationen, befunde, ueberstand, zeichentiefe
 from pipeline.abenteuer.stationslage_geprueft import GEPRUEFT
+from pipeline.abenteuer.stationslage_huefte import huefte_unter_kante, kinderhub, lade
 from pipeline.abenteuer.stationslage_verborgen import verborgen
 
 
@@ -76,3 +82,29 @@ def test_armlehne_meldet_die_mutter_im_ohrensessel():
     dx, dy, _ = sitzlage(sessel, (6, 6), "rechts")
     assert (dx, dy) == (7, -5)
     assert ueberstand((104 + dx, 112 + dy), sessel) == []
+
+
+def test_huefte_je_person_an_der_sitzkante():
+    # Bank mit gemessener Kante: Erwachsener und Kind (mit Kinderhub) sitzen richtig.
+    bank = {"name": "gc7Bank", "x": 0, "y": 100, "breite": 32, "hoehe": 16, "sichtbar": (0, 100, 32, 16)}
+    bank["sitzkante"] = 0.62
+    assert kinderhub(23, 2 / 3) == 3 and kinderhub(31, 2 / 3) == 0
+    assert abs(huefte_unter_kante(115, bank, [7, 30], 2 / 3)) < 1
+    assert abs(huefte_unter_kante(115, bank, [5, 22], 0.72)) <= 2
+    # Füße unter der Bank wie vor dem 1.1.2027: Die Hüfte hängt davor, die Person scheint zu stehen.
+    assert huefte_unter_kante(118, bank, [7, 30], 2 / 3) > 2
+
+
+@pytest.mark.skipif(not os.environ.get("SVGA_PRIVAT"), reason="braucht das private Paket")
+def test_hueftlinien_passen_zu_den_sitzbildern():
+    from PIL import Image
+
+    figuren = Path(os.environ["SVGA_PRIVAT"]) / "spiel" / "figuren-neu"
+    masse, falsch = lade(), []
+    for pfad in sorted(figuren.glob("*/zustaende/sitzstuhl/rotations/south.png")):
+        deckt = Image.open(pfad).convert("RGBA").getchannel("A").point(lambda a: 255 if a >= 40 else 0)
+        _, oben, _, unten = deckt.getbbox()
+        name = pfad.parents[3].name
+        if masse.get(name, [0, 0])[1] != unten - oben:
+            falsch.append(f"{name}: {unten - oben} Zeilen, eingetragen {masse.get(name)}")
+    assert falsch == []

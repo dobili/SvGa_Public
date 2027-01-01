@@ -35,22 +35,39 @@
     },
     {
       "moebel": "mf8KuehlschrankWeiss",
-      "feld": [1, 1]
+      "feld": [1, 1],
+      "versatz": [0, 10],
+      "massstab": 0.8
     },
     {
       "moebel": "mf8Herd",
-      "feld": [2, 2]
+      "feld": [2, 2],
+      "versatz": [0, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "iw8Theke4",
       "feld": [3, 2],
-      "id": "platte"
+      "id": "platte",
+      "versatz": [0, 5],
+      "massstab": 0.85,
+      "maske_fein": [
+        "#############",
+        "#############",
+        "#############",
+        "#############",
+        "#############",
+        "#############",
+        "#############"
+      ],
+      "maske_fein_grund": "Verkleinerte Theke: Sperre endet am sichtbaren Fuß"
     },
     {
       "moebel": "mf5Spuele",
       "feld": [0, 0],
       "auf": "platte",
-      "versatz": [0, -6]
+      "versatz": [0, -6],
+      "massstab": 0.85
     },
     {
       "moebel": "wzFenster",
@@ -90,7 +107,19 @@
     },
     {
       "moebel": "iw30Kuechenschrank",
-      "feld": [1, 4]
+      "feld": [1, 4],
+      "versatz": [0, 7],
+      "massstab": 0.85,
+      "maske_fein": [
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "maske_fein_grund": "Küchenschrank auf 85 %: Auch der Streifen dahinter bis zum Kühlschrank sperrt, sonst steht jemand halb im Schrank (Befund des Autors, 1.1.2027: Juno)"
     },
     {
       "moebel": "mf7Obstkorb",
@@ -157,7 +186,22 @@
     },
     {
       "moebel": "iw17Garderobenschrank",
-      "feld": [1, 7]
+      "feld": [1, 7],
+      "versatz": [0, 7],
+      "massstab": 0.85,
+      "maske_fein": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "#######",
+        "#######",
+        "#######",
+        "#######",
+        "#######"
+      ],
+      "maske_fein_grund": "Schrank auf 85 %: sperrt fast bis an den Küchenschrank, damit niemand dahinter verschwindet (1.1.2027)"
     },
     {
       "moebel": "iw27Medaille",

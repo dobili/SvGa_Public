@@ -52,6 +52,11 @@ export function zeigeStatistRad(
   kachel: number,
 ): void {
   const richteAus = (s: Phaser.GameObjects.Sprite) => s.setOrigin(MITTE, fussUrsprungY(s, kachel));
+  // Schieben: Läuft die Schleife schon, bleibt sie ungestört. zeigeAufRad hielte sie in jedem Bild an,
+  // und er glitte mit dem ersten Bild über die Karte (Befund 6 des Autors, 1.1.2027: Radlerin).
+  const schieben = aufname(bogen, b.richtung);
+  const laeuft = sprite.anims.isPlaying && sprite.anims.currentAnim?.key === schieben;
+  if (rad.art === "schiebt" && !steht && laeuft) return;
   const zeige = {
     richtung: rad.art === "faehrt" && !steht ? b.richtung : null,
     blick: b.richtung,
@@ -61,5 +66,5 @@ export function zeigeStatistRad(
   if (rad.art === "faehrt") return;
   // Schieben: Er steht oder geht neben dem Rad (Reihen „Aufsteigen“), nie darauf.
   if (steht) return void sprite.setFrame(radaufbeginn(rad.index, b.richtung));
-  sprite.anims.play({ key: aufname(bogen, b.richtung), repeat: -1 }, true);
+  sprite.anims.play({ key: schieben, repeat: -1 }, true);
 }

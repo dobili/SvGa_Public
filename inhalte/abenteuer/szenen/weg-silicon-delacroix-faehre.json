@@ -1190,8 +1190,9 @@
       "versatz": [6, -3]
     },
     {
-      "moebel": "sd12Steuerstand",
-      "feld": [13, 66]
+      "moebel": "sd33SteuerradGlocke",
+      "feld": [13, 66],
+      "versatz": [6, -12]
     },
     {
       "moebel": "ld5Rettungsring",
@@ -1423,6 +1424,11 @@
     {
       "name": "dingSchachbrett1",
       "feld": [18, 65],
+      "auf_moebel": true
+    },
+    {
+      "name": "dingGlocke1",
+      "feld": [15, 67],
       "auf_moebel": true
     }
   ],

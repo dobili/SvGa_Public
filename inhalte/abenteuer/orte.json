@@ -5131,6 +5131,12 @@
           "karte": "wegSiliconDelacroix.faehre",
           "art": "gegenstand",
           "dialog": "ansehen-dinge.schachbrett_grundstellung"
+        },
+        {
+          "name": "dingGlocke1",
+          "karte": "wegSiliconDelacroix.faehre",
+          "art": "gegenstand",
+          "dialog": "ansehen-dinge.glocke"
         }
       ]
     },

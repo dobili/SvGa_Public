@@ -68,3 +68,9 @@ def test_geschrumpfter_kopf_ist_ein_befund() -> None:
     messung = {"east": {"kopfStehen": 21, "kopf_radfahren": 16}}
     assert radhoehen.faktoren("probe", messung) == {}
     assert radhoehen.befunde("probe", messung, {}) == ["probe east: Kopf radfahren 16.0 statt 21.0 (Stand)"]
+
+
+def test_zu_hoch_auf_dem_rad_ist_ein_befund() -> None:
+    """Radfahrer bis 1.1.2027: Kopf richtig, aber auf dem Rad 45 statt 31 Pixel hoch."""
+    messung = {"east": {"stehen": 31, "hoch_radfahren": 45, "hoch_radstehen": 37}}
+    assert radhoehen.befunde("probe", messung, {}) == ["probe east: radfahren 45 hoch, im Stand nur 31"]

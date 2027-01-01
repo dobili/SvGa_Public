@@ -16404,19 +16404,19 @@
     },
     {
      "id": 86,
-     "name": "ci8Gitter",
+     "name": "ca33RollgitterSubway",
      "type": "moebel",
-     "x": 624,
-     "y": 720,
-     "width": 48,
-     "height": 32,
+     "x": 612,
+     "y": 706,
+     "width": 72,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 744
+       "value": 746
       },
       {
        "name": "kollision",

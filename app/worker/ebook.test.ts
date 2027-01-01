@@ -140,7 +140,7 @@ describe("Kauf und Abholung", () => {
       const antwort = await rufe(env, "/api/ebook/abholen", formular(angaben));
       expect(antwort.headers.get("Content-Type")).toBe("application/epub+zip");
       const inhalt = await texte(new Uint8Array(await antwort.arrayBuffer()));
-      expect(inhalt.get("OEBPS/seite.xhtml")).toContain("Bestellung ZGjVj5x4GN, 2026-12-");
+      expect(inhalt.get("OEBPS/seite.xhtml")).toMatch(/Bestellung ZGjVj5x4GN, \d{4}-\d{2}-\d{2}\)/);
     }
     const danach = await rufe(env, "/api/ebook/abholen", formular(angaben));
     expect(danach.status).toBe(303);

@@ -125,7 +125,7 @@ VAR versoehnungGesehen = false
 
 === brett_beruehren ===
 ~ brettBeruehrt = true
-A chessboard. Old wood, dark at the corners. #sprecher:erzaehler
+A chessboard. Old wood, dark at the corners. #sprecher:erzaehler #moebel:mf43AltesBrett,mf43DeckeBeiseite
 Burned into the edge, very small: A. W. 1857. #sprecher:erzaehler
 The pieces stand in the middle of a game. A rook far forward, two knights close together, a handful of pawns. #sprecher:erzaehler
 You lift the white king. It's heavier than you thought. #sprecher:erzaehler #pause #klang:koenig_heben

@@ -1863,6 +1863,10 @@
       ],
       "nachtmensch": "nachtschwaermer"
     },
+    "caleb": {
+      "orte": ["mapleFalls"],
+      "folgt_geschichte": true
+    },
     "calloway": {
       "ort": "mapleFalls",
       "kind": false,
@@ -4117,6 +4121,10 @@
         {
           "wenn": "dinerLilyOffen und nicht dinerLos und nicht lilyKreideGesehen und nicht mamaSpielt und stunde >= 7 und stunde < 18",
           "karte": "mapleFalls.aussen"
+        },
+        {
+          "wenn": "samstagLilyGesehen und nicht wasHaengtFertig",
+          "karte": "mapleFalls.aussen"
         }
       ],
       "bloecke": [
@@ -5969,7 +5977,7 @@
           "von": 21,
           "bis": 4,
           "karte": "mapleFalls.diner",
-          "feld": [11, 7],
+          "feld": [11, 9],
           "tut": "sitzt"
         }
       ],

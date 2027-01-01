@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 99,
+ "nextobjectid": 100,
  "layers": [
   {
    "id": 1,
@@ -126,7 +126,7 @@
     4,
     0,
     0,
-    0,
+    1,
     0,
     0,
     0,
@@ -169,8 +169,8 @@
     4,
     4,
     0,
-    0,
-    0,
+    1,
+    1,
     0,
     0,
     0,
@@ -1547,7 +1547,7 @@
     0,
     2,
     2,
-    2,
+    0,
     2,
     2,
     2,
@@ -1590,8 +1590,8 @@
     0,
     0,
     2,
-    2,
-    2,
+    0,
+    0,
     2,
     2,
     2,
@@ -5734,12 +5734,12 @@
     },
     {
      "id": 69,
-     "name": "mf3BrettKlein",
+     "name": "mf3BrettKleinFiguren",
      "type": "moebel",
-     "x": 357,
-     "y": 389,
-     "width": 9,
-     "height": 7,
+     "x": 356,
+     "y": 387,
+     "width": 12,
+     "height": 9,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -5752,21 +5752,6 @@
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.75
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "#"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "##../##../..../...."
       },
       {
        "name": "wenn",
@@ -6192,7 +6177,7 @@
     },
     {
      "id": 85,
-     "name": "mf9StegNeu",
+     "name": "mf43StegGelaender",
      "type": "moebel",
      "x": 80,
      "y": 32,
@@ -6204,7 +6189,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 2
+       "value": 1
       },
       {
        "name": "kollision",
@@ -6264,7 +6249,7 @@
      "name": "mf3BrettKleinFiguren",
      "type": "moebel",
      "x": 280,
-     "y": 390,
+     "y": 366,
      "width": 12,
      "height": 9,
      "rotation": 0,
@@ -6272,8 +6257,8 @@
      "properties": [
       {
        "name": "tiefe",
-       "type": "int",
-       "value": 391
+       "type": "float",
+       "value": 392.001
       },
       {
        "name": "kollision",
@@ -6498,6 +6483,34 @@
        "value": true
       }
      ]
+    },
+    {
+     "id": 98,
+     "name": "mf43Zettel",
+     "type": "moebel",
+     "x": 359,
+     "y": 400,
+     "width": 5,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 402.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht parkbankRaetselBestanden"
+      }
+     ]
     }
    ]
   },
@@ -6512,7 +6525,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 98,
+     "id": 99,
      "name": "bus",
      "type": "verkehr",
      "x": -64,

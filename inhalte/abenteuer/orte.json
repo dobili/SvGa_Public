@@ -240,6 +240,13 @@
           "dialog": "maple-falls-aussen.lily"
         },
         {
+          "kennung": "mapleFalls.caleb",
+          "name": "figur.caleb.name",
+          "sprite": "figuren/caleb.png",
+          "dialog": "maple-falls-aussen.lily_nachspiel",
+          "wenn": "samstagLilyGesehen und nicht wasHaengtFertig"
+        },
+        {
           "kennung": "mapleFalls.junoLandstrasse",
           "name": "figur.juno.name",
           "sprite": "figuren/juno.png",
@@ -1173,7 +1180,8 @@
         {
           "name": "programmheft",
           "art": "gegenstand",
-          "dialog": "cedar-creek-archiv.programmheft"
+          "dialog": "cedar-creek-archiv.programmheft",
+          "wenn": "erzaehlung1858Gesehen"
         },
         {
           "name": "zeitungsregal",

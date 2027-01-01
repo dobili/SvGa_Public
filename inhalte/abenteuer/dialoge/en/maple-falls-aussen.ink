@@ -593,7 +593,7 @@ Does it hop straight now or crooked? Show me again, okay? #sprecher:lily #stimmu
 Late August. Three days of packing, one long day in the car. #sprecher:erzaehler #bild:einzug_fahrt #musik:aus
 Past the Maple Falls town sign, water is rushing somewhere. #sprecher:erzaehler #bild:einzug_fahrt
 Birch Lane. An old wooden house with a porch, a maple in front whose leaves are already red at the edges. #sprecher:erzaehler #bild:einzug_haus #schwenk:haustuer
-The moving truck stands at the curb with its tailgate open. #sprecher:erzaehler #bild:einzug_haus #schwenk:fz11LkwRechts
+The moving truck stands at the curb with its tailgate open. #sprecher:erzaehler #bild:einzug_haus #schwenk:mf43Umzugswagen
 Mom turns off the engine. Then the two of you stand in front of the house. #sprecher:erzaehler #bild:aus #schwenk:held
 This is it. Our house. #sprecher:mutter #stimmung:muede
 I know it's not the old apartment. But it has a yard. #sprecher:mutter #stimmung:laechelt
@@ -750,7 +750,6 @@ Caleb sets up a position he copied out of a book. Your move. Eight moves. #sprec
 // Rückmeldung nach dem Duell (begegnungen.json `danach`): Jeder Ausgang führt weiter; danach Lily gegen
 // Caleb, erzählt. {held} sieht zu und sagt nichts.
 === lily_samstag_ende ===
-~ wasHaengtFertig = true
 {
 - ausgangMapleFallsCaleb == "sieg":
     Caleb stares at the board. “That was luck.” Lily giggles behind her hand. #sprecher:erzaehler
@@ -769,6 +768,8 @@ She presses a piece of chalk into your hand. #sprecher:erzaehler
 For your board. So you don't forget who taught you. #sprecher:lily #stimmung:laechelt
 ~ gibFund("kreideLily")
 ~ schreibeTagebuch("wasHaengt")
+// Erst jetzt: Mit der Variable geht Caleb von der Karte (orte.json).
+~ wasHaengtFertig = true
 -> END
 
 === lily_nachspiel_alltag ===

@@ -58,61 +58,61 @@ EINZELN: dict[str, str] = {
 # Gründe der Gruppen der Inventur vom 3.12.2026.
 GRUENDE: dict[str, str] = {
     "im Bild": (
-        "Das Beschriebene steht schon im Ausschnitt: nachgerechnet wie sichtbarkeit.py (Hochformat, jede "
-        "Lage des Helden und der Figur), meist die Figur, mit der der Held gerade spricht."
+        "Das Beschriebene steht schon im Ausschnitt: nachgerechnet wie sichtbarkeit.py (Hochformat, jede ",
+        "Lage des Helden und der Figur), meist die Figur, mit der der Held gerade spricht.",
     ),
     "gespraech": (
-        "Figurendialog: Die genannte Figur spricht mit dem Helden oder sitzt mit ihm am Brett (Partie, "
-        "Runde, Simultan); die Kamera steht bei ihr, ein Schwenk zeigte nichts Neues."
+        "Figurendialog: Die genannte Figur spricht mit dem Helden oder sitzt mit ihm am Brett (Partie, ",
+        "Runde, Simultan); die Kamera steht bei ihr, ein Schwenk zeigte nichts Neues.",
     ),
     "am ausloeser": (
-        "Dialog eines Auslösers oder Gegenstands: Der Held steht an dem Ort, den die Zeile beschreibt "
-        "(Treppe, Steg, Basar, Haltestelle, Tafel); das vorgeschlagene Ziel trifft nur ein Wort."
+        "Dialog eines Auslösers oder Gegenstands: Der Held steht an dem Ort, den die Zeile beschreibt ",
+        "(Treppe, Steg, Basar, Haltestelle, Tafel); das vorgeschlagene Ziel trifft nur ein Wort.",
     ),
     "schachbegriff": (
-        "Schachbegriff, kein Kartenobjekt: Turm als Figur, Uhr als Schachuhr am Brett, Brücke als Motiv "
-        "der Stellung."
+        "Schachbegriff, kein Kartenobjekt: Turm als Figur, Uhr als Schachuhr am Brett, Brücke als Motiv ",
+        "der Stellung.",
     ),
     "nur zu hoeren": (
-        "Nur zu hören (Turmuhr, Wasserfall, Gong, Radio); zu sehen ist nichts, die Kamera bleibt."
+        "Nur zu hören (Turmuhr, Wasserfall, Gong, Radio); zu sehen ist nichts, die Kamera bleibt.",
     ),
     "anderer ort": (
-        "Erinnerung, Gedanke, Postkarte oder Name eines anderen Orts; das Beschriebene liegt nicht auf "
-        "dieser Karte."
+        "Erinnerung, Gedanke, Postkarte oder Name eines anderen Orts; das Beschriebene liegt nicht auf ",
+        "dieser Karte.",
     ),
     "raum": (
-        "Die Zeile meint den Raum, in dem der Held steht (Halle, Werkstatt, Pavillon, Bibliothek, Hütte); "
-        "der Vorschlag wäre nur der Ausgang."
+        "Die Zeile meint den Raum, in dem der Held steht (Halle, Werkstatt, Pavillon, Bibliothek, Hütte); ",
+        "der Vorschlag wäre nur der Ausgang.",
     ),
     "erzaehlt": (
-        "Erzählter Weg oder Zeitsprung (hinausgehen, Bus, Monate später); der Ort ist nicht auf der Karte "
-        "oder die Szene wechselt gleich."
+        "Erzählter Weg oder Zeitsprung (hinausgehen, Bus, Monate später); der Ort ist nicht auf der Karte ",
+        "oder die Szene wechselt gleich.",
     ),
     "wort": (
-        "Das Stichwort meint keinen Ort (Beruf, Notizbuch, Bootsbatterie, ein gesuchter Laden); die Figur "
-        "steht vor dem Helden."
+        "Das Stichwort meint keinen Ort (Beruf, Notizbuch, Bootsbatterie, ein gesuchter Laden); die Figur ",
+        "steht vor dem Helden.",
     ),
     "letzte zeile": ("Letzte Zeile vor Partie, Simultan oder Dialogende; ein Schwenk käme nicht mehr an."),
     "auftritt": (
-        "Der Wagen hält draußen vor der Schule (nicht auf der Karte); zu sehen ist der Auftritt in der "
-        "nächsten Zeile (#gehe, begleitende Kamera)."
+        "Der Wagen hält draußen vor der Schule (nicht auf der Karte); zu sehen ist der Auftritt in der ",
+        "nächsten Zeile (#gehe, begleitende Kamera).",
     ),
     "tagesablauf": (
-        "Ein Schwenk zur Figur folgte ihrem Tagesablauf (ortstreue.py, Prüfung schwenk) und fände sie "
-        "nicht immer am erzählten Platz (Bank, Feuer); die Zeile bleibt ohne Schwenk."
+        "Ein Schwenk zur Figur folgte ihrem Tagesablauf (ortstreue.py, Prüfung schwenk) und fände sie ",
+        "nicht immer am erzählten Platz (Bank, Feuer); die Zeile bleibt ohne Schwenk.",
     ),
     "kurz": (
-        "Kurze Regung neben dem Gespräch; Slick spricht gleich weiter, ein Schwenk hin und zurück störte."
+        "Kurze Regung neben dem Gespräch; Slick spricht gleich weiter, ein Schwenk hin und zurück störte.",
     ),
     # Stellen „verlegen“ (Übergangsdialog vor dem Wechsel), angesehen am 4.12.2026: Verlegt sind die
     # Glasbrücke und der Weg zur Hochebene (`nachher` in orte.json); die übrigen bleiben vor dem Wechsel.
     "aufbruch": (
-        "Kurze Zeile beim Aufbruch, bevor die Karte wechselt: nennt den Weg und sein Ziel, beschreibt "
-        "nichts, was auf der Zielkarte zu zeigen wäre; den Ort zeigt dort die Ankunft."
+        "Kurze Zeile beim Aufbruch, bevor die Karte wechselt: nennt den Weg und sein Ziel, beschreibt ",
+        "nichts, was auf der Zielkarte zu zeigen wäre; den Ort zeigt dort die Ankunft.",
     ),
     "gesperrt": (
-        "Der Übergang ist zu (Tür, Gitter, Schloss, Stamm, Wegsperre): Die Zeile sagt, warum es nicht "
-        "weitergeht. Die Karte wechselt nicht, der Held steht vor dem, was die Zeile beschreibt."
+        "Der Übergang ist zu (Tür, Gitter, Schloss, Stamm, Wegsperre): Die Zeile sagt, warum es nicht ",
+        "weitergeht. Die Karte wechselt nicht, der Held steht vor dem, was die Zeile beschreibt.",
     ),
 }
 
@@ -241,14 +241,17 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "ironwood-museum:Mr. Teague löst das Wachs", "ironwood-museum:Mr. Teague hört zu, als",
         "maple-falls-aussen:Du gibst Mrs. Calloway", "maple-falls-aussen:{amplatz:Mrs. Calloway sieht",
         "maple-falls-diner:Hector wischt die Theke. Neben", "maple-falls-diner:Hector nimmt das Bild mit",
-        "desert-springs-antiquariat:Mr. Okoro legt den", "desert-springs-antiquariat:Mr. Okoro hat die ganze",
-        "cedar-creek-aussen:Ivy malt einen Strich",
+        "desert-springs-antiquariat:Mr. Okoro legt den",
+        "desert-springs-antiquariat:Mr. Okoro hat die ganze", "cedar-creek-aussen:Ivy malt einen Strich",
         "maple-falls-aussen:Lily hockt vor ihrem", "maple-falls-aussen:Lily hat das Kreidebrett",
         "maple-falls-aussen:Lily kaut auf ihrer", "maple-falls-aussen:Lily sagt es vor sich",
-        "maple-falls-aussen:Lily zieht Caleb am", "maple-falls-aussen:Caleb starrt auf das",
-        "maple-falls-aussen:Caleb grinst. „Siehst", "maple-falls-aussen:Lily rutscht am Kreidebrett",
-        "maple-falls-aussen:Im zwölften Zug zieht", "maple-falls-wohnzimmer:Mama hat einen Stapel",
-        "maple-falls-wohnzimmer:Mama dreht die Karte", "desert-springs-aussen:An der Tankstelle steht ein",
+        "maple-falls-aussen:Caleb steht wieder neben", "maple-falls-aussen:Daneben steht ein Junge",
+        "maple-falls-aussen:Caleb baut eine Stellung", "maple-falls-aussen:Caleb zuckt mit den",
+        "maple-falls-aussen:Caleb sagt eine Weile", "maple-falls-aussen:Lily zieht Caleb am",
+        "maple-falls-aussen:Caleb starrt auf das", "maple-falls-aussen:Caleb grinst. „Siehst",
+        "maple-falls-aussen:Lily rutscht am Kreidebrett", "maple-falls-aussen:Im zwölften Zug zieht",
+        "maple-falls-wohnzimmer:Mama hat einen Stapel", "maple-falls-wohnzimmer:Mama dreht die Karte",
+        "desert-springs-aussen:An der Tankstelle steht ein",
         "desert-springs-garage:In der Garage ist es still.",
         "desert-springs-garage:Mira zieht die Hand zurück", "ironwood-kantine:Am Tisch am Fenster ist ein",
         "ironwood-kantine:Big Joe hat die Augen", "ironwood-kantine:{feierGesehen:Big Joe reibt",
@@ -260,10 +263,10 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "port-delacroix-aussen:Am Kai liegt ein Boot",
         "port-delacroix-turnhalle:Remy klemmt die Trompete unter",
         "port-delacroix-werkstatt:Céleste sieht auf deine", "riverton-aussen:{rivale} steht neben der",
-        "riverton-aussen:Eli spielt heute am Holztisch",
-        "riverton-aussen:Eli sitzt wieder am leuchtenden", "riverton-aussen:Eli sitzt am Rand bei der",
-        "riverton-bahnhofshalle:Pops bündelt Zeitungen. Er", "summit-city-aussen:Sol lacht und schiebt dir",
-        "summit-city-aussen:Sol schiebt den Drachen neben", "maple-falls-aussen:Carla sitzt vor dem Brett",
+        "riverton-aussen:Eli spielt heute am Holztisch", "riverton-aussen:Eli sitzt wieder am leuchtenden",
+        "riverton-aussen:Eli sitzt am Rand bei der", "riverton-bahnhofshalle:Pops bündelt Zeitungen. Er",
+        "summit-city-aussen:Sol lacht und schiebt dir", "summit-city-aussen:Sol schiebt den Drachen neben",
+        "maple-falls-aussen:Carla sitzt vor dem Brett",
     ),
     "am ausloeser": (
         "riverton-aussen:Die Tür des Wohnwagens steht", "maple-falls-park:Die Bank ist leer. Das",
@@ -280,8 +283,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-park:Auf der Bank liegt nichts",
         "maple-falls-park:{begleiter == \"juno\":Juno ist schon",
         "pinewood-camp-aussen:Der Kiosk des Camps. An der", "riverton-aussen:Am Brückenkopf ist es still.",
-        "riverton-aussen:Am Brückenkopf, wo sonst",
-        "riverton-pavillon:Am Geländer zum Fluss steht",
+        "riverton-aussen:Am Brückenkopf, wo sonst", "riverton-pavillon:Am Geländer zum Fluss steht",
         "riverton-pavillon:Auf einem Tischchen am", "silicon-bay-aussen:{~Die Infosäule zeigt einen",
         "summit-city-aussen:Über dem Marktplatz hängen", "summit-city-aussen:Am Abend leuchten die",
     ),
@@ -291,33 +293,32 @@ STELLEN: dict[str, tuple[str, ...]] = {
 "capital-arena-halle:Einen Turm, und ein Feld",
         "capital-arena-halle:{zugerratenTurm:Ambrose sieht", "ironwood-museum:Ins Wachs ist ein Turm",
         'capital-arena-ubahnhof:"remis": {rv_Er} hält dir die',
-        "cedar-creek-aussen:Die Zwillinge stehen noch auf",
-        "cedar-creek-bibliothek:Stille. Die Uhr tickt.", "desert-springs-garage:Gegen einen Läufer und einen",
+        "cedar-creek-aussen:Die Zwillinge stehen noch auf", "cedar-creek-bibliothek:Stille. Die Uhr tickt.",
+        "desert-springs-garage:Gegen einen Läufer und einen",
         "ghost-town-saloon:Ein Turm gegen zwei Springer.", "ghost-town-saloon:{rv_Sein}e Springer decken",
         "ironwood-aussen:Am Güterbahnhof sitzt ein", "ironwood-aussen:Das Kreidebrett ist halb",
         "ironwood-kantine:Die Nadel liegt auf dem", "ironwood-kantine:Dahinter, auf derselben",
-        "ironwood-museum:Du siehst noch einmal durch",
-        "ironwood-museum:Ein Turm, zum Schlagen", "ironwood-umkleide:Du hältst die Laterne in das",
+        "ironwood-museum:Du siehst noch einmal durch", "ironwood-museum:Ein Turm, zum Schlagen",
+        "ironwood-umkleide:Du hältst die Laterne in das",
         "maple-falls-dachboden:Die Figuren stehen mitten in",
         "port-delacroix-turnhalle:Sechs Züge später steht dein",
         "port-delacroix-werkstatt:Auf dem Arbeitstisch steht dein",
-        "riverton-pavillon:Er steckt dir die Nadel an,", "silicon-bay-akademie:Eine andere Partie. Ein Opfer",
-        "silicon-bay-aussen:Seine Uhr lief. Er hat",
+        "riverton-pavillon:Er steckt dir die Nadel an,",
+        "silicon-bay-akademie:Eine andere Partie. Ein Opfer", "silicon-bay-aussen:Seine Uhr lief. Er hat",
         "summit-city-aussen:Auf dem Gipfelfelsen steht", "summit-city-huette:Ein Turm, der hängt und hängt",
-        "summit-city-huette:{rivale} zieht den Turm.",
-        "summit-city-huette:Ward zieht ihren König ein", "summit-city-huette:Er stellt die polierte",
-        "summit-city-huette:{angesprochen:Ein alter Mann",
+        "summit-city-huette:{rivale} zieht den Turm.", "summit-city-huette:Ward zieht ihren König ein",
+        "summit-city-huette:Er stellt die polierte", "summit-city-huette:{angesprochen:Ein alter Mann",
         # Abenteuer 7 (6.12.2026): „Keine Uhr“ meint die Schachuhr, die im Kellerclub fehlt.
         "silicon-bay-kellerclub:{stunde == 7:An den", "silicon-bay-kellerclub:Vor Nova steht ein",
     ),
     "nur zu hoeren": (
         "cedar-creek-bibliothek:Coach Delgado pfeift. In der",
-        "cedar-creek-archiv:Über dir schlägt die Uhr.",
-        "cedar-creek-bibliothek:Die Uhr im Türmchen tickt.",
+        "cedar-creek-archiv:Über dir schlägt die Uhr.", "cedar-creek-bibliothek:Die Uhr im Türmchen tickt.",
         "cedar-creek-bibliothek:Über euch schlägt die Uhr,",
         "cedar-creek-bibliothek:Über euch tickt die Uhr im",
         "desert-springs-garage:Abend in der Garage. Grillen,",
-        "maple-falls-dachboden:Es ist still im Zimmer.", "maple-falls-dachboden:Unten summt der Kühlschrank.",
+        "maple-falls-dachboden:Es ist still im Zimmer.",
+        "maple-falls-dachboden:Unten summt der Kühlschrank.",
         "maple-falls-dachboden:Lange kommt keine Antwort.",
         "maple-falls-dachboden:Du hörst den Wasserfall noch",
     ),
@@ -329,7 +330,8 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-wohnzimmer:Eine Postkarte mit einem", "maple-falls-wohnzimmer:Eine Postkarte aus Iron",
         "maple-falls-wohnzimmer:Ganz unten ein Tischset",
         # Abenteuer 6 und 7 (6.12.2026): Karte von Tamsin, Postkarte von Theo im Poststapel.
-        "maple-falls-wohnzimmer:„Eli aus dem Park wohnt", "maple-falls-wohnzimmer:Eine Postkarte aus Silicon",
+        "maple-falls-wohnzimmer:„Eli aus dem Park wohnt",
+        "maple-falls-wohnzimmer:Eine Postkarte aus Silicon",
         "maple-falls-wohnzimmer:„Acht Kinder, ein Heizlüfter",
         "capital-arena-aussen:Dann lacht er, laut, von ganz",
         "crossroads-raststaette:König der Hügel, von Abe am",
@@ -341,11 +343,10 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "desert-springs-garage:Es ist wie ein Sturm. Aber du",
         "desert-springs-garage:Er beginnt zu lachen. Das",
         "desert-springs-garage:Du denkst an einen Wohnwagen", "desert-springs-garage:Oben ein Wasserfall.",
-        "ironwood-aussen:Der Fernbus nach Silicon Bay",
-        "maple-falls-wohnzimmer:Du sagst alles in einem",
+        "ironwood-aussen:Der Fernbus nach Silicon Bay", "maple-falls-wohnzimmer:Du sagst alles in einem",
         "port-delacroix-werkstatt:Claire hat aufgepasst. Das",
-        "riverton-bahnhofshalle:Mit jedem Schlag wird die",
-        "summit-city-bergladen:Auf der Theke steht ein", "summit-city-aussen:Die Hütte der Großmeisterin",
+        "riverton-bahnhofshalle:Mit jedem Schlag wird die", "summit-city-bergladen:Auf der Theke steht ein",
+        "summit-city-aussen:Die Hütte der Großmeisterin",
     ),
     "raum": (
         "port-delacroix-turnhalle:Am nächsten Morgen ist die Halle",
@@ -364,10 +365,9 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-aussen:Am Samstag früh klingelt eine",
         "maple-falls-clubraum:Dein Handy summt. Mama: „Coach",
         "desert-springs-garage:{not abendMotelGesehen: Draußen ist es",
-        "maple-falls-park:Juno wartet schon, wo die",
-        "maple-falls-wohnzimmer:Unten klappert Mama noch mit",
-        "capital-arena-halle:Langsam wird die Halle leer.",
-        "maple-falls-park:Heute ist Freitag. Zurück", "ghost-town-saloon:Die Nacht verbringt ihr im",
+        "maple-falls-park:Juno wartet schon, wo die", "maple-falls-wohnzimmer:Unten klappert Mama noch mit",
+        "capital-arena-halle:Langsam wird die Halle leer.", "maple-falls-park:Heute ist Freitag. Zurück",
+        "ghost-town-saloon:Die Nacht verbringt ihr im",
     ),
     "wort": (
         "ironwood-kantine:Kranführer, dreißig Jahre,", "ironwood-kantine:Eine junge Frau mit Bauhelm",

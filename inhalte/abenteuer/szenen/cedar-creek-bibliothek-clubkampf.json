@@ -79,11 +79,6 @@
       "versatz": [-2, 3]
     },
     {
-      "moebel": "cc12NadelBuch",
-      "auf": "schach1",
-      "versatz": [10, 2]
-    },
-    {
       "moebel": "cc4StuhlVorn",
       "feld": [10, 6],
       "versatz": [8, 0],

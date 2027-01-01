@@ -1052,6 +1052,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht nachtImLesesaal"
       }
      ]
     },
@@ -1098,6 +1103,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht nachtImLesesaal"
       }
      ]
     },
@@ -1126,7 +1136,7 @@
     },
     {
      "id": 24,
-     "name": "mf3BrettKlein",
+     "name": "mf43AltesBrettKlein",
      "type": "moebel",
      "x": 218,
      "y": 42,
@@ -1195,6 +1205,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht nachtImLesesaal"
       }
      ]
     },

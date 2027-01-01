@@ -80,9 +80,6 @@ GEPRUEFT: dict[tuple[str, str, str, str], str] = {
     ("cedar-creek-archiv", "cc12Programmheft", "mf14SchreibtischLeer", "flach"): (
         "Stapel Hefte, der an der Hinterkante steht; der Fuß steht auf der Platte"
     ),
-    ("maple-falls-dachboden", "mf12BrettDecke", "mf7Rundtisch", "flach"): (
-        "Ein Tuch über dem Brett, es fällt hinten über die Tischkante"
-    ),
 }
 
 Rechteck = tuple[float, float, float, float]

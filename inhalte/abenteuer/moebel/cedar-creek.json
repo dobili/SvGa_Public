@@ -4149,6 +4149,70 @@
         "............#.....#............."
       ],
       "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): Claude, Ansicht 1.12.2026 (Gemini-Gebäude der Sichtprüfung); Kollision Katalog 13.12.2026 (kollision-1312, Verifizierer): tuer: Zugang nicht mehr in die Fassade geschnitten, nur Türbild und nicht begehbare Teile (5 Zellen, Regel R2 des Verifizierers); Podest, Treppe und Veranda davor bleiben begehbar"
+    },
+    "cc43Boxerfoto": {
+      "quelle": "spiel/eigene/akt1/boxerfoto.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": false,
+      "art": "bild",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand",
+      "hinweis": "vergilbtes Foto: Boxer mit erhobenen Fäusten, Cedar Creek 1923"
+    },
+    "cc43Plakat": {
+      "quelle": "spiel/eigene/akt1/plakat_perfect_move_kind.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": true,
+      "art": "schild",
+      "zustand": "neu",
+      "stil": "modern",
+      "maske_fein": ["........", "........", "........", "........", "........", "........", "........", "........", "........", ".#....#.", ".#....#.", ".#....#."],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
+      "sortierlinie": 46,
+      "blick": "unten",
+      "hinweis": "glänzendes Plakat von Perfect Move mit einem Kind, das in einen Bildschirm lächelt"
+    },
+    "cc43Picknickdecke": {
+      "quelle": "spiel/eigene/akt1/picknickdecke.png",
+      "breite": 32,
+      "hoehe": 28,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "natur",
+      "ebene": "boden",
+      "begehbar": true,
+      "begehbar_grund": "ausgebreitete Decke im Gras"
+    },
+    "cc43Basarschild": {
+      "quelle": "spiel/eigene/akt1/basarschild.png",
+      "breite": 23,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "schild",
+      "zustand": "gebraucht",
+      "stil": "einfach",
+      "maske_fein": ["........", "........", "........", "######.."],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
+      "sortierlinie": 14,
+      "blick": "unten",
+      "hinweis": "Pappschild am Basartisch der Bibliothek"
+    },
+    "cc43Springerpaar": {
+      "quelle": "spiel/eigene/akt1/springerpaar.png",
+      "breite": 17,
+      "hoehe": 14,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "neu",
+      "stil": "rustikal",
+      "begehbar": true,
+      "begehbar_grund": "steht auf der Werkbank",
+      "hinweis": "die beiden Springer des zweiten Satzes, zuerst gemacht"
     }
   }
 }

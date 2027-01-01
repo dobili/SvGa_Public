@@ -41,7 +41,7 @@
       "versatz": [0, 3]
     },
     {
-      "moebel": "cc4Boxerfoto",
+      "moebel": "cc43Boxerfoto",
       "feld": [5, 1],
       "an_wand": true
     },
@@ -107,7 +107,8 @@
     {
       "moebel": "cc12Programmheft",
       "auf": "tisch",
-      "versatz": [-5, -4]
+      "versatz": [-5, -4],
+      "wenn": "erzaehlung1858Gesehen"
     },
     {
       "moebel": "cc4ArchivregalB",

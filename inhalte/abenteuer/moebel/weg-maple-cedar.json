@@ -1266,6 +1266,36 @@
         "......##..........#....."
       ]
     },
+    "mf43Wohnmobil": {
+      "quelle": "spiel/eigene/akt1/wohnmobil_gambit.png",
+      "lauf": "waagrecht",
+      "breite": 96,
+      "hoehe": 64,
+      "kollision": true,
+      "art": "fahrzeug",
+      "blick": "rechts",
+      "zustand": "gebraucht",
+      "stil": "laendlich",
+      "sortierlinie": 56,
+      "maske_fein": [
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "#######################.",
+        "#######################.",
+        "#######################.",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        ".######################.",
+        ".....####........####...",
+        "......##..........#....."
+      ]
+    },
     "mf8FlohmarktHof": {
       "quelle": "modern-farm/Single_Files_16x16/0_Complete_Tileset_Singles_16x16/Farmer_House_2_16x16.png",
       "breite": 160,
@@ -1690,6 +1720,18 @@
       "maske_fein_von_hand": "Rumpf auf den Böcken sperrt (unterer Teil des Bilds), darüber der Kiel in der Draufsicht",
       "hinweis": "Henriks Ruderboot kieloben auf zwei Böcken an Land, ohne Wassersaum, Ruder daneben; der Dialog sagt „liegt kieloben auf dem Kai“ (Lockport, Sichtprüfung g4) (Sichtprüfung 01.12.2026, Gemini G1, werkzeuge/gemini_gegenstaende_0112.py)",
       "sortierlinie": 24
+    },
+    "wg43Angel": {
+      "quelle": "spiel/eigene/akt1/angel_wasser.png",
+      "breite": 30,
+      "hoehe": 50,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "Rute in einer Astgabel, die Pose treibt im Wasser",
+      "hinweis": "Ronjas Angel in einer Astgabel am Ufer, Pose im Wasser"
     }
   }
 }

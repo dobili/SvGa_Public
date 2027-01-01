@@ -60,14 +60,9 @@
       "feld": [6, 4]
     },
     {
-      "moebel": "mf4SesselHinten",
+      "moebel": "mf43Sofa",
       "feld": [6, 6],
-      "zu": "tvboard"
-    },
-    {
-      "moebel": "mf4SesselHinten",
-      "feld": [8, 6],
-      "zu": "tvboard"
+      "versatz": [8, 0]
     },
     {
       "moebel": "wzStehlampe",

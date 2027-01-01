@@ -849,6 +849,12 @@
       "wenn": "nicht endeAkt3Gesehen"
     },
     {
+      "moebel": "mf43BildschirmAn",
+      "auf": "bildschirm",
+      "versatz": [-2, -11],
+      "wenn": "nicht endeAkt3Gesehen und nadelCedarCreek > 0"
+    },
+    {
       "moebel": "mfc8RegalNiedrig",
       "feld": [2, 2]
     },
@@ -988,7 +994,7 @@
         "tun": "sitzt am Brett und spielt eine Übungspartie",
         "wann": "tag",
         "sagt": "statist.mapleFalls.clubraum.clubmitglied",
-        "bild": "statist-14",
+        "bild": "statist.jugend",
         "sitzt": "rechts"
       }
     },

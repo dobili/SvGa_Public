@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 33,
+ "nextobjectid": 35,
  "layers": [
   {
    "id": 1,
@@ -753,7 +753,7 @@
     },
     {
      "id": 16,
-     "name": "cc4Boxerfoto",
+     "name": "cc43Boxerfoto",
      "type": "moebel",
      "x": 80,
      "y": 16,
@@ -914,19 +914,19 @@
     },
     {
      "id": 23,
-     "name": "cc12KartonsOben",
+     "name": "mf43KartonAlt",
      "type": "moebel",
      "x": 48,
      "y": 64,
-     "width": 96,
-     "height": 32,
+     "width": 16,
+     "height": 21,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 88
+       "value": 77
       },
       {
        "name": "kollision",
@@ -937,6 +937,52 @@
     },
     {
      "id": 24,
+     "name": "mf43KartonAlt",
+     "type": "moebel",
+     "x": 70,
+     "y": 68,
+     "width": 16,
+     "height": 21,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 81
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "name": "mf43KartonAlt",
+     "type": "moebel",
+     "x": 116,
+     "y": 64,
+     "width": 16,
+     "height": 21,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 77
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 26,
      "name": "cc12KartonsUnten",
      "type": "moebel",
      "x": 48,
@@ -959,7 +1005,7 @@
      ]
     },
     {
-     "id": 25,
+     "id": 27,
      "name": "cc12Wasserfleck",
      "type": "moebel",
      "x": 96,
@@ -982,7 +1028,7 @@
      ]
     },
     {
-     "id": 26,
+     "id": 28,
      "name": "cc17PfuetzeKeller",
      "type": "moebel",
      "x": 116,
@@ -1005,7 +1051,7 @@
      ]
     },
     {
-     "id": 27,
+     "id": 29,
      "name": "cc4StuhlHinten",
      "type": "moebel",
      "x": 176,
@@ -1028,7 +1074,7 @@
      ]
     },
     {
-     "id": 28,
+     "id": 30,
      "name": "mf14SchreibtischLeer",
      "type": "moebel",
      "x": 176,
@@ -1061,7 +1107,7 @@
      ]
     },
     {
-     "id": 29,
+     "id": 31,
      "name": "cc4Leselampe",
      "type": "moebel",
      "x": 189,
@@ -1084,7 +1130,7 @@
      ]
     },
     {
-     "id": 30,
+     "id": 32,
      "name": "cc12BuchOffen",
      "type": "moebel",
      "x": 177,
@@ -1107,7 +1153,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 33,
      "name": "cc12Programmheft",
      "type": "moebel",
      "x": 184,
@@ -1126,11 +1172,16 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "erzaehlung1858Gesehen"
       }
      ]
     },
     {
-     "id": 32,
+     "id": 34,
      "name": "cc4ArchivregalB",
      "type": "moebel",
      "x": 128,

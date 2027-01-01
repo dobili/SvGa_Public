@@ -25,11 +25,13 @@ export function versteckeSofortmoebel(
 }
 
 /**
- * Zeigt alle verborgenen Möbel mit diesem Namen (`#moebel:ds28Kellerkiste`).
+ * Zeigt alle verborgenen Möbel mit diesem Namen (`#moebel:ds28Kellerkiste`), mehrere mit Komma getrennt.
+ * Beispiel: „Ein Schachbrett.“ zeigt das alte Brett und zugleich die Decke daneben am Boden.
  * Sonderfall: ohne Tag, unbekannt oder schon sichtbar → nichts geschieht.
  */
 export function zeigeSofortmoebel(szene: Phaser.Scene, name: string | undefined): void {
   if (!name) return;
+  const namen = name.split(",");
   for (const kind of szene.children.list)
-    if (kind.getData(MARKE) === name) (kind as Phaser.GameObjects.Image).setVisible(true);
+    if (namen.includes(kind.getData(MARKE) as string)) (kind as Phaser.GameObjects.Image).setVisible(true);
 }

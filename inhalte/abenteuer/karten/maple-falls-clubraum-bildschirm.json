@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 212,
+ "nextobjectid": 213,
  "layers": [
   {
    "id": 1,
@@ -1561,7 +1561,7 @@
       {
        "name": "bild",
        "type": "string",
-       "value": "statist-14"
+       "value": "statist.jugend"
       },
       {
        "name": "sitzt",
@@ -5915,6 +5915,34 @@
     },
     {
      "id": 209,
+     "name": "mf43BildschirmAn",
+     "type": "moebel",
+     "x": 259,
+     "y": 68,
+     "width": 6,
+     "height": 4,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 88.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht endeAkt3Gesehen und nadelCedarCreek > 0"
+      }
+     ]
+    },
+    {
+     "id": 210,
      "name": "mfc8RegalNiedrig",
      "type": "moebel",
      "x": 32,
@@ -5937,7 +5965,7 @@
      ]
     },
     {
-     "id": 210,
+     "id": 211,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 208,
@@ -5960,7 +5988,7 @@
      ]
     },
     {
-     "id": 211,
+     "id": 212,
      "name": "mf4Fussmatte",
      "type": "moebel",
      "x": 224,

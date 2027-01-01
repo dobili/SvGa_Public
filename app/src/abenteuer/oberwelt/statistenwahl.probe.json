@@ -784,10 +784,10 @@
           "x": 11,
           "y": 11,
           "tun": "sitzt am Brett und spielt eine Übungspartie",
-          "bild": "statist-14",
+          "bild": "statist.jugend",
           "rolle": null,
           "sitzt": true,
-          "erwartet": "statist-14"
+          "erwartet": "statist.jugend"
         },
         {
           "name": "mutterWartet",
@@ -833,6 +833,16 @@
           "rolle": null,
           "sitzt": true,
           "erwartet": "statist.rentnerin"
+        },
+        {
+          "name": "rentnerin2",
+          "x": 11,
+          "y": 7,
+          "tun": "sitzen in der Nische und teilen sich ein Stück Apfelkuchen",
+          "bild": null,
+          "rolle": null,
+          "sitzt": true,
+          "erwartet": "statist.oma-strick"
         }
       ]
     },

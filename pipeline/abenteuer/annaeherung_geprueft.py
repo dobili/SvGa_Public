@@ -36,7 +36,6 @@ OFFEN: dict[tuple[str, str], str] = {
     ("pwZelt", "luft"): "leere Ecken neben der Zeltspitze gesperrt",
     ("pwZeltGruen", "luft"): "leere Ecken neben der Zeltspitze gesperrt",
     ("pwZeltBeige", "luft"): "leere Ecken neben der Zeltspitze gesperrt",
-    ("pd7Angel", "luft"): "nur noch Flussweg (93, 20), Akt 1: ganze Kacheln um eine dünne Rute gesperrt",
     ("mf5ThekeRechts", "luft"): "nur noch Diner Maple Falls (9, 4), Akt 1: Kachelsperre neben dem Thekenende",
     ("baumstumpf", "luft"): "nur noch Zedernpfad (85, 13), Akt 1: 8 px leerer Bildrand am Stumpf gesperrt",
 }

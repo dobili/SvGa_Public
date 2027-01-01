@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 32,
+ "nextobjectid": 33,
  "layers": [
   {
    "id": 1,
@@ -1270,11 +1270,44 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht (nadelIronwood > 0)"
       }
      ]
     },
     {
      "id": 30,
+     "name": "cc43Springerpaar",
+     "type": "moebel",
+     "x": 95,
+     "y": 95,
+     "width": 17,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "float",
+       "value": 112.001
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nadelIronwood > 0"
+      }
+     ]
+    },
+    {
+     "id": 31,
      "name": "cc27SpaeneMittel",
      "type": "moebel",
      "x": 32,
@@ -1297,7 +1330,7 @@
      ]
     },
     {
-     "id": 31,
+     "id": 32,
      "name": "cc27SpaeneKlein",
      "type": "moebel",
      "x": 112,

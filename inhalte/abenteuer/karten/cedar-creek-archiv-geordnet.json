@@ -735,7 +735,7 @@
     },
     {
      "id": 15,
-     "name": "cc4Boxerfoto",
+     "name": "cc43Boxerfoto",
      "type": "moebel",
      "x": 80,
      "y": 16,
@@ -1039,6 +1039,11 @@
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "erzaehlung1858Gesehen"
       }
      ]
     },

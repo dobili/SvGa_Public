@@ -44,6 +44,11 @@
       "ebene": 4
     },
     {
+      "moebel": "cc12RoboterHalb",
+      "feld": [7, 7],
+      "versatz": [0, -2]
+    },
+    {
       "moebel": "cc4RegalB",
       "feld": [11, 1],
       "versatz": [0, 3]

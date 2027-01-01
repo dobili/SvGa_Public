@@ -605,7 +605,7 @@ Hüpft der jetzt gerade oder schief? Zeig's mir noch mal, ja? #sprecher:lily #st
 Ende August. Drei Tage Packen, ein langer Tag im Auto. #sprecher:erzaehler #bild:einzug_fahrt #musik:aus
 Hinter dem Ortsschild von Maple Falls rauscht irgendwo Wasser. #sprecher:erzaehler #bild:einzug_fahrt
 Birch Lane. Ein altes Holzhaus mit Veranda, davor ein Ahorn, dessen Blätter an den Rändern schon rot sind. #sprecher:erzaehler #bild:einzug_haus #schwenk:haustuer
-Am Bordstein steht der Umzugswagen mit offener Klappe. #sprecher:erzaehler #bild:einzug_haus #schwenk:fz11LkwRechts
+Am Bordstein steht der Umzugswagen mit offener Klappe. #sprecher:erzaehler #bild:einzug_haus #schwenk:mf43Umzugswagen
 Mama stellt den Motor ab. Dann steht ihr zusammen vor dem Haus. #sprecher:erzaehler #bild:aus #schwenk:held
 Das ist es. Unser Haus. #sprecher:mutter #stimmung:muede
 Ich weiß, es ist nicht die alte Wohnung. Aber es hat einen Garten. #sprecher:mutter #stimmung:laechelt
@@ -762,7 +762,6 @@ Caleb baut eine Stellung auf, die er aus einem Buch abgeschrieben hat. Du bist a
 // Rückmeldung nach dem Duell (begegnungen.json `danach`): Jeder Ausgang führt weiter; danach Lily gegen
 // Caleb, erzählt. {held} sieht zu und sagt nichts.
 === lily_samstag_ende ===
-~ wasHaengtFertig = true
 {
 - ausgangMapleFallsCaleb == "sieg":
     Caleb starrt auf das Brett. „Das war Glück.“ Lily kichert hinter vorgehaltener Hand. #sprecher:erzaehler
@@ -781,6 +780,8 @@ Sie drückt dir ein Stück Kreide in die Hand. #sprecher:erzaehler
 Für dein Brett. Damit du nicht vergisst, wer's dir beigebracht hat. #sprecher:lily #stimmung:laechelt
 ~ gibFund("kreideLily")
 ~ schreibeTagebuch("wasHaengt")
+// Erst jetzt: Mit der Variable geht Caleb von der Karte (orte.json).
+~ wasHaengtFertig = true
 -> END
 
 === lily_nachspiel_alltag ===

@@ -126,7 +126,7 @@ VAR versoehnungGesehen = false
 
 === brett_beruehren ===
 ~ brettBeruehrt = true
-Ein Schachbrett. Altes Holz, dunkel an den Ecken. #sprecher:erzaehler
+Ein Schachbrett. Altes Holz, dunkel an den Ecken. #sprecher:erzaehler #moebel:mf43AltesBrett,mf43DeckeBeiseite
 Am Rand eingebrannt, ganz klein: A. W. 1857. #sprecher:erzaehler
 Die Figuren stehen mitten in einer Partie. Ein Turm weit vorn, zwei Springer dicht beieinander, eine Handvoll Bauern. #sprecher:erzaehler
 Du hebst den weißen König an. Er ist schwerer, als du dachtest. #sprecher:erzaehler #pause #klang:koenig_heben

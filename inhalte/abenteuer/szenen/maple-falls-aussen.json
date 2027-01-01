@@ -70,6 +70,16 @@
       "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
     },
     {
+      "moebel": "mfAhorn",
+      "feld": [6, 4],
+      "wenn": "nicht (kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
+      "moebel": "ntKahlAhorn",
+      "feld": [6, 4],
+      "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
+    },
+    {
       "moebel": "ntKahlCamp1",
       "feld": [12, 4],
       "wenn": "(kaufGesehen und nadelDesertSprings < 1)"
@@ -1161,7 +1171,7 @@
     {
       "moebel": "mf12Kreidebrett",
       "feld": [15, 24],
-      "wenn": "nicht lilyGeholfen"
+      "wenn": "nicht (lilyGeholfen oder (dinerLilyOffen und lilyGetroffen))"
     },
     {
       "moebel": "mf3StuhlDunkelRechts",
@@ -1174,13 +1184,23 @@
     {
       "moebel": "mf12KreidebrettSpringer",
       "feld": [15, 24],
-      "wenn": "lilyGeholfen"
+      "wenn": "lilyGeholfen oder (dinerLilyOffen und lilyGetroffen)"
     },
     {
-      "moebel": "fz11LkwRechts",
-      "feld": [6, 25],
-      "massstab": 0.7,
-      "versatz": [0, -8],
+      "moebel": "mf43Umzugswagen",
+      "feld": [6, 24],
+      "versatz": [0, 4],
+      "wenn": "nicht ankunftGesehen"
+    },
+    {
+      "moebel": "mf43AutoGrau",
+      "feld": [14, 25],
+      "wenn": "nicht ankunftGesehen"
+    },
+    {
+      "moebel": "mf4KartonStapel",
+      "feld": [5, 20],
+      "versatz": [4, 8],
       "wenn": "nicht ankunftGesehen"
     },
     {
@@ -1191,7 +1211,7 @@
       "id": "calloTisch"
     },
     {
-      "moebel": "mf3BrettKlein",
+      "moebel": "mf3BrettKleinFiguren",
       "auf": "calloTisch",
       "versatz": [0, 1]
     },
@@ -1437,7 +1457,7 @@
       "moebel": "mf12FahrradJuno",
       "feld": [7, 24],
       "versatz": [2, 0],
-      "wenn": "verbotGesehen und nicht ankunftIronwoodGesehen"
+      "wenn": "(angelnGesehen oder junoFahrradGesehen) und nicht ankunftIronwoodGesehen"
     }
   ],
   "ausloeser": [
@@ -1567,6 +1587,11 @@
       "sitzt": "rechts"
     },
     {
+      "name": "caleb",
+      "feld": [13, 24],
+      "blick": "rechts"
+    },
+    {
       "name": "calloway",
       "feld": [3, 32],
       "sitzt": "rechts"
@@ -1631,9 +1656,9 @@
     {
       "name": "eichhoernchen",
       "typ": "tier",
-      "feld": [9, 6],
+      "feld": [8, 8],
       "eigenschaften": {
-        "von": "9,5",
+        "von": "7,8",
         "bis": "9,8",
         "verhalten": "ausweichen"
       }

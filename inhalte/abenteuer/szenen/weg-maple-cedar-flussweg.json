@@ -85,8 +85,9 @@
       "feld": [28, 9]
     },
     {
-      "moebel": "pd7Angel",
-      "feld": [93, 20]
+      "moebel": "wg43Angel",
+      "feld": [92, 20],
+      "versatz": [14, 4]
     },
     {
       "moebel": "wg13Zapfeneimer",
@@ -578,10 +579,6 @@
     {
       "moebel": "wg4SteinB",
       "feld": [92, 17]
-    },
-    {
-      "moebel": "wg4BlumeBlau",
-      "feld": [69, 20]
     },
     {
       "moebel": "wg4BuschKlein",
@@ -1517,6 +1514,17 @@
       "moebel": "wg6Seil",
       "feld": [99, 21],
       "versatz": [-2, -3]
+    },
+    {
+      "moebel": "cc43Picknickdecke",
+      "feld": [67, 19],
+      "versatz": [12, 0]
+    },
+    {
+      "moebel": "pd6KorbLeer",
+      "feld": [68, 19],
+      "versatz": [4, -2],
+      "zuschnitt": [0, 0, 0, 3]
     }
   ],
   "ausloeser": [
@@ -1653,7 +1661,7 @@
     {
       "name": "vogelbeobachterin",
       "typ": "statist",
-      "feld": [48, 19],
+      "feld": [47, 20],
       "eigenschaften": {
         "tun": "beobachtet den Reiher durchs Fernglas",
         "wann": "morgen",
@@ -1663,7 +1671,7 @@
     {
       "name": "picknickVater",
       "typ": "statist",
-      "feld": [70, 17],
+      "feld": [70, 18],
       "eigenschaften": {
         "tun": "packt den Picknickkorb aus",
         "wann": "tag",

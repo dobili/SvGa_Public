@@ -12,7 +12,7 @@ import { erzeugeLaufanimationen, standbild, stelleAufKachel } from "./figurbilde
 import { rahmenzahl, setzeSitzend, verschiebeFigurbild } from "./figurensitz";
 import { haltungAus, standbildrahmen } from "./figurzustand";
 import { rueckeAnsKopfende } from "./liegelage";
-import { kippwinkel, liegebild } from "./sitzrichtung";
+import { kippwinkel, liegebild, STANDBILD_VORN } from "./sitzrichtung";
 import { deckeZu, kopfseiteUnter } from "./vordergrund";
 import { zeigeAlsGeist } from "./geistfigur";
 import { BLICK } from "./zuwendungsschicht";
@@ -135,7 +135,7 @@ export function legeHin(figur: Phaser.GameObjects.Sprite, eigenes: boolean, kach
   const kopf = (figur.scene ? kopfseiteUnter(figur.scene, figur.x, figur.y) : null) ?? "rechts";
   const bild = eigenes ? liegebild(rahmenzahl(figur), kopf) : null;
   if (bild !== null) figur.setFrame(bild);
-  else figur.setRotation(kippwinkel(kopf));
+  else figur.setFrame(STANDBILD_VORN).setRotation(kippwinkel(kopf));
   figur.setOrigin(MITTE, MITTE);
   const [x, y] = [figur.x, figur.y];
   rueckeAnsKopfende(figur, x, y, kopf);

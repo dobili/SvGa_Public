@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import {
   bettausschnitt,
+  kopfausschnitt,
   moebelschluessel,
   ohneLuecken,
   sitzausschnitt,
@@ -122,6 +123,25 @@ describe("Decke beim Liegen", () => {
 
   it("ohne Decke, wenn die Kopfseite das ganze Bett ist", () => {
     expect(bettausschnitt(BETT, "links", { kopf: 1 })).toBeNull();
+  });
+
+  it("von der Liegenden bleibt nur der Kopf neben der Decke (Befund 34, 1.1.2027)", () => {
+    const rahmen = { breite: 32, hoehe: 32 };
+    const gekippt = { x: 0, y: 0, breite: 32, hoehe: 10 };
+    expect(kopfausschnitt(rahmen, 2 / 3, true, "links", -4)).toEqual(gekippt);
+    expect(kopfausschnitt(rahmen, 2 / 3, true, "rechts", 4)).toEqual(gekippt);
+    expect(kopfausschnitt(rahmen, 1, false, "links", -4)).toEqual({
+      ...rahmen,
+      x: 0,
+      y: 0,
+      breite: 12,
+    });
+    expect(kopfausschnitt(rahmen, 1, false, "rechts", 4)).toEqual({
+      ...rahmen,
+      x: 20,
+      y: 0,
+      breite: 12,
+    });
   });
 
   it("Schlüssel eines Möbels: Name und Lage", () => {

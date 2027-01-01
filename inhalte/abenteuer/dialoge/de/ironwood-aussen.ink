@@ -165,7 +165,7 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
     Am Fahrplan steht der Bus nach Riverton. Heute nimmst du ihn nicht: In der Kantine wartet Mama am Stahlbrett. #sprecher:erzaehler
     -> END
 - einladungVerabredet and not einladungGesehen:
-    Am Fahrplan steht der Bus nach Riverton. Heute nimmst du ihn nicht: {tageszeit == "abend" or tageszeit == "nacht":{rivale} wartet|Am Abend wartet {rivale}} an der alten Stahlbrücke. #sprecher:erzaehler
+    Am Fahrplan steht der Bus nach Riverton. Du nimmst ihn nicht: {tageszeit == "abend" or tageszeit == "nacht":{rivale} wartet|Heute Abend wartet {rivale}} an der alten Stahlbrücke. #sprecher:erzaehler
     -> END
 }
 {not einladungGesehen or abfahrtSiliconGesehen: -> bus_riverton_fahrt}

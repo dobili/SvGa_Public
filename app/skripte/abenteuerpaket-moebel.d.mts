@@ -21,6 +21,9 @@ export function moebelJeOrt(
 /** Bilder einer Tür, die sich öffnet (tuer_zwischen, dann tuer_offen); sonst leer. */
 export function tuerbilder(angabe: unknown): string[];
 
+/** Türbilder und Sprachfassungen (sprachbild), die auf dem Bogen des Möbels liegen müssen. */
+export function nebenbilder(angabe: unknown): string[];
+
 /** Genutzte Möbel samt den Bildern ihrer Türen, die sich öffnen (aus dem ganzen Katalog). */
 export function mitTuerbildern(
   genutzt: Readonly<Record<string, unknown>>,

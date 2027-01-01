@@ -5385,7 +5385,29 @@
         "...######..."
       ]
     },
+    "mf9AbsperrbockBreitEn": {
+      "quelle": "spiel/eigene/englisch/absperrbock_breit.png",
+      "sortierlinie": 24,
+      "breite": 48,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "absperrung",
+      "zustand": "neu",
+      "stil": "modern",
+      "maske_fein": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "#..#######.#",
+        "############",
+        ".##.......#.",
+        "............"
+      ],
+      "beschreibung": "Englische Fassung von mf9AbsperrbockBreit (Feld sprachbild, Auftrag 1.1.2027, werkzeuge/schilder_englisch_0101.py)"
+    },
     "mf9AbsperrbockBreit": {
+      "sprachbild": { "en": "mf9AbsperrbockBreitEn" },
       "quelle": "spiel/eigene/n1412/mf9AbsperrbockBreit/absperrbock_breit.png",
       "quelle_fein": "spiel/eigene/f25/n1412/mf9AbsperrbockBreit/absperrbock_breit.png",
       "fein": 2.5,
@@ -6433,7 +6455,20 @@
       "begehbar": true,
       "begehbar_grund": "hängt an der Wand"
     },
+    "mf13PlakatZaehlenEn": {
+      "quelle": "spiel/eigene/englisch/plakat_zaehlen.png",
+      "breite": 32,
+      "hoehe": 24,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "gebraucht",
+      "stil": "schule",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand",
+      "beschreibung": "Englische Fassung von mf13PlakatZaehlen (Feld sprachbild, Auftrag 1.1.2027, werkzeuge/schilder_englisch_0101.py)"
+    },
     "mf13PlakatZaehlen": {
+      "sprachbild": { "en": "mf13PlakatZaehlenEn" },
       "quelle": "spiel/eigene/plakat_erst_zaehlen_klein.png",
       "breite": 32,
       "hoehe": 24,

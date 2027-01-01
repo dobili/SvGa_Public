@@ -54,10 +54,19 @@ export function tuerbilder(angabe) {
   return [...(angabe.tuer_zwischen ?? []), angabe.tuer_offen];
 }
 
-/** „karten/maple-falls-park.json“ → „maple-falls-park.json“ (Schlüssel der Kartentexte). */
+/**
+ * Alle Bilder, die neben einem Möbel auf dessen Bogen liegen müssen, obwohl keine Karte sie nennt:
+ * die der Tür (tuerbilder) und die Fassungen je Sprache (Katalogfeld sprachbild, app
+ * src/abenteuer/oberwelt/sprachbild.ts). Beispiel: { sprachbild: { en: "mf13PlakatZaehlenEn" } } →
+ * ["mf13PlakatZaehlenEn"].
+ */
+export function nebenbilder(angabe) {
+  return [...tuerbilder(angabe), ...Object.values(angabe?.sprachbild ?? {})];
+}
+
 /**
  * Ergänzt die genutzten Möbel um die Bilder ihrer Türen, die sich öffnen (tuer_zwischen,
- * tuer_offen). Warum: Diese Namen stehen nur im Katalog, nie in einer Karte oder einem Dialog,
+ * tuer_offen), und ihre Sprachfassungen. Warum: Diese Namen stehen nur im Katalog, nie in einer Karte oder einem Dialog,
  * deshalb fielen sie aus `genutzteMoebel` heraus, und der Paketbau fand ihre Angabe nicht.
  * Beispiel: { rv8GlastuerNord } → { rv8GlastuerNord, rv8GlastuerNordZwischen1, …, rv8GlastuerNordOffen }.
  * Sonderfall: Ein Türbild, das im Katalog fehlt, bleibt weg (der Katalogtest meldet es).
@@ -65,10 +74,11 @@ export function tuerbilder(angabe) {
 export function mitTuerbildern(genutzt, alle) {
   const ergebnis = { ...genutzt };
   for (const angabe of Object.values(genutzt))
-    for (const bild of tuerbilder(angabe)) if (alle[bild]) ergebnis[bild] = alle[bild];
+    for (const bild of nebenbilder(angabe)) if (alle[bild]) ergebnis[bild] = alle[bild];
   return ergebnis;
 }
 
+/** „karten/maple-falls-park.json“ → „maple-falls-park.json“ (Schlüssel der Kartentexte). */
 function dateiname(pfad) {
   return pfad.split("/").pop();
 }
@@ -94,7 +104,7 @@ export function moebelJeOrt(orte, kartentexte, moebel) {
         }
       }
     }
-    for (const name of [...namen]) for (const bild of tuerbilder(moebel[name])) namen.add(bild);
+    for (const name of [...namen]) for (const bild of nebenbilder(moebel[name])) namen.add(bild);
     if (namen.size > 0) jeOrt.set(ort.kennung, [...namen].sort());
   }
   return jeOrt;

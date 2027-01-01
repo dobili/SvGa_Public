@@ -10,7 +10,8 @@
  *     PROBE_STAND=/tmp/akt4.json TIERFOTO_LISTE=ORDNER/stellen.json TIERFOTO_ORDNER=ORDNER \
  *     CHROMIUM_PFAD=… npx playwright test --config playwright.durchlauf.config.ts tierfoto
  *   einzeln: TIERFOTO_STELLE="karte,x,y,datei" (dazu TIERFOTO_ABSTAND, TIERFOTO_STUNDE)
- * Weitere Angaben: TIERFOTO_SERIE (Fotos je Stelle, Vorgabe 1), TIERFOTO_BEWEGT=1 (Tiere laufen).
+ * Weitere Angaben: TIERFOTO_SERIE (Fotos je Stelle, Vorgabe 1), TIERFOTO_BEWEGT=1 (Tiere laufen),
+ * TIERFOTO_SPRACHE=en (Schilder und Texte der Sprache, oberwelt/sprachbild.ts).
  * Nicht in CI (braucht das private Spielpaket).
  * Abhängigkeiten: simstand.ts, welt.ts, e2e/abenteuer-affe.ts.
  */
@@ -31,6 +32,8 @@ const SERIE = Number(process.env.TIERFOTO_SERIE ?? "1");
 const FOTO_MS = 120 * 60_000;
 const HINWEISE_HOECHSTENS = 5;
 const KURZ_MS = 400;
+/** So lange darf das Spiel nach dem Wechsel der Sprache laden. */
+const FOTO_LADEN_MS = 60_000;
 /** Der Held steht so viele Kacheln über dem Tier: nah genug fürs Bild, scheue Tiere fliehen nicht. */
 const ABSTAND = Number(process.env.TIERFOTO_ABSTAND ?? "3");
 
@@ -95,6 +98,12 @@ async function fotografiere(browser: Browser, daten: Spieldaten, s: Stelle): Pro
     position: { ...stand.position, x: s.x, y: s.y - (s.abstand ?? ABSTAND), richtung: "unten" },
     ...(s.stunde === undefined ? {} : { spieluhr: s.stunde * MINUTEN_JE_STUNDE }),
   });
+  const sprache = process.env.TIERFOTO_SPRACHE;
+  if (sprache) {
+    await seite.evaluate((s) => window.localStorage.setItem("svga.sprache", s), sprache);
+    await seite.reload();
+    await seite.locator(".abenteuer-welt canvas").waitFor({ timeout: FOTO_LADEN_MS });
+  }
   await schliesseHinweise(seite);
   for (let i = 1; i <= SERIE; i++) {
     await seite.waitForTimeout(WARTEN_MS);

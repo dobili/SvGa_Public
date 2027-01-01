@@ -10,6 +10,7 @@ Die Regel im Einzelnen:
 - Englisch (NAMEN): Ortsschilder, Bahnhofsnamen, Laden-, Firmen- und Gebäudeschilder, Werbung und
   Alltagsschilder der Welt („FOR SALE“, „VACANCY“). Port Delacroix darf französisch heißen, wie im
   Dialog („MAISON DE MUSIQUE“, „CLUB D'ÉCHECS 1889“), London 1851 ist englisch.
+- Im englischen Spiel tragen die Hinweise aus Akt 1 eine englische Fassung (FASSUNGEN_ENGLISCH).
 - Deutsch (HINWEISE): Sperren („GESPERRT“), Plakate zu Ereignissen der Geschichte (Meisterschaft,
   Flohmarkt, Diplomtag, Ankündigung „BALD“), Lehrsätze („ERST ZÄHLEN“), der Fahrplan und Wegweiser
   zu einem Questziel („ZUR SCHLEUSE“).
@@ -88,6 +89,17 @@ HINWEISE = {
     "SCHACH": "Titel des echten Buchs „Schach von Grund auf“ auf dem Deckel (Szenenbild sammlungWanderer)",
     "GRUND AUF": "Titel des echten Buchs „Schach von Grund auf“ auf dem Deckel (Szenenbild sammlungWanderer)",
 }
+# Englische Fassungen deutscher Hinweise (Katalogfeld ``sprachbild``, seit 1.1.2027): Das englische Spiel
+# zeigt sie statt des deutschen Schilds; im deutschen hängen sie nie.
+FASSUNGEN_ENGLISCH = {
+    "TIMES": "Fahrplan (cc4FahrplanEn)",
+    "CLOSED": "„GESPERRT“ (mf9AbsperrbockBreitEn, gc7AbsperrbockEn)",
+    "COUNT": "„Erst zählen“ (mf13PlakatZaehlenEn), wie der englische Text es vorliest",
+    "FIRST": "„Erst zählen“ (mf13PlakatZaehlenEn)",
+    "FLEA": "Flohmarkt (mf8FlohmarktPlakatEn)",
+    "MARKET": "Flohmarkt (mf8FlohmarktPlakatEn)",
+    "SAT": "Samstag auf dem Flohmarktplakat",
+}
 # Großgeschriebene Zeichenketten, die keine Aufschrift sind.
 KEIN_TEXT = {
     "RGBA": "Bildmodus",
@@ -160,7 +172,7 @@ def befunde(privat: Path | None) -> list[str]:
     ergebnis = []
     for text, stellen in sorted(aufschriften(privat).items()):
         wo = ", ".join(sorted(stellen))
-        if text in KEIN_TEXT or text in HINWEISE:
+        if text in KEIN_TEXT or text in HINWEISE or text in FASSUNGEN_ENGLISCH:
             continue
         if text not in NAMEN:
             ergebnis.append(f"„{text}“ ({wo}) ist nicht eingeordnet: Name (englisch) oder Hinweis?")

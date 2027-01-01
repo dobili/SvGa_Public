@@ -21,6 +21,7 @@ Rechnung wie die App (sitzplatz.py wie sitzplatz.ts, heldtiefe.py wie heldtiefe.
 4. Zwei zugleich (``doppelt``, stationslage_paare.py): zwei Sitzblöcke mit gemeinsamer Stunde auf
    demselben Platz (ein Stuhl, eine kleine Bank, eine kurze Seitenbank).
    Hintereinander auf einer Seitenbank mindestens 16 Pixel Abstand (seit 1.1.2027).
+   Hüfte je Person an der Sitzkante (``huefte``, stationslage_huefte.py, seit 1.1.2027).
 5. Verborgen (``verborgen``, stationslage_verborgen.py): Bilder davor verdecken die Figur fast ganz.
 Sitzende einer Szene ohne Sitzmöbel sitzen am Boden (BODENSITZ) und gelten wie Stehende; Liegende
 prüft verdeckung.py.
@@ -338,11 +339,12 @@ def karten_und_stationen() -> tuple[dict[str, list[Karte]], list[Station]]:
 
 def befunde() -> list[Befund]:
     """Alle Befunde ohne die geprüften Ausnahmen (stationslage_geprueft.py)."""
+    from pipeline.abenteuer.stationslage_huefte import befunde as hueftbefunde
     from pipeline.abenteuer.stationslage_paare import doppelte
     from pipeline.abenteuer.tagesablauf import lade
 
     karten, stationen = karten_und_stationen()
-    gefunden = doppelte(karten, lade(), GEPRUEFT)
+    gefunden = doppelte(karten, lade(), GEPRUEFT) + hueftbefunde(karten, lade(), stationen)
     for st in stationen:
         for karte in karten.get(st.karte, []):
             if st.fassung and karte.fassung != st.fassung:

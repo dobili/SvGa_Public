@@ -38,6 +38,7 @@ import {
   type Wegauftrag,
 } from "./gefuehrterweg";
 import { fusskachel } from "./heldkoerper";
+import { halteAbstand } from "./abstandsschicht";
 import { Heldfuehrung, zielfeldMit } from "./heldfuehrung";
 import { beginneHeldweg, laufenderHeldweg } from "./heldweg";
 import { seitenwahl } from "./vorlauf";
@@ -215,6 +216,9 @@ export function fuehre(z: Fuehrungszugang, auftrag: Wegauftrag, platz = true): P
   const ende = weg.at(-1) ?? start;
   const blick = blickAuf ? blickZu(ende, blickAuf) : null;
   const gibFrei = reserviere(z.szene, wer, ende);
+  // Schon am Ziel, aber in der Figur: nur zurücktreten (abstandsschicht.ts).
+  const zurueck = wer === z.held && weg.length === 0 ? halteAbstand(z) : null;
+  if (zurueck) return zurueck.finally(gibFrei);
   if (wer === z.held) return fuehreHeld(z, auftrag, weg, blick).finally(gibFrei);
   const gang = { name: auftrag.wer, rennt: auftrag.rennt === true };
   return fuehreFigur(z, wer, gang, weg, blick)
@@ -223,7 +227,9 @@ export function fuehre(z: Fuehrungszugang, auftrag: Wegauftrag, platz = true): P
       // Der Auslöser rückt mit (man spricht sie dort an, wo sie steht); in einem Übergang geht sie
       // hinaus und versperrt ihn nicht (Befund des Autors, 26.11.2026: Hale und {rivale} vor der Tür).
       rueckeAusloeser(z, auftrag.wer, ende);
-      return istAusgang(z, auftrag.ziel) ? gehtHinaus(z, wer) : undefined;
+      if (istAusgang(z, auftrag.ziel)) return gehtHinaus(z, wer);
+      // Kam sie dicht an den Helden heran, tritt er zurück (abstandsschicht.ts).
+      return halteAbstand(z) ?? undefined;
     });
 }
 

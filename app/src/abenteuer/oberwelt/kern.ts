@@ -39,6 +39,7 @@ import { standFuerNeuaufbau } from "./neuaufbau";
 import { mitGespeicherterZeit } from "./offenesgespraech";
 import type { Sperrangabe, Tiledkarte } from "./begehbar";
 import { objektposition, type Weltdaten } from "./weltdaten";
+import { halteAbstand } from "./abstandsschicht";
 import { setzeRadImGespraech } from "./radfahrt";
 
 /** Was alle Teile der Oberwelt teilen. */
@@ -249,6 +250,9 @@ export function useOberweltkern(): Oberweltkern {
   const dialogOffen = (offen: boolean, verwerfen = false) => {
     imDialog.current = offen;
     setzeRadImGespraech(offen); // im Gespräch zu Fuß (radfahrt.ts)
+    // Wer in der Figur steht, die er anspricht, tritt zurück (abstandsschicht.ts).
+    const zugang = offen ? szeneAus(spiel)?.fuehrungszugang() : null;
+    if (zugang) halteAbstand(zugang);
     if (!offen) setzeStau(verwerfen ? LEERER_STAU : nachDialog);
   };
   const meldung = stau.gezeigt?.text ?? null;

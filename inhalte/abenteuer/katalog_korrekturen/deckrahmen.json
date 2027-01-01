@@ -1,4 +1,9 @@
 {
+  "cc4FahrplanEn": [0, 2, 38, 32],
+  "gc7AbsperrbockEn": [0, 0, 36, 32],
+  "mf9AbsperrbockBreitEn": [1, 2, 47, 32],
+  "mf13PlakatZaehlenEn": [1, 0, 31, 24],
+  "mf8FlohmarktPlakatEn": [0, 2, 32, 48],
   "ca33RollgitterSubway": [0, 0, 72, 48],
   "sd33SteuerradGlocke": [0, 0, 54, 44],
   "sc26BlockhuetteKamin": [0, 10, 120, 142],

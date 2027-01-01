@@ -235,6 +235,8 @@ def skalierte_tuerfelder(tuer: list, angabe: dict, stueck: dict) -> set[tuple[in
     Eingaben: ``tuer`` und Möbelangabe aus dem Katalog, das gesetzte Stück (``kartenbau.platziere``).
     Beispiel: Kantine Ironwood 208 × 160, ``tuer`` [[7, 10], [8, 10]], gesetzt mit 1.7 →
     {(12, 17), (13, 17), (14, 17)}. Blockhütte 80 × 80, ``tuer`` [[1, 5]], mit 1.25 → {(1, 6)}.
+    Mit ``versatz`` zählt die Lage im Bild: Antiquariat Desert Springs auf (21, 10) mit 0.8 und 10 Pixeln
+    nach unten → Reihe 16, nicht 15 (1.1.2027).
     Sonderfall: Ohne Maßstab bleiben die Felder, wie sie im Katalog stehen; eine Drehung rechnet
     die Funktion nicht um (Gebäude mit Tür stehen ungedreht).
     """
@@ -245,12 +247,15 @@ def skalierte_tuerfelder(tuer: list, angabe: dict, stueck: dict) -> set[tuple[in
     breite, hoehe = max(1, angabe["breite"] - links - rechts), max(1, angabe["hoehe"] - oben - unten)
     gesetzt = max(1, round(breite * massstab))
     fx, fy = gesetzt / breite, max(1, round(hoehe * massstab)) / hoehe
+    # Pixel zwischen der linken oberen Kachel und dem Bild (``versatz``): Sie schieben die Tür mit.
+    dx, dy = stueck.get("x", 0) % K, stueck.get("y", 0) % K
     felder = set()
     for reihe, von, bis in _tuerlaeufe(tuer):
         x0, x1 = (von * K - links) * fx, ((bis + 1) * K - links) * fx
         if stueck.get("spiegeln"):
             x0, x1 = gesetzt - x1, gesetzt - x0
-        neue_reihe = _tuerreihe((reihe * K - oben) * fy, ((reihe + 1) * K - oben) * fy)
+        x0 += dx
+        neue_reihe = _tuerreihe((reihe * K - oben) * fy + dy, ((reihe + 1) * K - oben) * fy + dy)
         erste = math.floor(x0 / K + SPERRANTEIL + RUNDUNGSSPIEL)
         anzahl = max(1, math.floor((bis - von + 1) * fx + TUER_RUNDUNG))
         felder |= {(erste + i, neue_reihe) for i in range(anzahl)}

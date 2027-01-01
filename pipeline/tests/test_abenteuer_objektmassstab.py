@@ -154,3 +154,16 @@ def test_tuerfelder_mit_zuschnitt_spiegeln_und_mehreren_tueren():
     assert skalierte_tuerfelder([[1, 9]], FASSADE, {"massstab": 1.5, "spiegeln": True}) == {(9, 14)}
     # Zwei Türen in einer Reihe sind zwei Läufe.
     assert skalierte_tuerfelder([[1, 9], [5, 9]], FASSADE, {"massstab": 1.25}) == {(1, 11), (6, 11)}
+
+
+def test_tuerfelder_mit_versatz() -> None:
+    """Antiquariat Desert Springs: 160 × 128, Faktor 0,8, zehn Pixel nach unten versetzt (1.1.2027)."""
+    haus = {"breite": 160, "hoehe": 128}
+    assert skalierte_tuerfelder([[4, 7], [5, 7]], haus, {"massstab": 0.8, "x": 336, "y": 160}) == {
+        (3, 5),
+        (4, 5),
+    }
+    assert skalierte_tuerfelder([[4, 7], [5, 7]], haus, {"massstab": 0.8, "x": 336, "y": 170}) == {
+        (3, 6),
+        (4, 6),
+    }

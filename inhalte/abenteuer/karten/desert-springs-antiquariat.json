@@ -969,7 +969,7 @@
      "name": "okoro",
      "type": "figur",
      "x": 256,
-     "y": 80,
+     "y": 96,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1582,7 +1582,7 @@
      "name": "iw8Theke4",
      "type": "moebel",
      "x": 224,
-     "y": 96,
+     "y": 101,
      "width": 64,
      "height": 32,
      "rotation": 0,
@@ -1591,7 +1591,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 120
+       "value": 125
       },
       {
        "name": "kollision",
@@ -1605,7 +1605,7 @@
      "name": "cc4Kasse",
      "type": "moebel",
      "x": 270,
-     "y": 90,
+     "y": 95,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1614,7 +1614,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 120.001
+       "value": 125.001
       },
       {
        "name": "kollision",
@@ -1628,7 +1628,7 @@
      "name": "ds28Kellerkiste",
      "type": "moebel",
      "x": 226,
-     "y": 96,
+     "y": 101,
      "width": 18,
      "height": 11,
      "rotation": 0,
@@ -1637,7 +1637,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 120.001
+       "value": 125.001
       },
       {
        "name": "kollision",
@@ -1661,7 +1661,7 @@
      "name": "ds28BlattSiegel",
      "type": "moebel",
      "x": 245,
-     "y": 102,
+     "y": 107,
      "width": 10,
      "height": 6,
      "rotation": 0,
@@ -1670,7 +1670,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 120.001
+       "value": 125.001
       },
       {
        "name": "kollision",

@@ -134,7 +134,8 @@ def _tuerrechtecke(
             continue
         form = geformt(angabe, e) or angabe
         massstab = float(e.get("massstab", 1))
-        x, y = e["feld"][0] * KACHEL, e["feld"][1] * KACHEL
+        dx, dy = e.get("versatz", (0, 0))  # seit 1.1.2027: Die Tür steht, wo das Bild steht
+        x, y = e["feld"][0] * KACHEL + dx, e["feld"][1] * KACHEL + dy
         bild = (x, y, x + form["breite"], y + form["hoehe"])
         if any(w in name.lower() for w in DURCHGANG):
             tueren_auf_karte.append(bild)

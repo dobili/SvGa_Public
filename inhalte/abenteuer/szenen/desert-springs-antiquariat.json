@@ -125,6 +125,7 @@
     {
       "moebel": "iw8Theke4",
       "feld": [14, 6],
+      "versatz": [0, 5],
       "id": "tresen"
     },
     {
@@ -216,7 +217,7 @@
     },
     {
       "name": "okoro",
-      "feld": [16, 5]
+      "feld": [16, 6]
     },
     {
       "name": "victor",

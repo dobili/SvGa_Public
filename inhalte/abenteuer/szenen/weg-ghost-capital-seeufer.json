@@ -59,7 +59,9 @@
     },
     {
       "moebel": "gc21FaehrhausUhr",
-      "feld": [47, 5]
+      "feld": [46, 4],
+      "versatz": [10, 6],
+      "massstab": 1.1
     },
     {
       "moebel": "gc7Rettungsring",
@@ -2666,19 +2668,31 @@
       "name": "ente1",
       "typ": "tier",
       "feld": [34, 3],
-      "eigenschaften": { "von": "34,3", "bis": "42,3", "verhalten": "schwimmen" }
+      "eigenschaften": {
+        "von": "34,3",
+        "bis": "42,3",
+        "verhalten": "schwimmen"
+      }
     },
     {
       "name": "ente2",
       "typ": "tier",
       "feld": [36, 3],
-      "eigenschaften": { "von": "36,3", "bis": "44,3", "verhalten": "schwimmen" }
+      "eigenschaften": {
+        "von": "36,3",
+        "bis": "44,3",
+        "verhalten": "schwimmen"
+      }
     },
     {
       "name": "ente3",
       "typ": "tier",
       "feld": [38, 3],
-      "eigenschaften": { "von": "38,3", "bis": "46,3", "verhalten": "schwimmen" }
+      "eigenschaften": {
+        "von": "38,3",
+        "bis": "46,3",
+        "verhalten": "schwimmen"
+      }
     },
     {
       "name": "ente4",

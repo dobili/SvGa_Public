@@ -3560,6 +3560,8 @@
     {
       "moebel": "wg4Marktstand",
       "feld": [46, 14],
+      "versatz": [5, 13],
+      "massstab": 0.8,
       "id": "stand"
     },
     {
@@ -3974,12 +3976,14 @@
     {
       "moebel": "wg4Aepfel2",
       "auf": "stand",
-      "versatz": [-14, 14]
+      "versatz": [-11, 11],
+      "massstab": 0.8
     },
     {
       "moebel": "wg4Aepfel",
       "auf": "stand",
-      "versatz": [14, 14]
+      "versatz": [11, 11],
+      "massstab": 0.8
     },
     {
       "moebel": "ntWildblumenGelb",
@@ -4125,18 +4129,21 @@
     {
       "moebel": "wgEhrlichkeitskasse",
       "auf": "stand",
-      "versatz": [0, 12]
+      "versatz": [0, 10],
+      "massstab": 0.8
     },
     {
       "moebel": "mf43Zettel",
       "auf": "stand",
-      "versatz": [-21, -12]
+      "versatz": [-17, -10],
+      "massstab": 0.8
     },
     {
       "moebel": "mf43Zettel",
       "auf": "stand",
-      "versatz": [-21, -3],
-      "wenn": "nadelIronwood > 0"
+      "versatz": [-17, -2],
+      "wenn": "nadelIronwood > 0",
+      "massstab": 0.8
     },
     {
       "moebel": "ccKorn",

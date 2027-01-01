@@ -63,16 +63,16 @@
   "objekte": [
     {
       "moebel": "ds6BahnhofAlt",
-      "feld": [21, 11],
-      "versatz": [4, 0],
-      "massstab": 0.75,
+      "feld": [21, 10],
+      "versatz": [0, 10],
+      "massstab": 0.8,
       "id": "bahnhof"
     },
     {
       "moebel": "ds6SchildAntiquariat",
       "auf": "bahnhof",
       "versatz": [0, -5],
-      "massstab": 0.75
+      "massstab": 0.8
     },
     {
       "moebel": "ds6Stationsschild",
@@ -138,8 +138,8 @@
     {
       "moebel": "ds6Garage",
       "feld": [18, 23],
-      "versatz": [11, 14],
-      "massstab": 0.85,
+      "versatz": [7, 9],
+      "massstab": 0.9,
       "id": "garage"
     },
     {
@@ -168,7 +168,8 @@
     },
     {
       "moebel": "wc14Stellwerk",
-      "feld": [52, 16]
+      "feld": [49, 13],
+      "versatz": [0, 7]
     },
     {
       "moebel": "ds8Gemischtwaren",

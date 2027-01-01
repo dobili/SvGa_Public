@@ -323,6 +323,8 @@
     {
       "moebel": "ds8Kreidebeutel",
       "feld": [97, 24],
+      "versatz": [2, 5],
+      "massstab": 0.7,
       "id": "ereignis36"
     },
     {

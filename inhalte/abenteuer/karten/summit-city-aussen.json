@@ -15902,10 +15902,10 @@
      "id": 62,
      "name": "wg6StandGross",
      "type": "moebel",
-     "x": 432,
-     "y": 560,
-     "width": 80,
-     "height": 64,
+     "x": 440,
+     "y": 573,
+     "width": 64,
+     "height": 51,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -15918,6 +15918,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "..../..../####/...."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "................/................/................/................/................/................/................/................/................/.#############../.#############../##############.#/................/................/................/................"
       }
      ]
     },
@@ -15925,10 +15940,10 @@
      "id": 63,
      "name": "wg4Marktstand",
      "type": "moebel",
-     "x": 672,
-     "y": 560,
-     "width": 48,
-     "height": 64,
+     "x": 677,
+     "y": 573,
+     "width": 38,
+     "height": 51,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -15941,6 +15956,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../###/..."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/.########.../.########.../#########.../............/............/............/............"
       }
      ]
     },
@@ -16750,10 +16780,10 @@
      "id": 98,
      "name": "wg6StandGross",
      "type": "moebel",
-     "x": 1120,
-     "y": 832,
-     "width": 80,
-     "height": 64,
+     "x": 1128,
+     "y": 845,
+     "width": 64,
+     "height": 51,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -16766,6 +16796,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "..../..../####/...."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "................/................/................/................/................/................/................/................/................/.#############../.#############../##############.#/................/................/................/................"
       }
      ]
     },
@@ -16773,22 +16818,27 @@
      "id": 99,
      "name": "pw17SchildKiosk",
      "type": "moebel",
-     "x": 1144,
-     "y": 829,
-     "width": 32,
-     "height": 16,
+     "x": 1147,
+     "y": 842,
+     "width": 26,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 892.001
+       "value": 893.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
       }
      ]
     },

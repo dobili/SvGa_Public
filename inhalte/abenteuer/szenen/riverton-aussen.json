@@ -495,8 +495,8 @@
     {
       "moebel": "rv8Bahnhof",
       "feld": [27, 6],
-      "versatz": [12, 12],
-      "massstab": 0.75
+      "versatz": [3, 0],
+      "massstab": 0.8
     },
     {
       "moebel": "rv12LaternePlakat",

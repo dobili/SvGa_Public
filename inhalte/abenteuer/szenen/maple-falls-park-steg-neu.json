@@ -194,7 +194,9 @@
     },
     {
       "moebel": "mf21Wartehaeuschen",
-      "feld": [22, 17]
+      "feld": [22, 18],
+      "versatz": [10, 4],
+      "massstab": 0.75
     },
     {
       "moebel": "mf4Abfalleimer",

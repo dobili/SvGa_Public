@@ -202,8 +202,8 @@
     {
       "moebel": "mf4Schule",
       "feld": [40, 4],
-      "versatz": [13, 10],
-      "massstab": 0.8
+      "versatz": [13, 11],
+      "massstab": 0.802
     },
     {
       "moebel": "mf4Fahnenmast",
@@ -1487,11 +1487,11 @@
     },
     {
       "name": "schule",
-      "feld": [47, 20]
+      "feld": [47, 21]
     },
     {
       "name": "schule",
-      "feld": [48, 20]
+      "feld": [48, 21]
     },
     {
       "name": "park",

@@ -760,27 +760,23 @@
     },
     {
       "name": "halleTuer",
-      "feld": [37, 29]
+      "feld": [37, 30]
     },
     {
       "name": "halleTuer",
-      "feld": [38, 29]
+      "feld": [38, 30]
     },
     {
       "name": "halleTuer",
-      "feld": [39, 29]
+      "feld": [39, 30]
     },
     {
       "name": "halleTuer",
-      "feld": [40, 29]
-    },
-    {
-      "name": "halleTuer",
-      "feld": [41, 29]
+      "feld": [40, 30]
     },
     {
       "name": "treppe",
-      "feld": [39, 32],
+      "feld": [37, 32],
       "eigenschaften": {
         "hinein": "oben,unten"
       }
@@ -794,6 +790,13 @@
     },
     {
       "name": "treppe",
+      "feld": [39, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "treppe",
       "feld": [40, 32],
       "eigenschaften": {
         "hinein": "oben,unten"
@@ -801,28 +804,7 @@
     },
     {
       "name": "treppe",
-      "feld": [36, 32],
-      "eigenschaften": {
-        "hinein": "oben,unten"
-      }
-    },
-    {
-      "name": "treppe",
-      "feld": [37, 32],
-      "eigenschaften": {
-        "hinein": "oben,unten"
-      }
-    },
-    {
-      "name": "treppe",
       "feld": [41, 32],
-      "eigenschaften": {
-        "hinein": "oben,unten"
-      }
-    },
-    {
-      "name": "treppe",
-      "feld": [42, 32],
       "eigenschaften": {
         "hinein": "oben,unten"
       }

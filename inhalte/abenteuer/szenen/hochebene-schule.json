@@ -73,8 +73,8 @@
     {
       "moebel": "hb7Schule",
       "feld": [20, 5],
-      "versatz": [6, 10],
-      "massstab": 0.8
+      "versatz": [6, 9],
+      "massstab": 0.802
     },
     {
       "moebel": "hb7Aushang",

@@ -197,7 +197,9 @@
     },
     {
       "moebel": "sd6SandsackStapel",
-      "feld": [60, 11]
+      "feld": [60, 11],
+      "versatz": [7, 10],
+      "massstab": 0.7
     },
     {
       "moebel": "sd6SandsackHaufen",

@@ -20391,33 +20391,8 @@
     "geprueft": "Claude, Ansicht 28.11.2026"
   },
   "sb27Faehrkasse": {
-    "bauteile": [
-      {
-        "typ": "dach",
-        "rahmen": [1, 7, 47, 22],
-        "hinweis": "Schieferdach von oben"
-      },
-      {
-        "typ": "wand",
-        "rahmen": [2, 22, 46, 48],
-        "hinweis": "Kassenhäuschen, Front gerade zum Betrachter"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [8, 27, 18, 39],
-        "hinweis": "Schalter mit Brett"
-      },
-      {
-        "typ": "tuer",
-        "rahmen": [25, 26, 35, 48]
-      },
-      {
-        "typ": "schild",
-        "rahmen": [37, 30, 44, 37],
-        "hinweis": "Rettungsring"
-      }
-    ],
-    "geprueft": "Claude, Ansicht 10.12.2026 (neues Bild B4)"
+    "bauteile": [{"typ": "dach", "rahmen": [1, 7, 51, 22], "hinweis": "Schieferdach von oben"}, {"typ": "wand", "rahmen": [2, 22, 50, 48], "hinweis": "Kassenhäuschen, Front gerade zum Betrachter"}, {"typ": "fenster", "rahmen": [8, 27, 18, 39], "hinweis": "Schalter mit Brett"}, {"typ": "tuer", "rahmen": [24, 26, 39, 48]}, {"typ": "schild", "rahmen": [41, 30, 48, 37], "hinweis": "Rettungsring"}],
+    "geprueft": "1.1.2027: Tür vier Pixel breiter (Befund des Autors: ein Erwachsener passt durch)"
   },
   "sb27Fahrradstaender": {
     "bauteile": [
@@ -23505,40 +23480,8 @@
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
   },
   "wc14Stellwerk": {
-    "bauteile": [
-      {
-        "typ": "dach",
-        "rahmen": [0, 0, 48, 26],
-        "hinweis": "Walmdach mit Schornstein, Draufsicht"
-      },
-      {
-        "typ": "fenster",
-        "rahmen": [3, 26, 40, 44],
-        "hinweis": "Fensterband der Kanzel"
-      },
-      {
-        "typ": "tuer",
-        "rahmen": [40, 26, 46, 40],
-        "hinweis": "Tür der Kanzel zum Podest"
-      },
-      {
-        "typ": "absatz",
-        "rahmen": [40, 40, 46, 46],
-        "hinweis": "Podest vor der Tür, oberes Ende der Treppe"
-      },
-      {
-        "typ": "wand",
-        "rahmen": [3, 26, 40, 63],
-        "hinweis": "Ziegelwand mit zwei Fenstern, bis unter das Fensterband der Kanzel (Körper; Verifizierer 13.12.2026: mit 44 ergab sich kein Körper, man lief durch die Kanzel)"
-      },
-      {
-        "typ": "treppe",
-        "rahmen": [46, 40, 64, 63],
-        "richtung": "rechts",
-        "hinweis": "Außentreppe mit Geländer vom Podest nach rechts hinunter"
-      }
-    ],
-    "geprueft": "von Hand am vergrößerten Bild, 10.12.2026 (neues Bild stellwerk_ziegel_neu.png)"
+    "bauteile": [{"typ": "dach", "rahmen": [4, 0, 82, 44], "hinweis": "Walmdach mit Schornstein, Draufsicht"}, {"typ": "fenster", "rahmen": [12, 45, 54, 67], "hinweis": "Fensterband der Kanzel"}, {"typ": "tuer", "rahmen": [56, 43, 71, 67], "hinweis": "Tür der Kanzel zum Podest"}, {"typ": "absatz", "rahmen": [55, 67, 82, 78], "hinweis": "Podest vor der Tür, oberes Ende der Treppe"}, {"typ": "wand", "rahmen": [8, 43, 72, 104], "hinweis": "Kanzel und Ziegelsockel (Körper)"}, {"typ": "treppe", "rahmen": [82, 58, 108, 104], "richtung": "rechts", "hinweis": "Außentreppe mit Geländer vom Podest nach rechts hinunter"}],
+    "geprueft": "am vergrößerten Bild, 1.1.2027 (neues Bild stellwerk_gross.png)"
   },
   "wc5Gartenhaus": {
     "bauteile": [

@@ -125,11 +125,15 @@
     },
     {
       "moebel": "wg6StandGross",
-      "feld": [27, 35]
+      "feld": [27, 35],
+      "versatz": [8, 13],
+      "massstab": 0.8
     },
     {
       "moebel": "wg4Marktstand",
-      "feld": [42, 35]
+      "feld": [42, 35],
+      "versatz": [5, 13],
+      "massstab": 0.8
     },
     {
       "moebel": "parkbank",
@@ -273,13 +277,16 @@
     {
       "moebel": "wg6StandGross",
       "feld": [70, 52],
+      "versatz": [8, 13],
+      "massstab": 0.8,
       "id": "kioskStand"
     },
     {
       "moebel": "pw17SchildKiosk",
       "feld": [0, 0],
       "auf": "kioskStand",
-      "versatz": [0, -25]
+      "versatz": [0, -20],
+      "massstab": 0.8
     },
     {
       "moebel": "rv5Schuppen",

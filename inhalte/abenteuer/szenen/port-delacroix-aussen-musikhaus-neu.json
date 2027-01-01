@@ -638,21 +638,21 @@
     {
       "moebel": "pd01KreolhausGruen",
       "feld": [23, 43],
-      "versatz": [10, 8],
-      "massstab": 0.85,
+      "versatz": [7, 0],
+      "massstab": 0.9,
       "id": "h3"
     },
     {
       "moebel": "pd6PlaneDachKlein",
       "auf": "h3",
       "versatz": [0, -8],
-      "massstab": 0.85
+      "massstab": 0.9
     },
     {
       "moebel": "pd01KreolhausGelb",
       "feld": [32, 44],
-      "versatz": [10, 8],
-      "massstab": 0.85
+      "versatz": [7, 0],
+      "massstab": 0.9
     },
     {
       "moebel": "pd6Steg",
@@ -816,8 +816,8 @@
     {
       "moebel": "pd01KreolhausBlau",
       "feld": [11, 31],
-      "versatz": [10, 8],
-      "massstab": 0.85
+      "versatz": [7, 0],
+      "massstab": 0.9
     },
     {
       "moebel": "pd7Markt5",
@@ -1256,67 +1256,38 @@
     },
     {
       "name": "brettHaus3",
+      "feld": [26, 51]
+    },
+    {
+      "name": "brettHaus3",
+      "feld": [27, 51]
+    },
+    {
+      "name": "brettHaus3",
+      "feld": [26, 52]
+    },
+    {
+      "name": "brettHaus3",
+      "feld": [27, 52]
+    },
+    {
+      "name": "brettHaus3",
+      "feld": [26, 53]
+    },
+    {
+      "name": "brettHaus3",
       "feld": [27, 53]
     },
     {
-      "name": "brettHaus3",
-      "feld": [26, 50],
-      "eigenschaften": {
-        "hinein": "oben"
-      }
-    },
-    {
-      "name": "brettHaus3",
-      "feld": [27, 50],
-      "eigenschaften": {
-        "hinein": "oben"
-      }
-    },
-    {
-      "name": "brettHaus3",
-      "feld": [26, 52],
-      "eigenschaften": {
-        "hinein": "oben"
-      }
-    },
-    {
-      "name": "brettHaus3",
-      "feld": [27, 52],
-      "eigenschaften": {
-        "hinein": "oben"
-      }
-    },
-    {
-      "name": "brettHaus3",
-      "feld": [26, 51],
-      "eigenschaften": {
-        "hinein": "oben"
-      }
-    },
-    {
-      "name": "brettHaus3",
-      "feld": [27, 51],
+      "name": "brettHaus4",
+      "feld": [35, 52],
       "eigenschaften": {
         "hinein": "oben"
       }
     },
     {
       "name": "brettHaus4",
-      "feld": [36, 53],
-      "eigenschaften": {
-        "hinein": "oben"
-      }
-    },
-    {
-      "name": "brettHaus4",
-      "feld": [35, 51],
-      "eigenschaften": {
-        "hinein": "oben"
-      }
-    },
-    {
-      "name": "brettHaus4",
-      "feld": [36, 51],
+      "feld": [36, 52],
       "eigenschaften": {
         "hinein": "oben"
       }
@@ -1330,14 +1301,7 @@
     },
     {
       "name": "brettHaus4",
-      "feld": [35, 52],
-      "eigenschaften": {
-        "hinein": "oben"
-      }
-    },
-    {
-      "name": "brettHaus4",
-      "feld": [36, 52],
+      "feld": [36, 53],
       "eigenschaften": {
         "hinein": "oben"
       }

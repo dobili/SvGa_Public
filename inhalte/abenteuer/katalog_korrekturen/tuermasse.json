@@ -639,7 +639,7 @@
     "herkunft": "gemessen"
   },
   "spiel/eigene/schuppen_blau.png": {
-    "rahmen": [17, 45, 30, 72],
+    "rahmen": [15, 45, 33, 72],
     "herkunft": "gemessen"
   },
   "spiel/eigene/schuppen_braun.png": {
@@ -883,6 +883,10 @@
     "herkunft": "nicht messbar",
     "grund": "Eingang oben über die Außentreppe, im Bild kaum zu sehen; im Bild geprüft"
   },
+  "spiel/eigene/stellwerk_gross.png": {
+    "rahmen": [56, 43, 71, 67],
+    "herkunft": "von Hand"
+  },
   "spiel/eigene/stellwerk_ziegel_neu.png": {
     "herkunft": "nicht messbar",
     "grund": "Tür seitlich auf dem Treppenabsatz (Bauteil tuer 40,26 bis 46,40, perspektivisch nur 6 px breit), Eingang oben über die Außentreppe wie beim alten Stellwerk; im Bild geprüft 10.12.2026; im Bild geprüft 1.1.2027: 22 Pixel hoch (1,1 Figuren), das untere Drittel verdeckt das Geländer des Absatzes"
@@ -960,8 +964,8 @@
     "grund": "Kassenhäuschen mit Schalter, die schmale Tür ist der Personaleingang ohne Innenraum (wie ein Kiosk mit Theke), im Bild geprüft 27.11.2026"
   },
   "spiel/eigene/faehrkasse_b4.png": {
-    "herkunft": "nicht messbar",
-    "grund": "Kassenhäuschen mit Schalter wie faehrkasse.png, neu gezeichnet (Befund des Autors 10.12.2026); die schmale Tür ist der Personaleingang ohne Innenraum, im Bild geprüft 10.12.2026"
+    "rahmen": [24, 26, 39, 48],
+    "herkunft": "von Hand"
   },
   "spiel/eigene/fahrradstaender_glas.png": {
     "herkunft": "nicht messbar",

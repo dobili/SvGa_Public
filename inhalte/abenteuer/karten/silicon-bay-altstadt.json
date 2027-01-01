@@ -15340,10 +15340,10 @@
      "id": 130,
      "name": "wg6StandGross",
      "type": "moebel",
-     "x": 128,
-     "y": 672,
-     "width": 80,
-     "height": 64,
+     "x": 136,
+     "y": 685,
+     "width": 64,
+     "height": 51,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -15356,6 +15356,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "..../..../####/...."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "................/................/................/................/................/................/................/................/................/.#############../.#############../##############.#/................/................/................/................"
       }
      ]
     },
@@ -15363,22 +15378,37 @@
      "id": 131,
      "name": "rv8KorbAepfel",
      "type": "moebel",
-     "x": 136,
-     "y": 702,
-     "width": 16,
-     "height": 16,
+     "x": 142,
+     "y": 708,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 732.001
+       "value": 733.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "###./###./###./...."
       }
      ]
     },
@@ -15386,22 +15416,37 @@
      "id": 132,
      "name": "rv8KorbBananen",
      "type": "moebel",
-     "x": 152,
-     "y": 702,
-     "width": 16,
-     "height": 16,
+     "x": 155,
+     "y": 708,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 732.001
+       "value": 733.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": ".##./###./###./...."
       }
      ]
     },
@@ -15409,22 +15454,37 @@
      "id": 133,
      "name": "rv8KorbTrauben",
      "type": "moebel",
-     "x": 168,
-     "y": 702,
-     "width": 16,
-     "height": 16,
+     "x": 167,
+     "y": 708,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 732.001
+       "value": 733.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": ".##./###./###./...."
       }
      ]
     },
@@ -15432,22 +15492,37 @@
      "id": 134,
      "name": "rv8KorbMais",
      "type": "moebel",
-     "x": 184,
-     "y": 702,
-     "width": 16,
-     "height": 16,
+     "x": 180,
+     "y": 708,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 732.001
+       "value": 733.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "###./###./###./...."
       }
      ]
     },
@@ -15455,10 +15530,10 @@
      "id": 135,
      "name": "wg6StandGross",
      "type": "moebel",
-     "x": 240,
-     "y": 672,
-     "width": 80,
-     "height": 64,
+     "x": 248,
+     "y": 685,
+     "width": 64,
+     "height": 51,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -15471,6 +15546,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "..../..../####/...."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "................/................/................/................/................/................/................/................/................/.#############../.#############../##############.#/................/................/................/................"
       }
      ]
     },
@@ -15478,22 +15568,37 @@
      "id": 136,
      "name": "rv8KorbMoehren",
      "type": "moebel",
-     "x": 248,
-     "y": 702,
-     "width": 16,
-     "height": 16,
+     "x": 254,
+     "y": 708,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 732.001
+       "value": 733.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "###./###./###./...."
       }
      ]
     },
@@ -15501,22 +15606,37 @@
      "id": 137,
      "name": "rv8KorbKohl",
      "type": "moebel",
-     "x": 264,
-     "y": 702,
-     "width": 16,
-     "height": 16,
+     "x": 267,
+     "y": 708,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 732.001
+       "value": 733.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "###./###./###./...."
       }
      ]
     },
@@ -15524,22 +15644,37 @@
      "id": 138,
      "name": "rv8KorbAepfel",
      "type": "moebel",
-     "x": 280,
-     "y": 702,
-     "width": 16,
-     "height": 16,
+     "x": 279,
+     "y": 708,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 732.001
+       "value": 733.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "###./###./###./...."
       }
      ]
     },
@@ -15547,22 +15682,37 @@
      "id": 139,
      "name": "rv8KorbMoehren",
      "type": "moebel",
-     "x": 296,
-     "y": 702,
-     "width": 16,
-     "height": 16,
+     "x": 292,
+     "y": 708,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 732.001
+       "value": 733.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "###./###./###./...."
       }
      ]
     },

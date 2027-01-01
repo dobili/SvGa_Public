@@ -28386,21 +28386,26 @@
      "name": "wc14Stellwerk",
      "type": "moebel",
      "x": 672,
-     "y": 16,
-     "width": 64,
-     "height": 63,
+     "y": 0,
+     "width": 112,
+     "height": 94,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 71
+       "value": 86
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "0,10,0,0"
       }
      ]
     },

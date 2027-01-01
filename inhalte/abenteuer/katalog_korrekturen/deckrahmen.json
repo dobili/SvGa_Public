@@ -1,4 +1,5 @@
 {
+  "wc14Stellwerk": [4, 0, 108, 104],
   "cc4FahrplanEn": [0, 2, 38, 32],
   "gc7AbsperrbockEn": [0, 0, 36, 32],
   "mf9AbsperrbockBreitEn": [1, 2, 47, 32],
@@ -2170,7 +2171,7 @@
   "sb27DachLueftung": [1, 1, 47, 32],
   "sb27DachPflanzkaesten": [0, 3, 48, 16],
   "sb27DachSolar": [2, 1, 46, 32],
-  "sb27Faehrkasse": [1, 7, 47, 48],
+  "sb27Faehrkasse": [1, 7, 51, 48],
   "sb27Fahrradstaender": [1, 8, 63, 48],
   "sb27Infostele": [1, 10, 15, 48],
   "sb27Loungesofa": [1, 4, 47, 32],

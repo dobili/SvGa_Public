@@ -268,8 +268,8 @@ Dann sieht er weg. #sprecher:erzaehler
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
 // Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
 {tageszeit == "abend" or tageszeit == "nacht": -> bretter_nacht ->}
-Am Kai probt Remy mit der Blaskapelle. Du hörst vom Poller aus zu. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13
-Später spielt Remy allein weiter, die Trompete gegen das Wasser. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
+Am Kai probt Remy mit der Blaskapelle. Du hörst vom Poller aus zu. #sprecher:erzaehler #szenenbild:brueckeProbeKai
+Später spielt Remy allein weiter, die Trompete gegen das Wasser. #sprecher:erzaehler #szenenbild:brueckeKaiAbend
 {abschiedPortDelacroixGesehen:
     // Mama und das Feldbett im Notzelt gibt es nach der Abreise nicht mehr.
     Am Abend wird es ruhiger in der Turnhalle. Miss Odile zählt die Bretter noch einmal. Es sind vier mehr. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus

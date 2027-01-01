@@ -39,10 +39,8 @@ const {
   melde,
   FOLGE,
   VERSUCHE_JE_ZUSTAND,
-  RUHE_NEUER_VERSUCH,
-  RUHE_TAKT,
-  RUHE_NAECHSTES_GEBIET,
-  RUHE_ENDE,
+  RUHE_NEUER_VERSUCH, RUHE_TAKT,
+  RUHE_NAECHSTES_GEBIET, RUHE_ENDE,
   gilt,
   stehtZumGespraech,
   neueVersuche,
@@ -51,6 +49,7 @@ const {
 const { dialog, wendeFolgenAn } = require("./gesamtsimulation-dialoge.cjs");
 const { angesprochen, schonHerausgefordert } = require("./gesamtsimulation-uhr.cjs");
 const { mitBraucht } = require("./gesamtsimulation-nacht.cjs");
+const { folgeZielhinweis } = require("./gesamtsimulation-zeitbruecken.cjs");
 const { berichtWirtschaft } = require("./gesamtsimulation-wirtschaft.cjs");
 const { berichtSammlung } = require("./gesamtsimulation-sammlung.cjs");
 const { bericht, sackgasse } = require("./gesamtsimulation-bericht.cjs");
@@ -340,6 +339,7 @@ function erkunde(welt, st, frist, ab = 0, bis = null) {
     const vorher = st.karte;
     const wege = besucheKarte(welt, st);
     if (st.karte === vorher) waehleWeg(welt, st, wege, schritt);
+    folgeZielhinweis(welt, st);
     if (!nachSchritt(st) || fertigErkundet(welt, st)) return false;
     if (bis && bis(st)) return true;
   }

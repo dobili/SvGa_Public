@@ -443,7 +443,7 @@ The semifinal starts this afternoon. Kade Sterling, table eight. #sprecher:turni
 === halbfinale_vorher ===
 ~ halbfinaleVorherGesehen = true
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 44): Kade spielt an Tisch zwei (wie Zeile 306 und 375), nicht an Tisch fünf.
-In the afternoon the tournament director calls the semifinal: table eight. #sprecher:erzaehler #uhr:15 #gehe:held>15,19
+In the afternoon the tournament director calls the semifinal: table eight. #sprecher:erzaehler #uhr:tag #gehe:held>15,19
 Kade Sterling shakes your hand without looking at you. He isn't unfriendly. #sprecher:erzaehler
 He just isn't there. #sprecher:erzaehler #stelle:held>15,19>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 45): Kein Funkprüfer auf der Karte; die Turnierleiterin hat das Prüfgerät (runde3_vorher) und kommt an den Tisch.
@@ -638,7 +638,7 @@ Your hands aren't shaking anymore. #sprecher:erzaehler #pause:2
     ~ finaleTischGesehen = true
     The final isn't until tonight. Come on, I'll show you the city until then. #sprecher:nova #stimmung:laechelt #gehe:nova>held
     Until evening Nova shows you the city. In the lobby of the players' hotel hang chandeliers and old chess pictures. #sprecher:erzaehler #szenenbild:brueckeNovaHotelPullover
-    By the river you lean on the railing, an old stone bridge before you in the low sun. Nova tells you how her father brought the device home for the first time. #sprecher:erzaehler #szenenbild:brueckeNovaFlussPullover #uhr:18
+    By the river you lean on the railing, an old stone bridge before you in the low sun. Nova tells you how her father brought the device home for the first time. #sprecher:erzaehler #szenenbild:brueckeNovaFlussPullover
     In the evening a gong calls everyone into the hall. #sprecher:erzaehler #musik:aus #klang:gong #uhr:abend #gehe:held>13,7 #szenenbild:aus
     On the stage stands a single table with a wooden board, under a spotlight. #sprecher:erzaehler
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 54): Die Turnierleiterin stand unten vor der Bühne; sie kommt jetzt mit {rivale} herauf.

@@ -78,12 +78,12 @@
     {
       "moebel": "mf25SteingelaenderHinten",
       "feld": [30, 13],
-      "versatz": [8, 4]
+      "versatz": [12, 4]
     },
     {
-      "moebel": "mf25SteingelaenderVorn",
+      "moebel": "mf25SteingelaenderVornBreit",
       "feld": [30, 18],
-      "versatz": [8, 12]
+      "versatz": [11, 12]
     },
     {
       "moebel": "mf9FussbrueckeLaengs3",

@@ -330,7 +330,7 @@ Semifinal. Against someone called Kade Sterling. #sprecher:juno #stimmung:nachde
 // Plausibilität (11.12.2026): Juno nennt, woran sie Kade als Perfect-Move-Spieler erkennt (weiße Jacke mit Zeichen).
 White jacket, the logo on the sleeve. He's one of them. He won all four, none of them longer than an hour. #sprecher:juno #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Kade war nicht im Bild.
-At table eight a boy in white is putting away his pieces. He holds his head perfectly straight. #sprecher:erzaehler #schwenk:kade
+At table eight a boy in white is putting away his pieces. He holds his head perfectly straight. #sprecher:erzaehler #schwenk:kade #gehe:juno>19,21>nebenbei
 -> END
 
 // ---------------------------------------------------------------- Die Aussage (Szene 105)

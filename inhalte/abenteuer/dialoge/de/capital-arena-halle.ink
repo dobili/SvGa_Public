@@ -335,7 +335,9 @@ Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nach
 // Plausibilität (11.12.2026): Juno nennt, woran sie Kade als Perfect-Move-Spieler erkennt (weiße Jacke mit Zeichen).
 Weiße Jacke, das Zeichen auf dem Ärmel. Der ist von denen. Er hat alle vier gewonnen, keine länger als eine Stunde. #sprecher:juno #stimmung:nachdenklich
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Kade war nicht im Bild.
-An Tisch acht räumt ein Junge in Weiß seine Figuren ein. Er hält den Kopf ganz gerade. #sprecher:erzaehler #schwenk:kade
+// Befund des Autors, 1.1.2027: Juno blieb neben {held} und setzte sich dort in den Schachtisch; jetzt geht sie
+// an ihren Platz neben der Glastür zurück.
+An Tisch acht räumt ein Junge in Weiß seine Figuren ein. Er hält den Kopf ganz gerade. #sprecher:erzaehler #schwenk:kade #gehe:juno>19,21>nebenbei
 -> END
 
 // ---------------------------------------------------------------- Die Aussage (Szene 105)

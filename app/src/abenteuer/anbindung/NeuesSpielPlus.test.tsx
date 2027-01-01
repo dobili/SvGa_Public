@@ -31,7 +31,7 @@ function hauptmenue(s: Abenteuerstand, mitWeg: boolean): string {
     beiFortsetzen: nichts,
     beiNeu: nichts,
     beiLoeschen: nichts,
-    beiEinstellungen: nichts,
+    beiPaketLoeschen: nichts,
     beiSicherung: nichts,
     beiSicherungLoeschen: nichts,
     ...(mitWeg ? { beiNeuesSpielPlus: nichts } : {}),

@@ -27,7 +27,7 @@ describe("Beta-Hinweis", () => {
   it("„Problem melden“ im Hauptmenü nur mit seinem Weg", () => {
     const nichts = () => undefined;
     const wege: Hauptmenuewege = {
-      ...{ beiFortsetzen: nichts, beiNeu: nichts, beiLoeschen: nichts, beiEinstellungen: nichts },
+      ...{ beiFortsetzen: nichts, beiNeu: nichts, beiLoeschen: nichts, beiPaketLoeschen: nichts },
       ...{ beiSicherung: nichts, beiSicherungLoeschen: nichts },
     };
     const ohne = renderToStaticMarkup(

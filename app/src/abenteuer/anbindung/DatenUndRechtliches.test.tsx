@@ -20,7 +20,7 @@ function wege(beiRechtliches?: () => void): Hauptmenuewege {
     beiFortsetzen: nichts,
     beiNeu: nichts,
     beiLoeschen: nichts,
-    beiEinstellungen: nichts,
+    beiPaketLoeschen: nichts,
     beiSicherung: nichts,
     beiSicherungLoeschen: nichts,
     beiRechtliches,

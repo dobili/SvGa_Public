@@ -318,6 +318,29 @@ test("Speichern und Laden: Sicherung im Spielmenü, laden und löschen in der La
   await expect(page.getByTestId("abenteuer-hauptmenue")).toBeVisible();
 });
 
+test("Einstellungen im Hauptmenü sind eine eigene Seite, kein Spielmenü darüber (1.1.2027)", async ({
+  page,
+}) => {
+  await ohneSpringer(page);
+  await starteMitStand(page, WELTSTAND);
+  await insHauptmenue(page);
+  await page.getByTestId("abenteuer-hauptmenue-einstellungen").click();
+  const seite = page.getByTestId("abenteuer-einstellungsseite");
+  await expect(seite).toBeVisible();
+  await expect(page.getByTestId("abenteuer-menue")).toHaveCount(0);
+  await expect(page.getByTestId("abenteuer-hauptmenue")).toHaveCount(0);
+  await foto(page, "einstellungsseite");
+  await seite.getByTestId("abenteuer-steuerkreuz-links").check();
+  await expect(page.getByTestId("abenteuer")).toHaveAttribute("data-steuerkreuz", "links");
+  await expect(seite.getByTestId("abenteuer-paket-loeschen")).toBeVisible();
+  // Zurück-Taste und Knopf führen beide ins Hauptmenü.
+  await page.goBack();
+  await expect(page.getByTestId("abenteuer-hauptmenue")).toBeVisible();
+  await page.getByTestId("abenteuer-hauptmenue-einstellungen").click();
+  await page.getByTestId("abenteuer-einstellungsseite-zurueck").click();
+  await expect(page.getByTestId("abenteuer-hauptmenue")).toBeVisible();
+});
+
 test("Englisch: Ortsname und Erfolge schon im Hauptmenü übersetzt (Prüfung 25.12.2026)", async ({
   page,
   context,

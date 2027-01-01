@@ -22,7 +22,13 @@
  * Geprüft hell und dunkel in tests/e2e/abenteuer-zugang.spec.ts und abenteuer-brettabstand.spec.ts.
  */
 :is(.bildschirm-abenteuer, .abenteuer-huelle)
-  :is(.abenteuer-menue, .abenteuer-karte, .abenteuer-namensfeld, .abenteuer-ergebnis) {
+  :is(
+    .abenteuer-menue,
+    .abenteuer-karte,
+    .abenteuer-namensfeld,
+    .abenteuer-ergebnis,
+    .abenteuer-einstellungskarte
+  ) {
   --flaeche: var(--spiel-weiss);
   --grund: var(--spiel-creme);
   --text: var(--spiel-navy);

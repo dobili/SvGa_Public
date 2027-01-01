@@ -77,11 +77,17 @@ export function VorgefertigteGitter({
   bot,
   beiBot,
   tempo,
+  imBlatt = false,
 }: {
   bot: string | null;
   beiBot: (bot: string | null) => void;
   /** Zeitklasse der gewählten Uhr: Sterne und Zähler gelten je Zeitklasse (R51, 0.2.125). */
   tempo: Wertungstempo;
+  /**
+   * In einem Blatt (modales Dialogfeld): kein Hinweis auf Maia, er läge unbedienbar dahinter. Er
+   * kommt dann beim nächsten Bot auf „Gegner aussuchen“.
+   */
+  imBlatt?: boolean;
 }) {
   const [offen, setzeOffen] = useState(() => offeneStufenAnfangs(liesMerker(MERKER_OFFEN), bot));
   // Siegmarken an Bots, die der Leser schon gewertet besiegt hat (0.2.99, seit 25.10.2026 je
@@ -132,7 +138,7 @@ export function VorgefertigteGitter({
                 staerke={staerketext(zahlDes(g, tempo))}
                 gewaehlt={bot === g.kennung}
                 beiWahl={() => {
-                  if (maiaHinweisFaellig(maiaAktiv)) setzeMaiaFenster(true);
+                  if (!imBlatt && maiaHinweisFaellig(maiaAktiv)) setzeMaiaFenster(true);
                   beiBot(g.kennung);
                 }}
                 kinder={

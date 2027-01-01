@@ -171,9 +171,12 @@ function Startseite(p: { startFen?: string; abbildung?: string; vorbelegt: boole
       {!spiel.laufend && ausGrund && <Rivalenkarte />}
       {/* Monatsturnier (6.12.2026): Stand und nächste Partie, sobald der Leser angemeldet ist. */}
       {ausGrund && <TurnierkarteDesMonats />}
-      {/* Schach-Abenteuer (docs/spiel): Einstieg ins Spiel als letzte Kachel, nur aus der
-          Grundstellung sinnvoll; die Buch-App ohne Spiel (Android, pwa/fassung.ts) zeigt ihn nicht. */}
-      <Spielkacheln sw={sw}>{ausGrund && mitSpiel() && <Abenteuerkarte />}</Spielkacheln>
+      {/* Schach-Abenteuer (docs/spiel): Einstieg ins Spiel als letzte Kachel nur in einer
+          Fassung ohne den Reiter „Abenteuer“ unten; mit ihm wäre sie doppelt (Wunsch des Autors,
+          1.1.2027). Nur aus der Grundstellung sinnvoll; die Buch-App ohne Spiel (Android, pwa/fassung.ts) zeigt ihn nicht. */}
+      <Spielkacheln sw={sw}>
+        {ausGrund && __ABENTEUERREITER_VERBORGEN__ && mitSpiel() && <Abenteuerkarte />}
+      </Spielkacheln>
       <ZuletztGespielt />
     </div>
   );

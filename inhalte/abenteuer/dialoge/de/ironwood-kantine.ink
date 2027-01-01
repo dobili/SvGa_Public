@@ -715,7 +715,7 @@ Spieße und scheinbarer Schutz. Bereit für ein bisschen Statik? #sprecher:priya
     -> END
 
 === priya_kennt_zwillinge ===
-Das kennst du? Von wem? #sprecher:priya #stimmung:ueberrascht
+Du kennst das schon? Von wem? #sprecher:priya #stimmung:ueberrascht
 * [„Von Zwillingen in Cedar Creek.“]
 - Dann waren die auch im Ferienlager in Pinewood. Ezra, der Betreuer, verschenkt dort seine Dame im zweiten Zug. Mit Absicht. #sprecher:priya #stimmung:lacht
 -> priya_raeuber

@@ -1568,8 +1568,8 @@
       "ort": "ironwood",
       "haupt": false,
       "start": {
-        "art": "ort",
-        "karte": "ironwood.mamasZimmer"
+        "art": "dialog",
+        "knoten": "ironwood-mamas-zimmer.oma_ruth"
       },
       "schritte": [
         {

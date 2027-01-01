@@ -39,6 +39,7 @@ VAR taubenfederGefunden = false
 VAR harlanOhneUhrGesagt = false
 VAR popsOdumErzaehlt = false
 VAR nadelRiverton = 0
+VAR slickAbschiedGesehen = false
 VAR nadelIronwood = 0
 VAR nadelDesertSprings = 0
 VAR endeAkt3Gesehen = false
@@ -242,6 +243,12 @@ Damit keiner merkt, dass er nicht der Alte ist. #sprecher:pops #stimmung:nachden
 // ---------------------------------------------------------------- Zug nach Cedar Creek
 
 === zug ===
+// Wie beim Bus in Cedar Creek (Befund des Autors, 1.1.2027): Zwischen dem letzten Spiel und dem Abschied im
+// Wohnwagen fährt der Zug nicht, sonst säße {held} zu Hause, während Slick wartet.
+{nadelRiverton > 0 and not slickAbschiedGesehen:
+    Der Zug nach Cedar Creek fährt heute ohne euch. Slick wartet. #sprecher:erzaehler
+    -> END
+}
 Der Zug nach Cedar Creek steht abfahrbereit am Bahnsteig. Durch die Fenster sieht man Pendler mit nassen Schirmen. #sprecher:erzaehler
 * [Einsteigen]
     Der Zug ruckelt los. Draußen ziehen Felder, Zedern und der Bahndamm vorbei. #sprecher:erzaehler #szenenbild:zugRegen

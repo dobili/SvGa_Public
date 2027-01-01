@@ -36,7 +36,7 @@ GEPRUEFT = {
     "riverton.schuppen:0": "Der Schuppen ist zu, bis albescu_schluessel (Start) ihn öffnet.",
     "ironwood.feier:0": "Die Feier beginnt nur über die Einladung (Start); big_joe_nach_kauf und "
     "big_joe_alltag wiederholen eine abgelehnte.",
-    "ironwood.turnierheft:0": "Braucht das Foto aus Mamas Zimmer; das Betreten des Zimmers ist der Start.",
+    "ironwood.turnierheft:0": "Braucht das Foto aus Mamas Zimmer; das erste Gespräch dort (Start) gibt beides.",
     "siliconBay.fehlendeSeite:1": "vitrine_erstmals (Start) kommt nur ohne victorSeiteGegeben; danach "
     "zeigt die Vitrine vitrine_spaet, ohne Quest.",
     "desertSprings.brief:1": "Braucht siegelBestanden, die Runde des Schritts davor.",

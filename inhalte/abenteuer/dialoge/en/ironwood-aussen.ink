@@ -43,6 +43,7 @@ VAR abfahrtSiliconGesehen = false
 VAR ankunftIronwoodGesehen = false
 VAR elmStreetBekannt = false
 VAR mamaSpielt = false
+VAR mamaInKantine = false
 VAR gusGetroffen = false
 VAR ausgangIronwoodGus = ""
 VAR ednaGetroffen = false
@@ -153,6 +154,16 @@ Back to the iron bridge and the canal path to Riverton. #sprecher:erzaehler
 // Zwei Halte nebeneinander (Probelauf Akt 2, 23.12.2026): Nach der Einladung zeigt der Pfeil auf den Bus nach
 // Silicon Bay, von der Brücke kommend steht man aber zuerst hier. Beide Stellen führen deshalb weiter.
 === bus_riverton ===
+// Wie beim Bus in Cedar Creek (Befund des Autors, 1.1.2027): Solange im Ort jemand auf {held} wartet, fährt
+// der Bus ohne {held}; zu Fuß über den Kanalweg kommt man weiter weg.
+{
+- mamaInKantine and not mamaSpielt:
+    The timetable lists the bus to Riverton. You are not taking it today: Mom is waiting at the steel board in the cafeteria. #sprecher:erzaehler
+    -> END
+- einladungVerabredet and not einladungGesehen:
+    The timetable lists the bus to Riverton. You are not taking it today: {tageszeit == "abend" or tageszeit == "nacht":{rivale} is waiting|This evening {rivale} will be waiting} at the old steel bridge. #sprecher:erzaehler
+    -> END
+}
 {not einladungGesehen or abfahrtSiliconGesehen: -> bus_riverton_fahrt}
 The sign lists two lines: Silicon Bay and Riverton. #sprecher:erzaehler
 * [Silicon Bay]
@@ -434,7 +445,7 @@ Anyone who wants can sleep in the reading room. Between the endgame books. #spre
 In the evening you take the bus to Cedar Creek. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:abend #licht:abend
 For three days you read endgames until you could set them up in your sleep. Mrs. Okafor keeps handing down one more book from the ladder. #sprecher:erzaehler #szenenbild:brueckeStudientageLesesaal #uhr:tag+1 #licht:tag
 On the library steps you play blitz against Ivy and Jonah. Ivy wins twice; Jonah says she cheated. #sprecher:erzaehler #szenenbild:brueckeStudientageZwillinge #uhr:abend+3 #licht:abend
-Nine days after Ironwood you ride home. Juno sleeps against your shoulder, the journal on her lap. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:17+5 #licht:tag
+After nine days you ride home. Juno sleeps against your shoulder, the journal on her lap. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:17+5 #licht:tag
 ~ reise("mapleFalls.aussen", "start")
 -> END
 

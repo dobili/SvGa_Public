@@ -20,6 +20,7 @@ Rechnung wie die App (sitzplatz.py wie sitzplatz.ts, heldtiefe.py wie heldtiefe.
    die Figur steht auf ihrem eigenen Platz der Szene (hinter der Theke).
 4. Zwei zugleich (``doppelt``, stationslage_paare.py): zwei Sitzblöcke mit gemeinsamer Stunde auf
    demselben Platz (ein Stuhl, eine kleine Bank, eine kurze Seitenbank).
+   Hintereinander auf einer Seitenbank mindestens 16 Pixel Abstand (seit 1.1.2027).
 5. Verborgen (``verborgen``, stationslage_verborgen.py): Bilder davor verdecken die Figur fast ganz.
 Sitzende einer Szene ohne Sitzmöbel sitzen am Boden (BODENSITZ) und gelten wie Stehende; Liegende
 prüft verdeckung.py.
@@ -289,10 +290,23 @@ class Karte:
         dx, dy, tiefe = sitzlage(sitz, st.feld, st.richtung or sitz.get("blick") or "unten")
         return st.feld[0] * K + K / 2 + dx, (st.feld[1] + 1) * K + dy, tiefe
 
+    def ohne_sitzkante(self, st: Station) -> list[tuple[str, str]]:
+        """Von vorn Sitzende brauchen die am Bild gemessene ``sitzkante`` ihres Möbels (Regel 1).
+
+        Warum: Mit der Vorgabe lagen die Hüften auf 22 Bänken unter der Sitzfläche, die Figur schien davor
+        zu stehen (Sitzprüfung 28.12.2026, Foto des Autors vom Wanderer am See). Ein neues Möbel ohne
+        Messung fällt damit auf.
+        """
+        sitz = finde_sitz(self.sitze, st.feld)
+        vorn = sitz is not None and sitz["hoehe"] <= 2 * K and (st.richtung or sitz.get("blick")) == "unten"
+        if vorn and sitz.get("sitzkante") is None:
+            return [("sitzkante", f"{sitz['name']} ohne gemessene Sitzkante im Katalog")]
+        return []
+
     def pruefe(self, st: Station) -> list[tuple[str, str]]:
         """Alle Befunde einer Station in dieser Fassung."""
         if st.haltung == "sitzt":
-            return self.sitzend(st)
+            return self.sitzend(st) + self.ohne_sitzkante(st)
         if st.haltung in ("steht", "boden"):
             return self.stehend(st)
         return []

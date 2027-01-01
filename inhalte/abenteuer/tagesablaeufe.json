@@ -1333,8 +1333,8 @@
           "von": 18,
           "bis": 21,
           "karte": "cedarCreek.aussen",
-          "feld": [50, 26],
-          "tut": "sitzt"
+          "feld": [49, 26],
+          "tut": "steht"
         },
         {
           "art": "zuhause",
@@ -1900,7 +1900,7 @@
           "von": 17,
           "bis": 21,
           "karte": "mapleFalls.park",
-          "feld": [15, 27],
+          "feld": [15, 28],
           "tut": "sitzt"
         },
         {
@@ -2304,7 +2304,7 @@
           "von": 18,
           "bis": 21,
           "karte": "siliconBay.aussen",
-          "feld": [30, 59],
+          "feld": [12, 65],
           "tut": "sitzt"
         },
         {
@@ -5193,7 +5193,7 @@
           "von": 18,
           "bis": 21,
           "karte": "mapleFalls.park",
-          "feld": [15, 28],
+          "feld": [22, 25],
           "tut": "sitzt"
         },
         {
@@ -5523,16 +5523,16 @@
           "von": 18,
           "bis": 21,
           "karte": "wegSummitCrossroads.geysirbecken",
-          "feld": [23, 61],
-          "tut": "sitzt"
+          "feld": [25, 62],
+          "tut": "steht"
         },
         {
           "art": "nacht",
           "von": 21,
           "bis": 23,
           "karte": "wegSummitCrossroads.geysirbecken",
-          "feld": [23, 61],
-          "tut": "sitzt"
+          "feld": [25, 62],
+          "tut": "steht"
         },
         {
           "art": "schlaf",

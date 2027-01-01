@@ -198,6 +198,13 @@
   font-weight: 600;
 }
 
+/* Beide Bilder bleiben nebeneinander, auch wenn sie unter den Namen rücken. */
+.abenteuer-bildpaar {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+}
+
 .abenteuer-bildwahl {
   position: relative;
   display: grid;

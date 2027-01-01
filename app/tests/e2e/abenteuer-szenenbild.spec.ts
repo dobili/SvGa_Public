@@ -215,6 +215,8 @@ test("Große Schrift bei 320 px: Im ganzen Gespräch bricht kein Wort, nichts is
   for (let i = 0; i < 30 && !gefluestert; i += 1) {
     await expect(knoepfe.first()).toBeEnabled({ timeout: 15000 });
     await page.waitForTimeout(400);
+    // N177: Der Fokus liegt auf „Weiter“ oder der ersten Antwort, nie auf „Überspringen“.
+    await expect(knoepfe.first()).toBeFocused();
     gefluestert = await page.getByTestId("abenteuer-fluestern").isVisible();
     // Während des Überspringens steht dort das kürzere „Anhalten“, daneben bleibt mehr Platz.
     for (const wort of ["Überspringen", "Anhalten"]) {

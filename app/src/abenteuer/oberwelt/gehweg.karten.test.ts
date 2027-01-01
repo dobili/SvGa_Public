@@ -40,7 +40,7 @@ const GEPRUEFT: Readonly<Record<string, string>> = {
   "ueberlappt:cedar-creek-aussen:team_kommt:coachCedar+samCedar":
     "Lage unmöglich: team_kommt startet nie am Karteneingang",
   // Finale (1.1.2027): Die Fassung „danach“ gilt erst im Epilog, das Finale ist dann lange gespielt.
-  "flackert:capital-arena-halle:653:held>13,7":
+  "flackert:capital-arena-halle:655:held>13,7":
     "Lage unmöglich: In der Fassung danach wird kein Finale mehr gespielt",
   // Auswärtsspiel (24.12.2026): Zwei Sätze vorher ist sie mit #gehe von ihrem Stuhl (16,8) auf 12,10
   // gegangen; ohne verteilte Bretter geht sie als Begleiterin mit und sitzt dort nie.

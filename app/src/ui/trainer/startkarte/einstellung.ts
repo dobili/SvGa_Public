@@ -35,6 +35,8 @@ export interface Einstellung {
   readonly setze: (wert: string) => void;
   /** Was die Werte bedeuten (etwa wie die Stufen gemessen sind); steht in der offenen Auswahl. */
   readonly erklaerung?: string;
+  /** Lange Liste mit Filter nach Namen statt der Systemliste (Eröffnungen, 1.1.2027). */
+  readonly filterbar?: boolean;
   /** Prüfkennung der Zeile für die Oberflächentests. */
   readonly testkennung?: string;
 }
@@ -77,6 +79,7 @@ export function einstellung<T extends string>(zeile: {
   wert: T;
   setze: (wert: T) => void;
   erklaerung?: string;
+  filterbar?: boolean;
   testkennung?: string;
 }): Einstellung {
   return {

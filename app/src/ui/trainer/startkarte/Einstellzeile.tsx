@@ -6,7 +6,9 @@
  * (Motive, Eröffnungen, Partien) öffnen die gewohnte Auswahl des Systems: Wunsch des Autors vom
  * 19.10.2026, statt langer Chipreihen eine Liste (früher Auswahlliste.tsx). Dafür liegt eine
  * unsichtbare Auswahlliste über der ganzen Zeile.
- * Abhängigkeiten: lucide-react, einstellung.ts.
+ * Die Eröffnungen (`filterbar`) klappen als Liste mit Filter nach Namen auf (Wunsch des Autors,
+ * 1.1.2027): Die Auswahl des Systems lässt sich nicht durchsuchen.
+ * Abhängigkeiten: lucide-react, einstellung.ts, daten/namensfilter.ts, Namensfeld.
  */
 import {
   BookOpen,
@@ -21,6 +23,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useId, useState } from "react";
+import { passtZumNamen } from "../../../daten/namensfilter";
+import { Namensfeld, Namensliste } from "../../komponenten/bausteine/Namensfeld";
 import { optionstext, type Einstellung, type Zeilensymbol } from "./einstellung";
 
 /** Ab so vielen Werten öffnet die Zeile die Auswahl des Systems statt Chips. */
@@ -78,8 +82,42 @@ function Listenzeile({ zeile }: { zeile: Einstellung }) {
   );
 }
 
-/** Kurze Wahl: Die Zeile klappt Chips auf; eine Wahl klappt sie wieder zu. */
-function Chipzeile({ zeile }: { zeile: Einstellung }) {
+/** Inhalt der aufgeklappten Zeile: alle Werte als Chips. */
+function Chipwahl({ zeile, waehle }: { zeile: Einstellung; waehle: (wert: string) => void }) {
+  return (
+    <div className="startzeile-chips">
+      {zeile.optionen.map((o) => (
+        <button
+          key={o.wert}
+          type="button"
+          className="chip"
+          aria-pressed={o.wert === zeile.wert}
+          onClick={() => waehle(o.wert)}
+        >
+          {o.text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Inhalt der aufgeklappten Zeile: Filter nach Namen und die passenden Werte als Liste. */
+function Filterwahl({ zeile, waehle }: { zeile: Einstellung; waehle: (wert: string) => void }) {
+  const [text, setzeText] = useState("");
+  return (
+    <>
+      <Namensfeld text={text} beiText={setzeText} />
+      <Namensliste
+        eintraege={zeile.optionen.filter((o) => passtZumNamen(text, o.text))}
+        gewaehlt={zeile.wert}
+        beiWahl={waehle}
+      />
+    </>
+  );
+}
+
+/** Die Zeile klappt ihre Werte auf (Chips oder Liste mit Filter); eine Wahl klappt sie wieder zu. */
+function Klappzeile({ zeile, Wahl }: { zeile: Einstellung; Wahl: typeof Chipwahl }) {
   const [offen, setzeOffen] = useState(false);
   const kennung = useId();
   return (
@@ -95,22 +133,13 @@ function Chipzeile({ zeile }: { zeile: Einstellung }) {
       </button>
       {offen && (
         <div id={kennung} className="startzeile-wahl" role="group" aria-label={zeile.titel}>
-          <div className="startzeile-chips">
-            {zeile.optionen.map((o) => (
-              <button
-                key={o.wert}
-                type="button"
-                className="chip"
-                aria-pressed={o.wert === zeile.wert}
-                onClick={() => {
-                  zeile.setze(o.wert);
-                  setzeOffen(false);
-                }}
-              >
-                {o.text}
-              </button>
-            ))}
-          </div>
+          <Wahl
+            zeile={zeile}
+            waehle={(wert) => {
+              zeile.setze(wert);
+              setzeOffen(false);
+            }}
+          />
           {zeile.erklaerung && <p className="hinweis">{zeile.erklaerung}</p>}
         </div>
       )}
@@ -125,9 +154,11 @@ function Chipzeile({ zeile }: { zeile: Einstellung }) {
  * Gemischt (674)“ → Systemliste mit allen Motiven.
  */
 export function Einstellzeile({ zeile }: { zeile: Einstellung }) {
-  return zeile.optionen.length > HOECHSTENS_CHIPS ? (
-    <Listenzeile zeile={zeile} />
+  if (zeile.optionen.length <= HOECHSTENS_CHIPS)
+    return <Klappzeile zeile={zeile} Wahl={Chipwahl} />;
+  return zeile.filterbar ? (
+    <Klappzeile zeile={zeile} Wahl={Filterwahl} />
   ) : (
-    <Chipzeile zeile={zeile} />
+    <Listenzeile zeile={zeile} />
   );
 }

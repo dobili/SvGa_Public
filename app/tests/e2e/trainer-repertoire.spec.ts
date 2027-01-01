@@ -36,7 +36,10 @@ test("Repertoire-Trainer: Startkarte mit Kapitel 2, Kapitel 3 und Schalter Praxi
   await waehleInZeile(page, "repertoire-quelle", "Gambits (Kapitel 3)");
   const liste = page.getByTestId("zeile-eroeffnung");
   await expect(liste).toContainText("Königsgambit");
+  // Die Liste steht in der aufgeklappten Zeile (Filter nach Namen, 1.1.2027).
+  await liste.getByRole("button", { name: /^Eröffnung/ }).click();
   await expect(liste).toContainText("Damengambit");
+  await liste.getByRole("button", { name: /^Eröffnung/ }).click();
   await page.screenshot({ path: `${BILDER}/repertoire-gambits.png` });
   // Schalter an: Quelle „Praxis“, Auswahl offen, ohne Wahl gesperrt
   await schalter.check();

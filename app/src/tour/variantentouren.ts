@@ -52,6 +52,7 @@ export const VARIANTENTOUREN: Readonly<Record<Variantentour, Tour>> = {
       am("brett", "tour.variante.brett"),
       // Stift neben „Brett drehen“, darunter der Kommentar (Reihenfolge wie auf dem Bildschirm).
       am("variante-stift", "tour.variante.stift"),
+      am("variante-kandidaten", "tour.variante.kandidaten"),
       am("variante-kommentar", "tour.variante.kommentar"),
       // Stufe 3: Analyse auf Knopfdruck, Symbole, Balken und Engine-Pfeil ausblendbar.
       am("variante-analyse", "tour.variante.analyse"),

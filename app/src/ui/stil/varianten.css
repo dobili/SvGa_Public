@@ -6,8 +6,12 @@
 
 /* Zugleiste der Variante */
 .variantenleiste .zug.eigen {
-  color: var(--gold-text);
   font-style: normal;
+}
+
+/* Der gezeigte Zug behält seine Farbe: Gold auf dem hellen Grund war im Dunkeln kaum zu lesen. */
+.variantenleiste .zug.eigen:not([aria-current="step"]) {
+  color: var(--gold-text);
 }
 
 .variantenleiste .zug.engine {

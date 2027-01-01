@@ -78,3 +78,40 @@
   margin-left: 2px;
   vertical-align: middle;
 }
+
+/* Die drei besten Züge unter dem Brett (Kandidatenzeile.tsx, 1.1.2027): drei gleiche Felder */
+.kandidatenzeile {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--raster) / 2);
+  margin: var(--raster) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kandidatenzeile > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+}
+
+.kandidat-platz,
+.kandidat-wert {
+  font-size: var(--groesse-klein);
+  color: var(--text-leise);
+}
+
+.kandidat-zug {
+  font-weight: 600;
+}
+
+.kandidat-wert {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}

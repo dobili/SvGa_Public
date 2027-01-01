@@ -10566,3 +10566,14 @@ Jeder, der das Spiel durchspielt, bekommt das Buch zu sehen. Vorher zeigte es nu
   schenkt ihm die dreizehn Stellungen abgezeichnet (Fund `buchVonGrundAuf`, unverändert mit „Manuskript“).
 - **Alte Spielstände:** Wer die Siegerehrung schon hatte, bekommt das Buch von der Turnierleiterin nachgereicht. Hat der
   Wanderer es damals verschenkt (`buchGeschenkt` ohne `buchSigniert`), gibt es kein zweites.
+
+## Filter nach Namen und „Beste Züge“ (1.1.2027, Wünsche des Autors zur Schach-App)
+
+- **Filter nach Namen** in allen Auswahllisten der Eröffnungen: „Eröffnungen nach Spielstärke“, die Zeile „Eröffnung“
+  der Trainer, die Eröffnungswahl vor der Partie und die Buchliste im Gegnereditor. Groß- und Kleinschreibung, Umlaute
+  und Bindestriche zählen nicht. In „Eröffnungen nach Spielstärke“ sucht er in allen Eröffnungen, Varianten und
+  Gambits, nicht nur in den drei häufigsten je Band. Die Zeile der Trainer klappt dafür als Liste auf, weil sich die
+  Auswahl des Systems nicht durchsuchen lässt.
+- **Beste Züge** (Variante, Schalter unter dem Brett neben „Stift“, Vorgabe aus, das Gerät merkt ihn sich): die drei
+  besten nächsten Züge der Seite am Zug mit Wert aus Sicht von Weiß. Die Zeile ist nur zum Lesen, ein Tipp auf einen
+  Zug legt keine Variante an; genau diese ungewollten Varianten waren der Grund für den Wunsch.

@@ -21,7 +21,9 @@ import { halteKarteVor } from "./ortsvorrat";
 import { liesBelebung, statistenbild, statistenportraet, statistensatz } from "./belebung";
 import type { SprechblasenInhalt } from "./Sprechblase";
 import { ohneAbwesende } from "../regeln/abwesenheit";
+import { erfuellt } from "../regeln/bedingung";
 import { dingbedingungen, ohneFigurenNachBedingung } from "../regeln/figurbedingung";
+import { umzuege } from "../regeln/umzug";
 import { statistenraederFuer, type Statistenraeder } from "./radbogen";
 import { anwesende } from "./statistenzeiten";
 import { mitBraucht } from "../regeln/brauchtfigur";
@@ -204,7 +206,14 @@ export async function ladeWelt(
   const dinge = dingbedingungen(fund.ort.ausloeser, kartenkennung);
   const wennZu = (n: string, typ = "figur") =>
     typ === "ausloeser" ? dinge.get(n) : wennMitVorbei(figurZu(fund.ort, n));
-  const gehend = gehendeFiguren(vorher, kartenkennung, wennZu, variablen);
+  const fort = gehendeFiguren(vorher, kartenkennung, wennZu, variablen);
+  // Steht dieselbe Person jetzt woanders auf der Karte, geht sie dorthin statt zur Tür (regeln/umzug.ts).
+  const hier = new Set(figurennamen(geladen));
+  const umzug = umzuege(vorher, fort, fund.ort.figuren, (n) => {
+    const wenn = wennZu(n);
+    return hier.has(n) && (wenn === undefined || erfuellt(wenn, variablen));
+  });
+  const gehend = fort.filter((n) => !umzug.alte.includes(n));
   const ohneVerborgene = ohneFigurenNachBedingung(
     ohneAbwesende(jz.karte, variablen as Abenteuerstand["dialogvariablen"]),
     (name, typ) => (gehend.includes(name) ? undefined : wennZu(name, typ)),
@@ -234,7 +243,7 @@ export async function ladeWelt(
     ohneBegleiter(aufgestellt, fund.ort, begleiter),
     vorher,
     kartenkennung,
-    begleitendeObjekte(fund.ort, begleiter, vorher),
+    new Set([...begleitendeObjekte(fund.ort, begleiter, vorher), ...umzug.alte]),
   );
   const karte = gesperrt.karte;
   const spriteVon = (name: string) => spriteZu(daten.orte, fund.ort, name);
@@ -287,6 +296,7 @@ export async function ladeWelt(
     auftritt: weltauftritt(figurennamen(karte), (n) => figurZu(fund.ort, n)?.auftritt, {
       gehend: [...new Set([...gehend, ...gesperrt.gehend])],
       variablen,
+      umzug: umzug.start,
     }),
     stunde,
   };

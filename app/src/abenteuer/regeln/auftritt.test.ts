@@ -107,6 +107,7 @@ describe("wartende und gehende Figuren", () => {
       gehend: ["hank"],
       von: { mama: "kantineAusgang" },
       start: {},
+      umzug: {},
     });
   });
   it("weltauftritt: Wer vorbeiläuft (Tessa), wartet immer, und zwar auf seinem Feld `von`", () => {
@@ -118,6 +119,7 @@ describe("wartende und gehende Figuren", () => {
       gehend: [],
       von: {},
       start: { tessa: { x: 66, y: 12 } },
+      umzug: {},
     });
   });
 });

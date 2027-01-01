@@ -25,7 +25,9 @@ import { tonregie } from "../ton/tonregie";
 import { pausendauer } from "./dialogtakt";
 import { Grossansicht } from "./Grossansicht";
 import { bildpfad } from "./grossbild";
+import { Bildschalter } from "./Bildschalter";
 import { Szenenbild } from "./Szenenbild";
+import { useErzaehlbild } from "./useErzaehlbild";
 import { szenenbildpfad } from "./szenenbild";
 import { Brettbeispiel } from "./Brettbeispiel";
 import { brettmarke } from "./brettmarke";
@@ -139,12 +141,14 @@ export function Dialog({
     beiZeile !== undefined &&
     letzteZeile?.art === "zeile" &&
     letzteZeile.zeile.tags.fahrzeug !== undefined;
-  const wartet =
-    pausiert || buehneWartet || fahrt.laeuft || (mitFahrzeug && gespielt !== letzteZeile);
   const [erinnerung, setzeErinnerung] = useState(() =>
     letzteZeile ? erinnerungNach(false, letzteZeile) : false,
   );
   const [springt, setzeSpringt] = useState(false);
+  const szene = letzteZeile?.art === "zeile" ? szenenbildpfad(letzteZeile.zeile.tags) : null;
+  const erzaehlbild = useErzaehlbild(szene, schritt, springt);
+  const buehne = buehneWartet || fahrt.laeuft || (mitFahrzeug && gespielt !== letzteZeile);
+  const wartet = pausiert || buehne || erzaehlbild.frei;
   const fenster = useRef<HTMLElement>(null);
   const geister = useGeistsprecher();
   // Wer in diesem Gespräch schon gesprochen hat: Nach einer anderen Figur flüstert der Geist.
@@ -222,7 +226,7 @@ export function Dialog({
     springt,
     setzeSpringt,
     schritt,
-    gesperrt: buehneWartet || fahrt.laeuft || (mitFahrzeug && gespielt !== letzteZeile),
+    gesperrt: buehne,
     weiter,
     waehle,
   });
@@ -261,21 +265,20 @@ export function Dialog({
   const gedanke = istGedanke(zeile?.tags);
   const gedanken = schritt.art === "wahl" ? geschichte.gedankenwahlen() : null;
   const bild = zeile ? bildpfad(zeile.tags) : null;
-  // Das Szenenbild steht in den Tags jeder Zeile, solange es gilt (dialog/geschichte.ts).
-  const szene = zeile ? szenenbildpfad(zeile.tags) : null;
-  // Ein Brettbeispiel zur Zeile (#brett:kennung), wenn die Figur ein Konzept zeigt.
   const brett = zeile ? brettmarke(zeile.tags) : null;
   const textWeiter = schritt.art !== "wahl" && !wartet && !zeileGeschuetzt;
   // Fund einer losen Buchseite: die Seite frei über der Welt, das Fenster darunter (loseseite.ts).
   const seite = istLoseSeite(sprecher, brett);
   return (
     <>
-      <Szenenbild pfad={szene} />
+      <Szenenbild pfad={szene} kasten={fenster} ablauf={erzaehlbild} />
       <section
         className={erinnerung ? "abenteuer-dialog abenteuer-dialog-erinnerung" : "abenteuer-dialog"}
         ref={fenster}
         data-rest={rest ? "ja" : undefined}
         data-fest={fest ? "ja" : undefined}
+        data-bildfrei={erzaehlbild.frei ? "ja" : undefined}
+        data-bildzu={erzaehlbild.zu ? "ja" : undefined}
         role="dialog"
         aria-label={
           sprecher !== ERZAEHLER ? tSpiel(`figur.${sprecher}.name`) : tSpiel("dialog.titel")
@@ -284,6 +287,7 @@ export function Dialog({
         data-testid="abenteuer-dialog"
         onClick={fahrt.laeuft ? fahrt.springe : undefined}
       >
+        {szene && <Bildschalter zu={erzaehlbild.zu} beiKlick={erzaehlbild.klappe} />}
         {bild && <Grossansicht pfad={bild} />}
         {brett &&
           !bild &&

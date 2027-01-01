@@ -7,8 +7,12 @@
  * der Engine). Befund im Spieler-Durchlauf, 29.11.2026: Nach jeder verlorenen Drachenpartie in
  * Summit City (Taschen „[Dd]“, Drache „D“) bekam die Engine die Stellungen der Kipppunktsuche.
  * Varianten mit Taschen oder Märchenfiguren gehören zu Fairy-Stockfish (spiel/varianten/).
- * Abhängigkeiten: keine.
+ * Dazu seit dem 1.1.2027 die Prüfung der Steinzahl: Zu viele Figuren („Too many pieces“) beenden
+ * Stockfish 19 ebenso; solche Stellungen rechnet die Ersatzengine.
+ * Abhängigkeiten: chessops, spiel/umwandlung.ts.
  */
+import { parseFen } from "chessops/fen";
+import { steineMoeglich } from "../spiel/umwandlung";
 
 /** Zeichen, die im Brettteil einer FEN für die gewöhnliche Engine vorkommen dürfen. */
 const BRETTZEICHEN = /^[pnbrqkPNBRQK1-8/]+$/;
@@ -26,4 +30,17 @@ const TASCHEN_ODER_BEFOERDERT = /[[\]~]/;
 export function stockfishKannLesen(fen: string): boolean {
   const brett = fen.trim().split(" ")[0] ?? "";
   return brett !== "" && BRETTZEICHEN.test(brett) && !TASCHEN_ODER_BEFOERDERT.test(fen);
+}
+
+/**
+ * Ob Stockfish 19 die Zahl der Steine annimmt: je Seite höchstens acht Bauern und nicht mehr
+ * zusätzliche Figuren, als Bauern fehlen.
+ * Beispiel: Grundstellung → true; drei weiße Damen neben acht weißen Bauern → false.
+ * Sonderfall: unlesbare FEN → true (dann entscheidet wie bisher die Engine selbst).
+ */
+export function stockfishNimmtSteine(fen: string): boolean {
+  const gelesen = parseFen(fen);
+  if (gelesen.isErr) return true;
+  const { board } = gelesen.value;
+  return steineMoeglich(board, "white") && steineMoeglich(board, "black");
 }

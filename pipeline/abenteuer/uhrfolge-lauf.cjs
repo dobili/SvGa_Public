@@ -31,6 +31,7 @@
 // wenn es Funde gibt (außer den geprüften in GEPRUEFT).
 "use strict";
 const fs = require("fs");
+const { Worker, isMainThread, parentPort, workerData } = require("worker_threads");
 const { ladeWelt, neuerStand, zufall } = require("./gesamtsimulation-regeln.cjs");
 const { erkunde, nachholen, rueckkehr, SCHRITTE } = require("./gesamtsimulation.cjs");
 const { eiligerSpieler } = require("./ambrose-danach-eilig.cjs");
@@ -84,6 +85,10 @@ const GEPRUEFT = {
   // ohne Camp). Der Fund im Saloon: Am Abend erzählt der Text „Am nächsten Nachmittag“ nach
   // tageszeit; dieser Lauf setzt tageszeit nicht (wie bei lin_schweigen oben).
   "sprung|ghost-town-saloon.fund_abzeichen": "Tag nach tageszeit erzählt",
+  // Wer nachts zur Arena kommt, wartet vor der Tür bis zum Morgen (halle_betreten, nach stunde); dieser
+  // Lauf setzt stunde nicht und steht deshalb noch auf der Nacht davor.
+  "sprung|capital-arena-halle.pause_nach_runde2": "Morgen an der Hallentür nach stunde",
+  "zeitwort|jahrmarkt.riesenrad": "allgemein („Am Abend leuchten …“), eine von drei Beschreibungen",
   // Die Hochebene ist ein Abstecher (13_Wegenetz); der Diplomtag ist ein abgeschlossener Morgen
   // (#uhr:morgen, „Über Nacht haben sie …“) und passt vor oder nach dem Abschied.
   "reihenfolge|hochebene.diplomtag_aufgebaut": "Abstecher, abgeschlossener Morgen",
@@ -272,12 +277,41 @@ function argumente(liste) {
   };
 }
 
-function hauptprogramm(liste) {
+/**
+ * Ein Lauf in einem eigenen Faden. Warum (1.1.2027): Die Läufe hängen nicht voneinander ab, und
+ * nacheinander brauchten zwei davon etwa 40 Minuten. Jeder Faden hat seine eigene Welt und seinen
+ * eigenen Zufall, das Ergebnis ist dasselbe wie vorher.
+ */
+function laufImFaden(auftrag) {
+  return new Promise((fertig, fehler) => {
+    const faden = new Worker(__filename, { workerData: auftrag });
+    faden.once("message", fertig);
+    faden.once("error", fehler);
+    faden.once("exit", (code) => code !== 0 && fehler(new Error(`Lauf ${auftrag.spieler} brach ab`)));
+  });
+}
+
+/** Legt die Funde eines Laufs zu denen der vorigen: gleicher Schlüssel, ein Lauf mehr. */
+function vereine(funde, neue) {
+  for (const [schluessel, fund] of neue) {
+    const alt = funde.get(schluessel);
+    if (alt) alt.laeufe.push(...fund.laeufe.filter((l) => !alt.laeufe.includes(l)));
+    else funde.set(schluessel, fund);
+  }
+}
+
+async function hauptprogramm(liste) {
   const arg = argumente(liste);
   const funde = new Map();
-  const laeufe = [];
-  for (const spieler of arg.spieler)
-    for (const s of arg.startwerte) laeufe.push(lauf(spieler, s, arg.sekunden, funde));
+  const auftraege = arg.spieler.flatMap((spieler) =>
+    arg.startwerte.map((startwert) => ({ spieler, startwert, sekunden: arg.sekunden })),
+  );
+  const ergebnisse = await Promise.all(auftraege.map(laufImFaden));
+  const laeufe = ergebnisse.map((e) => e.lauf);
+  for (const e of ergebnisse) {
+    vereine(funde, e.funde);
+    if (SPRUENGE) SPRUENGE.push(...e.spruenge);
+  }
   reihenfolge(laeufe, funde);
   const liste_ = [...funde.values()].sort((a, b) => (a.art + a.stelle).localeCompare(b.art + b.stelle));
   for (const f of liste_)
@@ -289,6 +323,13 @@ function hauptprogramm(liste) {
   return liste_.length > 0 ? 1 : 0;
 }
 
-if (require.main === module) process.exitCode = hauptprogramm(process.argv.slice(2));
+if (!isMainThread && workerData?.spieler) {
+  const { spieler, startwert, sekunden } = workerData;
+  const funde = new Map();
+  const ergebnis = lauf(spieler, startwert, sekunden, funde);
+  parentPort.postMessage({ lauf: ergebnis, funde, spruenge: SPRUENGE ?? [] });
+} else if (require.main === module) {
+  hauptprogramm(process.argv.slice(2)).then((code) => (process.exitCode = code));
+}
 
 module.exports = { uhrNach, phase, NEUER_TAG, GEPRUEFT, AKTENDE };

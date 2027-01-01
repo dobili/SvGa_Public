@@ -24,12 +24,18 @@ NACH_PARTIE_MONTAG = (
     "Läuft über den Eingang nur nach einer Revanche ({rivertonMontagErlebt: -> slick}); der Held "
     "steht dann bei Slick in der Mitte des Pavillons"
 )
+NACH_FINALE = (
+    "Nach dem Finale gilt vorDemFinaleGesehen: {rivale} sitzt als victor auf der Bühne, "
+    "victorFanshop gibt es nicht mehr"
+)
 SLICK_EINGANG = (
     "Über den Eingang führt der Dialog nur am Montag zu Slick, und dann steht der Held schon bei ihm; "
     "sonst beginnt das Gespräch neben ihm."
 )
 
 GEPRUEFT: dict[str, str] = {
+    "ausser_sicht:victor:capital-arena-halle.finale_lauf@capitalArena.halle": NACH_FINALE,
+    "ausser_sicht_quer:victor:capital-arena-halle.finale_lauf@capitalArena.halle": NACH_FINALE,
     "zuruf:mutter:ironwood-aussen.ankunft_zu_fuss@ironwood.aussen": (
         "Mama ist am Telefon („Dein Handy klingelt“)."
     ),
@@ -45,6 +51,8 @@ GEPRUEFT: dict[str, str] = {
     "zuruf_held_unsichtbar:ferris:weg-delacroix-desert.seilschaft_nochmal@wegDelacroixDesert.felsbogen": (
         "Zuruf die Wand hinauf: Ferris hängt oben am Seil, das ist die Szene."
     ),
+    "zuruf:slick:riverton-pavillon.slick_einladung@riverton.pavillon": SLICK_EINGANG,
+    "zuruf_held_unsichtbar:slick:riverton-pavillon.slick_einladung@riverton.pavillon": SLICK_EINGANG,
     "zuruf:slick:riverton-pavillon.slick_erstes_treffen@riverton.pavillon": SLICK_EINGANG,
     "zuruf:slick:riverton-pavillon.slick_clubkampf@riverton.pavillon": SLICK_EINGANG,
     "zuruf:slick:riverton-pavillon.slick_nach_niederlage@riverton.pavillon": SLICK_EINGANG,

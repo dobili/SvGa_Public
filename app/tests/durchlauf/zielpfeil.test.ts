@@ -28,7 +28,7 @@ import {
   type Zielangabe,
 } from "../../src/abenteuer/oberwelt/zielsuche";
 import { ausgangsziel, ortsstufen } from "../../src/abenteuer/oberwelt/zielwege";
-import { ansprechfelder } from "../../src/abenteuer/oberwelt/ausloeserebene";
+import { ansprechfelder } from "../../src/abenteuer/oberwelt/ansprechweite";
 import { findeKarte, kartenwissen, ladeSpieldaten, lies, type Kartenwissen } from "./welt";
 
 /** Schritte ohne Ziel oder ohne Weg, mit Grund. Schlüssel „quest#schritt“. */

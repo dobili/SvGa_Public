@@ -15561,11 +15561,6 @@
        "value": "bus"
       },
       {
-       "name": "steht",
-       "type": "string",
-       "value": "teamAngekommen und nicht endeAkt1Gesehen"
-      },
-      {
        "name": "bilder",
        "type": "string",
        "value": "bus_2"

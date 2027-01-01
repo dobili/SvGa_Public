@@ -163,7 +163,16 @@ function speicherDer(id: string): Map<string, Stellungswert> {
  * weiter nichts davon.
  */
 export function bekannterWert(id: string, fen: string): number | null {
-  return zwischenspeicher.get(id)?.get(fen)?.wert ?? null;
+  return bekanntesErgebnis(id, fen)?.wert ?? null;
+}
+
+/**
+ * Wie bekannterWert, mit bestem Zug und Abstand; ebenfalls nur lesend. Für Ambroses Kommentare im
+ * Nachhinein (abenteuer/anbindung/ambrosewerte.ts). `bester` nur für Stellungen vor einem Zug des
+ * Gegners verwenden: Den besten Zug des Lesers zeigen während der Partie nur Karten.
+ */
+export function bekanntesErgebnis(id: string, fen: string): Stellungswert | null {
+  return zwischenspeicher.get(id)?.get(fen) ?? null;
 }
 
 /**

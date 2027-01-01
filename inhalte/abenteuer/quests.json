@@ -863,9 +863,25 @@
             "knoten": "riverton-pavillon.montag"
           },
           "ziel": {
-            "karte": "riverton.aussen",
-            "objekt": "pavillonEingang"
-          }
+            "karte": "riverton.pavillon",
+            "objekt": "slick"
+          },
+          "umwege": [
+            {
+              "wenn": "wohnwagenSonntag und nicht rivertonMontagGesehen",
+              "ziel": {
+                "karte": "riverton.wohnwagen",
+                "objekt": "slickWohnwagen"
+              }
+            },
+            {
+              "wenn": "nicht rivertonMontagGesehen",
+              "ziel": {
+                "karte": "riverton.pavillon",
+                "objekt": "slick"
+              }
+            }
+          ]
         },
         {
           "text": "quest.parkclub.schritt7",
@@ -2783,7 +2799,7 @@
           ],
           "ziel": {
             "karte": "capitalArena.halle",
-            "objekt": "victor"
+            "objekt": "victorFanshop"
           }
         },
         {

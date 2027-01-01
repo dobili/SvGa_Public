@@ -8,6 +8,7 @@
  * Bildausschnitts steht.
  * Abhängigkeiten: Phaser, figurbilder.ts, figurensitz.ts, sitzplatz.ts, stehtiefe.ts.
  */
+import type { Ausloeser } from "./ausloeserebene";
 import { legeHin, sitzlageMitZustand, type Aufstellungslagen } from "./figurenaufstellung";
 import { statistenpunkt, statistentiefe } from "./stehtiefe";
 import { haltungAus, standbildrahmen } from "./figurzustand";
@@ -21,6 +22,7 @@ import { koerperflaeche, sperrtInSchar } from "./grosstiere";
 import { inDerEnge } from "./heldkoerper";
 import { scharplaetze, type Freiabfrage } from "./scharwahl";
 import Phaser from "phaser";
+import { gefolgefelder } from "./verkehrsbelegung";
 import { aufSpur } from "./verkehrsruecksicht";
 import { passtZurStunde, statistenbild, type Belebung, type Feld } from "./belebung";
 import {
@@ -260,10 +262,15 @@ export class Belebungsschicht {
   }
 
   /** Ansprechbare Statisten (mit `sagt`) und ihre Kachel gerade jetzt. */
-  ansprechbare(): { readonly name: string; readonly x: number; readonly y: number }[] {
+  ansprechbare(): Pick<Ausloeser, "name" | "x" | "y" | "sitzt">[] {
     return this.darsteller
       .filter((d) => d.v.typ === "statist" && d.v.sagt)
-      .map((d) => ({ name: d.v.name, x: Math.round(d.b.x), y: Math.round(d.b.y) }));
+      .map(({ v, b }) => ({
+        name: v.name,
+        x: Math.round(b.x),
+        y: Math.round(b.y),
+        ...(v.sitzt ? { sitzt: v.sitzt } : {}),
+      }));
   }
 
   /** Ein Bild weiter: bewegt, was nah am Bildausschnitt ist, und schaltet die Sperren. */
@@ -278,7 +285,15 @@ export class Belebungsschicht {
     const k = this.kachel;
     const belegt = this.tierweg.belegt(held); // Tiere meiden Menschen, Tiere, Sitze (tierweg.ts)
     const tierfrei = (x: number, y: number) => frei(x, y) && !belegt(x, y);
-    const umgebung: Umgebung = { held, frei: tierfrei, belegt, zufall: Math.random, ...blick };
+    const gefolge = gefolgefelder(this.szene, k);
+    const umgebung: Umgebung = {
+      held,
+      gefolge,
+      frei: tierfrei,
+      belegt,
+      zufall: Math.random,
+      ...blick,
+    };
     for (const d of this.darsteller) {
       const px = d.b.x * k;
       const py = d.b.y * k;

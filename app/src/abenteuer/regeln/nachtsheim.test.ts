@@ -113,8 +113,8 @@ describe("nachtsheim", () => {
   it("lässt in Akt 3 und 4 nur da, wer nachts eine Szene hat (`nachtszene`)", () => {
     // Kreidenacht: {rivale} ist Kind, spielt aber nach Runde zwei nachts im U-Bahnhof.
     const kreide = { ankunftCapitalArenaGesehen: true, ausgangCapitalArenaKreidenacht2: "sieg" };
-    expect(weg("capitalArena", kreide)).not.toContain("victor");
-    expect(weg("capitalArena", { ...kreide, kreidenachtErledigt: true })).toContain("victor");
+    expect(weg("capitalArena", kreide)).not.toContain("victorTisch");
+    expect(weg("capitalArena", { ...kreide, kreidenachtErledigt: true })).toContain("victorTisch");
     // Nach dem Finale stehen alle drei für den Abschied auf der Treppe, die anderen Kinder nicht.
     const abend = weg("capitalArena", { arenaGesehen: true, finaleBesprochen: true });
     for (const n of ["junoAbschied", "victorAbschied", "grahamAbschied"]) {

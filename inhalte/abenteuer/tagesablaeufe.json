@@ -3917,7 +3917,7 @@
           "tut": "steht"
         }
       ],
-      "fest_wenn": "(nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen) oder (saeckeBriefe und nicht briefKetteringZugestellt)",
+      "fest_wenn": "saeckeBriefe und nicht briefKetteringZugestellt",
       "nachtmensch": "bus"
     },
     "kiki": {
@@ -6054,7 +6054,7 @@
       "fest_wenn": "nicht clubkampfRivertonBesprochen oder nicht rivertonMontagErlebt",
       "fest_auf": [
         {
-          "wenn": "rivertonMontagErlebt und nicht slickAbschiedGesehen",
+          "wenn": "(rivertonMontagErlebt oder (wohnwagenSonntag und nicht rivertonMontagGesehen)) und nicht slickAbschiedGesehen",
           "karte": "riverton.wohnwagen"
         },
         {
@@ -6225,17 +6225,32 @@
     },
     "testteamBenji": {
       "kind": true,
-      "orte": ["capitalArena", "wegCedarRiverton", "wegDesertSummit", "wegIronwoodSilicon"],
+      "orte": [
+        "capitalArena",
+        "wegCedarRiverton",
+        "wegDesertSummit",
+        "wegIronwoodSilicon"
+      ],
       "folgt_geschichte": true
     },
     "testteamImani": {
       "kind": true,
-      "orte": ["capitalArena", "wegCedarRiverton", "wegDesertSummit", "wegIronwoodSilicon"],
+      "orte": [
+        "capitalArena",
+        "wegCedarRiverton",
+        "wegDesertSummit",
+        "wegIronwoodSilicon"
+      ],
       "folgt_geschichte": true
     },
     "testteamZoe": {
       "kind": true,
-      "orte": ["capitalArena", "wegCedarRiverton", "wegDesertSummit", "wegIronwoodSilicon"],
+      "orte": [
+        "capitalArena",
+        "wegCedarRiverton",
+        "wegDesertSummit",
+        "wegIronwoodSilicon"
+      ],
       "folgt_geschichte": true,
       "questorte": [
         "wegCedarRiverton.zedernwald",

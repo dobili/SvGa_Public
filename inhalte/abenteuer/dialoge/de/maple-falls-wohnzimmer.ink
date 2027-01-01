@@ -190,7 +190,7 @@ Man gewöhnt sich dran, sagt die Maklerin. Nach einer Woche hört man ihn nicht 
     Ich auch. #sprecher:mutter #stimmung:bitter #pause
 - Mama fragt nicht, wie es dir geht. Dafür bist du ihr dankbar. #sprecher:erzaehler
 Sie schiebt dir mit dem Fuß noch eine Kiste hin. Aus Holz, nicht aus Pappe. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held
-Auf dem Deckel, in steiler, altmodischer Schrift: „Whitlock – nicht wegwerfen.“ #sprecher:erzaehler
+Auf dem Deckel, in steiler, altmodischer Schrift: „Whitlock – nicht wegwerfen.“ #sprecher:erzaehler #bild:kiste_whitlock
 Stand im Flur. Von der Vorbesitzerin. Sie hat hier gewohnt, seit … immer, glaube ich. #sprecher:mutter #stimmung:nachdenklich #bild:aus
 Der Dachboden ist noch voll von ihren Sachen. Deshalb war das Haus so günstig, und alles da oben gehört jetzt uns. #sprecher:mutter #stimmung:nachdenklich
 * [„Und was machen wir damit?“]
@@ -391,6 +391,7 @@ Ich fahr hin. Jetzt. #sprecher:mutter #stimmung:verschlossen
 Oma Ruth fragt, ob wir Weihnachten kommen. Joe auch. Er sagt, das Stahlbrett steht schon in der Garage. #sprecher:mutter #stimmung:laechelt
 * [„Wir kommen.“]
 - ~ weihnachtenGesehen = true
+Bis Weihnachten sind es noch ein paar Wochen. Die Tage werden kurz, und jeden Morgen ist es ein bisschen kälter. #sprecher:erzaehler
 -> dezember_treppe ->
 Am Heiligabend zeigt Oma Ruth Mama, wie man Zimtsterne aussticht. Mama kann es noch. Juno hat Mehl auf der Nase. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 Am zweiten Feiertag spielen Mama und Joe in der Garage am Stahlbrett, bis nach Mitternacht. Die halbe Straße sieht zu. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht

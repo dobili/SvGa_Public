@@ -33,5 +33,6 @@ export function zeigeSofortmoebel(szene: Phaser.Scene, name: string | undefined)
   if (!name) return;
   const namen = name.split(",");
   for (const kind of szene.children.list)
-    if (namen.includes(kind.getData(MARKE) as string)) (kind as Phaser.GameObjects.Image).setVisible(true);
+    if (namen.includes(kind.getData(MARKE) as string))
+      (kind as Phaser.GameObjects.Image).setVisible(true);
 }

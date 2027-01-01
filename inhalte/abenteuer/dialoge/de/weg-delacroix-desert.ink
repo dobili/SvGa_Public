@@ -47,10 +47,10 @@ VAR finchLaeuferBGezaehlt = false
 === holloway_hilfe ===
 ~ brueckeHollowayGesehen = true
 ~ hollowayGetroffen = true
-Mrs. Holloway drückt dir einen Eimer Farbe in die Hand. Weiße Striche an die Felsen, alle fünfzig Schritte, damit sich keiner verläuft. #sprecher:erzaehler #uhr:13
+Mrs. Holloway drückt dir einen Eimer Farbe in die Hand. Weiße Striche an die Felsen, alle fünfzig Schritte, damit sich keiner verläuft. #sprecher:erzaehler
 Wer zurückfindet, kann wieder angreifen. #sprecher:holloway #stimmung:laechelt
-Ihr markiert den Pfad bis zur Biegung und zurück. Sie erzählt von einem Turnier in einem Bus, das sie einmal gewonnen hat. #sprecher:erzaehler #uhr:16
-Die Schatten werden lang. Jetzt zum Bogen. Wenn die Sonne flach kommt, ist er am schönsten. #sprecher:holloway #stimmung:laechelt #uhr:18
+Ihr markiert den Pfad bis zur Biegung und zurück. Sie erzählt von einem Turnier in einem Bus, das sie einmal gewonnen hat. #sprecher:erzaehler
+Die Schatten werden lang. Jetzt zum Bogen. Wenn die Sonne flach kommt, ist er am schönsten. #sprecher:holloway #stimmung:laechelt #uhr:abend
 -> END
 
 === holloway ===
@@ -216,7 +216,7 @@ Das ist das, wofür der Verlierer zum Telegrafenamt läuft. #sprecher:ambrose #s
 * [„Ich hab dich vermisst.“]
 - Ich dich auch. Und ich war die ganze Zeit drei Schritte neben dir. #sprecher:ambrose #stimmung:lachtOhneSpott
 Das ist das Dümmste daran. #sprecher:ambrose #stimmung:lachtOhneSpott
-Die Sonne berührt den Rand der Welt. #sprecher:erzaehler #licht:nacht #uhr:20
+Die Sonne berührt den Rand der Welt. #sprecher:erzaehler #licht:nacht #uhr:abend
 // Lektorat 27.11.2026: Das Jahr 1866 kennt {held} nur aus dem Postsack in Ironwood (Nebenquest).
 * [{umschlagGeoeffnet:„Erzähl mir von 1866.“|„Erzähl mir von deiner Reise nach Norden.“}]
 - Er nickt, als hätte er darauf gewartet. #sprecher:erzaehler #musik:tiefer_streicher

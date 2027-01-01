@@ -8,6 +8,7 @@
  * Abhängigkeiten: speicher/partien.ts (Typ), anbindung/partieergebnis.ts, anbindung/huellentexte.ts.
  */
 import type { Spielstand } from "../../speicher/partien";
+import { ERSTE_PARTIE, FRUEHESTENS_ZUG } from "../regeln/aufgabeangebot";
 import { besprechbarePartie } from "../regeln/besprechung";
 import type { Ausgang } from "../schnittstelle/partie";
 import { gegnerName } from "./huellentexte";
@@ -28,6 +29,8 @@ export interface Partiezeile {
   readonly besprechbar: boolean;
   /** Liegen die Züge in der Partie (sonst spielte eine eigene Komponente, nichts zum Ansehen)? */
   readonly nachspielbar: boolean;
+  /** Mit dem Testknopf „Gewinnen“ beendet (mitTestknopf)? */
+  readonly testknopf: boolean;
 }
 
 /** Halbzüge einer Partie: die gespeicherten Züge, sonst die Zahl im Ende (eigene Varianten). */
@@ -35,6 +38,18 @@ function halbzuegeVon(p: Spielstand["partien"][number]["partie"]): number {
   if (p.zuege.length > 0) return p.zuege.length;
   const ende = p.ende;
   return ende && "halbzuege" in ende ? (ende.halbzuege ?? 0) : 0;
+}
+
+/**
+ * Hat der Autor die Partie mit dem Testknopf „Gewinnen“ beendet (testende.ts)? Erkennbar ohne neues
+ * Feld im Speicher: Im Abenteuer gibt kein Gegner auf, außer Ambrose in der ersten Lektion auf sein
+ * Angebot hin, und das kommt erst nach FRUEHESTENS_ZUG Zügen (regeln/aufgabeangebot.ts).
+ * Beispiel: Sieg durch Aufgabe gegen Nova nach 1 Zug → true („gewonnen · mit Testknopf“).
+ */
+function mitTestknopf(p: Spielstand["partien"][number]["partie"]): boolean {
+  if (p.ende?.art !== "aufgabe" || p.ende.sieger !== p.einstellung.eigeneFarbe) return false;
+  const erste = p.einstellung.abenteuer?.kennung.split("#")[0] === ERSTE_PARTIE;
+  return !(erste && Math.ceil(halbzuegeVon(p) / 2) >= FRUEHESTENS_ZUG);
 }
 
 /**
@@ -78,5 +93,6 @@ export function meinePartien(
       zuege: Math.ceil(halbzuegeVon(p) / 2),
       besprechbar: besprechbarePartie(p.einstellung) && p.zuege.length > 0,
       nachspielbar: p.zuege.length > 0,
+      testknopf: mitTestknopf(p),
     }));
 }

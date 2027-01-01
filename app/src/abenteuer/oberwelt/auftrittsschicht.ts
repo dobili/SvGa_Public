@@ -48,6 +48,8 @@ export interface Szenenauftritt {
   readonly plan: Auftrittsplan;
   readonly von: Readonly<Record<string, string>>;
   readonly start?: Readonly<Record<string, Auftrittsfeld>>;
+  /** Wer auf der Karte umzieht, kommt von seinem letzten Platz statt durch die Tür (regeln/umzug.ts). */
+  readonly umzug?: Readonly<Record<string, Auftrittsfeld>>;
 }
 
 /** Namensanfang der Begleiter, die dem Helden folgen (gefolgeschicht.ts). */
@@ -147,8 +149,11 @@ export class Auftrittsschicht {
     const figur = figurNamens(this.z, name);
     const ziel = platz(this.z, name);
     if (!figur || !ziel) return;
-    const feld = ruht(figur) ? null : this.eingang(name, ziel);
+    const alt = this.auftritt?.umzug?.[name];
+    const feld = ruht(figur) ? null : (alt ?? this.eingang(name, ziel));
     if (!feld) return blendeEin(this.z, figur.setAlpha(1));
+    // Umzug auf dasselbe Feld (das Gespräch hat sie schon hingeführt): Sie steht einfach da.
+    if (alt && alt.x === ziel.x && alt.y === ziel.y) return void figur.setAlpha(1);
     this.stelle(figur, feld);
     // Erst den Weg, dann die Marke: Ein `#gehe` aus dem Dialog bricht den Weg ab (trittHervor).
     const weg = fuehre(this.z, { wer: name, ziel: { feld: ziel } });

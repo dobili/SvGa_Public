@@ -327,7 +327,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
             },
             beiLoeschen: (kennung) => void plaetze.loesche(kennung),
             beiNeuesSpielPlus: starteDurchlauf,
-            beiEinstellungen: () => setzeMenue(true),
+            beiPaketLoeschen: loesche,
             beiErfolge: () => setzeErfolge(true),
             beiZurApp: zurApp,
             beiRechtliches: zumRechtlichen,

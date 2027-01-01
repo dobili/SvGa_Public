@@ -11,7 +11,7 @@ const GEPRUEFT = {
     "„Hector ruft es in die Küche“: die Küche des Diners, nicht das Zuhause.",
   "ort|ironwood-mamas-zimmer.medaille|ironwood.mamasZimmer": KUECHE,
   "ort|ironwood-mamas-zimmer.partieformular|ironwood.mamasZimmer": KUECHE,
-  "sprecher|riverton-pavillon.eingang_pavillon|riverton.pavillon|slick":
+  "sprecher|riverton-pavillon.montag|riverton.pavillon|slick":
     "Slick steht beim Betreten da; erst der Dialog selbst setzt rivertonMontagErlebt, er geht beim nächsten Kartenwechsel.",
   "sprecher|weg-desert-summit.funkschach_partie|wegDesertSummit.diner|mamaBear": FUNK,
   "sprecher|weg-desert-summit.funkschach_ende|wegDesertSummit.diner|mamaBear": FUNK,

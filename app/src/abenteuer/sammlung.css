@@ -120,8 +120,19 @@
   min-height: 36px;
 }
 
+/* Passt der Name nicht neben das Bild (Brett einer losen Seite, große Schrift), steht er darunter;
+   vorher schob das Brett ihn aus dem Blatt (N164, 1.1.2027). */
 .abenteuer-sammlung-funde > li.gefunden {
   flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: calc(var(--raster) / 2) var(--raster);
+  min-width: 0;
+}
+
+.abenteuer-sammlung-funde > li.gefunden > span {
+  flex: 1 1 min-content;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 /* Ein fehlender Fund: nur ein Fragezeichen im gestrichelten Kästchen, ohne Name und Bild. */

@@ -21,6 +21,17 @@
   margin: calc(var(--raster) * 3) var(--raster) 0 0;
 }
 
+/* Antworten stehen neben dem Knopf nur, wenn sie dort genug Breite haben, sonst darunter: In großer
+   Schrift brachen sie sonst mitten im Wort (N171, 1.1.2027). Ein Flexkasten weicht dem Knopf aus. */
+.abenteuer-dialog-ueberspringen ~ .abenteuer-dialog-wahlen {
+  min-width: min(100%, 15em);
+}
+
+/* „Weiter“ ebenso: nie schmaler als sein Wort („Weit/er“ neben „Anhalten“). */
+.abenteuer-dialog > .abenteuer-dialog-weiter {
+  overflow-wrap: break-word;
+}
+
 /* Quer steht das Gespräch in einer Spalte: rechtsbündig über „Weiter“. */
 @media (orientation: landscape) and (max-height: 600px) {
   .abenteuer-dialog > .abenteuer-dialog-ueberspringen {

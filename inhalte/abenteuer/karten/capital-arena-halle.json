@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 102,
+ "nextobjectid": 105,
  "layers": [
   {
    "id": 1,
@@ -2374,7 +2374,14 @@
      "width": 16,
      "height": 16,
      "rotation": 0,
-     "visible": true
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "links"
+      }
+     ]
     },
     {
      "id": 20,
@@ -2612,6 +2619,60 @@
     },
     {
      "id": 33,
+     "name": "victorTisch",
+     "type": "figur",
+     "x": 272,
+     "y": 256,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sitzt",
+       "type": "string",
+       "value": "rechts"
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "name": "spielerG",
+     "type": "figur",
+     "x": 320,
+     "y": 256,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sitzt",
+       "type": "string",
+       "value": "links"
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "name": "victorFanshop",
+     "type": "figur",
+     "x": 352,
+     "y": 208,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "blick",
+       "type": "string",
+       "value": "rechts"
+      }
+     ]
+    },
+    {
+     "id": 36,
      "name": "zuschauer",
      "type": "statist",
      "x": 48,
@@ -2649,7 +2710,7 @@
      ]
     },
     {
-     "id": 34,
+     "id": 37,
      "name": "reporter",
      "type": "statist",
      "x": 48,
@@ -2692,7 +2753,7 @@
      ]
     },
     {
-     "id": 35,
+     "id": 38,
      "name": "vereinsmutter",
      "type": "statist",
      "x": 96,
@@ -2735,7 +2796,7 @@
      ]
     },
     {
-     "id": 36,
+     "id": 39,
      "name": "ordner",
      "type": "statist",
      "x": 400,
@@ -2773,7 +2834,7 @@
      ]
     },
     {
-     "id": 37,
+     "id": 40,
      "name": "fanverkaeufer",
      "type": "statist",
      "x": 448,
@@ -2811,7 +2872,7 @@
      ]
     },
     {
-     "id": 38,
+     "id": 41,
      "name": "ca7Fenster",
      "type": "moebel",
      "x": 32,
@@ -2834,7 +2895,7 @@
      ]
     },
     {
-     "id": 39,
+     "id": 42,
      "name": "ca7Fenster",
      "type": "moebel",
      "x": 416,
@@ -2857,7 +2918,7 @@
      ]
     },
     {
-     "id": 40,
+     "id": 43,
      "name": "ca7Banner",
      "type": "moebel",
      "x": 192,
@@ -2880,7 +2941,7 @@
      ]
     },
     {
-     "id": 41,
+     "id": 44,
      "name": "ca12BuehneTief",
      "type": "moebel",
      "x": 192,
@@ -2903,7 +2964,7 @@
      ]
     },
     {
-     "id": 42,
+     "id": 45,
      "name": "ca7Tisch",
      "type": "moebel",
      "x": 224,
@@ -2926,7 +2987,7 @@
      ]
     },
     {
-     "id": 43,
+     "id": 46,
      "name": "ca7Brett",
      "type": "moebel",
      "x": 234,
@@ -2949,7 +3010,7 @@
      ]
     },
     {
-     "id": 44,
+     "id": 47,
      "name": "ca7StuhlRechts",
      "type": "moebel",
      "x": 208,
@@ -2972,7 +3033,7 @@
      ]
     },
     {
-     "id": 45,
+     "id": 48,
      "name": "ca7StuhlLinks",
      "type": "moebel",
      "x": 256,
@@ -2995,109 +3056,10 @@
      ]
     },
     {
-     "id": 46,
-     "name": "ca28Tribuene",
-     "type": "moebel",
-     "x": 16,
-     "y": 48,
-     "width": 128,
-     "height": 96,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "wenn",
-       "type": "string",
-       "value": "nicht publikumSteht"
-      }
-     ]
-    },
-    {
-     "id": 47,
-     "name": "ca28TribueneJubel",
-     "type": "moebel",
-     "x": 16,
-     "y": 48,
-     "width": 128,
-     "height": 96,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "wenn",
-       "type": "string",
-       "value": "publikumSteht"
-      }
-     ]
-    },
-    {
-     "id": 48,
-     "name": "ca28Tribuene",
-     "type": "moebel",
-     "x": 336,
-     "y": 48,
-     "width": 128,
-     "height": 96,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 136
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "########/########/########/########/########/########"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################"
-      },
-      {
-       "name": "wenn",
-       "type": "string",
-       "value": "nicht publikumSteht"
-      }
-     ]
-    },
-    {
      "id": 49,
-     "name": "ca28TribueneJubel",
+     "name": "ca28Tribuene",
      "type": "moebel",
-     "x": 336,
+     "x": 16,
      "y": 48,
      "width": 128,
      "height": 96,
@@ -3115,29 +3077,128 @@
        "value": true
       },
       {
-       "name": "spiegeln",
-       "type": "bool",
-       "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": "########/########/########/########/########/########"
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################"
-      },
-      {
        "name": "wenn",
        "type": "string",
-       "value": "publikumSteht"
+       "value": "nicht publikumSteht"
       }
      ]
     },
     {
      "id": 50,
+     "name": "ca28TribueneJubel",
+     "type": "moebel",
+     "x": 16,
+     "y": 48,
+     "width": 128,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 136
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "publikumSteht"
+      }
+     ]
+    },
+    {
+     "id": 51,
+     "name": "ca28Tribuene",
+     "type": "moebel",
+     "x": 336,
+     "y": 48,
+     "width": 128,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 136
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "########/########/########/########/########/########"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################"
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht publikumSteht"
+      }
+     ]
+    },
+    {
+     "id": 52,
+     "name": "ca28TribueneJubel",
+     "type": "moebel",
+     "x": 336,
+     "y": 48,
+     "width": 128,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 136
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "spiegeln",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "########/########/########/########/########/########"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################/################################"
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "publikumSteht"
+      }
+     ]
+    },
+    {
+     "id": 53,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
      "x": 128,
@@ -3160,7 +3221,7 @@
      ]
     },
     {
-     "id": 51,
+     "id": 54,
      "name": "rq12NamensschildTisch",
      "type": "moebel",
      "x": 150,
@@ -3183,79 +3244,10 @@
      ]
     },
     {
-     "id": 52,
-     "name": "ca7StuhlRechts",
-     "type": "moebel",
-     "x": 112,
-     "y": 192,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 216
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 53,
-     "name": "ca7StuhlLinks",
-     "type": "moebel",
-     "x": 160,
-     "y": 192,
-     "width": 16,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 216
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 54,
-     "name": "ca8KlapptischBrett",
-     "type": "moebel",
-     "x": 208,
-     "y": 192,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 216
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
      "id": 55,
      "name": "ca7StuhlRechts",
      "type": "moebel",
-     "x": 192,
+     "x": 112,
      "y": 192,
      "width": 16,
      "height": 32,
@@ -3278,7 +3270,7 @@
      "id": 56,
      "name": "ca7StuhlLinks",
      "type": "moebel",
-     "x": 240,
+     "x": 160,
      "y": 192,
      "width": 16,
      "height": 32,
@@ -3301,7 +3293,7 @@
      "id": 57,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
-     "x": 288,
+     "x": 208,
      "y": 192,
      "width": 32,
      "height": 32,
@@ -3324,7 +3316,7 @@
      "id": 58,
      "name": "ca7StuhlRechts",
      "type": "moebel",
-     "x": 272,
+     "x": 192,
      "y": 192,
      "width": 16,
      "height": 32,
@@ -3347,7 +3339,7 @@
      "id": 59,
      "name": "ca7StuhlLinks",
      "type": "moebel",
-     "x": 320,
+     "x": 240,
      "y": 192,
      "width": 16,
      "height": 32,
@@ -3370,8 +3362,8 @@
      "id": 60,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
-     "x": 128,
-     "y": 240,
+     "x": 288,
+     "y": 192,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -3380,7 +3372,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 264
+       "value": 216
       },
       {
        "name": "kollision",
@@ -3393,8 +3385,8 @@
      "id": 61,
      "name": "ca7StuhlRechts",
      "type": "moebel",
-     "x": 112,
-     "y": 240,
+     "x": 272,
+     "y": 192,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3403,7 +3395,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 264
+       "value": 216
       },
       {
        "name": "kollision",
@@ -3416,8 +3408,8 @@
      "id": 62,
      "name": "ca7StuhlLinks",
      "type": "moebel",
-     "x": 160,
-     "y": 240,
+     "x": 320,
+     "y": 192,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3426,7 +3418,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 264
+       "value": 216
       },
       {
        "name": "kollision",
@@ -3439,7 +3431,7 @@
      "id": 63,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
-     "x": 208,
+     "x": 128,
      "y": 240,
      "width": 32,
      "height": 32,
@@ -3462,7 +3454,7 @@
      "id": 64,
      "name": "ca7StuhlRechts",
      "type": "moebel",
-     "x": 192,
+     "x": 112,
      "y": 240,
      "width": 16,
      "height": 32,
@@ -3485,7 +3477,7 @@
      "id": 65,
      "name": "ca7StuhlLinks",
      "type": "moebel",
-     "x": 240,
+     "x": 160,
      "y": 240,
      "width": 16,
      "height": 32,
@@ -3508,7 +3500,7 @@
      "id": 66,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
-     "x": 288,
+     "x": 208,
      "y": 240,
      "width": 32,
      "height": 32,
@@ -3531,7 +3523,7 @@
      "id": 67,
      "name": "ca7StuhlRechts",
      "type": "moebel",
-     "x": 272,
+     "x": 192,
      "y": 240,
      "width": 16,
      "height": 32,
@@ -3554,7 +3546,7 @@
      "id": 68,
      "name": "ca7StuhlLinks",
      "type": "moebel",
-     "x": 320,
+     "x": 240,
      "y": 240,
      "width": 16,
      "height": 32,
@@ -3577,8 +3569,8 @@
      "id": 69,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
-     "x": 128,
-     "y": 288,
+     "x": 288,
+     "y": 240,
      "width": 32,
      "height": 32,
      "rotation": 0,
@@ -3587,7 +3579,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 312
+       "value": 264
       },
       {
        "name": "kollision",
@@ -3600,8 +3592,8 @@
      "id": 70,
      "name": "ca7StuhlRechts",
      "type": "moebel",
-     "x": 112,
-     "y": 288,
+     "x": 272,
+     "y": 240,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3610,7 +3602,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 312
+       "value": 264
       },
       {
        "name": "kollision",
@@ -3623,8 +3615,8 @@
      "id": 71,
      "name": "ca7StuhlLinks",
      "type": "moebel",
-     "x": 160,
-     "y": 288,
+     "x": 320,
+     "y": 240,
      "width": 16,
      "height": 32,
      "rotation": 0,
@@ -3633,7 +3625,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 312
+       "value": 264
       },
       {
        "name": "kollision",
@@ -3646,7 +3638,7 @@
      "id": 72,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
-     "x": 208,
+     "x": 128,
      "y": 288,
      "width": 32,
      "height": 32,
@@ -3669,7 +3661,7 @@
      "id": 73,
      "name": "ca7StuhlRechts",
      "type": "moebel",
-     "x": 192,
+     "x": 112,
      "y": 288,
      "width": 16,
      "height": 32,
@@ -3692,7 +3684,7 @@
      "id": 74,
      "name": "ca7StuhlLinks",
      "type": "moebel",
-     "x": 240,
+     "x": 160,
      "y": 288,
      "width": 16,
      "height": 32,
@@ -3715,7 +3707,7 @@
      "id": 75,
      "name": "ca8KlapptischBrett",
      "type": "moebel",
-     "x": 288,
+     "x": 208,
      "y": 288,
      "width": 32,
      "height": 32,
@@ -3738,7 +3730,7 @@
      "id": 76,
      "name": "ca7StuhlRechts",
      "type": "moebel",
-     "x": 272,
+     "x": 192,
      "y": 288,
      "width": 16,
      "height": 32,
@@ -3761,7 +3753,7 @@
      "id": 77,
      "name": "ca7StuhlLinks",
      "type": "moebel",
-     "x": 320,
+     "x": 240,
      "y": 288,
      "width": 16,
      "height": 32,
@@ -3782,6 +3774,75 @@
     },
     {
      "id": 78,
+     "name": "ca8KlapptischBrett",
+     "type": "moebel",
+     "x": 288,
+     "y": 288,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 312
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 79,
+     "name": "ca7StuhlRechts",
+     "type": "moebel",
+     "x": 272,
+     "y": 288,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 312
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 80,
+     "name": "ca7StuhlLinks",
+     "type": "moebel",
+     "x": 320,
+     "y": 288,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 312
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 81,
      "name": "ca7Pressetisch",
      "type": "moebel",
      "x": 16,
@@ -3804,7 +3865,7 @@
      ]
     },
     {
-     "id": 79,
+     "id": 82,
      "name": "ca27FanshopTresen",
      "type": "moebel",
      "x": 384,
@@ -3827,7 +3888,7 @@
      ]
     },
     {
-     "id": 80,
+     "id": 83,
      "name": "ca7Pflanzekl",
      "type": "moebel",
      "x": 16,
@@ -3850,7 +3911,7 @@
      ]
     },
     {
-     "id": 81,
+     "id": 84,
      "name": "ca7Pflanzekl",
      "type": "moebel",
      "x": 224,
@@ -3873,7 +3934,7 @@
      ]
     },
     {
-     "id": 82,
+     "id": 85,
      "name": "ca7Fussmatte",
      "type": "moebel",
      "x": 240,
@@ -3896,7 +3957,7 @@
      ]
     },
     {
-     "id": 83,
+     "id": 86,
      "name": "caGlastuerDreifach",
      "type": "moebel",
      "x": 240,
@@ -3924,7 +3985,7 @@
      ]
     },
     {
-     "id": 84,
+     "id": 87,
      "name": "ca27TurniertafelGross",
      "type": "moebel",
      "x": 304,
@@ -3962,7 +4023,7 @@
      ]
     },
     {
-     "id": 85,
+     "id": 88,
      "name": "ca7Pflanzekl",
      "type": "moebel",
      "x": 400,
@@ -3985,7 +4046,7 @@
      ]
     },
     {
-     "id": 86,
+     "id": 89,
      "name": "ca7Pflanzekl",
      "type": "moebel",
      "x": 448,
@@ -4008,7 +4069,7 @@
      ]
     },
     {
-     "id": 87,
+     "id": 90,
      "name": "ca30MuelleimerDeckel",
      "type": "moebel",
      "x": 288,
@@ -4031,7 +4092,7 @@
      ]
     },
     {
-     "id": 88,
+     "id": 91,
      "name": "ca7Pflanze",
      "type": "moebel",
      "x": 16,
@@ -4054,7 +4115,7 @@
      ]
     },
     {
-     "id": 89,
+     "id": 92,
      "name": "ca7Pflanze",
      "type": "moebel",
      "x": 432,
@@ -4077,7 +4138,7 @@
      ]
     },
     {
-     "id": 90,
+     "id": 93,
      "name": "ca7Fussmatte",
      "type": "moebel",
      "x": 256,
@@ -4100,7 +4161,7 @@
      ]
     },
     {
-     "id": 91,
+     "id": 94,
      "name": "ca7Fussmatte",
      "type": "moebel",
      "x": 272,
@@ -4123,7 +4184,7 @@
      ]
     },
     {
-     "id": 92,
+     "id": 95,
      "name": "ca27Kordel",
      "type": "moebel",
      "x": 32,
@@ -4146,7 +4207,7 @@
      ]
     },
     {
-     "id": 93,
+     "id": 96,
      "name": "ca27Kordel",
      "type": "moebel",
      "x": 352,
@@ -4169,7 +4230,7 @@
      ]
     },
     {
-     "id": 94,
+     "id": 97,
      "name": "ca12Scheinwerfer",
      "type": "moebel",
      "x": 176,
@@ -4192,7 +4253,7 @@
      ]
     },
     {
-     "id": 95,
+     "id": 98,
      "name": "ca12Scheinwerfer",
      "type": "moebel",
      "x": 288,
@@ -4215,94 +4276,10 @@
      ]
     },
     {
-     "id": 96,
-     "name": "ca12Wandbildschirm",
-     "type": "moebel",
-     "x": 80,
-     "y": 11,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 0
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      },
-      {
-       "name": "wenn",
-       "type": "string",
-       "value": "nicht bildschirmeAus"
-      }
-     ]
-    },
-    {
-     "id": 97,
-     "name": "ca12WandbildschirmAus",
-     "type": "moebel",
-     "x": 80,
-     "y": 11,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 0
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      },
-      {
-       "name": "wenn",
-       "type": "string",
-       "value": "bildschirmeAus"
-      }
-     ]
-    },
-    {
-     "id": 98,
-     "name": "ca12Wandbildschirm",
-     "type": "moebel",
-     "x": 128,
-     "y": 11,
-     "width": 32,
-     "height": 32,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "tiefe",
-       "type": "int",
-       "value": 0
-      },
-      {
-       "name": "kollision",
-       "type": "bool",
-       "value": false
-      },
-      {
-       "name": "wenn",
-       "type": "string",
-       "value": "nicht bildschirmeAus"
-      }
-     ]
-    },
-    {
      "id": 99,
-     "name": "ca12WandbildschirmAus",
+     "name": "ca12Wandbildschirm",
      "type": "moebel",
-     "x": 128,
+     "x": 80,
      "y": 11,
      "width": 32,
      "height": 32,
@@ -4322,12 +4299,96 @@
       {
        "name": "wenn",
        "type": "string",
-       "value": "bildschirmeAus"
+       "value": "nicht bildschirmeAus"
       }
      ]
     },
     {
      "id": 100,
+     "name": "ca12WandbildschirmAus",
+     "type": "moebel",
+     "x": 80,
+     "y": 11,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "bildschirmeAus"
+      }
+     ]
+    },
+    {
+     "id": 101,
+     "name": "ca12Wandbildschirm",
+     "type": "moebel",
+     "x": 128,
+     "y": 11,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht bildschirmeAus"
+      }
+     ]
+    },
+    {
+     "id": 102,
+     "name": "ca12WandbildschirmAus",
+     "type": "moebel",
+     "x": 128,
+     "y": 11,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 0
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "bildschirmeAus"
+      }
+     ]
+    },
+    {
+     "id": 103,
      "name": "ca12Wandbildschirm",
      "type": "moebel",
      "x": 368,
@@ -4355,7 +4416,7 @@
      ]
     },
     {
-     "id": 101,
+     "id": 104,
      "name": "ca12WandbildschirmAus",
      "type": "moebel",
      "x": 368,

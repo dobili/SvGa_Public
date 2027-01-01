@@ -187,7 +187,7 @@ You get used to it, the realtor says. After a week you don't hear it anymore. #s
     Me too. #sprecher:mutter #stimmung:bitter #pause
 - Mom doesn't ask how you're doing. You're grateful to her for that. #sprecher:erzaehler
 She nudges one more crate toward you with her foot. Wood, not cardboard. #sprecher:erzaehler #bild:kiste_whitlock #schwenk:held
-On the lid, in steep, old-fashioned handwriting: “Whitlock – do not throw away.” #sprecher:erzaehler
+On the lid, in steep, old-fashioned handwriting: “Whitlock – do not throw away.” #sprecher:erzaehler #bild:kiste_whitlock
 It was in the hall. The previous owner's. She lived here since … forever, I think. #sprecher:mutter #stimmung:nachdenklich #bild:aus
 The attic is still full of her things. That's why the house was so cheap, and everything up there belongs to us now. #sprecher:mutter #stimmung:nachdenklich
 * [“And what do we do with it?”]
@@ -377,6 +377,7 @@ I'm driving over. Now. #sprecher:mutter #stimmung:verschlossen
 Grandma Ruth is asking if we'll come for Christmas. Joe too. He says the steel board is already in the garage. #sprecher:mutter #stimmung:laechelt
 * [“We're coming.”]
 - ~ weihnachtenGesehen = true
+Christmas is still a few weeks away. The days get short, and every morning it's a little colder. #sprecher:erzaehler
 -> dezember_treppe ->
 On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 The day after Christmas, Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht

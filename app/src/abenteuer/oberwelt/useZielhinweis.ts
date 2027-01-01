@@ -12,13 +12,14 @@
  *
  * Rolle im Gesamtbild: Bindeglied zwischen Spielstand (verfolgte Quest) und Szene (szene.ts,
  * setzeZiel). Das Feld rechnet zielfeld.ts nach den Regeln in zielsuche.ts, das Zeichnen in zielmarker.ts, das Symbol im Tagebuch in Tagebuch.tsx.
- * Abhängigkeiten: kern.ts, zielfeld.ts, zielsuche.ts, useTagesbrief.ts.
+ * Abhängigkeiten: kern.ts, zielfeld.ts, zielsuche.ts, useTagesbrief.ts, useFundglitzern.ts.
  */
 import { useEffect, useState } from "react";
 import { szeneAus, type Oberweltkern } from "./kern";
 import { verfolgteLaufendeQuest } from "../regeln/verfolgung";
 import { zielfeld } from "./zielfeld";
 import type { Feld } from "./zielsuche";
+import { useFundglitzern } from "./useFundglitzern";
 import { useTagesbrief } from "./useTagesbrief";
 
 /** So oft und so lange wartet der Hinweis auf die Szene, die gerade hochfährt. */
@@ -60,6 +61,8 @@ function gibSzene(
 export function useZielhinweis(k: Oberweltkern): Feld | null {
   // Brief des Gegners des Tages: richtet den Pfeil auf ihn, einmal je Tag (useTagesbrief.ts).
   useTagesbrief(k);
+  // Leichtes Glitzern auf Fundstellen ohne Bild (useFundglitzern.ts).
+  useFundglitzern(k);
   const [gezeigt, setzeGezeigt] = useState<Feld | null>(null);
   const { welt, stand } = k;
   const quests = stand?.quests.map((q) => `${q.kennung}:${q.schritt}:${q.erledigt}`).join(",");

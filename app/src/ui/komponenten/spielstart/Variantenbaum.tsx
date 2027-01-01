@@ -8,10 +8,9 @@
  * nach Lichess). Rechnung in spiel/eroeffnungsbaender.ts (variantenbaum). Die Wahl ist wie jede
  * Praxis-Eröffnung „praxis:Name“. Seit Paket 9 auch mit Mehrfachauswahl (Gegnereditor: feste
  * Eröffnungen eines eigenen Bots) und Schnellwahl der häufigsten Varianten.
- * Abhängigkeiten: spiel/eroeffnungsbaender.ts, schach/notation.ts, i18n.
+ * Abhängigkeiten: spiel/eroeffnungsbaender.ts, zuegeAb.ts, i18n.
  */
 import { sprache, t } from "../../../i18n/sprache";
-import { sanInSprache } from "../../../schach/notation";
 import {
   variantenbaum,
   type Bandfamilie,
@@ -20,26 +19,10 @@ import {
 } from "../../../spiel/eroeffnungsbaender";
 import { PRAXIS_VORSILBE } from "../../../spiel/partie";
 import { SCHNELLWAHL } from "../../../spiel/boteroeffnung";
+import { zuegeAb } from "./zuegeAb";
 
 /** Nachkommastellen des Anteils. */
 const STELLEN = 0;
-
-/**
- * Die Züge ab Halbzug `ab` mit Zugnummern in der Sprache der App.
- * Beispiel: "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5", ab 5 → „3... Sf6 4. Sg5“.
- */
-function zuegeAb(folge: string, ab: number): string {
-  return folge
-    .split(" ")
-    .map((san, i) => ({ san, i }))
-    .slice(ab)
-    .map(({ san, i }, j) => {
-      const nummer = Math.floor(i / 2) + 1;
-      const vorsatz = i % 2 === 0 ? `${nummer}. ` : j === 0 ? `${nummer}... ` : "";
-      return `${vorsatz}${sanInSprache(san, sprache())}`;
-    })
-    .join(" ");
-}
 
 /**
  * Der Name ohne das, was darüber schon steht: „Italian Game: Evans Gambit“ unter der Eröffnung →

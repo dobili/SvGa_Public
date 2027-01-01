@@ -142,6 +142,20 @@
   list-style: none;
 }
 
+/* Einstellungsseite (anbindung/Einstellungsseite.tsx): die Zeilen auf einer hellen Karte. */
+.abenteuer-einstellungskarte {
+  padding: var(--raster) calc(var(--raster) * 2);
+  background: var(--spiel-creme);
+  color: var(--spiel-navy);
+  box-shadow:
+    0 0 0 var(--spiel-pixel) var(--spiel-gold-tief),
+    0 0 0 calc(var(--spiel-pixel) * 2) var(--spiel-navy-tief);
+}
+
+.abenteuer-einstellungskarte > .abenteuer-menuezeile:last-child {
+  border-bottom: 0;
+}
+
 /* Ein Spielstand: helle Karte wie die Fenster des Spiels. */
 .abenteuer-platz {
   display: grid;

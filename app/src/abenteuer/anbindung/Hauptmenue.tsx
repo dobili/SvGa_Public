@@ -8,7 +8,7 @@
  * 5.12.2026), dann „Neues Spiel“ (führt in die Wahl von Name und Held oder Heldin; der Rivale
  * wird ausgelost, Startkarte.tsx), „Spielstand laden“ (Ladeliste mit Laden und Löschen, Löschen mit
  * Rückfrage; unter jedem Spielstand seine Sicherungen, Sicherungsliste.tsx, 28.11.2026), „Erfolge“
- * (über alle Spielstände, Erfolgsfenster.tsx, 6.12.2026), „Einstellungen“ (das Spielmenü mit Ton, Steuerkreuz und Paket) und „Zurück zur App“, im Spiel
+ * (über alle Spielstände, Erfolgsfenster.tsx, 6.12.2026), „Einstellungen“ (eigene Seite, Einstellungsseite.tsx) und „Zurück zur App“, im Spiel
  * allein statt dessen „Daten und Rechtliches“ (DatenUndRechtliches.tsx, 3.12.2026).
  * Bedienung wie die übrigen Fenster des Spiels: Pixelknöpfe, hoch und quer (hauptmenue.css), für
  * Bildschirmleser eine Region mit Überschrift, die Rückfrage als Warnung, die Bestätigung des
@@ -31,6 +31,7 @@ import { useFigurbogen } from "./useFigurbogen";
 import { akttext, nadeltext, orttext, platzzeile, zuletzttext } from "./platztext";
 import type { Platzzeile } from "./speicherplaetze";
 import { sicherungenDes } from "./sicherungen";
+import { Einstellungsseite } from "./Einstellungsseite";
 import { Sicherungsliste, type Sicherungswege } from "./Sicherungsliste";
 import "../hauptmenue.css";
 import { Schriftzug } from "./Schriftzug";
@@ -83,7 +84,8 @@ export interface Hauptmenuewege extends Sicherungswege {
   readonly beiFortsetzen: (kennung: string) => void;
   readonly beiNeu: () => void;
   readonly beiLoeschen: (kennung: string) => void;
-  readonly beiEinstellungen: () => void;
+  /** Löscht das Spielpaket vom Gerät (Einstellungsseite.tsx). */
+  readonly beiPaketLoeschen: () => void;
   /**
    * „Neues Spiel+“ nach dem Abspann (NeuesSpielPlus.tsx): neuer Platz im nächsten Durchlauf aus
    * diesem Stand. Fehlt er, gibt es den Knopf nicht.
@@ -268,6 +270,7 @@ export function Hauptmenue({
   readonly wege: Hauptmenuewege;
 }) {
   const [liste, setzeListe] = useState(mitListe);
+  const [einstellungen, setzeEinstellungen] = useState(false);
   const erster = plaetze[0] ?? null;
   // Ohne Plätze (alle gelöscht) zurück aus der leeren Liste.
   const listeOffen = liste && plaetze.length > 0;
@@ -279,6 +282,14 @@ export function Hauptmenue({
         bilder={bilder}
         wege={wege}
         beiZurueck={() => setzeListe(false)}
+      />
+    );
+  }
+  if (einstellungen) {
+    return (
+      <Einstellungsseite
+        beiLoeschen={wege.beiPaketLoeschen}
+        beiZurueck={() => setzeEinstellungen(false)}
       />
     );
   }
@@ -344,7 +355,7 @@ export function Hauptmenue({
         type="button"
         className="knopf-zweit"
         data-testid="abenteuer-hauptmenue-einstellungen"
-        onClick={wege.beiEinstellungen}
+        onClick={() => setzeEinstellungen(true)}
       >
         {t("abenteuer.hauptmenue.einstellungen")}
       </button>

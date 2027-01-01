@@ -39,20 +39,22 @@ export function Steuerkreuzwahl() {
       data-testid={`${kennung}wahl`}
     >
       <legend>{t(`abenteuer.steuerkreuz.titel.${lage}`)}</legend>
-      {SEITEN.map((seite) => (
-        <label key={seite} className="abenteuer-bildwahl">
-          <input
-            type="radio"
-            name={kennung}
-            value={seite}
-            checked={einstellungen[feld] === seite}
-            aria-label={t(`abenteuer.steuerkreuz.${seite}`)}
-            data-testid={`${kennung}-${seite}`}
-            onChange={() => aendereEinstellungen({ [feld]: seite })}
-          />
-          <Symbol name={lage === "hoch" ? `joystick${seite}` : `joystick${seite}quer`} />
-        </label>
-      ))}
+      <span className="abenteuer-bildpaar">
+        {SEITEN.map((seite) => (
+          <label key={seite} className="abenteuer-bildwahl">
+            <input
+              type="radio"
+              name={kennung}
+              value={seite}
+              checked={einstellungen[feld] === seite}
+              aria-label={t(`abenteuer.steuerkreuz.${seite}`)}
+              data-testid={`${kennung}-${seite}`}
+              onChange={() => aendereEinstellungen({ [feld]: seite })}
+            />
+            <Symbol name={lage === "hoch" ? `joystick${seite}` : `joystick${seite}quer`} />
+          </label>
+        ))}
+      </span>
     </fieldset>
   ));
 }

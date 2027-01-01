@@ -6,15 +6,15 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ansprechfelder, liesAusloeser, mitDurchgang, type Ausloeser } from "./ausloeserebene";
+import { ansprechfelder } from "./ansprechweite";
+import { liesAusloeser, mitDurchgang, type Ausloeser } from "./ausloeserebene";
 import { ankunftsfehler, ankunftsort } from "./ankunft";
 import { begehbar, laufwege, sperrkacheln, type Sperrangabe, type Tiledkarte } from "./begehbar";
 import { freiMitMitte, mitDurchgaengen } from "./mittenkacheln";
 import { erreichbar, gehe, kuerzesterWeg, loestAus, type Kachelort } from "./uebergangslauf";
 
 const KACHEL = 16;
-/** Der Lauf über alle Karten und alle Laufwege braucht einige Sekunden. */
-const ZEITGRENZE_MS = 60000;
+const ZEITGRENZE_MS = 60000; // alle Karten und Laufwege brauchen einige Sekunden
 const INHALTE = new URL("../../../../inhalte/abenteuer/", import.meta.url);
 
 function lies<T>(pfad: string): T {

@@ -9,10 +9,13 @@
  * spiel/partie.ts), es entsteht also kein neues Speicherformat. Seit 0.3.11 (Stufe 3) unter
  * jeder Eröffnung der Variantenbaum (Variantenbaum.tsx) und unten die Gambits (Gambitliste.tsx).
  * Seit Paket 9 auch im Gegnereditor mit Mehrfachauswahl (feste Eröffnungen eines eigenen Bots).
- * Abhängigkeiten: spiel/eroeffnungsbaender.ts, daten/laden.ts, useDaten, i18n.
+ * Seit dem 1.1.2027 mit Filter nach Namen: Steht dort Text, zeigt Staerketreffer.tsx alle
+ * passenden Eröffnungen, Varianten und Gambits, unabhängig von den Bändern (Wunsch des Autors).
+ * Abhängigkeiten: spiel/eroeffnungsbaender.ts, daten/namensfilter.ts, daten/laden.ts, useDaten, i18n.
  */
 import { useState } from "react";
 import { ladeEroeffnungsbaender } from "../../../daten/laden";
+import { istGefiltert } from "../../../daten/namensfilter";
 import { sprache, t } from "../../../i18n/sprache";
 import {
   auswahlNachStaerke,
@@ -22,8 +25,10 @@ import {
   type Staerkeeintrag,
 } from "../../../spiel/eroeffnungsbaender";
 import { PRAXIS_VORSILBE } from "../../../spiel/partie";
+import { Namensfeld } from "../bausteine/Namensfeld";
 import { useDaten } from "../bausteine/useDaten";
 import { Gambitliste } from "./Gambitliste";
+import { Staerketreffer } from "./Staerketreffer";
 import { Variantenbaum } from "./Variantenbaum";
 
 /**
@@ -157,6 +162,51 @@ function Seite({
   );
 }
 
+/** Ohne Filter: die beiden Bandfelder, je Seite die häufigsten Eröffnungen, darunter die Gambits. */
+function Bandlisten({
+  daten: d,
+  praefix,
+  wahl,
+}: {
+  daten: Eroeffnungsbaender;
+  praefix: string;
+  wahl: Staerkewahlart;
+}) {
+  const [von, setzeVon] = useState(Math.max(0, d.baender.indexOf(VORGABE_VON)));
+  const [bis, setzeBis] = useState(Math.max(0, d.baender.indexOf(VORGABE_BIS)));
+  return (
+    <>
+      <div className="staerkewahl-baender">
+        <Bandfeld
+          daten={d}
+          kennung={`${praefix}-von`}
+          text={t("spielen.staerkewahl.von")}
+          wert={von}
+          beiWahl={setzeVon}
+        />
+        <Bandfeld
+          daten={d}
+          kennung={`${praefix}-bis`}
+          text={t("spielen.staerkewahl.bis")}
+          wert={bis}
+          beiWahl={setzeBis}
+        />
+      </div>
+      {(["w", "s"] as const).map((seite) => (
+        <Seite key={seite} daten={d} seite={seite} von={von} bis={bis} wahl={wahl} />
+      ))}
+      <Gambitliste
+        daten={d}
+        von={von}
+        bis={bis}
+        bandname={(i) => bandname(d, i)}
+        ist={wahl.ist}
+        beiWahl={wahl.beiWahl}
+      />
+    </>
+  );
+}
+
 /**
  * Die Klappe mit Bändern und den beiden Listen. Seit Paket 9 mit `wahl` statt eines einzelnen
  * Wertes: Im Spielfenster ist genau ein Wert gewählt, im Gegnereditor mehrere (Haken).
@@ -176,43 +226,27 @@ export function Staerkewahl({
   offen?: boolean;
 }) {
   const daten = useDaten(ladeEroeffnungsbaender, "eroeffnungsbaender");
-  const [von, setzeVon] = useState<number | null>(null);
-  const [bis, setzeBis] = useState<number | null>(null);
+  const [text, setzeText] = useState("");
   if (daten.art !== "fertig") return null;
   const d = daten.wert;
-  const a = von ?? Math.max(0, d.baender.indexOf(VORGABE_VON));
-  const b = bis ?? Math.max(0, d.baender.indexOf(VORGABE_BIS));
   return (
     <details className="unterabschnitt staerkewahl" data-testid="staerkewahl" open={offen}>
       <summary>{t("spielen.staerkewahl.titel")}</summary>
       <p className="hinweis">{erklaerung}</p>
-      <div className="staerkewahl-baender">
-        <Bandfeld
-          daten={d}
-          kennung={`${praefix}-von`}
-          text={t("spielen.staerkewahl.von")}
-          wert={a}
-          beiWahl={setzeVon}
-        />
-        <Bandfeld
-          daten={d}
-          kennung={`${praefix}-bis`}
-          text={t("spielen.staerkewahl.bis")}
-          wert={b}
-          beiWahl={setzeBis}
-        />
+      <Namensfeld text={text} beiText={setzeText} />
+      {/* Ausgeblendet statt abgebaut: So bleiben die gewählten Bänder nach dem Filtern stehen. */}
+      <div hidden={istGefiltert(text)}>
+        <Bandlisten daten={d} praefix={praefix} wahl={wahl} />
       </div>
-      {(["w", "s"] as const).map((seite) => (
-        <Seite key={seite} daten={d} seite={seite} von={a} bis={b} wahl={wahl} />
-      ))}
-      <Gambitliste
-        daten={d}
-        von={a}
-        bis={b}
-        bandname={(i) => bandname(d, i)}
-        ist={wahl.ist}
-        beiWahl={wahl.beiWahl}
-      />
+      {istGefiltert(text) && (
+        <Staerketreffer
+          daten={d}
+          text={text}
+          ist={wahl.ist}
+          beiWahl={wahl.beiWahl}
+          familienzeile={(e) => <Zeile key={e.familie.name} daten={d} eintrag={e} wahl={wahl} />}
+        />
+      )}
       <p className="hinweis">{t("spielen.staerkewahl.quelle")}</p>
     </details>
   );

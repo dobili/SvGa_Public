@@ -36,15 +36,6 @@
   stroke: var(--spiel-gold);
 }
 
-/* „Meine Partien“: „Besprechen“ und „Ansehen“ nebeneinander rechts, auf schmalen Handys
-   untereinander (Partiebesprechung, 25.11.2026). */
-.abenteuer-partienknoepfe {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: calc(var(--raster) / 2);
-}
-
 /* ── Das Tagebuch als Buch (Wunsch des Autors, 29.11.2026) ───────────────────────────────────
    Ledereinband, darin ein Blatt Papier mit schwacher Maserung; oben ragen die Lesezeichen der Kategorien
    heraus (Tagebuchreiter.tsx), je eins in eigener Farbe mit Symbol. Das aufgeschlagene ist länger
@@ -139,21 +130,12 @@
 .abenteuer-buch-band-clubs {
   --band: var(--spiel-gold-tief);
 }
-.abenteuer-buch-band-karten {
-  --band: var(--spiel-gruen-tief);
-}
 .abenteuer-buch-band-gegner {
   --band: var(--spiel-navy);
 }
-.abenteuer-buch-band-funde {
-  --band: #8a5a2b;
-}
-/* Sammlung (Erweiterung K, 5.12.2026): Pflaumenblau, damit sie sich von Funden und Clubs abhebt. */
+/* Sammlung (Erweiterung K, 5.12.2026): Pflaumenblau, damit sie sich von „Mein Spiel“ abhebt. */
 .abenteuer-buch-band-sammlung {
   --band: #5b3a6e;
-}
-.abenteuer-buch-band-notizen {
-  --band: var(--spiel-rot-tief);
 }
 .abenteuer-buch-band-partien {
   --band: #4b5563;
@@ -271,8 +253,8 @@
     inset 0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-kante);
 }
 
-/* Sehr schmale Handys (320 px): Neun Lesezeichen mit 32 px passen nicht nebeneinander, das erste
-   ragte ganz aus dem Bild (Befund 24.12.2026). Hier rücken sie zusammen, mindestens 24 px breit. */
+/* Sehr schmale Handys (320 px): Die Lesezeichen rücken zusammen, mindestens 24 px breit
+   (Befund 24.12.2026, damals waren es neun). */
 @media (max-width: 359px) {
   .abenteuer-buch-reiter {
     gap: 1px;

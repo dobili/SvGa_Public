@@ -1,7 +1,9 @@
 /**
  * Kann eine Stellung in einer Partie entstanden sein, was die Zahl der Steine angeht?
  *
- * Rolle im Gesamtbild: Prüfung für „Stellung aufbauen“ und die FEN-Eingabe (Rückfrage S12).
+ * Rolle im Gesamtbild: entscheidet, welche Engine rechnet (engine/stockfishlesbar.ts) und ob beim
+ * Aufbauen der Hinweis auf die ungefähre Spielstärke steht. Bis zum 1.1.2027 sperrte sie solche
+ * Stellungen (Rückfrage S12); seither sind sie erlaubt (Wunsch des Autors).
  * Stockfish 19 lehnt Stellungen ab, die durch keine Partie entstehen können, und beendet sich
  * dann („Too many pieces“); die Engine zog in einer aufgebauten Stellung mit zwei weißen Damen
  * und acht weißen Bauern deshalb nie. Zusätzliche Damen, Türme, Läufer und Springer gibt es nur

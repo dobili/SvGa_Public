@@ -176,6 +176,8 @@ I've put the letter on display, on loan. People should be able to read it, not j
 
 === okoro_laden ===
 ~ oeffneLaden("desertSprings.antiquariat")
+// Spielverlauf X8 (1.1.2027): Der Laden öffnet nach dem Gespräch; vorher sagt Okoro noch, dass man stöbern darf.
+{~Go ahead and look around.|You may leaf through things. You may also put them back.|Pick something out, I'll keep gluing here.} #sprecher:okoro #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Nach dem Abspann: Kiste sieben

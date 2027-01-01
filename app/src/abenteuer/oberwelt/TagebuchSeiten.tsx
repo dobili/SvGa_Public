@@ -3,17 +3,17 @@
  *
  * Warum: Wunsch des Autors (29.11.2026): statt eines langen Textfensters ein Buch mit Seiten. Der
  * Inhalt ist derselbe wie vorher, nur aufgeteilt: Aufgaben (laufend, erledigt, „Was jetzt?“),
- * Geschichte („Was bisher geschah“), Clubs (Nadeln, Spielstärke), Karten, Gegner, Funde (mit
- * Finchs Sammelkarte), Notizen (Mamas Turnierheft, eigene Seiten) und Partien.
+ * Geschichte („Was bisher geschah“, eigene Seiten), „Mein Spiel“ (Nadeln, Spielstärke, Karten, Erfolge)
+ * und Gegner. Partien (mit Mamas Turnierheft) und Sammlung (mit den Funden) haben eigene Dateien.
  * Rolle im Gesamtbild: reine Anzeige für oberwelt/Tagebuch.tsx.
  * Abhängigkeiten: regeln/quests.ts, regeln/verfolgung.ts, oberwelt/zielsuche.ts, texte/texte.ts,
- * oberwelt/steckbrieftext.ts, oberwelt/notizbuch.ts, oberwelt/FinchKarte.tsx,
+ * oberwelt/steckbrieftext.ts,
  * oberwelt/Tagebuchseite.tsx, oberwelt/WasBisherGeschah.tsx, regeln/rueckblick.ts,
  * oberwelt/Staerkekarte.tsx, oberwelt/Herausforderungen.tsx, oberwelt/Tagesgegnerzeile.tsx, oberwelt/Gegnergalerie.tsx.
  */
+import { Erfolgsklappe } from "../anbindung/Erfolgsuebersicht";
 import type { Spieldaten } from "../daten/laden";
 import { naechsterSchritt } from "../regeln/quests";
-import { finchKarteSichtbar } from "../regeln/finchjagd";
 import { rueckblick } from "../regeln/rueckblick";
 import { verfolgteLaufendeQuest } from "../regeln/verfolgung";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
@@ -23,8 +23,6 @@ import { spielminuteJetzt } from "../regeln/spieluhr";
 import { Aufgabenkarte } from "./Aufgabenkarte";
 import { Buchtitel } from "./Buchtitel";
 import { Himmelsbild } from "./Sonnenstand";
-import { FinchKarte } from "./FinchKarte";
-import { notizen } from "./notizbuch";
 import { gegnerakten } from "./steckbrieftext";
 import { Herausforderungen } from "./Herausforderungen";
 import { Gegnergalerie } from "./Gegnergalerie";
@@ -138,20 +136,30 @@ export function AufgabenSeite({
   );
 }
 
-/** Geschichte: „Was bisher geschah“ je Akt (regeln/rueckblick.ts, 20.11.2026); anfangs leer. */
+/**
+ * Geschichte: „Was bisher geschah“ je Akt (regeln/rueckblick.ts, 20.11.2026; anfangs leer), darunter
+ * „Meine Seiten“ in der Handschrift des Helden (bis 1.1.2027 auf der Seite „Notizen“).
+ */
 export function GeschichteSeite({ stand }: Seitendaten) {
-  if (rueckblick(stand).length === 0) {
-    return (
-      <>
-        <h3>{tSpiel("tagebuch.bisher")}</h3>
-        <p>{tSpiel("tagebuch.keineGeschichte")}</p>
-      </>
-    );
-  }
-  return <WasBisherGeschah stand={stand} />;
+  return (
+    <>
+      {rueckblick(stand).length === 0 ? (
+        <>
+          <h3>{tSpiel("tagebuch.bisher")}</h3>
+          <p>{tSpiel("tagebuch.keineGeschichte")}</p>
+        </>
+      ) : (
+        <WasBisherGeschah stand={stand} />
+      )}
+      <EigeneSeiten eintraege={stand.eintraege} />
+    </>
+  );
 }
 
-/** Clubs: Nadeln je Club und die Spielstärke im Abenteuer mit einem Satz Erklärung (R9). */
+/**
+ * „Mein Spiel“ (Kennung `clubs`): Nadeln je Club, die Spielstärke im Abenteuer mit einem Satz Erklärung
+ * (R9), die Hilfskarten und die Erfolge über alle Spielstände.
+ */
 export function ClubsSeite({ stand, daten }: Seitendaten) {
   const mitNadel = stand.clubs.filter((c) => c.nadel);
   return (
@@ -174,34 +182,8 @@ export function ClubsSeite({ stand, daten }: Seitendaten) {
         </ul>
       )}
       <Staerkekarte stand={stand} daten={daten} />
-    </>
-  );
-}
-
-/** Karten: die Hilfskarten im Besitz, mehrfache mit Anzahl, und wofür es Münzen gibt. */
-export function KartenSeite({ stand, daten }: Seitendaten) {
-  return (
-    <>
-      <Buchtitel
-        titel={tSpiel("tagebuch.karten")}
-        erklaerung={tSpiel("tagebuch.muenzenErklaerung")}
-      />
-      {stand.karten.length === 0 ? (
-        <p>{tSpiel("tagebuch.keineKarten")}</p>
-      ) : (
-        <ul>
-          {stand.karten.map((k) => {
-            const sorte = daten.karten.find((s) => s.kennung === k.kennung);
-            return (
-              <li key={k.kennung} className="abenteuer-buchzeile">
-                <Symbol name="karten" />
-                <strong>{tSpiel(sorte?.name ?? k.kennung)}</strong>
-                {k.anzahl > 1 && <span>{`× ${k.anzahl}`}</span>}
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <Hilfskarten stand={stand} daten={daten} />
+      <Erfolgsklappe />
     </>
   );
 }
@@ -243,41 +225,30 @@ export function GegnerSeite({
   );
 }
 
-/** Funde: Finchs Sammelkarte (sobald die Jagd begonnen hat) und alles Gefundene mit Text. */
-export function FundeSeite({ stand, daten }: Seitendaten) {
+/** Hilfskarten: die Hilfskarten im Besitz, mehrfache mit Anzahl, und wofür es Münzen gibt. */
+function Hilfskarten({ stand, daten }: Seitendaten) {
   return (
     <>
-      {finchKarteSichtbar(stand.funde, stand.dialogvariablen) && (
-        <FinchKarte gefunden={stand.funde} fundeDaten={daten.funde} />
-      )}
-      {stand.funde.length === 0 ? (
-        <p>{tSpiel("tagebuch.keineFunde")}</p>
+      <Buchtitel
+        titel={tSpiel("tagebuch.karten")}
+        erklaerung={tSpiel("tagebuch.muenzenErklaerung")}
+      />
+      {stand.karten.length === 0 ? (
+        <p>{tSpiel("tagebuch.keineKarten")}</p>
       ) : (
-        <ul data-testid="abenteuer-funde">
-          {stand.funde.map((f) => {
-            const fund = daten.funde.find((x) => x.kennung === f.kennung);
+        <ul>
+          {stand.karten.map((k) => {
+            const sorte = daten.karten.find((s) => s.kennung === k.kennung);
             return (
-              <li key={f.kennung}>
-                <strong>{tSpiel(fund?.name ?? f.kennung)}</strong>
-                {fund && <p>{tSpiel(fund.text)}</p>}
+              <li key={k.kennung} className="abenteuer-buchzeile">
+                <Symbol name="karten" />
+                <strong>{tSpiel(sorte?.name ?? k.kennung)}</strong>
+                {k.anzahl > 1 && <span>{`× ${k.anzahl}`}</span>}
               </li>
             );
           })}
         </ul>
       )}
-    </>
-  );
-}
-
-/** Notizen: Mamas Turnierheft (wenn der Leser es hat) und die eigenen Seiten. */
-export function NotizenSeite({ stand, daten }: Seitendaten) {
-  const eintraege = stand.eintraege ?? [];
-  const mitHeft = stand.gegenstaende.includes("notizbuch");
-  return (
-    <>
-      {mitHeft && <Turnierheft stand={stand} daten={daten} />}
-      <EigeneSeiten eintraege={eintraege} />
-      {!mitHeft && eintraege.length === 0 && <p>{tSpiel("tagebuch.keineNotizen")}</p>}
     </>
   );
 }
@@ -308,34 +279,6 @@ function Leerlauf({
       text={tSpiel(hinweis)}
       testid="abenteuer-was-jetzt"
     />
-  );
-}
-
-/** Mamas Turnierheft (Szene 39a): die Momente der letzten Partien. */
-function Turnierheft({ stand, daten }: Seitendaten) {
-  const eintraege = notizen(stand, daten.gegner);
-  return (
-    <>
-      <h3>{tSpiel("tagebuch.notizbuch")}</h3>
-      {eintraege.length === 0 ? (
-        <p>{tSpiel("tagebuch.notizbuchLeer")}</p>
-      ) : (
-        <ul data-testid="abenteuer-turnierheft">
-          {eintraege.map((n, i) => (
-            <li key={i}>
-              <strong>{n.titel}</strong>
-              {n.momente.length > 0 && (
-                <ul>
-                  {n.momente.map((m) => (
-                    <li key={m}>{m}</li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-    </>
   );
 }
 

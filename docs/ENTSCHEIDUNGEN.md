@@ -10576,3 +10576,26 @@ Jeder, der das Spiel durchspielt, bekommt das Buch zu sehen. Vorher zeigte es nu
   schenkt ihm die dreizehn Stellungen abgezeichnet (Fund `buchVonGrundAuf`, unverändert mit „Manuskript“).
 - **Alte Spielstände:** Wer die Siegerehrung schon hatte, bekommt das Buch von der Turnierleiterin nachgereicht. Hat der
   Wanderer es damals verschenkt (`buchGeschenkt` ohne `buchSigniert`), gibt es kein zweites.
+
+## Filter nach Namen und „Beste Züge“ (1.1.2027, Wünsche des Autors zur Schach-App)
+
+- **Filter nach Namen** in allen Auswahllisten der Eröffnungen: „Eröffnungen nach Spielstärke“, die Zeile „Eröffnung“
+  der Trainer, die Eröffnungswahl vor der Partie und die Buchliste im Gegnereditor. Groß- und Kleinschreibung, Umlaute
+  und Bindestriche zählen nicht. In „Eröffnungen nach Spielstärke“ sucht er in allen Eröffnungen, Varianten und
+  Gambits, nicht nur in den drei häufigsten je Band. Die Zeile der Trainer klappt dafür als Liste auf, weil sich die
+  Auswahl des Systems nicht durchsuchen lässt.
+- **Beste Züge** (Variante, Schalter unter dem Brett neben „Stift“, Vorgabe aus, das Gerät merkt ihn sich): die drei
+  besten nächsten Züge der Seite am Zug mit Wert aus Sicht von Weiß. Die Zeile ist nur zum Lesen, ein Tipp auf einen
+  Zug legt keine Variante an; genau diese ungewollten Varianten waren der Grund für den Wunsch.
+
+## Gegner wechseln, beliebig viele Figuren, Kachel (1.1.2027, Wünsche des Autors zur Schach-App)
+
+- **Gegner nach dem Aufbauen wechseln:** Zeile „Gegner“ auf „Freie Partie“ und im Blatt „Partie einstellen“; die
+  aufgebaute Stellung bleibt. Zur Wahl stehen Bots, eigene Stufe und eigene Bots.
+- **Kachel zu Chessfare auf „Spielen“ entfällt,** solange „Abenteuer“ unten in der Leiste steht (war doppelt).
+- **Beliebig viele Figuren beim Aufbauen:** Die Sperre (nicht mehr Figuren, als durch Umwandlung entstehen können,
+  höchstens acht Bauern; Rückfrage S12) gab es nur, weil Stockfish 19 solche Stellungen ablehnt und sich beendet. Jetzt
+  rechnet dort Fairy-Stockfish, die Engine der Schachvarianten, auch Hinweise, Werkzeuge und die Auswertung; sobald
+  genug geschlagen ist, wieder Stockfish. Ein Hinweis nennt die nur ungefähre Spielstärke, zu zweit entfällt er.
+  Gewöhnliche Stellungen ändern sich nicht. Es bleiben die Schachregeln: je ein König, kein Bauer auf der ersten oder
+  letzten Reihe, die Seite, die nicht am Zug ist, steht nicht im Schach, die Partie ist nicht schon zu Ende.

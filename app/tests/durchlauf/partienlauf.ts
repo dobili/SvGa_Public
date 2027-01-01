@@ -26,6 +26,10 @@ export interface Partiestart extends Einstieg {
   readonly haupt: boolean;
 }
 
+/** Wie in regeln/lehrpartie.ts; von dort geladen zöge Node die Texte (JSON) mit und bräche ab. */
+const LEHRPARTIE_GESPIELT = "lehrpartieGespielt";
+const LEHRPARTIE_AUSGANG = "lehrpartieAusgang";
+
 /** Wie die Partie endet (Kopf von partienlauf.spec.ts). */
 export type Partieweg = "sieg" | "matt" | "aufgabe" | "remis" | "kurzsieg" | "kurzniederlage";
 
@@ -147,11 +151,15 @@ async function liesDanach(
 /**
  * Steht der Ausgang der Partie so im Spielstand, wie die Dialoge ihn lesen? Gelesen gleich nach der
  * Partie, vor dem Gespräch: „Noch eine.“ setzt ihn für die nächste Partie zurück (Tom, 26.12.2026).
+ * Die erste Partie einer Variante ist eine Lehrpartie und zählt mit Absicht nicht: Ihr Ausgang steht
+ * in `lehrpartieAusgang`, `ausgang…` bleibt leer (regeln/lehrpartie.ts).
  */
 async function ausgangImStand(seite: Page, begegnung: string, soll?: string): Promise<unknown> {
   const name = Object.keys(variablenNachPartie(begegnung, "sieg"))[0] ?? "";
-  const lies = async () =>
-    ((await liesStand(seite)).dialogvariablen as Record<string, unknown>)[name];
+  const lies = async () => {
+    const v = (await liesStand(seite)).dialogvariablen as Record<string, unknown>;
+    return v[LEHRPARTIE_GESPIELT] === true ? v[LEHRPARTIE_AUSGANG] : v[name];
+  };
   const ende = Date.now() + STAND_MS;
   while ((await lies()) !== soll && Date.now() < ende) await seite.waitForTimeout(TAKT_MS);
   return lies();

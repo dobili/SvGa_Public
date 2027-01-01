@@ -150,8 +150,8 @@ VAR reiheDotFehlerfrei = false
 ~ miraGarageGesehen = true
 // Spieltest Akt 3 (Bündel A): Mira kommt erst bei Dunkelheit (Tomás), die Uhr springt auf den Abend.
 We play in the evenings here. Give me a hand first, I can't lift that wheel on my own. #sprecher:tomas #stimmung:laechelt #schwenk:tomas
-The tire is flat. Together you lift the wheel off the axle. #sprecher:erzaehler #szenenbild:brueckeGarageReifen #uhr:11
-Then the oil change. Tomás lies on the creeper under the pickup, only his legs sticking out, and you hand him the wrenches. #sprecher:erzaehler #szenenbild:brueckeGarageOel #uhr:16
+The tire is flat. Together you lift the wheel off the axle. #sprecher:erzaehler #szenenbild:brueckeGarageReifen
+Then the oil change. Tomás lies on the creeper under the pickup, only his legs sticking out, and you hand him the wrenches. #sprecher:erzaehler #szenenbild:brueckeGarageOel
 When it gets dark, Mira comes. Dusty up to her ears. #sprecher:erzaehler #musik:mira #uhr:abend #szenenbild:aus
 She leans on a table and looks at you. #sprecher:erzaehler
 I'm going to sacrifice the bishop. #sprecher:mira #stimmung:ernst

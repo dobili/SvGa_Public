@@ -277,7 +277,10 @@ test("Abweichungsmodus: Gambits aus Kapitel 3 mit dem Damengambit zur Wahl", asy
   await waehleInZeile(page, "abweichung-quelle", /Gambits/);
   const liste = page.getByTestId("zeile-eroeffnung");
   await expect(liste).toContainText("Königsgambit");
+  // Die Liste steht in der aufgeklappten Zeile (Filter nach Namen, 1.1.2027).
+  await liste.getByRole("button", { name: /^Eröffnung/ }).click();
   await expect(liste).toContainText("Damengambit");
+  await liste.getByRole("button", { name: /^Eröffnung/ }).click();
 });
 
 test("Abweichungsmodus: Spanisch als Weiß, Engine verlässt das Buch, Antwort wird bewertet", async ({

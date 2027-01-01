@@ -67,6 +67,7 @@ export function Eroeffnungsstart({
     optionen: eroeffnungen.map((e) => ({ wert: e.id, text: e.titel })),
     wert: id,
     setze: setzeId,
+    filterbar: true,
     testkennung: "zeile-eroeffnung",
   });
   return (

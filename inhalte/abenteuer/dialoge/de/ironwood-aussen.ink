@@ -498,6 +498,7 @@ Sie strahlt eine Woche lang. #sprecher:erzaehler
 
 === weihnachten_folge ===
 ~ weihnachtenGesehen = true
+Bis Weihnachten sind es noch ein paar Wochen. Die Tage werden kurz, und jeden Morgen ist es ein bisschen kälter. #sprecher:erzaehler
 -> dezember_treppe ->
 Am Heiligabend zeigt Oma Ruth Mama, wie man Zimtsterne aussticht. Mama kann es noch. Juno hat Mehl auf der Nase. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 Am zweiten Feiertag spielen Mama und Joe in der Garage am Stahlbrett, bis nach Mitternacht. Die halbe Straße sieht zu. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht

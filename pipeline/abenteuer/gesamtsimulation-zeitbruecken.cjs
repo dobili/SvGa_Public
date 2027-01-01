@@ -12,7 +12,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { gilt, nachBetreten } = require("./gesamtsimulation-regeln.cjs");
+const { betrete, gilt, nachBetreten } = require("./gesamtsimulation-regeln.cjs");
 const { dialog, wendeFolgenAn } = require("./gesamtsimulation-dialoge.cjs");
 
 const DATEI = path.join(__dirname, "..", "..", "inhalte", "abenteuer", "zeitbruecken.json");
@@ -40,4 +40,21 @@ function zeitbruecke(welt, st, karte) {
 }
 nachBetreten.push(zeitbruecke);
 
-module.exports = { zeitbruecke, EINTRAEGE };
+/** So viele Schritte ohne Fortschritt, dann folgt der Spieler dem Zielhinweis. */
+const RUHE_ZIELHINWEIS = 300;
+
+/**
+ * Wartet ein Eintrag mit `orte` und der Spieler läuft woanders im Kreis, geht er an den ersten Ort.
+ * Warum (1.1.2027): Nach den Studientagen fuhr er gleich zurück nach Ironwood. Joes Anruf kommt dort
+ * nicht, und er holte Akt 3 und 4 vor dem Ende von Akt 2 nach. Im Spiel zeigt der Pfeil nach Hause
+ * (quests.json, Umweg „studientageGesehen und nicht joeAngerufen“).
+ */
+function folgeZielhinweis(welt, st) {
+  if (st.ruhe !== RUHE_ZIELHINWEIS) return;
+  const ort = String(st.karte).split(".")[0];
+  const e = EINTRAEGE.find((x) => x.orte && !x.orte.includes(ort) && gilt(st, x.wenn));
+  const ziel = e && welt.orte.find((o) => o.kennung === e.orte[0]);
+  if (ziel) betrete(welt, st, (ziel.karten.find((k) => !k.innen) || ziel.karten[0]).kennung);
+}
+
+module.exports = { zeitbruecke, folgeZielhinweis, EINTRAEGE };

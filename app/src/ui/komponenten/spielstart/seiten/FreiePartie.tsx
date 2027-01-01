@@ -22,6 +22,7 @@ import { spielbar } from "../../../../spiel/partie";
 import { useSpeicher } from "../../../../speicher/speicher";
 import { MitInfoblase } from "../../bausteine/Infoblase";
 import { Blatt } from "../Blatt";
+import { Ersatzhinweis } from "../Ersatzhinweis";
 import { Gegnerteil, Gegnerzeile } from "../Gegnerteil";
 import { Startstellung } from "../Startstellung";
 import { Unterseite } from "../Unterseite";
@@ -83,6 +84,7 @@ export function FreiePartie({ startFen, abbildung }: { startFen?: string; abbild
               }
             />
             {!mensch && <Gegnerzeile sw={seite} beiTipp={() => setzeGegnerOffen(true)} />}
+            <Ersatzhinweis fen={sw.fen} mensch={mensch} />
           </section>
           <Startstellung fen={sw.fen} abbildung={sw.abbildung} setzeFen={sw.uebernimm} />
           <Blatt

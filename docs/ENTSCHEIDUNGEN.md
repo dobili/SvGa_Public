@@ -10577,3 +10577,15 @@ Jeder, der das Spiel durchspielt, bekommt das Buch zu sehen. Vorher zeigte es nu
 - **Beste Züge** (Variante, Schalter unter dem Brett neben „Stift“, Vorgabe aus, das Gerät merkt ihn sich): die drei
   besten nächsten Züge der Seite am Zug mit Wert aus Sicht von Weiß. Die Zeile ist nur zum Lesen, ein Tipp auf einen
   Zug legt keine Variante an; genau diese ungewollten Varianten waren der Grund für den Wunsch.
+
+## Gegner wechseln, beliebig viele Figuren, Kachel (1.1.2027, Wünsche des Autors zur Schach-App)
+
+- **Gegner nach dem Aufbauen wechseln:** Zeile „Gegner“ auf „Freie Partie“ und im Blatt „Partie einstellen“; die
+  aufgebaute Stellung bleibt. Zur Wahl stehen Bots, eigene Stufe und eigene Bots.
+- **Kachel zu Chessfare auf „Spielen“ entfällt,** solange „Abenteuer“ unten in der Leiste steht (war doppelt).
+- **Beliebig viele Figuren beim Aufbauen:** Die Sperre (nicht mehr Figuren, als durch Umwandlung entstehen können,
+  höchstens acht Bauern; Rückfrage S12) gab es nur, weil Stockfish 19 solche Stellungen ablehnt und sich beendet. Jetzt
+  rechnet dort Fairy-Stockfish, die Engine der Schachvarianten, auch Hinweise, Werkzeuge und die Auswertung; sobald
+  genug geschlagen ist, wieder Stockfish. Ein Hinweis nennt die nur ungefähre Spielstärke, zu zweit entfällt er.
+  Gewöhnliche Stellungen ändern sich nicht. Es bleiben die Schachregeln: je ein König, kein Bauer auf der ersten oder
+  letzten Reihe, die Seite, die nicht am Zug ist, steht nicht im Schach, die Partie ist nicht schon zu Ende.

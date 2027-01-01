@@ -22,7 +22,6 @@ import type { Wertungstempo } from "./elomodell";
 import type { Phase } from "../schach/phase";
 import { partieendeDurchZeit, partieendeNach, type Partieende } from "./ergebnis";
 import { makeFen } from "chessops/fen";
-import { steineMoeglich } from "./umwandlung";
 import { neueUhr, type Uhreinstellung, type Uhrstand } from "./uhr";
 import { fenNach, regelstellung, regelstellungFuer } from "./zuege";
 
@@ -240,8 +239,9 @@ export function neuePartie(
 }
 
 /**
- * Kann man aus dieser Stellung eine Partie beginnen (legal, mit Zügen, beide Könige, und nicht
- * mehr Figuren, als durch Umwandlung entstehen können; sonst verweigert Stockfish die Stellung)?
+ * Kann man aus dieser Stellung eine Partie beginnen (legal, mit Zügen, beide Könige)?
+ * Wie viele Figuren stehen, ist seit dem 1.1.2027 egal (Wunsch des Autors): Was Stockfish ablehnt,
+ * rechnet die Ersatzengine (engine/engineDienst.ts).
  */
 export function spielbar(fen: string, variante?: string): boolean {
   const frei = freieRegeln(variante);
@@ -249,13 +249,12 @@ export function spielbar(fen: string, variante?: string): boolean {
   // Varianten mit eigenen Regeln (Räuberschach ohne König, Königsrennen, nur Könige am Hügel):
   // spielbar, solange die Stellung nach ihren Regeln gilt und noch nicht zu Ende ist.
   if (variante && regelstellungFuer(fen, variante)?.rules !== "chess") return ladbar(fen, variante);
-  const pos = ladbar(fen) ? regelstellung(fen) : null;
-  return pos !== null && steineMoeglich(pos.board, "white") && steineMoeglich(pos.board, "black");
+  return ladbar(fen);
 }
 
 /**
- * Lässt sich eine gespeicherte Partie mit dieser Startstellung laden? Wie spielbar, aber ohne
- * die Prüfung der Umwandlungen, damit ältere Partien eines Lesers nicht verloren gehen.
+ * Lässt sich eine gespeicherte Partie mit dieser Startstellung laden?
+ * Eigene Funktion, damit eine strengere Prüfung beim Beginnen nie ältere Partien verliert.
  */
 export function ladbar(fen: string, variante?: string): boolean {
   const frei = freieRegeln(variante);

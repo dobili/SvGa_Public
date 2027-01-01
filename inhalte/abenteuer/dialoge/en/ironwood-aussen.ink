@@ -158,10 +158,12 @@ Back to the iron bridge and the canal path to Riverton. #sprecher:erzaehler
 // der Bus ohne {held}; zu Fuß über den Kanalweg kommt man weiter weg.
 {
 - mamaInKantine and not mamaSpielt:
-    The timetable lists the bus to Riverton. You are not taking it today: Mom is waiting at the steel board in the cafeteria. #sprecher:erzaehler
+    The timetable lists the bus to Riverton. #sprecher:erzaehler
+    Not now. Your mom is waiting for you at the steel board. #sprecher:juno #stimmung:laechelt
     -> END
 - einladungVerabredet and not einladungGesehen:
-    The timetable lists the bus to Riverton. You are not taking it today: {tageszeit == "abend" or tageszeit == "nacht":{rivale} is waiting|This evening {rivale} will be waiting} at the old steel bridge. #sprecher:erzaehler
+    The timetable lists the bus to Riverton. #sprecher:erzaehler
+    Not now. {tageszeit == "abend" or tageszeit == "nacht":{rivale} is waiting|Tonight {rivale} will be waiting} at the old steel bridge. #sprecher:juno #stimmung:nachdenklich
     -> END
 }
 {not einladungGesehen or abfahrtSiliconGesehen: -> bus_riverton_fahrt}

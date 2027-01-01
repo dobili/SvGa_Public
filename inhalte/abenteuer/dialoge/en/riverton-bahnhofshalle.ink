@@ -246,7 +246,8 @@ So nobody notices he isn't the old man. #sprecher:pops #stimmung:nachdenklich #p
 // Wie beim Bus in Cedar Creek (Befund des Autors, 1.1.2027): Zwischen dem letzten Spiel und dem Abschied im
 // Wohnwagen fährt der Zug nicht, sonst säße {held} zu Hause, während Slick wartet.
 {nadelRiverton > 0 and not slickAbschiedGesehen:
-    The train to Cedar Creek leaves without you today. Slick is waiting. #sprecher:erzaehler
+    The train to Cedar Creek stands ready to leave at the platform. #sprecher:erzaehler
+    Not now. Slick is waiting for us. #sprecher:juno #stimmung:laechelt
     -> END
 }
 The train to Cedar Creek stands ready to leave at the platform. Through the windows you see commuters with wet umbrellas. #sprecher:erzaehler

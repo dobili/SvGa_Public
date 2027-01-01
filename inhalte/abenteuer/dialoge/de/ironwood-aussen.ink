@@ -162,10 +162,12 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
 // der Bus ohne {held}; zu Fuß über den Kanalweg kommt man weiter weg.
 {
 - mamaInKantine and not mamaSpielt:
-    Am Fahrplan steht der Bus nach Riverton. Heute nimmst du ihn nicht: In der Kantine wartet Mama am Stahlbrett. #sprecher:erzaehler
+    Am Fahrplan steht der Bus nach Riverton. #sprecher:erzaehler
+    Nicht jetzt. Deine Mama wartet am Stahlbrett auf dich. #sprecher:juno #stimmung:laechelt
     -> END
 - einladungVerabredet and not einladungGesehen:
-    Am Fahrplan steht der Bus nach Riverton. Heute nimmst du ihn nicht: {tageszeit == "abend" or tageszeit == "nacht":{rivale} wartet|Am Abend wartet {rivale}} an der alten Stahlbrücke. #sprecher:erzaehler
+    Am Fahrplan steht der Bus nach Riverton. #sprecher:erzaehler
+    Nicht jetzt. {tageszeit == "abend" or tageszeit == "nacht":{rivale} wartet|Heute Abend wartet {rivale}} an der alten Stahlbrücke. #sprecher:juno #stimmung:nachdenklich
     -> END
 }
 {not einladungGesehen or abfahrtSiliconGesehen: -> bus_riverton_fahrt}

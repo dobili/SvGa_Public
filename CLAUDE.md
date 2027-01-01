@@ -109,6 +109,7 @@ python -m pipeline.bauen ... --text-entwuerfe   # nur Entwürfe der vorbereitete
 python -m pytest pipeline/tests
 python -m pipeline.pruefen.daten app/public/daten/de/a1   # Daten gegen Schemas, ohne Buchquellen
 python -m pipeline.wartung   # Wartungsprüfungen des Dashboards (R57): Live-Seite, Links, CI, Abhängigkeiten; läuft wöchentlich in Actions
+python -m pipeline.vollpruefung PRIVAT [--ab STUFE] [--nur NAME] [--weiter] [--liste]   # Vollprüflauf vor einer Version in einem Aufruf: Simulationen, Nachttests und Kartenbilder nebeneinander, Vitest und Browser allein (Zeitgrenzen); --weiter setzt fort; Protokolle in buch/arbeit/vollpruefung/
 python -m pipeline.eroeffnungsliste   # Eröffnungsnamen von Lichess (inhalte/lichess) für das Werkzeug „Eröffnung“
 python -m pipeline.zugfolgen.konstruieren --engine PFAD   # konstruierte Partien zu Abbildungen ohne Zugfolge (schnelle UCI-Engine, nur lokal)
 python -m pipeline.pruefen.tablebase   # Endspielabbildungen bis 7 Steine gegen die Lichess-Tablebase (Netz, Zwischenspeicher in buch/arbeit)

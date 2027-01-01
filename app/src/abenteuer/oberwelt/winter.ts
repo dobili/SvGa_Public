@@ -15,7 +15,7 @@
  * Rolle im Gesamtbild: reine Logik auf RGBA-Bilddaten; jahreszeitfarben.ts wählt je Möbel die Regel
  * und färbt die Phaser-Texturen um.
  */
-import { istHerbstbaum, istWarm } from "./baumkrone";
+import { istHerbstbaum, istHerbstlaub } from "./baumkrone";
 import { type Kappenfarbe, kappenton } from "./kappenton";
 
 export type Farbe = readonly [number, number, number];
@@ -107,8 +107,6 @@ export const HECKE_STRECKUNG = 2;
 const RAND_HELLIGKEIT = 0.22;
 const LAUB_GRAU = 0.45;
 const LAUB_DUNKEL = 0.85;
-/** Mittellinie der Fahrbahn (GELB in strasse.py): kein Herbstlaub, sonst lag auf der Brücke Schnee. */
-const FAHRBAHNLINIE: Farbe = [232, 196, 64];
 
 /** Ob eine Farbe Laub ist (Grün, bei Herbstbäumen auch Rot, Orange, Gelb) und ob sie dunkler Rand ist. */
 export function laub(
@@ -117,11 +115,9 @@ export function laub(
   b: number,
   herbst = false,
 ): { readonly laub: boolean; readonly rand: boolean } {
-  const [lr, lg, lb] = FAHRBAHNLINIE;
-  if (r === lr && g === lg && b === lb) return { laub: false, rand: false };
   const [h, l, s] = hls(r, g, b);
   const ist =
-    (h > GRUEN[0] && h < GRUEN[1] && s > GRUEN_SAETTIGUNG) || (herbst && istWarm([r, g, b]));
+    (h > GRUEN[0] && h < GRUEN[1] && s > GRUEN_SAETTIGUNG) || (herbst && istHerbstlaub([r, g, b]));
   return { laub: ist, rand: ist && l < RAND_HELLIGKEIT };
 }
 

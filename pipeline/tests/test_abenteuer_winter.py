@@ -388,8 +388,9 @@ def test_gelbgruene_nadeln_werden_wintergruen_statt_beige():
 
 def test_fahrbahnlinie_ist_kein_herbstlaub():
     # Straßenbrücke von Ironwood (1.1.2027): Schnee auf den gelben Strichen, daneben blieben sie gelb.
+    from pipeline.abenteuer.baumkrone import FAHRBAHNLINIE
     from pipeline.abenteuer.strasse import GELB
-    from pipeline.abenteuer.winter import FAHRBAHNLINIE, _laub
+    from pipeline.abenteuer.winter import _laub
 
     assert GELB[:3] == FAHRBAHNLINIE
     assert _laub(*FAHRBAHNLINIE, herbst=True) == (False, False)

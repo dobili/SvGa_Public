@@ -124,3 +124,14 @@ def test_jedes_verschneite_dach_zeigt_seinen_rand():
     }
     haeuser = [n for n in namen if katalog.get(n, {}).get("art") in ("gebaeude", "haus")]
     assert sorted(n for n in haeuser if katalog[n].get("dach") and not katalog[n].get("dach_umriss")) == []
+
+
+def test_bruecke_mit_leerer_dachliste_traegt_keine_kappe():
+    # Kanalweg, 2.1.2027: Die Bohlen trugen oben eine Kappe wie ein Baum (gleicher Fall in der App).
+    from pipeline.abenteuer.winter import faerbe
+
+    bohlen = [(214, 160, 86, 255)] * 10
+    mit_kappe = faerbe("sonst", "winter", 1, 10, bohlen)
+    ohne = faerbe("sonst", "winter", 1, 10, bohlen, [])
+    assert mit_kappe[0] != mit_kappe[9]
+    assert set(ohne) == {ohne[0]}

@@ -265,10 +265,10 @@ def faerbe(wie: str, zeit: str, breite: int, hoehe: int, pixel: list, dach: Dach
         return gedaempft(breite, hoehe, pixel) if wie == "busch" else list(pixel)
     if wie == "schild":
         return list(pixel)
-    if wie == "haus":
-        return dachschnee(breite, hoehe, pixel, dach)
-    from pipeline.abenteuer.schneeflaechen import heckenschnee, kahlschnee  # nutzt diese Datei
+    from pipeline.abenteuer.schneeflaechen import heckenschnee, ist_flaechenliste, kahlschnee
 
+    if wie == "haus" or (wie == "sonst" and ist_flaechenliste(dach)):  # „sonst“: Steg, Brücke
+        return dachschnee(breite, hoehe, pixel, dach)
     if wie == "kahl":
         return kahlschnee(breite, hoehe, pixel)
     if wie == "busch" and max(hoehe, breite) >= HECKE_STRECKUNG * min(hoehe, breite):

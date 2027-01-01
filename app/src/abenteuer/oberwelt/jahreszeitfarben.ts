@@ -25,6 +25,7 @@ import {
   faerbeMoebelDaten,
   HECKE_STRECKUNG,
   hls,
+  istFlaechenliste,
   laub,
   schneeton,
   winterfarbe,
@@ -230,7 +231,9 @@ export function faerbeDaten(
   const { dach, umriss = false, fein = 1 } = zusatz;
   if (zeit === "winter") {
     if (sorte_ === "schild") return;
-    if (sorte_ === "haus") {
+    // Schneeflächen gelten auch für Stege und Brücken: Die Bohlen trugen oben eine Kappe wie ein Baum
+    // (Kanalweg, 2.1.2027); eine leere Liste heißt kein Schnee.
+    if (sorte_ === "haus" || (sorte_ === "sonst" && istFlaechenliste(dach))) {
       const alt = umriss ? Uint8ClampedArray.from(d) : null;
       dachschnee(d, breite, hoehe, dach, fein);
       if (alt) umrissBewahrt(d, alt, { breite, hoehe, dach, fein });

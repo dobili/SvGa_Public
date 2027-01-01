@@ -60,6 +60,10 @@ for (const [sprache, schrift] of [
       if (process.env.ZEIT_FOTOS)
         await page.screenshot({ path: `${process.env.ZEIT_FOTOS}/${name}.png` });
       expect(await textfehler(fenster), name).toEqual([]);
+      // Flach quer stehen alle Ziele ohne Rollen im Bild (N151).
+      if (height === 320)
+        for (const ziel of await fenster.locator("[data-ziel]").all())
+          await expect(ziel, name).toBeInViewport({ ratio: 1 });
     }
     await page.goBack();
     await expect(fenster).toHaveCount(0);

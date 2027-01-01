@@ -21,6 +21,7 @@ export function textfehler(fenster: Locator): Promise<string[]> {
       // Zugeklapptes zählt nicht; „Doch nicht“ klebt unten über dem gerollten Inhalt (sticky).
       if (!eltern?.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true }))
         continue;
+      if (eltern.getBoundingClientRect().height <= 1) continue; // nur für Vorleser
       let klebt = false;
       for (let e: Element | null = eltern; e && e !== wurzel; e = e.parentElement)
         klebt ||= getComputedStyle(e).position === "sticky";

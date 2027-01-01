@@ -69,18 +69,6 @@
   }
 }
 
-/* Sehr flach (568 × 320): Dasselbe Bild steht gleich darüber in der Leiste. */
-@media (max-height: 340px) {
-  .abenteuer-himmel {
-    display: none;
-  }
-
-  /* Weniger Luft oben: Bei normaler Schrift steht die erste Reihe der Ziele ganz im Bild. */
-  .bildschirm-abenteuer .abenteuer-warteauswahl {
-    padding-top: var(--raster);
-  }
-}
-
 /* Quer die Ziele zu dritt. */
 @media (orientation: landscape) and (max-height: 600px) {
   .abenteuer-wartezeile {
@@ -89,5 +77,66 @@
 
   .bildschirm-abenteuer .abenteuer-wartezeile > button:is(.knopf-haupt, .knopf-zweit) {
     padding-inline: calc(var(--raster) / 2);
+  }
+}
+
+/* Sehr flach (568 × 320): Alle Ziele stehen ohne Rollen da, auch mit großer Schrift (N151). „Doch
+   nicht“ rückt neben die Uhrzeit, das Fenster wird breiter, der Himmel steht schon in der Leiste. */
+@media (orientation: landscape) and (max-height: 340px) {
+  .bildschirm-abenteuer .abenteuer-ergebnis.abenteuer-warteauswahl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px var(--raster);
+    width: 94vw;
+    padding-block: var(--raster) 6px;
+  }
+
+  .abenteuer-warteauswahl > * {
+    grid-column: 1 / -1;
+  }
+
+  .abenteuer-warteauswahl > .abenteuer-wartezeit {
+    grid-area: 1 / 1;
+  }
+
+  .bildschirm-abenteuer .abenteuer-warteauswahl:not(.abenteuer-meldung) > button:last-child {
+    position: static;
+    grid-area: 1 / 2;
+    margin: 0;
+    clip-path: none;
+    box-shadow:
+      0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-rand),
+      0 var(--spiel-pixel) 0 0 var(--knopf-rand),
+      calc(var(--spiel-pixel) * -1) 0 0 0 var(--knopf-rand),
+      var(--spiel-pixel) 0 0 0 var(--knopf-rand),
+      inset 0 calc(var(--spiel-pixel) * -1) 0 0 var(--knopf-kante);
+  }
+
+  .abenteuer-warteauswahl > h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .abenteuer-warteauswahl .abenteuer-wartezeile {
+    margin: 4px 0 0;
+  }
+
+  /* Enger gesetzt: „until morning“ bleibt in einer Zeile, der Satz wird höchstens zwei Zeilen hoch. */
+  .abenteuer-warteauswahl :is(p, .abenteuer-warteziel) {
+    font-size: 0.88em;
+    line-height: 1.2;
+  }
+
+  .bildschirm-abenteuer .abenteuer-warteauswahl .abenteuer-wartezeile > button.knopf-zweit {
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .abenteuer-warteauswahl :is(.abenteuer-himmel, .abenteuer-warteziel svg) {
+    display: none;
   }
 }

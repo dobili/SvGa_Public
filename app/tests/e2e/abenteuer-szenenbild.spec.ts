@@ -45,6 +45,7 @@ test("Die Nacht im Hotelzimmer deckt die Karte über mehrere Zeilen", async ({ p
   expect(flaeche.rechts).toBeGreaterThanOrEqual(welt.rechts - 1);
   expect(flaeche.oben).toBeLessThanOrEqual(welt.oben + 1);
   expect(flaeche.unten).toBeGreaterThanOrEqual(welt.unten - 1);
+  await expect(page.locator(".abenteuer-dialog")).not.toHaveAttribute("data-bildfrei", "ja");
   const oben = await page.evaluate(() => {
     const text = document.querySelector(".abenteuer-dialog-text");
     if (!text) return false;
@@ -70,3 +71,75 @@ test("Die Nacht im Hotelzimmer deckt die Karte über mehrere Zeilen", async ({ p
   await expect(zeile).toContainText("Zehn nach drei", { timeout: 40000 });
   await expect(bild).toHaveAttribute("data-szenenbild", NACHTBILD);
 });
+
+/** Am Motel in Desert Springs nach der Nadel: die Nacht am Schwimmbecken. */
+const BECKEN = {
+  ...GRUNDSTAND,
+  handlung: { akt: 3, szene: "akt3.start", liga: null, durchlauf: 1 },
+  position: { karte: "desertSprings.aussen", x: 12, y: 30, richtung: "oben" },
+  besuchteOrte: ["mapleFalls", "cedarCreek", "riverton", "ironwood", "desertSprings"],
+  dialogvariablen: {
+    ...EINLEITUNG_GESEHEN,
+    nadelDesertSprings: 1,
+    ankunftDesertSpringsGesehen: true,
+  },
+};
+/** Unterkante des Motivs (Kopf bis Hände der sitzenden Figur) in Anteilen der Bildhöhe, bildmotive.ts. */
+const MOTIV_UNTEN = 0.96;
+
+// Befund des Autors, 1.1.2027: Der Textkasten verdeckte die Figur am Beckenrand.
+for (const sprache of ["de", "en"] as const)
+  test(`Erst das Bild, dann der Text, das Motiv über dem Kasten: ${sprache}`, async ({ page }) => {
+    test.slow();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await starteMitStand(page, BECKEN, sprache === "en" ? { sprache } : {});
+    await page.getByTestId("abenteuer-aktion").click({ timeout: 15000 });
+    const fenster = page.locator(".abenteuer-dialog");
+    const foto = async (name: string) => {
+      if (process.env.BILD_FOTOS)
+        await page.screenshot({ path: `${process.env.BILD_FOTOS}/${name}_${sprache}.png` });
+    };
+    // Ein Tipp irgendwo zeigt den Text sofort; der Doppeltipp geht nicht gleich weiter.
+    await expect(fenster).toHaveAttribute("data-bildfrei", "ja");
+    await foto("frei");
+    await page.getByTestId("abenteuer-bildtipp").click({ position: { x: 200, y: 300 } });
+    await expect(fenster).not.toHaveAttribute("data-bildfrei", "ja");
+    const satz = sprache === "en" ? "pool" : "Schwimmbeckens";
+    await expect(page.locator(".abenteuer-dialog-text")).toContainText(satz);
+
+    await page.waitForTimeout(600); // Blende und Verschiebung
+    await foto("text");
+    const lage = () =>
+      page.evaluate((anteil) => {
+        const flaeche = document.querySelector<HTMLElement>(".abenteuer-szenenbild");
+        const kasten = document.querySelector(".abenteuer-dialog")?.getBoundingClientRect();
+        const r = flaeche?.getBoundingClientRect();
+        const hub = Number.parseFloat(flaeche?.style.getPropertyValue("--bildhub") ?? "0");
+        return { motiv: (r?.top ?? 0) + (r?.height ?? 0) * anteil - hub, kasten: kasten?.top ?? 0 };
+      }, MOTIV_UNTEN);
+    const mitText = await lage();
+    expect(mitText.motiv).toBeLessThanOrEqual(mitText.kasten);
+
+    // Einklappen: nur „Weiter“ und der Schalter bleiben; die nächste Zeile zeigt ihren Text wieder.
+    const schalter = page.getByTestId("abenteuer-bildschalter");
+    await schalter.click();
+    await expect(page.locator(".abenteuer-dialog-text")).toBeHidden();
+    await expect(page.locator(".abenteuer-dialog-weiter")).toBeVisible();
+    await page.waitForTimeout(600);
+    await foto("zu");
+    expect((await lage()).kasten).toBeGreaterThan(mitText.kasten + 60);
+    await schalter.click();
+    await expect(page.locator(".abenteuer-dialog-text")).toBeVisible();
+    await schalter.click();
+    await page.locator(".abenteuer-dialog-weiter").click();
+    await expect(page.locator(".abenteuer-dialog-text")).toBeVisible();
+
+    // Quer steht das Bild neben dem Text: kein Schalter, keine Verschiebung.
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(schalter).toBeHidden();
+    await foto("quer");
+    await expect(page.getByTestId("abenteuer-szenenbild")).toHaveAttribute(
+      "style",
+      /bildhub: ?0px/,
+    );
+  });

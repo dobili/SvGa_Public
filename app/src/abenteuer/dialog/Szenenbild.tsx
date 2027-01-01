@@ -7,11 +7,14 @@
  * Kartenwechsel einer Reise hat seine eigene Blende). Quer steht das Bild in der freien Fläche
  * neben der Textspalte (szenenbild.css). Der dunkle Grund deckt die Karte auch dann, wenn das Bild
  * noch lädt oder im Paket fehlt: Eine stehende Karte unter einer erzählten Fahrt war der Befund.
- * Hochkant sagt dialog/bildmitte.ts, welcher Teil des Bilds zu sehen ist.
- * Abhängigkeiten: dialog/usePaketbild.ts (Laden aus dem Paket), szenenbild.css.
+ * Hochkant sagt dialog/bildmitte.ts, welcher Teil des Bilds zu sehen ist, und das Bild rückt nach oben,
+ * bis sein Motiv über dem Textkasten steht (dialog/bildmotive.ts); steht es frei, liegt es ganz unten.
+ * Abhängigkeiten: dialog/usePaketbild.ts (Laden aus dem Paket), bildmotive.ts, szenenbild.css.
  */
-import { type CSSProperties, useEffect, useState } from "react";
+import { type CSSProperties, type RefObject, useEffect, useRef, useState } from "react";
 import { bildmitte } from "./bildmitte";
+import { bildhub } from "./bildmotive";
+import type { Erzaehlbild } from "./useErzaehlbild";
 import { usePaketbild } from "./usePaketbild";
 import "./szenenbild.css";
 
@@ -19,11 +22,53 @@ import "./szenenbild.css";
 const AUSBLENDEN_MS = 700;
 
 /**
+ * Wie weit das Bild nach oben rückt: gemessen an Bildfläche und Textkasten, neu bei jeder Größe (Gerät
+ * gedreht, längerer Text, eingeklappt). Steht der Kasten neben dem Bild (quer), bleibt es, wo es ist.
+ */
+function useBildhub(
+  flaeche: RefObject<HTMLDivElement | null>,
+  kasten: RefObject<HTMLElement | null> | undefined,
+  pfad: string | null,
+): number {
+  const [hub, setzeHub] = useState(0);
+  // Nicht useLayoutEffect: Das Fenster steht im Aufbau hinter dem Bild, sein Ref fehlt dann noch.
+  useEffect(() => {
+    const f = flaeche.current;
+    const k = kasten?.current;
+    if (!f || !k || pfad === null || typeof ResizeObserver === "undefined") return;
+    const messe = () => {
+      const a = f.getBoundingClientRect();
+      const b = k.getBoundingClientRect();
+      const bild = f.querySelector("img")?.getBoundingClientRect() ?? a;
+      const daneben = b.left >= bild.right || b.right <= bild.left;
+      const lage = { breite: a.width, hoehe: a.height, kasten: b.top - a.top };
+      setzeHub(daneben ? 0 : bildhub(pfad, lage));
+    };
+    const waechter = new ResizeObserver(messe);
+    waechter.observe(f);
+    waechter.observe(k);
+    return () => waechter.disconnect();
+  }, [flaeche, kasten, pfad]);
+  return hub;
+}
+
+/**
  * Zeigt das Szenenbild zum Pfad; null blendet ein stehendes Bild aus. Eingabe: Pfad im Paket
- * oder null. Ausgabe: die deckende Fläche mit Bild, oder nichts.
+ * oder null, das Dialogfenster, der Ablauf von Bild und Text.
+ * Ausgabe: die deckende Fläche mit Bild, oder nichts.
  * Beispiel: „bilder/busfahrt.webp“ über der Haltestelle von Cedar Creek.
  */
-export function Szenenbild({ pfad }: { readonly pfad: string | null }) {
+export function Szenenbild({
+  pfad,
+  kasten,
+  ablauf,
+}: {
+  readonly pfad: string | null;
+  readonly kasten?: RefObject<HTMLElement | null>;
+  /** Erst das Bild, dann der Text (useErzaehlbild.ts); ohne Angabe steht es nur da. */
+  readonly ablauf?: Erzaehlbild;
+}) {
+  const flaeche = useRef<HTMLDivElement>(null);
   // Der zuletzt gezeigte Pfad bleibt während der Blende stehen; ein neuer Pfad gilt sofort
   // (Anpassen beim Zeichnen statt im Effekt, wie React es für abgeleiteten Zustand empfiehlt).
   const [gezeigt, setzeGezeigt] = useState<string | null>(pfad);
@@ -35,18 +80,33 @@ export function Szenenbild({ pfad }: { readonly pfad: string | null }) {
     return () => window.clearTimeout(uhr);
   }, [blendetAus]);
   const adresse = usePaketbild(gezeigt);
+  const hub = useBildhub(flaeche, kasten, gezeigt);
   if (gezeigt === null) return null;
+  const stil = { "--bildmitte": bildmitte(gezeigt), "--bildhub": `${ablauf?.frei ? 0 : hub}px` };
   // Schmuck zur Zeile: Der Text trägt den Sinn, deshalb kein Alternativtext und aria-hidden.
   return (
-    <div
-      className="abenteuer-szenenbild"
-      data-testid="abenteuer-szenenbild"
-      data-szenenbild={gezeigt}
-      data-zustand={blendetAus ? "aus" : "an"}
-      aria-hidden="true"
-      style={{ "--bildmitte": bildmitte(gezeigt) } as CSSProperties}
-    >
-      {adresse && <img key={gezeigt} src={adresse} alt="" />}
-    </div>
+    <>
+      <div
+        ref={flaeche}
+        className="abenteuer-szenenbild"
+        data-testid="abenteuer-szenenbild"
+        data-szenenbild={gezeigt}
+        data-zustand={blendetAus ? "aus" : "an"}
+        aria-hidden="true"
+        style={stil as CSSProperties}
+      >
+        {adresse && (
+          <img key={gezeigt} src={adresse} alt="" onLoad={() => ablauf?.beiGeladen(gezeigt)} />
+        )}
+      </div>
+      {ablauf?.frei && (
+        <div
+          className="abenteuer-bildtipp"
+          data-testid="abenteuer-bildtipp"
+          aria-hidden="true"
+          onClick={ablauf.zeigeText}
+        />
+      )}
+    </>
   );
 }

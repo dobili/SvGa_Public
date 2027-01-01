@@ -129,6 +129,8 @@
   "oberwelt.keinSpielstand": "Kein Spielstand. Starte das Abenteuer von der Startkarte aus.",
   "oberwelt.nochNichtGebaut": "Das gibt es im Prototyp noch nicht.",
   "dialog.weiter": "Weiter",
+  "dialog.bildAnsehen": "Bild ansehen, Text einklappen",
+  "dialog.textZeigen": "Text zeigen",
   "dialog.abbrechen": "Abbrechen",
   "dialog.ueberspringen": "Überspringen",
   "dialog.anhalten": "Anhalten",

@@ -1489,6 +1489,7 @@
     {
       "moebel": "rv12Lastkahn",
       "feld": [60, 44],
+      "versatz": [5, 0],
       "wenn": "lastkahnFrei"
     },
     {

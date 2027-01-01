@@ -298,3 +298,13 @@ describe("dachschnee mit Schneeflächen", () => {
     expect([...daten]).toEqual(FLAECHEN.aus.flat());
   });
 });
+
+describe("Fahrbahnlinie auf einer Brücke", () => {
+  it("bleibt gelb wie auf der Straße daneben (Ironwood im Winter, 1.1.2027)", () => {
+    // Viel Gelb macht das Bild zum „Herbstbaum“: Die Striche trugen Schnee und waren weiß.
+    const daten = new Uint8ClampedArray([232, 196, 64, 255, 232, 196, 64, 255]);
+    faerbeMoebelDaten(daten, 1, 2, false, 1, false);
+    expect([...daten.slice(0, 3)]).toEqual([...winterfarbe(232, 196, 64, false)]);
+    expect([...daten.slice(0, 3)]).toEqual([198, 180, 114]);
+  });
+});

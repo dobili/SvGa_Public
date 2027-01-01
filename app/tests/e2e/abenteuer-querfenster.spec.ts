@@ -82,10 +82,10 @@ test("Tagebuch: Eine neue Seite beginnt oben, auch wenn die vorige gerollt war",
 }) => {
   await starteMitStand(page, { ...GRUNDSTAND, muenzen: 0 });
   await page.getByTestId("abenteuer-tagebuchknopf").click({ timeout: 30_000 });
-  await page.getByTestId("abenteuer-tagebuch-reiter-gegner").click();
+  await page.getByTestId("abenteuer-tagebuch-reiter-sammlung").click();
   const rolle = page.locator(".abenteuer-buch-rolle");
   await rolle.evaluate((e) => e.scrollTo(0, 200));
   expect(await rolle.evaluate((e) => e.scrollTop)).toBeGreaterThan(50);
-  await page.getByTestId("abenteuer-tagebuch-reiter-sammlung").click();
+  await page.getByTestId("abenteuer-tagebuch-reiter-gegner").click();
   await expect.poll(() => rolle.evaluate((e) => e.scrollTop)).toBe(0);
 });

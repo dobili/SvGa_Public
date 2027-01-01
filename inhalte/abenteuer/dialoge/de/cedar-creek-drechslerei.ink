@@ -60,7 +60,7 @@ Bauern gehen leicht. Die haben keinen Kopf, nur einen Willen nach vorn. #spreche
 }
 ~ dunmoreAGesehen = true
 Späne auf dem Boden, Harz in der Luft. Ein Mann mit Schürze dreht ein Stück Ahorn auf der Drechselbank. #sprecher:erzaehler
-Auf dem Regal steht ein Figurensatz aus hellem und dunklem Holz. Ein Springer fehlt. #sprecher:erzaehler
+Auf dem Regal steht ein Figurensatz aus Holz. Ein Springer fehlt. #sprecher:erzaehler
 Für den Club. Alles fertig bis auf das Pferd. #sprecher:dunmore #stimmung:nachdenklich
 Die Mähne will nicht. #sprecher:dunmore #stimmung:nachdenklich
 * [„Darf ich zusehen?“]
@@ -107,7 +107,7 @@ Figuren braucht er trotzdem. #sprecher:dunmore #stimmung:nachdenklich
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dunmore_unterwegs ===
-{ablauf == "nacht": Mr. Dunmore sitzt noch auf der Stammbank an der Wiese. Aus der Tasche seiner Schürze ragt ein Springer ohne Mähne.|Mr. Dunmore sitzt draußen auf einer Bank und schnitzt mit dem Taschenmesser an einem Rest Ahorn. Holzlocken fallen ihm auf die Schuhe.} #sprecher:erzaehler
+{ablauf == "nacht": Mr. Dunmore sitzt noch auf der Baumstammbank an der Wiese. Aus der Tasche seiner Schürze ragt ein Springer ohne Mähne.|Mr. Dunmore sitzt draußen auf einer Bank und schnitzt mit dem Taschenmesser an einem Rest Ahorn. Holzlocken fallen ihm auf die Schuhe.} #sprecher:erzaehler
 Die Drechselbank braucht auch mal Ruhe. Ich nicht, aber sie. #sprecher:dunmore #stimmung:laechelt
 -> END
 

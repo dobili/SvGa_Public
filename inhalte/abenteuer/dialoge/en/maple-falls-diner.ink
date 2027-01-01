@@ -216,7 +216,7 @@ The poster gets three placemats I've been stuck on for weeks. But first you have
 -> pacht_sets_angebot
 
 === pacht_sets_angebot ===
-Hector lays three placemats on the counter. On each one a mate is circled in ballpoint. #sprecher:erzaehler #schwenk:hector
+Hector lays three placemats on the counter. On each one a checkmate puzzle is circled in ballpoint. #sprecher:erzaehler #schwenk:hector
 + [Solve the placemats]
     ~ beginneAufgaben("mapleFalls.pachtSets")
     -> END
@@ -240,7 +240,7 @@ See? Nasty. Just right for the poster. #sprecher:hector #stimmung:laechelt
 Hector pins the three placemats to the bulletin board and writes above them: “Chess Night. Tonight.” #sprecher:erzaehler #schwenk:hector
 // Nachspiel S5 (8.12.2026, Bündel C): Hector rief Mama und Juno an, die nie kamen; Calloway und Sam
 // saßen schon vorher im Diner.
-Mrs. Calloway and Sam are already sitting here. The poster does the rest, everybody in Maple Falls reads it. #sprecher:hector #stimmung:froh
+Mrs. Calloway is coming, and Sam too. The poster does the rest, everybody in Maple Falls reads it. #sprecher:hector #stimmung:froh
 Come back to me at the counter when you're ready. #sprecher:hector #stimmung:froh
 -> END
 
@@ -252,7 +252,7 @@ Come back to me at the counter when you're ready. #sprecher:hector #stimmung:fro
 ~ pachtAbendErzaehlt = true
 Hector has made posters, a big chessboard and a coffee cup on them. You spend the afternoon taking them all over Maple Falls and sticking them on the lampposts. #sprecher:erzaehler #szenenbild:brueckePlakateMaple
 When you get back, Hector is already setting boards out on the tables. #sprecher:erzaehler #szenenbild:brueckeDinerAufbau
-In the evening the diner is full. There are boards on five tables, and next to the register an empty coffee can with a slot in the lid. #sprecher:erzaehler #szenenbild:aus #uhr:abend
+In the evening it is chess night at the diner. There are boards on five tables, and next to the register an empty coffee can with a slot in the lid. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 Five boards, five opponents. You go from table to table, and at each one there's already a position where you're better. #sprecher:hector #stimmung:froh
 Three wins, and people stay till the end. Whoever stays, orders. I did the math. Roughly. #sprecher:hector #stimmung:lacht
 - (wahl)

@@ -13,6 +13,7 @@
  */
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { tSpiel } from "../texte/texte";
+import { Symbol } from "../ui/Symbol";
 import { beobachteRad, radlage, wechsleRad } from "./radfahrt";
 
 /** So lange steht die Meldung „zu Fuß mit Mama“ nach einem Tipp (ms). */
@@ -47,8 +48,8 @@ export function Radknopf() {
       data-gesperrt={gesperrt ? "ja" : "nein"}
       onClick={gesperrt ? () => setzeMeldung(true) : wechsleRad}
     >
-      <span className="abenteuer-leiste-zeichen" aria-hidden="true">
-        🚲
+      <span className="abenteuer-leiste-zeichen">
+        <Symbol name="rad" />
       </span>
       <span className="abenteuer-leiste-text" aria-hidden="true">
         {gesperrt ? tSpiel("oberwelt.rad.aufsteigen") : text}

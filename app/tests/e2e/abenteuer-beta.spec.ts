@@ -49,6 +49,7 @@ test("Problem melden: aus dem Beta-Fenster und aus dem Spielmenü zum Meldeformu
   await melden.getByRole("button", { name: "Abbrechen" }).click();
   await expect(melden).toHaveCount(0);
   await page.getByTestId("abenteuer-menueknopf").click();
+  await page.getByTestId("abenteuer-menue-hilfe").click();
   await page.getByTestId("abenteuer-menue-melden").click();
   await expect(melden.getByTestId("meldeformular")).toBeVisible();
 });

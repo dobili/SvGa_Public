@@ -27,10 +27,6 @@ GEPRUEFT: dict[str, str] = {
     "kommt:slick:riverton-pavillon.tamsin_erstes_treffen": (
         "Fassung {angesprochen}: Tamsin kommt zu dir (ansprechen.ts); Slick zieht nur hinter ihr."
     ),
-    "sitzt:dexSteg:cedar-creek-bibliothek.zwillinge_d": (
-        "Dex sitzt im Club am Brett (Bibliothek); dexSteg ist die Figur der Sternennacht am Steg, die "
-        "steht (Anwesenheit, 25.11.2026)."
-    ),
     # Seit 8.12.2026 kommt Juno zum Abschied mit #gehe:junoAbschied>held aus der Hallentür.
     "sitzt:junoAbschied:capital-arena-halle.pause_nach_runde2": (
         "In der Halle sitzt capitalArena.juno (Szene: sitzt links, 19,18); die Prüfung nimmt den "

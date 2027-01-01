@@ -17,6 +17,7 @@ import { Portraet } from "../dialog/Portraet";
 import { gegnergalerie, type Galerieeintrag } from "../regeln/gegnergalerie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import { Buchtitel } from "./Buchtitel";
 import "../erfolge.css";
 
 /** Eine Karte der Galerie. */
@@ -119,8 +120,7 @@ export function Gegnergalerie({
   const alle = gegnergalerie(stand, daten);
   return (
     <>
-      <h3>{tSpiel("galerie.titel")}</h3>
-      <p className="hinweis">{tSpiel("galerie.einleitung")}</p>
+      <Buchtitel titel={tSpiel("galerie.titel")} erklaerung={tSpiel("galerie.einleitung")} />
       <Galerieteil
         titel="galerie.geschichte"
         eintraege={alle.filter((e) => e.bereich === "geschichte")}

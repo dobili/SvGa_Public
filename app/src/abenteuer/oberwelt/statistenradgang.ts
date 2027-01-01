@@ -37,15 +37,18 @@ export function radvorlauf(v: Mitrad, b: Pick<Bewegung, "richtung">): number {
 
 /**
  * Die Sperrfläche `f` eines Statisten, mit Rad von der Seite auf dessen Länge verbreitert.
+ * `kachel`: Größe einer Kachel in der Einheit von `f` (16 Pixel; 1, wenn `f` in Kacheln rechnet).
  * Beispiel: Fußstreifen x −6, 12 breit → mit Rad nach rechts x −14, 28 breit.
  */
 export function radflaeche<F extends { readonly x: number; readonly breite: number }>(
   v: Mitrad,
   b: Pick<Bewegung, "richtung">,
   f: F,
+  kachel = KACHELPIXEL,
 ): F {
-  if (!laengs(v, b) || f.breite >= 2 * HALBE_LAENGE) return f;
-  return { ...f, x: -HALBE_LAENGE, breite: 2 * HALBE_LAENGE };
+  const halb = (HALBE_LAENGE * kachel) / KACHELPIXEL;
+  if (!laengs(v, b) || f.breite >= 2 * halb) return f;
+  return { ...f, x: -halb, breite: 2 * halb };
 }
 
 /** Derselbe Eintrag ohne Rad (kein Radbogen im Paket): Er geht zu Fuß, auch im Tempo. */
@@ -62,4 +65,25 @@ export function ohneRad<V extends Mitrad>(v: V): V {
 export function spurwechsel(v: Mitrad, b: Pick<Bewegung, "richtung" | "ziel" | "y">): boolean {
   if (v.rad !== "faehrt" || !b.ziel || !laengs(v, b)) return false;
   return Math.abs(b.ziel.y - b.y) <= 1;
+}
+
+/**
+ * Was der Held für einen fahrenden Radler auf seiner Bahn bedeutet (Befund V1, 28.12.2026: Auf der
+ * Landstraße stand er 24 s genau unter dem Helden, drehte um und wieder zurück):
+ * - „vorbei“: Beide überlappen schon (Held dort geladen) → weiterfahren, sonst löst es sich nie.
+ * - „halten“: Held vor dem Rad, Weg nur in einer Richtung („durch“, Straße) → stehen bleiben wie ein
+ *   Auto, nicht wenden; ist der Weg frei, geht es weiter.
+ * - „sonst“: wie Fußgänger (kurz warten, dann umkehren).
+ */
+export type Heldlage = "vorbei" | "halten" | "sonst";
+
+/** `ueberlappt`: Körper liegen übereinander; `imWeg`: Held vor dem Vorderrad. */
+export function heldlage(
+  v: Mitrad & { readonly weg?: { readonly art: string } },
+  ueberlappt: boolean,
+  imWeg: boolean,
+): Heldlage {
+  if (v.rad !== "faehrt") return "sonst";
+  if (ueberlappt) return "vorbei";
+  return imWeg && v.weg?.art === "durch" ? "halten" : "sonst";
 }

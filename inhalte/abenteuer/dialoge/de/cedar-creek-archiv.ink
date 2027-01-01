@@ -93,7 +93,7 @@ Frag oben die Dame mit dem Buch. Das gebietet der Anstand. #sprecher:ambrose #st
 // im Archiv an der Treppe (cedarCreek.okaforArchiv) und kommt herüber. Die beiden Zeilen vom Weg
 // hinunter spielen beim Betreten des Archivs (eingang, Wunsch des Autors 26.11.: nichts streichen).
 Mrs. Okafor kommt von der Treppe herüber. #sprecher:erzaehler #gehe:okaforArchiv>held
-Da bin ich. Links das neunzehnte Jahrhundert, rechts das zwanzigste. Wo der Boden trocken ist. #sprecher:okafor #stimmung:laechelt
+Da bin ich. Alle Jahrzehnte der Reihe nach, die frühen nach oben, die späten nach unten. Nur dort, wo der Boden trocken ist. #sprecher:okafor #stimmung:laechelt
 * [Anfangen]
     -> ordnen_wahl
 * [Nicht jetzt]
@@ -102,10 +102,10 @@ Da bin ich. Links das neunzehnte Jahrhundert, rechts das zwanzigste. Wo der Bode
     -> END
 
 === ordnen_wahl ===
-Sie liest die Jahreszahlen vor. „1972.“ #sprecher:erzaehler
-* [Nach links]
-    Rechts. #sprecher:okafor #stimmung:laechelt
-* [Nach rechts]
+Sie liest die Jahreszahlen vor. „1830.“ #sprecher:erzaehler
+* [Nach unten]
+    Nach oben. #sprecher:okafor #stimmung:laechelt
+* [Nach oben]
     Gut. #sprecher:okafor #stimmung:laechelt
 - Ein Karton ist so durchweicht, dass der Boden nachgibt. Zeitungen rutschen heraus, braun und weich wie Herbstlaub. #sprecher:erzaehler
 * [Sie aufheben]
@@ -113,9 +113,9 @@ Sie liest die Jahreszahlen vor. „1972.“ #sprecher:erzaehler
 * [Liegen lassen]
 - Die sind verloren. Man kann nicht alles retten. #sprecher:okafor #stimmung:bitter
 Sie sagt es ruhig. Aber sie hebt trotzdem jede einzelne auf. #sprecher:erzaehler #pause:2
-Der letzte Karton steht ganz hinten auf einem Regal. Auf ihm steht „1850 bis 1859“. Er ist trocken geblieben. #sprecher:erzaehler
-* [Vorsichtig auf den Tisch stellen]
-* [Unter die Lampe tragen]
+Der letzte Karton steht unten links in der Reihe. Auf ihm steht „1850“. Er ist trocken geblieben. #sprecher:erzaehler
+* [Den Staub wegwischen]
+* [Vorsichtig hineinsehen]
 - -> ordnen_fertig
 
 === ordnen_fertig ===
@@ -136,8 +136,8 @@ Ihre Schritte auf der Holztreppe. Dann nichts mehr. #sprecher:erzaehler #pause:2
 === karton_1858 ===
 // Plausibilität Akt 1 (11.12.2026): woher eine Zeitung aus New Orleans in einen Keller in Cedar Creek kommt.
 Unter der Jahreszahl auf dem Deckel steht, kleiner: „Nachlass eines Sammlers. Schachzeitungen aus dem Süden.“ #sprecher:erzaehler
-Im Karton liegt eine Zeitung. Vier Seiten, dünn, die Schrift so klein, dass sie vor den Augen schwimmt. #sprecher:erzaehler
-„Crescent City Herald“. Ein Datum im Oktober 1858. Ganz unten im Karton liegt ein Heft. #sprecher:erzaehler
+Im Karton liegt eine alte Zeitung, die Schrift so klein, dass sie vor den Augen schwimmt. #sprecher:erzaehler
+„Crescent City Herald“. Ein Datum im Oktober 1858. Ganz unten im Karton liegt ein Heft. Du legst es auf den Lesetisch. #sprecher:erzaehler
 -> erzaehlung_1858
 
 === erzaehlung_1858 ===
@@ -231,7 +231,7 @@ Er schrieb zurück. Ein Wort. #sprecher:ambrose #stimmung:bitter
 -> END
 
 === erinnerung ===
-„Erster Amerikanischer Schachkongress. New York, 1857.“ Ein Programmheft mit einem Adler auf dem Umschlag. #sprecher:erzaehler #bild:erinnerungNewYork
+„Erster Amerikanischer Schachkongress. New York, 1857.“ Ein Heft über den Kongress, mit einem Adler auf dem Umschlag. #sprecher:erzaehler #bild:erinnerungNewYork
 {not ambroseDa(): -> allein}
 Ambrose macht ein Geräusch, das du von ihm nicht kennst. #sprecher:erzaehler
 Ich war dort. Ich stand in der dritten Reihe. #sprecher:ambrose #stimmung:stolz #musik:ambrose.walzer
@@ -257,16 +257,16 @@ Darin steht eine Partie, Zug für Zug: Paulsen gegen Morphy. #sprecher:erzaehler
 
 === programmheft_danach ===
 {not erinnerungNewYorkBestanden:
-    Das Programmheft liegt aufgeschlagen. Die Züge warten. #sprecher:erzaehler
+    Das Heft liegt aufgeschlagen. Die Züge warten. #sprecher:erzaehler
     -> END
 }
 {newYorkBesprochen:
-    Das Programmheft. Die Ecken sind weich vom Anfassen. #sprecher:erzaehler
+    Das Heft vom Kongress. Die Ecken sind weich vom Anfassen. #sprecher:erzaehler
     -> END
 }
 ~ newYorkBesprochen = true
 {not ambroseDa():
-    Morphy opfert die Dame, und du vergisst zu atmen. Du legst das Heft zurück in den Karton. #sprecher:erzaehler #musik:aus
+    Morphy opfert die Dame, und du vergisst zu atmen. Du legst das Heft zurück auf den Lesetisch. #sprecher:erzaehler #musik:aus
     -> END
 }
 Er opferte seine Dame, und ich vergaß zu atmen. Dreihundert Leute, und man hätte eine Nadel fallen hören. #sprecher:ambrose #stimmung:stolz #musik:aus #pause:2
@@ -293,7 +293,7 @@ Das ist Schach. Nicht dieses Zählen. #sprecher:ambrose #stimmung:laechelt
 ~ ambroseNenntNamen = true
 // Spieltest Akt 1 (7.12.2026, Bündel 3): „Sieben Mal“ passte nur um sieben; die Uhr schlägt nach der Spieluhr.
 Über dir schlägt die Uhr. Du zählst nicht mit. #sprecher:erzaehler #klang:turmuhr #musik:aus
-Du legst das Programm zurück, die Zeitung obenauf. #sprecher:erzaehler
+Du legst das Heft zurück auf den Lesetisch und die Zeitung in den Karton. #sprecher:erzaehler
 Als du den Deckel schließen willst, sagt er: #sprecher:erzaehler
 {held}. #sprecher:ambrose #stimmung:nachdenklich #pause:2
 // Nach Akt 1 nennt er den Namen auch anderswo (riverton-aussen; Prüfrunde 25.12.2026, N38).

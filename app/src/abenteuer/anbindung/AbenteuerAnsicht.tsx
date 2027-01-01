@@ -49,6 +49,7 @@ import { useSpieltexte } from "../texte/useSpieltexte";
 import { nurSpiel } from "../../pwa/fassung";
 import { Neuigkeitenfenster } from "../../ui/komponenten/neuigkeiten/Neuigkeitenfenster";
 import { useAbenteuerstand, useAppdienste } from "./dienste";
+import { Symbol } from "../ui/Symbol";
 import { Spielmenue } from "./Spielmenue";
 import { DatenUndRechtliches } from "./DatenUndRechtliches";
 import { Erfolgsfenster } from "./Erfolgsfenster";
@@ -304,7 +305,7 @@ export function AbenteuerAnsicht({ wert }: { readonly wert: string | null }) {
           data-testid="abenteuer-menueknopf"
           onClick={() => setzeMenue(true)}
         >
-          ☰
+          <Symbol name="menue" />
         </button>
       )}
       {inWelt ? (

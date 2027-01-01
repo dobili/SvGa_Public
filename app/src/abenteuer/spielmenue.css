@@ -1,0 +1,274 @@
+/*
+ * Spielmenü (anbindung/Spielmenue.tsx, Wunsch des Autors, 28.12.2026, Richtung B): Kacheln mit Symbol
+ * und ein bis zwei Wörtern, Einstellungen als Zeilen mit Schalter, Regler oder Bild, Erklärungen hinter ⓘ.
+ */
+.abenteuer-pause-kopf {
+  display: flex;
+  align-items: center;
+  gap: var(--raster);
+  min-height: 44px;
+}
+
+.abenteuer-pause-kopf h2 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.abenteuer-infoknopf {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.abenteuer-infoknopf:focus-visible {
+  outline: var(--spiel-pixel) solid var(--spiel-gold-tief);
+}
+
+.abenteuer-kacheln {
+  display: grid;
+  /* So viele Spalten, wie ganze Wörter Platz haben: große Schrift am schmalen Handy nur eine. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.8em), 1fr));
+  gap: var(--raster);
+}
+
+.bildschirm-abenteuer .abenteuer-kachel {
+  min-height: 84px;
+  padding: var(--raster) calc(var(--raster) / 2);
+}
+
+.abenteuer-kachel-inhalt {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--raster) / 2);
+  overflow-wrap: break-word;
+}
+
+.abenteuer-kachel:disabled .spielsymbol {
+  opacity: 0.45;
+}
+
+.abenteuer-kachelsatz {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.abenteuer-kachelsatz:empty {
+  display: none;
+}
+
+.abenteuer-weiterspielen-inhalt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--raster);
+}
+
+/* Eine Zeile: Symbol, Name, ⓘ, Bedienteil; darunter die aufgeklappte Erklärung. */
+.abenteuer-menuezeile {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap; /* passt das Bedienteil nicht neben das längste Wort, steht es darunter */
+  align-items: center;
+  gap: calc(var(--raster) / 2) var(--raster);
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  padding: calc(var(--raster) / 2) 0;
+  border: 0;
+  border-bottom: 2px solid var(--spiel-pergament);
+  color: var(--navy);
+}
+
+.abenteuer-menuezeile-name {
+  flex: 1 1 min-content;
+  min-width: min-content;
+  font-weight: 600;
+  text-align: left;
+}
+
+.abenteuer-menuezeile-info {
+  flex: 1 1 100%;
+  margin: 0;
+  padding: var(--raster);
+  background: var(--spiel-pergament);
+  font-size: 0.95em;
+}
+
+.abenteuer-menuezeile-info > p {
+  margin: 0;
+}
+
+.abenteuer-menuezeile-info > p + p {
+  margin-top: var(--raster);
+}
+
+.abenteuer-menuezeile-info[hidden] {
+  display: none;
+}
+
+.abenteuer-menuezeile-knopf {
+  width: 100%;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.abenteuer-menuezeile-knopf:focus-visible {
+  outline: var(--spiel-pixel) solid var(--spiel-gold-tief);
+}
+
+.abenteuer-menuezeile-knopf small {
+  color: var(--navy);
+}
+
+.abenteuer-pause > .abenteuer-menuezeile:last-child {
+  border-bottom: 0;
+}
+
+/* Lautstärke: gefüllter Balken mit eckigem Griff. */
+.abenteuer-lautstaerke {
+  flex: 0 1 clamp(5.5rem, 33vw, 14rem);
+  min-width: 5.5rem;
+  margin-left: auto;
+  height: 44px;
+  accent-color: var(--spiel-gold);
+  cursor: pointer;
+}
+
+/* Pixelschalter: Kasten mit Griff, an ist er golden und der Griff rechts. */
+.abenteuer-schalter {
+  position: relative;
+  flex: none;
+  width: 60px;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.abenteuer-schalter::before {
+  content: "";
+  position: absolute;
+  inset: 9px 3px;
+  background: #c9bfa8;
+  box-shadow: 0 0 0 var(--spiel-pixel) var(--spiel-navy);
+}
+
+.abenteuer-schalter::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 3px;
+  width: 24px;
+  height: 26px;
+  background: var(--spiel-creme);
+  box-shadow: 0 0 0 var(--spiel-pixel) var(--spiel-navy);
+}
+
+.abenteuer-schalter:checked::before {
+  background: var(--spiel-gold);
+}
+
+.abenteuer-schalter:checked::after {
+  left: 33px;
+  background: var(--spiel-navy);
+}
+
+.abenteuer-schalter:focus-visible {
+  outline: var(--spiel-pixel) solid var(--spiel-gold-tief);
+}
+
+/* Joystick links oder rechts als Handybild; die Wahl hat einen goldenen Rahmen und einen Haken. */
+.abenteuer-joystickwahl legend {
+  float: left;
+  flex: 1 1 6em;
+  min-width: min-content;
+  padding: 0;
+  font-weight: 600;
+}
+
+.abenteuer-bildwahl {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 48px;
+  margin: var(--spiel-pixel);
+  background: var(--spiel-creme);
+  box-shadow: 0 0 0 2px #c9bfa8;
+  cursor: pointer;
+}
+
+.abenteuer-bildwahl input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.abenteuer-bildwahl:has(:checked) {
+  background: var(--spiel-gold);
+  box-shadow: 0 0 0 var(--spiel-pixel) var(--spiel-navy);
+}
+
+.abenteuer-bildwahl:has(:focus-visible) {
+  outline: var(--spiel-pixel) solid var(--spiel-gold-tief);
+  outline-offset: var(--spiel-pixel);
+}
+
+/* Quer: drei Kacheln nebeneinander, das Symbol neben dem Wort, das Fenster beginnt weiter oben. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .abenteuer-pause {
+    inset-block-start: calc(var(--raster) * 2);
+    max-height: calc(var(--welt-hoehe) - var(--raster) * 4);
+  }
+
+  .abenteuer-kacheln {
+    grid-template-columns: repeat(auto-fit, minmax(max(9.2em, 30%), 1fr));
+  }
+
+  .bildschirm-abenteuer .abenteuer-kachel {
+    min-height: 56px;
+    padding-block: 4px;
+  }
+
+  .abenteuer-kachel-inhalt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--raster);
+  }
+
+  .abenteuer-weiterspielen {
+    min-height: 48px;
+  }
+}
+
+/* Sehr flach (568 × 320): kleinste Tippfläche, damit beide Kachelreihen ohne Rollen im Bild stehen. */
+@media (orientation: landscape) and (max-height: 340px) {
+  .bildschirm-abenteuer .abenteuer-pause {
+    inset-block-start: var(--raster);
+    max-height: calc(var(--welt-hoehe) - var(--raster) * 2);
+    gap: 4px;
+    padding-block: var(--raster);
+  }
+
+  .bildschirm-abenteuer .abenteuer-kachel,
+  .bildschirm-abenteuer .abenteuer-weiterspielen {
+    min-height: 44px;
+  }
+}

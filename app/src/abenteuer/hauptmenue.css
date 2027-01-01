@@ -71,11 +71,25 @@
 
 /* Fortsetzen: Figur links, drei Zeilen rechts. */
 .abenteuer-fortsetzen {
+  padding: var(--raster) calc(var(--raster) * 2);
+  text-align: left;
+}
+
+.abenteuer-fortsetzen-inhalt {
   display: flex;
   align-items: center;
   gap: calc(var(--raster) * 1.5);
-  padding: var(--raster) calc(var(--raster) * 2);
-  text-align: left;
+}
+
+/* Mit großer Schrift auf schmalen Handys rückt der Text unter das Porträt, statt aus dem Knopf zu
+   ragen: Er bricht um, sobald sein längstes Wort daneben keinen Platz hat. */
+.abenteuer-fortsetzen-inhalt {
+  flex-wrap: wrap;
+}
+
+.abenteuer-fortsetzen-inhalt > .abenteuer-platz-text {
+  flex: 1 1 0;
+  min-width: min-content;
 }
 
 .abenteuer-fortsetzen strong {
@@ -217,6 +231,10 @@
     /* „safe“: Ist die Knopfspalte höher als der Bildschirm, beginnt sie oben, statt oben über den
        Rand zu ragen, wohin man nicht rollen kann (quer lag „Fortsetzen“ halb über dem oberen
        Rand, Durchsicht der Oberflächen 6.12.2026). */
+    /* Zeilen so hoch wie ihr Inhalt: Mit „auto“ zählt für die Zeile nur die Mindesthöhe des Knopfs
+       (44 px); war der Bildschirm zu flach (568 × 320), wuchs sie in Safari nicht darüber hinaus, und
+       der Text von „Fortsetzen“ ragte heraus (WebKit-Lauf in Actions, 28.12.2026). */
+    grid-auto-rows: max-content;
     align-content: safe center;
     column-gap: calc(var(--raster) * 3);
     width: min(100%, 52rem);
@@ -253,6 +271,27 @@
     display: grid;
     padding: var(--spiel-pixel);
     grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  }
+}
+
+/* Kleinstes Handy quer (568 × 320): Text und Porträt passen nur mit kleinerem Rand und kleinerer
+   Schrift nebeneinander. */
+@media (orientation: landscape) and (max-height: 340px) {
+  .abenteuer-fortsetzen {
+    padding-inline: var(--raster);
+  }
+
+  .abenteuer-fortsetzen-inhalt {
+    flex-wrap: nowrap;
+    gap: var(--raster);
+  }
+
+  .abenteuer-fortsetzen-inhalt > .abenteuer-platz-text {
+    min-width: 0;
+  }
+
+  .abenteuer-fortsetzen strong {
+    font-size: 1em;
   }
 }
 

@@ -42,7 +42,7 @@ VAR versoehnungGesehen = false
     Someone has drawn a tiny pencil cross next to Lagos on the globe. #sprecher:erzaehler
 - else:
     ~ angesehenGlobus = true
-    An old globe with yellowed oceans. Some of the countries on it don't exist anymore. #sprecher:erzaehler
+    An old globe. Some of the countries on it don't exist anymore. #sprecher:erzaehler
     {ambroseDa():
         I'm looking for New Orleans. There. #sprecher:ambrose #stimmung:froh
         It's still there. #sprecher:ambrose #stimmung:froh
@@ -55,7 +55,7 @@ VAR versoehnungGesehen = false
     The “Please whisper” sign hangs crooked. Maybe someone laughed too loud. #sprecher:erzaehler
 - else:
     ~ angesehenSchildFluestern = true
-    A small sign hangs next to the window: “Please whisper.” #sprecher:erzaehler
+    A small sign hangs on the front of the desk: “Please whisper.” #sprecher:erzaehler
     {ambroseDa():
         Whispering. That I can do. #sprecher:ambrose #stimmung:laechelt
         You're the only one who can hear me anyway. #sprecher:ambrose #stimmung:laechelt
@@ -82,7 +82,7 @@ VAR versoehnungGesehen = false
     The basement door stays shut. Behind it, something drips quietly. #sprecher:erzaehler
 - else:
     ~ angesehenKellertuer = true
-    A heavy door with a rusty bolt. A note says: “Heating and storage. Key with the janitor.” #sprecher:erzaehler
+    A heavy door with a rusty bolt. A note says: “Heating and storage. Ask the janitor for the key.” #sprecher:erzaehler
     Locked. #sprecher:erzaehler
 }
 -> END
@@ -133,10 +133,10 @@ VAR versoehnungGesehen = false
 
 === automat ===
 {angesehenAutomat:
-    A gumball has been stuck in the machine for weeks. Mr. Boateng calls it “the monument.” #sprecher:erzaehler
+    A can has been stuck in the machine for weeks. Mr. Boateng calls it “the monument.” #sprecher:erzaehler
 - else:
     ~ angesehenAutomat = true
-    A machine for detergent and gum. One gumball costs one coin. #sprecher:erzaehler
+    A soda machine. One can costs one coin. #sprecher:erzaehler
     {ambroseDa():
         One coin, one ball. No thanks, no word. Strange. #sprecher:ambrose #stimmung:nachdenklich
     }

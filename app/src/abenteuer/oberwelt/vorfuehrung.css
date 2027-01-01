@@ -41,7 +41,7 @@
 /* Fester Platz für den Erklärtext: Die Knöpfe darunter springen nicht von Zug zu Zug. */
 .abenteuer-vorfuehrung-seite > .abenteuer-vorfuehrung-satz {
   min-height: var(--vf-text);
-  margin: var(--raster) 0;
+  margin: calc(var(--raster) * 1.5) 0 var(--raster);
 }
 
 .abenteuer-vorfuehrung-seite > .abenteuer-vorfuehrung-steuer,

@@ -223,7 +223,7 @@ Vor dem Schachtisch liegen zwei Schlafsäcke, ein grüner und ein grauer. #sprec
 Juno gähnt, bevor du die Schuhe aus hast. #sprecher:erzaehler #schwenk:held
 Durch die hohen Fenster fällt Mondlicht. Juno schläft schon im grünen Schlafsack, eine Hand auf dem Kissen. #sprecher:erzaehler #szenenbild:lesesaalNacht
 Über euch tickt die Uhr im Türmchen. Dann hörst du nichts mehr. #sprecher:erzaehler #pause:2
-Am Morgen fällt Licht durch die hohen Fenster. Draußen hupt ein Bus. #sprecher:erzaehler #szenenbild:aus #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
+Am Morgen fällt Licht herein. Draußen hupt ein Bus. #sprecher:erzaehler #szenenbild:aus #uhr:morgen #licht:tag #klang:bus_hupe #musik:karte
 Das Team! #sprecher:juno #stimmung:froh
 -> END
 
@@ -377,7 +377,7 @@ Du guckst schon den ganzen Tag so, als müsstest du mit jemandem reden. #spreche
 === okafor_alltag ===
 {
 - not erzaehlung1858Gesehen:
-    Der Karton mit den Jahren 1850 bis 1859 steht unten im Archiv. Schau ruhig hinein. #sprecher:okafor #stimmung:neutral
+    Der Karton mit der Aufschrift „1850“ steht unten im Archiv. Schau ruhig hinein. #sprecher:okafor #stimmung:neutral
 - abschiedGesehen:
     {~Deine Partien aus der Arena liegen jetzt vorn im Ordner.|Wer ehrlich spielt, kann jeden Zug erklären. Erklär mir einen, ich habe Zeit.|Hier steht immer noch kein Bildschirm. Und dein Stuhl steht noch da, wo er stand.} #sprecher:okafor #stimmung:laechelt
 - tiefpunktGesehen:
@@ -673,7 +673,7 @@ Keiner sagt, wer gewinnt. #sprecher:erzaehler
 -> zwillinge_drinnen_wahl
 
 === zwillinge_d ===
-Jonah sitzt im Club am Brett, gegen Dex. Ivy sitzt daneben und liest. #sprecher:erzaehler
+Jonah sitzt am langen Tisch vor einem Brett. Ivy sitzt am anderen und liest. #sprecher:erzaehler
 Wir streiten nicht mehr. Es ist furchtbar. #sprecher:ivy #stimmung:bitter
 -> zwillinge_drinnen_wahl
 
@@ -816,7 +816,7 @@ Deine Nadel ist noch bei Mrs. Okafor. Hol sie dir ab. #sprecher:erzaehler
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === okafor_unterwegs ===
-{ablauf == "nacht": Mrs. Okafor sitzt noch draußen auf der Stammbank, das Buch zugeklappt, und sieht zu den dunklen Fenstern der Bibliothek hinauf.|Mrs. Okafor sitzt draußen auf einer Bank, ein Buch auf dem Schoß, und hebt nur kurz den Blick.} #sprecher:erzaehler
+{ablauf == "nacht": Mrs. Okafor sitzt noch draußen auf der Baumstammbank, das Buch zugeklappt, und sieht zu den dunklen Fenstern der Bibliothek hinauf.|Mrs. Okafor sitzt draußen auf einer Bank, ein Buch auf dem Schoß, und hebt nur kurz den Blick.} #sprecher:erzaehler
 // Spieltest Akt 1 (7.12.2026, Bündel 4): „Die Bibliothek ist zu“ stimmte nicht, die Tür ist immer offen.
 {ablauf == "nacht":Die Bücher schlafen schon. Ich nie ganz.|Drinnen findet mich jeder. Hier draußen nur, wer mich sucht.} #sprecher:okafor #stimmung:laechelt
 -> END

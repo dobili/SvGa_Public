@@ -6,8 +6,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   ladeMaiaImHintergrund,
   maiaImHintergrundAus,
+  maiaOhnePlatz,
   mitMaiaPflicht,
   TESTSCHALTER_OHNE_MAIA,
+  vergissMaiaVorgang,
   type Maiazugriff,
 } from "./maiapflicht";
 
@@ -89,6 +91,27 @@ describe("ladeMaiaImHintergrund", () => {
     const kaputt = { ...zugriff(false), lade: vi.fn(() => Promise.reject(new Error("Netz"))) };
     vi.spyOn(console, "warn").mockImplementation(() => undefined);
     expect(await ladeMaiaImHintergrund(() => undefined, kaputt)).toBe(false);
+  });
+});
+
+describe("Maia ohne Platz oder hängend (28.12.2026)", () => {
+  it("merkt sich den vollen Speicher und vergisst ihn beim nächsten Versuch", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const voll = new DOMException("voll", "QuotaExceededError");
+    const maia = { ...zugriff(false), lade: vi.fn(() => Promise.reject(voll)) };
+    expect(await ladeMaiaImHintergrund(() => undefined, maia)).toBe(false);
+    expect(maiaOhnePlatz()).toBe(true);
+    expect(await ladeMaiaImHintergrund(() => undefined, zugriff(false))).toBe(true);
+    expect(maiaOhnePlatz()).toBe(false);
+  });
+
+  it("beginnt nach einem hängenden Vorgang neu", async () => {
+    const haengt = { ...zugriff(false), lade: vi.fn(() => new Promise<void>(() => undefined)) };
+    void ladeMaiaImHintergrund(() => undefined, haengt);
+    vergissMaiaVorgang();
+    const maia = zugriff(false);
+    expect(await ladeMaiaImHintergrund(() => undefined, maia)).toBe(true);
+    expect(maia.lade).toHaveBeenCalledOnce();
   });
 });
 

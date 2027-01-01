@@ -7,9 +7,24 @@
 const ZEICHEN =
   /\s*(\(|\)|==|!=|>=|<=|>|<|"[^"]*"|-?\d+(?:\.\d+)?|[A-Za-z_][A-Za-z0-9_]*)/y;
 const VERGLEICHE = ["==", "!=", ">=", "<=", ">", "<"];
+const SPRACHE = new Set(["und", "oder", "nicht", "wahr", "true", "falsch", "false"]);
 const WORTWERTE = { wahr: true, true: true, falsch: false, false: false };
 
+/** Zerlegte Bedingungen: Eine Simulation fragt dieselben Texte millionenfach. */
+const ZERLEGT = new Map();
+
+/** Die Zeichen einer Bedingung, je Text einmal zerlegt; die Liste wird nur gelesen. */
 function zerlege(text) {
+  if (!ZERLEGT.has(text)) ZERLEGT.set(text, zerlegeNeu(text));
+  return ZERLEGT.get(text);
+}
+
+/** Alle Namen einer Bedingung. Beispiel: „a >= 1 und nicht b“ → [„a“, „b“]. */
+function namenIn(text) {
+  return zerlege(text).filter((z) => /^[A-Za-z_]/.test(z) && !SPRACHE.has(z));
+}
+
+function zerlegeNeu(text) {
   const zeichen = [];
   ZEICHEN.lastIndex = 0;
   while (ZEICHEN.lastIndex < text.length) {
@@ -91,4 +106,4 @@ function erfuellt(text, variablen) {
   return w;
 }
 
-module.exports = { erfuellt };
+module.exports = { erfuellt, namenIn };

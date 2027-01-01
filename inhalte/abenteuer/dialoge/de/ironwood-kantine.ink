@@ -851,7 +851,7 @@ Schicht ist vorbei. {kaufGesehen:Nachher räume ich noch auf.|Die Kantine kriegt
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === hank_unterwegs ===
-Hank sitzt allein auf einer Bank am Bahnsteig und schiebt mit dem Daumen eine Figur über sein Knie. #sprecher:erzaehler
+Hank sitzt auf einer Bank am Bahnsteig und schiebt mit dem Daumen eine Figur über sein Knie. #sprecher:erzaehler
 Feierabend. #sprecher:hank #stimmung:neutral
 -> END
 
@@ -860,7 +860,7 @@ Feierabend. #sprecher:hank #stimmung:neutral
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === priya_unterwegs ===
-Priya sitzt auf einer Bank am Bahnsteig, den Bauhelm neben sich, und zeichnet eine Brücke ins Notizbuch. #sprecher:erzaehler
+Priya sitzt auf einer Bank am Bahnsteig und zeichnet eine Brücke ins Notizbuch. #sprecher:erzaehler
 Feierabend. Die Statik rechnet trotzdem weiter, im Kopf. #sprecher:priya #stimmung:laechelt
 -> END
 

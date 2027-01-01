@@ -491,12 +491,12 @@ And now I'll show you where the trap comes from. Légal set it in Paris around 1
 
 === wanderer_erstes ===
 ~ wandererGetroffen = true
-A man with a yellow backpack sits on the bench by the path, counting paper. #sprecher:erzaehler
-My collection. Old sheets with positions; on every path the wind took one from me – I'm missing thirteen. #sprecher:wanderer #stimmung:nachdenklich
+A man with a yellow backpack sits on the bench by the path, counting the pages in his book. #sprecher:erzaehler
+My old chess book. It's falling apart, and on every path the wind took a page from me. Thirteen are missing. #sprecher:wanderer #stimmung:nachdenklich
 -> END
 
 === wanderer_seiten ===
-{not wandererGetroffen: A man with a yellow backpack sits on the bench by the path, counting paper. Then he sees what you have in your hand. #sprecher:erzaehler}
+{not wandererGetroffen: A man with a yellow backpack sits on the bench by the path, counting the pages in his book. Then he sees what you have in your hand. #sprecher:erzaehler}
 ~ wandererGetroffen = true
 ~ wandererSeitenZurueck = buchseiten
 You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wanderer #stimmung:ueberrascht
@@ -506,7 +506,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     ~ wandererSeite00Gelesen = true
     {
     - kommentiert < WANDERER_KOMMENTARE:
-        The one from the ditch by the country road. It was the first to fly off, just past Maple Falls. #sprecher:wanderer #stimmung:laechelt
+        The one from the grass by the country road. It was the first to fly off, just past Maple Falls. #sprecher:wanderer #stimmung:laechelt
         Everything is still in its place. From here, every game is possible. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite00
         ~ kommentiert = kommentiert + 1
     - else:
@@ -650,7 +650,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
     I'll read the others later, in peace. #sprecher:wanderer #stimmung:laechelt
 }
 {buchseiten >= 13:
-    All thirteen. Now I'll have them bound. #sprecher:wanderer #stimmung:laechelt
+    All thirteen. Now I'll have them bound back in. #sprecher:wanderer #stimmung:laechelt
     Come visit me on the plaza in front of the Capital Arena. #sprecher:wanderer #stimmung:laechelt
 - else:
     {buchseiten} of 13. The rest are still somewhere between here and Maple Falls. #sprecher:wanderer #stimmung:laechelt
@@ -658,7 +658,7 @@ You've got my pages! Wait, I'll smooth them out, every single one. #sprecher:wan
 -> END
 
 === wanderer_danach ===
-{~Every page took its own path. I should have tied them down.|I collect positions someone wrote down somewhere. Each one meant something to someone.|The wind here is friendlier. It only takes hats.} #sprecher:wanderer #stimmung:laechelt
+{~Every page took its own path. I should have tied them down.|I've been carrying that book around for years. Every page has a position that means something to me.|The wind here is friendlier. It only takes hats.} #sprecher:wanderer #stimmung:laechelt
 {wandererSeitenZurueck < 13: There were thirteen, and I have {wandererSeitenZurueck} of them back. {wandererSeitenZurueck == 12:The last one is still|The rest are} along the roads between the towns, wherever the wind set {wandererSeitenZurueck == 12:it|them} down. #sprecher:wanderer #stimmung:nachdenklich}
 -> END
 

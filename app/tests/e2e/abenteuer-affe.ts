@@ -194,7 +194,7 @@ interface Knopf {
 }
 
 /** Knöpfe, die ein Affe nicht drücken soll: Paket löschen, Spielstand löschen (Ladeliste), Testhilfe. */
-const VERBOTEN = /Spielpaket vom Gerät löschen|Ja, löschen/;
+const VERBOTEN = /Spielpaket löschen|Ja, löschen/;
 
 /** Alle sichtbaren, freien Knöpfe, die oben liegen (der Finger träfe sie wirklich). */
 export async function sichtbareKnoepfe(seite: Page): Promise<Knopf[]> {
@@ -432,6 +432,9 @@ export async function findeAusweg(seite: Page, frist = 90_000): Promise<void> {
     // Das Spielmenü liegt über allem: zuerst schließen.
     const menue = seite.getByTestId("abenteuer-menue");
     if (await menue.isVisible().catch(() => false)) {
+      // Auf einer Unterseite (Einstellungen, Hilfe) erst zurück zu den Kacheln.
+      const zurueck = menue.getByTestId("abenteuer-menue-zurueck");
+      if (await zurueck.isVisible()) await zurueck.click({ timeout: 2000 }).catch(() => null);
       await menue
         .getByRole("button", { name: "Weiterspielen" })
         .click({ timeout: 2000 })

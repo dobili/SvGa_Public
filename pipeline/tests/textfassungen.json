@@ -58,7 +58,7 @@
     "vars": {
       "junoGetroffen": true
     },
-    "sagt": ["älter als Juno, und schraubt"]
+    "sagt": ["älter als Juno, neben einem Fahrrad"]
   },
   {
     "fund": "12 Carla im Club",
@@ -180,7 +180,7 @@
       "ankunftCedarCreekGesehen": true
     },
     "sagt": ["nur samstags"],
-    "sagt_nicht": ["biegt gerade um die Ecke"]
+    "sagt_nicht": ["kommt gerade die Straße herunter"]
   },
   {
     "fund": "15 Bus am Samstag",
@@ -190,7 +190,7 @@
       "ankunftCedarCreekGesehen": true,
       "nachtImLesesaal": true
     },
-    "sagt": ["biegt gerade um die Ecke"]
+    "sagt": ["kommt gerade die Straße herunter"]
   },
   {
     "fund": "17 Ambrose an der Haltestelle",

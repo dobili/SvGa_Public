@@ -9,7 +9,9 @@
  * abenteuersteuerkreuzquer) und gehen mit der Datensicherung mit; AbenteuerAnsicht schreibt sie als
  * data-steuerkreuz und data-steuerkreuz-quer an die Ansicht, die Lage der Knöpfe regelt
  * bedienung.css, die Ränder der Kamera oberwelt/joystickseite.ts.
- * Abhängigkeiten: app/einstellungen.ts, i18n.
+ * Seit 28.12.2026 zwei Handybilder je Lage statt vier Optionszeilen; den vollen Satz („Joystick rechts,
+ * Aktionsknopf links“) hören Vorleseprogramme.
+ * Abhängigkeiten: app/einstellungen.ts, i18n, ui/Symbol.tsx.
  */
 import {
   aendereEinstellungen,
@@ -17,8 +19,9 @@ import {
   type Steuerkreuzseite,
 } from "../../app/einstellungen";
 import { t } from "../../i18n/sprache";
+import { Symbol } from "../ui/Symbol";
 
-const SEITEN: readonly Steuerkreuzseite[] = ["rechts", "links"];
+const SEITEN: readonly Steuerkreuzseite[] = ["links", "rechts"];
 
 /** Die Einstellung je Lage des Handys und ihre Kennung in den Testnamen. */
 const LAGEN = [
@@ -26,23 +29,28 @@ const LAGEN = [
   { lage: "quer", feld: "abenteuersteuerkreuzquer", kennung: "abenteuer-steuerkreuz-quer" },
 ] as const;
 
-/** Je zwei Wahlknöpfe „Joystick rechts“ und „Joystick links“ für Hoch- und Querformat. */
+/** Je Lage des Handys zwei Bilder: Joystick links oder rechts. */
 export function Steuerkreuzwahl() {
   const einstellungen = useEinstellungen();
   return LAGEN.map(({ lage, feld, kennung }) => (
-    <fieldset key={lage} className="abenteuer-ton" data-testid={`${kennung}wahl`}>
+    <fieldset
+      key={lage}
+      className="abenteuer-menuezeile abenteuer-joystickwahl"
+      data-testid={`${kennung}wahl`}
+    >
       <legend>{t(`abenteuer.steuerkreuz.titel.${lage}`)}</legend>
       {SEITEN.map((seite) => (
-        <label key={seite} className="abenteuer-tonregler">
+        <label key={seite} className="abenteuer-bildwahl">
           <input
             type="radio"
             name={kennung}
             value={seite}
             checked={einstellungen[feld] === seite}
+            aria-label={t(`abenteuer.steuerkreuz.${seite}`)}
             data-testid={`${kennung}-${seite}`}
             onChange={() => aendereEinstellungen({ [feld]: seite })}
           />
-          {t(`abenteuer.steuerkreuz.${seite}`)}
+          <Symbol name={lage === "hoch" ? `joystick${seite}` : `joystick${seite}quer`} />
         </label>
       ))}
     </fieldset>

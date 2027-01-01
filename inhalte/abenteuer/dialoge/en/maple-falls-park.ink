@@ -96,7 +96,7 @@ VAR ambroseSprichtWieder = false
 // {held} (Entscheidung mittel-1: ein Schulkind; das „Sie“ klang fremd). Park: Rollen auf Beton,
 // Enten, der Wasserfall lauter als in der Stadt.
 ~ abernathyGetroffen = true
-From here you can see the waterfall properly for the first time, a white ribbon between the trees. #sprecher:erzaehler #schwenk:mf12WasserfallBand
+From here you can see the waterfall properly for the first time, a white ribbon in the gray cliff. #sprecher:erzaehler #schwenk:mf12WasserfallBand
 On the next bench a very old man is patting down his pockets. A thermos stands beside him. #sprecher:erzaehler #schwenk:abernathy
 But I had … no, those are my glasses. The board, the board! #sprecher:abernathy #stimmung:ueberrascht
 Abernathy, delighted to meet you. Formerly a librarian, nowadays a searcher for things. #sprecher:abernathy #stimmung:laechelt
@@ -399,7 +399,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     Today is Friday. The way back is on foot again, along the river. #sprecher:erzaehler
     -> END
 - else:
-    The bus to Cedar Creek is just turning the corner to the stop. The driver nods to you. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle #fahrzeug:bus>ankunft
+    The bus to Cedar Creek is just coming down the street and pulls up. The driver nods to you. #sprecher:erzaehler #klang:bus #schwenk:bushaltestelle #fahrzeug:bus>ankunft
 }
 * [Get on]
     {
@@ -427,7 +427,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     {~Well, back again? Fresh cards just came in, and lemonade, in case Jo's thirsty again.|Welcome back. For coins you can get almost anything here, except victories.} #sprecher:patel #stimmung:laechelt
 - else:
     ~ patelGetroffen = true
-    A little sales cart with a colorful awning. Behind the hatch a man is sorting magazines; comics and bottles of lemonade sit on the counter. #sprecher:erzaehler
+    A little vending cart with a colorful awning. Behind the counter a man is sorting magazines; comics and bottles of lemonade are set out in front of him. #sprecher:erzaehler
     Welcome to Patel's! Newspapers, lemonade and chess cards for the road. #sprecher:patel #stimmung:froh
     // Karten als Sammelbilder (Wunsch des Autors, 3.12.2026): eine alte Serie, noch heute gedruckt.
     The chess cards are an ancient series. They still print it, and people still collect it. #sprecher:patel #stimmung:laechelt
@@ -486,7 +486,7 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
 // selbst erneuert; dann Aussicht auf den Wasserfall und die Initialen im Geländer (Album).
 === steg ===
 {nadelMapleFalls < 1:
-    Red-and-white tape in front of the boardwalk. A town sign: “Boardwalk rotten, being replaced.” #sprecher:erzaehler
+    A red-and-white barrier in front of the dock. “CLOSED,” says the town sign, and in small print below: “Dock rotten, being replaced.” #sprecher:erzaehler
     Beneath it someone has written in ballpoint: “The town has no money.” #sprecher:erzaehler
     -> END
 }
@@ -494,12 +494,12 @@ She laughs, short and rough, and tosses you the empty bottle. #sprecher:erzaehle
     -> steg_aussicht
 }
 ~ stegNeuGesehen = true
-The tape is gone. The boards are new and smell of resin. #sprecher:erzaehler
+The barrier is gone. The boards are new and smell of resin; only the railing is still the old one. #sprecher:erzaehler
 A note on the post: “For trophies I'll build anything. Pratt.” #sprecher:erzaehler
 -> steg_aussicht
 
 === steg_aussicht ===
-From the end of the boardwalk you can see the little waterfall behind the maples. #sprecher:erzaehler #schwenk:mf12WasserfallBand
+From the end of the dock you can see the little waterfall, white between the gray rocks. #sprecher:erzaehler #schwenk:mf12WasserfallBand
 {initialenGefunden:
     -> END
 }
@@ -523,7 +523,7 @@ Someone has carved letters into the railing: “M. W. + E. C. 1952.” #sprecher
     }
     -> END
 - else:
-    Past the bridge a fallen cedar lies across the path. You can't get any further from here. #sprecher:erzaehler
+    A little way past the bridge, among the first trees, a fallen cedar lies across the path. You can't get past it. #sprecher:erzaehler
     Someone will have to haul the trunk away with a rope and pulley. Maybe someone in Cedar Creek needs wood. #sprecher:erzaehler
     -> END
 }
@@ -550,7 +550,7 @@ Someone has carved letters into the railing: “M. W. + E. C. 1952.” #sprecher
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === bibliothekar_unterwegs ===
-{ablauf == "nacht": In the diner Mr. Abernathy sits at a round table, reading a book without a cover.|Mr. Abernathy sits on a bench in the park, his thermos beside him, reading.} #sprecher:erzaehler
+{ablauf == "nacht": In the diner Mr. Abernathy sits at a round table, reading a book without a cover.|Mr. Abernathy sits on a bench in the park, reading. He has forgotten his thermos again.} #sprecher:erzaehler
 Reading is a kind of searching too. Just sitting down. #sprecher:abernathy #stimmung:laechelt
 -> END
 
@@ -559,7 +559,7 @@ Reading is a kind of searching too. Just sitting down. #sprecher:abernathy #stim
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === skater_jo_unterwegs ===
-{hierKarte == "mapleFalls.diner": Jo sits in the diner, the board under her chair, eating fries one at a time.|Jo sits on a bench at the edge of the park, the board across her knees, tightening an axle.} #sprecher:erzaehler
+{hierKarte == "mapleFalls.diner": Jo sits in the diner, the board under her chair, eating fries one at a time.|Jo sits on the long bench in the park, spinning a wheel between her fingers.} #sprecher:erzaehler
 {tageszeit == "tag":Lunch break for the wheels. Back at it soon.|Quitting time for the wheels.} #sprecher:skaterJo #stimmung:laechelt
 -> END
 

@@ -28,6 +28,12 @@ Hier stehen:
   (Mrs. Okafor im Archiv blieb nach „Dann nichts mehr“ neben dem Karton). Wer geht, ist die Figur,
   die im Satz genannt ist, sonst bei „Er“, „Sie“, „Ihre“, „Seine“ die zuletzt Sprechende.
 
+- ``begleiter_fort`` (Prüfung 9, **begleiter_poppt**, Befund des Autors 28.12.2026, Ghost Town): Ein
+  ``#gehe`` führt eine Begleitung des Orts (orte.json ``begleiter``) in einen Übergang, und kein
+  späteres ``#gehe`` des Gesprächs holt sie zurück. Sie folgt dem Helden aber weiter und stünde nach
+  dem letzten Satz ohne Auftritt neben ihm (Juno und Mama nach dem Nachtgespräch mit Ambrose). Endet
+  ihre Begleitung in diesem Gespräch (``wenn`` schlägt um, Juno in Silicon Bay), ist sie wirklich fort.
+
 Abhängigkeiten: keine außer der Standardbibliothek; auftritt.py ruft ``beamen`` und ``abgaenge``
 mit seinem Einstieg.
 """
@@ -213,4 +219,29 @@ def abgaenge(e, lage, angaben: dict, namen: dict[str, set[str]], fund, setzt, we
                     continue
                 stelle = f"{e.dialog.partition('.')[0]}.{zeile.knoten}"
                 funde.append(fund("abgang", name, stelle, e.karte, text))
+    return funde
+
+
+def begleiter_fort(e, lage, begleiter: set[str], ausgang, auftraege, fund) -> list:
+    """Prüfung 9: Begleitung geht in einen Übergang und taucht nach dem Gespräch von selbst auf.
+
+    Eingaben: der Einstieg, die Karte, die Kurznamen der Begleitung, die danach noch gilt, die Helfer
+    ``_ausgangsart`` und ``_gehe_auftraege`` aus auftritt.py und die Klasse des Fundes.
+    Beispiel: ``#gehe:juno>saloonTuer`` ohne späteres ``#gehe:juno>held`` → begleiter_poppt.
+    Sonderfall: Reist das Gespräch danach, baut die neue Karte die Begleitung auf: kein Fund.
+    """
+    funde = []
+    for zeile in e.zeilen:
+        for wer, ziel in auftraege(zeile.text):
+            if wer not in begleiter or ausgang(ziel, lage) != "hinein":
+                continue
+            danach = e.danach(zeile)
+            zurueck = any(
+                w == wer and ausgang(z, lage) != "hinein" for d in danach for w, z in auftraege(d.text)
+            )
+            if zurueck or any(REISE.search(d.text) for d in danach):
+                continue
+            stelle = f"{e.dialog.partition('.')[0]}.{zeile.knoten}"
+            text = f"{zeile.text.split(' #')[0].strip()} → {ziel}"
+            funde.append(fund("begleiter_poppt", wer, stelle, e.karte, text))
     return funde

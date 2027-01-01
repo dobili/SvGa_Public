@@ -1,0 +1,13 @@
+/* Ein Symbol vom Bogen (ui/Symbol.tsx): 32 px je Symbol, acht je Reihe, harte Pixelkanten. */
+.spielsymbol {
+  --symbol-seite: calc(32px * var(--symbol-mal, 1));
+  display: block;
+  flex: none;
+  width: var(--symbol-seite);
+  height: var(--symbol-seite);
+  background-repeat: no-repeat;
+  background-position: calc(var(--symbol-spalte) * var(--symbol-seite) * -1)
+    calc(var(--symbol-reihe) * var(--symbol-seite) * -1);
+  background-size: calc(var(--symbol-seite) * 8) auto;
+  image-rendering: pixelated;
+}

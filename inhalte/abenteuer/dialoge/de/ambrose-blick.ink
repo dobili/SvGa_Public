@@ -121,7 +121,7 @@ Es fehlen nur der Rauch, der Kaffee und drei Herren, die alles besser wissen. #s
 
 === blick_mapleFalls_diner_theke ===
 {ambroseFehlt(): -> END}
-Ein Speisewagen ohne Schienen. Er steht einfach da und fährt nirgends hin. #sprecher:ambrose #stimmung:ueberrascht
+Ein Gasthaus, in dem beinahe alles rot ist. Und niemand stört sich daran. #sprecher:ambrose #stimmung:ueberrascht
 Und der Kaffee wird nachgeschenkt, ohne dass man fragt. Dieses Jahrhundert hat auch gute Seiten. #sprecher:ambrose #stimmung:laechelt
 * [Du kannst doch gar nichts trinken. #gedanke]
     Herrje, nein. Aber ich sehe gern zu, wenn es anderen schmeckt. #sprecher:ambrose #stimmung:laechelt
@@ -1158,9 +1158,9 @@ Der Kutscher sitzt vorn links hinter Glas. Dann friert er wenigstens nicht. #spr
 
 === blick_mapleFalls_aussen_lastwagen ===
 {ambroseFehlt(): -> END}
-Hier stand also der Wagen, mit dem ihr gekommen seid. Zehn Räder soll er gehabt haben, sagst du? Zu meiner Zeit hatte ein reicher Mann vier, und zwei davon quietschten. #sprecher:ambrose #stimmung:ueberrascht
+Hier stand also der Wagen, der eure Sachen gebracht hat. Vier Räder und kein einziges Pferd, sagst du? Zu meiner Zeit hatte ein reicher Mann auch vier Räder, und zwei davon quietschten. #sprecher:ambrose #stimmung:ueberrascht
 * [Darin waren alle unsere Sachen. #gedanke]
-    Ein ganzes Leben auf zehn Rädern. Und nichts ist zerbrochen? Dann achte ich den Kutscher. #sprecher:ambrose #stimmung:laechelt
+    Ein ganzes Leben auf vier Rädern. Und nichts ist zerbrochen? Dann achte ich den Kutscher. #sprecher:ambrose #stimmung:laechelt
 * [Das war noch ein kleiner. #gedanke]
     Ein kleiner! Herrje. Dann möchte ich dem großen lieber nicht begegnen. #sprecher:ambrose #stimmung:lacht
 - -> END
@@ -1412,7 +1412,7 @@ Ich musste für jeden Brief zum Postamt laufen. Und dann wieder, um nachzusehen,
 
 === blick_mapleFalls_aussen_spielplatz ===
 {ambroseFehlt(): -> END}
-Ein Gerüst, nur damit Kinder darauf klettern. Und eine Rutsche aus Blech. #sprecher:ambrose #stimmung:ueberrascht
+Ein Gerüst, nur damit Kinder darauf klettern. Und eine Rutsche, blau wie ein Bach, der um die Ecke fließt. #sprecher:ambrose #stimmung:ueberrascht
 Wir hatten dafür Bäume und Dächer, und danach gab es Ärger. #sprecher:ambrose #stimmung:lacht
 * [Bist du oft heruntergefallen? #gedanke]
     Zweimal. Beim zweiten Mal habe ich beschlossen, lieber Schach zu lernen. #sprecher:ambrose #stimmung:lacht

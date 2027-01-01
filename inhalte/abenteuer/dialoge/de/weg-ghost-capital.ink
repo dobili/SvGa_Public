@@ -492,12 +492,12 @@ Und jetzt zeige ich dir, woher die Falle kommt. Légal hat sie um 1750 in Paris 
 
 === wanderer_erstes ===
 ~ wandererGetroffen = true
-Auf der Bank am Weg sitzt ein Mann mit gelbem Rucksack und zählt Papier. #sprecher:erzaehler
-Meine Sammlung. Alte Blätter mit Stellungen, auf jedem Weg hat der Wind mir eines genommen – dreizehn fehlen mir. #sprecher:wanderer #stimmung:nachdenklich
+Auf der Bank am Weg sitzt ein Mann mit gelbem Rucksack und zählt die Seiten in seinem Buch. #sprecher:erzaehler
+Mein altes Schachbuch. Es fällt auseinander, und auf jedem Weg hat der Wind mir eine Seite genommen. Dreizehn fehlen. #sprecher:wanderer #stimmung:nachdenklich
 -> END
 
 === wanderer_seiten ===
-{not wandererGetroffen: Auf der Bank am Weg sitzt ein Mann mit gelbem Rucksack und zählt Papier. Dann sieht er, was du in der Hand hast. #sprecher:erzaehler}
+{not wandererGetroffen: Auf der Bank am Weg sitzt ein Mann mit gelbem Rucksack und zählt die Seiten in seinem Buch. Dann sieht er, was du in der Hand hast. #sprecher:erzaehler}
 ~ wandererGetroffen = true
 ~ wandererSeitenZurueck = buchseiten
 Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wanderer #stimmung:ueberrascht
@@ -507,7 +507,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     ~ wandererSeite00Gelesen = true
     {
     - kommentiert < WANDERER_KOMMENTARE:
-        Die aus dem Graben an der Landstraße. Sie ist mir als erste davongeflogen, gleich hinter Maple Falls. #sprecher:wanderer #stimmung:laechelt
+        Die aus dem Gras an der Landstraße. Sie ist mir als erste davongeflogen, gleich hinter Maple Falls. #sprecher:wanderer #stimmung:laechelt
         Noch steht alles an seinem Platz. Von hier aus ist jede Partie möglich. #sprecher:wanderer #stimmung:nachdenklich #brett:fund.seite00
         ~ kommentiert = kommentiert + 1
     - else:
@@ -651,7 +651,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
     Die übrigen lese ich später in Ruhe. #sprecher:wanderer #stimmung:laechelt
 }
 {buchseiten >= 13:
-    Alle dreizehn. Jetzt lasse ich sie binden. #sprecher:wanderer #stimmung:laechelt
+    Alle dreizehn. Jetzt lasse ich sie wieder einbinden. #sprecher:wanderer #stimmung:laechelt
     Komm mich auf dem Vorplatz der Capital Arena besuchen. #sprecher:wanderer #stimmung:laechelt
 - else:
     {buchseiten} von 13. Der Rest liegt noch irgendwo zwischen hier und Maple Falls. #sprecher:wanderer #stimmung:laechelt
@@ -659,7 +659,7 @@ Du hast meine Seiten! Warte, ich streiche sie glatt, jede einzelne. #sprecher:wa
 -> END
 
 === wanderer_danach ===
-{~Jede Seite hat ihren eigenen Weg genommen. Ich hätte sie festbinden sollen.|Ich sammle Stellungen, die jemand irgendwo aufgezeichnet hat. Jede hat jemandem etwas bedeutet.|Der Wind hier ist freundlicher. Er nimmt nur Hüte.} #sprecher:wanderer #stimmung:laechelt
+{~Jede Seite hat ihren eigenen Weg genommen. Ich hätte sie festbinden sollen.|Das Buch trage ich seit Jahren mit mir herum. Auf jeder Seite steht eine Stellung, die mir etwas bedeutet.|Der Wind hier ist freundlicher. Er nimmt nur Hüte.} #sprecher:wanderer #stimmung:laechelt
 {wandererSeitenZurueck < 13: Dreizehn waren es, {wandererSeitenZurueck} davon habe ich wieder. {wandererSeitenZurueck == 12:Eine liegt noch|Die anderen liegen} an den Wegen zwischen den Städten, wo der Wind sie abgelegt hat. #sprecher:wanderer #stimmung:nachdenklich}
 -> END
 

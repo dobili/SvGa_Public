@@ -233,9 +233,9 @@ Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. Bei
     Bis zum Feuer dauert es noch. Komm mit aufs Wasser, wir haben ein Kanu frei. #sprecher:dex #stimmung:froh #szenenbild:brueckeKanuUfer
 }
 ~ brueckeKanuGesehen = true
-Dex und Mae schieben das Kanu mit dem Kreidebrett ins Wasser. Du kletterst in die Mitte. #sprecher:erzaehler #uhr:14 #szenenbild:brueckeKanuAblegen
+Dex und Mae schieben das Kanu mit dem Kreidebrett ins Wasser. Du kletterst in die Mitte. #sprecher:erzaehler #szenenbild:brueckeKanuAblegen
 Unter dem Kanu ziehen Fische vorbei. Ihr zählt sie und kommt jedes Mal auf eine andere Zahl. #sprecher:erzaehler #szenenbild:brueckeKanuFische
-Auf der Insel esst ihr Brote und spielt auf dem Kreidebrett im Kanu eine Partie, bis die Wellen die Figuren umwerfen. #sprecher:erzaehler #uhr:16 #szenenbild:brueckeKanuInsel
+Auf der Insel esst ihr Brote und spielt auf dem Kreidebrett im Kanu eine Partie, bis die Wellen die Figuren umwerfen. #sprecher:erzaehler #szenenbild:brueckeKanuInsel
 Als ihr zurückpaddelt, wird das Licht golden. Vom Ufer her riecht es nach Holzfeuer. #sprecher:erzaehler #uhr:abend #szenenbild:brueckeKanuRueckfahrt
 -> END
 
@@ -293,7 +293,7 @@ Lou gewinnt. Sie hatte einen Plan. #sprecher:erzaehler
 // Am Steg: derselbe Himmelsausschnitt wie in Cedar Creek (Kapitel 14), Nachtstück zum zweiten Mal.
 = steg_nacht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 37): niemand geht zum Steg (weit weg); der Sternenhimmel über dem Feuerplatz.
-Die Kleinen dürfen heute länger aufbleiben. Ihr sitzt am Feuer, und Mae zeigt nach oben. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22 #szenenbild:brueckeLagerfeuerSterne
+Die Kleinen dürfen heute länger aufbleiben. Ihr sitzt am Feuer, und Mae zeigt nach oben. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:nacht #szenenbild:brueckeLagerfeuerSterne
 Kassiopeia. Sieht aus wie ein W. #sprecher:mae #stimmung:laechelt
 Du musst nicht alles benennen. #sprecher:dex #stimmung:laechelt
 Doch. #sprecher:mae #stimmung:laechelt

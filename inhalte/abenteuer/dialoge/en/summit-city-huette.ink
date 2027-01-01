@@ -486,7 +486,7 @@ In the evening, Ward stands the snowshoes by the fireplace in the cabin. Someone
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
-The next day it's {rivale}'s turn. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
+The cabin goes quiet, and you sleep soundly. The next day it's {rivale}'s turn. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
 Outside, the man in the gray suit is waiting. Ward won't let him into the hut. #sprecher:erzaehler #szenenbild:aus #gehe:victorHuette>6,7
 In here there are players and a fire. You are neither. #sprecher:ward #stimmung:bitter
 // Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.

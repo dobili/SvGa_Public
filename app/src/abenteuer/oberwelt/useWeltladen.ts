@@ -109,7 +109,7 @@ function auftrittFuer(w: Weltdaten, vorher: Aufstellung | null) {
   };
   const bekannt = mitAbgestellten(vorher, w.ort, figurobjekte(w.karte));
   const plan = auftrittsplan(bekannt, w.kennung, lage);
-  return { plan, von: w.auftritt.von, start: w.auftritt.start };
+  return { plan, von: w.auftritt.von, start: w.auftritt.start, umzug: w.auftritt.umzug };
 }
 
 /**

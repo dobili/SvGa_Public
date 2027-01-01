@@ -347,7 +347,7 @@ Das Wort liegt zwischen euch auf dem Steg. #sprecher:erzaehler
 Ambrose lacht. Zum ersten Mal ohne Spott. #sprecher:erzaehler #musik:aus
 Es klingt wie jemand, der sehr lange die Luft angehalten hat. #sprecher:erzaehler #pause:4
 Ein Kind. Bei allen Heiligen. #sprecher:ambrose #stimmung:lacht
-Ein Kind mit einem Radiergummi als Dame. #sprecher:ambrose #stimmung:lacht #figur:kettering:aus
+Ein Kind mit einem Radiergummi als Dame. #sprecher:ambrose #stimmung:lacht
 -> ende_akt1_bus
 
 === ende_akt1_bus ===
@@ -357,7 +357,7 @@ Ein Kind mit einem Radiergummi als Dame. #sprecher:ambrose #stimmung:lacht #figu
 // Schachclub, und {held} ging allein bis Cedar Creek. Jetzt geht sie ab der Haltestelle durchgehend mit;
 // `begleiter` endet erst mit der Ankunft in Riverton (riverton-aussen.ink, dort gilt orte.json).
 ~ begleiter = "juno"
-// Mr. Kettering sitzt am Steuer: Eine Zeile vorher, noch außer Bild, ist er an der Haltestelle ausgeblendet.
+// Mr. Kettering sitzt am Steuer; an der Haltestelle steht er erst wieder nach dem Ende von Akt 1 (orte.json).
 Hinter euch hupt der Bus. Mr. Kettering fährt, wie er seit einunddreißig Jahren fährt. #sprecher:erzaehler #klang:bus_hupe #schwenk:37,27 #fahrzeug:bus>ankunft
 // Szenenbild (Befund des Autors 29.11.2026): Die Fahrt steht als Bild über der Karte, statt dass alle an
 // der Haltestelle warten, bis der Dialog mit der Reise endet (dialog/szenenbild.ts).
@@ -599,40 +599,34 @@ Am Fahrplan: Cedar Creek bis Riverton. Der nächste Zug kommt gleich. #sprecher:
 * [Noch bleiben]
     -> END
 
+// Befund des Autors (1.1.2027): Während {held} mit Juno auf den Abend wartet, stand der Bus schon da und fuhr.
+// Jetzt bringt er morgens das Team und fährt weg; bis zum Ende von Akt 1 ist die Haltestelle leer.
 === bus_zurueck ===
 {
 - not ankunftCedarCreekGesehen: -> ankunft
 - nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt
+- teamAngekommen and not endeAkt1Gesehen:
+    Die Haltestelle ist leer. {nadelCedarCreek > 0:Der Bus holt euch um sieben. Bis dahin wartet ihr am Steg, drüben am Bach.|Der Bus kommt erst am Abend wieder. Bis dahin läuft das Auswärtsspiel.} #sprecher:erzaehler
+    -> END
 - endeAkt1Gesehen:
     // Spieltest 8.12.2026 abends (Nr. 3, 32): „golden vom Abendlicht“ zeigte das Bild nicht.
 // Feste Busse (19.12.2026): Nach Akt 1 steht kein Bus mehr in der Busbucht; er kommt, wenn du fährst.
 Auf dem Fahrplan steht Maple Falls. Der Bus kommt, sobald jemand mitwill. #sprecher:erzaehler
-- nadelCedarCreek > 0:
-    // Plausibilität Akt 1 (11.12.2026): Warum der Bus vor sieben nach Maple Falls fährt.
-    Um sieben fährt der Bus das Team zurück. Vorher muss Mr. Kettering ohnehin nach Maple Falls zum Tanken; wer will, fährt mit. #sprecher:erzaehler
 - else:
     // Lektorat der Lesefassung, 17.11.2026: nicht mehr „fährt jede Stunde“; in Maple Falls hängt der
     // Zettel „Mr. Kettering fährt nach Cedar Creek nur samstags“, deshalb gehen die beiden zu Fuß.
-    Die Haltestelle von Cedar Creek. {teamAngekommen:Das Auswärtsspiel läuft noch.|Morgen ist der Clubkampf.} #sprecher:erzaehler
+    Die Haltestelle von Cedar Creek. Morgen ist der Clubkampf. #sprecher:erzaehler
     // Lektorat Akt 1, 17.11.2026: Am Freitag steht Mr. Kettering schon hier, obwohl er „nur samstags“
     // nach Cedar Creek fährt. Er wohnt im Ort; die Fahrt hinüber am Freitag ist seine Leerfahrt.
-    {teamAngekommen: Mr. Kettering muss ohnehin nach Maple Falls zum Tanken. Um sieben holt er das Team wieder ab. #sprecher:erzaehler}
-    {not teamAngekommen: Mr. Kettering wohnt hier. Heute fährt er den Bus leer nach Maple Falls, morgen früh bringt er das Team. #sprecher:erzaehler}
+    Der Schulbus fährt heute leer nach Maple Falls zurück. Morgen früh bringt er das Team. #sprecher:erzaehler
 }
 // Lektorat 19.11.2026: Nach dem Gespräch mit Kettering zurück zu den Wahlen, ohne die Einleitung.
 // Lektorat 20.11.2026 (Story-Bibel, Ablauf Akt 1: „Der Bus … bleibt für die Rückfahrt“): Die
 // Vorhut schläft erst im Lesesaal; vorher fährt der Bus ohne {held}.
-{not nachtImLesesaal and not endeAkt1Gesehen: Du fährst noch nicht mit. Ihr seid die Vorhut. #sprecher:erzaehler}
+{not endeAkt1Gesehen: Du fährst noch nicht mit. Ihr seid die Vorhut. #sprecher:erzaehler}
 - (wahl)
-+ {nachtImLesesaal or endeAkt1Gesehen} [Nach Maple Falls fahren]
-    // Bus in Cedar Creek (19.12.2026): Nach der Ankunft des Teams steht der Bus schon in der Busbucht
-    // (Route „bus“ mit `steht` in der Samstagsfassung); dann fährt er nicht noch einmal an.
-    {
-    - teamAngekommen and not endeAkt1Gesehen:
-        Der Bus steht noch in der Busbucht. Mr. Kettering öffnet dir die Tür. #sprecher:erzaehler #schwenk:37,27
-    - else:
-        Der Bus fährt an die Haltestelle. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>ankunft
-    }
++ {endeAkt1Gesehen} [Nach Maple Falls fahren]
+    Der Bus fährt an die Haltestelle. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>ankunft
     {
     - junoDabei():
         Ihr steigt ein. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,juno,mutter,kettering
@@ -671,7 +665,7 @@ Der Flussweg endet. Vor dir liegt die Hauptstraße von Cedar Creek. #sprecher:er
     -> END
 - else:
     Der Pfad führt zwischen die Zedern, Richtung Maple Falls. Nach ein paar Schritten liegt ein umgestürzter Stamm quer über dem Weg. #sprecher:erzaehler
-    Von dieser Seite kommst du nicht hinüber. Mit dem Bus geht es schneller. #sprecher:erzaehler
+    Von dieser Seite kommst du nicht hinüber. Zurück geht es auf dem Weg, den du gekommen bist. #sprecher:erzaehler
     -> END
 }
 
@@ -734,9 +728,9 @@ Sie hat nicht gefragt, warum. Sie fragt in letzter Zeit weniger. #sprecher:erzae
 // nur für Stände, die vor dieser Szene gespeichert wurden.
 // Befund des Autors zu 0.4.2 (19.12.2026): Coach, Sam und Mr. Kettering standen schon an der Haltestelle,
 // bevor der Bus kam. Jetzt warten sie unsichtbar (orte.json auftritt.wartet) und steigen aus dem Bus aus;
-// Mr. Kettering geht danach an seinen Platz an der Haltestelle.
-Von der Straße her hörst du den Bus aus Maple Falls, er rollt gerade an die Haltestelle. #sprecher:erzaehler #schwenk:37,27 #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:kettering,coachCedar,samCedar
-Dann ein Pfiff auf zwei Fingern. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held;kettering>40,28>nebenbei
+// Mr. Kettering bleibt am Steuer und fährt den Bus wieder fort (1.1.2027).
+Von der Straße her hörst du den Bus aus Maple Falls, er rollt gerade an die Haltestelle. #sprecher:erzaehler #schwenk:37,27 #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:coachCedar,samCedar
+Dann ein Pfiff auf zwei Fingern. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
 Morgen, Vorhut! Steht die Bibliothek noch? #sprecher:coachDelgado #stimmung:laechelt
 Ich hab im Bus geschlafen. Mit dem Kopf auf dem Schachkoffer, der ist hart. #sprecher:sam #stimmung:laechelt
 * {sternennachtGesehen} [„Wir haben elf Sternschnuppen gesehen.“]
@@ -745,7 +739,8 @@ Ich hab im Bus geschlafen. Mit dem Kopf auf dem Schachkoffer, der ist hart. #spr
     Zwischen Büchern? Da wär ich nie eingeschlafen. #sprecher:sam #stimmung:lacht
     Doch. Wär ich. #sprecher:sam #stimmung:lacht
 - Clubkampf am Vormittag. Bis dahin: Kopf frei, Figuren sortiert. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
-Der Bus wartet bis heute Abend. Mr. Kettering fährt uns zurück. #sprecher:coachDelgado #stimmung:neutral
+Um sieben holt uns Mr. Kettering hier wieder ab. #sprecher:coachDelgado #stimmung:neutral
+Mr. Kettering hebt zwei Finger vom Lenkrad und schließt die Bustür. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt
 ~ teamAngekommen = true
 // Gehdauer (gehdauer.py, 3.12.2026): Der Weg zur Bibliothekstür ist bis zu 32 Felder lang; als letzte
 // Zeile wartet der Dialog nicht darauf, der Held kann gleich weitergehen.

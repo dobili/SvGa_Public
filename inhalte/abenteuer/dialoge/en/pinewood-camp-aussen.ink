@@ -228,9 +228,9 @@ The fire's still a while off. Come out on the water, we've got a free canoe. Dow
     The fire's still a while off. Come out on the water, we've got a free canoe. #sprecher:dex #stimmung:froh #szenenbild:brueckeKanuUfer
 }
 ~ brueckeKanuGesehen = true
-Dex and Mae push the canoe with the chalk board into the water. You climb into the middle. #sprecher:erzaehler #uhr:14 #szenenbild:brueckeKanuAblegen
+Dex and Mae push the canoe with the chalk board into the water. You climb into the middle. #sprecher:erzaehler #szenenbild:brueckeKanuAblegen
 Fish glide past under the canoe. You count them and get a different number every time. #sprecher:erzaehler #szenenbild:brueckeKanuFische
-On the island you eat sandwiches and play a game on the chalk board in the canoe until the waves knock the pieces over. #sprecher:erzaehler #uhr:16 #szenenbild:brueckeKanuInsel
+On the island you eat sandwiches and play a game on the chalk board in the canoe until the waves knock the pieces over. #sprecher:erzaehler #szenenbild:brueckeKanuInsel
 As you paddle back, the light turns golden. From the shore comes the smell of wood smoke. #sprecher:erzaehler #uhr:abend #szenenbild:brueckeKanuRueckfahrt
 -> END
 
@@ -288,7 +288,7 @@ Lou wins. She had a plan. #sprecher:erzaehler
 // Am Steg: derselbe Himmelsausschnitt wie in Cedar Creek (Kapitel 14), Nachtstück zum zweiten Mal.
 = steg_nacht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 37): niemand geht zum Steg (weit weg); der Sternenhimmel über dem Feuerplatz.
-The little ones may stay up late tonight. You all sit by the fire, and Mae points upward. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:22 #szenenbild:brueckeLagerfeuerSterne
+The little ones may stay up late tonight. You all sit by the fire, and Mae points upward. #sprecher:erzaehler #musik:nachtstueck #teilchen:sternschnuppen #uhr:nacht #szenenbild:brueckeLagerfeuerSterne
 Cassiopeia. Looks like a W. #sprecher:mae #stimmung:laechelt
 You don't have to name everything. #sprecher:dex #stimmung:laechelt
 Yes, I do. #sprecher:mae #stimmung:laechelt

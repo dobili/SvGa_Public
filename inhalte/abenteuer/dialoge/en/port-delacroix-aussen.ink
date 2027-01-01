@@ -265,8 +265,8 @@ Then he looks away. #sprecher:erzaehler
 - Remy packs away his trumpet. He and Lou head out, down to the harbor. #sprecher:erzaehler #gehe:remy>turnhalleAusgang>nebenbei;lou>turnhalleAusgang>nebenbei #szenenbild:aus
 // Uhrfolge (10.12.2026): Beginnt die Stundenbrücke erst am Abend, vergeht zuerst die Nacht.
 {tageszeit == "abend" or tageszeit == "nacht": -> bretter_nacht ->}
-At the quay Remy rehearses with the brass band. You listen from a bollard. #sprecher:erzaehler #szenenbild:brueckeProbeKai #uhr:13
-Later Remy keeps playing on his own, the trumpet against the water. #sprecher:erzaehler #szenenbild:brueckeKaiAbend #uhr:17
+At the quay Remy rehearses with the brass band. You listen from a bollard. #sprecher:erzaehler #szenenbild:brueckeProbeKai
+Later Remy keeps playing on his own, the trumpet against the water. #sprecher:erzaehler #szenenbild:brueckeKaiAbend
 {abschiedPortDelacroixGesehen:
     // Mama und das Feldbett im Notzelt gibt es nach der Abreise nicht mehr.
     In the evening things quiet down in the gym. Miss Odile counts the boards once more. There are four more of them. #sprecher:erzaehler #schwenk:odile #uhr:abend #szenenbild:aus

@@ -45,10 +45,10 @@ VAR finchLaeuferBGezaehlt = false
 === holloway_hilfe ===
 ~ brueckeHollowayGesehen = true
 ~ hollowayGetroffen = true
-Mrs. Holloway presses a can of paint into your hand. White marks on the rocks, every fifty steps, so nobody gets lost. #sprecher:erzaehler #uhr:13
+Mrs. Holloway presses a can of paint into your hand. White marks on the rocks, every fifty steps, so nobody gets lost. #sprecher:erzaehler
 If you can find your way back, you can attack again. #sprecher:holloway #stimmung:laechelt
-You mark the path to the bend and back. She tells you about a tournament on a bus that she once won. #sprecher:erzaehler #uhr:16
-The shadows are getting long. Off to the arch now. When the sun comes in low, it's at its most beautiful. #sprecher:holloway #stimmung:laechelt #uhr:18
+You mark the path to the bend and back. She tells you about a tournament on a bus that she once won. #sprecher:erzaehler
+The shadows are getting long. Off to the arch now. When the sun comes in low, it's at its most beautiful. #sprecher:holloway #stimmung:laechelt #uhr:abend
 -> END
 
 === holloway ===
@@ -213,7 +213,7 @@ That is what the loser runs to the telegraph office for. #sprecher:ambrose #stim
 * [“I missed you.”]
 - I missed you too. And the whole time I was three steps away from you. #sprecher:ambrose #stimmung:lachtOhneSpott
 That's the most foolish part of it. #sprecher:ambrose #stimmung:lachtOhneSpott
-The sun touches the edge of the world. #sprecher:erzaehler #licht:nacht #uhr:20
+The sun touches the edge of the world. #sprecher:erzaehler #licht:nacht #uhr:abend
 // Lektorat 27.11.2026: Das Jahr 1866 kennt {held} nur aus dem Postsack in Ironwood (Nebenquest).
 * [{umschlagGeoeffnet:“Tell me about 1866.”|“Tell me about your journey north.”}]
 - He nods, as if he had been waiting for it. #sprecher:erzaehler #musik:tiefer_streicher

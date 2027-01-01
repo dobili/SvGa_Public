@@ -29,6 +29,7 @@ VAR slickNiederlageGesehen = false
 VAR odumMomentGesehen = false
 VAR held = "Du"
 VAR rivertonMontagGesehen = false
+VAR wohnwagenSonntag = false
 VAR rivertonMontagErlebt = false
 VAR sonntagRivertonGesehen = false
 VAR slickGetroffen = false
@@ -92,7 +93,7 @@ VAR versoehnungGesehen = false
 - not slickGetroffen: -> slick_erstes_treffen
 - nadelRiverton > clubkampfRivertonNadel: -> slick_nach_sieg
 - revancheRiverton: -> slick_nach_revanche
-- clubkampfRivertonBesprochen and not rivertonMontagGesehen: -> slick_bis_montag
+- clubkampfRivertonBesprochen and not rivertonMontagGesehen: -> slick_einladung
 - clubkampfRivertonBesprochen: -> slick_alltag
 - not (reiheTamsinBestanden and reiheRayBestanden): -> slick_reihe_offen
 - nadelRiverton == 0 and not rayPartieGeschafft(): -> slick_ray_partie_offen
@@ -250,7 +251,7 @@ They clap. It sounds like more rain. #sprecher:erzaehler #klang:fanfare.riverton
 He fastens the pin to your jacket, a little octagon of green tin with a clock on it, and holds you by the shoulder for a moment. #sprecher:erzaehler
 Hardly talked. Me. #sprecher:slick #stimmung:laechelt
 Who'd have thought. #sprecher:slick #stimmung:laechelt
--> END
+-> slick_einladung
 
 === slick_alltag ===
 // Kapitel 22: Montag im Pavillon (Stille S33: nur der Konzernton, wo vorher die Uhren klopften).
@@ -264,23 +265,21 @@ Who'd have thought. #sprecher:slick #stimmung:laechelt
 }
 -> slick_alltag_wahl
 
-// Befund des Autors (8.12.2026 abends): Der Montag sprang direkt nach dem Sieg, während der Held noch
-// im Pavillon stand. Jetzt sagt Slick nur „Komm am Montag wieder“; der Schnitt kommt beim nächsten
-// Betreten des Pavillons (orte.json `eingang` → eingang_pavillon). Eine Karte wechselt ihre Fassung
-// nicht, solange der Held auf ihr steht.
-=== slick_bis_montag ===
+// Befund des Autors (1.1.2027): Nach dem Sieg kam gleich die Bildfolge, und der Pavillon war umgebaut. Jetzt lädt
+// Slick erst in seinen Wohnwagen ein; dort vergeht der Abend (riverton-wohnwagen.sonntag), dann kommt die Nachricht
+// vom Umbau, und alle gehen zusammen hinüber. Der „Montag“ in den Variablen heißt nur noch so (alte Spielstände).
+=== slick_einladung ===
 Slick folds the chess clocks shut, one after another, and stacks them in a box. #sprecher:erzaehler #schwenk:slick
-Come back on Monday. Then you'll see what they're turning my pavilion into. #sprecher:slick #stimmung:ernst
--> END
-
-=== eingang_pavillon ===
-// Eingang nach dem Clubkampf, solange der Montag nicht erlebt ist (orte.json). Erstes Betreten: Schnitt
-// zum Montag, Reise lädt die Fassung „montag“; danach läuft hier `montag`.
-{rivertonMontagGesehen: -> montag}
-On Monday, after school, you go there once more. Juno said you had to see it. #sprecher:erzaehler #musik:aus #szenenbild:zugRegen #uhr:15+1
-~ rivertonMontagGesehen = true
-~ reise("riverton.pavillon", "start")
--> END
+Tomorrow they start rebuilding. I'm not sitting around here till then. I've got a trailer down by the river. #sprecher:slick #stimmung:ernst
+Come along. We're still playing tonight. #sprecher:slick #stimmung:laechelt
++ [“We're coming.”]
+    You run through the rain, down to the river. Slick runs ahead, the courier bag over his head. #sprecher:erzaehler #schwenk:slick
+    ~ wohnwagenSonntag = true
+    ~ reise("riverton.wohnwagen", "wohnwagenAusgang")
+    -> END
++ [“In a minute.”]
+    Don't keep me waiting. I'm no good at waiting. #sprecher:slick #stimmung:laechelt
+    -> END
 
 === montag ===
 // Eingang des Pavillons nach dem Schnitt (orte.json `eingang`, wenn rivertonMontagGesehen und
@@ -288,15 +287,15 @@ On Monday, after school, you go there once more. Juno said you had to see it. #s
 // öffnet die App den Dialog wieder: dann gleich zu Slick.
 {rivertonMontagErlebt: -> slick}
 ~ rivertonMontagErlebt = true
-There are screen tables in the pavilion. Six of them, three on each side, white. #sprecher:erzaehler #szenenbild:aus #musik:konzern.flaeche #gehe:held>slick
-Perfect Move crates stand along the edge. #sprecher:erzaehler
-The stone tables are gone. #sprecher:erzaehler #pause:2
-Slick stands in the middle, the courier bag over his shoulder. The stone slab with the hollow is inside it. Without the talking he looks younger. #sprecher:erzaehler #schwenk:slick
-They let me have that. One of the workers looked the other way. #sprecher:slick #stimmung:laechelt
+There are screen tables in the pavilion. Six of them, three on each side, white. #sprecher:erzaehler #szenenbild:aus #musik:konzern.flaeche #gehe:held>14,13>nebenbei #schwenk:4,12
+Perfect Move crates stand along the edge. #sprecher:erzaehler #schwenk:4,18
+The stone tables are gone. #sprecher:erzaehler #pause:2 #schwenk:held
+Behind the crates one stone slab is still leaning, the one with the hollow. Slick pulls it out and slides it into the courier bag. Without the talking he looks younger. #sprecher:erzaehler #schwenk:slick
+I'm taking this one. Nobody here will notice. #sprecher:slick #stimmung:laechelt
 * [Wait]
-- He pulls the strap tight. #sprecher:erzaehler
+- He pulls the strap tight. #sprecher:erzaehler #schwenk:held
 Then we'll just play on the stairs under the old stone bridge. You've got a roof there. #sprecher:slick #stimmung:laechelt
-My trailer isn't far from it. #sprecher:slick #stimmung:laechelt
+Come back over to my place. There's something I have to pack. #sprecher:slick #stimmung:laechelt
 -> slick_alltag_wahl
 
 === slick_alltag_wahl ===

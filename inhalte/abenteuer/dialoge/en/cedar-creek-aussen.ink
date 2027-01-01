@@ -343,7 +343,7 @@ The word lies between you on the dock. #sprecher:erzaehler
 Ambrose laughs. For the first time without mockery. #sprecher:erzaehler #musik:aus
 It sounds like someone who has been holding his breath for a very long time. #sprecher:erzaehler #pause:4
 A child. By all the saints. #sprecher:ambrose #stimmung:lacht
-A child with an eraser for a queen. #sprecher:ambrose #stimmung:lacht #figur:kettering:aus
+A child with an eraser for a queen. #sprecher:ambrose #stimmung:lacht
 -> ende_akt1_bus
 
 === ende_akt1_bus ===
@@ -353,7 +353,7 @@ A child with an eraser for a queen. #sprecher:ambrose #stimmung:lacht #figur:ket
 // Schachclub, und {held} ging allein bis Cedar Creek. Jetzt geht sie ab der Haltestelle durchgehend mit;
 // `begleiter` endet erst mit der Ankunft in Riverton (riverton-aussen.ink, dort gilt orte.json).
 ~ begleiter = "juno"
-// Mr. Kettering sitzt am Steuer: Eine Zeile vorher, noch außer Bild, ist er an der Haltestelle ausgeblendet.
+// Mr. Kettering sitzt am Steuer; an der Haltestelle steht er erst wieder nach dem Ende von Akt 1 (orte.json).
 Behind you, the bus honks. Mr. Kettering drives the way he has driven for thirty-one years. #sprecher:erzaehler #klang:bus_hupe #schwenk:37,27 #fahrzeug:bus>ankunft
 // Szenenbild (Befund des Autors 29.11.2026): Die Fahrt steht als Bild über der Karte, statt dass alle an
 // der Haltestelle warten, bis der Dialog mit der Reise endet (dialog/szenenbild.ts).
@@ -595,37 +595,33 @@ On the timetable: Cedar Creek to Riverton. The next train will be here in a mome
 * [Stay a while]
     -> END
 
+// Befund des Autors (1.1.2027): Während {held} mit Juno auf den Abend wartet, stand der Bus schon da und fuhr.
+// Jetzt bringt er morgens das Team und fährt weg; bis zum Ende von Akt 1 ist die Haltestelle leer.
 === bus_zurueck ===
 {
 - not ankunftCedarCreekGesehen: -> ankunft
 - nachtImLesesaal and not teamAngekommen and not endeAkt1Gesehen: -> team_kommt
+- teamAngekommen and not endeAkt1Gesehen:
+    The bus stop is empty. {nadelCedarCreek > 0:The bus picks you up at seven. Until then you're waiting at the dock, over by the creek.|The bus won't be back until evening. Until then, the away match is on.} #sprecher:erzaehler
+    -> END
 - endeAkt1Gesehen:
     // Spieltest 8.12.2026 abends (Nr. 3, 32): „golden vom Abendlicht“ zeigte das Bild nicht.
     The timetable says Maple Falls. The bus comes around whenever someone wants a ride. #sprecher:erzaehler
-- nadelCedarCreek > 0:
-    // Plausibilität Akt 1 (11.12.2026): Warum der Bus vor sieben nach Maple Falls fährt.
-    At seven the bus takes the team home. Before that Mr. Kettering has to go to Maple Falls for fuel anyway; anyone who wants can ride along. #sprecher:erzaehler
 - else:
     // Lektorat der Lesefassung, 17.11.2026: nicht mehr „fährt jede Stunde“; in Maple Falls hängt der
     // Zettel „Mr. Kettering fährt nach Cedar Creek nur samstags“, deshalb gehen die beiden zu Fuß.
-    The Cedar Creek bus stop. {teamAngekommen:The away match is still on.|Tomorrow is the club match.} #sprecher:erzaehler
+    The Cedar Creek bus stop. Tomorrow is the club match. #sprecher:erzaehler
     // Lektorat Akt 1, 17.11.2026: Am Freitag steht Mr. Kettering schon hier, obwohl er „nur samstags“
     // nach Cedar Creek fährt. Er wohnt im Ort; die Fahrt hinüber am Freitag ist seine Leerfahrt.
-    {teamAngekommen: Mr. Kettering has to go to Maple Falls for fuel anyway. At seven he'll be back for the team. #sprecher:erzaehler}
-    {not teamAngekommen: Mr. Kettering lives here. Today he drives the bus back to Maple Falls empty; tomorrow morning he brings the team. #sprecher:erzaehler}
+    Today the school bus drives back to Maple Falls empty. Tomorrow morning it brings the team. #sprecher:erzaehler
 }
 // Lektorat 19.11.2026: Nach dem Gespräch mit Kettering zurück zu den Wahlen, ohne die Einleitung.
 // Lektorat 20.11.2026 (Story-Bibel, Ablauf Akt 1: „Der Bus … bleibt für die Rückfahrt“): Die
 // Vorhut schläft erst im Lesesaal; vorher fährt der Bus ohne {held}.
-{not nachtImLesesaal and not endeAkt1Gesehen: You're not going back yet. You two are the advance party. #sprecher:erzaehler}
+{not endeAkt1Gesehen: You're not going back yet. You two are the advance party. #sprecher:erzaehler}
 - (wahl)
-+ {nachtImLesesaal or endeAkt1Gesehen} [Ride to Maple Falls]
-    {
-    - teamAngekommen and not endeAkt1Gesehen:
-        The bus is still waiting in the bay. Mr. Kettering opens the door for you. #sprecher:erzaehler #schwenk:37,27
-    - else:
-        The bus pulls up to the stop. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>ankunft
-    }
++ {endeAkt1Gesehen} [Ride to Maple Falls]
+    The bus pulls up to the stop. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>ankunft
     {
     - junoDabei():
         You both get on. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt:held,juno,mutter,kettering
@@ -664,7 +660,7 @@ The river path ends. Ahead of you lies the main street of Cedar Creek. #sprecher
     -> END
 - else:
     The path leads in among the cedars, toward Maple Falls. A few steps in, a fallen trunk lies across the way. #sprecher:erzaehler
-    You can't get over it from this side. The bus is quicker anyway. #sprecher:erzaehler
+    You can't get over it from this side. The way back is the way you came. #sprecher:erzaehler
     -> END
 }
 
@@ -720,8 +716,8 @@ She didn't ask why. She asks less these days. #sprecher:erzaehler
 === team_kommt ===
 // Author finding on 0.4.2 (19.12.2026): coach, Sam and Mr. Kettering waited at the stop before the bus
 // came. Now they wait unseen (orte.json auftritt.wartet) and step out of the bus.
-From the street you hear the bus from Maple Falls, rolling up to the stop. #sprecher:erzaehler #schwenk:37,27 #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:kettering,coachCedar,samCedar
-Then a two-finger whistle. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held;kettering>40,28>nebenbei
+From the street you hear the bus from Maple Falls, rolling up to the stop. #sprecher:erzaehler #schwenk:37,27 #klang:bus #uhr:morgen #fahrzeug:bus>ankunft>aus:coachCedar,samCedar
+Then a two-finger whistle. #sprecher:erzaehler #klang:pfiff_finger #gehe:coachCedar>held;samCedar>held
 Morning, advance party! Is the library still standing? #sprecher:coachDelgado #stimmung:laechelt
 I slept on the bus. With my head on the chess case, and that thing is hard. #sprecher:sam #stimmung:laechelt
 * {sternennachtGesehen} [“We saw eleven shooting stars.”]
@@ -730,7 +726,8 @@ I slept on the bus. With my head on the chess case, and that thing is hard. #spr
     Between books? I'd never have fallen asleep there. #sprecher:sam #stimmung:lacht
     Yes, I would. #sprecher:sam #stimmung:lacht
 - Club match this morning. Until then: clear heads, pieces sorted. #sprecher:coachDelgado #stimmung:froh #klang:pfiff
-The bus waits until this evening. Mr. Kettering will drive us back. #sprecher:coachDelgado #stimmung:neutral
+Mr. Kettering picks us up here again at seven. #sprecher:coachDelgado #stimmung:neutral
+Mr. Kettering lifts two fingers off the wheel and closes the bus door. #sprecher:erzaehler #schwenk:37,27 #fahrzeug:bus>abfahrt
 ~ teamAngekommen = true
 // Gehdauer (gehdauer.py, 3.12.2026): Der Weg zur Bibliothekstür ist bis zu 32 Felder lang; als letzte
 // Zeile wartet der Dialog nicht darauf, der Held kann gleich weitergehen.

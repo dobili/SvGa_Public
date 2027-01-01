@@ -85,6 +85,10 @@ const GEPRUEFT = {
   // ohne Camp). Der Fund im Saloon: Am Abend erzählt der Text „Am nächsten Nachmittag“ nach
   // tageszeit; dieser Lauf setzt tageszeit nicht (wie bei lin_schweigen oben).
   "sprung|ghost-town-saloon.fund_abzeichen": "Tag nach tageszeit erzählt",
+  // Wer nachts zur Arena kommt, wartet vor der Tür bis zum Morgen (halle_betreten, nach stunde); dieser
+  // Lauf setzt stunde nicht und steht deshalb noch auf der Nacht davor.
+  "sprung|capital-arena-halle.pause_nach_runde2": "Morgen an der Hallentür nach stunde",
+  "zeitwort|jahrmarkt.riesenrad": "allgemein („Am Abend leuchten …“), eine von drei Beschreibungen",
   // Die Hochebene ist ein Abstecher (13_Wegenetz); der Diplomtag ist ein abgeschlossener Morgen
   // (#uhr:morgen, „Über Nacht haben sie …“) und passt vor oder nach dem Abschied.
   "reihenfolge|hochebene.diplomtag_aufgebaut": "Abstecher, abgeschlossener Morgen",

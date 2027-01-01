@@ -5,6 +5,10 @@ GEPRUEFT: Die Stelle passt, mit Grund. Bericht: docs/spiel/auftraege/auftritt_26
 """
 
 GEPRUEFT: dict[str, str] = {
+    "spricht_vor_auftritt:kettering:cedar-creek-aussen.ende_akt1@cedarCreek.aussen": (
+        "Mr. Kettering fährt den Bus, der gerade kommt; er spricht erst während der Fahrt unter dem "
+        "Szenenbild busfahrt (1.1.2027)"
+    ),
     "beamt:pruitt:ghost-town-saloon.fund_abzeichen@ghostTown.saloon": (
         "Unter dem Szenenbild (Abend an der Mine) setzt die Zeile die Schlafenden an ihre Plätze für die "
         "Nacht im Saloon; die Karte ist verdeckt (25.12.2026)"

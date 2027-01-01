@@ -99,9 +99,6 @@ GEPRUEFT: dict[str, str] = {
     "ohne_ort:port-delacroix-aussen.wuestenzug@portDelacroix.aussen": (
         "Dialog des Übergangs am Bahnsteig: „bis er am Canyon hält“, danach führt er an den Canyon"
     ),
-    "ohne_ort:riverton-pavillon.eingang_pavillon@riverton.pavillon": (
-        "„Am Montag … fahrt ihr noch einmal hin“: hin zum Pavillon, dessen Eingang den Dialog startet"
-    ),
     "ohne_ort:riverton-pavillon.slick_clubkampf@riverton.pavillon": (
         "Der Regen trommelt aufs Blechdach des Pavillons, auf dem {held} mit Slick spricht"
     ),

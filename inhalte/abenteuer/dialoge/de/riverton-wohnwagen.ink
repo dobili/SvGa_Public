@@ -16,6 +16,8 @@ EXTERNAL reise(karte, ausloeser)
 
 VAR held = "Du"
 VAR slickAbschiedGesehen = false
+VAR rivertonMontagGesehen = false
+VAR wohnwagenSonntag = false
 VAR dosenEingepackt = false
 
 === dosentrophaeen ===
@@ -29,9 +31,26 @@ VAR dosenEingepackt = false
 }
 -> slick_abschied
 
+// Befund des Autors (1.1.2027), Eingang nach Slicks Einladung (orte.json): Der Abend vergeht hier beim Spielen,
+// erst dann kommt die Nachricht vom Umbau. Der Karton steht noch nicht da (slick_abschied).
+=== sonntag ===
+Drinnen ist es eng und warm. Auf dem Bett liegt schon ein Brett, die Figuren stehen noch von der letzten Partie. #sprecher:erzaehler #musik:riverton.wohnwagen #gehe:held>5,5
+Setzt euch. Hier gibt es keine Uhr. Hier wird gespielt, bis einer umfällt. #sprecher:slick #stimmung:laechelt
+Ihr spielt auf dem Bett, das Brett zwischen euch. Slick redet wieder, über jeden Zug, auch über deine. #sprecher:erzaehler #szenenbild:brueckeWohnwagenSpiel
+Der Regen wird leiser. Draußen wird es dunkel, und keiner steht auf. #sprecher:erzaehler #uhr:abend #licht:abend #szenenbild:brueckeWohnwagenAbend
+Juno gewinnt eine Partie gegen ihn. Sie sagt es dreimal und schreibt es zweimal auf. #sprecher:erzaehler
+Slicks Telefon summt auf dem Kühlschrank. Er liest, und das Reden hört auf. #sprecher:erzaehler #musik:aus #klang:handy #pause:2 #szenenbild:aus
+Das ist Pops. Am Pavillon steht ein Lastwagen. Die bauen schon um. #sprecher:slick #stimmung:bitter
+Morgen, haben sie gesagt. Morgen! #sprecher:slick #stimmung:bitter
+* [„Wir gehen zusammen hin.“]
+- Ihr geht zu dritt den Weg zum Park hinauf. Diesmal läuft Slick nicht voraus. #sprecher:erzaehler
+~ rivertonMontagGesehen = true
+~ reise("riverton.pavillon", "start")
+-> END
+
 === slick_abschied ===
 ~ slickAbschiedGesehen = true
-Drinnen ist es eng und warm. Die Kuriertasche hat Slick immer noch umgehängt. #sprecher:erzaehler #musik:riverton.wohnwagen
+{wohnwagenSonntag:Auf dem Bett steht das Brett noch so da, wie ihr es verlassen habt.|Drinnen ist es eng und warm.} Die Kuriertasche hat Slick immer noch umgehängt. #sprecher:erzaehler #musik:riverton.wohnwagen
 Auf einem Brett über dem Bett stehen Pokale. #sprecher:erzaehler
 Sie sind aus Limonadendosen, aufgeschnitten, gebogen, mit Draht. „Parkmeister 2019.“ „Bester Verlierer 2017.“ #sprecher:erzaehler
 Der Alte hat die gebaut. Jedes Jahr einen. #sprecher:slick #stimmung:nachdenklich
@@ -52,7 +71,7 @@ Stell ihn irgendwo hin, wo gespielt wird. #sprecher:slick #stimmung:nachdenklich
 // Gutachten K2.3: kein Spruch-Tutorial an der stillsten Stelle. Die Grübelfalle gibt nach dem Roman
 // erst Rosie in Silicon Bay (Mr. Odums Karte, Kapitel 31).
 Er ist kalt und schwer. #sprecher:erzaehler #pause:2
-Vor dem Pavillon steht schon ein Absperrbock. Drinnen stapeln sie Kisten. #sprecher:slick #stimmung:bitter
+{wohnwagenSonntag:Sechs Tische mit Bildschirm. Ab morgen redet da keiner mehr.|Vor dem Pavillon steht schon ein Absperrbock. Drinnen stapeln sie Kisten.} #sprecher:slick #stimmung:bitter
 * [Hinausgehen]
 // Stundenbrücke H7 (Zeitbrücken, 9.12.2026): Zwischen dem Abschied im Wohnwagen (nachmittags) und
 // dem Fluss am Abend liegen Stunden. Slick bittet {held}, beim Einpacken der Dosenpokale zu helfen.
@@ -61,7 +80,7 @@ Vor dem Pavillon steht schon ein Absperrbock. Drinnen stapeln sie Kisten. #sprec
 // die Dosen verschwinden vom Brett, sobald das Gespräch endet (Möbel wechseln nicht mittendrin).
 ~ dosenEingepackt = true
 Ihr wickelt jeden Pokal in Zeitungspapier. Slick erzählt zu jedem die Partie, für die er ihn bekommen hat, mit allen Zügen. Juno schreibt mit, bis ihr der Stift ausgeht. #sprecher:erzaehler #gehe:held>3,6;slickWohnwagen>6,6
-Als die letzte Dose im Karton liegt, ist es draußen dunkel. Slick klebt den Karton zu und schreibt „Zerbrechlich“ darauf, zweimal. #sprecher:erzaehler
+Als die letzte Dose im Karton liegt, ist es spät. Slick klebt den Karton zu und schreibt „Zerbrechlich“ darauf, zweimal. #sprecher:erzaehler
 -> slick_fluss
 
 // Kapitel 22, Schluss: draußen am Fluss. Ambrose will zum ersten Mal wirklich eine Antwort.

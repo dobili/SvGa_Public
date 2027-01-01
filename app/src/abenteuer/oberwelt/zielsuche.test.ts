@@ -81,7 +81,7 @@ describe("zielangabe", () => {
     });
   });
 
-  it("Riverton nach dem Clubkampf: erst Slick im Pavillon (der Montag), dann der Wohnwagen", () => {
+  it("Riverton nach dem Clubkampf: erst mit Slick in den Wohnwagen, dann der Abschied", () => {
     // Spieler-Durchlauf (19.11.2026): Die Quest schickte gleich zum Wohnwagen, der bis zum Montag
     // im Pavillon verschlossen ist; ein Spieler musste das zweite Gespräch mit Slick erraten.
     const schritte = daten.quests.find((q) => q.kennung === "riverton.parkclub")?.schritte ?? [];
@@ -91,12 +91,12 @@ describe("zielangabe", () => {
     );
     const montag = schritte[kampf + 1];
     const wagen = schritte[kampf + 2];
-    // Befund des Autors (8.12.2026 abends): Der Montag kommt erst beim nächsten Betreten des
-    // Pavillons (Eingang `montag`); der Pfeil zeigt deshalb auf den Pavilloneingang in Riverton.
+    // Befund des Autors (1.1.2027): Slick lädt in den Wohnwagen ein (slick_einladung); dort vergeht der
+    // Abend, danach gehen alle zusammen in den umgebauten Pavillon. Der Pfeil zeigt deshalb auf Slick.
     expect(montag?.ereignis).toEqual({ art: "dialog", knoten: "riverton-pavillon.montag" });
     expect(montag && zielangabe(montag, daten)).toEqual({
-      karte: "riverton.aussen",
-      objekt: "pavillonEingang",
+      karte: "riverton.pavillon",
+      objekt: "slick",
     });
     expect(wagen?.ereignis).toEqual({
       art: "dialog",

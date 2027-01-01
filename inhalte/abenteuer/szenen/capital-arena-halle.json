@@ -446,7 +446,8 @@
     },
     {
       "name": "grahamHale",
-      "feld": [23, 13]
+      "feld": [23, 13],
+      "blick": "links"
     },
     {
       "name": "mama",
@@ -512,6 +513,21 @@
       "name": "spielerF",
       "feld": [10, 19],
       "sitzt": "links"
+    },
+    {
+      "name": "victorTisch",
+      "feld": [17, 16],
+      "sitzt": "rechts"
+    },
+    {
+      "name": "spielerG",
+      "feld": [20, 16],
+      "sitzt": "links"
+    },
+    {
+      "name": "victorFanshop",
+      "feld": [22, 13],
+      "blick": "rechts"
     }
   ],
   "belebung": [

@@ -41,6 +41,10 @@ STUNDEN = range(24)
 
 # Schlüssel → Grund. Nur eintragen, wenn zwei Figuren auf einem Feld gewollt sind.
 GEPRUEFT: dict[str, str] = {
+    "gehe:capital-arena-halle.finale_angebot@capitalArena.halle@16,7:victorFanshop+victor": (
+        "Dieselbe Person, nie zugleich: victorFanshop gilt bis vorDemFinaleGesehen, victor danach "
+        "(regeln/umzug.ts, 1.1.2027)"
+    ),
     "gehe:summit-city-huette.victor_krise@summitCity.huette@6,6:victorHuette+mutterHuette": (
         "Nie zugleich: {rivale} sitzt im Ohrensessel nur bei der Partie gegen Ward (victor_krise, vor "
         "Victors Seite); Mama ist erst ab victorSeiteGegeben in der Hütte (orte.json "

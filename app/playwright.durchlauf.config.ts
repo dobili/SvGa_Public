@@ -21,7 +21,20 @@
 import { defineConfig } from "@playwright/test";
 
 /** Eigener Port, damit der Lauf nicht den Vorschau-Server der Oberflächentests benutzt. */
-const PORT = process.env.PLAYWRIGHT_PORT ?? "4183";
+const ERSTER_PORT = 4183;
+/**
+ * Läufe in Teilen (GESPRAECH_TEIL=2/3 und so weiter) bekommen je Teil einen eigenen Port: Beim
+ * gleichzeitigen Start fand sonst jeder den Port frei, und alle bis auf einen brachen ab
+ * (Vollprüfung, 1.1.2027). Die Adresse lesen die Proben aus PLAYWRIGHT_PORT, deshalb setzt ihn diese
+ * Datei; jeder Testprozess lädt sie zuerst.
+ */
+const TEIL = Number(
+  (process.env.GESPRAECH_TEIL ?? process.env.PARTIEN_TEIL ?? process.env.BLICK_TEIL ?? "1/1").split(
+    "/",
+  )[0],
+);
+const PORT = process.env.PLAYWRIGHT_PORT ?? String(ERSTER_PORT + TEIL - 1);
+process.env.PLAYWRIGHT_PORT = PORT;
 const ADRESSE = `http://localhost:${PORT}`;
 /** Zuschlag auf die Spielzeit für Start und Abschluss (Minuten). */
 const ZUSCHLAG_MINUTEN = 10;

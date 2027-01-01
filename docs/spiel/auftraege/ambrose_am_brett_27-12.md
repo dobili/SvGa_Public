@@ -703,32 +703,32 @@ Der Gegner hat stark gezogen (erst nach der Antwort des Spielers). Stufe B, nur 
 
 Stimmung: `ueberrascht`
 
-| Akt | Deutsch                                               | Englisch                                             |
-| --- | ----------------------------------------------------- | ---------------------------------------------------- |
-| 1   | Der Zug drüben hatte Haltung. Das muss man zugeben.   | That move had poise. One must admit it.              |
-| 1   | Drüben sitzt kein Dummkopf. Gut so.                   | That's no fool over there. Good.                     |
-| 1   | Fein gezogen, da drüben. Ich sage es ungern.          | Finely played over there. I say so reluctantly.      |
-| 1   | Ehre, wem Ehre gebührt. Das war schön.                | Honor where honor is due. That was lovely.           |
-| 1   | Nun. Man versteht dort drüben sein Handwerk.          | Well. They know their craft over there.              |
-| 1   | Den hätte ich gern selbst gespielt. Ärgerlich.        | I'd have liked to play that one. Vexing.             |
-| 2   | Das war hübsch von drüben. Nicht weitersagen.         | That was pretty of them. Don't pass it on.           |
-| 2   | Ich würde klatschen, wäre es nicht die falsche Seite. | I'd clap if it weren't the wrong side.               |
-| 2   | Endlich jemand, der dich ernst nimmt.                 | At last, someone who takes you seriously.            |
-| 2   | Donnerwetter. Da hat drüben jemand gut geschlafen.    | Good heavens. Someone over there slept well.         |
-| 2   | Im Kaffeehaus gäbe es dafür ein Stück Kuchen.         | The coffeehouse would give a slice of cake for that. |
-| 2   | Respekt nach drüben. Und nun wieder zu uns.           | My compliments over there. Now back to us.           |
-| 3   | So gut zu spielen ist frech. Das ist unsere Sache.    | Playing that well is cheeky. That's our job.         |
-| 3   | Ich bin kurz neidisch. Gleich vorbei.                 | I'm briefly jealous. It'll pass.                     |
-| 3   | Den Zug merke ich mir für die nächsten hundert Jahre. | I'll keep that move for the next hundred years.      |
-| 3   | Sag drüben nicht, dass ich beeindruckt bin.           | Don't tell them I'm impressed.                       |
-| 3   | Na so was. Die können das ja auch.                    | Well, well. They can do it too.                      |
-| 3   | Schön und lästig zugleich. Wie eine Mücke in Gold.    | Lovely and annoying at once. Like a golden gnat.     |
-| 4   | Ein würdiger Zug. Du hast würdige Gegner verdient.    | A worthy move. You've earned worthy opponents.       |
-| 4   | Vor so einem Zug nimmt man den Hut ab.                | One takes one's hat off to a move like that.         |
-| 4   | So entsteht etwas Schönes: von beiden Seiten.         | That's how beauty happens: from both sides.          |
-| 4   | Schön gespielt da drüben. Du bist nicht erschrocken.  | Beautifully played. And you didn't flinch.           |
-| 4   | Es braucht zwei für eine große Partie.                | It takes two to make a great game.                   |
-| 4   | Das freut mich fast. Es ist eine echte Partie.        | That almost pleases me. This is a real game.         |
+| Akt | Deutsch                                               | Englisch                                              |
+| --- | ----------------------------------------------------- | ----------------------------------------------------- |
+| 1   | Der Zug drüben hatte Haltung. Das muss man zugeben.   | That move over there had poise. One must admit it.    |
+| 1   | Drüben sitzt kein Dummkopf. Gut so.                   | That's no fool over there. Good.                      |
+| 1   | Fein gezogen, da drüben. Ich sage es ungern.          | Finely played over there. I say so reluctantly.       |
+| 1   | Ehre, wem Ehre gebührt. Das war schön.                | Honor where honor is due. That was lovely.            |
+| 1   | Nun. Man versteht dort drüben sein Handwerk.          | Well. They know their craft over there.               |
+| 1   | Den hätte ich gern selbst gespielt. Ärgerlich.        | I'd have liked to play that one. Vexing.              |
+| 2   | Das war hübsch von drüben. Nicht weitersagen.         | That was pretty of them. Don't pass it on.            |
+| 2   | Ich würde klatschen, wäre es nicht die falsche Seite. | I'd clap if it weren't the wrong side.                |
+| 2   | Endlich jemand, der dich ernst nimmt.                 | At last, someone who takes you seriously.             |
+| 2   | Donnerwetter. Da hat drüben jemand gut geschlafen.    | Good heavens. Someone over there slept well.          |
+| 2   | Im Kaffeehaus gäbe es dafür ein Stück Kuchen.         | The coffeehouse would give a slice of cake for that.  |
+| 2   | Respekt nach drüben. Und nun wieder zu uns.           | My compliments over there. Now back to us.            |
+| 3   | So gut zu spielen ist frech. Das ist unsere Sache.    | Playing that well is cheeky. That's our job.          |
+| 3   | Ich bin kurz neidisch. Gleich vorbei.                 | I'm briefly jealous. It'll pass.                      |
+| 3   | Den Zug merke ich mir für die nächsten hundert Jahre. | I'll keep that move for the next hundred years.       |
+| 3   | Sag drüben nicht, dass ich beeindruckt bin.           | Don't tell them I'm impressed.                        |
+| 3   | Na so was. Die können das ja auch.                    | Well, well. They can do it too.                       |
+| 3   | Schön und lästig zugleich. Wie eine Mücke in Gold.    | Lovely and annoying at once. Like a golden gnat.      |
+| 4   | Ein würdiger Zug. Du hast würdige Gegner verdient.    | A worthy move. You've earned worthy opponents.        |
+| 4   | Vor so einem Zug verbeugt man sich.                   | One bows to a move like that.                         |
+| 4   | So entsteht etwas Schönes: von beiden Seiten.         | That's how beauty happens: from both sides.           |
+| 4   | Schön gespielt da drüben. Du bist nicht erschrocken.  | Beautifully played over there. And you didn't flinch. |
+| 4   | Es braucht zwei für eine große Partie.                | It takes two to make a great game.                    |
+| 4   | Das freut mich fast. Es ist eine echte Partie.        | That almost pleases me. This is a real game.          |
 
 ### `materialgewinn`
 
@@ -749,19 +749,19 @@ Stimmung: `froh`
 | 2   | Da hat drüben jemand geträumt. Du nicht.              | Someone over there was dreaming. Not you.           |
 | 2   | Höflich zugegriffen. So gehört sich das.              | Politely taken. That's how it's done.               |
 | 2   | Ich glaube, ich habe eben gelächelt.                  | I believe I just smiled.                            |
-| 2   | Deine Beute wächst. Meine Laune ebenfalls.            | Your haul is growing. So is my good mood.           |
+| 2   | Ein guter Fang. Meine Laune steigt.                   | A good catch. My mood is rising.                    |
 | 3   | Das war fast schon Taschendiebstahl. Herrlich.        | That was practically pickpocketing. Splendid.       |
 | 3   | Drüben sucht man noch. Du hast es längst.             | They're still looking for it. You already have it.  |
 | 3   | Schnapp. Mehr sage ich dazu nicht.                    | Snap. That's all I'll say.                          |
 | 3   | War das so lässig gemeint, wie es aussah?             | Did you mean that to look so casual?                |
 | 3   | Ich tue überrascht. Aus Höflichkeit.                  | I'm acting surprised. Out of politeness.            |
 | 3   | Frei Haus geliefert, und du hast unterschrieben.      | Delivered to the door, and you signed for it.       |
-| 4   | Früher musste ich dir so etwas zeigen. Früher.        | I used to have to show you that. Used to.           |
-| 4   | Das hast du allein gesehen. Ganz allein.              | You saw that on your own. All on your own.          |
-| 4   | Ich war still. Du hast mich nicht gebraucht.          | I kept quiet. You didn't need me.                   |
+| 4   | Weißt du noch, wie das am Anfang war? Ich schon.      | Remember how this was at the start? I do.           |
+| 4   | Ich hätte gejubelt. Aber man spielt ja noch.          | I'd have cheered. But the game's still on.          |
+| 4   | Deine Augen sind besser geworden als meine.           | Your eyes have grown better than mine.              |
 | 4   | Sauber genommen. Und kein bisschen Schadenfreude.     | Cleanly taken. And not a bit of gloating.           |
 | 4   | Wer das war? Mein Lehrling. Ich sage es den Wänden.   | Who was that? My apprentice. I'm telling the walls. |
-| 4   | So ruhig nimmt nur, wer es kommen sah.                | Only someone who saw it coming takes so calmly.     |
+| 4   | So ruhig nimmt nur, wer es kommen sah.                | Only someone who saw it coming takes it so calmly.  |
 
 ### `opfer`
 
@@ -819,13 +819,13 @@ Stimmung: `froh`
 | 3   | Verzeihung, wollte das noch jemand essen?          | Pardon, was anyone still eating that?             |
 | 3   | Zwei Fliegen. Die Klappe warst du.                 | Two flies. You were the swatter.                  |
 | 3   | Mit der Gabel kannst du umgehen. Mit Suppe auch?   | You're good with a fork. How about soup?          |
-| 3   | Nachtisch auch noch? Du hast ja Besteck.           | Dessert, too? You brought the cutlery, after all. |
+| 3   | Man merkt: Du isst mit Besteck.                    | One can tell you eat with cutlery.                |
 | 3   | Gemein. Ganz meine Schule.                         | Mean. Straight out of my school.                  |
 | 3   | Entweder oder, hieß es drüben. Beides war traurig. | Either or, over there. Both were sad.             |
 | 4   | Zwei Ziele, eine ruhige Hand.                      | Two targets, one steady hand.                     |
 | 4   | Ganz ohne Eile genommen. Das ist Können.           | Taken without any hurry. That's skill.            |
-| 4   | Ich habe nichts gesagt. Ich war nicht nötig.       | I didn't say a thing. I wasn't needed.            |
-| 4   | Ich kenne Meister, die das übersehen hätten.       | I know masters who would have missed that.        |
+| 4   | Du wirst mir unheimlich. Und ich bin der Geist.    | You're starting to spook me. And I'm the ghost.   |
+| 4   | Zweimal gezielt, einmal getroffen. Das genügt.     | Aimed twice, hit once. That's enough.             |
 | 4   | Du siehst jetzt zwei Dinge zugleich. Ich staune.   | You see two things at once now. I marvel.         |
 | 4   | Leise gekommen, reich gegangen.                    | Came in quietly, left rich.                       |
 

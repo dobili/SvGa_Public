@@ -682,12 +682,12 @@
     {
       "moebel": "ca27Baumscheibe",
       "feld": [28, 53],
-      "versatz": [-4, 12]
+      "versatz": [-4, 18]
     },
     {
       "moebel": "ca27Baumscheibe",
       "feld": [50, 53],
-      "versatz": [-4, 12]
+      "versatz": [-4, 18]
     }
   ],
   "ausloeser": [

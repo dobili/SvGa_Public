@@ -331,9 +331,10 @@ Deine Beine sind aus Watte. #sprecher:erzaehler
 // Verifizierer Teil 137 (24.12.2026): Die sechs Mitspieler blendeten nach dem Gespräch auf ihren Stühlen aus;
 // jetzt stehen sie auf und gehen zur Tür, bevor ihre Bedingung umschlägt.
 An den anderen Tischen bleiben die Uhren stehen. Die Spieler geben sich die Hand und gehen hinaus. #sprecher:erzaehler #gehe:spielerA>halleAusgang;spielerB>halleAusgang;spielerC>halleAusgang;spielerD>halleAusgang;spielerE>halleAusgang;spielerF>halleAusgang
-Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nachdenklich #gehe:juno>held
+// Befund des Autors, 1.1.2027: Juno setzte sich neben {held} auf den Boden, mitten in den Tisch; jetzt auf den Stuhl an Tisch neun.
+Halbfinale. Gegen einen, der Kade Sterling heißt. #sprecher:juno #stimmung:nachdenklich #gehe:juno>21,18
 // Plausibilität (11.12.2026): Juno nennt, woran sie Kade als Perfect-Move-Spieler erkennt (weiße Jacke mit Zeichen).
-Weiße Jacke, das Zeichen auf dem Ärmel. Der ist von denen. Er hat alle vier gewonnen, keine länger als eine Stunde. #sprecher:juno #stimmung:nachdenklich
+Weiße Jacke, das Zeichen auf dem Ärmel. Der ist von denen. Er hat alle vier gewonnen, keine länger als eine Stunde. #sprecher:juno #stimmung:nachdenklich #stelle:juno>20,18>sitzt:links
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 33): Kade war nicht im Bild.
 An Tisch acht räumt ein Junge in Weiß seine Figuren ein. Er hält den Kopf ganz gerade. #sprecher:erzaehler #schwenk:kade
 -> END

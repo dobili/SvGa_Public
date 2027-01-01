@@ -7729,33 +7729,33 @@
       "sortierlinie": 12,
       "hinweis": "Steinbrücke der Parkstraße (Durchsicht Akt 1, 25.12.2026, mit KI erstellt): nördliche Brüstung"
     },
-    "mf25SteingelaenderVorn": {
-      "quelle": "spiel/eigene/steinbruecke_vorn.png",
-      "quelle_fein": "spiel/eigene/f15/steinbruecke_vorn.png",
+    "mf25SteingelaenderVornBreit": {
+      "quelle": "spiel/eigene/steinbruecke_vorn_breit.png",
+      "quelle_fein": "spiel/eigene/f15/steinbruecke_vorn_breit.png",
       "fein": 1.5,
-      "breite": 64,
+      "breite": 96,
       "hoehe": 48,
       "kollision": true,
       "art": "mauer",
       "zustand": "gebraucht",
       "stil": "klassisch",
       "maske_fein": [
-        "................",
-        "................",
-        "################",
-        "################",
-        "################",
-        "################",
-        "################",
-        "################",
-        "................",
-        "................",
-        "................",
-        "................"
+        "........................",
+        "........................",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "########################",
+        "........................",
+        "........................",
+        "........................",
+        "........................"
       ],
       "maske_fein_von_hand": "Claude 25.12.2026 (Steinbrücke der Parkstraße): Die südliche Brüstung sperrt auf ganzer Breite in Höhe ihrer Krone, der Gehsteig davor und dahinter bleibt frei",
       "sortierlinie": 8,
-      "hinweis": "Steinbrücke der Parkstraße (Durchsicht Akt 1, 25.12.2026, mit KI erstellt): südliche Brüstung mit Bogen zum Fluss"
+      "hinweis": "Steinbrücke der Parkstraße (Durchsicht Akt 1, 25.12.2026, mit KI erstellt): südliche Brüstung mit Bogen zum Fluss; seit 1.1.2027 96 statt 64 Pixel breit, damit der Bogen den Fluss überspannt (Befund des Autors)"
     },
     "mf12BrettDecke": {
       "quelle": "spiel/eigene/n1412/mf12BrettDecke/brett_decke.png",

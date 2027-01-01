@@ -865,7 +865,23 @@
           "ziel": {
             "karte": "riverton.pavillon",
             "objekt": "slick"
-          }
+          },
+          "umwege": [
+            {
+              "wenn": "wohnwagenSonntag und nicht rivertonMontagGesehen",
+              "ziel": {
+                "karte": "riverton.wohnwagen",
+                "objekt": "slickWohnwagen"
+              }
+            },
+            {
+              "wenn": "nicht rivertonMontagGesehen",
+              "ziel": {
+                "karte": "riverton.pavillon",
+                "objekt": "slick"
+              }
+            }
+          ]
         },
         {
           "text": "quest.parkclub.schritt7",

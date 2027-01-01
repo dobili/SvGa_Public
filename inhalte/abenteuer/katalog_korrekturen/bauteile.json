@@ -9443,12 +9443,12 @@
     "bauteile": [
       {
         "typ": "hoch",
-        "rahmen": [6, 4, 46, 38],
+        "rahmen": [2, 0, 62, 62],
         "hinweis": "Windrad mit Fahne oben, verdeckt nur"
       },
       {
         "typ": "saeule",
-        "rahmen": [8, 34, 44, 94],
+        "rahmen": [5, 56, 57, 144],
         "hinweis": "Gittermast, sperrt nur den Fuß"
       }
     ],
@@ -23985,12 +23985,12 @@
     "bauteile": [
       {
         "typ": "hoch",
-        "rahmen": [6, 4, 46, 36],
+        "rahmen": [2, 0, 62, 62],
         "hinweis": "Windrad mit Fahne"
       },
       {
         "typ": "saeule",
-        "rahmen": [10, 34, 44, 94],
+        "rahmen": [5, 56, 57, 144],
         "hinweis": "Gittermast"
       }
     ],

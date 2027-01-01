@@ -24,8 +24,8 @@
       "beschreibung": "Eingangsschild „PINEWOOD CAMP“ aus einem halben Baumstamm wie auf dem Ankunftsbild schild_camp und im Text (27.12.2026; von Hand gezeichnet, werkzeuge/befunde_2712.py)"
     },
     "cp14KanuKieloben": {
-      "quelle": "spiel/eigene/kanu_kieloben.png",
-      "quelle_fein": "spiel/eigene/f15/kanu_kieloben.png",
+      "quelle": "spiel/eigene/kanu_kieloben_neu.png",
+      "quelle_fein": "spiel/eigene/f15/kanu_kieloben_neu.png",
       "fein": 1.5,
       "breite": 56,
       "hoehe": 24,
@@ -33,18 +33,9 @@
       "art": "boot",
       "zustand": "gebraucht",
       "stil": "natur",
-      "hinweis": "rotes Kanu kieloben am Ufer (Befund 12 des Autors 14.12.2026, Kanufahrt im Pinewood Camp: „Zwei Kanus liegen kieloben am Ufer. Auf eins hat jemand mit Kreide ein Schachbrett gemalt.“; Gemini J21/J22, werkzeuge/jahrmarkt_ersatz.py)",
-      "maske_fein": [
-        "................",
-        "................",
-        "##############..",
-        "##############..",
-        "##############..",
-        "##############..",
-        "................",
-        "................"
-      ],
-      "maske_fein_von_hand": "Rumpf kieloben auf dem Boden (14.12.2026): ganze Länge ab Zeile 8 gesperrt; Bild vergrößert angesehen",
+      "hinweis": "rotes Kanu kieloben am Ufer (mit KI erstellt), ersetzt das grob gerasterte Bild (Befund 33 des Autors, 1.1.2027)",
+      "maske_fein": ["..............", "..............", "##############", "##############", "##############", "##############"],
+      "maske_fein_von_hand": "Rumpf auf ganzer Länge; am vergrößerten neuen Bild bestimmt, 1.1.2027 (Befund des Autors)",
       "sortierlinie": 23
     },
     "cp14KanuKreide": {

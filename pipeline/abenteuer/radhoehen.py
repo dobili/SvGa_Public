@@ -21,6 +21,8 @@ Regeln (Auftrag 23.12.2026, Maßstab: der stehende Held, figuren-neu/<figur>/rot
 - Zwischen Ende des Aufsteigens und Fahren gilt dasselbe (kein Sprung im Übergang).
 - Das erste Aufsteigebild (die Figur steht neben dem Rad) ist von der Seite höchstens um
   TOLERANZ_STEHEN höher oder niedriger als das Standbild zu Fuß.
+- Auf dem Rad ist der Scheitel höchstens SITZHOEHE mal so hoch wie im Stand (Befund 7 des Autors,
+  1.1.2027: Der blaue Radfahrer hatte den richtigen Kopf, aber einen Körper von 45 statt 36 Pixeln).
 - Ist der Kopf auf dem Rad zu breit, bekommt der Zustand in dieser Richtung einen Faktor in
   figurhoehen.json (Feld `rad`: Figur → Zustand → Richtung → Faktor, nur verkleinern); der
   Paketbau verkleinert die Bilder damit um den Fußpunkt (figurrad.mjs, radmassstab.mjs). Zurzeit
@@ -48,6 +50,10 @@ TOLERANZ_STEHEN = 0.12
 KOPF_ZEILEN = 14  # Haar und Gesicht vom Scheitel bis unter die Augen (Held: Kopf 17 Zeilen hoch)
 KOPF_BREIT = 6
 KOPF_ABWEICHUNG = 1  # ganze Pixel
+# Held fahrend 1,19, Heldin 1,3 (von vorn liegt das Vorderrad unter ihr), Radfahrer bis 1.1.2027 1,52.
+# In den Schrägen steht das Rad diagonal im Bild und reicht tiefer; dort sagt die Höhe nichts.
+SITZHOEHE = 1.32
+GERADE = ("east", "north", "west", "south")
 STELLEN = 3
 # Geprüfte Kopfbreiten, bei denen der Schädel gleich breit ist (Figur, Richtung) → Grund.
 KOPF_GEPRUEFT = {
@@ -151,6 +157,7 @@ def messe_figur(ordner: Path) -> dict[str, dict[str, float]]:
             bilder = folge(ordner, zustand, richtung)
             if bilder:
                 werte[f"kopf_{zustand}"] = statistics.median(kopfbreite(b) for b in bilder)
+                werte[f"hoch_{zustand}"] = max(scheitelhoehen(bilder), default=0)
         ergebnis[richtung] = werte
     return ergebnis
 
@@ -209,6 +216,10 @@ def befunde(
             and abs(w["aufErst"] / w["stehen"] - 1) > TOLERANZ_STEHEN
         ):
             aus.append(f"{name} {richtung}: Aufsteigen beginnt {w['aufErst']} statt {w['stehen']} hoch")
+        for zustand in VERKLEINERT:
+            hoch = w.get(f"hoch_{zustand}", 0) * gesetzt.get(zustand, {}).get(richtung, 1)
+            if richtung in GERADE and "stehen" in w and hoch > SITZHOEHE * w["stehen"]:
+                aus.append(f"{name} {richtung}: {zustand} {hoch:.0f} hoch, im Stand nur {w['stehen']}")
         if (name, richtung) not in KOPF_GEPRUEFT:
             aus += _kopfbefunde(name, richtung, w, gesetzt)
     return aus

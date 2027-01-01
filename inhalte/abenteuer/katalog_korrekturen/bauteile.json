@@ -23480,7 +23480,7 @@
     "geprueft": "von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B)"
   },
   "wc14Stellwerk": {
-    "bauteile": [{"typ": "dach", "rahmen": [4, 0, 82, 44], "hinweis": "Walmdach mit Schornstein, Draufsicht"}, {"typ": "fenster", "rahmen": [12, 45, 54, 67], "hinweis": "Fensterband der Kanzel"}, {"typ": "tuer", "rahmen": [56, 43, 71, 67], "hinweis": "Tür der Kanzel zum Podest"}, {"typ": "absatz", "rahmen": [55, 67, 82, 78], "hinweis": "Podest vor der Tür, oberes Ende der Treppe"}, {"typ": "wand", "rahmen": [8, 43, 72, 104], "hinweis": "Kanzel und Ziegelsockel (Körper)"}, {"typ": "treppe", "rahmen": [82, 58, 108, 104], "richtung": "rechts", "hinweis": "Außentreppe mit Geländer vom Podest nach rechts hinunter"}],
+    "bauteile": [{"typ": "dach", "rahmen": [4, 0, 83, 40], "hinweis": "Walmdach mit Schornstein, Draufsicht"}, {"typ": "fenster", "rahmen": [9, 42, 51, 63], "hinweis": "Fensterband der Kanzel"}, {"typ": "tuer", "rahmen": [56, 43, 71, 68], "hinweis": "Tür der Kanzel zum Podest"}, {"typ": "absatz", "rahmen": [52, 68, 79, 78], "hinweis": "Podest vor der Tür, oberes Ende der Treppe"}, {"typ": "wand", "rahmen": [6, 40, 76, 104], "hinweis": "Kanzel und Ziegelsockel (Körper)"}, {"typ": "treppe", "rahmen": [76, 58, 108, 104], "richtung": "rechts", "hinweis": "Außentreppe mit Geländer vom Podest nach rechts hinunter"}],
     "geprueft": "am vergrößerten Bild, 1.1.2027 (neues Bild stellwerk_gross.png)"
   },
   "wc5Gartenhaus": {

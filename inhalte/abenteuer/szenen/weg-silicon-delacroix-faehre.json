@@ -1190,8 +1190,9 @@
       "versatz": [6, -3]
     },
     {
-      "moebel": "sd12Steuerstand",
-      "feld": [13, 66]
+      "moebel": "sd33SteuerradGlocke",
+      "feld": [13, 66],
+      "versatz": [-10, -4]
     },
     {
       "moebel": "ld5Rettungsring",

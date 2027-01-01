@@ -974,6 +974,32 @@
       "maske_fein_von_hand": "im Maß der Figur umgerechnet (werkzeuge/faehre_massstab_1012.py, 10.12.2026); vorher: Claude, Ansicht 8.12.2026: Theke ab der Vorderkante der Arbeitsplatte (Zeile 4) bis unten",
       "sortierlinie": 31
     },
+    "sd33SteuerradGlocke": {
+      "quelle": "spiel/eigene/faehre_steuerrad_glocke.png",
+      "breite": 54,
+      "hoehe": 44,
+      "kollision": true,
+      "art": "geraet",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "blick": "unten",
+      "beschreibung": "Offener Steuerstand auf dem Vordeck in der Pixelgröße der Figuren: Steuerrad auf weißem Sockel, daneben Ständer mit Schiffsglocke und Kordel (Befund 4 des Autors, 1.1.2027; mit KI erstellt, werkzeuge/steuerstand_0101.py)",
+      "maske_fein": [
+        "..............",
+        "..............",
+        "..............",
+        "..............",
+        "..............",
+        "..............",
+        "..............",
+        "..............",
+        "..............",
+        "##############",
+        "##############"
+      ],
+      "maske_fein_von_hand": "Claude, Ansicht 1.1.2027: Sockel des Rads und Fuß des Glockenständers",
+      "sortierlinie": 43
+    },
     "sd12Steuerstand": {
       "quelle": "spiel/eigene/faehre_steuerstand_m.png",
       "quelle_fein": "spiel/eigene/f2/faehre_steuerstand_m.png",

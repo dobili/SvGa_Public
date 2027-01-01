@@ -277,8 +277,9 @@
       "id": "buero"
     },
     {
-      "moebel": "ci8Gitter",
+      "moebel": "ca33RollgitterSubway",
       "feld": [39, 45],
+      "versatz": [-12, -14],
       "wenn": "nicht ubahnOffen"
     },
     {

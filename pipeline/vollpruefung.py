@@ -1,16 +1,20 @@
-"""Vollprüflauf vor einer Version: alle Prüfungen in einem Aufruf, nebeneinander, wo es gefahrlos geht.
+"""Vollprüflauf vor einer Version: die Prüfungen der Versionsliste in einem Aufruf, nebeneinander, wo es geht.
 
 Warum (1.1.2027): Der Lauf dauerte etwa vier Stunden, fast alles nacheinander auf vier Kernen. Die
 Simulationen, Nachttests und Kartenbilder sind aber einzelne Rechnungen ohne enge Zeitgrenze; sie
 dürfen nebeneinander laufen und liefern dasselbe Ergebnis. Was Zeitgrenzen hat (Vitest, Browser),
 läuft weiter allein, sonst wird es unter Last falsch rot.
 
+Nicht dabei: weitere Nachttests mit ``ABENTEUER_SIMULATION=1`` außer den vier in NACHTTESTS und die
+Oberflächentests der Buch-App außerhalb des Abenteuers; die laufen in GitHub Actions oder einzeln.
+
 Aufruf: ``python -m pipeline.vollpruefung PRIVAT [--ab STUFE] [--bis STUFE] [--nur NAME,NAME]
 [--weiter] [--basis COMMIT [--gewollt LISTE]] [--liste]``
 ``--weiter`` überspringt, was für denselben Stand (Commit und Arbeitsstand, beide Repositorys)
 schon grün war: So lässt sich ein abgebrochener Lauf fortsetzen. Ohne ``--basis`` entfällt der
 Kartenwächter. Protokolle je Schritt und ``stand.json``: ``buch/arbeit/vollpruefung/`` (nur lokal).
-Rückgabe 1, wenn ein Schritt rot ist. Nach einem roten Bau enden die Stufen, die ihn brauchen.
+Rückgabe 1, wenn ein Schritt rot ist; eine unbekannte Stufe oder ein unbekannter Schritt bricht ab.
+Stufen, die den Bau brauchen, bauen vorher, wenn er für diesen Stand fehlt, und enden nach einem roten.
 Umgebung: ``CHROMIUM_PFAD`` (Vorgabe ``/opt/pw-browsers/chromium``).
 """
 
@@ -58,6 +62,9 @@ class Stufe:
 def _e2e(name: str, muster: str) -> Schritt:
     dateien = f'$(ls tests/e2e | grep -E "{muster}" | grep spec | grep -v zeitlupe)'
     return Schritt(name, f"npx playwright test {dateien} --retries 0 --trace off --reporter=line", APP)
+
+
+BAU = Schritt("bau", "npm run build", APP)
 
 
 def stufen(privat: Path, basis: str | None, gewollt: str | None) -> list[Stufe]:
@@ -110,7 +117,7 @@ def stufen(privat: Path, basis: str | None, gewollt: str | None) -> list[Stufe]:
         Stufe("app", (Schritt("pruefen", "npm run pruefen", APP),)),
         Stufe("startpfad", (Schritt("startpfad", "npm run pruefen:startpfad", APP),)),
         Stufe("pipeline", (Schritt("pytest", python),)),
-        Stufe("bau", (Schritt("bau", "npm run build", APP),)),
+        Stufe("bau", (BAU,)),
         Stufe("rechnen", rechnen, zugleich=4),
         Stufe("karten", (Schritt("kartenbilder", bilder),)),
     ]
@@ -195,7 +202,9 @@ class Lauf:
     def stufe(self, stufe: Stufe) -> None:
         """Führt eine Stufe aus, höchstens ``zugleich`` Schritte nebeneinander."""
         print(stufe.name, flush=True)
-        if stufe.braucht_bau and "bau" in self.rot:
+        if stufe.braucht_bau and BAU.name not in self.gruen + self.rot:
+            self.schritt(BAU)  # sonst liefe ein alter Bau mit (``--ab browser-a``)
+        if stufe.braucht_bau and BAU.name in self.rot:
             print("  übersprungen: Der Bau ist rot.", flush=True)
             self.rot.append(stufe.name)
             return
@@ -209,6 +218,9 @@ def ausschnitt(alle: list[Stufe], ab: str | None, bis: str | None, nur: list[str
     for name in filter(None, (ab, bis)):
         if name not in namen:
             sys.exit(f"Unbekannte Stufe: {name} (es gibt {', '.join(namen)})")
+    bekannt = {*namen, *(x.name for s in alle for x in s.schritte)}
+    if fremd := [n for n in nur if n not in bekannt]:
+        sys.exit(f"Unbekannt: {', '.join(fremd)} (Stufen und Schritte zeigt --liste)")
     teil = alle[namen.index(ab) if ab else 0 : namen.index(bis) + 1 if bis else None]
     if not nur:
         return teil
@@ -217,6 +229,8 @@ def ausschnitt(alle: list[Stufe], ab: str | None, bis: str | None, nur: list[str
         schritte = s.schritte if s.name in nur else tuple(x for x in s.schritte if x.name in nur)
         if schritte:
             gewaehlt.append(Stufe(s.name, schritte, s.zugleich, s.braucht_bau))
+    if not gewaehlt:
+        sys.exit("Nichts zu prüfen: --nur liegt außerhalb von --ab und --bis.")
     return gewaehlt
 
 

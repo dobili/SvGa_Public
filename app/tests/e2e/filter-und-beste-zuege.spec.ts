@@ -98,7 +98,6 @@ test("Variante: die drei besten Züge ein- und ausblenden, ohne Varianten anzule
   });
   await expect(zeile.getByRole("listitem")).toHaveCount(3);
   await zeile.scrollIntoViewIfNeeded();
-  await page.mouse.wheel(0, 200);
   await page.screenshot({ path: `${BILDER}/beste-zuege.png` });
   await pruefeBild(page, '[data-testid="variante"]');
   expect(await page.getByTestId("variantenzeile").textContent()).toBe(zuege);

@@ -81,7 +81,6 @@ GEPRUEFT: dict[str, str] = {
     "vor dir; kein Weg im Gespräch.",
     "riverton-schuppen:fahrrad:Drinnen riecht es nach Gummi und Staub": "Erster Satz am Rad im "
     "Schuppen; Mrs. Albescu wartet dort (albescuSchuppen), der Held ist schon drinnen.",
-    "Slick (slickWohnwagen); der Held ist schon drinnen.",
     "capital-arena-halle:mitspieler:{~Hier läuft eine Partie": "Am Tisch, vor dem man steht; „gehst leise "
     "weiter“ beendet das Ansprechen.",
     "port-delacroix-turnhalle:mitspieler:{~Beide sehen auf das Brett": "Am Tisch, vor dem man steht; „gehst "

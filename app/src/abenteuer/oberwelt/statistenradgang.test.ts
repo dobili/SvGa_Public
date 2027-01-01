@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { liesBelebung, type Belebung } from "./belebung";
 import { gangartVon, heldImWeg, neueBewegung, schritt, type Umgebung } from "./belebungsbewegung";
-import { FAHRTEMPO, liesRad, ohneRad, radflaeche, radvorlauf } from "./statistenradgang";
+import { FAHRTEMPO, liesRad, ohneRad, radflaeche, radlage, radvorlauf } from "./statistenradgang";
 
 const objekt = (rad?: string, weitere: Record<string, string> = {}) => ({
   layers: [
@@ -131,10 +131,41 @@ describe("Platz des Rads", () => {
     expect(radflaeche(radler(), { richtung: "rechts" }, FUSS)).toEqual(FUSS);
   });
 
+  it("neben der Bahn zählt ein Streifen mit, auch für Begleiter; eine Kachel daneben ist frei", () => {
+    const b = { ...neueBewegung({ x: 4, y: 17 }), richtung: "rechts" as const };
+    const v = radler("faehrt", { weg: "0,17 40,17", wegart: "durch" });
+    for (const y of [16.5, 16.6, 17, 17.4, 17.5]) {
+      expect(radlage(v, b, [{ x: 6, y }]), String(y)).toBe("halten");
+      expect(
+        radlage(v, b, [
+          { x: 50, y: 50 },
+          { x: 6, y },
+        ]),
+        `Begleiter ${String(y)}`,
+      ).toBe("halten");
+    }
+    for (const y of [16, 18]) expect(radlage(v, b, [{ x: 6, y }]), String(y)).toBe("frei");
+    expect(radlage(v, b, [{ x: 2, y: 17 }])).toBe("frei"); // hinter dem Rad
+    expect(radlage(radler("schiebt"), b, [{ x: 6, y: 17 }])).toBe("warten");
+    expect(radlage(radler(), b, [{ x: 6, y: 17 }])).toBeNull();
+  });
+
+  it("streift den Helden nicht, der ein paar Pixel neben der Bahn steht (Landstraße 6, 17)", () => {
+    const v = radler("faehrt", { weg: "0,5 40,5", wegart: "durch" });
+    for (const y of [4.5, 4.6, 5.4, 5.5]) {
+      const belegt = (fx: number, fy: number) => fx === 6 && fy === Math.round(y);
+      const b = neueBewegung(v.feld);
+      for (let t = 0; t < 12; t += 0.05)
+        schritt(b, v, 0.05, { ...frei, held: { x: 6, y }, belegt });
+      expect(b.x + radvorlauf(v, b), String(y)).toBeLessThan(6 - 6 / 16);
+      expect(b.richtung).toBe("rechts");
+    }
+  });
+
   it("der Vorlauf zählt beim Warten auf den Helden", () => {
     const b = { ...neueBewegung({ x: 3, y: 5 }), richtung: "rechts" as const };
     const held = { x: 5.2, y: 5 };
     expect(heldImWeg(b, { held })).toBe(false);
-    expect(heldImWeg(b, { held }, radvorlauf(radler("faehrt"), b))).toBe(true);
+    expect(radlage(radler("faehrt"), b, [held])).toBe("warten");
   });
 });

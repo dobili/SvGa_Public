@@ -11,6 +11,7 @@ import {
   ABSPANNSEITE,
   aktbilanz,
   fertigeAkte,
+  gesamtbilanz,
   mitAltenAktseiten,
   mitGezeigterAktseite,
   offeneAktseite,
@@ -144,24 +145,39 @@ describe("Seite am Ende eines Akts", () => {
     expect(mitAltenAktseiten(STAND, DATEN, new Date(TAG(5)))).toBe(STAND);
   });
 
-  it("nach Akt 4 bleibt der Abspann offen, bis er geschlossen ist (Neuladen dazwischen)", () => {
-    const ende = {
+  it("nach Akt 4 kommt erst der Epilog, dann bleibt der Abspann offen, bis er geschlossen ist", () => {
+    const abschied = {
       ...STAND,
       quests: [...STAND.quests, ...[3, 4].map((akt) => quest(letzte(akt), TAG(5), TAG(6)))],
       aktseiten: [1, 2, 3].map((akt) => ({ akt, gezeigt: TAG(5) })),
     };
-    expect(offeneAktseite(ende, DATEN)).toBe(4);
-    const vier = mitGezeigterAktseite(ende, 4, new Date(TAG(6)));
-    expect(offeneAktseite(vier, DATEN)).toBe(ABSPANNSEITE);
-    const alles = mitGezeigterAktseite(vier, ABSPANNSEITE, new Date(TAG(6)));
+    expect(offeneAktseite(abschied, DATEN)).toBeNull();
+    const nachEpilog = (stand: Abenteuerstand): Abenteuerstand => ({
+      ...stand,
+      dialogvariablen: { ...stand.dialogvariablen, epilogGesehen: true },
+    });
+    const ende = nachEpilog(abschied);
+    expect(offeneAktseite(ende, DATEN)).toBe(ABSPANNSEITE);
+    const alles = mitGezeigterAktseite(ende, ABSPANNSEITE, new Date(TAG(6)));
     expect(offeneAktseite(alles, DATEN)).toBeNull();
-    // Älterer Stand: vor dem Epilog steht der Abspann noch aus, danach nicht.
-    const alt: Abenteuerstand = { ...ende };
+    // Älterer Stand ohne Liste: vor dem Epilog kommt der Abspann nach ihm, danach gilt er als gesehen.
+    const alt: Abenteuerstand = { ...abschied };
     delete (alt as { aktseiten?: unknown }).aktseiten;
     const vorEpilog = mitAltenAktseiten(alt, DATEN, new Date(TAG(7)));
-    expect(offeneAktseite(vorEpilog, DATEN)).toBe(ABSPANNSEITE);
-    const danach = { ...alt, dialogvariablen: { ...alt.dialogvariablen, epilogGesehen: true } };
-    expect(offeneAktseite(mitAltenAktseiten(danach, DATEN, new Date(TAG(7))), DATEN)).toBeNull();
+    expect(offeneAktseite(vorEpilog, DATEN)).toBeNull();
+    expect(offeneAktseite(nachEpilog(vorEpilog), DATEN)).toBe(ABSPANNSEITE);
+    const danach = mitAltenAktseiten(nachEpilog(alt), DATEN, new Date(TAG(7)));
+    expect(offeneAktseite(danach, DATEN)).toBeNull();
+  });
+
+  it("zählt für den Glückwunsch das ganze Spiel", () => {
+    expect(gesamtbilanz(STAND)).toMatchObject({
+      nadeln: 3,
+      partien: 0,
+      aufgaben: 11,
+      funde: 3,
+      spielzeitSekunden: 7200,
+    });
   });
 
   it("Neues Spiel+: mitgenommene Funde zählen in Akt 1 nicht als neu", () => {

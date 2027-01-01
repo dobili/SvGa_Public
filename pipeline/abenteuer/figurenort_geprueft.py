@@ -5,7 +5,18 @@ Stelle passt, obwohl das Werkzeug sie meldet. Neue Kandidaten erst ansehen, dann
 ``wenn`` in orte.json, Kartenfassung) oder hier mit Grund eintragen. Stand 20.11.2026 (mittel-4).
 """
 
+# Das Ende nach dem Finale (1.1.2027, Punkt 22 des Autors).
+ENDE = "Die Feier erzählt ein Szenenbild, danach führt die Reise nach Hause; die Karte der Arena ist verdeckt"
+
 GEPRUEFT: dict[str, str] = {
+    "abschied:wegGhostCapital.slickUfer:capital-arena-aussen.abschied_ende": ENDE,
+    "abschied:wegGhostCapital.bigJoeUfer:capital-arena-aussen.abschied_ende": ENDE,
+    "abschied:capitalArena.grahamHale:capital-arena-aussen.abschied_ende": ENDE,
+    "abschied:capitalArena.victorTisch:capital-arena-aussen.abschied_ende": ENDE,
+    "abschied:capitalArena.victorFanshop:capital-arena-aussen.abschied_ende": ENDE,
+    "abschied:capitalArena.victorKreide:capital-arena-aussen.abschied_ende": ENDE,
+    "abschied:capitalArena.bigJoeTreppe:capital-arena-aussen.abschied_ende": ENDE,
+    "abschied:capitalArena.slickTreppe:capital-arena-aussen.abschied_ende": ENDE,
     "ort:capitalArena.victor:capital-arena-halle.finale_angebot": (
         "Bildzeile einer Stundenbrücke unter einem Szenenbild (zeitbruecken_09-12.md a2, 9.12.2026): "
         "erzählt einen anderen Ort, die Karte ist verdeckt"

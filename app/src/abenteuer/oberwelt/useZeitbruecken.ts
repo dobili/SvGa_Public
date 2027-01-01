@@ -23,6 +23,7 @@ import {
   type Brueckenuhren,
   type Zeitbruecke,
 } from "../regeln/zeitbruecken";
+import { stundeJetzt } from "../regeln/spieluhr";
 import { eingangsdialog } from "./eingang";
 import { type Oberweltkern } from "./kern";
 
@@ -93,7 +94,8 @@ function brueckenschritt(
   const stand = k.standRef.current;
   const welt = k.weltRef.current;
   if (!stand || welt?.kennung !== karte || welt.erinnerung) return null;
-  const variablen = stand.dialogvariablen;
+  // `stunde` von jetzt: Im Stand steht die des letzten Gesprächs (Mama schläft ab 23 Uhr).
+  const variablen = { ...stand.dialogvariablen, stunde: stundeJetzt(stand) };
   const wartet =
     Boolean(stand.rueckmeldungOffen) || eingangsdialog(welt.ort, karte, variablen) !== null;
   const lage = { karte, variablen, frei: frei && !wartet };

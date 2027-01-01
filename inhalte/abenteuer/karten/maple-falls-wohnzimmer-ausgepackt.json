@@ -1399,6 +1399,11 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "wenn",
+       "type": "string",
+       "value": "nicht abschiedGesehen"
       }
      ]
     },

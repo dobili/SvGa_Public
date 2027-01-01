@@ -65,6 +65,15 @@
       "sekunden": 60,
       "klang": null,
       "karte": "summitCity.huette"
+    },
+    {
+      "kennung": "postStapel",
+      "bruecke": "E1",
+      "wenn": "epilogGesehen und nicht postGesehen und stunde >= 5 und stunde < 23",
+      "dialog": "maple-falls-wohnzimmer.post_nach_epilog",
+      "sekunden": 2,
+      "klang": null,
+      "karte": "mapleFalls.wohnzimmer"
     }
   ]
 }

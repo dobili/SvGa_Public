@@ -239,7 +239,8 @@ Kartenleiste zu lange verdeckt (Tipp blendet sie aus).
 
 Ambrose sagt ab und zu etwas zur laufenden Partie, höchstens zweimal, oft gar nicht. Leitsatz: **Kein
 Satz darf ein Tipp sein.** Weiß der Leser danach etwas über die Stellung, das nicht schon sichtbar
-geschehen ist, entfällt er. Deshalb gibt es hier keine Bewertung der Engine (Stufe A).
+geschehen ist, entfällt er. Die Auslöser der Tabelle brauchen keine Bewertung der Engine (Stufe A);
+fünf weitere nutzen sie, aber nur im Nachhinein (Stufe B, unten).
 
 | Auslöser        | Wann                                                                          | Chance |
 | --------------- | ----------------------------------------------------------------------------- | -----: |
@@ -288,10 +289,27 @@ geschehen ist, entfällt er. Deshalb gibt es hier keine Bewertung der Engine (St
   leise der Glockenton `sternschnuppe`. Er steht mindestens vier Sekunden, auch wenn der Held schnell
   zieht. Das gilt für jeden seiner Sätze im Kopf der Partie, nie für den stummen Blick (Abschnitt 10).
   Mit „Bewegung reduzieren“ stehen Blase und Aura sofort ruhig da. Stil in `geistauftritt.css`.
-- **Code:** `regeln/ambroseambrett.ts` (Auslöser, Orte), `regeln/tischgespraech.ts` (Plan),
+- **Code:** `regeln/ambroseambrett.ts` (Auslöser, Orte), `regeln/ambrosewertung.ts` (Stufe B), `regeln/tischgespraech.ts` (Plan),
   `anbindung/useAmbroselage.ts`, `anbindung/Tischgespraech.tsx`.
-- **Noch nicht:** Patzer nach der Strafe, starke Züge des Gegners, Materialgewinn, Opfer und Gabel
-  (Stufe B, mit Engine, erst nach einem Messlauf; die Sätze stehen schon in den Spieltexten), Fehlermuster vor und nach der Partie.
+- **Stufe B, mit Bewertung** (1.1.2027): immer direkt nach einem Zug des Helden, also wenn der Gegner
+  dran ist, und nur über Vergangenes; je 25 %. Sie gehen den übrigen Auslösern vor, außer
+  `siegInSicht`.
+  - `opfer`: Der Held gab mindestens zwei Bauerneinheiten her, sie fehlten drei Halbzüge lang, jetzt hat
+    er mehr als vorher.
+  - `gabel`: Seine Gabel schlug eines ihrer Ziele, und der Gewinn hielt.
+  - `patzer`: Sein Zug kostete 25 Prozentpunkte Gewinnchance und Material, das der Gegner schon nahm.
+  - `materialgewinn`: Der Gegner patzte so, der Held schlug sofort, und der Gewinn hielt.
+  - `starkerZug`: der klar beste Zug des Gegners (anderthalb Bauerneinheiten Abstand), ein Schach oder ein
+    angenommenes Opfer, ohne Fehler des Helden davor.
+- **Woher die Werte:** aus der Hintergrundauswertung, die ohnehin läuft (`anbindung/ambrosewerte.ts`);
+  es rechnet nichts zusätzlich. Fehlt ein Wert, schweigt er und holt nichts nach. Den besten Zug liest
+  er nur für Stellungen vor einem Zug des Gegners, nie für den Helden.
+- **Messlauf Stufe B** (`ambrosewertung.messung.ts`, Partien der App-Bots bis etwa 1500, beide Seiten):
+  In 50 Partien hielten 68 von 70 Treffern zu Patzer, Gewinn, Gabel und Opfer der Prüfung mit Tiefe 18
+  stand; die zwei übrigen waren echte Fehler, nur etwas kleiner. `starkerZug` hielt zuerst nur in 7 von
+  10 Fällen und ist deshalb viel enger gefasst; in 60 Partien kam er danach nicht mehr vor. Ganz ohne
+  Ambrose blieben 50 statt 53 % der Partieseiten, zwei Sätze gab es in 11 statt 9 %.
+- **Noch nicht:** Fehlermuster vor und nach der Partie, „Rettung“ nach der Partie.
 
 ## 10. Blick zum Coach (27.12.2026)
 

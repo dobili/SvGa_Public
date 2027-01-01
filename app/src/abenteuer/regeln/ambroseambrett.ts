@@ -2,11 +2,11 @@
  * Ambrose am Brett (docs/spiel/29_Tischgespraech.md, Abschnitt 9): Worüber sagt er in einer Partie
  * von sich aus etwas, und wo sitzt er überhaupt daneben?
  *
- * Rolle im Gesamtbild: reine Regeln ohne React und ohne Engine. regeln/tischgespraech.ts baut seine
+ * Rolle im Gesamtbild: reine Regeln ohne React; sie rechnen nichts. regeln/tischgespraech.ts baut seine
  * Kommentare in den Plan des Tischs ein (Höchstzahl, Abstand, fester Zufall), anbindung/
  * Tischgespraech.tsx zeigt sie; regeln/coachblick.ts fragt hier, ob er zu sehen ist.
  * Leitsatz: Kein Satz darf ein Tipp sein. Deshalb zählt nur, was schon sichtbar auf dem Brett
- * geschehen ist und Bestand hat. Der Zufall gilt auch dann, damit sein Schweigen nichts verrät.
+ * geschehen ist und Bestand hat; auch die Auslöser mit Bewertung (regeln/ambrosewertung.ts) blicken nur zurück. Der Zufall gilt auch dann, damit sein Schweigen nichts verrät.
  * Buchbezug: Kapitel 1, Faustwerte der Figuren; Kapitel 11, Welche Phase, welches Werkzeug?
  * Abhängigkeiten: regeln/partiemomente.ts, regeln/tischereignisse.ts, regeln/abwesenheit.ts,
  * regeln/schutzengel.ts, regeln/zeithinweis.ts.
@@ -18,6 +18,7 @@ import type { Gegnerrolle } from "../schnittstelle/gegnerprofil";
 import type { Partiekarten, Abenteuerstand } from "../schnittstelle/spielstand";
 import { ambroseSpieltSelbst, ambroseSprichtJetzt } from "./abwesenheit";
 import { bilanzen, stellungspaar, unterschiedHaelt, type Partieverlauf } from "./partiemomente";
+import { WERTUNGSAUSLOESER, type Wertungsausloeser } from "./ambrosewertung";
 import { schutzengelGesperrt, schutzengelWacht } from "./schutzengel";
 import { trifftZu } from "./tischereignisse";
 import { ambroseSchweigtAmBrett } from "./zeithinweis";
@@ -37,11 +38,15 @@ export const BRETTAUSLOESER = [
   "langePartie",
 ] as const;
 
-type Brettausloeser = (typeof BRETTAUSLOESER)[number];
+type Brettausloeser = (typeof BRETTAUSLOESER)[number] | Wertungsausloeser;
 
 /** Alle Auslöser; die Zeitnot kommt von der Uhr, nicht von einem Halbzug. */
 export type Ambroseausloeser = Brettausloeser | "zeitnot";
-export const AMBROSEAUSLOESER: readonly Ambroseausloeser[] = [...BRETTAUSLOESER, "zeitnot"];
+export const AMBROSEAUSLOESER: readonly Ambroseausloeser[] = [
+  ...BRETTAUSLOESER,
+  ...WERTUNGSAUSLOESER,
+  "zeitnot",
+];
 
 /** Häufigkeit und Schwellen (Startwerte, Stellungnahme vom 27.12.2026). */
 export const AMBROSEREGELN = {
@@ -76,6 +81,11 @@ export interface Ambroselage {
   readonly theorieende: number | null;
   /** Gewöhnliches Schach? In Varianten bedeuten Material und Phase etwas anderes. */
   readonly gewoehnlich: boolean;
+  /**
+   * Auslöser aus der Bewertung je Halbzug (regeln/ambrosewertung.ts), so wie sie beim Halbzug
+   * feststanden; fehlt: keine.
+   */
+  readonly wertung?: ReadonlyMap<number, Wertungsausloeser>;
 }
 
 /** Auslöser, die auch in Varianten stimmen: Sie nennen nur den Zug oder die Länge der Partie. */
@@ -150,7 +160,7 @@ function mehrSteine(verlauf: Partieverlauf, h: number): number {
 
 /** Trifft der Auslöser auf Halbzug `h` zu? */
 export function ausgeloest(
-  ausloeser: Brettausloeser,
+  ausloeser: (typeof BRETTAUSLOESER)[number],
   verlauf: Partieverlauf,
   h: number,
   lage: Ambroselage,
@@ -180,13 +190,18 @@ export function ausgeloest(
   }
 }
 
-/** Der wichtigste Auslöser des Halbzugs oder null. Beispiel: Der Held rochiert → „rochade“. */
+/**
+ * Der wichtigste Auslöser des Halbzugs oder null. Beispiel: Der Held rochiert → „rochade“.
+ * Was die Bewertung genauer weiß (Patzer, Opfer), geht vor, nur nicht vor „siegInSicht“.
+ */
 export function brettausloeser(
   verlauf: Partieverlauf,
   h: number,
   lage: Ambroselage,
 ): Brettausloeser | null {
-  return BRETTAUSLOESER.find((a) => ausgeloest(a, verlauf, h, lage)) ?? null;
+  const sichtbar = BRETTAUSLOESER.find((a) => ausgeloest(a, verlauf, h, lage)) ?? null;
+  const genauer = lage.gewoehnlich ? lage.wertung?.get(h) : undefined;
+  return genauer && sichtbar !== "siegInSicht" ? genauer : sichtbar;
 }
 
 /**

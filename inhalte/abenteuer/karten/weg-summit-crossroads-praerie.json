@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 5,
- "nextobjectid": 1562,
+ "nextobjectid": 1566,
  "layers": [
   {
    "id": 1,
@@ -51264,6 +51264,98 @@
        "name": "wenn",
        "type": "string",
        "value": "nicht seite09Gefunden"
+      }
+     ]
+    },
+    {
+     "id": 1562,
+     "name": "sx9LeitungLaengs",
+     "type": "moebel",
+     "x": 272,
+     "y": 2176,
+     "width": 16,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2248
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 1563,
+     "name": "sx9LeitungLaengs",
+     "type": "moebel",
+     "x": 272,
+     "y": 2320,
+     "width": 16,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2392
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 1564,
+     "name": "sx9LeitungLaengs",
+     "type": "moebel",
+     "x": 272,
+     "y": 2464,
+     "width": 16,
+     "height": 80,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2536
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 1565,
+     "name": "sx9LeitungRand",
+     "type": "moebel",
+     "x": 272,
+     "y": 2608,
+     "width": 16,
+     "height": 112,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 2712
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": false
       }
      ]
     }

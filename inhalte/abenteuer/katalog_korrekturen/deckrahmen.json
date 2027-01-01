@@ -2490,6 +2490,8 @@
   "sx7WeizenBreit": [0, 2, 32, 32],
   "sx7Rangerhaus": [0, 1, 96, 96],
   "sx7Sturmkeller": [0, 3, 32, 32],
+  "sx9LeitungLaengs": [4, 0, 14, 80],
+  "sx9LeitungRand": [4, 0, 12, 112],
   "sx7Windrad": [2, 0, 62, 144],
   "sx9Bison": [7, 10, 58, 46],
   "sx9BisonLiegend": [6, 22, 58, 46],

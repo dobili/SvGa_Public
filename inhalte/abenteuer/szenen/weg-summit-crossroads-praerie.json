@@ -8541,6 +8541,26 @@
       "feld": [22, 95],
       "versatz": [0, 2],
       "wenn": "nicht seite09Gefunden"
+    },
+    {
+      "moebel": "sx9LeitungLaengs",
+      "feld": [17, 136],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9LeitungLaengs",
+      "feld": [17, 145],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9LeitungLaengs",
+      "feld": [17, 154],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9LeitungRand",
+      "feld": [17, 163],
+      "vorn": true
     }
   ],
   "ausloeser": [

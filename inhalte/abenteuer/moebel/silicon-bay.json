@@ -1327,8 +1327,6 @@
     },
     "sb5SchildPerfectMoveKlein": {
       "quelle": "spiel/eigene/schild_perfect_move_klein.png",
-      "quelle_fein": "spiel/eigene/f15/schild_perfect_move_klein.png",
-      "fein": 1.5,
       "breite": 54,
       "hoehe": 14,
       "kollision": false,

@@ -28296,19 +28296,24 @@
      "x": 672,
      "y": 0,
      "width": 112,
-     "height": 104,
+     "height": 96,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 96
+       "value": 88
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "zuschnitt",
+       "type": "string",
+       "value": "0,8,0,0"
       }
      ]
     },

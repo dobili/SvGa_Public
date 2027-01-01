@@ -15934,12 +15934,12 @@
     },
     {
      "id": 325,
-     "name": "mf4BaumGruen",
+     "name": "mf4Busch",
      "type": "moebel",
      "x": 976,
-     "y": 128,
-     "width": 48,
-     "height": 48,
+     "y": 144,
+     "width": 32,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [

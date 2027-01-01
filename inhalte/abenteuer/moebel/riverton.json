@@ -4494,9 +4494,9 @@
       "sortierlinie": 144,
       "boden_bereiche": [[8, 76, 120, 136], [48, 130, 80, 144]],
       "teilbereiche": [
-        {"rechteck": [0, 2, 128, 92], "sortierlinie": 145},
-        {"rechteck": [34, 92, 40, 138], "sortierlinie": 145},
-        {"rechteck": [88, 92, 94, 138], "sortierlinie": 145}
+        {"rechteck": [0, 2, 128, 92], "sortierlinie": 146},
+        {"rechteck": [34, 92, 40, 138], "sortierlinie": 146},
+        {"rechteck": [88, 92, 94, 138], "sortierlinie": 146}
       ]
     },
     "rv17Herd": {

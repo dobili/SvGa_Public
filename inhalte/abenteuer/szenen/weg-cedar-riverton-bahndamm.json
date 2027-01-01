@@ -2379,7 +2379,8 @@
     },
     {
       "moebel": "wc14Stellwerk",
-      "feld": [42, 0]
+      "feld": [42, 0],
+      "zuschnitt": [0, 8, 0, 0]
     },
     {
       "moebel": "n1ZaunM",

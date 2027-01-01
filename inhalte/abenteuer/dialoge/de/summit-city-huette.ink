@@ -211,7 +211,7 @@ Du musst nicht gewinnen. Ein Remis genügt für die Nadel. #sprecher:ward #stimm
 Ich vereinfache. Ich tausche, was sich tauschen lässt. #sprecher:ward #stimmung:nachdenklich
 Die meisten wollen im Mittelspiel gewinnen, weil sie das Ende fürchten. #sprecher:ward #stimmung:nachdenklich
 {wardMuede:
-    Ich habe heute Nacht nicht geschlafen. Das ist kein Grund, schlechter zu spielen. #sprecher:ward #stimmung:neutral
+    Ich habe seit Haraldsens Studie kaum geschlafen. Das ist kein Grund, schlechter zu spielen. #sprecher:ward #stimmung:neutral
     Aber vielleicht wird es einer. #sprecher:ward #stimmung:neutral
 }
 Was willst du? #sprecher:ward #stimmung:nachdenklich

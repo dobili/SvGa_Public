@@ -1,7 +1,8 @@
 /**
  * Ablauf einer Lebendschach-Aufführung auf der Karte (Befund 14 des Autors, 14.12.2026): Ansage
  * jedes Zugs, fremde Figuren ziehen von selbst, beim Zug der Heldenfigur wartet der Ablauf, bis der
- * Held das Zielfeld betritt. Bleibt er auf einem falschen Feld stehen, korrigiert ihn sein
+ * Held mitten auf dem Zielfeld steht (Befund 32, 1.1.2027: Betreten, nah loslassen oder Antippen
+ * führt ihn hin, lebendschachgang.ts). Bleibt er auf einem falschen Feld stehen, korrigiert ihn sein
  * Feldherr freundlich, er steht wieder auf seinem Feld, und das Zielfeld ist markiert. Nach dem
  * letzten Zug räumt der Ablauf ab und öffnet den Schlussdialog.
  * Seit dem 28.12.2026 (Wunsch des Autors) warten Juno und Mama neben dem Brett
@@ -25,6 +26,7 @@ import {
   type Ablauf,
   type Auffuehrung,
   type Halbzug,
+  type Kartenfeld,
 } from "../regeln/lebendschach";
 import { sprechansage } from "../../schach/sprechansage";
 import { fuehre, type Fuehrungszugang } from "./fuehrungsschicht";
@@ -32,6 +34,7 @@ import type { Lebendbilder } from "./lebendschachbilder";
 import { Lebendschachschicht, type Kinderbilder } from "./lebendschachschicht";
 import { holeZurueck, loese, schickeAnDenRand } from "./lebendschachbegleiter";
 import { Brettgang, type Bremse } from "./lebendschachgang";
+import { brettfeld, fusspunkt, standpunkt, steht } from "./lebendschachstand";
 import { stelle } from "./stellschicht";
 
 /** So lange steht eine Ansage, bevor ein Kind losgeht (ms). */
@@ -97,8 +100,7 @@ export class Lebendschachlauf {
     const ueber = u.eigene?.ueberlagerung;
     if (ueber && figuren.some((f) => f.held)) this.schicht.ueberlagere(heldsprite, ueber);
     const held = figuren.find((f) => f.held);
-    if (held)
-      stelle(u.zugang, { wer: "held", feld: feldAufKarte(u.a, held.quadrat), liegt: false });
+    if (held) this.stelleHeld(held.quadrat);
     this.gang = new Brettgang(u.zugang, u.a, u.gangart, this.schicht.zeigeStandfeld);
     schickeAnDenRand(u.zugang, u.a, this.ablauf);
     // Prüfhaken (tests/e2e/abenteuer-lebendschach.spec.ts): Halbzug und Feld des Helden.
@@ -106,6 +108,8 @@ export class Lebendschachlauf {
       halbzug: this.halbzug,
       held: this.heldfeld(),
       px: { x: u.zugang.held.x, y: u.zugang.held.y },
+      sicht: szene.cameras.main.worldView,
+      fuesse: [...this.schicht.fuesse(), fusspunkt(u.zugang.held)],
     });
   }
 
@@ -114,10 +118,18 @@ export class Lebendschachlauf {
     return this.halbzug;
   }
 
-  /** Feld des Helden jetzt (Fußkachel). */
+  /** Feld unter den Füßen des Helden. */
   private heldfeld() {
-    const { held, kachel } = this.u.zugang;
-    return { x: Math.floor(held.x / kachel), y: Math.floor(held.y / kachel) };
+    return brettfeld(this.u.zugang.held, this.u.zugang.kachel);
+  }
+
+  /** Stellt den Helden mittig auf ein Feld des Bretts (Beginn, Korrektur). */
+  private stelleHeld(quadrat: string): void {
+    const { zugang, a } = this.u;
+    const feld = feldAufKarte(a, quadrat);
+    stelle(zugang, { wer: "held", feld, liegt: false });
+    const p = standpunkt(feld, zugang.kachel);
+    zugang.held.setPosition(p.x, p.y);
   }
 
   /** Führt eine Bewegung aus; solange nimmt `takt` nichts Neues an. */
@@ -139,6 +151,7 @@ export class Lebendschachlauf {
       this.angesagt = jetzt;
       this.beginn = quadratAuf(this.u.a, this.heldfeld());
       this.hilfe = false;
+      this.gang.setzeZiel(z.heldZieht ? feldAufKarte(this.u.a, z.nach) : null);
       this.u.zeige({ farbe: z.farbe, zug: sprechansage(z.san), held: z.heldZieht, falsch: null });
       return;
     }
@@ -163,19 +176,24 @@ export class Lebendschachlauf {
     return fuehre(this.u.zugang, { wer: "held", ziel: { feld } });
   }
 
-  /** Zug der Heldenfigur: Ziel betreten → weiter; auf falschem Feld stehen geblieben → Korrektur. */
+  /** Zug der Heldenfigur: Ziel betreten oder angetippt → einrasten, dann weiter; auf falschem Feld stehen geblieben → Korrektur. */
   private pruefeHeld(z: Halbzug, jetzt: number): void {
     const quadrat = quadratAuf(this.u.a, this.heldfeld());
-    if (quadrat === z.nach) return this.fuehreAus(() => this.heldZog(z));
+    const { held, kachel } = this.u.zugang;
+    const ziel = feldAufKarte(this.u.a, z.nach);
+    if (steht(held, ziel, kachel)) return this.fuehreAus(() => this.heldZog(z));
+    const getippt = this.gang.holeTipp();
+    // Vom Rand der Lichtung her sucht er sich den Weg um Bäume und Kinder.
+    if (getippt && quadrat === null) return this.fuehreAus(() => this.kommVonWeitem(ziel));
+    if (getippt || quadrat === z.nach) return this.gang.halte(ziel, this.heldfeld());
     if (!this.hilfe && jetzt - this.angesagt >= SUCHE_MS) this.zeigeZiel(z);
     if (quadrat === null || quadrat === z.von || quadrat === this.beginn)
       return void (this.still = null);
-    const { x, y } = this.u.zugang.held;
-    const ort = `${x},${y}`; // auf den Punkt genau: Wer noch geht, steht nicht
+    const ort = `${held.x},${held.y}`; // auf den Punkt genau: Wer noch geht, steht nicht
     if (this.still?.ort !== ort) return void (this.still = { ort, seit: jetzt });
     if (jetzt - this.still.seit < STILL_MS) return;
     this.still = null;
-    stelle(this.u.zugang, { wer: "held", feld: feldAufKarte(this.u.a, z.von), liegt: false });
+    this.stelleHeld(z.von);
     this.beginn = z.von;
     this.zeigeZiel(z);
     this.u.zeige({
@@ -185,6 +203,11 @@ export class Lebendschachlauf {
     if (this.u.a.falsch) this.u.oeffneDialog(this.u.a.falsch);
   }
 
+  private async kommVonWeitem(ziel: Kartenfeld): Promise<void> {
+    await fuehre(this.u.zugang, { wer: "held", ziel: { feld: ziel } });
+    this.gang.halte(ziel, this.heldfeld());
+  }
+
   /** Markiert das Zielfeld, bis der Held dort ist. */
   private zeigeZiel(z: Halbzug): void {
     this.hilfe = true;
@@ -192,6 +215,7 @@ export class Lebendschachlauf {
   }
 
   private async heldZog(z: Halbzug): Promise<void> {
+    this.gang.setzeZiel(null);
     this.gang.halte(feldAufKarte(this.u.a, z.nach), feldAufKarte(this.u.a, z.von));
     this.schicht.markiere(null);
     await this.schicht.ziehe(z);

@@ -3,11 +3,22 @@
  * neben dem Brett statt zwischen den Figuren, auch über die Gespräche zwischen den Zügen hinweg,
  * und kommen am Ende zurück; der Held geht auf dem Brett langsamer, steht nach dem Loslassen auf
  * der Feldmitte und bleibt auf seinem Zielfeld stehen, auch wenn der Daumen zu lange drückt.
+ * Befund 32 des Autors (1.1.2027): Alle Figuren stehen mit den Füßen mitten im Feld, auch nach jedem
+ * Zug, und ein Tipp auf das Zielfeld führt den Helden hin; sein Zug gilt erst, wenn er dort steht.
  * Mit QUER_FOTOS=ORDNER entstehen Fotos (abenteuer-quer.ts).
  */
 import { expect, test, type Page } from "@playwright/test";
 import { starteMitStand } from "./abenteuer-affe";
-import { FRIST_MS, H7, probe, STAND, weiterBis } from "./abenteuer-lebendbrett";
+import {
+  alleMittig,
+  FRIST_MS,
+  H7,
+  probe,
+  schliesseDialog,
+  STAND,
+  tippeFeld,
+  weiterBis,
+} from "./abenteuer-lebendbrett";
 import { foto } from "./abenteuer-quer";
 
 const MIT_BEGLEITERN = {
@@ -22,6 +33,10 @@ const MIT_BEGLEITERN = {
 /** Voller Ausschlag schräg (Rennen), je Achse, und Kachel in Kartenpixeln. */
 const SCHRAEG_PX = 38;
 const KACHEL = 16;
+/** So weit über der Feldmitte liegt der Punkt des Helden, wenn seine Füße auf ihr stehen. */
+const FUSS = 6;
+/** h6: das zweite Zielfeld des Königs. */
+const H6 = { x: 16, y: 90 };
 /** Normales Gehen (szene.ts, TEMPO) in Kartenpixeln je Sekunde; Rennen ist 1,8-mal so schnell. */
 const GEHTEMPO = 56;
 
@@ -110,7 +125,7 @@ for (const [name, viewport] of [
       await los();
       await expect
         .poll(async () => (await probe(page))?.px, { timeout: 3000 })
-        .toEqual({ x: (H7.x + 0.5) * KACHEL, y: (H7.y + 0.5) * KACHEL });
+        .toEqual({ x: (H7.x + 0.5) * KACHEL, y: (H7.y + 0.5) * KACHEL - FUSS });
       expect((await probe(page))?.held).toEqual(H7);
       await foto(page, "lebendschach-rand-ziel", name);
 
@@ -131,6 +146,55 @@ for (const [name, viewport] of [
       await expect(page.getByTestId("abenteuer-lebendschach")).toBeVisible();
       expect(await gefolge(page)).toEqual(plaetze);
       await foto(page, "lebendschach-rand-koenig-h6", name);
+    });
+
+    test("Alle stehen mittig, und ein Tipp auf das Zielfeld führt hin", async ({
+      page,
+      browserName,
+    }) => {
+      test.skip(browserName !== "chromium", "Prüft Lagen in Kartenpixeln, nur in Chromium");
+      test.slow();
+      await starteMitStand(page, MIT_BEGLEITERN);
+      await weiterBis(page, "Ezra: „König schlägt h7“");
+      await alleMittig(page, 27);
+      await foto(page, "lebendschach-mitte-beginn", name);
+
+      // Neben das Zielfeld getippt (f7): nichts geschieht.
+      const vorher = (await probe(page))?.px;
+      await tippeFeld(page, { x: 14, y: 89 });
+      await page.waitForTimeout(600);
+      expect((await probe(page))?.px).toEqual(vorher);
+
+      // Auf das Zielfeld: Der Zug gilt erst, wenn der König mitten auf h7 steht.
+      const beimZug = page.evaluate(
+        () =>
+          new Promise<{ x: number; y: number } | undefined>((fertig) => {
+            const lies = () =>
+              (
+                globalThis as {
+                  __lebendschach?: () => { halbzug: number; px: { x: number; y: number } };
+                }
+              ).__lebendschach?.();
+            const uhr = setInterval(() => {
+              const p = lies();
+              if (p?.halbzug !== 2) return;
+              clearInterval(uhr);
+              fertig(p.px);
+            }, 10);
+          }),
+      );
+      await tippeFeld(page, H7);
+      expect(await beimZug).toEqual({
+        x: (H7.x + 0.5) * KACHEL,
+        y: (H7.y + 0.5) * KACHEL - FUSS,
+      });
+      await weiterBis(page, "Ezra: „König h6“");
+      await alleMittig(page, 25);
+      if (await page.getByTestId("abenteuer-dialog").isVisible()) await schliesseDialog(page);
+      await tippeFeld(page, H6);
+      await expect.poll(async () => (await probe(page))?.halbzug, { timeout: FRIST_MS }).toBe(4);
+      await alleMittig(page, 25);
+      await foto(page, "lebendschach-mitte-h6", name);
     });
   });
 }

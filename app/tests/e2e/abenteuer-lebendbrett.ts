@@ -11,6 +11,10 @@ export interface Probe {
   readonly held: { readonly x: number; readonly y: number };
   /** Punkt des Helden in Kartenpixeln (Kachel 16). */
   readonly px: { readonly x: number; readonly y: number };
+  /** Ausschnitt der Karte, den die Kamera zeigt (Kartenpixel). */
+  readonly sicht: { readonly x: number; readonly y: number; readonly width: number };
+  /** Fußpunkte aller Figuren auf dem Brett, der Held zuletzt. */
+  readonly fuesse: readonly { readonly x: number; readonly y: number }[];
 }
 
 /** Felder auf der Karte (a1 = 9,95; h8 = 16,88): Der Held ist der schwarze König auf g8. */
@@ -81,4 +85,38 @@ export async function schliesseDialog(seite: Page) {
       .catch(() => undefined);
   }
   await expect(dialog).toHaveCount(0);
+}
+
+const KACHEL = 16;
+/** Größte erlaubte Abweichung eines Fußpunkts von der Feldmitte (Befund 32). */
+const MITTE_PX = 2;
+
+/** Weitester Abstand eines Fußpunkts von der Mitte seines Felds in Kartenpixeln. */
+const schiefstand = (p: Probe | null) =>
+  Math.max(
+    ...(p?.fuesse ?? [{ x: 0, y: 0 }]).map((f) =>
+      Math.hypot((f.x % KACHEL) - KACHEL / 2, (f.y % KACHEL) - KACHEL / 2),
+    ),
+  );
+
+/** Prüft, dass alle `anzahl` Figuren mit den Füßen mitten in ihrem Feld stehen. */
+export async function alleMittig(seite: Page, anzahl: number) {
+  await expect
+    .poll(async () => schiefstand(await probe(seite)), { timeout: FRIST_MS })
+    .toBeLessThanOrEqual(MITTE_PX);
+  const felder = (await probe(seite))?.fuesse.map(
+    (f) => `${Math.floor(f.x / KACHEL)},${Math.floor(f.y / KACHEL)}`,
+  );
+  expect(felder).toHaveLength(anzahl);
+  expect(new Set(felder).size).toBe(anzahl);
+}
+
+/** Tippt auf die Mitte eines Felds der Karte. */
+export async function tippeFeld(seite: Page, feld: { x: number; y: number }) {
+  const sicht = (await probe(seite))?.sicht;
+  const bild = await seite.locator(".abenteuer-welt canvas").boundingBox();
+  if (!sicht || !bild) throw new Error("Brett ohne Ausschnitt");
+  const m = bild.width / sicht.width;
+  const [x, y] = [(feld.x + 0.5) * KACHEL - sicht.x, (feld.y + 0.5) * KACHEL - sicht.y];
+  await seite.touchscreen.tap(bild.x + x * m, bild.y + y * m);
 }

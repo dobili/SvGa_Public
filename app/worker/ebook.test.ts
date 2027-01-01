@@ -140,7 +140,9 @@ describe("Kauf und Abholung", () => {
       const antwort = await rufe(env, "/api/ebook/abholen", formular(angaben));
       expect(antwort.headers.get("Content-Type")).toBe("application/epub+zip");
       const inhalt = await texte(new Uint8Array(await antwort.arrayBuffer()));
-      expect(inhalt.get("OEBPS/seite.xhtml")).toContain("Bestellung ZGjVj5x4GN, 2026-12-");
+      // Der Stempel trägt das Datum des Abholens: Monat von heute, kein festes Jahr.
+      const monat = new Date().toISOString().slice(0, 8);
+      expect(inhalt.get("OEBPS/seite.xhtml")).toContain(`Bestellung ZGjVj5x4GN, ${monat}`);
     }
     const danach = await rufe(env, "/api/ebook/abholen", formular(angaben));
     expect(danach.status).toBe(303);

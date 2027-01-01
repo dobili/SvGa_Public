@@ -15912,8 +15912,8 @@
      "id": 69,
      "name": "ca7Arena",
      "type": "moebel",
-     "x": 462,
-     "y": 98,
+     "x": 460,
+     "y": 100,
      "width": 340,
      "height": 462,
      "rotation": 0,
@@ -15922,7 +15922,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 552
+       "value": 554
       },
       {
        "name": "kollision",
@@ -18049,8 +18049,8 @@
      "id": 158,
      "name": "ca12BandGesichter",
      "type": "moebel",
-     "x": 567,
-     "y": 378,
+     "x": 565,
+     "y": 380,
      "width": 129,
      "height": 19,
      "rotation": 0,
@@ -18059,7 +18059,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 468.601
+       "value": 470.601
       },
       {
        "name": "kollision",

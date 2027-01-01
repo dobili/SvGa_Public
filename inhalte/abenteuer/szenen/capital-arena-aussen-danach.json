@@ -150,7 +150,7 @@
     {
       "moebel": "ca7Arena",
       "feld": [28, 6],
-      "versatz": [14, 2],
+      "versatz": [12, 4],
       "massstab": 0.85,
       "id": "arena"
     },

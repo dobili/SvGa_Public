@@ -9486,10 +9486,10 @@
      "id": 130,
      "name": "gt8Bestatter",
      "type": "moebel",
-     "x": 501,
-     "y": 443,
-     "width": 101,
-     "height": 101,
+     "x": 502,
+     "y": 445,
+     "width": 99,
+     "height": 99,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -9506,7 +9506,7 @@
       {
        "name": "massstab",
        "type": "float",
-       "value": 0.9
+       "value": 0.88
       },
       {
        "name": "maske",

@@ -134,7 +134,7 @@
 @media (orientation: landscape) and (max-height: 500px) {
   .abenteuer-geschafft:has(img) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     column-gap: calc(var(--raster) * 3);
     align-content: start;
     max-width: none;
@@ -146,6 +146,11 @@
 
   .abenteuer-geschafft :is(h2, p) {
     margin-block: 0 var(--raster);
+  }
+
+  /* Nach der Breite des Bildschirms: Bei 568 Pixeln oder Schrift 150 % wurde „Geschafft!“ abgeschnitten (N176). */
+  .abenteuer-geschafft h2 {
+    font-size: min(2em, 3.6vw);
   }
 
   .abenteuer-geschafft dl {

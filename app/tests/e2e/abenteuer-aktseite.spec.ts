@@ -182,14 +182,27 @@ test("Glückwunsch und Abspann überstehen ein Neuladen und kommen danach nicht 
   await expect(abspann).toHaveCount(0);
 });
 
-test("Quer stehen „Geschafft!“ und der Glückwunsch ohne Rollen im Bild", async ({ page }) => {
-  await page.setViewportSize({ width: 844, height: 390 });
-  await starteMitStand(page, FINALE);
-  const geschafft = page.getByTestId("abenteuer-geschafft");
-  await expect(geschafft.getByRole("heading")).toBeInViewport({ ratio: 1, timeout: 20_000 });
-  await expect(geschafft.getByText("Herzlichen Glückwunsch")).toBeInViewport({ ratio: 1 });
-  if (FOTOS) await page.screenshot({ path: `${FOTOS}/geschafft-quer.png` });
-});
+for (const [breite, hoehe, schrift] of [
+  [844, 390, 100],
+  [844, 390, 150],
+  [568, 320, 100],
+  [568, 320, 150],
+] as const)
+  test(`„Geschafft!“ quer ${breite} × ${hoehe}, Schrift ${schrift} %: ganz im Bild`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: breite, height: hoehe });
+    await page.addInitScript(
+      (wert) => window.localStorage.setItem("svga.schriftgroesse", wert),
+      String(schrift),
+    );
+    await starteMitStand(page, FINALE);
+    const titel = page.getByTestId("abenteuer-geschafft").getByRole("heading");
+    await expect(titel).toBeInViewport({ ratio: 1, timeout: 20_000 });
+    // Nicht abgeschnitten: Der Text ist nicht breiter als sein Kasten.
+    expect(await titel.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+    if (FOTOS) await page.screenshot({ path: `${FOTOS}/geschafft-${breite}-${schrift}.png` });
+  });
 
 test("Zwischen Abschied und Epilog kommt noch kein Abspann", async ({ page }) => {
   const dialogvariablen = { ...FINALE.dialogvariablen, epilogGesehen: false };

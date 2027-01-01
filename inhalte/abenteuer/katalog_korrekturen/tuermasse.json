@@ -885,7 +885,7 @@
   },
   "spiel/eigene/stellwerk_ziegel_neu.png": {
     "herkunft": "nicht messbar",
-    "grund": "Tür seitlich auf dem Treppenabsatz (Bauteil tuer 40,26 bis 46,40, perspektivisch nur 6 px breit), Eingang oben über die Außentreppe wie beim alten Stellwerk; im Bild geprüft 10.12.2026"
+    "grund": "Tür seitlich auf dem Treppenabsatz (Bauteil tuer 40,26 bis 46,40, perspektivisch nur 6 px breit), Eingang oben über die Außentreppe wie beim alten Stellwerk; im Bild geprüft 10.12.2026; im Bild geprüft 1.1.2027: 22 Pixel hoch (1,1 Figuren), das untere Drittel verdeckt das Geländer des Absatzes"
   },
   "spiel/eigene/tunnelportal_west_4.png": {
     "herkunft": "nicht messbar",
@@ -916,7 +916,7 @@
     "herkunft": "von Hand"
   },
   "spiel/eigene/blockhuette_gipfel.png": {
-    "rahmen": [26, 91, 52, 128],
+    "rahmen": [29, 72, 49, 100],
     "herkunft": "von Hand"
   },
   "spiel/eigene/huette_maple_blau.png": {

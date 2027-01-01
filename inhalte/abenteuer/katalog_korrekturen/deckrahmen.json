@@ -6,7 +6,7 @@
   "mf8FlohmarktPlakatEn": [0, 2, 32, 48],
   "ca33RollgitterSubway": [0, 0, 72, 48],
   "sd33SteuerradGlocke": [0, 0, 54, 44],
-  "sc26BlockhuetteKamin": [0, 10, 120, 142],
+  "sc26BlockhuetteKamin": [10, 11, 100, 110],
   "pd26HausGruenFlut": [9, 0, 113, 88],
   "cc12RoboterHalb": [1, 0, 15, 18],
   "ccSchachbrett": [0, 0, 17, 14],

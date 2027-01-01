@@ -291,7 +291,9 @@
     },
     {
       "moebel": "cc4Drechslerei",
-      "feld": [17, 0]
+      "feld": [18, 2],
+      "versatz": [-3, 0],
+      "massstab": 0.8
     },
     {
       "moebel": "wr5Huehnerstall",
@@ -511,7 +513,9 @@
     },
     {
       "moebel": "iw5Kirche",
-      "feld": [50, 36]
+      "feld": [50, 37],
+      "versatz": [6, 6],
+      "massstab": 0.85
     },
     {
       "moebel": "mf4Abfalleimer",

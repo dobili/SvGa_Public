@@ -1,0 +1,145 @@
+{
+  "_hinweis": "Türblatt je Gebäudebild: [oben, unten] in Bildpixeln, ohne Zarge, Oberlicht, Vordach und Stufe, von Claude am vergrößerten Bild abgelesen (1.1.2027). Nur nötig, wo der Türrahmen in tuermasse.json höher ist als anderthalb Figuren; ohne Eintrag zählt der Rahmen. sorten: portal (Flügeltür eines öffentlichen Hauses), tor (für Fahrzeuge, Boote, Pferde) oder offen (keine Tür), je mit Grund. Prüfung: pipeline/abenteuer/tuerobergrenze.py.",
+  "blatt": {
+    "Barn_Small_16x16.png": [126, 157],
+    "ME_Singles_Camping_16x16_Mobile_House_Small_5.png": [60, 85],
+    "ME_Singles_Fire_Station_16x16_Building.png": [151, 191],
+    "ME_Singles_Generic_Building_16x16_Condo_3_44.png": [97, 124],
+    "ME_Singles_Generic_Building_16x16_Condo_3_45.png": [129, 156],
+    "ME_Singles_Generic_Building_16x16_Condo_3_46.png": [257, 284],
+    "ME_Singles_Graveyard_16x16_Grace_Chapel.png": [99, 129],
+    "ME_Singles_Hotel_and_Hospital_16x16_Hotel_1.png": [313, 348],
+    "ME_Singles_School_16x16_School_1.png": [289, 321],
+    "ME_Singles_Shopping_Center_and_Markets_16x16_Market_Small_1.png": [
+      98, 124
+    ],
+    "ME_Singles_Shopping_Center_and_Markets_16x16_Market_Small_3.png": [
+      95, 121
+    ],
+    "ME_Singles_Vehicles_16x16_Gas_Station_2.png": [85, 109],
+    "altstadt_angelladen.png": [116, 141],
+    "altstadt_baeckerei.png": [176, 206],
+    "altstadt_campus_bimbum.png": [113, 141],
+    "altstadt_campus_coolies.png": [113, 141],
+    "altstadt_campus_danger.png": [113, 141],
+    "altstadt_campus_eis.png": [117, 142],
+    "altstadt_campus_groove.png": [113, 141],
+    "altstadt_campus_musik.png": [113, 141],
+    "altstadt_campus_plume.png": [113, 141],
+    "altstadt_gelato.png": [114, 142],
+    "altstadt_laden_c.png": [113, 141],
+    "altstadt_laden_d.png": [113, 141],
+    "altstadt_metzgerei.png": [112, 141],
+    "altstadt_tackle.png": [107, 143],
+    "altstadt_vinyl.png": [165, 207],
+    "altstadt_wohnhaus_b.png": [175, 201],
+    "altstadt_wohnhaus_c.png": [175, 201],
+    "altstadt_wohnhaus_d.png": [175, 201],
+    "arena_muschel.png": [399, 432],
+    "baeckerei_haus.png": [112, 142],
+    "baeckerei_lockport.png": [106, 137],
+    "bahnhof_alt_veranda.png": [78, 114],
+    "bahnhof_museum.png": [116, 136],
+    "blockhuette_gruen.png": [57, 83],
+    "bootsschuppen.png": [34, 61],
+    "bootsschuppen_grau.png": [46, 69],
+    "ca8Laden8.png": [95, 121],
+    "fassade_barbier.png": [75, 102],
+    "fassade_bestatter.png": [71, 105],
+    "fassade_mietstall.png": [85, 118],
+    "fassade_pruefamt.png": [72, 100],
+    "fassade_schmiede.png": [74, 101],
+    "kaffeekiosk_holz.png": [64, 94],
+    "kantine_breit.png": [217, 249],
+    "laden_apotheke.png": [114, 140],
+    "laden_baeckerei.png": [95, 121],
+    "laden_blumen.png": [98, 124],
+    "laden_buecher.png": [114, 140],
+    "laden_elektro.png": [158, 184],
+    "laden_feinkost.png": [114, 140],
+    "laden_galerie.png": [162, 188],
+    "laden_hafenbedarf.png": [114, 140],
+    "laden_kaffee.png": [110, 136],
+    "laden_kaufhaus.png": [162, 188],
+    "laden_mode.png": [95, 121],
+    "laden_musik.png": [98, 124],
+    "laden_perfect_move.png": [98, 124],
+    "laden_schuhe.png": [95, 121],
+    "laden_spielwaren.png": [110, 136],
+    "laden_sport.png": [162, 188],
+    "laden_tabak.png": [95, 121],
+    "laden_uhren.png": [98, 124],
+    "laden_warenhaus.png": [159, 185],
+    "laden_wohnen.png": [158, 184],
+    "london_buchladen_hell.png": [159, 190],
+    "london_kaffeehaus_hell.png": [159, 190],
+    "london_pub_hell.png": [158, 186],
+    "london_schachsalon_hell.png": [159, 190],
+    "london_schneider_hell.png": [159, 190],
+    "motel_starlight.png": [69, 96],
+    "musikhaus_neu.png": [98, 128],
+    "pd01KreolhausBlau.png": [99, 126],
+    "pd01KreolhausGelb.png": [99, 126],
+    "pd01KreolhausGruen.png": [99, 126],
+    "pd01KreolhausRosa.png": [124, 154],
+    "pd01KreolladenBlau.png": [93, 124],
+    "pd01KreolladenGelb.png": [93, 124],
+    "pd01KreolladenMinze.png": [97, 121],
+    "pd18MusikhausRuine.png": [96, 127],
+    "pd7Laden4.png": [95, 121],
+    "pd7Markt5.png": [114, 140],
+    "pd7Stadthaus.png": [97, 124],
+    "pumpenhaus_deich.png": [124, 154],
+    "riverton_bahnhof.png": [186, 221],
+    "scheune_rot.png": [126, 157],
+    "schuppen_braun.png": [46, 71],
+    "schuppen_braun_dach.png": [46, 71],
+    "stadthaus_backstein.png": [98, 127],
+    "sternwarte_aussen.png": [89, 119],
+    "werk_halle.png": [65, 95],
+    "wohnhaus_giebel_gruen.png": [116, 142]
+  },
+  "sorten": {
+    "ME_Singles_Fire_Station_16x16_Building.png": {
+      "sorte": "tor",
+      "grund": "Ausfahrt für das Löschfahrzeug"
+    },
+    "ME_Singles_Hotel_and_Hospital_16x16_Hotel_1.png": {
+      "sorte": "portal",
+      "grund": "Flügeltür des Hotels"
+    },
+    "ME_Singles_School_16x16_School_1.png": {
+      "sorte": "portal",
+      "grund": "Flügeltür der Schule"
+    },
+    "arena_muschel.png": {
+      "sorte": "portal",
+      "grund": "Eingangshalle der Arena, Glastüren über zwei Felder"
+    },
+    "bootsschuppen.png": {
+      "sorte": "tor",
+      "grund": "Tor für Boote, ganze Breite des Schuppens"
+    },
+    "fassade_mietstall.png": {
+      "sorte": "tor",
+      "grund": "Tor des Mietstalls für Pferde und Wagen"
+    },
+    "fassade_schmiede.png": {
+      "sorte": "tor",
+      "grund": "offene Werkstatt der Schmiede"
+    },
+    "kantine_breit.png": {
+      "sorte": "portal",
+      "grund": "zweiflügelige Glastür der Werkskantine"
+    },
+    "pavillon_achteck.png": {
+      "sorte": "offen",
+      "grund": "offene Seite des Pavillons, keine Tür; Maßstab vom Autor bestätigt (RO36, 17.11.2026)"
+    },
+    "riverton_bahnhof.png": {
+      "sorte": "portal",
+      "grund": "Flügeltür der Bahnhofshalle"
+    },
+    "werk_halle.png": { "sorte": "tor", "grund": "Rolltor der Werkhalle" }
+  }
+}

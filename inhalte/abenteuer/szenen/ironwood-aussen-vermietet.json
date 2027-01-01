@@ -237,7 +237,9 @@
     },
     {
       "moebel": "iw18KantineBreit",
-      "feld": [56, 0],
+      "feld": [58, 4],
+      "versatz": [12, 4],
+      "massstab": 0.75,
       "id": "kantine"
     },
     {
@@ -269,7 +271,9 @@
     },
     {
       "moebel": "iw5Kirche",
-      "feld": [70, 35],
+      "feld": [70, 36],
+      "versatz": [6, 6],
+      "massstab": 0.85,
       "id": "kirche"
     },
     {
@@ -1641,7 +1645,8 @@
     {
       "moebel": "sb5SchildPerfectMove",
       "auf": "kantine",
-      "versatz": [0, 36]
+      "versatz": [0, 27],
+      "massstab": 0.75
     },
     {
       "moebel": "fz11BusAb",

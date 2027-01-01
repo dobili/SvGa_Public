@@ -594,13 +594,16 @@
     },
     {
       "moebel": "pd01KreolhausRosa",
-      "feld": [8, 15],
+      "feld": [9, 17],
+      "versatz": [0, 8],
+      "massstab": 0.75,
       "id": "h1"
     },
     {
       "moebel": "pd6PlaneDach",
       "auf": "h1",
-      "versatz": [16, -46]
+      "versatz": [12, -34],
+      "massstab": 0.75
     },
     {
       "moebel": "pd6Werkstatt",
@@ -634,7 +637,9 @@
     },
     {
       "moebel": "pd18MusikhausRuine",
-      "feld": [39, 31],
+      "feld": [39, 32],
+      "versatz": [15, 8],
+      "massstab": 0.85,
       "id": "mh"
     },
     {
@@ -648,17 +653,22 @@
     },
     {
       "moebel": "pd01KreolhausGruen",
-      "feld": [23, 42],
+      "feld": [23, 43],
+      "versatz": [10, 8],
+      "massstab": 0.85,
       "id": "h3"
     },
     {
       "moebel": "pd6PlaneDachKlein",
       "auf": "h3",
-      "versatz": [0, -9]
+      "versatz": [0, -8],
+      "massstab": 0.85
     },
     {
       "moebel": "pd01KreolhausGelb",
-      "feld": [32, 43]
+      "feld": [32, 44],
+      "versatz": [10, 8],
+      "massstab": 0.85
     },
     {
       "moebel": "pd6Steg",
@@ -830,7 +840,9 @@
     },
     {
       "moebel": "pd01KreolladenBlau",
-      "feld": [66, 10],
+      "feld": [66, 11],
+      "versatz": [3, 3],
+      "massstab": 0.85,
       "id": "fischladen"
     },
     {
@@ -862,12 +874,16 @@
     },
     {
       "moebel": "pd01KreolladenGelb",
-      "feld": [6, 32],
+      "feld": [6, 33],
+      "versatz": [3, 3],
+      "massstab": 0.85,
       "id": "baeckerei"
     },
     {
       "moebel": "pd01KreolhausBlau",
-      "feld": [11, 30]
+      "feld": [11, 31],
+      "versatz": [10, 8],
+      "massstab": 0.85
     },
     {
       "moebel": "pd7Markt5",
@@ -1018,12 +1034,14 @@
     {
       "moebel": "mf27DachKlimageraet",
       "auf": "fischladen",
-      "versatz": [-14, -44]
+      "versatz": [-12, -37],
+      "massstab": 0.85
     },
     {
       "moebel": "mf27DachLueftungsrohr",
       "auf": "fischladen",
-      "versatz": [22, -40]
+      "versatz": [19, -34],
+      "massstab": 0.85
     },
     {
       "moebel": "mf27DachLuke",
@@ -1038,17 +1056,20 @@
     {
       "moebel": "mf27DachLueftungsrohr",
       "auf": "baeckerei",
-      "versatz": [-18, -44]
+      "versatz": [-15, -37],
+      "massstab": 0.85
     },
     {
       "moebel": "mf27DachLueftungsrohr",
       "auf": "baeckerei",
-      "versatz": [-2, -44]
+      "versatz": [-2, -37],
+      "massstab": 0.85
     },
     {
       "moebel": "mf27DachKlimageraet",
       "auf": "baeckerei",
-      "versatz": [12, -38]
+      "versatz": [10, -32],
+      "massstab": 0.85
     },
     {
       "moebel": "mf27DachKlimageraet",

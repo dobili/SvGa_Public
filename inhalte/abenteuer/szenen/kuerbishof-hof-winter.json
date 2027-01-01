@@ -1053,7 +1053,9 @@
     },
     {
       "moebel": "n1Scheune",
-      "feld": [27, 9]
+      "feld": [28, 11],
+      "versatz": [-3, 0],
+      "massstab": 0.8
     },
     {
       "moebel": "n1Laden",

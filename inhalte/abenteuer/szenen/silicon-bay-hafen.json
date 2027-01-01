@@ -945,7 +945,9 @@
     },
     {
       "moebel": "sa01Tackle",
-      "feld": [55, 7]
+      "feld": [55, 8],
+      "versatz": [12, 13],
+      "massstab": 0.8
     },
     {
       "moebel": "caKisten",

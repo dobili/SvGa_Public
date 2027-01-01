@@ -63,16 +63,16 @@
   "objekte": [
     {
       "moebel": "ds6BahnhofAlt",
-      "feld": [21, 10],
-      "versatz": [0, 10],
-      "massstab": 0.8,
+      "feld": [21, 11],
+      "versatz": [4, 0],
+      "massstab": 0.75,
       "id": "bahnhof"
     },
     {
       "moebel": "ds6SchildAntiquariat",
       "auf": "bahnhof",
       "versatz": [0, -5],
-      "massstab": 0.8
+      "massstab": 0.75
     },
     {
       "moebel": "ds6Stationsschild",

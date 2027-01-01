@@ -5639,7 +5639,9 @@
     },
     {
       "moebel": "sx9ScheuneRot",
-      "feld": [19, 84]
+      "feld": [20, 86],
+      "versatz": [-3, 0],
+      "massstab": 0.8
     },
     {
       "moebel": "sx9SturmkellerZu",

@@ -1,82 +1,133 @@
-"""Türen nicht zu groß für die Figur (Befund des Autors, 1.1.2027, Desert Springs).
+"""Häuser im Maß der Figur: Jede Tür draußen passt zur Spielfigur (Befunde des Autors, 1.1.2027).
 
-Warum: Das Antiquariat in Desert Springs stand mit einer 44 Pixel hohen Tür auf der Karte, mehr als
-das Doppelte der Spielfigur (20 Pixel); das ganze Haus wirkte zu groß. Die Prüfung der Türgröße
-(tuergroesse.py, Regel 10.92) kennt nur eine Untergrenze und meldete nichts. Hier gilt die Obergrenze:
-Eine Haustür draußen ist höchstens HOECHSTENS mal so hoch wie die Figur, Oberlicht eingerechnet.
+Warum: Das Antiquariat in Desert Springs und die Blockhütte in Summit City standen mit Türen auf der
+Karte, die fast doppelt so hoch waren wie die Figur (20 Kartenpixel); die Häuser wirkten zu groß. Die
+Möbelprüfung (proportionen.py) lässt Gebäude aus, und tuergroesse.py kannte nur die Untergrenze.
 
-Gemessen wird wie in tuerschwelle.py (Bauteil ``tuer``, sonst tuermasse.json) mal Maßstab der Szene.
-Die Häuser in OFFEN waren am 1.1.2027 schon höher (Schulen, Bahnhof, Ladenfassaden mit Oberlicht);
-sie sind nicht geändert. Die Liste wird nur kürzer, der Dauertest meldet erledigte Einträge.
+Regel (KARTENREGELN 10.92): Das Türblatt ist höchstens GRENZEN[sorte] mal so hoch wie die Figur.
+- tuer 1,5: Eine Haustür ist etwa 2,0 bis 2,1 Meter hoch, ein Mensch 1,4 (Kind) bis 1,8 Meter, also
+  1,2- bis 1,5-mal so hoch. Der Autor hat auch die Scheune mit 1,55 (Rahmen 1,75) als zu groß gemeldet.
+- portal 1,75: Flügeltür eines öffentlichen Hauses, mindestens zwei Figuren breit.
+- tor 2,0: für Löschfahrzeug, Boote, Pferde und Wagen.
+- offen: keine Tür (Pavillon), keine Grenze.
+Der Türrahmen ist wie bisher mindestens so hoch und breit wie die Figur.
 
-Aufruf: ``python -m pipeline.abenteuer.tuerobergrenze``; Dauertest „0 Befunde“
+Gemessen wird das Türblatt aus ``katalog_korrekturen/tuerblatt.json`` (ohne Zarge, Oberlicht, Vordach),
+sonst der Türrahmen aus tuermasse.json, mal Maßstab der Szene. Andere Sorten als „tuer“ brauchen dort
+einen Grund. Ein Gebäude ohne gemessene Tür ist ein Befund, außer tuermasse.json sagt mit Grund,
+warum keine messbar ist (Wasserturm, Hauswand ohne Eingang, Tür an der Schmalseite des Stellwerks).
+
+Aufruf: ``python -m pipeline.abenteuer.tuerobergrenze [--alle]``; Dauertest „0 Befunde“
 (pipeline/tests/test_abenteuer_tuerobergrenze.py).
 """
 
 import json
 import sys
+from functools import cache
+from pathlib import Path
 
-from pipeline.abenteuer.tuergroesse import FIGUR_HOEHE, GEBAEUDE, INHALTE
-from pipeline.abenteuer.tuerschwelle import tueren
-
-HOECHSTENS = 2.0
-OFFEN = frozenset(
-    {
-        "hb7Schule",
-        "iw18KantineBreit",
-        "mf4Schule",
-        "pd01KreolhausBlau",
-        "pd01KreolhausGelb",
-        "pd01KreolhausGruen",
-        "pd01KreolhausRosa",
-        "pd18MusikhausRuine",
-        "rv8Bahnhof",
-        "rvPavillonAchteck",
-        "sa01Vinyl",
-        "sb10HotelBayview",
-    }
+from pipeline.abenteuer.tuergroesse import (
+    FIGUR_BREITE,
+    FIGUR_HOEHE,
+    GEBAEUDE,
+    INHALTE,
+    offen,
+    tuer_von,
 )
 
+SORTE_TUER, SORTE_PORTAL, SORTE_OFFEN = "tuer", "portal", "offen"
+GRENZEN = {SORTE_TUER: 1.5, SORTE_PORTAL: 1.75, "tor": 2.0, SORTE_OFFEN: float("inf")}
+PORTAL_BREITE = 2  # Figuren nebeneinander
+RUNDUNG = 1e-6
 
-def zu_hoch(szene: dict, moebel: dict, bauteile: dict) -> dict[str, float]:
-    """Häuser einer Außenkarte mit zu hoher Tür → Türhöhe in Kartenpixeln.
 
-    Beispiel: ds6BahnhofAlt ohne Maßstab → {"ds6BahnhofAlt": 44}; mit ``massstab`` 0.8 → {}.
+@cache
+def tuerblaetter() -> dict:
+    """``{"blatt": {Bild: [oben, unten]}, "sorten": {Bild: {sorte, grund}}}`` aus tuerblatt.json."""
+    return json.loads((INHALTE / "katalog_korrekturen" / "tuerblatt.json").read_text(encoding="utf-8"))
+
+
+def messe(eintrag: dict, angabe: dict) -> dict | None:
+    """Tür eines gesetzten Gebäudes im Verhältnis zur Figur, None ohne gemessene Tür.
+
+    Beispiel: sc26BlockhuetteKamin → {"sorte": "tuer", "blatt": 1.4, "rahmen": 1.4, "breite": 1.76}.
     """
+    tuer = tuer_von(angabe)
+    if not tuer:
+        return None
+    faktor = float(eintrag.get("massstab", 1))
+    bild = Path(angabe["quelle"]).name
+    oben, unten = tuerblaetter()["blatt"].get(bild, (tuer[1], tuer[3]))
+    return {
+        "sorte": tuerblaetter()["sorten"].get(bild, {}).get("sorte", SORTE_TUER),
+        "blatt": (unten - oben) * faktor / FIGUR_HOEHE,
+        "rahmen": (tuer[3] - tuer[1]) * faktor / FIGUR_HOEHE,
+        "breite": (tuer[2] - tuer[0]) * faktor / FIGUR_BREITE,
+    }
+
+
+def befund(mass: dict) -> str | None:
+    """Was an dieser Tür nicht zur Figur passt, None wenn alles passt."""
+    grenze = GRENZEN[mass["sorte"]]
+    if mass["blatt"] > grenze + RUNDUNG:
+        return f"Türblatt {mass['blatt']:.2f} Figuren hoch, höchstens {grenze:g}"
+    if mass["sorte"] == SORTE_PORTAL and mass["breite"] < PORTAL_BREITE - RUNDUNG:
+        return f"Portal nur {mass['breite']:.2f} Figuren breit: als gewöhnliche Tür prüfen"
+    if min(mass["rahmen"], mass["breite"]) < 1 - RUNDUNG:
+        return f"Tür kleiner als die Figur ({mass['breite']:.2f} breit, {mass['rahmen']:.2f} hoch)"
+    return None
+
+
+def gebaeude(szene: dict, moebel: dict) -> list[dict]:
+    """Die gesetzten Gebäude einer Außenkarte (innen: keine)."""
     if szene.get("art") != "aussen":
-        return {}
-    gefunden: dict[str, float] = {}
-    for e in szene.get("objekte", []):
-        name = e.get("moebel", "")
-        angabe = moebel.get(name, {})
-        if angabe.get("art") not in GEBAEUDE:
-            continue
-        hoehen = [(t[3] - t[1]) * float(e.get("massstab", 1)) for t in tueren(name, angabe, bauteile)]
-        if hoehen and max(hoehen) > HOECHSTENS * FIGUR_HOEHE:
-            gefunden[name] = max(hoehen)
-    return gefunden
+        return []
+    return [e for e in szene.get("objekte", []) if moebel.get(e.get("moebel"), {}).get("art") in GEBAEUDE]
 
 
-def pruefe() -> tuple[list[str], set[str]]:
-    """(Befunde ohne die offenen Häuser, Namen aller zu hohen Häuser) über alle Außenkarten."""
-    from pipeline.abenteuer.bauteilregeln import lade_bauteile
+def pruefe_szene(szene: dict, moebel: dict) -> list[str]:
+    """Befunde einer Karte. Beispiel: ds6BahnhofAlt ohne Maßstab → Türblatt 1,8; mit 0,8 → []."""
+    befunde = [f"{bild}: Tür nicht gemessen (tuermasse.json)" for bild in sorted(offen(szene, moebel))]
+    for e in gebaeude(szene, moebel):
+        mass = messe(e, moebel[e["moebel"]])
+        if mass and (text := befund(mass)):
+            befunde.append(f"{e['moebel']} {e.get('feld')}: {text}")
+    return befunde
+
+
+def aussenkarten() -> list[tuple[str, dict]]:
+    """Alle Szenen samt Fassungen als (Dateiname, Szene)."""
+    pfade = sorted((INHALTE / "szenen").glob("*.json"))
+    szenen = [(p.stem, json.loads(p.read_text(encoding="utf-8"))) for p in pfade]
+    return [(name, szene) for name, szene in szenen if szene.get("art") == "aussen"]
+
+
+def pruefe() -> list[str]:
+    """Befunde aller Außenkarten in allen Fassungen."""
     from pipeline.abenteuer.moebelliste import lade_moebel
 
-    moebel, bauteile = lade_moebel(), lade_bauteile()
-    befunde, namen = [], set()
-    for pfad in sorted((INHALTE / "szenen").glob("*.json")):
-        szene = json.loads(pfad.read_text(encoding="utf-8"))
-        for name, hoehe in zu_hoch(szene, moebel, bauteile).items():
-            namen.add(name)
-            if name not in OFFEN:
-                grenze = HOECHSTENS * FIGUR_HOEHE
-                befunde.append(f"{pfad.stem}: Tür von {name} {hoehe:g} Pixel hoch, höchstens {grenze:g}")
-    return befunde, namen
+    moebel = lade_moebel()
+    return [f"{name}: {b}" for name, szene in aussenkarten() for b in pruefe_szene(szene, moebel)]
+
+
+def liste() -> list[str]:
+    """Alle Gebäude mit gemessener Tür, größtes Türblatt zuerst."""
+    from pipeline.abenteuer.moebelliste import lade_moebel
+
+    moebel = lade_moebel()
+    zeilen = []
+    for name, szene in aussenkarten():
+        for e in gebaeude(szene, moebel):
+            if mass := messe(e, moebel[e["moebel"]]):
+                zeilen.append((-mass["blatt"], f"{mass['blatt']:.2f} {mass['sorte']} {name} {e['moebel']}"))
+    return [text for _, text in sorted(zeilen)]
 
 
 def main() -> int:
-    befunde, namen = pruefe()
-    print("\n".join([*befunde, f"{len(befunde)} Befunde, {len(namen & OFFEN)} offen"]))
+    if "--alle" in sys.argv:
+        print("\n".join(liste()))
+    befunde = pruefe()
+    print("\n".join([*befunde, f"{len(befunde)} Befunde"]))
     return 1 if befunde else 0
 
 

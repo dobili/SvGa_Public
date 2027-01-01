@@ -121,13 +121,21 @@
       "feld": [54, 1],
       "versatz": [-1, 0]
     },
-    { "moebel": "ca9BordL1", "feld": [54, 0], "versatz": [-1, 0] },
+    {
+      "moebel": "ca9BordL1",
+      "feld": [54, 0],
+      "versatz": [-1, 0]
+    },
     {
       "moebel": "ca9BordL13",
       "feld": [25, 1],
       "versatz": [-2, 0]
     },
-    { "moebel": "ca9BordL1", "feld": [25, 0], "versatz": [-2, 0] },
+    {
+      "moebel": "ca9BordL1",
+      "feld": [25, 0],
+      "versatz": [-2, 0]
+    },
     {
       "moebel": "ca9BordL16",
       "feld": [27, 14],
@@ -140,7 +148,9 @@
     },
     {
       "moebel": "ca7Arena",
-      "feld": [27, 1],
+      "feld": [28, 6],
+      "versatz": [14, 2],
+      "massstab": 0.85,
       "id": "arena"
     },
     {
@@ -658,7 +668,8 @@
     {
       "moebel": "ca12BandGesichter",
       "auf": "arena",
-      "versatz": [0, 26]
+      "versatz": [0, 22],
+      "massstab": 0.85
     },
     {
       "moebel": "sbFoodtruck",

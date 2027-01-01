@@ -50,7 +50,10 @@ export function useSchrittschutz(schritt: object, dauer: number, pause: boolean)
   useEffect(() => {
     if (!aktiv) return;
     const uhr = window.setTimeout(() => setzeFrei(schritt), dauer);
-    return () => window.clearTimeout(uhr);
+    return () => {
+      window.clearTimeout(uhr);
+      setzeFrei(null); // nach einer Pause im selben Schritt (Text aufgeklappt) beginnt sie neu
+    };
   }, [schritt, aktiv, dauer]);
   return aktiv && frei !== schritt;
 }

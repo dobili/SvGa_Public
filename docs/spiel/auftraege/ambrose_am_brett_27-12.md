@@ -1,7 +1,6 @@
 # Ambrose kommentiert die Partie: Tonleitfaden und Satzkatalog
 
-Zweite Fassung vom 27.12.2026, nach der Auslöserliste des App-Chats und den Entscheidungen des Hauptchats. **Noch nicht
-in den Spieltexten.** Die Sätze stehen maschinenlesbar in `ambrose_am_brett_27-12.json` (Schlüssel wie in
+Zweite Fassung vom 27.12.2026, nach der Auslöserliste des App-Chats und den Entscheidungen des Hauptchats. Die Sätze stehen maschinenlesbar in `ambrose_am_brett_27-12.json` (Schlüssel wie in
 `inhalte/abenteuer/texte/`); der Dauertest `python -m pipeline.abenteuer.ambrosesaetze` prüft Länge, Dopplungen und die
 Verbotsliste, erst im Entwurf, nach dem Einbau in den Spieltexten.
 
@@ -9,7 +8,7 @@ Verbotsliste, erst im Entwurf, nach dem Einbau in den Spieltexten.
 | ----------- | -------------------------------------------------------------- | ----- |
 | Abschnitt 4 | Stufe A, elf Auslöser ohne Engine, wird eingebaut              | 264   |
 | Abschnitt 5 | Erinnerungssätze vor oder nach der Partie, noch nicht im Spiel | 108   |
-| Abschnitt 7 | weitere Auslöser, noch nicht im Spiel                          | 192   |
+| Abschnitt 7 | weitere Auslöser; fünf für Stufe B stehen in den Spieltexten   | 216   |
 
 ## 1. Einordnung
 
@@ -626,7 +625,11 @@ Brauen und kleinem Lächeln (Bildwunsch für S3, nicht nötig für den Anfang). 
 das Gefühl zum Urteil machen. Für Vorleser genügt der Alternativtext „Ambrose“, ohne Zustand, sonst bekämen nur sie eine
 Bewertung vorgelesen. Er schaut nicht zu, wenn er abwesend ist; der Platz bleibt dann leer.
 
-## 7. Noch nicht im Spiel
+## 7. Weitere Auslöser
+
+Stufe B (1.1.2027): `patzer`, `starkerZug`, `materialgewinn`, `opfer` und `gabel` stehen mit je sechs Sätzen pro Akt in
+den Spieltexten, im Format der Stufe A (`tisch.ambrose.<ausloeser>.akt<a>.<n>` und `.stimmung`). Sie erscheinen erst,
+wenn die App die Auslöser aus der Engine-Bewertung erkennt. Wann ein Satz erlaubt ist, steht in Abschnitt 3.
 
 ### `spaeteRochade`
 
@@ -766,20 +769,32 @@ Eigenes Opfer, nachdem es aufging. Stufe B.
 
 Stimmung: `froh`
 
-| Akt | Deutsch                                                 | Englisch                                          |
-| --- | ------------------------------------------------------- | ------------------------------------------------- |
-| 1   | Du hast etwas gewagt. Ich bin nicht unbeeindruckt.      | You dared something. I am not unimpressed.        |
-| 1   | Erst geben, dann nehmen. Das ist Stil.                  | First give, then take. That is style.             |
-| 1   | Ein Opfer, das aufging. So etwas liebe ich.             | A sacrifice that worked. I do love those.         |
-| 2   | Da schlägt mein altes Herz schneller.                   | That makes my old heart beat faster.              |
-| 2   | Im Kaffeehaus stünden jetzt alle auf den Stühlen.       | In the coffeehouse they'd be standing on chairs.  |
-| 2   | Das war mutig. Und schön. Beides zugleich.              | That was brave. And beautiful. Both at once.      |
-| 3   | Diesen Leichtsinn hast du von mir. Streite es nicht ab. | You got that recklessness from me. Don't deny it. |
-| 3   | Ich bin verliebt in diese Partie.                       | I'm in love with this game.                       |
-| 3   | Geopfert, und es ging auf. Zeig es mir noch einmal.     | You sacrificed, and it worked. Show me again.     |
-| 4   | Dafür habe ich Schach geliebt. Danke.                   | That's why I loved chess. Thank you.              |
-| 4   | Mutig wie ich. Und klüger als ich.                      | As bold as I was. And wiser.                      |
-| 4   | Dieses Opfer hätte ich gern unterschrieben.             | I'd gladly have signed that sacrifice.            |
+| Akt | Deutsch                                                 | Englisch                                                |
+| --- | ------------------------------------------------------- | ------------------------------------------------------- |
+| 1   | Du hast etwas gewagt. Ich bin nicht unbeeindruckt.      | You dared something. I am not unimpressed.              |
+| 1   | Erst geben, dann nehmen. Das ist Stil.                  | First give, then take. That is style.                   |
+| 1   | Ein Opfer, das aufging. So etwas liebe ich.             | A sacrifice that worked. I do love those.               |
+| 1   | Man gibt etwas her und wird dabei reicher. Seltsam.     | One gives something away and grows richer. Curious.     |
+| 1   | Großzügig. Und, wie sich zeigt, berechnend.             | Generous. And, as it turns out, calculating.            |
+| 1   | Ich hielt kurz die Luft an. Aus alter Gewohnheit.       | I held my breath a moment. Out of old habit.            |
+| 2   | Da schlägt mein altes Herz schneller.                   | That makes my old heart beat faster.                    |
+| 2   | Im Kaffeehaus stünden jetzt alle auf den Stühlen.       | In the coffeehouse they'd be standing on chairs.        |
+| 2   | Das war mutig. Und schön. Beides zugleich.              | That was brave. And beautiful. Both at once.            |
+| 2   | So etwas stand früher in der Zeitung.                   | That sort of thing used to make the papers.             |
+| 2   | Du hast die Tür aufgestoßen und das Fenster gleich mit. | You kicked the door open, and the window with it.       |
+| 2   | Drüben hat man es für ein Geschenk gehalten.            | Over there they took it for a gift.                     |
+| 3   | Diesen Leichtsinn hast du von mir. Streite es nicht ab. | You got that recklessness from me. Don't deny it.       |
+| 3   | Ich bin verliebt in diese Partie.                       | I'm in love with this game.                             |
+| 3   | Geopfert, und es ging auf. Zeig es mir noch einmal.     | You sacrificed, and it worked. Show me again.           |
+| 3   | Weggeworfen hast du es. Mit Absicht. Ich jubele leise.  | You threw it away. On purpose. I'm cheering quietly.    |
+| 3   | Wer braucht schon alles? Du offenbar nicht.             | Who needs everything? Not you, apparently.              |
+| 3   | Das erzähle ich jedem Geist, den ich treffe.            | I'm telling every ghost I meet about this.              |
+| 4   | Dafür habe ich Schach geliebt. Danke.                   | That's why I loved chess. Thank you.                    |
+| 4   | Mutig wie ich. Und klüger als ich.                      | As bold as I was. And wiser.                            |
+| 4   | Dieses Opfer hätte ich gern unterschrieben.             | I'd gladly have signed that sacrifice.                  |
+| 4   | Du hast dir vertraut. Das war der schönste Teil.        | You trusted yourself. That was the best part.           |
+| 4   | Hundertsechzig Jahre, und mir stockt der Atem.          | A hundred and sixty years, and it takes my breath away. |
+| 4   | Solche Partien schreibt man auf und hebt sie auf.       | Games like this get written down and kept.              |
 
 ### `gabel`
 
@@ -787,20 +802,32 @@ Eigene Gabel, nachdem sie Material gewonnen hat. Stufe B.
 
 Stimmung: `froh`
 
-| Akt | Deutsch                                          | Englisch                                 |
-| --- | ------------------------------------------------ | ---------------------------------------- |
-| 1   | Zwei auf einen Streich. Wie im Märchen.          | Two at one blow. As in the fairy tale.   |
-| 1   | Eine Gabel. Endlich Tischmanieren.               | A fork. Table manners at last.           |
-| 1   | Zwei Briefe, ein Bote. Ordentlich.               | Two letters, one messenger. Decent.      |
-| 2   | Die Gabel war fleißig. Der Teller ist leer.      | The fork was busy. The plate is clean.   |
-| 2   | Drüben konnte man sich nicht zweiteilen.         | They couldn't be in two places at once.  |
-| 2   | Das nenne ich sparsam gearbeitet.                | That's what I call economical work.      |
-| 3   | Verzeihung, wollte das noch jemand essen?        | Pardon, was anyone still eating that?    |
-| 3   | Zwei Fliegen. Die Klappe warst du.               | Two flies. You were the swatter.         |
-| 3   | Mit der Gabel kannst du umgehen. Mit Suppe auch? | You're good with a fork. How about soup? |
-| 4   | Zwei Ziele, eine ruhige Hand.                    | Two targets, one steady hand.            |
-| 4   | Ganz ohne Eile genommen. Das ist Können.         | Taken without any hurry. That's skill.   |
-| 4   | Ich habe nichts gesagt. Ich war nicht nötig.     | I didn't say a thing. I wasn't needed.   |
+| Akt | Deutsch                                            | Englisch                                          |
+| --- | -------------------------------------------------- | ------------------------------------------------- |
+| 1   | Zwei auf einen Streich. Wie im Märchen.            | Two at one blow. As in the fairy tale.            |
+| 1   | Eine Gabel. Endlich Tischmanieren.                 | A fork. Table manners at last.                    |
+| 1   | Zwei Briefe, ein Bote. Ordentlich.                 | Two letters, one messenger. Decent.               |
+| 1   | Ein Zug, zwei Sorgen. Nicht für dich.              | One move, two worries. Not for you.               |
+| 1   | Man kann nicht an zwei Orten sein. Ich übe noch.   | One can't be in two places. I'm still practicing. |
+| 1   | Sparsam. Meine Mutter hätte genickt.               | Thrifty. My mother would have nodded.             |
+| 2   | Die Gabel war fleißig. Der Teller ist leer.        | The fork was busy. The plate is clean.            |
+| 2   | Drüben konnte man sich nicht zweiteilen.           | They couldn't be in two places at once.           |
+| 2   | Das nenne ich sparsam gearbeitet.                  | That's what I call economical work.               |
+| 2   | Zweimal geklopft, einmal aufgemacht.               | Two knocks, one door opened.                      |
+| 2   | Bestellt war eins, serviert wurden zwei.           | One was ordered, two were served.                 |
+| 2   | Beide Hände voll, und nur eine zum Retten.         | Both hands full, and only one to save with.       |
+| 3   | Verzeihung, wollte das noch jemand essen?          | Pardon, was anyone still eating that?             |
+| 3   | Zwei Fliegen. Die Klappe warst du.                 | Two flies. You were the swatter.                  |
+| 3   | Mit der Gabel kannst du umgehen. Mit Suppe auch?   | You're good with a fork. How about soup?          |
+| 3   | Nachtisch auch noch? Du hast ja Besteck.           | Dessert, too? You brought the cutlery, after all. |
+| 3   | Gemein. Ganz meine Schule.                         | Mean. Straight out of my school.                  |
+| 3   | Entweder oder, hieß es drüben. Beides war traurig. | Either or, over there. Both were sad.             |
+| 4   | Zwei Ziele, eine ruhige Hand.                      | Two targets, one steady hand.                     |
+| 4   | Ganz ohne Eile genommen. Das ist Können.           | Taken without any hurry. That's skill.            |
+| 4   | Ich habe nichts gesagt. Ich war nicht nötig.       | I didn't say a thing. I wasn't needed.            |
+| 4   | Ich kenne Meister, die das übersehen hätten.       | I know masters who would have missed that.        |
+| 4   | Du siehst jetzt zwei Dinge zugleich. Ich staune.   | You see two things at once now. I marvel.         |
+| 4   | Leise gekommen, reich gegangen.                    | Came in quietly, left rich.                       |
 
 ### `rettung`
 

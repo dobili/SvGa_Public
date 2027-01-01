@@ -31,6 +31,9 @@ PLATZHALTER = "{eroeffnung}. "
 AM_BRETT = re.compile(r"^tisch\.ambrose\.(\w+)\.akt[1-4]\.\d+$")
 ERINNERUNG = re.compile(r"^tisch\.ambrose\.erinnerung\.\w+\.(vorher|wieder|ausgeblieben)\.\d+$")
 
+#: So viele Sätze braucht ein Auslöser je Akt, damit er sich nicht gleich wiederholt (wie tischtexte.test.ts).
+SAETZE_JE_AKT = 6
+
 #: Nirgends erlaubt: Feld, Tipp, Vorwurf, Urteil über die Stellung, „später“ (Story-Bibel, Abschnitt 1),
 #: Wörter mit Geschlecht für Spieler oder Rivale.
 VERBOTEN = {
@@ -86,6 +89,14 @@ def pruefe_satz(sprache: str, schluessel: str, satz: str) -> list[str]:
     return befunde
 
 
+def luecken(texte: Mapping[str, str]) -> list[str]:
+    """Auslöser am Brett mit zu wenigen Sätzen in einem Akt. Beispiel: „opfer.akt3: 3 von 6“."""
+    anzahl = Counter(k.rsplit(".", 1)[0] for k in texte if AM_BRETT.match(k))
+    ausloeser = sorted({gruppe.rsplit(".", 1)[0] for gruppe in anzahl})
+    gruppen = [f"{a}.akt{akt}" for a in ausloeser for akt in range(1, 5)]
+    return [f"{g}: {anzahl[g]} von {SAETZE_JE_AKT}" for g in gruppen if anzahl[g] < SAETZE_JE_AKT]
+
+
 def befunde(texte: Mapping[str, Mapping[str, str]]) -> list[str]:
     """Alle Befunde: je Satz, doppelte Sätze einer Sprache, Schlüssel ohne Übersetzung."""
     aus = []
@@ -101,6 +112,7 @@ def befunde(texte: Mapping[str, Mapping[str, str]]) -> list[str]:
 def main() -> int:
     texte = lade()
     funde = befunde(texte)
+    funde += [f"zu_wenig: {sprache} {g}" for sprache, zeilen in texte.items() for g in luecken(zeilen)]
     print("\n".join(funde))
     print(f"{len(texte['de'])} Sätze je Sprache, {len(funde)} Befunde")
     return 1 if funde else 0

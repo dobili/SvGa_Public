@@ -290,8 +290,8 @@ geschehen ist, entfällt er. Deshalb gibt es hier keine Bewertung der Engine (St
   Mit „Bewegung reduzieren“ stehen Blase und Aura sofort ruhig da. Stil in `geistauftritt.css`.
 - **Code:** `regeln/ambroseambrett.ts` (Auslöser, Orte), `regeln/tischgespraech.ts` (Plan),
   `anbindung/useAmbroselage.ts`, `anbindung/Tischgespraech.tsx`.
-- **Noch nicht:** Patzer nach der Strafe und starke Züge des Gegners (Stufe B, mit Engine, erst nach
-  einem Messlauf), Fehlermuster vor und nach der Partie.
+- **Noch nicht:** Patzer nach der Strafe, starke Züge des Gegners, Materialgewinn, Opfer und Gabel
+  (Stufe B, mit Engine, erst nach einem Messlauf; die Sätze stehen schon in den Spieltexten), Fehlermuster vor und nach der Partie.
 
 ## 10. Blick zum Coach (27.12.2026)
 

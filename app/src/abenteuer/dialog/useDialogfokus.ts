@@ -38,7 +38,7 @@ export function useDialogfokus(
     const element = fenster.current;
     if (!element || !darfFokussieren(element)) return;
     element
-      .querySelector<HTMLButtonElement>("button:not(:disabled)")
+      .querySelector<HTMLButtonElement>("button:not(:disabled, .abenteuer-bildschalter)")
       ?.focus({ preventScroll: true });
   }, [fenster, schritt, zeile, wartet]);
 }

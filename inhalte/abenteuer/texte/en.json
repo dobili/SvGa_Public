@@ -129,6 +129,8 @@
   "oberwelt.keinSpielstand": "No saved game. Start the adventure from the start map.",
   "oberwelt.nochNichtGebaut": "That isn't in the prototype yet.",
   "dialog.weiter": "Next",
+  "dialog.bildAnsehen": "View picture, hide text",
+  "dialog.textZeigen": "Show text",
   "dialog.abbrechen": "Cancel",
   "dialog.ueberspringen": "Skip",
   "dialog.anhalten": "Stop",

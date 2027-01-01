@@ -469,8 +469,10 @@ body.abenteuer-mit-kulisse {
   font-style: italic;
   font-weight: 400;
   opacity: 0.75;
-  /* Als Ganzes umbrechen, nicht „nur / du hörst ihn“ (Querformat, Blickprobe 24.11.2026). */
-  white-space: nowrap;
+  /* Als Ganzes umbrechen, nicht „nur / du hörst ihn“ (Blickprobe 24.11.2026); im Kasten nur, wenn die
+     Zeile selbst zu schmal ist (320 px, Schrift 150 %, N172: rechts abgeschnitten). */
+  display: inline-block;
+  max-width: 100%;
 }
 
 .abenteuer-dialog-fluestern::before {

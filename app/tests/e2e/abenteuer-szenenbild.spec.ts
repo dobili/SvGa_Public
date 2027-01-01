@@ -10,6 +10,7 @@
 import { expect, test } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 import { rechteck } from "./abenteuer-quer";
+import { textfehler } from "./abenteuer-textlage";
 
 /** Das Zimmer mit Ambrose am Fenster (seit 0.3.179, `#szenenbild:hotelzimmerNachtAmbrose`). */
 const NACHTBILD = "bilder/hotelzimmer-nacht-ambrose.webp";
@@ -45,6 +46,7 @@ test("Die Nacht im Hotelzimmer deckt die Karte über mehrere Zeilen", async ({ p
   expect(flaeche.rechts).toBeGreaterThanOrEqual(welt.rechts - 1);
   expect(flaeche.oben).toBeLessThanOrEqual(welt.oben + 1);
   expect(flaeche.unten).toBeGreaterThanOrEqual(welt.unten - 1);
+  await expect(page.locator(".abenteuer-dialog")).not.toHaveAttribute("data-bildfrei", "ja");
   const oben = await page.evaluate(() => {
     const text = document.querySelector(".abenteuer-dialog-text");
     if (!text) return false;
@@ -69,4 +71,141 @@ test("Die Nacht im Hotelzimmer deckt die Karte über mehrere Zeilen", async ({ p
   await page.locator(".abenteuer-dialog-weiter").click({ timeout: 8000 });
   await expect(zeile).toContainText("Zehn nach drei", { timeout: 40000 });
   await expect(bild).toHaveAttribute("data-szenenbild", NACHTBILD);
+});
+
+/** Am Motel in Desert Springs nach der Nadel: die Nacht am Schwimmbecken. */
+const BECKEN = {
+  ...GRUNDSTAND,
+  handlung: { akt: 3, szene: "akt3.start", liga: null, durchlauf: 1 },
+  position: { karte: "desertSprings.aussen", x: 12, y: 30, richtung: "oben" },
+  besuchteOrte: ["mapleFalls", "cedarCreek", "riverton", "ironwood", "desertSprings"],
+  dialogvariablen: {
+    ...EINLEITUNG_GESEHEN,
+    nadelDesertSprings: 1,
+    ankunftDesertSpringsGesehen: true,
+  },
+};
+/** Unterkante des Motivs (Kopf bis Hände der sitzenden Figur) in Anteilen der Bildhöhe, bildmotive.ts. */
+const MOTIV_UNTEN = 0.96;
+
+// Befund des Autors, 1.1.2027: Der Textkasten verdeckte die Figur am Beckenrand.
+for (const sprache of ["de", "en"] as const)
+  test(`Erst das Bild, dann der Text, das Motiv über dem Kasten: ${sprache}`, async ({ page }) => {
+    test.slow();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await starteMitStand(page, BECKEN, sprache === "en" ? { sprache } : {});
+    await page.getByTestId("abenteuer-aktion").click({ timeout: 15000 });
+    const fenster = page.locator(".abenteuer-dialog");
+    const foto = async (name: string) => {
+      if (process.env.BILD_FOTOS)
+        await page.screenshot({ path: `${process.env.BILD_FOTOS}/${name}_${sprache}.png` });
+    };
+    // Ein Tipp irgendwo zeigt den Text sofort; der Doppeltipp geht nicht gleich weiter.
+    await expect(fenster).toHaveAttribute("data-bildfrei", "ja");
+    await foto("frei");
+    await page.getByTestId("abenteuer-bildtipp").click({ position: { x: 200, y: 300 } });
+    await expect(fenster).not.toHaveAttribute("data-bildfrei", "ja");
+    const satz = sprache === "en" ? "pool" : "Schwimmbeckens";
+    await expect(page.locator(".abenteuer-dialog-text")).toContainText(satz);
+
+    await page.waitForTimeout(600); // Blende und Verschiebung
+    await foto("text");
+    const lage = () =>
+      page.evaluate((anteil) => {
+        const flaeche = document.querySelector<HTMLElement>(".abenteuer-szenenbild");
+        const kasten = document.querySelector(".abenteuer-dialog")?.getBoundingClientRect();
+        const r = flaeche?.getBoundingClientRect();
+        const hub = Number.parseFloat(flaeche?.style.getPropertyValue("--bildhub") ?? "0");
+        return { motiv: (r?.top ?? 0) + (r?.height ?? 0) * anteil - hub, kasten: kasten?.top ?? 0 };
+      }, MOTIV_UNTEN);
+    const mitText = await lage();
+    expect(mitText.motiv).toBeLessThanOrEqual(mitText.kasten);
+
+    // Einklappen: nur „Weiter“ und der Schalter bleiben; die nächste Zeile zeigt ihren Text wieder.
+    const schalter = page.getByTestId("abenteuer-bildschalter");
+    await schalter.click();
+    await expect(page.locator(".abenteuer-dialog-text")).toBeHidden();
+    await expect(page.locator(".abenteuer-dialog-weiter")).toBeVisible();
+    await page.waitForTimeout(600);
+    await foto("zu");
+    expect((await lage()).kasten).toBeGreaterThan(mitText.kasten + 60);
+    await schalter.click();
+    await expect(page.locator(".abenteuer-dialog-text")).toBeVisible();
+    await schalter.click();
+    await page.locator(".abenteuer-dialog-weiter").click();
+    await expect(page.locator(".abenteuer-dialog-text")).toBeVisible();
+
+    // Quer steht das Bild neben dem Text: kein Schalter, keine Verschiebung.
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(schalter).toBeHidden();
+    await foto("quer");
+    await expect(page.getByTestId("abenteuer-szenenbild")).toHaveAttribute(
+      "style",
+      /bildhub: ?0px/,
+    );
+  });
+
+test("Beginnt das Gespräch quer, bleibt das Bild stehen; hochkant wandert es nicht zurück", async ({
+  page,
+}) => {
+  // N169 und N170 (Prüfung V2, 1.1.2027).
+  test.slow();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await starteMitStand(page, BECKEN);
+  await page.getByTestId("abenteuer-aktion").click({ timeout: 15000 });
+  const fenster = page.locator(".abenteuer-dialog");
+  await expect(fenster).not.toHaveAttribute("data-bildfrei", "ja", { timeout: 15000 });
+  const hub = () =>
+    page
+      .getByTestId("abenteuer-szenenbild")
+      .evaluate((e) => Number.parseFloat((e as HTMLElement).style.getPropertyValue("--bildhub")));
+  await page.waitForTimeout(600);
+  expect(await hub()).toBe(0);
+
+  await page.setViewportSize({ width: 375, height: 667 });
+  await expect.poll(hub).toBeGreaterThan(50);
+  /** Höhe unter der Oberkante des Kastens: So weit darf das Bild hochrücken, ohne dass eine Lücke bleibt. */
+  const platz = async () => 667 - ((await rechteck(page, ".abenteuer-dialog"))?.oben ?? 0);
+  let vorher = await hub();
+  for (let i = 0; i < 4; i += 1) {
+    await page.locator(".abenteuer-dialog-weiter").click({ timeout: 8000 });
+    await page.waitForTimeout(400);
+    const jetzt = await hub();
+    expect(jetzt).toBeGreaterThanOrEqual(Math.min(vorher, Math.floor(await platz()) - 1));
+    expect(jetzt).toBeLessThanOrEqual((await platz()) + 1);
+    vorher = jetzt;
+    if (process.env.BILD_FOTOS)
+      await page.screenshot({ path: `${process.env.BILD_FOTOS}/zeile${String(i)}.png` });
+  }
+});
+
+test("Große Schrift bei 320 px: Im ganzen Gespräch bricht kein Wort, nichts ist abgeschnitten", async ({
+  page,
+}) => {
+  // N171 und N172 (Prüfung V2, 1.1.2027): Antworten, „Weiter“ neben „Anhalten“, „nur du hörst ihn“.
+  test.slow();
+  await page.addInitScript(() => localStorage.setItem("svga.schriftgroesse", "150"));
+  await page.setViewportSize({ width: 320, height: 568 });
+  await starteMitStand(page, BECKEN);
+  await page.getByTestId("abenteuer-aktion").click({ timeout: 15000 });
+  const fenster = page.locator(".abenteuer-dialog");
+  const knoepfe = fenster.locator(".abenteuer-dialog-weiter, .abenteuer-dialog-wahlen button");
+  let gefluestert = false;
+  for (let i = 0; i < 30 && !gefluestert; i += 1) {
+    await expect(knoepfe.first()).toBeEnabled({ timeout: 15000 });
+    await page.waitForTimeout(400);
+    gefluestert = await page.getByTestId("abenteuer-fluestern").isVisible();
+    // Während des Überspringens steht dort das kürzere „Anhalten“, daneben bleibt mehr Platz.
+    for (const wort of ["Überspringen", "Anhalten"]) {
+      await fenster.evaluate((f, w) => {
+        const sprung = f.querySelector(".abenteuer-dialog-ueberspringen");
+        if (sprung) sprung.textContent = w;
+      }, wort);
+      expect(await textfehler(fenster), `Zeile ${String(i)}, ${wort}`).toEqual([]);
+    }
+    if (process.env.BILD_FOTOS && gefluestert)
+      await page.screenshot({ path: `${process.env.BILD_FOTOS}/fluestern150.png` });
+    await knoepfe.first().click({ timeout: 8000 });
+  }
+  expect(gefluestert).toBe(true);
 });

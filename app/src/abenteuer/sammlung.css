@@ -131,7 +131,6 @@
 
 .abenteuer-sammlung-funde > li.gefunden > span {
   flex: 1 1 min-content;
-  min-width: min(100%, min-content);
   max-width: 100%;
   overflow-wrap: break-word;
 }

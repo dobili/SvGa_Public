@@ -172,10 +172,18 @@ export function beobachte(seite: Page): string[] {
 export async function starteMitStand(
   seite: Page,
   stand: object,
-  { mitMaia = false }: { readonly mitMaia?: boolean } = {},
+  {
+    mitMaia = false,
+    sprache,
+  }: {
+    readonly mitMaia?: boolean;
+    /** Sprache ab dem Neuladen; der Weg zum Abenteuer wechselt nur den Anker und lädt nicht neu. */
+    readonly sprache?: "en";
+  } = {},
 ): Promise<void> {
   await starteImBrowser(seite, { weitermachen: true });
   await expect.poll(() => seite.evaluate(schreibeStandImBrowser, stand)).toBe(true);
+  if (sprache) await seite.evaluate((s) => localStorage.setItem("svga.sprache", s), sprache);
   await seite.reload();
   await seite.goto("/app/#abenteuer");
   const laden = seite.getByTestId("abenteuer-start").getByTestId("abenteuer-laden");

@@ -86,11 +86,6 @@ function schonGespielt(): Set<string> {
 async function spiele(browser: Browser, daten: Spieldaten, g: Gespraech): Promise<Befund> {
   const format = QUER ? geraet("iPhone 15 landscape") : devices["Pixel 7"];
   const kontext = await browser.newContext({ ...format, baseURL: ADRESSE });
-  // Erst mit dem Spiel umstellen: Der Start der App (hilfen.ts) sucht deutsche Texte.
-  if (ENGLISCH)
-    await kontext.addInitScript(() => {
-      if (location.hash === "#abenteuer") localStorage.setItem("svga.sprache", "en");
-    });
   const seite = await kontext.newPage();
   const warnungen: string[] = [];
   seite.on("console", (m) => {
@@ -100,7 +95,9 @@ async function spiele(browser: Browser, daten: Spieldaten, g: Gespraech): Promis
   const grund = { nr: g.nr, knoten: g.knoten, karte: g.karte, warnungen };
   try {
     const stand = standVor(daten, STAENDE, g.nr, g);
-    await starteMitStand(seite, stand);
+    await starteMitStand(seite, stand, ENGLISCH ? { sprache: "en" } : {});
+    // Frühere Läufe mit GESPRAECH_SPRACHE=en spielten unbemerkt deutsch (N168, 1.1.2027).
+    await expect(seite.locator("html")).toHaveAttribute("lang", ENGLISCH ? "en" : "de");
     const ergebnis = await seite.evaluate(tippeDurch, REGELN);
     const b = { ...grund, start: `${stand.position.x},${stand.position.y}`, ...ergebnis };
     if (istFund(b)) await seite.screenshot({ path: join(ZIEL, `${g.nr}.png`) });

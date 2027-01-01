@@ -28311,7 +28311,7 @@
      "type": "moebel",
      "x": 325,
      "y": 2689,
-     "width": 27,
+     "width": 11,
      "height": 16,
      "rotation": 0,
      "visible": true,
@@ -28329,7 +28329,7 @@
       {
        "name": "zuschnitt",
        "type": "string",
-       "value": "5,0,0,0"
+       "value": "5,0,16,0"
       }
      ]
     },

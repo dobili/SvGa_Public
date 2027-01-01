@@ -2,7 +2,7 @@
 
 import pytest
 
-from pipeline.abenteuer.ambrosesaetze import befunde, lade, pruefe_satz
+from pipeline.abenteuer.ambrosesaetze import befunde, lade, luecken, pruefe_satz
 
 BRETT = "tisch.ambrose.patzer.akt1.1"
 
@@ -11,6 +11,13 @@ def test_keine_befunde():
     texte = lade()
     assert len(texte["de"]) > 0
     assert befunde(texte) == []
+
+
+def test_sechs_saetze_je_akt():
+    """Auch die Auslöser der Stufe B (Patzer, Opfer, Gabel …) wiederholen sich nicht gleich."""
+    texte = lade()
+    assert {s: luecken(z) for s, z in texte.items()} == {"de": [], "en": []}
+    assert "tisch.ambrose.opfer.akt1: 1 von 6" in luecken({"tisch.ambrose.opfer.akt1.1": "Oh."})
 
 
 @pytest.mark.parametrize(

@@ -129,3 +129,26 @@
 .abenteuer-geschafft h2 {
   font-size: 2em;
 }
+
+/* Quer füllte das Bild die Seite, „Geschafft!“ lag darunter (Verifizierer, 1.1.2027, N173): Bild und Text nebeneinander. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .abenteuer-geschafft:has(img) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: calc(var(--raster) * 3);
+    align-content: start;
+    max-width: none;
+  }
+
+  .abenteuer-geschafft img {
+    grid-row: 1 / span 4;
+  }
+
+  .abenteuer-geschafft :is(h2, p) {
+    margin-block: 0 var(--raster);
+  }
+
+  .abenteuer-geschafft dl {
+    margin-top: 0;
+  }
+}

@@ -870,7 +870,7 @@ Ich hätte ihm von Morphy erzählt, und er wäre eingeschlafen. #sprecher:ambros
 // im Herbst, die Veranda, der Keller in Silicon Bay) statt des stehenden Zimmers; endet mit dem Dialog.
 ~ epilogHerbst = true
 // Wunsch des Autors (1.1.2027, Punkt 22): Läuft beim Heimkommen von selbst (Eingang des Zimmers).
-{ausgangCapitalArenaFinale == "sieg":Der Pokal steht jetzt in Raum zwölf.|Deine Medaille hängt jetzt in Raum zwölf.} Jeden Freitag ist Training, und jede Woche kommt jemand Neues dazu. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeClubraum #uhr:17+7
+Im Regal von Raum zwölf wartet {ausgangCapitalArenaFinale == "sieg":dein Pokal|deine Medaille} unter einem blauen Tuch. Jeden Freitag ist Training, und jede Woche kommt jemand Neues dazu. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeClubraum #uhr:17+7
 Im Herbst werden die Ahornbäume an der Birch Lane wieder rot. Erst an den Rändern. #sprecher:erzaehler #musik:mapleFalls.herbst #szenenbild:epilogHerbst #uhr:15+1
 Du hörst den Wasserfall noch immer. #sprecher:erzaehler
 Auf ihrer Veranda verliert Mrs. Calloway jeden Nachmittag gegen einen Achtjährigen. In Raum zwölf bringt Carla den Neuen das Zählen bei. #sprecher:erzaehler #szenenbild:epilogVeranda
@@ -940,7 +940,7 @@ Big Joe grillt, Slick redet, und auf jedem Tisch steht ein Brett. #sprecher:erza
 Ganz hinten spielt {rivale} Blitz gegen Graham Hale. Keiner von beiden schreibt mit. #sprecher:erzaehler
 Im Nachtbus schläft Juno an deiner Schulter ein. Du hältst das alte Brett auf dem Schoß, bis es draußen hell wird. #sprecher:erzaehler #musik:mama.ruhig #szenenbild:endeHeimfahrt
 Am Morgen hängt in der Birch Lane ein Bettlaken an eurem Haus: „Willkommen daheim!“ Die halbe Straße steht im Garten. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeZuhause
-{ausgangCapitalArenaFinale == "sieg":Der Pokal steht jetzt in Raum zwölf.|Deine Medaille hängt jetzt in Raum zwölf.} Jeden Freitag ist Training, und jede Woche kommt jemand Neues dazu. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeClubraum
+Im Regal von Raum zwölf wartet {ausgangCapitalArenaFinale == "sieg":dein Pokal|deine Medaille} unter einem blauen Tuch. Jeden Freitag ist Training, und jede Woche kommt jemand Neues dazu. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeClubraum
 „Was hängt?“ #sprecher:erzaehler #musik:schlussklang #szenenbild:epilogLily #pause:4
 ~ zeigeAbspann()
 -> END

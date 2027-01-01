@@ -182,6 +182,15 @@ test("Glückwunsch und Abspann überstehen ein Neuladen und kommen danach nicht 
   await expect(abspann).toHaveCount(0);
 });
 
+test("Quer stehen „Geschafft!“ und der Glückwunsch ohne Rollen im Bild", async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await starteMitStand(page, FINALE);
+  const geschafft = page.getByTestId("abenteuer-geschafft");
+  await expect(geschafft.getByRole("heading")).toBeInViewport({ ratio: 1, timeout: 20_000 });
+  await expect(geschafft.getByText("Herzlichen Glückwunsch")).toBeInViewport({ ratio: 1 });
+  if (FOTOS) await page.screenshot({ path: `${FOTOS}/geschafft-quer.png` });
+});
+
 test("Zwischen Abschied und Epilog kommt noch kein Abspann", async ({ page }) => {
   const dialogvariablen = { ...FINALE.dialogvariablen, epilogGesehen: false };
   await starteMitStand(page, { ...FINALE, dialogvariablen });

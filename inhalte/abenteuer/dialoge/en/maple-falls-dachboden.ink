@@ -867,7 +867,7 @@ I'd have told him about Morphy, and he'd have fallen asleep. #sprecher:ambrose #
 // im Herbst, die Veranda, der Keller in Silicon Bay) statt des stehenden Zimmers; endet mit dem Dialog.
 ~ epilogHerbst = true
 // Wunsch des Autors (1.1.2027, Punkt 22): Läuft beim Heimkommen von selbst (Eingang des Zimmers).
-{ausgangCapitalArenaFinale == "sieg":The trophy stands in Room Twelve now.|Your medal hangs in Room Twelve now.} Every Friday there's practice, and every week somebody new turns up. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeClubraum #uhr:17+7
+On the shelf in Room Twelve, {ausgangCapitalArenaFinale == "sieg":your trophy|your medal} is waiting under a blue cloth. Every Friday there's practice, and every week somebody new turns up. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeClubraum #uhr:17+7
 In autumn the maples on Birch Lane turn red again. At the edges first. #sprecher:erzaehler #musik:mapleFalls.herbst #szenenbild:epilogHerbst #uhr:15+1
 You can still hear the waterfall. #sprecher:erzaehler
 On her porch, Mrs. Calloway loses to an eight-year-old every afternoon. In Room Twelve, Carla teaches the new kids to count. #sprecher:erzaehler #szenenbild:epilogVeranda
@@ -936,7 +936,7 @@ Big Joe is at the grill, Slick is talking, and there's a board on every table. #
 Way in the back, {rivale} is playing blitz against Graham Hale. Neither of them is writing anything down. #sprecher:erzaehler
 On the night bus Juno falls asleep on your shoulder. You hold the old board on your lap until it gets light outside. #sprecher:erzaehler #musik:mama.ruhig #szenenbild:endeHeimfahrt
 In the morning a bedsheet hangs on your house on Birch Lane: “Welcome home!” Half the street is standing in the yard. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeZuhause
-{ausgangCapitalArenaFinale == "sieg":The trophy stands in Room Twelve now.|Your medal hangs in Room Twelve now.} Every Friday there's practice, and every week somebody new turns up. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeClubraum
+On the shelf in Room Twelve, {ausgangCapitalArenaFinale == "sieg":your trophy|your medal} is waiting under a blue cloth. Every Friday there's practice, and every week somebody new turns up. #sprecher:erzaehler #musik:mapleFalls.klavier #szenenbild:endeClubraum
 “What's hanging?” #sprecher:erzaehler #musik:schlussklang #szenenbild:epilogLily #pause:4
 ~ zeigeAbspann()
 -> END

@@ -10,7 +10,8 @@
  * schwarzesKindN) ruhen so lange (belebungsschicht.ts, ruhe); ihre Bögen tragen die Figuren, bei
  * mehr Figuren als Kindern wiederholt. Die Figuren sperren nicht: Der Held geht durch sie hindurch
  * auf sein Zielfeld, wie Kinder auf einer Wiese Platz machen.
- * Abhängigkeiten: Phaser, figurbilder.ts, gefuehrterweg.ts, regeln/lebendschach.ts.
+ * Ihre Füße stehen mitten im Feld (lebendschachstand.ts).
+ * Abhängigkeiten: Phaser, figurbilder.ts, gefuehrterweg.ts, lebendschachstand.ts, regeln/lebendschach.ts.
  * Beispiel: Halbzug „Nxc4“ → das Kind auf c4 geht nach links vom Brett, dann geht der schwarze
  * Springer von a5 nach c4.
  */
@@ -26,6 +27,7 @@ import { abgangsseite } from "../regeln/lebendschachwarten";
 import { erzeugeLaufanimationen, fussUrsprungY, laufname, standbild } from "./figurbilder";
 import { standbildrahmen } from "./figurzustand";
 import { blickZu } from "./gefuehrterweg";
+import { brettfeld, feldmitte, fusspunkt, standpunkt, type Punkt } from "./lebendschachstand";
 import { bogenname, geladenerStandbildindex } from "./standbildindex";
 
 /** Gehzeit je Feld (ms), wie geführte Figuren (fuehrungsschicht.ts). */
@@ -57,9 +59,6 @@ export interface Kinderbilder {
   readonly b: readonly string[];
 }
 
-/** Punkt der Kachelmitte in der Welt. */
-const punkt = (f: Kartenfeld, k: number) => ({ x: (f.x + 0.5) * k, y: (f.y + 0.5) * k });
-
 /** Figuren als Sprites auf dem Rasenbrett. */
 export class Lebendschachschicht {
   private readonly sprites = new Map<number, Phaser.GameObjects.Sprite>();
@@ -83,7 +82,7 @@ export class Lebendschachschicht {
   }
 
   private stelle(f: Steinfigur, bogen: string): void {
-    const p = punkt(feldAufKarte(this.a, f.quadrat), this.kachel);
+    const p = standpunkt(feldAufKarte(this.a, f.quadrat), this.kachel);
     const blick = f.farbe === "w" ? "oben" : "unten";
     const sprite = this.szene.add.sprite(p.x, p.y, bogen, standbild(blick));
     erzeugeLaufanimationen(this.szene, bogen);
@@ -96,11 +95,11 @@ export class Lebendschachschicht {
   private gehe(id: number, ziel: Kartenfeld): Promise<void> {
     const s = this.sprites.get(id);
     if (!s) return Promise.resolve();
-    const von = { x: Math.floor(s.x / this.kachel), y: Math.floor(s.y / this.kachel) };
+    const von = brettfeld(s, this.kachel);
     const blick = blickZu(von, ziel);
     const anim = blick ? laufname(s.texture.key, blick) : "";
     if (anim && this.szene.anims.exists(anim)) s.play(anim);
-    const p = punkt(ziel, this.kachel);
+    const p = standpunkt(ziel, this.kachel);
     const felder = Math.max(Math.abs(ziel.x - von.x), Math.abs(ziel.y - von.y));
     return new Promise((fertig) => {
       this.szene.tweens.add({
@@ -131,12 +130,12 @@ export class Lebendschachschicht {
   private async geheVomBrett(id: number): Promise<void> {
     const s = this.sprites.get(id);
     if (!s) return;
-    const x = Math.floor(s.x / this.kachel);
+    const { x, y } = brettfeld(s, this.kachel);
     const rand =
       abgangsseite(this.a, x) === "links"
         ? Math.min(this.a.a1.x, this.a.h8.x) - RAND_ABSTAND
         : Math.max(this.a.a1.x, this.a.h8.x) + RAND_ABSTAND;
-    const ziel = { x: rand, y: Math.floor(s.y / this.kachel) };
+    const ziel = { x: rand, y };
     await this.protestiere(s);
     await this.gehe(id, ziel);
     await new Promise((fertig) =>
@@ -169,7 +168,7 @@ export class Lebendschachschicht {
     this.marke?.destroy();
     this.marke = null;
     if (!quadrat) return;
-    const p = punkt(feldAufKarte(this.a, quadrat), this.kachel);
+    const p = feldmitte(feldAufKarte(this.a, quadrat), this.kachel);
     this.marke = this.szene.add.rectangle(
       p.x,
       p.y,
@@ -197,7 +196,7 @@ export class Lebendschachschicht {
   readonly zeigeStandfeld = (f: Kartenfeld | null): void => {
     if (!f) return void this.standfeld?.setVisible(false);
     const k = this.kachel;
-    const p = punkt(f, k);
+    const p = feldmitte(f, k);
     this.standfeld ??= this.szene.add
       .rectangle(p.x, p.y, k - 1, k - 1)
       .setStrokeStyle(1, STANDFELD.farbe, STANDFELD.deckkraft);
@@ -206,6 +205,11 @@ export class Lebendschachschicht {
       .setDepth(p.y - k)
       .setVisible(true);
   };
+
+  /** Fußpunkte aller Kinder auf dem Brett in Kartenpixeln (Prüfhaken, lebendschachlauf.ts). */
+  fuesse(): Punkt[] {
+    return [...this.sprites.values()].map(fusspunkt);
+  }
 
   /** Ist dieses Kind (Kennung) noch auf dem Brett? (Geschlagener Held: kein Sprite.) */
   hat(id: number): boolean {

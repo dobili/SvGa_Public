@@ -2,7 +2,7 @@
 
 from pipeline.abenteuer.heldtiefe import Tiefenmoebel
 from pipeline.abenteuer.sitzplatz import bankplatz, sitzlage
-from pipeline.abenteuer.stationslage import ablaufstationen, befunde, ueberstand, zeichentiefe
+from pipeline.abenteuer.stationslage import Karte, Station, ablaufstationen, befunde, ueberstand, zeichentiefe
 from pipeline.abenteuer.stationslage_geprueft import GEPRUEFT
 from pipeline.abenteuer.stationslage_verborgen import verborgen
 
@@ -17,6 +17,15 @@ def test_bankplatz_wie_in_der_app():
     bank = {"x": 132, "y": 584, "breite": 24, "hoehe": 24, "tiefe": 600, "blick": "unten",
             "sichtbar": (134.25, 590.75, 19.5, 16.5)}  # fmt: skip
     assert sitzlage(bank, (9, 37))[0] == -8
+
+
+def test_von_vorn_sitzende_brauchen_eine_gemessene_sitzkante():
+    karte, st = object.__new__(Karte), Station("ablauf wanderer", "see", (1, 1), "sitzt")
+    bank = {"name": "neueBank", "x": 16, "y": 16, "breite": 32, "hoehe": 16, "blick": "unten"}
+    karte.sitze = [bank]
+    assert [a for a, _ in karte.ohne_sitzkante(st)] == ["sitzkante"]
+    karte.sitze = [bank | {"sitzkante": 0.62}]
+    assert karte.ohne_sitzkante(st) == []
 
 
 def test_ueberstand_erkennt_die_alte_lage_auf_der_kleinen_bank():

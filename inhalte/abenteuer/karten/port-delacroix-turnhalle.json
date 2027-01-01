@@ -1389,7 +1389,7 @@
       {
        "name": "bis",
        "type": "string",
-       "value": "8,10"
+       "value": "5,10"
       },
       {
        "name": "tun",

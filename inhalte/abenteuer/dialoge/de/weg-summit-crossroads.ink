@@ -449,7 +449,7 @@ Der nächste Ausbruch kommt bestimmt. Dann versuchen wir es noch einmal. #sprech
     Ray Castillo steht bei der Vogelscheuche am Maisfeld und isst ein Brot, den Blick am Himmel. #sprecher:erzaehler
     Mittag. Der Sturm wartet nicht, aber er lässt sich Zeit. #sprecher:rayCastillo #stimmung:laechelt
 - else:
-    Ray Castillo sitzt auf einer Bank an der Infotafel, das Fernglas um den Hals, und sieht dem Dampf über dem Becken zu. #sprecher:erzaehler
+    Ray Castillo steht an der Infotafel, das Fernglas um den Hals, und sieht dem Dampf über dem Becken zu. #sprecher:erzaehler
     Der Horizont läuft nicht weg. Ich schau später wieder. #sprecher:rayCastillo #stimmung:laechelt
 }
 -> END

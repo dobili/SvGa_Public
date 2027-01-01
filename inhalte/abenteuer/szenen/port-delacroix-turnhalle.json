@@ -466,7 +466,7 @@
       "feld": [5, 11],
       "eigenschaften": {
         "von": "1,10",
-        "bis": "8,10",
+        "bis": "5,10",
         "tun": "wischt mit einem breiten Besen den Hallenboden",
         "wann": "immer",
         "sagt": "statist.portDelacroix.turnhalle.hausmeister"

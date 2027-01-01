@@ -24,8 +24,9 @@ SITZ_HALB, SITZ_HOEHE = 6, 20
 # So viele Pixel dürfen sich zwei Sitzende nebeneinander überlappen (Schultern, Arme).
 ERLAUBT = 3
 # So weit müssen die Fußlinien zweier Sitzender mindestens auseinander liegen (hintereinander auf einer
-# seitlich gesehenen Bank: die untere sitzt vor der oberen).
-VERSATZ_MINDESTENS = 6
+# seitlich gesehenen Bank: die untere sitzt vor der oberen). Seit 1.1.2027 16 statt 6: Zu dritt auf
+# der Seitenbank im Park (Lily, Calloway, Owen, 8 und 10 px) lag ein Kopf auf dem anderen (K5).
+VERSATZ_MINDESTENS = 16
 
 # Bekannte Paare (Karte, wer, wer), im Spiel angesehen am 25.12.2026: Die Person aus dem Tagesablauf sitzt
 # unsichtbar hinter der anderen. Behebung in den Daten (S2); die Liste wird nur kürzer, der Dauertest

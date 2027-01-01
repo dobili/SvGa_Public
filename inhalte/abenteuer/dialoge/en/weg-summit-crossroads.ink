@@ -448,7 +448,7 @@ The next eruption's sure to come. Then we'll try again. #sprecher:bell #stimmung
     Ray Castillo is standing by the scarecrow at the cornfield, eating a sandwich, eyes on the sky. #sprecher:erzaehler
     Lunch. The storm won't wait, but it takes its time. #sprecher:rayCastillo #stimmung:laechelt
 - else:
-    Ray Castillo sits on a bench by the info board, binoculars around his neck, watching the steam over the pool. #sprecher:erzaehler
+    Ray Castillo is standing by the info board, binoculars around his neck, watching the steam over the pool. #sprecher:erzaehler
     The horizon isn't going anywhere. I'll look again later. #sprecher:rayCastillo #stimmung:laechelt
 }
 -> END

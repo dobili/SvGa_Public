@@ -20128,7 +20128,7 @@
       {
        "name": "tun",
        "type": "string",
-       "value": "sitzt auf einem umgedrehten Eimer und flickt Netze"
+       "value": "steht am Deich und flickt Netze"
       },
       {
        "name": "wann",
@@ -20139,11 +20139,6 @@
        "name": "sagt",
        "type": "string",
        "value": "statist.wegSiliconDelacroix.deich.alterFischer"
-      },
-      {
-       "name": "sitzt",
-       "type": "string",
-       "value": "unten"
       }
      ]
     },

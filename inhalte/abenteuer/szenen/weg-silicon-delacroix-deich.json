@@ -950,10 +950,9 @@
       "eigenschaften": {
         "von": "30,6",
         "bis": "30,6",
-        "tun": "sitzt auf einem umgedrehten Eimer und flickt Netze",
+        "tun": "steht am Deich und flickt Netze",
         "wann": "tag",
-        "sagt": "statist.wegSiliconDelacroix.deich.alterFischer",
-        "sitzt": "unten"
+        "sagt": "statist.wegSiliconDelacroix.deich.alterFischer"
       }
     },
     {

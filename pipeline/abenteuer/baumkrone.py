@@ -52,6 +52,18 @@ def ist_warm(p: Pixel) -> bool:
     return (h < WARM_BIS or h > WARM_AB) and s > WARM_SAETTIGUNG and hell > WARM_HELLIGKEIT
 
 
+# Mittellinie der Fahrbahn (GELB in strasse.py), wie FAHRBAHNLINIE in baumkrone.ts
+FAHRBAHNLINIE = (232, 196, 64)
+
+
+def ist_herbstlaub(p: Pixel) -> bool:
+    """Warme Farbe, die im Winter Schnee trägt: Herbstlaub, aber nicht die Mittellinie der Fahrbahn.
+
+    Warum: Auf der Straßenbrücke von Ironwood waren die Striche weiß, daneben gelb (1.1.2027).
+    """
+    return ist_warm(p) and p[:3] != FAHRBAHNLINIE
+
+
 def ist_braun(p: Pixel) -> bool:
     """Holz: braun bis rotbraun, nicht zu hell."""
     h, hell, s = _hls(p)

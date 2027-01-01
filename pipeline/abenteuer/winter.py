@@ -29,7 +29,7 @@ import math
 import re
 from typing import TYPE_CHECKING
 
-from pipeline.abenteuer.baumkrone import ist_herbstbaum, ist_warm
+from pipeline.abenteuer.baumkrone import ist_herbstbaum, ist_herbstlaub
 from pipeline.abenteuer.kartentiled import JAHRESZEITEN
 from pipeline.abenteuer.wintersorte import nadelgruen, sorte
 
@@ -91,7 +91,7 @@ LAUB_GRAU, LAUB_DUNKEL = 0.45, 0.85
 def _laub(r: int, g: int, b: int, herbst: bool = False) -> tuple[bool, bool]:
     """(ist Laub, ist dunkler Rand) nach der Regel für Grün; bei Herbstbäumen auch Rot, Orange, Gelb."""
     h, hell, s = colorsys.rgb_to_hls(r / VOLL, g / VOLL, b / VOLL)
-    laub = (GRUEN[0] < h < GRUEN[1] and s > GRUEN_SAETTIGUNG) or (herbst and ist_warm((r, g, b, VOLL)))
+    laub = (GRUEN[0] < h < GRUEN[1] and s > GRUEN_SAETTIGUNG) or (herbst and ist_herbstlaub((r, g, b, VOLL)))
     return laub, laub and hell < RAND_HELLIGKEIT
 
 

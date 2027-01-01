@@ -56,6 +56,17 @@ export function istWarm([r, g, b]: Farbe): boolean {
   return (h < WARM_BIS || h > WARM_AB) && s > WARM_SAETTIGUNG && l > WARM_HELLIGKEIT;
 }
 
+/** Mittellinie der Fahrbahn (GELB in strasse.py). */
+const FAHRBAHNLINIE: Farbe = [232, 196, 64];
+
+/**
+ * Warme Farbe, die im Winter Schnee trägt: Herbstlaub, aber nicht die Mittellinie der Fahrbahn.
+ * Warum: Auf der Straßenbrücke von Ironwood waren die Striche weiß, daneben gelb (1.1.2027).
+ */
+export function istHerbstlaub(f: Farbe): boolean {
+  return istWarm(f) && f.some((wert, i) => wert !== FAHRBAHNLINIE[i]);
+}
+
 /** Holz: braun bis rotbraun, nicht zu hell. */
 function istBraun([r, g, b]: Farbe): boolean {
   const [h, l, s] = hls(r, g, b);

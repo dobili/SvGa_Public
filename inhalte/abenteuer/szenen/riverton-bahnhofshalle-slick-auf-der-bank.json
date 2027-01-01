@@ -57,6 +57,7 @@
     {
       "moebel": "rv8GlastuerNord",
       "feld": [19, 1],
+      "versatz": [0, 4],
       "an_wand": true
     },
     {

@@ -15,7 +15,7 @@
  * Rolle im Gesamtbild: reine Logik auf RGBA-Bilddaten; jahreszeitfarben.ts wählt je Möbel die Regel
  * und färbt die Phaser-Texturen um.
  */
-import { istHerbstbaum, istWarm } from "./baumkrone";
+import { istHerbstbaum, istHerbstlaub } from "./baumkrone";
 import { type Kappenfarbe, kappenton } from "./kappenton";
 
 export type Farbe = readonly [number, number, number];
@@ -117,7 +117,7 @@ export function laub(
 ): { readonly laub: boolean; readonly rand: boolean } {
   const [h, l, s] = hls(r, g, b);
   const ist =
-    (h > GRUEN[0] && h < GRUEN[1] && s > GRUEN_SAETTIGUNG) || (herbst && istWarm([r, g, b]));
+    (h > GRUEN[0] && h < GRUEN[1] && s > GRUEN_SAETTIGUNG) || (herbst && istHerbstlaub([r, g, b]));
   return { laub: ist, rand: ist && l < RAND_HELLIGKEIT };
 }
 

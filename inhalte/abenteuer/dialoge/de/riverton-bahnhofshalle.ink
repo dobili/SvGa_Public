@@ -246,7 +246,8 @@ Damit keiner merkt, dass er nicht der Alte ist. #sprecher:pops #stimmung:nachden
 // Wie beim Bus in Cedar Creek (Befund des Autors, 1.1.2027): Zwischen dem letzten Spiel und dem Abschied im
 // Wohnwagen fährt der Zug nicht, sonst säße {held} zu Hause, während Slick wartet.
 {nadelRiverton > 0 and not slickAbschiedGesehen:
-    Der Zug nach Cedar Creek fährt heute ohne euch. Slick wartet. #sprecher:erzaehler
+    Der Zug nach Cedar Creek steht abfahrbereit am Bahnsteig. #sprecher:erzaehler
+    Nicht jetzt. Slick wartet auf uns. #sprecher:juno #stimmung:laechelt
     -> END
 }
 Der Zug nach Cedar Creek steht abfahrbereit am Bahnsteig. Durch die Fenster sieht man Pendler mit nassen Schirmen. #sprecher:erzaehler

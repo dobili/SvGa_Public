@@ -714,7 +714,11 @@
         "mitglieder": ["mapleFalls.sam"],
         "aufgaben": {
           "minuten": 12,
-          "buchuebungen": ["ueb:droh-ignorieren", "ueb:zaehlen-vorstoss", "ueb:angriff-zaehlen"],
+          "buchuebungen": [
+            "ueb:droh-ignorieren",
+            "ueb:zaehlen-vorstoss",
+            "ueb:angriff-zaehlen"
+          ],
           "themen": ["zaehlen", "haengend", "matt1"]
         }
       }
@@ -1567,7 +1571,8 @@
           "name": "seite00",
           "karte": "wegMapleCedar.landstrasse",
           "art": "gegenstand",
-          "dialog": "weg-maple-cedar.seite00"
+          "dialog": "weg-maple-cedar.seite00",
+          "glitzert": "seite00"
         },
         {
           "name": "finchBauerA",
@@ -1710,12 +1715,14 @@
         {
           "name": "fundPfeilspitze",
           "art": "gegenstand",
-          "dialog": "weg-cedar-riverton.fund_pfeilspitze"
+          "dialog": "weg-cedar-riverton.fund_pfeilspitze",
+          "glitzert": "pfeilspitze"
         },
         {
           "name": "fundHolzspringer",
           "art": "gegenstand",
-          "dialog": "weg-cedar-riverton.fund_holzspringer"
+          "dialog": "weg-cedar-riverton.fund_holzspringer",
+          "glitzert": "holzspringer"
         },
         {
           "name": "weiterBahndamm",
@@ -1738,7 +1745,8 @@
         {
           "name": "fundFahrkarte",
           "art": "gegenstand",
-          "dialog": "weg-cedar-riverton.fund_fahrkarte"
+          "dialog": "weg-cedar-riverton.fund_fahrkarte",
+          "glitzert": "fahrkarte1958"
         },
         {
           "name": "weiterRiverton",
@@ -1760,7 +1768,8 @@
           "name": "seite01",
           "karte": "wegCedarRiverton.bahndamm",
           "art": "gegenstand",
-          "dialog": "weg-cedar-riverton.seite01"
+          "dialog": "weg-cedar-riverton.seite01",
+          "glitzert": "seite01"
         },
         {
           "name": "durchlass",
@@ -2221,7 +2230,8 @@
         {
           "name": "fundLaeufer",
           "art": "gegenstand",
-          "dialog": "riverton-aussen.fund_laeufer"
+          "dialog": "riverton-aussen.fund_laeufer",
+          "glitzert": "holzlaeufer"
         },
         {
           "name": "grosseUhr",
@@ -2237,13 +2247,15 @@
           "name": "fundZeitungsausschnitt",
           "art": "gegenstand",
           "dialog": "riverton-bahnhofshalle.fund_zeitungsausschnitt",
+          "glitzert": "zeitungsausschnitt",
           "braucht": "pops",
           "braucht_wenn": "nicht odumAufgabeBestanden"
         },
         {
           "name": "fundTaubenfeder",
           "art": "gegenstand",
-          "dialog": "riverton-bahnhofshalle.fund_taubenfeder"
+          "dialog": "riverton-bahnhofshalle.fund_taubenfeder",
+          "glitzert": "taubenfeder"
         },
         {
           "name": "gedenktafel",
@@ -2380,7 +2392,11 @@
         "mitglieder": ["riverton.tamsin", "riverton.ray"],
         "aufgaben": {
           "minuten": 15,
-          "buchuebungen": ["ueb:taktik-a01", "ueb:taktik-a06", "ueb:k2-zweispringer-la4"],
+          "buchuebungen": [
+            "ueb:taktik-a01",
+            "ueb:taktik-a06",
+            "ueb:k2-zweispringer-la4"
+          ],
           "themen": ["doppelangriff"]
         }
       }
@@ -2576,7 +2592,8 @@
         {
           "name": "seite07",
           "art": "gegenstand",
-          "dialog": "weg-riverton-ironwood.seite07"
+          "dialog": "weg-riverton-ironwood.seite07",
+          "glitzert": "seite07"
         },
         {
           "name": "finchLaeuferA",
@@ -4025,7 +4042,8 @@
           "name": "fundAnstecker",
           "karte": "wegIronwoodSilicon.raststaette",
           "art": "gegenstand",
-          "dialog": "weg-ironwood-silicon.fund_anstecker"
+          "dialog": "weg-ironwood-silicon.fund_anstecker",
+          "glitzert": "anstecker"
         },
         {
           "name": "weiterGlasbruecke",
@@ -4094,7 +4112,8 @@
           "name": "seite04",
           "karte": "wegIronwoodSilicon.raststaette",
           "art": "gegenstand",
-          "dialog": "weg-ironwood-silicon.seite04"
+          "dialog": "weg-ironwood-silicon.seite04",
+          "glitzert": "seite04"
         },
         {
           "name": "werbetafelZero",
@@ -5014,7 +5033,8 @@
           "name": "fundFlaschenpost",
           "karte": "wegSiliconDelacroix.faehre",
           "art": "gegenstand",
-          "dialog": "weg-silicon-delacroix.fund_flaschenpost"
+          "dialog": "weg-silicon-delacroix.fund_flaschenpost",
+          "glitzert": "flaschenpost"
         },
         {
           "name": "relingBug",
@@ -5076,7 +5096,8 @@
           "name": "seite02",
           "karte": "wegSiliconDelacroix.faehre",
           "art": "gegenstand",
-          "dialog": "weg-silicon-delacroix.seite02"
+          "dialog": "weg-silicon-delacroix.seite02",
+          "glitzert": "seite02"
         },
         {
           "name": "finchTurmA",
@@ -5210,7 +5231,9 @@
             "simultanGedankt und nadelDesertSprings > 0": "karten/port-delacroix-musikhaus-neu.json",
             "musikhausOffen": "karten/port-delacroix-musikhaus-offen.json"
           },
-          "fassung_beim_betreten": ["simultanGedankt und nadelDesertSprings > 0"]
+          "fassung_beim_betreten": [
+            "simultanGedankt und nadelDesertSprings > 0"
+          ]
         },
         {
           "kennung": "portDelacroix.villa",
@@ -5760,7 +5783,8 @@
           "name": "fundEidechsenhaut",
           "karte": "wegDelacroixDesert.canyonpfad",
           "art": "gegenstand",
-          "dialog": "weg-delacroix-desert.fund_eidechsenhaut"
+          "dialog": "weg-delacroix-desert.fund_eidechsenhaut",
+          "glitzert": "eidechsenhaut"
         },
         {
           "name": "stein",
@@ -6372,13 +6396,15 @@
           "name": "finchSpringerB",
           "karte": "wegDesertSummit.diner",
           "art": "gegenstand",
-          "dialog": "weg-desert-summit.finch_springer_b"
+          "dialog": "weg-desert-summit.finch_springer_b",
+          "glitzert": "finchSpringerB"
         },
         {
           "name": "seite08",
           "karte": "wegDesertSummit.diner",
           "art": "gegenstand",
-          "dialog": "weg-desert-summit.seite08"
+          "dialog": "weg-desert-summit.seite08",
+          "glitzert": "seite08"
         },
         {
           "name": "reklame",
@@ -6682,7 +6708,8 @@
           "name": "seite03",
           "karte": "hochebene.schule",
           "art": "gegenstand",
-          "dialog": "hochebene.seite03"
+          "dialog": "hochebene.seite03",
+          "glitzert": "seite03"
         },
         {
           "name": "finchTurmB",
@@ -7100,7 +7127,8 @@
           "name": "fundMurmeltierpfeife",
           "karte": "summitCity.bergstation",
           "art": "gegenstand",
-          "dialog": "summit-city-bergstation.fund_pfeife"
+          "dialog": "summit-city-bergstation.fund_pfeife",
+          "glitzert": "murmeltierpfeife"
         },
         {
           "name": "wegCrossroads",
@@ -7379,7 +7407,8 @@
           "name": "fundBisonhaar",
           "karte": "wegSummitCrossroads.geysirbecken",
           "art": "gegenstand",
-          "dialog": "weg-summit-crossroads.fund_bisonhaar"
+          "dialog": "weg-summit-crossroads.fund_bisonhaar",
+          "glitzert": "bisonhaar"
         },
         {
           "name": "bisons",
@@ -8003,13 +8032,15 @@
           "name": "seite10",
           "karte": "wegCrossroadsPinewood.riesenbaeume",
           "art": "gegenstand",
-          "dialog": "weg-crossroads-pinewood.seite10"
+          "dialog": "weg-crossroads-pinewood.seite10",
+          "glitzert": "seite10"
         },
         {
           "name": "finchDame",
           "karte": "wegCrossroadsPinewood.riesenbaeume",
           "art": "gegenstand",
-          "dialog": "weg-crossroads-pinewood.finch_dame"
+          "dialog": "weg-crossroads-pinewood.finch_dame",
+          "glitzert": "finchDame"
         },
         {
           "name": "kreide4",
@@ -8270,13 +8301,15 @@
           "name": "spurPM6",
           "karte": "wegPinewoodGhost.staubstrasse",
           "art": "gegenstand",
-          "dialog": "weg-pinewood-ghost.spur_pm6"
+          "dialog": "weg-pinewood-ghost.spur_pm6",
+          "glitzert": "spurPM6"
         },
         {
           "name": "seite11",
           "karte": "wegPinewoodGhost.staubstrasse",
           "art": "gegenstand",
-          "dialog": "weg-pinewood-ghost.seite11"
+          "dialog": "weg-pinewood-ghost.seite11",
+          "glitzert": "seite11"
         },
         {
           "name": "wagen",
@@ -8919,7 +8952,8 @@
           "name": "seite12",
           "karte": "wegGhostCapital.seeufer",
           "art": "gegenstand",
-          "dialog": "weg-ghost-capital.seite12"
+          "dialog": "weg-ghost-capital.seite12",
+          "glitzert": "seite12"
         },
         {
           "name": "plakatWeltschachtag",
@@ -9890,7 +9924,8 @@
           "name": "seite05",
           "karte": "bayou.steg",
           "art": "gegenstand",
-          "dialog": "bayou.seite05"
+          "dialog": "bayou.seite05",
+          "glitzert": "seite05"
         },
         {
           "name": "finchBauerC",

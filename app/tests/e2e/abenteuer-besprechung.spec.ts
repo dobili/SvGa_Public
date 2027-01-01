@@ -355,6 +355,56 @@ test("Schach960 wird nicht besprochen, „Ansehen“ bleibt", async ({ page }) =
   const eintrag = { ...EINTRAG, partie: { ...EINTRAG.partie, einstellung } };
   await oeffneTagebuch(page, STAND, eintrag);
   const liste = page.getByTestId("abenteuer-meine-partien");
-  await expect(liste.getByRole("button", { name: "Ansehen" })).toBeVisible();
+  await expect(liste.getByRole("button", { name: /^Ansehen/ })).toBeVisible();
   await expect(page.getByTestId("abenteuer-partie-besprechen")).toHaveCount(0);
+});
+
+test("Partienliste: kleine Knöpfe, Momente aus Mamas Turnierheft unter ihrer Partie (1.1.2027)", async ({
+  page,
+}) => {
+  test.slow();
+  const momente = [9, 20, 31].map((halbzug) => ({
+    halbzug,
+    fen: "",
+    gespielt: "Sxe5",
+    besser: "Ld3",
+    klasse: "fehler",
+    verlust: 2,
+    buchbezug: null,
+    wessen: "leser",
+  }));
+  const ergebnis = { ausgang: "niederlage", momente, ende: null, halbzuege: 40 };
+  const gegner = "mapleFalls.coachDelgado";
+  const stand = {
+    ...STAND,
+    gegenstaende: [...STAND.gegenstaende, "notizbuch"],
+    // Die zweite Partie des Hefts ist in der App schon gelöscht: Sie steht ohne Knöpfe da.
+    protokoll: [
+      { ergebnis: { ...ergebnis, appPartieId: "weg", momente: [] }, ort: "mapleFalls", gegner },
+      { ergebnis: { ...ergebnis, appPartieId: EINTRAG.partie.id }, ort: "mapleFalls", gegner },
+    ],
+  };
+  await oeffneTagebuch(page, stand);
+  const liste = page.getByTestId("abenteuer-meine-partien");
+  await expect(liste.locator(":scope > li")).toHaveCount(2);
+  const erste = liste.locator(":scope > li").first();
+  await erste.getByText("3 Momente").click();
+  await expect(erste).toContainText("Aus Mamas Turnierheft");
+  await expect(erste).toContainText("Zug 5…: Sxe5, besser war Ld3");
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [844, 390],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    for (const id of ["abenteuer-partie-besprechen", "abenteuer-partie-ansehen"]) {
+      const r = await erste.getByTestId(id).boundingBox();
+      expect(r?.width).toBeGreaterThanOrEqual(44);
+      expect(r?.height).toBeGreaterThanOrEqual(44);
+    }
+    const rolle = page.locator(".abenteuer-buch-rolle");
+    expect(await rolle.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+    if (process.env.TAGEBUCH_FOTOS)
+      await page.screenshot({ path: `${process.env.TAGEBUCH_FOTOS}/heft_${String(width)}.png` });
+  }
 });

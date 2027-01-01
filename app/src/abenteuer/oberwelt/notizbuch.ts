@@ -3,11 +3,12 @@
  * Partie hält Ambrose die wichtigsten Momente fest, das Tagebuch zeigt die letzten Partien.
  *
  * Rolle im Gesamtbild: reine Aufbereitung des Partieprotokolls im Spielstand (`protokoll`, jede
- * Partie mit ihren Schlüsselmomenten aus der Auswertung der App) für oberwelt/Tagebuch.tsx.
+ * Partie mit ihren Schlüsselmomenten aus der Auswertung der App) für oberwelt/PartienSeite.tsx, wo die Momente
+ * seit dem 1.1.2027 unter ihrer Partie stehen.
  * Abhängigkeiten: schnittstelle/spielstand.ts, daten/laden.ts, texte/texte.ts.
  */
 import type { Gegnerdaten } from "../daten/laden";
-import type { Schluesselmoment } from "../schnittstelle/partie";
+import type { Ausgang, Schluesselmoment } from "../schnittstelle/partie";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
 
@@ -18,7 +19,10 @@ export const NOTIZMOMENTE = 3;
 
 /** Ein Eintrag im Heft: Gegner und Ausgang, darunter die Momente. */
 export interface Notiz {
-  readonly titel: string;
+  /** Id der Partie in der App; dort kann sie längst gelöscht sein. */
+  readonly id: string;
+  readonly gegner: string;
+  readonly ausgang: Ausgang;
   readonly momente: readonly string[];
 }
 
@@ -41,7 +45,7 @@ function momentsatz(m: Schluesselmoment): string {
 /**
  * Die Notizen der letzten Partien. Die Momente in der Reihenfolge der Partie, höchstens drei, die
  * größten Verluste zuerst ausgewählt (die Wendepunkte).
- * Beispiel: Clubkampf gegen Coach Delgado verloren → „Gegen Coach Delgado: verloren“ mit drei Zügen.
+ * Beispiel: Clubkampf gegen Coach Delgado verloren → Coach Delgado, „niederlage“, drei Züge.
  */
 export function notizen(stand: Abenteuerstand, gegner: readonly Gegnerdaten[]): Notiz[] {
   return stand.protokoll
@@ -49,15 +53,16 @@ export function notizen(stand: Abenteuerstand, gegner: readonly Gegnerdaten[]): 
     .reverse()
     .map((eintrag) => {
       const daten = gegner.find((g) => g.kennung === eintrag.gegner);
-      const titel = tSpiel("tagebuch.notizPartie", {
-        gegner: tSpiel(daten?.name ?? eintrag.gegner),
-        ausgang: tSpiel(`tagebuch.ausgang.${eintrag.ergebnis.ausgang}`),
-      });
       const momente = [...eintrag.ergebnis.momente]
         .sort((a, b) => b.verlust - a.verlust)
         .slice(0, NOTIZMOMENTE)
         .sort((a, b) => a.halbzug - b.halbzug)
         .map(momentsatz);
-      return { titel, momente };
+      return {
+        id: eintrag.ergebnis.appPartieId,
+        gegner: tSpiel(daten?.name ?? eintrag.gegner),
+        ausgang: eintrag.ergebnis.ausgang,
+        momente,
+      };
     });
 }

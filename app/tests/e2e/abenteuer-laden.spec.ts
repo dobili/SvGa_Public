@@ -292,7 +292,7 @@ test("Tagebuch: Sammelkarte der Finch-Jagd zeigt die gefundene Figur", async ({ 
   await ladeAbenteuerpaket(page);
   await expect(page.getByTestId("abenteuer-welt")).toBeVisible({ timeout: 30000 });
   await page.getByTestId("abenteuer-tagebuchknopf").click();
-  await page.getByTestId("abenteuer-tagebuch-reiter-funde").click();
+  await page.getByTestId("abenteuer-tagebuch-reiter-sammlung").click();
   const karte = page.getByTestId("abenteuer-finchkarte");
   await expect(karte.locator("li")).toHaveCount(16);
   await expect(karte.locator("li.gefunden")).toHaveCount(1);

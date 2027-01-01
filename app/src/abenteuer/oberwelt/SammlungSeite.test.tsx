@@ -45,7 +45,9 @@ describe("Seite „Sammlung“", () => {
   });
 
   it("verrät vor dem Abspann keinen fehlenden Fund und keinen unbesuchten Ort", () => {
-    const html = seite(beispielstand());
+    // Die Sammelkarte (seit 1.1.2027 hier) heißt wie Finchs letzter Fund; ihr Titel verrät ihn nicht.
+    const karte = `<h3>${tSpiel("tagebuch.finch.titel")}</h3>`;
+    const html = seite(beispielstand()).replace(karte, "");
     const gefunden = new Set(beispielstand().funde.map((f) => f.kennung));
     for (const fund of SPIELDATEN.funde.filter((f) => !gefunden.has(f.kennung))) {
       expect(html, fund.kennung).not.toContain(alsHtml(tSpiel(fund.name)));

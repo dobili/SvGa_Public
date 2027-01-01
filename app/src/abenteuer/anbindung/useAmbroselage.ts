@@ -7,7 +7,7 @@
  * Warum die Phasen gemerkt werden: phaseVon rechnet je Stellung eine ganze Stellungsanalyse; nach
  * jedem Halbzug kommt so nur eine neue dazu.
  * Abhängigkeiten: spiel/phasen.ts, schach/theorienamen.ts, regeln/ambroseambrett.ts,
- * anbindung/useBegegnung.ts, anbindung/useGegnerliste.ts, anbindung/dienste.ts.
+ * anbindung/ambrosewerte.ts, anbindung/useBegegnung.ts, anbindung/useGegnerliste.ts, anbindung/dienste.ts.
  */
 import { useMemo } from "react";
 import { theorieknoten, type Theoriequellen } from "../../schach/theorie";
@@ -16,6 +16,7 @@ import { GRUNDSTELLUNG } from "./partiestart";
 import { phaseVon, type Phase } from "../../spiel/phasen";
 import { stellungen, varianteDer, type Partie } from "../../spiel/partie";
 import { ambroseSitztDaneben, type Ambroselage } from "../regeln/ambroseambrett";
+import { wertungenZur } from "./ambrosewerte";
 import { useAbenteuerstand } from "./dienste";
 import { useBegegnung } from "./useBegegnung";
 import { useGegnerliste } from "./useGegnerliste";
@@ -95,6 +96,7 @@ export function useAmbroselage(
       gewoehnlich,
       theorieende: eroeffnung?.halbzug ?? null,
       eroeffnung: eroeffnung?.name ?? null,
+      wertung: gewoehnlich ? wertungenZur(partie) : undefined,
     };
   }, [partie, spricht, theorie]);
 }

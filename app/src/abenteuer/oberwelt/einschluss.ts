@@ -34,7 +34,8 @@ const HALBE_ZELLE = ZELLE_PX / 2;
  */
 export const NISCHE_HOECHSTENS = 16;
 
-const SCHRITTE = [
+/** Die vier Nachbarrichtungen (auch für die Dauerprüfung ansprechbar.ts). */
+export const SCHRITTE = [
   [0, -1],
   [0, 1],
   [-1, 0],
@@ -74,7 +75,7 @@ function schrittpruefung(
 }
 
 /** Baut das Zellraster: Wände, Möbel, feine Sperren, dazu Figuren und feste Statisten. */
-function baueRaster(
+export function baueRaster(
   karte: Tiledkarte,
   moebel: Readonly<Record<string, Sperrangabe>>,
   kachel: number,
@@ -121,7 +122,7 @@ function kachelNummer(r: Raster, lage: number): number {
 }
 
 /** Die Lagen des Körpers (Nummer y × Breite + x), deren Mitte auf einer der Kacheln steht. */
-function lagenAuf(r: Raster, kacheln: readonly Feld[]): number[] {
+export function lagenAuf(r: Raster, kacheln: readonly Feld[]): number[] {
   const lagen: number[] = [];
   // So viele Zellen vor der Kachel beginnt die erste Lage, deren Mitte noch auf ihr liegt.
   const vorX = Math.floor(KB / 2);
@@ -140,7 +141,11 @@ function lagenAuf(r: Raster, kacheln: readonly Feld[]): number[] {
  * Alle Kacheln, auf denen die Mitte des Körpers von den Startlagen aus stehen kann. Mit `genug`
  * hört die Suche auf, sobald so viele Kacheln gefunden sind (dann ist es keine Nische).
  */
-function erreichbareKacheln(r: Raster, starts: readonly number[], genug: number): Set<number> {
+export function erreichbareKacheln(
+  r: Raster,
+  starts: readonly number[],
+  genug: number,
+): Set<number> {
   const gesehen = new Uint8Array(r.breite * r.hoehe);
   const offen: number[] = [];
   for (const s of starts) {

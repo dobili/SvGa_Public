@@ -33,8 +33,23 @@ describe("meinePartien", () => {
         zuege: 24,
         besprechbar: true,
         nachspielbar: true,
+        testknopf: false,
       },
     ]);
+  });
+
+  it("erkennt den Testknopf: Sieg durch Aufgabe, außer Ambrose gibt in der ersten Lektion auf", () => {
+    const aufgabe = { art: "aufgabe", sieger: "white" } as const;
+    const verloren = { art: "aufgabe", sieger: "black" } as const;
+    const lektion = eintrag("l", { ende: aufgabe });
+    (lektion.partie.einstellung.abenteuer as { kennung: string }).kennung =
+      "mapleFalls.ersteLektion#a1";
+    const partien = [
+      eintrag("knopf", { ende: aufgabe, zuege: [] }),
+      eintrag("aufgegeben", { ende: verloren }),
+      lektion,
+    ];
+    expect(meinePartien({ partien }).map((z) => z.testknopf)).toEqual([true, false, false]);
   });
 
   it("lässt freie Partien der App und laufende Partien weg", () => {

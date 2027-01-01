@@ -35,6 +35,7 @@
 /* Hochkant steht der Text unter Symbol und Titel über die ganze Breite: weniger Zeilen. */
 .abenteuer-aufgabe-text {
   display: contents;
+  overflow-wrap: break-word;
 }
 
 .abenteuer-aufgabe-text > strong {
@@ -143,4 +144,90 @@
 .abenteuer-buch-infotitel > h2 {
   flex: 1 1 min-content;
   min-width: min-content;
+}
+
+/* Partien (PartienSeite.tsx, 1.1.2027): je Partie eine Zeile, rechts kleine Symbole mit Wort; darunter
+   die Momente aus Mamas Turnierheft zum Aufklappen. */
+.abenteuer-tagebuch .abenteuer-partienliste {
+  padding-left: 0;
+  list-style: none;
+}
+
+.abenteuer-partienliste > li {
+  padding: calc(var(--raster) / 2) 0;
+  border-bottom: 1px solid var(--spiel-pergament-tief);
+}
+
+.abenteuer-partiezeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.abenteuer-partietext {
+  display: flex;
+  flex: 1 1 5em;
+  flex-direction: column;
+  min-width: min-content;
+  line-height: 1.3;
+}
+
+.abenteuer-partieknopf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+  min-height: 48px;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: var(--spiel-navy);
+  font: inherit;
+  font-size: 0.75em;
+  cursor: pointer;
+}
+
+.abenteuer-partieknopf:focus-visible {
+  outline: var(--spiel-pixel) solid var(--spiel-gold-tief);
+}
+
+.abenteuer-partieknopf:active {
+  transform: translateY(1px);
+}
+
+.abenteuer-partiemomente > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--spiel-blau-tief);
+  cursor: pointer;
+}
+
+.abenteuer-partiemomente > summary:focus-visible {
+  outline: var(--spiel-pixel) solid var(--spiel-gold-tief);
+}
+
+.abenteuer-partiemomente > :is(p, ul) {
+  margin: 0;
+  padding-left: calc(var(--raster) * 1.5);
+  border-left: 3px solid var(--spiel-gold);
+  list-style: none;
+}
+
+.abenteuer-partiemomente > p {
+  font-style: italic;
+}
+
+/* Texte der Funde in der Sammlung (bis 1.1.2027 eine eigene Seite). */
+.abenteuer-tagebuch .abenteuer-fundtexte {
+  padding-left: 0;
+  list-style: none;
+}
+
+.abenteuer-fundtexte > li {
+  overflow-wrap: break-word; /* „Postreiterabzeichen“ in großer Schrift bei 320 px */
+  padding: var(--raster) 0;
+  border-bottom: 1px solid var(--spiel-pergament-tief);
 }

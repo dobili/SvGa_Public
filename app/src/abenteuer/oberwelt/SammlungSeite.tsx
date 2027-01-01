@@ -13,7 +13,7 @@
  * daneben. Farben fest hell wie das ganze Buch (tagebuch.css), also gleich in hellem und dunklem
  * Modus des Geräts.
  * Darunter die gelernten Schachvarianten mit Regel, Ort und Lehrer (regeln/variantenbuch.ts,
- * 12.12.2026). Unten stehen die Erfolge über alle Spielstände (anbindung/Erfolgsuebersicht.tsx, 6.12.2026).
+ * 12.12.2026). Dazu Finchs Sammelkarte und die Texte der Funde (bis 1.1.2027 die Seite „Funde“).
  * Rolle im Gesamtbild: Teil von oberwelt/Tagebuch.tsx.
  * Abhängigkeiten: regeln/sammlung.ts, regeln/sammlungfunde.ts, regeln/tageskalender.ts,
  * oberwelt/Fundbild.tsx, texte/texte.ts.
@@ -22,14 +22,15 @@ import { useState } from "react";
 import type { Spieldaten } from "../daten/laden";
 import { sammelziele, type Sammelziel } from "../regeln/sammlung";
 import { fundgruppen, type Fundgruppe } from "../regeln/sammlungfunde";
+import { finchKarteSichtbar } from "../regeln/finchjagd";
 import { nachDemAbspann } from "../regeln/tageskalender";
 import { gelernteVarianten, type GelernteVariante } from "../regeln/variantenbuch";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import { FinchKarte } from "./FinchKarte";
 import { Fundbild } from "./Fundbild";
 import { Fundbrett } from "./Fundbrett";
 import { usePapierbrett } from "./fundbrettstil";
-import { Erfolgsuebersicht } from "../anbindung/Erfolgsuebersicht";
 import "../sammlung.css";
 
 /** Ganzer Balken in Prozent. */
@@ -151,6 +152,33 @@ function Variantenliste({ variablen }: { readonly variablen: Abenteuerstand["dia
   );
 }
 
+/** Alles Gefundene mit Namen und Text, zum Aufklappen; ohne Funde ein Satz. */
+function Fundtexte({
+  stand,
+  daten,
+}: {
+  readonly stand: Abenteuerstand;
+  readonly daten: Spieldaten;
+}) {
+  if (stand.funde.length === 0) return <p>{tSpiel("tagebuch.keineFunde")}</p>;
+  return (
+    <details className="abenteuer-buch-klappe" data-testid="abenteuer-fundtexte">
+      <summary>{tSpiel("tagebuch.fundtexte", { anzahl: stand.funde.length })}</summary>
+      <ul className="abenteuer-fundtexte" data-testid="abenteuer-funde">
+        {stand.funde.map((f) => {
+          const fund = daten.funde.find((x) => x.kennung === f.kennung);
+          return (
+            <li key={f.kennung}>
+              <strong>{tSpiel(fund?.name ?? f.kennung)}</strong>
+              {fund && <p>{tSpiel(fund.text)}</p>}
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
 /**
  * Die Seite. Beispiel: drei Funde in Maple Falls, eine Bronzenadel → „Fundstücke 3 von 118“,
  * „Clubnadeln 1 von 8“, darunter „Maple Falls 3 von 6“ zum Aufklappen.
@@ -188,14 +216,15 @@ export function SammlungSeite({
       </ul>
       <h3>{tSpiel("tagebuch.varianten.titel")}</h3>
       <Variantenliste variablen={stand.dialogvariablen} />
+      {finchKarteSichtbar(stand.funde, stand.dialogvariablen) && (
+        <FinchKarte gefunden={stand.funde} fundeDaten={daten.funde} />
+      )}
       <h3>{tSpiel("tagebuch.sammlung.fundorte")}</h3>
+      <Fundtexte stand={stand} daten={daten} />
       <p className="hinweis">{tSpiel("tagebuch.sammlung.fundorteHinweis")}</p>
       {fundgruppen(stand, daten).map((g) => (
         <Fundort key={g.schluessel} gruppe={g} />
       ))}
-      {/* Erfolge über alle Spielstände (6.12.2026), auch im Hauptmenü. */}
-      <h3>{tSpiel("erfolge.titel")}</h3>
-      <Erfolgsuebersicht kompakt />
     </>
   );
 }

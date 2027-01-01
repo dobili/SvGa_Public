@@ -81,3 +81,17 @@ export function Erfolgsuebersicht({ kompakt = false }: { readonly kompakt?: bool
     </div>
   );
 }
+
+/** Die Übersicht zum Aufklappen (Tagebuch, „Mein Spiel“): „Erfolge: 2 von 39 erreicht.“ */
+export function Erfolgsklappe() {
+  const erreicht = useSpeicher((z) => z.daten.abenteuererfolge.erreicht);
+  const anzahl = ERFOLGE.filter((e) => erreicht.some((x) => x.kennung === e.kennung)).length;
+  return (
+    <details className="abenteuer-buch-klappe" data-testid="abenteuer-erfolgsklappe">
+      <summary>
+        {tSpiel("erfolge.titel")}: {tSpiel("erfolge.stand", { anzahl, gesamt: ERFOLGE.length })}
+      </summary>
+      <Erfolgsuebersicht kompakt />
+    </details>
+  );
+}

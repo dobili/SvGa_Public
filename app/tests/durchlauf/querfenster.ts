@@ -117,17 +117,7 @@ const runde = (bestanden: boolean, reiheGeschafft: boolean, tagesraetsel?: objec
   },
 });
 
-const REITER = [
-  "aufgaben",
-  "geschichte",
-  "clubs",
-  "karten",
-  "gegner",
-  "funde",
-  "sammlung",
-  "notizen",
-  "partien",
-] as const;
+const REITER = ["aufgaben", "geschichte", "partien", "gegner", "clubs", "sammlung"] as const;
 
 const ergebnis = (name: string, felder: Record<string, unknown>, id: string): Querfenster => ({
   name,

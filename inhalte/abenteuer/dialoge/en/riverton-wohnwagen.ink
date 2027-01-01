@@ -16,6 +16,7 @@ EXTERNAL reise(karte, ausloeser)
 
 VAR held = "Du"
 VAR slickAbschiedGesehen = false
+VAR rivertonMontagGesehen = false
 VAR dosenEingepackt = false
 
 === dosentrophaeen ===
@@ -28,6 +29,23 @@ VAR dosenEingepackt = false
     -> END
 }
 -> slick_abschied
+
+// Befund des Autors (1.1.2027), Eingang nach Slicks Einladung (orte.json): Der Abend vergeht hier beim Spielen,
+// erst dann kommt die Nachricht vom Umbau. Der Karton steht noch nicht da (slick_abschied).
+=== sonntag ===
+Inside it's cramped and warm. A board is already lying on the bed, the pieces still standing from the last game. #sprecher:erzaehler #musik:riverton.wohnwagen #gehe:held>5,5
+Sit down. No clock in here. In here we play until somebody falls over. #sprecher:slick #stimmung:laechelt
+You play on the bed, the board between you. Slick is talking again, about every move, yours too. #sprecher:erzaehler #uhr:17 #szenenbild:brueckeWohnwagenSpiel
+The rain gets quieter. It's getting dark outside, and nobody gets up. #sprecher:erzaehler #uhr:19 #licht:abend #szenenbild:brueckeWohnwagenAbend
+Juno wins a game against him. She says so three times and writes it down twice. #sprecher:erzaehler
+Slick's phone buzzes on top of the fridge. He reads, and the talking stops. #sprecher:erzaehler #musik:aus #klang:handy #pause:2 #szenenbild:aus
+That's Pops. There's a truck at the pavilion. They're already rebuilding. #sprecher:slick #stimmung:bitter
+Tomorrow, they said. Tomorrow! #sprecher:slick #stimmung:bitter
+* [“We'll go together.”]
+- The three of you walk up the path to the park. This time Slick does not run ahead. #sprecher:erzaehler
+~ rivertonMontagGesehen = true
+~ reise("riverton.pavillon", "start")
+-> END
 
 === slick_abschied ===
 ~ slickAbschiedGesehen = true
@@ -59,7 +77,7 @@ There's already a barrier in front of the pavilion. Inside they're stacking crat
 // the cans leave the shelf when the talk ends (furniture does not change mid-talk).
 ~ dosenEingepackt = true
 You wrap every trophy in newspaper. For each one Slick tells you the game he won it for, every move of it. Juno writes it down until her pen runs dry. #sprecher:erzaehler #gehe:held>3,6;slickWohnwagen>6,6
-By the time the last can is in the box, it's dark outside. Slick tapes the box shut and writes “Fragile” on it, twice. #sprecher:erzaehler
+By the time the last can is in the box, it's late. Slick tapes the box shut and writes “Fragile” on it, twice. #sprecher:erzaehler
 -> slick_fluss
 
 // Kapitel 22, Schluss: draußen am Fluss. Ambrose will zum ersten Mal wirklich eine Antwort.

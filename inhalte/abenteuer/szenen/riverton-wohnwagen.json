@@ -48,7 +48,7 @@
     {
       "moebel": "rv37KartonOffen",
       "feld": [4, 5],
-      "wenn": "nicht dosenEingepackt"
+      "wenn": "rivertonMontagGesehen und nicht dosenEingepackt"
     },
     {
       "moebel": "rv37KartonZerbrechlich",

@@ -207,6 +207,8 @@ export interface Weltauftritt {
   readonly von: Readonly<Record<string, string>>;
   /** Feld, auf dem eine Figur mit Vorbeilauf wartet (`auftritt.vorbei.von`). */
   readonly start: Readonly<Record<string, Auftrittsfeld>>;
+  /** Letzter Platz derselben Person unter anderem Eintrag (regeln/umzug.ts). */
+  readonly umzug: Readonly<Record<string, Auftrittsfeld>>;
 }
 
 /**
@@ -219,6 +221,8 @@ export function weltauftritt(
   lage: {
     readonly gehend: readonly string[];
     readonly variablen: Readonly<Record<string, unknown>>;
+    /** Wer auf der Karte nur den Platz wechselt, und von wo (regeln/umzug.ts). */
+    readonly umzug?: Readonly<Record<string, Auftrittsfeld>>;
   },
 ): Weltauftritt {
   const von: Record<string, string> = {};
@@ -234,5 +238,6 @@ export function weltauftritt(
     gehend: lage.gehend.filter((n) => namen.includes(n)),
     von,
     start,
+    umzug: lage.umzug ?? {},
   };
 }

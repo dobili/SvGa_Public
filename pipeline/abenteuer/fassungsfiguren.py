@@ -29,7 +29,8 @@ _NACH_NACHT = (
 _DANACH = "Nach der Meisterschaft sind Turnier und Gäste abgereist (Fassung ab dem Epilog, 28.12.2026)"
 _ARENA_AUSSEN = """bigJoe boateng coachDelgado dot lin lou mira odile okafor remy slick tomas ward""".split()
 _ARENA_HALLE = """bigJoeHalle grahamHale juno mama miraHalle slickHalle tamsinHalle wardHalle
-    spielerA spielerB spielerC spielerD spielerE spielerF""".split()
+    spielerA spielerB spielerC spielerD spielerE spielerF spielerG
+    victorTisch victorFanshop""".split()
 _KAUF = "Bedingung „nicht kaufGesehen“: Die Szene vor dem Kauf ist vorbei"
 
 # (Karte, Bedingung der Fassung, Figur) → Grund, warum die Figur dort fehlen darf.

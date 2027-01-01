@@ -886,9 +886,8 @@
           "name": "figur.kettering.name",
           "sprite": "figuren/kettering.png",
           "dialog": "cedar-creek-aussen.kettering",
-          "auftritt": {
-            "wartet": "nachtImLesesaal und nicht teamAngekommen und nicht endeAkt1Gesehen"
-          }
+          "wenn": "nicht nachtImLesesaal oder endeAkt1Gesehen",
+          "uhr": true
         },
         {
           "kennung": "cedarCreek.zwillingeDrinnen",
@@ -1813,8 +1812,8 @@
           "offen": true,
           "musik": "musik/riverton.pavillon.m4a",
           "eingang": {
-            "dialog": "riverton-pavillon.eingang_pavillon",
-            "wenn": "clubkampfRivertonBesprochen und nicht rivertonMontagErlebt"
+            "dialog": "riverton-pavillon.montag",
+            "wenn": "rivertonMontagGesehen und nicht rivertonMontagErlebt"
           },
           "zustaende": {
             "rivertonMontagGesehen": "karten/riverton-pavillon-montag.json",
@@ -1842,6 +1841,10 @@
           "datei": "karten/riverton-wohnwagen.json",
           "name": "ort.riverton.wohnwagen",
           "innen": true,
+          "eingang": {
+            "dialog": "riverton-wohnwagen.sonntag",
+            "wenn": "wohnwagenSonntag und nicht rivertonMontagGesehen"
+          },
           "musik": "musik/riverton.wohnwagen.m4a"
         },
         {
@@ -1877,7 +1880,7 @@
           "name": "figur.slick.name",
           "sprite": "figuren/slick.png",
           "dialog": "riverton-wohnwagen.dosentrophaeen",
-          "wenn": "rivertonMontagGesehen und nicht slickAbschiedGesehen"
+          "wenn": "(wohnwagenSonntag oder rivertonMontagGesehen) und nicht slickAbschiedGesehen"
         },
         {
           "kennung": "riverton.slick",
@@ -9202,11 +9205,34 @@
           "gegner": "capitalArena.kade"
         },
         {
+          "kennung": "capitalArena.spielerG",
+          "name": "figur.turnierspieler.name",
+          "sprite": "figuren/statist.anzug.png",
+          "dialog": "capital-arena-halle.mitspieler",
+          "wenn": "ankunftCapitalArenaGesehen und ausgangCapitalArenaHalbfinale != \"sieg\""
+        },
+        {
+          "kennung": "capitalArena.victorTisch",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "capital-arena-halle.victor",
+          "wenn": "ankunftCapitalArenaGesehen und ausgangCapitalArenaHalbfinale != \"sieg\"",
+          "nachtszene": "ausgangCapitalArenaKreidenacht2 != \"\" und ausgangCapitalArenaKreidenacht2 != \"abgebrochen\" und nicht kreidenachtErledigt"
+        },
+        {
+          "kennung": "capitalArena.victorFanshop",
+          "name": "figur.victor.name",
+          "sprite": "figuren/victor.png",
+          "dialog": "capital-arena-halle.victor",
+          "wenn": "ausgangCapitalArenaHalbfinale == \"sieg\" und nicht vorDemFinaleGesehen",
+          "nachtszene": true
+        },
+        {
           "kennung": "capitalArena.victor",
           "name": "figur.victor.name",
           "sprite": "figuren/victor.png",
           "dialog": "capital-arena-halle.victor",
-          "wenn": "ankunftCapitalArenaGesehen und (nicht finaleBesprochen oder abschiedGesehen)",
+          "wenn": "vorDemFinaleGesehen und (nicht finaleBesprochen oder abschiedGesehen)",
           "gegner": "capitalArena.victor",
           "nachtszene": "(finaleTischGesehen und nicht finaleBesprochen) oder (ausgangCapitalArenaKreidenacht2 != \"\" und ausgangCapitalArenaKreidenacht2 != \"abgebrochen\" und nicht kreidenachtErledigt)"
         },

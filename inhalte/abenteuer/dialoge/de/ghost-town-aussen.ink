@@ -100,7 +100,7 @@ Die Staubstraße führt zurück zum Canyon und weiter zum Camp. #sprecher:erzaeh
     Pinewood liegt hinter der Staubstraße, zwanzig Meilen nach Westen. Die Meisterschaft fängt erst in ein paar Tagen an. #sprecher:mutter #stimmung:laechelt
 - fernpartieGespielt and not ambroseSagtEsGesehen:
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): {held} stand am Ortsausgang, nicht auf den Stufen; er geht ans Ende des Gehsteigs, wo Ambrose wartet.
-    Der Bus fährt erst am Morgen. Du gehst noch einmal bis ans Ende des Gehsteigs. #sprecher:erzaehler #gehe:held>46,20
+    Der Bus fährt erst übermorgen früh. Du gehst noch einmal bis ans Ende des Gehsteigs. #sprecher:erzaehler #gehe:held>46,20
     -> nacht_ambrose
 - fernpartieGespielt:
     Die Nacht ist kurz und kühl. Du schläfst kaum, und es macht dir nichts. #sprecher:erzaehler
@@ -234,7 +234,7 @@ Ich bin im Saloon. #sprecher:victor #stimmung:nachdenklich
 // und Mr. Pruitt sind im Saloon.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (seit 0.3.178 gehen Begleiter mit #gehe, siehe die Zeile „Draußen liegt Mondlicht“).
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
-Am nächsten Morgen geht ihr zum Friedhof. Juno zeichnet die Holzkreuze ab, eins nach dem anderen. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9+1
+Ihr schlaft auf den Bänken im Saloon. Am nächsten Morgen geht ihr zum Friedhof. Juno zeichnet die Holzkreuze ab, eins nach dem anderen. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9+1
 In der alten Schmiede hält Mr. Pruitt ein glühendes Hufeisen, und du schlägst mit dem Hammer zu. #sprecher:erzaehler #szenenbild:brueckeGhostSchmiede #uhr:12
 Am Nachmittag flimmert die Hitze über dem Gehsteig. Juno klebt Zettel ins Tagebuch. #sprecher:erzaehler #szenenbild:brueckeGhostGehsteig #uhr:15
 Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt neben dir eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus

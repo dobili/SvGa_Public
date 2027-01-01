@@ -47,6 +47,9 @@ SIMULTAN = "Der Held geht im Gespräch von Brett zu Brett, das ist der Ablauf ei
 EINSTIEG = "Einstieg im Gespräch: #fahrzeug:…>abfahrt lässt den Helden sichtbar ins Fahrzeug steigen."
 
 GEPRUEFT: dict[str, str] = {
+    "riverton-pavillon:slick_einladung:Ihr lauft durch den Regen": (
+        "Szenenwechsel: Gleich darauf führt reise in Slicks Wohnwagen."
+    ),
     "capital-arena-ubahnhof:mo_victor:nickt dir zu": "{rivale} geht dabei sichtbar zur Treppe (#gehe).",
     "cedar-creek-aussen:ende_akt1_bus:Ihr steigt ein": EINSTIEG,
     "cedar-creek-aussen:bus_zurueck:Du steigst ein": EINSTIEG,

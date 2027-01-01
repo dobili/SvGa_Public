@@ -57,6 +57,7 @@ const BILDMITTE: Readonly<Record<string, number>> = {
   "bruecke-ward-schneeschuh": 25,
   "bruecke-weihnachten-kueche": 45,
   "bruecke-weihnachten-stahlbrett": 40,
+  "bruecke-wohnwagen-abend": 66,
   "bruecke-zeugnis": 66,
   "busfahrt-zedern": 75,
   "diner-weg": 65,

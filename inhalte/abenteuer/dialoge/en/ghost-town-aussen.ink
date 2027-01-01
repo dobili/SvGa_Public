@@ -99,7 +99,7 @@ The dusty road leads back to the canyon and on to the camp. #sprecher:erzaehler
     Pinewood is beyond the dirt road, twenty miles west. The championship doesn't start for a few days. #sprecher:mutter #stimmung:laechelt
 - fernpartieGespielt and not ambroseSagtEsGesehen:
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9): {held} stand am Ortsausgang, nicht auf den Stufen; er geht ans Ende des Gehsteigs, wo Ambrose wartet.
-    The bus doesn't leave until morning. You walk once more to the end of the boardwalk. #sprecher:erzaehler #gehe:held>46,20
+    The bus doesn't leave until the morning after next. You walk once more to the end of the boardwalk. #sprecher:erzaehler #gehe:held>46,20
     -> nacht_ambrose
 - fernpartieGespielt:
     The night is short and cool. You hardly sleep, and you don't mind. #sprecher:erzaehler
@@ -226,7 +226,7 @@ I'll be in the saloon. #sprecher:victor #stimmung:nachdenklich
 // Anwesenheit (28.11.2026): Der Abend spielt draußen; Juno ist als Begleiterin beim Helden, {rivale}
 // und Mr. Pruitt sind im Saloon.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (Begleiter lassen sich per #gehe nicht schicken; Logikfall notiert).
-The next morning you walk to the cemetery. Juno draws the wooden crosses, one after the other. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9+1
+You sleep on the benches in the saloon. The next morning you walk to the cemetery. Juno draws the wooden crosses, one after the other. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9+1
 In the old smithy Mr. Pruitt holds a glowing horseshoe, and you strike it with the hammer. #sprecher:erzaehler #szenenbild:brueckeGhostSchmiede #uhr:12
 In the afternoon the heat shimmers over the boardwalk. Juno glues slips of paper into the journal. #sprecher:erzaehler #szenenbild:brueckeGhostGehsteig #uhr:15
 It smells of beans from the saloon; Mr. Pruitt is cooking. Next to you, Juno is gluing a whole game into the journal; inside, {rivale} said you're not allowed to do that. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus

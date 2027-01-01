@@ -377,6 +377,7 @@ I'm driving over. Now. #sprecher:mutter #stimmung:verschlossen
 Grandma Ruth is asking if we'll come for Christmas. Joe too. He says the steel board is already in the garage. #sprecher:mutter #stimmung:laechelt
 * [“We're coming.”]
 - ~ weihnachtenGesehen = true
+Christmas is still a few weeks away. The days get short, and every morning it's a little colder. #sprecher:erzaehler
 -> dezember_treppe ->
 On Christmas Eve Grandma Ruth shows Mom how to cut out cinnamon stars. Mom still knows how. Juno has flour on her nose. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenKueche #uhr:abend+25 #licht:abend
 The day after Christmas, Mom and Joe play at the steel board in the garage until after midnight. Half the street watches. #sprecher:erzaehler #szenenbild:brueckeWeihnachtenStahlbrett #uhr:nacht+2 #licht:nacht

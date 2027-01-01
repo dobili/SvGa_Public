@@ -863,8 +863,8 @@
             "knoten": "riverton-pavillon.montag"
           },
           "ziel": {
-            "karte": "riverton.aussen",
-            "objekt": "pavillonEingang"
+            "karte": "riverton.pavillon",
+            "objekt": "slick"
           }
         },
         {
@@ -2783,7 +2783,7 @@
           ],
           "ziel": {
             "karte": "capitalArena.halle",
-            "objekt": "victor"
+            "objekt": "victorFanshop"
           }
         },
         {

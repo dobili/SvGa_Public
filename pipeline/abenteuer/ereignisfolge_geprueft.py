@@ -36,6 +36,10 @@ GEPRUEFT: dict[str, str] = {
     "unter_den_fuessen_figur:vorrundeGeschafft:capital-arena-halle.vorrunde_geschafft@capitalArena.halle": (
         "Die Mitspieler der Vorrunde (spielerA bis spielerF) gehen im Gespräch mit #gehe hinaus."
     ),
+    "vor_dem_sprung_figur:vorDemFinaleGesehen:capital-arena-halle.vor_dem_finale@capitalArena.halle": (
+        "{rivale} wechselt nur den Eintrag (victorFanshop, victor); die Karte stellt sich erst nach dem "
+        "Gespräch neu auf, dann sitzt {rivale} schon auf der Bühne (regeln/umzug.ts)"
+    ),
     "vor_dem_sprung_figur:tiefpunktGesehen:port-delacroix-turnhalle.vorwurf@portDelacroix.turnhalle": (
         "Die Mitspieler des Turniers sitzen während des Vorwurfs noch da („Die anderen Partien stehen "
         "still“) und sind nach dem Sprung weg."
@@ -64,6 +68,10 @@ GEPRUEFT: dict[str, str] = {
     "unter_den_fuessen_figur:clubkampfRivertonBesprochen:riverton-pavillon.slick_nach_sieg@riverton.pavillon": (  # noqa: E501
         "Die Zuschauer (Pops, Harlan, Mrs. Albescu) gehen nach Applaus und Nadel nach Hause; die App "
         "lässt sie sichtbar durch den Ausgang gehen (regeln/auftritt.ts, Prüfung auftritt 0 Befunde)"
+    ),
+    "vor_dem_sprung_figur:clubkampfRivertonBesprochen:riverton-pavillon.slick_nach_sieg@riverton.pavillon": (  # noqa: E501
+        "Die Zuschauer bleiben beim Applaus noch stehen; erst die Reise in Slicks Wohnwagen baut die "
+        "nächste Karte auf (slick_einladung, 1.1.2027)"
     ),
     # ---- Akt 3–4 (S2, 8.12.2026)
     "unter_den_fuessen_figur:arenaGesehen:capital-arena-aussen.arena_ankunft@capitalArena.halle": (_AUFTRITT),

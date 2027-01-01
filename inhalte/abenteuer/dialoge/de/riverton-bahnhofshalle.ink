@@ -271,7 +271,7 @@ Der Zug nach Cedar Creek steht abfahrbereit am Bahnsteig. Durch die Fenster sieh
 // Zeitbrücke (docs/spiel/auftraege/zeitbruecken_09-12.md, 9.12.2026): Die Stunden vergehen als Bildfolge.
 // Bild und Satz (23.12.2026): Das Bild zeigt einen Tresen am Fluss, keinen Zeitungsstand. In Riverton steht
 // an der Promenade ein Café (rv5Cafe); Pops kommt hier nicht mehr vor, sein Stand bleibt im Bahnhof.
-Ihr wart lange im Café an der Promenade. Auf dem Tresen stehen Schachuhren, und die Stammgäste stehen Schlange, um gegen dich zu blitzen. #sprecher:erzaehler #szenenbild:brueckeImbissBlitz
+Bis zum Zug ist noch Zeit, also setzt ihr euch ins Café an der Promenade. Auf dem Tresen stehen Schachuhren, und die Stammgäste stehen Schlange, um gegen dich zu blitzen. #sprecher:erzaehler #szenenbild:brueckeImbissBlitz
 Am Abend lauft ihr noch an der Promenade entlang und dann zurück zum Bahnhof. #sprecher:erzaehler #szenenbild:brueckeRivertonAbend #uhr:abend #licht:abend #stelle:juno>14,5>sitzt:unten
 Euer Zug ist weg. Der nächste fährt in fünfzig Minuten. #sprecher:erzaehler #szenenbild:aus
 // Prüfrunde 25.12.2026 (N37): Juno hat kein Schlafbild; sie sitzt müde auf der Bank.

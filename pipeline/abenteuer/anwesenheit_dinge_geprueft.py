@@ -49,7 +49,6 @@ GEPRUEFT: dict[str, str] = {
     "capitalArena.halle.pressetisch:grahamHale": AUSSAGE,
     "capitalArena.halle.pressetisch:lin": AUSSAGE,
     "capitalArena.halle.pressetisch:turnierleiterin": AUSSAGE,
-    "capitalArena.halle.pressetisch:victor": AUSSAGE,
     "ghostTown.saloon.abzeichen:pruitt": ABZEICHEN,
     "pinewoodCamp.aussen.lagerfeuer:sam": FEUER,
     "wegSummitCrossroads.praerie.sturmkeller:rayCastillo": KELLER,

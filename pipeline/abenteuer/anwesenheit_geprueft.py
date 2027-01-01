@@ -31,6 +31,9 @@ KLETTERINNEN = (
     "Tobias Wren; die Prüfung ordnet den Nachnamen Tobias zu"
 )
 GEPRUEFT: dict[str, str] = {
+    "ort:Pavillon:riverton-wohnwagen.sonntag@riverton.wohnwagen": (
+        "Slick liest eine Nachricht von Pops vor; der Pavillon ist woanders, danach gehen alle hin"
+    ),
     "genannt:eli:weg-riverton-ironwood.waerterhaus_tuer@wegRivertonIronwood.bruecke": WAERTERHAUS,
     "genannt:eli:weg-riverton-ironwood.waerterhaus_klopfen@wegRivertonIronwood.bruecke": WAERTERHAUS,
     "genannt:eli:weg-riverton-ironwood.waerterhaus_fenster_wahl@wegRivertonIronwood.bruecke": WAERTERHAUS,

@@ -171,7 +171,7 @@ VAR nadelSummitCity = 0
     -> END
 - else:
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 47): {rivale} sitzt auf der Bühne, nicht am Fanshop; er geht mit {held} hinüber (vor_dem_finale).
-    {vorDemFinaleGesehen:Das Finale spielst du auf der Bühne. {rivale} {rivalin:steht|sitzt} schon im Lichtkreis.|Das Finale spielst du auf der Bühne. {rivale} wartet oben auf der Bühne.} #sprecher:turnierleiterin #stimmung:neutral
+    {vorDemFinaleGesehen:Das Finale spielst du auf der Bühne. {rivale} {rivalin:steht|sitzt} schon im Lichtkreis.|Das Finale spielst du heute Abend auf der Bühne. {rivale} ist noch drüben am Fanshop.} #sprecher:turnierleiterin #stimmung:neutral
     -> END
 }
 
@@ -186,7 +186,7 @@ VAR nadelSummitCity = 0
 {
 - not gespielt(ausgangCapitalArenaRunde1) or (alleGespielt() and ausgangCapitalArenaRunde1 != "sieg"):
     Runde eins gegen Bea Lindqvist, Tisch fünf. #sprecher:turnierleiterin #stimmung:neutral #musik:arena.vorrunde
-    {not alleGespielt(): An drei weiteren Tischen wird auch gespielt. Bitte leise. #sprecher:turnierleiterin #stimmung:neutral}
+    {not alleGespielt(): An vier weiteren Tischen wird auch gespielt. Bitte leise. #sprecher:turnierleiterin #stimmung:neutral}
     // Spieltest 0.3.181 (S5, Punkt 7): Bea, Marcus und Tobias haben noch kein Stuhlbild (PixelLab-Mappe);
     // bis dahin stehen sie vor ihrem Stuhl statt darauf (wie ohnesitzbild.json im Tagesablauf; daneben
     // wären sie 4 Felder vom Helden am Rand des Bildausschnitts, sichtbarkeit.py).
@@ -206,7 +206,7 @@ VAR nadelSummitCity = 0
     -> runde3_vorher
 - else:
     Runde vier gegen Tobias Wren, Tisch neun, mit fester Uhr: fünf Minuten für die ganze Partie, dazu drei Sekunden bei jedem Zug. #sprecher:turnierleiterin #stimmung:neutral
-    {not alleGespielt(): Die drei anderen Tische spielen auch ihre letzte Runde. #sprecher:turnierleiterin #stimmung:neutral}
+    {not alleGespielt(): Die anderen Tische spielen auch ihre letzte Runde. #sprecher:turnierleiterin #stimmung:neutral}
     Er spielt, als würde das Haus brennen. Du behandelst die Uhr wie eine Figur, die du nicht vergisst. #sprecher:erzaehler #gehe:held>17,19;tobias>20,20
     Aber sie ist nicht der König. Du musst sie nicht um jeden Preis retten. #sprecher:erzaehler #stelle:held>17,19>sitzt:rechts
     -> runde4_spielen
@@ -297,9 +297,9 @@ Juno sitzt neben der Glastür auf dem Boden, auf jedem Knie ein Tagebuch. #sprec
     Noch zwei Runden. Zwei Punkte brauchst du. #sprecher:juno #stimmung:nachdenklich
     Das geht genau auf. Ich schreib es trotzdem nur mit Bleistift. #sprecher:juno #stimmung:nachdenklich
 }
-// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 26 und 27): Slick und Tamsin stehen an der Absperrung, nebeneinander; {rivale} kommt von der Bühne, nicht von den Tischen.
+// Spieltest 9.12.2026 (streng-0175-akt4, Nr. 26 und 27): Slick und Tamsin stehen an der Absperrung, nebeneinander; {rivale} kommt von Tisch sechs.
 Vorn an der Absperrung winkt Slick mit beiden Armen. Tamsin hält ihm den Mund zu. #sprecher:erzaehler #schwenk:slickHalle
-{rivale} kommt herüber. {rv_Sein}e Runde ist längst vorbei. #sprecher:erzaehler #gehe:victor>held
+{rivale} kommt herüber. {rv_Sein}e Runde ist längst vorbei. #sprecher:erzaehler #gehe:victorTisch>held
 {rv_Er} hält dir eine Wasserflasche hin. #sprecher:erzaehler
 Trink. Mein Vater sagt, Wasser zwischen zwei Runden bringt zwölf Elo. #sprecher:victor #stimmung:laechelt
 Er hat es nachgemessen. Leider stimmt es. #sprecher:victor #stimmung:lacht
@@ -311,7 +311,7 @@ Spiel gut gegen sie. Richtig gut. #sprecher:victor #stimmung:nachdenklich #schwe
 Sie hat es verdient, dass heute jemand gut gegen sie spielt. #sprecher:victor #stimmung:nachdenklich
 {rv_Er} geht, bevor du fragen kannst, was {rv_er} meint. #sprecher:erzaehler
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 29): Ambrose erscheint neben {held}, keine Bande, keine Schiedsrichter an den Tischen.
-Ambrose steht neben dir und sieht zu den Tischen, wo die Uhren gestellt werden. #sprecher:erzaehler #geist:ambrose #gehe:victor>16,7>nebenbei
+Ambrose steht neben dir und sieht zu den Tischen, wo die Uhren gestellt werden. #sprecher:erzaehler #geist:ambrose #gehe:victorTisch>17,16>nebenbei
 {halbzeit >= 2:
     Geduld gegen Bea, ein stiller Zug gegen Marcus. Du hast nichts Neues gespielt, {held}. #sprecher:ambrose #stimmung:laechelt
     Du hast dich erinnert. #sprecher:ambrose #stimmung:laechelt
@@ -405,7 +405,7 @@ Graham Hale steht beim Fanshop, das Telefon am Ohr, und hat es vergessen. Sein G
 Das wusste ich nicht. Ich habe die Engine gebaut. #sprecher:grahamHale #stimmung:ueberrascht
 Für das Training. Ich habe nie … #sprecher:grahamHale #stimmung:ueberrascht
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 40): {rivale} geht nur von der Bühne herunter zu Nova, nicht quer durch die Halle.
-Auf der Bühne steht {rivale} auf, in der weißen Jacke. {rv_Er} kommt herunter und stellt sich neben Nova. #sprecher:erzaehler #musik:victor.warm #gehe:victor>nova #schwenk:nova
+An Tisch sechs steht {rivale} auf, in der weißen Jacke. {rv_Er} geht hinüber und stellt sich neben Nova. #sprecher:erzaehler #musik:victor.warm #gehe:victorTisch>nova #schwenk:nova
 Nicht vor sie. Neben sie. #sprecher:erzaehler
 Ich hab es gesehen. In Silicon Bay, im Januar. #sprecher:victor #stimmung:bitter
 Und ich hab es keinem gesagt, der etwas hätte tun können. #sprecher:victor #stimmung:bitter
@@ -420,7 +420,7 @@ Dann Big Joe, vorn an der Tribüne, mit Händen wie Schaufeln. #sprecher:erzaehl
 // Browserprobe (23.12.2026): Möbel mit Bedingung schalten erst nach dem Gespräch um; das Bild zeigt es sofort.
 Auf den Tribünen stehen acht Clubs. Nova sucht, und sie findet ihre Eltern – sie stehen auch. #sprecher:erzaehler #pause:2 #szenenbild:arenaAchtClubsStehenPullover
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 22 (Lin)): Lin geht zurück an den Pressetisch (Feld 1,13).
-Die Turnierleiterin räuspert sich. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,16>nebenbei;victor>16,7>nebenbei;nova>10,13>nebenbei #szenenbild:aus
+Die Turnierleiterin räuspert sich. #sprecher:erzaehler #gehe:held>turnierleiterin;lin>1,16>nebenbei;victorTisch>17,16>nebenbei;nova>10,13>nebenbei #szenenbild:aus
 Das Halbfinale beginnt am Nachmittag. Kade Sterling, Tisch acht. #sprecher:turnierleiterin #stimmung:neutral
 // Spieltest Akt 4 (242): Lin, {rivale} und Nova standen danach vor der Turnierleiterin und
 // fingen das Ansprechen ab; der Fortgang klemmte. Sie gehen zurück, das Halbfinale schließt an.
@@ -560,7 +560,7 @@ Und den nicht einmal allein. #sprecher:ambrose #stimmung:lacht
 // Wohin danach (Wunsch des Autors, 19.11.2026): Victor wartet im Gang hinter der Halle
 // (vor_dem_finale); wer schon dort ist, hört den Satz nicht.
 === halbfinale_zum_gang ===
-{not vorDemFinaleGesehen: Die Turnierleiterin kündigt das Finale für den Abend an. {rivale} wartet oben auf der Bühne. #sprecher:erzaehler}
+{not vorDemFinaleGesehen: Die Turnierleiterin kündigt das Finale für den Abend an. {rivale} steht drüben am Fanshop, bei Graham Hale. #sprecher:erzaehler}
 -> END
 
 // ---------------------------------------------------------------- Victor: vor dem Finale und Finale
@@ -583,6 +583,9 @@ Und den nicht einmal allein. #sprecher:ambrose #stimmung:lacht
     -> END
 }
 
+// Befund des Autors (1.1.2027): {rivale} saß schon während der Runden auf der Bühne. Jetzt spielt {rivale} an Tisch
+// sechs (victorTisch), steht nach dem Halbfinale beim Vater am Fanshop (victorFanshop) und kommt erst zum
+// Finale auf die Bühne (victor).
 === vor_dem_finale ===
 // Victor geht nebenbei zu Graham (Durchlauf 29.11.2026: „Weiter“ war 8 s gesperrt); er spricht erst vier Zeilen später.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 47 und 48): {rivale} stand bei „Ein paar Schritte weiter“ noch
@@ -590,7 +593,7 @@ Und den nicht einmal allein. #sprecher:ambrose #stimmung:lacht
 // Roman Kapitel 64: der Gang hinter der Halle, drei Gespräche nacheinander (Hales, Mama, Ambrose).
 {not halbfinaleDanachGesehen: -> halbfinale_danach}
 ~ vorDemFinaleGesehen = true
-Hinten in der Halle, beim Fanshop, ist es still. Das Neonlicht summt. #sprecher:erzaehler #musik:aus #geraeusch:gang #gehe:held>25,16;victor>grahamHale
+Hinten in der Halle, beim Fanshop, ist es still. Das Neonlicht summt. #sprecher:erzaehler #musik:aus #geraeusch:gang #gehe:held>23,16
 Du lehnst dich an den Tresen und wartest, dass deine Hände aufhören zu zittern. #sprecher:erzaehler
 Ein paar Schritte weiter stehen Graham Hale und {rivale}. Man hört jedes Wort. #sprecher:erzaehler #schwenk:grahamHale
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 49): Grahams Bild hält die Hand am Ohr (Telefon); der Satz verneinte genau das (Bildwunsch Graham ohne Telefon).
@@ -650,16 +653,16 @@ Deine Hände zittern nicht mehr. #sprecher:erzaehler #pause:2
     Am Abend ruft ein Gong in die Halle. #sprecher:erzaehler #musik:aus #klang:gong #uhr:abend #gehe:held>13,7 #szenenbild:aus
     Auf der Bühne steht ein einziger Tisch mit einem Brett aus Holz, unter einem Scheinwerfer. #sprecher:erzaehler
     // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 54): Die Turnierleiterin stand unten vor der Bühne; sie kommt jetzt mit {rivale} herauf.
-    {rivale} kommt in der weißen Jacke. {rv_Er} dreht vor der Schiedsrichterin die Taschen nach außen, obwohl niemand es verlangt. #sprecher:erzaehler #gehe:victor>16,7;turnierleiterin>held
+    {rivale} kommt in der weißen Jacke. {rv_Er} dreht vor der Schiedsrichterin die Taschen nach außen, obwohl niemand es verlangt. #sprecher:erzaehler #gehe:victorFanshop>16,7;turnierleiterin>held
 }
 // Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
 {rivalin:
     Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:held>13,7>sitzt:rechts
 - else:
-    Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:victor>16,7>sitzt:links #stelle:held>13,7>sitzt:rechts
+    Keine Karten. Keine Hilfen. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:victor>16,7>sitzt:links #stelle:victorFanshop>16,7>sitzt:links #stelle:held>13,7>sitzt:rechts
 }
 + [„Ich bin bereit.“]
-    {rv_Sein}e Hand ist trocken und warm. #sprecher:erzaehler #gehe:held>victor
+    {rv_Sein}e Hand ist trocken und warm. #sprecher:erzaehler #gehe:held>16,8
     ~ beginnePartie("capitalArena.finale")
     -> END
 + [„Gleich.“]
@@ -860,6 +863,7 @@ Damit wiegt unsere Aussage doppelt so schwer. Ich reiche das heute noch nach –
 - vorDemFinaleGesehen:
     {rivalin:Meine Tochter|Mein Sohn} spielt im Finale. Für sich. #sprecher:grahamHale #stimmung:nachdenklich
     Das hätte ich {rv_ihm} früher erlauben sollen. #sprecher:grahamHale #stimmung:nachdenklich
+- ausgangCapitalArenaHalbfinale == "sieg": -> vor_dem_finale
 - aussageGesehen:
     Ich habe nichts gewusst. Das ist keine Ausrede – es ist schlimmer. #sprecher:grahamHale #stimmung:bitter
 - else:
@@ -918,7 +922,7 @@ Am Fanshop gibt es Schals und Anstecker der Meisterschaft. #sprecher:erzaehler
 {ausgangCapitalArenaHalbfinale == "sieg" and not halbfinaleDanachGesehen: -> halbfinale_danach}
 {ausgangCapitalArenaHalbfinale:
 - "sieg": Halbfinale gewonnen. Das Finale spielst du auf der Bühne. #sprecher:turnierleiterin #stimmung:laechelt
-{rivale} wartet oben auf der Bühne. #sprecher:turnierleiterin #stimmung:laechelt
+{rivale} ist drüben am Fanshop. #sprecher:turnierleiterin #stimmung:laechelt
 - "remis": Halbfinale remis. Für das Finale reicht das nicht. #sprecher:turnierleiterin #stimmung:neutral
 - else:
     ~ halbfinaleNiederlagen = halbfinaleNiederlagen + 1

@@ -178,6 +178,8 @@ Den Brief habe ich ausgestellt, als Leihgabe. Die Leute sollen ihn lesen können
 
 === okoro_laden ===
 ~ oeffneLaden("desertSprings.antiquariat")
+// Spielverlauf X8 (1.1.2027): Der Laden öffnet nach dem Gespräch; vorher sagt Okoro noch, dass man stöbern darf.
+{~Sieh dich ruhig um.|Blättern darfst du. Zurückstellen auch.|Such dir etwas aus, ich klebe hier weiter.} #sprecher:okoro #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Nach dem Abspann: Kiste sieben

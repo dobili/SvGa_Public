@@ -269,7 +269,7 @@ The train to Cedar Creek stands ready to leave at the platform. Through the wind
 {not ambroseDa() and not abschiedGesehen: -> uhr_still}
 {uhrAngebotGesehen: -> uhr_wieder}
 // Bild und Satz (23.12.2026): Das Bild zeigt einen Tresen am Fluss, keinen Zeitungsstand (siehe de).
-You spent a long time at the café on the promenade. Chess clocks stand on the counter, and the regulars line up to play blitz against you. #sprecher:erzaehler #szenenbild:brueckeImbissBlitz
+There is still time before the train, so you sit down in the café on the promenade. Chess clocks stand on the counter, and the regulars line up to play blitz against you. #sprecher:erzaehler #szenenbild:brueckeImbissBlitz
 In the evening you take one more walk along the promenade and then head back to the station. #sprecher:erzaehler #szenenbild:brueckeRivertonAbend #uhr:abend #licht:abend #stelle:juno>14,5>sitzt:unten
 Your train is gone. The next one leaves in fifty minutes. #sprecher:erzaehler #szenenbild:aus
 // Prüfrunde 25.12.2026 (N37): Juno hat kein Schlafbild; sie sitzt müde auf der Bank.

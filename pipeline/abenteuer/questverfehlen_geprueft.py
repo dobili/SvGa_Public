@@ -8,8 +8,9 @@ spät wie möglich spielt.
 
 AUSNAHMEN: dict[str, str] = {
     "riverton.parkclub:5": "Schritt 5 ist der Clubkampf (Sieg oder Remis). Die Montagsfassung ohne "
-    "Ray setzt erst eingang_pavillon, und dessen Eingang gilt nur nach clubkampfRivertonBesprochen, "
-    "das slick_nach_sieg nach Sieg oder Remis setzt; der Schritt ist dann schon erfüllt (Befund des "
+    "Ray setzt erst riverton-wohnwagen.sonntag, und dorthin lädt Slick nur nach "
+    "clubkampfRivertonBesprochen ein, das slick_nach_sieg nach Sieg oder Remis setzt; "
+    "der Schritt ist dann schon erfüllt (Befund des "
     "Autors 8.12.2026 abends: Montag erst beim nächsten Betreten).",
     "riverton.parkclub:6": "Schritt 6 ist die Partie gegen Ray (14.12.2026). Ray fehlt nur in der "
     "Montagsfassung (rivertonMontagGesehen, erst nach clubkampfRivertonBesprochen) und im geräumten "

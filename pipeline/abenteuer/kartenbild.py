@@ -52,6 +52,7 @@ from pipeline.abenteuer.strasse import kehrenfelder, markiere
 from pipeline.abenteuer.toenung import schleier
 from pipeline.abenteuer.treppenrand import stirnkanten
 from pipeline.abenteuer.uferart import gezeichnetes_raster, uferbogen
+from pipeline.abenteuer.wandstreifen import wandstreifen
 from pipeline.abenteuer.wasserton import befunde as wasserbefunde
 from pipeline.abenteuer.wasserton import toene_wasser
 from pipeline.abenteuer.weichrand import weiche_raender
@@ -157,8 +158,7 @@ def hintergrund(szene: dict, privat: Path, gezeichnet: dict | None = None) -> Im
     # Draußen ist „#“ eine Hecke (oder ein anderer Boden aus „wandart“), keine Wandkrone.
     wandart = boeden.get(szene["wandart"]) if szene.get("wandart") else None
     ansicht = gezeichnetes_raster(szene)  # für das Ufer: Randwände zeigen das Feld dahinter
-    # Wandstile mit eigener Krone (Fels, Damm) zeichnen ihre Flächen auch draußen neben „wandart“:
-    # Der Rand bleibt dann Boden, nur „#“ über einem Boden wird Hang oder Felswand (10.45).
+    # Wandstile mit eigener Krone (Fels, Damm): Draußen wird nur „#“ über Boden Hang oder Felswand (10.45).
     flaeche = flaechen(zeilen, szene.get("art") == "innen") if not wandart or "krone" in wand else {}
     # Felskanten und Treppen aus LimeZus Klippenkacheln (Szene „kante“: „klippe“, klippe.py).
     klippe, klippenhoehe = szene.get("kante") == "klippe", szene.get("klippenhoehe", HOEHE_STANDARD)
@@ -250,8 +250,7 @@ def _kronenrand(zeichner: ImageDraw.ImageDraw, zeilen: list[str], flaeche: dict)
             if not krone(x, y):
                 continue
             x0, y0, x1, y1 = x * K, y * K, x * K + K - 1, y * K + K - 1
-            # Rechtecke statt Linien: ``line`` mit Breite 2 legt senkrechte und waagrechte Striche
-            # verschieden ums Pixel, der Rahmen sprang an den oberen Ecken (Kartenblick, M24).
+            # Rechtecke: ``line`` mit Breite 2 sprang an den oberen Ecken des Rahmens (Kartenblick, M24).
             seiten = {
                 (0, -1): (x0, y0, x1, y0 + breit - 1),
                 (0, 1): (x0, y1 - breit + 1, x1, y1),
@@ -362,6 +361,7 @@ def zeichne(szene: dict, privat: Path) -> tuple[Image.Image, Image.Image, dict]:
         stirnkanten(szene, lade_moebel()),
         ohne_saum,
     )
+    wandstreifen(grund, szene, gezeichnet, boeden)
     # Danach, damit die neu gemalten Randfelder ihre Verzahnung mit dem Nachbarbelag behalten.
     natur = paare(szene, gezeichnet, boeden)
     belaguebergaenge(grund, gezeichnet, boeden, kehrenfelder(szene, ergaenzt), natur)

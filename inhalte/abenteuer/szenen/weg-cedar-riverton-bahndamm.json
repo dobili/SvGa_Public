@@ -7,7 +7,11 @@
   "boden": "gras",
   "wandart": "gras",
   "boden_glatt": [
-    [97, 21, 1, 6],[112, 17, 1, 1], [118, 21, 2, 1]],
+    [97, 21, 1, 6],
+    [112, 17, 1, 1],
+    [118, 21, 2, 1]
+  ],
+  "rand_ton": ["erde"],
   "boeden": {
     "e": "erde",
     "k": "schotter",

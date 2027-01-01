@@ -682,7 +682,7 @@ Stimmung: `laechelt`
 | 2   | Wem das nie passiert, der hat nie gespielt.         | If it never happened to you, you never played.         |
 | 2   | Daran stirbt man nicht. Ich kenne mich da aus.      | One doesn't die of that. I should know.                |
 | 2   | Einmal schlucken. So, und nun weiter.               | One gulp. There, and on we go.                         |
-| 2   | Ich mag dich auch mit weniger Figuren.              | I like you with fewer pieces, too.                     |
+| 2   | Ich mag dich auch mit einer Beule.                  | I like you with a dent, too.                           |
 | 2   | Als mir das geschah, lachte das ganze Kaffeehaus.   | When it happened to me, the whole coffeehouse laughed. |
 | 3   | Herrje. Willkommen in meinem Verein.                | Oh dear. Welcome to my club.                           |
 | 3   | Gut, das haben wir hinter uns.                      | Good, that's behind us now.                            |
@@ -810,11 +810,11 @@ Stimmung: `froh`
 | 1   | Ein Zug, zwei Sorgen. Nicht für dich.              | One move, two worries. Not for you.               |
 | 1   | Man kann nicht an zwei Orten sein. Ich übe noch.   | One can't be in two places. I'm still practicing. |
 | 1   | Sparsam. Meine Mutter hätte genickt.               | Thrifty. My mother would have nodded.             |
-| 2   | Die Gabel war fleißig. Der Teller ist leer.        | The fork was busy. The plate is clean.            |
+| 2   | Die Gabel war fleißig. Ich bin beinahe satt.       | The fork was busy. I'm almost full.               |
 | 2   | Drüben konnte man sich nicht zweiteilen.           | They couldn't be in two places at once.           |
 | 2   | Das nenne ich sparsam gearbeitet.                  | That's what I call economical work.               |
 | 2   | Zweimal geklopft, einmal aufgemacht.               | Two knocks, one door opened.                      |
-| 2   | Bestellt war eins, serviert wurden zwei.           | One was ordered, two were served.                 |
+| 2   | Zwei wurden gefragt, einer hat bezahlt.            | Two were asked, one paid the bill.                |
 | 2   | Beide Hände voll, und nur eine zum Retten.         | Both hands full, and only one to save with.       |
 | 3   | Verzeihung, wollte das noch jemand essen?          | Pardon, was anyone still eating that?             |
 | 3   | Zwei Fliegen. Die Klappe warst du.                 | Two flies. You were the swatter.                  |

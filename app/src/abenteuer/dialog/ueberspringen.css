@@ -27,6 +27,11 @@
   min-width: min(100%, 15em);
 }
 
+/* „Weiter“ ebenso: nie schmaler als sein Wort („Weit/er“ neben „Anhalten“). */
+.abenteuer-dialog > .abenteuer-dialog-weiter {
+  overflow-wrap: break-word;
+}
+
 /* Quer steht das Gespräch in einer Spalte: rechtsbündig über „Weiter“. */
 @media (orientation: landscape) and (max-height: 600px) {
   .abenteuer-dialog > .abenteuer-dialog-ueberspringen {

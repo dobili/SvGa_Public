@@ -179,20 +179,33 @@ test("Beginnt das Gespräch quer, bleibt das Bild stehen; hochkant wandert es ni
   }
 });
 
-test("Antworten neben „Überspringen“ brechen in großer Schrift nicht im Wort", async ({ page }) => {
-  // N171 (Prüfung V2, 1.1.2027).
+test("Große Schrift bei 320 px: Im ganzen Gespräch bricht kein Wort, nichts ist abgeschnitten", async ({
+  page,
+}) => {
+  // N171 und N172 (Prüfung V2, 1.1.2027): Antworten, „Weiter“ neben „Anhalten“, „nur du hörst ihn“.
   test.slow();
   await page.addInitScript(() => localStorage.setItem("svga.schriftgroesse", "150"));
   await page.setViewportSize({ width: 320, height: 568 });
   await starteMitStand(page, BECKEN);
   await page.getByTestId("abenteuer-aktion").click({ timeout: 15000 });
-  const wahlen = page.locator(".abenteuer-dialog-wahlen");
-  for (let i = 0; i < 12 && !(await wahlen.isVisible()); i += 1) {
-    await page.locator(".abenteuer-dialog-weiter").click({ timeout: 8000 });
+  const fenster = page.locator(".abenteuer-dialog");
+  const knoepfe = fenster.locator(".abenteuer-dialog-weiter, .abenteuer-dialog-wahlen button");
+  let gefluestert = false;
+  for (let i = 0; i < 30 && !gefluestert; i += 1) {
+    await expect(knoepfe.first()).toBeEnabled({ timeout: 15000 });
     await page.waitForTimeout(400);
+    gefluestert = await page.getByTestId("abenteuer-fluestern").isVisible();
+    // Während des Überspringens steht dort das kürzere „Anhalten“, daneben bleibt mehr Platz.
+    for (const wort of ["Überspringen", "Anhalten"]) {
+      await fenster.evaluate((f, w) => {
+        const sprung = f.querySelector(".abenteuer-dialog-ueberspringen");
+        if (sprung) sprung.textContent = w;
+      }, wort);
+      expect(await textfehler(fenster), `Zeile ${String(i)}, ${wort}`).toEqual([]);
+    }
+    if (process.env.BILD_FOTOS && gefluestert)
+      await page.screenshot({ path: `${process.env.BILD_FOTOS}/fluestern150.png` });
+    await knoepfe.first().click({ timeout: 8000 });
   }
-  await expect(wahlen).toBeVisible();
-  if (process.env.BILD_FOTOS)
-    await page.screenshot({ path: `${process.env.BILD_FOTOS}/wahl150.png` });
-  expect(await textfehler(wahlen)).toEqual([]);
+  expect(gefluestert).toBe(true);
 });

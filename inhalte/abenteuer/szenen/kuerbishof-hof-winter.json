@@ -12,7 +12,15 @@
     "a": "acker"
   },
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["laendlich", "landhaus", "rustikal", "klassisch", "einfach", "natur", "modern"],
+  "stil": [
+    "laendlich",
+    "landhaus",
+    "rustikal",
+    "klassisch",
+    "einfach",
+    "natur",
+    "modern"
+  ],
   "raster": [
     "################################################",
     "#aaaaaaaaaaaaa.................................#",

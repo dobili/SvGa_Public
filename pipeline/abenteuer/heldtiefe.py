@@ -205,7 +205,7 @@ def _enthaelt(r: Rechteck, punkt: tuple[float, float]) -> bool:
 
 
 def bodenbereiche(stueck: dict, katalog: dict) -> list[Rechteck]:
-    """Die Bodenbereiche (Katalogfeld ``boden_bereiche``) in Weltpixeln, höchstens skaliert; wie teilbereiche.ts.
+    """Die Bodenbereiche (``boden_bereiche``) in Weltpixeln, höchstens skaliert; wie teilbereiche.ts.
     Beispiel: Kantine auf (896, 0) mit [[144, 254, 208, 256]] → [(1040, 254, 1104, 256)]."""
     if (m := reiner_massstab(stueck)) is None:
         return []

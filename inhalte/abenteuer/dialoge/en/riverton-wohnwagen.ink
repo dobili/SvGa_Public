@@ -17,6 +17,7 @@ EXTERNAL reise(karte, ausloeser)
 VAR held = "Du"
 VAR slickAbschiedGesehen = false
 VAR rivertonMontagGesehen = false
+VAR wohnwagenSonntag = false
 VAR dosenEingepackt = false
 
 === dosentrophaeen ===
@@ -35,8 +36,8 @@ VAR dosenEingepackt = false
 === sonntag ===
 Inside it's cramped and warm. A board is already lying on the bed, the pieces still standing from the last game. #sprecher:erzaehler #musik:riverton.wohnwagen #gehe:held>5,5
 Sit down. No clock in here. In here we play until somebody falls over. #sprecher:slick #stimmung:laechelt
-You play on the bed, the board between you. Slick is talking again, about every move, yours too. #sprecher:erzaehler #uhr:17 #szenenbild:brueckeWohnwagenSpiel
-The rain gets quieter. It's getting dark outside, and nobody gets up. #sprecher:erzaehler #uhr:19 #licht:abend #szenenbild:brueckeWohnwagenAbend
+You play on the bed, the board between you. Slick is talking again, about every move, yours too. #sprecher:erzaehler #szenenbild:brueckeWohnwagenSpiel
+The rain gets quieter. It's getting dark outside, and nobody gets up. #sprecher:erzaehler #uhr:abend #licht:abend #szenenbild:brueckeWohnwagenAbend
 Juno wins a game against him. She says so three times and writes it down twice. #sprecher:erzaehler
 Slick's phone buzzes on top of the fridge. He reads, and the talking stops. #sprecher:erzaehler #musik:aus #klang:handy #pause:2 #szenenbild:aus
 That's Pops. There's a truck at the pavilion. They're already rebuilding. #sprecher:slick #stimmung:bitter
@@ -49,7 +50,7 @@ Tomorrow, they said. Tomorrow! #sprecher:slick #stimmung:bitter
 
 === slick_abschied ===
 ~ slickAbschiedGesehen = true
-Inside it's cramped and warm. Slick still has his courier bag over his shoulder. #sprecher:erzaehler #musik:riverton.wohnwagen
+{wohnwagenSonntag:The board is still on the bed, just the way you left it.|Inside it's cramped and warm.} Slick still has his courier bag over his shoulder. #sprecher:erzaehler #musik:riverton.wohnwagen
 On a shelf above the bed stand trophies. #sprecher:erzaehler
 They're made of soda cans, cut open, bent, held with wire. “Park Champion 2019.” “Best Loser 2017.” #sprecher:erzaehler
 The old man built those. One every year. #sprecher:slick #stimmung:nachdenklich
@@ -70,7 +71,7 @@ Put it somewhere people play. #sprecher:slick #stimmung:nachdenklich
 // Gutachten K2.3: kein Spruch-Tutorial an der stillsten Stelle. Die Grübelfalle gibt nach dem Roman
 // erst Rosie in Silicon Bay (Mr. Odums Karte, Kapitel 31).
 It's cold and heavy. #sprecher:erzaehler #pause:2
-There's already a barrier in front of the pavilion. Inside they're stacking crates. #sprecher:slick #stimmung:bitter
+{wohnwagenSonntag:Six tables with screens. Starting tomorrow, nobody's going to talk in there.|There's already a barrier in front of the pavilion. Inside they're stacking crates.} #sprecher:slick #stimmung:bitter
 * [Go outside]
 - Wait. Help me pack the cans. They're coming with me, wherever I go. #sprecher:slick #stimmung:nachdenklich
 // Probelauf act 2 (23.12.2026): the box stands in the room, Slick and the hero on either side of it;

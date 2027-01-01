@@ -10,6 +10,7 @@
 import { expect, test } from "@playwright/test";
 import { EINLEITUNG_GESEHEN, GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
 import { rechteck } from "./abenteuer-quer";
+import { textfehler } from "./abenteuer-textlage";
 
 /** Das Zimmer mit Ambrose am Fenster (seit 0.3.179, `#szenenbild:hotelzimmerNachtAmbrose`). */
 const NACHTBILD = "bilder/hotelzimmer-nacht-ambrose.webp";
@@ -143,3 +144,55 @@ for (const sprache of ["de", "en"] as const)
       /bildhub: ?0px/,
     );
   });
+
+test("Beginnt das Gespräch quer, bleibt das Bild stehen; hochkant wandert es nicht zurück", async ({
+  page,
+}) => {
+  // N169 und N170 (Prüfung V2, 1.1.2027).
+  test.slow();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await starteMitStand(page, BECKEN);
+  await page.getByTestId("abenteuer-aktion").click({ timeout: 15000 });
+  const fenster = page.locator(".abenteuer-dialog");
+  await expect(fenster).not.toHaveAttribute("data-bildfrei", "ja", { timeout: 15000 });
+  const hub = () =>
+    page
+      .getByTestId("abenteuer-szenenbild")
+      .evaluate((e) => Number.parseFloat((e as HTMLElement).style.getPropertyValue("--bildhub")));
+  await page.waitForTimeout(600);
+  expect(await hub()).toBe(0);
+
+  await page.setViewportSize({ width: 375, height: 667 });
+  await expect.poll(hub).toBeGreaterThan(50);
+  /** Höhe unter der Oberkante des Kastens: So weit darf das Bild hochrücken, ohne dass eine Lücke bleibt. */
+  const platz = async () => 667 - ((await rechteck(page, ".abenteuer-dialog"))?.oben ?? 0);
+  let vorher = await hub();
+  for (let i = 0; i < 4; i += 1) {
+    await page.locator(".abenteuer-dialog-weiter").click({ timeout: 8000 });
+    await page.waitForTimeout(400);
+    const jetzt = await hub();
+    expect(jetzt).toBeGreaterThanOrEqual(Math.min(vorher, Math.floor(await platz()) - 1));
+    expect(jetzt).toBeLessThanOrEqual((await platz()) + 1);
+    vorher = jetzt;
+    if (process.env.BILD_FOTOS)
+      await page.screenshot({ path: `${process.env.BILD_FOTOS}/zeile${String(i)}.png` });
+  }
+});
+
+test("Antworten neben „Überspringen“ brechen in großer Schrift nicht im Wort", async ({ page }) => {
+  // N171 (Prüfung V2, 1.1.2027).
+  test.slow();
+  await page.addInitScript(() => localStorage.setItem("svga.schriftgroesse", "150"));
+  await page.setViewportSize({ width: 320, height: 568 });
+  await starteMitStand(page, BECKEN);
+  await page.getByTestId("abenteuer-aktion").click({ timeout: 15000 });
+  const wahlen = page.locator(".abenteuer-dialog-wahlen");
+  for (let i = 0; i < 12 && !(await wahlen.isVisible()); i += 1) {
+    await page.locator(".abenteuer-dialog-weiter").click({ timeout: 8000 });
+    await page.waitForTimeout(400);
+  }
+  await expect(wahlen).toBeVisible();
+  if (process.env.BILD_FOTOS)
+    await page.screenshot({ path: `${process.env.BILD_FOTOS}/wahl150.png` });
+  expect(await textfehler(wahlen)).toEqual([]);
+});

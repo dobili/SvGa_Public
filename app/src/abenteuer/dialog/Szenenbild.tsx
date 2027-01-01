@@ -20,6 +20,8 @@ import "./szenenbild.css";
 
 /** Dauer der Blende beim Beenden (wie die Animation in szenenbild.css). */
 const AUSBLENDEN_MS = 700;
+/** Quer auf dem Handy steht das Bild neben der Textspalte (dieselbe Abfrage wie szenenbild.css). */
+const NEBEN_DEM_TEXT = "(orientation: landscape) and (max-height: 600px)";
 
 /**
  * Wie weit das Bild nach oben rückt: gemessen an Bildfläche und Textkasten, neu bei jeder Größe (Gerät
@@ -29,8 +31,9 @@ function useBildhub(
   flaeche: RefObject<HTMLDivElement | null>,
   kasten: RefObject<HTMLElement | null> | undefined,
   pfad: string | null,
+  zu: boolean,
 ): number {
-  const [hub, setzeHub] = useState(0);
+  const [lage, setzeLage] = useState({ bild: "", hub: 0 });
   // Nicht useLayoutEffect: Das Fenster steht im Aufbau hinter dem Bild, sein Ref fehlt dann noch.
   useEffect(() => {
     const f = flaeche.current;
@@ -38,18 +41,26 @@ function useBildhub(
     if (!f || !k || pfad === null || typeof ResizeObserver === "undefined") return;
     const messe = () => {
       const a = f.getBoundingClientRect();
-      const b = k.getBoundingClientRect();
-      const bild = f.querySelector("img")?.getBoundingClientRect() ?? a;
-      const daneben = b.left >= bild.right || b.right <= bild.left;
-      const lage = { breite: a.width, hoehe: a.height, kasten: b.top - a.top };
-      setzeHub(daneben ? 0 : bildhub(pfad, lage));
+      const oben = k.getBoundingClientRect().top - a.top;
+      // Nicht am Bild gemessen: Es lädt oft erst nach der ersten Messung (Gespräch beginnt quer).
+      const daneben = window.matchMedia(NEBEN_DEM_TEXT).matches;
+      const neu = daneben ? 0 : bildhub(pfad, { breite: a.width, hoehe: a.height, kasten: oben });
+      const bild = `${pfad} ${a.width} ${a.height}`;
+      // Unter demselben Bild nicht zurück: Sonst wanderte es mit jeder Zeile auf und ab. Nur wenn der
+      // Kasten so klein wird, dass unter dem Bild eine Lücke stünde, sinkt es bis an seine Oberkante.
+      // Eingeklappt zählt der kleine Kasten, damit das ganze Motiv zu sehen ist.
+      const ohneLuecke = Math.round(a.height - oben);
+      setzeLage((alt) => ({
+        bild,
+        hub: !zu && alt.bild === bild ? Math.max(neu, Math.min(alt.hub, ohneLuecke)) : neu,
+      }));
     };
     const waechter = new ResizeObserver(messe);
     waechter.observe(f);
     waechter.observe(k);
     return () => waechter.disconnect();
-  }, [flaeche, kasten, pfad]);
-  return hub;
+  }, [flaeche, kasten, pfad, zu]);
+  return lage.hub;
 }
 
 /**
@@ -80,7 +91,7 @@ export function Szenenbild({
     return () => window.clearTimeout(uhr);
   }, [blendetAus]);
   const adresse = usePaketbild(gezeigt);
-  const hub = useBildhub(flaeche, kasten, gezeigt);
+  const hub = useBildhub(flaeche, kasten, gezeigt, ablauf?.zu === true);
   if (gezeigt === null) return null;
   const stil = { "--bildmitte": bildmitte(gezeigt), "--bildhub": `${ablauf?.frei ? 0 : hub}px` };
   // Schmuck zur Zeile: Der Text trägt den Sinn, deshalb kein Alternativtext und aria-hidden.

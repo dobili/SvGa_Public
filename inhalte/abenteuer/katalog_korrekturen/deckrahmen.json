@@ -2233,6 +2233,7 @@
   "sb5Schiffsbar": [0, 2, 112, 79],
   "sb5SchildAcademy": [0, 1, 104, 15],
   "sb5SchildPerfectMove": [15, 1, 73, 15],
+  "sb5SchildPerfectMoveKlein": [0, 0, 54, 14],
   "sb5Server": [4, 9, 29, 43],
   "sb5ServerB": [4, 9, 29, 43],
   "sb5ServerC": [4, 9, 29, 43],

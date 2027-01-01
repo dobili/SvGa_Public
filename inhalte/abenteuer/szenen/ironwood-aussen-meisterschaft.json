@@ -1621,10 +1621,9 @@
       "feld": [62, 19]
     },
     {
-      "moebel": "sb5SchildPerfectMove",
+      "moebel": "sb5SchildPerfectMoveKlein",
       "auf": "kantine",
-      "versatz": [0, 29],
-      "massstab": 0.8
+      "versatz": [0, 27]
     },
     {
       "moebel": "iw18BahnhofMuseum",

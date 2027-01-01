@@ -23216,12 +23216,12 @@
     },
     {
      "id": 362,
-     "name": "sb5SchildPerfectMove",
+     "name": "sb5SchildPerfectMoveKlein",
      "type": "moebel",
-     "x": 1037,
-     "y": 200,
-     "width": 70,
-     "height": 13,
+     "x": 1045,
+     "y": 197,
+     "width": 54,
+     "height": 14,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -23234,11 +23234,6 @@
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.8
       }
      ]
     },

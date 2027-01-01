@@ -1325,6 +1325,20 @@
       "begehbar": true,
       "begehbar_grund": "hängt an der Wand"
     },
+    "sb5SchildPerfectMoveKlein": {
+      "quelle": "spiel/eigene/schild_perfect_move_klein.png",
+      "quelle_fein": "spiel/eigene/f15/schild_perfect_move_klein.png",
+      "fein": 1.5,
+      "breite": 54,
+      "hoehe": 14,
+      "kollision": false,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "neu",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand"
+    },
     "sb5SchildPerfectMoveBreit": {
       "quelle": "spiel/eigene/n1412/sb5SchildPerfectMove/schild_perfect_move_breit.png",
       "quelle_fein": "spiel/eigene/f2/n1412/sb5SchildPerfectMove/schild_perfect_move_breit.png",

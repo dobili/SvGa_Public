@@ -301,7 +301,8 @@ export async function oeffneTrainer(seite: Page, kennung: string): Promise<void>
 
 /**
  * Wählt auf der Startkarte eines Trainers in einer Zeile einen Wert (Entwurf G1, 31.10.2026):
- * kurze Wahlen klappen als Chips auf, lange öffnen die Auswahlliste des Systems.
+ * kurze Wahlen klappen als Chips auf, Eröffnungen als Liste mit Filter nach Namen, andere lange
+ * öffnen die Auswahlliste des Systems.
  * Beispiel: waehleInZeile(seite, "zeile-stufe", "Stufe 2"); waehleInZeile(seite, "zeile-motiv",
  * /^Fesselung/).
  */
@@ -323,7 +324,7 @@ export async function waehleInZeile(
       await liste.selectOption({ label: text }, { timeout: VERSUCH_MS });
       return;
     }
-    const chip = zeile.locator("button.chip", { hasText: wert });
+    const chip = zeile.locator("button.chip, button.namenszeile", { hasText: wert }).first();
     if ((await chip.count()) === 0) {
       await zeile.locator("button.startzeile").click({ timeout: VERSUCH_MS });
     }

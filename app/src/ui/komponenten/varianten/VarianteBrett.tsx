@@ -10,6 +10,7 @@
  * Stufe 3 (nach der Analyse, je mit eigenem Schalter): Bewertungsbalken links (wie beim Nachspielen
  * einer Partie, Bewertungsbalken.tsx), Marke der Zugart am Zielfeld (Zugmarke.tsx) und ein goldener
  * Pfeil zum besseren Zug, wenn der gezeigte Zug nicht der beste war (wie in der Partieauswertung).
+ * Darunter auf Wunsch die drei besten Züge (Kandidatenzeile.tsx, 1.1.2027).
  * Abhängigkeiten: brettbedienung (Brettbereich, useBrettbedienung), training/variationsmarken.ts,
  * Fortsetzungspfeile.tsx, Markennummern.tsx, useMarkierstift.ts, i18n, lucide-react.
  */
@@ -31,7 +32,9 @@ import { Brettbereich } from "../brettbedienung/Brettbereich";
 import { useBrettbedienung } from "../brettbedienung/useBrettbedienung";
 import { fortsetzungschips } from "./fortsetzungen";
 import { Fortsetzungspfeile } from "./Fortsetzungspfeile";
+import { Kandidatenschalter, Kandidatenzeile } from "./Kandidatenzeile";
 import { Markennummern } from "./Markennummern";
+import { useKandidatenschalter } from "./useKandidaten";
 import { knotendatenAm, type Markierstift } from "./useMarkierstift";
 import type { Variantenstand } from "./useVariante";
 
@@ -103,6 +106,7 @@ export function VarianteBrett({
   analyse: Variantenanalyse;
 }) {
   const ziehen = useBrettbedienung(stand, "ziehen", () => undefined);
+  const kandidaten = useKandidatenschalter();
   const stellung = useMemo(() => stellungAusFen(stand.fen), [stand.fen]);
   const chips = fortsetzungschips(stand.variation, stand.pfad, sprache());
   const marken = knotendatenAm(stand.variation, stand.pfad).marken;
@@ -111,27 +115,35 @@ export function VarianteBrett({
   const klasse = analyse.zeige.symbole && urteil ? urteil.klasse : null;
   if (!stellung.ok) return <p className="fehlertext">{stellung.fehler}</p>;
   return (
-    <Brettbereich
-      stellung={stellung.wert}
-      markierungen={[...alsMarkierungen(marken), ...besserpfeil(stand, analyse)]}
-      letzterZug={letzter}
-      seitenleiste={balkenFuer(stand, analyse)}
-      bedienung={stift.an ? stift.bedienung : ziehen}
-      beschriftung={stand.variation.titel}
-      zusatzSchalter={<Stiftschalter stift={stift} />}
-      ueberlagerung={(gedreht: boolean) => (
-        <>
-          {!stift.an && <Fortsetzungspfeile chips={chips} gedreht={gedreht} />}
-          <Markennummern
-            marken={nummerierteMarken(marken, {
-              ohneNummer: knotendatenAm(stand.variation, stand.pfad).ohneNummer,
-              farbenAus: stand.variation.nummernAus,
-            }).filter(hatNummer)}
-            gedreht={gedreht}
-          />
-          <Zugmarke feld={letzter?.nach ?? null} klasse={klasse} gedreht={gedreht} />
-        </>
-      )}
-    />
+    <>
+      <Brettbereich
+        stellung={stellung.wert}
+        markierungen={[...alsMarkierungen(marken), ...besserpfeil(stand, analyse)]}
+        letzterZug={letzter}
+        seitenleiste={balkenFuer(stand, analyse)}
+        bedienung={stift.an ? stift.bedienung : ziehen}
+        beschriftung={stand.variation.titel}
+        zusatzSchalter={
+          <>
+            <Stiftschalter stift={stift} />
+            <Kandidatenschalter {...kandidaten} />
+          </>
+        }
+        ueberlagerung={(gedreht: boolean) => (
+          <>
+            {!stift.an && <Fortsetzungspfeile chips={chips} gedreht={gedreht} />}
+            <Markennummern
+              marken={nummerierteMarken(marken, {
+                ohneNummer: knotendatenAm(stand.variation, stand.pfad).ohneNummer,
+                farbenAus: stand.variation.nummernAus,
+              }).filter(hatNummer)}
+              gedreht={gedreht}
+            />
+            <Zugmarke feld={letzter?.nach ?? null} klasse={klasse} gedreht={gedreht} />
+          </>
+        )}
+      />
+      {kandidaten.an && <Kandidatenzeile key={stand.fen} fen={stand.fen} />}
+    </>
   );
 }

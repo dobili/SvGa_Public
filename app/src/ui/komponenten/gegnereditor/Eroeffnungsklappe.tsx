@@ -11,6 +11,8 @@
  * der eigenen Stufe, die keine festen Eröffnungen hat).
  * Abhängigkeiten: spiel/boteroeffnung.ts, Staerkewahl, useEroeffnungsindex, i18n.
  */
+import { useState } from "react";
+import { passtZumNamen } from "../../../daten/namensfilter";
 import type { EigenerGegner } from "../../../engine/gegner";
 import { t } from "../../../i18n/sprache";
 import { eroeffnungsnamen } from "../../../schach/eroeffnungsindex";
@@ -22,6 +24,7 @@ import {
   mitSchnellwahl,
   umgeschaltet,
 } from "../../../spiel/boteroeffnung";
+import { KeinName, Namensfeld } from "../bausteine/Namensfeld";
 import { useEroeffnungsindex } from "../bausteine/useEroeffnungsindex";
 import { Staerkewahl } from "../spielstart/Staerkewahl";
 
@@ -63,7 +66,7 @@ function Gewaehlte({
   );
 }
 
-/** Die Eröffnungen des Buches als Haken. */
+/** Die Eröffnungen des Buches als Haken, mit Filter nach Namen. */
 function Buchliste({
   liste,
   setze,
@@ -72,11 +75,15 @@ function Buchliste({
   setze: (liste: readonly string[]) => void;
 }) {
   const index = useEroeffnungsindex(KAPITEL_MIT_EROEFFNUNGEN);
+  const [text, setzeText] = useState("");
   if (!index) return null;
+  const namen = eroeffnungsnamen(index).filter((name) => passtZumNamen(text, name));
   return (
     <details className="unterabschnitt" data-testid="boteroeffnungen-buch">
       <summary>{t("spielen.boteroeffnung.ausDemBuch")}</summary>
-      {eroeffnungsnamen(index).map((name) => (
+      <Namensfeld text={text} beiText={setzeText} />
+      {namen.length === 0 && <KeinName />}
+      {namen.map((name) => (
         <label key={name} className="schalterzeile">
           <input
             type="checkbox"

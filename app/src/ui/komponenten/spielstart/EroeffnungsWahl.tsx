@@ -12,14 +12,19 @@
  * Praxisbuch (engine/praxisbuch.ts). Dazu kommen die häufigsten benannten Eröffnungen aus der
  * Praxis (Lichess-Namen), denen der Bot folgt, solange du ihre Züge spielst.
  * Seit 0.3.10 darunter die Klappe „Eröffnungen nach Spielstärke“ (Staerkewahl.tsx).
+ * Der Filter nach Namen (1.1.2027, Wunsch des Autors) zeigt unter dem Feld die passenden Namen
+ * aus Buch und Praxis, denn die Auswahl des Systems lässt sich nicht durchsuchen.
  * Abhängigkeiten: schach/eroeffnungsindex.ts, engine/praxisbuch.ts, daten/laden.ts,
  * useEroeffnungsindex, useDaten, i18n.
  */
+import { useState } from "react";
+import { istGefiltert, passtZumNamen } from "../../../daten/namensfilter";
 import { sprache, t } from "../../../i18n/sprache";
 import { eroeffnungsnamen, hauptlinieVon } from "../../../schach/eroeffnungsindex";
 import { ladePraxisbuch } from "../../../daten/laden";
 import { praxislinie } from "../../../engine/praxisbuch";
 import { EROEFFNUNG_BUCH, EROEFFNUNG_PRAXIS, PRAXIS_VORSILBE } from "../../../spiel/partie";
+import { Namensfeld, Namensliste } from "../bausteine/Namensfeld";
 import { useDaten } from "../bausteine/useDaten";
 import { sanInSprache } from "../../../schach/notation";
 import { useEroeffnungsindex } from "../bausteine/useEroeffnungsindex";
@@ -57,6 +62,7 @@ export function EroeffnungsWahl({
   eingebettet?: boolean;
 }) {
   const index = useEroeffnungsindex(KAPITEL_MIT_EROEFFNUNGEN);
+  const [text, setzeText] = useState("");
   const praxisdaten = useDaten(ladePraxisbuch, "praxisbuch");
   if (!index) return null;
   const praxis = praxisdaten.art === "fertig" ? praxisdaten.wert : null;
@@ -125,6 +131,20 @@ export function EroeffnungsWahl({
           </optgroup>
         )}
       </select>
+      <Namensfeld text={text} beiText={setzeText} />
+      {istGefiltert(text) && (
+        <Namensliste
+          eintraege={[
+            ...namen.map((name) => ({ wert: name, text: name })),
+            ...praxisnamen.map((name) => ({ wert: `${PRAXIS_VORSILBE}${name}`, text: name })),
+          ].filter((e) => passtZumNamen(text, e.text))}
+          gewaehlt={gewaehlt}
+          beiWahl={(wert) => {
+            beiWahl(wert);
+            setzeText("");
+          }}
+        />
+      )}
       {gewaehlt && linie.length > 0 && (
         <p className="hinweis">{t("spielen.eroeffnungZuege", { zuege: zugfolge(linie) })}</p>
       )}

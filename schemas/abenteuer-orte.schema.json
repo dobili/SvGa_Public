@@ -264,6 +264,10 @@
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_]*$"
         },
+        "glitzert": {
+          "description": "gegenstand ohne Bild: Kennung des Funds (funde.json), der hier liegt. Auf dem Feld glitzert es ganz leicht, bis der Fund im Spielstand steht (Befund des Autors 1.1.2027; app/src/abenteuer/oberwelt/fundglitzern.ts).",
+          "$ref": "#/$defs/kennung"
+        },
         "braucht": {
           "description": "Objektname der Person, ohne die dieser Dialog nicht spielen kann. Steht sie gerade nicht auf der Karte, sagt das Ding nur „Um diese Zeit ist hier niemand“ (ansehen-dinge.niemand_da; app/src/abenteuer/regeln/brauchtfigur.ts, 23.12.2026). Beispiel: Fahrrad im Schuppen braucht albescuSchuppen.",
           "type": "string",

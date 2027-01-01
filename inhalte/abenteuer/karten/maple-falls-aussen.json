@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 326,
+ "nextobjectid": 328,
  "layers": [
   {
    "id": 1,
@@ -15908,6 +15908,52 @@
        "value": "(angelnGesehen oder junoFahrradGesehen) und nicht ankunftIronwoodGesehen"
       }
      ]
+    },
+    {
+     "id": 324,
+     "name": "mf4BuschKlein",
+     "type": "moebel",
+     "x": 624,
+     "y": 208,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 216
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 325,
+     "name": "mf4BaumGruen",
+     "type": "moebel",
+     "x": 976,
+     "y": 128,
+     "width": 48,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 168
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
     }
    ]
   },
@@ -15922,7 +15968,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 324,
+     "id": 326,
      "name": "wendeschleife",
      "type": "verkehr",
      "x": 1056,
@@ -15960,7 +16006,7 @@
      ]
     },
     {
-     "id": 325,
+     "id": 327,
      "name": "schwarzerWagen",
      "type": "verkehr",
      "x": 1088,

@@ -1135,11 +1135,6 @@
     },
     {
       "moebel": "wc5BuschB",
-      "feld": [43, 0],
-      "versatz": [4, 1]
-    },
-    {
-      "moebel": "wc5BuschB",
       "feld": [47, 0],
       "versatz": [2, 1]
     },

@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 import { moebelRechtecke, type Rechteck } from "./feinsperren";
 import { heldtiefe, tiefenmoebelAus } from "./heldtiefe";
 import type { Moebel, Moebelangabe } from "./moebel";
-import { abziehen, bildteile, bodenbereiche, tiefeIstVorgabe } from "./teilbereiche";
+import { abziehen, bildteile, bodenbereiche, inBildpixeln, tiefeIstVorgabe } from "./teilbereiche";
 
 const KACHEL = 16;
 const KOERPER_HALB = 6;
@@ -63,10 +63,36 @@ describe("Teilbereiche: Rechnen", () => {
     expect(teile).toHaveLength(1);
     expect(teile[0]?.ganz).toBe(true);
   });
-  it("lässt ein geformtes Bild ganz (Maßstab aus dem Karteneditor)", () => {
+  it("lässt ein gedrehtes, gespiegeltes oder beschnittenes Bild ganz", () => {
     const villa = moebel("pd7Villa2", 0, 0);
-    const form = { drehung: 0, spiegeln: false, massstab: 1.2 };
-    expect(bildteile({ ...villa, form }, KACHEL)).toHaveLength(1);
+    const gerade = { drehung: 0, spiegeln: false, massstab: 1 };
+    for (const form of [
+      { ...gerade, drehung: 180 },
+      { ...gerade, spiegeln: true },
+      { ...gerade, zuschnitt: [0, 0, 8, 0] as const },
+    ])
+      expect(bildteile({ ...villa, form }, KACHEL)).toHaveLength(1);
+  });
+  it("teilt ein skaliertes Bild im selben Verhältnis (Häuser im Maß der Figur, 1.1.2027)", () => {
+    const villa = moebel("pd7Villa2", 0, 0);
+    const halb = {
+      ...villa,
+      angabe: {
+        ...villa.angabe,
+        breite: villa.angabe.breite / 2,
+        hoehe: villa.angabe.hoehe / 2,
+      },
+      form: { drehung: 0, spiegeln: false, massstab: 0.5 },
+    };
+    const ganz = bildteile(villa, KACHEL);
+    const klein = bildteile(halb, KACHEL);
+    expect(klein).toHaveLength(ganz.length);
+    for (const [i, t] of klein.entries()) {
+      expect(t.tiefe).toBe((ganz[i]?.tiefe ?? 0) / 2);
+      expect(t.ausschnitt.breite).toBe((ganz[i]?.ausschnitt.breite ?? 0) / 2);
+      // Zuschnitt im Bild: derselbe wie ungeformt (Auflösung geteilt durch den Maßstab).
+      expect(inBildpixeln(t.ausschnitt, 1 / 0.5)).toEqual(ganz[i]?.ausschnitt);
+    }
   });
 });
 
@@ -87,9 +113,10 @@ describe("Bodenbereiche (boden_bereiche aus bauteilregeln.py)", () => {
     const tiefe = tiefeDesHelden(probe, 116, 120);
     expect(tiefe).toBeGreaterThan(132);
   });
-  it("gilt geformt nicht", () => {
+  it("wächst und schrumpft mit dem Maßstab, gilt gedreht nicht", () => {
     const form = { drehung: 0, spiegeln: false, massstab: 2 };
-    expect(bodenbereiche({ ...probe, form })).toEqual([]);
+    expect(bodenbereiche({ ...probe, form })).toEqual([{ x: 116, y: 132, breite: 32, hoehe: 48 }]);
+    expect(bodenbereiche({ ...probe, form: { ...form, drehung: 90 } })).toEqual([]);
   });
 });
 

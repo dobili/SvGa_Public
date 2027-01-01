@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Türblatt je Gebäudebild: [oben, unten] in Bildpixeln, ohne Zarge, Oberlicht, Vordach und Stufe, von Claude am vergrößerten Bild abgelesen (1.1.2027). Nur nötig, wo der Türrahmen in tuermasse.json höher ist als anderthalb Figuren; ohne Eintrag zählt der Rahmen. sorten: portal (Flügeltür eines öffentlichen Hauses), tor (für Fahrzeuge, Boote, Pferde) oder offen (keine Tür), je mit Grund. Prüfung: pipeline/abenteuer/tuerobergrenze.py.",
+  "_hinweis": "Türblatt je Gebäudebild: [oben, unten] in Bildpixeln, ohne Zarge, Oberlicht, Vordach und Stufe, von Claude am vergrößerten Bild abgelesen (1.1.2027). Nur nötig, wo der Türrahmen in tuermasse.json höher ist als anderthalb Figuren; ohne Eintrag zählt der Rahmen. sorten: tor (für Fahrzeuge, Boote, Pferde) oder offen (keine Tür), je mit Grund. Prüfung: pipeline/abenteuer/tuerobergrenze.py.",
   "blatt": {
     "Barn_Small_16x16.png": [126, 157],
     "ME_Singles_Camping_16x16_Mobile_House_Small_5.png": [60, 85],
@@ -104,18 +104,6 @@
       "sorte": "tor",
       "grund": "Ausfahrt für das Löschfahrzeug"
     },
-    "ME_Singles_Hotel_and_Hospital_16x16_Hotel_1.png": {
-      "sorte": "portal",
-      "grund": "Flügeltür des Hotels"
-    },
-    "ME_Singles_School_16x16_School_1.png": {
-      "sorte": "portal",
-      "grund": "Flügeltür der Schule"
-    },
-    "arena_muschel.png": {
-      "sorte": "portal",
-      "grund": "Eingangshalle der Arena, Glastüren über zwei Felder"
-    },
     "bootsschuppen.png": {
       "sorte": "tor",
       "grund": "Tor für Boote, ganze Breite des Schuppens"
@@ -128,17 +116,9 @@
       "sorte": "tor",
       "grund": "offene Werkstatt der Schmiede"
     },
-    "kantine_breit.png": {
-      "sorte": "portal",
-      "grund": "zweiflügelige Glastür der Werkskantine"
-    },
     "pavillon_achteck.png": {
       "sorte": "offen",
       "grund": "offene Seite des Pavillons, keine Tür; Maßstab vom Autor bestätigt (RO36, 17.11.2026)"
-    },
-    "riverton_bahnhof.png": {
-      "sorte": "portal",
-      "grund": "Flügeltür der Bahnhofshalle"
     },
     "werk_halle.png": { "sorte": "tor", "grund": "Rolltor der Werkhalle" }
   }

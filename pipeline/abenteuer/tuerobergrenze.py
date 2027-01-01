@@ -7,7 +7,8 @@ Möbelprüfung (proportionen.py) lässt Gebäude aus, und tuergroesse.py kannte 
 Regel (KARTENREGELN 10.92): Das Türblatt ist höchstens GRENZEN[sorte] mal so hoch wie die Figur.
 - tuer 1,5: Eine Haustür ist etwa 2,0 bis 2,1 Meter hoch, ein Mensch 1,4 (Kind) bis 1,8 Meter, also
   1,2- bis 1,5-mal so hoch. Der Autor hat auch die Scheune mit 1,55 (Rahmen 1,75) als zu groß gemeldet.
-- portal 1,75: Flügeltür eines öffentlichen Hauses, mindestens zwei Figuren breit.
+  Das gilt auch für Flügeltüren öffentlicher Häuser (Autor, 1.1.2027, Kantine Ironwood: „Solche Türen
+  musst du natürlich auch berücksichtigen“), gemessen an einem Erwachsenen.
 - tor 2,0: für Löschfahrzeug, Boote, Pferde und Wagen.
 - offen: keine Tür (Pavillon), keine Grenze.
 Der Türrahmen ist wie bisher mindestens so hoch und breit wie die Figur.
@@ -35,9 +36,8 @@ from pipeline.abenteuer.tuergroesse import (
     tuer_von,
 )
 
-SORTE_TUER, SORTE_PORTAL, SORTE_OFFEN = "tuer", "portal", "offen"
-GRENZEN = {SORTE_TUER: 1.5, SORTE_PORTAL: 1.75, "tor": 2.0, SORTE_OFFEN: float("inf")}
-PORTAL_BREITE = 2  # Figuren nebeneinander
+SORTE_TUER, SORTE_OFFEN = "tuer", "offen"
+GRENZEN = {SORTE_TUER: 1.5, "tor": 2.0, SORTE_OFFEN: float("inf")}
 RUNDUNG = 1e-6
 
 
@@ -71,8 +71,6 @@ def befund(mass: dict) -> str | None:
     grenze = GRENZEN[mass["sorte"]]
     if mass["blatt"] > grenze + RUNDUNG:
         return f"Türblatt {mass['blatt']:.2f} Figuren hoch, höchstens {grenze:g}"
-    if mass["sorte"] == SORTE_PORTAL and mass["breite"] < PORTAL_BREITE - RUNDUNG:
-        return f"Portal nur {mass['breite']:.2f} Figuren breit: als gewöhnliche Tür prüfen"
     if min(mass["rahmen"], mass["breite"]) < 1 - RUNDUNG:
         return f"Tür kleiner als die Figur ({mass['breite']:.2f} breit, {mass['rahmen']:.2f} hoch)"
     return None

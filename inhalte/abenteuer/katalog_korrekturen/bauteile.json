@@ -17667,12 +17667,12 @@
     "bauteile": [
       {
         "typ": "dach",
-        "rahmen": [0, 80, 112, 178],
+        "rahmen": [10, 64, 122, 162],
         "hinweis": "Ziegeldach Flügel links"
       },
       {
         "typ": "dach",
-        "rahmen": [240, 80, 352, 178],
+        "rahmen": [230, 64, 342, 162],
         "hinweis": "Ziegeldach Flügel rechts"
       },
       {
@@ -17692,22 +17692,22 @@
       },
       {
         "typ": "wand",
-        "rahmen": [0, 176, 112, 240],
+        "rahmen": [10, 160, 122, 224],
         "hinweis": "Fassade Flügel links"
       },
       {
         "typ": "wand",
-        "rahmen": [240, 176, 352, 240],
+        "rahmen": [230, 160, 342, 224],
         "hinweis": "Fassade Flügel rechts"
       },
       {
         "typ": "fenster",
-        "rahmen": [22, 190, 92, 222],
+        "rahmen": [32, 174, 102, 206],
         "hinweis": "Bogenfenster"
       },
       {
         "typ": "fenster",
-        "rahmen": [260, 190, 330, 222],
+        "rahmen": [250, 174, 320, 206],
         "hinweis": "Bogenfenster"
       },
       {

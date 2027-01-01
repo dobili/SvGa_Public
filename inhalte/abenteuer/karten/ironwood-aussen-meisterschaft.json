@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 409,
+ "nextobjectid": 412,
  "layers": [
   {
    "id": 1,
@@ -23228,7 +23228,7 @@
       {
        "name": "tiefe",
        "type": "float",
-       "value": 252.401
+       "value": 262.801
       },
       {
        "name": "kollision",
@@ -24290,6 +24290,75 @@
        "value": true
       }
      ]
+    },
+    {
+     "id": 406,
+     "name": "wg4Busch",
+     "type": "moebel",
+     "x": 896,
+     "y": 128,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 152
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 407,
+     "name": "wg4Busch",
+     "type": "moebel",
+     "x": 1232,
+     "y": 128,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 152
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 408,
+     "name": "wg4Busch",
+     "type": "moebel",
+     "x": 1232,
+     "y": 208,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 232
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
     }
    ]
   },
@@ -24304,7 +24373,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 406,
+     "id": 409,
      "name": "fernbus",
      "type": "verkehr",
      "x": 1344,
@@ -24342,7 +24411,7 @@
      ]
     },
     {
-     "id": 407,
+     "id": 410,
      "name": "riverton",
      "type": "verkehr",
      "x": 1344,
@@ -24380,7 +24449,7 @@
      ]
     },
     {
-     "id": 408,
+     "id": 411,
      "name": "werkstor",
      "type": "verkehr",
      "x": 1344,

@@ -30,9 +30,9 @@
     "#..........................ee~~~~..........#",
     "#..........................ee~~~~..........#",
     "#..........................ee.~~~~.........#",
-    "#..........................ee.~~~~~........#",
-    "#..........................ee..~~~~........#",
-    "#pppppppppppppppppppppppppppppphhhppppp....#",
+    "#..........................ee.~~~~~~.......#",
+    "#..........................ee..~~~~~.......#",
+    "#pppppppppppppppppppppppppppppphhhhhppp....#",
     "ssssssssssssssssssssssssssssssshhhssssslllll",
     "ssssssssssssssssssssssssssssssshhhssssslllll",
     "ssssssssssssssssssssssssssssssshhhssssslllll",
@@ -76,14 +76,19 @@
       "feld": [31, 14]
     },
     {
-      "moebel": "mf25SteingelaenderHinten",
+      "moebel": "mf25SteinbrueckeFahrbahn",
+      "feld": [35, 14],
+      "zuschnitt": [0, 0, 48, 0]
+    },
+    {
+      "moebel": "mf25SteingelaenderHintenBreit",
       "feld": [30, 13],
-      "versatz": [12, 4]
+      "versatz": [11, 4]
     },
     {
       "moebel": "mf25SteingelaenderVornBreit",
       "feld": [30, 18],
-      "versatz": [11, 12]
+      "versatz": [11, 1]
     },
     {
       "moebel": "mf9FussbrueckeLaengs3",

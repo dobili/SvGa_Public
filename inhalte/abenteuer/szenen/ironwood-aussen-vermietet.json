@@ -1867,6 +1867,18 @@
     {
       "moebel": "rv12BlechschildAnleger",
       "feld": [12, 21]
+    },
+    {
+      "moebel": "wg4Busch",
+      "feld": [56, 8]
+    },
+    {
+      "moebel": "wg4Busch",
+      "feld": [77, 8]
+    },
+    {
+      "moebel": "wg4Busch",
+      "feld": [77, 13]
     }
   ],
   "ausloeser": [

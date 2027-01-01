@@ -140,7 +140,7 @@
       "cr8Holzfaellerhuette@51,25": { "raum": "lockport.huette", "personen": ["botOpaHeinz"] }
     },
     "ironwood": {
-      "iw18KantineBreit@56,0": {
+      "iw18KantineBreit@58,3": {
         "raum": "ironwood.kantine",
         "personen": ["bigJoe", "botFrauRomero", "hank", "priya"]
       },

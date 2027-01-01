@@ -1460,6 +1460,14 @@
       "feld": [7, 24],
       "versatz": [2, 0],
       "wenn": "(angelnGesehen oder junoFahrradGesehen) und nicht ankunftIronwoodGesehen"
+    },
+    {
+      "moebel": "mf4BuschKlein",
+      "feld": [39, 13]
+    },
+    {
+      "moebel": "mf4BaumGruen",
+      "feld": [61, 8]
     }
   ],
   "ausloeser": [

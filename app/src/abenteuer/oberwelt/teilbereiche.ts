@@ -11,9 +11,10 @@
  * des Bildes) oder liegt auf der Bodenebene (unter allen Figuren, wie `ebene: "boden"`); ohne beides
  * gilt die Tiefe des ganzen Bildes. Der Rest des Bildes behält die Tiefe des Möbels (zeichentiefe.ts).
  * Die Bereiche überlappen sich nicht. Die Sperre bleibt die Maske des Bildes (`maske_fein`).
- * Sonderfälle: Mit Form aus dem Karteneditor (Drehung, Spiegeln, Maßstab, Zuschnitt) oder eigener
- * Tiefe aus der Karte bleibt das Bild ganz (eine Tiefe), wie bisher. Flache Bilder (Tiefe 1 vom
- * Kartenbau) teilen sich seit 2.12.2026 auch: Geländer von Brücken und Stegen (tiefeIstVorgabe).
+ * Sonderfälle: Gedreht, gespiegelt, beschnitten oder mit eigener Tiefe aus der Karte bleibt das Bild
+ * ganz (eine Tiefe). Nur skaliert teilt es sich mit (seit 1.1.2027: Die Häuser stehen im Maß der
+ * Figur, und vor der verkleinerten Schule stand der Held auf dem Podest „hinter“ dem Haus). Flache
+ * Bilder (Tiefe 1 vom Kartenbau) teilen sich auch: Geländer von Brücken und Stegen (tiefeIstVorgabe).
  * Beispiel: Villa 144 × 208 auf (0, 0), Sortierlinie 206, Teilbereich [16, 0, 104, 182] mit Linie
  * 170 → Teil (16, 0, 88 × 182) mit Tiefe 170 und drei Restteile mit Tiefe 206.
  */
@@ -28,7 +29,7 @@ export interface Teilbereich {
   readonly ebene?: string;
 }
 
-/** Ein Rechteck im Bild (Pixel ab der linken oberen Ecke). */
+/** Ein Rechteck im gesetzten Bild (Kartenpixel ab der linken oberen Ecke, schon im Maßstab). */
 export interface Bildausschnitt {
   readonly x: number;
   readonly y: number;
@@ -88,10 +89,20 @@ export function tiefeIstVorgabe(m: Moebel, kachel: number): boolean {
   return flach && m.tiefe === BODENTIEFE;
 }
 
-/** Die Teilbereiche, die für dieses Möbel gelten (ungeformt, ohne eigene Tiefe), sonst leer. */
+/**
+ * Der Maßstab eines Möbels, wenn das Bild höchstens skaliert ist, sonst null (gedreht, gespiegelt
+ * oder beschnitten). Beispiel: Schule mit Maßstab 0,802 → 0.802; ohne Form → 1.
+ */
+function reinerMassstab(m: Moebel): number | null {
+  if (!m.form) return 1;
+  const { drehung, spiegeln, zuschnitt, massstab } = m.form;
+  return drehung === 0 && !spiegeln && !zuschnitt ? massstab : null;
+}
+
+/** Die Teilbereiche, die für dieses Möbel gelten (höchstens skaliert, ohne eigene Tiefe), sonst leer. */
 function geltende(m: Moebel, kachel: number): readonly Teilbereich[] {
   const bereiche = m.angabe.teilbereiche;
-  if (!bereiche || bereiche.length === 0 || m.form) return [];
+  if (!bereiche || bereiche.length === 0 || reinerMassstab(m) === null) return [];
   return tiefeIstVorgabe(m, kachel) ? bereiche : [];
 }
 
@@ -109,23 +120,24 @@ export function bildteile(m: Moebel, kachel: number): Bildteil[] {
   if (bereiche.length === 0) {
     return [{ ausschnitt: { x: 0, y: 0, breite, hoehe }, tiefe, ganz: true }];
   }
-  let rest: Rechteck[] = [[0, 0, breite, hoehe]];
+  const massstab = reinerMassstab(m) ?? 1;
+  // Die Kartengröße ist gerundet: Der Rest reicht bis zum nächsten ganzen Bildpixel.
+  const [b1, h1] = [breite, hoehe].map((n) => Math.ceil(n / massstab) * massstab) as [
+    number,
+    number,
+  ];
+  let rest: Rechteck[] = [[0, 0, b1, h1]];
   const teile: Bildteil[] = [];
   for (const b of bereiche) {
-    const [x0, y0, x1, y1] = b.rechteck;
-    const r: Rechteck = [
-      Math.max(0, x0),
-      Math.max(0, y0),
-      Math.min(breite, x1),
-      Math.min(hoehe, y1),
-    ];
+    const [x0, y0, x1, y1] = b.rechteck.map((n) => n * massstab) as unknown as Rechteck;
+    const r: Rechteck = [Math.max(0, x0), Math.max(0, y0), Math.min(b1, x1), Math.min(h1, y1)];
     if (r[2] <= r[0] || r[3] <= r[1]) continue;
     rest = rest.flatMap((s) => abziehen(s, r));
     const eigene =
       b.ebene === "boden"
         ? BODENTIEFE
         : typeof b.sortierlinie === "number"
-          ? m.y + b.sortierlinie
+          ? m.y + b.sortierlinie * massstab
           : tiefe;
     const linie = b.ebene !== "boden" && typeof b.sortierlinie === "number";
     teile.push({
@@ -142,13 +154,15 @@ export function bildteile(m: Moebel, kachel: number): Bildteil[] {
  * Die Bodenbereiche eines Möbels in Weltpixeln (Katalogfeld `boden_bereiche`, abgeleitet von
  * pipeline/abenteuer/bauteilregeln.py: begehbare Teile über der Sortierlinie, etwa ein Absatz vor
  * der Tür). Bedeutung: Steht der Fuß des Helden darin, wird er über dem ganzen Bild gezeichnet
- * (heldtiefe.ts). Nur ungeformt (mit Form aus dem Karteneditor: keine), wie die Teilbereiche.
+ * (heldtiefe.ts). Höchstens skaliert (gedreht, gespiegelt, beschnitten: keine), wie die Teilbereiche.
  * Beispiel: Kantine auf (896, 0) mit [[144, 254, 208, 256]] → [{ x: 1040, y: 254, breite: 64, hoehe: 2 }].
  */
 export function bodenbereiche(m: Moebel): Bildausschnitt[] {
   const bereiche = m.angabe.boden_bereiche;
-  if (!bereiche || m.form) return [];
-  return bereiche.map(([x0, y0, x1, y1]) => ({
+  const massstab = reinerMassstab(m);
+  if (!bereiche || massstab === null) return [];
+  const skaliert = bereiche.map((b) => b.map((n) => n * massstab) as unknown as Rechteck);
+  return skaliert.map(([x0, y0, x1, y1]) => ({
     x: m.x + x0,
     y: m.y + y0,
     breite: x1 - x0,
@@ -162,6 +176,7 @@ export function bodenbereiche(m: Moebel): Bildausschnitt[] {
  * Ganze Bildpixel: Bei fein 1,5 (Entscheidung des Autors, 10.12.2026) fielen Kanten sonst zwischen
  * zwei Bildpixel, und der Zuschnitt zeigte eine halbe Spalte des Nachbarn. Gerundet werden die
  * Kanten, nicht die Breite: Zwei Teile mit gemeinsamer Kante stoßen auch gerundet lückenlos an.
+ * Bei einem skalierten Möbel ist `fein` die Auflösung geteilt durch den Maßstab.
  * Beispiel: (2, 4, 8 × 6), fein 2 → (4, 8, 16 × 12); (3, 1, 5 × 5), fein 1,5 → (5, 2, 7 × 7).
  */
 export function inBildpixeln(a: Bildausschnitt, fein: number): Bildausschnitt {

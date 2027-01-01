@@ -1229,6 +1229,10 @@
     {
       "moebel": "wg4Gras",
       "feld": [43, 54]
+    },
+    {
+      "moebel": "cc4Hecke",
+      "feld": [50, 20]
     }
   ],
   "ausloeser": [

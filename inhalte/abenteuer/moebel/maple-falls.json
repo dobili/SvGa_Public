@@ -7651,25 +7651,25 @@
       "lauf": "waagrecht",
       "hinweis": "Fahrbahn der Steinbrücke im Park: Ausschnitt derselben Straße, Linien und Gehwege laufen durch (25.12.2026)"
     },
-    "mf25SteingelaenderHinten": {
-      "quelle": "spiel/eigene/steinbruecke_hinten.png",
-      "quelle_fein": "spiel/eigene/f15/steinbruecke_hinten.png",
+    "mf25SteingelaenderHintenBreit": {
+      "quelle": "spiel/eigene/steinbruecke_hinten_breit.png",
+      "quelle_fein": "spiel/eigene/f15/steinbruecke_hinten_breit.png",
       "fein": 1.5,
-      "breite": 64,
+      "breite": 96,
       "hoehe": 16,
       "kollision": true,
       "art": "mauer",
       "zustand": "gebraucht",
       "stil": "klassisch",
       "maske_fein": [
-        "................",
-        "................",
-        "################",
-        "################"
+        "........................",
+        "........................",
+        "########################",
+        "########################"
       ],
       "maske_fein_von_hand": "Claude 25.12.2026 (Steinbrücke der Parkstraße): Die nördliche Brüstung sperrt auf ganzer Breite in Höhe ihrer Krone, der Gehsteig davor und dahinter bleibt frei",
       "sortierlinie": 12,
-      "hinweis": "Steinbrücke der Parkstraße (Durchsicht Akt 1, 25.12.2026, mit KI erstellt): nördliche Brüstung"
+      "hinweis": "Steinbrücke der Parkstraße (Durchsicht Akt 1, 25.12.2026, mit KI erstellt): nördliche Brüstung; seit 1.1.2027 96 statt 64 Pixel breit wie die südliche (Befund des Autors: beide Seiten einer Brücke sind gleich breit)"
     },
     "mf25SteingelaenderVornBreit": {
       "quelle": "spiel/eigene/steinbruecke_vorn_breit.png",

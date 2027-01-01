@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 6,
- "nextobjectid": 229,
+ "nextobjectid": 230,
  "layers": [
   {
    "id": 1,
@@ -17809,6 +17809,29 @@
        "value": false
       }
      ]
+    },
+    {
+     "id": 228,
+     "name": "cc4Hecke",
+     "type": "moebel",
+     "x": 800,
+     "y": 320,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tiefe",
+       "type": "int",
+       "value": 328
+      },
+      {
+       "name": "kollision",
+       "type": "bool",
+       "value": true
+      }
+     ]
     }
    ]
   },
@@ -17823,7 +17846,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 228,
+     "id": 229,
      "name": "altstadtstrasse",
      "type": "verkehr",
      "x": -64,

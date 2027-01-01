@@ -1479,6 +1479,14 @@ vergrößert, bis ihre Tür groß genug war. Prüfung: `python -m pipeline.abent
   `inhalte/abenteuer/katalog_korrekturen/tuermasse.json`; der `massstab` des Eintrags zählt mit. Zu
   kleine Häuser bekommen einen `massstab` (wie der Autor: 1,25), die Umgebung rückt so wenig wie
   nötig nach. Neue Gebäudebilder bekommen ihr Türmaß beim Eintragen.
+- **Obergrenze (Autor, 1.1.2027):** Das Türblatt ist höchstens anderthalb Figuren hoch, gemessen an
+  einem Erwachsenen (20 Kartenpixel); auch Flügeltüren öffentlicher Häuser und Scheunentore für
+  Personen. Nur Tore für Fahrzeuge, Boote und Pferde dürfen bis zwei Figuren hoch sein. Zu große
+  Häuser werden im Ganzen verkleinert, nie nur die Tür, sonst passen Fenster und Stockwerke nicht.
+  Innenräume bleiben. Prüfung: `python -m pipeline.abenteuer.tuerobergrenze [--alle]`, Türblätter in
+  `inhalte/abenteuer/katalog_korrekturen/tuerblatt.json`; Dauertest „0 Befunde“.
+- **Skalierte Bilder** behalten ihre Teilbereiche und Bodenbereiche (Geländer, Podest, Treppe) im
+  selben Verhältnis (`teilbereiche.ts`, seit 1.1.2027); gedreht, gespiegelt, beschnitten nicht.
 - **Stand 16.11.2026:** gemessen sind die Häuser von Maple Falls und Cedar Creek. Zu klein sind die
   Villen in Maple Falls (Tür 18 × 19, nötig 1,16) und die Ladenfassaden aus Gemini mit Glastür
   (Diner, Waschsalon: 29 × 17, nötig 1,29). Sie bleiben vorerst Hinweis: Das Diner und die Villa

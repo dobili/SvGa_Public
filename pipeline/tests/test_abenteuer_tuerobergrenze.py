@@ -15,10 +15,10 @@ def test_antiquariat_und_blockhuette_zu_gross_sind_befunde():
     assert _befunde("ld14BlockhuetteKamin", 1.5) and not _befunde("ld14BlockhuetteKamin", 1)
 
 
-def test_zu_kleine_tuer_und_schmales_portal_sind_befunde():
+def test_zu_kleine_tuer_und_zu_hohe_fluegeltuer_sind_befunde():
     assert _befunde("ld14BlockhuetteKamin", 0.7)
-    assert befund({"sorte": "portal", "blatt": 1.7, "rahmen": 1.7, "breite": 1.5})
-    assert befund({"sorte": "portal", "blatt": 1.7, "rahmen": 1.7, "breite": 2.5}) is None
+    assert _befunde("iw18KantineBreit", 1) and not _befunde("iw18KantineBreit", 0.8)
+    assert befund({"sorte": "tuer", "blatt": 1.4, "rahmen": 1.4, "breite": 0.5})
 
 
 def test_jede_andere_sorte_hat_einen_grund():

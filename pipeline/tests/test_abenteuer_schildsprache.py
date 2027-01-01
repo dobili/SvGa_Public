@@ -45,3 +45,16 @@ def test_deutscher_name_ist_befund(monkeypatch):
 def test_neue_aufschrift_ist_befund(monkeypatch):
     monkeypatch.setattr(S, "aufschriften", lambda privat: {"NEUER LADEN": {"probe.py"}})
     assert "nicht eingeordnet" in S.befunde(None)[0]
+
+
+def test_sprachbild_passt_zum_grundbild() -> None:
+    """Katalogfeld sprachbild: Die Fassung gibt es, sie ist gleich groß und trägt selbst keine weitere."""
+    from pipeline.abenteuer.moebelliste import lade_moebel
+
+    moebel = lade_moebel()
+    paare = [(n, b) for n, v in moebel.items() for b in v.get("sprachbild", {}).values()]
+    assert ("mf13PlakatZaehlen", "mf13PlakatZaehlenEn") in paare
+    for name, bild in paare:
+        grund, fassung = moebel[name], moebel[bild]
+        assert (grund["breite"], grund["hoehe"]) == (fassung["breite"], fassung["hoehe"]), bild
+        assert "sprachbild" not in fassung, bild

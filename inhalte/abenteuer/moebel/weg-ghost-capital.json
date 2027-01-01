@@ -21,7 +21,29 @@
       "stil": "modern",
       "blick": "unten"
     },
+    "gc7AbsperrbockEn": {
+      "quelle": "spiel/eigene/englisch/absperrbock.png",
+      "sortierlinie": 24,
+      "breite": 36,
+      "hoehe": 32,
+      "kollision": true,
+      "art": "zaun",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "..####.#",
+        "..####.#",
+        "##....#.",
+        "##....#."
+      ],
+      "beschreibung": "Englische Fassung von gc7Absperrbock (Feld sprachbild, Auftrag 1.1.2027, werkzeuge/schilder_englisch_0101.py)"
+    },
     "gc7Absperrbock": {
+      "sprachbild": { "en": "gc7AbsperrbockEn" },
       "quelle": "spiel/eigene/absperrbock_gesperrt.png",
       "sortierlinie": 24,
       "breite": 36,

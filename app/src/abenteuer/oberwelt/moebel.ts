@@ -29,10 +29,12 @@ import { winterangaben } from "./winterumriss";
 import { feinheit, zugeschnitten } from "./feinbild";
 import { starteDampfloop, type Dampfangabe } from "./dampfloop";
 import { starteFeuerloop } from "./feuerloop";
+import { inSprache, type Sprachangabe } from "./sprachbild";
+import { spielsprache } from "../texte/texte";
 import { richteTuerrahmenEin, tuerbilderAus, type Tuerangabe, type Tuerbilder } from "./tuerbilder";
 
-/** Eine Angabe aus daten/moebel.json im Paket; Türen, die sich öffnen: tuerschicht.ts. */
-export interface Moebelangabe extends Tuerangabe {
+/** Eine Angabe aus daten/moebel.json im Paket; Türen: tuerschicht.ts, Sprache: sprachbild.ts. */
+export interface Moebelangabe extends Tuerangabe, Sprachangabe {
   readonly quelle: string;
   /**
    * Bildpunkte je Spielpixel im Bogen (Katalogfeld `quelle_fein`, Wunsch des Autors 4.12.2026):
@@ -157,7 +159,7 @@ export async function ladeMoebel(karte: object, ort?: string): Promise<Moebel[]>
       .filter((o) => o.type === "moebel" && o.name && liste[o.name])
       .map(async (o) => {
         const name = o.name ?? "";
-        const roh = liste[name];
+        const roh = inSprache(liste[name], liste, spielsprache());
         if (!roh) return null;
         const lage = lageFuer(roh, ort);
         const bild = bildquelle(name, lage);
@@ -179,8 +181,7 @@ export async function ladeMoebel(karte: object, ort?: string): Promise<Moebel[]>
 
 /**
  * Pfad und Texturschlüssel des Bildes eines Möbels: der Bogen, wenn moebel.json ihn nennt, sonst
- * das Einzelbild (Paket von vor den Bögen). Beispiel: sofa auf maple-falls-1 →
- * { pfad: "moebelboegen/maple-falls-1.png", schluessel: "moebelbogen:maple-falls-1" }.
+ * das Einzelbild. Beispiel: { pfad: "moebelboegen/maple-falls-1.png", schluessel: "moebelbogen:…" }.
  */
 export function bildquelle(
   name: string,
@@ -193,9 +194,8 @@ export function bildquelle(
 }
 
 /**
- * Lädt die Bilder der Möbel in eine Szene, jeden Bogen nur einmal. Auch schon geladene Bilder gehen
- * an den Lader: Der Texturspeicher (texturanbindung.ts) überspringt sie dort und merkt sich, dass
- * diese Karte sie braucht (sonst verdrängte er sie als unbenutzt).
+ * Lädt die Bilder der Möbel in eine Szene, jeden Bogen nur einmal. Auch geladene Bilder gehen an den
+ * Lader: Der Texturspeicher (texturanbindung.ts) merkt sich so, dass diese Karte sie braucht.
  */
 export function ladeMoebelbilder(szene: Phaser.Scene, moebel: readonly Moebel[]): void {
   const geladen = new Set<string>();

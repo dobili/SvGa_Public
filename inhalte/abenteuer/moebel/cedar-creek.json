@@ -1808,7 +1808,30 @@
       "stil": "klassisch",
       "maske_fein": ["............", "############", "############", ".#...#....#."]
     },
+    "cc4FahrplanEn": {
+      "quelle": "spiel/eigene/englisch/fahrplan.png",
+      "breite": 38,
+      "hoehe": 32,
+      "sortierlinie": 32,
+      "kollision": true,
+      "art": "schild",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "########",
+        "##......",
+        "........"
+      ],
+      "beschreibung": "Englische Fassung von cc4Fahrplan (Feld sprachbild, Auftrag 1.1.2027, werkzeuge/schilder_englisch_0101.py)"
+    },
     "cc4Fahrplan": {
+      "sprachbild": { "en": "cc4FahrplanEn" },
       "quelle": "spiel/eigene/fahrplan_cedar.png",
       "breite": 38,
       "hoehe": 32,
@@ -4188,7 +4211,27 @@
       "begehbar": true,
       "begehbar_grund": "ausgebreitete Decke im Gras"
     },
+    "cc43BasarschildEn": {
+      "quelle": "spiel/eigene/englisch/basarschild.png",
+      "breite": 23,
+      "hoehe": 16,
+      "kollision": true,
+      "art": "schild",
+      "zustand": "gebraucht",
+      "stil": "einfach",
+      "maske_fein": [
+        "........",
+        "........",
+        "........",
+        "######.."
+      ],
+      "maske_fein_von_hand": "am Bild geprüft (28.12.2026): Standfläche des gezeichneten Dings",
+      "sortierlinie": 14,
+      "blick": "unten",
+      "beschreibung": "Englische Fassung von cc43Basarschild (Feld sprachbild, Auftrag 1.1.2027, werkzeuge/schilder_englisch_0101.py)"
+    },
     "cc43Basarschild": {
+      "sprachbild": { "en": "cc43BasarschildEn" },
       "quelle": "spiel/eigene/akt1/basarschild.png",
       "breite": 23,
       "hoehe": 16,

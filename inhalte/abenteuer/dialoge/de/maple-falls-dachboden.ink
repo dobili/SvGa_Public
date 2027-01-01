@@ -840,7 +840,7 @@ Ich hätte ihm von Morphy erzählt, und er wäre eingeschlafen. #sprecher:ambros
 {not (gefundenPavillonspringer or gefundenZahnrad or gefundenMuschelMitLoch or gefundenLeuchtturmlinse): Die Fensterbank ist noch leer. Hier ist Platz für alles, was du noch findest.|Du siehst dir an, was du unterwegs gefunden hast. Das Zimmer erzählt die Reise.} #sprecher:erzaehler
 {gefundenPavillonspringer: Vorn steht der Springer aus dem Pavillon, die Mähne abgestoßen. #sprecher:erzaehler}
 {gefundenZahnrad: Daneben das kleine Zahnrad, dunkel vom alten Öl. #sprecher:erzaehler}
-{gefundenMuschelMitLoch: Die Muschel mit dem Loch. Wenn man hindurchsieht, wird der Garten rund. #sprecher:erzaehler}
+{gefundenMuschelMitLoch: Die Muschel mit dem Loch. Wenn man hindurchsieht, wird die ganze Straße rund. #sprecher:erzaehler}
 {gefundenLeuchtturmlinse: Ganz rechts die Linse aus dem Leuchtturm. Sie wirft einen kleinen Regenbogen an die Wand. #sprecher:erzaehler}
 ~ zeigeFensterbank()
 -> END

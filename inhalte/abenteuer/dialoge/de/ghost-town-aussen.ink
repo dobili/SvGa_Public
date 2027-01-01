@@ -234,7 +234,7 @@ Ich bin im Saloon. #sprecher:victor #stimmung:nachdenklich
 // und Mr. Pruitt sind im Saloon.
 // Spieltest 9.12.2026 (streng-0175-akt4, Nr. 9 und 11): Juno steht im Bild neben {held}, nicht auf den Stufen (seit 0.3.178 gehen Begleiter mit #gehe, siehe die Zeile „Draußen liegt Mondlicht“).
 // Stundenbrücke (Plan zeitbruecken_09-12.md a2, lang, 9.12.2026): Die Stunden vergehen als Bildfolge.
-Am Vormittag geht ihr zum Friedhof. Juno zeichnet die Holzkreuze ab, eins nach dem anderen. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9
+Am nächsten Morgen geht ihr zum Friedhof. Juno zeichnet die Holzkreuze ab, eins nach dem anderen. #sprecher:erzaehler #szenenbild:brueckeGhostFriedhof #uhr:9+1
 In der alten Schmiede hält Mr. Pruitt ein glühendes Hufeisen, und du schlägst mit dem Hammer zu. #sprecher:erzaehler #szenenbild:brueckeGhostSchmiede #uhr:12
 Am Nachmittag flimmert die Hitze über dem Gehsteig. Juno klebt Zettel ins Tagebuch. #sprecher:erzaehler #szenenbild:brueckeGhostGehsteig #uhr:15
 Aus dem Saloon riecht es nach Bohnen, Mr. Pruitt kocht. Juno klebt neben dir eine ganze Partie ins Tagebuch; {rivale} hat drinnen gesagt, das darf man nicht. #sprecher:erzaehler #licht:nacht #geraeusch:saloon #uhr:nacht #szenenbild:aus
@@ -286,7 +286,11 @@ Ich habe mir auch etwas gewünscht. Ich bin tot, mir kann nichts mehr misslingen
 Dass du im Finale in der Capital Arena einen Fehler machst, einen kleinen, den du merkst. #sprecher:ambrose #stimmung:laechelt
 Und dass du danach den besten Zug deines Lebens spielst. #sprecher:ambrose #stimmung:laechelt
 * [„Das ist ein gemeiner Wunsch.“]
-- Es ist der schönste, den ich habe. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.held.gespraech
+- Es ist der schönste, den ich habe. #sprecher:ambrose #stimmung:friedlich #musik:ambrose.held.gespraech #stelle:juno>37,20 #stelle:mutter>36,20
+// Befund des Autors (28.12.2026): Juno und Mama gingen vorher in den Saloon und standen danach plötzlich wieder da.
+// Das #stelle versetzt sie noch unsichtbar an den Bildrand: Von der Tür (22,20) wären es 25 Felder.
+Vom Saloon her nähern sich Schritte. Juno und Mama kommen zurück. #sprecher:erzaehler #gehe:juno>46,21;mutter>45,21
+Wir haben dir Bohnen aufgehoben. #sprecher:juno #stimmung:laechelt
 -> END
 
 // ---------------------------------------------------------------- Ansehen (Runde 6)

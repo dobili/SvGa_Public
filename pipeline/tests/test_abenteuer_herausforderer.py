@@ -31,3 +31,10 @@ def test_namen_wie_in_der_app():
     assert h.dialogdatei("yusuf") == "herausforderer-3"
     assert h.knoten("oma-erna") == "bot_oma_erna"
     assert h.dialogdatei("bodo") == "herausforderer-spass"
+
+
+def test_zusaetze_der_figur():
+    """``wenn`` und daneben ``uhr: true`` sind erlaubt; ``uhr: false`` oder ``uhr`` allein nicht."""
+    assert h._ohne_zusatz({"kennung": "a", "wenn": "x", "uhr": True}) == {"kennung": "a"}
+    assert h._ohne_zusatz({"kennung": "a", "wenn": "x", "uhr": False}) == {"kennung": "a", "uhr": False}
+    assert h._ohne_zusatz({"kennung": "a", "uhr": True}) == {"kennung": "a", "uhr": True}

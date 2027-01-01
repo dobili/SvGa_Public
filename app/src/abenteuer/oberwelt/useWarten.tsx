@@ -1,6 +1,6 @@
 /**
- * Warten und Ausruhen (Spieluhr, Wunsch des Autors, 22.11.2026): Im Spielmenü „Warten …“ eine
- * oder zwei Stunden (Wunsch des Autors, 25.12.2026) oder bis Morgen, Mittag, Abend oder Nacht; in der Welt an einer Bank „Ausruhen“ (dieselbe Wahl) und am
+ * Warten und Ausruhen (Spieluhr, Wunsch des Autors, 22.11.2026): Tippen auf den
+ * Sonnenstand oben öffnet das Zeitfenster (seit 28.12.2026, vorher im Spielmenü): „Warten …“ eine oder zwei Stunden (Wunsch des Autors, 25.12.2026) oder bis Morgen, Mittag, Abend oder Nacht; in der Welt an einer Bank „Ausruhen“ (dieselbe Wahl) und am
  * eigenen Bett „Schlafen bis morgen“. Geht nur in freier Oberwelt.
  *
  * Ablauf: Die Uhr springt auf die nächste solche Zeit (nie zurück, regeln/spieluhr.ts), dazu
@@ -8,12 +8,12 @@
  * mit Uhrsymbol): Sonne oder Mond über dem Horizont, Uhrzeiger zur Zielzeit, Tippen überspringt.
  * Mitten darin wird die Karte neu aufgestellt (kern.stelleNeuAuf): Statisten und Tönung nach der
  * neuen Zeit, der Held bleibt, wo er steht.
- * Rolle im Gesamtbild: Teil von oberwelt/Oberwelt.tsx; das Menü erreicht es über wartewunsch.ts.
+ * Rolle im Gesamtbild: Teil von oberwelt/Oberwelt.tsx; ob die Welt frei ist, meldet es über wartewunsch.ts.
  * Abhängigkeiten: kern.ts, ruheplatz.ts, wartewunsch.ts, regeln/spieluhr.ts, texte/texte.ts.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { bettszene } from "../regeln/bettszene";
-import { nachWarten, spielminuteJetzt, spieltag, stundeJetzt } from "../regeln/spieluhr";
+import { nachWarten, spielminuteJetzt } from "../regeln/spieluhr";
 import { tSpiel } from "../texte/texte";
 import { naechsterAufbauOhneAuftritt } from "./auftrittsgedaechtnis";
 import { szeneAus, type Oberweltkern } from "./kern";
@@ -36,12 +36,14 @@ export interface Warten {
   readonly element: ReactNode;
   /** Läuft gerade eine Abblende oder steht die Auswahl? Dann ist die Welt nicht frei. */
   readonly offen: boolean;
+  /** Öffnet das Zeitfenster (Sonnenstand in der Kopfleiste). */
+  readonly oeffne: () => void;
 }
 
 /**
  * Hängt das Warten an die Oberwelt. Eingaben: Kern, ob die Welt frei ist, und wie ein Dialog
  * aufgeht (für Szenen, die im Bett beginnen, regeln/bettszene.ts).
- * Beispiel: Menü „bis Nacht“ um 14 Uhr → Abblende, Uhr 22 Uhr, Karte mit Nachtstatisten.
+ * Beispiel: Zeitfenster „bis Nacht“ um 14 Uhr → Abblende, Uhr 22 Uhr, Karte mit Nachtstatisten.
  */
 export function useWarten(
   k: Oberweltkern,
@@ -93,15 +95,11 @@ export function useWarten(
   const daten = k.welt?.daten;
   const ruht = stand && daten ? zielruhe(stand, daten, geladeneAblaeufe()) : null;
   useEffect(() => {
-    const lage = stand
-      ? { moeglich, stunde: stundeJetzt(stand), tag: spieltag(stand), ruht }
-      : null;
-    // warteBis liest den Kern über die Ref.
-    meldeWartelage(lage, warteBis);
-  }, [moeglich, stand, ruht]);
+    meldeWartelage(stand ? { moeglich } : null);
+  }, [moeglich, stand]);
   useEffect(() => {
-    // Beim Verlassen der Oberwelt kann das Menü nicht mehr warten.
-    return () => meldeWartelage(null, null);
+    // Außerhalb der Oberwelt gibt es nichts zu sichern.
+    return () => meldeWartelage(null);
   }, []);
   useEffect(() => {
     const takt = window.setInterval(() => {
@@ -123,8 +121,14 @@ export function useWarten(
       : null;
   const element = (
     <>
-      {auswahl && (
-        <Warteauswahl ruht={ruht} beiZiel={warteBis} beiAbbruch={() => setzeAuswahl(false)} />
+      {auswahl && stand && (
+        <Warteauswahl
+          spielminute={spielminuteJetzt(stand)}
+          moeglich={frei && !abblende}
+          ruht={ruht}
+          beiZiel={warteBis}
+          beiAbbruch={() => setzeAuswahl(false)}
+        />
       )}
       {raffer && (
         <Zeitraffer
@@ -137,5 +141,5 @@ export function useWarten(
       )}
     </>
   );
-  return { ruhe, element, offen: abblende || auswahl };
+  return { ruhe, element, offen: abblende || auswahl, oeffne: () => setzeAuswahl(true) };
 }

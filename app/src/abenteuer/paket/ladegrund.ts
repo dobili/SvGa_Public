@@ -10,6 +10,11 @@ import { Spielfehler } from "../schnittstelle/spielfehler";
 
 export type Ladegrund = "ohneNetz" | "neueFassung" | "unbekannt";
 
+/** Kam 20 s lang nirgends ein Byte an (app/datenfluss.ts)? */
+export function istStillstand(fehler: unknown): boolean {
+  return fehler instanceof Spielfehler && fehler.schluessel === "fehler.paket.stillstand";
+}
+
 /**
  * Der Grund eines Fehlers beim Laden. Beispiele: fetch ohne Verbindung (TypeError) → „ohneNetz“;
  * andere Prüfsumme als im Verzeichnis → „neueFassung“ (nach einer Veröffentlichung liegt auf dem
@@ -19,7 +24,7 @@ export function ladegrund(fehler: unknown): Ladegrund {
   if (netzAus()) return "ohneNetz";
   if (fehler instanceof Spielfehler) {
     if (fehler.schluessel === "fehler.paket.pruefsumme") return "neueFassung";
-    return fehler.schluessel === "fehler.paket.stillstand" ? "ohneNetz" : "unbekannt";
+    return istStillstand(fehler) ? "ohneNetz" : "unbekannt";
   }
   return fehler instanceof TypeError ? "ohneNetz" : "unbekannt";
 }

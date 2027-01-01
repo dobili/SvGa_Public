@@ -130,6 +130,30 @@ def test_mit_laterne_gehoert_der_steinbruch_dazu():
     assert "steinbruch.stollen" in mit
 
 
+def test_die_probe_aendert_das_spiel_nicht():
+    """Partien, Runden und besuchte Orte waren geteilt, jede Probe änderte das Spiel (28.12.2026)."""
+    stand = "{ partien: { a: 1 }, staende: [{ k: 'q', i: 0 }], besucht: new Set(['x']), leser: null }"
+    ergebnis = node(
+        f"((st) => {{ const k = b.eigeneSammlungen(st); k.partien.a = 9; k.staende[0].i = 9; "
+        f"k.staende.push(1); k.besucht.add('y'); return [st.partien.a, st.staende, [...st.besucht]]; }})"
+        f"({stand})"
+    )
+    assert ergebnis == [1, [{"k": "q", "i": 0}], ["x"]]
+
+
+def test_der_weg_spielt_die_ankunft_mit():
+    """Vom Deich nach Port Delacroix und zurück: Der Held ist angekommen, Mama bleibt erzählt dort."""
+    stand = (
+        "{ vars: { mamaVorausDelacroix: true, endeAkt1Gesehen: true }, karte: 'wegSiliconDelacroix.deich' }"
+    )
+    angekommen = node(
+        "((p, st) => b.offeneUebergaenge(p.welt, st, p).filter(([k]) => k === 'portDelacroix.aussen')"
+        ".map(([, , dort]) => dort.vars.ankunftPortDelacroixGesehen))(b.probebuehne(), "
+        f"Object.assign(require('./pipeline/abenteuer/gesamtsimulation-regeln.cjs').neuerStand(1), {stand}))"
+    )
+    assert angekommen and all(angekommen)
+
+
 def test_eine_erinnerung_hat_einen_schluessel_fuer_jedes_ende():
     assert node('b.herkunft("erinnerung-london.rueckkehr")') == "erinnerung-london"
     assert node('b.herkunft("ironwood-aussen.anleger")') == "ironwood-aussen.anleger"

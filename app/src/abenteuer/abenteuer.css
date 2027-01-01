@@ -255,6 +255,14 @@ body:has(:is(.bildschirm-abenteuer, .abenteuer-huelle)) .update-hinweis {
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
 }
 
+/* Knöpfe wachsen mit ihrem Text: Das Fenster rollt, statt sie auf ihre Mindesthöhe zu stauchen.
+   „Spielpaket vom Gerät löschen (Fortschritt bleibt)“ ragte sonst unten aus dem Rahmen (Foto des
+   Autors, 28.12.2026; geprüft in tests/e2e/abenteuer-knopftext.spec.ts). */
+:is(.abenteuer-menue, .abenteuer-menue-inhalt)
+  > :is(.knopf-haupt, .knopf-zweit, .knopf-gefahr, .knopf-link) {
+  flex-shrink: 0;
+}
+
 /* Der Knopf, der das Fenster abschließt („Mit Karten spielen“, „Schließen“ im Laden und beim
    Reisen), bleibt am unteren Rand des Fensters stehen, wenn das Fenster rollt. Vorher lag er unter
    dem Bildrand, und nichts zeigte, dass das Fenster rollt: Im Laden waren im Querformat nur die

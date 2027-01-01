@@ -19,6 +19,7 @@ import {
 import { verfolgteLaufendeQuest } from "../regeln/verfolgung";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import { Aufgabenkarte } from "./Aufgabenkarte";
 import { nameDesTagesgegners } from "./useTagesbrief";
 
 /**
@@ -43,15 +44,16 @@ export function Tagesgegnerzeile({
   const offen = herausforderungOffen(stand.dialogvariablen, tag);
   const titel = tSpiel("tagebuch.tagesgegner.titel");
   return (
-    <li data-testid="abenteuer-tagesgegner">
-      {offen && pfeil(titel, verfolgteLaufendeQuest(stand, jetzt) === TAGESGEGNER)}
-      <strong>{titel}</strong>
-      <span>
-        {" – "}
-        {offen
+    <Aufgabenkarte
+      symbol="gegner"
+      pfeil={offen && pfeil(titel, verfolgteLaufendeQuest(stand, jetzt) === TAGESGEGNER)}
+      titel={titel}
+      testid="abenteuer-tagesgegner"
+      text={
+        offen
           ? tSpiel("tagebuch.tagesgegner.offen", { name, ort: ort ? tSpiel(ort.name) : ortkennung })
-          : tSpiel("tagebuch.tagesgegner.besiegt", { name })}
-      </span>
-    </li>
+          : tSpiel("tagebuch.tagesgegner.besiegt", { name })
+      }
+    />
   );
 }

@@ -844,7 +844,7 @@ Shift's over. {kaufGesehen:Later I've still got some tidying up to do.|The cafet
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === hank_unterwegs ===
-Hank sits alone on a bench on the platform, pushing a piece across his knee with his thumb. #sprecher:erzaehler
+Hank sits on a bench on the platform, pushing a piece across his knee with his thumb. #sprecher:erzaehler
 Off work. #sprecher:hank #stimmung:neutral
 -> END
 
@@ -853,7 +853,7 @@ Off work. #sprecher:hank #stimmung:neutral
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === priya_unterwegs ===
-Priya sits on a bench on the platform, her hard hat beside her, sketching a bridge in her notebook. #sprecher:erzaehler
+Priya sits on a bench on the platform, sketching a bridge in her notebook. #sprecher:erzaehler
 Off work. The statics keep calculating anyway, in my head. #sprecher:priya #stimmung:laechelt
 -> END
 

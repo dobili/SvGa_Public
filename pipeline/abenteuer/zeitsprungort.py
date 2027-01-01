@@ -69,6 +69,9 @@ ORTE: tuple[tuple[re.Pattern[str], str], ...] = (
 
 # „Prüfung:Datei.Knoten@Karte“ → Grund, warum die Stelle passt.
 GEPRUEFT: dict[str, str] = {
+    "ohne_ort:ghost-town-aussen.nacht_ambrose@ghostTown.aussen": (
+        "Tag in Ghost Town als Bildfolge (Friedhof, Schmiede, Gehsteig); abends auf demselben Gehsteig"
+    ),
     "ohne_ort:ghost-town-aussen.weg_capital@ghostTown.aussen": (
         "Dialog des Übergangs am Ortsrand: „Ihr nehmt den Weg am See entlang“, danach führt er ans Seeufer"
     ),
@@ -104,6 +107,9 @@ GEPRUEFT: dict[str, str] = {
     ),
     "ohne_ort:summit-city-huette.victor_krise@summitCity.huette": (
         "Nächster Tag in Wards Hütte, in der {held} die Woche verbringt (ward_woche)"
+    ),
+    "ohne_ort:summit-city-huette.ward_laurie@summitCity.huette": (
+        "Nächster Morgen in Wards Hütte; zwei Zeilen später „quer durch die Hütte“"
     ),
     "ohne_ort:weg-crossroads-pinewood.greta_warten@wegCrossroadsPinewood.huetten": (
         "„Du schläfst in der Hütte … und bist am Abend darauf zurück“: Gretas Hütte, dieselbe Karte"

@@ -483,7 +483,7 @@
   flex: 1 1 0;
   min-width: 0;
   min-height: var(--tippflaeche);
-  padding: 0 6px;
+  padding: calc(var(--raster) / 2) 6px;
   border: none;
   border-left: 1px solid var(--linie-stark);
   background: none;

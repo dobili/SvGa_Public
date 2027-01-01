@@ -30,9 +30,10 @@ import type { Spieldaten } from "../daten/laden";
 import { besprechungOffen } from "../regeln/besprechung";
 import { TAGESRAETSEL } from "../regeln/tagesraetsel";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
-import { spieltag, stundeJetzt } from "../regeln/spieluhr";
+import { spielminuteJetzt, spieltag, stundeJetzt } from "../regeln/spieluhr";
 import { Tageszeit } from "../anbindung/Tageszeit";
 import { tSpiel } from "../texte/texte";
+import { Himmelsbild } from "./Sonnenstand";
 import { Seitensymbol, Tagebuchreiter } from "./Tagebuchreiter";
 import { reiterId, seitenId, TAGEBUCHSEITEN, type Tagebuchseitenname } from "./tagebuchseiten";
 import {
@@ -46,6 +47,7 @@ import {
 } from "./TagebuchSeiten";
 import { SammlungSeite } from "./SammlungSeite";
 import "../tagebuch.css";
+import "../tagebuchkarten.css";
 
 /** Die zuletzt aufgeschlagene Seite in dieser Sitzung (beim Öffnen wieder da). */
 let zuletztAufgeschlagen: Tagebuchseitenname = "aufgaben";
@@ -125,10 +127,10 @@ export function Tagebuch({
       <div className="abenteuer-buch-blatt">
         <div className="abenteuer-buch-rolle" ref={rolle}>
           <header className="abenteuer-buch-kopf">
-            <h2>{tSpiel("tagebuch.titel")}</h2>
             {/* Tageszeit der Spieluhr (regeln/spieluhr.ts, 22.11.2026) und Münzen (20.11.2026):
               immer sichtbar, über jeder Seite. */}
             <p className="abenteuer-tagebuch-uhr" data-testid="abenteuer-tagebuch-uhr">
+              <Himmelsbild spielminute={spielminuteJetzt(stand)} />
               <Tageszeit stunde={stundeJetzt(stand)} tag={spieltag(stand)} />
             </p>
             <p
@@ -145,14 +147,15 @@ export function Tagebuch({
               id={seitenId(seite)}
               role="tabpanel"
               aria-labelledby={reiterId(seite)}
+              tabIndex={0} // Tastatur: Das Blatt lässt sich auch ohne Knopf darin rollen (axe).
               className="abenteuer-buch-seite"
               hidden={seite !== offen}
               data-testid={`abenteuer-tagebuch-seite-${seite}`}
             >
-              <p className="abenteuer-buch-seitentitel">
+              <h2 className="abenteuer-buch-seitentitel">
                 <Seitensymbol seite={seite} />
                 {tSpiel(`tagebuch.reiter.${seite}`)}
-              </p>
+              </h2>
               {seiten[seite]}
             </div>
           ))}

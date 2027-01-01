@@ -211,7 +211,7 @@ Am Samstag früh klingelt eine Fahrradklingel. Juno hat den Rucksack schon auf d
     // Lektorat 1.12.2026: ohne Albescus Geschenk (Nebenquest) ein geliehenes Rad, sonst {held}s eigenes.
     // Spieltest 9.12.2026: Juno fährt im Spiel ihr eigenes grünes Rad (Radbilder), {held} ein rotes;
     // „auf dem Gepäckträger“ klang nach Mitfahren und passte nicht zum Bild.
-    Juno steht neben einem grünen Fahrrad, das sie sich beim Nachbarn geliehen hat, eine Hand an der Klingel{fahrradErhalten:. Dein rotes Rad steht noch hinter dem Haus}. #sprecher:erzaehler #klang:fahrradklingel
+    Juno steht neben ihrem grünen Fahrrad, eine Hand an der Klingel{fahrradErhalten:. Dein rotes Rad steht noch hinter dem Haus}. #sprecher:erzaehler #klang:fahrradklingel
     Ich frag gar nicht. Ich komm einfach mit. #sprecher:juno #stimmung:froh
     {fahrradErhalten:Erst mit den Rädern nach Cedar Creek, da fängt die Bahn an.|Der Bus nimmt uns mit nach Cedar Creek, da fängt die Bahn an.} Bis Riverton mit dem Zug, Räder dürfen mit. Ab da immer am Kanal entlang, bis Ironwood. #sprecher:juno #stimmung:froh
 }
@@ -277,7 +277,7 @@ Raum 12, Erdgeschoss! Coach Delgado beißt nicht – meistens. #sprecher:juno #s
 // (maple-falls-wohnzimmer.diner_einladung); danach geht es ins Diner (diner_los).
 === lily_kreide_neu ===
 ~ lilyKreideGesehen = true
-Lily hat ein neues Kreidebrett auf den Gehweg gemalt, größer als das alte, mit acht Feldern in jeder Reihe. #sprecher:erzaehler
+Lily hat ihr Kreidebrett neu gemalt, diesmal mit acht Feldern in jeder Reihe. #sprecher:erzaehler
 Deine Mama hat gesagt, du hast Zeit bis sieben. Das reicht für drei Partien. #sprecher:lily #stimmung:froh
 * [„Dann los.“]
 - Ihr spielt mit dem Plastikpferd und Kieseln statt Bauern. Lily verliert die erste, gewinnt die zweite und will die dritte nicht, weil es gerade so schön unentschieden steht. #sprecher:erzaehler
@@ -404,7 +404,7 @@ Das ist schlecht für den Rücken. #sprecher:calloway #stimmung:nachdenklich
 Jeden Sonntag spielt sie Schach. Gegen Leute, die sie nie gesehen hat. #sprecher:calloway #stimmung:laechelt
 Per Post. Ein Zug, eine Briefmarke. #sprecher:calloway #stimmung:laechelt
 Sie sagt „spielt“. Nicht „spielte“. #sprecher:erzaehler #pause
-Die Kisten auf dem Dachboden hat nie jemand aufgemacht. Nicht mal sie. #sprecher:calloway #stimmung:nachdenklich
+Die Kisten auf dem Dachboden hat seit Jahren keiner mehr aufgemacht. Nicht mal sie. #sprecher:calloway #stimmung:nachdenklich
 Dann blinzelt sie, als käme sie von weit her zurück, und lächelt. #sprecher:erzaehler
 Du kommst zu spät zur Schule, Kind. #sprecher:calloway #stimmung:froh
 // Roman: Ambrose schweigt, bis sie außer Hörweite sind.
@@ -427,7 +427,7 @@ Du kommst zu spät zur Schule, Kind. #sprecher:calloway #stimmung:froh
     -> END
 }
 ~ callowayBGesehen = true
-Auf dem zweiten Stuhl liegt jetzt ein Kartenspiel. Mrs. Calloway mischt es, ohne hinzusehen. #sprecher:erzaehler
+Der zweite Stuhl ist immer noch leer. Mrs. Calloway mischt jetzt ein Kartenspiel, ohne hinzusehen. #sprecher:erzaehler
 Man hat mir erzählt, du hast der Lehrerin eine Nadel abgenommen. #sprecher:calloway #stimmung:laechelt
 * [„Es war knapp.“]
     Knapp ist gut. Knapp heißt, beide haben sich Mühe gegeben. #sprecher:calloway #stimmung:laechelt
@@ -446,7 +446,7 @@ Leute, die verlieren können. Dann hätte sie mich nicht gemocht. #sprecher:ambr
     -> END
 }
 ~ callowayCGesehen = true
-Auf dem zweiten Stuhl sitzt ein Junge mit Fahrradhelm und hält fünf Karten wie einen Fächer. Owen Fisk von gegenüber. #sprecher:erzaehler
+Auf dem zweiten Stuhl sitzt ein Junge im roten T-Shirt und hält fünf Karten wie einen Fächer. Owen Fisk von gegenüber. #sprecher:erzaehler
 Ich bringe ihm Rommé bei. Er bringt mir bei, wie man ein Telefon lauter stellt. #sprecher:calloway #stimmung:froh
 Margaret hat nie Karten gespielt. Sie fand, Karten sind Glück, und Glück war ihr zu laut. #sprecher:calloway #stimmung:nachdenklich
 Sie sagt „hat“. Nicht mehr „spielt“. #sprecher:erzaehler #pause
@@ -473,11 +473,11 @@ Der Springer, sagt der Junge, springt immer auf die andere Farbe. Stimmt das? #s
         Dann hat er es von Lily. Und Lily hat es von dir. #sprecher:calloway #stimmung:froh
         So geht das hier. #sprecher:calloway #stimmung:froh
     - else:
-        Dann hat er es von Lily von nebenan. Die weiß alles über Pferde. #sprecher:calloway #stimmung:froh
+        Dann hat er es von Lily von drüben. Die weiß alles über Pferde. #sprecher:calloway #stimmung:froh
     }
 * [„Wer hat ihm das beigebracht?“]
-    {lilyGeholfen:Lily von nebenan. Und die sagt, sie hat es von dir.|Lily von nebenan. Die weiß alles über Pferde.} #sprecher:calloway #stimmung:froh
-- Seit vierundsechzig wohne ich neben einem Schachbrett. Jetzt fange ich an. #sprecher:calloway #stimmung:laechelt
+    {lilyGeholfen:Lily von drüben. Und die sagt, sie hat es von dir.|Lily von drüben. Die weiß alles über Pferde.} #sprecher:calloway #stimmung:froh
+- Seit vierundsechzig wohne ich gegenüber von einem Schachbrett. Jetzt fange ich an. #sprecher:calloway #stimmung:laechelt
 Margaret hätte gelacht. Sie hat oft gelacht. #sprecher:calloway #stimmung:laechelt
 Das weiß kaum einer. #sprecher:calloway #stimmung:laechelt
 {ambroseDa():
@@ -506,7 +506,7 @@ Das weiß kaum einer. #sprecher:calloway #stimmung:laechelt
     -> END
 }
 ~ carlaAGesehen = true
-Vor dem Haus mit dem roten Dach kniet ein Mädchen, {junoGetroffen:älter als Juno|ein paar Jahre älter als du}, und schraubt an einem Fahrrad. #sprecher:erzaehler #schwenk:carla
+Vor dem Haus mit dem roten Dach steht ein Mädchen, {junoGetroffen:älter als Juno|ein paar Jahre älter als du}, neben einem Fahrrad, das auf dem Kopf steht. #sprecher:erzaehler #schwenk:carla
 {junoGetroffen:
     Du bist Junos neues viertes Brett? Viel Glück. #sprecher:carla #stimmung:laechelt
     Sie redet, bis du umfällst. #sprecher:carla #stimmung:laechelt
@@ -528,14 +528,14 @@ Vor dem Haus mit dem roten Dach kniet ein Mädchen, {junoGetroffen:älter als Ju
     -> END
 }
 ~ carlaBGesehen = true
-Das Fahrrad steht fertig am Zaun. Carla schiebt es gerade auf die Straße. #sprecher:erzaehler
+Das Fahrrad steht fertig am Zaun. Carla wischt sich die Hände ab. #sprecher:erzaehler
 Und? Wie war der Clubkampf? #sprecher:carla #stimmung:laechelt
 * {ausgangMapleFallsClubkampf != "remis"} [„Gewonnen. Gegen den Coach.“]
     Echt? Gegen Delgado? #sprecher:carla #stimmung:ueberrascht
 * [„Knapp.“]
     Gegen Delgado ist es immer knapp. #sprecher:carla #stimmung:laechelt
 - Italienisch, oder? Läufer nach c4, und dann wartet sie nur auf ihren Angriff. #sprecher:carla #stimmung:nachdenklich
-Sie merkt, was sie gesagt hat, und steigt auf das Rad. #sprecher:erzaehler
+Sie merkt, was sie gesagt hat, und dreht sich zu ihrem Rad um. #sprecher:erzaehler
 Sie kennt die Eröffnung. Und die Trainerin. #sprecher:ambrose #stimmung:nachdenklich
 Man vergisst nicht, was man geliebt hat. #sprecher:ambrose #stimmung:nachdenklich
 -> END
@@ -543,12 +543,12 @@ Man vergisst nicht, was man geliebt hat. #sprecher:ambrose #stimmung:nachdenklic
 // Stufe C (nach Akt 1): Sie steht von außen am Fenster des Clubraums und schaut zu. Sie geht,
 // wenn man sie anspricht.
 === carla_c ===
-Vor dem Fenster des Clubraums steht Carla und sieht hinein. Drinnen spielen zwei Kinder aus der Sechsten. #sprecher:erzaehler #schwenk:carlaSchule
+Vor der Schule steht Carla und sieht zum Fenster des Clubraums hinüber. Drinnen spielen zwei Kinder aus der Sechsten. #sprecher:erzaehler #schwenk:carlaSchule
 * [„Willst du nicht reinkommen?“]
-    Nur geguckt. Ich muss los. #sprecher:carla #stimmung:nachdenklich
+    Nur geguckt. Ich muss eh gleich los. #sprecher:carla #stimmung:nachdenklich
 * [Neben sie stellen und mitschauen]
-    Ihr schaut zusammen zu. Dann sagt sie: „Der Kleine stellt seinen Läufer ein.“ Und geht. #sprecher:erzaehler
-- Am Fenster bleibt ein Abdruck ihrer Hand. #sprecher:erzaehler
+    Ihr schaut zusammen zu. Dann sagt sie: „Der Kleine stellt seinen Läufer ein.“ #sprecher:erzaehler
+- Ihr Blick bleibt am Fenster hängen. #sprecher:erzaehler
 -> END
 
 // Stufe D (nach Akt 2): Sie sitzt im Clubraum am Brett mit der fehlenden Dame und bringt Jüngeren
@@ -603,7 +603,7 @@ Hüpft der jetzt gerade oder schief? Zeig's mir noch mal, ja? #sprecher:lily #st
 // schon durch die ganze Stadt läuft (Schule, Juno, Weg nach Cedar Creek).
 ~ einleitungGesehen = true
 Ende August. Drei Tage Packen, ein langer Tag im Auto. #sprecher:erzaehler #bild:einzug_fahrt #musik:aus
-Hinter dem Ortsschild von Maple Falls rauscht irgendwo Wasser. #sprecher:erzaehler
+Hinter dem Ortsschild von Maple Falls rauscht irgendwo Wasser. #sprecher:erzaehler #bild:einzug_fahrt
 Birch Lane. Ein altes Holzhaus mit Veranda, davor ein Ahorn, dessen Blätter an den Rändern schon rot sind. #sprecher:erzaehler #bild:einzug_haus #schwenk:haustuer
 Am Bordstein steht der Umzugswagen mit offener Klappe. #sprecher:erzaehler #bild:einzug_haus #schwenk:mf43Umzugswagen
 Mama stellt den Motor ab. Dann steht ihr zusammen vor dem Haus. #sprecher:erzaehler #bild:aus #schwenk:held
@@ -646,7 +646,7 @@ Auf der Veranda sitzt man den ganzen Tag. Abends sitzt man woanders, sonst wird 
 -> calloway
 
 === owen_unterwegs ===
-Owen, der Junge von gegenüber, sitzt auf einer Bank im Park, den Fahrradhelm auf dem Kopf, und fächert fünf Karten auf. #sprecher:erzaehler
+Owen, der Junge von gegenüber, sitzt auf einer Bank im Park und fächert fünf Karten auf. #sprecher:erzaehler
 Er sieht dich und dreht sie schnell richtig herum. #sprecher:erzaehler
 -> END
 
@@ -660,7 +660,7 @@ Morgen um vier wieder. Erst zählen, dann schlagen. Das sag ich so oft, dass ich
 -> END
 
 === carla_unterwegs ===
-{ablauf == "nacht": Carla sitzt im Diner in einer Nische, einen Milchshake vor sich, und zeichnet Zahnräder auf eine Serviette.|Carla sitzt auf der Parkbank an der Bushaltestelle, das Fahrrad neben sich angelehnt, und dreht an einem Pedal.} #sprecher:erzaehler
+{ablauf == "nacht": Carla sitzt im Diner in einer Nische, einen Milchshake vor sich, und zeichnet Zahnräder auf eine Serviette.|Carla sitzt auf der Parkbank an der Bushaltestelle und wischt sich mit einem Lappen das Öl von den Fingern.} #sprecher:erzaehler
 Feierabend für das Rad. Für mich noch nicht ganz. #sprecher:carla #stimmung:laechelt
 -> END
 

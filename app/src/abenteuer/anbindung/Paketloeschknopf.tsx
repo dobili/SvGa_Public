@@ -3,11 +3,12 @@
  * 6.12.2026: ein versehentlicher Tipp löschte das Paket sofort, das Nachladen kostet über 100 MB).
  * Erster Tipp: Der Knopf fragt „Wirklich löschen? Noch einmal tippen“; zweiter Tipp innerhalb
  * weniger Sekunden löscht. Danach oder ohne zweiten Tipp steht wieder der alte Text da.
- * Rolle im Gesamtbild: Teil von anbindung/Spielmenue.tsx. Der Fortschritt bleibt in jedem Fall.
- * Abhängigkeiten: i18n.
+ * Rolle im Gesamtbild: letzte Zeile in anbindung/Menueeinstellungen.tsx. Der Fortschritt bleibt in jedem Fall.
+ * Abhängigkeiten: i18n, ui/Symbol.tsx.
  */
 import { useEffect, useState } from "react";
 import { t } from "../../i18n/sprache";
+import { Symbol } from "../ui/Symbol";
 import { useFragesperre } from "./useKurzsperre";
 
 /** So lange wartet der Knopf auf den zweiten Tipp (ms). */
@@ -28,7 +29,7 @@ export function Paketloeschknopf({ beiLoeschen }: { readonly beiLoeschen: () => 
   return (
     <button
       type="button"
-      className="knopf-zweit"
+      className="abenteuer-menuezeile abenteuer-menuezeile-knopf"
       data-testid="abenteuer-paket-loeschen"
       aria-live="polite"
       onClick={() => {
@@ -38,7 +39,10 @@ export function Paketloeschknopf({ beiLoeschen }: { readonly beiLoeschen: () => 
         beiLoeschen();
       }}
     >
-      {fragt ? t("abenteuer.paketLoeschenRueckfrage") : t("abenteuer.paketLoeschen")}
+      <Symbol name="loeschen" />
+      <span className="abenteuer-menuezeile-name">
+        {fragt ? t("abenteuer.paketLoeschenRueckfrage") : t("abenteuer.paketLoeschen")}
+      </span>
     </button>
   );
 }

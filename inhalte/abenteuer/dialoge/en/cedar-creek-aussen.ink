@@ -194,7 +194,7 @@ Among the books lie an old chess clock, a well-thumbed chess book and a small wo
 // wieder, wenn {held} den Steg verlässt und wiederkommt, nicht im Stehen (regeln/vorbeilauf.ts).
 === steg_vor_archiv ===
 Ambrose stops and looks across at the dock. He says nothing. #sprecher:erzaehler #schwenk:47,14 #geist:ambrose #pause:2
-Down in the library archive, the box with the years 1850 to 1859 is still waiting. That first, you think. Then the dock. #sprecher:erzaehler #schwenk:held
+Down in the library archive, the box marked “1850” is still waiting. That first, you think. Then the dock. #sprecher:erzaehler #schwenk:held
 -> END
 
 // Befund des Autors 30.11.2026: Im Vorbeigehen beginnt der Abend am Steg von selbst; wer nur zu Rosa
@@ -237,7 +237,7 @@ There you are! It's about to start! #sprecher:mae #stimmung:froh
 // Sternennacht am Steg wieder angeboten, sonst bliebe die Quest offen (19.11.2026).
 Will you help me set it up? The moon first, then we wait until it's properly dark. #sprecher:mae #stimmung:froh
 You find the moon, then the evening star, then Saturn, which in this telescope looks like a button with a hat. Mrs. Okafor pours cocoa from the thermos, twice. #sprecher:erzaehler
-Mae has aimed the telescope, which is taller than she is. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>maeSteg #schwenk:held
+Mae has aimed the telescope, which is taller than she is. #sprecher:erzaehler #musik:aus #geraeusch:grillen #licht:nacht #teilchen:sternschnuppen #uhr:nacht #gehe:held>45,16 #schwenk:held
 Dex has rigged up a red lamp, “so your eyes don't get a fright.” Every few minutes it goes out. #sprecher:erzaehler
 That one's Cassiopeia. It looks like a W. #sprecher:mae #stimmung:laechelt
 And that's the Big Dipper, and that … #sprecher:mae #stimmung:laechelt
@@ -247,10 +247,10 @@ Yes, I do. Otherwise you don't know what you're seeing. #sprecher:mae #stimmung:
     The board is in your backpack, wrapped in its towel. You rest your hand on it. #sprecher:erzaehler
     -> sterne_ambrose ->
 * [Look up]
-    Above the cedars, more stars come out than you have ever seen. #sprecher:erzaehler #bild:sternenhimmel
+    Above the cedars, more stars come out than you have ever seen. #sprecher:erzaehler
 - There! #sprecher:mae #stimmung:froh
 That was a plane. #sprecher:dex #stimmung:laechelt
-Then a streak across the sky, bright and already gone. #sprecher:erzaehler #klang:sternschnuppe #pause
+Then a streak across the sky, bright and already gone. #sprecher:erzaehler #bild:sternenhimmel #klang:sternschnuppe #pause
 Did you make a wish? #sprecher:juno #stimmung:laechelt #musik:nachtstueck
 * [Nod]
 * [Look up]
@@ -381,7 +381,7 @@ Later, you think. But not for much longer. #sprecher:erzaehler
 // Junos Frage und dem Aufbruch; ihr Bild (Schultor) steht dabei zuletzt.
 Weeks have passed since the club match. There are pumpkins on Mrs. Calloway's porch now. Every afternoon she loses to an eight-year-old and is delighted about it. #sprecher:erzaehler #szenenbild:brueckeHerbstVeranda
 In the club room the rain drummed on the window, week after week. Coach Delgado looked over Sam's and Juno's shoulders, game after game. #sprecher:erzaehler #szenenbild:brueckeHerbstClubtraining
-Every morning Juno waved to you from the gate. She hasn't stopped talking about Riverton since. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
+Every morning Juno was already waving to you in front of the school. She hasn't stopped talking about Riverton since. #sprecher:erzaehler #szenenbild:brueckeHerbstSchule
 It's October now. Juno comes toward you with her backpack on. #sprecher:erzaehler #uhr:morgen #licht:tag
 The forest trail to Riverton starts at the dock in Cedar Creek. #sprecher:juno #stimmung:nachdenklich
 I want to see it before they've changed everything. #sprecher:juno #stimmung:nachdenklich
@@ -452,7 +452,7 @@ Something glints in the reeds by the dock, where the water moves the stalks. You
 - (siegeCedarCreekDexPartie > 0 or remisCedarCreekDexPartie > 0) and not maeEingeladen and not nachtImLesesaal:
     // Pfeillücke (24.12.2026): Die Nacht am Steg beginnt erst nach Maes Einladung in der Bibliothek.
     The creek glitters under the dock. #sprecher:erzaehler
-    The girl with the mating patterns is looking for you, apprentice. Over there, with the books. #sprecher:ambrose #stimmung:laechelt
+    The girl with the checkmate patterns is looking for you, apprentice. Over there, with the books. #sprecher:ambrose #stimmung:laechelt
 - else:
     The creek glitters under the dock. {sternennachtGesehen:This is where you counted eleven shooting stars.|You could probably see the stars well from here in the evening.} #sprecher:erzaehler
 }
@@ -589,7 +589,7 @@ Only when {rv_er} looks back at the tablet do you hear Ambrose again. #sprecher:
 === zug_riverton ===
 On the timetable: Cedar Creek to Riverton. The next train will be here in a moment. #sprecher:erzaehler
 * [Take the train to Riverton]
-    {junoDabei():The two of you get|You get} on, and the train jolts into motion. Outside, cedars, the embankment and fields go by. #sprecher:erzaehler #szenenbild:zugRegen
+    {junoDabei():The two of you get|You get} on, and the train jolts into motion. On the way it starts to rain. Outside, cedars, the embankment and fields go by. #sprecher:erzaehler #szenenbild:zugRegen
     ~ reise("riverton.aussen", "bahnhof")
     -> END
 * [Stay a while]
@@ -652,7 +652,7 @@ On the timetable: Cedar Creek to Riverton. The next train will be here in a mome
 // erzählte schon die Zwillinge auf der Bibliothekstreppe. Jetzt spielt sie beim Betreten von Cedar
 // Creek (Eingang der Karte cedarCreek.aussen, orte.json), wo die Zwillinge stehen.
 === ankunft_zu_fuss ===
-The river path ends at the Cedar Creek bus stop. #sprecher:erzaehler
+The river path ends. Ahead of you lies the main street of Cedar Creek. #sprecher:erzaehler
 -> END
 
 // ---------------------------------------------------------------- Zedernpfad nach Maple Falls
@@ -762,8 +762,8 @@ The coach and Sam walk ahead to the library. #sprecher:erzaehler #gehe:coachCeda
 // Stammbank am Platz und liest nachmittags eine Viertelstunde Zeitung in der Bibliothek. Seine
 // Story-Momente (Team kommt, Brief) halten ihn mit fest_wenn an der Haltestelle.
 === kettering_unterwegs ===
-{hierKarte == "cedarCreek.bibliothek":Mr. Kettering stands in the reading room, reading the newspaper back to front.|Mr. Kettering stands beside the bench on the square, eating a sandwich out of wax paper.} #sprecher:erzaehler
-{hierKarte == "cedarCreek.bibliothek":Ten minutes of newspaper. I know the route by heart, the news I don't.|Lunch break. The bus can wait, it's good at that.} #sprecher:kettering #stimmung:laechelt
+{hierKarte == "cedarCreek.bibliothek":Mr. Kettering stands in the reading room, reading the newspaper back to front.|Mr. Kettering stands beside the log bench on the meadow, eating a sandwich out of wax paper.} #sprecher:erzaehler
+{hierKarte == "cedarCreek.bibliothek":Ten minutes of newspaper. I know the route by heart, the news I don't.|Lunch break. Even a bus driver has to eat.} #sprecher:kettering #stimmung:laechelt
 -> END
 
 === kettering_brief ===
@@ -772,14 +772,14 @@ You hold the letter out to Mr. Kettering. He reads the address twice. #sprecher:
 “To Mr. Amos Kettering, Surveyor, Cedar Creek.” That's my great-grandfather. He staked out the route, peg by peg. #sprecher:kettering #stimmung:ueberrascht
 Back then the bends didn't have names yet. #sprecher:kettering #stimmung:laechelt
 He reads, and at the last sentence he laughs, loud and long. #sprecher:erzaehler
-“The gentlemen from the railroad say no coach will ever run on this route. I say: Runs anyway.” #sprecher:kettering #stimmung:lacht
+“The gentlemen from the railroad say no wagon will ever run on this route. I say: It will run anyway.” #sprecher:kettering #stimmung:lacht
 A hundred and sixty years, and he was right. This goes up next to the timetable. #sprecher:kettering #stimmung:froh
 Tell the man at the museum the line is still running. #sprecher:kettering #stimmung:laechelt
 -> bus_zurueck.wahl
 
 === kettering_a ===
 {ketteringAGesehen:
-    Well, fourth board? The bus is waiting, and so am I. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
+    Well, fourth board? I'm right here if you need anything. #sprecher:kettering #stimmung:laechelt #gehe:held>kettering
 - else:
     ~ ketteringAGesehen = true
     The bus driver strokes his gray mustache. #sprecher:erzaehler #gehe:held>kettering
@@ -805,11 +805,11 @@ I'll keep driving it, anyway, as long as they let me. #sprecher:kettering #stimm
 
 === kettering_c ===
 A new timetable hangs at the bus stop. The columns are shorter than they used to be. #sprecher:erzaehler #gehe:held>kettering
-Mr. Kettering glances over at it and says nothing. He nods to you and starts the engine. #sprecher:erzaehler
+Mr. Kettering glances over at it and says nothing. He nods to you and puts his hands in his pockets. #sprecher:erzaehler
 -> bus_zurueck.wahl
 
 === kettering_d ===
-The new timetable has been pasted over. Written on it in ballpoint pen: “Runs anyway.” #sprecher:erzaehler #gehe:held>kettering
+The new timetable has been pasted over. Written on it in ballpoint pen: “Still runs anyway.” #sprecher:erzaehler #gehe:held>kettering
 Thirty-one years. And a few months, but who's counting? #sprecher:kettering #stimmung:laechelt
 {ambroseDa():
     A man who won't give up his route. He would have driven stagecoaches too. #sprecher:ambrose #stimmung:laechelt
@@ -836,7 +836,7 @@ Thirty-one years. And a few months, but who's counting? #sprecher:kettering #sti
 // Erste Begegnung, im Vorbeigehen gegenüber der Bibliothek (bis zum 23.12.2026 Teil der Ankunft).
 === zwillinge_streit ===
 ~ zwillingeStreitOffen = false
-Across from the library, on the sidewalk, stand two children who look exactly alike, chess pieces in their hands and no board. #sprecher:erzaehler
+Across from the library, on the sidewalk, stand two children with the very same face, chess pieces in their hands and no board. #sprecher:erzaehler
 I won! #sprecher:ivy #stimmung:laechelt
 You moved the rook when I wasn't looking! #sprecher:jonah #stimmung:bitter
 You never look! #sprecher:ivy #stimmung:lacht

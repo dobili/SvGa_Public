@@ -109,7 +109,7 @@ VAR versoehnungGesehen = false
 // Erster Blick: aus der VAR, nicht aus dem Besuchszähler; die App beginnt jeden Dialog als neue
 // Geschichte, „tafel == 1“ galt deshalb immer (python -m pipeline.abenteuer.inkbesuche, 17.11.2026).
 {not tafelGesehen: Hinter dem Park hört die Stadt einfach auf. Ein Schild: „Maple Falls, 2 140 Einwohner.“ #sprecher:erzaehler}
-Neben dem Ortsschild steht ein kleiner Holzkasten mit Dach, darin eine Tafel mit Magnetfiguren: „Rätsel am Ortsausgang. Wer es löst, darf gehen. Wer nicht, auch.“ #sprecher:erzaehler
+Unter dem Ortsschild steht eine Blechtafel mit Magnetfiguren: „Rätsel am Ortsausgang. Wer es löst, darf gehen. Wer nicht, auch.“ #sprecher:erzaehler
 {not tafelGesehen and junoDabei():
     Das macht Mr. Pratt. Jeden Monat ein neues – niemand weiß, warum. #sprecher:juno #stimmung:froh
 }
@@ -144,7 +144,7 @@ Neben dem Ortsschild steht ein kleiner Holzkasten mit Dach, darin eine Tafel mit
 // (Weitergehen, nach der Runde oder beim Blick auf die gelöste Tafel); merkt es in junoWegErzaehlt.
 === juno_weg ===
 ~ junoWegErzaehlt = true
-Die Landstraße läuft zwischen Feldern, gerade wie mit dem Lineal gezogen. Der Himmel ist sehr groß. #sprecher:erzaehler
+Die Landstraße läuft in Kurven zwischen den Feldern und dem Fluss. Der Himmel ist sehr groß. #sprecher:erzaehler
 Meine Schwester Carla war drei Jahre im Team. Dann kam das Auto. #sprecher:juno #stimmung:nachdenklich
 Jetzt tut sie, als hätte es sie nie interessiert. #sprecher:juno #stimmung:nachdenklich
 Gegen Mrs. Okafor hat noch niemand aus Maple Falls gewonnen. #sprecher:juno #stimmung:nachdenklich
@@ -315,7 +315,7 @@ Unter dem großen Baum steht eine kleine Holzkiste. Darin klimpern Münzen. #spr
 // Spieltest Akt 1 (7.12.2026, Bündel 3): „Viermal“ auch um 19 Uhr; jetzt schlägt die Uhr nach der
 // Spieluhr (`#klang:turmuhr`, ton/glockenschlag.ts), und der Text nennt keine Zahl.
 ~ schildCedarGesehen = true
-Hier wird es still. Weiter vorn, wo der Pfad beginnt, stehen die ersten Zedern. {junoDabei():Selbst Juno redet leiser.} #sprecher:erzaehler
+Hier wird es still. Neben der Straße stehen die ersten Zedern. {junoDabei():Selbst Juno redet leiser.} #sprecher:erzaehler
 Ein Schild aus Holz: „Cedar Creek. Gegr. 1851.“ #sprecher:erzaehler
 Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag. #sprecher:erzaehler #klang:turmuhr
 -> END
@@ -332,8 +332,8 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
     ~ gatterOffenGesehen = true
     // Plausibilität Akt 1 (11.12.2026): Walt wusste von der Tafel, ohne dass es ihm jemand sagte.
     // Jetzt hängt sein Zettel auch hier, und er fragt.
-    Das Gatter steht einen Spalt offen. Am Pfosten ein Zettel: „Wer die Tafel am Ortsausgang gelöst hat, darf helfen.“ #sprecher:erzaehler
-    Dahinter winkt ein Mann mit oranger Kappe. „Wegen dem Zettel? Die Tafel gelöst?“ Du nickst. „Dann komm rein, Gatter zu.“ #sprecher:erzaehler
+    Der Feldweg führt zum Hof hinauf. Oben zwischen den Kürbissen winkt ein Mann mit oranger Kappe. #sprecher:erzaehler
+    „Wegen dem Zettel am Gatter?“, ruft er. „Die Tafel gelöst?“ Du nickst. „Dann komm rauf!“ #sprecher:erzaehler
     -> END
 - else:
     Das Gatter ist zu. Am Pfosten ein Zettel: „Kühe ausgebüxt. Bin suchen. W. Miller.“ #sprecher:erzaehler
@@ -362,7 +362,7 @@ Von weit vorn, hinter den Bäumen, schlägt eine Uhr, langsam, Schlag um Schlag.
 {wegMapleCedarFinchFallenBestanden: -> flohmarkt_karte}
 {odetteGetroffen: -> flohmarkt_angebot}
 ~ odetteGetroffen = true
-Auf den Tischen liegen Lampen, Kisten und ein Fahrrad ohne Kette. Vor dem Wohnmobil sitzt eine alte Dame auf einem Campingstuhl und lacht. #sprecher:erzaehler #gehe:held>odette
+Auf den Tischen liegen Lampen, Kisten und ein Fahrrad ohne Kette. Neben dem Wohnmobil sitzt eine alte Dame auf einem Campingstuhl und lacht. #sprecher:erzaehler #gehe:held>odette
 Odette Finch. Problemhefte, fünfzig Cent das Stück. #sprecher:odette #stimmung:laechelt
 Aber erst stelle ich dir eine Falle. #sprecher:odette #stimmung:laechelt
 -> flohmarkt_angebot
@@ -390,7 +390,7 @@ Drei Stück hab ich, eine gemeiner als die andere. #sprecher:odette #stimmung:la
 Odette klatscht in die Hände. #sprecher:erzaehler
 Alle drei! Dann bist du genau richtig für meine letzte große Aufgabe. #sprecher:odette #stimmung:froh
 Sie gibt dir einen Plan mit sechzehn leeren Kästchen. #sprecher:erzaehler
-Sechzehn weiße Figuren aus Buchsbaum. Fünfzehn liegen versteckt an den Wegen, unter jeder steht ihr Feld. #sprecher:odette #stimmung:laechelt
+Sechzehn weiße Figuren aus Buchsbaum. Fünfzehn liegen versteckt an den Wegen, unter jeder ist ihr Feld eingebrannt. #sprecher:odette #stimmung:laechelt
 Den König behalte ich, bis du alle hast. #sprecher:odette #stimmung:laechelt
 ~ gibFund("finchKarte")
 Wo eine liegt, hab ich einen Finken hingemalt. Und das Heft nimmst du mit, drei Aufgaben für unterwegs. #sprecher:odette #stimmung:laechelt
@@ -472,15 +472,15 @@ Noch eine? #sprecher:odette #stimmung:laechelt
 
 === seite00 ===
 {seite00Gefunden:
-    Im Graben liegt nur noch Laub. #sprecher:erzaehler
+    Im Gras liegt nichts mehr. #sprecher:erzaehler
     -> END
 }
-Im Graben neben dem Hof steckt ein Blatt Papier, feucht vom Tau. #sprecher:erzaehler
+Im Gras am Straßenrand steckt ein Blatt Papier, ein bisschen feucht. #sprecher:erzaehler
 // Runde 11: Kein Buchverweis (Entscheidung vom 10.11.2026, Befund in 22_Dialogpruefung.md); ein
 // loses Blatt mit einer Stellung. Die Sammlung „buchseiten“ bleibt als Zähler bestehen.
 Eine lose Seite mit einer gezeichneten Stellung. Jemand hat mit Bleistift „Weiß zieht“ darunter geschrieben. #sprecher:erzaehler #brett:fund.seite00
 // Plausibilität Nebenquests (11.12.2026): Der Sammler stempelt jede Seite mit einer festen Anschrift, bevor er sie verliert.
-Am Rand ein kleiner Stempel: „Sammlung W. Finder bitte zum Leuchtturm an den Großen Seen.“ #sprecher:erzaehler
+Am Rand ein kleiner Stempel: „Finder bitte zum Leuchtturm an den Großen Seen.“ #sprecher:erzaehler
 ~ seite00Gefunden = true
 ~ buchseiten = buchseiten + 1
 ~ gibFund("seite00")
@@ -587,7 +587,7 @@ Ich geh nach Hause. Bis nachher! #sprecher:juno #stimmung:froh
 }
 
 === apfelstand_a ===
-Ein Marktstand mit gestreiftem Dach: Äpfel und eine Blechdose mit Schlitz. Niemand verkauft. #sprecher:erzaehler
+Ein Marktstand mit gestreiftem Dach: Äpfel und eine Blechdose mit Schlitz. Verkauft wird nicht, man zahlt selbst. #sprecher:erzaehler
 Auf einem Zettel am Stand steht: „Äpfel 1 Dollar. Sirup 4. Bitte ehrlich.“ #sprecher:erzaehler
 Juno legt einen Dollar in die Dose und nimmt zwei Äpfel. Einen gibt sie dir. #sprecher:erzaehler
 // Spieltest 8.12.2026 abends (Akt 1, Szene 029): Der Stand sprang hier in Adas Dialog, auch wenn
@@ -715,7 +715,7 @@ Und schon läuft sie weiter. #sprecher:erzaehler #gehe:tessa>zurueckPark>rennt>n
 Die Joggerin kommt dir am Fluss entgegen, diesmal ohne Keuchen. #sprecher:erzaehler #gehe:tessaFluss>held>rennt
 Bis zum Steg! Ganz! #sprecher:joggerin #stimmung:froh
 Morgen weiter! #sprecher:joggerin #stimmung:froh
-Sie läuft weiter. Am Steg steht ihre Wasserflasche, wie ein Merkzeichen. #sprecher:erzaehler #gehe:tessaFluss>zurueckLandstrasse>rennt>nebenbei
+Sie läuft weiter und sieht sich nicht um. #sprecher:erzaehler #gehe:tessaFluss>zurueckLandstrasse>rennt>nebenbei
 -> END
 
 === tessa_c ===
@@ -763,8 +763,8 @@ Die Eimer sind leer. Man weiß ja nie, was als Nächstes reinkommt. #sprecher:ad
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === tafel_unterwegs ===
-Mr. Pratt, der Hausmeister, sitzt auf einer Bank am Flussweg und wischt sich Kreide von den Fingern. #sprecher:erzaehler
-Er nickt dir zu. Die Rätseltafel hängt in ihrem Kasten neben dem Ortsschild. #sprecher:erzaehler
+Mr. Pratt, der Hausmeister, sitzt auf einer Bank am Flussweg und sortiert kleine Magnetfiguren in eine Dose. #sprecher:erzaehler
+Er nickt dir zu. Seine Rätseltafel findest du unter dem Ortsschild. #sprecher:erzaehler
 -> END
 
 // Ist Ambrose da und spricht? Nicht nach dem Abschied und nicht zwischen dem Vorwurf in Port Delacroix

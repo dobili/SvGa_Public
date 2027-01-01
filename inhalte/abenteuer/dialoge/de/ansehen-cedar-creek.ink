@@ -42,7 +42,7 @@ VAR versoehnungGesehen = false
     Auf dem Globus hat jemand mit Bleistift ein winziges Kreuz neben Lagos gemalt. #sprecher:erzaehler
 - else:
     ~ angesehenGlobus = true
-    Ein alter Globus mit vergilbten Meeren. Manche Länder darauf gibt es heute nicht mehr. #sprecher:erzaehler
+    Ein alter Globus. Manche Länder darauf gibt es heute nicht mehr. #sprecher:erzaehler
     {ambroseDa():
         Ich suche New Orleans. Da. #sprecher:ambrose #stimmung:froh
         Es ist noch da. #sprecher:ambrose #stimmung:froh
@@ -55,7 +55,7 @@ VAR versoehnungGesehen = false
     Das Schild „Bitte flüstern“ hängt schief. Vielleicht hat jemand zu laut gelacht. #sprecher:erzaehler
 - else:
     ~ angesehenSchildFluestern = true
-    Neben dem Fenster hängt ein kleines Schild: „Bitte flüstern“. #sprecher:erzaehler
+    Vorn am Tresen hängt ein kleines Schild: „Bitte flüstern“. #sprecher:erzaehler
     {ambroseDa():
         Flüstern. Das kann ich. #sprecher:ambrose #stimmung:laechelt
         Mich hörst ohnehin nur du. #sprecher:ambrose #stimmung:laechelt
@@ -133,10 +133,10 @@ VAR versoehnungGesehen = false
 
 === automat ===
 {angesehenAutomat:
-    Im Automaten klemmt seit Wochen eine Kaugummikugel. Mr. Boateng nennt sie „das Denkmal“. #sprecher:erzaehler
+    Im Automaten klemmt seit Wochen eine Dose. Mr. Boateng nennt sie „das Denkmal“. #sprecher:erzaehler
 - else:
     ~ angesehenAutomat = true
-    Ein Automat für Waschpulver und Kaugummi. Eine Kugel Kaugummi kostet eine Münze. #sprecher:erzaehler
+    Ein Automat für Limonade. Eine Dose kostet eine Münze. #sprecher:erzaehler
     {ambroseDa():
         Eine Münze, eine Kugel. Kein Dank, kein Wort, sonderbar. #sprecher:ambrose #stimmung:nachdenklich
     }

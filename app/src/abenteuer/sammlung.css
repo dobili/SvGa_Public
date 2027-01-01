@@ -86,7 +86,9 @@
 }
 
 .abenteuer-sammlung-ort > summary {
+  padding-inline-end: calc(1.176rem + 12px); /* Platz für den Pfeil auch bei großer Schrift */
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--raster);

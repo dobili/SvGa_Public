@@ -149,7 +149,7 @@
 :root[data-app-fassung="spiel"] :is(.update-hinweis, .speicher-hinweis) button:not(.leise) {
   min-height: var(--tippflaeche);
   margin: var(--spiel-pixel);
-  padding: 0 calc(var(--raster) * 2);
+  padding: calc(var(--raster) / 2) calc(var(--raster) * 2);
   border: 0;
   border-radius: 0;
   background: var(--knopf-grund);

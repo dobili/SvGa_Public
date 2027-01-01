@@ -181,6 +181,17 @@ def _app_portraet(app: dict) -> Path:
     return APP / "public" / "gegner" / f"{app['bild']}.svg"
 
 
+def _ohne_zusatz(figur: dict) -> dict:
+    """Die Figur ohne die erlaubten Zusätze ``wenn`` und, nur daneben, ``uhr: true``.
+
+    Warum: Dr. Falk verlässt die Bergstation, solange {rivale} dort allein sein will (Spieltest S5,
+    9.12.2026), und ohne ``uhr`` käme er nie an die Plätze seines Tages (uhrhalt.py, N127).
+    Sonderfall: ``uhr: false`` neben ``wenn`` bleibt stehen und ist damit ein Befund.
+    """
+    mit_uhr = "wenn" in figur and figur.get("uhr") is True
+    return {k: v for k, v in figur.items() if k != "wenn" and not (k == "uhr" and mit_uhr)}
+
+
 def pruefe_bot(e: dict, s: dict, daten: dict, app: dict) -> list[str]:
     """Befunde eines gesetzten Bots gegen die Spieldaten (``daten`` aus ``lade_daten``)."""
     k, befunde = e["bot"], []
@@ -188,14 +199,8 @@ def pruefe_bot(e: dict, s: dict, daten: dict, app: dict) -> list[str]:
         befunde.append(f"{k}: Gegnerprofil fehlt oder weicht ab")
     if s["begegnung"] not in daten["begegnungen"]:
         befunde.append(f"{k}: Begegnung fehlt oder weicht ab")
-    # Eine Bedingung `wenn` darf dazukommen (Dr. Falk verlässt die Bergstation, solange {rivale}
-    # dort allein sein will, Spieltest S5 9.12.2026); alles andere muss passen.
-    # Mit `wenn` gehört `uhr` dazu, sonst käme er nie an die Plätze seines Tages (uhrhalt.py, N127).
-    ohne_wenn = [
-        {k: v for k, v in f.items() if k != "wenn" and not (k == "uhr" and "wenn" in f)}
-        for f in daten["figuren"].get(s["ort"], [])
-    ]
-    if s["figur"] not in ohne_wenn:
+    figuren = [_ohne_zusatz(f) for f in daten["figuren"].get(s["ort"], [])]
+    if s["figur"] not in figuren:
         befunde.append(f"{k}: Figur in orte.json fehlt oder weicht ab")
     schluessel, name = s["name"]
     if daten["texte"].get(schluessel) != name:

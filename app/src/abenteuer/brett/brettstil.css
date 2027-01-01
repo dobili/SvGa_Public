@@ -10,3 +10,9 @@
     0 0 0 7px var(--brettstil-rahmen-aussen),
     4px 4px 0 7px rgb(0 0 0 / 35%);
 }
+
+/* Der Rahmen ragt mit Schatten elf Pixel über das Brett hinaus: Was darunter steht („Schwarz am
+   Zug“), braucht diesen Platz und dazu etwas Luft (Foto des Autors, 28.12.2026). */
+.brettbereich:has(.abenteuer-brettstil) > .brettzeile {
+  margin-top: calc(var(--raster) * 1.5);
+}

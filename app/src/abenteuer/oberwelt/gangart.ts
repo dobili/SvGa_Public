@@ -15,10 +15,11 @@
  * Tempo sind das unter 2 Pixel je Bild, nichts wird übersprungen.
  * Kartenwechsel: Die neue Gangartsteuerung übernimmt Joystick und Umschalttaste, die schon gehalten
  * sind (gehalteneeingabe.ts); sie liest den Joystick dort je Bild, statt ihn sich zu merken.
- * Abhängigkeiten: Phaser (nur Typen), gehalteneeingabe.ts.
+ * Abhängigkeiten: Phaser (nur Typen), gehalteneeingabe.ts, radfahrt.ts.
  */
 import type Phaser from "phaser";
 import { gehaltenerJoystick, merkeJoystickRennen, umschaltGehalten } from "./gehalteneeingabe";
+import { radfaktor } from "./radfahrt";
 
 /** Ab diesem Anteil des Daumenradius rennt der Held (Joystick, joystick.ts). */
 export const RENNEN_AB = 0.8;
@@ -47,6 +48,11 @@ export function gangartZu(ausschlag: number, alt: Gangart): Gangart {
  * `erlaubt` ist false innen; dann bleibt es immer beim Gehen (draußen auch mit Fahrrad erlaubt).
  */
 export class Gangartsteuerung {
+  /**
+   * Bremse (1: keine). Das Lebendschach setzt sie, solange der Held auf dem Rasenbrett ist: langsamer
+   * und ohne Rennen, damit man die Felder trifft (Wunsch des Autors, 28.12.2026, lebendschachgang.ts).
+   */
+  bremse: () => number = () => 1;
   private readonly umschalt: Phaser.Input.Keyboard.Key | null;
 
   /**
@@ -74,7 +80,11 @@ export class Gangartsteuerung {
    */
   rennt(): boolean {
     const kreuz = gehaltenerJoystick().rennen;
-    return this.erlaubt && (kreuz || this.umschalt?.isDown === true || umschaltGehalten());
+    return (
+      this.erlaubt &&
+      this.bremse() >= 1 &&
+      (kreuz || this.umschalt?.isDown === true || umschaltGehalten())
+    );
   }
 
   /**
@@ -85,6 +95,11 @@ export class Gangartsteuerung {
    * schneller (es gibt kein Fahrradbild, darum die Rennbilder).
    */
   faktor(rennfaktor = RENNFAKTOR): number {
-    return this.rennt() ? rennfaktor : 1;
+    return (this.rennt() ? rennfaktor : 1) * this.bremse();
+  }
+
+  /** Faktor auf dem Rad (radfahrt.ts): langsam oder schnell nach dem Ausschlag, mit Bremse. */
+  fahrfaktor(fahrradtempo?: number): number {
+    return radfaktor(this.rennt(), fahrradtempo) * this.bremse();
   }
 }

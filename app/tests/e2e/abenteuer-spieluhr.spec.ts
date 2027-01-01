@@ -1,7 +1,7 @@
 /**
  * Spieluhr und Warten (Wunsch des Autors, 22.11.2026, regeln/spieluhr.ts, oberwelt/useWarten.tsx):
  * Ein neuer Stand beginnt am Morgen (Morgendämmerung, Statisten des Tages vor dem Haus). Im
- * Spielmenü „Warten … bis Nacht“: kurze Abblende, dann ist es 22 Uhr, die Karte ist nachtblau und
+ * Zeitfenster (Sonnenstand antippen) „Warten … bis Nacht“: kurze Abblende, dann ist es 22 Uhr, die Karte ist nachtblau und
  * neu aufgestellt (die Statisten des Tages sind fort), das Tagebuch zeigt die Nacht, der
  * Sonnenstand oben links nennt erst den Morgen, dann die Nacht.
  */
@@ -33,9 +33,9 @@ test("Warten bis Nacht: Nachttönung, andere Statisten, Tagebuch zeigt die Nacht
   await expect(welt).toHaveAttribute("data-statisten", /\w/, { timeout: 20000 });
   const amMorgen = await welt.getAttribute("data-statisten");
 
-  await page.getByTestId("abenteuer-menueknopf").click();
+  await sonne.click();
   const warten = page.getByTestId("abenteuer-warten");
-  await expect(warten.getByTestId("abenteuer-phase")).toHaveText("morgen");
+  await expect(page.getByTestId("abenteuer-uhrzeit")).toHaveAttribute("data-phase", "morgen");
   await warten.locator('button[data-ziel="nacht"]').click();
   await expect(page.getByTestId("abenteuer-warteblende")).toBeVisible();
   await expect(welt).toHaveAttribute("data-stunde", "22", { timeout: 20000 });
@@ -69,7 +69,7 @@ test("1 Stunde warten: Die Uhr geht eine Stunde weiter, niemand steht auf dem He
   await starteMitStand(page, { ...STAND, position, spieluhr: 17 * 60 + 20 });
   const welt = page.getByTestId("abenteuer-welt");
   await expect(welt).toHaveAttribute("data-stunde", "17", { timeout: 20000 });
-  await page.getByTestId("abenteuer-menueknopf").click();
+  await page.getByTestId("abenteuer-sonnenstand").click();
   const warten = page.getByTestId("abenteuer-warten");
   await expect(warten.getByRole("button")).toHaveText([
     "1 Stunde",

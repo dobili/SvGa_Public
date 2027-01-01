@@ -60,7 +60,7 @@ Pawns are easy. They've got no head, just a will to go forward. #sprecher:dunmor
 }
 ~ dunmoreAGesehen = true
 Shavings on the floor, resin in the air. A man in an apron is turning a piece of maple on the lathe. #sprecher:erzaehler
-On the shelf stands a chess set of light and dark wood. One knight is missing. #sprecher:erzaehler
+On the shelf stands a wooden chess set. One knight is missing. #sprecher:erzaehler
 For the club. All done except the horse. #sprecher:dunmore #stimmung:nachdenklich
 The mane won't cooperate. #sprecher:dunmore #stimmung:nachdenklich
 * [“May I watch?”]
@@ -107,7 +107,7 @@ Still needs pieces, though. #sprecher:dunmore #stimmung:nachdenklich
 // dann sagt der Dialog diese kurze Fassung statt der Szene am Platz
 // (app/src/abenteuer/regeln/ortstreue.ts, Prüfung pipeline/abenteuer/ortstreue.py).
 === dunmore_unterwegs ===
-{ablauf == "nacht": Mr. Dunmore is still sitting on his usual bench by the meadow. A knight without a mane pokes out of his apron pocket.|Mr. Dunmore sits outside on a bench, whittling a leftover piece of maple with his pocketknife. Wood curls fall on his shoes.} #sprecher:erzaehler
+{ablauf == "nacht": Mr. Dunmore is still sitting on the log bench by the meadow. A knight without a mane pokes out of his apron pocket.|Mr. Dunmore sits outside on a bench, whittling a leftover piece of maple with his pocketknife. Wood curls fall on his shoes.} #sprecher:erzaehler
 The lathe needs a rest now and then too. I don't, but it does. #sprecher:dunmore #stimmung:laechelt
 -> END
 

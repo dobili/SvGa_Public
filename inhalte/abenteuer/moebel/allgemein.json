@@ -1623,28 +1623,28 @@
       "maske_fein_von_hand": "Kontur (konturkollision_arten.py, 28.11.2026): Platte oder Oberseite in der Draufsicht sperrt ab der Zelle unter der hinteren Kante, man steht nicht hinter der Platte im Möbel"
     },
     "bqParkbank": {
-      "quelle": "spiel/eigene/parkbank_lesbar.png",
-      "quelle_fein": "spiel/eigene/f15/parkbank_lesbar.png",
+      "quelle": "spiel/eigene/parkbank_breit.png",
+      "quelle_fein": "spiel/eigene/f15/parkbank_breit.png",
       "fein": 1.5,
       "sitzkante": 0.69,
-      "breite": 32,
+      "breite": 40,
       "hoehe": 32,
       "kollision": true,
       "art": "bank",
       "blick": "unten",
       "zustand": "neu",
       "stil": "klassisch",
-      "hinweis": "Parkbank mit Lehne, Lattenspalt und Gusseisenbeinen, liest sich auch verkleinert als Bank; Ersatz für mfBank (wirkte bei Maßstab 0,75 wie ein Kasten) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026)",
+      "hinweis": "Parkbank mit Lehne, Lattenspalt und Gusseisenbeinen, liest sich auch verkleinert als Bank; Ersatz für mfBank (wirkte bei Maßstab 0,75 wie ein Kasten) (Gemini, ki-roh/gemini-api_02-12_bildqualitaet, werkzeuge/bildqualitaet_0212.py; Wunsch Kartenblick 2.12.2026); seit 28.12.2026 um ein Viertel breiter, damit zwei Sitzende sie nicht verdecken (Wunsch des Autors)",
       "sortierlinie": 26,
       "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "........",
-        "........",
-        "########",
-        "########",
-        "##....##"
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "##########..",
+        "##########..",
+        "##......##.."
       ],
       "maske_fein_von_hand": "Kontur (konturkollision.py, 28.11.2026): Sitzfläche und Beine ganz, Lehne frei"
     }

@@ -148,6 +148,11 @@ export const FENSTER: readonly Querfenster[] = [
       await zeige("oben");
       await s.getByTestId("abenteuer-menue").evaluate((e) => e.scrollTo(0, e.scrollHeight));
       await zeige("unten");
+      await s.getByTestId("abenteuer-menue-einstellungen").click();
+      await zeige("einstellungen");
+      await s.getByTestId("abenteuer-menue-zurueck").click();
+      await s.getByTestId("abenteuer-menue-hilfe").click();
+      await zeige("hilfe");
       const melden = s.getByTestId("abenteuer-menue-melden");
       if (await melden.isVisible()) {
         await melden.click();

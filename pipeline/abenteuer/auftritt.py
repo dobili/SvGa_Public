@@ -35,6 +35,8 @@ Geprüft wird jeder Dialog von seinem Einstieg auf jeder Karte aus (wie anwesenh
    (Tessa sprang beim Ansprechen weg). Prüfung 2 kennt dort auch „läuft vorbei“, „kommt entgegen“.
    Figuren mit Vorbeilauf (``auftritt.vorbei``) zählen wie Wartende; ihr Merker schlägt um.
 8. **abgang** (7.12.2026, auftritt_vorbei.py): erzählter Abgang ohne ``#gehe`` (Prüfung 8 dort).
+9. **begleiter_poppt** (28.12.2026, auftritt_vorbei.py): Begleitung geht zur Tür hinaus, kein ``#gehe``
+   holt sie zurück, sie stünde nach dem Gespräch plötzlich wieder neben dem Helden.
 
 Jeder Befund ist behoben oder steht mit Grund in ``auftritt_geprueft.GEPRUEFT``. Dauertest:
 pipeline/tests/test_abenteuer_auftritt.py („0 Befunde“). Aufruf:
@@ -49,7 +51,14 @@ from pathlib import Path
 
 from pipeline.abenteuer.anwesenheit import lade_welt
 from pipeline.abenteuer.auftritt_geprueft import GEPRUEFT
-from pipeline.abenteuer.auftritt_vorbei import abgaenge, beamen, erzaehlte, mit_rufnamen, wartet_oder_vorbei
+from pipeline.abenteuer.auftritt_vorbei import (
+    abgaenge,
+    beamen,
+    begleiter_fort,
+    erzaehlte,
+    mit_rufnamen,
+    wartet_oder_vorbei,
+)
 from pipeline.abenteuer.bedingung import erfuellt
 from pipeline.abenteuer.bedingung import variablen as bedingungsvariablen
 from pipeline.abenteuer.figurenort import DATEN, _fluss, lade_orte
@@ -318,11 +327,14 @@ def funde(daten: Path = DATEN) -> list[Fund]:
     # Der Platzhalter des Rivalen (Story-Bibel 5.2a) nennt Victor oder Victoria.
     namen = mit_rufnamen({**lade_welt(daten).namen, "{rivale}": {"victor"}})
     alle = einstiege(daten)
+    begleitung = {o["kennung"]: {b["name"]: b.get("wenn", "") for b in o.get("begleiter", [])} for o in orte}
     einmal: dict[str, Fund] = {}
     for e in alle:
         lage = lagen.get(e.karte)
         if not lage:
             continue
+        gesetzt = set().union(*(gesetzte_variablen(z.text) for z in e.zeilen))
+        bleibt = {n for n, w in begleitung.get(e.ort, {}).items() if not gesetzt & bedingungsvariablen(w)}
         for fund in [
             *_umschlaege(e, lage, angaben),
             *erzaehlte(e, lage, angaben, namen, Fund),
@@ -330,6 +342,7 @@ def funde(daten: Path = DATEN) -> list[Fund]:
             *_sprechen_vorher(e, lage, angaben),
             *beamen(e, lage, angaben, Fund),
             *abgaenge(e, lage, angaben, namen, Fund, gesetzte_variablen, bedingungsvariablen),
+            *begleiter_fort(e, lage, bleibt, _ausgangsart, _gehe_auftraege, Fund),
         ]:
             einmal.setdefault(fund.schluessel, fund)
     for fund in _wartende(alle, lagen, orte):

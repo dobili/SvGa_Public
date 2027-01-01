@@ -32,7 +32,7 @@ import {
 import { Spielfehler } from "../schnittstelle/spielfehler";
 import { mitVersuchen } from "./datenfluss";
 import { ladeDatei } from "./dateiladen";
-import { ladegrund } from "./ladegrund";
+import { istStillstand, ladegrund } from "./ladegrund";
 import { holeVomServer } from "./serverdatei";
 import {
   bisZumFehler,
@@ -158,7 +158,7 @@ export async function ladePaket(fortschritt: Ladefortschritt): Promise<void> {
  * Lädt Dateien eines geladenen Pakets in dessen Cache nach (Ton eines Akts). Ohne
  * geladenes Paket nichts. Ausgabe: true, wenn alle Dateien da sind. Wirft bei Netzfehlern.
  * Mit `trotzFehlern` (Hintergrund, 23.12.2026) hält eine fehlende Datei die übrigen nicht auf:
- * dann false; nur ohne Netz und bei vollem Speicher wirft es weiter.
+ * dann false; nur ohne Netz, bei stummem Server und bei vollem Speicher wirft es weiter.
  */
 export async function ladeNach(
   waehle: (datei: Paketdatei) => boolean,
@@ -183,7 +183,8 @@ export async function ladeNach(
       bisher += bytes;
       melder.melde(Math.min(bisher, gesamt), gesamt);
     }).catch((fehler: unknown) => {
-      if (!trotzFehlern || netzAus() || speicherVoll(fehler)) throw fehler;
+      // Antwortet der Server gar nicht, gleich aufhören: Sonst wartete jede weitere Datei 20 s.
+      if (!trotzFehlern || netzAus() || speicherVoll(fehler) || istStillstand(fehler)) throw fehler;
       gescheitert += 1;
     }),
   ).catch((fehler: unknown) => {

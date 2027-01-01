@@ -782,7 +782,7 @@ Hör ihr zu, sie redet schnell. #sprecher:remy #stimmung:neutral
 // Vorher war der Saal leer, obwohl der Text dort Figuren und Trompete hörte.
 === odile_musikhaus ===
 Miss Odile steht zwischen den Tischen und schließt kurz die Augen. #sprecher:erzaehler
-{~Hör mal. Figuren und eine Trompete. So hat dieses Haus immer geklungen.|Abends gehört der Saal allen. Tagsüber findest du mich in der Turnhalle, da sind die Kinder.} #sprecher:odile #stimmung:laechelt
+{~Hör mal. Figuren und eine Trompete. So hat dieses Haus immer geklungen.|Abends gehört der Saal allen. Tagsüber bin ich in der Turnhalle, da sind die Kinder.} #sprecher:odile #stimmung:laechelt
 -> END
 
 // Tagesablauf mit Leben (16.12.2026): Fassung je Tageszeit, passend zum Platz im Tagesablauf

@@ -197,8 +197,9 @@
     gap: calc(var(--raster) / 2);
   }
 
+  /* Seit dem größeren Abstand unter dem Brett (28.12.2026) fehlten wieder 2 px: Die Frage gibt sie ab. */
   .abenteuer-huelle-aufgaben .trainer-auftrag {
-    padding-block: calc(var(--raster) / 2);
+    padding-block: calc(var(--raster) / 4);
     line-height: 1.25;
   }
 }

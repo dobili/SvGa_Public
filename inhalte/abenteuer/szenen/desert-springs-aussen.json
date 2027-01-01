@@ -604,13 +604,13 @@
     {
       "moebel": "bqParkbank",
       "feld": [30, 31],
-      "versatz": [16, 0],
+      "versatz": [13, 0],
       "massstab": 0.75
     },
     {
       "moebel": "bqParkbank",
       "feld": [34, 31],
-      "versatz": [4, 8],
+      "versatz": [1, 8],
       "massstab": 0.75
     },
     {

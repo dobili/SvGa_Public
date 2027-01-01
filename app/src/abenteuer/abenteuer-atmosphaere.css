@@ -171,6 +171,11 @@ body.abenteuer-mit-kulisse {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
+/* Der Pixelrahmen ragt elf Pixel über das Brett hinaus (brett/brettstil.css): Platz bis zum Text. */
+.abenteuer-grossansicht.abenteuer-brettbeispiel {
+  margin-bottom: calc(var(--raster) * 2.5);
+}
+
 /* Brettbeispiel über der Zeile (dialog/Brettbeispiel.tsx): klein genug, dass Text und Wahlen
    hochkant darunter Platz haben, groß genug für Pfeile auf dem Handy. */
 .abenteuer-brettbeispiel .brett {
@@ -431,39 +436,12 @@ body.abenteuer-mit-kulisse {
   }
 }
 
-/* Die Wahl an einer Bank und im Menü: sechs Knöpfe, hoch zwei nebeneinander. */
-.abenteuer-warteauswahl {
-  z-index: 4;
-  text-align: center;
-}
-
-.abenteuer-wartezeile {
+/* Speichern und Laden nebeneinander (Sicherungsknopf.tsx). */
+.abenteuer-sichern-knoepfe {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--raster);
   margin: var(--raster) 0;
-}
-
-/* Quer ist die Höhe knapp: Drei nebeneinander, sonst lagen „bis Abend“ und „bis Nacht“ bei 568 × 320
-   ohne Hinweis hinter „Doch nicht“ (sechs Knöpfe seit 25.12.2026). */
-@media (orientation: landscape) {
-  .abenteuer-wartezeile {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .bildschirm-abenteuer .abenteuer-wartezeile > button:is(.knopf-haupt, .knopf-zweit) {
-    padding-inline: calc(var(--raster) / 2);
-  }
-}
-
-.abenteuer-warten h3 {
-  margin: var(--raster) 0 0;
-  font-size: var(--groesse-normal, 1rem);
-}
-
-.abenteuer-wartezeit {
-  margin: calc(var(--raster) * 2) 0 0;
-  font-weight: bold;
 }
 
 .abenteuer-tageszeit {

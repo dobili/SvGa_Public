@@ -148,7 +148,7 @@ Du musst lachen. {versoehnungGesehen:Ambrose auch.|Es ist das erste Mal seit der
     - stunde >= 7 and stunde < 9:
         „Papa holt sich noch einen Kaffee“, sagt sie, ohne aufzusehen. „Um neun ist er wieder da.“ #sprecher:erzaehler
     - stunde >= 12 and stunde < 13:
-        „Papa holt sich ein Beignet“, sagt sie, ohne aufzusehen. „Um eins ist er wieder da.“ #sprecher:erzaehler
+        „Papa holt sich ein Beignet“, sagt sie, ohne aufzusehen. „Gegen eins ist er wieder da.“ #sprecher:erzaehler
     }
     -> END
 - ausgangPortDelacroixCeleste == "" or ausgangPortDelacroixCeleste == "abgebrochen": -> celeste_angebot

@@ -63,9 +63,9 @@ VAR versoehnungGesehen = false
     {ersteLektionBesprochen:
         ~ angesehenPizzakarton = true
     }
-    {ersteLektionBesprochen:Ein leerer Pizzakarton auf dem Boden. Ein Stück fehlt, und niemand gibt es zu.|Ein Pizzakarton auf dem Boden, noch zu. Es riecht schon nach Käse.} #sprecher:erzaehler
+    {ersteLektionBesprochen:Der Pizzakarton auf dem Boden ist noch warm. Ein Stück fehlt schon, und niemand gibt es zu.|Ein Pizzakarton auf dem Boden, noch zu. Es riecht schon nach Käse.} #sprecher:erzaehler
     {ersteLektionBesprochen and ambroseDa():
-        Bei uns aß man von Tellern. Und man räumte sie weg. #sprecher:ambrose #stimmung:nachdenklich
+        Bei uns aß man von Tellern. Und am Tisch. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
 -> END
@@ -90,7 +90,7 @@ VAR versoehnungGesehen = false
 === kreidebrett ===
 {
 - lilyGeholfen:
-    Neben dem Kreidebrett ist ein L gemalt, dann noch eins und noch eins, bis zur Ecke. Weiß, schwarz, weiß, schwarz. #sprecher:erzaehler
+    Neben dem Kreidebrett ist ein L gemalt, in Orange, damit es auffällt. #sprecher:erzaehler
     {not angesehenKreidebrett and ambroseDa() and not lilyKreideGesehen:
         ~ angesehenKreidebrett = true
         Neun Felder in einer Reihe. Sie wird es merken, wenn sie so weit ist. #sprecher:ambrose #stimmung:lacht
@@ -175,14 +175,14 @@ VAR versoehnungGesehen = false
 
 === pokalvitrine ===
 {ausgangCapitalArenaFinale == "sieg":
-    Der freie Platz in der Vitrine wartet noch. Auf dem Zettel in Coach Delgados Schrift steht jetzt: „Pokal beim Gravieren“. #sprecher:erzaehler
+    Die Vitrine wartet noch. Auf dem Zettel in Coach Delgados Schrift steht jetzt: „Pokal beim Gravieren“. #sprecher:erzaehler
     -> END
 }
 {angesehenPokalvitrine:
-    Ein Platz in der Vitrine ist leer. Daneben klebt ein Zettel in Coach Delgados Schrift: „Reserviert“. #sprecher:erzaehler
+    Hinter dem Glas ist noch alles leer. Ein Zettel in Coach Delgados Schrift: „Reserviert“. #sprecher:erzaehler
 - else:
     ~ angesehenPokalvitrine = true
-    In der Vitrine stehen zwei Pokale, beide von 1994, darauf „Kreismeister Schach, Schule Maple Falls“. #sprecher:erzaehler
+    Auf der Vitrine stehen zwei Pokale, beide von 1994, darauf „Kreismeister Schach, Schule Maple Falls“. #sprecher:erzaehler
 }
 -> END
 
@@ -200,10 +200,10 @@ VAR versoehnungGesehen = false
 
 === plakat_zaehlen ===
 {angesehenPlakatZaehlen:
-    Unten auf dem Plakat steht klein: Erst zählen, dann schlagen. #sprecher:erzaehler
+    Weiß, Pfeil, Schwarz. Erst zählen, dann schlagen, soll das wohl heißen. #sprecher:erzaehler
 - else:
     ~ angesehenPlakatZaehlen = true
-    Ein handgemaltes Plakat in großen Buchstaben: ERST ZÄHLEN. Darunter ist mit Filzstift eine Trillerpfeife gezeichnet. #sprecher:erzaehler
+    Ein handgemaltes Plakat in großen Buchstaben: ERST ZÄHLEN. Darunter ein weißes und ein schwarzes Kästchen, dazwischen ein Pfeil. #sprecher:erzaehler
     {ambroseDa():
         Gegen dieses Plakat habe ich nichts einzuwenden. Ausnahmsweise. #sprecher:ambrose #stimmung:laechelt
     }

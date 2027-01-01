@@ -573,7 +573,7 @@ And tell me: do people still play? Out there? #sprecher:ambrose #stimmung:still 
 Good. Then not everything is lost. #sprecher:ambrose #stimmung:still
 // Karten als Sammelbilder (Wunsch des Autors, 3.12.2026): Ambrose kann nichts anfassen; er
 // erreicht {held} über ein Bild, das beide vor Augen haben. Die Karte lag bei seinen Sachen.
-He nods toward the boxes. On top lies a yellowed little card: a hand pointing at a knight. #sprecher:erzaehler
+He nods toward the crates. On top lies a yellowed little card: a hand pointing at a knight. #sprecher:erzaehler
 A trading card. We had those in my day too, at every merchant's by the harbor. #sprecher:ambrose #stimmung:laechelt
 I can't touch anything anymore. But a picture we both look at is a door. #sprecher:ambrose #stimmung:nachdenklich #pause
 * [Take the little card]
@@ -682,7 +682,7 @@ I learned it from a lost rook, in front of a full coffeehouse. You'll learn it c
 // Roman, Kapitel 3 (neu): dieselbe Schrift auf Karte und Kisten; Mrs. Whitlock hat das Brett
 // sechzig Jahre abgestaubt und Ambrose nie gehört. Gibt ihm von Anfang an Schuld und Dank.
 - You turn the card over. On the back, in steep handwriting: “Pointer.” #sprecher:erzaehler
-The same handwriting as on the boxes. #sprecher:erzaehler #pause
+The same handwriting as on the crates. #sprecher:erzaehler #pause
 * [“Who lived here? Before us?”]
 * [“Who wrote that?”]
 - Ambrose looks toward the window. Outside, the maple has turned black against the sky. #sprecher:erzaehler #pause:3
@@ -736,7 +736,7 @@ Though I was, admittedly, indisposed for a while. #sprecher:ambrose #stimmung:la
 // Geführte Wege (Wunsch des Autors, 20.11.2026): Die Nacht beginnt im Bett; erst nach den ersten
 // Fragen steht {held} auf und geht zu Ambrose ans Fenster (#stelle, #gehe; oberwelt/gefuehrterweg.ts).
 Night. The house is quiet, all but you. #sprecher:erzaehler #musik:aus #licht:nacht #geraeusch:kuehlschrank #stelle:held>13,8>liegt #uhr:nacht
-The shadows are standing in the wrong places. #sprecher:erzaehler
+The shadows fall in all the wrong places. #sprecher:erzaehler
 The board from the attic sits on the desk in your room. #sprecher:erzaehler #klang:knarren
 Downstairs the fridge hums. From far off comes the rush of the waterfall. #sprecher:erzaehler
 * [“Are you awake?”]
@@ -808,7 +808,7 @@ Whoever writes things down can leaf back. #sprecher:ambrose #stimmung:laechelt
 * [“And you? Did you write your games down?”]
     Every one. On scraps of paper that smelled of coffee and candle wax. #sprecher:ambrose #stimmung:still
     I lost them all. #sprecher:ambrose #stimmung:still
-    Except one. It's standing here on the desk. #sprecher:ambrose #stimmung:still
+    Except one. It's right here on the desk. #sprecher:ambrose #stimmung:still
 * [“She can't read her own handwriting.”]
     Then you'll be her spectacles. That's a job too. #sprecher:ambrose #stimmung:lacht
 - -> END
@@ -837,7 +837,7 @@ I'd have told him about Morphy, and he'd have fallen asleep. #sprecher:ambrose #
 {not (gefundenPavillonspringer or gefundenZahnrad or gefundenMuschelMitLoch or gefundenLeuchtturmlinse): The windowsill is still empty. There's room here for everything you'll find.|You look at everything you've found along the way. The room tells the story of the journey.} #sprecher:erzaehler
 {gefundenPavillonspringer: In front stands the knight from the pavilion, its mane chipped. #sprecher:erzaehler}
 {gefundenZahnrad: Next to it the little gear, dark with old oil. #sprecher:erzaehler}
-{gefundenMuschelMitLoch: The shell with the hole. If you look through it, the whole garden looks round. #sprecher:erzaehler}
+{gefundenMuschelMitLoch: The shell with the hole. If you look through it, the whole street looks round. #sprecher:erzaehler}
 {gefundenLeuchtturmlinse: On the far right, the lens from the lighthouse. It throws a small rainbow onto the wall. #sprecher:erzaehler}
 ~ zeigeFensterbank()
 -> END

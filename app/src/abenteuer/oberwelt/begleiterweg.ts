@@ -8,7 +8,8 @@
  * Jetzt geht ein Begleiter den Weg wie eine Figur (Kachelweg, Laufbild, Blick am Ziel) und bleibt
  * danach dort stehen („gehalten“): Die Folgeschicht lässt ihn in Ruhe, bis das Gespräch endet
  * (gibBegleiterFrei, aus stehAuf in fuehrungsschicht.ts). Geht er in einen Übergang, blendet er aus
- * und am Gesprächsende wieder ein, wenn er dann noch Begleiter ist.
+ * und am Gesprächsende wieder ein, wenn er dann noch Begleiter ist. Holt ihn ein späteres `#gehe`
+ * desselben Gesprächs zurück, tritt er sichtbar aus der Tür (Ghost Town, Befund des Autors 28.12.2026).
  * Abhängigkeiten: Phaser, fuehrungsschicht.ts (Zugang, freiFuer, ziele), gefuehrterweg.ts,
  * figurbilder.ts, geistfigur.ts, heldkoerper.ts, standlage.ts, stehtiefe.ts, wegregister.ts.
  */
@@ -27,6 +28,11 @@ import { reserviere } from "./wegregister";
 
 /** Datenschlüssel am Sprite: Der Begleiter steht, wo ein Weg des Dialogs ihn hingestellt hat. */
 export const GEHALTEN = "gehalten";
+/**
+ * Datenschlüssel: Der Begleiter wartet an einem Platz, auch über Gespräche hinweg (Lebendschach,
+ * lebendschachbegleiter.ts); gibBegleiterFrei lässt ihn dort.
+ */
+export const WARTET = "wartet";
 /** Vorsilbe der Begleiter, die dem Helden folgen (gefolgeschicht.ts). */
 const GEFOLGE = "gefolge:";
 /** Vorsilbe des Geists neben dem Helden (begleiterschicht.ts). */
@@ -35,6 +41,12 @@ const GEIST = "begleiter:";
 const MS_JE_KACHEL = 260;
 /** Ausblenden in einem Übergang (ms). */
 const AUSBLENDEN_MS = 400;
+
+/** War der Begleiter hinausgegangen (unsichtbar im Übergang), tritt er zum neuen Weg wieder hervor. */
+function trittHervor(z: Fuehrungszugang, sprite: Phaser.GameObjects.Sprite): void {
+  if (!sprite.name.startsWith(GEFOLGE) || sprite.alpha > 0) return;
+  z.szene.tweens.add({ targets: sprite, alpha: 1, duration: AUSBLENDEN_MS });
+}
 
 /**
  * Der Sprite eines Begleiters: „gefolge:NAME“ oder ein Geist ohne Körper mit diesem Namen (Ambrose
@@ -118,9 +130,11 @@ export function fuehreBegleiter(z: Fuehrungszugang, auftrag: Wegauftrag): Promis
   if (weg.length > 0) stehtAuf(sprite);
   const ende = weg.at(-1) ?? start;
   const bogen = bogenVon(z, sprite, auftrag.wer);
-  const blick = blickAuf ? blickZu(ende, blickAuf) : null;
+  const amZiel = "feld" in auftrag.ziel ? (auftrag.ziel.blick ?? null) : null;
+  const blick = blickAuf ? blickZu(ende, blickAuf) : amZiel;
   const gibFrei = reserviere(z.szene, sprite, ende);
   const hinaus = istAusgang(z, auftrag.ziel);
+  if (!hinaus) trittHervor(z, sprite);
   return new Promise<void>((fertig) => {
     let vorher: Feld = start;
     const schritte = weg.map((f) => {
@@ -202,6 +216,7 @@ function stehtAuf(sprite: Phaser.GameObjects.Sprite): void {
 export function gibBegleiterFrei(z: Fuehrungszugang): void {
   for (const kind of z.szene.children.list) {
     if (!(kind instanceof Phaser.GameObjects.Sprite) || kind.getData(GEHALTEN) !== true) continue;
+    if (kind.getData(WARTET) === true) continue;
     kind.setData(GEHALTEN, false);
     stehtAuf(kind);
     if (kind.name.startsWith(GEFOLGE)) kind.setAlpha(1);

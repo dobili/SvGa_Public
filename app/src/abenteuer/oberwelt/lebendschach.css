@@ -20,6 +20,11 @@
   pointer-events: none;
 }
 
+/* Im Gespräch zwischen den Zügen weg: Sie lag quer über dem Text des Dialogs (28.12.2026). */
+.abenteuer-lebendschach[data-ruht] {
+  display: none;
+}
+
 .abenteuer-lebendschach p {
   margin: 0;
 }

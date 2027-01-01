@@ -19,7 +19,6 @@ VAR angesehenSchleuseStemmtor = false
 VAR angesehenWohnzimmerFlurtuer = false
 VAR angesehenBergstationPlattformtuer = false
 VAR angesehenBibliothekSeiteneingang = false
-VAR angesehenLandstrasseHolztor = false
 
 === motel_tuer ===
 {angesehenMotelTuer:
@@ -126,15 +125,6 @@ VAR angesehenLandstrasseHolztor = false
 - else:
     ~ angesehenBibliothekSeiteneingang = true
     Der Seiteneingang der Bibliothek. Ein Schild: „Nur für Lieferungen“. #sprecher:erzaehler
-}
--> END
-
-=== landstrasse_holztor ===
-{angesehenLandstrasseHolztor:
-    Das Tor bleibt zu. {kaufGesehen and nadelDesertSprings < 1:Der Wind geht über die Stoppeln.|Der Mais raschelt im Wind.} #sprecher:erzaehler
-- else:
-    ~ angesehenLandstrasseHolztor = true
-    Ein Holztor, mit Draht zugebunden. {kaufGesehen and nadelDesertSprings < 1:Dahinter liegt ein Stoppelfeld.|Dahinter steht der Mais.} #sprecher:erzaehler
 }
 -> END
 

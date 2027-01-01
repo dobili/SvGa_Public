@@ -1489,7 +1489,7 @@
       "fein": 1.5,
       "breite": 112,
       "hoehe": 104,
-      "dach": [[24, 7, 65, 11], [14, 11, 74, 16], [5, 16, 83, 39]],
+      "dach": [[4, 0, 83, 40]],
       "dach_umriss": true,
       "hinweis": "Größer neu gezeichnet (Befund des Autors 1.1.2027: Tür nicht halb so breit wie die Figur, Stellwerk viel zu klein); Tür vorn in der Kanzel, Podest und Treppe rechts (mit KI erstellt)",
       "kollision": true,

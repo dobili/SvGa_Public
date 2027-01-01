@@ -92,6 +92,8 @@ export const BILDMOTIVE: Readonly<Record<string, Motiv>> = {
   "bruecke-ward-schneeschuh": [43, 87],
   "bruecke-weihnachten-kueche": [38, 80],
   "bruecke-weihnachten-stahlbrett": [33, 72],
+  "bruecke-wohnwagen-abend": [20, 68],
+  "bruecke-wohnwagen-spiel": [24, 68],
   "bruecke-zeugnis": [58, 84],
   buchpreis: [8, 72],
   "bus-kanalbruecke": [22, 58],

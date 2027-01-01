@@ -8,26 +8,20 @@
  * Alle Seiten stehen im Dokument, nur die aufgeschlagene ist sichtbar (`hidden`); so finden
  * Vorleser und Suche den ganzen Inhalt, und das Wechseln ist sofort da.
  * Die zuletzt aufgeschlagene Seite bleibt für die Sitzung gemerkt (beim nächsten Öffnen wieder da).
- * „Meine Partien“ (docs/spiel/18, Abschnitt 8): die beendeten Partien des Abenteuers, knapp, mit
- * „Ansehen“ zum Nachspielen in der Hülle und „Besprechen“ mit Ambrose (anbindung/Besprechung.tsx,
- * seit 25.11.2026); der Rückruf sichert vorher die Position des Helden.
+ * „Partien“ (oberwelt/PartienSeite.tsx): der Rückruf sichert vorher die Position des Helden.
  * Tagesrätsel (6.12.2026): „Lösen“ auf der Aufgabenseite schließt das Buch und startet die Runde.
  * „Sammlung“ (Erweiterung K, 5.12.2026): Sammelziele mit Fortschritt (oberwelt/SammlungSeite.tsx),
- * darunter die Erfolge über alle Spielstände (6.12.2026). „Gegner“: die Gegnergalerie mit
+ * dazu die Funde. „Gegner“: die Gegnergalerie mit
  * Revanche (oberwelt/Gegnergalerie.tsx, 6.12.2026).
  * Zielpfeil auf Wunsch (Wunsch des Autors, 19.11.2026): auf der Seite „Aufgaben“ (TagebuchSeiten).
  * Münzen stehen oben unter dem Titel (Wunsch des Autors, 20.11.2026): In der Welt erscheint ihre
  * Anzeige nur noch, wenn sich die Zahl ändert (oberwelt/Muenzanzeige.tsx).
- * Abhängigkeiten: texte/texte.ts, app/blattstapel.ts, anbindung/meinePartien.ts,
- * speicher/speicher.ts (Partien der App), regeln/spieluhr.ts, Tagebuchreiter.tsx, TagebuchSeiten.tsx,
- * SammlungSeite.tsx.
+ * Abhängigkeiten: texte/texte.ts, app/blattstapel.ts, regeln/spieluhr.ts, Tagebuchreiter.tsx, TagebuchSeiten.tsx,
+ * PartienSeite.tsx, SammlungSeite.tsx.
  */
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useZurueckSchliesst } from "../../app/blattstapel";
-import { useSpeicher } from "../../speicher/speicher";
-import { meinePartien } from "../anbindung/meinePartien";
 import type { Spieldaten } from "../daten/laden";
-import { besprechungOffen } from "../regeln/besprechung";
 import { TAGESRAETSEL } from "../regeln/tagesraetsel";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { spielminuteJetzt, spieltag, stundeJetzt } from "../regeln/spieluhr";
@@ -36,15 +30,8 @@ import { tSpiel } from "../texte/texte";
 import { Himmelsbild } from "./Sonnenstand";
 import { Seitensymbol, Tagebuchreiter } from "./Tagebuchreiter";
 import { reiterId, seitenId, TAGEBUCHSEITEN, type Tagebuchseitenname } from "./tagebuchseiten";
-import {
-  AufgabenSeite,
-  ClubsSeite,
-  FundeSeite,
-  GegnerSeite,
-  GeschichteSeite,
-  KartenSeite,
-  NotizenSeite,
-} from "./TagebuchSeiten";
+import { AufgabenSeite, ClubsSeite, GegnerSeite, GeschichteSeite } from "./TagebuchSeiten";
+import { PartienSeite } from "./PartienSeite";
 import { SammlungSeite } from "./SammlungSeite";
 import "../tagebuch.css";
 import "../tagebuchkarten.css";
@@ -101,18 +88,9 @@ export function Tagebuch({
     ),
     geschichte: <GeschichteSeite stand={stand} daten={daten} />,
     clubs: <ClubsSeite stand={stand} daten={daten} />,
-    karten: <KartenSeite stand={stand} daten={daten} />,
     gegner: <GegnerSeite stand={stand} daten={daten} beiRevanche={beiRevanche} />,
-    funde: <FundeSeite stand={stand} daten={daten} />,
     sammlung: <SammlungSeite stand={stand} daten={daten} />,
-    notizen: <NotizenSeite stand={stand} daten={daten} />,
-    partien: (
-      <MeinePartien
-        beiPartie={beiPartie}
-        besprechbar={besprechungOffen(stand.dialogvariablen)}
-        seit={stand.begonnen}
-      />
-    ),
+    partien: <PartienSeite stand={stand} daten={daten} beiPartie={beiPartie} />,
   };
   return (
     <section
@@ -165,70 +143,5 @@ export function Tagebuch({
         {tSpiel("tagebuch.schliessen")}
       </button>
     </section>
-  );
-}
-
-/**
- * Die beendeten Partien des Abenteuers, neueste zuerst, je mit „Ansehen“ und, sobald Ambrose sie
- * angekündigt hat (regeln/besprechung.ts), „Besprechen“ (Partiebesprechung, 25.11.2026); nicht
- * bei Partien mit eigenen Regeln wie Schach960 (besprechbarePartie, 26.11.2026).
- */
-function MeinePartien({
-  beiPartie,
-  besprechbar,
-  seit,
-}: {
-  beiPartie: (id: string, besprechen: boolean) => void;
-  besprechbar: boolean;
-  /** Beginn dieses Spieldurchlaufs (Abenteuerstand.begonnen): nur seine Partien. */
-  seit: string;
-}) {
-  const spiel = useSpeicher((z) => z.daten.spiel);
-  const zeilen = meinePartien(spiel, seit);
-  return (
-    <>
-      <h3>{tSpiel("tagebuch.partien")}</h3>
-      {zeilen.length === 0 ? (
-        <p>{tSpiel("tagebuch.keinePartien")}</p>
-      ) : (
-        <ul className="abenteuer-partienliste" data-testid="abenteuer-meine-partien">
-          {zeilen.map((z) => (
-            <li key={z.id}>
-              <span>
-                {tSpiel("tagebuch.notizPartie", {
-                  gegner: z.gegner,
-                  ausgang: tSpiel(`tagebuch.ausgang.${z.ausgang}`),
-                })}
-                {" · "}
-                {z.zuege === 1
-                  ? tSpiel("tagebuch.partieZug")
-                  : tSpiel("tagebuch.partieZuege", { anzahl: z.zuege })}
-              </span>
-              <span className="abenteuer-partienknoepfe">
-                {besprechbar && z.besprechbar && (
-                  <button
-                    type="button"
-                    className="knopf-zweit"
-                    data-testid="abenteuer-partie-besprechen"
-                    onClick={() => beiPartie(z.id, true)}
-                  >
-                    {tSpiel("tagebuch.partieBesprechen")}
-                  </button>
-                )}
-                {z.nachspielbar && (
-                  <button
-                    type="button"
-                    className="knopf-zweit"
-                    onClick={() => beiPartie(z.id, false)}
-                  >
-                    {tSpiel("tagebuch.partieAnsehen")}
-                  </button>
-                )}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </>
   );
 }

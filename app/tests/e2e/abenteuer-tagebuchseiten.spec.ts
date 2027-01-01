@@ -119,7 +119,7 @@ test("Aufgaben: Hauptquest zuerst, Text vollständig, Erledigtes und ⓘ klappen
   await fertig.locator("summary").click();
   await expect(fertig.locator("li")).toBeVisible();
 
-  await page.getByTestId("abenteuer-tagebuch-reiter-karten").click();
+  await page.getByTestId("abenteuer-tagebuch-reiter-clubs").click();
   const muenzen = page.getByText(texte["tagebuch.muenzenErklaerung"] ?? "", { exact: true });
   await expect(muenzen).toBeHidden();
   await page.getByRole("button", { name: "Erklärung: Meine Hilfskarten" }).click();

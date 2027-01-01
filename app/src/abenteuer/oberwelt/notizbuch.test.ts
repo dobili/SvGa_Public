@@ -29,7 +29,7 @@ describe("Turnierheft", () => {
       protokoll: [{ ergebnis, ort: "mapleFalls", gegner: "mapleFalls.coachDelgado" }],
     };
     const [n] = notizen(mit, []);
-    expect(n?.titel).toContain("verloren");
+    expect(n?.ausgang).toBe("niederlage");
     expect(n?.momente).toEqual([
       "Zug 5…: Z9, besser war Lb5",
       "Zug 11.: Z20, besser war Lb5",

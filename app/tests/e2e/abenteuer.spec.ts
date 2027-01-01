@@ -272,8 +272,9 @@ test("vom Dachboden in die erste Partie und zurück", async ({ page }) => {
   await page.getByTestId("abenteuer-tagebuchknopf").click();
   await page.getByTestId("abenteuer-tagebuch-reiter-partien").click();
   const liste = page.getByTestId("abenteuer-meine-partien");
-  await expect(liste).toContainText("Gegen Ambrose: gewonnen");
-  await expect(liste.getByRole("button", { name: "Ansehen" })).toHaveCount(0);
+  await expect(liste).toContainText("Ambrose");
+  await expect(liste).toContainText("gewonnen · mit Testknopf");
+  await expect(liste.getByRole("button", { name: /^Ansehen/ })).toHaveCount(0);
 });
 
 test("Übergang von vorn: vom Dachboden über die Luke ins Zimmer des Helden", async ({ page }) => {

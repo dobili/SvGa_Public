@@ -19,7 +19,7 @@ const VORSPRUNG = 5;
 /** So viele eigene Züge hintereinander muss er bestehen. */
 const BESTAND = 3;
 /** Vorher bietet Ambrose nichts an; kürzere Partien enden mit Matt oder gehen weiter. */
-const FRUEHESTENS_ZUG = 12;
+export const FRUEHESTENS_ZUG = 12;
 
 /** Vorsprung einer Farbe in Bauerneinheiten, ohne Könige; ungültige Stellung: 0. */
 export function materialvorsprung(fen: string, farbe: Farbe): number {

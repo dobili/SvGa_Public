@@ -314,6 +314,8 @@ var KE_APP = (() => {
   };
 
   // src/abenteuer/oberwelt/sitzrichtung.ts
+  var REIHENFOLGE = ["rechts", "oben", "links", "unten"];
+  var STANDBILD_VORN = REIHENFOLGE.indexOf("unten");
   var VIERTELDREHUNG = Math.PI / 2;
 
   // src/abenteuer/oberwelt/zeichentiefe.ts

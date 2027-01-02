@@ -1904,6 +1904,7 @@
       "maske_fein_von_hand": "Claude 18.12.2026, übernommen 23.12.2026: die unteren vier Feinreihen (Theke am Boden) sperren, der Raum unter dem Dach dahinter bleibt frei für den Verkäufer",
       "maske": [".....", ".....", ".....", "#####"],
       "sortierlinie": 62,
+      "teilbereiche": [{ "rechteck": [0, 0, 80, 43], "sortierlinie": 63 }],
       "quelle_fein": "spiel/eigene/f25/n2312/marktstand_riverton.png",
       "fein": 2.5,
       "beschreibung": "Marktstand mit dunkelblauem Tuch von schräg oben und weißem Wellenrand, tiefe leere Theke für die Körbe (Gemini, Entwurf A des Autors 23.12.2026; vorher fast von vorn gezeichnet)"

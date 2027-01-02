@@ -1,7 +1,7 @@
 /**
  * „Akt N geschafft“ (oberwelt/Aktseite.tsx): erscheint nach dem Aktende, passt auf kleine Handys hoch
- * und quer, auch mit Schrift 150 %, übersteht Neuladen und kommt nach „Weiter“ nicht wieder. Nach Akt 4
- * folgt der Abspann, auch wenn dazwischen neu geladen wurde; schnelles Tippen schließt nichts.
+ * und quer, auch mit Schrift 150 %, übersteht Neuladen und kommt nach „Weiter“ nicht wieder. Nach dem
+ * Epilog kommen Glückwunsch und Abspann, auch wenn dort neu geladen wurde; schnelles Tippen schließt nichts.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { GRUNDSTAND, starteMitStand } from "./abenteuer-affe";
@@ -143,10 +143,16 @@ test("Ein älterer Stand ohne „aktseiten“ zeigt keine Seite rückwirkend", a
 });
 
 const ZEIT4 = "2026-11-20T06:00:00.000Z";
-/** Das Finale ist vorbei, die Seiten von Akt 1 bis 3 waren da. */
+/** Das Finale und der Epilog sind vorbei, die Seiten von Akt 1 bis 3 waren da. */
 const FINALE = {
   ...STAND,
   aktseiten: [1, 2, 3].map((akt) => ({ akt, gezeigt: ZEIT4 })),
+  dialogvariablen: {
+    ...GRUNDSTAND.dialogvariablen,
+    abschiedGesehen: true,
+    epilogGesehen: true,
+    postGesehen: true,
+  },
   quests: [
     ...STAND.quests,
     quest("desertSprings.versoehnung", ZEIT4),
@@ -154,16 +160,18 @@ const FINALE = {
   ],
 };
 
-test("Neuladen auf der Seite von Akt 4 verliert den Abspann nicht", async ({ page }) => {
+test("Glückwunsch und Abspann überstehen ein Neuladen und kommen danach nicht wieder", async ({
+  page,
+}) => {
   await starteMitStand(page, FINALE);
-  const seite = page.getByTestId("abenteuer-aktseite");
   const abspann = page.getByTestId("abenteuer-abspann");
-  await expect(seite).toContainText("Akt 4 geschafft", { timeout: 20_000 });
-  await page.reload();
-  await expect(seite).toBeVisible({ timeout: 30_000 });
-  await seite.getByRole("button", { name: "Weiter" }).click();
-  await expect(abspann).toBeVisible();
-  // Auch auf dem Abspann selbst neu laden.
+  await expect(abspann).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByTestId("abenteuer-aktseite")).toHaveCount(0);
+  const geschafft = page.getByTestId("abenteuer-geschafft");
+  await expect(geschafft).toContainText("Geschafft!");
+  await expect(geschafft).toContainText("Herzlichen Glückwunsch");
+  await expect(geschafft).toContainText("Clubnadeln");
+  if (FOTOS) await page.screenshot({ path: `${FOTOS}/geschafft.png` });
   await page.reload();
   await expect(abspann).toBeVisible({ timeout: 30_000 });
   await abspann.getByRole("button", { name: "Zurück in die Welt" }).click();
@@ -174,21 +182,42 @@ test("Neuladen auf der Seite von Akt 4 verliert den Abspann nicht", async ({ pag
   await expect(abspann).toHaveCount(0);
 });
 
-for (const [name, aktseiten] of [
-  ["mit vier gezeigten Seiten", [1, 2, 3, 4].map((akt) => ({ akt, gezeigt: ZEIT4 }))],
-  ["ohne „aktseiten“ vor dem Epilog", undefined],
+for (const [breite, hoehe, schrift] of [
+  [844, 390, 100],
+  [844, 390, 150],
+  [568, 320, 100],
+  [568, 320, 150],
 ] as const)
-  test(`Ein Stand ${name}, der den Abspann verlor, bekommt ihn`, async ({ page }) => {
-    await starteMitStand(page, { ...FINALE, aktseiten });
-    await expect(page.getByTestId("abenteuer-abspann")).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByTestId("abenteuer-aktseite")).toHaveCount(0);
+  test(`„Geschafft!“ quer ${breite} × ${hoehe}, Schrift ${schrift} %: ganz im Bild`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: breite, height: hoehe });
+    await page.addInitScript(
+      (wert) => window.localStorage.setItem("svga.schriftgroesse", wert),
+      String(schrift),
+    );
+    await starteMitStand(page, FINALE);
+    const titel = page.getByTestId("abenteuer-geschafft").getByRole("heading");
+    await expect(titel).toBeInViewport({ ratio: 1, timeout: 20_000 });
+    // Nicht abgeschnitten: Der Text ist nicht breiter als sein Kasten.
+    expect(await titel.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+    if (FOTOS) await page.screenshot({ path: `${FOTOS}/geschafft-${breite}-${schrift}.png` });
   });
 
-test("Schnelles Tippen auf „Weiter“ überspringt weder Seite noch Abspann", async ({ page }) => {
+test("Zwischen Abschied und Epilog kommt noch kein Abspann", async ({ page }) => {
+  const dialogvariablen = { ...FINALE.dialogvariablen, epilogGesehen: false };
+  await starteMitStand(page, { ...FINALE, dialogvariablen });
+  await expect(page.locator(".abenteuer-steuerkreuz")).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  await expect(page.getByTestId("abenteuer-abspann")).toHaveCount(0);
+  await expect(page.getByTestId("abenteuer-aktseite")).toHaveCount(0);
+});
+
+test("Schnelles Tippen überspringt weder Seite noch Abspann", async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 });
   await starteMitStand(page, FINALE);
-  const seite = page.getByTestId("abenteuer-aktseite");
-  const weiter = seite.getByRole("button", { name: "Weiter" });
+  const seite = page.getByTestId("abenteuer-abspann");
+  const weiter = seite.getByRole("button", { name: "Zurück in die Welt" });
   await expect(weiter).toBeVisible({ timeout: 20_000 });
   const kasten = await weiter.boundingBox();
   if (!kasten) throw new Error("„Weiter“ hat keinen Kasten");
@@ -207,7 +236,7 @@ test("Schnelles Tippen auf „Weiter“ überspringt weder Seite noch Abspann", 
   await expect(seite).toBeVisible();
   await expect(weiter).toBeEnabled();
   await weiter.click();
-  await expect(page.getByTestId("abenteuer-abspann")).toBeVisible();
+  await expect(seite).toHaveCount(0);
 });
 
 // Drei Partien stehen im Verlauf. Zählt eine vierte ohne gespeicherte Stärke, ist der Anfang unbekannt,

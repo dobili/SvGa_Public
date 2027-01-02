@@ -31,7 +31,10 @@ export function useWahlschutz(schritt: object, istWahl: boolean, pause: boolean)
   useEffect(() => {
     if (!aktiv) return;
     const uhr = window.setTimeout(() => setzeFrei(schritt), WAHLSCHUTZ_MS);
-    return () => window.clearTimeout(uhr);
+    return () => {
+      window.clearTimeout(uhr);
+      setzeFrei(null); // wie in schrittschutz.ts: nach dem Aufklappen des Texts von vorn
+    };
   }, [schritt, aktiv]);
   return aktiv && frei !== schritt;
 }

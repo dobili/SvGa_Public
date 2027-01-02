@@ -76,21 +76,53 @@
   outline: 2px solid var(--spiel-gold);
 }
 
-/* Eingeklappt: nur „Weiter“ und der Schalter bleiben. */
-.abenteuer-dialog[data-bildzu="ja"]
-  > :not(.abenteuer-bildschalter, .abenteuer-dialog-weiter, .abenteuer-dialog-abbrechen) {
-  display: none;
+/* Eingeklappt ist das Feld ganz fort (auch gegen display der Querform). */
+.abenteuer-dialog.abenteuer-dialog[hidden] {
+  display: none !important;
+}
+
+/* Nur der Pfeil bleibt, fest unten rechts über dem Bild, mit dunklem Grund für helle Bilder. */
+.abenteuer-bildschalter.abenteuer-bildschalter-zu {
+  position: absolute;
+  right: calc(env(safe-area-inset-right) + var(--raster) * 1.5);
+  bottom: calc(env(safe-area-inset-bottom) + var(--raster) * 1.5);
+  z-index: 3;
+  margin: 0;
+  border-radius: var(--radius);
+  background: rgba(22, 37, 61, 0.7);
 }
 
 @media (orientation: landscape) and (max-height: 600px) {
-  /* Quer steht das Bild neben dem Text: nichts einzuklappen. */
-  .abenteuer-bildschalter {
-    display: none;
+  /* Quer ist das Feld eine Spalte neben dem Bild: Der Schalter steht in ihrer Ecke, Kopf und Text
+     weichen ihm aus. Eingeklappt ist das Bild in voller Höhe ganz zu sehen. */
+  .abenteuer-dialog > .abenteuer-bildschalter {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+  }
+
+  .abenteuer-dialog
+    > .abenteuer-bildschalter
+    ~ :is(.abenteuer-dialog-kopf, .abenteuer-dialog-denkt) {
+    margin-right: calc(44px - var(--raster) * 2);
+  }
+
+  .abenteuer-dialog > .abenteuer-bildschalter + .abenteuer-dialog-text::before {
+    content: "";
+    float: right;
+    width: calc(44px - var(--raster) * 2);
+    height: calc(44px - var(--raster) * 1.5);
   }
 
   .abenteuer-szenenbild img {
     width: calc(100% - var(--textspalte, 0px) - var(--raster) * 2 - env(safe-area-inset-right));
     object-position: 50% 50%;
+  }
+
+  .abenteuer-szenenbild[data-ohnetext="ja"] img {
+    width: 100%;
+    object-fit: contain;
   }
 }
 

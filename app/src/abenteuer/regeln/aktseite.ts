@@ -12,6 +12,7 @@
 import type { Ortdaten, Spieldaten } from "../daten/laden";
 import type { GezeigteAktseite } from "../schnittstelle/aktseiten";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
+import { allePartien } from "./erfolgspartien";
 import { AKTQUESTS } from "./rueckblick";
 import { staerkeschaetzung, zuwachsSeit } from "./staerkeverlauf";
 
@@ -76,17 +77,19 @@ export function fertigeAkte(
 
 /**
  * Die Seite, die noch zu zeigen ist: ein Akt oder ABSPANNSEITE; null: keine.
- * Beispiel: gezeigt Akt 1, abgeschlossen 1 und 2 → 2; alle vier gezeigt → ABSPANNSEITE.
+ * Seit dem 1.1.2027 (Punkt 22 des Autors) hat Akt 4 keine eigene Seite: Nach dem Abschied geht die
+ * Geschichte in Bildern weiter, und erst nach dem Epilog kommen Glückwunsch, Zahlen und Abspann.
+ * Beispiel: gezeigt Akt 1, abgeschlossen 1 und 2 → 2; alle Akte fertig und Epilog gesehen → ABSPANNSEITE.
  * Sonderfall: ältere Stände ohne `aktseiten` → null (mitAltenAktseiten übernimmt sie still).
  */
 export function offeneAktseite(
-  stand: Pick<Abenteuerstand, "quests" | "aktseiten">,
+  stand: Pick<Abenteuerstand, "quests" | "aktseiten" | "dialogvariablen">,
   daten: Questdaten,
 ): number | null {
   const gezeigt = stand.aktseiten;
   if (!gezeigt) return null;
-  const fertig = fertigeAkte(stand, daten);
-  const seiten = fertig.includes(ABSPANNSEITE - 1) ? [...fertig, ABSPANNSEITE] : fertig;
+  const akte = fertigeAkte(stand, daten).filter((akt) => akt < ABSPANNSEITE - 1);
+  const seiten = stand.dialogvariablen.epilogGesehen === true ? [...akte, ABSPANNSEITE] : akte;
   return seiten.find((a) => !gezeigt.some((s) => s.akt === a)) ?? null;
 }
 
@@ -216,5 +219,31 @@ export function aktbilanz(
     },
     spielzeitSekunden: stand.spielzeitSekunden,
     route: route(besucht, daten.orte),
+  };
+}
+
+/** Zahlen für „Geschafft!“ über das ganze Spiel. */
+export interface Gesamtbilanz {
+  readonly nadeln: number;
+  readonly partien: number;
+  readonly aufgaben: number;
+  readonly funde: number;
+  readonly staerke: number | null;
+  readonly spielzeitSekunden: number;
+}
+
+/**
+ * Was im ganzen Spiel zusammenkam (Glückwunsch vor dem Abspann).
+ * Beispiel: 8 Nadeln, 120 Partien, 260 Aufgaben, 30 Funde, Stärke 1450, 31 Stunden.
+ */
+export function gesamtbilanz(stand: Abenteuerstand): Gesamtbilanz {
+  const { nadeln, aufgaben } = zaehle(stand, stand.besuchteOrte);
+  return {
+    nadeln,
+    aufgaben,
+    partien: allePartien(stand).length,
+    funde: stand.funde.length,
+    staerke: staerkeschaetzung(stand)?.jetzt ?? null,
+    spielzeitSekunden: stand.spielzeitSekunden,
   };
 }

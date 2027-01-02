@@ -41,6 +41,10 @@
           "zustaende": {
             "ersterAbendGesehen": "karten/maple-falls-zimmer-brett.json"
           },
+          "eingang": {
+            "dialog": "maple-falls-dachboden.epilog",
+            "wenn": "abschiedGesehen und nicht epilogHinauf und nicht epilogGesehen"
+          },
           "musik_nacht": "musik/maple-falls.nacht.m4a"
         },
         {

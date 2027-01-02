@@ -121,24 +121,45 @@ for (const sprache of ["de", "en"] as const)
     const mitText = await lage();
     expect(mitText.motiv).toBeLessThanOrEqual(mitText.kasten);
 
-    // Einklappen: nur „Weiter“ und der Schalter bleiben; die nächste Zeile zeigt ihren Text wieder.
-    const schalter = page.getByTestId("abenteuer-bildschalter");
-    await schalter.click();
-    await expect(page.locator(".abenteuer-dialog-text")).toBeHidden();
-    await expect(page.locator(".abenteuer-dialog-weiter")).toBeVisible();
-    await page.waitForTimeout(600);
-    await foto("zu");
-    expect((await lage()).kasten).toBeGreaterThan(mitText.kasten + 60);
-    await schalter.click();
-    await expect(page.locator(".abenteuer-dialog-text")).toBeVisible();
-    await schalter.click();
-    await page.locator(".abenteuer-dialog-weiter").click();
-    await expect(page.locator(".abenteuer-dialog-text")).toBeVisible();
+    // Einklappen: Das ganze Feld ist fort, nur der Pfeil bleibt, immer an derselben Stelle.
+    const schalter = page.getByTestId("abenteuer-bildschalter").filter({ visible: true });
+    const klappe = async (format: string) => {
+      const text = (await page.locator(".abenteuer-dialog-text").textContent()) ?? "";
+      await schalter.click();
+      await expect(fenster).toBeHidden();
+      await expect(page.locator(".abenteuer-dialog-weiter")).toBeHidden();
+      await expect(schalter).toHaveCount(1);
+      await expect(schalter).toHaveAccessibleName(sprache === "en" ? "Show text" : "Text zeigen");
+      await expect(schalter).toBeFocused();
+      await page.waitForTimeout(600);
+      await foto(`zu_${format}`);
+      const r = await rechteck(page, ".abenteuer-bildschalter-zu");
+      const schirm = page.viewportSize() ?? { width: 0, height: 0 };
+      expect(r && r.rechts - r.links).toBeGreaterThanOrEqual(44);
+      expect(r && r.unten - r.oben).toBeGreaterThanOrEqual(44);
+      expect(schirm.height - (r?.unten ?? 0)).toBeLessThan(40);
+      expect(schirm.width - (r?.rechts ?? 0)).toBeLessThan(40);
+      // Auch ein Doppeltipp auf den Pfeil zeigt nur den Text und geht nicht weiter.
+      await page.mouse.dblclick(((r?.links ?? 0) + (r?.rechts ?? 0)) / 2, (r?.oben ?? 0) + 22);
+      await expect(fenster).toBeVisible();
+      await expect(page.locator(".abenteuer-dialog-text")).toHaveText(text);
+    };
+    await klappe("hoch");
+    // Tastatur: Danach liegt der Fokus auf „Weiter“, und die nächste Zeile zeigt ihren Text.
+    await schalter.press("Enter");
+    await expect(fenster).toBeHidden();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".abenteuer-dialog-weiter")).toBeFocused();
+    await page.waitForTimeout(400);
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".abenteuer-dialog-text")).not.toContainText(satz);
+    await expect(fenster).toBeVisible();
 
-    // Quer steht das Bild neben dem Text: kein Schalter, keine Verschiebung.
+    // Quer steht das Bild neben dem Text: keine Verschiebung, eingeklappt ist es ganz zu sehen.
     await page.setViewportSize({ width: 844, height: 390 });
-    await expect(schalter).toBeHidden();
+    await page.waitForTimeout(600);
     await foto("quer");
+    await klappe("quer");
     await expect(page.getByTestId("abenteuer-szenenbild")).toHaveAttribute(
       "style",
       /bildhub: ?0px/,
@@ -194,6 +215,8 @@ test("Große Schrift bei 320 px: Im ganzen Gespräch bricht kein Wort, nichts is
   for (let i = 0; i < 30 && !gefluestert; i += 1) {
     await expect(knoepfe.first()).toBeEnabled({ timeout: 15000 });
     await page.waitForTimeout(400);
+    // N177: Der Fokus liegt auf „Weiter“ oder der ersten Antwort, nie auf „Überspringen“.
+    await expect(knoepfe.first()).toBeFocused();
     gefluestert = await page.getByTestId("abenteuer-fluestern").isVisible();
     // Während des Überspringens steht dort das kürzere „Anhalten“, daneben bleibt mehr Platz.
     for (const wort of ["Überspringen", "Anhalten"]) {

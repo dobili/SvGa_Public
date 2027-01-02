@@ -621,7 +621,7 @@ There is still time until Saturday. Juno will surely know how to get to Ironwood
 // Einstiegs: mapleFalls.post.
 === post_nach_epilog ===
 ~ postGesehen = true
-Mom has put a stack of mail on the table, held together with a rubber band. Letters, cards, a flyer from the hardware store in Riverton. #sprecher:erzaehler
+Mom takes a stack of mail from the table, held together with a rubber band, and holds it out to you. Letters, cards, a flyer from the hardware store in Riverton. #sprecher:erzaehler #szenenbild:mamaPost #stelle:held>17,8
 A year of mail. I didn't open anything. It's all for you. #sprecher:mutter #stimmung:laechelt
 I didn't know what was important. With you, you never know. #sprecher:mutter #stimmung:lacht
 * [Pull off the rubber band]
@@ -630,7 +630,7 @@ I didn't know what was important. With you, you never know. #sprecher:mutter #st
 === post_brief_pruitt ===
 {steinAuftragGesehen: -> post_brief_pruitt_bekannt}
 ~ briefPruittGelesen = true
-On top, an envelope addressed in pencil. The stamp is crooked, and the return address just says: Ghost Town. #sprecher:erzaehler
+On top, an envelope addressed in pencil. The stamp is crooked, and the return address just says: Ghost Town. #sprecher:erzaehler #szenenbild:aus
 From Mr. Pruitt? The one with the beans? Juno left him our address. #sprecher:mutter #stimmung:ueberrascht
 One sheet, one line: “I am the population. I need a name. Pruitt.” #sprecher:erzaehler
 // Plausibilität Nebenquests (11.12.2026): Die Post kommt nach dem Epilog; Mama war mit in Ghost Town und kennt Pruitt. Die Adresse hat Juno ihm dagelassen.
@@ -638,7 +638,7 @@ For the stone by the fence, I suppose. Go back if you can. #sprecher:mutter #sti
 -> post_brief_rivale
 
 === post_brief_pruitt_bekannt ===
-On top, an envelope from Ghost Town, in pencil. So Mr. Pruitt wrote to you before you went there. #sprecher:erzaehler
+On top, an envelope from Ghost Town, in pencil. So Mr. Pruitt wrote to you before you went there. #sprecher:erzaehler #szenenbild:aus
 -> post_brief_rivale
 
 === post_brief_rivale ===
@@ -729,4 +729,5 @@ And Lily wants to know if there's chess again tomorrow. She has already pushed h
     Then I'll tell her. #sprecher:mutter #stimmung:laechelt
 * [Put the letters in your pocket]
     You put the letters in your pocket. You put {rivale}'s card on top. #sprecher:erzaehler
-- -> END
+- And now out with you. They're waiting for you out there. #sprecher:mutter #stimmung:lacht
+-> END

@@ -148,7 +148,7 @@ export function Dialog({
   const szene = letzteZeile?.art === "zeile" ? szenenbildpfad(letzteZeile.zeile.tags) : null;
   const erzaehlbild = useErzaehlbild(szene, schritt, springt);
   const buehne = buehneWartet || fahrt.laeuft || (mitFahrzeug && gespielt !== letzteZeile);
-  const wartet = pausiert || buehne || erzaehlbild.frei;
+  const wartet = pausiert || buehne || erzaehlbild.frei || erzaehlbild.zu;
   const fenster = useRef<HTMLElement>(null);
   const geister = useGeistsprecher();
   // Wer in diesem Gespräch schon gesprochen hat: Nach einer anderen Figur flüstert der Geist.
@@ -226,7 +226,7 @@ export function Dialog({
     springt,
     setzeSpringt,
     schritt,
-    gesperrt: buehne,
+    gesperrt: buehne || erzaehlbild.zu,
     weiter,
     waehle,
   });
@@ -278,7 +278,7 @@ export function Dialog({
         data-rest={rest ? "ja" : undefined}
         data-fest={fest ? "ja" : undefined}
         data-bildfrei={erzaehlbild.frei ? "ja" : undefined}
-        data-bildzu={erzaehlbild.zu ? "ja" : undefined}
+        hidden={erzaehlbild.zu}
         role="dialog"
         aria-label={
           sprecher !== ERZAEHLER ? tSpiel(`figur.${sprecher}.name`) : tSpiel("dialog.titel")
@@ -287,7 +287,7 @@ export function Dialog({
         data-testid="abenteuer-dialog"
         onClick={fahrt.laeuft ? fahrt.springe : undefined}
       >
-        {szene && <Bildschalter zu={erzaehlbild.zu} beiKlick={erzaehlbild.klappe} />}
+        {szene && <Bildschalter zu={false} beiKlick={erzaehlbild.klappe} />}
         {bild && <Grossansicht pfad={bild} />}
         {brett &&
           !bild &&
@@ -394,6 +394,7 @@ export function Dialog({
           </button>
         )}
       </section>
+      {erzaehlbild.zu && <Bildschalter zu beiKlick={erzaehlbild.klappe} />}
     </>
   );
 }

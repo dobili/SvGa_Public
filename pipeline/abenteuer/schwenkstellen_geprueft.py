@@ -250,7 +250,7 @@ STELLEN: dict[str, tuple[str, ...]] = {
         "maple-falls-aussen:Caleb sagt eine Weile", "maple-falls-aussen:Lily zieht Caleb am",
         "maple-falls-aussen:Caleb starrt auf das", "maple-falls-aussen:Caleb grinst. „Siehst",
         "maple-falls-aussen:Lily rutscht am Kreidebrett", "maple-falls-aussen:Im zwölften Zug zieht",
-        "maple-falls-wohnzimmer:Mama hat einen Stapel", "maple-falls-wohnzimmer:Mama dreht die Karte",
+        "maple-falls-wohnzimmer:Mama dreht die Karte",
         "desert-springs-aussen:An der Tankstelle steht ein",
         "desert-springs-garage:In der Garage ist es still.",
         "desert-springs-garage:Mira zieht die Hand zurück", "ironwood-kantine:Am Tisch am Fenster ist ein",

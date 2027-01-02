@@ -120,6 +120,9 @@ GEPRUEFT: dict[str, str] = {
     "ohne_ort:weg-silicon-delacroix.rueckfahrt@siliconBay.hafen": (
         "Die nächste Zeile nennt die Glastürme von Silicon Bay, dort legt die Fähre an"
     ),
+    "ohne_ort:capital-arena-aussen.abschied_ende@mapleFalls.zimmer": (
+        "Heimkehr vor eurem Haus; die Reise führt ins Zimmer darin, und der Eingang erzählt gleich weiter"
+    ),
     "ort:maple-falls-dachboden.epilog@mapleFalls.dachboden": (
         "Der Epilog blendet kurz zu Frau Lin in Silicon Bay; {held} steht zu Hause und wählt den Dachboden"
     ),

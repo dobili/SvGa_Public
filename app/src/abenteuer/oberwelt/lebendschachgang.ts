@@ -3,13 +3,15 @@
  * damit man die Felder besser trifft“). Solange eine Aufführung läuft, gilt auf dem Brett:
  * - langsamer (BRETT_TEMPO), ohne Rennen (gangart.ts, `bremse`), auch noch ein Feld neben dem Brett:
  *   Sonst rannte er mit vollem Ausschlag sofort los, wenn er am Rand (h7) knapp zu weit ging.
- * - Lässt der Spieler los, rückt der Held sanft auf die Feldmitte: Man sieht, wo er steht.
+ * - Lässt der Spieler los, rückt der Held sanft auf die Feldmitte: Man sieht, wo er steht. Ist er
+ *   nah an seinem Zielfeld, rückt er dorthin (Befund 32 des Autors, 1.1.2027).
+ * - Ein Tipp auf das Zielfeld führt ihn ebenfalls hin (holeTipp; lebendschachlauf.ts ruft `halte`).
  * - Das Feld unter ihm hat einen dünnen hellen Rahmen (lebendschachschicht.ts, zeigeStandfeld).
  * - Betritt er sein Zielfeld, geht er bis zur Mitte und hält an (Feldhalt), bis der Daumen loslässt,
  *   mindestens aber HALT_MS (Fund N139: Wer länger drückte, stand ein Feld weiter). Vorher lief er oft ein Feld zu weit und bekam beim nächsten Zug die Korrektur.
  * Rolle im Gesamtbild: lebendschachlauf.ts legt den Gang an und räumt ihn ab.
- * Abhängigkeiten: Phaser, fuehrungsschicht.ts, gehalteneeingabe.ts, heldfuehrung.ts, heldkoerper.ts, standlage.ts,
- * regeln/lebendschachwarten.ts (aufDemBrett).
+ * Abhängigkeiten: Phaser, fuehrungsschicht.ts, gehalteneeingabe.ts, heldfuehrung.ts,
+ * lebendschachstand.ts, regeln/lebendschachwarten.ts (aufDemBrett).
  */
 import Phaser from "phaser";
 import type { Auffuehrung, Kartenfeld } from "../regeln/lebendschach";
@@ -18,8 +20,7 @@ import { blickZu } from "./gefuehrterweg";
 import type { Fuehrungszugang } from "./fuehrungsschicht";
 import { Heldfuehrung, type Fuehrungsschritt, type Gefuehrter } from "./heldfuehrung";
 import { richtungGedrueckt } from "./gehalteneeingabe";
-import { fusskachel } from "./heldkoerper";
-import { punktAuf } from "./standlage";
+import { brettfeld, getroffen, nahAm, standpunkt, type Punkt } from "./lebendschachstand";
 
 /** Tempo auf dem Brett, Anteil am normalen Gehen. */
 export const BRETT_TEMPO = 0.6;
@@ -29,6 +30,10 @@ const BREMSRAND = 1;
 const EINRAST_TEMPO = 40;
 /** So lange hält er auf seinem Zielfeld mindestens an (ms); danach, bis der Spieler loslässt. */
 export const HALT_MS = 450;
+/** Ein Tipp gilt so lange (ms): Tipps während eines Gesprächs schicken ihn danach nicht los. */
+const TIPP_MS = 500;
+/** So lange ohne Schritt (ms) gilt eine Führung als abgelöst (etwa durch ein Gespräch). */
+const ABGELOEST_MS = 300;
 const MS_JE_SEKUNDE = 1000;
 
 /** Die Bremse der Szene (gangart.ts); szene.ts hat sie als `gangart`. */
@@ -45,6 +50,7 @@ export function rueckeZu(ist: number, soll: number, weite: number): number {
 export class Feldhalt extends Heldfuehrung {
   private rest = HALT_MS;
   private da = false;
+  private zuletzt = performance.now();
 
   /** Eingaben: Punkt und Feld des Ziels, Blick des letzten Schritts, `los` am Ende des Halts. */
   constructor(
@@ -57,7 +63,14 @@ export class Feldhalt extends Heldfuehrung {
     super([{ ...punkt, blick }], { ...feld, blick }, () => undefined);
   }
 
+  /** Führt sie den Helden noch auf dieses Feld? */
+  fuehrtNach(f: Kartenfeld): boolean {
+    const aktiv = performance.now() - this.zuletzt < ABGELOEST_MS;
+    return aktiv && this.ziel?.x === f.x && this.ziel.y === f.y;
+  }
+
   override schritt(held: Gefuehrter, tempo: number, deltaMs: number): Fuehrungsschritt | null {
+    this.zuletzt = performance.now();
     if (!this.da) {
       const schritt = super.schritt(held, tempo, deltaMs);
       this.da = schritt === null;
@@ -71,6 +84,11 @@ export class Feldhalt extends Heldfuehrung {
 
 /** Der Gang des Helden während einer Aufführung. */
 export class Brettgang {
+  /** Das Zielfeld, solange der Held am Zug ist. */
+  private ziel: Kartenfeld | null = null;
+  private halt: Feldhalt | null = null;
+  private tipp: { readonly punkt: Punkt; readonly zeit: number } | null = null;
+
   constructor(
     private readonly z: Fuehrungszugang,
     private readonly a: Auffuehrung,
@@ -79,10 +97,29 @@ export class Brettgang {
   ) {
     gangart.bremse = () => (aufDemBrett(this.a, this.feld(), BREMSRAND) ? BRETT_TEMPO : 1);
     z.szene.events.on(Phaser.Scenes.Events.UPDATE, this.schritt);
+    z.szene.input.on(Phaser.Input.Events.POINTER_DOWN, this.tippe);
+  }
+
+  private readonly tippe = (zeiger: Phaser.Input.Pointer): void => {
+    const punkt = this.z.szene.cameras.main.getWorldPoint(zeiger.x, zeiger.y);
+    this.tipp = { punkt, zeit: performance.now() };
+  };
+
+  /** Der Held ist am Zug und soll auf dieses Feld; null, wenn nicht. */
+  setzeZiel(ziel: Kartenfeld | null): void {
+    this.ziel = ziel;
+  }
+
+  /** Hat der Spieler eben auf das Zielfeld getippt? Jeder Tipp zählt einmal. */
+  holeTipp(): boolean {
+    const t = this.tipp;
+    this.tipp = null;
+    if (!t || !this.ziel || performance.now() - t.zeit > TIPP_MS) return false;
+    return getroffen(t.punkt, this.ziel, this.z.kachel);
   }
 
   private feld(): Kartenfeld {
-    return fusskachel(this.z.held, this.z.kachel);
+    return brettfeld(this.z.held, this.z.kachel);
   }
 
   /** Je Bild: Rahmen unter dem Helden; steht er, sanft auf die Feldmitte. */
@@ -94,23 +131,33 @@ export class Brettgang {
     const koerper = held.body;
     if (!drauf || !(koerper instanceof Phaser.Physics.Arcade.Body)) return;
     if (koerper.velocity.lengthSq() > 0) return;
-    const mitte = punktAuf(this.z.weg ?? this.z.frei, feld, this.z.kachel);
+    const nah = this.ziel && nahAm(held, this.ziel, this.z.kachel) ? this.ziel : feld;
+    const mitte = standpunkt(nah, this.z.kachel);
     const weite = (EINRAST_TEMPO * delta) / MS_JE_SEKUNDE;
     const [x, y] = [rueckeZu(held.x, mitte.x, weite), rueckeZu(held.y, mitte.y, weite)];
     if (x !== held.x || y !== held.y) held.setPosition(x, y);
   };
 
-  /** Der Held hat sein Zielfeld betreten: bis zur Mitte und kurz halten. `von`: Feld davor. */
+  /**
+   * Führt den Helden auf die Mitte seines Zielfelds und hält dort kurz; ist er schon auf dem Weg,
+   * geschieht nichts. `von`: Feld davor (Blickrichtung).
+   */
   halte(ziel: Kartenfeld, von: Kartenfeld): void {
-    const punkt = punktAuf(this.z.weg ?? this.z.frei, ziel, this.z.kachel);
+    if (this.halt?.fuehrtNach(ziel)) return;
     const blick = blickZu(von, ziel) ?? "unten";
-    this.z.setzeFuehrung(new Feldhalt(punkt, ziel, blick, () => this.z.setzeFuehrung(null)));
+    const los = () => {
+      this.halt = null;
+      this.z.setzeFuehrung(null);
+    };
+    this.halt = new Feldhalt(standpunkt(ziel, this.z.kachel), ziel, blick, los);
+    this.z.setzeFuehrung(this.halt);
   }
 
   /** Ende der Aufführung: normales Tempo, kein Rahmen. */
   entferne(): void {
     this.gangart.bremse = () => 1;
     this.z.szene.events.off(Phaser.Scenes.Events.UPDATE, this.schritt);
+    this.z.szene.input.off(Phaser.Input.Events.POINTER_DOWN, this.tippe);
     this.zeigeStandfeld(null);
   }
 }

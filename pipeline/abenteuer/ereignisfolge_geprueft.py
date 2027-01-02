@@ -231,6 +231,8 @@ GEPRUEFT: dict[str, str] = {
 
 # Szenenbild und Knoten → Grund (Schlüssel ohne „bild_nach_ansprechen:“).
 BILDER: dict[str, str] = {
+    "endeClubraum:maple-falls-dachboden.epilog@mapleFalls.zimmer": EINGANG,
+    "mamaPost:maple-falls-wohnzimmer.post_nach_epilog@mapleFalls.wohnzimmer": EINGANG,
     "sammlungWanderer:capital-arena-aussen.wanderer_buch@capitalArena.aussen": KEIN_SPRUNG,
     "brueckeBachSteine:cedar-creek-aussen.ende_akt1@cedarCreek.aussen": GEWOLLT,
     "zugWueste:desert-springs-aussen.bahnhof_ende@desertSprings.aussen": EINGANG,

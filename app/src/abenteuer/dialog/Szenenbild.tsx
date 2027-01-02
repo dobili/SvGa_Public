@@ -44,11 +44,12 @@ function useBildhub(
       const oben = k.getBoundingClientRect().top - a.top;
       // Nicht am Bild gemessen: Es lädt oft erst nach der ersten Messung (Gespräch beginnt quer).
       const daneben = window.matchMedia(NEBEN_DEM_TEXT).matches;
-      const neu = daneben ? 0 : bildhub(pfad, { breite: a.width, hoehe: a.height, kasten: oben });
+      // Eingeklappt ist der Kasten fort: Das Bild steht ganz da.
+      const neu =
+        daneben || zu ? 0 : bildhub(pfad, { breite: a.width, hoehe: a.height, kasten: oben });
       const bild = `${pfad} ${a.width} ${a.height}`;
       // Unter demselben Bild nicht zurück: Sonst wanderte es mit jeder Zeile auf und ab. Nur wenn der
       // Kasten so klein wird, dass unter dem Bild eine Lücke stünde, sinkt es bis an seine Oberkante.
-      // Eingeklappt zählt der kleine Kasten, damit das ganze Motiv zu sehen ist.
       const ohneLuecke = Math.round(a.height - oben);
       setzeLage((alt) => ({
         bild,
@@ -103,6 +104,7 @@ export function Szenenbild({
         data-testid="abenteuer-szenenbild"
         data-szenenbild={gezeigt}
         data-zustand={blendetAus ? "aus" : "an"}
+        data-ohnetext={ablauf?.zu ? "ja" : undefined}
         aria-hidden="true"
         style={stil as CSSProperties}
       >

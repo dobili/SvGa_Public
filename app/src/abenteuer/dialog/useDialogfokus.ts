@@ -14,6 +14,9 @@ import { useEffect, type RefObject } from "react";
 /** Elemente, deren Fokus der Dialog nicht stiehlt: Eingabefelder. */
 const FOKUS_BEHALTEN = "input, textarea, select";
 
+/** „Weiter“ und die Wahlen; nicht Schalter am Bild, „Überspringen“ und „Abbrechen“, die davor stehen (N177). */
+const BEDIENBAR = ":is(.abenteuer-dialog-weiter, .abenteuer-dialog-wahlen button):not(:disabled)";
+
 /** Darf der Dialog den Fokus nehmen? Nicht, wenn er schon drin ist oder ein Feld ihn hat. */
 function darfFokussieren(fenster: HTMLElement): boolean {
   const aktiv = document.activeElement;
@@ -37,8 +40,6 @@ export function useDialogfokus(
   useEffect(() => {
     const element = fenster.current;
     if (!element || !darfFokussieren(element)) return;
-    element
-      .querySelector<HTMLButtonElement>("button:not(:disabled)")
-      ?.focus({ preventScroll: true });
+    element.querySelector<HTMLButtonElement>(BEDIENBAR)?.focus({ preventScroll: true });
   }, [fenster, schritt, zeile, wartet]);
 }

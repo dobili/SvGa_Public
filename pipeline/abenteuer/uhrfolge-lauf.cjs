@@ -88,6 +88,7 @@ const GEPRUEFT = {
   // Wer nachts zur Arena kommt, wartet vor der Tür bis zum Morgen (halle_betreten, nach stunde); dieser
   // Lauf setzt stunde nicht und steht deshalb noch auf der Nacht davor.
   "sprung|capital-arena-halle.pause_nach_runde2": "Morgen an der Hallentür nach stunde",
+  "zeitwort|maple-falls-dachboden.rueckschau": "Erinnerung am Schreibtisch, es vergeht keine Zeit",
   "zeitwort|jahrmarkt.riesenrad": "allgemein („Am Abend leuchten …“), eine von drei Beschreibungen",
   // Die Hochebene ist ein Abstecher (13_Wegenetz); der Diplomtag ist ein abgeschlossener Morgen
   // (#uhr:morgen, „Über Nacht haben sie …“) und passt vor oder nach dem Abschied.

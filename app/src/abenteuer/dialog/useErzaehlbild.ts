@@ -6,7 +6,8 @@
  * zeigt ihn sofort. Außerdem lässt er sich einklappen, um das ganze Motiv anzusehen.
  * Solange das Bild frei steht, zählt es wie eine Pause: „Weiter“ und Antworten nehmen nichts an, und
  * der Schutz gegen Doppeltipps beginnt erst mit dem Text. Beim Überspringen entfällt die Wartezeit.
- * Eingeklappt gilt nur für diese Zeile: Die nächste zeigt ihren Text wieder, sonst läse ihn niemand.
+ * Eingeklappt ist das ganze Feld fort und das Gespräch wartet.
+ * Das gilt nur für diese Zeile: Die nächste zeigt ihren Text wieder, sonst läse ihn niemand.
  * Rolle im Gesamtbild: Hook für dialog/Dialog.tsx. Abhängigkeiten: keine.
  */
 import { useCallback, useEffect, useState } from "react";

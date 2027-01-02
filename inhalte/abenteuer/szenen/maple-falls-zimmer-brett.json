@@ -79,7 +79,8 @@
     },
     {
       "moebel": "mf4Karton",
-      "feld": [8, 9]
+      "feld": [8, 9],
+      "wenn": "nicht abschiedGesehen"
     },
     {
       "moebel": "mf4KartonBreit",

@@ -48,6 +48,9 @@ LICHTWECHSEL = re.compile(r"#licht:(abend|nacht|tag)\b")
 
 # (Datei, Anfang des Textes): Grund, warum hier keine Uhr gesetzt wird.
 GEPRUEFT = {
+    ("maple-falls-dachboden.ink", "Am Morgen hängt in der Birch Lane ein Bettlaken"): (
+        "Rückschau am Schreibtisch: Der Held denkt an die Heimkehr zurück, es vergeht keine Zeit"
+    ),
     ("port-delacroix-werkstatt.ink", "„Papa holt sich ein Beignet“"): (
         "kommt nur zwischen 12 und 13 Uhr (stunde); „um eins“ ist die Rückkehr des Vaters, kein Zeitsprung"
     ),

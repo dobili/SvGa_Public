@@ -1,8 +1,8 @@
 /**
- * Der kleine Schalter am Textkasten über einem Erzählbild: klappt den Text weg und wieder her.
+ * Der kleine Schalter zu einem Erzählbild: klappt den Text weg und wieder her.
  *
- * Nur hochkant zu sehen (szenenbild.css): Quer steht das Bild neben der Textspalte und ist ganz frei.
- * „Weiter“ bleibt auch eingeklappt stehen; Antworten erscheinen wieder mit dem Text.
+ * Eingeklappt ist das ganze Feld fort (Wunsch des Autors, 1.1.2027); nur dieser Pfeil steht noch da,
+ * immer an derselben Stelle unten rechts über dem Bild. Weiter geht es erst nach dem Aufklappen.
  * Rolle im Gesamtbild: Teil von dialog/Dialog.tsx, Ablauf in useErzaehlbild.ts.
  * Abhängigkeiten: texte/texte.ts, szenenbild.css.
  */
@@ -18,7 +18,9 @@ export function Bildschalter({
   return (
     <button
       type="button"
-      className="abenteuer-bildschalter"
+      className={zu ? "abenteuer-bildschalter abenteuer-bildschalter-zu" : "abenteuer-bildschalter"}
+      // Der Pfeil im Feld ist mit ihm verschwunden: Der Fokus geht auf diesen über (Tastatur, Vorleser).
+      autoFocus={zu}
       aria-label={tSpiel(zu ? "dialog.textZeigen" : "dialog.bildAnsehen")}
       aria-expanded={!zu}
       data-testid="abenteuer-bildschalter"

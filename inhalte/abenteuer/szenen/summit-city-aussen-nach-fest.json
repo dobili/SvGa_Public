@@ -285,8 +285,7 @@
       "moebel": "pw17SchildKiosk",
       "feld": [0, 0],
       "auf": "kioskStand",
-      "versatz": [0, -20],
-      "massstab": 0.8
+      "versatz": [0, -20]
     },
     {
       "moebel": "rv5Schuppen",

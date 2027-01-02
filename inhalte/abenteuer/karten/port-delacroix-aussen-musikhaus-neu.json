@@ -19517,12 +19517,12 @@
     },
     {
      "id": 243,
-     "name": "pd6SchildMusikhaus",
+     "name": "pd6SchildMusikhausSchmal",
      "type": "moebel",
      "x": 687,
-     "y": 571,
+     "y": 567,
      "width": 82,
-     "height": 20,
+     "height": 24,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -19535,11 +19535,6 @@
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.85
       },
       {
        "name": "wenn",

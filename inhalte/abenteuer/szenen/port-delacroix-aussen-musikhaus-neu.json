@@ -931,10 +931,9 @@
     },
     {
       "auf": "mh",
-      "moebel": "pd6SchildMusikhaus",
+      "moebel": "pd6SchildMusikhausSchmal",
       "versatz": [0, -10],
-      "wenn": "musikhausOffen",
-      "massstab": 0.85
+      "wenn": "musikhausOffen"
     },
     {
       "moebel": "pdPfuetze1",

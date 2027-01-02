@@ -69,10 +69,9 @@
       "id": "bahnhof"
     },
     {
-      "moebel": "ds6SchildAntiquariat",
+      "moebel": "ds6SchildAntiquariatSchmal",
       "auf": "bahnhof",
-      "versatz": [0, -5],
-      "massstab": 0.8
+      "versatz": [0, -5]
     },
     {
       "moebel": "ds6Stationsschild",

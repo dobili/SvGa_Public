@@ -371,12 +371,12 @@ export function deckeZu(
   const bett = eintrag.bild.getBounds();
   const dichte = bett.width / eintrag.bild.frame.width;
   const gespiegelt = eintrag.bild.flipX;
-  const links = (seite === "links") !== gespiegelt; // in der Welt
   const rand = seite === "links" ? ausschnitt.x : ausschnitt.x + ausschnitt.breite;
   const grenze = gespiegelt ? bett.right - rand * dichte : bett.x + rand * dichte;
   const rahmen = { breite: figur.frame.width, hoehe: figur.frame.height };
-  const kopf = links ? "links" : "rechts";
-  const frei = kopfausschnitt(rahmen, figur.scaleX, figur.rotation !== 0, kopf, grenze - figur.x);
+  const kopf = (seite === "links") !== gespiegelt ? "links" : "rechts"; // in der Welt
+  const mitte = grenze - figur.getCenter().x; // nicht figur.x (rueckeAnsKopfende)
+  const frei = kopfausschnitt(rahmen, figur.scaleX, figur.rotation !== 0, kopf, mitte);
   figur.setCrop(frei.x, frei.y, frei.breite, frei.hoehe);
 }
 

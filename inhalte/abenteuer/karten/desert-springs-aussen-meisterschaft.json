@@ -8224,12 +8224,12 @@
     },
     {
      "id": 45,
-     "name": "ds6SchildAntiquariat",
+     "name": "ds6SchildAntiquariatSchmal",
      "type": "moebel",
      "x": 374,
-     "y": 213,
-     "width": 51,
-     "height": 13,
+     "y": 210,
+     "width": 52,
+     "height": 16,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -8242,11 +8242,6 @@
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 0.8
       }
      ]
     },

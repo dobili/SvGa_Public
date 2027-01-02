@@ -9,8 +9,7 @@
     "karte": "mapleFalls.zimmer",
     "feld": [9, 3],
     "radius": 3,
-    "knoten": "blick_mapleFalls_zimmer_fenster",
-    "wann": "ersteNachtGesehen"
+    "knoten": "blick_mapleFalls_zimmer_fenster"
   },
   {
     "karte": "mapleFalls.aussen",

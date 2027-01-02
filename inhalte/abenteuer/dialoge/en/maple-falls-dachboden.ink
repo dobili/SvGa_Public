@@ -687,7 +687,6 @@ The Pointer is yours to keep. I show you the piece; you find the move yourself. 
     Then I'd be playing and not you. Better to remember one question: What's hanging? #sprecher:ambrose #stimmung:streng
 - A piece is hanging if it can be captured and nobody takes back. Go through them. #sprecher:ambrose #stimmung:nachdenklich
 Yours first. Then mine. #sprecher:ambrose #stimmung:nachdenklich
-I learned it from a lost rook, in front of a full coffeehouse. You'll learn it cheaper. #sprecher:ambrose #stimmung:laechelt
 * [“What's hanging. Got it.”]
     ~ ambroseVertrauen = ambroseVertrauen + 1
     Many say that. We shall see. #sprecher:ambrose #stimmung:laechelt

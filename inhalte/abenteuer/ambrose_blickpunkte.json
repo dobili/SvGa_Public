@@ -15,7 +15,8 @@
     "karte": "mapleFalls.aussen",
     "feld": [15, 23],
     "radius": 3,
-    "knoten": "blick_mapleFalls_aussen_veranda"
+    "knoten": "blick_mapleFalls_aussen_veranda",
+    "wann": "clubBeigetreten"
   },
   {
     "karte": "mapleFalls.park",
@@ -579,13 +580,15 @@
     "karte": "mapleFalls.wohnzimmer",
     "feld": [8, 3],
     "radius": 3,
-    "knoten": "blick_mapleFalls_wohnzimmer_fernseher"
+    "knoten": "blick_mapleFalls_wohnzimmer_fernseher",
+    "wann": "ersteNachtGesehen"
   },
   {
     "karte": "mapleFalls.wohnzimmer",
     "feld": [18, 3],
     "radius": 3,
-    "knoten": "blick_mapleFalls_wohnzimmer_kuehlschrank"
+    "knoten": "blick_mapleFalls_wohnzimmer_kuehlschrank",
+    "wann": "ersteNachtGesehen"
   },
   {
     "karte": "mapleFalls.diner",
@@ -683,7 +686,8 @@
     "karte": "mapleFalls.clubraum",
     "feld": [7, 7],
     "radius": 3,
-    "knoten": "blick_mapleFalls_clubraum_schachuhr"
+    "knoten": "blick_mapleFalls_clubraum_schachuhr",
+    "wann": "reiheSamBestanden"
   },
   {
     "karte": "cedarCreek.aussen",

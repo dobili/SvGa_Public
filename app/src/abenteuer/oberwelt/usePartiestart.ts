@@ -10,6 +10,7 @@
  * oberwelt/partiestart.ts.
  */
 import { useEffect, useRef, useState } from "react";
+import { useDuellvorlauf } from "../anbindung/duellportraets";
 import { ladeSpieldaten } from "../daten/laden";
 import { uebungspartie } from "../regeln/abwesenheit";
 import { istLehrpartie } from "../regeln/lehrpartie";
@@ -187,6 +188,7 @@ function useRueckwegDerPartie(k: Oberweltkern, setzen: Rueckwegsetzer): void {
  */
 export function usePartiestart(k: Oberweltkern): Partien {
   const [deckwahl, setzeDeckwahl] = useState<Partieauftrag | null>(null);
+  useDuellvorlauf(deckwahl?.profil.portraet ?? null);
   const [ergebnis, setzeErgebnis] = useState<Partieergebnis | null>(null);
   const [neueNadel, setzeNeueNadel] = useState<Nadelstufe | null>(null);
   const [kipppunkt, setzeKipppunkt] = useState<Kipppunkt | "suche" | null>(null);

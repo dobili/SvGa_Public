@@ -63,8 +63,23 @@ async function mitBildern(page: Page, bestand: Bestand): Promise<void> {
   }
 }
 
+/** So viel später kommt jedes Duellporträt aus dem Paketspeicher, länger als die Karte wartet. */
+const LANGSAM_MS = 900;
+/** So lange wählt der Leser sein Deck: genug für beide Porträts. */
+const WAHL_MS = 4000;
+
+/** Läuft vor der App: bremst die feinen Porträts im Paketspeicher. */
+function bremsePortraets(ms: number): void {
+  const lies = Cache.prototype.match;
+  Cache.prototype.match = async function (this: Cache, ...angaben: Parameters<Cache["match"]>) {
+    const adresse = angaben[0] instanceof Request ? angaben[0].url : String(angaben[0]);
+    if (adresse.includes("/duell-")) await new Promise((weiter) => setTimeout(weiter, ms));
+    return lies.apply(this, angaben);
+  };
+}
+
 /** Spricht Coach Delgado an und beginnt die Partie, auf Wunsch mit Uhr („blitz“). */
-async function beginne(page: Page, zeit: string | null = null): Promise<void> {
+async function beginne(page: Page, zeit: string | null = null, wahlMs = 0): Promise<void> {
   await page.getByTestId("abenteuer-aktion").click();
   const deckwahl = page.getByTestId("abenteuer-deckwahl");
   for (let i = 0; i < 40 && !(await deckwahl.isVisible()); i++) {
@@ -75,6 +90,7 @@ async function beginne(page: Page, zeit: string | null = null): Promise<void> {
     else await page.waitForTimeout(100);
   }
   if (zeit) await page.getByTestId(`abenteuer-zeit-${zeit}`).click();
+  await page.waitForTimeout(wahlMs);
   await page.getByTestId("abenteuer-deck-los").click();
 }
 
@@ -113,6 +129,15 @@ for (const format of [
     });
   });
 }
+
+test("langsame Porträts lädt schon die Deckwahl", async ({ page }) => {
+  test.slow();
+  await page.addInitScript(bremsePortraets, LANGSAM_MS);
+  await mitBildern(page, "fein");
+  await starteMitStand(page, STAND);
+  await beginne(page, null, WAHL_MS);
+  await expect(duellbild(page)).toBeVisible({ timeout: FRIST_MS });
+});
 
 test("Tippen überspringt das Duellbild, ohne auf dem Brett zu landen", async ({ page }) => {
   test.slow();

@@ -7,11 +7,14 @@
  * haben, sagt allein das Paket: Ein neues Bild wirkt ohne Änderung am Code.
  * Abhängigkeiten: paket/paketlader.ts, dialog/portraetsuche.ts, regeln/heldfigur.ts, regeln/rivalform.ts.
  */
+import { useEffect } from "react";
 import { suchePortraet, type Bild } from "../dialog/portraetsuche";
 import { paketdateiAlsAdresseWennDa } from "../paket/paketlader";
-import { heldfassung } from "../regeln/heldfigur";
+import { ERSATZFIGUR, heldfassung } from "../regeln/heldfigur";
 import { rivalinJetzt, rivalinsprecher } from "../regeln/rivalform";
 import type { Heldfigur } from "../schnittstelle/spielstand";
+import { standJetzt } from "./dienste";
+import { sprecherAusPfad } from "./huellentexte";
 import { heldportraetpfad } from "./useHeldportraet";
 
 /** Beide Porträts eines Duells. */
@@ -58,4 +61,23 @@ export async function ladeDuellportraets(
   if (heldFein && gegnerFein) return { fein: true, held: heldFein, gegner: gegnerFein };
   const [held, gegner] = await Promise.all([kleinerHeld(figur), kleinerGegner(name)]);
   return held && gegner ? { fein: false, held, gegner } : null;
+}
+
+/**
+ * Holt beide Porträts schon, während der Leser sein Deck wählt; der Paketlader behält sie.
+ *
+ * Warum: Das Duellbild wartet nur kurz auf seine Bilder (Duellbild.tsx). Auf langsamen Geräten
+ * begann das Laden erst mit dem Brett und dauerte länger: Das Bild fiel dann ganz aus.
+ * Eingabe: Porträtpfad des Gegners aus seinem Profil; null ohne offene Deckwahl.
+ */
+export function useDuellvorlauf(portraet: string | null): void {
+  useEffect(() => {
+    const sprecher = sprecherAusPfad(portraet ?? undefined);
+    if (!sprecher) return;
+    ladeDuellportraets(sprecher, standJetzt()?.held.figur ?? ERSATZFIGUR).catch(
+      (fehler: unknown) => {
+        console.warn("Duellbild nicht vorgeladen", fehler);
+      },
+    );
+  }, [portraet]);
 }

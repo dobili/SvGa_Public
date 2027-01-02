@@ -236,13 +236,14 @@ test("Schnelles Tippen überspringt weder Seite noch Abspann", async ({ page }) 
     await page.waitForTimeout(100);
   }
   // Steht das Gerät kurz still, kommt ein Tipp aus dieser Zeit erst danach an: Auch er schließt nichts.
+  // 40 ms nach dem Stillstand, weil Chromium Tipps sonst vor der abgelaufenen Uhr nachholt.
   for (let i = 0; i < 3; i += 1) {
-    const stillstand = page.evaluate((ms) => {
+    await page.evaluate((ms) => {
       const ende = performance.now() + ms;
       while (performance.now() < ende);
     }, STILLSTAND_MS);
+    await page.waitForTimeout(40);
     await tippe();
-    await stillstand;
   }
   await expect(seite).toBeVisible();
   await expect(weiter).toBeEnabled();

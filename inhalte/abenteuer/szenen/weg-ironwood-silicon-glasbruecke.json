@@ -1143,7 +1143,7 @@
     {
       "moebel": "wsgGel3",
       "feld": [71, 4],
-      "zuschnitt": [0, 0, 37, 0],
+      "zuschnitt": [0, 0, 32, 0],
       "kollision": false,
       "begehbar": true,
       "begehbar_grund": "Lückenstück am Eck, die Kante sperrt schon das Geländer daneben"

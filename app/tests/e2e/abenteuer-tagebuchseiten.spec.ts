@@ -112,14 +112,20 @@ const ragtHeraus = (blatt: Locator) =>
 /** So viel Platz bleibt neben dem längsten Wort eines Titels: Schriften messen je Gerät anders. */
 const LUFT_PX = 4;
 
-/** Wie viel Platz das längste ungeteilte Wort der Erfolgstitel in seiner Zeile übrig lässt (Pixel). */
+/**
+ * Wie viel Platz das längste ungeteilte Wort der Erfolgstitel in der ganzen Karte übrig lässt (Pixel).
+ * Neben dem Stern darf es knapp sein: Passt es dort nicht, rückt der Text darunter.
+ */
 const luftImKnappsten = (erfolge: Locator) =>
   erfolge.evaluate((wurzel) => {
     const luft: number[] = [];
     for (const titel of wurzel.querySelectorAll(".abenteuer-erfolg-text strong")) {
       const knoten = titel.firstChild;
-      if (!knoten) continue;
-      const platz = titel.getBoundingClientRect().width;
+      const karte = titel.closest("li");
+      if (!knoten || !karte) continue;
+      const stil = getComputedStyle(karte);
+      const platz =
+        karte.clientWidth - parseFloat(stil.paddingLeft) - parseFloat(stil.paddingRight);
       for (const m of (knoten.textContent ?? "").matchAll(/\S+/g)) {
         const bereich = document.createRange();
         bereich.setStart(knoten, m.index);

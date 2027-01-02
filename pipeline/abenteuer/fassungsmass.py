@@ -83,6 +83,8 @@ def vergleiche(grund: list[dict], fassung: list[dict], katalog: dict) -> list[st
     Beispiel: Kapelle 80 breit in der Grundfassung, 68 in der Fassung → ``mass``."""
     befunde = []
     for g, f in paare(grund, fassung):
+        if g.get("zuschnitt") != f.get("zuschnitt"):
+            continue  # halbes Zaunstück neben dem offenen Tor: ein anderes Stück, kein anderer Maßstab
         if _mass(g) != _mass(f):
             befunde.append(f"mass: {f['name']} {_mass(g)} gegen {_mass(f)}")
         elif katalog[f["name"]].get("art") in GEBAEUDE and _abstand(g, f) > GLEICH:

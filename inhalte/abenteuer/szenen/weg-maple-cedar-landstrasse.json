@@ -1679,11 +1679,46 @@
       "versatz": [0, -16]
     },
     {
+      "moebel": "wg4HolzzaunHoch",
+      "feld": [51, 11],
+      "bauteil_ok": true,
+      "versatz": [0, -16],
+      "zuschnitt": [0, 0, 8, 0],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "##..",
+        "##..",
+        "##.."
+      ],
+      "maske_fein_grund": "halbes Zaunstück bis an den Torpfosten, sperrt nur die sichtbare Hälfte"
+    },
+    {
+      "moebel": "wg4HolzzaunHoch",
+      "feld": [53, 11],
+      "bauteil_ok": true,
+      "versatz": [8, -16],
+      "zuschnitt": [8, 0, 0, 0],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "##..",
+        "##..",
+        "##.."
+      ],
+      "maske_fein_grund": "halbes Zaunstück bis an den Torpfosten, sperrt nur die sichtbare Hälfte"
+    },
+    {
       "moebel": "wg13HolztorZu",
       "feld": [51, 10],
       "versatz": [0, 6],
-      "bauteil_ok": true,
-      "ebene": 1
+      "bauteil_ok": true
     },
     {
       "moebel": "wg4HolzzaunHoch",
@@ -3744,42 +3779,6 @@
       "moebel": "ccBankerlampe",
       "auf": "flohmarktTischB",
       "versatz": [-2, -2]
-    },
-    {
-      "moebel": "wg4HolzzaunHoch",
-      "feld": [51, 11],
-      "bauteil_ok": true,
-      "versatz": [0, -16],
-      "zuschnitt": [0, 0, 8, 0],
-      "maske_fein": [
-        "....",
-        "....",
-        "....",
-        "....",
-        "....",
-        "##..",
-        "##..",
-        "##.."
-      ],
-      "maske_fein_grund": "halbes Zaunstück bis an den Torpfosten, sperrt nur die sichtbare Hälfte"
-    },
-    {
-      "moebel": "wg4HolzzaunHoch",
-      "feld": [53, 11],
-      "bauteil_ok": true,
-      "versatz": [8, -16],
-      "zuschnitt": [8, 0, 0, 0],
-      "maske_fein": [
-        "....",
-        "....",
-        "....",
-        "....",
-        "....",
-        "##..",
-        "##..",
-        "##.."
-      ],
-      "maske_fein_grund": "halbes Zaunstück bis an den Torpfosten, sperrt nur die sichtbare Hälfte"
     }
   ],
   "ausloeser": [

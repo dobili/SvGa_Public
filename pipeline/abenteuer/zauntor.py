@@ -162,7 +162,7 @@ def verdeckt(marke: str, gesetzt: list[dict], katalog: dict) -> list[str]:
     """Zaunstücke, die über einem Tor gezeichnet werden (mindestens UEBERLAPPUNG Pixel breit).
 
     Beispiel: halbes Zaunstück, Tiefe 184, nach dem Holztor mit Tiefe 184 in der Liste, 8 Pixel
-    gemeinsam → Befund; Tor mit ``ebene`` 185 → keiner.
+    gemeinsam → Befund; Tor mit ``ebene`` 1 (Tiefe 185) → keiner.
     """
     befunde = []
     for i, tor in enumerate(gesetzt):

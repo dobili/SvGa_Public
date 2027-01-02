@@ -3172,6 +3172,19 @@
       "stil": "klassisch",
       "blick": "unten"
     },
+    "sb31DoppeltuerHoch": {
+      "quelle": "spiel/eigene/doppeltuer_dunkel_hoch.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": false,
+      "begehbar": true,
+      "begehbar_grund": "hängt in der Wand",
+      "art": "tuer",
+      "zustand": "gebraucht",
+      "stil": "klassisch",
+      "blick": "unten",
+      "hinweis": "Dunkle Doppeltür in der Höhe der Figur (28 Pixel), Akademie Silicon Bay (Durchsicht 2.1.2027)"
+    },
     "rv8Saeule": {
       "quelle": "modern-exteriors/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/20_Subway_and_Train_Station_Singles_16x16/ME_Singles_Subway_and_Train_Station_16x16_Small_Pillar.png",
       "breite": 16,

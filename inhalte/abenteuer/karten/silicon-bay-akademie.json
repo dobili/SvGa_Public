@@ -1907,12 +1907,12 @@
     },
     {
      "id": 21,
-     "name": "rv8Doppeltuer",
+     "name": "sb31DoppeltuerHoch",
      "type": "moebel",
      "x": 192,
-     "y": 19,
+     "y": 2,
      "width": 32,
-     "height": 32,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [

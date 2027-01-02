@@ -40,10 +40,10 @@
       "an_wand": true
     },
     {
-      "moebel": "rv8Doppeltuer",
-      "feld": [12, 1],
+      "moebel": "sb31DoppeltuerHoch",
+      "feld": [12, 0],
       "an_wand": true,
-      "versatz": [0, 3]
+      "versatz": [0, 2]
     },
     {
       "moebel": "sb8Grossbildschirm",

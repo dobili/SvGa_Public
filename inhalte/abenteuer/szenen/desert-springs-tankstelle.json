@@ -39,9 +39,9 @@
     },
     {
       "moebel": "ds12TuerLager",
-      "feld": [8, 1],
+      "feld": [7, 0],
       "an_wand": true,
-      "versatz": [-4, 0]
+      "versatz": [5, 0]
     },
     {
       "moebel": "cc12Zeitungsregal",

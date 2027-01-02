@@ -857,15 +857,17 @@
       "beschreibung": "Kleines Steckbrett aus Kork mit Nadeln und einem Faden zu einer leeren Postkarte (Gemini 8.12.2026, werkzeuge/gemini_schluss_0812.py, Spieltest Akt 3, 330)"
     },
     "ds12TuerLager": {
-      "quelle": "spiel/eigene/tuer_lager.png",
-      "breite": 24,
-      "hoehe": 32,
+      "quelle": "spiel/eigene/tuer_lager_hoch.png",
+      "breite": 40,
+      "hoehe": 48,
       "kollision": false,
+      "begehbar": true,
+      "begehbar_grund": "hängt in der Wand",
       "art": "tuer",
       "blick": "unten",
       "zustand": "gebraucht",
       "stil": "modern",
-      "beschreibung": "Lagertür der Tankstelle mit Schild LAGER und Ölfleck am Griff (flach, werkzeuge/schluss_flach_0812.py, Spieltest Akt 3, 392)"
+      "beschreibung": "Lagertür der Tankstelle in der Höhe der Figur (28 Pixel), Ölfleck am Griff, das Schild LAGER hängt rechts daneben"
     },
     "dsDotsAuto": {
       "quelle": "spiel/eigene/dots_auto_links.png",

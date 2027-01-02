@@ -28,6 +28,7 @@ import { Symbol } from "../ui/Symbol";
 import { Infoknopf, Menuekachel } from "./Menuekachel";
 import { Menueeinstellungen } from "./Menueeinstellungen";
 import { NeuesSpielPlus } from "./NeuesSpielPlus";
+import { usePixelrahmen } from "./pixelrahmen";
 import { Sicherungsknopf } from "./Sicherungsknopf";
 import type { Sicherungsergebnis } from "./useSpeicherplaetze";
 import "../spielmenue.css";
@@ -81,6 +82,9 @@ export function Spielmenue({
 }) {
   const [seite, setzeSeite] = useState<Menueseite>("start");
   const [info, setzeInfo] = useState(false);
+  // Kommt der Pixelrahmen erst nach dem Öffnen, wird das Fenster schmaler. WebKit ließ die Kacheln
+  // dann so niedrig wie vorher, und „Back to the app“ (zwei Zeilen) lag auf ihrem Rand: neu aufbauen.
+  const kachelstand = usePixelrahmen() ? "mit-rahmen" : "ohne-rahmen";
   const zurStartseite = () => setzeSeite("start");
   // Die Zurück-Taste schließt das Menü, auf einer Unterseite nur diese.
   useZurueckSchliesst(true, beiSchliessen);
@@ -166,7 +170,7 @@ export function Spielmenue({
           {t("abenteuer.menueSchliessen")}
         </span>
       </button>
-      <div className="abenteuer-kacheln">
+      <div key={kachelstand} className="abenteuer-kacheln">
         {stand !== null && (
           <Sicherungsknopf stand={stand} beiSpeichern={beiSpeichern} beiLaden={beiLaden} />
         )}

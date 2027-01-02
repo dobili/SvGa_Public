@@ -109,6 +109,28 @@ const ragtHeraus = (blatt: Locator) =>
       .map((e) => `${e.className || e.tagName}: ${(e.textContent ?? "").slice(0, 40)}`);
   });
 
+/** So viel Platz bleibt neben dem längsten Wort eines Titels: Schriften messen je Gerät anders. */
+const LUFT_PX = 4;
+
+/** Wie viel Platz das längste ungeteilte Wort der Erfolgstitel in seiner Zeile übrig lässt (Pixel). */
+const luftImKnappsten = (erfolge: Locator) =>
+  erfolge.evaluate((wurzel) => {
+    const luft: number[] = [];
+    for (const titel of wurzel.querySelectorAll(".abenteuer-erfolg-text strong")) {
+      const knoten = titel.firstChild;
+      if (!knoten) continue;
+      const platz = titel.getBoundingClientRect().width;
+      for (const m of (knoten.textContent ?? "").matchAll(/\S+/g)) {
+        const bereich = document.createRange();
+        bereich.setStart(knoten, m.index);
+        bereich.setEnd(knoten, m.index + m[0].length);
+        if (bereich.getClientRects().length === 1)
+          luft.push(platz - bereich.getBoundingClientRect().width);
+      }
+    }
+    return Math.min(...luft);
+  });
+
 for (const [sprache, schrift] of [
   ["de", "100"],
   ["de", "150"],
@@ -181,6 +203,11 @@ for (const schrift of ["100", "150"] as const)
             path: `${process.env.TAGEBUCH_FOTOS}/voll_${name}_${schrift}_${String(width)}.png`,
           });
         expect(await ragtHeraus(blatt), wo).toEqual([]);
+        if (name === "clubs") {
+          const erfolge = blatt.getByTestId("abenteuer-erfolge");
+          expect(await textfehler(erfolge), wo).toEqual([]);
+          expect(await luftImKnappsten(erfolge), wo).toBeGreaterThanOrEqual(LUFT_PX);
+        }
         if (name === "gegner")
           expect(await blatt.getByRole("button", { name: /Revanche/ }).count()).toBeGreaterThan(50);
       }

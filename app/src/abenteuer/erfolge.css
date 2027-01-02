@@ -86,10 +86,12 @@
   list-style: none;
 }
 
+/* Passt das längste Wort nicht neben den Stern, rückt der Text darunter (große Schrift, 360 px). */
 .abenteuer-erfolg {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--raster);
+  gap: 0 var(--raster);
   min-height: 44px;
   padding: calc(var(--raster) / 2) var(--raster);
   border: 2px solid var(--spiel-pergament-tief);
@@ -116,20 +118,18 @@
 
 .abenteuer-erfolg-text {
   display: flex;
+  flex: 1 1 0;
+  flex: 1 1 min-content;
   flex-direction: column;
   min-width: 0;
+  max-width: 100%;
   overflow-wrap: break-word; /* „Landesmeisterschaft“ in großer Schrift bei 320 px */
 }
 
 @media (max-width: 359px) {
-  /* Der Stern über dem Text: mehr Platz für lange Wörter. */
+  /* Schmaler Rand: „Herausforderung“ passte bei 320 px sonst nur auf ein Pixel genau (N158). */
   .abenteuer-erfolg {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .abenteuer-erfolg-text {
-    max-width: 100%;
+    padding-inline: calc(var(--raster) / 2);
   }
 }
 

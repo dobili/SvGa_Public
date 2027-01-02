@@ -113,7 +113,7 @@ Aber er zieht trotzdem. #sprecher:kira #stimmung:laechelt
 -> END
 
 === kira_alltag ===
-{~Mein Cousin sagt, Schach ist Falke und Bison für Leute ohne Fantasie. Ich sag, es ist Falke und Bison mit weniger Figuren.|Ich will Basketball-Trainerin werden oder Ingenieurin. Oder beides.|Wenn du wiederkommst, spielen wir richtig, mit Uhr. Ich hab eine.} #sprecher:kira #stimmung:laechelt
+{~Mein Cousin sagt, Schach ist Falke und Bison für Leute ohne Fantasie. Ich sag, es ist Falke und Bison mit weniger Figuren.|Ich will Basketball-Trainerin werden oder Ingenieurin. Oder beides.|{ausgangHochebeneFalkeUndBison == "":Wenn du willst, spielen wir eine richtige Partie. Du kennst die Regeln jetzt.|Wenn du willst, spielen wir noch eine. Mein Falke wartet schon.}} #sprecher:kira #stimmung:laechelt
 + [„Spielen wir eine richtige Partie.“]
     -> kira_angebot
 + [„Erklär mir die Regeln noch einmal.“]

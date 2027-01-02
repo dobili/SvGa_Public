@@ -113,7 +113,7 @@ But it still moves. #sprecher:kira #stimmung:laechelt
 -> END
 
 === kira_alltag ===
-{~My cousin says chess is Falcon and Bison for people with no imagination. I say it's Falcon and Bison with fewer pieces.|I want to be a basketball coach or an engineer. Or both.|When you come back, we'll play for real, with a clock. I've got one.} #sprecher:kira #stimmung:laechelt
+{~My cousin says chess is Falcon and Bison for people with no imagination. I say it's Falcon and Bison with fewer pieces.|I want to be a basketball coach or an engineer. Or both.|{ausgangHochebeneFalkeUndBison == "":If you want, we can play a real game. You know the rules now.|If you want, we can play another one. My falcon is waiting.}} #sprecher:kira #stimmung:laechelt
 + [“Let's play a real game.”]
     -> kira_angebot
 + [“Explain the rules again.”]

@@ -101,7 +101,7 @@ This morning she signed up. A small tournament at the city library, Saturday, no
 Her first one where nobody knows beforehand who'll win. Not even her. #sprecher:lin #stimmung:nachdenklich
 Theo drew the poster, with a ruler. One hangs here on the wall, the second one is for you. #sprecher:lin #stimmung:laechelt
 ~ gibFund("turnierplakatNova")
-Come back whenever you like. In the evenings I'm here, during the day back up at the academy. #sprecher:lin #stimmung:laechelt
+Come back whenever you like. In the evenings I'm here. During the day you'll find me up at the academy, but only for rematches now. #sprecher:lin #stimmung:laechelt
 ~ schreibeTagebuch("kellerclub")
 // Erst am Ende: Danach steht Dr. Lin tagsüber wieder in der Akademie (tagesablaeufe.json).
 ~ kellerclubFertig = true

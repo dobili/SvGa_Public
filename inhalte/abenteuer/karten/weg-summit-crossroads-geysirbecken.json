@@ -15906,7 +15906,7 @@
       {
        "name": "verhalten",
        "type": "string",
-       "value": "grasen"
+       "value": "stehen"
       }
      ]
     },
@@ -15962,7 +15962,7 @@
       {
        "name": "verhalten",
        "type": "string",
-       "value": "grasen"
+       "value": "stehen"
       }
      ]
     },
@@ -22670,7 +22670,7 @@
      "id": 298,
      "name": "baumstumpf",
      "type": "moebel",
-     "x": 240,
+     "x": 251,
      "y": 2528,
      "width": 32,
      "height": 16,

@@ -4827,7 +4827,7 @@
   "quest.postRivale.schritt1": "Meet {rivale} at the used bookstore in Desert Springs. {rivale} is going there and is looking for company.",
   "quest.kisteSieben.titel": "Crate Seven",
   "quest.kisteSieben.schritt1": "Play the rematch against {rivale}. Mr. Okoro wants to see a game first.",
-  "quest.kisteSieben.schritt2": "Hale's notebook is in the basement, with a study that has no solution. Solve it together.",
+  "quest.kisteSieben.schritt2": "Together with {rivale}, solve the study in Hale's notebook in the basement, the one with no solution given.",
   "quest.kisteSieben.schritt3": "The study is solved. Talk to {rivale}.",
   "quest.wasHaengt.titel": "What's Hanging?",
   "quest.wasHaengt.schritt1": "Lily wants to learn what's hanging. Quiz her on a few positions without giving away moves.",

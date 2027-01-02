@@ -84,9 +84,12 @@ describe("Lehrpartie in der App", () => {
   }
 
   it("der Bot lässt die Dame stehen, ohne Lehrpartie schlägt er sie", async () => {
+    // Zufall 0 heißt bester Zug: Gewürfelt ließ der Bot die Dame in einem von 940 Läufen stehen.
+    vi.spyOn(Math, "random").mockReturnValue(0);
     const [san, anfrage] = await zugDesBots(true);
     expect(san).toBe("Nc6");
     expect(anfrage.staerke?.tiefe).toBe(LEHRSUCHE.tiefe);
     expect((await zugDesBots(false))[0]).toBe("gxh5");
+    vi.restoreAllMocks();
   });
 });

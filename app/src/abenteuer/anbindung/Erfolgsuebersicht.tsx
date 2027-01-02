@@ -15,6 +15,7 @@ import { datumText } from "../../i18n/sprache";
 import { useSpeicher } from "../../speicher/speicher";
 import { ERFOLGE, ERFOLGSGRUPPEN, erfolgstext, type Erfolg } from "../regeln/erfolgsliste";
 import { tSpiel } from "../texte/texte";
+import { mitFugen } from "../texte/wortfugen";
 import "../sammlung.css";
 import "../erfolge.css";
 
@@ -35,10 +36,14 @@ function Erfolgszeile({ erfolg, am }: { readonly erfolg: Erfolg; readonly am: st
       </span>
       <span className="abenteuer-erfolg-text">
         <strong>
-          {verdeckt ? tSpiel("erfolge.geheim") : tSpiel(erfolgstext(erfolg.kennung, "titel"))}
+          {verdeckt
+            ? tSpiel("erfolge.geheim")
+            : mitFugen(tSpiel(erfolgstext(erfolg.kennung, "titel")))}
         </strong>
         <span>
-          {verdeckt ? tSpiel("erfolge.geheimText") : tSpiel(erfolgstext(erfolg.kennung, "text"))}
+          {verdeckt
+            ? tSpiel("erfolge.geheimText")
+            : mitFugen(tSpiel(erfolgstext(erfolg.kennung, "text")))}
         </span>
         {am && (
           <span className="abenteuer-erfolg-datum">

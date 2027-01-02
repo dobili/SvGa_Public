@@ -5,12 +5,47 @@
  */
 import type { Locator } from "@playwright/test";
 
-/** Wörter, die bei 320 px und Schrift 150 % in keine Zeile passen und getrennt werden dürfen. */
-const ZU_LANG = ["Landesmeisterschaft", "Kartensammlung"];
+/**
+ * Wörter, die mitten durch brechen („bricht: Geräusche“). Ein Bruch am weichen Trennzeichen
+ * (texte/wortfugen.ts) ist gewollt: Geprüft werden die Teile dazwischen.
+ */
+export function wortbrueche(fenster: Locator): Promise<string[]> {
+  return fenster.evaluate((wurzel) => {
+    const SPIEL = 2; // Pixel, um die sich Zeilenkästen unterscheiden dürfen
+    const STRICH = 0.6; // so breit ist ein Trennstrich höchstens, in Schriftgrößen
+    const funde = new Set<string>();
+    const lauf = document.createTreeWalker(wurzel, NodeFilter.SHOW_TEXT);
+    for (let k = lauf.nextNode(); k; k = lauf.nextNode()) {
+      const eltern = k.parentElement;
+      if (!eltern?.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true }))
+        continue;
+      if (eltern.getBoundingClientRect().height <= 1) continue; // nur für Vorleser
+      const text = k.textContent ?? "";
+      const strich = STRICH * parseFloat(getComputedStyle(eltern).fontSize);
+      for (const m of text.matchAll(/[^\s\-–/\u00ad]+/g)) {
+        const bereich = document.createRange();
+        bereich.setStart(k, m.index);
+        bereich.setEnd(k, m.index + m[0].length);
+        const teile = [...bereich.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+        // Der Trennstrich davor gehört im Kasten schon zum nächsten Teil.
+        if (text[m.index - 1] === "\u00ad" && teile.length > 1 && (teile[0]?.width ?? 0) < strich)
+          teile.shift();
+        const oben = teile[0]?.top ?? 0;
+        if (teile.some((r) => Math.abs(r.top - oben) > SPIEL)) funde.add(`bricht: ${m[0]}`);
+      }
+    }
+    return [...funde];
+  });
+}
 
 /** Befunde in Worten; leer, wenn alles passt. Beispiel: „bricht: Geräusche“. */
-export function textfehler(fenster: Locator): Promise<string[]> {
-  return fenster.evaluate((wurzel, zuLang) => {
+export async function textfehler(fenster: Locator): Promise<string[]> {
+  return [...(await wortbrueche(fenster)), ...(await lagefehler(fenster))];
+}
+
+/** Wörter, die aus dem Fenster ragen oder übereinanderliegen. */
+function lagefehler(fenster: Locator): Promise<string[]> {
+  return fenster.evaluate((wurzel) => {
     const SPIEL = 2; // Pixel, um die sich Zeilenkästen berühren dürfen
     const funde: string[] = [];
     const rand = wurzel.getBoundingClientRect();
@@ -34,9 +69,6 @@ export function textfehler(fenster: Locator): Promise<string[]> {
         const teile = [...bereich.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
         const [erster] = teile;
         if (!erster) continue;
-        const darf = zuLang.some((w) => m[0].startsWith(w));
-        if (!darf && teile.some((r) => Math.abs(r.top - erster.top) > SPIEL))
-          funde.push(`bricht: ${m[0]}`);
         if (erster.right > rand.right || erster.left < rand.left) funde.push(`ragt: ${m[0]}`);
         kaesten.push({ text: m[0], knoten: k, r: erster });
       }
@@ -50,5 +82,5 @@ export function textfehler(fenster: Locator): Promise<string[]> {
           funde.push(`übereinander: ${a.text} / ${b.text}`);
       }
     return [...new Set(funde)];
-  }, ZU_LANG);
+  });
 }

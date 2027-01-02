@@ -18,6 +18,7 @@ import { rueckblick } from "../regeln/rueckblick";
 import { verfolgteLaufendeQuest } from "../regeln/verfolgung";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import { mitFugen } from "../texte/wortfugen";
 import { Symbol } from "../ui/Symbol";
 import { spielminuteJetzt } from "../regeln/spieluhr";
 import { Aufgabenkarte } from "./Aufgabenkarte";
@@ -127,7 +128,7 @@ export function AufgabenSeite({
           <summary>{tSpiel("tagebuch.erledigtAnzahl", { anzahl: erledigt.length })}</summary>
           <ul className="abenteuer-buch-erledigt">
             {erledigt.map((q) => (
-              <li key={q.kennung}>{tSpiel(questdaten(q.kennung)?.titel ?? q.kennung)}</li>
+              <li key={q.kennung}>{mitFugen(tSpiel(questdaten(q.kennung)?.titel ?? q.kennung))}</li>
             ))}
           </ul>
         </details>

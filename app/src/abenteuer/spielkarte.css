@@ -172,11 +172,21 @@
   font-size: var(--groesse-fein);
   font-weight: 600;
   line-height: 1.15;
-  hyphens: auto;
+  /* Lange Wörter trennt texte/wortfugen.ts an der Fuge; das Wörterbuch machte „Gefahrenra-dar“. */
+  hyphens: manual;
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  /* Drei Zeilen für „Goldene Angriffsregel“ und „Seven Warning Signs“. */
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+@media (max-width: 500px), (max-height: 500px) {
+  /* Am Handy ist die Karte nur 72 bis 85 px breit: Große Schrift brach fast jeden Namen mitten im Wort
+     und schnitt ihn ab. Groß steht er nach dem Tipp auf der Karte (Kartenblick). */
+  .abenteuer-spielkarte-name {
+    font-size: min(var(--groesse-fein), 13px);
+  }
 }
 
 .abenteuer-spielkarte .abenteuer-karte-grund,

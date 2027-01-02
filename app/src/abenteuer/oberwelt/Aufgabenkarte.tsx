@@ -7,9 +7,10 @@
  * sind getrennt; vorher hing „Lösen“ mitten im Satz. Das Hauptziel (`ziel`) hat einen goldenen Rand.
  * Rolle im Gesamtbild: TagebuchSeiten.tsx, Tagesraetsel.tsx, Tagesgegnerzeile.tsx; Aussehen in
  * tagebuchkarten.css.
- * Abhängigkeiten: ui/Symbol.tsx.
+ * Abhängigkeiten: ui/Symbol.tsx, texte/wortfugen.ts.
  */
 import type { ReactNode } from "react";
+import { mitFugen } from "../texte/wortfugen";
 import { Symbol, type Symbolname } from "../ui/Symbol";
 
 /** Die Karte als Listeneintrag. */
@@ -36,8 +37,8 @@ export function Aufgabenkarte({
     <li className="abenteuer-aufgabe" data-ziel={ziel ? "ja" : undefined} data-testid={testid}>
       {pfeil || <Symbol name={symbol} />}
       <div className="abenteuer-aufgabe-text">
-        <strong>{titel}</strong>
-        {text && <p>{text}</p>}
+        <strong>{mitFugen(titel)}</strong>
+        {text && <p>{typeof text === "string" ? mitFugen(text) : text}</p>}
       </div>
       {knopf}
     </li>

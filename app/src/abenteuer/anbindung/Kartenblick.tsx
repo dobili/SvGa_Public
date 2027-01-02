@@ -19,6 +19,7 @@ import { useEffect, useId, useRef } from "react";
 import { useZurueckSchliesst } from "../../app/blattstapel";
 import type { Kartensorte } from "../schnittstelle/karten";
 import { tSpiel } from "../texte/texte";
+import { mitFugen } from "../texte/wortfugen";
 import { Kartenmotiv, type Kartenansicht } from "./Spielkarte";
 
 /** Ein Knopf der Karte mit fertigem Text (anbindung/kartenaktionen.ts). */
@@ -114,7 +115,7 @@ export function Kartenblick({
           </p>
         )}
         <Kartenmotiv sorte={sorte} rueckseite={ansicht === "rueckseite"} />
-        <h2 id={titel}>{tSpiel(sorte.name)}</h2>
+        <h2 id={titel}>{mitFugen(tSpiel(sorte.name))}</h2>
         <p className="abenteuer-kartenblick-stufe">{tSpiel(`karte.stufe.${sorte.stufe}`)}</p>
         <p className="abenteuer-kartenblick-spruch">{tSpiel(sorte.spruch)}</p>
         <p className="abenteuer-kartenblick-erklaerung">

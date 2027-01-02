@@ -27,6 +27,7 @@ import { nachDemAbspann } from "../regeln/tageskalender";
 import { gelernteVarianten, type GelernteVariante } from "../regeln/variantenbuch";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import { mitFugen } from "../texte/wortfugen";
 import { FinchKarte } from "./FinchKarte";
 import { Fundbild } from "./Fundbild";
 import { Fundbrett } from "./Fundbrett";
@@ -72,7 +73,9 @@ function Zielzeile({ ziel }: { readonly ziel: Sammelziel }) {
         </p>
       )}
       {ziel.namen.length > 0 && (
-        <p className="abenteuer-sammlung-namen">{ziel.namen.map((n) => tSpiel(n)).join(" · ")}</p>
+        <p className="abenteuer-sammlung-namen">
+          {mitFugen(ziel.namen.map((n) => tSpiel(n)).join(" · "))}
+        </p>
       )}
     </li>
   );
@@ -107,7 +110,7 @@ function Fundort({ gruppe }: { readonly gruppe: Fundgruppe }) {
               ) : (
                 <Fundbild bild={offen ? k.bild : null} klein />
               )}
-              <span>{tSpiel(k.name)}</span>
+              <span>{mitFugen(tSpiel(k.name))}</span>
             </li>
           ) : (
             <li key={k.kennung} className="fehlt" aria-label={tSpiel("tagebuch.sammlung.fehlt")}>
@@ -169,8 +172,8 @@ function Fundtexte({
           const fund = daten.funde.find((x) => x.kennung === f.kennung);
           return (
             <li key={f.kennung}>
-              <strong>{tSpiel(fund?.name ?? f.kennung)}</strong>
-              {fund && <p>{tSpiel(fund.text)}</p>}
+              <strong>{mitFugen(tSpiel(fund?.name ?? f.kennung))}</strong>
+              {fund && <p>{mitFugen(tSpiel(fund.text))}</p>}
             </li>
           );
         })}

@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 import { SPIELDATEN, beispielstand } from "../regeln/sammlung.testhilfe";
 import type { Abenteuerstand } from "../schnittstelle/spielstand";
 import { tSpiel } from "../texte/texte";
+import { mitFugen } from "../texte/wortfugen";
 import { SammlungSeite } from "./SammlungSeite";
 
 /** Die Seite als HTML. */
@@ -20,7 +21,7 @@ function seite(stand: Abenteuerstand): string {
 function fundname(kennung: string): string {
   const fund = SPIELDATEN.funde.find((f) => f.kennung === kennung);
   if (!fund) throw new Error(`Fund ${kennung} fehlt`);
-  return tSpiel(fund.name);
+  return mitFugen(tSpiel(fund.name));
 }
 
 /** Wie React Text im HTML schreibt (Anführungszeichen und Apostroph maskiert). */
@@ -50,7 +51,7 @@ describe("Seite „Sammlung“", () => {
     const html = seite(beispielstand()).replace(karte, "");
     const gefunden = new Set(beispielstand().funde.map((f) => f.kennung));
     for (const fund of SPIELDATEN.funde.filter((f) => !gefunden.has(f.kennung))) {
-      expect(html, fund.kennung).not.toContain(alsHtml(tSpiel(fund.name)));
+      expect(html, fund.kennung).not.toContain(alsHtml(mitFugen(tSpiel(fund.name))));
     }
     expect(html).not.toContain(alsHtml(tSpiel("ort.riverton.name")));
     expect(html).not.toContain(alsHtml(tSpiel("ort.capitalArena.name")));

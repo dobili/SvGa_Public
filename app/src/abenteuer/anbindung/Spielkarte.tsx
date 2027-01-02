@@ -18,6 +18,7 @@ import { paketdateiAlsAdresseOderNull } from "../paket/paketlader";
 import { paketmerkliste, usePaketstand } from "../paket/paketmerker";
 import type { Kartensorte, Kartenstufe } from "../schnittstelle/karten";
 import { tSpiel } from "../texte/texte";
+import { mitFugen } from "../texte/wortfugen";
 import { useLangdruck } from "./useLangdruck";
 import "../spielkarte.css";
 import "../kartenhand.css";
@@ -188,7 +189,7 @@ export function Spielkarte({
       }}
     >
       <Kartenmotiv sorte={sorte} rueckseite={ansicht === "rueckseite"} />
-      <span className="abenteuer-spielkarte-name">{tSpiel(sorte.name)}</span>
+      <span className="abenteuer-spielkarte-name">{mitFugen(tSpiel(sorte.name))}</span>
       <span id={stufeId} hidden>
         {stufentext(sorte.stufe)}
       </span>

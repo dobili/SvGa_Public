@@ -646,9 +646,9 @@ Your hands aren't shaking anymore. #sprecher:erzaehler #pause:2
 }
 // Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.
 {rivalin:
-    No cards. No aids. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:held>13,7>sitzt:rechts
+    No cards. No outside help. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:held>13,7>sitzt:rechts
 - else:
-    No cards. No aids. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:victor>16,7>sitzt:links #stelle:victorFanshop>16,7>sitzt:links #stelle:held>13,7>sitzt:rechts
+    No cards. No outside help. #sprecher:turnierleiterin #stimmung:ernst #gehe:turnierleiterin>held #stelle:victor>16,7>sitzt:links #stelle:victorFanshop>16,7>sitzt:links #stelle:held>13,7>sitzt:rechts
 }
 + [“I'm ready.”]
     The hand you shake is dry and warm. #sprecher:erzaehler #gehe:held>16,8

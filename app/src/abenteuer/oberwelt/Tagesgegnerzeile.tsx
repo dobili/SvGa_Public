@@ -24,7 +24,7 @@ import { nameDesTagesgegners } from "./useTagesbrief";
 
 /**
  * Die Zeile; `pfeil(titel, an)` zeichnet den Zielpfeilknopf. Beispiel: am Tag von Coach Delgado →
- * „Gegner des Tages – Coach Delgado fordert dich heraus (Maple Falls). …“.
+ * „Gegner des Tages – Coach Delgado fordert mich heraus (Maple Falls). …“.
  */
 export function Tagesgegnerzeile({
   stand,

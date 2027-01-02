@@ -71,6 +71,12 @@ VAR stunde = 14
 ~ henriGetroffen = true
 Ein Mann mit Sägemehl in den Augenbrauen nickt dir zu. Er lacht viel und arbeitet dabei weiter. #sprecher:erzaehler
 Henri Whitlock-Duval. {leimAuftrag:Leim für den Club? Natürlich für den Club. Umsonst.|Klavierbauer, seit sechs Generationen.} #sprecher:henri #stimmung:laechelt
+// Durchsicht Akt 3 (2.1.2027): {held} stutzt beim Namen; wer Henris Vorfahr ist, zeigt erst das Foto (henri_foto).
+{not tiefpunktGesehen:
+    Whitlock? Du siehst Ambrose an. Er sieht auf die Werkbank und sagt kein Wort. #sprecher:erzaehler #geist:ambrose #pause:2
+- else:
+    Whitlock. So heißt auch Ambrose. Aber den kannst du jetzt nicht fragen. #sprecher:erzaehler #pause:2
+}
 Meine Großmutter hat im Musikhaus Klavier gespielt, wenn die Herren ihre Partien hatten. Das einzige Publikum, das nie klatscht und nie geht. #sprecher:henri #stimmung:laechelt
 Ein Klavier hat zweihundertdreißig Saiten, dein Spiel nur vierundsechzig Felder? Klingt erholsam. #sprecher:henri #stimmung:lacht
 -> END

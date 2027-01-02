@@ -360,7 +360,7 @@ You sound weird when you don't tell me anything. #sprecher:juno #stimmung:bitter
 You stand there with a board in your backpack, a travel set in your jacket pocket and a tablet under your arm. #sprecher:erzaehler
 For the first time since you pulled off the blanket, you feel alone. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 // Hauptweg (S1, 11.12.2026): Der nächste Ort kommt mit Mamas Nachricht; sie fährt selbst hin (Notzelt).
-Then the phone buzzes. Mom: “Port Delacroix is under water, they need hands in the relief tent. I'm already on the early bus. Meet me down at the harbor later, at the Gulf Star? That's the big ferry to Port Delacroix. They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
+Then the phone buzzes. Mom: “Port Delacroix is under water, they need hands in the relief tent. I'm just swapping my shifts, then I'll take the early bus. Meet me down at the harbor, at the Gulf Star? That's the big ferry to Port Delacroix. They're still holding the tournament, in the gym.” #sprecher:erzaehler #klang:handy
 -> END
 
 // ---------------------------------------------------------------- Fähre

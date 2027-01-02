@@ -57,7 +57,7 @@ An der Tür hängt ein handgemaltes Schild: „Geöffnet, wenn Mr. Teague da ist
 Mr. Teague ist da. Achtzig, so dünn, dass die Weste um ihn herum steht. #sprecher:erzaehler
 Fahrpläne von 1890. Die Lampe eines Streckenwärters. Und eine Bahnhofsuhr, die ich jeden Tag stelle. #sprecher:teague #stimmung:laechelt
 Sie geht jeden Tag nach. #sprecher:teague #stimmung:laechelt
-Und das dort in der Ecke ist mein Kummer. #sprecher:teague #stimmung:nachdenklich
+Und die Säcke dort in der Ecke {umschlagGeoeffnet:waren lange mein Kummer. Seit du einen geöffnet hast, schlafe ich besser.|sind mein Kummer.} #sprecher:teague #stimmung:nachdenklich
 -> END
 
 === postsack ===

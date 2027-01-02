@@ -71,6 +71,12 @@ VAR stunde = 14
 ~ henriGetroffen = true
 A man with sawdust in his eyebrows nods to you. He laughs a lot and keeps working while he does. #sprecher:erzaehler
 Henri Whitlock-Duval. {leimAuftrag:Glue for the club? Of course, for the club. Free of charge.|Piano maker, six generations running.} #sprecher:henri #stimmung:laechelt
+// Durchsicht Akt 3 (2.1.2027): {held} stutzt beim Namen; wer Henris Vorfahr ist, zeigt erst das Foto (henri_foto).
+{not tiefpunktGesehen:
+    Whitlock? You look at Ambrose. He looks at the workbench and doesn't say a word. #sprecher:erzaehler #geist:ambrose #pause:2
+- else:
+    Whitlock. That's Ambrose's name, too. But he's not here to ask. #sprecher:erzaehler #pause:2
+}
 My grandmother used to play piano in the music hall while the gentlemen had their games. The only audience that never claps and never leaves. #sprecher:henri #stimmung:laechelt
 A piano has two hundred and thirty strings, and your game only has sixty-four squares? Sounds restful. #sprecher:henri #stimmung:lacht
 -> END

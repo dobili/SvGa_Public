@@ -47,7 +47,7 @@ VAR finchLaeuferBGezaehlt = false
 ~ hollowayGetroffen = true
 Mrs. Holloway presses a can of paint into your hand. White marks on the rocks, every fifty steps, so nobody gets lost. #sprecher:erzaehler
 If you can find your way back, you can attack again. #sprecher:holloway #stimmung:laechelt
-You mark the path to the bend and back. She tells you about a tournament on a bus that she once won. #sprecher:erzaehler
+You mark the path to the bend and back. She tells you how she once won a tournament on a bus. #sprecher:erzaehler
 The shadows are getting long. Off to the arch now. When the sun comes in low, it's at its most beautiful. #sprecher:holloway #stimmung:laechelt #uhr:abend
 -> END
 

@@ -211,7 +211,7 @@ You don't have to win. A draw is enough for the pin. #sprecher:ward #stimmung:na
 I simplify. I trade whatever can be traded. #sprecher:ward #stimmung:nachdenklich
 Most people want to win in the middlegame, because they fear the end. #sprecher:ward #stimmung:nachdenklich
 {wardMuede:
-    I didn't sleep last night. That's no reason to play worse. #sprecher:ward #stimmung:neutral
+    I've hardly slept since Haraldsen's study. That's no reason to play worse. #sprecher:ward #stimmung:neutral
     But perhaps it will become one. #sprecher:ward #stimmung:neutral
 }
 What do you want? #sprecher:ward #stimmung:nachdenklich

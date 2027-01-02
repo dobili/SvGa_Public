@@ -139,7 +139,9 @@ Er schreibt die Züge Zeile für Zeile in heutiger Notation auf einen Zettel und
 // das Bild vorher gezeigt (Roman Kapitel 12); ohne Mae nur die Maschine.
 === trockner_danach ===
 {trocknerStellungBestanden:
+    // Abschluss der Quest (2.1.2027): Mr. Boatengs Lohn stand nirgends, und er ist nicht immer da.
     {maeGetroffen: So ein Bild steht in Maes Heft. #sprecher:erzaehler|Die Maschine schleudert. Die Figuren halten. #sprecher:erzaehler}
+    Auf einem Zettel daneben steht klein: „Gelöst? Dann gehört dir eine Wäsche.“ #sprecher:erzaehler
 - else:
     Die Maschine läuft weiter. Die Stellung auch. #sprecher:erzaehler
 }

@@ -138,7 +138,7 @@ VAR versoehnungGesehen = false
     ~ angesehenAutomat = true
     A soda machine. One can costs one coin. #sprecher:erzaehler
     {ambroseDa():
-        One coin, one ball. No thanks, no word. Strange. #sprecher:ambrose #stimmung:nachdenklich
+        One coin, one can. No thanks, no word. Strange. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
 -> END

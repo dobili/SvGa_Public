@@ -340,10 +340,9 @@ For a long time Ambrose says nothing. Outside the window the streetlights come o
 It wasn't a beautiful game. #sprecher:ambrose #stimmung:nachdenklich
 * [“But I didn't lose it.”]
     No. You counted until there was nothing left. #sprecher:ambrose #stimmung:nachdenklich
-    Bookkeeping, move by move. #sprecher:ambrose #stimmung:nachdenklich
 * [“What's a beautiful game?”]
     One people still talk about in a hundred years. This one they'll talk about tomorrow. #sprecher:ambrose #stimmung:nachdenklich
-- In my day nobody would have written a game like that down. #sprecher:ambrose #stimmung:streng
+-
 * [“Are you disappointed?”]
 - The lamplight falls through the window onto the board. You can almost see through him. #sprecher:erzaehler #pause
 No. #sprecher:ambrose #stimmung:still #pause:3

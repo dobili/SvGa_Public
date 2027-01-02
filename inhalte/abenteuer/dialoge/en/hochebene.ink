@@ -113,7 +113,7 @@ But it still moves. #sprecher:kira #stimmung:laechelt
 -> END
 
 === kira_alltag ===
-{~My cousin says chess is Falcon and Bison for people with no imagination. I say it's Falcon and Bison with fewer pieces.|I want to be a basketball coach or an engineer. Or both.|When you come back, we'll play for real, with a clock. I've got one.} #sprecher:kira #stimmung:laechelt
+{~My cousin says chess is Falcon and Bison for people with no imagination. I say it's Falcon and Bison with fewer pieces.|I want to be a basketball coach or an engineer. Or both.|{ausgangHochebeneFalkeUndBison == "":If you want, we can play a real game. You know the rules now.|If you want, we can play another one. My falcon is waiting.}} #sprecher:kira #stimmung:laechelt
 + [“Let's play a real game.”]
     -> kira_angebot
 + [“Explain the rules again.”]
@@ -127,7 +127,7 @@ But it still moves. #sprecher:kira #stimmung:laechelt
 // oder Remis; Dokument 10, Abschnitt 3a: Münzen, Funde, ein Extra; der Fund ist Kiras Falke, das
 // Extra die Partie am Varianten-Tisch in Crossroads).
 === kira_angebot ===
-With a clock? Not today. Clocks are for people in a hurry. #sprecher:kira #stimmung:froh
+But no clock. Clocks are for people in a hurry. #sprecher:kira #stimmung:froh
 She pushes the falcon and the bison over to you. Yours come onto the board when you bring them in. #sprecher:erzaehler
 {lehreFalkeUndBisonOffen: -> lehre_kira}
 ~ beginnePartie("hochebene.falkeUndBison")

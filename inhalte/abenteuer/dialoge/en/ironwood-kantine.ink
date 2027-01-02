@@ -708,7 +708,7 @@ Skewers and false protection. Ready for a little statics? #sprecher:priya #stimm
     -> END
 
 === priya_kennt_zwillinge ===
-You know it? Who taught you? #sprecher:priya #stimmung:ueberrascht
+You already know it? Who taught you? #sprecher:priya #stimmung:ueberrascht
 * [“Some twins in Cedar Creek.”]
 - Then they were at summer camp in Pinewood too. Ezra, the counselor, gives away his queen there on the second move. On purpose. #sprecher:priya #stimmung:lacht
 -> priya_raeuber

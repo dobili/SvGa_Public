@@ -1,5 +1,34 @@
 {
-  "entwurf": null,
+  "entwurf": {
+    "app": {
+      "de": [
+        "Eröffnungen findest du jetzt über ihren Namen: „London“ zeigt nur noch Eröffnungen mit London im Namen.",
+        "Beim Untersuchen von Varianten zeigt „Beste Züge“ auf Wunsch die drei besten nächsten Züge, schon bevor du ziehst.",
+        "In der freien Partie kannst du eigene Stellungen aufbauen, auch mit mehr Figuren als erlaubt, und danach noch den Gegner wechseln."
+      ],
+      "en": [
+        "You can now find openings by name: “London” only shows openings with London in their name.",
+        "When you explore variations, “Best moves” can show the three best next moves before you play one.",
+        "You can set up your own positions to play from, even with more pieces than the rules allow, and still change your opponent afterwards."
+      ]
+    },
+    "spiel": {
+      "de": [
+        "Nach dem Finale erwartet dich ein neues Ende mit eigenen Bildern.",
+        "Bilder der Erzählung stehen jetzt zuerst frei, und mit dem kleinen Pfeil klappst du den Text weg.",
+        "Wo im Gras oder am Weg etwas zu finden ist, glitzert es jetzt ganz leicht.",
+        "Beim Lebendschach stehen alle mitten auf ihrem Feld, und dein Zug gilt erst, wenn du auf dem Zielfeld eingerastet bist.",
+        "Viele Karten der ersten beiden Akte sind schöner, Gebäude passen besser zur Größe der Figuren, und bei Zeitsprüngen stimmen Uhr und Erzählung überein."
+      ],
+      "en": [
+        "After the final, a new ending with its own pictures awaits you.",
+        "Story pictures now appear on their own first, and the small arrow folds the text away.",
+        "Where there is something to find in the grass or by the path, you now see a faint sparkle.",
+        "In living chess everyone stands in the middle of their square, and your move only counts once you have snapped into place on the target square.",
+        "Many maps in the first two acts look better, buildings fit the size of the characters, and the clock matches the story when time skips ahead."
+      ]
+    }
+  },
   "versionen": [
     {
       "version": "0.4.45",

@@ -443,7 +443,7 @@ Auf dem Werkzeugschrank an der Wand glänzt ein Pokal. Aus einer Limonadendose, 
 Den hat sie selbst gemacht. Mit sechs. #sprecher:tomas #stimmung:laechelt
 In der Zeitung war ein Typ aus Riverton mit einem ganzen Regal davon. #sprecher:tomas #stimmung:laechelt
 Sie hat gesagt: Wenn der das darf, darf sie das auch. #sprecher:tomas #stimmung:lacht
-Du denkst an einen Wohnwagen unter einer Brücke. „Ich hab seit März keinen neuen.“ Du machst ein Foto. #sprecher:erzaehler #bild:aus
+Du denkst an einen Wohnwagen am Fluss. „Ich hab seit März keinen neuen.“ Du machst ein Foto. #sprecher:erzaehler #bild:aus
 Du weißt, wem du es schickst. #sprecher:erzaehler
 ->->
 

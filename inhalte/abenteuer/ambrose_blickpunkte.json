@@ -177,7 +177,8 @@
     "karte": "ironwood.mamasZimmer",
     "feld": [9, 6],
     "radius": 3,
-    "knoten": "blick_ironwood_mamasZimmer_kinderzimmer"
+    "knoten": "blick_ironwood_mamasZimmer_kinderzimmer",
+    "wann": "fotoGefunden"
   },
   {
     "karte": "ironwood.museum",

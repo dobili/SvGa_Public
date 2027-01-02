@@ -40,7 +40,7 @@ You play on the bed, the board between you. Slick is talking again, about every 
 The rain gets quieter. It's getting dark outside, and nobody gets up. #sprecher:erzaehler #uhr:abend #licht:abend #szenenbild:brueckeWohnwagenAbend
 Juno wins a game against him. She says so three times and writes it down twice. #sprecher:erzaehler
 Slick's phone buzzes on top of the fridge. He reads, and the talking stops. #sprecher:erzaehler #musik:aus #klang:handy #pause:2 #szenenbild:aus
-That's Pops. There's a truck at the pavilion. They're already rebuilding. #sprecher:slick #stimmung:bitter
+That's Pops. There's a truck at the pavilion. They've already started. #sprecher:slick #stimmung:bitter
 Tomorrow, they said. Tomorrow! #sprecher:slick #stimmung:bitter
 * [“We'll go together.”]
 - The three of you walk up the path to the park. This time Slick does not run ahead. #sprecher:erzaehler

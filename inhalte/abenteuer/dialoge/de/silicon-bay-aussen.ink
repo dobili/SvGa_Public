@@ -362,7 +362,7 @@ Du klingst komisch, wenn du nichts erzählst. #sprecher:juno #stimmung:bitter
 Du stehst da mit einem Brett im Rucksack, einem Reisebrett in der Jackentasche und einem Tablet unter dem Arm. #sprecher:erzaehler
 Zum ersten Mal, seit du die Decke weggezogen hast, fühlst du dich allein. #sprecher:erzaehler #musik:ambrose.fern #pause:4
 // Hauptweg (S1, 11.12.2026): Der nächste Ort kommt mit Mamas Nachricht; sie fährt selbst hin (Notzelt).
-Dann summt das Telefon. Mama: „Port Delacroix steht unter Wasser, im Notzelt brauchen sie Hände. Ich sitze schon im Frühbus. Treffen wir uns nachher unten im Hafen, an der Gulf Star? Das ist die große Fähre nach Port Delacroix. Das Turnier spielen sie trotzdem, in der Turnhalle.“ #sprecher:erzaehler #klang:handy
+Dann summt das Telefon. Mama: „Port Delacroix steht unter Wasser, im Notzelt brauchen sie Hände. Ich tausche noch meine Schichten, dann nehme ich den Frühbus. Treffen wir uns unten im Hafen, an der Gulf Star? Das ist die große Fähre nach Port Delacroix. Das Turnier spielen sie trotzdem, in der Turnhalle.“ #sprecher:erzaehler #klang:handy
 -> END
 
 // ---------------------------------------------------------------- Fähre

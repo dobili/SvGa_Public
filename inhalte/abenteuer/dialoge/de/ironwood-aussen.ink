@@ -43,6 +43,7 @@ VAR abfahrtSiliconGesehen = false
 VAR ankunftIronwoodGesehen = false
 VAR elmStreetBekannt = false
 VAR mamaSpielt = false
+VAR mamaInKantine = false
 VAR gusGetroffen = false
 VAR ausgangIronwoodGus = ""
 VAR ednaGetroffen = false
@@ -157,6 +158,18 @@ Zurück zur Eisenbrücke und dem Kanalweg nach Riverton. #sprecher:erzaehler
 // Zwei Halte nebeneinander (Probelauf Akt 2, 23.12.2026): Nach der Einladung zeigt der Pfeil auf den Bus nach
 // Silicon Bay, von der Brücke kommend steht man aber zuerst hier. Beide Stellen führen deshalb weiter.
 === bus_riverton ===
+// Wie beim Bus in Cedar Creek (Befund des Autors, 1.1.2027): Solange im Ort jemand auf {held} wartet, fährt
+// der Bus ohne {held}; zu Fuß über den Kanalweg kommt man weiter weg.
+{
+- mamaInKantine and not mamaSpielt:
+    Am Fahrplan steht der Bus nach Riverton. #sprecher:erzaehler
+    Nicht jetzt. Deine Mama wartet am Stahlbrett auf dich. #sprecher:juno #stimmung:laechelt
+    -> END
+- einladungVerabredet and not einladungGesehen:
+    Am Fahrplan steht der Bus nach Riverton. #sprecher:erzaehler
+    Nicht jetzt. {tageszeit == "abend" or tageszeit == "nacht":{rivale} wartet|Heute Abend wartet {rivale}} an der alten Stahlbrücke. #sprecher:juno #stimmung:nachdenklich
+    -> END
+}
 {not einladungGesehen or abfahrtSiliconGesehen: -> bus_riverton_fahrt}
 Auf dem Schild stehen zwei Linien: Silicon Bay und Riverton. #sprecher:erzaehler
 * [Silicon Bay]
@@ -451,7 +464,7 @@ Wer will, darf im Lesesaal schlafen. Zwischen den Endspielbüchern. #sprecher:ju
 Am Abend nehmt ihr den Bus nach Cedar Creek. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:abend #licht:abend
 Drei Tage lang liest du Endspiele, bis du sie im Schlaf aufstellen kannst. Mrs. Okafor reicht von der Leiter immer noch ein Buch herunter. #sprecher:erzaehler #szenenbild:brueckeStudientageLesesaal #uhr:tag+1 #licht:tag
 Auf der Bibliothekstreppe spielt ihr Blitz gegen Ivy und Jonah. Ivy gewinnt zweimal, Jonah sagt, sie hat geschummelt. #sprecher:erzaehler #szenenbild:brueckeStudientageZwillinge #uhr:abend+3 #licht:abend
-Neun Tage nach Ironwood fahrt ihr nach Hause. Juno schläft an deiner Schulter, das Tagebuch auf dem Schoß. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:17+5 #licht:tag
+Nach neun Tagen fahrt ihr nach Hause. Juno schläft an deiner Schulter, das Tagebuch auf dem Schoß. #sprecher:erzaehler #szenenbild:brueckeStudientageBus #uhr:17+5 #licht:tag
 ~ reise("mapleFalls.aussen", "start")
 -> END
 

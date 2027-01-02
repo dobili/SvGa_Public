@@ -57,7 +57,7 @@ A hand-painted sign hangs on the door: “Open when Mr. Teague is here.” #spre
 Mr. Teague is here. Eighty, so thin that his vest hangs off him. #sprecher:erzaehler
 Timetables from 1890. A lineman's lamp. And a station clock that I set every day. #sprecher:teague #stimmung:laechelt
 It runs slow every day. #sprecher:teague #stimmung:laechelt
-And that, over there in the corner, is my sorrow. #sprecher:teague #stimmung:nachdenklich
+And those sacks over there in the corner {umschlagGeoeffnet:were my sorrow for a long time. Since you opened one, I sleep better.|are my sorrow.} #sprecher:teague #stimmung:nachdenklich
 -> END
 
 === postsack ===

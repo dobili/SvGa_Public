@@ -442,7 +442,7 @@ On the tool cabinet by the wall gleams a trophy. Made from a soda can, cut open,
 She made it herself. At six. #sprecher:tomas #stimmung:laechelt
 There was a guy from Riverton in the paper with a whole shelf of them. #sprecher:tomas #stimmung:laechelt
 She said: if he's allowed, so is she. #sprecher:tomas #stimmung:lacht
-You think of a trailer under a bridge. “Haven't had a new one since March.” You take a photo. #sprecher:erzaehler #bild:aus
+You think of a trailer by the river. “Haven't had a new one since March.” You take a photo. #sprecher:erzaehler #bild:aus
 You know who you'll send it to. #sprecher:erzaehler
 ->->
 

@@ -270,8 +270,8 @@ Who'd have thought. #sprecher:slick #stimmung:laechelt
 // vom Umbau, und alle gehen zusammen hinüber. Der „Montag“ in den Variablen heißt nur noch so (alte Spielstände).
 === slick_einladung ===
 Slick folds the chess clocks shut, one after another, and stacks them in a box. #sprecher:erzaehler #schwenk:slick
-Tomorrow they start rebuilding. I'm not sitting around here till then. I've got a trailer down by the river. #sprecher:slick #stimmung:ernst
-Come along. We're still playing tonight. #sprecher:slick #stimmung:laechelt
+Tomorrow they start remodeling. I'm not sitting around here till then. I've got a trailer down by the river. #sprecher:slick #stimmung:ernst
+Come along. We're not done playing tonight. #sprecher:slick #stimmung:laechelt
 + [“We're coming.”]
     You run through the rain, down to the river. Slick runs ahead, the courier bag over his head. #sprecher:erzaehler #schwenk:slick
     ~ wohnwagenSonntag = true

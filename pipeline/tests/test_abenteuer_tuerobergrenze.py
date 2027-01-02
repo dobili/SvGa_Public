@@ -21,6 +21,12 @@ def test_zu_kleine_tuer_und_zu_hohe_fluegeltuer_sind_befunde():
     assert befund({"sorte": "tuer", "blatt": 1.4, "rahmen": 1.4, "breite": 0.5})
 
 
+def test_kirche_hat_eine_eigene_grenze():
+    """Kirchen stehen in voller Größe, aber auch ihr Portal hat eine Grenze."""
+    assert not _befunde("iw5Kirche", 1) and not _befunde("iw5Kirche", 1.15)
+    assert _befunde("iw5Kirche", 1.2)
+
+
 def test_jede_andere_sorte_hat_einen_grund():
     for bild, angabe in tuerblaetter()["sorten"].items():
         assert angabe["sorte"] in GRENZEN, bild

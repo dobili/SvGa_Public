@@ -5,7 +5,7 @@ Eisenzaun und sahen geschlossen aus, obwohl man hindurchging. Der erste Test hä
 Karten fest, die übrigen die Regeln an kleinen Beispielen ohne Bilder.
 """
 
-from pipeline.abenteuer.zauntor import ZAUNARTEN, art_nach, pruefe, pruefe_tor, tore_der_szene
+from pipeline.abenteuer.zauntor import ZAUNARTEN, art_nach, pruefe, pruefe_tor, tore_der_szene, verdeckt
 
 EISEN = "x/ME_Singles_Terrains_and_Fences_16x16_Fence_1_6.png"
 GELAENDER = "x/24_Additional_Houses_Fence_4_Top_Right_16x16.png"
@@ -59,3 +59,17 @@ def test_zaunart_nach_dateiname():
     assert art_nach(EISEN, ZAUNARTEN) == "eisenzaun"
     assert art_nach(GELAENDER, ZAUNARTEN) == "holzgelaender"
     assert art_nach("x/Wooden_Fence_Type_1_Brown_3_16x16.png", ZAUNARTEN) == "lattenzaun"
+
+
+def test_zaun_ueber_dem_tor_ist_ein_befund():
+    """Befund 35 des Autors (2.1.2027, Landstraße): gleiche Tiefe, der Zaun steht später in der Liste."""
+    namen = {
+        "tor": {"art": "zaun", "quelle": "holztor_zu.png", "breite": 48, "hoehe": 26, "kollision": True},
+        "zaun": {"art": "zaun", "quelle": GELAENDER, "breite": 16, "hoehe": 32, "kollision": True},
+    }
+    tor = {"name": "tor", "x": 816, "y": 166, "breite": 48, "hoehe": 26, "tiefe": 200}
+    zaun = {"name": "zaun", "x": 816, "y": 160, "breite": 8, "hoehe": 32, "tiefe": 200}
+    assert len(verdeckt("k", [tor, zaun], namen)) == 1
+    assert verdeckt("k", [zaun, tor], namen) == []
+    assert verdeckt("k", [{**tor, "tiefe": 201}, zaun], namen) == []
+    assert verdeckt("k", [tor, {**zaun, "x": 810}], namen) == []  # nur 2 Pixel gemeinsam

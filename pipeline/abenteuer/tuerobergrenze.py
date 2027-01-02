@@ -9,6 +9,8 @@ Regel (KARTENREGELN 10.92): Das Türblatt ist höchstens GRENZEN[sorte] mal so h
   1,2- bis 1,5-mal so hoch. Der Autor hat auch die Scheune mit 1,55 (Rahmen 1,75) als zu groß gemeldet.
   Das gilt auch für Flügeltüren öffentlicher Häuser (Autor, 1.1.2027, Kantine Ironwood: „Solche Türen
   musst du natürlich auch berücksichtigen“), gemessen an einem Erwachsenen.
+- portal 1,75: Kirchenportal; Kirchen dürfen größer sein (Autor, 2.1.2027: „bei Kirchen üblich
+  zum Protzen“), deshalb eine eigene Grenze und keine Ausnahme.
 - tor 2,0: für Löschfahrzeug, Boote, Pferde und Wagen.
 - offen: keine Tür (Pavillon), keine Grenze.
 Der Türrahmen ist wie bisher mindestens so hoch und breit wie die Figur.
@@ -37,7 +39,7 @@ from pipeline.abenteuer.tuergroesse import (
 )
 
 SORTE_TUER, SORTE_OFFEN = "tuer", "offen"
-GRENZEN = {SORTE_TUER: 1.5, "tor": 2.0, SORTE_OFFEN: float("inf")}
+GRENZEN = {SORTE_TUER: 1.5, "portal": 1.75, "tor": 2.0, SORTE_OFFEN: float("inf")}
 RUNDUNG = 1e-6
 
 

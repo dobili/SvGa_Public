@@ -528,9 +528,7 @@
     },
     {
       "moebel": "iw5Kirche",
-      "feld": [50, 37],
-      "versatz": [6, 6],
-      "massstab": 0.85
+      "feld": [50, 36]
     },
     {
       "moebel": "mf4Abfalleimer",

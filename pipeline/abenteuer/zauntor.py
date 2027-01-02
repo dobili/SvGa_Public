@@ -15,6 +15,9 @@ Regeln:
   ohne passendes Tor im Paket steht ein Gemini-Wunsch in ``OHNE_TOR``; bis dahin bleibt der
   Durchgang offen (die Zaunenden tragen eigene Pfosten).
 - Ein begehbares Tor darf nicht wie ein geschlossenes aussehen (``GESCHLOSSENE_BILDER``).
+- Kein Zaunstück liegt über dem Tor: Wo sich die Bilder überschneiden, hat das Tor die größere
+  Zeichentiefe, bei gleicher Tiefe steht es später in der Liste (Befund 35 des Autors, 2.1.2027,
+  Landstraße: Zaunpfosten verdeckten die Torpfosten).
 
 Aufruf: ``python -m pipeline.abenteuer.zauntor [--ort KENNUNG]``; Rückgabe 1 bei Befunden.
 Dauertest: pipeline/tests/test_abenteuer_zauntor.py. Abhängigkeiten: kartenbau, durchgang,
@@ -25,9 +28,12 @@ import re
 import sys
 
 from pipeline.abenteuer.durchgang import alle_fassungen
+from pipeline.abenteuer.heldtiefe import app_tiefe
 from pipeline.abenteuer.kartenbau import platziere
 
 K = 16  # Kachel in Pixeln
+# So viele Pixel teilen sich Bilder mindestens, damit eines das andere verdeckt (2 sind nur Kante an Kante).
+UEBERLAPPUNG = 3
 
 # Zaunart nach dem Dateinamen des Bildes (erste Regel, die passt).
 ZAUNARTEN: list[tuple[str, str]] = [
@@ -152,10 +158,40 @@ def pruefe_tor(marke: str, tor: list[dict], gesetzt: list[dict], katalog: dict) 
     return befunde
 
 
+def verdeckt(marke: str, gesetzt: list[dict], katalog: dict) -> list[str]:
+    """Zaunstücke, die über einem Tor gezeichnet werden (mindestens UEBERLAPPUNG Pixel breit).
+
+    Beispiel: halbes Zaunstück, Tiefe 184, nach dem Holztor mit Tiefe 184 in der Liste, 8 Pixel
+    gemeinsam → Befund; Tor mit ``ebene`` 185 → keiner.
+    """
+    befunde = []
+    for i, tor in enumerate(gesetzt):
+        if not ist_tor(katalog.get(tor["name"], {})):
+            continue
+        tiefe = app_tiefe(tor, katalog[tor["name"]])
+        for j, zaun in enumerate(gesetzt):
+            angabe = katalog.get(zaun["name"], {})
+            if angabe.get("art") != "zaun" or ist_tor(angabe) or not _ueberlappt(tor, zaun):
+                continue
+            if (app_tiefe(zaun, angabe), j) > (tiefe, i):
+                wo = f"{marke}: {tor['name']} ({tor['x'] // K}, {tor['y'] // K})"
+                befunde.append(
+                    f"{wo}: {zaun['name']} ({zaun['x'] // K}, {zaun['y'] // K}) liegt über dem Tor"
+                )
+    return befunde
+
+
+def _ueberlappt(a: dict, b: dict) -> bool:
+    """Schneiden sich zwei gesetzte Bilder in Breite und Höhe um mindestens UEBERLAPPUNG Pixel?"""
+    breite = min(a["x"] + a["breite"], b["x"] + b["breite"]) - max(a["x"], b["x"])
+    hoehe = min(a["y"] + a["hoehe"], b["y"] + b["hoehe"]) - max(a["y"], b["y"])
+    return min(breite, hoehe) >= UEBERLAPPUNG
+
+
 def befunde_der_szene(marke: str, szene: dict, katalog: dict) -> list[str]:
     """Alle Torbefunde einer Fassung."""
     gesetzt = platziere(szene, katalog)[0]
-    befunde = []
+    befunde = verdeckt(marke, gesetzt, katalog)
     for tor in tore_der_szene(gesetzt, katalog):
         befunde += pruefe_tor(marke, tor, gesetzt, katalog)
     return befunde

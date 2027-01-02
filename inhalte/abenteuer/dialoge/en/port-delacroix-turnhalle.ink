@@ -155,7 +155,7 @@ Everyone in the gym is looking at you. Nobody says a word. #sprecher:erzaehler
 You pull out the board. Old wood, dark corners. #sprecher:erzaehler
 * [“It's just a board.”]
 - Then I'll talk to mine too. #sprecher:remy #stimmung:bitter
-You're cheating. Like them with their screens, only more old-fashioned. #sprecher:remy #stimmung:bitter
+You're cheating. Like them with their screens, just more old-fashioned. #sprecher:remy #stimmung:bitter
 You didn't understand the move. You played it because someone told you to. #sprecher:erzaehler
 Ninety-eight percent. #sprecher:erzaehler
 * [“Ambrose. Say something.”]

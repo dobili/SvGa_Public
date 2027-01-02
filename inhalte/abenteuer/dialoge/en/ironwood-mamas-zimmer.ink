@@ -98,7 +98,7 @@ Outside, the sky over the steelworks flares orange. The roar arrives a breath la
 Three sentences after every game. Your mother was a tidy player, {held}. #sprecher:ambrose #stimmung:still
 I never was. I didn't write my defeats down. #sprecher:ambrose #stimmung:nachdenklich
 I learned them by heart. #sprecher:ambrose #stimmung:nachdenklich
-* [“What do you do with it?”]
+* [“What do I do with it?”]
 - With a half-empty notebook? You write in it. #sprecher:ambrose #stimmung:laechelt
 What else. #sprecher:ambrose #stimmung:laechelt
 -> heimfahrt

@@ -1469,8 +1469,8 @@
       "ebene": "boden"
     },
     "wg15SturmholzStamm": {
-      "quelle": "spiel/eigene/sturmholz_stamm.png",
-      "breite": 32,
+      "quelle": "spiel/eigene/sturmholz_liegend.png",
+      "breite": 48,
       "hoehe": 48,
       "kollision": false,
       "art": "deko",

@@ -126,7 +126,12 @@
   text-align: center;
 }
 
+/* So breit wie der Text, nicht wie das Fenster: Safari rundet die Ränder rollender Flächen auf ganze
+   Pixel, und der Kasten ragte 0,3 Pixel hinaus (WebKit, 2.1.2027). */
 .abenteuer-geschafft h2 {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
   font-size: 2em;
 }
 

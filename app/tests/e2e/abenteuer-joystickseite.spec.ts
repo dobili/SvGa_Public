@@ -18,6 +18,9 @@ const STAND = {
     treppeAbendGesehen: true,
     hinweisSteuerkreuz: true,
     hinweisAktion: true,
+    // Der Held geht im Test nach links, je nach Tempo bis zu den Kartons: Dort sprach Ambrose, und mit
+    // dem Gespräch verschwand der Joystick (WebKit, 2.1.2027).
+    blick_mapleFalls_wohnzimmer_kartons_gesehen: true,
   },
 };
 const FOTOS = process.env.JOYSTICK_FOTOS;

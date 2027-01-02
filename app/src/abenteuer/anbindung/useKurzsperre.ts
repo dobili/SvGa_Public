@@ -30,6 +30,38 @@ export function useKurzsperre(): boolean {
   return bereit;
 }
 
+/** So oft sieht die Tipppause nach (ms). */
+const TAKT_MS = 100;
+/** Kommt ein Takt so spät (ms), stand das Gerät still, und Tipps aus dieser Zeit stehen noch an. */
+const STILLSTAND_MS = 200;
+
+/**
+ * Zählt die Ruhe ohne Tipp, aber nur in Takten, in denen das Gerät Tipps auch annehmen konnte.
+ * Warum (WebKit, 2.1.2027): Beim Aufbau des Abspanns stand die Seite 0,8 s still; die Uhr lief in
+ * dieser Zeit ab, und der nachgeholte Tipp schloss den Abspann ungesehen.
+ * Sonderfall: Kommt jeder Takt zu spät (sehr langsames Gerät), zählt trotzdem jeder zweite.
+ * Beispiel: Takte alle 100 ms → nach dem sechsten ist Ruhe; ein Tipp beginnt von vorn.
+ */
+export class Ruhezaehler {
+  private ruhe = 0;
+  private spaet = false;
+
+  constructor(private zuletzt: number) {}
+
+  /** Ein Tipp: von vorn. */
+  tipp(): void {
+    this.ruhe = 0;
+  }
+
+  /** Ein Takt zur Zeit `jetzt` (ms). Ausgabe: War lange genug Ruhe? */
+  takt(jetzt: number): boolean {
+    this.spaet = jetzt - this.zuletzt > STILLSTAND_MS && !this.spaet;
+    this.zuletzt = jetzt;
+    if (!this.spaet) this.ruhe += TAKT_MS;
+    return !this.spaet && this.ruhe >= KURZSPERRE_MS;
+  }
+}
+
 /**
  * Für Seiten, die während schnellen Tippens erscheinen: bedienbar erst, wenn KURZSPERRE_MS lang
  * niemand getippt hat; jeder Tipp beginnt die Pause neu. Quer liegt „Weiter“ der Aktseite dort, wo eben
@@ -42,14 +74,14 @@ export function useTipppause(): boolean {
   const [bereit, setzeBereit] = useState(false);
   useEffect(() => {
     if (bereit) return;
-    let uhr = setTimeout(() => setzeBereit(true), KURZSPERRE_MS);
-    const vonVorn = (): void => {
-      clearTimeout(uhr);
-      uhr = setTimeout(() => setzeBereit(true), KURZSPERRE_MS);
-    };
+    const zaehler = new Ruhezaehler(performance.now());
+    const uhr = setInterval(() => {
+      if (zaehler.takt(performance.now())) setzeBereit(true);
+    }, TAKT_MS);
+    const vonVorn = (): void => zaehler.tipp();
     window.addEventListener("pointerdown", vonVorn, true);
     return () => {
-      clearTimeout(uhr);
+      clearInterval(uhr);
       window.removeEventListener("pointerdown", vonVorn, true);
     };
   }, [bereit]);

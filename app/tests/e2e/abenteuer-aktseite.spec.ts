@@ -60,6 +60,8 @@ const STAND = {
 };
 
 const FOTOS = process.env.AKTSEITE_FOTOS;
+/** Länger als die Sperre des Knopfs (useKurzsperre.ts). */
+const STILLSTAND_MS = 900;
 
 /** Ragt etwas aus der Seite, oder ist eine Zeile breiter als ihr Kasten? */
 function ragtHinaus(page: Page): Promise<string[]> {
@@ -232,6 +234,15 @@ test("Schnelles Tippen überspringt weder Seite noch Abspann", async ({ page }) 
   for (let i = 0; i < 15; i += 1) {
     await tippe();
     await page.waitForTimeout(100);
+  }
+  // Steht das Gerät kurz still, kommt ein Tipp aus dieser Zeit erst danach an: Auch er schließt nichts.
+  for (let i = 0; i < 3; i += 1) {
+    const stillstand = page.evaluate((ms) => {
+      const ende = performance.now() + ms;
+      while (performance.now() < ende);
+    }, STILLSTAND_MS);
+    await tippe();
+    await stillstand;
   }
   await expect(seite).toBeVisible();
   await expect(weiter).toBeEnabled();

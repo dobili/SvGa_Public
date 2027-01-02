@@ -403,7 +403,7 @@ Juno came in on the morning bus from Maple Falls. Summer break. She's already si
 She gave you a page in it, empty, with a glitter frame: For what's still to come. #sprecher:erzaehler
 At the end of the main street the highway begins. Mom jingles the car key. #sprecher:erzaehler
 Dot brought us her car, and she's staying here. Three weeks of vacation, the three of us, and we'll see more than from the train. #sprecher:mutter #stimmung:laechelt #schwenk:held
-A carriage without horses. In my day you took the stagecoach, and it didn't always take you. #sprecher:ambrose #stimmung:lacht
+In my day you took the stagecoach, and it didn't always take you. #sprecher:ambrose #stimmung:lacht
 Mom takes the wheel, and you sit next to her. In the back, Juno slides over to the middle. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
 * [Drive on]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.

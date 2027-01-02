@@ -251,10 +251,15 @@ export class Belebungsschicht {
   sperren(): Phaser.GameObjects.Rectangle[] {
     return this.darsteller.flatMap((d) => d.sperre ?? []);
   }
-  /** Lebendschach (lebendschachschicht.ts): Kinder nach Namensanfang; `ruhe` blendet sie aus. */
+  /**
+   * Lebendschach (lebendschachschicht.ts): Kinder nach Namensanfang; `ruhe` blendet sie aus. Ohne
+   * eigenen Bogen zählt das Platzhalterbild: Sonst fehlten die Figuren, und die Kinder sperrten weiter.
+   */
   kinder(praefix: string): { readonly name: string; readonly bogen: string }[] {
     return this.darsteller.flatMap((d) =>
-      d.v.name.startsWith(praefix) && d.bogen ? [{ name: d.v.name, bogen: d.bogen }] : [],
+      d.v.name.startsWith(praefix)
+        ? [{ name: d.v.name, bogen: d.bogen ?? d.sprite.texture.key }]
+        : [],
     );
   }
   ruhe(namen: readonly string[]): void {

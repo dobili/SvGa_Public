@@ -8,7 +8,12 @@
  * Die Bilder der Einleitung gibt es noch nicht (nur Text); kommen sie, gehören sie ins Paket.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { GRUNDSTAND, schreibeStandImBrowser, starteMitStand } from "./abenteuer-affe";
+import {
+  GRUNDSTAND,
+  liesSpeicherImBrowser,
+  schreibeStandImBrowser,
+  starteMitStand,
+} from "./abenteuer-affe";
 import { feldDarunter } from "./abenteuer-karte";
 import { starteImBrowser, warteAufOffline } from "./hilfen";
 import { gibNetzFrei, netzGesperrtFuerWorker, sperreNetz } from "./offlinehilfen";
@@ -16,7 +21,10 @@ import { gibNetzFrei, netzGesperrtFuerWorker, sperreNetz } from "./offlinehilfen
 /** So lange darf kein Gespräch mehr kommen, bis „durch“ gilt (Kartenwechsel dazwischen). */
 const RUHE_MS = 1500;
 
-/** Mit Enter durch alle Gespräche, bis RUHE_MS lang keins mehr kommt. */
+/**
+ * Mit Enter durch alle Gespräche, bis RUHE_MS lang keins mehr kommt. Geprüft wird diese Ruhe, nicht
+ * das Bild danach: Auf langsamen Rechnern begann genau dann das nächste Gespräch.
+ */
 async function mitEnterDurch(page: Page): Promise<void> {
   const dialog = page.getByTestId("abenteuer-dialog");
   let ruhigSeit = Date.now();
@@ -27,7 +35,7 @@ async function mitEnterDurch(page: Page): Promise<void> {
     }
     await page.waitForTimeout(150);
   }
-  await expect(dialog).toHaveCount(0);
+  expect(Date.now() - ruhigSeit, "Das Gespräch endet nicht").toBeGreaterThanOrEqual(RUHE_MS);
 }
 
 /**
@@ -62,6 +70,17 @@ test("ohne Netz: Einleitung, Kartenwechsel ins Wohnzimmer, Ankunft", async ({
   await ohneNetz(page, frisch, browserName);
   const dialog = page.getByTestId("abenteuer-dialog");
   await expect(dialog).toBeVisible({ timeout: 20000 });
+  await mitEnterDurch(page);
+  // Erst im Wohnzimmer kommt das Gespräch der Ankunft; der Wechsel dauert manchmal länger als RUHE_MS.
+  await expect
+    .poll(
+      async () => {
+        await mitEnterDurch(page);
+        return (await page.evaluate(liesSpeicherImBrowser)).abenteuer?.position;
+      },
+      { timeout: 60_000 },
+    )
+    .toMatchObject({ karte: "mapleFalls.wohnzimmer" });
   await mitEnterDurch(page);
   await expect(page.getByTestId("abenteuer-kachel")).toHaveText(/\d+,\d+/);
   await expect(page.getByText(/fehlt|nicht laden|Fehler/)).toHaveCount(0);

@@ -6457,6 +6457,19 @@
       "hinweis": "Bildschirm von Perfect Move auf einem Ständerpult (Roman Kap. 9, Ink bildschirm_pult)",
       "maske_fein": ["....", "....", "....", "....", ".##.", ".##.", ".##.", "...."]
     },
+    "mf28InnentuerGrau": {
+      "quelle": "spiel/eigene/innentuer_grau.png",
+      "breite": 16,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "tuer",
+      "blick": "unten",
+      "zustand": "gebraucht",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "hängt in der Wand",
+      "hinweis": "Innentür in der Höhe der Figur (28 Pixel), statt der alten mit 21 Pixeln (Durchsicht 2.1.2027)"
+    },
     "mf12InnentuerHolz": {
       "quelle": "spiel/eigene/innentuer_holz.png",
       "quelle_fein": "spiel/eigene/f25/n2312/innentuer_holz.png",

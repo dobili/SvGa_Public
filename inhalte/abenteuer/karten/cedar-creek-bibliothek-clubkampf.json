@@ -2312,12 +2312,12 @@
     },
     {
      "id": 57,
-     "name": "cc4Kellertuer",
+     "name": "mf28InnentuerGrau",
      "type": "moebel",
      "x": 32,
-     "y": 112,
+     "y": 96,
      "width": 16,
-     "height": 32,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [

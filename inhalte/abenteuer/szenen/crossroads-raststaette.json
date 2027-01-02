@@ -161,8 +161,8 @@
       "feld": [19, 1]
     },
     {
-      "moebel": "wzTuer",
-      "feld": [20, 1],
+      "moebel": "mf28InnentuerGrau",
+      "feld": [20, 0],
       "an_wand": true
     },
     {

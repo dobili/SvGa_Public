@@ -1799,12 +1799,12 @@
     },
     {
      "id": 45,
-     "name": "wzTuer",
+     "name": "mf28InnentuerGrau",
      "type": "moebel",
      "x": 320,
-     "y": 16,
+     "y": 0,
      "width": 16,
-     "height": 32,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "properties": [

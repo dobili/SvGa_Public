@@ -133,10 +133,7 @@ AUSNAHMEN: dict[str, str] = {
     "ca27Cafetisch": "Sitzgruppe aus Tisch und zwei Stühlen auf einer Pflasterplatte; die Höhe enthält die "
     "Stühle dahinter und davor (wie ein Picknicktisch)",
     "sc27Bierbank": "Bierzeltgarnitur: Tisch mit Bank davor, wie ein Picknicktisch (Band PICKNICK bis 1,3)",
-    "cc12KellertuerRiegel": INNENTUER,
     "cc4Kellertuer": INNENTUER,
-    "wzTuer": INNENTUER,
-    "mf2Haustuer": INNENTUER,
 }
 
 

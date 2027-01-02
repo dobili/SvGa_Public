@@ -57,8 +57,8 @@
       "versatz": [0, 5]
     },
     {
-      "moebel": "mf2Haustuer",
-      "feld": [21, 4],
+      "moebel": "mf12InnentuerHolz",
+      "feld": [21, 3],
       "an_wand": true
     },
     {

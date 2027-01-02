@@ -51,8 +51,8 @@
       "id": "anrichte"
     },
     {
-      "moebel": "wzTuer",
-      "feld": [10, 1],
+      "moebel": "mf28InnentuerGrau",
+      "feld": [10, 0],
       "an_wand": true
     },
     {

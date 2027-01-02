@@ -127,7 +127,7 @@ But it still moves. #sprecher:kira #stimmung:laechelt
 // oder Remis; Dokument 10, Abschnitt 3a: Münzen, Funde, ein Extra; der Fund ist Kiras Falke, das
 // Extra die Partie am Varianten-Tisch in Crossroads).
 === kira_angebot ===
-With a clock? Not today. Clocks are for people in a hurry. #sprecher:kira #stimmung:froh
+But no clock. Clocks are for people in a hurry. #sprecher:kira #stimmung:froh
 She pushes the falcon and the bison over to you. Yours come onto the board when you bring them in. #sprecher:erzaehler
 {lehreFalkeUndBisonOffen: -> lehre_kira}
 ~ beginnePartie("hochebene.falkeUndBison")

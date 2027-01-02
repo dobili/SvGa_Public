@@ -98,7 +98,9 @@ export class Lebendschachschicht {
     const von = brettfeld(s, this.kachel);
     const blick = blickZu(von, ziel);
     const anim = blick ? laufname(s.texture.key, blick) : "";
-    if (anim && this.szene.anims.exists(anim)) s.play(anim);
+    // Das Platzhalterbild hat keine Laufbilder: Seine Animation ist leer, Phaser bräche daran ab.
+    const bilder = this.szene.anims.exists(anim) ? this.szene.anims.get(anim)?.frames : undefined;
+    if (bilder?.length) s.play(anim);
     const p = standpunkt(ziel, this.kachel);
     const felder = Math.max(Math.abs(ziel.x - von.x), Math.abs(ziel.y - von.y));
     return new Promise((fertig) => {

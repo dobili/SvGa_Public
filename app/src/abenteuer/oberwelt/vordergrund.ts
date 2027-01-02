@@ -14,7 +14,8 @@
  *     Schichtarbeiter verdeckte die Lehne ganz): Katalog `vordergrund.luecken`, Rechtecke im Rahmen,
  *     an denen das Bild die Sitzfläche hinter der Lehne zeigt; dort bleibt der Ausschnitt offen.
  * - Liegen im Bett: die Decke über die ganze Länge bis auf die Kopfseite; Kopf und Kissen bleiben
- *   frei.
+ *   frei. Die Figur selbst wird an der Decke abgeschnitten (kopfausschnitt): Gekippt ist sie breiter
+ *   als das Bett, und über der Decke ragte ihre Schulter heraus (Befund 34 des Autors, 1.1.2027).
  *
  * Warum so: Im Diner lag das Bild einer Sitzenden ganz über dem Tresenhocker; im Bett lag der Held auf
  * der Decke statt darunter. Ein zweites, beschnittenes Bild braucht keine eigenen Grafiken und gilt
@@ -154,6 +155,26 @@ export function bettausschnitt(
   const frei = Math.round(sichtbar.breite * anteil);
   const x = kopfseite === "links" ? sichtbar.x + frei : sichtbar.x;
   return { x, y: sichtbar.y, breite: sichtbar.breite - frei, hoehe: sichtbar.hoehe };
+}
+
+/**
+ * Der Teil einer Liegenden, der neben der Decke sichtbar bleibt (Kopf und Hals), im Rahmen ihres
+ * Bildes. `grenze` ist der Rand der Decke in Weltpixeln von der Bildmitte aus, `gekippt` heißt: das
+ * Standbild liegt um eine Vierteldrehung, der Kopf (oben im Rahmen) zeigt zur Kopfseite.
+ * Beispiel: gekippt, 32 × 32, Maßstab 2/3, Kopf links, Grenze −4 → Zeilen 0 bis 10.
+ */
+export function kopfausschnitt(
+  rahmen: { readonly breite: number; readonly hoehe: number },
+  massstab: number,
+  gekippt: boolean,
+  kopfseite: "links" | "rechts",
+  grenze: number,
+): Umriss {
+  const laenge = gekippt ? rahmen.hoehe : rahmen.breite;
+  const zumKopf = kopfseite === "links" ? grenze : -grenze;
+  const frei = Math.min(laenge, Math.max(0, Math.round(laenge / 2 + zumKopf / massstab)));
+  if (gekippt) return { x: 0, y: 0, breite: rahmen.breite, hoehe: frei };
+  return { x: kopfseite === "links" ? 0 : laenge - frei, y: 0, breite: frei, hoehe: rahmen.hoehe };
 }
 
 /** Ein gemerktes Möbelbild mit Angaben für den Vordergrund. */
@@ -311,8 +332,10 @@ export function kopfseiteUnter(
 
 /** Entfernt die Decke über einer Figur (beim Aufstehen oder neuen Stellen). */
 export function nimmDeckeWeg(figur: Phaser.GameObjects.Sprite): void {
+  if (!figur.getData(DECKE)) return;
   zerstoere(figur.getData(DECKE));
   figur.setData(DECKE, null);
+  figur.setCrop();
 }
 
 /**
@@ -328,8 +351,7 @@ export function zerstoere(bild: unknown): void {
 /**
  * Deckt eine Liegende zu: das Bettbild unter (x, y) ein zweites Mal über ihr, ohne die Kopfseite
  * (bettausschnitt). Die Kopfseite zählt im Rahmen, also vor dem Spiegeln; ohne Angabe im Namen gilt
- * `vorgabe` (wie beim Liegebild). Ohne Bett geschieht nichts. Beispiel: Held im Dachboden, Oma Ruth
- * im Tagesablauf.
+ * `vorgabe` (wie beim Liegebild). Ohne Bett geschieht nichts. Beispiel: Held im Dachboden.
  */
 export function deckeZu(
   figur: Phaser.GameObjects.Sprite,
@@ -343,7 +365,19 @@ export function deckeZu(
   if (!eintrag || !sichtbar) return;
   const seite = kopfseiteDesBetts(eintrag.name, false, eintrag.ende) ?? vorgabe;
   const ausschnitt = bettausschnitt(sichtbar, seite, eintrag.angabe);
-  figur.setData(DECKE, legeAusschnitt(eintrag, ausschnitt, figur.depth + VORDERGRUND_ABSTAND));
+  const decke = legeAusschnitt(eintrag, ausschnitt, figur.depth + VORDERGRUND_ABSTAND);
+  figur.setData(DECKE, decke);
+  if (!ausschnitt || !decke) return;
+  const bett = eintrag.bild.getBounds();
+  const dichte = bett.width / eintrag.bild.frame.width;
+  const gespiegelt = eintrag.bild.flipX;
+  const rand = seite === "links" ? ausschnitt.x : ausschnitt.x + ausschnitt.breite;
+  const grenze = gespiegelt ? bett.right - rand * dichte : bett.x + rand * dichte;
+  const rahmen = { breite: figur.frame.width, hoehe: figur.frame.height };
+  const kopf = (seite === "links") !== gespiegelt ? "links" : "rechts"; // in der Welt
+  const mitte = grenze - figur.getCenter().x; // nicht figur.x (rueckeAnsKopfende)
+  const frei = kopfausschnitt(rahmen, figur.scaleX, figur.rotation !== 0, kopf, mitte);
+  figur.setCrop(frei.x, frei.y, frei.breite, frei.hoehe);
 }
 
 /**

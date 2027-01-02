@@ -602,7 +602,9 @@
     },
     {
       "moebel": "ld20Dorfbaeckerei",
-      "feld": [3, 36]
+      "feld": [3, 37],
+      "versatz": [13, 6],
+      "massstab": 0.85
     },
     {
       "moebel": "ld5Seil",
@@ -813,7 +815,11 @@
       "name": "waescherin",
       "typ": "statist",
       "feld": [17, 39],
-      "eigenschaften": {"tun": "hängt im Nebel Wäsche auf", "wann": "morgen", "sagt": "statist.lockport.aussen.waescherin"}
+      "eigenschaften": {
+        "tun": "hängt im Nebel Wäsche auf",
+        "wann": "morgen",
+        "sagt": "statist.lockport.aussen.waescherin"
+      }
     },
     {
       "name": "bootsbauer",

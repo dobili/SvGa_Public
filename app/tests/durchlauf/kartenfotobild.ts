@@ -45,6 +45,8 @@ const UEBERLAPPUNG_PX = 2 * KACHEL_PX;
 const HELD_FENSTER_PX = 4 * KACHEL_PX;
 /** Höchstens so viele Teile je Karte (240 Kacheln brauchen 3). */
 const TEILE_HOECHSTENS = 8;
+/** So weit rückt der Held höchstens vor das Ziel, wenn ein Teil nichts Neues zeigt (drei Schritte). */
+const ZURUECK_HOECHSTENS_PX = 6 * HELD_FENSTER_PX;
 
 /** Ein Teilbild: der sichtbare Teil der Karte, seine Lage und der Held, in Bildpunkten der Karte. */
 export interface Teil {
@@ -132,11 +134,14 @@ export async function setzeZusammen(
   const heldErster = achse === "x" ? erster.held.x : erster.held.y;
   const amRand = erstAb.von === 0 || erstAb.bis === laenge;
   const heldImBild = amRand ? sichtLaenge / 2 : heldErster - erstAb.von;
+  // Lag das nächste freie Feld zu weit hinter dem Ziel, begann die Ansicht erst nach der Lücke (Kanalweg,
+  // 2.1.2027: 80 Pixel am Nordrand fehlten, jeder weitere Teil gleich). Dann den Helden weiter davor setzen.
+  let zurueck = 0;
   for (let i = 1; i < TEILE_HOECHSTENS; i++) {
     const luecke = abdeckung.ersteLuecke();
     if (luecke === null) break;
     const ziel = naechsteHeldenlage(luecke, heldImBild, UEBERLAPPUNG_PX, laenge, HELD_FENSTER_PX);
-    const kachel = Math.floor(ziel / KACHEL_PX);
+    const kachel = Math.floor(Math.max(0, ziel - zurueck) / KACHEL_PX);
     const t = await laden(kachel);
     if (quer(t) !== (achse === "x" ? flaeche.hoehe : flaeche.breite)) {
       throw new Error(`Teil ${i + 1} zeigt die Karte quer nicht ganz`);
@@ -144,8 +149,13 @@ export async function setzeZusammen(
     const h = achse === "x" ? t.held.x : t.held.y;
     const ausser = { von: h - HELD_FENSTER_PX, bis: h + HELD_FENSTER_PX };
     const neu = abdeckung.decke(abschnitt(t, achse), ausser);
-    if (!neu.length)
-      throw new Error(`Teil ${i + 1} (Held bei Kachel ${kachel}) deckt nichts Neues`);
+    if (!neu.length) {
+      if (zurueck >= ZURUECK_HOECHSTENS_PX)
+        throw new Error(`Teil ${i + 1} (Held bei Kachel ${kachel}) deckt nichts Neues`);
+      zurueck += 2 * HELD_FENSTER_PX;
+      continue;
+    }
+    zurueck = 0;
     stuecke.push({ teil: t, neu });
   }
   const luecke = abdeckung.ersteLuecke();

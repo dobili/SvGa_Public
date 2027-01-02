@@ -495,7 +495,9 @@
     },
     {
       "moebel": "gt8Bestatter",
-      "feld": [31, 27]
+      "feld": [31, 27],
+      "versatz": [6, 13],
+      "massstab": 0.88
     },
     {
       "moebel": "gtHeu",

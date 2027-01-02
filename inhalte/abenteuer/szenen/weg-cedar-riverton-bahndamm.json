@@ -7,7 +7,11 @@
   "boden": "gras",
   "wandart": "gras",
   "boden_glatt": [
-    [97, 21, 1, 6],[112, 17, 1, 1], [118, 21, 2, 1]],
+    [97, 21, 1, 6],
+    [112, 17, 1, 1],
+    [118, 21, 2, 1]
+  ],
+  "rand_ton": ["erde"],
   "boeden": {
     "e": "erde",
     "k": "schotter",
@@ -176,18 +180,6 @@
     {
       "moebel": "wc9BoeschungNord",
       "feld": [42, 5]
-    },
-    {
-      "moebel": "wc9BoeschungNord",
-      "feld": [43, 5]
-    },
-    {
-      "moebel": "wc9BoeschungNord",
-      "feld": [44, 5]
-    },
-    {
-      "moebel": "wc9BoeschungNord",
-      "feld": [45, 5]
     },
     {
       "moebel": "wc9BoeschungNord",
@@ -1140,11 +1132,6 @@
       "moebel": "wc5Busch",
       "feld": [35, 0],
       "versatz": [-6, 0]
-    },
-    {
-      "moebel": "wc5BuschB",
-      "feld": [43, 0],
-      "versatz": [4, 1]
     },
     {
       "moebel": "wc5BuschB",
@@ -2392,7 +2379,8 @@
     },
     {
       "moebel": "wc14Stellwerk",
-      "feld": [42, 1]
+      "feld": [42, 0],
+      "zuschnitt": [0, 8, 0, 0]
     },
     {
       "moebel": "n1ZaunM",

@@ -680,7 +680,7 @@
      "name": "dingSchachbrett1",
      "type": "ausloeser",
      "x": 48,
-     "y": 128,
+     "y": 96,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -691,7 +691,7 @@
      "name": "dingSchachbrett2",
      "type": "ausloeser",
      "x": 240,
-     "y": 128,
+     "y": 96,
      "width": 16,
      "height": 16,
      "rotation": 0,
@@ -1202,16 +1202,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../.#."
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/.....###..../.....###..../............/............"
       }
      ]
     },
@@ -1281,16 +1271,6 @@
        "name": "kollision",
        "type": "bool",
        "value": true
-      },
-      {
-       "name": "maske",
-       "type": "string",
-       "value": ".../.#."
-      },
-      {
-       "name": "maske_fein",
-       "type": "string",
-       "value": "............/............/............/............/.....###..../.....###..../............/............"
       }
      ]
     },

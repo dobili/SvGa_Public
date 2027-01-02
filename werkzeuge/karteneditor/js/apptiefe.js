@@ -314,6 +314,8 @@ var KE_APP = (() => {
   };
 
   // src/abenteuer/oberwelt/sitzrichtung.ts
+  var REIHENFOLGE = ["rechts", "oben", "links", "unten"];
+  var STANDBILD_VORN = REIHENFOLGE.indexOf("unten");
   var VIERTELDREHUNG = Math.PI / 2;
 
   // src/abenteuer/oberwelt/zeichentiefe.ts
@@ -437,9 +439,14 @@ var KE_APP = (() => {
     const flach = m.angabe.ebene === "boden" || !m.angabe.kollision;
     return flach && m.tiefe === BODENTIEFE;
   }
+  function reinerMassstab(m) {
+    if (!m.form) return 1;
+    const { drehung, spiegeln, zuschnitt, massstab } = m.form;
+    return drehung === 0 && !spiegeln && !zuschnitt ? massstab : null;
+  }
   function geltende(m, kachel) {
     const bereiche = m.angabe.teilbereiche;
-    if (!bereiche || bereiche.length === 0 || m.form) return [];
+    if (!bereiche || bereiche.length === 0 || reinerMassstab(m) === null) return [];
     return tiefeIstVorgabe(m, kachel) ? bereiche : [];
   }
   function bildteile(m, kachel) {
@@ -449,19 +456,16 @@ var KE_APP = (() => {
     if (bereiche.length === 0) {
       return [{ ausschnitt: { x: 0, y: 0, breite, hoehe }, tiefe, ganz: true }];
     }
-    let rest = [[0, 0, breite, hoehe]];
+    const massstab = reinerMassstab(m) ?? 1;
+    const [b1, h1] = [breite, hoehe].map((n) => Math.ceil(n / massstab) * massstab);
+    let rest = [[0, 0, b1, h1]];
     const teile = [];
     for (const b of bereiche) {
-      const [x0, y0, x1, y1] = b.rechteck;
-      const r = [
-        Math.max(0, x0),
-        Math.max(0, y0),
-        Math.min(breite, x1),
-        Math.min(hoehe, y1)
-      ];
+      const [x0, y0, x1, y1] = b.rechteck.map((n) => n * massstab);
+      const r = [Math.max(0, x0), Math.max(0, y0), Math.min(b1, x1), Math.min(h1, y1)];
       if (r[2] <= r[0] || r[3] <= r[1]) continue;
       rest = rest.flatMap((s) => abziehen(s, r));
-      const eigene = b.ebene === "boden" ? BODENTIEFE : typeof b.sortierlinie === "number" ? m.y + b.sortierlinie : tiefe;
+      const eigene = b.ebene === "boden" ? BODENTIEFE : typeof b.sortierlinie === "number" ? m.y + b.sortierlinie * massstab : tiefe;
       const linie = b.ebene !== "boden" && typeof b.sortierlinie === "number";
       teile.push({
         ausschnitt: ausschnitt(r),
@@ -474,8 +478,10 @@ var KE_APP = (() => {
   }
   function bodenbereiche(m) {
     const bereiche = m.angabe.boden_bereiche;
-    if (!bereiche || m.form) return [];
-    return bereiche.map(([x0, y0, x1, y1]) => ({
+    const massstab = reinerMassstab(m);
+    if (!bereiche || massstab === null) return [];
+    const skaliert = bereiche.map((b) => b.map((n) => n * massstab));
+    return skaliert.map(([x0, y0, x1, y1]) => ({
       x: m.x + x0,
       y: m.y + y0,
       breite: x1 - x0,

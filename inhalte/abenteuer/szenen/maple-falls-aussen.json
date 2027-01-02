@@ -201,7 +201,9 @@
     },
     {
       "moebel": "mf4Schule",
-      "feld": [39, 0]
+      "feld": [40, 4],
+      "versatz": [13, 11],
+      "massstab": 0.802
     },
     {
       "moebel": "mf4Fahnenmast",
@@ -1458,6 +1460,14 @@
       "feld": [7, 24],
       "versatz": [2, 0],
       "wenn": "(angelnGesehen oder junoFahrradGesehen) und nicht ankunftIronwoodGesehen"
+    },
+    {
+      "moebel": "mf4BuschKlein",
+      "feld": [39, 13]
+    },
+    {
+      "moebel": "mf4Busch",
+      "feld": [61, 9]
     }
   ],
   "ausloeser": [
@@ -1485,11 +1495,11 @@
     },
     {
       "name": "schule",
-      "feld": [47, 20]
+      "feld": [47, 21]
     },
     {
       "name": "schule",
-      "feld": [48, 20]
+      "feld": [48, 21]
     },
     {
       "name": "park",

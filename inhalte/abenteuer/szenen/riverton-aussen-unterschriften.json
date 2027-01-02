@@ -479,7 +479,9 @@
     },
     {
       "moebel": "rv5Gueterschuppen",
-      "feld": [53, 4]
+      "feld": [54, 6],
+      "versatz": [-3, 0],
+      "massstab": 0.8
     },
     {
       "moebel": "cc4Holzstapel",
@@ -492,7 +494,9 @@
     },
     {
       "moebel": "rv8Bahnhof",
-      "feld": [25, 3]
+      "feld": [27, 6],
+      "versatz": [3, 0],
+      "massstab": 0.8
     },
     {
       "moebel": "rv12LaternePlakat",

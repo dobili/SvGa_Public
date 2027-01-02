@@ -23,15 +23,15 @@
     "                        ",
     "                        ",
     "                        ",
-    "  gggggggggggggggggggg  ",
-    "  gggggggggggggggggggg  ",
-    "  ....................  ",
-    "  ....................  ",
-    "  ....................  ",
-    "  ....................  ",
-    "  gggggggggggggggggggg  ",
-    "  gggggggggggggggggggg  ",
-    "  gggggggggggggggggggg  ",
+    "   gggggggggggggggggg   ",
+    "   gggggggggggggggggg   ",
+    "   ..................   ",
+    "   ..................   ",
+    "   ..................   ",
+    "   ..................   ",
+    "   gggggggggggggggggg   ",
+    "   gggggggggggggggggg   ",
+    "   gggggggggggggggggg   ",
     "                        ",
     "                        ",
     "                        ",
@@ -40,32 +40,37 @@
   "objekte": [
     {
       "moebel": "el11Buchladen",
-      "feld": [1, 0],
-      "versatz": [-8, 0],
+      "feld": [2, 1],
+      "versatz": [3, 3],
+      "massstab": 0.9,
       "bauteil_ok": true
     },
     {
       "moebel": "el11Schneider",
-      "feld": [5, 0],
-      "versatz": [-8, 0],
+      "feld": [5, 1],
+      "versatz": [8, 3],
+      "massstab": 0.9,
       "bauteil_ok": true
     },
     {
       "moebel": "el11Kaffeehaus",
-      "feld": [9, 0],
-      "versatz": [-8, 0],
+      "feld": [8, 1],
+      "versatz": [7, 3],
+      "massstab": 0.9,
       "bauteil_ok": true
     },
     {
       "moebel": "el11Schachsalon",
-      "feld": [13, 0],
-      "versatz": [-8, 0],
+      "feld": [12, 1],
+      "versatz": [5, 3],
+      "massstab": 0.9,
       "bauteil_ok": true
     },
     {
       "moebel": "el11Pub",
-      "feld": [17, 0],
-      "versatz": [-8, 0],
+      "feld": [16, 1],
+      "versatz": [0, 3],
+      "massstab": 0.9,
       "bauteil_ok": true
     },
     {
@@ -127,14 +132,14 @@
   "ausloeser": [
     {
       "name": "start",
-      "feld": [2, 12],
+      "feld": [3, 12],
       "eigenschaften": {
         "richtung": "rechts"
       }
     },
     {
       "name": "ankunft",
-      "feld": [3, 12]
+      "feld": [4, 12]
     },
     {
       "name": "kaffeehausTuer",
@@ -229,7 +234,5 @@
     }
   ],
   "toenung": "sepia",
-  "sperren": [
-    [8, 16]
-  ]
+  "sperren": [[8, 16]]
 }

@@ -197,7 +197,9 @@
     },
     {
       "moebel": "sd6SandsackStapel",
-      "feld": [60, 11]
+      "feld": [60, 11],
+      "versatz": [7, 10],
+      "massstab": 0.7
     },
     {
       "moebel": "sd6SandsackHaufen",
@@ -209,7 +211,9 @@
     },
     {
       "moebel": "sd01Pumpenhaus",
-      "feld": [154, 11]
+      "feld": [154, 12],
+      "versatz": [10, 8],
+      "massstab": 0.85
     },
     {
       "moebel": "pwZelt",
@@ -1081,7 +1085,15 @@
     }
   ],
   "zustand": ["neu", "gebraucht", "alt"],
-  "stil": ["einfach", "modern", "rustikal", "klassisch", "natur", "laendlich", "landhaus"],
+  "stil": [
+    "einfach",
+    "modern",
+    "rustikal",
+    "klassisch",
+    "natur",
+    "laendlich",
+    "landhaus"
+  ],
   "datei": "karten/weg-silicon-delacroix-deich.json",
   "kante": "klippe",
   "fels": "gras",

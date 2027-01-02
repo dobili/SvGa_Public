@@ -73,7 +73,7 @@
     },
     {
       "moebel": "sc7Gondel",
-      "feld": [13, 13]
+      "feld": [13, 12]
     },
     {
       "moebel": "rvTopfpflanze",
@@ -109,7 +109,7 @@
     },
     {
       "moebel": "sc16Seilrad",
-      "feld": [13, 8],
+      "feld": [13, 10],
       "id": "seilrad"
     },
     {

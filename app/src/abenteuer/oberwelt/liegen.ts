@@ -10,7 +10,14 @@ import { rahmenzahl } from "./figurensitz";
 import type { Feld } from "./gefuehrterweg";
 import { rueckeAnsKopfende } from "./liegelage";
 import type { Moebel } from "./moebel";
-import { kippwinkel, kopfseiteDesBetts, liegebild, LIEGT, type Kopfseite } from "./sitzrichtung";
+import {
+  kippwinkel,
+  kopfseiteDesBetts,
+  liegebild,
+  LIEGT,
+  STANDBILD_VORN,
+  type Kopfseite,
+} from "./sitzrichtung";
 import { deckeZu } from "./vordergrund";
 
 /** Liegend über dem Bett gezeichnet: so viele Kacheln tiefer als die eigene Fußkachel. */
@@ -55,7 +62,8 @@ function kopfseiteAuf(z: Liegezugang, feld: Feld): Kopfseite {
 export function legeHin(z: Liegezugang, figur: Phaser.Physics.Arcade.Sprite, feld: Feld): void {
   const kopf = kopfseiteAuf(z, feld);
   const rahmen = liegebild(rahmenzahl(figur), kopf);
-  if (rahmen === null) figur.setRotation(kippwinkel(kopf));
+  // Ohne Liegebild das Standbild von vorn: Mit dem Blick davor lag Ambrose mit dem Hinterkopf oben.
+  if (rahmen === null) figur.setFrame(STANDBILD_VORN).setRotation(kippwinkel(kopf));
   else figur.setFrame(rahmen);
   figur.setOrigin(MITTE, MITTE);
   const [x, y] = [figur.x, figur.y];

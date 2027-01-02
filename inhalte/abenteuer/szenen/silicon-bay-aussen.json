@@ -403,21 +403,29 @@
     {
       "moebel": "wg6StandGross",
       "feld": [13, 49],
+      "versatz": [8, 13],
+      "massstab": 0.8,
       "id": "stand1"
     },
     {
       "moebel": "wg4Marktstand",
       "feld": [19, 49],
+      "versatz": [5, 13],
+      "massstab": 0.8,
       "id": "stand2"
     },
     {
       "moebel": "wg6StandGross",
       "feld": [23, 49],
+      "versatz": [8, 13],
+      "massstab": 0.8,
       "id": "stand3"
     },
     {
       "moebel": "wg4Marktstand",
       "feld": [29, 49],
+      "versatz": [5, 13],
+      "massstab": 0.8,
       "id": "stand4"
     },
     {
@@ -460,62 +468,74 @@
     {
       "moebel": "rv8KorbAepfel",
       "auf": "stand1",
-      "versatz": [-24, 8]
+      "versatz": [-24, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbBananen",
       "auf": "stand1",
-      "versatz": [-8, 8]
+      "versatz": [-8, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbTrauben",
       "auf": "stand1",
-      "versatz": [8, 8]
+      "versatz": [8, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbMais",
       "auf": "stand1",
-      "versatz": [24, 8]
+      "versatz": [24, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbMoehren",
       "auf": "stand2",
-      "versatz": [-8, 8]
+      "versatz": [-8, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbKohl",
       "auf": "stand2",
-      "versatz": [8, 8]
+      "versatz": [8, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbAepfel",
       "auf": "stand3",
-      "versatz": [-24, 8]
+      "versatz": [-24, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbBananen",
       "auf": "stand3",
-      "versatz": [-8, 8]
+      "versatz": [-8, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbTrauben",
       "auf": "stand3",
-      "versatz": [8, 8]
+      "versatz": [8, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbMais",
       "auf": "stand3",
-      "versatz": [24, 8]
+      "versatz": [24, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbMoehren",
       "auf": "stand4",
-      "versatz": [-8, 8]
+      "versatz": [-8, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbKohl",
       "auf": "stand4",
-      "versatz": [8, 8]
+      "versatz": [8, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "sb8LadenFitness",
@@ -882,8 +902,14 @@
       "feld": [44, 5]
     },
     {
+      "moebel": "ntKahlCity14",
+      "feld": [41, 25]
+    },
+    {
       "moebel": "sb10HotelBayview",
-      "feld": [43, 8],
+      "feld": [45, 13],
+      "versatz": [2, 12],
+      "massstab": 0.75,
       "id": "hotel"
     },
     {
@@ -917,7 +943,12 @@
     {
       "moebel": "ca7BankGarten",
       "feld": [10, 65],
-      "maske_fein": ["............", "............", "############", "############"],
+      "maske_fein": [
+        "............",
+        "............",
+        "############",
+        "############"
+      ],
       "id": "dashbank"
     },
     {

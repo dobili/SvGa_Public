@@ -122,13 +122,21 @@
       "feld": [54, 1],
       "versatz": [-1, 0]
     },
-    { "moebel": "ca9BordL1", "feld": [54, 0], "versatz": [-1, 0] },
+    {
+      "moebel": "ca9BordL1",
+      "feld": [54, 0],
+      "versatz": [-1, 0]
+    },
     {
       "moebel": "ca9BordL13",
       "feld": [25, 1],
       "versatz": [-2, 0]
     },
-    { "moebel": "ca9BordL1", "feld": [25, 0], "versatz": [-2, 0] },
+    {
+      "moebel": "ca9BordL1",
+      "feld": [25, 0],
+      "versatz": [-2, 0]
+    },
     {
       "moebel": "ca9BordL16",
       "feld": [27, 14],
@@ -141,7 +149,9 @@
     },
     {
       "moebel": "ca7Arena",
-      "feld": [27, 1],
+      "feld": [28, 6],
+      "versatz": [12, 4],
+      "massstab": 0.85,
       "id": "arena"
     },
     {
@@ -655,7 +665,8 @@
     {
       "moebel": "ca12BandGesichter",
       "auf": "arena",
-      "versatz": [0, 26]
+      "versatz": [0, 22],
+      "massstab": 0.85
     },
     {
       "moebel": "ca10Zebrastreifen",
@@ -728,27 +739,23 @@
     },
     {
       "name": "halleTuer",
-      "feld": [37, 29]
+      "feld": [37, 30]
     },
     {
       "name": "halleTuer",
-      "feld": [38, 29]
+      "feld": [38, 30]
     },
     {
       "name": "halleTuer",
-      "feld": [39, 29]
+      "feld": [39, 30]
     },
     {
       "name": "halleTuer",
-      "feld": [40, 29]
-    },
-    {
-      "name": "halleTuer",
-      "feld": [41, 29]
+      "feld": [40, 30]
     },
     {
       "name": "treppe",
-      "feld": [39, 32],
+      "feld": [37, 32],
       "eigenschaften": {
         "hinein": "oben,unten"
       }
@@ -762,6 +769,13 @@
     },
     {
       "name": "treppe",
+      "feld": [39, 32],
+      "eigenschaften": {
+        "hinein": "oben,unten"
+      }
+    },
+    {
+      "name": "treppe",
       "feld": [40, 32],
       "eigenschaften": {
         "hinein": "oben,unten"
@@ -769,28 +783,7 @@
     },
     {
       "name": "treppe",
-      "feld": [36, 32],
-      "eigenschaften": {
-        "hinein": "oben,unten"
-      }
-    },
-    {
-      "name": "treppe",
-      "feld": [37, 32],
-      "eigenschaften": {
-        "hinein": "oben,unten"
-      }
-    },
-    {
-      "name": "treppe",
       "feld": [41, 32],
-      "eigenschaften": {
-        "hinein": "oben,unten"
-      }
-    },
-    {
-      "name": "treppe",
-      "feld": [42, 32],
       "eigenschaften": {
         "hinein": "oben,unten"
       }
@@ -821,9 +814,21 @@
     }
   ],
   "figuren": [
-    { "name": "kip", "feld": [48, 35], "blick": "rechts" },
-    { "name": "trey", "feld": [49, 35], "blick": "rechts" },
-    { "name": "sloane", "feld": [50, 35], "blick": "oben" },
+    {
+      "name": "kip",
+      "feld": [48, 35],
+      "blick": "rechts"
+    },
+    {
+      "name": "trey",
+      "feld": [49, 35],
+      "blick": "rechts"
+    },
+    {
+      "name": "sloane",
+      "feld": [50, 35],
+      "blick": "oben"
+    },
     {
       "name": "wanderer",
       "feld": [16, 43]
@@ -1073,7 +1078,14 @@
       "enden": ["rand", "rand"],
       "dichte": "stadt",
       "gegen": 2,
-      "bilder": ["pkw_blue", "pkw_green", "pkw_green_2", "pkw_grey", "pkw_orange", "pkw_red"],
+      "bilder": [
+        "pkw_blue",
+        "pkw_green",
+        "pkw_green_2",
+        "pkw_grey",
+        "pkw_orange",
+        "pkw_red"
+      ],
       "takt": [20, 60]
     },
     {

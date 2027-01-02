@@ -105,7 +105,9 @@
     },
     {
       "moebel": "cc4Drechslerei",
-      "feld": [1, 9]
+      "feld": [1, 11],
+      "versatz": [7, 0],
+      "massstab": 0.8
     },
     {
       "moebel": "cc4Holzstapel",

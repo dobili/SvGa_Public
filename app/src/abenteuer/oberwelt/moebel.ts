@@ -295,13 +295,13 @@ export function stelleMoebelAuf(
     const fein = feinheit(m.angabe);
     if (fein !== 1) bild.setScale(1 / fein);
     if (erstes && !erstes.ganz) {
-      // Teilbereiche (teilbereiche.ts): je Teil ein beschnittenes Bild mit eigener Tiefe; nur
-      // ungeformt, deshalb ohne Ursprung, Maßstab und Spiegeln.
-      const a = inBildpixeln(erstes.ausschnitt, fein);
+      // Teilbereiche (teilbereiche.ts): je Teil ein beschnittenes Bild mit eigener Tiefe.
+      const dichte = fein / (m.form?.massstab ?? 1);
+      const a = inBildpixeln(erstes.ausschnitt, dichte);
       bild.setCrop(a.x, a.y, a.breite, a.hoehe).setDepth(erstes.tiefe);
       jedes?.(m, bild, a);
       for (const t of weitere) {
-        const s = inBildpixeln(t.ausschnitt, fein);
+        const s = inBildpixeln(t.ausschnitt, dichte);
         const teil = szene.add
           .image(m.x, m.y, m.schluessel, rahmenname(m))
           .setOrigin(0, 0)
@@ -315,14 +315,14 @@ export function stelleMoebelAuf(
     } else {
       jedes?.(m, bild);
     }
-    if (m.form) {
+    for (const b of m.form ? alle : []) {
       // Gedreht, gespiegelt, skaliert oder beschnitten (moebelform.ts): um die Mitte des Rechtecks;
       // der Zuschnitt steckt schon im Rahmen (richteMoebelrahmenEin).
-      bild.setOrigin(0.5, 0.5);
-      bild.setPosition(m.x + m.angabe.breite / 2, m.y + m.angabe.hoehe / 2);
-      bild.setScale(m.form.massstab / fein);
-      bild.setFlipX(m.form.spiegeln);
-      bild.setAngle(m.form.drehung);
+      b.setOrigin(0.5, 0.5);
+      b.setPosition(m.x + m.angabe.breite / 2, m.y + m.angabe.hoehe / 2);
+      b.setScale((m.form?.massstab ?? 1) / fein);
+      b.setFlipX(m.form?.spiegeln ?? false);
+      b.setAngle(m.form?.drehung ?? 0);
     }
     if (m.deckkraft !== undefined) bild.setAlpha(m.deckkraft); // nur das Bild, Kollision bleibt
     if (erstes?.ganz) bild.setDepth(erstes.tiefe);

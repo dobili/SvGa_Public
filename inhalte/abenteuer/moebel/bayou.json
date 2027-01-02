@@ -168,6 +168,7 @@
       "lauf": "senkrecht",
       "breite": 32,
       "hoehe": 148,
+      "dach": [],
       "kollision": false,
       "art": "steg",
       "zustand": "alt",

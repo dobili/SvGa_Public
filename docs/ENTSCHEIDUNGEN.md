@@ -4,6 +4,16 @@ Protokoll aller Entscheidungen mit Datum und Begründung. Die Entscheidungen bis
 stehen ausführlich im Pflichtenheft (Abschnitt „Entscheidungen vom 13.10.2026“) und im
 technischen Konzept; hier nur die Kurzfassung und alles, was danach dazukam.
 
+## Häuser im Maß der Figur (1.1.2027)
+
+- **Maßstab draußen:** „Natürlich müssen die Türen gemessen an Erwachsenen passen.“ Türen höchstens anderthalb
+  Erwachsene hoch, auch Flügeltüren. Zu große Häuser werden im Ganzen verkleinert: „Du wirst fast nirgends einfach
+  die Tür kleiner machen können, da sonst Fenster und Stockwerkgröße nicht mehr dazu passen.“ Innenräume bleiben.
+- **Leere Stellen:** „Sollte auf einer Karte viel verkleinert werden, so dass sie zu leer wirkt, darfst du gerne
+  etwas ergänzen.“ Ergänzt: Hecke neben dem Plattenladen, Büsche an der Kantine, Baum und Busch an der Schule.
+- **Bahnhof Riverton:** Flügel ohne Spalt am Turm und nach hinten gerückt, die Sockel gehen ineinander über.
+- **Brücke im Park:** Geländer auf der Gehwegkante, beide Seiten gleich breit, Fluss oben breiter.
+
 ## Version 0.4.26 (24.12.2026)
 
 - **Straßenbahn Silicon Bay:** „Die Rampenvariante ist super“, „aber vielleicht kombinieren? Die Schienen im Asphalt

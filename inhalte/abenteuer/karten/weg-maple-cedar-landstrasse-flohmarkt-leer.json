@@ -23056,10 +23056,10 @@
      "id": 457,
      "name": "wg4Marktstand",
      "type": "moebel",
-     "x": 736,
-     "y": 224,
-     "width": 48,
-     "height": 64,
+     "x": 741,
+     "y": 237,
+     "width": 38,
+     "height": 51,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -23072,6 +23072,21 @@
        "name": "kollision",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": ".../.../###/..."
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "............/............/............/............/............/............/............/............/............/.########.../.########.../#########.../............/............/............/............"
       }
      ]
     },
@@ -25422,22 +25437,27 @@
      "id": 559,
      "name": "wg4Aepfel2",
      "type": "moebel",
-     "x": 738,
-     "y": 260,
-     "width": 16,
-     "height": 16,
+     "x": 740,
+     "y": 265,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 284.001
+       "value": 285.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
       }
      ]
     },
@@ -25446,21 +25466,26 @@
      "name": "wg4Aepfel",
      "type": "moebel",
      "x": 766,
-     "y": 260,
-     "width": 16,
-     "height": 16,
+     "y": 265,
+     "width": 13,
+     "height": 13,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 284.001
+       "value": 285.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
       }
      ]
     },
@@ -26273,22 +26298,37 @@
      "id": 596,
      "name": "wgEhrlichkeitskasse",
      "type": "moebel",
-     "x": 754,
-     "y": 260,
-     "width": 12,
-     "height": 14,
+     "x": 755,
+     "y": 266,
+     "width": 10,
+     "height": 11,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 284.001
+       "value": 285.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
+      },
+      {
+       "name": "maske",
+       "type": "string",
+       "value": "#"
+      },
+      {
+       "name": "maske_fein",
+       "type": "string",
+       "value": "##../##../##../...."
       }
      ]
     },
@@ -26296,22 +26336,27 @@
      "id": 597,
      "name": "mf43Zettel",
      "type": "moebel",
-     "x": 736,
-     "y": 244,
-     "width": 5,
-     "height": 6,
+     "x": 741,
+     "y": 252,
+     "width": 4,
+     "height": 5,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 284.001
+       "value": 285.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
       }
      ]
     },
@@ -26319,22 +26364,27 @@
      "id": 598,
      "name": "mf43Zettel",
      "type": "moebel",
-     "x": 736,
-     "y": 253,
-     "width": 5,
-     "height": 6,
+     "x": 741,
+     "y": 260,
+     "width": 4,
+     "height": 5,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "float",
-       "value": 284.001
+       "value": 285.001
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
+      },
+      {
+       "name": "massstab",
+       "type": "float",
+       "value": 0.8
       },
       {
        "name": "wenn",

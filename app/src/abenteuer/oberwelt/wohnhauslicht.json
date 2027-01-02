@@ -140,7 +140,7 @@
       "cr8Holzfaellerhuette@51,25": { "raum": "lockport.huette", "personen": ["botOpaHeinz"] }
     },
     "ironwood": {
-      "iw18KantineBreit@56,0": {
+      "iw18KantineBreit@58,3": {
         "raum": "ironwood.kantine",
         "personen": ["bigJoe", "botFrauRomero", "hank", "priya"]
       },
@@ -174,7 +174,7 @@
         "raum": "summitCity.huette",
         "personen": ["haraldsen", "kit", "ward"]
       },
-      "ld14BlockhuetteGruen@20,18": { "raum": "summitCity.bergladen", "personen": [] }
+      "ld14BlockhuetteGruen@20,19": { "raum": "summitCity.bergladen", "personen": [] }
     },
     "crossroads": {
       "wds6Speisewagen": {

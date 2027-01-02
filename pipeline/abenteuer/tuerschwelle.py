@@ -48,11 +48,7 @@ STREIFEN_HOEHE = ZP
 # Wasser im Raster der Szene
 WASSER = "~"
 # Katalogname → Grund, warum der Held hier in die Tür treten darf
-AUSNAHMEN: dict[str, str] = {
-    "ld14BlockhuetteGruen": "Bild 80 × 93, Katalog 80 × 80 (bauteile.json, geprüft 28.11.2026): Die Tür "
-    "reicht bis Pixel 84 unter die Maske; die Füße enden an der Maskenunterkante 80, also schon 4 px "
-    "unter der Wand der Hütte, die strenge Regel (13.12.2026) kann dort keine Zelle mehr sperren",
-}
+AUSNAHMEN: dict[str, str] = {}
 
 Tuer = tuple[int, int, int, int]
 

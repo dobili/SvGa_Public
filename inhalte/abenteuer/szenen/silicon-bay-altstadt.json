@@ -240,8 +240,10 @@
     },
     {
       "moebel": "sa01Vinyl",
-      "feld": [50, 8],
-      "id": "musikladen"
+      "feld": [52, 11],
+      "id": "musikladen",
+      "versatz": [0, 12],
+      "massstab": 0.71
     },
     {
       "moebel": "sa9WohnhausE",
@@ -324,7 +326,8 @@
     {
       "moebel": "sa01Kaffeekiosk",
       "feld": [44, 35],
-      "versatz": [8, 0]
+      "versatz": [11, 14],
+      "massstab": 0.85
     },
     {
       "moebel": "sa8WohnhausC",
@@ -745,52 +748,64 @@
     {
       "moebel": "wg6StandGross",
       "feld": [8, 42],
+      "versatz": [8, 13],
+      "massstab": 0.8,
       "id": "stand1"
     },
     {
       "moebel": "rv8KorbAepfel",
       "auf": "stand1",
-      "versatz": [-24, 8]
+      "versatz": [-24, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbBananen",
       "auf": "stand1",
-      "versatz": [-8, 8]
+      "versatz": [-8, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbTrauben",
       "auf": "stand1",
-      "versatz": [8, 8]
+      "versatz": [8, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbMais",
       "auf": "stand1",
-      "versatz": [24, 8]
+      "versatz": [24, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "wg6StandGross",
       "feld": [15, 42],
+      "versatz": [8, 13],
+      "massstab": 0.8,
       "id": "stand2"
     },
     {
       "moebel": "rv8KorbMoehren",
       "auf": "stand2",
-      "versatz": [-24, 8]
+      "versatz": [-24, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbKohl",
       "auf": "stand2",
-      "versatz": [-8, 8]
+      "versatz": [-8, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbAepfel",
       "auf": "stand2",
-      "versatz": [8, 8]
+      "versatz": [8, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "rv8KorbMoehren",
       "auf": "stand2",
-      "versatz": [24, 8]
+      "versatz": [24, 6],
+      "massstab": 0.8
     },
     {
       "moebel": "ntKahlCity14",
@@ -1127,12 +1142,14 @@
     {
       "moebel": "sb27DachLueftung",
       "auf": "musikladen",
-      "versatz": [8, -68]
+      "versatz": [6, -50],
+      "massstab": 0.71
     },
     {
       "moebel": "mf27DachLueftungsrohr",
       "auf": "musikladen",
-      "versatz": [-26, -62]
+      "versatz": [-19, -45],
+      "massstab": 0.71
     },
     {
       "moebel": "sb27DachPflanzkaesten",
@@ -1212,6 +1229,10 @@
     {
       "moebel": "wg4Gras",
       "feld": [43, 54]
+    },
+    {
+      "moebel": "cc4Hecke",
+      "feld": [50, 20]
     }
   ],
   "ausloeser": [

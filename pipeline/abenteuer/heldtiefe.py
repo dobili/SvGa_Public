@@ -15,6 +15,7 @@ Karte, Formfelder nur wenn geformt), dazu die Katalogangabe. Zellen haben 4 Pixe
 Beispiel: Villa pd7Villa2 auf (160, 320), Fuß auf der Veranda (240, 496) → Tiefe zwischen 490 und 526.
 """
 
+import math
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 
@@ -119,11 +120,17 @@ def tiefe_ist_vorgabe(stueck: dict, katalog: dict) -> bool:
     return flach and stueck["tiefe"] == BODENTIEFE
 
 
+def reiner_massstab(stueck: dict) -> float | None:
+    """Der Maßstab, wenn das Bild höchstens skaliert ist, sonst None (gedreht, gespiegelt, beschnitten);
+    wie ``reinerMassstab`` in teilbereiche.ts. Beispiel: Schule mit Maßstab 0,802 → 0.802."""
+    return None if hat_form({**stueck, "massstab": 1}) else float(stueck.get("massstab", 1))
+
+
 def _geltende(stueck: dict, katalog: dict) -> list[dict]:
-    """Die Teilbereiche, die gelten: ungeformt und ohne eigene Tiefe der Karte (teilbereiche.ts)."""
+    """Die Teilbereiche, die gelten: höchstens skaliert, ohne eigene Tiefe der Karte (teilbereiche.ts)."""
     katalog = katalogsicht(katalog, stueck.get("objekttiefe") or {})
     bereiche = katalog.get("teilbereiche") or []
-    if not bereiche or hat_form(stueck) or not tiefe_ist_vorgabe(stueck, katalog):
+    if not bereiche or reiner_massstab(stueck) is None or not tiefe_ist_vorgabe(stueck, katalog):
         return []
     return bereiche
 
@@ -137,17 +144,25 @@ def bildteile(stueck: dict, katalog: dict) -> list[Bildteil]:
     bereiche = _geltende(stueck, katalog)
     if not bereiche:
         return [Bildteil((0, 0, breite, hoehe), tiefe, True)]
-    rest = [[0, 0, breite, hoehe]]
+    massstab = reiner_massstab(stueck)
+    b1, h1 = (math.ceil(n / massstab) * massstab for n in (breite, hoehe))  # bis zum ganzen Bildpixel
+    rest = [[0, 0, b1, h1]]
     teile: list[Bildteil] = []
     for b in bereiche:
-        x0, y0, x1, y1 = b["rechteck"]
-        r = [max(0, x0), max(0, y0), min(breite, x1), min(hoehe, y1)]
+        x0, y0, x1, y1 = (n * massstab for n in b["rechteck"])
+        r = [max(0, x0), max(0, y0), min(b1, x1), min(h1, y1)]
         if r[2] <= r[0] or r[3] <= r[1]:
             continue
         rest = [s for teil in rest for s in abziehen(teil, r)]
         boden = b.get("ebene") == "boden"
         linie = b.get("sortierlinie")
-        eigene = BODENTIEFE if boden else stueck["y"] + linie if isinstance(linie, (int, float)) else tiefe
+        eigene = (
+            BODENTIEFE
+            if boden
+            else stueck["y"] + linie * massstab
+            if isinstance(linie, (int, float))
+            else tiefe
+        )
         teile.append(Bildteil(tuple(r), eigene, False, boden, not boden and isinstance(linie, (int, float))))
     return teile + [Bildteil(tuple(r), tiefe, False) for r in rest]
 
@@ -190,12 +205,13 @@ def _enthaelt(r: Rechteck, punkt: tuple[float, float]) -> bool:
 
 
 def bodenbereiche(stueck: dict, katalog: dict) -> list[Rechteck]:
-    """Die Bodenbereiche (Katalogfeld ``boden_bereiche``) in Weltpixeln, ungeformt; wie teilbereiche.ts.
+    """Die Bodenbereiche (``boden_bereiche``) in Weltpixeln, höchstens skaliert; wie teilbereiche.ts.
     Beispiel: Kantine auf (896, 0) mit [[144, 254, 208, 256]] → [(1040, 254, 1104, 256)]."""
-    if hat_form(stueck):
+    if (m := reiner_massstab(stueck)) is None:
         return []
     x, y = stueck["x"], stueck["y"]
-    return [(x + a, y + b, x + c, y + d) for a, b, c, d in katalog.get("boden_bereiche") or []]
+    bereiche = katalog.get("boden_bereiche") or []
+    return [(x + a * m, y + b * m, x + c * m, y + d * m) for a, b, c, d in bereiche]
 
 
 def in_welt(stueck: dict, teil: Bildteil) -> Rechteck:

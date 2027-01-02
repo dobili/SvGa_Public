@@ -39,6 +39,8 @@ export type Kopfseite = "rechts" | "links";
 
 /** Reihenfolge der Richtungen bei LimeZu, wie die Standbilder (figurbilder.ts). */
 const REIHENFOLGE: readonly Richtung[] = ["rechts", "oben", "links", "unten"];
+/** Rahmen des Standbilds von vorn (Blick nach unten). */
+export const STANDBILD_VORN = REIHENFOLGE.indexOf("unten");
 
 /**
  * Blickrichtung einer sitzenden Figur aus der Eigenschaft `sitzt`, sonst null.

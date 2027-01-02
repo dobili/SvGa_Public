@@ -9,6 +9,7 @@
   "fels": "granit",
   "boden": "gras",
   "boden_glatt": [[20, 8, 5, 1]],
+  "rand_ton": ["erde"],
   "boeden": {
     "r": "gras",
     "f": "felsboden",

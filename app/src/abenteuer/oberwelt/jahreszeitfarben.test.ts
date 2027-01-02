@@ -180,3 +180,16 @@ describe("nadelgruen", () => {
     expect([...daten]).toEqual([165, 170, 60, 255, 130, 90, 60, 255]);
   });
 });
+
+describe("Steg und Brücke im Schnee", () => {
+  it("tragen mit leerer Liste `dach` keine Kappe (Kanalweg, 2.1.2027)", () => {
+    const bohlen = () =>
+      new Uint8ClampedArray(Array.from({ length: 10 }, () => [214, 160, 86, 255]).flat());
+    const mitKappe = bohlen();
+    faerbeDaten("sonst", "winter", mitKappe, 1, 10);
+    expect([...mitKappe.slice(0, 3)]).not.toEqual([...mitKappe.slice(36, 39)]);
+    const ohne = bohlen();
+    faerbeDaten("sonst", "winter", ohne, 1, 10, { dach: [] });
+    expect([...ohne.slice(0, 3)]).toEqual([...ohne.slice(36, 39)]);
+  });
+});

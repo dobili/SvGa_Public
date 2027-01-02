@@ -475,6 +475,17 @@
       "begehbar": true,
       "begehbar_grund": "hängt an der Wand"
     },
+    "ds6SchildAntiquariatSchmal": {
+      "quelle": "spiel/eigene/schild_antiquariat_schmal.png",
+      "breite": 52,
+      "hoehe": 16,
+      "kollision": false,
+      "art": "schild",
+      "zustand": "alt",
+      "stil": "klassisch",
+      "begehbar": true,
+      "begehbar_grund": "hängt an der Wand"
+    },
     "ds6Diner": {
       "quelle": "spiel/eigene/diner_wagen.png",
       "breite": 160,

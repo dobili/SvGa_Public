@@ -119,7 +119,7 @@ GEPRUEFT: dict[str, str] = {
     # ---- Bilder-Helfer (9.12.2026; jeder Fall am Ink und an der Karte gelesen)
     "fehlt_im_bild:schild:ironwood-aussen.kauf@ironwood.aussen": (
         "#bild:schild_werkstor zeigt das neue Schild in dieser Zeile; auf der Karte hängt es "
-        "(sb5SchildPerfectMove) in der Fassung „vermietet“ an der Kantine"
+        "(sb5SchildPerfectMoveKlein) in der Fassung „vermietet“ an der Kantine"
     ),
     "fehlt_im_bild:schild:ironwood-museum.teague@ironwood.museum": (
         "Das Schild hängt außen über dem Eingang (iw18BahnhofMuseum mit „MUSEUM“ über der Tür); "

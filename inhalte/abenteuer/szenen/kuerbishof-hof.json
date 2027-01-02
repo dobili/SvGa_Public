@@ -1060,7 +1060,9 @@
     },
     {
       "moebel": "n1Scheune",
-      "feld": [27, 9]
+      "feld": [28, 11],
+      "versatz": [-3, 0],
+      "massstab": 0.8
     },
     {
       "moebel": "n1Laden",
@@ -1534,7 +1536,7 @@
     {
       "moebel": "kh12Windrad",
       "feld": [24, 0],
-      "versatz": [-16, 0]
+      "versatz": [-27, 0]
     },
     {
       "moebel": "n1Mais",
@@ -1737,10 +1739,10 @@
     {
       "name": "huhn2",
       "typ": "tier",
-      "feld": [22, 8],
+      "feld": [21, 8],
       "eigenschaften": {
-        "von": "22,8",
-        "bis": "22,8",
+        "von": "21,8",
+        "bis": "21,8",
         "verhalten": "grasen"
       }
     },

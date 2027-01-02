@@ -25,6 +25,17 @@ SPIND_DAMALS = [
 ]
 
 
+# Gondel vor dem neuen Bild vom 2.1.2027: 64 × 64, ein Feld tiefer, die untersten acht Pixel frei.
+GONDEL_DAMALS = {
+    "hoehe": 64,
+    "maske_fein": ["." * 16] * 5
+    + ["..############.."] * 3
+    + [".##############."] * 5
+    + ["..############.."]
+    + ["." * 16] * 2,
+}
+
+
 def _szene(datei: str) -> dict:
     return copy.deepcopy(json.loads((INHALTE / "szenen" / f"{datei}.json").read_text(encoding="utf-8")))
 
@@ -46,8 +57,11 @@ def test_bergstation_vor_dem_umbau_wird_gemeldet():
             stueck["feld"] = [11, 16]
         if stueck["moebel"] == "sc16Gelaender":
             stueck["versatz"] = [4, 4]
+        if stueck["moebel"] == "sc7Gondel":
+            stueck["feld"] = [13, 13]
     moebel = lade_moebel()
     moebel["iwSpind"] = {**moebel["iwSpind"], "maske_fein": SPIND_DAMALS}
+    moebel["sc7Gondel"] = {**moebel["sc7Gondel"], **GONDEL_DAMALS}
     befunde, _ = pruefe_szene(szene, moebel)
     assert any("fahrplan" in b for b in befunde)
     assert any("Figur victor" in b for b in befunde)

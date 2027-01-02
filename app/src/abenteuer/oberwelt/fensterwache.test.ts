@@ -254,7 +254,7 @@ describe("Wohnhäuser ohne Innenraum (wohnhauslicht.json)", () => {
     const { ironwood, lockport } = wohnhauslicht.bewohnt;
     const um = (r: { raum: string; personen: string[] }) =>
       [0, 3, 12, 22].map((stunde) => wach(r, stunde, IRONWOOD_ALLTAG));
-    expect(um(ironwood["iw18KantineBreit@56,0"])).toEqual([true, true, true, true]);
+    expect(um(ironwood["iw18KantineBreit@58,3"])).toEqual([true, true, true, true]);
     expect(um(ironwood["iw18BahnhofMuseum@10,38"])).toEqual([false, false, true, true]);
     expect(um(ironwood["iw5StadthausGrau@21,35"])).toEqual([false, false, false, true]);
     expect(um(ironwood["iw5ReihenhausHoch@40,0"])).toEqual([false, false, true, true]);

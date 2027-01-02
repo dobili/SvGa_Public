@@ -223,7 +223,9 @@
     },
     {
       "moebel": "iw18KantineBreit",
-      "feld": [56, 0],
+      "feld": [58, 3],
+      "versatz": [3, 6],
+      "massstab": 0.8,
       "id": "kantine"
     },
     {
@@ -255,118 +257,136 @@
     },
     {
       "moebel": "iw5Kirche",
-      "feld": [70, 35],
+      "feld": [70, 36],
+      "versatz": [6, 6],
+      "massstab": 0.85,
       "id": "kirche"
     },
     {
       "moebel": "wg4Marktstand",
       "feld": [40, 35],
+      "versatz": [5, 13],
+      "massstab": 0.8,
       "id": "iwStand1"
     },
     {
       "moebel": "iw8KorbKohl",
       "auf": "iwStand1",
-      "versatz": [-8, 12],
-      "massstab": 0.75
+      "versatz": [-6, 10],
+      "massstab": 0.7
     },
     {
       "moebel": "iw8KorbKarotte",
       "auf": "iwStand1",
-      "versatz": [14, 11]
+      "versatz": [11, 9],
+      "massstab": 0.8
     },
     {
       "moebel": "wg4Marktstand",
       "feld": [45, 35],
+      "versatz": [5, 13],
+      "massstab": 0.8,
       "id": "iwStand2"
     },
     {
       "moebel": "iw8KorbMais",
       "auf": "iwStand2",
-      "versatz": [-8, 12],
-      "massstab": 0.75
+      "versatz": [-6, 10],
+      "massstab": 0.7
     },
     {
       "moebel": "iw8KorbKarotte",
       "auf": "iwStand2",
-      "versatz": [14, 11]
+      "versatz": [11, 9],
+      "massstab": 0.8
     },
     {
       "moebel": "wg4Marktstand",
       "feld": [40, 40],
+      "versatz": [5, 13],
+      "massstab": 0.8,
       "id": "iwStand3"
     },
     {
       "moebel": "iw8KorbBeeren",
       "auf": "iwStand3",
-      "versatz": [-8, 12],
-      "massstab": 0.75
+      "versatz": [-6, 10],
+      "massstab": 0.7
     },
     {
       "moebel": "iw8KorbKarotte",
       "auf": "iwStand3",
-      "versatz": [14, 11]
+      "versatz": [11, 9],
+      "massstab": 0.8
     },
     {
       "moebel": "wg4Marktstand",
       "feld": [45, 40],
+      "versatz": [5, 13],
+      "massstab": 0.8,
       "id": "iwStand4"
     },
     {
       "moebel": "iw8KorbKohl",
       "auf": "iwStand4",
-      "versatz": [-8, 12],
-      "massstab": 0.75
+      "versatz": [-6, 10],
+      "massstab": 0.7
     },
     {
       "moebel": "iw8KorbKarotte",
       "auf": "iwStand4",
-      "versatz": [14, 11]
+      "versatz": [11, 9],
+      "massstab": 0.8
     },
     {
       "moebel": "wg6StandGross",
       "feld": [51, 35],
+      "versatz": [8, 13],
+      "massstab": 0.8,
       "id": "iwStand5"
     },
     {
       "moebel": "iw8KorbKohl",
       "auf": "iwStand5",
-      "versatz": [-24, 12],
-      "massstab": 0.75
+      "versatz": [-21, 10],
+      "massstab": 0.7
     },
     {
       "moebel": "iw8KorbKuerbis",
       "auf": "iwStand5",
-      "versatz": [0, 12],
-      "massstab": 0.75
+      "versatz": [0, 10],
+      "massstab": 0.7
     },
     {
       "moebel": "iw8KorbMais",
       "auf": "iwStand5",
-      "versatz": [24, 12],
-      "massstab": 0.75
+      "versatz": [21, 10],
+      "massstab": 0.7
     },
     {
       "moebel": "wg6StandGross",
       "feld": [51, 40],
+      "versatz": [8, 13],
+      "massstab": 0.8,
       "id": "iwStand6"
     },
     {
       "moebel": "iw8KorbKuerbis",
       "auf": "iwStand6",
-      "versatz": [-24, 12],
-      "massstab": 0.75
+      "versatz": [-21, 10],
+      "massstab": 0.7
     },
     {
       "moebel": "iw8KorbBeeren",
       "auf": "iwStand6",
-      "versatz": [0, 12],
-      "massstab": 0.75
+      "versatz": [0, 10],
+      "massstab": 0.7
     },
     {
       "moebel": "iw8KorbKohl",
       "auf": "iwStand6",
-      "versatz": [24, 12],
-      "massstab": 0.75
+      "versatz": [21, 10],
+      "massstab": 0.7
     },
     {
       "moebel": "wg6Kisten",
@@ -524,7 +544,7 @@
     },
     {
       "moebel": "mf9Absperrbock",
-      "feld": [76, 56],
+      "feld": [77, 56],
       "id": "torSteinbruch",
       "massstab": 0.75,
       "maske_fein": [
@@ -1601,9 +1621,9 @@
       "feld": [62, 19]
     },
     {
-      "moebel": "sb5SchildPerfectMove",
+      "moebel": "sb5SchildPerfectMoveKlein",
       "auf": "kantine",
-      "versatz": [0, 36]
+      "versatz": [0, 27]
     },
     {
       "moebel": "iw18BahnhofMuseum",
@@ -1612,30 +1632,8 @@
     },
     {
       "moebel": "wc14Stellwerk",
-      "feld": [70, 52],
-      "massstab": 1.25,
-      "maske_fein": [
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        ".###########........",
-        ".###########........",
-        ".###########........",
-        ".###########........",
-        ".###########........",
-        ".###########........",
-        ".##############.....",
-        ".################...",
-        ".################...",
-        ".###########........",
-        ".###########........",
-        ".###########........",
-        ".###########........",
-        ".###########........",
-        ".###########..#....#"
-      ]
+      "feld": [70, 50],
+      "versatz": [0, 10]
     },
     {
       "moebel": "iwSchlagbaum",
@@ -1826,6 +1824,18 @@
     {
       "moebel": "rv12BlechschildAnleger",
       "feld": [12, 21]
+    },
+    {
+      "moebel": "wg4Busch",
+      "feld": [56, 8]
+    },
+    {
+      "moebel": "wg4Busch",
+      "feld": [77, 8]
+    },
+    {
+      "moebel": "wg4Busch",
+      "feld": [77, 13]
     }
   ],
   "ausloeser": [

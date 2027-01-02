@@ -100,17 +100,6 @@
       "moebel": "mf2Schachtisch",
       "feld": [1, 7],
       "id": "t1",
-      "maske_fein": [
-        "............",
-        "............",
-        "............",
-        "............",
-        ".....###....",
-        ".....###....",
-        "............",
-        "............"
-      ],
-      "maske_fein_grund": "Nur die Platte zwischen den Stühlen sperrt (Befund des Autors 13.12.2026, Fotos 2 und 5: Held hinter dem Tisch zwischen den Spielern)",
       "versatz": [12, 0]
     },
     {
@@ -128,18 +117,7 @@
       "moebel": "mf2Schachtisch",
       "feld": [14, 7],
       "id": "t2",
-      "versatz": [-7, 0],
-      "maske_fein": [
-        "............",
-        "............",
-        "............",
-        "............",
-        ".....###....",
-        ".....###....",
-        "............",
-        "............"
-      ],
-      "maske_fein_grund": "Nur die Platte zwischen den Stühlen sperrt (Befund des Autors 13.12.2026, Fotos 2 und 5: Held hinter dem Tisch zwischen den Spielern)"
+      "versatz": [-7, 0]
     },
     {
       "moebel": "mf2StuhlL",
@@ -250,13 +228,11 @@
     },
     {
       "name": "dingSchachbrett1",
-      "feld": [3, 8],
-      "auf_moebel": true
+      "feld": [3, 6]
     },
     {
       "name": "dingSchachbrett2",
-      "feld": [15, 8],
-      "auf_moebel": true
+      "feld": [15, 6]
     }
   ],
   "figuren": [

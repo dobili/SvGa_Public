@@ -24,7 +24,10 @@
   const VIERTELDREHUNG = 90;
   const massstabVon = (e) => Number(e.massstab ?? 1);
   /** Spalten und Reihen eines Bildes, angefangene Kacheln zählen mit (objektzuschnitt.raster). */
-  const raster = (b, h) => [Math.max(1, Math.ceil(b / K)), Math.max(1, Math.ceil(h / K))];
+  const raster = (b, h) => [
+    Math.max(1, Math.ceil(b / K)),
+    Math.max(1, Math.ceil(h / K)),
+  ];
   const vierteldrehungen = (e) =>
     Math.floor(((((e.drehung || 0) % 360) + 360) % 360) / VIERTELDREHUNG);
 
@@ -42,7 +45,12 @@
       angabe.maske.forEach((zeile, y) =>
         [...zeile].forEach((zeichen, x) => {
           if (zeichen !== "#" || x * K >= breite || y * K >= hoehe) return;
-          flaeche.push([x * K, y * K, Math.min(breite, (x + 1) * K), Math.min(hoehe, (y + 1) * K)]);
+          flaeche.push([
+            x * K,
+            y * K,
+            Math.min(breite, (x + 1) * K),
+            Math.min(hoehe, (y + 1) * K),
+          ]);
         }),
       );
       return flaeche;
@@ -64,8 +72,14 @@
     });
     const fx = breite / angabe.breite;
     const fy = hoehe / angabe.hoehe;
-    let neu = flaeche.map(([x0, y0, x1, y1]) => [x0 * fx, y0 * fy, x1 * fx, y1 * fy]);
-    if (e.spiegeln) neu = neu.map(([x0, y0, x1, y1]) => [breite - x1, y0, breite - x0, y1]);
+    let neu = flaeche.map(([x0, y0, x1, y1]) => [
+      x0 * fx,
+      y0 * fy,
+      x1 * fx,
+      y1 * fy,
+    ]);
+    if (e.spiegeln)
+      neu = neu.map(([x0, y0, x1, y1]) => [breite - x1, y0, breite - x0, y1]);
     for (let n = 0; n < vierteldrehungen(e); n++) {
       // Uhrzeigersinn: Der Punkt (x, y) wandert nach (hoehe − y, x), Breite und Höhe tauschen.
       const h = hoehe;
@@ -118,9 +132,17 @@
 
   /** Die eigene Maske des Eintrags im Raster des skalierten Bildes, gespiegelt und gedreht. */
   function eigeneMaske(roh, e) {
-    const [b, h] = KE.wirksameGroesse(roh.breite, roh.hoehe, { massstab: massstabVon(e) });
+    const [b, h] = KE.wirksameGroesse(roh.breite, roh.hoehe, {
+      massstab: massstabVon(e),
+    });
     const [spalten, reihen] = raster(b, h);
-    return KE.dreheMaske(e.maske, spalten, reihen, e.drehung || 0, !!e.spiegeln);
+    return KE.dreheMaske(
+      e.maske,
+      spalten,
+      reihen,
+      e.drehung || 0,
+      !!e.spiegeln,
+    );
   }
 
   /** Pixel je Zelle der feinen Maske und Anteil, ab dem eine skalierte Zelle sperrt (mehr als halb). */
@@ -137,7 +159,8 @@
    */
   KE.skalierteKontur = function (angabe, e) {
     const fein = angabe && angabe.maske_fein;
-    if (!Array.isArray(fein) || massstabVon(e) === 1 || KE.zuschnittVon(e)) return null;
+    if (!Array.isArray(fein) || massstabVon(e) === 1 || KE.zuschnittVon(e))
+      return null;
     if (Array.isArray(e.maske) || Array.isArray(e.maske_fein)) return null;
     const zellen = [];
     fein.forEach((zeile, y) =>
@@ -150,17 +173,24 @@
     const [breite, hoehe] = KE.wirksameGroesse(angabe.breite, angabe.hoehe, e);
     const [spalten, reihen] = raster(breite, hoehe);
     const grenze = ZELLANTEIL * ZP * ZP + RUNDUNGSSPIEL;
-    const deckung = (links, oben) =>
-      flaeche.reduce(
-        (summe, [x0, y0, x1, y1]) =>
-          summe +
-          Math.max(0, Math.min(x1, links + ZP) - Math.max(x0, links)) *
-            Math.max(0, Math.min(y1, oben + ZP) - Math.max(y0, oben)),
-        0,
-      );
-    return Array.from({ length: (reihen * K) / ZP }, (_, y) =>
-      Array.from({ length: (spalten * K) / ZP }, (_, x) =>
-        deckung(x * ZP, y * ZP) > grenze ? "#" : ".",
+    const [jeReihe, jeSpalte] = [(spalten * K) / ZP, (reihen * K) / ZP];
+    // Jede gesperrte Fläche verteilt sich nur auf die Zellen, die sie berührt. Warum (2.1.2027): Alle
+    // Zellen gegen alle Flächen zu rechnen dauerte bei der verkleinerten Arena fast eine Minute.
+    const deckung = new Float64Array(jeReihe * jeSpalte);
+    for (const [x0, y0, x1, y1] of flaeche) {
+      const [bisX, bisY] = [
+        Math.min(x1, jeReihe * ZP),
+        Math.min(y1, jeSpalte * ZP),
+      ];
+      for (let y = Math.max(0, Math.floor(y0 / ZP)); y * ZP < bisY; y += 1)
+        for (let x = Math.max(0, Math.floor(x0 / ZP)); x * ZP < bisX; x += 1)
+          deckung[y * jeReihe + x] +=
+            Math.max(0, Math.min(x1, (x + 1) * ZP) - Math.max(x0, x * ZP)) *
+            Math.max(0, Math.min(y1, (y + 1) * ZP) - Math.max(y0, y * ZP));
+    }
+    return Array.from({ length: jeSpalte }, (_, y) =>
+      Array.from({ length: jeReihe }, (_, x) =>
+        deckung[y * jeReihe + x] > grenze ? "#" : ".",
       ).join(""),
     );
   };
@@ -174,12 +204,17 @@
   KE.geformt = function (angabe, e) {
     const neu = geformtOhne(angabe, e);
     if (!angabe || massstabVon(e) === 1) return neu;
-    const roh = KE.zuschnittVon(e) ? geformtOhne(angabe, { zuschnitt: e.zuschnitt }) : angabe;
-    const maske = Array.isArray(e.maske) ? eigeneMaske(roh, e) : KE.skalierteMaske(roh, e);
+    const roh = KE.zuschnittVon(e)
+      ? geformtOhne(angabe, { zuschnitt: e.zuschnitt })
+      : angabe;
+    const maske = Array.isArray(e.maske)
+      ? eigeneMaske(roh, e)
+      : KE.skalierteMaske(roh, e);
     return { ...neu, maske };
   };
 
   const maskenmasseOhne = KE.maskenmasse;
   /** Spalten und Reihen der Maske eines Stücks (kollision.js): skaliert zählen angefangene mit. */
-  KE.maskenmasse = (s) => (massstabVon(s.eintrag) === 1 ? maskenmasseOhne(s) : raster(s.b, s.h));
+  KE.maskenmasse = (s) =>
+    massstabVon(s.eintrag) === 1 ? maskenmasseOhne(s) : raster(s.b, s.h);
 })(window.KE);

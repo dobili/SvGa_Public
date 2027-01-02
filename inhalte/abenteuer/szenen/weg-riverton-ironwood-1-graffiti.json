@@ -1345,7 +1345,9 @@
     },
     {
       "moebel": "wr5Scheune",
-      "feld": [2, 132]
+      "feld": [2, 134],
+      "versatz": [7, -3],
+      "massstab": 0.82
     },
     {
       "moebel": "wr8SiloKurz",
@@ -1588,7 +1590,7 @@
       "feld": [20, 168],
       "bauteil_ok": true,
       "versatz": [5, 1],
-      "zuschnitt": [5, 0, 0, 0]
+      "zuschnitt": [5, 0, 16, 0]
     },
     {
       "moebel": "wr8StegPfaehleKanal",

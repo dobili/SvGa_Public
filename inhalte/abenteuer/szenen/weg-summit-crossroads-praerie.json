@@ -5443,7 +5443,7 @@
     {
       "moebel": "sx7Windrad",
       "feld": [25, 74],
-      "versatz": [-8, 0]
+      "versatz": [-19, 0]
     },
     {
       "moebel": "wr5Ziegelturm2",
@@ -5639,7 +5639,9 @@
     },
     {
       "moebel": "sx9ScheuneRot",
-      "feld": [19, 84]
+      "feld": [20, 86],
+      "versatz": [-3, 0],
+      "massstab": 0.8
     },
     {
       "moebel": "sx9SturmkellerZu",
@@ -8539,6 +8541,26 @@
       "feld": [22, 95],
       "versatz": [0, 2],
       "wenn": "nicht seite09Gefunden"
+    },
+    {
+      "moebel": "sx9LeitungLaengs",
+      "feld": [17, 136],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9LeitungLaengs",
+      "feld": [17, 145],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9LeitungLaengs",
+      "feld": [17, 154],
+      "vorn": true
+    },
+    {
+      "moebel": "sx9LeitungRand",
+      "feld": [17, 163],
+      "vorn": true
     }
   ],
   "ausloeser": [

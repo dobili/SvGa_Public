@@ -688,7 +688,6 @@ Der Fingerzeig bleibt dir. Die Figur zeige ich, den Zug findest du selbst. #spre
     Dann spielte ich und nicht du. Merk dir lieber eine Frage: Was hängt? #sprecher:ambrose #stimmung:streng
 - Eine Figur hängt, wenn man sie schlagen kann und niemand zurückschlägt. Geh sie durch. #sprecher:ambrose #stimmung:nachdenklich
 Deine zuerst. Dann meine. #sprecher:ambrose #stimmung:nachdenklich
-Ich habe das an einem verlorenen Turm gelernt, vor einem vollen Kaffeehaus. Du lernst es billiger. #sprecher:ambrose #stimmung:laechelt
 * [„Was hängt. Verstanden.“]
     ~ ambroseVertrauen = ambroseVertrauen + 1
     Das sagen viele. Wir werden sehen. #sprecher:ambrose #stimmung:laechelt

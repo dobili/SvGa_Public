@@ -396,7 +396,6 @@ Auf dem zweiten sitzt niemand. #sprecher:erzaehler
 // rechts an ihr vorbei, damit er nicht über sie hinwegläuft (Verifizierer, Teil 116).
 Ich wohne hier seit vierundsechzig. #sprecher:calloway #stimmung:laechelt #gehe:held>5,28 #schwenk:calloway
 Ich habe gesehen, wie ihr die Kisten getragen habt. Alle auf einmal. #sprecher:calloway #stimmung:nachdenklich #gehe:held>4,31>nebenbei
-Das ist schlecht für den Rücken. #sprecher:calloway #stimmung:nachdenklich
 * [{tageszeit == "morgen": „Guten Morgen, Mrs. Calloway.“|„Guten Tag, Mrs. Calloway.“}]
 * [„Es waren nur ein paar Kisten.“]
     Einundzwanzig. Ich habe gezählt. #sprecher:calloway #stimmung:laechelt

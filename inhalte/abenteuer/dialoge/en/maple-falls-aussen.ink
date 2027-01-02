@@ -384,7 +384,6 @@ No one is sitting in the second one. #sprecher:erzaehler
 // rechts an ihr vorbei, damit er nicht über sie hinwegläuft (Verifizierer, Teil 116).
 I've lived here since sixty-four. #sprecher:calloway #stimmung:laechelt #gehe:held>5,28 #schwenk:calloway
 I watched you all carry the boxes. All at once. #sprecher:calloway #stimmung:nachdenklich #gehe:held>4,31>nebenbei
-That's bad for the back. #sprecher:calloway #stimmung:nachdenklich
 * [{tageszeit == "morgen": “Good morning, Mrs. Calloway.”|“Good afternoon, Mrs. Calloway.”}]
 * [“It was only a few boxes.”]
     Twenty-one. I counted. #sprecher:calloway #stimmung:laechelt

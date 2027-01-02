@@ -341,10 +341,9 @@ Ambrose sagt lange nichts. Draußen vor dem Fenster gehen die Laternen an, eine 
 Es war keine schöne Partie. #sprecher:ambrose #stimmung:nachdenklich
 * [„Ich habe sie aber nicht verloren.“]
     Nein. Du hast gezählt, bis nichts mehr übrig war. #sprecher:ambrose #stimmung:nachdenklich
-    Buchhaltung, Zug um Zug. #sprecher:ambrose #stimmung:nachdenklich
 * [„Was ist eine schöne Partie?“]
     Eine, über die man noch in hundert Jahren spricht. Über diese spricht man morgen. #sprecher:ambrose #stimmung:nachdenklich
-- Zu meiner Zeit hätte man so etwas nicht aufgeschrieben. #sprecher:ambrose #stimmung:streng
+-
 * [„Bist du enttäuscht?“]
 - Das Laternenlicht fällt durch das Fenster auf das Brett. Man sieht fast durch ihn hindurch. #sprecher:erzaehler #pause
 Nein. #sprecher:ambrose #stimmung:still #pause:3

@@ -106,8 +106,8 @@ async function verlorenerClubkampf(seite: Page): Promise<void> {
   const angaben = { zuege: ZUEGE, kennung: KENNUNG };
   await expect.poll(() => seite.evaluate(speicher, angaben)).not.toBeNull();
   await seite.evaluate((merker) => localStorage.removeItem(merker), NOTSTAND);
+  // Von der Lizenzseite aus lädt das die App; ein zweites Laden träfe manchmal mitten in den Sprung.
   await seite.goto("/app/#abenteuer");
-  await seite.reload();
   await expect(seite.getByTestId("abenteuer-ergebnis")).toBeVisible({ timeout: 30000 });
 }
 

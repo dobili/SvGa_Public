@@ -96,15 +96,21 @@ async function amReisebrett(
   await expect(page.getByTestId("partiestatus")).toBeVisible({ timeout: FRIST_MS });
 }
 
-/** Öffnet die laufende Partie nach dem Laden der App wieder. */
+/**
+ * Öffnet die laufende Partie nach dem Laden der App wieder. Der Umweg über die stille Seite lädt die
+ * App genau einmal. Ein Neuladen gleich nach „#abenteuer“ traf manchmal den Augenblick, in dem der
+ * Sprung noch nicht gesichert war: Die App stand dann auf „Spielen“, und „Weiterspielen“ öffnete
+ * ihre eigene Partieseite ohne Ambrose.
+ */
 async function oeffnePartie(page: Page): Promise<void> {
+  await page.goto(STILLE_SEITE);
   await page.goto("/app/#abenteuer");
-  await page.reload();
   const weiter = page.getByRole("button", { name: "Weiterspielen" });
   const status = page.getByTestId("partiestatus");
   await expect(weiter.or(status)).toBeVisible({ timeout: FRIST_MS });
   if (await weiter.isVisible()) await weiter.click();
   await expect(status).toHaveText("Du bist am Zug.", { timeout: FRIST_MS });
+  await expect(kopf(page)).toBeVisible();
 }
 
 /** In der Partie gegen Sam, kurz vor der Rochade. */

@@ -1468,6 +1468,18 @@
       "begehbar_grund": "umgestürzter Stamm liegt flach quer über dem Zedernpfad, man steigt darüber (Beschreibung der Szene; Sichtprüfung 30.11.2026: statt drei aufrechter Stümpfe, ohne Grasfuß auf dem Erdweg)",
       "ebene": "boden"
     },
+    "wg15SturmholzStamm": {
+      "quelle": "spiel/eigene/sturmholz_stamm.png",
+      "breite": 32,
+      "hoehe": 48,
+      "kollision": false,
+      "art": "deko",
+      "zustand": "alt",
+      "stil": "natur",
+      "begehbar": true,
+      "begehbar_grund": "umgestürzter Stamm liegt flach quer über dem Zedernpfad, man steigt darüber (Beschreibung der Szene; Sichtprüfung 30.11.2026: statt drei aufrechter Stümpfe, ohne Grasfuß auf dem Erdweg)",
+      "ebene": "boden"
+    },
     "wg4TorOffen1": {
       "quelle": "modern-farm/Single_Files_16x16/Fences_16x16/Wooden_Fence_Type_4_Brown_Gate_1_16x16.png",
       "breite": 16,
@@ -1686,6 +1698,18 @@
       "stil": "natur",
       "maske_fein": ["....", "....", "####", "####"],
       "beschreibung": "Holzzaun mit Pfosten und Riegeln, Mittelstück; passt zum Weidetor wg4Tor (Landstraße, Gutachten L1, 24.11.2026)"
+    },
+    "wg4HolzzaunHoch": {
+      "quelle": "spiel/eigene/holzzaun_hoch.png",
+      "breite": 16,
+      "hoehe": 32,
+      "kollision": true,
+      "sortierlinie": 24,
+      "art": "zaun",
+      "zustand": "alt",
+      "stil": "natur",
+      "maske_fein": ["....", "....", "....", "....", "....", "####", "####", "####"],
+      "beschreibung": "Weidezaun im Maß der Figur, eigenes Bild statt gestrecktem (Befund 29, 2.1.2027); wiederholt sich alle 16 Pixel"
     },
     "wg4HolzzaunLinks": {
       "quelle": "modern-farm/Single_Files_16x16/Fences_16x16/Wooden_Fence_Type_4_Brown_1_16x16.png",

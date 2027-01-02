@@ -240,10 +240,8 @@
     },
     {
       "moebel": "sa01Vinyl",
-      "feld": [52, 11],
-      "id": "musikladen",
-      "versatz": [0, 12],
-      "massstab": 0.71
+      "feld": [50, 8],
+      "id": "musikladen"
     },
     {
       "moebel": "sa9WohnhausE",
@@ -1142,14 +1140,12 @@
     {
       "moebel": "sb27DachLueftung",
       "auf": "musikladen",
-      "versatz": [6, -50],
-      "massstab": 0.71
+      "versatz": [8, -68]
     },
     {
       "moebel": "mf27DachLueftungsrohr",
       "auf": "musikladen",
-      "versatz": [-19, -45],
-      "massstab": 0.71
+      "versatz": [-26, -62]
     },
     {
       "moebel": "sb27DachPflanzkaesten",
@@ -1229,10 +1225,6 @@
     {
       "moebel": "wg4Gras",
       "feld": [43, 54]
-    },
-    {
-      "moebel": "cc4Hecke",
-      "feld": [50, 20]
     }
   ],
   "ausloeser": [

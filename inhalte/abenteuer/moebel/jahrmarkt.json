@@ -644,6 +644,30 @@
       "begehbar": true,
       "begehbar_grund": "hängt über Kopfhöhe"
     },
+    "n6Lichterkette80": {
+      "quelle": "spiel/eigene/lichterkette_laengs_80.png",
+      "breite": 80,
+      "hoehe": 32,
+      "kollision": false,
+      "sortierlinie": 12,
+      "art": "lampe",
+      "zustand": "neu",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "hängt über Kopfhöhe"
+    },
+    "n6Lichterkette96": {
+      "quelle": "spiel/eigene/lichterkette_laengs_96.png",
+      "breite": 96,
+      "hoehe": 32,
+      "kollision": false,
+      "sortierlinie": 16,
+      "art": "lampe",
+      "zustand": "neu",
+      "stil": "modern",
+      "begehbar": true,
+      "begehbar_grund": "hängt über Kopfhöhe"
+    },
     "n6Torbogen": {
       "quelle": "spiel/eigene/schild_jahrmarkt.png",
       "quelle_fein": "spiel/eigene/f15/schild_jahrmarkt.png",

@@ -198,25 +198,22 @@
       "feld": [18, 15]
     },
     {
-      "moebel": "n6Lichterkette",
+      "moebel": "n6Lichterkette96",
       "feld": [2, 15],
       "vorn": true,
-      "versatz": [8, 1],
-      "massstab": 1.5
+      "versatz": [8, 1]
     },
     {
-      "moebel": "n6Lichterkette",
+      "moebel": "n6Lichterkette80",
       "feld": [8, 15],
       "vorn": true,
-      "versatz": [8, 1],
-      "massstab": 1.25
+      "versatz": [8, 1]
     },
     {
-      "moebel": "n6Lichterkette",
+      "moebel": "n6Lichterkette80",
       "feld": [13, 15],
       "vorn": true,
-      "versatz": [8, 1],
-      "massstab": 1.25
+      "versatz": [8, 1]
     },
     {
       "moebel": "n6Lichtermast",
@@ -235,25 +232,22 @@
       "feld": [41, 16]
     },
     {
-      "moebel": "n6Lichterkette",
+      "moebel": "n6Lichterkette80",
       "feld": [26, 16],
       "vorn": true,
-      "versatz": [8, 1],
-      "massstab": 1.25
+      "versatz": [8, 1]
     },
     {
-      "moebel": "n6Lichterkette",
+      "moebel": "n6Lichterkette80",
       "feld": [31, 16],
       "vorn": true,
-      "versatz": [8, 1],
-      "massstab": 1.25
+      "versatz": [8, 1]
     },
     {
-      "moebel": "n6Lichterkette",
+      "moebel": "n6Lichterkette80",
       "feld": [36, 16],
       "vorn": true,
-      "versatz": [8, 1],
-      "massstab": 1.25
+      "versatz": [8, 1]
     },
     {
       "moebel": "wg4Wildblumen",

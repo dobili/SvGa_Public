@@ -1214,8 +1214,8 @@
       "hinweis": "Lastkahn längs, Mittelstück mit Kisten und Säcken, wiederholbar (Gemini 15.11.2026)"
     },
     "wrLastkahnHeck": {
-      "quelle": "spiel/eigene/lastkahn_heck.png",
-      "quelle_fein": "spiel/eigene/f15/lastkahn_heck.png",
+      "quelle": "spiel/eigene/lastkahn_heck_haus.png",
+      "quelle_fein": "spiel/eigene/f15/lastkahn_heck_haus.png",
       "fein": 1.5,
       "breite": 80,
       "hoehe": 96,

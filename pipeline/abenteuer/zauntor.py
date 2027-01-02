@@ -31,6 +31,7 @@ K = 16  # Kachel in Pixeln
 
 # Zaunart nach dem Dateinamen des Bildes (erste Regel, die passt).
 ZAUNARTEN: list[tuple[str, str]] = [
+    (r"holzzaun_hoch", "holzgelaender"),  # dasselbe Geländer, eigens in voller Höhe gezeichnet
     (r"Terrains_and_Fences_16x16_Fence_1_", "eisenzaun"),
     (r"Terrains_and_Fences_16x16_Fence_2_", "gartenzaun_me2"),
     (r"24_Additional_Houses_Fence_4_", "holzgelaender"),

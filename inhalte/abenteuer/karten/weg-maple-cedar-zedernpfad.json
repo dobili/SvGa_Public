@@ -25303,11 +25303,11 @@
     },
     {
      "id": 34,
-     "name": "wg15SturmholzQuer",
+     "name": "wg15SturmholzStamm",
      "type": "moebel",
      "x": 1372,
      "y": 232,
-     "width": 24,
+     "width": 32,
      "height": 48,
      "rotation": 0,
      "visible": true,
@@ -25321,11 +25321,6 @@
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 1.5
       }
      ]
     },

@@ -673,8 +673,8 @@
       ]
     },
     "pk18FaehreKlein": {
-      "quelle": "spiel/eigene/faehre_gemini_klein.png",
-      "quelle_fein": "spiel/eigene/f15/faehre_gemini_klein.png",
+      "quelle": "spiel/eigene/faehre_klein_haus.png",
+      "quelle_fein": "spiel/eigene/f15/faehre_klein_haus.png",
       "fein": 1.5,
       "lauf": "waagrecht",
       "breite": 176,

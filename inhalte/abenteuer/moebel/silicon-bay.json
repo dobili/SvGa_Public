@@ -6355,8 +6355,8 @@
       "sortierlinie": 56
     },
     "sa01Vinyl": {
-      "quelle": "spiel/eigene/altstadt_vinyl.png",
-      "quelle_fein": "spiel/eigene/f15/altstadt_vinyl.png",
+      "quelle": "spiel/eigene/altstadt_vinyl_oberlicht.png",
+      "quelle_fein": "spiel/eigene/f15/altstadt_vinyl_oberlicht.png",
       "fein": 1.5,
       "breite": 112,
       "hoehe": 208,

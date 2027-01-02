@@ -121,10 +121,9 @@
       "feld": [148, 8]
     },
     {
-      "moebel": "wg15SturmholzQuer",
+      "moebel": "wg15SturmholzStamm",
       "feld": [86, 15],
-      "versatz": [-4, -8],
-      "massstab": 1.5
+      "versatz": [-4, -8]
     },
     {
       "moebel": "baumstumpf",

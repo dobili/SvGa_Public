@@ -7157,85 +7157,70 @@
     },
     {
      "id": 71,
-     "name": "n6Lichterkette",
+     "name": "n6Lichterkette96",
      "type": "moebel",
      "x": 40,
      "y": 241,
      "width": 96,
-     "height": 24,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 257
+       "value": 265
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 1.5
       }
      ]
     },
     {
      "id": 72,
-     "name": "n6Lichterkette",
+     "name": "n6Lichterkette80",
      "type": "moebel",
      "x": 136,
      "y": 241,
      "width": 80,
-     "height": 20,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 253
+       "value": 265
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 1.25
       }
      ]
     },
     {
      "id": 73,
-     "name": "n6Lichterkette",
+     "name": "n6Lichterkette80",
      "type": "moebel",
      "x": 216,
      "y": 241,
      "width": 80,
-     "height": 20,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 253
+       "value": 265
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 1.25
       }
      ]
     },
@@ -7333,85 +7318,70 @@
     },
     {
      "id": 78,
-     "name": "n6Lichterkette",
+     "name": "n6Lichterkette80",
      "type": "moebel",
      "x": 424,
      "y": 257,
      "width": 80,
-     "height": 20,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 269
+       "value": 281
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 1.25
       }
      ]
     },
     {
      "id": 79,
-     "name": "n6Lichterkette",
+     "name": "n6Lichterkette80",
      "type": "moebel",
      "x": 504,
      "y": 257,
      "width": 80,
-     "height": 20,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 269
+       "value": 281
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 1.25
       }
      ]
     },
     {
      "id": 80,
-     "name": "n6Lichterkette",
+     "name": "n6Lichterkette80",
      "type": "moebel",
      "x": 584,
      "y": 257,
      "width": 80,
-     "height": 20,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 269
+       "value": 281
       },
       {
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 1.25
       }
      ]
     },

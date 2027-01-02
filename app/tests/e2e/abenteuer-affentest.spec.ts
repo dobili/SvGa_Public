@@ -16,6 +16,7 @@ import {
   lasseAffenLos,
   liesSpeicherImBrowser,
   starteMitStand,
+  vergissNeuladeabbrueche,
 } from "./abenteuer-affe";
 import { feldDarunter, feldVon } from "./abenteuer-karte";
 
@@ -148,10 +149,12 @@ void feldVon;
 test.describe.configure({ mode: "parallel" });
 
 for (const [nr, bereich] of BEREICHE.entries()) {
-  test(`Affe: ${bereich.name}`, async ({ page }) => {
+  test(`Affe: ${bereich.name}`, async ({ page, browserName }) => {
     // Platz für einen langen Ausweg (findeAusweg verlängert bei Fortschritt bis zur doppelten Frist).
     test.setTimeout(LANG ? 900_000 : 300_000);
     const funde = beobachte(page);
+    // Der Affe lädt auch neu, während der Ton noch lädt; den Abbruch meldet WebKit als Ausnahme.
+    page.on("load", () => vergissNeuladeabbrueche(funde, browserName));
     await starteMitStand(page, bereich.stand);
     await bereich.hinein(page);
     const laeufe = LANG ? 3 : 1;

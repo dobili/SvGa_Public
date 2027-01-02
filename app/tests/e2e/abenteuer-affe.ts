@@ -437,6 +437,14 @@ export async function findeAusweg(seite: Page, frist = 90_000): Promise<void> {
       versucht.push(`${wo}: Meldefenster zurück`);
       continue;
     }
+    // Auch die Erfolge liegen über dem Spielmenü, wenn beide offen sind.
+    const erfolge = seite.getByTestId("abenteuer-erfolgsfenster");
+    if (await erfolge.isVisible().catch(() => false)) {
+      const zu = erfolge.getByRole("button", { name: "Schließen" });
+      await zu.click({ timeout: 2000 }).catch(() => null);
+      versucht.push(`${wo}: Erfolge schließen`);
+      continue;
+    }
     // Das Spielmenü liegt über allem: zuerst schließen.
     const menue = seite.getByTestId("abenteuer-menue");
     if (await menue.isVisible().catch(() => false)) {
@@ -459,7 +467,8 @@ export async function findeAusweg(seite: Page, frist = 90_000): Promise<void> {
       // Liegen zwei Karten übereinander (Meldung unter dem Ergebnis), trifft nur die obere.
       for (const einer of (await knopf.all()).reverse()) {
         if (!(await einer.isVisible().catch(() => false))) continue;
-        if (await einer.isDisabled().catch(() => true)) continue;
+        // Mit Frist: Verschwindet der Knopf nach der Zeile davor, wartete die Frage sonst endlos.
+        if (await einer.isDisabled({ timeout: 1000 }).catch(() => true)) continue;
         if (
           await einer.click({ timeout: 1000 }).then(
             () => true,

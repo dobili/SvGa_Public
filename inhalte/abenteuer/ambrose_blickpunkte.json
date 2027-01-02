@@ -45,13 +45,15 @@
     "karte": "wegMapleCedar.landstrasse",
     "feld": [19, 20],
     "radius": 3,
-    "knoten": "blick_wegMapleCedar_landstrasse_kuehe"
+    "knoten": "blick_wegMapleCedar_landstrasse_kuehe",
+    "wann": "faehrsteinGesehen"
   },
   {
     "karte": "wegMapleCedar.flussweg",
     "feld": [53, 21],
     "radius": 3,
-    "knoten": "blick_wegMapleCedar_flussweg_steg"
+    "knoten": "blick_wegMapleCedar_flussweg_steg",
+    "wann": "nadelCedarCreek > 0"
   },
   {
     "karte": "wegMapleCedar.zedernpfad",

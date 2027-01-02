@@ -138,7 +138,7 @@ VAR versoehnungGesehen = false
     ~ angesehenAutomat = true
     Ein Automat für Limonade. Eine Dose kostet eine Münze. #sprecher:erzaehler
     {ambroseDa():
-        Eine Münze, eine Kugel. Kein Dank, kein Wort, sonderbar. #sprecher:ambrose #stimmung:nachdenklich
+        Eine Münze, eine Dose. Kein Dank, kein Wort, sonderbar. #sprecher:ambrose #stimmung:nachdenklich
     }
 }
 -> END

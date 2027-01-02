@@ -421,11 +421,11 @@ Nets hang drying on the front of the old fish hall, stiff with salt. Above the g
 
 === eisenwaren ===
 {batterieErhalten:
-    Walt keeps sorting screws into jars. Next to the cash register stands a sign: “We still do our own repairs.” #sprecher:erzaehler
+    The old man keeps sorting screws into jars. Next to the cash register stands a sign: “We still do our own repairs.” #sprecher:erzaehler
     -> END
 }
 The shop smells of oil and wood. Behind the counter an old man is sorting screws into jars. He looks up. #sprecher:erzaehler
-“Walt, hardware. What do you need? I've still got things here you can fix with your hands.” #sprecher:erzaehler
+“Hardware store. What do you need? I've still got things here you can fix with your hands.” #sprecher:erzaehler
 + {leuchtfeuerAuftrag} [“A battery for the beacon on Pelican Island.”]
     -> eisenwaren_batterie
 + [“I'm just looking.”]

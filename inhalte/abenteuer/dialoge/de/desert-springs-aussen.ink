@@ -53,6 +53,8 @@ VAR brueckeFruehlingGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Aus desert-springs-garage.ink, hier nur gelesen: Ohne die Partie von 1858 hat Ambrose nicht gelacht.
+VAR erinnerung1858Besprochen = false
 // Spruchkarten (Wunsch des Autors, 3.12.2026): Ambrose sagt bei der ersten Spruchkarte einmal, dass
 // er damit nichts zu tun hat; gesetzt hier, in weg-cedar-riverton.ink, silicon-bay-aussen.ink,
 // desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
@@ -233,9 +235,10 @@ Sieben! Ich hab's nachgezählt. #sprecher:juno #stimmung:froh
 Blatt, Buch, Achteck, Zahnrad, Glas, Lyra, Kaktus. Der Kaktus kriegt Glitzer. #sprecher:juno #stimmung:froh
 Wie geht es ihm? #sprecher:juno #stimmung:nachdenklich
 Er steht am Beckenrand und sieht hinauf. #sprecher:erzaehler #geist:ambrose
-* [„Er hat gelacht. Eine Viertelstunde lang.“]
-- Worüber? #sprecher:juno #stimmung:ueberrascht
-* [„Über sich.“]
+* {erinnerung1858Besprochen} [„Er hat gelacht. Eine Viertelstunde lang.“]
+    Worüber? #sprecher:juno #stimmung:ueberrascht
+    ** [„Über sich.“]
+* {not erinnerung1858Besprochen} [„Besser. Er streitet wieder mit mir.“]
 - Oh. Oh, das ist gut. #sprecher:juno #stimmung:laechelt
 Das schreib ich auf. #sprecher:juno #stimmung:laechelt
 Als sie aufgelegt hat, ist da noch eine Nachricht. Ohne Gruß, von {rivale}. #sprecher:erzaehler

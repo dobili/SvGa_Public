@@ -24,6 +24,7 @@ EXTERNAL setzeZustand(gegner, faktor, grund)
 // Partie gegen Kit nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Haraldsen nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 VAR zuegeDesertSpringsClubkampf = 0
+VAR ausgangIronwoodClubkampf = ""
 VAR serieSummitCityClubkampf = 0
 VAR ausgangSummitCityHaraldsenPartie = ""
 VAR siegeSummitCityHaraldsenPartie = 0
@@ -142,8 +143,10 @@ In the armchair by the fire a woman sits reading. She doesn't look up. #sprecher
 She studies you the way one studies a position. #sprecher:erzaehler
 Seven. #sprecher:ward #stimmung:neutral
 * [“Yes.”]
-- How did you beat Big Joe? #sprecher:ward #stimmung:nachdenklich
-* [“Back rank. A knight sacrifice so the rook could get down there.”]
+// Rückblick (2.1.2027): Die Nadel gibt es auch für ein Remis; dann hat ihn niemand geschlagen.
+- {ausgangIronwoodClubkampf == "remis":How did you hold Big Joe?|How did you beat Big Joe?} #sprecher:ward #stimmung:nachdenklich
+* {ausgangIronwoodClubkampf != "remis"} [“Back rank. A knight sacrifice so the rook could get down there.”]
+* {ausgangIronwoodClubkampf == "remis"} [“I guarded my back rank. Every single move.”]
 - And the little Castillo girl? #sprecher:ward #stimmung:nachdenklich
 * {zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 30} [“A bishop sacrifice that didn't work. After that it was over quickly.”]
     Quickly. Then you haven't seen what comes after. #sprecher:ward #stimmung:nachdenklich

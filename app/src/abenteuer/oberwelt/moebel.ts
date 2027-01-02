@@ -66,10 +66,7 @@ export interface Moebelangabe extends Tuerangabe, Sprachangabe {
   readonly dach?: Dachangabe;
   /** Dunkler Rand der Form bleibt im Schnee stehen (winterumriss.ts). */
   readonly dach_umriss?: boolean;
-  /**
-   * Schon kahl gezeichneter Laubbaum (Gemini, Befund des Autors 7.12.2026): nur er steht im
-   * Winter ohne Schnee, fahl gefärbt wie eine Pflanze (jahreszeitfarben.ts, Sorte „kahl“).
-   */
+  /** Kahl gezeichneter Laubbaum: im Winter ohne Schnee, fahl gefärbt (jahreszeitfarben.ts, „kahl“). */
   readonly kahl?: boolean;
   /** Lichtquelle im Dunkeln (lichtquellen.ts): true markiert, false nimmt aus (ausgeschaltete Lampe). */
   readonly leuchtet?: boolean;
@@ -79,6 +76,8 @@ export interface Moebelangabe extends Tuerangabe, Sprachangabe {
   readonly blick?: string;
   /** Sitzmöbel: vordere Sitzkante als Anteil der sichtbaren Höhe ab Oberkante (sitzkante.ts). */
   readonly sitzkante?: number;
+  /** Sitzmöbel von der Seite und von hinten: Gesäßlinie, Anteil wie `sitzkante` (sitzkante.ts). */
+  readonly sitzlinie?: number;
   /** Tisch mit angebauter Bank: Bankfläche [x, y, Breite, Höhe] im Bild in Spielpixeln (tischbank.ts). */
   readonly sitzbank?: readonly [number, number, number, number];
   /** Waagrechte Anlagen: Seite des Endstücks; bei Betten die Seite des Kopfendes (sitzrichtung.ts). */

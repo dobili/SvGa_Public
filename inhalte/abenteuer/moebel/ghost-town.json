@@ -684,6 +684,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "stuhl",
+      "sitzlinie": 0.548,
       "blick": "rechts",
       "zustand": "gebraucht",
       "stil": "rustikal",
@@ -697,6 +698,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "stuhl",
+      "sitzlinie": 0.548,
       "blick": "links",
       "zustand": "gebraucht",
       "stil": "rustikal",
@@ -1250,6 +1252,10 @@
       "hoehe": 32,
       "kollision": true,
       "art": "stuhl",
+      "sitzlinie": 0.353,
+      "vordergrund": {
+        "ab": 0.353
+      },
       "blick": "oben",
       "zustand": "alt",
       "stil": "rustikal",

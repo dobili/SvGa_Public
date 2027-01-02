@@ -1025,6 +1025,10 @@
       "hoehe": 16,
       "kollision": false,
       "art": "stuhl",
+      "sitzlinie": 0.192,
+      "vordergrund": {
+        "seite": 0.385
+      },
       "zustand": "gebraucht",
       "stil": "klassisch",
       "begehbar": true,

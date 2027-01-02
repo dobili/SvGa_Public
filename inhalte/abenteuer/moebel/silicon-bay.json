@@ -3253,6 +3253,10 @@
       "hoehe": 32,
       "kollision": true,
       "art": "stuhl",
+      "sitzlinie": 0.435,
+      "vordergrund": {
+        "ab": 0
+      },
       "zustand": "neu",
       "stil": "modern",
       "blick": "oben",

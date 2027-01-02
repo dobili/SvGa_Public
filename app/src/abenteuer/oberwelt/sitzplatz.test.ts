@@ -274,15 +274,16 @@ describe("Sessel von der Seite (Befund des Autors 27.12.2026, Hütte Summit City
     sichtbar: { x: 98, y: 84, breite: 19, hoehe: 27 },
   } as const;
 
-  it("Knie an der Armlehne, Rücken vor der Lehne", () => {
-    expect(sitzlage({ ...sessel, sitzkante: 0.67 }, { x: 6, y: 6 }, K, "rechts")).toMatchObject({
-      dx: 7,
-      dy: -5,
-    });
+  it("Gesäßlinie auf dem Polster, in der Mitte des Sessels (Befund 2.1.2027)", () => {
+    const lage = sitzlage({ ...sessel, sitzlinie: 0.444 }, { x: 6, y: 6 }, K, "rechts");
+    expect(lage.dx).toBe(4);
+    expect(lage.gesaess).toBeCloseTo(84 + 27 * 0.444 - 112);
   });
 
-  it("ohne Sitzkante im Katalog wie bisher (Schulstuhl von der Seite)", () => {
-    expect(sitzlage(sessel, { x: 6, y: 6 }, K, "rechts")).toMatchObject({ dx: 4, dy: -1 });
+  it("ohne Sitzlinie und zum Betrachter hin keine Gesäßlinie", () => {
+    expect(sitzlage(sessel, { x: 6, y: 6 }, K, "rechts").gesaess).toBeUndefined();
+    const vorn = sitzlage({ ...sessel, sitzlinie: 0.444 }, { x: 6, y: 6 }, K, "unten");
+    expect(vorn.gesaess).toBeUndefined();
   });
 });
 
@@ -342,7 +343,7 @@ describe("Bänke im Park von Maple Falls (Befund 25.11.2026 abends)", () => {
   it("oben und unten nicht auf der Armlehne (Coach auf dem oberen Ende)", () => {
     // Füße 368 → mindestens 352 + 24 = 376; unten höchstens 400 − 6 = 394.
     expect(sitzlage(seitenbank, { x: 15, y: 22 }, K).dy).toBe(8);
-    expect(sitzlage(seitenbank, { x: 15, y: 24 }, K).dy).toBe(-6);
+    expect(sitzlage(seitenbank, { x: 15, y: 24 }, K).dy).toBe(-8);
     expect(sitzlage(seitenbank, { x: 15, y: 23 }, K).dy).toBe(0);
   });
 

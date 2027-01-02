@@ -738,6 +738,10 @@
       "hoehe": 16,
       "kollision": true,
       "art": "bank",
+      "sitzlinie": 0.333,
+      "vordergrund": {
+        "ab": 0.333
+      },
       "zustand": "gebraucht",
       "stil": "natur",
       "maske_fein": ["....", ".##.", ".##.", "...."]

@@ -55,6 +55,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "sessel",
+      "sitzlinie": 0.519,
       "blick": "rechts",
       "zustand": "gebraucht",
       "stil": "rustikal",
@@ -68,7 +69,6 @@
         ".####...",
         "....#..."
       ],
-      "sitzkante": 0.67,
       "vordergrund": {"seite": 0.67}
     },
     "sc15OhrensesselBlickLinks": {
@@ -81,6 +81,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "sessel",
+      "sitzlinie": 0.519,
       "blick": "links",
       "zustand": "gebraucht",
       "stil": "rustikal",
@@ -94,7 +95,6 @@
         "...####.",
         "...#...."
       ],
-      "sitzkante": 0.67,
       "vordergrund": {"seite": 0.67}
     },
     "scFelsGross": {
@@ -1548,6 +1548,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "sessel",
+      "sitzlinie": 0.519,
       "blick": "rechts",
       "zustand": "gebraucht",
       "stil": "rustikal",
@@ -1567,7 +1568,6 @@
       },
       "hinweis": "Ohrensessel dunkelgrün statt bonbonrosa (Kartenblick K4) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
       "sortierlinie": 24,
-      "sitzkante": 0.67,
       "vordergrund": {"seite": 0.67}
     },
     "sc27OhrensesselBlickLinks": {
@@ -1576,6 +1576,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "sessel",
+      "sitzlinie": 0.519,
       "blick": "links",
       "zustand": "gebraucht",
       "stil": "rustikal",
@@ -1595,7 +1596,6 @@
       },
       "hinweis": "Ohrensessel dunkelgrün statt bonbonrosa (Kartenblick K4) (umgefärbt, 27.11.2026, werkzeuge/gemini_akt4_2711.py)",
       "sortierlinie": 24,
-      "sitzkante": 0.67,
       "vordergrund": {"seite": 0.67}
     },
     "sc01Stadel": {

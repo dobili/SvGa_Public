@@ -380,6 +380,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "stuhl",
+      "sitzlinie": 0.548,
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "rechts",
@@ -393,6 +394,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "stuhl",
+      "sitzlinie": 0.548,
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "links",
@@ -419,6 +421,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "stuhl",
+      "sitzlinie": 0.375,
       "blick": "oben",
       "zustand": "gebraucht",
       "stil": "klassisch",
@@ -4401,6 +4404,10 @@
       "hoehe": 16,
       "kollision": true,
       "art": "bank",
+      "sitzlinie": 0.333,
+      "vordergrund": {
+        "ab": 0.333
+      },
       "zustand": "gebraucht",
       "stil": "modern",
       "blick": "unten",
@@ -6241,6 +6248,10 @@
       "hoehe": 16,
       "kollision": true,
       "art": "bank",
+      "sitzlinie": 0.286,
+      "vordergrund": {
+        "seite": 0.571
+      },
       "zustand": "alt",
       "stil": "modern",
       "blick": "unten",

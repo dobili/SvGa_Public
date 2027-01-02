@@ -3,26 +3,16 @@
  * Phaser, getestet in sitzplatz.test.ts; dieselbe Regel in pipeline/abenteuer/sitzplatz.py für
  * die Vorschaubilder, damit Vorschau und Spiel gleich aussehen).
  *
- * Warum: Figuren stehen mit den Füßen am unteren Rand ihrer Kachel. Ein Stuhl von LimeZu ist aber
- * 16 × 32 groß und zeichnet nur die oberen 22 Pixel; dazu tragen Stühle in der Szene oft einen
- * Feinschub (`versatz`, im Clubraum von Maple Falls [5, 5]) oder einen Maßstab. Die Figur saß
- * dadurch neben dem Stuhl unter seiner Lehne (Clubraum) oder stand ganz unter ihm (Terrasse vor dem
- * Whitlock-Haus, Calloway und Owen; Spieltest Variante B, 16.11.2026, F2). Jetzt rückt die Figur
- * mit den Füßen an die sichtbare Unterkante ihres Sitzmöbels, waagerecht auf seine sichtbare Mitte,
- * und liegt in der Tiefe knapp darüber, auch von hinten gesehen (Schüler der Akademie in Silicon
- * Bay vor ihren Stühlen mit hoher Lehne: dahinter sah man nur noch die Haare).
+ * Warum: Ein Stuhl von LimeZu ist 16 × 32 groß, zeichnet aber nur die oberen 22 Pixel, und viele
+ * tragen einen Feinschub (`versatz`) oder Maßstab; die Figur saß neben oder unter ihrem Stuhl
+ * (Spieltest 16.11.2026, F2). Jetzt rückt sie auf seinen sichtbaren Teil: zum Betrachter mit dem Knie
+ * an die Sitzkante, sonst mit dem Gesäß auf die Sitzfläche und der Kniekehle an die Vorderkante
+ * (sitzkante.ts). Sie liegt in der Tiefe knapp über dem Möbel, auch von hinten gesehen.
  * Lange Bänke und Sofas (mehr als eine Kachel breit oder zwei hoch) tragen mehrere Leute: Ihre
- * sichtbare Sitzfläche teilt sich in Plätze von 14 Pixeln (bankplatz), und die Figur sitzt
- * auf der Mitte des Platzes, auf den ihr Feld samt Feinschub des Möbels zeigt. Bis zum 1.12.2026
- * zählte nur der Feinschub; auf einer verkleinerten Bank (Maßstab 0,75, 24 px) saß die Figur auf
- * dem rechten Feld 8 Pixel neben der Bank (Befund des Autors: „leicht überstehend“, Albescu in
- * Riverton, Sam im Park, Bea vor der Arena). Stühle, Sessel und Hocker
- * tragen genau eine Person und setzen sie auf ihre sichtbare Mitte, auch wenn ihr Bild breiter als
- * eine Kachel ist (Wards Ohrensessel, 32 px: er saß davor am linken Rand; Verdeckungsfotos,
- * 23.11.2026).
- * Ohne Sitzmöbel sitzt man am Boden (Lily auf dem Bordstein vor ihrem Haus, maple-falls-aussen.ink):
- * BODENSITZ, keine Verschiebung und kein Hub, denn der Hub hebt eine Figur nur auf die Sitzfläche
- * eines Möbels; die Figur bleibt mit den Füßen auf ihrer Kachel.
+ * sichtbare Sitzfläche teilt sich in Plätze von 14 Pixeln (bankplatz), und die Figur sitzt auf der
+ * Mitte des Platzes, auf den ihr Feld samt Feinschub zeigt. Stühle, Sessel und Hocker tragen genau
+ * eine Person (sichtbare Mitte).
+ * Ohne Sitzmöbel sitzt man am Boden (Lily auf dem Bordstein): BODENSITZ, nicht verschoben, ohne Hub.
  *
  * Rolle im Gesamtbild: gelesen von figurenaufstellung.ts (Figuren) und belebungsschicht.ts
  * (Statisten), gezeichnet über figurensitz.ts; den sichtbaren Umriss misst sitzumriss.ts.
@@ -31,7 +21,7 @@
 import { FUSSFLAECHE } from "./heldkoerper";
 import type { Moebel } from "./moebel";
 import type { Moebelform } from "./moebelform";
-import { fusslinieVorn, imSessel, SESSELLEHNE } from "./sitzkante";
+import { fusslinieVorn, gesaesslinie, vorderkante } from "./sitzkante";
 import { blickrichtung } from "./sitzrichtung";
 import type { Richtung } from "./szene";
 import { tischbaenke } from "./tischbank";
@@ -60,13 +50,13 @@ export const SITZ_TIEFENABSTAND = 0.004;
  * - Wer zum Betrachter schaut (Stuhl, Hocker, Bank von vorn), sitzt mit dem Knie an der vorderen
  *   Sitzkante, die Unterschenkel hängen davor (sitzkante.ts, Befund des Autors 8.12.2026; vorher
  *   ein fester Anteil über der Unterkante, die Figur saß dadurch wie auf der Lehne).
- * - Sessel von der Seite mit `sitzkante` im Katalog: imSessel in sitzkante.ts.
+ * - Von der Seite und von hinten: das Gesäß auf die Sitzfläche (`sitzlinie`, sitzkante.ts).
  */
 const LEHNENANTEIL = 0.3;
 /** Breite eines Platzes auf einer langen Bank in Pixeln: eine Sitzende (12) und 2 Pixel Luft. */
 const PLATZBREITE = 14;
 const ARMLEHNE_OBEN_KACHELN = 1.5;
-const ARMLEHNE_UNTEN_KACHELN = 0.375;
+const ARMLEHNE_UNTEN_KACHELN = 0.5;
 /** Blickrichtungen gegen den Uhrzeigersinn (wie REIHENFOLGE in sitzrichtung.ts). */
 const RINGSUM: readonly Richtung[] = ["rechts", "oben", "links", "unten"];
 const VIERTELDREHUNG = 90;
@@ -116,6 +106,8 @@ export interface Sitzmoebel extends Umriss {
   readonly sichtbar?: Umriss;
   /** Vordere Sitzkante als Anteil der sichtbaren Höhe (Katalog `sitzkante`, sitzkante.ts). */
   readonly sitzkante?: number;
+  /** Gesäßlinie von der Seite und von hinten (Katalog `sitzlinie`, sitzkante.ts). */
+  readonly sitzlinie?: number;
 }
 
 /** Wie eine Sitzende gezeichnet wird: Verschiebung des Bildes in Kartenpixeln und Tiefe. */
@@ -123,6 +115,12 @@ export interface Sitzlage {
   readonly dx: number;
   readonly dy: number;
   readonly tiefe: number;
+  /** Gesäßlinie gegen die Fußlinie des Felds in Kartenpixeln; gilt für Sitzbilder statt `dy`. */
+  readonly gesaess?: number;
+  /** Vorderkante gegen die Feldmitte (von der Seite); gilt für Sitzbilder statt `dx`. */
+  readonly vorn?: number;
+  /** Sessel von der Seite: das Polster endet vor der Bildkante (KNIE_IM_SESSEL). */
+  readonly sessel?: boolean;
   /** Sitzt am Boden (kein Sitzmöbel): ohne Hub, siehe BODENSITZ. */
   readonly amBoden?: boolean;
   /** Schlüssel des Sitzmöbels (vordergrund.ts): Sein vorderer Teil verdeckt die Figur. */
@@ -131,7 +129,6 @@ export interface Sitzlage {
 
 /**
  * Lage einer Sitzenden ohne Sitzmöbel: am Boden, nicht verschoben, ohne Hub (figurensitz.ts).
- * Die Tiefe zählt hier nicht; es bleibt die der Fußlinie (Aufrufer nehmen sitzlageAuf dafür).
  */
 export const BODENSITZ: Sitzlage = { dx: 0, dy: 0, tiefe: 0, amBoden: true };
 
@@ -182,6 +179,7 @@ export function sitzmoebelAus(
         tiefe: moebeltiefe(m, kachel),
         ...(sichtbar ? { sichtbar } : {}),
         ...(m.angabe.sitzkante !== undefined ? { sitzkante: m.angabe.sitzkante } : {}),
+        ...(m.angabe.sitzlinie !== undefined ? { sitzlinie: m.angabe.sitzlinie } : {}),
       };
     });
   return [...sitze, ...tischbaenke(moebel, kachel)];
@@ -196,9 +194,8 @@ function artVon(name: string, art: string | undefined): string | undefined {
 }
 
 /**
- * Blickrichtung des Sitzmöbels unter einem Feld (Katalog `blick`), sonst null. Für Sitzende aus
- * dem Tagesablauf, der nur „sitzt“ kennt. Beispiel: Ward auf (10, 6) im Ohrensessel BlickLinks →
- * "links".
+ * Blick des Sitzmöbels unter einem Feld (Katalog `blick`), sonst null; für Sitzende aus dem
+ * Tagesablauf. Beispiel: Ward auf (10, 6) im Ohrensessel BlickLinks → "links".
  */
 export function blickDesSitzes(
   sitze: readonly Sitzmoebel[],
@@ -293,23 +290,28 @@ export function sitzlage(
   const einzeln = sitz.breite <= kachel || sitz.einzeln === true;
   // Bänke von der Seite: ohne Lehne; Stühle und Sessel (einzeln) bleiben auf der sichtbaren Mitte.
   const lehnenblick = sitz.einzeln === true ? undefined : sitz.blick;
-  const waagerecht = imSessel(sitz)
-    ? sitzmitte(s, sitz.blick, SESSELLEHNE) - mitte
-    : einzeln
-      ? sitzmitte(s, lehnenblick) - mitte
-      : bankplatz(s, sitz.blick, mitte + rasterrest(sitz.x, kachel)) - mitte;
+  const waagerecht = einzeln
+    ? sitzmitte(s, lehnenblick) - mitte
+    : bankplatz(s, sitz.blick, mitte + rasterrest(sitz.x, kachel)) - mitte;
   const senkrecht = sitzhoehe(sitz, s, fuss, kachel, richtung) - fuss;
   // Ein flacher Hocker (ohne Kollision, Tiefe der Bodenebene) trägt die Sitzende nicht unter alle
   // Figuren: Dann zählt ihre Kachel wie bei Stehenden (Mrs. Albescu, Sichtprüfung 30.11.2026).
   const grund = sitz.tiefe <= BODENTIEFE ? feld.y * kachel + kachel / 2 : sitz.tiefe;
   const tiefe = grund + SITZ_TIEFENABSTAND;
-  const lage = { dx: begrenzt(waagerecht, kachel), dy: begrenzt(senkrecht, kachel), tiefe };
+  const gesaess = gesaesslinie(s, sitz, fuss, richtung);
+  const ort = { dx: begrenzt(waagerecht, kachel), dy: begrenzt(senkrecht, kachel), tiefe };
+  const vorn = vorderkante(s, mitte, richtung ?? sitz.blick);
+  const lage = {
+    ...ort,
+    ...(gesaess === undefined ? {} : { gesaess }),
+    ...(vorn === undefined ? {} : { vorn, sessel: sitz.einzeln === true && s.breite > kachel }),
+  };
   return sitz.schluessel ? { ...lage, moebel: sitz.schluessel } : lage;
 }
 
 /** Waagerechte Mitte der Sitzfläche: seitlich gesehen ohne die Lehne hinter dem Rücken. */
-function sitzmitte(s: Umriss, blick: Richtung | undefined, anteil = LEHNENANTEIL): number {
-  const lehne = blick === "links" || blick === "rechts" ? s.breite * anteil : 0;
+function sitzmitte(s: Umriss, blick: Richtung | undefined): number {
+  const lehne = blick === "links" || blick === "rechts" ? s.breite * LEHNENANTEIL : 0;
   const links = blick === "rechts" ? s.x + lehne : s.x;
   return links + (s.breite - lehne) / 2;
 }
@@ -346,10 +348,8 @@ function sitzhoehe(
   richtung?: Richtung,
 ): number {
   if (sitz.hoehe <= 2 * kachel) {
-    // Schmale Sitze (eine Kachel: Stuhl, Hocker); ein Sessel zeigt seine Sitzfläche ohnehin.
     // Zum Betrachter: Knie an der vorderen Sitzkante (sitzkante.ts, Befund 8.12.2026).
-    if ((richtung ?? sitz.blick) === "unten" || imSessel(sitz))
-      return fusslinieVorn(s, sitz.sitzkante);
+    if ((richtung ?? sitz.blick) === "unten") return fusslinieVorn(s, sitz.sitzkante);
     return s.y + s.hoehe;
   }
   const roh = fuss + rasterrest(sitz.y, kachel);

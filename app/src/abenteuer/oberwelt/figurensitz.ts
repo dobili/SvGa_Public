@@ -11,13 +11,16 @@
 import type Phaser from "phaser";
 import type { Bildversatz } from "./figurversatz";
 import { legeFigurkoerper, SITZVERSATZ } from "./figurkoerper";
+import { legeTischplatten, nimmTischplattenWeg } from "./sitzbeine";
+import { knieabstand } from "./sitzkante";
 import type { Sitzlage } from "./sitzplatz";
+import { sitzmassImSprite } from "./sitzgesaess";
 import { BODEN_BEGINN, hatSitzbilder, SITZ_HUB, sitzbild } from "./sitzrichtung";
 import { sichtbarImSprite } from "./sitzumriss";
 import { legeSitzausschnitt, zerstoere } from "./vordergrund";
 import { SITZT } from "./zuwendungsschicht";
 import type { Richtung } from "./szene";
-import { skaliereFuerZustand, type Sitzzustand } from "./zustandshoehe";
+import { fusszeile, skaliereFuerZustand, type Sitzzustand } from "./zustandshoehe";
 
 /** Zahl der Rahmen eines Sprites (ohne den Grundrahmen „__BASE“ von Phaser). */
 export function rahmenzahl(sprite: Phaser.GameObjects.Sprite): number {
@@ -43,6 +46,64 @@ function kinderhub(sprite: Phaser.GameObjects.Sprite, lage?: Sitzlage | null): n
   if (!sichtbar) return 0;
   const fehlt = Math.max(0, ERWACHSEN_SITZHOEHE - sichtbar.hoehe);
   return Math.round(fehlt * KINDERHUB_ANTEIL * sprite.scaleY);
+}
+
+/**
+ * Halbe Breite der Hüfte in Figurenpixeln. Warum (Befund des Autors, 2.1.2027: „nicht mittig, sondern
+ * auf der anderen Seite auf der Kante“): Von der Seite läuft die Tiefe der Sitzfläche im Bild von oben
+ * nach unten. Die Gesäßlinie nennt ihre Mitte; der vordere Schenkel, den man sieht, liegt eine halbe
+ * Hüftbreite davor. Gleicher Wert in pipeline/abenteuer/sitzgesaess.py.
+ */
+const HALBE_KOERPERTIEFE = 4;
+
+/**
+ * Lage des Sitzbilds auf seinem Möbel (Kartenpixel): das Gesäß auf der Gesäßlinie, von der Seite die
+ * Kniekehle an der Vorderkante (sitzkante.ts); null, wo die allgemeine Lage gilt (kein Sitzbild, am
+ * Boden, Blick zum Betrachter, lange Bank ohne Gesäßlinie).
+ * Warum im Maßstab des Sprites: Drinnen sind Figuren um ein Drittel größer.
+ * Beispiel: Linie −13, Füße in Zeile 30, Gesäß in Zeile 26, Maßstab 8/9 → dy −13 + 4 × 8/9 ≈ −9;
+ * Vorderkante 7, Bildmitte 16, Kniekehle in Spalte 18 → dx 7 − 2 × 8/9 ≈ 5.
+ */
+function aufDemSitz(
+  sprite: Phaser.GameObjects.Sprite,
+  richtung: Richtung,
+  lage?: Sitzlage | null,
+): { readonly dx: number | null; readonly dy: number | null } {
+  const ohne = { dx: null, dy: null };
+  if (!lage?.moebel || lage.amBoden || !sprite.scene) return ohne;
+  if (!hatSitzbilder(rahmenzahl(sprite))) return ohne;
+  const { gesaess, knie, schenkel } = sitzmassImSprite(sprite, richtung);
+  const mitte = sprite.originX * sprite.frame.width;
+  let dx: number | null = null;
+  if (lage.vorn !== undefined && knie !== null) {
+    const zurueck = knieabstand(schenkel ?? 0, sprite.scaleX, lage.sessel);
+    dx = lage.vorn + (richtung === "rechts" ? -zurueck : zurueck) - (knie - mitte) * sprite.scaleX;
+  }
+  const halb = richtung === "oben" ? 0 : HALBE_KOERPERTIEFE;
+  const hoch =
+    lage.gesaess === undefined || gesaess === null
+      ? null
+      : lage.gesaess + (fusszeile(sprite) - gesaess + halb) * sprite.scaleY;
+  return { dx: dx === null ? null : Math.round(dx), dy: hoch === null ? null : Math.round(hoch) };
+}
+
+/** Datenschlüssel am Sprite: Beine unter dem Sitz abgeschnitten (ohneBeineVonHinten). */
+const BEINE_WEG = "sitzbeineweg";
+
+/**
+ * Von hinten verdeckt der Sitz die Unterschenkel: Sie hängen auf der abgewandten Seite. Das Bild endet
+ * am Gesäß (Befund 2.1.2027, Barhocker im Diner: die Beine hingen zwischen den Hockerbeinen).
+ */
+function ohneBeineVonHinten(
+  sprite: Phaser.GameObjects.Sprite,
+  richtung: Richtung,
+  lage?: Sitzlage | null,
+): void {
+  if (sprite.getData(BEINE_WEG) === true) sprite.setCrop().setData(BEINE_WEG, false);
+  if (richtung !== "oben" || lage?.gesaess === undefined || lage.amBoden || !sprite.scene) return;
+  const { gesaess } = sitzmassImSprite(sprite, richtung);
+  if (gesaess === null || !hatSitzbilder(rahmenzahl(sprite))) return;
+  sprite.setCrop(0, 0, sprite.frame.width, gesaess).setData(BEINE_WEG, true);
 }
 
 /** Zustand hinter einem Sitzrahmen: Bodenreihe, Sitzreihe oder keiner (Standbild mit Hub). */
@@ -96,15 +157,21 @@ export function setzeSitzend(
   legeSitzvordergrund(sprite, richtung, lage);
   const grundhub = hatSitzbilder(rahmen) || lage?.amBoden ? 0 : SITZ_HUB * sprite.scaleY;
   const hub = grundhub + kinderhub(sprite, lage);
-  const dx = lage?.dx ?? 0;
-  const dy = (lage?.dy ?? 0) - hub;
-  if (dx === 0 && dy === 0) return { dx, dy };
+  ohneBeineVonHinten(sprite, richtung, lage);
+  const sitz = aufDemSitz(sprite, richtung, lage);
+  const dx = sitz.dx ?? lage?.dx ?? 0;
+  const dy = sitz.dy ?? (lage?.dy ?? 0) - hub;
+  if (dx === 0 && dy === 0) {
+    legeTischplatten(sprite, richtung, lage);
+    return { dx, dy };
+  }
   const breite = sprite.frame.width * sprite.scaleX;
   const hoehe = sprite.frame.height * sprite.scaleY;
   sprite.setOrigin(sprite.originX - dx / breite, sprite.originY - dy / hoehe);
   // Der feste Körper hängt an der Bildecke: neu legen, auf die Füße am Punkt und im Bild.
   sprite.setData(SITZVERSATZ, { dx, dy });
   legeFigurkoerper(sprite);
+  legeTischplatten(sprite, richtung, lage);
   return { dx, dy };
 }
 
@@ -141,4 +208,6 @@ export function stehtVomSitzAuf(sprite: Phaser.GameObjects.Sprite): void {
   zerstoere(sprite.getData(VORDERGRUND));
   sprite.setData(VORDERGRUND, undefined);
   sprite.setData(SITZT, false).setData(SITZVERSATZ, undefined);
+  nimmTischplattenWeg(sprite);
+  if (sprite.getData(BEINE_WEG) === true) sprite.setCrop().setData(BEINE_WEG, false);
 }

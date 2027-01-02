@@ -76,6 +76,7 @@
       "breite": 16,
       "hoehe": 32,
       "art": "stuhl",
+      "sitzlinie": 0.417,
       "zustand": "gebraucht",
       "stil": "rustikal",
       "begehbar": true,

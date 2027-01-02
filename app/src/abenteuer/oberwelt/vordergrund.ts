@@ -20,8 +20,7 @@
  * Warum so: Im Diner lag das Bild einer Sitzenden ganz über dem Tresenhocker; im Bett lag der Held auf
  * der Decke statt darunter. Ein zweites, beschnittenes Bild braucht keine eigenen Grafiken und gilt
  * für alle Möbel. Über einem leeren Möbel deckt sich der Ausschnitt mit dem Bild darunter und ist
- * unsichtbar; darum bleibt er stehen, wenn die Figur aufsteht (beim Bett wird er entfernt, weil seine
- * Tiefe an der Liegenden hängt).
+ * unsichtbar; darum bleibt er stehen, wenn die Figur aufsteht (beim Bett wird er entfernt).
  *
  * Die Grenze kommt aus dem sichtbaren Teil des Bildes (sitzumriss.ts): `ab` ist der Anteil der
  * sichtbaren Höhe von oben, ab dem der Vordergrund beginnt; `kopf` der Anteil der sichtbaren Breite,
@@ -222,8 +221,13 @@ export function moebelbild(szene: Phaser.Scene, schluessel: string): Moebelbild 
  * lampenschein.ts). Beispiel: Dachboden Maple Falls, Art „licht“ → das Bild von mf12Lichtkegel.
  */
 export function moebelbilderDerArt(szene: Phaser.Scene, art: string): Phaser.GameObjects.Image[] {
-  const bilder = [...(bilderJeSzene.get(szene)?.values() ?? [])];
-  return bilder.filter((e) => e.art === art && e.bild.active).map((e) => e.bild);
+  return moebelbilder(szene, [art]).map((e) => e.bild);
+}
+
+/** Gemerkte Einträge der Arten (ohne: alle), die noch stehen (Tische für sitzbeine.ts). */
+export function moebelbilder(szene: Phaser.Scene, arten?: readonly string[]): Moebelbild[] {
+  const alle = [...(bilderJeSzene.get(szene)?.values() ?? [])];
+  return alle.filter((e) => e.bild.active && (!arten || arten.includes(e.art ?? "")));
 }
 
 /** Waagerechte Stücke von [von, bis) ohne die Spannen in `weg` (sortiert, ohne Überlappung). */
@@ -240,8 +244,7 @@ function ohneSpannen(von: number, bis: number, weg: readonly (readonly [number, 
 
 /**
  * Teilt einen Ausschnitt in Rechtecke ohne die Lücken (Streifen je Zeilenband zwischen den Kanten
- * der Lücken). Warum: Phaser beschneidet ein Bild nur auf ein Rechteck; eine Lehne mit Lücke wird so
- * zu mehreren Bildern.
+ * der Lücken), denn Phaser beschneidet ein Bild nur auf ein Rechteck.
  * Eingaben: Ausschnitt im Rahmen, Lücken (Katalog). Ausgabe: Rechtecke, zusammen der Ausschnitt ohne
  * die Lücken; ohne Lücken der Ausschnitt selbst.
  * Beispiel: Schulstuhl von hinten, Ausschnitt 1, 14, 14 × 11, Lücke [4, 17, 8, 1] → Zeilen 14 bis 16
@@ -283,7 +286,7 @@ function doppel(bild: Phaser.GameObjects.Image, teil: Umriss, tiefe: number) {
 /**
  * Legt den Ausschnitt eines Möbelbilds als zweites Bild in der Tiefe `tiefe` darüber: gleiche Lage,
  * Drehung, Spiegelung und Deckkraft, nur beschnitten; mit Lücken (Katalog) als mehrere Stücke.
- * Ausgabe: das erste Stück (die übrigen verschwinden mit ihm), oder null ohne Ausschnitt.
+ * Ausgabe: das erste Stück (es nimmt die übrigen mit), oder null.
  */
 export function legeAusschnitt(
   eintrag: Moebelbild,
@@ -318,8 +321,7 @@ export function bettUnter(szene: Phaser.Scene, x: number, y: number): Moebelbild
 }
 
 /**
- * Kopfseite des Betts unter (x, y) in der Welt (gespiegelt vertauscht), oder null ohne Bett oder
- * ohne Angabe. Beispiel: Oma Ruths iw5BettLila („ende: west“) → "links".
+ * Kopfseite des Betts unter (x, y) in der Welt (gespiegelt vertauscht) oder null. Beispiel: Oma Ruths iw5BettLila („ende: west“) → "links".
  */
 export function kopfseiteUnter(
   szene: Phaser.Scene,
@@ -339,8 +341,8 @@ export function nimmDeckeWeg(figur: Phaser.GameObjects.Sprite): void {
 }
 
 /**
- * Entfernt ein gemerktes Zusatzbild (Decke, Sitzvordergrund), falls es eines ist. Ohne Laufzeitbezug
- * auf Phaser, damit reine Regeln wie sitzplatz.ts diese Datei in Tests ohne Browser laden können.
+ * Entfernt ein gemerktes Zusatzbild (Decke, Sitzvordergrund), falls es eines ist; ohne Phaser zur
+ * Laufzeit, damit Tests ohne Browser diese Datei laden können.
  */
 export function zerstoere(bild: unknown): void {
   const zerstoerbar = bild as { destroy?: unknown } | null | undefined;
@@ -381,10 +383,8 @@ export function deckeZu(
 }
 
 /**
- * Legt den Vordergrund eines Sitzmöbels (Lage aus sitzplatz.ts) über eine Sitzende oder ein
- * ruhendes Tier (Blick „links“, also nur unter der Sitzfläche): Ausschnitt nach sitzausschnitt, Tiefe
- * knapp über der Sitzenden. Ausgabe: das Bild
- * oder null (kein Möbel, kein gemerktes Bild, Blick zum Betrachter).
+ * Legt den Vordergrund eines Sitzmöbels (Lage aus sitzplatz.ts) knapp über eine Sitzende oder ein
+ * ruhendes Tier (Blick „links“). Ausgabe: das Bild oder null (kein Möbel, Blick zum Betrachter).
  */
 export function legeSitzausschnitt(
   szene: Phaser.Scene,

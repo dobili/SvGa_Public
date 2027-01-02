@@ -1276,6 +1276,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "stuhl",
+      "sitzlinie": 0.375,
       "blick": "oben",
       "zustand": "gebraucht",
       "stil": "klassisch",
@@ -2523,6 +2524,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "stuhl",
+      "sitzlinie": 0.548,
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "links",
@@ -2536,6 +2538,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "stuhl",
+      "sitzlinie": 0.548,
       "zustand": "gebraucht",
       "stil": "klassisch",
       "blick": "rechts",
@@ -3270,6 +3273,10 @@
       "hoehe": 32,
       "kollision": true,
       "art": "bank",
+      "sitzlinie": 0.357,
+      "vordergrund": {
+        "ab": 0
+      },
       "zustand": "gebraucht",
       "stil": "landhaus",
       "blick": "oben",
@@ -4087,6 +4094,7 @@
       "hoehe": 32,
       "kollision": true,
       "art": "sessel",
+      "sitzlinie": 0.519,
       "blick": "links",
       "zustand": "gebraucht",
       "stil": "klassisch",
@@ -4102,7 +4110,6 @@
       ],
       "hinweis": "roter Ohrensessel, Blick nach links, für die Leseecke am Ende des Flurs der Bibliothek (Kartenblick B8)",
       "sortierlinie": 24,
-      "sitzkante": 0.67,
       "vordergrund": {"seite": 0.67}
     },
     "cc01WohnhausGiebel": {

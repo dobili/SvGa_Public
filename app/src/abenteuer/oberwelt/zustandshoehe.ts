@@ -46,7 +46,7 @@ export function zustandsfaktor(schluessel: string, zustand: Sitzzustand): number
 }
 
 /** Zeile der Füße im Rahmen (wie figurbilder.ts): LimeZu am Rand, PixelLab zwei Pixel darüber. */
-function fusszeile(sprite: Phaser.GameObjects.Sprite): number {
+export function fusszeile(sprite: Phaser.GameObjects.Sprite): number {
   const { width, height } = sprite.frame;
   return width >= GROSS_RAHMEN ? height - GROSS_FUSSRAND : height;
 }

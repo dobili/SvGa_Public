@@ -34,7 +34,7 @@
       "zustand": "gebraucht",
       "stil": "natur",
       "hinweis": "rotes Kanu kieloben am Ufer (mit KI erstellt), ersetzt das grob gerasterte Bild (Befund 33 des Autors, 1.1.2027)",
-      "maske_fein": ["..............", "..............", "##############", "##############", "##############", "##############"],
+      "maske_fein": ["................", "................", "##############..", "##############..", "##############..", "##############..", "................", "................"],
       "maske_fein_von_hand": "Rumpf auf ganzer Länge; am vergrößerten neuen Bild bestimmt, 1.1.2027 (Befund des Autors)",
       "sortierlinie": 23
     },

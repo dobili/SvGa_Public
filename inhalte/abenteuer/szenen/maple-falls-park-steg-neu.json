@@ -222,7 +222,7 @@
     {
       "moebel": "mf3BrettKleinFiguren",
       "auf": "bankPlatz",
-      "versatz": [2, 0],
+      "versatz": [2, 3],
       "wenn": "nicht parkbankRaetselBestanden"
     },
     {
@@ -363,7 +363,7 @@
     {
       "moebel": "mf43Zettel",
       "auf": "bankPlatz",
-      "versatz": [2, 10],
+      "versatz": [2, 11],
       "wenn": "nicht parkbankRaetselBestanden"
     }
   ],

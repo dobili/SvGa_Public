@@ -1178,6 +1178,11 @@
        "value": "statist.lockport.gasthaus.fischerAmTresen"
       },
       {
+       "name": "bild",
+       "type": "string",
+       "value": "statist.anglerin"
+      },
+      {
        "name": "blick",
        "type": "string",
        "value": "oben"

@@ -139,7 +139,9 @@ Line by line he writes the moves out in modern notation on a slip of paper and h
 // das Bild vorher gezeigt (Roman Kapitel 12); ohne Mae nur die Maschine.
 === trockner_danach ===
 {trocknerStellungBestanden:
+    // Abschluss der Quest (2.1.2027): Mr. Boatengs Lohn stand nirgends, und er ist nicht immer da.
     {maeGetroffen: There's a picture like that in Mae's notebook. #sprecher:erzaehler|The machine spins. The pieces hold. #sprecher:erzaehler}
+    At the bottom of the note, in small print: “Solved it? Then one wash is yours.” #sprecher:erzaehler
 - else:
     The machine keeps running. So does the position. #sprecher:erzaehler
 }

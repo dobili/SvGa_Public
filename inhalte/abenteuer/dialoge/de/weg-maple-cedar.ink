@@ -274,6 +274,8 @@ Sonst halte ich hier noch alle Autos auf. #sprecher:nia #stimmung:lacht
 ~ formularGefunden = true
 Im Gras unter einem Busch steckt ein vergilbtes Blatt in einer Blechdose. #sprecher:erzaehler
 Ein Partieformular, eng beschrieben, die Tinte verblasst. #sprecher:erzaehler
+// Anfang für „Eine alte Handschrift“ (2.1.2027): Bisher führte nichts vom Fund zu Mr. Boateng.
+Lesen kannst du die alte Schrift nicht. Vielleicht kennt sich in Cedar Creek jemand damit aus. #sprecher:erzaehler
 ~ gibFund("formular1857")
 // Gutachten K1.11: Vor dem Fluss schweigt Ambrose (Roman Kapitel 10); die Handschrift erkennt er
 // erst beim Entziffern im Waschsalon.

@@ -1485,6 +1485,14 @@ vergrößert, bis ihre Tür groß genug war. Prüfung: `python -m pipeline.abent
   Häuser werden im Ganzen verkleinert, nie nur die Tür, sonst passen Fenster und Stockwerke nicht.
   Innenräume bleiben. Prüfung: `python -m pipeline.abenteuer.tuerobergrenze [--alle]`, Türblätter in
   `inhalte/abenteuer/katalog_korrekturen/tuerblatt.json`; Dauertest „0 Befunde“.
+- **Kirchen (Autor, 2.1.2027):** dürfen größer sein („bei Kirchen üblich zum Protzen“); ihr Portal hat
+  eine eigene Grenze von 1,75 Figuren (Sorte `portal`).
+- **Gleiches Maß in jeder Fassung (Autor, 2.1.2027):** Dasselbe Ding hat in allen Fassungen einer Karte
+  dieselbe Größe, Gebäude auch dieselbe Lage. Prüfung: `python -m pipeline.abenteuer.fassungsmass
+[--liste]`; Dauertest „0 Befunde“.
+- **Marktstände (Autor, 2.1.2027):** Die Markise hängt vor den Waren (Teilbereich im Katalog), und jede
+  Ware liegt ganz auf der Platte, nicht auf Pfosten oder Kante. Prüfung:
+  `python -m pipeline.abenteuer.markise`; Dauertest „0 Befunde“.
 - **Skalierte Bilder** behalten ihre Teilbereiche und Bodenbereiche (Geländer, Podest, Treppe) im
   selben Verhältnis (`teilbereiche.ts`, seit 1.1.2027); gedreht, gespiegelt, beschnitten nicht.
 - **Stand 16.11.2026:** gemessen sind die Häuser von Maple Falls und Cedar Creek. Zu klein sind die

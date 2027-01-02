@@ -90,8 +90,8 @@
     },
     {
       "moebel": "wds6Windrad",
-      "feld": [114, 1],
-      "versatz": [-2, 0]
+      "feld": [114, 2],
+      "versatz": [8, 0]
     },
     {
       "moebel": "wds6Wohnwagen",

@@ -902,6 +902,10 @@
       "feld": [44, 5]
     },
     {
+      "moebel": "ntKahlCity14",
+      "feld": [41, 25]
+    },
+    {
       "moebel": "sb10HotelBayview",
       "feld": [45, 13],
       "versatz": [2, 12],

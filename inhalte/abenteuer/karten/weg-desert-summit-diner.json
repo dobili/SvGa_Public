@@ -15829,8 +15829,8 @@
      "id": 45,
      "name": "wds6Windrad",
      "type": "moebel",
-     "x": 1822,
-     "y": 16,
+     "x": 1832,
+     "y": 32,
      "width": 64,
      "height": 144,
      "rotation": 0,
@@ -15839,7 +15839,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 152
+       "value": 168
       },
       {
        "name": "kollision",

@@ -162,8 +162,9 @@
     },
     {
       "moebel": "wc14Stellwerk",
-      "feld": [49, 13],
-      "versatz": [0, 7]
+      "feld": [50, 14],
+      "versatz": [5, 7],
+      "massstab": 0.85
     },
     {
       "moebel": "ds8Gemischtwaren",

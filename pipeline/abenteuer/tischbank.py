@@ -35,4 +35,4 @@ def tischbank(stueck: dict, angabe: dict, tiefe: float) -> dict | None:
         return None
     x, y, breite, hoehe = flaeche
     lage = {"x": x, "y": y, "breite": breite, "hoehe": hoehe, "tiefe": tiefe}
-    return {"name": stueck["name"], **lage, "einzeln": False, "sichtbar": flaeche}
+    return {"name": stueck["name"], **lage, "einzeln": False, "sichtbar": flaeche, "tischbank": True}

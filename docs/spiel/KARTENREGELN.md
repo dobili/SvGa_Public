@@ -122,43 +122,43 @@ privaten Repository) werden verbaut; ihre Angaben steuern die Regeln.
    Auch die Hinterkante dicker Blöcke (Hochfläche mehrere Reihen tief) läuft schräg statt in
    Kachelstufen, ohne Strich an jeder Stufe (`felsdecke.py`, Diner-Riegel, Felsbogen, 2.12.2026).
 10. Felswände sind plastisch (Befund des Autors 2.12.2026: „sieht aus wie die Assets eines
-   Waldweges statt tatsächlicher Felsen“). Eine gewachsene Felswand liest sich als senkrechte Stufe
-   mit Höhe, im Blick von schräg oben wie die Klippen in Pokémon und Stardew Valley: oben eine helle
-   Abbruchkante mit dunklem Überhangschatten darunter; die Wand aus senkrechten Pfeilern mit
-   gestapelten Blöcken, Klüften, Westseite hell und Ostseite dunkel (Licht von oben links), nach
-   unten dunkler; schräge Abschnitte nach rechts steigend heller, fallend dunkler, harte Enden mit
-   Seitenfläche; am Fuß Geröllkegel, die die Wand verschieden hoch verdecken, Brocken, Farn und Gras
-   (Wüste und Canyon trocken), ein weicher Schlagschatten von etwa einem Feld. Grauer Fels trägt
-   Moos auf Kante und Simsen, Canyonfels Schichten. Farben nur aus dem Bogen der Gegend
-   (`felsplastik.py`, `felsfuss.py`; Raster und Kollision bleiben). **[auto]**
-   `pipeline/tests/test_abenteuer_felsplastik.py`.
+    Waldweges statt tatsächlicher Felsen“). Eine gewachsene Felswand liest sich als senkrechte Stufe
+    mit Höhe, im Blick von schräg oben wie die Klippen in Pokémon und Stardew Valley: oben eine helle
+    Abbruchkante mit dunklem Überhangschatten darunter; die Wand aus senkrechten Pfeilern mit
+    gestapelten Blöcken, Klüften, Westseite hell und Ostseite dunkel (Licht von oben links), nach
+    unten dunkler; schräge Abschnitte nach rechts steigend heller, fallend dunkler, harte Enden mit
+    Seitenfläche; am Fuß Geröllkegel, die die Wand verschieden hoch verdecken, Brocken, Farn und Gras
+    (Wüste und Canyon trocken), ein weicher Schlagschatten von etwa einem Feld. Grauer Fels trägt
+    Moos auf Kante und Simsen, Canyonfels Schichten. Farben nur aus dem Bogen der Gegend
+    (`felsplastik.py`, `felsfuss.py`; Raster und Kollision bleiben). **[auto]**
+    `pipeline/tests/test_abenteuer_felsplastik.py`.
 11. Naturböden gehen weich ineinander über (Restbefunde 2.12.2026: Pinewood Camp, Hütten-Lichtung,
-   Leuchtturm): Wo Gras an Nadelstreu, Sand, Felsboden oder Sinter grenzt oder Nadelstreu an einen
-   Erdweg, läuft die Grenze nicht auf den Kachelkanten, sondern geschwungen, mit runden Ecken und
-   Grasbüscheln (`naturkante.py`, im Bild; Begehbarkeit bleibt bei den Feldern). Bodenvarianten
-   (Sinter, Nadelstreu) liegen gestreut, nie in Reihen (`bodenraster.variantenwurf`).
+    Leuchtturm): Wo Gras an Nadelstreu, Sand, Felsboden oder Sinter grenzt oder Nadelstreu an einen
+    Erdweg, läuft die Grenze nicht auf den Kachelkanten, sondern geschwungen, mit runden Ecken und
+    Grasbüscheln (`naturkante.py`, im Bild; Begehbarkeit bleibt bei den Feldern). Bodenvarianten
+    (Sinter, Nadelstreu) liegen gestreut, nie in Reihen (`bodenraster.variantenwurf`).
 12. Kleine Teiche sind rund (`randzug.teichrund`): ein geschlossener Teich bis 80 Felder rückt zur
-   Ellipse; im Raster genügt ein Umriss in Stufen von 3, 5, 7, 7, 5, 3 Feldern.
+    Ellipse; im Raster genügt ein Umriss in Stufen von 3, 5, 7, 7, 5, 3 Feldern.
 13. Ortsausgang (Restbefunde 2.12.2026, Maple Falls): Der Gehweg endet vor dem Gras in einem Bogen,
-   der Bordstein biegt zur Fahrbahn ein; der Stadtasphalt verblasst über zwei Felder in die
-   Landstraße, mit ihm die Markierung (`stadtende.py`).
+    der Bordstein biegt zur Fahrbahn ein; der Stadtasphalt verblasst über zwei Felder in die
+    Landstraße, mit ihm die Markierung (`stadtende.py`).
 14. Geländer sperren (Restbefunde 2.12.2026): Brücken, Schleusentore und Bühnen mit `maske_fein`
-   haben `kollision: true` und `ebene: "boden"`; die Maske sperrt nur Geländer und Kanten, das Deck
-   bleibt begehbar und das Bild liegt flach unter den Figuren. Das gilt auch für schmale Stege und
-   Brücken (2 bis 4 Kacheln breit, seit 2.12.2026 abends): Ankunft, Tippschritt, geführte Wege,
-   Durchgang und Lauftests rechnen in Standkacheln (`oberwelt/standlage.ts`): Eine Kachel mit
-   Geländerzelle zählt, wenn der Fußkörper (12 × 4) darauf frei steht; ein Schritt zur Nachbarkachel
-   nur, wenn der Körper an der Grenze frei ist (nicht über das Geländer). Die Pipeline rechnet gleich
-   (`durchgang.betretbare_kacheln`: Eingangsgang, Standorte). Eine Brücke, deren Fahrbahn man von
-   der Seite betritt, lässt sie in der Maske über die Widerlager offen (`wr9EisenbrueckeHoch`).
-   Das Geländer vorn an einem Deck (Steg, Brücke) sperrt bis höchstens 3 Pixel unter seine Oberkante
-   (`bauteilregeln.gelaender_vorn`, Befund N2890, 3.12.2026): Mit nur dem schmalen Fuß stand der Held auf
-   der unteren Bahn mit den Füßen im gezeichneten Geländer, das als Teilbereich über ihm liegt, und man
-   sah nur seinen Kopf. Jetzt deckt das Geländer höchstens seine Füße; die Z-Prüfung meldet „Geländer
-   deckt“ (`gelaendertiefe.gelaender_deckt`). Gleiches gilt für die Kante einer Bühne und den vorderen
-   Handlauf einer Treppe (`ca7Buehne`, `gt27SaloonTreppe`). Die Eisenbrücke (`wr9EisenbrueckeHoch`)
-   liegt mit `versatz` [0, 12] so, dass ihre Fahrbahn (Bildpixel 20 bis 44) auf den Brückenkacheln
-   des Rasters liegt; vorher lief der Held auf den Kacheln unter der Fahrbahn im Fachwerk vorn.
+    haben `kollision: true` und `ebene: "boden"`; die Maske sperrt nur Geländer und Kanten, das Deck
+    bleibt begehbar und das Bild liegt flach unter den Figuren. Das gilt auch für schmale Stege und
+    Brücken (2 bis 4 Kacheln breit, seit 2.12.2026 abends): Ankunft, Tippschritt, geführte Wege,
+    Durchgang und Lauftests rechnen in Standkacheln (`oberwelt/standlage.ts`): Eine Kachel mit
+    Geländerzelle zählt, wenn der Fußkörper (12 × 4) darauf frei steht; ein Schritt zur Nachbarkachel
+    nur, wenn der Körper an der Grenze frei ist (nicht über das Geländer). Die Pipeline rechnet gleich
+    (`durchgang.betretbare_kacheln`: Eingangsgang, Standorte). Eine Brücke, deren Fahrbahn man von
+    der Seite betritt, lässt sie in der Maske über die Widerlager offen (`wr9EisenbrueckeHoch`).
+    Das Geländer vorn an einem Deck (Steg, Brücke) sperrt bis höchstens 3 Pixel unter seine Oberkante
+    (`bauteilregeln.gelaender_vorn`, Befund N2890, 3.12.2026): Mit nur dem schmalen Fuß stand der Held auf
+    der unteren Bahn mit den Füßen im gezeichneten Geländer, das als Teilbereich über ihm liegt, und man
+    sah nur seinen Kopf. Jetzt deckt das Geländer höchstens seine Füße; die Z-Prüfung meldet „Geländer
+    deckt“ (`gelaendertiefe.gelaender_deckt`). Gleiches gilt für die Kante einer Bühne und den vorderen
+    Handlauf einer Treppe (`ca7Buehne`, `gt27SaloonTreppe`). Die Eisenbrücke (`wr9EisenbrueckeHoch`)
+    liegt mit `versatz` [0, 12] so, dass ihre Fahrbahn (Bildpixel 20 bis 44) auf den Brückenkacheln
+    des Rasters liegt; vorher lief der Held auf den Kacheln unter der Fahrbahn im Fachwerk vorn.
 
 ## 7. Bilder (Katalog)
 
@@ -1561,9 +1561,14 @@ Dachboden liegt unter dem Helden, wenn er sie betritt. Erweitert 10.88, ersetzt 
 - **Sitzmöbel:** Sitzfläche und Beine sperren ganz (ab 3 Pixeln unter der hinteren Sitzkante), die
   Lehne nicht; Sortierlinie in der Mitte der Sperre (so liegen Stuhl und Tisch nebeneinander nicht
   über Kreuz).
-- **Sessel von der Seite (Befund des Autors, 27.12.2026):** `sitzkante` und `vordergrund.seite`
-  nennen die Oberkante der vorderen Armlehne. Das Knie der Sitzenden liegt an ihr, der Rücken vor
-  der Lehne, die Armlehne vor den Beinen (`sitzkante.ts`, Prüfung `stationslage`).
+- **Sitzen von der Seite und von hinten (Befund des Autors, 2.1.2027):** `sitzlinie` im Katalog nennt
+  von der Seite die Mitte der Sitzfläche, von hinten die Auflage des Gesäßes (Anteil der sichtbaren
+  Höhe). Die Figur sitzt in der Tiefe mittig, die Unterschenkel hängen vor der Vorderkante, zwischen
+  Rücken und Lehne darf Platz bleiben. Von hinten liegt die Lehne vor ihr, nur der Kopf ragt darüber.
+  Im Sessel liegt nur die vordere Armlehne über der Figur (`vordergrund.seite`), nie die Sitzfläche.
+  Am Tisch verdeckt die Platte Knie und Füße. Neue Sitzmöbel: Sitzfläche am Bild ablesen und in
+  `pipeline/abenteuer/sitzflaechen.json` eintragen; neue Sitzbilder messen (`sitzgesaess --messen`).
+  Prüfung `stationslage` (`gesaess`, `armlehne`, `kopf`, `lehne`, `ungemessen`).
 - **Fahrzeuge (Befund des Autors, 27.12.2026):** Die Sperre reicht bis 16 Pixel unter die Dachkante
   (je Spalte nach der Kontur). Sonst verschwindet eine Figur ganz hinter dem Aufbau, er wird
   durchscheinend, und sie steht scheinbar im Laderaum (Prüfung `fahrzeugsperre`).

@@ -56,9 +56,8 @@ def sichtbarer_umriss(bild) -> tuple[int, int, int, int] | None:
 
 # Sitzfläche ohne Lehne und Armlehnen (wie sitzplatz.ts, Befund 25.11.2026 abends, Park Maple Falls).
 LEHNENANTEIL = 0.3
-SESSELLEHNE = 0.42  # Rückenlehne eines Sessels von der Seite (Befund 27.12.2026, wie sitzplatz.ts)
 PLATZBREITE = 14  # Breite eines Platzes auf einer langen Bank in Pixeln: Sitzende (12) und Luft
-ARMLEHNE_OBEN, ARMLEHNE_UNTEN = 1.5 * K, 0.375 * K
+ARMLEHNE_OBEN, ARMLEHNE_UNTEN = 1.5 * K, 0.5 * K
 # Knie an der Sitzkante (Befund des Autors 8.12.2026, sitzkante.ts): Das Knie eines Sitzbilds liegt
 # 8 Figurenpixel über der Fußsohle (PixelLab-Sitzbilder), im Maßstab 2/3 KNIE_UEBER_FUSS Kartenpixel;
 # die Füße stehen höchstens FUSS_UNTER_MOEBEL unter der Unterkante; ohne Katalogangabe gilt SITZKANTE_VORGABE.
@@ -106,7 +105,7 @@ def sitzmoebel(gesetzt: list[dict], katalog: dict, bilder: list) -> list[dict]:
                 "hoehe": bild.height,
                 "tiefe": stueck["tiefe"],
                 "einzeln": _art(stueck["name"], angabe.get("art")) in EINZELSITZE,
-                **({"sitzkante": angabe["sitzkante"]} if "sitzkante" in angabe else {}),
+                **{k: angabe[k] for k in ("sitzkante", "sitzlinie") if k in angabe},
                 **({"blick": blick} if (blick := blick_in_lage(angabe.get("blick"), stueck)) else {}),
                 "sichtbar": None if innen is None else (x + innen[0], y + innen[1], innen[2], innen[3]),
             }
@@ -146,11 +145,8 @@ def sitzlage(sitz: dict, feld: tuple[int, int], richtung: str | None = None) -> 
     lehne = sb * LEHNENANTEIL if blick in ("links", "rechts") and not sitz.get("einzeln") else 0
     links = sx + (lehne if blick == "rechts" else 0)
     wunsch = mitte + _rasterrest(sitz["x"])
-    if sessel := im_sessel(sitz):
-        lehne = sb * SESSELLEHNE
-        links = sx + (lehne if blick == "rechts" else 0)
     waagerecht = links + (sb - lehne) / 2 - mitte if einzeln else bankplatz((sx, sb), blick, wunsch) - mitte
-    if sitz["hoehe"] <= 2 * K and ((richtung or blick) == "unten" or sessel):
+    if sitz["hoehe"] <= 2 * K and (richtung or blick) == "unten":
         # Knie an der vorderen Sitzkante (Befund des Autors 8.12.2026, sitzkante.ts).
         senkrecht = fusslinie_vorn(sy, sh, sitz.get("sitzkante")) - fuss
     elif sitz["hoehe"] <= 2 * K:
@@ -163,13 +159,17 @@ def sitzlage(sitz: dict, feld: tuple[int, int], richtung: str | None = None) -> 
     return _begrenzt(waagerecht), _begrenzt(senkrecht), grund + SITZ_TIEFENABSTAND
 
 
-def im_sessel(sitz: dict) -> bool:
-    """Sessel von der Seite mit bekannter Sitzkante (Oberkante der vorderen Armlehne)?
+def gesaesslinie(sitz: dict, richtung: str | None = None) -> float | None:
+    """Kartenzeile, auf der das Gesäß von der Seite und von hinten aufliegt, sonst None.
 
-    Beispiel: Wards Ohrensessel (Blick links, ``sitzkante`` 0,67) → True: Knie an der Armlehne,
-    Rücken vor der Lehne (Befund des Autors 27.12.2026); Schulstuhl von der Seite → False.
+    Katalogfeld ``sitzlinie`` (Anteil der sichtbaren Höhe), wie ``gesaesslinie`` in sitzkante.ts (Befund
+    des Autors 2.1.2027: Sohlen an der Unterkante setzten das Gesäß auf die Vorderkante).
+    Beispiel: Schulstuhl sichtbar 118 bis 139, ``sitzlinie`` 0,62 → 131.
     """
-    return bool(sitz.get("einzeln")) and sitz.get("blick") in ("links", "rechts") and "sitzkante" in sitz
+    if "sitzlinie" not in sitz or (richtung or sitz.get("blick") or "unten") == "unten":
+        return None
+    _, sy, _, sh = sitz["sichtbar"] or (sitz["x"], sitz["y"], sitz["breite"], sitz["hoehe"])
+    return sy + sh * sitz["sitzlinie"]
 
 
 def fusslinie_vorn(sy: float, sh: float, sitzkante: float | None) -> float:

@@ -51,9 +51,12 @@ def sitzmoebel_der_karte(gesetzt: list[dict], katalog: dict, rahmen: dict) -> li
                 "hoehe": stueck["hoehe"],
                 "tiefe": app_tiefe(stueck, angabe),
                 "einzeln": art in EINZELSITZE,
-                "sessel": art == "sessel",
+                # Maßstab des Bilds auf der Karte (sitzflaechen.json zählt in voller Größe).
+                "massstab": stueck["breite"] / angabe["breite"] if angabe.get("breite") else 1,
                 **({"blick": blick} if blick else {}),
-                **({"sitzkante": angabe["sitzkante"]} if "sitzkante" in angabe else {}),  # Knie an der Kante
+                **{k: angabe[k] for k in ("sitzkante", "sitzlinie") if k in angabe},  # Knie, Gesäß
+                # Ab hier verdeckt das Möbel eine Sitzende (Anteil der sichtbaren Höhe, vordergrund.ts).
+                "vordergrund": angabe.get("vordergrund", {}),
                 "sichtbar": sichtbar_in_welt(stueck, angabe, rahmen),
             }
         )

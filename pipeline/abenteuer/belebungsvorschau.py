@@ -24,7 +24,8 @@ from pathlib import Path
 from PIL import Image
 
 from pipeline.abenteuer.kartentiled import blickrichtung, figurversatz, sitzrichtung
-from pipeline.abenteuer.sitzplatz import am_boden, sitzlage_auf
+from pipeline.abenteuer.sitzgesaess import HALBE_KOERPERTIEFE, abstand
+from pipeline.abenteuer.sitzplatz import am_boden, finde_sitz, gesaesslinie, sitzlage_auf
 from pipeline.abenteuer.statistenwahl import Angabe, bilder_der_szene, waehle
 
 K = 16
@@ -188,6 +189,11 @@ def sitzend(
     lage = sitzlage_auf(sitze, feld, sitzt)
     if lage is None:
         return tiefe, x, y, bild  # am Boden (Bordstein, sitzplatz.BODENSITZ): kein Hub, nicht verschoben
+    linie = gesaesslinie(finde_sitz(sitze, feld), sitzt) if mit_sitzbild else None
+    if linie is not None:  # Gesäß auf der Sitzfläche (sitzgesaess.py, wie figurensitz.ts)
+        halb = 0 if sitzt == "oben" else HALBE_KOERPERTIEFE * PIXELLAB_MASSSTAB
+        sohle = bild.getbbox()[3] - abstand(bild, sitzt, PIXELLAB_MASSSTAB) - halb
+        return lage[2], x + lage[0], round(linie - sohle), bild
     if mit_sitzbild:
         y -= _kinderhub(bild)
     else:

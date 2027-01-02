@@ -72,18 +72,6 @@ def test_alle_stationen_ohne_befund():
     assert [b.zeile() for b in befunde()] == []
 
 
-def test_armlehne_meldet_die_mutter_im_ohrensessel():
-    # Befund des Autors 27.12.2026 (Hütte Summit City): Füße an der Unterkante, wie auf der Armlehne.
-    sessel = {"name": "sc27OhrensesselBlickRechts", "x": 96, "y": 80, "breite": 32, "hoehe": 32, "tiefe": 104,
-              "einzeln": True, "sessel": True, "blick": "rechts", "sichtbar": (98, 84, 19, 27)}  # fmt: skip
-    assert [a for a, _ in ueberstand((108, 111), sessel)] == ["armlehne"]
-    sessel["sitzkante"] = 0.67
-    assert [a for a, _ in ueberstand((108, 111), sessel)] == ["armlehne"]
-    dx, dy, _ = sitzlage(sessel, (6, 6), "rechts")
-    assert (dx, dy) == (7, -5)
-    assert ueberstand((104 + dx, 112 + dy), sessel) == []
-
-
 def test_huefte_je_person_an_der_sitzkante():
     # Bank mit gemessener Kante: Erwachsener und Kind (mit Kinderhub) sitzen richtig.
     bank = {"name": "gc7Bank", "x": 0, "y": 100, "breite": 32, "hoehe": 16, "sichtbar": (0, 100, 32, 16)}

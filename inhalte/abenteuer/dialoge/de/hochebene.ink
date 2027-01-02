@@ -127,7 +127,7 @@ Aber er zieht trotzdem. #sprecher:kira #stimmung:laechelt
 // oder Remis; Dokument 10, Abschnitt 3a: Münzen, Funde, ein Extra; der Fund ist Kiras Falke, das
 // Extra die Partie am Varianten-Tisch in Crossroads).
 === kira_angebot ===
-Mit Uhr? Heute ohne. Die Uhr ist für Leute, die es eilig haben. #sprecher:kira #stimmung:froh
+Aber ohne Uhr. Uhren sind für Leute, die es eilig haben. #sprecher:kira #stimmung:froh
 Sie schiebt dir den Falken und den Bison hin. Deine kommen aufs Brett, wenn du sie einsetzt. #sprecher:erzaehler
 {lehreFalkeUndBisonOffen: -> lehre_kira}
 ~ beginnePartie("hochebene.falkeUndBison")

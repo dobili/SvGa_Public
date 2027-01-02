@@ -66,6 +66,7 @@ for (const name of ["Pixel 7", "iPhone 15 landscape"] as const) {
       await expect(page.locator(".abenteuer-karte-erklaerung")).toHaveCount(1);
       // Die zuletzt angetippte Karte (Abzählen) erklärt sich, Flüstern nicht mehr.
       await expect(erklaerung).not.toContainText("Ich flüstere dir");
+      await expect(erklaerung.locator("strong")).toHaveText("Abzählen:"); // Name groß (N181)
       expect(Math.abs((await kartenhoehe(page)) - vorher)).toBeLessThanOrEqual(1);
       await expect(page.getByTestId("abenteuer-deck-los")).toBeInViewport({ ratio: 0.9 });
       // Der Kasten rollt nach dem Tipp ins Bild (quer lag er sonst unter dem Rand).

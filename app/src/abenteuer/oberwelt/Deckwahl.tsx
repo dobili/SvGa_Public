@@ -22,6 +22,7 @@ import { anzahlIn, deckErlaubt } from "../regeln/karten";
 import { ZEITKLASSEN, type Zeitklasse } from "../regeln/zeitkarten";
 import { DECKGROESSE, type Kartenbesitz, type Kartensorte } from "../schnittstelle/karten";
 import { tSpiel } from "../texte/texte";
+import { mitFugen } from "../texte/wortfugen";
 import { deckhinweis } from "./deckhinweis";
 import type { Deckwahlsteckbrief } from "./steckbrieftext";
 import { istAmbrosesKarte } from "../regeln/abwesenheit";
@@ -109,6 +110,7 @@ export function Deckwahl({
   const bereit = useKurzsperre();
   useZurueckSchliesst(true, beiAbbruch);
   const alleSorten = sorten as unknown as readonly Kartensorte[];
+  const kartenname = (k: string) => tSpiel(alleSorten.find((s) => s.kennung === k)?.name ?? k);
   // Ohne Angabe (ältere Aufrufer, Tests) erklärt Ambrose nichts von selbst, Langdruck geht.
   const stand = erklaerteKarten ? { erklaerteKarten } : null;
   // Die offene Kartenlehre: vor dem Hineinlegen (erstes Mal, Karte „vor der Partie“) oder Langdruck.
@@ -276,6 +278,8 @@ export function Deckwahl({
             ref={erklaerungsfeld}
             aria-live="polite"
           >
+            {/* Der Name steht auf der schmalen Karte klein, hier in der Schrift des Lesers (N181). */}
+            {zuletzt && <strong>{mitFugen(kartenname(zuletzt))}: </strong>}
             {zuletzt ? tSpiel(`karte.${zuletzt}.erklaerung`) : tSpiel("deck.erklaerungLeer")}
           </p>
         )}
@@ -283,9 +287,7 @@ export function Deckwahl({
         {freieKarten.length > 0 && (
           <p data-testid="abenteuer-freie-karten">
             {tSpiel("deck.frei", {
-              karten: freieKarten
-                .map((k) => tSpiel(alleSorten.find((s) => s.kennung === k)?.name ?? k))
-                .join(", "),
+              karten: freieKarten.map(kartenname).join(", "),
             })}
           </p>
         )}

@@ -533,7 +533,7 @@ Crates from the railroad, he says, never opened. Ask him. #sprecher:dot #stimmun
 
 // Nebenaufgabe: Margarets Partie zu Ende spielen (Dot steht besser, Turm auf der siebten Reihe).
 === dot_fernpartie ===
-Dot turns the small pegboard chess set on the counter toward you. The position after move thirty-one, unchanged for years. #sprecher:erzaehler
+Dot turns the small pegboard chess set on the counter toward you. The position after move thirty-one, unchanged since Margaret's last letter. #sprecher:erzaehler
 Margaret had Black. My rook is on the seventh rank, right in the middle of her camp. #sprecher:dot #stimmung:nachdenklich
 Will you play on for her, honey? #sprecher:dot #stimmung:nachdenklich
 + [“I'll play for Margaret.”]
@@ -547,7 +547,7 @@ Will you play on for her, honey? #sprecher:dot #stimmung:nachdenklich
     ~ beginnePartie("desertSprings.koenigsrennen")
     -> END
 + [“Not now.”]
-    That position has waited for years. One more day won't matter. #sprecher:dot #stimmung:nachdenklich
+    That position has waited a long time. One more day won't matter. #sprecher:dot #stimmung:nachdenklich
     -> END
 
 === dot_nach_fernpartie ===

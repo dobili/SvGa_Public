@@ -425,11 +425,11 @@ An der Fassade der alten Fischhalle hängen Netze zum Trocknen, steif vor Salz. 
 
 === eisenwaren ===
 {batterieErhalten:
-    Walt sortiert weiter Schrauben in Gläser. Neben der Kasse steht ein Schild: „Wir reparieren noch selbst.“ #sprecher:erzaehler
+    Der alte Mann sortiert weiter Schrauben in Gläser. Neben der Kasse steht ein Schild: „Wir reparieren noch selbst.“ #sprecher:erzaehler
     -> END
 }
 Im Laden riecht es nach Öl und Holz. Hinter der Theke sortiert ein alter Mann Schrauben in Gläser und sieht auf. #sprecher:erzaehler
-„Walt, Eisenwaren. Was brauchst du? Bei mir gibt es noch Dinge, die man mit den Händen repariert.“ #sprecher:erzaehler
+„Eisenwaren. Was brauchst du? Bei mir gibt es noch Dinge, die man mit den Händen repariert.“ #sprecher:erzaehler
 + {leuchtfeuerAuftrag} [„Eine Batterie für das Leuchtfeuer auf der Pelikaninsel.“]
     -> eisenwaren_batterie
 + [„Ich schaue nur.“]

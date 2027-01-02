@@ -7,8 +7,7 @@
  * passt, sonst bricht es dort mit Bindestrich.
  * Rolle im Gesamtbild: Aufgabenkarte, Erfolge, Sammlung und Spielkarte setzen ihre Texte damit. Nur für
  * die Anzeige, nie zum Vergleichen oder Speichern.
- * Was in der ganzen Zeile noch Platz hat („Herausforderung“), steht nicht hier, sonst bräche es
- * schon neben dem Stern der Erfolge.
+ * Auch Wörter, die gerade noch passen („Kartensammlung“), stehen hier: Schriften messen je Gerät anders.
  * Neue lange Wörter findet tests/e2e/abenteuer-wortbruch.spec.ts.
  */
 
@@ -21,12 +20,15 @@ export const WORTFUGEN: readonly string[] = [
   "Aus|wärts|spiel",
   "Bauern|diplom",
   "Brücken|bauern",
+  "Buchsbaum|jagd",
   "Canyon|brücke",
   "Drachen|schuppe",
   "Eidechsen|haut",
+  "Heraus|forderung",
   "Hoch|wasser|hilfe",
   "Kapitäns|mütze",
   "Kapitäns|problem",
+  "Karten|sammlung",
   "Konserven|dose",
   "Kreide|springer",
   "Königs|angriff",

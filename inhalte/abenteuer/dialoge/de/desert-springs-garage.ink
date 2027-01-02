@@ -534,7 +534,7 @@ Kisten von der Bahn, sagt er, nie aufgemacht. Frag ihn. #sprecher:dot #stimmung:
 
 // Nebenaufgabe: Margarets Partie zu Ende spielen (Dot steht besser, Turm auf der siebten Reihe).
 === dot_fernpartie ===
-Dot dreht das kleine Steckbrett auf der Theke zu dir. Die Stellung nach dem einunddreißigsten Zug, seit Jahren unverändert. #sprecher:erzaehler
+Dot dreht das kleine Steckbrett auf der Theke zu dir. Die Stellung nach dem einunddreißigsten Zug, unverändert seit Margarets letztem Brief. #sprecher:erzaehler
 Margaret hatte Schwarz. Mein Turm steht auf der siebten Reihe, mitten in ihrem Lager. #sprecher:dot #stimmung:nachdenklich
 Spielst du für sie weiter, Liebes? #sprecher:dot #stimmung:nachdenklich
 + [„Ich spiele für Margaret.“]
@@ -548,7 +548,7 @@ Spielst du für sie weiter, Liebes? #sprecher:dot #stimmung:nachdenklich
     ~ beginnePartie("desertSprings.koenigsrennen")
     -> END
 + [„Nicht jetzt.“]
-    Die Stellung wartet seit Jahren. Auf einen Tag mehr kommt es nicht an. #sprecher:dot #stimmung:nachdenklich
+    Die Stellung wartet schon lange. Auf einen Tag mehr kommt es nicht an. #sprecher:dot #stimmung:nachdenklich
     -> END
 
 === dot_nach_fernpartie ===

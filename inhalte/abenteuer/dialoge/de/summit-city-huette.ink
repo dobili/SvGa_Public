@@ -24,6 +24,7 @@ EXTERNAL setzeZustand(gegner, faktor, grund)
 // Partie gegen Kit nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Haraldsen nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 VAR zuegeDesertSpringsClubkampf = 0
+VAR ausgangIronwoodClubkampf = ""
 VAR serieSummitCityClubkampf = 0
 VAR ausgangSummitCityHaraldsenPartie = ""
 VAR siegeSummitCityHaraldsenPartie = 0
@@ -142,8 +143,10 @@ Im Sessel am Feuer sitzt eine Frau und liest. Sie sieht nicht auf. #sprecher:erz
 Sie betrachtet dich, wie man eine Stellung betrachtet. #sprecher:erzaehler
 Sieben. #sprecher:ward #stimmung:neutral
 * [„Ja.“]
-- Wie hast du Big Joe geschlagen? #sprecher:ward #stimmung:nachdenklich
-* [„Grundreihe. Ein Springeropfer, damit der Turm hinunterkommt.“]
+// Rückblick (2.1.2027): Die Nadel gibt es auch für ein Remis; dann hat ihn niemand geschlagen.
+- {ausgangIronwoodClubkampf == "remis":Wie hast du gegen Big Joe gehalten?|Wie hast du Big Joe geschlagen?} #sprecher:ward #stimmung:nachdenklich
+* {ausgangIronwoodClubkampf != "remis"} [„Grundreihe. Ein Springeropfer, damit der Turm hinunterkommt.“]
+* {ausgangIronwoodClubkampf == "remis"} [„Ich habe die Grundreihe bewacht. Jeden Zug.“]
 - Und die kleine Castillo? #sprecher:ward #stimmung:nachdenklich
 * {zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 30} [„Ein Läufer, der nicht ging. Danach war es schnell vorbei.“]
     Schnell. Dann hast du noch nicht gesehen, was danach kommt. #sprecher:ward #stimmung:nachdenklich

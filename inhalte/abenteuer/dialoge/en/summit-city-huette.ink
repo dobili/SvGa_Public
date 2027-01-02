@@ -24,6 +24,7 @@ EXTERNAL setzeZustand(gegner, faktor, grund)
 // Partie gegen Kit nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 // Partie gegen Haraldsen nach der Reihe (Wunsch des Autors 14.12.2026), Rückmeldung in clubpartien.ink.
 VAR zuegeDesertSpringsClubkampf = 0
+VAR ausgangIronwoodClubkampf = ""
 VAR serieSummitCityClubkampf = 0
 VAR ausgangSummitCityHaraldsenPartie = ""
 VAR siegeSummitCityHaraldsenPartie = 0
@@ -142,8 +143,10 @@ In the armchair by the fire a woman sits reading. She doesn't look up. #sprecher
 She studies you the way one studies a position. #sprecher:erzaehler
 Seven. #sprecher:ward #stimmung:neutral
 * [“Yes.”]
-- How did you beat Big Joe? #sprecher:ward #stimmung:nachdenklich
-* [“Back rank. A knight sacrifice so the rook could get down there.”]
+// Rückblick (2.1.2027): Die Nadel gibt es auch für ein Remis; dann hat ihn niemand geschlagen.
+- {ausgangIronwoodClubkampf == "remis":How did you hold Big Joe?|How did you beat Big Joe?} #sprecher:ward #stimmung:nachdenklich
+* {ausgangIronwoodClubkampf != "remis"} [“Back rank. A knight sacrifice so the rook could get down there.”]
+* {ausgangIronwoodClubkampf == "remis"} [“I guarded my back rank. Every single move.”]
 - And the little Castillo girl? #sprecher:ward #stimmung:nachdenklich
 * {zuegeDesertSpringsClubkampf > 0 and zuegeDesertSpringsClubkampf < 30} [“A bishop sacrifice that didn't work. After that it was over quickly.”]
     Quickly. Then you haven't seen what comes after. #sprecher:ward #stimmung:nachdenklich
@@ -479,14 +482,14 @@ Before you play on: one week up here. Wood, endgames, air. #sprecher:ward #stimm
 The next morning there's snow outside the hut, in the middle of July. Ward chops wood, and you stack the logs. She doesn't count and still knows how many there are. #sprecher:erzaehler #szenenbild:brueckeWardHolz #uhr:morgen+1
 Evenings by the fire: king and pawn against king, again and again, until you see the squares before you count them. #sprecher:erzaehler #szenenbild:brueckeWardKamin #uhr:abend
 A few days later you climb on snowshoes toward the mountain station. High up on the rock hangs the cable car, tiny. #sprecher:erzaehler #szenenbild:brueckeWardSchneeschuh #uhr:11+3
-In the evening, Ward stands the snowshoes by the fireplace in the cabin. Someone's coming tomorrow, she says. Nothing more. #sprecher:erzaehler #szenenbild:aus #uhr:abend
+In the evening, Ward stands the snowshoes by the fireplace in the hut. Someone's coming tomorrow, she says. Nothing more. #sprecher:erzaehler #szenenbild:aus #uhr:abend
 -> END
 
 === victor_krise ===
 // Kapitel 50: Victor spielt mit dem Gerät in der Tasche; das Summen ersetzt sein Thema (Musik geraet).
 // Anwesenheit (28.11.2026): {rivale} kommt zur Partie herein (summitCity.victorHuette) und rennt am
 // Ende hinaus.
-The cabin goes quiet, and you sleep soundly. The next day it's {rivale}'s turn. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
+The hut goes quiet, and you sleep soundly. The next day it's {rivale}'s turn. #sprecher:erzaehler #musik:geraet #uhr:tag+1 #szenenbild:brueckeHuetteMorgen
 Outside, the man in the gray suit is waiting. Ward won't let him into the hut. #sprecher:erzaehler #szenenbild:aus #gehe:victorHuette>6,7
 In here there are players and a fire. You are neither. #sprecher:ward #stimmung:bitter
 // Victoria hat noch kein Stuhlbild (N3423 Nachtrag): Die Rivalin steht, Victor sitzt.

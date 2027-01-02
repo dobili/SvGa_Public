@@ -6,12 +6,12 @@
 //
 // Stärke um die Stärke des Spielers (gegner.json, staerke „aktuell“ mit Versatz), blind schwerer
 // als offen, deshalb nach unten verschoben wie bei den Märchenvarianten:
-// Pip −400, Wendell −200, Marisol −50, Elias +50, Greta +150 (die Stärkste).
+// Pip −400, Wendell −200, Marisol −50, Everett +50, Greta +150 (die Stärkste).
 // Figuren: Pip Calder (11, Tochter des Rangers, tagsüber am Picknicktisch), Wendell Pike (72, Briefträger im Ruhestand, hat
 // vierzig Jahre Fernschach per Post gespielt), Marisol Vega (29, läuft den Fernwanderweg seit drei
-// Wochen), Elias Hart (48, Wärter auf dem Feuerwachturm, spielt sonst allein im Kopf).
+// Wochen), Everett Hart (48, Wärter auf dem Feuerwachturm, spielt sonst allein im Kopf).
 // Eigenarten: Pip fragt mitten in der Partie, wo ihr Turm steht; Wendell sagt jeden Zug zweimal wie
-// ein Diktat; Marisol geht beim Spielen um das Feuer; Elias schließt jeden Zug mit „Ende.“ wie im Funk.
+// ein Diktat; Marisol geht beim Spielen um das Feuer; Everett schließt jeden Zug mit „Ende.“ wie im Funk.
 // Begegnungen wegCrossroadsPinewood.blindPip … blindGreta (variante blind; die Wahl „ganz blind“
 // oder „Damesteine“ zeigt die App vor jeder Blindpartie). Die Hülle setzt ausgang… und siege…
 // (regeln/dialogvariablen.ts). Keine Münzen (Wirtschaft), nur beim ersten Sieg eine eigene Zeile.
@@ -168,7 +168,7 @@ Eine Frau mit staubigen Wanderstiefeln geht um das Feuer, Runde um Runde. #sprec
 + [„Später.“]
     -> END
 
-// ---------------------------------------------------------------- Elias
+// ---------------------------------------------------------------- Everett (Kennung elias)
 
 === elias ===
 {not blindabendGesehen:
@@ -176,8 +176,8 @@ Eine Frau mit staubigen Wanderstiefeln geht um das Feuer, Runde um Runde. #sprec
     Am Feuer vor der Hütte sitzen Gretas Freunde ohne Brett und sagen Züge an. Spieleabend, jeden zweiten Abend. #sprecher:erzaehler
 }
 Ein Mann in grüner Uniformjacke steht am Feuer, die Hände in den Taschen. #sprecher:erzaehler
-{~Elias. Ich sitze die Woche über allein auf dem Feuerwachturm. Da spiele ich gegen mich selbst. Ende.|Ich sage meine Züge kurz. Läufer c4. Ende.|Ich gewinne meistens gegen mich. Das macht misstrauisch. Ende.} #sprecher:elias #stimmung:nachdenklich
-+ [Blind gegen Elias spielen]
+{~Everett. Ich sitze die Woche über allein auf dem Feuerwachturm. Da spiele ich gegen mich selbst. Ende.|Ich sage meine Züge kurz. Läufer c4. Ende.|Ich gewinne meistens gegen mich. Das macht misstrauisch. Ende.} #sprecher:elias #stimmung:nachdenklich
++ [Blind gegen Everett spielen]
     {lehreBlindschachOffen: -> lehre_elias}
     ~ beginnePartie("wegCrossroadsPinewood.blindElias")
     -> END
@@ -189,7 +189,7 @@ Ein Mann in grüner Uniformjacke steht am Feuer, die Hände in den Taschen. #spr
 {ausgangWegCrossroadsPinewoodBlindElias:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindElias == 1:
-        Elias nimmt die Hände aus den Taschen. #sprecher:erzaehler
+        Everett nimmt die Hände aus den Taschen. #sprecher:erzaehler
         Verstanden. Gut gespielt. Ende. #sprecher:elias #stimmung:ueberrascht
     - else:
         Noch einmal verloren. Ich melde es weiter. Ende. #sprecher:elias #stimmung:laechelt

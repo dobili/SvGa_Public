@@ -53,6 +53,8 @@ VAR brueckeFruehlingGesehen = false
 // Aus capital-arena-aussen.ink: Nach dem Abschied (Szene 109) spricht Ambrose nicht mehr
 // (Story-Bibel Abschnitt 33, Frage 5; Entscheidung Q21-5). Hier nur gelesen.
 VAR abschiedGesehen = false
+// Aus desert-springs-garage.ink, hier nur gelesen: Ohne die Partie von 1858 hat Ambrose nicht gelacht.
+VAR erinnerung1858Besprochen = false
 // Spruchkarten (Wunsch des Autors, 3.12.2026): Ambrose sagt bei der ersten Spruchkarte einmal, dass
 // er damit nichts zu tun hat; gesetzt hier, in weg-cedar-riverton.ink, silicon-bay-aussen.ink,
 // desert-springs-aussen.ink und summit-city-aussen.ink, wo die erste kommt.
@@ -233,9 +235,10 @@ Sieben! Ich hab's nachgezählt. #sprecher:juno #stimmung:froh
 Blatt, Buch, Achteck, Zahnrad, Glas, Lyra, Kaktus. Der Kaktus kriegt Glitzer. #sprecher:juno #stimmung:froh
 Wie geht es ihm? #sprecher:juno #stimmung:nachdenklich
 Er steht am Beckenrand und sieht hinauf. #sprecher:erzaehler #geist:ambrose
-* [„Er hat gelacht. Eine Viertelstunde lang.“]
-- Worüber? #sprecher:juno #stimmung:ueberrascht
-* [„Über sich.“]
+* {erinnerung1858Besprochen} [„Er hat gelacht. Eine Viertelstunde lang.“]
+    Worüber? #sprecher:juno #stimmung:ueberrascht
+    ** [„Über sich.“]
+* {not erinnerung1858Besprochen} [„Besser. Er streitet wieder mit mir.“]
 - Oh. Oh, das ist gut. #sprecher:juno #stimmung:laechelt
 Das schreib ich auf. #sprecher:juno #stimmung:laechelt
 Als sie aufgelegt hat, ist da noch eine Nachricht. Ohne Gruß, von {rivale}. #sprecher:erzaehler
@@ -410,7 +413,7 @@ Juno ist am Morgen mit dem Bus aus Maple Falls gekommen. Sommerferien. Sie sitzt
 Sie hat dir eine Seite darin geschenkt, leer, mit einem Rahmen aus Glitzer: Für das, was noch kommt. #sprecher:erzaehler
 Am Ende der Hauptstraße beginnt der Highway. Mama klimpert mit dem Autoschlüssel. #sprecher:erzaehler
 Dot hat uns ihr Auto gebracht und bleibt hier. Drei Wochen Urlaub, wir drei, und wir sehen mehr als vom Zug aus. #sprecher:mutter #stimmung:laechelt #schwenk:held
-Eine Kutsche ohne Pferde. Zu meiner Zeit nahm man die Postkutsche, und die nahm einen nicht immer mit. #sprecher:ambrose #stimmung:lacht
+Zu meiner Zeit nahm man die Postkutsche, und die nahm einen nicht immer mit. #sprecher:ambrose #stimmung:lacht
 Mama setzt sich ans Steuer, du neben sie. Juno rutscht hinten in die Mitte. #sprecher:erzaehler #fahrzeug:highwayFahrt>abfahrt:held,mutter,juno
 * [Weiterfahren]
 // Szenenbild (29.11.2026): die Fahrt auf dem Highway bis zum Diner; danach wechselt der Übergang die Karte.

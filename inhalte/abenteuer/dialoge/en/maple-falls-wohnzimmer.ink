@@ -266,7 +266,7 @@ That night, when the house is quiet, you can't sleep. The board is waiting upsta
 // Mama weiß Bescheid.
 ~ aufbruchBesprochen = true
 Coach Delgado called. You're playing in Cedar Creek on Saturday? #sprecher:mutter #stimmung:laechelt
-* [“Juno and I are going Friday already. On foot.”]
+* [“Juno and I are leaving on Friday. On foot.”]
     On foot. #sprecher:mutter #stimmung:ueberrascht
 * [“I'm playing fourth board!”]
     Fourth board. And Juno says you're leaving Friday already – on foot. #sprecher:mutter #stimmung:ueberrascht
@@ -342,7 +342,7 @@ You. It worked out. #sprecher:mutter #stimmung:nachdenklich
 - She looks at you. #sprecher:erzaehler
 * [“The first evening. Three seconds.”]
 - Two. It was two. #sprecher:mutter #stimmung:lachtOhneSpott
-I gave myself such a fright. #sprecher:mutter #stimmung:lachtOhneSpott
+I scared myself half to death. #sprecher:mutter #stimmung:lachtOhneSpott
 You lay the blue notebook next to the photo, open at the last page. Mom looks at the empty space. #sprecher:erzaehler #bild:blaues_heft
 She goes to the window and pushes her hands into the sleeves of her cardigan. #sprecher:erzaehler #bild:aus #pause:2 #gehe:mutter>14,3
 All right. One game. #sprecher:mutter #stimmung:denktNach
@@ -552,7 +552,7 @@ Then he stops laughing. The jukebox skips a beat. #sprecher:erzaehler #pause #mu
 He didn't think it was funny. #sprecher:hector #stimmung:laechelt #musik:diner
 * {not kenntHale} [“Who was that?”]
     No idea. Didn't even leave a tip. #sprecher:hector #stimmung:bitter
-    Coffee black, nothing in it. #sprecher:hector #stimmung:bitter
+    Black coffee. No sugar, no nothing. #sprecher:hector #stimmung:bitter
 * {kenntHale} [“Graham Hale. He came to the school.”]
     Hale. I'll remember that. Didn't even leave a tip. #sprecher:hector #stimmung:bitter
 * [Say nothing]

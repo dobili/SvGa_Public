@@ -2,7 +2,7 @@
 
 Warum: Probelauf Akt 2 (23.12.2026). Oma Ruth sagte über sich selbst „Sie legt es dir in die Hände.
 Nimm es mit.“; der erste Satz ist Erzählung und gehört in eine Zeile des Erzählers. Dasselbe stand bei
-Sol, Tilly, Theo, Joss, Pip, Elias und Greta.
+Sol, Tilly, Theo, Joss, Pip, Everett und Greta.
 
 Befunde je Zeile mit ``#sprecher:X`` (X nicht der Erzähler), deutsch und englisch:
 

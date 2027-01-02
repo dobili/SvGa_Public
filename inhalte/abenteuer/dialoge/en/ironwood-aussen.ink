@@ -218,7 +218,7 @@ I'm on night shift. All week. #sprecher:mutter #stimmung:nachdenklich
 Otherwise I'd come along. Juno, you keep an eye out. #sprecher:mutter #stimmung:nachdenklich
 I always keep an eye out. #sprecher:juno #stimmung:laechelt
 You'd lose your hat while you were wearing it. #sprecher:mutter #stimmung:lacht
-But I notice. #sprecher:juno #stimmung:laechelt
+But I'd notice. #sprecher:juno #stimmung:laechelt
 Mom pulls you close, quick and tight. Since her game at the steel board she does that more often. #sprecher:erzaehler
 Take a good look at everything. And don't believe everything that glitters. #sprecher:mutter #stimmung:nachdenklich
 I once played a tournament in one of those glass boxes. You freeze in there, and you don't know why. #sprecher:mutter #stimmung:denktNach

@@ -422,7 +422,7 @@ At one o'clock Big Joe sings. At half past one Juno's eyes close. #sprecher:erza
 {mamaInKantine: -> mama}
 ~ mamaInKantine = true
 // Szenenbild (29.11.2026): Fahrt und Warten vor Oma Ruths Haus, bevor die Kantine zu sehen ist.
-You drive on Saturday, in the car, Juno in the back seat. Mom talks about the weather the whole way. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+2
+On Saturday you go by car, Juno in the back seat. Mom talks about the weather the whole way. #sprecher:erzaehler #szenenbild:autofahrtIronwood #uhr:10+2
 At the iron bridge she goes quiet. #sprecher:erzaehler
 In front of the house with the window boxes she sits for a minute, hands on the steering wheel. #sprecher:erzaehler #pause:2
 What she and Grandma Ruth say at the door, you don't know. You stay in the car. #sprecher:erzaehler

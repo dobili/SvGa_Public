@@ -100,6 +100,29 @@ def test_fester_platz_versperrt_keine_nebenquest():
     assert len(nach_dem_epilog("lin", danach, 10)) == 1
 
 
+def mama_in_ironwood(merker: str) -> list[str]:
+    """Wo Mama nach ihrer Partie in Ironwood steht (Feier noch offen), mit weiteren Merkern."""
+    stand = json.dumps(str(STAND_NACH_AKT_1))
+    laden = json.dumps(str(SKRIPT.with_name("altstand-lauf.cjs")))
+    regeln = json.dumps(str(SKRIPT.with_name("gesamtsimulation-regeln.cjs")))
+    return node(f"""(() => {{
+        const welt = require({regeln}).ladeWelt(), st = require({laden}).ladeStand({stand});
+        st.staende = [];
+        st.besucht = new Set(["ironwood"]);
+        const partie = {{ mamaFotoGesehen: true, mamaInKantine: true, mamaSpielt: true, kaufGesehen: true }};
+        Object.assign(st.vars, partie, {{ feierGesehen: false }}, {merker});
+        return d.aufstellung(welt, st, 12).get("mutter") || [];
+    }})()""")
+
+
+def test_mama_wartet_am_bus_nicht_auch_in_der_kantine():
+    """Wer die Feier ablehnt, traf Mama vor der Abfahrt in der Kantine und am Bus (Nachtlauf 2.1.2027)."""
+    kantine, bus = "ironwood.kantine.mama", "ironwood.aussen.mamaBus"
+    assert mama_in_ironwood("{ einladungGesehen: false }") == [kantine]
+    assert mama_in_ironwood("{ einladungGesehen: true, abfahrtSiliconGesehen: false }") == [bus]
+    assert mama_in_ironwood("{ einladungGesehen: true, abfahrtSiliconGesehen: true }") == [kantine]
+
+
 @pytest.mark.skipif(os.environ.get("ABENTEUER_SIMULATION") != "1", reason="nur mit ABENTEUER_SIMULATION=1")
 def test_niemand_steht_doppelt():
     if not INKJS.exists():

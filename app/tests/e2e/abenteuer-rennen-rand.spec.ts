@@ -37,6 +37,9 @@ const HOCH = [
   { width: 412, height: 915 },
 ];
 
+/** So lange darf die Anzeige dem Zeiger nachlaufen (ms). */
+const GANGART_MS = 2000;
+
 /** Zieht aus der Mitte zum Ring (am Rand gekürzt) und meldet, ob der Joystick „rennen“ zeigt. */
 async function renntNach(seite: Page, rx: number, ry: number): Promise<boolean> {
   const kreuz = seite.locator(".abenteuer-steuerkreuz");
@@ -50,7 +53,13 @@ async function renntNach(seite: Page, rx: number, ry: number): Promise<boolean> 
   await seite.mouse.move(x, y);
   await seite.mouse.down();
   await seite.mouse.move(zielX, zielY, { steps: 4 });
-  const rennt = (await kreuz.getAttribute("data-gangart")) === "rennen";
+  // Die Anzeige folgt dem Zeiger erst mit dem nächsten Bild; auf langsamen Rechnern dauert das.
+  const rennt = await expect(kreuz)
+    .toHaveAttribute("data-gangart", "rennen", { timeout: GANGART_MS })
+    .then(
+      () => true,
+      () => false,
+    );
   await seite.mouse.up();
   await expect(kreuz).toHaveAttribute("data-gangart", "gehen");
   return rennt;

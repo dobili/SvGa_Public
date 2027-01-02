@@ -4,7 +4,7 @@
 // days, app) Greta's friends sit at the fire in front of the hut; otherwise Greta offers to wait
 // for the next game night (weg-crossroads-pinewood.ink, greta_angebot).
 // Strength around the player's (gegner.json, staerke "aktuell" with offset), lowered because
-// blindfold is harder: Pip −400, Wendell −200, Marisol −50, Elias +50, Greta +150.
+// blindfold is harder: Pip −400, Wendell −200, Marisol −50, Everett +50, Greta +150.
 // Encounters wegCrossroadsPinewood.blindPip … blindGreta (variante blind; the app offers "fully
 // blind" or "draught pieces" before each game). No coins, only a line of its own for the first win.
 
@@ -160,7 +160,7 @@ A woman in dusty hiking boots walks around the fire, lap after lap. #sprecher:er
 + [“Later.”]
     -> END
 
-// ---------------------------------------------------------------- Elias
+// ---------------------------------------------------------------- Everett (Kennung elias)
 
 === elias ===
 {not blindabendGesehen:
@@ -168,8 +168,8 @@ A woman in dusty hiking boots walks around the fire, lap after lap. #sprecher:er
     At the fire in front of the hut Greta's friends sit without a board, calling out moves. Game night, every other evening. #sprecher:erzaehler
 }
 A man in a green uniform jacket stands by the fire, hands in his pockets. #sprecher:erzaehler
-{~Elias. All week I sit alone up on the fire lookout. I play against myself up there. Over.|I keep my moves short. Bishop c4. Over.|I usually beat myself. That makes me suspicious. Over.} #sprecher:elias #stimmung:nachdenklich
-+ [Play Elias blindfold]
+{~Everett. All week I sit alone up on the fire lookout. I play against myself up there. Over.|I keep my moves short. Bishop c4. Over.|I usually beat myself. That makes me suspicious. Over.} #sprecher:elias #stimmung:nachdenklich
++ [Play Everett blindfold]
     {lehreBlindschachOffen: -> lehre_elias}
     ~ beginnePartie("wegCrossroadsPinewood.blindElias")
     -> END
@@ -181,7 +181,7 @@ A man in a green uniform jacket stands by the fire, hands in his pockets. #sprec
 {ausgangWegCrossroadsPinewoodBlindElias:
 - "sieg":
     {siegeWegCrossroadsPinewoodBlindElias == 1:
-        Elias takes his hands out of his pockets. #sprecher:erzaehler
+        Everett takes his hands out of his pockets. #sprecher:erzaehler
         Copy that. Well played. Over. #sprecher:elias #stimmung:ueberrascht
     - else:
         Lost again. I'll report it. Over. #sprecher:elias #stimmung:laechelt

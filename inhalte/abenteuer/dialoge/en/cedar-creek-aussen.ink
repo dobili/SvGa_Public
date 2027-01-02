@@ -372,7 +372,7 @@ A photo: a row of tables with screens, and nobody sitting at them. #sprecher:erz
 Underneath: “With Perfect Move. Isn't it great?” #sprecher:erzaehler #pause:2
 // Grundsatz des Autors (11.12.2026, hauptweg.py): Akt 2 beginnt am Steg (Übergang zedernwald); das sagt Juno hier.
 Riverton is past the cedar woods. That's where we're going. #sprecher:juno #stimmung:nachdenklich
-Mom won't let me until fall break. Till then, we practice. #sprecher:juno #stimmung:laechelt
+Mom won't let me until October. Till then, we practice. #sprecher:juno #stimmung:laechelt
 The board is in your backpack. Black to move. #sprecher:erzaehler
 Later, you think. But not for much longer. #sprecher:erzaehler
 // Zeitereignisse (Befund des Autors 20.12.2026): Die Wochen bis Oktober vergehen hier, nach der

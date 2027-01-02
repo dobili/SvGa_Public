@@ -119,8 +119,8 @@ async function partieMitDeck(seite: Page, deck: string[] = DECK): Promise<void> 
   // Zieht der Gegner genau beim Verlassen, rettet die App seinen Zug als Notstand
   // (speicher/notstand.ts) und holt beim Laden die ausgeloste Partie zurück (23.12.2026).
   await seite.evaluate((merker) => localStorage.removeItem(merker), NOTSTAND);
+  // Von der Lizenzseite aus lädt das die App; ein zweites Laden träfe manchmal mitten in den Sprung.
   await seite.goto("/app/#abenteuer");
-  await seite.reload();
   const weiter = seite.getByRole("button", { name: "Weiterspielen" });
   const leiste = seite.getByTestId("abenteuer-kartenleiste");
   await expect(weiter.or(leiste)).toBeVisible({ timeout: 30000 });
@@ -362,11 +362,13 @@ test("Neuladen, Schutzengel, Zweite Chance und Mentor-Zug (Kartenprobe 25.12.202
   await tippeZug(page);
   const rest = page.getByTestId("abenteuer-karte-rest-schutzengel");
   const engel = page.getByTestId("abenteuer-karte-schutzengel");
+  // `allTextContents` wartet nicht: Ist die Karte verbraucht, gibt es den Rest nicht mehr, und
+  // `textContent` hing daran, wenn das zwischen den beiden Abfragen geschah.
   await expect
     .poll(
       async () =>
         (await engel.getAttribute("data-ansicht")) === "rueckseite" ||
-        (await rest.textContent()) === "4 Züge",
+        (await rest.allTextContents())[0] === "4 Züge",
       { timeout: ENGINE_FRIST },
     )
     .toBe(true);

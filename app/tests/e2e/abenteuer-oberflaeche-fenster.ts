@@ -40,9 +40,11 @@ export async function schliesse(seite: Page): Promise<void> {
     await offen
       .last()
       .getByRole("button")
+      // „Back to the app“ verließe das Spiel: Die übrigen Fenster blieben dann ungemessen.
+      .filter({ hasNotText: /Zurück zur App|Back to the app/ })
       .filter({
         hasText:
-          /Weiterspielen|Schlie(ß|ss)en|Doch nicht|Zurück|Close|Resume|Never mind|Back|Cancel|Continue/,
+          /Weiterspielen|Schlie(ß|ss)en|Doch nicht|Zurück|Keep playing|Close|Never mind|Back|Cancel|Continue/,
       })
       .first()
       .click({ timeout: 3000 })

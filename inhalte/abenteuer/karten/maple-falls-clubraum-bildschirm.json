@@ -5034,7 +5034,7 @@
      "name": "mf7PflanzeHoch",
      "type": "moebel",
      "x": 16,
-     "y": 186,
+     "y": 183,
      "width": 16,
      "height": 48,
      "rotation": 0,
@@ -5043,7 +5043,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 226
+       "value": 223
       },
       {
        "name": "kollision",
@@ -5057,7 +5057,7 @@
      "name": "mf7PflanzeHoch",
      "type": "moebel",
      "x": 384,
-     "y": 186,
+     "y": 183,
      "width": 16,
      "height": 48,
      "rotation": 0,
@@ -5066,7 +5066,7 @@
       {
        "name": "tiefe",
        "type": "int",
-       "value": 226
+       "value": 223
       },
       {
        "name": "kollision",

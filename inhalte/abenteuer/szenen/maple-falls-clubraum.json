@@ -645,12 +645,12 @@
     {
       "moebel": "mf7PflanzeHoch",
       "feld": [1, 11],
-      "versatz": [0, 10]
+      "versatz": [0, 7]
     },
     {
       "moebel": "mf7PflanzeHoch",
       "feld": [24, 11],
-      "versatz": [0, 10]
+      "versatz": [0, 7]
     },
     {
       "moebel": "mfc9BankWest",

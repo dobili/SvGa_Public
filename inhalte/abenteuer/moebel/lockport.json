@@ -810,9 +810,9 @@
       "begehbar_grund": "hängt an der Wand"
     },
     "ld9SchildAnkerTaue": {
-      "quelle": "spiel/eigene/schild_anker_taue.png",
-      "breite": 64,
-      "hoehe": 16,
+      "quelle": "spiel/eigene/schild_ship_store.png",
+      "breite": 80,
+      "hoehe": 32,
       "kollision": false,
       "art": "schild",
       "zustand": "gebraucht",

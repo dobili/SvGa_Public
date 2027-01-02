@@ -14740,8 +14740,8 @@
      "type": "moebel",
      "x": 469,
      "y": 443,
-     "width": 77,
-     "height": 19,
+     "width": 80,
+     "height": 32,
      "rotation": 0,
      "visible": true,
      "properties": [
@@ -14754,11 +14754,6 @@
        "name": "kollision",
        "type": "bool",
        "value": false
-      },
-      {
-       "name": "massstab",
-       "type": "float",
-       "value": 1.2
       }
      ]
     },

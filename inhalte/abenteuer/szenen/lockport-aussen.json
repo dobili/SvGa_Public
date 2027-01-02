@@ -592,8 +592,7 @@
     {
       "moebel": "ld9SchildAnkerTaue",
       "auf": "ausruester",
-      "versatz": [-4, 7],
-      "massstab": 1.2
+      "versatz": [-3, 20]
     },
     {
       "moebel": "mf4BaumRot",

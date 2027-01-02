@@ -1810,10 +1810,10 @@
     1,
     1,
     1,
-    4,
-    4,
-    4,
-    4,
+    1,
+    1,
+    1,
+    1,
     4,
     4,
     4,
@@ -1890,10 +1890,10 @@
     1,
     1,
     1,
-    4,
-    4,
-    4,
-    4,
+    1,
+    1,
+    1,
+    1,
     4,
     4,
     4,
@@ -15767,14 +15767,14 @@
      "x": 320,
      "y": 304,
      "width": 80,
-     "height": 80,
+     "height": 93,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 376
+       "value": 389
       },
       {
        "name": "kollision",
@@ -15788,7 +15788,7 @@
      "name": "sc17SchildBergladen",
      "type": "moebel",
      "x": 336,
-     "y": 346,
+     "y": 353,
      "width": 48,
      "height": 16,
      "rotation": 0,
@@ -16951,14 +16951,14 @@
      "x": 1152,
      "y": 416,
      "width": 80,
-     "height": 80,
+     "height": 93,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 488
+       "value": 501
       },
       {
        "name": "kollision",
@@ -16972,7 +16972,7 @@
      "name": "sc17SchildBergwacht",
      "type": "moebel",
      "x": 1168,
-     "y": 458,
+     "y": 465,
      "width": 48,
      "height": 16,
      "rotation": 0,

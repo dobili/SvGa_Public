@@ -14287,14 +14287,14 @@
      "x": 608,
      "y": 131,
      "width": 80,
-     "height": 80,
+     "height": 93,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 203
+       "value": 216
       },
       {
        "name": "kollision",

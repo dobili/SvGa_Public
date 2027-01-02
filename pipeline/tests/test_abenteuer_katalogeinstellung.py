@@ -3,6 +3,7 @@ Kollision und Tiefe eingestellt (Wunsch des Autors, 2.12.2026). Kleine Kunstdate
 dazu der Dauertest „0 Befunde“ über den ganzen Katalog (ohne private Bilder)."""
 
 from pipeline.abenteuer.katalogeinstellung import AUSNAHMEN, befunde_eines, pruefe
+from pipeline.abenteuer.moebelliste import lade_moebel
 
 BAUM = {"breite": 32, "hoehe": 64, "kollision": True, "art": "baum"}
 FEIN = ["........"] * 14 + ["..###...", "..###..."]
@@ -45,3 +46,15 @@ def test_ausnahmen_haben_einen_grund():
 
 def test_alle_neuen_und_gemini_eintraege_sind_eingestellt():
     assert pruefe() == {}
+
+
+def test_teilbereiche_liegen_im_bild():
+    # Grüne Blockhütte (2.1.2027): Der Katalog sagte 80 hoch, das Bild war 93. Die App schneidet ein Bild
+    # mit Teilbereichen nach dem Katalogmaß zu, deshalb fehlte überall der Holzstapel vor der Wand.
+    draussen = [
+        f"{name}: {bereich['rechteck']}"
+        for name, e in lade_moebel().items()
+        for bereich in e.get("teilbereiche", [])
+        if bereich["rechteck"][2] > e["breite"] or bereich["rechteck"][3] > e["hoehe"]
+    ]
+    assert draussen == []

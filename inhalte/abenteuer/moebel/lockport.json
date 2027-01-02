@@ -868,7 +868,7 @@
     "ld14BlockhuetteGruen": {
       "quelle": "spiel/eigene/blockhuette_gruen.png",
       "breite": 80,
-      "hoehe": 80,
+      "hoehe": 93,
       "dach": [
         [0, 0, 80, 28],
         [0, 54, 4, 56],
@@ -907,7 +907,7 @@
       "zustand": "gebraucht",
       "stil": "rustikal",
       "tuer": [[1, 5]],
-      "maske": [".....", "#####", "#####", "#####", "#####"],
+      "maske": [".....", "#####", "#####", "#####", "#####", "..##."],
       "sortierlinie": 76,
       "teilbereiche": [{ "rechteck": [42, 74, 72, 93], "sortierlinie": 85 }],
       "maske_fein": [
@@ -930,9 +930,13 @@
         ".##################.",
         ".##################.",
         ".##################.",
-        ".##################."
+        ".##################.",
+        ".##################.",
+        "...........#######..",
+        "...........#######..",
+        "...................."
       ],
-      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Rahmen auf das Bild 80 × 93 gesetzt 28.11.2026 (Rollout Akt 2; Katalog sagt 80 × 80, die untersten 13 px liegen außerhalb der Maske)"
+      "maske_fein_von_hand": "Bauteile (bauteilregeln.py, Regel 10.95): von Hand am vergrößerten Bild, 28.11.2026 (Phase 2B); Rahmen auf das Bild 80 × 93 gesetzt 28.11.2026 (Rollout Akt 2; seit 2.1.2027 auch im Katalog 93 hoch: vorher fehlte im Spiel der Holzstapel, jetzt sperrt er)"
     },
     "ld14BlockhuetteKamin": {
       "quelle": "spiel/eigene/blockhuette_kamin.png",

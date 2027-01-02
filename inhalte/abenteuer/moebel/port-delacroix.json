@@ -1715,7 +1715,7 @@
       "sortierlinie": 142,
       "boden_bereiche": [[104, 146, 140, 150]],
       "teilbereiche": [
-        {"rechteck": [34, 132, 226, 160], "sortierlinie": 152},
+        {"rechteck": [34, 132, 208, 160], "sortierlinie": 152},
         {"rechteck": [80, 0, 200, 62], "sortierlinie": 54}
       ],
       "maske_fein": [

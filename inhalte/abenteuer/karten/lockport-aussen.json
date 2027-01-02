@@ -15231,14 +15231,14 @@
      "x": 192,
      "y": 51,
      "width": 80,
-     "height": 80,
+     "height": 93,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 123
+       "value": 136
       },
       {
        "name": "kollision",
@@ -15346,14 +15346,14 @@
      "x": 928,
      "y": 419,
      "width": 80,
-     "height": 80,
+     "height": 93,
      "rotation": 0,
      "visible": true,
      "properties": [
       {
        "name": "tiefe",
        "type": "int",
-       "value": 491
+       "value": 504
       },
       {
        "name": "kollision",

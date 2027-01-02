@@ -5,10 +5,17 @@
  * Rolle im Gesamtbild: Ersetzt die Karte „Laufende Partie“ aus partienliste/Partienliste.tsx auf
  * diesem Bildschirm. Das Brett ist ein selbst gezeichnetes SVG (Felder und Figurenzeichen), nur
  * Schmuck; die Rückfrage beim Ersetzen bleibt am Knopf „Spielen“ (BeginnenKnopf).
- * Abhängigkeiten: spiel/partie.ts (aktuelleFen), engine/gegner.ts, Navigation, Speicher, i18n.
+ * Eine Partie des Schach-Abenteuers öffnet sich in der Spielhülle, nicht auf der Partieseite der
+ * App (Fund 2.1.2027: dort fehlten Karten und Ambrose); ihr „Weiter“ am Ende führt in die Welt
+ * (abenteuer/anbindung/zurWelt.ts). In der Fassung ohne Spiel fehlt die Karte dafür.
+ * Abhängigkeiten: spiel/partie.ts (aktuelleFen), engine/gegner.ts, Navigation, Speicher, i18n,
+ * abenteuer/schnittstelle/modul.ts (nur die Kennung der Ansicht), pwa/fassung.ts.
  */
+import { ANSICHT_PARTIE } from "../../../abenteuer/schnittstelle/modul";
 import { useNavigation } from "../../../app/navigationsKontext";
+import type { Ansicht } from "../../../app/stapel";
 import { t } from "../../../i18n/sprache";
+import { mitSpiel } from "../../../pwa/fassung";
 import { aktuelleFen, type Partie } from "../../../spiel/partie";
 import { useSpeicher } from "../../../speicher/speicher";
 import { gegenzeile } from "./gegenzeile";
@@ -83,12 +90,23 @@ function sichereFen(partie: Partie): string {
   }
 }
 
+/**
+ * Wohin „Weiterspielen“ führt: Partien des Abenteuers in die Spielhülle, alle anderen auf die
+ * Partieseite. Beispiel: Partie gegen Juno → { zusatz, „abenteuer-partie“, Id der Partie }.
+ */
+function zielansicht(partie: Partie): Ansicht {
+  return partie.einstellung.abenteuer
+    ? { bildschirm: "zusatz", kennung: ANSICHT_PARTIE, wert: partie.id }
+    : { bildschirm: "partie", id: partie.id };
+}
+
 /** Die Karte. Beispiel: Partie gegen Derya mit 10 + 0 → Brett, „Partie läuft“, „gegen Derya · 10 + 0“. */
 export function LaufendeKarte({ partie }: { partie: Partie }) {
   const { navigiere } = useNavigation();
   const eigene = useSpeicher((z) => z.daten.spiel.eigeneGegner);
   // Eine App-Partie, die einer Begegnung im Abenteuer gewichen ist (speicher/zurueckstellen.ts).
   const wartet = useSpeicher((z) => z.daten.spiel.zurueckgestellt ?? null);
+  if (partie.einstellung.abenteuer && !mitSpiel()) return null;
   return (
     <section
       className="karte laufende-karte"
@@ -105,11 +123,7 @@ export function LaufendeKarte({ partie }: { partie: Partie }) {
           </p>
         )}
       </div>
-      <button
-        type="button"
-        className="knopf-haupt"
-        onClick={() => navigiere({ bildschirm: "partie", id: partie.id })}
-      >
+      <button type="button" className="knopf-haupt" onClick={() => navigiere(zielansicht(partie))}>
         {t("spielen.fortsetzen")}
       </button>
     </section>

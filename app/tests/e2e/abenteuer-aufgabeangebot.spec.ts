@@ -2,7 +2,8 @@
  * Ambrose bietet in der ersten Partie an, aufzugeben (regeln/aufgabeangebot.ts, 25.12.2026): Die Partie
  * wird im Speicher in eine gewonnene Stellung nach zwölf Zügen umgeschrieben. Annehmen gewinnt sie,
  * „zu Ende spielen“ lässt das Brett frei, und die Frage kommt nicht wieder. Auf dem Weg dorthin: Die neue
- * Karte steht vor der Kartenwahl.
+ * Karte steht vor der Kartenwahl. Dazu der Weg über „Spielen“ in der App: „Weiterspielen“ auf der Karte
+ * „Partie läuft“ führt in dieselbe Partie im Spiel (Fund 2.1.2027, LaufendeKarte.tsx).
  */
 import { expect, test, type Page } from "@playwright/test";
 import { GRUNDSTAND, EINLEITUNG_GESEHEN, starteMitStand } from "./abenteuer-affe";
@@ -122,4 +123,25 @@ test("Ambroses Angebot ablehnen: Die Partie geht weiter, die Frage kommt nicht w
   await expect(page.getByTestId("partiestatus")).toHaveText(AM_ZUG);
   await expect(page.getByTestId("abenteuer-aufgabeangebot")).toHaveCount(0);
   await expect(page.getByTestId("abenteuer-partie-aufgeben")).toBeVisible();
+});
+
+test("„Weiterspielen“ unter „Spielen“ öffnet die Partie des Abenteuers im Spiel", async ({
+  page,
+}) => {
+  test.slow();
+  await bisZumAngebot(page);
+  await page.goto("/impressum/");
+  await page.goto("/app/#spielen");
+  await page
+    .getByTestId("laufende-partie")
+    .getByRole("button", { name: "Weiterspielen", exact: true })
+    .click();
+  // Spielhülle mit Ambrose statt der Partieseite der App.
+  await expect(page.getByTestId("abenteuer-aufgabeangebot")).toBeVisible({ timeout: ENGINE_FRIST });
+  await page.getByRole("button", { name: "Ja, das reicht" }).click();
+  // „Weiter“ führt in die Welt, die das Ergebnis liest.
+  await page.getByTestId("partie-zurueck-zur-stadt").click();
+  await expect(page.getByTestId("abenteuer-ergebnis")).toContainText("Gewonnen", {
+    timeout: 20_000,
+  });
 });

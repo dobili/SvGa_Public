@@ -967,7 +967,7 @@
     },
     "wds6SchildMotel": {
       "leuchtet": true,
-      "quelle": "spiel/eigene/schild_motel.png",
+      "quelle": "spiel/eigene/schild_motel_links.png",
       "breite": 48,
       "hoehe": 80,
       "kollision": true,

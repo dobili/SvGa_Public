@@ -8561,6 +8561,51 @@
       "moebel": "sx9LeitungRand",
       "feld": [17, 163],
       "vorn": true
+    },
+    {
+      "moebel": "sx7Weizen",
+      "feld": [29, 26],
+      "versatz": [0, -16],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "sx7Weizen",
+      "feld": [29, 30],
+      "versatz": [0, -16],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "sx7Weizen",
+      "feld": [29, 34],
+      "versatz": [0, -16],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "sx7Weizen",
+      "feld": [29, 0],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "sx7Weizen",
+      "feld": [29, 1],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "sx7Weizen",
+      "feld": [0, 0],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
+    },
+    {
+      "moebel": "sx7Weizen",
+      "feld": [0, 1],
+      "kollision": false,
+      "begehbar_grund": "Randstreifen des Felds bis an den Bildrand (KARTENREGELN 6.3); dahinter liegt die Randwand"
     }
   ],
   "ausloeser": [

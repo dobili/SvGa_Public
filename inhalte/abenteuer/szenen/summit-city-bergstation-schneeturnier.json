@@ -314,10 +314,10 @@
     {
       "name": "skifahrerin",
       "typ": "statist",
-      "feld": [1, 16],
+      "feld": [3, 17],
       "eigenschaften": {
-        "von": "1,16",
-        "bis": "1,16",
+        "von": "3,17",
+        "bis": "3,17",
         "tun": "wartet auf die Gondel zum Gletscher",
         "wann": "tag",
         "sagt": "statist.summitCity.bergstation.skifahrerin",

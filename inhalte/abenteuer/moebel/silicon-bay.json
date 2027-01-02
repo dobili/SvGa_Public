@@ -1889,7 +1889,7 @@
       ]
     },
     "sb5Messplatz": {
-      "quelle": "modern-interiors/1_Interiors/16x16/Theme_Sorter_Singles/19_Hospital_SIngles/Hospital_Singles_315.png",
+      "quelle": "spiel/eigene/messplatz.png",
       "breite": 32,
       "hoehe": 48,
       "kollision": true,

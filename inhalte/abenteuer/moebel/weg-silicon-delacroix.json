@@ -584,7 +584,7 @@
     },
     "fz9Bug": {
       "quelle": "spiel/eigene/faehre_bug.png",
-      "breite": 256,
+      "breite": 272,
       "hoehe": 96,
       "kollision": false,
       "art": "boot",

@@ -86,8 +86,8 @@ By the time the last can is in the box, it's late. Slick tapes the box shut and 
 // Gutachten K2.4 und K2.5: drei Schläge mit Stille; Ambrose antwortet in keinem Zweig.
 Outside the window the river runs past, black. Up in the park the lights are on, in twelve places now. #sprecher:erzaehler #musik:aus #geraeusch:fluss #uhr:abend
 Slick is right. #sprecher:ambrose #stimmung:nachdenklich #pause:2
-He's right, and it's a wrong, and I'd like to tell the city council something you don't say in front of children. #sprecher:ambrose #stimmung:bitter
-And still the tables play better than he does. #sprecher:ambrose #stimmung:nachdenklich
+He's right, and it's an injustice, and I'd like to tell the city council something you don't say in front of children. #sprecher:ambrose #stimmung:bitter
+And yet the tables play better than he does. #sprecher:ambrose #stimmung:nachdenklich
 * [“Yes.”]
 * [Stay silent]
 - Better than I do. #sprecher:ambrose #stimmung:fern #musik:ambrose.zweifel #pause:2

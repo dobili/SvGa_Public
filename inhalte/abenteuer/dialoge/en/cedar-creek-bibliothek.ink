@@ -155,7 +155,7 @@ Where did you get this? #sprecher:okafor #stimmung:ueberrascht
 * [“It was in a box.”]
 - I see. #sprecher:okafor #stimmung:nachdenklich #musik:karte
 She hands the board back to you, with both hands. Then she takes off her glasses and polishes them. #sprecher:erzaehler
-She doesn't ask anymore. #sprecher:erzaehler
+She doesn't ask again. #sprecher:erzaehler
 Some things you tell when you're ready. #sprecher:okafor #stimmung:laechelt
 Six words. #sprecher:ambrose #stimmung:bitter #pause
 A footnote. #sprecher:ambrose #stimmung:bitter

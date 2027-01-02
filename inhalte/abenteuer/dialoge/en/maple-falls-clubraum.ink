@@ -677,7 +677,7 @@ Yes. #sprecher:victor #stimmung:riss
 Then they're gone. #sprecher:erzaehler #gehe:victorClub>schule;haleClub>schule
 {rivalin:That girl|That boy} wasn't nice. #sprecher:juno #stimmung:nachdenklich #pause #gehe:junoClub>held
 Nobody disagrees. #sprecher:erzaehler
-But good, though. Really good. #sprecher:juno #stimmung:nachdenklich
+Good, though. Really good. #sprecher:juno #stimmung:nachdenklich
 -> victor_ambrose
 
 === victor_ueberrascht ===

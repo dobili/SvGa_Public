@@ -2779,15 +2779,9 @@
       "feld": [73, 12]
     },
     {
-      "moebel": "wg4Aepfel2",
-      "auf": "stand",
-      "versatz": [-13, 11],
-      "massstab": 0.8
-    },
-    {
       "moebel": "wg4Aepfel",
       "auf": "stand",
-      "versatz": [13, 11],
+      "versatz": [-5, 10],
       "massstab": 0.8
     },
     {
@@ -2958,7 +2952,7 @@
     {
       "moebel": "wgEhrlichkeitskasse",
       "auf": "stand",
-      "versatz": [0, 10],
+      "versatz": [8, 10],
       "massstab": 0.8
     },
     {
@@ -3745,7 +3739,7 @@
     {
       "moebel": "ccBankerlampe",
       "auf": "flohmarktTischB",
-      "versatz": [-18, -2]
+      "versatz": [-16, -2]
     },
     {
       "moebel": "ccBankerlampe",

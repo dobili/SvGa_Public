@@ -273,6 +273,8 @@ Otherwise I'll hold up every car around here. #sprecher:nia #stimmung:lacht
 ~ formularGefunden = true
 In the grass under a bush, a yellowed sheet is tucked into a tin box. #sprecher:erzaehler
 A score sheet, closely written, the ink faded. #sprecher:erzaehler
+// Anfang für „Eine alte Handschrift“ (2.1.2027): Bisher führte nichts vom Fund zu Mr. Boateng.
+You can't read the old handwriting. Maybe someone in Cedar Creek can. #sprecher:erzaehler
 ~ gibFund("formular1857")
 // Gutachten K1.11: Vor dem Fluss schweigt Ambrose (Roman Kapitel 10); die Handschrift erkennt er
 // erst beim Entziffern im Waschsalon.

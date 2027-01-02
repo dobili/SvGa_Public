@@ -1367,871 +1367,310 @@
       "feld": [10, 4]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [0, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [1, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [2, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [3, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [4, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [5, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [6, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [7, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [8, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [9, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [10, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [11, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [12, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [13, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [14, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [15, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [16, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [17, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [18, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [19, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [20, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [21, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [22, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [23, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [24, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [25, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [26, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [27, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [28, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [29, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [30, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [31, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [32, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [33, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [34, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [35, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [36, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [37, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [38, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [39, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [40, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [41, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [42, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [43, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [44, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [45, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [46, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [47, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [48, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [49, 11],
       "bauteil_ok": true,
-      "versatz": [0, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [50, 11],
       "bauteil_ok": true,
-      "versatz": [3, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
       "moebel": "wg13HolztorOffenLinks",
@@ -2248,1109 +1687,394 @@
       "ebene": 184
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [55, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [56, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [57, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [58, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [59, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [60, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [61, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [62, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [63, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [64, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [65, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [66, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [67, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [68, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [69, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [70, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [71, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [72, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [73, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [74, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [75, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [76, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [77, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [78, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [79, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [80, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [81, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [82, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [83, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [84, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [85, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [86, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [87, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [88, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [89, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [90, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [91, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [92, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [93, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [94, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [95, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [96, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [97, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [98, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [99, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [100, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [101, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [102, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [103, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [104, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [105, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [106, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [107, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [108, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [109, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [110, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [111, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [112, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [113, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [114, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [115, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [116, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [117, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [118, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
-      "moebel": "wg4HolzzaunQuer",
+      "moebel": "wg4HolzzaunHoch",
       "feld": [119, 11],
       "bauteil_ok": true,
-      "versatz": [-8, -8],
-      "massstab": 1.5,
-      "maske_fein": [
-        "........",
-        "........",
-        "........",
-        "######..",
-        "######..",
-        "######..",
-        "........",
-        "........"
-      ]
+      "versatz": [0, -16]
     },
     {
       "moebel": "wg4Zettelschild",
@@ -4905,6 +3629,42 @@
     {
       "moebel": "ccKorn",
       "feld": [38, 5]
+    },
+    {
+      "moebel": "wg4HolzzaunHoch",
+      "feld": [51, 11],
+      "bauteil_ok": true,
+      "versatz": [0, -16],
+      "zuschnitt": [0, 0, 8, 0],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "##..",
+        "##..",
+        "##.."
+      ],
+      "maske_fein_grund": "halbes Zaunstück bis an den Torpfosten, sperrt nur die sichtbare Hälfte"
+    },
+    {
+      "moebel": "wg4HolzzaunHoch",
+      "feld": [54, 11],
+      "bauteil_ok": true,
+      "versatz": [8, -16],
+      "zuschnitt": [8, 0, 0, 0],
+      "maske_fein": [
+        "....",
+        "....",
+        "....",
+        "....",
+        "....",
+        "##..",
+        "##..",
+        "##.."
+      ],
+      "maske_fein_grund": "halbes Zaunstück bis an den Torpfosten, sperrt nur die sichtbare Hälfte"
     }
   ],
   "ausloeser": [
